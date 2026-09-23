@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "invalidCredentials": "Die E-Mail-Adresse oder das Passwort ist falsch.",
+    "generic": "Die Anmeldung ist fehlgeschlagen. Versuchen Sie es erneut.",
+
+    "mfaInvalidCode": "Der Bestätigungscode ist falsch.",
+    "mfaExpired": "Die Verifizierung ist abgelaufen.",
+    "mfaTooManyAttempts": "Zu viele Verifizierungsversuche. Melden Sie sich erneut an.",
+    "mfaResendFailed": "Der Bestätigungscode konnte nicht erneut gesendet werden. Versuchen Sie es erneut.",
+    "mfaGeneric": "Ihre Identität konnte nicht bestätigt werden. Versuchen Sie es erneut."
+  },
+  "pages": {
+  "notFound": {
+    "status": "Fehler 404",
+    "title": "Seite nicht gefunden",
+    "description": "Die gesuchte Seite existiert nicht oder wurde möglicherweise verschoben.",
+    "action": "Zur Startseite"
+  },
+
+  "forbidden": {
+    "status": "Fehler 403",
+    "title": "Zugriff verweigert",
+    "description": "Sie haben keine Berechtigung, diese Seite anzuzeigen.",
+    "action": "Zur Startseite"
+  },
+
+  "serverError": {
+    "status": "Fehler 500",
+    "title": "Etwas ist schiefgelaufen",
+    "description": "Ihre Anfrage konnte aufgrund eines unerwarteten Serverfehlers nicht abgeschlossen werden.",
+    "action": "Erneut versuchen"
+  },
+
+  "serviceUnavailable": {
+    "status": "Fehler 503",
+    "title": "Dienst vorübergehend nicht verfügbar",
+    "description": "Dieser Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
+    "action": "Erneut versuchen"
+  },
+
+  "offline": {
+    "status": "Offline",
+    "title": "Sie sind offline",
+    "description": "Überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Einige Offline-Funktionen können weiterhin verfügbar sein.",
+    "action": "Erneut versuchen"
+  }
+}
+}

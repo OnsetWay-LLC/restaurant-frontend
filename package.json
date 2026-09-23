@@ -1,0 +1,43 @@
+{
+  "name": "onsetway-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:platform": "npm run dev --workspace=platform-web",
+    "dev:restaurant": "npm run dev --workspace=restaurant-web",
+    "dev:pos": "npm run dev --workspace=pos-web",
+    "dev:kds": "npm run dev --workspace=kds-web",
+    "dev:customer": "npm run dev --workspace=customer-web",
+    "dev:gateway": "node tools/dev-gateway.mjs",
+    "dev:integration": "concurrently -k -n platform,restaurant,pos,kds,customer,gateway \"npm run dev:gateway --workspace=platform-web\" \"npm run dev:gateway --workspace=restaurant-web\" \"npm run dev:gateway --workspace=pos-web\" \"npm run dev:gateway --workspace=kds-web\" \"npm run dev:gateway --workspace=customer-web\" \"node tools/dev-gateway.mjs\"",
+    "build:platform": "npm run build --workspace=platform-web",
+    "build:restaurant": "npm run build --workspace=restaurant-web",
+    "build:pos": "npm run build --workspace=pos-web",
+    "build:kds": "npm run build --workspace=kds-web",
+    "build:customer": "npm run build --workspace=customer-web",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^10.5.10",
+    "@storybook/addon-docs": "^10.5.10",
+    "@storybook/addon-themes": "^10.5.10",
+    "@storybook/react-vite": "^10.5.10",
+    "@tailwindcss/vite": "^4.3.3",
+    "concurrently": "^10.0.5",
+    "http-proxy": "^1.18.1",
+    "i18next-cli": "^1.71.0",
+    "lucide-react": "^1.33.0",
+    "storybook": "^10.5.10",
+    "tailwindcss": "^4.3.3"
+  },
+  "dependencies": {
+    "react-icons": "^5.7.0"
+  }
+}

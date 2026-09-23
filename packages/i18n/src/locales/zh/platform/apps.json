@@ -1,0 +1,30 @@
+{
+  "page": {
+    "eyebrow": "应用",
+    "title": "选择一个应用",
+    "description": "选择您要继续使用的应用。这里只会显示您的账户有权访问的应用。",
+    "availableCount_one": "{{count}} 个可用应用",
+    "availableCount_other": "{{count}} 个可用应用"
+  },
+  "applications": {
+    "restaurant": {
+      "title": "餐厅管理",
+      "description": "管理运营、分店、库存、员工、报表和行政设置。"
+    },
+    "pos": {
+      "title": "销售点",
+      "description": "处理销售、订单、付款、收银操作和日常交易。"
+    },
+    "kds": {
+      "title": "厨房显示",
+      "description": "查看厨房订单、备餐队列、工作站和订单进度。"
+    },
+    "customer": {
+      "title": "客户体验",
+      "description": "访问面向客户的点餐和餐厅服务。"
+    }
+  },
+  "actions": {
+    "open": "打开{{application}}"
+  }
+}

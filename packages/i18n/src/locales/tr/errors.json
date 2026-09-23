@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "invalidCredentials": "E-posta adresi veya şifre yanlış.",
+    "generic": "Giriş yapılamadı. Lütfen tekrar deneyin.",
+
+    "mfaInvalidCode": "Doğrulama kodu yanlış.",
+    "mfaExpired": "Doğrulama süresi doldu.",
+    "mfaTooManyAttempts": "Çok fazla doğrulama denemesi yapıldı. Tekrar giriş yapın.",
+    "mfaResendFailed": "Doğrulama kodu yeniden gönderilemedi. Lütfen tekrar deneyin.",
+    "mfaGeneric": "Kimliğiniz doğrulanamadı. Lütfen tekrar deneyin."
+  },
+  "pages": {
+    "notFound": {
+      "status": "Hata 404",
+      "title": "Sayfa bulunamadı",
+      "description": "Aradığınız sayfa mevcut değil veya taşınmış olabilir.",
+      "action": "Ana sayfaya dön"
+    },
+
+    "forbidden": {
+      "status": "Hata 403",
+      "title": "Erişim reddedildi",
+      "description": "Bu sayfayı görüntülemek için gerekli izne sahip değilsiniz.",
+      "action": "Ana sayfaya dön"
+    },
+
+    "serverError": {
+      "status": "Hata 500",
+      "title": "Bir şeyler ters gitti",
+      "description": "Beklenmeyen bir sunucu hatası nedeniyle isteğiniz tamamlanamadı.",
+      "action": "Tekrar dene"
+    },
+
+    "serviceUnavailable": {
+      "status": "Hata 503",
+      "title": "Hizmet geçici olarak kullanılamıyor",
+      "description": "Bu hizmet geçici olarak kullanılamıyor. Lütfen kısa süre sonra tekrar deneyin.",
+      "action": "Tekrar dene"
+    },
+
+    "offline": {
+      "status": "Çevrimdışı",
+      "title": "Çevrimdışısınız",
+      "description": "İnternet bağlantınızı kontrol edip tekrar deneyin. Bazı çevrimdışı özellikler kullanılabilir durumda olabilir.",
+      "action": "Tekrar dene"
+    }
+  }
+}

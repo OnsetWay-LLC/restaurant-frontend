@@ -1,0 +1,30 @@
+{
+  "name": "@onsetway/auth",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./components": "./src/components/index.ts",
+    "./pages": "./src/pages/index.ts",
+    "./schemas": "./src/schemas/index.ts",
+    "./types": "./src/types/index.ts"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.0.0",
+    "@onsetway/brand": "*",
+    "@onsetway/design-tokens": "*",
+    "@onsetway/i18n": "*",
+    "@onsetway/ui": "*",
+    "@onsetway/api-client": "*",
+    "lucide-react": "^0.468.0",
+    "qrcode.react": "^4.2.0",
+    "react-hook-form": "^7.0.0",
+    "react-router-dom": "^7.0.0",
+    "zod": "^4.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

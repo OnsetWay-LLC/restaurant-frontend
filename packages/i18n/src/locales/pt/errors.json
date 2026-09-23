@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "invalidCredentials": "O endereço de e-mail ou a palavra-passe estão incorretos.",
+    "generic": "Não foi possível iniciar sessão. Tente novamente.",
+
+    "mfaInvalidCode": "O código de verificação está incorreto.",
+    "mfaExpired": "A verificação expirou.",
+    "mfaTooManyAttempts": "Demasiadas tentativas de verificação. Inicie sessão novamente.",
+    "mfaResendFailed": "Não foi possível reenviar o código de verificação. Tente novamente.",
+    "mfaGeneric": "Não foi possível verificar a sua identidade. Tente novamente."
+  },
+  "pages": {
+  "notFound": {
+    "status": "Erro 404",
+    "title": "Página não encontrada",
+    "description": "A página que procura não existe ou pode ter sido movida.",
+    "action": "Ir para o início"
+  },
+
+  "forbidden": {
+    "status": "Erro 403",
+    "title": "Acesso negado",
+    "description": "Não tem permissão para visualizar esta página.",
+    "action": "Ir para o início"
+  },
+
+  "serverError": {
+    "status": "Erro 500",
+    "title": "Algo correu mal",
+    "description": "Não foi possível concluir o pedido devido a um erro inesperado do servidor.",
+    "action": "Tentar novamente"
+  },
+
+  "serviceUnavailable": {
+    "status": "Erro 503",
+    "title": "Serviço temporariamente indisponível",
+    "description": "Este serviço está temporariamente indisponível. Tente novamente dentro de alguns instantes.",
+    "action": "Tentar novamente"
+  },
+
+  "offline": {
+    "status": "Offline",
+    "title": "Está offline",
+    "description": "Verifique a ligação à Internet e tente novamente. Algumas funcionalidades offline podem continuar disponíveis.",
+    "action": "Tentar novamente"
+  }
+}
+}

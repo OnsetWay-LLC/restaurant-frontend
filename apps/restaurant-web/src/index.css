@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Molle:ital@1&display=swap");
+@import "@onsetway/design-tokens/theme.css";
+
+
+
+@source "../../../packages/ui/src";
+@source "../../../packages/auth/src";
+
+@source "../../../packages/error-pages/src";
+@keyframes auth-mark-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-auth-mark-spin {
+  animation: auth-mark-spin 50s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-auth-mark-spin {
+    animation: none;
+  }
+}

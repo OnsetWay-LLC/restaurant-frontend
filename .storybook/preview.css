@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@import "@onsetway/design-tokens/theme.css";
+
+/*
+ * Scan shared UI components.
+ */
+@source "../packages/ui/src";
+
+/*
+ * Scan Storybook decorators/config components.
+ */
+@source ".";
+@source "../apps/*/src";

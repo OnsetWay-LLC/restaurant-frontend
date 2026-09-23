@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "invalidCredentials": "L'indirizzo email o la password non sono corretti.",
+    "generic": "Impossibile accedere. Riprova.",
+
+    "mfaInvalidCode": "Il codice di verifica non è corretto.",
+    "mfaExpired": "La verifica è scaduta.",
+    "mfaTooManyAttempts": "Troppi tentativi di verifica. Accedi nuovamente.",
+    "mfaResendFailed": "Impossibile inviare nuovamente il codice di verifica. Riprova.",
+    "mfaGeneric": "Impossibile verificare la tua identità. Riprova."
+  },
+  "pages": {
+  "notFound": {
+    "status": "Errore 404",
+    "title": "Pagina non trovata",
+    "description": "La pagina che stai cercando non esiste o potrebbe essere stata spostata.",
+    "action": "Vai alla home"
+  },
+
+  "forbidden": {
+    "status": "Errore 403",
+    "title": "Accesso negato",
+    "description": "Non hai l'autorizzazione per visualizzare questa pagina.",
+    "action": "Vai alla home"
+  },
+
+  "serverError": {
+    "status": "Errore 500",
+    "title": "Qualcosa è andato storto",
+    "description": "Non è stato possibile completare la richiesta a causa di un errore imprevisto del server.",
+    "action": "Riprova"
+  },
+
+  "serviceUnavailable": {
+    "status": "Errore 503",
+    "title": "Servizio temporaneamente non disponibile",
+    "description": "Questo servizio è temporaneamente non disponibile. Riprova tra poco.",
+    "action": "Riprova"
+  },
+
+  "offline": {
+    "status": "Offline",
+    "title": "Sei offline",
+    "description": "Controlla la connessione Internet e riprova. Alcune funzionalità offline potrebbero essere ancora disponibili.",
+    "action": "Riprova"
+  }
+}
+}

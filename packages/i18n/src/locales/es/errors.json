@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "invalidCredentials": "El correo electrónico o la contraseña son incorrectos.",
+    "generic": "No se pudo iniciar sesión. Inténtalo de nuevo.",
+
+    "mfaInvalidCode": "El código de verificación es incorrecto.",
+    "mfaExpired": "La verificación ha caducado.",
+    "mfaTooManyAttempts": "Demasiados intentos de verificación. Inicia sesión nuevamente.",
+    "mfaResendFailed": "No se pudo reenviar el código de verificación. Inténtalo de nuevo.",
+    "mfaGeneric": "No se ,pudo verificar tu identidad. Inténtalo de nuevo."
+  },
+  "pages": {
+  "notFound": {
+    "status": "Error 404",
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o puede haber sido movida.",
+    "action": "Ir al inicio"
+  },
+
+  "forbidden": {
+    "status": "Error 403",
+    "title": "Acceso denegado",
+    "description": "No tienes permiso para ver esta página.",
+    "action": "Ir al inicio"
+  },
+
+  "serverError": {
+    "status": "Error 500",
+    "title": "Algo salió mal",
+    "description": "No pudimos completar tu solicitud debido a un error inesperado del servidor.",
+    "action": "Intentar de nuevo"
+  },
+
+  "serviceUnavailable": {
+    "status": "Error 503",
+    "title": "Servicio temporalmente no disponible",
+    "description": "Este servicio no está disponible temporalmente. Inténtalo de nuevo en unos momentos.",
+    "action": "Intentar de nuevo"
+  },
+
+  "offline": {
+    "status": "Sin conexión",
+    "title": "Estás sin conexión",
+    "description": "Comprueba tu conexión a Internet e inténtalo de nuevo. Algunas funciones sin conexión pueden seguir disponibles.",
+    "action": "Intentar de nuevo"
+  }
+}
+}

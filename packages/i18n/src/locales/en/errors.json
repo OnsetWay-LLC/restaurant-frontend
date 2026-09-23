@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "invalidCredentials": "The email or password is incorrect.",
+    "generic": "We couldn't sign you in. Please try again.",
+
+    "mfaInvalidCode": "The verification code is incorrect.",
+    "mfaExpired": "The verification challenge has expired.",
+    "mfaTooManyAttempts": "Too many verification attempts. Sign in again.",
+    "mfaResendFailed": "We couldn't resend the verification code. Please try again.",
+    "mfaGeneric": "We couldn't verify your identity. Please try again."
+  },
+  "pages": {
+  "notFound": {
+    "status": "Error 404",
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or may have been moved.",
+    "action": "Go to home"
+  },
+
+  "forbidden": {
+    "status": "Error 403",
+    "title": "Access denied",
+    "description": "You don't have permission to view this page.",
+    "action": "Go to home"
+  },
+
+  "serverError": {
+    "status": "Error 500",
+    "title": "Something went wrong",
+    "description": "We couldn't complete your request because of an unexpected server error.",
+    "action": "Try again"
+  },
+
+  "serviceUnavailable": {
+    "status": "Error 503",
+    "title": "Service temporarily unavailable",
+    "description": "This service is temporarily unavailable. Please try again shortly.",
+    "action": "Try again"
+  },
+
+  "offline": {
+    "status": "Offline",
+    "title": "You're offline",
+    "description": "Check your internet connection and try again. Some offline features may still be available.",
+    "action": "Try again"
+  }
+}
+}

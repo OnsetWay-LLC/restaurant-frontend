@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "invalidCredentials": "L’adresse e-mail ou le mot de passe est incorrect.",
+    "generic": "Impossible de vous connecter. Veuillez réessayer.",
+
+    "mfaInvalidCode": "Le code de vérification est incorrect.",
+    "mfaExpired": "La vérification a expiré.",
+    "mfaTooManyAttempts": "Trop de tentatives de vérification. Connectez-vous à nouveau.",
+    "mfaResendFailed": "Impossible de renvoyer le code de vérification. Veuillez réessayer.",
+    "mfaGeneric": "Impossible de vérifier votre identité. Veuillez réessayer."
+  },
+  "pages": {
+  "notFound": {
+    "status": "Erreur 404",
+    "title": "Page introuvable",
+    "description": "La page que vous recherchez n'existe pas ou a peut-être été déplacée.",
+    "action": "Retour à l'accueil"
+  },
+
+  "forbidden": {
+    "status": "Erreur 403",
+    "title": "Accès refusé",
+    "description": "Vous n'avez pas l'autorisation d'afficher cette page.",
+    "action": "Retour à l'accueil"
+  },
+
+  "serverError": {
+    "status": "Erreur 500",
+    "title": "Une erreur s'est produite",
+    "description": "Votre demande n'a pas pu être traitée en raison d'une erreur serveur inattendue.",
+    "action": "Réessayer"
+  },
+
+  "serviceUnavailable": {
+    "status": "Erreur 503",
+    "title": "Service temporairement indisponible",
+    "description": "Ce service est temporairement indisponible. Veuillez réessayer dans quelques instants.",
+    "action": "Réessayer"
+  },
+
+  "offline": {
+    "status": "Hors ligne",
+    "title": "Vous êtes hors ligne",
+    "description": "Vérifiez votre connexion Internet et réessayez. Certaines fonctionnalités hors ligne peuvent rester disponibles.",
+    "action": "Réessayer"
+  }
+}
+}

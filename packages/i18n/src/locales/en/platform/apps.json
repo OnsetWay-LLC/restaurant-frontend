@@ -1,0 +1,30 @@
+{
+  "page": {
+    "eyebrow": "Applications",
+    "title": "Choose an application",
+    "description": "Select the application you want to continue with. Only applications available to your account will be shown.",
+    "availableCount_one": "{{count}} application available",
+    "availableCount_other": "{{count}} applications available"
+  },
+  "applications": {
+    "restaurant": {
+      "title": "Restaurant Management",
+      "description": "Manage operations, branches, inventory, employees, reports, and administration."
+    },
+    "pos": {
+      "title": "Point of Sale",
+      "description": "Handle sales, orders, payments, cashier operations, and daily transactions."
+    },
+    "kds": {
+      "title": "Kitchen Display",
+      "description": "Follow kitchen orders, preparation queues, stations, and order progress."
+    },
+    "customer": {
+      "title": "Customer Experience",
+      "description": "Access customer-facing ordering and restaurant services."
+    }
+  },
+  "actions": {
+    "open": "Open {{application}}"
+  }
+}

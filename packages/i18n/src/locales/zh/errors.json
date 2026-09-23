@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "invalidCredentials": "电子邮箱或密码不正确。",
+    "generic": "无法登录，请重试。",
+
+    "mfaInvalidCode": "验证码不正确。",
+    "mfaExpired": "验证已过期。",
+    "mfaTooManyAttempts": "验证尝试次数过多，请重新登录。",
+    "mfaResendFailed": "无法重新发送验证码，请重试。",
+    "mfaGeneric": "无法验证您的身份，请重试。"
+  },
+  "pages": {
+  "notFound": {
+    "status": "错误 404",
+    "title": "找不到页面",
+    "description": "您访问的页面不存在，或可能已被移动。",
+    "action": "返回首页"
+  },
+
+  "forbidden": {
+    "status": "错误 403",
+    "title": "拒绝访问",
+    "description": "您没有权限查看此页面。",
+    "action": "返回首页"
+  },
+
+  "serverError": {
+    "status": "错误 500",
+    "title": "出现了问题",
+    "description": "由于服务器发生意外错误，无法完成您的请求。",
+    "action": "重试"
+  },
+
+  "serviceUnavailable": {
+    "status": "错误 503",
+    "title": "服务暂时不可用",
+    "description": "此服务暂时不可用，请稍后重试。",
+    "action": "重试"
+  },
+
+  "offline": {
+    "status": "离线",
+    "title": "您当前处于离线状态",
+    "description": "请检查网络连接后重试。部分离线功能可能仍然可以使用。",
+    "action": "重试"
+  }
+}
+}
