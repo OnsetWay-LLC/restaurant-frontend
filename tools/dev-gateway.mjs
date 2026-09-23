@@ -1,6 +1,36 @@
 import http from "node:http";
 
+import os from "node:os";
+
 import httpProxy from "http-proxy";
+
+/*
+ * ==========================================
+ * LOCAL ENVIRONMENT
+ * ==========================================
+ *
+ * Machine-specific values come from the
+ * git-ignored root .env.local (see
+ * .env.example). Already-exported shell
+ * variables win, then .env.local, then .env.
+ */
+for (const file of [
+  ".env.local",
+  ".env",
+]) {
+  try {
+    process.loadEnvFile(
+      new URL(
+        `../${file}`,
+        import.meta.url,
+      ),
+    );
+  } catch {
+    /*
+     * Optional file.
+     */
+  }
+}
 
 const GATEWAY_HOST =
   "0.0.0.0";
@@ -30,8 +60,33 @@ const TARGETS = {
     "http://127.0.0.1:5177",
 
   backend:
-    "http://192.168.1.226:3000",
+    process.env
+      .ONSETWAY_DEV_BACKEND_URL ||
+    "http://localhost:3000",
 };
+
+/*
+ * ==========================================
+ * LAN ADDRESSES (startup banner only)
+ * ==========================================
+ */
+function getNetworkAddresses() {
+  return Object.values(
+    os.networkInterfaces(),
+  )
+    .flat()
+    .filter(
+      (address) =>
+        address &&
+        address.family ===
+          "IPv4" &&
+        !address.internal,
+    )
+    .map(
+      (address) =>
+        address.address,
+    );
+}
 
 const proxy =
   httpProxy.createProxyServer({
@@ -259,7 +314,10 @@ server.listen(
         "Onsetway Development Gateway",
         "────────────────────────────────────",
         `Local:   http://localhost:${GATEWAY_PORT}`,
-        `Network: http://192.168.1.246:${GATEWAY_PORT}`,
+        ...getNetworkAddresses().map(
+          (address) =>
+            `Network: http://${address}:${GATEWAY_PORT}`,
+        ),
         "",
         "Routes:",
         "/                    → platform-web :5173",
@@ -272,7 +330,7 @@ server.listen(
         "/apps/pos/*          → pos-web :5175",
         "/apps/kds/*          → kds-web :5176",
         "/apps/customer/*     → customer-web :5177",
-        "/api/*               → backend :3000",
+        `/api/*               → ${TARGETS.backend}`,
         "",
       ].join(
         "\n",

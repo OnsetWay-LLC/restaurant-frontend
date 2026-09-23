@@ -4,11 +4,6 @@ import {
 } from "react";
 
 import {
-  installPhase8DebugProbe,
-} from "./dev/phase8-debug";
-
-
-import {
   createRoot,
 } from "react-dom/client";
 
@@ -54,11 +49,10 @@ async function bootstrap() {
   configureApiClient(
     APP_API_CONFIG,
   );
-configureApiClientAuthBridge(
-  AUTH_API_CLIENT_BRIDGE,
-);
+  configureApiClientAuthBridge(
+    AUTH_API_CLIENT_BRIDGE,
+  );
 
-installPhase8DebugProbe();
   /*
    * ==========================================
    * THEME

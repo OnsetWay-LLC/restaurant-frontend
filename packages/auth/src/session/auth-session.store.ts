@@ -19,8 +19,8 @@ import type {
  * All staff applications must be opened
  * through the same public origin:
  *
- * Development:
- * http://192.168.1.226:8080
+ * Development (tools/dev-gateway.mjs):
+ * http://<dev-machine>:8080
  *
  * Production:
  * https://app.onsetway.com

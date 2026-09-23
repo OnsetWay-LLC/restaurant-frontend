@@ -4,57 +4,21 @@ import react from "@vitejs/plugin-react";
 
 import tailwindcss from "@tailwindcss/vite";
 
-export default defineConfig(({ mode }) => {
-  const gatewayMode = mode === "gateway";
+import { createDevServerOptions } from "../../tools/vite/dev-server.mts";
 
-  return {
-    plugins: [react(), tailwindcss()],
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), tailwindcss()],
 
-    /*
-     * Production URL:
-     *
-     * /apps/restaurant/
-     */
-    base: "/apps/kds/",
+  /*
+   * Production URL:
+   *
+   * /apps/kds/
+   */
+  base: "/apps/kds/",
 
-    server: {
-      host: "0.0.0.0",
-
-      port: 5176,
-
-      strictPort: true,
-
-      /*
-       * Direct development:
-       *
-       * localhost:5176/api/*
-       *        ↓
-       * Backend
-       */
-      proxy: {
-        "/api": {
-          target: "http://192.168.1.226:3000",
-
-          changeOrigin: true,
-        },
-      },
-
-      /*
-       * Integration mode through:
-       *
-       * http://192.168.1.226:8080
-       */
-      ...(gatewayMode
-        ? {
-            ws: {
-              host: "192.168.1.246",
-
-              clientPort: 8080,
-
-              path: "/__vite_ws/kds",
-            },
-          }
-        : {}),
-    },
-  };
-});
+  server: createDevServerOptions({
+    app: "kds",
+    port: 5176,
+    mode,
+  }),
+}));
