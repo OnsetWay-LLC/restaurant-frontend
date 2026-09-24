@@ -22,20 +22,3 @@ export type MfaCodeFormValues =
   z.infer<
     typeof mfaCodeSchema
   >;
-
-export const recoveryCodeSchema =
-  z.object({
-    recoveryCode:
-      z
-        .string()
-        .trim()
-        .min(
-          1,
-          "auth.recoveryCodeRequired",
-        ),
-  });
-
-export type RecoveryCodeFormValues =
-  z.infer<
-    typeof recoveryCodeSchema
-  >;

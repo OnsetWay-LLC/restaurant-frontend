@@ -22,10 +22,8 @@ export type {
 } from "./reset-password.schema";
 export {
   mfaCodeSchema,
-  recoveryCodeSchema,
 } from "./mfa.schema";
 
 export type {
   MfaCodeFormValues,
-  RecoveryCodeFormValues,
 } from "./mfa.schema";

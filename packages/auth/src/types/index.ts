@@ -97,23 +97,10 @@ export type {
 
 /*
  * ==========================================
- * LEGACY MFA
- * ==========================================
- *
- * Temporary only.
- *
- * Will be removed when old
- * TOTP / Challenge pages are deleted.
- */
-export type {
-  MfaMethod,
-} from "./mfa.types";
-export * from "./forgot-password.types";
-/*
- * ==========================================
  * FORGOT PASSWORD
  * ==========================================
  */
+export * from "./forgot-password.types";
 
 
 /*

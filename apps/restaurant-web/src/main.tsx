@@ -116,7 +116,7 @@ async function bootstrap() {
     initialLanguage,
 
     initialNamespaces: [
-      "restaurant/auth",
+      "restaurant/common",
       "validation",
       "errors",
     ],
