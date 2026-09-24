@@ -1,28 +1,11 @@
+import {
+  toApiError,
+} from "@onsetway/api-client";
+
 import type {
   AuthApiError,
   AuthErrorCode,
 } from "../types";
-
-/*
- * ==========================================
- * INTERNAL HELPERS
- * ==========================================
- */
-
-function isRecord(
-  value:
-    unknown,
-): value is Record<
-  string,
-  unknown
-> {
-  return (
-    typeof value ===
-      "object" &&
-    value !==
-      null
-  );
-}
 
 /*
  * Backend error codes we currently know
@@ -83,19 +66,22 @@ function toAuthErrorCode(
  * MAP API ERROR
  * ==========================================
  *
- * We intentionally accept unknown here.
- *
- * UI should never need to understand
- * Axios-specific error structures.
+ * Built on the shared ApiError shape from
+ * @onsetway/api-client, then narrowed to
+ * the codes the Auth Contract defines.
  */
 export function mapAuthApiError(
   error:
     unknown,
 ): AuthApiError {
-  if (
-    !isRecord(
+  const apiError =
+    toApiError(
       error,
-    )
+    );
+
+  if (
+    apiError.kind ===
+    "unknown"
   ) {
     return {
       status:
@@ -107,16 +93,12 @@ export function mapAuthApiError(
   }
 
   /*
-   * Axios network errors normally
-   * have no response object.
+   * No response: offline, server down,
+   * timeout.
    */
-  const response =
-    error.response;
-
   if (
-    !isRecord(
-      response,
-    )
+    apiError.kind ===
+    "network"
   ) {
     return {
       status:
@@ -126,29 +108,19 @@ export function mapAuthApiError(
         "NETWORK_ERROR",
 
       message:
-        typeof error.message ===
-          "string"
-          ? error.message
-          : undefined,
+        apiError.message,
     };
   }
 
   const status =
-    typeof response.status ===
-      "number"
-      ? response.status
-      : null;
+    apiError.status;
 
   const data =
-    isRecord(
-      response.data,
-    )
-      ? response.data
-      : {};
+    apiError.data;
 
   let code =
     toAuthErrorCode(
-      data.code,
+      apiError.code,
     );
 
   /*

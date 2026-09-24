@@ -7,69 +7,141 @@ import {
   ForgotPasswordPage,
   LoginPage,
   MfaVerifyPage,
+  RedirectIfAuthenticated,
+  RequireAuth,
   ResetPasswordPage,
 } from "@onsetway/auth";
+
+import {
+  NotFoundPage,
+  RouteErrorPage,
+} from "@onsetway/error-pages";
+
+import {
+  AccountSecurityPage,
+} from "../../pages/AccountSecurityPage";
 
 import {
   AppLauncherPage,
 } from "../../pages/AppLauncherPage";
 
+/*
+ * ==========================================
+ * PLATFORM ROUTES
+ * ==========================================
+ *
+ * Public:
+ *   /forgot-password, /reset-password
+ *   (always reachable — a reset link may be
+ *   opened on a shared, signed-in device)
+ *
+ * Guest only (signed in → /apps):
+ *   /login, /mfa
+ *
+ * Signed in only (else → /login?returnTo=):
+ *   /apps, /account/security
+ */
+const PLATFORM_HOME_HREF =
+  "/apps";
+
 export const platformRouter =
   createBrowserRouter([
     {
-      path:
-        "/",
-
-      element: (
-        <Navigate
-          to="/login"
-          replace
+      errorElement: (
+        <RouteErrorPage
+          homeHref={
+            PLATFORM_HOME_HREF
+          }
         />
       ),
-    },
 
-    {
-      path:
-        "/login",
+      children: [
+        {
+          path:
+            "/",
 
-      element: (
-        <LoginPage />
-      ),
-    },
+          element: (
+            <Navigate
+              to="/login"
+              replace
+            />
+          ),
+        },
 
-    {
-      path:
-        "/forgot-password",
+        {
+          path:
+            "/login",
 
-      element: (
-        <ForgotPasswordPage />
-      ),
-    },
+          element: (
+            <RedirectIfAuthenticated>
+              <LoginPage />
+            </RedirectIfAuthenticated>
+          ),
+        },
 
-    {
-      path:
-        "/reset-password",
+        {
+          path:
+            "/forgot-password",
 
-      element: (
-        <ResetPasswordPage />
-      ),
-    },
+          element: (
+            <ForgotPasswordPage />
+          ),
+        },
 
-    {
-      path:
-        "/mfa",
+        {
+          path:
+            "/reset-password",
 
-      element: (
-        <MfaVerifyPage />
-      ),
-    },
+          element: (
+            <ResetPasswordPage />
+          ),
+        },
 
-    {
-      path:
-        "/apps",
+        {
+          path:
+            "/mfa",
 
-      element: (
-        <AppLauncherPage />
-      ),
+          element: (
+            <RedirectIfAuthenticated>
+              <MfaVerifyPage />
+            </RedirectIfAuthenticated>
+          ),
+        },
+
+        {
+          path:
+            "/apps",
+
+          element: (
+            <RequireAuth>
+              <AppLauncherPage />
+            </RequireAuth>
+          ),
+        },
+
+        {
+          path:
+            "/account/security",
+
+          element: (
+            <RequireAuth>
+              <AccountSecurityPage />
+            </RequireAuth>
+          ),
+        },
+
+        {
+          path:
+            "*",
+
+          element: (
+            <NotFoundPage
+              homeHref={
+                PLATFORM_HOME_HREF
+              }
+            />
+          ),
+        },
+      ],
     },
   ]);

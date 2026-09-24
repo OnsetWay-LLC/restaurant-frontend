@@ -24,9 +24,11 @@ function httpError(
 }
 
 describe("mapAuthApiError", () => {
-  it("maps a missing response to NETWORK_ERROR", () => {
+  it("maps an Axios error without response to NETWORK_ERROR", () => {
     expect(
       mapAuthApiError({
+        isAxiosError:
+          true,
         message:
           "Network Error",
       }),
@@ -35,6 +37,14 @@ describe("mapAuthApiError", () => {
       code: "NETWORK_ERROR",
       message: "Network Error",
     });
+  });
+
+  it("does not mistake a programming error for a network error", () => {
+    expect(
+      mapAuthApiError(
+        new Error("API client is not configured."),
+      ).code,
+    ).toBe("UNKNOWN");
   });
 
   it("keeps known contract codes and extra fields", () => {

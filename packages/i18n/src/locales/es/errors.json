@@ -10,39 +10,50 @@
     "mfaGeneric": "No se ,pudo verificar tu identidad. Inténtalo de nuevo."
   },
   "pages": {
-  "notFound": {
-    "status": "Error 404",
-    "title": "Página no encontrada",
-    "description": "La página que buscas no existe o puede haber sido movida.",
-    "action": "Ir al inicio"
-  },
-
-  "forbidden": {
-    "status": "Error 403",
-    "title": "Acceso denegado",
-    "description": "No tienes permiso para ver esta página.",
-    "action": "Ir al inicio"
-  },
-
-  "serverError": {
-    "status": "Error 500",
-    "title": "Algo salió mal",
-    "description": "No pudimos completar tu solicitud debido a un error inesperado del servidor.",
-    "action": "Intentar de nuevo"
-  },
-
-  "serviceUnavailable": {
-    "status": "Error 503",
-    "title": "Servicio temporalmente no disponible",
-    "description": "Este servicio no está disponible temporalmente. Inténtalo de nuevo en unos momentos.",
-    "action": "Intentar de nuevo"
-  },
-
-  "offline": {
-    "status": "Sin conexión",
-    "title": "Estás sin conexión",
-    "description": "Comprueba tu conexión a Internet e inténtalo de nuevo. Algunas funciones sin conexión pueden seguir disponibles.",
-    "action": "Intentar de nuevo"
+    "notFound": {
+      "badge": "Página no encontrada",
+      "title": "No encontramos esta página",
+      "description": "Es posible que el enlace no sea correcto o que la página se haya movido o eliminado. Revisa la dirección o vuelve a la página de inicio."
+    },
+    "forbidden": {
+      "badge": "Acceso denegado",
+      "title": "No tienes permiso para ver esta página",
+      "description": "Tu cuenta no incluye acceso a esta página. Si crees que es un error, pide a tu administrador que actualice tus permisos."
+    },
+    "noAppAccess": {
+      "badge": "Sin acceso",
+      "title": "Esta aplicación no está disponible para tu cuenta",
+      "description": "Tu cuenta no tiene acceso a Onsetway {{application}}. Abre una de tus aplicaciones disponibles o solicita acceso a tu administrador."
+    },
+    "serverError": {
+      "badge": "Algo salió mal",
+      "title": "No pudimos completar tu solicitud",
+      "description": "Se produjo un error inesperado por nuestra parte. Inténtalo de nuevo. Si el problema continúa, comparte la referencia de abajo con el equipo de soporte."
+    },
+    "serviceUnavailable": {
+      "badge": "No disponible temporalmente",
+      "title": "Volveremos en breve",
+      "description": "El servicio no está disponible temporalmente, posiblemente por mantenimiento. Inténtalo de nuevo en unos minutos."
+    },
+    "offline": {
+      "badge": "Sin conexión",
+      "title": "No hay conexión a internet",
+      "description": "Revisa tu conexión de red. Volveremos a conectarnos automáticamente en cuanto recuperes la conexión."
+    },
+    "actions": {
+      "goHome": "Ir al inicio",
+      "goBack": "Volver",
+      "tryAgain": "Intentar de nuevo",
+      "switchApp": "Cambiar de aplicación",
+      "goToApps": "Ir a mis aplicaciones",
+      "signOut": "Cerrar sesión"
+    },
+    "reference": {
+      "label": "Referencia",
+      "copy": "Copiar referencia",
+      "copied": "Copiado"
+    },
+    "helpLine": "¿Necesitas ayuda? Contacta con el administrador del sistema.",
+    "loading": "Cargando…"
   }
-}
 }

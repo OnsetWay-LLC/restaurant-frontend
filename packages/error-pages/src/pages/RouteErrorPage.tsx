@@ -3,92 +3,76 @@ import {
   useRouteError,
 } from "react-router-dom";
 
+import {
+  ErrorPage,
+} from "../components/ErrorPage";
+
 import type {
   ErrorPageBaseProps,
 } from "../components/ErrorPageLayout";
 
-import {
-  ForbiddenPage,
-} from "./ForbiddenPage";
+import type {
+  ErrorPageKind,
+} from "../error-page-catalog";
 
 import {
-  NotFoundPage,
-} from "./NotFoundPage";
+  errorPageKindFromError,
+  errorReferenceFromError,
+} from "../error-page-kind";
 
-import {
-  ServerErrorPage,
-} from "./ServerErrorPage";
-
-import {
-  ServiceUnavailablePage,
-} from "./ServiceUnavailablePage";
-
-export function RouteErrorPage({
-  homePath =
-    "/",
-
-  productLabel =
-    "Platform",
-}: ErrorPageBaseProps) {
+/*
+ * ==========================================
+ * ROUTE ERROR PAGE
+ * ==========================================
+ *
+ * React Router `errorElement`. Turns whatever
+ * a route threw into the matching unified
+ * error page.
+ */
+export function RouteErrorPage(
+  props: ErrorPageBaseProps,
+) {
   const error =
     useRouteError();
+
+  let kind: ErrorPageKind;
+
+  let reference: string | null;
 
   if (
     isRouteErrorResponse(
       error,
     )
   ) {
-    if (
-      error.status ===
-      403
-    ) {
-      return (
-        <ForbiddenPage
-          homePath={
-            homePath
-          }
-          productLabel={
-            productLabel
-          }
-        />
-      );
-    }
+    kind =
+      error.status === 404
+        ? "notFound"
+        : error.status === 403
+          ? "forbidden"
+          : error.status === 503
+            ? "serviceUnavailable"
+            : "serverError";
 
-    if (
-      error.status ===
-      404
-    ) {
-      return (
-        <NotFoundPage
-          homePath={
-            homePath
-          }
-          productLabel={
-            productLabel
-          }
-        />
+    reference =
+      `HTTP_${error.status}`;
+  } else {
+    kind =
+      errorPageKindFromError(
+        error,
       );
-    }
 
-    if (
-      error.status ===
-      503
-    ) {
-      return (
-        <ServiceUnavailablePage
-          productLabel={
-            productLabel
-          }
-        />
-      );
-    }
+    reference =
+      errorReferenceFromError(
+        error,
+      ) ??
+      "UNEXPECTED_ERROR";
   }
 
   return (
-    <ServerErrorPage
-      productLabel={
-        productLabel
-      }
+    <ErrorPage
+      kind={kind}
+      reference={reference}
+      {...props}
     />
   );
 }

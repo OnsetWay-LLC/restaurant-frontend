@@ -1,72 +1,24 @@
 import {
-  FileQuestion,
-} from "lucide-react";
+  ErrorPage,
+} from "../components/ErrorPage";
 
-import {
-  Link,
-} from "react-router-dom";
-
-import {
-  useTranslation,
-} from "@onsetway/i18n";
-
-import {
-  ErrorPageLayout,
-  errorPrimaryActionClassName,
-  type ErrorPageBaseProps,
+import type {
+  ErrorPageBaseProps,
 } from "../components/ErrorPageLayout";
 
-export function NotFoundPage({
-  homePath =
-    "/",
-
-  productLabel =
-    "Platform",
-}: ErrorPageBaseProps) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "errors",
-    );
-
+/*
+ * notFound — see ERROR_PAGE_CATALOG.
+ */
+export function NotFoundPage(
+  props: ErrorPageBaseProps & {
+    onRetry?: () => void;
+    reference?: string | null;
+  },
+) {
   return (
-    <ErrorPageLayout
-      statusLabel={
-        t(
-          "pages.notFound.status",
-        )
-      }
-      title={
-        t(
-          "pages.notFound.title",
-        )
-      }
-      description={
-        t(
-          "pages.notFound.description",
-        )
-      }
-      icon={
-        FileQuestion
-      }
-      productLabel={
-        productLabel
-      }
-      actions={
-        <Link
-          to={
-            homePath
-          }
-          className={
-            errorPrimaryActionClassName
-          }
-        >
-          {t(
-            "pages.notFound.action",
-          )}
-        </Link>
-      }
+    <ErrorPage
+      kind="notFound"
+      {...props}
     />
   );
 }

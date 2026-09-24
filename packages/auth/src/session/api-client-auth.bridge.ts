@@ -13,8 +13,20 @@ import {
 } from "./auth-session.store";
 
 import {
+  clearPendingMfaChallenge,
+} from "./pending-mfa";
+
+import {
+  redirectToLogin,
+} from "./redirect-to-login";
+
+import {
   refreshAuthSession,
 } from "./refresh-auth-session";
+
+import {
+  getCurrentReturnTo,
+} from "./return-to";
 
 /*
  * ==========================================
@@ -225,38 +237,34 @@ export const AUTH_API_CLIENT_BRIDGE:
       }
     },
 
+    /*
+     * 401 + SEC_SESSION_REVOKED:
+     * the Backend ended this session (e.g.
+     * logout-all from another device).
+     * A refresh can never succeed.
+     */
+    isTerminalAuthError(
+      error,
+    ) {
+      return (
+        error.code ===
+        "SEC_SESSION_REVOKED"
+      );
+    },
+
     onAuthenticationFailure() {
+      clearPendingMfaChallenge();
+
       clearAuthSession();
 
-      if (
-        typeof window ===
-        "undefined"
-      ) {
-        return;
-      }
-
       /*
-       * Avoid redirect loop.
+       * Central Auth always lives at /login
+       * (platform-web). Come back to the
+       * current page after signing in again.
        */
-      if (
-        window.location
-          .pathname ===
-        "/login"
-      ) {
-        return;
-      }
-
-      /*
-       * Central Auth always lives here:
-       *
-       * Development:
-       * http://IP:8080/login
-       *
-       * Production:
-       * https://app.onsetway.com/login
-       */
-      window.location.replace(
-        "/login",
-      );
+      redirectToLogin({
+        returnTo:
+          getCurrentReturnTo(),
+      });
     },
   };

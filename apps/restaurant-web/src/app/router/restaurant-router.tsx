@@ -3,6 +3,15 @@ import {
 } from "react-router-dom";
 
 import {
+  RequireAuth,
+} from "@onsetway/auth";
+
+import {
+  NotFoundPage,
+  RouteErrorPage,
+} from "@onsetway/error-pages";
+
+import {
   RestaurantShellRoute,
 } from "./RestaurantShellRoute";
 
@@ -10,46 +19,46 @@ import {
   RoutePlaceholderPage,
 } from "./RoutePlaceholderPage";
 
-
-
 import {
-  ForbiddenPage,
-  NotFoundPage,
-  OfflinePage,
-  RouteErrorPage,
-  ServerErrorPage,
-  ServiceUnavailablePage,
-} from "@onsetway/error-pages";
+  ErrorPreviewPage,
+} from "./ErrorPreviewPage";
 
 /*
  * ==========================================
- * RESTAURANT APP ERROR PAGE CONFIG
+ * RESTAURANT ERROR PAGE CONFIG
  * ==========================================
  *
- * هاي القيم خاصة بـrestaurant-web.
+ * The unified error pages come from
+ * @onsetway/error-pages. Each app only
+ * supplies its product label and home.
  *
- * الـError Pages نفسها موجودة داخل:
- *
- * @onsetway/error-pages
- *
- * لكن كل App بتقرر:
- *
- * - productLabel
- * - homePath
- *
- * لاحقًا:
- *
- * POS ممكن يكون:
- * productLabel="Restaurant POS"
- *
- * KDS ممكن يكون:
- * productLabel="Restaurant KDS"
+ * homeHref is an absolute document path
+ * (the pages use plain links), so it must
+ * include the /apps/restaurant/ base.
  */
-const ERROR_PAGE_PRODUCT_LABEL =
-  "Restaurant";
+import {
+  ERROR_PAGE_HOME_HREF,
+  ERROR_PAGE_PRODUCT_LABEL,
+} from "./error-page-config";
 
-const ERROR_PAGE_HOME_PATH =
-  "/apps/restaurant";
+/*
+ * Dev-only: /__preview/errors/<kind>
+ * (not registered in production builds).
+ */
+const errorPreviewRoutes =
+  import.meta.env.DEV
+    ? [
+        {
+          path:
+            "/__preview/errors/:kind",
+
+          element: (
+            <ErrorPreviewPage />
+          ),
+        },
+      ]
+    : [];
+
 export const restaurantRouter =
   createBrowserRouter([
     /*
@@ -57,36 +66,15 @@ export const restaurantRouter =
      * GLOBAL ROUTE ERROR BOUNDARY
      * ==========================================
      *
-     * هاي Route ما إلها path.
-     *
-     * وظيفتها فقط تحتوي كل Routes التطبيق
-     * وتكون Error Boundary مشتركة إلهم.
-     *
-     * إذا صار Error داخل:
-     *
-     * Login
-     * Forgot Password
-     * Reset Password
-     * MFA
-     * Restaurant Shell
-     * أي Child Route
-     *
-     * React Router رح يرسل الخطأ إلى:
-     *
-     * RouteErrorPage
-     *
-     * ومنها:
-     *
-     * 403 → ForbiddenPage
-     * 404 → NotFoundPage
-     * 503 → ServiceUnavailablePage
-     * other → ServerErrorPage
+     * Anything thrown by a route below renders
+     * the matching unified error page
+     * (404 / 403 / 503 / 500 / offline).
      */
     {
       errorElement: (
         <RouteErrorPage
-          homePath={
-            ERROR_PAGE_HOME_PATH
+          homeHref={
+            ERROR_PAGE_HOME_HREF
           }
           productLabel={
             ERROR_PAGE_PRODUCT_LABEL
@@ -95,146 +83,28 @@ export const restaurantRouter =
       ),
 
       children: [
-       
-  
-        /*
-         * ==========================================
-         * TEMPORARY ERROR PAGE PREVIEW ROUTES
-         * ==========================================
-         *
-         * هدول فقط عشان نشوف ونختبر
-         * صفحات الأخطاء خلال التطوير.
-         *
-         * لاحقًا قبل Production النهائي
-         * ممكن نحذفهم.
-         */
-
-        /*
-         * 404 Preview
-         *
-         * URL:
-         * /__preview/errors/404
-         */
-        {
-          path:
-            "/__preview/errors/404",
-
-          element: (
-            <NotFoundPage
-              homePath={
-                ERROR_PAGE_HOME_PATH
-              }
-              productLabel={
-                ERROR_PAGE_PRODUCT_LABEL
-              }
-            />
-          ),
-        },
-
-        /*
-         * 403 Preview
-         *
-         * URL:
-         * /__preview/errors/403
-         */
-        {
-          path:
-            "/__preview/errors/403",
-
-          element: (
-            <ForbiddenPage
-              homePath={
-                ERROR_PAGE_HOME_PATH
-              }
-              productLabel={
-                ERROR_PAGE_PRODUCT_LABEL
-              }
-            />
-          ),
-        },
-
-        /*
-         * 500 Preview
-         *
-         * URL:
-         * /__preview/errors/500
-         */
-        {
-          path:
-            "/__preview/errors/500",
-
-          element: (
-            <ServerErrorPage
-              productLabel={
-                ERROR_PAGE_PRODUCT_LABEL
-              }
-            />
-          ),
-        },
-
-        /*
-         * 503 Preview
-         *
-         * URL:
-         * /__preview/errors/503
-         */
-        {
-          path:
-            "/__preview/errors/503",
-
-          element: (
-            <ServiceUnavailablePage
-              productLabel={
-                ERROR_PAGE_PRODUCT_LABEL
-              }
-            />
-          ),
-        },
-
-        /*
-         * Offline Preview
-         *
-         * URL:
-         * /__preview/errors/offline
-         */
-        {
-          path:
-            "/__preview/errors/offline",
-
-          element: (
-            <OfflinePage
-              productLabel={
-                ERROR_PAGE_PRODUCT_LABEL
-              }
-            />
-          ),
-        },
+        ...errorPreviewRoutes,
 
         /*
          * ==========================================
          * RESTAURANT APPLICATION
          * ==========================================
          *
-         * كل Routes الموجودة هون تظهر داخل:
+         * Signed-in users only
+         * (RequireAuth → /login?returnTo=...).
          *
-         * RestaurantAppShell
-         *
-         * يعني:
-         *
-         * Sidebar
-         * Header
-         * Breadcrumbs
-         * Outlet
-         *
-         * لاحقًا هاي Route نفسها رح نحميها
-         * بـ RequireAuth.
+         * Every route below renders inside the
+         * RestaurantAppShell (sidebar, header,
+         * breadcrumbs, outlet).
          */
         {
           path:
             "/",
 
           element: (
-            <RestaurantShellRoute />
+            <RequireAuth>
+              <RestaurantShellRoute />
+            </RequireAuth>
           ),
 
           children: [
@@ -1155,8 +1025,8 @@ export const restaurantRouter =
 
           element: (
             <NotFoundPage
-              homePath={
-                ERROR_PAGE_HOME_PATH
+              homeHref={
+                ERROR_PAGE_HOME_HREF
               }
               productLabel={
                 ERROR_PAGE_PRODUCT_LABEL

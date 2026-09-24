@@ -14,6 +14,7 @@ import {
 
 import {
   AUTH_API_CLIENT_BRIDGE,
+  RequireAuth,
 } from "@onsetway/auth";
 import {
   APP_API_CONFIG,
@@ -46,6 +47,12 @@ createRoot(
   )!,
 ).render(
   <StrictMode>
-    <App />
+    {/*
+      * Signed-in staff only:
+      * no session → /login?returnTo=<this app>
+      */}
+    <RequireAuth>
+      <App />
+    </RequireAuth>
   </StrictMode>,
 );

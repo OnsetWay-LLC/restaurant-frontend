@@ -18,7 +18,13 @@ import {
 
 import {
   AUTH_API_CLIENT_BRIDGE,
+  getAuthSession,
+  subscribeAuthSession,
 } from "@onsetway/auth";
+
+import {
+  clearAccessProfile,
+} from "@onsetway/access-control";
 
 import {
   initializeI18n,
@@ -55,6 +61,27 @@ async function bootstrap() {
 
   /*
    * ==========================================
+   * SESSION → ACCESS PROFILE
+   * ==========================================
+   *
+   * When the session ends (sign-out, revoked,
+   * failed refresh), drop the cached
+   * authorization profile too.
+   *
+   * Wired here because @onsetway/auth and
+   * @onsetway/access-control intentionally do
+   * not import each other.
+   */
+  subscribeAuthSession(
+    () => {
+      if (!getAuthSession()) {
+        clearAccessProfile();
+      }
+    },
+  );
+
+  /*
+   * ==========================================
    * THEME
    * ==========================================
    */
@@ -81,8 +108,15 @@ async function bootstrap() {
     await initializeI18n({
       initialLanguage,
 
+      /*
+       * errors is preloaded so the offline /
+       * error pages can render their text
+       * even when the network is gone.
+       */
       initialNamespaces: [
         "auth",
+        "validation",
+        "errors",
         "platform/apps",
       ],
     });

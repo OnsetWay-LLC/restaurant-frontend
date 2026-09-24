@@ -1,70 +1,24 @@
 import {
-  WifiOff,
-} from "lucide-react";
+  ErrorPage,
+} from "../components/ErrorPage";
 
-import {
-  useTranslation,
-} from "@onsetway/i18n";
-
-import {
-  ErrorPageLayout,
-  errorPrimaryActionClassName,
-  type ErrorPageBaseProps,
+import type {
+  ErrorPageBaseProps,
 } from "../components/ErrorPageLayout";
 
-export function OfflinePage({
-  productLabel =
-    "Platform",
-}: ErrorPageBaseProps) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "errors",
-    );
-
-  function handleRetry() {
-    window.location.reload();
-  }
-
+/*
+ * offline — see ERROR_PAGE_CATALOG.
+ */
+export function OfflinePage(
+  props: ErrorPageBaseProps & {
+    onRetry?: () => void;
+    reference?: string | null;
+  },
+) {
   return (
-    <ErrorPageLayout
-      statusLabel={
-        t(
-          "pages.offline.status",
-        )
-      }
-      title={
-        t(
-          "pages.offline.title",
-        )
-      }
-      description={
-        t(
-          "pages.offline.description",
-        )
-      }
-      icon={
-        WifiOff
-      }
-      productLabel={
-        productLabel
-      }
-      actions={
-        <button
-          type="button"
-          onClick={
-            handleRetry
-          }
-          className={
-            errorPrimaryActionClassName
-          }
-        >
-          {t(
-            "pages.offline.action",
-          )}
-        </button>
-      }
+    <ErrorPage
+      kind="offline"
+      {...props}
     />
   );
 }

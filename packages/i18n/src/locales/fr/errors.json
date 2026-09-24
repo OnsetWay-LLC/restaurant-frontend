@@ -10,39 +10,50 @@
     "mfaGeneric": "Impossible de vérifier votre identité. Veuillez réessayer."
   },
   "pages": {
-  "notFound": {
-    "status": "Erreur 404",
-    "title": "Page introuvable",
-    "description": "La page que vous recherchez n'existe pas ou a peut-être été déplacée.",
-    "action": "Retour à l'accueil"
-  },
-
-  "forbidden": {
-    "status": "Erreur 403",
-    "title": "Accès refusé",
-    "description": "Vous n'avez pas l'autorisation d'afficher cette page.",
-    "action": "Retour à l'accueil"
-  },
-
-  "serverError": {
-    "status": "Erreur 500",
-    "title": "Une erreur s'est produite",
-    "description": "Votre demande n'a pas pu être traitée en raison d'une erreur serveur inattendue.",
-    "action": "Réessayer"
-  },
-
-  "serviceUnavailable": {
-    "status": "Erreur 503",
-    "title": "Service temporairement indisponible",
-    "description": "Ce service est temporairement indisponible. Veuillez réessayer dans quelques instants.",
-    "action": "Réessayer"
-  },
-
-  "offline": {
-    "status": "Hors ligne",
-    "title": "Vous êtes hors ligne",
-    "description": "Vérifiez votre connexion Internet et réessayez. Certaines fonctionnalités hors ligne peuvent rester disponibles.",
-    "action": "Réessayer"
+    "notFound": {
+      "badge": "Page introuvable",
+      "title": "Nous ne trouvons pas cette page",
+      "description": "Le lien est peut-être incorrect, ou la page a été déplacée ou supprimée. Vérifiez l’adresse ou revenez à la page d’accueil."
+    },
+    "forbidden": {
+      "badge": "Accès refusé",
+      "title": "Vous n’avez pas l’autorisation d’afficher cette page",
+      "description": "Votre compte n’a pas accès à cette page. Si vous pensez qu’il s’agit d’une erreur, demandez à votre administrateur de mettre à jour vos autorisations."
+    },
+    "noAppAccess": {
+      "badge": "Aucun accès",
+      "title": "Cette application n’est pas disponible pour votre compte",
+      "description": "Votre compte n’a pas accès à Onsetway {{application}}. Ouvrez l’une de vos applications disponibles ou demandez l’accès à votre administrateur."
+    },
+    "serverError": {
+      "badge": "Un problème est survenu",
+      "title": "Nous n’avons pas pu traiter votre demande",
+      "description": "Une erreur inattendue s’est produite de notre côté. Veuillez réessayer. Si le problème persiste, communiquez la référence ci-dessous au support."
+    },
+    "serviceUnavailable": {
+      "badge": "Temporairement indisponible",
+      "title": "Nous revenons très vite",
+      "description": "Le service est temporairement indisponible, peut-être pour maintenance. Veuillez réessayer dans quelques minutes."
+    },
+    "offline": {
+      "badge": "Vous êtes hors ligne",
+      "title": "Aucune connexion Internet",
+      "description": "Vérifiez votre connexion réseau. Nous nous reconnecterons automatiquement dès votre retour en ligne."
+    },
+    "actions": {
+      "goHome": "Aller à l’accueil",
+      "goBack": "Retour",
+      "tryAgain": "Réessayer",
+      "switchApp": "Changer d’application",
+      "goToApps": "Accéder à mes applications",
+      "signOut": "Se déconnecter"
+    },
+    "reference": {
+      "label": "Référence",
+      "copy": "Copier la référence",
+      "copied": "Copié"
+    },
+    "helpLine": "Besoin d’aide ? Contactez votre administrateur système.",
+    "loading": "Chargement…"
   }
-}
 }

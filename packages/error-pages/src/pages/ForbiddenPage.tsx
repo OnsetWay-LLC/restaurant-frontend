@@ -1,72 +1,24 @@
 import {
-  ShieldX,
-} from "lucide-react";
+  ErrorPage,
+} from "../components/ErrorPage";
 
-import {
-  Link,
-} from "react-router-dom";
-
-import {
-  useTranslation,
-} from "@onsetway/i18n";
-
-import {
-  ErrorPageLayout,
-  errorPrimaryActionClassName,
-  type ErrorPageBaseProps,
+import type {
+  ErrorPageBaseProps,
 } from "../components/ErrorPageLayout";
 
-export function ForbiddenPage({
-  homePath =
-    "/",
-
-  productLabel =
-    "Platform",
-}: ErrorPageBaseProps) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "errors",
-    );
-
+/*
+ * forbidden — see ERROR_PAGE_CATALOG.
+ */
+export function ForbiddenPage(
+  props: ErrorPageBaseProps & {
+    onRetry?: () => void;
+    reference?: string | null;
+  },
+) {
   return (
-    <ErrorPageLayout
-      statusLabel={
-        t(
-          "pages.forbidden.status",
-        )
-      }
-      title={
-        t(
-          "pages.forbidden.title",
-        )
-      }
-      description={
-        t(
-          "pages.forbidden.description",
-        )
-      }
-      icon={
-        ShieldX
-      }
-      productLabel={
-        productLabel
-      }
-      actions={
-        <Link
-          to={
-            homePath
-          }
-          className={
-            errorPrimaryActionClassName
-          }
-        >
-          {t(
-            "pages.forbidden.action",
-          )}
-        </Link>
-      }
+    <ErrorPage
+      kind="forbidden"
+      {...props}
     />
   );
 }

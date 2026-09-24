@@ -3,6 +3,22 @@ export {
 } from "./AuthLayout";
 
 export {
+  RequireAuth,
+} from "./RequireAuth";
+
+export type {
+  RequireAuthProps,
+} from "./RequireAuth";
+
+export {
+  RedirectIfAuthenticated,
+} from "./RedirectIfAuthenticated";
+
+export type {
+  RedirectIfAuthenticatedProps,
+} from "./RedirectIfAuthenticated";
+
+export {
   LoginForm,
 } from "./LoginForm";
 

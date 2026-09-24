@@ -5,12 +5,20 @@ import {
 } from "react";
 
 import {
-  logoutCurrentSession,
+  signOut,
 } from "@onsetway/auth";
 
 import {
+  ErrorPage,
+  FullPageLoader,
+  NoAppAccessPage,
+  errorPageKindFromError,
+  errorReferenceFromError,
+} from "@onsetway/error-pages";
+
+import {
   LogOut,
-  Settings,
+  ShieldCheck,
   UserRound,
 } from "lucide-react";
 
@@ -150,7 +158,13 @@ export function RestaurantShellRoute() {
 
   useEffect(
     () => {
-      void loadMyAccessProfile();
+      /*
+       * Failures are rendered from the store
+       * state (unified error page below).
+       */
+      void loadMyAccessProfile().catch(
+        () => undefined,
+      );
     },
     [],
   );
@@ -301,46 +315,29 @@ export function RestaurantShellRoute() {
    *
    * لاحقًا user نفسه يأتي من Auth state.
    */
+  /*
+   * Sign out — this browser only.
+   * "Sign out of all devices" lives in
+   * Account security (/account/security).
+   *
+   * signOut() always clears the local
+   * session and goes to /login (platform-web)
+   * even if the request fails.
+   */
   async function handleLogout() {
-  if (
-    isLoggingOut
-  ) {
-    return;
-  }
+    if (
+      isLoggingOut
+    ) {
+      return;
+    }
 
-  setIsLoggingOut(
-    true,
-  );
-
-  try {
-    await logoutCurrentSession();
-  } catch {
-    /*
-     * Remote logout may fail because:
-     *
-     * - network is offline
-     * - Backend is unavailable
-     * - session is already invalid
-     *
-     * logoutCurrentSession() still clears
-     * local authentication state.
-     */
-  } finally {
-    /*
-     * Important:
-     *
-     * /login belongs to platform-web,
-     * not restaurant-web.
-     *
-     * Full document navigation is required
-     * so the Gateway routes /login back
-     * to platform-web.
-     */
-    window.location.replace(
-      "/login",
+    setIsLoggingOut(
+      true,
     );
+
+    await signOut();
   }
-}
+
   const userMenuItems:
     UserMenuItem[] = [
       {
@@ -359,18 +356,28 @@ export function RestaurantShellRoute() {
       },
 
       {
-        id: "settings",
+        id: "account-security",
 
         label:
           tCommon(
-            "composite.settings",
+            "composite.accountSecurity",
           ),
 
         icon: (
-          <Settings
+          <ShieldCheck
             className="size-4"
           />
         ),
+
+        /*
+         * Lives in platform-web: full document
+         * navigation through the Gateway.
+         */
+        onSelect: () => {
+          window.location.assign(
+            "/account/security",
+          );
+        },
       },
         {
           id:
@@ -401,70 +408,81 @@ export function RestaurantShellRoute() {
           },
         },
     ];
-      if (
-        accessProfileState.status ===
-        "loading" ||
-        accessProfileState.status ===
-        "idle"
-      ) {
-        return (
-          <div
-            className="
-              flex
-              min-h-screen
-              items-center
-              justify-center
+  /*
+   * ==========================================
+   * ACCESS PROFILE STATES (unified pages)
+   * ==========================================
+   */
+  if (
+    accessProfileState.status ===
+      "loading" ||
+    accessProfileState.status ===
+      "idle"
+  ) {
+    return (
+      <FullPageLoader
+        productLabel="Restaurant"
+      />
+    );
+  }
 
-              bg-app-bg
-              text-fg
-            "
-          >
-            Loading...
-          </div>
-        );
-      }
+  if (
+    accessProfileState.status ===
+      "error" ||
+    !accessProfileState.profile
+  ) {
+    return (
+      <ErrorPage
+        kind={
+          errorPageKindFromError(
+            accessProfileState.error,
+          )
+        }
+        reference={
+          errorReferenceFromError(
+            accessProfileState.error,
+          )
+        }
+        homeHref="/apps/restaurant/"
+        productLabel="Restaurant"
+        onRetry={() => {
+          void loadMyAccessProfile(
+            true,
+          ).catch(
+            () => undefined,
+          );
+        }}
+      />
+    );
+  }
 
-      if (
-      accessProfileState.status ===
-        "error" ||
-      !accessProfileState.profile
-    ) {
-      return (
-        <div
-          className="
-            flex
-            min-h-screen
-            items-center
-            justify-center
-
-            bg-app-bg
-            text-fg
-          "
-        >
-          Unable to load access profile.
-        </div>
-      );
-    }
-
-    const accessProfile =
+  const accessProfile =
     accessProfileState.profile;
 
-    const restaurantAccess =
+  /*
+   * App Access comes only from
+   * accessProfile.applications (Backend).
+   */
+  const restaurantAccess =
     accessProfile.applications.find(
       (application) =>
         application.code ===
         "restaurant",
     );
 
-    if (
-      !restaurantAccess
-    ) {
-      return (
-        <div>
-          You do not have access to Restaurant Management.
-        </div>
-      );
-    }
+  if (
+    !restaurantAccess
+  ) {
+    return (
+      <NoAppAccessPage
+        homeHref="/apps"
+        productLabel="Restaurant"
+        onSignOut={() => {
+          void signOut();
+        }}
+      />
+    );
+  }
 
     /*
  * ==========================================

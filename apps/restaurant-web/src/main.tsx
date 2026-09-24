@@ -14,7 +14,13 @@ import {
 
 import {
   AUTH_API_CLIENT_BRIDGE,
+  getAuthSession,
+  subscribeAuthSession,
 } from "@onsetway/auth";
+
+import {
+  clearAccessProfile,
+} from "@onsetway/access-control";
 import {
   initializeI18n,
   resolveInitialLanguage,
@@ -52,8 +58,21 @@ async function bootstrap() {
   );
 
   configureApiClientAuthBridge(
-  AUTH_API_CLIENT_BRIDGE,
-);
+    AUTH_API_CLIENT_BRIDGE,
+  );
+
+  /*
+   * Session ended (sign-out, revoked, failed
+   * refresh) → drop the cached authorization
+   * profile as well.
+   */
+  subscribeAuthSession(
+    () => {
+      if (!getAuthSession()) {
+        clearAccessProfile();
+      }
+    },
+  );
 
   /*
    * ============================

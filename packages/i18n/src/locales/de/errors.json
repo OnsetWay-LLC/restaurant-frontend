@@ -10,39 +10,50 @@
     "mfaGeneric": "Ihre Identität konnte nicht bestätigt werden. Versuchen Sie es erneut."
   },
   "pages": {
-  "notFound": {
-    "status": "Fehler 404",
-    "title": "Seite nicht gefunden",
-    "description": "Die gesuchte Seite existiert nicht oder wurde möglicherweise verschoben.",
-    "action": "Zur Startseite"
-  },
-
-  "forbidden": {
-    "status": "Fehler 403",
-    "title": "Zugriff verweigert",
-    "description": "Sie haben keine Berechtigung, diese Seite anzuzeigen.",
-    "action": "Zur Startseite"
-  },
-
-  "serverError": {
-    "status": "Fehler 500",
-    "title": "Etwas ist schiefgelaufen",
-    "description": "Ihre Anfrage konnte aufgrund eines unerwarteten Serverfehlers nicht abgeschlossen werden.",
-    "action": "Erneut versuchen"
-  },
-
-  "serviceUnavailable": {
-    "status": "Fehler 503",
-    "title": "Dienst vorübergehend nicht verfügbar",
-    "description": "Dieser Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
-    "action": "Erneut versuchen"
-  },
-
-  "offline": {
-    "status": "Offline",
-    "title": "Sie sind offline",
-    "description": "Überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Einige Offline-Funktionen können weiterhin verfügbar sein.",
-    "action": "Erneut versuchen"
+    "notFound": {
+      "badge": "Seite nicht gefunden",
+      "title": "Diese Seite konnten wir nicht finden",
+      "description": "Der Link ist möglicherweise fehlerhaft, oder die Seite wurde verschoben oder entfernt. Prüfen Sie die Adresse oder kehren Sie zur Startseite zurück."
+    },
+    "forbidden": {
+      "badge": "Zugriff verweigert",
+      "title": "Sie haben keine Berechtigung, diese Seite anzuzeigen",
+      "description": "Ihr Konto hat keinen Zugriff auf diese Seite. Wenn Sie glauben, dass dies ein Fehler ist, bitten Sie Ihren Administrator, Ihre Berechtigungen anzupassen."
+    },
+    "noAppAccess": {
+      "badge": "Kein Zugriff",
+      "title": "Diese Anwendung ist für Ihr Konto nicht verfügbar",
+      "description": "Ihr Konto hat keinen Zugriff auf Onsetway {{application}}. Öffnen Sie eine Ihrer verfügbaren Anwendungen oder bitten Sie Ihren Administrator um Zugriff."
+    },
+    "serverError": {
+      "badge": "Etwas ist schiefgelaufen",
+      "title": "Ihre Anfrage konnte nicht abgeschlossen werden",
+      "description": "Auf unserer Seite ist ein unerwarteter Fehler aufgetreten. Bitte versuchen Sie es erneut. Wenn das Problem weiterhin besteht, geben Sie dem Support die unten stehende Referenz."
+    },
+    "serviceUnavailable": {
+      "badge": "Vorübergehend nicht verfügbar",
+      "title": "Wir sind gleich wieder da",
+      "description": "Der Dienst ist vorübergehend nicht verfügbar, möglicherweise wegen Wartungsarbeiten. Bitte versuchen Sie es in einigen Minuten erneut."
+    },
+    "offline": {
+      "badge": "Sie sind offline",
+      "title": "Keine Internetverbindung",
+      "description": "Überprüfen Sie Ihre Netzwerkverbindung. Sobald Sie wieder online sind, verbinden wir uns automatisch neu."
+    },
+    "actions": {
+      "goHome": "Zur Startseite",
+      "goBack": "Zurück",
+      "tryAgain": "Erneut versuchen",
+      "switchApp": "Anwendung wechseln",
+      "goToApps": "Zu meinen Anwendungen",
+      "signOut": "Abmelden"
+    },
+    "reference": {
+      "label": "Referenz",
+      "copy": "Referenz kopieren",
+      "copied": "Kopiert"
+    },
+    "helpLine": "Brauchen Sie Hilfe? Wenden Sie sich an Ihren Systemadministrator.",
+    "loading": "Wird geladen…"
   }
-}
 }

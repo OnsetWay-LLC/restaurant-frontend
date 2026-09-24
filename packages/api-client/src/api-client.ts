@@ -12,6 +12,10 @@ import type {
   ApiClientConfig,
 } from "./api-client.types";
 
+import {
+  toApiError,
+} from "./api-error";
+
 /*
  * ==========================================
  * INTERNAL REQUEST METADATA
@@ -257,6 +261,22 @@ function installResponseInterceptor(client: AxiosInstance): void {
       }
 
       request.__onsetwayRetry = true;
+
+      /*
+       * Session revoked (or similar):
+       * refreshing cannot help, so end the
+       * session now instead of spending a
+       * request on /auth/refresh.
+       */
+      if (
+        authBridge?.isTerminalAuthError?.(
+          toApiError(error),
+        )
+      ) {
+        authBridge.onAuthenticationFailure();
+
+        return Promise.reject(error);
+      }
 
       /*
       * ==========================================

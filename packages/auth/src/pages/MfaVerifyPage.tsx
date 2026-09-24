@@ -12,6 +12,7 @@ import {
 import {
   Link,
   useNavigate,
+  useSearchParams,
 } from "react-router-dom";
 
 import {
@@ -29,8 +30,10 @@ import {
 } from "../components";
 
 import {
+  buildLoginUrl,
   clearPendingMfaChallenge,
   getPendingMfaChallenge,
+  goToAfterSignIn,
   setAuthSession,
   setPendingMfaChallenge,
 } from "../session";
@@ -71,10 +74,31 @@ type MfaVerifyStatus =
 const MFA_RESEND_COOLDOWN_SECONDS =
   60;
 
+/*
+ * setTimeout's maximum delay (~24.8 days).
+ * Longer delays fire immediately.
+ */
+const MAX_TIMEOUT_MS =
+  2_147_483_647;
+
 export function MfaVerifyPage() {
 
   const navigate =
   useNavigate();
+
+  /*
+   * Destination after sign-in, carried from
+   * /login?returnTo=...
+   */
+  const [
+    searchParams,
+  ] =
+    useSearchParams();
+
+  const returnTo =
+    searchParams.get(
+      "returnTo",
+    );
 
   const {
     t: tAuth,
@@ -199,11 +223,104 @@ export function MfaVerifyPage() {
   ] =
     useState<
       | "INVALID_CODE"
+      | "CODE_EXPIRED"
       | "SEND_FAILED"
       | "NETWORK"
       | "GENERIC"
       | null
     >(null);
+
+  /*
+   * Backend may send attempts_remaining
+   * with INVALID_MFA_CODE.
+   */
+  const [
+    attemptsRemaining,
+    setAttemptsRemaining,
+  ] =
+    useState<
+      number
+      | null
+    >(null);
+
+  /*
+   * ==========================================
+   * CHALLENGE EXPIRY TIMER
+   * ==========================================
+   *
+   * Switch to the Expired screen the moment
+   * challenge_expires_at passes, instead of
+   * waiting for the next failed submit.
+   */
+  const challengeExpiresAt =
+    challenge
+      ?.challengeExpiresAt;
+
+  useEffect(
+    () => {
+      if (!challengeExpiresAt) {
+        return;
+      }
+
+      const expiresAt =
+        Date.parse(
+          challengeExpiresAt,
+        );
+
+      if (
+        !Number.isFinite(
+          expiresAt,
+        )
+      ) {
+        return;
+      }
+
+      const expire =
+        () => {
+          clearPendingMfaChallenge();
+
+          setChallenge(
+            null,
+          );
+
+          setStatus(
+            "expired",
+          );
+        };
+
+      const delay =
+        expiresAt -
+        Date.now();
+
+      if (delay <= 0) {
+        expire();
+
+        return;
+      }
+
+      if (
+        delay >
+        MAX_TIMEOUT_MS
+      ) {
+        return;
+      }
+
+      const timer =
+        window.setTimeout(
+          expire,
+          delay,
+        );
+
+      return () => {
+        window.clearTimeout(
+          timer,
+        );
+      };
+    },
+    [
+      challengeExpiresAt,
+    ],
+  );
 
   /*
    * ==========================================
@@ -213,9 +330,25 @@ export function MfaVerifyPage() {
   const error =
     errorType ===
     "INVALID_CODE"
-      ? tErrors(
-          "auth.mfaInvalidCode",
-        )
+      ? attemptsRemaining !==
+        null
+        ? `${tErrors(
+            "auth.mfaInvalidCode",
+          )} ${tAuth(
+            "mfaEmail.attemptsRemaining",
+            {
+              count:
+                attemptsRemaining,
+            },
+          )}`
+        : tErrors(
+            "auth.mfaInvalidCode",
+          )
+      : errorType ===
+          "CODE_EXPIRED"
+        ? tAuth(
+            "mfaEmail.codeExpired",
+          )
       : errorType ===
           "SEND_FAILED"
         ? tErrors(
@@ -337,12 +470,13 @@ export function MfaVerifyPage() {
 
       clearPendingMfaChallenge();
 
-      navigate(
-        "/apps",
-        {
-          replace:
-            true,
-        },
+      /*
+       * Back to the page the user asked for,
+       * otherwise /apps.
+       */
+      goToAfterSignIn(
+        returnTo,
+        navigate,
       );
 
       return;
@@ -359,6 +493,11 @@ export function MfaVerifyPage() {
         authError.code
       ) {
         case "INVALID_MFA_CODE":
+          setAttemptsRemaining(
+            authError.attemptsRemaining ??
+              null,
+          );
+
           setErrorType(
             "INVALID_CODE",
           );
@@ -372,7 +511,7 @@ export function MfaVerifyPage() {
            * another code.
            */
           setErrorType(
-            "INVALID_CODE",
+            "CODE_EXPIRED",
           );
 
           setResendSeconds(
@@ -612,7 +751,13 @@ export function MfaVerifyPage() {
           )
         }
       >
-        <MfaVerifyStateAction />
+        <MfaVerifyStateAction
+          loginHref={
+            buildLoginUrl(
+              returnTo,
+            )
+          }
+        />
       </AuthLayout>
     );
   }
@@ -640,7 +785,13 @@ export function MfaVerifyPage() {
           )
         }
       >
-        <MfaVerifyStateAction />
+        <MfaVerifyStateAction
+          loginHref={
+            buildLoginUrl(
+              returnTo,
+            )
+          }
+        />
       </AuthLayout>
     );
   }
@@ -668,7 +819,13 @@ export function MfaVerifyPage() {
           )
         }
       >
-        <MfaVerifyStateAction />
+        <MfaVerifyStateAction
+          loginHref={
+            buildLoginUrl(
+              returnTo,
+            )
+          }
+        />
       </AuthLayout>
     );
   }
@@ -847,7 +1004,15 @@ export function MfaVerifyPage() {
  * NON-ACTIVE MFA STATE
  * ==========================================
  */
-function MfaVerifyStateAction() {
+function MfaVerifyStateAction({
+  loginHref,
+}: {
+  /*
+   * /login, keeping returnTo.
+   */
+  loginHref:
+    string;
+}) {
   const {
     t: tAuth,
   } =
@@ -873,7 +1038,9 @@ function MfaVerifyStateAction() {
       />
 
       <Link
-        to="/login"
+        to={
+          loginHref
+        }
 
         className="
           inline-flex

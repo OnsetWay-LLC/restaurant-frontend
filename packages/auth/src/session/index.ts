@@ -34,3 +34,24 @@ export { AUTH_API_CLIENT_BRIDGE } from "./api-client-auth.bridge";
 export { logoutCurrentSession } from "./logout-current-session";
 
 export { logoutAllSessions } from "./logout-all-sessions";
+
+/*
+ * ==========================================
+ * SIGN OUT / REDIRECTS
+ * ==========================================
+ */
+export { signOut } from "./sign-out";
+
+export type { SignOutOptions } from "./sign-out";
+
+export { redirectToLogin } from "./redirect-to-login";
+
+export {
+  buildLoginUrl,
+  buildMfaUrl,
+  getCurrentReturnTo,
+  goToAfterSignIn,
+  sanitizeReturnTo,
+} from "./return-to";
+
+export type { SignInNavigate } from "./return-to";

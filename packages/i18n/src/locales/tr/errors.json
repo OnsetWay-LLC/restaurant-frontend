@@ -11,38 +11,49 @@
   },
   "pages": {
     "notFound": {
-      "status": "Hata 404",
-      "title": "Sayfa bulunamadı",
-      "description": "Aradığınız sayfa mevcut değil veya taşınmış olabilir.",
-      "action": "Ana sayfaya dön"
+      "badge": "Sayfa bulunamadı",
+      "title": "Bu sayfayı bulamadık",
+      "description": "Bağlantı hatalı olabilir ya da sayfa taşınmış veya kaldırılmış olabilir. Adresi kontrol edin veya ana sayfaya dönün."
     },
-
     "forbidden": {
-      "status": "Hata 403",
-      "title": "Erişim reddedildi",
-      "description": "Bu sayfayı görüntülemek için gerekli izne sahip değilsiniz.",
-      "action": "Ana sayfaya dön"
+      "badge": "Erişim reddedildi",
+      "title": "Bu sayfayı görüntüleme izniniz yok",
+      "description": "Hesabınızın bu sayfaya erişimi yok. Bunun bir hata olduğunu düşünüyorsanız yöneticinizden izinlerinizi güncellemesini isteyin."
     },
-
+    "noAppAccess": {
+      "badge": "Erişim yok",
+      "title": "Bu uygulama hesabınız için kullanılamıyor",
+      "description": "Hesabınızın Onsetway {{application}} erişimi yok. Kullanabildiğiniz uygulamalardan birini açın veya yöneticinizden erişim isteyin."
+    },
     "serverError": {
-      "status": "Hata 500",
-      "title": "Bir şeyler ters gitti",
-      "description": "Beklenmeyen bir sunucu hatası nedeniyle isteğiniz tamamlanamadı.",
-      "action": "Tekrar dene"
+      "badge": "Bir şeyler ters gitti",
+      "title": "İsteğinizi tamamlayamadık",
+      "description": "Bizim tarafımızda beklenmeyen bir hata oluştu. Lütfen tekrar deneyin. Sorun devam ederse aşağıdaki referansı destek ekibiyle paylaşın."
     },
-
     "serviceUnavailable": {
-      "status": "Hata 503",
-      "title": "Hizmet geçici olarak kullanılamıyor",
-      "description": "Bu hizmet geçici olarak kullanılamıyor. Lütfen kısa süre sonra tekrar deneyin.",
-      "action": "Tekrar dene"
+      "badge": "Geçici olarak kullanılamıyor",
+      "title": "Kısa süre içinde geri döneceğiz",
+      "description": "Hizmet, muhtemelen bakım nedeniyle geçici olarak kullanılamıyor. Lütfen birkaç dakika sonra tekrar deneyin."
     },
-
     "offline": {
-      "status": "Çevrimdışı",
-      "title": "Çevrimdışısınız",
-      "description": "İnternet bağlantınızı kontrol edip tekrar deneyin. Bazı çevrimdışı özellikler kullanılabilir durumda olabilir.",
-      "action": "Tekrar dene"
-    }
+      "badge": "Çevrimdışısınız",
+      "title": "İnternet bağlantısı yok",
+      "description": "Ağ bağlantınızı kontrol edin. Yeniden çevrimiçi olduğunuzda otomatik olarak bağlanacağız."
+    },
+    "actions": {
+      "goHome": "Ana sayfaya git",
+      "goBack": "Geri dön",
+      "tryAgain": "Tekrar dene",
+      "switchApp": "Uygulama değiştir",
+      "goToApps": "Uygulamalarıma git",
+      "signOut": "Çıkış yap"
+    },
+    "reference": {
+      "label": "Referans",
+      "copy": "Referansı kopyala",
+      "copied": "Kopyalandı"
+    },
+    "helpLine": "Yardıma mı ihtiyacınız var? Sistem yöneticinizle iletişime geçin.",
+    "loading": "Yükleniyor…"
   }
 }

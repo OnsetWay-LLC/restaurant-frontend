@@ -10,39 +10,50 @@
     "mfaGeneric": "We couldn't verify your identity. Please try again."
   },
   "pages": {
-  "notFound": {
-    "status": "Error 404",
-    "title": "Page not found",
-    "description": "The page you're looking for doesn't exist or may have been moved.",
-    "action": "Go to home"
-  },
-
-  "forbidden": {
-    "status": "Error 403",
-    "title": "Access denied",
-    "description": "You don't have permission to view this page.",
-    "action": "Go to home"
-  },
-
-  "serverError": {
-    "status": "Error 500",
-    "title": "Something went wrong",
-    "description": "We couldn't complete your request because of an unexpected server error.",
-    "action": "Try again"
-  },
-
-  "serviceUnavailable": {
-    "status": "Error 503",
-    "title": "Service temporarily unavailable",
-    "description": "This service is temporarily unavailable. Please try again shortly.",
-    "action": "Try again"
-  },
-
-  "offline": {
-    "status": "Offline",
-    "title": "You're offline",
-    "description": "Check your internet connection and try again. Some offline features may still be available.",
-    "action": "Try again"
+    "notFound": {
+      "badge": "Page not found",
+      "title": "We can't find that page",
+      "description": "The link may be broken, or the page may have been moved or removed. Check the address, or go back to the home page."
+    },
+    "forbidden": {
+      "badge": "Access denied",
+      "title": "You don't have permission to view this page",
+      "description": "Your account doesn't include access to this page. If you think this is a mistake, ask your administrator to update your permissions."
+    },
+    "noAppAccess": {
+      "badge": "No access",
+      "title": "This application isn't available to your account",
+      "description": "Your account doesn't have access to Onsetway {{application}}. Open one of your available applications, or ask your administrator for access."
+    },
+    "serverError": {
+      "badge": "Something went wrong",
+      "title": "We couldn't complete your request",
+      "description": "An unexpected error occurred on our side. Please try again. If the problem continues, share the reference below with support."
+    },
+    "serviceUnavailable": {
+      "badge": "Temporarily unavailable",
+      "title": "We'll be back shortly",
+      "description": "The service is temporarily unavailable, possibly for maintenance. Please try again in a few minutes."
+    },
+    "offline": {
+      "badge": "You're offline",
+      "title": "No internet connection",
+      "description": "Check your network connection. We'll reconnect automatically as soon as you're back online."
+    },
+    "actions": {
+      "goHome": "Go to home",
+      "goBack": "Go back",
+      "tryAgain": "Try again",
+      "switchApp": "Switch application",
+      "goToApps": "Go to my applications",
+      "signOut": "Sign out"
+    },
+    "reference": {
+      "label": "Reference",
+      "copy": "Copy reference",
+      "copied": "Copied"
+    },
+    "helpLine": "Need help? Contact your system administrator.",
+    "loading": "Loading…"
   }
-}
 }

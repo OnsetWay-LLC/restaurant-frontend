@@ -10,39 +10,50 @@
     "mfaGeneric": "Impossibile verificare la tua identità. Riprova."
   },
   "pages": {
-  "notFound": {
-    "status": "Errore 404",
-    "title": "Pagina non trovata",
-    "description": "La pagina che stai cercando non esiste o potrebbe essere stata spostata.",
-    "action": "Vai alla home"
-  },
-
-  "forbidden": {
-    "status": "Errore 403",
-    "title": "Accesso negato",
-    "description": "Non hai l'autorizzazione per visualizzare questa pagina.",
-    "action": "Vai alla home"
-  },
-
-  "serverError": {
-    "status": "Errore 500",
-    "title": "Qualcosa è andato storto",
-    "description": "Non è stato possibile completare la richiesta a causa di un errore imprevisto del server.",
-    "action": "Riprova"
-  },
-
-  "serviceUnavailable": {
-    "status": "Errore 503",
-    "title": "Servizio temporaneamente non disponibile",
-    "description": "Questo servizio è temporaneamente non disponibile. Riprova tra poco.",
-    "action": "Riprova"
-  },
-
-  "offline": {
-    "status": "Offline",
-    "title": "Sei offline",
-    "description": "Controlla la connessione Internet e riprova. Alcune funzionalità offline potrebbero essere ancora disponibili.",
-    "action": "Riprova"
+    "notFound": {
+      "badge": "Pagina non trovata",
+      "title": "Non riusciamo a trovare questa pagina",
+      "description": "Il link potrebbe non essere corretto oppure la pagina è stata spostata o rimossa. Controlla l’indirizzo o torna alla pagina iniziale."
+    },
+    "forbidden": {
+      "badge": "Accesso negato",
+      "title": "Non hai l’autorizzazione per visualizzare questa pagina",
+      "description": "Il tuo account non ha accesso a questa pagina. Se pensi che sia un errore, chiedi all’amministratore di aggiornare le tue autorizzazioni."
+    },
+    "noAppAccess": {
+      "badge": "Nessun accesso",
+      "title": "Questa applicazione non è disponibile per il tuo account",
+      "description": "Il tuo account non ha accesso a Onsetway {{application}}. Apri una delle applicazioni disponibili o chiedi l’accesso all’amministratore."
+    },
+    "serverError": {
+      "badge": "Qualcosa è andato storto",
+      "title": "Non siamo riusciti a completare la richiesta",
+      "description": "Si è verificato un errore imprevisto da parte nostra. Riprova. Se il problema persiste, comunica al supporto il riferimento qui sotto."
+    },
+    "serviceUnavailable": {
+      "badge": "Temporaneamente non disponibile",
+      "title": "Torniamo a breve",
+      "description": "Il servizio è temporaneamente non disponibile, forse per manutenzione. Riprova tra qualche minuto."
+    },
+    "offline": {
+      "badge": "Sei offline",
+      "title": "Nessuna connessione a Internet",
+      "description": "Controlla la connessione di rete. Ci riconnetteremo automaticamente appena tornerai online."
+    },
+    "actions": {
+      "goHome": "Vai alla home",
+      "goBack": "Indietro",
+      "tryAgain": "Riprova",
+      "switchApp": "Cambia applicazione",
+      "goToApps": "Vai alle mie applicazioni",
+      "signOut": "Esci"
+    },
+    "reference": {
+      "label": "Riferimento",
+      "copy": "Copia riferimento",
+      "copied": "Copiato"
+    },
+    "helpLine": "Serve aiuto? Contatta l’amministratore di sistema.",
+    "loading": "Caricamento…"
   }
-}
 }

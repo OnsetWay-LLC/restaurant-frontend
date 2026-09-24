@@ -70,9 +70,17 @@ const fakeAdapter: AxiosAdapter = async (config) => {
     "ERR_BAD_REQUEST",
     config,
     null,
-    respond(config, 401),
+    {
+      ...respond(config, 401),
+      data: unauthorizedBody,
+    },
   );
 };
+
+/*
+ * Body the fake Backend sends with 401.
+ */
+let unauthorizedBody: Record<string, unknown>;
 
 /*
  * ==========================================
@@ -85,6 +93,11 @@ function createBridge(
   refreshResult: () => Promise<string | null>,
 ) {
   const bridge = {
+    isTerminalAuthError: vi.fn(
+      (error: { code: string | null }) =>
+        error.code === "SEC_SESSION_REVOKED",
+    ),
+
     getAccessToken: vi.fn(() => currentToken),
 
     shouldAttachAccessToken: vi.fn(
@@ -121,6 +134,9 @@ beforeEach(() => {
   validToken = "ACCESS_A";
   currentToken = "ACCESS_A";
   seenAuthorization = [];
+  unauthorizedBody = {
+    code: "ACCESS_TOKEN_EXPIRED",
+  };
 });
 
 describe("Authorization header", () => {
@@ -258,6 +274,30 @@ describe("401 refresh", () => {
       "Bearer ACCESS_A",
       "Bearer ACCESS_B",
     ]);
+  });
+
+  it("ends the session immediately on SEC_SESSION_REVOKED (no refresh)", async () => {
+    unauthorizedBody = {
+      code: "SEC_SESSION_REVOKED",
+    };
+
+    validToken = "ACCESS_B";
+
+    const bridge = createBridge(async () => "ACCESS_B");
+
+    const client = createClient();
+
+    await expect(client.get("/a")).rejects.toMatchObject({
+      response: {
+        status: 401,
+      },
+    });
+
+    expect(bridge.refreshAccessToken).not.toHaveBeenCalled();
+
+    expect(bridge.onAuthenticationFailure).toHaveBeenCalledTimes(1);
+
+    expect(seenAuthorization).toEqual(["Bearer ACCESS_A"]);
   });
 
   it("propagates transient refresh errors without failing auth", async () => {

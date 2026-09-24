@@ -65,6 +65,14 @@
 
 
   /* Typography scale */
+
+  /*
+   * Hero numerals (e.g. the 404 on error
+   * pages). Fluid: 4.5rem on phones → 7rem.
+   */
+  --text-hero: clamp(4.5rem, 14vw, 7rem);
+  --text-hero--line-height: 1;
+
   --text-display: 2.25rem;
   --text-display--line-height: 2.75rem;
 
@@ -254,6 +262,11 @@
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+  .type-hero {
+    font-size: var(--text-hero);
+    line-height: var(--text-hero--line-height);
+  }
 
   .type-display {
     font-size: var(--text-display);

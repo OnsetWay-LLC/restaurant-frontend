@@ -1,70 +1,24 @@
 import {
-  TriangleAlert,
-} from "lucide-react";
+  ErrorPage,
+} from "../components/ErrorPage";
 
-import {
-  useTranslation,
-} from "@onsetway/i18n";
-
-import {
-  ErrorPageLayout,
-  errorPrimaryActionClassName,
-  type ErrorPageBaseProps,
+import type {
+  ErrorPageBaseProps,
 } from "../components/ErrorPageLayout";
 
-export function ServerErrorPage({
-  productLabel =
-    "Platform",
-}: ErrorPageBaseProps) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "errors",
-    );
-
-  function handleRetry() {
-    window.location.reload();
-  }
-
+/*
+ * serverError — see ERROR_PAGE_CATALOG.
+ */
+export function ServerErrorPage(
+  props: ErrorPageBaseProps & {
+    onRetry?: () => void;
+    reference?: string | null;
+  },
+) {
   return (
-    <ErrorPageLayout
-      statusLabel={
-        t(
-          "pages.serverError.status",
-        )
-      }
-      title={
-        t(
-          "pages.serverError.title",
-        )
-      }
-      description={
-        t(
-          "pages.serverError.description",
-        )
-      }
-      icon={
-        TriangleAlert
-      }
-      productLabel={
-        productLabel
-      }
-      actions={
-        <button
-          type="button"
-          onClick={
-            handleRetry
-          }
-          className={
-            errorPrimaryActionClassName
-          }
-        >
-          {t(
-            "pages.serverError.action",
-          )}
-        </button>
-      }
+    <ErrorPage
+      kind="serverError"
+      {...props}
     />
   );
 }

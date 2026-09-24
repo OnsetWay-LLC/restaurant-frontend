@@ -14,6 +14,7 @@ import {
 
 import {
   AUTH_API_CLIENT_BRIDGE,
+  RequireAuth,
 } from "@onsetway/auth";
 import {
   APP_API_CONFIG,
@@ -28,7 +29,7 @@ import "./index.css";
  * SHARED API CLIENT
  * ==========================================
  *
- * POS provides its runtime Backend URL
+ * KDS provides its runtime Backend URL
  * to the shared @onsetway/api-client.
  *
  * Auth/API packages themselves do not
@@ -46,6 +47,12 @@ createRoot(
   )!,
 ).render(
   <StrictMode>
-    <App />
+    {/*
+      * Signed-in staff only:
+      * no session → /login?returnTo=<this app>
+      */}
+    <RequireAuth>
+      <App />
+    </RequireAuth>
   </StrictMode>,
 );

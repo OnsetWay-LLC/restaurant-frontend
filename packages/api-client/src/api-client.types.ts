@@ -1,4 +1,6 @@
-
+import type {
+  ApiError,
+} from "./api-error";
 
 /*
  * ==========================================
@@ -86,6 +88,22 @@ export interface ApiClientAuthBridge {
     (
       context:
         ApiClientAuthRequestContext,
+    ) =>
+      boolean;
+
+  /*
+   * Optional.
+   *
+   * A 401 that can never be fixed by a
+   * refresh (e.g. the session was revoked).
+   * When true, api-client skips the refresh
+   * and reports onAuthenticationFailure()
+   * immediately.
+   */
+  isTerminalAuthError?:
+    (
+      error:
+        ApiError,
     ) =>
       boolean;
 }

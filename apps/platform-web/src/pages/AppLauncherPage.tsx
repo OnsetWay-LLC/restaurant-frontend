@@ -8,8 +8,13 @@ import {
   ArrowRight,
   Grid2X2,
   LogOut,
+  ShieldCheck,
   UtensilsCrossed,
 } from "lucide-react";
+
+import {
+  Link,
+} from "react-router-dom";
 
 import {
   changeAppLanguage,
@@ -20,15 +25,23 @@ import {
 } from "@onsetway/i18n";
 
 import {
-   Button,
+  Button,
+  buttonVariants,
   LanguageSwitcher,
   ThemeSwitcher,
   type LanguageOption,
 } from "@onsetway/ui";
 
 import {
-  logoutCurrentSession,
+  signOut,
 } from "@onsetway/auth";
+
+import {
+  ErrorPage,
+  FullPageLoader,
+  errorPageKindFromError,
+  errorReferenceFromError,
+} from "@onsetway/error-pages";
 
 import {
   loadMyAccessProfile,
@@ -85,7 +98,13 @@ const accessProfileState =
 
 useEffect(
   () => {
-    void loadMyAccessProfile();
+    /*
+     * Failures are rendered from the store
+     * state (error page below).
+     */
+    void loadMyAccessProfile().catch(
+      () => undefined,
+    );
   },
   [],
 );
@@ -272,7 +291,14 @@ const availableApps =
     );
   }
 
-  // logout 
+  /*
+   * ==========================================
+   * SIGN OUT (this browser only)
+   * ==========================================
+   *
+   * "Sign out of all devices" lives in
+   * /account/security.
+   */
   async function handleLogout() {
     if (
       isLoggingOut
@@ -284,134 +310,67 @@ const availableApps =
       true,
     );
 
-    try {
-      await logoutCurrentSession();
-    } catch {
-      /*
-      * Local session has already been
-      * cleared by logoutCurrentSession().
-      */
-    } finally {
-      window.location.replace(
-        "/login",
-      );
-    }
+    await signOut();
   }
 
   /*
- * ==========================================
- * ACCESS PROFILE LOADING
- * ==========================================
- */
-if (
-  accessProfileState.status ===
-    "idle" ||
-  accessProfileState.status ===
-    "loading"
-) {
-  return (
-    <main
-      className="
-        flex
-        min-h-screen
-        items-center
-        justify-center
-
-        bg-app-bg
-        text-fg
-      "
-    >
-      <div
-        role="status"
-        aria-live="polite"
-        className="
-          flex
-          items-center
-          gap-3
-
-          text-fg-secondary
-        "
-      >
-        <span
-          aria-hidden="true"
-          className="
-            size-5
-
-            animate-spin
-
-            rounded-full
-
-            border-2
-            border-border-strong
-            border-t-brand-primary
-          "
-        />
-
-        <span>
-          Loading applications...
-        </span>
-      </div>
-    </main>
-  );
+   * ==========================================
+   * ACCESS PROFILE LOADING
+   * ==========================================
+   */
+  if (
+    accessProfileState.status ===
+      "idle" ||
+    accessProfileState.status ===
+      "loading"
+  ) {
+    return (
+      <FullPageLoader />
+    );
+  }
 
   /*
- * ==========================================
- * ACCESS PROFILE ERROR
- * ==========================================
- */
-
-}
-if (
-  accessProfileState.status ===
-    "error" ||
-  !accessProfileState.profile
-) {
-  return (
-    <main
-      className="
-        flex
-        min-h-screen
-        items-center
-        justify-center
-
-        bg-app-bg
-
-        px-6
-
-        text-fg
-      "
-    >
-      <div
-        role="alert"
-        className="
-          max-w-md
-          text-center
-        "
-      >
-        <h1
-          className="
-            type-section-title
-            font-semibold
-          "
-        >
-          Unable to load applications
-        </h1>
-
-        <p
-          className="
-            mt-2
-
-            type-body-sm
-            text-fg-secondary
-          "
-        >
-          We could not load your application access.
-          Please refresh the page and try again.
-        </p>
-      </div>
-    </main>
-  );
-}
+   * ==========================================
+   * ACCESS PROFILE ERROR
+   * ==========================================
+   *
+   * Same unified error page as everywhere
+   * else: offline / 503 / 500 chosen from the
+   * actual error, with a real retry.
+   */
+  if (
+    accessProfileState.status ===
+      "error" ||
+    !accessProfileState.profile
+  ) {
+    return (
+      <ErrorPage
+        kind={
+          errorPageKindFromError(
+            accessProfileState.error,
+          )
+        }
+        reference={
+          errorReferenceFromError(
+            accessProfileState.error,
+          )
+        }
+        homeHref="/apps"
+        onRetry={() => {
+          void loadMyAccessProfile(
+            true,
+          ).catch(
+            () => {
+              /*
+               * Store already holds the new
+               * error state.
+               */
+            },
+          );
+        }}
+      />
+    );
+  }
   return (
     <main
       className="
@@ -705,6 +664,47 @@ if (
               }
             />
 
+            {/* Account security (incl. sign out of all devices) */}
+            <Link
+              to="/account/security"
+              className={
+                buttonVariants({
+                  variant: "ghost",
+                  size: "sm",
+                })
+              }
+            >
+              <ShieldCheck
+                aria-hidden="true"
+                className="size-4"
+              />
+
+              <span
+                className="
+                  hidden
+
+                  sm:inline
+                "
+              >
+                {t(
+                  "actions.security",
+                )}
+              </span>
+
+              <span
+                className="
+                  sr-only
+
+                  sm:hidden
+                "
+              >
+                {t(
+                  "actions.security",
+                )}
+              </span>
+            </Link>
+
+            {/* Sign out — this browser only */}
             <Button
             variant="ghost"
             size="sm"

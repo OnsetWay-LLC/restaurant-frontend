@@ -79,6 +79,12 @@ export function OnsetwayBrand({
       aria-label={
         `Onsetway ${productLabel}`
       }
+      /*
+       * A logo is never mirrored: keep mark +
+       * wordmark order identical in Arabic
+       * (RTL) and every LTR language.
+       */
+      dir="ltr"
     >
       {/* Geometric mark */}
       <BrandSphere

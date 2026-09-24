@@ -7,8 +7,10 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@onsetway/api-client": "*",
     "@onsetway/brand": "*",
     "@onsetway/i18n": "*",
+    "@onsetway/ui": "*",
     "lucide-react": "^1.33.0"
   },
   "peerDependencies": {

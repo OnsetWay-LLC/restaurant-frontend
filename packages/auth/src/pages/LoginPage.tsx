@@ -4,6 +4,7 @@ import {
 
 import {
   useNavigate,
+  useSearchParams,
 } from "react-router-dom";
 
 import {
@@ -20,7 +21,9 @@ import {
 } from "../components";
 
 import {
+  buildMfaUrl,
   clearPendingMfaChallenge,
+  goToAfterSignIn,
   setAuthSession,
   setPendingMfaChallenge,
 } from "../session";
@@ -33,6 +36,20 @@ import type {
 export function LoginPage() {
   const navigate =
     useNavigate();
+
+  /*
+   * Page the user was trying to open
+   * (sanitized again before use).
+   */
+  const [
+    searchParams,
+  ] =
+    useSearchParams();
+
+  const returnTo =
+    searchParams.get(
+      "returnTo",
+    );
 
   const {
     t: tAuth,
@@ -102,8 +119,13 @@ export function LoginPage() {
           result.challenge,
         );
 
+        /*
+         * Carry returnTo through MFA.
+         */
         navigate(
-          "/mfa",
+          buildMfaUrl(
+            returnTo,
+          ),
           {
             replace:
               true,
@@ -151,22 +173,13 @@ export function LoginPage() {
             clearPendingMfaChallenge();
 
             /*
-            * PHASE AC will later load:
-            *
-            * GET /security/me/access-profile
-            *
-            * before deciding final application
-            * routing.
-            *
-            * For now /apps is the temporary
-            * authenticated landing page.
+            * Back to the page the user asked
+            * for, otherwise /apps (which loads
+            * GET /security/me/access-profile).
             */
-            navigate(
-              "/apps",
-              {
-                replace:
-                  true,
-              },
+            goToAfterSignIn(
+              returnTo,
+              navigate,
             );
 
             return;

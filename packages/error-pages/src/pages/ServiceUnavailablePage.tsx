@@ -1,70 +1,24 @@
 import {
-  ServerOff,
-} from "lucide-react";
+  ErrorPage,
+} from "../components/ErrorPage";
 
-import {
-  useTranslation,
-} from "@onsetway/i18n";
-
-import {
-  ErrorPageLayout,
-  errorPrimaryActionClassName,
-  type ErrorPageBaseProps,
+import type {
+  ErrorPageBaseProps,
 } from "../components/ErrorPageLayout";
 
-export function ServiceUnavailablePage({
-  productLabel =
-    "Platform",
-}: ErrorPageBaseProps) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "errors",
-    );
-
-  function handleRetry() {
-    window.location.reload();
-  }
-
+/*
+ * serviceUnavailable — see ERROR_PAGE_CATALOG.
+ */
+export function ServiceUnavailablePage(
+  props: ErrorPageBaseProps & {
+    onRetry?: () => void;
+    reference?: string | null;
+  },
+) {
   return (
-    <ErrorPageLayout
-      statusLabel={
-        t(
-          "pages.serviceUnavailable.status",
-        )
-      }
-      title={
-        t(
-          "pages.serviceUnavailable.title",
-        )
-      }
-      description={
-        t(
-          "pages.serviceUnavailable.description",
-        )
-      }
-      icon={
-        ServerOff
-      }
-      productLabel={
-        productLabel
-      }
-      actions={
-        <button
-          type="button"
-          onClick={
-            handleRetry
-          }
-          className={
-            errorPrimaryActionClassName
-          }
-        >
-          {t(
-            "pages.serviceUnavailable.action",
-          )}
-        </button>
-      }
+    <ErrorPage
+      kind="serviceUnavailable"
+      {...props}
     />
   );
 }
