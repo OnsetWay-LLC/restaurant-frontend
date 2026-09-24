@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -7,14 +6,6 @@ import {
 import {
   signOut,
 } from "@onsetway/auth";
-
-import {
-  ErrorPage,
-  FullPageLoader,
-  NoAppAccessPage,
-  errorPageKindFromError,
-  errorReferenceFromError,
-} from "@onsetway/error-pages";
 
 import {
   LogOut,
@@ -30,6 +21,7 @@ import {
   changeAppLanguage,
   i18n,
   isSupportedLanguage,
+  SUPPORTED_LANGUAGES,
   useTranslation,
 } from "@onsetway/i18n";
 
@@ -49,17 +41,13 @@ import {
   RestaurantAppShell,
 } from "../shell/RestaurantAppShell";
 
-// import {
-//   restaurantNavigation,
-// } from "../shell/navigation";
-
 import {
   isRestaurantRouteHandle,
 } from "./route.types";
 
 import {
-  loadMyAccessProfile,
   useAccessProfile,
+  useAllowedPermissions,
 } from "@onsetway/access-control";
 
 const branches: BranchOption[] = [
@@ -74,100 +62,38 @@ const branches: BranchOption[] = [
   },
 ];
 
-const languages: LanguageOption[] = [
-  {
-    value: "en",
-    label: "English",
-  },
-
-  {
-    value: "ar",
-    label: "العربية",
-  },
-
-  {
-    value: "zh",
-    label: "中文",
-  },
-
-  {
-    value: "de",
-    label: "Deutsch",
-  },
-
-  {
-    value: "es",
-    label: "Español",
-  },
-
-  {
-    value: "pt",
-    label: "Português",
-  },
-
-  {
-    value: "it",
-    label: "Italiano",
-  },
-
-  {
-    value: "fr",
-    label: "Français",
-  },
-
-  {
-    value: "tr",
-    label: "Türkçe",
-  },
-];
-
-// const allPermissions =
-//   new Set<string>(
-//     restaurantNavigation.flatMap(
-//       (item) => {
-//         const permissions:
-//           string[] = [];
-
-//         if (item.permission) {
-//           permissions.push(
-//             item.permission,
-//           );
-//         }
-
-//         item.children?.forEach(
-//           (child) => {
-//             if (
-//               child.permission
-//             ) {
-//               permissions.push(
-//                 child.permission,
-//               );
-//             }
-//           },
-//         );
-
-//         return permissions;
-//       },
-//     ),
-//   );
-
+/*
+ * One source for the language list.
+ */
+const languages: LanguageOption[] =
+  SUPPORTED_LANGUAGES.map(
+    (language) => ({
+      value:
+        language.code,
+      label:
+        language.nativeName,
+    }),
+  );
 
 export function RestaurantShellRoute() {
-  const accessProfileState =
-  useAccessProfile();
+  /*
+   * Access profile is guaranteed "ready" here:
+   * the router wraps this route in
+   * AccessProfileGate → RequireAppAccess.
+   */
+  const {
+    profile,
+  } =
+    useAccessProfile();
 
-  useEffect(
-    () => {
-      /*
-       * Failures are rendered from the store
-       * state (unified error page below).
-       */
-      void loadMyAccessProfile().catch(
-        () => undefined,
-      );
-    },
-    [],
-  );
+  /*
+   * Allowed permission codes in the current
+   * scope (tenant for now; the branch selector
+   * will switch the scope).
+   */
+  const permissions =
+    useAllowedPermissions();
+
   const [
   isLoggingOut,
   setIsLoggingOut,
@@ -408,115 +334,15 @@ export function RestaurantShellRoute() {
           },
         },
     ];
-  /*
-   * ==========================================
-   * ACCESS PROFILE STATES (unified pages)
-   * ==========================================
-   */
   if (
-    accessProfileState.status ===
-      "loading" ||
-    accessProfileState.status ===
-      "idle"
+    !profile
   ) {
-    return (
-      <FullPageLoader
-        productLabel="Restaurant"
-      />
-    );
-  }
-
-  if (
-    accessProfileState.status ===
-      "error" ||
-    !accessProfileState.profile
-  ) {
-    return (
-      <ErrorPage
-        kind={
-          errorPageKindFromError(
-            accessProfileState.error,
-          )
-        }
-        reference={
-          errorReferenceFromError(
-            accessProfileState.error,
-          )
-        }
-        homeHref="/apps/restaurant/"
-        productLabel="Restaurant"
-        onRetry={() => {
-          void loadMyAccessProfile(
-            true,
-          ).catch(
-            () => undefined,
-          );
-        }}
-      />
-    );
+    return null;
   }
 
   const accessProfile =
-    accessProfileState.profile;
+    profile;
 
-  /*
-   * App Access comes only from
-   * accessProfile.applications (Backend).
-   */
-  const restaurantAccess =
-    accessProfile.applications.find(
-      (application) =>
-        application.code ===
-        "restaurant",
-    );
-
-  if (
-    !restaurantAccess
-  ) {
-    return (
-      <NoAppAccessPage
-        homeHref="/apps"
-        productLabel="Restaurant"
-        onSignOut={() => {
-          void signOut();
-        }}
-      />
-    );
-  }
-
-    /*
- * ==========================================
- * EFFECTIVE TENANT PERMISSIONS
- * ==========================================
- *
- * Temporary RBAC-1 strategy:
- *
- * We are testing OWNER / tenant-level
- * permissions first.
- *
- * Branch-aware permission resolution
- * will be connected after Current Branch
- * is backed by real branch data.
- *
- * Backend access profile is the source
- * of truth.
- */
-const permissions =
-  new Set<string>(
-    accessProfile
-      .scopes
-      .tenant
-      .permissions
-      .filter(
-        (permission) =>
-          permission.effect ===
-          "allow",
-      )
-      .map(
-        (permission) =>
-          permission.code,
-      ),
-  );
   return (
     <RestaurantAppShell
       /*

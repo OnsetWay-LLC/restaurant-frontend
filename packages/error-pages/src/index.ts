@@ -63,6 +63,10 @@ export {
 } from "./pages/NoAppAccessPage";
 
 export {
+  NoApplicationsPage,
+} from "./pages/NoApplicationsPage";
+
+export {
   ServerErrorPage,
 } from "./pages/ServerErrorPage";
 

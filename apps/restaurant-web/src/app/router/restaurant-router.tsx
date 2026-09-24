@@ -3,13 +3,13 @@ import {
 } from "react-router-dom";
 
 import {
-  RequireAuth,
-} from "@onsetway/auth";
-
-import {
   NotFoundPage,
   RouteErrorPage,
 } from "@onsetway/error-pages";
+
+import {
+  RestaurantAccessBoundary,
+} from "./RestaurantAccessBoundary";
 
 import {
   RestaurantShellRoute,
@@ -22,6 +22,10 @@ import {
 import {
   ErrorPreviewPage,
 } from "./ErrorPreviewPage";
+
+import {
+  AccessPreviewPage,
+} from "./AccessPreviewPage";
 
 /*
  * ==========================================
@@ -59,6 +63,24 @@ const errorPreviewRoutes =
       ]
     : [];
 
+/*
+ * Dev-only, inside the app shell:
+ * /__preview/access
+ */
+const accessPreviewRoutes =
+  import.meta.env.DEV
+    ? [
+        {
+          path:
+            "__preview/access",
+
+          element: (
+            <AccessPreviewPage />
+          ),
+        },
+      ]
+    : [];
+
 export const restaurantRouter =
   createBrowserRouter([
     /*
@@ -90,8 +112,9 @@ export const restaurantRouter =
          * RESTAURANT APPLICATION
          * ==========================================
          *
-         * Signed-in users only
-         * (RequireAuth → /login?returnTo=...).
+         * Signed-in users with access to the
+         * Restaurant app only
+         * (RestaurantAccessBoundary).
          *
          * Every route below renders inside the
          * RestaurantAppShell (sidebar, header,
@@ -102,12 +125,14 @@ export const restaurantRouter =
             "/",
 
           element: (
-            <RequireAuth>
+            <RestaurantAccessBoundary>
               <RestaurantShellRoute />
-            </RequireAuth>
+            </RestaurantAccessBoundary>
           ),
 
           children: [
+            ...accessPreviewRoutes,
+
             /*
              * ==========================================
              * DASHBOARD

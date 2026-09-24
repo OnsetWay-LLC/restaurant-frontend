@@ -14,6 +14,7 @@ import {
 
 import {
   Link,
+  Navigate,
 } from "react-router-dom";
 
 import {
@@ -37,14 +38,10 @@ import {
 } from "@onsetway/auth";
 
 import {
-  ErrorPage,
   FullPageLoader,
-  errorPageKindFromError,
-  errorReferenceFromError,
 } from "@onsetway/error-pages";
 
 import {
-  loadMyAccessProfile,
   useAccessProfile,
 } from "@onsetway/access-control";
 
@@ -61,6 +58,10 @@ import {
 import {
   APP_CATALOG,
 } from "../config/app-catalog";
+
+import {
+  decideLauncherTarget,
+} from "./launcher-target";
 
 /*
  * ==========================================
@@ -84,30 +85,17 @@ const languages:
 export function AppLauncherPage() {
 
   /*
- * ==========================================
- * CURRENT USER ACCESS PROFILE
- * ==========================================
- *
- * Backend is the authorization source
- * of truth.
- *
- * GET /security/me/access-profile
- */
-const accessProfileState =
-  useAccessProfile();
-
-useEffect(
-  () => {
-    /*
-     * Failures are rendered from the store
-     * state (error page below).
-     */
-    void loadMyAccessProfile().catch(
-      () => undefined,
-    );
-  },
-  [],
-);
+   * ==========================================
+   * CURRENT USER ACCESS PROFILE
+   * ==========================================
+   *
+   * Loaded by <AccessProfileGate> in the
+   * router, so it is ready here.
+   */
+  const {
+    profile,
+  } =
+    useAccessProfile();
 
   const [
   isLoggingOut,
@@ -155,83 +143,56 @@ useEffect(
       ? i18n.resolvedLanguage
       : "en";
 
- /*
- * ==========================================
- * APPLICATION ACCESS
- * ==========================================
- *
- * Backend already resolved:
- *
- * - roles
- * - inheritance
- * - allow / deny
- * - scope
- * - application access
- *
- * Frontend only intersects the effective
- * application access with its local
- * application catalog.
- */
-const availableApps =
-  useMemo(
+  /*
+   * ==========================================
+   * WHERE TO GO AFTER SIGN-IN
+   * ==========================================
+   *
+   * 0 apps  → /no-access
+   * 1 app   → open it directly
+   * 2+ apps → choose here
+   *
+   * Only applications[] from the Backend,
+   * intersected with the frontend catalog.
+   */
+  const target =
+    useMemo(
+      () =>
+        profile
+          ? decideLauncherTarget(
+              profile,
+              APP_CATALOG,
+            )
+          : null,
+      [profile],
+    );
+
+  const availableApps =
+    target?.type ===
+    "choose"
+      ? target.apps
+      : [];
+
+  /*
+   * One app: replace (not push) so the
+   * browser Back button does not bounce
+   * between /apps and the app.
+   */
+  const openHref =
+    target?.type ===
+    "open"
+      ? target.app.href
+      : null;
+
+  useEffect(
     () => {
-      const accessProfile =
-        accessProfileState
-          .profile;
-
-      /*
-       * Profile is not available yet.
-       *
-       * Do NOT fall back to the full
-       * catalog because that would briefly
-       * expose unauthorized applications.
-       */
-      if (
-        !accessProfile
-      ) {
-        return [];
-      }
-
-      /*
-       * Backend result is the authority.
-       *
-       * Example:
-       *
-       * restaurant
-       * pos
-       * kds
-       */
-      const allowedAppCodes =
-        new Set(
-          accessProfile
-            .applications
-            .map(
-              (
-                application,
-              ) =>
-                application.code,
-            ),
+      if (openHref) {
+        window.location.replace(
+          openHref,
         );
-
-      /*
-       * APP_CATALOG contains only frontend
-       * navigation / presentation metadata.
-       *
-       * Authorization comes from Backend.
-       */
-      return APP_CATALOG.filter(
-        (
-          app,
-        ) =>
-          allowedAppCodes.has(
-            app.code,
-          ),
-      );
+      }
     },
-    [
-      accessProfileState
-        .profile,
-    ],
+    [openHref],
   );
 
   /*
@@ -313,64 +274,31 @@ const availableApps =
     await signOut();
   }
 
-  /*
-   * ==========================================
-   * ACCESS PROFILE LOADING
-   * ==========================================
-   */
   if (
-    accessProfileState.status ===
-      "idle" ||
-    accessProfileState.status ===
-      "loading"
+    !target ||
+    target.type ===
+      "open"
   ) {
+    /*
+     * Opening the only application.
+     */
     return (
       <FullPageLoader />
     );
   }
 
-  /*
-   * ==========================================
-   * ACCESS PROFILE ERROR
-   * ==========================================
-   *
-   * Same unified error page as everywhere
-   * else: offline / 503 / 500 chosen from the
-   * actual error, with a real retry.
-   */
   if (
-    accessProfileState.status ===
-      "error" ||
-    !accessProfileState.profile
+    target.type ===
+    "none"
   ) {
     return (
-      <ErrorPage
-        kind={
-          errorPageKindFromError(
-            accessProfileState.error,
-          )
-        }
-        reference={
-          errorReferenceFromError(
-            accessProfileState.error,
-          )
-        }
-        homeHref="/apps"
-        onRetry={() => {
-          void loadMyAccessProfile(
-            true,
-          ).catch(
-            () => {
-              /*
-               * Store already holds the new
-               * error state.
-               */
-            },
-          );
-        }}
+      <Navigate
+        to="/no-access"
+        replace
       />
     );
   }
+
   return (
     <main
       className="

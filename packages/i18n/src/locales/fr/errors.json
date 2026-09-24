@@ -2,7 +2,6 @@
   "auth": {
     "invalidCredentials": "L’adresse e-mail ou le mot de passe est incorrect.",
     "generic": "Impossible de vous connecter. Veuillez réessayer.",
-
     "mfaInvalidCode": "Le code de vérification est incorrect.",
     "mfaExpired": "La vérification a expiré.",
     "mfaTooManyAttempts": "Trop de tentatives de vérification. Connectez-vous à nouveau.",
@@ -24,6 +23,11 @@
       "badge": "Aucun accès",
       "title": "Cette application n’est pas disponible pour votre compte",
       "description": "Votre compte n’a pas accès à Onsetway {{application}}. Ouvrez l’une de vos applications disponibles ou demandez l’accès à votre administrateur."
+    },
+    "noApplications": {
+      "badge": "Aucune application",
+      "title": "Votre compte n'est encore lié à aucune application",
+      "description": "Votre compte est actif, mais aucune application ne lui a été attribuée. Demandez un rôle à votre administrateur, puis réessayez."
     },
     "serverError": {
       "badge": "Un problème est survenu",
@@ -55,5 +59,10 @@
     },
     "helpLine": "Besoin d’aide ? Contactez votre administrateur système.",
     "loading": "Chargement…"
+  },
+  "applications": {
+    "restaurant": "Gestion du restaurant",
+    "pos": "Point de vente",
+    "kds": "Écran de cuisine"
   }
 }

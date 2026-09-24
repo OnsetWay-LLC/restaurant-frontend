@@ -49,6 +49,20 @@ let loadPromise: Promise<AccessProfile> | null = null;
 
 /*
  * ==========================================
+ * GENERATION (stale-response guard)
+ * ==========================================
+ *
+ * Bumped by clearAccessProfile(). A response
+ * that arrives for an older generation (e.g.
+ * user A signed out while A's request was
+ * still running, then user B signed in) is
+ * dropped, so it can never overwrite the
+ * current state with another user's access.
+ */
+let generation = 0;
+
+/*
+ * ==========================================
  * NOTIFY
  * ==========================================
  */
@@ -103,6 +117,8 @@ export function subscribeAccessProfile(listener: Listener): () => void {
  * authentication failure
  */
 export function clearAccessProfile(): void {
+  generation += 1;
+
   loadPromise = null;
 
   setState({
@@ -134,16 +150,28 @@ export function loadMyAccessProfile(force = false): Promise<AccessProfile> {
     return loadPromise;
   }
 
+  /*
+   * Never keep showing a previous profile
+   * while a new one is loading.
+   */
   setState({
     status: "loading",
 
-    profile: currentState.profile,
+    profile: null,
 
     error: null,
   });
 
-  loadPromise = getMyAccessProfile()
+  const requestGeneration = generation;
+
+  const isStale = () => requestGeneration !== generation;
+
+  const request: Promise<AccessProfile> = getMyAccessProfile()
     .then((profile) => {
+      if (isStale()) {
+        return profile;
+      }
+
       setState({
         status: "ready",
 
@@ -155,6 +183,10 @@ export function loadMyAccessProfile(force = false): Promise<AccessProfile> {
       return profile;
     })
     .catch((error) => {
+      if (isStale()) {
+        throw error;
+      }
+
       setState({
         status: "error",
 
@@ -166,8 +198,12 @@ export function loadMyAccessProfile(force = false): Promise<AccessProfile> {
       throw error;
     })
     .finally(() => {
-      loadPromise = null;
+      if (loadPromise === request) {
+        loadPromise = null;
+      }
     });
 
-  return loadPromise;
+  loadPromise = request;
+
+  return request;
 }

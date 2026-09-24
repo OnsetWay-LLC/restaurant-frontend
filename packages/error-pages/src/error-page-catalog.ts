@@ -3,6 +3,7 @@ import {
   LockKeyhole,
   ServerCrash,
   ShieldX,
+  UserX,
   WifiOff,
   Wrench,
   type LucideIcon,
@@ -30,6 +31,7 @@ export type ErrorPageKind =
   | "notFound"
   | "forbidden"
   | "noAppAccess"
+  | "noApplications"
   | "serverError"
   | "serviceUnavailable"
   | "offline";
@@ -108,6 +110,20 @@ export const ERROR_PAGE_CATALOG: Record<
     code: "403",
     icon: LockKeyhole,
     primaryAction: "goToApps",
+    secondaryAction: "signOut",
+    showReference: false,
+  },
+
+  /*
+   * Signed in, but the account has no
+   * application at all (0 apps). "Try again"
+   * reloads access after an admin assigns a
+   * role.
+   */
+  noApplications: {
+    code: null,
+    icon: UserX,
+    primaryAction: "tryAgain",
     secondaryAction: "signOut",
     showReference: false,
   },

@@ -18,12 +18,20 @@ import {
 } from "@onsetway/error-pages";
 
 import {
+  AccessProfileGate,
+} from "@onsetway/access-control";
+
+import {
   AccountSecurityPage,
 } from "../../pages/AccountSecurityPage";
 
 import {
   AppLauncherPage,
 } from "../../pages/AppLauncherPage";
+
+import {
+  NoAccessPage,
+} from "../../pages/NoAccessPage";
 
 /*
  * ==========================================
@@ -39,7 +47,11 @@ import {
  *   /login, /mfa
  *
  * Signed in only (else → /login?returnTo=):
- *   /apps, /account/security
+ *   /apps, /no-access, /account/security
+ *
+ * After sign-in (/apps):
+ *   0 apps → /no-access, 1 app → open it,
+ *   2+ apps → choose
  */
 const PLATFORM_HOME_HREF =
   "/apps";
@@ -114,7 +126,30 @@ export const platformRouter =
 
           element: (
             <RequireAuth>
-              <AppLauncherPage />
+              <AccessProfileGate
+                homeHref={
+                  PLATFORM_HOME_HREF
+                }
+              >
+                <AppLauncherPage />
+              </AccessProfileGate>
+            </RequireAuth>
+          ),
+        },
+
+        {
+          path:
+            "/no-access",
+
+          element: (
+            <RequireAuth>
+              <AccessProfileGate
+                homeHref={
+                  PLATFORM_HOME_HREF
+                }
+              >
+                <NoAccessPage />
+              </AccessProfileGate>
             </RequireAuth>
           ),
         },

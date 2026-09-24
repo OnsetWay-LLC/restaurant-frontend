@@ -48,3 +48,24 @@ export function canAtBranch(
 ): boolean {
   return can(getBranchPermissions(profile, branchId), permissionCode);
 }
+
+/*
+ * ==========================================
+ * PERMISSION REQUIREMENT
+ * ==========================================
+ *
+ * One code, or a list meaning "any of".
+ *
+ * "org.branch.create"
+ * ["org.branch.update", "org.branch.activate"]
+ */
+export type PermissionRequirement = string | readonly string[];
+
+export function meetsRequirement(
+  permissions: readonly EffectivePermission[],
+  requirement: PermissionRequirement,
+): boolean {
+  const codes = typeof requirement === "string" ? [requirement] : requirement;
+
+  return codes.some((code) => can(permissions, code));
+}
