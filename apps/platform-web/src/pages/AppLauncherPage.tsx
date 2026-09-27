@@ -490,19 +490,7 @@ export function AppLauncherPage() {
             "
           >
             <OnsetwayBrand
-              productLabel="Restaurant"
-
-              animatedMark={
-                false
-              }
-
-              sphereSize="4.25rem"
-
-              wordmarkWidth="8.75rem"
-
-              gap="0.15rem"
-
-              wordmarkOffset="-0.75rem"
+              size="4.5rem"
             />
           </div>
 

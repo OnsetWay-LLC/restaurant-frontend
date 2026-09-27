@@ -276,9 +276,6 @@ export function ErrorPage({
           },
         )
       }
-      productLabel={
-        productLabel
-      }
       actions={
         <>
           {definition.secondaryAction &&

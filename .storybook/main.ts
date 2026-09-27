@@ -6,6 +6,7 @@ const config: StorybookConfig = {
  stories: [
   "../packages/ui/src/**/*.stories.@(ts|tsx)",
   "../packages/error-pages/src/**/*.stories.@(ts|tsx)",
+  "../packages/brand/src/**/*.stories.@(ts|tsx)",
   "../apps/*/src/**/*.stories.@(ts|tsx)",
 ],
   addons: [

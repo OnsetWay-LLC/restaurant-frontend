@@ -8,77 +8,64 @@ import {
 
 import {
   OnsetwayWordmark,
+  WORDMARK_ASPECT_RATIO,
 } from "./OnsetwayWordmark";
 
+/*
+ * ==========================================
+ * ONSETWAY BRAND LOCKUP
+ * ==========================================
+ *
+ *   ( sphere )  gap  OW / ONSET WAY / RESTAURANT
+ *
+ * One size drives everything, so the lockup
+ * is identical on every screen:
+ *
+ *   sphere diameter  = size
+ *   gap              = 0.24 × size
+ *   wordmark height  = size  (width 1.04 × size)
+ *
+ * Ratios measured from the reference brand
+ * lockup.
+ */
+const GAP_RATIO = 0.24;
+
 export interface OnsetwayBrandProps {
+  /*
+   * Visible sphere diameter (any CSS length,
+   * e.g. "4rem" or a clamp()).
+   */
+  size?: string;
+
+  /*
+   * 3D sphere rotation (still for users who
+   * prefer reduced motion).
+   */
+  animated?: boolean;
+
   className?: string;
 
   style?: CSSProperties;
-
-  productLabel?: string;
-
-  animatedMark?: boolean;
-
-  sphereSize?: string;
-
-  wordmarkWidth?: string;
-
-  gap?: string;
-
-  wordmarkOffset?: string;
 }
 
 export function OnsetwayBrand({
+  size = "clamp(4rem, 9vw, 6rem)",
+  animated = true,
   className,
   style,
-
-  productLabel =
-    "Restaurant",
-
-  animatedMark =
-    false,
-
-  sphereSize =
-    "clamp(5.5rem, 12vw, 10.5rem)",
-
-  wordmarkWidth =
-    "clamp(9rem, 18vw, 18rem)",
-
-  gap =
-    "0rem",
-
-  wordmarkOffset =
-    "-1.27rem",
 }: OnsetwayBrandProps) {
   return (
     <div
-      className={
-        className
-      }
+      className={className}
       style={{
-        display:
-          "flex",
-
-        width:
-          "100%",
-
-        minWidth:
-          0,
-
-        alignItems:
-          "center",
-
-        justifyContent:
-          "center",
-
-        gap,
-
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: `calc(${size} * ${GAP_RATIO})`,
         ...style,
       }}
       role="img"
-      aria-label={
-        `Onsetway ${productLabel}`
-      }
+      aria-label="Onsetway Restaurant"
       /*
        * A logo is never mirrored: keep mark +
        * wordmark order identical in Arabic
@@ -86,44 +73,21 @@ export function OnsetwayBrand({
        */
       dir="ltr"
     >
-      {/* Geometric mark */}
       <BrandSphere
         decorative
-        animated={
-          animatedMark
-        }
+        animated={animated}
         style={{
-          width:
-            sphereSize,
-
-          height:
-            sphereSize,
-
-          flex:
-            "0 0 auto",
+          width: size,
+          height: size,
+          flex: "0 0 auto",
         }}
       />
 
-      {/* Wordmark */}
       <OnsetwayWordmark
-        productLabel={
-          productLabel
-        }
         style={{
-          width:
-            wordmarkWidth,
-
-          height:
-            "auto",
-
-          minWidth:
-            0,
-
-          flex:
-            "0 1 auto",
-
-          marginInlineStart:
-            wordmarkOffset,
+          height: size,
+          width: `calc(${size} * ${WORDMARK_ASPECT_RATIO})`,
+          flex: "0 0 auto",
         }}
       />
     </div>

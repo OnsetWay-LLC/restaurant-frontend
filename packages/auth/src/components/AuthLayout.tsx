@@ -30,10 +30,6 @@ import {
   OnsetwayBrand,
 } from "@onsetway/brand";
 
-import type {
-  AuthAppId,
-} from "../config";
-
 import authBackgroundLight
   from "../assets/auth-background-light.png";
 
@@ -87,12 +83,6 @@ export interface AuthLayoutProps {
 
   subtitle:
     string;
-
-  appId?:
-    AuthAppId;
-
-  productLabel?:
-    string;
 }
 
 export function AuthLayout({
@@ -101,10 +91,6 @@ export function AuthLayout({
   title,
 
   subtitle,
-
- 
-  productLabel =
-    "Restaurant",
 }: AuthLayoutProps) {
   const {
   t: tCommon,
@@ -564,15 +550,7 @@ function handleLanguageChange(
                ================================== */}
             <div className="mb-5">
               <OnsetwayBrand
-                productLabel={
-                  productLabel
-                }
-                animatedMark={
-                  false
-                }
-                sphereSize="clamp(5rem, 9vw, 8rem)"
-                wordmarkWidth="clamp(8.5rem, 14vw, 13rem)"
-                wordmarkOffset="-1.25rem"
+                size="clamp(4.5rem, 8vw, 6rem)"
               />
             </div>
 

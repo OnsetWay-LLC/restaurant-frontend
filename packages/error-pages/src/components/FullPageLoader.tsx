@@ -15,9 +15,6 @@ import {
 } from "./ErrorPageLayout";
 
 export interface FullPageLoaderProps {
-  productLabel?:
-    string;
-
   /*
    * Defaults to errors:pages.loading.
    */
@@ -35,9 +32,6 @@ export interface FullPageLoaderProps {
  * never flashes a different screen.
  */
 export function FullPageLoader({
-  productLabel =
-    "Platform",
-
   label,
 }: FullPageLoaderProps) {
   const {
@@ -68,15 +62,7 @@ export function FullPageLoader({
         "
       >
         <OnsetwayBrand
-          productLabel={
-            productLabel
-          }
-          animatedMark={
-            false
-          }
-          sphereSize="clamp(3.75rem, 9vw, 5rem)"
-          wordmarkWidth="clamp(7.5rem, 16vw, 9.5rem)"
-          wordmarkOffset="-0.85rem"
+          size="clamp(3.5rem, 9vw, 4.5rem)"
         />
 
         <div

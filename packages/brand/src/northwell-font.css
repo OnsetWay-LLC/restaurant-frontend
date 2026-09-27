@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "Northwell";
+
+  src: url("./assets/fonts/Northwell.ttf")
+    format("truetype");
+
+  font-style: normal;
+  font-weight: 400;
+
+  /*
+   * Logo font.
+   *
+   * Avoid showing a fallback font
+   * before Northwell is ready.
+   */
+  font-display: block;
+}

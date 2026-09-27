@@ -1,1431 +1,29 @@
-// import {
-//   useId,
-//   type CSSProperties,
-// } from "react";
-
-// type Point3D = {
-//   x: number;
-//   y: number;
-//   z: number;
-// };
-
-// type Face = [
-//   number,
-//   number,
-//   number,
-// ];
-
-// type Edge = [
-//   number,
-//   number,
-// ];
-// type RestaurantNodeIcon =
-//   | "pizza"
-//   | "shawarma"
-//   | "burger"
-//   | "soup"
-//   | "fish"
-//   | "plate"
-//   | "cake"
-//   | "drink"
-//   | "utensils";
-
-// interface RestaurantNodeDecoration {
-//   icon:
-//     RestaurantNodeIcon;
-
-//   scale:
-//     number;
-// }
-
-// /*
-//  * IMPORTANT:
-//  *
-//  * الأرقام هون هي indexes لعُقد حقيقية
-//  * داخل sphereMesh.
-//  *
-//  * مش top/left وهمي.
-//  *
-//  * يعني:
-//  *
-//  * node 15
-//  *   ↓
-//  * projectedVertices[15]
-//  *   ↓
-//  * x / y / z الحقيقيين
-//  *   ↓
-//  * Chef icon تنرسم على نفس العقدة
-//  */
-// const RESTAURANT_NODE_DECORATIONS:
-//   Partial<
-//     Record<
-//       number,
-//       RestaurantNodeDecoration
-//     >
-//   > = {
-//     15: {
-//       icon: "pizza",
-//       scale: 2.1,
-//     },
-
-//     14: {
-//       icon: "shawarma",
-//       scale: 2.2,
-//     },
-
-//     30: {
-//       icon: "burger",
-//       scale: 2.0,
-//     },
-
-//     13: {
-//       icon: "fish",
-//       scale: 1.95,
-//     },
-
-//     9: {
-//       icon: "soup",
-//       scale: 2.0,
-//     },
-
-//     24: {
-//       icon: "plate",
-//       scale: 1.85,
-//     },
-
-//     33: {
-//       icon: "cake",
-//       scale: 1.95,
-//     },
-
-//     32: {
-//       icon: "drink",
-//       scale: 1.9,
-//     },
-
-//     5: {
-//       icon: "utensils",
-//       scale: 1.85,
-//     },
-    
-//   };
-// const PHI =
-//   (1 + Math.sqrt(5)) / 2;
-
-// /*
-//  * Base Icosahedron.
-//  *
-//  * هاي النقاط هي أساس المجسم.
-//  * بعدين بنعمل subdivision حتى نحصل
-//  * على network أغنى وأقرب للهوية.
-//  */
-// interface RestaurantNodeGlyphProps {
-//   icon:
-//     RestaurantNodeIcon;
-
-//   x:
-//     number;
-
-//   y:
-//     number;
-
-//   size:
-//     number;
-// }
-
-// function RestaurantNodeGlyph({
-//   icon,
-//   x,
-//   y,
-//   size,
-// }: RestaurantNodeGlyphProps) {
-//   return (
-//     <svg
-//       x={
-//         x - size / 2
-//       }
-//       y={
-//         y - size / 2
-//       }
-//       width={
-//         size
-//       }
-//       height={
-//         size
-//       }
-//       viewBox="0 0 24 24"
-
-//       fill="none"
-
-//       stroke="var(--brand-logo-deep)"
-
-//       strokeWidth="1.75"
-
-//       strokeLinecap="round"
-//       strokeLinejoin="round"
-
-//       overflow="visible"
-//     >
-//       {/* ==============================
-//           PIZZA
-//          ============================== */}
-//       {icon ===
-//         "pizza" && (
-//         <>
-//           <path
-//             d="
-//               M 5 20
-//               L 9 6
-
-//               C 13 4,
-//                 17 5,
-//                 20 8
-
-//               Z
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 9 6
-
-//               C 13 4,
-//                 17 5,
-//                 20 8
-//             "
-//           />
-
-//           <circle
-//             cx="11"
-//             cy="10"
-//             r="1"
-//           />
-
-//           <circle
-//             cx="15"
-//             cy="9"
-//             r="1"
-//           />
-
-//           <circle
-//             cx="10"
-//             cy="14"
-//             r="0.9"
-//           />
-//         </>
-//       )}
-
-//       {/* ==============================
-//           SHAWARMA
-//          ============================== */}
-//       {icon ===
-//         "shawarma" && (
-//         <>
-//           {/* Vertical spit */}
-//           <path
-//             d="
-//               M 12 2
-//               V 22
-//             "
-//           />
-
-//           {/* Top */}
-//           <path
-//             d="
-//               M 8 5
-//               C 10 4,
-//                 14 4,
-//                 16 5
-
-//               L 15 8
-//               H 9
-//               Z
-//             "
-//           />
-
-//           {/* Meat layer 1 */}
-//           <path
-//             d="
-//               M 9 8
-//               H 15
-
-//               L 16 11
-
-//               H 8
-
-//               Z
-//             "
-//           />
-
-//           {/* Meat layer 2 */}
-//           <path
-//             d="
-//               M 8 11
-//               H 16
-
-//               L 15 14
-
-//               H 9
-
-//               Z
-//             "
-//           />
-
-//           {/* Meat layer 3 */}
-//           <path
-//             d="
-//               M 9 14
-//               H 15
-
-//               L 14 17
-
-//               H 10
-
-//               Z
-//             "
-//           />
-
-//           {/* Base */}
-//           <path
-//             d="
-//               M 7 21
-//               H 17
-//             "
-//           />
-//         </>
-//       )}
-
-      
-//       {/* ==============================
-//           BURGER
-//          ============================== */}
-//       {icon ===
-//         "burger" && (
-//         <>
-//           {/* top bun */}
-//           <path
-//             d="
-//               M 5 10
-
-//               C 6 5,
-//                 18 5,
-//                 19 10
-
-//               Z
-//             "
-//           />
-
-//           {/* filling */}
-//           <path
-//             d="
-//               M 4 12
-//               H 20
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 5 15
-//               H 19
-//             "
-//           />
-
-//           {/* bottom bun */}
-//           <path
-//             d="
-//               M 6 18
-//               H 18
-
-//               C 18 20,
-//                 6 20,
-//                 6 18
-
-//               Z
-//             "
-//           />
-//         </>
-//       )}
-
-//       {/* ==============================
-//           SOUP / HOT BOWL
-//          ============================== */}
-//       {icon ===
-//         "soup" && (
-//         <>
-//           {/* steam */}
-//           <path
-//             d="
-//               M 9 3
-
-//               C 7 5,
-//                 11 6,
-//                 9 8
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 13 3
-
-//               C 11 5,
-//                 15 6,
-//                 13 8
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 17 4
-
-//               C 15 6,
-//                 18 7,
-//                 16 9
-//             "
-//           />
-
-//           {/* bowl */}
-//           <path
-//             d="
-//               M 5 11
-//               H 19
-
-//               C 18 17,
-//                 15 20,
-//                 12 20
-
-//               C 9 20,
-//                 6 17,
-//                 5 11
-
-//               Z
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 7 20
-//               H 17
-//             "
-//           />
-//         </>
-//       )}
-
-//       {/* ==============================
-//           FISH
-//          ============================== */}
-//       {icon ===
-//         "fish" && (
-//         <>
-//           <path
-//             d="
-//               M 3 12
-
-//               C 7 7,
-//                 13 7,
-//                 17 12
-
-//               C 13 17,
-//                 7 17,
-//                 3 12
-
-//               Z
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 17 12
-
-//               L 21 8
-
-//               V 16
-
-//               Z
-//             "
-//           />
-
-//           <circle
-//             cx="8"
-//             cy="11"
-//             r="0.8"
-//             fill="var(--brand-logo-deep)"
-//             stroke="none"
-//           />
-//         </>
-//       )}
-//       {/* ==============================
-//           CAKE
-//          ============================== */}
-//       {icon ===
-//         "cake" && (
-//         <>
-//           <path
-//             d="
-//               M 6 19
-//               H 18
-//               V 12
-//               H 6
-//               Z
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 6 12
-//               C 8 9,
-//                 10 9,
-//                 12 12
-
-//               C 14 9,
-//                 16 9,
-//                 18 12
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 12 7
-//               V 12
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 12 5
-//               C 11.2 6,
-//                 11.4 7,
-//                 12 7
-
-//               C 12.6 7,
-//                 12.8 6,
-//                 12 5
-//             "
-//           />
-//         </>
-//       )}
-
-//       {/* ==============================
-//           DRINK
-//          ============================== */}
-//       {icon ===
-//         "drink" && (
-//         <>
-//           <path
-//             d="
-//               M 8 6
-//               H 16
-
-//               L 15 20
-//               H 9
-//               Z
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 10 3
-//               L 14 7
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 12 9
-//               V 16
-//             "
-//             opacity="0.55"
-//           />
-//         </>
-//       )}
-//       {/* ==============================
-//           PLATE
-//          ============================== */}
-//       {icon ===
-//         "plate" && (
-//         <>
-//           <circle
-//             cx="12"
-//             cy="12"
-//             r="7"
-//           />
-
-//           <circle
-//             cx="12"
-//             cy="12"
-//             r="3.8"
-//           />
-
-//           <path
-//             d="
-//               M 4 5
-//               V 10
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 2.5 5
-//               V 8
-
-//               C 2.5 9,
-//                 3 10,
-//                 4 10
-
-//               C 5 10,
-//                 5.5 9,
-//                 5.5 8
-
-//               V 5
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 4 10
-//               V 19
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 20 5
-//               V 19
-//             "
-//           />
-//         </>
-//       )}
-
-//       {/* ==============================
-//           FORK + KNIFE
-//          ============================== */}
-//       {icon ===
-//         "utensils" && (
-//         <>
-//           {/* Fork */}
-//           <path
-//             d="
-//               M 7 3
-//               V 9
-
-//               C 7 11,
-//                 9 11,
-//                 9 9
-
-//               V 3
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 8 3
-//               V 9
-//             "
-//           />
-
-//           <path
-//             d="
-//               M 8 11
-//               V 21
-//             "
-//           />
-
-//           {/* Knife */}
-//           <path
-//             d="
-//               M 16 3
-
-//               C 19 6,
-//                 19 10,
-//                 16 12
-
-//               V 21
-//             "
-//           />
-//         </>
-        
-//       )}
-//     </svg>
-//   );
-// }
-// const BASE_VERTICES: Point3D[] = [
-//   { x: -1, y: PHI, z: 0 },
-//   { x: 1, y: PHI, z: 0 },
-//   { x: -1, y: -PHI, z: 0 },
-//   { x: 1, y: -PHI, z: 0 },
-
-//   { x: 0, y: -1, z: PHI },
-//   { x: 0, y: 1, z: PHI },
-//   { x: 0, y: -1, z: -PHI },
-//   { x: 0, y: 1, z: -PHI },
-
-//   { x: PHI, y: 0, z: -1 },
-//   { x: PHI, y: 0, z: 1 },
-//   { x: -PHI, y: 0, z: -1 },
-//   { x: -PHI, y: 0, z: 1 },
-// ];
-
-// const BASE_FACES: Face[] = [
-//   [0, 11, 5],
-//   [0, 5, 1],
-//   [0, 1, 7],
-//   [0, 7, 10],
-//   [0, 10, 11],
-
-//   [1, 5, 9],
-//   [5, 11, 4],
-//   [11, 10, 2],
-//   [10, 7, 6],
-//   [7, 1, 8],
-
-//   [3, 9, 4],
-//   [3, 4, 2],
-//   [3, 2, 6],
-//   [3, 6, 8],
-//   [3, 8, 9],
-
-//   [4, 9, 5],
-//   [2, 4, 11],
-//   [6, 2, 10],
-//   [8, 6, 7],
-//   [9, 8, 1],
-// ];
-
-// function normalizePoint(
-//   point: Point3D,
-// ): Point3D {
-//   const length =
-//     Math.sqrt(
-//       point.x ** 2 +
-//       point.y ** 2 +
-//       point.z ** 2,
-//     );
-
-//   return {
-//     x: point.x / length,
-//     y: point.y / length,
-//     z: point.z / length,
-//   };
-// }
-
-// function midpoint(
-//   first: Point3D,
-//   second: Point3D,
-// ): Point3D {
-//   return normalizePoint({
-//     x:
-//       (first.x + second.x) /
-//       2,
-
-//     y:
-//       (first.y + second.y) /
-//       2,
-
-//     z:
-//       (first.z + second.z) /
-//       2,
-//   });
-// }
-
-// function createSphereMesh() {
-//   const vertices =
-//     BASE_VERTICES.map(
-//       normalizePoint,
-//     );
-
-//   const midpointCache =
-//     new Map<string, number>();
-
-//   function getMidpointIndex(
-//     firstIndex: number,
-//     secondIndex: number,
-//   ) {
-//     const low =
-//       Math.min(
-//         firstIndex,
-//         secondIndex,
-//       );
-
-//     const high =
-//       Math.max(
-//         firstIndex,
-//         secondIndex,
-//       );
-
-//     const key =
-//       `${low}:${high}`;
-
-//     const existing =
-//       midpointCache.get(
-//         key,
-//       );
-
-//     if (
-//       existing !== undefined
-//     ) {
-//       return existing;
-//     }
-
-//     const point =
-//       midpoint(
-//         vertices[firstIndex],
-//         vertices[secondIndex],
-//       );
-
-//     const index =
-//       vertices.length;
-
-//     vertices.push(
-//       point,
-//     );
-
-//     midpointCache.set(
-//       key,
-//       index,
-//     );
-
-//     return index;
-//   }
-
-//   const faces: Face[] = [];
-
-//   BASE_FACES.forEach(
-//     ([a, b, c]) => {
-//       const ab =
-//         getMidpointIndex(
-//           a,
-//           b,
-//         );
-
-//       const bc =
-//         getMidpointIndex(
-//           b,
-//           c,
-//         );
-
-//       const ca =
-//         getMidpointIndex(
-//           c,
-//           a,
-//         );
-
-//       faces.push(
-//         [a, ab, ca],
-//         [b, bc, ab],
-//         [c, ca, bc],
-//         [ab, bc, ca],
-//       );
-//     },
-//   );
-
-//   const edgeKeys =
-//     new Set<string>();
-
-//   const edges: Edge[] = [];
-
-//   function addEdge(
-//     first: number,
-//     second: number,
-//   ) {
-//     const low =
-//       Math.min(
-//         first,
-//         second,
-//       );
-
-//     const high =
-//       Math.max(
-//         first,
-//         second,
-//       );
-
-//     const key =
-//       `${low}:${high}`;
-
-//     if (
-//       edgeKeys.has(key)
-//     ) {
-//       return;
-//     }
-
-//     edgeKeys.add(key);
-
-//     edges.push([
-//       low,
-//       high,
-//     ]);
-//   }
-
-//   faces.forEach(
-//     ([a, b, c]) => {
-//       addEdge(a, b);
-//       addEdge(b, c);
-//       addEdge(c, a);
-//     },
-//   );
-
-//   return {
-//     vertices,
-//     edges,
-//   };
-// }
-
-// const sphereMesh =
-//   createSphereMesh();
-
-// /*
-//  * Static 3D orientation.
-//  *
-//  * مش مخليين المجسم face-on بشكل ممل.
-//  * بنميله قليلًا حتى تظهر الـdepth.
-//  */
-// function rotatePoint(
-//   point: Point3D,
-// ): Point3D {
-//   const rotateX =
-//     0.28;
-
-//   const rotateY =
-//     -0.42;
-
-//   const cosX =
-//     Math.cos(
-//       rotateX,
-//     );
-
-//   const sinX =
-//     Math.sin(
-//       rotateX,
-//     );
-
-//   const cosY =
-//     Math.cos(
-//       rotateY,
-//     );
-
-//   const sinY =
-//     Math.sin(
-//       rotateY,
-//     );
-
-//   const yAfterX =
-//     point.y * cosX -
-//     point.z * sinX;
-
-//   const zAfterX =
-//     point.y * sinX +
-//     point.z * cosX;
-
-//   const xAfterY =
-//     point.x * cosY +
-//     zAfterX * sinY;
-
-//   const zAfterY =
-//     -point.x * sinY +
-//     zAfterX * cosY;
-
-//   return {
-//     x: xAfterY,
-//     y: yAfterX,
-//     z: zAfterY,
-//   };
-// }
-
-// const projectedVertices =
-//   sphereMesh.vertices.map(
-//     (vertex) => {
-//       const rotated =
-//         rotatePoint(
-//           vertex,
-//         );
-
-//       return {
-//         x:
-//           120 +
-//           rotated.x * 91,
-
-//         y:
-//           120 -
-//           rotated.y * 91,
-
-//         z:
-//           rotated.z,
-//       };
-//     },
-//   );
-
-// const sortedEdges =
-//   [...sphereMesh.edges].sort(
-//     (
-//       [firstA, firstB],
-//       [secondA, secondB],
-//     ) => {
-//       const firstDepth =
-//         (
-//           projectedVertices[
-//             firstA
-//           ].z +
-//           projectedVertices[
-//             firstB
-//           ].z
-//         ) / 2;
-
-//       const secondDepth =
-//         (
-//           projectedVertices[
-//             secondA
-//           ].z +
-//           projectedVertices[
-//             secondB
-//           ].z
-//         ) / 2;
-
-//       return (
-//         firstDepth -
-//         secondDepth
-//       );
-//     },
-//   );
-
-// export interface BrandSphereProps {
-//   className?: string;
-
-//   style?: CSSProperties;
-
-//   animated?: boolean;
-
-//   decorative?: boolean;
-
-//   ariaLabel?: string;
-
-//   /*
-//    * Show restaurant / food
-//    * decorations on selected nodes.
-//    *
-//    * default = false
-//    *
-//    * حتى اللوجو الصغير يضل clean.
-//    */
-//   showRestaurantIcons?: boolean;
-// }
-
-// export function BrandSphere({
-//   className,
-//   style,
-
-//   animated = false,
-
-//   decorative = true,
-
-//   ariaLabel =
-//     "Onsetway geometric sphere",
-
-//   showRestaurantIcons =
-//     false,
-// }: BrandSphereProps) {
-//   const rawId =
-//     useId();
-
-//   const id =
-//     rawId.replace(
-//       /:/g,
-//       "",
-//     );
-
-//   const strokeGradientId =
-//     `${id}-stroke`;
-
-//   const nodeGradientId =
-//     `${id}-node`;
-
-//   const shadowId =
-//     `${id}-shadow`;
-
-//   return (
-//     <svg
-//       viewBox="0 0 240 240"
-//       className={
-//         className
-//       }
-//       style={style}
-//       aria-hidden={
-//         decorative
-//           ? true
-//           : undefined
-//       }
-//       role={
-//         decorative
-//           ? undefined
-//           : "img"
-//       }
-//       aria-label={
-//         decorative
-//           ? undefined
-//           : ariaLabel
-//       }
-//     >
-//       <defs>
-//         <linearGradient
-//           id={
-//             strokeGradientId
-//           }
-//           x1="0%"
-//           y1="0%"
-//           x2="100%"
-//           y2="100%"
-//         >
-//           <stop
-//             offset="0%"
-//             stopColor="var(--brand-logo-highlight)"
-//           />
-
-//           <stop
-//             offset="45%"
-//             stopColor="var(--brand-logo-secondary)"
-//           />
-
-//           <stop
-//             offset="100%"
-//             stopColor="var(--brand-logo-deep)"
-//           />
-//         </linearGradient>
-
-//         <radialGradient
-//           id={
-//             nodeGradientId
-//           }
-//           cx="35%"
-//           cy="28%"
-//           r="75%"
-//         >
-//           <stop
-//             offset="0%"
-//             stopColor="var(--brand-logo-highlight)"
-//           />
-
-//           <stop
-//             offset="35%"
-//             stopColor="var(--brand-logo-secondary)"
-//           />
-
-//           <stop
-//             offset="100%"
-//             stopColor="var(--brand-logo-deep)"
-//           />
-//         </radialGradient>
-
-//         <filter
-//           id={
-//             shadowId
-//           }
-//           x="-30%"
-//           y="-30%"
-//           width="160%"
-//           height="160%"
-//         >
-//           <feDropShadow
-//             dx="0"
-//             dy="1"
-//             stdDeviation="1.4"
-//             floodColor="var(--brand-logo-shadow)"
-//             floodOpacity="0.28"
-//           />
-//         </filter>
-//       </defs>
-
-//       <style>
-//         {`
-//           @keyframes onsetway-brand-spin {
-//             from {
-//               transform: rotate(0deg);
-//             }
-
-//             to {
-//               transform: rotate(360deg);
-//             }
-//           }
-
-//           .onsetway-brand-spin {
-//             transform-box: fill-box;
-//             transform-origin: center;
-//             animation:
-//               onsetway-brand-spin
-//               34s
-//               linear
-//               infinite;
-//           }
-
-//           @media (
-//             prefers-reduced-motion:
-//             reduce
-//           ) {
-//             .onsetway-brand-spin {
-//               animation: none;
-//             }
-//           }
-//         `}
-//       </style>
-
-//       <g
-//         className={
-//           animated
-//             ? "onsetway-brand-spin"
-//             : undefined
-//         }
-//         filter={
-//           `url(#${shadowId})`
-//         }
-//       >
-//         {/* Outer sphere boundary */}
-//         <circle
-//           cx="120"
-//           cy="120"
-//           r="93"
-//           fill="none"
-//           stroke={
-//             `url(#${strokeGradientId})`
-//           }
-//           strokeWidth="1.8"
-//           opacity="0.7"
-//         />
-
-//         {/* Network edges */}
-//         {sortedEdges.map(
-//           (
-//             [
-//               firstIndex,
-//               secondIndex,
-//             ],
-//             index,
-//           ) => {
-//             const first =
-//               projectedVertices[
-//                 firstIndex
-//               ];
-
-//             const second =
-//               projectedVertices[
-//                 secondIndex
-//               ];
-
-//             const depth =
-//               (
-//                 first.z +
-//                 second.z
-//               ) / 2;
-
-//             const normalizedDepth =
-//               (depth + 1) / 2;
-
-//             const opacity =
-//               0.18 +
-//               normalizedDepth *
-//                 0.75;
-
-//             const strokeWidth =
-//               0.85 +
-//               normalizedDepth *
-//                 1.25;
-
-//             return (
-//               <line
-//                 key={index}
-//                 x1={first.x}
-//                 y1={first.y}
-//                 x2={second.x}
-//                 y2={second.y}
-//                 stroke={
-//                   `url(#${strokeGradientId})`
-//                 }
-//                 strokeWidth={
-//                   strokeWidth
-//                 }
-//                 strokeLinecap="round"
-//                 opacity={
-//                   opacity
-//                 }
-//                 vectorEffect="non-scaling-stroke"
-//               />
-//             );
-//           },
-//         )}
-
-//         {/* Nodes */}
-//         {/* ==================================
-//     NODES
-//    ================================== */}
-// {projectedVertices.map(
-//   (
-//     point,
-//     index,
-//   ) => {
-//     const normalizedDepth =
-//       (point.z + 1) /
-//       2;
-
-//     /*
-//      * Original node radius.
-//      */
-//     const baseRadius =
-//       2.2 +
-//       normalizedDepth *
-//         2.1;
-
-//     /*
-//      * Is this node one of our
-//      * Restaurant feature nodes?
-//      */
-//     const decoration =
-//       showRestaurantIcons
-//         ? RESTAURANT_NODE_DECORATIONS[
-//             index
-//           ]
-//         : undefined;
-
-//     /*
-//      * Restaurant nodes are larger.
-//      *
-//      * Important:
-//      * Same x/y as original node.
-//      * فقط radius أكبر.
-//      */
-//     const radius =
-//       decoration
-//         ? baseRadius *
-//           decoration.scale
-//         : baseRadius;
-
-//     const opacity =
-//       0.45 +
-//       normalizedDepth *
-//         0.55;
-
-//     return (
-//       <g
-//         key={index}
-//         opacity={
-//           opacity
-//         }
-//       >
-//         {/* ==================================
-//             NODE BODY
-//            ================================== */}
-
-//         {/* Outer halo only for restaurant node */}
-//         {decoration && (
-//           <circle
-//             cx={
-//               point.x
-//             }
-//             cy={
-//               point.y
-//             }
-//             r={
-//               radius +
-//               1.25
-//             }
-//             fill="var(--brand-logo-highlight)"
-//             opacity="0.11"
-//           />
-//         )}
-
-//         {/* Actual node */}
-//         <circle
-//           cx={
-//             point.x
-//           }
-//           cy={
-//             point.y
-//           }
-//           r={
-//             radius
-//           }
-//           fill={
-//             `url(#${nodeGradientId})`
-//           }
-//           stroke={
-//             decoration
-//               ? "var(--brand-logo-primary)"
-//               : "none"
-//           }
-//           strokeWidth={
-//             decoration
-//               ? 0.45
-//               : undefined
-//           }
-//         />
-
-//         {/* ==================================
-//             RESTAURANT ICON
-//            ================================== */}
-
-//         {decoration && (
-//           <RestaurantNodeGlyph
-//             icon={
-//               decoration.icon
-//             }
-//             x={
-//               point.x
-//             }
-//             y={
-//               point.y
-//             }
-//             size={
-//               radius *
-//               1.95
-//             }
-//           />
-//         )}
-
-//         {/* ==================================
-//             METALLIC HIGHLIGHT
-//            ================================== */}
-
-//         {point.z >
-//           0.15 && (
-//           <circle
-//             cx={
-//               point.x -
-//               radius *
-//                 0.24
-//             }
-//             cy={
-//               point.y -
-//               radius *
-//                 0.28
-//             }
-//             r={
-//               Math.max(
-//                 0.55,
-//                 radius *
-//                   (
-//                     decoration
-//                       ? 0.10
-//                       : 0.22
-//                   ),
-//               )
-//             }
-//             fill="var(--brand-logo-highlight)"
-//             opacity={
-//               decoration
-//                 ? 0.48
-//                 : 0.85
-//             }
-//           />
-//         )}
-//       </g>
-//     );
-//   },
-// )}
-//       </g>
-//     </svg>
-//   );
-// }
-
-// without icons 
 import {
+  useEffect,
   useId,
+  useRef,
   type CSSProperties,
 } from "react";
+
+/*
+ * ==========================================
+ * ONSETWAY BRAND SPHERE
+ * ==========================================
+ *
+ * A geodesic sphere (icosahedron subdivided
+ * twice: 162 nodes, 480 edges) drawn as SVG
+ * with fine lines and small bright nodes.
+ *
+ * Animated like a globe: it turns in 3D
+ * around its (slightly tilted) vertical
+ * axis. Nodes and edges facing the viewer
+ * are brighter and larger; the far side is
+ * dimmer — the same depth cue as the brand
+ * video.
+ *
+ * Colors come from the --brand-logo-*
+ * design tokens (light/dark aware).
+ */
 
 type Point3D = {
   x: number;
@@ -1433,27 +31,12 @@ type Point3D = {
   z: number;
 };
 
-type Face = [
-  number,
-  number,
-  number,
-];
+type Face = [number, number, number];
 
-type Edge = [
-  number,
-  number,
-];
+type Edge = [number, number];
 
-const PHI =
-  (1 + Math.sqrt(5)) / 2;
+const PHI = (1 + Math.sqrt(5)) / 2;
 
-/*
- * Base Icosahedron.
- *
- * هاي النقاط هي أساس المجسم.
- * بعدين بنعمل subdivision حتى نحصل
- * على network أغنى وأقرب للهوية.
- */
 const BASE_VERTICES: Point3D[] = [
   { x: -1, y: PHI, z: 0 },
   { x: 1, y: PHI, z: 0 },
@@ -1497,15 +80,8 @@ const BASE_FACES: Face[] = [
   [9, 8, 1],
 ];
 
-function normalizePoint(
-  point: Point3D,
-): Point3D {
-  const length =
-    Math.sqrt(
-      point.x ** 2 +
-      point.y ** 2 +
-      point.z ** 2,
-    );
+function normalizePoint(point: Point3D): Point3D {
+  const length = Math.hypot(point.x, point.y, point.z);
 
   return {
     x: point.x / length,
@@ -1514,161 +90,76 @@ function normalizePoint(
   };
 }
 
-function midpoint(
-  first: Point3D,
-  second: Point3D,
-): Point3D {
-  return normalizePoint({
-    x:
-      (first.x + second.x) /
-      2,
+/*
+ * Subdivide the icosahedron `levels` times,
+ * pushing every new point back onto the unit
+ * sphere.
+ */
+function createSphereMesh(levels: number) {
+  const vertices = BASE_VERTICES.map(normalizePoint);
 
-    y:
-      (first.y + second.y) /
-      2,
+  const midpointCache = new Map<string, number>();
 
-    z:
-      (first.z + second.z) /
-      2,
-  });
-}
+  function getMidpointIndex(first: number, second: number) {
+    const key = `${Math.min(first, second)}:${Math.max(first, second)}`;
 
-function createSphereMesh() {
-  const vertices =
-    BASE_VERTICES.map(
-      normalizePoint,
-    );
+    const cached = midpointCache.get(key);
 
-  const midpointCache =
-    new Map<string, number>();
-
-  function getMidpointIndex(
-    firstIndex: number,
-    secondIndex: number,
-  ) {
-    const low =
-      Math.min(
-        firstIndex,
-        secondIndex,
-      );
-
-    const high =
-      Math.max(
-        firstIndex,
-        secondIndex,
-      );
-
-    const key =
-      `${low}:${high}`;
-
-    const existing =
-      midpointCache.get(
-        key,
-      );
-
-    if (
-      existing !== undefined
-    ) {
-      return existing;
+    if (cached !== undefined) {
+      return cached;
     }
 
-    const point =
-      midpoint(
-        vertices[firstIndex],
-        vertices[secondIndex],
-      );
-
-    const index =
-      vertices.length;
+    const a = vertices[first];
+    const b = vertices[second];
 
     vertices.push(
-      point,
+      normalizePoint({
+        x: (a.x + b.x) / 2,
+        y: (a.y + b.y) / 2,
+        z: (a.z + b.z) / 2,
+      }),
     );
 
-    midpointCache.set(
-      key,
-      index,
-    );
+    midpointCache.set(key, vertices.length - 1);
 
-    return index;
+    return vertices.length - 1;
   }
 
-  const faces: Face[] = [];
+  let faces: Face[] = BASE_FACES;
 
-  BASE_FACES.forEach(
-    ([a, b, c]) => {
-      const ab =
-        getMidpointIndex(
-          a,
-          b,
-        );
+  for (let level = 0; level < levels; level++) {
+    const next: Face[] = [];
 
-      const bc =
-        getMidpointIndex(
-          b,
-          c,
-        );
+    faces.forEach(([a, b, c]) => {
+      const ab = getMidpointIndex(a, b);
+      const bc = getMidpointIndex(b, c);
+      const ca = getMidpointIndex(c, a);
 
-      const ca =
-        getMidpointIndex(
-          c,
-          a,
-        );
+      next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
+    });
 
-      faces.push(
-        [a, ab, ca],
-        [b, bc, ab],
-        [c, ca, bc],
-        [ab, bc, ca],
-      );
-    },
-  );
+    faces = next;
+  }
 
-  const edgeKeys =
-    new Set<string>();
-
+  const edgeKeys = new Set<string>();
   const edges: Edge[] = [];
 
-  function addEdge(
-    first: number,
-    second: number,
-  ) {
-    const low =
-      Math.min(
-        first,
-        second,
-      );
+  function addEdge(first: number, second: number) {
+    const low = Math.min(first, second);
+    const high = Math.max(first, second);
+    const key = `${low}:${high}`;
 
-    const high =
-      Math.max(
-        first,
-        second,
-      );
-
-    const key =
-      `${low}:${high}`;
-
-    if (
-      edgeKeys.has(key)
-    ) {
-      return;
+    if (!edgeKeys.has(key)) {
+      edgeKeys.add(key);
+      edges.push([low, high]);
     }
-
-    edgeKeys.add(key);
-
-    edges.push([
-      low,
-      high,
-    ]);
   }
 
-  faces.forEach(
-    ([a, b, c]) => {
-      addEdge(a, b);
-      addEdge(b, c);
-      addEdge(c, a);
-    },
-  );
+  faces.forEach(([a, b, c]) => {
+    addEdge(a, b);
+    addEdge(b, c);
+    addEdge(c, a);
+  });
 
   return {
     vertices,
@@ -1676,129 +167,129 @@ function createSphereMesh() {
   };
 }
 
-const sphereMesh =
-  createSphereMesh();
+const MESH = createSphereMesh(2);
 
 /*
- * Static 3D orientation.
+ * ==========================================
+ * GEOMETRY (viewBox units)
+ * ==========================================
  *
- * مش مخليين المجسم face-on بشكل ممل.
- * بنميله قليلًا حتى تظهر الـdepth.
+ * Tight viewBox: the rendered element size is
+ * the sphere's visible diameter.
  */
-function rotatePoint(
-  point: Point3D,
-): Point3D {
-  const rotateX =
-    0.28;
+const VIEWBOX_SIZE = 200;
 
-  const rotateY =
-    -0.42;
+const CENTER = VIEWBOX_SIZE / 2;
 
-  const cosX =
-    Math.cos(
-      rotateX,
-    );
+/*
+ * Node centers sit on this radius; the
+ * outline circle just outside it. Leaves
+ * room for the largest node.
+ */
+const RADIUS = 94;
 
-  const sinX =
-    Math.sin(
-      rotateX,
-    );
+const OUTLINE_RADIUS = 95.5;
 
-  const cosY =
-    Math.cos(
-      rotateY,
-    );
+/*
+ * Axis tilt toward the viewer (radians), so
+ * the turning top/bottom caps are visible.
+ */
+const TILT = 0.28;
 
-  const sinY =
-    Math.sin(
-      rotateY,
-    );
+/*
+ * Initial yaw, also the still frame for
+ * prefers-reduced-motion.
+ */
+const START_ANGLE = -0.42;
 
-  const yAfterX =
-    point.y * cosX -
-    point.z * sinX;
+/*
+ * One full turn, in milliseconds.
+ */
+const DEFAULT_PERIOD_MS = 9_000;
 
-  const zAfterX =
-    point.y * sinX +
-    point.z * cosX;
+type Projected = {
+  x: number;
+  y: number;
+  /*
+   * 0 = farthest from the viewer,
+   * 1 = nearest.
+   */
+  depth: number;
+};
 
-  const xAfterY =
-    point.x * cosY +
-    zAfterX * sinY;
+function project(angle: number): Projected[] {
+  const cosY = Math.cos(angle);
+  const sinY = Math.sin(angle);
+  const cosX = Math.cos(TILT);
+  const sinX = Math.sin(TILT);
 
-  const zAfterY =
-    -point.x * sinY +
-    zAfterX * cosY;
+  return MESH.vertices.map((point) => {
+    /*
+     * Spin around the vertical axis…
+     */
+    const x1 = point.x * cosY + point.z * sinY;
+    const z1 = -point.x * sinY + point.z * cosY;
 
+    /*
+     * …then tilt the whole globe.
+     */
+    const y2 = point.y * cosX - z1 * sinX;
+    const z2 = point.y * sinX + z1 * cosX;
+
+    return {
+      x: CENTER + x1 * RADIUS,
+      y: CENTER - y2 * RADIUS,
+      depth: (z2 + 1) / 2,
+    };
+  });
+}
+
+/*
+ * Depth → appearance. Shared by the first
+ * (React) render and every animation frame.
+ */
+function edgeStyle(depth: number) {
   return {
-    x: xAfterY,
-    y: yAfterX,
-    z: zAfterY,
+    opacity: 0.12 + depth * 0.8,
+    width: 0.55 + depth * 1.05,
   };
 }
 
-const projectedVertices =
-  sphereMesh.vertices.map(
-    (vertex) => {
-      const rotated =
-        rotatePoint(
-          vertex,
-        );
+function nodeStyle(depth: number) {
+  return {
+    opacity: 0.35 + depth * 0.65,
+    radius: 1.1 + depth * 1.7,
+    highlight: depth > 0.62,
+  };
+}
 
-      return {
-        x:
-          120 +
-          rotated.x * 91,
+/*
+ * 30 fps is plenty for a slow turn and halves
+ * the work on low-power POS / KDS devices.
+ */
+const FRAME_INTERVAL_MS = 1000 / 30;
 
-        y:
-          120 -
-          rotated.y * 91,
+const INITIAL = project(START_ANGLE);
 
-        z:
-          rotated.z,
-      };
-    },
-  );
-
-const sortedEdges =
-  [...sphereMesh.edges].sort(
-    (
-      [firstA, firstB],
-      [secondA, secondB],
-    ) => {
-      const firstDepth =
-        (
-          projectedVertices[
-            firstA
-          ].z +
-          projectedVertices[
-            firstB
-          ].z
-        ) / 2;
-
-      const secondDepth =
-        (
-          projectedVertices[
-            secondA
-          ].z +
-          projectedVertices[
-            secondB
-          ].z
-        ) / 2;
-
-      return (
-        firstDepth -
-        secondDepth
-      );
-    },
-  );
+function fixed(value: number) {
+  return value.toFixed(2);
+}
 
 export interface BrandSphereProps {
   className?: string;
 
   style?: CSSProperties;
 
+  /*
+   * 3D rotation. Always still when the user
+   * prefers reduced motion.
+   */
   animated?: boolean;
+
+  /*
+   * Duration of one full turn (ms).
+   */
+  periodMs?: number;
 
   decorative?: boolean;
 
@@ -1808,110 +299,197 @@ export interface BrandSphereProps {
 export function BrandSphere({
   className,
   style,
-  animated = false,
+  animated = true,
+  periodMs = DEFAULT_PERIOD_MS,
   decorative = true,
-  ariaLabel =
-    "Onsetway geometric sphere",
+  ariaLabel = "Onsetway geometric sphere",
 }: BrandSphereProps) {
-  const rawId =
-    useId();
+  const id = useId().replace(/:/g, "");
 
-  const id =
-    rawId.replace(
-      /:/g,
-      "",
+  const strokeGradientId = `${id}-stroke`;
+  const nodeGradientId = `${id}-node`;
+  const shadowId = `${id}-shadow`;
+
+  const svgRef = useRef<SVGSVGElement>(null);
+  const edgeRefs = useRef<(SVGLineElement | null)[]>([]);
+  const nodeRefs = useRef<(SVGGElement | null)[]>([]);
+  const dotRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const glintRefs = useRef<(SVGCircleElement | null)[]>([]);
+
+  /*
+   * ==========================================
+   * ANIMATION LOOP
+   * ==========================================
+   *
+   * Mutates SVG attributes directly (no React
+   * re-render per frame). Runs only while the
+   * sphere is on screen and the tab is
+   * visible.
+   */
+  useEffect(() => {
+    const svg = svgRef.current;
+
+    if (!animated || !svg) {
+      return;
+    }
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
     );
 
-  const strokeGradientId =
-    `${id}-stroke`;
+    let frame = 0;
+    let onScreen = true;
+    let angle = START_ANGLE;
+    let lastTime: number | null = null;
 
-  const nodeGradientId =
-    `${id}-node`;
+    function draw(points: Projected[]) {
+      MESH.edges.forEach(([a, b], index) => {
+        const line = edgeRefs.current[index];
 
-  const shadowId =
-    `${id}-shadow`;
+        if (!line) {
+          return;
+        }
+
+        const first = points[a];
+        const second = points[b];
+        const { opacity, width } = edgeStyle(
+          (first.depth + second.depth) / 2,
+        );
+
+        line.setAttribute("x1", fixed(first.x));
+        line.setAttribute("y1", fixed(first.y));
+        line.setAttribute("x2", fixed(second.x));
+        line.setAttribute("y2", fixed(second.y));
+        line.setAttribute("stroke-width", fixed(width));
+        line.setAttribute("opacity", fixed(opacity));
+      });
+
+      points.forEach((point, index) => {
+        const node = nodeRefs.current[index];
+        const dot = dotRefs.current[index];
+        const glint = glintRefs.current[index];
+
+        if (!node || !dot || !glint) {
+          return;
+        }
+
+        const { opacity, radius, highlight } = nodeStyle(point.depth);
+
+        node.setAttribute("opacity", fixed(opacity));
+        dot.setAttribute("cx", fixed(point.x));
+        dot.setAttribute("cy", fixed(point.y));
+        dot.setAttribute("r", fixed(radius));
+
+        glint.setAttribute("cx", fixed(point.x - radius * 0.24));
+        glint.setAttribute("cy", fixed(point.y - radius * 0.28));
+        glint.setAttribute("r", fixed(Math.max(0.55, radius * 0.22)));
+        glint.setAttribute("opacity", highlight ? "0.85" : "0");
+      });
+    }
+
+    function tick(time: number) {
+      frame = requestAnimationFrame(tick);
+
+      if (lastTime === null) {
+        lastTime = time;
+
+        return;
+      }
+
+      const elapsed = time - lastTime;
+
+      if (elapsed < FRAME_INTERVAL_MS) {
+        return;
+      }
+
+      lastTime = time;
+
+      /*
+       * Clamp so a long pause never jumps.
+       */
+      angle += (Math.min(elapsed, 100) / periodMs) * Math.PI * 2;
+
+      draw(project(angle));
+    }
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = null;
+    }
+
+    function update() {
+      const shouldRun =
+        onScreen &&
+        document.visibilityState === "visible" &&
+        !reducedMotion.matches;
+
+      if (shouldRun && !frame) {
+        frame = requestAnimationFrame(tick);
+      } else if (!shouldRun && frame) {
+        stop();
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry?.isIntersecting ?? true;
+      update();
+    });
+
+    observer.observe(svg);
+
+    document.addEventListener("visibilitychange", update);
+    reducedMotion.addEventListener("change", update);
+
+    update();
+
+    return () => {
+      stop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      reducedMotion.removeEventListener("change", update);
+    };
+  }, [animated, periodMs]);
 
   return (
     <svg
-      viewBox="0 0 240 240"
-      className={
-        className
-      }
-      style={style}
-      aria-hidden={
-        decorative
-          ? true
-          : undefined
-      }
-      role={
-        decorative
-          ? undefined
-          : "img"
-      }
-      aria-label={
-        decorative
-          ? undefined
-          : ariaLabel
-      }
+      ref={svgRef}
+      viewBox={`0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}`}
+      className={className}
+      style={{
+        overflow: "visible",
+        ...style,
+      }}
+      aria-hidden={decorative ? true : undefined}
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : ariaLabel}
     >
       <defs>
         <linearGradient
-          id={
-            strokeGradientId
-          }
-          x1="0%"
-          y1="0%"
-          x2="100%"
-          y2="100%"
+          id={strokeGradientId}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2={VIEWBOX_SIZE}
+          y2={VIEWBOX_SIZE}
         >
-          <stop
-            offset="0%"
-            stopColor="var(--brand-logo-highlight)"
-          />
-
-          <stop
-            offset="45%"
-            stopColor="var(--brand-logo-secondary)"
-          />
-
-          <stop
-            offset="100%"
-            stopColor="var(--brand-logo-deep)"
-          />
+          <stop offset="0%" stopColor="var(--brand-logo-highlight)" />
+          <stop offset="45%" stopColor="var(--brand-logo-secondary)" />
+          <stop offset="100%" stopColor="var(--brand-logo-deep)" />
         </linearGradient>
 
-        <radialGradient
-          id={
-            nodeGradientId
-          }
-          cx="35%"
-          cy="28%"
-          r="75%"
-        >
-          <stop
-            offset="0%"
-            stopColor="var(--brand-logo-highlight)"
-          />
-
-          <stop
-            offset="35%"
-            stopColor="var(--brand-logo-secondary)"
-          />
-
-          <stop
-            offset="100%"
-            stopColor="var(--brand-logo-deep)"
-          />
+        <radialGradient id={nodeGradientId} cx="35%" cy="28%" r="75%">
+          <stop offset="0%" stopColor="var(--brand-logo-highlight)" />
+          <stop offset="35%" stopColor="var(--brand-logo-secondary)" />
+          <stop offset="100%" stopColor="var(--brand-logo-deep)" />
         </radialGradient>
 
         <filter
-          id={
-            shadowId
-          }
-          x="-30%"
-          y="-30%"
-          width="160%"
-          height="160%"
+          id={shadowId}
+          x="-20%"
+          y="-20%"
+          width="140%"
+          height="140%"
         >
           <feDropShadow
             dx="0"
@@ -1923,191 +501,79 @@ export function BrandSphere({
         </filter>
       </defs>
 
-      <style>
-        {`
-          @keyframes onsetway-brand-spin {
-            from {
-              transform: rotate(0deg);
-            }
-
-            to {
-              transform: rotate(360deg);
-            }
-          }
-
-          .onsetway-brand-spin {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation:
-              onsetway-brand-spin
-              34s
-              linear
-              infinite;
-          }
-
-          @media (
-            prefers-reduced-motion:
-            reduce
-          ) {
-            .onsetway-brand-spin {
-              animation: none;
-            }
-          }
-        `}
-      </style>
-
-      <g
-        className={
-          animated
-            ? "onsetway-brand-spin"
-            : undefined
-        }
-        filter={
-          `url(#${shadowId})`
-        }
-      >
-        {/* Outer sphere boundary */}
+      <g filter={`url(#${shadowId})`}>
+        {/* Outline */}
         <circle
-          cx="120"
-          cy="120"
-          r="93"
+          cx={CENTER}
+          cy={CENTER}
+          r={OUTLINE_RADIUS}
           fill="none"
-          stroke={
-            `url(#${strokeGradientId})`
-          }
-          strokeWidth="1.8"
-          opacity="0.7"
+          stroke={`url(#${strokeGradientId})`}
+          strokeWidth="1.1"
+          opacity="0.5"
         />
 
-        {/* Network edges */}
-        {sortedEdges.map(
-          (
-            [
-              firstIndex,
-              secondIndex,
-            ],
-            index,
-          ) => {
-            const first =
-              projectedVertices[
-                firstIndex
-              ];
+        {/* Edges */}
+        {MESH.edges.map(([a, b], index) => {
+          const first = INITIAL[a];
+          const second = INITIAL[b];
+          const { opacity, width } = edgeStyle(
+            (first.depth + second.depth) / 2,
+          );
 
-            const second =
-              projectedVertices[
-                secondIndex
-              ];
-
-            const depth =
-              (
-                first.z +
-                second.z
-              ) / 2;
-
-            const normalizedDepth =
-              (depth + 1) / 2;
-
-            const opacity =
-              0.18 +
-              normalizedDepth *
-                0.75;
-
-            const strokeWidth =
-              0.85 +
-              normalizedDepth *
-                1.25;
-
-            return (
-              <line
-                key={index}
-                x1={first.x}
-                y1={first.y}
-                x2={second.x}
-                y2={second.y}
-                stroke={
-                  `url(#${strokeGradientId})`
-                }
-                strokeWidth={
-                  strokeWidth
-                }
-                strokeLinecap="round"
-                opacity={
-                  opacity
-                }
-                vectorEffect="non-scaling-stroke"
-              />
-            );
-          },
-        )}
+          return (
+            <line
+              key={index}
+              ref={(element) => {
+                edgeRefs.current[index] = element;
+              }}
+              x1={fixed(first.x)}
+              y1={fixed(first.y)}
+              x2={fixed(second.x)}
+              y2={fixed(second.y)}
+              stroke={`url(#${strokeGradientId})`}
+              strokeWidth={fixed(width)}
+              strokeLinecap="round"
+              opacity={fixed(opacity)}
+            />
+          );
+        })}
 
         {/* Nodes */}
-        {projectedVertices.map(
-          (
-            point,
-            index,
-          ) => {
-            const normalizedDepth =
-              (point.z + 1) /
-              2;
+        {INITIAL.map((point, index) => {
+          const { opacity, radius, highlight } = nodeStyle(point.depth);
 
-            const radius =
-              2.2 +
-              normalizedDepth *
-                2.1;
+          return (
+            <g
+              key={index}
+              ref={(element) => {
+                nodeRefs.current[index] = element;
+              }}
+              opacity={fixed(opacity)}
+            >
+              <circle
+                ref={(element) => {
+                  dotRefs.current[index] = element;
+                }}
+                cx={fixed(point.x)}
+                cy={fixed(point.y)}
+                r={fixed(radius)}
+                fill={`url(#${nodeGradientId})`}
+              />
 
-            const opacity =
-              0.45 +
-              normalizedDepth *
-                0.55;
-
-            return (
-              <g
-                key={index}
-                opacity={
-                  opacity
-                }
-              >
-                <circle
-                  cx={
-                    point.x
-                  }
-                  cy={
-                    point.y
-                  }
-                  r={
-                    radius
-                  }
-                  fill={
-                    `url(#${nodeGradientId})`
-                  }
-                />
-
-                {point.z >
-                  0.15 && (
-                  <circle
-                    cx={
-                      point.x -
-                      radius * 0.24
-                    }
-                    cy={
-                      point.y -
-                      radius * 0.28
-                    }
-                    r={
-                      Math.max(
-                        0.55,
-                        radius *
-                          0.22,
-                      )
-                    }
-                    fill="var(--brand-logo-highlight)"
-                    opacity="0.85"
-                  />
-                )}
-              </g>
-            );
-          },
-        )}
+              <circle
+                ref={(element) => {
+                  glintRefs.current[index] = element;
+                }}
+                cx={fixed(point.x - radius * 0.24)}
+                cy={fixed(point.y - radius * 0.28)}
+                r={fixed(Math.max(0.55, radius * 0.22))}
+                fill="var(--brand-logo-highlight)"
+                opacity={highlight ? "0.85" : "0"}
+              />
+            </g>
+          );
+        })}
       </g>
     </svg>
   );

@@ -57,7 +57,7 @@ export function AccessProfileGate({
   }, [status]);
 
   if (status === "idle" || status === "loading") {
-    return <FullPageLoader productLabel={productLabel} />;
+    return <FullPageLoader />;
   }
 
   if (status === "error" || !profile) {

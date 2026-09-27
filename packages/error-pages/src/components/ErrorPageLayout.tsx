@@ -61,13 +61,6 @@ export interface ErrorPageLayoutProps {
   description:
     string;
 
-  /*
-   * Product shown in the wordmark:
-   * Platform, Restaurant, POS, KDS.
-   */
-  productLabel?:
-    string;
-
   actions?:
     ReactNode;
 
@@ -108,9 +101,6 @@ export function ErrorPageLayout({
   title,
 
   description,
-
-  productLabel =
-    "Platform",
 
   actions,
 
@@ -179,15 +169,7 @@ export function ErrorPageLayout({
       >
         {/* Brand */}
         <OnsetwayBrand
-          productLabel={
-            productLabel
-          }
-          animatedMark={
-            false
-          }
-          sphereSize="clamp(3.75rem, 9vw, 5rem)"
-          wordmarkWidth="clamp(7.5rem, 16vw, 9.5rem)"
-          wordmarkOffset="-0.85rem"
+          size="clamp(3.5rem, 9vw, 4.5rem)"
         />
 
         <div

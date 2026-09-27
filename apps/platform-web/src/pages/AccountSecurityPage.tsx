@@ -137,15 +137,11 @@ export function AccountSecurityPage() {
 
           <div
             className="
-              w-40
               shrink-0
             "
           >
             <OnsetwayBrand
-              productLabel="Platform"
-              sphereSize="2.75rem"
-              wordmarkWidth="6.5rem"
-              wordmarkOffset="-0.6rem"
+              size="2.5rem"
             />
           </div>
         </header>
