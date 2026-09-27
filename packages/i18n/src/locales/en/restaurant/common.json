@@ -1,67 +1,111 @@
-{  "navigation": {
-  "mainNavigation": "Main navigation",
-  "breadcrumb": "Breadcrumb",
-  "openSidebar": "Open navigation",
-  "closeSidebar": "Close navigation",
-  "expandSidebar": "Expand sidebar",
-  "collapseSidebar": "Collapse sidebar",
-
-  "dashboard": "Dashboard",
-  "openPos": "Open POS",
-
-  "operations": "Operations",
-  "orders": "Orders",
-  "tables": "Tables",
-  "reservations": "Reservations",
-  "kitchen": "Kitchen",
-
-  "menu": "Menu",
-  "categories": "Categories",
-  "items": "Items",
-  "modifiers": "Modifiers",
-  "pricing": "Pricing",
-
-  "inventory": "Inventory",
-  "stock": "Stock",
-  "warehouses": "Warehouses",
-  "transfers": "Transfers",
-  "stockCount": "Stock Count",
-  "purchasing": "Purchasing",
-  "suppliers": "Suppliers",
-
-  "salesCustomers": "Sales & Customers",
-  "customers": "Customers",
-  "promotions": "Promotions",
-  "delivery": "Delivery",
-  "loyalty": "Loyalty",
-
-  "finance": "Finance",
-  "accounting": "Accounting",
-  "tax": "Tax",
-  "eInvoicing": "E-Invoicing",
-  "banking": "Banking",
-
-  "people": "People",
-  "employees": "Employees",
-  "attendance": "Attendance",
-  "payroll": "Payroll",
-  "shifts": "Shifts",
-
-  "reports": "Reports",
-
-  "administration": "Administration",
-  "organization": "Organization",
-  "branches": "Branches",
-  "users": "Users",
-  "roles": "Roles",
-  "permissions": "Permissions",
-  "devices": "Devices",
-  "settings": "Settings"
-},
-"shell": {
-  "online": "Online",
-  "offline": "Offline",
-  "reconnecting": "Reconnecting",
-  "notifications": "Notifications",
-  "connection": "Connection"
-}}
+{
+  "navigation": {
+    "mainNavigation": "Main navigation",
+    "breadcrumb": "Breadcrumb",
+    "openSidebar": "Open navigation",
+    "closeSidebar": "Close navigation",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "dashboard": "Dashboard",
+    "openPos": "Open POS",
+    "operations": "Operations",
+    "orders": "Orders",
+    "tables": "Tables",
+    "reservations": "Reservations",
+    "kitchen": "Kitchen",
+    "menu": "Menu",
+    "categories": "Categories",
+    "items": "Items",
+    "modifiers": "Modifiers",
+    "pricing": "Pricing",
+    "inventory": "Inventory",
+    "stock": "Stock",
+    "warehouses": "Warehouses",
+    "transfers": "Transfers",
+    "stockCount": "Stock Count",
+    "purchasing": "Purchasing",
+    "suppliers": "Suppliers",
+    "salesCustomers": "Sales & Customers",
+    "customers": "Customers",
+    "promotions": "Promotions",
+    "delivery": "Delivery",
+    "loyalty": "Loyalty",
+    "finance": "Finance",
+    "accounting": "Accounting",
+    "tax": "Tax",
+    "eInvoicing": "E-Invoicing",
+    "banking": "Banking",
+    "people": "People",
+    "employees": "Employees",
+    "attendance": "Attendance",
+    "payroll": "Payroll",
+    "shifts": "Shifts",
+    "reports": "Reports",
+    "administration": "Administration",
+    "organization": "Organization",
+    "branches": "Branches",
+    "users": "Users",
+    "roles": "Roles",
+    "permissions": "Permissions",
+    "devices": "Devices",
+    "settings": "Settings",
+    "restaurantProfile": "Restaurant profile",
+    "userProfile": "User profile",
+    "rolesPermissions": "Roles & permissions",
+    "sections": {
+      "organization": "Organization",
+      "security": "Security",
+      "inventory": "Inventory"
+    }
+  },
+  "shell": {
+    "online": "Online",
+    "offline": "Offline",
+    "reconnecting": "Reconnecting",
+    "notifications": "Notifications",
+    "connection": "Connection"
+  },
+  "features": {
+    "restaurantProfile": "Your restaurant's name, currency and official details.",
+    "branches": "Add your branches and keep their details up to date.",
+    "users": "See your team's accounts and the roles they hold.",
+    "roles": "Decide who can do what, and where.",
+    "warehouses": "Your stores and how they supply each other."
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "workingIn": "You're working in: {{branch}}",
+    "subtitle": "Here's where you can get started.",
+    "shortcuts": "Quick access",
+    "open": "Open",
+    "backHome": "Back to home",
+    "noShortcuts": {
+      "title": "No management sections yet",
+      "description": "Your account doesn't include access to any management section yet. Ask your administrator to update your role."
+    }
+  },
+  "branch": {
+    "allBranches": "All branches",
+    "loadFailed": "Couldn't load branches"
+  },
+  "comingSoon": {
+    "title": "This screen is on its way",
+    "description": "We're building it right now. It will appear here as soon as it's ready."
+  },
+  "list": {
+    "noResults": {
+      "title": "No results",
+      "description": "Nothing matches your search or filters. Try different words or clear the filters."
+    }
+  },
+  "detail": {
+    "notFound": {
+      "title": "We couldn't find this item",
+      "description": "It may have been removed, or the link is wrong."
+    }
+  }
+}

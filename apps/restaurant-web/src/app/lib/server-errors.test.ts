@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+
+import { mapServerError } from "./server-errors";
+
+function httpError(status: number, data: Record<string, unknown> = {}) {
+  return { isAxiosError: true, response: { status, data } };
+}
+
+describe("mapServerError", () => {
+  it("puts a mapped code under its field", () => {
+    expect(
+      mapServerError(httpError(409, { code: "BRANCH_CODE_ALREADY_EXISTS" }), {
+        BRANCH_CODE_ALREADY_EXISTS: "code",
+      }),
+    ).toEqual({
+      field: { name: "code", messageKey: "server.BRANCH_CODE_ALREADY_EXISTS" },
+    });
+  });
+
+  it("privilege escalation → alert with the missing permissions", () => {
+    expect(
+      mapServerError(
+        httpError(403, {
+          code: "SEC_PRIVILEGE_ESCALATION_DENIED",
+          missing_permissions: ["app.pos.access"],
+        }),
+      ),
+    ).toEqual({
+      alert: {
+        messageKey: "server.SEC_PRIVILEGE_ESCALATION_DENIED",
+        detailsKey: "server.SEC_PRIVILEGE_ESCALATION_DENIED_details",
+        details: ["app.pos.access"],
+      },
+    });
+  });
+
+  it("plan limit → alert with the limit", () => {
+    expect(
+      mapServerError(httpError(403, { code: "ENTITLEMENT_EXCEEDED", limit: 5 })),
+    ).toEqual({
+      alert: { messageKey: "server.ENTITLEMENT_EXCEEDED", values: { limit: 5 } },
+    });
+  });
+
+  it("known code without a field → alert", () => {
+    expect(
+      mapServerError(httpError(422, { code: "ROLE_INHERITANCE_CYCLE" })).alert
+        ?.messageKey,
+    ).toBe("server.ROLE_INHERITANCE_CYCLE");
+  });
+
+  it.each([
+    [httpError(403), "server.PERMISSION_DENIED"],
+    [httpError(404), "server.NOT_FOUND"],
+    [httpError(400, { message: ["x"] }), "server.VALIDATION"],
+    [httpError(500), "server.GENERIC"],
+    [{ isAxiosError: true, message: "Network Error" }, "server.NETWORK"],
+    [httpError(409, { code: "SOMETHING_NEW" }), "server.GENERIC"],
+  ])("fallbacks %#", (error, key) => {
+    expect(mapServerError(error).alert?.messageKey).toBe(key);
+  });
+});

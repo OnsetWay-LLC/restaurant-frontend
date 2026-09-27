@@ -1,26 +1,23 @@
-{ "navigation": {
+{
+  "navigation": {
     "mainNavigation": "Ana gezinme",
     "breadcrumb": "Gezinme yolu",
     "openSidebar": "Navigasyonu aç",
     "closeSidebar": "Navigasyonu kapat",
     "expandSidebar": "Kenar çubuğunu genişlet",
     "collapseSidebar": "Kenar çubuğunu daralt",
-
     "dashboard": "Kontrol paneli",
     "openPos": "POS'u aç",
-
     "operations": "Operasyonlar",
     "orders": "Siparişler",
     "tables": "Masalar",
     "reservations": "Rezervasyonlar",
     "kitchen": "Mutfak",
-
     "menu": "Menü",
     "categories": "Kategoriler",
     "items": "Ürünler",
     "modifiers": "Değiştiriciler",
     "pricing": "Fiyatlandırma",
-
     "inventory": "Envanter",
     "stock": "Stok",
     "warehouses": "Depolar",
@@ -28,27 +25,22 @@
     "stockCount": "Stok sayımı",
     "purchasing": "Satın alma",
     "suppliers": "Tedarikçiler",
-
     "salesCustomers": "Satış ve müşteriler",
     "customers": "Müşteriler",
     "promotions": "Promosyonlar",
     "delivery": "Teslimat",
     "loyalty": "Sadakat",
-
     "finance": "Finans",
     "accounting": "Muhasebe",
     "tax": "Vergi",
     "eInvoicing": "E-Fatura",
     "banking": "Bankacılık",
-
     "people": "Personel",
     "employees": "Çalışanlar",
     "attendance": "Devam takibi",
     "payroll": "Bordro",
     "shifts": "Vardiyalar",
-
     "reports": "Raporlar",
-
     "administration": "Yönetim",
     "organization": "Organizasyon",
     "branches": "Şubeler",
@@ -56,7 +48,15 @@
     "roles": "Roller",
     "permissions": "İzinler",
     "devices": "Cihazlar",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "restaurantProfile": "Restoran profili",
+    "userProfile": "Kullanıcı profili",
+    "rolesPermissions": "Roller ve yetkiler",
+    "sections": {
+      "organization": "Organizasyon",
+      "security": "Güvenlik",
+      "inventory": "Stok"
+    }
   },
   "shell": {
     "online": "Çevrimiçi",
@@ -64,4 +64,48 @@
     "reconnecting": "Yeniden bağlanıyor",
     "notifications": "Bildirimler",
     "connection": "Bağlantı"
-  }}
+  },
+  "features": {
+    "restaurantProfile": "Restoranınızın adı, para birimi ve resmi bilgileri.",
+    "branches": "Şubelerinizi ekleyin ve bilgilerini güncel tutun.",
+    "users": "Ekibinizin hesapları ve rolleri.",
+    "roles": "Kimin nerede ne yapabileceğine karar verin.",
+    "warehouses": "Depolarınız ve birbirlerini nasıl beslediği."
+  },
+  "home": {
+    "greeting": {
+      "morning": "Günaydın, {{name}}",
+      "afternoon": "İyi günler, {{name}}",
+      "evening": "İyi akşamlar, {{name}}"
+    },
+    "workingIn": "Çalıştığınız yer: {{branch}}",
+    "subtitle": "Buradan başlayabilirsiniz.",
+    "shortcuts": "Hızlı erişim",
+    "open": "Aç",
+    "backHome": "Ana sayfaya dön",
+    "noShortcuts": {
+      "title": "Henüz yönetim bölümü yok",
+      "description": "Hesabınızın henüz hiçbir yönetim bölümüne erişimi yok. Rolünüzü güncellemesi için yöneticinize başvurun."
+    }
+  },
+  "branch": {
+    "allBranches": "Tüm şubeler",
+    "loadFailed": "Şubeler yüklenemedi"
+  },
+  "comingSoon": {
+    "title": "Bu ekran yolda",
+    "description": "Şu anda üzerinde çalışıyoruz. Hazır olur olmaz burada görünecek."
+  },
+  "list": {
+    "noResults": {
+      "title": "Sonuç yok",
+      "description": "Aramanızla veya filtrelerle eşleşen bir şey yok. Farklı kelimeler deneyin veya filtreleri temizleyin."
+    }
+  },
+  "detail": {
+    "notFound": {
+      "title": "Bu öğe bulunamadı",
+      "description": "Kaldırılmış olabilir veya bağlantı hatalı."
+    }
+  }
+}

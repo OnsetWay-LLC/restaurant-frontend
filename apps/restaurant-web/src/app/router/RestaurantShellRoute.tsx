@@ -4,18 +4,22 @@ import {
 } from "react";
 
 import {
-  signOut,
-} from "@onsetway/auth";
-
-import {
   LogOut,
   ShieldCheck,
-  UserRound,
 } from "lucide-react";
 
 import {
   useMatches,
 } from "react-router-dom";
+
+import {
+  signOut,
+} from "@onsetway/auth";
+
+import {
+  useAccessProfile,
+  useAllowedPermissions,
+} from "@onsetway/access-control";
 
 import {
   changeAppLanguage,
@@ -38,29 +42,32 @@ import {
 } from "@onsetway/design-tokens";
 
 import {
+  useBranchContext,
+} from "../branch/branch-context";
+
+import {
+  ALL_BRANCHES,
+} from "../branch/branch.types";
+
+import {
+  buildNavigation,
+} from "../features/build-navigation";
+
+import {
+  RESTAURANT_FEATURES,
+} from "../features/feature-registry";
+
+import {
   RestaurantAppShell,
 } from "../shell/RestaurantAppShell";
+
+import type {
+  BreadcrumbItem,
+} from "../shell/breadcrumb";
 
 import {
   isRestaurantRouteHandle,
 } from "./route.types";
-
-import {
-  useAccessProfile,
-  useAllowedPermissions,
-} from "@onsetway/access-control";
-
-const branches: BranchOption[] = [
-  {
-    id: "main",
-    name: "Main Branch",
-  },
-
-  {
-    id: "west",
-    name: "West Branch",
-  },
-];
 
 /*
  * One source for the language list.
@@ -75,46 +82,42 @@ const languages: LanguageOption[] =
     }),
   );
 
+/*
+ * ==========================================
+ * RESTAURANT SHELL ROUTE
+ * ==========================================
+ *
+ * Connects the shell to real data:
+ *
+ * - sidebar   ← feature registry ∩ permissions
+ * - branches  ← BranchProvider (Backend list)
+ * - crumbs    ← route handles
+ * - user      ← access profile
+ *
+ * Rendered inside RestaurantAccessBoundary,
+ * so the access profile is ready here.
+ */
 export function RestaurantShellRoute() {
-  /*
-   * Access profile is guaranteed "ready" here:
-   * the router wraps this route in
-   * AccessProfileGate → RequireAppAccess.
-   */
   const {
     profile,
   } =
     useAccessProfile();
 
-  /*
-   * Allowed permission codes in the current
-   * scope (tenant for now; the branch selector
-   * will switch the scope).
-   */
   const permissions =
     useAllowedPermissions();
 
-  const [
-  isLoggingOut,
-  setIsLoggingOut,
-] =
-  useState(false);
-  /*
-   * React Router matches.
-   *
-   * نستخدمها لبناء Breadcrumb
-   * حسب الـURL الحالي.
-   */
+  const {
+    branches,
+    selectedBranchId,
+    canSelectAll,
+    status: branchStatus,
+    selectBranch,
+  } =
+    useBranchContext();
 
   const matches =
     useMatches();
 
-  /*
-   * Shared translations.
-   *
-   * Profile / Settings / Sign Out
-   * موجودة في common.json العام.
-   */
   const {
     t: tCommon,
   } =
@@ -122,31 +125,19 @@ export function RestaurantShellRoute() {
       "common",
     );
 
-  /*
-   * Current branch state.
-   *
-   * مؤقتًا local state.
-   * لاحقًا Phase 8 تجي من App/Branch Context.
-   */
-  const [
-    branchId,
-    setBranchId,
-  ] =
-    useState(
-      "main",
+  const {
+    t: tRestaurant,
+  } =
+    useTranslation(
+      "restaurant/common",
     );
 
-  /*
-   * Current Theme.
-   *
-   * getInitialTheme():
-   *
-   * stored preference
-   *      ↓
-   * system preference
-   *      ↓
-   * light/dark
-   */
+  const [
+    isLoggingOut,
+    setIsLoggingOut,
+  ] =
+    useState(false);
+
   const [
     theme,
     setTheme,
@@ -157,13 +148,88 @@ export function RestaurantShellRoute() {
     );
 
   /*
-   * Theme event handler.
-   *
-   * ThemeSwitcher تقول:
-   * "user wants dark"
-   *
-   * وهون التطبيق فعليًا يطبقها.
+   * Sidebar: only screens this user may open.
    */
+  const navigation =
+    useMemo(
+      () =>
+        buildNavigation(
+          RESTAURANT_FEATURES,
+          permissions,
+        ),
+      [permissions],
+    );
+
+  /*
+   * Breadcrumbs of the deepest matched route.
+   */
+  const breadcrumbs =
+    useMemo<BreadcrumbItem[]>(
+      () => {
+        for (
+          let index =
+            matches.length - 1;
+          index >= 0;
+          index -= 1
+        ) {
+          const handle =
+            matches[index]
+              .handle;
+
+          if (
+            isRestaurantRouteHandle(
+              handle,
+            )
+          ) {
+            return handle.breadcrumbs;
+          }
+        }
+
+        return [];
+      },
+      [matches],
+    );
+
+  /*
+   * Branch selector options. Tenant access
+   * adds "All branches" first.
+   */
+  const branchOptions =
+    useMemo<BranchOption[]>(
+      () => [
+        ...(canSelectAll
+          ? [
+              {
+                id: ALL_BRANCHES,
+                name: tRestaurant(
+                  "branch.allBranches",
+                ),
+              },
+            ]
+          : []),
+        ...branches.map(
+          (branch) => ({
+            id:
+              branch.id,
+            name:
+              branch.name,
+          }),
+        ),
+      ],
+      [
+        canSelectAll,
+        branches,
+        tRestaurant,
+      ],
+    );
+
+  const currentLanguage =
+    isSupportedLanguage(
+      i18n.resolvedLanguage,
+    )
+      ? i18n.resolvedLanguage
+      : "en";
+
   function handleThemeChange(
     nextTheme: ThemeMode,
   ) {
@@ -177,78 +243,9 @@ export function RestaurantShellRoute() {
   }
 
   /*
-   * Build Breadcrumb automatically
-   * from React Router matches.
-   */
-  const breadcrumbs =
-    useMemo(() => {
-      const routeCrumbs =
-        matches.flatMap(
-          (match) => {
-            if (
-              !isRestaurantRouteHandle(
-                match.handle,
-              ) ||
-              !match.handle
-                .breadcrumbKey
-            ) {
-              return [];
-            }
-
-            return [
-              {
-                labelKey:
-                  match.handle
-                    .breadcrumbKey,
-
-                pathname:
-                  match.pathname,
-              },
-            ];
-          },
-        );
-
-      return routeCrumbs.map(
-        (
-          crumb,
-          index,
-        ) => ({
-          labelKey:
-            crumb.labelKey,
-
-          path:
-            index <
-            routeCrumbs.length -
-              1
-              ? crumb.pathname
-              : undefined,
-        }),
-      );
-    }, [matches]);
-
-  /*
-   * Get current i18n language.
-   */
-  const currentLanguage =
-    isSupportedLanguage(
-      i18n.resolvedLanguage,
-    )
-      ? i18n.resolvedLanguage
-      : "en";
-
-  /*
-   * User menu.
-   *
-   * لاحقًا user نفسه يأتي من Auth state.
-   */
-  /*
    * Sign out — this browser only.
    * "Sign out of all devices" lives in
    * Account security (/account/security).
-   *
-   * signOut() always clears the local
-   * session and goes to /login (platform-web)
-   * even if the request fails.
    */
   async function handleLogout() {
     if (
@@ -264,193 +261,121 @@ export function RestaurantShellRoute() {
     await signOut();
   }
 
-  const userMenuItems:
-    UserMenuItem[] = [
-      {
-        id: "profile",
-
-        label:
-          tCommon(
-            "composite.profile",
-          ),
-
-        icon: (
-          <UserRound
-            className="size-4"
-          />
+  const userMenuItems: UserMenuItem[] = [
+    {
+      id: "account-security",
+      label:
+        tCommon(
+          "composite.accountSecurity",
         ),
+      icon: (
+        <ShieldCheck className="size-4" />
+      ),
+      /*
+       * Lives in platform-web: full document
+       * navigation through the Gateway.
+       */
+      onSelect: () => {
+        window.location.assign(
+          "/account/security",
+        );
       },
-
-      {
-        id: "account-security",
-
-        label:
-          tCommon(
-            "composite.accountSecurity",
-          ),
-
-        icon: (
-          <ShieldCheck
-            className="size-4"
-          />
+    },
+    {
+      id: "logout",
+      label:
+        tCommon(
+          "composite.signOut",
         ),
-
-        /*
-         * Lives in platform-web: full document
-         * navigation through the Gateway.
-         */
-        onSelect: () => {
-          window.location.assign(
-            "/account/security",
-          );
-        },
+      icon: (
+        <LogOut className="size-4" />
+      ),
+      separatorBefore:
+        true,
+      destructive:
+        true,
+      disabled:
+        isLoggingOut,
+      onSelect: () => {
+        void handleLogout();
       },
-        {
-          id:
-            "logout",
+    },
+  ];
 
-          label:
-            tCommon(
-              "composite.signOut",
-            ),
-
-          icon: (
-            <LogOut
-              className="size-4"
-            />
-          ),
-
-          separatorBefore:
-            true,
-
-          destructive:
-            true,
-
-          disabled:
-            isLoggingOut,
-
-          onSelect: () => {
-            void handleLogout();
-          },
-        },
-    ];
   if (
     !profile
   ) {
     return null;
   }
 
-  const accessProfile =
-    profile;
-
   return (
     <RestaurantAppShell
-      /*
-       * Permissions
-       */
-     permissions={
-      permissions
-    }
-
-      /*
-       * Router-generated breadcrumbs
-       */
+      navigation={
+        navigation
+      }
       breadcrumbs={
         breadcrumbs
       }
-
-      /*
-       * Branch
-       */
       branches={
-        branches
+        branchOptions
       }
-
       branchId={
-        branchId
+        selectedBranchId ??
+        undefined
       }
-
       onBranchChange={
-        setBranchId
+        selectBranch
       }
-
       /*
-       * Theme
+       * Loading, failed, or nothing to choose
+       * between → not interactive.
        */
+      branchSelectorDisabled={
+        branchStatus !==
+          "ready" ||
+        branchOptions.length <=
+          1
+      }
       theme={
         theme
       }
-
       onThemeChange={
         handleThemeChange
       }
-
-      /*
-       * Languages
-       */
       languages={
         languages
       }
-
       language={
         currentLanguage
       }
-
       onLanguageChange={(
         language,
       ) => {
         if (
-          !isSupportedLanguage(
+          isSupportedLanguage(
             language,
           )
         ) {
-          return;
+          void changeAppLanguage(
+            "restaurant",
+            language,
+          );
         }
-
-        void changeAppLanguage(
-          "restaurant",
-          language,
-        );
       }}
-
-      /*
-       * Connection
-       */
-      connectionStatus="online"
-
-      /*
-       * Notifications
-       */
-      notificationCount={
-        4
-      }
-
-      /*
-       * Current user
-       */
-    user={{
-      name:
-        accessProfile
-          .user
-          .fullName ??
-        accessProfile
-          .user
-          .username,
-
-      email:
-        accessProfile
-          .user
-          .email ??
-        undefined,
-    }}
-
+      user={{
+        name:
+          profile.user
+            .fullName ??
+          profile.user
+            .username,
+        email:
+          profile.user
+            .email ??
+          undefined,
+      }}
       userMenuItems={
         userMenuItems
       }
-
-
-      
     />
-    
   );
 }

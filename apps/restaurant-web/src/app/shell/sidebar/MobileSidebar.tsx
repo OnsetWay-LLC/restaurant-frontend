@@ -2,7 +2,6 @@ import * as Dialog
   from "@radix-ui/react-dialog";
 
 import {
-  Globe2,
   Languages,
   Palette,
   Store,
@@ -16,7 +15,7 @@ import {
   BranchSelector,
   IconButton,
   LanguageSwitcher,
-  StatusBadge,
+  SidebarBackdrop,
   ThemeSwitcher,
 
   type BranchOption,
@@ -31,6 +30,14 @@ import type {
 import {
   MobileNavigation,
 } from "./MobileNavigation";
+
+import {
+  Link,
+} from "react-router-dom";
+
+import {
+  OnsetwayBrand,
+} from "@onsetway/brand";
 export interface MobileSidebarProps {
   open:
     boolean;
@@ -50,6 +57,8 @@ export interface MobileSidebarProps {
   onBranchChange:
     (branchId: string) => void;
 
+  branchSelectorDisabled?: boolean;
+
   theme:
     ThemeSwitcherValue;
 
@@ -67,11 +76,6 @@ export interface MobileSidebarProps {
 
   onLanguageChange:
     (language: string) => void;
-
-  connectionStatus:
-    | "online"
-    | "offline"
-    | "reconnecting";
 }
 
 export function MobileSidebar({
@@ -82,6 +86,7 @@ export function MobileSidebar({
   branches,
   branchId,
   onBranchChange,
+  branchSelectorDisabled = false,
 
   theme,
   onThemeChange,
@@ -89,8 +94,6 @@ export function MobileSidebar({
   languages,
   language,
   onLanguageChange,
-
-  connectionStatus,
 }: MobileSidebarProps) {
   const {
     t: tRestaurant,
@@ -109,43 +112,6 @@ export function MobileSidebar({
 
   const dir =
     i18n.dir();
-
-  const connectionStatusMap = {
-    online: {
-      status:
-        "active" as const,
-
-      label:
-        tRestaurant(
-          "shell.online",
-        ),
-    },
-
-    offline: {
-      status:
-        "error" as const,
-
-      label:
-        tRestaurant(
-          "shell.offline",
-        ),
-    },
-
-    reconnecting: {
-      status:
-        "warning" as const,
-
-      label:
-        tRestaurant(
-          "shell.reconnecting",
-        ),
-    },
-  };
-
-  const connection =
-    connectionStatusMap[
-      connectionStatus
-    ];
 
   return (
     <Dialog.Root
@@ -199,28 +165,30 @@ export function MobileSidebar({
 
   <div
     className="
+      relative
       flex
       h-full
       flex-col
       overflow-hidden
 
-      bg-sidebar-bg
+      bg-sidebar-surface
       text-sidebar-fg
     "
   >
+    {/* Glow + waves (@onsetway/ui) */}
+    <SidebarBackdrop />
+
     {/* ======================================
         1. BRAND HEADER
        ====================================== */}
     <div
       className="
+        relative
         flex
-        h-16
+        h-20
         shrink-0
         items-center
         justify-between
-
-        border-b
-        border-sidebar-border
 
         px-4
       "
@@ -233,46 +201,28 @@ export function MobileSidebar({
           gap-3
         "
       >
-        <div
+        {/* Official logo → home. The sidebar is always
+            dark, so the logo uses its dark palette. */}
+        <Link
+          to="/"
+          data-theme="dark"
+          aria-label={tRestaurant(
+            "navigation.dashboard",
+          )}
+          onClick={() =>
+            onOpenChange(
+              false,
+            )
+          }
           className="
-            flex
-            size-9
-            shrink-0
-            items-center
-            justify-center
-
             rounded-button
-
-            bg-action-primary
-
-            type-label
-            font-semibold
-            text-white
+            focus-visible:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-focus-ring
           "
         >
-          OW
-        </div>
-
-        <div className="min-w-0">
-          <div
-            className="
-              type-body-sm
-              font-semibold
-              text-white
-            "
-          >
-            Onsetway
-          </div>
-
-          <div
-            className="
-              type-caption
-              text-sidebar-muted
-            "
-          >
-            Restaurant
-          </div>
-        </div>
+          <OnsetwayBrand size="3.25rem" />
+        </Link>
       </div>
 
       <Dialog.Close asChild>
@@ -304,6 +254,7 @@ export function MobileSidebar({
        ====================================== */}
     <div
   className="
+    relative
     min-h-0
     flex-1
 
@@ -331,6 +282,7 @@ export function MobileSidebar({
    ====================================== */}
 <div
   className="
+    relative
     shrink-0
 
     border-t
@@ -406,65 +358,11 @@ export function MobileSidebar({
           onValueChange={
             onBranchChange
           }
+          disabled={
+            branchSelectorDisabled
+          }
         />
       </div>
-    </div>
-
-    {/* Divider */}
-    <div
-      className="
-        mx-3
-        h-px
-        bg-sidebar-border
-      "
-    />
-
-    {/* ====================================
-        CONNECTION
-       ==================================== */}
-    <div
-      className="
-        flex
-        min-h-12
-        items-center
-        gap-3
-
-        px-3
-      "
-    >
-      <Globe2
-        aria-hidden="true"
-        className="
-          size-4
-          shrink-0
-
-          text-action-primary
-        "
-      />
-
-      <span
-        className="
-          min-w-0
-          flex-1
-
-          type-body-sm
-          text-sidebar-muted
-        "
-      >
-        {tRestaurant(
-          "shell.connection",
-        )}
-      </span>
-
-      <StatusBadge
-        status={
-          connection.status
-        }
-      >
-        {
-          connection.label
-        }
-      </StatusBadge>
     </div>
 
     {/* Divider */}

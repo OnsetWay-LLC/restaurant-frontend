@@ -9,10 +9,12 @@ import {
 
 import {
   AccessProfileGate,
-  AccessScopeProvider,
   RequireAppAccess,
-  TENANT_SCOPE,
 } from "@onsetway/access-control";
+
+import {
+  BranchProvider,
+} from "../branch/BranchProvider";
 
 import {
   ERROR_PAGE_HOME_HREF,
@@ -27,7 +29,7 @@ import {
  * RequireAuth           → signed in?
  *   AccessProfileGate   → access profile loaded?
  *     RequireAppAccess  → "restaurant" in applications[]?
- *       AccessScopeProvider (tenant for now)
+ *       BranchProvider      → selected branch + permission scope
  *         children
  *
  * Page-level checks use <RequirePermission>,
@@ -58,13 +60,9 @@ export function RestaurantAccessBoundary({
             void signOut();
           }}
         >
-          <AccessScopeProvider
-            scope={
-              TENANT_SCOPE
-            }
-          >
+          <BranchProvider>
             {children}
-          </AccessScopeProvider>
+          </BranchProvider>
         </RequireAppAccess>
       </AccessProfileGate>
     </RequireAuth>

@@ -6,22 +6,18 @@
     "closeSidebar": "إغلاق قائمة التنقل",
     "expandSidebar": "توسيع القائمة الجانبية",
     "collapseSidebar": "طي القائمة الجانبية",
-
     "dashboard": "لوحة التحكم",
     "openPos": "فتح نقطة البيع",
-
     "operations": "العمليات",
     "orders": "الطلبات",
     "tables": "الطاولات",
     "reservations": "الحجوزات",
     "kitchen": "المطبخ",
-
     "menu": "قائمة الطعام",
     "categories": "التصنيفات",
     "items": "الأصناف",
     "modifiers": "الإضافات",
     "pricing": "التسعير",
-
     "inventory": "المخزون",
     "stock": "المخزون",
     "warehouses": "المستودعات",
@@ -29,27 +25,22 @@
     "stockCount": "جرد المخزون",
     "purchasing": "المشتريات",
     "suppliers": "الموردون",
-
     "salesCustomers": "المبيعات والعملاء",
     "customers": "العملاء",
     "promotions": "العروض الترويجية",
     "delivery": "التوصيل",
     "loyalty": "الولاء",
-
     "finance": "المالية",
     "accounting": "المحاسبة",
     "tax": "الضريبة",
     "eInvoicing": "الفوترة الإلكترونية",
     "banking": "البنوك",
-
     "people": "الموظفون",
     "employees": "الموظفون",
     "attendance": "الحضور",
     "payroll": "الرواتب",
     "shifts": "الورديات",
-
     "reports": "التقارير",
-
     "administration": "الإدارة",
     "organization": "المؤسسة",
     "branches": "الفروع",
@@ -57,9 +48,16 @@
     "roles": "الأدوار",
     "permissions": "الصلاحيات",
     "devices": "الأجهزة",
-    "settings": "الإعدادات"
+    "settings": "الإعدادات",
+    "restaurantProfile": "ملف المطعم",
+    "userProfile": "ملف المستخدم",
+    "rolesPermissions": "الأدوار والصلاحيات",
+    "sections": {
+      "organization": "المنظمة",
+      "security": "الأمان",
+      "inventory": "المخزون"
+    }
   },
-
   "shell": {
     "online": "متصل",
     "offline": "غير متصل",
@@ -67,9 +65,51 @@
     "notifications": "الإشعارات",
     "connection": "الاتصال"
   },
-
   "dashboard": {
     "title": "لوحة تحكم المطعم",
     "description": "المحتوى الرئيسي للتطبيق."
+  },
+  "features": {
+    "restaurantProfile": "اسم مطعمك وعملته وبياناته الرسمية.",
+    "branches": "أضف فروعك وحدّث بياناتها.",
+    "users": "اطّلع على حسابات فريقك والأدوار المعيّنة لهم.",
+    "roles": "حدّد من يستطيع فعل ماذا، وأين.",
+    "warehouses": "مستودعاتك وكيف يورّد بعضها لبعض."
+  },
+  "home": {
+    "greeting": {
+      "morning": "صباح الخير، {{name}}",
+      "afternoon": "مساء الخير، {{name}}",
+      "evening": "مساء الخير، {{name}}"
+    },
+    "workingIn": "أنت تعمل في: {{branch}}",
+    "subtitle": "من هنا تبدأ.",
+    "shortcuts": "وصول سريع",
+    "open": "فتح",
+    "backHome": "العودة للرئيسية",
+    "noShortcuts": {
+      "title": "لا توجد أقسام إدارية بعد",
+      "description": "حسابك لا يتضمن الوصول إلى أي قسم إداري حالياً. تواصل مع مدير النظام لتحديث دورك."
+    }
+  },
+  "branch": {
+    "allBranches": "كل الفروع",
+    "loadFailed": "تعذّر تحميل الفروع"
+  },
+  "comingSoon": {
+    "title": "هذه الشاشة في الطريق",
+    "description": "نعمل على بنائها الآن، وستظهر هنا فور جاهزيتها."
+  },
+  "list": {
+    "noResults": {
+      "title": "لا توجد نتائج",
+      "description": "لا شيء يطابق البحث أو الفلاتر. جرّب كلمات أخرى أو امسح الفلاتر."
+    }
+  },
+  "detail": {
+    "notFound": {
+      "title": "لم نعثر على هذا العنصر",
+      "description": "ربما تم حذفه، أو أن الرابط غير صحيح."
+    }
   }
 }

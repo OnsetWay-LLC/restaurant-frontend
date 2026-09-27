@@ -4,11 +4,13 @@ import {
 
 import {
   ChevronDown,
+  ExternalLink,
 } from "lucide-react";
 
 import {
   NavLink,
   useLocation,
+  useMatch,
 } from "react-router-dom";
 
 import {
@@ -44,6 +46,23 @@ export function SidebarNavItem({
   const location =
     useLocation();
 
+  /*
+   * Active state computed here (not via a
+   * className function): in the collapsed
+   * sidebar the Tooltip trigger merges
+   * className as a plain string, which turned
+   * the function into text and marked every
+   * item active.
+   */
+  const isItemActive =
+    useMatch({
+      path:
+        item.path ??
+        "/__no-match__",
+      end:
+        item.path === "/",
+    }) !== null;
+
   const hasChildren =
     Boolean(
       item.children?.length,
@@ -70,6 +89,92 @@ const expanded =
   const Icon =
     item.icon;
 
+  /*
+   * Another app (e.g. POS): a plain link with
+   * an absolute path. NavLink would prefix the
+   * /apps/restaurant basename.
+   */
+  if (item.external) {
+    const link = (
+      <a
+        href={
+          item.path
+        }
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={
+          onNavigate
+        }
+        className={`
+          flex
+          h-11
+          items-center
+          gap-3
+          rounded-button
+          px-3
+          type-body
+          text-sidebar-fg
+          transition-colors
+          hover:bg-white/5
+          hover:text-sidebar-fg-active
+          ${
+            collapsed
+              ? "justify-center"
+              : ""
+          }
+        `}
+      >
+        <Icon
+          aria-hidden="true"
+          className="
+            size-5
+            shrink-0
+          "
+        />
+
+        {!collapsed && (
+          <>
+            <span
+              className="
+                min-w-0
+                flex-1
+                truncate
+              "
+            >
+              {t(
+                item.labelKey,
+              )}
+            </span>
+
+            <ExternalLink
+              aria-hidden="true"
+              className="
+                size-4
+                shrink-0
+                opacity-60
+              "
+            />
+          </>
+        )}
+      </a>
+    );
+
+    return collapsed ? (
+      <Tooltip
+        side="right"
+        content={
+          t(
+            item.labelKey,
+          )
+        }
+      >
+        {link}
+      </Tooltip>
+    ) : (
+      link
+    );
+  }
+
   if (!hasChildren) {
     const content = (
       <NavLink
@@ -79,22 +184,10 @@ const expanded =
         end={
   item.path === "/"
 }
-        target={
-          item.external
-            ? "_blank"
-            : undefined
-        }
-        rel={
-          item.external
-            ? "noopener noreferrer"
-            : undefined
-        }
         onClick={
           onNavigate
         }
-        className={({
-          isActive,
-        }) => `
+        className={`
           relative
 
           flex
@@ -112,15 +205,16 @@ const expanded =
           transition-colors
 
           ${
-            isActive
-              ? `
-                bg-sidebar-hover
-                text-sidebar-fg-active
-              `
+            /*
+             * Selected: warm gradient + glow
+             * (nav-item-active, design tokens).
+             */
+            isItemActive
+              ? "nav-item-active"
               : `
                 text-sidebar-fg
 
-                hover:bg-sidebar-hover
+                hover:bg-white/5
                 hover:text-sidebar-fg-active
               `
           }
@@ -132,26 +226,8 @@ const expanded =
           }
         `}
       >
-        {({
-          isActive,
-        }) => (
+        {() => (
           <>
-            {isActive && (
-              <span
-                aria-hidden="true"
-                className="
-                  absolute
-                  inset-y-2
-                  start-0
-                  w-1
-
-                  rounded-e-full
-
-                  bg-sidebar-accent
-                "
-              />
-            )}
-
             <Icon
               aria-hidden="true"
               className="

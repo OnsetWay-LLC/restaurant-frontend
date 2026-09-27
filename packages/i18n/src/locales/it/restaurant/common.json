@@ -6,22 +6,18 @@
     "closeSidebar": "Chiudi navigazione",
     "expandSidebar": "Espandi barra laterale",
     "collapseSidebar": "Comprimi barra laterale",
-
     "dashboard": "Dashboard",
     "openPos": "Apri POS",
-
     "operations": "Operazioni",
     "orders": "Ordini",
     "tables": "Tavoli",
     "reservations": "Prenotazioni",
     "kitchen": "Cucina",
-
     "menu": "Menu",
     "categories": "Categorie",
     "items": "Articoli",
     "modifiers": "Modificatori",
     "pricing": "Prezzi",
-
     "inventory": "Inventario",
     "stock": "Scorte",
     "warehouses": "Magazzini",
@@ -29,27 +25,22 @@
     "stockCount": "Conteggio scorte",
     "purchasing": "Acquisti",
     "suppliers": "Fornitori",
-
     "salesCustomers": "Vendite e clienti",
     "customers": "Clienti",
     "promotions": "Promozioni",
     "delivery": "Consegna",
     "loyalty": "Fidelizzazione",
-
     "finance": "Finanza",
     "accounting": "Contabilità",
     "tax": "Imposte",
     "eInvoicing": "Fatturazione elettronica",
     "banking": "Banche",
-
     "people": "Personale",
     "employees": "Dipendenti",
     "attendance": "Presenze",
     "payroll": "Paghe",
     "shifts": "Turni",
-
     "reports": "Report",
-
     "administration": "Amministrazione",
     "organization": "Organizzazione",
     "branches": "Filiali",
@@ -57,7 +48,15 @@
     "roles": "Ruoli",
     "permissions": "Permessi",
     "devices": "Dispositivi",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "restaurantProfile": "Profilo del ristorante",
+    "userProfile": "Profilo utente",
+    "rolesPermissions": "Ruoli e permessi",
+    "sections": {
+      "organization": "Organizzazione",
+      "security": "Sicurezza",
+      "inventory": "Magazzino"
+    }
   },
   "shell": {
     "online": "Online",
@@ -65,5 +64,48 @@
     "reconnecting": "Riconnessione in corso",
     "notifications": "Notifiche",
     "connection": "Connessione"
+  },
+  "features": {
+    "restaurantProfile": "Nome, valuta e dati ufficiali del tuo ristorante.",
+    "branches": "Aggiungi le filiali e tieni aggiornati i loro dati.",
+    "users": "Gli account del tuo team e i loro ruoli.",
+    "roles": "Decidi chi può fare cosa, e dove.",
+    "warehouses": "I tuoi magazzini e come si riforniscono tra loro."
+  },
+  "home": {
+    "greeting": {
+      "morning": "Buongiorno, {{name}}",
+      "afternoon": "Buon pomeriggio, {{name}}",
+      "evening": "Buonasera, {{name}}"
+    },
+    "workingIn": "Stai lavorando in: {{branch}}",
+    "subtitle": "Ecco da dove iniziare.",
+    "shortcuts": "Accesso rapido",
+    "open": "Apri",
+    "backHome": "Torna alla home",
+    "noShortcuts": {
+      "title": "Nessuna sezione di gestione ancora",
+      "description": "Il tuo account non ha ancora accesso ad alcuna sezione di gestione. Chiedi all'amministratore di aggiornare il tuo ruolo."
+    }
+  },
+  "branch": {
+    "allBranches": "Tutte le filiali",
+    "loadFailed": "Impossibile caricare le filiali"
+  },
+  "comingSoon": {
+    "title": "Questa schermata sta arrivando",
+    "description": "La stiamo costruendo ora. Apparirà qui appena sarà pronta."
+  },
+  "list": {
+    "noResults": {
+      "title": "Nessun risultato",
+      "description": "Niente corrisponde alla ricerca o ai filtri. Prova altre parole o cancella i filtri."
+    }
+  },
+  "detail": {
+    "notFound": {
+      "title": "Elemento non trovato",
+      "description": "Potrebbe essere stato rimosso, oppure il link è errato."
+    }
   }
 }

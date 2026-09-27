@@ -1,7 +1,6 @@
 import {
   Bell,
   Menu,
-  WifiOff,
 } from "lucide-react";
 
 import {
@@ -12,7 +11,6 @@ import {
   BranchSelector,
   IconButton,
   LanguageSwitcher,
-  StatusBadge,
   ThemeSwitcher,
   UserMenu,
 
@@ -27,11 +25,6 @@ import {
   type BreadcrumbItem,
 } from "../breadcrumb";
 
-export type ConnectionStatus =
-  | "online"
-  | "offline"
-  | "reconnecting";
-
 export interface RestaurantHeaderProps {
   breadcrumbs:
     BreadcrumbItem[];
@@ -43,6 +36,8 @@ export interface RestaurantHeaderProps {
 
   onBranchChange:
     (branchId: string) => void;
+
+  branchSelectorDisabled?: boolean;
 
   theme:
     ThemeSwitcherValue;
@@ -61,9 +56,6 @@ export interface RestaurantHeaderProps {
 
   onLanguageChange:
     (language: string) => void;
-
-  connectionStatus:
-    ConnectionStatus;
 
   notificationCount?: number;
 
@@ -88,6 +80,7 @@ export function RestaurantHeader({
   branches,
   branchId,
   onBranchChange,
+  branchSelectorDisabled = false,
 
   theme,
   onThemeChange,
@@ -96,7 +89,6 @@ export function RestaurantHeader({
   language,
   onLanguageChange,
 
-  connectionStatus,
   notificationCount = 0,
   onNotificationsClick,
 
@@ -135,43 +127,6 @@ export function RestaurantHeader({
   const dir =
     i18n.dir();
 
-  const connectionStatusMap = {
-    online: {
-      status:
-        "active" as const,
-
-      label:
-        tRestaurant(
-          "shell.online",
-        ),
-    },
-
-    offline: {
-      status:
-        "error" as const,
-
-      label:
-        tRestaurant(
-          "shell.offline",
-        ),
-    },
-
-    reconnecting: {
-      status:
-        "warning" as const,
-
-      label:
-        tRestaurant(
-          "shell.reconnecting",
-        ),
-    },
-  };
-
-  const connection =
-    connectionStatusMap[
-      connectionStatus
-    ];
-
   return (
     <header
       className="
@@ -186,7 +141,7 @@ export function RestaurantHeader({
         border-b
         border-border
 
-        bg-surface/95
+        bg-surface/80
 
         px-4
 
@@ -235,41 +190,6 @@ export function RestaurantHeader({
             }
           />
         </div>
-{/* Mobile connection warning */}
-{connectionStatus !==
-  "online" && (
-  <div className="lg:hidden">
-    <StatusBadge
-      status={
-        connection.status
-      }
-    >
-      {connectionStatus ===
-      "offline" ? (
-        <span
-          className="
-            inline-flex
-            items-center
-            gap-1
-          "
-        >
-          <WifiOff
-            aria-hidden="true"
-            className="size-3.5"
-          />
-
-          <span className="sr-only">
-            {
-              connection.label
-            }
-          </span>
-        </span>
-      ) : (
-        connection.label
-      )}
-    </StatusBadge>
-  </div>
-)}
         {/* Desktop controls */}
         <div
           className="
@@ -314,37 +234,11 @@ export function RestaurantHeader({
     onValueChange={
       onBranchChange
     }
+    disabled={
+      branchSelectorDisabled
+    }
   />
 </div>
-
-          {/* Connection */}
-          <StatusBadge
-            status={
-              connection.status
-            }
-          >
-            {connectionStatus ===
-            "offline" ? (
-              <span
-                className="
-                  inline-flex
-                  items-center
-                  gap-1.5
-                "
-              >
-                <WifiOff
-                  aria-hidden="true"
-                  className="size-3.5"
-                />
-
-                {
-                  connection.label
-                }
-              </span>
-            ) : (
-              connection.label
-            )}
-          </StatusBadge>
 
           {/* Theme */}
           <ThemeSwitcher
@@ -398,7 +292,8 @@ export function RestaurantHeader({
 />
         </div>
 
-        {/* Notifications */}
+        {/* Notifications (only with a real handler) */}
+        {onNotificationsClick && (
         <div className="relative">
           <IconButton
             variant="ghost"
@@ -450,6 +345,7 @@ export function RestaurantHeader({
             </span>
           )}
         </div>
+        )}
 
         {/* User */}
         <UserMenu

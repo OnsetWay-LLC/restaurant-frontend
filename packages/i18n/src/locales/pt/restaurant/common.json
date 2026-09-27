@@ -6,22 +6,18 @@
     "closeSidebar": "Fechar navegação",
     "expandSidebar": "Expandir barra lateral",
     "collapseSidebar": "Recolher barra lateral",
-
     "dashboard": "Painel",
     "openPos": "Abrir POS",
-
     "operations": "Operações",
     "orders": "Pedidos",
     "tables": "Mesas",
     "reservations": "Reservas",
     "kitchen": "Cozinha",
-
     "menu": "Cardápio",
     "categories": "Categorias",
     "items": "Itens",
     "modifiers": "Modificadores",
     "pricing": "Preços",
-
     "inventory": "Estoque",
     "stock": "Estoque",
     "warehouses": "Armazéns",
@@ -29,27 +25,22 @@
     "stockCount": "Contagem de estoque",
     "purchasing": "Compras",
     "suppliers": "Fornecedores",
-
     "salesCustomers": "Vendas e clientes",
     "customers": "Clientes",
     "promotions": "Promoções",
     "delivery": "Entrega",
     "loyalty": "Fidelidade",
-
     "finance": "Finanças",
     "accounting": "Contabilidade",
     "tax": "Impostos",
     "eInvoicing": "Faturação eletrônica",
     "banking": "Bancos",
-
     "people": "Pessoas",
     "employees": "Funcionários",
     "attendance": "Presença",
     "payroll": "Folha de pagamento",
     "shifts": "Turnos",
-
     "reports": "Relatórios",
-
     "administration": "Administração",
     "organization": "Organização",
     "branches": "Filiais",
@@ -57,7 +48,15 @@
     "roles": "Funções",
     "permissions": "Permissões",
     "devices": "Dispositivos",
-    "settings": "Configurações"
+    "settings": "Configurações",
+    "restaurantProfile": "Perfil do restaurante",
+    "userProfile": "Perfil do utilizador",
+    "rolesPermissions": "Funções e permissões",
+    "sections": {
+      "organization": "Organização",
+      "security": "Segurança",
+      "inventory": "Inventário"
+    }
   },
   "shell": {
     "online": "Online",
@@ -65,5 +64,48 @@
     "reconnecting": "Reconectando",
     "notifications": "Notificações",
     "connection": "Ligação"
+  },
+  "features": {
+    "restaurantProfile": "Nome, moeda e dados oficiais do seu restaurante.",
+    "branches": "Adicione as suas filiais e mantenha os dados atualizados.",
+    "users": "As contas da sua equipa e as funções atribuídas.",
+    "roles": "Decida quem pode fazer o quê, e onde.",
+    "warehouses": "Os seus armazéns e como se abastecem entre si."
+  },
+  "home": {
+    "greeting": {
+      "morning": "Bom dia, {{name}}",
+      "afternoon": "Boa tarde, {{name}}",
+      "evening": "Boa noite, {{name}}"
+    },
+    "workingIn": "Está a trabalhar em: {{branch}}",
+    "subtitle": "Comece por aqui.",
+    "shortcuts": "Acesso rápido",
+    "open": "Abrir",
+    "backHome": "Voltar ao início",
+    "noShortcuts": {
+      "title": "Ainda sem secções de gestão",
+      "description": "A sua conta ainda não tem acesso a nenhuma secção de gestão. Peça ao administrador para atualizar a sua função."
+    }
+  },
+  "branch": {
+    "allBranches": "Todas as filiais",
+    "loadFailed": "Não foi possível carregar as filiais"
+  },
+  "comingSoon": {
+    "title": "Este ecrã está a caminho",
+    "description": "Estamos a construí-lo agora. Vai aparecer aqui assim que estiver pronto."
+  },
+  "list": {
+    "noResults": {
+      "title": "Sem resultados",
+      "description": "Nada corresponde à pesquisa ou aos filtros. Tente outras palavras ou limpe os filtros."
+    }
+  },
+  "detail": {
+    "notFound": {
+      "title": "Não encontrámos este item",
+      "description": "Pode ter sido removido, ou a ligação está errada."
+    }
   }
 }

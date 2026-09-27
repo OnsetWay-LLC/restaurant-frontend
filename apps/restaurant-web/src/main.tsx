@@ -39,6 +39,10 @@ import {
   loadTenantRuntimeConfig,
 } from "./app/runtime-config";
 
+import {
+  queryClient,
+} from "./app/lib/query-client";
+
 import App from "./App";
 
 import "./index.css";
@@ -70,6 +74,12 @@ async function bootstrap() {
     () => {
       if (!getAuthSession()) {
         clearAccessProfile();
+
+        /*
+         * Never show the previous user's
+         * cached data.
+         */
+        queryClient.clear();
       }
     },
   );

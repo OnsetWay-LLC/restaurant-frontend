@@ -10,7 +10,6 @@
     "continue": "Continuer",
     "back": "Retour"
   },
-
   "language": {
     "label": "Langue"
   },
@@ -43,42 +42,32 @@
     "emailPlaceholder": "Saisissez votre e-mail",
     "emailHelp": "Nous utiliserons cet e-mail pour les notifications du compte.",
     "emailError": "Saisissez une adresse e-mail valide.",
-
     "searchPlaceholder": "Rechercher...",
     "searchLabel": "Rechercher",
     "clearSearch": "Effacer la recherche",
-
     "filters": "Filtres",
     "clearFilters": "Effacer les filtres",
-
     "pageTitle": "Membres de l'équipe",
     "pageDescription": "Gérez les utilisateurs et leurs droits d'accès.",
     "primaryAction": "Ajouter un utilisateur",
-
     "noDataTitle": "Aucune donnée",
     "noDataDescription": "Il n'y a encore rien à afficher.",
     "createFirst": "Créer le premier élément",
-
     "errorTitle": "Une erreur s'est produite",
     "errorDescription": "Impossible de charger ce contenu. Veuillez réessayer.",
     "retry": "Réessayer",
-
     "confirmTitle": "Supprimer cet élément ?",
     "confirmDescription": "Cette action est irréversible.",
     "cancel": "Annuler",
     "confirm": "Supprimer",
-
     "previous": "Précédent",
     "next": "Suivant",
     "paginationStatus": "Page {{page}} sur {{pageCount}}",
     "goToPage": "Aller à la page {{page}}",
-
     "language": "Langue",
     "chooseLanguage": "Choisir la langue",
-
     "branch": "Succursale",
     "selectBranch": "Sélectionner une succursale",
-
     "profile": "Profil",
     "settings": "Paramètres",
     "signOut": "Se déconnecter",
@@ -91,5 +80,19 @@
   },
   "pagination": "Pagination",
   "userMenu": "Menu utilisateur",
-  "confirming": "Suppression..."
+  "confirming": "Suppression...",
+  "overlay": {
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "copy": "Copier",
+    "copied": "Copié",
+    "empty": "—",
+    "unsavedTitle": "Abandonner les modifications ?",
+    "unsavedDescription": "Vous avez des modifications non enregistrées. Si vous quittez maintenant, elles seront perdues.",
+    "discard": "Abandonner",
+    "keepEditing": "Continuer la modification",
+    "dismissNotification": "Fermer la notification"
+  }
 }

@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useState,
 } from "react";
 
@@ -7,6 +8,7 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
 } from "lucide-react";
 
 import {
@@ -226,7 +228,34 @@ export function MobileNavigation({
     >
       <div className="space-y-1">
         {navigation.map(
-          (item) => {
+          (item, index) => {
+            /*
+             * Section heading before the first
+             * item of each section.
+             */
+            const heading =
+              item.sectionKey &&
+              item.sectionKey !==
+                navigation[index - 1]
+                  ?.sectionKey ? (
+                <p
+                  className="
+                    px-3
+                    pb-1
+                    pt-4
+                    type-caption
+                    font-semibold
+                    uppercase
+                    tracking-[0.14em]
+                    text-sidebar-fg/70
+                  "
+                >
+                  {t(
+                    `navigation.sections.${item.sectionKey}`,
+                  )}
+                </p>
+              ) : null;
+
             const hasChildren =
               Boolean(
                 item.children
@@ -329,7 +358,61 @@ export function MobileNavigation({
             const Icon =
               item.icon;
 
-            return (
+            /*
+             * Another app (POS): plain absolute
+             * link, new tab.
+             */
+            if (
+              item.external
+            ) {
+              return (
+                <a
+                  key={
+                    item.key
+                  }
+                  href={
+                    item.path
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={
+                    onNavigate
+                  }
+                  className="
+                    flex
+                    h-10
+                    items-center
+                    gap-3
+                    rounded-button
+                    px-3
+                    type-body-sm
+                    text-sidebar-fg
+                    transition-colors
+                    duration-150
+                    hover:bg-sidebar-hover
+                    hover:text-white
+                  "
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                  />
+
+                  <span className="min-w-0 flex-1 truncate">
+                    {t(
+                      item.labelKey,
+                    )}
+                  </span>
+
+                  <ExternalLink
+                    aria-hidden="true"
+                    className="size-4 shrink-0 opacity-60"
+                  />
+                </a>
+              );
+            }
+
+            const link = (
               <NavLink
                 key={
                   item.key
@@ -368,14 +451,10 @@ export function MobileNavigation({
 
   ${
     isActive
-      ? `
-          bg-sidebar-active
-          font-medium
-          text-white
-        `
+      ? "nav-item-active font-medium"
       : `
           text-sidebar-fg
-          hover:bg-sidebar-hover
+          hover:bg-white/5
           hover:text-white
         `
   }
@@ -402,6 +481,17 @@ export function MobileNavigation({
                   )}
                 </span>
               </NavLink>
+            );
+
+            return (
+              <Fragment
+                key={
+                  item.key
+                }
+              >
+                {heading}
+                {link}
+              </Fragment>
             );
           },
         )}

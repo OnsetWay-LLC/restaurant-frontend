@@ -1,0 +1,148 @@
+import {
+  toApiError,
+} from "@onsetway/api-client";
+
+/*
+ * ==========================================
+ * SERVER ERROR → WHERE TO SHOW IT
+ * ==========================================
+ *
+ * The Backend answers with `error.code`
+ * (contracts: "use error.code, not message").
+ * Each form says which codes belong to which
+ * field; everything else becomes one clear
+ * alert at the top of the form.
+ *
+ * Messages are keys in the `errors` namespace:
+ * server.<CODE>.
+ */
+export type FieldCodeMap<TField extends string> = Partial<
+  Record<string, TField>
+>;
+
+export interface FormAlert {
+  messageKey: string;
+
+  /*
+   * i18n interpolation values, e.g. { limit }.
+   */
+  values?: Record<string, unknown>;
+
+  /*
+   * Extra lines, e.g. missing permissions.
+   */
+  detailsKey?: string;
+
+  details?: string[];
+}
+
+export interface MappedServerError<TField extends string> {
+  field?: {
+    name: TField;
+    messageKey: string;
+  };
+
+  alert?: FormAlert;
+}
+
+/*
+ * Codes that have their own message in
+ * errors.server (anything else → GENERIC).
+ */
+export const KNOWN_SERVER_CODES = new Set([
+  "PERMISSION_DENIED",
+  "SEC_PRIVILEGE_ESCALATION_DENIED",
+  "ENTITLEMENT_EXCEEDED",
+  "RESTAURANT_UPDATE_EMPTY",
+  "BRANCH_CODE_ALREADY_EXISTS",
+  "HEAD_OFFICE_ALREADY_EXISTS",
+  "INVALID_PARENT_BRANCH",
+  "INVALID_HEAD_OFFICE_PARENT",
+  "ROLE_CODE_ALREADY_EXISTS",
+  "ROLE_NOT_FOUND",
+  "ROLE_INACTIVE",
+  "PARENT_ROLE_NOT_FOUND",
+  "PARENT_ROLE_INACTIVE",
+  "ROLE_INHERITANCE_CYCLE",
+  "INVALID_PERMISSION",
+  "DUPLICATE_ROLE_PERMISSION",
+  "USER_NOT_FOUND",
+  "SEC_SCOPE_BRANCH_REQUIRED",
+  "SEC_SCOPE_BRANCH_INVALID",
+  "TENANT_SCOPE_ID_NOT_ALLOWED",
+  "USER_ROLE_ASSIGNMENT_NOT_FOUND",
+  "USER_ROLE_REVOKE_CONFLICT",
+  "WAREHOUSE_CODE_ALREADY_EXISTS",
+]);
+
+function stringList(value: unknown): string[] | undefined {
+  return Array.isArray(value) && value.every((item) => typeof item === "string")
+    ? value
+    : undefined;
+}
+
+export function mapServerError<TField extends string>(
+  error: unknown,
+  fieldCodes: FieldCodeMap<TField> = {},
+): MappedServerError<TField> {
+  const apiError = toApiError(error);
+
+  if (apiError.kind === "network") {
+    return { alert: { messageKey: "server.NETWORK" } };
+  }
+
+  const code = apiError.code;
+
+  /*
+   * Field-level: shown under the field.
+   */
+  const fieldName = code ? fieldCodes[code] : undefined;
+
+  if (code && fieldName) {
+    return {
+      field: {
+        name: fieldName,
+        messageKey: KNOWN_SERVER_CODES.has(code)
+          ? `server.${code}`
+          : "server.VALIDATION",
+      },
+    };
+  }
+
+  if (code === "SEC_PRIVILEGE_ESCALATION_DENIED") {
+    return {
+      alert: {
+        messageKey: "server.SEC_PRIVILEGE_ESCALATION_DENIED",
+        detailsKey: "server.SEC_PRIVILEGE_ESCALATION_DENIED_details",
+        details: stringList(apiError.data.missing_permissions),
+      },
+    };
+  }
+
+  if (code === "ENTITLEMENT_EXCEEDED") {
+    return {
+      alert: {
+        messageKey: "server.ENTITLEMENT_EXCEEDED",
+        values: { limit: apiError.data.limit ?? "—" },
+      },
+    };
+  }
+
+  if (code && KNOWN_SERVER_CODES.has(code)) {
+    return { alert: { messageKey: `server.${code}` } };
+  }
+
+  if (apiError.status === 403) {
+    return { alert: { messageKey: "server.PERMISSION_DENIED" } };
+  }
+
+  if (apiError.status === 404) {
+    return { alert: { messageKey: "server.NOT_FOUND" } };
+  }
+
+  if (apiError.status === 400 || apiError.status === 422) {
+    return { alert: { messageKey: "server.VALIDATION" } };
+  }
+
+  return { alert: { messageKey: "server.GENERIC" } };
+}

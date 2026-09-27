@@ -4,5 +4,4 @@ export {
 
 export type {
   RestaurantHeaderProps,
-  ConnectionStatus,
 } from "./RestaurantHeader";

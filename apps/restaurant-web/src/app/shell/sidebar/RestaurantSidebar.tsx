@@ -1,7 +1,16 @@
 import {
+  useEffect,
+} from "react";
+
+import {
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react";
+
+import {
+  Link,
+  useLocation,
+} from "react-router-dom";
 
 import {
   useTranslation,
@@ -9,11 +18,24 @@ import {
 
 import {
   IconButton,
+  NavSectionHeader,
+  SidebarBackdrop,
 } from "@onsetway/ui";
 
-import type {
-  NavigationItem,
+import {
+  BrandSphere,
+  OnsetwayBrand,
+} from "@onsetway/brand";
+
+import {
+  groupContainsPath,
+  groupNavigation,
+  type NavigationItem,
 } from "../navigation";
+
+import {
+  useFoldedSections,
+} from "../hooks/use-folded-sections";
 
 import {
   SidebarNavItem,
@@ -31,28 +53,87 @@ export interface RestaurantSidebarProps {
   onNavigate?: () => void;
 }
 
+/*
+ * ==========================================
+ * RESTAURANT SIDEBAR (desktop)
+ * ==========================================
+ *
+ * Built from shared pieces only:
+ *
+ * - surface  ← bg-sidebar-surface (design tokens)
+ * - glow + waves ← <SidebarBackdrop> (@onsetway/ui)
+ * - sections ← <NavSectionHeader> (@onsetway/ui),
+ *   foldable, remembered; navigating into a
+ *   folded section opens it
+ * - logo ← <OnsetwayBrand> / <BrandSphere>
+ */
 export function RestaurantSidebar({
   navigation,
   collapsed,
   onToggle,
   onNavigate,
 }: RestaurantSidebarProps) {
-  const { t } =
-  useTranslation(
-    "restaurant/common",
-  );
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/common",
+    );
+
+  const {
+    pathname,
+  } =
+    useLocation();
+
+  const {
+    isFolded,
+    toggle,
+    unfold,
+  } =
+    useFoldedSections();
+
+  const groups =
+    groupNavigation(
+      navigation,
+    );
+
+  /*
+   * Navigating to a page inside a folded
+   * section opens it, so the current page is
+   * always visible. Folding it afterwards is
+   * still up to the user.
+   */
+  const activeSection =
+    groups.find(
+      (group) =>
+        group.sectionKey &&
+        groupContainsPath(
+          group,
+          pathname,
+        ),
+    )?.sectionKey ?? null;
+
+  useEffect(() => {
+    if (activeSection) {
+      unfold(
+        activeSection,
+      );
+    }
+  }, [activeSection, unfold]);
 
   return (
     <aside
       className={`
+        relative
         flex
         h-full
         flex-col
+        overflow-hidden
 
         border-e
-        border-sidebar-border
+        border-sidebar-edge
 
-        bg-sidebar-bg
+        bg-sidebar-surface
 
         transition-[width]
         duration-200
@@ -64,78 +145,48 @@ export function RestaurantSidebar({
         }
       `}
     >
-      {/* Brand */}
+      <SidebarBackdrop />
+
+      {/* Brand — the official logo, links home.
+          The sidebar is always dark, so the logo
+          uses its dark palette (data-theme). */}
       <div
         className="
+          relative
           flex
-          h-16
+          h-24
           shrink-0
           items-center
-
-          border-b
-          border-sidebar-border
-
+          justify-center
+          overflow-hidden
           px-3
         "
       >
-        <div
-          className={`
-            flex
-            min-w-0
-            flex-1
-            items-center
-
-            ${
-              collapsed
-                ? "justify-center"
-                : "gap-3"
-            }
-          `}
-        >
-          <div
-            className="
-              flex
-              size-9
-              shrink-0
-              items-center
-              justify-center
-
-              rounded-button
-
-              bg-sidebar-accent
-
-              font-semibold
-              text-white
-            "
-          >
-            OW
-          </div>
-
-          {!collapsed && (
-            <div className="min-w-0">
-              <p
-                className="
-                  truncate
-                  type-label
-                  font-semibold
-                  text-white
-                "
-              >
-                Onsetway
-              </p>
-
-              <p
-                className="
-                  truncate
-                  type-caption
-                  text-sidebar-fg
-                "
-              >
-                Restaurant
-              </p>
-            </div>
+        <Link
+          to="/"
+          data-theme="dark"
+          aria-label={t(
+            "navigation.dashboard",
           )}
-        </div>
+          className="
+            rounded-button
+            focus-visible:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-focus-ring
+          "
+        >
+          {collapsed ? (
+            <BrandSphere
+              decorative
+              style={{
+                width: "2.75rem",
+                height: "2.75rem",
+              }}
+            />
+          ) : (
+            <OnsetwayBrand size="4rem" />
+          )}
+        </Link>
       </div>
 
       {/* Navigation */}
@@ -146,38 +197,90 @@ export function RestaurantSidebar({
           )
         }
         className="
+          relative
           flex-1
-
-          space-y-1
-
           overflow-y-auto
-
-          p-3
+          px-3
+          pb-3
+          scrollbar-none
         "
       >
-        {navigation.map(
-          (item) => (
-            <SidebarNavItem
-              key={
-                item.key
-              }
-              item={
-                item
-              }
-              collapsed={
-                collapsed
-              }
-              onNavigate={
-                onNavigate
-              }
-            />
-          ),
+        {groups.map(
+          (group) => {
+            const sectionKey =
+              group.sectionKey;
+
+            const open =
+              !sectionKey ||
+              collapsed ||
+              !isFolded(
+                sectionKey,
+              );
+
+            const listId =
+              `sidebar-section-${sectionKey ?? "root"}`;
+
+            return (
+              <div
+                key={
+                  sectionKey ??
+                  "root"
+                }
+              >
+                {sectionKey && (
+                  <NavSectionHeader
+                    label={t(
+                      `navigation.sections.${sectionKey}`,
+                    )}
+                    open={open}
+                    onToggle={() =>
+                      toggle(
+                        sectionKey,
+                      )
+                    }
+                    controlsId={listId}
+                    collapsed={collapsed}
+                  />
+                )}
+
+                {open && (
+                  <div
+                    id={listId}
+                    className="
+                      mt-1
+                      space-y-1
+                    "
+                  >
+                    {group.items.map(
+                      (item) => (
+                        <SidebarNavItem
+                          key={
+                            item.key
+                          }
+                          item={
+                            item
+                          }
+                          collapsed={
+                            collapsed
+                          }
+                          onNavigate={
+                            onNavigate
+                          }
+                        />
+                      ),
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          },
         )}
       </nav>
 
       {/* Collapse */}
       <div
         className="
+          relative
           shrink-0
 
           border-t
@@ -201,11 +304,11 @@ export function RestaurantSidebar({
           icon={
             collapsed ? (
               <PanelLeftOpen
-                className="size-5"
+                className="size-5 rtl:-scale-x-100"
               />
             ) : (
               <PanelLeftClose
-                className="size-5"
+                className="size-5 rtl:-scale-x-100"
               />
             )
           }
@@ -215,7 +318,7 @@ export function RestaurantSidebar({
           className={`
             text-sidebar-fg
 
-            hover:bg-sidebar-hover
+            hover:bg-white/5
             hover:text-white
 
             ${

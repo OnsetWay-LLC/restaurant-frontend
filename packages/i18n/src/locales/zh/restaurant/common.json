@@ -6,22 +6,18 @@
     "closeSidebar": "关闭侧边栏",
     "expandSidebar": "展开侧边栏",
     "collapseSidebar": "收起侧边栏",
-
     "dashboard": "仪表板",
     "openPos": "打开 POS",
-
     "operations": "运营",
     "orders": "订单",
     "tables": "餐桌",
     "reservations": "预订",
     "kitchen": "厨房",
-
     "menu": "菜单",
     "categories": "分类",
     "items": "菜品",
     "modifiers": "加料选项",
     "pricing": "定价",
-
     "inventory": "库存",
     "stock": "库存",
     "warehouses": "仓库",
@@ -29,27 +25,22 @@
     "stockCount": "库存盘点",
     "purchasing": "采购",
     "suppliers": "供应商",
-
     "salesCustomers": "销售与客户",
     "customers": "客户",
     "promotions": "促销",
     "delivery": "配送",
     "loyalty": "会员忠诚度",
-
     "finance": "财务",
     "accounting": "会计",
     "tax": "税务",
     "eInvoicing": "电子发票",
     "banking": "银行",
-
     "people": "人员",
     "employees": "员工",
     "attendance": "考勤",
     "payroll": "薪资",
     "shifts": "班次",
-
     "reports": "报表",
-
     "administration": "管理",
     "organization": "组织",
     "branches": "分店",
@@ -57,7 +48,15 @@
     "roles": "角色",
     "permissions": "权限",
     "devices": "设备",
-    "settings": "设置"
+    "settings": "设置",
+    "restaurantProfile": "餐厅资料",
+    "userProfile": "用户资料",
+    "rolesPermissions": "角色与权限",
+    "sections": {
+      "organization": "组织",
+      "security": "安全",
+      "inventory": "库存"
+    }
   },
   "shell": {
     "online": "在线",
@@ -65,5 +64,48 @@
     "reconnecting": "正在重新连接",
     "notifications": "通知",
     "connection": "连接"
+  },
+  "features": {
+    "restaurantProfile": "餐厅名称、币种和正式信息。",
+    "branches": "添加分店并保持信息最新。",
+    "users": "查看团队账户及其角色。",
+    "roles": "决定谁可以在哪里做什么。",
+    "warehouses": "您的仓库及其相互供货关系。"
+  },
+  "home": {
+    "greeting": {
+      "morning": "早上好，{{name}}",
+      "afternoon": "下午好，{{name}}",
+      "evening": "晚上好，{{name}}"
+    },
+    "workingIn": "当前位置：{{branch}}",
+    "subtitle": "从这里开始。",
+    "shortcuts": "快速访问",
+    "open": "打开",
+    "backHome": "返回首页",
+    "noShortcuts": {
+      "title": "暂无管理模块",
+      "description": "您的账户尚无任何管理模块的访问权限。请联系管理员更新您的角色。"
+    }
+  },
+  "branch": {
+    "allBranches": "全部分店",
+    "loadFailed": "无法加载分店"
+  },
+  "comingSoon": {
+    "title": "此页面即将上线",
+    "description": "我们正在开发中，完成后会立即显示在这里。"
+  },
+  "list": {
+    "noResults": {
+      "title": "没有结果",
+      "description": "没有符合搜索或筛选条件的内容。请尝试其他关键词或清除筛选。"
+    }
+  },
+  "detail": {
+    "notFound": {
+      "title": "找不到该项目",
+      "description": "它可能已被删除，或链接有误。"
+    }
   }
 }

@@ -11,18 +11,23 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.9.1",
     "@onsetway/access-control": "*",
     "@onsetway/api-client": "*",
     "@onsetway/auth": "*",
+    "@onsetway/brand": "*",
     "@onsetway/design-tokens": "*",
     "@onsetway/error-pages": "*",
     "@onsetway/i18n": "*",
     "@onsetway/ui": "*",
     "@radix-ui/react-dialog": "^1.1.23",
+    "@tanstack/react-query": "^5.104.0",
     "lucide-react": "^1.33.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.2"
+    "react-hook-form": "^7.89.0",
+    "react-router-dom": "^7.18.2",
+    "zod": "^4.6.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

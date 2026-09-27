@@ -1,5 +1,4 @@
 import {
-  useMemo,
   useState,
 } from "react";
 
@@ -14,9 +13,8 @@ import type {
   UserMenuItem,
 } from "@onsetway/ui";
 
-import {
-  filterNavigationByPermissions,
-  restaurantNavigation,
+import type {
+  NavigationItem,
 } from "./navigation";
 
 import {
@@ -26,7 +24,6 @@ import {
 
 import {
   RestaurantHeader,
-  type ConnectionStatus,
 } from "./header";
 
 import type {
@@ -38,8 +35,12 @@ import {
 } from "./hooks/use-sidebar-state";
 
 export interface RestaurantAppShellProps {
-  permissions:
-    ReadonlySet<string>;
+  /*
+   * Already filtered by permission
+   * (features/build-navigation.ts).
+   */
+  navigation:
+    NavigationItem[];
 
   breadcrumbs:
     BreadcrumbItem[];
@@ -59,6 +60,8 @@ onThemeChange:
   onBranchChange:
     (branchId: string) => void;
 
+  branchSelectorDisabled?: boolean;
+
   languages:
     LanguageOption[];
 
@@ -68,9 +71,11 @@ onThemeChange:
   onLanguageChange:
     (language: string) => void;
 
-  connectionStatus:
-    ConnectionStatus;
 
+  /*
+   * Bell is shown only when a handler is
+   * given (no notifications API yet).
+   */
   notificationCount?: number;
 
   onNotificationsClick?:
@@ -87,18 +92,17 @@ onThemeChange:
 }
 
 export function RestaurantAppShell({
-  permissions,
+  navigation,
   breadcrumbs,
   branches,
   branchId,
   onBranchChange,
+  branchSelectorDisabled,
   theme,
   onThemeChange,
-
   languages,
   language,
   onLanguageChange,
-  connectionStatus,
   notificationCount,
   onNotificationsClick,
   user,
@@ -115,23 +119,13 @@ export function RestaurantAppShell({
     setMobileSidebarOpen,
   ] = useState(false);
 
-  const navigation =
-    useMemo(
-      () =>
-        filterNavigationByPermissions(
-          restaurantNavigation,
-          permissions,
-        ),
-      [permissions],
-    );
-
   return (
     <div
       className="
         flex
         min-h-screen
 
-        bg-app-bg
+        bg-app-canvas
 
         text-fg
       "
@@ -191,6 +185,9 @@ export function RestaurantAppShell({
   onBranchChange={
     onBranchChange
   }
+  branchSelectorDisabled={
+    branchSelectorDisabled
+  }
 
   theme={
     theme
@@ -212,9 +209,6 @@ export function RestaurantAppShell({
     onLanguageChange
   }
 
-  connectionStatus={
-    connectionStatus
-  }
 />
 
       {/* App */}
@@ -237,6 +231,9 @@ export function RestaurantAppShell({
           onBranchChange={
             onBranchChange
           }
+          branchSelectorDisabled={
+            branchSelectorDisabled
+          }
           theme={
   theme
 }
@@ -252,9 +249,6 @@ onThemeChange={
           }
           onLanguageChange={
             onLanguageChange
-          }
-          connectionStatus={
-            connectionStatus
           }
           notificationCount={
             notificationCount

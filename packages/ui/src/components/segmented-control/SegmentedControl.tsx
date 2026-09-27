@@ -1,0 +1,124 @@
+import type {
+  ReactNode,
+} from "react";
+
+import * as RadioGroupPrimitive
+  from "@radix-ui/react-radio-group";
+
+import {
+  cn,
+} from "../../lib/cn";
+
+/*
+ * ==========================================
+ * SEGMENTED CONTROL
+ * ==========================================
+ *
+ * A few mutually exclusive choices side by
+ * side, e.g. "Whole restaurant | Specific
+ * branches". Built on Radix RadioGroup:
+ * arrow keys move the choice, one tab stop.
+ *
+ * Options may carry an icon and a one-line
+ * description (shown under the label).
+ */
+export interface SegmentedControlOption {
+  value: string;
+  label: ReactNode;
+  description?: ReactNode;
+  icon?: ReactNode;
+  disabled?: boolean;
+}
+
+export interface SegmentedControlProps {
+  options: SegmentedControlOption[];
+
+  value?: string;
+
+  defaultValue?: string;
+
+  onValueChange?: (value: string) => void;
+
+  "aria-label": string;
+
+  size?: "sm" | "md";
+
+  disabled?: boolean;
+
+  dir?: "ltr" | "rtl";
+
+  name?: string;
+
+  className?: string;
+}
+
+export function SegmentedControl({
+  options,
+  value,
+  defaultValue,
+  onValueChange,
+  size = "md",
+  disabled,
+  dir,
+  name,
+  className,
+  "aria-label": ariaLabel,
+}: SegmentedControlProps) {
+  const hasDescriptions = options.some((option) => option.description);
+
+  return (
+    <RadioGroupPrimitive.Root
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={onValueChange}
+      disabled={disabled}
+      dir={dir}
+      name={name}
+      aria-label={ariaLabel}
+      orientation="horizontal"
+      className={cn(
+        "grid gap-1 rounded-button border border-border bg-surface-muted p-1",
+        className,
+      )}
+      style={{
+        gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
+      }}
+    >
+      {options.map((option) => (
+        <RadioGroupPrimitive.Item
+          key={option.value}
+          value={option.value}
+          disabled={option.disabled}
+          className={cn(
+            "flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[calc(var(--radius-button)-0.25rem)] px-3 text-center",
+            "text-fg-secondary transition-[background-color,color,box-shadow]",
+            "hover:text-fg",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
+            "data-[state=checked]:bg-surface data-[state=checked]:text-fg data-[state=checked]:shadow-sm",
+            "disabled:cursor-not-allowed disabled:opacity-50",
+            hasDescriptions ? "py-2.5" : size === "sm" ? "h-8" : "h-10",
+          )}
+        >
+          <span
+            className={cn(
+              "inline-flex max-w-full items-center gap-2 font-medium",
+              size === "sm" ? "type-caption" : "type-body-sm",
+            )}
+          >
+            {option.icon && (
+              <span aria-hidden="true" className="inline-flex shrink-0 [&>svg]:size-4">
+                {option.icon}
+              </span>
+            )}
+
+            <span className="truncate">{option.label}</span>
+          </span>
+
+          {option.description && (
+            <span className="type-caption text-fg-muted">{option.description}</span>
+          )}
+        </RadioGroupPrimitive.Item>
+      ))}
+    </RadioGroupPrimitive.Root>
+  );
+}

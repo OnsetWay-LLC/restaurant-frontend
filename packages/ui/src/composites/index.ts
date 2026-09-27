@@ -25,3 +25,13 @@ export * from "./user-menu";
 export * from "./data-table";
 
 export * from "./theme-switcher";
+
+export * from "./detail-header";
+
+export * from "./description-list";
+
+export * from "./sidebar-backdrop";
+
+export * from "./breadcrumbs";
+
+export * from "./nav-section";

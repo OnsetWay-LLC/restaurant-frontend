@@ -1,26 +1,23 @@
-{ "navigation": {
+{
+  "navigation": {
     "mainNavigation": "Navegación principal",
     "breadcrumb": "Ruta de navegación",
     "openSidebar": "Abrir navegación",
     "closeSidebar": "Cerrar navegación",
     "expandSidebar": "Expandir barra lateral",
     "collapseSidebar": "Contraer barra lateral",
-
     "dashboard": "Panel",
     "openPos": "Abrir POS",
-
     "operations": "Operaciones",
     "orders": "Pedidos",
     "tables": "Mesas",
     "reservations": "Reservas",
     "kitchen": "Cocina",
-
     "menu": "Menú",
     "categories": "Categorías",
     "items": "Productos",
     "modifiers": "Modificadores",
     "pricing": "Precios",
-
     "inventory": "Inventario",
     "stock": "Existencias",
     "warehouses": "Almacenes",
@@ -28,27 +25,22 @@
     "stockCount": "Conteo de inventario",
     "purchasing": "Compras",
     "suppliers": "Proveedores",
-
     "salesCustomers": "Ventas y clientes",
     "customers": "Clientes",
     "promotions": "Promociones",
     "delivery": "Entrega",
     "loyalty": "Fidelización",
-
     "finance": "Finanzas",
     "accounting": "Contabilidad",
     "tax": "Impuestos",
     "eInvoicing": "Facturación electrónica",
     "banking": "Banca",
-
     "people": "Personal",
     "employees": "Empleados",
     "attendance": "Asistencia",
     "payroll": "Nómina",
     "shifts": "Turnos",
-
     "reports": "Informes",
-
     "administration": "Administración",
     "organization": "Organización",
     "branches": "Sucursales",
@@ -56,7 +48,15 @@
     "roles": "Roles",
     "permissions": "Permisos",
     "devices": "Dispositivos",
-    "settings": "Configuración"
+    "settings": "Configuración",
+    "restaurantProfile": "Perfil del restaurante",
+    "userProfile": "Perfil de usuario",
+    "rolesPermissions": "Roles y permisos",
+    "sections": {
+      "organization": "Organización",
+      "security": "Seguridad",
+      "inventory": "Inventario"
+    }
   },
   "shell": {
     "online": "En línea",
@@ -64,4 +64,48 @@
     "reconnecting": "Reconectando",
     "notifications": "Notificaciones",
     "connection": "Conexión"
-  }}
+  },
+  "features": {
+    "restaurantProfile": "Nombre, moneda y datos oficiales de tu restaurante.",
+    "branches": "Añade tus sucursales y mantén sus datos al día.",
+    "users": "Las cuentas de tu equipo y sus roles.",
+    "roles": "Decide quién puede hacer qué y dónde.",
+    "warehouses": "Tus almacenes y cómo se abastecen entre sí."
+  },
+  "home": {
+    "greeting": {
+      "morning": "Buenos días, {{name}}",
+      "afternoon": "Buenas tardes, {{name}}",
+      "evening": "Buenas noches, {{name}}"
+    },
+    "workingIn": "Estás trabajando en: {{branch}}",
+    "subtitle": "Aquí puedes empezar.",
+    "shortcuts": "Acceso rápido",
+    "open": "Abrir",
+    "backHome": "Volver al inicio",
+    "noShortcuts": {
+      "title": "Aún no hay secciones de gestión",
+      "description": "Tu cuenta aún no tiene acceso a ninguna sección de gestión. Pide a tu administrador que actualice tu rol."
+    }
+  },
+  "branch": {
+    "allBranches": "Todas las sucursales",
+    "loadFailed": "No se pudieron cargar las sucursales"
+  },
+  "comingSoon": {
+    "title": "Esta pantalla está en camino",
+    "description": "La estamos construyendo ahora. Aparecerá aquí en cuanto esté lista."
+  },
+  "list": {
+    "noResults": {
+      "title": "Sin resultados",
+      "description": "Nada coincide con tu búsqueda o filtros. Prueba otras palabras o borra los filtros."
+    }
+  },
+  "detail": {
+    "notFound": {
+      "title": "No encontramos este elemento",
+      "description": "Puede que se haya eliminado o que el enlace sea incorrecto."
+    }
+  }
+}

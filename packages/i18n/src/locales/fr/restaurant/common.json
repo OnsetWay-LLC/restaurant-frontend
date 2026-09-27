@@ -6,22 +6,18 @@
     "closeSidebar": "Fermer la navigation",
     "expandSidebar": "Développer la barre latérale",
     "collapseSidebar": "Réduire la barre latérale",
-
     "dashboard": "Tableau de bord",
     "openPos": "Ouvrir le POS",
-
     "operations": "Opérations",
     "orders": "Commandes",
     "tables": "Tables",
     "reservations": "Réservations",
     "kitchen": "Cuisine",
-
     "menu": "Menu",
     "categories": "Catégories",
     "items": "Articles",
     "modifiers": "Modificateurs",
     "pricing": "Tarification",
-
     "inventory": "Stock",
     "stock": "Stock",
     "warehouses": "Entrepôts",
@@ -29,27 +25,22 @@
     "stockCount": "Inventaire physique",
     "purchasing": "Achats",
     "suppliers": "Fournisseurs",
-
     "salesCustomers": "Ventes et clients",
     "customers": "Clients",
     "promotions": "Promotions",
     "delivery": "Livraison",
     "loyalty": "Fidélité",
-
     "finance": "Finance",
     "accounting": "Comptabilité",
     "tax": "Fiscalité",
     "eInvoicing": "Facturation électronique",
     "banking": "Banque",
-
     "people": "Personnel",
     "employees": "Employés",
     "attendance": "Présence",
     "payroll": "Paie",
     "shifts": "Équipes",
-
     "reports": "Rapports",
-
     "administration": "Administration",
     "organization": "Organisation",
     "branches": "Succursales",
@@ -57,7 +48,15 @@
     "roles": "Rôles",
     "permissions": "Autorisations",
     "devices": "Appareils",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "restaurantProfile": "Profil du restaurant",
+    "userProfile": "Profil utilisateur",
+    "rolesPermissions": "Rôles et permissions",
+    "sections": {
+      "organization": "Organisation",
+      "security": "Sécurité",
+      "inventory": "Stock"
+    }
   },
   "shell": {
     "online": "En ligne",
@@ -65,5 +64,48 @@
     "reconnecting": "Reconnexion en cours",
     "notifications": "Notifications",
     "connection": "Connexion"
+  },
+  "features": {
+    "restaurantProfile": "Nom, devise et informations officielles de votre restaurant.",
+    "branches": "Ajoutez vos succursales et tenez leurs données à jour.",
+    "users": "Les comptes de votre équipe et leurs rôles.",
+    "roles": "Décidez qui peut faire quoi, et où.",
+    "warehouses": "Vos entrepôts et leurs approvisionnements."
+  },
+  "home": {
+    "greeting": {
+      "morning": "Bonjour, {{name}}",
+      "afternoon": "Bon après-midi, {{name}}",
+      "evening": "Bonsoir, {{name}}"
+    },
+    "workingIn": "Vous travaillez sur : {{branch}}",
+    "subtitle": "Voici par où commencer.",
+    "shortcuts": "Accès rapide",
+    "open": "Ouvrir",
+    "backHome": "Retour à l'accueil",
+    "noShortcuts": {
+      "title": "Aucune section de gestion pour l'instant",
+      "description": "Votre compte n'a encore accès à aucune section de gestion. Demandez à votre administrateur de mettre à jour votre rôle."
+    }
+  },
+  "branch": {
+    "allBranches": "Toutes les succursales",
+    "loadFailed": "Impossible de charger les succursales"
+  },
+  "comingSoon": {
+    "title": "Cet écran arrive bientôt",
+    "description": "Nous le construisons en ce moment. Il apparaîtra ici dès qu'il sera prêt."
+  },
+  "list": {
+    "noResults": {
+      "title": "Aucun résultat",
+      "description": "Rien ne correspond à votre recherche ou à vos filtres. Essayez d'autres mots ou effacez les filtres."
+    }
+  },
+  "detail": {
+    "notFound": {
+      "title": "Élément introuvable",
+      "description": "Il a peut-être été supprimé, ou le lien est incorrect."
+    }
   }
 }

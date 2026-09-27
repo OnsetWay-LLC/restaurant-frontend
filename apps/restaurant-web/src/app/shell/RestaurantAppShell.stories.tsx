@@ -12,6 +12,14 @@ import {
   RestaurantAppShell,
 } from "./RestaurantAppShell";
 
+import {
+  buildNavigation,
+} from "../features/build-navigation";
+
+import {
+  RESTAURANT_FEATURES,
+} from "../features/feature-registry";
+
 function DemoPage() {
   return (
     <div
@@ -49,60 +57,18 @@ function DemoPage() {
   );
 }
 
-const allPermissions =
-  new Set<string>([
-    "dashboard.view",
-    "pos.access",
-
-    "operations.view",
-    "orders.view",
-    "tables.view",
-    "reservations.view",
-    "kitchen.view",
-
-    "menu.view",
-    "menu.categories.view",
-    "menu.items.view",
-    "menu.modifiers.view",
-    "menu.pricing.view",
-
-    "inventory.view",
-    "inventory.stock.view",
-    "inventory.warehouses.view",
-    "inventory.transfers.view",
-    "inventory.stockCount.view",
-    "purchasing.view",
-    "suppliers.view",
-
-    "sales.view",
-    "customers.view",
-    "promotions.view",
-    "delivery.view",
-    "loyalty.view",
-
-    "finance.view",
-    "accounting.view",
-    "tax.view",
-    "eInvoicing.view",
-    "banking.view",
-
-    "people.view",
-    "employees.view",
-    "attendance.view",
-    "payroll.view",
-    "shifts.view",
-
-    "reports.view",
-
-    "administration.view",
-    "organization.view",
-    "branches.view",
-    "users.view",
-    "roles.view",
-    "permissions.view",
-    "devices.view",
-    "settings.view",
-  ]);
+const ownerNavigation =
+  buildNavigation(
+    RESTAURANT_FEATURES,
+    new Set(
+      RESTAURANT_FEATURES.flatMap(
+        (feature) =>
+          feature.permission
+            ? [feature.permission]
+            : [],
+      ),
+    ),
+  );
 
 function ShellStory() {
   const router =
@@ -111,8 +77,8 @@ function ShellStory() {
         path: "/",
         element: (
           <RestaurantAppShell
-  permissions={
-    allPermissions
+  navigation={
+    ownerNavigation
   }
 
   breadcrumbs={[
@@ -160,7 +126,6 @@ function ShellStory() {
 
   onLanguageChange={() => {}}
 
-  connectionStatus="online"
 
   notificationCount={
     4

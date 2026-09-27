@@ -8,33 +8,43 @@ import type {
 } from "@storybook/react-vite";
 
 import {
-  filterNavigationByPermissions,
-  restaurantNavigation,
-} from "../navigation";
+  buildNavigation,
+} from "../../features/build-navigation";
+
+import {
+  RESTAURANT_FEATURES,
+} from "../../features/feature-registry";
 
 import {
   RestaurantSidebar,
 } from "./RestaurantSidebar";
 
 /*
- * صلاحيات مثال Accountant.
- *
- * مهم:
- * Finance parent permission لازم تكون موجودة
- * بالإضافة لصلاحيات children.
+ * Owner: every screen of the registry.
  */
-const accountantPermissions =
-  new Set<string>([
-    "dashboard.view",
+const ownerNavigation =
+  buildNavigation(
+    RESTAURANT_FEATURES,
+    new Set(
+      RESTAURANT_FEATURES.flatMap(
+        (feature) =>
+          feature.permission
+            ? [feature.permission]
+            : [],
+      ),
+    ),
+  );
 
-    "finance.view",
-    "accounting.view",
-    "tax.view",
-    "eInvoicing.view",
-    "banking.view",
-
-    "reports.view",
-  ]);
+/*
+ * Branch manager: branches only, no POS.
+ */
+const branchManagerNavigation =
+  buildNavigation(
+    RESTAURANT_FEATURES,
+    new Set([
+      "org.branch.view",
+    ]),
+  );
 
 const meta = {
   title:
@@ -56,7 +66,7 @@ const meta = {
     (Story) => (
       <MemoryRouter
         initialEntries={[
-          "/inventory/stock",
+          "/security/users",
         ]}
       >
         <div
@@ -73,7 +83,7 @@ const meta = {
 
   args: {
     navigation:
-      restaurantNavigation,
+      ownerNavigation,
 
     collapsed:
       false,
@@ -119,25 +129,13 @@ export const RTLArabic: Story = {
 };
 
 /*
- * Permission-filtered navigation.
- *
- * Accountant should only see:
- *
- * Dashboard
- * Finance
- *   Accounting
- *   Tax
- *   E-Invoicing
- *   Banking
- * Reports
+ * Permission-filtered navigation:
+ * Home + Organization › Branches only.
  */
-export const AccountantPermissions:
+export const BranchManager:
   Story = {
     args: {
       navigation:
-        filterNavigationByPermissions(
-          restaurantNavigation,
-          accountantPermissions,
-        ),
+        branchManagerNavigation,
     },
   };

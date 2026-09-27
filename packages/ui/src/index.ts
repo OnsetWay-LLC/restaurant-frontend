@@ -184,4 +184,28 @@ export type {
   TableCellProps,
   TableCaptionProps,
 } from "./components/table";
+/* =========================
+   Sheet (side panel)
+========================= */
+
+export * from "./components/sheet";
+
+/* =========================
+   Tabs
+========================= */
+
+export * from "./components/tabs";
+
+/* =========================
+   Toast
+========================= */
+
+export * from "./components/toast";
+
+/* =========================
+   Segmented Control
+========================= */
+
+export * from "./components/segmented-control";
+
 export * from "./composites";
