@@ -61,8 +61,9 @@ import {
   RestaurantAppShell,
 } from "../shell/RestaurantAppShell";
 
-import type {
-  BreadcrumbItem,
+import {
+  PageTitleContext,
+  type BreadcrumbItem,
 } from "../shell/breadcrumb";
 
 import {
@@ -138,6 +139,16 @@ export function RestaurantShellRoute() {
   ] =
     useState(false);
 
+  /*
+   * Set by detail pages (usePageTitle) to
+   * show a real name as the last crumb.
+   */
+  const [
+    pageTitle,
+    setPageTitle,
+  ] =
+    useState<string | null>(null);
+
   const [
     theme,
     setTheme,
@@ -163,7 +174,7 @@ export function RestaurantShellRoute() {
   /*
    * Breadcrumbs of the deepest matched route.
    */
-  const breadcrumbs =
+  const routeBreadcrumbs =
     useMemo<BreadcrumbItem[]>(
       () => {
         for (
@@ -188,6 +199,28 @@ export function RestaurantShellRoute() {
         return [];
       },
       [matches],
+    );
+
+  const breadcrumbs =
+    useMemo<BreadcrumbItem[]>(
+      () =>
+        pageTitle &&
+        routeBreadcrumbs.length > 0
+          ? [
+              ...routeBreadcrumbs.slice(0, -1),
+              {
+                ...routeBreadcrumbs[
+                  routeBreadcrumbs.length - 1
+                ],
+                label:
+                  pageTitle,
+              },
+            ]
+          : routeBreadcrumbs,
+      [
+        routeBreadcrumbs,
+        pageTitle,
+      ],
     );
 
   /*
@@ -309,6 +342,11 @@ export function RestaurantShellRoute() {
   }
 
   return (
+    <PageTitleContext.Provider
+      value={
+        setPageTitle
+      }
+    >
     <RestaurantAppShell
       navigation={
         navigation
@@ -377,5 +415,6 @@ export function RestaurantShellRoute() {
         userMenuItems
       }
     />
+    </PageTitleContext.Provider>
   );
 }

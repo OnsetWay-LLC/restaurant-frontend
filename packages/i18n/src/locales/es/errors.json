@@ -93,6 +93,19 @@
     "TENANT_SCOPE_ID_NOT_ALLOWED": "No se pueden elegir sucursales para todo el restaurante.",
     "USER_ROLE_ASSIGNMENT_NOT_FOUND": "Esta asignación ya no existe.",
     "USER_ROLE_REVOKE_CONFLICT": "Esta asignación ya cambió. Recarga e inténtalo de nuevo.",
-    "WAREHOUSE_CODE_ALREADY_EXISTS": "Este código ya lo usa otro almacén."
+    "WAREHOUSE_CODE_ALREADY_EXISTS": "Este código ya lo usa otro almacén.",
+    "NOT_CONNECTED": "Esta acción aún no está conectada al servidor. Funcionará en cuanto el servidor la admita.",
+    "SEC_USER_EMAIL_EXISTS": "Este correo ya está registrado.",
+    "SEC_USERNAME_EXISTS": "Este nombre de usuario ya está en uso.",
+    "SEC_USER_PHONE_EXISTS": "Este número de teléfono ya está registrado.",
+    "SEC_SELF_STATUS_CHANGE_DENIED": "No puedes cambiar el estado de tu propia cuenta.",
+    "BRANCH_NOT_FOUND": "Esta sucursal ya no existe. Elige otra.",
+    "SEC_CHANGE_PASSWORD_SELF_ONLY": "Solo puedes cambiar tu propia contraseña.",
+    "SEC_CURRENT_PASSWORD_INVALID": "La contraseña actual no es correcta.",
+    "SEC_PASSWORD_REUSE_DENIED": "Elige una contraseña distinta de la actual.",
+    "EMAIL_ALREADY_VERIFIED": "Este correo ya está verificado.",
+    "USER_EMAIL_MISSING": "Este usuario no tiene correo.",
+    "EMAIL_DELIVERY_FAILED": "No se pudo enviar el correo. Inténtalo más tarde.",
+    "INVALID_OR_EXPIRED_VERIFICATION_TOKEN": "El enlace de verificación no es válido o ha caducado."
   }
 }

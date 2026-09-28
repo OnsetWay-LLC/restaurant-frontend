@@ -7,6 +7,7 @@ import * as CheckboxPrimitive
 
 import {
   Check,
+  Minus,
 } from "lucide-react";
 
 import {
@@ -54,6 +55,8 @@ export function Checkbox({
 
           data-[state=checked]:border-brand-primary
           data-[state=checked]:bg-brand-primary
+          data-[state=indeterminate]:border-brand-primary
+          data-[state=indeterminate]:bg-brand-primary
 
           disabled:cursor-not-allowed
           disabled:opacity-50
@@ -63,10 +66,21 @@ export function Checkbox({
       {...props}
     >
       <CheckboxPrimitive.Indicator>
-        <Check
-          aria-hidden="true"
-          className="size-3.5"
-        />
+        {/*
+          * Partly selected (e.g. "Select all"
+          * with some items) shows a dash.
+          */}
+        {props.checked === "indeterminate" ? (
+          <Minus
+            aria-hidden="true"
+            className="size-3.5"
+          />
+        ) : (
+          <Check
+            aria-hidden="true"
+            className="size-3.5"
+          />
+        )}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

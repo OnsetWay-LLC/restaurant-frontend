@@ -11,6 +11,7 @@ export {
   hasAuthSession,
   setAuthSession,
   subscribeAuthSession,
+  updateAuthUser,
 } from "./auth-session.store";
 
 export { useAuthSession } from "./use-auth-session";
@@ -47,11 +48,19 @@ export type { SignOutOptions } from "./sign-out";
 export { redirectToLogin } from "./redirect-to-login";
 
 export {
+  clearLoginReason,
+  readLoginReason,
+  storeLoginReason,
+} from "./login-reason";
+
+export {
   buildLoginUrl,
   buildMfaUrl,
   getCurrentReturnTo,
   goToAfterSignIn,
+  LOGIN_REASONS,
+  parseLoginReason,
   sanitizeReturnTo,
 } from "./return-to";
 
-export type { SignInNavigate } from "./return-to";
+export type { LoginReason, SignInNavigate } from "./return-to";

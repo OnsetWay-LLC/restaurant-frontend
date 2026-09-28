@@ -1,0 +1,98 @@
+{
+  "modules": {
+    "APP": "Aplicações",
+    "ORG": "Organização",
+    "SEC": "Utilizadores e segurança",
+    "INV": "Inventário",
+    "UOM": "Unidades de medida",
+    "POS": "Ponto de venda",
+    "KDS": "Ecrã da cozinha",
+    "HR": "Pessoal",
+    "RPT": "Relatórios"
+  },
+  "resources": {
+    "org.restaurant": "Perfil do restaurante",
+    "org.branch": "Filiais",
+    "sec.user": "Utilizadores",
+    "sec.scope": "Atribuições de funções",
+    "sec.permission": "Lista de funções e permissões",
+    "sec.role": "Funções",
+    "sec.session": "Sessões",
+    "inv.warehouse": "Armazéns",
+    "inv.warehouse_supply_link": "Ligações de abastecimento",
+    "inv.movement": "Movimentos de stock",
+    "inv.balance": "Saldos de stock",
+    "inv.item": "Artigos",
+    "inv.transfer": "Transferências",
+    "inv.count": "Contagens",
+    "uom.unit": "Unidades",
+    "uom.conversion": "Conversões de unidades",
+    "pos.sale": "Vendas",
+    "pos.payment": "Pagamentos",
+    "pos.refund": "Reembolsos",
+    "pos.shift": "Turnos"
+  },
+  "resourceHints": {
+    "sec.scope": "Quem tem que função, e onde",
+    "sec.permission": "Ver funções, a lista de permissões e as permissões finais de um utilizador",
+    "inv.balance": "Quantidade disponível por artigo e armazém",
+    "inv.warehouse_supply_link": "Que armazém abastece qual"
+  },
+  "actions": {
+    "view": "Ver",
+    "create": "Adicionar",
+    "update": "Editar",
+    "delete": "Eliminar",
+    "freeze": "Congelar",
+    "unfreeze": "Descongelar",
+    "revoke": "Revogar",
+    "assign": "Atribuir",
+    "approve": "Aprovar",
+    "manage": "Gerir",
+    "export": "Exportar",
+    "void": "Anular",
+    "configure": "Configurar",
+    "access": "Acesso"
+  },
+  "apps": {
+    "restaurant": {
+      "title": "Restaurante",
+      "description": "Gestão: definições, pessoal, inventário"
+    },
+    "pos": {
+      "title": "Ponto de venda",
+      "description": "Pedidos e pagamentos"
+    },
+    "kds": {
+      "title": "Ecrã da cozinha",
+      "description": "Pedidos no ecrã da cozinha"
+    }
+  },
+  "appStatus": {
+    "allow": "Pode abrir",
+    "deny": "Bloqueado",
+    "none": "Sem acesso",
+    "inherited": "Pode abrir (da função principal)",
+    "noApp": "Não abre nenhuma app",
+    "fromParent": "Apps da função principal"
+  },
+  "matrix": {
+    "resource": "Elemento",
+    "extraColumn": "Outras ações",
+    "allow": "Permitido",
+    "deny": "Negado",
+    "none": "Não concedido",
+    "inherited": "Da função principal",
+    "selectAll": "Selecionar tudo nesta secção",
+    "count": "{{on}} de {{total}}"
+  },
+  "sections": {
+    "apps": "Apps que pode abrir",
+    "actions": "O que pode fazer"
+  },
+  "show": {
+    "label": "Mostrar",
+    "granted": "Só concedidas",
+    "all": "Todas as permissões"
+  }
+}

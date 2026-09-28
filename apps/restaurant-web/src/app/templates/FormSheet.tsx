@@ -40,6 +40,16 @@ export interface FormSheetProps {
 
   submitLabel: ReactNode;
 
+  /*
+   * "destructive" for suspend / terminate.
+   */
+  submitVariant?: "primary" | "destructive";
+
+  /*
+   * e.g. an edit form with nothing changed.
+   */
+  submitDisabled?: boolean;
+
   isSubmitting: boolean;
 
   /*
@@ -71,6 +81,8 @@ export function FormSheet({
   description,
   onSubmit,
   submitLabel,
+  submitVariant = "primary",
+  submitDisabled = false,
   isSubmitting,
   isDirty,
   alert = null,
@@ -129,6 +141,8 @@ export function FormSheet({
 
             <Button
               type="submit"
+              variant={submitVariant}
+              disabled={submitDisabled}
               isLoading={isSubmitting}
               loadingText={t("overlay.saving")}
             >

@@ -1,0 +1,259 @@
+{
+  "list": {
+    "title": "Utenti",
+    "description": "Tutte le persone che possono accedere alle app del tuo ristorante e cosa possono fare.",
+    "searchPlaceholder": "Cerca per nome, nome utente, email o telefono",
+    "statusFilter": "Stato",
+    "status": {
+      "all": "Tutti",
+      "active": "Attivo",
+      "suspended": "Sospeso",
+      "terminated": "Chiuso"
+    },
+    "columns": {
+      "user": "Utente",
+      "contact": "Contatto",
+      "roles": "Ruoli",
+      "status": "Stato",
+      "lastLogin": "Ultimo accesso"
+    },
+    "neverSignedIn": "Mai effettuato l'accesso",
+    "noRoles": "Nessun ruolo",
+    "moreRoles": "+{{count}}",
+    "add": "Aggiungi utente",
+    "empty": {
+      "title": "Ancora nessun utente",
+      "description": "Gli utenti che aggiungi appariranno qui."
+    },
+    "openProfile": "Apri il profilo di {{name}}"
+  },
+  "status": {
+    "active": "Attivo",
+    "suspended": "Sospeso",
+    "terminated": "Chiuso",
+    "actions": {
+      "suspend": "Sospendi",
+      "reactivate": "Riattiva",
+      "terminate": "Chiudi account"
+    },
+    "dialogs": {
+      "suspend": {
+        "title": "Sospendere {{name}}?",
+        "description": "Verrà disconnesso subito da tutti i dispositivi e non potrà accedere finché non verrà riattivato.",
+        "confirm": "Sospendi"
+      },
+      "reactivate": {
+        "title": "Riattivare {{name}}?",
+        "description": "Potrà accedere di nuovo con i ruoli attuali.",
+        "confirm": "Riattiva"
+      },
+      "terminate": {
+        "title": "Chiudere l'account di {{name}}?",
+        "description": "L'account viene chiuso definitivamente. La cronologia resta salvata, ma non potrà mai più accedere.",
+        "confirm": "Chiudi account"
+      }
+    },
+    "success": {
+      "suspend": "{{name}} è stato sospeso",
+      "reactivate": "{{name}} è di nuovo attivo",
+      "terminate": "L'account di {{name}} è stato chiuso"
+    },
+    "cancel": "Annulla",
+    "saving": "Salvataggio…"
+  },
+  "profile": {
+    "back": "Utenti",
+    "tabsLabel": "Sezioni utente",
+    "tabs": {
+      "general": "Informazioni generali",
+      "roles": "Ruoli assegnati",
+      "permissions": "Autorizzazioni effettive"
+    },
+    "actions": {
+      "edit": "Modifica",
+      "addRole": "Aggiungi ruolo",
+      "more": "Altre azioni"
+    },
+    "warnings": {
+      "locked": {
+        "title": "Account bloccato fino alle {{time}}",
+        "description": "Troppi tentativi di accesso non riusciti. Si sblocca automaticamente."
+      },
+      "mustChangePassword": {
+        "title": "Usa ancora la password iniziale"
+      },
+      "deactivated": {
+        "title": "Disattivato il {{date}}",
+        "description": "Motivo: {{reason}}"
+      },
+      "emailUnverified": {
+        "title": "Email non ancora verificata",
+        "description": "Non potrà accedere finché non apre il link inviato a {{email}}. Un link vale 24 ore."
+      }
+    },
+    "badges": {
+      "mfa": "2FA attiva"
+    },
+    "general": {
+      "contact": "Contatto",
+      "account": "Account",
+      "email": "Email",
+      "phone": "Telefono",
+      "username": "Nome utente",
+      "defaultBranch": "Filiale predefinita",
+      "lastLogin": "Ultimo accesso",
+      "created": "Creato",
+      "updated": "Ultimo aggiornamento",
+      "mfa": "Autenticazione a due fattori",
+      "mfaOn": "Attiva",
+      "mfaOff": "Non attiva",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "unknownBranch": "Filiale non disponibile"
+    }
+  },
+  "roles": {
+    "title": "Ruoli assegnati",
+    "description": "Cosa può fare questo utente e dove.",
+    "scope": {
+      "tenant": "Tutto il ristorante",
+      "branch": "{{branch}}"
+    },
+    "since": "Dal {{date}}",
+    "revokedOn": "Revocato il {{date}}",
+    "showHistory": "Mostra ruoli revocati",
+    "revoke": "Revoca",
+    "revokeDialog": {
+      "title": "Revocare {{role}}?",
+      "descriptionTenant": "{{name}} perderà questo ruolo per tutto il ristorante.",
+      "descriptionBranch": "{{name}} perderà questo ruolo presso {{branch}}.",
+      "confirm": "Revoca ruolo"
+    },
+    "revoked": "{{role}} revocato a {{name}}",
+    "empty": {
+      "title": "Ancora nessun ruolo",
+      "description": "Senza un ruolo questo utente non può aprire nessuna app. Aggiungine uno per iniziare."
+    },
+    "system": "Sistema",
+    "noApp": {
+      "title": "Questo utente non può ancora aprire nessuna app",
+      "description": "Nessuno dei suoi ruoli dà accesso a un'app. Aggiungi un ruolo che apre un'app o dai l'accesso al suo ruolo da Ruoli e permessi."
+    }
+  },
+  "assign": {
+    "title": "Aggiungi ruolo",
+    "description": "Assegna un ruolo a {{name}}: ovunque o solo in alcune sedi.",
+    "steps": {
+      "role": "Ruolo",
+      "scope": "Dove",
+      "branches": "Sedi"
+    },
+    "searchRoles": "Cerca ruoli",
+    "noRoles": "Nessun ruolo corrisponde alla ricerca.",
+    "rolesLocked": {
+      "title": "Impossibile mostrare i ruoli",
+      "description": "Il tuo account non può visualizzare i ruoli. Chiedi l'accesso al tuo amministratore."
+    },
+    "permissionsCount_one": "{{count}} autorizzazione",
+    "permissionsCount_other": "{{count}} autorizzazioni",
+    "mfa": "2FA",
+    "system": "Sistema",
+    "scope": {
+      "tenant": "Tutto il ristorante",
+      "tenantHint": "Tutte le sedi",
+      "branch": "Sedi specifiche",
+      "branchHint": "Scegline una o più"
+    },
+    "selectAll": "Seleziona tutte le sedi",
+    "noBranches": "Nessuna filiale attiva disponibile.",
+    "submit": "Aggiungi ruolo",
+    "success": "Ruolo {{role}} assegnato a {{name}}",
+    "errors": {
+      "roleRequired": "Scegli un ruolo.",
+      "branchRequired": "Scegli almeno una filiale."
+    },
+    "apps": {
+      "restaurant": "Ristorante",
+      "pos": "Cassa",
+      "kds": "Cucina",
+      "none": "Non apre nessuna app"
+    },
+    "noAppWarning": {
+      "title": "Questo ruolo non apre nessuna app",
+      "description": "L'utente potrà accedere ma vedrà solo \"Nessuna applicazione\". Prima dai al ruolo l'accesso a un'app (ad esempio Ristorante) da Ruoli e permessi.",
+      "manage": "Gestisci questo ruolo"
+    }
+  },
+  "permissions": {
+    "summary": {
+      "tenant": "Tutto il ristorante",
+      "yes": "Sì",
+      "no": "No",
+      "branches_one": "{{count}} filiale",
+      "branches_other": "{{count}} sedi",
+      "mfa": "Due fattori",
+      "required": "Obbligatoria",
+      "notRequired": "Non obbligatoria"
+    },
+    "scopeLabel": "Mostra autorizzazioni per",
+    "tenant": "Tutto il ristorante",
+    "search": "Cerca autorizzazioni",
+    "allow": "Consentito",
+    "deny": "Negato",
+    "empty": {
+      "title": "Nessuna autorizzazione qui",
+      "description": "Questo utente non ha autorizzazioni in questo ambito."
+    },
+    "noResults": "Nessuna autorizzazione corrisponde alla ricerca.",
+    "locked": {
+      "title": "Impossibile mostrare le autorizzazioni",
+      "description": "Il tuo account non può visualizzare le autorizzazioni."
+    }
+  },
+  "form": {
+    "createTitle": "Aggiungi utente",
+    "createDescription": "Gli invieremo un link per verificare l'indirizzo. Potrà accedere dopo la verifica e dopo che gli avrai assegnato un ruolo.",
+    "editTitle": "Modifica {{name}}",
+    "fullName": "Nome completo",
+    "username": "Nome utente",
+    "usernameHint": "3–100 caratteri: lettere inglesi, numeri, punto, trattino o trattino basso. Non si può cambiare dopo.",
+    "email": "Email",
+    "phone": "Telefono",
+    "optional": "facoltativo",
+    "defaultBranch": "Filiale predefinita",
+    "noDefaultBranch": "Nessuna filiale predefinita",
+    "create": "Aggiungi utente",
+    "save": "Salva modifiche",
+    "created": "{{name}} è stato aggiunto. Ora assegnagli un ruolo.",
+    "saved": "Modifiche salvate",
+    "errors": {
+      "fullNameRequired": "Inserisci il nome completo.",
+      "usernameShort": "Almeno 3 caratteri.",
+      "usernameFormat": "Usa solo lettere, numeri, punto, trattino o trattino basso.",
+      "emailRequired": "Inserisci un indirizzo email.",
+      "emailInvalid": "Inserisci un indirizzo email valido.",
+      "tooLong": "Il testo è troppo lungo.",
+      "passwordRequired": "Inserisci una password o generane una.",
+      "passwordPolicy": "La password non rispetta tutte le regole qui sotto."
+    },
+    "editDescription": "Si possono modificare solo il nome completo e la filiale predefinita.",
+    "emailHint": "Invieremo qui il link di verifica. Serve anche per accedere e non si può cambiare dopo.",
+    "password": "Password iniziale",
+    "passwordHint": "Consegnala all'utente. Potrà cambiarla in seguito dal suo account.",
+    "generatePassword": "Genera una password sicura",
+    "copyPassword": "Copia password",
+    "passwordCopied": "Password copiata",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password",
+    "verificationSent": "Abbiamo inviato un link di verifica a {{email}}. È valido per 24 ore.",
+    "verificationNotSent": "Non è stato possibile inviare l'email di verifica. Apri il suo profilo e scegli \"Invia di nuovo il link\"."
+  },
+  "verification": {
+    "verified": "Verificata",
+    "pending": "In attesa di verifica",
+    "resend": "Invia di nuovo il link",
+    "sending": "Invio…",
+    "resent": "Nuovo link inviato a {{email}}",
+    "oldLinkInvalid": "Il link precedente non funziona più."
+  }
+}

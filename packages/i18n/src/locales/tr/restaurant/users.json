@@ -1,0 +1,259 @@
+{
+  "list": {
+    "title": "Kullanıcılar",
+    "description": "Restoran uygulamalarınıza giriş yapabilen herkes ve neler yapabilecekleri.",
+    "searchPlaceholder": "Ad, kullanıcı adı, e-posta veya telefonla ara",
+    "statusFilter": "Durum",
+    "status": {
+      "all": "Tümü",
+      "active": "Aktif",
+      "suspended": "Askıya alındı",
+      "terminated": "Sonlandırıldı"
+    },
+    "columns": {
+      "user": "Kullanıcı",
+      "contact": "İletişim",
+      "roles": "Roller",
+      "status": "Durum",
+      "lastLogin": "Son giriş"
+    },
+    "neverSignedIn": "Hiç giriş yapmadı",
+    "noRoles": "Rol yok",
+    "moreRoles": "+{{count}}",
+    "add": "Kullanıcı ekle",
+    "empty": {
+      "title": "Henüz kullanıcı yok",
+      "description": "Eklediğiniz kullanıcılar burada görünür."
+    },
+    "openProfile": "{{name}} profilini aç"
+  },
+  "status": {
+    "active": "Aktif",
+    "suspended": "Askıya alındı",
+    "terminated": "Sonlandırıldı",
+    "actions": {
+      "suspend": "Askıya al",
+      "reactivate": "Yeniden etkinleştir",
+      "terminate": "Hesabı sonlandır"
+    },
+    "dialogs": {
+      "suspend": {
+        "title": "{{name}} askıya alınsın mı?",
+        "description": "Tüm cihazlardan hemen çıkış yaptırılır ve yeniden etkinleştirilene kadar giriş yapamaz.",
+        "confirm": "Askıya al"
+      },
+      "reactivate": {
+        "title": "{{name}} yeniden etkinleştirilsin mi?",
+        "description": "Mevcut rolleriyle yeniden giriş yapabilir.",
+        "confirm": "Yeniden etkinleştir"
+      },
+      "terminate": {
+        "title": "{{name}} hesabı sonlandırılsın mı?",
+        "description": "Hesap kalıcı olarak kapatılır. Geçmişi saklanır ancak bir daha asla giriş yapamaz.",
+        "confirm": "Hesabı sonlandır"
+      }
+    },
+    "success": {
+      "suspend": "{{name}} askıya alındı",
+      "reactivate": "{{name}} yeniden aktif",
+      "terminate": "{{name}} hesabı sonlandırıldı"
+    },
+    "cancel": "İptal",
+    "saving": "Kaydediliyor…"
+  },
+  "profile": {
+    "back": "Kullanıcılar",
+    "tabsLabel": "Kullanıcı bölümleri",
+    "tabs": {
+      "general": "Genel bilgiler",
+      "roles": "Atanan roller",
+      "permissions": "Geçerli izinler"
+    },
+    "actions": {
+      "edit": "Düzenle",
+      "addRole": "Rol ekle",
+      "more": "Diğer işlemler"
+    },
+    "warnings": {
+      "locked": {
+        "title": "Hesap {{time}} saatine kadar kilitli",
+        "description": "Çok fazla başarısız giriş denemesi. Kilit otomatik olarak açılır."
+      },
+      "mustChangePassword": {
+        "title": "Hâlâ ilk şifreyi kullanıyor"
+      },
+      "deactivated": {
+        "title": "{{date}} tarihinde devre dışı bırakıldı",
+        "description": "Neden: {{reason}}"
+      },
+      "emailUnverified": {
+        "title": "E-posta henüz doğrulanmadı",
+        "description": "{{email}} adresine gönderilen bağlantıyı açana kadar giriş yapamaz. Bağlantı 24 saat geçerlidir."
+      }
+    },
+    "badges": {
+      "mfa": "2FA açık"
+    },
+    "general": {
+      "contact": "İletişim",
+      "account": "Hesap",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "username": "Kullanıcı adı",
+      "defaultBranch": "Varsayılan şube",
+      "lastLogin": "Son giriş",
+      "created": "Oluşturulma",
+      "updated": "Son güncelleme",
+      "mfa": "İki adımlı doğrulama",
+      "mfaOn": "Açık",
+      "mfaOff": "Kapalı",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "unknownBranch": "Kullanılamayan şube"
+    }
+  },
+  "roles": {
+    "title": "Atanan roller",
+    "description": "Bu kullanıcının neleri, nerede yapabileceği.",
+    "scope": {
+      "tenant": "Tüm restoran",
+      "branch": "{{branch}}"
+    },
+    "since": "{{date}} tarihinden beri",
+    "revokedOn": "{{date}} tarihinde kaldırıldı",
+    "showHistory": "Kaldırılan rolleri göster",
+    "revoke": "Kaldır",
+    "revokeDialog": {
+      "title": "{{role}} rolü kaldırılsın mı?",
+      "descriptionTenant": "{{name}} bu rolü tüm restoranda kaybedecek.",
+      "descriptionBranch": "{{name}} bu rolü {{branch}} şubesinde kaybedecek.",
+      "confirm": "Rolü kaldır"
+    },
+    "revoked": "{{role}} rolü {{name}} kullanıcısından kaldırıldı",
+    "empty": {
+      "title": "Henüz rol yok",
+      "description": "Rolü olmayan bir kullanıcı hiçbir uygulamayı açamaz. Başlaması için bir rol ekleyin."
+    },
+    "system": "Sistem",
+    "noApp": {
+      "title": "Bu kullanıcı henüz hiçbir uygulamayı açamıyor",
+      "description": "Rollerinden hiçbiri uygulama erişimi vermiyor. Uygulama açan bir rol ekleyin veya Roller ve izinler bölümünden rolüne erişim verin."
+    }
+  },
+  "assign": {
+    "title": "Rol ekle",
+    "description": "{{name}} kullanıcısına bir rol verin: her yerde veya yalnızca bazı şubelerde.",
+    "steps": {
+      "role": "Rol",
+      "scope": "Nerede",
+      "branches": "Şubeler"
+    },
+    "searchRoles": "Rollerde ara",
+    "noRoles": "Aramanızla eşleşen rol yok.",
+    "rolesLocked": {
+      "title": "Roller listelenemiyor",
+      "description": "Hesabınız rolleri görüntüleyemiyor. Yöneticinizden erişim isteyin."
+    },
+    "permissionsCount_one": "{{count}} izin",
+    "permissionsCount_other": "{{count}} izin",
+    "mfa": "2FA",
+    "system": "Sistem",
+    "scope": {
+      "tenant": "Tüm restoran",
+      "tenantHint": "Tüm şubeler",
+      "branch": "Belirli şubeler",
+      "branchHint": "Bir veya daha fazlasını seçin"
+    },
+    "selectAll": "Tüm şubeleri seç",
+    "noBranches": "Kullanılabilir aktif şube yok.",
+    "submit": "Rol ekle",
+    "success": "{{role}} rolü {{name}} kullanıcısına verildi",
+    "errors": {
+      "roleRequired": "Bir rol seçin.",
+      "branchRequired": "En az bir şube seçin."
+    },
+    "apps": {
+      "restaurant": "Restoran",
+      "pos": "POS",
+      "kds": "Mutfak",
+      "none": "Hiçbir uygulamayı açmaz"
+    },
+    "noAppWarning": {
+      "title": "Bu rol hiçbir uygulamayı açmıyor",
+      "description": "Kullanıcı giriş yapabilir ama yalnızca \"Uygulama yok\" görür. Önce Roller ve izinler bölümünden role bir uygulama erişimi (örneğin Restoran) verin.",
+      "manage": "Bu rolü yönet"
+    }
+  },
+  "permissions": {
+    "summary": {
+      "tenant": "Tüm restoran",
+      "yes": "Evet",
+      "no": "Hayır",
+      "branches_one": "{{count}} şube",
+      "branches_other": "{{count}} şube",
+      "mfa": "İki adımlı",
+      "required": "Zorunlu",
+      "notRequired": "Zorunlu değil"
+    },
+    "scopeLabel": "İzinleri göster:",
+    "tenant": "Tüm restoran",
+    "search": "İzinlerde ara",
+    "allow": "İzinli",
+    "deny": "Reddedildi",
+    "empty": {
+      "title": "Burada izin yok",
+      "description": "Bu kullanıcının bu kapsamda izni yok."
+    },
+    "noResults": "Aramanızla eşleşen izin yok.",
+    "locked": {
+      "title": "İzinler gösterilemiyor",
+      "description": "Hesabınız izinleri görüntüleyemiyor."
+    }
+  },
+  "form": {
+    "createTitle": "Kullanıcı ekle",
+    "createDescription": "E-postasını doğrulaması için bir bağlantı göndereceğiz. Doğruladıktan ve ona bir rol verdikten sonra giriş yapabilir.",
+    "editTitle": "{{name}} kullanıcısını düzenle",
+    "fullName": "Ad soyad",
+    "username": "Kullanıcı adı",
+    "usernameHint": "3–100 karakter: İngilizce harf, rakam, nokta, tire veya alt çizgi. Sonradan değiştirilemez.",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "optional": "isteğe bağlı",
+    "defaultBranch": "Varsayılan şube",
+    "noDefaultBranch": "Varsayılan şube yok",
+    "create": "Kullanıcı ekle",
+    "save": "Değişiklikleri kaydet",
+    "created": "{{name}} eklendi. Şimdi ona bir rol verin.",
+    "saved": "Değişiklikler kaydedildi",
+    "errors": {
+      "fullNameRequired": "Ad soyad girin.",
+      "usernameShort": "En az 3 karakter.",
+      "usernameFormat": "Yalnızca harf, rakam, nokta, tire veya alt çizgi kullanın.",
+      "emailRequired": "Bir e-posta adresi girin.",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "tooLong": "Bu çok uzun.",
+      "passwordRequired": "Bir şifre girin veya oluşturun.",
+      "passwordPolicy": "Şifre aşağıdaki kuralların hepsini karşılamıyor."
+    },
+    "editDescription": "Yalnızca ad soyad ve varsayılan şube değiştirilebilir.",
+    "emailHint": "Doğrulama bağlantısını buraya göndereceğiz. Giriş için de kullanılır ve sonradan değiştirilemez.",
+    "password": "İlk şifre",
+    "passwordHint": "Kullanıcıya verin. Daha sonra hesabından değiştirebilir.",
+    "generatePassword": "Güçlü şifre oluştur",
+    "copyPassword": "Şifreyi kopyala",
+    "passwordCopied": "Şifre kopyalandı",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "verificationSent": "{{email}} adresine bir doğrulama bağlantısı gönderdik. 24 saat geçerlidir.",
+    "verificationNotSent": "Doğrulama e-postası gönderilemedi. Profilini açıp \"Bağlantıyı yeniden gönder\"i seçin."
+  },
+  "verification": {
+    "verified": "Doğrulandı",
+    "pending": "Doğrulama bekleniyor",
+    "resend": "Bağlantıyı yeniden gönder",
+    "sending": "Gönderiliyor…",
+    "resent": "Yeni bağlantı {{email}} adresine gönderildi",
+    "oldLinkInvalid": "Önceki bağlantı artık çalışmıyor."
+  }
+}

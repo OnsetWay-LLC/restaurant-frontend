@@ -1,5 +1,10 @@
 import {
+  useEffect,
+} from "react";
+
+import {
   ArrowLeft,
+  KeyRound,
   LogOut,
   MonitorSmartphone,
   ShieldCheck,
@@ -10,6 +15,7 @@ import {
 } from "react-router-dom";
 
 import {
+  ChangePasswordForm,
   signOut,
   useAuthSession,
 } from "@onsetway/auth";
@@ -44,8 +50,13 @@ import {
  * Sign out of all     → every device/browser
  * devices               (POST /auth/logout-all)
  *
- * Later (when the Backend contract adds
- * them): change password, active sessions.
+ * Change password  → POST /security/users/
+ *                    :myId/change-password
+ *                    (App Access Contract
+ *                    v1.2 §4). #change-password
+ *                    is the target of the
+ *                    "change your initial
+ *                    password" reminder.
  */
 export function AccountSecurityPage() {
   const {
@@ -57,6 +68,36 @@ export function AccountSecurityPage() {
 
   const session =
     useAuthSession();
+
+  /*
+   * Arriving from the reminder banner
+   * (#change-password): bring the form into
+   * view and focus the first field.
+   */
+  useEffect(() => {
+    if (
+      window.location.hash !==
+      "#change-password"
+    ) {
+      return;
+    }
+
+    document
+      .getElementById(
+        "change-password",
+      )
+      ?.scrollIntoView({
+        block: "start",
+      });
+
+    document
+      .getElementById(
+        "current-password",
+      )
+      ?.focus({
+        preventScroll: true,
+      });
+  }, []);
 
   return (
     <div
@@ -242,6 +283,107 @@ export function AccountSecurityPage() {
             </p>
           )}
         </div>
+
+        {/* Change password */}
+        <section
+          id="change-password"
+          aria-labelledby="change-password-title"
+          className="
+            mt-8
+
+            scroll-mt-6
+
+            rounded-card
+
+            border
+            border-border
+
+            bg-surface
+
+            p-5
+
+            sm:p-6
+          "
+        >
+          <div
+            className="
+              flex
+              flex-col
+              gap-5
+
+              sm:flex-row
+              sm:items-start
+            "
+          >
+            <span
+              aria-hidden="true"
+              className="
+                flex
+                size-11
+                shrink-0
+
+                items-center
+                justify-center
+
+                rounded-full
+
+                bg-brand-soft
+
+                text-brand-primary
+              "
+            >
+              <KeyRound
+                className="
+                  size-5
+                "
+              />
+            </span>
+
+            <div
+              className="
+                min-w-0
+                flex-1
+              "
+            >
+              <h2
+                id="change-password-title"
+                className="
+                  type-section-title
+                  font-semibold
+                "
+              >
+                {t(
+                  "password.title",
+                )}
+              </h2>
+
+              <p
+                className="
+                  mt-1.5
+
+                  text-pretty
+
+                  type-body
+
+                  text-fg-secondary
+                "
+              >
+                {t(
+                  "password.description",
+                )}
+              </p>
+
+              <div
+                className="
+                  mt-5
+                  max-w-md
+                "
+              >
+                <ChangePasswordForm />
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Sessions */}
         <section

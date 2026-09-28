@@ -1,0 +1,98 @@
+{
+  "modules": {
+    "APP": "Applicazioni",
+    "ORG": "Organizzazione",
+    "SEC": "Utenti e sicurezza",
+    "INV": "Magazzino",
+    "UOM": "Unità di misura",
+    "POS": "Cassa",
+    "KDS": "Schermo cucina",
+    "HR": "Personale",
+    "RPT": "Report"
+  },
+  "resources": {
+    "org.restaurant": "Profilo del ristorante",
+    "org.branch": "Filiali",
+    "sec.user": "Utenti",
+    "sec.scope": "Assegnazioni dei ruoli",
+    "sec.permission": "Elenco ruoli e permessi",
+    "sec.role": "Ruoli",
+    "sec.session": "Sessioni",
+    "inv.warehouse": "Magazzini",
+    "inv.warehouse_supply_link": "Collegamenti di fornitura",
+    "inv.movement": "Movimenti di magazzino",
+    "inv.balance": "Giacenze",
+    "inv.item": "Articoli",
+    "inv.transfer": "Trasferimenti",
+    "inv.count": "Inventari",
+    "uom.unit": "Unità",
+    "uom.conversion": "Conversioni di unità",
+    "pos.sale": "Vendite",
+    "pos.payment": "Pagamenti",
+    "pos.refund": "Rimborsi",
+    "pos.shift": "Turni"
+  },
+  "resourceHints": {
+    "sec.scope": "Chi ha quale ruolo, e dove",
+    "sec.permission": "Vedere ruoli, elenco dei permessi e permessi finali di un utente",
+    "inv.balance": "Quantità disponibile per articolo e magazzino",
+    "inv.warehouse_supply_link": "Quale magazzino rifornisce quale"
+  },
+  "actions": {
+    "view": "Vedere",
+    "create": "Aggiungere",
+    "update": "Modificare",
+    "delete": "Eliminare",
+    "freeze": "Congelare",
+    "unfreeze": "Scongelare",
+    "revoke": "Revocare",
+    "assign": "Assegnare",
+    "approve": "Approvare",
+    "manage": "Gestire",
+    "export": "Esportare",
+    "void": "Annullare",
+    "configure": "Configurare",
+    "access": "Accesso"
+  },
+  "apps": {
+    "restaurant": {
+      "title": "Ristorante",
+      "description": "Gestione: impostazioni, personale, magazzino"
+    },
+    "pos": {
+      "title": "Cassa",
+      "description": "Ordini e pagamenti"
+    },
+    "kds": {
+      "title": "Schermo cucina",
+      "description": "Ordini sullo schermo della cucina"
+    }
+  },
+  "appStatus": {
+    "allow": "Può aprire",
+    "deny": "Bloccato",
+    "none": "Nessun accesso",
+    "inherited": "Può aprire (dal ruolo padre)",
+    "noApp": "Non apre nessuna app",
+    "fromParent": "App dal ruolo padre"
+  },
+  "matrix": {
+    "resource": "Elemento",
+    "extraColumn": "Altre azioni",
+    "allow": "Consentito",
+    "deny": "Negato",
+    "none": "Non concesso",
+    "inherited": "Dal ruolo padre",
+    "selectAll": "Seleziona tutto in questa sezione",
+    "count": "{{on}} di {{total}}"
+  },
+  "sections": {
+    "apps": "App che può aprire",
+    "actions": "Cosa può fare"
+  },
+  "show": {
+    "label": "Mostra",
+    "granted": "Solo concessi",
+    "all": "Tutti i permessi"
+  }
+}

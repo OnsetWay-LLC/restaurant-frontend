@@ -55,6 +55,17 @@ function Demo() {
         Error
       </Button>
 
+      <Button
+        variant="outline"
+        onClick={() =>
+          toast.warning("User added", {
+            description: "The verification email couldn't be sent. Resend it from their profile.",
+          })
+        }
+      >
+        Warning
+      </Button>
+
       <Button variant="outline" onClick={() => toast.info("Branch switched to Abdoun")}>
         Info
       </Button>

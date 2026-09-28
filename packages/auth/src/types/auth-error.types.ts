@@ -14,6 +14,12 @@ export type AuthErrorCode =
   | "SEC_ACCOUNT_LOCKED"
 
   /*
+   * 403 — correct password, email not
+   * verified yet (Email Verification v1.3)
+   */
+  | "EMAIL_NOT_VERIFIED"
+
+  /*
    * MFA
    */
   | "INVALID_MFA_CODE"
@@ -41,6 +47,11 @@ export type AuthErrorCode =
    * Password Reset
    */
   | "INVALID_OR_EXPIRED_RESET_TOKEN"
+
+  /*
+   * Email verification link
+   */
+  | "INVALID_OR_EXPIRED_VERIFICATION_TOKEN"
 
   /*
    * Frontend-normalized errors

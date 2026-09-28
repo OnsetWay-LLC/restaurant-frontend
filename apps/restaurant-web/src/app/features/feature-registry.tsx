@@ -1,5 +1,6 @@
 import {
   Building2,
+  KeyRound,
   MapPin,
   ShieldCheck,
   UserRound,
@@ -10,6 +11,22 @@ import {
 import {
   ComingSoonPage,
 } from "./ComingSoonPage";
+
+import {
+  RoleDetailPage,
+} from "./security/roles/RoleDetailPage";
+
+import {
+  RolesListPage,
+} from "./security/roles/RolesListPage";
+
+import {
+  UserProfilePage,
+} from "./security/users/UserProfilePage";
+
+import {
+  UsersListPage,
+} from "./security/users/UsersListPage";
 
 import type {
   FeatureDefinition,
@@ -74,9 +91,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     descriptionKey: "features.users",
     icon: Users,
     permission: "sec.user.view",
-    element: (
-      <ComingSoonPage titleKey="navigation.users" />
-    ),
+    element: <UsersListPage />,
   },
   {
     key: "user-profile",
@@ -87,9 +102,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: "sec.user.view",
     hidden: true,
     parentKey: "users",
-    element: (
-      <ComingSoonPage titleKey="navigation.userProfile" />
-    ),
+    element: <UserProfilePage />,
   },
   {
     key: "roles",
@@ -99,9 +112,18 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     descriptionKey: "features.roles",
     icon: ShieldCheck,
     permission: "sec.permission.view",
-    element: (
-      <ComingSoonPage titleKey="navigation.rolesPermissions" />
-    ),
+    element: <RolesListPage />,
+  },
+  {
+    key: "role-detail",
+    section: "security",
+    path: "security/roles/:roleId",
+    labelKey: "navigation.roleDetail",
+    icon: KeyRound,
+    permission: "sec.permission.view",
+    hidden: true,
+    parentKey: "roles",
+    element: <RoleDetailPage />,
   },
 
   /*

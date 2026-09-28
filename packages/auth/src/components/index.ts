@@ -62,3 +62,19 @@ export {
 export type {
   EmailOtpFormProps,
 } from "./EmailOtpForm";
+export {
+  ChangePasswordForm,
+} from "./ChangePasswordForm";
+
+export type {
+  ChangePasswordFormProps,
+} from "./ChangePasswordForm";
+
+export {
+  CHANGE_PASSWORD_HREF,
+  MustChangePasswordBanner,
+} from "./MustChangePasswordBanner";
+
+export type {
+  MustChangePasswordBannerProps,
+} from "./MustChangePasswordBanner";

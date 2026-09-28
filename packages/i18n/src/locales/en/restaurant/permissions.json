@@ -1,0 +1,98 @@
+{
+  "modules": {
+    "APP": "Applications",
+    "ORG": "Organization",
+    "SEC": "Users and security",
+    "INV": "Inventory",
+    "UOM": "Units of measure",
+    "POS": "Point of sale",
+    "KDS": "Kitchen display",
+    "HR": "Staff",
+    "RPT": "Reports"
+  },
+  "resources": {
+    "org.restaurant": "Restaurant profile",
+    "org.branch": "Branches",
+    "sec.user": "Users",
+    "sec.scope": "Role assignments",
+    "sec.permission": "Roles and permissions list",
+    "sec.role": "Roles",
+    "sec.session": "Sign-in sessions",
+    "inv.warehouse": "Warehouses",
+    "inv.warehouse_supply_link": "Warehouse supply links",
+    "inv.movement": "Stock movements",
+    "inv.balance": "Stock balances",
+    "inv.item": "Inventory items",
+    "inv.transfer": "Stock transfers",
+    "inv.count": "Stock counts",
+    "uom.unit": "Units",
+    "uom.conversion": "Unit conversions",
+    "pos.sale": "Sales",
+    "pos.payment": "Payments",
+    "pos.refund": "Refunds",
+    "pos.shift": "Shifts"
+  },
+  "resourceHints": {
+    "sec.scope": "Who has which role, and where",
+    "sec.permission": "See roles, the permission list and a user's final permissions",
+    "inv.balance": "Quantity on hand per item and warehouse",
+    "inv.warehouse_supply_link": "Which warehouse supplies which"
+  },
+  "actions": {
+    "view": "View",
+    "create": "Add",
+    "update": "Edit",
+    "delete": "Delete",
+    "freeze": "Freeze",
+    "unfreeze": "Unfreeze",
+    "revoke": "Revoke",
+    "assign": "Assign",
+    "approve": "Approve",
+    "manage": "Manage",
+    "export": "Export",
+    "void": "Void",
+    "configure": "Configure",
+    "access": "Access"
+  },
+  "apps": {
+    "restaurant": {
+      "title": "Restaurant",
+      "description": "Back office: settings, staff, inventory"
+    },
+    "pos": {
+      "title": "Point of sale",
+      "description": "Taking orders and payments"
+    },
+    "kds": {
+      "title": "Kitchen display",
+      "description": "Orders on the kitchen screen"
+    }
+  },
+  "appStatus": {
+    "allow": "Can open",
+    "deny": "Blocked",
+    "none": "No access",
+    "inherited": "Can open (from the parent role)",
+    "noApp": "Opens no app",
+    "fromParent": "Apps from parent role"
+  },
+  "matrix": {
+    "resource": "Area",
+    "extraColumn": "Other actions",
+    "allow": "Allowed",
+    "deny": "Denied",
+    "none": "Not given",
+    "inherited": "From the parent role",
+    "selectAll": "Select all in this section",
+    "count": "{{on}} of {{total}}"
+  },
+  "sections": {
+    "apps": "Apps they can open",
+    "actions": "What they can do"
+  },
+  "show": {
+    "label": "Show",
+    "granted": "Granted only",
+    "all": "All permissions"
+  }
+}

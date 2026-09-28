@@ -9,6 +9,7 @@ import {
   CircleAlert,
   CircleCheck,
   Info,
+  TriangleAlert,
   X,
 } from "lucide-react";
 
@@ -34,6 +35,11 @@ const TONE = {
     accent: "text-danger",
     bar: "bg-danger",
   },
+  warning: {
+    icon: TriangleAlert,
+    accent: "text-warning",
+    bar: "bg-warning",
+  },
   info: {
     icon: Info,
     accent: "text-brand-primary",
@@ -47,8 +53,10 @@ const TONE = {
  * ==========================================
  *
  * Mount once per app. Shows toasts at the
- * bottom inline-end corner (bottom center on
- * phones). Screen readers announce them
+ * top center: side sheets open at the
+ * inline end with their Save / Cancel at the
+ * bottom, so a toast there would cover them.
+ * Screen readers announce them
  * (role="status"; errors use role="alert").
  */
 export function Toaster({
@@ -67,15 +75,16 @@ export function Toaster({
         pointer-events-none
         fixed
         inset-x-4
-        bottom-4
+        top-4
         z-[70]
         flex
         flex-col
         gap-2
         sm:inset-x-auto
-        sm:end-6
-        sm:bottom-6
-        sm:w-[22rem]
+        sm:left-1/2
+        sm:top-5
+        sm:w-[24rem]
+        sm:-translate-x-1/2
       "
     >
       {items.map((item) => (

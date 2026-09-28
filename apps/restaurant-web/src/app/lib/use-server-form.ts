@@ -39,6 +39,14 @@ export interface UseServerFormOptions<TValues extends FieldValues> {
    * { BRANCH_CODE_ALREADY_EXISTS: "code" }.
    */
   fieldCodes?: FieldCodeMap<Path<TValues>>;
+
+  /*
+   * The endpoint is not built yet
+   * (BackendPendingError). When given, this
+   * runs instead of showing the red alert —
+   * the screen already explains it calmly.
+   */
+  onPending?: () => void;
 }
 
 export interface UseServerFormResult<TValues extends FieldValues> {
@@ -75,6 +83,7 @@ export function useServerForm<TValues extends FieldValues>({
   schema,
   defaultValues,
   fieldCodes = {},
+  onPending,
 }: UseServerFormOptions<TValues>): UseServerFormResult<TValues> {
   const { t } = useTranslation("errors");
 
@@ -87,9 +96,7 @@ export function useServerForm<TValues extends FieldValues>({
   });
 
   function submit(save: (values: TValues) => Promise<void>) {
-    return form.handleSubmit(async (values) => {
-      setAlert(null);
-
+    const handle = form.handleSubmit(async (values) => {
       try {
         await save(values);
       } catch (error) {
@@ -103,11 +110,23 @@ export function useServerForm<TValues extends FieldValues>({
           );
         }
 
-        if (mapped.alert) {
+        if (mapped.alert?.messageKey === "server.NOT_CONNECTED" && onPending) {
+          onPending();
+        } else if (mapped.alert) {
           setAlert(mapped.alert);
         }
       }
     });
+
+    /*
+     * Every new attempt starts clean: an old
+     * alert never sticks next to new input.
+     */
+    return (event?: BaseSyntheticEvent) => {
+      setAlert(null);
+
+      return handle(event);
+    };
   }
 
   return {

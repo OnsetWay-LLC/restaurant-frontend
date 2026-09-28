@@ -1,0 +1,259 @@
+{
+  "list": {
+    "title": "Users",
+    "description": "Everyone who can sign in to your restaurant apps, and what they can do.",
+    "searchPlaceholder": "Search by name, username, email or phone",
+    "statusFilter": "Status",
+    "status": {
+      "all": "All",
+      "active": "Active",
+      "suspended": "Suspended",
+      "terminated": "Terminated"
+    },
+    "columns": {
+      "user": "User",
+      "contact": "Contact",
+      "roles": "Roles",
+      "status": "Status",
+      "lastLogin": "Last sign-in"
+    },
+    "neverSignedIn": "Never signed in",
+    "noRoles": "No roles",
+    "moreRoles": "+{{count}}",
+    "add": "Add user",
+    "empty": {
+      "title": "No users yet",
+      "description": "Users you add will appear here."
+    },
+    "openProfile": "Open {{name}}'s profile"
+  },
+  "status": {
+    "active": "Active",
+    "suspended": "Suspended",
+    "terminated": "Terminated",
+    "actions": {
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "terminate": "Terminate account"
+    },
+    "dialogs": {
+      "suspend": {
+        "title": "Suspend {{name}}?",
+        "description": "They'll be signed out of every device right away and can't sign in until reactivated.",
+        "confirm": "Suspend"
+      },
+      "reactivate": {
+        "title": "Reactivate {{name}}?",
+        "description": "They'll be able to sign in again with their current roles.",
+        "confirm": "Reactivate"
+      },
+      "terminate": {
+        "title": "Terminate {{name}}'s account?",
+        "description": "The account is closed for good. Its history is kept, but it can never sign in again.",
+        "confirm": "Terminate account"
+      }
+    },
+    "success": {
+      "suspend": "{{name}} was suspended",
+      "reactivate": "{{name}} is active again",
+      "terminate": "{{name}}'s account was terminated"
+    },
+    "cancel": "Cancel",
+    "saving": "Saving…"
+  },
+  "profile": {
+    "back": "Users",
+    "tabsLabel": "User sections",
+    "tabs": {
+      "general": "General information",
+      "roles": "Assigned roles",
+      "permissions": "Effective permissions"
+    },
+    "actions": {
+      "edit": "Edit",
+      "addRole": "Add role",
+      "more": "More actions"
+    },
+    "warnings": {
+      "locked": {
+        "title": "Account locked until {{time}}",
+        "description": "Too many failed sign-in attempts. It unlocks automatically."
+      },
+      "mustChangePassword": {
+        "title": "Still using the initial password"
+      },
+      "deactivated": {
+        "title": "Deactivated on {{date}}",
+        "description": "Reason: {{reason}}"
+      },
+      "emailUnverified": {
+        "title": "Email not verified yet",
+        "description": "They can't sign in until they open the link sent to {{email}}. A link works for 24 hours."
+      }
+    },
+    "badges": {
+      "mfa": "Two-factor on"
+    },
+    "general": {
+      "contact": "Contact",
+      "account": "Account",
+      "email": "Email",
+      "phone": "Phone",
+      "username": "Username",
+      "defaultBranch": "Default branch",
+      "lastLogin": "Last sign-in",
+      "created": "Created",
+      "updated": "Last updated",
+      "mfa": "Two-factor authentication",
+      "mfaOn": "On",
+      "mfaOff": "Off",
+      "copy": "Copy",
+      "copied": "Copied",
+      "unknownBranch": "Unavailable branch"
+    }
+  },
+  "roles": {
+    "title": "Assigned roles",
+    "description": "What this user can do, and where.",
+    "scope": {
+      "tenant": "Whole restaurant",
+      "branch": "{{branch}}"
+    },
+    "since": "Since {{date}}",
+    "revokedOn": "Revoked on {{date}}",
+    "showHistory": "Show revoked roles",
+    "revoke": "Revoke",
+    "revokeDialog": {
+      "title": "Revoke {{role}}?",
+      "descriptionTenant": "{{name}} will lose this role for the whole restaurant.",
+      "descriptionBranch": "{{name}} will lose this role at {{branch}}.",
+      "confirm": "Revoke role"
+    },
+    "revoked": "{{role}} revoked from {{name}}",
+    "empty": {
+      "title": "No roles yet",
+      "description": "Without a role this user can't open any app. Add one to get them started."
+    },
+    "system": "System",
+    "noApp": {
+      "title": "This user can't open any app yet",
+      "description": "None of their roles gives app access. Add a role that opens an app, or give their role app access from Roles & permissions."
+    }
+  },
+  "assign": {
+    "title": "Add role",
+    "description": "Give {{name}} a role — everywhere, or only at some branches.",
+    "steps": {
+      "role": "Role",
+      "scope": "Where",
+      "branches": "Branches"
+    },
+    "searchRoles": "Search roles",
+    "noRoles": "No roles match your search.",
+    "rolesLocked": {
+      "title": "Can't list roles",
+      "description": "Your account can't view roles. Ask your administrator for access."
+    },
+    "permissionsCount_one": "{{count}} permission",
+    "permissionsCount_other": "{{count}} permissions",
+    "mfa": "2FA",
+    "system": "System",
+    "scope": {
+      "tenant": "Whole restaurant",
+      "tenantHint": "Every branch",
+      "branch": "Specific branches",
+      "branchHint": "Pick one or more"
+    },
+    "selectAll": "Select all branches",
+    "noBranches": "No active branches available.",
+    "submit": "Add role",
+    "success": "{{role}} given to {{name}}",
+    "errors": {
+      "roleRequired": "Choose a role.",
+      "branchRequired": "Choose at least one branch."
+    },
+    "apps": {
+      "restaurant": "Restaurant",
+      "pos": "POS",
+      "kds": "Kitchen",
+      "none": "Opens no app"
+    },
+    "noAppWarning": {
+      "title": "This role doesn't open any app",
+      "description": "The user can sign in but will only see \"No applications\". Give the role app access (for example Restaurant) from Roles & permissions first.",
+      "manage": "Manage this role"
+    }
+  },
+  "permissions": {
+    "summary": {
+      "tenant": "Whole restaurant",
+      "yes": "Yes",
+      "no": "No",
+      "branches_one": "{{count}} branch",
+      "branches_other": "{{count}} branches",
+      "mfa": "Two-factor",
+      "required": "Required",
+      "notRequired": "Not required"
+    },
+    "scopeLabel": "Show permissions for",
+    "tenant": "Whole restaurant",
+    "search": "Search permissions",
+    "allow": "Allowed",
+    "deny": "Denied",
+    "empty": {
+      "title": "No permissions here",
+      "description": "This user has no permissions in this scope."
+    },
+    "noResults": "No permissions match your search.",
+    "locked": {
+      "title": "Can't show permissions",
+      "description": "Your account can't view permissions."
+    }
+  },
+  "form": {
+    "createTitle": "Add user",
+    "createDescription": "We'll email them a link to verify their address. They can sign in once it's verified and you give them a role.",
+    "editTitle": "Edit {{name}}",
+    "fullName": "Full name",
+    "username": "Username",
+    "usernameHint": "3–100 characters: English letters, numbers, dot, dash or underscore. It can't be changed later.",
+    "email": "Email",
+    "phone": "Phone",
+    "optional": "optional",
+    "defaultBranch": "Default branch",
+    "noDefaultBranch": "No default branch",
+    "create": "Add user",
+    "save": "Save changes",
+    "created": "{{name}} was added. Now give them a role.",
+    "saved": "Changes saved",
+    "errors": {
+      "fullNameRequired": "Enter the full name.",
+      "usernameShort": "At least 3 characters.",
+      "usernameFormat": "Use letters, numbers, dot, dash or underscore only.",
+      "emailRequired": "Enter an email address.",
+      "emailInvalid": "Enter a valid email address.",
+      "tooLong": "This is too long.",
+      "passwordRequired": "Enter a password or generate one.",
+      "passwordPolicy": "The password doesn't meet all the rules below."
+    },
+    "editDescription": "Only the full name and the default branch can be changed.",
+    "emailHint": "We'll send the verification link here. It's also used to sign in and can't be changed later.",
+    "password": "Initial password",
+    "passwordHint": "Give it to the user. They can change it later from their account.",
+    "generatePassword": "Generate a strong password",
+    "copyPassword": "Copy password",
+    "passwordCopied": "Password copied",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "verificationSent": "We emailed a verification link to {{email}}. It works for 24 hours.",
+    "verificationNotSent": "The verification email couldn't be sent. Open their profile and choose \"Resend link\"."
+  },
+  "verification": {
+    "verified": "Verified",
+    "pending": "Pending verification",
+    "resend": "Resend link",
+    "sending": "Sending…",
+    "resent": "New link sent to {{email}}",
+    "oldLinkInvalid": "The previous link no longer works."
+  }
+}

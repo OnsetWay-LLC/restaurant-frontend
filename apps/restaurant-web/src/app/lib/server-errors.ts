@@ -16,6 +16,22 @@ import {
  * Messages are keys in the `errors` namespace:
  * server.<CODE>.
  */
+/*
+ * A screen whose Backend endpoint is not
+ * built yet (e.g. create user, Addendum §8).
+ * Shown as "not connected yet", never as a
+ * generic failure.
+ */
+export class BackendPendingError extends Error {
+  readonly endpoint: string;
+
+  constructor(endpoint: string) {
+    super(`Backend endpoint not available yet: ${endpoint}`);
+    this.name = "BackendPendingError";
+    this.endpoint = endpoint;
+  }
+}
+
 export type FieldCodeMap<TField extends string> = Partial<
   Record<string, TField>
 >;
@@ -73,6 +89,14 @@ export const KNOWN_SERVER_CODES = new Set([
   "USER_ROLE_ASSIGNMENT_NOT_FOUND",
   "USER_ROLE_REVOKE_CONFLICT",
   "WAREHOUSE_CODE_ALREADY_EXISTS",
+  "SEC_USER_EMAIL_EXISTS",
+  "SEC_USERNAME_EXISTS",
+  "SEC_USER_PHONE_EXISTS",
+  "SEC_SELF_STATUS_CHANGE_DENIED",
+  "BRANCH_NOT_FOUND",
+  "EMAIL_ALREADY_VERIFIED",
+  "USER_EMAIL_MISSING",
+  "EMAIL_DELIVERY_FAILED",
 ]);
 
 function stringList(value: unknown): string[] | undefined {
@@ -85,6 +109,10 @@ export function mapServerError<TField extends string>(
   error: unknown,
   fieldCodes: FieldCodeMap<TField> = {},
 ): MappedServerError<TField> {
+  if (error instanceof BackendPendingError) {
+    return { alert: { messageKey: "server.NOT_CONNECTED" } };
+  }
+
   const apiError = toApiError(error);
 
   if (apiError.kind === "network") {

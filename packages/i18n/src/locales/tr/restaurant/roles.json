@@ -1,0 +1,122 @@
+{
+  "list": {
+    "title": "Roller ve izinler",
+    "description": "Rol, bir izinler kümesidir. Rolleri kullanıcının profilinden verin.",
+    "create": "Yeni rol",
+    "search": "Rol adına göre ara",
+    "kind": {
+      "label": "Rol türü",
+      "all": "Tümü",
+      "system": "Sistem",
+      "custom": "Özel"
+    },
+    "empty": {
+      "title": "Henüz rol yok",
+      "description": "Bir rol oluşturun, sonra neleri açıp yapabileceğini seçin."
+    },
+    "permissionsCount_one": "{{count}} izin",
+    "permissionsCount_other": "{{count}} izin",
+    "inheritsFrom": "{{name}} rolünden devralır"
+  },
+  "badges": {
+    "system": "Sistem",
+    "inactive": "Pasif",
+    "mfa": "2FA gerekli"
+  },
+  "create": {
+    "title": "Yeni rol",
+    "description": "Role bir ad verin. Uygulamalarını ve izinlerini sonra seçeceksiniz.",
+    "name": "Rol adı",
+    "namePlaceholder": "Salon sorumlusu",
+    "descriptionLabel": "Açıklama",
+    "optional": "isteğe bağlı",
+    "copyFrom": "Şuradan başla",
+    "copyFromHint": "O rolün izinlerini yeni role kopyalar. Sonra değiştirebilirsiniz.",
+    "copyFromNone": "Boş rol",
+    "copyFromOption_one": "{{name}} ({{count}} izin)",
+    "copyFromOption_other": "{{name}} ({{count}} izin)",
+    "mfa": "İki adımlı giriş iste",
+    "mfaHint": "Bu role sahip kullanıcılar girişte e-postalarına gelen kodu onaylar.",
+    "finalNote": "Yeni bir rol, siz izin verene kadar hiçbir uygulamayı açmaz.",
+    "submit": "Rol oluştur",
+    "created": "{{name}} oluşturuldu. Şimdi neleri açabileceğini seçin.",
+    "createdCopied": "{{name}}, {{source}} izinleriyle oluşturuldu",
+    "createdCopyFailed": "{{name}} oluşturuldu ama izinleri kopyalanamadı",
+    "errors": {
+      "nameRequired": "Rol adını girin.",
+      "tooLong": "Bu çok uzun.",
+      "nameTaken": "Bu adla bir rol zaten var. Başka bir ad seçin."
+    }
+  },
+  "detail": {
+    "back": "Roller",
+    "tabsLabel": "Rol bölümleri",
+    "createSimilar": "Benzer rol oluştur",
+    "tabs": {
+      "access": "Uygulama erişimi",
+      "permissions": "İzinler",
+      "parent": "Üst rol"
+    }
+  },
+  "notices": {
+    "system": {
+      "title": "Sistem rolü — yalnızca görüntüleme",
+      "description": "Sistem rolleri her restoranla gelir ve burada değiştirilemez. Kendi sürümünüz için \"Benzer rol oluştur\"u kullanın."
+    },
+    "readOnly": "Bu rolü görebilirsiniz ama değiştiremezsiniz.",
+    "noApp": {
+      "title": "Bu rol hiçbir uygulamayı açmıyor",
+      "description": "Yalnızca bu role sahip olanlar giriş yapabilir ama \"Uygulama yok\" görür. Uygulama erişiminden en az birine izin verin."
+    },
+    "heldByMe": "Bu role sahipsiniz. Kaydetmek, yeni erişiminizin geçerli olması için oturumunuzu kapatır."
+  },
+  "editor": {
+    "saved": "{{name}} izinleri kaydedildi",
+    "unsaved_one": "{{count}} kaydedilmemiş değişiklik",
+    "unsaved_other": "{{count}} kaydedilmemiş değişiklik",
+    "discard": "Vazgeç",
+    "save": "Değişiklikleri kaydet",
+    "saving": "Kaydediliyor…",
+    "confirm": {
+      "title": "{{name}} için değişiklikler kaydedilsin mi?",
+      "description": "Rolün izinleri aşağıdakilerle değiştirilecek.",
+      "cancel": "Düzenlemeye devam et",
+      "added_one": "{{count}} eklendi",
+      "added_other": "{{count}} eklendi",
+      "removed_one": "{{count}} kaldırıldı",
+      "removed_other": "{{count}} kaldırıldı",
+      "changed_one": "{{count}} değişti",
+      "changed_other": "{{count}} değişti",
+      "signOutOthers": "Bu role sahip herkesin yeniden giriş yapması istenecek.",
+      "signOutSelf": "Bu role sahipsiniz: oturumunuz kapanacak ve yeniden giriş yapmanız istenecek."
+    }
+  },
+  "access": {
+    "title": "Uygulama erişimi",
+    "description": "Bu role sahip olanlar hangi uygulamaları açabilir?",
+    "note": "Uygulama açmak da diğerleri gibi bir izindir (app.restaurant.access, app.pos.access, app.kds.access)."
+  },
+  "permissions": {
+    "title": "İzinler",
+    "descriptionEdit": "Bir işlemi vermek veya kaldırmak için kutuya tıklayın. Kesikli kutular üst rolden gelir.",
+    "descriptionView": "Bu role sahip olanların yapabilecekleri.",
+    "search": "İzin ara",
+    "advanced": "Gelişmiş",
+    "advancedHint": "\"Yasak\" seçeneğini de aç (diğer tüm rollerin önüne geçer)",
+    "noResults": "Aramanızla eşleşen izin yok."
+  },
+  "parent": {
+    "title": "Üst rol",
+    "description": "Bu rol, üst rolün tüm izinlerini de alır.",
+    "label": "Üst rol",
+    "none": "Üst rol yok",
+    "noneHint": "Bu rol yalnızca kendi izinlerini kullanır.",
+    "inheritsCount_one": "{{count}} izin devralır",
+    "inheritsCount_other": "{{count}} izin devralır",
+    "open": "{{name}} rolünü aç",
+    "save": "Üst rolü kaydet",
+    "saved": "Artık {{name}} rolünden devralıyor",
+    "removed": "Üst rol kaldırıldı",
+    "signOutNote": "Üst rolü değiştirmek erişimi değiştirir: bu role sahip olanların yeniden giriş yapması istenir."
+  }
+}

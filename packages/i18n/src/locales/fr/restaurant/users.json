@@ -1,0 +1,259 @@
+{
+  "list": {
+    "title": "Utilisateurs",
+    "description": "Toutes les personnes qui peuvent se connecter aux applications de votre restaurant, et ce qu'elles peuvent faire.",
+    "searchPlaceholder": "Rechercher par nom, identifiant, e-mail ou téléphone",
+    "statusFilter": "Statut",
+    "status": {
+      "all": "Tous",
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "terminated": "Clôturé"
+    },
+    "columns": {
+      "user": "Utilisateur",
+      "contact": "Contact",
+      "roles": "Rôles",
+      "status": "Statut",
+      "lastLogin": "Dernière connexion"
+    },
+    "neverSignedIn": "Jamais connecté",
+    "noRoles": "Aucun rôle",
+    "moreRoles": "+{{count}}",
+    "add": "Ajouter un utilisateur",
+    "empty": {
+      "title": "Aucun utilisateur pour l'instant",
+      "description": "Les utilisateurs que vous ajoutez apparaîtront ici."
+    },
+    "openProfile": "Ouvrir le profil de {{name}}"
+  },
+  "status": {
+    "active": "Actif",
+    "suspended": "Suspendu",
+    "terminated": "Clôturé",
+    "actions": {
+      "suspend": "Suspendre",
+      "reactivate": "Réactiver",
+      "terminate": "Clôturer le compte"
+    },
+    "dialogs": {
+      "suspend": {
+        "title": "Suspendre {{name}} ?",
+        "description": "Cette personne sera immédiatement déconnectée de tous ses appareils et ne pourra plus se connecter avant sa réactivation.",
+        "confirm": "Suspendre"
+      },
+      "reactivate": {
+        "title": "Réactiver {{name}} ?",
+        "description": "Cette personne pourra de nouveau se connecter avec ses rôles actuels.",
+        "confirm": "Réactiver"
+      },
+      "terminate": {
+        "title": "Clôturer le compte de {{name}} ?",
+        "description": "Le compte est fermé définitivement. Son historique est conservé, mais il ne pourra plus jamais se connecter.",
+        "confirm": "Clôturer le compte"
+      }
+    },
+    "success": {
+      "suspend": "{{name}} a été suspendu",
+      "reactivate": "{{name}} est de nouveau actif",
+      "terminate": "Le compte de {{name}} a été clôturé"
+    },
+    "cancel": "Annuler",
+    "saving": "Enregistrement…"
+  },
+  "profile": {
+    "back": "Utilisateurs",
+    "tabsLabel": "Sections de l'utilisateur",
+    "tabs": {
+      "general": "Informations générales",
+      "roles": "Rôles attribués",
+      "permissions": "Autorisations effectives"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "addRole": "Ajouter un rôle",
+      "more": "Plus d'actions"
+    },
+    "warnings": {
+      "locked": {
+        "title": "Compte verrouillé jusqu'à {{time}}",
+        "description": "Trop de tentatives de connexion échouées. Il se déverrouille automatiquement."
+      },
+      "mustChangePassword": {
+        "title": "Utilise encore le mot de passe initial"
+      },
+      "deactivated": {
+        "title": "Désactivé le {{date}}",
+        "description": "Motif : {{reason}}"
+      },
+      "emailUnverified": {
+        "title": "E-mail pas encore vérifié",
+        "description": "Il ne pourra pas se connecter avant d'ouvrir le lien envoyé à {{email}}. Un lien est valable 24 heures."
+      }
+    },
+    "badges": {
+      "mfa": "2FA activée"
+    },
+    "general": {
+      "contact": "Contact",
+      "account": "Compte",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "username": "Identifiant",
+      "defaultBranch": "Succursale par défaut",
+      "lastLogin": "Dernière connexion",
+      "created": "Créé le",
+      "updated": "Dernière mise à jour",
+      "mfa": "Authentification à deux facteurs",
+      "mfaOn": "Activée",
+      "mfaOff": "Désactivée",
+      "copy": "Copier",
+      "copied": "Copié",
+      "unknownBranch": "Succursale indisponible"
+    }
+  },
+  "roles": {
+    "title": "Rôles attribués",
+    "description": "Ce que cet utilisateur peut faire, et où.",
+    "scope": {
+      "tenant": "Tout le restaurant",
+      "branch": "{{branch}}"
+    },
+    "since": "Depuis le {{date}}",
+    "revokedOn": "Révoqué le {{date}}",
+    "showHistory": "Afficher les rôles révoqués",
+    "revoke": "Révoquer",
+    "revokeDialog": {
+      "title": "Révoquer {{role}} ?",
+      "descriptionTenant": "{{name}} perdra ce rôle pour tout le restaurant.",
+      "descriptionBranch": "{{name}} perdra ce rôle à {{branch}}.",
+      "confirm": "Révoquer le rôle"
+    },
+    "revoked": "{{role}} révoqué pour {{name}}",
+    "empty": {
+      "title": "Aucun rôle pour l'instant",
+      "description": "Sans rôle, cet utilisateur ne peut ouvrir aucune application. Ajoutez-en un pour commencer."
+    },
+    "system": "Système",
+    "noApp": {
+      "title": "Cet utilisateur ne peut encore ouvrir aucune application",
+      "description": "Aucun de ses rôles ne donne accès à une application. Ajoutez un rôle qui ouvre une application, ou donnez l'accès à son rôle dans Rôles et autorisations."
+    }
+  },
+  "assign": {
+    "title": "Ajouter un rôle",
+    "description": "Attribuez un rôle à {{name}} : partout, ou seulement dans certaines succursales.",
+    "steps": {
+      "role": "Rôle",
+      "scope": "Où",
+      "branches": "Succursales"
+    },
+    "searchRoles": "Rechercher des rôles",
+    "noRoles": "Aucun rôle ne correspond à votre recherche.",
+    "rolesLocked": {
+      "title": "Impossible d'afficher les rôles",
+      "description": "Votre compte ne peut pas consulter les rôles. Demandez l'accès à votre administrateur."
+    },
+    "permissionsCount_one": "{{count}} autorisation",
+    "permissionsCount_other": "{{count}} autorisations",
+    "mfa": "2FA",
+    "system": "Système",
+    "scope": {
+      "tenant": "Tout le restaurant",
+      "tenantHint": "Toutes les succursales",
+      "branch": "Succursales précises",
+      "branchHint": "Choisissez-en un ou plusieurs"
+    },
+    "selectAll": "Sélectionner toutes les succursales",
+    "noBranches": "Aucune succursale active disponible.",
+    "submit": "Ajouter le rôle",
+    "success": "Rôle {{role}} attribué à {{name}}",
+    "errors": {
+      "roleRequired": "Choisissez un rôle.",
+      "branchRequired": "Choisissez au moins une succursale."
+    },
+    "apps": {
+      "restaurant": "Restaurant",
+      "pos": "Caisse",
+      "kds": "Cuisine",
+      "none": "N'ouvre aucune application"
+    },
+    "noAppWarning": {
+      "title": "Ce rôle n'ouvre aucune application",
+      "description": "L'utilisateur pourra se connecter mais ne verra que « Aucune application ». Donnez d'abord au rôle l'accès à une application (par exemple Restaurant) dans Rôles et autorisations.",
+      "manage": "Gérer ce rôle"
+    }
+  },
+  "permissions": {
+    "summary": {
+      "tenant": "Tout le restaurant",
+      "yes": "Oui",
+      "no": "Non",
+      "branches_one": "{{count}} succursale",
+      "branches_other": "{{count}} succursales",
+      "mfa": "Double authentification",
+      "required": "Requise",
+      "notRequired": "Non requise"
+    },
+    "scopeLabel": "Afficher les autorisations pour",
+    "tenant": "Tout le restaurant",
+    "search": "Rechercher des autorisations",
+    "allow": "Autorisé",
+    "deny": "Refusé",
+    "empty": {
+      "title": "Aucune autorisation ici",
+      "description": "Cet utilisateur n'a aucune autorisation dans ce périmètre."
+    },
+    "noResults": "Aucune autorisation ne correspond à votre recherche.",
+    "locked": {
+      "title": "Impossible d'afficher les autorisations",
+      "description": "Votre compte ne peut pas consulter les autorisations."
+    }
+  },
+  "form": {
+    "createTitle": "Ajouter un utilisateur",
+    "createDescription": "Nous lui enverrons un lien pour vérifier son adresse. Il pourra se connecter une fois l'adresse vérifiée et un rôle attribué.",
+    "editTitle": "Modifier {{name}}",
+    "fullName": "Nom complet",
+    "username": "Identifiant",
+    "usernameHint": "3 à 100 caractères : lettres latines, chiffres, point, tiret ou tiret bas. Non modifiable ensuite.",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "optional": "facultatif",
+    "defaultBranch": "Succursale par défaut",
+    "noDefaultBranch": "Aucune succursale par défaut",
+    "create": "Ajouter l'utilisateur",
+    "save": "Enregistrer les modifications",
+    "created": "{{name}} a été ajouté. Attribuez-lui maintenant un rôle.",
+    "saved": "Modifications enregistrées",
+    "errors": {
+      "fullNameRequired": "Saisissez le nom complet.",
+      "usernameShort": "Au moins 3 caractères.",
+      "usernameFormat": "Utilisez uniquement des lettres, chiffres, points, tirets ou tirets bas.",
+      "emailRequired": "Saisissez une adresse e-mail.",
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "tooLong": "C'est trop long.",
+      "passwordRequired": "Saisissez un mot de passe ou générez-en un.",
+      "passwordPolicy": "Le mot de passe ne respecte pas toutes les règles ci-dessous."
+    },
+    "editDescription": "Seuls le nom complet et la succursale par défaut peuvent être modifiés.",
+    "emailHint": "Le lien de vérification sera envoyé ici. L'adresse sert aussi à se connecter et n'est plus modifiable ensuite.",
+    "password": "Mot de passe initial",
+    "passwordHint": "Transmettez-le à l'utilisateur. Il pourra le changer depuis son compte.",
+    "generatePassword": "Générer un mot de passe fort",
+    "copyPassword": "Copier le mot de passe",
+    "passwordCopied": "Mot de passe copié",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "verificationSent": "Un lien de vérification a été envoyé à {{email}}. Il est valable 24 heures.",
+    "verificationNotSent": "L'e-mail de vérification n'a pas pu être envoyé. Ouvrez son profil et choisissez « Renvoyer le lien »."
+  },
+  "verification": {
+    "verified": "Vérifié",
+    "pending": "En attente de vérification",
+    "resend": "Renvoyer le lien",
+    "sending": "Envoi…",
+    "resent": "Nouveau lien envoyé à {{email}}",
+    "oldLinkInvalid": "L'ancien lien ne fonctionne plus."
+  }
+}

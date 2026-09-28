@@ -1,0 +1,122 @@
+{
+  "list": {
+    "title": "Roles and permissions",
+    "description": "A role is a set of permissions. Give roles to users from their profile.",
+    "create": "New role",
+    "search": "Search by role name",
+    "kind": {
+      "label": "Role type",
+      "all": "All",
+      "system": "System",
+      "custom": "Custom"
+    },
+    "empty": {
+      "title": "No roles yet",
+      "description": "Create a role, then choose what it can open and do."
+    },
+    "permissionsCount_one": "{{count}} permission",
+    "permissionsCount_other": "{{count}} permissions",
+    "inheritsFrom": "Inherits from {{name}}"
+  },
+  "badges": {
+    "system": "System",
+    "inactive": "Inactive",
+    "mfa": "2FA required"
+  },
+  "create": {
+    "title": "New role",
+    "description": "Name the role. You'll choose its apps and permissions next.",
+    "name": "Role name",
+    "namePlaceholder": "Floor supervisor",
+    "descriptionLabel": "Description",
+    "optional": "optional",
+    "copyFrom": "Start from",
+    "copyFromHint": "Copies that role's permissions into the new one. You can change them after.",
+    "copyFromNone": "An empty role",
+    "copyFromOption_one": "{{name}} ({{count}} permission)",
+    "copyFromOption_other": "{{name}} ({{count}} permissions)",
+    "mfa": "Require two-factor sign-in",
+    "mfaHint": "Users with this role must confirm a code sent to their email when they sign in.",
+    "finalNote": "A new role opens no app until you allow one.",
+    "submit": "Create role",
+    "created": "{{name}} created. Now choose what it can open.",
+    "createdCopied": "{{name}} created with the permissions of {{source}}",
+    "createdCopyFailed": "{{name}} was created, but its permissions couldn't be copied",
+    "errors": {
+      "nameRequired": "Enter the role name.",
+      "tooLong": "This is too long.",
+      "nameTaken": "A role with this name already exists. Choose another name."
+    }
+  },
+  "detail": {
+    "back": "Roles",
+    "tabsLabel": "Role sections",
+    "createSimilar": "Create a similar role",
+    "tabs": {
+      "access": "App access",
+      "permissions": "Permissions",
+      "parent": "Parent role"
+    }
+  },
+  "notices": {
+    "system": {
+      "title": "System role — view only",
+      "description": "System roles come with every restaurant and can't be changed here. Use \"Create a similar role\" to make your own version."
+    },
+    "readOnly": "You can view this role but not change it.",
+    "noApp": {
+      "title": "This role doesn't open any app",
+      "description": "Users with only this role can sign in but will see \"No applications\". Allow at least one app in App access."
+    },
+    "heldByMe": "You have this role. Saving changes will sign you out so your new access applies."
+  },
+  "editor": {
+    "saved": "Permissions of {{name}} saved",
+    "unsaved_one": "{{count}} unsaved change",
+    "unsaved_other": "{{count}} unsaved changes",
+    "discard": "Discard",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "confirm": {
+      "title": "Save changes to {{name}}?",
+      "description": "This replaces the role's permissions with the ones below.",
+      "cancel": "Keep editing",
+      "added_one": "{{count}} added",
+      "added_other": "{{count}} added",
+      "removed_one": "{{count}} removed",
+      "removed_other": "{{count}} removed",
+      "changed_one": "{{count}} changed",
+      "changed_other": "{{count}} changed",
+      "signOutOthers": "Everyone with this role will be asked to sign in again.",
+      "signOutSelf": "You have this role: you'll be signed out and asked to sign in again."
+    }
+  },
+  "access": {
+    "title": "App access",
+    "description": "Which apps can people with this role open?",
+    "note": "Opening an app is a permission like any other (app.restaurant.access, app.pos.access, app.kds.access)."
+  },
+  "permissions": {
+    "title": "Permissions",
+    "descriptionEdit": "Click a box to give or remove an action. Dashed boxes come from the parent role.",
+    "descriptionView": "What people with this role can do.",
+    "search": "Search permissions",
+    "advanced": "Advanced",
+    "advancedHint": "Also allow \"Denied\" (beats every other role)",
+    "noResults": "No permissions match your search."
+  },
+  "parent": {
+    "title": "Parent role",
+    "description": "This role also gets every permission of its parent.",
+    "label": "Parent role",
+    "none": "No parent role",
+    "noneHint": "This role uses only its own permissions.",
+    "inheritsCount_one": "Inherits {{count}} permission",
+    "inheritsCount_other": "Inherits {{count}} permissions",
+    "open": "Open {{name}}",
+    "save": "Save parent role",
+    "saved": "Now inherits from {{name}}",
+    "removed": "Parent role removed",
+    "signOutNote": "Changing the parent changes access: people with this role will be asked to sign in again."
+  }
+}

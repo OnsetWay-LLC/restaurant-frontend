@@ -44,6 +44,10 @@ import {
   platformRouter,
 } from "./app/router/platform-router";
 
+import {
+  PlatformToaster,
+} from "./app/PlatformToaster";
+
 import "./index.css";
 
 async function bootstrap() {
@@ -140,6 +144,8 @@ async function bootstrap() {
             platformRouter
           }
         />
+
+        <PlatformToaster />
       </Suspense>
     </StrictMode>,
   );

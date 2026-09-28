@@ -1,0 +1,122 @@
+{
+  "list": {
+    "title": "Funções e permissões",
+    "description": "Uma função é um conjunto de permissões. Atribua funções no perfil de cada utilizador.",
+    "create": "Nova função",
+    "search": "Pesquisar pelo nome da função",
+    "kind": {
+      "label": "Tipo de função",
+      "all": "Todas",
+      "system": "Do sistema",
+      "custom": "Personalizadas"
+    },
+    "empty": {
+      "title": "Ainda não há funções",
+      "description": "Crie uma função e escolha o que pode abrir e fazer."
+    },
+    "permissionsCount_one": "{{count}} permissão",
+    "permissionsCount_other": "{{count}} permissões",
+    "inheritsFrom": "Herda de {{name}}"
+  },
+  "badges": {
+    "system": "Do sistema",
+    "inactive": "Inativa",
+    "mfa": "Exige 2FA"
+  },
+  "create": {
+    "title": "Nova função",
+    "description": "Dê um nome à função. Depois escolhe as apps e permissões.",
+    "name": "Nome da função",
+    "namePlaceholder": "Supervisor de sala",
+    "descriptionLabel": "Descrição",
+    "optional": "opcional",
+    "copyFrom": "Começar a partir de",
+    "copyFromHint": "Copia as permissões dessa função para a nova. Pode alterá-las depois.",
+    "copyFromNone": "Uma função vazia",
+    "copyFromOption_one": "{{name}} ({{count}} permissão)",
+    "copyFromOption_other": "{{name}} ({{count}} permissões)",
+    "mfa": "Exigir verificação em dois passos",
+    "mfaHint": "Os utilizadores com esta função confirmam um código enviado por email ao iniciar sessão.",
+    "finalNote": "Uma função nova não abre nenhuma app até permitir uma.",
+    "submit": "Criar função",
+    "created": "{{name}} criada. Escolha agora o que pode abrir.",
+    "createdCopied": "{{name}} criada com as permissões de {{source}}",
+    "createdCopyFailed": "{{name}} foi criada, mas não foi possível copiar as permissões",
+    "errors": {
+      "nameRequired": "Introduza o nome da função.",
+      "tooLong": "É demasiado longo.",
+      "nameTaken": "Já existe uma função com este nome. Escolha outro."
+    }
+  },
+  "detail": {
+    "back": "Funções",
+    "tabsLabel": "Secções da função",
+    "createSimilar": "Criar uma função semelhante",
+    "tabs": {
+      "access": "Acesso às apps",
+      "permissions": "Permissões",
+      "parent": "Função principal"
+    }
+  },
+  "notices": {
+    "system": {
+      "title": "Função do sistema — só leitura",
+      "description": "As funções do sistema vêm com cada restaurante e não podem ser alteradas aqui. Use \"Criar uma função semelhante\" para ter a sua versão."
+    },
+    "readOnly": "Pode ver esta função, mas não alterá-la.",
+    "noApp": {
+      "title": "Esta função não abre nenhuma app",
+      "description": "Quem tiver só esta função consegue iniciar sessão, mas verá \"Sem aplicações\". Permita pelo menos uma app em Acesso às apps."
+    },
+    "heldByMe": "Tem esta função. Ao guardar, a sua sessão será terminada para aplicar o novo acesso."
+  },
+  "editor": {
+    "saved": "Permissões de {{name}} guardadas",
+    "unsaved_one": "{{count}} alteração por guardar",
+    "unsaved_other": "{{count}} alterações por guardar",
+    "discard": "Descartar",
+    "save": "Guardar alterações",
+    "saving": "A guardar…",
+    "confirm": {
+      "title": "Guardar as alterações em {{name}}?",
+      "description": "As permissões da função serão substituídas pelas seguintes.",
+      "cancel": "Continuar a editar",
+      "added_one": "{{count}} adicionada",
+      "added_other": "{{count}} adicionadas",
+      "removed_one": "{{count}} removida",
+      "removed_other": "{{count}} removidas",
+      "changed_one": "{{count}} alterada",
+      "changed_other": "{{count}} alteradas",
+      "signOutOthers": "Todos com esta função terão de iniciar sessão de novo.",
+      "signOutSelf": "Tem esta função: a sua sessão será terminada e terá de entrar de novo."
+    }
+  },
+  "access": {
+    "title": "Acesso às apps",
+    "description": "Que apps podem abrir as pessoas com esta função?",
+    "note": "Abrir uma app é uma permissão como as outras (app.restaurant.access, app.pos.access, app.kds.access)."
+  },
+  "permissions": {
+    "title": "Permissões",
+    "descriptionEdit": "Clique numa caixa para dar ou retirar uma ação. As caixas tracejadas vêm da função principal.",
+    "descriptionView": "O que podem fazer as pessoas com esta função.",
+    "search": "Pesquisar permissões",
+    "advanced": "Avançado",
+    "advancedHint": "Permite também \"Negado\" (vence qualquer outra função)",
+    "noResults": "Nenhuma permissão corresponde à pesquisa."
+  },
+  "parent": {
+    "title": "Função principal",
+    "description": "Esta função recebe também todas as permissões da função principal.",
+    "label": "Função principal",
+    "none": "Sem função principal",
+    "noneHint": "Esta função usa só as suas permissões.",
+    "inheritsCount_one": "Herda {{count}} permissão",
+    "inheritsCount_other": "Herda {{count}} permissões",
+    "open": "Abrir {{name}}",
+    "save": "Guardar função principal",
+    "saved": "Agora herda de {{name}}",
+    "removed": "Função principal removida",
+    "signOutNote": "Mudar a função principal muda o acesso: quem tiver esta função terá de iniciar sessão de novo."
+  }
+}

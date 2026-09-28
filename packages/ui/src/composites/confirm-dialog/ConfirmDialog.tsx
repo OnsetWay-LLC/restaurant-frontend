@@ -13,7 +13,11 @@ import {
 } from "../../components/button";
 
 export interface ConfirmDialogProps {
-  trigger: ReactElement;
+  /*
+   * Omit for a dialog opened from code
+   * (controlled with open / onOpenChange).
+   */
+  trigger?: ReactElement;
 
   title: ReactNode;
 
@@ -45,6 +49,12 @@ export interface ConfirmDialogProps {
 
   onOpenChange?:
     (open: boolean) => void;
+
+  /*
+   * Extra content under the description
+   * (e.g. a summary of what will change).
+   */
+  children?: ReactNode;
 }
 
 export function ConfirmDialog({
@@ -62,6 +72,7 @@ export function ConfirmDialog({
   open,
   defaultOpen = false,
   onOpenChange,
+  children,
 }: ConfirmDialogProps) {
   const [
     internalOpen,
@@ -127,11 +138,13 @@ export function ConfirmDialog({
         setOpen
       }
     >
-      <DialogPrimitive.Trigger
-        asChild
-      >
-        {trigger}
-      </DialogPrimitive.Trigger>
+      {trigger && (
+        <DialogPrimitive.Trigger
+          asChild
+        >
+          {trigger}
+        </DialogPrimitive.Trigger>
+      )}
 
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
@@ -214,6 +227,12 @@ export function ConfirmDialog({
           >
             {description}
           </DialogPrimitive.Description>
+
+          {children && (
+            <div className="mt-4">
+              {children}
+            </div>
+          )}
 
           <div
             className="

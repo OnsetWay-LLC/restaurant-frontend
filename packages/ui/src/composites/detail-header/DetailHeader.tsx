@@ -106,17 +106,22 @@ export function DetailHeader({
         </div>
       )}
 
+      {/*
+        * Actions wrap under the name when the
+        * row gets too narrow (name never
+        * squeezed).
+        */}
       <div
         className="
           flex
-          flex-col
-          gap-4
-          sm:flex-row
-          sm:items-start
-          sm:justify-between
+          flex-wrap
+          items-start
+          justify-between
+          gap-x-6
+          gap-y-4
         "
       >
-        <div className="flex min-w-0 items-start gap-4">
+        <div className="flex min-w-[min(100%,20rem)] flex-1 items-start gap-4">
           {avatarName !== undefined &&
             (isLoading ? (
               <Skeleton className="size-16 shrink-0 rounded-full" />

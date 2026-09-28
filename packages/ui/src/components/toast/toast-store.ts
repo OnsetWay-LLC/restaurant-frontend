@@ -14,7 +14,7 @@ import type {
  * - auto-dismiss after `duration` ms (the
  *   viewport pauses it while hovered)
  */
-export type ToastTone = "success" | "error" | "info";
+export type ToastTone = "success" | "error" | "warning" | "info";
 
 export interface ToastItem {
   id: number;
@@ -87,6 +87,11 @@ function show(tone: ToastTone, title: ReactNode, options: ToastOptions = {}): nu
 export const toast = {
   success: (title: ReactNode, options?: ToastOptions) => show("success", title, options),
   error: (title: ReactNode, options?: ToastOptions) => show("error", title, options),
+  /*
+   * Done, but with a catch (e.g. the user was
+   * added, the email didn't go out).
+   */
+  warning: (title: ReactNode, options?: ToastOptions) => show("warning", title, options),
   info: (title: ReactNode, options?: ToastOptions) => show("info", title, options),
   dismiss: dismissToast,
 };

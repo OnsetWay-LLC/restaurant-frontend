@@ -1,0 +1,150 @@
+{
+  "list": {
+    "title": "الأدوار والصلاحيات",
+    "description": "الدور مجموعة صلاحيات. امنح الأدوار للمستخدمين من ملفاتهم.",
+    "create": "دور جديد",
+    "search": "ابحث باسم الدور",
+    "kind": {
+      "label": "نوع الدور",
+      "all": "الكل",
+      "system": "نظامية",
+      "custom": "مخصّصة"
+    },
+    "empty": {
+      "title": "لا توجد أدوار بعد",
+      "description": "أنشئ دوراً ثم اختر ما يستطيع فتحه وفعله."
+    },
+    "permissionsCount_zero": "بدون صلاحيات",
+    "permissionsCount_one": "صلاحية واحدة",
+    "permissionsCount_two": "صلاحيتان",
+    "permissionsCount_few": "{{count}} صلاحيات",
+    "permissionsCount_many": "{{count}} صلاحية",
+    "permissionsCount_other": "{{count}} صلاحية",
+    "inheritsFrom": "يرث من {{name}}"
+  },
+  "badges": {
+    "system": "نظامي",
+    "inactive": "غير نشط",
+    "mfa": "تحقق ثنائي مطلوب"
+  },
+  "create": {
+    "title": "دور جديد",
+    "description": "سمِّ الدور، ثم تختار تطبيقاته وصلاحياته.",
+    "name": "اسم الدور",
+    "namePlaceholder": "مشرف صالة",
+    "descriptionLabel": "الوصف",
+    "optional": "اختياري",
+    "copyFrom": "ابدأ من",
+    "copyFromHint": "ينسخ صلاحيات ذلك الدور إلى الدور الجديد، ويمكنك تعديلها بعد ذلك.",
+    "copyFromNone": "دور فارغ",
+    "copyFromOption_zero": "{{name}} (بدون صلاحيات)",
+    "copyFromOption_one": "{{name}} (صلاحية واحدة)",
+    "copyFromOption_two": "{{name}} (صلاحيتان)",
+    "copyFromOption_few": "{{name}} ({{count}} صلاحيات)",
+    "copyFromOption_many": "{{name}} ({{count}} صلاحية)",
+    "copyFromOption_other": "{{name}} ({{count}} صلاحية)",
+    "mfa": "يتطلب التحقق الثنائي عند الدخول",
+    "mfaHint": "على من لديه هذا الدور تأكيد رمز يُرسل إلى بريده عند الدخول.",
+    "finalNote": "الدور الجديد لا يفتح أي تطبيق حتى تسمح بواحد.",
+    "submit": "إنشاء الدور",
+    "created": "تم إنشاء {{name}}. اختر الآن ما يستطيع فتحه.",
+    "createdCopied": "تم إنشاء {{name}} بصلاحيات {{source}}",
+    "createdCopyFailed": "تم إنشاء {{name}}، لكن تعذّر نسخ صلاحياته",
+    "errors": {
+      "nameRequired": "أدخل اسم الدور.",
+      "tooLong": "النص طويل جداً.",
+      "nameTaken": "يوجد دور بهذا الاسم. اختر اسماً آخر."
+    }
+  },
+  "detail": {
+    "back": "الأدوار",
+    "tabsLabel": "أقسام الدور",
+    "createSimilar": "إنشاء دور مشابه",
+    "tabs": {
+      "access": "الوصول للتطبيقات",
+      "permissions": "الصلاحيات",
+      "parent": "الدور الأب"
+    }
+  },
+  "notices": {
+    "system": {
+      "title": "دور نظامي — للعرض فقط",
+      "description": "الأدوار النظامية تأتي مع كل مطعم ولا يمكن تعديلها هنا. استخدم \"إنشاء دور مشابه\" لعمل نسختك الخاصة."
+    },
+    "readOnly": "يمكنك عرض هذا الدور دون تعديله.",
+    "noApp": {
+      "title": "هذا الدور لا يفتح أي تطبيق",
+      "description": "من لديه هذا الدور فقط سيستطيع الدخول لكنه سيرى \"لا توجد تطبيقات\". اسمح بتطبيق واحد على الأقل من \"الوصول للتطبيقات\"."
+    },
+    "heldByMe": "لديك هذا الدور. حفظ التغييرات سيُخرجك من النظام لتُطبَّق صلاحياتك الجديدة."
+  },
+  "editor": {
+    "saved": "تم حفظ صلاحيات {{name}}",
+    "unsaved_zero": "لا توجد تغييرات",
+    "unsaved_one": "تغيير واحد غير محفوظ",
+    "unsaved_two": "تغييران غير محفوظين",
+    "unsaved_few": "{{count}} تغييرات غير محفوظة",
+    "unsaved_many": "{{count}} تغييراً غير محفوظ",
+    "unsaved_other": "{{count}} تغيير غير محفوظ",
+    "discard": "تراجع",
+    "save": "حفظ التغييرات",
+    "saving": "جارٍ الحفظ…",
+    "confirm": {
+      "title": "حفظ التغييرات على {{name}}؟",
+      "description": "سيتم استبدال صلاحيات الدور بما يلي.",
+      "cancel": "متابعة التعديل",
+      "added_zero": "لا إضافات",
+      "added_one": "إضافة واحدة",
+      "added_two": "إضافتان",
+      "added_few": "{{count}} إضافات",
+      "added_many": "{{count}} إضافة",
+      "added_other": "{{count}} إضافة",
+      "removed_zero": "لا إزالات",
+      "removed_one": "إزالة واحدة",
+      "removed_two": "إزالتان",
+      "removed_few": "{{count}} إزالات",
+      "removed_many": "{{count}} إزالة",
+      "removed_other": "{{count}} إزالة",
+      "changed_zero": "لا تعديلات",
+      "changed_one": "تعديل واحد",
+      "changed_two": "تعديلان",
+      "changed_few": "{{count}} تعديلات",
+      "changed_many": "{{count}} تعديلاً",
+      "changed_other": "{{count}} تعديل",
+      "signOutOthers": "سيُطلب من كل من لديه هذا الدور تسجيل الدخول من جديد.",
+      "signOutSelf": "لديك هذا الدور: سيتم إخراجك وسيُطلب منك تسجيل الدخول من جديد."
+    }
+  },
+  "access": {
+    "title": "الوصول للتطبيقات",
+    "description": "ما التطبيقات التي يستطيع من لديه هذا الدور فتحها؟",
+    "note": "فتح التطبيق صلاحية مثل أي صلاحية أخرى (app.restaurant.access و app.pos.access و app.kds.access)."
+  },
+  "permissions": {
+    "title": "الصلاحيات",
+    "descriptionEdit": "اضغط على المربع لمنح إجراء أو إزالته. المربعات المنقطة موروثة من الدور الأب.",
+    "descriptionView": "ما يستطيع من لديه هذا الدور فعله.",
+    "search": "ابحث في الصلاحيات",
+    "advanced": "وضع متقدم",
+    "advancedHint": "إتاحة \"ممنوع\" أيضاً (يتغلب على أي دور آخر)",
+    "noResults": "لا توجد صلاحيات مطابقة لبحثك."
+  },
+  "parent": {
+    "title": "الدور الأب",
+    "description": "يأخذ هذا الدور أيضاً كل صلاحيات الدور الأب.",
+    "label": "الدور الأب",
+    "none": "بدون دور أب",
+    "noneHint": "هذا الدور يستخدم صلاحياته فقط.",
+    "inheritsCount_zero": "لا يرث أي صلاحية",
+    "inheritsCount_one": "يرث صلاحية واحدة",
+    "inheritsCount_two": "يرث صلاحيتين",
+    "inheritsCount_few": "يرث {{count}} صلاحيات",
+    "inheritsCount_many": "يرث {{count}} صلاحية",
+    "inheritsCount_other": "يرث {{count}} صلاحية",
+    "open": "فتح {{name}}",
+    "save": "حفظ الدور الأب",
+    "saved": "أصبح يرث من {{name}}",
+    "removed": "تمت إزالة الدور الأب",
+    "signOutNote": "تغيير الدور الأب يغيّر الصلاحيات: سيُطلب ممن لديه هذا الدور تسجيل الدخول من جديد."
+  }
+}

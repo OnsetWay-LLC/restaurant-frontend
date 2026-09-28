@@ -297,6 +297,14 @@ describe("401 refresh", () => {
 
     expect(bridge.onAuthenticationFailure).toHaveBeenCalledTimes(1);
 
+    /*
+     * The bridge gets the error, so it can
+     * tell the user why (e.g. AUTHORIZATION_CHANGED).
+     */
+    expect(bridge.onAuthenticationFailure).toHaveBeenCalledWith(
+      expect.objectContaining({ code: "SEC_SESSION_REVOKED", status: 401 }),
+    );
+
     expect(seenAuthorization).toEqual(["Bearer ACCESS_A"]);
   });
 

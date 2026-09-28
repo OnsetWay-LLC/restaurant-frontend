@@ -34,6 +34,7 @@ import {
 } from "@onsetway/ui";
 
 import {
+  MustChangePasswordBanner,
   signOut,
 } from "@onsetway/auth";
 
@@ -701,6 +702,12 @@ export function AppLauncherPage() {
             />
           </div>
         </div>
+
+        {/* Initial password reminder
+            (must_change_password, v1.2 §4) */}
+        <MustChangePasswordBanner
+          className="mt-5"
+        />
 
         {/* ==================================
             MAIN CONTENT

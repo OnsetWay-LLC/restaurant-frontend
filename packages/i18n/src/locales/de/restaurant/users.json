@@ -1,0 +1,259 @@
+{
+  "list": {
+    "title": "Benutzer",
+    "description": "Alle, die sich bei deinen Restaurant-Apps anmelden können, und was sie tun dürfen.",
+    "searchPlaceholder": "Nach Name, Benutzername, E-Mail oder Telefon suchen",
+    "statusFilter": "Status",
+    "status": {
+      "all": "Alle",
+      "active": "Aktiv",
+      "suspended": "Gesperrt",
+      "terminated": "Beendet"
+    },
+    "columns": {
+      "user": "Benutzer",
+      "contact": "Kontakt",
+      "roles": "Rollen",
+      "status": "Status",
+      "lastLogin": "Letzte Anmeldung"
+    },
+    "neverSignedIn": "Noch nie angemeldet",
+    "noRoles": "Keine Rollen",
+    "moreRoles": "+{{count}}",
+    "add": "Benutzer hinzufügen",
+    "empty": {
+      "title": "Noch keine Benutzer",
+      "description": "Hinzugefügte Benutzer erscheinen hier."
+    },
+    "openProfile": "Profil von {{name}} öffnen"
+  },
+  "status": {
+    "active": "Aktiv",
+    "suspended": "Gesperrt",
+    "terminated": "Beendet",
+    "actions": {
+      "suspend": "Sperren",
+      "reactivate": "Reaktivieren",
+      "terminate": "Konto beenden"
+    },
+    "dialogs": {
+      "suspend": {
+        "title": "{{name}} sperren?",
+        "description": "Die Person wird sofort auf allen Geräten abgemeldet und kann sich erst nach der Reaktivierung wieder anmelden.",
+        "confirm": "Sperren"
+      },
+      "reactivate": {
+        "title": "{{name}} reaktivieren?",
+        "description": "Die Person kann sich mit ihren aktuellen Rollen wieder anmelden.",
+        "confirm": "Reaktivieren"
+      },
+      "terminate": {
+        "title": "Konto von {{name}} beenden?",
+        "description": "Das Konto wird endgültig geschlossen. Der Verlauf bleibt erhalten, aber eine Anmeldung ist nie wieder möglich.",
+        "confirm": "Konto beenden"
+      }
+    },
+    "success": {
+      "suspend": "{{name}} wurde gesperrt",
+      "reactivate": "{{name}} ist wieder aktiv",
+      "terminate": "Das Konto von {{name}} wurde beendet"
+    },
+    "cancel": "Abbrechen",
+    "saving": "Wird gespeichert…"
+  },
+  "profile": {
+    "back": "Benutzer",
+    "tabsLabel": "Benutzerbereiche",
+    "tabs": {
+      "general": "Allgemeine Informationen",
+      "roles": "Zugewiesene Rollen",
+      "permissions": "Effektive Berechtigungen"
+    },
+    "actions": {
+      "edit": "Bearbeiten",
+      "addRole": "Rolle hinzufügen",
+      "more": "Weitere Aktionen"
+    },
+    "warnings": {
+      "locked": {
+        "title": "Konto gesperrt bis {{time}}",
+        "description": "Zu viele fehlgeschlagene Anmeldeversuche. Die Sperre wird automatisch aufgehoben."
+      },
+      "mustChangePassword": {
+        "title": "Verwendet noch das Anfangspasswort"
+      },
+      "deactivated": {
+        "title": "Deaktiviert am {{date}}",
+        "description": "Grund: {{reason}}"
+      },
+      "emailUnverified": {
+        "title": "E-Mail noch nicht bestätigt",
+        "description": "Anmelden ist erst möglich, wenn der an {{email}} gesendete Link geöffnet wurde. Ein Link ist 24 Stunden gültig."
+      }
+    },
+    "badges": {
+      "mfa": "2FA aktiv"
+    },
+    "general": {
+      "contact": "Kontakt",
+      "account": "Konto",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "username": "Benutzername",
+      "defaultBranch": "Standardfiliale",
+      "lastLogin": "Letzte Anmeldung",
+      "created": "Erstellt",
+      "updated": "Zuletzt aktualisiert",
+      "mfa": "Zwei-Faktor-Authentifizierung",
+      "mfaOn": "Ein",
+      "mfaOff": "Aus",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "unknownBranch": "Filiale nicht verfügbar"
+    }
+  },
+  "roles": {
+    "title": "Zugewiesene Rollen",
+    "description": "Was dieser Benutzer tun darf und wo.",
+    "scope": {
+      "tenant": "Gesamtes Restaurant",
+      "branch": "{{branch}}"
+    },
+    "since": "Seit {{date}}",
+    "revokedOn": "Entzogen am {{date}}",
+    "showHistory": "Entzogene Rollen anzeigen",
+    "revoke": "Entziehen",
+    "revokeDialog": {
+      "title": "{{role}} entziehen?",
+      "descriptionTenant": "{{name}} verliert diese Rolle für das gesamte Restaurant.",
+      "descriptionBranch": "{{name}} verliert diese Rolle in {{branch}}.",
+      "confirm": "Rolle entziehen"
+    },
+    "revoked": "{{role}} wurde {{name}} entzogen",
+    "empty": {
+      "title": "Noch keine Rollen",
+      "description": "Ohne Rolle kann dieser Benutzer keine App öffnen. Füge eine hinzu, damit es losgehen kann."
+    },
+    "system": "System",
+    "noApp": {
+      "title": "Dieser Benutzer kann noch keine App öffnen",
+      "description": "Keine seiner Rollen gewährt App-Zugriff. Fügen Sie eine Rolle hinzu, die eine App öffnet, oder geben Sie seiner Rolle App-Zugriff unter Rollen & Berechtigungen."
+    }
+  },
+  "assign": {
+    "title": "Rolle hinzufügen",
+    "description": "Gib {{name}} eine Rolle – überall oder nur in bestimmten Filialen.",
+    "steps": {
+      "role": "Rolle",
+      "scope": "Wo",
+      "branches": "Filialen"
+    },
+    "searchRoles": "Rollen suchen",
+    "noRoles": "Keine Rollen entsprechen deiner Suche.",
+    "rolesLocked": {
+      "title": "Rollen können nicht angezeigt werden",
+      "description": "Dein Konto darf keine Rollen ansehen. Bitte deinen Administrator um Zugriff."
+    },
+    "permissionsCount_one": "{{count}} Berechtigung",
+    "permissionsCount_other": "{{count}} Berechtigungen",
+    "mfa": "2FA",
+    "system": "System",
+    "scope": {
+      "tenant": "Gesamtes Restaurant",
+      "tenantHint": "Alle Filialen",
+      "branch": "Bestimmte Filialen",
+      "branchHint": "Eine oder mehrere auswählen"
+    },
+    "selectAll": "Alle Filialen auswählen",
+    "noBranches": "Keine aktiven Filialen verfügbar.",
+    "submit": "Rolle hinzufügen",
+    "success": "{{name}} hat jetzt die Rolle {{role}}",
+    "errors": {
+      "roleRequired": "Wähle eine Rolle.",
+      "branchRequired": "Wähle mindestens eine Filiale."
+    },
+    "apps": {
+      "restaurant": "Restaurant",
+      "pos": "Kasse",
+      "kds": "Küche",
+      "none": "Öffnet keine App"
+    },
+    "noAppWarning": {
+      "title": "Diese Rolle öffnet keine App",
+      "description": "Der Benutzer kann sich anmelden, sieht aber nur \"Keine Anwendungen\". Geben Sie der Rolle zuerst App-Zugriff (z. B. Restaurant) unter Rollen & Berechtigungen.",
+      "manage": "Rolle verwalten"
+    }
+  },
+  "permissions": {
+    "summary": {
+      "tenant": "Gesamtes Restaurant",
+      "yes": "Ja",
+      "no": "Nein",
+      "branches_one": "{{count}} Filiale",
+      "branches_other": "{{count}} Filialen",
+      "mfa": "Zwei-Faktor",
+      "required": "Erforderlich",
+      "notRequired": "Nicht erforderlich"
+    },
+    "scopeLabel": "Berechtigungen anzeigen für",
+    "tenant": "Gesamtes Restaurant",
+    "search": "Berechtigungen suchen",
+    "allow": "Erlaubt",
+    "deny": "Verweigert",
+    "empty": {
+      "title": "Keine Berechtigungen",
+      "description": "Dieser Benutzer hat in diesem Bereich keine Berechtigungen."
+    },
+    "noResults": "Keine Berechtigungen entsprechen deiner Suche.",
+    "locked": {
+      "title": "Berechtigungen können nicht angezeigt werden",
+      "description": "Dein Konto darf keine Berechtigungen ansehen."
+    }
+  },
+  "form": {
+    "createTitle": "Benutzer hinzufügen",
+    "createDescription": "Wir senden einen Link zur Bestätigung der E-Mail-Adresse. Anmelden kann er sich nach der Bestätigung und sobald Sie eine Rolle zuweisen.",
+    "editTitle": "{{name}} bearbeiten",
+    "fullName": "Vollständiger Name",
+    "username": "Benutzername",
+    "usernameHint": "3–100 Zeichen: englische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich. Kann später nicht geändert werden.",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "optional": "optional",
+    "defaultBranch": "Standardfiliale",
+    "noDefaultBranch": "Keine Standardfiliale",
+    "create": "Benutzer hinzufügen",
+    "save": "Änderungen speichern",
+    "created": "{{name}} wurde hinzugefügt. Weisen Sie jetzt eine Rolle zu.",
+    "saved": "Änderungen gespeichert",
+    "errors": {
+      "fullNameRequired": "Geben Sie den vollständigen Namen ein.",
+      "usernameShort": "Mindestens 3 Zeichen.",
+      "usernameFormat": "Nur Buchstaben, Zahlen, Punkt, Bindestrich oder Unterstrich verwenden.",
+      "emailRequired": "Gib eine E-Mail-Adresse ein.",
+      "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+      "tooLong": "Das ist zu lang.",
+      "passwordRequired": "Geben Sie ein Passwort ein oder erzeugen Sie eines.",
+      "passwordPolicy": "Das Passwort erfüllt nicht alle Regeln unten."
+    },
+    "editDescription": "Nur der vollständige Name und die Standardfiliale können geändert werden.",
+    "emailHint": "Hierhin senden wir den Bestätigungslink. Die Adresse dient auch zur Anmeldung und kann später nicht geändert werden.",
+    "password": "Anfangspasswort",
+    "passwordHint": "Geben Sie es dem Benutzer. Er kann es später in seinem Konto ändern.",
+    "generatePassword": "Starkes Passwort erzeugen",
+    "copyPassword": "Passwort kopieren",
+    "passwordCopied": "Passwort kopiert",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "verificationSent": "Wir haben einen Bestätigungslink an {{email}} gesendet. Er ist 24 Stunden gültig.",
+    "verificationNotSent": "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Öffnen Sie das Profil und wählen Sie \"Link erneut senden\"."
+  },
+  "verification": {
+    "verified": "Bestätigt",
+    "pending": "Bestätigung ausstehend",
+    "resend": "Link erneut senden",
+    "sending": "Wird gesendet…",
+    "resent": "Neuer Link an {{email}} gesendet",
+    "oldLinkInvalid": "Der vorherige Link funktioniert nicht mehr."
+  }
+}

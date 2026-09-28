@@ -38,3 +38,11 @@ export type {
   LogoutApiResponse,
   LogoutAllApiResponse,
 } from "./auth-api.types";
+
+export { changePassword } from "./account.api";
+
+export type { ChangePasswordRequest } from "./account.api";
+
+export { verifyEmail } from "./verify-email.api";
+
+export type { VerifyEmailResult } from "./verify-email.api";

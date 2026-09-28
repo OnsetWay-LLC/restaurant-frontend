@@ -10,6 +10,7 @@ import {
   buildLoginUrl,
   buildMfaUrl,
   goToAfterSignIn,
+  parseLoginReason,
   sanitizeReturnTo,
 } from "./return-to";
 
@@ -55,6 +56,24 @@ describe("login / mfa urls", () => {
     );
 
     expect(buildMfaUrl("/apps/kds/")).toBe("/mfa?returnTo=%2Fapps%2Fkds%2F");
+  });
+
+  it("adds the reason (AUTHORIZATION_CHANGED) with or without returnTo", () => {
+    expect(buildLoginUrl(null, "authorization-changed")).toBe(
+      "/login?reason=authorization-changed",
+    );
+
+    expect(buildLoginUrl("/apps/restaurant/", "authorization-changed")).toBe(
+      "/login?returnTo=%2Fapps%2Frestaurant%2F&reason=authorization-changed",
+    );
+  });
+});
+
+describe("parseLoginReason", () => {
+  it("accepts only known reasons", () => {
+    expect(parseLoginReason("authorization-changed")).toBe("authorization-changed");
+    expect(parseLoginReason("<script>")).toBeNull();
+    expect(parseLoginReason(null)).toBeNull();
   });
 });
 

@@ -1,0 +1,98 @@
+{
+  "modules": {
+    "APP": "Applications",
+    "ORG": "Organisation",
+    "SEC": "Utilisateurs et sécurité",
+    "INV": "Stock",
+    "UOM": "Unités de mesure",
+    "POS": "Caisse",
+    "KDS": "Écran cuisine",
+    "HR": "Personnel",
+    "RPT": "Rapports"
+  },
+  "resources": {
+    "org.restaurant": "Profil du restaurant",
+    "org.branch": "Succursales",
+    "sec.user": "Utilisateurs",
+    "sec.scope": "Attributions de rôles",
+    "sec.permission": "Liste des rôles et autorisations",
+    "sec.role": "Rôles",
+    "sec.session": "Sessions",
+    "inv.warehouse": "Entrepôts",
+    "inv.warehouse_supply_link": "Liens d'approvisionnement",
+    "inv.movement": "Mouvements de stock",
+    "inv.balance": "Soldes de stock",
+    "inv.item": "Articles",
+    "inv.transfer": "Transferts",
+    "inv.count": "Inventaires",
+    "uom.unit": "Unités",
+    "uom.conversion": "Conversions d'unités",
+    "pos.sale": "Ventes",
+    "pos.payment": "Paiements",
+    "pos.refund": "Remboursements",
+    "pos.shift": "Services"
+  },
+  "resourceHints": {
+    "sec.scope": "Qui a quel rôle, et où",
+    "sec.permission": "Voir les rôles, la liste des autorisations et les autorisations finales d'un utilisateur",
+    "inv.balance": "Quantité disponible par article et entrepôt",
+    "inv.warehouse_supply_link": "Quel entrepôt approvisionne lequel"
+  },
+  "actions": {
+    "view": "Voir",
+    "create": "Ajouter",
+    "update": "Modifier",
+    "delete": "Supprimer",
+    "freeze": "Geler",
+    "unfreeze": "Dégeler",
+    "revoke": "Retirer",
+    "assign": "Attribuer",
+    "approve": "Approuver",
+    "manage": "Gérer",
+    "export": "Exporter",
+    "void": "Annuler",
+    "configure": "Configurer",
+    "access": "Accès"
+  },
+  "apps": {
+    "restaurant": {
+      "title": "Restaurant",
+      "description": "Gestion : réglages, personnel, stock"
+    },
+    "pos": {
+      "title": "Caisse",
+      "description": "Commandes et paiements"
+    },
+    "kds": {
+      "title": "Écran cuisine",
+      "description": "Commandes sur l'écran de la cuisine"
+    }
+  },
+  "appStatus": {
+    "allow": "Peut ouvrir",
+    "deny": "Bloqué",
+    "none": "Aucun accès",
+    "inherited": "Peut ouvrir (via le rôle parent)",
+    "noApp": "N'ouvre aucune application",
+    "fromParent": "Applications du rôle parent"
+  },
+  "matrix": {
+    "resource": "Élément",
+    "extraColumn": "Autres actions",
+    "allow": "Autorisé",
+    "deny": "Refusé",
+    "none": "Non accordé",
+    "inherited": "Du rôle parent",
+    "selectAll": "Tout sélectionner dans cette section",
+    "count": "{{on}} sur {{total}}"
+  },
+  "sections": {
+    "apps": "Applications accessibles",
+    "actions": "Ce qu'il peut faire"
+  },
+  "show": {
+    "label": "Afficher",
+    "granted": "Accordées seulement",
+    "all": "Toutes les autorisations"
+  }
+}

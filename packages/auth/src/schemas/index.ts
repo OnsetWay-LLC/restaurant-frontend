@@ -27,3 +27,10 @@ export {
 export type {
   MfaCodeFormValues,
 } from "./mfa.schema";
+export {
+  changePasswordSchema,
+} from "./change-password.schema";
+
+export type {
+  ChangePasswordFormValues,
+} from "./change-password.schema";

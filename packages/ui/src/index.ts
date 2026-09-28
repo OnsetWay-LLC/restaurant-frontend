@@ -58,6 +58,7 @@ export type {
 export {
   Input,
   SearchInput,
+  PasswordInput,
   Textarea,
   inputVariants,
   textareaVariants,
@@ -66,6 +67,7 @@ export {
 export type {
   InputProps,
   SearchInputProps,
+  PasswordInputProps,
   TextareaProps,
   InputVariantProps,
   TextareaVariantProps,
@@ -207,5 +209,20 @@ export * from "./components/toast";
 ========================= */
 
 export * from "./components/segmented-control";
+
+/* =========================
+   Collapsible / Selectable cards /
+   Checkbox list / Info banner
+========================= */
+
+export * from "./components/collapsible";
+
+export * from "./components/selectable-card";
+
+export * from "./components/checkbox-list";
+
+export * from "./components/info-banner";
+
+export * from "./components/requirement-checklist";
 
 export * from "./composites";

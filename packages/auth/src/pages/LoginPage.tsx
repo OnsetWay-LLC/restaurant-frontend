@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useState,
 } from "react";
 
@@ -8,8 +9,16 @@ import {
 } from "react-router-dom";
 
 import {
+  ShieldAlert,
+} from "lucide-react";
+
+import {
   useTranslation,
 } from "@onsetway/i18n";
+
+import {
+  InfoBanner,
+} from "@onsetway/ui";
 
 import {
   login,
@@ -23,7 +32,10 @@ import {
 import {
   buildMfaUrl,
   clearPendingMfaChallenge,
+  clearLoginReason,
   goToAfterSignIn,
+  parseLoginReason,
+  readLoginReason,
   setAuthSession,
   setPendingMfaChallenge,
 } from "../session";
@@ -50,6 +62,32 @@ export function LoginPage() {
     searchParams.get(
       "returnTo",
     );
+
+  /*
+   * Why we were sent here (e.g. roles changed
+   * → AUTHORIZATION_CHANGED). Unknown values
+   * are ignored.
+   */
+  const [
+    reason,
+  ] =
+    useState(
+      () =>
+        parseLoginReason(
+          searchParams.get(
+            "reason",
+          ),
+        ) ??
+        readLoginReason(),
+    );
+
+  /*
+   * Shown once: a later visit to /login
+   * starts clean.
+   */
+  useEffect(() => {
+    clearLoginReason();
+  }, []);
 
   const {
     t: tAuth,
@@ -213,6 +251,19 @@ export function LoginPage() {
             ),
           );
           break;
+
+        /*
+         * 403, not 401: no token was issued.
+         * Just explain it (Email Verification
+         * v1.3 §1.3).
+         */
+        case "EMAIL_NOT_VERIFIED":
+          setError(
+            tAuth(
+              "login.errors.emailNotVerified",
+            ),
+          );
+          break;
           case "MFA_EMAIL_NOT_AVAILABLE":
         setError(
           tAuth(
@@ -273,6 +324,21 @@ export function LoginPage() {
         )
       }
     >
+      {reason ===
+        "authorization-changed" && (
+        <InfoBanner
+          tone="info"
+          icon={<ShieldAlert />}
+          className="mb-5"
+          title={tAuth(
+            "login.reasons.authorizationChanged.title",
+          )}
+          description={tAuth(
+            "login.reasons.authorizationChanged.description",
+          )}
+        />
+      )}
+
       <LoginForm
         onSubmit={
           handleLogin

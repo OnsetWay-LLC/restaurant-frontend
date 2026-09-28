@@ -1,0 +1,98 @@
+{
+  "modules": {
+    "APP": "Uygulamalar",
+    "ORG": "Organizasyon",
+    "SEC": "Kullanıcılar ve güvenlik",
+    "INV": "Stok",
+    "UOM": "Ölçü birimleri",
+    "POS": "Satış noktası",
+    "KDS": "Mutfak ekranı",
+    "HR": "Personel",
+    "RPT": "Raporlar"
+  },
+  "resources": {
+    "org.restaurant": "Restoran profili",
+    "org.branch": "Şubeler",
+    "sec.user": "Kullanıcılar",
+    "sec.scope": "Rol atamaları",
+    "sec.permission": "Rol ve izin listesi",
+    "sec.role": "Roller",
+    "sec.session": "Oturumlar",
+    "inv.warehouse": "Depolar",
+    "inv.warehouse_supply_link": "Depo tedarik bağlantıları",
+    "inv.movement": "Stok hareketleri",
+    "inv.balance": "Stok bakiyeleri",
+    "inv.item": "Stok kalemleri",
+    "inv.transfer": "Transferler",
+    "inv.count": "Sayımlar",
+    "uom.unit": "Birimler",
+    "uom.conversion": "Birim dönüşümleri",
+    "pos.sale": "Satışlar",
+    "pos.payment": "Ödemeler",
+    "pos.refund": "İadeler",
+    "pos.shift": "Vardiyalar"
+  },
+  "resourceHints": {
+    "sec.scope": "Kimde hangi rol var ve nerede",
+    "sec.permission": "Rolleri, izin listesini ve bir kullanıcının son izinlerini görme",
+    "inv.balance": "Kalem ve depo başına eldeki miktar",
+    "inv.warehouse_supply_link": "Hangi depo hangisini besliyor"
+  },
+  "actions": {
+    "view": "Görüntüle",
+    "create": "Ekle",
+    "update": "Düzenle",
+    "delete": "Sil",
+    "freeze": "Dondur",
+    "unfreeze": "Dondurmayı kaldır",
+    "revoke": "Geri al",
+    "assign": "Ata",
+    "approve": "Onayla",
+    "manage": "Yönet",
+    "export": "Dışa aktar",
+    "void": "İptal et",
+    "configure": "Yapılandır",
+    "access": "Erişim"
+  },
+  "apps": {
+    "restaurant": {
+      "title": "Restoran",
+      "description": "Yönetim: ayarlar, personel, stok"
+    },
+    "pos": {
+      "title": "Satış noktası",
+      "description": "Sipariş ve ödeme"
+    },
+    "kds": {
+      "title": "Mutfak ekranı",
+      "description": "Mutfak ekranındaki siparişler"
+    }
+  },
+  "appStatus": {
+    "allow": "Açabilir",
+    "deny": "Engellendi",
+    "none": "Erişim yok",
+    "inherited": "Açabilir (üst rolden)",
+    "noApp": "Hiçbir uygulamayı açmaz",
+    "fromParent": "Uygulamalar üst rolden"
+  },
+  "matrix": {
+    "resource": "Öğe",
+    "extraColumn": "Diğer işlemler",
+    "allow": "İzinli",
+    "deny": "Yasak",
+    "none": "Verilmedi",
+    "inherited": "Üst rolden",
+    "selectAll": "Bu bölümde tümünü seç",
+    "count": "{{on}} / {{total}}"
+  },
+  "sections": {
+    "apps": "Açabildiği uygulamalar",
+    "actions": "Neler yapabilir"
+  },
+  "show": {
+    "label": "Göster",
+    "granted": "Yalnızca verilenler",
+    "all": "Tüm izinler"
+  }
+}

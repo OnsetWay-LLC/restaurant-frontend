@@ -1,0 +1,122 @@
+{
+  "list": {
+    "title": "Roles y permisos",
+    "description": "Un rol es un conjunto de permisos. Asigna roles a los usuarios desde su perfil.",
+    "create": "Nuevo rol",
+    "search": "Buscar por nombre del rol",
+    "kind": {
+      "label": "Tipo de rol",
+      "all": "Todos",
+      "system": "Del sistema",
+      "custom": "Propios"
+    },
+    "empty": {
+      "title": "Aún no hay roles",
+      "description": "Crea un rol y elige qué puede abrir y hacer."
+    },
+    "permissionsCount_one": "{{count}} permiso",
+    "permissionsCount_other": "{{count}} permisos",
+    "inheritsFrom": "Hereda de {{name}}"
+  },
+  "badges": {
+    "system": "Del sistema",
+    "inactive": "Inactivo",
+    "mfa": "Requiere 2FA"
+  },
+  "create": {
+    "title": "Nuevo rol",
+    "description": "Ponle nombre al rol. Después elegirás sus apps y permisos.",
+    "name": "Nombre del rol",
+    "namePlaceholder": "Supervisor de sala",
+    "descriptionLabel": "Descripción",
+    "optional": "opcional",
+    "copyFrom": "Empezar desde",
+    "copyFromHint": "Copia los permisos de ese rol en el nuevo. Puedes cambiarlos después.",
+    "copyFromNone": "Un rol vacío",
+    "copyFromOption_one": "{{name}} ({{count}} permiso)",
+    "copyFromOption_other": "{{name}} ({{count}} permisos)",
+    "mfa": "Exigir verificación en dos pasos",
+    "mfaHint": "Los usuarios con este rol confirmarán un código enviado a su correo al iniciar sesión.",
+    "finalNote": "Un rol nuevo no abre ninguna app hasta que permitas una.",
+    "submit": "Crear rol",
+    "created": "{{name}} creado. Elige ahora qué puede abrir.",
+    "createdCopied": "{{name}} creado con los permisos de {{source}}",
+    "createdCopyFailed": "Se creó {{name}}, pero no se pudieron copiar sus permisos",
+    "errors": {
+      "nameRequired": "Introduce el nombre del rol.",
+      "tooLong": "Es demasiado largo.",
+      "nameTaken": "Ya existe un rol con este nombre. Elige otro."
+    }
+  },
+  "detail": {
+    "back": "Roles",
+    "tabsLabel": "Secciones del rol",
+    "createSimilar": "Crear un rol similar",
+    "tabs": {
+      "access": "Acceso a apps",
+      "permissions": "Permisos",
+      "parent": "Rol padre"
+    }
+  },
+  "notices": {
+    "system": {
+      "title": "Rol del sistema: solo lectura",
+      "description": "Los roles del sistema vienen con cada restaurante y no se pueden cambiar aquí. Usa \"Crear un rol similar\" para hacer tu propia versión."
+    },
+    "readOnly": "Puedes ver este rol, pero no cambiarlo.",
+    "noApp": {
+      "title": "Este rol no abre ninguna app",
+      "description": "Quien solo tenga este rol podrá iniciar sesión, pero verá \"Sin aplicaciones\". Permite al menos una app en Acceso a apps."
+    },
+    "heldByMe": "Tienes este rol. Al guardar se cerrará tu sesión para aplicar tu nuevo acceso."
+  },
+  "editor": {
+    "saved": "Permisos de {{name}} guardados",
+    "unsaved_one": "{{count}} cambio sin guardar",
+    "unsaved_other": "{{count}} cambios sin guardar",
+    "discard": "Descartar",
+    "save": "Guardar cambios",
+    "saving": "Guardando…",
+    "confirm": {
+      "title": "¿Guardar los cambios en {{name}}?",
+      "description": "Los permisos del rol se reemplazarán por los siguientes.",
+      "cancel": "Seguir editando",
+      "added_one": "{{count}} añadido",
+      "added_other": "{{count}} añadidos",
+      "removed_one": "{{count}} quitado",
+      "removed_other": "{{count}} quitados",
+      "changed_one": "{{count}} cambiado",
+      "changed_other": "{{count}} cambiados",
+      "signOutOthers": "Todos los que tengan este rol tendrán que volver a iniciar sesión.",
+      "signOutSelf": "Tienes este rol: se cerrará tu sesión y tendrás que volver a entrar."
+    }
+  },
+  "access": {
+    "title": "Acceso a apps",
+    "description": "¿Qué apps pueden abrir quienes tienen este rol?",
+    "note": "Abrir una app es un permiso como cualquier otro (app.restaurant.access, app.pos.access, app.kds.access)."
+  },
+  "permissions": {
+    "title": "Permisos",
+    "descriptionEdit": "Haz clic en una casilla para dar o quitar una acción. Las casillas punteadas vienen del rol padre.",
+    "descriptionView": "Lo que pueden hacer quienes tienen este rol.",
+    "search": "Buscar permisos",
+    "advanced": "Avanzado",
+    "advancedHint": "Permite también \"Denegado\" (gana a cualquier otro rol)",
+    "noResults": "Ningún permiso coincide con la búsqueda."
+  },
+  "parent": {
+    "title": "Rol padre",
+    "description": "Este rol también recibe todos los permisos de su rol padre.",
+    "label": "Rol padre",
+    "none": "Sin rol padre",
+    "noneHint": "Este rol usa solo sus propios permisos.",
+    "inheritsCount_one": "Hereda {{count}} permiso",
+    "inheritsCount_other": "Hereda {{count}} permisos",
+    "open": "Abrir {{name}}",
+    "save": "Guardar rol padre",
+    "saved": "Ahora hereda de {{name}}",
+    "removed": "Rol padre quitado",
+    "signOutNote": "Cambiar el rol padre cambia el acceso: quienes tengan este rol tendrán que volver a iniciar sesión."
+  }
+}

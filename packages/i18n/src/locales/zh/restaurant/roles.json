@@ -1,0 +1,122 @@
+{
+  "list": {
+    "title": "角色与权限",
+    "description": "角色是一组权限。请在用户资料页为用户分配角色。",
+    "create": "新建角色",
+    "search": "按角色名称搜索",
+    "kind": {
+      "label": "角色类型",
+      "all": "全部",
+      "system": "系统",
+      "custom": "自定义"
+    },
+    "empty": {
+      "title": "还没有角色",
+      "description": "新建一个角色，然后选择它可以打开和执行的内容。"
+    },
+    "permissionsCount_one": "{{count}} 项权限",
+    "permissionsCount_other": "{{count}} 项权限",
+    "inheritsFrom": "继承自 {{name}}"
+  },
+  "badges": {
+    "system": "系统",
+    "inactive": "已停用",
+    "mfa": "需要双重验证"
+  },
+  "create": {
+    "title": "新建角色",
+    "description": "为角色命名，之后再选择它的应用和权限。",
+    "name": "角色名称",
+    "namePlaceholder": "楼面主管",
+    "descriptionLabel": "描述",
+    "optional": "可选",
+    "copyFrom": "基于",
+    "copyFromHint": "将该角色的权限复制到新角色，之后可以修改。",
+    "copyFromNone": "空角色",
+    "copyFromOption_one": "{{name}}（{{count}} 项权限）",
+    "copyFromOption_other": "{{name}}（{{count}} 项权限）",
+    "mfa": "要求双重验证登录",
+    "mfaHint": "拥有此角色的用户登录时需确认发送到邮箱的验证码。",
+    "finalNote": "在你允许之前，新角色不会开放任何应用。",
+    "submit": "创建角色",
+    "created": "已创建 {{name}}。现在选择它可以打开的应用。",
+    "createdCopied": "已创建 {{name}}，并复制了 {{source}} 的权限",
+    "createdCopyFailed": "已创建 {{name}}，但无法复制其权限",
+    "errors": {
+      "nameRequired": "请输入角色名称。",
+      "tooLong": "内容过长。",
+      "nameTaken": "已存在同名角色，请换一个名称。"
+    }
+  },
+  "detail": {
+    "back": "角色",
+    "tabsLabel": "角色分区",
+    "createSimilar": "创建类似角色",
+    "tabs": {
+      "access": "应用访问",
+      "permissions": "权限",
+      "parent": "上级角色"
+    }
+  },
+  "notices": {
+    "system": {
+      "title": "系统角色（只读）",
+      "description": "系统角色随每家餐厅提供，无法在此修改。使用“创建类似角色”制作你自己的版本。"
+    },
+    "readOnly": "你可以查看此角色，但不能修改。",
+    "noApp": {
+      "title": "该角色不开放任何应用",
+      "description": "只有此角色的用户可以登录，但只会看到“没有应用”。请在“应用访问”中至少允许一个应用。"
+    },
+    "heldByMe": "你拥有此角色。保存后你将被退出登录，以应用新的权限。"
+  },
+  "editor": {
+    "saved": "已保存 {{name}} 的权限",
+    "unsaved_one": "{{count}} 项未保存的更改",
+    "unsaved_other": "{{count}} 项未保存的更改",
+    "discard": "放弃",
+    "save": "保存更改",
+    "saving": "正在保存…",
+    "confirm": {
+      "title": "保存对 {{name}} 的更改？",
+      "description": "角色的权限将被替换为以下内容。",
+      "cancel": "继续编辑",
+      "added_one": "新增 {{count}} 项",
+      "added_other": "新增 {{count}} 项",
+      "removed_one": "移除 {{count}} 项",
+      "removed_other": "移除 {{count}} 项",
+      "changed_one": "更改 {{count}} 项",
+      "changed_other": "更改 {{count}} 项",
+      "signOutOthers": "拥有此角色的所有人都需要重新登录。",
+      "signOutSelf": "你拥有此角色：你将被退出并需要重新登录。"
+    }
+  },
+  "access": {
+    "title": "应用访问",
+    "description": "拥有此角色的人可以打开哪些应用？",
+    "note": "打开应用也是一项普通权限（app.restaurant.access、app.pos.access、app.kds.access）。"
+  },
+  "permissions": {
+    "title": "权限",
+    "descriptionEdit": "点击方框以授予或移除某项操作。虚线方框来自上级角色。",
+    "descriptionView": "拥有此角色的人可以做什么。",
+    "search": "搜索权限",
+    "advanced": "高级",
+    "advancedHint": "同时允许“禁止”（优先于任何其他角色）",
+    "noResults": "没有与搜索匹配的权限。"
+  },
+  "parent": {
+    "title": "上级角色",
+    "description": "该角色还会获得上级角色的全部权限。",
+    "label": "上级角色",
+    "none": "无上级角色",
+    "noneHint": "该角色只使用自己的权限。",
+    "inheritsCount_one": "继承 {{count}} 项权限",
+    "inheritsCount_other": "继承 {{count}} 项权限",
+    "open": "打开 {{name}}",
+    "save": "保存上级角色",
+    "saved": "现在继承自 {{name}}",
+    "removed": "已移除上级角色",
+    "signOutNote": "更改上级角色会改变权限：拥有此角色的人需要重新登录。"
+  }
+}

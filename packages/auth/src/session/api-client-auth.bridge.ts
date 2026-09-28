@@ -49,6 +49,12 @@ const ACCESS_TOKEN_EXCLUDED_PATHS =
     "/auth/refresh",
 
     /*
+     * Public: opened from the email link
+     * (Email Verification v1.3 §2).
+     */
+    "/auth/verify-email",
+
+    /*
      * MFA uses challenge_token explicitly.
      */
     "/security/mfa/verify",
@@ -238,21 +244,31 @@ export const AUTH_API_CLIENT_BRIDGE:
     },
 
     /*
-     * 401 + SEC_SESSION_REVOKED:
-     * the Backend ended this session (e.g.
-     * logout-all from another device).
-     * A refresh can never succeed.
+     * 401 that a refresh can never fix:
+     *
+     * SEC_SESSION_REVOKED — the Backend ended
+     * this session (e.g. logout-all from
+     * another device).
+     *
+     * AUTHORIZATION_CHANGED — the user's roles
+     * or permissions changed; the old token is
+     * no longer valid and they must sign in
+     * again (App Access Contract v1.2 §1).
      */
     isTerminalAuthError(
       error,
     ) {
       return (
         error.code ===
-        "SEC_SESSION_REVOKED"
+          "SEC_SESSION_REVOKED" ||
+        error.code ===
+          "AUTHORIZATION_CHANGED"
       );
     },
 
-    onAuthenticationFailure() {
+    onAuthenticationFailure(
+      error,
+    ) {
       clearPendingMfaChallenge();
 
       clearAuthSession();
@@ -265,6 +281,12 @@ export const AUTH_API_CLIENT_BRIDGE:
       redirectToLogin({
         returnTo:
           getCurrentReturnTo(),
+
+        reason:
+          error?.code ===
+          "AUTHORIZATION_CHANGED"
+            ? "authorization-changed"
+            : null,
       });
     },
   };

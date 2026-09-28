@@ -1,0 +1,98 @@
+{
+  "modules": {
+    "APP": "Anwendungen",
+    "ORG": "Organisation",
+    "SEC": "Benutzer und Sicherheit",
+    "INV": "Lager",
+    "UOM": "Maßeinheiten",
+    "POS": "Kasse",
+    "KDS": "Küchenanzeige",
+    "HR": "Personal",
+    "RPT": "Berichte"
+  },
+  "resources": {
+    "org.restaurant": "Restaurantprofil",
+    "org.branch": "Filialen",
+    "sec.user": "Benutzer",
+    "sec.scope": "Rollenzuweisungen",
+    "sec.permission": "Rollen- und Berechtigungsliste",
+    "sec.role": "Rollen",
+    "sec.session": "Anmeldesitzungen",
+    "inv.warehouse": "Lager",
+    "inv.warehouse_supply_link": "Lager-Lieferbeziehungen",
+    "inv.movement": "Lagerbewegungen",
+    "inv.balance": "Lagerbestände",
+    "inv.item": "Lagerartikel",
+    "inv.transfer": "Umlagerungen",
+    "inv.count": "Inventuren",
+    "uom.unit": "Einheiten",
+    "uom.conversion": "Einheitenumrechnungen",
+    "pos.sale": "Verkäufe",
+    "pos.payment": "Zahlungen",
+    "pos.refund": "Erstattungen",
+    "pos.shift": "Schichten"
+  },
+  "resourceHints": {
+    "sec.scope": "Wer welche Rolle hat, und wo",
+    "sec.permission": "Rollen, Berechtigungsliste und endgültige Berechtigungen eines Benutzers sehen",
+    "inv.balance": "Bestand je Artikel und Lager",
+    "inv.warehouse_supply_link": "Welches Lager welches beliefert"
+  },
+  "actions": {
+    "view": "Ansehen",
+    "create": "Hinzufügen",
+    "update": "Bearbeiten",
+    "delete": "Löschen",
+    "freeze": "Sperren",
+    "unfreeze": "Entsperren",
+    "revoke": "Entziehen",
+    "assign": "Zuweisen",
+    "approve": "Genehmigen",
+    "manage": "Verwalten",
+    "export": "Exportieren",
+    "void": "Stornieren",
+    "configure": "Konfigurieren",
+    "access": "Zugriff"
+  },
+  "apps": {
+    "restaurant": {
+      "title": "Restaurant",
+      "description": "Verwaltung: Einstellungen, Personal, Lager"
+    },
+    "pos": {
+      "title": "Kasse",
+      "description": "Bestellungen und Zahlungen"
+    },
+    "kds": {
+      "title": "Küchenanzeige",
+      "description": "Bestellungen auf dem Küchenbildschirm"
+    }
+  },
+  "appStatus": {
+    "allow": "Kann öffnen",
+    "deny": "Gesperrt",
+    "none": "Kein Zugriff",
+    "inherited": "Kann öffnen (von der übergeordneten Rolle)",
+    "noApp": "Öffnet keine App",
+    "fromParent": "Apps von übergeordneter Rolle"
+  },
+  "matrix": {
+    "resource": "Bereich",
+    "extraColumn": "Weitere Aktionen",
+    "allow": "Erlaubt",
+    "deny": "Verweigert",
+    "none": "Nicht vergeben",
+    "inherited": "Von der übergeordneten Rolle",
+    "selectAll": "Alles in diesem Abschnitt auswählen",
+    "count": "{{on}} von {{total}}"
+  },
+  "sections": {
+    "apps": "Apps, die geöffnet werden können",
+    "actions": "Was erlaubt ist"
+  },
+  "show": {
+    "label": "Anzeigen",
+    "granted": "Nur vergebene",
+    "all": "Alle Berechtigungen"
+  }
+}

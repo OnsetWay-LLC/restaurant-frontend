@@ -6,6 +6,10 @@ import {
   Outlet,
 } from "react-router-dom";
 
+import {
+  MustChangePasswordBanner,
+} from "@onsetway/auth";
+
 import type {
   BranchOption,
   LanguageOption,
@@ -279,6 +283,12 @@ onThemeChange={
             md:p-6
           "
         >
+          {/* Initial password reminder
+              (must_change_password, v1.2 §4) */}
+          <MustChangePasswordBanner
+            className="mb-5"
+          />
+
           <Outlet />
         </main>
       </div>

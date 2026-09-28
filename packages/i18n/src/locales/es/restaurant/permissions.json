@@ -1,0 +1,98 @@
+{
+  "modules": {
+    "APP": "Aplicaciones",
+    "ORG": "Organización",
+    "SEC": "Usuarios y seguridad",
+    "INV": "Inventario",
+    "UOM": "Unidades de medida",
+    "POS": "Punto de venta",
+    "KDS": "Pantalla de cocina",
+    "HR": "Personal",
+    "RPT": "Informes"
+  },
+  "resources": {
+    "org.restaurant": "Perfil del restaurante",
+    "org.branch": "Sucursales",
+    "sec.user": "Usuarios",
+    "sec.scope": "Asignaciones de roles",
+    "sec.permission": "Lista de roles y permisos",
+    "sec.role": "Roles",
+    "sec.session": "Sesiones",
+    "inv.warehouse": "Almacenes",
+    "inv.warehouse_supply_link": "Enlaces de suministro",
+    "inv.movement": "Movimientos de stock",
+    "inv.balance": "Saldos de stock",
+    "inv.item": "Artículos",
+    "inv.transfer": "Traspasos",
+    "inv.count": "Recuentos",
+    "uom.unit": "Unidades",
+    "uom.conversion": "Conversiones de unidades",
+    "pos.sale": "Ventas",
+    "pos.payment": "Pagos",
+    "pos.refund": "Reembolsos",
+    "pos.shift": "Turnos"
+  },
+  "resourceHints": {
+    "sec.scope": "Quién tiene qué rol y dónde",
+    "sec.permission": "Ver roles, la lista de permisos y los permisos finales de un usuario",
+    "inv.balance": "Cantidad disponible por artículo y almacén",
+    "inv.warehouse_supply_link": "Qué almacén abastece a cuál"
+  },
+  "actions": {
+    "view": "Ver",
+    "create": "Añadir",
+    "update": "Editar",
+    "delete": "Eliminar",
+    "freeze": "Congelar",
+    "unfreeze": "Descongelar",
+    "revoke": "Revocar",
+    "assign": "Asignar",
+    "approve": "Aprobar",
+    "manage": "Gestionar",
+    "export": "Exportar",
+    "void": "Anular",
+    "configure": "Configurar",
+    "access": "Acceso"
+  },
+  "apps": {
+    "restaurant": {
+      "title": "Restaurante",
+      "description": "Gestión: ajustes, personal, inventario"
+    },
+    "pos": {
+      "title": "Punto de venta",
+      "description": "Pedidos y cobros"
+    },
+    "kds": {
+      "title": "Pantalla de cocina",
+      "description": "Pedidos en la pantalla de cocina"
+    }
+  },
+  "appStatus": {
+    "allow": "Puede abrir",
+    "deny": "Bloqueado",
+    "none": "Sin acceso",
+    "inherited": "Puede abrir (del rol padre)",
+    "noApp": "No abre ninguna app",
+    "fromParent": "Apps del rol padre"
+  },
+  "matrix": {
+    "resource": "Elemento",
+    "extraColumn": "Otras acciones",
+    "allow": "Permitido",
+    "deny": "Denegado",
+    "none": "No concedido",
+    "inherited": "Del rol padre",
+    "selectAll": "Seleccionar todo en esta sección",
+    "count": "{{on}} de {{total}}"
+  },
+  "sections": {
+    "apps": "Apps que puede abrir",
+    "actions": "Qué puede hacer"
+  },
+  "show": {
+    "label": "Mostrar",
+    "granted": "Solo concedidos",
+    "all": "Todos los permisos"
+  }
+}

@@ -31,3 +31,10 @@ export type {
   InputVariantProps,
   TextareaVariantProps,
 } from "./input.variants";
+export {
+  PasswordInput,
+} from "./PasswordInput";
+
+export type {
+  PasswordInputProps,
+} from "./PasswordInput";

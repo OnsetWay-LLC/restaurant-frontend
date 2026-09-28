@@ -35,3 +35,6 @@ export * from "./sidebar-backdrop";
 export * from "./breadcrumbs";
 
 export * from "./nav-section";
+export * from "./status-icon";
+
+export * from "./permission-matrix";

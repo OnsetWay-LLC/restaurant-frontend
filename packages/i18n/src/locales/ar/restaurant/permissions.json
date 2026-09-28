@@ -1,0 +1,98 @@
+{
+  "modules": {
+    "APP": "التطبيقات",
+    "ORG": "المؤسسة",
+    "SEC": "المستخدمون والأمان",
+    "INV": "المخزون",
+    "UOM": "وحدات القياس",
+    "POS": "نقطة البيع",
+    "KDS": "شاشة المطبخ",
+    "HR": "الموظفون",
+    "RPT": "التقارير"
+  },
+  "resources": {
+    "org.restaurant": "ملف المطعم",
+    "org.branch": "الفروع",
+    "sec.user": "المستخدمون",
+    "sec.scope": "تعيين الأدوار",
+    "sec.permission": "قائمة الأدوار والصلاحيات",
+    "sec.role": "الأدوار",
+    "sec.session": "جلسات الدخول",
+    "inv.warehouse": "المستودعات",
+    "inv.warehouse_supply_link": "روابط توريد المستودعات",
+    "inv.movement": "حركات المخزون",
+    "inv.balance": "أرصدة المخزون",
+    "inv.item": "أصناف المخزون",
+    "inv.transfer": "التحويلات",
+    "inv.count": "الجرد",
+    "uom.unit": "الوحدات",
+    "uom.conversion": "تحويلات الوحدات",
+    "pos.sale": "المبيعات",
+    "pos.payment": "المدفوعات",
+    "pos.refund": "المرتجعات",
+    "pos.shift": "الورديات"
+  },
+  "resourceHints": {
+    "sec.scope": "من لديه أي دور، وأين",
+    "sec.permission": "عرض الأدوار وقائمة الصلاحيات والصلاحيات الفعلية للمستخدم",
+    "inv.balance": "الكمية المتوفرة لكل صنف في كل مستودع",
+    "inv.warehouse_supply_link": "أي مستودع يورّد لأي مستودع"
+  },
+  "actions": {
+    "view": "عرض",
+    "create": "إضافة",
+    "update": "تعديل",
+    "delete": "حذف",
+    "freeze": "تجميد",
+    "unfreeze": "فك التجميد",
+    "revoke": "سحب",
+    "assign": "تعيين",
+    "approve": "موافقة",
+    "manage": "إدارة",
+    "export": "تصدير",
+    "void": "إلغاء",
+    "configure": "إعداد",
+    "access": "دخول"
+  },
+  "apps": {
+    "restaurant": {
+      "title": "تطبيق المطعم",
+      "description": "الإدارة: الإعدادات والموظفون والمخزون"
+    },
+    "pos": {
+      "title": "نقطة البيع",
+      "description": "استقبال الطلبات والدفع"
+    },
+    "kds": {
+      "title": "شاشة المطبخ",
+      "description": "الطلبات على شاشة المطبخ"
+    }
+  },
+  "appStatus": {
+    "allow": "يستطيع الدخول",
+    "deny": "ممنوع",
+    "none": "لا يوجد وصول",
+    "inherited": "يستطيع الدخول (من الدور الأب)",
+    "noApp": "لا يفتح أي تطبيق",
+    "fromParent": "التطبيقات من الدور الأب"
+  },
+  "matrix": {
+    "resource": "العنصر",
+    "extraColumn": "إجراءات أخرى",
+    "allow": "مسموح",
+    "deny": "ممنوع",
+    "none": "غير ممنوح",
+    "inherited": "من الدور الأب",
+    "selectAll": "اختيار الكل في هذا القسم",
+    "count": "{{on}} من {{total}}"
+  },
+  "sections": {
+    "apps": "التطبيقات التي يستطيع فتحها",
+    "actions": "ما يستطيع فعله"
+  },
+  "show": {
+    "label": "عرض",
+    "granted": "الممنوحة فقط",
+    "all": "كل الصلاحيات"
+  }
+}

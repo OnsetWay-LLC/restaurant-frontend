@@ -10,3 +10,6 @@ export {
 export {
   MfaVerifyPage,
 } from "./MfaVerifyPage";
+export {
+  VerifyEmailPage,
+} from "./VerifyEmailPage";

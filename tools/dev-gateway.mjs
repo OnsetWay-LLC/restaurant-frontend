@@ -213,6 +213,7 @@ function resolveTarget(
    * /login
    * /forgot-password
    * /reset-password
+   * /verify-email
    * /mfa
    * /apps
    * platform assets
@@ -324,6 +325,7 @@ server.listen(
         "/login               → platform-web :5173",
         "/forgot-password     → platform-web :5173",
         "/reset-password      → platform-web :5173",
+        "/verify-email        → platform-web :5173",
         "/mfa                 → platform-web :5173",
         "/apps                → platform-web :5173",
         "/apps/restaurant/*   → restaurant-web :5174",

@@ -94,9 +94,40 @@ export function sanitizeReturnTo(
  * LOGIN URL
  * ==========================================
  */
+/*
+ * Why the user was sent to /login (shown
+ * as a message there).
+ *
+ * authorization-changed: 401
+ * AUTHORIZATION_CHANGED — roles or
+ * permissions changed, sign in again
+ * (App Access Contract v1.2 §1).
+ */
+export type LoginReason =
+  "authorization-changed";
+
+export const LOGIN_REASONS: readonly LoginReason[] = [
+  "authorization-changed",
+];
+
+export function parseLoginReason(
+  value:
+    string
+    | null,
+): LoginReason | null {
+  return LOGIN_REASONS.includes(
+    value as LoginReason,
+  )
+    ? (value as LoginReason)
+    : null;
+}
+
 export function buildLoginUrl(
   returnTo?:
     string
+    | null,
+  reason?:
+    LoginReason
     | null,
 ): string {
   const safe =
@@ -104,15 +135,33 @@ export function buildLoginUrl(
       returnTo,
     );
 
+  const params =
+    new URLSearchParams();
+
   if (
-    !safe ||
-    safe ===
+    safe &&
+    safe !==
       DEFAULT_DESTINATION
   ) {
-    return "/login";
+    params.set(
+      "returnTo",
+      safe,
+    );
   }
 
-  return `/login?returnTo=${encodeURIComponent(safe)}`;
+  if (reason) {
+    params.set(
+      "reason",
+      reason,
+    );
+  }
+
+  const query =
+    params.toString();
+
+  return query
+    ? `/login?${query}`
+    : "/login";
 }
 
 /*

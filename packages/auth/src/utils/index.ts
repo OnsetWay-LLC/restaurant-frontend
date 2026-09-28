@@ -1,6 +1,8 @@
 export {
   PASSWORD_MIN_LENGTH,
+  generatePassword,
   getPasswordRequirementChecks,
+  isPasswordPolicyMet,
   passwordLowercasePattern,
   passwordNumberPattern,
   passwordSpecialCharacterPattern,

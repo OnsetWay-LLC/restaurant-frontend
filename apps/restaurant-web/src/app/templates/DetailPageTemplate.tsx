@@ -64,6 +64,12 @@ export interface DetailPageTemplateProps {
 
   header: Omit<DetailHeaderProps, "back" | "isLoading">;
 
+  /*
+   * Shown under the header on every tab
+   * (e.g. "email not verified", "locked").
+   */
+  notices?: ReactNode;
+
   tabs: DetailTab[];
 
   tabsLabel: string;
@@ -85,6 +91,7 @@ export function DetailPageTemplate({
   onRetry,
   back,
   header,
+  notices,
   tabs,
   tabsLabel,
 }: DetailPageTemplateProps) {
@@ -187,6 +194,9 @@ export function DetailPageTemplate({
           "loading"
         }
       />
+
+      {status === "ready" &&
+        notices}
 
       {status === "ready" &&
         activeTab && (

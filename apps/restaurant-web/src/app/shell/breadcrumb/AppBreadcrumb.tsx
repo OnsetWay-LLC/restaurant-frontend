@@ -12,6 +12,11 @@ import {
 
 export interface BreadcrumbItem {
   labelKey: string;
+  /*
+   * Already-translated text that wins over
+   * labelKey (e.g. a user's name).
+   */
+  label?: string;
   path?: string;
 }
 
@@ -49,9 +54,11 @@ export function AppBreadcrumb({
       compact
       items={items.map(
         (item) => ({
-          label: t(
-            item.labelKey,
-          ),
+          label:
+            item.label ??
+            t(
+              item.labelKey,
+            ),
           href: item.path,
         }),
       )}

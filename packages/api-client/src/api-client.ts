@@ -268,12 +268,17 @@ function installResponseInterceptor(client: AxiosInstance): void {
        * session now instead of spending a
        * request on /auth/refresh.
        */
+      const terminalError =
+        toApiError(error);
+
       if (
         authBridge?.isTerminalAuthError?.(
-          toApiError(error),
+          terminalError,
         )
       ) {
-        authBridge.onAuthenticationFailure();
+        authBridge.onAuthenticationFailure(
+          terminalError,
+        );
 
         return Promise.reject(error);
       }

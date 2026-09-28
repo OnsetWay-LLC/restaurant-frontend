@@ -1,0 +1,122 @@
+{
+  "list": {
+    "title": "Rollen und Berechtigungen",
+    "description": "Eine Rolle ist eine Sammlung von Berechtigungen. Weisen Sie Rollen im Benutzerprofil zu.",
+    "create": "Neue Rolle",
+    "search": "Nach Rollenname suchen",
+    "kind": {
+      "label": "Rollentyp",
+      "all": "Alle",
+      "system": "System",
+      "custom": "Eigene"
+    },
+    "empty": {
+      "title": "Noch keine Rollen",
+      "description": "Erstellen Sie eine Rolle und legen Sie fest, was sie öffnen und tun darf."
+    },
+    "permissionsCount_one": "{{count}} Berechtigung",
+    "permissionsCount_other": "{{count}} Berechtigungen",
+    "inheritsFrom": "Erbt von {{name}}"
+  },
+  "badges": {
+    "system": "System",
+    "inactive": "Inaktiv",
+    "mfa": "2FA erforderlich"
+  },
+  "create": {
+    "title": "Neue Rolle",
+    "description": "Benennen Sie die Rolle. Apps und Berechtigungen wählen Sie danach.",
+    "name": "Rollenname",
+    "namePlaceholder": "Schichtleitung",
+    "descriptionLabel": "Beschreibung",
+    "optional": "optional",
+    "copyFrom": "Beginnen mit",
+    "copyFromHint": "Kopiert die Berechtigungen dieser Rolle. Sie können sie danach ändern.",
+    "copyFromNone": "Leere Rolle",
+    "copyFromOption_one": "{{name}} ({{count}} Berechtigung)",
+    "copyFromOption_other": "{{name}} ({{count}} Berechtigungen)",
+    "mfa": "Zwei-Faktor-Anmeldung verlangen",
+    "mfaHint": "Benutzer mit dieser Rolle bestätigen bei der Anmeldung einen Code per E-Mail.",
+    "finalNote": "Eine neue Rolle öffnet keine App, bis Sie eine erlauben.",
+    "submit": "Rolle erstellen",
+    "created": "{{name}} erstellt. Wählen Sie jetzt, was sie öffnen darf.",
+    "createdCopied": "{{name}} mit den Berechtigungen von {{source}} erstellt",
+    "createdCopyFailed": "{{name}} wurde erstellt, aber die Berechtigungen konnten nicht kopiert werden",
+    "errors": {
+      "nameRequired": "Geben Sie den Rollennamen ein.",
+      "tooLong": "Das ist zu lang.",
+      "nameTaken": "Eine Rolle mit diesem Namen gibt es schon. Wählen Sie einen anderen Namen."
+    }
+  },
+  "detail": {
+    "back": "Rollen",
+    "tabsLabel": "Rollenbereiche",
+    "createSimilar": "Ähnliche Rolle erstellen",
+    "tabs": {
+      "access": "App-Zugriff",
+      "permissions": "Berechtigungen",
+      "parent": "Übergeordnete Rolle"
+    }
+  },
+  "notices": {
+    "system": {
+      "title": "Systemrolle – nur Ansicht",
+      "description": "Systemrollen gehören zu jedem Restaurant und können hier nicht geändert werden. Mit \"Ähnliche Rolle erstellen\" machen Sie Ihre eigene Version."
+    },
+    "readOnly": "Sie können diese Rolle ansehen, aber nicht ändern.",
+    "noApp": {
+      "title": "Diese Rolle öffnet keine App",
+      "description": "Benutzer nur mit dieser Rolle können sich anmelden, sehen aber \"Keine Anwendungen\". Erlauben Sie unter App-Zugriff mindestens eine App."
+    },
+    "heldByMe": "Sie haben diese Rolle. Beim Speichern werden Sie abgemeldet, damit Ihr neuer Zugriff gilt."
+  },
+  "editor": {
+    "saved": "Berechtigungen von {{name}} gespeichert",
+    "unsaved_one": "{{count}} ungespeicherte Änderung",
+    "unsaved_other": "{{count}} ungespeicherte Änderungen",
+    "discard": "Verwerfen",
+    "save": "Änderungen speichern",
+    "saving": "Wird gespeichert…",
+    "confirm": {
+      "title": "Änderungen an {{name}} speichern?",
+      "description": "Die Berechtigungen der Rolle werden durch die folgenden ersetzt.",
+      "cancel": "Weiter bearbeiten",
+      "added_one": "{{count}} hinzugefügt",
+      "added_other": "{{count}} hinzugefügt",
+      "removed_one": "{{count}} entfernt",
+      "removed_other": "{{count}} entfernt",
+      "changed_one": "{{count}} geändert",
+      "changed_other": "{{count}} geändert",
+      "signOutOthers": "Alle mit dieser Rolle müssen sich erneut anmelden.",
+      "signOutSelf": "Sie haben diese Rolle: Sie werden abgemeldet und müssen sich erneut anmelden."
+    }
+  },
+  "access": {
+    "title": "App-Zugriff",
+    "description": "Welche Apps dürfen Personen mit dieser Rolle öffnen?",
+    "note": "Das Öffnen einer App ist eine normale Berechtigung (app.restaurant.access, app.pos.access, app.kds.access)."
+  },
+  "permissions": {
+    "title": "Berechtigungen",
+    "descriptionEdit": "Klicken Sie auf ein Feld, um eine Aktion zu erlauben oder zu entfernen. Gestrichelte Felder kommen von der übergeordneten Rolle.",
+    "descriptionView": "Was Personen mit dieser Rolle tun dürfen.",
+    "search": "Berechtigungen suchen",
+    "advanced": "Erweitert",
+    "advancedHint": "Auch \"Verweigert\" erlauben (schlägt jede andere Rolle)",
+    "noResults": "Keine Berechtigungen passen zur Suche."
+  },
+  "parent": {
+    "title": "Übergeordnete Rolle",
+    "description": "Diese Rolle erhält zusätzlich alle Berechtigungen der übergeordneten Rolle.",
+    "label": "Übergeordnete Rolle",
+    "none": "Keine übergeordnete Rolle",
+    "noneHint": "Diese Rolle nutzt nur ihre eigenen Berechtigungen.",
+    "inheritsCount_one": "Erbt {{count}} Berechtigung",
+    "inheritsCount_other": "Erbt {{count}} Berechtigungen",
+    "open": "{{name}} öffnen",
+    "save": "Übergeordnete Rolle speichern",
+    "saved": "Erbt jetzt von {{name}}",
+    "removed": "Übergeordnete Rolle entfernt",
+    "signOutNote": "Eine neue übergeordnete Rolle ändert den Zugriff: Personen mit dieser Rolle müssen sich erneut anmelden."
+  }
+}

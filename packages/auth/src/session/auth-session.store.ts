@@ -1,5 +1,6 @@
 import type {
   AuthSession,
+  AuthUser,
 } from "../types";
 
 /*
@@ -416,4 +417,30 @@ export function subscribeAuthSession(
       listener,
     );
   };
+}
+/*
+ * ==========================================
+ * UPDATE SIGNED-IN USER
+ * ==========================================
+ *
+ * Patch the stored user without a new
+ * sign-in, e.g. mustChangePassword → false
+ * after a successful change-password.
+ */
+export function updateAuthUser(
+  patch:
+    Partial<AuthUser>,
+): void {
+  if (!currentSession) {
+    return;
+  }
+
+  setAuthSession({
+    ...currentSession,
+
+    user: {
+      ...currentSession.user,
+      ...patch,
+    },
+  });
 }

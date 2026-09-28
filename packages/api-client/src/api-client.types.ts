@@ -77,7 +77,10 @@ export interface ApiClientAuthBridge {
    * failure.
    */
   onAuthenticationFailure:
-    () =>
+    (
+      error?:
+        ApiError,
+    ) =>
       void;
 
   /*

@@ -1,5 +1,10 @@
 import {
+  storeLoginReason,
+} from "./login-reason";
+
+import {
   buildLoginUrl,
+  type LoginReason,
 } from "./return-to";
 
 /*
@@ -17,6 +22,10 @@ export function redirectToLogin(
   options: {
     returnTo?:
       string
+      | null;
+
+    reason?:
+      LoginReason
       | null;
   } = {},
 ): void {
@@ -37,9 +46,16 @@ export function redirectToLogin(
     return;
   }
 
+  if (options.reason) {
+    storeLoginReason(
+      options.reason,
+    );
+  }
+
   window.location.replace(
     buildLoginUrl(
       options.returnTo,
+      options.reason,
     ),
   );
 }

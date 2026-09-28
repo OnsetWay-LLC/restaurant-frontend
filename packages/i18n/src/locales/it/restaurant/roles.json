@@ -1,0 +1,122 @@
+{
+  "list": {
+    "title": "Ruoli e permessi",
+    "description": "Un ruolo è un insieme di permessi. Assegna i ruoli dal profilo degli utenti.",
+    "create": "Nuovo ruolo",
+    "search": "Cerca per nome del ruolo",
+    "kind": {
+      "label": "Tipo di ruolo",
+      "all": "Tutti",
+      "system": "Di sistema",
+      "custom": "Personalizzati"
+    },
+    "empty": {
+      "title": "Ancora nessun ruolo",
+      "description": "Crea un ruolo e scegli cosa può aprire e fare."
+    },
+    "permissionsCount_one": "{{count}} permesso",
+    "permissionsCount_other": "{{count}} permessi",
+    "inheritsFrom": "Eredita da {{name}}"
+  },
+  "badges": {
+    "system": "Di sistema",
+    "inactive": "Inattivo",
+    "mfa": "2FA obbligatoria"
+  },
+  "create": {
+    "title": "Nuovo ruolo",
+    "description": "Dai un nome al ruolo. Poi sceglierai app e permessi.",
+    "name": "Nome del ruolo",
+    "namePlaceholder": "Responsabile di sala",
+    "descriptionLabel": "Descrizione",
+    "optional": "facoltativo",
+    "copyFrom": "Parti da",
+    "copyFromHint": "Copia i permessi di quel ruolo nel nuovo. Potrai modificarli dopo.",
+    "copyFromNone": "Un ruolo vuoto",
+    "copyFromOption_one": "{{name}} ({{count}} permesso)",
+    "copyFromOption_other": "{{name}} ({{count}} permessi)",
+    "mfa": "Richiedi l'accesso in due passaggi",
+    "mfaHint": "Chi ha questo ruolo confermerà un codice inviato via email all'accesso.",
+    "finalNote": "Un nuovo ruolo non apre nessuna app finché non ne consenti una.",
+    "submit": "Crea ruolo",
+    "created": "{{name}} creato. Ora scegli cosa può aprire.",
+    "createdCopied": "{{name}} creato con i permessi di {{source}}",
+    "createdCopyFailed": "{{name}} è stato creato, ma non è stato possibile copiarne i permessi",
+    "errors": {
+      "nameRequired": "Inserisci il nome del ruolo.",
+      "tooLong": "Il testo è troppo lungo.",
+      "nameTaken": "Esiste già un ruolo con questo nome. Scegline un altro."
+    }
+  },
+  "detail": {
+    "back": "Ruoli",
+    "tabsLabel": "Sezioni del ruolo",
+    "createSimilar": "Crea un ruolo simile",
+    "tabs": {
+      "access": "Accesso alle app",
+      "permissions": "Permessi",
+      "parent": "Ruolo padre"
+    }
+  },
+  "notices": {
+    "system": {
+      "title": "Ruolo di sistema: sola lettura",
+      "description": "I ruoli di sistema sono inclusi in ogni ristorante e non si possono modificare qui. Usa \"Crea un ruolo simile\" per una tua versione."
+    },
+    "readOnly": "Puoi vedere questo ruolo ma non modificarlo.",
+    "noApp": {
+      "title": "Questo ruolo non apre nessuna app",
+      "description": "Chi ha solo questo ruolo potrà accedere ma vedrà \"Nessuna applicazione\". Consenti almeno un'app in Accesso alle app."
+    },
+    "heldByMe": "Hai questo ruolo. Salvando verrai disconnesso per applicare i nuovi accessi."
+  },
+  "editor": {
+    "saved": "Permessi di {{name}} salvati",
+    "unsaved_one": "{{count}} modifica non salvata",
+    "unsaved_other": "{{count}} modifiche non salvate",
+    "discard": "Annulla",
+    "save": "Salva modifiche",
+    "saving": "Salvataggio…",
+    "confirm": {
+      "title": "Salvare le modifiche a {{name}}?",
+      "description": "I permessi del ruolo verranno sostituiti con quelli qui sotto.",
+      "cancel": "Continua a modificare",
+      "added_one": "{{count}} aggiunto",
+      "added_other": "{{count}} aggiunti",
+      "removed_one": "{{count}} rimosso",
+      "removed_other": "{{count}} rimossi",
+      "changed_one": "{{count}} modificato",
+      "changed_other": "{{count}} modificati",
+      "signOutOthers": "Tutti quelli con questo ruolo dovranno accedere di nuovo.",
+      "signOutSelf": "Hai questo ruolo: verrai disconnesso e dovrai accedere di nuovo."
+    }
+  },
+  "access": {
+    "title": "Accesso alle app",
+    "description": "Quali app possono aprire le persone con questo ruolo?",
+    "note": "Aprire un'app è un permesso come gli altri (app.restaurant.access, app.pos.access, app.kds.access)."
+  },
+  "permissions": {
+    "title": "Permessi",
+    "descriptionEdit": "Fai clic su una casella per concedere o togliere un'azione. Le caselle tratteggiate vengono dal ruolo padre.",
+    "descriptionView": "Cosa possono fare le persone con questo ruolo.",
+    "search": "Cerca permessi",
+    "advanced": "Avanzate",
+    "advancedHint": "Consenti anche \"Negato\" (prevale su ogni altro ruolo)",
+    "noResults": "Nessun permesso corrisponde alla ricerca."
+  },
+  "parent": {
+    "title": "Ruolo padre",
+    "description": "Questo ruolo riceve anche tutti i permessi del ruolo padre.",
+    "label": "Ruolo padre",
+    "none": "Nessun ruolo padre",
+    "noneHint": "Questo ruolo usa solo i propri permessi.",
+    "inheritsCount_one": "Eredita {{count}} permesso",
+    "inheritsCount_other": "Eredita {{count}} permessi",
+    "open": "Apri {{name}}",
+    "save": "Salva ruolo padre",
+    "saved": "Ora eredita da {{name}}",
+    "removed": "Ruolo padre rimosso",
+    "signOutNote": "Cambiare il ruolo padre cambia gli accessi: chi ha questo ruolo dovrà accedere di nuovo."
+  }
+}

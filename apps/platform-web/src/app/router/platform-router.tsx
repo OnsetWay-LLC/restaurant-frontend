@@ -10,6 +10,7 @@ import {
   RedirectIfAuthenticated,
   RequireAuth,
   ResetPasswordPage,
+  VerifyEmailPage,
 } from "@onsetway/auth";
 
 import {
@@ -39,9 +40,10 @@ import {
  * ==========================================
  *
  * Public:
- *   /forgot-password, /reset-password
- *   (always reachable — a reset link may be
- *   opened on a shared, signed-in device)
+ *   /forgot-password, /reset-password,
+ *   /verify-email (always reachable — an
+ *   email link may be opened on a shared,
+ *   signed-in device)
  *
  * Guest only (signed in → /apps):
  *   /login, /mfa
@@ -106,6 +108,20 @@ export const platformRouter =
 
           element: (
             <ResetPasswordPage />
+          ),
+        },
+
+        /*
+         * Link from the "verify your email"
+         * message a new user receives
+         * (Email Verification v1.3 §2).
+         */
+        {
+          path:
+            "/verify-email",
+
+          element: (
+            <VerifyEmailPage />
           ),
         },
 

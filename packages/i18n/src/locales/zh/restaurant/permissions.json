@@ -1,0 +1,98 @@
+{
+  "modules": {
+    "APP": "应用",
+    "ORG": "组织",
+    "SEC": "用户与安全",
+    "INV": "库存",
+    "UOM": "计量单位",
+    "POS": "收银",
+    "KDS": "厨房显示",
+    "HR": "员工",
+    "RPT": "报表"
+  },
+  "resources": {
+    "org.restaurant": "餐厅资料",
+    "org.branch": "分店",
+    "sec.user": "用户",
+    "sec.scope": "角色分配",
+    "sec.permission": "角色与权限列表",
+    "sec.role": "角色",
+    "sec.session": "登录会话",
+    "inv.warehouse": "仓库",
+    "inv.warehouse_supply_link": "仓库供货关系",
+    "inv.movement": "库存流水",
+    "inv.balance": "库存余额",
+    "inv.item": "库存物品",
+    "inv.transfer": "调拨",
+    "inv.count": "盘点",
+    "uom.unit": "单位",
+    "uom.conversion": "单位换算",
+    "pos.sale": "销售",
+    "pos.payment": "付款",
+    "pos.refund": "退款",
+    "pos.shift": "班次"
+  },
+  "resourceHints": {
+    "sec.scope": "谁在哪里拥有哪个角色",
+    "sec.permission": "查看角色、权限列表和用户的最终权限",
+    "inv.balance": "每个物品在每个仓库的现有数量",
+    "inv.warehouse_supply_link": "哪个仓库为哪个仓库供货"
+  },
+  "actions": {
+    "view": "查看",
+    "create": "新增",
+    "update": "编辑",
+    "delete": "删除",
+    "freeze": "冻结",
+    "unfreeze": "解冻",
+    "revoke": "撤销",
+    "assign": "分配",
+    "approve": "审批",
+    "manage": "管理",
+    "export": "导出",
+    "void": "作废",
+    "configure": "配置",
+    "access": "访问"
+  },
+  "apps": {
+    "restaurant": {
+      "title": "餐厅管理",
+      "description": "后台：设置、员工、库存"
+    },
+    "pos": {
+      "title": "收银",
+      "description": "点单与收款"
+    },
+    "kds": {
+      "title": "厨房显示",
+      "description": "厨房屏幕上的订单"
+    }
+  },
+  "appStatus": {
+    "allow": "可以打开",
+    "deny": "已禁止",
+    "none": "无访问权限",
+    "inherited": "可以打开（来自上级角色）",
+    "noApp": "不开放任何应用",
+    "fromParent": "应用来自上级角色"
+  },
+  "matrix": {
+    "resource": "项目",
+    "extraColumn": "其他操作",
+    "allow": "允许",
+    "deny": "禁止",
+    "none": "未授予",
+    "inherited": "来自上级角色",
+    "selectAll": "全选本部分",
+    "count": "{{on}} / {{total}}"
+  },
+  "sections": {
+    "apps": "可打开的应用",
+    "actions": "可以做什么"
+  },
+  "show": {
+    "label": "显示",
+    "granted": "仅已授予",
+    "all": "全部权限"
+  }
+}

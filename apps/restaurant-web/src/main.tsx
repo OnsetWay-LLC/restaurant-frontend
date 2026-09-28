@@ -146,6 +146,9 @@ async function bootstrap() {
 
     initialNamespaces: [
       "restaurant/common",
+      "restaurant/users",
+      "restaurant/permissions",
+      "restaurant/roles",
       "validation",
       "errors",
     ],

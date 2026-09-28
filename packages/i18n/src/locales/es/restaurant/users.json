@@ -1,0 +1,259 @@
+{
+  "list": {
+    "title": "Usuarios",
+    "description": "Todas las personas que pueden iniciar sesión en las apps de tu restaurante y lo que pueden hacer.",
+    "searchPlaceholder": "Buscar por nombre, usuario, correo o teléfono",
+    "statusFilter": "Estado",
+    "status": {
+      "all": "Todos",
+      "active": "Activo",
+      "suspended": "Suspendido",
+      "terminated": "Dado de baja"
+    },
+    "columns": {
+      "user": "Usuario",
+      "contact": "Contacto",
+      "roles": "Roles",
+      "status": "Estado",
+      "lastLogin": "Último inicio de sesión"
+    },
+    "neverSignedIn": "Nunca ha iniciado sesión",
+    "noRoles": "Sin roles",
+    "moreRoles": "+{{count}}",
+    "add": "Añadir usuario",
+    "empty": {
+      "title": "Aún no hay usuarios",
+      "description": "Los usuarios que añadas aparecerán aquí."
+    },
+    "openProfile": "Abrir el perfil de {{name}}"
+  },
+  "status": {
+    "active": "Activo",
+    "suspended": "Suspendido",
+    "terminated": "Dado de baja",
+    "actions": {
+      "suspend": "Suspender",
+      "reactivate": "Reactivar",
+      "terminate": "Dar de baja la cuenta"
+    },
+    "dialogs": {
+      "suspend": {
+        "title": "¿Suspender a {{name}}?",
+        "description": "Se cerrará su sesión en todos los dispositivos de inmediato y no podrá iniciar sesión hasta que se reactive.",
+        "confirm": "Suspender"
+      },
+      "reactivate": {
+        "title": "¿Reactivar a {{name}}?",
+        "description": "Podrá volver a iniciar sesión con sus roles actuales.",
+        "confirm": "Reactivar"
+      },
+      "terminate": {
+        "title": "¿Dar de baja la cuenta de {{name}}?",
+        "description": "La cuenta se cierra de forma definitiva. Su historial se conserva, pero no podrá volver a iniciar sesión.",
+        "confirm": "Dar de baja la cuenta"
+      }
+    },
+    "success": {
+      "suspend": "{{name}} ha sido suspendido",
+      "reactivate": "{{name}} vuelve a estar activo",
+      "terminate": "Se ha dado de baja la cuenta de {{name}}"
+    },
+    "cancel": "Cancelar",
+    "saving": "Guardando…"
+  },
+  "profile": {
+    "back": "Usuarios",
+    "tabsLabel": "Secciones del usuario",
+    "tabs": {
+      "general": "Información general",
+      "roles": "Roles asignados",
+      "permissions": "Permisos efectivos"
+    },
+    "actions": {
+      "edit": "Editar",
+      "addRole": "Añadir rol",
+      "more": "Más acciones"
+    },
+    "warnings": {
+      "locked": {
+        "title": "Cuenta bloqueada hasta las {{time}}",
+        "description": "Demasiados intentos de inicio de sesión fallidos. Se desbloquea automáticamente."
+      },
+      "mustChangePassword": {
+        "title": "Aún usa la contraseña inicial"
+      },
+      "deactivated": {
+        "title": "Desactivada el {{date}}",
+        "description": "Motivo: {{reason}}"
+      },
+      "emailUnverified": {
+        "title": "Correo aún sin verificar",
+        "description": "No podrá iniciar sesión hasta abrir el enlace enviado a {{email}}. Cada enlace es válido 24 horas."
+      }
+    },
+    "badges": {
+      "mfa": "2FA activada"
+    },
+    "general": {
+      "contact": "Contacto",
+      "account": "Cuenta",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "username": "Nombre de usuario",
+      "defaultBranch": "Sucursal predeterminada",
+      "lastLogin": "Último inicio de sesión",
+      "created": "Creado",
+      "updated": "Última actualización",
+      "mfa": "Autenticación en dos pasos",
+      "mfaOn": "Activada",
+      "mfaOff": "Desactivada",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "unknownBranch": "Sucursal no disponible"
+    }
+  },
+  "roles": {
+    "title": "Roles asignados",
+    "description": "Qué puede hacer este usuario y dónde.",
+    "scope": {
+      "tenant": "Todo el restaurante",
+      "branch": "{{branch}}"
+    },
+    "since": "Desde el {{date}}",
+    "revokedOn": "Revocado el {{date}}",
+    "showHistory": "Mostrar roles revocados",
+    "revoke": "Revocar",
+    "revokeDialog": {
+      "title": "¿Revocar {{role}}?",
+      "descriptionTenant": "{{name}} perderá este rol en todo el restaurante.",
+      "descriptionBranch": "{{name}} perderá este rol en {{branch}}.",
+      "confirm": "Revocar rol"
+    },
+    "revoked": "Se revocó {{role}} a {{name}}",
+    "empty": {
+      "title": "Aún no hay roles",
+      "description": "Sin un rol, este usuario no puede abrir ninguna app. Añade uno para empezar."
+    },
+    "system": "Sistema",
+    "noApp": {
+      "title": "Este usuario aún no puede abrir ninguna app",
+      "description": "Ninguno de sus roles da acceso a una app. Añade un rol que abra una app o da acceso a su rol en Roles y permisos."
+    }
+  },
+  "assign": {
+    "title": "Añadir rol",
+    "description": "Asigna a {{name}} un rol: en todas partes o solo en algunas sucursales.",
+    "steps": {
+      "role": "Rol",
+      "scope": "Dónde",
+      "branches": "Sucursales"
+    },
+    "searchRoles": "Buscar roles",
+    "noRoles": "Ningún rol coincide con tu búsqueda.",
+    "rolesLocked": {
+      "title": "No se pueden mostrar los roles",
+      "description": "Tu cuenta no puede ver roles. Pide acceso a tu administrador."
+    },
+    "permissionsCount_one": "{{count}} permiso",
+    "permissionsCount_other": "{{count}} permisos",
+    "mfa": "2FA",
+    "system": "Sistema",
+    "scope": {
+      "tenant": "Todo el restaurante",
+      "tenantHint": "Todas las sucursales",
+      "branch": "Sucursales concretas",
+      "branchHint": "Elige una o varias"
+    },
+    "selectAll": "Seleccionar todas las sucursales",
+    "noBranches": "No hay sucursales activas disponibles.",
+    "submit": "Añadir rol",
+    "success": "Rol {{role}} asignado a {{name}}",
+    "errors": {
+      "roleRequired": "Elige un rol.",
+      "branchRequired": "Elige al menos una sucursal."
+    },
+    "apps": {
+      "restaurant": "Restaurante",
+      "pos": "TPV",
+      "kds": "Cocina",
+      "none": "No abre ninguna app"
+    },
+    "noAppWarning": {
+      "title": "Este rol no abre ninguna app",
+      "description": "El usuario podrá iniciar sesión, pero solo verá \"Sin aplicaciones\". Primero da al rol acceso a una app (por ejemplo Restaurante) en Roles y permisos.",
+      "manage": "Gestionar este rol"
+    }
+  },
+  "permissions": {
+    "summary": {
+      "tenant": "Todo el restaurante",
+      "yes": "Sí",
+      "no": "No",
+      "branches_one": "{{count}} sucursal",
+      "branches_other": "{{count}} sucursales",
+      "mfa": "Dos pasos",
+      "required": "Obligatoria",
+      "notRequired": "No obligatoria"
+    },
+    "scopeLabel": "Mostrar permisos para",
+    "tenant": "Todo el restaurante",
+    "search": "Buscar permisos",
+    "allow": "Permitido",
+    "deny": "Denegado",
+    "empty": {
+      "title": "No hay permisos aquí",
+      "description": "Este usuario no tiene permisos en este ámbito."
+    },
+    "noResults": "Ningún permiso coincide con tu búsqueda.",
+    "locked": {
+      "title": "No se pueden mostrar los permisos",
+      "description": "Tu cuenta no puede ver permisos."
+    }
+  },
+  "form": {
+    "createTitle": "Añadir usuario",
+    "createDescription": "Le enviaremos un enlace para verificar su correo. Podrá iniciar sesión cuando lo verifique y le asignes un rol.",
+    "editTitle": "Editar a {{name}}",
+    "fullName": "Nombre completo",
+    "username": "Nombre de usuario",
+    "usernameHint": "3–100 caracteres: letras inglesas, números, punto, guion o guion bajo. No se puede cambiar después.",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "optional": "opcional",
+    "defaultBranch": "Sucursal predeterminada",
+    "noDefaultBranch": "Sin sucursal predeterminada",
+    "create": "Añadir usuario",
+    "save": "Guardar cambios",
+    "created": "Se añadió a {{name}}. Ahora asígnale un rol.",
+    "saved": "Cambios guardados",
+    "errors": {
+      "fullNameRequired": "Introduce el nombre completo.",
+      "usernameShort": "Al menos 3 caracteres.",
+      "usernameFormat": "Usa solo letras, números, punto, guion o guion bajo.",
+      "emailRequired": "Introduce una dirección de correo.",
+      "emailInvalid": "Introduce una dirección de correo válida.",
+      "tooLong": "Es demasiado largo.",
+      "passwordRequired": "Introduce una contraseña o genera una.",
+      "passwordPolicy": "La contraseña no cumple todas las reglas de abajo."
+    },
+    "editDescription": "Solo se pueden cambiar el nombre completo y la sucursal predeterminada.",
+    "emailHint": "Enviaremos aquí el enlace de verificación. También se usa para iniciar sesión y no se puede cambiar después.",
+    "password": "Contraseña inicial",
+    "passwordHint": "Entrégasela al usuario. Podrá cambiarla después desde su cuenta.",
+    "generatePassword": "Generar una contraseña segura",
+    "copyPassword": "Copiar contraseña",
+    "passwordCopied": "Contraseña copiada",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "verificationSent": "Enviamos un enlace de verificación a {{email}}. Es válido durante 24 horas.",
+    "verificationNotSent": "No se pudo enviar el correo de verificación. Abre su perfil y elige \"Reenviar enlace\"."
+  },
+  "verification": {
+    "verified": "Verificado",
+    "pending": "Pendiente de verificar",
+    "resend": "Reenviar enlace",
+    "sending": "Enviando…",
+    "resent": "Nuevo enlace enviado a {{email}}",
+    "oldLinkInvalid": "El enlace anterior ya no funciona."
+  }
+}

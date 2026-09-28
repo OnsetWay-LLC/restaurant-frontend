@@ -93,6 +93,19 @@
     "TENANT_SCOPE_ID_NOT_ALLOWED": "Branches can't be chosen for the whole-restaurant scope.",
     "USER_ROLE_ASSIGNMENT_NOT_FOUND": "This role assignment no longer exists.",
     "USER_ROLE_REVOKE_CONFLICT": "This role assignment was already changed. Reload and try again.",
-    "WAREHOUSE_CODE_ALREADY_EXISTS": "This code is already used by another warehouse."
+    "WAREHOUSE_CODE_ALREADY_EXISTS": "This code is already used by another warehouse.",
+    "NOT_CONNECTED": "This action isn't connected to the server yet. It will work as soon as the server supports it.",
+    "SEC_USER_EMAIL_EXISTS": "This email is already registered.",
+    "SEC_USERNAME_EXISTS": "This username is already taken.",
+    "SEC_USER_PHONE_EXISTS": "This phone number is already registered.",
+    "SEC_SELF_STATUS_CHANGE_DENIED": "You can't change the status of your own account.",
+    "BRANCH_NOT_FOUND": "This branch doesn't exist anymore. Choose another one.",
+    "SEC_CHANGE_PASSWORD_SELF_ONLY": "You can only change your own password.",
+    "SEC_CURRENT_PASSWORD_INVALID": "The current password is incorrect.",
+    "SEC_PASSWORD_REUSE_DENIED": "Choose a different password from your current one.",
+    "EMAIL_ALREADY_VERIFIED": "This email is already verified.",
+    "USER_EMAIL_MISSING": "This user has no email address.",
+    "EMAIL_DELIVERY_FAILED": "The email couldn't be sent. Try again later.",
+    "INVALID_OR_EXPIRED_VERIFICATION_TOKEN": "The verification link is invalid or has expired."
   }
 }

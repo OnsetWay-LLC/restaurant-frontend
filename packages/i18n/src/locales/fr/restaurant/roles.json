@@ -1,0 +1,122 @@
+{
+  "list": {
+    "title": "Rôles et autorisations",
+    "description": "Un rôle est un ensemble d'autorisations. Attribuez les rôles depuis le profil des utilisateurs.",
+    "create": "Nouveau rôle",
+    "search": "Rechercher par nom de rôle",
+    "kind": {
+      "label": "Type de rôle",
+      "all": "Tous",
+      "system": "Système",
+      "custom": "Personnalisés"
+    },
+    "empty": {
+      "title": "Aucun rôle pour l'instant",
+      "description": "Créez un rôle, puis choisissez ce qu'il peut ouvrir et faire."
+    },
+    "permissionsCount_one": "{{count}} autorisation",
+    "permissionsCount_other": "{{count}} autorisations",
+    "inheritsFrom": "Hérite de {{name}}"
+  },
+  "badges": {
+    "system": "Système",
+    "inactive": "Inactif",
+    "mfa": "2FA requise"
+  },
+  "create": {
+    "title": "Nouveau rôle",
+    "description": "Nommez le rôle. Vous choisirez ensuite ses applications et autorisations.",
+    "name": "Nom du rôle",
+    "namePlaceholder": "Responsable de salle",
+    "descriptionLabel": "Description",
+    "optional": "facultatif",
+    "copyFrom": "Partir de",
+    "copyFromHint": "Copie les autorisations de ce rôle dans le nouveau. Vous pourrez les modifier ensuite.",
+    "copyFromNone": "Un rôle vide",
+    "copyFromOption_one": "{{name}} ({{count}} autorisation)",
+    "copyFromOption_other": "{{name}} ({{count}} autorisations)",
+    "mfa": "Exiger la connexion en deux étapes",
+    "mfaHint": "Les utilisateurs ayant ce rôle confirmeront un code envoyé par e-mail à la connexion.",
+    "finalNote": "Un nouveau rôle n'ouvre aucune application tant que vous n'en autorisez pas une.",
+    "submit": "Créer le rôle",
+    "created": "{{name}} créé. Choisissez maintenant ce qu'il peut ouvrir.",
+    "createdCopied": "{{name}} créé avec les autorisations de {{source}}",
+    "createdCopyFailed": "{{name}} a été créé, mais ses autorisations n'ont pas pu être copiées",
+    "errors": {
+      "nameRequired": "Saisissez le nom du rôle.",
+      "tooLong": "C'est trop long.",
+      "nameTaken": "Un rôle porte déjà ce nom. Choisissez-en un autre."
+    }
+  },
+  "detail": {
+    "back": "Rôles",
+    "tabsLabel": "Sections du rôle",
+    "createSimilar": "Créer un rôle similaire",
+    "tabs": {
+      "access": "Accès aux applications",
+      "permissions": "Autorisations",
+      "parent": "Rôle parent"
+    }
+  },
+  "notices": {
+    "system": {
+      "title": "Rôle système — lecture seule",
+      "description": "Les rôles système sont fournis avec chaque restaurant et ne peuvent pas être modifiés ici. Utilisez « Créer un rôle similaire » pour votre propre version."
+    },
+    "readOnly": "Vous pouvez voir ce rôle mais pas le modifier.",
+    "noApp": {
+      "title": "Ce rôle n'ouvre aucune application",
+      "description": "Les utilisateurs n'ayant que ce rôle pourront se connecter mais verront « Aucune application ». Autorisez au moins une application dans Accès aux applications."
+    },
+    "heldByMe": "Vous avez ce rôle. L'enregistrement vous déconnectera pour appliquer vos nouveaux accès."
+  },
+  "editor": {
+    "saved": "Autorisations de {{name}} enregistrées",
+    "unsaved_one": "{{count}} modification non enregistrée",
+    "unsaved_other": "{{count}} modifications non enregistrées",
+    "discard": "Annuler",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "confirm": {
+      "title": "Enregistrer les modifications de {{name}} ?",
+      "description": "Les autorisations du rôle seront remplacées par celles-ci.",
+      "cancel": "Continuer",
+      "added_one": "{{count}} ajoutée",
+      "added_other": "{{count}} ajoutées",
+      "removed_one": "{{count}} retirée",
+      "removed_other": "{{count}} retirées",
+      "changed_one": "{{count}} modifiée",
+      "changed_other": "{{count}} modifiées",
+      "signOutOthers": "Toutes les personnes ayant ce rôle devront se reconnecter.",
+      "signOutSelf": "Vous avez ce rôle : vous serez déconnecté et devrez vous reconnecter."
+    }
+  },
+  "access": {
+    "title": "Accès aux applications",
+    "description": "Quelles applications les personnes ayant ce rôle peuvent-elles ouvrir ?",
+    "note": "Ouvrir une application est une autorisation comme les autres (app.restaurant.access, app.pos.access, app.kds.access)."
+  },
+  "permissions": {
+    "title": "Autorisations",
+    "descriptionEdit": "Cliquez sur une case pour accorder ou retirer une action. Les cases en pointillé viennent du rôle parent.",
+    "descriptionView": "Ce que peuvent faire les personnes ayant ce rôle.",
+    "search": "Rechercher une autorisation",
+    "advanced": "Avancé",
+    "advancedHint": "Permet aussi « Refusé » (l'emporte sur tout autre rôle)",
+    "noResults": "Aucune autorisation ne correspond."
+  },
+  "parent": {
+    "title": "Rôle parent",
+    "description": "Ce rôle reçoit aussi toutes les autorisations de son parent.",
+    "label": "Rôle parent",
+    "none": "Aucun rôle parent",
+    "noneHint": "Ce rôle n'utilise que ses propres autorisations.",
+    "inheritsCount_one": "Hérite de {{count}} autorisation",
+    "inheritsCount_other": "Hérite de {{count}} autorisations",
+    "open": "Ouvrir {{name}}",
+    "save": "Enregistrer le rôle parent",
+    "saved": "Hérite maintenant de {{name}}",
+    "removed": "Rôle parent retiré",
+    "signOutNote": "Changer le parent change les accès : les personnes ayant ce rôle devront se reconnecter."
+  }
+}

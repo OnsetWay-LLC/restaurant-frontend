@@ -1,0 +1,259 @@
+{
+  "list": {
+    "title": "Utilizadores",
+    "description": "Todas as pessoas que podem iniciar sessão nas apps do seu restaurante e o que podem fazer.",
+    "searchPlaceholder": "Pesquisar por nome, nome de utilizador, email ou telefone",
+    "statusFilter": "Estado",
+    "status": {
+      "all": "Todos",
+      "active": "Ativo",
+      "suspended": "Suspenso",
+      "terminated": "Encerrado"
+    },
+    "columns": {
+      "user": "Utilizador",
+      "contact": "Contacto",
+      "roles": "Funções",
+      "status": "Estado",
+      "lastLogin": "Último início de sessão"
+    },
+    "neverSignedIn": "Nunca iniciou sessão",
+    "noRoles": "Sem funções",
+    "moreRoles": "+{{count}}",
+    "add": "Adicionar utilizador",
+    "empty": {
+      "title": "Ainda não há utilizadores",
+      "description": "Os utilizadores que adicionar aparecerão aqui."
+    },
+    "openProfile": "Abrir o perfil de {{name}}"
+  },
+  "status": {
+    "active": "Ativo",
+    "suspended": "Suspenso",
+    "terminated": "Encerrado",
+    "actions": {
+      "suspend": "Suspender",
+      "reactivate": "Reativar",
+      "terminate": "Encerrar conta"
+    },
+    "dialogs": {
+      "suspend": {
+        "title": "Suspender {{name}}?",
+        "description": "A sessão será terminada de imediato em todos os dispositivos e não poderá iniciar sessão até ser reativado.",
+        "confirm": "Suspender"
+      },
+      "reactivate": {
+        "title": "Reativar {{name}}?",
+        "description": "Poderá voltar a iniciar sessão com as funções atuais.",
+        "confirm": "Reativar"
+      },
+      "terminate": {
+        "title": "Encerrar a conta de {{name}}?",
+        "description": "A conta é encerrada definitivamente. O histórico é mantido, mas nunca mais poderá iniciar sessão.",
+        "confirm": "Encerrar conta"
+      }
+    },
+    "success": {
+      "suspend": "{{name}} foi suspenso",
+      "reactivate": "{{name}} está novamente ativo",
+      "terminate": "A conta de {{name}} foi encerrada"
+    },
+    "cancel": "Cancelar",
+    "saving": "A guardar…"
+  },
+  "profile": {
+    "back": "Utilizadores",
+    "tabsLabel": "Secções do utilizador",
+    "tabs": {
+      "general": "Informações gerais",
+      "roles": "Funções atribuídas",
+      "permissions": "Permissões efetivas"
+    },
+    "actions": {
+      "edit": "Editar",
+      "addRole": "Adicionar função",
+      "more": "Mais ações"
+    },
+    "warnings": {
+      "locked": {
+        "title": "Conta bloqueada até às {{time}}",
+        "description": "Demasiadas tentativas de início de sessão falhadas. É desbloqueada automaticamente."
+      },
+      "mustChangePassword": {
+        "title": "Ainda usa a palavra-passe inicial"
+      },
+      "deactivated": {
+        "title": "Desativada em {{date}}",
+        "description": "Motivo: {{reason}}"
+      },
+      "emailUnverified": {
+        "title": "Email ainda não verificado",
+        "description": "Não poderá iniciar sessão até abrir o link enviado para {{email}}. Cada link é válido 24 horas."
+      }
+    },
+    "badges": {
+      "mfa": "2FA ativa"
+    },
+    "general": {
+      "contact": "Contacto",
+      "account": "Conta",
+      "email": "Email",
+      "phone": "Telefone",
+      "username": "Nome de utilizador",
+      "defaultBranch": "Filial predefinida",
+      "lastLogin": "Último início de sessão",
+      "created": "Criado",
+      "updated": "Última atualização",
+      "mfa": "Autenticação de dois fatores",
+      "mfaOn": "Ativa",
+      "mfaOff": "Inativa",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "unknownBranch": "Filial indisponível"
+    }
+  },
+  "roles": {
+    "title": "Funções atribuídas",
+    "description": "O que este utilizador pode fazer e onde.",
+    "scope": {
+      "tenant": "Todo o restaurante",
+      "branch": "{{branch}}"
+    },
+    "since": "Desde {{date}}",
+    "revokedOn": "Revogada em {{date}}",
+    "showHistory": "Mostrar funções revogadas",
+    "revoke": "Revogar",
+    "revokeDialog": {
+      "title": "Revogar {{role}}?",
+      "descriptionTenant": "{{name}} perderá esta função em todo o restaurante.",
+      "descriptionBranch": "{{name}} perderá esta função em {{branch}}.",
+      "confirm": "Revogar função"
+    },
+    "revoked": "{{role}} revogada a {{name}}",
+    "empty": {
+      "title": "Ainda não há funções",
+      "description": "Sem uma função, este utilizador não pode abrir nenhuma app. Adicione uma para começar."
+    },
+    "system": "Sistema",
+    "noApp": {
+      "title": "Este utilizador ainda não consegue abrir nenhuma app",
+      "description": "Nenhuma das suas funções dá acesso a uma app. Adicione uma função que abra uma app ou dê acesso à sua função em Funções e permissões."
+    }
+  },
+  "assign": {
+    "title": "Adicionar função",
+    "description": "Atribua uma função a {{name}}: em todo o lado ou apenas em algumas filiais.",
+    "steps": {
+      "role": "Função",
+      "scope": "Onde",
+      "branches": "Filiais"
+    },
+    "searchRoles": "Pesquisar funções",
+    "noRoles": "Nenhuma função corresponde à pesquisa.",
+    "rolesLocked": {
+      "title": "Não é possível listar as funções",
+      "description": "A sua conta não pode ver funções. Peça acesso ao seu administrador."
+    },
+    "permissionsCount_one": "{{count}} permissão",
+    "permissionsCount_other": "{{count}} permissões",
+    "mfa": "2FA",
+    "system": "Sistema",
+    "scope": {
+      "tenant": "Todo o restaurante",
+      "tenantHint": "Todas as filiais",
+      "branch": "Filiais específicas",
+      "branchHint": "Escolha uma ou mais"
+    },
+    "selectAll": "Selecionar todas as filiais",
+    "noBranches": "Não há filiais ativas disponíveis.",
+    "submit": "Adicionar função",
+    "success": "Função {{role}} atribuída a {{name}}",
+    "errors": {
+      "roleRequired": "Escolha uma função.",
+      "branchRequired": "Escolha pelo menos uma filial."
+    },
+    "apps": {
+      "restaurant": "Restaurante",
+      "pos": "POS",
+      "kds": "Cozinha",
+      "none": "Não abre nenhuma app"
+    },
+    "noAppWarning": {
+      "title": "Esta função não abre nenhuma app",
+      "description": "O utilizador consegue iniciar sessão, mas só verá \"Sem aplicações\". Primeiro dê à função acesso a uma app (por exemplo Restaurante) em Funções e permissões.",
+      "manage": "Gerir esta função"
+    }
+  },
+  "permissions": {
+    "summary": {
+      "tenant": "Todo o restaurante",
+      "yes": "Sim",
+      "no": "Não",
+      "branches_one": "{{count}} filial",
+      "branches_other": "{{count}} filiais",
+      "mfa": "Dois fatores",
+      "required": "Obrigatória",
+      "notRequired": "Não obrigatória"
+    },
+    "scopeLabel": "Mostrar permissões para",
+    "tenant": "Todo o restaurante",
+    "search": "Pesquisar permissões",
+    "allow": "Permitido",
+    "deny": "Negado",
+    "empty": {
+      "title": "Sem permissões aqui",
+      "description": "Este utilizador não tem permissões neste âmbito."
+    },
+    "noResults": "Nenhuma permissão corresponde à pesquisa.",
+    "locked": {
+      "title": "Não é possível mostrar as permissões",
+      "description": "A sua conta não pode ver permissões."
+    }
+  },
+  "form": {
+    "createTitle": "Adicionar utilizador",
+    "createDescription": "Vamos enviar-lhe um link para verificar o email. Poderá iniciar sessão depois de o verificar e de lhe atribuir uma função.",
+    "editTitle": "Editar {{name}}",
+    "fullName": "Nome completo",
+    "username": "Nome de utilizador",
+    "usernameHint": "3–100 caracteres: letras inglesas, números, ponto, hífen ou sublinhado. Não pode ser alterado depois.",
+    "email": "Email",
+    "phone": "Telefone",
+    "optional": "opcional",
+    "defaultBranch": "Filial predefinida",
+    "noDefaultBranch": "Sem filial predefinida",
+    "create": "Adicionar utilizador",
+    "save": "Guardar alterações",
+    "created": "{{name}} foi adicionado. Agora atribua-lhe uma função.",
+    "saved": "Alterações guardadas",
+    "errors": {
+      "fullNameRequired": "Introduza o nome completo.",
+      "usernameShort": "Pelo menos 3 caracteres.",
+      "usernameFormat": "Use apenas letras, números, ponto, hífen ou sublinhado.",
+      "emailRequired": "Introduza um endereço de email.",
+      "emailInvalid": "Introduza um endereço de email válido.",
+      "tooLong": "É demasiado longo.",
+      "passwordRequired": "Introduza uma palavra-passe ou gere uma.",
+      "passwordPolicy": "A palavra-passe não cumpre todas as regras abaixo."
+    },
+    "editDescription": "Só é possível alterar o nome completo e a filial predefinida.",
+    "emailHint": "Enviaremos aqui o link de verificação. Também é usado para iniciar sessão e não pode ser alterado depois.",
+    "password": "Palavra-passe inicial",
+    "passwordHint": "Entregue-a ao utilizador. Pode alterá-la depois na sua conta.",
+    "generatePassword": "Gerar uma palavra-passe forte",
+    "copyPassword": "Copiar palavra-passe",
+    "passwordCopied": "Palavra-passe copiada",
+    "showPassword": "Mostrar palavra-passe",
+    "hidePassword": "Ocultar palavra-passe",
+    "verificationSent": "Enviámos um link de verificação para {{email}}. É válido durante 24 horas.",
+    "verificationNotSent": "Não foi possível enviar o email de verificação. Abra o perfil e escolha \"Reenviar link\"."
+  },
+  "verification": {
+    "verified": "Verificado",
+    "pending": "A aguardar verificação",
+    "resend": "Reenviar link",
+    "sending": "A enviar…",
+    "resent": "Novo link enviado para {{email}}",
+    "oldLinkInvalid": "O link anterior deixou de funcionar."
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { mapServerError } from "./server-errors";
+import { BackendPendingError, mapServerError } from "./server-errors";
 
 function httpError(status: number, data: Record<string, unknown> = {}) {
   return { isAxiosError: true, response: { status, data } };
@@ -47,6 +47,20 @@ describe("mapServerError", () => {
       mapServerError(httpError(422, { code: "ROLE_INHERITANCE_CYCLE" })).alert
         ?.messageKey,
     ).toBe("server.ROLE_INHERITANCE_CYCLE");
+  });
+
+  it("an endpoint not built yet gives the not-connected alert", () => {
+    expect(mapServerError(new BackendPendingError("POST /security/users"))).toEqual({
+      alert: { messageKey: "server.NOT_CONNECTED" },
+    });
+  });
+
+  it("duplicate user email goes under the email field", () => {
+    expect(
+      mapServerError(httpError(409, { code: "SEC_USER_EMAIL_EXISTS" }), {
+        SEC_USER_EMAIL_EXISTS: "email",
+      }).field,
+    ).toEqual({ name: "email", messageKey: "server.SEC_USER_EMAIL_EXISTS" });
   });
 
   it.each([

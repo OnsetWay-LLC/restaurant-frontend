@@ -1,0 +1,259 @@
+{
+  "list": {
+    "title": "用户",
+    "description": "可以登录你餐厅应用的所有人员及其权限。",
+    "searchPlaceholder": "按姓名、用户名、邮箱或电话搜索",
+    "statusFilter": "状态",
+    "status": {
+      "all": "全部",
+      "active": "正常",
+      "suspended": "已停用",
+      "terminated": "已注销"
+    },
+    "columns": {
+      "user": "用户",
+      "contact": "联系方式",
+      "roles": "角色",
+      "status": "状态",
+      "lastLogin": "上次登录"
+    },
+    "neverSignedIn": "从未登录",
+    "noRoles": "无角色",
+    "moreRoles": "+{{count}}",
+    "add": "添加用户",
+    "empty": {
+      "title": "暂无用户",
+      "description": "你添加的用户将显示在这里。"
+    },
+    "openProfile": "打开 {{name}} 的资料"
+  },
+  "status": {
+    "active": "正常",
+    "suspended": "已停用",
+    "terminated": "已注销",
+    "actions": {
+      "suspend": "停用",
+      "reactivate": "重新启用",
+      "terminate": "注销账号"
+    },
+    "dialogs": {
+      "suspend": {
+        "title": "停用 {{name}}？",
+        "description": "该用户将立即在所有设备上退出登录，重新启用前无法登录。",
+        "confirm": "停用"
+      },
+      "reactivate": {
+        "title": "重新启用 {{name}}？",
+        "description": "该用户将可以使用当前角色重新登录。",
+        "confirm": "重新启用"
+      },
+      "terminate": {
+        "title": "注销 {{name}} 的账号？",
+        "description": "账号将被永久关闭。历史记录会保留，但将无法再登录。",
+        "confirm": "注销账号"
+      }
+    },
+    "success": {
+      "suspend": "已停用 {{name}}",
+      "reactivate": "{{name}} 已重新启用",
+      "terminate": "已注销 {{name}} 的账号"
+    },
+    "cancel": "取消",
+    "saving": "正在保存…"
+  },
+  "profile": {
+    "back": "用户",
+    "tabsLabel": "用户分区",
+    "tabs": {
+      "general": "基本信息",
+      "roles": "已分配角色",
+      "permissions": "有效权限"
+    },
+    "actions": {
+      "edit": "编辑",
+      "addRole": "添加角色",
+      "more": "更多操作"
+    },
+    "warnings": {
+      "locked": {
+        "title": "账号已锁定至 {{time}}",
+        "description": "登录失败次数过多，将自动解锁。"
+      },
+      "mustChangePassword": {
+        "title": "仍在使用初始密码"
+      },
+      "deactivated": {
+        "title": "已于 {{date}} 停用",
+        "description": "原因：{{reason}}"
+      },
+      "emailUnverified": {
+        "title": "邮箱尚未验证",
+        "description": "在打开发送到 {{email}} 的链接之前无法登录。链接 24 小时内有效。"
+      }
+    },
+    "badges": {
+      "mfa": "已开启双重验证"
+    },
+    "general": {
+      "contact": "联系方式",
+      "account": "账号",
+      "email": "邮箱",
+      "phone": "电话",
+      "username": "用户名",
+      "defaultBranch": "默认分店",
+      "lastLogin": "上次登录",
+      "created": "创建时间",
+      "updated": "最后更新",
+      "mfa": "双重验证",
+      "mfaOn": "已开启",
+      "mfaOff": "未开启",
+      "copy": "复制",
+      "copied": "已复制",
+      "unknownBranch": "分店不可用"
+    }
+  },
+  "roles": {
+    "title": "已分配角色",
+    "description": "该用户可以做什么，以及在哪里。",
+    "scope": {
+      "tenant": "整个餐厅",
+      "branch": "{{branch}}"
+    },
+    "since": "自 {{date}} 起",
+    "revokedOn": "已于 {{date}} 撤销",
+    "showHistory": "显示已撤销角色",
+    "revoke": "撤销",
+    "revokeDialog": {
+      "title": "撤销 {{role}}？",
+      "descriptionTenant": "{{name}} 将失去在整个餐厅的该角色。",
+      "descriptionBranch": "{{name}} 将失去在 {{branch}} 的该角色。",
+      "confirm": "撤销角色"
+    },
+    "revoked": "已撤销 {{name}} 的 {{role}} 角色",
+    "empty": {
+      "title": "暂无角色",
+      "description": "没有角色的用户无法打开任何应用。添加一个角色即可开始。"
+    },
+    "system": "系统",
+    "noApp": {
+      "title": "该用户目前无法打开任何应用",
+      "description": "其所有角色都没有应用访问权限。请添加一个可打开应用的角色，或在“角色与权限”中为其角色授予访问权限。"
+    }
+  },
+  "assign": {
+    "title": "添加角色",
+    "description": "为 {{name}} 分配角色——适用于所有分店，或仅限部分分店。",
+    "steps": {
+      "role": "角色",
+      "scope": "范围",
+      "branches": "分店"
+    },
+    "searchRoles": "搜索角色",
+    "noRoles": "没有符合搜索条件的角色。",
+    "rolesLocked": {
+      "title": "无法列出角色",
+      "description": "你的账号无权查看角色。请向管理员申请访问权限。"
+    },
+    "permissionsCount_one": "{{count}} 项权限",
+    "permissionsCount_other": "{{count}} 项权限",
+    "mfa": "2FA",
+    "system": "系统",
+    "scope": {
+      "tenant": "整个餐厅",
+      "tenantHint": "所有分店",
+      "branch": "指定分店",
+      "branchHint": "选择一个或多个"
+    },
+    "selectAll": "选择所有分店",
+    "noBranches": "没有可用的营业分店。",
+    "submit": "添加角色",
+    "success": "已为 {{name}} 分配 {{role}} 角色",
+    "errors": {
+      "roleRequired": "请选择角色。",
+      "branchRequired": "请至少选择一个分店。"
+    },
+    "apps": {
+      "restaurant": "餐厅",
+      "pos": "收银",
+      "kds": "厨房",
+      "none": "不开放任何应用"
+    },
+    "noAppWarning": {
+      "title": "该角色不开放任何应用",
+      "description": "用户可以登录，但只会看到“没有应用”。请先在“角色与权限”中为该角色授予应用访问权限（例如餐厅）。",
+      "manage": "管理此角色"
+    }
+  },
+  "permissions": {
+    "summary": {
+      "tenant": "整个餐厅",
+      "yes": "是",
+      "no": "否",
+      "branches_one": "{{count}} 个分店",
+      "branches_other": "{{count}} 个分店",
+      "mfa": "双重验证",
+      "required": "必需",
+      "notRequired": "非必需"
+    },
+    "scopeLabel": "查看权限范围",
+    "tenant": "整个餐厅",
+    "search": "搜索权限",
+    "allow": "允许",
+    "deny": "拒绝",
+    "empty": {
+      "title": "此处无权限",
+      "description": "该用户在此范围内没有任何权限。"
+    },
+    "noResults": "没有符合搜索条件的权限。",
+    "locked": {
+      "title": "无法显示权限",
+      "description": "你的账号无权查看权限。"
+    }
+  },
+  "form": {
+    "createTitle": "添加用户",
+    "createDescription": "我们会发送一封邮件链接用于验证邮箱。验证后且你为其分配角色后，即可登录。",
+    "editTitle": "编辑 {{name}}",
+    "fullName": "姓名",
+    "username": "用户名",
+    "usernameHint": "3–100 个字符：英文字母、数字、点、连字符或下划线。之后无法修改。",
+    "email": "邮箱",
+    "phone": "电话",
+    "optional": "可选",
+    "defaultBranch": "默认分店",
+    "noDefaultBranch": "无默认分店",
+    "create": "添加用户",
+    "save": "保存更改",
+    "created": "已添加 {{name}}。现在请为其分配角色。",
+    "saved": "更改已保存",
+    "errors": {
+      "fullNameRequired": "请输入全名。",
+      "usernameShort": "至少 3 个字符。",
+      "usernameFormat": "仅可使用字母、数字、点、连字符或下划线。",
+      "emailRequired": "请输入邮箱地址。",
+      "emailInvalid": "请输入有效的邮箱地址。",
+      "tooLong": "内容过长。",
+      "passwordRequired": "请输入密码或生成一个。",
+      "passwordPolicy": "密码未满足以下全部规则。"
+    },
+    "editDescription": "只能修改全名和默认分店。",
+    "emailHint": "验证链接将发送到此邮箱。它也用于登录，之后无法修改。",
+    "password": "初始密码",
+    "passwordHint": "请将其交给用户，用户之后可在账户中修改。",
+    "generatePassword": "生成强密码",
+    "copyPassword": "复制密码",
+    "passwordCopied": "密码已复制",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "verificationSent": "已向 {{email}} 发送验证链接，24 小时内有效。",
+    "verificationNotSent": "验证邮件发送失败。请打开其资料页并选择“重新发送链接”。"
+  },
+  "verification": {
+    "verified": "已验证",
+    "pending": "待验证",
+    "resend": "重新发送链接",
+    "sending": "正在发送…",
+    "resent": "新链接已发送到 {{email}}",
+    "oldLinkInvalid": "之前的链接已失效。"
+  }
+}
