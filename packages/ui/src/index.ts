@@ -231,4 +231,6 @@ export * from "./components/info-banner";
 
 export * from "./components/requirement-checklist";
 
+export * from "./components/icon-tile";
+
 export * from "./composites";

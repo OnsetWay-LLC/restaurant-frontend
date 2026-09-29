@@ -4,7 +4,18 @@ import {
 
 import {
   Building2,
+  CalendarClock,
+  Clock,
+  Coins,
+  FileText,
+  Globe,
+  Mail,
+  MapPin,
   Pencil,
+  Phone,
+  Receipt,
+  ScrollText,
+  Settings,
   ShieldX,
 } from "lucide-react";
 
@@ -31,9 +42,11 @@ import {
   DescriptionItem,
   DescriptionList,
   EmptyState,
+  EntityHero,
   ErrorState,
   PageHeader,
   Skeleton,
+  StatTile,
 } from "@onsetway/ui";
 
 import {
@@ -173,6 +186,29 @@ export function RestaurantProfilePage() {
         {header}
         <div
           aria-busy="true"
+          className="space-y-4 rounded-card border border-border bg-surface p-6"
+        >
+          <div className="flex items-center gap-5">
+            <Skeleton className="size-20 shrink-0 rounded-full sm:size-24" />
+            <div className="flex-1 space-y-3">
+              <Skeleton className="h-3 w-28" />
+              <Skeleton className="h-7 w-1/2" />
+              <Skeleton className="h-4 w-1/3" />
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {[0, 1, 2, 3].map(
+              (tile) => (
+                <Skeleton
+                  key={tile}
+                  className="h-20 rounded-card"
+                />
+              ),
+            )}
+          </div>
+        </div>
+        <div
+          aria-busy="true"
           className="grid gap-5 lg:grid-cols-2"
         >
           {[0, 1].map(
@@ -275,26 +311,93 @@ export function RestaurantProfilePage() {
       restaurant.timezone,
     );
 
+  const countryLabel =
+    countryName(
+      restaurant.countryCode,
+      locale,
+    );
+
+  const currencyLabel =
+    `${currencyName(
+      restaurant.currencyCode,
+      locale,
+    )} (${restaurant.currencyCode})`;
+
+  const timezoneText =
+    offset
+      ? `${timeZoneLabel(restaurant.timezone)} (${offset})`
+      : timeZoneLabel(restaurant.timezone);
+
+  const updatedText =
+    formatDateTime(
+      restaurant.updatedAt,
+      locale,
+    );
+
   return (
     <section className="space-y-5">
       {header}
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      {/*
+          Summary: who the restaurant is and
+          its local settings at a glance.
+        */}
+      <EntityHero
+        icon={<Building2 />}
+        titleLabel={t("fields.name")}
+        title={restaurant.name}
+        subtitleLabel={t("fields.legalName")}
+        subtitle={restaurant.legalName}
+        stats={
+          <>
+            <StatTile
+              icon={<MapPin />}
+              label={t("fields.country")}
+              value={countryLabel}
+            />
+            <StatTile
+              icon={<Coins />}
+              label={t("fields.currency")}
+              value={currencyLabel}
+            />
+            <StatTile
+              icon={<Clock />}
+              label={t("fields.timezone")}
+              value={timezoneText}
+              valueDir="ltr"
+            />
+            <StatTile
+              icon={<CalendarClock />}
+              label={t("restaurant.lastUpdated")}
+              value={updatedText}
+            />
+          </>
+        }
+      />
+
+      <div className="grid items-start gap-5 lg:grid-cols-2">
         <DescriptionList
+          layout="rows"
+          icon={<FileText />}
           title={t(
             "restaurant.sections.general",
           )}
-          columns={1}
+          description={t(
+            "restaurant.sections.generalHint",
+          )}
         >
           <DescriptionItem
+            icon={<Building2 />}
             label={t("fields.name")}
             value={restaurant.name}
           />
           <DescriptionItem
+            icon={<FileText />}
             label={t("fields.legalName")}
             value={restaurant.legalName}
           />
           <DescriptionItem
+            icon={<Mail />}
             label={t("fields.email")}
             value={restaurant.email}
             dir="ltr"
@@ -305,6 +408,7 @@ export function RestaurantProfilePage() {
             {...copy}
           />
           <DescriptionItem
+            icon={<Phone />}
             label={t("fields.phone")}
             value={restaurant.phone}
             dir="ltr"
@@ -315,6 +419,7 @@ export function RestaurantProfilePage() {
             {...copy}
           />
           <DescriptionItem
+            icon={<ScrollText />}
             label={t(
               "fields.commercialRegistrationNumber",
             )}
@@ -324,57 +429,40 @@ export function RestaurantProfilePage() {
             dir="ltr"
           />
           <DescriptionItem
+            icon={<Receipt />}
             label={t("fields.taxNumber")}
             value={restaurant.taxNumber}
             dir="ltr"
           />
         </DescriptionList>
 
-        <div className="space-y-5">
-          <DescriptionList
-            title={t(
-              "restaurant.sections.localization",
-            )}
-            columns={1}
-          >
-            <DescriptionItem
-              label={t("fields.country")}
-              value={countryName(
-                restaurant.countryCode,
-                locale,
-              )}
-            />
-            <DescriptionItem
-              label={t("fields.currency")}
-              value={`${currencyName(
-                restaurant.currencyCode,
-                locale,
-              )} (${restaurant.currencyCode})`}
-            />
-            <DescriptionItem
-              label={t("fields.timezone")}
-              value={
-                <span dir="ltr">
-                  {timeZoneLabel(
-                    restaurant.timezone,
-                  )}
-                  {offset
-                    ? ` (${offset})`
-                    : ""}
-                </span>
-              }
-            />
-          </DescriptionList>
-
-          <p className="type-caption text-fg-muted">
-            {t("restaurant.updatedAt", {
-              date: formatDateTime(
-                restaurant.updatedAt,
-                locale,
-              ),
-            })}
-          </p>
-        </div>
+        <DescriptionList
+          layout="rows"
+          icon={<Settings />}
+          title={t(
+            "restaurant.sections.localization",
+          )}
+          description={t(
+            "restaurant.sections.localizationHint",
+          )}
+        >
+          <DescriptionItem
+            icon={<Globe />}
+            label={t("fields.country")}
+            value={countryLabel}
+          />
+          <DescriptionItem
+            icon={<Coins />}
+            label={t("fields.currency")}
+            value={currencyLabel}
+          />
+          <DescriptionItem
+            icon={<Clock />}
+            label={t("fields.timezone")}
+            value={timezoneText}
+            dir="ltr"
+          />
+        </DescriptionList>
       </div>
 
       {canEdit && (

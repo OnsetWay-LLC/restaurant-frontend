@@ -40,3 +40,7 @@ export * from "./status-icon";
 export * from "./permission-matrix";
 
 export * from "./row-actions";
+
+export * from "./stat-tile";
+
+export * from "./entity-hero";
