@@ -1,0 +1,155 @@
+{
+  "fields": {
+    "name": "Nom du restaurant",
+    "legalName": "Raison sociale",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "commercialRegistrationNumber": "Numéro de registre du commerce",
+    "taxNumber": "Numéro fiscal",
+    "country": "Pays",
+    "currency": "Devise",
+    "timezone": "Fuseau horaire",
+    "branchName": "Nom de l'établissement",
+    "contractType": "Type de propriété",
+    "headOffice": "Siège",
+    "parentBranch": "Établissement parent"
+  },
+  "form": {
+    "save": "Enregistrer les modifications",
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "optional": "facultatif",
+    "countryPlaceholder": "Rechercher un pays",
+    "currencyPlaceholder": "Rechercher une devise",
+    "timezonePlaceholder": "Rechercher une ville ou un fuseau horaire",
+    "noMatches": "Aucun résultat",
+    "errors": {
+      "tooLong": "Le texte est trop long.",
+      "nameRequired": "Saisissez un nom.",
+      "nameTaken": "Un autre établissement porte déjà ce nom.",
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "countryRequired": "Choisissez un pays.",
+      "currencyRequired": "Choisissez une devise.",
+      "timezoneRequired": "Choisissez un fuseau horaire.",
+      "headOfficeParent": "Le siège ne peut pas dépendre d'un autre établissement."
+    }
+  },
+  "restaurant": {
+    "title": "Profil du restaurant",
+    "description": "Les informations officielles et les réglages locaux de votre restaurant.",
+    "edit": "Modifier",
+    "editTitle": "Modifier le profil du restaurant",
+    "editDescription": "Les modifications s'appliquent à tout le restaurant.",
+    "saved": "Profil du restaurant enregistré.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "updatedAt": "Dernière mise à jour {{date}}",
+    "sections": {
+      "general": "Informations générales",
+      "localization": "Réglages locaux"
+    },
+    "localizationWarning": {
+      "title": "Vérifiez avant d'enregistrer",
+      "currency": "La devise est utilisée pour les prix et les rapports de tout le restaurant.",
+      "timezone": "Le fuseau horaire change les heures affichées sur les commandes, les services et les rapports."
+    },
+    "branchOnly": {
+      "title": "Réservé à l'accès à tout le restaurant",
+      "description": "Votre accès porte sur certains établissements, le profil du restaurant ne vous est donc pas accessible. Demandez au propriétaire si vous en avez besoin."
+    },
+    "notFound": {
+      "title": "Pas encore de profil du restaurant",
+      "description": "Le profil du restaurant n'a pas été configuré. Contactez le support."
+    }
+  },
+  "contractTypes": {
+    "company_owned": {
+      "label": "En propre",
+      "description": "Détenu et exploité par votre entreprise."
+    },
+    "franchise": {
+      "label": "Franchise",
+      "description": "Exploité par un franchisé sous votre marque."
+    },
+    "managed_third_party": {
+      "label": "Géré par un tiers",
+      "description": "Exploité pour vous par une autre entreprise."
+    }
+  },
+  "branches": {
+    "title": "Établissements",
+    "description": "Vos établissements et leur organisation.",
+    "add": "Ajouter un établissement",
+    "search": "Rechercher par nom d'établissement",
+    "statusFilter": "Filtrer par statut",
+    "statuses": {
+      "all": "Tous",
+      "active": "Actif",
+      "inactive": "Inactif"
+    },
+    "columns": {
+      "name": "Établissement",
+      "contractType": "Propriété",
+      "locale": "Pays · devise · fuseau horaire",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "underParent": "Rattaché à {{name}}",
+    "childCount_one": "{{count}} établissement rattaché",
+    "childCount_other": "{{count}} établissements rattachés",
+    "edit": "Modifier",
+    "actionsLabel": "Actions pour {{name}}",
+    "empty": {
+      "title": "Aucun établissement pour l'instant",
+      "description": "Ajoutez votre premier établissement pour commencer à y vendre et à gérer le stock."
+    },
+    "mine": {
+      "title": "Vous ne voyez que vos établissements",
+      "description": "Votre accès porte sur certains établissements. Les établissements inactifs et le reste du restaurant ne sont pas affichés.",
+      "emptyTitle": "Aucun établissement ne vous est attribué",
+      "emptyDescription": "Demandez au propriétaire de vous donner accès à un établissement."
+    },
+    "forbidden": {
+      "title": "Vous ne pouvez pas voir tous les établissements",
+      "description": "Cette liste nécessite un accès à tout le restaurant."
+    },
+    "status": {
+      "deactivate": {
+        "button": "Désactiver",
+        "label": "Désactiver {{name}}",
+        "title": "Désactiver {{name}} ?",
+        "description": "L'établissement reste dans cette liste, mais personne ne peut le choisir dans le sélecteur tant qu'il n'est pas réactivé. Rien n'est supprimé.",
+        "confirm": "Désactiver",
+        "success": "{{name}} est maintenant inactif."
+      },
+      "activate": {
+        "button": "Activer",
+        "label": "Activer {{name}}",
+        "title": "Activer {{name}} ?",
+        "description": "L'établissement revient dans le sélecteur pour tous ceux qui y ont accès.",
+        "confirm": "Activer",
+        "success": "{{name}} est de nouveau actif."
+      }
+    },
+    "form": {
+      "createTitle": "Ajouter un établissement",
+      "createDescription": "Nommez l'établissement et choisissez sa place. Vous pourrez modifier les détails plus tard.",
+      "create": "Ajouter l'établissement",
+      "editTitle": "Modifier {{name}}",
+      "namePlaceholder": "ex. : Abdoun",
+      "headOfficeHint": "L'établissement principal du restaurant. Il ne peut y en avoir qu'un.",
+      "headOfficeTaken": "{{name}} est déjà le siège.",
+      "parentHint": "Laissez vide pour un établissement principal, ou rattachez-le à un autre.",
+      "noParent": "Aucun (établissement principal)",
+      "isHeadOffice": "C'est le siège",
+      "underParent": "Rattaché à {{name}}",
+      "topLevel": "Établissement principal (non rattaché)",
+      "unknownParent": "un autre établissement",
+      "structureFixed": "La place de l'établissement dans la structure ne peut plus changer après sa création.",
+      "localeFromRestaurant": "Le pays, la devise et le fuseau horaire viennent du profil du restaurant.",
+      "created": "{{name}} ajouté.",
+      "saved": "{{name}} enregistré."
+    },
+    "childCount_many": "{{count}} établissements rattachés"
+  }
+}

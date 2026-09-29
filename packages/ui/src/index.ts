@@ -82,6 +82,12 @@ export { Select } from "./components/select";
 export type { SelectProps, SelectOption } from "./components/select";
 
 /* =========================
+   Combobox (select with search)
+========================= */
+
+export * from "./components/combobox";
+
+/* =========================
    Checkbox
 ========================= */
 

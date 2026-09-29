@@ -4,7 +4,12 @@ import {
 } from "react";
 
 import {
+  Ban,
+  Pencil,
   Plus,
+  RotateCcw,
+  UserRound,
+  UserX,
   Users,
 } from "lucide-react";
 
@@ -15,7 +20,12 @@ import {
 
 import {
   Can,
+  useCan,
 } from "@onsetway/access-control";
+
+import {
+  useAuthSession,
+} from "@onsetway/auth";
 
 import {
   formatDateTime,
@@ -29,8 +39,10 @@ import {
   Badge,
   Button,
   DataTable,
+  RowActionsMenu,
   SegmentedControl,
   type DataTableColumnDef,
+  type RowActionItem,
 } from "@onsetway/ui";
 
 import {
@@ -46,6 +58,10 @@ import {
 } from "./components/CreateUserSheet";
 
 import {
+  EditUserSheet,
+} from "./components/EditUserSheet";
+
+import {
   EmailVerificationBadge,
 } from "./components/EmailVerificationBadge";
 
@@ -54,18 +70,34 @@ import {
 } from "./components/UserStatusBadge";
 
 import {
+  UserStatusButton,
+} from "./components/UserStatusButton";
+
+import {
   useRoleNames,
 } from "./use-role-names";
 
 import {
+  availableStatusActions,
+} from "./user-status";
+
+import {
   useUsersList,
+  useUserStatusCounts,
 } from "./users.queries";
 
 import {
   USER_STATUSES,
   type UserListItem,
   type UserStatus,
+  type UserStatusAction,
 } from "./users.types";
+
+const STATUS_ACTION_ICON = {
+  suspend: Ban,
+  reactivate: RotateCcw,
+  terminate: UserX,
+} as const;
 
 const PAGE_SIZE = 20;
 
@@ -117,6 +149,12 @@ export function UsersListPage() {
         statusFilter,
     });
 
+  const counts =
+    useUserStatusCounts(
+      list.search ||
+        undefined,
+    );
+
   const roleName =
     useRoleNames();
 
@@ -125,6 +163,101 @@ export function UsersListPage() {
     setCreateOpen,
   ] =
     useState(false);
+
+  /*
+   * Row ⋯ menu → edit sheet / status dialog
+   * for that row (one at a time).
+   */
+  const [
+    editing,
+    setEditing,
+  ] =
+    useState<UserListItem | null>(null);
+
+  const [
+    statusChange,
+    setStatusChange,
+  ] =
+    useState<{
+      user: UserListItem;
+      action: UserStatusAction;
+    } | null>(null);
+
+  const canUpdate =
+    useCan(
+      "sec.user.update",
+    );
+
+  const session =
+    useAuthSession();
+
+  const rowActions =
+    (user: UserListItem): RowActionItem[] => {
+      const items: RowActionItem[] = [
+        {
+          id: "open",
+          label: t(
+            "list.actions.open",
+          ),
+          icon: <UserRound />,
+          onSelect: () =>
+            navigate(
+              `/security/users/${user.id}`,
+            ),
+        },
+      ];
+
+      if (!canUpdate) {
+        return items;
+      }
+
+      items.push({
+        id: "edit",
+        label: t(
+          "profile.actions.edit",
+        ),
+        icon: <Pencil />,
+        onSelect: () =>
+          setEditing(user),
+      });
+
+      /*
+       * Nobody changes their own status.
+       */
+      if (
+        session?.user.id !==
+        user.id
+      ) {
+        availableStatusActions(
+          user.status,
+        ).forEach(
+          (action, index) => {
+            const Icon =
+              STATUS_ACTION_ICON[action];
+
+            items.push({
+              id: action,
+              label: t(
+                `status.actions.${action}`,
+              ),
+              icon: <Icon />,
+              destructive:
+                action !==
+                "reactivate",
+              separatorBefore:
+                index === 0,
+              onSelect: () =>
+                setStatusChange({
+                  user,
+                  action,
+                }),
+            });
+          },
+        );
+      }
+
+      return items;
+    };
 
   const locale =
     i18next.resolvedLanguage ??
@@ -235,8 +368,38 @@ export function UsersListPage() {
             />
           ),
         },
+        {
+          id: "actions",
+          enableSorting: false,
+          header: () => (
+            <span className="sr-only">
+              {t(
+                "list.columns.actions",
+              )}
+            </span>
+          ),
+          cell: ({ row }) => (
+            <div className="flex justify-end">
+              <RowActionsMenu
+                dir={i18n.dir()}
+                label={t(
+                  "list.actions.label",
+                  {
+                    name: row.original
+                      .fullName,
+                  },
+                )}
+                items={rowActions(
+                  row.original,
+                )}
+              />
+            </div>
+          ),
+        },
       ],
-      [t, roleName, locale],
+      // rowActions only changes with these
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [t, roleName, locale, canUpdate, session?.user.id],
     );
 
   return (
@@ -274,7 +437,7 @@ export function UsersListPage() {
           ),
         }}
         filters={
-          <div className="w-full md:w-[30rem]">
+          <div className="w-full lg:w-[34rem] lg:shrink-0">
             <SegmentedControl
               aria-label={t(
                 "list.statusFilter",
@@ -302,6 +465,12 @@ export function UsersListPage() {
                   label: t(
                     `list.status.${value}`,
                   ),
+                  count:
+                    counts.data?.[
+                      value as
+                        | "all"
+                        | UserStatus
+                    ],
                 }),
               )}
             />
@@ -373,11 +542,12 @@ export function UsersListPage() {
             <DataTable
               data={users}
               columns={columns}
+              className="rounded-none border-0"
             />
           </div>
 
           {/* Phones: cards */}
-          <ul className="divide-y divide-border md:hidden">
+          <ul className="divide-y divide-table-divider md:hidden">
             {users.map(
               (user) => (
                 <li
@@ -386,11 +556,25 @@ export function UsersListPage() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <UserCell user={user} />
-                    <UserStatusBadge
-                      status={
-                        user.status
-                      }
-                    />
+                    <div className="flex shrink-0 items-center gap-2">
+                      <UserStatusBadge
+                        status={
+                          user.status
+                        }
+                      />
+                      <RowActionsMenu
+                        dir={i18n.dir()}
+                        label={t(
+                          "list.actions.label",
+                          {
+                            name: user.fullName,
+                          },
+                        )}
+                        items={rowActions(
+                          user,
+                        )}
+                      />
+                    </div>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 ps-12">
@@ -432,6 +616,36 @@ export function UsersListPage() {
           )
         }
       />
+
+      {editing && (
+        <EditUserSheet
+          user={editing}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setEditing(null);
+            }
+          }}
+        />
+      )}
+
+      {/*
+          Mounted per opening: a fresh
+          Idempotency-Key each time.
+        */}
+      {statusChange && (
+        <UserStatusButton
+          key={`${statusChange.user.id}-${statusChange.action}`}
+          user={statusChange.user}
+          action={statusChange.action}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setStatusChange(null);
+            }
+          }}
+        />
+      )}
     </>
   );
 }
@@ -472,8 +686,9 @@ function UserCell({
           className="
             block
             truncate
-            font-medium
+            font-semibold
             text-fg
+            transition-colors
             hover:text-brand-primary
             focus-visible:outline-none
             focus-visible:ring-2
@@ -495,6 +710,13 @@ function UserCell({
   );
 }
 
+/*
+ * Outlined role pill: calmer than the tinted
+ * status badge next to it.
+ */
+const ROLE_PILL =
+  "border-border-strong/70 bg-surface text-fg";
+
 function RoleBadges({
   codes,
   roleName,
@@ -511,7 +733,7 @@ function RoleBadges({
 
   if (codes.length === 0) {
     return (
-      <span className="type-caption text-fg-muted">
+      <span className="type-caption italic text-fg-muted">
         {t("list.noRoles")}
       </span>
     );
@@ -530,6 +752,7 @@ function RoleBadges({
           <Badge
             key={code}
             variant="neutral"
+            className={ROLE_PILL}
           >
             {roleName(code)}
           </Badge>
@@ -542,7 +765,10 @@ function RoleBadges({
             .map(roleName)
             .join(", ")}
         >
-          <Badge variant="neutral">
+          <Badge
+            variant="neutral"
+            className={ROLE_PILL}
+          >
             {t("list.moreRoles", {
               count:
                 hidden.length,
@@ -568,6 +794,16 @@ function LastLogin({
       "restaurant/users",
     );
 
+  /*
+   * Time of this render's data, read once.
+   */
+  const [
+    now,
+  ] =
+    useState(
+      () => Date.now(),
+    );
+
   if (!value) {
     return (
       <span className="type-caption text-fg-muted">
@@ -576,6 +812,15 @@ function LastLogin({
     );
   }
 
+  /*
+   * Signed in a moment ago: green, with a
+   * small dot ("online-ish" at a glance).
+   */
+  const recent =
+    now -
+      new Date(value).getTime() <
+    5 * 60_000;
+
   return (
     <time
       dateTime={value}
@@ -583,8 +828,24 @@ function LastLogin({
         value,
         locale,
       )}
-      className="type-body-sm text-fg-secondary"
+      className={`
+        inline-flex
+        items-center
+        gap-1.5
+        type-body-sm
+        ${
+          recent
+            ? "font-medium text-success"
+            : "text-fg-secondary"
+        }
+      `}
     >
+      {recent && (
+        <span
+          aria-hidden="true"
+          className="size-1.5 rounded-full bg-success"
+        />
+      )}
       {formatRelativeTime(
         value,
         locale,

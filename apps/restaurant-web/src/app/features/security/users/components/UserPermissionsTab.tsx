@@ -160,7 +160,7 @@ export function UserPermissionsTab({
       );
 
     return branch
-      ? `${branch.name} · ${branch.code}`
+      ? branch.name
       : branchId.slice(0, 8);
   };
 

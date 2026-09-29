@@ -38,3 +38,5 @@ export * from "./nav-section";
 export * from "./status-icon";
 
 export * from "./permission-matrix";
+
+export * from "./row-actions";

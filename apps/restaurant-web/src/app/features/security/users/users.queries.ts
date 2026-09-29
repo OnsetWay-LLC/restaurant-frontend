@@ -28,13 +28,15 @@ import {
   updateUser,
 } from "./users.api";
 
-import type {
-  AssignRoleRequestDto,
-  CreatedUser,
-  CreateUserRequestDto,
-  UpdateUserRequestDto,
-  UserDetail,
-  UserListParams,
+import {
+  USER_STATUSES,
+  type AssignRoleRequestDto,
+  type CreatedUser,
+  type CreateUserRequestDto,
+  type UpdateUserRequestDto,
+  type UserDetail,
+  type UserListParams,
+  type UserStatus,
 } from "./users.types";
 
 /*
@@ -64,6 +66,35 @@ export function useUsersList(params: UserListParams) {
      * page / search loads (no flashing).
      */
     placeholderData: keepPreviousData,
+  });
+}
+
+/*
+ * How many users each status filter shows
+ * (for the filter tabs), for the current
+ * search. Same GET /security/users with
+ * limit=1: only `total` is read. Lives under
+ * the list key, so every list refresh (add,
+ * status change) updates the numbers too.
+ */
+export function useUserStatusCounts(search: string | undefined) {
+  return useQuery({
+    queryKey: [...usersKeys.all, "list", "counts", search ?? ""] as const,
+    queryFn: async () => {
+      const [all, ...byStatus] = await Promise.all([
+        listUsers({ page: 1, limit: 1, search }),
+        ...USER_STATUSES.map((status) => listUsers({ page: 1, limit: 1, search, status })),
+      ]);
+
+      return {
+        all: all.total,
+        ...Object.fromEntries(
+          USER_STATUSES.map((status, index) => [status, byStatus[index]?.total ?? 0]),
+        ),
+      } as Record<"all" | UserStatus, number>;
+    },
+    placeholderData: keepPreviousData,
+    staleTime: 30_000,
   });
 }
 

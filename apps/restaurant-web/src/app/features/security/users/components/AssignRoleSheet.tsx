@@ -538,8 +538,6 @@ export function AssignRoleSheet({
                         branch.id,
                       label:
                         branch.name,
-                      hint:
-                        branch.code,
                     }),
                   )}
                 />

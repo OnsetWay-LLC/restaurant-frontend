@@ -92,6 +92,36 @@ export const Disabled: Story = {
   render: () => <ScopeDemo disabled />,
 };
 
+function FilterDemo() {
+  const [value, setValue] = useState("all");
+
+  return (
+    <div className="w-[34rem] max-w-[90vw]">
+      <SegmentedControl
+        aria-label="Status"
+        dir={i18n.dir()}
+        size="sm"
+        value={value}
+        onValueChange={setValue}
+        options={[
+          { value: "all", label: "All", count: 8 },
+          { value: "active", label: "Active", count: 4 },
+          { value: "suspended", label: "Suspended", count: 0 },
+          { value: "terminated", label: "Terminated", count: 4 },
+        ]}
+      />
+    </div>
+  );
+}
+
+/*
+ * List filters: each tab shows how many
+ * items it would show.
+ */
+export const WithCounts: Story = {
+  render: () => <FilterDemo />,
+};
+
 export const RTLArabic: Story = {
   globals: { locale: "ar" },
   render: () => <ScopeDemo withDescriptions />,

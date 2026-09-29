@@ -114,7 +114,7 @@ export function UserGeneralTab({
           value={
             user.defaultBranchId
               ? branch
-                ? `${branch.name} · ${branch.code}`
+                ? branch.name
                 : t(
                     "profile.general.unknownBranch",
                   )

@@ -62,9 +62,18 @@ const STATUS_ICON = {
 export function UserStatusButton({
   user,
   action,
+  open,
+  onOpenChange,
 }: {
-  user: UserDetail;
+  user: Pick<UserDetail, "id" | "fullName">;
   action: UserStatusAction;
+
+  /*
+   * Controlled (opened from a row's ⋯ menu):
+   * no button is rendered, only the dialog.
+   */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const {
     t,
@@ -97,14 +106,21 @@ export function UserStatusButton({
   const isTerminate =
     action === "terminate";
 
+  const isControlled =
+    open !== undefined;
+
   return (
     <ConfirmDialog
-      onOpenChange={(open) => {
-        if (open) {
+      open={open}
+      onOpenChange={(next) => {
+        if (next) {
           renewIdempotencyKey();
         }
+
+        onOpenChange?.(next);
       }}
       trigger={
+        isControlled ? undefined : (
         <Button
           variant={
             isTerminate
@@ -125,6 +141,7 @@ export function UserStatusButton({
             `status.actions.${action}`,
           )}
         </Button>
+        )
       }
       title={t(
         `status.dialogs.${action}.title`,

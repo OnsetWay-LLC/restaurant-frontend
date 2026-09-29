@@ -15,7 +15,8 @@
       "contact": "Contacto",
       "roles": "Roles",
       "status": "Estado",
-      "lastLogin": "Último inicio de sesión"
+      "lastLogin": "Último inicio de sesión",
+      "actions": "Acciones"
     },
     "neverSignedIn": "Nunca ha iniciado sesión",
     "noRoles": "Sin roles",
@@ -25,7 +26,11 @@
       "title": "Aún no hay usuarios",
       "description": "Los usuarios que añadas aparecerán aquí."
     },
-    "openProfile": "Abrir el perfil de {{name}}"
+    "openProfile": "Abrir el perfil de {{name}}",
+    "actions": {
+      "open": "Abrir perfil",
+      "label": "Acciones de {{name}}"
+    }
   },
   "status": {
     "active": "Activo",

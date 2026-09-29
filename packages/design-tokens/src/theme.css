@@ -33,7 +33,13 @@
   --color-danger: var(--danger);
   --color-info: var(--info);
 
-
+  /*
+   * Data tables: warm header, brand-tinted
+   * row hover, hairline row dividers.
+   */
+  --color-table-header: var(--table-header);
+  --color-table-row-hover: var(--table-row-hover);
+  --color-table-divider: var(--table-divider);
 
   /* Actions */
 
@@ -198,7 +204,9 @@
   --danger: #DC2626;
   --info: #2563EB;
 
-
+  --table-header: #FBF5EF;
+  --table-row-hover: rgb(180 83 9 / 0.045);
+  --table-divider: #EFE8E2;
 
     /* Action states */
 
@@ -263,6 +271,10 @@
   --warning: #F59E0B;
   --danger: #EF4444;
   --info: #60A5FA;
+
+  --table-header: #221D1A;
+  --table-row-hover: rgb(217 119 6 / 0.07);
+  --table-divider: #2E2723;
 
       /* Action states */
 

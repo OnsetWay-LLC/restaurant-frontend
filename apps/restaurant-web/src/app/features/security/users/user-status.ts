@@ -16,7 +16,7 @@ import type {
 export const USER_STATUS_BADGE: Record<UserStatus, StatusBadgeStatus> = {
   active: "active",
   suspended: "warning",
-  terminated: "inactive",
+  terminated: "error",
 };
 
 /*

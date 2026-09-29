@@ -301,7 +301,7 @@ function AssignmentCard({
 
   const branchLabel =
     assignment.branch
-      ? `${assignment.branch.name} · ${assignment.branch.code}`
+      ? assignment.branch.name
       : "";
 
   return (

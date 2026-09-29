@@ -1,0 +1,154 @@
+{
+  "fields": {
+    "name": "Name des Restaurants",
+    "legalName": "Rechtlicher Name",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "commercialRegistrationNumber": "Handelsregisternummer",
+    "taxNumber": "Steuernummer",
+    "country": "Land",
+    "currency": "Währung",
+    "timezone": "Zeitzone",
+    "branchName": "Name der Filiale",
+    "contractType": "Eigentumsform",
+    "headOffice": "Hauptsitz",
+    "parentBranch": "Übergeordnete Filiale"
+  },
+  "form": {
+    "save": "Änderungen speichern",
+    "cancel": "Abbrechen",
+    "saving": "Wird gespeichert…",
+    "optional": "optional",
+    "countryPlaceholder": "Land suchen",
+    "currencyPlaceholder": "Währung suchen",
+    "timezonePlaceholder": "Stadt oder Zeitzone suchen",
+    "noMatches": "Keine Treffer",
+    "errors": {
+      "tooLong": "Der Text ist zu lang.",
+      "nameRequired": "Gib einen Namen ein.",
+      "nameTaken": "Eine andere Filiale hat bereits diesen Namen.",
+      "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+      "countryRequired": "Wähle ein Land.",
+      "currencyRequired": "Wähle eine Währung.",
+      "timezoneRequired": "Wähle eine Zeitzone.",
+      "headOfficeParent": "Der Hauptsitz kann keiner anderen Filiale untergeordnet sein."
+    }
+  },
+  "restaurant": {
+    "title": "Restaurantprofil",
+    "description": "Offizielle Angaben und lokale Einstellungen deines Restaurants.",
+    "edit": "Bearbeiten",
+    "editTitle": "Restaurantprofil bearbeiten",
+    "editDescription": "Änderungen gelten für das gesamte Restaurant.",
+    "saved": "Restaurantprofil gespeichert.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "updatedAt": "Zuletzt aktualisiert {{date}}",
+    "sections": {
+      "general": "Allgemeine Informationen",
+      "localization": "Lokale Einstellungen"
+    },
+    "localizationWarning": {
+      "title": "Vor dem Speichern prüfen",
+      "currency": "Die Währung wird für Preise und Berichte im ganzen Restaurant verwendet.",
+      "timezone": "Die Zeitzone ändert die angezeigten Zeiten bei Bestellungen, Schichten und Berichten."
+    },
+    "branchOnly": {
+      "title": "Nur mit Zugriff auf das ganze Restaurant",
+      "description": "Dein Zugriff gilt für bestimmte Filialen, daher ist das Restaurantprofil für dich nicht verfügbar. Frag den Inhaber, falls du es brauchst."
+    },
+    "notFound": {
+      "title": "Noch kein Restaurantprofil",
+      "description": "Das Restaurantprofil wurde noch nicht eingerichtet. Wende dich an den Support."
+    }
+  },
+  "contractTypes": {
+    "company_owned": {
+      "label": "Eigenbetrieb",
+      "description": "Gehört deinem Unternehmen und wird von ihm betrieben."
+    },
+    "franchise": {
+      "label": "Franchise",
+      "description": "Wird von einem Franchisepartner unter deiner Marke betrieben."
+    },
+    "managed_third_party": {
+      "label": "Von Dritten betrieben",
+      "description": "Wird für dich von einem anderen Unternehmen betrieben."
+    }
+  },
+  "branches": {
+    "title": "Filialen",
+    "description": "Deine Filialen und wie sie organisiert sind.",
+    "add": "Filiale hinzufügen",
+    "search": "Nach Filialname suchen",
+    "statusFilter": "Nach Status filtern",
+    "statuses": {
+      "all": "Alle",
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    },
+    "columns": {
+      "name": "Filiale",
+      "contractType": "Eigentum",
+      "locale": "Land · Währung · Zeitzone",
+      "status": "Status",
+      "actions": "Aktionen"
+    },
+    "underParent": "Unter {{name}}",
+    "childCount_one": "{{count}} Filiale darunter",
+    "childCount_other": "{{count}} Filialen darunter",
+    "edit": "Bearbeiten",
+    "actionsLabel": "Aktionen für {{name}}",
+    "empty": {
+      "title": "Noch keine Filialen",
+      "description": "Füge deine erste Filiale hinzu, um dort zu verkaufen und den Bestand zu verwalten."
+    },
+    "mine": {
+      "title": "Du siehst nur deine Filialen",
+      "description": "Dein Zugriff gilt für bestimmte Filialen. Inaktive Filialen und der Rest des Restaurants werden nicht angezeigt.",
+      "emptyTitle": "Dir sind keine Filialen zugewiesen",
+      "emptyDescription": "Bitte den Inhaber, dir Zugriff auf eine Filiale zu geben."
+    },
+    "forbidden": {
+      "title": "Du kannst nicht alle Filialen sehen",
+      "description": "Diese Liste erfordert Zugriff auf das gesamte Restaurant."
+    },
+    "status": {
+      "deactivate": {
+        "button": "Deaktivieren",
+        "label": "{{name}} deaktivieren",
+        "title": "{{name}} deaktivieren?",
+        "description": "Die Filiale bleibt in dieser Liste, kann aber in der Filialauswahl nicht gewählt werden, bis sie wieder aktiviert wird. Es wird nichts gelöscht.",
+        "confirm": "Deaktivieren",
+        "success": "{{name}} ist jetzt inaktiv."
+      },
+      "activate": {
+        "button": "Aktivieren",
+        "label": "{{name}} aktivieren",
+        "title": "{{name}} aktivieren?",
+        "description": "Die Filiale erscheint wieder in der Filialauswahl für alle, die Zugriff darauf haben.",
+        "confirm": "Aktivieren",
+        "success": "{{name}} ist wieder aktiv."
+      }
+    },
+    "form": {
+      "createTitle": "Filiale hinzufügen",
+      "createDescription": "Gib der Filiale einen Namen und wähle ihren Platz. Details kannst du später ändern.",
+      "create": "Filiale hinzufügen",
+      "editTitle": "{{name}} bearbeiten",
+      "namePlaceholder": "z. B. Abdoun",
+      "headOfficeHint": "Die Hauptfiliale des Restaurants. Es kann nur einen geben.",
+      "headOfficeTaken": "{{name}} ist bereits der Hauptsitz.",
+      "parentHint": "Leer lassen für eine Hauptfiliale oder einer anderen Filiale unterordnen.",
+      "noParent": "Keine (Hauptfiliale)",
+      "isHeadOffice": "Dies ist der Hauptsitz",
+      "underParent": "Unter {{name}}",
+      "topLevel": "Hauptfiliale (keiner anderen untergeordnet)",
+      "unknownParent": "einer anderen Filiale",
+      "structureFixed": "Der Platz der Filiale in der Struktur kann nach dem Anlegen nicht mehr geändert werden.",
+      "localeFromRestaurant": "Land, Währung und Zeitzone werden aus dem Restaurantprofil übernommen.",
+      "created": "{{name}} hinzugefügt.",
+      "saved": "{{name}} gespeichert."
+    }
+  }
+}

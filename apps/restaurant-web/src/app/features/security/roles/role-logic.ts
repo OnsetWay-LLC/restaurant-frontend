@@ -6,6 +6,10 @@ import type {
   PermissionMatrixState,
 } from "@onsetway/ui";
 
+import {
+  randomCode,
+} from "../../../lib/random-code";
+
 import type {
   EffectivePermission,
   Role,
@@ -39,14 +43,6 @@ export const CREATE_ROLE_DEFAULTS: CreateRoleFormValues = {
   requiresMfa: false,
   copyFromRoleId: "",
 };
-
-const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-
-function randomCode(length: number): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(length));
-
-  return Array.from(bytes, (byte) => CODE_ALPHABET[byte % CODE_ALPHABET.length]).join("");
-}
 
 /*
  * The hidden role code (the contract's

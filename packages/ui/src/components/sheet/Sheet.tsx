@@ -25,6 +25,10 @@ import {
   Button,
 } from "../button";
 
+import {
+  isOpenComboboxTarget,
+} from "../combobox";
+
 /*
  * ==========================================
  * SHEET
@@ -241,7 +245,14 @@ export function SheetContent({
       <DialogPrimitive.Content
         className={cn(sheetContentVariants({ size }), className)}
         onEscapeKeyDown={(event) => {
-          if (shouldBlockClose()) {
+          /*
+           * Esc closes an open list (e.g. a
+           * Combobox) first, not the sheet.
+           */
+          if (
+            isOpenComboboxTarget(event.target) ||
+            shouldBlockClose()
+          ) {
             event.preventDefault();
           }
         }}

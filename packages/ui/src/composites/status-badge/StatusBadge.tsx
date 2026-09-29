@@ -3,9 +3,8 @@ import type {
 } from "react";
 
 import {
-  Badge,
-  type BadgeProps,
-} from "../../components/badge";
+  cn,
+} from "../../lib/cn";
 
 export type StatusBadgeStatus =
   | "active"
@@ -20,35 +19,79 @@ export interface StatusBadgeProps {
   status: StatusBadgeStatus;
 
   children: ReactNode;
+
+  className?: string;
 }
 
-const variantMap:
-  Record<
-    StatusBadgeStatus,
-    NonNullable<
-      BadgeProps["variant"]
-    >
-  > = {
-    active: "success",
-    inactive: "neutral",
-    pending: "warning",
-    success: "success",
-    warning: "warning",
-    error: "danger",
-    info: "info",
-  };
+/*
+ * Tinted pill + a matching dot, so the state
+ * reads at a glance (colour) and without
+ * colour (the text). Tints come from the
+ * semantic tokens, so light / dark follow.
+ */
+const TONE: Record<StatusBadgeStatus, { pill: string; dot: string }> = {
+  active: {
+    pill: "border-success/25 bg-success/10 text-success",
+    dot: "bg-success",
+  },
+  success: {
+    pill: "border-success/25 bg-success/10 text-success",
+    dot: "bg-success",
+  },
+  inactive: {
+    pill: "border-border-strong/60 bg-surface-muted text-fg-secondary",
+    dot: "bg-fg-muted",
+  },
+  pending: {
+    pill: "border-warning/25 bg-warning/10 text-warning",
+    dot: "bg-warning",
+  },
+  warning: {
+    pill: "border-warning/25 bg-warning/10 text-warning",
+    dot: "bg-warning",
+  },
+  error: {
+    pill: "border-danger/25 bg-danger/10 text-danger",
+    dot: "bg-danger",
+  },
+  info: {
+    pill: "border-info/25 bg-info/10 text-info",
+    dot: "bg-info",
+  },
+};
 
 export function StatusBadge({
   status,
   children,
+  className,
 }: StatusBadgeProps) {
+  const tone = TONE[status];
+
   return (
-    <Badge
-      variant={
-        variantMap[status]
-      }
+    <span
+      className={cn(
+        `
+          inline-flex
+          items-center
+          gap-1.5
+          whitespace-nowrap
+          rounded-chip
+          border
+          py-1
+          ps-2
+          pe-2.5
+          type-caption
+          font-semibold
+        `,
+        tone.pill,
+        className,
+      )}
     >
+      <span
+        aria-hidden="true"
+        className={cn("size-1.5 shrink-0 rounded-full", tone.dot)}
+      />
       {children}
-    </Badge>
+    </span>
   );
 }

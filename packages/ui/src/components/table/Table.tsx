@@ -55,7 +55,7 @@ export function TableHeader({
           border-b
           border-border
 
-          bg-surface-muted
+          bg-table-header
         `,
         className,
       )}
@@ -67,6 +67,11 @@ export function TableHeader({
 export type TableBodyProps =
   ComponentPropsWithRef<"tbody">;
 
+/*
+ * Body rows: hairline dividers, a warm
+ * brand tint on hover and a thin brand bar
+ * on the row's start edge (flips in RTL).
+ */
 export function TableBody({
   className,
   ref,
@@ -78,7 +83,20 @@ export function TableBody({
       className={cn(
         `
           divide-y
-          divide-border
+          divide-table-divider
+
+          [&>tr:hover]:bg-table-row-hover
+
+          [&>tr>td:first-child]:relative
+          [&>tr>td:first-child]:before:absolute
+          [&>tr>td:first-child]:before:inset-y-0
+          [&>tr>td:first-child]:before:start-0
+          [&>tr>td:first-child]:before:w-[3px]
+          [&>tr>td:first-child]:before:bg-brand-primary
+          [&>tr>td:first-child]:before:opacity-0
+          [&>tr>td:first-child]:before:transition-opacity
+          [&>tr>td:first-child]:before:content-['']
+          [&>tr:hover>td:first-child]:before:opacity-100
         `,
         className,
       )}
@@ -127,8 +145,6 @@ export function TableRow({
         `
           transition-colors
 
-          hover:bg-surface-muted
-
           data-[state=selected]:bg-brand-soft
         `,
         className,
@@ -151,9 +167,9 @@ export function TableHead({
       ref={ref}
       className={cn(
         `
-          h-11
+          h-12
 
-          px-4
+          px-5
 
           text-start
 
@@ -184,8 +200,8 @@ export function TableCell({
       ref={ref}
       className={cn(
         `
-          px-4
-          py-3
+          px-5
+          py-3.5
 
           text-start
 

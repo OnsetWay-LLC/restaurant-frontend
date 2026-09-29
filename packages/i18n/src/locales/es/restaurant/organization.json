@@ -1,0 +1,155 @@
+{
+  "fields": {
+    "name": "Nombre del restaurante",
+    "legalName": "Razón social",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "commercialRegistrationNumber": "Número de registro mercantil",
+    "taxNumber": "Número fiscal",
+    "country": "País",
+    "currency": "Moneda",
+    "timezone": "Zona horaria",
+    "branchName": "Nombre de la sucursal",
+    "contractType": "Tipo de propiedad",
+    "headOffice": "Sede central",
+    "parentBranch": "Sucursal principal"
+  },
+  "form": {
+    "save": "Guardar cambios",
+    "cancel": "Cancelar",
+    "saving": "Guardando…",
+    "optional": "opcional",
+    "countryPlaceholder": "Busca un país",
+    "currencyPlaceholder": "Busca una moneda",
+    "timezonePlaceholder": "Busca una ciudad o zona horaria",
+    "noMatches": "Sin resultados",
+    "errors": {
+      "tooLong": "El texto es demasiado largo.",
+      "nameRequired": "Escribe un nombre.",
+      "nameTaken": "Otra sucursal ya tiene este nombre.",
+      "emailInvalid": "Escribe un correo electrónico válido.",
+      "countryRequired": "Elige un país.",
+      "currencyRequired": "Elige una moneda.",
+      "timezoneRequired": "Elige una zona horaria.",
+      "headOfficeParent": "La sede central no puede depender de otra sucursal."
+    }
+  },
+  "restaurant": {
+    "title": "Perfil del restaurante",
+    "description": "Los datos oficiales y la configuración local de tu restaurante.",
+    "edit": "Editar",
+    "editTitle": "Editar perfil del restaurante",
+    "editDescription": "Los cambios se aplican a todo el restaurante.",
+    "saved": "Perfil del restaurante guardado.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "updatedAt": "Última actualización {{date}}",
+    "sections": {
+      "general": "Información general",
+      "localization": "Configuración local"
+    },
+    "localizationWarning": {
+      "title": "Revisa antes de guardar",
+      "currency": "La moneda se usa en los precios y los informes de todo el restaurante.",
+      "timezone": "La zona horaria cambia las horas que se muestran en pedidos, turnos e informes."
+    },
+    "branchOnly": {
+      "title": "Solo con acceso a todo el restaurante",
+      "description": "Tu acceso cubre sucursales concretas, por eso el perfil del restaurante no está disponible para ti. Pídeselo al propietario si lo necesitas."
+    },
+    "notFound": {
+      "title": "Aún no hay perfil del restaurante",
+      "description": "El perfil del restaurante no se ha configurado. Contacta con soporte."
+    }
+  },
+  "contractTypes": {
+    "company_owned": {
+      "label": "Propia",
+      "description": "Propiedad de tu empresa y gestionada por ella."
+    },
+    "franchise": {
+      "label": "Franquicia",
+      "description": "La gestiona un franquiciado con tu marca."
+    },
+    "managed_third_party": {
+      "label": "Gestionada por terceros",
+      "description": "La opera otra empresa por ti."
+    }
+  },
+  "branches": {
+    "title": "Sucursales",
+    "description": "Tus sucursales y cómo están organizadas.",
+    "add": "Añadir sucursal",
+    "search": "Busca por nombre de sucursal",
+    "statusFilter": "Filtrar por estado",
+    "statuses": {
+      "all": "Todas",
+      "active": "Activa",
+      "inactive": "Inactiva"
+    },
+    "columns": {
+      "name": "Sucursal",
+      "contractType": "Propiedad",
+      "locale": "País · moneda · zona horaria",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+    "underParent": "Depende de {{name}}",
+    "childCount_one": "{{count}} sucursal dependiente",
+    "childCount_other": "{{count}} sucursales dependientes",
+    "edit": "Editar",
+    "actionsLabel": "Acciones de {{name}}",
+    "empty": {
+      "title": "Aún no hay sucursales",
+      "description": "Añade tu primera sucursal para empezar a vender y gestionar el stock allí."
+    },
+    "mine": {
+      "title": "Solo ves tus sucursales",
+      "description": "Tu acceso cubre sucursales concretas. No se muestran las sucursales inactivas ni el resto del restaurante.",
+      "emptyTitle": "No tienes sucursales asignadas",
+      "emptyDescription": "Pide al propietario que te dé acceso a una sucursal."
+    },
+    "forbidden": {
+      "title": "No puedes ver todas las sucursales",
+      "description": "Esta lista necesita acceso a todo el restaurante."
+    },
+    "status": {
+      "deactivate": {
+        "button": "Desactivar",
+        "label": "Desactivar {{name}}",
+        "title": "¿Desactivar {{name}}?",
+        "description": "La sucursal sigue en esta lista, pero nadie podrá elegirla en el selector de sucursales hasta que se active de nuevo. No se borra nada.",
+        "confirm": "Desactivar",
+        "success": "{{name}} ahora está inactiva."
+      },
+      "activate": {
+        "button": "Activar",
+        "label": "Activar {{name}}",
+        "title": "¿Activar {{name}}?",
+        "description": "La sucursal vuelve al selector de sucursales para todos los que tienen acceso a ella.",
+        "confirm": "Activar",
+        "success": "{{name}} vuelve a estar activa."
+      }
+    },
+    "form": {
+      "createTitle": "Añadir sucursal",
+      "createDescription": "Ponle nombre a la sucursal y elige dónde va. Puedes cambiar los detalles más tarde.",
+      "create": "Añadir sucursal",
+      "editTitle": "Editar {{name}}",
+      "namePlaceholder": "p. ej., Abdoun",
+      "headOfficeHint": "La sucursal principal del restaurante. Solo puede haber una.",
+      "headOfficeTaken": "{{name}} ya es la sede central.",
+      "parentHint": "Déjalo vacío para una sucursal principal o colócala bajo otra sucursal.",
+      "noParent": "Ninguna (sucursal principal)",
+      "isHeadOffice": "Esta es la sede central",
+      "underParent": "Depende de {{name}}",
+      "topLevel": "Sucursal principal (no depende de otra)",
+      "unknownParent": "otra sucursal",
+      "structureFixed": "El lugar de la sucursal en la estructura no se puede cambiar después de crearla.",
+      "localeFromRestaurant": "El país, la moneda y la zona horaria se toman del perfil del restaurante.",
+      "created": "{{name}} añadida.",
+      "saved": "{{name}} guardada."
+    },
+    "childCount_many": "{{count}} sucursales dependientes"
+  }
+}

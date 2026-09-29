@@ -1,0 +1,158 @@
+{
+  "fields": {
+    "name": "اسم المطعم",
+    "legalName": "الاسم القانوني",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "commercialRegistrationNumber": "رقم السجل التجاري",
+    "taxNumber": "الرقم الضريبي",
+    "country": "الدولة",
+    "currency": "العملة",
+    "timezone": "المنطقة الزمنية",
+    "branchName": "اسم الفرع",
+    "contractType": "نوع الملكية",
+    "headOffice": "المكتب الرئيسي",
+    "parentBranch": "الفرع الأب"
+  },
+  "form": {
+    "save": "حفظ التغييرات",
+    "cancel": "إلغاء",
+    "saving": "جارٍ الحفظ…",
+    "optional": "اختياري",
+    "countryPlaceholder": "ابحث عن دولة",
+    "currencyPlaceholder": "ابحث عن عملة",
+    "timezonePlaceholder": "ابحث عن مدينة أو منطقة زمنية",
+    "noMatches": "لا توجد نتائج",
+    "errors": {
+      "tooLong": "النص أطول من المسموح.",
+      "nameRequired": "أدخل الاسم.",
+      "nameTaken": "يوجد فرع آخر بنفس الاسم.",
+      "emailInvalid": "أدخل بريدًا إلكترونيًا صحيحًا.",
+      "countryRequired": "اختر الدولة.",
+      "currencyRequired": "اختر العملة.",
+      "timezoneRequired": "اختر المنطقة الزمنية.",
+      "headOfficeParent": "المكتب الرئيسي لا يكون تابعًا لفرع آخر."
+    }
+  },
+  "restaurant": {
+    "title": "ملف المطعم",
+    "description": "البيانات الرسمية للمطعم وإعداداته المحلية.",
+    "edit": "تعديل",
+    "editTitle": "تعديل ملف المطعم",
+    "editDescription": "التغييرات تنطبق على المطعم كاملًا.",
+    "saved": "تم حفظ ملف المطعم.",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "updatedAt": "آخر تحديث {{date}}",
+    "sections": {
+      "general": "معلومات عامة",
+      "localization": "الإعدادات المحلية"
+    },
+    "localizationWarning": {
+      "title": "تأكد قبل الحفظ",
+      "currency": "العملة تُستخدم في الأسعار والتقارير في كل المطعم.",
+      "timezone": "المنطقة الزمنية تغيّر الأوقات الظاهرة في الطلبات والورديات والتقارير."
+    },
+    "branchOnly": {
+      "title": "متاح فقط لمن يملك صلاحية على كل المطعم",
+      "description": "صلاحياتك على فروع محددة، لذلك ملف المطعم غير متاح لك. اطلبه من المالك إذا احتجته."
+    },
+    "notFound": {
+      "title": "لا يوجد ملف للمطعم بعد",
+      "description": "لم يتم إعداد ملف المطعم. تواصل مع الدعم."
+    }
+  },
+  "contractTypes": {
+    "company_owned": {
+      "label": "ملك الشركة",
+      "description": "مملوك وتديره شركتك."
+    },
+    "franchise": {
+      "label": "امتياز (فرانشايز)",
+      "description": "يديره شريك امتياز تحت علامتك التجارية."
+    },
+    "managed_third_party": {
+      "label": "تديره جهة أخرى",
+      "description": "تشغّله شركة أخرى نيابةً عنك."
+    }
+  },
+  "branches": {
+    "title": "الفروع",
+    "description": "فروع المطعم وطريقة تنظيمها.",
+    "add": "إضافة فرع",
+    "search": "ابحث باسم الفرع",
+    "statusFilter": "تصفية حسب الحالة",
+    "statuses": {
+      "all": "الكل",
+      "active": "فعّال",
+      "inactive": "موقوف"
+    },
+    "columns": {
+      "name": "الفرع",
+      "contractType": "الملكية",
+      "locale": "الدولة · العملة · المنطقة الزمنية",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "underParent": "تابع لـ {{name}}",
+    "childCount_one": "فرع واحد تابع له",
+    "childCount_other": "{{count}} فرع تابع له",
+    "edit": "تعديل",
+    "actionsLabel": "إجراءات {{name}}",
+    "empty": {
+      "title": "لا توجد فروع بعد",
+      "description": "أضف أول فرع لتبدأ البيع وإدارة المخزون فيه."
+    },
+    "mine": {
+      "title": "تظهر لك فروعك فقط",
+      "description": "صلاحياتك على فروع محددة. الفروع الموقوفة وباقي فروع المطعم لا تظهر هنا.",
+      "emptyTitle": "لا توجد فروع مخصصة لك",
+      "emptyDescription": "اطلب من المالك إعطاءك صلاحية على فرع."
+    },
+    "forbidden": {
+      "title": "لا يمكنك رؤية كل الفروع",
+      "description": "هذه القائمة تحتاج صلاحية على المطعم كاملًا."
+    },
+    "status": {
+      "deactivate": {
+        "button": "إيقاف",
+        "label": "إيقاف {{name}}",
+        "title": "إيقاف {{name}}؟",
+        "description": "يبقى الفرع في هذه القائمة، لكن لن يستطيع أحد اختياره من قائمة الفروع حتى يُعاد تفعيله. لن يُحذف أي شيء.",
+        "confirm": "إيقاف",
+        "success": "تم إيقاف {{name}}."
+      },
+      "activate": {
+        "button": "تفعيل",
+        "label": "تفعيل {{name}}",
+        "title": "تفعيل {{name}}؟",
+        "description": "يعود الفرع إلى قائمة الفروع لكل من لديه صلاحية عليه.",
+        "confirm": "تفعيل",
+        "success": "تم تفعيل {{name}} من جديد."
+      }
+    },
+    "form": {
+      "createTitle": "إضافة فرع",
+      "createDescription": "سمِّ الفرع واختر مكانه. يمكنك تعديل التفاصيل لاحقًا.",
+      "create": "إضافة الفرع",
+      "editTitle": "تعديل {{name}}",
+      "namePlaceholder": "مثال: عبدون",
+      "headOfficeHint": "الفرع الرئيسي للمطعم. يوجد مكتب رئيسي واحد فقط.",
+      "headOfficeTaken": "{{name}} هو المكتب الرئيسي حاليًا.",
+      "parentHint": "اتركه فارغًا لفرع رئيسي، أو اجعله تابعًا لفرع آخر.",
+      "noParent": "بدون (فرع رئيسي)",
+      "isHeadOffice": "هذا هو المكتب الرئيسي",
+      "underParent": "تابع لـ {{name}}",
+      "topLevel": "فرع رئيسي (غير تابع لفرع آخر)",
+      "unknownParent": "فرع آخر",
+      "structureFixed": "لا يمكن تغيير مكان الفرع في الهيكل بعد إنشائه.",
+      "localeFromRestaurant": "الدولة والعملة والمنطقة الزمنية مأخوذة من ملف المطعم.",
+      "created": "تمت إضافة {{name}}.",
+      "saved": "تم حفظ {{name}}."
+    },
+    "childCount_zero": "لا توجد فروع تابعة",
+    "childCount_two": "فرعان تابعان له",
+    "childCount_few": "{{count}} فروع تابعة له",
+    "childCount_many": "{{count}} فرعًا تابعًا له"
+  }
+}

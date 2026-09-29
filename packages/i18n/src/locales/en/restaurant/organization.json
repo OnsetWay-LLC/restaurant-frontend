@@ -1,0 +1,154 @@
+{
+  "fields": {
+    "name": "Restaurant name",
+    "legalName": "Legal name",
+    "email": "Email",
+    "phone": "Phone",
+    "commercialRegistrationNumber": "Commercial registration number",
+    "taxNumber": "Tax number",
+    "country": "Country",
+    "currency": "Currency",
+    "timezone": "Time zone",
+    "branchName": "Branch name",
+    "contractType": "Ownership type",
+    "headOffice": "Head office",
+    "parentBranch": "Parent branch"
+  },
+  "form": {
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "optional": "optional",
+    "countryPlaceholder": "Search for a country",
+    "currencyPlaceholder": "Search for a currency",
+    "timezonePlaceholder": "Search for a city or time zone",
+    "noMatches": "No matches",
+    "errors": {
+      "tooLong": "This is too long.",
+      "nameRequired": "Enter a name.",
+      "nameTaken": "Another branch already has this name.",
+      "emailInvalid": "Enter a valid email address.",
+      "countryRequired": "Choose a country.",
+      "currencyRequired": "Choose a currency.",
+      "timezoneRequired": "Choose a time zone.",
+      "headOfficeParent": "A head office can't be under another branch."
+    }
+  },
+  "restaurant": {
+    "title": "Restaurant profile",
+    "description": "Your restaurant's official details and local settings.",
+    "edit": "Edit",
+    "editTitle": "Edit restaurant profile",
+    "editDescription": "Changes apply to the whole restaurant.",
+    "saved": "Restaurant profile saved.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "updatedAt": "Last updated {{date}}",
+    "sections": {
+      "general": "General information",
+      "localization": "Local settings"
+    },
+    "localizationWarning": {
+      "title": "Check before saving",
+      "currency": "The currency is used for prices and reports across the restaurant.",
+      "timezone": "The time zone changes the times shown on orders, shifts and reports."
+    },
+    "branchOnly": {
+      "title": "Only for whole-restaurant access",
+      "description": "Your access covers specific branches, so the restaurant profile isn't available to you. Ask the owner if you need it."
+    },
+    "notFound": {
+      "title": "No restaurant profile yet",
+      "description": "The restaurant profile hasn't been set up. Contact support."
+    }
+  },
+  "contractTypes": {
+    "company_owned": {
+      "label": "Company-owned",
+      "description": "Owned and run by your company."
+    },
+    "franchise": {
+      "label": "Franchise",
+      "description": "Run by a franchise partner under your brand."
+    },
+    "managed_third_party": {
+      "label": "Managed by a third party",
+      "description": "Operated for you by another company."
+    }
+  },
+  "branches": {
+    "title": "Branches",
+    "description": "Your branches and how they're organized.",
+    "add": "Add branch",
+    "search": "Search by branch name",
+    "statusFilter": "Filter by status",
+    "statuses": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "name": "Branch",
+      "contractType": "Ownership",
+      "locale": "Country · currency · time zone",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "underParent": "Under {{name}}",
+    "childCount_one": "{{count}} branch under it",
+    "childCount_other": "{{count}} branches under it",
+    "edit": "Edit",
+    "actionsLabel": "Actions for {{name}}",
+    "empty": {
+      "title": "No branches yet",
+      "description": "Add your first branch to start selling and managing stock there."
+    },
+    "mine": {
+      "title": "You're seeing your branches only",
+      "description": "Your access covers specific branches. Inactive branches and the rest of the restaurant aren't shown.",
+      "emptyTitle": "No branches assigned to you",
+      "emptyDescription": "Ask the owner to give you access to a branch."
+    },
+    "forbidden": {
+      "title": "You can't see all branches",
+      "description": "This list needs access to the whole restaurant."
+    },
+    "status": {
+      "deactivate": {
+        "button": "Deactivate",
+        "label": "Deactivate {{name}}",
+        "title": "Deactivate {{name}}?",
+        "description": "The branch stays in this list, but nobody can pick it in the branch selector until it's activated again. Nothing is deleted.",
+        "confirm": "Deactivate",
+        "success": "{{name}} is now inactive."
+      },
+      "activate": {
+        "button": "Activate",
+        "label": "Activate {{name}}",
+        "title": "Activate {{name}}?",
+        "description": "The branch comes back to the branch selector for everyone who has access to it.",
+        "confirm": "Activate",
+        "success": "{{name}} is active again."
+      }
+    },
+    "form": {
+      "createTitle": "Add branch",
+      "createDescription": "Name the branch and choose where it sits. You can change the details later.",
+      "create": "Add branch",
+      "editTitle": "Edit {{name}}",
+      "namePlaceholder": "e.g. Abdoun",
+      "headOfficeHint": "The main branch of the restaurant. There can be only one.",
+      "headOfficeTaken": "{{name}} is already the head office.",
+      "parentHint": "Leave empty for a main branch, or put it under another branch.",
+      "noParent": "None (main branch)",
+      "isHeadOffice": "This is the head office",
+      "underParent": "Under {{name}}",
+      "topLevel": "Main branch (not under another branch)",
+      "unknownParent": "another branch",
+      "structureFixed": "The branch's place in the structure can't be changed after it's created.",
+      "localeFromRestaurant": "Country, currency and time zone start from the restaurant profile.",
+      "created": "{{name}} added.",
+      "saved": "{{name}} saved."
+    }
+  }
+}

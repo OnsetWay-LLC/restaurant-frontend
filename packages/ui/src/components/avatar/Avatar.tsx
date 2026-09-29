@@ -24,8 +24,13 @@ export const avatarVariants = cva(
 
     "bg-brand-soft",
 
+    "ring-1",
+    "ring-inset",
+    "ring-brand-primary/20",
+
     "font-semibold",
     "text-brand-secondary",
+    "dark:text-brand-primary",
   ],
   {
     variants: {

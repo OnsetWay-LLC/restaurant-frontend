@@ -71,7 +71,10 @@ export function EditUserSheet({
   open,
   onOpenChange,
 }: {
-  user: UserDetail;
+  /*
+   * The profile's record or a list row.
+   */
+  user: Pick<UserDetail, "id" | "fullName" | "defaultBranchId">;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {

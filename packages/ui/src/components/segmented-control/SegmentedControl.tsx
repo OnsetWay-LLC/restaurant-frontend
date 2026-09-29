@@ -28,6 +28,12 @@ export interface SegmentedControlOption {
   description?: ReactNode;
   icon?: ReactNode;
   disabled?: boolean;
+
+  /*
+   * Small number pill after the label, e.g.
+   * how many items a filter would show.
+   */
+  count?: number;
 }
 
 export interface SegmentedControlProps {
@@ -94,7 +100,8 @@ export function SegmentedControl({
             "text-fg-secondary transition-[background-color,color,box-shadow]",
             "hover:text-fg",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
-            "data-[state=checked]:bg-surface data-[state=checked]:text-fg data-[state=checked]:shadow-sm",
+            "group data-[state=checked]:bg-surface data-[state=checked]:text-fg data-[state=checked]:shadow-sm",
+            "data-[state=checked]:ring-1 data-[state=checked]:ring-brand-primary/45",
             "disabled:cursor-not-allowed disabled:opacity-50",
             hasDescriptions ? "py-2.5" : size === "sm" ? "h-8" : "h-10",
           )}
@@ -112,6 +119,28 @@ export function SegmentedControl({
             )}
 
             <span className="truncate">{option.label}</span>
+
+            {option.count !== undefined && (
+              <span
+                className="
+                  min-w-5
+                  shrink-0
+                  rounded-chip
+                  bg-border/60
+                  px-1.5
+                  text-center
+                  type-caption
+                  font-semibold
+                  tabular-nums
+                  text-fg-secondary
+                  transition-colors
+                  group-data-[state=checked]:bg-brand-primary/15
+                  group-data-[state=checked]:text-brand-primary
+                "
+              >
+                {option.count}
+              </span>
+            )}
           </span>
 
           {option.description && (

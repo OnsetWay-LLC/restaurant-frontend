@@ -15,7 +15,8 @@
       "contact": "التواصل",
       "roles": "الأدوار",
       "status": "الحالة",
-      "lastLogin": "آخر دخول"
+      "lastLogin": "آخر دخول",
+      "actions": "الإجراءات"
     },
     "neverSignedIn": "لم يسجّل دخوله بعد",
     "noRoles": "بلا أدوار",
@@ -25,7 +26,11 @@
       "title": "لا يوجد مستخدمون بعد",
       "description": "سيظهر هنا المستخدمون الذين تضيفهم."
     },
-    "openProfile": "فتح ملف {{name}}"
+    "openProfile": "فتح ملف {{name}}",
+    "actions": {
+      "open": "فتح البروفايل",
+      "label": "إجراءات {{name}}"
+    }
   },
   "status": {
     "active": "نشط",

@@ -13,6 +13,14 @@ import {
 } from "./ComingSoonPage";
 
 import {
+  BranchesListPage,
+} from "./organization/branches/BranchesListPage";
+
+import {
+  RestaurantProfilePage,
+} from "./organization/restaurant/RestaurantProfilePage";
+
+import {
   RoleDetailPage,
 } from "./security/roles/RoleDetailPage";
 
@@ -62,9 +70,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     descriptionKey: "features.restaurantProfile",
     icon: Building2,
     permission: "org.restaurant.view",
-    element: (
-      <ComingSoonPage titleKey="navigation.restaurantProfile" />
-    ),
+    element: <RestaurantProfilePage />,
   },
   {
     key: "branches",
@@ -74,9 +80,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     descriptionKey: "features.branches",
     icon: MapPin,
     permission: "org.branch.view",
-    element: (
-      <ComingSoonPage titleKey="navigation.branches" />
-    ),
+    element: <BranchesListPage />,
   },
 
   /*

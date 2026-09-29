@@ -1,0 +1,155 @@
+{
+  "fields": {
+    "name": "Nome del ristorante",
+    "legalName": "Ragione sociale",
+    "email": "Email",
+    "phone": "Telefono",
+    "commercialRegistrationNumber": "Numero di registro delle imprese",
+    "taxNumber": "Partita IVA",
+    "country": "Paese",
+    "currency": "Valuta",
+    "timezone": "Fuso orario",
+    "branchName": "Nome della filiale",
+    "contractType": "Tipo di proprietà",
+    "headOffice": "Sede centrale",
+    "parentBranch": "Filiale principale"
+  },
+  "form": {
+    "save": "Salva modifiche",
+    "cancel": "Annulla",
+    "saving": "Salvataggio…",
+    "optional": "facoltativo",
+    "countryPlaceholder": "Cerca un paese",
+    "currencyPlaceholder": "Cerca una valuta",
+    "timezonePlaceholder": "Cerca una città o un fuso orario",
+    "noMatches": "Nessun risultato",
+    "errors": {
+      "tooLong": "Il testo è troppo lungo.",
+      "nameRequired": "Inserisci un nome.",
+      "nameTaken": "Un'altra filiale ha già questo nome.",
+      "emailInvalid": "Inserisci un indirizzo email valido.",
+      "countryRequired": "Scegli un paese.",
+      "currencyRequired": "Scegli una valuta.",
+      "timezoneRequired": "Scegli un fuso orario.",
+      "headOfficeParent": "La sede centrale non può dipendere da un'altra filiale."
+    }
+  },
+  "restaurant": {
+    "title": "Profilo del ristorante",
+    "description": "I dati ufficiali e le impostazioni locali del tuo ristorante.",
+    "edit": "Modifica",
+    "editTitle": "Modifica profilo del ristorante",
+    "editDescription": "Le modifiche valgono per tutto il ristorante.",
+    "saved": "Profilo del ristorante salvato.",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "updatedAt": "Ultimo aggiornamento {{date}}",
+    "sections": {
+      "general": "Informazioni generali",
+      "localization": "Impostazioni locali"
+    },
+    "localizationWarning": {
+      "title": "Controlla prima di salvare",
+      "currency": "La valuta è usata per prezzi e report in tutto il ristorante.",
+      "timezone": "Il fuso orario cambia gli orari mostrati su ordini, turni e report."
+    },
+    "branchOnly": {
+      "title": "Solo con accesso a tutto il ristorante",
+      "description": "Il tuo accesso riguarda filiali specifiche, quindi il profilo del ristorante non è disponibile per te. Chiedi al proprietario se ti serve."
+    },
+    "notFound": {
+      "title": "Nessun profilo del ristorante",
+      "description": "Il profilo del ristorante non è stato configurato. Contatta l'assistenza."
+    }
+  },
+  "contractTypes": {
+    "company_owned": {
+      "label": "Di proprietà",
+      "description": "Di proprietà della tua azienda e gestita da essa."
+    },
+    "franchise": {
+      "label": "Franchising",
+      "description": "Gestita da un affiliato con il tuo marchio."
+    },
+    "managed_third_party": {
+      "label": "Gestita da terzi",
+      "description": "Gestita per te da un'altra azienda."
+    }
+  },
+  "branches": {
+    "title": "Filiali",
+    "description": "Le tue filiali e come sono organizzate.",
+    "add": "Aggiungi filiale",
+    "search": "Cerca per nome della filiale",
+    "statusFilter": "Filtra per stato",
+    "statuses": {
+      "all": "Tutte",
+      "active": "Attiva",
+      "inactive": "Inattiva"
+    },
+    "columns": {
+      "name": "Filiale",
+      "contractType": "Proprietà",
+      "locale": "Paese · valuta · fuso orario",
+      "status": "Stato",
+      "actions": "Azioni"
+    },
+    "underParent": "Sotto {{name}}",
+    "childCount_one": "{{count}} filiale collegata",
+    "childCount_other": "{{count}} filiali collegate",
+    "edit": "Modifica",
+    "actionsLabel": "Azioni per {{name}}",
+    "empty": {
+      "title": "Ancora nessuna filiale",
+      "description": "Aggiungi la prima filiale per iniziare a vendere e gestire lo stock."
+    },
+    "mine": {
+      "title": "Vedi solo le tue filiali",
+      "description": "Il tuo accesso riguarda filiali specifiche. Le filiali inattive e il resto del ristorante non sono mostrati.",
+      "emptyTitle": "Nessuna filiale assegnata a te",
+      "emptyDescription": "Chiedi al proprietario di darti accesso a una filiale."
+    },
+    "forbidden": {
+      "title": "Non puoi vedere tutte le filiali",
+      "description": "Questo elenco richiede l'accesso a tutto il ristorante."
+    },
+    "status": {
+      "deactivate": {
+        "button": "Disattiva",
+        "label": "Disattiva {{name}}",
+        "title": "Disattivare {{name}}?",
+        "description": "La filiale resta in questo elenco, ma nessuno potrà sceglierla nel selettore finché non viene riattivata. Non viene eliminato nulla.",
+        "confirm": "Disattiva",
+        "success": "{{name}} ora è inattiva."
+      },
+      "activate": {
+        "button": "Attiva",
+        "label": "Attiva {{name}}",
+        "title": "Attivare {{name}}?",
+        "description": "La filiale torna nel selettore per tutti quelli che vi hanno accesso.",
+        "confirm": "Attiva",
+        "success": "{{name}} è di nuovo attiva."
+      }
+    },
+    "form": {
+      "createTitle": "Aggiungi filiale",
+      "createDescription": "Dai un nome alla filiale e scegli dove collocarla. Potrai modificare i dettagli in seguito.",
+      "create": "Aggiungi filiale",
+      "editTitle": "Modifica {{name}}",
+      "namePlaceholder": "es. Abdoun",
+      "headOfficeHint": "La filiale principale del ristorante. Può essercene una sola.",
+      "headOfficeTaken": "{{name}} è già la sede centrale.",
+      "parentHint": "Lascia vuoto per una filiale principale o collocala sotto un'altra filiale.",
+      "noParent": "Nessuna (filiale principale)",
+      "isHeadOffice": "Questa è la sede centrale",
+      "underParent": "Sotto {{name}}",
+      "topLevel": "Filiale principale (non sotto un'altra)",
+      "unknownParent": "un'altra filiale",
+      "structureFixed": "La posizione della filiale nella struttura non può cambiare dopo la creazione.",
+      "localeFromRestaurant": "Paese, valuta e fuso orario vengono dal profilo del ristorante.",
+      "created": "{{name}} aggiunta.",
+      "saved": "{{name}} salvata."
+    },
+    "childCount_many": "{{count}} filiali collegate"
+  }
+}

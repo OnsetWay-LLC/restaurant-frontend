@@ -149,12 +149,15 @@ export function ListPageTemplate({
                 <span
                   className="
                     rounded-chip
-                    bg-surface-muted
+                    border
+                    border-brand-primary/20
+                    bg-brand-soft
                     px-2
                     py-0.5
                     type-label
                     font-semibold
-                    text-fg-secondary
+                    tabular-nums
+                    text-brand-primary
                   "
                 >
                   {total}
@@ -172,9 +175,9 @@ export function ListPageTemplate({
             flex
             flex-col
             gap-3
-            md:flex-row
-            md:items-center
-            md:justify-between
+            lg:flex-row
+            lg:items-center
+            lg:justify-between
           "
         >
           {search && (
@@ -201,6 +204,8 @@ export function ListPageTemplate({
           border
           border-border
           bg-surface
+          shadow-sm
+          dark:shadow-none
         "
       >
         {status === "loading" ? (
@@ -335,7 +340,7 @@ function DebouncedSearch({
   }, [draft, value, onChange]);
 
   return (
-    <div className="w-full md:max-w-sm">
+    <div className="w-full lg:max-w-md">
       <SearchBar
         value={draft}
         onValueChange={setDraft}

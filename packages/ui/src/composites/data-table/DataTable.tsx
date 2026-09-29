@@ -231,6 +231,9 @@ export function DataTable<
 
                                 font-semibold
 
+                                transition-colors
+                                hover:text-fg
+
                                 outline-none
 
                                 focus-visible:ring-2
@@ -252,13 +255,13 @@ export function DataTable<
                               "asc" ? (
                                 <ArrowUp
                                   aria-hidden="true"
-                                  className="size-3.5"
+                                  className="size-3.5 text-brand-primary"
                                 />
                               ) : sorted ===
                                 "desc" ? (
                                 <ArrowDown
                                   aria-hidden="true"
-                                  className="size-3.5"
+                                  className="size-3.5 text-brand-primary"
                                 />
                               ) : (
                                 <ArrowUpDown

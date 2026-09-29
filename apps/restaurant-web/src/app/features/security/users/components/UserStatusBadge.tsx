@@ -16,7 +16,7 @@ import type {
 
 /*
  * Active (green) / Suspended (amber) /
- * Terminated (grey).
+ * Terminated (red).
  */
 export function UserStatusBadge({
   status,

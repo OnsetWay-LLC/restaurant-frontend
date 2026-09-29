@@ -1,0 +1,154 @@
+{
+  "fields": {
+    "name": "餐厅名称",
+    "legalName": "法定名称",
+    "email": "电子邮箱",
+    "phone": "电话",
+    "commercialRegistrationNumber": "商业登记号",
+    "taxNumber": "税号",
+    "country": "国家/地区",
+    "currency": "货币",
+    "timezone": "时区",
+    "branchName": "门店名称",
+    "contractType": "所有权类型",
+    "headOffice": "总部",
+    "parentBranch": "上级门店"
+  },
+  "form": {
+    "save": "保存更改",
+    "cancel": "取消",
+    "saving": "正在保存…",
+    "optional": "可选",
+    "countryPlaceholder": "搜索国家/地区",
+    "currencyPlaceholder": "搜索货币",
+    "timezonePlaceholder": "搜索城市或时区",
+    "noMatches": "没有匹配结果",
+    "errors": {
+      "tooLong": "内容太长。",
+      "nameRequired": "请输入名称。",
+      "nameTaken": "已有其他门店使用这个名称。",
+      "emailInvalid": "请输入有效的电子邮箱。",
+      "countryRequired": "请选择国家/地区。",
+      "currencyRequired": "请选择货币。",
+      "timezoneRequired": "请选择时区。",
+      "headOfficeParent": "总部不能隶属于其他门店。"
+    }
+  },
+  "restaurant": {
+    "title": "餐厅资料",
+    "description": "餐厅的正式信息和本地设置。",
+    "edit": "编辑",
+    "editTitle": "编辑餐厅资料",
+    "editDescription": "更改将应用于整个餐厅。",
+    "saved": "餐厅资料已保存。",
+    "copy": "复制",
+    "copied": "已复制",
+    "updatedAt": "最后更新于 {{date}}",
+    "sections": {
+      "general": "基本信息",
+      "localization": "本地设置"
+    },
+    "localizationWarning": {
+      "title": "保存前请确认",
+      "currency": "货币用于整个餐厅的价格和报表。",
+      "timezone": "时区会改变订单、班次和报表中显示的时间。"
+    },
+    "branchOnly": {
+      "title": "仅限拥有整个餐厅权限的用户",
+      "description": "你的权限仅限于特定门店，因此无法查看餐厅资料。如有需要，请联系店主。"
+    },
+    "notFound": {
+      "title": "还没有餐厅资料",
+      "description": "餐厅资料尚未设置。请联系支持团队。"
+    }
+  },
+  "contractTypes": {
+    "company_owned": {
+      "label": "直营",
+      "description": "由你的公司拥有并经营。"
+    },
+    "franchise": {
+      "label": "加盟",
+      "description": "由加盟商以你的品牌经营。"
+    },
+    "managed_third_party": {
+      "label": "第三方托管",
+      "description": "由其他公司代为经营。"
+    }
+  },
+  "branches": {
+    "title": "门店",
+    "description": "你的门店及其组织结构。",
+    "add": "添加门店",
+    "search": "按门店名称搜索",
+    "statusFilter": "按状态筛选",
+    "statuses": {
+      "all": "全部",
+      "active": "启用",
+      "inactive": "停用"
+    },
+    "columns": {
+      "name": "门店",
+      "contractType": "所有权",
+      "locale": "国家/地区 · 货币 · 时区",
+      "status": "状态",
+      "actions": "操作"
+    },
+    "underParent": "隶属于 {{name}}",
+    "childCount_one": "下属 {{count}} 家门店",
+    "childCount_other": "下属 {{count}} 家门店",
+    "edit": "编辑",
+    "actionsLabel": "{{name}} 的操作",
+    "empty": {
+      "title": "还没有门店",
+      "description": "添加第一家门店，开始在那里销售和管理库存。"
+    },
+    "mine": {
+      "title": "你只能看到自己的门店",
+      "description": "你的权限仅限于特定门店。停用的门店和餐厅的其他部分不会显示。",
+      "emptyTitle": "没有分配给你的门店",
+      "emptyDescription": "请联系店主为你开通门店权限。"
+    },
+    "forbidden": {
+      "title": "你无法查看所有门店",
+      "description": "此列表需要整个餐厅的权限。"
+    },
+    "status": {
+      "deactivate": {
+        "button": "停用",
+        "label": "停用 {{name}}",
+        "title": "停用 {{name}}？",
+        "description": "门店仍保留在此列表中，但在重新启用之前，任何人都无法在门店选择器中选择它。不会删除任何数据。",
+        "confirm": "停用",
+        "success": "{{name}} 已停用。"
+      },
+      "activate": {
+        "button": "启用",
+        "label": "启用 {{name}}",
+        "title": "启用 {{name}}？",
+        "description": "所有有权限的用户都能再次在门店选择器中看到该门店。",
+        "confirm": "启用",
+        "success": "{{name}} 已重新启用。"
+      }
+    },
+    "form": {
+      "createTitle": "添加门店",
+      "createDescription": "为门店命名并选择它的位置。之后可以修改详细信息。",
+      "create": "添加门店",
+      "editTitle": "编辑 {{name}}",
+      "namePlaceholder": "例如：Abdoun",
+      "headOfficeHint": "餐厅的主门店，只能有一个。",
+      "headOfficeTaken": "{{name}} 已是总部。",
+      "parentHint": "留空表示主门店，或将其归入其他门店下。",
+      "noParent": "无（主门店）",
+      "isHeadOffice": "这是总部",
+      "underParent": "隶属于 {{name}}",
+      "topLevel": "主门店（不隶属于其他门店）",
+      "unknownParent": "其他门店",
+      "structureFixed": "门店创建后，其在结构中的位置不能更改。",
+      "localeFromRestaurant": "国家/地区、货币和时区取自餐厅资料。",
+      "created": "已添加 {{name}}。",
+      "saved": "已保存 {{name}}。"
+    }
+  }
+}

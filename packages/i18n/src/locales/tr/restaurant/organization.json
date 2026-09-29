@@ -1,0 +1,154 @@
+{
+  "fields": {
+    "name": "Restoran adı",
+    "legalName": "Yasal unvan",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "commercialRegistrationNumber": "Ticaret sicil numarası",
+    "taxNumber": "Vergi numarası",
+    "country": "Ülke",
+    "currency": "Para birimi",
+    "timezone": "Saat dilimi",
+    "branchName": "Şube adı",
+    "contractType": "Sahiplik türü",
+    "headOffice": "Genel merkez",
+    "parentBranch": "Bağlı olduğu şube"
+  },
+  "form": {
+    "save": "Değişiklikleri kaydet",
+    "cancel": "İptal",
+    "saving": "Kaydediliyor…",
+    "optional": "isteğe bağlı",
+    "countryPlaceholder": "Ülke ara",
+    "currencyPlaceholder": "Para birimi ara",
+    "timezonePlaceholder": "Şehir veya saat dilimi ara",
+    "noMatches": "Sonuç yok",
+    "errors": {
+      "tooLong": "Metin çok uzun.",
+      "nameRequired": "Bir ad girin.",
+      "nameTaken": "Başka bir şube bu adı kullanıyor.",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "countryRequired": "Bir ülke seçin.",
+      "currencyRequired": "Bir para birimi seçin.",
+      "timezoneRequired": "Bir saat dilimi seçin.",
+      "headOfficeParent": "Genel merkez başka bir şubeye bağlı olamaz."
+    }
+  },
+  "restaurant": {
+    "title": "Restoran profili",
+    "description": "Restoranınızın resmî bilgileri ve yerel ayarları.",
+    "edit": "Düzenle",
+    "editTitle": "Restoran profilini düzenle",
+    "editDescription": "Değişiklikler tüm restorana uygulanır.",
+    "saved": "Restoran profili kaydedildi.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "updatedAt": "Son güncelleme {{date}}",
+    "sections": {
+      "general": "Genel bilgiler",
+      "localization": "Yerel ayarlar"
+    },
+    "localizationWarning": {
+      "title": "Kaydetmeden önce kontrol edin",
+      "currency": "Para birimi tüm restorandaki fiyatlarda ve raporlarda kullanılır.",
+      "timezone": "Saat dilimi siparişlerde, vardiyalarda ve raporlarda görünen saatleri değiştirir."
+    },
+    "branchOnly": {
+      "title": "Yalnızca tüm restorana erişimi olanlar için",
+      "description": "Erişiminiz belirli şubeleri kapsıyor, bu yüzden restoran profili size açık değil. Gerekirse sahibinden isteyin."
+    },
+    "notFound": {
+      "title": "Henüz restoran profili yok",
+      "description": "Restoran profili kurulmamış. Destekle iletişime geçin."
+    }
+  },
+  "contractTypes": {
+    "company_owned": {
+      "label": "Şirkete ait",
+      "description": "Şirketinize ait ve şirketiniz tarafından işletiliyor."
+    },
+    "franchise": {
+      "label": "Franchise",
+      "description": "Markanız altında bir franchise ortağı tarafından işletiliyor."
+    },
+    "managed_third_party": {
+      "label": "Üçüncü tarafça işletilen",
+      "description": "Sizin adınıza başka bir şirket tarafından işletiliyor."
+    }
+  },
+  "branches": {
+    "title": "Şubeler",
+    "description": "Şubeleriniz ve nasıl düzenlendikleri.",
+    "add": "Şube ekle",
+    "search": "Şube adına göre ara",
+    "statusFilter": "Duruma göre filtrele",
+    "statuses": {
+      "all": "Tümü",
+      "active": "Aktif",
+      "inactive": "Pasif"
+    },
+    "columns": {
+      "name": "Şube",
+      "contractType": "Sahiplik",
+      "locale": "Ülke · para birimi · saat dilimi",
+      "status": "Durum",
+      "actions": "İşlemler"
+    },
+    "underParent": "{{name}} şubesine bağlı",
+    "childCount_one": "Bağlı {{count}} şube",
+    "childCount_other": "Bağlı {{count}} şube",
+    "edit": "Düzenle",
+    "actionsLabel": "{{name}} için işlemler",
+    "empty": {
+      "title": "Henüz şube yok",
+      "description": "Satış yapmaya ve stok yönetmeye başlamak için ilk şubenizi ekleyin."
+    },
+    "mine": {
+      "title": "Yalnızca kendi şubelerinizi görüyorsunuz",
+      "description": "Erişiminiz belirli şubeleri kapsıyor. Pasif şubeler ve restoranın geri kalanı gösterilmez.",
+      "emptyTitle": "Size atanmış şube yok",
+      "emptyDescription": "Sahibinden bir şubeye erişim vermesini isteyin."
+    },
+    "forbidden": {
+      "title": "Tüm şubeleri göremezsiniz",
+      "description": "Bu liste tüm restorana erişim gerektirir."
+    },
+    "status": {
+      "deactivate": {
+        "button": "Pasifleştir",
+        "label": "{{name}} pasifleştir",
+        "title": "{{name}} pasifleştirilsin mi?",
+        "description": "Şube bu listede kalır, ancak yeniden etkinleştirilene kadar şube seçicide kimse seçemez. Hiçbir şey silinmez.",
+        "confirm": "Pasifleştir",
+        "success": "{{name}} artık pasif."
+      },
+      "activate": {
+        "button": "Etkinleştir",
+        "label": "{{name}} etkinleştir",
+        "title": "{{name}} etkinleştirilsin mi?",
+        "description": "Şube, erişimi olan herkes için şube seçiciye geri döner.",
+        "confirm": "Etkinleştir",
+        "success": "{{name}} yeniden aktif."
+      }
+    },
+    "form": {
+      "createTitle": "Şube ekle",
+      "createDescription": "Şubeye bir ad verin ve yerini seçin. Ayrıntıları daha sonra değiştirebilirsiniz.",
+      "create": "Şubeyi ekle",
+      "editTitle": "{{name}} düzenle",
+      "namePlaceholder": "ör. Abdoun",
+      "headOfficeHint": "Restoranın ana şubesi. Yalnızca bir tane olabilir.",
+      "headOfficeTaken": "{{name}} zaten genel merkez.",
+      "parentHint": "Ana şube için boş bırakın veya başka bir şubeye bağlayın.",
+      "noParent": "Yok (ana şube)",
+      "isHeadOffice": "Bu genel merkez",
+      "underParent": "{{name}} şubesine bağlı",
+      "topLevel": "Ana şube (başka şubeye bağlı değil)",
+      "unknownParent": "başka bir şube",
+      "structureFixed": "Şubenin yapıdaki yeri oluşturulduktan sonra değiştirilemez.",
+      "localeFromRestaurant": "Ülke, para birimi ve saat dilimi restoran profilinden alınır.",
+      "created": "{{name}} eklendi.",
+      "saved": "{{name}} kaydedildi."
+    }
+  }
+}

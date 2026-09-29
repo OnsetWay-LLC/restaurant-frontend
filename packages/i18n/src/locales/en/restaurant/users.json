@@ -15,7 +15,8 @@
       "contact": "Contact",
       "roles": "Roles",
       "status": "Status",
-      "lastLogin": "Last sign-in"
+      "lastLogin": "Last sign-in",
+      "actions": "Actions"
     },
     "neverSignedIn": "Never signed in",
     "noRoles": "No roles",
@@ -25,7 +26,11 @@
       "title": "No users yet",
       "description": "Users you add will appear here."
     },
-    "openProfile": "Open {{name}}'s profile"
+    "openProfile": "Open {{name}}'s profile",
+    "actions": {
+      "open": "Open profile",
+      "label": "Actions for {{name}}"
+    }
   },
   "status": {
     "active": "Active",

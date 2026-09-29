@@ -88,7 +88,7 @@ export function DefaultBranchField({
           ...branches.map(
             (branch) => ({
               value: branch.id,
-              label: `${branch.name} · ${branch.code}`,
+              label: branch.name,
             }),
           ),
           ...(known

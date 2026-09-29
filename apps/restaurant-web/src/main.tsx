@@ -149,6 +149,7 @@ async function bootstrap() {
       "restaurant/users",
       "restaurant/permissions",
       "restaurant/roles",
+      "restaurant/organization",
       "validation",
       "errors",
     ],

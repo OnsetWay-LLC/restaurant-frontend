@@ -82,7 +82,9 @@ export const CREATE_USER_DEFAULTS: CreateUserFormValues = {
   password: "",
 };
 
-export function userToEditValues(user: UserDetail): EditUserFormValues {
+export function userToEditValues(
+  user: Pick<UserDetail, "fullName" | "defaultBranchId">,
+): EditUserFormValues {
   return {
     fullName: user.fullName,
     defaultBranchId: user.defaultBranchId ?? "",
@@ -112,7 +114,7 @@ export function toCreateUserRequest(values: CreateUserFormValues): CreateUserReq
  * = nothing to save.
  */
 export function buildUserPatch(
-  user: UserDetail,
+  user: Pick<UserDetail, "fullName" | "defaultBranchId">,
   values: EditUserFormValues,
 ): UpdateUserRequestDto {
   const patch: UpdateUserRequestDto = {};
