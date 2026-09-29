@@ -1,0 +1,313 @@
+{
+  "common": {
+    "save": "Değişiklikleri kaydet",
+    "cancel": "İptal",
+    "saving": "Kaydediliyor…",
+    "actions": "İşlemler",
+    "actionsFor": "{{name}} için işlemler",
+    "noMatches": "Sonuç yok",
+    "unknownBranch": "Bilinmeyen şube",
+    "wholeRestaurant": "Tüm restoran",
+    "unknownWarehouse": "Bilinmeyen depo",
+    "unknownItem": "Bilinmeyen ürün"
+  },
+  "warehouses": {
+    "title": "Depolar",
+    "description": "Stokunuzun nerede tutulduğu ve hangi deponun hangisini beslediği.",
+    "add": "Yeni depo",
+    "search": "Depo veya şubeye göre ara",
+    "statusFilter": "Duruma göre filtrele",
+    "statusTabs": {
+      "all": "Tümü",
+      "active": "Aktif",
+      "frozen": "Dondurulmuş"
+    },
+    "status": {
+      "active": "Aktif",
+      "frozen": "Dondurulmuş"
+    },
+    "types": {
+      "parent": {
+        "label": "Restoran geneli depo",
+        "short": "Restoran geneli",
+        "description": "Tek bir şubeye değil tüm restorana hizmet eder — örneğin merkez depo.",
+        "tenantOnly": "Tüm restorana erişim gerekir."
+      },
+      "child": {
+        "label": "Şube deposu",
+        "short": "Şube",
+        "description": "Bir şubeye aittir — mutfağı, barı veya arka deposu."
+      }
+    },
+    "columns": {
+      "name": "Depo",
+      "location": "Bağlı olduğu yer",
+      "status": "Durum",
+      "costing": "Değerleme"
+    },
+    "costing": {
+      "weighted_average": "Ağırlıklı ortalama",
+      "fifo": "İlk giren ilk çıkar"
+    },
+    "costingHint": "çıkanların değerlemesinde kullanılır",
+    "summary": {
+      "total": "Depolar",
+      "active": "Aktif",
+      "frozen": "Dondurulmuş",
+      "branches": "Kapsanan şubeler"
+    },
+    "empty": {
+      "title": "Henüz depo yok",
+      "description": "Stok almaya ve takip etmeye başlamak için ilk deponuzu ekleyin."
+    },
+    "frozenSince": "{{reason}} · {{time}}",
+    "actions": {
+      "open": "Aç",
+      "edit": "Düzenle",
+      "freeze": "Dondur",
+      "unfreeze": "Dondurmayı kaldır"
+    },
+    "fields": {
+      "name": "Depo adı",
+      "type": "Tür",
+      "branch": "Şube",
+      "costing": "Değerleme yöntemi",
+      "status": "Durum",
+      "createdAt": "Oluşturulma",
+      "updatedAt": "Son güncelleme"
+    },
+    "form": {
+      "createTitle": "Yeni depo",
+      "createDescription": "Bir ad verin ve nereye ait olduğunu seçin. Adı daha sonra değiştirebilirsiniz.",
+      "create": "Depoyu ekle",
+      "editTitle": "{{name}} düzenle",
+      "namePlaceholder": "ör. Abdoun mutfak deposu",
+      "branchPlaceholder": "Şube seçin",
+      "inBranch": "Şube deposu · {{name}}",
+      "placeFixed": "Depo oluşturulduktan sonra tür ve şube değiştirilemez.",
+      "costingNote": "Stok ağırlıklı ortalama maliyetle değerlenir.",
+      "created": "{{name}} eklendi.",
+      "saved": "{{name}} kaydedildi.",
+      "errors": {
+        "nameRequired": "Bir ad girin.",
+        "tooLong": "Metin çok uzun.",
+        "branchRequired": "Bu deponun ait olduğu şubeyi seçin.",
+        "nameTaken": "Başka bir depo bu adı kullanıyor."
+      }
+    },
+    "freeze": {
+      "title": "{{name}} dondurulsun mu?",
+      "description": "Dondurulmuşken bu depoya hiçbir şey girip çıkamaz — sayım sırasında kullanın.",
+      "confirm": "Dondur",
+      "success": "{{name}} donduruldu.",
+      "reason": "Neden",
+      "reasonHint": "Herkes neden dondurulduğunu görecek.",
+      "quick": {
+        "count": "Stok sayımı",
+        "maintenance": "Bakım",
+        "audit": "Denetim"
+      },
+      "errors": {
+        "reasonRequired": "Bir neden yazın (en az 3 karakter)."
+      }
+    },
+    "unfreeze": {
+      "title": "{{name}} dondurması kaldırılsın mı?",
+      "description": "Stok hemen yeniden girip çıkabilir.",
+      "confirm": "Dondurmayı kaldır",
+      "success": "{{name}} yeniden aktif.",
+      "reasonWas": "Dondurma nedeni: {{reason}}"
+    }
+  },
+  "detail": {
+    "back": "Depolar",
+    "tabsLabel": "Depo bölümleri",
+    "tabs": {
+      "overview": "Genel bakış",
+      "stock": "Stok",
+      "links": "Tedarik bağlantıları"
+    },
+    "frozen": {
+      "title": "Donduruldu {{time}}",
+      "description": "Neden: {{reason}}. Dondurma kaldırılana kadar hiçbir şey girip çıkamaz."
+    },
+    "info": {
+      "title": "Ayrıntılar",
+      "description": "Bu depo nedir ve stoğu nasıl değerlenir.",
+      "frozenValue": "{{date}} tarihinden beri dondurulmuş — {{reason}}"
+    },
+    "stock": {
+      "emptyTitle": "Bu depoda henüz bir şey yok",
+      "emptyDescription": "Ürünler bu depoya ilk hareketlerinden sonra burada görünür.",
+      "more": "{{total}} üründen {{shown}} tanesi gösteriliyor. Tümü için Stok bakiyelerine bakın."
+    }
+  },
+  "links": {
+    "add": "Yeni tedarik bağlantısı",
+    "intro": "Tedarik bağlantıları hangi deponun hangisini beslediğini gösterir. Öncelik 1'e önce başvurulur.",
+    "empty": {
+      "title": "Tedarik bağlantısı yok",
+      "description": "Bu depoyu onu besleyen depoya veya beslediği depolara bağlayın."
+    },
+    "suppliedBy": "Besleyen",
+    "suppliedByHint": "{{name}} deposunu besleyen depolar.",
+    "supplies": "Beslediği",
+    "suppliesHint": "{{name}} deposunun beslediği depolar.",
+    "none": "Henüz yok",
+    "priority": "Öncelik {{priority}}",
+    "form": {
+      "title": "Yeni tedarik bağlantısı",
+      "description": "Diğer depoyu ve yönü seçin. Bağlantılar sonradan düzenlenemez veya silinemez.",
+      "submit": "Bağlantı ekle",
+      "direction": "Yön",
+      "supplies": "{{name}} şunu besler…",
+      "suppliedBy": "{{name}} şundan beslenir…",
+      "target": "Beslenen depo",
+      "source": "Besleyen depo",
+      "pick": "Depo seçin",
+      "priority": "Öncelik",
+      "priorityHint": "1 = önce başvurulur. Yedek için 2, 3… kullanın.",
+      "created": "{{source}} artık {{target}} deposunu besliyor.",
+      "errors": {
+        "warehouseRequired": "Bir depo seçin.",
+        "priority": "1 ile 99 arasında bir tam sayı girin."
+      }
+    },
+    "problems": {
+      "self": "Bir depo kendini besleyemez.",
+      "direction": "Şube deposu restoran geneli depoyu besleyemez.",
+      "duplicate": "Bu bağlantı zaten var.",
+      "selfShort": "aynı depo",
+      "directionShort": "izin verilmez",
+      "duplicateShort": "zaten bağlı"
+    }
+  },
+  "balances": {
+    "title": "Stok bakiyeleri",
+    "description": "Her üründen, her depoda ne kadar olduğu.",
+    "baseUnit": "temel birim",
+    "outOfStock": "Stokta yok",
+    "openItem": "{{name}} bakiyesini aç",
+    "columns": {
+      "item": "Ürün",
+      "warehouse": "Depo",
+      "onHand": "Eldeki"
+    },
+    "summary": {
+      "items": "Stoktaki ürünler",
+      "warehouses": "Stoklu depolar",
+      "out": "Sıfır veya altındaki satırlar"
+    },
+    "filters": {
+      "item": "Ürün",
+      "warehouse": "Depo",
+      "allItems": "Tüm ürünler",
+      "allWarehouses": "Tüm depolar"
+    },
+    "empty": {
+      "title": "Henüz stok yok",
+      "description": "Bakiyeler ilk stok hareketinden sonra görünür — örneğin bir mal kabulü."
+    },
+    "sheet": {
+      "sku": "SKU {{sku}}",
+      "description": "Depolarınızdaki stok",
+      "total": "Toplam eldeki",
+      "perWarehouse_one": "{{count}} depoda",
+      "perWarehouse_other": "{{count}} depoda",
+      "noStock": "Şu anda hiçbir depoda yok"
+    }
+  },
+  "movements": {
+    "title": "Stok hareketleri",
+    "description": "Giren veya çıkan her şey, en yenisi önce. Hareketler düzenlenmez — hata ters kayıtla düzeltilir.",
+    "add": "Yeni hareket",
+    "reversal": "Düzeltme",
+    "wasReversed": "Ters kaydedildi",
+    "types": {
+      "receive": {
+        "label": "Giriş",
+        "description": "Stok girdi (bir teslimat)."
+      },
+      "issue": {
+        "label": "Çıkış",
+        "description": "Kullanım için alındı (ör. mutfak)."
+      },
+      "waste": {
+        "label": "Fire",
+        "description": "Bozulmuş, süresi geçmiş veya hasarlı."
+      },
+      "adjustment": {
+        "label": "Düzeltme",
+        "description": "Miktarı artırarak veya azaltarak düzeltin."
+      },
+      "transfer": {
+        "label": "Transfer",
+        "description": "Depolar arasında taşındı."
+      },
+      "count": {
+        "label": "Sayım",
+        "description": "Stok sayımı sonucu."
+      }
+    },
+    "columns": {
+      "when": "Ne zaman",
+      "type": "Tür",
+      "item": "Ürün",
+      "warehouse": "Depo",
+      "qty": "Miktar"
+    },
+    "filters": {
+      "type": "Hareket türü",
+      "allTypes": "Tüm türler",
+      "item": "Ürün",
+      "warehouse": "Depo",
+      "from": "Başlangıç",
+      "to": "Bitiş"
+    },
+    "empty": {
+      "title": "Henüz hareket yok",
+      "description": "Stok takibine başlamak için ilk teslimatı kaydedin."
+    },
+    "reverse": {
+      "action": "Bu hareketi ters kaydet",
+      "title": "Bu hareket ters kaydedilsin mi?",
+      "description": "Geçmiş eksiksiz kalsın diye karşıt bir hareket eklenir. Bir hareket yalnızca bir kez ters kaydedilebilir.",
+      "confirm": "Ters kaydet",
+      "success": "Hareket ters kaydedildi. Bakiye güncellendi.",
+      "effect": "bakiyeye etkisi"
+    },
+    "form": {
+      "title": "Yeni stok hareketi",
+      "description": "Giriş, çıkış veya düzeltme kaydedin.",
+      "submit": "Hareketi kaydet",
+      "saved": "{{item}} için {{type}} kaydedildi.",
+      "partial": {
+        "title": "Yalnızca hareketi olan ürünler",
+        "description": "Ürün listesi bağlanana kadar daha önce hareket görmüş ürünleri seçebilir ve miktarı temel biriminde girebilirsiniz."
+      },
+      "type": "Ne oldu?",
+      "adjustment": "Düzelt",
+      "increase": "Artır",
+      "decrease": "Azalt",
+      "item": "Ürün",
+      "itemHint": "Ad veya SKU ile arayın.",
+      "itemPlaceholder": "Ürün seçin",
+      "noItems": "Hareketi olan ürün yok",
+      "warehouse": "Depo",
+      "warehouseHint": "Dondurulmuş depolar kullanılamaz.",
+      "warehousePlaceholder": "Depo seçin",
+      "frozenOption": "{{name}} — dondurulmuş",
+      "qty": "Miktar",
+      "qtyHint": "Ürünün temel biriminde, en fazla 4 ondalık.",
+      "preview": "{{warehouse}} · şimdi → sonra",
+      "notEnough": "Bu depoda yalnızca {{available}} var.",
+      "errors": {
+        "itemRequired": "Bir ürün seçin.",
+        "warehouseRequired": "Bir depo seçin.",
+        "qtyRequired": "Bir miktar girin.",
+        "qtyInvalid": "Bir sayı girin (en fazla 4 ondalık).",
+        "qtyZero": "Miktar sıfır olamaz."
+      }
+    }
+  }
+}

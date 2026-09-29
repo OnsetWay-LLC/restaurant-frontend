@@ -1,0 +1,314 @@
+{
+  "common": {
+    "save": "Enregistrer les modifications",
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "actions": "Actions",
+    "actionsFor": "Actions pour {{name}}",
+    "noMatches": "Aucun résultat",
+    "unknownBranch": "Établissement inconnu",
+    "wholeRestaurant": "Tout le restaurant",
+    "unknownWarehouse": "Entrepôt inconnu",
+    "unknownItem": "Article inconnu"
+  },
+  "warehouses": {
+    "title": "Entrepôts",
+    "description": "Où votre stock est gardé, et quel entrepôt approvisionne lequel.",
+    "add": "Nouvel entrepôt",
+    "search": "Rechercher par entrepôt ou établissement",
+    "statusFilter": "Filtrer par statut",
+    "statusTabs": {
+      "all": "Tous",
+      "active": "Actifs",
+      "frozen": "Gelés"
+    },
+    "status": {
+      "active": "Actif",
+      "frozen": "Gelé"
+    },
+    "types": {
+      "parent": {
+        "label": "Entrepôt du restaurant",
+        "short": "Restaurant",
+        "description": "Sert tout le restaurant, pas un établissement — par exemple un entrepôt central.",
+        "tenantOnly": "Nécessite un accès à tout le restaurant."
+      },
+      "child": {
+        "label": "Entrepôt d'établissement",
+        "short": "Établissement",
+        "description": "Appartient à un établissement — sa cuisine, son bar ou sa réserve."
+      }
+    },
+    "columns": {
+      "name": "Entrepôt",
+      "location": "Rattaché à",
+      "status": "Statut",
+      "costing": "Valorisation"
+    },
+    "costing": {
+      "weighted_average": "Coût moyen pondéré",
+      "fifo": "Premier entré, premier sorti"
+    },
+    "costingHint": "sert à valoriser les sorties",
+    "summary": {
+      "total": "Entrepôts",
+      "active": "Actifs",
+      "frozen": "Gelés",
+      "branches": "Établissements couverts"
+    },
+    "empty": {
+      "title": "Aucun entrepôt pour l'instant",
+      "description": "Ajoutez votre premier entrepôt pour recevoir et suivre le stock."
+    },
+    "frozenSince": "{{reason}} · {{time}}",
+    "actions": {
+      "open": "Ouvrir",
+      "edit": "Modifier",
+      "freeze": "Geler",
+      "unfreeze": "Dégeler"
+    },
+    "fields": {
+      "name": "Nom de l'entrepôt",
+      "type": "Type",
+      "branch": "Établissement",
+      "costing": "Méthode de valorisation",
+      "status": "Statut",
+      "createdAt": "Créé le",
+      "updatedAt": "Dernière mise à jour"
+    },
+    "form": {
+      "createTitle": "Nouvel entrepôt",
+      "createDescription": "Nommez-le et choisissez son rattachement. Vous pourrez le renommer plus tard.",
+      "create": "Ajouter l'entrepôt",
+      "editTitle": "Modifier {{name}}",
+      "namePlaceholder": "ex. : réserve cuisine Abdoun",
+      "branchPlaceholder": "Choisir un établissement",
+      "inBranch": "Entrepôt d'établissement · {{name}}",
+      "placeFixed": "Le type et l'établissement ne peuvent plus changer après la création.",
+      "costingNote": "Le stock est valorisé au coût moyen pondéré.",
+      "created": "{{name}} ajouté.",
+      "saved": "{{name}} enregistré.",
+      "errors": {
+        "nameRequired": "Saisissez un nom.",
+        "tooLong": "Le texte est trop long.",
+        "branchRequired": "Choisissez l'établissement de cet entrepôt.",
+        "nameTaken": "Un autre entrepôt porte déjà ce nom."
+      }
+    },
+    "freeze": {
+      "title": "Geler {{name}} ?",
+      "description": "Pendant le gel, rien n'entre ni ne sort de cet entrepôt — à utiliser pendant un inventaire.",
+      "confirm": "Geler",
+      "success": "{{name}} est gelé.",
+      "reason": "Motif",
+      "reasonHint": "Tout le monde verra pourquoi il est gelé.",
+      "quick": {
+        "count": "Inventaire",
+        "maintenance": "Maintenance",
+        "audit": "Audit"
+      },
+      "errors": {
+        "reasonRequired": "Indiquez un motif (au moins 3 caractères)."
+      }
+    },
+    "unfreeze": {
+      "title": "Dégeler {{name}} ?",
+      "description": "Le stock peut de nouveau entrer et sortir immédiatement.",
+      "confirm": "Dégeler",
+      "success": "{{name}} est de nouveau actif.",
+      "reasonWas": "Gelé pour : {{reason}}"
+    }
+  },
+  "detail": {
+    "back": "Entrepôts",
+    "tabsLabel": "Sections de l'entrepôt",
+    "tabs": {
+      "overview": "Vue d'ensemble",
+      "stock": "Stock",
+      "links": "Approvisionnement"
+    },
+    "frozen": {
+      "title": "Gelé {{time}}",
+      "description": "Motif : {{reason}}. Rien n'entre ni ne sort tant qu'il n'est pas dégelé."
+    },
+    "info": {
+      "title": "Détails",
+      "description": "Ce qu'est cet entrepôt et comment son stock est valorisé.",
+      "frozenValue": "Gelé depuis le {{date}} — {{reason}}"
+    },
+    "stock": {
+      "emptyTitle": "Rien dans cet entrepôt pour l'instant",
+      "emptyDescription": "Les articles apparaissent ici après leur premier mouvement vers cet entrepôt.",
+      "more": "{{shown}} articles sur {{total}}. Tout voir dans Stocks."
+    }
+  },
+  "links": {
+    "add": "Nouveau lien d'approvisionnement",
+    "intro": "Les liens d'approvisionnement indiquent quel entrepôt réapprovisionne lequel. La priorité 1 est sollicitée en premier.",
+    "empty": {
+      "title": "Aucun lien d'approvisionnement",
+      "description": "Reliez cet entrepôt à celui qui le réapprovisionne, ou à ceux qu'il approvisionne."
+    },
+    "suppliedBy": "Approvisionné par",
+    "suppliedByHint": "Entrepôts qui réapprovisionnent {{name}}.",
+    "supplies": "Approvisionne",
+    "suppliesHint": "Entrepôts que {{name}} réapprovisionne.",
+    "none": "Aucun pour l'instant",
+    "priority": "Priorité {{priority}}",
+    "form": {
+      "title": "Nouveau lien d'approvisionnement",
+      "description": "Choisissez l'autre entrepôt et le sens. Les liens ne peuvent pas être modifiés ni supprimés ensuite.",
+      "submit": "Ajouter le lien",
+      "direction": "Sens",
+      "supplies": "{{name}} approvisionne…",
+      "suppliedBy": "{{name}} est approvisionné par…",
+      "target": "Entrepôt approvisionné",
+      "source": "Entrepôt fournisseur",
+      "pick": "Choisir un entrepôt",
+      "priority": "Priorité",
+      "priorityHint": "1 = sollicité en premier. 2, 3… en secours.",
+      "created": "{{source}} approvisionne désormais {{target}}.",
+      "errors": {
+        "warehouseRequired": "Choisissez un entrepôt.",
+        "priority": "Saisissez un nombre entier de 1 à 99."
+      }
+    },
+    "problems": {
+      "self": "Un entrepôt ne peut pas s'approvisionner lui-même.",
+      "direction": "Un entrepôt d'établissement ne peut pas approvisionner un entrepôt du restaurant.",
+      "duplicate": "Ce lien existe déjà.",
+      "selfShort": "même entrepôt",
+      "directionShort": "non autorisé",
+      "duplicateShort": "déjà relié"
+    }
+  },
+  "balances": {
+    "title": "Stocks",
+    "description": "La quantité de chaque article, dans chaque entrepôt.",
+    "baseUnit": "unité de base",
+    "outOfStock": "En rupture",
+    "openItem": "Ouvrir le stock de {{name}}",
+    "columns": {
+      "item": "Article",
+      "warehouse": "Entrepôt",
+      "onHand": "En stock"
+    },
+    "summary": {
+      "items": "Articles en stock",
+      "warehouses": "Entrepôts avec du stock",
+      "out": "Lignes à zéro ou moins"
+    },
+    "filters": {
+      "item": "Article",
+      "warehouse": "Entrepôt",
+      "allItems": "Tous les articles",
+      "allWarehouses": "Tous les entrepôts"
+    },
+    "empty": {
+      "title": "Pas encore de stock",
+      "description": "Les stocks apparaissent après le premier mouvement — par exemple une réception."
+    },
+    "sheet": {
+      "sku": "Réf. {{sku}}",
+      "description": "Stock dans vos entrepôts",
+      "total": "Total en stock",
+      "perWarehouse_one": "Dans {{count}} entrepôt",
+      "perWarehouse_other": "Dans {{count}} entrepôts",
+      "noStock": "Dans aucun entrepôt actuellement",
+      "perWarehouse_many": "Dans {{count}} entrepôts"
+    }
+  },
+  "movements": {
+    "title": "Mouvements de stock",
+    "description": "Tout ce qui est entré ou sorti, du plus récent au plus ancien. Un mouvement n'est jamais modifié — une erreur est annulée.",
+    "add": "Nouveau mouvement",
+    "reversal": "Correction",
+    "wasReversed": "Annulé",
+    "types": {
+      "receive": {
+        "label": "Réception",
+        "description": "Du stock est entré (une livraison)."
+      },
+      "issue": {
+        "label": "Sortie",
+        "description": "Pris pour être utilisé (ex. la cuisine)."
+      },
+      "waste": {
+        "label": "Perte",
+        "description": "Abîmé, périmé ou endommagé."
+      },
+      "adjustment": {
+        "label": "Ajustement",
+        "description": "Corriger la quantité à la hausse ou à la baisse."
+      },
+      "transfer": {
+        "label": "Transfert",
+        "description": "Déplacé entre entrepôts."
+      },
+      "count": {
+        "label": "Inventaire",
+        "description": "Résultat d'un inventaire."
+      }
+    },
+    "columns": {
+      "when": "Quand",
+      "type": "Type",
+      "item": "Article",
+      "warehouse": "Entrepôt",
+      "qty": "Quantité"
+    },
+    "filters": {
+      "type": "Type de mouvement",
+      "allTypes": "Tous les types",
+      "item": "Article",
+      "warehouse": "Entrepôt",
+      "from": "Du",
+      "to": "Au"
+    },
+    "empty": {
+      "title": "Aucun mouvement pour l'instant",
+      "description": "Enregistrez la première livraison pour commencer à suivre votre stock."
+    },
+    "reverse": {
+      "action": "Annuler ce mouvement",
+      "title": "Annuler ce mouvement ?",
+      "description": "Un mouvement inverse est ajouté, l'historique reste complet. Un mouvement ne peut être annulé qu'une fois.",
+      "confirm": "Annuler le mouvement",
+      "success": "Mouvement annulé. Le stock est à jour.",
+      "effect": "sur le stock"
+    },
+    "form": {
+      "title": "Nouveau mouvement de stock",
+      "description": "Enregistrez une entrée, une sortie ou une correction.",
+      "submit": "Enregistrer le mouvement",
+      "saved": "{{type}} enregistré pour {{item}}.",
+      "partial": {
+        "title": "Articles déjà mouvementés uniquement",
+        "description": "En attendant la liste des articles, vous pouvez choisir les articles déjà mouvementés et saisir les quantités dans leur unité de base."
+      },
+      "type": "Que s'est-il passé ?",
+      "adjustment": "Ajuster",
+      "increase": "Augmenter",
+      "decrease": "Diminuer",
+      "item": "Article",
+      "itemHint": "Rechercher par nom ou référence.",
+      "itemPlaceholder": "Choisir un article",
+      "noItems": "Aucun article mouvementé",
+      "warehouse": "Entrepôt",
+      "warehouseHint": "Les entrepôts gelés ne peuvent pas être utilisés.",
+      "warehousePlaceholder": "Choisir un entrepôt",
+      "frozenOption": "{{name}} — gelé",
+      "qty": "Quantité",
+      "qtyHint": "Dans l'unité de base de l'article, jusqu'à 4 décimales.",
+      "preview": "{{warehouse}} · maintenant → après",
+      "notEnough": "Seulement {{available}} dans cet entrepôt.",
+      "errors": {
+        "itemRequired": "Choisissez un article.",
+        "warehouseRequired": "Choisissez un entrepôt.",
+        "qtyRequired": "Saisissez une quantité.",
+        "qtyInvalid": "Saisissez un nombre (jusqu'à 4 décimales).",
+        "qtyZero": "La quantité ne peut pas être nulle."
+      }
+    }
+  }
+}

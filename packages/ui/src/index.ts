@@ -233,4 +233,8 @@ export * from "./components/requirement-checklist";
 
 export * from "./components/icon-tile";
 
+export * from "./components/meter";
+
+export * from "./components/choice-chip";
+
 export * from "./composites";

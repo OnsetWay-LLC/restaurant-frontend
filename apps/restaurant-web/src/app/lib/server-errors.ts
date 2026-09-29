@@ -74,6 +74,25 @@ export const KNOWN_SERVER_CODES = new Set([
   "BRANCH_UPDATE_EMPTY",
   "INSTANCE_LIMITS_NOT_CONFIGURED",
   "SCOPE_OUT_OF_BOUNDS",
+  "WAREHOUSE_NOT_FOUND",
+  "INVALID_WAREHOUSE_BRANCH_ASSIGNMENT",
+  "WAREHOUSE_ALREADY_FROZEN",
+  "WAREHOUSE_NOT_FROZEN",
+  "WAREHOUSE_SUPPLY_LINK_ALREADY_EXISTS",
+  "WAREHOUSE_SUPPLY_SELF_LINK_NOT_ALLOWED",
+  "INVALID_WAREHOUSE_SUPPLY_DIRECTION",
+  "WAREHOUSE_SUPPLY_LINK_NOT_FOUND",
+  "INSUFFICIENT_STOCK",
+  "WAREHOUSE_FROZEN",
+  "MOVEMENT_ALREADY_REVERSED",
+  "MOVEMENT_NOT_FOUND",
+  "DUPLICATE_SOURCE_REFERENCE",
+  "ZERO_QUANTITY_MOVEMENT",
+  "ITEM_NOT_FOUND_OR_INACTIVE",
+  "ITEM_NOT_FOUND",
+  "INCOMPATIBLE_UOM",
+  "INVALID_CONVERSION_FACTOR",
+  "BASE_UNIT_REQUIRED",
   "BRANCH_CODE_ALREADY_EXISTS",
   "HEAD_OFFICE_ALREADY_EXISTS",
   "INVALID_PARENT_BRANCH",
@@ -156,6 +175,25 @@ export function mapServerError<TField extends string>(
       alert: {
         messageKey: "server.ENTITLEMENT_EXCEEDED",
         values: { limit: apiError.data.limit ?? "—" },
+      },
+    };
+  }
+
+  /*
+   * Stock contract §4.5: how much there is,
+   * in the item's base unit.
+   */
+  if (code === "INSUFFICIENT_STOCK") {
+    const available = Number(apiError.data.qty_on_hand);
+
+    return {
+      alert: {
+        messageKey: "server.INSUFFICIENT_STOCK",
+        values: {
+          available: Number.isFinite(available)
+            ? new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 }).format(available)
+            : "—",
+        },
       },
     };
   }

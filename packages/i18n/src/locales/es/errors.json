@@ -106,6 +106,25 @@
     "RESTAURANT_PROFILE_NOT_FOUND": "El perfil del restaurante aún no se ha configurado.",
     "BRANCH_UPDATE_EMPTY": "Cambia al menos un campo antes de guardar.",
     "INSTANCE_LIMITS_NOT_CONFIGURED": "Los límites de tu plan aún no están configurados, así que no se pueden añadir sucursales. Contacta con la administración.",
-    "SCOPE_OUT_OF_BOUNDS": "No tienes acceso a esta sucursal."
+    "SCOPE_OUT_OF_BOUNDS": "No tienes acceso a esta sucursal.",
+    "WAREHOUSE_NOT_FOUND": "Este almacén ya no existe.",
+    "INVALID_WAREHOUSE_BRANCH_ASSIGNMENT": "Elige una sucursal válida para este almacén.",
+    "WAREHOUSE_ALREADY_FROZEN": "Este almacén ya está congelado.",
+    "WAREHOUSE_NOT_FROZEN": "Este almacén no está congelado.",
+    "WAREHOUSE_SUPPLY_LINK_ALREADY_EXISTS": "Este enlace de abastecimiento ya existe.",
+    "WAREHOUSE_SUPPLY_SELF_LINK_NOT_ALLOWED": "Un almacén no puede abastecerse a sí mismo.",
+    "INVALID_WAREHOUSE_SUPPLY_DIRECTION": "Un almacén de sucursal no puede abastecer a un almacén del restaurante.",
+    "WAREHOUSE_SUPPLY_LINK_NOT_FOUND": "Este enlace de abastecimiento ya no existe.",
+    "INSUFFICIENT_STOCK": "Stock insuficiente: solo hay {{available}}.",
+    "WAREHOUSE_FROZEN": "Este almacén está congelado por inventario.",
+    "MOVEMENT_ALREADY_REVERSED": "Este movimiento ya se revirtió.",
+    "MOVEMENT_NOT_FOUND": "Este movimiento ya no existe.",
+    "DUPLICATE_SOURCE_REFERENCE": "Este origen ya se registró.",
+    "ZERO_QUANTITY_MOVEMENT": "La cantidad no puede ser cero.",
+    "ITEM_NOT_FOUND_OR_INACTIVE": "Este artículo no existe o está archivado.",
+    "ITEM_NOT_FOUND": "Este artículo no existe.",
+    "INCOMPATIBLE_UOM": "Esta unidad no está vinculada al artículo.",
+    "INVALID_CONVERSION_FACTOR": "La conversión de unidades da una cantidad no válida.",
+    "BASE_UNIT_REQUIRED": "Este artículo aún no tiene unidad base."
   }
 }

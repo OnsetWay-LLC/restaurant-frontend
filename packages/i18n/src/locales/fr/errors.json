@@ -106,6 +106,25 @@
     "RESTAURANT_PROFILE_NOT_FOUND": "Le profil du restaurant n'a pas encore été configuré.",
     "BRANCH_UPDATE_EMPTY": "Modifiez au moins un champ avant d'enregistrer.",
     "INSTANCE_LIMITS_NOT_CONFIGURED": "Les limites de votre offre ne sont pas encore configurées : impossible d'ajouter des établissements. Contactez l'administration.",
-    "SCOPE_OUT_OF_BOUNDS": "Vous n'avez pas accès à cet établissement."
+    "SCOPE_OUT_OF_BOUNDS": "Vous n'avez pas accès à cet établissement.",
+    "WAREHOUSE_NOT_FOUND": "Cet entrepôt n'existe plus.",
+    "INVALID_WAREHOUSE_BRANCH_ASSIGNMENT": "Choisissez un établissement valide pour cet entrepôt.",
+    "WAREHOUSE_ALREADY_FROZEN": "Cet entrepôt est déjà gelé.",
+    "WAREHOUSE_NOT_FROZEN": "Cet entrepôt n'est pas gelé.",
+    "WAREHOUSE_SUPPLY_LINK_ALREADY_EXISTS": "Ce lien d'approvisionnement existe déjà.",
+    "WAREHOUSE_SUPPLY_SELF_LINK_NOT_ALLOWED": "Un entrepôt ne peut pas s'approvisionner lui-même.",
+    "INVALID_WAREHOUSE_SUPPLY_DIRECTION": "Un entrepôt d'établissement ne peut pas approvisionner un entrepôt du restaurant.",
+    "WAREHOUSE_SUPPLY_LINK_NOT_FOUND": "Ce lien d'approvisionnement n'existe plus.",
+    "INSUFFICIENT_STOCK": "Stock insuffisant : seulement {{available}} disponible.",
+    "WAREHOUSE_FROZEN": "Cet entrepôt est gelé pour un inventaire.",
+    "MOVEMENT_ALREADY_REVERSED": "Ce mouvement a déjà été annulé.",
+    "MOVEMENT_NOT_FOUND": "Ce mouvement n'existe plus.",
+    "DUPLICATE_SOURCE_REFERENCE": "Cette source a déjà été enregistrée.",
+    "ZERO_QUANTITY_MOVEMENT": "La quantité ne peut pas être nulle.",
+    "ITEM_NOT_FOUND_OR_INACTIVE": "Cet article n'existe pas ou est archivé.",
+    "ITEM_NOT_FOUND": "Cet article n'existe pas.",
+    "INCOMPATIBLE_UOM": "Cette unité n'est pas liée à l'article.",
+    "INVALID_CONVERSION_FACTOR": "La conversion d'unité donne une quantité invalide.",
+    "BASE_UNIT_REQUIRED": "Cet article n'a pas encore d'unité de base."
   }
 }

@@ -1,0 +1,314 @@
+{
+  "common": {
+    "save": "Salva modifiche",
+    "cancel": "Annulla",
+    "saving": "Salvataggio…",
+    "actions": "Azioni",
+    "actionsFor": "Azioni per {{name}}",
+    "noMatches": "Nessun risultato",
+    "unknownBranch": "Filiale sconosciuta",
+    "wholeRestaurant": "Tutto il ristorante",
+    "unknownWarehouse": "Magazzino sconosciuto",
+    "unknownItem": "Articolo sconosciuto"
+  },
+  "warehouses": {
+    "title": "Magazzini",
+    "description": "Dove si trova il tuo stock e quale magazzino rifornisce quale.",
+    "add": "Nuovo magazzino",
+    "search": "Cerca per magazzino o filiale",
+    "statusFilter": "Filtra per stato",
+    "statusTabs": {
+      "all": "Tutti",
+      "active": "Attivi",
+      "frozen": "Bloccati"
+    },
+    "status": {
+      "active": "Attivo",
+      "frozen": "Bloccato"
+    },
+    "types": {
+      "parent": {
+        "label": "Magazzino del ristorante",
+        "short": "Ristorante",
+        "description": "Serve tutto il ristorante, non una filiale — ad esempio un magazzino centrale.",
+        "tenantOnly": "Richiede l'accesso a tutto il ristorante."
+      },
+      "child": {
+        "label": "Magazzino di filiale",
+        "short": "Filiale",
+        "description": "Appartiene a una filiale — la sua cucina, il bar o il retro."
+      }
+    },
+    "columns": {
+      "name": "Magazzino",
+      "location": "Appartiene a",
+      "status": "Stato",
+      "costing": "Valorizzazione"
+    },
+    "costing": {
+      "weighted_average": "Costo medio ponderato",
+      "fifo": "Primo entrato, primo uscito"
+    },
+    "costingHint": "serve a valorizzare ciò che esce",
+    "summary": {
+      "total": "Magazzini",
+      "active": "Attivi",
+      "frozen": "Bloccati",
+      "branches": "Filiali coperte"
+    },
+    "empty": {
+      "title": "Ancora nessun magazzino",
+      "description": "Aggiungi il primo magazzino per ricevere e tracciare lo stock."
+    },
+    "frozenSince": "{{reason}} · {{time}}",
+    "actions": {
+      "open": "Apri",
+      "edit": "Modifica",
+      "freeze": "Blocca",
+      "unfreeze": "Sblocca"
+    },
+    "fields": {
+      "name": "Nome del magazzino",
+      "type": "Tipo",
+      "branch": "Filiale",
+      "costing": "Metodo di valorizzazione",
+      "status": "Stato",
+      "createdAt": "Creato",
+      "updatedAt": "Ultimo aggiornamento"
+    },
+    "form": {
+      "createTitle": "Nuovo magazzino",
+      "createDescription": "Dagli un nome e scegli a chi appartiene. Potrai rinominarlo in seguito.",
+      "create": "Aggiungi magazzino",
+      "editTitle": "Modifica {{name}}",
+      "namePlaceholder": "es. dispensa cucina Abdoun",
+      "branchPlaceholder": "Scegli una filiale",
+      "inBranch": "Magazzino di filiale · {{name}}",
+      "placeFixed": "Tipo e filiale non possono cambiare dopo la creazione.",
+      "costingNote": "Lo stock è valorizzato al costo medio ponderato.",
+      "created": "{{name}} aggiunto.",
+      "saved": "{{name}} salvato.",
+      "errors": {
+        "nameRequired": "Inserisci un nome.",
+        "tooLong": "Il testo è troppo lungo.",
+        "branchRequired": "Scegli la filiale di questo magazzino.",
+        "nameTaken": "Un altro magazzino ha già questo nome."
+      }
+    },
+    "freeze": {
+      "title": "Bloccare {{name}}?",
+      "description": "Durante il blocco nulla entra o esce da questo magazzino — usalo durante un inventario.",
+      "confirm": "Blocca",
+      "success": "{{name}} è bloccato.",
+      "reason": "Motivo",
+      "reasonHint": "Tutti vedranno perché è bloccato.",
+      "quick": {
+        "count": "Inventario",
+        "maintenance": "Manutenzione",
+        "audit": "Verifica"
+      },
+      "errors": {
+        "reasonRequired": "Scrivi un motivo (almeno 3 caratteri)."
+      }
+    },
+    "unfreeze": {
+      "title": "Sbloccare {{name}}?",
+      "description": "Lo stock può di nuovo entrare e uscire subito.",
+      "confirm": "Sblocca",
+      "success": "{{name}} è di nuovo attivo.",
+      "reasonWas": "Bloccato per: {{reason}}"
+    }
+  },
+  "detail": {
+    "back": "Magazzini",
+    "tabsLabel": "Sezioni del magazzino",
+    "tabs": {
+      "overview": "Panoramica",
+      "stock": "Stock",
+      "links": "Rifornimenti"
+    },
+    "frozen": {
+      "title": "Bloccato {{time}}",
+      "description": "Motivo: {{reason}}. Nulla entra o esce finché non viene sbloccato."
+    },
+    "info": {
+      "title": "Dettagli",
+      "description": "Cos'è questo magazzino e come viene valorizzato il suo stock.",
+      "frozenValue": "Bloccato dal {{date}} — {{reason}}"
+    },
+    "stock": {
+      "emptyTitle": "Ancora niente in questo magazzino",
+      "emptyDescription": "Gli articoli compaiono qui dopo il primo movimento verso questo magazzino.",
+      "more": "{{shown}} di {{total}} articoli. Vedi tutto in Giacenze."
+    }
+  },
+  "links": {
+    "add": "Nuovo collegamento di rifornimento",
+    "intro": "I collegamenti indicano quale magazzino rifornisce quale. La priorità 1 viene interpellata per prima.",
+    "empty": {
+      "title": "Nessun collegamento di rifornimento",
+      "description": "Collega questo magazzino a quello che lo rifornisce, o a quelli che rifornisce."
+    },
+    "suppliedBy": "Rifornito da",
+    "suppliedByHint": "Magazzini che riforniscono {{name}}.",
+    "supplies": "Rifornisce",
+    "suppliesHint": "Magazzini che {{name}} rifornisce.",
+    "none": "Ancora nessuno",
+    "priority": "Priorità {{priority}}",
+    "form": {
+      "title": "Nuovo collegamento di rifornimento",
+      "description": "Scegli l'altro magazzino e la direzione. I collegamenti non si possono modificare né rimuovere in seguito.",
+      "submit": "Aggiungi collegamento",
+      "direction": "Direzione",
+      "supplies": "{{name}} rifornisce…",
+      "suppliedBy": "{{name}} è rifornito da…",
+      "target": "Magazzino rifornito",
+      "source": "Magazzino fornitore",
+      "pick": "Scegli un magazzino",
+      "priority": "Priorità",
+      "priorityHint": "1 = interpellato per primo. 2, 3… come riserva.",
+      "created": "{{source}} ora rifornisce {{target}}.",
+      "errors": {
+        "warehouseRequired": "Scegli un magazzino.",
+        "priority": "Inserisci un numero intero da 1 a 99."
+      }
+    },
+    "problems": {
+      "self": "Un magazzino non può rifornire sé stesso.",
+      "direction": "Un magazzino di filiale non può rifornire un magazzino del ristorante.",
+      "duplicate": "Questo collegamento esiste già.",
+      "selfShort": "stesso magazzino",
+      "directionShort": "non consentito",
+      "duplicateShort": "già collegato"
+    }
+  },
+  "balances": {
+    "title": "Giacenze",
+    "description": "Quanto hai di ogni articolo, in ogni magazzino.",
+    "baseUnit": "unità di base",
+    "outOfStock": "Esaurito",
+    "openItem": "Apri la giacenza di {{name}}",
+    "columns": {
+      "item": "Articolo",
+      "warehouse": "Magazzino",
+      "onHand": "Disponibile"
+    },
+    "summary": {
+      "items": "Articoli disponibili",
+      "warehouses": "Magazzini con stock",
+      "out": "Righe a zero o meno"
+    },
+    "filters": {
+      "item": "Articolo",
+      "warehouse": "Magazzino",
+      "allItems": "Tutti gli articoli",
+      "allWarehouses": "Tutti i magazzini"
+    },
+    "empty": {
+      "title": "Ancora nessuno stock",
+      "description": "Le giacenze compaiono dopo il primo movimento — ad esempio un ricevimento merce."
+    },
+    "sheet": {
+      "sku": "SKU {{sku}}",
+      "description": "Stock nei tuoi magazzini",
+      "total": "Totale disponibile",
+      "perWarehouse_one": "In {{count}} magazzino",
+      "perWarehouse_other": "In {{count}} magazzini",
+      "noStock": "In nessun magazzino al momento",
+      "perWarehouse_many": "In {{count}} magazzini"
+    }
+  },
+  "movements": {
+    "title": "Movimenti di magazzino",
+    "description": "Tutto ciò che è entrato o uscito, dal più recente. I movimenti non si modificano — un errore si storna.",
+    "add": "Nuovo movimento",
+    "reversal": "Correzione",
+    "wasReversed": "Stornato",
+    "types": {
+      "receive": {
+        "label": "Carico",
+        "description": "È entrato stock (una consegna)."
+      },
+      "issue": {
+        "label": "Scarico",
+        "description": "Prelevato per l'uso (es. la cucina)."
+      },
+      "waste": {
+        "label": "Scarto",
+        "description": "Guasto, scaduto o danneggiato."
+      },
+      "adjustment": {
+        "label": "Rettifica",
+        "description": "Correggi la quantità in più o in meno."
+      },
+      "transfer": {
+        "label": "Trasferimento",
+        "description": "Spostato tra magazzini."
+      },
+      "count": {
+        "label": "Inventario",
+        "description": "Risultato di un inventario."
+      }
+    },
+    "columns": {
+      "when": "Quando",
+      "type": "Tipo",
+      "item": "Articolo",
+      "warehouse": "Magazzino",
+      "qty": "Quantità"
+    },
+    "filters": {
+      "type": "Tipo di movimento",
+      "allTypes": "Tutti i tipi",
+      "item": "Articolo",
+      "warehouse": "Magazzino",
+      "from": "Dal",
+      "to": "Al"
+    },
+    "empty": {
+      "title": "Ancora nessun movimento",
+      "description": "Registra la prima consegna per iniziare a tracciare lo stock."
+    },
+    "reverse": {
+      "action": "Storna questo movimento",
+      "title": "Stornare questo movimento?",
+      "description": "Viene aggiunto un movimento opposto, così lo storico resta completo. Un movimento si può stornare una sola volta.",
+      "confirm": "Storna",
+      "success": "Movimento stornato. La giacenza è aggiornata.",
+      "effect": "sulla giacenza"
+    },
+    "form": {
+      "title": "Nuovo movimento di magazzino",
+      "description": "Registra un carico, uno scarico o una correzione.",
+      "submit": "Salva movimento",
+      "saved": "{{type}} salvato per {{item}}.",
+      "partial": {
+        "title": "Solo articoli già movimentati",
+        "description": "Finché l'elenco articoli non è collegato, puoi scegliere articoli già movimentati e inserire quantità nella loro unità di base."
+      },
+      "type": "Cosa è successo?",
+      "adjustment": "Rettifica",
+      "increase": "Aumenta",
+      "decrease": "Diminuisci",
+      "item": "Articolo",
+      "itemHint": "Cerca per nome o SKU.",
+      "itemPlaceholder": "Scegli un articolo",
+      "noItems": "Nessun articolo movimentato",
+      "warehouse": "Magazzino",
+      "warehouseHint": "I magazzini bloccati non si possono usare.",
+      "warehousePlaceholder": "Scegli un magazzino",
+      "frozenOption": "{{name}} — bloccato",
+      "qty": "Quantità",
+      "qtyHint": "Nell'unità di base dell'articolo, fino a 4 decimali.",
+      "preview": "{{warehouse}} · ora → dopo",
+      "notEnough": "Solo {{available}} in questo magazzino.",
+      "errors": {
+        "itemRequired": "Scegli un articolo.",
+        "warehouseRequired": "Scegli un magazzino.",
+        "qtyRequired": "Inserisci una quantità.",
+        "qtyInvalid": "Inserisci un numero (fino a 4 decimali).",
+        "qtyZero": "La quantità non può essere zero."
+      }
+    }
+  }
+}

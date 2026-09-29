@@ -150,6 +150,7 @@ async function bootstrap() {
       "restaurant/permissions",
       "restaurant/roles",
       "restaurant/organization",
+      "restaurant/inventory",
       "validation",
       "errors",
     ],

@@ -1,0 +1,313 @@
+{
+  "common": {
+    "save": "Änderungen speichern",
+    "cancel": "Abbrechen",
+    "saving": "Wird gespeichert…",
+    "actions": "Aktionen",
+    "actionsFor": "Aktionen für {{name}}",
+    "noMatches": "Keine Treffer",
+    "unknownBranch": "Unbekannte Filiale",
+    "wholeRestaurant": "Ganzes Restaurant",
+    "unknownWarehouse": "Unbekanntes Lager",
+    "unknownItem": "Unbekannter Artikel"
+  },
+  "warehouses": {
+    "title": "Lager",
+    "description": "Wo dein Bestand liegt und welches Lager welches beliefert.",
+    "add": "Neues Lager",
+    "search": "Nach Lager oder Filiale suchen",
+    "statusFilter": "Nach Status filtern",
+    "statusTabs": {
+      "all": "Alle",
+      "active": "Aktiv",
+      "frozen": "Gesperrt"
+    },
+    "status": {
+      "active": "Aktiv",
+      "frozen": "Gesperrt"
+    },
+    "types": {
+      "parent": {
+        "label": "Restaurantweites Lager",
+        "short": "Restaurantweit",
+        "description": "Dient dem ganzen Restaurant, nicht einer Filiale – z. B. ein Zentrallager.",
+        "tenantOnly": "Erfordert Zugriff auf das ganze Restaurant."
+      },
+      "child": {
+        "label": "Filiallager",
+        "short": "Filiale",
+        "description": "Gehört zu einer Filiale – ihre Küche, Bar oder ihr Lagerraum."
+      }
+    },
+    "columns": {
+      "name": "Lager",
+      "location": "Gehört zu",
+      "status": "Status",
+      "costing": "Bewertung"
+    },
+    "costing": {
+      "weighted_average": "Gewichteter Durchschnitt",
+      "fifo": "First in, first out"
+    },
+    "costingHint": "bewertet, was entnommen wird",
+    "summary": {
+      "total": "Lager",
+      "active": "Aktiv",
+      "frozen": "Gesperrt",
+      "branches": "Abgedeckte Filialen"
+    },
+    "empty": {
+      "title": "Noch keine Lager",
+      "description": "Füge dein erstes Lager hinzu, um Bestand zu empfangen und zu verfolgen."
+    },
+    "frozenSince": "{{reason}} · {{time}}",
+    "actions": {
+      "open": "Öffnen",
+      "edit": "Bearbeiten",
+      "freeze": "Sperren",
+      "unfreeze": "Entsperren"
+    },
+    "fields": {
+      "name": "Name des Lagers",
+      "type": "Art",
+      "branch": "Filiale",
+      "costing": "Bewertungsmethode",
+      "status": "Status",
+      "createdAt": "Erstellt",
+      "updatedAt": "Zuletzt aktualisiert"
+    },
+    "form": {
+      "createTitle": "Neues Lager",
+      "createDescription": "Gib ihm einen Namen und wähle, wozu es gehört. Den Namen kannst du später ändern.",
+      "create": "Lager hinzufügen",
+      "editTitle": "{{name}} bearbeiten",
+      "namePlaceholder": "z. B. Küchenlager Abdoun",
+      "branchPlaceholder": "Filiale wählen",
+      "inBranch": "Filiallager · {{name}}",
+      "placeFixed": "Art und Filiale können nach dem Anlegen nicht geändert werden.",
+      "costingNote": "Der Bestand wird zum gewichteten Durchschnitt bewertet.",
+      "created": "{{name}} hinzugefügt.",
+      "saved": "{{name}} gespeichert.",
+      "errors": {
+        "nameRequired": "Gib einen Namen ein.",
+        "tooLong": "Der Text ist zu lang.",
+        "branchRequired": "Wähle die Filiale, zu der dieses Lager gehört.",
+        "nameTaken": "Ein anderes Lager hat bereits diesen Namen."
+      }
+    },
+    "freeze": {
+      "title": "{{name}} sperren?",
+      "description": "Während der Sperre geht nichts in dieses Lager hinein oder heraus – nutze es bei einer Inventur.",
+      "confirm": "Sperren",
+      "success": "{{name}} ist gesperrt.",
+      "reason": "Grund",
+      "reasonHint": "Alle sehen, warum es gesperrt ist.",
+      "quick": {
+        "count": "Inventur",
+        "maintenance": "Wartung",
+        "audit": "Prüfung"
+      },
+      "errors": {
+        "reasonRequired": "Gib einen Grund ein (mindestens 3 Zeichen)."
+      }
+    },
+    "unfreeze": {
+      "title": "{{name}} entsperren?",
+      "description": "Bestand kann sofort wieder hinein und heraus.",
+      "confirm": "Entsperren",
+      "success": "{{name}} ist wieder aktiv.",
+      "reasonWas": "Gesperrt wegen: {{reason}}"
+    }
+  },
+  "detail": {
+    "back": "Lager",
+    "tabsLabel": "Bereiche des Lagers",
+    "tabs": {
+      "overview": "Übersicht",
+      "stock": "Bestand",
+      "links": "Lieferbeziehungen"
+    },
+    "frozen": {
+      "title": "Gesperrt {{time}}",
+      "description": "Grund: {{reason}}. Bis zur Entsperrung geht nichts hinein oder heraus."
+    },
+    "info": {
+      "title": "Details",
+      "description": "Was dieses Lager ist und wie sein Bestand bewertet wird.",
+      "frozenValue": "Gesperrt seit {{date}} – {{reason}}"
+    },
+    "stock": {
+      "emptyTitle": "Noch nichts in diesem Lager",
+      "emptyDescription": "Artikel erscheinen hier nach ihrer ersten Bewegung in dieses Lager.",
+      "more": "{{shown}} von {{total}} Artikeln. Alle unter Lagerbestände."
+    }
+  },
+  "links": {
+    "add": "Neue Lieferbeziehung",
+    "intro": "Lieferbeziehungen legen fest, welches Lager welches auffüllt. Priorität 1 wird zuerst angefragt.",
+    "empty": {
+      "title": "Keine Lieferbeziehungen",
+      "description": "Verknüpfe dieses Lager mit dem Lager, das es auffüllt, oder mit denen, die es beliefert."
+    },
+    "suppliedBy": "Beliefert von",
+    "suppliedByHint": "Lager, die {{name}} auffüllen.",
+    "supplies": "Beliefert",
+    "suppliesHint": "Lager, die {{name}} auffüllt.",
+    "none": "Noch keine",
+    "priority": "Priorität {{priority}}",
+    "form": {
+      "title": "Neue Lieferbeziehung",
+      "description": "Wähle das andere Lager und die Richtung. Beziehungen können später nicht bearbeitet oder entfernt werden.",
+      "submit": "Beziehung hinzufügen",
+      "direction": "Richtung",
+      "supplies": "{{name}} beliefert…",
+      "suppliedBy": "{{name}} wird beliefert von…",
+      "target": "Beliefertes Lager",
+      "source": "Lieferndes Lager",
+      "pick": "Lager wählen",
+      "priority": "Priorität",
+      "priorityHint": "1 = zuerst angefragt. 2, 3 … als Reserve.",
+      "created": "{{source}} beliefert jetzt {{target}}.",
+      "errors": {
+        "warehouseRequired": "Wähle ein Lager.",
+        "priority": "Gib eine ganze Zahl von 1 bis 99 ein."
+      }
+    },
+    "problems": {
+      "self": "Ein Lager kann sich nicht selbst beliefern.",
+      "direction": "Ein Filiallager kann kein restaurantweites Lager beliefern.",
+      "duplicate": "Diese Beziehung gibt es bereits.",
+      "selfShort": "gleiches Lager",
+      "directionShort": "nicht erlaubt",
+      "duplicateShort": "bereits verknüpft"
+    }
+  },
+  "balances": {
+    "title": "Lagerbestände",
+    "description": "Wie viel du von jedem Artikel in jedem Lager hast.",
+    "baseUnit": "Basiseinheit",
+    "outOfStock": "Nicht vorrätig",
+    "openItem": "Bestand von {{name}} öffnen",
+    "columns": {
+      "item": "Artikel",
+      "warehouse": "Lager",
+      "onHand": "Vorrätig"
+    },
+    "summary": {
+      "items": "Vorrätige Artikel",
+      "warehouses": "Lager mit Bestand",
+      "out": "Zeilen bei null oder darunter"
+    },
+    "filters": {
+      "item": "Artikel",
+      "warehouse": "Lager",
+      "allItems": "Alle Artikel",
+      "allWarehouses": "Alle Lager"
+    },
+    "empty": {
+      "title": "Noch kein Bestand",
+      "description": "Bestände erscheinen nach der ersten Lagerbewegung – z. B. einer Warenannahme."
+    },
+    "sheet": {
+      "sku": "Artikelnr. {{sku}}",
+      "description": "Bestand über deine Lager",
+      "total": "Gesamt vorrätig",
+      "perWarehouse_one": "In {{count}} Lager",
+      "perWarehouse_other": "In {{count}} Lagern",
+      "noStock": "Derzeit in keinem Lager"
+    }
+  },
+  "movements": {
+    "title": "Lagerbewegungen",
+    "description": "Alles, was hinein- oder hinausging, das Neueste zuerst. Bewegungen werden nie bearbeitet – ein Fehler wird storniert.",
+    "add": "Neue Bewegung",
+    "reversal": "Korrektur",
+    "wasReversed": "Storniert",
+    "types": {
+      "receive": {
+        "label": "Eingang",
+        "description": "Bestand kam herein (eine Lieferung)."
+      },
+      "issue": {
+        "label": "Entnahme",
+        "description": "Zum Verbrauch entnommen (z. B. Küche)."
+      },
+      "waste": {
+        "label": "Schwund",
+        "description": "Verdorben, abgelaufen oder beschädigt."
+      },
+      "adjustment": {
+        "label": "Korrektur",
+        "description": "Menge nach oben oder unten berichtigen."
+      },
+      "transfer": {
+        "label": "Umlagerung",
+        "description": "Zwischen Lagern verschoben."
+      },
+      "count": {
+        "label": "Inventur",
+        "description": "Ergebnis einer Inventur."
+      }
+    },
+    "columns": {
+      "when": "Wann",
+      "type": "Art",
+      "item": "Artikel",
+      "warehouse": "Lager",
+      "qty": "Menge"
+    },
+    "filters": {
+      "type": "Bewegungsart",
+      "allTypes": "Alle Arten",
+      "item": "Artikel",
+      "warehouse": "Lager",
+      "from": "Von",
+      "to": "Bis"
+    },
+    "empty": {
+      "title": "Noch keine Bewegungen",
+      "description": "Erfasse die erste Lieferung, um deinen Bestand zu verfolgen."
+    },
+    "reverse": {
+      "action": "Diese Bewegung stornieren",
+      "title": "Diese Bewegung stornieren?",
+      "description": "Eine Gegenbewegung wird hinzugefügt, damit der Verlauf vollständig bleibt. Jede Bewegung kann nur einmal storniert werden.",
+      "confirm": "Stornieren",
+      "success": "Bewegung storniert. Der Bestand ist aktualisiert.",
+      "effect": "auf den Bestand"
+    },
+    "form": {
+      "title": "Neue Lagerbewegung",
+      "description": "Erfasse Eingang, Ausgang oder eine Korrektur.",
+      "submit": "Bewegung speichern",
+      "saved": "{{type}} für {{item}} gespeichert.",
+      "partial": {
+        "title": "Nur Artikel mit Bewegungen",
+        "description": "Bis die Artikelliste verbunden ist, kannst du Artikel wählen, die schon bewegt wurden, und Mengen in ihrer Basiseinheit eingeben."
+      },
+      "type": "Was ist passiert?",
+      "adjustment": "Korrigieren",
+      "increase": "Erhöhen",
+      "decrease": "Verringern",
+      "item": "Artikel",
+      "itemHint": "Nach Name oder Artikelnummer suchen.",
+      "itemPlaceholder": "Artikel wählen",
+      "noItems": "Keine Artikel mit Bewegungen",
+      "warehouse": "Lager",
+      "warehouseHint": "Gesperrte Lager können nicht verwendet werden.",
+      "warehousePlaceholder": "Lager wählen",
+      "frozenOption": "{{name}} – gesperrt",
+      "qty": "Menge",
+      "qtyHint": "In der Basiseinheit des Artikels, bis zu 4 Nachkommastellen.",
+      "preview": "{{warehouse}} · jetzt → danach",
+      "notEnough": "Nur {{available}} in diesem Lager.",
+      "errors": {
+        "itemRequired": "Wähle einen Artikel.",
+        "warehouseRequired": "Wähle ein Lager.",
+        "qtyRequired": "Gib eine Menge ein.",
+        "qtyInvalid": "Gib eine Zahl ein (bis zu 4 Nachkommastellen).",
+        "qtyZero": "Die Menge darf nicht null sein."
+      }
+    }
+  }
+}

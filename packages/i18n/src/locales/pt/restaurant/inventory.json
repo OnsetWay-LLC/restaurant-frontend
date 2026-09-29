@@ -1,0 +1,314 @@
+{
+  "common": {
+    "save": "Guardar alterações",
+    "cancel": "Cancelar",
+    "saving": "A guardar…",
+    "actions": "Ações",
+    "actionsFor": "Ações de {{name}}",
+    "noMatches": "Sem resultados",
+    "unknownBranch": "Filial desconhecida",
+    "wholeRestaurant": "Todo o restaurante",
+    "unknownWarehouse": "Armazém desconhecido",
+    "unknownItem": "Artigo desconhecido"
+  },
+  "warehouses": {
+    "title": "Armazéns",
+    "description": "Onde o seu stock é guardado e que armazém abastece qual.",
+    "add": "Novo armazém",
+    "search": "Pesquisar por armazém ou filial",
+    "statusFilter": "Filtrar por estado",
+    "statusTabs": {
+      "all": "Todos",
+      "active": "Ativos",
+      "frozen": "Congelados"
+    },
+    "status": {
+      "active": "Ativo",
+      "frozen": "Congelado"
+    },
+    "types": {
+      "parent": {
+        "label": "Armazém do restaurante",
+        "short": "Restaurante",
+        "description": "Serve todo o restaurante, não uma filial — por exemplo um armazém central.",
+        "tenantOnly": "Precisa de acesso a todo o restaurante."
+      },
+      "child": {
+        "label": "Armazém de filial",
+        "short": "Filial",
+        "description": "Pertence a uma filial — a cozinha, o bar ou a despensa."
+      }
+    },
+    "columns": {
+      "name": "Armazém",
+      "location": "Pertence a",
+      "status": "Estado",
+      "costing": "Valorização"
+    },
+    "costing": {
+      "weighted_average": "Custo médio ponderado",
+      "fifo": "Primeiro a entrar, primeiro a sair"
+    },
+    "costingHint": "usado para valorizar o que sai",
+    "summary": {
+      "total": "Armazéns",
+      "active": "Ativos",
+      "frozen": "Congelados",
+      "branches": "Filiais cobertas"
+    },
+    "empty": {
+      "title": "Ainda não há armazéns",
+      "description": "Adicione o primeiro armazém para receber e acompanhar o stock."
+    },
+    "frozenSince": "{{reason}} · {{time}}",
+    "actions": {
+      "open": "Abrir",
+      "edit": "Editar",
+      "freeze": "Congelar",
+      "unfreeze": "Descongelar"
+    },
+    "fields": {
+      "name": "Nome do armazém",
+      "type": "Tipo",
+      "branch": "Filial",
+      "costing": "Método de valorização",
+      "status": "Estado",
+      "createdAt": "Criado",
+      "updatedAt": "Última atualização"
+    },
+    "form": {
+      "createTitle": "Novo armazém",
+      "createDescription": "Dê-lhe um nome e escolha a quem pertence. Pode mudar o nome mais tarde.",
+      "create": "Adicionar armazém",
+      "editTitle": "Editar {{name}}",
+      "namePlaceholder": "ex.: despensa da cozinha Abdoun",
+      "branchPlaceholder": "Escolha uma filial",
+      "inBranch": "Armazém de filial · {{name}}",
+      "placeFixed": "O tipo e a filial não podem mudar depois de criado.",
+      "costingNote": "O stock é valorizado pelo custo médio ponderado.",
+      "created": "{{name}} adicionado.",
+      "saved": "{{name}} guardado.",
+      "errors": {
+        "nameRequired": "Introduza um nome.",
+        "tooLong": "O texto é demasiado longo.",
+        "branchRequired": "Escolha a filial deste armazém.",
+        "nameTaken": "Outro armazém já tem este nome."
+      }
+    },
+    "freeze": {
+      "title": "Congelar {{name}}?",
+      "description": "Enquanto congelado, nada entra nem sai deste armazém — use durante um inventário.",
+      "confirm": "Congelar",
+      "success": "{{name}} está congelado.",
+      "reason": "Motivo",
+      "reasonHint": "Todos verão porque está congelado.",
+      "quick": {
+        "count": "Inventário",
+        "maintenance": "Manutenção",
+        "audit": "Auditoria"
+      },
+      "errors": {
+        "reasonRequired": "Escreva um motivo (pelo menos 3 caracteres)."
+      }
+    },
+    "unfreeze": {
+      "title": "Descongelar {{name}}?",
+      "description": "O stock pode voltar a entrar e sair de imediato.",
+      "confirm": "Descongelar",
+      "success": "{{name}} está ativo de novo.",
+      "reasonWas": "Congelado por: {{reason}}"
+    }
+  },
+  "detail": {
+    "back": "Armazéns",
+    "tabsLabel": "Secções do armazém",
+    "tabs": {
+      "overview": "Visão geral",
+      "stock": "Stock",
+      "links": "Abastecimento"
+    },
+    "frozen": {
+      "title": "Congelado {{time}}",
+      "description": "Motivo: {{reason}}. Nada entra nem sai até ser descongelado."
+    },
+    "info": {
+      "title": "Detalhes",
+      "description": "O que é este armazém e como o stock é valorizado.",
+      "frozenValue": "Congelado desde {{date}} — {{reason}}"
+    },
+    "stock": {
+      "emptyTitle": "Ainda nada neste armazém",
+      "emptyDescription": "Os artigos aparecem aqui depois do primeiro movimento para este armazém.",
+      "more": "{{shown}} de {{total}} artigos. Veja tudo em Existências."
+    }
+  },
+  "links": {
+    "add": "Nova ligação de abastecimento",
+    "intro": "As ligações de abastecimento indicam que armazém repõe qual. A prioridade 1 é pedida primeiro.",
+    "empty": {
+      "title": "Sem ligações de abastecimento",
+      "description": "Ligue este armazém ao que o repõe, ou aos que ele abastece."
+    },
+    "suppliedBy": "Abastecido por",
+    "suppliedByHint": "Armazéns que repõem {{name}}.",
+    "supplies": "Abastece",
+    "suppliesHint": "Armazéns que {{name}} repõe.",
+    "none": "Ainda nenhum",
+    "priority": "Prioridade {{priority}}",
+    "form": {
+      "title": "Nova ligação de abastecimento",
+      "description": "Escolha o outro armazém e a direção. As ligações não podem ser editadas nem removidas depois.",
+      "submit": "Adicionar ligação",
+      "direction": "Direção",
+      "supplies": "{{name}} abastece…",
+      "suppliedBy": "{{name}} é abastecido por…",
+      "target": "Armazém abastecido",
+      "source": "Armazém fornecedor",
+      "pick": "Escolha um armazém",
+      "priority": "Prioridade",
+      "priorityHint": "1 = pedido primeiro. 2, 3… como reserva.",
+      "created": "{{source}} abastece agora {{target}}.",
+      "errors": {
+        "warehouseRequired": "Escolha um armazém.",
+        "priority": "Introduza um número inteiro de 1 a 99."
+      }
+    },
+    "problems": {
+      "self": "Um armazém não pode abastecer-se a si próprio.",
+      "direction": "Um armazém de filial não pode abastecer um armazém do restaurante.",
+      "duplicate": "Esta ligação já existe.",
+      "selfShort": "mesmo armazém",
+      "directionShort": "não permitido",
+      "duplicateShort": "já ligado"
+    }
+  },
+  "balances": {
+    "title": "Existências",
+    "description": "Quanto tem de cada artigo, em cada armazém.",
+    "baseUnit": "unidade base",
+    "outOfStock": "Esgotado",
+    "openItem": "Abrir existências de {{name}}",
+    "columns": {
+      "item": "Artigo",
+      "warehouse": "Armazém",
+      "onHand": "Disponível"
+    },
+    "summary": {
+      "items": "Artigos em stock",
+      "warehouses": "Armazéns com stock",
+      "out": "Linhas a zero ou menos"
+    },
+    "filters": {
+      "item": "Artigo",
+      "warehouse": "Armazém",
+      "allItems": "Todos os artigos",
+      "allWarehouses": "Todos os armazéns"
+    },
+    "empty": {
+      "title": "Ainda sem stock",
+      "description": "As existências aparecem depois do primeiro movimento — por exemplo uma receção."
+    },
+    "sheet": {
+      "sku": "SKU {{sku}}",
+      "description": "Stock nos seus armazéns",
+      "total": "Total disponível",
+      "perWarehouse_one": "Em {{count}} armazém",
+      "perWarehouse_other": "Em {{count}} armazéns",
+      "noStock": "Em nenhum armazém neste momento",
+      "perWarehouse_many": "Em {{count}} armazéns"
+    }
+  },
+  "movements": {
+    "title": "Movimentos de stock",
+    "description": "Tudo o que entrou ou saiu, do mais recente. Os movimentos nunca são editados — um erro é revertido.",
+    "add": "Novo movimento",
+    "reversal": "Correção",
+    "wasReversed": "Revertido",
+    "types": {
+      "receive": {
+        "label": "Receção",
+        "description": "Entrou stock (uma entrega)."
+      },
+      "issue": {
+        "label": "Saída",
+        "description": "Retirado para uso (ex.: a cozinha)."
+      },
+      "waste": {
+        "label": "Desperdício",
+        "description": "Estragado, fora de prazo ou danificado."
+      },
+      "adjustment": {
+        "label": "Ajuste",
+        "description": "Corrigir a quantidade para cima ou para baixo."
+      },
+      "transfer": {
+        "label": "Transferência",
+        "description": "Movido entre armazéns."
+      },
+      "count": {
+        "label": "Inventário",
+        "description": "Resultado de um inventário."
+      }
+    },
+    "columns": {
+      "when": "Quando",
+      "type": "Tipo",
+      "item": "Artigo",
+      "warehouse": "Armazém",
+      "qty": "Quantidade"
+    },
+    "filters": {
+      "type": "Tipo de movimento",
+      "allTypes": "Todos os tipos",
+      "item": "Artigo",
+      "warehouse": "Armazém",
+      "from": "De",
+      "to": "Até"
+    },
+    "empty": {
+      "title": "Ainda sem movimentos",
+      "description": "Registe a primeira entrega para começar a acompanhar o stock."
+    },
+    "reverse": {
+      "action": "Reverter este movimento",
+      "title": "Reverter este movimento?",
+      "description": "É adicionado um movimento oposto, para o histórico ficar completo. Um movimento só pode ser revertido uma vez.",
+      "confirm": "Reverter",
+      "success": "Movimento revertido. As existências estão atualizadas.",
+      "effect": "nas existências"
+    },
+    "form": {
+      "title": "Novo movimento de stock",
+      "description": "Registe uma entrada, uma saída ou uma correção.",
+      "submit": "Guardar movimento",
+      "saved": "{{type}} guardado para {{item}}.",
+      "partial": {
+        "title": "Apenas artigos com movimentos",
+        "description": "Até a lista de artigos ser ligada, pode escolher artigos que já tiveram movimentos e introduzir quantidades na sua unidade base."
+      },
+      "type": "O que aconteceu?",
+      "adjustment": "Ajustar",
+      "increase": "Aumentar",
+      "decrease": "Diminuir",
+      "item": "Artigo",
+      "itemHint": "Pesquise por nome ou SKU.",
+      "itemPlaceholder": "Escolha um artigo",
+      "noItems": "Sem artigos com movimentos",
+      "warehouse": "Armazém",
+      "warehouseHint": "Armazéns congelados não podem ser usados.",
+      "warehousePlaceholder": "Escolha um armazém",
+      "frozenOption": "{{name}} — congelado",
+      "qty": "Quantidade",
+      "qtyHint": "Na unidade base do artigo, até 4 casas decimais.",
+      "preview": "{{warehouse}} · agora → depois",
+      "notEnough": "Só há {{available}} neste armazém.",
+      "errors": {
+        "itemRequired": "Escolha um artigo.",
+        "warehouseRequired": "Escolha um armazém.",
+        "qtyRequired": "Introduza uma quantidade.",
+        "qtyInvalid": "Introduza um número (até 4 casas decimais).",
+        "qtyZero": "A quantidade não pode ser zero."
+      }
+    }
+  }
+}

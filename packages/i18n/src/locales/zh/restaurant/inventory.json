@@ -1,0 +1,313 @@
+{
+  "common": {
+    "save": "保存更改",
+    "cancel": "取消",
+    "saving": "正在保存…",
+    "actions": "操作",
+    "actionsFor": "{{name}} 的操作",
+    "noMatches": "没有匹配结果",
+    "unknownBranch": "未知门店",
+    "wholeRestaurant": "整个餐厅",
+    "unknownWarehouse": "未知仓库",
+    "unknownItem": "未知物品"
+  },
+  "warehouses": {
+    "title": "仓库",
+    "description": "库存存放在哪里，以及哪个仓库为哪个仓库补货。",
+    "add": "新建仓库",
+    "search": "按仓库或门店搜索",
+    "statusFilter": "按状态筛选",
+    "statusTabs": {
+      "all": "全部",
+      "active": "启用",
+      "frozen": "冻结"
+    },
+    "status": {
+      "active": "启用",
+      "frozen": "冻结"
+    },
+    "types": {
+      "parent": {
+        "label": "餐厅总仓",
+        "short": "总仓",
+        "description": "服务整个餐厅，而非单个门店——例如中央仓库。",
+        "tenantOnly": "需要整个餐厅的权限。"
+      },
+      "child": {
+        "label": "门店仓库",
+        "short": "门店",
+        "description": "属于某个门店——其厨房、吧台或后仓。"
+      }
+    },
+    "columns": {
+      "name": "仓库",
+      "location": "归属",
+      "status": "状态",
+      "costing": "计价"
+    },
+    "costing": {
+      "weighted_average": "加权平均",
+      "fifo": "先进先出"
+    },
+    "costingHint": "用于计算出库价值",
+    "summary": {
+      "total": "仓库",
+      "active": "启用",
+      "frozen": "冻结",
+      "branches": "覆盖门店"
+    },
+    "empty": {
+      "title": "还没有仓库",
+      "description": "添加第一个仓库，开始收货并追踪库存。"
+    },
+    "frozenSince": "{{reason}} · {{time}}",
+    "actions": {
+      "open": "打开",
+      "edit": "编辑",
+      "freeze": "冻结",
+      "unfreeze": "解冻"
+    },
+    "fields": {
+      "name": "仓库名称",
+      "type": "类型",
+      "branch": "门店",
+      "costing": "计价方法",
+      "status": "状态",
+      "createdAt": "创建时间",
+      "updatedAt": "最后更新"
+    },
+    "form": {
+      "createTitle": "新建仓库",
+      "createDescription": "为仓库命名并选择归属。名称之后可以修改。",
+      "create": "添加仓库",
+      "editTitle": "编辑 {{name}}",
+      "namePlaceholder": "例如：Abdoun 厨房库",
+      "branchPlaceholder": "选择门店",
+      "inBranch": "门店仓库 · {{name}}",
+      "placeFixed": "仓库创建后，类型和门店不能更改。",
+      "costingNote": "库存按加权平均成本计价。",
+      "created": "已添加 {{name}}。",
+      "saved": "已保存 {{name}}。",
+      "errors": {
+        "nameRequired": "请输入名称。",
+        "tooLong": "内容太长。",
+        "branchRequired": "请选择该仓库所属的门店。",
+        "nameTaken": "已有其他仓库使用这个名称。"
+      }
+    },
+    "freeze": {
+      "title": "冻结 {{name}}？",
+      "description": "冻结期间，该仓库不能入库或出库——盘点时使用。",
+      "confirm": "冻结",
+      "success": "{{name}} 已冻结。",
+      "reason": "原因",
+      "reasonHint": "所有人都能看到冻结原因。",
+      "quick": {
+        "count": "库存盘点",
+        "maintenance": "维护",
+        "audit": "审计"
+      },
+      "errors": {
+        "reasonRequired": "请填写原因（至少 3 个字符）。"
+      }
+    },
+    "unfreeze": {
+      "title": "解冻 {{name}}？",
+      "description": "库存可以立即重新入库和出库。",
+      "confirm": "解冻",
+      "success": "{{name}} 已重新启用。",
+      "reasonWas": "冻结原因：{{reason}}"
+    }
+  },
+  "detail": {
+    "back": "仓库",
+    "tabsLabel": "仓库分区",
+    "tabs": {
+      "overview": "概览",
+      "stock": "库存",
+      "links": "补货关系"
+    },
+    "frozen": {
+      "title": "{{time}}冻结",
+      "description": "原因：{{reason}}。解冻前不能入库或出库。"
+    },
+    "info": {
+      "title": "详情",
+      "description": "该仓库是什么，以及库存如何计价。",
+      "frozenValue": "自 {{date}} 起冻结——{{reason}}"
+    },
+    "stock": {
+      "emptyTitle": "该仓库暂无库存",
+      "emptyDescription": "物品在首次进入该仓库后会显示在这里。",
+      "more": "显示 {{total}} 个物品中的 {{shown}} 个。在库存余额中查看全部。"
+    }
+  },
+  "links": {
+    "add": "新建补货关系",
+    "intro": "补货关系说明哪个仓库为哪个仓库补货。优先级 1 最先使用。",
+    "empty": {
+      "title": "没有补货关系",
+      "description": "将该仓库与为它补货的仓库，或它负责补货的仓库关联起来。"
+    },
+    "suppliedBy": "补货来源",
+    "suppliedByHint": "为 {{name}} 补货的仓库。",
+    "supplies": "补货对象",
+    "suppliesHint": "{{name}} 负责补货的仓库。",
+    "none": "暂无",
+    "priority": "优先级 {{priority}}",
+    "form": {
+      "title": "新建补货关系",
+      "description": "选择另一个仓库和方向。补货关系之后不能编辑或删除。",
+      "submit": "添加关系",
+      "direction": "方向",
+      "supplies": "{{name}} 为以下仓库补货…",
+      "suppliedBy": "{{name}} 的补货来源…",
+      "target": "被补货的仓库",
+      "source": "补货仓库",
+      "pick": "选择仓库",
+      "priority": "优先级",
+      "priorityHint": "1 = 最先使用。备用可用 2、3…",
+      "created": "{{source}} 现在为 {{target}} 补货。",
+      "errors": {
+        "warehouseRequired": "请选择仓库。",
+        "priority": "请输入 1 到 99 之间的整数。"
+      }
+    },
+    "problems": {
+      "self": "仓库不能为自己补货。",
+      "direction": "门店仓库不能为餐厅总仓补货。",
+      "duplicate": "该关系已存在。",
+      "selfShort": "同一仓库",
+      "directionShort": "不允许",
+      "duplicateShort": "已关联"
+    }
+  },
+  "balances": {
+    "title": "库存余额",
+    "description": "每个物品在每个仓库中的数量。",
+    "baseUnit": "基本单位",
+    "outOfStock": "缺货",
+    "openItem": "打开 {{name}} 的余额",
+    "columns": {
+      "item": "物品",
+      "warehouse": "仓库",
+      "onHand": "现有数量"
+    },
+    "summary": {
+      "items": "有库存的物品",
+      "warehouses": "有库存的仓库",
+      "out": "为零或以下的行"
+    },
+    "filters": {
+      "item": "物品",
+      "warehouse": "仓库",
+      "allItems": "所有物品",
+      "allWarehouses": "所有仓库"
+    },
+    "empty": {
+      "title": "还没有库存",
+      "description": "首次库存变动后会显示余额——例如一次收货。"
+    },
+    "sheet": {
+      "sku": "SKU {{sku}}",
+      "description": "各仓库的库存",
+      "total": "现有总量",
+      "perWarehouse_one": "分布在 {{count}} 个仓库",
+      "perWarehouse_other": "分布在 {{count}} 个仓库",
+      "noStock": "目前不在任何仓库"
+    }
+  },
+  "movements": {
+    "title": "库存变动",
+    "description": "所有入库和出库记录，最新的在前。变动不能编辑——出错时通过冲销更正。",
+    "add": "新建变动",
+    "reversal": "更正",
+    "wasReversed": "已冲销",
+    "types": {
+      "receive": {
+        "label": "入库",
+        "description": "库存增加（一次到货）。"
+      },
+      "issue": {
+        "label": "出库",
+        "description": "取出使用（例如厨房）。"
+      },
+      "waste": {
+        "label": "损耗",
+        "description": "变质、过期或损坏。"
+      },
+      "adjustment": {
+        "label": "调整",
+        "description": "上调或下调数量。"
+      },
+      "transfer": {
+        "label": "调拨",
+        "description": "在仓库之间移动。"
+      },
+      "count": {
+        "label": "盘点",
+        "description": "库存盘点结果。"
+      }
+    },
+    "columns": {
+      "when": "时间",
+      "type": "类型",
+      "item": "物品",
+      "warehouse": "仓库",
+      "qty": "数量"
+    },
+    "filters": {
+      "type": "变动类型",
+      "allTypes": "所有类型",
+      "item": "物品",
+      "warehouse": "仓库",
+      "from": "从",
+      "to": "至"
+    },
+    "empty": {
+      "title": "还没有变动",
+      "description": "记录第一次到货，开始追踪库存。"
+    },
+    "reverse": {
+      "action": "冲销此变动",
+      "title": "冲销此变动？",
+      "description": "系统会添加一条相反的变动，保持记录完整。每条变动只能冲销一次。",
+      "confirm": "冲销",
+      "success": "已冲销，余额已更新。",
+      "effect": "对余额的影响"
+    },
+    "form": {
+      "title": "新建库存变动",
+      "description": "记录入库、出库或更正。",
+      "submit": "保存变动",
+      "saved": "已为 {{item}} 保存{{type}}。",
+      "partial": {
+        "title": "仅限有变动记录的物品",
+        "description": "在物品列表接入之前，你可以选择已有变动的物品，并以其基本单位输入数量。"
+      },
+      "type": "发生了什么？",
+      "adjustment": "调整方向",
+      "increase": "增加",
+      "decrease": "减少",
+      "item": "物品",
+      "itemHint": "按名称或 SKU 搜索。",
+      "itemPlaceholder": "选择物品",
+      "noItems": "没有有变动记录的物品",
+      "warehouse": "仓库",
+      "warehouseHint": "冻结的仓库不能使用。",
+      "warehousePlaceholder": "选择仓库",
+      "frozenOption": "{{name}}——已冻结",
+      "qty": "数量",
+      "qtyHint": "以物品的基本单位计，最多 4 位小数。",
+      "preview": "{{warehouse}} · 现在 → 之后",
+      "notEnough": "该仓库仅有 {{available}}。",
+      "errors": {
+        "itemRequired": "请选择物品。",
+        "warehouseRequired": "请选择仓库。",
+        "qtyRequired": "请输入数量。",
+        "qtyInvalid": "请输入数字（最多 4 位小数）。",
+        "qtyZero": "数量不能为零。"
+      }
+    }
+  }
+}

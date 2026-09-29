@@ -1,5 +1,7 @@
 import {
+  Boxes,
   Building2,
+  History,
   KeyRound,
   MapPin,
   ShieldCheck,
@@ -9,8 +11,24 @@ import {
 } from "lucide-react";
 
 import {
-  ComingSoonPage,
-} from "./ComingSoonPage";
+  INV,
+} from "./inventory/inventory-permissions";
+
+import {
+  StockBalancesPage,
+} from "./inventory/stock/StockBalancesPage";
+
+import {
+  StockLedgerPage,
+} from "./inventory/stock/StockLedgerPage";
+
+import {
+  WarehouseDetailPage,
+} from "./inventory/warehouses/WarehouseDetailPage";
+
+import {
+  WarehousesListPage,
+} from "./inventory/warehouses/WarehousesListPage";
 
 import {
   BranchesListPage,
@@ -132,12 +150,9 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
 
   /*
    * INVENTORY
-   * Warehouse-contract.md
-   *
-   * The contract names no "view warehouses"
-   * code yet; inv.warehouse.view is pending
-   * Backend confirmation. Unknown code =
-   * hidden for everyone (safe default).
+   * Warehouse-contract.md +
+   * Stock Movements & Balances Contract.md
+   * (codes: features/inventory/inventory-permissions.ts)
    */
   {
     key: "warehouses",
@@ -146,9 +161,38 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     labelKey: "navigation.warehouses",
     descriptionKey: "features.warehouses",
     icon: Warehouse,
-    permission: "inv.warehouse.view",
-    element: (
-      <ComingSoonPage titleKey="navigation.warehouses" />
-    ),
+    permission: INV.warehouseView,
+    element: <WarehousesListPage />,
+  },
+  {
+    key: "warehouse-detail",
+    section: "inventory",
+    path: "inventory/warehouses/:warehouseId",
+    labelKey: "navigation.warehouseDetail",
+    icon: Warehouse,
+    permission: INV.warehouseView,
+    hidden: true,
+    parentKey: "warehouses",
+    element: <WarehouseDetailPage />,
+  },
+  {
+    key: "stock-balances",
+    section: "inventory",
+    path: "inventory/balances",
+    labelKey: "navigation.stockBalances",
+    descriptionKey: "features.stockBalances",
+    icon: Boxes,
+    permission: INV.balanceView,
+    element: <StockBalancesPage />,
+  },
+  {
+    key: "stock-ledger",
+    section: "inventory",
+    path: "inventory/ledger",
+    labelKey: "navigation.stockLedger",
+    descriptionKey: "features.stockLedger",
+    icon: History,
+    permission: INV.movementView,
+    element: <StockLedgerPage />,
   },
 ];

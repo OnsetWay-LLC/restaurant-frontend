@@ -106,6 +106,25 @@
     "RESTAURANT_PROFILE_NOT_FOUND": "餐厅资料尚未设置。",
     "BRANCH_UPDATE_EMPTY": "保存前请至少修改一个字段。",
     "INSTANCE_LIMITS_NOT_CONFIGURED": "你的套餐限额尚未配置，因此无法添加门店。请联系管理员。",
-    "SCOPE_OUT_OF_BOUNDS": "你没有此门店的权限。"
+    "SCOPE_OUT_OF_BOUNDS": "你没有此门店的权限。",
+    "WAREHOUSE_NOT_FOUND": "该仓库已不存在。",
+    "INVALID_WAREHOUSE_BRANCH_ASSIGNMENT": "请为该仓库选择有效的门店。",
+    "WAREHOUSE_ALREADY_FROZEN": "该仓库已冻结。",
+    "WAREHOUSE_NOT_FROZEN": "该仓库未冻结。",
+    "WAREHOUSE_SUPPLY_LINK_ALREADY_EXISTS": "该补货关系已存在。",
+    "WAREHOUSE_SUPPLY_SELF_LINK_NOT_ALLOWED": "仓库不能为自己补货。",
+    "INVALID_WAREHOUSE_SUPPLY_DIRECTION": "门店仓库不能为餐厅总仓补货。",
+    "WAREHOUSE_SUPPLY_LINK_NOT_FOUND": "该补货关系已不存在。",
+    "INSUFFICIENT_STOCK": "库存不足：仅有 {{available}}。",
+    "WAREHOUSE_FROZEN": "该仓库因盘点已冻结。",
+    "MOVEMENT_ALREADY_REVERSED": "该变动已被冲销。",
+    "MOVEMENT_NOT_FOUND": "该变动已不存在。",
+    "DUPLICATE_SOURCE_REFERENCE": "该来源已被记录。",
+    "ZERO_QUANTITY_MOVEMENT": "数量不能为零。",
+    "ITEM_NOT_FOUND_OR_INACTIVE": "该物品不存在或已归档。",
+    "ITEM_NOT_FOUND": "该物品不存在。",
+    "INCOMPATIBLE_UOM": "该单位未与物品关联。",
+    "INVALID_CONVERSION_FACTOR": "单位换算得到的数量无效。",
+    "BASE_UNIT_REQUIRED": "该物品还没有基本单位。"
   }
 }

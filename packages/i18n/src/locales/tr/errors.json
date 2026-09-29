@@ -106,6 +106,25 @@
     "RESTAURANT_PROFILE_NOT_FOUND": "Restoran profili henüz kurulmadı.",
     "BRANCH_UPDATE_EMPTY": "Kaydetmeden önce en az bir alanı değiştirin.",
     "INSTANCE_LIMITS_NOT_CONFIGURED": "Planınızın limitleri henüz ayarlanmadı, bu yüzden şube eklenemiyor. Yönetimle iletişime geçin.",
-    "SCOPE_OUT_OF_BOUNDS": "Bu şubeye erişiminiz yok."
+    "SCOPE_OUT_OF_BOUNDS": "Bu şubeye erişiminiz yok.",
+    "WAREHOUSE_NOT_FOUND": "Bu depo artık yok.",
+    "INVALID_WAREHOUSE_BRANCH_ASSIGNMENT": "Bu depo için geçerli bir şube seçin.",
+    "WAREHOUSE_ALREADY_FROZEN": "Bu depo zaten dondurulmuş.",
+    "WAREHOUSE_NOT_FROZEN": "Bu depo dondurulmuş değil.",
+    "WAREHOUSE_SUPPLY_LINK_ALREADY_EXISTS": "Bu tedarik bağlantısı zaten var.",
+    "WAREHOUSE_SUPPLY_SELF_LINK_NOT_ALLOWED": "Bir depo kendini besleyemez.",
+    "INVALID_WAREHOUSE_SUPPLY_DIRECTION": "Şube deposu restoran geneli depoyu besleyemez.",
+    "WAREHOUSE_SUPPLY_LINK_NOT_FOUND": "Bu tedarik bağlantısı artık yok.",
+    "INSUFFICIENT_STOCK": "Stok yetersiz: yalnızca {{available}} var.",
+    "WAREHOUSE_FROZEN": "Bu depo sayım için dondurulmuş.",
+    "MOVEMENT_ALREADY_REVERSED": "Bu hareket zaten ters kaydedildi.",
+    "MOVEMENT_NOT_FOUND": "Bu hareket artık yok.",
+    "DUPLICATE_SOURCE_REFERENCE": "Bu kaynak zaten kaydedildi.",
+    "ZERO_QUANTITY_MOVEMENT": "Miktar sıfır olamaz.",
+    "ITEM_NOT_FOUND_OR_INACTIVE": "Bu ürün yok veya arşivlenmiş.",
+    "ITEM_NOT_FOUND": "Bu ürün yok.",
+    "INCOMPATIBLE_UOM": "Bu birim ürüne bağlı değil.",
+    "INVALID_CONVERSION_FACTOR": "Birim dönüşümü geçersiz bir miktar veriyor.",
+    "BASE_UNIT_REQUIRED": "Bu ürünün henüz temel birimi yok."
   }
 }

@@ -106,6 +106,25 @@
     "RESTAURANT_PROFILE_NOT_FOUND": "لم يتم إعداد ملف المطعم بعد.",
     "BRANCH_UPDATE_EMPTY": "غيّر حقلًا واحدًا على الأقل قبل الحفظ.",
     "INSTANCE_LIMITS_NOT_CONFIGURED": "حدود اشتراكك غير مُعدّة بعد، لذلك لا يمكن إضافة فروع. تواصل مع الإدارة.",
-    "SCOPE_OUT_OF_BOUNDS": "لا تملك صلاحية على هذا الفرع."
+    "SCOPE_OUT_OF_BOUNDS": "لا تملك صلاحية على هذا الفرع.",
+    "WAREHOUSE_NOT_FOUND": "هذا المستودع لم يعد موجودًا.",
+    "INVALID_WAREHOUSE_BRANCH_ASSIGNMENT": "اختر فرعًا صحيحًا لهذا المستودع.",
+    "WAREHOUSE_ALREADY_FROZEN": "هذا المستودع مجمّد مسبقًا.",
+    "WAREHOUSE_NOT_FROZEN": "هذا المستودع غير مجمّد.",
+    "WAREHOUSE_SUPPLY_LINK_ALREADY_EXISTS": "رابط التوريد هذا موجود مسبقًا.",
+    "WAREHOUSE_SUPPLY_SELF_LINK_NOT_ALLOWED": "المستودع لا يورّد لنفسه.",
+    "INVALID_WAREHOUSE_SUPPLY_DIRECTION": "مستودع الفرع لا يورّد للمستودع الرئيسي.",
+    "WAREHOUSE_SUPPLY_LINK_NOT_FOUND": "رابط التوريد هذا لم يعد موجودًا.",
+    "INSUFFICIENT_STOCK": "الرصيد غير كافٍ: المتوفر {{available}} فقط.",
+    "WAREHOUSE_FROZEN": "المستودع مجمّد للجرد.",
+    "MOVEMENT_ALREADY_REVERSED": "هذه الحركة معكوسة مسبقًا.",
+    "MOVEMENT_NOT_FOUND": "هذه الحركة لم تعد موجودة.",
+    "DUPLICATE_SOURCE_REFERENCE": "هذا المصدر مسجّل مسبقًا.",
+    "ZERO_QUANTITY_MOVEMENT": "الكمية لا يمكن أن تكون صفرًا.",
+    "ITEM_NOT_FOUND_OR_INACTIVE": "هذا الصنف غير موجود أو مؤرشف.",
+    "ITEM_NOT_FOUND": "هذا الصنف غير موجود.",
+    "INCOMPATIBLE_UOM": "هذه الوحدة غير مرتبطة بالصنف.",
+    "INVALID_CONVERSION_FACTOR": "تحويل الوحدة يعطي كمية غير صحيحة.",
+    "BASE_UNIT_REQUIRED": "هذا الصنف ليس له وحدة أساسية بعد."
   }
 }

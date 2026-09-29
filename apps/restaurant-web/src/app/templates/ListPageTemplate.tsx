@@ -42,6 +42,12 @@ export interface ListPageTemplateProps {
    */
   primaryAction?: ReactNode;
 
+  /*
+   * Key numbers between the title and the
+   * search (e.g. StatTiles).
+   */
+  summary?: ReactNode;
+
   search?: {
     value: string;
     onChange: (value: string) => void;
@@ -112,6 +118,7 @@ export function ListPageTemplate({
   description,
   total,
   primaryAction,
+  summary,
   search,
   filters,
   status,
@@ -168,6 +175,8 @@ export function ListPageTemplate({
         description={description}
         actions={primaryAction}
       />
+
+      {summary}
 
       {(search || filters) && (
         <div

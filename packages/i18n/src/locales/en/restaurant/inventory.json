@@ -1,0 +1,313 @@
+{
+  "common": {
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "actions": "Actions",
+    "actionsFor": "Actions for {{name}}",
+    "noMatches": "No matches",
+    "unknownBranch": "Unknown branch",
+    "wholeRestaurant": "Whole restaurant",
+    "unknownWarehouse": "Unknown warehouse",
+    "unknownItem": "Unknown item"
+  },
+  "warehouses": {
+    "title": "Warehouses",
+    "description": "Where your stock is kept, and which store supplies which.",
+    "add": "New warehouse",
+    "search": "Search by warehouse or branch",
+    "statusFilter": "Filter by status",
+    "statusTabs": {
+      "all": "All",
+      "active": "Active",
+      "frozen": "Frozen"
+    },
+    "status": {
+      "active": "Active",
+      "frozen": "Frozen"
+    },
+    "types": {
+      "parent": {
+        "label": "Restaurant-wide warehouse",
+        "short": "Restaurant-wide",
+        "description": "Serves the whole restaurant, not one branch — for example a central store.",
+        "tenantOnly": "Needs access to the whole restaurant."
+      },
+      "child": {
+        "label": "Branch warehouse",
+        "short": "Branch",
+        "description": "Belongs to one branch — its kitchen, bar or back store."
+      }
+    },
+    "columns": {
+      "name": "Warehouse",
+      "location": "Belongs to",
+      "status": "Status",
+      "costing": "Costing"
+    },
+    "costing": {
+      "weighted_average": "Weighted average",
+      "fifo": "First in, first out"
+    },
+    "costingHint": "used to value what goes out",
+    "summary": {
+      "total": "Warehouses",
+      "active": "Active",
+      "frozen": "Frozen",
+      "branches": "Branches covered"
+    },
+    "empty": {
+      "title": "No warehouses yet",
+      "description": "Add your first warehouse to start receiving and tracking stock."
+    },
+    "frozenSince": "{{reason}} · {{time}}",
+    "actions": {
+      "open": "Open",
+      "edit": "Edit",
+      "freeze": "Freeze",
+      "unfreeze": "Unfreeze"
+    },
+    "fields": {
+      "name": "Warehouse name",
+      "type": "Type",
+      "branch": "Branch",
+      "costing": "Costing method",
+      "status": "Status",
+      "createdAt": "Created",
+      "updatedAt": "Last updated"
+    },
+    "form": {
+      "createTitle": "New warehouse",
+      "createDescription": "Name it and choose where it belongs. You can rename it later.",
+      "create": "Add warehouse",
+      "editTitle": "Edit {{name}}",
+      "namePlaceholder": "e.g. Abdoun kitchen store",
+      "branchPlaceholder": "Choose a branch",
+      "inBranch": "Branch warehouse · {{name}}",
+      "placeFixed": "The type and branch can't be changed after the warehouse is created.",
+      "costingNote": "Stock is valued with the weighted average cost.",
+      "created": "{{name}} added.",
+      "saved": "{{name}} saved.",
+      "errors": {
+        "nameRequired": "Enter a name.",
+        "tooLong": "This is too long.",
+        "branchRequired": "Choose the branch this warehouse belongs to.",
+        "nameTaken": "Another warehouse already has this name."
+      }
+    },
+    "freeze": {
+      "title": "Freeze {{name}}?",
+      "description": "While frozen, nothing can go in or out of this warehouse — use it during a stock count.",
+      "confirm": "Freeze",
+      "success": "{{name}} is frozen.",
+      "reason": "Reason",
+      "reasonHint": "Everyone will see why it's frozen.",
+      "quick": {
+        "count": "Stock count",
+        "maintenance": "Maintenance",
+        "audit": "Audit"
+      },
+      "errors": {
+        "reasonRequired": "Write a reason (at least 3 letters)."
+      }
+    },
+    "unfreeze": {
+      "title": "Unfreeze {{name}}?",
+      "description": "Stock can go in and out of this warehouse again right away.",
+      "confirm": "Unfreeze",
+      "success": "{{name}} is active again.",
+      "reasonWas": "Frozen for: {{reason}}"
+    }
+  },
+  "detail": {
+    "back": "Warehouses",
+    "tabsLabel": "Warehouse sections",
+    "tabs": {
+      "overview": "Overview",
+      "stock": "Stock",
+      "links": "Supply links"
+    },
+    "frozen": {
+      "title": "Frozen {{time}}",
+      "description": "Reason: {{reason}}. Nothing can go in or out until it's unfrozen."
+    },
+    "info": {
+      "title": "Details",
+      "description": "What this warehouse is and how its stock is valued.",
+      "frozenValue": "Frozen since {{date}} — {{reason}}"
+    },
+    "stock": {
+      "emptyTitle": "Nothing in this warehouse yet",
+      "emptyDescription": "Items appear here after their first movement into this warehouse.",
+      "more": "Showing {{shown}} of {{total}} items. See all in Stock balances."
+    }
+  },
+  "links": {
+    "add": "New supply link",
+    "intro": "Supply links say which warehouse restocks which. Priority 1 is asked first.",
+    "empty": {
+      "title": "No supply links",
+      "description": "Link this warehouse to the store that restocks it, or to the ones it supplies."
+    },
+    "suppliedBy": "Supplied by",
+    "suppliedByHint": "Warehouses that restock {{name}}.",
+    "supplies": "Supplies",
+    "suppliesHint": "Warehouses {{name}} restocks.",
+    "none": "None yet",
+    "priority": "Priority {{priority}}",
+    "form": {
+      "title": "New supply link",
+      "description": "Choose the other warehouse and the direction. Links can't be edited or removed later.",
+      "submit": "Add link",
+      "direction": "Direction",
+      "supplies": "{{name}} supplies…",
+      "suppliedBy": "{{name}} is supplied by…",
+      "target": "Warehouse it supplies",
+      "source": "Warehouse that supplies it",
+      "pick": "Choose a warehouse",
+      "priority": "Priority",
+      "priorityHint": "1 = asked first. Use 2, 3… for backups.",
+      "created": "{{source}} now supplies {{target}}.",
+      "errors": {
+        "warehouseRequired": "Choose a warehouse.",
+        "priority": "Enter a whole number from 1 to 99."
+      }
+    },
+    "problems": {
+      "self": "A warehouse can't supply itself.",
+      "direction": "A branch warehouse can't supply a restaurant-wide warehouse.",
+      "duplicate": "This link already exists.",
+      "selfShort": "same warehouse",
+      "directionShort": "not allowed",
+      "duplicateShort": "already linked"
+    }
+  },
+  "balances": {
+    "title": "Stock balances",
+    "description": "How much of each item you have, in each warehouse.",
+    "baseUnit": "base unit",
+    "outOfStock": "Out of stock",
+    "openItem": "Open {{name}}'s balance",
+    "columns": {
+      "item": "Item",
+      "warehouse": "Warehouse",
+      "onHand": "On hand"
+    },
+    "summary": {
+      "items": "Items in stock",
+      "warehouses": "Warehouses with stock",
+      "out": "Lines at zero or below"
+    },
+    "filters": {
+      "item": "Item",
+      "warehouse": "Warehouse",
+      "allItems": "All items",
+      "allWarehouses": "All warehouses"
+    },
+    "empty": {
+      "title": "No stock yet",
+      "description": "Balances appear after the first stock movement — for example receiving a delivery."
+    },
+    "sheet": {
+      "sku": "SKU {{sku}}",
+      "description": "Stock across your warehouses",
+      "total": "Total on hand",
+      "perWarehouse_one": "In {{count}} warehouse",
+      "perWarehouse_other": "In {{count}} warehouses",
+      "noStock": "Not in any warehouse right now"
+    }
+  },
+  "movements": {
+    "title": "Stock movements",
+    "description": "Everything that came in or went out, newest first. Movements are never edited — a mistake is reversed.",
+    "add": "New movement",
+    "reversal": "Correction",
+    "wasReversed": "Reversed",
+    "types": {
+      "receive": {
+        "label": "Receive",
+        "description": "Stock came in (a delivery)."
+      },
+      "issue": {
+        "label": "Issue",
+        "description": "Stock taken out to use (e.g. the kitchen)."
+      },
+      "waste": {
+        "label": "Waste",
+        "description": "Spoiled, expired or damaged."
+      },
+      "adjustment": {
+        "label": "Adjustment",
+        "description": "Fix the quantity up or down."
+      },
+      "transfer": {
+        "label": "Transfer",
+        "description": "Moved between warehouses."
+      },
+      "count": {
+        "label": "Count",
+        "description": "Result of a stock count."
+      }
+    },
+    "columns": {
+      "when": "When",
+      "type": "Type",
+      "item": "Item",
+      "warehouse": "Warehouse",
+      "qty": "Quantity"
+    },
+    "filters": {
+      "type": "Movement type",
+      "allTypes": "All types",
+      "item": "Item",
+      "warehouse": "Warehouse",
+      "from": "From",
+      "to": "To"
+    },
+    "empty": {
+      "title": "No movements yet",
+      "description": "Record the first delivery to start tracking your stock."
+    },
+    "reverse": {
+      "action": "Reverse this movement",
+      "title": "Reverse this movement?",
+      "description": "An opposite movement is added, so the history stays complete. A movement can be reversed only once.",
+      "confirm": "Reverse",
+      "success": "Movement reversed. The balance is updated.",
+      "effect": "on the balance"
+    },
+    "form": {
+      "title": "New stock movement",
+      "description": "Record stock coming in, going out, or a correction.",
+      "submit": "Save movement",
+      "saved": "{{type}} saved for {{item}}.",
+      "partial": {
+        "title": "Items with stock history only",
+        "description": "Until the items list is connected, you can pick items that already moved, and enter quantities in their base unit."
+      },
+      "type": "What happened?",
+      "adjustment": "Adjust",
+      "increase": "Increase",
+      "decrease": "Decrease",
+      "item": "Item",
+      "itemHint": "Search by name or SKU.",
+      "itemPlaceholder": "Choose an item",
+      "noItems": "No items with stock history",
+      "warehouse": "Warehouse",
+      "warehouseHint": "Frozen warehouses can't be used.",
+      "warehousePlaceholder": "Choose a warehouse",
+      "frozenOption": "{{name}} — frozen",
+      "qty": "Quantity",
+      "qtyHint": "In the item's base unit, up to 4 decimals.",
+      "preview": "{{warehouse}} · now → after",
+      "notEnough": "Only {{available}} in this warehouse.",
+      "errors": {
+        "itemRequired": "Choose an item.",
+        "warehouseRequired": "Choose a warehouse.",
+        "qtyRequired": "Enter a quantity.",
+        "qtyInvalid": "Enter a number (up to 4 decimals).",
+        "qtyZero": "The quantity can't be zero."
+      }
+    }
+  }
+}

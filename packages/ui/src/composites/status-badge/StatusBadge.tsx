@@ -20,6 +20,12 @@ export interface StatusBadgeProps {
 
   children: ReactNode;
 
+  /*
+   * Small icon instead of the dot (e.g. a
+   * movement type: ↓ receive, ↑ issue).
+   */
+  icon?: ReactNode;
+
   className?: string;
 }
 
@@ -63,6 +69,7 @@ const TONE: Record<StatusBadgeStatus, { pill: string; dot: string }> = {
 export function StatusBadge({
   status,
   children,
+  icon,
   className,
 }: StatusBadgeProps) {
   const tone = TONE[status];
@@ -87,10 +94,19 @@ export function StatusBadge({
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn("size-1.5 shrink-0 rounded-full", tone.dot)}
-      />
+      {icon ? (
+        <span
+          aria-hidden="true"
+          className="inline-flex shrink-0 [&>svg]:size-3.5"
+        >
+          {icon}
+        </span>
+      ) : (
+        <span
+          aria-hidden="true"
+          className={cn("size-1.5 shrink-0 rounded-full", tone.dot)}
+        />
+      )}
       {children}
     </span>
   );

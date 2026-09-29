@@ -106,6 +106,25 @@
     "RESTAURANT_PROFILE_NOT_FOUND": "The restaurant profile hasn't been set up yet.",
     "BRANCH_UPDATE_EMPTY": "Change at least one field before saving.",
     "INSTANCE_LIMITS_NOT_CONFIGURED": "Your plan's limits aren't set up yet, so branches can't be added. Contact administration.",
-    "SCOPE_OUT_OF_BOUNDS": "You don't have access to this branch."
+    "SCOPE_OUT_OF_BOUNDS": "You don't have access to this branch.",
+    "WAREHOUSE_NOT_FOUND": "This warehouse doesn't exist anymore.",
+    "INVALID_WAREHOUSE_BRANCH_ASSIGNMENT": "Choose a valid branch for this warehouse.",
+    "WAREHOUSE_ALREADY_FROZEN": "This warehouse is already frozen.",
+    "WAREHOUSE_NOT_FROZEN": "This warehouse isn't frozen.",
+    "WAREHOUSE_SUPPLY_LINK_ALREADY_EXISTS": "This supply link already exists.",
+    "WAREHOUSE_SUPPLY_SELF_LINK_NOT_ALLOWED": "A warehouse can't supply itself.",
+    "INVALID_WAREHOUSE_SUPPLY_DIRECTION": "A branch warehouse can't supply a restaurant-wide warehouse.",
+    "WAREHOUSE_SUPPLY_LINK_NOT_FOUND": "This supply link doesn't exist anymore.",
+    "INSUFFICIENT_STOCK": "Not enough stock: only {{available}} available.",
+    "WAREHOUSE_FROZEN": "This warehouse is frozen for a stock count.",
+    "MOVEMENT_ALREADY_REVERSED": "This movement was already reversed.",
+    "MOVEMENT_NOT_FOUND": "This movement doesn't exist anymore.",
+    "DUPLICATE_SOURCE_REFERENCE": "This source was already recorded.",
+    "ZERO_QUANTITY_MOVEMENT": "The quantity can't be zero.",
+    "ITEM_NOT_FOUND_OR_INACTIVE": "This item doesn't exist or is archived.",
+    "ITEM_NOT_FOUND": "This item doesn't exist.",
+    "INCOMPATIBLE_UOM": "This unit isn't linked to the item.",
+    "INVALID_CONVERSION_FACTOR": "The unit conversion gives an invalid quantity.",
+    "BASE_UNIT_REQUIRED": "This item has no base unit yet."
   }
 }
