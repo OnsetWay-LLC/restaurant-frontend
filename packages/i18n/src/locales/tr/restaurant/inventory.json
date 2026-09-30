@@ -187,6 +187,7 @@
     "description": "Her üründen, her depoda ne kadar olduğu.",
     "baseUnit": "temel birim",
     "outOfStock": "Stokta yok",
+    "outOfStockUnit": "Stokta yok · {{unit}}",
     "openItem": "{{name}} bakiyesini aç",
     "columns": {
       "item": "Ürün",
@@ -223,6 +224,7 @@
     "add": "Yeni hareket",
     "reversal": "Düzeltme",
     "wasReversed": "Ters kaydedildi",
+    "enteredAs": "{{qty}} olarak girildi",
     "types": {
       "receive": {
         "label": "Giriş",
@@ -283,7 +285,7 @@
       "saved": "{{item}} için {{type}} kaydedildi.",
       "partial": {
         "title": "Yalnızca hareketi olan ürünler",
-        "description": "Ürün listesi bağlanana kadar daha önce hareket görmüş ürünleri seçebilir ve miktarı temel biriminde girebilirsiniz."
+        "description": "Rolünüz ürün listesini açamıyor, bu yüzden yalnızca daha önce hareketi olan ürünler gösteriliyor. Yepyeni bir ürün kaydetmek için ürün erişimi isteyin."
       },
       "type": "Ne oldu?",
       "adjustment": "Düzelt",
@@ -298,16 +300,185 @@
       "warehousePlaceholder": "Depo seçin",
       "frozenOption": "{{name}} — dondurulmuş",
       "qty": "Miktar",
-      "qtyHint": "Ürünün temel biriminde, en fazla 4 ondalık.",
+      "qtyHintWhole": "Bu birimde yalnızca tam sayılar.",
+      "qtyHintDecimals_zero": "Bu birimde yalnızca tam sayılar.",
+      "qtyHintDecimals_one": "En fazla {{count}} ondalık.",
+      "qtyHintDecimals_other": "En fazla {{count}} ondalık.",
+      "unit": "Birim",
+      "unitPlaceholder": "Birim seçin",
+      "unitBase": "{{name}} (temel birim)",
+      "unitOption": "{{name}} (= {{factor}} {{base}})",
+      "converted": "{{typed}} = {{base}}",
+      "converting": "Dönüştürülüyor…",
+      "convertFailed": "Bu miktarı dönüştüremedik. Birimi kontrol edin.",
+      "noConvert": "Kaydettiğinizde temel birime dönüştürülecek.",
+      "firstReceipt": "Bu üründen burada henüz bir şey yok — bu ilk teslimatı.",
       "preview": "{{warehouse}} · şimdi → sonra",
       "notEnough": "Bu depoda yalnızca {{available}} var.",
       "errors": {
         "itemRequired": "Bir ürün seçin.",
         "warehouseRequired": "Bir depo seçin.",
+        "unitRequired": "Bir birim seçin.",
         "qtyRequired": "Bir miktar girin.",
         "qtyInvalid": "Bir sayı girin (en fazla 4 ondalık).",
-        "qtyZero": "Miktar sıfır olamaz."
+        "qtyZero": "Miktar sıfır olamaz.",
+        "wholeOnly": "Bu birim yalnızca tam sayı kabul eder.",
+        "tooManyDecimals_zero": "Bu birim yalnızca tam sayı kabul eder.",
+        "tooManyDecimals_one": "Bu birim için en fazla {{count}} ondalık kullanın.",
+        "tooManyDecimals_other": "Bu birim için en fazla {{count}} ondalık kullanın."
       }
+    }
+  },
+  "items": {
+    "title": "Ürünler",
+    "description": "Stokladığınız her şey: kodu, temel birimi ve hâlâ kullanılıp kullanılmadığı.",
+    "add": "Yeni ürün",
+    "search": "Ad veya SKU ile ara",
+    "statusFilter": "Duruma göre filtrele",
+    "statusTabs": {
+      "active": "Aktif",
+      "archived": "Arşivlenmiş"
+    },
+    "status": {
+      "active": "Aktif",
+      "archived": "Arşivlenmiş"
+    },
+    "columns": {
+      "item": "Ürün",
+      "baseUnit": "Temel birim",
+      "scope": "Kullanıldığı yer",
+      "status": "Durum",
+      "updated": "Son değişiklik"
+    },
+    "summary": {
+      "active": "Aktif ürünler",
+      "archived": "Arşivlenmiş",
+      "total": "Tüm ürünler"
+    },
+    "empty": {
+      "title": "Henüz ürün yok",
+      "description": "Stokladıklarınızı ekleyin — un, zeytinyağı, yumurta — sonra ilk teslimatını kaydedin."
+    },
+    "actions": {
+      "open": "Aç",
+      "move": "Hareket kaydet",
+      "units": "Birimler",
+      "edit": "Düzenle",
+      "archive": "Arşivle",
+      "restore": "Geri yükle"
+    },
+    "picker": {
+      "searching": "Aranıyor…",
+      "noMatches": "Eşleşen aktif ürün yok"
+    },
+    "fields": {
+      "name": "Ürün adı",
+      "sku": "SKU",
+      "baseUnit": "Temel birim",
+      "scope": "Kullanıldığı yer",
+      "branch": "Şube",
+      "costing": "Değerleme yöntemi",
+      "onHand": "Eldeki",
+      "batches": "Partiler ve son kullanma",
+      "createdAt": "Oluşturulma",
+      "updatedAt": "Son güncelleme"
+    },
+    "scope": {
+      "restaurant": {
+        "label": "Tüm restoran",
+        "description": "Her şube stoklayabilir ve kullanabilir."
+      },
+      "branch": {
+        "label": "Tek şube",
+        "description": "Yalnızca bir şube kullanır."
+      }
+    },
+    "costing": {
+      "weighted_average": "Her birim, elinizdekilerin ortalama maliyetiyle değerlenir.",
+      "fifo": "İlk giren ilk çıkar — ve ilk o değerlenir."
+    },
+    "form": {
+      "createTitle": "Yeni ürün",
+      "createDescription": "Bir ad verin, saydığınız birimi seçin ve nerede kullanıldığını belirtin.",
+      "create": "Ürünü ekle",
+      "editTitle": "{{name}} düzenle",
+      "namePlaceholder": "ör. Sızma zeytinyağı",
+      "skuHint": "Etiketler ve faturalar için kısa, benzersiz bir kod. Addan doldurulur — isterseniz değiştirin.",
+      "baseUnitHint": "Bu ürünün tüm bakiyeleri bu birimde tutulur.",
+      "baseUnitPlaceholder": "Birim seçin",
+      "baseUnitTip": "Saydığınız veya tarttığınız en küçük birimi seçin: un için kg, yağ için L, yumurta için adet. Koliler ve kutular daha sonra ürünün Birimler sekmesinden eklenir.",
+      "branchPlaceholder": "Şube seçin",
+      "costingFixed": "Değerleme yöntemi daha sonra değiştirilemez.",
+      "fixedTitle": "Temel birim: {{unit}} · {{scope}}",
+      "fixedDescription": "Temel birim Birimler sekmesinden değiştirilir. Kullanıldığı yer ve değerleme yöntemi olduğu gibi kalır.",
+      "noUnits": {
+        "title": "Birimleri göremiyorsunuz",
+        "description": "Ürün oluşturmak için ölçü birimlerini görme izni gerekir. Yöneticinize sorun."
+      },
+      "created": "{{name}} eklendi.",
+      "saved": "{{name}} kaydedildi.",
+      "errors": {
+        "nameRequired": "Bir ad girin.",
+        "skuRequired": "Bir SKU girin.",
+        "tooLong": "Metin çok uzun.",
+        "branchRequired": "Şubeyi seçin.",
+        "baseUnitRequired": "Temel birimi seçin."
+      }
+    },
+    "archive": {
+      "title": "{{name}} arşivlensin mi?",
+      "description": "Aktif listeden çıkar. Hiçbir şey silinmez.",
+      "confirm": "Arşivle",
+      "success": "{{name}} arşivlendi.",
+      "hasStockTitle": "Stokta hâlâ {{qty}} var",
+      "hasStockDescription": "Önce çıkış, fire veya düzeltmeyle sıfıra indirin, sonra arşivleyin.",
+      "point1": "Bunun için yeni hareket kaydedilemez.",
+      "point2": "Geçmiş hareketleri ve bakiyeleri görünür kalır.",
+      "point3": "İstediğiniz zaman geri yükleyebilirsiniz."
+    },
+    "restore": {
+      "title": "{{name}} geri yüklensin mi?",
+      "description": "Aktif ürünlere geri döner.",
+      "confirm": "Geri yükle",
+      "success": "{{name}} yeniden aktif.",
+      "note": "Hemen yeniden hareket kaydedilebilir."
+    },
+    "detail": {
+      "back": "Ürünler",
+      "tabsLabel": "Ürün bölümleri",
+      "tabs": {
+        "overview": "Genel bakış",
+        "stock": "Stok",
+        "movements": "Hareketler",
+        "units": "Birimler"
+      },
+      "baseBadge": "Temel birim: {{unit}}",
+      "archivedTitle": "Bu ürün arşivlenmiş",
+      "archivedDescription": "Yeni hareket kaydedilemez. Geçmişi korunur.",
+      "noMovementsTitle": "Henüz hareket yok",
+      "noMovementsDescription": "Takibe başlamak için ilk teslimatını kaydedin.",
+      "movementsShown": "{{total}} hareketten son {{shown}} tanesi",
+      "fullHistory": "Tüm geçmiş",
+      "info": {
+        "title": "Ayrıntılar",
+        "description": "Bu ürün nedir ve stoğu nasıl tutulur.",
+        "baseUnitValue": "{{unit}} — tüm bakiyeler bu birimde tutulur",
+        "batchesOn": "Takip ediliyor",
+        "batchesOff": "Henüz takip edilmiyor"
+      }
+    },
+    "steps": {
+      "title": "Bu ürünü hazırlayın",
+      "created": "Ürün oluşturuldu",
+      "createdHint": "Bakiyesi {{unit}} biriminde tutulur.",
+      "units": "Satın aldığınız ve kullandığınız birimleri ekleyin",
+      "unitsHint": "ör. 24'lük koli veya 25 kg'lık çuval — teslimatlar sonra koli olarak girilebilir.",
+      "unitsAction": "Birim ekle",
+      "receive": "İlk teslimatı kaydedin",
+      "receiveHint": "Stoğu burada başlar.",
+      "receiveAction": "Stok girişi yap",
+      "done": "Tamamlandı:",
+      "todo": "Yapılacak:"
     }
   }
 }

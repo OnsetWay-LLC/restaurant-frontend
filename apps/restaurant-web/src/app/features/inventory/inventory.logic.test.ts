@@ -171,30 +171,46 @@ describe("stock", () => {
     expect(canReverse(list[2], reversed)).toBe(true);
   });
 
-  it("form: quantity must be a positive number, not zero", () => {
-    const base = { ...NEW_MOVEMENT, itemId: "rice", warehouseId: "w1" };
+  it("form: quantity must be a positive number, not zero; a unit is needed", () => {
+    const base = { ...NEW_MOVEMENT, itemId: "rice", warehouseId: "w1", uomId: "kg" };
 
     expect(movementFormSchema.safeParse({ ...base, qty: "0" }).success).toBe(false);
     expect(movementFormSchema.safeParse({ ...base, qty: "abc" }).success).toBe(false);
     expect(movementFormSchema.safeParse({ ...base, qty: "2.5" }).success).toBe(true);
+    expect(movementFormSchema.safeParse({ ...base, qty: "2.5", uomId: "" }).success).toBe(false);
   });
 
-  it("signed change + request: only adjustments carry the sign", () => {
+  it("signed change + request: only adjustments carry the sign; the typed unit is sent", () => {
     expect(signedChange({ type: "issue", qty: "3", adjustment: "increase" })).toBe(-3);
     expect(signedChange({ type: "adjustment", qty: "3", adjustment: "decrease" })).toBe(-3);
 
+    /*
+     * 2 cartons typed, 50 kg after the
+     * server's conversion.
+     */
+    expect(signedChange({ type: "receive", qty: "2", adjustment: "increase" }, 50)).toBe(50);
+    expect(signedChange({ type: "waste", qty: "2", adjustment: "increase" }, 50)).toBe(-50);
+
     expect(
-      toCreateMovementRequest(
-        { type: "adjustment", itemId: "rice", warehouseId: "w1", qty: "3", adjustment: "decrease" },
-        { baseUomId: "kg" },
-      ),
+      toCreateMovementRequest({
+        type: "adjustment",
+        itemId: "rice",
+        warehouseId: "w1",
+        qty: "3",
+        uomId: "kg",
+        adjustment: "decrease",
+      }),
     ).toEqual({ item_id: "rice", warehouse_id: "w1", movement_type: "adjustment", qty: -3, uom_id: "kg" });
 
     expect(
-      toCreateMovementRequest(
-        { type: "waste", itemId: "rice", warehouseId: "w1", qty: "1.5", adjustment: "decrease" },
-        { baseUomId: "kg" },
-      ),
-    ).toMatchObject({ movement_type: "waste", qty: 1.5 });
+      toCreateMovementRequest({
+        type: "receive",
+        itemId: "rice",
+        warehouseId: "w1",
+        qty: "2",
+        uomId: "carton",
+        adjustment: "decrease",
+      }),
+    ).toMatchObject({ movement_type: "receive", qty: 2, uom_id: "carton" });
   });
 });

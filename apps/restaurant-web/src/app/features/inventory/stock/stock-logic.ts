@@ -161,6 +161,7 @@ export const movementFormSchema = z
     itemId: z.string().min(1, "movements.form.errors.itemRequired"),
     warehouseId: z.string().min(1, "movements.form.errors.warehouseRequired"),
     qty: z.string().trim().min(1, "movements.form.errors.qtyRequired"),
+    uomId: z.string().min(1, "movements.form.errors.unitRequired"),
     adjustment: z.enum(["increase", "decrease"]),
   })
   .superRefine((values, context) => {
@@ -188,6 +189,7 @@ export const NEW_MOVEMENT: MovementFormValues = {
   itemId: "",
   warehouseId: "",
   qty: "",
+  uomId: "",
   adjustment: "increase",
 };
 
@@ -195,9 +197,17 @@ export const NEW_MOVEMENT: MovementFormValues = {
  * The signed change the movement will make
  * (in the base unit): + for receive and an
  * increase, − for issue / waste / decrease.
+ *
+ * `baseQty`: the typed quantity already
+ * converted to the base unit by the server
+ * (POST /units-of-measure/convert) when it
+ * was typed in another unit.
  */
-export function signedChange(values: Pick<MovementFormValues, "type" | "qty" | "adjustment">): number {
-  const qty = readQtyInput(values.qty) ?? 0;
+export function signedChange(
+  values: Pick<MovementFormValues, "type" | "qty" | "adjustment">,
+  baseQty?: number,
+): number {
+  const qty = baseQty ?? readQtyInput(values.qty) ?? 0;
 
   if (values.type === "receive") return qty;
   if (values.type === "adjustment") return values.adjustment === "increase" ? qty : -qty;
@@ -205,10 +215,12 @@ export function signedChange(values: Pick<MovementFormValues, "type" | "qty" | "
   return -qty;
 }
 
-export function toCreateMovementRequest(
-  values: MovementFormValues,
-  item: Pick<KnownItem, "baseUomId">,
-): CreateMovementRequestDto {
+/*
+ * uom_id = the unit people typed the
+ * quantity in; the server converts it to the
+ * base unit (§4.2).
+ */
+export function toCreateMovementRequest(values: MovementFormValues): CreateMovementRequestDto {
   const qty = readQtyInput(values.qty) ?? 0;
 
   return {
@@ -221,6 +233,6 @@ export function toCreateMovementRequest(
      * adjustments (§4.2).
      */
     qty: values.type === "adjustment" && values.adjustment === "decrease" ? -qty : qty,
-    uom_id: item.baseUomId,
+    uom_id: values.uomId,
   };
 }

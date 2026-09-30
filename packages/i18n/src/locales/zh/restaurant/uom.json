@@ -1,0 +1,357 @@
+{
+  "common": {
+    "save": "保存更改",
+    "cancel": "取消",
+    "saving": "正在保存…",
+    "actions": "操作",
+    "actionsFor": "{{name}} 的操作"
+  },
+  "status": {
+    "active": "开启",
+    "inactive": "关闭"
+  },
+  "picker": {
+    "noMatches": "没有匹配结果",
+    "otherGroup": "其他"
+  },
+  "dimensions": {
+    "weight": "重量",
+    "volume": "容量",
+    "count": "数量",
+    "length": "长度",
+    "area": "面积",
+    "time": "时间",
+    "other": "其他"
+  },
+  "dimensionHints": {
+    "weight": "千克、克、按重量计的袋装",
+    "volume": "升、毫升、按容量计的瓶装",
+    "count": "个、打、盒",
+    "length": "米、厘米",
+    "area": "平方米",
+    "time": "小时、分钟",
+    "other": "其他任何计量"
+  },
+  "systemUnits": {
+    "KG": { "name": "千克", "short": "kg" },
+    "G": { "name": "克", "short": "g" },
+    "MG": { "name": "毫克", "short": "mg" },
+    "L": { "name": "升", "short": "L" },
+    "ML": { "name": "毫升", "short": "mL" },
+    "PIECE": { "name": "个", "short": "个" },
+    "PCS": { "name": "个", "short": "个" },
+    "DOZEN": { "name": "打", "short": "打" },
+    "BOX": { "name": "盒", "short": "盒" },
+    "CARTON": { "name": "箱", "short": "箱" },
+    "PACK": { "name": "包", "short": "包" },
+    "BOTTLE": { "name": "瓶", "short": "瓶" },
+    "CAN": { "name": "罐", "short": "罐" },
+    "BAG": { "name": "袋", "short": "袋" },
+    "M": { "name": "米", "short": "m" },
+    "CM": { "name": "厘米", "short": "cm" },
+    "LB": { "name": "磅", "short": "lb" },
+    "OZ": { "name": "盎司", "short": "oz" }
+  },
+  "systemCategories": {
+    "WEIGHT": "重量",
+    "VOLUME": "容量",
+    "COUNT": "数量",
+    "LENGTH": "长度",
+    "AREA": "面积",
+    "TIME": "时间"
+  },
+  "roles": {
+    "purchase": {
+      "label": "采购",
+      "hint": "收货时推荐使用。"
+    },
+    "issue": {
+      "label": "出库",
+      "hint": "出库或报损时推荐使用。"
+    },
+    "sale": {
+      "label": "销售",
+      "hint": "物品售出时使用。"
+    }
+  },
+  "form": {
+    "errors": {
+      "required": "此项为必填。",
+      "nameRequired": "请输入名称。",
+      "tooLong": "内容太长。",
+      "positive": "请输入大于零的数字。"
+    }
+  },
+  "settings": {
+    "title": "计量单位",
+    "tabsLabel": "计量单位分区",
+    "tabs": {
+      "units": "单位",
+      "categories": "类别"
+    }
+  },
+  "units": {
+    "description": "你计数、称重和采购时用的单位。系统单位可直接使用；你也可以添加自己的包装单位。",
+    "add": "新建单位",
+    "columns": {
+      "unit": "单位",
+      "category": "类别",
+      "size": "大小",
+      "precision": "精度",
+      "status": "状态"
+    },
+    "summary": {
+      "total": "单位",
+      "active": "已开启",
+      "custom": "自建"
+    },
+    "filters": {
+      "category": "类别",
+      "allCategories": "所有类别",
+      "status": "状态",
+      "all": "全部",
+      "active": "开启",
+      "inactive": "关闭"
+    },
+    "empty": {
+      "title": "这里没有单位",
+      "description": "添加一个单位，例如 25 kg 一袋或 24 个一箱。"
+    },
+    "actions": {
+      "edit": "编辑"
+    },
+    "systemReadOnly": "系统单位——只读",
+    "system": "系统",
+    "custom": "自定义",
+    "categoryBase": "所属类别的基本单位",
+    "sizeLine": "1 {{unit}} = {{factor}} {{base}}",
+    "wholeOnly": "仅限整数",
+    "decimalsOption_zero": "无小数",
+    "decimalsOption_one": "{{count}} 位小数",
+    "decimalsOption_other": "{{count}} 位小数",
+    "fields": {
+      "category": "类别",
+      "name": "名称",
+      "symbol": "符号",
+      "factor": "一个等于多少 {{base}}？",
+      "fractional": "允许小数",
+      "decimals": "小数位数"
+    },
+    "form": {
+      "createTitle": "新建单位",
+      "createDescription": "说明它计量什么、有多大。之后可以关联到任何物品。",
+      "create": "添加单位",
+      "editTitle": "编辑 {{name}}",
+      "created": "已添加 {{name}}。",
+      "saved": "已保存 {{name}}。",
+      "categoryHint": "该单位计量的内容。",
+      "categoryPlaceholder": "选择类别",
+      "categoryBase": "基本单位",
+      "namePlaceholder": "例如：25 kg 袋",
+      "factorHint": "相对于该类别的基本单位。",
+      "thisUnit": "单位",
+      "fixedTitle": "{{category}} · 1 = {{factor}} {{base}}",
+      "fixedDescription": "单位创建后，类别和大小不能更改。",
+      "fractionalOn": "允许 2.5 这样的数量。",
+      "fractionalOff": "仅限整数，例如 3 个。",
+      "decimalsHint": "{{example}} 会保存为 {{rounded}}。",
+      "errors": {
+        "categoryRequired": "请选择类别。",
+        "symbolRequired": "请输入符号。"
+      }
+    }
+  },
+  "categories": {
+    "description": "计量的种类。同一类别的单位可以相互换算。",
+    "add": "新建类别",
+    "columns": {
+      "name": "类别",
+      "base": "基本单位",
+      "units": "单位",
+      "status": "状态"
+    },
+    "noBase": "没有基本单位",
+    "unitCount_one": "{{count}} 个单位",
+    "unitCount_other": "{{count}} 个单位",
+    "filters": {
+      "dimension": "按种类筛选",
+      "all": "所有种类"
+    },
+    "empty": {
+      "title": "这里没有类别",
+      "description": "添加一个类别来归组你自己的单位。"
+    },
+    "actions": {
+      "rename": "重命名"
+    },
+    "systemReadOnly": "系统类别——只读",
+    "fields": {
+      "name": "名称",
+      "dimension": "计量内容"
+    },
+    "form": {
+      "createTitle": "新建类别",
+      "createDescription": "起个名字，并选择它计量什么。",
+      "create": "添加类别",
+      "editTitle": "重命名 {{name}}",
+      "namePlaceholder": "例如：包装",
+      "kindFixed": "计量：{{kind}}。此项不能更改。",
+      "created": "已添加 {{name}}。",
+      "saved": "已保存 {{name}}。"
+    }
+  },
+  "toggle": {
+    "activate": "开启",
+    "deactivate": "关闭",
+    "activated": "{{name}} 已开启。",
+    "deactivated": "{{name}} 已关闭。",
+    "unit": {
+      "activateTitle": "开启 {{name}}？",
+      "activateDescription": "它可以再次被物品和单位选用。",
+      "deactivateTitle": "关闭 {{name}}？",
+      "deactivateDescription": "它会保留在过去的记录中，但不能再被新的物品或单位选用。"
+    },
+    "category": {
+      "activateTitle": "开启 {{name}}？",
+      "activateDescription": "可以再次向其中添加新单位。",
+      "deactivateTitle": "关闭 {{name}}？",
+      "deactivateDescription": "其中的单位保持不变，但不能再添加新单位。"
+    }
+  },
+  "itemUnits": {
+    "title": "该物品的单位",
+    "description": "余额以 {{base}} 记录。添加你采购和使用的包装单位。",
+    "base": "基本",
+    "equalsBase": "= {{factor}} {{base}}",
+    "baseLine": "基本单位——所有余额都以此记录",
+    "simpleLine": "1 {{unit}} = {{factor}} {{base}}",
+    "packLine": "1 {{unit}} = {{factor}} {{parent}}（{{total}} {{base}}）",
+    "dualOn": "同时以 {{unit}} 显示",
+    "actionsFor": "{{unit}} 的操作",
+    "treeLabel": "{{item}} 的单位",
+    "empty": "还没有单位",
+    "onlyBaseHint": "目前只有基本单位。添加箱或袋即可按包装收货——系统会为你换算成 {{base}}。",
+    "readOnly": "你可以查看该物品的单位，但不能更改。",
+    "actions": {
+      "changeBase": "更改基本单位",
+      "revise": "更改换算系数",
+      "history": "换算系数历史",
+      "dual": "以两种单位显示"
+    },
+    "add": {
+      "button": "添加单位",
+      "title": "为 {{item}} 添加单位",
+      "description": "说明它有多大——换算会自动完成。",
+      "submit": "添加单位",
+      "mode": "如何计量？",
+      "simple": "相对于基本单位",
+      "compound": "包含在另一个单位中",
+      "simpleHint": "例如 1 kg = 1000 g。",
+      "compoundHint": "例如 1 箱 = 10 盒——总量会自动算出。",
+      "unit": "单位",
+      "unitHint": "已添加的单位不会列出。",
+      "unitPlaceholder": "选择单位",
+      "parent": "包含在哪个单位中？",
+      "parentHint": "最多 5 层。",
+      "parentPlaceholder": "选择单位",
+      "factor": "1 {{unit}} 等于多少 {{reference}}？",
+      "thisUnit": "单位",
+      "roles": "用于",
+      "rolesHint": "推荐使用该单位的场景。",
+      "saved": "已将 {{unit}} 添加到 {{item}}。",
+      "errors": {
+        "unitRequired": "请选择单位。",
+        "parentRequired": "请选择它所属的上级单位。"
+      }
+    },
+    "changeBase": {
+      "title": "更改 {{item}} 的基本单位？",
+      "description": "当前：{{unit}}。该物品的所有余额都以基本单位记录。",
+      "confirm": "更改",
+      "success": "基本单位现在是 {{unit}}。",
+      "newUnit": "新的基本单位",
+      "placeholder": "选择单位",
+      "lockedTitle": "已锁定——该物品已有变动",
+      "lockedDescription": "基本单位只能在第一次变动之前更改，以保证过去的余额准确。"
+    },
+    "revise": {
+      "title": "更改 {{unit}} 的换算系数",
+      "description": "当前：1 {{unit}} = {{current}} {{base}}。",
+      "confirm": "保存",
+      "newFactor": "新的：1 {{unit}} = ? {{base}}",
+      "reason": "原因？",
+      "reasonHint": "例如：供应商更改了每箱的规格。",
+      "compoundNote": "包含在其中的单位也会一并更新。",
+      "same": "换算系数已经是这个值——没有变化。",
+      "newVersion": "已保存。旧的换算系数会保留在历史中。",
+      "updated": "换算系数已更新。",
+      "errors": {
+        "reason": "请写下原因（至少 3 个字）。"
+      }
+    },
+    "history": {
+      "title": "{{unit}} 的历史",
+      "description": "该单位在此物品上用过的所有换算系数。",
+      "empty": "还没有更改",
+      "current": "使用中",
+      "since": "自 {{from}} 起",
+      "range": "{{from}} → {{to}}"
+    },
+    "dual": {
+      "title": "以两种单位显示 {{unit}}",
+      "description": "数量也会以第二种单位显示，例如 2 kg / 2000 g。",
+      "toggle": "同时以另一种单位显示 {{unit}}",
+      "unit": "第二单位",
+      "placeholder": "选择单位",
+      "noOthers": "请先为该物品添加另一个单位。",
+      "example": "数量将显示为 {{first}} / {{second}}。",
+      "saved": "显示设置已保存。"
+    }
+  },
+  "defaults": {
+    "title": "默认单位",
+    "description": "采购、出库和销售时推荐使用。",
+    "saved": "默认单位已保存。",
+    "purchaseHint": "收货时。",
+    "issueHint": "出库或报损时。",
+    "saleHint": "销售时。",
+    "none": "无",
+    "baseFallback": "{{unit}}（基本）"
+  },
+  "density": {
+    "title": "密度",
+    "description": "让该物品可以在重量和容量之间换算。",
+    "set": "设置密度",
+    "edit": "编辑",
+    "none": "未设置。在重量和容量之间切换时需要（例如油的 L ↔ kg）。",
+    "value": "{{volume}} = {{mass}}",
+    "sources": {
+      "manual": "手动输入",
+      "lab_measured": "实验室测量",
+      "supplier_provided": "来自供应商"
+    },
+    "sheetTitle": "{{item}} 的密度",
+    "sheetDescription": "一个容量单位有多重。",
+    "valueLabel": "密度",
+    "valueHint": "例如 0.92——一升橄榄油重 0.92 kg。",
+    "mass": "重量单位",
+    "volume": "容量单位",
+    "pick": "选择",
+    "source": "数值来源",
+    "saved": "已保存 {{item}} 的密度。",
+    "errors": {
+      "massRequired": "请选择重量单位。",
+      "volumeRequired": "请选择容量单位。"
+    }
+  },
+  "convert": {
+    "title": "试试换算",
+    "description": "由系统换算，与库存变动的换算方式完全一致。",
+    "qty": "数量",
+    "from": "从",
+    "to": "到",
+    "swap": "交换单位",
+    "enterQty": "请输入数量。",
+    "working": "正在换算…"
+  }
+}

@@ -187,6 +187,7 @@
     "description": "How much of each item you have, in each warehouse.",
     "baseUnit": "base unit",
     "outOfStock": "Out of stock",
+    "outOfStockUnit": "Out of stock · {{unit}}",
     "openItem": "Open {{name}}'s balance",
     "columns": {
       "item": "Item",
@@ -223,6 +224,7 @@
     "add": "New movement",
     "reversal": "Correction",
     "wasReversed": "Reversed",
+    "enteredAs": "typed as {{qty}}",
     "types": {
       "receive": {
         "label": "Receive",
@@ -283,7 +285,7 @@
       "saved": "{{type}} saved for {{item}}.",
       "partial": {
         "title": "Items with stock history only",
-        "description": "Until the items list is connected, you can pick items that already moved, and enter quantities in their base unit."
+        "description": "Your role can't open the items list, so only items that already moved are shown. Ask for item access to record a brand-new item."
       },
       "type": "What happened?",
       "adjustment": "Adjust",
@@ -298,16 +300,185 @@
       "warehousePlaceholder": "Choose a warehouse",
       "frozenOption": "{{name}} — frozen",
       "qty": "Quantity",
-      "qtyHint": "In the item's base unit, up to 4 decimals.",
+      "qtyHintWhole": "Whole numbers only for this unit.",
+      "qtyHintDecimals_zero": "Whole numbers only for this unit.",
+      "qtyHintDecimals_one": "Up to {{count}} decimal.",
+      "qtyHintDecimals_other": "Up to {{count}} decimals.",
+      "unit": "Unit",
+      "unitPlaceholder": "Choose a unit",
+      "unitBase": "{{name}} (base unit)",
+      "unitOption": "{{name}} (= {{factor}} {{base}})",
+      "converted": "{{typed}} = {{base}}",
+      "converting": "Converting…",
+      "convertFailed": "We couldn't convert this quantity. Check the unit.",
+      "noConvert": "It will be converted to the base unit when you save.",
+      "firstReceipt": "Nothing of this item here yet — this is its first delivery.",
       "preview": "{{warehouse}} · now → after",
       "notEnough": "Only {{available}} in this warehouse.",
       "errors": {
         "itemRequired": "Choose an item.",
         "warehouseRequired": "Choose a warehouse.",
+        "unitRequired": "Choose a unit.",
         "qtyRequired": "Enter a quantity.",
         "qtyInvalid": "Enter a number (up to 4 decimals).",
-        "qtyZero": "The quantity can't be zero."
+        "qtyZero": "The quantity can't be zero.",
+        "wholeOnly": "This unit takes whole numbers only.",
+        "tooManyDecimals_zero": "This unit takes whole numbers only.",
+        "tooManyDecimals_one": "Use up to {{count}} decimal for this unit.",
+        "tooManyDecimals_other": "Use up to {{count}} decimals for this unit."
       }
+    }
+  },
+  "items": {
+    "title": "Items",
+    "description": "Everything you stock: its code, its base unit and whether it's still in use.",
+    "add": "New item",
+    "search": "Search by name or SKU",
+    "statusFilter": "Filter by status",
+    "statusTabs": {
+      "active": "Active",
+      "archived": "Archived"
+    },
+    "status": {
+      "active": "Active",
+      "archived": "Archived"
+    },
+    "columns": {
+      "item": "Item",
+      "baseUnit": "Base unit",
+      "scope": "Used in",
+      "status": "Status",
+      "updated": "Last change"
+    },
+    "summary": {
+      "active": "Active items",
+      "archived": "Archived",
+      "total": "All items"
+    },
+    "empty": {
+      "title": "No items yet",
+      "description": "Add what you stock — flour, olive oil, eggs — then record its first delivery."
+    },
+    "actions": {
+      "open": "Open",
+      "move": "Record movement",
+      "units": "Units",
+      "edit": "Edit",
+      "archive": "Archive",
+      "restore": "Restore"
+    },
+    "picker": {
+      "searching": "Searching…",
+      "noMatches": "No active item matches"
+    },
+    "fields": {
+      "name": "Item name",
+      "sku": "SKU",
+      "baseUnit": "Base unit",
+      "scope": "Used in",
+      "branch": "Branch",
+      "costing": "Costing method",
+      "onHand": "On hand",
+      "batches": "Batches and expiry",
+      "createdAt": "Created",
+      "updatedAt": "Last updated"
+    },
+    "scope": {
+      "restaurant": {
+        "label": "Whole restaurant",
+        "description": "Every branch can stock and use it."
+      },
+      "branch": {
+        "label": "One branch",
+        "description": "Only one branch uses it."
+      }
+    },
+    "costing": {
+      "weighted_average": "Each unit is valued at the average cost of what you hold.",
+      "fifo": "What came in first goes out — and is valued — first."
+    },
+    "form": {
+      "createTitle": "New item",
+      "createDescription": "Name it, pick the unit you count it in, and say where it's used.",
+      "create": "Add item",
+      "editTitle": "Edit {{name}}",
+      "namePlaceholder": "e.g. Extra virgin olive oil",
+      "skuHint": "A short unique code for labels and invoices. Filled in from the name — change it if you like.",
+      "baseUnitHint": "Every balance of this item is kept in this unit.",
+      "baseUnitPlaceholder": "Choose a unit",
+      "baseUnitTip": "Pick the smallest unit you count or weigh it in: kg for flour, L for oil, piece for eggs. Boxes and cartons are added afterwards on the item's Units tab.",
+      "branchPlaceholder": "Choose a branch",
+      "costingFixed": "The costing method can't be changed later.",
+      "fixedTitle": "Base unit: {{unit}} · {{scope}}",
+      "fixedDescription": "The base unit is changed from the Units tab. Where it's used and the costing method stay as they are.",
+      "noUnits": {
+        "title": "You can't see units",
+        "description": "Creating an item needs permission to view units of measure. Ask your administrator."
+      },
+      "created": "{{name}} added.",
+      "saved": "{{name}} saved.",
+      "errors": {
+        "nameRequired": "Enter a name.",
+        "skuRequired": "Enter a SKU.",
+        "tooLong": "This is too long.",
+        "branchRequired": "Choose the branch.",
+        "baseUnitRequired": "Choose the base unit."
+      }
+    },
+    "archive": {
+      "title": "Archive {{name}}?",
+      "description": "It leaves the active list. Nothing is deleted.",
+      "confirm": "Archive",
+      "success": "{{name}} archived.",
+      "hasStockTitle": "{{qty}} still in stock",
+      "hasStockDescription": "Issue it, waste it or adjust it to zero first, then archive it.",
+      "point1": "No new movements can be recorded for it.",
+      "point2": "Its past movements and balances stay visible.",
+      "point3": "You can restore it at any time."
+    },
+    "restore": {
+      "title": "Restore {{name}}?",
+      "description": "It goes back to the active items.",
+      "confirm": "Restore",
+      "success": "{{name}} is active again.",
+      "note": "Movements can be recorded for it again right away."
+    },
+    "detail": {
+      "back": "Items",
+      "tabsLabel": "Item sections",
+      "tabs": {
+        "overview": "Overview",
+        "stock": "Stock",
+        "movements": "Movements",
+        "units": "Units"
+      },
+      "baseBadge": "Base unit: {{unit}}",
+      "archivedTitle": "This item is archived",
+      "archivedDescription": "No new movements can be recorded. Its history is kept.",
+      "noMovementsTitle": "No movements yet",
+      "noMovementsDescription": "Record its first delivery to start tracking it.",
+      "movementsShown": "Latest {{shown}} of {{total}}",
+      "fullHistory": "Full history",
+      "info": {
+        "title": "Details",
+        "description": "What this item is and how its stock is kept.",
+        "baseUnitValue": "{{unit}} — every balance is kept in it",
+        "batchesOn": "Tracked",
+        "batchesOff": "Not tracked yet"
+      }
+    },
+    "steps": {
+      "title": "Get this item ready",
+      "created": "Item created",
+      "createdHint": "Its balance is kept in {{unit}}.",
+      "units": "Add the units you buy and use",
+      "unitsHint": "e.g. a carton of 24 or a 25 kg bag — deliveries can then be typed in cartons.",
+      "unitsAction": "Add units",
+      "receive": "Record the first delivery",
+      "receiveHint": "Its stock starts here.",
+      "receiveAction": "Receive stock",
+      "done": "Done:",
+      "todo": "To do:"
     }
   }
 }

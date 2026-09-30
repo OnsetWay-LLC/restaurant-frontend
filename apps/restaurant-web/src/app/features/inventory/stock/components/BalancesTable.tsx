@@ -34,8 +34,8 @@ import type {
  * (GET /inventory/balances, §7). The item
  * opens its balance panel.
  *
- * Quantities are in the item's base unit
- * (unit names need the units contract).
+ * Quantities are in the item's base unit,
+ * named when units are readable ("40 kg").
  * Zero / negative stock is flagged red.
  */
 export function BalancesTable({
@@ -44,6 +44,7 @@ export function BalancesTable({
   warehouseName,
   branchName,
   locale,
+  unitShort,
   showWarehouse = true,
 }: {
   rows: readonly BalanceRow[];
@@ -51,6 +52,12 @@ export function BalancesTable({
   warehouseName: (id: string) => string;
   branchName: (id: string | null) => string;
   locale: string;
+
+  /*
+   * Unit id → "kg" (lookups.unitShort).
+   */
+  unitShort: (unitId: string) => string;
+
   showWarehouse?: boolean;
 }) {
   const {
@@ -108,12 +115,15 @@ export function BalancesTable({
             <QtyCell
               value={row.original.qtyOnHand}
               locale={locale}
+              unit={unitShort(
+                row.original.baseUomId,
+              )}
             />
           ),
         },
       ],
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [t, locale, showWarehouse, warehouseName, branchName],
+      [t, locale, showWarehouse, warehouseName, branchName, unitShort],
     );
 
   return (
@@ -153,6 +163,9 @@ export function BalancesTable({
               <QtyCell
                 value={row.qtyOnHand}
                 locale={locale}
+                unit={unitShort(
+                  row.baseUomId,
+                )}
               />
             </li>
           ),
@@ -227,9 +240,11 @@ function ItemCell({
 function QtyCell({
   value,
   locale,
+  unit,
 }: {
   value: string;
   locale: string;
+  unit: string;
 }) {
   const {
     t,
@@ -272,8 +287,10 @@ function QtyCell({
         `}
       >
         {qty <= 0
-          ? t("balances.outOfStock")
-          : t("balances.baseUnit")}
+          ? t("balances.outOfStockUnit", {
+              unit,
+            })
+          : unit}
       </p>
     </div>
   );

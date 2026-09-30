@@ -34,6 +34,31 @@ describe("mapServerError", () => {
     });
   });
 
+  it("item still has stock → alert with how much is left", () => {
+    expect(
+      mapServerError(httpError(409, { code: "ITEM_HAS_STOCK", qty_on_hand: "12.5000" })),
+    ).toEqual({
+      alert: {
+        messageKey: "server.ITEM_HAS_STOCK",
+        values: { qty: new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 }).format(12.5) },
+      },
+    });
+  });
+
+  it("items and UOM codes have their own message", () => {
+    for (const code of [
+      "ITEM_SKU_DUPLICATE",
+      "BASE_UNIT_LOCKED_HAS_MOVEMENTS",
+      "QTY_FRACTION_ON_INDIVISIBLE_UNIT",
+      "CONVERSION_PATH_NOT_FOUND",
+      "SYSTEM_UNIT_READONLY",
+    ]) {
+      expect(mapServerError(httpError(422, { code }))).toEqual({
+        alert: { messageKey: `server.${code}` },
+      });
+    }
+  });
+
   it("plan limit → alert with the limit", () => {
     expect(
       mapServerError(httpError(403, { code: "ENTITLEMENT_EXCEEDED", limit: 5 })),

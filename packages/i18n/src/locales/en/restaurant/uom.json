@@ -1,0 +1,357 @@
+{
+  "common": {
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "actions": "Actions",
+    "actionsFor": "Actions for {{name}}"
+  },
+  "status": {
+    "active": "On",
+    "inactive": "Off"
+  },
+  "picker": {
+    "noMatches": "No matches",
+    "otherGroup": "Other"
+  },
+  "dimensions": {
+    "weight": "Weight",
+    "volume": "Volume",
+    "count": "Count",
+    "length": "Length",
+    "area": "Area",
+    "time": "Time",
+    "other": "Other"
+  },
+  "dimensionHints": {
+    "weight": "kg, g, bags by weight",
+    "volume": "L, mL, bottles by volume",
+    "count": "pieces, dozens, boxes",
+    "length": "m, cm",
+    "area": "m²",
+    "time": "hours, minutes",
+    "other": "Anything else"
+  },
+  "systemUnits": {
+    "KG": { "name": "Kilogram", "short": "kg" },
+    "G": { "name": "Gram", "short": "g" },
+    "MG": { "name": "Milligram", "short": "mg" },
+    "L": { "name": "Liter", "short": "L" },
+    "ML": { "name": "Milliliter", "short": "mL" },
+    "PIECE": { "name": "Piece", "short": "pc" },
+    "PCS": { "name": "Piece", "short": "pc" },
+    "DOZEN": { "name": "Dozen", "short": "dz" },
+    "BOX": { "name": "Box", "short": "box" },
+    "CARTON": { "name": "Carton", "short": "ctn" },
+    "PACK": { "name": "Pack", "short": "pack" },
+    "BOTTLE": { "name": "Bottle", "short": "btl" },
+    "CAN": { "name": "Can", "short": "can" },
+    "BAG": { "name": "Bag", "short": "bag" },
+    "M": { "name": "Meter", "short": "m" },
+    "CM": { "name": "Centimeter", "short": "cm" },
+    "LB": { "name": "Pound", "short": "lb" },
+    "OZ": { "name": "Ounce", "short": "oz" }
+  },
+  "systemCategories": {
+    "WEIGHT": "Weight",
+    "VOLUME": "Volume",
+    "COUNT": "Count",
+    "LENGTH": "Length",
+    "AREA": "Area",
+    "TIME": "Time"
+  },
+  "roles": {
+    "purchase": {
+      "label": "Buying",
+      "hint": "Suggested when receiving deliveries."
+    },
+    "issue": {
+      "label": "Taking out",
+      "hint": "Suggested when issuing or wasting stock."
+    },
+    "sale": {
+      "label": "Selling",
+      "hint": "Used when the item is sold."
+    }
+  },
+  "form": {
+    "errors": {
+      "required": "This is required.",
+      "nameRequired": "Enter a name.",
+      "tooLong": "This is too long.",
+      "positive": "Enter a number above zero."
+    }
+  },
+  "settings": {
+    "title": "Units of measure",
+    "tabsLabel": "Units of measure sections",
+    "tabs": {
+      "units": "Units",
+      "categories": "Categories"
+    }
+  },
+  "units": {
+    "description": "The units you count, weigh and buy in. System units are ready to use; add your own packs.",
+    "add": "New unit",
+    "columns": {
+      "unit": "Unit",
+      "category": "Category",
+      "size": "Size",
+      "precision": "Precision",
+      "status": "Status"
+    },
+    "summary": {
+      "total": "Units",
+      "active": "Turned on",
+      "custom": "Your own"
+    },
+    "filters": {
+      "category": "Category",
+      "allCategories": "All categories",
+      "status": "Status",
+      "all": "All",
+      "active": "On",
+      "inactive": "Off"
+    },
+    "empty": {
+      "title": "No units here",
+      "description": "Add a unit such as a 25 kg bag or a carton of 24."
+    },
+    "actions": {
+      "edit": "Edit"
+    },
+    "systemReadOnly": "System unit — read-only",
+    "system": "System",
+    "custom": "Custom",
+    "categoryBase": "Base of its category",
+    "sizeLine": "1 {{unit}} = {{factor}} {{base}}",
+    "wholeOnly": "Whole numbers only",
+    "decimalsOption_zero": "No decimals",
+    "decimalsOption_one": "{{count}} decimal",
+    "decimalsOption_other": "{{count}} decimals",
+    "fields": {
+      "category": "Category",
+      "name": "Name",
+      "symbol": "Symbol",
+      "factor": "How many {{base}} in one?",
+      "fractional": "Allow fractions",
+      "decimals": "Decimals"
+    },
+    "form": {
+      "createTitle": "New unit",
+      "createDescription": "Say what it measures and how big it is. It can then be linked to any item.",
+      "create": "Add unit",
+      "editTitle": "Edit {{name}}",
+      "created": "{{name}} added.",
+      "saved": "{{name}} saved.",
+      "categoryHint": "What the unit measures.",
+      "categoryPlaceholder": "Choose a category",
+      "categoryBase": "base unit",
+      "namePlaceholder": "e.g. 25 kg bag",
+      "factorHint": "Compared with the category's base unit.",
+      "thisUnit": "unit",
+      "fixedTitle": "{{category}} · 1 = {{factor}} {{base}}",
+      "fixedDescription": "The category and size can't change after the unit is created.",
+      "fractionalOn": "Quantities like 2.5 are allowed.",
+      "fractionalOff": "Whole numbers only, like 3 pieces.",
+      "decimalsHint": "{{example}} is saved as {{rounded}}.",
+      "errors": {
+        "categoryRequired": "Choose a category.",
+        "symbolRequired": "Enter a symbol."
+      }
+    }
+  },
+  "categories": {
+    "description": "Kinds of measure. Units of the same category convert into each other.",
+    "add": "New category",
+    "columns": {
+      "name": "Category",
+      "base": "Base unit",
+      "units": "Units",
+      "status": "Status"
+    },
+    "noBase": "No base unit",
+    "unitCount_one": "{{count}} unit",
+    "unitCount_other": "{{count}} units",
+    "filters": {
+      "dimension": "Filter by kind",
+      "all": "All kinds"
+    },
+    "empty": {
+      "title": "No categories here",
+      "description": "Add a category to group your own units."
+    },
+    "actions": {
+      "rename": "Rename"
+    },
+    "systemReadOnly": "System category — read-only",
+    "fields": {
+      "name": "Name",
+      "dimension": "What it measures"
+    },
+    "form": {
+      "createTitle": "New category",
+      "createDescription": "Name it and choose what it measures.",
+      "create": "Add category",
+      "editTitle": "Rename {{name}}",
+      "namePlaceholder": "e.g. Packaging",
+      "kindFixed": "Measures: {{kind}}. This can't change.",
+      "created": "{{name}} added.",
+      "saved": "{{name}} saved."
+    }
+  },
+  "toggle": {
+    "activate": "Turn on",
+    "deactivate": "Turn off",
+    "activated": "{{name}} is on.",
+    "deactivated": "{{name}} is off.",
+    "unit": {
+      "activateTitle": "Turn on {{name}}?",
+      "activateDescription": "It can be chosen again for items and units.",
+      "deactivateTitle": "Turn off {{name}}?",
+      "deactivateDescription": "It stays on past records but can't be chosen for new items or units."
+    },
+    "category": {
+      "activateTitle": "Turn on {{name}}?",
+      "activateDescription": "New units can be added to it again.",
+      "deactivateTitle": "Turn off {{name}}?",
+      "deactivateDescription": "Its units stay as they are, but no new unit can be added to it."
+    }
+  },
+  "itemUnits": {
+    "title": "Units of this item",
+    "description": "Balances are kept in {{base}}. Add the packs you buy and use.",
+    "base": "Base",
+    "equalsBase": "= {{factor}} {{base}}",
+    "baseLine": "Base unit — every balance is kept in it",
+    "simpleLine": "1 {{unit}} = {{factor}} {{base}}",
+    "packLine": "1 {{unit}} = {{factor}} {{parent}} ({{total}} {{base}})",
+    "dualOn": "Also shown in {{unit}}",
+    "actionsFor": "Actions for {{unit}}",
+    "treeLabel": "Units of {{item}}",
+    "empty": "No units yet",
+    "onlyBaseHint": "Only the base unit so far. Add a carton or a bag to receive in packs — it's converted to {{base}} for you.",
+    "readOnly": "You can see this item's units but not change them.",
+    "actions": {
+      "changeBase": "Change base unit",
+      "revise": "Change factor",
+      "history": "Factor history",
+      "dual": "Show in two units"
+    },
+    "add": {
+      "button": "Add unit",
+      "title": "Add a unit to {{item}}",
+      "description": "Say how big it is — conversions are then done for you.",
+      "submit": "Add unit",
+      "mode": "How is it measured?",
+      "simple": "Against the base unit",
+      "compound": "Inside another unit",
+      "simpleHint": "e.g. 1 kg = 1000 g.",
+      "compoundHint": "e.g. 1 carton = 10 boxes — the total is worked out for you.",
+      "unit": "Unit",
+      "unitHint": "Units already added aren't listed.",
+      "unitPlaceholder": "Choose a unit",
+      "parent": "Inside which unit?",
+      "parentHint": "Up to 5 levels.",
+      "parentPlaceholder": "Choose a unit",
+      "factor": "How many {{reference}} in 1 {{unit}}?",
+      "thisUnit": "unit",
+      "roles": "Used for",
+      "rolesHint": "Where this unit is suggested.",
+      "saved": "{{unit}} added to {{item}}.",
+      "errors": {
+        "unitRequired": "Choose a unit.",
+        "parentRequired": "Choose the unit it goes inside."
+      }
+    },
+    "changeBase": {
+      "title": "Change the base unit of {{item}}?",
+      "description": "Now: {{unit}}. Every balance of the item is kept in the base unit.",
+      "confirm": "Change",
+      "success": "The base unit is now {{unit}}.",
+      "newUnit": "New base unit",
+      "placeholder": "Choose a unit",
+      "lockedTitle": "Locked — this item already has movements",
+      "lockedDescription": "The base unit can only change before the first movement, so past balances stay right."
+    },
+    "revise": {
+      "title": "Change the factor of {{unit}}",
+      "description": "Now: 1 {{unit}} = {{current}} {{base}}.",
+      "confirm": "Save",
+      "newFactor": "New: 1 {{unit}} = ? {{base}}",
+      "reason": "Why?",
+      "reasonHint": "e.g. the supplier changed the carton size.",
+      "compoundNote": "Units packed inside this one are updated too.",
+      "same": "That's already the factor — nothing changed.",
+      "newVersion": "Saved. The old factor is kept in the history.",
+      "updated": "Factor updated.",
+      "errors": {
+        "reason": "Write a reason (at least 3 letters)."
+      }
+    },
+    "history": {
+      "title": "History of {{unit}}",
+      "description": "Every factor this unit has had for the item.",
+      "empty": "No changes yet",
+      "current": "In use",
+      "since": "Since {{from}}",
+      "range": "{{from}} → {{to}}"
+    },
+    "dual": {
+      "title": "Show {{unit}} in two units",
+      "description": "Quantities also appear in a second unit, e.g. 2 kg / 2000 g.",
+      "toggle": "Also show {{unit}} in another unit",
+      "unit": "Second unit",
+      "placeholder": "Choose a unit",
+      "noOthers": "Add another unit to this item first.",
+      "example": "Quantities will show as {{first}} / {{second}}.",
+      "saved": "Display saved."
+    }
+  },
+  "defaults": {
+    "title": "Default units",
+    "description": "Suggested when buying, taking out and selling.",
+    "saved": "Default units saved.",
+    "purchaseHint": "When receiving deliveries.",
+    "issueHint": "When issuing or wasting.",
+    "saleHint": "When selling.",
+    "none": "None",
+    "baseFallback": "{{unit}} (base)"
+  },
+  "density": {
+    "title": "Density",
+    "description": "Lets this item convert between weight and volume.",
+    "set": "Set density",
+    "edit": "Edit",
+    "none": "Not set. Needed to switch between weight and volume (e.g. oil in L ↔ kg).",
+    "value": "{{volume}} = {{mass}}",
+    "sources": {
+      "manual": "Entered by hand",
+      "lab_measured": "Measured in a lab",
+      "supplier_provided": "From the supplier"
+    },
+    "sheetTitle": "Density of {{item}}",
+    "sheetDescription": "How much one volume unit of it weighs.",
+    "valueLabel": "Density",
+    "valueHint": "e.g. 0.92 — one liter of olive oil weighs 0.92 kg.",
+    "mass": "Weight unit",
+    "volume": "Volume unit",
+    "pick": "Choose",
+    "source": "Where the number comes from",
+    "saved": "Density saved for {{item}}.",
+    "errors": {
+      "massRequired": "Choose a weight unit.",
+      "volumeRequired": "Choose a volume unit."
+    }
+  },
+  "convert": {
+    "title": "Try a conversion",
+    "description": "Converted by the server, exactly as movements are.",
+    "qty": "Quantity",
+    "from": "From",
+    "to": "To",
+    "swap": "Swap units",
+    "enterQty": "Enter a quantity.",
+    "working": "Converting…"
+  }
+}

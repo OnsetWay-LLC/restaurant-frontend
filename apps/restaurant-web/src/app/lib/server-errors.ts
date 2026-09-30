@@ -120,7 +120,53 @@ export const KNOWN_SERVER_CODES = new Set([
   "EMAIL_ALREADY_VERIFIED",
   "USER_EMAIL_MISSING",
   "EMAIL_DELIVERY_FAILED",
+  /*
+   * Inventory — Items.md
+   */
+  "ITEM_SKU_DUPLICATE",
+  "UOM_INACTIVE",
+  "NOTHING_TO_UPDATE",
+  "ITEM_HAS_STOCK",
+  /*
+   * UOM-contract.md §18
+   */
+  "UNIT_NOT_FOUND",
+  "UNIT_LINK_NOT_FOUND",
+  "DENSITY_NOT_DEFINED",
+  "SYSTEM_UNIT_READONLY",
+  "UNIT_INACTIVE",
+  "INVALID_FACTOR",
+  "CATEGORY_MISMATCH",
+  "UNIT_NOT_LINKED_TO_ITEM",
+  "PARENT_UNIT_NOT_FOUND",
+  "MAX_UNIT_LEVELS_EXCEEDED",
+  "CIRCULAR_UNIT_HIERARCHY",
+  "CONVERSION_PATH_NOT_FOUND",
+  "DENSITY_NOT_APPLICABLE",
+  "INVALID_DENSITY_VALUE",
+  "DUAL_DISPLAY_UNIT_REQUIRED",
+  "QTY_FRACTION_ON_INDIVISIBLE_UNIT",
+  "ALTERNATE_UNIT_ALREADY_LINKED",
+  "CONCURRENT_REVISION_CONFLICT",
+  "BASE_UNIT_LOCKED_HAS_MOVEMENTS",
+  "UOM_CATEGORY_NOT_FOUND",
+  "INVALID_DIMENSION",
+  "UOM_CATEGORY_CODE_DUPLICATE",
+  "CATEGORY_NAME_DUPLICATE",
+  "SYSTEM_CATEGORY_READONLY",
+  "UOM_CATEGORY_UPDATE_EMPTY",
+  "CATEGORY_INACTIVE",
+  "UNIT_CODE_DUPLICATE",
+  "UOM_UNIT_UPDATE_EMPTY",
 ]);
+
+function formatAmount(value: unknown): string {
+  const number = Number(value);
+
+  return Number.isFinite(number)
+    ? new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 }).format(number)
+    : "—";
+}
 
 function stringList(value: unknown): string[] | undefined {
   return Array.isArray(value) && value.every((item) => typeof item === "string")
@@ -184,15 +230,26 @@ export function mapServerError<TField extends string>(
    * in the item's base unit.
    */
   if (code === "INSUFFICIENT_STOCK") {
-    const available = Number(apiError.data.qty_on_hand);
-
     return {
       alert: {
         messageKey: "server.INSUFFICIENT_STOCK",
         values: {
-          available: Number.isFinite(available)
-            ? new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 }).format(available)
-            : "—",
+          available: formatAmount(apiError.data.qty_on_hand),
+        },
+      },
+    };
+  }
+
+  /*
+   * Items §5: can't archive while stock is
+   * left — say how much (base unit).
+   */
+  if (code === "ITEM_HAS_STOCK") {
+    return {
+      alert: {
+        messageKey: "server.ITEM_HAS_STOCK",
+        values: {
+          qty: formatAmount(apiError.data.qty_on_hand),
         },
       },
     };

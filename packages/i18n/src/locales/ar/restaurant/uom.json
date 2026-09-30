@@ -1,0 +1,364 @@
+{
+  "common": {
+    "save": "حفظ التغييرات",
+    "cancel": "إلغاء",
+    "saving": "جارٍ الحفظ…",
+    "actions": "الإجراءات",
+    "actionsFor": "إجراءات {{name}}"
+  },
+  "status": {
+    "active": "مُفعّلة",
+    "inactive": "موقوفة"
+  },
+  "picker": {
+    "noMatches": "لا توجد نتائج",
+    "otherGroup": "أخرى"
+  },
+  "dimensions": {
+    "weight": "الوزن",
+    "volume": "الحجم",
+    "count": "العدد",
+    "length": "الطول",
+    "area": "المساحة",
+    "time": "الوقت",
+    "other": "أخرى"
+  },
+  "dimensionHints": {
+    "weight": "كيلوغرام، غرام، أكياس بالوزن",
+    "volume": "لتر، مليلتر، عبوات بالحجم",
+    "count": "حبة، دزينة، علبة",
+    "length": "متر، سنتيمتر",
+    "area": "متر مربع",
+    "time": "ساعة، دقيقة",
+    "other": "أي شيء آخر"
+  },
+  "systemUnits": {
+    "KG": { "name": "كيلوغرام", "short": "كغ" },
+    "G": { "name": "غرام", "short": "غ" },
+    "MG": { "name": "مليغرام", "short": "ملغ" },
+    "L": { "name": "لتر", "short": "لتر" },
+    "ML": { "name": "مليلتر", "short": "مل" },
+    "PIECE": { "name": "حبة", "short": "حبة" },
+    "PCS": { "name": "حبة", "short": "حبة" },
+    "DOZEN": { "name": "دزينة", "short": "دزينة" },
+    "BOX": { "name": "علبة", "short": "علبة" },
+    "CARTON": { "name": "كرتونة", "short": "كرتونة" },
+    "PACK": { "name": "عبوة", "short": "عبوة" },
+    "BOTTLE": { "name": "زجاجة", "short": "زجاجة" },
+    "CAN": { "name": "علبة معدنية", "short": "علبة" },
+    "BAG": { "name": "كيس", "short": "كيس" },
+    "M": { "name": "متر", "short": "م" },
+    "CM": { "name": "سنتيمتر", "short": "سم" },
+    "LB": { "name": "رطل", "short": "رطل" },
+    "OZ": { "name": "أونصة", "short": "أونصة" }
+  },
+  "systemCategories": {
+    "WEIGHT": "الوزن",
+    "VOLUME": "الحجم",
+    "COUNT": "العدد",
+    "LENGTH": "الطول",
+    "AREA": "المساحة",
+    "TIME": "الوقت"
+  },
+  "roles": {
+    "purchase": {
+      "label": "الشراء",
+      "hint": "تُقترح عند استلام التوريدات."
+    },
+    "issue": {
+      "label": "الصرف",
+      "hint": "تُقترح عند الصرف أو تسجيل الهدر."
+    },
+    "sale": {
+      "label": "البيع",
+      "hint": "تُستخدم عند بيع الصنف."
+    }
+  },
+  "form": {
+    "errors": {
+      "required": "هذا الحقل مطلوب.",
+      "nameRequired": "أدخل الاسم.",
+      "tooLong": "النص طويل جدًا.",
+      "positive": "أدخل رقمًا أكبر من صفر."
+    }
+  },
+  "settings": {
+    "title": "وحدات القياس",
+    "tabsLabel": "أقسام وحدات القياس",
+    "tabs": {
+      "units": "الوحدات",
+      "categories": "الفئات"
+    }
+  },
+  "units": {
+    "description": "الوحدات التي تعدّ وتزن وتشتري بها. وحدات النظام جاهزة للاستخدام، ويمكنك إضافة عبواتك الخاصة.",
+    "add": "وحدة جديدة",
+    "columns": {
+      "unit": "الوحدة",
+      "category": "الفئة",
+      "size": "الحجم",
+      "precision": "الدقة",
+      "status": "الحالة"
+    },
+    "summary": {
+      "total": "الوحدات",
+      "active": "مُفعّلة",
+      "custom": "وحداتك الخاصة"
+    },
+    "filters": {
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "status": "الحالة",
+      "all": "الكل",
+      "active": "مُفعّلة",
+      "inactive": "موقوفة"
+    },
+    "empty": {
+      "title": "لا توجد وحدات هنا",
+      "description": "أضف وحدة مثل كيس 25 كيلوغرام أو كرتونة فيها 24."
+    },
+    "actions": {
+      "edit": "تعديل"
+    },
+    "systemReadOnly": "وحدة نظام — للقراءة فقط",
+    "system": "نظام",
+    "custom": "خاصة",
+    "categoryBase": "أساس فئتها",
+    "sizeLine": "1 {{unit}} = {{factor}} {{base}}",
+    "wholeOnly": "أعداد صحيحة فقط",
+    "decimalsOption_zero": "بدون خانات عشرية",
+    "decimalsOption_one": "خانة عشرية واحدة",
+    "decimalsOption_two": "خانتان عشريتان",
+    "decimalsOption_few": "{{count}} خانات عشرية",
+    "decimalsOption_many": "{{count}} خانة عشرية",
+    "decimalsOption_other": "{{count}} خانة عشرية",
+    "fields": {
+      "category": "الفئة",
+      "name": "الاسم",
+      "symbol": "الرمز",
+      "factor": "كم {{base}} في الوحدة الواحدة؟",
+      "fractional": "السماح بالكسور",
+      "decimals": "الخانات العشرية"
+    },
+    "form": {
+      "createTitle": "وحدة جديدة",
+      "createDescription": "حدّد ماذا تقيس وما حجمها، ثم يمكن ربطها بأي صنف.",
+      "create": "إضافة الوحدة",
+      "editTitle": "تعديل {{name}}",
+      "created": "تمت إضافة {{name}}.",
+      "saved": "تم حفظ {{name}}.",
+      "categoryHint": "ماذا تقيس هذه الوحدة.",
+      "categoryPlaceholder": "اختر فئة",
+      "categoryBase": "الوحدة الأساسية",
+      "namePlaceholder": "مثال: كيس 25 كيلوغرام",
+      "factorHint": "مقارنة بالوحدة الأساسية للفئة.",
+      "thisUnit": "وحدة",
+      "fixedTitle": "{{category}} · 1 = {{factor}} {{base}}",
+      "fixedDescription": "لا يمكن تغيير الفئة والحجم بعد إنشاء الوحدة.",
+      "fractionalOn": "مسموح بكميات مثل 2.5.",
+      "fractionalOff": "أعداد صحيحة فقط، مثل 3 حبات.",
+      "decimalsHint": "تُحفظ {{example}} على شكل {{rounded}}.",
+      "errors": {
+        "categoryRequired": "اختر فئة.",
+        "symbolRequired": "أدخل الرمز."
+      }
+    }
+  },
+  "categories": {
+    "description": "أنواع القياس. الوحدات من الفئة نفسها تتحوّل إلى بعضها.",
+    "add": "فئة جديدة",
+    "columns": {
+      "name": "الفئة",
+      "base": "الوحدة الأساسية",
+      "units": "الوحدات",
+      "status": "الحالة"
+    },
+    "noBase": "بدون وحدة أساسية",
+    "unitCount_zero": "لا توجد وحدات",
+    "unitCount_one": "وحدة واحدة",
+    "unitCount_two": "وحدتان",
+    "unitCount_few": "{{count}} وحدات",
+    "unitCount_many": "{{count}} وحدة",
+    "unitCount_other": "{{count}} وحدة",
+    "filters": {
+      "dimension": "التصفية حسب النوع",
+      "all": "كل الأنواع"
+    },
+    "empty": {
+      "title": "لا توجد فئات هنا",
+      "description": "أضف فئة لتجميع وحداتك الخاصة."
+    },
+    "actions": {
+      "rename": "إعادة التسمية"
+    },
+    "systemReadOnly": "فئة نظام — للقراءة فقط",
+    "fields": {
+      "name": "الاسم",
+      "dimension": "ماذا تقيس"
+    },
+    "form": {
+      "createTitle": "فئة جديدة",
+      "createDescription": "سمِّها واختر ماذا تقيس.",
+      "create": "إضافة الفئة",
+      "editTitle": "إعادة تسمية {{name}}",
+      "namePlaceholder": "مثال: مواد التغليف",
+      "kindFixed": "تقيس: {{kind}}. لا يمكن تغيير ذلك.",
+      "created": "تمت إضافة {{name}}.",
+      "saved": "تم حفظ {{name}}."
+    }
+  },
+  "toggle": {
+    "activate": "تفعيل",
+    "deactivate": "إيقاف",
+    "activated": "تم تفعيل {{name}}.",
+    "deactivated": "تم إيقاف {{name}}.",
+    "unit": {
+      "activateTitle": "تفعيل {{name}}؟",
+      "activateDescription": "يمكن اختيارها من جديد للأصناف والوحدات.",
+      "deactivateTitle": "إيقاف {{name}}؟",
+      "deactivateDescription": "تبقى في السجلات السابقة، لكن لا يمكن اختيارها لأصناف أو وحدات جديدة."
+    },
+    "category": {
+      "activateTitle": "تفعيل {{name}}؟",
+      "activateDescription": "يمكن إضافة وحدات جديدة إليها من جديد.",
+      "deactivateTitle": "إيقاف {{name}}؟",
+      "deactivateDescription": "تبقى وحداتها كما هي، لكن لا يمكن إضافة وحدة جديدة إليها."
+    }
+  },
+  "itemUnits": {
+    "title": "وحدات هذا الصنف",
+    "description": "الأرصدة تُحفظ بوحدة {{base}}. أضف العبوات التي تشتري وتستخدم بها.",
+    "base": "أساسية",
+    "equalsBase": "= {{factor}} {{base}}",
+    "baseLine": "الوحدة الأساسية — كل الأرصدة تُحفظ بها",
+    "simpleLine": "1 {{unit}} = {{factor}} {{base}}",
+    "packLine": "1 {{unit}} = {{factor}} {{parent}} ({{total}} {{base}})",
+    "dualOn": "تظهر أيضًا بوحدة {{unit}}",
+    "actionsFor": "إجراءات {{unit}}",
+    "treeLabel": "وحدات {{item}}",
+    "empty": "لا توجد وحدات بعد",
+    "onlyBaseHint": "لا يوجد سوى الوحدة الأساسية حتى الآن. أضف كرتونة أو كيسًا لتستلم بالعبوات — ويُحوَّل ذلك إلى {{base}} تلقائيًا.",
+    "readOnly": "يمكنك رؤية وحدات هذا الصنف دون تعديلها.",
+    "actions": {
+      "changeBase": "تغيير الوحدة الأساسية",
+      "revise": "تغيير معامل التحويل",
+      "history": "سجل معامل التحويل",
+      "dual": "العرض بوحدتين"
+    },
+    "add": {
+      "button": "إضافة وحدة",
+      "title": "إضافة وحدة إلى {{item}}",
+      "description": "حدّد حجمها، ويتم التحويل تلقائيًا بعد ذلك.",
+      "submit": "إضافة الوحدة",
+      "mode": "كيف تُقاس؟",
+      "simple": "مقارنة بالوحدة الأساسية",
+      "compound": "داخل وحدة أخرى",
+      "simpleHint": "مثال: 1 كيلوغرام = 1000 غرام.",
+      "compoundHint": "مثال: 1 كرتونة = 10 علب — ويُحسب الإجمالي تلقائيًا.",
+      "unit": "الوحدة",
+      "unitHint": "الوحدات المضافة مسبقًا لا تظهر في القائمة.",
+      "unitPlaceholder": "اختر وحدة",
+      "parent": "داخل أي وحدة؟",
+      "parentHint": "حتى 5 مستويات.",
+      "parentPlaceholder": "اختر وحدة",
+      "factor": "كم {{reference}} في 1 {{unit}}؟",
+      "thisUnit": "وحدة",
+      "roles": "تُستخدم في",
+      "rolesHint": "أين تُقترح هذه الوحدة.",
+      "saved": "تمت إضافة {{unit}} إلى {{item}}.",
+      "errors": {
+        "unitRequired": "اختر وحدة.",
+        "parentRequired": "اختر الوحدة التي توضع داخلها."
+      }
+    },
+    "changeBase": {
+      "title": "تغيير الوحدة الأساسية لـ {{item}}؟",
+      "description": "الحالية: {{unit}}. كل أرصدة الصنف تُحفظ بالوحدة الأساسية.",
+      "confirm": "تغيير",
+      "success": "الوحدة الأساسية الآن {{unit}}.",
+      "newUnit": "الوحدة الأساسية الجديدة",
+      "placeholder": "اختر وحدة",
+      "lockedTitle": "مُقفلة — هذا الصنف له حركات",
+      "lockedDescription": "يمكن تغيير الوحدة الأساسية قبل أول حركة فقط، حتى تبقى الأرصدة السابقة صحيحة."
+    },
+    "revise": {
+      "title": "تغيير معامل تحويل {{unit}}",
+      "description": "الحالي: 1 {{unit}} = {{current}} {{base}}.",
+      "confirm": "حفظ",
+      "newFactor": "الجديد: 1 {{unit}} = ؟ {{base}}",
+      "reason": "السبب",
+      "reasonHint": "مثال: المورّد غيّر حجم الكرتونة.",
+      "compoundNote": "الوحدات الموجودة داخل هذه الوحدة تُحدَّث أيضًا.",
+      "same": "هذا هو المعامل الحالي — لم يتغيّر شيء.",
+      "newVersion": "تم الحفظ. المعامل القديم محفوظ في السجل.",
+      "updated": "تم تحديث المعامل.",
+      "errors": {
+        "reason": "اكتب السبب (3 أحرف على الأقل)."
+      }
+    },
+    "history": {
+      "title": "سجل {{unit}}",
+      "description": "كل معاملات التحويل التي مرّت بها هذه الوحدة للصنف.",
+      "empty": "لا توجد تغييرات بعد",
+      "current": "المعتمد",
+      "since": "منذ {{from}}",
+      "range": "{{from}} ← {{to}}"
+    },
+    "dual": {
+      "title": "عرض {{unit}} بوحدتين",
+      "description": "تظهر الكميات بوحدة ثانية أيضًا، مثل 2 كيلوغرام / 2000 غرام.",
+      "toggle": "اعرض {{unit}} بوحدة أخرى أيضًا",
+      "unit": "الوحدة الثانية",
+      "placeholder": "اختر وحدة",
+      "noOthers": "أضف وحدة أخرى لهذا الصنف أولًا.",
+      "example": "ستظهر الكميات بالشكل {{first}} / {{second}}.",
+      "saved": "تم حفظ طريقة العرض."
+    }
+  },
+  "defaults": {
+    "title": "الوحدات الافتراضية",
+    "description": "تُقترح عند الشراء والصرف والبيع.",
+    "saved": "تم حفظ الوحدات الافتراضية.",
+    "purchaseHint": "عند استلام التوريدات.",
+    "issueHint": "عند الصرف أو تسجيل الهدر.",
+    "saleHint": "عند البيع.",
+    "none": "بدون",
+    "baseFallback": "{{unit}} (الأساسية)"
+  },
+  "density": {
+    "title": "الكثافة",
+    "description": "تسمح بالتحويل بين الوزن والحجم لهذا الصنف.",
+    "set": "تحديد الكثافة",
+    "edit": "تعديل",
+    "none": "غير محددة. مطلوبة للتحويل بين الوزن والحجم (مثل الزيت: لتر ↔ كيلوغرام).",
+    "value": "{{volume}} = {{mass}}",
+    "sources": {
+      "manual": "أُدخلت يدويًا",
+      "lab_measured": "مقاسة في مختبر",
+      "supplier_provided": "من المورّد"
+    },
+    "sheetTitle": "كثافة {{item}}",
+    "sheetDescription": "كم يزن مقدار وحدة حجم واحدة منه.",
+    "valueLabel": "الكثافة",
+    "valueHint": "مثال: 0.92 — لتر زيت الزيتون يزن 0.92 كيلوغرام.",
+    "mass": "وحدة الوزن",
+    "volume": "وحدة الحجم",
+    "pick": "اختر",
+    "source": "مصدر الرقم",
+    "saved": "تم حفظ كثافة {{item}}.",
+    "errors": {
+      "massRequired": "اختر وحدة وزن.",
+      "volumeRequired": "اختر وحدة حجم."
+    }
+  },
+  "convert": {
+    "title": "جرّب التحويل",
+    "description": "يحوّل الخادم الكمية بالطريقة نفسها التي تُحوَّل بها الحركات.",
+    "qty": "الكمية",
+    "from": "من",
+    "to": "إلى",
+    "swap": "تبديل الوحدتين",
+    "enterQty": "أدخل كمية.",
+    "working": "جارٍ التحويل…"
+  }
+}

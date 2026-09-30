@@ -17,6 +17,7 @@ export const NAVIGATION_SECTIONS = [
   "organization",
   "security",
   "inventory",
+  "settings",
 ] as const;
 
 export type NavigationSectionKey =

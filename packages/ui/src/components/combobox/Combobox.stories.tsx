@@ -113,6 +113,82 @@ export const Invalid: Story = {
   render: () => <Demo invalid initial="" />,
 };
 
+const UNITS: ComboboxOption[] = [
+  { value: "kg", label: "Kilogram", description: "kg", group: "Weight" },
+  { value: "g", label: "Gram", description: "g", group: "Weight" },
+  { value: "l", label: "Liter", description: "L", group: "Volume" },
+  { value: "ml", label: "Milliliter", description: "mL", group: "Volume" },
+  { value: "pc", label: "Piece", description: "pc", group: "Count" },
+];
+
+function GroupedDemo() {
+  const [value, setValue] = useState("kg");
+
+  return (
+    <Combobox
+      aria-label="Base unit"
+      options={UNITS}
+      value={value}
+      onValueChange={setValue}
+      placeholder="Choose a unit"
+      emptyLabel="No matches"
+    />
+  );
+}
+
+/*
+ * Units under their category, with the
+ * symbol as a second line.
+ */
+export const Grouped: Story = {
+  render: () => <GroupedDemo />,
+};
+
+const ITEMS = ["Basmati rice", "Olive oil", "Sugar", "Chicken breast", "Tomatoes"];
+
+function RemoteDemo() {
+  const [value, setValue] = useState("");
+  const [options, setOptions] = useState<ComboboxOption[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <Combobox
+      aria-label="Item"
+      options={options}
+      value={value}
+      onValueChange={setValue}
+      onQueryChange={(query) => {
+        setLoading(true);
+        setTimeout(() => {
+          setOptions(
+            ITEMS.filter((name) => name.toLowerCase().includes(query.toLowerCase())).map(
+              (name) => ({
+                value: name,
+                label: name,
+                description: name.slice(0, 3).toUpperCase() + "-001",
+              }),
+            ),
+          );
+          setLoading(false);
+        }, 500);
+      }}
+      isLoading={loading}
+      loadingLabel="Searching…"
+      selectedLabel={value}
+      placeholder="Search items"
+      emptyLabel="No items found"
+    />
+  );
+}
+
+/*
+ * Server search: the list comes back from
+ * the API as people type.
+ */
+export const RemoteSearch: Story = {
+  render: () => <RemoteDemo />,
+};
+
 export const Disabled: Story = {
   args: {
     disabled: true,

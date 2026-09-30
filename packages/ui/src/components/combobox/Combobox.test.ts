@@ -18,6 +18,15 @@ describe("filterComboboxOptions", () => {
     expect(filterComboboxOptions(OPTIONS, "fr").map((o) => o.value)).toEqual(["FR"]);
   });
 
+  it("matches the second line (description)", () => {
+    const units = [
+      { value: "kg", label: "Kilogram", description: "kg · Weight" },
+      { value: "l", label: "Liter", description: "L · Volume" },
+    ];
+
+    expect(filterComboboxOptions(units, "volume").map((o) => o.value)).toEqual(["l"]);
+  });
+
   it("ignores hamza forms and accents", () => {
     expect(filterComboboxOptions(OPTIONS, "الاردن").map((o) => o.value)).toEqual(["JO"]);
     expect(filterComboboxOptions(OPTIONS, "francé").map((o) => o.value)).toEqual(["FR"]);

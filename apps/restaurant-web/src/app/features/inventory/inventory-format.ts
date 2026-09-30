@@ -32,6 +32,16 @@ export function formatQty(
 }
 
 /*
+ * Keeps "25 kg" / "bag25" in one piece inside
+ * a sentence of the other direction (Arabic
+ * text with Latin symbols): Unicode first-
+ * strong isolate … pop directional isolate.
+ */
+export function isolate(text: string | number): string {
+  return `⁨${text}⁩`;
+}
+
+/*
  * A quantity typed in a form: at most 4
  * decimals, "." or "," as separator.
  */

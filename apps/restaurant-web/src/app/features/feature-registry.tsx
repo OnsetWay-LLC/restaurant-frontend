@@ -3,7 +3,10 @@ import {
   Building2,
   History,
   KeyRound,
+  Layers,
   MapPin,
+  Package,
+  Ruler,
   ShieldCheck,
   UserRound,
   Users,
@@ -12,7 +15,24 @@ import {
 
 import {
   INV,
+  UOM,
 } from "./inventory/inventory-permissions";
+
+import {
+  ItemDetailPage,
+} from "./inventory/items/ItemDetailPage";
+
+import {
+  ItemsListPage,
+} from "./inventory/items/ItemsListPage";
+
+import {
+  UnitCategoriesPage,
+} from "./settings/uom/UnitCategoriesPage";
+
+import {
+  UnitsSettingsPage,
+} from "./settings/uom/UnitsSettingsPage";
 
 import {
   StockBalancesPage,
@@ -175,6 +195,30 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     parentKey: "warehouses",
     element: <WarehouseDetailPage />,
   },
+  /*
+   * Inventory — Items.md
+   */
+  {
+    key: "items",
+    section: "inventory",
+    path: "inventory/items",
+    labelKey: "navigation.items",
+    descriptionKey: "features.items",
+    icon: Package,
+    permission: INV.itemConfigure,
+    element: <ItemsListPage />,
+  },
+  {
+    key: "item-detail",
+    section: "inventory",
+    path: "inventory/items/:itemId",
+    labelKey: "navigation.itemDetail",
+    icon: Package,
+    permission: INV.itemConfigure,
+    hidden: true,
+    parentKey: "items",
+    element: <ItemDetailPage />,
+  },
   {
     key: "stock-balances",
     section: "inventory",
@@ -194,5 +238,31 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: History,
     permission: INV.movementView,
     element: <StockLedgerPage />,
+  },
+
+  /*
+   * SETTINGS
+   * UOM-contract.md §20 (codes: UOM in
+   * features/inventory/inventory-permissions.ts)
+   */
+  {
+    key: "uom-units",
+    section: "settings",
+    path: "settings/uom/units",
+    labelKey: "navigation.unitsOfMeasure",
+    descriptionKey: "features.unitsOfMeasure",
+    icon: Ruler,
+    permission: UOM.unitView,
+    element: <UnitsSettingsPage />,
+  },
+  {
+    key: "uom-categories",
+    section: "settings",
+    path: "settings/uom/categories",
+    labelKey: "navigation.unitCategories",
+    descriptionKey: "features.unitCategories",
+    icon: Layers,
+    permission: UOM.categoryView,
+    element: <UnitCategoriesPage />,
   },
 ];

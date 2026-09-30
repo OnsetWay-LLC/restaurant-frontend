@@ -607,6 +607,9 @@ function StockTab({
             lookups.branchName
           }
           locale={lookups.locale}
+          unitShort={
+            lookups.unitShort
+          }
         />
       </div>
 
@@ -634,6 +637,9 @@ function StockTab({
           lookups.branchName
         }
         locale={lookups.locale}
+        unitShort={
+          lookups.unitShort
+        }
       />
     </>
   );

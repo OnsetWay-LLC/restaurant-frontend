@@ -187,6 +187,7 @@
     "description": "Quanto tem de cada artigo, em cada armazém.",
     "baseUnit": "unidade base",
     "outOfStock": "Esgotado",
+    "outOfStockUnit": "Esgotado · {{unit}}",
     "openItem": "Abrir existências de {{name}}",
     "columns": {
       "item": "Artigo",
@@ -213,9 +214,9 @@
       "description": "Stock nos seus armazéns",
       "total": "Total disponível",
       "perWarehouse_one": "Em {{count}} armazém",
+      "perWarehouse_many": "Em {{count}} armazéns",
       "perWarehouse_other": "Em {{count}} armazéns",
-      "noStock": "Em nenhum armazém neste momento",
-      "perWarehouse_many": "Em {{count}} armazéns"
+      "noStock": "Em nenhum armazém neste momento"
     }
   },
   "movements": {
@@ -224,6 +225,7 @@
     "add": "Novo movimento",
     "reversal": "Correção",
     "wasReversed": "Revertido",
+    "enteredAs": "introduzido como {{qty}}",
     "types": {
       "receive": {
         "label": "Receção",
@@ -284,7 +286,7 @@
       "saved": "{{type}} guardado para {{item}}.",
       "partial": {
         "title": "Apenas artigos com movimentos",
-        "description": "Até a lista de artigos ser ligada, pode escolher artigos que já tiveram movimentos e introduzir quantidades na sua unidade base."
+        "description": "A sua função não pode abrir a lista de artigos, por isso só aparecem os artigos que já tiveram movimentos. Peça acesso aos artigos para registar um artigo novo."
       },
       "type": "O que aconteceu?",
       "adjustment": "Ajustar",
@@ -299,16 +301,187 @@
       "warehousePlaceholder": "Escolha um armazém",
       "frozenOption": "{{name}} — congelado",
       "qty": "Quantidade",
-      "qtyHint": "Na unidade base do artigo, até 4 casas decimais.",
+      "qtyHintWhole": "Só números inteiros para esta unidade.",
+      "qtyHintDecimals_zero": "Só números inteiros para esta unidade.",
+      "qtyHintDecimals_one": "Até {{count}} casa decimal.",
+      "qtyHintDecimals_many": "Até {{count}} casas decimais.",
+      "qtyHintDecimals_other": "Até {{count}} casas decimais.",
+      "unit": "Unidade",
+      "unitPlaceholder": "Escolha uma unidade",
+      "unitBase": "{{name}} (unidade base)",
+      "unitOption": "{{name}} (= {{factor}} {{base}})",
+      "converted": "{{typed}} = {{base}}",
+      "converting": "A converter…",
+      "convertFailed": "Não foi possível converter esta quantidade. Verifique a unidade.",
+      "noConvert": "Será convertida para a unidade base ao guardar.",
+      "firstReceipt": "Ainda não há nada deste artigo aqui — esta é a primeira entrega.",
       "preview": "{{warehouse}} · agora → depois",
       "notEnough": "Só há {{available}} neste armazém.",
       "errors": {
         "itemRequired": "Escolha um artigo.",
         "warehouseRequired": "Escolha um armazém.",
+        "unitRequired": "Escolha uma unidade.",
         "qtyRequired": "Introduza uma quantidade.",
         "qtyInvalid": "Introduza um número (até 4 casas decimais).",
-        "qtyZero": "A quantidade não pode ser zero."
+        "qtyZero": "A quantidade não pode ser zero.",
+        "wholeOnly": "Esta unidade só aceita números inteiros.",
+        "tooManyDecimals_zero": "Esta unidade só aceita números inteiros.",
+        "tooManyDecimals_one": "Use até {{count}} casa decimal para esta unidade.",
+        "tooManyDecimals_many": "Use até {{count}} casas decimais para esta unidade.",
+        "tooManyDecimals_other": "Use até {{count}} casas decimais para esta unidade."
       }
+    }
+  },
+  "items": {
+    "title": "Artigos",
+    "description": "Tudo o que tem em stock: o código, a unidade base e se ainda é usado.",
+    "add": "Novo artigo",
+    "search": "Pesquisar por nome ou SKU",
+    "statusFilter": "Filtrar por estado",
+    "statusTabs": {
+      "active": "Ativos",
+      "archived": "Arquivados"
+    },
+    "status": {
+      "active": "Ativo",
+      "archived": "Arquivado"
+    },
+    "columns": {
+      "item": "Artigo",
+      "baseUnit": "Unidade base",
+      "scope": "Usado em",
+      "status": "Estado",
+      "updated": "Última alteração"
+    },
+    "summary": {
+      "active": "Artigos ativos",
+      "archived": "Arquivados",
+      "total": "Todos os artigos"
+    },
+    "empty": {
+      "title": "Ainda sem artigos",
+      "description": "Adicione o que tem em stock — farinha, azeite, ovos — e depois registe a primeira entrega."
+    },
+    "actions": {
+      "open": "Abrir",
+      "move": "Registar movimento",
+      "units": "Unidades",
+      "edit": "Editar",
+      "archive": "Arquivar",
+      "restore": "Restaurar"
+    },
+    "picker": {
+      "searching": "A pesquisar…",
+      "noMatches": "Nenhum artigo ativo corresponde"
+    },
+    "fields": {
+      "name": "Nome do artigo",
+      "sku": "SKU",
+      "baseUnit": "Unidade base",
+      "scope": "Usado em",
+      "branch": "Filial",
+      "costing": "Método de valorização",
+      "onHand": "Disponível",
+      "batches": "Lotes e validade",
+      "createdAt": "Criado",
+      "updatedAt": "Última atualização"
+    },
+    "scope": {
+      "restaurant": {
+        "label": "Todo o restaurante",
+        "description": "Todas as filiais o podem ter e usar."
+      },
+      "branch": {
+        "label": "Uma filial",
+        "description": "Só uma filial o usa."
+      }
+    },
+    "costing": {
+      "weighted_average": "Cada unidade é valorizada pelo custo médio do que tem.",
+      "fifo": "O que entrou primeiro sai — e é valorizado — primeiro."
+    },
+    "form": {
+      "createTitle": "Novo artigo",
+      "createDescription": "Dê-lhe um nome, escolha a unidade em que o conta e indique onde é usado.",
+      "create": "Adicionar artigo",
+      "editTitle": "Editar {{name}}",
+      "namePlaceholder": "ex.: Azeite virgem extra",
+      "skuHint": "Um código curto e único para etiquetas e faturas. É preenchido a partir do nome — altere-o se quiser.",
+      "baseUnitHint": "Todas as existências deste artigo são guardadas nesta unidade.",
+      "baseUnitPlaceholder": "Escolha uma unidade",
+      "baseUnitTip": "Escolha a unidade mais pequena em que o conta ou pesa: kg para a farinha, L para o azeite, peça para os ovos. Caixas e cartões são adicionados depois no separador Unidades do artigo.",
+      "branchPlaceholder": "Escolha uma filial",
+      "costingFixed": "O método de valorização não pode ser alterado depois.",
+      "fixedTitle": "Unidade base: {{unit}} · {{scope}}",
+      "fixedDescription": "A unidade base muda-se no separador Unidades. Onde é usado e o método de valorização ficam como estão.",
+      "noUnits": {
+        "title": "Não pode ver as unidades",
+        "description": "Para criar um artigo precisa de permissão para ver as unidades de medida. Peça ao seu administrador."
+      },
+      "created": "{{name}} adicionado.",
+      "saved": "{{name}} guardado.",
+      "errors": {
+        "nameRequired": "Introduza um nome.",
+        "skuRequired": "Introduza um SKU.",
+        "tooLong": "O texto é demasiado longo.",
+        "branchRequired": "Escolha a filial.",
+        "baseUnitRequired": "Escolha a unidade base."
+      }
+    },
+    "archive": {
+      "title": "Arquivar {{name}}?",
+      "description": "Sai da lista de ativos. Nada é eliminado.",
+      "confirm": "Arquivar",
+      "success": "{{name}} arquivado.",
+      "hasStockTitle": "Ainda há {{qty}} em stock",
+      "hasStockDescription": "Primeiro dê-lhe saída, registe-o como desperdício ou ajuste-o para zero, e depois arquive-o.",
+      "point1": "Deixa de ser possível registar novos movimentos.",
+      "point2": "Os movimentos e existências anteriores continuam visíveis.",
+      "point3": "Pode restaurá-lo a qualquer momento."
+    },
+    "restore": {
+      "title": "Restaurar {{name}}?",
+      "description": "Volta para os artigos ativos.",
+      "confirm": "Restaurar",
+      "success": "{{name}} está ativo de novo.",
+      "note": "Pode voltar a registar movimentos de imediato."
+    },
+    "detail": {
+      "back": "Artigos",
+      "tabsLabel": "Secções do artigo",
+      "tabs": {
+        "overview": "Visão geral",
+        "stock": "Stock",
+        "movements": "Movimentos",
+        "units": "Unidades"
+      },
+      "baseBadge": "Unidade base: {{unit}}",
+      "archivedTitle": "Este artigo está arquivado",
+      "archivedDescription": "Não é possível registar novos movimentos. O histórico é mantido.",
+      "noMovementsTitle": "Ainda sem movimentos",
+      "noMovementsDescription": "Registe a primeira entrega para começar a acompanhá-lo.",
+      "movementsShown": "Últimos {{shown}} de {{total}}",
+      "fullHistory": "Histórico completo",
+      "info": {
+        "title": "Detalhes",
+        "description": "O que é este artigo e como o stock é guardado.",
+        "baseUnitValue": "{{unit}} — todas as existências são guardadas nela",
+        "batchesOn": "Acompanhados",
+        "batchesOff": "Ainda não acompanhados"
+      }
+    },
+    "steps": {
+      "title": "Prepare este artigo",
+      "created": "Artigo criado",
+      "createdHint": "As existências são guardadas em {{unit}}.",
+      "units": "Adicione as unidades que compra e usa",
+      "unitsHint": "ex.: um cartão de 24 ou um saco de 25 kg — assim pode registar as entregas em cartões.",
+      "unitsAction": "Adicionar unidades",
+      "receive": "Registe a primeira entrega",
+      "receiveHint": "O stock começa aqui.",
+      "receiveAction": "Receber stock",
+      "done": "Feito:",
+      "todo": "Por fazer:"
     }
   }
 }

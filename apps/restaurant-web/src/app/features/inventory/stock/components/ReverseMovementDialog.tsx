@@ -65,6 +65,7 @@ export function ReverseMovementDialog({
   itemName,
   warehouseName,
   locale,
+  unit,
   onOpenChange,
   onAlreadyReversed,
 }: {
@@ -72,6 +73,11 @@ export function ReverseMovementDialog({
   itemName: string;
   warehouseName: string;
   locale: string;
+
+  /*
+   * The item's base unit ("kg").
+   */
+  unit: string;
   onOpenChange: (open: boolean) => void;
 
   /*
@@ -213,7 +219,8 @@ export function ReverseMovementDialog({
               {
                 signed: true,
               },
-            )}
+            )}{" "}
+            {unit}
           </span>
           <ArrowRight
             aria-hidden="true"
@@ -232,7 +239,8 @@ export function ReverseMovementDialog({
               {
                 signed: true,
               },
-            )}
+            )}{" "}
+            {unit}
           </span>
           <span className="type-caption font-normal text-fg-muted">
             {t("movements.reverse.effect")}

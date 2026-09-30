@@ -1,0 +1,357 @@
+{
+  "common": {
+    "save": "Değişiklikleri kaydet",
+    "cancel": "İptal",
+    "saving": "Kaydediliyor…",
+    "actions": "İşlemler",
+    "actionsFor": "{{name}} için işlemler"
+  },
+  "status": {
+    "active": "Açık",
+    "inactive": "Kapalı"
+  },
+  "picker": {
+    "noMatches": "Sonuç yok",
+    "otherGroup": "Diğer"
+  },
+  "dimensions": {
+    "weight": "Ağırlık",
+    "volume": "Hacim",
+    "count": "Adet",
+    "length": "Uzunluk",
+    "area": "Alan",
+    "time": "Süre",
+    "other": "Diğer"
+  },
+  "dimensionHints": {
+    "weight": "kg, g, ağırlıkla satılan çuvallar",
+    "volume": "L, mL, hacimle satılan şişeler",
+    "count": "adet, düzine, kutu",
+    "length": "m, cm",
+    "area": "m²",
+    "time": "saat, dakika",
+    "other": "Diğer her şey"
+  },
+  "systemUnits": {
+    "KG": { "name": "Kilogram", "short": "kg" },
+    "G": { "name": "Gram", "short": "g" },
+    "MG": { "name": "Miligram", "short": "mg" },
+    "L": { "name": "Litre", "short": "L" },
+    "ML": { "name": "Mililitre", "short": "mL" },
+    "PIECE": { "name": "Adet", "short": "ad" },
+    "PCS": { "name": "Adet", "short": "ad" },
+    "DOZEN": { "name": "Düzine", "short": "dz" },
+    "BOX": { "name": "Kutu", "short": "kutu" },
+    "CARTON": { "name": "Koli", "short": "koli" },
+    "PACK": { "name": "Paket", "short": "pk" },
+    "BOTTLE": { "name": "Şişe", "short": "şişe" },
+    "CAN": { "name": "Teneke kutu", "short": "teneke" },
+    "BAG": { "name": "Çuval", "short": "çuval" },
+    "M": { "name": "Metre", "short": "m" },
+    "CM": { "name": "Santimetre", "short": "cm" },
+    "LB": { "name": "Libre", "short": "lb" },
+    "OZ": { "name": "Ons", "short": "oz" }
+  },
+  "systemCategories": {
+    "WEIGHT": "Ağırlık",
+    "VOLUME": "Hacim",
+    "COUNT": "Adet",
+    "LENGTH": "Uzunluk",
+    "AREA": "Alan",
+    "TIME": "Süre"
+  },
+  "roles": {
+    "purchase": {
+      "label": "Satın alma",
+      "hint": "Teslimat alırken önerilir."
+    },
+    "issue": {
+      "label": "Çıkış",
+      "hint": "Stok çıkışı veya fire kaydederken önerilir."
+    },
+    "sale": {
+      "label": "Satış",
+      "hint": "Ürün satıldığında kullanılır."
+    }
+  },
+  "form": {
+    "errors": {
+      "required": "Bu alan zorunlu.",
+      "nameRequired": "Bir ad girin.",
+      "tooLong": "Metin çok uzun.",
+      "positive": "Sıfırdan büyük bir sayı girin."
+    }
+  },
+  "settings": {
+    "title": "Ölçü birimleri",
+    "tabsLabel": "Ölçü birimleri bölümleri",
+    "tabs": {
+      "units": "Birimler",
+      "categories": "Kategoriler"
+    }
+  },
+  "units": {
+    "description": "Saydığınız, tarttığınız ve satın aldığınız birimler. Sistem birimleri kullanıma hazırdır; kendi paketlerinizi ekleyin.",
+    "add": "Yeni birim",
+    "columns": {
+      "unit": "Birim",
+      "category": "Kategori",
+      "size": "Boyut",
+      "precision": "Hassasiyet",
+      "status": "Durum"
+    },
+    "summary": {
+      "total": "Birimler",
+      "active": "Açık olanlar",
+      "custom": "Sizin eklediğiniz"
+    },
+    "filters": {
+      "category": "Kategori",
+      "allCategories": "Tüm kategoriler",
+      "status": "Durum",
+      "all": "Tümü",
+      "active": "Açık",
+      "inactive": "Kapalı"
+    },
+    "empty": {
+      "title": "Burada birim yok",
+      "description": "25 kg'lık çuval veya 24'lük koli gibi bir birim ekleyin."
+    },
+    "actions": {
+      "edit": "Düzenle"
+    },
+    "systemReadOnly": "Sistem birimi — salt okunur",
+    "system": "Sistem",
+    "custom": "Özel",
+    "categoryBase": "Kategorisinin temel birimi",
+    "sizeLine": "1 {{unit}} = {{factor}} {{base}}",
+    "wholeOnly": "Yalnızca tam sayılar",
+    "decimalsOption_zero": "Ondalık yok",
+    "decimalsOption_one": "{{count}} ondalık",
+    "decimalsOption_other": "{{count}} ondalık",
+    "fields": {
+      "category": "Kategori",
+      "name": "Ad",
+      "symbol": "Sembol",
+      "factor": "Birinde kaç {{base}} var?",
+      "fractional": "Kesirlere izin ver",
+      "decimals": "Ondalık"
+    },
+    "form": {
+      "createTitle": "Yeni birim",
+      "createDescription": "Neyi ölçtüğünü ve ne büyüklükte olduğunu belirtin. Sonra herhangi bir ürüne bağlanabilir.",
+      "create": "Birimi ekle",
+      "editTitle": "{{name}} düzenle",
+      "created": "{{name}} eklendi.",
+      "saved": "{{name}} kaydedildi.",
+      "categoryHint": "Birimin neyi ölçtüğü.",
+      "categoryPlaceholder": "Kategori seçin",
+      "categoryBase": "temel birim",
+      "namePlaceholder": "ör. 25 kg'lık çuval",
+      "factorHint": "Kategorinin temel birimine göre.",
+      "thisUnit": "birim",
+      "fixedTitle": "{{category}} · 1 = {{factor}} {{base}}",
+      "fixedDescription": "Birim oluşturulduktan sonra kategori ve boyut değiştirilemez.",
+      "fractionalOn": "2,5 gibi miktarlara izin verilir.",
+      "fractionalOff": "Yalnızca tam sayılar, örneğin 3 adet.",
+      "decimalsHint": "{{example}}, {{rounded}} olarak kaydedilir.",
+      "errors": {
+        "categoryRequired": "Bir kategori seçin.",
+        "symbolRequired": "Bir sembol girin."
+      }
+    }
+  },
+  "categories": {
+    "description": "Ölçü türleri. Aynı kategorideki birimler birbirine dönüştürülür.",
+    "add": "Yeni kategori",
+    "columns": {
+      "name": "Kategori",
+      "base": "Temel birim",
+      "units": "Birimler",
+      "status": "Durum"
+    },
+    "noBase": "Temel birim yok",
+    "unitCount_one": "{{count}} birim",
+    "unitCount_other": "{{count}} birim",
+    "filters": {
+      "dimension": "Türe göre filtrele",
+      "all": "Tüm türler"
+    },
+    "empty": {
+      "title": "Burada kategori yok",
+      "description": "Kendi birimlerinizi gruplamak için bir kategori ekleyin."
+    },
+    "actions": {
+      "rename": "Yeniden adlandır"
+    },
+    "systemReadOnly": "Sistem kategorisi — salt okunur",
+    "fields": {
+      "name": "Ad",
+      "dimension": "Neyi ölçtüğü"
+    },
+    "form": {
+      "createTitle": "Yeni kategori",
+      "createDescription": "Bir ad verin ve neyi ölçtüğünü seçin.",
+      "create": "Kategoriyi ekle",
+      "editTitle": "{{name}} yeniden adlandır",
+      "namePlaceholder": "ör. Ambalaj",
+      "kindFixed": "Ölçtüğü: {{kind}}. Bu değiştirilemez.",
+      "created": "{{name}} eklendi.",
+      "saved": "{{name}} kaydedildi."
+    }
+  },
+  "toggle": {
+    "activate": "Aç",
+    "deactivate": "Kapat",
+    "activated": "{{name}} açık.",
+    "deactivated": "{{name}} kapalı.",
+    "unit": {
+      "activateTitle": "{{name}} açılsın mı?",
+      "activateDescription": "Ürünler ve birimler için yeniden seçilebilir.",
+      "deactivateTitle": "{{name}} kapatılsın mı?",
+      "deactivateDescription": "Geçmiş kayıtlarda kalır ama yeni ürünler veya birimler için seçilemez."
+    },
+    "category": {
+      "activateTitle": "{{name}} açılsın mı?",
+      "activateDescription": "Yeniden yeni birimler eklenebilir.",
+      "deactivateTitle": "{{name}} kapatılsın mı?",
+      "deactivateDescription": "Birimleri olduğu gibi kalır ama yeni birim eklenemez."
+    }
+  },
+  "itemUnits": {
+    "title": "Bu ürünün birimleri",
+    "description": "Bakiyeler {{base}} biriminde tutulur. Satın aldığınız ve kullandığınız paketleri ekleyin.",
+    "base": "Temel",
+    "equalsBase": "= {{factor}} {{base}}",
+    "baseLine": "Temel birim — tüm bakiyeler bu birimde tutulur",
+    "simpleLine": "1 {{unit}} = {{factor}} {{base}}",
+    "packLine": "1 {{unit}} = {{factor}} {{parent}} ({{total}} {{base}})",
+    "dualOn": "Ayrıca {{unit}} olarak gösterilir",
+    "actionsFor": "{{unit}} için işlemler",
+    "treeLabel": "{{item}} birimleri",
+    "empty": "Henüz birim yok",
+    "onlyBaseHint": "Şimdilik yalnızca temel birim var. Paket halinde teslim almak için koli veya çuval ekleyin — sizin için {{base}} birimine dönüştürülür.",
+    "readOnly": "Bu ürünün birimlerini görebilirsiniz ama değiştiremezsiniz.",
+    "actions": {
+      "changeBase": "Temel birimi değiştir",
+      "revise": "Katsayıyı değiştir",
+      "history": "Katsayı geçmişi",
+      "dual": "İki birimde göster"
+    },
+    "add": {
+      "button": "Birim ekle",
+      "title": "{{item}} ürününe birim ekle",
+      "description": "Ne büyüklükte olduğunu belirtin — dönüşümler sizin için yapılır.",
+      "submit": "Birim ekle",
+      "mode": "Nasıl ölçülür?",
+      "simple": "Temel birime göre",
+      "compound": "Başka bir birimin içinde",
+      "simpleHint": "ör. 1 kg = 1000 g.",
+      "compoundHint": "ör. 1 koli = 10 kutu — toplam sizin için hesaplanır.",
+      "unit": "Birim",
+      "unitHint": "Zaten eklenmiş birimler listelenmez.",
+      "unitPlaceholder": "Birim seçin",
+      "parent": "Hangi birimin içinde?",
+      "parentHint": "En fazla 5 seviye.",
+      "parentPlaceholder": "Birim seçin",
+      "factor": "1 {{unit}} içinde kaç {{reference}} var?",
+      "thisUnit": "birim",
+      "roles": "Kullanım amacı",
+      "rolesHint": "Bu birimin önerildiği yerler.",
+      "saved": "{{unit}}, {{item}} ürününe eklendi.",
+      "errors": {
+        "unitRequired": "Bir birim seçin.",
+        "parentRequired": "İçine girdiği birimi seçin."
+      }
+    },
+    "changeBase": {
+      "title": "{{item}} ürününün temel birimi değiştirilsin mi?",
+      "description": "Şu an: {{unit}}. Ürünün tüm bakiyeleri temel birimde tutulur.",
+      "confirm": "Değiştir",
+      "success": "Temel birim artık {{unit}}.",
+      "newUnit": "Yeni temel birim",
+      "placeholder": "Birim seçin",
+      "lockedTitle": "Kilitli — bu ürünün zaten hareketleri var",
+      "lockedDescription": "Temel birim yalnızca ilk hareketten önce değişebilir, böylece geçmiş bakiyeler doğru kalır."
+    },
+    "revise": {
+      "title": "{{unit}} katsayısını değiştir",
+      "description": "Şu an: 1 {{unit}} = {{current}} {{base}}.",
+      "confirm": "Kaydet",
+      "newFactor": "Yeni: 1 {{unit}} = ? {{base}}",
+      "reason": "Neden?",
+      "reasonHint": "ör. tedarikçi koli boyutunu değiştirdi.",
+      "compoundNote": "Bunun içindeki birimler de güncellenir.",
+      "same": "Katsayı zaten bu — hiçbir şey değişmedi.",
+      "newVersion": "Kaydedildi. Eski katsayı geçmişte tutulur.",
+      "updated": "Katsayı güncellendi.",
+      "errors": {
+        "reason": "Bir neden yazın (en az 3 harf)."
+      }
+    },
+    "history": {
+      "title": "{{unit}} geçmişi",
+      "description": "Bu birimin bu ürün için aldığı tüm katsayılar.",
+      "empty": "Henüz değişiklik yok",
+      "current": "Kullanımda",
+      "since": "{{from}} tarihinden beri",
+      "range": "{{from}} → {{to}}"
+    },
+    "dual": {
+      "title": "{{unit}} iki birimde gösterilsin",
+      "description": "Miktarlar ikinci bir birimde de görünür, ör. 2 kg / 2000 g.",
+      "toggle": "{{unit}} ayrıca başka bir birimde de gösterilsin",
+      "unit": "İkinci birim",
+      "placeholder": "Birim seçin",
+      "noOthers": "Önce bu ürüne başka bir birim ekleyin.",
+      "example": "Miktarlar {{first}} / {{second}} olarak gösterilecek.",
+      "saved": "Görünüm kaydedildi."
+    }
+  },
+  "defaults": {
+    "title": "Varsayılan birimler",
+    "description": "Satın alma, çıkış ve satışta önerilir.",
+    "saved": "Varsayılan birimler kaydedildi.",
+    "purchaseHint": "Teslimat alırken.",
+    "issueHint": "Çıkış veya fire kaydederken.",
+    "saleHint": "Satış yaparken.",
+    "none": "Yok",
+    "baseFallback": "{{unit}} (temel)"
+  },
+  "density": {
+    "title": "Yoğunluk",
+    "description": "Bu ürünün ağırlık ve hacim arasında dönüştürülmesini sağlar.",
+    "set": "Yoğunluk gir",
+    "edit": "Düzenle",
+    "none": "Girilmedi. Ağırlık ve hacim arasında geçiş için gerekir (ör. yağ L ↔ kg).",
+    "value": "{{volume}} = {{mass}}",
+    "sources": {
+      "manual": "Elle girildi",
+      "lab_measured": "Laboratuvarda ölçüldü",
+      "supplier_provided": "Tedarikçiden"
+    },
+    "sheetTitle": "{{item}} yoğunluğu",
+    "sheetDescription": "Bir hacim biriminin ne kadar geldiği.",
+    "valueLabel": "Yoğunluk",
+    "valueHint": "ör. 0,92 — bir litre zeytinyağı 0,92 kg gelir.",
+    "mass": "Ağırlık birimi",
+    "volume": "Hacim birimi",
+    "pick": "Seçin",
+    "source": "Sayının kaynağı",
+    "saved": "{{item}} için yoğunluk kaydedildi.",
+    "errors": {
+      "massRequired": "Bir ağırlık birimi seçin.",
+      "volumeRequired": "Bir hacim birimi seçin."
+    }
+  },
+  "convert": {
+    "title": "Dönüşümü deneyin",
+    "description": "Sunucu tarafından, hareketlerdekiyle tam olarak aynı şekilde dönüştürülür.",
+    "qty": "Miktar",
+    "from": "Kaynak",
+    "to": "Hedef",
+    "swap": "Birimleri değiştir",
+    "enterQty": "Bir miktar girin.",
+    "working": "Dönüştürülüyor…"
+  }
+}

@@ -17,6 +17,7 @@ export function Table({
   return (
     <div
       className="
+        relative
         w-full
         overflow-x-auto
       "

@@ -187,6 +187,7 @@
     "description": "Wie viel du von jedem Artikel in jedem Lager hast.",
     "baseUnit": "Basiseinheit",
     "outOfStock": "Nicht vorrätig",
+    "outOfStockUnit": "Nicht vorrätig · {{unit}}",
     "openItem": "Bestand von {{name}} öffnen",
     "columns": {
       "item": "Artikel",
@@ -223,6 +224,7 @@
     "add": "Neue Bewegung",
     "reversal": "Korrektur",
     "wasReversed": "Storniert",
+    "enteredAs": "eingegeben als {{qty}}",
     "types": {
       "receive": {
         "label": "Eingang",
@@ -283,7 +285,7 @@
       "saved": "{{type}} für {{item}} gespeichert.",
       "partial": {
         "title": "Nur Artikel mit Bewegungen",
-        "description": "Bis die Artikelliste verbunden ist, kannst du Artikel wählen, die schon bewegt wurden, und Mengen in ihrer Basiseinheit eingeben."
+        "description": "Deine Rolle kann die Artikelliste nicht öffnen, daher werden nur Artikel mit Bewegungen angezeigt. Bitte um Zugriff auf Artikel, um einen ganz neuen Artikel zu erfassen."
       },
       "type": "Was ist passiert?",
       "adjustment": "Korrigieren",
@@ -298,16 +300,185 @@
       "warehousePlaceholder": "Lager wählen",
       "frozenOption": "{{name}} – gesperrt",
       "qty": "Menge",
-      "qtyHint": "In der Basiseinheit des Artikels, bis zu 4 Nachkommastellen.",
+      "qtyHintWhole": "Für diese Einheit nur ganze Zahlen.",
+      "qtyHintDecimals_zero": "Für diese Einheit nur ganze Zahlen.",
+      "qtyHintDecimals_one": "Bis zu {{count}} Nachkommastelle.",
+      "qtyHintDecimals_other": "Bis zu {{count}} Nachkommastellen.",
+      "unit": "Einheit",
+      "unitPlaceholder": "Einheit wählen",
+      "unitBase": "{{name}} (Basiseinheit)",
+      "unitOption": "{{name}} (= {{factor}} {{base}})",
+      "converted": "{{typed}} = {{base}}",
+      "converting": "Wird umgerechnet…",
+      "convertFailed": "Diese Menge ließ sich nicht umrechnen. Prüfe die Einheit.",
+      "noConvert": "Beim Speichern wird sie in die Basiseinheit umgerechnet.",
+      "firstReceipt": "Von diesem Artikel ist hier noch nichts – das ist seine erste Lieferung.",
       "preview": "{{warehouse}} · jetzt → danach",
       "notEnough": "Nur {{available}} in diesem Lager.",
       "errors": {
         "itemRequired": "Wähle einen Artikel.",
         "warehouseRequired": "Wähle ein Lager.",
+        "unitRequired": "Wähle eine Einheit.",
         "qtyRequired": "Gib eine Menge ein.",
         "qtyInvalid": "Gib eine Zahl ein (bis zu 4 Nachkommastellen).",
-        "qtyZero": "Die Menge darf nicht null sein."
+        "qtyZero": "Die Menge darf nicht null sein.",
+        "wholeOnly": "Diese Einheit erlaubt nur ganze Zahlen.",
+        "tooManyDecimals_zero": "Diese Einheit erlaubt nur ganze Zahlen.",
+        "tooManyDecimals_one": "Nutze für diese Einheit höchstens {{count}} Nachkommastelle.",
+        "tooManyDecimals_other": "Nutze für diese Einheit höchstens {{count}} Nachkommastellen."
       }
+    }
+  },
+  "items": {
+    "title": "Artikel",
+    "description": "Alles, was du lagerst: Artikelnummer, Basiseinheit und ob es noch verwendet wird.",
+    "add": "Neuer Artikel",
+    "search": "Nach Name oder Artikelnummer suchen",
+    "statusFilter": "Nach Status filtern",
+    "statusTabs": {
+      "active": "Aktiv",
+      "archived": "Archiviert"
+    },
+    "status": {
+      "active": "Aktiv",
+      "archived": "Archiviert"
+    },
+    "columns": {
+      "item": "Artikel",
+      "baseUnit": "Basiseinheit",
+      "scope": "Verwendet in",
+      "status": "Status",
+      "updated": "Letzte Änderung"
+    },
+    "summary": {
+      "active": "Aktive Artikel",
+      "archived": "Archiviert",
+      "total": "Alle Artikel"
+    },
+    "empty": {
+      "title": "Noch keine Artikel",
+      "description": "Füge hinzu, was du lagerst – Mehl, Olivenöl, Eier – und erfasse dann die erste Lieferung."
+    },
+    "actions": {
+      "open": "Öffnen",
+      "move": "Bewegung erfassen",
+      "units": "Einheiten",
+      "edit": "Bearbeiten",
+      "archive": "Archivieren",
+      "restore": "Wiederherstellen"
+    },
+    "picker": {
+      "searching": "Wird gesucht…",
+      "noMatches": "Kein aktiver Artikel gefunden"
+    },
+    "fields": {
+      "name": "Artikelname",
+      "sku": "Artikelnummer",
+      "baseUnit": "Basiseinheit",
+      "scope": "Verwendet in",
+      "branch": "Filiale",
+      "costing": "Bewertungsmethode",
+      "onHand": "Vorrätig",
+      "batches": "Chargen und Ablaufdatum",
+      "createdAt": "Erstellt",
+      "updatedAt": "Zuletzt aktualisiert"
+    },
+    "scope": {
+      "restaurant": {
+        "label": "Ganzes Restaurant",
+        "description": "Jede Filiale kann ihn lagern und verwenden."
+      },
+      "branch": {
+        "label": "Eine Filiale",
+        "description": "Nur eine Filiale verwendet ihn."
+      }
+    },
+    "costing": {
+      "weighted_average": "Jede Einheit wird zum Durchschnittspreis deines Bestands bewertet.",
+      "fifo": "Was zuerst hereinkommt, geht zuerst hinaus – und wird zuerst bewertet."
+    },
+    "form": {
+      "createTitle": "Neuer Artikel",
+      "createDescription": "Gib ihm einen Namen, wähle die Einheit, in der du ihn zählst, und lege fest, wo er verwendet wird.",
+      "create": "Artikel hinzufügen",
+      "editTitle": "{{name}} bearbeiten",
+      "namePlaceholder": "z. B. Natives Olivenöl extra",
+      "skuHint": "Ein kurzer, eindeutiger Code für Etiketten und Rechnungen. Wird aus dem Namen vorausgefüllt – ändere ihn nach Belieben.",
+      "baseUnitHint": "Alle Bestände dieses Artikels werden in dieser Einheit geführt.",
+      "baseUnitPlaceholder": "Einheit wählen",
+      "baseUnitTip": "Wähle die kleinste Einheit, in der du ihn zählst oder wiegst: kg für Mehl, L für Öl, Stück für Eier. Kisten und Kartons fügst du danach im Tab „Einheiten“ des Artikels hinzu.",
+      "branchPlaceholder": "Filiale wählen",
+      "costingFixed": "Die Bewertungsmethode lässt sich später nicht ändern.",
+      "fixedTitle": "Basiseinheit: {{unit}} · {{scope}}",
+      "fixedDescription": "Die Basiseinheit änderst du im Tab „Einheiten“. Verwendungsort und Bewertungsmethode bleiben, wie sie sind.",
+      "noUnits": {
+        "title": "Du kannst keine Einheiten sehen",
+        "description": "Zum Anlegen eines Artikels brauchst du die Berechtigung, Maßeinheiten anzusehen. Wende dich an deinen Administrator."
+      },
+      "created": "{{name}} hinzugefügt.",
+      "saved": "{{name}} gespeichert.",
+      "errors": {
+        "nameRequired": "Gib einen Namen ein.",
+        "skuRequired": "Gib eine Artikelnummer ein.",
+        "tooLong": "Der Text ist zu lang.",
+        "branchRequired": "Wähle die Filiale.",
+        "baseUnitRequired": "Wähle die Basiseinheit."
+      }
+    },
+    "archive": {
+      "title": "{{name}} archivieren?",
+      "description": "Er verschwindet aus der aktiven Liste. Nichts wird gelöscht.",
+      "confirm": "Archivieren",
+      "success": "{{name}} archiviert.",
+      "hasStockTitle": "Noch {{qty}} auf Lager",
+      "hasStockDescription": "Entnimm ihn, buche ihn als Schwund aus oder korrigiere ihn auf null und archiviere ihn dann.",
+      "point1": "Es können keine neuen Bewegungen mehr dafür erfasst werden.",
+      "point2": "Frühere Bewegungen und Bestände bleiben sichtbar.",
+      "point3": "Du kannst ihn jederzeit wiederherstellen."
+    },
+    "restore": {
+      "title": "{{name}} wiederherstellen?",
+      "description": "Er kommt zurück zu den aktiven Artikeln.",
+      "confirm": "Wiederherstellen",
+      "success": "{{name}} ist wieder aktiv.",
+      "note": "Bewegungen können sofort wieder dafür erfasst werden."
+    },
+    "detail": {
+      "back": "Artikel",
+      "tabsLabel": "Artikelbereiche",
+      "tabs": {
+        "overview": "Übersicht",
+        "stock": "Bestand",
+        "movements": "Bewegungen",
+        "units": "Einheiten"
+      },
+      "baseBadge": "Basiseinheit: {{unit}}",
+      "archivedTitle": "Dieser Artikel ist archiviert",
+      "archivedDescription": "Neue Bewegungen können nicht erfasst werden. Sein Verlauf bleibt erhalten.",
+      "noMovementsTitle": "Noch keine Bewegungen",
+      "noMovementsDescription": "Erfasse die erste Lieferung, um den Bestand zu verfolgen.",
+      "movementsShown": "Neueste {{shown}} von {{total}}",
+      "fullHistory": "Gesamter Verlauf",
+      "info": {
+        "title": "Details",
+        "description": "Was dieser Artikel ist und wie sein Bestand geführt wird.",
+        "baseUnitValue": "{{unit}} – alle Bestände werden darin geführt",
+        "batchesOn": "Wird verfolgt",
+        "batchesOff": "Noch nicht verfolgt"
+      }
+    },
+    "steps": {
+      "title": "Artikel startklar machen",
+      "created": "Artikel angelegt",
+      "createdHint": "Sein Bestand wird in {{unit}} geführt.",
+      "units": "Einheiten für Einkauf und Verbrauch hinzufügen",
+      "unitsHint": "z. B. ein Karton mit 24 Stück oder ein 25-kg-Sack – Lieferungen lassen sich dann in Kartons eingeben.",
+      "unitsAction": "Einheiten hinzufügen",
+      "receive": "Erste Lieferung erfassen",
+      "receiveHint": "Hier beginnt sein Bestand.",
+      "receiveAction": "Ware annehmen",
+      "done": "Erledigt:",
+      "todo": "Offen:"
     }
   }
 }

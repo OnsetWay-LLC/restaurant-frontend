@@ -1,0 +1,413 @@
+{
+  "common": {
+    "save": "Enregistrer les modifications",
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "actions": "Actions",
+    "actionsFor": "Actions pour {{name}}"
+  },
+  "status": {
+    "active": "Activée",
+    "inactive": "Désactivée"
+  },
+  "picker": {
+    "noMatches": "Aucun résultat",
+    "otherGroup": "Autres"
+  },
+  "dimensions": {
+    "weight": "Poids",
+    "volume": "Volume",
+    "count": "Nombre",
+    "length": "Longueur",
+    "area": "Surface",
+    "time": "Temps",
+    "other": "Autre"
+  },
+  "dimensionHints": {
+    "weight": "kg, g, sacs au poids",
+    "volume": "L, mL, bouteilles au volume",
+    "count": "pièces, douzaines, boîtes",
+    "length": "m, cm",
+    "area": "m²",
+    "time": "heures, minutes",
+    "other": "Tout le reste"
+  },
+  "systemUnits": {
+    "KG": {
+      "name": "Kilogramme",
+      "short": "kg"
+    },
+    "G": {
+      "name": "Gramme",
+      "short": "g"
+    },
+    "MG": {
+      "name": "Milligramme",
+      "short": "mg"
+    },
+    "L": {
+      "name": "Litre",
+      "short": "L"
+    },
+    "ML": {
+      "name": "Millilitre",
+      "short": "mL"
+    },
+    "PIECE": {
+      "name": "Pièce",
+      "short": "pce"
+    },
+    "PCS": {
+      "name": "Pièce",
+      "short": "pce"
+    },
+    "DOZEN": {
+      "name": "Douzaine",
+      "short": "dz"
+    },
+    "BOX": {
+      "name": "Boîte",
+      "short": "bte"
+    },
+    "CARTON": {
+      "name": "Carton",
+      "short": "ctn"
+    },
+    "PACK": {
+      "name": "Paquet",
+      "short": "paq."
+    },
+    "BOTTLE": {
+      "name": "Bouteille",
+      "short": "btl"
+    },
+    "CAN": {
+      "name": "Canette",
+      "short": "can."
+    },
+    "BAG": {
+      "name": "Sac",
+      "short": "sac"
+    },
+    "M": {
+      "name": "Mètre",
+      "short": "m"
+    },
+    "CM": {
+      "name": "Centimètre",
+      "short": "cm"
+    },
+    "LB": {
+      "name": "Livre",
+      "short": "lb"
+    },
+    "OZ": {
+      "name": "Once",
+      "short": "oz"
+    }
+  },
+  "systemCategories": {
+    "WEIGHT": "Poids",
+    "VOLUME": "Volume",
+    "COUNT": "Nombre",
+    "LENGTH": "Longueur",
+    "AREA": "Surface",
+    "TIME": "Temps"
+  },
+  "roles": {
+    "purchase": {
+      "label": "Achat",
+      "hint": "Proposée à la réception des livraisons."
+    },
+    "issue": {
+      "label": "Sortie",
+      "hint": "Proposée lors des sorties ou des pertes."
+    },
+    "sale": {
+      "label": "Vente",
+      "hint": "Utilisée quand l'article est vendu."
+    }
+  },
+  "form": {
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "nameRequired": "Saisissez un nom.",
+      "tooLong": "Le texte est trop long.",
+      "positive": "Saisissez un nombre supérieur à zéro."
+    }
+  },
+  "settings": {
+    "title": "Unités de mesure",
+    "tabsLabel": "Sections des unités de mesure",
+    "tabs": {
+      "units": "Unités",
+      "categories": "Catégories"
+    }
+  },
+  "units": {
+    "description": "Les unités dans lesquelles vous comptez, pesez et achetez. Les unités système sont prêtes à l'emploi ; ajoutez vos propres conditionnements.",
+    "add": "Nouvelle unité",
+    "columns": {
+      "unit": "Unité",
+      "category": "Catégorie",
+      "size": "Taille",
+      "precision": "Précision",
+      "status": "Statut"
+    },
+    "summary": {
+      "total": "Unités",
+      "active": "Activées",
+      "custom": "Les vôtres"
+    },
+    "filters": {
+      "category": "Catégorie",
+      "allCategories": "Toutes les catégories",
+      "status": "Statut",
+      "all": "Toutes",
+      "active": "Activées",
+      "inactive": "Désactivées"
+    },
+    "empty": {
+      "title": "Aucune unité ici",
+      "description": "Ajoutez une unité, par exemple un sac de 25 kg ou un carton de 24."
+    },
+    "actions": {
+      "edit": "Modifier"
+    },
+    "systemReadOnly": "Unité système — lecture seule",
+    "system": "Système",
+    "custom": "Personnalisée",
+    "categoryBase": "Base de sa catégorie",
+    "sizeLine": "1 {{unit}} = {{factor}} {{base}}",
+    "wholeOnly": "Nombres entiers uniquement",
+    "decimalsOption_zero": "Aucune décimale",
+    "decimalsOption_one": "{{count}} décimale",
+    "decimalsOption_other": "{{count}} décimales",
+    "decimalsOption_many": "{{count}} décimales",
+    "fields": {
+      "category": "Catégorie",
+      "name": "Nom",
+      "symbol": "Symbole",
+      "factor": "Combien de {{base}} dans une unité ?",
+      "fractional": "Autoriser les décimales",
+      "decimals": "Décimales"
+    },
+    "form": {
+      "createTitle": "Nouvelle unité",
+      "createDescription": "Indiquez ce qu'elle mesure et sa taille. Elle pourra ensuite être liée à n'importe quel article.",
+      "create": "Ajouter l'unité",
+      "editTitle": "Modifier {{name}}",
+      "created": "{{name}} ajoutée.",
+      "saved": "{{name}} enregistrée.",
+      "categoryHint": "Ce que l'unité mesure.",
+      "categoryPlaceholder": "Choisir une catégorie",
+      "categoryBase": "unité de base",
+      "namePlaceholder": "ex. sac de 25 kg",
+      "factorHint": "Par rapport à l'unité de base de la catégorie.",
+      "thisUnit": "unité",
+      "fixedTitle": "{{category}} · 1 = {{factor}} {{base}}",
+      "fixedDescription": "La catégorie et la taille ne peuvent plus changer une fois l'unité créée.",
+      "fractionalOn": "Les quantités comme 2.5 sont autorisées.",
+      "fractionalOff": "Nombres entiers uniquement, comme 3 pièces.",
+      "decimalsHint": "{{example}} est enregistré comme {{rounded}}.",
+      "errors": {
+        "categoryRequired": "Choisissez une catégorie.",
+        "symbolRequired": "Saisissez un symbole."
+      }
+    }
+  },
+  "categories": {
+    "description": "Les types de mesure. Les unités d'une même catégorie se convertissent entre elles.",
+    "add": "Nouvelle catégorie",
+    "columns": {
+      "name": "Catégorie",
+      "base": "Unité de base",
+      "units": "Unités",
+      "status": "Statut"
+    },
+    "noBase": "Pas d'unité de base",
+    "unitCount_one": "{{count}} unité",
+    "unitCount_other": "{{count}} unités",
+    "unitCount_many": "{{count}} unités",
+    "filters": {
+      "dimension": "Filtrer par type",
+      "all": "Tous les types"
+    },
+    "empty": {
+      "title": "Aucune catégorie ici",
+      "description": "Ajoutez une catégorie pour regrouper vos propres unités."
+    },
+    "actions": {
+      "rename": "Renommer"
+    },
+    "systemReadOnly": "Catégorie système — lecture seule",
+    "fields": {
+      "name": "Nom",
+      "dimension": "Ce qu'elle mesure"
+    },
+    "form": {
+      "createTitle": "Nouvelle catégorie",
+      "createDescription": "Donnez-lui un nom et choisissez ce qu'elle mesure.",
+      "create": "Ajouter la catégorie",
+      "editTitle": "Renommer {{name}}",
+      "namePlaceholder": "ex. Emballages",
+      "kindFixed": "Mesure : {{kind}}. Cela ne peut pas changer.",
+      "created": "{{name}} ajoutée.",
+      "saved": "{{name}} enregistrée."
+    }
+  },
+  "toggle": {
+    "activate": "Activer",
+    "deactivate": "Désactiver",
+    "activated": "{{name}} est activée.",
+    "deactivated": "{{name}} est désactivée.",
+    "unit": {
+      "activateTitle": "Activer {{name}} ?",
+      "activateDescription": "Elle pourra de nouveau être choisie pour les articles et les unités.",
+      "deactivateTitle": "Désactiver {{name}} ?",
+      "deactivateDescription": "Elle reste sur les anciens enregistrements, mais ne peut plus être choisie pour de nouveaux articles ou unités."
+    },
+    "category": {
+      "activateTitle": "Activer {{name}} ?",
+      "activateDescription": "De nouvelles unités pourront de nouveau y être ajoutées.",
+      "deactivateTitle": "Désactiver {{name}} ?",
+      "deactivateDescription": "Ses unités restent telles quelles, mais aucune nouvelle unité ne peut y être ajoutée."
+    }
+  },
+  "itemUnits": {
+    "title": "Unités de cet article",
+    "description": "Les stocks sont tenus en {{base}}. Ajoutez les conditionnements que vous achetez et utilisez.",
+    "base": "Base",
+    "equalsBase": "= {{factor}} {{base}}",
+    "baseLine": "Unité de base — tous les stocks sont tenus dans cette unité",
+    "simpleLine": "1 {{unit}} = {{factor}} {{base}}",
+    "packLine": "1 {{unit}} = {{factor}} {{parent}} ({{total}} {{base}})",
+    "dualOn": "Aussi affichée en {{unit}}",
+    "actionsFor": "Actions pour {{unit}}",
+    "treeLabel": "Unités de {{item}}",
+    "empty": "Pas encore d'unités",
+    "onlyBaseHint": "Seulement l'unité de base pour l'instant. Ajoutez un carton ou un sac pour recevoir par conditionnement — la conversion en {{base}} est faite pour vous.",
+    "readOnly": "Vous pouvez voir les unités de cet article, mais pas les modifier.",
+    "actions": {
+      "changeBase": "Changer l'unité de base",
+      "revise": "Modifier le facteur",
+      "history": "Historique du facteur",
+      "dual": "Afficher en deux unités"
+    },
+    "add": {
+      "button": "Ajouter une unité",
+      "title": "Ajouter une unité à {{item}}",
+      "description": "Indiquez sa taille — les conversions sont faites pour vous.",
+      "submit": "Ajouter l'unité",
+      "mode": "Comment est-elle mesurée ?",
+      "simple": "Par rapport à l'unité de base",
+      "compound": "Dans une autre unité",
+      "simpleHint": "ex. 1 kg = 1000 g.",
+      "compoundHint": "ex. 1 carton = 10 boîtes — le total est calculé pour vous.",
+      "unit": "Unité",
+      "unitHint": "Les unités déjà ajoutées ne sont pas listées.",
+      "unitPlaceholder": "Choisir une unité",
+      "parent": "Dans quelle unité ?",
+      "parentHint": "Jusqu'à 5 niveaux.",
+      "parentPlaceholder": "Choisir une unité",
+      "factor": "Combien de {{reference}} dans 1 {{unit}} ?",
+      "thisUnit": "unité",
+      "roles": "Utilisée pour",
+      "rolesHint": "Là où cette unité est proposée.",
+      "saved": "{{unit}} ajoutée à {{item}}.",
+      "errors": {
+        "unitRequired": "Choisissez une unité.",
+        "parentRequired": "Choisissez l'unité qui la contient."
+      }
+    },
+    "changeBase": {
+      "title": "Changer l'unité de base de {{item}} ?",
+      "description": "Actuelle : {{unit}}. Tous les stocks de l'article sont tenus dans l'unité de base.",
+      "confirm": "Changer",
+      "success": "L'unité de base est maintenant {{unit}}.",
+      "newUnit": "Nouvelle unité de base",
+      "placeholder": "Choisir une unité",
+      "lockedTitle": "Verrouillé — cet article a déjà des mouvements",
+      "lockedDescription": "L'unité de base ne peut changer qu'avant le premier mouvement, pour que les stocks passés restent justes."
+    },
+    "revise": {
+      "title": "Modifier le facteur de {{unit}}",
+      "description": "Actuel : 1 {{unit}} = {{current}} {{base}}.",
+      "confirm": "Enregistrer",
+      "newFactor": "Nouveau : 1 {{unit}} = ? {{base}}",
+      "reason": "Pourquoi ?",
+      "reasonHint": "ex. le fournisseur a changé la taille du carton.",
+      "compoundNote": "Les unités contenues dans celle-ci sont aussi mises à jour.",
+      "same": "C'est déjà le facteur — rien n'a changé.",
+      "newVersion": "Enregistré. L'ancien facteur est conservé dans l'historique.",
+      "updated": "Facteur mis à jour.",
+      "errors": {
+        "reason": "Indiquez une raison (au moins 3 lettres)."
+      }
+    },
+    "history": {
+      "title": "Historique de {{unit}}",
+      "description": "Tous les facteurs que cette unité a eus pour l'article.",
+      "empty": "Pas encore de modifications",
+      "current": "En cours",
+      "since": "Depuis {{from}}",
+      "range": "{{from}} → {{to}}"
+    },
+    "dual": {
+      "title": "Afficher {{unit}} en deux unités",
+      "description": "Les quantités apparaissent aussi dans une seconde unité, ex. 2 kg / 2000 g.",
+      "toggle": "Afficher aussi {{unit}} dans une autre unité",
+      "unit": "Seconde unité",
+      "placeholder": "Choisir une unité",
+      "noOthers": "Ajoutez d'abord une autre unité à cet article.",
+      "example": "Les quantités s'afficheront ainsi : {{first}} / {{second}}.",
+      "saved": "Affichage enregistré."
+    }
+  },
+  "defaults": {
+    "title": "Unités par défaut",
+    "description": "Proposées pour l'achat, la sortie et la vente.",
+    "saved": "Unités par défaut enregistrées.",
+    "purchaseHint": "À la réception des livraisons.",
+    "issueHint": "Lors des sorties ou des pertes.",
+    "saleHint": "Lors de la vente.",
+    "none": "Aucune",
+    "baseFallback": "{{unit}} (base)"
+  },
+  "density": {
+    "title": "Densité",
+    "description": "Permet de convertir cet article entre poids et volume.",
+    "set": "Définir la densité",
+    "edit": "Modifier",
+    "none": "Non définie. Nécessaire pour passer du poids au volume (ex. huile en L ↔ kg).",
+    "value": "{{volume}} = {{mass}}",
+    "sources": {
+      "manual": "Saisie à la main",
+      "lab_measured": "Mesurée en laboratoire",
+      "supplier_provided": "Donnée par le fournisseur"
+    },
+    "sheetTitle": "Densité de {{item}}",
+    "sheetDescription": "Ce que pèse une unité de volume de cet article.",
+    "valueLabel": "Densité",
+    "valueHint": "ex. 0.92 — un litre d'huile d'olive pèse 0.92 kg.",
+    "mass": "Unité de poids",
+    "volume": "Unité de volume",
+    "pick": "Choisir",
+    "source": "Origine de la valeur",
+    "saved": "Densité enregistrée pour {{item}}.",
+    "errors": {
+      "massRequired": "Choisissez une unité de poids.",
+      "volumeRequired": "Choisissez une unité de volume."
+    }
+  },
+  "convert": {
+    "title": "Tester une conversion",
+    "description": "Convertie par le serveur, exactement comme pour les mouvements.",
+    "qty": "Quantité",
+    "from": "De",
+    "to": "Vers",
+    "swap": "Inverser les unités",
+    "enterQty": "Saisissez une quantité.",
+    "working": "Conversion…"
+  }
+}

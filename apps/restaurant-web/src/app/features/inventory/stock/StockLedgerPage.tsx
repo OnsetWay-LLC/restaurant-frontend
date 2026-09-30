@@ -10,6 +10,10 @@ import {
 } from "lucide-react";
 
 import {
+  Link,
+} from "react-router-dom";
+
+import {
   Can,
   useCan,
 } from "@onsetway/access-control";
@@ -22,6 +26,7 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  Badge,
   Button,
   ChoiceChip,
   Combobox,
@@ -119,9 +124,11 @@ function dayEnd(date: string): string | undefined {
  * - type chips (colour + icon per type), item,
  *   warehouse, date range — all in the URL;
  *   the header's branch narrows it too
- * - quantity with its sign, in the base unit
- * - item names from the balances list (the
- *   items API has no contract yet)
+ * - quantity with its sign, in the item's
+ *   base unit ("−10 kg"), and how it was
+ *   typed when that was another unit
+ * - item names from the items API (links to
+ *   the item page), else the balances list
  * - ⋯ Reverse (inv.movement.create): only on
  *   originals not reversed yet (§4.3)
  * - "New movement" (inv.movement.create)
@@ -318,11 +325,10 @@ export function StockLedgerPage() {
           id: "item",
           header: t("movements.columns.item"),
           cell: ({ row }) => (
-            <span className="font-semibold text-fg">
-              {lookups.itemName(
-                row.original.itemId,
-              )}
-            </span>
+            <ItemNameCell
+              itemId={row.original.itemId}
+              lookups={lookups}
+            />
           ),
         },
         {
@@ -352,8 +358,8 @@ export function StockLedgerPage() {
           ),
           cell: ({ row }) => (
             <SignedQty
-              value={row.original.qtySigned}
-              locale={locale}
+              movement={row.original}
+              lookups={lookups}
               muted={reversedIds.has(
                 row.original.id,
               )}
@@ -726,10 +732,8 @@ export function StockLedgerPage() {
                     </div>
                     <div className="flex shrink-0 items-start gap-2">
                       <SignedQty
-                        value={
-                          movement.qtySigned
-                        }
-                        locale={locale}
+                        movement={movement}
+                        lookups={lookups}
                         muted={reversedIds.has(
                           movement.id,
                         )}
@@ -782,6 +786,11 @@ export function StockLedgerPage() {
             reversing.warehouseId,
           )}
           locale={locale}
+          unit={lookups.unitShort(
+            lookups.itemById.get(
+              reversing.itemId,
+            )?.baseUomId,
+          )}
           onOpenChange={(open) => {
             if (!open) {
               setReversing(null);
@@ -803,16 +812,76 @@ export function StockLedgerPage() {
 }
 
 /*
- * +50 green (in), −10 amber (out), in the
- * base unit. Struck through once reversed.
+ * The item's name — a link to its page when
+ * items are readable, "Archived" when it is.
+ */
+function ItemNameCell({
+  itemId,
+  lookups,
+}: {
+  itemId: string;
+  lookups: ReturnType<typeof useInventoryLookups>;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  const item =
+    lookups.itemById.get(itemId);
+
+  const name =
+    lookups.itemName(itemId);
+
+  return (
+    <div className="flex min-w-0 flex-col items-start gap-1">
+      {lookups.canListItems && item ? (
+        <Link
+          to={`/inventory/items/${itemId}`}
+          className="
+            max-w-full
+            truncate
+            rounded-sm
+            font-semibold
+            text-fg
+            transition-colors
+            hover:text-brand-primary
+            focus-visible:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-focus-ring
+          "
+        >
+          {name}
+        </Link>
+      ) : (
+        <span className="truncate font-semibold text-fg">
+          {name}
+        </span>
+      )}
+      {item?.status === "archived" && (
+        <Badge>
+          {t("items.status.archived")}
+        </Badge>
+      )}
+    </div>
+  );
+}
+
+/*
+ * +50 kg green (in), −10 kg amber (out), in
+ * the item's base unit; when it was typed in
+ * another unit, that too ("as 2 cartons").
+ * Struck through once reversed.
  */
 function SignedQty({
-  value,
-  locale,
+  movement,
+  lookups,
   muted = false,
 }: {
-  value: string;
-  locale: string;
+  movement: Movement;
+  lookups: ReturnType<typeof useInventoryLookups>;
   muted?: boolean;
 }) {
   const {
@@ -821,6 +890,22 @@ function SignedQty({
     useTranslation(
       "restaurant/inventory",
     );
+
+  const value =
+    movement.qtySigned;
+
+  const locale =
+    lookups.locale;
+
+  const baseUomId =
+    lookups.itemById.get(
+      movement.itemId,
+    )?.baseUomId;
+
+  const typedOther =
+    Boolean(baseUomId) &&
+    movement.uomEnteredId !==
+      baseUomId;
 
   const qty =
     parseQty(value);
@@ -850,11 +935,23 @@ function SignedQty({
           {
             signed: true,
           },
-        )}
+        )}{" "}
+        <span className="type-body-sm font-semibold">
+          {lookups.unitShort(
+            baseUomId,
+          )}
+        </span>
       </p>
-      <p className="type-caption text-fg-muted">
-        {t("balances.baseUnit")}
-      </p>
+      {typedOther && (
+        <p className="type-caption text-fg-muted">
+          {t("movements.enteredAs", {
+            qty: lookups.qtyWithUnit(
+              movement.qtyEntered,
+              movement.uomEnteredId,
+            ),
+          })}
+        </p>
+      )}
     </div>
   );
 }

@@ -430,6 +430,9 @@ export function StockBalancesPage() {
               lookups.branchName
             }
             locale={lookups.locale}
+            unitShort={
+              lookups.unitShort
+            }
           />
         </div>
       </ListPageTemplate>
@@ -448,6 +451,9 @@ export function StockBalancesPage() {
           lookups.branchName
         }
         locale={lookups.locale}
+        unitShort={
+          lookups.unitShort
+        }
       />
 
       {movementOpen && (

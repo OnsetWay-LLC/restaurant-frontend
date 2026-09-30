@@ -17,7 +17,17 @@ import {
 
 import {
   INV,
+  UOM,
 } from "./inventory-permissions";
+
+import {
+  formatQty,
+  isolate,
+} from "./inventory-format";
+
+import {
+  useAllItems,
+} from "./items/items.queries";
 
 import {
   knownItemsFromBalances,
@@ -26,6 +36,21 @@ import {
 import {
   useAllBalances,
 } from "./stock/stock.queries";
+
+import type {
+  KnownItem,
+} from "./stock/stock.types";
+
+import {
+  categoryLabel,
+  unitLabel,
+  type UnitLabel,
+} from "./uom/uom-logic";
+
+import {
+  useAllCategories,
+  useAllUnits,
+} from "./uom/uom.queries";
 
 import {
   useWarehouses,
@@ -41,16 +66,21 @@ import {
  * - warehouses: GET /inventory/warehouses
  * - branches: the header's branch list
  *   (/organization/branches/accessible)
- * - items: the balances list (the items API
- *   has no contract yet — every item that
- *   moved is there, with its name)
+ * - items: GET /inventory/items
+ *   (inv.item.configure), else the balances
+ *   list (every item that moved is there)
+ * - units: GET /units-of-measure/units
+ *   (uom.unit.view) → "40 kg"; without it
+ *   quantities say "base unit"
  *
  * Each source loads only with its permission.
  */
 export function useInventoryLookups({
   withItems = true,
+  withUnits = true,
 }: {
   withItems?: boolean;
+  withUnits?: boolean;
 } = {}) {
   const {
     t,
@@ -58,6 +88,13 @@ export function useInventoryLookups({
   } =
     useTranslation(
       "restaurant/inventory",
+    );
+
+  const {
+    t: tUom,
+  } =
+    useTranslation(
+      "restaurant/uom",
     );
 
   const locale =
@@ -70,6 +107,15 @@ export function useInventoryLookups({
   const canViewBalances =
     useCan(INV.balanceView);
 
+  const canListItems =
+    useCan(INV.itemConfigure);
+
+  const canViewUnits =
+    useCan(UOM.unitView);
+
+  const canViewCategories =
+    useCan(UOM.categoryView);
+
   const warehousesQuery =
     useWarehouses(
       canViewWarehouses,
@@ -79,6 +125,24 @@ export function useInventoryLookups({
     useAllBalances(
       withItems &&
         canViewBalances,
+    );
+
+  const itemsQuery =
+    useAllItems(
+      withItems &&
+        canListItems,
+    );
+
+  const unitsQuery =
+    useAllUnits(
+      withUnits &&
+        canViewUnits,
+    );
+
+  const categoriesQuery =
+    useAllCategories(
+      withUnits &&
+        canViewCategories,
     );
 
   const {
@@ -92,14 +156,50 @@ export function useInventoryLookups({
       [warehousesQuery.data],
     );
 
+  /*
+   * Items API first; balances fill in when
+   * it isn't allowed (or hasn't loaded).
+   */
   const items =
-    useMemo(
-      () =>
-        knownItemsFromBalances(
+    useMemo<KnownItem[]>(
+      () => {
+        const byId =
+          new Map<string, KnownItem>();
+
+        for (const item of knownItemsFromBalances(
           balancesQuery.data ?? [],
           locale,
-        ),
-      [balancesQuery.data, locale],
+        )) {
+          byId.set(item.id, item);
+        }
+
+        for (const item of itemsQuery.data ?? []) {
+          byId.set(item.id, {
+            id: item.id,
+            name: item.name,
+            sku: item.sku,
+            baseUomId: item.baseUomId,
+            status: item.status,
+          });
+        }
+
+        return [...byId.values()].sort((a, b) =>
+          a.name.localeCompare(b.name, locale),
+        );
+      },
+      [balancesQuery.data, itemsQuery.data, locale],
+    );
+
+  const units =
+    useMemo(
+      () => unitsQuery.data ?? [],
+      [unitsQuery.data],
+    );
+
+  const categories =
+    useMemo(
+      () => categoriesQuery.data ?? [],
+      [categoriesQuery.data],
     );
 
   const warehouseById =
@@ -112,6 +212,18 @@ export function useInventoryLookups({
     useMemo(
       () => new Map(items.map((item) => [item.id, item])),
       [items],
+    );
+
+  const unitById =
+    useMemo(
+      () => new Map(units.map((unit) => [unit.id, unit])),
+      [units],
+    );
+
+  const categoryById =
+    useMemo(
+      () => new Map(categories.map((category) => [category.id, category])),
+      [categories],
     );
 
   const branchName =
@@ -140,17 +252,86 @@ export function useInventoryLookups({
       [itemById, t],
     );
 
+  /*
+   * Name + symbol of a unit, in the user's
+   * language for well-known system units.
+   * Unknown / not allowed → "base unit".
+   */
+  const unitOf =
+    useCallback(
+      (unitId: string | null | undefined): UnitLabel | null => {
+        const unit = unitId ? unitById.get(unitId) : undefined;
+
+        return unit ? unitLabel(unit, tUom) : null;
+      },
+      [unitById, tUom],
+    );
+
+  const unitShort =
+    useCallback(
+      (unitId: string | null | undefined) =>
+        unitOf(unitId)?.short ??
+        t("balances.baseUnit"),
+      [unitOf, t],
+    );
+
+  const unitName =
+    useCallback(
+      (unitId: string | null | undefined) =>
+        unitOf(unitId)?.name ??
+        t("balances.baseUnit"),
+      [unitOf, t],
+    );
+
+  /*
+   * "40 kg", "−2.5 L", "12 pcs" — kept whole
+   * inside right-to-left sentences.
+   */
+  const qtyWithUnit =
+    useCallback(
+      (
+        qty: string | number,
+        unitId: string | null | undefined,
+        options?: { signed?: boolean },
+      ) =>
+        isolate(
+          `${formatQty(qty, locale, options)} ${unitShort(unitId)}`,
+        ),
+      [locale, unitShort],
+    );
+
+  const categoryName =
+    useCallback(
+      (categoryId: string | null | undefined) => {
+        const category = categoryId ? categoryById.get(categoryId) : undefined;
+
+        return category ? categoryLabel(category, tUom) : "";
+      },
+      [categoryById, tUom],
+    );
+
   return {
     locale,
     warehouses,
     items,
+    units,
+    categories,
     balanceRows:
       balancesQuery.data ?? [],
     warehouseById,
     itemById,
+    unitById,
+    categoryById,
     branchName,
     warehouseName,
     itemName,
+    unitOf,
+    unitName,
+    unitShort,
+    qtyWithUnit,
+    categoryName,
+    canListItems,
+    canViewUnits,
     isLoading:
       warehousesQuery.isPending ||
       (withItems &&

@@ -159,14 +159,19 @@ export interface ItemBalance {
 }
 
 /*
- * An item we know about: every item with a
- * movement appears in the balances list with
- * its name (the items API has no contract
- * yet).
+ * An item we know about: from the items API
+ * (inv.item.configure) or, without it, from
+ * the balances list (every item that moved
+ * is there with its name).
  */
 export interface KnownItem {
   id: string;
   name: string;
   sku: string | null;
   baseUomId: string;
+
+  /*
+   * Only known from the items API.
+   */
+  status?: "active" | "archived";
 }

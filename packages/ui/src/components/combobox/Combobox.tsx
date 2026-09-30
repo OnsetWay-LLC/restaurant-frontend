@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useId,
   useMemo,
   useRef,
@@ -10,6 +11,7 @@ import {
 import {
   Check,
   ChevronDown,
+  Loader2,
 } from "lucide-react";
 
 import {
@@ -30,6 +32,19 @@ export interface ComboboxOption {
    * the English name…). Not shown.
    */
   keywords?: readonly string[];
+
+  /*
+   * Second, smaller line (a SKU, "kg ·
+   * Weight"…). Searchable too.
+   */
+  description?: string;
+
+  /*
+   * Options that share a group are listed
+   * under one small heading (keep them next
+   * to each other).
+   */
+  group?: string;
 
   disabled?: boolean;
 }
@@ -58,6 +73,27 @@ export interface ComboboxProps {
   disabled?: boolean;
 
   onBlur?: () => void;
+
+  /*
+   * Server search: called as people type
+   * (debounce it on your side). The options
+   * you pass back are shown as they are —
+   * no second filter in the browser.
+   */
+  onQueryChange?: (query: string) => void;
+
+  /*
+   * Server search in progress.
+   */
+  isLoading?: boolean;
+
+  loadingLabel?: ReactNode;
+
+  /*
+   * Text for the chosen value when it is not
+   * in `options` (server search moved on).
+   */
+  selectedLabel?: string;
 
   "aria-label"?: string;
 
@@ -107,7 +143,7 @@ export function filterComboboxOptions(
   }
 
   return options.filter((option) =>
-    [option.label, ...(option.keywords ?? [])].some((text) =>
+    [option.label, option.description ?? "", ...(option.keywords ?? [])].some((text) =>
       normalize(text).includes(needle),
     ),
   );
@@ -139,10 +175,16 @@ export function Combobox({
   isInvalid = false,
   disabled = false,
   onBlur,
+  onQueryChange,
+  isLoading = false,
+  loadingLabel,
+  selectedLabel,
   "aria-label": ariaLabel,
   "aria-describedby": ariaDescribedBy,
   className,
 }: ComboboxProps) {
+  const isRemote = onQueryChange !== undefined;
+
   const generatedId = useId();
   const inputId = id ?? `${generatedId}-input`;
   const listId = `${generatedId}-list`;
@@ -156,17 +198,28 @@ export function Combobox({
 
   const selected = options.find((option) => option.value === value);
 
+  const selectedText = selected?.label ?? (value ? selectedLabel : undefined);
+
   const matches = useMemo(
-    () => filterComboboxOptions(options, query).slice(0, MAX_VISIBLE),
-    [options, query],
+    () =>
+      (isRemote ? [...options] : filterComboboxOptions(options, query)).slice(
+        0,
+        MAX_VISIBLE,
+      ),
+    [options, query, isRemote],
   );
+
+  function changeQuery(next: string) {
+    setQuery(next);
+    onQueryChange?.(next);
+  }
 
   function openList() {
     if (disabled || open) {
       return;
     }
 
-    setQuery("");
+    changeQuery("");
     setOpen(true);
 
     const index = options.findIndex((option) => option.value === value);
@@ -180,6 +233,18 @@ export function Combobox({
     setOpen(false);
     setQuery("");
   }
+
+  /*
+   * Where a group heading goes: before the
+   * first option of each new group.
+   */
+  const headingBefore = new Set(
+    matches
+      .map((option, index) =>
+        option.group && option.group !== matches[index - 1]?.group ? index : -1,
+      )
+      .filter((index) => index >= 0),
+  );
 
   function scrollToActive(index: number) {
     listRef.current
@@ -272,14 +337,14 @@ export function Combobox({
           activeOption ? `${listId}-${activeOption.value}` : undefined
         }
         disabled={disabled}
-        placeholder={open ? (selected?.label ?? placeholder) : placeholder}
-        value={open ? query : (selected?.label ?? "")}
+        placeholder={open ? (selectedText ?? placeholder) : placeholder}
+        value={open ? query : (selectedText ?? "")}
         onChange={(event) => {
           if (!open) {
             setOpen(true);
           }
 
-          setQuery(event.target.value);
+          changeQuery(event.target.value);
           setActive(0);
         }}
         onClick={openList}
@@ -342,7 +407,18 @@ export function Combobox({
            */
           onMouseDown={(event) => event.preventDefault()}
         >
-          {matches.length === 0 ? (
+          {isLoading && matches.length === 0 ? (
+            <li
+              role="presentation"
+              className="flex items-center gap-2 px-3 py-2 type-body-sm text-fg-muted"
+            >
+              <Loader2
+                aria-hidden="true"
+                className="size-4 animate-spin"
+              />
+              {loadingLabel}
+            </li>
+          ) : matches.length === 0 ? (
             <li
               role="presentation"
               className="px-3 py-2 type-body-sm text-fg-muted"
@@ -354,44 +430,84 @@ export function Combobox({
               const isSelected = option.value === value;
 
               return (
-                <li
-                  key={option.value}
-                  id={`${listId}-${option.value}`}
-                  role="option"
-                  data-index={index}
-                  aria-selected={isSelected}
-                  aria-disabled={option.disabled || undefined}
-                  onMouseEnter={() => setActive(index)}
-                  onClick={() => pick(option)}
-                  className={cn(
-                    `
-                      relative
-                      flex
-                      cursor-pointer
-                      select-none
-                      items-center
-                      rounded-button
-                      py-2
-                      ps-3
-                      pe-9
-                      type-body-sm
-                    `,
-                    index === active && "bg-surface-muted",
-                    isSelected && "font-medium text-brand-primary",
-                    option.disabled && "pointer-events-none opacity-50",
+                <Fragment key={option.value}>
+                  {headingBefore.has(index) && (
+                    <li
+                      role="presentation"
+                      className="
+                        px-3
+                        pb-1
+                        pt-2.5
+                        type-caption
+                        font-semibold
+                        uppercase
+                        tracking-wider
+                        text-fg-muted
+                        first:pt-1
+                      "
+                    >
+                      {option.group}
+                    </li>
                   )}
-                >
-                  <span className="truncate">{option.label}</span>
 
-                  {isSelected && (
-                    <Check
-                      aria-hidden="true"
-                      className="absolute end-3 size-4"
-                    />
-                  )}
-                </li>
+                  <li
+                    id={`${listId}-${option.value}`}
+                    role="option"
+                    data-index={index}
+                    aria-selected={isSelected}
+                    aria-disabled={option.disabled || undefined}
+                    onMouseEnter={() => setActive(index)}
+                    onClick={() => pick(option)}
+                    className={cn(
+                      `
+                        relative
+                        flex
+                        cursor-pointer
+                        select-none
+                        flex-col
+                        justify-center
+                        rounded-button
+                        py-2
+                        ps-3
+                        pe-9
+                        type-body-sm
+                      `,
+                      index === active && "bg-surface-muted",
+                      isSelected && "font-medium text-brand-primary",
+                      option.disabled && "pointer-events-none opacity-50",
+                    )}
+                  >
+                    <span className="truncate">{option.label}</span>
+
+                    {option.description && (
+                      <span className="truncate type-caption font-normal text-fg-muted">
+                        {option.description}
+                      </span>
+                    )}
+
+                    {isSelected && (
+                      <Check
+                        aria-hidden="true"
+                        className="absolute end-3 top-1/2 size-4 -translate-y-1/2"
+                      />
+                    )}
+                  </li>
+                </Fragment>
               );
             })
+          )}
+
+          {isLoading && matches.length > 0 && (
+            <li
+              role="presentation"
+              className="flex items-center gap-2 px-3 py-1.5 type-caption text-fg-muted"
+            >
+              <Loader2
+                aria-hidden="true"
+                className="size-3.5 animate-spin"
+              />
+              {loadingLabel}
+            </li>
           )}
         </ul>
       )}

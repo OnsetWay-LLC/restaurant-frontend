@@ -1,6 +1,14 @@
 import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
+import {
   ArrowRight,
   Info,
+  Scale,
   TriangleAlert,
 } from "lucide-react";
 
@@ -8,6 +16,10 @@ import {
   Controller,
   useWatch,
 } from "react-hook-form";
+
+import {
+  useCan,
+} from "@onsetway/access-control";
 
 import {
   i18n,
@@ -20,7 +32,9 @@ import {
   InfoBanner,
   Input,
   SegmentedControl,
+  Select,
   SelectableCardGroup,
+  Spinner,
   toast,
 } from "@onsetway/ui";
 
@@ -28,6 +42,10 @@ import {
   shouldKeepIdempotencyKey,
   useIdempotencyKey,
 } from "../../../../lib/idempotency";
+
+import {
+  useDebouncedValue,
+} from "../../../../lib/use-debounced-value";
 
 import {
   useServerForm,
@@ -47,7 +65,34 @@ import {
 
 import {
   formatQty,
+  isolate,
+  parseQty,
+  readQtyInput,
 } from "../../inventory-format";
+
+import {
+  UOM,
+} from "../../inventory-permissions";
+
+import {
+  ItemPicker,
+} from "../../items/components/ItemPicker";
+
+import {
+  useItem,
+} from "../../items/items.queries";
+
+import {
+  checkQtyForUnit,
+  currentLinks,
+  qtyRuleOf,
+  suggestedUnitFor,
+} from "../../uom/uom-logic";
+
+import {
+  useConversion,
+  useItemUnits,
+} from "../../uom/uom.queries";
 
 import {
   useInventoryLookups,
@@ -68,6 +113,7 @@ import {
 
 import {
   CREATABLE_MOVEMENT_TYPES,
+  type KnownItem,
 } from "../stock.types";
 
 /*
@@ -84,18 +130,22 @@ import {
  * adjustment (+ or −). Transfer / count are
  * not creatable yet (§3).
  *
- * ⚠️ Partial for now: the items and units
- * APIs have no contract, so
- * - items come from the balances list (only
- *   items that already moved), and
- * - the quantity is in the item's base unit
- *   (uom_id = base_uom_id).
- * The banner says so.
- *
- * Live preview: on hand now → after this
- * movement (from the balances we have; the
- * server still has the final word:
- * INSUFFICIENT_STOCK).
+ * 1. Item — any active item, searched on the
+ *    server (Items §3). Without
+ *    inv.item.configure: items that already
+ *    moved (a banner says so).
+ * 2. Unit — the units linked to the item
+ *    (UOM §6); the suggested one follows the
+ *    type (receive → purchase unit, issue /
+ *    waste → issue unit, else base). Whole
+ *    numbers only when the unit says so
+ *    (§17).
+ * 3. "2 cartons = 50 kg" — converted by the
+ *    server (POST /units-of-measure/convert,
+ *    §11), never here.
+ * 4. On hand now → after, in the base unit
+ *    (the server has the final word:
+ *    INSUFFICIENT_STOCK).
  *
  * Mounted per opening.
  */
@@ -119,6 +169,12 @@ export function MovementSheet({
   const lookups =
     useInventoryLookups();
 
+  const canViewItemUnits =
+    useCan(UOM.itemUnitView);
+
+  const canConvert =
+    useCan(UOM.convertView);
+
   const createMovement =
     useCreateMovement();
 
@@ -127,6 +183,56 @@ export function MovementSheet({
     renew: renewIdempotencyKey,
   } =
     useIdempotencyKey();
+
+  /*
+   * The item people chose (kept while the
+   * search list changes). undefined = not
+   * chosen yet → the default, if any.
+   */
+  const [
+    chosenItem,
+    setPickedItem,
+  ] =
+    useState<KnownItem | null | undefined>(
+      undefined,
+    );
+
+  /*
+   * Opened from an item page: load it when
+   * the lookups don't have it.
+   */
+  const knownDefault =
+    defaults.itemId
+      ? lookups.itemById.get(
+          defaults.itemId,
+        )
+      : undefined;
+
+  const defaultItemQuery =
+    useItem(
+      defaults.itemId ?? null,
+      lookups.canListItems &&
+        !knownDefault,
+    );
+
+  const defaultItem: KnownItem | null =
+    knownDefault ??
+    (defaultItemQuery.data
+      ? {
+          id: defaultItemQuery.data.id,
+          name: defaultItemQuery.data.name,
+          sku: defaultItemQuery.data.sku,
+          baseUomId:
+            defaultItemQuery.data.baseUomId,
+          status:
+            defaultItemQuery.data.status,
+        }
+      : null);
+
+  const pickedItem =
+    chosenItem === undefined
+      ? defaultItem
+      : chosenItem;
 
   const {
     form,
@@ -142,6 +248,8 @@ export function MovementSheet({
           defaults.itemId ?? "",
         warehouseId:
           defaults.warehouseId ?? "",
+        uomId:
+          knownDefault?.baseUomId ?? "",
       },
       fieldCodes: {
         WAREHOUSE_FROZEN:
@@ -154,6 +262,12 @@ export function MovementSheet({
           "itemId",
         ZERO_QUANTITY_MOVEMENT:
           "qty",
+        QTY_FRACTION_ON_INDIVISIBLE_UNIT:
+          "qty",
+        INCOMPATIBLE_UOM:
+          "uomId",
+        UNIT_INACTIVE:
+          "uomId",
       },
     });
 
@@ -171,10 +285,201 @@ export function MovementSheet({
     }) as MovementFormValues;
 
   const item =
-    lookups.itemById.get(
-      values.itemId,
+    pickedItem &&
+    pickedItem.id ===
+      values.itemId
+      ? pickedItem
+      : null;
+
+  /*
+   * ---------- units of this item ----------
+   */
+  const linksQuery =
+    useItemUnits(
+      item?.id ?? null,
+      canViewItemUnits,
     );
 
+  const links =
+    useMemo(
+      () =>
+        currentLinks(
+          linksQuery.data ?? [],
+        ),
+      [linksQuery.data],
+    );
+
+  const unitOptions =
+    useMemo(
+      () => {
+        if (!item) {
+          return [];
+        }
+
+        const baseShort =
+          lookups.unitShort(
+            item.baseUomId,
+          );
+
+        const fromLinks =
+          links.map(
+            (link) => {
+              const name =
+                lookups.unitName(
+                  link.unitId,
+                );
+
+              const isBase =
+                link.unitId ===
+                item.baseUomId;
+
+              return {
+                value: link.unitId,
+                label: isBase
+                  ? t("movements.form.unitBase", {
+                      name,
+                    })
+                  : t("movements.form.unitOption", {
+                      name: isolate(name),
+                      factor: formatQty(
+                        link.factorToBase,
+                        lookups.locale,
+                      ),
+                      base: isolate(baseShort),
+                    }),
+              };
+            },
+          );
+
+        return fromLinks.some(
+          (option) =>
+            option.value ===
+            item.baseUomId,
+        )
+          ? fromLinks
+          : [
+              {
+                value: item.baseUomId,
+                label: t("movements.form.unitBase", {
+                  name: lookups.unitName(
+                    item.baseUomId,
+                  ),
+                }),
+              },
+              ...fromLinks,
+            ];
+      },
+      [item, links, lookups, t],
+    );
+
+  /*
+   * The suggested unit follows the item and
+   * the type — until people pick one.
+   */
+  const unitTouched =
+    useRef(false);
+
+  useEffect(() => {
+    if (
+      !item ||
+      unitTouched.current
+    ) {
+      return;
+    }
+
+    const suggested =
+      suggestedUnitFor(
+        values.type,
+        links,
+        item.baseUomId,
+      );
+
+    if (
+      suggested !==
+      form.getValues("uomId")
+    ) {
+      form.setValue(
+        "uomId",
+        suggested,
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item?.id, values.type, links]);
+
+  const unit =
+    lookups.unitById.get(
+      values.uomId,
+    );
+
+  const rule =
+    qtyRuleOf(unit);
+
+  const ruleError =
+    checkQtyForUnit(
+      values.qty ?? "",
+      rule,
+    );
+
+  /*
+   * ---------- conversion (server) ----------
+   */
+  const typedQty =
+    readQtyInput(
+      values.qty ?? "",
+    );
+
+  const needsConversion =
+    Boolean(item) &&
+    Boolean(values.uomId) &&
+    values.uomId !==
+      item?.baseUomId;
+
+  const conversionBody =
+    useDebouncedValue(
+      needsConversion &&
+        item &&
+        typedQty &&
+        !ruleError
+        ? {
+            item_id: item.id,
+            from_unit_id:
+              values.uomId,
+            to_unit_id:
+              item.baseUomId,
+            qty: typedQty,
+          }
+        : null,
+      300,
+    );
+
+  const conversion =
+    useConversion(
+      conversionBody,
+      canConvert,
+    );
+
+  const conversionReady =
+    Boolean(conversionBody) &&
+    conversionBody?.from_unit_id ===
+      values.uomId &&
+    conversionBody?.qty ===
+      typedQty &&
+    conversion.isSuccess &&
+    !conversion.isPlaceholderData;
+
+  const baseQty =
+    !needsConversion
+      ? (typedQty ?? 0)
+      : conversionReady
+        ? Number(
+            conversion.data
+              ?.qty_converted,
+          )
+        : null;
+
+  /*
+   * ---------- preview ----------
+   */
   const warehouse =
     lookups.warehouseById.get(
       values.warehouseId,
@@ -190,30 +495,68 @@ export function MovementSheet({
       : null;
 
   const change =
-    signedChange(values);
+    baseQty === null
+      ? null
+      : signedChange(
+          values,
+          baseQty,
+        );
 
   const after =
-    now !== null
+    now !== null &&
+    change !== null
       ? now + change
       : null;
 
+  const baseShort =
+    item
+      ? lookups.unitShort(
+          item.baseUomId,
+        )
+      : "";
+
   const onSubmit =
     submit(
-      async (form) => {
-        const selected =
-          lookups.itemById.get(
-            form.itemId,
+      async (form_) => {
+        if (!item) {
+          return;
+        }
+
+        const unitRule =
+          qtyRuleOf(
+            lookups.unitById.get(
+              form_.uomId,
+            ),
           );
 
-        if (!selected) {
+        const problem =
+          checkQtyForUnit(
+            form_.qty,
+            unitRule,
+          );
+
+        if (problem) {
+          form.setError(
+            "qty",
+            {
+              type: "server",
+              message: t(problem, {
+                count:
+                  unitRule.decimals,
+              }),
+            },
+            {
+              shouldFocus: true,
+            },
+          );
+
           return;
         }
 
         try {
           await createMovement.mutateAsync({
             body: toCreateMovementRequest(
-              form,
-              selected,
+              form_,
             ),
             idempotencyKey,
           });
@@ -232,9 +575,9 @@ export function MovementSheet({
         toast.success(
           t("movements.form.saved", {
             type: t(
-              `movements.types.${form.type}.label`,
+              `movements.types.${form_.type}.label`,
             ),
-            item: selected.name,
+            item: item.name,
           }),
         );
 
@@ -259,16 +602,18 @@ export function MovementSheet({
       onSubmit={onSubmit}
       size="md"
     >
-      <InfoBanner
-        tone="info"
-        icon={<Info />}
-        title={t(
-          "movements.form.partial.title",
-        )}
-        description={t(
-          "movements.form.partial.description",
-        )}
-      />
+      {!lookups.canListItems && (
+        <InfoBanner
+          tone="info"
+          icon={<Info />}
+          title={t(
+            "movements.form.partial.title",
+          )}
+          description={t(
+            "movements.form.partial.description",
+          )}
+        />
+      )}
 
       <Controller
         control={form.control}
@@ -371,26 +716,27 @@ export function MovementSheet({
               t,
             )}
           >
-            <Combobox
-              options={lookups.items.map(
-                (option) => ({
-                  value: option.id,
-                  label: option.name,
-                  keywords: option.sku
-                    ? [option.sku]
-                    : [],
-                }),
-              )}
+            <ItemPicker
+              id="movement-item"
               value={field.value}
-              onValueChange={
-                field.onChange
-              }
+              selected={item}
+              onSelect={(next) => {
+                setPickedItem(next);
+                unitTouched.current = false;
+                field.onChange(
+                  next?.id ?? "",
+                );
+                form.setValue(
+                  "uomId",
+                  next?.baseUomId ?? "",
+                );
+              }}
               onBlur={field.onBlur}
+              isInvalid={Boolean(
+                errors.itemId,
+              )}
               placeholder={t(
                 "movements.form.itemPlaceholder",
-              )}
-              emptyLabel={t(
-                "movements.form.noItems",
               )}
             />
           </FormField>
@@ -415,124 +761,210 @@ export function MovementSheet({
               t,
             )}
           >
-            <Combobox
-              options={lookups.warehouses.map(
-                (option) => ({
-                  value: option.id,
-                  label:
-                    option.status ===
-                    "frozen"
-                      ? t(
-                          "movements.form.frozenOption",
-                          {
-                            name: option.name,
-                          },
-                        )
-                      : option.name,
-                  disabled:
-                    option.status ===
-                    "frozen",
-                }),
-              )}
+            <WarehouseCombobox
               value={field.value}
-              onValueChange={
-                field.onChange
-              }
+              onChange={field.onChange}
               onBlur={field.onBlur}
-              placeholder={t(
-                "movements.form.warehousePlaceholder",
-              )}
-              emptyLabel={t(
-                "common.noMatches",
-              )}
+              lookups={lookups}
             />
           </FormField>
         )}
       />
 
-      <FormField
-        id="movement-qty"
-        label={t("movements.form.qty")}
-        required
-        description={t(
-          "movements.form.qtyHint",
-        )}
-        error={fieldErrorText(
-          errors.qty,
-          t,
-        )}
-      >
-        <Input
+      {/* Quantity + unit */}
+      <div className="grid gap-3 sm:grid-cols-[1fr_minmax(0,13rem)]">
+        <FormField
           id="movement-qty"
-          inputMode="decimal"
-          autoComplete="off"
-          dir="ltr"
-          placeholder="0"
-          className="text-lg font-semibold tabular-nums"
-          {...form.register("qty")}
-        />
-      </FormField>
+          label={t("movements.form.qty")}
+          required
+          description={
+            ruleError || errors.qty
+              ? undefined
+              : rule.whole
+                ? t("movements.form.qtyHintWhole")
+                : t("movements.form.qtyHintDecimals", {
+                    count: rule.decimals,
+                  })
+          }
+          error={
+            fieldErrorText(
+              errors.qty,
+              t,
+            ) ??
+            (ruleError
+              ? t(ruleError, {
+                  count: rule.decimals,
+                })
+              : undefined)
+          }
+        >
+          <Input
+            id="movement-qty"
+            inputMode={
+              rule.whole
+                ? "numeric"
+                : "decimal"
+            }
+            autoComplete="off"
+            dir="ltr"
+            placeholder="0"
+            className="text-lg font-semibold tabular-nums"
+            {...form.register("qty")}
+          />
+        </FormField>
 
-      {/* Live preview: now → after */}
-      {now !== null &&
-        after !== null && (
+        <Controller
+          control={form.control}
+          name="uomId"
+          render={({ field }) => (
+            <FormField
+              id="movement-unit"
+              label={t("movements.form.unit")}
+              required
+              error={fieldErrorText(
+                errors.uomId,
+                t,
+              )}
+            >
+              <Select
+                aria-label={t(
+                  "movements.form.unit",
+                )}
+                dir={i18n.dir()}
+                disabled={!item}
+                value={
+                  field.value ||
+                  undefined
+                }
+                onValueChange={(next) => {
+                  unitTouched.current = true;
+                  field.onChange(next);
+                }}
+                placeholder={t(
+                  "movements.form.unitPlaceholder",
+                )}
+                isInvalid={Boolean(
+                  errors.uomId,
+                )}
+                options={unitOptions}
+              />
+            </FormField>
+          )}
+        />
+      </div>
+
+      {/* "2 cartons = 50 kg" */}
+      {needsConversion &&
+        typedQty !== null &&
+        !ruleError && (
           <div
             aria-live="polite"
-            className={`
-              rounded-card
-              border
-              p-4
-              ${
-                after < 0
-                  ? "border-danger/30 bg-danger/10"
-                  : "border-border bg-surface-muted/60"
-              }
-            `}
+            className="flex items-center gap-2.5 rounded-card border border-brand-primary/25 bg-brand-soft px-4 py-3"
           >
-            <p className="mb-2 type-caption font-semibold uppercase tracking-wider text-fg-muted">
-              {t("movements.form.preview", {
-                warehouse:
-                  warehouse?.name,
-              })}
-            </p>
-            <div className="flex items-center gap-3">
-              <span className="text-2xl font-bold tabular-nums text-fg">
-                {formatQty(
-                  now,
-                  lookups.locale,
-                )}
-              </span>
-              <ArrowRight
-                aria-hidden="true"
-                className="size-5 text-fg-muted rtl:rotate-180"
-              />
-              <span
-                className={`
-                  text-2xl
-                  font-bold
-                  tabular-nums
-                  ${
-                    after < 0
+            <Scale
+              aria-hidden="true"
+              className="size-4 shrink-0 text-brand-primary"
+            />
+            {!canConvert ? (
+              <p className="type-body-sm text-fg-secondary">
+                {t("movements.form.noConvert")}
+              </p>
+            ) : conversionReady &&
+              baseQty !== null ? (
+              <p className="type-body-sm text-fg">
+                {t("movements.form.converted", {
+                  typed: lookups.qtyWithUnit(
+                    typedQty,
+                    values.uomId,
+                  ),
+                  base: lookups.qtyWithUnit(
+                    baseQty,
+                    item?.baseUomId,
+                  ),
+                })}
+              </p>
+            ) : conversion.isError &&
+              !conversion.isFetching ? (
+              <p className="type-body-sm text-danger">
+                {t("movements.form.convertFailed")}
+              </p>
+            ) : (
+              <p className="flex items-center gap-2 type-body-sm text-fg-secondary">
+                <Spinner
+                  size="sm"
+                  label={t("movements.form.converting")}
+                />
+                {t("movements.form.converting")}
+              </p>
+            )}
+          </div>
+        )}
+
+      {/* Live preview: now → after */}
+      {now !== null && (
+        <div
+          aria-live="polite"
+          className={`
+            rounded-card
+            border
+            p-4
+            ${
+              after !== null &&
+              after < 0
+                ? "border-danger/30 bg-danger/10"
+                : "border-border bg-surface-muted/60"
+            }
+          `}
+        >
+          <p className="mb-2 type-caption font-semibold uppercase tracking-wider text-fg-muted">
+            {t("movements.form.preview", {
+              warehouse:
+                warehouse?.name,
+            })}
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-2xl font-bold tabular-nums text-fg">
+              {formatQty(
+                now,
+                lookups.locale,
+              )}
+            </span>
+            <ArrowRight
+              aria-hidden="true"
+              className="size-5 text-fg-muted rtl:rotate-180"
+            />
+            <span
+              className={`
+                text-2xl
+                font-bold
+                tabular-nums
+                ${
+                  after === null
+                    ? "text-fg-muted"
+                    : after < 0
                       ? "text-danger"
-                      : change > 0
+                      : (change ?? 0) > 0
                         ? "text-success"
-                        : change < 0
+                        : (change ?? 0) < 0
                           ? "text-warning"
                           : "text-fg"
-                  }
-                `}
-              >
-                {formatQty(
-                  after,
-                  lookups.locale,
-                )}
-              </span>
-              <span className="type-caption text-fg-muted">
-                {t("balances.baseUnit")}
-              </span>
-            </div>
+                }
+              `}
+            >
+              {after === null
+                ? "…"
+                : formatQty(
+                    after,
+                    lookups.locale,
+                  )}
+            </span>
+            <span className="type-body-sm font-medium text-fg-secondary">
+              {baseShort}
+            </span>
+          </div>
 
-            {after < 0 && (
+          {after !== null &&
+            after < 0 && (
               <p className="mt-2 flex items-center gap-1.5 type-body-sm font-medium text-danger">
                 <TriangleAlert
                   aria-hidden="true"
@@ -541,16 +973,85 @@ export function MovementSheet({
                 {t(
                   "movements.form.notEnough",
                   {
-                    available: formatQty(
-                      now,
-                      lookups.locale,
+                    available: isolate(
+                      `${formatQty(
+                        now,
+                        lookups.locale,
+                      )} ${baseShort}`,
                     ),
                   },
                 )}
               </p>
             )}
-          </div>
-        )}
+
+          {parseQty(now) <= 0 &&
+            values.type === "receive" && (
+              <p className="mt-2 type-caption text-fg-muted">
+                {t("movements.form.firstReceipt")}
+              </p>
+            )}
+        </div>
+      )}
     </FormSheet>
+  );
+}
+
+/*
+ * Warehouses; frozen ones are shown but
+ * can't be picked.
+ */
+function WarehouseCombobox({
+  value,
+  onChange,
+  onBlur,
+  lookups,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  onBlur: () => void;
+  lookups: ReturnType<typeof useInventoryLookups>;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  return (
+    <Combobox
+      id="movement-warehouse"
+      value={value}
+      onValueChange={onChange}
+      onBlur={onBlur}
+      options={lookups.warehouses.map(
+        (option) => ({
+          value: option.id,
+          label:
+            option.status ===
+            "frozen"
+              ? t(
+                  "movements.form.frozenOption",
+                  {
+                    name: option.name,
+                  },
+                )
+              : option.name,
+          description:
+            lookups.branchName(
+              option.branchId,
+            ),
+          disabled:
+            option.status ===
+            "frozen",
+        }),
+      )}
+      placeholder={t(
+        "movements.form.warehousePlaceholder",
+      )}
+      emptyLabel={t(
+        "common.noMatches",
+      )}
+    />
   );
 }

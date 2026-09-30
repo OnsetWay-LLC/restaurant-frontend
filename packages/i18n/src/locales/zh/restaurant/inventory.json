@@ -187,6 +187,7 @@
     "description": "每个物品在每个仓库中的数量。",
     "baseUnit": "基本单位",
     "outOfStock": "缺货",
+    "outOfStockUnit": "缺货 · {{unit}}",
     "openItem": "打开 {{name}} 的余额",
     "columns": {
       "item": "物品",
@@ -223,6 +224,7 @@
     "add": "新建变动",
     "reversal": "更正",
     "wasReversed": "已冲销",
+    "enteredAs": "输入为 {{qty}}",
     "types": {
       "receive": {
         "label": "入库",
@@ -283,7 +285,7 @@
       "saved": "已为 {{item}} 保存{{type}}。",
       "partial": {
         "title": "仅限有变动记录的物品",
-        "description": "在物品列表接入之前，你可以选择已有变动的物品，并以其基本单位输入数量。"
+        "description": "你的角色无法打开物品列表，因此只显示已有变动的物品。如需记录全新物品，请申请物品权限。"
       },
       "type": "发生了什么？",
       "adjustment": "调整方向",
@@ -298,16 +300,185 @@
       "warehousePlaceholder": "选择仓库",
       "frozenOption": "{{name}}——已冻结",
       "qty": "数量",
-      "qtyHint": "以物品的基本单位计，最多 4 位小数。",
+      "qtyHintWhole": "此单位只能输入整数。",
+      "qtyHintDecimals_zero": "此单位只能输入整数。",
+      "qtyHintDecimals_one": "最多 {{count}} 位小数。",
+      "qtyHintDecimals_other": "最多 {{count}} 位小数。",
+      "unit": "单位",
+      "unitPlaceholder": "选择单位",
+      "unitBase": "{{name}}（基本单位）",
+      "unitOption": "{{name}}（= {{factor}} {{base}}）",
+      "converted": "{{typed}} = {{base}}",
+      "converting": "正在换算…",
+      "convertFailed": "无法换算此数量，请检查单位。",
+      "noConvert": "保存时会换算为基本单位。",
+      "firstReceipt": "这里还没有该物品——这是它的第一次到货。",
       "preview": "{{warehouse}} · 现在 → 之后",
       "notEnough": "该仓库仅有 {{available}}。",
       "errors": {
         "itemRequired": "请选择物品。",
         "warehouseRequired": "请选择仓库。",
+        "unitRequired": "请选择单位。",
         "qtyRequired": "请输入数量。",
         "qtyInvalid": "请输入数字（最多 4 位小数）。",
-        "qtyZero": "数量不能为零。"
+        "qtyZero": "数量不能为零。",
+        "wholeOnly": "此单位只能输入整数。",
+        "tooManyDecimals_zero": "此单位只能输入整数。",
+        "tooManyDecimals_one": "此单位最多使用 {{count}} 位小数。",
+        "tooManyDecimals_other": "此单位最多使用 {{count}} 位小数。"
       }
+    }
+  },
+  "items": {
+    "title": "物品",
+    "description": "你库存的所有东西：编码、基本单位，以及是否仍在使用。",
+    "add": "新建物品",
+    "search": "按名称或 SKU 搜索",
+    "statusFilter": "按状态筛选",
+    "statusTabs": {
+      "active": "启用",
+      "archived": "已归档"
+    },
+    "status": {
+      "active": "启用",
+      "archived": "已归档"
+    },
+    "columns": {
+      "item": "物品",
+      "baseUnit": "基本单位",
+      "scope": "使用范围",
+      "status": "状态",
+      "updated": "最近更改"
+    },
+    "summary": {
+      "active": "启用的物品",
+      "archived": "已归档",
+      "total": "全部物品"
+    },
+    "empty": {
+      "title": "还没有物品",
+      "description": "添加你库存的东西——面粉、橄榄油、鸡蛋——然后记录第一次到货。"
+    },
+    "actions": {
+      "open": "打开",
+      "move": "记录变动",
+      "units": "单位",
+      "edit": "编辑",
+      "archive": "归档",
+      "restore": "恢复"
+    },
+    "picker": {
+      "searching": "正在搜索…",
+      "noMatches": "没有匹配的启用物品"
+    },
+    "fields": {
+      "name": "物品名称",
+      "sku": "SKU",
+      "baseUnit": "基本单位",
+      "scope": "使用范围",
+      "branch": "门店",
+      "costing": "计价方式",
+      "onHand": "现有数量",
+      "batches": "批次与保质期",
+      "createdAt": "创建时间",
+      "updatedAt": "最近更新"
+    },
+    "scope": {
+      "restaurant": {
+        "label": "整个餐厅",
+        "description": "每个门店都可以存放和使用。"
+      },
+      "branch": {
+        "label": "单个门店",
+        "description": "只有一个门店使用。"
+      }
+    },
+    "costing": {
+      "weighted_average": "每个单位按你现有库存的平均成本计价。",
+      "fifo": "先入库的先出库，也先计价。"
+    },
+    "form": {
+      "createTitle": "新建物品",
+      "createDescription": "起个名字，选择计数单位，并说明在哪里使用。",
+      "create": "添加物品",
+      "editTitle": "编辑 {{name}}",
+      "namePlaceholder": "例如：特级初榨橄榄油",
+      "skuHint": "用于标签和发票的简短唯一编码。会根据名称自动填写——你也可以修改。",
+      "baseUnitHint": "该物品的所有余额都以此单位记录。",
+      "baseUnitPlaceholder": "选择单位",
+      "baseUnitTip": "选择你计数或称重时用的最小单位：面粉用 kg，油用 L，鸡蛋用个。箱、盒等之后可在物品的“单位”标签页中添加。",
+      "branchPlaceholder": "选择门店",
+      "costingFixed": "计价方式之后不能更改。",
+      "fixedTitle": "基本单位：{{unit}} · {{scope}}",
+      "fixedDescription": "基本单位可在“单位”标签页中更改。使用范围和计价方式保持不变。",
+      "noUnits": {
+        "title": "你无法查看单位",
+        "description": "创建物品需要查看计量单位的权限。请联系管理员。"
+      },
+      "created": "已添加 {{name}}。",
+      "saved": "已保存 {{name}}。",
+      "errors": {
+        "nameRequired": "请输入名称。",
+        "skuRequired": "请输入 SKU。",
+        "tooLong": "内容太长。",
+        "branchRequired": "请选择门店。",
+        "baseUnitRequired": "请选择基本单位。"
+      }
+    },
+    "archive": {
+      "title": "归档 {{name}}？",
+      "description": "它会从启用列表中移除，不会删除任何内容。",
+      "confirm": "归档",
+      "success": "已归档 {{name}}。",
+      "hasStockTitle": "仍有 {{qty}} 库存",
+      "hasStockDescription": "请先通过出库、报损或调整将其清零，然后再归档。",
+      "point1": "不能再为它记录新的变动。",
+      "point2": "它过去的变动和余额仍然可见。",
+      "point3": "你可以随时恢复它。"
+    },
+    "restore": {
+      "title": "恢复 {{name}}？",
+      "description": "它会回到启用的物品中。",
+      "confirm": "恢复",
+      "success": "{{name}} 已重新启用。",
+      "note": "可以立即再次为它记录变动。"
+    },
+    "detail": {
+      "back": "物品",
+      "tabsLabel": "物品分区",
+      "tabs": {
+        "overview": "概览",
+        "stock": "库存",
+        "movements": "变动",
+        "units": "单位"
+      },
+      "baseBadge": "基本单位：{{unit}}",
+      "archivedTitle": "该物品已归档",
+      "archivedDescription": "不能记录新的变动，历史记录会保留。",
+      "noMovementsTitle": "还没有变动",
+      "noMovementsDescription": "记录它的第一次到货，开始追踪。",
+      "movementsShown": "共 {{total}} 条，显示最近 {{shown}} 条",
+      "fullHistory": "完整历史",
+      "info": {
+        "title": "详情",
+        "description": "该物品是什么，以及它的库存如何记录。",
+        "baseUnitValue": "{{unit}}——所有余额都以此单位记录",
+        "batchesOn": "已追踪",
+        "batchesOff": "尚未追踪"
+      }
+    },
+    "steps": {
+      "title": "准备好这个物品",
+      "created": "物品已创建",
+      "createdHint": "它的余额以 {{unit}} 记录。",
+      "units": "添加你采购和使用的单位",
+      "unitsHint": "例如一箱 24 个或一袋 25 kg——之后到货就可以按箱输入。",
+      "unitsAction": "添加单位",
+      "receive": "记录第一次到货",
+      "receiveHint": "它的库存从这里开始。",
+      "receiveAction": "收货入库",
+      "done": "已完成：",
+      "todo": "待完成："
     }
   }
 }

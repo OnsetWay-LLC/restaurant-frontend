@@ -1,0 +1,101 @@
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+
+import {
+  createItem,
+  getItem,
+  listAllItems,
+  listItems,
+  updateItem,
+} from "./items.api";
+
+import type {
+  CreateItemRequestDto,
+  ItemListParams,
+  UpdateItemRequestDto,
+} from "./items.types";
+
+/*
+ * ["inventory", "items"] covers lists, the
+ * name lookup and every item page.
+ */
+export const itemsKeys = {
+  all: ["inventory", "items"] as const,
+  list: (params: ItemListParams) => ["inventory", "items", "list", params] as const,
+  everything: ["inventory", "items", "all"] as const,
+  detail: (itemId: string) => ["inventory", "items", "detail", itemId] as const,
+};
+
+export function useItems(params: ItemListParams, enabled = true) {
+  return useQuery({
+    queryKey: itemsKeys.list(params),
+    queryFn: () => listItems(params),
+    placeholderData: keepPreviousData,
+    enabled,
+  });
+}
+
+/*
+ * Only the total (limit 1): summary tiles and
+ * tab counts.
+ */
+export function useItemCount(params: Omit<ItemListParams, "page" | "limit">, enabled = true) {
+  return useQuery({
+    queryKey: itemsKeys.list({ ...params, page: 1, limit: 1 }),
+    queryFn: () => listItems({ ...params, page: 1, limit: 1 }),
+    select: (data) => data.total,
+    enabled,
+  });
+}
+
+export function useAllItems(enabled = true) {
+  return useQuery({
+    queryKey: itemsKeys.everything,
+    queryFn: listAllItems,
+    enabled,
+    staleTime: 30_000,
+  });
+}
+
+export function useItem(itemId: string | null, enabled = true) {
+  return useQuery({
+    queryKey: itemsKeys.detail(itemId ?? ""),
+    queryFn: () => getItem(itemId ?? ""),
+    enabled: Boolean(itemId) && enabled,
+  });
+}
+
+function useRefreshItems() {
+  const queryClient = useQueryClient();
+
+  return () => queryClient.invalidateQueries({ queryKey: itemsKeys.all });
+}
+
+export function useCreateItem() {
+  const refresh = useRefreshItems();
+
+  return useMutation({
+    mutationFn: (body: CreateItemRequestDto) => createItem(body),
+    onSuccess: refresh,
+  });
+}
+
+export function useUpdateItem(itemId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (body: UpdateItemRequestDto) => updateItem(itemId, body),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: itemsKeys.all }),
+        /*
+         * Names / status show in balances too.
+         */
+        queryClient.invalidateQueries({ queryKey: ["inventory", "stock"] }),
+      ]),
+  });
+}

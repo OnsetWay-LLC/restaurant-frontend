@@ -1,4 +1,5 @@
 import {
+  Archive,
   Snowflake,
   Undo2,
 } from "lucide-react";
@@ -71,6 +72,36 @@ export function WarehouseTypeBadge({
     <Badge variant={type === "parent" ? "primary" : "neutral"}>
       {t(`warehouses.types.${type}.short`)}
     </Badge>
+  );
+}
+
+/*
+ * Active green; archived grey with a box
+ * (kept for history, no new movements).
+ */
+export function ItemStatusBadge({
+  status,
+}: {
+  status: "active" | "archived";
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  return status === "archived" ? (
+    <StatusBadge
+      status="inactive"
+      icon={<Archive />}
+    >
+      {t("items.status.archived")}
+    </StatusBadge>
+  ) : (
+    <StatusBadge status="active">
+      {t("items.status.active")}
+    </StatusBadge>
   );
 }
 
