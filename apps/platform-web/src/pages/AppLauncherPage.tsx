@@ -5,7 +5,6 @@ import {
 } from "react";
 
 import {
-  ArrowRight,
   Grid2X2,
   LogOut,
   ShieldCheck,
@@ -26,6 +25,8 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  AppLaunchCard,
+  AppLaunchGrid,
   Button,
   buttonVariants,
   LanguageSwitcher,
@@ -943,266 +944,46 @@ export function AppLauncherPage() {
             {/* ==================================
                 APPLICATIONS
                ================================== */}
-            <section
-              aria-label={
-                t(
-                  "page.eyebrow",
-                )
+            <AppLaunchGrid
+              count={
+                availableApps.length
               }
-
-              className="
-                mx-auto
-
-                grid
-                max-w-[82rem]
-
-                gap-4
-
-                sm:grid-cols-2
-
-                xl:grid-cols-4
-              "
+              aria-label={t(
+                "page.eyebrow",
+              )}
             >
               {availableApps.map(
-                (
-                  app,
-                ) => {
-                  const Icon =
-                    app.icon;
-
+                (app) => {
                   const title =
                     t(
                       `applications.${app.code}.title`,
                     );
 
-                  const description =
-                    t(
-                      `applications.${app.code}.description`,
-                    );
-
                   return (
-                    <button
-                      key={
-                        app.code
-                      }
-
-                      type="button"
-
-                      aria-label={
-                        t(
-                          "actions.open",
-                          {
-                            application:
-                              title,
-                          },
-                        )
-                      }
-
-                      onClick={() =>
+                    <AppLaunchCard
+                      key={app.code}
+                      icon={app.icon}
+                      title={title}
+                      description={t(
+                        `applications.${app.code}.description`,
+                      )}
+                      actionLabel={t(
+                        "actions.open",
+                        {
+                          application:
+                            title,
+                        },
+                      )}
+                      onOpen={() =>
                         openApplication(
                           app.href,
                         )
                       }
-
-                      className="
-                        group
-
-                        relative
-
-                        flex
-                        min-h-[21rem]
-                        w-full
-                        flex-col
-
-                        overflow-hidden
-
-                        rounded-card
-
-                        border
-                        border-border-strong/70
-
-                        bg-surface/95
-
-                        p-7
-
-                        text-start
-
-                        shadow-sm
-
-                        transition-[transform,border-color,box-shadow]
-                        duration-200
-
-                        hover:-translate-y-1
-                        hover:border-brand-primary/60
-                        hover:shadow-lg
-
-                        focus-visible:outline-none
-                        focus-visible:ring-2
-                        focus-visible:ring-focus-ring
-                        focus-visible:ring-offset-2
-                        focus-visible:ring-offset-app-bg
-                      "
-                    >
-                      {/* Hover glow */}
-                      <div
-                        aria-hidden="true"
-
-                        className="
-                          pointer-events-none
-
-                          absolute
-                          -start-14
-                          -top-14
-
-                          size-40
-
-                          rounded-full
-
-                          bg-brand-soft
-
-                          opacity-0
-
-                          blur-2xl
-
-                          transition-opacity
-                          duration-300
-
-                          group-hover:opacity-80
-
-                          dark:group-hover:opacity-35
-                        "
-                      />
-
-                      {/* Icon */}
-                      <div
-                        className="
-                          relative
-
-                          flex
-                          size-14
-                          shrink-0
-
-                          items-center
-                          justify-center
-
-                          rounded-full
-
-                          border
-                          border-brand-primary/20
-
-                          bg-brand-soft
-
-                          text-brand-primary
-
-                          transition-transform
-                          duration-200
-
-                          group-hover:scale-105
-                        "
-                      >
-                        <Icon
-                          aria-hidden="true"
-
-                          className="
-                            size-6
-                          "
-                        />
-                      </div>
-
-                      {/* Text */}
-                      <div
-                        className="
-                          relative
-
-                          mt-7
-                        "
-                      >
-                        <h2
-                          className="
-                            font-serif
-                            text-[1.65rem]
-                            font-semibold
-                            leading-[1.08]
-                            tracking-[-0.02em]
-
-                            text-fg
-                          "
-                        >
-                          {
-                            title
-                          }
-                        </h2>
-
-                        <p
-                          className="
-                            mt-4
-
-                            type-body
-
-                            leading-6
-
-                            text-fg-secondary
-                          "
-                        >
-                          {
-                            description
-                          }
-                        </p>
-                      </div>
-
-                      {/* Arrow */}
-                      <div
-                        className="
-                          relative
-
-                          mt-auto
-                          pt-7
-                        "
-                      >
-                        <div
-                          className="
-                            flex
-                            size-11
-
-                            items-center
-                            justify-center
-
-                            rounded-full
-
-                            border
-                            border-brand-primary/35
-
-                            text-brand-primary
-
-                            transition-[transform,background-color,color,border-color]
-                            duration-200
-
-                            group-hover:border-brand-primary
-                            group-hover:bg-brand-primary
-                            group-hover:text-white
-
-                            dark:group-hover:text-neutral-950
-
-                            ltr:group-hover:translate-x-1
-                            rtl:group-hover:-translate-x-1
-                          "
-                        >
-                          <ArrowRight
-                            aria-hidden="true"
-
-                            className="
-                              size-5
-
-                              rtl:rotate-180
-                            "
-                          />
-                        </div>
-                      </div>
-                    </button>
+                    />
                   );
                 },
               )}
-            </section>
+            </AppLaunchGrid>
 
             {/* ==================================
                 BOTTOM ORNAMENT

@@ -44,3 +44,5 @@ export * from "./row-actions";
 export * from "./stat-tile";
 
 export * from "./entity-hero";
+
+export * from "./app-launch-card";
