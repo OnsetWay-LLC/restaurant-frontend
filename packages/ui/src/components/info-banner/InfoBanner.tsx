@@ -32,6 +32,7 @@ export const infoBannerVariants = cva(
         info: "border-info/25 bg-info/10",
         warning: "border-warning/25 bg-warning/10",
         danger: "border-danger/25 bg-danger/10",
+        success: "border-success/25 bg-success/10",
         neutral: "border-border bg-surface-muted",
       },
     },
@@ -45,6 +46,7 @@ const ICON_TONE = {
   info: "text-info",
   warning: "text-warning",
   danger: "text-danger",
+  success: "text-success",
   neutral: "text-fg-muted",
 } as const;
 

@@ -74,7 +74,8 @@
       "costing": "Bewertungsmethode",
       "status": "Status",
       "createdAt": "Erstellt",
-      "updatedAt": "Zuletzt aktualisiert"
+      "updatedAt": "Zuletzt aktualisiert",
+      "storageKind": "Lagerart"
     },
     "form": {
       "createTitle": "Neues Lager",
@@ -117,6 +118,43 @@
       "confirm": "Entsperren",
       "success": "{{name}} ist wieder aktiv.",
       "reasonWas": "Gesperrt wegen: {{reason}}"
+    },
+    "storage": {
+      "general": {
+        "label": "Allgemein",
+        "description": "Trockenware bei Raumtemperatur."
+      },
+      "cold_storage": {
+        "label": "Kühlraum",
+        "description": "Gekühlt: Milchprodukte, Gemüse, Fleisch."
+      },
+      "freezer": {
+        "label": "Tiefkühler",
+        "description": "Tiefkühlware."
+      },
+      "kitchen_prep": {
+        "label": "Küchenvorbereitung",
+        "description": "Bestand in der Küche für den heutigen Betrieb."
+      },
+      "in_transit": {
+        "label": "Ware unterwegs",
+        "description": "Bestand unterwegs zwischen Lagern."
+      },
+      "scrap": {
+        "label": "Ausschuss",
+        "description": "Beschädigter, ausgesonderter Bestand."
+      }
+    },
+    "system": {
+      "badge": "System",
+      "inTransit": {
+        "title": "Systemlager: Ware unterwegs",
+        "description": "Enthält Ware, die ein Lager verlassen hat und das andere noch nicht erreicht hat. Es wird über Umlagerungen verwaltet – Bearbeiten, Sperren und Bewegungen sind nicht möglich."
+      },
+      "scrap": {
+        "title": "Systemlager: Ausschuss",
+        "description": "Enthält beschädigte, ausgesonderte Ware. Es wird vom System verwaltet – Bearbeiten, Sperren und Bewegungen sind nicht möglich."
+      }
     }
   },
   "detail": {
@@ -125,7 +163,9 @@
     "tabs": {
       "overview": "Übersicht",
       "stock": "Bestand",
-      "links": "Lieferbeziehungen"
+      "links": "Lieferbeziehungen",
+      "shelves": "Regale",
+      "shelfStock": "Bestand nach Regal"
     },
     "frozen": {
       "title": "Gesperrt {{time}}",
@@ -256,7 +296,9 @@
       "type": "Art",
       "item": "Artikel",
       "warehouse": "Lager",
-      "qty": "Menge"
+      "qty": "Menge",
+      "batch": "Charge",
+      "cost": "Kosten"
     },
     "filters": {
       "type": "Bewegungsart",
@@ -264,7 +306,9 @@
       "item": "Artikel",
       "warehouse": "Lager",
       "from": "Von",
-      "to": "Bis"
+      "to": "Bis",
+      "batchOnly": "Nur Charge {{batch}}",
+      "allBatches": "Alle Chargen"
     },
     "empty": {
       "title": "Noch keine Bewegungen",
@@ -325,8 +369,117 @@
         "wholeOnly": "Diese Einheit erlaubt nur ganze Zahlen.",
         "tooManyDecimals_zero": "Diese Einheit erlaubt nur ganze Zahlen.",
         "tooManyDecimals_one": "Nutze für diese Einheit höchstens {{count}} Nachkommastelle.",
-        "tooManyDecimals_other": "Nutze für diese Einheit höchstens {{count}} Nachkommastellen."
+        "tooManyDecimals_other": "Nutze für diese Einheit höchstens {{count}} Nachkommastellen.",
+        "tooLong": "Das ist zu lang.",
+        "batchNoRequired": "Gib eine Chargennummer ein.",
+        "expiryRequired": "Gib das Ablaufdatum ein.",
+        "expiryInvalid": "Gib ein gültiges Datum ein.",
+        "expiryPast": "Das Ablaufdatum darf nicht vor heute liegen.",
+        "batchRequired": "Wähle eine Charge.",
+        "costRequired": "Gib den Preis pro Einheit ein.",
+        "costInvalid": "Gib eine Zahl ein (bis zu 4 Nachkommastellen).",
+        "costPositive": "Der Preis muss größer als null sein.",
+        "overrideNotAllowed": "Du darfst die Charge, die dran ist, nicht überspringen. Nutze „Automatisch“ oder wähle diese Charge.",
+        "reasonRequired": "Gib einen Grund an (mindestens 3 Zeichen).",
+        "locationRequired": "Wählen Sie das Regal für die Ware.",
+        "noShelves": "Dieses Lager hat noch keine Regale.",
+        "supplierRequired": "Wählen Sie den Lieferanten."
+      },
+      "note": "Notiz",
+      "noteHint": "Optional – z. B. Lieferant oder Grund.",
+      "reason": "Grund",
+      "reasonHint": "Pflicht: warum diese Charge und nicht die, die gerade dran ist.",
+      "shelf": {
+        "label": "Regal",
+        "placeholder": "Regal wählen",
+        "all": "Alle Regale (nächstes Ablaufdatum zuerst)",
+        "inHint": "Wohin die Ware gelegt wird.",
+        "outHint": "Auf „Alle Regale“ lassen, um das nächste Ablaufdatum überall zu nehmen.",
+        "defaultHint": "Das Standardregal dieses Artikels hier ist {{code}}.",
+        "defaultOption": "{{name}} (Standard)",
+        "noneTitle": "Dieses Lager hat keine Regale",
+        "noneDescription": "Ware kann erst eingehen, wenn das Lager mindestens ein Regal hat.",
+        "addShelves": "Regale hinzufügen"
+      },
+      "source": {
+        "label": "Woher kommt die Ware?",
+        "supplier": "Von einem Lieferanten",
+        "supplierHint": "Ein Einkauf: Das Lieferantenkonto wird belastet.",
+        "opening": "Anfangsbestand",
+        "openingHint": "Ware, die Sie schon hatten, zum ersten Mal erfasst.",
+        "supplierField": "Lieferant"
       }
+    },
+    "reasonLine": "Notiz: {{reason}}",
+    "costLine": "Wert {{total}} {{currency}}",
+    "unitCostLine": "{{cost}} pro {{unit}}",
+    "batchUnknown": "Charge",
+    "batch": {
+      "title": "Charge",
+      "modes": {
+        "auto": "Automatisch (frühestes Ablaufdatum)",
+        "pick": "Charge wählen",
+        "new": "Neue Charge"
+      },
+      "number": "Chargennummer",
+      "numberHint": "Wir haben eine vorgeschlagen – behalte sie oder tippe die Nummer von der Verpackung ein.",
+      "newNumber": "Andere Nummer vorschlagen",
+      "expiry": "Ablaufdatum",
+      "expiryHint": "Heute oder später.",
+      "expiryQuick": "Schnelle Ablaufdaten",
+      "quick": {
+        "week": "+7 Tage",
+        "month": "+30 Tage",
+        "quarter": "+3 Monate",
+        "year": "+1 Jahr"
+      },
+      "supplierRef": "Chargennummer des Lieferanten",
+      "supplierRefHint": "Optional – hilft bei einem Rückruf des Lieferanten.",
+      "pick": "Charge",
+      "pickHint": "Frühestes Ablaufdatum zuerst.",
+      "pickFirst": "Wähle zuerst das Lager.",
+      "loading": "Chargen werden geladen…",
+      "pickPlaceholder": "Charge wählen",
+      "none": "Hier gibt es keine Chargen",
+      "fefoOption": "{{batch}} – ist dran",
+      "expires": "Läuft ab am {{date}}",
+      "problem": {
+        "empty": "aufgebraucht",
+        "expired": "abgelaufen – als Abfall buchen",
+        "blocked": "gesperrt"
+      },
+      "override": {
+        "title": "Diese Charge ist nicht dran",
+        "denied": "Du darfst die Charge, die dran ist, nicht überspringen",
+        "description": "Charge {{batch}} läuft früher ab. Schreib, warum du stattdessen diese nimmst."
+      },
+      "autoIssue": "Wird aus der Charge genommen, die zuerst abläuft. Abgelaufene und gesperrte Chargen werden übersprungen.",
+      "autoRemove": "Wird aus der Charge genommen, die zuerst abläuft – abgelaufene zuerst. Gesperrte Chargen werden übersprungen.",
+      "noneAvailable": "Hier kann keine Charge ausgebucht werden",
+      "noneAvailableHint": "Der Rest ist abgelaufen oder gesperrt. Buche abgelaufene Chargen als Abfall oder entsperre eine.",
+      "splitTitle": "So wird entnommen",
+      "first": "ist dran",
+      "short": "{{qty}} mehr, als diese Chargen enthalten."
+    },
+    "cost": {
+      "unitCost": "Preis pro {{unit}}",
+      "receiveHint": "Was du für eine Einheit bezahlt hast, wie oben eingegeben.",
+      "adjustHint": "Optional – leer nutzt die aktuellen Durchschnittskosten.",
+      "total": "Gesamt",
+      "unitCostGeneric": "Stückpreis"
+    },
+    "result": {
+      "title": "Bewegung gespeichert",
+      "description": "Genau hier wurde gebucht.",
+      "split_one": "Aus {{count}} Charge",
+      "split_other": "Auf {{count}} Chargen verteilt",
+      "batch": "Charge",
+      "oldStock": "Altbestand (ohne Charge)",
+      "value": "Wert",
+      "another": "Weitere erfassen",
+      "done": "Fertig",
+      "shelf": "Regal {{shelf}}",
+      "entry": "Buchung"
     }
   },
   "items": {
@@ -381,7 +534,8 @@
       "onHand": "Vorrätig",
       "batches": "Chargen und Ablaufdatum",
       "createdAt": "Erstellt",
-      "updatedAt": "Zuletzt aktualisiert"
+      "updatedAt": "Zuletzt aktualisiert",
+      "allowNegative": "Negativen Bestand erlauben"
     },
     "scope": {
       "restaurant": {
@@ -408,7 +562,7 @@
       "baseUnitPlaceholder": "Einheit wählen",
       "baseUnitTip": "Wähle die kleinste Einheit, in der du ihn zählst oder wiegst: kg für Mehl, L für Öl, Stück für Eier. Kisten und Kartons fügst du danach im Tab „Einheiten“ des Artikels hinzu.",
       "branchPlaceholder": "Filiale wählen",
-      "costingFixed": "Die Bewertungsmethode lässt sich später nicht ändern.",
+      "costingFixed": "Du kannst sie später im Reiter „Wert“ des Artikels ändern – gilt nur für neue Bewegungen.",
       "fixedTitle": "Basiseinheit: {{unit}} · {{scope}}",
       "fixedDescription": "Die Basiseinheit änderst du im Tab „Einheiten“. Verwendungsort und Bewertungsmethode bleiben, wie sie sind.",
       "noUnits": {
@@ -423,7 +577,9 @@
         "tooLong": "Der Text ist zu lang.",
         "branchRequired": "Wähle die Filiale.",
         "baseUnitRequired": "Wähle die Basiseinheit."
-      }
+      },
+      "negativeOn": "Dieser Artikel darf unter null fallen – nur wenn die Lagereinstellungen es auch erlauben.",
+      "negativeOff": "Es kann nicht mehr ausgegeben werden, als vorhanden ist."
     },
     "archive": {
       "title": "{{name}} archivieren?",
@@ -450,7 +606,11 @@
         "overview": "Übersicht",
         "stock": "Bestand",
         "movements": "Bewegungen",
-        "units": "Einheiten"
+        "units": "Einheiten",
+        "batches": "Chargen",
+        "value": "Wert",
+        "shelves": "Regale",
+        "reorder": "Nachbestellung"
       },
       "baseBadge": "Basiseinheit: {{unit}}",
       "archivedTitle": "Dieser Artikel ist archiviert",
@@ -464,7 +624,9 @@
         "description": "Was dieser Artikel ist und wie sein Bestand geführt wird.",
         "baseUnitValue": "{{unit}} – alle Bestände werden darin geführt",
         "batchesOn": "Wird verfolgt",
-        "batchesOff": "Noch nicht verfolgt"
+        "batchesOff": "Noch nicht verfolgt",
+        "negativeOn": "Erlaubt (wenn die Lagereinstellungen es auch erlauben)",
+        "negativeOff": "Nicht erlaubt"
       }
     },
     "steps": {
@@ -479,6 +641,1163 @@
       "receiveAction": "Ware annehmen",
       "done": "Erledigt:",
       "todo": "Offen:"
+    },
+    "batches": {
+      "intro": "Was von jeder Lieferung übrig ist, frühestes Ablaufdatum zuerst – in dieser Reihenfolge geht es raus.",
+      "emptyTitle": "Keine Chargen",
+      "emptyDescription": "Erfasse eine Lieferung dieses Artikels, um die erste Charge anzulegen.",
+      "all": "In Chargen öffnen"
+    },
+    "value": {
+      "total": "Bestandswert",
+      "average": "Durchschnittskosten pro {{unit}}",
+      "averageLine": "Ø {{cost}} {{currency}} / {{unit}}",
+      "change": "Ändern",
+      "howTitle": {
+        "weighted_average": "Gewichteter Durchschnitt",
+        "fifo": "First in, first out"
+      },
+      "how": {
+        "weighted_average": "Jede Einheit ist so viel wert wie die Durchschnittskosten deines Bestands. Jede Lieferung verschiebt den Durchschnitt.",
+        "fifo": "Jede Charge behält ihren eigenen Preis. Was rausgeht, wird zum Preis seiner Charge bewertet."
+      },
+      "empty": "Noch kein Bestand zu bewerten.",
+      "unitCost": "Kosten pro {{unit}}",
+      "value": "Wert",
+      "atAverage": "zu Durchschnittskosten",
+      "changeTitle": "Bewertung von {{name}} ändern?",
+      "changeDescription": "Wähle die Bewertungsmethode für diesen Artikel.",
+      "changeConfirm": "Methode ändern",
+      "changed": "Bewertungsmethode auf {{method}} geändert.",
+      "currentOption": "{{method}} (aktuell)",
+      "futureOnly": "Gilt nur für kommende Bewegungen. Vergangene Kosten ändern sich nie."
+    }
+  },
+  "batches": {
+    "title": "Chargen & Haltbarkeit",
+    "description": "Jede Lieferung ist eine Charge. Frühestes Ablaufdatum zuerst – in dieser Reihenfolge geht der Bestand raus.",
+    "alertSettings": "Warneinstellungen",
+    "alertWindow_one": "„Läuft bald ab“ heißt innerhalb von {{count}} Tag.",
+    "alertWindow_other": "„Läuft bald ab“ heißt innerhalb von {{count}} Tagen.",
+    "status": {
+      "active": "Gut",
+      "near_expiry": "Läuft bald ab",
+      "expired": "Abgelaufen",
+      "depleted": "Aufgebraucht",
+      "blocked": "Gesperrt"
+    },
+    "expiry": {
+      "today": "Läuft heute ab",
+      "inDays_one": "in {{count}} Tag",
+      "inDays_other": "in {{count}} Tagen",
+      "daysAgo_one": "seit {{count}} Tag abgelaufen",
+      "daysAgo_other": "seit {{count}} Tagen abgelaufen"
+    },
+    "columns": {
+      "batch": "Charge",
+      "item": "Artikel",
+      "warehouse": "Lager",
+      "expiry": "Läuft ab",
+      "qty": "Übrig",
+      "status": "Status"
+    },
+    "ofReceived": "von {{qty}} erhalten",
+    "filters": {
+      "status": "Chargenstatus",
+      "allStatuses": "Alle",
+      "item": "Artikel",
+      "warehouse": "Lager",
+      "within": "Läuft ab innerhalb",
+      "anyTime": "Jederzeit",
+      "withinDays_one": "{{count}} Tag",
+      "withinDays_other": "{{count}} Tage",
+      "includeDepleted": "Aufgebrauchte zeigen"
+    },
+    "empty": {
+      "title": "Noch keine Chargen",
+      "description": "Jede erfasste Lieferung legt eine Charge mit Ablaufdatum an."
+    },
+    "supplierRefShort": "Lieferant: {{ref}}",
+    "detail": {
+      "back": "Chargen",
+      "tabsLabel": "Bereiche der Charge",
+      "tabs": {
+        "overview": "Übersicht",
+        "warehouses": "Lager",
+        "movements": "Bewegungen",
+        "transfers": "Umlagerungen"
+      },
+      "blockedTitle": "Diese Charge ist gesperrt",
+      "blockedReason": "Grund: {{reason}}",
+      "blockedAt": "seit {{when}}",
+      "expiredTitle": "Diese Charge ist abgelaufen",
+      "expiredDescription": "Sie kann nicht mehr ausgegeben werden. Buche den Rest als Abfall.",
+      "nearTitle_one": "Läuft in {{count}} Tag ab",
+      "nearTitle_other": "Läuft in {{count}} Tagen ab",
+      "nearDescription": "Sie geht als Erstes raus. Bald verbrauchen.",
+      "info": {
+        "title": "Details",
+        "description": "Woher diese Charge stammt."
+      }
+    },
+    "actions": {
+      "waste": "Als Abfall buchen",
+      "block": "Sperren",
+      "unblock": "Entsperren"
+    },
+    "fields": {
+      "onHand": "Übrig",
+      "received": "Erhalten",
+      "expiry": "Läuft ab",
+      "unitCost": "Kosten pro {{unit}}",
+      "batchNo": "Chargennummer",
+      "supplierRef": "Chargennummer des Lieferanten",
+      "receivedAt": "Erhalten am",
+      "source": "Herkunft"
+    },
+    "source": {
+      "receive": "Eine Lieferung",
+      "adjustment": "Eine Bestandskorrektur"
+    },
+    "block": {
+      "title": "Charge {{batch}} sperren?",
+      "description": "Bis zum Entsperren wird nichts automatisch daraus entnommen. Als Abfall buchen geht weiterhin.",
+      "confirm": "Charge sperren",
+      "success": "Charge {{batch}} ist gesperrt.",
+      "reason": "Grund",
+      "reasonHint": "Alle sehen den Grund (3–500 Zeichen).",
+      "quick": {
+        "quality": "Qualitätsprüfung",
+        "recall": "Rückruf des Lieferanten",
+        "damaged": "Beschädigte Verpackung"
+      }
+    },
+    "unblock": {
+      "title": "Charge {{batch}} entsperren?",
+      "description": "Sie geht wieder raus, wenn sie dran ist.",
+      "confirm": "Entsperren",
+      "success": "Charge {{batch}} kann wieder verwendet werden.",
+      "reasonWas": "Gesperrt wegen: {{reason}}"
+    },
+    "home": {
+      "title": "Läuft bald ab",
+      "calm_one": "In den nächsten {{count}} Tag läuft nichts ab.",
+      "calm_other": "In den nächsten {{count}} Tagen läuft nichts ab.",
+      "near_one": "{{count}} Charge innerhalb von {{days}} Tagen",
+      "near_other": "{{count}} Chargen innerhalb von {{days}} Tagen",
+      "expired_one": "{{count}} abgelaufen",
+      "expired_other": "{{count}} abgelaufen",
+      "seeAll": "Alle ansehen"
+    }
+  },
+  "settings": {
+    "title": "Lagereinstellungen",
+    "description": "Für das ganze Restaurant.",
+    "saved": "Lagereinstellungen gespeichert.",
+    "nearExpiry": {
+      "title": "Warnung vor dem Ablauf",
+      "description": "Ab wann eine Charge als „läuft bald ab“ erscheint – in Orange und auf der Startseite.",
+      "label": "So viele Tage vorher warnen",
+      "hint_one": "Eine Charge läuft {{count}} Tag vor ihrem Datum „bald ab“.",
+      "hint_other": "Eine Charge läuft {{count}} Tage vor ihrem Datum „bald ab“.",
+      "quick": "Schnellauswahl"
+    },
+    "negative": {
+      "title": "Negativen Bestand erlauben",
+      "on": "Artikel, die es erlauben, dürfen unter null fallen.",
+      "off": "Kein Artikel darf unter null fallen.",
+      "bothTitle": "Beide Schalter sind nötig",
+      "bothDescription": "Der Bestand fällt nur bei Artikeln unter null, die es auch erlauben. Was unter null fällt, hat keine Charge."
+    },
+    "updatedAt": "Zuletzt geändert {{when}}",
+    "neverUpdated": "Standardwerte werden verwendet.",
+    "discard": "Änderungen verwerfen",
+    "errors": {
+      "daysWhole": "Gib eine ganze Zahl von Tagen ein.",
+      "daysMax": "Höchstens 3650 Tage."
+    }
+  },
+  "locations": {
+    "add": "Regal hinzufügen",
+    "intro": "Jeder Artikel in diesem Lager liegt auf einem Regal. Wareneingänge gehen auf das gewählte Regal oder auf das Standardregal des Artikels.",
+    "showStopped_one": "{{count}} gestopptes anzeigen",
+    "showStopped_other": "{{count}} gestoppte anzeigen",
+    "noneWarning": {
+      "title": "Noch keine Regale",
+      "description": "Eingänge und Zugänge können hier erst gespeichert werden, wenn es mindestens ein aktives Regal gibt."
+    },
+    "empty": {
+      "title": "Keine Regale",
+      "description": "Legen Sie die Regale oder Bereiche dieses Lagers an (z. B. A-01 Gemüse)."
+    },
+    "onShelf": "{{qty}} Einheiten darauf",
+    "emptyShelf": "Leer",
+    "status": {
+      "stopped": "Gestoppt"
+    },
+    "system": {
+      "title": "Regale werden hier vom System verwaltet",
+      "description": "Dies ist ein Systemlager: Regale können nicht angelegt oder geändert werden."
+    },
+    "actions": {
+      "stock": "Inhalt anzeigen",
+      "edit": "Bearbeiten",
+      "stop": "Regal stoppen",
+      "activate": "Wieder aktivieren"
+    },
+    "fields": {
+      "code": "Regalkennung",
+      "name": "Name"
+    },
+    "form": {
+      "createTitle": "Neues Regal",
+      "editTitle": "Regal {{code}} bearbeiten",
+      "description": "Die Kennung steht auf dem Regal, der Name ist die übliche Bezeichnung.",
+      "create": "Regal hinzufügen",
+      "codeHint": "Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich – in Großbuchstaben gespeichert (A‑01).",
+      "namePlaceholder": "z. B. Gemüseregal",
+      "saved": "Regal {{code}} gespeichert.",
+      "created": "Regal {{code}} hinzugefügt.",
+      "errors": {
+        "codeRequired": "Geben Sie die Regalkennung ein.",
+        "codeInvalid": "Nur Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich.",
+        "codeTaken": "{{code}} wird in diesem Lager bereits verwendet.",
+        "nameRequired": "Geben Sie den Regalnamen ein.",
+        "tooLong": "Das ist zu lang."
+      }
+    },
+    "stop": {
+      "title": "Regal {{code}} stoppen?",
+      "description": "Ein gestopptes Regal nimmt keine Ware an und wird in Auswahllisten ausgeblendet. Sie können es jederzeit wieder aktivieren.",
+      "confirm": "Regal stoppen",
+      "success": "Regal {{code}} gestoppt.",
+      "hasStockTitle": "Auf diesem Regal liegt Ware",
+      "hasStockDescription": "Lagern Sie zuerst alles auf ein anderes Regal um und stoppen Sie es dann.",
+      "defaultsNote": "Artikel, die es als Standardregal nutzen, haben hier dann kein Standardregal mehr."
+    },
+    "activate": {
+      "title": "Regal {{code}} wieder aktivieren?",
+      "description": "Es erscheint sofort wieder in den Auswahllisten.",
+      "confirm": "Wieder aktivieren",
+      "success": "Regal {{code}} ist wieder aktiv."
+    },
+    "unassigned": "Keinem Regal zugeordnet",
+    "unassignedHint": "Bestand aus der Zeit vor den Regalen. Legen Sie ihn auf ein Regal, damit Inventur und Entnahme ihn finden.",
+    "unknownShelf": "Unbekanntes Regal",
+    "noBatch": "Keine Charge",
+    "lines_one": "{{count}} Zeile",
+    "lines_other": "{{count}} Zeilen",
+    "putOnShelf": "Auf ein Regal legen",
+    "move": "Umlagern",
+    "filters": {
+      "shelf": "Regal",
+      "all": "Alle Regale",
+      "stoppedOption": "{{name}} (gestoppt)",
+      "includeZero": "Leere Zeilen anzeigen"
+    },
+    "stockEmpty": {
+      "title": "Nichts vorhanden",
+      "description": "Kein Bestand auf diesem Regal."
+    },
+    "defaults": {
+      "intro": "Wo dieser Artikel in jedem Lager normalerweise liegt. Ein Eingang ohne Regal landet dort, und das Bewegungsformular wählt es zuerst.",
+      "noWarehouses": "Keine Lager, die Sie für diesen Artikel nutzen können.",
+      "none": "Kein Standardregal",
+      "change": "Ändern",
+      "set": "Regal festlegen",
+      "remove": "Entfernen",
+      "dialogTitle": "Standardregal in {{warehouse}}",
+      "dialogDescription": "Eingänge von {{item}} in diesem Lager gehen auf dieses Regal, wenn keines gewählt wird.",
+      "saved": "Standardregal gespeichert.",
+      "noShelves": "Dieses Lager hat noch keine aktiven Regale.",
+      "addShelves": "Regale hinzufügen",
+      "shelf": "Regal",
+      "removeTitle": "Standardregal in {{warehouse}} entfernen?",
+      "removeDescription": "Eingänge hier brauchen dann jedes Mal ein gewähltes Regal.",
+      "removed": "Standardregal entfernt."
+    }
+  },
+  "relocation": {
+    "open": "Zwischen Regalen umlagern",
+    "title": "Zwischen Regalen umlagern",
+    "description": "Gleiches Lager ({{warehouse}}), anderes Regal. Der Wert ändert sich nicht, daher keine Buchung.",
+    "submit": "Umlagern",
+    "from": "Von",
+    "to": "Nach",
+    "fromPlaceholder": "Aktuelles Regal wählen",
+    "toPlaceholder": "Regal wählen",
+    "nothingHere": "Dieser Artikel hat in diesem Lager keinen Bestand.",
+    "batch": "Charge",
+    "batchHint": "Automatisch nimmt zuerst das nächste Ablaufdatum.",
+    "batchAuto": "Automatisch (nächstes Ablaufdatum zuerst)",
+    "reasonHint": "Optional – z. B. Lager aufräumen.",
+    "preview": "{{qty}} wird von {{from}} nach {{to}} umgelagert.",
+    "success": "{{qty}} {{item}} von {{from}} nach {{to}} umgelagert.",
+    "fewShelves": {
+      "title": "Zum Umlagern braucht es zwei Regale",
+      "description": "Legen Sie zuerst ein weiteres Regal in diesem Lager an."
+    },
+    "errors": {
+      "itemRequired": "Wählen Sie einen Artikel.",
+      "fromRequired": "Wählen Sie, wo er jetzt liegt.",
+      "toRequired": "Wählen Sie das Ziel.",
+      "sameLocation": "Wählen Sie ein anderes Regal."
+    }
+  },
+  "vouchers": {
+    "title": "Lagerbelege",
+    "description": "Viele Artikel in einem Beleg: Ausgabe an die Küche, Einkaufsrechnung, beschädigte Ware… Ein Entwurf bewegt nichts; beim Buchen bewegt sich der Bestand und die Buchungen entstehen.",
+    "search": "Nach Beleg- oder Referenznummer suchen",
+    "newIn": "Neuer Zugangsbeleg",
+    "newOut": "Neuer Abgangsbeleg",
+    "direction": {
+      "in": "Zugang",
+      "out": "Abgang"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "posted": "Gebucht",
+      "cancelled": "Storniert",
+      "reversed": "Rückgebucht"
+    },
+    "columns": {
+      "number": "Nummer",
+      "type": "Art",
+      "warehouse": "Lager",
+      "supplierRef": "Lieferant / Referenz",
+      "lines": "Zeilen",
+      "cost": "Kosten",
+      "status": "Status",
+      "date": "Datum"
+    },
+    "filters": {
+      "direction": "Zugang oder Abgang",
+      "status": "Belegstatus",
+      "allStatuses": "Alle",
+      "type": "Art",
+      "allTypes": "Alle Arten",
+      "warehouse": "Lager",
+      "from": "Von",
+      "to": "Bis"
+    },
+    "empty": {
+      "title": "Keine Belege",
+      "in": "Zugangsbelege (Einkäufe, Anfangsbestand, Rückgaben) erscheinen hier.",
+      "out": "Abgangsbelege (Küchenausgaben, Bewirtung, Schwund) erscheinen hier."
+    },
+    "linesCount_one": "{{count}} Zeile",
+    "linesCount_other": "{{count}} Zeilen",
+    "systemTypes": {
+      "KITCHEN_ISSUE": "Küchenausgabe",
+      "HOSPITALITY": "Bewirtung",
+      "SAMPLES": "Proben",
+      "WASTE": "Schwund",
+      "DAMAGED": "Beschädigt",
+      "EXPIRED": "Abgelaufen",
+      "SHORTAGE": "Minderbestand",
+      "PURCHASE": "Einkauf beim Lieferanten",
+      "OPENING": "Anfangsbestand",
+      "KITCHEN_RETURN": "Rückgabe aus der Küche",
+      "SURPLUS": "Mehrbestand"
+    },
+    "effects": {
+      "out": {
+        "issue": {
+          "label": "Ausgabe",
+          "description": "Verbraucht (Küche, Bewirtung, Proben) – auf Wareneinsatz gebucht."
+        },
+        "waste": {
+          "label": "Schwund",
+          "description": "Verloren, beschädigt oder abgelaufen – auf Schwundaufwand gebucht."
+        },
+        "adjustment": {
+          "label": "Minderung",
+          "description": "Weniger als laut Büchern – auf Bestandsdifferenzen gebucht."
+        }
+      },
+      "in": {
+        "purchase": {
+          "label": "Einkauf",
+          "description": "Vom Lieferanten gekauft – auf dessen Konto geschuldet. Lieferant ist Pflicht."
+        },
+        "opening": {
+          "label": "Anfangsbestand",
+          "description": "Ware, die Sie schon hatten, zum ersten Mal erfasst – gegen Eröffnungssalden."
+        },
+        "adjustment": {
+          "label": "Erhöhung",
+          "description": "Mehr als laut Büchern oder eine Rückgabe – gegen Bestandsdifferenzen."
+        }
+      }
+    },
+    "fields": {
+      "type": "Belegart",
+      "warehouse": "Lager",
+      "supplier": "Lieferant",
+      "reference": "Referenznummer",
+      "notes": "Notiz",
+      "effect": "Wirkung",
+      "supplierRef": "Lieferant / Referenz"
+    },
+    "form": {
+      "back": "Belege",
+      "editTitle": "{{number}} bearbeiten",
+      "newTitle": {
+        "in": "Neuer Zugangsbeleg",
+        "out": "Neuer Abgangsbeleg"
+      },
+      "description": {
+        "in": "Die Ware kommt beim Buchen herein. Einkauf und Anfangsbestand brauchen Charge, Ablaufdatum und Preis in jeder Zeile.",
+        "out": "Die Ware geht beim Buchen hinaus, nächstes Ablaufdatum zuerst, außer Sie wählen eine Charge."
+      },
+      "pickType": "Art wählen",
+      "pickHeadFirst": "Wählen Sie zuerst Art und Lager – die Zeilen richten sich danach.",
+      "lines_one": "{{count}} Zeile",
+      "lines_other": "{{count}} Zeilen",
+      "total": "Summe",
+      "addLine": "Zeile hinzufügen",
+      "removeLine": "Zeile {{line}} entfernen",
+      "saveDraft": "Als Entwurf speichern",
+      "saveAndPost": "Speichern und buchen",
+      "draftHint": "Ein Entwurf bewegt keinen Bestand.",
+      "savedDraft": "Entwurf {{number}} gespeichert.",
+      "savedNotPosted": "Der Entwurf ist gespeichert, aber nicht gebucht. Korrigieren Sie die Zeile und versuchen Sie es erneut.",
+      "notDraft": "Nur Entwürfe können bearbeitet werden.",
+      "openVoucher": "Beleg öffnen",
+      "noSupplierAccess": "Für die Lieferantenwahl brauchen Sie Lieferantenzugriff.",
+      "referenceHint": "z. B. Rechnungsnummer des Lieferanten.",
+      "batchMode": "Charge",
+      "existingBatch": "Vorhandene Charge",
+      "newBatch": "Neue Charge",
+      "batch": "Charge",
+      "batchAutoHint": "Automatisch nimmt zuerst das nächste Ablaufdatum.",
+      "pickBatch": "Charge wählen",
+      "batchNo": "Chargennummer",
+      "newBatchNo": "Andere Nummer vorschlagen",
+      "expiry": "Ablaufdatum",
+      "costOptional": "Optional – ohne Preis wird der Durchschnittspreis verwendet.",
+      "lineNote": "Zeilennotiz",
+      "errors": {
+        "typeRequired": "Wählen Sie die Belegart.",
+        "warehouseRequired": "Wählen Sie das Lager.",
+        "supplierRequired": "Wählen Sie den Lieferanten.",
+        "linesRequired": "Fügen Sie mindestens eine Zeile hinzu.",
+        "tooManyLines": "Höchstens 200 Zeilen.",
+        "tooLong": "Das ist zu lang.",
+        "itemRequired": "Wählen Sie einen Artikel.",
+        "qtyRequired": "Geben Sie die Menge ein.",
+        "qtyInvalid": "Zahl mit höchstens 4 Nachkommastellen eingeben.",
+        "qtyPositive": "Die Menge muss über null liegen.",
+        "unitRequired": "Wählen Sie die Einheit.",
+        "batchNoRequired": "Geben Sie die Chargennummer ein.",
+        "expiryRequired": "Geben Sie das Ablaufdatum ein.",
+        "expiryInvalid": "Geben Sie ein gültiges Datum ein.",
+        "batchRequired": "Wählen Sie die Charge.",
+        "costInvalid": "Preis mit höchstens 4 Nachkommastellen eingeben.",
+        "costPositive": "Der Preis muss über null liegen.",
+        "costRequired": "Geben Sie den Preis ein."
+      }
+    },
+    "actions": {
+      "edit": "Bearbeiten",
+      "reason": "Grund",
+      "reasonHint": "Mindestens 3 Zeichen.",
+      "post": {
+        "button": "Buchen",
+        "title": "{{number}} buchen?",
+        "description": {
+          "in": "Die Ware kommt jetzt herein, jede Zeile erhält ihre Buchung. Scheitert eine Zeile, wird nichts gebucht.",
+          "out": "Die Ware geht jetzt hinaus, jede Zeile erhält ihre Buchung. Scheitert eine Zeile, wird nichts gebucht."
+        },
+        "confirm": "Buchen",
+        "success": "{{number}} gebucht."
+      },
+      "cancel": {
+        "button": "Beleg stornieren",
+        "title": "{{number}} stornieren?",
+        "description": {
+          "in": "Der Entwurf wird geschlossen. Es hat sich nichts bewegt.",
+          "out": "Der Entwurf wird geschlossen. Es hat sich nichts bewegt."
+        },
+        "confirm": "Beleg stornieren",
+        "success": "{{number}} storniert."
+      },
+      "reverse": {
+        "button": "Rückbuchen",
+        "title": "{{number}} rückbuchen?",
+        "description": {
+          "in": "Jede Zeile wird mit Gegenbuchung wieder ausgebucht. Der Beleg bleibt als rückgebucht.",
+          "out": "Jede Zeile kommt mit Gegenbuchung zurück in den Bestand. Der Beleg bleibt als rückgebucht."
+        },
+        "confirm": "Rückbuchen",
+        "success": "{{number}} rückgebucht.",
+        "inWarning": "Das scheitert, wenn ein Teil dieser Ware bereits verbraucht wurde."
+      }
+    },
+    "lineError": "Zeile {{line}}: {{message}}",
+    "detail": {
+      "back": "Belege",
+      "tabsLabel": "Belegbereiche",
+      "tabs": {
+        "lines": "Zeilen"
+      },
+      "costAfterPost": "Nach dem Buchen",
+      "draftTitle": "Entwurf – noch nichts bewegt",
+      "draftDescription": "Bestand und Konten ändern sich erst beim Buchen.",
+      "cancelledTitle": "Storniert {{date}}",
+      "reversedTitle": "Rückgebucht {{date}}",
+      "batch": "Charge",
+      "newBatch": "neu",
+      "unitCost": "{{cost}} je Einheit"
+    }
+  },
+  "voucherTypes": {
+    "title": "Belegarten",
+    "description": "Die Liste, aus der auf einem Beleg gewählt wird. Jede Art hat eine Wirkung auf Bestand und Buchhaltung.",
+    "add": "Neue Art",
+    "showStopped_one": "{{count}} gestoppte anzeigen",
+    "showStopped_other": "{{count}} gestoppte anzeigen",
+    "readyMade": "Vorgegeben",
+    "stopped": "{{name}} gestoppt.",
+    "activated": "{{name}} ist wieder aktiv.",
+    "status": {
+      "stopped": "Gestoppt"
+    },
+    "empty": {
+      "title": "Keine Arten",
+      "description": "Legen Sie eine Art an, z. B. „Personalessen“ als Ausgabe."
+    },
+    "actions": {
+      "edit": "Bearbeiten",
+      "stop": "Stoppen",
+      "activate": "Wieder aktivieren"
+    },
+    "fields": {
+      "name": "Name",
+      "direction": "Richtung",
+      "effect": "Wirkung",
+      "order": "Reihenfolge"
+    },
+    "directionHint": {
+      "in": "Erhöht den Bestand.",
+      "out": "Verringert den Bestand."
+    },
+    "form": {
+      "createTitle": "Neue Belegart",
+      "editTitle": "{{name}} bearbeiten",
+      "description": "Wählen Sie die Wirkung. Die Richtung lässt sich später nicht ändern.",
+      "create": "Art hinzufügen",
+      "namePlaceholder": "z. B. Personalessen",
+      "orderHint": "Kleinere Zahlen stehen oben.",
+      "effectLockedSystem": "Die Wirkung einer vorgegebenen Art kann nicht geändert werden.",
+      "effectLockedUsed": "Diese Art wurde bereits verwendet, ihre Wirkung ist fest.",
+      "saved": "{{name}} gespeichert.",
+      "created": "{{name}} hinzugefügt.",
+      "errors": {
+        "nameRequired": "Geben Sie den Namen ein.",
+        "tooLong": "Das ist zu lang.",
+        "effectRequired": "Wählen Sie die Wirkung.",
+        "sortInvalid": "Ganze Zahl ab 0 eingeben."
+      }
+    }
+  },
+  "counts": {
+    "title": "Inventuren",
+    "description": "Zählen, was wirklich im Regal liegt, und die Differenzen buchen.",
+    "new": "Neue Inventur",
+    "shelfOnly": "Regal",
+    "progressLabel": "{{counted}} von {{total}} Zeilen gezählt",
+    "status": {
+      "open": "Zählung läuft",
+      "posted": "Freigegeben",
+      "cancelled": "Storniert"
+    },
+    "type": {
+      "full": {
+        "label": "Vollinventur",
+        "description": "Das ganze Lager. Es wird eingefroren – nichts geht rein oder raus –, bis die Inventur freigegeben oder storniert ist."
+      },
+      "spot": {
+        "label": "Stichprobe",
+        "description": "Ein Regal und/oder einige Artikel. Die Arbeit läuft normal weiter."
+      }
+    },
+    "columns": {
+      "number": "Inventur",
+      "warehouse": "Lager",
+      "type": "Art",
+      "progress": "Fortschritt",
+      "variance": "Wert der Differenzen",
+      "status": "Status",
+      "date": "Eröffnet"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "Alle",
+      "warehouse": "Lager",
+      "type": "Art",
+      "allTypes": "Alle Arten"
+    },
+    "empty": {
+      "title": "Noch keine Inventuren",
+      "description": "Inventur eröffnen, die gefundenen Mengen eintragen und freigeben, um die Bestände zu korrigieren."
+    },
+    "form": {
+      "title": "Neue Inventur",
+      "description": "Die Zählliste enthält jeden Artikel, jedes Regal und jede Charge mit Bestand.",
+      "warehouse": "Lager",
+      "warehousePlaceholder": "Lager wählen",
+      "type": "Art der Inventur",
+      "freezeTitle": "{{warehouse}} wird eingefroren",
+      "freezeDescription": "Kein Wareneingang, keine Entnahme und kein Transfer, bis die Inventur freigegeben oder storniert ist.",
+      "theWarehouse": "Das Lager",
+      "shelf": "Regal",
+      "shelfHint": "Nur ein Regal zählen oder alle Regale lassen.",
+      "anyShelf": "Alle Regale",
+      "items": "Artikel",
+      "itemsHint": "Mit Regal optional. Die zu zählenden Artikel wählen.",
+      "itemsChosen_one": "{{count}} Artikel gewählt",
+      "itemsChosen_other": "{{count}} Artikel gewählt",
+      "itemsSearch": "Artikel suchen",
+      "noItems": "Keine passenden Artikel.",
+      "notes": "Notizen",
+      "notesPlaceholder": "z. B. Monatsinventur",
+      "submit": "Inventur eröffnen",
+      "submitFull": "Einfrieren und eröffnen",
+      "success": "Inventur {{number}} mit {{lines}} Zeilen eröffnet.",
+      "scopeRequired": "Regal oder mindestens einen Artikel wählen.",
+      "tooManyItems": "Höchstens 500 Artikel pro Inventur."
+    },
+    "sheet": {
+      "back": "Inventuren",
+      "tabsLabel": "Inventurbereiche",
+      "tab": "Zählliste",
+      "search": "Artikel oder Charge suchen",
+      "filter": "Anzeigen",
+      "filters": {
+        "all": "Alle",
+        "notCounted": "Nicht gezählt",
+        "variance": "Mit Differenz"
+      },
+      "showBook": "Buchbestände zeigen",
+      "blindHint": "Blindzählung: Die Buchbestände sind verborgen, damit gezählt wird, was wirklich da ist.",
+      "noLines": "Hier gibt es nichts zu zählen. Gefundene Ware hinzufügen, falls vorhanden.",
+      "noMatches": "Keine passenden Zeilen.",
+      "linesCount_one": "{{count}} Zeile",
+      "linesCount_other": "{{count}} Zeilen",
+      "book": "Buch {{qty}}",
+      "found": "Bei der Zählung gefunden",
+      "countedFor": "Gezählte Menge von {{item}}",
+      "sameAsBook": "Wie Buch",
+      "notCountedYet": "Noch nicht gezählt",
+      "unsaved_one": "{{count}} Änderung nicht gespeichert",
+      "unsaved_other": "{{count}} Änderungen nicht gespeichert",
+      "discard": "Verwerfen",
+      "save": "Mengen speichern",
+      "saved_one": "{{count}} Zeile gespeichert.",
+      "saved_other": "{{count}} Zeilen gespeichert.",
+      "invalid_one": "{{count}} Zeile enthält keine gültige Zahl.",
+      "invalid_other": "{{count}} Zeilen enthalten keine gültige Zahl.",
+      "saveFirst": "Zuerst die Mengen speichern.",
+      "frozenTitle": "{{warehouse}} ist für diese Inventur eingefroren",
+      "frozenDescription": "Nichts geht rein oder raus, bis sie freigegeben oder storniert ist.",
+      "spotTitle": "Stichprobe",
+      "spotDescription": "Die Arbeit läuft weiter. Die Buchbestände werden bei der Freigabe neu gelesen.",
+      "postedTitle": "Freigegeben {{date}}",
+      "postedDescription": "Jede Differenz wurde als Korrektur mit Buchung gebucht.",
+      "toMovements": "Korrekturen ansehen",
+      "cancelledTitle": "Storniert {{date}}"
+    },
+    "stats": {
+      "counted": "Gezählt",
+      "notCounted": "Nicht gezählt",
+      "shortage": "Fehlmenge",
+      "surplus": "Mehrmenge",
+      "match": "Stimmt",
+      "value": "Wert der Differenzen"
+    },
+    "variance": {
+      "match": "Stimmt"
+    },
+    "actions": {
+      "reason": "Grund",
+      "reasonHint": "3 bis 500 Zeichen.",
+      "approve": {
+        "button": "Inventur freigeben",
+        "title": "Inventur {{number}} freigeben?",
+        "confirm": "Freigeben und buchen",
+        "success": "Inventur {{number}} freigegeben.",
+        "description": {
+          "full": "Jede Differenz wird eine Korrektur auf Regal und Charge, mit Buchung. Das Lager wird wieder freigegeben.",
+          "spot": "Die Buchbestände werden jetzt neu gelesen; jede Differenz wird eine Korrektur mit Buchung."
+        },
+        "notCounted_one": "{{count}} Zeile ist noch nicht gezählt.",
+        "notCounted_other": "{{count}} Zeilen sind noch nicht gezählt.",
+        "effect_one": "{{count}} Korrektur wird gebucht.",
+        "effect_other": "{{count}} Korrekturen werden gebucht."
+      },
+      "cancel": {
+        "button": "Inventur stornieren",
+        "title": "Inventur {{number}} stornieren?",
+        "confirm": "Inventur stornieren",
+        "success": "Inventur {{number}} storniert.",
+        "description": "Nichts wird gebucht. Ein eingefrorenes Lager wird freigegeben."
+      }
+    },
+    "add": {
+      "button": "Gefundene Ware hinzufügen",
+      "title": "Gefundene Ware hinzufügen",
+      "description": "Ware im Regal, die nicht in den Büchern steht. Sie zählt als Mehrmenge.",
+      "submit": "Zeile hinzufügen",
+      "success": "{{item}} zur Inventur hinzugefügt.",
+      "batch": "Charge",
+      "batchHint": "Optional – falls auf der Packung lesbar.",
+      "noBatch": "Ohne Charge",
+      "qty": "Gezählt ({{unit}})",
+      "qtyInvalid": "Zahl eingeben (0 oder mehr, bis 4 Dezimalstellen).",
+      "shelfRequired": "Regal wählen.",
+      "preview": "Der Buchbestand dieser Zeile ist 0."
+    },
+    "warehouseBanner": {
+      "title": "Inventur {{number}} ist offen",
+      "frozen": "Vollinventur: Das Lager ist eingefroren. {{counted}} von {{total}} Zeilen gezählt.",
+      "spot": "Stichprobe: {{counted}} von {{total}} Zeilen gezählt.",
+      "open": "Zählliste öffnen"
+    }
+  },
+  "reorder": {
+    "headOffice": "Hauptlager",
+    "severity": {
+      "critical": "Ausverkauft",
+      "high": "Sehr niedrig",
+      "normal": "Niedrig"
+    },
+    "tab": {
+      "error": "Meldebestand konnte nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "none": {
+        "title": "Nicht überwacht",
+        "description": "Meldebestand festlegen, um gewarnt zu werden, wenn eine Filiale knapp wird."
+      },
+      "set": "Meldebestand festlegen",
+      "change": "Ändern",
+      "level": "Meldebestand",
+      "qty": "Vorgeschlagene Bestellmenge",
+      "below": "Filialen unter Meldebestand",
+      "branches": "Bestand je Filiale",
+      "branchesHint": "Alle Lager einer Filiale zusammen, verglichen mit dem Meldebestand.",
+      "meter": "{{qty}} auf Lager",
+      "belowLevel": "Unter Meldebestand",
+      "ok": "OK",
+      "toAlert": "Warnung ansehen"
+    },
+    "form": {
+      "title": "Meldebestand",
+      "description": "Hat eine Filiale so viel {{item}} oder weniger, öffnet sich eine Warnung.",
+      "submit": "Speichern",
+      "watch": "Artikel überwachen",
+      "watchHint": "Ausschalten, um die Warnungen für diesen Artikel zu beenden.",
+      "level": "Meldebestand",
+      "levelHint": "Warnung bei dieser Menge oder weniger.",
+      "levelRequired": "Meldebestand eingeben.",
+      "levelInvalid": "Zahl größer als 0 eingeben.",
+      "qty": "Vorgeschlagene Bestellmenge",
+      "qtyHint": "Optional – wird in der Warnung gezeigt.",
+      "qtyInvalid": "Zahl größer als 0 eingeben.",
+      "preview": "Eine Warnung öffnet sich, wenn eine Filiale {{level}} oder weniger hat.",
+      "stopPreview": "Warnungen für diesen Artikel werden geschlossen, neue öffnen sich nicht.",
+      "saved": "Meldebestand von {{item}} gespeichert.",
+      "stopped": "{{item}} wird nicht mehr überwacht."
+    },
+    "alerts": {
+      "title": "Warnungen bei niedrigem Bestand",
+      "description": "Artikel auf oder unter dem Meldebestand, je Filiale.",
+      "statusLabel": "Warnungen",
+      "open": "Offen",
+      "resolved": "Geschlossen",
+      "itemFilter": "Artikel: {{item}}",
+      "branch": "Filiale",
+      "allBranches": "Alle Filialen",
+      "stockVsLevel": "{{qty}} von {{level}}",
+      "shortage": "Es fehlen {{qty}}",
+      "suggested": "{{qty}} bestellen",
+      "since": "Seit {{date}}",
+      "closedOn": "Geschlossen {{date}}",
+      "reason": {
+        "stock_replenished": "Ware ist eingegangen",
+        "policy_changed": "Meldebestand geändert",
+        "policy_removed": "Überwachung beendet"
+      },
+      "empty": {
+        "open": {
+          "title": "Nichts wird knapp",
+          "description": "Artikel mit Meldebestand erscheinen hier, wenn eine Filiale ihn erreicht."
+        },
+        "resolved": {
+          "title": "Keine geschlossenen Warnungen",
+          "description": "Warnungen schließen sich selbst, wenn der Bestand wieder über dem Meldebestand liegt."
+        }
+      }
+    }
+  },
+  "transfers": {
+    "title": "Umlagerungen",
+    "description": "Ware zwischen Lagern bewegen – mit Freigabe, Versand und Empfang.",
+    "new": "Neue Umlagerung",
+    "search": "Nach Umlagerungsnummer suchen",
+    "overdue": "Verspätet",
+    "linesCount_one": "{{count}} Zeile",
+    "linesCount_other": "{{count}} Zeilen",
+    "status": {
+      "draft": "Entwurf",
+      "pending_approval": "Wartet auf Freigabe",
+      "approved": "Freigegeben",
+      "in_transit": "Unterwegs",
+      "received": "Empfangen",
+      "closed": "Abgeschlossen",
+      "cancelled": "Storniert",
+      "reversed": "Rückgängig gemacht"
+    },
+    "columns": {
+      "number": "Umlagerung",
+      "route": "Von → nach",
+      "lines": "Zeilen",
+      "status": "Status",
+      "date": "Erstellt",
+      "arrival": "Erwartet"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "Alle",
+      "late": "Nur verspätete",
+      "branch": "Filiale",
+      "allBranches": "Alle Filialen"
+    },
+    "empty": {
+      "title": "Noch keine Umlagerungen",
+      "description": "Ware aus einem anderen Lager anfordern; sie wird freigegeben, versendet und empfangen."
+    },
+    "fields": {
+      "source": "Von Lager",
+      "destination": "Nach Lager",
+      "notes": "Notizen"
+    },
+    "qty": {
+      "requested": "Angefordert",
+      "reserved": "Reserviert",
+      "issued": "Versendet",
+      "received": "Empfangen",
+      "rejected": "Abgelehnt",
+      "returned": "Zurückgeschickt",
+      "writtenOff": "Abgeschrieben",
+      "inTransit": "Unterwegs"
+    },
+    "form": {
+      "back": "Umlagerungen",
+      "newTitle": "Neue Umlagerungsanforderung",
+      "editTitle": "{{number}} bearbeiten",
+      "description": "Beide Lager und die Ware wählen. Erst beim Einreichen wird reserviert.",
+      "sourceHint": "Wo die Ware abgeht.",
+      "destinationHint": "Wo sie ankommen soll.",
+      "sourceRequired": "Abgangslager wählen.",
+      "destinationRequired": "Ziellager wählen.",
+      "sameWarehouse": "Zwei verschiedene Lager wählen.",
+      "notesPlaceholder": "z. B. Wochenendversorgung",
+      "lines_one": "{{count}} Zeile",
+      "lines_other": "{{count}} Zeilen",
+      "pickHeadFirst": "Zuerst beide Lager wählen, dann die Artikel hinzufügen.",
+      "addLine": "Zeile hinzufügen",
+      "removeLine": "Zeile {{line}} entfernen",
+      "batch": "Charge",
+      "batchAuto": "Automatisch (nächstes Ablaufdatum)",
+      "batchHint": "Automatisch lassen, außer eine bestimmte Charge muss raus.",
+      "fromShelf": "Aus Regal",
+      "fromShelfHint": "Optional – leer = beliebiges Regal.",
+      "anyShelf": "Beliebiges Regal",
+      "lineNote": "Notiz",
+      "tooManyLines": "Höchstens 200 Zeilen pro Umlagerung.",
+      "noLines": "Vor dem Einreichen mindestens eine Zeile hinzufügen.",
+      "draftHint": "Ein Entwurf reserviert nichts. Beim Einreichen wird der Bestand geprüft und reserviert.",
+      "saveDraft": "Entwurf speichern",
+      "saveAndSubmit": "Speichern & einreichen",
+      "savedDraft": "Entwurf {{number}} gespeichert.",
+      "savedNotSubmitted": "Der Entwurf wurde gespeichert, aber nicht eingereicht.",
+      "shortageLine": "Nicht genug: {{available}} verfügbar für {{requested}}.",
+      "shortageItem": "Nicht genug von diesem Artikel im Lager: {{available}} verfügbar für insgesamt {{requested}}.",
+      "fromTemplate": "Aus Vorlage",
+      "saveAsTemplate": "Als Vorlage speichern",
+      "rejectedTitle": "Diese Anforderung wurde abgelehnt – korrigieren und erneut einreichen",
+      "notDraft": "Nur Entwürfe können bearbeitet werden.",
+      "openTransfer": "Umlagerung öffnen",
+      "shortageToast": "Für einige Zeilen reicht der Bestand nicht – siehe markierte Zeilen."
+    },
+    "actions": {
+      "edit": "Bearbeiten",
+      "reason": "Grund",
+      "reasonHint": "3 bis 500 Zeichen.",
+      "submit": {
+        "button": "Einreichen",
+        "title": "{{number}} einreichen?",
+        "description": "Der Bestand wird geprüft und reserviert; dann wartet die Anforderung auf die Freigabe der abgebenden Filiale.",
+        "confirm": "Einreichen",
+        "success": "{{number}} zur Freigabe eingereicht."
+      },
+      "approve": {
+        "button": "Freigeben",
+        "title": "{{number}} freigeben?",
+        "description": "Danach kann das abgebende Lager die Ware ausgeben.",
+        "confirm": "Freigeben",
+        "success": "{{number}} freigegeben."
+      },
+      "reject": {
+        "button": "Ablehnen",
+        "title": "{{number}} ablehnen?",
+        "description": "Zurück zum Entwurf, die Reservierung wird aufgehoben. Der Grund wird angezeigt.",
+        "confirm": "Ablehnen",
+        "success": "{{number}} zurück im Entwurf."
+      },
+      "cancel": {
+        "button": "Stornieren",
+        "title": "{{number}} stornieren?",
+        "description": "Die Anforderung endet und jede Reservierung wird aufgehoben.",
+        "confirm": "Umlagerung stornieren",
+        "success": "{{number}} storniert."
+      },
+      "recall": {
+        "button": "Sendung zurückrufen",
+        "title": "{{number}} zurückrufen?",
+        "description": "Noch nichts empfangen: Alles Unterwegs geht zurück ins abgebende Lager, die Umlagerung wird storniert.",
+        "confirm": "Zurückrufen",
+        "success": "{{number}} zurückgerufen."
+      },
+      "reverse": {
+        "button": "Rückgängig machen",
+        "title": "{{number}} rückgängig machen?",
+        "description": "Jede Bewegung wird mit ihrer Buchung storniert, die Ware geht zurück ins abgebende Lager.",
+        "confirm": "Rückgängig machen",
+        "success": "{{number}} rückgängig gemacht.",
+        "warning": "Schlägt fehl, wenn die empfangene Ware am Ziel schon verbraucht wurde."
+      },
+      "finalize": {
+        "button": "Umlagerung abschließen",
+        "title": "{{number}} abschließen?",
+        "description": "Alles ist abgerechnet. Die Umlagerung wird geschlossen und kann sich nicht mehr ändern.",
+        "confirm": "Abschließen",
+        "success": "{{number}} abgeschlossen."
+      }
+    },
+    "detail": {
+      "back": "Umlagerungen",
+      "tabsLabel": "Bereiche der Umlagerung",
+      "tabs": {
+        "lines": "Zeilen",
+        "documents": "Belege",
+        "reconciliation": "Abgleich",
+        "timeline": "Verlauf"
+      },
+      "noLines": "Diese Umlagerung hat noch keine Zeilen.",
+      "fefo": "Charge nach nächstem Ablaufdatum",
+      "shortReason": "Weniger versendet: {{reason}}",
+      "rejectionReason": "Beim Empfang abgelehnt: {{reason}}",
+      "ownRequest": "Sie haben diese Anforderung erstellt oder eingereicht – jemand anderes muss sie freigeben.",
+      "pendingTitle": "Wartet auf Freigabe",
+      "pendingDescription": "Die Ware ist für diese Umlagerung reserviert, bis sie ausgegeben, abgelehnt oder storniert wird.",
+      "rejectedTitle": "Abgelehnt {{date}}",
+      "cancelledTitle": "Storniert {{date}}",
+      "reversedTitle": "Rückgängig gemacht {{date}}"
+    },
+    "shipment": {
+      "title": "Versand",
+      "button": "Versanddaten",
+      "description": "Wer die Ware transportiert und wann sie ankommen soll. Feld leeren, um es zu entfernen.",
+      "carrier": "Transporteur",
+      "carrierPlaceholder": "z. B. Restaurant-Lieferwagen",
+      "vehicle": "Kennzeichen",
+      "driver": "Fahrer",
+      "phone": "Telefon des Fahrers",
+      "tracking": "Sendungsnummer",
+      "arrival": "Erwartete Ankunft",
+      "notes": "Versandnotizen",
+      "saved": "Versanddaten von {{number}} gespeichert."
+    },
+    "issue": {
+      "button": "Ware ausgeben",
+      "title": "Ware ausgeben",
+      "description": "Die Ware verlässt {{from}} und ist unterwegs. Menge nur ändern, wenn weniger versendet wird.",
+      "approved": "Freigegeben {{qty}}",
+      "sent": "Versendet ({{unit}})",
+      "shortReason": "Warum weniger?",
+      "shortReasonPlaceholder": "z. B. nicht genug im Regal",
+      "qtyInvalid": "Zahl eingeben (0 oder mehr).",
+      "moreThanApproved": "Mehr als freigegeben.",
+      "reasonRequired": "Grund für die geringere Menge angeben.",
+      "nothing": "Es würde nichts versendet.",
+      "submit": "Ware ausgeben",
+      "success": "Ware von {{number}} ist unterwegs."
+    },
+    "receive": {
+      "button": "Empfangen",
+      "title": "Ware empfangen",
+      "description": "Was in {{to}} angekommen ist. Der Empfang kann in mehreren Schritten erfolgen.",
+      "awaiting": "Erwartet {{qty}}",
+      "received": "Empfangen ({{unit}})",
+      "rejected": "Abgelehnt ({{unit}})",
+      "shelf": "Regal",
+      "defaultShelf": "Standardregal des Artikels",
+      "reason": "Warum abgelehnt?",
+      "reasonHint": "Abgelehnte Ware bleibt unterwegs, bis sie zurückgeschickt oder abgeschrieben wird.",
+      "reasonPlaceholder": "Grund wählen",
+      "qtyInvalid": "Zahlen eingeben (0 oder mehr).",
+      "moreThanAwaiting": "Empfangen + abgelehnt ist mehr als erwartet.",
+      "reasonRequired": "Ablehnungsgrund wählen.",
+      "nothing": "Empfangene oder abgelehnte Menge eingeben.",
+      "submit": "Empfangen",
+      "success": "Empfang von {{number}} erfasst."
+    },
+    "inTransit": {
+      "title": "Ware unterwegs",
+      "description": "Alles, was ein Lager verlassen hat und noch nicht angekommen ist.",
+      "item": "Artikel",
+      "qtyColumn": "Menge",
+      "value": "Wert",
+      "issuedAt": "Versendet",
+      "totalValue": "Gesamtwert unterwegs",
+      "onTheWay": "Unterwegs {{qty}}",
+      "rejectedPending": "abgelehnt {{qty}}",
+      "qty": "Menge ({{unit}})",
+      "qtyInvalid": "Zahl eingeben (0 oder mehr).",
+      "moreThanInTransit": "Mehr als unterwegs ist.",
+      "nothing": "In mindestens einer Zeile eine Menge eingeben.",
+      "empty": {
+        "title": "Nichts unterwegs",
+        "description": "Ware erscheint hier zwischen Ausgabe und Empfang."
+      }
+    },
+    "return": {
+      "button": "An Absender zurück",
+      "title": "Zurück ins abgebende Lager",
+      "description": "Noch unterwegs befindliche Ware geht zurück nach {{from}}.",
+      "shelf": "Zurück ins Regal",
+      "defaultShelf": "Regal der Zeile oder Standardregal",
+      "reason": "Grund",
+      "reasonPlaceholder": "z. B. beim Transport beschädigt",
+      "submit": "Zurückschicken",
+      "success": "Rücksendung von {{number}} erfasst."
+    },
+    "writeOff": {
+      "button": "Abschreiben",
+      "title": "Verlust abschreiben",
+      "description": "Unterwegs verlorene Ware wird als Aufwand abgeschrieben.",
+      "type": "Was ist passiert",
+      "typePlaceholder": "Auswählen",
+      "typeRequired": "Auswählen, was passiert ist.",
+      "notes": "Notiz",
+      "submit": "Abschreiben",
+      "success": "Abschreibung von {{number}} erfasst."
+    },
+    "rejectionReasons": {
+      "damaged": "Beschädigt",
+      "expired": "Abgelaufen",
+      "wrong_item": "Falscher Artikel",
+      "quality": "Qualität",
+      "excess": "Mehr als bestellt",
+      "other": "Sonstiges"
+    },
+    "varianceTypes": {
+      "damage": "Beschädigung",
+      "theft": "Diebstahl",
+      "count_error": "Zählfehler",
+      "expiry": "Abgelaufen",
+      "lost": "Verloren",
+      "other": "Sonstiges"
+    },
+    "documents": {
+      "types": {
+        "GIV": "Warenausgang",
+        "GRV": "Wareneingang",
+        "RTV": "Rücksendung",
+        "WOF": "Abschreibung",
+        "REV": "Storno"
+      },
+      "empty": {
+        "title": "Noch keine Belege",
+        "description": "Belege entstehen bei Ausgabe, Empfang, Rücksendung oder Abschreibung."
+      }
+    },
+    "reconciliation": {
+      "item": "Artikel",
+      "ok": "Alles stimmt überein",
+      "open": "Noch nicht abgeglichen",
+      "hint": "Versendet = empfangen + zurückgeschickt + abgeschrieben + noch unterwegs."
+    },
+    "events": {
+      "created": "Erstellt",
+      "submitted": "Eingereicht",
+      "approved": "Freigegeben",
+      "rejected": "Abgelehnt",
+      "cancelled": "Storniert",
+      "goods_issued": "Ware ausgegeben",
+      "shipment_updated": "Versand aktualisiert",
+      "received": "Empfangen",
+      "received_with_rejection": "Mit Ablehnungen empfangen",
+      "returned": "An Absender zurück",
+      "variance_written_off": "Verlust abgeschrieben",
+      "fully_received": "Vollständig empfangen",
+      "closed": "Abgeschlossen",
+      "recalled": "Sendung zurückgerufen",
+      "reversed": "Rückgängig gemacht"
+    },
+    "templates": {
+      "title": "Vorlagen",
+      "description": "Wiederkehrende Umlagerungen mit einem Klick.",
+      "new": "Neue Vorlage",
+      "newTitle": "Neue Umlagerungsvorlage",
+      "newDescription": "Beide Lager und die üblichen Zeilen.",
+      "name": "Name der Vorlage",
+      "namePlaceholder": "z. B. Tägliche Versorgung Abdoun",
+      "nameHint": "Chargen und Regale werden in einer Vorlage nicht gespeichert.",
+      "nameRequired": "Namen eingeben.",
+      "fixLines": "Jede Zeile braucht Artikel, Menge und Einheit.",
+      "saveTitle": "Als Vorlage speichern",
+      "saveDescription_one": "Die Lager und {{count}} Zeile werden unter einem Namen gespeichert.",
+      "saveDescription_other": "Die Lager und {{count}} Zeilen werden unter einem Namen gespeichert.",
+      "saveConfirm": "Vorlage speichern",
+      "saved": "Vorlage „{{name}}“ gespeichert.",
+      "pickTitle": "Neu aus Vorlage",
+      "pickDescription": "Ein Entwurf mit den Lagern und Zeilen der Vorlage wird erstellt.",
+      "use": "Verwenden",
+      "used": "Entwurf {{number}} aus der Vorlage erstellt.",
+      "delete": "{{name}} löschen",
+      "deleteTitle": "„{{name}}“ löschen?",
+      "deleteDescription": "Sie verschwindet aus der Liste. Bereits erstellte Umlagerungen bleiben.",
+      "deleteConfirm": "Löschen",
+      "deleted": "Vorlage „{{name}}“ gelöscht.",
+      "empty": {
+        "title": "Noch keine Vorlagen",
+        "description": "Eine wiederkehrende Umlagerung als Vorlage speichern."
+      }
+    },
+    "trace": {
+      "empty": {
+        "title": "Nicht umgelagert",
+        "description": "Diese Charge wurde nicht zwischen Lagern bewegt."
+      }
+    },
+    "performance": {
+      "title": "Kennzahlen",
+      "description": "Wie schnell und genau Umlagerungen laufen (im Zeitraum erstellte Umlagerungen).",
+      "total": "Umlagerungen",
+      "approval": "Ø Freigabedauer",
+      "transit": "Ø Zeit unterwegs",
+      "cycle": "Ø Gesamtdauer",
+      "hours": "{{value}} Std.",
+      "fillRate": "Erfüllungsgrad",
+      "fillRateHint": "Versendet im Vergleich zu angefordert.",
+      "accuracy": "Empfangsgenauigkeit",
+      "accuracyHint": "Empfangen im Vergleich zu versendet.",
+      "quantities": "Mengen",
+      "mixedUnits": "Summen in Basiseinheiten über alle Artikel.",
+      "byStatus": "Nach Status"
     }
   }
 }

@@ -22,6 +22,9 @@ import {
   filterWarehouses,
   generateWarehouseCode,
   linksOf,
+  mapWarehouse,
+  pickableStorageKind,
+  selectableWarehouses,
   sortWarehouses,
   supplyLinkProblem,
   toCreateWarehouseRequest,
@@ -44,6 +47,8 @@ const warehouse = (id: string, name: string, extra: Partial<Warehouse> = {}): Wa
   frozenBy: null,
   createdAt: "2026-09-01T00:00:00Z",
   updatedAt: "2026-09-01T00:00:00Z",
+  storageKind: "general",
+  isSystem: false,
   ...extra,
 });
 
@@ -73,23 +78,83 @@ describe("warehouses", () => {
     expect(generateWarehouseCode("Central Store", 1)).toMatch(/^CENTRAL_STORE_[A-Z2-9]{4}$/);
   });
 
-  it("branch warehouse needs a branch; parent never sends one", () => {
-    expect(warehouseFormSchema.safeParse({ name: "A", type: "child", branchId: "" }).success).toBe(false);
+  it("branch warehouse needs a branch; parent never sends one; storage kind sent", () => {
     expect(
-      toCreateWarehouseRequest({ name: " Main ", type: "parent", branchId: "b1" }, "MAIN"),
-    ).toEqual({ code: "MAIN", name: "Main", warehouse_type: "parent" });
+      warehouseFormSchema.safeParse({ name: "A", type: "child", branchId: "", storageKind: "general" })
+        .success,
+    ).toBe(false);
     expect(
-      toCreateWarehouseRequest({ name: "Abdoun", type: "child", branchId: "b1" }, "ABDOUN"),
-    ).toEqual({ code: "ABDOUN", name: "Abdoun", warehouse_type: "child", branch_id: "b1" });
+      warehouseFormSchema.safeParse({ name: "A", type: "parent", branchId: "", storageKind: "scrap" })
+        .success,
+    ).toBe(false);
+    expect(
+      toCreateWarehouseRequest(
+        { name: " Main ", type: "parent", branchId: "b1", storageKind: "general" },
+        "MAIN",
+      ),
+    ).toEqual({ code: "MAIN", name: "Main", warehouse_type: "parent", storage_kind: "general" });
+    expect(
+      toCreateWarehouseRequest(
+        { name: "Abdoun", type: "child", branchId: "b1", storageKind: "freezer" },
+        "ABDOUN",
+      ),
+    ).toEqual({
+      code: "ABDOUN",
+      name: "Abdoun",
+      warehouse_type: "child",
+      branch_id: "b1",
+      storage_kind: "freezer",
+    });
   });
 
-  it("patch only when the name changed", () => {
+  it("patch only what changed (name, storage kind)", () => {
     expect(buildWarehousePatch({ name: "Main" }, { name: " Main " })).toEqual({});
     expect(buildWarehousePatch({ name: "Main" }, { name: "Central" })).toEqual({ name: "Central" });
+    expect(
+      buildWarehousePatch(
+        { name: "Main", storageKind: "general" },
+        { name: "Main", storageKind: "cold_storage" },
+      ),
+    ).toEqual({ storage_kind: "cold_storage" });
+    expect(
+      buildWarehousePatch({ name: "Main", storageKind: "general" }, { name: "Main", storageKind: "general" }),
+    ).toEqual({});
   });
 
-  it("parents first, then by branch, then by name", () => {
+  it("system warehouses (in transit, scrap) never offered to move stock", () => {
     const list = [
+      warehouse("a", "Central"),
+      warehouse("t", "In transit", { isSystem: true, storageKind: "in_transit" }),
+      warehouse("s", "Scrap", { isSystem: true, storageKind: "scrap" }),
+    ];
+
+    expect(selectableWarehouses(list).map((w) => w.id)).toEqual(["a"]);
+    expect(
+      mapWarehouse({
+        id: "x",
+        branch_id: null,
+        code: "SYS-TRANSIT",
+        name: "In transit",
+        warehouse_type: "parent",
+        costing_method: "weighted_average",
+        status: "active",
+        is_active: true,
+        frozen_at: null,
+        frozen_reason: null,
+        frozen_by: null,
+        created_at: "",
+        updated_at: "",
+        storage_kind: "in_transit",
+        is_system: true,
+      }),
+    ).toMatchObject({ storageKind: "in_transit", isSystem: true });
+    expect(pickableStorageKind("scrap")).toBe("general");
+    expect(pickableStorageKind("freezer")).toBe("freezer");
+  });
+
+  it("parents first, then by branch, then by name; system ones last", () => {
+    const list = [
+      warehouse("t", "In transit", { isSystem: true, storageKind: "in_transit" }),
       warehouse("b", "Kitchen", { type: "child", branchId: "abdoun" }),
       warehouse("a", "Central"),
       warehouse("c", "Bar", { type: "child", branchId: "abdoun" }),
@@ -100,6 +165,7 @@ describe("warehouses", () => {
       "a",
       "c",
       "b",
+      "t",
     ]);
   });
 
@@ -112,6 +178,9 @@ describe("warehouses", () => {
     expect(filterWarehouses(list, { search: "abd" }).map((w) => w.id)).toEqual(["b"]);
     expect(filterWarehouses(list, { search: "", status: "frozen" })).toHaveLength(1);
     expect(countWarehouses(list)).toMatchObject({ all: 2, active: 1, frozen: 1, parent: 1, branches: 1 });
+    expect(
+      countWarehouses([...list, warehouse("s", "Scrap", { isSystem: true, storageKind: "scrap" })]),
+    ).toMatchObject({ all: 2, active: 1 });
   });
 
   it("supply link rules: self, child → parent, duplicate", () => {
@@ -162,6 +231,12 @@ describe("stock", () => {
       sourceType: reversed ? "reversal" : "manual",
       receivedAt: "",
       createdBy: null,
+      batchId: null,
+      groupId: null,
+      reason: null,
+      unitCost: null,
+      totalCost: null,
+      locationId: null,
     });
     const list = [movement("m1"), movement("m2", "m1"), movement("m3")];
     const reversed = reversedIdsOf(list);
@@ -172,7 +247,16 @@ describe("stock", () => {
   });
 
   it("form: quantity must be a positive number, not zero; a unit is needed", () => {
-    const base = { ...NEW_MOVEMENT, itemId: "rice", warehouseId: "w1", uomId: "kg" };
+    const base = {
+      ...NEW_MOVEMENT,
+      itemId: "rice",
+      warehouseId: "w1",
+      uomId: "kg",
+      batchNo: "B-1",
+      expiryDate: "2027-01-31",
+      unitCost: "2",
+      supplierId: "s1",
+    };
 
     expect(movementFormSchema.safeParse({ ...base, qty: "0" }).success).toBe(false);
     expect(movementFormSchema.safeParse({ ...base, qty: "abc" }).success).toBe(false);
@@ -193,6 +277,8 @@ describe("stock", () => {
 
     expect(
       toCreateMovementRequest({
+        ...NEW_MOVEMENT,
+        batchMode: "auto",
         type: "adjustment",
         itemId: "rice",
         warehouseId: "w1",
@@ -204,6 +290,10 @@ describe("stock", () => {
 
     expect(
       toCreateMovementRequest({
+        ...NEW_MOVEMENT,
+        batchNo: "B-1",
+        expiryDate: "2027-01-31",
+        unitCost: "2",
         type: "receive",
         itemId: "rice",
         warehouseId: "w1",

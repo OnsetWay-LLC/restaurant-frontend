@@ -1,0 +1,342 @@
+{
+  "common": {
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…"
+  },
+  "employees": {
+    "title": "Mitarbeitende",
+    "description": "Personalakten deines Teams – nicht dasselbe wie Anmeldekonten.",
+    "add": "Neue:r Mitarbeiter:in",
+    "search": "Nach Name, Personalnummer oder Ausweisnummer suchen",
+    "unknownBranch": "Unbekannte Filiale",
+    "filters": {
+      "status": "Beschäftigungsstatus",
+      "all": "Alle",
+      "allPositions": "Alle Positionen"
+    },
+    "status": {
+      "active": "Im Dienst",
+      "on_leave": "Im Urlaub",
+      "suspended": "Suspendiert",
+      "terminated": "Ausgeschieden"
+    },
+    "columns": {
+      "name": "Mitarbeiter:in",
+      "position": "Position",
+      "branch": "Filiale",
+      "hireDate": "Eingestellt",
+      "status": "Status"
+    },
+    "empty": {
+      "title": "Noch keine Mitarbeitenden",
+      "description": "Füge dein Team hinzu, um Daten, Gehalt und Zeiterfassung an einem Ort zu haben."
+    },
+    "gender": {
+      "male": "Männlich",
+      "female": "Weiblich"
+    },
+    "attendance": {
+      "none": "Nicht festgelegt",
+      "biometric": "Fingerabdruck",
+      "pin": "PIN-Code",
+      "geofenced_mobile": "Mobile App (in der Filiale)"
+    },
+    "attendanceHint": {
+      "biometric": "Stempelt am Fingerabdruckgerät.",
+      "pin": "Stempelt mit einem persönlichen Code.",
+      "geofenced_mobile": "Stempelt per Handy, nur im Bereich der Filiale."
+    },
+    "fields": {
+      "fullName": "Vollständiger Name",
+      "nationalId": "Ausweisnummer",
+      "dateOfBirth": "Geburtsdatum",
+      "gender": "Geschlecht",
+      "nationality": "Staatsangehörigkeit",
+      "photoUrl": "Foto-Link",
+      "branch": "Filiale",
+      "hireDate": "Einstellungsdatum",
+      "attendanceMethod": "Zeiterfassung",
+      "baseSalary": "Grundgehalt",
+      "currency": "Währung",
+      "socialSecurity": "Sozialversicherung",
+      "bankName": "Bank",
+      "iban": "IBAN",
+      "terminationDate": "Letzter Arbeitstag",
+      "code": "Personalnummer",
+      "position": "Position",
+      "createdAt": "Angelegt",
+      "department": "Abteilung"
+    },
+    "form": {
+      "newTitle": "Neue:r Mitarbeiter:in",
+      "editTitle": "{{name}} bearbeiten",
+      "newDescription": "Die Personalnummer wird automatisch vergeben.",
+      "editDescription": "Nur Änderungen werden gespeichert.",
+      "create": "Hinzufügen",
+      "save": "Änderungen speichern",
+      "created": "{{name}} als {{code}} hinzugefügt.",
+      "updated": "{{name}} aktualisiert.",
+      "sections": {
+        "personal": "Persönlich",
+        "work": "Arbeit",
+        "pay": "Gehalt & Bank"
+      },
+      "nationalIdHint": "Muss eindeutig sein.",
+      "notSaid": "Nicht angegeben",
+      "nationalityPlaceholder": "Land wählen",
+      "noMatches": "Keine Treffer",
+      "photoHint": "Optional – ein Link zu einem Foto.",
+      "branchMoveHint": "Für einen Filialwechsel brauchst du Zugriff auf die neue Filiale.",
+      "branchPlaceholder": "Filiale wählen",
+      "salaryHint": "Leer = 0. Bis zu 4 Nachkommastellen.",
+      "currencyHint": "Leer = Währung der Filiale ({{currency}}).",
+      "branchCurrency": "Währung der Filiale",
+      "socialOn": "In der Sozialversicherung angemeldet.",
+      "socialOff": "Nicht in der Sozialversicherung angemeldet.",
+      "ibanHint": "Leerzeichen sind ok – wir prüfen beim Tippen.",
+      "errors": {
+        "nameRequired": "Gib den vollständigen Namen ein.",
+        "nationalIdRequired": "Gib die Ausweisnummer ein.",
+        "hireDateRequired": "Gib das Einstellungsdatum ein.",
+        "branchRequired": "Wähle eine Filiale.",
+        "tooLong": "Das ist zu lang.",
+        "dateInvalid": "Gib ein gültiges Datum ein.",
+        "birthAfterHire": "Das Geburtsdatum muss vor dem Einstellungsdatum liegen.",
+        "ibanInvalid": "Diese IBAN ist ungültig. Prüfe Buchstaben und Ziffern.",
+        "salaryInvalid": "Gib eine Zahl ≥ 0 ein (bis zu 4 Nachkommastellen).",
+        "urlInvalid": "Gib einen Link ein, der mit http:// oder https:// beginnt."
+      },
+      "positionHint": "Die Berufsbezeichnung aus der Positionsliste.",
+      "noPosition": "Keine Position",
+      "noPositionsYet": "Noch keine Positionen – lege sie zuerst unter Positionen an."
+    },
+    "statusDialog": {
+      "active": {
+        "title": "{{name}} zurück in den Dienst?",
+        "description": "Wird wieder als im Dienst angezeigt. Ein letzter Arbeitstag wird gelöscht.",
+        "confirm": "Zurück in den Dienst"
+      },
+      "on_leave": {
+        "title": "{{name}} in den Urlaub setzen?",
+        "description": "Bleibt im Team; du kannst jederzeit zurücksetzen.",
+        "confirm": "Urlaub"
+      },
+      "suspended": {
+        "title": "{{name}} suspendieren?",
+        "description": "Bleibt im Team, wird aber als suspendiert markiert.",
+        "confirm": "Suspendieren"
+      },
+      "terminated": {
+        "title": "Beschäftigung von {{name}} beenden?",
+        "description": "Akte und Verlauf bleiben erhalten.",
+        "confirm": "Beschäftigung beenden",
+        "hint": "Nicht vor dem Einstellungsdatum ({{date}}).",
+        "problem": {
+          "invalid": "Gib ein gültiges Datum ein.",
+          "beforeHire": "Der letzte Tag darf nicht vor dem Einstellungsdatum liegen."
+        }
+      },
+      "saved": "{{name}} ist jetzt: {{status}}."
+    },
+    "attendanceDialog": {
+      "title": "Wie stempelt {{name}}?",
+      "description": "Die Änderung gilt sofort.",
+      "saved": "Zeiterfassung: {{method}}."
+    },
+    "actions": {
+      "backToWork": "Zurück in den Dienst",
+      "onLeave": "Urlaub",
+      "suspend": "Suspendieren",
+      "terminate": "Beschäftigung beenden",
+      "edit": "Bearbeiten",
+      "attendance": "Zeiterfassung",
+      "statusFor": "Status von {{name}} ändern"
+    },
+    "profile": {
+      "back": "Mitarbeitende",
+      "tabsLabel": "Bereiche der Personalakte",
+      "tabs": {
+        "overview": "Übersicht",
+        "personal": "Persönlich",
+        "pay": "Gehalt & Bank"
+      },
+      "terminatedTitle": "Ausgeschieden am {{date}}",
+      "terminatedDescription": "Akte und Verlauf bleiben erhalten.",
+      "suspendedTitle": "Diese Person ist suspendiert.",
+      "onLeaveTitle": "Diese Person ist im Urlaub.",
+      "work": {
+        "title": "Arbeit",
+        "description": "Wo und seit wann."
+      },
+      "positionNone": "—",
+      "personal": {
+        "title": "Persönliche Daten",
+        "description": "Wer diese Person ist."
+      },
+      "pay": {
+        "title": "Gehalt & Bank",
+        "description": "Gehalt und Auszahlungskonto."
+      },
+      "yes": "Ja",
+      "no": "Nein"
+    },
+    "picker": {
+      "placeholder": "Mitarbeitende suchen",
+      "searching": "Suche…",
+      "noMatches": "Keine passenden Mitarbeitenden."
+    },
+    "user": {
+      "title": "Anmeldekonto",
+      "none": "Mit keinem Benutzer verknüpft.",
+      "notActive": "Dieser Benutzer kann sich gerade nicht anmelden (nicht aktiv).",
+      "whyTitle": "Benutzer verknüpfen, damit diese Person stempeln kann",
+      "whyDescription": "Stempeln und die eigenen Seiten (Schichten, Urlaub, Gehaltsabrechnungen) brauchen ein verknüpftes Anmeldekonto.",
+      "link": "Benutzer verknüpfen",
+      "change": "Ändern",
+      "unlink": "Verknüpfung lösen",
+      "cancel": "Abbrechen",
+      "noUserAccess": "Sie brauchen Zugriff auf Benutzer, um einen zu wählen.",
+      "linkTitle": "Anmeldekonto verknüpfen",
+      "linkDescription": "Der Benutzer, mit dem sich {{name}} anmeldet.",
+      "pick": "Benutzer",
+      "pickHint": "Ein Benutzer gehört nur zu einer Person.",
+      "pickPlaceholder": "Nach Name, Benutzername oder E-Mail suchen",
+      "noUsers": "Kein passender Benutzer.",
+      "linked": "{{name}} ist jetzt mit einem Benutzer verknüpft.",
+      "openOther": "Verknüpfte Person öffnen",
+      "unlinkTitle": "Verknüpfung mit {{user}} lösen?",
+      "unlinkDescription": "Diese Person kann erst wieder stempeln, wenn ein anderer Benutzer verknüpft ist.",
+      "unlinked": "{{name}} ist nicht mehr mit einem Benutzer verknüpft.",
+      "statuses": {
+        "active": "Aktiv",
+        "suspended": "Gesperrt",
+        "terminated": "Beendet"
+      }
+    }
+  },
+  "departments": {
+    "title": "Abteilungen",
+    "description": "Wie das Restaurant aufgebaut ist: Küche, Service, Lager…",
+    "new": "Neue Abteilung",
+    "search": "Abteilungen suchen",
+    "noMatches": "Keine passende Abteilung.",
+    "wholeRestaurant": "Ganzes Restaurant",
+    "allBranches": "Alle Filialen",
+    "expand": "Abteilungen unter {{name}} zeigen",
+    "collapse": "Abteilungen unter {{name}} ausblenden",
+    "empty": {
+      "title": "Noch keine Abteilungen",
+      "description": "Erst die Hauptabteilungen hinzufügen, dann die Unterabteilungen."
+    },
+    "fields": {
+      "name": "Name",
+      "branch": "Filiale",
+      "parent": "Unter",
+      "manager": "Leitung"
+    },
+    "actions": {
+      "for": "Aktionen für {{name}}",
+      "addChild": "Unterabteilung hinzufügen",
+      "edit": "Bearbeiten"
+    },
+    "form": {
+      "newTitle": "Neue Abteilung",
+      "editTitle": "Abteilung bearbeiten",
+      "description": "Eine Abteilung des ganzen Restaurants oder einer Filiale.",
+      "namePlaceholder": "z. B. Küche",
+      "nameRequired": "Namen eingeben.",
+      "branchHint": "Eine Unterabteilung bleibt in der Filiale der übergeordneten.",
+      "parentHint": "Leer lassen für eine Hauptabteilung.",
+      "topLevel": "Keine (Hauptabteilung)",
+      "managerHint": "Optional – die Person, die sie leitet.",
+      "clearManager": "Leitung entfernen",
+      "create": "Abteilung hinzufügen",
+      "save": "Speichern",
+      "created": "Abteilung „{{name}}“ hinzugefügt.",
+      "updated": "Abteilung „{{name}}“ gespeichert."
+    }
+  },
+  "positions": {
+    "title": "Positionen",
+    "description": "Berufsbezeichnungen und wer wem unterstellt ist.",
+    "new": "Neue Position",
+    "search": "Positionen suchen",
+    "noMatches": "Keine passende Position.",
+    "showStopped": "Gestoppte zeigen",
+    "viewLabel": "Ansicht",
+    "views": {
+      "list": "Positionen",
+      "chart": "Organigramm"
+    },
+    "top": "Ganz oben",
+    "reportsToLine": "Unterstellt: {{title}}",
+    "active": "Aktiv",
+    "stopped": "Gestoppt",
+    "gradeBadge": "Stufe {{grade}}",
+    "empty": {
+      "title": "Noch keine Positionen",
+      "description": "Bezeichnungen wie Inhaber, Filialleitung, Küchenchef hinzufügen."
+    },
+    "fields": {
+      "title": "Bezeichnung",
+      "reportsTo": "Unterstellt",
+      "department": "Abteilung",
+      "grade": "Stufe",
+      "status": "Status"
+    },
+    "actions": {
+      "for": "Aktionen für {{title}}",
+      "edit": "Bearbeiten",
+      "addUnder": "Unterstellte Position hinzufügen",
+      "stop": "Stoppen",
+      "activate": "Reaktivieren"
+    },
+    "form": {
+      "newTitle": "Neue Position",
+      "editTitle": "Position bearbeiten",
+      "description": "Eine Berufsbezeichnung und ihr Platz im Organigramm.",
+      "titlePlaceholder": "z. B. Küchenchef",
+      "titleRequired": "Bezeichnung eingeben.",
+      "reportsToHint": "Nur aktive Positionen; nie eine darunterliegende.",
+      "top": "Niemand (ganz oben)",
+      "noDepartment": "Keine Abteilung",
+      "gradeHint": "Optional, 0 bis {{max}} – niedriger ist höher.",
+      "gradeInvalid": "Ganze Zahl von 0 bis 99 eingeben.",
+      "create": "Position hinzufügen",
+      "save": "Speichern",
+      "created": "Position „{{title}}“ hinzugefügt.",
+      "updated": "Position „{{title}}“ gespeichert."
+    },
+    "status": {
+      "cancel": "Abbrechen",
+      "stop": {
+        "title": "„{{title}}“ stoppen?",
+        "description": "Sie kann nicht mehr vergeben werden und bleibt in alten Daten.",
+        "confirm": "Stoppen",
+        "success": "„{{title}}“ gestoppt."
+      },
+      "activate": {
+        "title": "„{{title}}“ reaktivieren?",
+        "description": "Sie kann wieder vergeben werden.",
+        "confirm": "Reaktivieren",
+        "success": "„{{title}}“ ist wieder aktiv."
+      },
+      "inUse": {
+        "title": "Noch in Gebrauch – zuerst umsetzen",
+        "employees_one": "{{count}} aktive Person",
+        "employees_other": "{{count}} aktive Personen",
+        "children_one": "{{count}} Position darunter",
+        "children_other": "{{count}} Positionen darunter"
+      }
+    },
+    "chart": {
+      "branch": "Filiale",
+      "allBranches": "Alle Filialen",
+      "vacant": "Unbesetzt",
+      "empty": "Keine Positionen anzuzeigen.",
+      "expand": "Positionen unter {{title}} zeigen",
+      "collapse": "Positionen unter {{title}} ausblenden"
+    }
+  }
+}

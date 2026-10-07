@@ -1,0 +1,342 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "saving": "Guardando…"
+  },
+  "employees": {
+    "title": "Empleados",
+    "description": "Fichas de RR. HH. de tu equipo; no son cuentas de acceso.",
+    "add": "Nuevo empleado",
+    "search": "Busca por nombre, número de empleado o documento",
+    "unknownBranch": "Sucursal desconocida",
+    "filters": {
+      "status": "Situación laboral",
+      "all": "Todos",
+      "allPositions": "Todos los puestos"
+    },
+    "status": {
+      "active": "Trabajando",
+      "on_leave": "De permiso",
+      "suspended": "Suspendido",
+      "terminated": "Baja"
+    },
+    "columns": {
+      "name": "Empleado",
+      "position": "Puesto",
+      "branch": "Sucursal",
+      "hireDate": "Alta",
+      "status": "Estado"
+    },
+    "empty": {
+      "title": "Aún no hay empleados",
+      "description": "Añade a tu equipo para tener sus datos, salario y asistencia en un solo lugar."
+    },
+    "gender": {
+      "male": "Hombre",
+      "female": "Mujer"
+    },
+    "attendance": {
+      "none": "Sin definir",
+      "biometric": "Huella",
+      "pin": "Código PIN",
+      "geofenced_mobile": "App móvil (en la sucursal)"
+    },
+    "attendanceHint": {
+      "biometric": "Ficha en el lector de huellas.",
+      "pin": "Ficha con un código personal.",
+      "geofenced_mobile": "Ficha desde el móvil, solo dentro de la zona de la sucursal."
+    },
+    "fields": {
+      "fullName": "Nombre completo",
+      "nationalId": "Documento de identidad",
+      "dateOfBirth": "Fecha de nacimiento",
+      "gender": "Sexo",
+      "nationality": "Nacionalidad",
+      "photoUrl": "Enlace de la foto",
+      "branch": "Sucursal",
+      "hireDate": "Fecha de alta",
+      "attendanceMethod": "Método de asistencia",
+      "baseSalary": "Salario base",
+      "currency": "Moneda",
+      "socialSecurity": "Seguridad social",
+      "bankName": "Banco",
+      "iban": "IBAN",
+      "terminationDate": "Último día de trabajo",
+      "code": "Número de empleado",
+      "position": "Puesto",
+      "createdAt": "Añadido",
+      "department": "Departamento"
+    },
+    "form": {
+      "newTitle": "Nuevo empleado",
+      "editTitle": "Editar a {{name}}",
+      "newDescription": "El número de empleado se asigna solo.",
+      "editDescription": "Solo se guarda lo que cambias.",
+      "create": "Añadir empleado",
+      "save": "Guardar cambios",
+      "created": "{{name}} añadido como {{code}}.",
+      "updated": "{{name}} actualizado.",
+      "sections": {
+        "personal": "Personal",
+        "work": "Trabajo",
+        "pay": "Salario y banco"
+      },
+      "nationalIdHint": "No puede repetirse.",
+      "notSaid": "Sin indicar",
+      "nationalityPlaceholder": "Elige un país",
+      "noMatches": "Sin resultados",
+      "photoHint": "Opcional: un enlace a una foto.",
+      "branchMoveHint": "Para cambiar de sucursal necesitas acceso a la nueva.",
+      "branchPlaceholder": "Elige una sucursal",
+      "salaryHint": "Vacío = 0. Hasta 4 decimales.",
+      "currencyHint": "Vacío = la moneda de la sucursal ({{currency}}).",
+      "branchCurrency": "Moneda de la sucursal",
+      "socialOn": "Afiliado a la seguridad social.",
+      "socialOff": "No afiliado a la seguridad social.",
+      "ibanHint": "Los espacios no importan: lo comprobamos al escribir.",
+      "errors": {
+        "nameRequired": "Escribe el nombre completo.",
+        "nationalIdRequired": "Escribe el documento de identidad.",
+        "hireDateRequired": "Indica la fecha de alta.",
+        "branchRequired": "Elige una sucursal.",
+        "tooLong": "Es demasiado largo.",
+        "dateInvalid": "Introduce una fecha real.",
+        "birthAfterHire": "La fecha de nacimiento debe ser anterior a la de alta.",
+        "ibanInvalid": "Este IBAN no es válido. Revisa letras y números.",
+        "salaryInvalid": "Introduce un número ≥ 0 (hasta 4 decimales).",
+        "urlInvalid": "Introduce un enlace que empiece por http:// o https://."
+      },
+      "positionHint": "El puesto de la lista de puestos.",
+      "noPosition": "Sin puesto",
+      "noPositionsYet": "Aún no hay puestos: agrégalos primero en Puestos."
+    },
+    "statusDialog": {
+      "active": {
+        "title": "¿Reincorporar a {{name}}?",
+        "description": "Volverá a figurar trabajando. Se borra el último día de trabajo.",
+        "confirm": "Reincorporar"
+      },
+      "on_leave": {
+        "title": "¿Poner a {{name}} de permiso?",
+        "description": "Sigue en el equipo; puedes reincorporarlo cuando quieras.",
+        "confirm": "De permiso"
+      },
+      "suspended": {
+        "title": "¿Suspender a {{name}}?",
+        "description": "Sigue en el equipo, pero marcado como suspendido.",
+        "confirm": "Suspender"
+      },
+      "terminated": {
+        "title": "¿Dar de baja a {{name}}?",
+        "description": "Su ficha y su historial se conservan.",
+        "confirm": "Dar de baja",
+        "hint": "No antes de la fecha de alta ({{date}}).",
+        "problem": {
+          "invalid": "Introduce una fecha real.",
+          "beforeHire": "El último día no puede ser anterior al alta."
+        }
+      },
+      "saved": "{{name}} ahora está: {{status}}."
+    },
+    "attendanceDialog": {
+      "title": "¿Cómo ficha {{name}}?",
+      "description": "El cambio se aplica al momento.",
+      "saved": "Método de asistencia: {{method}}."
+    },
+    "actions": {
+      "backToWork": "Reincorporar",
+      "onLeave": "De permiso",
+      "suspend": "Suspender",
+      "terminate": "Dar de baja",
+      "edit": "Editar",
+      "attendance": "Asistencia",
+      "statusFor": "Cambiar el estado de {{name}}"
+    },
+    "profile": {
+      "back": "Empleados",
+      "tabsLabel": "Secciones del empleado",
+      "tabs": {
+        "overview": "Resumen",
+        "personal": "Personal",
+        "pay": "Salario y banco"
+      },
+      "terminatedTitle": "Baja el {{date}}",
+      "terminatedDescription": "Su ficha y su historial se conservan.",
+      "suspendedTitle": "Este empleado está suspendido.",
+      "onLeaveTitle": "Este empleado está de permiso.",
+      "work": {
+        "title": "Trabajo",
+        "description": "Dónde y desde cuándo."
+      },
+      "positionNone": "—",
+      "personal": {
+        "title": "Datos personales",
+        "description": "Quién es este empleado."
+      },
+      "pay": {
+        "title": "Salario y banco",
+        "description": "El salario y dónde se paga."
+      },
+      "yes": "Sí",
+      "no": "No"
+    },
+    "picker": {
+      "placeholder": "Buscar un empleado",
+      "searching": "Buscando…",
+      "noMatches": "Ningún empleado coincide."
+    },
+    "user": {
+      "title": "Cuenta de acceso",
+      "none": "No vinculado a ningún usuario.",
+      "notActive": "Este usuario no puede entrar ahora (no activo).",
+      "whyTitle": "Vincula un usuario para que esta persona pueda fichar",
+      "whyDescription": "Fichar y sus propias pantallas (turnos, permisos, nóminas) necesitan una cuenta de acceso vinculada.",
+      "link": "Vincular usuario",
+      "change": "Cambiar",
+      "unlink": "Desvincular",
+      "cancel": "Cancelar",
+      "noUserAccess": "Necesitas acceso a usuarios para elegir uno.",
+      "linkTitle": "Vincular cuenta de acceso",
+      "linkDescription": "El usuario con el que entra {{name}}.",
+      "pick": "Usuario",
+      "pickHint": "Un usuario pertenece a un solo empleado.",
+      "pickPlaceholder": "Buscar por nombre, usuario o correo",
+      "noUsers": "Ningún usuario coincide.",
+      "linked": "{{name}} ya está vinculado a un usuario.",
+      "openOther": "Abrir el empleado vinculado",
+      "unlinkTitle": "¿Desvincular a {{user}}?",
+      "unlinkDescription": "Esta persona no podrá fichar hasta que se vincule otro usuario.",
+      "unlinked": "{{name}} ya no está vinculado a un usuario.",
+      "statuses": {
+        "active": "Activo",
+        "suspended": "Suspendido",
+        "terminated": "Finalizado"
+      }
+    }
+  },
+  "departments": {
+    "title": "Departamentos",
+    "description": "Cómo se organiza el restaurante: cocina, sala, almacenes…",
+    "new": "Nuevo departamento",
+    "search": "Buscar departamentos",
+    "noMatches": "Ningún departamento coincide.",
+    "wholeRestaurant": "Todo el restaurante",
+    "allBranches": "Todas las sucursales",
+    "expand": "Mostrar los departamentos de {{name}}",
+    "collapse": "Ocultar los departamentos de {{name}}",
+    "empty": {
+      "title": "Aún no hay departamentos",
+      "description": "Añade los departamentos principales y luego los que dependen de ellos."
+    },
+    "fields": {
+      "name": "Nombre",
+      "branch": "Sucursal",
+      "parent": "Depende de",
+      "manager": "Responsable"
+    },
+    "actions": {
+      "for": "Acciones de {{name}}",
+      "addChild": "Añadir un departamento dependiente",
+      "edit": "Editar"
+    },
+    "form": {
+      "newTitle": "Nuevo departamento",
+      "editTitle": "Editar departamento",
+      "description": "Un departamento de todo el restaurante o de una sucursal.",
+      "namePlaceholder": "p. ej. Cocina",
+      "nameRequired": "Escribe un nombre.",
+      "branchHint": "Un departamento dependiente queda en la misma sucursal que el superior.",
+      "parentHint": "Déjalo vacío para un departamento principal.",
+      "topLevel": "Ninguno (departamento principal)",
+      "managerHint": "Opcional: el empleado que lo dirige.",
+      "clearManager": "Quitar el responsable",
+      "create": "Añadir departamento",
+      "save": "Guardar",
+      "created": "Departamento «{{name}}» añadido.",
+      "updated": "Departamento «{{name}}» guardado."
+    }
+  },
+  "positions": {
+    "title": "Puestos",
+    "description": "Puestos y quién depende de quién.",
+    "new": "Nuevo puesto",
+    "search": "Buscar puestos",
+    "noMatches": "Ningún puesto coincide.",
+    "showStopped": "Mostrar detenidos",
+    "viewLabel": "Vista",
+    "views": {
+      "list": "Puestos",
+      "chart": "Organigrama"
+    },
+    "top": "Arriba del todo",
+    "reportsToLine": "Depende de {{title}}",
+    "active": "Activo",
+    "stopped": "Detenido",
+    "gradeBadge": "Grado {{grade}}",
+    "empty": {
+      "title": "Aún no hay puestos",
+      "description": "Añade puestos como Propietario, Gerente de sucursal, Jefe de cocina."
+    },
+    "fields": {
+      "title": "Puesto",
+      "reportsTo": "Depende de",
+      "department": "Departamento",
+      "grade": "Grado",
+      "status": "Estado"
+    },
+    "actions": {
+      "for": "Acciones de {{title}}",
+      "edit": "Editar",
+      "addUnder": "Añadir un puesto dependiente",
+      "stop": "Detener",
+      "activate": "Reactivar"
+    },
+    "form": {
+      "newTitle": "Nuevo puesto",
+      "editTitle": "Editar puesto",
+      "description": "Un puesto y su lugar en el organigrama.",
+      "titlePlaceholder": "p. ej. Jefe de cocina",
+      "titleRequired": "Escribe el puesto.",
+      "reportsToHint": "Solo puestos activos; nunca uno que dependa de este.",
+      "top": "Nadie (arriba del todo)",
+      "noDepartment": "Sin departamento",
+      "gradeHint": "Opcional, de 0 a {{max}}: menor es más alto.",
+      "gradeInvalid": "Escribe un número entero de 0 a 99.",
+      "create": "Añadir puesto",
+      "save": "Guardar",
+      "created": "Puesto «{{title}}» añadido.",
+      "updated": "Puesto «{{title}}» guardado."
+    },
+    "status": {
+      "cancel": "Cancelar",
+      "stop": {
+        "title": "¿Detener «{{title}}»?",
+        "description": "Ya no se podrá asignar; se mantiene en los registros anteriores.",
+        "confirm": "Detener",
+        "success": "«{{title}}» detenido."
+      },
+      "activate": {
+        "title": "¿Reactivar «{{title}}»?",
+        "description": "Se podrá asignar de nuevo.",
+        "confirm": "Reactivar",
+        "success": "«{{title}}» vuelve a estar activo."
+      },
+      "inUse": {
+        "title": "Aún en uso: cámbialos primero",
+        "employees_one": "{{count}} empleado activo",
+        "employees_other": "{{count}} empleados activos",
+        "children_one": "{{count}} puesto dependiente",
+        "children_other": "{{count}} puestos dependientes"
+      }
+    },
+    "chart": {
+      "branch": "Sucursal",
+      "allBranches": "Todas las sucursales",
+      "vacant": "Vacante",
+      "empty": "No hay puestos que mostrar.",
+      "expand": "Mostrar los puestos de {{title}}",
+      "collapse": "Ocultar los puestos de {{title}}"
+    }
+  }
+}

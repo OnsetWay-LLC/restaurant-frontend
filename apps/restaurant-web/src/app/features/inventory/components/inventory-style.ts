@@ -3,10 +3,15 @@ import {
   ArrowLeftRight,
   ArrowUpFromLine,
   Building2,
+  ChefHat,
   ClipboardCheck,
   MapPin,
+  Package,
+  Refrigerator,
   SlidersHorizontal,
+  Snowflake,
   Trash2,
+  Truck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,12 +24,26 @@ import type {
 } from "../stock/stock.types";
 
 import type {
+  AnyStorageKind,
   WarehouseType,
 } from "../warehouses/warehouses.types";
 
 export const WAREHOUSE_TYPE_ICON: Record<WarehouseType, LucideIcon> = {
   parent: Building2,
   child: MapPin,
+};
+
+/*
+ * Storage kind (v1.5 §1.1): one icon each,
+ * the two system kinds included.
+ */
+export const STORAGE_KIND_ICON: Record<AnyStorageKind, LucideIcon> = {
+  general: Package,
+  cold_storage: Refrigerator,
+  freezer: Snowflake,
+  kitchen_prep: ChefHat,
+  in_transit: Truck,
+  scrap: Trash2,
 };
 
 /*

@@ -1,0 +1,342 @@
+{
+  "common": {
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…"
+  },
+  "employees": {
+    "title": "Çalışanlar",
+    "description": "Ekibinin İK kayıtları — giriş hesaplarıyla aynı şey değildir.",
+    "add": "Yeni çalışan",
+    "search": "Ad, sicil numarası veya kimlik numarasıyla ara",
+    "unknownBranch": "Bilinmeyen şube",
+    "filters": {
+      "status": "Çalışma durumu",
+      "all": "Tümü",
+      "allPositions": "Tüm pozisyonlar"
+    },
+    "status": {
+      "active": "Çalışıyor",
+      "on_leave": "İzinde",
+      "suspended": "Uzaklaştırıldı",
+      "terminated": "Ayrıldı"
+    },
+    "columns": {
+      "name": "Çalışan",
+      "position": "Pozisyon",
+      "branch": "Şube",
+      "hireDate": "İşe giriş",
+      "status": "Durum"
+    },
+    "empty": {
+      "title": "Henüz çalışan yok",
+      "description": "Bilgileri, maaşı ve devamı tek yerde tutmak için ekibini ekle."
+    },
+    "gender": {
+      "male": "Erkek",
+      "female": "Kadın"
+    },
+    "attendance": {
+      "none": "Belirlenmedi",
+      "biometric": "Parmak izi",
+      "pin": "PIN kodu",
+      "geofenced_mobile": "Mobil uygulama (şubede)"
+    },
+    "attendanceHint": {
+      "biometric": "Parmak izi cihazında giriş yapar.",
+      "pin": "Kişisel bir kodla giriş yapar.",
+      "geofenced_mobile": "Telefondan, yalnızca şube alanı içinde giriş yapar."
+    },
+    "fields": {
+      "fullName": "Ad soyad",
+      "nationalId": "Kimlik numarası",
+      "dateOfBirth": "Doğum tarihi",
+      "gender": "Cinsiyet",
+      "nationality": "Uyruk",
+      "photoUrl": "Fotoğraf bağlantısı",
+      "branch": "Şube",
+      "hireDate": "İşe giriş tarihi",
+      "attendanceMethod": "Devam yöntemi",
+      "baseSalary": "Temel maaş",
+      "currency": "Para birimi",
+      "socialSecurity": "Sosyal güvenlik",
+      "bankName": "Banka",
+      "iban": "IBAN",
+      "terminationDate": "Son çalışma günü",
+      "code": "Sicil numarası",
+      "position": "Pozisyon",
+      "createdAt": "Eklendi",
+      "department": "Departman"
+    },
+    "form": {
+      "newTitle": "Yeni çalışan",
+      "editTitle": "{{name}} düzenle",
+      "newDescription": "Sicil numarası otomatik verilir.",
+      "editDescription": "Yalnızca değiştirdiğin alanlar kaydedilir.",
+      "create": "Çalışanı ekle",
+      "save": "Değişiklikleri kaydet",
+      "created": "{{name}}, {{code}} numarasıyla eklendi.",
+      "updated": "{{name}} güncellendi.",
+      "sections": {
+        "personal": "Kişisel",
+        "work": "İş",
+        "pay": "Maaş ve banka"
+      },
+      "nationalIdHint": "Benzersiz olmalı.",
+      "notSaid": "Belirtilmedi",
+      "nationalityPlaceholder": "Ülke seç",
+      "noMatches": "Sonuç yok",
+      "photoHint": "İsteğe bağlı — bir fotoğraf bağlantısı.",
+      "branchMoveHint": "Başka şubeye taşımak için o şubeye erişim gerekir.",
+      "branchPlaceholder": "Şube seç",
+      "salaryHint": "Boş = 0. En fazla 4 ondalık.",
+      "currencyHint": "Boş = şubenin para birimi ({{currency}}).",
+      "branchCurrency": "Şubenin para birimi",
+      "socialOn": "Sosyal güvenliğe kayıtlı.",
+      "socialOff": "Sosyal güvenliğe kayıtlı değil.",
+      "ibanHint": "Boşluklar sorun değil — yazarken kontrol ediyoruz.",
+      "errors": {
+        "nameRequired": "Ad soyadı girin.",
+        "nationalIdRequired": "Kimlik numarasını girin.",
+        "hireDateRequired": "İşe giriş tarihini girin.",
+        "branchRequired": "Bir şube seçin.",
+        "tooLong": "Bu çok uzun.",
+        "dateInvalid": "Geçerli bir tarih girin.",
+        "birthAfterHire": "Doğum tarihi işe giriş tarihinden önce olmalı.",
+        "ibanInvalid": "Bu IBAN geçerli değil. Harfleri ve rakamları kontrol edin.",
+        "salaryInvalid": "≥ 0 bir sayı girin (en fazla 4 ondalık).",
+        "urlInvalid": "http:// veya https:// ile başlayan bir bağlantı girin."
+      },
+      "positionHint": "Pozisyon listesindeki unvan.",
+      "noPosition": "Pozisyon yok",
+      "noPositionsYet": "Henüz pozisyon yok — önce Pozisyonlar bölümünden ekleyin."
+    },
+    "statusDialog": {
+      "active": {
+        "title": "{{name}} işe geri dönsün mü?",
+        "description": "Yeniden çalışıyor görünür. Son çalışma günü silinir.",
+        "confirm": "İşe geri döndür"
+      },
+      "on_leave": {
+        "title": "{{name}} izne çıksın mı?",
+        "description": "Ekipte kalır; istediğin zaman geri döndürebilirsin.",
+        "confirm": "İzne çıkar"
+      },
+      "suspended": {
+        "title": "{{name}} uzaklaştırılsın mı?",
+        "description": "Ekipte kalır ama uzaklaştırılmış olarak işaretlenir.",
+        "confirm": "Uzaklaştır"
+      },
+      "terminated": {
+        "title": "{{name}} işten çıkarılsın mı?",
+        "description": "Kaydı ve geçmişi korunur.",
+        "confirm": "İşten çıkar",
+        "hint": "İşe giriş tarihinden ({{date}}) önce olamaz.",
+        "problem": {
+          "invalid": "Geçerli bir tarih girin.",
+          "beforeHire": "Son gün işe giriş tarihinden önce olamaz."
+        }
+      },
+      "saved": "{{name}} artık: {{status}}."
+    },
+    "attendanceDialog": {
+      "title": "{{name}} nasıl giriş yapıyor?",
+      "description": "Değişiklik hemen geçerli olur.",
+      "saved": "Devam yöntemi: {{method}}."
+    },
+    "actions": {
+      "backToWork": "İşe geri döndür",
+      "onLeave": "İzne çıkar",
+      "suspend": "Uzaklaştır",
+      "terminate": "İşten çıkar",
+      "edit": "Düzenle",
+      "attendance": "Devam",
+      "statusFor": "{{name}} durumunu değiştir"
+    },
+    "profile": {
+      "back": "Çalışanlar",
+      "tabsLabel": "Çalışan bölümleri",
+      "tabs": {
+        "overview": "Genel bakış",
+        "personal": "Kişisel",
+        "pay": "Maaş ve banka"
+      },
+      "terminatedTitle": "{{date}} tarihinde ayrıldı",
+      "terminatedDescription": "Kaydı ve geçmişi korunur.",
+      "suspendedTitle": "Bu çalışan uzaklaştırıldı.",
+      "onLeaveTitle": "Bu çalışan izinde.",
+      "work": {
+        "title": "İş",
+        "description": "Nerede ve ne zamandan beri."
+      },
+      "positionNone": "—",
+      "personal": {
+        "title": "Kişisel bilgiler",
+        "description": "Bu çalışan kim."
+      },
+      "pay": {
+        "title": "Maaş ve banka",
+        "description": "Maaş ve nereye ödendiği."
+      },
+      "yes": "Evet",
+      "no": "Hayır"
+    },
+    "picker": {
+      "placeholder": "Çalışan ara",
+      "searching": "Aranıyor…",
+      "noMatches": "Eşleşen çalışan yok."
+    },
+    "user": {
+      "title": "Giriş hesabı",
+      "none": "Bir kullanıcıya bağlı değil.",
+      "notActive": "Bu kullanıcı şu anda giriş yapamaz (aktif değil).",
+      "whyTitle": "Bu kişinin giriş-çıkış yapabilmesi için bir kullanıcı bağlayın",
+      "whyDescription": "Giriş-çıkış ve kendi ekranları (vardiyalar, izinler, bordrolar) bağlı bir giriş hesabı gerektirir.",
+      "link": "Kullanıcı bağla",
+      "change": "Değiştir",
+      "unlink": "Bağlantıyı kaldır",
+      "cancel": "İptal",
+      "noUserAccess": "Kullanıcı seçmek için kullanıcı erişimi gerekir.",
+      "linkTitle": "Giriş hesabı bağla",
+      "linkDescription": "{{name}} kişisinin giriş yaptığı kullanıcı.",
+      "pick": "Kullanıcı",
+      "pickHint": "Bir kullanıcı yalnızca bir çalışana ait olabilir.",
+      "pickPlaceholder": "Ad, kullanıcı adı veya e-posta ile ara",
+      "noUsers": "Eşleşen kullanıcı yok.",
+      "linked": "{{name}} artık bir kullanıcıya bağlı.",
+      "openOther": "Bağlı olduğu çalışanı aç",
+      "unlinkTitle": "{{user}} bağlantısı kaldırılsın mı?",
+      "unlinkDescription": "Başka bir kullanıcı bağlanana kadar bu kişi giriş-çıkış yapamaz.",
+      "unlinked": "{{name}} artık bir kullanıcıya bağlı değil.",
+      "statuses": {
+        "active": "Aktif",
+        "suspended": "Askıya alındı",
+        "terminated": "Sona erdi"
+      }
+    }
+  },
+  "departments": {
+    "title": "Departmanlar",
+    "description": "Restoranın yapısı: mutfak, servis, depolar…",
+    "new": "Yeni departman",
+    "search": "Departman ara",
+    "noMatches": "Eşleşen departman yok.",
+    "wholeRestaurant": "Tüm restoran",
+    "allBranches": "Tüm şubeler",
+    "expand": "{{name}} altındaki departmanları göster",
+    "collapse": "{{name}} altındaki departmanları gizle",
+    "empty": {
+      "title": "Henüz departman yok",
+      "description": "Önce ana departmanları, sonra alt departmanları ekleyin."
+    },
+    "fields": {
+      "name": "Ad",
+      "branch": "Şube",
+      "parent": "Bağlı olduğu",
+      "manager": "Yönetici"
+    },
+    "actions": {
+      "for": "{{name}} işlemleri",
+      "addChild": "Alt departman ekle",
+      "edit": "Düzenle"
+    },
+    "form": {
+      "newTitle": "Yeni departman",
+      "editTitle": "Departmanı düzenle",
+      "description": "Tüm restorana veya bir şubeye ait departman.",
+      "namePlaceholder": "ör. Mutfak",
+      "nameRequired": "Bir ad girin.",
+      "branchHint": "Alt departman, üstündeki departmanla aynı şubede kalır.",
+      "parentHint": "Ana departman için boş bırakın.",
+      "topLevel": "Yok (ana departman)",
+      "managerHint": "İsteğe bağlı — yöneten çalışan.",
+      "clearManager": "Yöneticiyi kaldır",
+      "create": "Departman ekle",
+      "save": "Kaydet",
+      "created": "“{{name}}” departmanı eklendi.",
+      "updated": "“{{name}}” departmanı kaydedildi."
+    }
+  },
+  "positions": {
+    "title": "Pozisyonlar",
+    "description": "Unvanlar ve kimin kime bağlı olduğu.",
+    "new": "Yeni pozisyon",
+    "search": "Pozisyon ara",
+    "noMatches": "Eşleşen pozisyon yok.",
+    "showStopped": "Durdurulanları göster",
+    "viewLabel": "Görünüm",
+    "views": {
+      "list": "Pozisyonlar",
+      "chart": "Organizasyon şeması"
+    },
+    "top": "Şemanın en üstü",
+    "reportsToLine": "{{title}} pozisyonuna bağlı",
+    "active": "Aktif",
+    "stopped": "Durduruldu",
+    "gradeBadge": "Derece {{grade}}",
+    "empty": {
+      "title": "Henüz pozisyon yok",
+      "description": "Sahip, Şube müdürü, Şef gibi unvanlar ekleyin."
+    },
+    "fields": {
+      "title": "Unvan",
+      "reportsTo": "Bağlı olduğu",
+      "department": "Departman",
+      "grade": "Derece",
+      "status": "Durum"
+    },
+    "actions": {
+      "for": "{{title}} işlemleri",
+      "edit": "Düzenle",
+      "addUnder": "Altına pozisyon ekle",
+      "stop": "Durdur",
+      "activate": "Yeniden etkinleştir"
+    },
+    "form": {
+      "newTitle": "Yeni pozisyon",
+      "editTitle": "Pozisyonu düzenle",
+      "description": "Bir unvan ve şemadaki yeri.",
+      "titlePlaceholder": "ör. Şef",
+      "titleRequired": "Unvan girin.",
+      "reportsToHint": "Yalnızca aktif pozisyonlar; altındakiler seçilemez.",
+      "top": "Kimse (en üst)",
+      "noDepartment": "Departman yok",
+      "gradeHint": "İsteğe bağlı, 0–{{max}} — düşük olan daha üst.",
+      "gradeInvalid": "0 ile 99 arasında tam sayı girin.",
+      "create": "Pozisyon ekle",
+      "save": "Kaydet",
+      "created": "“{{title}}” pozisyonu eklendi.",
+      "updated": "“{{title}}” pozisyonu kaydedildi."
+    },
+    "status": {
+      "cancel": "İptal",
+      "stop": {
+        "title": "“{{title}}” durdurulsun mu?",
+        "description": "Artık atanamaz; geçmiş kayıtlarda kalır.",
+        "confirm": "Durdur",
+        "success": "“{{title}}” durduruldu."
+      },
+      "activate": {
+        "title": "“{{title}}” yeniden etkinleştirilsin mi?",
+        "description": "Yeniden atanabilir.",
+        "confirm": "Yeniden etkinleştir",
+        "success": "“{{title}}” yeniden aktif."
+      },
+      "inUse": {
+        "title": "Hâlâ kullanımda — önce bunları taşıyın",
+        "employees_one": "{{count}} aktif çalışan",
+        "employees_other": "{{count}} aktif çalışan",
+        "children_one": "{{count}} alt pozisyon",
+        "children_other": "{{count}} alt pozisyon"
+      }
+    },
+    "chart": {
+      "branch": "Şube",
+      "allBranches": "Tüm şubeler",
+      "vacant": "Boş",
+      "empty": "Gösterilecek pozisyon yok.",
+      "expand": "{{title}} altındaki pozisyonları göster",
+      "collapse": "{{title}} altındaki pozisyonları gizle"
+    }
+  }
+}

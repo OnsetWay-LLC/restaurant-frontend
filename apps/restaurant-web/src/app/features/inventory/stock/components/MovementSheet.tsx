@@ -7,10 +7,17 @@ import {
 
 import {
   ArrowRight,
+  Banknote,
   Info,
+  PackageOpen,
   Scale,
   TriangleAlert,
+  Truck,
 } from "lucide-react";
+
+import {
+  Link,
+} from "react-router-dom";
 
 import {
   Controller,
@@ -35,13 +42,21 @@ import {
   Select,
   SelectableCardGroup,
   Spinner,
-  toast,
+  Textarea,
 } from "@onsetway/ui";
+
+import {
+  todayDay,
+} from "../../../../lib/calendar-day";
 
 import {
   shouldKeepIdempotencyKey,
   useIdempotencyKey,
 } from "../../../../lib/idempotency";
+
+import {
+  useMoney,
+} from "../../../../lib/money";
 
 import {
   useDebouncedValue,
@@ -60,6 +75,18 @@ import {
 } from "../../../security/users/components/field-error";
 
 import {
+  batchUseOf,
+  fefoBatch,
+  isFefoOverride,
+  REASON_MAX,
+  suggestBatchNo,
+} from "../../batches/batch-logic";
+
+import {
+  useBatchesFor,
+} from "../../batches/batches.queries";
+
+import {
   MOVEMENT_STYLE,
 } from "../../components/inventory-style";
 
@@ -71,12 +98,31 @@ import {
 } from "../../inventory-format";
 
 import {
+  INV,
   UOM,
 } from "../../inventory-permissions";
 
 import {
+  PUR,
+} from "../../../purchasing/purchasing-permissions";
+
+import {
+  SupplierPicker,
+} from "../../../purchasing/suppliers/components/SupplierPicker";
+
+import {
   ItemPicker,
 } from "../../items/components/ItemPicker";
+
+import {
+  locationProblem,
+  sortLocations,
+} from "../../locations/locations-logic";
+
+import {
+  useDefaultLocations,
+  useLocations,
+} from "../../locations/locations.queries";
 
 import {
   useItem,
@@ -84,22 +130,29 @@ import {
 
 import {
   checkQtyForUnit,
-  currentLinks,
   qtyRuleOf,
   suggestedUnitFor,
 } from "../../uom/uom-logic";
 
 import {
   useConversion,
-  useItemUnits,
 } from "../../uom/uom.queries";
+
+import {
+  useItemUnitOptions,
+} from "../../uom/use-item-unit-options";
 
 import {
   useInventoryLookups,
 } from "../../use-inventory-lookups";
 
 import {
+  addsStock,
+  batchModesFor,
+  checkBatchRules,
+  effectiveBatchMode,
   movementFormSchema,
+  movementTotalCost,
   NEW_MOVEMENT,
   onHand,
   signedChange,
@@ -113,12 +166,109 @@ import {
 
 import {
   CREATABLE_MOVEMENT_TYPES,
+  type CreatableMovementType,
   type KnownItem,
+  type MovementGroup,
 } from "../stock.types";
+
+import {
+  MovementBatchFields,
+} from "./MovementBatchFields";
+
+import {
+  MovementResultSheet,
+} from "./MovementResultSheet";
+
+interface MovementSheetProps {
+  onOpenChange: (open: boolean) => void;
+  defaults?: {
+    itemId?: string;
+    warehouseId?: string;
+    type?: CreatableMovementType;
+
+    /*
+     * e.g. "Record as waste" on an expired
+     * batch: that batch, picked.
+     */
+    batchId?: string;
+
+    /*
+     * "Record a receipt" on a supplier's
+     * page: that supplier, picked.
+     */
+    supplierId?: string;
+  };
+}
 
 /*
  * ==========================================
  * NEW STOCK MOVEMENT
+ * ==========================================
+ *
+ * The form, then — once saved — what
+ * happened, batch by batch (Batches v1.2
+ * §1.2 `allocations`). "Record another"
+ * opens a fresh form with the same item and
+ * warehouse.
+ *
+ * Mounted per opening.
+ */
+export function MovementSheet({
+  onOpenChange,
+  defaults = {},
+}: MovementSheetProps) {
+  const [
+    round,
+    setRound,
+  ] =
+    useState(0);
+
+  const [
+    result,
+    setResult,
+  ] =
+    useState<{
+      group: MovementGroup;
+      item: KnownItem;
+    } | null>(null);
+
+  if (result) {
+    return (
+      <MovementResultSheet
+        group={result.group}
+        item={result.item}
+        onDone={() =>
+          onOpenChange(false)
+        }
+        onAnother={() => {
+          setResult(null);
+          setRound(
+            (current) =>
+              current + 1,
+          );
+        }}
+      />
+    );
+  }
+
+  return (
+    <MovementForm
+      key={round}
+      onOpenChange={onOpenChange}
+      defaults={defaults}
+      onSaved={(group, item) =>
+        setResult({
+          group,
+          item,
+        })
+      }
+    />
+  );
+}
+
+/*
+ * ==========================================
+ * THE FORM
  * ==========================================
  *
  * POST /inventory/movements
@@ -136,28 +286,32 @@ import {
  *    moved (a banner says so).
  * 2. Unit — the units linked to the item
  *    (UOM §6); the suggested one follows the
- *    type (receive → purchase unit, issue /
- *    waste → issue unit, else base). Whole
- *    numbers only when the unit says so
- *    (§17).
+ *    type. Whole numbers only when the unit
+ *    says so (§17).
  * 3. "2 cartons = 50 kg" — converted by the
  *    server (POST /units-of-measure/convert,
  *    §11), never here.
- * 4. On hand now → after, in the base unit
+ * 4. Batch — see MovementBatchFields (new
+ *    batch on receipt, FEFO or a picked batch
+ *    going out).
+ * 5. Price per typed unit when stock comes in
+ *    (Costing v1.3 §1: required on receive,
+ *    optional on adjustment +, never going
+ *    out) and the total.
+ * 6. Note — required as the reason when an
+ *    issue skips FEFO (§4).
+ * 7. On hand now → after, in the base unit
  *    (the server has the final word:
- *    INSUFFICIENT_STOCK).
- *
- * Mounted per opening.
+ *    INSUFFICIENT_STOCK / NO_AVAILABLE_BATCH).
  */
-export function MovementSheet({
+function MovementForm({
   onOpenChange,
-  defaults = {},
+  defaults,
+  onSaved,
 }: {
   onOpenChange: (open: boolean) => void;
-  defaults?: {
-    itemId?: string;
-    warehouseId?: string;
-  };
+  defaults: NonNullable<MovementSheetProps["defaults"]>;
+  onSaved: (group: MovementGroup, item: KnownItem) => void;
 }) {
   const {
     t,
@@ -169,11 +323,26 @@ export function MovementSheet({
   const lookups =
     useInventoryLookups();
 
-  const canViewItemUnits =
-    useCan(UOM.itemUnitView);
+  const money =
+    useMoney();
 
   const canConvert =
     useCan(UOM.convertView);
+
+  const canViewBatches =
+    useCan(INV.batchView);
+
+  const canOverrideFefo =
+    useCan(INV.movementOverrideFefo);
+
+  const canViewWarehouses =
+    useCan(INV.warehouseView);
+
+  const canViewSuppliers =
+    useCan(PUR.supplierView);
+
+  const canEditShelves =
+    useCan(INV.warehouseUpdate);
 
   const createMovement =
     useCreateMovement();
@@ -234,6 +403,16 @@ export function MovementSheet({
       ? defaultItem
       : chosenItem;
 
+  const deviceToday =
+    useMemo(
+      () => todayDay(),
+      [],
+    );
+
+  const initialType =
+    defaults.type ??
+    NEW_MOVEMENT.type;
+
   const {
     form,
     alert,
@@ -244,6 +423,38 @@ export function MovementSheet({
         movementFormSchema,
       defaultValues: {
         ...NEW_MOVEMENT,
+        type: initialType,
+        batchMode:
+          defaults.batchId &&
+          batchModesFor(
+            initialType,
+            NEW_MOVEMENT.adjustment,
+          ).includes("pick")
+            ? "pick"
+            : batchModesFor(
+                initialType,
+                NEW_MOVEMENT.adjustment,
+              )[0],
+        batchId:
+          defaults.batchId ?? "",
+        /*
+         * A batch number people can keep or
+         * replace with the supplier's.
+         */
+        batchNo:
+          suggestBatchNo(
+            deviceToday,
+          ),
+        /*
+         * Without pur.supplier.view a receipt
+         * can only be opening stock.
+         */
+        source:
+          canViewSuppliers
+            ? "supplier"
+            : "opening",
+        supplierId:
+          defaults.supplierId ?? "",
         itemId:
           defaults.itemId ?? "",
         warehouseId:
@@ -268,6 +479,54 @@ export function MovementSheet({
           "uomId",
         UNIT_INACTIVE:
           "uomId",
+        /*
+         * Batches v1.2 §3
+         */
+        BATCH_INFO_REQUIRED:
+          "batchNo",
+        INVALID_EXPIRY_DATE:
+          "expiryDate",
+        BATCH_NOT_FOUND:
+          "batchId",
+        BATCH_BLOCKED:
+          "batchId",
+        BATCH_EXPIRED:
+          "batchId",
+        INSUFFICIENT_BATCH_STOCK:
+          "batchId",
+        FEFO_OVERRIDE_NOT_ALLOWED:
+          "batchId",
+        OVERRIDE_REASON_REQUIRED:
+          "reason",
+        /*
+         * Costing v1.3 §1
+         */
+        UNIT_COST_REQUIRED:
+          "unitCost",
+        INVALID_UNIT_COST:
+          "unitCost",
+        /*
+         * Inventory Completion v1.5 §1.5
+         */
+        LOCATION_REQUIRED:
+          "locationId",
+        LOCATION_NOT_IN_WAREHOUSE:
+          "locationId",
+        LOCATION_INACTIVE:
+          "locationId",
+        WAREHOUSE_HAS_NO_LOCATIONS:
+          "warehouseId",
+        SYSTEM_WAREHOUSE_LOCKED:
+          "warehouseId",
+        /*
+         * Inventory Postings & Suppliers v1.2
+         * §2.1 (blacklisted → an alert with
+         * the reason)
+         */
+        SUPPLIER_NOT_FOUND:
+          "supplierId",
+        SUPPLIER_INACTIVE:
+          "supplierId",
       },
     });
 
@@ -294,82 +553,13 @@ export function MovementSheet({
   /*
    * ---------- units of this item ----------
    */
-  const linksQuery =
-    useItemUnits(
-      item?.id ?? null,
-      canViewItemUnits,
-    );
-
-  const links =
-    useMemo(
-      () =>
-        currentLinks(
-          linksQuery.data ?? [],
-        ),
-      [linksQuery.data],
-    );
-
-  const unitOptions =
-    useMemo(
-      () => {
-        if (!item) {
-          return [];
-        }
-
-        const baseShort =
-          lookups.unitShort(
-            item.baseUomId,
-          );
-
-        const fromLinks =
-          links.map(
-            (link) => {
-              const name =
-                lookups.unitName(
-                  link.unitId,
-                );
-
-              const isBase =
-                link.unitId ===
-                item.baseUomId;
-
-              return {
-                value: link.unitId,
-                label: isBase
-                  ? t("movements.form.unitBase", {
-                      name,
-                    })
-                  : t("movements.form.unitOption", {
-                      name: isolate(name),
-                      factor: formatQty(
-                        link.factorToBase,
-                        lookups.locale,
-                      ),
-                      base: isolate(baseShort),
-                    }),
-              };
-            },
-          );
-
-        return fromLinks.some(
-          (option) =>
-            option.value ===
-            item.baseUomId,
-        )
-          ? fromLinks
-          : [
-              {
-                value: item.baseUomId,
-                label: t("movements.form.unitBase", {
-                  name: lookups.unitName(
-                    item.baseUomId,
-                  ),
-                }),
-              },
-              ...fromLinks,
-            ];
-      },
-      [item, links, lookups, t],
+  const {
+    links,
+    options: unitOptions,
+  } =
+    useItemUnitOptions(
+      item,
+      lookups,
     );
 
   /*
@@ -478,6 +668,153 @@ export function MovementSheet({
         : null;
 
   /*
+   * ---------- batches ----------
+   */
+  const batchMode =
+    effectiveBatchMode(values);
+
+  const use =
+    batchUseOf(
+      values.type,
+      values.adjustment,
+    );
+
+  const batchesQuery =
+    useBatchesFor(
+      item?.id ?? null,
+      values.warehouseId || null,
+      canViewBatches &&
+        (use !== null ||
+          batchMode === "pick"),
+    );
+
+  const batches =
+    useMemo(
+      () =>
+        batchesQuery.data
+          ?.items ?? [],
+      [batchesQuery.data],
+    );
+
+  /*
+   * The restaurant's today when the server
+   * told us, else this device's.
+   */
+  const today =
+    batchesQuery.data?.today ??
+    deviceToday;
+
+  const fefo =
+    use
+      ? fefoBatch(
+          batches,
+          use,
+        )
+      : null;
+
+  const override =
+    batchMode === "pick" &&
+    isFefoOverride(
+      use,
+      values.batchId,
+      fefo?.batchId ?? null,
+    );
+
+  /*
+   * ---------- shelf (v1.5 §1.5) ----------
+   *
+   * Stock in: a shelf is required — the
+   * item's default shelf in this warehouse
+   * first (GET …/default-locations), or the
+   * only shelf there is.
+   * Stock out: optional — "every shelf"
+   * lets FEFO take the nearest expiry
+   * wherever it is.
+   */
+  const stockIn =
+    addsStock(values);
+
+  const shelvesQuery =
+    useLocations(
+      values.warehouseId ||
+        null,
+      {
+        enabled:
+          canViewWarehouses,
+      },
+    );
+
+  const shelves =
+    useMemo(
+      () =>
+        sortLocations(
+          (shelvesQuery.data ?? []).filter(
+            (shelf) =>
+              shelf.isActive,
+          ),
+          lookups.locale,
+        ),
+      [shelvesQuery.data, lookups.locale],
+    );
+
+  const defaultsQuery =
+    useDefaultLocations(
+      item?.id ?? null,
+      canViewWarehouses,
+    );
+
+  const defaultShelf =
+    defaultsQuery.data?.find(
+      (entry) =>
+        entry.warehouseId ===
+        values.warehouseId,
+    ) ?? null;
+
+  const noShelves =
+    Boolean(values.warehouseId) &&
+    shelvesQuery.isSuccess &&
+    shelves.length === 0;
+
+  const locationTouched =
+    useRef(false);
+
+  useEffect(() => {
+    if (locationTouched.current) {
+      return;
+    }
+
+    const suggested =
+      stockIn
+        ? (defaultShelf?.locationId ??
+          (shelves.length === 1
+            ? shelves[0].id
+            : ""))
+        : "";
+
+    if (
+      suggested !==
+      form.getValues("locationId")
+    ) {
+      form.setValue(
+        "locationId",
+        suggested,
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stockIn, defaultShelf?.locationId, shelves, values.warehouseId]);
+
+  /*
+   * ---------- cost ----------
+   */
+  const takesCost =
+    addsStock(values);
+
+  const totalCost =
+    takesCost
+      ? movementTotalCost(values)
+      : null;
+
+  /*
    * ---------- preview ----------
    */
   const warehouse =
@@ -514,6 +851,42 @@ export function MovementSheet({
           item.baseUomId,
         )
       : "";
+
+  const typedUnitShort =
+    values.uomId
+      ? lookups.unitShort(
+          values.uomId,
+        )
+      : baseShort;
+
+  /*
+   * Another type → its own batch choice
+   * (receive: new batch; issue: automatic).
+   */
+  const resetBatchChoice =
+    (
+      type: CreatableMovementType,
+      adjustment: "increase" | "decrease",
+    ) => {
+      form.setValue(
+        "batchMode",
+        batchModesFor(
+          type,
+          adjustment,
+        )[0],
+      );
+      form.setValue(
+        "batchId",
+        "",
+      );
+      form.clearErrors([
+        "batchId",
+        "batchNo",
+        "expiryDate",
+        "unitCost",
+        "reason",
+      ]);
+    };
 
   const onSubmit =
     submit(
@@ -553,13 +926,77 @@ export function MovementSheet({
           return;
         }
 
+        const shelfProblem =
+          canViewWarehouses
+            ? locationProblem({
+                locationId:
+                  form_.locationId,
+                stockIn:
+                  addsStock(form_),
+                hasDefault:
+                  Boolean(defaultShelf),
+                warehouseHasShelves:
+                  !noShelves,
+              })
+            : null;
+
+        if (shelfProblem) {
+          form.setError(
+            "locationId",
+            {
+              type: "server",
+              message: t(shelfProblem),
+            },
+            {
+              shouldFocus: true,
+            },
+          );
+
+          return;
+        }
+
+        const batchProblems =
+          checkBatchRules(
+            form_,
+            {
+              today,
+              fefoBatchId:
+                fefo?.batchId ?? null,
+              canOverrideFefo,
+            },
+          );
+
+        if (batchProblems.length > 0) {
+          batchProblems.forEach(
+            (entry, index) =>
+              form.setError(
+                entry.field,
+                {
+                  type: "server",
+                  message: t(entry.message, {
+                    count: 3,
+                  }),
+                },
+                {
+                  shouldFocus:
+                    index === 0,
+                },
+              ),
+          );
+
+          return;
+        }
+
+        let group: MovementGroup;
+
         try {
-          await createMovement.mutateAsync({
-            body: toCreateMovementRequest(
-              form_,
-            ),
-            idempotencyKey,
-          });
+          group =
+            await createMovement.mutateAsync({
+              body: toCreateMovementRequest(
+                form_,
+              ),
+              idempotencyKey,
+            });
         } catch (error) {
           if (
             !shouldKeepIdempotencyKey(
@@ -572,16 +1009,10 @@ export function MovementSheet({
           throw error;
         }
 
-        toast.success(
-          t("movements.form.saved", {
-            type: t(
-              `movements.types.${form_.type}.label`,
-            ),
-            item: item.name,
-          }),
+        onSaved(
+          group,
+          item,
         );
-
-        onOpenChange(false);
       },
     );
 
@@ -629,7 +1060,18 @@ export function MovementSheet({
               )}
               dir={i18n.dir()}
               value={field.value}
-              onValueChange={field.onChange}
+              onValueChange={(next) => {
+                const type =
+                  next as CreatableMovementType;
+
+                field.onChange(type);
+                resetBatchChoice(
+                  type,
+                  form.getValues(
+                    "adjustment",
+                  ),
+                );
+              }}
               className="grid gap-2 sm:grid-cols-2"
               options={CREATABLE_MOVEMENT_TYPES.map(
                 (type) => {
@@ -660,6 +1102,106 @@ export function MovementSheet({
         )}
       />
 
+      {/* Receipt: from a supplier, or opening stock (v1.2 §2.1) */}
+      {values.type === "receive" && (
+        <div className="grid gap-3 rounded-card border border-border bg-surface-muted/40 p-3.5">
+          <Controller
+            control={form.control}
+            name="source"
+            render={({ field }) => (
+              <div className="grid gap-2">
+                <p className="type-label font-medium text-fg">
+                  {t("movements.form.source.label")}
+                </p>
+                <SelectableCardGroup
+                  aria-label={t(
+                    "movements.form.source.label",
+                  )}
+                  dir={i18n.dir()}
+                  value={field.value}
+                  onValueChange={(next) => {
+                    field.onChange(next);
+                    form.clearErrors(
+                      "supplierId",
+                    );
+                  }}
+                  className="grid gap-2 sm:grid-cols-2"
+                  options={[
+                    {
+                      value: "supplier",
+                      disabled:
+                        !canViewSuppliers,
+                      title: (
+                        <span className="inline-flex items-center gap-2">
+                          <Truck
+                            aria-hidden="true"
+                            className="size-4 text-brand-primary"
+                          />
+                          {t(
+                            "movements.form.source.supplier",
+                          )}
+                        </span>
+                      ),
+                      description: t(
+                        "movements.form.source.supplierHint",
+                      ),
+                    },
+                    {
+                      value: "opening",
+                      title: (
+                        <span className="inline-flex items-center gap-2">
+                          <PackageOpen
+                            aria-hidden="true"
+                            className="size-4 text-brand-primary"
+                          />
+                          {t(
+                            "movements.form.source.opening",
+                          )}
+                        </span>
+                      ),
+                      description: t(
+                        "movements.form.source.openingHint",
+                      ),
+                    },
+                  ]}
+                />
+              </div>
+            )}
+          />
+
+          {values.source === "supplier" &&
+            canViewSuppliers && (
+              <Controller
+                control={form.control}
+                name="supplierId"
+                render={({ field }) => (
+                  <FormField
+                    id="movement-supplier"
+                    label={t(
+                      "movements.form.source.supplierField",
+                    )}
+                    required
+                    error={fieldErrorText(
+                      errors.supplierId,
+                      t,
+                    )}
+                  >
+                    <SupplierPicker
+                      id="movement-supplier"
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      isInvalid={Boolean(
+                        errors.supplierId,
+                      )}
+                    />
+                  </FormField>
+                )}
+              />
+            )}
+        </div>
+      )}
+
       {values.type === "adjustment" && (
         <Controller
           control={form.control}
@@ -677,9 +1219,20 @@ export function MovementSheet({
                 )}
                 dir={i18n.dir()}
                 value={field.value}
-                onValueChange={
-                  field.onChange
-                }
+                onValueChange={(next) => {
+                  const adjustment =
+                    next as
+                      | "increase"
+                      | "decrease";
+
+                  field.onChange(
+                    adjustment,
+                  );
+                  resetBatchChoice(
+                    "adjustment",
+                    adjustment,
+                  );
+                }}
                 options={[
                   {
                     value: "increase",
@@ -730,6 +1283,10 @@ export function MovementSheet({
                   "uomId",
                   next?.baseUomId ?? "",
                 );
+                form.setValue(
+                  "batchId",
+                  "",
+                );
               }}
               onBlur={field.onBlur}
               isInvalid={Boolean(
@@ -763,13 +1320,151 @@ export function MovementSheet({
           >
             <WarehouseCombobox
               value={field.value}
-              onChange={field.onChange}
+              onChange={(next) => {
+                field.onChange(next);
+                form.setValue(
+                  "batchId",
+                  "",
+                );
+                locationTouched.current = false;
+                form.setValue(
+                  "locationId",
+                  "",
+                );
+              }}
               onBlur={field.onBlur}
               lookups={lookups}
             />
           </FormField>
         )}
       />
+
+      {/* Shelf (v1.5 §1.5) */}
+      {canViewWarehouses &&
+        values.warehouseId &&
+        (noShelves ? (
+          stockIn && (
+            <InfoBanner
+              tone="warning"
+              icon={<TriangleAlert />}
+              title={t(
+                "movements.form.shelf.noneTitle",
+              )}
+              description={t(
+                "movements.form.shelf.noneDescription",
+              )}
+              action={
+                canEditShelves ? (
+                  <Link
+                    to={`/inventory/warehouses/${values.warehouseId}?tab=shelves`}
+                    className="type-body-sm font-semibold text-brand-primary hover:underline"
+                  >
+                    {t(
+                      "movements.form.shelf.addShelves",
+                    )}
+                  </Link>
+                ) : undefined
+              }
+            />
+          )
+        ) : (
+          <Controller
+            control={form.control}
+            name="locationId"
+            render={({ field }) => (
+              <FormField
+                id="movement-shelf"
+                label={t(
+                  "movements.form.shelf.label",
+                )}
+                required={
+                  stockIn &&
+                  !defaultShelf
+                }
+                description={
+                  stockIn
+                    ? defaultShelf
+                      ? t(
+                          "movements.form.shelf.defaultHint",
+                          {
+                            code: isolate(
+                              defaultShelf.locationCode,
+                            ),
+                          },
+                        )
+                      : t(
+                          "movements.form.shelf.inHint",
+                        )
+                    : t(
+                        "movements.form.shelf.outHint",
+                      )
+                }
+                error={fieldErrorText(
+                  errors.locationId,
+                  t,
+                )}
+              >
+                <Select
+                  aria-label={t(
+                    "movements.form.shelf.label",
+                  )}
+                  dir={i18n.dir()}
+                  value={
+                    field.value ||
+                    (stockIn
+                      ? undefined
+                      : "all")
+                  }
+                  onValueChange={(next) => {
+                    if (!next) {
+                      return;
+                    }
+
+                    locationTouched.current = true;
+                    field.onChange(
+                      next === "all"
+                        ? ""
+                        : next,
+                    );
+                  }}
+                  placeholder={t(
+                    "movements.form.shelf.placeholder",
+                  )}
+                  isInvalid={Boolean(
+                    errors.locationId,
+                  )}
+                  options={[
+                    ...(stockIn
+                      ? []
+                      : [
+                          {
+                            value: "all",
+                            label: t(
+                              "movements.form.shelf.all",
+                            ),
+                          },
+                        ]),
+                    ...shelves.map(
+                      (shelf) => ({
+                        value: shelf.id,
+                        label:
+                          shelf.id ===
+                          defaultShelf?.locationId
+                            ? t(
+                                "movements.form.shelf.defaultOption",
+                                {
+                                  name: `${shelf.code} — ${shelf.name}`,
+                                },
+                              )
+                            : `${shelf.code} — ${shelf.name}`,
+                      }),
+                    ),
+                  ]}
+                />
+              </FormField>
+            )}
+          />
+        ))}
 
       {/* Quantity + unit */}
       <div className="grid gap-3 sm:grid-cols-[1fr_minmax(0,13rem)]">
@@ -837,6 +1532,16 @@ export function MovementSheet({
                   undefined
                 }
                 onValueChange={(next) => {
+                  /*
+                   * The hidden native select
+                   * reports "" while its options
+                   * change (units still loading):
+                   * never a choice people made.
+                   */
+                  if (!next) {
+                    return;
+                  }
+
                   unitTouched.current = true;
                   field.onChange(next);
                 }}
@@ -899,6 +1604,125 @@ export function MovementSheet({
             )}
           </div>
         )}
+
+      {/* Batch */}
+      <MovementBatchFields
+        form={form}
+        values={values}
+        use={use}
+        batches={batches}
+        batchesLoading={
+          batchesQuery.isFetching &&
+          !batchesQuery.data
+        }
+        canViewBatches={canViewBatches}
+        canOverrideFefo={canOverrideFefo}
+        fefo={fefo}
+        baseQty={baseQty}
+        baseUomId={item?.baseUomId}
+        today={today}
+        lookups={lookups}
+      />
+
+      {/* Price (stock in only) */}
+      {takesCost && (
+        <div className="grid gap-3 sm:grid-cols-[1fr_minmax(0,13rem)] sm:items-start">
+          <FormField
+            id="movement-cost"
+            label={
+              typedUnitShort
+                ? t("movements.cost.unitCost", {
+                    unit: typedUnitShort,
+                  })
+                : t("movements.cost.unitCostGeneric")
+            }
+            required={
+              values.type === "receive"
+            }
+            description={
+              values.type === "receive"
+                ? t("movements.cost.receiveHint")
+                : t("movements.cost.adjustHint")
+            }
+            error={fieldErrorText(
+              errors.unitCost,
+              t,
+            )}
+          >
+            <Input
+              id="movement-cost"
+              inputMode="decimal"
+              autoComplete="off"
+              dir="ltr"
+              placeholder="0.00"
+              className="tabular-nums"
+              isInvalid={Boolean(
+                errors.unitCost,
+              )}
+              {...form.register(
+                "unitCost",
+              )}
+            />
+          </FormField>
+
+          <div
+            aria-live="polite"
+            className="rounded-card border border-border bg-surface-muted/60 px-4 py-3 sm:mt-7"
+          >
+            <p className="flex items-center gap-1.5 type-caption font-semibold uppercase tracking-wider text-fg-muted">
+              <Banknote
+                aria-hidden="true"
+                className="size-3.5"
+              />
+              {t("movements.cost.total")}
+            </p>
+            <p className="text-lg font-bold tabular-nums text-fg">
+              {totalCost
+                ? money.format(
+                    totalCost,
+                  )
+                : "—"}
+              {money.currency && (
+                <span className="ms-1 type-caption font-semibold text-fg-muted">
+                  {money.currency}
+                </span>
+              )}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Note / reason */}
+      <FormField
+        id="movement-reason"
+        label={
+          override
+            ? t("movements.form.reason")
+            : t("movements.form.note")
+        }
+        required={override}
+        description={
+          override
+            ? t("movements.form.reasonHint")
+            : t("movements.form.noteHint")
+        }
+        error={fieldErrorText(
+          errors.reason,
+          t,
+        )}
+      >
+        <Textarea
+          id="movement-reason"
+          rows={2}
+          maxLength={REASON_MAX}
+          isInvalid={Boolean(
+            errors.reason,
+          )}
+          {...form.register(
+            "reason",
+          )}
+        />
+      </FormField>
 
       {/* Live preview: now → after */}
       {now !== null && (
@@ -992,6 +1816,7 @@ export function MovementSheet({
             )}
         </div>
       )}
+
     </FormSheet>
   );
 }
@@ -1024,7 +1849,7 @@ function WarehouseCombobox({
       value={value}
       onValueChange={onChange}
       onBlur={onBlur}
-      options={lookups.warehouses.map(
+      options={lookups.pickableWarehouses.map(
         (option) => ({
           value: option.id,
           label:

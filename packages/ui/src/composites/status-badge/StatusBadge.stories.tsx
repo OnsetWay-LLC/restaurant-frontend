@@ -55,6 +55,17 @@ export const Error: Story = {
   },
 };
 
+/*
+ * Stopped by hand (a blocked batch) or
+ * closed for good (a locked period).
+ */
+export const Locked: Story = {
+  args: {
+    status: "locked",
+    children: "Blocked",
+  },
+};
+
 function StatusExample() {
   const { t } =
     useTranslation("common");

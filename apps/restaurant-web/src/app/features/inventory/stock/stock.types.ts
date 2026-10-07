@@ -46,6 +46,24 @@ export interface MovementDto {
   server_received_at: string;
   created_at: string;
   created_by: string | null;
+  /*
+   * Batches v1.2 §1.3 — null = stock from
+   * before batches.
+   */
+  batch_id?: string | null;
+  movement_group_id?: string | null;
+  reason?: string | null;
+  /*
+   * Costing v1.3 §2 — per BASE unit; null on
+   * movements from before costing.
+   */
+  unit_cost?: string | null;
+  total_cost?: string | null;
+  /*
+   * Inventory Completion v1.5 §1.5 — the shelf
+   * (null = from before shelves).
+   */
+  location_id?: string | null;
 }
 
 export interface Movement {
@@ -71,6 +89,101 @@ export interface Movement {
   sourceType: string;
   receivedAt: string;
   createdBy: string | null;
+
+  /*
+   * null = old stock (no batch).
+   */
+  batchId: string | null;
+
+  /*
+   * One request (e.g. an issue split over
+   * two batches) = one group.
+   */
+  groupId: string | null;
+
+  /*
+   * Note / why FEFO was skipped.
+   */
+  reason: string | null;
+
+  /*
+   * Cost per BASE unit at the time, and
+   * unit cost × signed qty. null = before
+   * costing.
+   */
+  unitCost: string | null;
+  totalCost: string | null;
+
+  /*
+   * The shelf (null = from before shelves).
+   */
+  locationId: string | null;
+}
+
+/*
+ * ==========================================
+ * POST RESPONSE (Batches v1.2 §1.2)
+ * ==========================================
+ *
+ * One request → a group of movements: an
+ * issue of 7 may take 5 from batch A and 2
+ * from batch B. `allocations` is what people
+ * should see.
+ */
+export interface AllocationDto {
+  movement_id: string;
+  batch_id: string | null;
+  batch_no: string | null;
+  expiry_date: string | null;
+  qty_signed: string;
+  location_id?: string | null;
+}
+
+export interface MovementGroupDto {
+  movement_group_id: string;
+  movement_type: MovementType;
+  item_id: string;
+  warehouse_id: string;
+  branch_id: string | null;
+  qty_signed_total: string;
+  allocations: AllocationDto[];
+  movements: MovementDto[];
+  /*
+   * v1.2 §2.2 — the entry this movement
+   * posted; null before accounting is set up
+   * or when the value is zero.
+   */
+  journal_entry?: JournalEntryRefDto | null;
+}
+
+export interface JournalEntryRefDto {
+  id: string;
+  entry_number: string;
+}
+
+export interface JournalEntryRef {
+  id: string;
+  entryNumber: string;
+}
+
+export interface Allocation {
+  movementId: string;
+  batchId: string | null;
+  batchNo: string | null;
+  expiryDate: string | null;
+  qtySigned: string;
+  locationId: string | null;
+}
+
+export interface MovementGroup {
+  groupId: string;
+  type: MovementType;
+  itemId: string;
+  warehouseId: string;
+  qtySignedTotal: string;
+  allocations: Allocation[];
+  movements: Movement[];
+  journalEntry: JournalEntryRef | null;
 }
 
 export interface MovementPageDto {
@@ -89,16 +202,42 @@ export interface MovementListParams {
   type?: MovementType;
   from?: string;
   to?: string;
+  batchId?: string;
+}
+
+/*
+ * Batch fields (v1.2 §2) and unit cost (v1.3
+ * §1) depend on the type — see
+ * toCreateMovementRequest.
+ */
+export interface NewMovementRequestDto {
+  item_id: string;
+  warehouse_id: string;
+  movement_type: CreatableMovementType;
+  qty: number;
+  uom_id: string;
+  batch_no?: string;
+  expiry_date?: string;
+  supplier_batch_ref?: string;
+  batch_id?: string;
+  reason?: string;
+  unit_cost?: number;
+  /*
+   * v1.5 §1.5: required on receive /
+   * adjustment + unless the item has a
+   * default shelf there; optional going out
+   * (empty = FEFO over every shelf).
+   */
+  location_id?: string;
+  /*
+   * v1.2 §2.1: receive only. Without it the
+   * receipt is opening stock.
+   */
+  supplier_id?: string;
 }
 
 export type CreateMovementRequestDto =
-  | {
-      item_id: string;
-      warehouse_id: string;
-      movement_type: CreatableMovementType;
-      qty: number;
-      uom_id: string;
-    }
+  | NewMovementRequestDto
   | { reversed_movement_id: string };
 
 export interface BalanceRowDto {

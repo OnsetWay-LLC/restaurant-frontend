@@ -1,0 +1,130 @@
+{
+  "common": {
+    "save": "保存更改",
+    "cancel": "取消",
+    "saving": "正在保存…",
+    "actions": "操作",
+    "actionsFor": "{{name}} 的操作"
+  },
+  "suppliers": {
+    "title": "供应商",
+    "description": "你从谁那里采购。每个供应商都有自己的应付账款科目，所以对账单始终是最新的。",
+    "add": "新建供应商",
+    "search": "按名称、编号、电话或税号搜索",
+    "filters": {
+      "status": "供应商状态",
+      "all": "全部"
+    },
+    "status": {
+      "active": "启用",
+      "inactive": "已停用",
+      "blacklisted": "已列入黑名单"
+    },
+    "columns": {
+      "name": "供应商",
+      "contact": "联系方式",
+      "terms": "付款期限",
+      "account": "应付科目",
+      "status": "状态"
+    },
+    "terms_zero": "现结",
+    "terms_other": "{{count}} 天",
+    "accountPending": "首次入库时创建",
+    "statement": "对账单",
+    "empty": {
+      "title": "还没有供应商",
+      "description": "添加你采购的供应商，入库时选择即可。"
+    },
+    "actions": {
+      "open": "打开",
+      "edit": "编辑"
+    },
+    "statusActions": {
+      "activate": {
+        "menu": "重新启用",
+        "title": "重新启用 {{name}}？",
+        "description": "入库时可以再次选择它。",
+        "confirm": "重新启用",
+        "success": "{{name}} 已重新启用。"
+      },
+      "deactivate": {
+        "menu": "停用",
+        "title": "停用 {{name}}？",
+        "description": "新的入库中不能再选择它。历史记录和对账单会保留。",
+        "confirm": "停用供应商",
+        "success": "{{name}} 已停用。"
+      },
+      "blacklist": {
+        "menu": "列入黑名单",
+        "title": "将 {{name}} 列入黑名单？",
+        "description": "任何人都不能再从该供应商入库，尝试时会显示原因。",
+        "confirm": "列入黑名单",
+        "success": "{{name}} 已列入黑名单。",
+        "reason": "原因",
+        "reasonHint": "至少 3 个字符——例如反复出现质量问题。"
+      }
+    },
+    "fields": {
+      "name": "名称",
+      "code": "供应商编号",
+      "phone": "电话",
+      "email": "邮箱",
+      "taxNo": "税号",
+      "paymentTerms": "付款期限",
+      "category": "类别"
+    },
+    "form": {
+      "createTitle": "新建供应商",
+      "editTitle": "编辑 {{name}}",
+      "description": "只有名称是必填的。",
+      "create": "添加供应商",
+      "namePlaceholder": "例如：新鲜蔬菜有限公司",
+      "taxHint": "供应商之间不能重复。",
+      "termsHint": "付款天数；0 = 现结。",
+      "categoryPlaceholder": "例如：蔬菜水果",
+      "accountTitle": "会为它创建一个应付科目",
+      "accountDescription": "位于科目表的“应付账款”下。该科目的明细账就是供应商对账单。",
+      "saved": "{{name}} 已保存。",
+      "created": "已添加 {{name}}。",
+      "errors": {
+        "nameRequired": "请输入供应商名称。",
+        "tooLong": "内容太长。",
+        "phoneInvalid": "只能使用数字、空格、+ ( ) 或 -。",
+        "emailInvalid": "请输入有效的邮箱。",
+        "termsInvalid": "请输入 0 到 365 之间的整数天数。"
+      }
+    }
+  },
+  "detail": {
+    "back": "供应商",
+    "tabsLabel": "供应商栏目",
+    "tabs": {
+      "overview": "概览"
+    },
+    "receive": "登记入库",
+    "since": "合作开始于",
+    "blacklisted": {
+      "title": "该供应商已列入黑名单",
+      "description": "原因：{{reason}}。重新启用前不能从它入库。"
+    },
+    "inactive": {
+      "title": "该供应商已停用",
+      "description": "新的入库中不能选择它。重新启用后才能再次采购。"
+    },
+    "statement": {
+      "title": "供应商对账单",
+      "description": "{{account}} 上的每笔入库和付款，以及累计余额。",
+      "pending": "会计设置完成后，供应商科目会在首次入库时创建。",
+      "open": "打开对账单"
+    },
+    "info": {
+      "title": "详情",
+      "description": "联系方式和税务信息。"
+    }
+  },
+  "picker": {
+    "placeholder": "搜索供应商",
+    "loading": "正在搜索…",
+    "empty": "没有匹配的启用供应商"
+  }
+}

@@ -168,7 +168,8 @@ export function SupplyLinkSheet({
           .filter(
             (item) =>
               item.id !==
-              warehouse.id,
+                warehouse.id &&
+              !item.isSystem,
           )
           .map((item) => {
             const pair =

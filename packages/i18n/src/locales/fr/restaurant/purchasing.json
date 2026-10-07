@@ -1,0 +1,131 @@
+{
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "actions": "Actions",
+    "actionsFor": "Actions pour {{name}}"
+  },
+  "suppliers": {
+    "title": "Fournisseurs",
+    "description": "Auprès de qui vous achetez. Chaque fournisseur a son propre compte fournisseur, son relevé est donc toujours à jour.",
+    "add": "Nouveau fournisseur",
+    "search": "Rechercher par nom, numéro, téléphone ou numéro fiscal",
+    "filters": {
+      "status": "Statut du fournisseur",
+      "all": "Tous"
+    },
+    "status": {
+      "active": "Actif",
+      "inactive": "Arrêté",
+      "blacklisted": "Bloqué"
+    },
+    "columns": {
+      "name": "Fournisseur",
+      "contact": "Contact",
+      "terms": "Délai de paiement",
+      "account": "Compte fournisseur",
+      "status": "Statut"
+    },
+    "terms_zero": "Comptant",
+    "terms_one": "{{count}} jour",
+    "terms_other": "{{count}} jours",
+    "accountPending": "Créé à la première réception",
+    "statement": "Relevé",
+    "empty": {
+      "title": "Pas encore de fournisseurs",
+      "description": "Ajoutez vos fournisseurs, puis choisissez-les lors des réceptions."
+    },
+    "actions": {
+      "open": "Ouvrir",
+      "edit": "Modifier"
+    },
+    "statusActions": {
+      "activate": {
+        "menu": "Réactiver",
+        "title": "Réactiver {{name}} ?",
+        "description": "Il peut de nouveau être choisi lors des réceptions.",
+        "confirm": "Réactiver",
+        "success": "{{name}} est de nouveau actif."
+      },
+      "deactivate": {
+        "menu": "Arrêter",
+        "title": "Arrêter {{name}} ?",
+        "description": "Il ne peut plus être choisi pour de nouvelles réceptions. Son historique et son relevé restent.",
+        "confirm": "Arrêter le fournisseur",
+        "success": "{{name}} arrêté."
+      },
+      "blacklist": {
+        "menu": "Bloquer",
+        "title": "Bloquer {{name}} ?",
+        "description": "Personne ne pourra recevoir de ce fournisseur. Le motif s'affiche à qui essaie.",
+        "confirm": "Bloquer",
+        "success": "{{name}} bloqué.",
+        "reason": "Motif",
+        "reasonHint": "Au moins 3 caractères — ex. problèmes de qualité répétés."
+      }
+    },
+    "fields": {
+      "name": "Nom",
+      "code": "Numéro fournisseur",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "taxNo": "Numéro fiscal",
+      "paymentTerms": "Délai de paiement",
+      "category": "Catégorie"
+    },
+    "form": {
+      "createTitle": "Nouveau fournisseur",
+      "editTitle": "Modifier {{name}}",
+      "description": "Seul le nom est obligatoire.",
+      "create": "Ajouter le fournisseur",
+      "namePlaceholder": "ex. Légumes Frais SARL",
+      "taxHint": "Ne se répète pas entre fournisseurs.",
+      "termsHint": "Jours pour payer ; 0 = comptant.",
+      "categoryPlaceholder": "ex. Fruits et légumes",
+      "accountTitle": "Un compte fournisseur lui est créé",
+      "accountDescription": "Sous « Fournisseurs » dans le plan comptable. Son grand livre est le relevé du fournisseur.",
+      "saved": "{{name}} enregistré.",
+      "created": "{{name}} ajouté.",
+      "errors": {
+        "nameRequired": "Saisissez le nom du fournisseur.",
+        "tooLong": "C'est trop long.",
+        "phoneInvalid": "Chiffres, espaces, + ( ) ou - uniquement.",
+        "emailInvalid": "Saisissez une adresse e-mail valide.",
+        "termsInvalid": "Saisissez un nombre entier de jours de 0 à 365."
+      }
+    }
+  },
+  "detail": {
+    "back": "Fournisseurs",
+    "tabsLabel": "Sections du fournisseur",
+    "tabs": {
+      "overview": "Aperçu"
+    },
+    "receive": "Saisir une réception",
+    "since": "Fournisseur depuis",
+    "blacklisted": {
+      "title": "Ce fournisseur est bloqué",
+      "description": "Motif : {{reason}}. Aucune réception possible tant qu'il n'est pas réactivé."
+    },
+    "inactive": {
+      "title": "Ce fournisseur est arrêté",
+      "description": "Il ne peut pas être choisi pour de nouvelles réceptions. Réactivez-le pour lui acheter à nouveau."
+    },
+    "statement": {
+      "title": "Relevé fournisseur",
+      "description": "Chaque réception et paiement sur {{account}}, avec le solde cumulé.",
+      "pending": "Le compte du fournisseur est créé à sa première réception, une fois la comptabilité configurée.",
+      "open": "Ouvrir le relevé"
+    },
+    "info": {
+      "title": "Détails",
+      "description": "Coordonnées et informations fiscales."
+    }
+  },
+  "picker": {
+    "placeholder": "Rechercher un fournisseur",
+    "loading": "Recherche…",
+    "empty": "Aucun fournisseur actif ne correspond"
+  }
+}

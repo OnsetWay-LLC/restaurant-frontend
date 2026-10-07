@@ -97,6 +97,11 @@ export function useListUrlState(filterKeys: readonly string[] = []) {
     setSearch: (search: string) => update({ search }),
     setPage: (page: number) => update({ page }),
     setFilter: (key: string, value: string | null) => update({ [key]: value }),
+    /*
+     * Several at once (two setFilter calls in
+     * a row would overwrite each other).
+     */
+    setFilters: (changes: Record<string, string | null>) => update(changes),
     clearAll: () =>
       update(
         Object.fromEntries(["search", ...filterKeys].map((key) => [key, null])),

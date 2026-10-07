@@ -6,14 +6,17 @@ import {
 } from "@tanstack/react-query";
 
 import {
+  changeCostingMethod,
   createItem,
   getItem,
+  getItemValuation,
   listAllItems,
   listItems,
   updateItem,
 } from "./items.api";
 
 import type {
+  CostingMethod,
   CreateItemRequestDto,
   ItemListParams,
   UpdateItemRequestDto,
@@ -28,6 +31,10 @@ export const itemsKeys = {
   list: (params: ItemListParams) => ["inventory", "items", "list", params] as const,
   everything: ["inventory", "items", "all"] as const,
   detail: (itemId: string) => ["inventory", "items", "detail", itemId] as const,
+  /*
+   * Under "stock": every movement changes it.
+   */
+  valuation: (itemId: string) => ["inventory", "stock", "valuation", itemId] as const,
 };
 
 export function useItems(params: ItemListParams, enabled = true) {
@@ -96,6 +103,27 @@ export function useUpdateItem(itemId: string) {
          * Names / status show in balances too.
          */
         queryClient.invalidateQueries({ queryKey: ["inventory", "stock"] }),
+      ]),
+  });
+}
+
+export function useItemValuation(itemId: string, enabled = true) {
+  return useQuery({
+    queryKey: itemsKeys.valuation(itemId),
+    queryFn: () => getItemValuation(itemId),
+    enabled: Boolean(itemId) && enabled,
+  });
+}
+
+export function useChangeCostingMethod(itemId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (costingMethod: CostingMethod) => changeCostingMethod(itemId, costingMethod),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: itemsKeys.all }),
+        queryClient.invalidateQueries({ queryKey: itemsKeys.valuation(itemId) }),
       ]),
   });
 }

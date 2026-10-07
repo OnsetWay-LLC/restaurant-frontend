@@ -21,8 +21,16 @@ import {
 } from "@onsetway/ui";
 
 import {
+  useMoney,
+} from "../../../../lib/money";
+
+import {
   MovementTypeBadge,
 } from "../../components/inventory-badges";
+
+import {
+  ShelfTag,
+} from "../../locations/components/ShelfTag";
 
 import {
   formatQty,
@@ -57,8 +65,15 @@ const SHOWN = 10;
  */
 export function ItemMovementsTab({
   item,
+  batchId,
 }: {
-  item: Item;
+  item: Pick<Item, "id" | "baseUomId">;
+
+  /*
+   * Only this batch's movements (Batches
+   * v1.2 §5: ?batch_id=).
+   */
+  batchId?: string;
 }) {
   const {
     t,
@@ -79,11 +94,15 @@ export function ItemMovementsTab({
       withItems: false,
     });
 
+  const money =
+    useMoney();
+
   const query =
     useMovements({
       page: 1,
       limit: SHOWN,
       itemId: item.id,
+      batchId,
     });
 
   if (query.isPending) {
@@ -193,6 +212,21 @@ export function ItemMovementsTab({
                       </time>
                     </span>
                   </p>
+                  <ShelfTag
+                    warehouseId={
+                      movement.warehouseId
+                    }
+                    locationId={
+                      movement.locationId
+                    }
+                  />
+                  {movement.reason && (
+                    <p className="truncate type-caption italic text-fg-muted">
+                      {t("movements.reasonLine", {
+                        reason: movement.reason,
+                      })}
+                    </p>
+                  )}
                 </div>
 
                 <div className="shrink-0 text-end">
@@ -232,6 +266,20 @@ export function ItemMovementsTab({
                       })}
                     </p>
                   )}
+                  {movement.totalCost && (
+                    <p className="type-caption tabular-nums text-fg-muted">
+                      {t("movements.costLine", {
+                        total: money.format(
+                          movement.totalCost,
+                          {
+                            signed: true,
+                          },
+                        ),
+                        currency:
+                          money.currency ?? "",
+                      })}
+                    </p>
+                  )}
                 </div>
               </li>
             );
@@ -247,7 +295,11 @@ export function ItemMovementsTab({
           })}
         </p>
         <Link
-          to={`/inventory/ledger?item=${item.id}`}
+          to={
+            batchId
+              ? `/inventory/ledger?item=${item.id}&batch=${batchId}`
+              : `/inventory/ledger?item=${item.id}`
+          }
           className={buttonVariants({
             variant: "outline",
             size: "sm",

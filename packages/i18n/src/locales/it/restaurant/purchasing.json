@@ -1,0 +1,131 @@
+{
+  "common": {
+    "save": "Salva modifiche",
+    "cancel": "Annulla",
+    "saving": "Salvataggio…",
+    "actions": "Azioni",
+    "actionsFor": "Azioni per {{name}}"
+  },
+  "suppliers": {
+    "title": "Fornitori",
+    "description": "Da chi acquisti. Ogni fornitore ha un proprio conto debiti, così il suo estratto conto è sempre aggiornato.",
+    "add": "Nuovo fornitore",
+    "search": "Cerca per nome, numero, telefono o partita IVA",
+    "filters": {
+      "status": "Stato del fornitore",
+      "all": "Tutti"
+    },
+    "status": {
+      "active": "Attivo",
+      "inactive": "Fermo",
+      "blacklisted": "Bloccato"
+    },
+    "columns": {
+      "name": "Fornitore",
+      "contact": "Contatto",
+      "terms": "Termini di pagamento",
+      "account": "Conto debiti",
+      "status": "Stato"
+    },
+    "terms_zero": "Contanti",
+    "terms_one": "{{count}} giorno",
+    "terms_other": "{{count}} giorni",
+    "accountPending": "Creato al primo carico",
+    "statement": "Estratto conto",
+    "empty": {
+      "title": "Nessun fornitore",
+      "description": "Aggiungi i fornitori da cui acquisti, poi sceglili al carico della merce."
+    },
+    "actions": {
+      "open": "Apri",
+      "edit": "Modifica"
+    },
+    "statusActions": {
+      "activate": {
+        "menu": "Riattiva",
+        "title": "Riattivare {{name}}?",
+        "description": "Può di nuovo essere scelto nei carichi.",
+        "confirm": "Riattiva",
+        "success": "{{name}} è di nuovo attivo."
+      },
+      "deactivate": {
+        "menu": "Ferma",
+        "title": "Fermare {{name}}?",
+        "description": "Non può essere scelto nei nuovi carichi. Storico ed estratto conto restano.",
+        "confirm": "Ferma fornitore",
+        "success": "{{name}} fermato."
+      },
+      "blacklist": {
+        "menu": "Blocca",
+        "title": "Bloccare {{name}}?",
+        "description": "Nessuno potrà ricevere da questo fornitore. Il motivo viene mostrato a chi ci prova.",
+        "confirm": "Blocca",
+        "success": "{{name}} bloccato.",
+        "reason": "Motivo",
+        "reasonHint": "Almeno 3 caratteri — es. problemi di qualità ripetuti."
+      }
+    },
+    "fields": {
+      "name": "Nome",
+      "code": "Numero fornitore",
+      "phone": "Telefono",
+      "email": "Email",
+      "taxNo": "Partita IVA",
+      "paymentTerms": "Termini di pagamento",
+      "category": "Categoria"
+    },
+    "form": {
+      "createTitle": "Nuovo fornitore",
+      "editTitle": "Modifica {{name}}",
+      "description": "Solo il nome è obbligatorio.",
+      "create": "Aggiungi fornitore",
+      "namePlaceholder": "es. Verdure Fresche srl",
+      "taxHint": "Non si ripete tra fornitori.",
+      "termsHint": "Giorni per pagare; 0 = contanti.",
+      "categoryPlaceholder": "es. Frutta e verdura",
+      "accountTitle": "Gli viene creato un conto debiti",
+      "accountDescription": "Sotto «Debiti verso fornitori» nel piano dei conti. Il suo mastro è l'estratto conto del fornitore.",
+      "saved": "{{name}} salvato.",
+      "created": "{{name}} aggiunto.",
+      "errors": {
+        "nameRequired": "Inserisci il nome del fornitore.",
+        "tooLong": "È troppo lungo.",
+        "phoneInvalid": "Solo cifre, spazi, + ( ) o -.",
+        "emailInvalid": "Inserisci un'email valida.",
+        "termsInvalid": "Inserisci un numero intero di giorni da 0 a 365."
+      }
+    }
+  },
+  "detail": {
+    "back": "Fornitori",
+    "tabsLabel": "Sezioni del fornitore",
+    "tabs": {
+      "overview": "Panoramica"
+    },
+    "receive": "Registra un carico",
+    "since": "Fornitore dal",
+    "blacklisted": {
+      "title": "Questo fornitore è bloccato",
+      "description": "Motivo: {{reason}}. Nessun carico possibile finché non viene riattivato."
+    },
+    "inactive": {
+      "title": "Questo fornitore è fermo",
+      "description": "Non può essere scelto nei nuovi carichi. Riattivalo per acquistare di nuovo."
+    },
+    "statement": {
+      "title": "Estratto conto fornitore",
+      "description": "Ogni carico e pagamento su {{account}}, con il saldo progressivo.",
+      "pending": "Il conto del fornitore viene creato al primo carico dopo la configurazione della contabilità.",
+      "open": "Apri estratto conto"
+    },
+    "info": {
+      "title": "Dettagli",
+      "description": "Dati di contatto e fiscali."
+    }
+  },
+  "picker": {
+    "placeholder": "Cerca fornitori",
+    "loading": "Ricerca…",
+    "empty": "Nessun fornitore attivo corrisponde"
+  }
+}

@@ -13,7 +13,8 @@ export type StatusBadgeStatus =
   | "success"
   | "warning"
   | "error"
-  | "info";
+  | "info"
+  | "locked";
 
 export interface StatusBadgeProps {
   status: StatusBadgeStatus;
@@ -63,6 +64,15 @@ const TONE: Record<StatusBadgeStatus, { pill: string; dot: string }> = {
   info: {
     pill: "border-info/25 bg-info/10 text-info",
     dot: "bg-info",
+  },
+  /*
+   * Stopped by hand / closed for good (a
+   * blocked batch, a locked period): the
+   * strongest neutral, not a warning colour.
+   */
+  locked: {
+    pill: "border-fg/30 bg-fg/10 text-fg",
+    dot: "bg-fg",
   },
 };
 

@@ -1,0 +1,340 @@
+{
+  "common": {
+    "cancel": "取消",
+    "save": "保存",
+    "saving": "正在保存…"
+  },
+  "employees": {
+    "title": "员工",
+    "description": "团队的人事档案——与登录账号不同。",
+    "add": "新员工",
+    "search": "按姓名、工号或身份证号搜索",
+    "unknownBranch": "未知门店",
+    "filters": {
+      "status": "在职状态",
+      "all": "全部",
+      "allPositions": "全部职位"
+    },
+    "status": {
+      "active": "在职",
+      "on_leave": "休假中",
+      "suspended": "停职",
+      "terminated": "已离职"
+    },
+    "columns": {
+      "name": "员工",
+      "position": "职位",
+      "branch": "门店",
+      "hireDate": "入职日期",
+      "status": "状态"
+    },
+    "empty": {
+      "title": "还没有员工",
+      "description": "添加团队成员，资料、薪资和考勤集中管理。"
+    },
+    "gender": {
+      "male": "男",
+      "female": "女"
+    },
+    "attendance": {
+      "none": "未设置",
+      "biometric": "指纹",
+      "pin": "PIN 码",
+      "geofenced_mobile": "手机应用（门店范围内）"
+    },
+    "attendanceHint": {
+      "biometric": "在指纹机上打卡。",
+      "pin": "使用个人密码打卡。",
+      "geofenced_mobile": "用手机打卡，仅限门店范围内。"
+    },
+    "fields": {
+      "fullName": "姓名",
+      "nationalId": "身份证号",
+      "dateOfBirth": "出生日期",
+      "gender": "性别",
+      "nationality": "国籍",
+      "photoUrl": "照片链接",
+      "branch": "门店",
+      "hireDate": "入职日期",
+      "attendanceMethod": "考勤方式",
+      "baseSalary": "基本工资",
+      "currency": "币种",
+      "socialSecurity": "社会保险",
+      "bankName": "银行",
+      "iban": "IBAN",
+      "terminationDate": "最后工作日",
+      "code": "工号",
+      "position": "职位",
+      "createdAt": "添加时间",
+      "department": "部门"
+    },
+    "form": {
+      "newTitle": "新员工",
+      "editTitle": "编辑 {{name}}",
+      "newDescription": "工号自动生成。",
+      "editDescription": "只保存你修改的内容。",
+      "create": "添加员工",
+      "save": "保存更改",
+      "created": "已添加 {{name}}，工号 {{code}}。",
+      "updated": "已更新 {{name}}。",
+      "sections": {
+        "personal": "个人信息",
+        "work": "工作",
+        "pay": "薪资与银行"
+      },
+      "nationalIdHint": "不能重复。",
+      "notSaid": "未填写",
+      "nationalityPlaceholder": "选择国家",
+      "noMatches": "没有结果",
+      "photoHint": "可选——照片的链接。",
+      "branchMoveHint": "调到其他门店需要有该门店的权限。",
+      "branchPlaceholder": "选择门店",
+      "salaryHint": "留空即为 0。最多 4 位小数。",
+      "currencyHint": "留空则使用门店币种（{{currency}}）。",
+      "branchCurrency": "门店币种",
+      "socialOn": "已参加社会保险。",
+      "socialOff": "未参加社会保险。",
+      "ibanHint": "可以有空格——输入时即会校验。",
+      "errors": {
+        "nameRequired": "请输入姓名。",
+        "nationalIdRequired": "请输入身份证号。",
+        "hireDateRequired": "请输入入职日期。",
+        "branchRequired": "请选择门店。",
+        "tooLong": "内容太长。",
+        "dateInvalid": "请输入有效日期。",
+        "birthAfterHire": "出生日期必须早于入职日期。",
+        "ibanInvalid": "IBAN 无效，请检查字母和数字。",
+        "salaryInvalid": "请输入 ≥ 0 的数字（最多 4 位小数）。",
+        "urlInvalid": "请输入以 http:// 或 https:// 开头的链接。"
+      },
+      "positionHint": "从职位列表中选择的职位名称。",
+      "noPosition": "无职位",
+      "noPositionsYet": "还没有职位——请先在“职位”中添加。"
+    },
+    "statusDialog": {
+      "active": {
+        "title": "让 {{name}} 恢复在职？",
+        "description": "将重新显示为在职，最后工作日会被清除。",
+        "confirm": "恢复在职"
+      },
+      "on_leave": {
+        "title": "让 {{name}} 休假？",
+        "description": "仍在团队中，可随时恢复在职。",
+        "confirm": "休假"
+      },
+      "suspended": {
+        "title": "停职 {{name}}？",
+        "description": "仍在团队中，但标记为停职。",
+        "confirm": "停职"
+      },
+      "terminated": {
+        "title": "为 {{name}} 办理离职？",
+        "description": "档案和记录会保留。",
+        "confirm": "办理离职",
+        "hint": "不能早于入职日期（{{date}}）。",
+        "problem": {
+          "invalid": "请输入有效日期。",
+          "beforeHire": "最后工作日不能早于入职日期。"
+        }
+      },
+      "saved": "{{name}} 现在的状态：{{status}}。"
+    },
+    "attendanceDialog": {
+      "title": "{{name}} 如何打卡？",
+      "description": "修改立即生效。",
+      "saved": "考勤方式：{{method}}。"
+    },
+    "actions": {
+      "backToWork": "恢复在职",
+      "onLeave": "休假",
+      "suspend": "停职",
+      "terminate": "办理离职",
+      "edit": "编辑",
+      "attendance": "考勤",
+      "statusFor": "更改 {{name}} 的状态"
+    },
+    "profile": {
+      "back": "员工",
+      "tabsLabel": "员工信息",
+      "tabs": {
+        "overview": "概览",
+        "personal": "个人信息",
+        "pay": "薪资与银行"
+      },
+      "terminatedTitle": "已于 {{date}} 离职",
+      "terminatedDescription": "档案和记录会保留。",
+      "suspendedTitle": "该员工已停职。",
+      "onLeaveTitle": "该员工正在休假。",
+      "work": {
+        "title": "工作",
+        "description": "在哪里、从何时开始。"
+      },
+      "positionNone": "—",
+      "personal": {
+        "title": "个人信息",
+        "description": "这位员工的基本资料。"
+      },
+      "pay": {
+        "title": "薪资与银行",
+        "description": "工资及发放账户。"
+      },
+      "yes": "是",
+      "no": "否"
+    },
+    "picker": {
+      "placeholder": "搜索员工",
+      "searching": "正在搜索…",
+      "noMatches": "没有匹配的员工。"
+    },
+    "user": {
+      "title": "登录账号",
+      "none": "未关联用户。",
+      "notActive": "该用户目前无法登录（未启用）。",
+      "whyTitle": "关联用户后该员工才能打卡",
+      "whyDescription": "打卡及本人页面（排班、请假、工资单）都需要关联登录账号。",
+      "link": "关联用户",
+      "change": "更换",
+      "unlink": "解除关联",
+      "cancel": "取消",
+      "noUserAccess": "需要用户查看权限才能选择。",
+      "linkTitle": "关联登录账号",
+      "linkDescription": "{{name}} 用于登录的用户。",
+      "pick": "用户",
+      "pickHint": "一个用户只能关联一名员工。",
+      "pickPlaceholder": "按姓名、用户名或邮箱搜索",
+      "noUsers": "没有匹配的用户。",
+      "linked": "{{name}} 已关联用户。",
+      "openOther": "打开已关联的员工",
+      "unlinkTitle": "解除与 {{user}} 的关联？",
+      "unlinkDescription": "在关联其他用户之前，该员工无法打卡。",
+      "unlinked": "{{name}} 已解除用户关联。",
+      "statuses": {
+        "active": "启用",
+        "suspended": "已停用",
+        "terminated": "已终止"
+      }
+    }
+  },
+  "departments": {
+    "title": "部门",
+    "description": "餐厅的组织结构：厨房、服务、仓库…",
+    "new": "新建部门",
+    "search": "搜索部门",
+    "noMatches": "没有匹配的部门。",
+    "wholeRestaurant": "整个餐厅",
+    "allBranches": "全部分店",
+    "expand": "显示 {{name}} 下的部门",
+    "collapse": "隐藏 {{name}} 下的部门",
+    "empty": {
+      "title": "暂无部门",
+      "description": "先添加主部门，再添加下属部门。"
+    },
+    "fields": {
+      "name": "名称",
+      "branch": "分店",
+      "parent": "上级部门",
+      "manager": "负责人"
+    },
+    "actions": {
+      "for": "{{name}} 的操作",
+      "addChild": "添加下属部门",
+      "edit": "编辑"
+    },
+    "form": {
+      "newTitle": "新建部门",
+      "editTitle": "编辑部门",
+      "description": "整个餐厅或某个分店的部门。",
+      "namePlaceholder": "例如：厨房",
+      "nameRequired": "请输入名称。",
+      "branchHint": "下属部门与上级部门属于同一分店。",
+      "parentHint": "主部门请留空。",
+      "topLevel": "无（主部门）",
+      "managerHint": "可选——负责该部门的员工。",
+      "clearManager": "移除负责人",
+      "create": "添加部门",
+      "save": "保存",
+      "created": "已添加部门“{{name}}”。",
+      "updated": "已保存部门“{{name}}”。"
+    }
+  },
+  "positions": {
+    "title": "职位",
+    "description": "职位名称及汇报关系。",
+    "new": "新建职位",
+    "search": "搜索职位",
+    "noMatches": "没有匹配的职位。",
+    "showStopped": "显示已停用",
+    "viewLabel": "视图",
+    "views": {
+      "list": "职位",
+      "chart": "组织架构图"
+    },
+    "top": "最高层",
+    "reportsToLine": "汇报给 {{title}}",
+    "active": "启用",
+    "stopped": "已停用",
+    "gradeBadge": "等级 {{grade}}",
+    "empty": {
+      "title": "暂无职位",
+      "description": "添加如“店主”“分店经理”“厨师长”等职位。"
+    },
+    "fields": {
+      "title": "职位名称",
+      "reportsTo": "汇报给",
+      "department": "部门",
+      "grade": "等级",
+      "status": "状态"
+    },
+    "actions": {
+      "for": "{{title}} 的操作",
+      "edit": "编辑",
+      "addUnder": "添加下属职位",
+      "stop": "停用",
+      "activate": "重新启用"
+    },
+    "form": {
+      "newTitle": "新建职位",
+      "editTitle": "编辑职位",
+      "description": "职位名称及其在架构中的位置。",
+      "titlePlaceholder": "例如：厨师长",
+      "titleRequired": "请输入职位名称。",
+      "reportsToHint": "仅限启用的职位，不能选择其下属职位。",
+      "top": "无（最高层）",
+      "noDepartment": "无部门",
+      "gradeHint": "可选，0 至 {{max}}——数字越小级别越高。",
+      "gradeInvalid": "请输入 0 至 99 的整数。",
+      "create": "添加职位",
+      "save": "保存",
+      "created": "已添加职位“{{title}}”。",
+      "updated": "已保存职位“{{title}}”。"
+    },
+    "status": {
+      "cancel": "取消",
+      "stop": {
+        "title": "停用“{{title}}”？",
+        "description": "将不能再分配给员工，历史记录中仍保留。",
+        "confirm": "停用",
+        "success": "已停用“{{title}}”。"
+      },
+      "activate": {
+        "title": "重新启用“{{title}}”？",
+        "description": "可以再次分配给员工。",
+        "confirm": "重新启用",
+        "success": "“{{title}}”已重新启用。"
+      },
+      "inUse": {
+        "title": "仍在使用中——请先调整以下内容",
+        "employees_other": "{{count}} 名在职员工",
+        "children_other": "{{count}} 个下属职位"
+      }
+    },
+    "chart": {
+      "branch": "分店",
+      "allBranches": "全部分店",
+      "vacant": "空缺",
+      "empty": "暂无可显示的职位。",
+      "expand": "显示 {{title}} 下的职位",
+      "collapse": "隐藏 {{title}} 下的职位"
+    }
+  }
+}

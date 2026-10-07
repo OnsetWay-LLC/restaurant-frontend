@@ -1,0 +1,131 @@
+{
+  "common": {
+    "save": "Değişiklikleri kaydet",
+    "cancel": "İptal",
+    "saving": "Kaydediliyor…",
+    "actions": "İşlemler",
+    "actionsFor": "{{name}} için işlemler"
+  },
+  "suppliers": {
+    "title": "Tedarikçiler",
+    "description": "Kimden satın aldığınız. Her tedarikçinin kendi borç hesabı vardır, böylece ekstresi hep günceldir.",
+    "add": "Yeni tedarikçi",
+    "search": "Ad, numara, telefon veya vergi numarasıyla arayın",
+    "filters": {
+      "status": "Tedarikçi durumu",
+      "all": "Tümü"
+    },
+    "status": {
+      "active": "Aktif",
+      "inactive": "Durduruldu",
+      "blacklisted": "Kara listede"
+    },
+    "columns": {
+      "name": "Tedarikçi",
+      "contact": "İletişim",
+      "terms": "Ödeme vadesi",
+      "account": "Borç hesabı",
+      "status": "Durum"
+    },
+    "terms_zero": "Peşin",
+    "terms_one": "{{count}} gün",
+    "terms_other": "{{count}} gün",
+    "accountPending": "İlk girişte oluşturulur",
+    "statement": "Ekstre",
+    "empty": {
+      "title": "Henüz tedarikçi yok",
+      "description": "Satın aldığınız tedarikçileri ekleyin, mal girişinde onları seçin."
+    },
+    "actions": {
+      "open": "Aç",
+      "edit": "Düzenle"
+    },
+    "statusActions": {
+      "activate": {
+        "menu": "Yeniden etkinleştir",
+        "title": "{{name}} yeniden etkinleştirilsin mi?",
+        "description": "Girişlerde yeniden seçilebilir.",
+        "confirm": "Yeniden etkinleştir",
+        "success": "{{name}} yeniden aktif."
+      },
+      "deactivate": {
+        "menu": "Durdur",
+        "title": "{{name}} durdurulsun mu?",
+        "description": "Yeni girişlerde seçilemez. Geçmişi ve ekstresi kalır.",
+        "confirm": "Tedarikçiyi durdur",
+        "success": "{{name}} durduruldu."
+      },
+      "blacklist": {
+        "menu": "Kara listeye al",
+        "title": "{{name}} kara listeye alınsın mı?",
+        "description": "Kimse bu tedarikçiden mal alamaz. Deneyen kişiye neden gösterilir.",
+        "confirm": "Kara listeye al",
+        "success": "{{name}} kara listeye alındı.",
+        "reason": "Neden",
+        "reasonHint": "En az 3 karakter — ör. tekrarlanan kalite sorunları."
+      }
+    },
+    "fields": {
+      "name": "Ad",
+      "code": "Tedarikçi numarası",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "taxNo": "Vergi numarası",
+      "paymentTerms": "Ödeme vadesi",
+      "category": "Kategori"
+    },
+    "form": {
+      "createTitle": "Yeni tedarikçi",
+      "editTitle": "{{name}} düzenle",
+      "description": "Yalnızca ad zorunludur.",
+      "create": "Tedarikçi ekle",
+      "namePlaceholder": "ör. Taze Sebze Ltd.",
+      "taxHint": "Tedarikçiler arasında tekrarlanamaz.",
+      "termsHint": "Ödeme için gün sayısı; 0 = peşin.",
+      "categoryPlaceholder": "ör. Meyve ve sebze",
+      "accountTitle": "Ona bir borç hesabı açılır",
+      "accountDescription": "Hesap planında «Satıcılar» altında. Bu hesabın defteri tedarikçinin ekstresidir.",
+      "saved": "{{name}} kaydedildi.",
+      "created": "{{name}} eklendi.",
+      "errors": {
+        "nameRequired": "Tedarikçinin adını girin.",
+        "tooLong": "Bu çok uzun.",
+        "phoneInvalid": "Yalnızca rakam, boşluk, + ( ) veya - kullanın.",
+        "emailInvalid": "Geçerli bir e-posta girin.",
+        "termsInvalid": "0 ile 365 arasında tam gün sayısı girin."
+      }
+    }
+  },
+  "detail": {
+    "back": "Tedarikçiler",
+    "tabsLabel": "Tedarikçi bölümleri",
+    "tabs": {
+      "overview": "Genel bakış"
+    },
+    "receive": "Giriş kaydet",
+    "since": "Tedarikçi olduğu tarih",
+    "blacklisted": {
+      "title": "Bu tedarikçi kara listede",
+      "description": "Neden: {{reason}}. Yeniden etkinleştirilene kadar giriş yapılamaz."
+    },
+    "inactive": {
+      "title": "Bu tedarikçi durduruldu",
+      "description": "Yeni girişlerde seçilemez. Yeniden satın almak için etkinleştirin."
+    },
+    "statement": {
+      "title": "Tedarikçi ekstresi",
+      "description": "{{account}} üzerindeki her giriş ve ödeme, yürüyen bakiyeyle.",
+      "pending": "Tedarikçinin hesabı, muhasebe kurulduktan sonraki ilk girişte oluşturulur.",
+      "open": "Ekstreyi aç"
+    },
+    "info": {
+      "title": "Ayrıntılar",
+      "description": "İletişim ve vergi bilgileri."
+    }
+  },
+  "picker": {
+    "placeholder": "Tedarikçi ara",
+    "loading": "Aranıyor…",
+    "empty": "Eşleşen aktif tedarikçi yok"
+  }
+}

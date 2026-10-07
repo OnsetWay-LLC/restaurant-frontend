@@ -37,6 +37,11 @@ export interface ItemDto {
   reorder_level?: string | null;
   reorder_qty?: string | null;
   reorder_uom_id?: string | null;
+  /*
+   * Batches v1.2 §1.4 (both the item and the
+   * inventory settings must allow it).
+   */
+  allow_negative_stock?: boolean;
   status: ItemStatus;
   created_at: string;
   updated_at: string | null;
@@ -55,6 +60,15 @@ export interface Item {
   baseUomId: string;
   requiresBatchTracking: boolean;
   costingMethod: string;
+
+  /*
+   * Stock value ÷ quantity, kept by the
+   * server (Costing v1.3 §0). null = no cost
+   * yet.
+   */
+  movingAvgCost: string | null;
+
+  allowNegativeStock: boolean;
   status: ItemStatus;
   createdAt: string;
   updatedAt: string | null;
@@ -77,7 +91,8 @@ export interface ItemListParams {
 
 /*
  * POST /inventory/items (§2). Batch tracking
- * stays off (batches are not built yet, §7).
+ * is always on now (Batches v1.2 §1.4) — not
+ * sent.
  */
 export interface CreateItemRequestDto {
   sku: string;
@@ -85,14 +100,67 @@ export interface CreateItemRequestDto {
   base_uom_id: string;
   branch_id?: string | null;
   costing_method?: CostingMethod;
+  allow_negative_stock?: boolean;
 }
 
 /*
- * PATCH: only sku / name / status, and only
- * what changed (§5). Anything else → 400.
+ * PATCH: sku / name / status (§5) and
+ * allow_negative_stock (Batches v1.2 §1.4),
+ * only what changed. The costing method has
+ * its own endpoint (Costing v1.3 §4).
  */
 export interface UpdateItemRequestDto {
   sku?: string;
   name?: string;
   status?: ItemStatus;
+  allow_negative_stock?: boolean;
+}
+
+/*
+ * ==========================================
+ * STOCK VALUE (Costing v1.3 §3)
+ * ==========================================
+ */
+export interface ItemValuationDto {
+  item_id: string;
+  costing_method: string;
+  moving_avg_cost: string | null;
+  qty_on_hand: string;
+  total_value: string;
+  layers: {
+    batch_id: string;
+    batch_no: string;
+    expiry_date: string;
+    unit_cost: string | null;
+    qty_on_hand: string;
+    value: string;
+  }[];
+  unbatched_qty: string;
+}
+
+export interface ItemValuation {
+  itemId: string;
+  costingMethod: string;
+  movingAvgCost: string | null;
+  qtyOnHand: string;
+  totalValue: string;
+
+  /*
+   * Batches with stock and the cost of each
+   * unit in them.
+   */
+  layers: {
+    batchId: string;
+    batchNo: string;
+    expiryDate: string;
+    unitCost: string | null;
+    qtyOnHand: string;
+    value: string;
+  }[];
+
+  /*
+   * Old stock from before batches (valued at
+   * the average).
+   */
+  unbatchedQty: string;
 }

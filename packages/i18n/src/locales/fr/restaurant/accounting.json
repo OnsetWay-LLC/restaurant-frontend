@@ -1,0 +1,477 @@
+{
+  "common": {
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "noMatches": "Aucun résultat"
+  },
+  "accounts": {
+    "title": "Plan comptable",
+    "description": "Tous les comptes, sous les cinq comptes principaux. On ne saisit que sur le dernier niveau.",
+    "search": "Rechercher par numéro ou nom",
+    "showInactive": "Afficher les désactivés",
+    "noMatches": "Aucun compte ne correspond",
+    "group": "Groupe",
+    "inactive": "Désactivé",
+    "actionsFor": "Actions pour {{account}}",
+    "expand": "Afficher les comptes sous {{account}}",
+    "collapse": "Masquer les comptes sous {{account}}",
+    "pick": "Choisir un compte",
+    "types": {
+      "asset": "Actif",
+      "liability": "Passif",
+      "equity": "Capitaux propres",
+      "revenue": "Produit",
+      "expense": "Charge"
+    },
+    "typesPlural": {
+      "asset": "Actifs",
+      "liability": "Passifs",
+      "equity": "Capitaux propres",
+      "revenue": "Produits",
+      "expense": "Charges"
+    },
+    "unmapped": {
+      "title_one": "{{count}} compte système n'est pas lié",
+      "title_other": "{{count}} comptes système ne sont pas liés",
+      "description": "Les écritures automatiques qui en ont besoin échoueront tant qu'ils ne sont pas liés.",
+      "action": "Lier les comptes"
+    },
+    "actions": {
+      "add": "Ajouter un compte dessous",
+      "rename": "Renommer",
+      "editOrDisable": "Renommer ou désactiver",
+      "editOrEnable": "Renommer ou activer"
+    },
+    "fields": {
+      "name": "Nom du compte",
+      "code": "Numéro",
+      "active": "Utilisé"
+    },
+    "form": {
+      "newTitle": "Nouveau compte",
+      "editTitle": "Modifier {{account}}",
+      "newDescription": "Il prend le type de son compte parent.",
+      "editDescription": "Seuls le nom et l'activation peuvent changer.",
+      "create": "Ajouter le compte",
+      "save": "Enregistrer",
+      "created": "{{account}} ajouté.",
+      "updated": "{{name}} enregistré.",
+      "thisAccount": "Ce compte",
+      "under": "Sous",
+      "becomesGroup": "{{name}} deviendra un groupe — les écritures iront sur les comptes dessous.",
+      "codeHint": "Suggéré. Chiffres uniquement, commençant par {{prefix}}. Vide = le prochain libre.",
+      "systemLocked": "Compte principal : il ne peut qu'être renommé.",
+      "activeOn": "Utilisable dans les nouvelles écritures.",
+      "activeOff": "Désactivé : reste dans les rapports, pas pour de nouvelles écritures.",
+      "errors": {
+        "nameRequired": "Saisissez un nom.",
+        "tooLong": "C'est trop long.",
+        "codeDigits": "Chiffres uniquement."
+      }
+    }
+  },
+  "setup": {
+    "title": "Configurer la comptabilité",
+    "description": "Deux étapes rapides, une seule fois.",
+    "done": "Fait :",
+    "todo": "À faire :",
+    "chart": {
+      "title": "Plan comptable",
+      "template": "Prêt pour les restaurants",
+      "templateHint": "27 comptes, tous les comptes système déjà liés. Vous pourrez le modifier.",
+      "empty": "Partir de zéro",
+      "emptyHint": "Seulement les 5 comptes principaux. Vous ajoutez le reste et liez les comptes système.",
+      "create": "Créer le plan",
+      "done": "Plan comptable créé.",
+      "noPermission": "Demandez à une personne autorisée à configurer le plan comptable.",
+      "pickFirst": "Choisissez l'une des deux options pour continuer.",
+      "confirm": {
+        "action": "Créer le plan",
+        "once": "Irréversible : le plan n'est créé qu'une fois.",
+        "template": {
+          "title": "Créer le plan prêt à l'emploi ?",
+          "description": "27 comptes pour restaurants sont ajoutés, tous les comptes système déjà liés."
+        },
+        "empty": {
+          "title": "Construire votre propre plan ?",
+          "description": "Seuls les 5 comptes principaux sont ajoutés. Vous ajoutez le reste et liez les comptes système avant que les écritures automatiques fonctionnent."
+        }
+      }
+    },
+    "preview": {
+      "assets": {
+        "title": "1 Actifs",
+        "accounts": "Caisse, banque, stock, marchandises en transit"
+      },
+      "liabilities": {
+        "title": "2 Passifs",
+        "accounts": "Fournisseurs, TVA à payer"
+      },
+      "equity": {
+        "title": "3 Capitaux propres",
+        "accounts": "Capital, report à nouveau, soldes d'ouverture"
+      },
+      "revenue": {
+        "title": "4 Produits",
+        "accounts": "Ventes"
+      },
+      "expenses": {
+        "title": "5 Charges",
+        "accounts": "Coût des ventes, pertes, écarts de stock, salaires, loyer"
+      }
+    },
+    "year": {
+      "title": "Exercice",
+      "startMonth": "L'exercice commence en",
+      "lockTitle": "Impossible à modifier ensuite",
+      "lockDescription": "L'enregistrement crée les 12 mois de cet exercice.",
+      "save": "Enregistrer l'exercice",
+      "done": "Exercice enregistré — vous pouvez saisir des écritures.",
+      "noPermission": "Demandez à une personne autorisée à configurer la comptabilité."
+    }
+  },
+  "settings": {
+    "selfApproval": {
+      "title": "Valider ses propres écritures",
+      "on": "Qui saisit une écriture peut la valider (petites équipes).",
+      "off": "Une autre personne doit valider chaque écriture."
+    },
+    "startMonth": "Début d'exercice",
+    "startMonthLocked": "Fixe depuis la création des périodes.",
+    "startMonthNotSet": "Pas encore défini.",
+    "grace": "Délai pour corriger un mois",
+    "graceValue_one": "{{count}} mois",
+    "graceValue_other": "{{count}} mois",
+    "graceHint": "Après la fin du mois, puis verrouillé définitivement.",
+    "saved": "Réglages comptables enregistrés."
+  },
+  "mappings": {
+    "title": "Comptes système",
+    "description": "Où sont passées les écritures automatiques (stock, coût des ventes, pertes…). Les changements valent pour les prochaines écritures.",
+    "unmappedCount_one": "{{count}} non lié",
+    "unmappedCount_other": "{{count}} non liés",
+    "allMapped": "Tous liés",
+    "notMapped": "Non lié",
+    "defaultAccount": "Compte",
+    "pickAccount": "Choisir un compte",
+    "branchOverrides": "Comptes par succursale",
+    "unknownBranch": "Succursale inconnue",
+    "removeOverride": "Retirer le compte de {{branch}}",
+    "overrideRemoved": "{{branch}} utilise de nouveau le compte principal.",
+    "pickBranch": "Succursale",
+    "overrideSaved": "{{branch}} a maintenant son propre compte.",
+    "addOverride": "Autre compte pour une succursale",
+    "saved": "{{key}} : {{account}}.",
+    "keys": {
+      "inventory": {
+        "title": "Stock",
+        "description": "La valeur du stock que vous détenez."
+      },
+      "inventory_in_transit": {
+        "title": "Marchandises en transit",
+        "description": "Stock en route entre entrepôts."
+      },
+      "accounts_payable": {
+        "title": "Fournisseurs",
+        "description": "Ce que vous devez aux fournisseurs pour les livraisons."
+      },
+      "cogs": {
+        "title": "Coût des ventes",
+        "description": "Le coût de ce qui a été utilisé ou vendu."
+      },
+      "waste_expense": {
+        "title": "Pertes",
+        "description": "Le coût du stock jeté."
+      },
+      "inventory_adjustment": {
+        "title": "Écarts de stock",
+        "description": "Gains et pertes constatés aux inventaires et corrections."
+      },
+      "opening_balances": {
+        "title": "Soldes d'ouverture",
+        "description": "La contrepartie des soldes de départ."
+      },
+      "retained_earnings": {
+        "title": "Report à nouveau",
+        "description": "Le résultat reporté sur le nouvel exercice."
+      },
+      "salaries_expense": {
+        "title": "Salaires",
+        "description": "Coût mensuel de la paie : brut plus la part patronale de sécurité sociale."
+      },
+      "social_security_payable": {
+        "title": "Sécurité sociale à payer",
+        "description": "Parts salariale et patronale dues à la caisse."
+      },
+      "salaries_payable": {
+        "title": "Salaires à payer",
+        "description": "Net dû aux employés après validation."
+      },
+      "employee_advances": {
+        "title": "Avances au personnel",
+        "description": "Sommes avancées aux employés et pas encore remboursées."
+      }
+    }
+  },
+  "periods": {
+    "title": "Exercice et périodes",
+    "description": "Chaque mois est une période. On peut y saisir jusqu'à 2 mois après sa fin, puis elle est verrouillée.",
+    "state": {
+      "open": "Ouverte",
+      "closed": "Clôturée",
+      "locked": "Verrouillée"
+    },
+    "notConfigured": {
+      "title": "L'exercice n'est pas configuré",
+      "description": "Choisissez le mois de début avant de saisir des écritures.",
+      "action": "Configurer"
+    },
+    "year": "Exercice {{year}}",
+    "previousYear": "Exercice précédent",
+    "nextYear": "Exercice suivant",
+    "emptyTitle": "Aucune période cet exercice",
+    "emptyDescription": "Les périodes apparaissent dès qu'on saisit sur cet exercice.",
+    "number": "Période {{number}}",
+    "current": "· en cours",
+    "lockedSince": "Verrouillée depuis le {{date}}",
+    "editableUntil": "Saisie possible jusqu'au {{date}}",
+    "reopenedBecause": "Rouverte : {{reason}}",
+    "close": {
+      "action": "Clôturer",
+      "title": "Clôturer {{month}} ?",
+      "description": "Plus d'écritures sur ce mois. Réouverture possible jusqu'au {{date}}.",
+      "confirm": "Clôturer la période",
+      "success": "{{month}} est clôturé.",
+      "pending_one": "Terminez d'abord cette écriture :",
+      "pending_other": "Terminez d'abord ces {{count}} écritures :"
+    },
+    "reopen": {
+      "action": "Rouvrir",
+      "title": "Rouvrir {{month}} ?",
+      "description": "On pourra de nouveau y saisir jusqu'au {{date}}.",
+      "confirm": "Rouvrir",
+      "success": "{{month}} est de nouveau ouvert.",
+      "reason": "Pourquoi le rouvrir ?"
+    }
+  },
+  "entries": {
+    "title": "Écritures",
+    "description": "Brouillon → validation → comptabilisée. Une écriture comptabilisée ne se modifie jamais — on la contrepasse.",
+    "add": "Nouvelle écriture",
+    "search": "Rechercher par numéro ou libellé",
+    "status": {
+      "draft": "Brouillon",
+      "pending_approval": "En attente de validation",
+      "posted": "Comptabilisée",
+      "reversed": "Contrepassée"
+    },
+    "type": {
+      "manual": "Manuelle",
+      "reversal": "Contrepassation",
+      "inventory": "Stock",
+      "payroll": "Paie",
+      "advance": "Avance"
+    },
+    "filters": {
+      "status": "Statut de l'écriture",
+      "all": "Toutes",
+      "type": "Type",
+      "allTypes": "Tous les types",
+      "account": "Compte",
+      "allAccounts": "Tous les comptes",
+      "from": "Du",
+      "to": "Au"
+    },
+    "columns": {
+      "number": "Numéro",
+      "date": "Date",
+      "description": "Libellé",
+      "type": "Type",
+      "amount": "Montant",
+      "status": "Statut",
+      "account": "Compte"
+    },
+    "empty": {
+      "title": "Pas encore d'écritures",
+      "description": "Saisissez votre première écriture — elle commence en brouillon."
+    },
+    "fields": {
+      "date": "Date de l'écriture",
+      "description": "Libellé",
+      "account": "Compte (ligne {{number}})",
+      "debit": "Débit",
+      "credit": "Crédit",
+      "branch": "Succursale",
+      "lineNote": "Note de ligne"
+    },
+    "form": {
+      "newTitle": "Nouvelle écriture",
+      "editTitle": "Modifier {{number}}",
+      "description": "Enregistrée en brouillon. Débit et crédit doivent être égaux.",
+      "saveDraft": "Enregistrer le brouillon",
+      "created": "Brouillon {{number}} enregistré.",
+      "updated": "{{number}} enregistrée.",
+      "rejectedTitle": "Renvoyée avec cette note :",
+      "lines_one": "{{count}} ligne",
+      "lines_other": "{{count}} lignes",
+      "linesHint": "Un seul montant par ligne — débit ou crédit.",
+      "noBranch": "Aucune succursale",
+      "removeLine": "Supprimer la ligne {{number}}",
+      "addLine": "Ajouter une ligne",
+      "errors": {
+        "dateRequired": "Saisissez la date de l'écriture.",
+        "dateInvalid": "Saisissez une date valide.",
+        "minLines": "Une écriture a besoin d'au moins 2 lignes.",
+        "maxLines": "200 lignes au maximum.",
+        "accountRequired": "Choisissez un compte.",
+        "amountInvalid": "Saisissez un nombre (4 décimales max.).",
+        "bothSides": "Débit ou crédit, pas les deux.",
+        "amountRequired": "Saisissez un débit ou un crédit supérieur à zéro.",
+        "unbalanced": "Débit et crédit doivent être égaux.",
+        "tooLong": "C'est trop long."
+      }
+    },
+    "balance": {
+      "debit": "Total débit",
+      "credit": "Total crédit",
+      "difference": "Écart",
+      "balanced": "Équilibrée",
+      "empty": "Saisissez les montants"
+    },
+    "actions": {
+      "submit": "Envoyer en validation",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "approve": "Valider",
+      "reject": "Renvoyer",
+      "reverse": "Contrepasser"
+    },
+    "dialogs": {
+      "submit": {
+        "title": "Envoyer {{number}} en validation ?",
+        "description": "Elle ne peut pas être modifiée pendant l'attente.",
+        "confirm": "Envoyer",
+        "success": "{{number}} attend sa validation."
+      },
+      "approve": {
+        "title": "Valider {{number}} ?",
+        "description": "Elle sera comptabilisée et modifiera les soldes. Une écriture comptabilisée ne se modifie jamais.",
+        "confirm": "Valider et comptabiliser",
+        "success": "{{number}} est comptabilisée."
+      },
+      "reject": {
+        "title": "Renvoyer {{number}} ?",
+        "description": "Elle repasse en brouillon avec votre note.",
+        "confirm": "Renvoyer",
+        "success": "{{number}} est repassée en brouillon.",
+        "reason": "Que faut-il corriger ?"
+      },
+      "reverse": {
+        "title": "Contrepasser {{number}} ?",
+        "description": "Une nouvelle écriture aux montants inverses l'annule. Les deux restent dans les livres.",
+        "confirm": "Contrepasser",
+        "success": "Contrepassation {{number}} comptabilisée.",
+        "reason": "Pourquoi la contrepasser ?",
+        "date": "Date de contrepassation",
+        "dateHint": "Aujourd'hui, sauf si vous choisissez un autre jour d'une période ouverte."
+      },
+      "delete": {
+        "title": "Supprimer le brouillon {{number}} ?",
+        "description": "Un brouillon n'a aucun effet sur les comptes. Action irréversible.",
+        "confirm": "Supprimer le brouillon",
+        "success": "Brouillon {{number}} supprimé."
+      }
+    },
+    "detail": {
+      "back": "Écritures",
+      "tabsLabel": "Sections de l'écriture",
+      "tabs": {
+        "lines": "Lignes",
+        "history": "Historique"
+      },
+      "selfApprovalTitle": "Une autre personne doit valider cette écriture",
+      "selfApprovalDescription": "Vous l'avez saisie, et l'auto-validation est désactivée.",
+      "rejectedTitle": "Renvoyée avec cette note :",
+      "reversedTitle": "Cette écriture a été contrepassée",
+      "reversesTitle": "Cette écriture en contrepasse une autre",
+      "open": "Ouvrir",
+      "totals": "Totaux",
+      "automaticTitle": "Créée automatiquement par un mouvement de stock",
+      "automaticDescription": "Pour la corriger, annulez le mouvement dans le journal de stock — son écriture s'annule d'elle-même, stock et comptabilité restent alignés.",
+      "toMovements": "Ouvrir les mouvements de ce jour",
+      "automatic": {
+        "payroll": {
+          "title": "Écriture automatique d'une paie",
+          "description": "Créée à la validation de la paie du mois. Elle ne peut pas être contrepassée ici."
+        },
+        "advance": {
+          "title": "Écriture automatique d'une avance",
+          "description": "Créée au versement ou au remboursement d'une avance. Elle ne peut pas être contrepassée ici."
+        }
+      }
+    },
+    "history": {
+      "created": "Créée",
+      "submitted": "Envoyée en validation",
+      "rejected": "Renvoyée",
+      "approved": "Validée et comptabilisée",
+      "posted": "Comptabilisée",
+      "reversed": "Contrepassée"
+    }
+  },
+  "reports": {
+    "from": "Du",
+    "to": "Au",
+    "branch": "Succursale",
+    "allBranches": "Toutes les succursales",
+    "errors": {
+      "INVALID_DATE_RANGE": "« Du » doit précéder « Au ».",
+      "INVALID_DATE": "L'une des dates n'est pas valide."
+    }
+  },
+  "ledger": {
+    "title": "Grand livre",
+    "description": "Toutes les lignes comptabilisées d'un compte, par date, avec le solde après chaque ligne.",
+    "account": "Compte",
+    "pickTitle": "Choisissez un compte",
+    "pickDescription": "N'importe quel compte — un groupe affiche tout ce qu'il contient.",
+    "normal": {
+      "debit": "Solde débiteur",
+      "credit": "Solde créditeur"
+    },
+    "withSubAccounts": "Inclut les sous-comptes",
+    "opening": "Solde d'ouverture",
+    "debit": "Débit",
+    "credit": "Crédit",
+    "closing": "Solde de clôture",
+    "empty": "Rien de comptabilisé sur ce compte à ces dates.",
+    "columns": {
+      "date": "Date",
+      "entry": "Écriture",
+      "account": "Compte",
+      "description": "Libellé",
+      "balance": "Solde"
+    }
+  },
+  "trial": {
+    "title": "Balance",
+    "description": "Le solde de chaque compte. Le débit doit égaler le crédit.",
+    "hideZero": "Masquer les zéros",
+    "mainOnly": "Comptes principaux seulement",
+    "balanced": "Équilibrée — du {{from}} au {{to}}.",
+    "beginning": "début",
+    "unbalancedTitle": "Déséquilibrée : écart de {{difference}}",
+    "unbalancedDescription": "Cela ne devrait pas arriver. Merci de prévenir le support.",
+    "empty": "Aucun compte à afficher.",
+    "columns": {
+      "account": "Compte",
+      "opening": "Ouverture",
+      "period": "Mouvements",
+      "closing": "Clôture",
+      "debit": "Débit",
+      "credit": "Crédit"
+    },
+    "totals": "Totaux"
+  }
+}

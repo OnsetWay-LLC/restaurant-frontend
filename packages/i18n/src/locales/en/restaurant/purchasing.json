@@ -1,0 +1,131 @@
+{
+  "common": {
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "actions": "Actions",
+    "actionsFor": "Actions for {{name}}"
+  },
+  "suppliers": {
+    "title": "Suppliers",
+    "description": "Who you buy from. Each supplier has its own payables account, so its statement is always up to date.",
+    "add": "New supplier",
+    "search": "Search by name, number, phone or tax number",
+    "filters": {
+      "status": "Supplier status",
+      "all": "All"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Stopped",
+      "blacklisted": "Blacklisted"
+    },
+    "columns": {
+      "name": "Supplier",
+      "contact": "Contact",
+      "terms": "Payment terms",
+      "account": "Payables account",
+      "status": "Status"
+    },
+    "terms_zero": "Cash",
+    "terms_one": "{{count}} day",
+    "terms_other": "{{count}} days",
+    "accountPending": "Made with the first receipt",
+    "statement": "Statement",
+    "empty": {
+      "title": "No suppliers yet",
+      "description": "Add the suppliers you buy from, then pick them when you receive stock."
+    },
+    "actions": {
+      "open": "Open",
+      "edit": "Edit"
+    },
+    "statusActions": {
+      "activate": {
+        "menu": "Reactivate",
+        "title": "Reactivate {{name}}?",
+        "description": "It can be picked on receipts again.",
+        "confirm": "Reactivate",
+        "success": "{{name}} is active again."
+      },
+      "deactivate": {
+        "menu": "Stop",
+        "title": "Stop {{name}}?",
+        "description": "It can't be picked on new receipts. Its history and statement stay.",
+        "confirm": "Stop supplier",
+        "success": "{{name}} stopped."
+      },
+      "blacklist": {
+        "menu": "Blacklist",
+        "title": "Blacklist {{name}}?",
+        "description": "No one can receive from this supplier. The reason is shown to whoever tries.",
+        "confirm": "Blacklist",
+        "success": "{{name}} blacklisted.",
+        "reason": "Reason",
+        "reasonHint": "At least 3 characters — e.g. repeated quality problems."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "code": "Supplier number",
+      "phone": "Phone",
+      "email": "Email",
+      "taxNo": "Tax number",
+      "paymentTerms": "Payment terms",
+      "category": "Category"
+    },
+    "form": {
+      "createTitle": "New supplier",
+      "editTitle": "Edit {{name}}",
+      "description": "Only the name is required.",
+      "create": "Add supplier",
+      "namePlaceholder": "e.g. Fresh Vegetables Co.",
+      "taxHint": "Not repeated between suppliers.",
+      "termsHint": "Days to pay; 0 = cash.",
+      "categoryPlaceholder": "e.g. Vegetables and fruit",
+      "accountTitle": "A payables account is made for it",
+      "accountDescription": "Under \"Accounts payable\" in the chart of accounts. Its ledger is the supplier's statement.",
+      "saved": "{{name}} saved.",
+      "created": "{{name}} added.",
+      "errors": {
+        "nameRequired": "Enter the supplier's name.",
+        "tooLong": "That's too long.",
+        "phoneInvalid": "Use digits, spaces, + ( ) or - only.",
+        "emailInvalid": "Enter a valid email address.",
+        "termsInvalid": "Enter a whole number of days from 0 to 365."
+      }
+    }
+  },
+  "detail": {
+    "back": "Suppliers",
+    "tabsLabel": "Supplier sections",
+    "tabs": {
+      "overview": "Overview"
+    },
+    "receive": "Record a receipt",
+    "since": "Supplier since",
+    "blacklisted": {
+      "title": "This supplier is blacklisted",
+      "description": "Reason: {{reason}}. No one can receive from it until it's reactivated."
+    },
+    "inactive": {
+      "title": "This supplier is stopped",
+      "description": "It can't be picked on new receipts. Reactivate it to buy from it again."
+    },
+    "statement": {
+      "title": "Supplier statement",
+      "description": "Every receipt and payment on {{account}}, with the running balance.",
+      "pending": "The supplier's account is made with its first receipt once accounting is set up.",
+      "open": "Open statement"
+    },
+    "info": {
+      "title": "Details",
+      "description": "Contact and tax information."
+    }
+  },
+  "picker": {
+    "placeholder": "Search suppliers",
+    "loading": "Searching…",
+    "empty": "No active supplier matches"
+  }
+}

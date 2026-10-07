@@ -1,0 +1,477 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "noMatches": "Sin resultados"
+  },
+  "accounts": {
+    "title": "Plan de cuentas",
+    "description": "Todas las cuentas bajo las cinco principales. Solo se asienta en el último nivel.",
+    "search": "Busca por código o nombre",
+    "showInactive": "Mostrar desactivadas",
+    "noMatches": "Ninguna cuenta coincide",
+    "group": "Grupo",
+    "inactive": "Inactiva",
+    "actionsFor": "Acciones de {{account}}",
+    "expand": "Mostrar cuentas de {{account}}",
+    "collapse": "Ocultar cuentas de {{account}}",
+    "pick": "Elige una cuenta",
+    "types": {
+      "asset": "Activo",
+      "liability": "Pasivo",
+      "equity": "Patrimonio",
+      "revenue": "Ingreso",
+      "expense": "Gasto"
+    },
+    "typesPlural": {
+      "asset": "Activos",
+      "liability": "Pasivos",
+      "equity": "Patrimonio",
+      "revenue": "Ingresos",
+      "expense": "Gastos"
+    },
+    "unmapped": {
+      "title_one": "{{count}} cuenta del sistema sin vincular",
+      "title_other": "{{count}} cuentas del sistema sin vincular",
+      "description": "Los asientos automáticos que las necesitan fallarán hasta que las vincules.",
+      "action": "Vincular cuentas"
+    },
+    "actions": {
+      "add": "Añadir cuenta debajo",
+      "rename": "Renombrar",
+      "editOrDisable": "Renombrar o desactivar",
+      "editOrEnable": "Renombrar o activar"
+    },
+    "fields": {
+      "name": "Nombre de la cuenta",
+      "code": "Código",
+      "active": "En uso"
+    },
+    "form": {
+      "newTitle": "Nueva cuenta",
+      "editTitle": "Editar {{account}}",
+      "newDescription": "Hereda el tipo de su cuenta padre.",
+      "editDescription": "Solo cambian el nombre y si está en uso.",
+      "create": "Añadir cuenta",
+      "save": "Guardar cambios",
+      "created": "{{account}} añadida.",
+      "updated": "{{name}} guardada.",
+      "thisAccount": "Esta cuenta",
+      "under": "Debajo de",
+      "becomesGroup": "{{name}} pasará a ser un grupo: los asientos irán a las cuentas de debajo.",
+      "codeHint": "Sugerido. Solo dígitos, empezando por {{prefix}}. Vacío = el siguiente libre.",
+      "systemLocked": "Cuenta principal: solo se puede renombrar.",
+      "activeOn": "Se puede usar en asientos nuevos.",
+      "activeOff": "Desactivada: sigue en los informes, no en asientos nuevos.",
+      "errors": {
+        "nameRequired": "Escribe un nombre.",
+        "tooLong": "Es demasiado largo.",
+        "codeDigits": "Solo dígitos."
+      }
+    }
+  },
+  "setup": {
+    "title": "Configurar la contabilidad",
+    "description": "Dos pasos rápidos, una sola vez.",
+    "done": "Hecho:",
+    "todo": "Pendiente:",
+    "chart": {
+      "title": "Plan de cuentas",
+      "template": "Listo para restaurantes",
+      "templateHint": "27 cuentas y todas las del sistema ya vinculadas. Puedes cambiarlo después.",
+      "empty": "Empezar vacío",
+      "emptyHint": "Solo las 5 cuentas principales. Tú añades el resto y vinculas las del sistema.",
+      "create": "Crear plan",
+      "done": "Plan de cuentas creado.",
+      "noPermission": "Pídeselo a quien pueda configurar el plan de cuentas.",
+      "pickFirst": "Elige una de las dos opciones para continuar.",
+      "confirm": {
+        "action": "Crear plan",
+        "once": "No se puede deshacer: el plan se crea una sola vez.",
+        "template": {
+          "title": "¿Crear el plan predefinido?",
+          "description": "Se añaden 27 cuentas para restaurantes, con todas las cuentas del sistema ya vinculadas."
+        },
+        "empty": {
+          "title": "¿Construir tu propio plan?",
+          "description": "Solo se añaden las 5 cuentas principales. Tú añades el resto y vinculas las cuentas del sistema antes de que funcionen los asientos automáticos."
+        }
+      }
+    },
+    "preview": {
+      "assets": {
+        "title": "1 Activos",
+        "accounts": "Caja, banco, inventario, mercancía en tránsito"
+      },
+      "liabilities": {
+        "title": "2 Pasivos",
+        "accounts": "Proveedores, IVA por pagar"
+      },
+      "equity": {
+        "title": "3 Patrimonio",
+        "accounts": "Capital, resultados acumulados, saldos iniciales"
+      },
+      "revenue": {
+        "title": "4 Ingresos",
+        "accounts": "Ventas"
+      },
+      "expenses": {
+        "title": "5 Gastos",
+        "accounts": "Coste de ventas, mermas, diferencias de inventario, sueldos, alquiler"
+      }
+    },
+    "year": {
+      "title": "Ejercicio fiscal",
+      "startMonth": "El ejercicio empieza en",
+      "lockTitle": "No se podrá cambiar después",
+      "lockDescription": "Al guardar se crean los 12 meses de este ejercicio.",
+      "save": "Guardar ejercicio",
+      "done": "Ejercicio guardado: ya puedes registrar asientos.",
+      "noPermission": "Pídeselo a quien pueda configurar la contabilidad."
+    }
+  },
+  "settings": {
+    "selfApproval": {
+      "title": "Aprobar tus propios asientos",
+      "on": "Quien escribe un asiento puede aprobarlo (equipos pequeños).",
+      "off": "Otra persona debe aprobar cada asiento."
+    },
+    "startMonth": "Inicio del ejercicio",
+    "startMonthLocked": "Fijo desde que se crearon los periodos.",
+    "startMonthNotSet": "Sin definir.",
+    "grace": "Plazo para corregir un mes",
+    "graceValue_one": "{{count}} mes",
+    "graceValue_other": "{{count}} meses",
+    "graceHint": "Tras el fin del mes; después se bloquea para siempre.",
+    "saved": "Ajustes de contabilidad guardados."
+  },
+  "mappings": {
+    "title": "Cuentas del sistema",
+    "description": "Dónde se registran los asientos automáticos (inventario, coste de ventas, mermas…). Los cambios afectan a los próximos asientos.",
+    "unmappedCount_one": "{{count}} sin vincular",
+    "unmappedCount_other": "{{count}} sin vincular",
+    "allMapped": "Todas vinculadas",
+    "notMapped": "Sin vincular",
+    "defaultAccount": "Cuenta",
+    "pickAccount": "Elige una cuenta",
+    "branchOverrides": "Cuentas por sucursal",
+    "unknownBranch": "Sucursal desconocida",
+    "removeOverride": "Quitar la cuenta de {{branch}}",
+    "overrideRemoved": "{{branch}} vuelve a usar la cuenta principal.",
+    "pickBranch": "Sucursal",
+    "overrideSaved": "{{branch}} ya tiene su propia cuenta.",
+    "addOverride": "Otra cuenta para una sucursal",
+    "saved": "{{key}}: {{account}}.",
+    "keys": {
+      "inventory": {
+        "title": "Inventario",
+        "description": "El valor del stock que tienes."
+      },
+      "inventory_in_transit": {
+        "title": "Mercancía en tránsito",
+        "description": "Stock en camino entre almacenes."
+      },
+      "accounts_payable": {
+        "title": "Proveedores",
+        "description": "Lo que debes a proveedores por entregas."
+      },
+      "cogs": {
+        "title": "Coste de ventas",
+        "description": "El coste de lo usado o vendido."
+      },
+      "waste_expense": {
+        "title": "Mermas",
+        "description": "El coste del stock desechado."
+      },
+      "inventory_adjustment": {
+        "title": "Diferencias de inventario",
+        "description": "Sobrantes y faltantes de recuentos y ajustes."
+      },
+      "opening_balances": {
+        "title": "Saldos iniciales",
+        "description": "La contrapartida de los saldos de apertura."
+      },
+      "retained_earnings": {
+        "title": "Resultados acumulados",
+        "description": "Beneficio que pasa al nuevo ejercicio."
+      },
+      "salaries_expense": {
+        "title": "Sueldos",
+        "description": "Coste mensual de nómina: bruto más la parte de la empresa en la seguridad social."
+      },
+      "social_security_payable": {
+        "title": "Seguridad social por pagar",
+        "description": "Parte del empleado y de la empresa que se debe al fondo."
+      },
+      "salaries_payable": {
+        "title": "Sueldos por pagar",
+        "description": "Neto que se debe a los empleados tras la aprobación."
+      },
+      "employee_advances": {
+        "title": "Anticipos a empleados",
+        "description": "Dinero adelantado a empleados que aún no se ha devuelto."
+      }
+    }
+  },
+  "periods": {
+    "title": "Ejercicio y periodos",
+    "description": "Cada mes es un periodo. Se puede asentar hasta 2 meses después de su fin; luego se bloquea para siempre.",
+    "state": {
+      "open": "Abierto",
+      "closed": "Cerrado",
+      "locked": "Bloqueado"
+    },
+    "notConfigured": {
+      "title": "El ejercicio no está configurado",
+      "description": "Elige el mes de inicio antes de registrar asientos.",
+      "action": "Configurar"
+    },
+    "year": "Ejercicio {{year}}",
+    "previousYear": "Ejercicio anterior",
+    "nextYear": "Ejercicio siguiente",
+    "emptyTitle": "Sin periodos este ejercicio",
+    "emptyDescription": "Los periodos aparecen al asentar en este ejercicio.",
+    "number": "Periodo {{number}}",
+    "current": "· actual",
+    "lockedSince": "Bloqueado desde el {{date}}",
+    "editableUntil": "Se puede asentar hasta el {{date}}",
+    "reopenedBecause": "Reabierto: {{reason}}",
+    "close": {
+      "action": "Cerrar",
+      "title": "¿Cerrar {{month}}?",
+      "description": "No se aceptarán más asientos en este mes. Se puede reabrir hasta el {{date}}.",
+      "confirm": "Cerrar periodo",
+      "success": "{{month}} está cerrado.",
+      "pending_one": "Termina primero este asiento:",
+      "pending_other": "Termina primero estos {{count}} asientos:"
+    },
+    "reopen": {
+      "action": "Reabrir",
+      "title": "¿Reabrir {{month}}?",
+      "description": "Se podrá asentar de nuevo hasta el {{date}}.",
+      "confirm": "Reabrir",
+      "success": "{{month}} está abierto otra vez.",
+      "reason": "¿Por qué reabrirlo?"
+    }
+  },
+  "entries": {
+    "title": "Asientos contables",
+    "description": "Borrador → aprobación → contabilizado. Un asiento contabilizado nunca se edita: se anula.",
+    "add": "Nuevo asiento",
+    "search": "Busca por número o descripción",
+    "status": {
+      "draft": "Borrador",
+      "pending_approval": "Pendiente de aprobación",
+      "posted": "Contabilizado",
+      "reversed": "Anulado"
+    },
+    "type": {
+      "manual": "Manual",
+      "reversal": "Anulación",
+      "inventory": "Inventario",
+      "payroll": "Nómina",
+      "advance": "Anticipo"
+    },
+    "filters": {
+      "status": "Estado del asiento",
+      "all": "Todos",
+      "type": "Tipo",
+      "allTypes": "Todos los tipos",
+      "account": "Cuenta",
+      "allAccounts": "Todas las cuentas",
+      "from": "Desde",
+      "to": "Hasta"
+    },
+    "columns": {
+      "number": "Número",
+      "date": "Fecha",
+      "description": "Descripción",
+      "type": "Tipo",
+      "amount": "Importe",
+      "status": "Estado",
+      "account": "Cuenta"
+    },
+    "empty": {
+      "title": "Aún no hay asientos",
+      "description": "Registra tu primer asiento: empieza como borrador."
+    },
+    "fields": {
+      "date": "Fecha del asiento",
+      "description": "Descripción",
+      "account": "Cuenta (línea {{number}})",
+      "debit": "Debe",
+      "credit": "Haber",
+      "branch": "Sucursal",
+      "lineNote": "Nota de la línea"
+    },
+    "form": {
+      "newTitle": "Nuevo asiento",
+      "editTitle": "Editar {{number}}",
+      "description": "Se guarda como borrador. El debe y el haber deben coincidir.",
+      "saveDraft": "Guardar borrador",
+      "created": "Borrador {{number}} guardado.",
+      "updated": "{{number}} guardado.",
+      "rejectedTitle": "Devuelto con esta nota:",
+      "lines_one": "{{count}} línea",
+      "lines_other": "{{count}} líneas",
+      "linesHint": "Un importe por línea: debe o haber.",
+      "noBranch": "Sin sucursal",
+      "removeLine": "Quitar la línea {{number}}",
+      "addLine": "Añadir línea",
+      "errors": {
+        "dateRequired": "Indica la fecha del asiento.",
+        "dateInvalid": "Introduce una fecha real.",
+        "minLines": "Un asiento necesita al menos 2 líneas.",
+        "maxLines": "Como máximo 200 líneas.",
+        "accountRequired": "Elige una cuenta.",
+        "amountInvalid": "Introduce un número (hasta 4 decimales).",
+        "bothSides": "Usa el debe o el haber, no ambos.",
+        "amountRequired": "Introduce un importe en el debe o en el haber mayor que cero.",
+        "unbalanced": "El debe y el haber deben coincidir.",
+        "tooLong": "Es demasiado largo."
+      }
+    },
+    "balance": {
+      "debit": "Total debe",
+      "credit": "Total haber",
+      "difference": "Diferencia",
+      "balanced": "Cuadrado",
+      "empty": "Introduce los importes"
+    },
+    "actions": {
+      "submit": "Enviar a aprobación",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "approve": "Aprobar",
+      "reject": "Devolver",
+      "reverse": "Anular"
+    },
+    "dialogs": {
+      "submit": {
+        "title": "¿Enviar {{number}} a aprobación?",
+        "description": "No se puede editar mientras espera.",
+        "confirm": "Enviar",
+        "success": "{{number}} pendiente de aprobación."
+      },
+      "approve": {
+        "title": "¿Aprobar {{number}}?",
+        "description": "Se contabilizará y cambiará los saldos. Un asiento contabilizado nunca se edita.",
+        "confirm": "Aprobar y contabilizar",
+        "success": "{{number}} contabilizado."
+      },
+      "reject": {
+        "title": "¿Devolver {{number}}?",
+        "description": "Vuelve a borrador con tu nota.",
+        "confirm": "Devolver",
+        "success": "{{number}} vuelve a ser borrador.",
+        "reason": "¿Qué hay que corregir?"
+      },
+      "reverse": {
+        "title": "¿Anular {{number}}?",
+        "description": "Un asiento nuevo con importes opuestos lo cancela. Ambos quedan en los libros.",
+        "confirm": "Anular",
+        "success": "Anulación {{number}} contabilizada.",
+        "reason": "¿Por qué anularlo?",
+        "date": "Fecha de la anulación",
+        "dateHint": "Hoy, salvo que elijas otro día de un periodo abierto."
+      },
+      "delete": {
+        "title": "¿Eliminar el borrador {{number}}?",
+        "description": "Un borrador no afecta a las cuentas. No se puede deshacer.",
+        "confirm": "Eliminar borrador",
+        "success": "Borrador {{number}} eliminado."
+      }
+    },
+    "detail": {
+      "back": "Asientos contables",
+      "tabsLabel": "Secciones del asiento",
+      "tabs": {
+        "lines": "Líneas",
+        "history": "Historial"
+      },
+      "selfApprovalTitle": "Otra persona debe aprobar este asiento",
+      "selfApprovalDescription": "Tú lo escribiste y aprobar los propios asientos está desactivado.",
+      "rejectedTitle": "Devuelto con esta nota:",
+      "reversedTitle": "Este asiento fue anulado",
+      "reversesTitle": "Este asiento anula otro",
+      "open": "Abrir",
+      "totals": "Totales",
+      "automaticTitle": "Creado automáticamente por un movimiento de existencias",
+      "automaticDescription": "Para corregirlo, revierte el movimiento en el registro de existencias: su asiento se revierte solo y existencias y contabilidad siguen cuadrando.",
+      "toMovements": "Abrir los movimientos de ese día",
+      "automatic": {
+        "payroll": {
+          "title": "Asiento automático de una nómina",
+          "description": "Se creó al aprobar la nómina del mes. No se puede revertir desde aquí."
+        },
+        "advance": {
+          "title": "Asiento automático de un anticipo",
+          "description": "Se creó al pagar o devolver un anticipo. No se puede revertir desde aquí."
+        }
+      }
+    },
+    "history": {
+      "created": "Creado",
+      "submitted": "Enviado a aprobación",
+      "rejected": "Devuelto",
+      "approved": "Aprobado y contabilizado",
+      "posted": "Contabilizado",
+      "reversed": "Anulado"
+    }
+  },
+  "reports": {
+    "from": "Desde",
+    "to": "Hasta",
+    "branch": "Sucursal",
+    "allBranches": "Todas las sucursales",
+    "errors": {
+      "INVALID_DATE_RANGE": "«Desde» debe ser anterior a «Hasta».",
+      "INVALID_DATE": "Una de las fechas no es real."
+    }
+  },
+  "ledger": {
+    "title": "Libro mayor",
+    "description": "Cada línea contabilizada de una cuenta, por fecha, con el saldo tras cada línea.",
+    "account": "Cuenta",
+    "pickTitle": "Elige una cuenta",
+    "pickDescription": "Cualquier cuenta: un grupo muestra todo lo que tiene debajo.",
+    "normal": {
+      "debit": "Saldo deudor",
+      "credit": "Saldo acreedor"
+    },
+    "withSubAccounts": "Incluye las subcuentas",
+    "opening": "Saldo inicial",
+    "debit": "Debe",
+    "credit": "Haber",
+    "closing": "Saldo final",
+    "empty": "Nada contabilizado en esta cuenta en estas fechas.",
+    "columns": {
+      "date": "Fecha",
+      "entry": "Asiento",
+      "account": "Cuenta",
+      "description": "Descripción",
+      "balance": "Saldo"
+    }
+  },
+  "trial": {
+    "title": "Balance de comprobación",
+    "description": "El saldo de cada cuenta. El debe debe igualar al haber.",
+    "hideZero": "Ocultar ceros",
+    "mainOnly": "Solo cuentas principales",
+    "balanced": "Cuadrado: del {{from}} al {{to}}.",
+    "beginning": "el inicio",
+    "unbalancedTitle": "Descuadrado: diferencia de {{difference}}",
+    "unbalancedDescription": "Esto no debería pasar. Avisa al soporte.",
+    "empty": "No hay cuentas que mostrar.",
+    "columns": {
+      "account": "Cuenta",
+      "opening": "Inicial",
+      "period": "Movimiento",
+      "closing": "Final",
+      "debit": "Debe",
+      "credit": "Haber"
+    },
+    "totals": "Totales"
+  }
+}

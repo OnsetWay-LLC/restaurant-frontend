@@ -1,0 +1,497 @@
+{
+  "common": {
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…",
+    "noMatches": "لا توجد نتائج"
+  },
+  "accounts": {
+    "title": "شجرة الحسابات",
+    "description": "كل الحسابات مرتّبة تحت الحسابات الرئيسية الخمسة. القيود تُسجَّل على المستوى الأخير فقط.",
+    "search": "ابحث بالكود أو الاسم",
+    "showInactive": "إظهار المعطّلة",
+    "noMatches": "لا توجد حسابات مطابقة",
+    "group": "حساب أب",
+    "inactive": "معطّل",
+    "actionsFor": "إجراءات {{account}}",
+    "expand": "إظهار الحسابات تحت {{account}}",
+    "collapse": "إخفاء الحسابات تحت {{account}}",
+    "pick": "اختر حسابًا",
+    "types": {
+      "asset": "أصول",
+      "liability": "خصوم",
+      "equity": "حقوق ملكية",
+      "revenue": "إيرادات",
+      "expense": "مصروفات"
+    },
+    "typesPlural": {
+      "asset": "الأصول",
+      "liability": "الخصوم",
+      "equity": "حقوق الملكية",
+      "revenue": "الإيرادات",
+      "expense": "المصروفات"
+    },
+    "unmapped": {
+      "title_zero": "كل الحسابات النظامية مربوطة",
+      "title_one": "حساب نظامي واحد غير مربوط",
+      "title_two": "حسابان نظاميان غير مربوطين",
+      "title_few": "{{count}} حسابات نظامية غير مربوطة",
+      "title_many": "{{count}} حسابًا نظاميًا غير مربوط",
+      "title_other": "{{count}} حساب نظامي غير مربوط",
+      "description": "القيود التلقائية التي تحتاجها ستفشل حتى تربطها.",
+      "action": "ربط الحسابات"
+    },
+    "actions": {
+      "add": "إضافة حساب تحته",
+      "rename": "تغيير الاسم",
+      "editOrDisable": "تغيير الاسم أو التعطيل",
+      "editOrEnable": "تغيير الاسم أو التفعيل"
+    },
+    "fields": {
+      "name": "اسم الحساب",
+      "code": "الكود",
+      "active": "مُستخدَم"
+    },
+    "form": {
+      "newTitle": "حساب جديد",
+      "editTitle": "تعديل {{account}}",
+      "newDescription": "يأخذ نوع الحساب الأب.",
+      "editDescription": "يمكن تغيير الاسم والتفعيل فقط.",
+      "create": "إضافة الحساب",
+      "save": "حفظ التغييرات",
+      "created": "تمت إضافة {{account}}.",
+      "updated": "تم حفظ {{name}}.",
+      "thisAccount": "هذا الحساب",
+      "under": "تحت",
+      "becomesGroup": "سيصبح «{{name}}» حسابًا أبًا — وتُسجَّل القيود على الحسابات تحته.",
+      "codeHint": "مقترح لك. أرقام فقط تبدأ بـ {{prefix}}. فارغ = الكود التالي المتاح.",
+      "systemLocked": "حساب رئيسي: يمكن تغيير اسمه فقط.",
+      "activeOn": "يمكن استخدامه في القيود الجديدة.",
+      "activeOff": "معطّل: يبقى في التقارير، ولا يُستخدم في قيود جديدة.",
+      "errors": {
+        "nameRequired": "أدخل اسمًا.",
+        "tooLong": "النص طويل جدًا.",
+        "codeDigits": "أرقام فقط."
+      }
+    }
+  },
+  "setup": {
+    "title": "تهيئة المحاسبة",
+    "description": "خطوتان سريعتان، مرة واحدة فقط.",
+    "done": "تم:",
+    "todo": "مطلوب:",
+    "chart": {
+      "title": "شجرة الحسابات",
+      "template": "شجرة جاهزة للمطاعم",
+      "templateHint": "27 حسابًا مع ربط كل الحسابات النظامية. ويمكنك تعديلها لاحقًا.",
+      "empty": "البدء بشجرة فارغة",
+      "emptyHint": "الحسابات الرئيسية الخمسة فقط، وتكمل الباقي وتربط الحسابات النظامية بنفسك.",
+      "create": "إنشاء الشجرة",
+      "done": "تم إنشاء شجرة الحسابات.",
+      "noPermission": "اطلب ذلك ممن يملك صلاحية تهيئة شجرة الحسابات.",
+      "pickFirst": "اختر أحد الخيارين للمتابعة.",
+      "confirm": {
+        "action": "إنشاء الشجرة",
+        "once": "لا يمكن التراجع: تُنشأ الشجرة مرة واحدة فقط.",
+        "template": {
+          "title": "إنشاء الشجرة الجاهزة؟",
+          "description": "تُضاف 27 حسابًا للمطاعم مع ربط كل الحسابات النظامية."
+        },
+        "empty": {
+          "title": "بناء شجرتك بنفسك؟",
+          "description": "تُضاف الحسابات الرئيسية الخمسة فقط. تضيف الباقي وتربط الحسابات النظامية بنفسك قبل أن تعمل القيود التلقائية."
+        }
+      }
+    },
+    "preview": {
+      "assets": {
+        "title": "1 الأصول",
+        "accounts": "الصندوق، البنك، المخزون، بضاعة بالطريق"
+      },
+      "liabilities": {
+        "title": "2 الخصوم",
+        "accounts": "ذمم الموردين، ضريبة المبيعات المستحقة"
+      },
+      "equity": {
+        "title": "3 حقوق الملكية",
+        "accounts": "رأس المال، الأرباح المحتجزة، الأرصدة الافتتاحية"
+      },
+      "revenue": {
+        "title": "4 الإيرادات",
+        "accounts": "المبيعات"
+      },
+      "expenses": {
+        "title": "5 المصروفات",
+        "accounts": "تكلفة المبيعات، الهدر، فروقات المخزون، الرواتب، الإيجار"
+      }
+    },
+    "year": {
+      "title": "السنة المالية",
+      "startMonth": "تبدأ السنة في",
+      "lockTitle": "لا يمكن تغيير هذا لاحقًا",
+      "lockDescription": "عند الحفظ تُنشأ أشهر السنة الحالية الـ12.",
+      "save": "حفظ السنة المالية",
+      "done": "تم حفظ السنة المالية — يمكنك تسجيل القيود الآن.",
+      "noPermission": "اطلب ذلك ممن يملك صلاحية إعدادات المحاسبة."
+    }
+  },
+  "settings": {
+    "selfApproval": {
+      "title": "اعتماد القيد من كاتبه",
+      "on": "من يكتب القيد يمكنه اعتماده (للفرق الصغيرة).",
+      "off": "يجب أن يعتمد القيد شخص آخر."
+    },
+    "startMonth": "بداية السنة",
+    "startMonthLocked": "ثابتة بعد إنشاء الفترات.",
+    "startMonthNotSet": "لم تُحدَّد بعد.",
+    "grace": "مهلة تصحيح الشهر",
+    "graceValue_zero": "بدون مهلة",
+    "graceValue_one": "شهر واحد",
+    "graceValue_two": "شهران",
+    "graceValue_few": "{{count}} أشهر",
+    "graceValue_many": "{{count}} شهرًا",
+    "graceValue_other": "{{count}} شهر",
+    "graceHint": "بعد نهاية الشهر، ثم يُقفل نهائيًا.",
+    "saved": "تم حفظ إعدادات المحاسبة."
+  },
+  "mappings": {
+    "title": "الحسابات النظامية",
+    "description": "أين تُسجَّل القيود التلقائية (المخزون، تكلفة المبيعات، الهدر…). التغيير يُطبَّق على القيود القادمة.",
+    "unmappedCount_zero": "لا شيء غير مربوط",
+    "unmappedCount_one": "واحد غير مربوط",
+    "unmappedCount_two": "اثنان غير مربوطين",
+    "unmappedCount_few": "{{count}} غير مربوطة",
+    "unmappedCount_many": "{{count}} غير مربوط",
+    "unmappedCount_other": "{{count}} غير مربوط",
+    "allMapped": "كلها مربوطة",
+    "notMapped": "غير مربوط",
+    "defaultAccount": "الحساب",
+    "pickAccount": "اختر حسابًا",
+    "branchOverrides": "حسابات الفروع",
+    "unknownBranch": "فرع غير معروف",
+    "removeOverride": "إزالة حساب {{branch}}",
+    "overrideRemoved": "عاد {{branch}} إلى الحساب الرئيسي.",
+    "pickBranch": "الفرع",
+    "overrideSaved": "صار لـ {{branch}} حساب خاص.",
+    "addOverride": "حساب مختلف لفرع",
+    "saved": "{{key}}: {{account}}.",
+    "keys": {
+      "inventory": {
+        "title": "المخزون",
+        "description": "قيمة المخزون الموجود لديك."
+      },
+      "inventory_in_transit": {
+        "title": "بضاعة بالطريق",
+        "description": "مخزون في الطريق بين المستودعات."
+      },
+      "accounts_payable": {
+        "title": "ذمم الموردين",
+        "description": "ما تدين به للموردين مقابل التوريدات."
+      },
+      "cogs": {
+        "title": "تكلفة المبيعات",
+        "description": "تكلفة ما استُخدم أو بيع."
+      },
+      "waste_expense": {
+        "title": "الهدر",
+        "description": "تكلفة المخزون المُتلف."
+      },
+      "inventory_adjustment": {
+        "title": "فروقات المخزون",
+        "description": "الزيادة والنقص في الجرد والتسويات."
+      },
+      "opening_balances": {
+        "title": "الأرصدة الافتتاحية",
+        "description": "الطرف المقابل لأرصدة البداية."
+      },
+      "retained_earnings": {
+        "title": "الأرباح المحتجزة",
+        "description": "الربح المرحَّل إلى السنة الجديدة."
+      },
+      "salaries_expense": {
+        "title": "الرواتب",
+        "description": "تكلفة الرواتب الشهرية: إجمالي الرواتب مع حصة الشركة من الضمان الاجتماعي."
+      },
+      "social_security_payable": {
+        "title": "الضمان الاجتماعي المستحق",
+        "description": "حصة الموظف والشركة من الضمان المستحقة للمؤسسة."
+      },
+      "salaries_payable": {
+        "title": "رواتب مستحقة",
+        "description": "صافي الرواتب المستحق للموظفين بعد الاعتماد."
+      },
+      "employee_advances": {
+        "title": "سلف الموظفين",
+        "description": "المبالغ المصروفة للموظفين كسلف ولم تُسدَّد بعد."
+      }
+    }
+  },
+  "periods": {
+    "title": "السنة المالية والفترات",
+    "description": "كل شهر فترة. يمكن الترحيل عليه حتى شهرين بعد نهايته، ثم يُقفل نهائيًا.",
+    "state": {
+      "open": "مفتوحة",
+      "closed": "مقفلة",
+      "locked": "مقفلة نهائيًا"
+    },
+    "notConfigured": {
+      "title": "السنة المالية غير مُهيّأة",
+      "description": "اختر شهر بداية السنة قبل تسجيل القيود.",
+      "action": "تهيئتها"
+    },
+    "year": "السنة المالية {{year}}",
+    "previousYear": "السنة السابقة",
+    "nextYear": "السنة التالية",
+    "emptyTitle": "لا توجد فترات في هذه السنة",
+    "emptyDescription": "تظهر الفترات عند ترحيل قيود في هذه السنة.",
+    "number": "الفترة {{number}}",
+    "current": "· الحالية",
+    "lockedSince": "مقفلة نهائيًا منذ {{date}}",
+    "editableUntil": "يمكن الترحيل حتى {{date}}",
+    "reopenedBecause": "أُعيد فتحها: {{reason}}",
+    "close": {
+      "action": "إقفال",
+      "title": "إقفال {{month}}؟",
+      "description": "لن تُقبل قيود على هذا الشهر. ويمكن إعادة فتحه حتى {{date}}.",
+      "confirm": "إقفال الفترة",
+      "success": "تم إقفال {{month}}.",
+      "pending_zero": "لا قيود معلّقة.",
+      "pending_one": "أنهِ هذا القيد أولًا:",
+      "pending_two": "أنهِ هذين القيدين أولًا:",
+      "pending_few": "أنهِ هذه القيود الـ{{count}} أولًا:",
+      "pending_many": "أنهِ هذه القيود الـ{{count}} أولًا:",
+      "pending_other": "أنهِ هذه القيود الـ{{count}} أولًا:"
+    },
+    "reopen": {
+      "action": "إعادة فتح",
+      "title": "إعادة فتح {{month}}؟",
+      "description": "يمكن الترحيل عليه من جديد حتى {{date}}.",
+      "confirm": "إعادة فتح",
+      "success": "أُعيد فتح {{month}}.",
+      "reason": "لماذا تعيد فتحها؟"
+    }
+  },
+  "entries": {
+    "title": "القيود اليومية",
+    "description": "مسودة ← اعتماد ← ترحيل. القيد المرحّل لا يُعدَّل أبدًا — يُعكس بدلًا من ذلك.",
+    "add": "قيد جديد",
+    "search": "ابحث برقم القيد أو الوصف",
+    "status": {
+      "draft": "مسودة",
+      "pending_approval": "بانتظار الاعتماد",
+      "posted": "مرحّل",
+      "reversed": "معكوس"
+    },
+    "type": {
+      "manual": "يدوي",
+      "reversal": "عكسي",
+      "inventory": "مخزون",
+      "payroll": "رواتب",
+      "advance": "سلفة"
+    },
+    "filters": {
+      "status": "حالة القيد",
+      "all": "الكل",
+      "type": "النوع",
+      "allTypes": "كل الأنواع",
+      "account": "الحساب",
+      "allAccounts": "كل الحسابات",
+      "from": "من",
+      "to": "إلى"
+    },
+    "columns": {
+      "number": "الرقم",
+      "date": "التاريخ",
+      "description": "الوصف",
+      "type": "النوع",
+      "amount": "المبلغ",
+      "status": "الحالة",
+      "account": "الحساب"
+    },
+    "empty": {
+      "title": "لا توجد قيود بعد",
+      "description": "سجّل أول قيد — يبدأ كمسودة."
+    },
+    "fields": {
+      "date": "تاريخ القيد",
+      "description": "الوصف",
+      "account": "الحساب (سطر {{number}})",
+      "debit": "مدين",
+      "credit": "دائن",
+      "branch": "الفرع",
+      "lineNote": "ملاحظة السطر"
+    },
+    "form": {
+      "newTitle": "قيد يومية جديد",
+      "editTitle": "تعديل {{number}}",
+      "description": "يُحفظ كمسودة. يجب أن يتساوى المدين والدائن.",
+      "saveDraft": "حفظ المسودة",
+      "created": "تم حفظ المسودة {{number}}.",
+      "updated": "تم حفظ {{number}}.",
+      "rejectedTitle": "أُعيد مع هذه الملاحظة:",
+      "lines_zero": "لا أسطر",
+      "lines_one": "سطر واحد",
+      "lines_two": "سطران",
+      "lines_few": "{{count}} أسطر",
+      "lines_many": "{{count}} سطرًا",
+      "lines_other": "{{count}} سطر",
+      "linesHint": "مبلغ واحد في كل سطر — مدين أو دائن.",
+      "noBranch": "بدون فرع",
+      "removeLine": "حذف السطر {{number}}",
+      "addLine": "إضافة سطر",
+      "errors": {
+        "dateRequired": "أدخل تاريخ القيد.",
+        "dateInvalid": "أدخل تاريخًا صحيحًا.",
+        "minLines": "يحتاج القيد سطرين على الأقل.",
+        "maxLines": "200 سطر كحد أقصى.",
+        "accountRequired": "اختر حسابًا.",
+        "amountInvalid": "أدخل رقمًا (حتى 4 خانات عشرية).",
+        "bothSides": "استخدم المدين أو الدائن، وليس الاثنين.",
+        "amountRequired": "أدخل مبلغًا مدينًا أو دائنًا أكبر من صفر.",
+        "unbalanced": "يجب أن يتساوى المدين والدائن.",
+        "tooLong": "النص طويل جدًا."
+      }
+    },
+    "balance": {
+      "debit": "مجموع المدين",
+      "credit": "مجموع الدائن",
+      "difference": "الفرق",
+      "balanced": "متوازن",
+      "empty": "أدخل المبالغ"
+    },
+    "actions": {
+      "submit": "تقديم للاعتماد",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "approve": "اعتماد",
+      "reject": "إرجاع",
+      "reverse": "عكس"
+    },
+    "dialogs": {
+      "submit": {
+        "title": "تقديم {{number}} للاعتماد؟",
+        "description": "لا يمكن تعديله أثناء الانتظار.",
+        "confirm": "تقديم",
+        "success": "{{number}} بانتظار الاعتماد."
+      },
+      "approve": {
+        "title": "اعتماد {{number}}؟",
+        "description": "سيُرحَّل ويغيّر الأرصدة. القيود المرحّلة لا تُعدَّل أبدًا.",
+        "confirm": "اعتماد وترحيل",
+        "success": "تم ترحيل {{number}}."
+      },
+      "reject": {
+        "title": "إرجاع {{number}}؟",
+        "description": "يعود مسودة مع ملاحظتك.",
+        "confirm": "إرجاع",
+        "success": "عاد {{number}} إلى مسودة.",
+        "reason": "ما الذي يجب تصحيحه؟"
+      },
+      "reverse": {
+        "title": "عكس {{number}}؟",
+        "description": "قيد جديد بمبالغ معاكسة يلغي أثره. ويبقى الاثنان في الدفاتر.",
+        "confirm": "عكس",
+        "success": "تم ترحيل القيد العكسي {{number}}.",
+        "reason": "لماذا تعكسه؟",
+        "date": "تاريخ القيد العكسي",
+        "dateHint": "اليوم، ما لم تختر يومًا آخر في فترة مفتوحة."
+      },
+      "delete": {
+        "title": "حذف المسودة {{number}}؟",
+        "description": "المسودة لا تؤثر على الحسابات. لا يمكن التراجع عن الحذف.",
+        "confirm": "حذف المسودة",
+        "success": "تم حذف المسودة {{number}}."
+      }
+    },
+    "detail": {
+      "back": "القيود اليومية",
+      "tabsLabel": "أقسام القيد",
+      "tabs": {
+        "lines": "الأسطر",
+        "history": "السجل"
+      },
+      "selfApprovalTitle": "يجب أن يعتمد هذا القيد شخص آخر",
+      "selfApprovalDescription": "أنت كتبته، واعتماد القيد من كاتبه غير مفعّل.",
+      "rejectedTitle": "أُعيد مع هذه الملاحظة:",
+      "reversedTitle": "هذا القيد معكوس",
+      "reversesTitle": "هذا القيد يعكس قيدًا آخر",
+      "open": "فتح",
+      "totals": "المجاميع",
+      "automaticTitle": "قيد تلقائي من حركة مخزون",
+      "automaticDescription": "لتصحيحه اعكس الحركة من سجل حركات المخزون — يُعكس قيدها تلقائيًا فيبقى المخزون والمحاسبة متطابقين.",
+      "toMovements": "فتح حركات ذلك اليوم",
+      "automatic": {
+        "payroll": {
+          "title": "قيد تلقائي من مسيرة رواتب",
+          "description": "أُنشئ عند اعتماد رواتب الشهر، ولا يمكن عكسه من هنا."
+        },
+        "advance": {
+          "title": "قيد تلقائي من سلفة موظف",
+          "description": "أُنشئ عند صرف سلفة أو سدادها، ولا يمكن عكسه من هنا."
+        }
+      }
+    },
+    "history": {
+      "created": "أُنشئ",
+      "submitted": "قُدِّم للاعتماد",
+      "rejected": "أُرجع",
+      "approved": "اعتُمد ورُحِّل",
+      "posted": "رُحِّل",
+      "reversed": "عُكس"
+    }
+  },
+  "reports": {
+    "from": "من",
+    "to": "إلى",
+    "branch": "الفرع",
+    "allBranches": "كل الفروع",
+    "errors": {
+      "INVALID_DATE_RANGE": "يجب أن يكون «من» قبل «إلى».",
+      "INVALID_DATE": "أحد التاريخين غير صحيح."
+    }
+  },
+  "ledger": {
+    "title": "دفتر الأستاذ",
+    "description": "كل الأسطر المرحّلة على حساب واحد بترتيب التاريخ، مع الرصيد بعد كل سطر.",
+    "account": "الحساب",
+    "pickTitle": "اختر حسابًا",
+    "pickDescription": "أي حساب — الحساب الأب يعرض كل ما تحته.",
+    "normal": {
+      "debit": "طبيعته مدين",
+      "credit": "طبيعته دائن"
+    },
+    "withSubAccounts": "يشمل الحسابات الفرعية",
+    "opening": "الرصيد الافتتاحي",
+    "debit": "مدين",
+    "credit": "دائن",
+    "closing": "الرصيد الختامي",
+    "empty": "لا شيء مرحّل على هذا الحساب في هذه الفترة.",
+    "columns": {
+      "date": "التاريخ",
+      "entry": "القيد",
+      "account": "الحساب",
+      "description": "الوصف",
+      "balance": "الرصيد"
+    }
+  },
+  "trial": {
+    "title": "ميزان المراجعة",
+    "description": "أرصدة كل الحسابات. يجب أن يتساوى المدين والدائن.",
+    "hideZero": "إخفاء الأصفار",
+    "mainOnly": "الحسابات الرئيسية فقط",
+    "balanced": "متوازن — من {{from}} إلى {{to}}.",
+    "beginning": "البداية",
+    "unbalancedTitle": "غير متوازن: الفرق {{difference}}",
+    "unbalancedDescription": "هذا لا يُفترض أن يحدث. يرجى إبلاغ الدعم.",
+    "empty": "لا توجد حسابات لعرضها.",
+    "columns": {
+      "account": "الحساب",
+      "opening": "الافتتاحي",
+      "period": "الحركة",
+      "closing": "الختامي",
+      "debit": "مدين",
+      "credit": "دائن"
+    },
+    "totals": "المجاميع"
+  }
+}

@@ -52,6 +52,7 @@ import type {
  *   Open            inv.warehouse.view
  *   Edit            inv.warehouse.update
  *   Freeze/Unfreeze inv.warehouse.freeze
+ * System warehouses: Open only.
  *
  * Returns the menu items for a warehouse and
  * the sheet / dialogs to render once.
@@ -108,6 +109,14 @@ export function useWarehouseActions(
               `/inventory/warehouses/${warehouse.id}`,
             ),
         });
+      }
+
+      /*
+       * System warehouses (in transit,
+       * scrap) are read-only (v1.5 §1.1).
+       */
+      if (warehouse.isSystem) {
+        return items;
       }
 
       if (canUpdate) {

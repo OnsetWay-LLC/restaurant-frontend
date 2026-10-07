@@ -11,6 +11,8 @@ import {
   type CreateItemRequestDto,
   type Item,
   type ItemDto,
+  type ItemValuation,
+  type ItemValuationDto,
   type UpdateItemRequestDto,
 } from "./items.types";
 
@@ -23,6 +25,8 @@ export function mapItem(dto: ItemDto): Item {
     baseUomId: dto.base_uom_id,
     requiresBatchTracking: Boolean(dto.requires_batch_tracking),
     costingMethod: dto.costing_method,
+    movingAvgCost: dto.moving_avg_cost ?? null,
+    allowNegativeStock: Boolean(dto.allow_negative_stock),
     status: dto.status,
     createdAt: dto.created_at,
     updatedAt: dto.updated_at ?? null,
@@ -86,6 +90,7 @@ export const itemFormSchema = z
     scope: z.enum(["restaurant", "branch"]),
     branchId: z.string(),
     costingMethod: z.enum(COSTING_METHODS),
+    allowNegativeStock: z.boolean(),
   })
   .superRefine((values, context) => {
     if (values.scope === "branch" && !values.branchId) {
@@ -106,15 +111,23 @@ export const NEW_ITEM: ItemFormValues = {
   scope: "restaurant",
   branchId: "",
   costingMethod: "weighted_average",
+  allowNegativeStock: false,
 };
 
+/*
+ * Whole restaurant = branch_id left out
+ * (Items §2: "فارغ = الصنف للمطعم كله"). An
+ * explicit null was answered with 404 by the
+ * server (looked up as a branch).
+ */
 export function toCreateItemRequest(values: ItemFormValues): CreateItemRequestDto {
   return {
     sku: normalizeSku(values.sku.trim()),
     name: values.name.trim(),
     base_uom_id: values.baseUomId,
-    branch_id: values.scope === "branch" ? values.branchId : null,
+    ...(values.scope === "branch" ? { branch_id: values.branchId } : {}),
     costing_method: values.costingMethod,
+    allow_negative_stock: values.allowNegativeStock,
   };
 }
 
@@ -123,8 +136,8 @@ export function toCreateItemRequest(values: ItemFormValues): CreateItemRequestDt
  * NOTHING_TO_UPDATE (§5).
  */
 export function buildItemPatch(
-  item: Pick<Item, "name" | "sku">,
-  values: Pick<ItemFormValues, "name" | "sku">,
+  item: Pick<Item, "name" | "sku"> & Partial<Pick<Item, "allowNegativeStock">>,
+  values: Pick<ItemFormValues, "name" | "sku"> & Partial<Pick<ItemFormValues, "allowNegativeStock">>,
 ): UpdateItemRequestDto {
   const patch: UpdateItemRequestDto = {};
 
@@ -139,5 +152,31 @@ export function buildItemPatch(
     patch.sku = sku;
   }
 
+  if (
+    values.allowNegativeStock !== undefined &&
+    values.allowNegativeStock !== Boolean(item.allowNegativeStock)
+  ) {
+    patch.allow_negative_stock = values.allowNegativeStock;
+  }
+
   return patch;
+}
+
+export function mapItemValuation(dto: ItemValuationDto): ItemValuation {
+  return {
+    itemId: dto.item_id,
+    costingMethod: dto.costing_method,
+    movingAvgCost: dto.moving_avg_cost ?? null,
+    qtyOnHand: dto.qty_on_hand,
+    totalValue: dto.total_value,
+    layers: (dto.layers ?? []).map((layer) => ({
+      batchId: layer.batch_id,
+      batchNo: layer.batch_no,
+      expiryDate: layer.expiry_date,
+      unitCost: layer.unit_cost ?? null,
+      qtyOnHand: layer.qty_on_hand,
+      value: layer.value,
+    })),
+    unbatchedQty: dto.unbatched_qty ?? "0",
+  };
 }

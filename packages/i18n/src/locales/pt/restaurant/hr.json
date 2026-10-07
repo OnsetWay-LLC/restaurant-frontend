@@ -1,0 +1,342 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "saving": "Salvando…"
+  },
+  "employees": {
+    "title": "Funcionários",
+    "description": "Fichas de RH da sua equipe — não são contas de acesso.",
+    "add": "Novo funcionário",
+    "search": "Busque por nome, matrícula ou documento",
+    "unknownBranch": "Filial desconhecida",
+    "filters": {
+      "status": "Situação",
+      "all": "Todos",
+      "allPositions": "Todos os cargos"
+    },
+    "status": {
+      "active": "Trabalhando",
+      "on_leave": "De licença",
+      "suspended": "Suspenso",
+      "terminated": "Desligado"
+    },
+    "columns": {
+      "name": "Funcionário",
+      "position": "Cargo",
+      "branch": "Filial",
+      "hireDate": "Admissão",
+      "status": "Situação"
+    },
+    "empty": {
+      "title": "Ainda não há funcionários",
+      "description": "Adicione sua equipe para ter dados, salário e ponto num só lugar."
+    },
+    "gender": {
+      "male": "Masculino",
+      "female": "Feminino"
+    },
+    "attendance": {
+      "none": "Não definido",
+      "biometric": "Biometria",
+      "pin": "Código PIN",
+      "geofenced_mobile": "App no celular (na filial)"
+    },
+    "attendanceHint": {
+      "biometric": "Bate o ponto no leitor biométrico.",
+      "pin": "Bate o ponto com um código pessoal.",
+      "geofenced_mobile": "Bate o ponto pelo celular, só dentro da área da filial."
+    },
+    "fields": {
+      "fullName": "Nome completo",
+      "nationalId": "Documento de identidade",
+      "dateOfBirth": "Data de nascimento",
+      "gender": "Sexo",
+      "nationality": "Nacionalidade",
+      "photoUrl": "Link da foto",
+      "branch": "Filial",
+      "hireDate": "Data de admissão",
+      "attendanceMethod": "Forma de ponto",
+      "baseSalary": "Salário base",
+      "currency": "Moeda",
+      "socialSecurity": "Previdência social",
+      "bankName": "Banco",
+      "iban": "IBAN",
+      "terminationDate": "Último dia de trabalho",
+      "code": "Matrícula",
+      "position": "Cargo",
+      "createdAt": "Adicionado",
+      "department": "Departamento"
+    },
+    "form": {
+      "newTitle": "Novo funcionário",
+      "editTitle": "Editar {{name}}",
+      "newDescription": "A matrícula é gerada automaticamente.",
+      "editDescription": "Só o que você mudar é salvo.",
+      "create": "Adicionar funcionário",
+      "save": "Salvar alterações",
+      "created": "{{name}} adicionado com matrícula {{code}}.",
+      "updated": "{{name}} atualizado.",
+      "sections": {
+        "personal": "Pessoal",
+        "work": "Trabalho",
+        "pay": "Salário e banco"
+      },
+      "nationalIdHint": "Deve ser único.",
+      "notSaid": "Não informado",
+      "nationalityPlaceholder": "Escolha um país",
+      "noMatches": "Nenhum resultado",
+      "photoHint": "Opcional — um link para uma foto.",
+      "branchMoveHint": "Para mudar de filial é preciso acesso à nova.",
+      "branchPlaceholder": "Escolha uma filial",
+      "salaryHint": "Vazio = 0. Até 4 casas decimais.",
+      "currencyHint": "Vazio = a moeda da filial ({{currency}}).",
+      "branchCurrency": "Moeda da filial",
+      "socialOn": "Inscrito na previdência social.",
+      "socialOff": "Não inscrito na previdência social.",
+      "ibanHint": "Espaços não atrapalham — verificamos enquanto você digita.",
+      "errors": {
+        "nameRequired": "Informe o nome completo.",
+        "nationalIdRequired": "Informe o documento de identidade.",
+        "hireDateRequired": "Informe a data de admissão.",
+        "branchRequired": "Escolha uma filial.",
+        "tooLong": "Está longo demais.",
+        "dateInvalid": "Informe uma data válida.",
+        "birthAfterHire": "A data de nascimento deve ser antes da admissão.",
+        "ibanInvalid": "Este IBAN não é válido. Confira letras e números.",
+        "salaryInvalid": "Informe um número ≥ 0 (até 4 casas decimais).",
+        "urlInvalid": "Informe um link começando com http:// ou https://."
+      },
+      "positionHint": "O cargo da lista de cargos.",
+      "noPosition": "Sem cargo",
+      "noPositionsYet": "Ainda não há cargos — adicione-os primeiro em Cargos."
+    },
+    "statusDialog": {
+      "active": {
+        "title": "Trazer {{name}} de volta ao trabalho?",
+        "description": "Volta a aparecer como trabalhando. O último dia é apagado.",
+        "confirm": "De volta ao trabalho"
+      },
+      "on_leave": {
+        "title": "Colocar {{name}} de licença?",
+        "description": "Continua na equipe; você pode trazê-lo de volta a qualquer momento.",
+        "confirm": "De licença"
+      },
+      "suspended": {
+        "title": "Suspender {{name}}?",
+        "description": "Continua na equipe, mas marcado como suspenso.",
+        "confirm": "Suspender"
+      },
+      "terminated": {
+        "title": "Desligar {{name}}?",
+        "description": "A ficha e o histórico são mantidos.",
+        "confirm": "Desligar",
+        "hint": "Não antes da admissão ({{date}}).",
+        "problem": {
+          "invalid": "Informe uma data válida.",
+          "beforeHire": "O último dia não pode ser antes da admissão."
+        }
+      },
+      "saved": "{{name}} agora está: {{status}}."
+    },
+    "attendanceDialog": {
+      "title": "Como {{name}} bate o ponto?",
+      "description": "A mudança vale na hora.",
+      "saved": "Forma de ponto: {{method}}."
+    },
+    "actions": {
+      "backToWork": "De volta ao trabalho",
+      "onLeave": "De licença",
+      "suspend": "Suspender",
+      "terminate": "Desligar",
+      "edit": "Editar",
+      "attendance": "Ponto",
+      "statusFor": "Mudar a situação de {{name}}"
+    },
+    "profile": {
+      "back": "Funcionários",
+      "tabsLabel": "Seções do funcionário",
+      "tabs": {
+        "overview": "Visão geral",
+        "personal": "Pessoal",
+        "pay": "Salário e banco"
+      },
+      "terminatedTitle": "Desligado em {{date}}",
+      "terminatedDescription": "A ficha e o histórico são mantidos.",
+      "suspendedTitle": "Este funcionário está suspenso.",
+      "onLeaveTitle": "Este funcionário está de licença.",
+      "work": {
+        "title": "Trabalho",
+        "description": "Onde e desde quando."
+      },
+      "positionNone": "—",
+      "personal": {
+        "title": "Dados pessoais",
+        "description": "Quem é este funcionário."
+      },
+      "pay": {
+        "title": "Salário e banco",
+        "description": "O salário e onde é pago."
+      },
+      "yes": "Sim",
+      "no": "Não"
+    },
+    "picker": {
+      "placeholder": "Pesquisar um funcionário",
+      "searching": "A pesquisar…",
+      "noMatches": "Nenhum funcionário corresponde."
+    },
+    "user": {
+      "title": "Conta de acesso",
+      "none": "Não ligado a um utilizador.",
+      "notActive": "Este utilizador não pode entrar agora (inativo).",
+      "whyTitle": "Ligue um utilizador para esta pessoa poder picar o ponto",
+      "whyDescription": "Picar o ponto e os próprios ecrãs (turnos, férias, recibos) precisam de uma conta de acesso ligada.",
+      "link": "Ligar utilizador",
+      "change": "Alterar",
+      "unlink": "Desligar",
+      "cancel": "Cancelar",
+      "noUserAccess": "Precisa de acesso a utilizadores para escolher um.",
+      "linkTitle": "Ligar conta de acesso",
+      "linkDescription": "O utilizador com que {{name}} entra.",
+      "pick": "Utilizador",
+      "pickHint": "Um utilizador pertence a um só funcionário.",
+      "pickPlaceholder": "Pesquisar por nome, utilizador ou email",
+      "noUsers": "Nenhum utilizador corresponde.",
+      "linked": "{{name}} está agora ligado a um utilizador.",
+      "openOther": "Abrir o funcionário ligado",
+      "unlinkTitle": "Desligar {{user}}?",
+      "unlinkDescription": "Esta pessoa não poderá picar o ponto até ser ligado outro utilizador.",
+      "unlinked": "{{name}} já não está ligado a um utilizador.",
+      "statuses": {
+        "active": "Ativo",
+        "suspended": "Suspenso",
+        "terminated": "Terminado"
+      }
+    }
+  },
+  "departments": {
+    "title": "Departamentos",
+    "description": "Como o restaurante se organiza: cozinha, sala, armazéns…",
+    "new": "Novo departamento",
+    "search": "Pesquisar departamentos",
+    "noMatches": "Nenhum departamento corresponde.",
+    "wholeRestaurant": "Todo o restaurante",
+    "allBranches": "Todas as filiais",
+    "expand": "Mostrar os departamentos de {{name}}",
+    "collapse": "Ocultar os departamentos de {{name}}",
+    "empty": {
+      "title": "Ainda sem departamentos",
+      "description": "Adicione os departamentos principais e depois os que deles dependem."
+    },
+    "fields": {
+      "name": "Nome",
+      "branch": "Filial",
+      "parent": "Depende de",
+      "manager": "Responsável"
+    },
+    "actions": {
+      "for": "Ações de {{name}}",
+      "addChild": "Adicionar um departamento dependente",
+      "edit": "Editar"
+    },
+    "form": {
+      "newTitle": "Novo departamento",
+      "editTitle": "Editar departamento",
+      "description": "Um departamento de todo o restaurante ou de uma filial.",
+      "namePlaceholder": "p. ex. Cozinha",
+      "nameRequired": "Escreva um nome.",
+      "branchHint": "Um departamento dependente fica na mesma filial do superior.",
+      "parentHint": "Deixe vazio para um departamento principal.",
+      "topLevel": "Nenhum (departamento principal)",
+      "managerHint": "Opcional — o funcionário que o dirige.",
+      "clearManager": "Remover o responsável",
+      "create": "Adicionar departamento",
+      "save": "Guardar",
+      "created": "Departamento «{{name}}» adicionado.",
+      "updated": "Departamento «{{name}}» guardado."
+    }
+  },
+  "positions": {
+    "title": "Cargos",
+    "description": "Cargos e quem responde a quem.",
+    "new": "Novo cargo",
+    "search": "Pesquisar cargos",
+    "noMatches": "Nenhum cargo corresponde.",
+    "showStopped": "Mostrar parados",
+    "viewLabel": "Vista",
+    "views": {
+      "list": "Cargos",
+      "chart": "Organograma"
+    },
+    "top": "Topo do organograma",
+    "reportsToLine": "Responde a {{title}}",
+    "active": "Ativo",
+    "stopped": "Parado",
+    "gradeBadge": "Grau {{grade}}",
+    "empty": {
+      "title": "Ainda sem cargos",
+      "description": "Adicione cargos como Proprietário, Gerente de filial, Chefe de cozinha."
+    },
+    "fields": {
+      "title": "Cargo",
+      "reportsTo": "Responde a",
+      "department": "Departamento",
+      "grade": "Grau",
+      "status": "Estado"
+    },
+    "actions": {
+      "for": "Ações de {{title}}",
+      "edit": "Editar",
+      "addUnder": "Adicionar um cargo dependente",
+      "stop": "Parar",
+      "activate": "Reativar"
+    },
+    "form": {
+      "newTitle": "Novo cargo",
+      "editTitle": "Editar cargo",
+      "description": "Um cargo e o seu lugar no organograma.",
+      "titlePlaceholder": "p. ex. Chefe de cozinha",
+      "titleRequired": "Escreva o cargo.",
+      "reportsToHint": "Só cargos ativos; nunca um abaixo deste.",
+      "top": "Ninguém (topo do organograma)",
+      "noDepartment": "Sem departamento",
+      "gradeHint": "Opcional, de 0 a {{max}} — menor é mais alto.",
+      "gradeInvalid": "Escreva um número inteiro de 0 a 99.",
+      "create": "Adicionar cargo",
+      "save": "Guardar",
+      "created": "Cargo «{{title}}» adicionado.",
+      "updated": "Cargo «{{title}}» guardado."
+    },
+    "status": {
+      "cancel": "Cancelar",
+      "stop": {
+        "title": "Parar «{{title}}»?",
+        "description": "Já não pode ser atribuído; fica nos registos anteriores.",
+        "confirm": "Parar",
+        "success": "«{{title}}» parado."
+      },
+      "activate": {
+        "title": "Reativar «{{title}}»?",
+        "description": "Pode voltar a ser atribuído.",
+        "confirm": "Reativar",
+        "success": "«{{title}}» está ativo de novo."
+      },
+      "inUse": {
+        "title": "Ainda em uso — mova-os primeiro",
+        "employees_one": "{{count}} funcionário ativo",
+        "employees_other": "{{count}} funcionários ativos",
+        "children_one": "{{count}} cargo dependente",
+        "children_other": "{{count}} cargos dependentes"
+      }
+    },
+    "chart": {
+      "branch": "Filial",
+      "allBranches": "Todas as filiais",
+      "vacant": "Vago",
+      "empty": "Não há cargos para mostrar.",
+      "expand": "Mostrar os cargos de {{title}}",
+      "collapse": "Ocultar os cargos de {{title}}"
+    }
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "common": {
+    "cancel": "Annulla",
+    "save": "Salva",
+    "saving": "Salvataggio…"
+  },
+  "employees": {
+    "title": "Dipendenti",
+    "description": "Le schede HR del tuo team: non sono account di accesso.",
+    "add": "Nuovo dipendente",
+    "search": "Cerca per nome, matricola o documento",
+    "unknownBranch": "Filiale sconosciuta",
+    "filters": {
+      "status": "Stato lavorativo",
+      "all": "Tutti",
+      "allPositions": "Tutte le posizioni"
+    },
+    "status": {
+      "active": "In servizio",
+      "on_leave": "In ferie",
+      "suspended": "Sospeso",
+      "terminated": "Cessato"
+    },
+    "columns": {
+      "name": "Dipendente",
+      "position": "Mansione",
+      "branch": "Filiale",
+      "hireDate": "Assunto",
+      "status": "Stato"
+    },
+    "empty": {
+      "title": "Ancora nessun dipendente",
+      "description": "Aggiungi il tuo team per avere dati, stipendio e presenze in un unico posto."
+    },
+    "gender": {
+      "male": "Uomo",
+      "female": "Donna"
+    },
+    "attendance": {
+      "none": "Non impostato",
+      "biometric": "Impronta",
+      "pin": "Codice PIN",
+      "geofenced_mobile": "App mobile (in filiale)"
+    },
+    "attendanceHint": {
+      "biometric": "Timbra sul lettore di impronte.",
+      "pin": "Timbra con un codice personale.",
+      "geofenced_mobile": "Timbra dal telefono, solo nell'area della filiale."
+    },
+    "fields": {
+      "fullName": "Nome completo",
+      "nationalId": "Documento d'identità",
+      "dateOfBirth": "Data di nascita",
+      "gender": "Sesso",
+      "nationality": "Nazionalità",
+      "photoUrl": "Link della foto",
+      "branch": "Filiale",
+      "hireDate": "Data di assunzione",
+      "attendanceMethod": "Metodo di presenza",
+      "baseSalary": "Stipendio base",
+      "currency": "Valuta",
+      "socialSecurity": "Previdenza sociale",
+      "bankName": "Banca",
+      "iban": "IBAN",
+      "terminationDate": "Ultimo giorno di lavoro",
+      "code": "Matricola",
+      "position": "Mansione",
+      "createdAt": "Aggiunto",
+      "department": "Reparto"
+    },
+    "form": {
+      "newTitle": "Nuovo dipendente",
+      "editTitle": "Modifica {{name}}",
+      "newDescription": "La matricola viene assegnata in automatico.",
+      "editDescription": "Si salva solo ciò che cambi.",
+      "create": "Aggiungi dipendente",
+      "save": "Salva modifiche",
+      "created": "{{name}} aggiunto con matricola {{code}}.",
+      "updated": "{{name}} aggiornato.",
+      "sections": {
+        "personal": "Personale",
+        "work": "Lavoro",
+        "pay": "Stipendio e banca"
+      },
+      "nationalIdHint": "Deve essere unico.",
+      "notSaid": "Non indicato",
+      "nationalityPlaceholder": "Scegli un paese",
+      "noMatches": "Nessun risultato",
+      "photoHint": "Facoltativo: un link a una foto.",
+      "branchMoveHint": "Per spostarlo in un'altra filiale serve l'accesso a quella filiale.",
+      "branchPlaceholder": "Scegli una filiale",
+      "salaryHint": "Vuoto = 0. Fino a 4 decimali.",
+      "currencyHint": "Vuoto = la valuta della filiale ({{currency}}).",
+      "branchCurrency": "Valuta della filiale",
+      "socialOn": "Iscritto alla previdenza sociale.",
+      "socialOff": "Non iscritto alla previdenza sociale.",
+      "ibanHint": "Gli spazi vanno bene: lo controlliamo mentre scrivi.",
+      "errors": {
+        "nameRequired": "Inserisci il nome completo.",
+        "nationalIdRequired": "Inserisci il documento d'identità.",
+        "hireDateRequired": "Inserisci la data di assunzione.",
+        "branchRequired": "Scegli una filiale.",
+        "tooLong": "È troppo lungo.",
+        "dateInvalid": "Inserisci una data valida.",
+        "birthAfterHire": "La data di nascita deve precedere l'assunzione.",
+        "ibanInvalid": "Questo IBAN non è valido. Controlla lettere e cifre.",
+        "salaryInvalid": "Inserisci un numero ≥ 0 (fino a 4 decimali).",
+        "urlInvalid": "Inserisci un link che inizi con http:// o https://."
+      },
+      "positionHint": "La qualifica dall'elenco delle posizioni.",
+      "noPosition": "Nessuna posizione",
+      "noPositionsYet": "Nessuna posizione ancora: aggiungile prima in Posizioni."
+    },
+    "statusDialog": {
+      "active": {
+        "title": "Riportare {{name}} in servizio?",
+        "description": "Risulterà di nuovo in servizio. L'ultimo giorno viene cancellato.",
+        "confirm": "In servizio"
+      },
+      "on_leave": {
+        "title": "Mettere {{name}} in ferie?",
+        "description": "Resta nel team; puoi riportarlo in servizio quando vuoi.",
+        "confirm": "In ferie"
+      },
+      "suspended": {
+        "title": "Sospendere {{name}}?",
+        "description": "Resta nel team ma risulta sospeso.",
+        "confirm": "Sospendi"
+      },
+      "terminated": {
+        "title": "Chiudere il rapporto di {{name}}?",
+        "description": "La scheda e lo storico restano.",
+        "confirm": "Chiudi rapporto",
+        "hint": "Non prima dell'assunzione ({{date}}).",
+        "problem": {
+          "invalid": "Inserisci una data valida.",
+          "beforeHire": "L'ultimo giorno non può precedere l'assunzione."
+        }
+      },
+      "saved": "{{name}} ora è: {{status}}."
+    },
+    "attendanceDialog": {
+      "title": "Come timbra {{name}}?",
+      "description": "La modifica vale subito.",
+      "saved": "Metodo di presenza: {{method}}."
+    },
+    "actions": {
+      "backToWork": "In servizio",
+      "onLeave": "In ferie",
+      "suspend": "Sospendi",
+      "terminate": "Chiudi rapporto",
+      "edit": "Modifica",
+      "attendance": "Presenze",
+      "statusFor": "Cambia lo stato di {{name}}"
+    },
+    "profile": {
+      "back": "Dipendenti",
+      "tabsLabel": "Sezioni del dipendente",
+      "tabs": {
+        "overview": "Panoramica",
+        "personal": "Personale",
+        "pay": "Stipendio e banca"
+      },
+      "terminatedTitle": "Cessato il {{date}}",
+      "terminatedDescription": "La scheda e lo storico restano.",
+      "suspendedTitle": "Questo dipendente è sospeso.",
+      "onLeaveTitle": "Questo dipendente è in ferie.",
+      "work": {
+        "title": "Lavoro",
+        "description": "Dove e da quando."
+      },
+      "positionNone": "—",
+      "personal": {
+        "title": "Dati personali",
+        "description": "Chi è questo dipendente."
+      },
+      "pay": {
+        "title": "Stipendio e banca",
+        "description": "Lo stipendio e dove viene pagato."
+      },
+      "yes": "Sì",
+      "no": "No"
+    },
+    "picker": {
+      "placeholder": "Cerca un dipendente",
+      "searching": "Ricerca…",
+      "noMatches": "Nessun dipendente corrisponde."
+    },
+    "user": {
+      "title": "Account di accesso",
+      "none": "Non collegato a un utente.",
+      "notActive": "Questo utente non può accedere ora (non attivo).",
+      "whyTitle": "Collega un utente perché questa persona possa timbrare",
+      "whyDescription": "Timbrare e le proprie schermate (turni, ferie, buste paga) richiedono un account di accesso collegato.",
+      "link": "Collega utente",
+      "change": "Cambia",
+      "unlink": "Scollega",
+      "cancel": "Annulla",
+      "noUserAccess": "Serve l'accesso agli utenti per sceglierne uno.",
+      "linkTitle": "Collega account di accesso",
+      "linkDescription": "L'utente con cui accede {{name}}.",
+      "pick": "Utente",
+      "pickHint": "Un utente appartiene a un solo dipendente.",
+      "pickPlaceholder": "Cerca per nome, utente o email",
+      "noUsers": "Nessun utente corrisponde.",
+      "linked": "{{name}} ora è collegato a un utente.",
+      "openOther": "Apri il dipendente collegato",
+      "unlinkTitle": "Scollegare {{user}}?",
+      "unlinkDescription": "Questa persona non potrà timbrare finché non viene collegato un altro utente.",
+      "unlinked": "{{name}} non è più collegato a un utente.",
+      "statuses": {
+        "active": "Attivo",
+        "suspended": "Sospeso",
+        "terminated": "Terminato"
+      }
+    }
+  },
+  "departments": {
+    "title": "Reparti",
+    "description": "Come è organizzato il ristorante: cucina, sala, magazzini…",
+    "new": "Nuovo reparto",
+    "search": "Cerca reparti",
+    "noMatches": "Nessun reparto corrisponde.",
+    "wholeRestaurant": "Tutto il ristorante",
+    "allBranches": "Tutte le filiali",
+    "expand": "Mostra i reparti sotto {{name}}",
+    "collapse": "Nascondi i reparti sotto {{name}}",
+    "empty": {
+      "title": "Nessun reparto",
+      "description": "Aggiungi i reparti principali, poi quelli sotto."
+    },
+    "fields": {
+      "name": "Nome",
+      "branch": "Filiale",
+      "parent": "Sotto",
+      "manager": "Responsabile"
+    },
+    "actions": {
+      "for": "Azioni per {{name}}",
+      "addChild": "Aggiungi un reparto sotto",
+      "edit": "Modifica"
+    },
+    "form": {
+      "newTitle": "Nuovo reparto",
+      "editTitle": "Modifica reparto",
+      "description": "Un reparto di tutto il ristorante o di una filiale.",
+      "namePlaceholder": "es. Cucina",
+      "nameRequired": "Inserisci un nome.",
+      "branchHint": "Un reparto sotto resta nella stessa filiale di quello superiore.",
+      "parentHint": "Lascia vuoto per un reparto principale.",
+      "topLevel": "Nessuno (reparto principale)",
+      "managerHint": "Facoltativo — il dipendente che lo dirige.",
+      "clearManager": "Rimuovi il responsabile",
+      "create": "Aggiungi reparto",
+      "save": "Salva",
+      "created": "Reparto «{{name}}» aggiunto.",
+      "updated": "Reparto «{{name}}» salvato."
+    }
+  },
+  "positions": {
+    "title": "Posizioni",
+    "description": "Qualifiche e chi riporta a chi.",
+    "new": "Nuova posizione",
+    "search": "Cerca posizioni",
+    "noMatches": "Nessuna posizione corrisponde.",
+    "showStopped": "Mostra sospese",
+    "viewLabel": "Vista",
+    "views": {
+      "list": "Posizioni",
+      "chart": "Organigramma"
+    },
+    "top": "Al vertice",
+    "reportsToLine": "Riporta a {{title}}",
+    "active": "Attiva",
+    "stopped": "Sospesa",
+    "gradeBadge": "Livello {{grade}}",
+    "empty": {
+      "title": "Nessuna posizione",
+      "description": "Aggiungi qualifiche come Titolare, Responsabile di filiale, Capo cuoco."
+    },
+    "fields": {
+      "title": "Qualifica",
+      "reportsTo": "Riporta a",
+      "department": "Reparto",
+      "grade": "Livello",
+      "status": "Stato"
+    },
+    "actions": {
+      "for": "Azioni per {{title}}",
+      "edit": "Modifica",
+      "addUnder": "Aggiungi una posizione sotto",
+      "stop": "Sospendi",
+      "activate": "Riattiva"
+    },
+    "form": {
+      "newTitle": "Nuova posizione",
+      "editTitle": "Modifica posizione",
+      "description": "Una qualifica e la sua posizione nell'organigramma.",
+      "titlePlaceholder": "es. Capo cuoco",
+      "titleRequired": "Inserisci la qualifica.",
+      "reportsToHint": "Solo posizioni attive; mai una sottostante.",
+      "top": "Nessuno (al vertice)",
+      "noDepartment": "Nessun reparto",
+      "gradeHint": "Facoltativo, da 0 a {{max}} — più basso è più alto.",
+      "gradeInvalid": "Inserisci un numero intero da 0 a 99.",
+      "create": "Aggiungi posizione",
+      "save": "Salva",
+      "created": "Posizione «{{title}}» aggiunta.",
+      "updated": "Posizione «{{title}}» salvata."
+    },
+    "status": {
+      "cancel": "Annulla",
+      "stop": {
+        "title": "Sospendere «{{title}}»?",
+        "description": "Non potrà più essere assegnata; resta nello storico.",
+        "confirm": "Sospendi",
+        "success": "«{{title}}» sospesa."
+      },
+      "activate": {
+        "title": "Riattivare «{{title}}»?",
+        "description": "Potrà essere assegnata di nuovo.",
+        "confirm": "Riattiva",
+        "success": "«{{title}}» è di nuovo attiva."
+      },
+      "inUse": {
+        "title": "Ancora in uso — sposta prima questi",
+        "employees_one": "{{count}} dipendente attivo",
+        "employees_other": "{{count}} dipendenti attivi",
+        "children_one": "{{count}} posizione sotto",
+        "children_other": "{{count}} posizioni sotto"
+      }
+    },
+    "chart": {
+      "branch": "Filiale",
+      "allBranches": "Tutte le filiali",
+      "vacant": "Vacante",
+      "empty": "Nessuna posizione da mostrare.",
+      "expand": "Mostra le posizioni sotto {{title}}",
+      "collapse": "Nascondi le posizioni sotto {{title}}"
+    }
+  }
+}

@@ -30,6 +30,71 @@ export const INV = {
   movementCreate: "inv.movement.create",
   balanceView: "inv.balance.view",
   itemConfigure: "inv.item.configure",
+  /*
+   * Inventory — Batches, Expiry & FEFO.md §4–§7
+   */
+  batchView: "inv.batch.view",
+  batchBlock: "inv.batch.block",
+  movementOverrideFefo: "inv.movement.override_fefo",
+  settingsConfigure: "inv.settings.configure",
+  /*
+   * Inventory — Costing & Valuation.md §3
+   */
+  valuationView: "inv.valuation.view",
+  /*
+   * Inventory Completion v1.5 §5.2 (vouchers)
+   */
+  voucherTypeManage: "inv.voucher_type.manage",
+  voucherView: "inv.voucher.view",
+  voucherCreate: "inv.voucher.create",
+  voucherPost: "inv.voucher.post",
+  voucherReverse: "inv.voucher.reverse",
+  /*
+   * Inventory Completion v1.5 §2.1 (stock
+   * counts) and §3.1 (reorder levels)
+   */
+  countCreate: "inv.count.create",
+  countUpdate: "inv.count.update",
+  countApprove: "inv.count.approve",
+  reorderPolicyConfigure: "inv.reorder_policy.configure",
+  reorderAlertView: "inv.reorder_alert.view",
+} as const;
+
+/*
+ * ==========================================
+ * TRANSFERS (Inventory Completion v1.5 §4.3)
+ * ==========================================
+ *
+ * Who sees what: a transfer shows to anyone
+ * with its source or destination branch.
+ * Approve / reject / issue / shipment /
+ * recall need the source branch; receive /
+ * finalize the destination (the server
+ * checks the branch, the UI the code).
+ */
+export const TRF = {
+  view: "trf.transfer_request.view",
+  create: "trf.transfer_request.create",
+  update: "trf.transfer_request.update",
+  submit: "trf.transfer_request.submit",
+  approve: "trf.transfer_request.approve",
+  reject: "trf.transfer_request.reject",
+  cancel: "trf.transfer_request.cancel",
+  issue: "trf.goods_issue.create",
+  shipmentUpdate: "trf.shipment.update",
+  recall: "trf.shipment.recall",
+  receive: "trf.goods_receipt.create",
+  finalize: "trf.goods_receipt.finalize",
+  returnInTransit: "trf.return_in_transit.create",
+  classifyVariance: "trf.variance.classify",
+  reverse: "trf.transfer.reverse",
+  inTransitView: "trf.in_transit_stock.view",
+  batchTrace: "trf.batch_trace.view",
+  templateView: "trf.transfer_template.view",
+  templateCreate: "trf.transfer_template.create",
+  templateDelete: "trf.transfer_template.delete_soft",
+  controlTower: "trf.control_tower.view",
+  performance: "trf.performance_report.view",
 } as const;
 
 /*

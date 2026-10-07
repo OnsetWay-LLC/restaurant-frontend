@@ -1,0 +1,477 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "noMatches": "No matches"
+  },
+  "accounts": {
+    "title": "Chart of accounts",
+    "description": "Every account, grouped under the five main ones. Entries go on the last level only.",
+    "search": "Search by code or name",
+    "showInactive": "Show turned-off",
+    "noMatches": "No accounts match",
+    "group": "Group",
+    "inactive": "Off",
+    "actionsFor": "Actions for {{account}}",
+    "expand": "Show accounts under {{account}}",
+    "collapse": "Hide accounts under {{account}}",
+    "pick": "Choose an account",
+    "types": {
+      "asset": "Asset",
+      "liability": "Liability",
+      "equity": "Equity",
+      "revenue": "Revenue",
+      "expense": "Expense"
+    },
+    "typesPlural": {
+      "asset": "Assets",
+      "liability": "Liabilities",
+      "equity": "Equity",
+      "revenue": "Revenue",
+      "expense": "Expenses"
+    },
+    "unmapped": {
+      "title_one": "{{count}} system account isn't linked",
+      "title_other": "{{count}} system accounts aren't linked",
+      "description": "Automatic entries that need them will fail until you link them.",
+      "action": "Link accounts"
+    },
+    "actions": {
+      "add": "Add account under it",
+      "rename": "Rename",
+      "editOrDisable": "Rename or turn off",
+      "editOrEnable": "Rename or turn on"
+    },
+    "fields": {
+      "name": "Account name",
+      "code": "Code",
+      "active": "In use"
+    },
+    "form": {
+      "newTitle": "New account",
+      "editTitle": "Edit {{account}}",
+      "newDescription": "It takes its parent's type.",
+      "editDescription": "Only the name and whether it's in use can change.",
+      "create": "Add account",
+      "save": "Save changes",
+      "created": "{{account}} added.",
+      "updated": "{{name}} saved.",
+      "thisAccount": "This account",
+      "under": "Under",
+      "becomesGroup": "{{name}} will become a group — entries then go on the accounts under it.",
+      "codeHint": "Suggested for you. Digits only, starting with {{prefix}}. Empty = the next free code.",
+      "systemLocked": "A main account: it can only be renamed.",
+      "activeOn": "Can be used in new entries.",
+      "activeOff": "Turned off: kept in reports, not for new entries.",
+      "errors": {
+        "nameRequired": "Enter a name.",
+        "tooLong": "That's too long.",
+        "codeDigits": "Digits only."
+      }
+    }
+  },
+  "setup": {
+    "title": "Set up accounting",
+    "description": "Two quick steps, once.",
+    "done": "Done:",
+    "todo": "To do:",
+    "chart": {
+      "title": "Chart of accounts",
+      "template": "Ready-made for restaurants",
+      "templateHint": "27 accounts and every system account already linked. You can still change it.",
+      "empty": "Start empty",
+      "emptyHint": "Only the 5 main accounts. You add the rest and link the system accounts yourself.",
+      "create": "Create chart",
+      "done": "Chart of accounts created.",
+      "noPermission": "Ask someone who can configure the chart of accounts.",
+      "pickFirst": "Pick one of the two to continue.",
+      "confirm": {
+        "action": "Create chart",
+        "once": "This can't be undone: the chart is created once.",
+        "template": {
+          "title": "Create the ready-made chart?",
+          "description": "27 restaurant accounts are added, with every system account already linked."
+        },
+        "empty": {
+          "title": "Build your own chart?",
+          "description": "Only the 5 main accounts are added. You add the rest and link the system accounts yourself before automatic entries can work."
+        }
+      }
+    },
+    "preview": {
+      "assets": {
+        "title": "1 Assets",
+        "accounts": "Cash, bank, inventory, goods in transit"
+      },
+      "liabilities": {
+        "title": "2 Liabilities",
+        "accounts": "Suppliers, sales tax due"
+      },
+      "equity": {
+        "title": "3 Equity",
+        "accounts": "Capital, retained earnings, opening balances"
+      },
+      "revenue": {
+        "title": "4 Revenue",
+        "accounts": "Sales"
+      },
+      "expenses": {
+        "title": "5 Expenses",
+        "accounts": "Cost of sales, waste, stock differences, salaries, rent"
+      }
+    },
+    "year": {
+      "title": "Fiscal year",
+      "startMonth": "The year starts in",
+      "lockTitle": "This can't be changed later",
+      "lockDescription": "Saving creates the 12 months of this year.",
+      "save": "Save fiscal year",
+      "done": "Fiscal year saved — you can post entries now.",
+      "noPermission": "Ask someone who can configure the accounting settings."
+    }
+  },
+  "settings": {
+    "selfApproval": {
+      "title": "Approve your own entries",
+      "on": "Whoever writes an entry may approve it (small teams).",
+      "off": "Another person must approve each entry."
+    },
+    "startMonth": "Year starts in",
+    "startMonthLocked": "Fixed once the periods were created.",
+    "startMonthNotSet": "Not set yet.",
+    "grace": "Time to fix a month",
+    "graceValue_one": "{{count}} month",
+    "graceValue_other": "{{count}} months",
+    "graceHint": "After a month ends, then it locks for good.",
+    "saved": "Accounting settings saved."
+  },
+  "mappings": {
+    "title": "System accounts",
+    "description": "Where automatic entries (stock, cost of sales, waste…) are recorded. Changes apply to the coming entries.",
+    "unmappedCount_one": "{{count}} not linked",
+    "unmappedCount_other": "{{count}} not linked",
+    "allMapped": "All linked",
+    "notMapped": "Not linked",
+    "defaultAccount": "Account",
+    "pickAccount": "Choose an account",
+    "branchOverrides": "Branch accounts",
+    "unknownBranch": "Unknown branch",
+    "removeOverride": "Remove the account of {{branch}}",
+    "overrideRemoved": "{{branch}} uses the main account again.",
+    "pickBranch": "Branch",
+    "overrideSaved": "{{branch}} now has its own account.",
+    "addOverride": "Use another account for a branch",
+    "saved": "{{key}}: {{account}}.",
+    "keys": {
+      "inventory": {
+        "title": "Inventory",
+        "description": "The value of the stock you hold."
+      },
+      "inventory_in_transit": {
+        "title": "Goods in transit",
+        "description": "Stock on its way between warehouses."
+      },
+      "accounts_payable": {
+        "title": "Suppliers payable",
+        "description": "What you owe suppliers for deliveries."
+      },
+      "cogs": {
+        "title": "Cost of sales",
+        "description": "The cost of what was used or sold."
+      },
+      "waste_expense": {
+        "title": "Waste",
+        "description": "The cost of stock thrown away."
+      },
+      "inventory_adjustment": {
+        "title": "Stock differences",
+        "description": "Gains and losses found in counts and corrections."
+      },
+      "opening_balances": {
+        "title": "Opening balances",
+        "description": "The other side of starting balances."
+      },
+      "retained_earnings": {
+        "title": "Retained earnings",
+        "description": "Profit carried into the new year."
+      },
+      "salaries_expense": {
+        "title": "Salaries",
+        "description": "Monthly payroll cost: gross pay plus the company's social security share."
+      },
+      "social_security_payable": {
+        "title": "Social security payable",
+        "description": "Employee and company social security owed to the fund."
+      },
+      "salaries_payable": {
+        "title": "Salaries payable",
+        "description": "Net pay owed to employees after approval."
+      },
+      "employee_advances": {
+        "title": "Employee advances",
+        "description": "Money advanced to employees and not yet paid back."
+      }
+    }
+  },
+  "periods": {
+    "title": "Fiscal year & periods",
+    "description": "Each month is a period. You can post until 2 months after it ends; then it locks for good.",
+    "state": {
+      "open": "Open",
+      "closed": "Closed",
+      "locked": "Locked"
+    },
+    "notConfigured": {
+      "title": "The fiscal year isn't set up",
+      "description": "Choose the month your year starts before posting entries.",
+      "action": "Set it up"
+    },
+    "year": "Fiscal year {{year}}",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "emptyTitle": "No periods this year",
+    "emptyDescription": "Periods appear once entries are posted in this year.",
+    "number": "Period {{number}}",
+    "current": "· now",
+    "lockedSince": "Locked since {{date}}",
+    "editableUntil": "Can post until {{date}}",
+    "reopenedBecause": "Reopened: {{reason}}",
+    "close": {
+      "action": "Close",
+      "title": "Close {{month}}?",
+      "description": "No more entries on this month. It can be reopened until {{date}}.",
+      "confirm": "Close period",
+      "success": "{{month}} is closed.",
+      "pending_one": "Finish this entry first:",
+      "pending_other": "Finish these {{count}} entries first:"
+    },
+    "reopen": {
+      "action": "Reopen",
+      "title": "Reopen {{month}}?",
+      "description": "Entries can be posted on it again, until {{date}}.",
+      "confirm": "Reopen",
+      "success": "{{month}} is open again.",
+      "reason": "Why reopen it?"
+    }
+  },
+  "entries": {
+    "title": "Journal entries",
+    "description": "Draft → approval → posted. Posted entries are never edited — reverse them instead.",
+    "add": "New entry",
+    "search": "Search by number or description",
+    "status": {
+      "draft": "Draft",
+      "pending_approval": "Waiting for approval",
+      "posted": "Posted",
+      "reversed": "Reversed"
+    },
+    "type": {
+      "manual": "Manual",
+      "reversal": "Reversal",
+      "inventory": "Inventory",
+      "payroll": "Payroll",
+      "advance": "Advance"
+    },
+    "filters": {
+      "status": "Entry status",
+      "all": "All",
+      "type": "Type",
+      "allTypes": "All types",
+      "account": "Account",
+      "allAccounts": "All accounts",
+      "from": "From",
+      "to": "To"
+    },
+    "columns": {
+      "number": "Number",
+      "date": "Date",
+      "description": "Description",
+      "type": "Type",
+      "amount": "Amount",
+      "status": "Status",
+      "account": "Account"
+    },
+    "empty": {
+      "title": "No entries yet",
+      "description": "Record your first entry — it starts as a draft."
+    },
+    "fields": {
+      "date": "Entry date",
+      "description": "Description",
+      "account": "Account (line {{number}})",
+      "debit": "Debit",
+      "credit": "Credit",
+      "branch": "Branch",
+      "lineNote": "Line note"
+    },
+    "form": {
+      "newTitle": "New journal entry",
+      "editTitle": "Edit {{number}}",
+      "description": "Saved as a draft. Debit and credit must be equal.",
+      "saveDraft": "Save draft",
+      "created": "Draft {{number}} saved.",
+      "updated": "{{number}} saved.",
+      "rejectedTitle": "Sent back with this note:",
+      "lines_one": "{{count}} line",
+      "lines_other": "{{count}} lines",
+      "linesHint": "One amount per line — debit or credit.",
+      "noBranch": "No branch",
+      "removeLine": "Remove line {{number}}",
+      "addLine": "Add line",
+      "errors": {
+        "dateRequired": "Enter the entry date.",
+        "dateInvalid": "Enter a real date.",
+        "minLines": "An entry needs at least 2 lines.",
+        "maxLines": "At most 200 lines.",
+        "accountRequired": "Choose an account.",
+        "amountInvalid": "Enter a number (up to 4 decimals).",
+        "bothSides": "Use debit or credit, not both.",
+        "amountRequired": "Enter a debit or a credit above zero.",
+        "unbalanced": "Debit and credit must be equal.",
+        "tooLong": "That's too long."
+      }
+    },
+    "balance": {
+      "debit": "Total debit",
+      "credit": "Total credit",
+      "difference": "Difference",
+      "balanced": "Balanced",
+      "empty": "Enter the amounts"
+    },
+    "actions": {
+      "submit": "Submit for approval",
+      "edit": "Edit",
+      "delete": "Delete",
+      "approve": "Approve",
+      "reject": "Send back",
+      "reverse": "Reverse"
+    },
+    "dialogs": {
+      "submit": {
+        "title": "Submit {{number}} for approval?",
+        "description": "It can't be edited while it waits.",
+        "confirm": "Submit",
+        "success": "{{number}} is waiting for approval."
+      },
+      "approve": {
+        "title": "Approve {{number}}?",
+        "description": "It will be posted and change the balances. Posted entries are never edited.",
+        "confirm": "Approve and post",
+        "success": "{{number}} is posted."
+      },
+      "reject": {
+        "title": "Send {{number}} back?",
+        "description": "It goes back to draft with your note.",
+        "confirm": "Send back",
+        "success": "{{number}} is back to draft.",
+        "reason": "What should be fixed?"
+      },
+      "reverse": {
+        "title": "Reverse {{number}}?",
+        "description": "A new entry with the opposite amounts cancels it. Both stay in the books.",
+        "confirm": "Reverse",
+        "success": "Reversal {{number}} posted.",
+        "reason": "Why reverse it?",
+        "date": "Reversal date",
+        "dateHint": "Today unless you choose another day in an open period."
+      },
+      "delete": {
+        "title": "Delete draft {{number}}?",
+        "description": "A draft has no effect on the accounts. This can't be undone.",
+        "confirm": "Delete draft",
+        "success": "Draft {{number}} deleted."
+      }
+    },
+    "detail": {
+      "back": "Journal entries",
+      "tabsLabel": "Entry sections",
+      "tabs": {
+        "lines": "Lines",
+        "history": "History"
+      },
+      "selfApprovalTitle": "Someone else must approve this entry",
+      "selfApprovalDescription": "You wrote it, and approving your own entries is turned off.",
+      "rejectedTitle": "Sent back with this note:",
+      "reversedTitle": "This entry was reversed",
+      "reversesTitle": "This entry reverses another",
+      "open": "Open",
+      "totals": "Totals",
+      "automaticTitle": "Made automatically by a stock movement",
+      "automaticDescription": "To correct it, reverse the movement in the stock ledger — its entry reverses itself, so stock and accounts stay matched.",
+      "toMovements": "Open that day's movements",
+      "automatic": {
+        "payroll": {
+          "title": "Automatic entry from a payroll run",
+          "description": "Created when the month's payroll was approved. It can't be reversed from here."
+        },
+        "advance": {
+          "title": "Automatic entry from an employee advance",
+          "description": "Created when an advance was paid out or repaid. It can't be reversed from here."
+        }
+      }
+    },
+    "history": {
+      "created": "Created",
+      "submitted": "Submitted for approval",
+      "rejected": "Sent back",
+      "approved": "Approved and posted",
+      "posted": "Posted",
+      "reversed": "Reversed"
+    }
+  },
+  "reports": {
+    "from": "From",
+    "to": "To",
+    "branch": "Branch",
+    "allBranches": "All branches",
+    "errors": {
+      "INVALID_DATE_RANGE": "\"From\" must be before \"To\".",
+      "INVALID_DATE": "One of the dates isn't real."
+    }
+  },
+  "ledger": {
+    "title": "General ledger",
+    "description": "Every posted line on one account, in date order, with the balance after each line.",
+    "account": "Account",
+    "pickTitle": "Choose an account",
+    "pickDescription": "Any account — a group shows everything under it.",
+    "normal": {
+      "debit": "Debit balance",
+      "credit": "Credit balance"
+    },
+    "withSubAccounts": "Includes the accounts under it",
+    "opening": "Opening balance",
+    "debit": "Debit",
+    "credit": "Credit",
+    "closing": "Closing balance",
+    "empty": "Nothing posted on this account in these dates.",
+    "columns": {
+      "date": "Date",
+      "entry": "Entry",
+      "account": "Account",
+      "description": "Description",
+      "balance": "Balance"
+    }
+  },
+  "trial": {
+    "title": "Trial balance",
+    "description": "Every account's balance. Debit must equal credit.",
+    "hideZero": "Hide zero",
+    "mainOnly": "Main accounts only",
+    "balanced": "Balanced — from {{from}} to {{to}}.",
+    "beginning": "the beginning",
+    "unbalancedTitle": "Not balanced: off by {{difference}}",
+    "unbalancedDescription": "This shouldn't happen. Please tell support.",
+    "empty": "No accounts to show.",
+    "columns": {
+      "account": "Account",
+      "opening": "Opening",
+      "period": "Movement",
+      "closing": "Closing",
+      "debit": "Debit",
+      "credit": "Credit"
+    },
+    "totals": "Totals"
+  }
+}

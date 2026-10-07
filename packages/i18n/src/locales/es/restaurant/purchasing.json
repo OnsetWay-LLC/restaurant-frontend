@@ -1,0 +1,131 @@
+{
+  "common": {
+    "save": "Guardar cambios",
+    "cancel": "Cancelar",
+    "saving": "Guardando…",
+    "actions": "Acciones",
+    "actionsFor": "Acciones de {{name}}"
+  },
+  "suppliers": {
+    "title": "Proveedores",
+    "description": "A quién le compras. Cada proveedor tiene su propia cuenta por pagar, así su estado de cuenta está siempre al día.",
+    "add": "Nuevo proveedor",
+    "search": "Busca por nombre, número, teléfono o número fiscal",
+    "filters": {
+      "status": "Estado del proveedor",
+      "all": "Todos"
+    },
+    "status": {
+      "active": "Activo",
+      "inactive": "Detenido",
+      "blacklisted": "Bloqueado"
+    },
+    "columns": {
+      "name": "Proveedor",
+      "contact": "Contacto",
+      "terms": "Plazo de pago",
+      "account": "Cuenta por pagar",
+      "status": "Estado"
+    },
+    "terms_zero": "Contado",
+    "terms_one": "{{count}} día",
+    "terms_other": "{{count}} días",
+    "accountPending": "Se crea con la primera recepción",
+    "statement": "Estado de cuenta",
+    "empty": {
+      "title": "Aún no hay proveedores",
+      "description": "Añade los proveedores a los que compras y elígelos al recibir mercancía."
+    },
+    "actions": {
+      "open": "Abrir",
+      "edit": "Editar"
+    },
+    "statusActions": {
+      "activate": {
+        "menu": "Reactivar",
+        "title": "¿Reactivar a {{name}}?",
+        "description": "Se puede volver a elegir en las recepciones.",
+        "confirm": "Reactivar",
+        "success": "{{name}} vuelve a estar activo."
+      },
+      "deactivate": {
+        "menu": "Detener",
+        "title": "¿Detener a {{name}}?",
+        "description": "No se puede elegir en recepciones nuevas. Su historial y estado de cuenta se mantienen.",
+        "confirm": "Detener proveedor",
+        "success": "{{name}} detenido."
+      },
+      "blacklist": {
+        "menu": "Bloquear",
+        "title": "¿Bloquear a {{name}}?",
+        "description": "Nadie podrá recibir de este proveedor. Se mostrará el motivo a quien lo intente.",
+        "confirm": "Bloquear",
+        "success": "{{name}} bloqueado.",
+        "reason": "Motivo",
+        "reasonHint": "Al menos 3 caracteres; p. ej. problemas de calidad repetidos."
+      }
+    },
+    "fields": {
+      "name": "Nombre",
+      "code": "Número de proveedor",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "taxNo": "Número fiscal",
+      "paymentTerms": "Plazo de pago",
+      "category": "Categoría"
+    },
+    "form": {
+      "createTitle": "Nuevo proveedor",
+      "editTitle": "Editar {{name}}",
+      "description": "Solo el nombre es obligatorio.",
+      "create": "Añadir proveedor",
+      "namePlaceholder": "p. ej. Verduras Frescas S.A.",
+      "taxHint": "No se repite entre proveedores.",
+      "termsHint": "Días para pagar; 0 = contado.",
+      "categoryPlaceholder": "p. ej. Frutas y verduras",
+      "accountTitle": "Se le crea una cuenta por pagar",
+      "accountDescription": "Bajo «Proveedores» en el plan de cuentas. Su libro mayor es el estado de cuenta del proveedor.",
+      "saved": "{{name}} guardado.",
+      "created": "{{name}} añadido.",
+      "errors": {
+        "nameRequired": "Escribe el nombre del proveedor.",
+        "tooLong": "Es demasiado largo.",
+        "phoneInvalid": "Usa solo dígitos, espacios, + ( ) o -.",
+        "emailInvalid": "Escribe un correo válido.",
+        "termsInvalid": "Escribe un número entero de días de 0 a 365."
+      }
+    }
+  },
+  "detail": {
+    "back": "Proveedores",
+    "tabsLabel": "Secciones del proveedor",
+    "tabs": {
+      "overview": "Resumen"
+    },
+    "receive": "Registrar recepción",
+    "since": "Proveedor desde",
+    "blacklisted": {
+      "title": "Este proveedor está bloqueado",
+      "description": "Motivo: {{reason}}. No se puede recibir de él hasta que se reactive."
+    },
+    "inactive": {
+      "title": "Este proveedor está detenido",
+      "description": "No se puede elegir en recepciones nuevas. Reactívalo para volver a comprarle."
+    },
+    "statement": {
+      "title": "Estado de cuenta del proveedor",
+      "description": "Cada recepción y pago en {{account}}, con el saldo acumulado.",
+      "pending": "La cuenta del proveedor se crea con su primera recepción una vez configurada la contabilidad.",
+      "open": "Abrir estado de cuenta"
+    },
+    "info": {
+      "title": "Detalles",
+      "description": "Datos de contacto y fiscales."
+    }
+  },
+  "picker": {
+    "placeholder": "Buscar proveedores",
+    "loading": "Buscando…",
+    "empty": "Ningún proveedor activo coincide"
+  }
+}

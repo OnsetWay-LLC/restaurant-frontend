@@ -1,0 +1,472 @@
+{
+  "common": {
+    "cancel": "取消",
+    "save": "保存",
+    "saving": "正在保存…",
+    "noMatches": "没有结果"
+  },
+  "accounts": {
+    "title": "会计科目表",
+    "description": "所有科目都归在五个一级科目之下。只能在末级科目记账。",
+    "search": "按编码或名称搜索",
+    "showInactive": "显示已停用",
+    "noMatches": "没有匹配的科目",
+    "group": "上级科目",
+    "inactive": "已停用",
+    "actionsFor": "{{account}} 的操作",
+    "expand": "展开 {{account}} 下的科目",
+    "collapse": "收起 {{account}} 下的科目",
+    "pick": "选择科目",
+    "types": {
+      "asset": "资产",
+      "liability": "负债",
+      "equity": "所有者权益",
+      "revenue": "收入",
+      "expense": "费用"
+    },
+    "typesPlural": {
+      "asset": "资产",
+      "liability": "负债",
+      "equity": "所有者权益",
+      "revenue": "收入",
+      "expense": "费用"
+    },
+    "unmapped": {
+      "title_other": "有 {{count}} 个系统科目未关联",
+      "description": "需要这些科目的自动分录在关联前都会失败。",
+      "action": "关联科目"
+    },
+    "actions": {
+      "add": "在其下添加科目",
+      "rename": "重命名",
+      "editOrDisable": "重命名或停用",
+      "editOrEnable": "重命名或启用"
+    },
+    "fields": {
+      "name": "科目名称",
+      "code": "编码",
+      "active": "使用中"
+    },
+    "form": {
+      "newTitle": "新科目",
+      "editTitle": "编辑 {{account}}",
+      "newDescription": "沿用上级科目的类别。",
+      "editDescription": "只能修改名称和是否启用。",
+      "create": "添加科目",
+      "save": "保存更改",
+      "created": "已添加 {{account}}。",
+      "updated": "已保存 {{name}}。",
+      "thisAccount": "当前科目",
+      "under": "上级",
+      "becomesGroup": "{{name}} 将变为上级科目——之后在其下级科目记账。",
+      "codeHint": "已为你推荐。仅限数字，以 {{prefix}} 开头。留空则使用下一个可用编码。",
+      "systemLocked": "一级科目：只能重命名。",
+      "activeOn": "可用于新分录。",
+      "activeOff": "已停用：保留在报表中，不能用于新分录。",
+      "errors": {
+        "nameRequired": "请输入名称。",
+        "tooLong": "内容太长。",
+        "codeDigits": "只能输入数字。"
+      }
+    }
+  },
+  "setup": {
+    "title": "设置会计",
+    "description": "两个简单步骤，只需一次。",
+    "done": "已完成：",
+    "todo": "待完成：",
+    "chart": {
+      "title": "会计科目表",
+      "template": "餐厅预设科目表",
+      "templateHint": "27 个科目，系统科目已全部关联。之后仍可修改。",
+      "empty": "从空白开始",
+      "emptyHint": "仅包含 5 个一级科目。其余科目和系统科目关联由你自行完成。",
+      "create": "创建科目表",
+      "done": "已创建会计科目表。",
+      "noPermission": "请联系有权配置会计科目表的人。",
+      "pickFirst": "请选择其中一项以继续。",
+      "confirm": {
+        "action": "创建科目表",
+        "once": "无法撤销：科目表只创建一次。",
+        "template": {
+          "title": "创建现成的科目表？",
+          "description": "将添加 27 个餐厅科目，所有系统科目都已关联。"
+        },
+        "empty": {
+          "title": "自建科目表？",
+          "description": "只添加 5 个一级科目。在自动分录生效前，你需要自行添加其余科目并关联系统科目。"
+        }
+      }
+    },
+    "preview": {
+      "assets": {
+        "title": "1 资产",
+        "accounts": "现金、银行、存货、在途物资"
+      },
+      "liabilities": {
+        "title": "2 负债",
+        "accounts": "应付供应商、应交销售税"
+      },
+      "equity": {
+        "title": "3 所有者权益",
+        "accounts": "实收资本、留存收益、期初余额"
+      },
+      "revenue": {
+        "title": "4 收入",
+        "accounts": "销售收入"
+      },
+      "expenses": {
+        "title": "5 费用",
+        "accounts": "销售成本、损耗、库存差异、工资、租金"
+      }
+    },
+    "year": {
+      "title": "会计年度",
+      "startMonth": "年度起始月份",
+      "lockTitle": "保存后不能再修改",
+      "lockDescription": "保存时会生成本年度的 12 个月份。",
+      "save": "保存会计年度",
+      "done": "已保存会计年度——现在可以录入分录了。",
+      "noPermission": "请联系有权配置会计设置的人。"
+    }
+  },
+  "settings": {
+    "selfApproval": {
+      "title": "允许审批自己的分录",
+      "on": "录入人可以审批自己的分录（适合小团队）。",
+      "off": "每笔分录必须由他人审批。"
+    },
+    "startMonth": "年度起始",
+    "startMonthLocked": "期间生成后即固定。",
+    "startMonthNotSet": "尚未设置。",
+    "grace": "月份调整期",
+    "graceValue_other": "{{count}} 个月",
+    "graceHint": "月份结束后的期限，之后永久锁定。",
+    "saved": "会计设置已保存。"
+  },
+  "mappings": {
+    "title": "系统科目",
+    "description": "自动分录（存货、销售成本、损耗……）记入哪些科目。修改只影响之后的分录。",
+    "unmappedCount_other": "{{count}} 个未关联",
+    "allMapped": "已全部关联",
+    "notMapped": "未关联",
+    "defaultAccount": "科目",
+    "pickAccount": "选择科目",
+    "branchOverrides": "门店科目",
+    "unknownBranch": "未知门店",
+    "removeOverride": "移除 {{branch}} 的科目",
+    "overrideRemoved": "{{branch}} 已恢复使用主科目。",
+    "pickBranch": "门店",
+    "overrideSaved": "{{branch}} 现在使用自己的科目。",
+    "addOverride": "为某门店使用其他科目",
+    "saved": "{{key}}：{{account}}。",
+    "keys": {
+      "inventory": {
+        "title": "存货",
+        "description": "现有库存的价值。"
+      },
+      "inventory_in_transit": {
+        "title": "在途物资",
+        "description": "在仓库之间运输中的库存。"
+      },
+      "accounts_payable": {
+        "title": "应付供应商",
+        "description": "因到货欠供应商的款项。"
+      },
+      "cogs": {
+        "title": "销售成本",
+        "description": "已使用或售出部分的成本。"
+      },
+      "waste_expense": {
+        "title": "损耗",
+        "description": "报废库存的成本。"
+      },
+      "inventory_adjustment": {
+        "title": "库存差异",
+        "description": "盘点和调整中的盘盈盘亏。"
+      },
+      "opening_balances": {
+        "title": "期初余额",
+        "description": "期初余额的对方科目。"
+      },
+      "retained_earnings": {
+        "title": "留存收益",
+        "description": "结转到新年度的利润。"
+      },
+      "salaries_expense": {
+        "title": "工资",
+        "description": "每月工资成本：应发工资加公司承担的社保。"
+      },
+      "social_security_payable": {
+        "title": "应付社保",
+        "description": "应缴社保机构的员工与公司部分。"
+      },
+      "salaries_payable": {
+        "title": "应付工资",
+        "description": "审批后应付给员工的实发工资。"
+      },
+      "employee_advances": {
+        "title": "员工借支",
+        "description": "已借给员工且尚未归还的款项。"
+      }
+    }
+  },
+  "periods": {
+    "title": "会计年度与期间",
+    "description": "每个月是一个期间。期间结束后 2 个月内仍可记账，之后永久锁定。",
+    "state": {
+      "open": "开放",
+      "closed": "已关闭",
+      "locked": "已锁定"
+    },
+    "notConfigured": {
+      "title": "尚未设置会计年度",
+      "description": "录入分录前请先选择年度起始月份。",
+      "action": "去设置"
+    },
+    "year": "{{year}} 会计年度",
+    "previousYear": "上一年度",
+    "nextYear": "下一年度",
+    "emptyTitle": "本年度没有期间",
+    "emptyDescription": "本年度有分录记账后会出现期间。",
+    "number": "第 {{number}} 期",
+    "current": "· 当前",
+    "lockedSince": "自 {{date}} 起锁定",
+    "editableUntil": "{{date}} 前可记账",
+    "reopenedBecause": "已重新开放：{{reason}}",
+    "close": {
+      "action": "关闭",
+      "title": "关闭 {{month}}？",
+      "description": "此月份将不能再记账。{{date}} 前可以重新开放。",
+      "confirm": "关闭期间",
+      "success": "{{month}} 已关闭。",
+      "pending_other": "请先处理这 {{count}} 笔分录："
+    },
+    "reopen": {
+      "action": "重新开放",
+      "title": "重新开放 {{month}}？",
+      "description": "在 {{date}} 前可以再次记账。",
+      "confirm": "重新开放",
+      "success": "{{month}} 已重新开放。",
+      "reason": "为什么要重新开放？"
+    }
+  },
+  "entries": {
+    "title": "会计分录",
+    "description": "草稿 → 审批 → 已过账。已过账的分录永不修改——需要冲销。",
+    "add": "新分录",
+    "search": "按编号或摘要搜索",
+    "status": {
+      "draft": "草稿",
+      "pending_approval": "待审批",
+      "posted": "已过账",
+      "reversed": "已冲销"
+    },
+    "type": {
+      "manual": "手工",
+      "reversal": "冲销",
+      "inventory": "库存",
+      "payroll": "工资",
+      "advance": "借支"
+    },
+    "filters": {
+      "status": "分录状态",
+      "all": "全部",
+      "type": "类型",
+      "allTypes": "全部类型",
+      "account": "科目",
+      "allAccounts": "全部科目",
+      "from": "从",
+      "to": "至"
+    },
+    "columns": {
+      "number": "编号",
+      "date": "日期",
+      "description": "摘要",
+      "type": "类型",
+      "amount": "金额",
+      "status": "状态",
+      "account": "科目"
+    },
+    "empty": {
+      "title": "还没有分录",
+      "description": "录入第一笔分录——它会先保存为草稿。"
+    },
+    "fields": {
+      "date": "分录日期",
+      "description": "摘要",
+      "account": "科目（第 {{number}} 行）",
+      "debit": "借方",
+      "credit": "贷方",
+      "branch": "门店",
+      "lineNote": "行备注"
+    },
+    "form": {
+      "newTitle": "新会计分录",
+      "editTitle": "编辑 {{number}}",
+      "description": "保存为草稿。借贷必须相等。",
+      "saveDraft": "保存草稿",
+      "created": "草稿 {{number}} 已保存。",
+      "updated": "{{number}} 已保存。",
+      "rejectedTitle": "被退回，备注如下：",
+      "lines_other": "{{count}} 行",
+      "linesHint": "每行一个金额——借方或贷方。",
+      "noBranch": "不指定门店",
+      "removeLine": "删除第 {{number}} 行",
+      "addLine": "添加行",
+      "errors": {
+        "dateRequired": "请输入分录日期。",
+        "dateInvalid": "请输入有效日期。",
+        "minLines": "分录至少需要 2 行。",
+        "maxLines": "最多 200 行。",
+        "accountRequired": "请选择科目。",
+        "amountInvalid": "请输入数字（最多 4 位小数）。",
+        "bothSides": "借方或贷方只能填一个。",
+        "amountRequired": "请输入大于零的借方或贷方金额。",
+        "unbalanced": "借贷必须相等。",
+        "tooLong": "内容太长。"
+      }
+    },
+    "balance": {
+      "debit": "借方合计",
+      "credit": "贷方合计",
+      "difference": "差额",
+      "balanced": "已平衡",
+      "empty": "请输入金额"
+    },
+    "actions": {
+      "submit": "提交审批",
+      "edit": "编辑",
+      "delete": "删除",
+      "approve": "审批通过",
+      "reject": "退回",
+      "reverse": "冲销"
+    },
+    "dialogs": {
+      "submit": {
+        "title": "提交 {{number}} 审批？",
+        "description": "等待审批期间不能编辑。",
+        "confirm": "提交",
+        "success": "{{number}} 正在等待审批。"
+      },
+      "approve": {
+        "title": "审批通过 {{number}}？",
+        "description": "将过账并改变余额。已过账分录永不修改。",
+        "confirm": "审批并过账",
+        "success": "{{number}} 已过账。"
+      },
+      "reject": {
+        "title": "退回 {{number}}？",
+        "description": "将带着你的备注退回草稿。",
+        "confirm": "退回",
+        "success": "{{number}} 已退回草稿。",
+        "reason": "需要修改什么？"
+      },
+      "reverse": {
+        "title": "冲销 {{number}}？",
+        "description": "生成一笔金额相反的新分录将其抵消。两笔都会保留在账簿中。",
+        "confirm": "冲销",
+        "success": "冲销分录 {{number}} 已过账。",
+        "reason": "冲销原因",
+        "date": "冲销日期",
+        "dateHint": "默认今天，也可以选择开放期间内的其他日期。"
+      },
+      "delete": {
+        "title": "删除草稿 {{number}}？",
+        "description": "草稿不影响科目余额。删除后无法恢复。",
+        "confirm": "删除草稿",
+        "success": "草稿 {{number}} 已删除。"
+      }
+    },
+    "detail": {
+      "back": "会计分录",
+      "tabsLabel": "分录信息",
+      "tabs": {
+        "lines": "分录行",
+        "history": "记录"
+      },
+      "selfApprovalTitle": "此分录需由他人审批",
+      "selfApprovalDescription": "这是你录入的分录，且未开启自我审批。",
+      "rejectedTitle": "被退回，备注如下：",
+      "reversedTitle": "此分录已被冲销",
+      "reversesTitle": "此分录冲销了另一笔分录",
+      "open": "打开",
+      "totals": "合计",
+      "automaticTitle": "由库存变动自动生成",
+      "automaticDescription": "如需更正，请在库存流水中冲销该变动——其分录会自动冲销，库存和账务保持一致。",
+      "toMovements": "打开当天的库存变动",
+      "automatic": {
+        "payroll": {
+          "title": "工资单自动生成的分录",
+          "description": "在当月工资审批时生成，无法在此冲销。"
+        },
+        "advance": {
+          "title": "员工借支自动生成的分录",
+          "description": "在借支发放或归还时生成，无法在此冲销。"
+        }
+      }
+    },
+    "history": {
+      "created": "已创建",
+      "submitted": "已提交审批",
+      "rejected": "已退回",
+      "approved": "已审批并过账",
+      "posted": "已过账",
+      "reversed": "已冲销"
+    }
+  },
+  "reports": {
+    "from": "从",
+    "to": "至",
+    "branch": "门店",
+    "allBranches": "全部门店",
+    "errors": {
+      "INVALID_DATE_RANGE": "“从”必须早于“至”。",
+      "INVALID_DATE": "其中一个日期无效。"
+    }
+  },
+  "ledger": {
+    "title": "总账",
+    "description": "某科目所有已过账的行，按日期排列，并显示每行后的余额。",
+    "account": "科目",
+    "pickTitle": "选择科目",
+    "pickDescription": "任意科目——上级科目会显示其下所有科目的发生额。",
+    "normal": {
+      "debit": "借方余额",
+      "credit": "贷方余额"
+    },
+    "withSubAccounts": "包含下级科目",
+    "opening": "期初余额",
+    "debit": "借方",
+    "credit": "贷方",
+    "closing": "期末余额",
+    "empty": "这些日期内该科目没有过账记录。",
+    "columns": {
+      "date": "日期",
+      "entry": "分录",
+      "account": "科目",
+      "description": "摘要",
+      "balance": "余额"
+    }
+  },
+  "trial": {
+    "title": "试算平衡表",
+    "description": "所有科目的余额。借方必须等于贷方。",
+    "hideZero": "隐藏零值",
+    "mainOnly": "只看一、二级科目",
+    "balanced": "已平衡——{{from}} 至 {{to}}。",
+    "beginning": "最早",
+    "unbalancedTitle": "不平衡：差额 {{difference}}",
+    "unbalancedDescription": "这本不应发生，请联系客服。",
+    "empty": "没有可显示的科目。",
+    "columns": {
+      "account": "科目",
+      "opening": "期初",
+      "period": "本期发生",
+      "closing": "期末",
+      "debit": "借方",
+      "credit": "贷方"
+    },
+    "totals": "合计"
+  }
+}

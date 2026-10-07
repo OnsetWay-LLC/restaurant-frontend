@@ -1,0 +1,477 @@
+{
+  "common": {
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "noMatches": "Sonuç yok"
+  },
+  "accounts": {
+    "title": "Hesap planı",
+    "description": "Beş ana hesabın altındaki tüm hesaplar. Kayıt yalnızca son seviyeye yapılır.",
+    "search": "Kod veya adla ara",
+    "showInactive": "Kapalıları göster",
+    "noMatches": "Eşleşen hesap yok",
+    "group": "Grup",
+    "inactive": "Kapalı",
+    "actionsFor": "{{account}} için işlemler",
+    "expand": "{{account}} altındaki hesapları göster",
+    "collapse": "{{account}} altındaki hesapları gizle",
+    "pick": "Hesap seç",
+    "types": {
+      "asset": "Varlık",
+      "liability": "Yükümlülük",
+      "equity": "Özkaynak",
+      "revenue": "Gelir",
+      "expense": "Gider"
+    },
+    "typesPlural": {
+      "asset": "Varlıklar",
+      "liability": "Yükümlülükler",
+      "equity": "Özkaynaklar",
+      "revenue": "Gelirler",
+      "expense": "Giderler"
+    },
+    "unmapped": {
+      "title_one": "{{count}} sistem hesabı bağlı değil",
+      "title_other": "{{count}} sistem hesabı bağlı değil",
+      "description": "Bunlara ihtiyaç duyan otomatik kayıtlar, bağlayana kadar başarısız olur.",
+      "action": "Hesapları bağla"
+    },
+    "actions": {
+      "add": "Altına hesap ekle",
+      "rename": "Yeniden adlandır",
+      "editOrDisable": "Yeniden adlandır veya kapat",
+      "editOrEnable": "Yeniden adlandır veya aç"
+    },
+    "fields": {
+      "name": "Hesap adı",
+      "code": "Kod",
+      "active": "Kullanımda"
+    },
+    "form": {
+      "newTitle": "Yeni hesap",
+      "editTitle": "{{account}} düzenle",
+      "newDescription": "Üst hesabının türünü alır.",
+      "editDescription": "Yalnızca ad ve kullanım durumu değişebilir.",
+      "create": "Hesap ekle",
+      "save": "Değişiklikleri kaydet",
+      "created": "{{account}} eklendi.",
+      "updated": "{{name}} kaydedildi.",
+      "thisAccount": "Bu hesap",
+      "under": "Altında",
+      "becomesGroup": "{{name}} bir gruba dönüşecek — kayıtlar altındaki hesaplara yapılacak.",
+      "codeHint": "Önerildi. Yalnızca rakam, {{prefix}} ile başlar. Boş = sıradaki boş kod.",
+      "systemLocked": "Ana hesap: yalnızca yeniden adlandırılabilir.",
+      "activeOn": "Yeni kayıtlarda kullanılabilir.",
+      "activeOff": "Kapalı: raporlarda kalır, yeni kayıtlarda kullanılmaz.",
+      "errors": {
+        "nameRequired": "Bir ad girin.",
+        "tooLong": "Bu çok uzun.",
+        "codeDigits": "Yalnızca rakam."
+      }
+    }
+  },
+  "setup": {
+    "title": "Muhasebeyi kur",
+    "description": "Bir kereye mahsus iki hızlı adım.",
+    "done": "Tamam:",
+    "todo": "Yapılacak:",
+    "chart": {
+      "title": "Hesap planı",
+      "template": "Restoranlar için hazır",
+      "templateHint": "27 hesap ve tüm sistem hesapları bağlı. Sonradan değiştirebilirsin.",
+      "empty": "Boş başla",
+      "emptyHint": "Yalnızca 5 ana hesap. Kalanını ve sistem hesaplarının bağlantısını sen yaparsın.",
+      "create": "Planı oluştur",
+      "done": "Hesap planı oluşturuldu.",
+      "noPermission": "Hesap planını yapılandırabilen birinden iste.",
+      "pickFirst": "Devam etmek için iki seçenekten birini seçin.",
+      "confirm": {
+        "action": "Hesap planını oluştur",
+        "once": "Geri alınamaz: hesap planı bir kez oluşturulur.",
+        "template": {
+          "title": "Hazır hesap planı oluşturulsun mu?",
+          "description": "Restoranlar için 27 hesap eklenir, tüm sistem hesapları bağlanmış olarak."
+        },
+        "empty": {
+          "title": "Kendi hesap planınızı mı kuracaksınız?",
+          "description": "Yalnızca 5 ana hesap eklenir. Otomatik kayıtlar çalışmadan önce kalanları ekler ve sistem hesaplarını kendiniz bağlarsınız."
+        }
+      }
+    },
+    "preview": {
+      "assets": {
+        "title": "1 Varlıklar",
+        "accounts": "Kasa, banka, stok, yoldaki mallar"
+      },
+      "liabilities": {
+        "title": "2 Yükümlülükler",
+        "accounts": "Tedarikçiler, ödenecek satış vergisi"
+      },
+      "equity": {
+        "title": "3 Özkaynaklar",
+        "accounts": "Sermaye, geçmiş yıl kârları, açılış bakiyeleri"
+      },
+      "revenue": {
+        "title": "4 Gelirler",
+        "accounts": "Satışlar"
+      },
+      "expenses": {
+        "title": "5 Giderler",
+        "accounts": "Satışların maliyeti, fire, stok farkları, maaşlar, kira"
+      }
+    },
+    "year": {
+      "title": "Mali yıl",
+      "startMonth": "Yılın başladığı ay",
+      "lockTitle": "Bu sonradan değiştirilemez",
+      "lockDescription": "Kaydedince bu yılın 12 ayı oluşturulur.",
+      "save": "Mali yılı kaydet",
+      "done": "Mali yıl kaydedildi — artık kayıt girebilirsin.",
+      "noPermission": "Muhasebe ayarlarını yapılandırabilen birinden iste."
+    }
+  },
+  "settings": {
+    "selfApproval": {
+      "title": "Kendi kayıtlarını onaylama",
+      "on": "Kaydı yazan onaylayabilir (küçük ekipler).",
+      "off": "Her kaydı başka biri onaylamalı."
+    },
+    "startMonth": "Yılın başlangıcı",
+    "startMonthLocked": "Dönemler oluştuğundan beri sabit.",
+    "startMonthNotSet": "Henüz belirlenmedi.",
+    "grace": "Bir ayı düzeltme süresi",
+    "graceValue_one": "{{count}} ay",
+    "graceValue_other": "{{count}} ay",
+    "graceHint": "Ay bittikten sonra; ardından kalıcı olarak kilitlenir.",
+    "saved": "Muhasebe ayarları kaydedildi."
+  },
+  "mappings": {
+    "title": "Sistem hesapları",
+    "description": "Otomatik kayıtların (stok, satışların maliyeti, fire…) nereye işlendiği. Değişiklikler sonraki kayıtlara uygulanır.",
+    "unmappedCount_one": "{{count}} bağlı değil",
+    "unmappedCount_other": "{{count}} bağlı değil",
+    "allMapped": "Hepsi bağlı",
+    "notMapped": "Bağlı değil",
+    "defaultAccount": "Hesap",
+    "pickAccount": "Hesap seç",
+    "branchOverrides": "Şube hesapları",
+    "unknownBranch": "Bilinmeyen şube",
+    "removeOverride": "{{branch}} hesabını kaldır",
+    "overrideRemoved": "{{branch}} yeniden ana hesabı kullanıyor.",
+    "pickBranch": "Şube",
+    "overrideSaved": "{{branch}} artık kendi hesabını kullanıyor.",
+    "addOverride": "Bir şube için başka hesap",
+    "saved": "{{key}}: {{account}}.",
+    "keys": {
+      "inventory": {
+        "title": "Stok",
+        "description": "Elindeki stokun değeri."
+      },
+      "inventory_in_transit": {
+        "title": "Yoldaki mallar",
+        "description": "Depolar arasında yoldaki stok."
+      },
+      "accounts_payable": {
+        "title": "Tedarikçilere borçlar",
+        "description": "Teslimatlar için tedarikçilere borcun."
+      },
+      "cogs": {
+        "title": "Satışların maliyeti",
+        "description": "Kullanılan veya satılanın maliyeti."
+      },
+      "waste_expense": {
+        "title": "Fire",
+        "description": "Atılan stokun maliyeti."
+      },
+      "inventory_adjustment": {
+        "title": "Stok farkları",
+        "description": "Sayım ve düzeltmelerdeki fazla ve eksikler."
+      },
+      "opening_balances": {
+        "title": "Açılış bakiyeleri",
+        "description": "Başlangıç bakiyelerinin karşı tarafı."
+      },
+      "retained_earnings": {
+        "title": "Geçmiş yıl kârları",
+        "description": "Yeni yıla devreden kâr."
+      },
+      "salaries_expense": {
+        "title": "Maaşlar",
+        "description": "Aylık bordro maliyeti: brüt ücret artı işveren SGK payı."
+      },
+      "social_security_payable": {
+        "title": "Ödenecek SGK",
+        "description": "Çalışan ve işveren payından kuruma borçlu olunan tutar."
+      },
+      "salaries_payable": {
+        "title": "Ödenecek maaşlar",
+        "description": "Onaydan sonra çalışanlara borçlu olunan net ücret."
+      },
+      "employee_advances": {
+        "title": "Personel avansları",
+        "description": "Çalışanlara verilen ve henüz geri ödenmemiş avanslar."
+      }
+    }
+  },
+  "periods": {
+    "title": "Mali yıl ve dönemler",
+    "description": "Her ay bir dönemdir. Bitişinden 2 ay sonrasına kadar kayıt yapılabilir; sonra kalıcı olarak kilitlenir.",
+    "state": {
+      "open": "Açık",
+      "closed": "Kapalı",
+      "locked": "Kilitli"
+    },
+    "notConfigured": {
+      "title": "Mali yıl kurulmadı",
+      "description": "Kayıt girmeden önce yılın başladığı ayı seç.",
+      "action": "Kur"
+    },
+    "year": "{{year}} mali yılı",
+    "previousYear": "Önceki yıl",
+    "nextYear": "Sonraki yıl",
+    "emptyTitle": "Bu yıl dönem yok",
+    "emptyDescription": "Bu yıla kayıt yapıldığında dönemler görünür.",
+    "number": "Dönem {{number}}",
+    "current": "· şu an",
+    "lockedSince": "{{date}} tarihinden beri kilitli",
+    "editableUntil": "{{date}} tarihine kadar kayıt yapılabilir",
+    "reopenedBecause": "Yeniden açıldı: {{reason}}",
+    "close": {
+      "action": "Kapat",
+      "title": "{{month}} kapatılsın mı?",
+      "description": "Bu aya artık kayıt yapılamaz. {{date}} tarihine kadar yeniden açılabilir.",
+      "confirm": "Dönemi kapat",
+      "success": "{{month}} kapatıldı.",
+      "pending_one": "Önce bu kaydı tamamla:",
+      "pending_other": "Önce bu {{count}} kaydı tamamla:"
+    },
+    "reopen": {
+      "action": "Yeniden aç",
+      "title": "{{month}} yeniden açılsın mı?",
+      "description": "{{date}} tarihine kadar yeniden kayıt yapılabilir.",
+      "confirm": "Yeniden aç",
+      "success": "{{month}} yeniden açık.",
+      "reason": "Neden yeniden açılıyor?"
+    }
+  },
+  "entries": {
+    "title": "Yevmiye kayıtları",
+    "description": "Taslak → onay → kesinleşti. Kesinleşmiş kayıt asla düzenlenmez — ters kayıtla iptal edilir.",
+    "add": "Yeni kayıt",
+    "search": "Numara veya açıklamayla ara",
+    "status": {
+      "draft": "Taslak",
+      "pending_approval": "Onay bekliyor",
+      "posted": "Kesinleşti",
+      "reversed": "İptal edildi"
+    },
+    "type": {
+      "manual": "Manuel",
+      "reversal": "Ters kayıt",
+      "inventory": "Stok",
+      "payroll": "Bordro",
+      "advance": "Avans"
+    },
+    "filters": {
+      "status": "Kayıt durumu",
+      "all": "Tümü",
+      "type": "Tür",
+      "allTypes": "Tüm türler",
+      "account": "Hesap",
+      "allAccounts": "Tüm hesaplar",
+      "from": "Başlangıç",
+      "to": "Bitiş"
+    },
+    "columns": {
+      "number": "Numara",
+      "date": "Tarih",
+      "description": "Açıklama",
+      "type": "Tür",
+      "amount": "Tutar",
+      "status": "Durum",
+      "account": "Hesap"
+    },
+    "empty": {
+      "title": "Henüz kayıt yok",
+      "description": "İlk kaydını gir — taslak olarak başlar."
+    },
+    "fields": {
+      "date": "Kayıt tarihi",
+      "description": "Açıklama",
+      "account": "Hesap (satır {{number}})",
+      "debit": "Borç",
+      "credit": "Alacak",
+      "branch": "Şube",
+      "lineNote": "Satır notu"
+    },
+    "form": {
+      "newTitle": "Yeni yevmiye kaydı",
+      "editTitle": "{{number}} düzenle",
+      "description": "Taslak olarak kaydedilir. Borç ve alacak eşit olmalı.",
+      "saveDraft": "Taslağı kaydet",
+      "created": "{{number}} taslağı kaydedildi.",
+      "updated": "{{number}} kaydedildi.",
+      "rejectedTitle": "Şu notla geri gönderildi:",
+      "lines_one": "{{count}} satır",
+      "lines_other": "{{count}} satır",
+      "linesHint": "Her satırda tek tutar — borç ya da alacak.",
+      "noBranch": "Şube yok",
+      "removeLine": "{{number}}. satırı kaldır",
+      "addLine": "Satır ekle",
+      "errors": {
+        "dateRequired": "Kayıt tarihini girin.",
+        "dateInvalid": "Geçerli bir tarih girin.",
+        "minLines": "Bir kayıt en az 2 satır ister.",
+        "maxLines": "En fazla 200 satır.",
+        "accountRequired": "Bir hesap seçin.",
+        "amountInvalid": "Bir sayı girin (en fazla 4 ondalık).",
+        "bothSides": "Borç ya da alacak, ikisi birden değil.",
+        "amountRequired": "Sıfırdan büyük bir borç ya da alacak girin.",
+        "unbalanced": "Borç ve alacak eşit olmalı.",
+        "tooLong": "Bu çok uzun."
+      }
+    },
+    "balance": {
+      "debit": "Toplam borç",
+      "credit": "Toplam alacak",
+      "difference": "Fark",
+      "balanced": "Dengede",
+      "empty": "Tutarları girin"
+    },
+    "actions": {
+      "submit": "Onaya gönder",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "approve": "Onayla",
+      "reject": "Geri gönder",
+      "reverse": "Ters kayıt"
+    },
+    "dialogs": {
+      "submit": {
+        "title": "{{number}} onaya gönderilsin mi?",
+        "description": "Beklerken düzenlenemez.",
+        "confirm": "Gönder",
+        "success": "{{number}} onay bekliyor."
+      },
+      "approve": {
+        "title": "{{number}} onaylansın mı?",
+        "description": "Kesinleşir ve bakiyeleri değiştirir. Kesinleşmiş kayıtlar asla düzenlenmez.",
+        "confirm": "Onayla ve kesinleştir",
+        "success": "{{number}} kesinleşti."
+      },
+      "reject": {
+        "title": "{{number}} geri gönderilsin mi?",
+        "description": "Notunla birlikte taslağa döner.",
+        "confirm": "Geri gönder",
+        "success": "{{number}} yeniden taslak.",
+        "reason": "Neyin düzeltilmesi gerekiyor?"
+      },
+      "reverse": {
+        "title": "{{number}} için ters kayıt yapılsın mı?",
+        "description": "Ters tutarlı yeni bir kayıt onu iptal eder. İkisi de defterde kalır.",
+        "confirm": "Ters kayıt yap",
+        "success": "{{number}} ters kaydı kesinleşti.",
+        "reason": "Neden iptal ediliyor?",
+        "date": "Ters kayıt tarihi",
+        "dateHint": "Açık bir dönemde başka gün seçmezsen bugün."
+      },
+      "delete": {
+        "title": "{{number}} taslağı silinsin mi?",
+        "description": "Taslağın hesaplara etkisi yoktur. Geri alınamaz.",
+        "confirm": "Taslağı sil",
+        "success": "{{number}} taslağı silindi."
+      }
+    },
+    "detail": {
+      "back": "Yevmiye kayıtları",
+      "tabsLabel": "Kayıt bölümleri",
+      "tabs": {
+        "lines": "Satırlar",
+        "history": "Geçmiş"
+      },
+      "selfApprovalTitle": "Bu kaydı başka biri onaylamalı",
+      "selfApprovalDescription": "Kaydı sen yazdın ve kendi kaydını onaylama kapalı.",
+      "rejectedTitle": "Şu notla geri gönderildi:",
+      "reversedTitle": "Bu kayıt iptal edildi",
+      "reversesTitle": "Bu kayıt başka bir kaydı iptal ediyor",
+      "open": "Aç",
+      "totals": "Toplamlar",
+      "automaticTitle": "Bir stok hareketiyle otomatik oluşturuldu",
+      "automaticDescription": "Düzeltmek için hareketi stok defterinden geri alın — kaydı kendiliğinden ters çevrilir, stok ve muhasebe eşleşmeye devam eder.",
+      "toMovements": "O günün hareketlerini aç",
+      "automatic": {
+        "payroll": {
+          "title": "Bordrodan otomatik kayıt",
+          "description": "Ayın bordrosu onaylanınca oluşturuldu. Buradan ters çevrilemez."
+        },
+        "advance": {
+          "title": "Personel avansından otomatik kayıt",
+          "description": "Bir avans ödendiğinde veya geri ödendiğinde oluşturuldu. Buradan ters çevrilemez."
+        }
+      }
+    },
+    "history": {
+      "created": "Oluşturuldu",
+      "submitted": "Onaya gönderildi",
+      "rejected": "Geri gönderildi",
+      "approved": "Onaylandı ve kesinleşti",
+      "posted": "Kesinleşti",
+      "reversed": "İptal edildi"
+    }
+  },
+  "reports": {
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "branch": "Şube",
+    "allBranches": "Tüm şubeler",
+    "errors": {
+      "INVALID_DATE_RANGE": "«Başlangıç», «Bitiş»ten önce olmalı.",
+      "INVALID_DATE": "Tarihlerden biri geçerli değil."
+    }
+  },
+  "ledger": {
+    "title": "Büyük defter",
+    "description": "Bir hesaptaki tüm kesinleşmiş satırlar, tarih sırasıyla ve her satırdan sonraki bakiyeyle.",
+    "account": "Hesap",
+    "pickTitle": "Bir hesap seç",
+    "pickDescription": "Herhangi bir hesap — grup, altındaki her şeyi gösterir.",
+    "normal": {
+      "debit": "Borç bakiyeli",
+      "credit": "Alacak bakiyeli"
+    },
+    "withSubAccounts": "Alt hesapları içerir",
+    "opening": "Açılış bakiyesi",
+    "debit": "Borç",
+    "credit": "Alacak",
+    "closing": "Kapanış bakiyesi",
+    "empty": "Bu tarihlerde bu hesaba kayıt yok.",
+    "columns": {
+      "date": "Tarih",
+      "entry": "Kayıt",
+      "account": "Hesap",
+      "description": "Açıklama",
+      "balance": "Bakiye"
+    }
+  },
+  "trial": {
+    "title": "Mizan",
+    "description": "Her hesabın bakiyesi. Borç alacağa eşit olmalı.",
+    "hideZero": "Sıfırları gizle",
+    "mainOnly": "Yalnızca ana hesaplar",
+    "balanced": "Dengede — {{from}} ile {{to}} arası.",
+    "beginning": "başlangıç",
+    "unbalancedTitle": "Dengede değil: fark {{difference}}",
+    "unbalancedDescription": "Bu olmamalı. Lütfen desteğe bildir.",
+    "empty": "Gösterilecek hesap yok.",
+    "columns": {
+      "account": "Hesap",
+      "opening": "Açılış",
+      "period": "Hareket",
+      "closing": "Kapanış",
+      "debit": "Borç",
+      "credit": "Alacak"
+    },
+    "totals": "Toplamlar"
+  }
+}

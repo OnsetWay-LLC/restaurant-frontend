@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { BackendPendingError, mapServerError } from "./server-errors";
+import { BackendPendingError, KNOWN_SERVER_CODES, mapServerError } from "./server-errors";
+
+/*
+ * errors.json of every language, read at
+ * build time.
+ */
+const ERROR_FILES = import.meta.glob<{ server: Record<string, string> }>(
+  "../../../../../packages/i18n/src/locales/*/errors.json",
+  { eager: true, import: "default" },
+);
 
 function httpError(status: number, data: Record<string, unknown> = {}) {
   return { isAxiosError: true, response: { status, data } };
@@ -34,6 +43,48 @@ describe("mapServerError", () => {
     });
   });
 
+  it("stock only in expired / blocked batches → alert with both amounts", () => {
+    expect(
+      mapServerError(
+        httpError(409, { code: "NO_AVAILABLE_BATCH", qty_on_hand: "8.0000", qty_available: "0.0000" }),
+      ),
+    ).toEqual({
+      alert: {
+        messageKey: "server.NO_AVAILABLE_BATCH",
+        values: { onHand: "8", available: "0" },
+      },
+    });
+  });
+
+  it("FEFO skipped without a reason → under the reason field", () => {
+    expect(
+      mapServerError(httpError(422, { code: "OVERRIDE_REASON_REQUIRED" }), {
+        OVERRIDE_REASON_REQUIRED: "reason",
+      }),
+    ).toEqual({
+      field: { name: "reason", messageKey: "server.OVERRIDE_REASON_REQUIRED" },
+    });
+  });
+
+  it("unbalanced journal entry → alert with the difference", () => {
+    expect(
+      mapServerError(httpError(422, { code: "JOURNAL_ENTRY_UNBALANCED", difference: "0.5000" })),
+    ).toEqual({
+      alert: {
+        messageKey: "server.JOURNAL_ENTRY_UNBALANCED",
+        values: { difference: "0.5" },
+      },
+    });
+  });
+
+  it("HR and accounting codes have their own message", () => {
+    for (const code of ["DUPLICATE_NATIONAL_ID", "PERIOD_LOCKED", "SELF_APPROVAL_NOT_ALLOWED", "BATCH_EXPIRED"]) {
+      expect(mapServerError(httpError(409, { code }))).toEqual({
+        alert: { messageKey: `server.${code}` },
+      });
+    }
+  });
+
   it("item still has stock → alert with how much is left", () => {
     expect(
       mapServerError(httpError(409, { code: "ITEM_HAS_STOCK", qty_on_hand: "12.5000" })),
@@ -43,6 +94,34 @@ describe("mapServerError", () => {
         values: { qty: new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 }).format(12.5) },
       },
     });
+  });
+
+  it("every known code has a message in all 9 languages", () => {
+    const languages = Object.keys(ERROR_FILES);
+
+    expect(languages).toHaveLength(9);
+
+    for (const [file, json] of Object.entries(ERROR_FILES)) {
+      for (const code of KNOWN_SERVER_CODES) {
+        expect(json.server[code], `${file} → ${code}`).toBeTypeOf("string");
+      }
+    }
+  });
+
+  it("shelf codes (v1.5 §1) have their own message", () => {
+    for (const code of [
+      "SYSTEM_WAREHOUSE_LOCKED",
+      "LOCATION_CODE_DUPLICATE",
+      "LOCATION_HAS_STOCK",
+      "LOCATION_REQUIRED",
+      "WAREHOUSE_HAS_NO_LOCATIONS",
+      "TRANSFER_REVERSAL_NOT_ALLOWED",
+      "SAME_LOCATION",
+    ]) {
+      expect(mapServerError(httpError(422, { code }))).toEqual({
+        alert: { messageKey: `server.${code}` },
+      });
+    }
   });
 
   it("items and UOM codes have their own message", () => {

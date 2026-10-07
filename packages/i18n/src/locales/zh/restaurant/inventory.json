@@ -74,7 +74,8 @@
       "costing": "计价方法",
       "status": "状态",
       "createdAt": "创建时间",
-      "updatedAt": "最后更新"
+      "updatedAt": "最后更新",
+      "storageKind": "存储类型"
     },
     "form": {
       "createTitle": "新建仓库",
@@ -117,6 +118,43 @@
       "confirm": "解冻",
       "success": "{{name}} 已重新启用。",
       "reasonWas": "冻结原因：{{reason}}"
+    },
+    "storage": {
+      "general": {
+        "label": "常温",
+        "description": "常温干货。"
+      },
+      "cold_storage": {
+        "label": "冷藏室",
+        "description": "冷藏：乳制品、蔬菜、肉类。"
+      },
+      "freezer": {
+        "label": "冷冻库",
+        "description": "冷冻食品。"
+      },
+      "kitchen_prep": {
+        "label": "厨房备料",
+        "description": "放在厨房供当日使用的库存。"
+      },
+      "in_transit": {
+        "label": "在途货物",
+        "description": "仓库之间运输中的库存。"
+      },
+      "scrap": {
+        "label": "报废",
+        "description": "已停止使用的损坏库存。"
+      }
+    },
+    "system": {
+      "badge": "系统",
+      "inTransit": {
+        "title": "系统仓库：在途货物",
+        "description": "存放已离开一个仓库、尚未到达另一个仓库的货物。由调拨管理——不能编辑、冻结或手动记录库存变动。"
+      },
+      "scrap": {
+        "title": "系统仓库：报废",
+        "description": "存放已停止使用的损坏库存。由系统管理——不能编辑、冻结或手动记录库存变动。"
+      }
     }
   },
   "detail": {
@@ -125,7 +163,9 @@
     "tabs": {
       "overview": "概览",
       "stock": "库存",
-      "links": "补货关系"
+      "links": "补货关系",
+      "shelves": "货架",
+      "shelfStock": "按货架库存"
     },
     "frozen": {
       "title": "{{time}}冻结",
@@ -256,7 +296,9 @@
       "type": "类型",
       "item": "物品",
       "warehouse": "仓库",
-      "qty": "数量"
+      "qty": "数量",
+      "batch": "批次",
+      "cost": "成本"
     },
     "filters": {
       "type": "变动类型",
@@ -264,7 +306,9 @@
       "item": "物品",
       "warehouse": "仓库",
       "from": "从",
-      "to": "至"
+      "to": "至",
+      "batchOnly": "仅批次 {{batch}}",
+      "allBatches": "全部批次"
     },
     "empty": {
       "title": "还没有变动",
@@ -325,8 +369,116 @@
         "wholeOnly": "此单位只能输入整数。",
         "tooManyDecimals_zero": "此单位只能输入整数。",
         "tooManyDecimals_one": "此单位最多使用 {{count}} 位小数。",
-        "tooManyDecimals_other": "此单位最多使用 {{count}} 位小数。"
+        "tooManyDecimals_other": "此单位最多使用 {{count}} 位小数。",
+        "tooLong": "内容太长。",
+        "batchNoRequired": "请输入批次号。",
+        "expiryRequired": "请输入到期日期。",
+        "expiryInvalid": "请输入有效日期。",
+        "expiryPast": "到期日期不能早于今天。",
+        "batchRequired": "请选择批次。",
+        "costRequired": "请输入单价。",
+        "costInvalid": "请输入数字（最多 4 位小数）。",
+        "costPositive": "价格必须大于零。",
+        "overrideNotAllowed": "你不能跳过轮到的批次。请用“自动”，或选择那个批次。",
+        "reasonRequired": "请填写原因（至少 3 个字）。",
+        "locationRequired": "请选择货物放置的货架。",
+        "noShelves": "此仓库还没有货架。",
+        "supplierRequired": "请选择供应商。"
+      },
+      "note": "备注",
+      "noteHint": "可选——例如供应商或原因。",
+      "reason": "原因",
+      "reasonHint": "必填：为什么用这个批次，而不是轮到的批次。",
+      "shelf": {
+        "label": "货架",
+        "placeholder": "选择货架",
+        "all": "全部货架（最近到期优先）",
+        "inHint": "货物放置的位置。",
+        "outHint": "保持“全部货架”，无论在哪里都先取最近到期的。",
+        "defaultHint": "此物料在这里的默认货架是 {{code}}。",
+        "defaultOption": "{{name}}（默认）",
+        "noneTitle": "此仓库没有货架",
+        "noneDescription": "仓库至少要有一个货架，货物才能入库。",
+        "addShelves": "添加货架"
+      },
+      "source": {
+        "label": "货物来自哪里？",
+        "supplier": "来自供应商",
+        "supplierHint": "采购：记入供应商科目贷方。",
+        "opening": "期初库存",
+        "openingHint": "你原本就有、首次录入的货物。",
+        "supplierField": "供应商"
       }
+    },
+    "reasonLine": "备注：{{reason}}",
+    "costLine": "金额 {{total}} {{currency}}",
+    "unitCostLine": "每{{unit}} {{cost}}",
+    "batchUnknown": "批次",
+    "batch": {
+      "title": "批次",
+      "modes": {
+        "auto": "自动（先到期先出）",
+        "pick": "选择批次",
+        "new": "新批次"
+      },
+      "number": "批次号",
+      "numberHint": "已为你生成一个——可保留，或输入包装上的批次号。",
+      "newNumber": "换一个批次号",
+      "expiry": "到期日期",
+      "expiryHint": "今天或以后。",
+      "expiryQuick": "快捷到期日期",
+      "quick": {
+        "week": "+7 天",
+        "month": "+30 天",
+        "quarter": "+3 个月",
+        "year": "+1 年"
+      },
+      "supplierRef": "供应商批次号",
+      "supplierRefHint": "可选——供应商召回时有用。",
+      "pick": "批次",
+      "pickHint": "最先到期的排在前面。",
+      "pickFirst": "请先选择仓库。",
+      "loading": "正在加载批次…",
+      "pickPlaceholder": "选择批次",
+      "none": "这里没有批次",
+      "fefoOption": "{{batch}} —— 轮到它",
+      "expires": "{{date}} 到期",
+      "problem": {
+        "empty": "已用完",
+        "expired": "已过期——请记为损耗",
+        "blocked": "已冻结"
+      },
+      "override": {
+        "title": "这不是轮到的批次",
+        "denied": "你不能跳过轮到的批次",
+        "description": "批次 {{batch}} 更早到期。请写明为什么改用这个批次。"
+      },
+      "autoIssue": "从最先到期的批次出库。跳过已过期和已冻结的批次。",
+      "autoRemove": "从最先到期的批次扣减——已过期的优先。跳过已冻结的批次。",
+      "noneAvailable": "这里没有可以出库的批次",
+      "noneAvailableHint": "剩下的已过期或已冻结。请把过期批次记为损耗，或解冻一个批次。",
+      "splitTitle": "将如何扣减",
+      "first": "轮到它",
+      "short": "比这些批次多出 {{qty}}。"
+    },
+    "cost": {
+      "unitCost": "每{{unit}}价格",
+      "receiveHint": "按上方所选单位，一个单位你支付的价格。",
+      "adjustHint": "可选——留空则使用当前平均成本。",
+      "total": "合计",
+      "unitCostGeneric": "单价"
+    },
+    "result": {
+      "title": "已保存库存变动",
+      "description": "以下是具体的去向。",
+      "split_other": "分布在 {{count}} 个批次",
+      "batch": "批次",
+      "oldStock": "旧库存（无批次）",
+      "value": "金额",
+      "another": "再记一笔",
+      "done": "完成",
+      "shelf": "货架 {{shelf}}",
+      "entry": "会计分录"
     }
   },
   "items": {
@@ -381,7 +533,8 @@
       "onHand": "现有数量",
       "batches": "批次与保质期",
       "createdAt": "创建时间",
-      "updatedAt": "最近更新"
+      "updatedAt": "最近更新",
+      "allowNegative": "允许负库存"
     },
     "scope": {
       "restaurant": {
@@ -408,7 +561,7 @@
       "baseUnitPlaceholder": "选择单位",
       "baseUnitTip": "选择你计数或称重时用的最小单位：面粉用 kg，油用 L，鸡蛋用个。箱、盒等之后可在物品的“单位”标签页中添加。",
       "branchPlaceholder": "选择门店",
-      "costingFixed": "计价方式之后不能更改。",
+      "costingFixed": "以后可在物品的“价值”标签页修改——只影响之后的变动。",
       "fixedTitle": "基本单位：{{unit}} · {{scope}}",
       "fixedDescription": "基本单位可在“单位”标签页中更改。使用范围和计价方式保持不变。",
       "noUnits": {
@@ -423,7 +576,9 @@
         "tooLong": "内容太长。",
         "branchRequired": "请选择门店。",
         "baseUnitRequired": "请选择基本单位。"
-      }
+      },
+      "negativeOn": "此物品可以低于零——前提是库存设置也允许。",
+      "negativeOff": "出库不能超过现有数量。"
     },
     "archive": {
       "title": "归档 {{name}}？",
@@ -450,7 +605,11 @@
         "overview": "概览",
         "stock": "库存",
         "movements": "变动",
-        "units": "单位"
+        "units": "单位",
+        "batches": "批次",
+        "value": "价值",
+        "shelves": "货架",
+        "reorder": "补货"
       },
       "baseBadge": "基本单位：{{unit}}",
       "archivedTitle": "该物品已归档",
@@ -464,7 +623,9 @@
         "description": "该物品是什么，以及它的库存如何记录。",
         "baseUnitValue": "{{unit}}——所有余额都以此单位记录",
         "batchesOn": "已追踪",
-        "batchesOff": "尚未追踪"
+        "batchesOff": "尚未追踪",
+        "negativeOn": "允许（需库存设置也允许）",
+        "negativeOff": "不允许"
       }
     },
     "steps": {
@@ -479,6 +640,1139 @@
       "receiveAction": "收货入库",
       "done": "已完成：",
       "todo": "待完成："
+    },
+    "batches": {
+      "intro": "每次到货的剩余数量，最先到期的在前——按此顺序出库。",
+      "emptyTitle": "没有批次",
+      "emptyDescription": "记录此物品的一次到货即可生成第一个批次。",
+      "all": "在批次页打开"
+    },
+    "value": {
+      "total": "库存价值",
+      "average": "每{{unit}}平均成本",
+      "averageLine": "平均 {{cost}} {{currency}} / {{unit}}",
+      "change": "更改",
+      "howTitle": {
+        "weighted_average": "加权平均",
+        "fifo": "先进先出"
+      },
+      "how": {
+        "weighted_average": "每个单位按现有库存的平均成本计价。每次到货都会改变平均值。",
+        "fifo": "每个批次保留自己的价格。出库部分按其所在批次的价格计价。"
+      },
+      "empty": "还没有可计价的库存。",
+      "unitCost": "每{{unit}}成本",
+      "value": "价值",
+      "atAverage": "按平均成本",
+      "changeTitle": "更改 {{name}} 的计价方式？",
+      "changeDescription": "为此物品选择成本计算方法。",
+      "changeConfirm": "更改方法",
+      "changed": "成本方法已改为 {{method}}。",
+      "currentOption": "{{method}}（当前）",
+      "futureOnly": "只影响之后的变动。过去的成本永远不会改变。"
+    }
+  },
+  "batches": {
+    "title": "批次与保质期",
+    "description": "每次到货就是一个批次。最先到期的排在前面——库存按此顺序出库。",
+    "alertSettings": "提醒设置",
+    "alertWindow_other": "“临近到期”指 {{count}} 天内到期。",
+    "status": {
+      "active": "正常",
+      "near_expiry": "临近到期",
+      "expired": "已过期",
+      "depleted": "已用完",
+      "blocked": "已冻结"
+    },
+    "expiry": {
+      "today": "今天到期",
+      "inDays_other": "{{count}} 天后",
+      "daysAgo_other": "已过期 {{count}} 天"
+    },
+    "columns": {
+      "batch": "批次",
+      "item": "物品",
+      "warehouse": "仓库",
+      "expiry": "到期",
+      "qty": "剩余",
+      "status": "状态"
+    },
+    "ofReceived": "共收货 {{qty}}",
+    "filters": {
+      "status": "批次状态",
+      "allStatuses": "全部",
+      "item": "物品",
+      "warehouse": "仓库",
+      "within": "到期时间",
+      "anyTime": "任何时间",
+      "withinDays_other": "{{count}} 天内",
+      "includeDepleted": "显示已用完"
+    },
+    "empty": {
+      "title": "还没有批次",
+      "description": "每次记录到货都会生成一个带到期日期的批次。"
+    },
+    "supplierRefShort": "供应商：{{ref}}",
+    "detail": {
+      "back": "批次",
+      "tabsLabel": "批次信息",
+      "tabs": {
+        "overview": "概览",
+        "warehouses": "仓库",
+        "movements": "变动",
+        "transfers": "调拨"
+      },
+      "blockedTitle": "此批次已冻结",
+      "blockedReason": "原因：{{reason}}",
+      "blockedAt": "自 {{when}}",
+      "expiredTitle": "此批次已过期",
+      "expiredDescription": "不能再出库。请把剩余部分记为损耗。",
+      "nearTitle_other": "{{count}} 天后到期",
+      "nearDescription": "它会最先出库，请尽快使用。",
+      "info": {
+        "title": "详情",
+        "description": "此批次的来源。"
+      }
+    },
+    "actions": {
+      "waste": "记为损耗",
+      "block": "冻结",
+      "unblock": "解冻"
+    },
+    "fields": {
+      "onHand": "剩余",
+      "received": "收货数量",
+      "expiry": "到期",
+      "unitCost": "每{{unit}}成本",
+      "batchNo": "批次号",
+      "supplierRef": "供应商批次号",
+      "receivedAt": "收货时间",
+      "source": "来源"
+    },
+    "source": {
+      "receive": "一次到货",
+      "adjustment": "一次库存调整"
+    },
+    "block": {
+      "title": "冻结批次 {{batch}}？",
+      "description": "解冻前不会自动从中出库。仍可记为损耗。",
+      "confirm": "冻结批次",
+      "success": "批次 {{batch}} 已冻结。",
+      "reason": "原因",
+      "reasonHint": "所有人都会看到原因（3–500 个字）。",
+      "quick": {
+        "quality": "质量检查",
+        "recall": "供应商召回",
+        "damaged": "包装破损"
+      }
+    },
+    "unblock": {
+      "title": "解冻批次 {{batch}}？",
+      "description": "轮到它时可以再次出库。",
+      "confirm": "解冻",
+      "success": "批次 {{batch}} 可以再次使用。",
+      "reasonWas": "冻结原因：{{reason}}"
+    },
+    "home": {
+      "title": "即将到期",
+      "calm_other": "未来 {{count}} 天内没有到期的批次。",
+      "near_other": "{{days}} 天内到期 {{count}} 个批次",
+      "expired_other": "已过期 {{count}} 个",
+      "seeAll": "查看全部"
+    }
+  },
+  "settings": {
+    "title": "库存设置",
+    "description": "适用于整个餐厅。",
+    "saved": "库存设置已保存。",
+    "nearExpiry": {
+      "title": "到期提醒",
+      "description": "批次何时显示为“临近到期”——橙色显示，并出现在首页。",
+      "label": "提前多少天提醒",
+      "hint_other": "批次在到期日前 {{count}} 天变为“临近到期”。",
+      "quick": "快捷选择"
+    },
+    "negative": {
+      "title": "允许负库存",
+      "on": "允许负库存的物品可以低于零。",
+      "off": "任何物品都不能低于零。",
+      "bothTitle": "两个开关都需要打开",
+      "bothDescription": "只有同样允许负库存的物品才会低于零。低于零的部分没有批次。"
+    },
+    "updatedAt": "最近修改 {{when}}",
+    "neverUpdated": "正在使用默认值。",
+    "discard": "放弃更改",
+    "errors": {
+      "daysWhole": "请输入整数天数。",
+      "daysMax": "最多 3650 天。"
+    }
+  },
+  "locations": {
+    "add": "添加货架",
+    "intro": "此仓库的每个物料都放在货架上。入库会放到你选择的货架，或物料的默认货架。",
+    "showStopped_other": "显示 {{count}} 个已停用",
+    "noneWarning": {
+      "title": "还没有货架",
+      "description": "此仓库至少要有一个启用的货架，才能保存入库或增加调整。"
+    },
+    "empty": {
+      "title": "没有货架",
+      "description": "添加此仓库的货架或区域（例如 A-01 蔬菜）。"
+    },
+    "onShelf": "上面有 {{qty}} 个单位",
+    "emptyShelf": "空",
+    "status": {
+      "stopped": "已停用"
+    },
+    "system": {
+      "title": "此处货架由系统管理",
+      "description": "这是系统仓库：不能添加或修改货架。"
+    },
+    "actions": {
+      "stock": "查看上面的物品",
+      "edit": "编辑",
+      "stop": "停用货架",
+      "activate": "重新启用"
+    },
+    "fields": {
+      "code": "货架标签",
+      "name": "名称"
+    },
+    "form": {
+      "createTitle": "新货架",
+      "editTitle": "编辑货架 {{code}}",
+      "description": "标签是货架上写的编号；名称是大家平时的叫法。",
+      "create": "添加货架",
+      "codeHint": "字母、数字、点、连字符或下划线——以大写保存（A-01）。",
+      "namePlaceholder": "例如：蔬菜架",
+      "saved": "货架 {{code}} 已保存。",
+      "created": "已添加货架 {{code}}。",
+      "errors": {
+        "codeRequired": "请输入货架标签。",
+        "codeInvalid": "只能使用字母、数字、点、连字符或下划线。",
+        "codeTaken": "此仓库已使用 {{code}}。",
+        "nameRequired": "请输入货架名称。",
+        "tooLong": "内容太长。"
+      }
+    },
+    "stop": {
+      "title": "停用货架 {{code}}？",
+      "description": "停用的货架不再接收货物，并从选择列表中隐藏。你可以随时重新启用。",
+      "confirm": "停用货架",
+      "success": "货架 {{code}} 已停用。",
+      "hasStockTitle": "此货架上有货物",
+      "hasStockDescription": "请先把所有货物移到其他货架，再停用。",
+      "defaultsNote": "把它作为默认货架的物料，在此将不再有默认货架。"
+    },
+    "activate": {
+      "title": "重新启用货架 {{code}}？",
+      "description": "它会立即回到选择列表中。",
+      "confirm": "重新启用",
+      "success": "货架 {{code}} 已重新启用。"
+    },
+    "unassigned": "未上架",
+    "unassignedHint": "货架功能之前的库存。请放到货架上，方便盘点和出库找到它。",
+    "unknownShelf": "未知货架",
+    "noBatch": "无批次",
+    "lines_other": "{{count}} 行",
+    "putOnShelf": "放到货架",
+    "move": "移动",
+    "filters": {
+      "shelf": "货架",
+      "all": "全部货架",
+      "stoppedOption": "{{name}}（已停用）",
+      "includeZero": "显示空行"
+    },
+    "stockEmpty": {
+      "title": "这里没有物品",
+      "description": "此货架上没有库存。"
+    },
+    "defaults": {
+      "intro": "此物料在每个仓库通常存放的位置。未选货架的入库会放到这里，库存变动表单也会优先选择它。",
+      "noWarehouses": "没有可用于此物料的仓库。",
+      "none": "无默认货架",
+      "change": "更改",
+      "set": "设置货架",
+      "remove": "移除",
+      "dialogTitle": "{{warehouse}} 的默认货架",
+      "dialogDescription": "未选择货架时，{{item}} 在此仓库的入库会放到这个货架。",
+      "saved": "默认货架已保存。",
+      "noShelves": "此仓库还没有启用的货架。",
+      "addShelves": "添加货架",
+      "shelf": "货架",
+      "removeTitle": "移除 {{warehouse}} 的默认货架？",
+      "removeDescription": "此后在这里入库每次都需要选择货架。",
+      "removed": "默认货架已移除。"
+    }
+  },
+  "relocation": {
+    "open": "在货架之间移动",
+    "title": "在货架之间移动",
+    "description": "同一仓库（{{warehouse}}），换一个货架。价值不变，因此不生成会计分录。",
+    "submit": "移动",
+    "from": "从",
+    "to": "到",
+    "fromPlaceholder": "选择当前所在货架",
+    "toPlaceholder": "选择货架",
+    "nothingHere": "此物料在此仓库没有库存。",
+    "batch": "批次",
+    "batchHint": "自动会先取最近到期的批次。",
+    "batchAuto": "自动（最近到期优先）",
+    "reasonHint": "可选——例如整理仓库。",
+    "preview": "将把 {{qty}} 从 {{from}} 移到 {{to}}。",
+    "success": "已将 {{item}} {{qty}} 从 {{from}} 移到 {{to}}。",
+    "fewShelves": {
+      "title": "移动需要两个货架",
+      "description": "请先为此仓库再添加一个货架。"
+    },
+    "errors": {
+      "itemRequired": "请选择物料。",
+      "fromRequired": "请选择当前所在位置。",
+      "toRequired": "请选择目的地。",
+      "sameLocation": "请选择另一个货架。"
+    }
+  },
+  "vouchers": {
+    "title": "库存单据",
+    "description": "一张单据包含多个物料：厨房领用、采购发票、损坏货物……草稿不会变动任何库存；过账后库存才变动并生成分录。",
+    "search": "按单据号或参考号搜索",
+    "newIn": "新建入库单",
+    "newOut": "新建出库单",
+    "direction": {
+      "in": "入库",
+      "out": "出库"
+    },
+    "status": {
+      "draft": "草稿",
+      "posted": "已过账",
+      "cancelled": "已取消",
+      "reversed": "已冲销"
+    },
+    "columns": {
+      "number": "单号",
+      "type": "类型",
+      "warehouse": "仓库",
+      "supplierRef": "供应商 / 参考号",
+      "lines": "行数",
+      "cost": "成本",
+      "status": "状态",
+      "date": "日期"
+    },
+    "filters": {
+      "direction": "入库或出库",
+      "status": "单据状态",
+      "allStatuses": "全部",
+      "type": "类型",
+      "allTypes": "全部类型",
+      "warehouse": "仓库",
+      "from": "从",
+      "to": "到"
+    },
+    "empty": {
+      "title": "没有单据",
+      "in": "入库单（采购、期初库存、退回）会显示在这里。",
+      "out": "出库单（厨房领用、招待、损耗）会显示在这里。"
+    },
+    "linesCount_other": "{{count}} 行",
+    "systemTypes": {
+      "KITCHEN_ISSUE": "厨房领用",
+      "HOSPITALITY": "招待",
+      "SAMPLES": "样品",
+      "WASTE": "损耗",
+      "DAMAGED": "损坏",
+      "EXPIRED": "过期",
+      "SHORTAGE": "盘亏调整",
+      "PURCHASE": "供应商采购",
+      "OPENING": "期初库存",
+      "KITCHEN_RETURN": "厨房退回",
+      "SURPLUS": "盘盈调整"
+    },
+    "effects": {
+      "out": {
+        "issue": {
+          "label": "领用",
+          "description": "已消耗（厨房、招待、样品）——计入销售成本。"
+        },
+        "waste": {
+          "label": "损耗",
+          "description": "丢失、损坏或过期——计入损耗费用。"
+        },
+        "adjustment": {
+          "label": "减少调整",
+          "description": "比账面少——计入库存差异。"
+        }
+      },
+      "in": {
+        "purchase": {
+          "label": "采购",
+          "description": "从供应商购入——记入其应付科目。必须选择供应商。"
+        },
+        "opening": {
+          "label": "期初库存",
+          "description": "原本就有、首次录入的货物——对应期初余额。"
+        },
+        "adjustment": {
+          "label": "增加调整",
+          "description": "比账面多，或退回——对应库存差异。"
+        }
+      }
+    },
+    "fields": {
+      "type": "单据类型",
+      "warehouse": "仓库",
+      "supplier": "供应商",
+      "reference": "参考号",
+      "notes": "备注",
+      "effect": "作用",
+      "supplierRef": "供应商 / 参考号"
+    },
+    "form": {
+      "back": "单据",
+      "editTitle": "编辑 {{number}}",
+      "newTitle": {
+        "in": "新建入库单",
+        "out": "新建出库单"
+      },
+      "description": {
+        "in": "过账时货物入库。采购和期初库存的每一行都需要批次、到期日和价格。",
+        "out": "过账时货物出库，除非你选择批次，否则先出最近到期的。"
+      },
+      "pickType": "选择类型",
+      "pickHeadFirst": "请先选择类型和仓库——明细行会随之变化。",
+      "lines_other": "{{count}} 行",
+      "total": "合计",
+      "addLine": "添加一行",
+      "removeLine": "删除第 {{line}} 行",
+      "saveDraft": "保存草稿",
+      "saveAndPost": "保存并过账",
+      "draftHint": "草稿不会变动库存。",
+      "savedDraft": "草稿 {{number}} 已保存。",
+      "savedNotPosted": "草稿已保存但未过账。请修正该行后重试。",
+      "notDraft": "只有草稿可以编辑。",
+      "openVoucher": "打开单据",
+      "noSupplierAccess": "选择供应商需要供应商权限。",
+      "referenceHint": "例如供应商发票号。",
+      "batchMode": "批次",
+      "existingBatch": "已有批次",
+      "newBatch": "新批次",
+      "batch": "批次",
+      "batchAutoHint": "自动会先取最近到期的批次。",
+      "pickBatch": "选择批次",
+      "batchNo": "批次号",
+      "newBatchNo": "换一个批次号",
+      "expiry": "到期日",
+      "costOptional": "可选——不填则使用平均成本。",
+      "lineNote": "行备注",
+      "errors": {
+        "typeRequired": "请选择单据类型。",
+        "warehouseRequired": "请选择仓库。",
+        "supplierRequired": "请选择供应商。",
+        "linesRequired": "至少添加一行。",
+        "tooManyLines": "最多 200 行。",
+        "tooLong": "内容太长。",
+        "itemRequired": "请选择物料。",
+        "qtyRequired": "请输入数量。",
+        "qtyInvalid": "请输入最多 4 位小数的数字。",
+        "qtyPositive": "数量必须大于零。",
+        "unitRequired": "请选择单位。",
+        "batchNoRequired": "请输入批次号。",
+        "expiryRequired": "请输入到期日。",
+        "expiryInvalid": "请输入有效日期。",
+        "batchRequired": "请选择批次。",
+        "costInvalid": "请输入最多 4 位小数的价格。",
+        "costPositive": "价格必须大于零。",
+        "costRequired": "请输入价格。"
+      }
+    },
+    "actions": {
+      "edit": "编辑",
+      "reason": "原因",
+      "reasonHint": "至少 3 个字符。",
+      "post": {
+        "button": "过账",
+        "title": "过账 {{number}}？",
+        "description": {
+          "in": "货物立即入库，每一行生成对应分录。任一行失败则全部不过账。",
+          "out": "货物立即出库，每一行生成对应分录。任一行失败则全部不过账。"
+        },
+        "confirm": "过账",
+        "success": "{{number}} 已过账。"
+      },
+      "cancel": {
+        "button": "取消单据",
+        "title": "取消 {{number}}？",
+        "description": {
+          "in": "草稿将被关闭。没有任何变动，所以不会有影响。",
+          "out": "草稿将被关闭。没有任何变动，所以不会有影响。"
+        },
+        "confirm": "取消单据",
+        "success": "{{number}} 已取消。"
+      },
+      "reverse": {
+        "button": "冲销",
+        "title": "冲销 {{number}}？",
+        "description": {
+          "in": "每一行都会以反向分录重新出库。单据保留，标记为已冲销。",
+          "out": "每一行都会以反向分录退回库存。单据保留，标记为已冲销。"
+        },
+        "confirm": "冲销",
+        "success": "{{number}} 已冲销。",
+        "inWarning": "如果这批货已部分使用，冲销会失败。"
+      }
+    },
+    "lineError": "第 {{line}} 行：{{message}}",
+    "detail": {
+      "back": "单据",
+      "tabsLabel": "单据栏目",
+      "tabs": {
+        "lines": "明细"
+      },
+      "costAfterPost": "过账后显示",
+      "draftTitle": "草稿——尚未变动任何库存",
+      "draftDescription": "只有过账后库存和账务才会变化。",
+      "cancelledTitle": "已于 {{date}} 取消",
+      "reversedTitle": "已于 {{date}} 冲销",
+      "batch": "批次",
+      "newBatch": "新",
+      "unitCost": "单价 {{cost}}"
+    }
+  },
+  "voucherTypes": {
+    "title": "单据类型",
+    "description": "开单时可选择的类型列表。每种类型都有一个作用，决定库存和账务如何变化。",
+    "add": "新建类型",
+    "showStopped_other": "显示 {{count}} 个已停用",
+    "readyMade": "预置",
+    "stopped": "{{name}} 已停用。",
+    "activated": "{{name}} 已重新启用。",
+    "status": {
+      "stopped": "已停用"
+    },
+    "empty": {
+      "title": "这里没有类型",
+      "description": "添加一个类型，例如作为领用的“员工餐”。"
+    },
+    "actions": {
+      "edit": "编辑",
+      "stop": "停用",
+      "activate": "重新启用"
+    },
+    "fields": {
+      "name": "名称",
+      "direction": "方向",
+      "effect": "作用",
+      "order": "列表顺序"
+    },
+    "directionHint": {
+      "in": "增加库存。",
+      "out": "减少库存。"
+    },
+    "form": {
+      "createTitle": "新建单据类型",
+      "editTitle": "编辑 {{name}}",
+      "description": "选择该类型的作用。方向之后不能更改。",
+      "create": "添加类型",
+      "namePlaceholder": "例如：员工餐",
+      "orderHint": "数字越小越靠前。",
+      "effectLockedSystem": "预置类型的作用不能更改。",
+      "effectLockedUsed": "该类型已被使用，作用不能再更改。",
+      "saved": "{{name}} 已保存。",
+      "created": "已添加 {{name}}。",
+      "errors": {
+        "nameRequired": "请输入名称。",
+        "tooLong": "内容太长。",
+        "effectRequired": "请选择该类型的作用。",
+        "sortInvalid": "请输入 0 或以上的整数。"
+      }
+    }
+  },
+  "counts": {
+    "title": "库存盘点",
+    "description": "清点货架上的实际数量并过账差异。",
+    "new": "新建盘点",
+    "shelfOnly": "货架",
+    "progressLabel": "已盘 {{counted}} / {{total}} 行",
+    "status": {
+      "open": "盘点中",
+      "posted": "已审批",
+      "cancelled": "已取消"
+    },
+    "type": {
+      "full": {
+        "label": "全面盘点",
+        "description": "整个仓库。在审批或取消前仓库将被冻结，不能进出任何货物。"
+      },
+      "spot": {
+        "label": "抽盘",
+        "description": "一个货架和/或部分品项，业务照常进行。"
+      }
+    },
+    "columns": {
+      "number": "盘点",
+      "warehouse": "仓库",
+      "type": "类型",
+      "progress": "进度",
+      "variance": "差异金额",
+      "status": "状态",
+      "date": "开始日期"
+    },
+    "filters": {
+      "status": "状态",
+      "allStatuses": "全部",
+      "warehouse": "仓库",
+      "type": "类型",
+      "allTypes": "全部类型"
+    },
+    "empty": {
+      "title": "暂无盘点",
+      "description": "新建盘点，录入实盘数量，审批后即可更正账面。"
+    },
+    "form": {
+      "title": "新建库存盘点",
+      "description": "盘点表会列出所有有库存的品项、货架和批次。",
+      "warehouse": "仓库",
+      "warehousePlaceholder": "选择仓库",
+      "type": "盘点类型",
+      "freezeTitle": "{{warehouse}} 将被冻结",
+      "freezeDescription": "审批或取消盘点前，不能入库、出库或调拨。",
+      "theWarehouse": "该仓库",
+      "shelf": "货架",
+      "shelfHint": "只盘一个货架，或保留全部货架。",
+      "anyShelf": "全部货架",
+      "items": "品项",
+      "itemsHint": "选了货架时可不选。选择要盘点的品项。",
+      "itemsChosen_other": "已选 {{count}} 个品项",
+      "itemsSearch": "搜索品项",
+      "noItems": "没有匹配的品项。",
+      "notes": "备注",
+      "notesPlaceholder": "例如：月末盘点",
+      "submit": "开始盘点",
+      "submitFull": "冻结并开始盘点",
+      "success": "盘点 {{number}} 已创建，共 {{lines}} 行。",
+      "scopeRequired": "请选择一个货架或至少一个品项。",
+      "tooManyItems": "每次盘点最多 500 个品项。"
+    },
+    "sheet": {
+      "back": "库存盘点",
+      "tabsLabel": "盘点分区",
+      "tab": "盘点表",
+      "search": "搜索品项或批次",
+      "filter": "显示",
+      "filters": {
+        "all": "全部",
+        "notCounted": "未盘",
+        "variance": "有差异"
+      },
+      "showBook": "显示账面数量",
+      "blindHint": "盲盘：隐藏账面数量，按实际所见清点。",
+      "noLines": "这里没有需要盘点的内容。如有发现的货物请添加。",
+      "noMatches": "没有匹配的行。",
+      "linesCount_other": "{{count}} 行",
+      "book": "账面 {{qty}}",
+      "found": "盘点时发现",
+      "countedFor": "{{item}} 的实盘数量",
+      "sameAsBook": "与账面一致",
+      "notCountedYet": "尚未盘点",
+      "unsaved_other": "{{count}} 处更改未保存",
+      "discard": "撤销",
+      "save": "保存数量",
+      "saved_other": "已保存 {{count}} 行。",
+      "invalid_other": "{{count}} 行的数量不是有效数字。",
+      "saveFirst": "请先保存数量。",
+      "frozenTitle": "{{warehouse}} 因本次盘点被冻结",
+      "frozenDescription": "审批或取消前不能进出货物。",
+      "spotTitle": "抽盘",
+      "spotDescription": "业务照常进行，审批时会重新读取账面数量。",
+      "postedTitle": "已于 {{date}} 审批",
+      "postedDescription": "每项差异已作为调整过账，并生成会计分录。",
+      "toMovements": "查看调整",
+      "cancelledTitle": "已于 {{date}} 取消"
+    },
+    "stats": {
+      "counted": "已盘",
+      "notCounted": "未盘",
+      "shortage": "盘亏",
+      "surplus": "盘盈",
+      "match": "一致",
+      "value": "差异金额"
+    },
+    "variance": {
+      "match": "一致"
+    },
+    "actions": {
+      "reason": "原因",
+      "reasonHint": "3 至 500 个字符。",
+      "approve": {
+        "button": "审批盘点",
+        "title": "审批盘点 {{number}}？",
+        "confirm": "审批并过账",
+        "success": "盘点 {{number}} 已审批。",
+        "description": {
+          "full": "每项差异将在其货架和批次上生成调整及会计分录，仓库随即解冻。",
+          "spot": "现在将重新读取账面数量，每项差异生成调整及会计分录。"
+        },
+        "notCounted_other": "还有 {{count}} 行未盘点。",
+        "effect_other": "将过账 {{count}} 笔调整。"
+      },
+      "cancel": {
+        "button": "取消盘点",
+        "title": "取消盘点 {{number}}？",
+        "confirm": "取消盘点",
+        "success": "盘点 {{number}} 已取消。",
+        "description": "不会过账任何内容，被冻结的仓库将解冻。"
+      }
+    },
+    "add": {
+      "button": "添加发现的货物",
+      "title": "添加发现的货物",
+      "description": "货架上有但账面没有的货物，计为盘盈。",
+      "submit": "添加行",
+      "success": "已将 {{item}} 加入盘点。",
+      "batch": "批次",
+      "batchHint": "可选——如包装上可辨认。",
+      "noBatch": "无批次",
+      "qty": "实盘（{{unit}}）",
+      "qtyInvalid": "请输入数字（0 或以上，最多 4 位小数）。",
+      "shelfRequired": "请选择货架。",
+      "preview": "此行的账面数量为 0。"
+    },
+    "warehouseBanner": {
+      "title": "盘点 {{number}} 进行中",
+      "frozen": "全面盘点：仓库已冻结。已盘 {{counted}} / {{total}} 行。",
+      "spot": "抽盘：已盘 {{counted}} / {{total}} 行。",
+      "open": "打开盘点表"
+    }
+  },
+  "reorder": {
+    "headOffice": "总仓",
+    "severity": {
+      "critical": "已缺货",
+      "high": "极低",
+      "normal": "偏低"
+    },
+    "tab": {
+      "error": "无法加载补货点。",
+      "retry": "重试",
+      "none": {
+        "title": "未监控",
+        "description": "设置补货点，在分店库存不足时收到提醒。"
+      },
+      "set": "设置补货点",
+      "change": "修改",
+      "level": "补货点",
+      "qty": "建议订货量",
+      "below": "低于补货点的分店",
+      "branches": "各分店库存",
+      "branchesHint": "每个分店所有仓库合计，与补货点比较。",
+      "meter": "库存 {{qty}}",
+      "belowLevel": "低于补货点",
+      "ok": "正常",
+      "toAlert": "查看提醒"
+    },
+    "form": {
+      "title": "补货点",
+      "description": "当某分店的 {{item}} 降到此数量或以下时，会生成提醒。",
+      "submit": "保存",
+      "watch": "监控此品项",
+      "watchHint": "关闭后停止此品项的提醒。",
+      "level": "补货点",
+      "levelHint": "达到此数量或以下时提醒。",
+      "levelRequired": "请输入补货点。",
+      "levelInvalid": "请输入大于 0 的数字。",
+      "qty": "建议订货量",
+      "qtyHint": "可选——显示在提醒中。",
+      "qtyInvalid": "请输入大于 0 的数字。",
+      "preview": "当某分店库存为 {{level}} 或以下时将生成提醒。",
+      "stopPreview": "此品项的提醒将关闭，且不再生成新提醒。",
+      "saved": "已保存 {{item}} 的补货点。",
+      "stopped": "已停止监控 {{item}}。"
+    },
+    "alerts": {
+      "title": "低库存提醒",
+      "description": "各分店达到或低于补货点的品项。",
+      "statusLabel": "提醒",
+      "open": "未关闭",
+      "resolved": "已关闭",
+      "itemFilter": "品项：{{item}}",
+      "branch": "分店",
+      "allBranches": "全部分店",
+      "stockVsLevel": "{{qty}} / {{level}}",
+      "shortage": "缺 {{qty}}",
+      "suggested": "建议订 {{qty}}",
+      "since": "自 {{date}}",
+      "closedOn": "已于 {{date}} 关闭",
+      "reason": {
+        "stock_replenished": "已补货",
+        "policy_changed": "补货点已修改",
+        "policy_removed": "已停止监控"
+      },
+      "empty": {
+        "open": {
+          "title": "暂无缺货",
+          "description": "设有补货点的品项在分店达到补货点时会显示在这里。"
+        },
+        "resolved": {
+          "title": "暂无已关闭的提醒",
+          "description": "库存回到补货点以上时提醒会自动关闭。"
+        }
+      }
+    }
+  },
+  "transfers": {
+    "title": "调拨",
+    "description": "在仓库之间调拨库存，含审批、发运和收货。",
+    "new": "新建调拨",
+    "search": "按调拨单号搜索",
+    "overdue": "已逾期",
+    "linesCount_other": "{{count}} 行",
+    "status": {
+      "draft": "草稿",
+      "pending_approval": "待审批",
+      "approved": "已审批",
+      "in_transit": "在途",
+      "received": "已收货",
+      "closed": "已关闭",
+      "cancelled": "已取消",
+      "reversed": "已冲销"
+    },
+    "columns": {
+      "number": "调拨单",
+      "route": "从 → 到",
+      "lines": "行数",
+      "status": "状态",
+      "date": "创建日期",
+      "arrival": "预计到达"
+    },
+    "filters": {
+      "status": "状态",
+      "allStatuses": "全部",
+      "late": "仅逾期",
+      "branch": "分店",
+      "allBranches": "全部分店"
+    },
+    "empty": {
+      "title": "暂无调拨",
+      "description": "向其他仓库申请库存；经审批、发运后收货。"
+    },
+    "fields": {
+      "source": "调出仓库",
+      "destination": "调入仓库",
+      "notes": "备注"
+    },
+    "qty": {
+      "requested": "申请",
+      "reserved": "预留",
+      "issued": "已发",
+      "received": "已收",
+      "rejected": "拒收",
+      "returned": "退回",
+      "writtenOff": "核销",
+      "inTransit": "在途"
+    },
+    "form": {
+      "back": "调拨",
+      "newTitle": "新建调拨申请",
+      "editTitle": "编辑 {{number}}",
+      "description": "选择两个仓库和要调拨的货物。提交前不会预留库存。",
+      "sourceHint": "库存从这里调出。",
+      "destinationHint": "库存应调入这里。",
+      "sourceRequired": "请选择调出仓库。",
+      "destinationRequired": "请选择调入仓库。",
+      "sameWarehouse": "请选择两个不同的仓库。",
+      "notesPlaceholder": "例如：周末补货",
+      "lines_other": "{{count}} 行",
+      "pickHeadFirst": "请先选择两个仓库，再添加品项。",
+      "addLine": "添加行",
+      "removeLine": "删除第 {{line}} 行",
+      "batch": "批次",
+      "batchAuto": "自动（最近到期）",
+      "batchHint": "除非必须发出特定批次，否则保持自动。",
+      "fromShelf": "从货架",
+      "fromShelfHint": "可选——留空表示任意货架。",
+      "anyShelf": "任意货架",
+      "lineNote": "备注",
+      "tooManyLines": "每张调拨单最多 200 行。",
+      "noLines": "提交前请至少添加一行。",
+      "draftHint": "草稿不会预留库存。提交时会检查并预留库存。",
+      "saveDraft": "保存草稿",
+      "saveAndSubmit": "保存并提交",
+      "savedDraft": "草稿 {{number}} 已保存。",
+      "savedNotSubmitted": "草稿已保存，但未提交。",
+      "shortageLine": "库存不足：需要 {{requested}}，可用 {{available}}。",
+      "shortageItem": "仓库中此品项库存不足：共需 {{requested}}，可用 {{available}}。",
+      "fromTemplate": "从模板创建",
+      "saveAsTemplate": "保存为模板",
+      "rejectedTitle": "此申请已被驳回——修改后重新提交",
+      "notDraft": "只能编辑草稿。",
+      "openTransfer": "打开调拨单",
+      "shortageToast": "部分行库存不足——请查看标记的行。"
+    },
+    "actions": {
+      "edit": "编辑",
+      "reason": "原因",
+      "reasonHint": "3 至 500 个字符。",
+      "submit": {
+        "button": "提交",
+        "title": "提交 {{number}}？",
+        "description": "将检查并预留库存，然后等待调出分店审批。",
+        "confirm": "提交",
+        "success": "{{number}} 已提交审批。"
+      },
+      "approve": {
+        "button": "审批",
+        "title": "审批 {{number}}？",
+        "description": "审批后调出仓库即可发货。",
+        "confirm": "审批",
+        "success": "{{number}} 已审批。"
+      },
+      "reject": {
+        "button": "驳回",
+        "title": "驳回 {{number}}？",
+        "description": "退回草稿并释放预留库存，申请人可看到原因。",
+        "confirm": "驳回",
+        "success": "{{number}} 已退回草稿。"
+      },
+      "cancel": {
+        "button": "取消",
+        "title": "取消 {{number}}？",
+        "description": "申请终止，所有预留库存将释放。",
+        "confirm": "取消调拨",
+        "success": "{{number}} 已取消。"
+      },
+      "recall": {
+        "button": "召回发运",
+        "title": "召回 {{number}}？",
+        "description": "尚未收货：所有在途货物退回调出仓库，调拨单取消。",
+        "confirm": "召回",
+        "success": "{{number}} 已召回。"
+      },
+      "reverse": {
+        "button": "冲销",
+        "title": "冲销 {{number}}？",
+        "description": "每笔移动及其分录都将冲销，库存退回调出仓库。",
+        "confirm": "冲销",
+        "success": "{{number}} 已冲销。",
+        "warning": "如果调入仓库已使用收到的库存，冲销将失败。"
+      },
+      "finalize": {
+        "button": "关闭调拨",
+        "title": "关闭 {{number}}？",
+        "description": "所有数量均已核对，调拨单关闭后不能再更改。",
+        "confirm": "关闭",
+        "success": "{{number}} 已关闭。"
+      }
+    },
+    "detail": {
+      "back": "调拨",
+      "tabsLabel": "调拨分区",
+      "tabs": {
+        "lines": "明细",
+        "documents": "单据",
+        "reconciliation": "对账",
+        "timeline": "时间线"
+      },
+      "noLines": "此调拨单尚无明细。",
+      "fefo": "按最近到期选批次",
+      "shortReason": "少发：{{reason}}",
+      "rejectionReason": "收货时拒收：{{reason}}",
+      "ownRequest": "此申请由你创建或提交，需要由其他人审批。",
+      "pendingTitle": "待审批",
+      "pendingDescription": "库存已为此调拨预留，直到发货、驳回或取消。",
+      "rejectedTitle": "已于 {{date}} 驳回",
+      "cancelledTitle": "已于 {{date}} 取消",
+      "reversedTitle": "已于 {{date}} 冲销"
+    },
+    "shipment": {
+      "title": "发运",
+      "button": "发运信息",
+      "description": "由谁运送以及预计何时到达。清空字段即可删除。",
+      "carrier": "承运方",
+      "carrierPlaceholder": "例如：餐厅货车",
+      "vehicle": "车牌号",
+      "driver": "司机",
+      "phone": "司机电话",
+      "tracking": "跟踪编号",
+      "arrival": "预计到达",
+      "notes": "发运备注",
+      "saved": "已保存 {{number}} 的发运信息。"
+    },
+    "issue": {
+      "button": "发货",
+      "title": "发货出库",
+      "description": "货物从 {{from}} 出库并在途。仅在少发时修改数量。",
+      "approved": "已审批 {{qty}}",
+      "sent": "实发（{{unit}}）",
+      "shortReason": "为何少发？",
+      "shortReasonPlaceholder": "例如：货架上数量不足",
+      "qtyInvalid": "请输入数字（0 或以上）。",
+      "moreThanApproved": "超过审批数量。",
+      "reasonRequired": "请说明少发原因。",
+      "nothing": "没有任何货物会发出。",
+      "submit": "发货",
+      "success": "{{number}} 的货物已在途。"
+    },
+    "receive": {
+      "button": "收货",
+      "title": "收货",
+      "description": "已到达 {{to}} 的货物。可分多次收货。",
+      "awaiting": "待收 {{qty}}",
+      "received": "实收（{{unit}}）",
+      "rejected": "拒收（{{unit}}）",
+      "shelf": "货架",
+      "defaultShelf": "品项的默认货架",
+      "reason": "拒收原因",
+      "reasonHint": "拒收的货物仍在途，直到退回或核销。",
+      "reasonPlaceholder": "选择原因",
+      "qtyInvalid": "请输入数字（0 或以上）。",
+      "moreThanAwaiting": "实收加拒收超过待收数量。",
+      "reasonRequired": "请选择拒收原因。",
+      "nothing": "请输入实收或拒收数量。",
+      "submit": "收货",
+      "success": "已记录 {{number}} 的收货。"
+    },
+    "inTransit": {
+      "title": "在途货物",
+      "description": "已从仓库发出但尚未到达的全部货物。",
+      "item": "品项",
+      "qtyColumn": "数量",
+      "value": "金额",
+      "issuedAt": "发出时间",
+      "totalValue": "在途总金额",
+      "onTheWay": "在途 {{qty}}",
+      "rejectedPending": "拒收 {{qty}}",
+      "qty": "数量（{{unit}}）",
+      "qtyInvalid": "请输入数字（0 或以上）。",
+      "moreThanInTransit": "超过在途数量。",
+      "nothing": "请至少在一行输入数量。",
+      "empty": {
+        "title": "暂无在途货物",
+        "description": "货物在发货与收货之间会显示在这里。"
+      }
+    },
+    "return": {
+      "button": "退回调出方",
+      "title": "退回调出仓库",
+      "description": "仍在途的库存退回 {{from}}。",
+      "shelf": "退回货架",
+      "defaultShelf": "原行货架或默认货架",
+      "reason": "原因",
+      "reasonPlaceholder": "例如：运输途中损坏",
+      "submit": "退回",
+      "success": "已记录 {{number}} 的退回。"
+    },
+    "writeOff": {
+      "button": "核销",
+      "title": "核销损失",
+      "description": "途中丢失的库存作为费用核销。",
+      "type": "发生了什么",
+      "typePlaceholder": "请选择",
+      "typeRequired": "请选择发生的情况。",
+      "notes": "备注",
+      "submit": "核销",
+      "success": "已记录 {{number}} 的核销。"
+    },
+    "rejectionReasons": {
+      "damaged": "损坏",
+      "expired": "过期",
+      "wrong_item": "品项错误",
+      "quality": "质量问题",
+      "excess": "超出订购",
+      "other": "其他"
+    },
+    "varianceTypes": {
+      "damage": "损坏",
+      "theft": "被盗",
+      "count_error": "清点错误",
+      "expiry": "过期",
+      "lost": "丢失",
+      "other": "其他"
+    },
+    "documents": {
+      "types": {
+        "GIV": "出库单",
+        "GRV": "入库单",
+        "RTV": "退回单",
+        "WOF": "核销单",
+        "REV": "冲销单"
+      },
+      "empty": {
+        "title": "暂无单据",
+        "description": "发货、收货、退回或核销时会生成单据。"
+      }
+    },
+    "reconciliation": {
+      "item": "品项",
+      "ok": "全部对平",
+      "open": "尚未对平",
+      "hint": "已发 = 已收 + 退回 + 核销 + 仍在途。"
+    },
+    "events": {
+      "created": "已创建",
+      "submitted": "已提交",
+      "approved": "已审批",
+      "rejected": "已驳回",
+      "cancelled": "已取消",
+      "goods_issued": "已发货",
+      "shipment_updated": "发运信息已更新",
+      "received": "已收货",
+      "received_with_rejection": "部分拒收",
+      "returned": "已退回调出方",
+      "variance_written_off": "损失已核销",
+      "fully_received": "已全部收货",
+      "closed": "已关闭",
+      "recalled": "发运已召回",
+      "reversed": "已冲销"
+    },
+    "templates": {
+      "title": "模板",
+      "description": "经常重复的调拨，一键创建。",
+      "new": "新建模板",
+      "newTitle": "新建调拨模板",
+      "newDescription": "两个仓库和常用明细。",
+      "name": "模板名称",
+      "namePlaceholder": "例如：Abdoun 每日补货",
+      "nameHint": "模板不保存批次和货架。",
+      "nameRequired": "请输入名称。",
+      "fixLines": "每行都需要品项、数量和单位。",
+      "saveTitle": "保存为模板",
+      "saveDescription_other": "两个仓库和 {{count}} 行明细将以名称保存。",
+      "saveConfirm": "保存模板",
+      "saved": "模板“{{name}}”已保存。",
+      "pickTitle": "从模板新建",
+      "pickDescription": "将按模板的仓库和明细创建草稿。",
+      "use": "使用",
+      "used": "已从模板创建草稿 {{number}}。",
+      "delete": "删除 {{name}}",
+      "deleteTitle": "删除“{{name}}”？",
+      "deleteDescription": "将从列表中移除，已创建的调拨单保留。",
+      "deleteConfirm": "删除",
+      "deleted": "模板“{{name}}”已删除。",
+      "empty": {
+        "title": "暂无模板",
+        "description": "将经常重复的调拨保存为模板。"
+      }
+    },
+    "trace": {
+      "empty": {
+        "title": "未调拨",
+        "description": "此批次未在仓库之间移动。"
+      }
+    },
+    "performance": {
+      "title": "绩效",
+      "description": "调拨的速度与准确度（按期间内创建的调拨）。",
+      "total": "调拨数",
+      "approval": "平均审批时长",
+      "transit": "平均在途时长",
+      "cycle": "平均完整周期",
+      "hours": "{{value}} 小时",
+      "fillRate": "满足率",
+      "fillRateHint": "实发相对申请的比例。",
+      "accuracy": "收货准确率",
+      "accuracyHint": "实收相对实发的比例。",
+      "quantities": "数量",
+      "mixedUnits": "各品项按基本单位合计。",
+      "byStatus": "按状态"
     }
   }
 }

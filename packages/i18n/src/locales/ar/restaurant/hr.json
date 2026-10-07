@@ -1,0 +1,350 @@
+{
+  "common": {
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…"
+  },
+  "employees": {
+    "title": "الموظفون",
+    "description": "ملفات الموارد البشرية لفريقك — وهي غير حسابات الدخول للنظام.",
+    "add": "موظف جديد",
+    "search": "ابحث بالاسم أو الرقم الوظيفي أو الرقم الوطني",
+    "unknownBranch": "فرع غير معروف",
+    "filters": {
+      "status": "حالة التوظيف",
+      "all": "الكل",
+      "allPositions": "كل الوظائف"
+    },
+    "status": {
+      "active": "على رأس عمله",
+      "on_leave": "في إجازة",
+      "suspended": "موقوف",
+      "terminated": "منتهية خدمته"
+    },
+    "columns": {
+      "name": "الموظف",
+      "position": "الوظيفة",
+      "branch": "الفرع",
+      "hireDate": "تاريخ التعيين",
+      "status": "الحالة"
+    },
+    "empty": {
+      "title": "لا يوجد موظفون بعد",
+      "description": "أضف فريقك لتبقى بياناتهم ورواتبهم وحضورهم في مكان واحد."
+    },
+    "gender": {
+      "male": "ذكر",
+      "female": "أنثى"
+    },
+    "attendance": {
+      "none": "غير محددة",
+      "biometric": "بصمة",
+      "pin": "رمز PIN",
+      "geofenced_mobile": "تطبيق الموبايل (داخل الفرع)"
+    },
+    "attendanceHint": {
+      "biometric": "يسجّل حضوره على جهاز البصمة.",
+      "pin": "يسجّل حضوره برمز شخصي.",
+      "geofenced_mobile": "يسجّل حضوره من هاتفه، داخل نطاق الفرع فقط."
+    },
+    "fields": {
+      "fullName": "الاسم الكامل",
+      "nationalId": "الرقم الوطني",
+      "dateOfBirth": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "nationality": "الجنسية",
+      "photoUrl": "رابط الصورة",
+      "branch": "الفرع",
+      "hireDate": "تاريخ التعيين",
+      "attendanceMethod": "طريقة الحضور",
+      "baseSalary": "الراتب الأساسي",
+      "currency": "العملة",
+      "socialSecurity": "الضمان الاجتماعي",
+      "bankName": "البنك",
+      "iban": "رقم الآيبان (IBAN)",
+      "terminationDate": "آخر يوم عمل",
+      "code": "الرقم الوظيفي",
+      "position": "الوظيفة",
+      "createdAt": "تاريخ الإضافة",
+      "department": "القسم"
+    },
+    "form": {
+      "newTitle": "موظف جديد",
+      "editTitle": "تعديل {{name}}",
+      "newDescription": "يُعطى الرقم الوظيفي تلقائيًا.",
+      "editDescription": "يُحفظ فقط ما تغيّره.",
+      "create": "إضافة الموظف",
+      "save": "حفظ التغييرات",
+      "created": "تمت إضافة {{name}} برقم {{code}}.",
+      "updated": "تم تحديث {{name}}.",
+      "sections": {
+        "personal": "البيانات الشخصية",
+        "work": "العمل",
+        "pay": "الراتب والبنك"
+      },
+      "nationalIdHint": "يجب ألا يتكرر.",
+      "notSaid": "غير محدد",
+      "nationalityPlaceholder": "اختر دولة",
+      "noMatches": "لا توجد نتائج",
+      "photoHint": "اختياري — رابط لصورة.",
+      "branchMoveHint": "النقل إلى فرع آخر يتطلب صلاحية عليه.",
+      "branchPlaceholder": "اختر فرعًا",
+      "salaryHint": "فارغ = 0. حتى 4 خانات عشرية.",
+      "currencyHint": "فارغ = عملة الفرع ({{currency}}).",
+      "branchCurrency": "عملة الفرع",
+      "socialOn": "مشترك في الضمان الاجتماعي.",
+      "socialOff": "غير مشترك في الضمان الاجتماعي.",
+      "ibanHint": "المسافات مسموحة — نتحقق منه أثناء الكتابة.",
+      "errors": {
+        "nameRequired": "أدخل الاسم الكامل.",
+        "nationalIdRequired": "أدخل الرقم الوطني.",
+        "hireDateRequired": "أدخل تاريخ التعيين.",
+        "branchRequired": "اختر فرعًا.",
+        "tooLong": "النص طويل جدًا.",
+        "dateInvalid": "أدخل تاريخًا صحيحًا.",
+        "birthAfterHire": "يجب أن يكون تاريخ الميلاد قبل تاريخ التعيين.",
+        "ibanInvalid": "رقم الآيبان غير صحيح. تحقق من الحروف والأرقام.",
+        "salaryInvalid": "أدخل رقمًا ≥ 0 (حتى 4 خانات عشرية).",
+        "urlInvalid": "أدخل رابطًا يبدأ بـ http:// أو https://."
+      },
+      "positionHint": "المسمى الوظيفي من قائمة الوظائف.",
+      "noPosition": "بدون وظيفة",
+      "noPositionsYet": "لا توجد وظائف بعد — أضفها أولًا من «المسميات الوظيفية»."
+    },
+    "statusDialog": {
+      "active": {
+        "title": "إعادة {{name}} إلى العمل؟",
+        "description": "سيظهر على رأس عمله من جديد، ويُمسح تاريخ آخر يوم عمل.",
+        "confirm": "إعادة إلى العمل"
+      },
+      "on_leave": {
+        "title": "تحويل {{name}} إلى إجازة؟",
+        "description": "يبقى ضمن الفريق، ويمكنك إعادته في أي وقت.",
+        "confirm": "إجازة"
+      },
+      "suspended": {
+        "title": "إيقاف {{name}}؟",
+        "description": "يبقى ضمن الفريق لكن يظهر موقوفًا.",
+        "confirm": "إيقاف"
+      },
+      "terminated": {
+        "title": "إنهاء خدمة {{name}}؟",
+        "description": "يبقى ملفه وسجله محفوظين.",
+        "confirm": "إنهاء الخدمة",
+        "hint": "ليس قبل تاريخ التعيين ({{date}}).",
+        "problem": {
+          "invalid": "أدخل تاريخًا صحيحًا.",
+          "beforeHire": "لا يمكن أن يكون آخر يوم قبل تاريخ التعيين."
+        }
+      },
+      "saved": "حالة {{name}} الآن: {{status}}."
+    },
+    "attendanceDialog": {
+      "title": "كيف يسجّل {{name}} حضوره؟",
+      "description": "يُطبّق التغيير فورًا.",
+      "saved": "طريقة الحضور: {{method}}."
+    },
+    "actions": {
+      "backToWork": "إعادة إلى العمل",
+      "onLeave": "إجازة",
+      "suspend": "إيقاف",
+      "terminate": "إنهاء الخدمة",
+      "edit": "تعديل",
+      "attendance": "الحضور",
+      "statusFor": "تغيير حالة {{name}}"
+    },
+    "profile": {
+      "back": "الموظفون",
+      "tabsLabel": "أقسام ملف الموظف",
+      "tabs": {
+        "overview": "نظرة عامة",
+        "personal": "البيانات الشخصية",
+        "pay": "الراتب والبنك"
+      },
+      "terminatedTitle": "انتهت خدمته في {{date}}",
+      "terminatedDescription": "يبقى ملفه وسجله محفوظين.",
+      "suspendedTitle": "هذا الموظف موقوف.",
+      "onLeaveTitle": "هذا الموظف في إجازة.",
+      "work": {
+        "title": "العمل",
+        "description": "أين ومنذ متى."
+      },
+      "positionNone": "—",
+      "personal": {
+        "title": "البيانات الشخصية",
+        "description": "من هو هذا الموظف."
+      },
+      "pay": {
+        "title": "الراتب والبنك",
+        "description": "الراتب وأين يُحوَّل."
+      },
+      "yes": "نعم",
+      "no": "لا"
+    },
+    "picker": {
+      "placeholder": "ابحث عن موظف",
+      "searching": "جارٍ البحث…",
+      "noMatches": "لا يوجد موظف مطابق."
+    },
+    "user": {
+      "title": "حساب الدخول",
+      "none": "غير مربوط بمستخدم.",
+      "notActive": "لا يستطيع هذا المستخدم الدخول الآن (غير فعّال).",
+      "whyTitle": "اربط مستخدمًا ليتمكن هذا الموظف من البصمة",
+      "whyDescription": "البصمة وشاشات الموظف الخاصة (ورديّاته وإجازاته وقسائم راتبه) تحتاج حساب دخول مربوطًا.",
+      "link": "ربط مستخدم",
+      "change": "تغيير",
+      "unlink": "إلغاء الربط",
+      "cancel": "إلغاء",
+      "noUserAccess": "تحتاج صلاحية عرض المستخدمين لاختيار مستخدم.",
+      "linkTitle": "ربط حساب دخول",
+      "linkDescription": "المستخدم الذي يدخل به {{name}}.",
+      "pick": "المستخدم",
+      "pickHint": "يُربط المستخدم بموظف واحد فقط.",
+      "pickPlaceholder": "ابحث بالاسم أو اسم المستخدم أو البريد",
+      "noUsers": "لا يوجد مستخدم مطابق.",
+      "linked": "رُبط {{name}} بمستخدم.",
+      "openOther": "فتح الموظف المربوط به",
+      "unlinkTitle": "إلغاء ربط {{user}}؟",
+      "unlinkDescription": "لن يستطيع هذا الموظف البصمة حتى يُربط بمستخدم آخر.",
+      "unlinked": "أُلغي ربط {{name}} بالمستخدم.",
+      "statuses": {
+        "active": "فعّال",
+        "suspended": "موقوف",
+        "terminated": "منتهٍ"
+      }
+    }
+  },
+  "departments": {
+    "title": "الأقسام",
+    "description": "هيكل المطعم: المطبخ، الخدمة، المستودعات…",
+    "new": "قسم جديد",
+    "search": "ابحث عن قسم",
+    "noMatches": "لا يوجد قسم مطابق.",
+    "wholeRestaurant": "المطعم كله",
+    "allBranches": "كل الفروع",
+    "expand": "إظهار الأقسام التابعة لـ{{name}}",
+    "collapse": "إخفاء الأقسام التابعة لـ{{name}}",
+    "empty": {
+      "title": "لا توجد أقسام بعد",
+      "description": "أضف الأقسام الرئيسية، ثم الأقسام التابعة لها."
+    },
+    "fields": {
+      "name": "الاسم",
+      "branch": "الفرع",
+      "parent": "يتبع لـ",
+      "manager": "المدير"
+    },
+    "actions": {
+      "for": "إجراءات {{name}}",
+      "addChild": "إضافة قسم تابع",
+      "edit": "تعديل"
+    },
+    "form": {
+      "newTitle": "قسم جديد",
+      "editTitle": "تعديل القسم",
+      "description": "قسم للمطعم كله أو لفرع واحد.",
+      "namePlaceholder": "مثلًا: المطبخ",
+      "nameRequired": "أدخل الاسم.",
+      "branchHint": "يبقى القسم التابع في فرع القسم الأعلى نفسه.",
+      "parentHint": "اتركه فارغًا لقسم رئيسي.",
+      "topLevel": "لا شيء (قسم رئيسي)",
+      "managerHint": "اختياري — الموظف الذي يديره.",
+      "clearManager": "إزالة المدير",
+      "create": "إضافة القسم",
+      "save": "حفظ",
+      "created": "أُضيف القسم «{{name}}».",
+      "updated": "حُفظ القسم «{{name}}»."
+    }
+  },
+  "positions": {
+    "title": "المسميات الوظيفية",
+    "description": "الوظائف ومن يتبع لمن.",
+    "new": "وظيفة جديدة",
+    "search": "ابحث عن وظيفة",
+    "noMatches": "لا توجد وظيفة مطابقة.",
+    "showStopped": "إظهار الموقوفة",
+    "viewLabel": "العرض",
+    "views": {
+      "list": "الوظائف",
+      "chart": "الهيكل التنظيمي"
+    },
+    "top": "أعلى الهيكل",
+    "reportsToLine": "يتبع لـ{{title}}",
+    "active": "فعّالة",
+    "stopped": "موقوفة",
+    "gradeBadge": "الدرجة {{grade}}",
+    "empty": {
+      "title": "لا توجد وظائف بعد",
+      "description": "أضف مسميات مثل المالك، مدير الفرع، رئيس الطهاة."
+    },
+    "fields": {
+      "title": "المسمى",
+      "reportsTo": "يتبع لـ",
+      "department": "القسم",
+      "grade": "الدرجة",
+      "status": "الحالة"
+    },
+    "actions": {
+      "for": "إجراءات {{title}}",
+      "edit": "تعديل",
+      "addUnder": "إضافة وظيفة تابعة",
+      "stop": "إيقاف",
+      "activate": "إعادة التفعيل"
+    },
+    "form": {
+      "newTitle": "وظيفة جديدة",
+      "editTitle": "تعديل الوظيفة",
+      "description": "مسمى وظيفي وموقعه في الهيكل.",
+      "titlePlaceholder": "مثلًا: رئيس الطهاة",
+      "titleRequired": "أدخل المسمى.",
+      "reportsToHint": "الوظائف الفعّالة فقط، ولا يمكن اختيار وظيفة تابعة لهذه.",
+      "top": "لا أحد (أعلى الهيكل)",
+      "noDepartment": "بدون قسم",
+      "gradeHint": "اختيارية، من 0 إلى {{max}} — الأصغر أعلى رتبة.",
+      "gradeInvalid": "أدخل عددًا صحيحًا من 0 إلى 99.",
+      "create": "إضافة الوظيفة",
+      "save": "حفظ",
+      "created": "أُضيفت الوظيفة «{{title}}».",
+      "updated": "حُفظت الوظيفة «{{title}}»."
+    },
+    "status": {
+      "cancel": "إلغاء",
+      "stop": {
+        "title": "إيقاف «{{title}}»؟",
+        "description": "لن تُعطى لموظفين بعد الآن، وتبقى في السجلات السابقة.",
+        "confirm": "إيقاف",
+        "success": "أُوقفت «{{title}}»."
+      },
+      "activate": {
+        "title": "إعادة تفعيل «{{title}}»؟",
+        "description": "يمكن إعطاؤها للموظفين من جديد.",
+        "confirm": "إعادة التفعيل",
+        "success": "«{{title}}» فعّالة من جديد."
+      },
+      "inUse": {
+        "title": "ما زالت مستخدمة — انقل هؤلاء أولًا",
+        "employees_zero": "لا موظفين فعّالين",
+        "employees_one": "موظف فعّال واحد",
+        "employees_two": "موظفان فعّالان",
+        "employees_few": "{{count}} موظفين فعّالين",
+        "employees_many": "{{count}} موظفًا فعّالًا",
+        "employees_other": "{{count}} موظف فعّال",
+        "children_zero": "لا وظائف تابعة",
+        "children_one": "وظيفة تابعة واحدة",
+        "children_two": "وظيفتان تابعتان",
+        "children_few": "{{count}} وظائف تابعة",
+        "children_many": "{{count}} وظيفة تابعة",
+        "children_other": "{{count}} وظيفة تابعة"
+      }
+    },
+    "chart": {
+      "branch": "الفرع",
+      "allBranches": "كل الفروع",
+      "vacant": "شاغرة",
+      "empty": "لا توجد وظائف لعرضها.",
+      "expand": "إظهار الوظائف التابعة لـ{{title}}",
+      "collapse": "إخفاء الوظائف التابعة لـ{{title}}"
+    }
+  }
+}

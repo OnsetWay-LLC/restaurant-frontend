@@ -5,8 +5,10 @@ import {
 
 import {
   History,
+  Layers,
   Plus,
   Undo2,
+  X,
 } from "lucide-react";
 
 import {
@@ -46,6 +48,10 @@ import {
 } from "../../../branch/branch.types";
 
 import {
+  useMoney,
+} from "../../../lib/money";
+
+import {
   useListUrlState,
 } from "../../../lib/use-list-url-state";
 
@@ -54,8 +60,16 @@ import {
 } from "../../../templates/ListPageTemplate";
 
 import {
+  useBatchNumbers,
+} from "../batches/batches.queries";
+
+import {
   MovementTypeBadge,
 } from "../components/inventory-badges";
+
+import {
+  ShelfTag,
+} from "../locations/components/ShelfTag";
 
 import {
   MOVEMENT_STYLE,
@@ -148,6 +162,7 @@ export function StockLedgerPage() {
       "warehouse",
       "from",
       "to",
+      "batch",
     ]);
 
   const {
@@ -174,6 +189,17 @@ export function StockLedgerPage() {
   const canCreate =
     useCan(INV.movementCreate);
 
+  const canViewBatches =
+    useCan(INV.batchView);
+
+  const batchNumbers =
+    useBatchNumbers(
+      canViewBatches,
+    );
+
+  const money =
+    useMoney();
+
   const query =
     useMovements({
       page: list.page,
@@ -192,7 +218,17 @@ export function StockLedgerPage() {
         list.filters.to ??
           "",
       ),
+      batchId:
+        list.filters.batch,
     });
+
+  const batchNo =
+    (batchId: string | null) =>
+      batchId
+        ? (batchNumbers.data?.get(
+            batchId,
+          ) ?? null)
+        : null;
 
   const [
     movementOpen,
@@ -318,6 +354,37 @@ export function StockLedgerPage() {
                   {t("movements.wasReversed")}
                 </span>
               )}
+              {row.original.reason && (
+                <span className="max-w-48 truncate type-caption italic text-fg-muted">
+                  {t("movements.reasonLine", {
+                    reason:
+                      row.original.reason,
+                  })}
+                </span>
+              )}
+            </div>
+          ),
+        },
+        {
+          id: "batch",
+          header: t("movements.columns.batch"),
+          cell: ({ row }) => (
+            <div className="flex min-w-0 flex-col items-start gap-0.5">
+              <BatchCell
+                batchId={row.original.batchId}
+                batchNo={batchNo(
+                  row.original.batchId,
+                )}
+                canOpen={canViewBatches}
+              />
+              <ShelfTag
+                warehouseId={
+                  row.original.warehouseId
+                }
+                locationId={
+                  row.original.locationId
+                }
+              />
             </div>
           ),
         },
@@ -367,6 +434,25 @@ export function StockLedgerPage() {
           ),
         },
         {
+          id: "cost",
+          header: () => (
+            <span className="block text-end">
+              {t("movements.columns.cost")}
+            </span>
+          ),
+          cell: ({ row }) => (
+            <CostCell
+              movement={row.original}
+              money={money}
+              unit={lookups.unitShort(
+                lookups.itemById.get(
+                  row.original.itemId,
+                )?.baseUomId,
+              )}
+            />
+          ),
+        },
+        {
           id: "actions",
           header: () => (
             <span className="sr-only">
@@ -393,9 +479,9 @@ export function StockLedgerPage() {
           ),
         },
       ],
-      // actionsFor depends on these
+      // actionsFor / batchNo depend on these
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [t, locale, lookups, reversedIds, canCreate],
+      [t, locale, lookups, reversedIds, canCreate, batchNumbers.data, canViewBatches, money],
     );
 
   const newMovementButton = (
@@ -419,7 +505,8 @@ export function StockLedgerPage() {
     Boolean(list.filters.item) ||
     Boolean(list.filters.warehouse) ||
     Boolean(list.filters.from) ||
-    Boolean(list.filters.to);
+    Boolean(list.filters.to) ||
+    Boolean(list.filters.batch);
 
   return (
     <>
@@ -438,6 +525,41 @@ export function StockLedgerPage() {
         }
         summary={
           <div className="space-y-3">
+            {/* From a batch page: one batch */}
+            {list.filters.batch && (
+              <div className="flex flex-wrap items-center gap-2 rounded-input border border-brand-primary/25 bg-brand-soft px-3 py-2">
+                <Layers
+                  aria-hidden="true"
+                  className="size-4 text-brand-primary"
+                />
+                <span className="type-body-sm text-fg">
+                  {t("movements.filters.batchOnly", {
+                    batch:
+                      batchNo(
+                        list.filters.batch,
+                      ) ??
+                      t("movements.batchUnknown"),
+                  })}
+                </span>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() =>
+                    list.setFilter(
+                      "batch",
+                      null,
+                    )
+                  }
+                >
+                  <X
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                  {t("movements.filters.allBatches")}
+                </Button>
+              </div>
+            )}
+
             {/* Type chips */}
             <div
               role="group"
@@ -731,13 +853,25 @@ export function StockLedgerPage() {
                       </p>
                     </div>
                     <div className="flex shrink-0 items-start gap-2">
-                      <SignedQty
-                        movement={movement}
-                        lookups={lookups}
-                        muted={reversedIds.has(
-                          movement.id,
-                        )}
-                      />
+                      <div className="space-y-1">
+                        <SignedQty
+                          movement={movement}
+                          lookups={lookups}
+                          muted={reversedIds.has(
+                            movement.id,
+                          )}
+                        />
+                        <CostCell
+                          movement={movement}
+                          money={money}
+                          unit={lookups.unitShort(
+                            lookups.itemById.get(
+                              movement.itemId,
+                            )?.baseUomId,
+                          )}
+                          compact
+                        />
+                      </div>
                       <RowActionsMenu
                         dir={i18n.dir()}
                         label={t(
@@ -952,6 +1086,130 @@ function SignedQty({
           })}
         </p>
       )}
+    </div>
+  );
+}
+
+/*
+ * The batch a movement touched (a link to
+ * its page), or "old stock" from before
+ * batches (Batches v1.2 §1.3).
+ */
+function BatchCell({
+  batchId,
+  batchNo,
+  canOpen,
+}: {
+  batchId: string | null;
+  batchNo: string | null;
+  canOpen: boolean;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  if (!batchId) {
+    return (
+      <span className="type-caption text-fg-muted">
+        {t("movements.result.oldStock")}
+      </span>
+    );
+  }
+
+  const label =
+    batchNo ??
+    t("movements.batchUnknown");
+
+  return canOpen ? (
+    <Link
+      to={`/inventory/batches/${batchId}`}
+      dir={batchNo ? "ltr" : undefined}
+      className="
+        block
+        max-w-full
+        truncate
+        rounded-sm
+        font-mono
+        type-body-sm
+        font-semibold
+        text-fg
+        transition-colors
+        hover:text-brand-primary
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-focus-ring
+      "
+    >
+      {label}
+    </Link>
+  ) : (
+    <span
+      dir={batchNo ? "ltr" : undefined}
+      className="font-mono type-body-sm text-fg"
+    >
+      {label}
+    </span>
+  );
+}
+
+/*
+ * Costing v1.3 §2: total (signed, like the
+ * quantity) and the cost of one base unit at
+ * the time. "—" before costing existed.
+ */
+function CostCell({
+  movement,
+  money,
+  unit,
+  compact = false,
+}: {
+  movement: Movement;
+  money: ReturnType<typeof useMoney>;
+  unit: string;
+  compact?: boolean;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  if (!movement.totalCost) {
+    return compact ? null : (
+      <span className="block text-end text-fg-muted">
+        —
+      </span>
+    );
+  }
+
+  return (
+    <div className="text-end">
+      <p className="font-semibold tabular-nums text-fg">
+        {money.format(
+          movement.totalCost,
+          {
+            signed: true,
+          },
+        )}{" "}
+        <span className="type-caption font-normal text-fg-muted">
+          {money.currency}
+        </span>
+      </p>
+      {!compact &&
+        movement.unitCost && (
+          <p className="type-caption tabular-nums text-fg-muted">
+            {t("movements.unitCostLine", {
+              cost: money.format(
+                movement.unitCost,
+              ),
+              unit,
+            })}
+          </p>
+        )}
     </div>
   );
 }

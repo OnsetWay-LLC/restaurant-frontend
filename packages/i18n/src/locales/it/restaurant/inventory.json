@@ -74,7 +74,8 @@
       "costing": "Metodo di valorizzazione",
       "status": "Stato",
       "createdAt": "Creato",
-      "updatedAt": "Ultimo aggiornamento"
+      "updatedAt": "Ultimo aggiornamento",
+      "storageKind": "Tipo di conservazione"
     },
     "form": {
       "createTitle": "Nuovo magazzino",
@@ -117,6 +118,43 @@
       "confirm": "Sblocca",
       "success": "{{name}} è di nuovo attivo.",
       "reasonWas": "Bloccato per: {{reason}}"
+    },
+    "storage": {
+      "general": {
+        "label": "Generale",
+        "description": "Prodotti secchi a temperatura ambiente."
+      },
+      "cold_storage": {
+        "label": "Cella frigorifera",
+        "description": "Refrigerati: latticini, verdure, carne."
+      },
+      "freezer": {
+        "label": "Congelatore",
+        "description": "Prodotti surgelati."
+      },
+      "kitchen_prep": {
+        "label": "Preparazione cucina",
+        "description": "Scorte in cucina per il lavoro di oggi."
+      },
+      "in_transit": {
+        "label": "Merce in transito",
+        "description": "Scorte in viaggio tra magazzini."
+      },
+      "scrap": {
+        "label": "Scarti",
+        "description": "Scorte danneggiate tolte dall'uso."
+      }
+    },
+    "system": {
+      "badge": "Sistema",
+      "inTransit": {
+        "title": "Magazzino di sistema: merce in transito",
+        "description": "Contiene la merce uscita da un magazzino e non ancora arrivata all'altro. È gestito dai trasferimenti: non si può modificare, congelare né registrarvi movimenti."
+      },
+      "scrap": {
+        "title": "Magazzino di sistema: scarti",
+        "description": "Contiene le scorte danneggiate tolte dall'uso. È gestito dal sistema: non si può modificare, congelare né registrarvi movimenti."
+      }
     }
   },
   "detail": {
@@ -125,7 +163,9 @@
     "tabs": {
       "overview": "Panoramica",
       "stock": "Stock",
-      "links": "Rifornimenti"
+      "links": "Rifornimenti",
+      "shelves": "Scaffali",
+      "shelfStock": "Giacenze per scaffale"
     },
     "frozen": {
       "title": "Bloccato {{time}}",
@@ -214,8 +254,8 @@
       "description": "Stock nei tuoi magazzini",
       "total": "Totale disponibile",
       "perWarehouse_one": "In {{count}} magazzino",
-      "perWarehouse_other": "In {{count}} magazzini",
       "perWarehouse_many": "In {{count}} magazzini",
+      "perWarehouse_other": "In {{count}} magazzini",
       "noStock": "In nessun magazzino al momento"
     }
   },
@@ -257,7 +297,9 @@
       "type": "Tipo",
       "item": "Articolo",
       "warehouse": "Magazzino",
-      "qty": "Quantità"
+      "qty": "Quantità",
+      "batch": "Lotto",
+      "cost": "Costo"
     },
     "filters": {
       "type": "Tipo di movimento",
@@ -265,7 +307,9 @@
       "item": "Articolo",
       "warehouse": "Magazzino",
       "from": "Dal",
-      "to": "Al"
+      "to": "Al",
+      "batchOnly": "Solo il lotto {{batch}}",
+      "allBatches": "Tutti i lotti"
     },
     "empty": {
       "title": "Ancora nessun movimento",
@@ -304,8 +348,8 @@
       "qtyHintWhole": "Solo numeri interi per questa unità.",
       "qtyHintDecimals_zero": "Solo numeri interi per questa unità.",
       "qtyHintDecimals_one": "Fino a {{count}} decimale.",
-      "qtyHintDecimals_other": "Fino a {{count}} decimali.",
       "qtyHintDecimals_many": "Fino a {{count}} decimali.",
+      "qtyHintDecimals_other": "Fino a {{count}} decimali.",
       "unit": "Unità",
       "unitPlaceholder": "Scegli un'unità",
       "unitBase": "{{name}} (unità di base)",
@@ -327,9 +371,118 @@
         "wholeOnly": "Questa unità accetta solo numeri interi.",
         "tooManyDecimals_zero": "Questa unità accetta solo numeri interi.",
         "tooManyDecimals_one": "Usa al massimo {{count}} decimale per questa unità.",
+        "tooManyDecimals_many": "Usa al massimo {{count}} decimali per questa unità.",
         "tooManyDecimals_other": "Usa al massimo {{count}} decimali per questa unità.",
-        "tooManyDecimals_many": "Usa al massimo {{count}} decimali per questa unità."
+        "tooLong": "È troppo lungo.",
+        "batchNoRequired": "Inserisci un numero di lotto.",
+        "expiryRequired": "Inserisci la data di scadenza.",
+        "expiryInvalid": "Inserisci una data valida.",
+        "expiryPast": "La scadenza non può essere prima di oggi.",
+        "batchRequired": "Scegli un lotto.",
+        "costRequired": "Inserisci il prezzo unitario.",
+        "costInvalid": "Inserisci un numero (fino a 4 decimali).",
+        "costPositive": "Il prezzo deve essere maggiore di zero.",
+        "overrideNotAllowed": "Non puoi saltare il lotto di turno. Usa «Automatico» o scegli quel lotto.",
+        "reasonRequired": "Indica un motivo (almeno 3 lettere).",
+        "locationRequired": "Scegli lo scaffale per la merce.",
+        "noShelves": "Questo magazzino non ha ancora scaffali.",
+        "supplierRequired": "Scegli il fornitore."
+      },
+      "note": "Nota",
+      "noteHint": "Facoltativa: ad es. il fornitore o il motivo.",
+      "reason": "Motivo",
+      "reasonHint": "Obbligatorio: perché questo lotto e non quello di turno.",
+      "shelf": {
+        "label": "Scaffale",
+        "placeholder": "Scegli uno scaffale",
+        "all": "Tutti gli scaffali (scadenza più vicina prima)",
+        "inHint": "Dove viene messa la merce.",
+        "outHint": "Lascia su tutti gli scaffali per prendere la scadenza più vicina ovunque sia.",
+        "defaultHint": "Lo scaffale predefinito di questo articolo qui è {{code}}.",
+        "defaultOption": "{{name}} (predefinito)",
+        "noneTitle": "Questo magazzino non ha scaffali",
+        "noneDescription": "La merce non può entrare finché il magazzino non ha almeno uno scaffale.",
+        "addShelves": "Aggiungi scaffali"
+      },
+      "source": {
+        "label": "Da dove viene la merce?",
+        "supplier": "Da un fornitore",
+        "supplierHint": "Un acquisto: viene accreditato il conto del fornitore.",
+        "opening": "Giacenza iniziale",
+        "openingHint": "Merce che avevi già, registrata per la prima volta.",
+        "supplierField": "Fornitore"
       }
+    },
+    "reasonLine": "Nota: {{reason}}",
+    "costLine": "Valore {{total}} {{currency}}",
+    "unitCostLine": "{{cost}} per {{unit}}",
+    "batchUnknown": "Lotto",
+    "batch": {
+      "title": "Lotto",
+      "modes": {
+        "auto": "Automatico (scade prima)",
+        "pick": "Scegli un lotto",
+        "new": "Nuovo lotto"
+      },
+      "number": "Numero di lotto",
+      "numberHint": "Te ne abbiamo suggerito uno: tienilo o scrivi quello sulla confezione.",
+      "newNumber": "Suggerisci un altro numero",
+      "expiry": "Data di scadenza",
+      "expiryHint": "Oggi o dopo.",
+      "expiryQuick": "Scadenze rapide",
+      "quick": {
+        "week": "+7 giorni",
+        "month": "+30 giorni",
+        "quarter": "+3 mesi",
+        "year": "+1 anno"
+      },
+      "supplierRef": "Lotto del fornitore",
+      "supplierRefHint": "Facoltativo: utile in caso di richiamo del fornitore.",
+      "pick": "Lotto",
+      "pickHint": "Prima quello che scade prima.",
+      "pickFirst": "Scegli prima il magazzino.",
+      "loading": "Caricamento lotti…",
+      "pickPlaceholder": "Scegli un lotto",
+      "none": "Nessun lotto qui",
+      "fefoOption": "{{batch}} — di turno",
+      "expires": "Scade il {{date}}",
+      "problem": {
+        "empty": "esaurito",
+        "expired": "scaduto: registralo come scarto",
+        "blocked": "bloccato"
+      },
+      "override": {
+        "title": "Non è il lotto di turno",
+        "denied": "Non puoi saltare il lotto di turno",
+        "description": "Il lotto {{batch}} scade prima. Scrivi perché prendi questo."
+      },
+      "autoIssue": "Preso dal lotto che scade prima. Quelli scaduti e bloccati vengono saltati.",
+      "autoRemove": "Preso dal lotto che scade prima, prima gli scaduti. Quelli bloccati vengono saltati.",
+      "noneAvailable": "Qui non può uscire nessun lotto",
+      "noneAvailableHint": "Quello che resta è scaduto o bloccato. Registra gli scaduti come scarto o sblocca un lotto.",
+      "splitTitle": "Come verrà preso",
+      "first": "di turno",
+      "short": "{{qty}} in più di quanto contengono questi lotti."
+    },
+    "cost": {
+      "unitCost": "Prezzo per {{unit}}",
+      "receiveHint": "Quanto hai pagato per un'unità, come inserita sopra.",
+      "adjustHint": "Facoltativo: vuoto usa il costo medio attuale.",
+      "total": "Totale",
+      "unitCostGeneric": "Prezzo unitario"
+    },
+    "result": {
+      "title": "Movimento salvato",
+      "description": "Ecco esattamente dove è andato.",
+      "split_one": "Da {{count}} lotto",
+      "split_other": "Diviso su {{count}} lotti",
+      "batch": "Lotto",
+      "oldStock": "Scorte vecchie (senza lotto)",
+      "value": "Valore",
+      "another": "Registrane un altro",
+      "done": "Fatto",
+      "shelf": "Scaffale {{shelf}}",
+      "entry": "Scrittura contabile"
     }
   },
   "items": {
@@ -384,7 +537,8 @@
       "onHand": "Disponibile",
       "batches": "Lotti e scadenze",
       "createdAt": "Creato",
-      "updatedAt": "Ultimo aggiornamento"
+      "updatedAt": "Ultimo aggiornamento",
+      "allowNegative": "Consenti scorte negative"
     },
     "scope": {
       "restaurant": {
@@ -411,7 +565,7 @@
       "baseUnitPlaceholder": "Scegli un'unità",
       "baseUnitTip": "Scegli l'unità più piccola in cui lo conti o lo pesi: kg per la farina, L per l'olio, pezzo per le uova. Scatole e cartoni si aggiungono dopo nella scheda Unità dell'articolo.",
       "branchPlaceholder": "Scegli una filiale",
-      "costingFixed": "Il metodo di valorizzazione non si potrà cambiare in seguito.",
+      "costingFixed": "Puoi cambiarlo dopo nella scheda «Valore» dell'articolo: vale solo per i nuovi movimenti.",
       "fixedTitle": "Unità di base: {{unit}} · {{scope}}",
       "fixedDescription": "L'unità di base si cambia dalla scheda Unità. Dove viene usato e il metodo di valorizzazione restano invariati.",
       "noUnits": {
@@ -426,7 +580,9 @@
         "tooLong": "Il testo è troppo lungo.",
         "branchRequired": "Scegli la filiale.",
         "baseUnitRequired": "Scegli l'unità di base."
-      }
+      },
+      "negativeOn": "Questo articolo può andare sotto zero, solo se lo consentono anche le impostazioni di magazzino.",
+      "negativeOff": "Non si può prelevare più di quanto c'è."
     },
     "archive": {
       "title": "Archiviare {{name}}?",
@@ -453,7 +609,11 @@
         "overview": "Panoramica",
         "stock": "Giacenza",
         "movements": "Movimenti",
-        "units": "Unità"
+        "units": "Unità",
+        "batches": "Lotti",
+        "value": "Valore",
+        "shelves": "Scaffali",
+        "reorder": "Riordino"
       },
       "baseBadge": "Unità di base: {{unit}}",
       "archivedTitle": "Questo articolo è archiviato",
@@ -467,7 +627,9 @@
         "description": "Cos'è questo articolo e come viene tenuta la sua giacenza.",
         "baseUnitValue": "{{unit}} — tutte le giacenze sono tenute in questa unità",
         "batchesOn": "Tracciati",
-        "batchesOff": "Non ancora tracciati"
+        "batchesOff": "Non ancora tracciati",
+        "negativeOn": "Consentito (se lo consentono anche le impostazioni)",
+        "negativeOff": "Non consentito"
       }
     },
     "steps": {
@@ -482,6 +644,1163 @@
       "receiveAction": "Ricevi merce",
       "done": "Fatto:",
       "todo": "Da fare:"
+    },
+    "batches": {
+      "intro": "Cosa resta di ogni consegna, prima quello che scade prima: è l'ordine di uscita.",
+      "emptyTitle": "Nessun lotto",
+      "emptyDescription": "Registra una consegna di questo articolo per creare il primo lotto.",
+      "all": "Apri nei lotti"
+    },
+    "value": {
+      "total": "Valore delle scorte",
+      "average": "Costo medio per {{unit}}",
+      "averageLine": "media {{cost}} {{currency}} / {{unit}}",
+      "change": "Cambia",
+      "howTitle": {
+        "weighted_average": "Media ponderata",
+        "fifo": "Primo entrato, primo uscito"
+      },
+      "how": {
+        "weighted_average": "Ogni unità vale il costo medio di ciò che hai. Ogni consegna sposta la media.",
+        "fifo": "Ogni lotto mantiene il suo prezzo. Ciò che esce è valutato al prezzo del suo lotto."
+      },
+      "empty": "Ancora nessuna scorta da valutare.",
+      "unitCost": "Costo per {{unit}}",
+      "value": "Valore",
+      "atAverage": "al costo medio",
+      "changeTitle": "Cambiare come viene valutato {{name}}?",
+      "changeDescription": "Scegli il metodo di costo per questo articolo.",
+      "changeConfirm": "Cambia metodo",
+      "changed": "Metodo di costo cambiato in {{method}}.",
+      "currentOption": "{{method}} (attuale)",
+      "futureOnly": "Vale solo per i prossimi movimenti. I costi passati non cambiano mai."
+    }
+  },
+  "batches": {
+    "title": "Lotti e scadenze",
+    "description": "Ogni consegna è un lotto. Prima quello che scade prima: è l'ordine di uscita.",
+    "alertSettings": "Impostazioni avviso",
+    "alertWindow_one": "«In scadenza» significa entro {{count}} giorno.",
+    "alertWindow_other": "«In scadenza» significa entro {{count}} giorni.",
+    "status": {
+      "active": "Buono",
+      "near_expiry": "In scadenza",
+      "expired": "Scaduto",
+      "depleted": "Esaurito",
+      "blocked": "Bloccato"
+    },
+    "expiry": {
+      "today": "Scade oggi",
+      "inDays_one": "tra {{count}} giorno",
+      "inDays_other": "tra {{count}} giorni",
+      "daysAgo_one": "scaduto da {{count}} giorno",
+      "daysAgo_other": "scaduto da {{count}} giorni"
+    },
+    "columns": {
+      "batch": "Lotto",
+      "item": "Articolo",
+      "warehouse": "Magazzino",
+      "expiry": "Scade",
+      "qty": "Resta",
+      "status": "Stato"
+    },
+    "ofReceived": "su {{qty}} ricevuti",
+    "filters": {
+      "status": "Stato del lotto",
+      "allStatuses": "Tutti",
+      "item": "Articolo",
+      "warehouse": "Magazzino",
+      "within": "Scade entro",
+      "anyTime": "Sempre",
+      "withinDays_one": "{{count}} giorno",
+      "withinDays_other": "{{count}} giorni",
+      "includeDepleted": "Mostra esauriti"
+    },
+    "empty": {
+      "title": "Ancora nessun lotto",
+      "description": "Ogni consegna registrata crea un lotto con la sua scadenza."
+    },
+    "supplierRefShort": "Fornitore: {{ref}}",
+    "detail": {
+      "back": "Lotti",
+      "tabsLabel": "Sezioni del lotto",
+      "tabs": {
+        "overview": "Panoramica",
+        "warehouses": "Magazzini",
+        "movements": "Movimenti",
+        "transfers": "Trasferimenti"
+      },
+      "blockedTitle": "Questo lotto è bloccato",
+      "blockedReason": "Motivo: {{reason}}",
+      "blockedAt": "dal {{when}}",
+      "expiredTitle": "Questo lotto è scaduto",
+      "expiredDescription": "Non può più uscire. Registra ciò che resta come scarto.",
+      "nearTitle_one": "Scade tra {{count}} giorno",
+      "nearTitle_other": "Scade tra {{count}} giorni",
+      "nearDescription": "Esce per primo. Usalo presto.",
+      "info": {
+        "title": "Dettagli",
+        "description": "Da dove viene questo lotto."
+      }
+    },
+    "actions": {
+      "waste": "Registra come scarto",
+      "block": "Blocca",
+      "unblock": "Sblocca"
+    },
+    "fields": {
+      "onHand": "Resta",
+      "received": "Ricevuto",
+      "expiry": "Scade",
+      "unitCost": "Costo per {{unit}}",
+      "batchNo": "Numero di lotto",
+      "supplierRef": "Lotto del fornitore",
+      "receivedAt": "Ricevuto il",
+      "source": "Origine"
+    },
+    "source": {
+      "receive": "Una consegna",
+      "adjustment": "Una correzione di scorte"
+    },
+    "block": {
+      "title": "Bloccare il lotto {{batch}}?",
+      "description": "Non verrà preso nulla automaticamente finché non lo sblocchi. Puoi comunque registrarlo come scarto.",
+      "confirm": "Blocca lotto",
+      "success": "Il lotto {{batch}} è bloccato.",
+      "reason": "Motivo",
+      "reasonHint": "Tutti vedranno il motivo (3–500 lettere).",
+      "quick": {
+        "quality": "Controllo qualità",
+        "recall": "Richiamo del fornitore",
+        "damaged": "Confezione danneggiata"
+      }
+    },
+    "unblock": {
+      "title": "Sbloccare il lotto {{batch}}?",
+      "description": "Potrà uscire di nuovo al suo turno.",
+      "confirm": "Sblocca",
+      "success": "Il lotto {{batch}} si può usare di nuovo.",
+      "reasonWas": "Era bloccato per: {{reason}}"
+    },
+    "home": {
+      "title": "In scadenza",
+      "calm_one": "Nulla scade nel prossimo {{count}} giorno.",
+      "calm_other": "Nulla scade nei prossimi {{count}} giorni.",
+      "near_one": "{{count}} lotto entro {{days}} giorni",
+      "near_other": "{{count}} lotti entro {{days}} giorni",
+      "expired_one": "{{count}} scaduto",
+      "expired_other": "{{count}} scaduti",
+      "seeAll": "Vedi tutto"
+    }
+  },
+  "settings": {
+    "title": "Impostazioni magazzino",
+    "description": "Per tutto il ristorante.",
+    "saved": "Impostazioni di magazzino salvate.",
+    "nearExpiry": {
+      "title": "Avviso di scadenza",
+      "description": "Quando un lotto inizia a comparire «in scadenza», in arancione e nella home.",
+      "label": "Avvisa con questi giorni di anticipo",
+      "hint_one": "Un lotto è «in scadenza» {{count}} giorno prima della data.",
+      "hint_other": "Un lotto è «in scadenza» {{count}} giorni prima della data.",
+      "quick": "Scelte rapide"
+    },
+    "negative": {
+      "title": "Consenti scorte negative",
+      "on": "Gli articoli che lo consentono possono andare sotto zero.",
+      "off": "Nessun articolo può andare sotto zero.",
+      "bothTitle": "Servono entrambi gli interruttori",
+      "bothDescription": "Le scorte vanno sotto zero solo per gli articoli che lo consentono. Ciò che va sotto zero non ha lotto."
+    },
+    "updatedAt": "Ultima modifica {{when}}",
+    "neverUpdated": "Si usano i valori predefiniti.",
+    "discard": "Annulla modifiche",
+    "errors": {
+      "daysWhole": "Inserisci un numero intero di giorni.",
+      "daysMax": "Al massimo 3650 giorni."
+    }
+  },
+  "locations": {
+    "add": "Aggiungi scaffale",
+    "intro": "Ogni articolo di questo magazzino si trova su uno scaffale. I carichi vanno sullo scaffale scelto o su quello predefinito dell'articolo.",
+    "showStopped_one": "Mostra {{count}} fermo",
+    "showStopped_other": "Mostra {{count}} fermi",
+    "noneWarning": {
+      "title": "Nessuno scaffale",
+      "description": "Carichi e aumenti non si possono salvare qui finché non c'è almeno uno scaffale attivo."
+    },
+    "empty": {
+      "title": "Nessuno scaffale",
+      "description": "Aggiungi gli scaffali o le zone di questo magazzino (es. A-01 Verdure)."
+    },
+    "onShelf": "{{qty}} unità sopra",
+    "emptyShelf": "Vuoto",
+    "status": {
+      "stopped": "Fermo"
+    },
+    "system": {
+      "title": "Qui gli scaffali sono gestiti dal sistema",
+      "description": "È un magazzino di sistema: i suoi scaffali non si possono aggiungere né modificare."
+    },
+    "actions": {
+      "stock": "Vedi cosa c'è",
+      "edit": "Modifica",
+      "stop": "Ferma scaffale",
+      "activate": "Riattiva"
+    },
+    "fields": {
+      "code": "Etichetta scaffale",
+      "name": "Nome"
+    },
+    "form": {
+      "createTitle": "Nuovo scaffale",
+      "editTitle": "Modifica scaffale {{code}}",
+      "description": "L'etichetta è ciò che è scritto sullo scaffale; il nome è come lo chiama il personale.",
+      "create": "Aggiungi scaffale",
+      "codeHint": "Lettere, numeri, punto, trattino o trattino basso — salvato in maiuscolo (A‑01).",
+      "namePlaceholder": "es. Scaffale verdure",
+      "saved": "Scaffale {{code}} salvato.",
+      "created": "Scaffale {{code}} aggiunto.",
+      "errors": {
+        "codeRequired": "Inserisci l'etichetta dello scaffale.",
+        "codeInvalid": "Usa solo lettere, numeri, punto, trattino o trattino basso.",
+        "codeTaken": "{{code}} è già usato in questo magazzino.",
+        "nameRequired": "Inserisci il nome dello scaffale.",
+        "tooLong": "È troppo lungo."
+      }
+    },
+    "stop": {
+      "title": "Fermare lo scaffale {{code}}?",
+      "description": "Uno scaffale fermo non riceve merce e sparisce dagli elenchi. Puoi riattivarlo quando vuoi.",
+      "confirm": "Ferma scaffale",
+      "success": "Scaffale {{code}} fermato.",
+      "hasStockTitle": "C'è merce su questo scaffale",
+      "hasStockDescription": "Sposta prima tutto su un altro scaffale, poi fermalo.",
+      "defaultsNote": "Gli articoli che lo usano come predefinito non avranno più uno scaffale predefinito qui."
+    },
+    "activate": {
+      "title": "Riattivare lo scaffale {{code}}?",
+      "description": "Torna subito negli elenchi.",
+      "confirm": "Riattiva",
+      "success": "Lo scaffale {{code}} è di nuovo attivo."
+    },
+    "unassigned": "Senza scaffale",
+    "unassignedHint": "Scorte di prima degli scaffali. Mettile su uno scaffale così inventario e prelievi le trovano.",
+    "unknownShelf": "Scaffale sconosciuto",
+    "noBatch": "Senza lotto",
+    "lines_one": "{{count}} riga",
+    "lines_other": "{{count}} righe",
+    "putOnShelf": "Metti su uno scaffale",
+    "move": "Sposta",
+    "filters": {
+      "shelf": "Scaffale",
+      "all": "Tutti gli scaffali",
+      "stoppedOption": "{{name}} (fermo)",
+      "includeZero": "Mostra righe vuote"
+    },
+    "stockEmpty": {
+      "title": "Niente qui",
+      "description": "Nessuna giacenza su questo scaffale."
+    },
+    "defaults": {
+      "intro": "Dove va di solito questo articolo in ogni magazzino. Un carico senza scaffale finisce lì e il modulo del movimento lo propone per primo.",
+      "noWarehouses": "Nessun magazzino utilizzabile per questo articolo.",
+      "none": "Nessuno scaffale predefinito",
+      "change": "Cambia",
+      "set": "Imposta scaffale",
+      "remove": "Rimuovi",
+      "dialogTitle": "Scaffale predefinito in {{warehouse}}",
+      "dialogDescription": "I carichi di {{item}} in questo magazzino andranno su questo scaffale se non ne viene scelto uno.",
+      "saved": "Scaffale predefinito salvato.",
+      "noShelves": "Questo magazzino non ha ancora scaffali attivi.",
+      "addShelves": "Aggiungi scaffali",
+      "shelf": "Scaffale",
+      "removeTitle": "Rimuovere lo scaffale predefinito in {{warehouse}}?",
+      "removeDescription": "I carichi qui richiederanno ogni volta la scelta di uno scaffale.",
+      "removed": "Scaffale predefinito rimosso."
+    }
+  },
+  "relocation": {
+    "open": "Sposta tra scaffali",
+    "title": "Sposta tra scaffali",
+    "description": "Stesso magazzino ({{warehouse}}), altro scaffale. Il valore non cambia, quindi nessuna scrittura contabile.",
+    "submit": "Sposta",
+    "from": "Da",
+    "to": "A",
+    "fromPlaceholder": "Scegli lo scaffale attuale",
+    "toPlaceholder": "Scegli uno scaffale",
+    "nothingHere": "Questo articolo non ha giacenze in questo magazzino.",
+    "batch": "Lotto",
+    "batchHint": "Automatico prende prima la scadenza più vicina.",
+    "batchAuto": "Automatico (scadenza più vicina prima)",
+    "reasonHint": "Facoltativo — es. riordino del magazzino.",
+    "preview": "{{qty}} passerà da {{from}} a {{to}}.",
+    "success": "{{qty}} di {{item}} spostato da {{from}} a {{to}}.",
+    "fewShelves": {
+      "title": "Servono due scaffali per spostare",
+      "description": "Aggiungi prima un altro scaffale a questo magazzino."
+    },
+    "errors": {
+      "itemRequired": "Scegli un articolo.",
+      "fromRequired": "Scegli dove si trova ora.",
+      "toRequired": "Scegli dove va.",
+      "sameLocation": "Scegli uno scaffale diverso."
+    }
+  },
+  "vouchers": {
+    "title": "Buoni di magazzino",
+    "description": "Molti articoli in un documento: scarico in cucina, fattura d'acquisto, merce danneggiata… Una bozza non muove nulla; la registrazione muove il magazzino e crea le scritture.",
+    "search": "Cerca per numero di buono o di riferimento",
+    "newIn": "Nuovo buono di carico",
+    "newOut": "Nuovo buono di scarico",
+    "direction": {
+      "in": "Carico",
+      "out": "Scarico"
+    },
+    "status": {
+      "draft": "Bozza",
+      "posted": "Registrato",
+      "cancelled": "Annullato",
+      "reversed": "Stornato"
+    },
+    "columns": {
+      "number": "Numero",
+      "type": "Tipo",
+      "warehouse": "Magazzino",
+      "supplierRef": "Fornitore / riferimento",
+      "lines": "Righe",
+      "cost": "Costo",
+      "status": "Stato",
+      "date": "Data"
+    },
+    "filters": {
+      "direction": "Carico o scarico",
+      "status": "Stato del buono",
+      "allStatuses": "Tutti",
+      "type": "Tipo",
+      "allTypes": "Tutti i tipi",
+      "warehouse": "Magazzino",
+      "from": "Dal",
+      "to": "Al"
+    },
+    "empty": {
+      "title": "Nessun buono",
+      "in": "Qui compaiono i buoni di carico (acquisti, giacenza iniziale, resi).",
+      "out": "Qui compaiono i buoni di scarico (cucina, omaggi, scarti)."
+    },
+    "linesCount_one": "{{count}} riga",
+    "linesCount_other": "{{count}} righe",
+    "systemTypes": {
+      "KITCHEN_ISSUE": "Scarico in cucina",
+      "HOSPITALITY": "Omaggio",
+      "SAMPLES": "Campioni",
+      "WASTE": "Scarto",
+      "DAMAGED": "Danneggiato",
+      "EXPIRED": "Scaduto",
+      "SHORTAGE": "Rettifica in meno",
+      "PURCHASE": "Acquisto da fornitore",
+      "OPENING": "Giacenza iniziale",
+      "KITCHEN_RETURN": "Reso dalla cucina",
+      "SURPLUS": "Rettifica in più"
+    },
+    "effects": {
+      "out": {
+        "issue": {
+          "label": "Scarico",
+          "description": "Consumato (cucina, omaggi, campioni) — al costo del venduto."
+        },
+        "waste": {
+          "label": "Scarto",
+          "description": "Perso, danneggiato o scaduto — a spese per scarti."
+        },
+        "adjustment": {
+          "label": "Rettifica in meno",
+          "description": "Meno di quanto dicono i libri — a differenze di magazzino."
+        }
+      },
+      "in": {
+        "purchase": {
+          "label": "Acquisto",
+          "description": "Comprato da un fornitore — dovuto sul suo conto. Fornitore obbligatorio."
+        },
+        "opening": {
+          "label": "Giacenza iniziale",
+          "description": "Merce che avevi già, registrata per la prima volta — contro saldi di apertura."
+        },
+        "adjustment": {
+          "label": "Rettifica in più",
+          "description": "Più di quanto dicono i libri, o un reso — contro differenze di magazzino."
+        }
+      }
+    },
+    "fields": {
+      "type": "Tipo di buono",
+      "warehouse": "Magazzino",
+      "supplier": "Fornitore",
+      "reference": "Numero di riferimento",
+      "notes": "Nota",
+      "effect": "Effetto",
+      "supplierRef": "Fornitore / riferimento"
+    },
+    "form": {
+      "back": "Buoni",
+      "editTitle": "Modifica {{number}}",
+      "newTitle": {
+        "in": "Nuovo buono di carico",
+        "out": "Nuovo buono di scarico"
+      },
+      "description": {
+        "in": "La merce entra alla registrazione. Acquisti e giacenza iniziale richiedono lotto, scadenza e prezzo su ogni riga.",
+        "out": "La merce esce alla registrazione, prima la scadenza più vicina salvo tu scelga un lotto."
+      },
+      "pickType": "Scegli un tipo",
+      "pickHeadFirst": "Scegli prima tipo e magazzino: le righe dipendono da loro.",
+      "lines_one": "{{count}} riga",
+      "lines_other": "{{count}} righe",
+      "total": "Totale",
+      "addLine": "Aggiungi riga",
+      "removeLine": "Rimuovi riga {{line}}",
+      "saveDraft": "Salva bozza",
+      "saveAndPost": "Salva e registra",
+      "draftHint": "Una bozza non muove il magazzino.",
+      "savedDraft": "Bozza {{number}} salvata.",
+      "savedNotPosted": "La bozza è salvata ma non registrata. Correggi la riga e riprova.",
+      "notDraft": "Si possono modificare solo le bozze.",
+      "openVoucher": "Apri il buono",
+      "noSupplierAccess": "Per scegliere il fornitore serve l'accesso ai fornitori.",
+      "referenceHint": "es. il numero di fattura del fornitore.",
+      "batchMode": "Lotto",
+      "existingBatch": "Lotto esistente",
+      "newBatch": "Nuovo lotto",
+      "batch": "Lotto",
+      "batchAutoHint": "Automatico prende prima la scadenza più vicina.",
+      "pickBatch": "Scegli un lotto",
+      "batchNo": "Numero di lotto",
+      "newBatchNo": "Suggerisci un altro numero",
+      "expiry": "Data di scadenza",
+      "costOptional": "Facoltativo — senza prezzo si usa il costo medio.",
+      "lineNote": "Nota di riga",
+      "errors": {
+        "typeRequired": "Scegli il tipo di buono.",
+        "warehouseRequired": "Scegli il magazzino.",
+        "supplierRequired": "Scegli il fornitore.",
+        "linesRequired": "Aggiungi almeno una riga.",
+        "tooManyLines": "Al massimo 200 righe.",
+        "tooLong": "È troppo lungo.",
+        "itemRequired": "Scegli un articolo.",
+        "qtyRequired": "Inserisci la quantità.",
+        "qtyInvalid": "Inserisci un numero con al massimo 4 decimali.",
+        "qtyPositive": "La quantità deve essere maggiore di zero.",
+        "unitRequired": "Scegli l'unità.",
+        "batchNoRequired": "Inserisci il numero di lotto.",
+        "expiryRequired": "Inserisci la data di scadenza.",
+        "expiryInvalid": "Inserisci una data valida.",
+        "batchRequired": "Scegli il lotto.",
+        "costInvalid": "Inserisci un prezzo con al massimo 4 decimali.",
+        "costPositive": "Il prezzo deve essere maggiore di zero.",
+        "costRequired": "Inserisci il prezzo."
+      }
+    },
+    "actions": {
+      "edit": "Modifica",
+      "reason": "Motivo",
+      "reasonHint": "Almeno 3 caratteri.",
+      "post": {
+        "button": "Registra",
+        "title": "Registrare {{number}}?",
+        "description": {
+          "in": "La merce entra ora e ogni riga ha la sua scrittura. Se una riga fallisce, non si registra nulla.",
+          "out": "La merce esce ora e ogni riga ha la sua scrittura. Se una riga fallisce, non si registra nulla."
+        },
+        "confirm": "Registra",
+        "success": "{{number}} registrato."
+      },
+      "cancel": {
+        "button": "Annulla buono",
+        "title": "Annullare {{number}}?",
+        "description": {
+          "in": "La bozza viene chiusa. Non si è mosso nulla, quindi nulla cambia.",
+          "out": "La bozza viene chiusa. Non si è mosso nulla, quindi nulla cambia."
+        },
+        "confirm": "Annulla buono",
+        "success": "{{number}} annullato."
+      },
+      "reverse": {
+        "button": "Storna",
+        "title": "Stornare {{number}}?",
+        "description": {
+          "in": "Ogni riga esce di nuovo dal magazzino con una scrittura inversa. Il buono resta, segnato come stornato.",
+          "out": "Ogni riga torna in magazzino con una scrittura inversa. Il buono resta, segnato come stornato."
+        },
+        "confirm": "Storna",
+        "success": "{{number}} stornato.",
+        "inWarning": "Fallisce se parte di questa merce è già stata usata."
+      }
+    },
+    "lineError": "Riga {{line}}: {{message}}",
+    "detail": {
+      "back": "Buoni",
+      "tabsLabel": "Sezioni del buono",
+      "tabs": {
+        "lines": "Righe"
+      },
+      "costAfterPost": "Dopo la registrazione",
+      "draftTitle": "Bozza — non si è ancora mosso nulla",
+      "draftDescription": "Magazzino e conti cambiano solo alla registrazione.",
+      "cancelledTitle": "Annullato {{date}}",
+      "reversedTitle": "Stornato {{date}}",
+      "batch": "Lotto",
+      "newBatch": "nuovo",
+      "unitCost": "{{cost}} per unità"
+    }
+  },
+  "voucherTypes": {
+    "title": "Tipi di buono",
+    "description": "L'elenco da cui si sceglie su un buono. Ogni tipo ha un effetto su magazzino e contabilità.",
+    "add": "Nuovo tipo",
+    "showStopped_one": "Mostra {{count}} fermo",
+    "showStopped_other": "Mostra {{count}} fermi",
+    "readyMade": "Predefinito",
+    "stopped": "{{name}} fermato.",
+    "activated": "{{name}} è di nuovo attivo.",
+    "status": {
+      "stopped": "Fermo"
+    },
+    "empty": {
+      "title": "Nessun tipo qui",
+      "description": "Aggiungi un tipo, es. «Pasti del personale» come scarico."
+    },
+    "actions": {
+      "edit": "Modifica",
+      "stop": "Ferma",
+      "activate": "Riattiva"
+    },
+    "fields": {
+      "name": "Nome",
+      "direction": "Direzione",
+      "effect": "Effetto",
+      "order": "Ordine nell'elenco"
+    },
+    "directionHint": {
+      "in": "Aggiunge giacenza.",
+      "out": "Toglie giacenza."
+    },
+    "form": {
+      "createTitle": "Nuovo tipo di buono",
+      "editTitle": "Modifica {{name}}",
+      "description": "Scegli cosa fa il tipo. La direzione non si può cambiare dopo.",
+      "create": "Aggiungi tipo",
+      "namePlaceholder": "es. Pasti del personale",
+      "orderHint": "I numeri più piccoli vengono prima.",
+      "effectLockedSystem": "L'effetto di un tipo predefinito non si può cambiare.",
+      "effectLockedUsed": "Questo tipo è già stato usato, il suo effetto non si può cambiare.",
+      "saved": "{{name}} salvato.",
+      "created": "{{name}} aggiunto.",
+      "errors": {
+        "nameRequired": "Inserisci il nome.",
+        "tooLong": "È troppo lungo.",
+        "effectRequired": "Scegli cosa fa il tipo.",
+        "sortInvalid": "Inserisci un numero intero, 0 o più."
+      }
+    }
+  },
+  "counts": {
+    "title": "Inventari",
+    "description": "Conta cosa c'è davvero sugli scaffali e registra le differenze.",
+    "new": "Nuovo inventario",
+    "shelfOnly": "Scaffale",
+    "progressLabel": "{{counted}} righe contate su {{total}}",
+    "status": {
+      "open": "In conteggio",
+      "posted": "Approvato",
+      "cancelled": "Annullato"
+    },
+    "type": {
+      "full": {
+        "label": "Inventario completo",
+        "description": "Tutto il magazzino. Viene congelato — non entra né esce nulla — finché l'inventario non è approvato o annullato."
+      },
+      "spot": {
+        "label": "Inventario parziale",
+        "description": "Uno scaffale e/o alcuni articoli. Il lavoro continua normalmente."
+      }
+    },
+    "columns": {
+      "number": "Inventario",
+      "warehouse": "Magazzino",
+      "type": "Tipo",
+      "progress": "Avanzamento",
+      "variance": "Valore delle differenze",
+      "status": "Stato",
+      "date": "Aperto il"
+    },
+    "filters": {
+      "status": "Stato",
+      "allStatuses": "Tutti",
+      "warehouse": "Magazzino",
+      "type": "Tipo",
+      "allTypes": "Tutti i tipi"
+    },
+    "empty": {
+      "title": "Nessun inventario",
+      "description": "Apri un inventario, inserisci ciò che trovi e approvalo per correggere le giacenze."
+    },
+    "form": {
+      "title": "Nuovo inventario",
+      "description": "Il foglio elenca ogni articolo, scaffale e lotto con giacenza, pronti da contare.",
+      "warehouse": "Magazzino",
+      "warehousePlaceholder": "Scegli un magazzino",
+      "type": "Tipo di inventario",
+      "freezeTitle": "{{warehouse}} verrà congelato",
+      "freezeDescription": "Nessun carico, scarico o trasferimento finché l'inventario non è approvato o annullato.",
+      "theWarehouse": "Il magazzino",
+      "shelf": "Scaffale",
+      "shelfHint": "Conta un solo scaffale o lascia tutti gli scaffali.",
+      "anyShelf": "Tutti gli scaffali",
+      "items": "Articoli",
+      "itemsHint": "Facoltativi con uno scaffale. Scegli gli articoli da contare.",
+      "itemsChosen_one": "{{count}} articolo scelto",
+      "itemsChosen_other": "{{count}} articoli scelti",
+      "itemsSearch": "Cerca articoli",
+      "noItems": "Nessun articolo corrisponde.",
+      "notes": "Note",
+      "notesPlaceholder": "es. inventario di fine mese",
+      "submit": "Apri inventario",
+      "submitFull": "Congela e apri",
+      "success": "Inventario {{number}} aperto con {{lines}} righe.",
+      "scopeRequired": "Scegli uno scaffale o almeno un articolo.",
+      "tooManyItems": "Massimo 500 articoli per inventario."
+    },
+    "sheet": {
+      "back": "Inventari",
+      "tabsLabel": "Sezioni dell'inventario",
+      "tab": "Foglio di conteggio",
+      "search": "Cerca articolo o lotto",
+      "filter": "Mostra",
+      "filters": {
+        "all": "Tutto",
+        "notCounted": "Non contate",
+        "variance": "Con differenza"
+      },
+      "showBook": "Mostra quantità contabili",
+      "blindHint": "Conteggio alla cieca: le quantità contabili sono nascoste per contare ciò che si vede.",
+      "noLines": "Niente da contare qui. Aggiungi la merce trovata, se c'è.",
+      "noMatches": "Nessuna riga corrisponde.",
+      "linesCount_one": "{{count}} riga",
+      "linesCount_other": "{{count}} righe",
+      "book": "Contabile {{qty}}",
+      "found": "Trovato durante l'inventario",
+      "countedFor": "Quantità contata di {{item}}",
+      "sameAsBook": "Come contabile",
+      "notCountedYet": "Non ancora contato",
+      "unsaved_one": "{{count}} modifica non salvata",
+      "unsaved_other": "{{count}} modifiche non salvate",
+      "discard": "Annulla",
+      "save": "Salva quantità",
+      "saved_one": "{{count}} riga salvata.",
+      "saved_other": "{{count}} righe salvate.",
+      "invalid_one": "{{count}} riga ha una quantità che non è un numero.",
+      "invalid_other": "{{count}} righe hanno una quantità che non è un numero.",
+      "saveFirst": "Salva prima le quantità.",
+      "frozenTitle": "{{warehouse}} è congelato per questo inventario",
+      "frozenDescription": "Non entra né esce nulla finché non è approvato o annullato.",
+      "spotTitle": "Inventario parziale",
+      "spotDescription": "Il lavoro continua. Le quantità contabili vengono rilette all'approvazione.",
+      "postedTitle": "Approvato {{date}}",
+      "postedDescription": "Ogni differenza è stata registrata come rettifica con la sua scrittura.",
+      "toMovements": "Vedi le rettifiche",
+      "cancelledTitle": "Annullato {{date}}"
+    },
+    "stats": {
+      "counted": "Contate",
+      "notCounted": "Non contate",
+      "shortage": "Mancanze",
+      "surplus": "Eccedenze",
+      "match": "Corrispondenti",
+      "value": "Valore delle differenze"
+    },
+    "variance": {
+      "match": "Corrisponde"
+    },
+    "actions": {
+      "reason": "Motivo",
+      "reasonHint": "Da 3 a 500 caratteri.",
+      "approve": {
+        "button": "Approva inventario",
+        "title": "Approvare l'inventario {{number}}?",
+        "confirm": "Approva e registra",
+        "success": "Inventario {{number}} approvato.",
+        "description": {
+          "full": "Ogni differenza diventa una rettifica su scaffale e lotto, con scrittura. Il magazzino viene scongelato.",
+          "spot": "Le quantità contabili vengono rilette ora; ogni differenza diventa una rettifica con scrittura."
+        },
+        "notCounted_one": "{{count}} riga non è ancora contata.",
+        "notCounted_other": "{{count}} righe non sono ancora contate.",
+        "effect_one": "Verrà registrata {{count}} rettifica.",
+        "effect_other": "Verranno registrate {{count}} rettifiche."
+      },
+      "cancel": {
+        "button": "Annulla inventario",
+        "title": "Annullare l'inventario {{number}}?",
+        "confirm": "Annulla inventario",
+        "success": "Inventario {{number}} annullato.",
+        "description": "Non viene registrato nulla. Un magazzino congelato viene scongelato."
+      }
+    },
+    "add": {
+      "button": "Aggiungi merce trovata",
+      "title": "Aggiungi merce trovata",
+      "description": "Merce sullo scaffale che non risulta a libro. Conta come eccedenza.",
+      "submit": "Aggiungi riga",
+      "success": "{{item}} aggiunto all'inventario.",
+      "batch": "Lotto",
+      "batchHint": "Facoltativo — se leggibile sulla confezione.",
+      "noBatch": "Senza lotto",
+      "qty": "Contato ({{unit}})",
+      "qtyInvalid": "Inserisci un numero (0 o più, fino a 4 decimali).",
+      "shelfRequired": "Scegli uno scaffale.",
+      "preview": "La quantità contabile di questa riga è 0."
+    },
+    "warehouseBanner": {
+      "title": "L'inventario {{number}} è aperto",
+      "frozen": "Inventario completo: il magazzino è congelato. {{counted}} righe contate su {{total}}.",
+      "spot": "Inventario parziale: {{counted}} righe contate su {{total}}.",
+      "open": "Apri foglio di conteggio"
+    }
+  },
+  "reorder": {
+    "headOffice": "Magazzini principali",
+    "severity": {
+      "critical": "Esaurito",
+      "high": "Molto basso",
+      "normal": "Basso"
+    },
+    "tab": {
+      "error": "Impossibile caricare il livello di riordino.",
+      "retry": "Riprova",
+      "none": {
+        "title": "Non monitorato",
+        "description": "Imposta un livello di riordino per ricevere un avviso quando una filiale sta finendo l'articolo."
+      },
+      "set": "Imposta livello",
+      "change": "Modifica",
+      "level": "Livello di riordino",
+      "qty": "Ordine suggerito",
+      "below": "Filiali sotto il livello",
+      "branches": "Giacenza per filiale",
+      "branchesHint": "Tutti i magazzini di ogni filiale insieme, confrontati con il livello.",
+      "meter": "{{qty}} in giacenza",
+      "belowLevel": "Sotto il livello",
+      "ok": "OK",
+      "toAlert": "Vedi avviso"
+    },
+    "form": {
+      "title": "Livello di riordino",
+      "description": "Quando una filiale ha questa quantità di {{item}} o meno, si apre un avviso.",
+      "submit": "Salva",
+      "watch": "Monitora questo articolo",
+      "watchHint": "Disattiva per fermare gli avvisi di questo articolo.",
+      "level": "Livello",
+      "levelHint": "Avviso a questa quantità o meno.",
+      "levelRequired": "Inserisci il livello.",
+      "levelInvalid": "Inserisci un numero maggiore di 0.",
+      "qty": "Quantità di ordine suggerita",
+      "qtyHint": "Facoltativa — mostrata nell'avviso.",
+      "qtyInvalid": "Inserisci un numero maggiore di 0.",
+      "preview": "Si apre un avviso quando una filiale ha {{level}} o meno.",
+      "stopPreview": "Gli avvisi di questo articolo verranno chiusi e non se ne apriranno di nuovi.",
+      "saved": "Livello di riordino di {{item}} salvato.",
+      "stopped": "{{item}} non è più monitorato."
+    },
+    "alerts": {
+      "title": "Avvisi di scorta bassa",
+      "description": "Articoli al livello di riordino o sotto, per filiale.",
+      "statusLabel": "Avvisi",
+      "open": "Aperti",
+      "resolved": "Chiusi",
+      "itemFilter": "Articolo: {{item}}",
+      "branch": "Filiale",
+      "allBranches": "Tutte le filiali",
+      "stockVsLevel": "{{qty}} su {{level}}",
+      "shortage": "Mancano {{qty}}",
+      "suggested": "Ordina {{qty}}",
+      "since": "Dal {{date}}",
+      "closedOn": "Chiuso {{date}}",
+      "reason": {
+        "stock_replenished": "È arrivata merce",
+        "policy_changed": "Il livello è cambiato",
+        "policy_removed": "Monitoraggio interrotto"
+      },
+      "empty": {
+        "open": {
+          "title": "Niente sta finendo",
+          "description": "Gli articoli con livello di riordino compaiono qui quando una filiale lo raggiunge."
+        },
+        "resolved": {
+          "title": "Nessun avviso chiuso",
+          "description": "Gli avvisi si chiudono da soli quando la giacenza torna sopra il livello."
+        }
+      }
+    }
+  },
+  "transfers": {
+    "title": "Trasferimenti",
+    "description": "Sposta la merce tra magazzini con approvazione, spedizione e ricevimento.",
+    "new": "Nuovo trasferimento",
+    "search": "Cerca per numero di trasferimento",
+    "overdue": "In ritardo",
+    "linesCount_one": "{{count}} riga",
+    "linesCount_other": "{{count}} righe",
+    "status": {
+      "draft": "Bozza",
+      "pending_approval": "In attesa di approvazione",
+      "approved": "Approvato",
+      "in_transit": "In viaggio",
+      "received": "Ricevuto",
+      "closed": "Chiuso",
+      "cancelled": "Annullato",
+      "reversed": "Stornato"
+    },
+    "columns": {
+      "number": "Trasferimento",
+      "route": "Da → a",
+      "lines": "Righe",
+      "status": "Stato",
+      "date": "Creato",
+      "arrival": "Arrivo previsto"
+    },
+    "filters": {
+      "status": "Stato",
+      "allStatuses": "Tutti",
+      "late": "Solo in ritardo",
+      "branch": "Filiale",
+      "allBranches": "Tutte le filiali"
+    },
+    "empty": {
+      "title": "Nessun trasferimento",
+      "description": "Richiedi merce a un altro magazzino: viene approvata, spedita e ricevuta."
+    },
+    "fields": {
+      "source": "Magazzino di origine",
+      "destination": "Magazzino di destinazione",
+      "notes": "Note"
+    },
+    "qty": {
+      "requested": "Richiesto",
+      "reserved": "Riservato",
+      "issued": "Spedito",
+      "received": "Ricevuto",
+      "rejected": "Rifiutato",
+      "returned": "Reso",
+      "writtenOff": "Stralciato",
+      "inTransit": "In viaggio"
+    },
+    "form": {
+      "back": "Trasferimenti",
+      "newTitle": "Nuova richiesta di trasferimento",
+      "editTitle": "Modifica {{number}}",
+      "description": "Scegli i due magazzini e cosa spostare. Nulla viene riservato prima dell'invio.",
+      "sourceHint": "Da dove parte la merce.",
+      "destinationHint": "Dove deve arrivare.",
+      "sourceRequired": "Scegli il magazzino di origine.",
+      "destinationRequired": "Scegli il magazzino di destinazione.",
+      "sameWarehouse": "Scegli due magazzini diversi.",
+      "notesPlaceholder": "es. rifornimento del weekend",
+      "lines_one": "{{count}} riga",
+      "lines_other": "{{count}} righe",
+      "pickHeadFirst": "Scegli prima i due magazzini, poi aggiungi gli articoli.",
+      "addLine": "Aggiungi riga",
+      "removeLine": "Rimuovi la riga {{line}}",
+      "batch": "Lotto",
+      "batchAuto": "Automatico (scadenza più vicina)",
+      "batchHint": "Lascia automatico a meno che debba partire un lotto preciso.",
+      "fromShelf": "Dallo scaffale",
+      "fromShelfHint": "Facoltativo — vuoto = qualsiasi scaffale.",
+      "anyShelf": "Qualsiasi scaffale",
+      "lineNote": "Nota",
+      "tooManyLines": "Massimo 200 righe per trasferimento.",
+      "noLines": "Aggiungi almeno una riga prima dell'invio.",
+      "draftHint": "Una bozza non riserva nulla. L'invio verifica e riserva la merce.",
+      "saveDraft": "Salva bozza",
+      "saveAndSubmit": "Salva e invia",
+      "savedDraft": "Bozza {{number}} salvata.",
+      "savedNotSubmitted": "La bozza è stata salvata ma non inviata.",
+      "shortageLine": "Non basta: disponibile {{available}} su {{requested}}.",
+      "shortageItem": "Non c'è abbastanza di questo articolo nel magazzino: disponibile {{available}} su {{requested}} in totale.",
+      "fromTemplate": "Da un modello",
+      "saveAsTemplate": "Salva come modello",
+      "rejectedTitle": "Questa richiesta è stata rifiutata — correggila e inviala di nuovo",
+      "notDraft": "Si possono modificare solo le bozze.",
+      "openTransfer": "Apri il trasferimento",
+      "shortageToast": "Per alcune righe la merce non basta: vedi le righe segnalate."
+    },
+    "actions": {
+      "edit": "Modifica",
+      "reason": "Motivo",
+      "reasonHint": "Da 3 a 500 caratteri.",
+      "submit": {
+        "button": "Invia",
+        "title": "Inviare {{number}}?",
+        "description": "La merce viene verificata e riservata, poi la richiesta attende l'approvazione della filiale di origine.",
+        "confirm": "Invia",
+        "success": "{{number}} inviato per approvazione."
+      },
+      "approve": {
+        "button": "Approva",
+        "title": "Approvare {{number}}?",
+        "description": "Dopo, il magazzino di origine potrà far uscire la merce.",
+        "confirm": "Approva",
+        "success": "{{number}} approvato."
+      },
+      "reject": {
+        "button": "Rifiuta",
+        "title": "Rifiutare {{number}}?",
+        "description": "Torna in bozza e la riserva viene liberata. Il motivo è mostrato al richiedente.",
+        "confirm": "Rifiuta",
+        "success": "{{number}} riportato in bozza."
+      },
+      "cancel": {
+        "button": "Annulla",
+        "title": "Annullare {{number}}?",
+        "description": "La richiesta si ferma e ogni riserva viene liberata.",
+        "confirm": "Annulla trasferimento",
+        "success": "{{number}} annullato."
+      },
+      "recall": {
+        "button": "Richiama spedizione",
+        "title": "Richiamare {{number}}?",
+        "description": "Non è stato ricevuto nulla: tutto ciò che è in viaggio torna al magazzino di origine e il trasferimento viene annullato.",
+        "confirm": "Richiama",
+        "success": "{{number}} richiamato."
+      },
+      "reverse": {
+        "button": "Storna",
+        "title": "Stornare {{number}}?",
+        "description": "Ogni movimento viene stornato con la sua scrittura e la merce torna al magazzino di origine.",
+        "confirm": "Storna",
+        "success": "{{number}} stornato.",
+        "warning": "Fallisce se la merce ricevuta è già stata usata a destinazione."
+      },
+      "finalize": {
+        "button": "Chiudi trasferimento",
+        "title": "Chiudere {{number}}?",
+        "description": "Tutto è giustificato. Il trasferimento viene chiuso e non può più cambiare.",
+        "confirm": "Chiudi",
+        "success": "{{number}} chiuso."
+      }
+    },
+    "detail": {
+      "back": "Trasferimenti",
+      "tabsLabel": "Sezioni del trasferimento",
+      "tabs": {
+        "lines": "Righe",
+        "documents": "Documenti",
+        "reconciliation": "Riconciliazione",
+        "timeline": "Cronologia"
+      },
+      "noLines": "Questo trasferimento non ha ancora righe.",
+      "fefo": "Lotto per scadenza più vicina",
+      "shortReason": "Spedito di meno: {{reason}}",
+      "rejectionReason": "Rifiutato al ricevimento: {{reason}}",
+      "ownRequest": "Hai creato o inviato questa richiesta, quindi deve approvarla un'altra persona.",
+      "pendingTitle": "In attesa di approvazione",
+      "pendingDescription": "La merce è riservata per questo trasferimento finché non esce, viene rifiutata o annullata.",
+      "rejectedTitle": "Rifiutato {{date}}",
+      "cancelledTitle": "Annullato {{date}}",
+      "reversedTitle": "Stornato {{date}}"
+    },
+    "shipment": {
+      "title": "Spedizione",
+      "button": "Dati di spedizione",
+      "description": "Chi trasporta la merce e quando deve arrivare. Svuota un campo per rimuoverlo.",
+      "carrier": "Vettore",
+      "carrierPlaceholder": "es. furgone del ristorante",
+      "vehicle": "Targa",
+      "driver": "Autista",
+      "phone": "Telefono dell'autista",
+      "tracking": "Riferimento di tracciamento",
+      "arrival": "Arrivo previsto",
+      "notes": "Note di spedizione",
+      "saved": "Dati di spedizione di {{number}} salvati."
+    },
+    "issue": {
+      "button": "Fai uscire la merce",
+      "title": "Uscita merce",
+      "description": "La merce lascia {{from}} ed è in viaggio. Cambia una quantità solo se ne parte meno.",
+      "approved": "Approvato {{qty}}",
+      "sent": "Spedito ({{unit}})",
+      "shortReason": "Perché meno?",
+      "shortReasonPlaceholder": "es. non basta sullo scaffale",
+      "qtyInvalid": "Inserisci un numero (0 o più).",
+      "moreThanApproved": "Più dell'approvato.",
+      "reasonRequired": "Indica perché ne parte meno.",
+      "nothing": "Non partirebbe nulla.",
+      "submit": "Fai uscire la merce",
+      "success": "La merce di {{number}} è in viaggio."
+    },
+    "receive": {
+      "button": "Ricevi",
+      "title": "Ricevi la merce",
+      "description": "Ciò che è arrivato a {{to}}. Il ricevimento può avvenire in più volte.",
+      "awaiting": "Atteso {{qty}}",
+      "received": "Ricevuto ({{unit}})",
+      "rejected": "Rifiutato ({{unit}})",
+      "shelf": "Scaffale",
+      "defaultShelf": "Scaffale predefinito dell'articolo",
+      "reason": "Perché rifiutato?",
+      "reasonHint": "La merce rifiutata resta in viaggio finché non viene resa o stralciata.",
+      "reasonPlaceholder": "Scegli un motivo",
+      "qtyInvalid": "Inserisci numeri (0 o più).",
+      "moreThanAwaiting": "Ricevuto + rifiutato supera l'atteso.",
+      "reasonRequired": "Scegli il motivo del rifiuto.",
+      "nothing": "Inserisci ciò che è stato ricevuto o rifiutato.",
+      "submit": "Ricevi",
+      "success": "Ricevimento di {{number}} registrato."
+    },
+    "inTransit": {
+      "title": "Merce in viaggio",
+      "description": "Tutto ciò che ha lasciato un magazzino e non è ancora arrivato.",
+      "item": "Articolo",
+      "qtyColumn": "Quantità",
+      "value": "Valore",
+      "issuedAt": "Spedito",
+      "totalValue": "Valore totale in viaggio",
+      "onTheWay": "In viaggio {{qty}}",
+      "rejectedPending": "rifiutato {{qty}}",
+      "qty": "Quantità ({{unit}})",
+      "qtyInvalid": "Inserisci un numero (0 o più).",
+      "moreThanInTransit": "Più di quanto è in viaggio.",
+      "nothing": "Inserisci una quantità in almeno una riga.",
+      "empty": {
+        "title": "Niente in viaggio",
+        "description": "La merce compare qui tra uscita e ricevimento."
+      }
+    },
+    "return": {
+      "button": "Rendi al mittente",
+      "title": "Rendi al magazzino di origine",
+      "description": "La merce ancora in viaggio torna a {{from}}.",
+      "shelf": "Allo scaffale",
+      "defaultShelf": "Scaffale della riga o predefinito",
+      "reason": "Motivo",
+      "reasonPlaceholder": "es. danneggiato durante il trasporto",
+      "submit": "Rendi",
+      "success": "Reso di {{number}} registrato."
+    },
+    "writeOff": {
+      "button": "Stralcia",
+      "title": "Stralcia una perdita",
+      "description": "La merce persa durante il viaggio viene stralciata come costo.",
+      "type": "Cosa è successo",
+      "typePlaceholder": "Scegli",
+      "typeRequired": "Scegli cosa è successo.",
+      "notes": "Nota",
+      "submit": "Stralcia",
+      "success": "Stralcio di {{number}} registrato."
+    },
+    "rejectionReasons": {
+      "damaged": "Danneggiato",
+      "expired": "Scaduto",
+      "wrong_item": "Articolo sbagliato",
+      "quality": "Qualità",
+      "excess": "Più dell'ordinato",
+      "other": "Altro"
+    },
+    "varianceTypes": {
+      "damage": "Danno",
+      "theft": "Furto",
+      "count_error": "Errore di conteggio",
+      "expiry": "Scaduto",
+      "lost": "Perso",
+      "other": "Altro"
+    },
+    "documents": {
+      "types": {
+        "GIV": "Bolla di uscita",
+        "GRV": "Bolla di ricevimento",
+        "RTV": "Bolla di reso",
+        "WOF": "Stralcio",
+        "REV": "Storno"
+      },
+      "empty": {
+        "title": "Nessun documento",
+        "description": "I documenti compaiono a uscita, ricevimento, reso o stralcio della merce."
+      }
+    },
+    "reconciliation": {
+      "item": "Articolo",
+      "ok": "Tutto torna",
+      "open": "Non ancora riconciliato",
+      "hint": "Spedito = ricevuto + reso + stralciato + ancora in viaggio."
+    },
+    "events": {
+      "created": "Creato",
+      "submitted": "Inviato",
+      "approved": "Approvato",
+      "rejected": "Rifiutato",
+      "cancelled": "Annullato",
+      "goods_issued": "Merce uscita",
+      "shipment_updated": "Spedizione aggiornata",
+      "received": "Ricevuto",
+      "received_with_rejection": "Ricevuto con rifiuti",
+      "returned": "Reso al mittente",
+      "variance_written_off": "Perdita stralciata",
+      "fully_received": "Ricevuto per intero",
+      "closed": "Chiuso",
+      "recalled": "Spedizione richiamata",
+      "reversed": "Stornato"
+    },
+    "templates": {
+      "title": "Modelli",
+      "description": "I trasferimenti che si ripetono, pronti con un clic.",
+      "new": "Nuovo modello",
+      "newTitle": "Nuovo modello di trasferimento",
+      "newDescription": "I due magazzini e le righe abituali.",
+      "name": "Nome del modello",
+      "namePlaceholder": "es. Rifornimento giornaliero Abdoun",
+      "nameHint": "Lotti e scaffali non vengono salvati nel modello.",
+      "nameRequired": "Inserisci un nome.",
+      "fixLines": "Ogni riga richiede articolo, quantità e unità.",
+      "saveTitle": "Salva come modello",
+      "saveDescription_one": "I magazzini e {{count}} riga vengono salvati con un nome.",
+      "saveDescription_other": "I magazzini e {{count}} righe vengono salvati con un nome.",
+      "saveConfirm": "Salva modello",
+      "saved": "Modello «{{name}}» salvato.",
+      "pickTitle": "Nuovo da modello",
+      "pickDescription": "Viene creata una bozza con i magazzini e le righe del modello.",
+      "use": "Usa",
+      "used": "Bozza {{number}} creata dal modello.",
+      "delete": "Elimina {{name}}",
+      "deleteTitle": "Eliminare «{{name}}»?",
+      "deleteDescription": "Scompare dall'elenco. I trasferimenti già creati restano.",
+      "deleteConfirm": "Elimina",
+      "deleted": "Modello «{{name}}» eliminato.",
+      "empty": {
+        "title": "Nessun modello",
+        "description": "Salva come modello un trasferimento che si ripete."
+      }
+    },
+    "trace": {
+      "empty": {
+        "title": "Non trasferito",
+        "description": "Questo lotto non si è spostato tra magazzini."
+      }
+    },
+    "performance": {
+      "title": "Indicatori",
+      "description": "Velocità e precisione dei trasferimenti (creati nel periodo).",
+      "total": "Trasferimenti",
+      "approval": "Tempo medio di approvazione",
+      "transit": "Tempo medio in viaggio",
+      "cycle": "Ciclo completo medio",
+      "hours": "{{value}} h",
+      "fillRate": "Tasso di evasione",
+      "fillRateHint": "Spedito rispetto al richiesto.",
+      "accuracy": "Precisione di ricevimento",
+      "accuracyHint": "Ricevuto rispetto allo spedito.",
+      "quantities": "Quantità",
+      "mixedUnits": "Totali in unità base su tutti gli articoli.",
+      "byStatus": "Per stato"
     }
   }
 }

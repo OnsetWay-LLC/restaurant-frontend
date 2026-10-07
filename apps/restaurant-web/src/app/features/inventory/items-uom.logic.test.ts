@@ -63,8 +63,8 @@ describe("items (Inventory — Items.md)", () => {
       sku: "SUGAR-WHITE",
       name: "Sugar",
       base_uom_id: "kg",
-      branch_id: null,
       costing_method: "weighted_average",
+      allow_negative_stock: false,
     });
 
     expect(

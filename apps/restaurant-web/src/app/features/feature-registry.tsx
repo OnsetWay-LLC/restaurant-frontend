@@ -1,26 +1,172 @@
 import {
+  BookMarked,
+  BookOpenText,
+  ArrowLeftRight,
+  BriefcaseBusiness,
+  Network,
+  BellRing,
   Boxes,
+  ClipboardList,
   Building2,
+  CalendarClock,
+  CalendarRange,
+  FolderTree,
+  Link2,
+  Scale,
   History,
+  IdCard,
   KeyRound,
   Layers,
   MapPin,
   Package,
   Ruler,
   ShieldCheck,
+  FileCog,
+  FileStack,
+  SlidersHorizontal,
+  Truck,
   UserRound,
   Users,
   Warehouse,
 } from "lucide-react";
 
 import {
+  StockCountPage,
+} from "./inventory/counts/StockCountPage";
+
+import {
+  StockCountsListPage,
+} from "./inventory/counts/StockCountsListPage";
+
+import {
+  ReorderAlertsPage,
+} from "./inventory/reorder/ReorderAlertsPage";
+
+import {
+  InTransitStockPage,
+} from "./inventory/transfers/InTransitStockPage";
+
+import {
+  TransferDetailPage,
+} from "./inventory/transfers/TransferDetailPage";
+
+import {
+  TransferFormPage,
+} from "./inventory/transfers/TransferFormPage";
+
+import {
+  TransferPerformancePage,
+} from "./inventory/transfers/TransferPerformancePage";
+
+import {
+  TransfersListPage,
+} from "./inventory/transfers/TransfersListPage";
+
+import {
+  TransferTemplatesPage,
+} from "./inventory/transfers/TransferTemplatesPage";
+
+import {
+  VoucherDetailPage,
+} from "./inventory/vouchers/VoucherDetailPage";
+
+import {
+  VoucherFormPage,
+} from "./inventory/vouchers/VoucherFormPage";
+
+import {
+  VouchersListPage,
+} from "./inventory/vouchers/VouchersListPage";
+
+import {
+  VoucherTypesPage,
+} from "./settings/vouchers/VoucherTypesPage";
+
+import {
+  PUR,
+} from "./purchasing/purchasing-permissions";
+
+import {
+  SupplierDetailPage,
+} from "./purchasing/suppliers/SupplierDetailPage";
+
+import {
+  SuppliersListPage,
+} from "./purchasing/suppliers/SuppliersListPage";
+
+import {
   INV,
+  TRF,
   UOM,
 } from "./inventory/inventory-permissions";
 
 import {
+  ACC,
+} from "./accounting/accounting-permissions";
+
+import {
+  ChartOfAccountsPage,
+} from "./accounting/accounts/ChartOfAccountsPage";
+
+import {
+  JournalEntriesPage,
+} from "./accounting/entries/JournalEntriesPage";
+
+import {
+  JournalEntryDetailPage,
+} from "./accounting/entries/JournalEntryDetailPage";
+
+import {
+  AccountMappingsPage,
+} from "./accounting/mappings/AccountMappingsPage";
+
+import {
+  FiscalPeriodsPage,
+} from "./accounting/periods/FiscalPeriodsPage";
+
+import {
+  GeneralLedgerPage,
+} from "./accounting/reports/GeneralLedgerPage";
+
+import {
+  TrialBalancePage,
+} from "./accounting/reports/TrialBalancePage";
+
+import {
+  EmployeeProfilePage,
+} from "./hr/employees/EmployeeProfilePage";
+
+import {
+  EmployeesListPage,
+} from "./hr/employees/EmployeesListPage";
+
+import {
+  HR,
+} from "./hr/hr-permissions";
+
+import {
+  DepartmentsPage,
+} from "./hr/departments/DepartmentsPage";
+
+import {
+  PositionsPage,
+} from "./hr/positions/PositionsPage";
+
+import {
+  BatchDetailPage,
+} from "./inventory/batches/BatchDetailPage";
+
+import {
+  BatchesListPage,
+} from "./inventory/batches/BatchesListPage";
+
+import {
   ItemDetailPage,
 } from "./inventory/items/ItemDetailPage";
+
+import {
+  InventorySettingsPage,
+} from "./settings/inventory/InventorySettingsPage";
 
 import {
   ItemsListPage,
@@ -239,6 +385,345 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: INV.movementView,
     element: <StockLedgerPage />,
   },
+  /*
+   * Inventory — Batches, Expiry & FEFO.md §5
+   */
+  {
+    key: "batches",
+    section: "inventory",
+    path: "inventory/batches",
+    labelKey: "navigation.batches",
+    descriptionKey: "features.batches",
+    icon: CalendarClock,
+    permission: INV.batchView,
+    element: <BatchesListPage />,
+  },
+  {
+    key: "batch-detail",
+    section: "inventory",
+    path: "inventory/batches/:batchId",
+    labelKey: "navigation.batchDetail",
+    icon: CalendarClock,
+    permission: INV.batchView,
+    hidden: true,
+    parentKey: "batches",
+    element: <BatchDetailPage />,
+  },
+  /*
+   * Inventory Completion v1.5 §5 (vouchers)
+   */
+  {
+    key: "vouchers",
+    section: "inventory",
+    path: "inventory/vouchers",
+    labelKey: "navigation.vouchers",
+    descriptionKey: "features.vouchers",
+    icon: FileStack,
+    permission: INV.voucherView,
+    element: <VouchersListPage />,
+  },
+  {
+    key: "voucher-new",
+    section: "inventory",
+    path: "inventory/vouchers/new",
+    labelKey: "navigation.voucherNew",
+    icon: FileStack,
+    permission: INV.voucherCreate,
+    hidden: true,
+    parentKey: "vouchers",
+    element: <VoucherFormPage />,
+  },
+  {
+    key: "voucher-detail",
+    section: "inventory",
+    path: "inventory/vouchers/:voucherId",
+    labelKey: "navigation.voucherDetail",
+    icon: FileStack,
+    permission: INV.voucherView,
+    hidden: true,
+    parentKey: "vouchers",
+    element: <VoucherDetailPage />,
+  },
+  {
+    key: "voucher-edit",
+    section: "inventory",
+    path: "inventory/vouchers/:voucherId/edit",
+    labelKey: "navigation.voucherEdit",
+    icon: FileStack,
+    permission: INV.voucherCreate,
+    hidden: true,
+    parentKey: "vouchers",
+    element: <VoucherFormPage />,
+  },
+  /*
+   * Inventory Completion v1.5 §2 (stock
+   * counts) and §3 (reorder alerts)
+   */
+  {
+    key: "counts",
+    section: "inventory",
+    path: "inventory/counts",
+    labelKey: "navigation.counts",
+    descriptionKey: "features.counts",
+    icon: ClipboardList,
+    permission: INV.countUpdate,
+    element: <StockCountsListPage />,
+  },
+  {
+    key: "count-detail",
+    section: "inventory",
+    path: "inventory/counts/:countId",
+    labelKey: "navigation.countDetail",
+    icon: ClipboardList,
+    permission: INV.countUpdate,
+    hidden: true,
+    parentKey: "counts",
+    element: <StockCountPage />,
+  },
+  {
+    key: "reorder-alerts",
+    section: "inventory",
+    path: "inventory/reorder-alerts",
+    labelKey: "navigation.reorderAlerts",
+    descriptionKey: "features.reorderAlerts",
+    icon: BellRing,
+    permission: INV.reorderAlertView,
+    element: <ReorderAlertsPage />,
+  },
+  /*
+   * Inventory Completion v1.5 §4 (transfers)
+   */
+  {
+    key: "transfers",
+    section: "inventory",
+    path: "inventory/transfers",
+    labelKey: "navigation.transfers",
+    descriptionKey: "features.transfers",
+    icon: ArrowLeftRight,
+    permission: TRF.view,
+    element: <TransfersListPage />,
+  },
+  {
+    key: "transfer-new",
+    section: "inventory",
+    path: "inventory/transfers/new",
+    labelKey: "navigation.transferNew",
+    icon: ArrowLeftRight,
+    permission: TRF.create,
+    hidden: true,
+    parentKey: "transfers",
+    element: <TransferFormPage />,
+  },
+  {
+    key: "transfers-in-transit",
+    section: "inventory",
+    path: "inventory/transfers/in-transit",
+    labelKey: "navigation.transfersInTransit",
+    icon: ArrowLeftRight,
+    permission: TRF.inTransitView,
+    hidden: true,
+    parentKey: "transfers",
+    element: <InTransitStockPage />,
+  },
+  {
+    key: "transfer-templates",
+    section: "inventory",
+    path: "inventory/transfers/templates",
+    labelKey: "navigation.transferTemplates",
+    icon: ArrowLeftRight,
+    permission: TRF.templateView,
+    hidden: true,
+    parentKey: "transfers",
+    element: <TransferTemplatesPage />,
+  },
+  {
+    key: "transfer-performance",
+    section: "inventory",
+    path: "inventory/transfers/performance",
+    labelKey: "navigation.transferPerformance",
+    icon: ArrowLeftRight,
+    permission: TRF.performance,
+    hidden: true,
+    parentKey: "transfers",
+    element: <TransferPerformancePage />,
+  },
+  {
+    key: "transfer-detail",
+    section: "inventory",
+    path: "inventory/transfers/:transferId",
+    labelKey: "navigation.transferDetail",
+    icon: ArrowLeftRight,
+    permission: TRF.view,
+    hidden: true,
+    parentKey: "transfers",
+    element: <TransferDetailPage />,
+  },
+  {
+    key: "transfer-edit",
+    section: "inventory",
+    path: "inventory/transfers/:transferId/edit",
+    labelKey: "navigation.transferEdit",
+    icon: ArrowLeftRight,
+    permission: TRF.update,
+    hidden: true,
+    parentKey: "transfers",
+    element: <TransferFormPage />,
+  },
+
+  /*
+   * PURCHASING
+   * # Accounting — Inventory Postings &
+   * Suppliers v1.2 §1 (codes:
+   * features/purchasing/purchasing-permissions.ts)
+   */
+  {
+    key: "suppliers",
+    section: "purchasing",
+    path: "purchasing/suppliers",
+    labelKey: "navigation.suppliers",
+    descriptionKey: "features.suppliers",
+    icon: Truck,
+    permission: PUR.supplierView,
+    element: <SuppliersListPage />,
+  },
+  {
+    key: "supplier-detail",
+    section: "purchasing",
+    path: "purchasing/suppliers/:supplierId",
+    labelKey: "navigation.supplierDetail",
+    icon: Truck,
+    permission: PUR.supplierView,
+    hidden: true,
+    parentKey: "suppliers",
+    element: <SupplierDetailPage />,
+  },
+
+  /*
+   * HR
+   * # HR — Employees.md (codes:
+   * features/hr/hr-permissions.ts)
+   */
+  {
+    key: "employees",
+    section: "hr",
+    path: "hr/employees",
+    labelKey: "navigation.employees",
+    descriptionKey: "features.employees",
+    icon: IdCard,
+    permission: HR.employeeView,
+    element: <EmployeesListPage />,
+  },
+  {
+    key: "employee-profile",
+    section: "hr",
+    path: "hr/employees/:employeeId",
+    labelKey: "navigation.employeeProfile",
+    icon: IdCard,
+    permission: HR.employeeView,
+    hidden: true,
+    parentKey: "employees",
+    element: <EmployeeProfilePage />,
+  },
+  /*
+   * HR & Attendance v1.0 §2–§3
+   */
+  {
+    key: "departments",
+    section: "hr",
+    path: "hr/departments",
+    labelKey: "navigation.departments",
+    descriptionKey: "features.departments",
+    icon: Network,
+    permission: HR.departmentView,
+    element: <DepartmentsPage />,
+  },
+  {
+    key: "positions",
+    section: "hr",
+    path: "hr/positions",
+    labelKey: "navigation.positions",
+    descriptionKey: "features.positions",
+    icon: BriefcaseBusiness,
+    permission: HR.positionView,
+    element: <PositionsPage />,
+  },
+
+  /*
+   * ACCOUNTING (head office only)
+   * Accounting — Core.md + Reports.md (codes:
+   * features/accounting/accounting-permissions.ts)
+   */
+  {
+    key: "journal-entries",
+    section: "accounting",
+    path: "accounting/journal-entries",
+    labelKey: "navigation.journalEntries",
+    descriptionKey: "features.journalEntries",
+    icon: BookOpenText,
+    permission: ACC.entryView,
+    element: <JournalEntriesPage />,
+  },
+  {
+    key: "journal-entry",
+    section: "accounting",
+    path: "accounting/journal-entries/:entryId",
+    labelKey: "navigation.journalEntry",
+    icon: BookOpenText,
+    permission: ACC.entryView,
+    hidden: true,
+    parentKey: "journal-entries",
+    element: <JournalEntryDetailPage />,
+  },
+  {
+    key: "chart-of-accounts",
+    section: "accounting",
+    path: "accounting/accounts",
+    labelKey: "navigation.chartOfAccounts",
+    descriptionKey: "features.chartOfAccounts",
+    icon: FolderTree,
+    permission: ACC.chartView,
+    element: <ChartOfAccountsPage />,
+  },
+  {
+    key: "general-ledger",
+    section: "accounting",
+    path: "accounting/general-ledger",
+    labelKey: "navigation.generalLedger",
+    descriptionKey: "features.generalLedger",
+    icon: BookMarked,
+    permission: ACC.ledgerView,
+    element: <GeneralLedgerPage />,
+  },
+  {
+    key: "trial-balance",
+    section: "accounting",
+    path: "accounting/trial-balance",
+    labelKey: "navigation.trialBalance",
+    descriptionKey: "features.trialBalance",
+    icon: Scale,
+    permission: ACC.trialBalanceView,
+    element: <TrialBalancePage />,
+  },
+  {
+    key: "fiscal-periods",
+    section: "accounting",
+    path: "accounting/periods",
+    labelKey: "navigation.fiscalPeriods",
+    descriptionKey: "features.fiscalPeriods",
+    icon: CalendarRange,
+    permission: ACC.periodView,
+    element: <FiscalPeriodsPage />,
+  },
+  {
+    key: "account-mappings",
+    section: "accounting",
+    path: "accounting/mappings",
+    labelKey: "navigation.accountMappings",
+    descriptionKey: "features.accountMappings",
+    icon: Link2,
+    permission: ACC.mappingConfigure,
+    element: <AccountMappingsPage />,
+  },
 
   /*
    * SETTINGS
@@ -264,5 +749,31 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: Layers,
     permission: UOM.categoryView,
     element: <UnitCategoriesPage />,
+  },
+  /*
+   * Inventory — Batches, Expiry & FEFO.md §6
+   */
+  {
+    key: "inventory-settings",
+    section: "settings",
+    path: "settings/inventory",
+    labelKey: "navigation.inventorySettings",
+    descriptionKey: "features.inventorySettings",
+    icon: SlidersHorizontal,
+    permission: INV.settingsConfigure,
+    element: <InventorySettingsPage />,
+  },
+  /*
+   * Inventory Completion v1.5 §5.3
+   */
+  {
+    key: "voucher-types",
+    section: "settings",
+    path: "settings/voucher-types",
+    labelKey: "navigation.voucherTypes",
+    descriptionKey: "features.voucherTypes",
+    icon: FileCog,
+    permission: INV.voucherTypeManage,
+    element: <VoucherTypesPage />,
   },
 ];

@@ -1,0 +1,477 @@
+{
+  "common": {
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "noMatches": "Keine Treffer"
+  },
+  "accounts": {
+    "title": "Kontenplan",
+    "description": "Alle Konten unter den fünf Hauptkonten. Gebucht wird nur auf der letzten Ebene.",
+    "search": "Nach Nummer oder Name suchen",
+    "showInactive": "Deaktivierte zeigen",
+    "noMatches": "Keine passenden Konten",
+    "group": "Gruppe",
+    "inactive": "Aus",
+    "actionsFor": "Aktionen für {{account}}",
+    "expand": "Konten unter {{account}} zeigen",
+    "collapse": "Konten unter {{account}} ausblenden",
+    "pick": "Konto wählen",
+    "types": {
+      "asset": "Aktiva",
+      "liability": "Verbindlichkeit",
+      "equity": "Eigenkapital",
+      "revenue": "Ertrag",
+      "expense": "Aufwand"
+    },
+    "typesPlural": {
+      "asset": "Aktiva",
+      "liability": "Verbindlichkeiten",
+      "equity": "Eigenkapital",
+      "revenue": "Erträge",
+      "expense": "Aufwendungen"
+    },
+    "unmapped": {
+      "title_one": "{{count}} Systemkonto ist nicht verknüpft",
+      "title_other": "{{count}} Systemkonten sind nicht verknüpft",
+      "description": "Automatische Buchungen, die sie brauchen, schlagen fehl, bis du sie verknüpfst.",
+      "action": "Konten verknüpfen"
+    },
+    "actions": {
+      "add": "Konto darunter anlegen",
+      "rename": "Umbenennen",
+      "editOrDisable": "Umbenennen oder deaktivieren",
+      "editOrEnable": "Umbenennen oder aktivieren"
+    },
+    "fields": {
+      "name": "Kontoname",
+      "code": "Nummer",
+      "active": "In Gebrauch"
+    },
+    "form": {
+      "newTitle": "Neues Konto",
+      "editTitle": "{{account}} bearbeiten",
+      "newDescription": "Es übernimmt die Art des übergeordneten Kontos.",
+      "editDescription": "Nur Name und Aktivierung lassen sich ändern.",
+      "create": "Konto anlegen",
+      "save": "Änderungen speichern",
+      "created": "{{account}} angelegt.",
+      "updated": "{{name}} gespeichert.",
+      "thisAccount": "Dieses Konto",
+      "under": "Unter",
+      "becomesGroup": "{{name}} wird zur Gruppe – gebucht wird dann auf den Konten darunter.",
+      "codeHint": "Vorgeschlagen. Nur Ziffern, beginnend mit {{prefix}}. Leer = nächste freie Nummer.",
+      "systemLocked": "Ein Hauptkonto: nur umbenennbar.",
+      "activeOn": "Für neue Buchungen nutzbar.",
+      "activeOff": "Deaktiviert: bleibt in Berichten, nicht für neue Buchungen.",
+      "errors": {
+        "nameRequired": "Gib einen Namen ein.",
+        "tooLong": "Das ist zu lang.",
+        "codeDigits": "Nur Ziffern."
+      }
+    }
+  },
+  "setup": {
+    "title": "Buchhaltung einrichten",
+    "description": "Zwei kurze Schritte, einmalig.",
+    "done": "Erledigt:",
+    "todo": "Offen:",
+    "chart": {
+      "title": "Kontenplan",
+      "template": "Fertig für Restaurants",
+      "templateHint": "27 Konten, alle Systemkonten bereits verknüpft. Du kannst ihn weiter anpassen.",
+      "empty": "Leer beginnen",
+      "emptyHint": "Nur die 5 Hauptkonten. Den Rest legst du an und verknüpfst die Systemkonten selbst.",
+      "create": "Kontenplan anlegen",
+      "done": "Kontenplan angelegt.",
+      "noPermission": "Frag jemanden, der den Kontenplan einrichten darf.",
+      "pickFirst": "Wählen Sie eine der beiden Optionen.",
+      "confirm": {
+        "action": "Kontenplan erstellen",
+        "once": "Nicht rückgängig zu machen: Der Kontenplan wird einmal erstellt.",
+        "template": {
+          "title": "Fertigen Kontenplan erstellen?",
+          "description": "27 Restaurantkonten werden angelegt, alle Systemkonten sind bereits zugeordnet."
+        },
+        "empty": {
+          "title": "Eigenen Kontenplan aufbauen?",
+          "description": "Nur die 5 Hauptkonten werden angelegt. Den Rest und die Zuordnung der Systemkonten erledigen Sie selbst, bevor automatische Buchungen funktionieren."
+        }
+      }
+    },
+    "preview": {
+      "assets": {
+        "title": "1 Aktiva",
+        "accounts": "Kasse, Bank, Lager, Ware unterwegs"
+      },
+      "liabilities": {
+        "title": "2 Verbindlichkeiten",
+        "accounts": "Lieferanten, Umsatzsteuer"
+      },
+      "equity": {
+        "title": "3 Eigenkapital",
+        "accounts": "Kapital, Gewinnvortrag, Eröffnungssalden"
+      },
+      "revenue": {
+        "title": "4 Erträge",
+        "accounts": "Umsatz"
+      },
+      "expenses": {
+        "title": "5 Aufwendungen",
+        "accounts": "Wareneinsatz, Abfall, Bestandsdifferenzen, Löhne, Miete"
+      }
+    },
+    "year": {
+      "title": "Geschäftsjahr",
+      "startMonth": "Das Jahr beginnt im",
+      "lockTitle": "Das lässt sich später nicht ändern",
+      "lockDescription": "Beim Speichern werden die 12 Monate dieses Jahres angelegt.",
+      "save": "Geschäftsjahr speichern",
+      "done": "Geschäftsjahr gespeichert – du kannst jetzt buchen.",
+      "noPermission": "Frag jemanden, der die Buchhaltungseinstellungen ändern darf."
+    }
+  },
+  "settings": {
+    "selfApproval": {
+      "title": "Eigene Buchungen freigeben",
+      "on": "Wer bucht, darf selbst freigeben (kleine Teams).",
+      "off": "Eine andere Person muss jede Buchung freigeben."
+    },
+    "startMonth": "Jahresbeginn",
+    "startMonthLocked": "Fest, seit die Perioden angelegt sind.",
+    "startMonthNotSet": "Noch nicht festgelegt.",
+    "grace": "Korrekturfrist",
+    "graceValue_one": "{{count}} Monat",
+    "graceValue_other": "{{count}} Monate",
+    "graceHint": "Nach Monatsende, danach endgültig gesperrt.",
+    "saved": "Buchhaltungseinstellungen gespeichert."
+  },
+  "mappings": {
+    "title": "Systemkonten",
+    "description": "Wohin automatische Buchungen (Lager, Wareneinsatz, Abfall…) gehen. Änderungen gelten für kommende Buchungen.",
+    "unmappedCount_one": "{{count}} nicht verknüpft",
+    "unmappedCount_other": "{{count}} nicht verknüpft",
+    "allMapped": "Alle verknüpft",
+    "notMapped": "Nicht verknüpft",
+    "defaultAccount": "Konto",
+    "pickAccount": "Konto wählen",
+    "branchOverrides": "Filialkonten",
+    "unknownBranch": "Unbekannte Filiale",
+    "removeOverride": "Konto von {{branch}} entfernen",
+    "overrideRemoved": "{{branch}} nutzt wieder das Hauptkonto.",
+    "pickBranch": "Filiale",
+    "overrideSaved": "{{branch}} hat jetzt ein eigenes Konto.",
+    "addOverride": "Anderes Konto für eine Filiale",
+    "saved": "{{key}}: {{account}}.",
+    "keys": {
+      "inventory": {
+        "title": "Lager",
+        "description": "Der Wert deines Bestands."
+      },
+      "inventory_in_transit": {
+        "title": "Ware unterwegs",
+        "description": "Bestand auf dem Weg zwischen Lagern."
+      },
+      "accounts_payable": {
+        "title": "Verbindlichkeiten Lieferanten",
+        "description": "Was du Lieferanten für Lieferungen schuldest."
+      },
+      "cogs": {
+        "title": "Wareneinsatz",
+        "description": "Die Kosten des Verbrauchten oder Verkauften."
+      },
+      "waste_expense": {
+        "title": "Abfall",
+        "description": "Die Kosten weggeworfener Ware."
+      },
+      "inventory_adjustment": {
+        "title": "Bestandsdifferenzen",
+        "description": "Mehr- und Fehlmengen aus Inventur und Korrekturen."
+      },
+      "opening_balances": {
+        "title": "Eröffnungssalden",
+        "description": "Gegenseite der Anfangsbestände."
+      },
+      "retained_earnings": {
+        "title": "Gewinnvortrag",
+        "description": "Ins neue Jahr übertragener Gewinn."
+      },
+      "salaries_expense": {
+        "title": "Gehälter",
+        "description": "Monatliche Lohnkosten: Bruttolohn plus Arbeitgeberanteil zur Sozialversicherung."
+      },
+      "social_security_payable": {
+        "title": "Verbindlichkeiten Sozialversicherung",
+        "description": "Arbeitnehmer- und Arbeitgeberanteil, der an die Kasse geht."
+      },
+      "salaries_payable": {
+        "title": "Verbindlichkeiten Gehälter",
+        "description": "Nettolohn, der den Mitarbeitenden nach Freigabe zusteht."
+      },
+      "employee_advances": {
+        "title": "Vorschüsse an Mitarbeitende",
+        "description": "An Mitarbeitende ausgezahlte, noch nicht zurückgezahlte Vorschüsse."
+      }
+    }
+  },
+  "periods": {
+    "title": "Geschäftsjahr & Perioden",
+    "description": "Jeder Monat ist eine Periode. Gebucht werden kann bis 2 Monate nach Ende, dann ist sie endgültig gesperrt.",
+    "state": {
+      "open": "Offen",
+      "closed": "Geschlossen",
+      "locked": "Gesperrt"
+    },
+    "notConfigured": {
+      "title": "Das Geschäftsjahr ist nicht eingerichtet",
+      "description": "Wähle den Startmonat, bevor du buchst.",
+      "action": "Einrichten"
+    },
+    "year": "Geschäftsjahr {{year}}",
+    "previousYear": "Vorjahr",
+    "nextYear": "Folgejahr",
+    "emptyTitle": "Keine Perioden in diesem Jahr",
+    "emptyDescription": "Perioden erscheinen, sobald in diesem Jahr gebucht wird.",
+    "number": "Periode {{number}}",
+    "current": "· aktuell",
+    "lockedSince": "Gesperrt seit {{date}}",
+    "editableUntil": "Buchbar bis {{date}}",
+    "reopenedBecause": "Wieder geöffnet: {{reason}}",
+    "close": {
+      "action": "Schließen",
+      "title": "{{month}} schließen?",
+      "description": "Keine Buchungen mehr auf diesen Monat. Wiederöffnen ist bis {{date}} möglich.",
+      "confirm": "Periode schließen",
+      "success": "{{month}} ist geschlossen.",
+      "pending_one": "Erledige zuerst diese Buchung:",
+      "pending_other": "Erledige zuerst diese {{count}} Buchungen:"
+    },
+    "reopen": {
+      "action": "Wieder öffnen",
+      "title": "{{month}} wieder öffnen?",
+      "description": "Es kann wieder gebucht werden, bis {{date}}.",
+      "confirm": "Wieder öffnen",
+      "success": "{{month}} ist wieder offen.",
+      "reason": "Warum wieder öffnen?"
+    }
+  },
+  "entries": {
+    "title": "Buchungssätze",
+    "description": "Entwurf → Freigabe → gebucht. Gebuchte Sätze werden nie geändert – sie werden storniert.",
+    "add": "Neue Buchung",
+    "search": "Nach Nummer oder Text suchen",
+    "status": {
+      "draft": "Entwurf",
+      "pending_approval": "Wartet auf Freigabe",
+      "posted": "Gebucht",
+      "reversed": "Storniert"
+    },
+    "type": {
+      "manual": "Manuell",
+      "reversal": "Storno",
+      "inventory": "Lager",
+      "payroll": "Lohnabrechnung",
+      "advance": "Vorschuss"
+    },
+    "filters": {
+      "status": "Buchungsstatus",
+      "all": "Alle",
+      "type": "Art",
+      "allTypes": "Alle Arten",
+      "account": "Konto",
+      "allAccounts": "Alle Konten",
+      "from": "Von",
+      "to": "Bis"
+    },
+    "columns": {
+      "number": "Nummer",
+      "date": "Datum",
+      "description": "Text",
+      "type": "Art",
+      "amount": "Betrag",
+      "status": "Status",
+      "account": "Konto"
+    },
+    "empty": {
+      "title": "Noch keine Buchungen",
+      "description": "Erfasse die erste Buchung – sie beginnt als Entwurf."
+    },
+    "fields": {
+      "date": "Buchungsdatum",
+      "description": "Text",
+      "account": "Konto (Zeile {{number}})",
+      "debit": "Soll",
+      "credit": "Haben",
+      "branch": "Filiale",
+      "lineNote": "Zeilennotiz"
+    },
+    "form": {
+      "newTitle": "Neuer Buchungssatz",
+      "editTitle": "{{number}} bearbeiten",
+      "description": "Wird als Entwurf gespeichert. Soll und Haben müssen gleich sein.",
+      "saveDraft": "Entwurf speichern",
+      "created": "Entwurf {{number}} gespeichert.",
+      "updated": "{{number}} gespeichert.",
+      "rejectedTitle": "Zurückgegeben mit dieser Notiz:",
+      "lines_one": "{{count}} Zeile",
+      "lines_other": "{{count}} Zeilen",
+      "linesHint": "Ein Betrag pro Zeile – Soll oder Haben.",
+      "noBranch": "Keine Filiale",
+      "removeLine": "Zeile {{number}} entfernen",
+      "addLine": "Zeile hinzufügen",
+      "errors": {
+        "dateRequired": "Gib das Buchungsdatum ein.",
+        "dateInvalid": "Gib ein gültiges Datum ein.",
+        "minLines": "Ein Buchungssatz braucht mindestens 2 Zeilen.",
+        "maxLines": "Höchstens 200 Zeilen.",
+        "accountRequired": "Wähle ein Konto.",
+        "amountInvalid": "Gib eine Zahl ein (bis zu 4 Nachkommastellen).",
+        "bothSides": "Soll oder Haben, nicht beides.",
+        "amountRequired": "Gib einen Soll- oder Haben-Betrag über null ein.",
+        "unbalanced": "Soll und Haben müssen gleich sein.",
+        "tooLong": "Das ist zu lang."
+      }
+    },
+    "balance": {
+      "debit": "Summe Soll",
+      "credit": "Summe Haben",
+      "difference": "Differenz",
+      "balanced": "Ausgeglichen",
+      "empty": "Beträge eingeben"
+    },
+    "actions": {
+      "submit": "Zur Freigabe senden",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "approve": "Freigeben",
+      "reject": "Zurückgeben",
+      "reverse": "Stornieren"
+    },
+    "dialogs": {
+      "submit": {
+        "title": "{{number}} zur Freigabe senden?",
+        "description": "Während des Wartens kann sie nicht bearbeitet werden.",
+        "confirm": "Senden",
+        "success": "{{number}} wartet auf Freigabe."
+      },
+      "approve": {
+        "title": "{{number}} freigeben?",
+        "description": "Sie wird gebucht und ändert die Salden. Gebuchte Sätze werden nie geändert.",
+        "confirm": "Freigeben und buchen",
+        "success": "{{number}} ist gebucht."
+      },
+      "reject": {
+        "title": "{{number}} zurückgeben?",
+        "description": "Sie wird mit deiner Notiz wieder zum Entwurf.",
+        "confirm": "Zurückgeben",
+        "success": "{{number}} ist wieder ein Entwurf.",
+        "reason": "Was soll korrigiert werden?"
+      },
+      "reverse": {
+        "title": "{{number}} stornieren?",
+        "description": "Eine neue Buchung mit umgekehrten Beträgen hebt sie auf. Beide bleiben in den Büchern.",
+        "confirm": "Stornieren",
+        "success": "Storno {{number}} gebucht.",
+        "reason": "Warum stornieren?",
+        "date": "Stornodatum",
+        "dateHint": "Heute, außer du wählst einen anderen Tag in einer offenen Periode."
+      },
+      "delete": {
+        "title": "Entwurf {{number}} löschen?",
+        "description": "Ein Entwurf wirkt sich nicht auf die Konten aus. Das lässt sich nicht rückgängig machen.",
+        "confirm": "Entwurf löschen",
+        "success": "Entwurf {{number}} gelöscht."
+      }
+    },
+    "detail": {
+      "back": "Buchungssätze",
+      "tabsLabel": "Bereiche der Buchung",
+      "tabs": {
+        "lines": "Zeilen",
+        "history": "Verlauf"
+      },
+      "selfApprovalTitle": "Eine andere Person muss diese Buchung freigeben",
+      "selfApprovalDescription": "Du hast sie erfasst, und Selbstfreigabe ist ausgeschaltet.",
+      "rejectedTitle": "Zurückgegeben mit dieser Notiz:",
+      "reversedTitle": "Diese Buchung wurde storniert",
+      "reversesTitle": "Diese Buchung storniert eine andere",
+      "open": "Öffnen",
+      "totals": "Summen",
+      "automaticTitle": "Automatisch durch eine Lagerbewegung erstellt",
+      "automaticDescription": "Zum Korrigieren die Bewegung im Lagerjournal stornieren – ihre Buchung wird selbst storniert, Lager und Buchhaltung bleiben gleich.",
+      "toMovements": "Bewegungen dieses Tages öffnen",
+      "automatic": {
+        "payroll": {
+          "title": "Automatisch aus einer Lohnabrechnung",
+          "description": "Beim Freigeben der Monatsabrechnung erstellt. Kann hier nicht storniert werden."
+        },
+        "advance": {
+          "title": "Automatisch aus einem Mitarbeitervorschuss",
+          "description": "Beim Auszahlen oder Zurückzahlen eines Vorschusses erstellt. Kann hier nicht storniert werden."
+        }
+      }
+    },
+    "history": {
+      "created": "Erfasst",
+      "submitted": "Zur Freigabe gesendet",
+      "rejected": "Zurückgegeben",
+      "approved": "Freigegeben und gebucht",
+      "posted": "Gebucht",
+      "reversed": "Storniert"
+    }
+  },
+  "reports": {
+    "from": "Von",
+    "to": "Bis",
+    "branch": "Filiale",
+    "allBranches": "Alle Filialen",
+    "errors": {
+      "INVALID_DATE_RANGE": "„Von“ muss vor „Bis“ liegen.",
+      "INVALID_DATE": "Eines der Daten ist ungültig."
+    }
+  },
+  "ledger": {
+    "title": "Hauptbuch",
+    "description": "Alle gebuchten Zeilen eines Kontos nach Datum, mit dem Saldo nach jeder Zeile.",
+    "account": "Konto",
+    "pickTitle": "Konto wählen",
+    "pickDescription": "Jedes Konto – eine Gruppe zeigt alles darunter.",
+    "normal": {
+      "debit": "Soll-Saldo",
+      "credit": "Haben-Saldo"
+    },
+    "withSubAccounts": "Inklusive Unterkonten",
+    "opening": "Anfangssaldo",
+    "debit": "Soll",
+    "credit": "Haben",
+    "closing": "Endsaldo",
+    "empty": "In diesem Zeitraum nichts auf diesem Konto gebucht.",
+    "columns": {
+      "date": "Datum",
+      "entry": "Buchung",
+      "account": "Konto",
+      "description": "Text",
+      "balance": "Saldo"
+    }
+  },
+  "trial": {
+    "title": "Summen- und Saldenliste",
+    "description": "Die Salden aller Konten. Soll muss gleich Haben sein.",
+    "hideZero": "Nullen ausblenden",
+    "mainOnly": "Nur Hauptkonten",
+    "balanced": "Ausgeglichen – vom {{from}} bis {{to}}.",
+    "beginning": "Beginn",
+    "unbalancedTitle": "Nicht ausgeglichen: Differenz {{difference}}",
+    "unbalancedDescription": "Das sollte nicht passieren. Bitte den Support informieren.",
+    "empty": "Keine Konten anzuzeigen.",
+    "columns": {
+      "account": "Konto",
+      "opening": "Anfang",
+      "period": "Bewegung",
+      "closing": "Ende",
+      "debit": "Soll",
+      "credit": "Haben"
+    },
+    "totals": "Summen"
+  }
+}

@@ -7,9 +7,13 @@ import {
   Building2,
   CalendarClock,
   Calculator,
+  ClipboardList,
   Info,
+  LayoutGrid,
   Link2,
+  Lock,
   MapPin,
+  PackageSearch,
   Pencil,
   Plus,
   Snowflake,
@@ -17,12 +21,21 @@ import {
 } from "lucide-react";
 
 import {
+  Link,
   useParams,
 } from "react-router-dom";
 
 import {
   toApiError,
 } from "@onsetway/api-client";
+
+import {
+  NewCountSheet,
+} from "../counts/components/NewCountSheet";
+
+import {
+  useOpenCount,
+} from "../counts/counts.queries";
 
 import {
   useCan,
@@ -36,6 +49,7 @@ import {
 
 import {
   Button,
+  buttonVariants,
   DescriptionItem,
   DescriptionList,
   EmptyState,
@@ -48,13 +62,26 @@ import {
 } from "../../../templates/DetailPageTemplate";
 
 import {
+  SystemWarehouseBadge,
   WarehouseStatusBadge,
   WarehouseTypeBadge,
 } from "../components/inventory-badges";
 
 import {
+  STORAGE_KIND_ICON,
+} from "../components/inventory-style";
+
+import {
   INV,
 } from "../inventory-permissions";
+
+import {
+  LocationBalancesTab,
+} from "../locations/components/LocationBalancesTab";
+
+import {
+  LocationsTab,
+} from "../locations/components/LocationsTab";
 
 import {
   BalancesTable,
@@ -109,7 +136,15 @@ import {
  * - Overview: key facts
  * - Stock (inv.balance.view): what's in it
  *   (GET /inventory/balances?warehouse_id=)
+ * - Shelves (v1.5 §1.2): the warehouse's
+ *   shelves — add, edit, stop
+ * - Stock by shelf (inv.balance.view, §1.4):
+ *   what's on each shelf + move between them
  * - Supply links (inv.warehouse_supply_link.view)
+ *
+ * System warehouses (in transit, scrap — v1.5
+ * §1.1): a "System" badge, no Edit / Freeze /
+ * New movement (SYSTEM_WAREHOUSE_LOCKED).
  */
 export function WarehouseDetailPage() {
   const {
@@ -160,6 +195,29 @@ export function WarehouseDetailPage() {
   ] =
     useState(false);
 
+  const canCount =
+    useCan(INV.countUpdate);
+
+  const canStartCount =
+    useCan(INV.countCreate);
+
+  const [
+    countOpen,
+    setCountOpen,
+  ] =
+    useState(false);
+
+  /*
+   * One open count per warehouse (v1.5 §2.2):
+   * a full one is why it is frozen.
+   */
+  const openCount =
+    useOpenCount(
+      warehouseId,
+      canCount &&
+        !(query.data?.isSystem ?? true),
+    );
+
   const notFound =
     query.isError &&
     (toApiError(query.error)
@@ -171,6 +229,10 @@ export function WarehouseDetailPage() {
   const frozen =
     warehouse?.status ===
     "frozen";
+
+  const isSystem =
+    warehouse?.isSystem ??
+    false;
 
   return (
     <>
@@ -202,15 +264,19 @@ export function WarehouseDetailPage() {
             : undefined,
           badges: warehouse ? (
             <>
-              <WarehouseTypeBadge
-                type={warehouse.type}
-              />
+              {isSystem ? (
+                <SystemWarehouseBadge />
+              ) : (
+                <WarehouseTypeBadge
+                  type={warehouse.type}
+                />
+              )}
               <WarehouseStatusBadge
                 status={warehouse.status}
               />
             </>
           ) : undefined,
-          actions: warehouse ? (
+          actions: warehouse && !isSystem ? (
             <div className="flex flex-wrap gap-2">
               {canMove && !frozen && (
                 <Button
@@ -225,6 +291,22 @@ export function WarehouseDetailPage() {
                   {t("movements.add")}
                 </Button>
               )}
+              {canStartCount &&
+                openCount.isSuccess &&
+                !openCount.data && (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      setCountOpen(true)
+                    }
+                  >
+                    <ClipboardList
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("counts.new")}
+                  </Button>
+                )}
               {actions.canUpdate && (
                 <Button
                   variant="outline"
@@ -260,7 +342,59 @@ export function WarehouseDetailPage() {
           ) : undefined,
         }}
         notices={
-          warehouse && frozen ? (
+          warehouse && isSystem ? (
+            <InfoBanner
+              tone="neutral"
+              icon={<Lock />}
+              title={t(
+                `warehouses.system.${warehouse.storageKind === "scrap" ? "scrap" : "inTransit"}.title`,
+              )}
+              description={t(
+                `warehouses.system.${warehouse.storageKind === "scrap" ? "scrap" : "inTransit"}.description`,
+              )}
+            />
+          ) : warehouse && openCount.data ? (
+            <InfoBanner
+              tone="info"
+              icon={
+                openCount.data.frozeWarehouse ? (
+                  <Snowflake />
+                ) : (
+                  <ClipboardList />
+                )
+              }
+              title={t(
+                "counts.warehouseBanner.title",
+                {
+                  number:
+                    openCount.data.number,
+                },
+              )}
+              description={t(
+                openCount.data.frozeWarehouse
+                  ? "counts.warehouseBanner.frozen"
+                  : "counts.warehouseBanner.spot",
+                {
+                  counted:
+                    openCount.data.linesCounted,
+                  total:
+                    openCount.data.linesTotal,
+                },
+              )}
+              action={
+                <Link
+                  to={`/inventory/counts/${openCount.data.id}`}
+                  className={buttonVariants({
+                    size: "sm",
+                  })}
+                >
+                  {t(
+                    "counts.warehouseBanner.open",
+                  )}
+                </Link>
+              }
+            />
+          ) : warehouse && frozen ? (
             <InfoBanner
               tone="info"
               icon={<Snowflake />}
@@ -346,6 +480,38 @@ export function WarehouseDetailPage() {
                   ),
                 },
                 {
+                  value: "shelves",
+                  label: t("detail.tabs.shelves"),
+                  icon: (
+                    <LayoutGrid
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  content: (
+                    <LocationsTab
+                      warehouse={warehouse}
+                    />
+                  ),
+                },
+                {
+                  value: "shelf-stock",
+                  label: t("detail.tabs.shelfStock"),
+                  icon: (
+                    <PackageSearch
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  hidden:
+                    !canViewBalances,
+                  content: (
+                    <LocationBalancesTab
+                      warehouse={warehouse}
+                    />
+                  ),
+                },
+                {
                   value: "links",
                   label: t("detail.tabs.links"),
                   icon: (
@@ -355,7 +521,8 @@ export function WarehouseDetailPage() {
                     />
                   ),
                   hidden:
-                    !canViewLinks,
+                    !canViewLinks ||
+                    isSystem,
                   content: (
                     <SupplyLinksTab
                       warehouse={warehouse}
@@ -371,6 +538,18 @@ export function WarehouseDetailPage() {
       />
 
       {actions.dialogs}
+
+      {countOpen &&
+        warehouse && (
+          <NewCountSheet
+            onOpenChange={
+              setCountOpen
+            }
+            defaultWarehouseId={
+              warehouse.id
+            }
+          />
+        )}
 
       {movementOpen &&
         warehouse && (
@@ -420,6 +599,11 @@ function Overview({
     return null;
   }
 
+  const StorageIcon =
+    STORAGE_KIND_ICON[
+      warehouse.storageKind
+    ];
+
   const costing =
     t(
       `warehouses.costing.${warehouse.costingMethod}`,
@@ -458,11 +642,10 @@ function Overview({
           value={costing}
         />
         <StatTile
-          icon={<CalendarClock />}
-          label={t("warehouses.fields.createdAt")}
-          value={formatDateTime(
-            warehouse.createdAt,
-            lookups.locale,
+          icon={<StorageIcon />}
+          label={t("warehouses.fields.storageKind")}
+          value={t(
+            `warehouses.storage.${warehouse.storageKind}.label`,
           )}
         />
       </div>
@@ -512,6 +695,14 @@ function Overview({
                 })
               : t("warehouses.status.active")
           }
+        />
+        <DescriptionItem
+          icon={<CalendarClock />}
+          label={t("warehouses.fields.createdAt")}
+          value={formatDateTime(
+            warehouse.createdAt,
+            lookups.locale,
+          )}
         />
         <DescriptionItem
           icon={<CalendarClock />}

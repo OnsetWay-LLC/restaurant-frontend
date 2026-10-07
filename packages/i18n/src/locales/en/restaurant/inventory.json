@@ -74,7 +74,8 @@
       "costing": "Costing method",
       "status": "Status",
       "createdAt": "Created",
-      "updatedAt": "Last updated"
+      "updatedAt": "Last updated",
+      "storageKind": "Storage type"
     },
     "form": {
       "createTitle": "New warehouse",
@@ -117,6 +118,43 @@
       "confirm": "Unfreeze",
       "success": "{{name}} is active again.",
       "reasonWas": "Frozen for: {{reason}}"
+    },
+    "storage": {
+      "general": {
+        "label": "General",
+        "description": "Dry goods, room temperature."
+      },
+      "cold_storage": {
+        "label": "Cold room",
+        "description": "Chilled: dairy, vegetables, meat."
+      },
+      "freezer": {
+        "label": "Freezer",
+        "description": "Frozen goods."
+      },
+      "kitchen_prep": {
+        "label": "Kitchen prep",
+        "description": "Stock kept in the kitchen for today's work."
+      },
+      "in_transit": {
+        "label": "Goods in transit",
+        "description": "Stock on the way between warehouses."
+      },
+      "scrap": {
+        "label": "Scrap",
+        "description": "Damaged stock taken out of use."
+      }
+    },
+    "system": {
+      "badge": "System",
+      "inTransit": {
+        "title": "System warehouse: goods in transit",
+        "description": "Holds stock that left one warehouse and hasn't reached the other yet. It's managed by transfers — you can't edit it, freeze it or record movements here."
+      },
+      "scrap": {
+        "title": "System warehouse: scrap",
+        "description": "Holds damaged stock taken out of use. It's managed by the system — you can't edit it, freeze it or record movements here."
+      }
     }
   },
   "detail": {
@@ -125,7 +163,9 @@
     "tabs": {
       "overview": "Overview",
       "stock": "Stock",
-      "links": "Supply links"
+      "links": "Supply links",
+      "shelves": "Shelves",
+      "shelfStock": "Stock by shelf"
     },
     "frozen": {
       "title": "Frozen {{time}}",
@@ -256,7 +296,9 @@
       "type": "Type",
       "item": "Item",
       "warehouse": "Warehouse",
-      "qty": "Quantity"
+      "qty": "Quantity",
+      "batch": "Batch",
+      "cost": "Cost"
     },
     "filters": {
       "type": "Movement type",
@@ -264,7 +306,9 @@
       "item": "Item",
       "warehouse": "Warehouse",
       "from": "From",
-      "to": "To"
+      "to": "To",
+      "batchOnly": "Only batch {{batch}}",
+      "allBatches": "All batches"
     },
     "empty": {
       "title": "No movements yet",
@@ -325,8 +369,117 @@
         "wholeOnly": "This unit takes whole numbers only.",
         "tooManyDecimals_zero": "This unit takes whole numbers only.",
         "tooManyDecimals_one": "Use up to {{count}} decimal for this unit.",
-        "tooManyDecimals_other": "Use up to {{count}} decimals for this unit."
+        "tooManyDecimals_other": "Use up to {{count}} decimals for this unit.",
+        "tooLong": "That's too long.",
+        "batchNoRequired": "Enter a batch number.",
+        "expiryRequired": "Enter the expiry date.",
+        "expiryInvalid": "Enter a real date.",
+        "expiryPast": "The expiry date can't be before today.",
+        "batchRequired": "Choose a batch.",
+        "costRequired": "Enter the price per unit.",
+        "costInvalid": "Enter a number (up to 4 decimals).",
+        "costPositive": "The price must be more than zero.",
+        "overrideNotAllowed": "You can't skip the next batch to go. Use automatic, or pick that batch.",
+        "reasonRequired": "Give a reason (at least 3 letters).",
+        "locationRequired": "Pick the shelf the stock goes on.",
+        "noShelves": "This warehouse has no shelves yet.",
+        "supplierRequired": "Pick the supplier."
+      },
+      "note": "Note",
+      "noteHint": "Optional — e.g. which supplier or why.",
+      "reason": "Reason",
+      "reasonHint": "Required: why this batch and not the next one to go.",
+      "shelf": {
+        "label": "Shelf",
+        "placeholder": "Pick a shelf",
+        "all": "Every shelf (nearest expiry first)",
+        "inHint": "Where the stock is put.",
+        "outHint": "Leave on every shelf to take the nearest expiry wherever it is.",
+        "defaultHint": "The item's default shelf here is {{code}}.",
+        "defaultOption": "{{name}} (default)",
+        "noneTitle": "This warehouse has no shelves",
+        "noneDescription": "Stock can't come in until the warehouse has at least one shelf.",
+        "addShelves": "Add shelves"
+      },
+      "source": {
+        "label": "Where is the stock from?",
+        "supplier": "From a supplier",
+        "supplierHint": "A purchase: the supplier's account is credited.",
+        "opening": "Opening stock",
+        "openingHint": "Stock you already had, entered for the first time.",
+        "supplierField": "Supplier"
       }
+    },
+    "reasonLine": "Note: {{reason}}",
+    "costLine": "Value {{total}} {{currency}}",
+    "unitCostLine": "{{cost}} per {{unit}}",
+    "batchUnknown": "Batch",
+    "batch": {
+      "title": "Batch",
+      "modes": {
+        "auto": "Automatic (soonest expiry)",
+        "pick": "Choose a batch",
+        "new": "New batch"
+      },
+      "number": "Batch number",
+      "numberHint": "We suggested one — keep it or type the number on the box.",
+      "newNumber": "Suggest another number",
+      "expiry": "Expiry date",
+      "expiryHint": "Today or later.",
+      "expiryQuick": "Quick expiry dates",
+      "quick": {
+        "week": "+7 days",
+        "month": "+30 days",
+        "quarter": "+3 months",
+        "year": "+1 year"
+      },
+      "supplierRef": "Supplier's batch number",
+      "supplierRefHint": "Optional — helps if the supplier recalls it.",
+      "pick": "Batch",
+      "pickHint": "Soonest expiry first.",
+      "pickFirst": "Choose the warehouse first.",
+      "loading": "Loading batches…",
+      "pickPlaceholder": "Choose a batch",
+      "none": "No batches here",
+      "fefoOption": "{{batch}} — next to go",
+      "expires": "Expires {{date}}",
+      "problem": {
+        "empty": "used up",
+        "expired": "expired — record it as waste",
+        "blocked": "blocked"
+      },
+      "override": {
+        "title": "This isn't the next batch to go",
+        "denied": "You can't skip the next batch to go",
+        "description": "Batch {{batch}} expires sooner. Write why you're taking this one instead."
+      },
+      "autoIssue": "Taken from the batch that expires soonest. Expired and blocked batches are skipped.",
+      "autoRemove": "Taken from the batch that expires soonest — expired ones first. Blocked batches are skipped.",
+      "noneAvailable": "No batch can go out here",
+      "noneAvailableHint": "What's left is expired or blocked. Waste the expired batches, or unblock one.",
+      "splitTitle": "How it will be taken",
+      "first": "next to go",
+      "short": "{{qty}} more than these batches hold."
+    },
+    "cost": {
+      "unitCost": "Price per {{unit}}",
+      "receiveHint": "What you paid for one unit, as entered above.",
+      "adjustHint": "Optional — empty uses the current average cost.",
+      "total": "Total",
+      "unitCostGeneric": "Unit price"
+    },
+    "result": {
+      "title": "Movement saved",
+      "description": "Here's exactly where it went.",
+      "split_one": "Taken from {{count}} batch",
+      "split_other": "Split over {{count}} batches",
+      "batch": "Batch",
+      "oldStock": "Old stock (no batch)",
+      "value": "Value",
+      "another": "Record another",
+      "done": "Done",
+      "shelf": "Shelf {{shelf}}",
+      "entry": "Journal entry"
     }
   },
   "items": {
@@ -381,7 +534,8 @@
       "onHand": "On hand",
       "batches": "Batches and expiry",
       "createdAt": "Created",
-      "updatedAt": "Last updated"
+      "updatedAt": "Last updated",
+      "allowNegative": "Allow negative stock"
     },
     "scope": {
       "restaurant": {
@@ -408,7 +562,7 @@
       "baseUnitPlaceholder": "Choose a unit",
       "baseUnitTip": "Pick the smallest unit you count or weigh it in: kg for flour, L for oil, piece for eggs. Boxes and cartons are added afterwards on the item's Units tab.",
       "branchPlaceholder": "Choose a branch",
-      "costingFixed": "The costing method can't be changed later.",
+      "costingFixed": "You can change it later from the item's Value tab — it applies to new movements only.",
       "fixedTitle": "Base unit: {{unit}} · {{scope}}",
       "fixedDescription": "The base unit is changed from the Units tab. Where it's used and the costing method stay as they are.",
       "noUnits": {
@@ -423,7 +577,9 @@
         "tooLong": "This is too long.",
         "branchRequired": "Choose the branch.",
         "baseUnitRequired": "Choose the base unit."
-      }
+      },
+      "negativeOn": "This item may go below zero — only if the inventory settings allow it too.",
+      "negativeOff": "Can't take out more than you have."
     },
     "archive": {
       "title": "Archive {{name}}?",
@@ -450,7 +606,11 @@
         "overview": "Overview",
         "stock": "Stock",
         "movements": "Movements",
-        "units": "Units"
+        "units": "Units",
+        "batches": "Batches",
+        "value": "Value",
+        "shelves": "Shelves",
+        "reorder": "Reorder"
       },
       "baseBadge": "Base unit: {{unit}}",
       "archivedTitle": "This item is archived",
@@ -464,7 +624,9 @@
         "description": "What this item is and how its stock is kept.",
         "baseUnitValue": "{{unit}} — every balance is kept in it",
         "batchesOn": "Tracked",
-        "batchesOff": "Not tracked yet"
+        "batchesOff": "Not tracked yet",
+        "negativeOn": "Allowed (if the inventory settings allow it too)",
+        "negativeOff": "Not allowed"
       }
     },
     "steps": {
@@ -479,6 +641,1163 @@
       "receiveAction": "Receive stock",
       "done": "Done:",
       "todo": "To do:"
+    },
+    "batches": {
+      "intro": "What's left of each delivery, soonest expiry first — the order it goes out.",
+      "emptyTitle": "No batches",
+      "emptyDescription": "Record a delivery of this item to create its first batch.",
+      "all": "Open in batches"
+    },
+    "value": {
+      "total": "Stock value",
+      "average": "Average cost per {{unit}}",
+      "averageLine": "avg {{cost}} {{currency}} / {{unit}}",
+      "change": "Change",
+      "howTitle": {
+        "weighted_average": "Weighted average",
+        "fifo": "First in, first out"
+      },
+      "how": {
+        "weighted_average": "Every unit is worth the average cost of what you hold. Each delivery moves the average.",
+        "fifo": "Each batch keeps its own price. What goes out is valued at the price of the batch it came from."
+      },
+      "empty": "No stock to value yet.",
+      "unitCost": "Cost per {{unit}}",
+      "value": "Value",
+      "atAverage": "at the average cost",
+      "changeTitle": "Change how {{name}} is valued?",
+      "changeDescription": "Pick the costing method for this item.",
+      "changeConfirm": "Change method",
+      "changed": "Costing method changed to {{method}}.",
+      "currentOption": "{{method}} (now)",
+      "futureOnly": "Applies to the coming movements only. Past costs never change."
+    }
+  },
+  "batches": {
+    "title": "Batches & expiry",
+    "description": "Every delivery is a batch. Soonest expiry first — the order stock goes out.",
+    "alertSettings": "Alert settings",
+    "alertWindow_one": "\"Near expiry\" means within {{count}} day.",
+    "alertWindow_other": "\"Near expiry\" means within {{count}} days.",
+    "status": {
+      "active": "Good",
+      "near_expiry": "Near expiry",
+      "expired": "Expired",
+      "depleted": "Used up",
+      "blocked": "Blocked"
+    },
+    "expiry": {
+      "today": "Expires today",
+      "inDays_one": "in {{count}} day",
+      "inDays_other": "in {{count}} days",
+      "daysAgo_one": "expired {{count}} day ago",
+      "daysAgo_other": "expired {{count}} days ago"
+    },
+    "columns": {
+      "batch": "Batch",
+      "item": "Item",
+      "warehouse": "Warehouse",
+      "expiry": "Expires",
+      "qty": "Left",
+      "status": "Status"
+    },
+    "ofReceived": "of {{qty}} received",
+    "filters": {
+      "status": "Batch status",
+      "allStatuses": "All",
+      "item": "Item",
+      "warehouse": "Warehouse",
+      "within": "Expiring within",
+      "anyTime": "Any time",
+      "withinDays_one": "{{count}} day",
+      "withinDays_other": "{{count}} days",
+      "includeDepleted": "Show used up"
+    },
+    "empty": {
+      "title": "No batches yet",
+      "description": "Each delivery you record creates a batch with its expiry date."
+    },
+    "supplierRefShort": "Supplier: {{ref}}",
+    "detail": {
+      "back": "Batches",
+      "tabsLabel": "Batch sections",
+      "tabs": {
+        "overview": "Overview",
+        "warehouses": "Warehouses",
+        "movements": "Movements",
+        "transfers": "Transfers"
+      },
+      "blockedTitle": "This batch is blocked",
+      "blockedReason": "Why: {{reason}}",
+      "blockedAt": "since {{when}}",
+      "expiredTitle": "This batch has expired",
+      "expiredDescription": "It can't be issued any more. Record what's left as waste.",
+      "nearTitle_one": "Expires in {{count}} day",
+      "nearTitle_other": "Expires in {{count}} days",
+      "nearDescription": "It goes out first. Use it soon.",
+      "info": {
+        "title": "Details",
+        "description": "Where this batch came from."
+      }
+    },
+    "actions": {
+      "waste": "Record as waste",
+      "block": "Block",
+      "unblock": "Unblock"
+    },
+    "fields": {
+      "onHand": "Left",
+      "received": "Received",
+      "expiry": "Expires",
+      "unitCost": "Cost per {{unit}}",
+      "batchNo": "Batch number",
+      "supplierRef": "Supplier's batch number",
+      "receivedAt": "Received",
+      "source": "Came from"
+    },
+    "source": {
+      "receive": "A delivery",
+      "adjustment": "A stock correction"
+    },
+    "block": {
+      "title": "Block batch {{batch}}?",
+      "description": "Nothing will be taken from it automatically until you unblock it. You can still waste it.",
+      "confirm": "Block batch",
+      "success": "Batch {{batch}} is blocked.",
+      "reason": "Reason",
+      "reasonHint": "Everyone will see why (3–500 letters).",
+      "quick": {
+        "quality": "Quality check",
+        "recall": "Supplier recall",
+        "damaged": "Damaged packaging"
+      }
+    },
+    "unblock": {
+      "title": "Unblock batch {{batch}}?",
+      "description": "It can go out again in its turn.",
+      "confirm": "Unblock",
+      "success": "Batch {{batch}} can be used again.",
+      "reasonWas": "It was blocked because: {{reason}}"
+    },
+    "home": {
+      "title": "Expiring soon",
+      "calm_one": "Nothing expires in the next {{count}} day.",
+      "calm_other": "Nothing expires in the next {{count}} days.",
+      "near_one": "{{count}} batch within {{days}} days",
+      "near_other": "{{count}} batches within {{days}} days",
+      "expired_one": "{{count}} expired",
+      "expired_other": "{{count}} expired",
+      "seeAll": "See all"
+    }
+  },
+  "settings": {
+    "title": "Inventory settings",
+    "description": "For the whole restaurant.",
+    "saved": "Inventory settings saved.",
+    "nearExpiry": {
+      "title": "Near-expiry warning",
+      "description": "When a batch starts showing as \"near expiry\" — in orange, and on the home page.",
+      "label": "Warn this many days before",
+      "hint_one": "A batch is \"near expiry\" {{count}} day before its date.",
+      "hint_other": "A batch is \"near expiry\" {{count}} days before its date.",
+      "quick": "Quick choices"
+    },
+    "negative": {
+      "title": "Allow negative stock",
+      "on": "Items that allow it may go below zero.",
+      "off": "No item can go below zero.",
+      "bothTitle": "Both switches are needed",
+      "bothDescription": "Stock goes below zero only for items that allow it too. What goes below zero has no batch."
+    },
+    "updatedAt": "Last changed {{when}}",
+    "neverUpdated": "Using the defaults.",
+    "discard": "Discard changes",
+    "errors": {
+      "daysWhole": "Enter a whole number of days.",
+      "daysMax": "At most 3650 days."
+    }
+  },
+  "locations": {
+    "add": "Add shelf",
+    "intro": "Every item in this warehouse sits on a shelf. Receipts go to the shelf you pick, or to the item's default shelf.",
+    "showStopped_one": "Show {{count}} stopped",
+    "showStopped_other": "Show {{count}} stopped",
+    "noneWarning": {
+      "title": "No shelves yet",
+      "description": "Receipts and increases can't be saved in this warehouse until it has at least one active shelf."
+    },
+    "empty": {
+      "title": "No shelves",
+      "description": "Add the shelves, racks or areas of this warehouse (e.g. A-01 Vegetables)."
+    },
+    "onShelf": "{{qty}} units on it",
+    "emptyShelf": "Empty",
+    "status": {
+      "stopped": "Stopped"
+    },
+    "system": {
+      "title": "Shelves are managed by the system here",
+      "description": "This is a system warehouse: its shelves can't be added or changed."
+    },
+    "actions": {
+      "stock": "See what's on it",
+      "edit": "Edit",
+      "stop": "Stop shelf",
+      "activate": "Reactivate"
+    },
+    "fields": {
+      "code": "Shelf label",
+      "name": "Name"
+    },
+    "form": {
+      "createTitle": "New shelf",
+      "editTitle": "Edit shelf {{code}}",
+      "description": "The label is what's written on the shelf; the name is what people call it.",
+      "create": "Add shelf",
+      "codeHint": "Letters, numbers, dot, dash or underscore — saved in capitals (A‑01).",
+      "namePlaceholder": "e.g. Vegetables rack",
+      "saved": "Shelf {{code}} saved.",
+      "created": "Shelf {{code}} added.",
+      "errors": {
+        "codeRequired": "Enter the shelf label.",
+        "codeInvalid": "Use only letters, numbers, dot, dash or underscore.",
+        "codeTaken": "{{code}} is already used in this warehouse.",
+        "nameRequired": "Enter the shelf name.",
+        "tooLong": "That's too long."
+      }
+    },
+    "stop": {
+      "title": "Stop shelf {{code}}?",
+      "description": "A stopped shelf can't receive stock and is hidden from the pickers. You can reactivate it any time.",
+      "confirm": "Stop shelf",
+      "success": "Shelf {{code}} stopped.",
+      "hasStockTitle": "There's stock on this shelf",
+      "hasStockDescription": "Move everything to another shelf first, then stop it.",
+      "defaultsNote": "Items that use it as their default shelf will have no default here anymore."
+    },
+    "activate": {
+      "title": "Reactivate shelf {{code}}?",
+      "description": "It comes back to the pickers right away.",
+      "confirm": "Reactivate",
+      "success": "Shelf {{code}} is active again."
+    },
+    "unassigned": "Not on a shelf",
+    "unassignedHint": "Stock from before shelves. Put it on a shelf so counts and picking find it.",
+    "unknownShelf": "Unknown shelf",
+    "noBatch": "No batch",
+    "lines_one": "{{count}} line",
+    "lines_other": "{{count}} lines",
+    "putOnShelf": "Put on a shelf",
+    "move": "Move",
+    "filters": {
+      "shelf": "Shelf",
+      "all": "All shelves",
+      "stoppedOption": "{{name}} (stopped)",
+      "includeZero": "Show empty lines"
+    },
+    "stockEmpty": {
+      "title": "Nothing here",
+      "description": "No stock matches this shelf."
+    },
+    "defaults": {
+      "intro": "Where this item normally goes in each warehouse. A receipt without a shelf lands there, and the movement form picks it first.",
+      "noWarehouses": "No warehouses you can use for this item.",
+      "none": "No default shelf",
+      "change": "Change",
+      "set": "Set shelf",
+      "remove": "Remove",
+      "dialogTitle": "Default shelf in {{warehouse}}",
+      "dialogDescription": "Receipts of {{item}} in this warehouse will go to this shelf when none is picked.",
+      "saved": "Default shelf saved.",
+      "noShelves": "This warehouse has no active shelves yet.",
+      "addShelves": "Add shelves",
+      "shelf": "Shelf",
+      "removeTitle": "Remove the default shelf in {{warehouse}}?",
+      "removeDescription": "Receipts here will need a shelf picked every time.",
+      "removed": "Default shelf removed."
+    }
+  },
+  "relocation": {
+    "open": "Move between shelves",
+    "title": "Move between shelves",
+    "description": "Same warehouse ({{warehouse}}), another shelf. The value doesn't change, so there's no journal entry.",
+    "submit": "Move",
+    "from": "From",
+    "to": "To",
+    "fromPlaceholder": "Pick the shelf it's on",
+    "toPlaceholder": "Pick a shelf",
+    "nothingHere": "This item has no stock in this warehouse.",
+    "batch": "Batch",
+    "batchHint": "Automatic takes the nearest expiry first.",
+    "batchAuto": "Automatic (nearest expiry first)",
+    "reasonHint": "Optional — e.g. tidying the store.",
+    "preview": "{{qty}} will move from {{from}} to {{to}}.",
+    "success": "{{qty}} of {{item}} moved from {{from}} to {{to}}.",
+    "fewShelves": {
+      "title": "You need two shelves to move stock",
+      "description": "Add another shelf to this warehouse first."
+    },
+    "errors": {
+      "itemRequired": "Pick an item.",
+      "fromRequired": "Pick where it is now.",
+      "toRequired": "Pick where it goes.",
+      "sameLocation": "Pick a different shelf."
+    }
+  },
+  "vouchers": {
+    "title": "Stock vouchers",
+    "description": "Many items in one document: an issue to the kitchen, a purchase invoice, damaged goods… A draft moves nothing; posting moves the stock and makes the entries.",
+    "search": "Search by voucher or reference number",
+    "newIn": "New stock-in",
+    "newOut": "New stock-out",
+    "direction": {
+      "in": "Stock in",
+      "out": "Stock out"
+    },
+    "status": {
+      "draft": "Draft",
+      "posted": "Posted",
+      "cancelled": "Cancelled",
+      "reversed": "Reversed"
+    },
+    "columns": {
+      "number": "Number",
+      "type": "Type",
+      "warehouse": "Warehouse",
+      "supplierRef": "Supplier / reference",
+      "lines": "Lines",
+      "cost": "Cost",
+      "status": "Status",
+      "date": "Date"
+    },
+    "filters": {
+      "direction": "Stock in or out",
+      "status": "Voucher status",
+      "allStatuses": "All",
+      "type": "Type",
+      "allTypes": "All types",
+      "warehouse": "Warehouse",
+      "from": "From",
+      "to": "To"
+    },
+    "empty": {
+      "title": "No vouchers",
+      "in": "Stock-in vouchers (purchases, opening stock, returns) show up here.",
+      "out": "Stock-out vouchers (kitchen issues, hospitality, waste) show up here."
+    },
+    "linesCount_one": "{{count}} line",
+    "linesCount_other": "{{count}} lines",
+    "systemTypes": {
+      "KITCHEN_ISSUE": "Kitchen issue",
+      "HOSPITALITY": "Hospitality",
+      "SAMPLES": "Samples",
+      "WASTE": "Waste",
+      "DAMAGED": "Damaged",
+      "EXPIRED": "Expired",
+      "SHORTAGE": "Shortage adjustment",
+      "PURCHASE": "Purchase from supplier",
+      "OPENING": "Opening stock",
+      "KITCHEN_RETURN": "Return from kitchen",
+      "SURPLUS": "Surplus adjustment"
+    },
+    "effects": {
+      "out": {
+        "issue": {
+          "label": "Issue",
+          "description": "Used (kitchen, hospitality, samples) — charged to cost of sales."
+        },
+        "waste": {
+          "label": "Waste",
+          "description": "Lost, damaged or expired — charged to waste expense."
+        },
+        "adjustment": {
+          "label": "Decrease adjustment",
+          "description": "Less than the books say — charged to stock differences."
+        }
+      },
+      "in": {
+        "purchase": {
+          "label": "Purchase",
+          "description": "Bought from a supplier — owed on the supplier's account. A supplier is required."
+        },
+        "opening": {
+          "label": "Opening stock",
+          "description": "Stock you already had, entered for the first time — against opening balances."
+        },
+        "adjustment": {
+          "label": "Increase adjustment",
+          "description": "More than the books say, or a return — against stock differences."
+        }
+      }
+    },
+    "fields": {
+      "type": "Voucher type",
+      "warehouse": "Warehouse",
+      "supplier": "Supplier",
+      "reference": "Reference number",
+      "notes": "Note",
+      "effect": "What it does",
+      "supplierRef": "Supplier / reference"
+    },
+    "form": {
+      "back": "Vouchers",
+      "editTitle": "Edit {{number}}",
+      "newTitle": {
+        "in": "New stock-in voucher",
+        "out": "New stock-out voucher"
+      },
+      "description": {
+        "in": "Stock comes in when you post. Purchases and opening stock need a batch, an expiry date and a price on every line.",
+        "out": "Stock goes out when you post, nearest expiry first unless you pick a batch."
+      },
+      "pickType": "Pick a type",
+      "pickHeadFirst": "Pick the type and the warehouse first — the lines follow them.",
+      "lines_one": "{{count}} line",
+      "lines_other": "{{count}} lines",
+      "total": "Total",
+      "addLine": "Add line",
+      "removeLine": "Remove line {{line}}",
+      "saveDraft": "Save draft",
+      "saveAndPost": "Save and post",
+      "draftHint": "A draft doesn't move any stock.",
+      "savedDraft": "Draft {{number}} saved.",
+      "savedNotPosted": "The draft is saved but wasn't posted. Fix the line and try again.",
+      "notDraft": "Only drafts can be edited.",
+      "openVoucher": "Open the voucher",
+      "noSupplierAccess": "Picking a supplier needs supplier access. Ask someone who has it.",
+      "referenceHint": "e.g. the supplier's invoice number.",
+      "batchMode": "Batch",
+      "existingBatch": "Existing batch",
+      "newBatch": "New batch",
+      "batch": "Batch",
+      "batchAutoHint": "Automatic takes the nearest expiry first.",
+      "pickBatch": "Pick a batch",
+      "batchNo": "Batch number",
+      "newBatchNo": "Suggest another number",
+      "expiry": "Expiry date",
+      "costOptional": "Optional — without it the average cost is used.",
+      "lineNote": "Line note",
+      "errors": {
+        "typeRequired": "Pick the voucher type.",
+        "warehouseRequired": "Pick the warehouse.",
+        "supplierRequired": "Pick the supplier.",
+        "linesRequired": "Add at least one line.",
+        "tooManyLines": "At most 200 lines.",
+        "tooLong": "That's too long.",
+        "itemRequired": "Pick an item.",
+        "qtyRequired": "Enter the quantity.",
+        "qtyInvalid": "Enter a number with up to 4 decimals.",
+        "qtyPositive": "The quantity must be above zero.",
+        "unitRequired": "Pick the unit.",
+        "batchNoRequired": "Enter the batch number.",
+        "expiryRequired": "Enter the expiry date.",
+        "expiryInvalid": "Enter a valid date.",
+        "batchRequired": "Pick the batch.",
+        "costInvalid": "Enter a price with up to 4 decimals.",
+        "costPositive": "The price must be above zero.",
+        "costRequired": "Enter the price."
+      }
+    },
+    "actions": {
+      "edit": "Edit",
+      "reason": "Reason",
+      "reasonHint": "At least 3 characters.",
+      "post": {
+        "button": "Post",
+        "title": "Post {{number}}?",
+        "description": {
+          "in": "The stock comes in now and each line gets its journal entry. If one line fails, nothing is posted.",
+          "out": "The stock goes out now and each line gets its journal entry. If one line fails, nothing is posted."
+        },
+        "confirm": "Post",
+        "success": "{{number}} posted."
+      },
+      "cancel": {
+        "button": "Cancel voucher",
+        "title": "Cancel {{number}}?",
+        "description": {
+          "in": "The draft is closed. Nothing moved, so nothing changes.",
+          "out": "The draft is closed. Nothing moved, so nothing changes."
+        },
+        "confirm": "Cancel voucher",
+        "success": "{{number}} cancelled."
+      },
+      "reverse": {
+        "button": "Reverse",
+        "title": "Reverse {{number}}?",
+        "description": {
+          "in": "Every line is taken back out of stock with a reversing entry. The voucher stays, marked reversed.",
+          "out": "Every line comes back into stock with a reversing entry. The voucher stays, marked reversed."
+        },
+        "confirm": "Reverse",
+        "success": "{{number}} reversed.",
+        "inWarning": "This fails if some of this stock was already used."
+      }
+    },
+    "lineError": "Line {{line}}: {{message}}",
+    "detail": {
+      "back": "Vouchers",
+      "tabsLabel": "Voucher sections",
+      "tabs": {
+        "lines": "Lines"
+      },
+      "costAfterPost": "After posting",
+      "draftTitle": "Draft — nothing has moved yet",
+      "draftDescription": "Stock and accounts change only when the voucher is posted.",
+      "cancelledTitle": "Cancelled {{date}}",
+      "reversedTitle": "Reversed {{date}}",
+      "batch": "Batch",
+      "newBatch": "new",
+      "unitCost": "{{cost}} per unit"
+    }
+  },
+  "voucherTypes": {
+    "title": "Voucher types",
+    "description": "The list people pick from on a voucher. Each type has an effect that decides what happens to stock and to the books.",
+    "add": "New type",
+    "showStopped_one": "Show {{count}} stopped",
+    "showStopped_other": "Show {{count}} stopped",
+    "readyMade": "Ready-made",
+    "stopped": "{{name}} stopped.",
+    "activated": "{{name}} is active again.",
+    "status": {
+      "stopped": "Stopped"
+    },
+    "empty": {
+      "title": "No types here",
+      "description": "Add a type, e.g. \"Staff meals\" as an issue."
+    },
+    "actions": {
+      "edit": "Edit",
+      "stop": "Stop",
+      "activate": "Reactivate"
+    },
+    "fields": {
+      "name": "Name",
+      "direction": "Direction",
+      "effect": "Effect",
+      "order": "Order in the list"
+    },
+    "directionHint": {
+      "in": "Adds stock.",
+      "out": "Takes stock out."
+    },
+    "form": {
+      "createTitle": "New voucher type",
+      "editTitle": "Edit {{name}}",
+      "description": "Pick what the type does. The direction can't change later.",
+      "create": "Add type",
+      "namePlaceholder": "e.g. Staff meals",
+      "orderHint": "Smaller numbers come first.",
+      "effectLockedSystem": "The effect of a ready-made type can't change.",
+      "effectLockedUsed": "This type was already used, so its effect can't change.",
+      "saved": "{{name}} saved.",
+      "created": "{{name}} added.",
+      "errors": {
+        "nameRequired": "Enter the name.",
+        "tooLong": "That's too long.",
+        "effectRequired": "Pick what the type does.",
+        "sortInvalid": "Enter a whole number, 0 or more."
+      }
+    }
+  },
+  "counts": {
+    "title": "Stock counts",
+    "description": "Count what is really on the shelves and post the differences.",
+    "new": "New count",
+    "shelfOnly": "Shelf",
+    "progressLabel": "{{counted}} of {{total}} lines counted",
+    "status": {
+      "open": "Counting",
+      "posted": "Approved",
+      "cancelled": "Cancelled"
+    },
+    "type": {
+      "full": {
+        "label": "Full count",
+        "description": "The whole warehouse. It is frozen — nothing comes in or goes out — until the count is approved or cancelled."
+      },
+      "spot": {
+        "label": "Spot count",
+        "description": "One shelf and / or a few items. Work goes on as usual."
+      }
+    },
+    "columns": {
+      "number": "Count",
+      "warehouse": "Warehouse",
+      "type": "Kind",
+      "progress": "Progress",
+      "variance": "Difference value",
+      "status": "Status",
+      "date": "Opened"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All",
+      "warehouse": "Warehouse",
+      "type": "Kind",
+      "allTypes": "All kinds"
+    },
+    "empty": {
+      "title": "No stock counts yet",
+      "description": "Open a count, type what you find on the shelves, then approve it to fix the books."
+    },
+    "form": {
+      "title": "New stock count",
+      "description": "The sheet lists every item, shelf and batch that has stock, ready to be counted.",
+      "warehouse": "Warehouse",
+      "warehousePlaceholder": "Pick a warehouse",
+      "type": "Kind of count",
+      "freezeTitle": "{{warehouse}} will be frozen",
+      "freezeDescription": "No receipt, issue or transfer can touch it until you approve or cancel the count.",
+      "theWarehouse": "The warehouse",
+      "shelf": "Shelf",
+      "shelfHint": "Count one shelf only, or leave it on every shelf.",
+      "anyShelf": "Every shelf",
+      "items": "Items",
+      "itemsHint": "Optional with a shelf. Pick the items to count.",
+      "itemsChosen_one": "{{count}} item chosen",
+      "itemsChosen_other": "{{count}} items chosen",
+      "itemsSearch": "Search items",
+      "noItems": "No items match.",
+      "notes": "Notes",
+      "notesPlaceholder": "e.g. month-end count",
+      "submit": "Open count",
+      "submitFull": "Freeze and open count",
+      "success": "Count {{number}} opened with {{lines}} lines.",
+      "scopeRequired": "Pick a shelf or at least one item.",
+      "tooManyItems": "Up to 500 items in one count."
+    },
+    "sheet": {
+      "back": "Stock counts",
+      "tabsLabel": "Count sections",
+      "tab": "Count sheet",
+      "search": "Search item or batch",
+      "filter": "Show",
+      "filters": {
+        "all": "All",
+        "notCounted": "Not counted",
+        "variance": "With a difference"
+      },
+      "showBook": "Show book quantities",
+      "blindHint": "Blind count: the book quantities are hidden so people count what they see.",
+      "noLines": "Nothing to count here. Add stock you found, if any.",
+      "noMatches": "No lines match.",
+      "linesCount_one": "{{count}} line",
+      "linesCount_other": "{{count}} lines",
+      "book": "Book {{qty}}",
+      "found": "Found during the count",
+      "countedFor": "Counted quantity of {{item}}",
+      "sameAsBook": "Same as book",
+      "notCountedYet": "Not counted yet",
+      "unsaved_one": "{{count}} change not saved",
+      "unsaved_other": "{{count}} changes not saved",
+      "discard": "Undo",
+      "save": "Save counts",
+      "saved_one": "{{count}} line saved.",
+      "saved_other": "{{count}} lines saved.",
+      "invalid_one": "{{count}} line has a quantity that isn't a number.",
+      "invalid_other": "{{count}} lines have a quantity that isn't a number.",
+      "saveFirst": "Save your counts first.",
+      "frozenTitle": "{{warehouse}} is frozen for this count",
+      "frozenDescription": "Nothing comes in or goes out until it is approved or cancelled.",
+      "spotTitle": "Spot count",
+      "spotDescription": "Work goes on. Book quantities are read again when the count is approved.",
+      "postedTitle": "Approved {{date}}",
+      "postedDescription": "Each difference was posted as an adjustment with its journal entry.",
+      "toMovements": "See the adjustments",
+      "cancelledTitle": "Cancelled {{date}}"
+    },
+    "stats": {
+      "counted": "Counted",
+      "notCounted": "Not counted",
+      "shortage": "Short",
+      "surplus": "Over",
+      "match": "Matching",
+      "value": "Value of differences"
+    },
+    "variance": {
+      "match": "Matches"
+    },
+    "actions": {
+      "reason": "Reason",
+      "reasonHint": "3 to 500 characters.",
+      "approve": {
+        "button": "Approve count",
+        "title": "Approve count {{number}}?",
+        "confirm": "Approve and post",
+        "success": "Count {{number}} approved.",
+        "description": {
+          "full": "Every difference becomes an adjustment on its shelf and batch, with a journal entry. The warehouse is unfrozen.",
+          "spot": "Book quantities are read again now; every difference becomes an adjustment with a journal entry."
+        },
+        "notCounted_one": "{{count}} line isn't counted yet.",
+        "notCounted_other": "{{count}} lines aren't counted yet.",
+        "effect_one": "{{count}} adjustment will be posted.",
+        "effect_other": "{{count}} adjustments will be posted."
+      },
+      "cancel": {
+        "button": "Cancel count",
+        "title": "Cancel count {{number}}?",
+        "confirm": "Cancel count",
+        "success": "Count {{number}} cancelled.",
+        "description": "Nothing is posted. A frozen warehouse is unfrozen."
+      }
+    },
+    "add": {
+      "button": "Add stock we found",
+      "title": "Add stock we found",
+      "description": "Stock on the shelf that the books don't have. It counts as a surplus.",
+      "submit": "Add line",
+      "success": "{{item}} added to the count.",
+      "batch": "Batch",
+      "batchHint": "Optional — if you can read it on the pack.",
+      "noBatch": "No batch",
+      "qty": "Counted ({{unit}})",
+      "qtyInvalid": "Enter a number (0 or more, up to 4 decimals).",
+      "shelfRequired": "Pick a shelf.",
+      "preview": "The book quantity of this line is 0."
+    },
+    "warehouseBanner": {
+      "title": "Count {{number}} is open",
+      "frozen": "Full count: the warehouse is frozen. {{counted}} of {{total}} lines counted.",
+      "spot": "Spot count: {{counted}} of {{total}} lines counted.",
+      "open": "Open count sheet"
+    }
+  },
+  "reorder": {
+    "headOffice": "Main warehouses",
+    "severity": {
+      "critical": "Out of stock",
+      "high": "Very low",
+      "normal": "Low"
+    },
+    "tab": {
+      "error": "Couldn't load the reorder level.",
+      "retry": "Try again",
+      "none": {
+        "title": "Not watched",
+        "description": "Set a reorder level to get an alert when a branch runs low on this item."
+      },
+      "set": "Set level",
+      "change": "Change",
+      "level": "Reorder level",
+      "qty": "Suggested order",
+      "below": "Branches below level",
+      "branches": "Stock per branch",
+      "branchesHint": "All warehouses of each branch together, compared with the level.",
+      "meter": "{{qty}} in stock",
+      "belowLevel": "Below level",
+      "ok": "OK",
+      "toAlert": "See alert"
+    },
+    "form": {
+      "title": "Reorder level",
+      "description": "When a branch has this much of {{item}} or less, an alert opens.",
+      "submit": "Save",
+      "watch": "Watch this item",
+      "watchHint": "Turn off to stop the alerts for this item.",
+      "level": "Level",
+      "levelHint": "Alert at this quantity or less.",
+      "levelRequired": "Enter the level.",
+      "levelInvalid": "Enter a number above 0.",
+      "qty": "Suggested order quantity",
+      "qtyHint": "Optional — shown on the alert.",
+      "qtyInvalid": "Enter a number above 0.",
+      "preview": "An alert opens when a branch has {{level}} or less.",
+      "stopPreview": "Alerts for this item will close and no new ones will open.",
+      "saved": "Reorder level of {{item}} saved.",
+      "stopped": "{{item}} is no longer watched."
+    },
+    "alerts": {
+      "title": "Low stock alerts",
+      "description": "Items at or below their reorder level, per branch.",
+      "statusLabel": "Alerts",
+      "open": "Open",
+      "resolved": "Closed",
+      "itemFilter": "Item: {{item}}",
+      "branch": "Branch",
+      "allBranches": "All branches",
+      "stockVsLevel": "{{qty}} of {{level}}",
+      "shortage": "Short by {{qty}}",
+      "suggested": "Order {{qty}}",
+      "since": "Since {{date}}",
+      "closedOn": "Closed {{date}}",
+      "reason": {
+        "stock_replenished": "Stock came in",
+        "policy_changed": "The level was changed",
+        "policy_removed": "Watching was stopped"
+      },
+      "empty": {
+        "open": {
+          "title": "Nothing is running low",
+          "description": "Items with a reorder level show up here when a branch reaches it."
+        },
+        "resolved": {
+          "title": "No closed alerts",
+          "description": "Alerts close by themselves when stock comes back above the level."
+        }
+      }
+    }
+  },
+  "transfers": {
+    "title": "Transfers",
+    "description": "Move stock between warehouses with approval, shipment and receipt.",
+    "new": "New transfer",
+    "search": "Search by transfer number",
+    "overdue": "Late",
+    "linesCount_one": "{{count}} line",
+    "linesCount_other": "{{count}} lines",
+    "status": {
+      "draft": "Draft",
+      "pending_approval": "Waiting for approval",
+      "approved": "Approved",
+      "in_transit": "On the way",
+      "received": "Received",
+      "closed": "Closed",
+      "cancelled": "Cancelled",
+      "reversed": "Reversed"
+    },
+    "columns": {
+      "number": "Transfer",
+      "route": "From → to",
+      "lines": "Lines",
+      "status": "Status",
+      "date": "Created",
+      "arrival": "Expected"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All",
+      "late": "Late only",
+      "branch": "Branch",
+      "allBranches": "All branches"
+    },
+    "empty": {
+      "title": "No transfers yet",
+      "description": "Request stock from another warehouse; it is approved, sent, then received."
+    },
+    "fields": {
+      "source": "From warehouse",
+      "destination": "To warehouse",
+      "notes": "Notes"
+    },
+    "qty": {
+      "requested": "Requested",
+      "reserved": "Reserved",
+      "issued": "Sent",
+      "received": "Received",
+      "rejected": "Rejected",
+      "returned": "Returned",
+      "writtenOff": "Written off",
+      "inTransit": "On the way"
+    },
+    "form": {
+      "back": "Transfers",
+      "newTitle": "New transfer request",
+      "editTitle": "Edit {{number}}",
+      "description": "Pick the two warehouses and what to move. Nothing is reserved until you submit.",
+      "sourceHint": "Where the stock leaves from.",
+      "destinationHint": "Where it should arrive.",
+      "sourceRequired": "Choose the warehouse to send from.",
+      "destinationRequired": "Choose the warehouse to send to.",
+      "sameWarehouse": "Pick two different warehouses.",
+      "notesPlaceholder": "e.g. weekend supply",
+      "lines_one": "{{count}} line",
+      "lines_other": "{{count}} lines",
+      "pickHeadFirst": "Pick both warehouses first, then add the items.",
+      "addLine": "Add line",
+      "removeLine": "Remove line {{line}}",
+      "batch": "Batch",
+      "batchAuto": "Automatic (nearest expiry)",
+      "batchHint": "Leave automatic unless a specific batch must go.",
+      "fromShelf": "From shelf",
+      "fromShelfHint": "Optional — any shelf when empty.",
+      "anyShelf": "Any shelf",
+      "lineNote": "Note",
+      "tooManyLines": "Up to 200 lines in one transfer.",
+      "noLines": "Add at least one line before submitting.",
+      "draftHint": "A draft reserves nothing. Submitting checks the stock and reserves it.",
+      "saveDraft": "Save draft",
+      "saveAndSubmit": "Save & submit",
+      "savedDraft": "Draft {{number}} saved.",
+      "savedNotSubmitted": "The draft was saved but not submitted.",
+      "shortageLine": "Not enough: {{available}} available for {{requested}}.",
+      "shortageItem": "Not enough of this item in the warehouse: {{available}} available for {{requested}} in total.",
+      "fromTemplate": "From a template",
+      "saveAsTemplate": "Save as template",
+      "rejectedTitle": "This request was rejected — fix it and submit again",
+      "notDraft": "Only drafts can be edited.",
+      "openTransfer": "Open the transfer",
+      "shortageToast": "Some lines are short of stock — see the marked lines."
+    },
+    "actions": {
+      "edit": "Edit",
+      "reason": "Reason",
+      "reasonHint": "3 to 500 characters.",
+      "submit": {
+        "button": "Submit",
+        "title": "Submit {{number}}?",
+        "description": "The stock is checked and reserved, then the request waits for approval from the sending branch.",
+        "confirm": "Submit",
+        "success": "{{number}} submitted for approval."
+      },
+      "approve": {
+        "button": "Approve",
+        "title": "Approve {{number}}?",
+        "description": "The sending warehouse can then issue the goods.",
+        "confirm": "Approve",
+        "success": "{{number}} approved."
+      },
+      "reject": {
+        "button": "Reject",
+        "title": "Reject {{number}}?",
+        "description": "It goes back to draft and the reserved stock is freed. The reason is shown to the requester.",
+        "confirm": "Reject",
+        "success": "{{number}} sent back to draft."
+      },
+      "cancel": {
+        "button": "Cancel",
+        "title": "Cancel {{number}}?",
+        "description": "The request stops and any reserved stock is freed.",
+        "confirm": "Cancel transfer",
+        "success": "{{number}} cancelled."
+      },
+      "recall": {
+        "button": "Recall shipment",
+        "title": "Recall {{number}}?",
+        "description": "Nothing has been received yet: everything on the way goes back to the sending warehouse and the transfer is cancelled.",
+        "confirm": "Recall",
+        "success": "{{number}} recalled."
+      },
+      "reverse": {
+        "button": "Reverse",
+        "title": "Reverse {{number}}?",
+        "description": "Every movement is reversed with its entry and the stock goes back to the sending warehouse.",
+        "confirm": "Reverse",
+        "success": "{{number}} reversed.",
+        "warning": "This fails if the received stock was already used at the destination."
+      },
+      "finalize": {
+        "button": "Close transfer",
+        "title": "Close {{number}}?",
+        "description": "Everything is accounted for. The transfer is closed and can't change any more.",
+        "confirm": "Close",
+        "success": "{{number}} closed."
+      }
+    },
+    "detail": {
+      "back": "Transfers",
+      "tabsLabel": "Transfer sections",
+      "tabs": {
+        "lines": "Lines",
+        "documents": "Documents",
+        "reconciliation": "Reconciliation",
+        "timeline": "Timeline"
+      },
+      "noLines": "This transfer has no lines yet.",
+      "fefo": "Batch by nearest expiry",
+      "shortReason": "Sent less: {{reason}}",
+      "rejectionReason": "Rejected on receipt: {{reason}}",
+      "ownRequest": "You made or submitted this request, so someone else has to approve it.",
+      "pendingTitle": "Waiting for approval",
+      "pendingDescription": "The stock is reserved for this transfer until it is issued, rejected or cancelled.",
+      "rejectedTitle": "Rejected {{date}}",
+      "cancelledTitle": "Cancelled {{date}}",
+      "reversedTitle": "Reversed {{date}}"
+    },
+    "shipment": {
+      "title": "Shipment",
+      "button": "Shipment details",
+      "description": "Who carries the goods and when they should arrive. Clear a field to remove it.",
+      "carrier": "Carrier",
+      "carrierPlaceholder": "e.g. restaurant van",
+      "vehicle": "Vehicle number",
+      "driver": "Driver",
+      "phone": "Driver phone",
+      "tracking": "Tracking reference",
+      "arrival": "Expected arrival",
+      "notes": "Shipment notes",
+      "saved": "Shipment details of {{number}} saved."
+    },
+    "issue": {
+      "button": "Issue goods",
+      "title": "Issue the goods",
+      "description": "The goods leave {{from}} and go on the way. Change a quantity only if less is sent.",
+      "approved": "Approved {{qty}}",
+      "sent": "Sent ({{unit}})",
+      "shortReason": "Why less?",
+      "shortReasonPlaceholder": "e.g. not enough on the shelf",
+      "qtyInvalid": "Enter a number (0 or more).",
+      "moreThanApproved": "More than approved.",
+      "reasonRequired": "Say why less is sent.",
+      "nothing": "Nothing would be sent.",
+      "submit": "Issue goods",
+      "success": "Goods of {{number}} are on the way."
+    },
+    "receive": {
+      "button": "Receive",
+      "title": "Receive the goods",
+      "description": "What arrived at {{to}}. You can receive in several steps.",
+      "awaiting": "Awaiting {{qty}}",
+      "received": "Received ({{unit}})",
+      "rejected": "Rejected ({{unit}})",
+      "shelf": "Shelf",
+      "defaultShelf": "The item's default shelf",
+      "reason": "Why rejected?",
+      "reasonHint": "Rejected stock stays on the way until it is returned or written off.",
+      "reasonPlaceholder": "Pick a reason",
+      "qtyInvalid": "Enter numbers (0 or more).",
+      "moreThanAwaiting": "Received + rejected is more than what is awaited.",
+      "reasonRequired": "Pick why it was rejected.",
+      "nothing": "Enter what was received or rejected.",
+      "submit": "Receive",
+      "success": "Receipt of {{number}} recorded."
+    },
+    "inTransit": {
+      "title": "Goods in transit",
+      "description": "Everything that left a warehouse and hasn't arrived yet.",
+      "item": "Item",
+      "qtyColumn": "Quantity",
+      "value": "Value",
+      "issuedAt": "Sent",
+      "totalValue": "Total value on the way",
+      "onTheWay": "On the way {{qty}}",
+      "rejectedPending": "rejected {{qty}}",
+      "qty": "Quantity ({{unit}})",
+      "qtyInvalid": "Enter a number (0 or more).",
+      "moreThanInTransit": "More than what is on the way.",
+      "nothing": "Enter a quantity on at least one line.",
+      "empty": {
+        "title": "Nothing on the way",
+        "description": "Goods show here between issue and receipt."
+      }
+    },
+    "return": {
+      "button": "Return to sender",
+      "title": "Return to the sending warehouse",
+      "description": "Stock still on the way goes back to {{from}}.",
+      "shelf": "Back to shelf",
+      "defaultShelf": "The line's shelf or the default one",
+      "reason": "Reason",
+      "reasonPlaceholder": "e.g. damaged on the way",
+      "submit": "Return",
+      "success": "Return of {{number}} recorded."
+    },
+    "writeOff": {
+      "button": "Write off",
+      "title": "Write off a loss",
+      "description": "Stock lost on the way is written off as an expense.",
+      "type": "What happened",
+      "typePlaceholder": "Pick one",
+      "typeRequired": "Pick what happened.",
+      "notes": "Note",
+      "submit": "Write off",
+      "success": "Write-off of {{number}} recorded."
+    },
+    "rejectionReasons": {
+      "damaged": "Damaged",
+      "expired": "Expired",
+      "wrong_item": "Wrong item",
+      "quality": "Quality",
+      "excess": "More than ordered",
+      "other": "Other"
+    },
+    "varianceTypes": {
+      "damage": "Damage",
+      "theft": "Theft",
+      "count_error": "Count error",
+      "expiry": "Expired",
+      "lost": "Lost",
+      "other": "Other"
+    },
+    "documents": {
+      "types": {
+        "GIV": "Goods issue",
+        "GRV": "Goods receipt",
+        "RTV": "Return",
+        "WOF": "Write-off",
+        "REV": "Reversal"
+      },
+      "empty": {
+        "title": "No documents yet",
+        "description": "Documents appear when the goods are issued, received, returned or written off."
+      }
+    },
+    "reconciliation": {
+      "item": "Item",
+      "ok": "Everything adds up",
+      "open": "Not reconciled yet",
+      "hint": "Sent = received + returned + written off + still on the way."
+    },
+    "events": {
+      "created": "Created",
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "goods_issued": "Goods issued",
+      "shipment_updated": "Shipment updated",
+      "received": "Received",
+      "received_with_rejection": "Received with rejections",
+      "returned": "Returned to sender",
+      "variance_written_off": "Loss written off",
+      "fully_received": "Fully received",
+      "closed": "Closed",
+      "recalled": "Shipment recalled",
+      "reversed": "Reversed"
+    },
+    "templates": {
+      "title": "Templates",
+      "description": "Transfers you repeat, ready in one click.",
+      "new": "New template",
+      "newTitle": "New transfer template",
+      "newDescription": "The two warehouses and the usual lines.",
+      "name": "Template name",
+      "namePlaceholder": "e.g. Abdoun daily supply",
+      "nameHint": "Batches and shelves are not kept in a template.",
+      "nameRequired": "Enter a name.",
+      "fixLines": "Every line needs an item, a quantity and a unit.",
+      "saveTitle": "Save as template",
+      "saveDescription_one": "The warehouses and {{count}} line are kept under a name.",
+      "saveDescription_other": "The warehouses and {{count}} lines are kept under a name.",
+      "saveConfirm": "Save template",
+      "saved": "Template “{{name}}” saved.",
+      "pickTitle": "New from a template",
+      "pickDescription": "A draft is made with the template's warehouses and lines.",
+      "use": "Use",
+      "used": "Draft {{number}} made from the template.",
+      "delete": "Delete {{name}}",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteDescription": "It disappears from the list. Transfers already made from it stay.",
+      "deleteConfirm": "Delete",
+      "deleted": "Template “{{name}}” deleted.",
+      "empty": {
+        "title": "No templates yet",
+        "description": "Save a transfer you repeat as a template."
+      }
+    },
+    "trace": {
+      "empty": {
+        "title": "Not transferred",
+        "description": "This batch hasn't moved between warehouses."
+      }
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "How fast and how accurately transfers run (transfers created in the period).",
+      "total": "Transfers",
+      "approval": "Average approval time",
+      "transit": "Average time on the way",
+      "cycle": "Average full cycle",
+      "hours": "{{value}} h",
+      "fillRate": "Fill rate",
+      "fillRateHint": "Sent compared with requested.",
+      "accuracy": "Receipt accuracy",
+      "accuracyHint": "Received compared with sent.",
+      "quantities": "Quantities",
+      "mixedUnits": "Totals in base units across items.",
+      "byStatus": "By status"
     }
   }
 }

@@ -4,6 +4,7 @@ import {
 
 import {
   mapItem,
+  mapItemValuation,
 } from "./item-logic";
 
 import type {
@@ -12,6 +13,9 @@ import type {
   ItemDto,
   ItemListParams,
   ItemPage,
+  ItemValuation,
+  ItemValuationDto,
+  CostingMethod,
   UpdateItemRequestDto,
 } from "./items.types";
 
@@ -24,6 +28,8 @@ import type {
  *   GET   /inventory/items/:id   inv.item.configure  §4
  *   POST  /inventory/items       inv.item.configure  §2
  *   PATCH /inventory/items/:id   inv.item.configure  §5 (edit, archive, restore)
+ *   PATCH /inventory/items/:id/costing-method  inv.item.configure  Costing v1.3 §4
+ *   GET   /inventory/items/:id/valuation       inv.valuation.view  Costing v1.3 §3
  *
  * Lists are sorted by name on the server.
  */
@@ -81,4 +87,22 @@ export async function updateItem(itemId: string, body: UpdateItemRequestDto): Pr
   const { data } = await getApiClient().patch<ItemDto>(`/inventory/items/${itemId}`, body);
 
   return mapItem(data);
+}
+
+/*
+ * Applies to the movements from now on;
+ * past costs never change.
+ */
+export async function changeCostingMethod(itemId: string, costingMethod: CostingMethod): Promise<Item> {
+  const { data } = await getApiClient().patch<ItemDto>(`/inventory/items/${itemId}/costing-method`, {
+    costing_method: costingMethod,
+  });
+
+  return mapItem(data);
+}
+
+export async function getItemValuation(itemId: string): Promise<ItemValuation> {
+  const { data } = await getApiClient().get<ItemValuationDto>(`/inventory/items/${itemId}/valuation`);
+
+  return mapItemValuation(data);
 }

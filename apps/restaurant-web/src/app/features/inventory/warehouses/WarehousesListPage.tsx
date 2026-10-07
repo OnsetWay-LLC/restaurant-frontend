@@ -46,11 +46,14 @@ import {
 } from "../../../templates/ListPageTemplate";
 
 import {
+  StorageKindLabel,
+  SystemWarehouseBadge,
   WarehouseStatusBadge,
   WarehouseTypeBadge,
 } from "../components/inventory-badges";
 
 import {
+  STORAGE_KIND_ICON,
   WAREHOUSE_TYPE_ICON,
 } from "../components/inventory-style";
 
@@ -222,9 +225,11 @@ export function WarehousesListPage() {
           ),
           cell: ({ row }) => (
             <div className="flex min-w-0 flex-col items-start gap-1">
-              <WarehouseTypeBadge
-                type={row.original.type}
-              />
+              {!row.original.isSystem && (
+                <WarehouseTypeBadge
+                  type={row.original.type}
+                />
+              )}
               <span className="truncate type-body-sm text-fg-secondary">
                 {branchName(
                   row.original.branchId,
@@ -238,11 +243,14 @@ export function WarehousesListPage() {
           header: t(
             "warehouses.columns.status",
           ),
-          cell: ({ row }) => (
-            <WarehouseStatusBadge
-              status={row.original.status}
-            />
-          ),
+          cell: ({ row }) =>
+            row.original.isSystem ? (
+              <SystemWarehouseBadge />
+            ) : (
+              <WarehouseStatusBadge
+                status={row.original.status}
+              />
+            ),
         },
         {
           id: "costing",
@@ -491,12 +499,18 @@ export function WarehousesListPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 ps-12">
-                      <WarehouseStatusBadge
-                        status={warehouse.status}
-                      />
-                      <WarehouseTypeBadge
-                        type={warehouse.type}
-                      />
+                      {warehouse.isSystem ? (
+                        <SystemWarehouseBadge />
+                      ) : (
+                        <WarehouseStatusBadge
+                          status={warehouse.status}
+                        />
+                      )}
+                      {!warehouse.isSystem && (
+                        <WarehouseTypeBadge
+                          type={warehouse.type}
+                        />
+                      )}
                       <span className="type-caption text-fg-secondary">
                         {branchName(
                           warehouse.branchId,
@@ -548,8 +562,14 @@ function WarehouseNameCell({
       "restaurant/inventory",
     );
 
+  /*
+   * System warehouses: their kind's icon
+   * (truck, bin).
+   */
   const Icon =
-    WAREHOUSE_TYPE_ICON[warehouse.type];
+    warehouse.isSystem
+      ? STORAGE_KIND_ICON[warehouse.storageKind]
+      : WAREHOUSE_TYPE_ICON[warehouse.type];
 
   const frozen =
     warehouse.status ===
@@ -561,7 +581,8 @@ function WarehouseNameCell({
         icon={
           frozen ? (
             <Snowflake />
-          ) : warehouse.type === "parent" ? (
+          ) : warehouse.type === "parent" &&
+            !warehouse.isSystem ? (
             <Building2 />
           ) : (
             <Icon />
@@ -572,7 +593,9 @@ function WarehouseNameCell({
         className={
           frozen
             ? "bg-info/10 text-info ring-info/25"
-            : undefined
+            : warehouse.isSystem
+              ? "bg-surface-muted text-fg-muted ring-border"
+              : undefined
         }
       />
 
@@ -594,6 +617,13 @@ function WarehouseNameCell({
         >
           {warehouse.name}
         </Link>
+
+        {!frozen && (
+          <StorageKindLabel
+            kind={warehouse.storageKind}
+            className="mt-0.5"
+          />
+        )}
 
         {frozen && (
           <p className="truncate type-caption text-info">

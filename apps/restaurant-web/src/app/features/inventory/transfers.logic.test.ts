@@ -1,0 +1,357 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  inTransitDefaults,
+  isOverdue,
+  issueDefaults,
+  mapTransfer,
+  newTransferForm,
+  newTransferLine,
+  planTransferUpdate,
+  receiptDefaults,
+  shipmentToForm,
+  shortagesFromError,
+  toCreateTransferRequest,
+  toGoodsIssueRequest,
+  toGoodsReceiptRequest,
+  toReturnRequest,
+  toShipmentRequest,
+  toTemplateRequest,
+  toVarianceRequest,
+  transferActions,
+  transferFormSchema,
+  transferToForm,
+  validateInTransit,
+  validateIssue,
+  validateReceipt,
+  type TransferPermissions,
+} from "./transfers/transfer-logic";
+
+import type { TransferDto, TransferLineDto } from "./transfers/transfers.types";
+
+const lineDto = (over: Partial<TransferLineDto> = {}): TransferLineDto => ({
+  id: "l1",
+  transfer_id: "t1",
+  line_no: 1,
+  item_id: "oil",
+  item_sku: "OIL",
+  item_name: "Oil",
+  base_uom_id: "l",
+  qty_entered: "10.0000",
+  uom_entered_id: "l",
+  requested_qty: "10.0000",
+  batch_id: null,
+  batch_no: null,
+  from_location_id: null,
+  from_location_code: null,
+  notes: null,
+  reserved_qty: "0.0000",
+  issued_qty: "0.0000",
+  short_reason: null,
+  received_qty: "0.0000",
+  rejected_qty: "0.0000",
+  rejection_reason: null,
+  returned_qty: "0.0000",
+  written_off_qty: "0.0000",
+  in_transit_qty: "0.0000",
+  rejected_pending_qty: "0.0000",
+  awaiting_receipt_qty: "0.0000",
+  ...over,
+});
+
+const transferDto = (over: Partial<TransferDto> = {}): TransferDto => ({
+  id: "t1",
+  transfer_number: "TRQ-HQ-000001",
+  source_warehouse_id: "w1",
+  source_warehouse_code: "CENTRAL",
+  source_warehouse_name: "Central",
+  destination_warehouse_id: "w2",
+  destination_warehouse_code: "ABD",
+  destination_warehouse_name: "Abdoun",
+  source_branch_id: null,
+  destination_branch_id: "b2",
+  status: "draft",
+  notes: null,
+  template_id: null,
+  lines_count: 1,
+  created_at: "2026-10-07T08:00:00.000Z",
+  created_by: "me",
+  updated_at: null,
+  updated_by: null,
+  submitted_at: null,
+  submitted_by: null,
+  approved_at: null,
+  approved_by: null,
+  rejected_at: null,
+  rejected_by: null,
+  rejection_reason: null,
+  cancelled_at: null,
+  cancelled_by: null,
+  cancel_reason: null,
+  issued_at: null,
+  issued_by: null,
+  received_at: null,
+  closed_at: null,
+  closed_by: null,
+  reversed_at: null,
+  reversed_by: null,
+  reverse_reason: null,
+  carrier_name: null,
+  vehicle_no: null,
+  driver_name: null,
+  driver_phone: null,
+  tracking_ref: null,
+  expected_arrival_at: null,
+  shipment_notes: null,
+  lines: [lineDto()],
+  vouchers: [],
+  events: [],
+  ...over,
+});
+
+const all: TransferPermissions = {
+  update: true,
+  submit: true,
+  approve: true,
+  reject: true,
+  cancel: true,
+  issue: true,
+  shipment: true,
+  recall: true,
+  receive: true,
+  returnStock: true,
+  writeOff: true,
+  finalize: true,
+  reverse: true,
+};
+
+const on = (actions: TransferPermissions) =>
+  Object.entries(actions)
+    .filter(([, value]) => value)
+    .map(([key]) => key)
+    .sort();
+
+describe("transfers (v1.5 §4)", () => {
+  it("maps the transfer; events oldest first; lines by number", () => {
+    const transfer = mapTransfer(
+      transferDto({
+        lines: [lineDto({ id: "b", line_no: 2 }), lineDto({ id: "a", line_no: 1 })],
+        events: [
+          { id: "e2", event_type: "submitted", from_status: "draft", to_status: "pending_approval", voucher_id: null, notes: null, created_at: "2026-10-07T09:00:00.000Z", created_by: "me" },
+          { id: "e1", event_type: "created", from_status: null, to_status: "draft", voucher_id: null, notes: null, created_at: "2026-10-07T08:00:00.000Z", created_by: "me" },
+        ],
+      }),
+    );
+
+    expect(transfer.lines.map((line) => line.id)).toEqual(["a", "b"]);
+    expect(transfer.events.map((event) => event.id)).toEqual(["e1", "e2"]);
+    expect(transfer.shipment.carrierName).toBeNull();
+  });
+
+  it("buttons per status (§4.12)", () => {
+    const actions = (over: Partial<TransferDto>, me = "someone") =>
+      on(transferActions(mapTransfer(transferDto(over)), all, me));
+
+    expect(actions({ status: "draft" })).toEqual(["cancel", "submit", "update"]);
+    expect(actions({ status: "pending_approval", submitted_by: "me" })).toEqual(["approve", "cancel", "reject"]);
+    expect(actions({ status: "approved" })).toEqual(["cancel", "issue", "shipment"]);
+    expect(
+      actions({
+        status: "in_transit",
+        lines: [lineDto({ issued_qty: "10", in_transit_qty: "10", awaiting_receipt_qty: "10" })],
+      }),
+    ).toEqual(["recall", "receive", "returnStock", "shipment", "writeOff"]);
+    expect(actions({ status: "received" })).toEqual(["finalize"]);
+    expect(actions({ status: "closed" })).toEqual(["reverse"]);
+    expect(actions({ status: "cancelled" })).toEqual([]);
+    expect(actions({ status: "reversed" })).toEqual([]);
+  });
+
+  it("the requester never approves; recall only before any receipt", () => {
+    const pending = mapTransfer(transferDto({ status: "pending_approval", created_by: "me" }));
+
+    expect(transferActions(pending, all, "me").approve).toBe(false);
+    expect(transferActions({ ...pending, createdBy: "x", submittedBy: "me" }, all, "me").approve).toBe(false);
+
+    const partly = mapTransfer(
+      transferDto({
+        status: "in_transit",
+        lines: [lineDto({ issued_qty: "10", received_qty: "4", in_transit_qty: "6", awaiting_receipt_qty: "6" })],
+      }),
+    );
+
+    expect(transferActions(partly, all, "x").recall).toBe(false);
+    expect(transferActions(partly, { ...all, receive: false }, "x").receive).toBe(false);
+  });
+
+  it("late: in transit for more than 24 h or past the expected arrival", () => {
+    const now = Date.parse("2026-10-07T12:00:00.000Z");
+    const base = mapTransfer(transferDto({ status: "in_transit", issued_at: "2026-10-07T08:00:00.000Z" }));
+
+    expect(isOverdue(base, now)).toBe(false);
+    expect(isOverdue({ ...base, issuedAt: "2026-10-06T08:00:00.000Z" }, now)).toBe(true);
+    expect(isOverdue({ ...base, shipment: { ...base.shipment, expectedArrivalAt: "2026-10-07T10:00:00.000Z" } }, now)).toBe(true);
+    expect(isOverdue({ ...base, status: "received", issuedAt: "2026-10-01T08:00:00.000Z" }, now)).toBe(false);
+  });
+
+  it("request form: different warehouses, lines with item / qty / unit", () => {
+    const line = newTransferLine({ itemId: "oil", qty: "10", uomId: "l" });
+
+    expect(transferFormSchema.safeParse(newTransferForm({ sourceWarehouseId: "w1", destinationWarehouseId: "w1", lines: [line] })).success).toBe(false);
+    expect(transferFormSchema.safeParse(newTransferForm({ sourceWarehouseId: "w1", destinationWarehouseId: "w2", lines: [line] })).success).toBe(true);
+    expect(
+      transferFormSchema.safeParse(newTransferForm({ sourceWarehouseId: "w1", destinationWarehouseId: "w2", lines: [{ ...line, qty: "0" }] })).success,
+    ).toBe(false);
+  });
+
+  it("create: optional batch / shelf / note only when set", () => {
+    const body = toCreateTransferRequest(
+      newTransferForm({
+        sourceWarehouseId: "w1",
+        destinationWarehouseId: "w2",
+        notes: " weekend ",
+        lines: [
+          newTransferLine({ itemId: "oil", qty: "10", uomId: "l" }),
+          newTransferLine({ itemId: "rice", qty: "2", uomId: "bag", batchId: "b1", fromLocationId: "a01", notes: "top" }),
+        ],
+      }),
+    );
+
+    expect(body).toEqual({
+      source_warehouse_id: "w1",
+      destination_warehouse_id: "w2",
+      notes: "weekend",
+      lines: [
+        { item_id: "oil", qty: 10, uom_id: "l" },
+        { item_id: "rice", qty: 2, uom_id: "bag", batch_id: "b1", from_location_id: "a01", notes: "top" },
+      ],
+    });
+  });
+
+  it("editing a draft: header patch + add / update / delete lines", () => {
+    const original = mapTransfer(
+      transferDto({
+        lines: [lineDto({ id: "l1" }), lineDto({ id: "l2", item_id: "rice", qty_entered: "5.0000", uom_entered_id: "kg" })],
+      }),
+    );
+    const values = transferToForm(original);
+
+    values.notes = "new";
+    values.lines[0]!.qty = "12";
+    values.lines.splice(1, 1);
+    values.lines.push(newTransferLine({ itemId: "salt", qty: "1", uomId: "kg" }));
+
+    const plan = planTransferUpdate(original, values);
+
+    expect(plan.header).toEqual({ notes: "new" });
+    expect(plan.update).toEqual([{ lineId: "l1", body: { qty: 12, uom_id: "l" } }]);
+    expect(plan.remove).toEqual(["l2"]);
+    expect(plan.add).toEqual([{ item_id: "salt", qty: 1, uom_id: "kg" }]);
+    expect(planTransferUpdate(original, transferToForm(original))).toEqual({ header: null, add: [], update: [], remove: [] });
+  });
+
+  it("reads the shortages of INSUFFICIENT_STOCK", () => {
+    const error = {
+      isAxiosError: true,
+      response: {
+        status: 409,
+        data: {
+          code: "INSUFFICIENT_STOCK",
+          shortages: [{ line_id: null, item_id: "oil", requested_qty: "85.0000", available_qty: "82.0000" }],
+        },
+      },
+    };
+
+    expect(shortagesFromError(error)).toEqual([{ lineId: null, itemId: "oil", requestedQty: "85.0000", availableQty: "82.0000" }]);
+    expect(shortagesFromError(new Error("x"))).toEqual([]);
+  });
+
+  it("goods issue: full by default; less needs a reason; never more", () => {
+    const lines = mapTransfer(transferDto({ status: "approved" })).lines;
+    const values = issueDefaults(lines);
+
+    expect(values).toEqual([{ lineId: "l1", qty: "10", shortReason: "" }]);
+    expect(validateIssue(lines, values)).toEqual({});
+    expect(validateIssue(lines, [{ lineId: "l1", qty: "8", shortReason: "" }])).toEqual({ l1: "transfers.issue.reasonRequired" });
+    expect(validateIssue(lines, [{ lineId: "l1", qty: "11", shortReason: "" }])).toEqual({ l1: "transfers.issue.moreThanApproved" });
+    expect(validateIssue(lines, [{ lineId: "l1", qty: "0", shortReason: "none" }])).toEqual({ _form: "transfers.issue.nothing" });
+
+    const shipment = shipmentToForm({ shipment: { carrierName: null, vehicleNo: null, driverName: null, driverPhone: null, trackingRef: null, expectedArrivalAt: null, notes: null } });
+
+    expect(toGoodsIssueRequest(lines, values, shipment, "")).toEqual({});
+    expect(
+      toGoodsIssueRequest(lines, [{ lineId: "l1", qty: "8", shortReason: " shelf " }], { ...shipment, carrierName: "Van" }, " go "),
+    ).toEqual({ lines: [{ line_id: "l1", qty: 8, short_reason: "shelf" }], shipment: { carrier_name: "Van" }, notes: "go" });
+  });
+
+  it("shipment patch clears emptied fields; issue leaves them out", () => {
+    const values = { carrierName: "Van", vehicleNo: "", driverName: "", driverPhone: "", trackingRef: "", expectedArrival: "", notes: "" };
+
+    expect(toShipmentRequest(values, false)).toEqual({ carrier_name: "Van" });
+    expect(toShipmentRequest(values, true)).toMatchObject({ carrier_name: "Van", vehicle_no: null, expected_arrival_at: null });
+  });
+
+  it("receipt: received + rejected ≤ awaiting; a rejection needs a reason", () => {
+    const lines = mapTransfer(
+      transferDto({
+        status: "in_transit",
+        lines: [lineDto({ issued_qty: "8", in_transit_qty: "8", awaiting_receipt_qty: "8" })],
+      }),
+    ).lines;
+
+    expect(receiptDefaults(lines)).toEqual([{ lineId: "l1", received: "8", rejected: "", reason: "", toLocationId: "" }]);
+    expect(validateReceipt(lines, [{ lineId: "l1", received: "6", rejected: "3", reason: "damaged", toLocationId: "" }])).toEqual({
+      l1: "transfers.receive.moreThanAwaiting",
+    });
+    expect(validateReceipt(lines, [{ lineId: "l1", received: "6", rejected: "2", reason: "", toLocationId: "" }])).toEqual({
+      l1: "transfers.receive.reasonRequired",
+    });
+    expect(toGoodsReceiptRequest([{ lineId: "l1", received: "6", rejected: "2", reason: "damaged", toLocationId: "b01" }], "")).toEqual({
+      lines: [{ line_id: "l1", received_qty: 6, rejected_qty: 2, rejection_reason: "damaged", to_location_id: "b01" }],
+    });
+    expect(toGoodsReceiptRequest([{ lineId: "l1", received: "0", rejected: "", reason: "", toLocationId: "" }], "").lines).toEqual([]);
+  });
+
+  it("return / write off: ≤ in transit; a write-off needs its kind", () => {
+    const lines = mapTransfer(
+      transferDto({
+        status: "in_transit",
+        lines: [lineDto({ issued_qty: "8", received_qty: "6", rejected_qty: "2", in_transit_qty: "2", rejected_pending_qty: "2" })],
+      }),
+    ).lines;
+
+    expect(inTransitDefaults(lines, "return")[0]?.qty).toBe("2");
+    expect(inTransitDefaults(lines, "writeOff")[0]?.qty).toBe("");
+    expect(validateInTransit(lines, [{ lineId: "l1", qty: "3", toLocationId: "", varianceType: "", notes: "" }], "return")).toEqual({
+      l1: "transfers.inTransit.moreThanInTransit",
+    });
+    expect(validateInTransit(lines, [{ lineId: "l1", qty: "1", toLocationId: "", varianceType: "", notes: "" }], "writeOff")).toEqual({
+      l1: "transfers.writeOff.typeRequired",
+    });
+    expect(toReturnRequest([{ lineId: "l1", qty: "2", toLocationId: "", varianceType: "", notes: "" }], " broken ")).toEqual({
+      lines: [{ line_id: "l1", qty: 2 }],
+      reason: "broken",
+    });
+    expect(toVarianceRequest([{ lineId: "l1", qty: "1", toLocationId: "", varianceType: "lost", notes: "x" }])).toEqual({
+      lines: [{ line_id: "l1", qty: 1, variance_type: "lost", notes: "x" }],
+    });
+  });
+
+  it("templates keep warehouses + item / qty / unit only", () => {
+    expect(
+      toTemplateRequest(
+        " Daily ",
+        newTransferForm({
+          sourceWarehouseId: "w1",
+          destinationWarehouseId: "w2",
+          lines: [newTransferLine({ itemId: "oil", qty: "2", uomId: "l", batchId: "b1", fromLocationId: "a01" })],
+        }),
+      ),
+    ).toEqual({
+      name: "Daily",
+      source_warehouse_id: "w1",
+      destination_warehouse_id: "w2",
+      lines: [{ item_id: "oil", qty: 2, uom_id: "l" }],
+    });
+  });
+});

@@ -10,6 +10,7 @@ import {
   mapBalanceRow,
   mapItemBalance,
   mapMovement,
+  mapMovementGroup,
 } from "./stock-logic";
 
 import type {
@@ -21,6 +22,8 @@ import type {
   ItemBalanceDto,
   Movement,
   MovementDto,
+  MovementGroup,
+  MovementGroupDto,
   MovementListParams,
   MovementPageDto,
 } from "./stock.types";
@@ -31,6 +34,7 @@ import type {
  * ==========================================
  *
  *   POST /inventory/movements           inv.movement.create  §4 (Idempotency-Key!)
+ *        + batches (Batches v1.2 §2), unit_cost (Costing v1.3 §1)
  *   GET  /inventory/movements           inv.movement.view    §5
  *   GET  /inventory/items/:id/balance   inv.balance.view     §6
  *   GET  /inventory/balances            inv.balance.view     §7
@@ -52,21 +56,30 @@ export async function listMovements(params: MovementListParams): Promise<{
       movement_type: params.type,
       from: params.from,
       to: params.to,
+      batch_id: params.batchId,
     },
   });
 
   return { items: data.items.map(mapMovement), total: data.total };
 }
 
+/*
+ * Answers with a GROUP (Batches v1.2 §1.2):
+ * one issue may be split over batches.
+ */
 export async function createMovement(
   body: CreateMovementRequestDto,
   idempotencyKey: string,
-): Promise<Movement> {
-  const { data } = await getApiClient().post<MovementDto>("/inventory/movements", body, {
-    headers: { [IDEMPOTENCY_HEADER]: idempotencyKey },
-  });
+): Promise<MovementGroup> {
+  const { data } = await getApiClient().post<MovementGroupDto | MovementDto>(
+    "/inventory/movements",
+    body,
+    {
+      headers: { [IDEMPOTENCY_HEADER]: idempotencyKey },
+    },
+  );
 
-  return mapMovement(data);
+  return mapMovementGroup(data);
 }
 
 export async function listBalances(params: BalanceListParams): Promise<{

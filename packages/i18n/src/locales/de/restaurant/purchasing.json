@@ -1,0 +1,131 @@
+{
+  "common": {
+    "save": "Änderungen speichern",
+    "cancel": "Abbrechen",
+    "saving": "Wird gespeichert…",
+    "actions": "Aktionen",
+    "actionsFor": "Aktionen für {{name}}"
+  },
+  "suppliers": {
+    "title": "Lieferanten",
+    "description": "Bei wem Sie einkaufen. Jeder Lieferant hat ein eigenes Verbindlichkeitenkonto, sein Kontoauszug ist immer aktuell.",
+    "add": "Neuer Lieferant",
+    "search": "Nach Name, Nummer, Telefon oder Steuernummer suchen",
+    "filters": {
+      "status": "Lieferantenstatus",
+      "all": "Alle"
+    },
+    "status": {
+      "active": "Aktiv",
+      "inactive": "Gestoppt",
+      "blacklisted": "Gesperrt"
+    },
+    "columns": {
+      "name": "Lieferant",
+      "contact": "Kontakt",
+      "terms": "Zahlungsziel",
+      "account": "Verbindlichkeitenkonto",
+      "status": "Status"
+    },
+    "terms_zero": "Bar",
+    "terms_one": "{{count}} Tag",
+    "terms_other": "{{count}} Tage",
+    "accountPending": "Entsteht mit dem ersten Eingang",
+    "statement": "Kontoauszug",
+    "empty": {
+      "title": "Noch keine Lieferanten",
+      "description": "Legen Sie Ihre Lieferanten an und wählen Sie sie beim Wareneingang."
+    },
+    "actions": {
+      "open": "Öffnen",
+      "edit": "Bearbeiten"
+    },
+    "statusActions": {
+      "activate": {
+        "menu": "Wieder aktivieren",
+        "title": "{{name}} wieder aktivieren?",
+        "description": "Er kann wieder bei Eingängen gewählt werden.",
+        "confirm": "Wieder aktivieren",
+        "success": "{{name}} ist wieder aktiv."
+      },
+      "deactivate": {
+        "menu": "Stoppen",
+        "title": "{{name}} stoppen?",
+        "description": "Er kann bei neuen Eingängen nicht gewählt werden. Verlauf und Kontoauszug bleiben.",
+        "confirm": "Lieferant stoppen",
+        "success": "{{name}} gestoppt."
+      },
+      "blacklist": {
+        "menu": "Sperren",
+        "title": "{{name}} sperren?",
+        "description": "Niemand kann von diesem Lieferanten Ware annehmen. Der Grund wird angezeigt.",
+        "confirm": "Sperren",
+        "success": "{{name}} gesperrt.",
+        "reason": "Grund",
+        "reasonHint": "Mindestens 3 Zeichen – z. B. wiederholte Qualitätsprobleme."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "code": "Lieferantennummer",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "taxNo": "Steuernummer",
+      "paymentTerms": "Zahlungsziel",
+      "category": "Kategorie"
+    },
+    "form": {
+      "createTitle": "Neuer Lieferant",
+      "editTitle": "{{name}} bearbeiten",
+      "description": "Nur der Name ist Pflicht.",
+      "create": "Lieferant hinzufügen",
+      "namePlaceholder": "z. B. Frischgemüse GmbH",
+      "taxHint": "Darf sich zwischen Lieferanten nicht wiederholen.",
+      "termsHint": "Tage bis zur Zahlung; 0 = bar.",
+      "categoryPlaceholder": "z. B. Obst und Gemüse",
+      "accountTitle": "Ein Verbindlichkeitenkonto wird angelegt",
+      "accountDescription": "Unter „Verbindlichkeiten aus Lieferungen“ im Kontenplan. Sein Hauptbuch ist der Kontoauszug des Lieferanten.",
+      "saved": "{{name}} gespeichert.",
+      "created": "{{name}} hinzugefügt.",
+      "errors": {
+        "nameRequired": "Geben Sie den Namen des Lieferanten ein.",
+        "tooLong": "Das ist zu lang.",
+        "phoneInvalid": "Nur Ziffern, Leerzeichen, + ( ) oder -.",
+        "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "termsInvalid": "Ganze Zahl von 0 bis 365 Tagen eingeben."
+      }
+    }
+  },
+  "detail": {
+    "back": "Lieferanten",
+    "tabsLabel": "Lieferantenbereiche",
+    "tabs": {
+      "overview": "Übersicht"
+    },
+    "receive": "Wareneingang erfassen",
+    "since": "Lieferant seit",
+    "blacklisted": {
+      "title": "Dieser Lieferant ist gesperrt",
+      "description": "Grund: {{reason}}. Kein Eingang möglich, bis er wieder aktiviert wird."
+    },
+    "inactive": {
+      "title": "Dieser Lieferant ist gestoppt",
+      "description": "Er kann bei neuen Eingängen nicht gewählt werden. Aktivieren Sie ihn wieder, um bei ihm zu kaufen."
+    },
+    "statement": {
+      "title": "Lieferanten-Kontoauszug",
+      "description": "Jeder Eingang und jede Zahlung auf {{account}} mit laufendem Saldo.",
+      "pending": "Das Lieferantenkonto entsteht mit dem ersten Eingang nach Einrichtung der Buchhaltung.",
+      "open": "Kontoauszug öffnen"
+    },
+    "info": {
+      "title": "Details",
+      "description": "Kontakt- und Steuerangaben."
+    }
+  },
+  "picker": {
+    "placeholder": "Lieferanten suchen",
+    "loading": "Suche…",
+    "empty": "Kein aktiver Lieferant gefunden"
+  }
+}

@@ -158,6 +158,162 @@ export const KNOWN_SERVER_CODES = new Set([
   "CATEGORY_INACTIVE",
   "UNIT_CODE_DUPLICATE",
   "UOM_UNIT_UPDATE_EMPTY",
+  /*
+   * Inventory — Batches, Expiry & FEFO.md §3, §5
+   */
+  "BATCH_INFO_REQUIRED",
+  "INVALID_EXPIRY_DATE",
+  "BATCH_NOT_FOUND",
+  "BATCH_BLOCKED",
+  "BATCH_EXPIRED",
+  "INSUFFICIENT_BATCH_STOCK",
+  "NO_AVAILABLE_BATCH",
+  "FEFO_OVERRIDE_NOT_ALLOWED",
+  "OVERRIDE_REASON_REQUIRED",
+  "BATCH_ALREADY_BLOCKED",
+  "BATCH_NOT_BLOCKED",
+  /*
+   * Inventory — Costing & Valuation.md §1
+   */
+  "UNIT_COST_REQUIRED",
+  "INVALID_UNIT_COST",
+  /*
+   * # HR — Employees.md §3, §6
+   */
+  "DUPLICATE_NATIONAL_ID",
+  "EMPLOYEE_NOT_FOUND",
+  "POSITION_NOT_FOUND",
+  "TERMINATION_DATE_REQUIRED",
+  "INVALID_TERMINATION_DATE",
+  "TERMINATION_DATE_NOT_ALLOWED",
+  /*
+   * Accounting — Core.md §3–§7, Reports.md
+   */
+  "CHART_ALREADY_INITIALIZED",
+  "ACCOUNT_NOT_FOUND",
+  "PARENT_ACCOUNT_NOT_FOUND",
+  "PARENT_ACCOUNT_INACTIVE",
+  "PARENT_ACCOUNT_HAS_ENTRIES",
+  "MAX_ACCOUNT_LEVEL_EXCEEDED",
+  "ACCOUNT_TYPE_MISMATCH",
+  "ACCOUNT_CODE_OUT_OF_RANGE",
+  "ACCOUNT_CODE_DUPLICATE",
+  "ACCOUNT_CODE_RANGE_EXHAUSTED",
+  "SYSTEM_ACCOUNT_LOCKED",
+  "ACCOUNT_IS_MAPPED",
+  "ACCOUNT_HAS_ACTIVE_CHILDREN",
+  "MAPPING_KEY_NOT_FOUND",
+  "ACCOUNT_NOT_POSTABLE",
+  "MAPPING_NOT_FOUND",
+  "FISCAL_YEAR_START_LOCKED",
+  "FISCAL_YEAR_NOT_CONFIGURED",
+  "PERIOD_NOT_ENDED",
+  "PERIOD_HAS_PENDING_ENTRIES",
+  "PERIOD_ALREADY_CLOSED",
+  "PERIOD_NOT_FOUND",
+  "PERIOD_LOCKED",
+  "PERIOD_NOT_CLOSED",
+  "PERIOD_CLOSED",
+  "JOURNAL_ENTRY_REQUIRES_MIN_TWO_LINES",
+  "INVALID_JOURNAL_LINE",
+  "JOURNAL_ENTRY_UNBALANCED",
+  "INVALID_ENTRY_DATE",
+  "INVALID_ENTRY_STATUS",
+  "SELF_APPROVAL_NOT_ALLOWED",
+  "ENTRY_ALREADY_REVERSED",
+  "REVERSAL_ENTRY_CANNOT_BE_REVERSED",
+  "JOURNAL_ENTRY_NOT_FOUND",
+  "INVALID_DATE_RANGE",
+  "INVALID_DATE",
+  /*
+   * Inventory Completion v1.5 §1 (shelves,
+   * system warehouses)
+   */
+  "SYSTEM_WAREHOUSE_LOCKED",
+  "WAREHOUSE_HAS_OPEN_COUNT",
+  "LOCATION_CODE_DUPLICATE",
+  "LOCATION_HAS_STOCK",
+  "LOCATION_NOT_FOUND",
+  "LOCATION_REQUIRED",
+  "WAREHOUSE_HAS_NO_LOCATIONS",
+  "LOCATION_NOT_IN_WAREHOUSE",
+  "LOCATION_INACTIVE",
+  "TRANSFER_REVERSAL_NOT_ALLOWED",
+  "SAME_LOCATION",
+  /*
+   * Inventory Postings & Suppliers v1.2
+   */
+  "SUPPLIER_NOT_FOUND",
+  "SUPPLIER_TAX_NO_DUPLICATE",
+  "BLACKLIST_REASON_REQUIRED",
+  "SUPPLIER_BLACKLISTED",
+  "SUPPLIER_INACTIVE",
+  "ACCOUNT_MAPPING_MISSING",
+  "SOURCE_ENTRY_CANNOT_BE_REVERSED",
+  "INVALID_PAYABLE_ACCOUNT",
+  /*
+   * Inventory Completion v1.5 §5 (vouchers)
+   */
+  "VOUCHER_NOT_FOUND",
+  "VOUCHER_TYPE_NOT_FOUND",
+  "VOUCHER_TYPE_INACTIVE",
+  "INVALID_BASE_EFFECT",
+  "VOUCHER_TYPE_CODE_DUPLICATE",
+  "SYSTEM_VOUCHER_TYPE_LOCKED",
+  "VOUCHER_TYPE_IN_USE",
+  "INVALID_VOUCHER_STATUS",
+  "VOUCHER_DIRECTION_MISMATCH",
+  "SUPPLIER_REQUIRED",
+  "SUPPLIER_NOT_ALLOWED",
+  "INVALID_QTY",
+  "LINE_FIELD_NOT_ALLOWED",
+  /*
+   * Inventory Completion v1.5 §2 (counts) and
+   * §3 (reorder)
+   */
+  "COUNT_ALREADY_OPEN",
+  "INVALID_COUNT_SCOPE",
+  "INVALID_COUNTED_QTY",
+  "COUNT_LINES_NOT_COUNTED",
+  "COUNT_NOT_OPEN",
+  "COUNT_LINE_DUPLICATE",
+  "COUNT_LINE_NOT_FOUND",
+  "COUNT_NOT_FOUND",
+  "INVALID_REORDER_LEVEL",
+  "INVALID_REORDER_QTY",
+  /*
+   * v1.5 §4.11 (transfers)
+   */
+  "TRANSFER_NOT_FOUND",
+  "TRANSFER_LINE_NOT_FOUND",
+  "INVALID_TRANSFER_STATUS",
+  "SAME_WAREHOUSE",
+  "TRANSFER_HAS_NO_LINES",
+  "CANNOT_APPROVE_OWN_TRANSFER",
+  "ISSUE_QTY_EXCEEDS_APPROVED",
+  "SHORT_REASON_REQUIRED",
+  "NOTHING_TO_ISSUE",
+  "RECEIPT_QTY_EXCEEDS_IN_TRANSIT",
+  "REJECTION_REASON_REQUIRED",
+  "NOTHING_TO_RECEIVE",
+  "QTY_EXCEEDS_IN_TRANSIT",
+  "DUPLICATE_LINE",
+  "SHIPMENT_ALREADY_RECEIVED",
+  "TEMPLATE_NOT_FOUND",
+  /*
+   * HR & Attendance v1.0 §2–§4
+   */
+  "DEPARTMENT_NAME_DUPLICATE",
+  "PARENT_BRANCH_MISMATCH",
+  "CHILD_BRANCH_MISMATCH",
+  "CIRCULAR_HIERARCHY",
+  "PARENT_DEPARTMENT_NOT_FOUND",
+  "MANAGER_NOT_FOUND",
+  "DEPARTMENT_NOT_FOUND",
+  "PARENT_POSITION_NOT_FOUND",
+  "POSITION_IN_USE",
+  "USER_ALREADY_LINKED",
+  "EMPLOYEE_TERMINATED",
 ]);
 
 function formatAmount(value: unknown): string {
@@ -229,6 +385,14 @@ export function mapServerError<TField extends string>(
    * Stock contract §4.5: how much there is,
    * in the item's base unit.
    */
+  /*
+   * Transfers (§4.5) send `shortages` instead
+   * of one quantity: a plain message then.
+   */
+  if (code === "INSUFFICIENT_STOCK" && apiError.data.qty_on_hand === undefined) {
+    return { alert: { messageKey: "server.INSUFFICIENT_STOCK_GENERIC" } };
+  }
+
   if (code === "INSUFFICIENT_STOCK") {
     return {
       alert: {
@@ -250,6 +414,54 @@ export function mapServerError<TField extends string>(
         messageKey: "server.ITEM_HAS_STOCK",
         values: {
           qty: formatAmount(apiError.data.qty_on_hand),
+        },
+      },
+    };
+  }
+
+  /*
+   * Batches §3: stock exists, but only in
+   * expired / blocked batches.
+   */
+  if (code === "NO_AVAILABLE_BATCH") {
+    return {
+      alert: {
+        messageKey: "server.NO_AVAILABLE_BATCH",
+        values: {
+          onHand: formatAmount(apiError.data.qty_on_hand),
+          available: formatAmount(apiError.data.qty_available),
+        },
+      },
+    };
+  }
+
+  /*
+   * v1.2 §2.1: why this supplier is
+   * blacklisted.
+   */
+  if (code === "SUPPLIER_BLACKLISTED") {
+    return {
+      alert: {
+        messageKey: "server.SUPPLIER_BLACKLISTED",
+        values: {
+          reason:
+            typeof apiError.data.blacklist_reason === "string"
+              ? apiError.data.blacklist_reason
+              : "—",
+        },
+      },
+    };
+  }
+
+  /*
+   * Accounting §7.8: by how much it's off.
+   */
+  if (code === "JOURNAL_ENTRY_UNBALANCED") {
+    return {
+      alert: {
+        messageKey: "server.JOURNAL_ENTRY_UNBALANCED",
+        values: {
+          difference: formatAmount(apiError.data.difference),
         },
       },
     };

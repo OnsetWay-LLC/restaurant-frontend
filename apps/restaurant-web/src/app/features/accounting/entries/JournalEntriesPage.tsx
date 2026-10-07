@@ -1,0 +1,600 @@
+import {
+  useMemo,
+  useState,
+} from "react";
+
+import {
+  BookOpenText,
+  Plus,
+} from "lucide-react";
+
+import {
+  Link,
+  useNavigate,
+} from "react-router-dom";
+
+import {
+  Can,
+  useCan,
+} from "@onsetway/access-control";
+
+import {
+  i18n,
+  useTranslation,
+} from "@onsetway/i18n";
+
+import {
+  Button,
+  ChoiceChip,
+  DataTable,
+  FormField,
+  Input,
+  Select,
+  type DataTableColumnDef,
+} from "@onsetway/ui";
+
+import {
+  formatDay,
+} from "../../../lib/calendar-day";
+
+import {
+  useListUrlState,
+} from "../../../lib/use-list-url-state";
+
+import {
+  ListPageTemplate,
+} from "../../../templates/ListPageTemplate";
+
+import {
+  ACC,
+} from "../accounting-permissions";
+
+import {
+  useEntries,
+  useEntryCount,
+  usePostableAccounts,
+} from "../accounting.queries";
+
+import {
+  ENTRY_STATUSES,
+  ENTRY_TYPES,
+  type EntryStatus,
+  type EntryType,
+  type JournalEntry,
+} from "../accounting.types";
+
+import {
+  AccountPicker,
+  Amount,
+  EntryStatusBadge,
+  EntryTypeBadge,
+} from "../components/accounting-ui";
+
+import {
+  JournalEntryFormSheet,
+} from "./JournalEntryFormSheet";
+
+const PAGE_SIZE = 20;
+
+/*
+ * ==========================================
+ * JOURNAL ENTRIES — /accounting/journal-entries
+ * ==========================================
+ *
+ * GET /accounting/journal-entries
+ * (acc.journal-entry.view, §7.3), newest
+ * date first. All in the URL:
+ * - status tabs: All · Drafts · Waiting for
+ *   approval (count) · Posted · Reversed
+ * - type, from / to (entry date), an
+ *   account, search (number or description)
+ *
+ * Number → the entry. "New entry"
+ * (acc.journal-entry.create) → a draft, then
+ * its page.
+ */
+export function JournalEntriesPage() {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/accounting",
+    );
+
+  const locale =
+    i18n.resolvedLanguage ??
+    "en";
+
+  const navigate =
+    useNavigate();
+
+  const list =
+    useListUrlState([
+      "status",
+      "type",
+      "from",
+      "to",
+      "account",
+    ]);
+
+  const canCreate =
+    useCan(ACC.entryCreate);
+
+  const status =
+    ENTRY_STATUSES.includes(
+      list.filters.status as EntryStatus,
+    )
+      ? (list.filters.status as EntryStatus)
+      : undefined;
+
+  const type =
+    ENTRY_TYPES.includes(
+      list.filters.type as EntryType,
+    )
+      ? (list.filters.type as EntryType)
+      : undefined;
+
+  const query =
+    useEntries({
+      page: list.page,
+      limit: PAGE_SIZE,
+      status,
+      type,
+      from: list.filters.from,
+      to: list.filters.to,
+      accountId:
+        list.filters.account,
+      search: list.search,
+    });
+
+  const waiting =
+    useEntryCount({
+      status: "pending_approval",
+    });
+
+  const accounts =
+    usePostableAccounts();
+
+  const [
+    creating,
+    setCreating,
+  ] =
+    useState(false);
+
+  const rows =
+    useMemo(
+      () =>
+        query.data?.items ?? [],
+      [query.data],
+    );
+
+  const total =
+    query.data?.total ?? 0;
+
+  const pageCount =
+    Math.max(
+      1,
+      Math.ceil(
+        total /
+          PAGE_SIZE,
+      ),
+    );
+
+  const columns =
+    useMemo<DataTableColumnDef<JournalEntry>[]>(
+      () => [
+        {
+          id: "number",
+          header: t("entries.columns.number"),
+          cell: ({ row }) => (
+            <EntryLink entry={row.original} />
+          ),
+        },
+        {
+          id: "date",
+          header: t("entries.columns.date"),
+          cell: ({ row }) => (
+            <span className="type-body-sm text-fg">
+              {formatDay(
+                row.original.date,
+                locale,
+              )}
+            </span>
+          ),
+        },
+        {
+          id: "description",
+          header: t("entries.columns.description"),
+          cell: ({ row }) => (
+            <span className="line-clamp-2 max-w-md type-body-sm text-fg-secondary">
+              {row.original.description ??
+                "—"}
+            </span>
+          ),
+        },
+        {
+          id: "type",
+          header: t("entries.columns.type"),
+          cell: ({ row }) => (
+            <EntryTypeBadge
+              type={row.original.type}
+            />
+          ),
+        },
+        {
+          id: "amount",
+          header: () => (
+            <span className="block text-end">
+              {t("entries.columns.amount")}
+            </span>
+          ),
+          cell: ({ row }) => (
+            <span className="block text-end">
+              <Amount
+                value={row.original.totalDebit}
+                strong
+              />
+            </span>
+          ),
+        },
+        {
+          id: "status",
+          header: t("entries.columns.status"),
+          cell: ({ row }) => (
+            <EntryStatusBadge
+              status={row.original.status}
+            />
+          ),
+        },
+      ],
+      [t, locale],
+    );
+
+  const addButton = (
+    <Can permission={ACC.entryCreate}>
+      <Button
+        onClick={() =>
+          setCreating(true)
+        }
+      >
+        <Plus
+          aria-hidden="true"
+          className="size-4"
+        />
+        {t("entries.add")}
+      </Button>
+    </Can>
+  );
+
+  const isFiltered =
+    Boolean(status) ||
+    Boolean(type) ||
+    Boolean(list.search) ||
+    Boolean(list.filters.from) ||
+    Boolean(list.filters.to) ||
+    Boolean(list.filters.account);
+
+  return (
+    <>
+      <ListPageTemplate
+        title={t("entries.title")}
+        description={t(
+          "entries.description",
+        )}
+        total={
+          query.data
+            ? total
+            : undefined
+        }
+        primaryAction={addButton}
+        search={{
+          value: list.search,
+          onChange: list.setSearch,
+          placeholder: t(
+            "entries.search",
+          ),
+        }}
+        filters={
+          <div
+            role="group"
+            aria-label={t(
+              "entries.filters.status",
+            )}
+            className="flex flex-wrap gap-2"
+          >
+            <ChoiceChip
+              selected={!status}
+              onClick={() =>
+                list.setFilter(
+                  "status",
+                  null,
+                )
+              }
+            >
+              {t("entries.filters.all")}
+            </ChoiceChip>
+            {ENTRY_STATUSES.map(
+              (value) => (
+                <ChoiceChip
+                  key={value}
+                  selected={
+                    status === value
+                  }
+                  count={
+                    value ===
+                    "pending_approval"
+                      ? waiting.data
+                      : undefined
+                  }
+                  onClick={() =>
+                    list.setFilter(
+                      "status",
+                      status === value
+                        ? null
+                        : value,
+                    )
+                  }
+                >
+                  {t(
+                    `entries.status.${value}`,
+                  )}
+                </ChoiceChip>
+              ),
+            )}
+          </div>
+        }
+        summary={
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <FormField
+              id="entries-type"
+              label={t("entries.filters.type")}
+              className="gap-1"
+            >
+              <Select
+                aria-label={t(
+                  "entries.filters.type",
+                )}
+                dir={i18n.dir()}
+                value={type ?? "all"}
+                onValueChange={(value) =>
+                  list.setFilter(
+                    "type",
+                    value === "all"
+                      ? null
+                      : value,
+                  )
+                }
+                options={[
+                  {
+                    value: "all",
+                    label: t(
+                      "entries.filters.allTypes",
+                    ),
+                  },
+                  ...ENTRY_TYPES.map(
+                    (value) => ({
+                      value,
+                      label: t(
+                        `entries.type.${value}`,
+                      ),
+                    }),
+                  ),
+                ]}
+              />
+            </FormField>
+            <FormField
+              id="entries-account"
+              label={t("entries.filters.account")}
+              className="gap-1"
+            >
+              <AccountPicker
+                id="entries-account"
+                accounts={
+                  accounts.data ?? []
+                }
+                value={
+                  list.filters.account ??
+                  ""
+                }
+                onChange={(value) =>
+                  list.setFilter(
+                    "account",
+                    value || null,
+                  )
+                }
+                allowEmptyLabel={t(
+                  "entries.filters.allAccounts",
+                )}
+              />
+            </FormField>
+            <FormField
+              id="entries-from"
+              label={t("entries.filters.from")}
+              className="gap-1"
+            >
+              <Input
+                id="entries-from"
+                type="date"
+                value={
+                  list.filters.from ??
+                  ""
+                }
+                max={
+                  list.filters.to ||
+                  undefined
+                }
+                onChange={(event) =>
+                  list.setFilter(
+                    "from",
+                    event.target.value ||
+                      null,
+                  )
+                }
+              />
+            </FormField>
+            <FormField
+              id="entries-to"
+              label={t("entries.filters.to")}
+              className="gap-1"
+            >
+              <Input
+                id="entries-to"
+                type="date"
+                value={
+                  list.filters.to ??
+                  ""
+                }
+                min={
+                  list.filters.from ||
+                  undefined
+                }
+                onChange={(event) =>
+                  list.setFilter(
+                    "to",
+                    event.target.value ||
+                      null,
+                  )
+                }
+              />
+            </FormField>
+          </div>
+        }
+        status={
+          query.isPending
+            ? "loading"
+            : query.isError
+              ? "error"
+              : "ready"
+        }
+        onRetry={() => {
+          void query.refetch();
+        }}
+        isFiltered={isFiltered}
+        onClearFilters={
+          list.clearAll
+        }
+        isEmpty={
+          rows.length === 0
+        }
+        empty={{
+          icon: (
+            <BookOpenText
+              aria-hidden="true"
+              className="size-6"
+            />
+          ),
+          title: t("entries.empty.title"),
+          description: t(
+            "entries.empty.description",
+          ),
+          action: canCreate
+            ? addButton
+            : undefined,
+        }}
+        pagination={{
+          page: Math.min(
+            list.page,
+            pageCount,
+          ),
+          pageCount,
+          onPageChange:
+            list.setPage,
+        }}
+      >
+        <div
+          className={`
+            transition-opacity
+            ${
+              query.isPlaceholderData
+                ? "opacity-60"
+                : ""
+            }
+          `}
+          aria-busy={
+            query.isFetching
+          }
+        >
+          <div className="hidden md:block">
+            <DataTable
+              data={rows}
+              columns={columns}
+              enableSorting={false}
+              className="rounded-none border-0"
+            />
+          </div>
+
+          <ul className="divide-y divide-table-divider md:hidden">
+            {rows.map(
+              (entry) => (
+                <li
+                  key={entry.id}
+                  className="space-y-1.5 px-4 py-3"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <EntryLink entry={entry} />
+                    <EntryStatusBadge
+                      status={entry.status}
+                    />
+                  </div>
+                  <p className="truncate type-body-sm text-fg-secondary">
+                    {entry.description ??
+                      "—"}
+                  </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="type-caption text-fg-muted">
+                      {formatDay(
+                        entry.date,
+                        locale,
+                      )}
+                    </span>
+                    <Amount
+                      value={entry.totalDebit}
+                      strong
+                    />
+                  </div>
+                </li>
+              ),
+            )}
+          </ul>
+        </div>
+      </ListPageTemplate>
+
+      {creating && (
+        <JournalEntryFormSheet
+          onOpenChange={setCreating}
+          onSaved={(entry) =>
+            navigate(
+              `/accounting/journal-entries/${entry.id}`,
+            )
+          }
+        />
+      )}
+    </>
+  );
+}
+
+function EntryLink({
+  entry,
+}: {
+  entry: Pick<JournalEntry, "id" | "number">;
+}) {
+  return (
+    <Link
+      to={`/accounting/journal-entries/${entry.id}`}
+      dir="ltr"
+      className="
+        rounded-sm
+        font-mono
+        font-semibold
+        text-fg
+        transition-colors
+        hover:text-brand-primary
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-focus-ring
+      "
+    >
+      {entry.number}
+    </Link>
+  );
+}

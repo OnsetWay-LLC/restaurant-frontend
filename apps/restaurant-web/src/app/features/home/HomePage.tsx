@@ -40,6 +40,14 @@ import {
   RESTAURANT_FEATURES,
 } from "../feature-registry";
 
+import {
+  ExpiryAlertCard,
+} from "../inventory/batches/components/ExpiryAlertCard";
+
+import {
+  INV,
+} from "../inventory/inventory-permissions";
+
 /*
  * Morning / afternoon / evening by the
  * device's local time.
@@ -64,6 +72,7 @@ function greetingKey(date: Date): string {
  * ==========================================
  *
  * Greeting + where you are (branch, date) +
+ * batches expiring soon (inv.batch.view) +
  * shortcuts to exactly the screens this user
  * may open.
  */
@@ -223,6 +232,13 @@ export function HomePage() {
             : t("home.subtitle")}
         </p>
       </header>
+
+      {/* Expiring soon (inv.batch.view) */}
+      {permissions.has(
+        INV.batchView,
+      ) && (
+        <ExpiryAlertCard />
+      )}
 
       {/* Shortcuts */}
       {shortcuts.length > 0 ? (

@@ -74,7 +74,8 @@
       "costing": "Değerleme yöntemi",
       "status": "Durum",
       "createdAt": "Oluşturulma",
-      "updatedAt": "Son güncelleme"
+      "updatedAt": "Son güncelleme",
+      "storageKind": "Depolama türü"
     },
     "form": {
       "createTitle": "Yeni depo",
@@ -117,6 +118,43 @@
       "confirm": "Dondurmayı kaldır",
       "success": "{{name}} yeniden aktif.",
       "reasonWas": "Dondurma nedeni: {{reason}}"
+    },
+    "storage": {
+      "general": {
+        "label": "Genel",
+        "description": "Oda sıcaklığında kuru ürünler."
+      },
+      "cold_storage": {
+        "label": "Soğuk oda",
+        "description": "Soğutulmuş: süt ürünleri, sebze, et."
+      },
+      "freezer": {
+        "label": "Dondurucu",
+        "description": "Dondurulmuş ürünler."
+      },
+      "kitchen_prep": {
+        "label": "Mutfak hazırlık",
+        "description": "Günün işi için mutfakta tutulan stok."
+      },
+      "in_transit": {
+        "label": "Yoldaki mal",
+        "description": "Depolar arasında yolda olan stok."
+      },
+      "scrap": {
+        "label": "Hurda",
+        "description": "Kullanımdan çekilen hasarlı stok."
+      }
+    },
+    "system": {
+      "badge": "Sistem",
+      "inTransit": {
+        "title": "Sistem deposu: yoldaki mal",
+        "description": "Bir depodan çıkıp diğerine henüz ulaşmamış malı tutar. Transferlerle yönetilir: düzenlenemez, dondurulamaz, elle hareket kaydedilemez."
+      },
+      "scrap": {
+        "title": "Sistem deposu: hurda",
+        "description": "Kullanımdan çekilen hasarlı stoku tutar. Sistem yönetir: düzenlenemez, dondurulamaz, elle hareket kaydedilemez."
+      }
     }
   },
   "detail": {
@@ -125,7 +163,9 @@
     "tabs": {
       "overview": "Genel bakış",
       "stock": "Stok",
-      "links": "Tedarik bağlantıları"
+      "links": "Tedarik bağlantıları",
+      "shelves": "Raflar",
+      "shelfStock": "Rafa göre stok"
     },
     "frozen": {
       "title": "Donduruldu {{time}}",
@@ -256,7 +296,9 @@
       "type": "Tür",
       "item": "Ürün",
       "warehouse": "Depo",
-      "qty": "Miktar"
+      "qty": "Miktar",
+      "batch": "Parti",
+      "cost": "Maliyet"
     },
     "filters": {
       "type": "Hareket türü",
@@ -264,7 +306,9 @@
       "item": "Ürün",
       "warehouse": "Depo",
       "from": "Başlangıç",
-      "to": "Bitiş"
+      "to": "Bitiş",
+      "batchOnly": "Yalnızca {{batch}} partisi",
+      "allBatches": "Tüm partiler"
     },
     "empty": {
       "title": "Henüz hareket yok",
@@ -325,8 +369,117 @@
         "wholeOnly": "Bu birim yalnızca tam sayı kabul eder.",
         "tooManyDecimals_zero": "Bu birim yalnızca tam sayı kabul eder.",
         "tooManyDecimals_one": "Bu birim için en fazla {{count}} ondalık kullanın.",
-        "tooManyDecimals_other": "Bu birim için en fazla {{count}} ondalık kullanın."
+        "tooManyDecimals_other": "Bu birim için en fazla {{count}} ondalık kullanın.",
+        "tooLong": "Bu çok uzun.",
+        "batchNoRequired": "Bir parti numarası girin.",
+        "expiryRequired": "Son kullanma tarihini girin.",
+        "expiryInvalid": "Geçerli bir tarih girin.",
+        "expiryPast": "Son kullanma tarihi bugünden önce olamaz.",
+        "batchRequired": "Bir parti seçin.",
+        "costRequired": "Birim fiyatı girin.",
+        "costInvalid": "Bir sayı girin (en fazla 4 ondalık).",
+        "costPositive": "Fiyat sıfırdan büyük olmalı.",
+        "overrideNotAllowed": "Sırası gelen partiyi atlayamazsınız. «Otomatik»i kullanın veya o partiyi seçin.",
+        "reasonRequired": "Bir neden yazın (en az 3 harf).",
+        "locationRequired": "Malın konacağı rafı seçin.",
+        "noShelves": "Bu depoda henüz raf yok.",
+        "supplierRequired": "Tedarikçiyi seçin."
+      },
+      "note": "Not",
+      "noteHint": "İsteğe bağlı — örn. tedarikçi veya neden.",
+      "reason": "Neden",
+      "reasonHint": "Zorunlu: neden sırası gelen parti değil de bu parti.",
+      "shelf": {
+        "label": "Raf",
+        "placeholder": "Bir raf seçin",
+        "all": "Tüm raflar (en yakın son kullanma önce)",
+        "inHint": "Malın konacağı yer.",
+        "outHint": "Nerede olursa olsun en yakın son kullanmayı almak için tüm raflarda bırakın.",
+        "defaultHint": "Bu ürünün buradaki varsayılan rafı {{code}}.",
+        "defaultOption": "{{name}} (varsayılan)",
+        "noneTitle": "Bu depoda raf yok",
+        "noneDescription": "Depoda en az bir raf olmadan mal girişi yapılamaz.",
+        "addShelves": "Raf ekle"
+      },
+      "source": {
+        "label": "Mal nereden geliyor?",
+        "supplier": "Bir tedarikçiden",
+        "supplierHint": "Bir satın alma: tedarikçinin hesabı alacaklandırılır.",
+        "opening": "Açılış stoku",
+        "openingHint": "Zaten elinizde olan, ilk kez girilen mal.",
+        "supplierField": "Tedarikçi"
       }
+    },
+    "reasonLine": "Not: {{reason}}",
+    "costLine": "Değer {{total}} {{currency}}",
+    "unitCostLine": "{{unit}} başına {{cost}}",
+    "batchUnknown": "Parti",
+    "batch": {
+      "title": "Parti",
+      "modes": {
+        "auto": "Otomatik (önce bitecek)",
+        "pick": "Parti seç",
+        "new": "Yeni parti"
+      },
+      "number": "Parti numarası",
+      "numberHint": "Bir numara önerdik — kullanın veya ambalajdakini yazın.",
+      "newNumber": "Başka numara öner",
+      "expiry": "Son kullanma tarihi",
+      "expiryHint": "Bugün veya sonrası.",
+      "expiryQuick": "Hızlı son kullanma tarihleri",
+      "quick": {
+        "week": "+7 gün",
+        "month": "+30 gün",
+        "quarter": "+3 ay",
+        "year": "+1 yıl"
+      },
+      "supplierRef": "Tedarikçinin parti numarası",
+      "supplierRefHint": "İsteğe bağlı — tedarikçi geri çağırırsa işe yarar.",
+      "pick": "Parti",
+      "pickHint": "Önce bitecek olan önce.",
+      "pickFirst": "Önce depoyu seçin.",
+      "loading": "Partiler yükleniyor…",
+      "pickPlaceholder": "Parti seçin",
+      "none": "Burada parti yok",
+      "fefoOption": "{{batch}} — sıradaki",
+      "expires": "Son kullanma {{date}}",
+      "problem": {
+        "empty": "tükendi",
+        "expired": "süresi geçti — fire olarak kaydedin",
+        "blocked": "bloke"
+      },
+      "override": {
+        "title": "Sıradaki parti bu değil",
+        "denied": "Sıradaki partiyi atlayamazsınız",
+        "description": "{{batch}} partisi daha önce bitiyor. Neden bunu aldığınızı yazın."
+      },
+      "autoIssue": "Önce bitecek partiden alınır. Süresi geçmiş ve bloke partiler atlanır.",
+      "autoRemove": "Önce bitecek partiden alınır — süresi geçenler önce. Bloke partiler atlanır.",
+      "noneAvailable": "Burada çıkış yapılabilecek parti yok",
+      "noneAvailableHint": "Kalanların süresi geçmiş veya bloke. Süresi geçenleri fire olarak kaydedin ya da birinin blokesini kaldırın.",
+      "splitTitle": "Nasıl alınacak",
+      "first": "sıradaki",
+      "short": "Bu partilerde olandan {{qty}} fazla."
+    },
+    "cost": {
+      "unitCost": "{{unit}} başına fiyat",
+      "receiveHint": "Yukarıdaki birimle bir birim için ödediğiniz tutar.",
+      "adjustHint": "İsteğe bağlı — boşsa mevcut ortalama maliyet kullanılır.",
+      "total": "Toplam",
+      "unitCostGeneric": "Birim fiyat"
+    },
+    "result": {
+      "title": "Hareket kaydedildi",
+      "description": "Tam olarak nereye gittiği burada.",
+      "split_one": "{{count}} partiden",
+      "split_other": "{{count}} partiye bölündü",
+      "batch": "Parti",
+      "oldStock": "Eski stok (partisiz)",
+      "value": "Değer",
+      "another": "Bir tane daha kaydet",
+      "done": "Bitti",
+      "shelf": "Raf {{shelf}}",
+      "entry": "Muhasebe kaydı"
     }
   },
   "items": {
@@ -381,7 +534,8 @@
       "onHand": "Eldeki",
       "batches": "Partiler ve son kullanma",
       "createdAt": "Oluşturulma",
-      "updatedAt": "Son güncelleme"
+      "updatedAt": "Son güncelleme",
+      "allowNegative": "Eksi stoka izin ver"
     },
     "scope": {
       "restaurant": {
@@ -408,7 +562,7 @@
       "baseUnitPlaceholder": "Birim seçin",
       "baseUnitTip": "Saydığınız veya tarttığınız en küçük birimi seçin: un için kg, yağ için L, yumurta için adet. Koliler ve kutular daha sonra ürünün Birimler sekmesinden eklenir.",
       "branchPlaceholder": "Şube seçin",
-      "costingFixed": "Değerleme yöntemi daha sonra değiştirilemez.",
+      "costingFixed": "Daha sonra ürünün «Değer» sekmesinden değiştirebilirsiniz — yalnızca yeni hareketlere uygulanır.",
       "fixedTitle": "Temel birim: {{unit}} · {{scope}}",
       "fixedDescription": "Temel birim Birimler sekmesinden değiştirilir. Kullanıldığı yer ve değerleme yöntemi olduğu gibi kalır.",
       "noUnits": {
@@ -423,7 +577,9 @@
         "tooLong": "Metin çok uzun.",
         "branchRequired": "Şubeyi seçin.",
         "baseUnitRequired": "Temel birimi seçin."
-      }
+      },
+      "negativeOn": "Bu ürün sıfırın altına inebilir — yalnızca stok ayarları da izin verirse.",
+      "negativeOff": "Elde olandan fazlası çıkarılamaz."
     },
     "archive": {
       "title": "{{name}} arşivlensin mi?",
@@ -450,7 +606,11 @@
         "overview": "Genel bakış",
         "stock": "Stok",
         "movements": "Hareketler",
-        "units": "Birimler"
+        "units": "Birimler",
+        "batches": "Partiler",
+        "value": "Değer",
+        "shelves": "Raflar",
+        "reorder": "Yeniden sipariş"
       },
       "baseBadge": "Temel birim: {{unit}}",
       "archivedTitle": "Bu ürün arşivlenmiş",
@@ -464,7 +624,9 @@
         "description": "Bu ürün nedir ve stoğu nasıl tutulur.",
         "baseUnitValue": "{{unit}} — tüm bakiyeler bu birimde tutulur",
         "batchesOn": "Takip ediliyor",
-        "batchesOff": "Henüz takip edilmiyor"
+        "batchesOff": "Henüz takip edilmiyor",
+        "negativeOn": "İzinli (stok ayarları da izin verirse)",
+        "negativeOff": "İzinli değil"
       }
     },
     "steps": {
@@ -479,6 +641,1163 @@
       "receiveAction": "Stok girişi yap",
       "done": "Tamamlandı:",
       "todo": "Yapılacak:"
+    },
+    "batches": {
+      "intro": "Her teslimattan kalan, önce bitecek olan önce — bu sırayla çıkar.",
+      "emptyTitle": "Parti yok",
+      "emptyDescription": "İlk partisini oluşturmak için bu ürünün bir teslimatını kaydedin.",
+      "all": "Partilerde aç"
+    },
+    "value": {
+      "total": "Stok değeri",
+      "average": "{{unit}} başına ortalama maliyet",
+      "averageLine": "ort. {{cost}} {{currency}} / {{unit}}",
+      "change": "Değiştir",
+      "howTitle": {
+        "weighted_average": "Ağırlıklı ortalama",
+        "fifo": "İlk giren ilk çıkar"
+      },
+      "how": {
+        "weighted_average": "Her birim elinizdekinin ortalama maliyeti kadar değerlidir. Her teslimat ortalamayı değiştirir.",
+        "fifo": "Her parti kendi fiyatını korur. Çıkan, partisinin fiyatından değerlenir."
+      },
+      "empty": "Henüz değerlenecek stok yok.",
+      "unitCost": "{{unit}} başına maliyet",
+      "value": "Değer",
+      "atAverage": "ortalama maliyetle",
+      "changeTitle": "{{name}} nasıl değerlensin?",
+      "changeDescription": "Bu ürün için maliyet yöntemini seçin.",
+      "changeConfirm": "Yöntemi değiştir",
+      "changed": "Maliyet yöntemi {{method}} olarak değişti.",
+      "currentOption": "{{method}} (şu an)",
+      "futureOnly": "Yalnızca gelecek hareketlere uygulanır. Geçmiş maliyetler asla değişmez."
+    }
+  },
+  "batches": {
+    "title": "Partiler ve son kullanma",
+    "description": "Her teslimat bir partidir. Önce bitecek olan önce — stok bu sırayla çıkar.",
+    "alertSettings": "Uyarı ayarları",
+    "alertWindow_one": "«Süresi yaklaşıyor» {{count}} gün içinde demek.",
+    "alertWindow_other": "«Süresi yaklaşıyor» {{count}} gün içinde demek.",
+    "status": {
+      "active": "İyi",
+      "near_expiry": "Süresi yaklaşıyor",
+      "expired": "Süresi geçti",
+      "depleted": "Tükendi",
+      "blocked": "Bloke"
+    },
+    "expiry": {
+      "today": "Bugün bitiyor",
+      "inDays_one": "{{count}} gün sonra",
+      "inDays_other": "{{count}} gün sonra",
+      "daysAgo_one": "{{count}} gün önce bitti",
+      "daysAgo_other": "{{count}} gün önce bitti"
+    },
+    "columns": {
+      "batch": "Parti",
+      "item": "Ürün",
+      "warehouse": "Depo",
+      "expiry": "Son kullanma",
+      "qty": "Kalan",
+      "status": "Durum"
+    },
+    "ofReceived": "alınan {{qty}} içinden",
+    "filters": {
+      "status": "Parti durumu",
+      "allStatuses": "Tümü",
+      "item": "Ürün",
+      "warehouse": "Depo",
+      "within": "Şu süre içinde bitecek",
+      "anyTime": "Her zaman",
+      "withinDays_one": "{{count}} gün",
+      "withinDays_other": "{{count}} gün",
+      "includeDepleted": "Tükenenleri göster"
+    },
+    "empty": {
+      "title": "Henüz parti yok",
+      "description": "Kaydettiğiniz her teslimat, son kullanma tarihiyle bir parti oluşturur."
+    },
+    "supplierRefShort": "Tedarikçi: {{ref}}",
+    "detail": {
+      "back": "Partiler",
+      "tabsLabel": "Parti bölümleri",
+      "tabs": {
+        "overview": "Genel bakış",
+        "warehouses": "Depolar",
+        "movements": "Hareketler",
+        "transfers": "Transferler"
+      },
+      "blockedTitle": "Bu parti bloke",
+      "blockedReason": "Neden: {{reason}}",
+      "blockedAt": "{{when}} tarihinden beri",
+      "expiredTitle": "Bu partinin süresi geçti",
+      "expiredDescription": "Artık çıkış yapılamaz. Kalanı fire olarak kaydedin.",
+      "nearTitle_one": "{{count}} gün sonra bitiyor",
+      "nearTitle_other": "{{count}} gün sonra bitiyor",
+      "nearDescription": "İlk o çıkar. Yakında kullanın.",
+      "info": {
+        "title": "Ayrıntılar",
+        "description": "Bu partinin nereden geldiği."
+      }
+    },
+    "actions": {
+      "waste": "Fire olarak kaydet",
+      "block": "Bloke et",
+      "unblock": "Blokeyi kaldır"
+    },
+    "fields": {
+      "onHand": "Kalan",
+      "received": "Alınan",
+      "expiry": "Son kullanma",
+      "unitCost": "{{unit}} başına maliyet",
+      "batchNo": "Parti numarası",
+      "supplierRef": "Tedarikçinin parti numarası",
+      "receivedAt": "Alındığı tarih",
+      "source": "Kaynak"
+    },
+    "source": {
+      "receive": "Bir teslimat",
+      "adjustment": "Bir stok düzeltmesi"
+    },
+    "block": {
+      "title": "{{batch}} partisi bloke edilsin mi?",
+      "description": "Blokesi kalkana kadar ondan otomatik olarak bir şey alınmaz. Yine de fire olarak kaydedilebilir.",
+      "confirm": "Partiyi bloke et",
+      "success": "{{batch}} partisi bloke edildi.",
+      "reason": "Neden",
+      "reasonHint": "Herkes nedeni görecek (3–500 harf).",
+      "quick": {
+        "quality": "Kalite kontrol",
+        "recall": "Tedarikçi geri çağırması",
+        "damaged": "Hasarlı ambalaj"
+      }
+    },
+    "unblock": {
+      "title": "{{batch}} partisinin blokesi kaldırılsın mı?",
+      "description": "Sırası geldiğinde yeniden çıkabilir.",
+      "confirm": "Blokeyi kaldır",
+      "success": "{{batch}} partisi yeniden kullanılabilir.",
+      "reasonWas": "Bloke nedeni: {{reason}}"
+    },
+    "home": {
+      "title": "Süresi yaklaşanlar",
+      "calm_one": "Önümüzdeki {{count}} gün içinde süresi dolan yok.",
+      "calm_other": "Önümüzdeki {{count}} gün içinde süresi dolan yok.",
+      "near_one": "{{days}} gün içinde {{count}} parti",
+      "near_other": "{{days}} gün içinde {{count}} parti",
+      "expired_one": "{{count}} süresi geçmiş",
+      "expired_other": "{{count}} süresi geçmiş",
+      "seeAll": "Tümünü gör"
+    }
+  },
+  "settings": {
+    "title": "Stok ayarları",
+    "description": "Tüm restoran için.",
+    "saved": "Stok ayarları kaydedildi.",
+    "nearExpiry": {
+      "title": "Son kullanma uyarısı",
+      "description": "Bir partinin «süresi yaklaşıyor» olarak görünmeye başladığı an — turuncu renkte ve ana sayfada.",
+      "label": "Bu kadar gün önce uyar",
+      "hint_one": "Bir parti, tarihinden {{count}} gün önce «süresi yaklaşıyor» olur.",
+      "hint_other": "Bir parti, tarihinden {{count}} gün önce «süresi yaklaşıyor» olur.",
+      "quick": "Hızlı seçimler"
+    },
+    "negative": {
+      "title": "Eksi stoka izin ver",
+      "on": "İzin veren ürünler sıfırın altına inebilir.",
+      "off": "Hiçbir ürün sıfırın altına inemez.",
+      "bothTitle": "İki anahtar da gerekli",
+      "bothDescription": "Stok yalnızca buna izin veren ürünlerde sıfırın altına iner. Sıfırın altına inen kısmın partisi olmaz."
+    },
+    "updatedAt": "Son değişiklik {{when}}",
+    "neverUpdated": "Varsayılan değerler kullanılıyor.",
+    "discard": "Değişiklikleri at",
+    "errors": {
+      "daysWhole": "Tam sayı olarak gün girin.",
+      "daysMax": "En fazla 3650 gün."
+    }
+  },
+  "locations": {
+    "add": "Raf ekle",
+    "intro": "Bu depodaki her ürün bir rafta durur. Girişler seçtiğiniz rafa ya da ürünün varsayılan rafına gider.",
+    "showStopped_one": "Durdurulan {{count}} rafı göster",
+    "showStopped_other": "Durdurulan {{count}} rafı göster",
+    "noneWarning": {
+      "title": "Henüz raf yok",
+      "description": "En az bir aktif raf olana kadar bu depoda giriş veya artış kaydedilemez."
+    },
+    "empty": {
+      "title": "Raf yok",
+      "description": "Bu deponun raflarını veya alanlarını ekleyin (ör. A-01 Sebzeler)."
+    },
+    "onShelf": "Üzerinde {{qty}} birim",
+    "emptyShelf": "Boş",
+    "status": {
+      "stopped": "Durduruldu"
+    },
+    "system": {
+      "title": "Burada rafları sistem yönetir",
+      "description": "Bu bir sistem deposu: rafları eklenemez veya değiştirilemez."
+    },
+    "actions": {
+      "stock": "Üzerindekileri gör",
+      "edit": "Düzenle",
+      "stop": "Rafı durdur",
+      "activate": "Yeniden etkinleştir"
+    },
+    "fields": {
+      "code": "Raf etiketi",
+      "name": "Ad"
+    },
+    "form": {
+      "createTitle": "Yeni raf",
+      "editTitle": "{{code}} rafını düzenle",
+      "description": "Etiket rafın üzerinde yazandır; ad ise ekibin kullandığı isimdir.",
+      "create": "Raf ekle",
+      "codeHint": "Harf, rakam, nokta, tire veya alt çizgi — büyük harfle kaydedilir (A‑01).",
+      "namePlaceholder": "ör. Sebze rafı",
+      "saved": "{{code}} rafı kaydedildi.",
+      "created": "{{code}} rafı eklendi.",
+      "errors": {
+        "codeRequired": "Raf etiketini girin.",
+        "codeInvalid": "Yalnızca harf, rakam, nokta, tire veya alt çizgi kullanın.",
+        "codeTaken": "{{code}} bu depoda zaten kullanılıyor.",
+        "nameRequired": "Raf adını girin.",
+        "tooLong": "Bu çok uzun."
+      }
+    },
+    "stop": {
+      "title": "{{code}} rafı durdurulsun mu?",
+      "description": "Durdurulan raf mal almaz ve listelerden gizlenir. İstediğiniz zaman yeniden etkinleştirebilirsiniz.",
+      "confirm": "Rafı durdur",
+      "success": "{{code}} rafı durduruldu.",
+      "hasStockTitle": "Bu rafta mal var",
+      "hasStockDescription": "Önce her şeyi başka bir rafa taşıyın, sonra durdurun.",
+      "defaultsNote": "Bunu varsayılan raf olarak kullanan ürünlerin burada varsayılan rafı kalmaz."
+    },
+    "activate": {
+      "title": "{{code}} rafı yeniden etkinleştirilsin mi?",
+      "description": "Hemen listelere geri döner.",
+      "confirm": "Yeniden etkinleştir",
+      "success": "{{code}} rafı yeniden aktif."
+    },
+    "unassigned": "Rafta değil",
+    "unassignedHint": "Raflardan önceki stok. Sayım ve çıkışların bulması için bir rafa yerleştirin.",
+    "unknownShelf": "Bilinmeyen raf",
+    "noBatch": "Partisiz",
+    "lines_one": "{{count}} satır",
+    "lines_other": "{{count}} satır",
+    "putOnShelf": "Rafa yerleştir",
+    "move": "Taşı",
+    "filters": {
+      "shelf": "Raf",
+      "all": "Tüm raflar",
+      "stoppedOption": "{{name}} (durduruldu)",
+      "includeZero": "Boş satırları göster"
+    },
+    "stockEmpty": {
+      "title": "Burada bir şey yok",
+      "description": "Bu rafta stok yok."
+    },
+    "defaults": {
+      "intro": "Bu ürünün her depoda normalde durduğu yer. Raf seçilmeden yapılan giriş oraya gider, hareket formu da önce onu seçer.",
+      "noWarehouses": "Bu ürün için kullanabileceğiniz depo yok.",
+      "none": "Varsayılan raf yok",
+      "change": "Değiştir",
+      "set": "Raf belirle",
+      "remove": "Kaldır",
+      "dialogTitle": "{{warehouse}} içindeki varsayılan raf",
+      "dialogDescription": "Raf seçilmezse bu depodaki {{item}} girişleri bu rafa gider.",
+      "saved": "Varsayılan raf kaydedildi.",
+      "noShelves": "Bu depoda henüz aktif raf yok.",
+      "addShelves": "Raf ekle",
+      "shelf": "Raf",
+      "removeTitle": "{{warehouse}} içindeki varsayılan raf kaldırılsın mı?",
+      "removeDescription": "Buradaki girişlerde her seferinde raf seçmek gerekecek.",
+      "removed": "Varsayılan raf kaldırıldı."
+    }
+  },
+  "relocation": {
+    "open": "Raflar arasında taşı",
+    "title": "Raflar arasında taşı",
+    "description": "Aynı depo ({{warehouse}}), başka raf. Değer değişmez, bu yüzden muhasebe kaydı yoktur.",
+    "submit": "Taşı",
+    "from": "Nereden",
+    "to": "Nereye",
+    "fromPlaceholder": "Şu anki rafı seçin",
+    "toPlaceholder": "Bir raf seçin",
+    "nothingHere": "Bu ürünün bu depoda stoku yok.",
+    "batch": "Parti",
+    "batchHint": "Otomatik, önce son kullanma tarihi en yakın olanı alır.",
+    "batchAuto": "Otomatik (en yakın son kullanma önce)",
+    "reasonHint": "İsteğe bağlı — ör. depo düzenleme.",
+    "preview": "{{qty}}, {{from}} rafından {{to}} rafına taşınacak.",
+    "success": "{{item}} ürününden {{qty}}, {{from}} rafından {{to}} rafına taşındı.",
+    "fewShelves": {
+      "title": "Taşımak için iki raf gerekir",
+      "description": "Önce bu depoya başka bir raf ekleyin."
+    },
+    "errors": {
+      "itemRequired": "Bir ürün seçin.",
+      "fromRequired": "Şu an nerede olduğunu seçin.",
+      "toRequired": "Nereye gideceğini seçin.",
+      "sameLocation": "Farklı bir raf seçin."
+    }
+  },
+  "vouchers": {
+    "title": "Stok fişleri",
+    "description": "Tek belgede birçok ürün: mutfağa çıkış, alış faturası, hasarlı mal… Taslak hiçbir şeyi oynatmaz; kaydedince stok hareket eder ve muhasebe kayıtları oluşur.",
+    "search": "Fiş veya referans numarasıyla arayın",
+    "newIn": "Yeni giriş fişi",
+    "newOut": "Yeni çıkış fişi",
+    "direction": {
+      "in": "Giriş",
+      "out": "Çıkış"
+    },
+    "status": {
+      "draft": "Taslak",
+      "posted": "Kaydedildi",
+      "cancelled": "İptal edildi",
+      "reversed": "Ters çevrildi"
+    },
+    "columns": {
+      "number": "Numara",
+      "type": "Tür",
+      "warehouse": "Depo",
+      "supplierRef": "Tedarikçi / referans",
+      "lines": "Satırlar",
+      "cost": "Maliyet",
+      "status": "Durum",
+      "date": "Tarih"
+    },
+    "filters": {
+      "direction": "Giriş veya çıkış",
+      "status": "Fiş durumu",
+      "allStatuses": "Tümü",
+      "type": "Tür",
+      "allTypes": "Tüm türler",
+      "warehouse": "Depo",
+      "from": "Başlangıç",
+      "to": "Bitiş"
+    },
+    "empty": {
+      "title": "Fiş yok",
+      "in": "Giriş fişleri (alımlar, açılış stoku, iadeler) burada görünür.",
+      "out": "Çıkış fişleri (mutfak, ikram, fire) burada görünür."
+    },
+    "linesCount_one": "{{count}} satır",
+    "linesCount_other": "{{count}} satır",
+    "systemTypes": {
+      "KITCHEN_ISSUE": "Mutfağa çıkış",
+      "HOSPITALITY": "İkram",
+      "SAMPLES": "Numune",
+      "WASTE": "Fire",
+      "DAMAGED": "Hasarlı",
+      "EXPIRED": "Süresi dolmuş",
+      "SHORTAGE": "Eksik düzeltmesi",
+      "PURCHASE": "Tedarikçiden alım",
+      "OPENING": "Açılış stoku",
+      "KITCHEN_RETURN": "Mutfaktan iade",
+      "SURPLUS": "Fazla düzeltmesi"
+    },
+    "effects": {
+      "out": {
+        "issue": {
+          "label": "Çıkış",
+          "description": "Kullanıldı (mutfak, ikram, numune) — satılan malın maliyetine."
+        },
+        "waste": {
+          "label": "Fire",
+          "description": "Kayıp, hasarlı veya süresi dolmuş — fire giderine."
+        },
+        "adjustment": {
+          "label": "Azaltma düzeltmesi",
+          "description": "Kayıtlardakinden az — stok farklarına."
+        }
+      },
+      "in": {
+        "purchase": {
+          "label": "Alım",
+          "description": "Tedarikçiden alındı — onun hesabına borçlanılır. Tedarikçi zorunlu."
+        },
+        "opening": {
+          "label": "Açılış stoku",
+          "description": "Zaten elinizde olan, ilk kez girilen mal — açılış bakiyelerine karşı."
+        },
+        "adjustment": {
+          "label": "Artırma düzeltmesi",
+          "description": "Kayıtlardakinden fazla veya iade — stok farklarına karşı."
+        }
+      }
+    },
+    "fields": {
+      "type": "Fiş türü",
+      "warehouse": "Depo",
+      "supplier": "Tedarikçi",
+      "reference": "Referans numarası",
+      "notes": "Not",
+      "effect": "Ne yapar",
+      "supplierRef": "Tedarikçi / referans"
+    },
+    "form": {
+      "back": "Fişler",
+      "editTitle": "{{number}} düzenle",
+      "newTitle": {
+        "in": "Yeni giriş fişi",
+        "out": "Yeni çıkış fişi"
+      },
+      "description": {
+        "in": "Mal kaydedince girer. Alım ve açılış stoku her satırda parti, son kullanma tarihi ve fiyat ister.",
+        "out": "Mal kaydedince çıkar; parti seçmezseniz önce son kullanma tarihi en yakın olan."
+      },
+      "pickType": "Bir tür seçin",
+      "pickHeadFirst": "Önce türü ve depoyu seçin — satırlar bunlara göre değişir.",
+      "lines_one": "{{count}} satır",
+      "lines_other": "{{count}} satır",
+      "total": "Toplam",
+      "addLine": "Satır ekle",
+      "removeLine": "{{line}}. satırı kaldır",
+      "saveDraft": "Taslak kaydet",
+      "saveAndPost": "Kaydet ve işle",
+      "draftHint": "Taslak stoku oynatmaz.",
+      "savedDraft": "{{number}} taslağı kaydedildi.",
+      "savedNotPosted": "Taslak kaydedildi ama işlenmedi. Satırı düzeltip tekrar deneyin.",
+      "notDraft": "Yalnızca taslaklar düzenlenebilir.",
+      "openVoucher": "Fişi aç",
+      "noSupplierAccess": "Tedarikçi seçmek için tedarikçi erişimi gerekir.",
+      "referenceHint": "ör. tedarikçinin fatura numarası.",
+      "batchMode": "Parti",
+      "existingBatch": "Mevcut parti",
+      "newBatch": "Yeni parti",
+      "batch": "Parti",
+      "batchAutoHint": "Otomatik, önce son kullanma tarihi en yakın olanı alır.",
+      "pickBatch": "Bir parti seçin",
+      "batchNo": "Parti numarası",
+      "newBatchNo": "Başka numara öner",
+      "expiry": "Son kullanma tarihi",
+      "costOptional": "İsteğe bağlı — fiyat yoksa ortalama maliyet kullanılır.",
+      "lineNote": "Satır notu",
+      "errors": {
+        "typeRequired": "Fiş türünü seçin.",
+        "warehouseRequired": "Depoyu seçin.",
+        "supplierRequired": "Tedarikçiyi seçin.",
+        "linesRequired": "En az bir satır ekleyin.",
+        "tooManyLines": "En fazla 200 satır.",
+        "tooLong": "Bu çok uzun.",
+        "itemRequired": "Bir ürün seçin.",
+        "qtyRequired": "Miktarı girin.",
+        "qtyInvalid": "En fazla 4 ondalıklı bir sayı girin.",
+        "qtyPositive": "Miktar sıfırdan büyük olmalı.",
+        "unitRequired": "Birimi seçin.",
+        "batchNoRequired": "Parti numarasını girin.",
+        "expiryRequired": "Son kullanma tarihini girin.",
+        "expiryInvalid": "Geçerli bir tarih girin.",
+        "batchRequired": "Partiyi seçin.",
+        "costInvalid": "En fazla 4 ondalıklı bir fiyat girin.",
+        "costPositive": "Fiyat sıfırdan büyük olmalı.",
+        "costRequired": "Fiyatı girin."
+      }
+    },
+    "actions": {
+      "edit": "Düzenle",
+      "reason": "Neden",
+      "reasonHint": "En az 3 karakter.",
+      "post": {
+        "button": "İşle",
+        "title": "{{number}} işlensin mi?",
+        "description": {
+          "in": "Mal şimdi girer ve her satırın kaydı oluşur. Bir satır başarısız olursa hiçbir şey işlenmez.",
+          "out": "Mal şimdi çıkar ve her satırın kaydı oluşur. Bir satır başarısız olursa hiçbir şey işlenmez."
+        },
+        "confirm": "İşle",
+        "success": "{{number}} işlendi."
+      },
+      "cancel": {
+        "button": "Fişi iptal et",
+        "title": "{{number}} iptal edilsin mi?",
+        "description": {
+          "in": "Taslak kapatılır. Hiçbir şey hareket etmediği için hiçbir şey değişmez.",
+          "out": "Taslak kapatılır. Hiçbir şey hareket etmediği için hiçbir şey değişmez."
+        },
+        "confirm": "Fişi iptal et",
+        "success": "{{number}} iptal edildi."
+      },
+      "reverse": {
+        "button": "Ters çevir",
+        "title": "{{number}} ters çevrilsin mi?",
+        "description": {
+          "in": "Her satır ters kayıtla stoktan yeniden çıkar. Fiş ters çevrildi olarak kalır.",
+          "out": "Her satır ters kayıtla stoka geri döner. Fiş ters çevrildi olarak kalır."
+        },
+        "confirm": "Ters çevir",
+        "success": "{{number}} ters çevrildi.",
+        "inWarning": "Bu malın bir kısmı kullanıldıysa başarısız olur."
+      }
+    },
+    "lineError": "Satır {{line}}: {{message}}",
+    "detail": {
+      "back": "Fişler",
+      "tabsLabel": "Fiş bölümleri",
+      "tabs": {
+        "lines": "Satırlar"
+      },
+      "costAfterPost": "İşlendikten sonra",
+      "draftTitle": "Taslak — henüz hiçbir şey hareket etmedi",
+      "draftDescription": "Stok ve hesaplar yalnızca fiş işlenince değişir.",
+      "cancelledTitle": "İptal edildi {{date}}",
+      "reversedTitle": "Ters çevrildi {{date}}",
+      "batch": "Parti",
+      "newBatch": "yeni",
+      "unitCost": "Birim başına {{cost}}"
+    }
+  },
+  "voucherTypes": {
+    "title": "Fiş türleri",
+    "description": "Fişte seçilen liste. Her türün stok ve muhasebe üzerinde bir etkisi vardır.",
+    "add": "Yeni tür",
+    "showStopped_one": "Durdurulan {{count}} türü göster",
+    "showStopped_other": "Durdurulan {{count}} türü göster",
+    "readyMade": "Hazır",
+    "stopped": "{{name}} durduruldu.",
+    "activated": "{{name}} yeniden aktif.",
+    "status": {
+      "stopped": "Durduruldu"
+    },
+    "empty": {
+      "title": "Burada tür yok",
+      "description": "Bir tür ekleyin, ör. çıkış olarak «Personel yemeği»."
+    },
+    "actions": {
+      "edit": "Düzenle",
+      "stop": "Durdur",
+      "activate": "Yeniden etkinleştir"
+    },
+    "fields": {
+      "name": "Ad",
+      "direction": "Yön",
+      "effect": "Etki",
+      "order": "Listedeki sıra"
+    },
+    "directionHint": {
+      "in": "Stoku artırır.",
+      "out": "Stoku azaltır."
+    },
+    "form": {
+      "createTitle": "Yeni fiş türü",
+      "editTitle": "{{name}} düzenle",
+      "description": "Türün ne yaptığını seçin. Yön sonradan değiştirilemez.",
+      "create": "Tür ekle",
+      "namePlaceholder": "ör. Personel yemeği",
+      "orderHint": "Küçük sayılar önce gelir.",
+      "effectLockedSystem": "Hazır bir türün etkisi değiştirilemez.",
+      "effectLockedUsed": "Bu tür zaten kullanıldı, etkisi değiştirilemez.",
+      "saved": "{{name}} kaydedildi.",
+      "created": "{{name}} eklendi.",
+      "errors": {
+        "nameRequired": "Adı girin.",
+        "tooLong": "Bu çok uzun.",
+        "effectRequired": "Türün ne yaptığını seçin.",
+        "sortInvalid": "0 veya daha büyük bir tam sayı girin."
+      }
+    }
+  },
+  "counts": {
+    "title": "Stok sayımları",
+    "description": "Raflarda gerçekte ne olduğunu sayın ve farkları kaydedin.",
+    "new": "Yeni sayım",
+    "shelfOnly": "Raf",
+    "progressLabel": "{{total}} satırdan {{counted}} tanesi sayıldı",
+    "status": {
+      "open": "Sayılıyor",
+      "posted": "Onaylandı",
+      "cancelled": "İptal edildi"
+    },
+    "type": {
+      "full": {
+        "label": "Tam sayım",
+        "description": "Tüm depo. Sayım onaylanana veya iptal edilene kadar dondurulur — hiçbir şey girmez, çıkmaz."
+      },
+      "spot": {
+        "label": "Kısmi sayım",
+        "description": "Bir raf ve/veya birkaç ürün. İş normal şekilde devam eder."
+      }
+    },
+    "columns": {
+      "number": "Sayım",
+      "warehouse": "Depo",
+      "type": "Tür",
+      "progress": "İlerleme",
+      "variance": "Fark değeri",
+      "status": "Durum",
+      "date": "Açılış"
+    },
+    "filters": {
+      "status": "Durum",
+      "allStatuses": "Tümü",
+      "warehouse": "Depo",
+      "type": "Tür",
+      "allTypes": "Tüm türler"
+    },
+    "empty": {
+      "title": "Henüz sayım yok",
+      "description": "Bir sayım açın, bulduklarınızı girin ve stokları düzeltmek için onaylayın."
+    },
+    "form": {
+      "title": "Yeni stok sayımı",
+      "description": "Sayım listesi stoğu olan her ürünü, rafı ve partiyi içerir.",
+      "warehouse": "Depo",
+      "warehousePlaceholder": "Depo seçin",
+      "type": "Sayım türü",
+      "freezeTitle": "{{warehouse}} dondurulacak",
+      "freezeDescription": "Sayım onaylanana veya iptal edilene kadar giriş, çıkış veya transfer yapılamaz.",
+      "theWarehouse": "Depo",
+      "shelf": "Raf",
+      "shelfHint": "Yalnızca bir rafı sayın veya tüm raflarda bırakın.",
+      "anyShelf": "Tüm raflar",
+      "items": "Ürünler",
+      "itemsHint": "Raf seçildiyse isteğe bağlı. Sayılacak ürünleri seçin.",
+      "itemsChosen_one": "{{count}} ürün seçildi",
+      "itemsChosen_other": "{{count}} ürün seçildi",
+      "itemsSearch": "Ürün ara",
+      "noItems": "Eşleşen ürün yok.",
+      "notes": "Notlar",
+      "notesPlaceholder": "ör. ay sonu sayımı",
+      "submit": "Sayımı aç",
+      "submitFull": "Dondur ve aç",
+      "success": "{{number}} sayımı {{lines}} satırla açıldı.",
+      "scopeRequired": "Bir raf veya en az bir ürün seçin.",
+      "tooManyItems": "Bir sayımda en fazla 500 ürün."
+    },
+    "sheet": {
+      "back": "Stok sayımları",
+      "tabsLabel": "Sayım bölümleri",
+      "tab": "Sayım listesi",
+      "search": "Ürün veya parti ara",
+      "filter": "Göster",
+      "filters": {
+        "all": "Tümü",
+        "notCounted": "Sayılmadı",
+        "variance": "Farklı olanlar"
+      },
+      "showBook": "Kayıtlı miktarları göster",
+      "blindHint": "Kör sayım: kayıtlı miktarlar gizlidir, böylece görülen sayılır.",
+      "noLines": "Burada sayılacak bir şey yok. Bulduğunuz stok varsa ekleyin.",
+      "noMatches": "Eşleşen satır yok.",
+      "linesCount_one": "{{count}} satır",
+      "linesCount_other": "{{count}} satır",
+      "book": "Kayıtlı {{qty}}",
+      "found": "Sayımda bulundu",
+      "countedFor": "{{item}} için sayılan miktar",
+      "sameAsBook": "Kayıtlıyla aynı",
+      "notCountedYet": "Henüz sayılmadı",
+      "unsaved_one": "{{count}} değişiklik kaydedilmedi",
+      "unsaved_other": "{{count}} değişiklik kaydedilmedi",
+      "discard": "Geri al",
+      "save": "Miktarları kaydet",
+      "saved_one": "{{count}} satır kaydedildi.",
+      "saved_other": "{{count}} satır kaydedildi.",
+      "invalid_one": "{{count}} satırdaki miktar sayı değil.",
+      "invalid_other": "{{count}} satırdaki miktar sayı değil.",
+      "saveFirst": "Önce miktarları kaydedin.",
+      "frozenTitle": "{{warehouse}} bu sayım için donduruldu",
+      "frozenDescription": "Onaylanana veya iptal edilene kadar hiçbir şey girmez, çıkmaz.",
+      "spotTitle": "Kısmi sayım",
+      "spotDescription": "İş devam eder. Kayıtlı miktarlar onayda yeniden okunur.",
+      "postedTitle": "Onaylandı {{date}}",
+      "postedDescription": "Her fark, yevmiye kaydıyla birlikte düzeltme olarak işlendi.",
+      "toMovements": "Düzeltmeleri gör",
+      "cancelledTitle": "İptal edildi {{date}}"
+    },
+    "stats": {
+      "counted": "Sayılan",
+      "notCounted": "Sayılmayan",
+      "shortage": "Eksik",
+      "surplus": "Fazla",
+      "match": "Uyan",
+      "value": "Farkların değeri"
+    },
+    "variance": {
+      "match": "Uyuyor"
+    },
+    "actions": {
+      "reason": "Neden",
+      "reasonHint": "3 ile 500 karakter.",
+      "approve": {
+        "button": "Sayımı onayla",
+        "title": "{{number}} sayımı onaylansın mı?",
+        "confirm": "Onayla ve işle",
+        "success": "{{number}} sayımı onaylandı.",
+        "description": {
+          "full": "Her fark, rafında ve partisinde yevmiye kaydıyla bir düzeltme olur. Depo çözülür.",
+          "spot": "Kayıtlı miktarlar şimdi yeniden okunur; her fark yevmiye kaydıyla bir düzeltme olur."
+        },
+        "notCounted_one": "{{count}} satır henüz sayılmadı.",
+        "notCounted_other": "{{count}} satır henüz sayılmadı.",
+        "effect_one": "{{count}} düzeltme işlenecek.",
+        "effect_other": "{{count}} düzeltme işlenecek."
+      },
+      "cancel": {
+        "button": "Sayımı iptal et",
+        "title": "{{number}} sayımı iptal edilsin mi?",
+        "confirm": "Sayımı iptal et",
+        "success": "{{number}} sayımı iptal edildi.",
+        "description": "Hiçbir şey işlenmez. Dondurulmuş depo çözülür."
+      }
+    },
+    "add": {
+      "button": "Bulunan stoğu ekle",
+      "title": "Bulunan stoğu ekle",
+      "description": "Rafta olup kayıtlarda olmayan stok. Fazla olarak sayılır.",
+      "submit": "Satır ekle",
+      "success": "{{item}} sayıma eklendi.",
+      "batch": "Parti",
+      "batchHint": "İsteğe bağlı — paketin üzerinde okunabiliyorsa.",
+      "noBatch": "Partisiz",
+      "qty": "Sayılan ({{unit}})",
+      "qtyInvalid": "Bir sayı girin (0 veya daha fazla, en fazla 4 ondalık).",
+      "shelfRequired": "Bir raf seçin.",
+      "preview": "Bu satırın kayıtlı miktarı 0'dır."
+    },
+    "warehouseBanner": {
+      "title": "{{number}} sayımı açık",
+      "frozen": "Tam sayım: depo donduruldu. {{total}} satırdan {{counted}} tanesi sayıldı.",
+      "spot": "Kısmi sayım: {{total}} satırdan {{counted}} tanesi sayıldı.",
+      "open": "Sayım listesini aç"
+    }
+  },
+  "reorder": {
+    "headOffice": "Ana depolar",
+    "severity": {
+      "critical": "Tükendi",
+      "high": "Çok düşük",
+      "normal": "Düşük"
+    },
+    "tab": {
+      "error": "Yeniden sipariş seviyesi yüklenemedi.",
+      "retry": "Tekrar dene",
+      "none": {
+        "title": "İzlenmiyor",
+        "description": "Bir şubede bu ürün azaldığında uyarı almak için yeniden sipariş seviyesi belirleyin."
+      },
+      "set": "Seviye belirle",
+      "change": "Değiştir",
+      "level": "Yeniden sipariş seviyesi",
+      "qty": "Önerilen sipariş",
+      "below": "Seviyenin altındaki şubeler",
+      "branches": "Şubeye göre stok",
+      "branchesHint": "Her şubenin tüm depoları birlikte, seviyeyle karşılaştırılır.",
+      "meter": "Stokta {{qty}}",
+      "belowLevel": "Seviyenin altında",
+      "ok": "Yeterli",
+      "toAlert": "Uyarıyı gör"
+    },
+    "form": {
+      "title": "Yeniden sipariş seviyesi",
+      "description": "Bir şubede {{item}} bu miktara veya altına düştüğünde uyarı açılır.",
+      "submit": "Kaydet",
+      "watch": "Bu ürünü izle",
+      "watchHint": "Bu ürünün uyarılarını durdurmak için kapatın.",
+      "level": "Seviye",
+      "levelHint": "Bu miktarda veya altında uyar.",
+      "levelRequired": "Seviyeyi girin.",
+      "levelInvalid": "0'dan büyük bir sayı girin.",
+      "qty": "Önerilen sipariş miktarı",
+      "qtyHint": "İsteğe bağlı — uyarıda gösterilir.",
+      "qtyInvalid": "0'dan büyük bir sayı girin.",
+      "preview": "Bir şubede {{level}} veya daha az kaldığında uyarı açılır.",
+      "stopPreview": "Bu ürünün uyarıları kapanır ve yenileri açılmaz.",
+      "saved": "{{item}} için yeniden sipariş seviyesi kaydedildi.",
+      "stopped": "{{item}} artık izlenmiyor."
+    },
+    "alerts": {
+      "title": "Düşük stok uyarıları",
+      "description": "Yeniden sipariş seviyesinde veya altındaki ürünler, şubeye göre.",
+      "statusLabel": "Uyarılar",
+      "open": "Açık",
+      "resolved": "Kapalı",
+      "itemFilter": "Ürün: {{item}}",
+      "branch": "Şube",
+      "allBranches": "Tüm şubeler",
+      "stockVsLevel": "{{level}} içinden {{qty}}",
+      "shortage": "{{qty}} eksik",
+      "suggested": "{{qty}} sipariş et",
+      "since": "{{date}} tarihinden beri",
+      "closedOn": "Kapandı {{date}}",
+      "reason": {
+        "stock_replenished": "Stok geldi",
+        "policy_changed": "Seviye değişti",
+        "policy_removed": "İzleme durduruldu"
+      },
+      "empty": {
+        "open": {
+          "title": "Azalan bir şey yok",
+          "description": "Yeniden sipariş seviyesi olan ürünler, bir şube seviyeye ulaştığında burada görünür."
+        },
+        "resolved": {
+          "title": "Kapalı uyarı yok",
+          "description": "Stok seviyenin üstüne çıktığında uyarılar kendiliğinden kapanır."
+        }
+      }
+    }
+  },
+  "transfers": {
+    "title": "Transferler",
+    "description": "Stoku depolar arasında onay, sevkiyat ve teslim alma ile taşıyın.",
+    "new": "Yeni transfer",
+    "search": "Transfer numarasıyla ara",
+    "overdue": "Gecikmiş",
+    "linesCount_one": "{{count}} satır",
+    "linesCount_other": "{{count}} satır",
+    "status": {
+      "draft": "Taslak",
+      "pending_approval": "Onay bekliyor",
+      "approved": "Onaylandı",
+      "in_transit": "Yolda",
+      "received": "Teslim alındı",
+      "closed": "Kapatıldı",
+      "cancelled": "İptal edildi",
+      "reversed": "Ters çevrildi"
+    },
+    "columns": {
+      "number": "Transfer",
+      "route": "Nereden → nereye",
+      "lines": "Satırlar",
+      "status": "Durum",
+      "date": "Oluşturma",
+      "arrival": "Beklenen varış"
+    },
+    "filters": {
+      "status": "Durum",
+      "allStatuses": "Tümü",
+      "late": "Yalnızca gecikenler",
+      "branch": "Şube",
+      "allBranches": "Tüm şubeler"
+    },
+    "empty": {
+      "title": "Henüz transfer yok",
+      "description": "Başka bir depodan stok isteyin; onaylanır, gönderilir ve teslim alınır."
+    },
+    "fields": {
+      "source": "Çıkış deposu",
+      "destination": "Varış deposu",
+      "notes": "Notlar"
+    },
+    "qty": {
+      "requested": "İstenen",
+      "reserved": "Ayrılan",
+      "issued": "Gönderilen",
+      "received": "Teslim alınan",
+      "rejected": "Reddedilen",
+      "returned": "İade edilen",
+      "writtenOff": "Zarar yazılan",
+      "inTransit": "Yolda"
+    },
+    "form": {
+      "back": "Transferler",
+      "newTitle": "Yeni transfer talebi",
+      "editTitle": "{{number}} düzenle",
+      "description": "İki depoyu ve taşınacakları seçin. Gönderilene kadar hiçbir şey ayrılmaz.",
+      "sourceHint": "Stokun çıktığı yer.",
+      "destinationHint": "Varması gereken yer.",
+      "sourceRequired": "Çıkış deposunu seçin.",
+      "destinationRequired": "Varış deposunu seçin.",
+      "sameWarehouse": "İki farklı depo seçin.",
+      "notesPlaceholder": "ör. hafta sonu ikmali",
+      "lines_one": "{{count}} satır",
+      "lines_other": "{{count}} satır",
+      "pickHeadFirst": "Önce iki depoyu seçin, sonra ürünleri ekleyin.",
+      "addLine": "Satır ekle",
+      "removeLine": "{{line}}. satırı kaldır",
+      "batch": "Parti",
+      "batchAuto": "Otomatik (en yakın son kullanma)",
+      "batchHint": "Belirli bir parti gitmeyecekse otomatik bırakın.",
+      "fromShelf": "Raftan",
+      "fromShelfHint": "İsteğe bağlı — boşsa herhangi bir raf.",
+      "anyShelf": "Herhangi bir raf",
+      "lineNote": "Not",
+      "tooManyLines": "Bir transferde en fazla 200 satır.",
+      "noLines": "Göndermeden önce en az bir satır ekleyin.",
+      "draftHint": "Taslak hiçbir şey ayırmaz. Gönderildiğinde stok kontrol edilip ayrılır.",
+      "saveDraft": "Taslağı kaydet",
+      "saveAndSubmit": "Kaydet ve gönder",
+      "savedDraft": "{{number}} taslağı kaydedildi.",
+      "savedNotSubmitted": "Taslak kaydedildi ancak gönderilmedi.",
+      "shortageLine": "Yetersiz: {{requested}} için {{available}} mevcut.",
+      "shortageItem": "Bu üründen depoda yeterli yok: toplam {{requested}} için {{available}} mevcut.",
+      "fromTemplate": "Şablondan",
+      "saveAsTemplate": "Şablon olarak kaydet",
+      "rejectedTitle": "Bu talep reddedildi — düzeltip yeniden gönderin",
+      "notDraft": "Yalnızca taslaklar düzenlenebilir.",
+      "openTransfer": "Transferi aç",
+      "shortageToast": "Bazı satırlarda stok yetersiz — işaretli satırlara bakın."
+    },
+    "actions": {
+      "edit": "Düzenle",
+      "reason": "Neden",
+      "reasonHint": "3 ile 500 karakter.",
+      "submit": {
+        "button": "Gönder",
+        "title": "{{number}} gönderilsin mi?",
+        "description": "Stok kontrol edilip ayrılır, ardından talep çıkış şubesinin onayını bekler.",
+        "confirm": "Gönder",
+        "success": "{{number}} onaya gönderildi."
+      },
+      "approve": {
+        "button": "Onayla",
+        "title": "{{number}} onaylansın mı?",
+        "description": "Ardından çıkış deposu malı çıkarabilir.",
+        "confirm": "Onayla",
+        "success": "{{number}} onaylandı."
+      },
+      "reject": {
+        "button": "Reddet",
+        "title": "{{number}} reddedilsin mi?",
+        "description": "Taslağa döner ve ayrılan stok serbest kalır. Neden talep sahibine gösterilir.",
+        "confirm": "Reddet",
+        "success": "{{number}} taslağa döndü."
+      },
+      "cancel": {
+        "button": "İptal et",
+        "title": "{{number}} iptal edilsin mi?",
+        "description": "Talep durur ve tüm ayırmalar serbest kalır.",
+        "confirm": "Transferi iptal et",
+        "success": "{{number}} iptal edildi."
+      },
+      "recall": {
+        "button": "Sevkiyatı geri çağır",
+        "title": "{{number}} geri çağrılsın mı?",
+        "description": "Henüz hiçbir şey teslim alınmadı: yoldaki her şey çıkış deposuna döner ve transfer iptal edilir.",
+        "confirm": "Geri çağır",
+        "success": "{{number}} geri çağrıldı."
+      },
+      "reverse": {
+        "button": "Ters çevir",
+        "title": "{{number}} ters çevrilsin mi?",
+        "description": "Her hareket kaydıyla birlikte ters çevrilir ve stok çıkış deposuna döner.",
+        "confirm": "Ters çevir",
+        "success": "{{number}} ters çevrildi.",
+        "warning": "Teslim alınan stok varış deposunda kullanıldıysa başarısız olur."
+      },
+      "finalize": {
+        "button": "Transferi kapat",
+        "title": "{{number}} kapatılsın mı?",
+        "description": "Her şey hesaplandı. Transfer kapanır ve artık değişemez.",
+        "confirm": "Kapat",
+        "success": "{{number}} kapatıldı."
+      }
+    },
+    "detail": {
+      "back": "Transferler",
+      "tabsLabel": "Transfer bölümleri",
+      "tabs": {
+        "lines": "Satırlar",
+        "documents": "Belgeler",
+        "reconciliation": "Mutabakat",
+        "timeline": "Geçmiş"
+      },
+      "noLines": "Bu transferde henüz satır yok.",
+      "fefo": "En yakın son kullanmaya göre parti",
+      "shortReason": "Daha az gönderildi: {{reason}}",
+      "rejectionReason": "Teslimde reddedildi: {{reason}}",
+      "ownRequest": "Bu talebi siz oluşturdunuz veya gönderdiniz; başka biri onaylamalı.",
+      "pendingTitle": "Onay bekliyor",
+      "pendingDescription": "Stok, çıkarılana, reddedilene veya iptal edilene kadar bu transfer için ayrılmıştır.",
+      "rejectedTitle": "Reddedildi {{date}}",
+      "cancelledTitle": "İptal edildi {{date}}",
+      "reversedTitle": "Ters çevrildi {{date}}"
+    },
+    "shipment": {
+      "title": "Sevkiyat",
+      "button": "Sevkiyat bilgileri",
+      "description": "Malı kim taşıyor ve ne zaman varmalı. Kaldırmak için alanı boşaltın.",
+      "carrier": "Taşıyıcı",
+      "carrierPlaceholder": "ör. restoran minibüsü",
+      "vehicle": "Plaka",
+      "driver": "Şoför",
+      "phone": "Şoför telefonu",
+      "tracking": "Takip numarası",
+      "arrival": "Beklenen varış",
+      "notes": "Sevkiyat notları",
+      "saved": "{{number}} sevkiyat bilgileri kaydedildi."
+    },
+    "issue": {
+      "button": "Malı çıkar",
+      "title": "Mal çıkışı",
+      "description": "Mal {{from}} deposundan çıkar ve yola çıkar. Yalnızca daha az gönderiliyorsa miktarı değiştirin.",
+      "approved": "Onaylanan {{qty}}",
+      "sent": "Gönderilen ({{unit}})",
+      "shortReason": "Neden daha az?",
+      "shortReasonPlaceholder": "ör. rafta yeterli yok",
+      "qtyInvalid": "Bir sayı girin (0 veya daha fazla).",
+      "moreThanApproved": "Onaylanandan fazla.",
+      "reasonRequired": "Neden daha az gönderildiğini yazın.",
+      "nothing": "Hiçbir şey gönderilmeyecek.",
+      "submit": "Malı çıkar",
+      "success": "{{number}} malları yolda."
+    },
+    "receive": {
+      "button": "Teslim al",
+      "title": "Malı teslim al",
+      "description": "{{to}} deposuna ulaşanlar. Birkaç seferde teslim alınabilir.",
+      "awaiting": "Beklenen {{qty}}",
+      "received": "Teslim alınan ({{unit}})",
+      "rejected": "Reddedilen ({{unit}})",
+      "shelf": "Raf",
+      "defaultShelf": "Ürünün varsayılan rafı",
+      "reason": "Neden reddedildi?",
+      "reasonHint": "Reddedilen stok iade edilene veya zarar yazılana kadar yolda kalır.",
+      "reasonPlaceholder": "Bir neden seçin",
+      "qtyInvalid": "Sayı girin (0 veya daha fazla).",
+      "moreThanAwaiting": "Teslim alınan + reddedilen beklenenden fazla.",
+      "reasonRequired": "Ret nedenini seçin.",
+      "nothing": "Teslim alınanı veya reddedileni girin.",
+      "submit": "Teslim al",
+      "success": "{{number}} teslim alımı kaydedildi."
+    },
+    "inTransit": {
+      "title": "Yoldaki mal",
+      "description": "Bir depodan çıkıp henüz ulaşmayan her şey.",
+      "item": "Ürün",
+      "qtyColumn": "Miktar",
+      "value": "Değer",
+      "issuedAt": "Gönderildi",
+      "totalValue": "Yoldaki toplam değer",
+      "onTheWay": "Yolda {{qty}}",
+      "rejectedPending": "reddedilen {{qty}}",
+      "qty": "Miktar ({{unit}})",
+      "qtyInvalid": "Bir sayı girin (0 veya daha fazla).",
+      "moreThanInTransit": "Yoldakinden fazla.",
+      "nothing": "En az bir satıra miktar girin.",
+      "empty": {
+        "title": "Yolda bir şey yok",
+        "description": "Mal, çıkış ile teslim alma arasında burada görünür."
+      }
+    },
+    "return": {
+      "button": "Göndericiye iade",
+      "title": "Çıkış deposuna iade",
+      "description": "Hâlâ yolda olan stok {{from}} deposuna döner.",
+      "shelf": "Rafa",
+      "defaultShelf": "Satırın rafı veya varsayılan raf",
+      "reason": "Neden",
+      "reasonPlaceholder": "ör. taşımada hasar gördü",
+      "submit": "İade et",
+      "success": "{{number}} iadesi kaydedildi."
+    },
+    "writeOff": {
+      "button": "Zarar yaz",
+      "title": "Kaybı zarar yaz",
+      "description": "Yolda kaybolan stok gider olarak zarar yazılır.",
+      "type": "Ne oldu",
+      "typePlaceholder": "Seçin",
+      "typeRequired": "Ne olduğunu seçin.",
+      "notes": "Not",
+      "submit": "Zarar yaz",
+      "success": "{{number}} zarar kaydı oluşturuldu."
+    },
+    "rejectionReasons": {
+      "damaged": "Hasarlı",
+      "expired": "Süresi dolmuş",
+      "wrong_item": "Yanlış ürün",
+      "quality": "Kalite",
+      "excess": "Siparişten fazla",
+      "other": "Diğer"
+    },
+    "varianceTypes": {
+      "damage": "Hasar",
+      "theft": "Hırsızlık",
+      "count_error": "Sayım hatası",
+      "expiry": "Süresi dolmuş",
+      "lost": "Kayıp",
+      "other": "Diğer"
+    },
+    "documents": {
+      "types": {
+        "GIV": "Çıkış fişi",
+        "GRV": "Giriş fişi",
+        "RTV": "İade fişi",
+        "WOF": "Zarar fişi",
+        "REV": "Ters kayıt"
+      },
+      "empty": {
+        "title": "Henüz belge yok",
+        "description": "Belgeler çıkış, teslim alma, iade veya zarar yazmada oluşur."
+      }
+    },
+    "reconciliation": {
+      "item": "Ürün",
+      "ok": "Her şey tutuyor",
+      "open": "Henüz mutabık değil",
+      "hint": "Gönderilen = teslim alınan + iade edilen + zarar yazılan + hâlâ yolda."
+    },
+    "events": {
+      "created": "Oluşturuldu",
+      "submitted": "Gönderildi",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi",
+      "cancelled": "İptal edildi",
+      "goods_issued": "Mal çıkarıldı",
+      "shipment_updated": "Sevkiyat güncellendi",
+      "received": "Teslim alındı",
+      "received_with_rejection": "Retle teslim alındı",
+      "returned": "Göndericiye iade edildi",
+      "variance_written_off": "Kayıp zarar yazıldı",
+      "fully_received": "Tamamen teslim alındı",
+      "closed": "Kapatıldı",
+      "recalled": "Sevkiyat geri çağrıldı",
+      "reversed": "Ters çevrildi"
+    },
+    "templates": {
+      "title": "Şablonlar",
+      "description": "Tekrarlanan transferler, tek tıkla hazır.",
+      "new": "Yeni şablon",
+      "newTitle": "Yeni transfer şablonu",
+      "newDescription": "İki depo ve olağan satırlar.",
+      "name": "Şablon adı",
+      "namePlaceholder": "ör. Abdoun günlük ikmali",
+      "nameHint": "Partiler ve raflar şablonda tutulmaz.",
+      "nameRequired": "Bir ad girin.",
+      "fixLines": "Her satırın ürün, miktar ve birimi olmalı.",
+      "saveTitle": "Şablon olarak kaydet",
+      "saveDescription_one": "Depolar ve {{count}} satır bir adla saklanır.",
+      "saveDescription_other": "Depolar ve {{count}} satır bir adla saklanır.",
+      "saveConfirm": "Şablonu kaydet",
+      "saved": "“{{name}}” şablonu kaydedildi.",
+      "pickTitle": "Şablondan yeni",
+      "pickDescription": "Şablonun depoları ve satırlarıyla bir taslak oluşturulur.",
+      "use": "Kullan",
+      "used": "Şablondan {{number}} taslağı oluşturuldu.",
+      "delete": "{{name}} sil",
+      "deleteTitle": "“{{name}}” silinsin mi?",
+      "deleteDescription": "Listeden kaybolur. Ondan oluşturulan transferler kalır.",
+      "deleteConfirm": "Sil",
+      "deleted": "“{{name}}” şablonu silindi.",
+      "empty": {
+        "title": "Henüz şablon yok",
+        "description": "Tekrarlanan bir transferi şablon olarak kaydedin."
+      }
+    },
+    "trace": {
+      "empty": {
+        "title": "Transfer edilmedi",
+        "description": "Bu parti depolar arasında taşınmadı."
+      }
+    },
+    "performance": {
+      "title": "Göstergeler",
+      "description": "Transferlerin hızı ve doğruluğu (dönemde oluşturulanlar).",
+      "total": "Transferler",
+      "approval": "Ortalama onay süresi",
+      "transit": "Ortalama yolda kalma",
+      "cycle": "Ortalama tam döngü",
+      "hours": "{{value}} sa",
+      "fillRate": "Karşılama oranı",
+      "fillRateHint": "Gönderilenin istenene oranı.",
+      "accuracy": "Teslim doğruluğu",
+      "accuracyHint": "Teslim alınanın gönderilene oranı.",
+      "quantities": "Miktarlar",
+      "mixedUnits": "Tüm ürünlerde temel birimle toplamlar.",
+      "byStatus": "Duruma göre"
     }
   }
 }

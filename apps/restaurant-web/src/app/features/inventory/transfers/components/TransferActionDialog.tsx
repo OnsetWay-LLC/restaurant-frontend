@@ -1,0 +1,232 @@
+import {
+  useState,
+} from "react";
+
+import {
+  TriangleAlert,
+} from "lucide-react";
+
+import {
+  useTranslation,
+} from "@onsetway/i18n";
+
+import {
+  ConfirmDialog,
+  FormField,
+  InfoBanner,
+  Textarea,
+  toast,
+} from "@onsetway/ui";
+
+import {
+  mapServerError,
+} from "../../../../lib/server-errors";
+
+import {
+  isolate,
+} from "../../inventory-format";
+
+import {
+  TRANSFER_REASON_MAX,
+  TRANSFER_REASON_MIN,
+} from "../transfer-logic";
+
+import type {
+  TransferAction,
+} from "../transfers.api";
+
+import {
+  useFinalizeReceipt,
+  useTransferAction,
+} from "../transfers.queries";
+
+import type {
+  Transfer,
+} from "../transfers.types";
+
+export type TransferDialogAction = TransferAction | "finalize";
+
+const WITH_REASON: TransferDialogAction[] = ["reject", "cancel", "recall", "reverse"];
+
+const DANGER: TransferDialogAction[] = ["reject", "cancel", "recall", "reverse"];
+
+/*
+ * ==========================================
+ * CONFIRM A TRANSFER STEP
+ * ==========================================
+ *
+ * POST /transfers/requests/:id/actions/…
+ *   submit    checks stock and reserves it
+ *   approve   source branch; never the one who
+ *             made / submitted it
+ *   reject    { reason } → back to draft,
+ *             reservation freed
+ *   cancel    { reason } (draft / pending /
+ *             approved)
+ *   recall    { reason } before any receipt:
+ *             everything in transit returns
+ *             (RTV) → cancelled
+ *   reverse   { reason } head office, closed
+ *             only; the received stock must
+ *             still be there
+ * POST …/goods-receipt/finalize   received →
+ *             closed
+ *
+ * Mounted per opening.
+ */
+export function TransferActionDialog({
+  transfer,
+  action,
+  onOpenChange,
+}: {
+  transfer: Transfer;
+  action: TransferDialogAction;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  const {
+    t: tErrors,
+  } =
+    useTranslation(
+      "errors",
+    );
+
+  const run =
+    useTransferAction(
+      transfer.id,
+    );
+
+  const finalize =
+    useFinalizeReceipt(
+      transfer.id,
+    );
+
+  const [
+    reason,
+    setReason,
+  ] =
+    useState("");
+
+  const needsReason =
+    WITH_REASON.includes(action);
+
+  const trimmed =
+    reason.trim();
+
+  const valid =
+    !needsReason ||
+    (trimmed.length >= TRANSFER_REASON_MIN &&
+      trimmed.length <= TRANSFER_REASON_MAX);
+
+  const number =
+    isolate(
+      transfer.number,
+    );
+
+  return (
+    <ConfirmDialog
+      open
+      onOpenChange={onOpenChange}
+      title={t(
+        `transfers.actions.${action}.title`,
+        {
+          number,
+        },
+      )}
+      description={t(
+        `transfers.actions.${action}.description`,
+      )}
+      cancelLabel={t("common.cancel")}
+      confirmLabel={t(
+        `transfers.actions.${action}.confirm`,
+      )}
+      confirmLoadingLabel={t(
+        "common.saving",
+      )}
+      confirmVariant={
+        DANGER.includes(action)
+          ? "destructive"
+          : "primary"
+      }
+      confirmDisabled={!valid}
+      onConfirm={async () => {
+        if (action === "finalize") {
+          await finalize.mutateAsync();
+        } else {
+          await run.mutateAsync({
+            action,
+            reason:
+              needsReason
+                ? trimmed
+                : undefined,
+          });
+        }
+
+        toast.success(
+          t(
+            `transfers.actions.${action}.success`,
+            {
+              number,
+            },
+          ),
+        );
+      }}
+      onConfirmError={(error) => {
+        const mapped =
+          mapServerError(
+            error,
+          );
+
+        toast.error(
+          tErrors(
+            mapped.alert?.messageKey ??
+              "server.GENERIC",
+            mapped.alert?.values,
+          ),
+        );
+      }}
+    >
+      {action === "reverse" && (
+        <InfoBanner
+          tone="warning"
+          icon={<TriangleAlert />}
+          title={t(
+            "transfers.actions.reverse.warning",
+          )}
+        />
+      )}
+
+      {needsReason && (
+        <FormField
+          id="transfer-action-reason"
+          label={t(
+            "transfers.actions.reason",
+          )}
+          required
+          description={t(
+            "transfers.actions.reasonHint",
+          )}
+        >
+          <Textarea
+            id="transfer-action-reason"
+            rows={2}
+            maxLength={TRANSFER_REASON_MAX}
+            value={reason}
+            autoFocus
+            onChange={(event) =>
+              setReason(
+                event.target.value,
+              )
+            }
+          />
+        </FormField>
+      )}
+    </ConfirmDialog>
+  );
+}

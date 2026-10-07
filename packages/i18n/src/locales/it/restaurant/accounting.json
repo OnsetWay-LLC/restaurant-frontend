@@ -1,0 +1,477 @@
+{
+  "common": {
+    "cancel": "Annulla",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "noMatches": "Nessun risultato"
+  },
+  "accounts": {
+    "title": "Piano dei conti",
+    "description": "Tutti i conti sotto i cinque principali. Si registra solo sull'ultimo livello.",
+    "search": "Cerca per codice o nome",
+    "showInactive": "Mostra disattivati",
+    "noMatches": "Nessun conto corrisponde",
+    "group": "Gruppo",
+    "inactive": "Disattivato",
+    "actionsFor": "Azioni per {{account}}",
+    "expand": "Mostra i conti sotto {{account}}",
+    "collapse": "Nascondi i conti sotto {{account}}",
+    "pick": "Scegli un conto",
+    "types": {
+      "asset": "Attività",
+      "liability": "Passività",
+      "equity": "Patrimonio netto",
+      "revenue": "Ricavo",
+      "expense": "Costo"
+    },
+    "typesPlural": {
+      "asset": "Attività",
+      "liability": "Passività",
+      "equity": "Patrimonio netto",
+      "revenue": "Ricavi",
+      "expense": "Costi"
+    },
+    "unmapped": {
+      "title_one": "{{count}} conto di sistema non collegato",
+      "title_other": "{{count}} conti di sistema non collegati",
+      "description": "Le scritture automatiche che li usano falliranno finché non li colleghi.",
+      "action": "Collega i conti"
+    },
+    "actions": {
+      "add": "Aggiungi un conto sotto",
+      "rename": "Rinomina",
+      "editOrDisable": "Rinomina o disattiva",
+      "editOrEnable": "Rinomina o attiva"
+    },
+    "fields": {
+      "name": "Nome del conto",
+      "code": "Codice",
+      "active": "In uso"
+    },
+    "form": {
+      "newTitle": "Nuovo conto",
+      "editTitle": "Modifica {{account}}",
+      "newDescription": "Prende il tipo del conto padre.",
+      "editDescription": "Si possono cambiare solo il nome e l'attivazione.",
+      "create": "Aggiungi conto",
+      "save": "Salva modifiche",
+      "created": "{{account}} aggiunto.",
+      "updated": "{{name}} salvato.",
+      "thisAccount": "Questo conto",
+      "under": "Sotto",
+      "becomesGroup": "{{name}} diventerà un gruppo: le scritture andranno sui conti sotto.",
+      "codeHint": "Suggerito. Solo cifre, che iniziano con {{prefix}}. Vuoto = il prossimo libero.",
+      "systemLocked": "Conto principale: si può solo rinominare.",
+      "activeOn": "Utilizzabile nelle nuove scritture.",
+      "activeOff": "Disattivato: resta nei report, non per nuove scritture.",
+      "errors": {
+        "nameRequired": "Inserisci un nome.",
+        "tooLong": "È troppo lungo.",
+        "codeDigits": "Solo cifre."
+      }
+    }
+  },
+  "setup": {
+    "title": "Imposta la contabilità",
+    "description": "Due passi veloci, una sola volta.",
+    "done": "Fatto:",
+    "todo": "Da fare:",
+    "chart": {
+      "title": "Piano dei conti",
+      "template": "Pronto per ristoranti",
+      "templateHint": "27 conti e tutti i conti di sistema già collegati. Puoi modificarlo.",
+      "empty": "Parti da zero",
+      "emptyHint": "Solo i 5 conti principali. Aggiungi tu il resto e colleghi i conti di sistema.",
+      "create": "Crea piano",
+      "done": "Piano dei conti creato.",
+      "noPermission": "Chiedi a chi può configurare il piano dei conti.",
+      "pickFirst": "Scegli una delle due opzioni per continuare.",
+      "confirm": {
+        "action": "Crea piano",
+        "once": "Irreversibile: il piano si crea una sola volta.",
+        "template": {
+          "title": "Creare il piano già pronto?",
+          "description": "Vengono aggiunti 27 conti per ristoranti, con tutti i conti di sistema già collegati."
+        },
+        "empty": {
+          "title": "Costruire il tuo piano?",
+          "description": "Vengono aggiunti solo i 5 conti principali. Aggiungi il resto e colleghi i conti di sistema prima che le scritture automatiche funzionino."
+        }
+      }
+    },
+    "preview": {
+      "assets": {
+        "title": "1 Attività",
+        "accounts": "Cassa, banca, magazzino, merci in viaggio"
+      },
+      "liabilities": {
+        "title": "2 Passività",
+        "accounts": "Fornitori, IVA da versare"
+      },
+      "equity": {
+        "title": "3 Patrimonio netto",
+        "accounts": "Capitale, utili a nuovo, saldi d'apertura"
+      },
+      "revenue": {
+        "title": "4 Ricavi",
+        "accounts": "Vendite"
+      },
+      "expenses": {
+        "title": "5 Costi",
+        "accounts": "Costo del venduto, scarti, differenze inventariali, stipendi, affitto"
+      }
+    },
+    "year": {
+      "title": "Esercizio",
+      "startMonth": "L'esercizio inizia a",
+      "lockTitle": "Non si potrà cambiare dopo",
+      "lockDescription": "Salvando si creano i 12 mesi di questo esercizio.",
+      "save": "Salva esercizio",
+      "done": "Esercizio salvato: puoi registrare scritture.",
+      "noPermission": "Chiedi a chi può configurare la contabilità."
+    }
+  },
+  "settings": {
+    "selfApproval": {
+      "title": "Approvare le proprie scritture",
+      "on": "Chi scrive una scrittura può approvarla (team piccoli).",
+      "off": "Un'altra persona deve approvare ogni scrittura."
+    },
+    "startMonth": "Inizio esercizio",
+    "startMonthLocked": "Fisso da quando esistono i periodi.",
+    "startMonthNotSet": "Non ancora impostato.",
+    "grace": "Tempo per correggere un mese",
+    "graceValue_one": "{{count}} mese",
+    "graceValue_other": "{{count}} mesi",
+    "graceHint": "Dopo la fine del mese, poi si blocca per sempre.",
+    "saved": "Impostazioni contabili salvate."
+  },
+  "mappings": {
+    "title": "Conti di sistema",
+    "description": "Dove vanno le scritture automatiche (magazzino, costo del venduto, scarti…). Le modifiche valgono per le prossime scritture.",
+    "unmappedCount_one": "{{count}} non collegato",
+    "unmappedCount_other": "{{count}} non collegati",
+    "allMapped": "Tutti collegati",
+    "notMapped": "Non collegato",
+    "defaultAccount": "Conto",
+    "pickAccount": "Scegli un conto",
+    "branchOverrides": "Conti per filiale",
+    "unknownBranch": "Filiale sconosciuta",
+    "removeOverride": "Rimuovi il conto di {{branch}}",
+    "overrideRemoved": "{{branch}} usa di nuovo il conto principale.",
+    "pickBranch": "Filiale",
+    "overrideSaved": "{{branch}} ha ora un conto proprio.",
+    "addOverride": "Un altro conto per una filiale",
+    "saved": "{{key}}: {{account}}.",
+    "keys": {
+      "inventory": {
+        "title": "Magazzino",
+        "description": "Il valore delle scorte che hai."
+      },
+      "inventory_in_transit": {
+        "title": "Merci in viaggio",
+        "description": "Scorte in viaggio tra magazzini."
+      },
+      "accounts_payable": {
+        "title": "Debiti verso fornitori",
+        "description": "Quanto devi ai fornitori per le consegne."
+      },
+      "cogs": {
+        "title": "Costo del venduto",
+        "description": "Il costo di ciò che è stato usato o venduto."
+      },
+      "waste_expense": {
+        "title": "Scarti",
+        "description": "Il costo delle scorte buttate."
+      },
+      "inventory_adjustment": {
+        "title": "Differenze inventariali",
+        "description": "Eccedenze e ammanchi da inventari e correzioni."
+      },
+      "opening_balances": {
+        "title": "Saldi d'apertura",
+        "description": "La contropartita dei saldi iniziali."
+      },
+      "retained_earnings": {
+        "title": "Utili a nuovo",
+        "description": "L'utile portato al nuovo esercizio."
+      },
+      "salaries_expense": {
+        "title": "Stipendi",
+        "description": "Costo mensile delle paghe: lordo più la quota aziendale di previdenza."
+      },
+      "social_security_payable": {
+        "title": "Previdenza da versare",
+        "description": "Quota del dipendente e dell'azienda dovuta all'ente."
+      },
+      "salaries_payable": {
+        "title": "Stipendi da pagare",
+        "description": "Netto dovuto ai dipendenti dopo l'approvazione."
+      },
+      "employee_advances": {
+        "title": "Anticipi ai dipendenti",
+        "description": "Somme anticipate ai dipendenti non ancora restituite."
+      }
+    }
+  },
+  "periods": {
+    "title": "Esercizio e periodi",
+    "description": "Ogni mese è un periodo. Si può registrare fino a 2 mesi dopo la fine, poi si blocca per sempre.",
+    "state": {
+      "open": "Aperto",
+      "closed": "Chiuso",
+      "locked": "Bloccato"
+    },
+    "notConfigured": {
+      "title": "L'esercizio non è impostato",
+      "description": "Scegli il mese d'inizio prima di registrare scritture.",
+      "action": "Imposta"
+    },
+    "year": "Esercizio {{year}}",
+    "previousYear": "Esercizio precedente",
+    "nextYear": "Esercizio successivo",
+    "emptyTitle": "Nessun periodo in questo esercizio",
+    "emptyDescription": "I periodi compaiono quando si registra in questo esercizio.",
+    "number": "Periodo {{number}}",
+    "current": "· attuale",
+    "lockedSince": "Bloccato dal {{date}}",
+    "editableUntil": "Registrabile fino al {{date}}",
+    "reopenedBecause": "Riaperto: {{reason}}",
+    "close": {
+      "action": "Chiudi",
+      "title": "Chiudere {{month}}?",
+      "description": "Niente più scritture su questo mese. Si può riaprire fino al {{date}}.",
+      "confirm": "Chiudi periodo",
+      "success": "{{month}} è chiuso.",
+      "pending_one": "Completa prima questa scrittura:",
+      "pending_other": "Completa prima queste {{count}} scritture:"
+    },
+    "reopen": {
+      "action": "Riapri",
+      "title": "Riaprire {{month}}?",
+      "description": "Si potrà registrare di nuovo fino al {{date}}.",
+      "confirm": "Riapri",
+      "success": "{{month}} è di nuovo aperto.",
+      "reason": "Perché riaprirlo?"
+    }
+  },
+  "entries": {
+    "title": "Scritture contabili",
+    "description": "Bozza → approvazione → registrata. Una scrittura registrata non si modifica mai: si storna.",
+    "add": "Nuova scrittura",
+    "search": "Cerca per numero o descrizione",
+    "status": {
+      "draft": "Bozza",
+      "pending_approval": "In attesa di approvazione",
+      "posted": "Registrata",
+      "reversed": "Stornata"
+    },
+    "type": {
+      "manual": "Manuale",
+      "reversal": "Storno",
+      "inventory": "Magazzino",
+      "payroll": "Paghe",
+      "advance": "Anticipo"
+    },
+    "filters": {
+      "status": "Stato della scrittura",
+      "all": "Tutte",
+      "type": "Tipo",
+      "allTypes": "Tutti i tipi",
+      "account": "Conto",
+      "allAccounts": "Tutti i conti",
+      "from": "Dal",
+      "to": "Al"
+    },
+    "columns": {
+      "number": "Numero",
+      "date": "Data",
+      "description": "Descrizione",
+      "type": "Tipo",
+      "amount": "Importo",
+      "status": "Stato",
+      "account": "Conto"
+    },
+    "empty": {
+      "title": "Ancora nessuna scrittura",
+      "description": "Registra la prima scrittura: parte come bozza."
+    },
+    "fields": {
+      "date": "Data della scrittura",
+      "description": "Descrizione",
+      "account": "Conto (riga {{number}})",
+      "debit": "Dare",
+      "credit": "Avere",
+      "branch": "Filiale",
+      "lineNote": "Nota di riga"
+    },
+    "form": {
+      "newTitle": "Nuova scrittura",
+      "editTitle": "Modifica {{number}}",
+      "description": "Salvata come bozza. Dare e avere devono coincidere.",
+      "saveDraft": "Salva bozza",
+      "created": "Bozza {{number}} salvata.",
+      "updated": "{{number}} salvata.",
+      "rejectedTitle": "Restituita con questa nota:",
+      "lines_one": "{{count}} riga",
+      "lines_other": "{{count}} righe",
+      "linesHint": "Un importo per riga: dare o avere.",
+      "noBranch": "Nessuna filiale",
+      "removeLine": "Rimuovi la riga {{number}}",
+      "addLine": "Aggiungi riga",
+      "errors": {
+        "dateRequired": "Inserisci la data della scrittura.",
+        "dateInvalid": "Inserisci una data valida.",
+        "minLines": "Una scrittura ha bisogno di almeno 2 righe.",
+        "maxLines": "Al massimo 200 righe.",
+        "accountRequired": "Scegli un conto.",
+        "amountInvalid": "Inserisci un numero (fino a 4 decimali).",
+        "bothSides": "Dare o avere, non entrambi.",
+        "amountRequired": "Inserisci un importo in dare o avere maggiore di zero.",
+        "unbalanced": "Dare e avere devono coincidere.",
+        "tooLong": "È troppo lungo."
+      }
+    },
+    "balance": {
+      "debit": "Totale dare",
+      "credit": "Totale avere",
+      "difference": "Differenza",
+      "balanced": "Quadrata",
+      "empty": "Inserisci gli importi"
+    },
+    "actions": {
+      "submit": "Invia per approvazione",
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "approve": "Approva",
+      "reject": "Restituisci",
+      "reverse": "Storna"
+    },
+    "dialogs": {
+      "submit": {
+        "title": "Inviare {{number}} per approvazione?",
+        "description": "Non si può modificare mentre è in attesa.",
+        "confirm": "Invia",
+        "success": "{{number}} è in attesa di approvazione."
+      },
+      "approve": {
+        "title": "Approvare {{number}}?",
+        "description": "Verrà registrata e cambierà i saldi. Una scrittura registrata non si modifica mai.",
+        "confirm": "Approva e registra",
+        "success": "{{number}} è registrata."
+      },
+      "reject": {
+        "title": "Restituire {{number}}?",
+        "description": "Torna in bozza con la tua nota.",
+        "confirm": "Restituisci",
+        "success": "{{number}} è di nuovo in bozza.",
+        "reason": "Cosa va corretto?"
+      },
+      "reverse": {
+        "title": "Stornare {{number}}?",
+        "description": "Una nuova scrittura con importi opposti la annulla. Entrambe restano nei libri.",
+        "confirm": "Storna",
+        "success": "Storno {{number}} registrato.",
+        "reason": "Perché stornarla?",
+        "date": "Data dello storno",
+        "dateHint": "Oggi, salvo un altro giorno di un periodo aperto."
+      },
+      "delete": {
+        "title": "Eliminare la bozza {{number}}?",
+        "description": "Una bozza non influisce sui conti. L'azione è irreversibile.",
+        "confirm": "Elimina bozza",
+        "success": "Bozza {{number}} eliminata."
+      }
+    },
+    "detail": {
+      "back": "Scritture contabili",
+      "tabsLabel": "Sezioni della scrittura",
+      "tabs": {
+        "lines": "Righe",
+        "history": "Cronologia"
+      },
+      "selfApprovalTitle": "Un'altra persona deve approvare questa scrittura",
+      "selfApprovalDescription": "L'hai scritta tu e l'auto-approvazione è disattivata.",
+      "rejectedTitle": "Restituita con questa nota:",
+      "reversedTitle": "Questa scrittura è stata stornata",
+      "reversesTitle": "Questa scrittura ne storna un'altra",
+      "open": "Apri",
+      "totals": "Totali",
+      "automaticTitle": "Creata automaticamente da un movimento di magazzino",
+      "automaticDescription": "Per correggerla, storna il movimento nel registro di magazzino: la sua scrittura si storna da sola e magazzino e contabilità restano allineati.",
+      "toMovements": "Apri i movimenti di quel giorno",
+      "automatic": {
+        "payroll": {
+          "title": "Registrazione automatica da un cedolino",
+          "description": "Creata all'approvazione delle paghe del mese. Non si può stornare da qui."
+        },
+        "advance": {
+          "title": "Registrazione automatica da un anticipo",
+          "description": "Creata al pagamento o rimborso di un anticipo. Non si può stornare da qui."
+        }
+      }
+    },
+    "history": {
+      "created": "Creata",
+      "submitted": "Inviata per approvazione",
+      "rejected": "Restituita",
+      "approved": "Approvata e registrata",
+      "posted": "Registrata",
+      "reversed": "Stornata"
+    }
+  },
+  "reports": {
+    "from": "Dal",
+    "to": "Al",
+    "branch": "Filiale",
+    "allBranches": "Tutte le filiali",
+    "errors": {
+      "INVALID_DATE_RANGE": "«Dal» deve precedere «Al».",
+      "INVALID_DATE": "Una delle date non è valida."
+    }
+  },
+  "ledger": {
+    "title": "Libro mastro",
+    "description": "Tutte le righe registrate su un conto, per data, con il saldo dopo ogni riga.",
+    "account": "Conto",
+    "pickTitle": "Scegli un conto",
+    "pickDescription": "Qualsiasi conto: un gruppo mostra tutto ciò che contiene.",
+    "normal": {
+      "debit": "Saldo dare",
+      "credit": "Saldo avere"
+    },
+    "withSubAccounts": "Include i sottoconti",
+    "opening": "Saldo iniziale",
+    "debit": "Dare",
+    "credit": "Avere",
+    "closing": "Saldo finale",
+    "empty": "Niente registrato su questo conto in queste date.",
+    "columns": {
+      "date": "Data",
+      "entry": "Scrittura",
+      "account": "Conto",
+      "description": "Descrizione",
+      "balance": "Saldo"
+    }
+  },
+  "trial": {
+    "title": "Bilancio di verifica",
+    "description": "Il saldo di ogni conto. Dare deve essere uguale ad avere.",
+    "hideZero": "Nascondi zeri",
+    "mainOnly": "Solo conti principali",
+    "balanced": "Quadrato: dal {{from}} al {{to}}.",
+    "beginning": "inizio",
+    "unbalancedTitle": "Non quadra: differenza di {{difference}}",
+    "unbalancedDescription": "Non dovrebbe succedere. Avvisa l'assistenza.",
+    "empty": "Nessun conto da mostrare.",
+    "columns": {
+      "account": "Conto",
+      "opening": "Apertura",
+      "period": "Movimento",
+      "closing": "Chiusura",
+      "debit": "Dare",
+      "credit": "Avere"
+    },
+    "totals": "Totali"
+  }
+}

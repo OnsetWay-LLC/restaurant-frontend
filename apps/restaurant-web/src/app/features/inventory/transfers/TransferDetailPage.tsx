@@ -1,0 +1,716 @@
+import {
+  useState,
+} from "react";
+
+import {
+  ArchiveRestore,
+  CircleCheck,
+  CircleX,
+  ClipboardCheck,
+  FileText,
+  History,
+  ListOrdered,
+  PackageCheck,
+  PackageX,
+  Pencil,
+  Scale,
+  Send,
+  Truck,
+  Undo2,
+  XCircle,
+} from "lucide-react";
+
+import {
+  Link,
+  useParams,
+} from "react-router-dom";
+
+import {
+  toApiError,
+} from "@onsetway/api-client";
+
+import {
+  useAccessProfile,
+  useCan,
+} from "@onsetway/access-control";
+
+import {
+  formatDateTime,
+  useTranslation,
+} from "@onsetway/i18n";
+
+import {
+  Button,
+  buttonVariants,
+  InfoBanner,
+} from "@onsetway/ui";
+
+import {
+  useHeadOfficeCan,
+} from "../../../lib/use-head-office-can";
+
+import {
+  DetailPageTemplate,
+} from "../../../templates/DetailPageTemplate";
+
+import {
+  TRF,
+} from "../inventory-permissions";
+
+import {
+  useInventoryLookups,
+} from "../use-inventory-lookups";
+
+import {
+  GoodsIssueSheet,
+} from "./components/GoodsIssueSheet";
+
+import {
+  GoodsReceiptSheet,
+} from "./components/GoodsReceiptSheet";
+
+import {
+  InTransitSheet,
+} from "./components/InTransitSheet";
+
+import {
+  ShipmentSheet,
+} from "./components/ShipmentSheet";
+
+import {
+  OverdueBadge,
+  TransferRoute,
+  TransferStatusBadge,
+} from "./components/transfer-badges";
+
+import {
+  TransferActionDialog,
+  type TransferDialogAction,
+} from "./components/TransferActionDialog";
+
+import {
+  TransferDocumentsTab,
+  TransferLinesTab,
+  TransferReconciliationTab,
+  TransferSteps,
+  TransferTimeline,
+} from "./components/TransferTabs";
+
+import {
+  isOverdue,
+  transferActions,
+} from "./transfer-logic";
+
+import {
+  useTransfer,
+} from "./transfers.queries";
+
+import type {
+  Transfer,
+} from "./transfers.types";
+
+type Panel =
+  | TransferDialogAction
+  | "issue"
+  | "shipment"
+  | "receive"
+  | "return"
+  | "writeOff";
+
+/*
+ * ==========================================
+ * TRANSFER — /inventory/transfers/:id
+ * ==========================================
+ *
+ * GET /transfers/requests/:id
+ * (trf.transfer_request.view, v1.5 §4.12)
+ *
+ * Header: number, from → to, status (+ late);
+ * buttons per status (transferActions):
+ *   draft             Edit · Submit · Cancel
+ *   pending_approval  Approve (not the
+ *                     requester) · Reject ·
+ *                     Cancel
+ *   approved          Issue goods · Shipment ·
+ *                     Cancel
+ *   in_transit        Receive · Return ·
+ *                     Write off · Shipment ·
+ *                     Recall (nothing received)
+ *   received          Close
+ *   closed            Reverse (head office)
+ * Progress steps; rejected / cancelled /
+ * reversed say why.
+ *
+ * Tabs: lines (every quantity), documents
+ * (GIV / GRV / RTV / WOF / REV + entries),
+ * reconciliation, timeline.
+ */
+export function TransferDetailPage() {
+  const {
+    transferId = "",
+  } =
+    useParams();
+
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  const query =
+    useTransfer(
+      transferId,
+    );
+
+  const transfer =
+    query.data;
+
+  const lookups =
+    useInventoryLookups({
+      withItems: false,
+      withUnits: false,
+    });
+
+  const {
+    profile,
+  } =
+    useAccessProfile();
+
+  const can = {
+    update:
+      useCan(TRF.update),
+    submit:
+      useCan(TRF.submit),
+    approve:
+      useCan(TRF.approve),
+    reject:
+      useCan(TRF.reject),
+    cancel:
+      useCan(TRF.cancel),
+    issue:
+      useCan(TRF.issue),
+    shipment:
+      useCan(TRF.shipmentUpdate),
+    recall:
+      useCan(TRF.recall),
+    receive:
+      useCan(TRF.receive),
+    returnStock:
+      useCan(TRF.returnInTransit),
+    writeOff:
+      useCan(TRF.classifyVariance),
+    finalize:
+      useCan(TRF.finalize),
+    reverse:
+      useHeadOfficeCan(TRF.reverse),
+  };
+
+  const [
+    panel,
+    setPanel,
+  ] =
+    useState<Panel | null>(null);
+
+  const notFound =
+    query.isError &&
+    (toApiError(query.error)
+      .code ===
+      "TRANSFER_NOT_FOUND" ||
+      toApiError(query.error)
+        .status === 404);
+
+  const actions =
+    transfer
+      ? transferActions(
+          transfer,
+          can,
+          profile?.user.id ?? null,
+        )
+      : null;
+
+  const close =
+    (open: boolean) => {
+      if (!open) {
+        setPanel(null);
+      }
+    };
+
+  /*
+   * Approve is hidden for the requester: say
+   * why there is no button.
+   */
+  const ownPending =
+    transfer?.status === "pending_approval" &&
+    can.approve &&
+    !actions?.approve;
+
+  return (
+    <>
+      <DetailPageTemplate
+        status={
+          query.isPending
+            ? "loading"
+            : notFound
+              ? "notFound"
+              : query.isError || !transfer
+                ? "error"
+                : "ready"
+        }
+        onRetry={() => {
+          void query.refetch();
+        }}
+        back={{
+          to: "/inventory/transfers",
+          label: t("transfers.detail.back"),
+        }}
+        tabsLabel={t("transfers.detail.tabsLabel")}
+        header={{
+          title: transfer ? (
+            <span
+              dir="ltr"
+              className="font-mono"
+            >
+              {transfer.number}
+            </span>
+          ) : (
+            ""
+          ),
+          subtitle: transfer ? (
+            <TransferRoute
+              from={transfer.sourceWarehouseName}
+              to={transfer.destinationWarehouseName}
+            />
+          ) : undefined,
+          badges: transfer ? (
+            <>
+              <TransferStatusBadge
+                status={transfer.status}
+              />
+              {isOverdue(transfer) && (
+                <OverdueBadge />
+              )}
+            </>
+          ) : undefined,
+          actions:
+            transfer && actions ? (
+              <div className="flex flex-wrap gap-2">
+                {actions.submit && (
+                  <Button
+                    onClick={() =>
+                      setPanel("submit")
+                    }
+                  >
+                    <Send
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.actions.submit.button")}
+                  </Button>
+                )}
+                {actions.approve && (
+                  <Button
+                    onClick={() =>
+                      setPanel("approve")
+                    }
+                  >
+                    <ClipboardCheck
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.actions.approve.button")}
+                  </Button>
+                )}
+                {actions.issue && (
+                  <Button
+                    onClick={() =>
+                      setPanel("issue")
+                    }
+                  >
+                    <Truck
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.issue.button")}
+                  </Button>
+                )}
+                {actions.receive && (
+                  <Button
+                    onClick={() =>
+                      setPanel("receive")
+                    }
+                  >
+                    <PackageCheck
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.receive.button")}
+                  </Button>
+                )}
+                {actions.finalize && (
+                  <Button
+                    onClick={() =>
+                      setPanel("finalize")
+                    }
+                  >
+                    <CircleCheck
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.actions.finalize.button")}
+                  </Button>
+                )}
+                {actions.update && (
+                  <Link
+                    to={`/inventory/transfers/${transfer.id}/edit`}
+                    className={buttonVariants({
+                      variant: "outline",
+                    })}
+                  >
+                    <Pencil
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.actions.edit")}
+                  </Link>
+                )}
+                {actions.returnStock && (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      setPanel("return")
+                    }
+                  >
+                    <ArchiveRestore
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.return.button")}
+                  </Button>
+                )}
+                {actions.writeOff && (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      setPanel("writeOff")
+                    }
+                  >
+                    <PackageX
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.writeOff.button")}
+                  </Button>
+                )}
+                {actions.shipment && (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      setPanel("shipment")
+                    }
+                  >
+                    <Truck
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.shipment.button")}
+                  </Button>
+                )}
+                {actions.reject && (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      setPanel("reject")
+                    }
+                  >
+                    <XCircle
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.actions.reject.button")}
+                  </Button>
+                )}
+                {actions.recall && (
+                  <Button
+                    variant="ghost"
+                    onClick={() =>
+                      setPanel("recall")
+                    }
+                  >
+                    <Undo2
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.actions.recall.button")}
+                  </Button>
+                )}
+                {actions.reverse && (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      setPanel("reverse")
+                    }
+                  >
+                    <Undo2
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.actions.reverse.button")}
+                  </Button>
+                )}
+                {actions.cancel && (
+                  <Button
+                    variant="ghost"
+                    onClick={() =>
+                      setPanel("cancel")
+                    }
+                  >
+                    <CircleX
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("transfers.actions.cancel.button")}
+                  </Button>
+                )}
+              </div>
+            ) : undefined,
+        }}
+        notices={
+          transfer ? (
+            <div className="space-y-3">
+              <TransferSteps
+                transfer={transfer}
+              />
+              <StatusNotice
+                transfer={transfer}
+                locale={lookups.locale}
+              />
+              {ownPending && (
+                <InfoBanner
+                  tone="neutral"
+                  icon={<ClipboardCheck />}
+                  title={t(
+                    "transfers.detail.ownRequest",
+                  )}
+                />
+              )}
+            </div>
+          ) : undefined
+        }
+        tabs={
+          transfer
+            ? [
+                {
+                  value: "lines",
+                  label: t("transfers.detail.tabs.lines"),
+                  icon: (
+                    <ListOrdered
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  count:
+                    transfer.lines.length,
+                  content: (
+                    <TransferLinesTab
+                      transfer={transfer}
+                    />
+                  ),
+                },
+                {
+                  value: "documents",
+                  label: t("transfers.detail.tabs.documents"),
+                  icon: (
+                    <FileText
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  count:
+                    transfer.vouchers.length,
+                  content: (
+                    <TransferDocumentsTab
+                      transfer={transfer}
+                    />
+                  ),
+                },
+                {
+                  value: "reconciliation",
+                  label: t("transfers.detail.tabs.reconciliation"),
+                  icon: (
+                    <Scale
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  hidden:
+                    !transfer.issuedAt,
+                  content: (
+                    <TransferReconciliationTab
+                      transfer={transfer}
+                    />
+                  ),
+                },
+                {
+                  value: "timeline",
+                  label: t("transfers.detail.tabs.timeline"),
+                  icon: (
+                    <History
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  content: (
+                    <TransferTimeline
+                      transfer={transfer}
+                    />
+                  ),
+                },
+              ]
+            : []
+        }
+      />
+
+      {transfer &&
+        panel &&
+        (panel === "submit" ||
+          panel === "approve" ||
+          panel === "reject" ||
+          panel === "cancel" ||
+          panel === "recall" ||
+          panel === "reverse" ||
+          panel === "finalize") && (
+          <TransferActionDialog
+            key={panel}
+            transfer={transfer}
+            action={panel}
+            onOpenChange={close}
+          />
+        )}
+
+      {transfer &&
+        panel === "issue" && (
+          <GoodsIssueSheet
+            transfer={transfer}
+            onOpenChange={close}
+          />
+        )}
+
+      {transfer &&
+        panel === "shipment" && (
+          <ShipmentSheet
+            transfer={transfer}
+            onOpenChange={close}
+          />
+        )}
+
+      {transfer &&
+        panel === "receive" && (
+          <GoodsReceiptSheet
+            transfer={transfer}
+            onOpenChange={close}
+          />
+        )}
+
+      {transfer &&
+        (panel === "return" ||
+          panel === "writeOff") && (
+          <InTransitSheet
+            key={panel}
+            transfer={transfer}
+            mode={panel}
+            onOpenChange={close}
+          />
+        )}
+    </>
+  );
+}
+
+/*
+ * Why it stopped / came back: rejection
+ * reason (back in draft), cancel / reverse
+ * reason with the date.
+ */
+function StatusNotice({
+  transfer,
+  locale,
+}: {
+  transfer: Transfer;
+  locale: string;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  const when =
+    (value: string | null) =>
+      value
+        ? formatDateTime(
+            value,
+            locale,
+          )
+        : "—";
+
+  if (transfer.status === "draft" && transfer.rejectionReason) {
+    return (
+      <InfoBanner
+        tone="warning"
+        icon={<XCircle />}
+        title={t("transfers.detail.rejectedTitle", {
+          date: when(transfer.rejectedAt),
+        })}
+        description={transfer.rejectionReason}
+      />
+    );
+  }
+
+  if (transfer.status === "cancelled") {
+    return (
+      <InfoBanner
+        tone="neutral"
+        icon={<CircleX />}
+        title={t("transfers.detail.cancelledTitle", {
+          date: when(transfer.cancelledAt),
+        })}
+        description={
+          transfer.cancelReason ??
+          undefined
+        }
+      />
+    );
+  }
+
+  if (transfer.status === "reversed") {
+    return (
+      <InfoBanner
+        tone="danger"
+        icon={<Undo2 />}
+        title={t("transfers.detail.reversedTitle", {
+          date: when(transfer.reversedAt),
+        })}
+        description={
+          transfer.reverseReason ??
+          undefined
+        }
+      />
+    );
+  }
+
+  if (transfer.status === "pending_approval") {
+    return (
+      <InfoBanner
+        tone="info"
+        icon={<ClipboardCheck />}
+        title={t("transfers.detail.pendingTitle")}
+        description={t(
+          "transfers.detail.pendingDescription",
+        )}
+      />
+    );
+  }
+
+  return null;
+}

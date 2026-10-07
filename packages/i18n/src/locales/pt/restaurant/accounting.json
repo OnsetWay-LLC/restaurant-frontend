@@ -1,0 +1,477 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "saving": "Salvando…",
+    "noMatches": "Nenhum resultado"
+  },
+  "accounts": {
+    "title": "Plano de contas",
+    "description": "Todas as contas sob as cinco principais. Lança-se só no último nível.",
+    "search": "Busque por código ou nome",
+    "showInactive": "Mostrar desativadas",
+    "noMatches": "Nenhuma conta corresponde",
+    "group": "Grupo",
+    "inactive": "Desativada",
+    "actionsFor": "Ações de {{account}}",
+    "expand": "Mostrar contas de {{account}}",
+    "collapse": "Ocultar contas de {{account}}",
+    "pick": "Escolha uma conta",
+    "types": {
+      "asset": "Ativo",
+      "liability": "Passivo",
+      "equity": "Patrimônio líquido",
+      "revenue": "Receita",
+      "expense": "Despesa"
+    },
+    "typesPlural": {
+      "asset": "Ativos",
+      "liability": "Passivos",
+      "equity": "Patrimônio líquido",
+      "revenue": "Receitas",
+      "expense": "Despesas"
+    },
+    "unmapped": {
+      "title_one": "{{count}} conta do sistema não vinculada",
+      "title_other": "{{count}} contas do sistema não vinculadas",
+      "description": "Os lançamentos automáticos que dependem delas vão falhar até você vinculá-las.",
+      "action": "Vincular contas"
+    },
+    "actions": {
+      "add": "Adicionar conta abaixo",
+      "rename": "Renomear",
+      "editOrDisable": "Renomear ou desativar",
+      "editOrEnable": "Renomear ou ativar"
+    },
+    "fields": {
+      "name": "Nome da conta",
+      "code": "Código",
+      "active": "Em uso"
+    },
+    "form": {
+      "newTitle": "Nova conta",
+      "editTitle": "Editar {{account}}",
+      "newDescription": "Herda o tipo da conta pai.",
+      "editDescription": "Só o nome e se está em uso podem mudar.",
+      "create": "Adicionar conta",
+      "save": "Salvar alterações",
+      "created": "{{account}} adicionada.",
+      "updated": "{{name}} salva.",
+      "thisAccount": "Esta conta",
+      "under": "Abaixo de",
+      "becomesGroup": "{{name}} vai virar um grupo — os lançamentos irão para as contas abaixo.",
+      "codeHint": "Sugerido. Só dígitos, começando com {{prefix}}. Vazio = o próximo livre.",
+      "systemLocked": "Conta principal: só pode ser renomeada.",
+      "activeOn": "Pode ser usada em novos lançamentos.",
+      "activeOff": "Desativada: continua nos relatórios, não em novos lançamentos.",
+      "errors": {
+        "nameRequired": "Informe um nome.",
+        "tooLong": "Está longo demais.",
+        "codeDigits": "Só dígitos."
+      }
+    }
+  },
+  "setup": {
+    "title": "Configurar a contabilidade",
+    "description": "Dois passos rápidos, uma vez só.",
+    "done": "Feito:",
+    "todo": "A fazer:",
+    "chart": {
+      "title": "Plano de contas",
+      "template": "Pronto para restaurantes",
+      "templateHint": "27 contas e todas as contas do sistema já vinculadas. Você ainda pode alterar.",
+      "empty": "Começar vazio",
+      "emptyHint": "Só as 5 contas principais. Você adiciona o resto e vincula as contas do sistema.",
+      "create": "Criar plano",
+      "done": "Plano de contas criado.",
+      "noPermission": "Peça a quem pode configurar o plano de contas.",
+      "pickFirst": "Escolha uma das duas opções para continuar.",
+      "confirm": {
+        "action": "Criar plano",
+        "once": "Não dá para desfazer: o plano é criado uma única vez.",
+        "template": {
+          "title": "Criar o plano pronto?",
+          "description": "São adicionadas 27 contas para restaurantes, com todas as contas do sistema já vinculadas."
+        },
+        "empty": {
+          "title": "Montar o seu próprio plano?",
+          "description": "Só as 5 contas principais são adicionadas. Você adiciona o resto e vincula as contas do sistema antes de os lançamentos automáticos funcionarem."
+        }
+      }
+    },
+    "preview": {
+      "assets": {
+        "title": "1 Ativos",
+        "accounts": "Caixa, banco, estoque, mercadorias em trânsito"
+      },
+      "liabilities": {
+        "title": "2 Passivos",
+        "accounts": "Fornecedores, impostos sobre vendas a pagar"
+      },
+      "equity": {
+        "title": "3 Patrimônio líquido",
+        "accounts": "Capital, lucros acumulados, saldos de abertura"
+      },
+      "revenue": {
+        "title": "4 Receitas",
+        "accounts": "Vendas"
+      },
+      "expenses": {
+        "title": "5 Despesas",
+        "accounts": "Custo das vendas, perdas, diferenças de estoque, salários, aluguel"
+      }
+    },
+    "year": {
+      "title": "Exercício",
+      "startMonth": "O exercício começa em",
+      "lockTitle": "Não poderá ser mudado depois",
+      "lockDescription": "Ao salvar, são criados os 12 meses deste exercício.",
+      "save": "Salvar exercício",
+      "done": "Exercício salvo — você já pode lançar.",
+      "noPermission": "Peça a quem pode configurar a contabilidade."
+    }
+  },
+  "settings": {
+    "selfApproval": {
+      "title": "Aprovar os próprios lançamentos",
+      "on": "Quem escreve um lançamento pode aprová-lo (equipes pequenas).",
+      "off": "Outra pessoa precisa aprovar cada lançamento."
+    },
+    "startMonth": "Início do exercício",
+    "startMonthLocked": "Fixo desde que os períodos foram criados.",
+    "startMonthNotSet": "Ainda não definido.",
+    "grace": "Prazo para corrigir um mês",
+    "graceValue_one": "{{count}} mês",
+    "graceValue_other": "{{count}} meses",
+    "graceHint": "Após o fim do mês; depois é bloqueado de vez.",
+    "saved": "Configurações contábeis salvas."
+  },
+  "mappings": {
+    "title": "Contas do sistema",
+    "description": "Onde os lançamentos automáticos (estoque, custo das vendas, perdas…) são registrados. As mudanças valem para os próximos lançamentos.",
+    "unmappedCount_one": "{{count}} não vinculada",
+    "unmappedCount_other": "{{count}} não vinculadas",
+    "allMapped": "Todas vinculadas",
+    "notMapped": "Não vinculada",
+    "defaultAccount": "Conta",
+    "pickAccount": "Escolha uma conta",
+    "branchOverrides": "Contas por filial",
+    "unknownBranch": "Filial desconhecida",
+    "removeOverride": "Remover a conta de {{branch}}",
+    "overrideRemoved": "{{branch}} volta a usar a conta principal.",
+    "pickBranch": "Filial",
+    "overrideSaved": "{{branch}} agora tem conta própria.",
+    "addOverride": "Outra conta para uma filial",
+    "saved": "{{key}}: {{account}}.",
+    "keys": {
+      "inventory": {
+        "title": "Estoque",
+        "description": "O valor do estoque que você tem."
+      },
+      "inventory_in_transit": {
+        "title": "Mercadorias em trânsito",
+        "description": "Estoque a caminho entre depósitos."
+      },
+      "accounts_payable": {
+        "title": "Fornecedores a pagar",
+        "description": "O que você deve aos fornecedores pelas entregas."
+      },
+      "cogs": {
+        "title": "Custo das vendas",
+        "description": "O custo do que foi usado ou vendido."
+      },
+      "waste_expense": {
+        "title": "Perdas",
+        "description": "O custo do estoque descartado."
+      },
+      "inventory_adjustment": {
+        "title": "Diferenças de estoque",
+        "description": "Sobras e faltas de contagens e ajustes."
+      },
+      "opening_balances": {
+        "title": "Saldos de abertura",
+        "description": "A contrapartida dos saldos iniciais."
+      },
+      "retained_earnings": {
+        "title": "Lucros acumulados",
+        "description": "O lucro levado para o novo exercício."
+      },
+      "salaries_expense": {
+        "title": "Salários",
+        "description": "Custo mensal da folha: bruto mais a parte da empresa na segurança social."
+      },
+      "social_security_payable": {
+        "title": "Segurança social a pagar",
+        "description": "Parte do funcionário e da empresa devida ao fundo."
+      },
+      "salaries_payable": {
+        "title": "Salários a pagar",
+        "description": "Líquido devido aos funcionários após aprovação."
+      },
+      "employee_advances": {
+        "title": "Adiantamentos a funcionários",
+        "description": "Valores adiantados a funcionários ainda não devolvidos."
+      }
+    }
+  },
+  "periods": {
+    "title": "Exercício e períodos",
+    "description": "Cada mês é um período. Dá para lançar até 2 meses depois do fim; depois é bloqueado de vez.",
+    "state": {
+      "open": "Aberto",
+      "closed": "Fechado",
+      "locked": "Bloqueado"
+    },
+    "notConfigured": {
+      "title": "O exercício não está configurado",
+      "description": "Escolha o mês de início antes de lançar.",
+      "action": "Configurar"
+    },
+    "year": "Exercício {{year}}",
+    "previousYear": "Exercício anterior",
+    "nextYear": "Próximo exercício",
+    "emptyTitle": "Sem períodos neste exercício",
+    "emptyDescription": "Os períodos aparecem quando há lançamentos neste exercício.",
+    "number": "Período {{number}}",
+    "current": "· atual",
+    "lockedSince": "Bloqueado desde {{date}}",
+    "editableUntil": "Pode lançar até {{date}}",
+    "reopenedBecause": "Reaberto: {{reason}}",
+    "close": {
+      "action": "Fechar",
+      "title": "Fechar {{month}}?",
+      "description": "Não haverá mais lançamentos neste mês. Pode ser reaberto até {{date}}.",
+      "confirm": "Fechar período",
+      "success": "{{month}} está fechado.",
+      "pending_one": "Conclua primeiro este lançamento:",
+      "pending_other": "Conclua primeiro estes {{count}} lançamentos:"
+    },
+    "reopen": {
+      "action": "Reabrir",
+      "title": "Reabrir {{month}}?",
+      "description": "Será possível lançar de novo até {{date}}.",
+      "confirm": "Reabrir",
+      "success": "{{month}} está aberto de novo.",
+      "reason": "Por que reabrir?"
+    }
+  },
+  "entries": {
+    "title": "Lançamentos contábeis",
+    "description": "Rascunho → aprovação → lançado. Um lançamento efetivado nunca é editado — é estornado.",
+    "add": "Novo lançamento",
+    "search": "Busque por número ou descrição",
+    "status": {
+      "draft": "Rascunho",
+      "pending_approval": "Aguardando aprovação",
+      "posted": "Lançado",
+      "reversed": "Estornado"
+    },
+    "type": {
+      "manual": "Manual",
+      "reversal": "Estorno",
+      "inventory": "Estoque",
+      "payroll": "Folha de pagamento",
+      "advance": "Adiantamento"
+    },
+    "filters": {
+      "status": "Situação do lançamento",
+      "all": "Todos",
+      "type": "Tipo",
+      "allTypes": "Todos os tipos",
+      "account": "Conta",
+      "allAccounts": "Todas as contas",
+      "from": "De",
+      "to": "Até"
+    },
+    "columns": {
+      "number": "Número",
+      "date": "Data",
+      "description": "Descrição",
+      "type": "Tipo",
+      "amount": "Valor",
+      "status": "Situação",
+      "account": "Conta"
+    },
+    "empty": {
+      "title": "Ainda não há lançamentos",
+      "description": "Registre o primeiro lançamento — ele começa como rascunho."
+    },
+    "fields": {
+      "date": "Data do lançamento",
+      "description": "Descrição",
+      "account": "Conta (linha {{number}})",
+      "debit": "Débito",
+      "credit": "Crédito",
+      "branch": "Filial",
+      "lineNote": "Nota da linha"
+    },
+    "form": {
+      "newTitle": "Novo lançamento",
+      "editTitle": "Editar {{number}}",
+      "description": "Salvo como rascunho. Débito e crédito devem ser iguais.",
+      "saveDraft": "Salvar rascunho",
+      "created": "Rascunho {{number}} salvo.",
+      "updated": "{{number}} salvo.",
+      "rejectedTitle": "Devolvido com esta nota:",
+      "lines_one": "{{count}} linha",
+      "lines_other": "{{count}} linhas",
+      "linesHint": "Um valor por linha — débito ou crédito.",
+      "noBranch": "Sem filial",
+      "removeLine": "Remover a linha {{number}}",
+      "addLine": "Adicionar linha",
+      "errors": {
+        "dateRequired": "Informe a data do lançamento.",
+        "dateInvalid": "Informe uma data válida.",
+        "minLines": "Um lançamento precisa de pelo menos 2 linhas.",
+        "maxLines": "No máximo 200 linhas.",
+        "accountRequired": "Escolha uma conta.",
+        "amountInvalid": "Informe um número (até 4 casas decimais).",
+        "bothSides": "Use débito ou crédito, não os dois.",
+        "amountRequired": "Informe um débito ou crédito maior que zero.",
+        "unbalanced": "Débito e crédito devem ser iguais.",
+        "tooLong": "Está longo demais."
+      }
+    },
+    "balance": {
+      "debit": "Total débito",
+      "credit": "Total crédito",
+      "difference": "Diferença",
+      "balanced": "Balanceado",
+      "empty": "Informe os valores"
+    },
+    "actions": {
+      "submit": "Enviar para aprovação",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "approve": "Aprovar",
+      "reject": "Devolver",
+      "reverse": "Estornar"
+    },
+    "dialogs": {
+      "submit": {
+        "title": "Enviar {{number}} para aprovação?",
+        "description": "Não pode ser editado enquanto aguarda.",
+        "confirm": "Enviar",
+        "success": "{{number}} aguardando aprovação."
+      },
+      "approve": {
+        "title": "Aprovar {{number}}?",
+        "description": "Será lançado e mudará os saldos. Lançamentos efetivados nunca são editados.",
+        "confirm": "Aprovar e lançar",
+        "success": "{{number}} lançado."
+      },
+      "reject": {
+        "title": "Devolver {{number}}?",
+        "description": "Volta a rascunho com a sua nota.",
+        "confirm": "Devolver",
+        "success": "{{number}} voltou a rascunho.",
+        "reason": "O que deve ser corrigido?"
+      },
+      "reverse": {
+        "title": "Estornar {{number}}?",
+        "description": "Um novo lançamento com valores opostos o anula. Os dois ficam nos livros.",
+        "confirm": "Estornar",
+        "success": "Estorno {{number}} lançado.",
+        "reason": "Por que estornar?",
+        "date": "Data do estorno",
+        "dateHint": "Hoje, a menos que você escolha outro dia num período aberto."
+      },
+      "delete": {
+        "title": "Excluir o rascunho {{number}}?",
+        "description": "Um rascunho não afeta as contas. Não dá para desfazer.",
+        "confirm": "Excluir rascunho",
+        "success": "Rascunho {{number}} excluído."
+      }
+    },
+    "detail": {
+      "back": "Lançamentos contábeis",
+      "tabsLabel": "Seções do lançamento",
+      "tabs": {
+        "lines": "Linhas",
+        "history": "Histórico"
+      },
+      "selfApprovalTitle": "Outra pessoa precisa aprovar este lançamento",
+      "selfApprovalDescription": "Você o escreveu, e aprovar os próprios lançamentos está desativado.",
+      "rejectedTitle": "Devolvido com esta nota:",
+      "reversedTitle": "Este lançamento foi estornado",
+      "reversesTitle": "Este lançamento estorna outro",
+      "open": "Abrir",
+      "totals": "Totais",
+      "automaticTitle": "Criado automaticamente por um movimento de estoque",
+      "automaticDescription": "Para corrigi-lo, estorne o movimento no registro de estoque — o lançamento se estorna sozinho e estoque e contabilidade continuam batendo.",
+      "toMovements": "Abrir os movimentos desse dia",
+      "automatic": {
+        "payroll": {
+          "title": "Lançamento automático de uma folha",
+          "description": "Criado ao aprovar a folha do mês. Não pode ser estornado aqui."
+        },
+        "advance": {
+          "title": "Lançamento automático de um adiantamento",
+          "description": "Criado ao pagar ou devolver um adiantamento. Não pode ser estornado aqui."
+        }
+      }
+    },
+    "history": {
+      "created": "Criado",
+      "submitted": "Enviado para aprovação",
+      "rejected": "Devolvido",
+      "approved": "Aprovado e lançado",
+      "posted": "Lançado",
+      "reversed": "Estornado"
+    }
+  },
+  "reports": {
+    "from": "De",
+    "to": "Até",
+    "branch": "Filial",
+    "allBranches": "Todas as filiais",
+    "errors": {
+      "INVALID_DATE_RANGE": "«De» deve ser antes de «Até».",
+      "INVALID_DATE": "Uma das datas não é válida."
+    }
+  },
+  "ledger": {
+    "title": "Razão",
+    "description": "Todas as linhas lançadas numa conta, por data, com o saldo após cada linha.",
+    "account": "Conta",
+    "pickTitle": "Escolha uma conta",
+    "pickDescription": "Qualquer conta — um grupo mostra tudo o que está abaixo.",
+    "normal": {
+      "debit": "Saldo devedor",
+      "credit": "Saldo credor"
+    },
+    "withSubAccounts": "Inclui as subcontas",
+    "opening": "Saldo inicial",
+    "debit": "Débito",
+    "credit": "Crédito",
+    "closing": "Saldo final",
+    "empty": "Nada lançado nesta conta nessas datas.",
+    "columns": {
+      "date": "Data",
+      "entry": "Lançamento",
+      "account": "Conta",
+      "description": "Descrição",
+      "balance": "Saldo"
+    }
+  },
+  "trial": {
+    "title": "Balancete",
+    "description": "O saldo de cada conta. Débito deve ser igual a crédito.",
+    "hideZero": "Ocultar zeros",
+    "mainOnly": "Só contas principais",
+    "balanced": "Balanceado — de {{from}} a {{to}}.",
+    "beginning": "o início",
+    "unbalancedTitle": "Desbalanceado: diferença de {{difference}}",
+    "unbalancedDescription": "Isso não deveria acontecer. Avise o suporte.",
+    "empty": "Nenhuma conta para mostrar.",
+    "columns": {
+      "account": "Conta",
+      "opening": "Abertura",
+      "period": "Movimento",
+      "closing": "Fechamento",
+      "debit": "Débito",
+      "credit": "Crédito"
+    },
+    "totals": "Totais"
+  }
+}

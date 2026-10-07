@@ -1,0 +1,342 @@
+{
+  "common": {
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…"
+  },
+  "employees": {
+    "title": "Employés",
+    "description": "Les dossiers RH de votre équipe — ce ne sont pas des comptes de connexion.",
+    "add": "Nouvel employé",
+    "search": "Rechercher par nom, matricule ou pièce d'identité",
+    "unknownBranch": "Succursale inconnue",
+    "filters": {
+      "status": "Statut d'emploi",
+      "all": "Tous",
+      "allPositions": "Tous les postes"
+    },
+    "status": {
+      "active": "En poste",
+      "on_leave": "En congé",
+      "suspended": "Suspendu",
+      "terminated": "Parti"
+    },
+    "columns": {
+      "name": "Employé",
+      "position": "Poste",
+      "branch": "Succursale",
+      "hireDate": "Embauche",
+      "status": "Statut"
+    },
+    "empty": {
+      "title": "Pas encore d'employés",
+      "description": "Ajoutez votre équipe pour garder données, salaire et pointage au même endroit."
+    },
+    "gender": {
+      "male": "Homme",
+      "female": "Femme"
+    },
+    "attendance": {
+      "none": "Non défini",
+      "biometric": "Empreinte",
+      "pin": "Code PIN",
+      "geofenced_mobile": "Appli mobile (à la succursale)"
+    },
+    "attendanceHint": {
+      "biometric": "Pointe sur le lecteur d'empreintes.",
+      "pin": "Pointe avec un code personnel.",
+      "geofenced_mobile": "Pointe depuis son téléphone, uniquement dans la zone de la succursale."
+    },
+    "fields": {
+      "fullName": "Nom complet",
+      "nationalId": "Numéro d'identité",
+      "dateOfBirth": "Date de naissance",
+      "gender": "Sexe",
+      "nationality": "Nationalité",
+      "photoUrl": "Lien de la photo",
+      "branch": "Succursale",
+      "hireDate": "Date d'embauche",
+      "attendanceMethod": "Mode de pointage",
+      "baseSalary": "Salaire de base",
+      "currency": "Devise",
+      "socialSecurity": "Sécurité sociale",
+      "bankName": "Banque",
+      "iban": "IBAN",
+      "terminationDate": "Dernier jour travaillé",
+      "code": "Matricule",
+      "position": "Poste",
+      "createdAt": "Ajouté le",
+      "department": "Service"
+    },
+    "form": {
+      "newTitle": "Nouvel employé",
+      "editTitle": "Modifier {{name}}",
+      "newDescription": "Le matricule est attribué automatiquement.",
+      "editDescription": "Seules vos modifications sont enregistrées.",
+      "create": "Ajouter l'employé",
+      "save": "Enregistrer",
+      "created": "{{name}} ajouté avec le matricule {{code}}.",
+      "updated": "{{name}} mis à jour.",
+      "sections": {
+        "personal": "Personnel",
+        "work": "Travail",
+        "pay": "Salaire et banque"
+      },
+      "nationalIdHint": "Doit être unique.",
+      "notSaid": "Non renseigné",
+      "nationalityPlaceholder": "Choisir un pays",
+      "noMatches": "Aucun résultat",
+      "photoHint": "Facultatif — un lien vers une photo.",
+      "branchMoveHint": "Changer de succursale demande l'accès à la nouvelle.",
+      "branchPlaceholder": "Choisir une succursale",
+      "salaryHint": "Vide = 0. Jusqu'à 4 décimales.",
+      "currencyHint": "Vide = la devise de la succursale ({{currency}}).",
+      "branchCurrency": "Devise de la succursale",
+      "socialOn": "Affilié à la sécurité sociale.",
+      "socialOff": "Non affilié à la sécurité sociale.",
+      "ibanHint": "Les espaces ne gênent pas — on vérifie pendant la saisie.",
+      "errors": {
+        "nameRequired": "Saisissez le nom complet.",
+        "nationalIdRequired": "Saisissez le numéro d'identité.",
+        "hireDateRequired": "Saisissez la date d'embauche.",
+        "branchRequired": "Choisissez une succursale.",
+        "tooLong": "C'est trop long.",
+        "dateInvalid": "Saisissez une date valide.",
+        "birthAfterHire": "La date de naissance doit précéder l'embauche.",
+        "ibanInvalid": "Cet IBAN n'est pas valide. Vérifiez lettres et chiffres.",
+        "salaryInvalid": "Saisissez un nombre ≥ 0 (4 décimales max.).",
+        "urlInvalid": "Saisissez un lien commençant par http:// ou https://."
+      },
+      "positionHint": "L'intitulé de poste de la liste des postes.",
+      "noPosition": "Aucun poste",
+      "noPositionsYet": "Aucun poste pour l’instant — ajoutez-les d’abord dans Postes."
+    },
+    "statusDialog": {
+      "active": {
+        "title": "Remettre {{name}} en poste ?",
+        "description": "Il apparaîtra de nouveau en poste. Le dernier jour travaillé est effacé.",
+        "confirm": "Remettre en poste"
+      },
+      "on_leave": {
+        "title": "Mettre {{name}} en congé ?",
+        "description": "Il reste dans l'équipe ; vous pouvez le remettre en poste à tout moment.",
+        "confirm": "En congé"
+      },
+      "suspended": {
+        "title": "Suspendre {{name}} ?",
+        "description": "Il reste dans l'équipe mais est marqué suspendu.",
+        "confirm": "Suspendre"
+      },
+      "terminated": {
+        "title": "Mettre fin au contrat de {{name}} ?",
+        "description": "Son dossier et son historique sont conservés.",
+        "confirm": "Mettre fin",
+        "hint": "Pas avant la date d'embauche ({{date}}).",
+        "problem": {
+          "invalid": "Saisissez une date valide.",
+          "beforeHire": "Le dernier jour ne peut pas précéder l'embauche."
+        }
+      },
+      "saved": "{{name}} est maintenant : {{status}}."
+    },
+    "attendanceDialog": {
+      "title": "Comment {{name}} pointe-t-il ?",
+      "description": "Le changement s'applique tout de suite.",
+      "saved": "Mode de pointage : {{method}}."
+    },
+    "actions": {
+      "backToWork": "Remettre en poste",
+      "onLeave": "En congé",
+      "suspend": "Suspendre",
+      "terminate": "Mettre fin au contrat",
+      "edit": "Modifier",
+      "attendance": "Pointage",
+      "statusFor": "Changer le statut de {{name}}"
+    },
+    "profile": {
+      "back": "Employés",
+      "tabsLabel": "Sections de l'employé",
+      "tabs": {
+        "overview": "Aperçu",
+        "personal": "Personnel",
+        "pay": "Salaire et banque"
+      },
+      "terminatedTitle": "Parti le {{date}}",
+      "terminatedDescription": "Son dossier et son historique sont conservés.",
+      "suspendedTitle": "Cet employé est suspendu.",
+      "onLeaveTitle": "Cet employé est en congé.",
+      "work": {
+        "title": "Travail",
+        "description": "Où et depuis quand."
+      },
+      "positionNone": "—",
+      "personal": {
+        "title": "Données personnelles",
+        "description": "Qui est cet employé."
+      },
+      "pay": {
+        "title": "Salaire et banque",
+        "description": "Le salaire et où il est versé."
+      },
+      "yes": "Oui",
+      "no": "Non"
+    },
+    "picker": {
+      "placeholder": "Rechercher un employé",
+      "searching": "Recherche…",
+      "noMatches": "Aucun employé ne correspond."
+    },
+    "user": {
+      "title": "Compte de connexion",
+      "none": "Lié à aucun utilisateur.",
+      "notActive": "Cet utilisateur ne peut pas se connecter pour l'instant (inactif).",
+      "whyTitle": "Liez un utilisateur pour que cette personne puisse pointer",
+      "whyDescription": "Le pointage et ses propres écrans (horaires, congés, bulletins) demandent un compte de connexion lié.",
+      "link": "Lier un utilisateur",
+      "change": "Changer",
+      "unlink": "Délier",
+      "cancel": "Annuler",
+      "noUserAccess": "Il faut l'accès aux utilisateurs pour en choisir un.",
+      "linkTitle": "Lier un compte de connexion",
+      "linkDescription": "L'utilisateur avec lequel {{name}} se connecte.",
+      "pick": "Utilisateur",
+      "pickHint": "Un utilisateur appartient à un seul employé.",
+      "pickPlaceholder": "Rechercher par nom, identifiant ou e-mail",
+      "noUsers": "Aucun utilisateur ne correspond.",
+      "linked": "{{name}} est maintenant lié à un utilisateur.",
+      "openOther": "Ouvrir l'employé lié",
+      "unlinkTitle": "Délier {{user}} ?",
+      "unlinkDescription": "Cette personne ne pourra plus pointer tant qu'un autre utilisateur n'est pas lié.",
+      "unlinked": "{{name}} n'est plus lié à un utilisateur.",
+      "statuses": {
+        "active": "Actif",
+        "suspended": "Suspendu",
+        "terminated": "Terminé"
+      }
+    }
+  },
+  "departments": {
+    "title": "Services",
+    "description": "L'organisation du restaurant : cuisine, salle, réserves…",
+    "new": "Nouveau service",
+    "search": "Rechercher des services",
+    "noMatches": "Aucun service ne correspond.",
+    "wholeRestaurant": "Tout le restaurant",
+    "allBranches": "Toutes les succursales",
+    "expand": "Afficher les services sous {{name}}",
+    "collapse": "Masquer les services sous {{name}}",
+    "empty": {
+      "title": "Aucun service pour l'instant",
+      "description": "Ajoutez les services principaux, puis ceux qui en dépendent."
+    },
+    "fields": {
+      "name": "Nom",
+      "branch": "Succursale",
+      "parent": "Rattaché à",
+      "manager": "Responsable"
+    },
+    "actions": {
+      "for": "Actions pour {{name}}",
+      "addChild": "Ajouter un service rattaché",
+      "edit": "Modifier"
+    },
+    "form": {
+      "newTitle": "Nouveau service",
+      "editTitle": "Modifier le service",
+      "description": "Un service de tout le restaurant ou d'une succursale.",
+      "namePlaceholder": "p. ex. Cuisine",
+      "nameRequired": "Saisissez un nom.",
+      "branchHint": "Un service rattaché reste dans la même succursale que son parent.",
+      "parentHint": "Laissez vide pour un service principal.",
+      "topLevel": "Aucun (service principal)",
+      "managerHint": "Facultatif — l'employé qui le dirige.",
+      "clearManager": "Retirer le responsable",
+      "create": "Ajouter le service",
+      "save": "Enregistrer",
+      "created": "Service « {{name}} » ajouté.",
+      "updated": "Service « {{name}} » enregistré."
+    }
+  },
+  "positions": {
+    "title": "Postes",
+    "description": "Intitulés de poste et qui dépend de qui.",
+    "new": "Nouveau poste",
+    "search": "Rechercher des postes",
+    "noMatches": "Aucun poste ne correspond.",
+    "showStopped": "Afficher les postes arrêtés",
+    "viewLabel": "Affichage",
+    "views": {
+      "list": "Postes",
+      "chart": "Organigramme"
+    },
+    "top": "Tout en haut",
+    "reportsToLine": "Rattaché à {{title}}",
+    "active": "Actif",
+    "stopped": "Arrêté",
+    "gradeBadge": "Niveau {{grade}}",
+    "empty": {
+      "title": "Aucun poste pour l'instant",
+      "description": "Ajoutez des postes comme Propriétaire, Directeur de succursale, Chef."
+    },
+    "fields": {
+      "title": "Intitulé",
+      "reportsTo": "Rattaché à",
+      "department": "Service",
+      "grade": "Niveau",
+      "status": "Statut"
+    },
+    "actions": {
+      "for": "Actions pour {{title}}",
+      "edit": "Modifier",
+      "addUnder": "Ajouter un poste rattaché",
+      "stop": "Arrêter",
+      "activate": "Réactiver"
+    },
+    "form": {
+      "newTitle": "Nouveau poste",
+      "editTitle": "Modifier le poste",
+      "description": "Un intitulé de poste et sa place dans l'organigramme.",
+      "titlePlaceholder": "p. ex. Chef de cuisine",
+      "titleRequired": "Saisissez l'intitulé.",
+      "reportsToHint": "Postes actifs seulement ; jamais un poste en dessous.",
+      "top": "Personne (tout en haut)",
+      "noDepartment": "Aucun service",
+      "gradeHint": "Facultatif, de 0 à {{max}} — plus petit = plus élevé.",
+      "gradeInvalid": "Saisissez un entier de 0 à 99.",
+      "create": "Ajouter le poste",
+      "save": "Enregistrer",
+      "created": "Poste « {{title}} » ajouté.",
+      "updated": "Poste « {{title}} » enregistré."
+    },
+    "status": {
+      "cancel": "Annuler",
+      "stop": {
+        "title": "Arrêter « {{title}} » ?",
+        "description": "Il ne peut plus être attribué ; il reste dans l'historique.",
+        "confirm": "Arrêter",
+        "success": "« {{title}} » arrêté."
+      },
+      "activate": {
+        "title": "Réactiver « {{title}} » ?",
+        "description": "Il peut de nouveau être attribué.",
+        "confirm": "Réactiver",
+        "success": "« {{title}} » est de nouveau actif."
+      },
+      "inUse": {
+        "title": "Encore utilisé — déplacez-les d'abord",
+        "employees_one": "{{count}} employé actif",
+        "employees_other": "{{count}} employés actifs",
+        "children_one": "{{count}} poste rattaché",
+        "children_other": "{{count}} postes rattachés"
+      }
+    },
+    "chart": {
+      "branch": "Succursale",
+      "allBranches": "Toutes les succursales",
+      "vacant": "Vacant",
+      "empty": "Aucun poste à afficher.",
+      "expand": "Afficher les postes sous {{title}}",
+      "collapse": "Masquer les postes sous {{title}}"
+    }
+  }
+}

@@ -97,3 +97,38 @@ export const RightToLeft: Story = {
     </div>
   ),
 };
+
+/*
+ * A chart of accounts: › folds a branch.
+ * Level 2 and deeper start folded.
+ */
+const ACCOUNTS: [string, string | null, string][] = [
+  ["1", null, "1 · Assets"],
+  ["11", "1", "11 · Current assets"],
+  ["1101", "11", "1101 · Cash"],
+  ["1102", "11", "1102 · Bank"],
+  ["2", null, "2 · Liabilities"],
+  ["21", "2", "21 · Current liabilities"],
+  ["2101", "21", "2101 · Suppliers"],
+];
+
+export const Collapsible: Story = {
+  args: {
+    "aria-label": "Chart of accounts",
+    nodes: ACCOUNTS.map(([id, parentId, title]) => ({
+      id,
+      parentId,
+      content: <p className="type-body-sm font-semibold text-fg">{title}</p>,
+    })),
+    collapsible: {
+      defaultExpandedDepth: 1,
+      expandLabel: (node) => `Show accounts under ${node.id}`,
+      collapseLabel: (node) => `Hide accounts under ${node.id}`,
+    },
+  },
+  render: (args) => (
+    <div className="max-w-xl">
+      <TreeList {...args} />
+    </div>
+  ),
+};

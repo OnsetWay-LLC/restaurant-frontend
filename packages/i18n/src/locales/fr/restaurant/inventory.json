@@ -74,7 +74,8 @@
       "costing": "Méthode de valorisation",
       "status": "Statut",
       "createdAt": "Créé le",
-      "updatedAt": "Dernière mise à jour"
+      "updatedAt": "Dernière mise à jour",
+      "storageKind": "Type de stockage"
     },
     "form": {
       "createTitle": "Nouvel entrepôt",
@@ -117,6 +118,43 @@
       "confirm": "Dégeler",
       "success": "{{name}} est de nouveau actif.",
       "reasonWas": "Gelé pour : {{reason}}"
+    },
+    "storage": {
+      "general": {
+        "label": "Général",
+        "description": "Produits secs à température ambiante."
+      },
+      "cold_storage": {
+        "label": "Chambre froide",
+        "description": "Réfrigéré : produits laitiers, légumes, viande."
+      },
+      "freezer": {
+        "label": "Congélateur",
+        "description": "Produits surgelés."
+      },
+      "kitchen_prep": {
+        "label": "Préparation cuisine",
+        "description": "Stock gardé en cuisine pour le service du jour."
+      },
+      "in_transit": {
+        "label": "Marchandises en transit",
+        "description": "Stock en route entre entrepôts."
+      },
+      "scrap": {
+        "label": "Rebut",
+        "description": "Stock abîmé retiré de l'usage."
+      }
+    },
+    "system": {
+      "badge": "Système",
+      "inTransit": {
+        "title": "Entrepôt système : marchandises en transit",
+        "description": "Contient le stock sorti d'un entrepôt et pas encore arrivé dans l'autre. Il est géré par les transferts : impossible de le modifier, de le geler ou d'y saisir des mouvements."
+      },
+      "scrap": {
+        "title": "Entrepôt système : rebut",
+        "description": "Contient le stock abîmé retiré de l'usage. Il est géré par le système : impossible de le modifier, de le geler ou d'y saisir des mouvements."
+      }
     }
   },
   "detail": {
@@ -125,7 +163,9 @@
     "tabs": {
       "overview": "Vue d'ensemble",
       "stock": "Stock",
-      "links": "Approvisionnement"
+      "links": "Approvisionnement",
+      "shelves": "Étagères",
+      "shelfStock": "Stock par étagère"
     },
     "frozen": {
       "title": "Gelé {{time}}",
@@ -214,8 +254,8 @@
       "description": "Stock dans vos entrepôts",
       "total": "Total en stock",
       "perWarehouse_one": "Dans {{count}} entrepôt",
-      "perWarehouse_other": "Dans {{count}} entrepôts",
       "perWarehouse_many": "Dans {{count}} entrepôts",
+      "perWarehouse_other": "Dans {{count}} entrepôts",
       "noStock": "Dans aucun entrepôt actuellement"
     }
   },
@@ -257,7 +297,9 @@
       "type": "Type",
       "item": "Article",
       "warehouse": "Entrepôt",
-      "qty": "Quantité"
+      "qty": "Quantité",
+      "batch": "Lot",
+      "cost": "Coût"
     },
     "filters": {
       "type": "Type de mouvement",
@@ -265,7 +307,9 @@
       "item": "Article",
       "warehouse": "Entrepôt",
       "from": "Du",
-      "to": "Au"
+      "to": "Au",
+      "batchOnly": "Lot {{batch}} uniquement",
+      "allBatches": "Tous les lots"
     },
     "empty": {
       "title": "Aucun mouvement pour l'instant",
@@ -304,8 +348,8 @@
       "qtyHintWhole": "Nombres entiers uniquement pour cette unité.",
       "qtyHintDecimals_zero": "Nombres entiers uniquement pour cette unité.",
       "qtyHintDecimals_one": "Jusqu'à {{count}} décimale.",
-      "qtyHintDecimals_other": "Jusqu'à {{count}} décimales.",
       "qtyHintDecimals_many": "Jusqu'à {{count}} décimales.",
+      "qtyHintDecimals_other": "Jusqu'à {{count}} décimales.",
       "unit": "Unité",
       "unitPlaceholder": "Choisir une unité",
       "unitBase": "{{name}} (unité de base)",
@@ -327,9 +371,118 @@
         "wholeOnly": "Cette unité n'accepte que des nombres entiers.",
         "tooManyDecimals_zero": "Cette unité n'accepte que des nombres entiers.",
         "tooManyDecimals_one": "Utilisez au plus {{count}} décimale pour cette unité.",
+        "tooManyDecimals_many": "Utilisez au plus {{count}} décimales pour cette unité.",
         "tooManyDecimals_other": "Utilisez au plus {{count}} décimales pour cette unité.",
-        "tooManyDecimals_many": "Utilisez au plus {{count}} décimales pour cette unité."
+        "tooLong": "C'est trop long.",
+        "batchNoRequired": "Saisissez un numéro de lot.",
+        "expiryRequired": "Saisissez la date de péremption.",
+        "expiryInvalid": "Saisissez une date valide.",
+        "expiryPast": "La péremption ne peut pas être avant aujourd'hui.",
+        "batchRequired": "Choisissez un lot.",
+        "costRequired": "Saisissez le prix unitaire.",
+        "costInvalid": "Saisissez un nombre (4 décimales max.).",
+        "costPositive": "Le prix doit être supérieur à zéro.",
+        "overrideNotAllowed": "Vous ne pouvez pas sauter le lot dont c'est le tour. Utilisez « Automatique » ou choisissez ce lot.",
+        "reasonRequired": "Indiquez une raison (au moins 3 lettres).",
+        "locationRequired": "Choisissez l'étagère où va le stock.",
+        "noShelves": "Cet entrepôt n'a pas encore d'étagères.",
+        "supplierRequired": "Choisissez le fournisseur."
+      },
+      "note": "Note",
+      "noteHint": "Facultatif — par ex. le fournisseur ou la raison.",
+      "reason": "Raison",
+      "reasonHint": "Obligatoire : pourquoi ce lot plutôt que celui dont c'est le tour.",
+      "shelf": {
+        "label": "Étagère",
+        "placeholder": "Choisissez une étagère",
+        "all": "Toutes les étagères (expiration la plus proche d'abord)",
+        "inHint": "Où le stock est rangé.",
+        "outHint": "Laissez « toutes les étagères » pour prendre l'expiration la plus proche où qu'elle soit.",
+        "defaultHint": "L'étagère par défaut de cet article ici est {{code}}.",
+        "defaultOption": "{{name}} (par défaut)",
+        "noneTitle": "Cet entrepôt n'a pas d'étagères",
+        "noneDescription": "Le stock ne peut pas entrer tant que l'entrepôt n'a pas au moins une étagère.",
+        "addShelves": "Ajouter des étagères"
+      },
+      "source": {
+        "label": "D'où vient le stock ?",
+        "supplier": "D'un fournisseur",
+        "supplierHint": "Un achat : le compte du fournisseur est crédité.",
+        "opening": "Stock initial",
+        "openingHint": "Stock que vous aviez déjà, saisi pour la première fois.",
+        "supplierField": "Fournisseur"
       }
+    },
+    "reasonLine": "Note : {{reason}}",
+    "costLine": "Valeur {{total}} {{currency}}",
+    "unitCostLine": "{{cost}} par {{unit}}",
+    "batchUnknown": "Lot",
+    "batch": {
+      "title": "Lot",
+      "modes": {
+        "auto": "Automatique (péremption la plus proche)",
+        "pick": "Choisir un lot",
+        "new": "Nouveau lot"
+      },
+      "number": "Numéro de lot",
+      "numberHint": "Nous en proposons un — gardez-le ou saisissez celui de l'emballage.",
+      "newNumber": "Proposer un autre numéro",
+      "expiry": "Date de péremption",
+      "expiryHint": "Aujourd'hui ou plus tard.",
+      "expiryQuick": "Péremptions rapides",
+      "quick": {
+        "week": "+7 jours",
+        "month": "+30 jours",
+        "quarter": "+3 mois",
+        "year": "+1 an"
+      },
+      "supplierRef": "Lot du fournisseur",
+      "supplierRefHint": "Facultatif — utile en cas de rappel du fournisseur.",
+      "pick": "Lot",
+      "pickHint": "Péremption la plus proche d'abord.",
+      "pickFirst": "Choisissez d'abord l'entrepôt.",
+      "loading": "Chargement des lots…",
+      "pickPlaceholder": "Choisir un lot",
+      "none": "Aucun lot ici",
+      "fefoOption": "{{batch}} — c'est son tour",
+      "expires": "Périme le {{date}}",
+      "problem": {
+        "empty": "épuisé",
+        "expired": "périmé — à enregistrer en perte",
+        "blocked": "bloqué"
+      },
+      "override": {
+        "title": "Ce n'est pas le tour de ce lot",
+        "denied": "Vous ne pouvez pas sauter le lot dont c'est le tour",
+        "description": "Le lot {{batch}} périme avant. Expliquez pourquoi vous prenez celui-ci."
+      },
+      "autoIssue": "Pris dans le lot qui périme en premier. Les lots périmés et bloqués sont ignorés.",
+      "autoRemove": "Pris dans le lot qui périme en premier — les périmés d'abord. Les lots bloqués sont ignorés.",
+      "noneAvailable": "Aucun lot ne peut sortir ici",
+      "noneAvailableHint": "Le reste est périmé ou bloqué. Enregistrez les lots périmés en perte, ou débloquez-en un.",
+      "splitTitle": "Comment ce sera pris",
+      "first": "son tour",
+      "short": "{{qty}} de plus que ce que contiennent ces lots."
+    },
+    "cost": {
+      "unitCost": "Prix par {{unit}}",
+      "receiveHint": "Ce que vous avez payé pour une unité, telle que saisie plus haut.",
+      "adjustHint": "Facultatif — vide = coût moyen actuel.",
+      "total": "Total",
+      "unitCostGeneric": "Prix unitaire"
+    },
+    "result": {
+      "title": "Mouvement enregistré",
+      "description": "Voici exactement où il est allé.",
+      "split_one": "Pris dans {{count}} lot",
+      "split_other": "Réparti sur {{count}} lots",
+      "batch": "Lot",
+      "oldStock": "Ancien stock (sans lot)",
+      "value": "Valeur",
+      "another": "En saisir un autre",
+      "done": "Terminé",
+      "shelf": "Étagère {{shelf}}",
+      "entry": "Écriture comptable"
     }
   },
   "items": {
@@ -384,7 +537,8 @@
       "onHand": "En stock",
       "batches": "Lots et péremption",
       "createdAt": "Créé le",
-      "updatedAt": "Mis à jour le"
+      "updatedAt": "Mis à jour le",
+      "allowNegative": "Autoriser le stock négatif"
     },
     "scope": {
       "restaurant": {
@@ -411,7 +565,7 @@
       "baseUnitPlaceholder": "Choisir une unité",
       "baseUnitTip": "Choisissez la plus petite unité dans laquelle vous le comptez ou le pesez : kg pour la farine, L pour l'huile, pièce pour les œufs. Les boîtes et cartons s'ajoutent ensuite dans l'onglet Unités de l'article.",
       "branchPlaceholder": "Choisir un établissement",
-      "costingFixed": "La méthode de valorisation ne pourra pas être modifiée plus tard.",
+      "costingFixed": "Modifiable plus tard dans l'onglet « Valeur » de l'article — pour les nouveaux mouvements seulement.",
       "fixedTitle": "Unité de base : {{unit}} · {{scope}}",
       "fixedDescription": "L'unité de base se change depuis l'onglet Unités. Le lieu d'utilisation et la méthode de valorisation restent inchangés.",
       "noUnits": {
@@ -426,7 +580,9 @@
         "tooLong": "Le texte est trop long.",
         "branchRequired": "Choisissez l'établissement.",
         "baseUnitRequired": "Choisissez l'unité de base."
-      }
+      },
+      "negativeOn": "Cet article peut passer sous zéro — seulement si les réglages du stock l'autorisent aussi.",
+      "negativeOff": "Impossible de sortir plus que ce que vous avez."
     },
     "archive": {
       "title": "Archiver {{name}} ?",
@@ -453,7 +609,11 @@
         "overview": "Aperçu",
         "stock": "Stock",
         "movements": "Mouvements",
-        "units": "Unités"
+        "units": "Unités",
+        "batches": "Lots",
+        "value": "Valeur",
+        "shelves": "Étagères",
+        "reorder": "Réapprovisionnement"
       },
       "baseBadge": "Unité de base : {{unit}}",
       "archivedTitle": "Cet article est archivé",
@@ -467,7 +627,9 @@
         "description": "Ce qu'est cet article et comment son stock est tenu.",
         "baseUnitValue": "{{unit}} — tous les stocks sont tenus dans cette unité",
         "batchesOn": "Suivis",
-        "batchesOff": "Pas encore suivis"
+        "batchesOff": "Pas encore suivis",
+        "negativeOn": "Autorisé (si les réglages du stock l'autorisent aussi)",
+        "negativeOff": "Non autorisé"
       }
     },
     "steps": {
@@ -482,6 +644,1163 @@
       "receiveAction": "Réceptionner du stock",
       "done": "Fait :",
       "todo": "À faire :"
+    },
+    "batches": {
+      "intro": "Ce qu'il reste de chaque livraison, péremption la plus proche d'abord — c'est l'ordre de sortie.",
+      "emptyTitle": "Aucun lot",
+      "emptyDescription": "Enregistrez une livraison de cet article pour créer son premier lot.",
+      "all": "Ouvrir dans les lots"
+    },
+    "value": {
+      "total": "Valeur du stock",
+      "average": "Coût moyen par {{unit}}",
+      "averageLine": "moy. {{cost}} {{currency}} / {{unit}}",
+      "change": "Modifier",
+      "howTitle": {
+        "weighted_average": "Moyenne pondérée",
+        "fifo": "Premier entré, premier sorti"
+      },
+      "how": {
+        "weighted_average": "Chaque unité vaut le coût moyen de votre stock. Chaque livraison fait bouger la moyenne.",
+        "fifo": "Chaque lot garde son prix. Ce qui sort est valorisé au prix de son lot."
+      },
+      "empty": "Pas encore de stock à valoriser.",
+      "unitCost": "Coût par {{unit}}",
+      "value": "Valeur",
+      "atAverage": "au coût moyen",
+      "changeTitle": "Changer la valorisation de {{name}} ?",
+      "changeDescription": "Choisissez la méthode de coût de cet article.",
+      "changeConfirm": "Changer la méthode",
+      "changed": "Méthode de coût changée en {{method}}.",
+      "currentOption": "{{method}} (actuelle)",
+      "futureOnly": "S'applique aux prochains mouvements seulement. Les coûts passés ne changent jamais."
+    }
+  },
+  "batches": {
+    "title": "Lots et péremption",
+    "description": "Chaque livraison est un lot. Péremption la plus proche d'abord — c'est l'ordre de sortie.",
+    "alertSettings": "Réglages d'alerte",
+    "alertWindow_one": "« Bientôt périmé » veut dire dans {{count}} jour.",
+    "alertWindow_other": "« Bientôt périmé » veut dire dans {{count}} jours.",
+    "status": {
+      "active": "Bon",
+      "near_expiry": "Bientôt périmé",
+      "expired": "Périmé",
+      "depleted": "Épuisé",
+      "blocked": "Bloqué"
+    },
+    "expiry": {
+      "today": "Périme aujourd'hui",
+      "inDays_one": "dans {{count}} jour",
+      "inDays_other": "dans {{count}} jours",
+      "daysAgo_one": "périmé depuis {{count}} jour",
+      "daysAgo_other": "périmé depuis {{count}} jours"
+    },
+    "columns": {
+      "batch": "Lot",
+      "item": "Article",
+      "warehouse": "Entrepôt",
+      "expiry": "Péremption",
+      "qty": "Reste",
+      "status": "État"
+    },
+    "ofReceived": "sur {{qty}} reçus",
+    "filters": {
+      "status": "État du lot",
+      "allStatuses": "Tous",
+      "item": "Article",
+      "warehouse": "Entrepôt",
+      "within": "Périme dans",
+      "anyTime": "N'importe quand",
+      "withinDays_one": "{{count}} jour",
+      "withinDays_other": "{{count}} jours",
+      "includeDepleted": "Afficher les épuisés"
+    },
+    "empty": {
+      "title": "Pas encore de lots",
+      "description": "Chaque livraison enregistrée crée un lot avec sa date de péremption."
+    },
+    "supplierRefShort": "Fournisseur : {{ref}}",
+    "detail": {
+      "back": "Lots",
+      "tabsLabel": "Sections du lot",
+      "tabs": {
+        "overview": "Aperçu",
+        "warehouses": "Entrepôts",
+        "movements": "Mouvements",
+        "transfers": "Transferts"
+      },
+      "blockedTitle": "Ce lot est bloqué",
+      "blockedReason": "Raison : {{reason}}",
+      "blockedAt": "depuis {{when}}",
+      "expiredTitle": "Ce lot est périmé",
+      "expiredDescription": "Il ne peut plus sortir. Enregistrez le reste en perte.",
+      "nearTitle_one": "Périme dans {{count}} jour",
+      "nearTitle_other": "Périme dans {{count}} jours",
+      "nearDescription": "Il sort en premier. À utiliser bientôt.",
+      "info": {
+        "title": "Détails",
+        "description": "D'où vient ce lot."
+      }
+    },
+    "actions": {
+      "waste": "Enregistrer en perte",
+      "block": "Bloquer",
+      "unblock": "Débloquer"
+    },
+    "fields": {
+      "onHand": "Reste",
+      "received": "Reçu",
+      "expiry": "Péremption",
+      "unitCost": "Coût par {{unit}}",
+      "batchNo": "Numéro de lot",
+      "supplierRef": "Lot du fournisseur",
+      "receivedAt": "Reçu le",
+      "source": "Origine"
+    },
+    "source": {
+      "receive": "Une livraison",
+      "adjustment": "Une correction de stock"
+    },
+    "block": {
+      "title": "Bloquer le lot {{batch}} ?",
+      "description": "Rien n'y sera pris automatiquement tant qu'il est bloqué. Il reste possible de l'enregistrer en perte.",
+      "confirm": "Bloquer le lot",
+      "success": "Le lot {{batch}} est bloqué.",
+      "reason": "Raison",
+      "reasonHint": "Tout le monde verra la raison (3 à 500 lettres).",
+      "quick": {
+        "quality": "Contrôle qualité",
+        "recall": "Rappel fournisseur",
+        "damaged": "Emballage abîmé"
+      }
+    },
+    "unblock": {
+      "title": "Débloquer le lot {{batch}} ?",
+      "description": "Il pourra de nouveau sortir à son tour.",
+      "confirm": "Débloquer",
+      "success": "Le lot {{batch}} peut de nouveau être utilisé.",
+      "reasonWas": "Il était bloqué pour : {{reason}}"
+    },
+    "home": {
+      "title": "Bientôt périmé",
+      "calm_one": "Rien ne périme dans le prochain {{count}} jour.",
+      "calm_other": "Rien ne périme dans les {{count}} prochains jours.",
+      "near_one": "{{count}} lot sous {{days}} jours",
+      "near_other": "{{count}} lots sous {{days}} jours",
+      "expired_one": "{{count}} périmé",
+      "expired_other": "{{count}} périmés",
+      "seeAll": "Tout voir"
+    }
+  },
+  "settings": {
+    "title": "Réglages du stock",
+    "description": "Pour tout le restaurant.",
+    "saved": "Réglages du stock enregistrés.",
+    "nearExpiry": {
+      "title": "Alerte de péremption",
+      "description": "Quand un lot apparaît comme « bientôt périmé » — en orange, et sur l'accueil.",
+      "label": "Prévenir ce nombre de jours avant",
+      "hint_one": "Un lot est « bientôt périmé » {{count}} jour avant sa date.",
+      "hint_other": "Un lot est « bientôt périmé » {{count}} jours avant sa date.",
+      "quick": "Choix rapides"
+    },
+    "negative": {
+      "title": "Autoriser le stock négatif",
+      "on": "Les articles qui l'autorisent peuvent passer sous zéro.",
+      "off": "Aucun article ne peut passer sous zéro.",
+      "bothTitle": "Les deux interrupteurs sont nécessaires",
+      "bothDescription": "Le stock passe sous zéro seulement pour les articles qui l'autorisent aussi. Ce qui passe sous zéro n'a pas de lot."
+    },
+    "updatedAt": "Dernière modification {{when}}",
+    "neverUpdated": "Valeurs par défaut utilisées.",
+    "discard": "Annuler les modifications",
+    "errors": {
+      "daysWhole": "Saisissez un nombre entier de jours.",
+      "daysMax": "3650 jours au maximum."
+    }
+  },
+  "locations": {
+    "add": "Ajouter une étagère",
+    "intro": "Chaque article de cet entrepôt se trouve sur une étagère. Les réceptions vont sur l'étagère choisie ou sur l'étagère par défaut de l'article.",
+    "showStopped_one": "Afficher {{count}} arrêtée",
+    "showStopped_other": "Afficher {{count}} arrêtées",
+    "noneWarning": {
+      "title": "Pas encore d'étagères",
+      "description": "Aucune réception ni augmentation ne peut être enregistrée ici tant qu'il n'y a pas au moins une étagère active."
+    },
+    "empty": {
+      "title": "Aucune étagère",
+      "description": "Ajoutez les étagères ou zones de cet entrepôt (ex. A-01 Légumes)."
+    },
+    "onShelf": "{{qty}} unités dessus",
+    "emptyShelf": "Vide",
+    "status": {
+      "stopped": "Arrêtée"
+    },
+    "system": {
+      "title": "Ici, les étagères sont gérées par le système",
+      "description": "C'est un entrepôt système : ses étagères ne peuvent pas être ajoutées ni modifiées."
+    },
+    "actions": {
+      "stock": "Voir le contenu",
+      "edit": "Modifier",
+      "stop": "Arrêter l'étagère",
+      "activate": "Réactiver"
+    },
+    "fields": {
+      "code": "Repère de l'étagère",
+      "name": "Nom"
+    },
+    "form": {
+      "createTitle": "Nouvelle étagère",
+      "editTitle": "Modifier l'étagère {{code}}",
+      "description": "Le repère est ce qui est écrit sur l'étagère ; le nom est celui qu'utilise l'équipe.",
+      "create": "Ajouter l'étagère",
+      "codeHint": "Lettres, chiffres, point, tiret ou tiret bas — enregistré en majuscules (A‑01).",
+      "namePlaceholder": "ex. Étagère des légumes",
+      "saved": "Étagère {{code}} enregistrée.",
+      "created": "Étagère {{code}} ajoutée.",
+      "errors": {
+        "codeRequired": "Saisissez le repère de l'étagère.",
+        "codeInvalid": "Utilisez uniquement lettres, chiffres, point, tiret ou tiret bas.",
+        "codeTaken": "{{code}} est déjà utilisé dans cet entrepôt.",
+        "nameRequired": "Saisissez le nom de l'étagère.",
+        "tooLong": "C'est trop long."
+      }
+    },
+    "stop": {
+      "title": "Arrêter l'étagère {{code}} ?",
+      "description": "Une étagère arrêtée ne reçoit plus de stock et disparaît des listes. Vous pouvez la réactiver à tout moment.",
+      "confirm": "Arrêter l'étagère",
+      "success": "Étagère {{code}} arrêtée.",
+      "hasStockTitle": "Il y a du stock sur cette étagère",
+      "hasStockDescription": "Déplacez d'abord tout vers une autre étagère, puis arrêtez-la.",
+      "defaultsNote": "Les articles qui l'utilisent comme étagère par défaut n'en auront plus ici."
+    },
+    "activate": {
+      "title": "Réactiver l'étagère {{code}} ?",
+      "description": "Elle revient tout de suite dans les listes.",
+      "confirm": "Réactiver",
+      "success": "L'étagère {{code}} est de nouveau active."
+    },
+    "unassigned": "Sans étagère",
+    "unassignedHint": "Stock d'avant les étagères. Placez-le sur une étagère pour que l'inventaire et les sorties le trouvent.",
+    "unknownShelf": "Étagère inconnue",
+    "noBatch": "Sans lot",
+    "lines_one": "{{count}} ligne",
+    "lines_other": "{{count}} lignes",
+    "putOnShelf": "Placer sur une étagère",
+    "move": "Déplacer",
+    "filters": {
+      "shelf": "Étagère",
+      "all": "Toutes les étagères",
+      "stoppedOption": "{{name}} (arrêtée)",
+      "includeZero": "Afficher les lignes vides"
+    },
+    "stockEmpty": {
+      "title": "Rien ici",
+      "description": "Aucun stock sur cette étagère."
+    },
+    "defaults": {
+      "intro": "Où cet article est rangé d'habitude dans chaque entrepôt. Une réception sans étagère y va, et le formulaire de mouvement la propose en premier.",
+      "noWarehouses": "Aucun entrepôt utilisable pour cet article.",
+      "none": "Pas d'étagère par défaut",
+      "change": "Changer",
+      "set": "Choisir l'étagère",
+      "remove": "Retirer",
+      "dialogTitle": "Étagère par défaut dans {{warehouse}}",
+      "dialogDescription": "Les réceptions de {{item}} dans cet entrepôt iront sur cette étagère si aucune n'est choisie.",
+      "saved": "Étagère par défaut enregistrée.",
+      "noShelves": "Cet entrepôt n'a pas encore d'étagère active.",
+      "addShelves": "Ajouter des étagères",
+      "shelf": "Étagère",
+      "removeTitle": "Retirer l'étagère par défaut dans {{warehouse}} ?",
+      "removeDescription": "Les réceptions ici demanderont de choisir une étagère à chaque fois.",
+      "removed": "Étagère par défaut retirée."
+    }
+  },
+  "relocation": {
+    "open": "Déplacer entre étagères",
+    "title": "Déplacer entre étagères",
+    "description": "Même entrepôt ({{warehouse}}), autre étagère. La valeur ne change pas, donc pas d'écriture comptable.",
+    "submit": "Déplacer",
+    "from": "De",
+    "to": "Vers",
+    "fromPlaceholder": "Choisissez l'étagère actuelle",
+    "toPlaceholder": "Choisissez une étagère",
+    "nothingHere": "Cet article n'a pas de stock dans cet entrepôt.",
+    "batch": "Lot",
+    "batchHint": "Automatique prend d'abord l'expiration la plus proche.",
+    "batchAuto": "Automatique (expiration la plus proche d'abord)",
+    "reasonHint": "Facultatif — ex. rangement de l'entrepôt.",
+    "preview": "{{qty}} passera de {{from}} à {{to}}.",
+    "success": "{{qty}} de {{item}} déplacé de {{from}} à {{to}}.",
+    "fewShelves": {
+      "title": "Il faut deux étagères pour déplacer",
+      "description": "Ajoutez d'abord une autre étagère à cet entrepôt."
+    },
+    "errors": {
+      "itemRequired": "Choisissez un article.",
+      "fromRequired": "Choisissez où il se trouve.",
+      "toRequired": "Choisissez la destination.",
+      "sameLocation": "Choisissez une autre étagère."
+    }
+  },
+  "vouchers": {
+    "title": "Bons de stock",
+    "description": "Plusieurs articles dans un seul document : sortie cuisine, facture d'achat, marchandise abîmée… Un brouillon ne bouge rien ; la validation fait bouger le stock et crée les écritures.",
+    "search": "Rechercher par numéro de bon ou de référence",
+    "newIn": "Nouveau bon d'entrée",
+    "newOut": "Nouveau bon de sortie",
+    "direction": {
+      "in": "Entrée",
+      "out": "Sortie"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "posted": "Validé",
+      "cancelled": "Annulé",
+      "reversed": "Contre-passé"
+    },
+    "columns": {
+      "number": "Numéro",
+      "type": "Type",
+      "warehouse": "Entrepôt",
+      "supplierRef": "Fournisseur / référence",
+      "lines": "Lignes",
+      "cost": "Coût",
+      "status": "Statut",
+      "date": "Date"
+    },
+    "filters": {
+      "direction": "Entrée ou sortie",
+      "status": "Statut du bon",
+      "allStatuses": "Tous",
+      "type": "Type",
+      "allTypes": "Tous les types",
+      "warehouse": "Entrepôt",
+      "from": "Du",
+      "to": "Au"
+    },
+    "empty": {
+      "title": "Aucun bon",
+      "in": "Les bons d'entrée (achats, stock initial, retours) apparaissent ici.",
+      "out": "Les bons de sortie (cuisine, offerts, pertes) apparaissent ici."
+    },
+    "linesCount_one": "{{count}} ligne",
+    "linesCount_other": "{{count}} lignes",
+    "systemTypes": {
+      "KITCHEN_ISSUE": "Sortie cuisine",
+      "HOSPITALITY": "Offert",
+      "SAMPLES": "Échantillons",
+      "WASTE": "Perte",
+      "DAMAGED": "Abîmé",
+      "EXPIRED": "Périmé",
+      "SHORTAGE": "Ajustement en moins",
+      "PURCHASE": "Achat fournisseur",
+      "OPENING": "Stock initial",
+      "KITCHEN_RETURN": "Retour de cuisine",
+      "SURPLUS": "Ajustement en plus"
+    },
+    "effects": {
+      "out": {
+        "issue": {
+          "label": "Sortie",
+          "description": "Consommé (cuisine, offerts, échantillons) — imputé au coût des ventes."
+        },
+        "waste": {
+          "label": "Perte",
+          "description": "Perdu, abîmé ou périmé — imputé aux pertes."
+        },
+        "adjustment": {
+          "label": "Ajustement en moins",
+          "description": "Moins que dans les livres — imputé aux écarts de stock."
+        }
+      },
+      "in": {
+        "purchase": {
+          "label": "Achat",
+          "description": "Acheté à un fournisseur — dû sur son compte. Fournisseur obligatoire."
+        },
+        "opening": {
+          "label": "Stock initial",
+          "description": "Stock que vous aviez déjà, saisi pour la première fois — contre les soldes d'ouverture."
+        },
+        "adjustment": {
+          "label": "Ajustement en plus",
+          "description": "Plus que dans les livres, ou un retour — contre les écarts de stock."
+        }
+      }
+    },
+    "fields": {
+      "type": "Type de bon",
+      "warehouse": "Entrepôt",
+      "supplier": "Fournisseur",
+      "reference": "Numéro de référence",
+      "notes": "Note",
+      "effect": "Effet",
+      "supplierRef": "Fournisseur / référence"
+    },
+    "form": {
+      "back": "Bons",
+      "editTitle": "Modifier {{number}}",
+      "newTitle": {
+        "in": "Nouveau bon d'entrée",
+        "out": "Nouveau bon de sortie"
+      },
+      "description": {
+        "in": "La marchandise entre à la validation. Achats et stock initial demandent un lot, une date d'expiration et un prix par ligne.",
+        "out": "La marchandise sort à la validation, expiration la plus proche d'abord sauf si vous choisissez un lot."
+      },
+      "pickType": "Choisissez un type",
+      "pickHeadFirst": "Choisissez d'abord le type et l'entrepôt — les lignes en dépendent.",
+      "lines_one": "{{count}} ligne",
+      "lines_other": "{{count}} lignes",
+      "total": "Total",
+      "addLine": "Ajouter une ligne",
+      "removeLine": "Supprimer la ligne {{line}}",
+      "saveDraft": "Enregistrer le brouillon",
+      "saveAndPost": "Enregistrer et valider",
+      "draftHint": "Un brouillon ne bouge aucun stock.",
+      "savedDraft": "Brouillon {{number}} enregistré.",
+      "savedNotPosted": "Le brouillon est enregistré mais pas validé. Corrigez la ligne et réessayez.",
+      "notDraft": "Seuls les brouillons sont modifiables.",
+      "openVoucher": "Ouvrir le bon",
+      "noSupplierAccess": "Choisir un fournisseur demande l'accès aux fournisseurs.",
+      "referenceHint": "ex. le numéro de facture du fournisseur.",
+      "batchMode": "Lot",
+      "existingBatch": "Lot existant",
+      "newBatch": "Nouveau lot",
+      "batch": "Lot",
+      "batchAutoHint": "Automatique prend d'abord l'expiration la plus proche.",
+      "pickBatch": "Choisissez un lot",
+      "batchNo": "Numéro de lot",
+      "newBatchNo": "Proposer un autre numéro",
+      "expiry": "Date d'expiration",
+      "costOptional": "Facultatif — sans prix, le coût moyen est utilisé.",
+      "lineNote": "Note de ligne",
+      "errors": {
+        "typeRequired": "Choisissez le type de bon.",
+        "warehouseRequired": "Choisissez l'entrepôt.",
+        "supplierRequired": "Choisissez le fournisseur.",
+        "linesRequired": "Ajoutez au moins une ligne.",
+        "tooManyLines": "200 lignes au maximum.",
+        "tooLong": "C'est trop long.",
+        "itemRequired": "Choisissez un article.",
+        "qtyRequired": "Saisissez la quantité.",
+        "qtyInvalid": "Saisissez un nombre avec 4 décimales au plus.",
+        "qtyPositive": "La quantité doit être supérieure à zéro.",
+        "unitRequired": "Choisissez l'unité.",
+        "batchNoRequired": "Saisissez le numéro de lot.",
+        "expiryRequired": "Saisissez la date d'expiration.",
+        "expiryInvalid": "Saisissez une date valide.",
+        "batchRequired": "Choisissez le lot.",
+        "costInvalid": "Saisissez un prix avec 4 décimales au plus.",
+        "costPositive": "Le prix doit être supérieur à zéro.",
+        "costRequired": "Saisissez le prix."
+      }
+    },
+    "actions": {
+      "edit": "Modifier",
+      "reason": "Motif",
+      "reasonHint": "Au moins 3 caractères.",
+      "post": {
+        "button": "Valider",
+        "title": "Valider {{number}} ?",
+        "description": {
+          "in": "La marchandise entre maintenant et chaque ligne reçoit son écriture. Si une ligne échoue, rien n'est validé.",
+          "out": "La marchandise sort maintenant et chaque ligne reçoit son écriture. Si une ligne échoue, rien n'est validé."
+        },
+        "confirm": "Valider",
+        "success": "{{number}} validé."
+      },
+      "cancel": {
+        "button": "Annuler le bon",
+        "title": "Annuler {{number}} ?",
+        "description": {
+          "in": "Le brouillon est fermé. Rien n'a bougé, rien ne change.",
+          "out": "Le brouillon est fermé. Rien n'a bougé, rien ne change."
+        },
+        "confirm": "Annuler le bon",
+        "success": "{{number}} annulé."
+      },
+      "reverse": {
+        "button": "Contre-passer",
+        "title": "Contre-passer {{number}} ?",
+        "description": {
+          "in": "Chaque ligne ressort du stock avec une écriture inverse. Le bon reste, marqué contre-passé.",
+          "out": "Chaque ligne revient en stock avec une écriture inverse. Le bon reste, marqué contre-passé."
+        },
+        "confirm": "Contre-passer",
+        "success": "{{number}} contre-passé.",
+        "inWarning": "Échoue si une partie de ce stock a déjà été utilisée."
+      }
+    },
+    "lineError": "Ligne {{line}} : {{message}}",
+    "detail": {
+      "back": "Bons",
+      "tabsLabel": "Sections du bon",
+      "tabs": {
+        "lines": "Lignes"
+      },
+      "costAfterPost": "Après validation",
+      "draftTitle": "Brouillon — rien n'a encore bougé",
+      "draftDescription": "Le stock et les comptes ne changent qu'à la validation.",
+      "cancelledTitle": "Annulé {{date}}",
+      "reversedTitle": "Contre-passé {{date}}",
+      "batch": "Lot",
+      "newBatch": "nouveau",
+      "unitCost": "{{cost}} l'unité"
+    }
+  },
+  "voucherTypes": {
+    "title": "Types de bons",
+    "description": "La liste proposée sur un bon. Chaque type a un effet qui décide de ce qui arrive au stock et à la comptabilité.",
+    "add": "Nouveau type",
+    "showStopped_one": "Afficher {{count}} arrêté",
+    "showStopped_other": "Afficher {{count}} arrêtés",
+    "readyMade": "Prédéfini",
+    "stopped": "{{name}} arrêté.",
+    "activated": "{{name}} est de nouveau actif.",
+    "status": {
+      "stopped": "Arrêté"
+    },
+    "empty": {
+      "title": "Aucun type ici",
+      "description": "Ajoutez un type, ex. « Repas du personnel » comme sortie."
+    },
+    "actions": {
+      "edit": "Modifier",
+      "stop": "Arrêter",
+      "activate": "Réactiver"
+    },
+    "fields": {
+      "name": "Nom",
+      "direction": "Sens",
+      "effect": "Effet",
+      "order": "Ordre dans la liste"
+    },
+    "directionHint": {
+      "in": "Ajoute du stock.",
+      "out": "Retire du stock."
+    },
+    "form": {
+      "createTitle": "Nouveau type de bon",
+      "editTitle": "Modifier {{name}}",
+      "description": "Choisissez ce que fait le type. Le sens ne pourra plus changer.",
+      "create": "Ajouter le type",
+      "namePlaceholder": "ex. Repas du personnel",
+      "orderHint": "Les petits nombres viennent en premier.",
+      "effectLockedSystem": "L'effet d'un type prédéfini ne peut pas changer.",
+      "effectLockedUsed": "Ce type a déjà servi, son effet ne peut plus changer.",
+      "saved": "{{name}} enregistré.",
+      "created": "{{name}} ajouté.",
+      "errors": {
+        "nameRequired": "Saisissez le nom.",
+        "tooLong": "C'est trop long.",
+        "effectRequired": "Choisissez ce que fait le type.",
+        "sortInvalid": "Saisissez un nombre entier, 0 ou plus."
+      }
+    }
+  },
+  "counts": {
+    "title": "Inventaires",
+    "description": "Comptez ce qui est vraiment en rayon et passez les écarts.",
+    "new": "Nouvel inventaire",
+    "shelfOnly": "Étagère",
+    "progressLabel": "{{counted}} lignes comptées sur {{total}}",
+    "status": {
+      "open": "En cours",
+      "posted": "Validé",
+      "cancelled": "Annulé"
+    },
+    "type": {
+      "full": {
+        "label": "Inventaire complet",
+        "description": "Tout l'entrepôt. Il est gelé — rien n'entre ni ne sort — jusqu'à la validation ou l'annulation."
+      },
+      "spot": {
+        "label": "Inventaire tournant",
+        "description": "Une étagère et/ou quelques articles. Le travail continue normalement."
+      }
+    },
+    "columns": {
+      "number": "Inventaire",
+      "warehouse": "Entrepôt",
+      "type": "Type",
+      "progress": "Avancement",
+      "variance": "Valeur des écarts",
+      "status": "Statut",
+      "date": "Ouvert le"
+    },
+    "filters": {
+      "status": "Statut",
+      "allStatuses": "Tous",
+      "warehouse": "Entrepôt",
+      "type": "Type",
+      "allTypes": "Tous les types"
+    },
+    "empty": {
+      "title": "Aucun inventaire pour l'instant",
+      "description": "Ouvrez un inventaire, saisissez ce que vous trouvez, puis validez-le pour corriger les stocks."
+    },
+    "form": {
+      "title": "Nouvel inventaire",
+      "description": "La feuille liste chaque article, étagère et lot en stock, prêts à compter.",
+      "warehouse": "Entrepôt",
+      "warehousePlaceholder": "Choisir un entrepôt",
+      "type": "Type d'inventaire",
+      "freezeTitle": "{{warehouse}} sera gelé",
+      "freezeDescription": "Aucune réception, sortie ou transfert tant que l'inventaire n'est pas validé ou annulé.",
+      "theWarehouse": "L'entrepôt",
+      "shelf": "Étagère",
+      "shelfHint": "Comptez une seule étagère ou laissez toutes les étagères.",
+      "anyShelf": "Toutes les étagères",
+      "items": "Articles",
+      "itemsHint": "Facultatif avec une étagère. Choisissez les articles à compter.",
+      "itemsChosen_one": "{{count}} article choisi",
+      "itemsChosen_other": "{{count}} articles choisis",
+      "itemsSearch": "Rechercher des articles",
+      "noItems": "Aucun article ne correspond.",
+      "notes": "Notes",
+      "notesPlaceholder": "p. ex. inventaire de fin de mois",
+      "submit": "Ouvrir l'inventaire",
+      "submitFull": "Geler et ouvrir",
+      "success": "Inventaire {{number}} ouvert avec {{lines}} lignes.",
+      "scopeRequired": "Choisissez une étagère ou au moins un article.",
+      "tooManyItems": "500 articles au maximum par inventaire."
+    },
+    "sheet": {
+      "back": "Inventaires",
+      "tabsLabel": "Sections de l'inventaire",
+      "tab": "Feuille de comptage",
+      "search": "Rechercher un article ou un lot",
+      "filter": "Afficher",
+      "filters": {
+        "all": "Tout",
+        "notCounted": "Non compté",
+        "variance": "Avec écart"
+      },
+      "showBook": "Afficher les quantités comptables",
+      "blindHint": "Comptage à l'aveugle : les quantités comptables sont masquées pour compter ce que l'on voit.",
+      "noLines": "Rien à compter ici. Ajoutez ce que vous avez trouvé, le cas échéant.",
+      "noMatches": "Aucune ligne ne correspond.",
+      "linesCount_one": "{{count}} ligne",
+      "linesCount_other": "{{count}} lignes",
+      "book": "Comptable {{qty}}",
+      "found": "Trouvé pendant l'inventaire",
+      "countedFor": "Quantité comptée de {{item}}",
+      "sameAsBook": "Comme le comptable",
+      "notCountedYet": "Pas encore compté",
+      "unsaved_one": "{{count}} modification non enregistrée",
+      "unsaved_other": "{{count}} modifications non enregistrées",
+      "discard": "Annuler",
+      "save": "Enregistrer les quantités",
+      "saved_one": "{{count}} ligne enregistrée.",
+      "saved_other": "{{count}} lignes enregistrées.",
+      "invalid_one": "{{count}} ligne contient une quantité qui n'est pas un nombre.",
+      "invalid_other": "{{count}} lignes contiennent une quantité qui n'est pas un nombre.",
+      "saveFirst": "Enregistrez d'abord les quantités.",
+      "frozenTitle": "{{warehouse}} est gelé pour cet inventaire",
+      "frozenDescription": "Rien n'entre ni ne sort jusqu'à la validation ou l'annulation.",
+      "spotTitle": "Inventaire tournant",
+      "spotDescription": "Le travail continue. Les quantités comptables sont relues à la validation.",
+      "postedTitle": "Validé {{date}}",
+      "postedDescription": "Chaque écart a été passé en ajustement avec son écriture.",
+      "toMovements": "Voir les ajustements",
+      "cancelledTitle": "Annulé {{date}}"
+    },
+    "stats": {
+      "counted": "Comptées",
+      "notCounted": "Non comptées",
+      "shortage": "Manquants",
+      "surplus": "Excédents",
+      "match": "Conformes",
+      "value": "Valeur des écarts"
+    },
+    "variance": {
+      "match": "Conforme"
+    },
+    "actions": {
+      "reason": "Motif",
+      "reasonHint": "De 3 à 500 caractères.",
+      "approve": {
+        "button": "Valider l'inventaire",
+        "title": "Valider l'inventaire {{number}} ?",
+        "confirm": "Valider et passer",
+        "success": "Inventaire {{number}} validé.",
+        "description": {
+          "full": "Chaque écart devient un ajustement sur son étagère et son lot, avec écriture. L'entrepôt est dégelé.",
+          "spot": "Les quantités comptables sont relues maintenant ; chaque écart devient un ajustement avec écriture."
+        },
+        "notCounted_one": "{{count}} ligne n'est pas encore comptée.",
+        "notCounted_other": "{{count}} lignes ne sont pas encore comptées.",
+        "effect_one": "{{count}} ajustement sera passé.",
+        "effect_other": "{{count}} ajustements seront passés."
+      },
+      "cancel": {
+        "button": "Annuler l'inventaire",
+        "title": "Annuler l'inventaire {{number}} ?",
+        "confirm": "Annuler l'inventaire",
+        "success": "Inventaire {{number}} annulé.",
+        "description": "Rien n'est passé. Un entrepôt gelé est dégelé."
+      }
+    },
+    "add": {
+      "button": "Ajouter du stock trouvé",
+      "title": "Ajouter du stock trouvé",
+      "description": "Du stock en rayon absent des livres. Il compte comme excédent.",
+      "submit": "Ajouter la ligne",
+      "success": "{{item}} ajouté à l'inventaire.",
+      "batch": "Lot",
+      "batchHint": "Facultatif — s'il est lisible sur l'emballage.",
+      "noBatch": "Sans lot",
+      "qty": "Compté ({{unit}})",
+      "qtyInvalid": "Saisissez un nombre (0 ou plus, jusqu'à 4 décimales).",
+      "shelfRequired": "Choisissez une étagère.",
+      "preview": "La quantité comptable de cette ligne est 0."
+    },
+    "warehouseBanner": {
+      "title": "L'inventaire {{number}} est ouvert",
+      "frozen": "Inventaire complet : l'entrepôt est gelé. {{counted}} lignes comptées sur {{total}}.",
+      "spot": "Inventaire tournant : {{counted}} lignes comptées sur {{total}}.",
+      "open": "Ouvrir la feuille"
+    }
+  },
+  "reorder": {
+    "headOffice": "Entrepôts principaux",
+    "severity": {
+      "critical": "En rupture",
+      "high": "Très bas",
+      "normal": "Bas"
+    },
+    "tab": {
+      "error": "Impossible de charger le seuil de réapprovisionnement.",
+      "retry": "Réessayer",
+      "none": {
+        "title": "Non surveillé",
+        "description": "Définissez un seuil pour être alerté quand une succursale manque de cet article."
+      },
+      "set": "Définir le seuil",
+      "change": "Modifier",
+      "level": "Seuil de réapprovisionnement",
+      "qty": "Commande suggérée",
+      "below": "Succursales sous le seuil",
+      "branches": "Stock par succursale",
+      "branchesHint": "Tous les entrepôts de chaque succursale, comparés au seuil.",
+      "meter": "{{qty}} en stock",
+      "belowLevel": "Sous le seuil",
+      "ok": "OK",
+      "toAlert": "Voir l'alerte"
+    },
+    "form": {
+      "title": "Seuil de réapprovisionnement",
+      "description": "Quand une succursale a cette quantité de {{item}} ou moins, une alerte s'ouvre.",
+      "submit": "Enregistrer",
+      "watch": "Surveiller cet article",
+      "watchHint": "Désactivez pour arrêter les alertes de cet article.",
+      "level": "Seuil",
+      "levelHint": "Alerte à cette quantité ou moins.",
+      "levelRequired": "Saisissez le seuil.",
+      "levelInvalid": "Saisissez un nombre supérieur à 0.",
+      "qty": "Quantité de commande suggérée",
+      "qtyHint": "Facultatif — affichée sur l'alerte.",
+      "qtyInvalid": "Saisissez un nombre supérieur à 0.",
+      "preview": "Une alerte s'ouvre quand une succursale a {{level}} ou moins.",
+      "stopPreview": "Les alertes de cet article seront fermées et aucune nouvelle ne s'ouvrira.",
+      "saved": "Seuil de {{item}} enregistré.",
+      "stopped": "{{item}} n'est plus surveillé."
+    },
+    "alerts": {
+      "title": "Alertes de stock bas",
+      "description": "Articles au seuil de réapprovisionnement ou en dessous, par succursale.",
+      "statusLabel": "Alertes",
+      "open": "Ouvertes",
+      "resolved": "Fermées",
+      "itemFilter": "Article : {{item}}",
+      "branch": "Succursale",
+      "allBranches": "Toutes les succursales",
+      "stockVsLevel": "{{qty}} sur {{level}}",
+      "shortage": "Il manque {{qty}}",
+      "suggested": "Commander {{qty}}",
+      "since": "Depuis {{date}}",
+      "closedOn": "Fermée {{date}}",
+      "reason": {
+        "stock_replenished": "Du stock est arrivé",
+        "policy_changed": "Le seuil a changé",
+        "policy_removed": "La surveillance a été arrêtée"
+      },
+      "empty": {
+        "open": {
+          "title": "Rien ne manque",
+          "description": "Les articles avec un seuil apparaissent ici quand une succursale l'atteint."
+        },
+        "resolved": {
+          "title": "Aucune alerte fermée",
+          "description": "Les alertes se ferment seules quand le stock repasse au-dessus du seuil."
+        }
+      }
+    }
+  },
+  "transfers": {
+    "title": "Transferts",
+    "description": "Déplacez le stock entre entrepôts avec validation, expédition et réception.",
+    "new": "Nouveau transfert",
+    "search": "Rechercher par numéro de transfert",
+    "overdue": "En retard",
+    "linesCount_one": "{{count}} ligne",
+    "linesCount_other": "{{count}} lignes",
+    "status": {
+      "draft": "Brouillon",
+      "pending_approval": "En attente de validation",
+      "approved": "Validé",
+      "in_transit": "En route",
+      "received": "Reçu",
+      "closed": "Clôturé",
+      "cancelled": "Annulé",
+      "reversed": "Contrepassé"
+    },
+    "columns": {
+      "number": "Transfert",
+      "route": "De → vers",
+      "lines": "Lignes",
+      "status": "Statut",
+      "date": "Créé le",
+      "arrival": "Arrivée prévue"
+    },
+    "filters": {
+      "status": "Statut",
+      "allStatuses": "Tous",
+      "late": "En retard seulement",
+      "branch": "Succursale",
+      "allBranches": "Toutes les succursales"
+    },
+    "empty": {
+      "title": "Aucun transfert pour l'instant",
+      "description": "Demandez du stock à un autre entrepôt ; il est validé, expédié puis reçu."
+    },
+    "fields": {
+      "source": "Entrepôt d'origine",
+      "destination": "Entrepôt de destination",
+      "notes": "Notes"
+    },
+    "qty": {
+      "requested": "Demandé",
+      "reserved": "Réservé",
+      "issued": "Expédié",
+      "received": "Reçu",
+      "rejected": "Refusé",
+      "returned": "Retourné",
+      "writtenOff": "Passé en perte",
+      "inTransit": "En route"
+    },
+    "form": {
+      "back": "Transferts",
+      "newTitle": "Nouvelle demande de transfert",
+      "editTitle": "Modifier {{number}}",
+      "description": "Choisissez les deux entrepôts et ce qu'il faut déplacer. Rien n'est réservé avant la soumission.",
+      "sourceHint": "D'où part le stock.",
+      "destinationHint": "Où il doit arriver.",
+      "sourceRequired": "Choisissez l'entrepôt d'origine.",
+      "destinationRequired": "Choisissez l'entrepôt de destination.",
+      "sameWarehouse": "Choisissez deux entrepôts différents.",
+      "notesPlaceholder": "p. ex. réassort du week-end",
+      "lines_one": "{{count}} ligne",
+      "lines_other": "{{count}} lignes",
+      "pickHeadFirst": "Choisissez d'abord les deux entrepôts, puis ajoutez les articles.",
+      "addLine": "Ajouter une ligne",
+      "removeLine": "Supprimer la ligne {{line}}",
+      "batch": "Lot",
+      "batchAuto": "Automatique (péremption la plus proche)",
+      "batchHint": "Laissez automatique sauf si un lot précis doit partir.",
+      "fromShelf": "Depuis l'étagère",
+      "fromShelfHint": "Facultatif — vide = n'importe quelle étagère.",
+      "anyShelf": "N'importe quelle étagère",
+      "lineNote": "Note",
+      "tooManyLines": "200 lignes au maximum par transfert.",
+      "noLines": "Ajoutez au moins une ligne avant de soumettre.",
+      "draftHint": "Un brouillon ne réserve rien. La soumission vérifie et réserve le stock.",
+      "saveDraft": "Enregistrer le brouillon",
+      "saveAndSubmit": "Enregistrer et soumettre",
+      "savedDraft": "Brouillon {{number}} enregistré.",
+      "savedNotSubmitted": "Le brouillon est enregistré mais pas soumis.",
+      "shortageLine": "Pas assez : {{available}} disponible pour {{requested}}.",
+      "shortageItem": "Pas assez de cet article dans l'entrepôt : {{available}} disponible pour {{requested}} au total.",
+      "fromTemplate": "Depuis un modèle",
+      "saveAsTemplate": "Enregistrer comme modèle",
+      "rejectedTitle": "Cette demande a été refusée — corrigez-la et soumettez-la à nouveau",
+      "notDraft": "Seuls les brouillons peuvent être modifiés.",
+      "openTransfer": "Ouvrir le transfert",
+      "shortageToast": "Certaines lignes manquent de stock — voir les lignes signalées."
+    },
+    "actions": {
+      "edit": "Modifier",
+      "reason": "Motif",
+      "reasonHint": "De 3 à 500 caractères.",
+      "submit": {
+        "button": "Soumettre",
+        "title": "Soumettre {{number}} ?",
+        "description": "Le stock est vérifié et réservé, puis la demande attend la validation de la succursale d'origine.",
+        "confirm": "Soumettre",
+        "success": "{{number}} soumis pour validation."
+      },
+      "approve": {
+        "button": "Valider",
+        "title": "Valider {{number}} ?",
+        "description": "L'entrepôt d'origine pourra ensuite sortir la marchandise.",
+        "confirm": "Valider",
+        "success": "{{number}} validé."
+      },
+      "reject": {
+        "button": "Refuser",
+        "title": "Refuser {{number}} ?",
+        "description": "Retour en brouillon et la réservation est libérée. Le motif est affiché au demandeur.",
+        "confirm": "Refuser",
+        "success": "{{number}} renvoyé en brouillon."
+      },
+      "cancel": {
+        "button": "Annuler",
+        "title": "Annuler {{number}} ?",
+        "description": "La demande s'arrête et toute réservation est libérée.",
+        "confirm": "Annuler le transfert",
+        "success": "{{number}} annulé."
+      },
+      "recall": {
+        "button": "Rappeler l'expédition",
+        "title": "Rappeler {{number}} ?",
+        "description": "Rien n'a encore été reçu : tout ce qui est en route retourne à l'entrepôt d'origine et le transfert est annulé.",
+        "confirm": "Rappeler",
+        "success": "{{number}} rappelé."
+      },
+      "reverse": {
+        "button": "Contrepasser",
+        "title": "Contrepasser {{number}} ?",
+        "description": "Chaque mouvement est contrepassé avec son écriture et le stock retourne à l'entrepôt d'origine.",
+        "confirm": "Contrepasser",
+        "success": "{{number}} contrepassé.",
+        "warning": "Échoue si le stock reçu a déjà été utilisé à destination."
+      },
+      "finalize": {
+        "button": "Clôturer le transfert",
+        "title": "Clôturer {{number}} ?",
+        "description": "Tout est justifié. Le transfert est clôturé et ne peut plus changer.",
+        "confirm": "Clôturer",
+        "success": "{{number}} clôturé."
+      }
+    },
+    "detail": {
+      "back": "Transferts",
+      "tabsLabel": "Sections du transfert",
+      "tabs": {
+        "lines": "Lignes",
+        "documents": "Documents",
+        "reconciliation": "Rapprochement",
+        "timeline": "Historique"
+      },
+      "noLines": "Ce transfert n'a pas encore de lignes.",
+      "fefo": "Lot par péremption la plus proche",
+      "shortReason": "Expédié en moins : {{reason}}",
+      "rejectionReason": "Refusé à la réception : {{reason}}",
+      "ownRequest": "Vous avez créé ou soumis cette demande : quelqu'un d'autre doit la valider.",
+      "pendingTitle": "En attente de validation",
+      "pendingDescription": "Le stock est réservé pour ce transfert jusqu'à sa sortie, son refus ou son annulation.",
+      "rejectedTitle": "Refusé {{date}}",
+      "cancelledTitle": "Annulé {{date}}",
+      "reversedTitle": "Contrepassé {{date}}"
+    },
+    "shipment": {
+      "title": "Expédition",
+      "button": "Détails d'expédition",
+      "description": "Qui transporte la marchandise et quand elle doit arriver. Videz un champ pour le supprimer.",
+      "carrier": "Transporteur",
+      "carrierPlaceholder": "p. ex. camionnette du restaurant",
+      "vehicle": "Immatriculation",
+      "driver": "Chauffeur",
+      "phone": "Téléphone du chauffeur",
+      "tracking": "Référence de suivi",
+      "arrival": "Arrivée prévue",
+      "notes": "Notes d'expédition",
+      "saved": "Détails d'expédition de {{number}} enregistrés."
+    },
+    "issue": {
+      "button": "Sortir la marchandise",
+      "title": "Sortir la marchandise",
+      "description": "La marchandise quitte {{from}} et part en route. Ne modifiez une quantité que si moins est expédié.",
+      "approved": "Validé {{qty}}",
+      "sent": "Expédié ({{unit}})",
+      "shortReason": "Pourquoi moins ?",
+      "shortReasonPlaceholder": "p. ex. pas assez sur l'étagère",
+      "qtyInvalid": "Saisissez un nombre (0 ou plus).",
+      "moreThanApproved": "Plus que validé.",
+      "reasonRequired": "Indiquez pourquoi moins est expédié.",
+      "nothing": "Rien ne serait expédié.",
+      "submit": "Sortir la marchandise",
+      "success": "La marchandise de {{number}} est en route."
+    },
+    "receive": {
+      "button": "Réceptionner",
+      "title": "Réceptionner la marchandise",
+      "description": "Ce qui est arrivé à {{to}}. La réception peut se faire en plusieurs fois.",
+      "awaiting": "Attendu {{qty}}",
+      "received": "Reçu ({{unit}})",
+      "rejected": "Refusé ({{unit}})",
+      "shelf": "Étagère",
+      "defaultShelf": "Étagère par défaut de l'article",
+      "reason": "Pourquoi refusé ?",
+      "reasonHint": "Le stock refusé reste en route jusqu'à son retour ou sa mise en perte.",
+      "reasonPlaceholder": "Choisir un motif",
+      "qtyInvalid": "Saisissez des nombres (0 ou plus).",
+      "moreThanAwaiting": "Reçu + refusé dépasse l'attendu.",
+      "reasonRequired": "Choisissez le motif du refus.",
+      "nothing": "Saisissez ce qui a été reçu ou refusé.",
+      "submit": "Réceptionner",
+      "success": "Réception de {{number}} enregistrée."
+    },
+    "inTransit": {
+      "title": "Marchandise en route",
+      "description": "Tout ce qui a quitté un entrepôt et n'est pas encore arrivé.",
+      "item": "Article",
+      "qtyColumn": "Quantité",
+      "value": "Valeur",
+      "issuedAt": "Expédié",
+      "totalValue": "Valeur totale en route",
+      "onTheWay": "En route {{qty}}",
+      "rejectedPending": "refusé {{qty}}",
+      "qty": "Quantité ({{unit}})",
+      "qtyInvalid": "Saisissez un nombre (0 ou plus).",
+      "moreThanInTransit": "Plus que ce qui est en route.",
+      "nothing": "Saisissez une quantité sur au moins une ligne.",
+      "empty": {
+        "title": "Rien en route",
+        "description": "La marchandise apparaît ici entre la sortie et la réception."
+      }
+    },
+    "return": {
+      "button": "Retourner à l'expéditeur",
+      "title": "Retourner à l'entrepôt d'origine",
+      "description": "Le stock encore en route retourne à {{from}}.",
+      "shelf": "Vers l'étagère",
+      "defaultShelf": "Étagère de la ligne ou par défaut",
+      "reason": "Motif",
+      "reasonPlaceholder": "p. ex. abîmé pendant le transport",
+      "submit": "Retourner",
+      "success": "Retour de {{number}} enregistré."
+    },
+    "writeOff": {
+      "button": "Passer en perte",
+      "title": "Passer une perte",
+      "description": "Le stock perdu en route est passé en charge.",
+      "type": "Ce qui s'est passé",
+      "typePlaceholder": "Choisir",
+      "typeRequired": "Choisissez ce qui s'est passé.",
+      "notes": "Note",
+      "submit": "Passer en perte",
+      "success": "Perte de {{number}} enregistrée."
+    },
+    "rejectionReasons": {
+      "damaged": "Abîmé",
+      "expired": "Périmé",
+      "wrong_item": "Mauvais article",
+      "quality": "Qualité",
+      "excess": "Plus que commandé",
+      "other": "Autre"
+    },
+    "varianceTypes": {
+      "damage": "Casse",
+      "theft": "Vol",
+      "count_error": "Erreur de comptage",
+      "expiry": "Périmé",
+      "lost": "Perdu",
+      "other": "Autre"
+    },
+    "documents": {
+      "types": {
+        "GIV": "Bon de sortie",
+        "GRV": "Bon de réception",
+        "RTV": "Bon de retour",
+        "WOF": "Mise en perte",
+        "REV": "Contrepassation"
+      },
+      "empty": {
+        "title": "Aucun document pour l'instant",
+        "description": "Les documents apparaissent à la sortie, à la réception, au retour ou à la mise en perte."
+      }
+    },
+    "reconciliation": {
+      "item": "Article",
+      "ok": "Tout concorde",
+      "open": "Pas encore rapproché",
+      "hint": "Expédié = reçu + retourné + passé en perte + encore en route."
+    },
+    "events": {
+      "created": "Créé",
+      "submitted": "Soumis",
+      "approved": "Validé",
+      "rejected": "Refusé",
+      "cancelled": "Annulé",
+      "goods_issued": "Marchandise sortie",
+      "shipment_updated": "Expédition mise à jour",
+      "received": "Reçu",
+      "received_with_rejection": "Reçu avec refus",
+      "returned": "Retourné à l'expéditeur",
+      "variance_written_off": "Perte passée",
+      "fully_received": "Entièrement reçu",
+      "closed": "Clôturé",
+      "recalled": "Expédition rappelée",
+      "reversed": "Contrepassé"
+    },
+    "templates": {
+      "title": "Modèles",
+      "description": "Les transferts qui se répètent, prêts en un clic.",
+      "new": "Nouveau modèle",
+      "newTitle": "Nouveau modèle de transfert",
+      "newDescription": "Les deux entrepôts et les lignes habituelles.",
+      "name": "Nom du modèle",
+      "namePlaceholder": "p. ex. Réassort quotidien Abdoun",
+      "nameHint": "Les lots et étagères ne sont pas gardés dans un modèle.",
+      "nameRequired": "Saisissez un nom.",
+      "fixLines": "Chaque ligne a besoin d'un article, d'une quantité et d'une unité.",
+      "saveTitle": "Enregistrer comme modèle",
+      "saveDescription_one": "Les entrepôts et {{count}} ligne sont gardés sous un nom.",
+      "saveDescription_other": "Les entrepôts et {{count}} lignes sont gardés sous un nom.",
+      "saveConfirm": "Enregistrer le modèle",
+      "saved": "Modèle « {{name}} » enregistré.",
+      "pickTitle": "Nouveau depuis un modèle",
+      "pickDescription": "Un brouillon est créé avec les entrepôts et lignes du modèle.",
+      "use": "Utiliser",
+      "used": "Brouillon {{number}} créé depuis le modèle.",
+      "delete": "Supprimer {{name}}",
+      "deleteTitle": "Supprimer « {{name}} » ?",
+      "deleteDescription": "Il disparaît de la liste. Les transferts déjà créés avec restent.",
+      "deleteConfirm": "Supprimer",
+      "deleted": "Modèle « {{name}} » supprimé.",
+      "empty": {
+        "title": "Aucun modèle pour l'instant",
+        "description": "Enregistrez comme modèle un transfert qui se répète."
+      }
+    },
+    "trace": {
+      "empty": {
+        "title": "Non transféré",
+        "description": "Ce lot n'a pas circulé entre entrepôts."
+      }
+    },
+    "performance": {
+      "title": "Indicateurs",
+      "description": "Rapidité et précision des transferts (créés sur la période).",
+      "total": "Transferts",
+      "approval": "Délai moyen de validation",
+      "transit": "Temps moyen en route",
+      "cycle": "Cycle complet moyen",
+      "hours": "{{value}} h",
+      "fillRate": "Taux de service",
+      "fillRateHint": "Expédié par rapport au demandé.",
+      "accuracy": "Précision de réception",
+      "accuracyHint": "Reçu par rapport à l'expédié.",
+      "quantities": "Quantités",
+      "mixedUnits": "Totaux en unités de base, tous articles confondus.",
+      "byStatus": "Par statut"
     }
   }
 }

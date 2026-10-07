@@ -5,6 +5,7 @@ import type {
 
 import {
   Ban,
+  CircleCheck,
   KeyRound,
   LockKeyhole,
   Plug,
@@ -54,6 +55,15 @@ export const Neutral: Story = {
     icon: <Ban />,
     title: "Deactivated on 20 Sep 2026",
     description: "Reason: left the company",
+  },
+};
+
+export const Success: Story = {
+  args: {
+    tone: "success",
+    icon: <CircleCheck />,
+    title: "Count approved on 7 Oct 2026",
+    description: "The differences were posted as adjustments.",
   },
 };
 

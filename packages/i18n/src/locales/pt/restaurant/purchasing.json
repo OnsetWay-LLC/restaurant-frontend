@@ -1,0 +1,131 @@
+{
+  "common": {
+    "save": "Salvar alterações",
+    "cancel": "Cancelar",
+    "saving": "Salvando…",
+    "actions": "Ações",
+    "actionsFor": "Ações de {{name}}"
+  },
+  "suppliers": {
+    "title": "Fornecedores",
+    "description": "De quem você compra. Cada fornecedor tem sua própria conta a pagar, então o extrato está sempre em dia.",
+    "add": "Novo fornecedor",
+    "search": "Busque por nome, número, telefone ou número fiscal",
+    "filters": {
+      "status": "Status do fornecedor",
+      "all": "Todos"
+    },
+    "status": {
+      "active": "Ativo",
+      "inactive": "Parado",
+      "blacklisted": "Bloqueado"
+    },
+    "columns": {
+      "name": "Fornecedor",
+      "contact": "Contato",
+      "terms": "Prazo de pagamento",
+      "account": "Conta a pagar",
+      "status": "Status"
+    },
+    "terms_zero": "À vista",
+    "terms_one": "{{count}} dia",
+    "terms_other": "{{count}} dias",
+    "accountPending": "Criada no primeiro recebimento",
+    "statement": "Extrato",
+    "empty": {
+      "title": "Ainda sem fornecedores",
+      "description": "Adicione os fornecedores de quem você compra e escolha-os ao receber mercadoria."
+    },
+    "actions": {
+      "open": "Abrir",
+      "edit": "Editar"
+    },
+    "statusActions": {
+      "activate": {
+        "menu": "Reativar",
+        "title": "Reativar {{name}}?",
+        "description": "Volta a poder ser escolhido nos recebimentos.",
+        "confirm": "Reativar",
+        "success": "{{name}} está ativo de novo."
+      },
+      "deactivate": {
+        "menu": "Parar",
+        "title": "Parar {{name}}?",
+        "description": "Não pode ser escolhido em novos recebimentos. O histórico e o extrato permanecem.",
+        "confirm": "Parar fornecedor",
+        "success": "{{name}} parado."
+      },
+      "blacklist": {
+        "menu": "Bloquear",
+        "title": "Bloquear {{name}}?",
+        "description": "Ninguém poderá receber deste fornecedor. O motivo aparece para quem tentar.",
+        "confirm": "Bloquear",
+        "success": "{{name}} bloqueado.",
+        "reason": "Motivo",
+        "reasonHint": "Pelo menos 3 caracteres — ex.: problemas de qualidade repetidos."
+      }
+    },
+    "fields": {
+      "name": "Nome",
+      "code": "Número do fornecedor",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "taxNo": "Número fiscal",
+      "paymentTerms": "Prazo de pagamento",
+      "category": "Categoria"
+    },
+    "form": {
+      "createTitle": "Novo fornecedor",
+      "editTitle": "Editar {{name}}",
+      "description": "Só o nome é obrigatório.",
+      "create": "Adicionar fornecedor",
+      "namePlaceholder": "ex.: Legumes Frescos Ltda.",
+      "taxHint": "Não se repete entre fornecedores.",
+      "termsHint": "Dias para pagar; 0 = à vista.",
+      "categoryPlaceholder": "ex.: Frutas e legumes",
+      "accountTitle": "Uma conta a pagar é criada para ele",
+      "accountDescription": "Em «Fornecedores» no plano de contas. O razão dessa conta é o extrato do fornecedor.",
+      "saved": "{{name}} salvo.",
+      "created": "{{name}} adicionado.",
+      "errors": {
+        "nameRequired": "Digite o nome do fornecedor.",
+        "tooLong": "É longo demais.",
+        "phoneInvalid": "Use apenas dígitos, espaços, + ( ) ou -.",
+        "emailInvalid": "Digite um e-mail válido.",
+        "termsInvalid": "Digite um número inteiro de dias de 0 a 365."
+      }
+    }
+  },
+  "detail": {
+    "back": "Fornecedores",
+    "tabsLabel": "Seções do fornecedor",
+    "tabs": {
+      "overview": "Visão geral"
+    },
+    "receive": "Registrar recebimento",
+    "since": "Fornecedor desde",
+    "blacklisted": {
+      "title": "Este fornecedor está bloqueado",
+      "description": "Motivo: {{reason}}. Não é possível receber dele até ser reativado."
+    },
+    "inactive": {
+      "title": "Este fornecedor está parado",
+      "description": "Não pode ser escolhido em novos recebimentos. Reative-o para voltar a comprar."
+    },
+    "statement": {
+      "title": "Extrato do fornecedor",
+      "description": "Cada recebimento e pagamento em {{account}}, com o saldo acumulado.",
+      "pending": "A conta do fornecedor é criada no primeiro recebimento depois de configurar a contabilidade.",
+      "open": "Abrir extrato"
+    },
+    "info": {
+      "title": "Detalhes",
+      "description": "Dados de contato e fiscais."
+    }
+  },
+  "picker": {
+    "placeholder": "Buscar fornecedores",
+    "loading": "Buscando…",
+    "empty": "Nenhum fornecedor ativo corresponde"
+  }
+}

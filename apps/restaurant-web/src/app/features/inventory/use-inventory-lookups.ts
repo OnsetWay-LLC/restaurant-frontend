@@ -53,6 +53,10 @@ import {
 } from "./uom/uom.queries";
 
 import {
+  selectableWarehouses,
+} from "./warehouses/warehouse-logic";
+
+import {
   useWarehouses,
 } from "./warehouses/warehouses.queries";
 
@@ -154,6 +158,16 @@ export function useInventoryLookups({
     useMemo(
       () => warehousesQuery.data ?? [],
       [warehousesQuery.data],
+    );
+
+  /*
+   * For pickers where people move stock: no
+   * system warehouses (in transit, scrap).
+   */
+  const pickableWarehouses =
+    useMemo(
+      () => selectableWarehouses(warehouses),
+      [warehouses],
     );
 
   /*
@@ -313,6 +327,7 @@ export function useInventoryLookups({
   return {
     locale,
     warehouses,
+    pickableWarehouses,
     items,
     units,
     categories,

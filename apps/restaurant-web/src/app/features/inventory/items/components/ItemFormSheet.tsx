@@ -27,6 +27,7 @@ import {
   InfoBanner,
   Input,
   SelectableCardGroup,
+  Switch,
   toast,
 } from "@onsetway/ui";
 
@@ -152,6 +153,8 @@ export function ItemFormSheet({
               name: item.name,
               sku: item.sku,
               baseUomId: item.baseUomId,
+              allowNegativeStock:
+                item.allowNegativeStock,
             }
           : NEW_ITEM,
       [item],
@@ -259,6 +262,8 @@ export function ItemFormSheet({
           sku:
             watched.sku ??
             "",
+          allowNegativeStock:
+            watched.allowNegativeStock,
         },
       ),
     ).length > 0;
@@ -654,6 +659,32 @@ export function ItemFormSheet({
           />
         </>
       )}
+
+      {/* Negative stock (Batches v1.2 §1.4, §6) */}
+      <Controller
+        control={form.control}
+        name="allowNegativeStock"
+        render={({ field }) => (
+          <label className="flex items-start justify-between gap-4 rounded-card border border-border p-3.5">
+            <span>
+              <span className="block type-body-sm font-medium text-fg">
+                {t("items.fields.allowNegative")}
+              </span>
+              <span className="block type-caption text-fg-secondary">
+                {field.value
+                  ? t("items.form.negativeOn")
+                  : t("items.form.negativeOff")}
+              </span>
+            </span>
+            <Switch
+              checked={field.value}
+              onCheckedChange={
+                field.onChange
+              }
+            />
+          </label>
+        )}
+      />
     </FormSheet>
   );
 }

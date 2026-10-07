@@ -8,14 +8,18 @@ import {
   CalendarClock,
   CheckCircle2,
   Circle,
+  Coins,
   Hash,
   History,
   Info,
+  LayoutGrid,
   Layers,
   MapPin,
   Pencil,
   Ruler,
   Sparkles,
+  Target,
+  TrendingDown,
 } from "lucide-react";
 
 import {
@@ -48,6 +52,10 @@ import {
 } from "@onsetway/ui";
 
 import {
+  useMoney,
+} from "../../../lib/money";
+
+import {
   DetailPageTemplate,
 } from "../../../templates/DetailPageTemplate";
 
@@ -63,6 +71,14 @@ import {
   INV,
   UOM,
 } from "../inventory-permissions";
+
+import {
+  ItemDefaultLocationsTab,
+} from "../locations/components/ItemDefaultLocationsTab";
+
+import {
+  ItemReorderTab,
+} from "../reorder/components/ItemReorderTab";
 
 import {
   ItemBalanceView,
@@ -86,8 +102,16 @@ import {
 } from "../use-inventory-lookups";
 
 import {
+  ItemBatchesTab,
+} from "./components/ItemBatchesTab";
+
+import {
   ItemMovementsTab,
 } from "./components/ItemMovementsTab";
+
+import {
+  ItemValueTab,
+} from "./components/ItemValueTab";
 
 import {
   ItemUnitsTab,
@@ -164,6 +188,18 @@ export function ItemDetailPage() {
 
   const canViewUnits =
     useCan(UOM.itemUnitView);
+
+  const canViewBatches =
+    useCan(INV.batchView);
+
+  const canViewValue =
+    useCan(INV.valuationView);
+
+  const canViewWarehouses =
+    useCan(INV.warehouseView);
+
+  const canViewReorder =
+    useCan(INV.reorderAlertView);
 
   const notFound =
     query.isError &&
@@ -398,6 +434,82 @@ export function ItemDetailPage() {
                   ),
                 },
                 {
+                  value: "batches",
+                  label: t(
+                    "items.detail.tabs.batches",
+                  ),
+                  icon: (
+                    <Layers
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  hidden:
+                    !canViewBatches,
+                  content: (
+                    <ItemBatchesTab
+                      item={item}
+                    />
+                  ),
+                },
+                {
+                  value: "shelves",
+                  label: t(
+                    "items.detail.tabs.shelves",
+                  ),
+                  icon: (
+                    <LayoutGrid
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  hidden:
+                    !canViewWarehouses,
+                  content: (
+                    <ItemDefaultLocationsTab
+                      item={item}
+                    />
+                  ),
+                },
+                {
+                  value: "reorder",
+                  label: t(
+                    "items.detail.tabs.reorder",
+                  ),
+                  icon: (
+                    <Target
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  hidden:
+                    !canViewReorder,
+                  content: (
+                    <ItemReorderTab
+                      item={item}
+                    />
+                  ),
+                },
+                {
+                  value: "value",
+                  label: t(
+                    "items.detail.tabs.value",
+                  ),
+                  icon: (
+                    <Coins
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  hidden:
+                    !canViewValue,
+                  content: (
+                    <ItemValueTab
+                      item={item}
+                    />
+                  ),
+                },
+                {
                   value: "units",
                   label: t(
                     "items.detail.tabs.units",
@@ -450,6 +562,9 @@ function Overview({
     useInventoryLookups({
       withItems: false,
     });
+
+  const money =
+    useMoney();
 
   const [params] =
     useSearchParams();
@@ -623,7 +738,29 @@ function Overview({
         <StatTile
           icon={<Calculator />}
           label={t("items.fields.costing")}
-          value={costing}
+          value={
+            item.movingAvgCost ? (
+              <span className="block min-w-0">
+                <span className="block truncate">
+                  {costing}
+                </span>
+                <span className="block truncate type-caption font-normal text-fg-muted">
+                  {t("items.value.averageLine", {
+                    cost: money.format(
+                      item.movingAvgCost,
+                    ),
+                    currency:
+                      money.currency ?? "",
+                    unit: lookups.unitShort(
+                      item.baseUomId,
+                    ),
+                  })}
+                </span>
+              </span>
+            ) : (
+              costing
+            )
+          }
         />
       </div>
 
@@ -725,13 +862,21 @@ function Overview({
             },
           )}`}
         />
+        {/*
+          * Batches v1.2 §1.4: always on now.
+          */}
         <DescriptionItem
           icon={<Layers />}
           label={t("items.fields.batches")}
+          value={t("items.detail.info.batchesOn")}
+        />
+        <DescriptionItem
+          icon={<TrendingDown />}
+          label={t("items.fields.allowNegative")}
           value={
-            item.requiresBatchTracking
-              ? t("items.detail.info.batchesOn")
-              : t("items.detail.info.batchesOff")
+            item.allowNegativeStock
+              ? t("items.detail.info.negativeOn")
+              : t("items.detail.info.negativeOff")
           }
         />
         <DescriptionItem

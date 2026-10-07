@@ -53,11 +53,16 @@ import {
 } from "../../../security/users/components/field-error";
 
 import {
+  STORAGE_KIND_ICON,
+} from "../../components/inventory-style";
+
+import {
   INV,
 } from "../../inventory-permissions";
 
 import {
   buildWarehousePatch,
+  pickableStorageKind,
   generateWarehouseCode,
   isWarehouseNameTaken,
   NEW_WAREHOUSE,
@@ -71,8 +76,9 @@ import {
   useUpdateWarehouse,
 } from "../warehouses.queries";
 
-import type {
-  Warehouse,
+import {
+  STORAGE_KINDS,
+  type Warehouse,
 } from "../warehouses.types";
 
 /*
@@ -99,6 +105,9 @@ import type {
  *   uses weighted average (§2)
  * - type and branch can't change after
  *   creation (not in the PATCH contract)
+ * - storage kind (v1.5 §1.1): general, cold
+ *   room, freezer, kitchen prep — can change
+ *   later
  */
 export function WarehouseFormSheet({
   open,
@@ -168,6 +177,9 @@ export function WarehouseFormSheet({
               name: warehouse.name,
               type: warehouse.type,
               branchId: warehouse.branchId ?? "",
+              storageKind: pickableStorageKind(
+                warehouse.storageKind,
+              ),
             }
           : {
               ...NEW_WAREHOUSE,
@@ -226,6 +238,8 @@ export function WarehouseFormSheet({
           name:
             watched.name ??
             "",
+          storageKind:
+            watched.storageKind,
         },
       ),
     ).length > 0;
@@ -389,6 +403,51 @@ export function WarehouseFormSheet({
           {...form.register("name")}
         />
       </FormField>
+
+      <Controller
+        control={form.control}
+        name="storageKind"
+        render={({ field }) => (
+          <div className="grid gap-2">
+            <p className="type-label font-medium text-fg">
+              {t("warehouses.fields.storageKind")}
+            </p>
+            <SelectableCardGroup
+              aria-label={t(
+                "warehouses.fields.storageKind",
+              )}
+              dir={i18n.dir()}
+              value={field.value}
+              onValueChange={field.onChange}
+              className="grid gap-2 sm:grid-cols-2"
+              options={STORAGE_KINDS.map(
+                (kind) => {
+                  const Icon =
+                    STORAGE_KIND_ICON[kind];
+
+                  return {
+                    value: kind,
+                    title: (
+                      <span className="inline-flex items-center gap-2">
+                        <Icon
+                          aria-hidden="true"
+                          className="size-4 text-brand-primary"
+                        />
+                        {t(
+                          `warehouses.storage.${kind}.label`,
+                        )}
+                      </span>
+                    ),
+                    description: t(
+                      `warehouses.storage.${kind}.description`,
+                    ),
+                  };
+                },
+              )}
+            />
+          </div>
+        )}
+      />
 
       {isEdit ? (
         <InfoBanner

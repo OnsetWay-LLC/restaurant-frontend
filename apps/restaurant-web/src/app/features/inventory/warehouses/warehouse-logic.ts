@@ -7,8 +7,10 @@ import {
 } from "../../../lib/random-code";
 
 import {
+  STORAGE_KINDS,
   WAREHOUSE_TYPES,
   type CreateWarehouseRequestDto,
+  type StorageKind,
   type SupplyLink,
   type SupplyLinkDto,
   type UpdateWarehouseRequestDto,
@@ -32,7 +34,36 @@ export function mapWarehouse(dto: WarehouseDto): Warehouse {
     frozenBy: dto.frozen_by,
     createdAt: dto.created_at,
     updatedAt: dto.updated_at,
+    storageKind: dto.storage_kind ?? "general",
+    isSystem: Boolean(dto.is_system),
   };
+}
+
+/*
+ * ==========================================
+ * SYSTEM WAREHOUSES (v1.5 §1.1)
+ * ==========================================
+ *
+ * "In transit" and "scrap" show up in the
+ * list and the balances, but never in a
+ * picker where people move stock (receive,
+ * issue, count, transfer, vouchers).
+ */
+export function selectableWarehouses<T extends Pick<Warehouse, "isSystem">>(
+  warehouses: readonly T[],
+): T[] {
+  return warehouses.filter((warehouse) => !warehouse.isSystem);
+}
+
+/*
+ * A storage kind people can pick (the
+ * system ones fall back to general when a
+ * form needs a value).
+ */
+export function pickableStorageKind(kind: string | null | undefined): StorageKind {
+  return (STORAGE_KINDS as readonly string[]).includes(kind ?? "")
+    ? (kind as StorageKind)
+    : "general";
 }
 
 export function mapSupplyLink(dto: SupplyLinkDto): SupplyLink {
@@ -101,6 +132,7 @@ export const warehouseFormSchema = z
       .max(150, "warehouses.form.errors.tooLong"),
     type: z.enum(WAREHOUSE_TYPES),
     branchId: z.string(),
+    storageKind: z.enum(STORAGE_KINDS),
   })
   .refine((values) => values.type === "parent" || values.branchId !== "", {
     path: ["branchId"],
@@ -113,6 +145,7 @@ export const NEW_WAREHOUSE: WarehouseFormValues = {
   name: "",
   type: "child",
   branchId: "",
+  storageKind: "general",
 };
 
 export function toCreateWarehouseRequest(
@@ -120,19 +153,35 @@ export function toCreateWarehouseRequest(
   code: string,
 ): CreateWarehouseRequestDto {
   const name = values.name.trim();
+  const storage_kind = values.storageKind;
 
   return values.type === "parent"
-    ? { code, name, warehouse_type: "parent" }
-    : { code, name, warehouse_type: "child", branch_id: values.branchId };
+    ? { code, name, warehouse_type: "parent", storage_kind }
+    : { code, name, warehouse_type: "child", branch_id: values.branchId, storage_kind };
 }
 
+/*
+ * Only what changed (name, storage kind).
+ */
 export function buildWarehousePatch(
-  warehouse: Pick<Warehouse, "name">,
-  values: Pick<WarehouseFormValues, "name">,
+  warehouse: Pick<Warehouse, "name"> & Partial<Pick<Warehouse, "storageKind">>,
+  values: Pick<WarehouseFormValues, "name"> & Partial<Pick<WarehouseFormValues, "storageKind">>,
 ): UpdateWarehouseRequestDto {
+  const patch: UpdateWarehouseRequestDto = {};
   const name = values.name.trim();
 
-  return name !== warehouse.name ? { name } : {};
+  if (name !== warehouse.name) {
+    patch.name = name;
+  }
+
+  if (
+    values.storageKind !== undefined &&
+    values.storageKind !== pickableStorageKind(warehouse.storageKind)
+  ) {
+    patch.storage_kind = values.storageKind;
+  }
+
+  return patch;
 }
 
 export function isWarehouseNameTaken(
@@ -154,7 +203,8 @@ export function isWarehouseNameTaken(
  * ==========================================
  *
  * Parent (restaurant-wide) warehouses first,
- * then by branch name, then by name.
+ * then by branch name, then by name; the
+ * system ones (in transit, scrap) last.
  */
 export function sortWarehouses(
   warehouses: readonly Warehouse[],
@@ -163,6 +213,7 @@ export function sortWarehouses(
 ): Warehouse[] {
   return [...warehouses].sort(
     (a, b) =>
+      Number(Boolean(a.isSystem)) - Number(Boolean(b.isSystem)) ||
       Number(a.type === "child") - Number(b.type === "child") ||
       branchName(a.branchId).localeCompare(branchName(b.branchId), locale) ||
       a.name.localeCompare(b.name, locale),
@@ -186,7 +237,14 @@ export function filterWarehouses(
     );
 }
 
-export function countWarehouses(warehouses: readonly Warehouse[]) {
+/*
+ * The tiles count the restaurant's own
+ * warehouses: the system ones aren't
+ * counted.
+ */
+export function countWarehouses(all: readonly Warehouse[]) {
+  const warehouses = all.filter((warehouse) => !warehouse.isSystem);
+
   return {
     all: warehouses.length,
     active: warehouses.filter((warehouse) => warehouse.status === "active").length,

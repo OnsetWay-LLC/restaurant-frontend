@@ -1,0 +1,342 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…"
+  },
+  "employees": {
+    "title": "Employees",
+    "description": "HR records of your team — not the same as sign-in accounts.",
+    "add": "New employee",
+    "search": "Search by name, employee number or national ID",
+    "unknownBranch": "Unknown branch",
+    "filters": {
+      "status": "Employment status",
+      "all": "All",
+      "allPositions": "All positions"
+    },
+    "status": {
+      "active": "Working",
+      "on_leave": "On leave",
+      "suspended": "Suspended",
+      "terminated": "Left"
+    },
+    "columns": {
+      "name": "Employee",
+      "position": "Position",
+      "branch": "Branch",
+      "hireDate": "Hired",
+      "status": "Status"
+    },
+    "empty": {
+      "title": "No employees yet",
+      "description": "Add your team to keep their details, pay and attendance in one place."
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "attendance": {
+      "none": "Not set",
+      "biometric": "Fingerprint",
+      "pin": "PIN code",
+      "geofenced_mobile": "Mobile app (at the branch)"
+    },
+    "attendanceHint": {
+      "biometric": "Clocks in on the fingerprint device.",
+      "pin": "Clocks in with a personal code.",
+      "geofenced_mobile": "Clocks in from the phone, only inside the branch's area."
+    },
+    "fields": {
+      "fullName": "Full name",
+      "nationalId": "National ID",
+      "dateOfBirth": "Date of birth",
+      "gender": "Gender",
+      "nationality": "Nationality",
+      "photoUrl": "Photo link",
+      "branch": "Branch",
+      "hireDate": "Hire date",
+      "attendanceMethod": "Attendance method",
+      "baseSalary": "Base salary",
+      "currency": "Currency",
+      "socialSecurity": "Social security",
+      "bankName": "Bank",
+      "iban": "IBAN",
+      "terminationDate": "Last working day",
+      "code": "Employee number",
+      "position": "Position",
+      "createdAt": "Added",
+      "department": "Department"
+    },
+    "form": {
+      "newTitle": "New employee",
+      "editTitle": "Edit {{name}}",
+      "newDescription": "The employee number is given automatically.",
+      "editDescription": "Only what you change is saved.",
+      "create": "Add employee",
+      "save": "Save changes",
+      "created": "{{name}} added as {{code}}.",
+      "updated": "{{name}} updated.",
+      "sections": {
+        "personal": "Personal",
+        "work": "Work",
+        "pay": "Pay & bank"
+      },
+      "nationalIdHint": "Must be unique.",
+      "notSaid": "Not set",
+      "nationalityPlaceholder": "Choose a country",
+      "noMatches": "No matches",
+      "photoHint": "Optional — a link to a photo.",
+      "branchMoveHint": "Moving to another branch needs access to it.",
+      "branchPlaceholder": "Choose a branch",
+      "salaryHint": "Empty = 0. Up to 4 decimals.",
+      "currencyHint": "Empty = the branch's currency ({{currency}}).",
+      "branchCurrency": "The branch's currency",
+      "socialOn": "Enrolled in social security.",
+      "socialOff": "Not enrolled in social security.",
+      "ibanHint": "Spaces are fine — we check it as you type.",
+      "errors": {
+        "nameRequired": "Enter the full name.",
+        "nationalIdRequired": "Enter the national ID.",
+        "hireDateRequired": "Enter the hire date.",
+        "branchRequired": "Choose a branch.",
+        "tooLong": "That's too long.",
+        "dateInvalid": "Enter a real date.",
+        "birthAfterHire": "The birth date must be before the hire date.",
+        "ibanInvalid": "This IBAN isn't valid. Check the letters and digits.",
+        "salaryInvalid": "Enter a number ≥ 0 (up to 4 decimals).",
+        "urlInvalid": "Enter a link starting with http:// or https://."
+      },
+      "positionHint": "The job title from the positions list.",
+      "noPosition": "No position",
+      "noPositionsYet": "No positions yet — add them under Positions first."
+    },
+    "statusDialog": {
+      "active": {
+        "title": "Bring {{name}} back to work?",
+        "description": "They'll show as working again. A last working day is cleared.",
+        "confirm": "Back to work"
+      },
+      "on_leave": {
+        "title": "Put {{name}} on leave?",
+        "description": "They stay on the team; you can bring them back any time.",
+        "confirm": "On leave"
+      },
+      "suspended": {
+        "title": "Suspend {{name}}?",
+        "description": "They stay on the team but are marked as suspended.",
+        "confirm": "Suspend"
+      },
+      "terminated": {
+        "title": "End {{name}}'s employment?",
+        "description": "Their record and history are kept.",
+        "confirm": "End employment",
+        "hint": "Not before the hire date ({{date}}).",
+        "problem": {
+          "invalid": "Enter a real date.",
+          "beforeHire": "The last day can't be before the hire date."
+        }
+      },
+      "saved": "{{name}} is now: {{status}}."
+    },
+    "attendanceDialog": {
+      "title": "How does {{name}} clock in?",
+      "description": "Changes take effect right away.",
+      "saved": "Attendance method: {{method}}."
+    },
+    "actions": {
+      "backToWork": "Back to work",
+      "onLeave": "On leave",
+      "suspend": "Suspend",
+      "terminate": "End employment",
+      "edit": "Edit",
+      "attendance": "Attendance",
+      "statusFor": "Change status of {{name}}"
+    },
+    "profile": {
+      "back": "Employees",
+      "tabsLabel": "Employee sections",
+      "tabs": {
+        "overview": "Overview",
+        "personal": "Personal",
+        "pay": "Pay & bank"
+      },
+      "terminatedTitle": "Left on {{date}}",
+      "terminatedDescription": "Their record and history are kept.",
+      "suspendedTitle": "This employee is suspended.",
+      "onLeaveTitle": "This employee is on leave.",
+      "work": {
+        "title": "Work",
+        "description": "Where and since when."
+      },
+      "positionNone": "—",
+      "personal": {
+        "title": "Personal details",
+        "description": "Who this employee is."
+      },
+      "pay": {
+        "title": "Pay & bank",
+        "description": "Salary and where it's paid."
+      },
+      "yes": "Yes",
+      "no": "No"
+    },
+    "picker": {
+      "placeholder": "Search an employee",
+      "searching": "Searching…",
+      "noMatches": "No employee matches."
+    },
+    "user": {
+      "title": "Sign-in account",
+      "none": "Not linked to a user.",
+      "notActive": "This user can't sign in now (not active).",
+      "whyTitle": "Link a user so this person can punch in",
+      "whyDescription": "Punching in and the person's own screens (shifts, leave, payslips) need a linked sign-in account.",
+      "link": "Link a user",
+      "change": "Change",
+      "unlink": "Unlink",
+      "cancel": "Cancel",
+      "noUserAccess": "You need access to users to pick one.",
+      "linkTitle": "Link a sign-in account",
+      "linkDescription": "The user {{name}} signs in with.",
+      "pick": "User",
+      "pickHint": "A user can belong to one employee only.",
+      "pickPlaceholder": "Search by name, username or email",
+      "noUsers": "No user matches.",
+      "linked": "{{name}} is now linked to a user.",
+      "openOther": "Open the employee it is linked to",
+      "unlinkTitle": "Unlink {{user}}?",
+      "unlinkDescription": "This person won't be able to punch in until another user is linked.",
+      "unlinked": "{{name}} is no longer linked to a user.",
+      "statuses": {
+        "active": "Active",
+        "suspended": "Suspended",
+        "terminated": "Ended"
+      }
+    }
+  },
+  "departments": {
+    "title": "Departments",
+    "description": "How the restaurant is organized: kitchen, service, stores…",
+    "new": "New department",
+    "search": "Search departments",
+    "noMatches": "No department matches.",
+    "wholeRestaurant": "Whole restaurant",
+    "allBranches": "All branches",
+    "expand": "Show the departments under {{name}}",
+    "collapse": "Hide the departments under {{name}}",
+    "empty": {
+      "title": "No departments yet",
+      "description": "Add the main departments, then the ones under them."
+    },
+    "fields": {
+      "name": "Name",
+      "branch": "Branch",
+      "parent": "Under",
+      "manager": "Manager"
+    },
+    "actions": {
+      "for": "Actions for {{name}}",
+      "addChild": "Add a department under it",
+      "edit": "Edit"
+    },
+    "form": {
+      "newTitle": "New department",
+      "editTitle": "Edit department",
+      "description": "A department of the whole restaurant or of one branch.",
+      "namePlaceholder": "e.g. Kitchen",
+      "nameRequired": "Enter a name.",
+      "branchHint": "A sub-department stays in the same branch as the one above it.",
+      "parentHint": "Leave empty for a main department.",
+      "topLevel": "None (main department)",
+      "managerHint": "Optional — the employee who runs it.",
+      "clearManager": "Remove the manager",
+      "create": "Add department",
+      "save": "Save",
+      "created": "Department “{{name}}” added.",
+      "updated": "Department “{{name}}” saved."
+    }
+  },
+  "positions": {
+    "title": "Positions",
+    "description": "Job titles and who reports to whom.",
+    "new": "New position",
+    "search": "Search positions",
+    "noMatches": "No position matches.",
+    "showStopped": "Show stopped",
+    "viewLabel": "View",
+    "views": {
+      "list": "Positions",
+      "chart": "Org chart"
+    },
+    "top": "Top of the chart",
+    "reportsToLine": "Reports to {{title}}",
+    "active": "Active",
+    "stopped": "Stopped",
+    "gradeBadge": "Grade {{grade}}",
+    "empty": {
+      "title": "No positions yet",
+      "description": "Add job titles like Owner, Branch manager, Head chef."
+    },
+    "fields": {
+      "title": "Title",
+      "reportsTo": "Reports to",
+      "department": "Department",
+      "grade": "Grade",
+      "status": "Status"
+    },
+    "actions": {
+      "for": "Actions for {{title}}",
+      "edit": "Edit",
+      "addUnder": "Add a position under it",
+      "stop": "Stop",
+      "activate": "Reactivate"
+    },
+    "form": {
+      "newTitle": "New position",
+      "editTitle": "Edit position",
+      "description": "A job title and where it sits in the chart.",
+      "titlePlaceholder": "e.g. Head chef",
+      "titleRequired": "Enter a title.",
+      "reportsToHint": "Only active positions; never one below this one.",
+      "top": "Nobody (top of the chart)",
+      "noDepartment": "No department",
+      "gradeHint": "Optional, 0 to {{max}} — lower is more senior.",
+      "gradeInvalid": "Enter a whole number from 0 to 99.",
+      "create": "Add position",
+      "save": "Save",
+      "created": "Position “{{title}}” added.",
+      "updated": "Position “{{title}}” saved."
+    },
+    "status": {
+      "cancel": "Cancel",
+      "stop": {
+        "title": "Stop “{{title}}”?",
+        "description": "It can't be given to employees any more. It stays on past records.",
+        "confirm": "Stop",
+        "success": "“{{title}}” stopped."
+      },
+      "activate": {
+        "title": "Reactivate “{{title}}”?",
+        "description": "It can be given to employees again.",
+        "confirm": "Reactivate",
+        "success": "“{{title}}” is active again."
+      },
+      "inUse": {
+        "title": "Still in use — move these first",
+        "employees_one": "{{count}} active employee",
+        "employees_other": "{{count}} active employees",
+        "children_one": "{{count}} position under it",
+        "children_other": "{{count}} positions under it"
+      }
+    },
+    "chart": {
+      "branch": "Branch",
+      "allBranches": "All branches",
+      "vacant": "Vacant",
+      "empty": "No positions to show.",
+      "expand": "Show the positions under {{title}}",
+      "collapse": "Hide the positions under {{title}}"
+    }
+  }
+}

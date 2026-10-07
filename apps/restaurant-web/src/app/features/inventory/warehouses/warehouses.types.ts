@@ -23,6 +23,32 @@ export const WAREHOUSE_STATUSES = [
 
 export type WarehouseStatus = (typeof WAREHOUSE_STATUSES)[number];
 
+/*
+ * Inventory Completion v1.5 §1.1
+ *
+ * People pick one of the first four; the
+ * last two belong to the two system
+ * warehouses the server makes by itself
+ * (goods in transit, scrap).
+ */
+export const STORAGE_KINDS = [
+  "general",
+  "cold_storage",
+  "freezer",
+  "kitchen_prep",
+] as const;
+
+export type StorageKind = (typeof STORAGE_KINDS)[number];
+
+export const SYSTEM_STORAGE_KINDS = [
+  "in_transit",
+  "scrap",
+] as const;
+
+export type SystemStorageKind = (typeof SYSTEM_STORAGE_KINDS)[number];
+
+export type AnyStorageKind = StorageKind | SystemStorageKind;
+
 export interface WarehouseDto {
   id: string;
   restaurant_profile_id?: string;
@@ -38,6 +64,12 @@ export interface WarehouseDto {
   frozen_by: string | null;
   created_at: string;
   updated_at: string;
+  /*
+   * v1.5 §1.1 — older servers don't send
+   * them (read as general / not system).
+   */
+  storage_kind?: AnyStorageKind | null;
+  is_system?: boolean;
 }
 
 export interface Warehouse {
@@ -60,6 +92,14 @@ export interface Warehouse {
   frozenBy: string | null;
   createdAt: string;
   updatedAt: string;
+  storageKind: AnyStorageKind;
+
+  /*
+   * In transit / scrap: made by the server,
+   * never edited, frozen or moved by hand
+   * (SYSTEM_WAREHOUSE_LOCKED).
+   */
+  isSystem: boolean;
 }
 
 /*
@@ -67,9 +107,12 @@ export interface Warehouse {
  * restaurant_profile_id, status, frozen_*,
  * timestamps (§ Frontend Rules 5).
  */
-export type CreateWarehouseRequestDto =
+export type CreateWarehouseRequestDto = (
   | { code: string; name: string; warehouse_type: "parent" }
-  | { code: string; name: string; warehouse_type: "child"; branch_id: string };
+  | { code: string; name: string; warehouse_type: "child"; branch_id: string }
+) & {
+  storage_kind?: StorageKind;
+};
 
 /*
  * PATCH: only what changed. The contract
@@ -78,6 +121,7 @@ export type CreateWarehouseRequestDto =
  */
 export interface UpdateWarehouseRequestDto {
   name?: string;
+  storage_kind?: StorageKind;
 }
 
 export interface SupplyLinkDto {
