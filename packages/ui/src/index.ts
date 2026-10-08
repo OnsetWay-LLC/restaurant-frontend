@@ -237,4 +237,6 @@ export * from "./components/meter";
 
 export * from "./components/choice-chip";
 
+export * from "./components/file-dropzone";
+
 export * from "./composites";

@@ -157,7 +157,9 @@ export const ERROR_PAGE_KINDS =
   ) as ErrorPageKind[];
 
 /*
- * The staff App Launcher.
+ * The staff App Launcher. ?stay=1: the user
+ * chose to go there, so it never bounces them
+ * back into their only app.
  */
 export const APP_LAUNCHER_HREF =
-  "/apps";
+  "/apps?stay=1";

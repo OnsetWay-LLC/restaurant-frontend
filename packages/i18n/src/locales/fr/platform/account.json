@@ -1,9 +1,4 @@
 {
-  "eyebrow": "Compte",
-  "title": "Sécurité du compte",
-  "description": "Gérez la façon dont vous restez connecté à Onsetway.",
-  "backToApps": "Retour aux applications",
-  "signedInAs": "Connecté en tant que {{email}}",
   "sessions": {
     "title": "Se déconnecter de tous les appareils",
     "description": "Vous déconnecte partout où votre compte est connecté : autres ordinateurs, téléphones et navigateurs, y compris celui-ci. Utilisez cette option si vous vous êtes connecté sur un appareil partagé ou pensez que quelqu’un d’autre a accès à votre compte.",
@@ -28,5 +23,40 @@
     "errors": {
       "rejected": "Le nouveau mot de passe a été refusé. Vérifiez qu'il respecte toutes les règles."
     }
-  }
+  },
+  "page": {
+    "eyebrow": "Mon compte"
+  },
+  "tabs": {
+    "label": "Sections de Mon compte",
+    "today": "Aujourd’hui",
+    "schedule": "Mon planning",
+    "attendance": "Ma présence",
+    "requests": "Mes demandes",
+    "security": "Sécurité"
+  },
+  "identity": {
+    "code": "Matricule {{code}}",
+    "notLinked": {
+      "title": "Votre compte n’est lié à aucun dossier salarié",
+      "description": "Le pointage, les services et les demandes apparaîtront ici dès que les RH auront lié votre connexion à votre dossier."
+    },
+    "notActive": {
+      "title": "Votre dossier salarié n’est pas actif",
+      "description": "Contactez les RH si ce n’est pas normal."
+    }
+  },
+  "today": {
+    "punches": "Mes pointages",
+    "punchesHint": "Vos pointages et corrections.",
+    "corrections": "Mes demandes de correction",
+    "correctionsHint": "Ce que vous avez demandé à corriger et les réponses."
+  },
+  "requests": {
+    "soon": {
+      "title": "D’autres demandes arrivent",
+      "description": "Congés, départs anticipés, avances, bulletins de paie et évaluations apparaîtront ici."
+    }
+  },
+  "loadError": "Impossible de charger votre présence."
 }

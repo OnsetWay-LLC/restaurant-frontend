@@ -21,4 +21,18 @@ export const HR = {
   positionView: "hr.position.view",
   positionCreate: "hr.position.create",
   positionUpdate: "hr.position.update",
+  /*
+   * v1.0 §5 (documents) and §6 (contracts)
+   */
+  documentView: "hr.employee_document.view",
+  documentCreate: "hr.employee_document.create",
+  documentUpdate: "hr.employee_document.update",
+  contractView: "hr.contract.view",
+  contractCreate: "hr.contract.create",
+  contractUpdate: "hr.contract.update",
+  /*
+   * HR v1.2 §4 (shift swaps)
+   */
+  swapCreate: "hr.shift_swap.create",
+  swapApprove: "hr.shift_swap.approve",
 } as const;

@@ -16,6 +16,10 @@ import {
 } from "@onsetway/access-control";
 
 import {
+  BranchZonesProvider,
+} from "@onsetway/self-service";
+
+import {
   accessibleBranchesQueryKey,
   getAccessibleBranches,
 } from "./branch-api";
@@ -168,7 +172,9 @@ export function BranchProvider({
 
   return (
     <BranchContext.Provider value={value}>
-      <AccessScopeProvider scope={scope}>{children}</AccessScopeProvider>
+      <AccessScopeProvider scope={scope}>
+        <BranchZonesProvider zones={branches}>{children}</BranchZonesProvider>
+      </AccessScopeProvider>
     </BranchContext.Provider>
   );
 }

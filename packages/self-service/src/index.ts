@@ -1,0 +1,52 @@
+/*
+ * ==========================================
+ * @onsetway/self-service
+ * ==========================================
+ *
+ * The employee's own attendance — punch,
+ * schedule, punches and corrections, shift
+ * swaps — shared by:
+ *
+ * - Platform «My account» (/account) and the
+ *   punch strip on the apps page, so ANY
+ *   employee can punch, whatever app they have
+ * - Restaurant's manager screens (same types,
+ *   queries, rows and cards)
+ *
+ * Times are read in the branch's zone:
+ * wrap with <BranchZonesProvider>.
+ */
+
+// attendance (HR & Attendance v1.0)
+export * from "./attendance/attendance.types";
+export * from "./attendance/attendance-logic";
+export * from "./attendance/attendance.api";
+export * from "./attendance/attendance.queries";
+export * from "./attendance/attendance-permissions";
+export * from "./attendance/components/attendance-ui";
+export * from "./attendance/components/PunchRow";
+export * from "./attendance/components/CorrectionRow";
+export * from "./attendance/me/TodayPunchCard";
+export * from "./attendance/me/PunchStrip";
+export * from "./attendance/me/MyShiftsSection";
+export * from "./attendance/me/MyScheduleSection";
+export * from "./attendance/me/MyAttendanceSection";
+export * from "./attendance/me/CorrectionRequestSheet";
+export * from "./attendance/me/use-punch-action";
+
+// shift swaps (v1.2 §4)
+export * from "./swaps/swaps.types";
+export * from "./swaps/swap-logic";
+export * from "./swaps/swaps.api";
+export * from "./swaps/swaps.queries";
+export * from "./swaps/components/SwapCard";
+export * from "./swaps/components/MySwapsSection";
+export * from "./swaps/components/RequestSwapSheet";
+
+// branch time zones
+export * from "./zone-context";
+export * from "./BranchZonesProvider";
+
+export {
+  HR as SELF_SERVICE_HR,
+} from "./self-permissions";

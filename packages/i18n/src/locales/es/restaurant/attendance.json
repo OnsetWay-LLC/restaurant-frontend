@@ -1,0 +1,501 @@
+{
+  "filters": {
+    "branch": "Sucursal",
+    "allBranches": "Todas las sucursales",
+    "from": "Desde",
+    "to": "Hasta"
+  },
+  "units": {
+    "minutes": "min",
+    "meters": "m"
+  },
+  "directions": {
+    "check_in": "Entrada",
+    "check_out": "Salida",
+    "break_start": "Descanso",
+    "break_end": "Vuelta del descanso"
+  },
+  "decisions": {
+    "pending_approval": "Pendiente",
+    "approved": "Aprobada",
+    "rejected": "Rechazada"
+  },
+  "flags": {
+    "absent": "Ausente",
+    "missing_check_out": "Sin salida",
+    "break_auto_closed": "Descanso cerrado solo",
+    "unpaired_punch": "Fichajes fuera de orden"
+  },
+  "dayTypes": {
+    "normal_day": "Día laborable",
+    "weekly_off": "Descanso semanal",
+    "public_holiday": "Festivo"
+  },
+  "reject": {
+    "reason": "Motivo",
+    "cancel": "Cancelar",
+    "confirm": "Rechazar"
+  },
+  "settings": {
+    "title": "Ajustes de asistencia",
+    "description": "Cómo se ficha en cada sucursal, reglas de la jornada y horas extra.",
+    "notConfigured": {
+      "title": "El fichaje está apagado en esta sucursal",
+      "description": "Nadie puede fichar aquí hasta guardar estos ajustes por primera vez."
+    },
+    "mode": {
+      "title": "Cómo se ficha",
+      "description": "Qué demuestra que el empleado está en la sucursal."
+    },
+    "modes": {
+      "ip": {
+        "title": "Red de la sucursal",
+        "description": "Solo desde internet de la sucursal."
+      },
+      "gps": {
+        "title": "Ubicación",
+        "description": "Dentro del área de la sucursal (ubicación del móvil)."
+      },
+      "ip_or_gps": {
+        "title": "Red o ubicación",
+        "description": "Basta con una."
+      },
+      "ip_and_gps": {
+        "title": "Red y ubicación",
+        "description": "Se necesitan las dos (lo más estricto)."
+      }
+    },
+    "network": {
+      "title": "Red de la sucursal",
+      "description": "La dirección pública de internet de la sucursal, o un rango.",
+      "ipLabel": "Dirección {{number}}",
+      "remove": "Quitar dirección {{number}}",
+      "add": "Añadir dirección",
+      "hint": "p. ej. 212.34.10.5 o 212.34.10.0/24. Pregunta a tu proveedor si no estás seguro."
+    },
+    "location": {
+      "title": "Ubicación de la sucursal",
+      "description": "El centro de la sucursal y a qué distancia se acepta un fichaje.",
+      "lat": "Latitud",
+      "lng": "Longitud",
+      "useMine": "Usar mi ubicación",
+      "locating": "Buscando tu ubicación…",
+      "useMineHint": "Hazlo dentro de la sucursal y compruébalo en el mapa.",
+      "openMap": "Ver en el mapa",
+      "found": "Ubicación fijada (precisión aprox. {{accuracy}} m).",
+      "denied": "No se permitió la ubicación. Permítela en el navegador o escribe los números.",
+      "unsupported": "Este dispositivo no puede compartir su ubicación.",
+      "radius": "Radio",
+      "radiusHint": "De 10 a 5000 m alrededor del centro.",
+      "accuracy": "Margen de precisión",
+      "accuracyHint": "Metros extra por el error del GPS.",
+      "total": "Se acepta fichar hasta {{meters}} m del centro."
+    },
+    "day": {
+      "title": "Jornada",
+      "description": "Minutos de tolerancia y el tiempo requerido por defecto.",
+      "lateGrace": "Tolerancia de retraso",
+      "earlyGrace": "Tolerancia de salida anticipada",
+      "standard": "Tiempo requerido por defecto",
+      "graceHint": "El retraso cuenta solo pasada la tolerancia, y entonces completo. Una plantilla de turno puede tener la suya."
+    },
+    "weeklyOff": {
+      "title": "Días de descanso semanal",
+      "description": "Trabajar estos días sin turno cuenta como día de descanso."
+    },
+    "overtime": {
+      "title": "Horas extra",
+      "description": "Cuándo el tiempo de más es hora extra y cómo se paga.",
+      "threshold": "Tiempo extra mínimo",
+      "normal": "Día laborable",
+      "weeklyOff": "Descanso semanal",
+      "holiday": "Festivo",
+      "hint": "Las horas extra esperan la aprobación del responsable."
+    },
+    "errors": {
+      "ipsRequired": "Añade al menos una dirección.",
+      "ipInvalid": "No es una IP o rango válido.",
+      "latInvalid": "Latitud entre -90 y 90.",
+      "lngInvalid": "Longitud entre -180 y 180.",
+      "radiusInvalid": "Entre 10 y 5000 m.",
+      "accuracyInvalid": "Hasta 500 m.",
+      "minutesInvalid": "Minutos enteros hasta 240.",
+      "standardInvalid": "Entre 1 y 1440 minutos.",
+      "multiplierInvalid": "1 o más, hasta 2 decimales."
+    },
+    "save": "Guardar ajustes",
+    "saving": "Guardando…",
+    "saved": "Ajustes de asistencia guardados.",
+    "lastSaved": "Guardado el {{date}}",
+    "neverSaved": "Aún sin guardar"
+  },
+  "templates": {
+    "title": "Plantillas de turno",
+    "description": "Turnos reutilizables: horario, días, descanso y tolerancia.",
+    "new": "Nueva plantilla",
+    "edit": "Editar",
+    "showStopped": "Mostrar detenidas",
+    "stopped": "Detenida",
+    "night": "Turno de noche",
+    "summary": "{{hours}} requeridas · descanso {{breakMinutes}} min ({{breakType}})",
+    "ownGrace": "tolerancia propia {{minutes}} min",
+    "empty": {
+      "title": "Aún no hay plantillas",
+      "description": "Añade plantillas como Mañana o Tarde y repártelas en el cuadrante."
+    },
+    "breakTypes": {
+      "unpaid": "No pagado",
+      "paid": "Pagado"
+    },
+    "breakHints": {
+      "unpaid": "Se descuenta todo el descanso.",
+      "paid": "Solo se descuenta lo que pase del límite."
+    },
+    "fields": {
+      "name": "Nombre",
+      "start": "Empieza",
+      "end": "Termina",
+      "days": "Días",
+      "breakType": "Descanso",
+      "breakMax": "Límite de descanso (min)",
+      "standard": "Tiempo requerido (min)",
+      "lateGrace": "Tolerancia de retraso (min)",
+      "earlyGrace": "Tolerancia de salida (min)",
+      "active": "Activa"
+    },
+    "form": {
+      "newTitle": "Nueva plantilla de turno",
+      "editTitle": "Editar plantilla de turno",
+      "description": "Un turno que puedes dar a muchos empleados.",
+      "create": "Añadir plantilla",
+      "save": "Guardar",
+      "created": "Plantilla «{{name}}» añadida.",
+      "updated": "Plantilla «{{name}}» guardada.",
+      "namePlaceholder": "p. ej. Mañana",
+      "length": "Duración: {{length}}.",
+      "overnight": "Turno de noche: termina al día siguiente ({{length}}).",
+      "standardHint": "Vacío = {{hours}} (duración menos descanso no pagado).",
+      "graceHint": "Vacío = el de la sucursal.",
+      "activeHint": "Las plantillas detenidas no se pueden repartir.",
+      "editNote": "Los cambios solo afectan a turnos nuevos; los ya repartidos no cambian.",
+      "branchRequired": "Elige una sucursal.",
+      "nameRequired": "Escribe un nombre.",
+      "tooLong": "Demasiado largo.",
+      "timeInvalid": "Escribe una hora como 08:00.",
+      "sameTimes": "El inicio y el fin no pueden coincidir.",
+      "daysRequired": "Elige al menos un día.",
+      "standardInvalid": "Entre 1 minuto y la duración del turno."
+    }
+  },
+  "schedule": {
+    "title": "Cuadrante de turnos",
+    "description": "Quién trabaja y cuándo, semana a semana.",
+    "previousWeek": "Semana anterior",
+    "nextWeek": "Semana siguiente",
+    "thisWeek": "Esta semana",
+    "noTemplates": "Esta sucursal no tiene plantillas de turno activas.",
+    "toTemplates": "Plantillas de turno",
+    "error": "No se pudo cargar el cuadrante.",
+    "retry": "Reintentar",
+    "empty": {
+      "title": "Nadie a quien asignar",
+      "description": "No hay empleados activos ni turnos en esta sucursal esta semana."
+    },
+    "fields": {
+      "employee": "Empleado",
+      "employees": "Empleados",
+      "template": "Turno",
+      "templatePlaceholder": "Elige un turno"
+    },
+    "assign": {
+      "label": "Dar un turno a {{name}} el {{day}}",
+      "title": "Dar un turno",
+      "description": "{{name}} · {{day}}",
+      "submit": "Dar turno",
+      "done": "Turno dado a {{name}}.",
+      "notUsualDay": "no es uno de sus días"
+    },
+    "remove": {
+      "label": "Quitar el turno de {{name}}",
+      "title": "¿Quitar este turno?",
+      "description": "{{shift}} de {{name}} el {{day}}.",
+      "confirm": "Quitar",
+      "done": "Turno quitado."
+    },
+    "bulk": {
+      "open": "Repartir turnos en bloque",
+      "title": "Repartir turnos en bloque",
+      "description": "Un turno a varios empleados en un periodo (hasta {{max}} días), solo en los días del turno.",
+      "submit_one": "Dar {{count}} turno",
+      "submit_other": "Dar {{count}} turnos",
+      "selectAll": "Todos",
+      "estimate_one": "Se creará hasta {{count}} turno.",
+      "estimate_other": "Se crearán hasta {{count}} turnos.",
+      "estimateHint": "Los días que chocan con otro turno se saltan y se listan.",
+      "resultTitle": "Turnos repartidos",
+      "created_one": "{{count}} turno creado.",
+      "created_other": "{{count}} turnos creados.",
+      "skipped_one": "{{count}} saltado: mira el motivo abajo.",
+      "skipped_other": "{{count}} saltados: mira los motivos abajo.",
+      "done": "Hecho",
+      "employeesRequired": "Elige al menos un empleado.",
+      "templateRequired": "Elige un turno.",
+      "fromRequired": "Elige el primer día.",
+      "toRequired": "Elige el último día.",
+      "toBeforeFrom": "El último día es anterior al primero.",
+      "tooLong": "Hasta 62 días."
+    }
+  },
+  "daily": {
+    "title": "Asistencia diaria",
+    "description": "El día de cada empleado: entrada, salida, neto, retrasos y horas extra.",
+    "needsReview": "Por revisar",
+    "empty": {
+      "title": "Sin asistencia en este periodo",
+      "description": "Los días aparecen cuando empiezan los turnos o llegan fichajes."
+    },
+    "planned": "Turno {{from}} – {{to}}",
+    "noShift": "Sin turno",
+    "actual": "Entrada {{from}} · Salida {{to}}",
+    "net": "Neto",
+    "late": "Retraso",
+    "earlyLeave": "Salida anticipada",
+    "overtime": "Horas extra",
+    "recompute": {
+      "open": "Recalcular",
+      "title": "Recalcular asistencia",
+      "description": "Rehacer los totales diarios desde los fichajes (hasta {{max}} días), p. ej. antes de la hoja mensual.",
+      "submit": "Recalcular",
+      "done_one": "{{count}} día recalculado.",
+      "done_other": "{{count}} días recalculados."
+    }
+  },
+  "punches": {
+    "title": "Fichajes",
+    "description": "Cada fichaje y cómo se comprobó.",
+    "empty": {
+      "title": "Sin fichajes",
+      "description": "Nada en este periodo."
+    },
+    "how": {
+      "ip": "Red de la sucursal",
+      "gps": "Ubicación",
+      "gpsDistance": "Ubicación · {{meters}} m",
+      "both": "Red + ubicación",
+      "correction": "Corrección"
+    },
+    "voided": "Sustituido"
+  },
+  "corrections": {
+    "title": "Solicitudes de corrección",
+    "description": "Fichajes que faltan o están mal y piden corregir.",
+    "statusLabel": "Estado",
+    "empty": {
+      "pending_approval": "Nada pendiente.",
+      "approved": "No hay solicitudes aprobadas.",
+      "rejected": "No hay solicitudes rechazadas."
+    },
+    "add": "Añadir un fichaje que falta:",
+    "replace": "Sustituir un fichaje por:",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "approved": "Aprobada para {{name}}.",
+    "rejected": "Solicitud rechazada.",
+    "rejectTitle": "¿Rechazar la solicitud de {{name}}?",
+    "rejectDescription": "Verá tu motivo.",
+    "rejectedBecause": "Rechazada: {{reason}}",
+    "yours": "Es tu propia solicitud: decide otra persona.",
+    "form": {
+      "title": "Pedir una corrección",
+      "description": "Los fichajes no se editan: un responsable aprueba y se añade el correcto.",
+      "day": "Día",
+      "dayHint": "Hasta {{days}} días atrás.",
+      "which": "Qué corregir",
+      "missing": "Un fichaje que falta",
+      "replaceOption": "Sustituir {{direction}} de las {{time}}",
+      "direction": "Fichaje",
+      "time": "Hora correcta",
+      "nextDay": "Mañana siguiente",
+      "nextDayHint": "Para un turno de noche que acabó tras medianoche.",
+      "reason": "Motivo",
+      "reasonPlaceholder": "p. ej. Olvidé fichar la salida",
+      "note": "Se avisa a tu responsable. Puedes seguirla en Mi asistencia.",
+      "submit": "Enviar solicitud",
+      "sent": "Solicitud enviada.",
+      "dayRequired": "Elige el día.",
+      "dayFuture": "Ese día aún no ha llegado.",
+      "dayTooOld": "Demasiado antiguo (más de 7 días).",
+      "reasonRequired": "Escribe el motivo.",
+      "tooLong": "Demasiado largo."
+    }
+  },
+  "overtime": {
+    "title": "Horas extra",
+    "description": "Tiempo de más pendiente de aprobación.",
+    "note": "Si una corrección cambia horas extra aprobadas, vuelven aquí para aprobarse de nuevo.",
+    "empty": {
+      "pending_approval": "No hay horas extra pendientes.",
+      "approved": "No hay horas extra aprobadas.",
+      "rejected": "No hay horas extra rechazadas."
+    },
+    "approved": "Horas extra aprobadas para {{name}}.",
+    "rejected": "Horas extra rechazadas.",
+    "rejectTitle": "¿Rechazar las horas extra de {{name}}?",
+    "rejectDescription": "Verá tu motivo."
+  },
+  "me": {
+    "error": "No se pudo cargar.",
+    "schedule": {
+      "title": "Mi cuadrante",
+      "description": "Tus turnos de los próximos {{days}} días.",
+      "today": "Hoy",
+      "empty": "No hay turnos próximos.",
+      "notConnected": "Tu cuadrante aún no está conectado",
+      "notConnectedHint": "Aparecerá aquí cuando el servidor permita al personal ver sus propios turnos."
+    },
+    "attendance": {
+      "title": "Mi asistencia",
+      "description": "Tus fichajes y solicitudes de corrección.",
+      "tabs": "Vista",
+      "punches": "Fichajes",
+      "corrections": "Solicitudes de corrección",
+      "ask": "Pedir una corrección",
+      "fix": "Corregir",
+      "noCorrections": "No has pedido correcciones."
+    }
+  },
+  "today": {
+    "shift": "{{name}} · {{from}} – {{to}}",
+    "noShift": "Hoy no hay turno",
+    "states": {
+      "out": "Fuera",
+      "in": "Trabajando",
+      "on_break": "En descanso"
+    },
+    "modes": {
+      "ip": "Red de la sucursal",
+      "gps": "Tu ubicación",
+      "ip_or_gps": "Red o ubicación",
+      "ip_and_gps": "Red y ubicación"
+    },
+    "buttons": {
+      "check_in": "Fichar entrada",
+      "check_out": "Fichar salida",
+      "break_start": "Empezar descanso",
+      "break_end": "Terminar descanso"
+    },
+    "done": {
+      "check_in": "Entrada fichada a las {{time}}.",
+      "check_out": "Salida fichada a las {{time}}.",
+      "break_start": "Descanso iniciado a las {{time}}.",
+      "break_end": "Vuelta del descanso a las {{time}}."
+    },
+    "locating": "Obteniendo tu ubicación…",
+    "dayDone": "Has terminado por hoy.",
+    "punches": "Fichajes de hoy",
+    "errors": {
+      "locationTitle": "Activa la ubicación",
+      "locationDescription": "Esta sucursal comprueba dónde estás. Permite la ubicación e inténtalo de nuevo.",
+      "farTitle": "Estás fuera del área de la sucursal",
+      "farDescription": "Estás a {{distance}} m; se permiten hasta {{allowed}} m.",
+      "retrySafe": "No llegó respuesta. Reintentar es seguro: no se fichará dos veces.",
+      "codes": {
+        "LOCATION_REQUIRED": "Activa la ubicación e inténtalo de nuevo.",
+        "OUTSIDE_BRANCH_NETWORK": "Conéctate a la red de la sucursal para fichar.",
+        "ATTENDANCE_NOT_CONFIGURED": "El fichaje de tu sucursal aún no está configurado: avisa a tu responsable.",
+        "INVALID_PUNCH_SEQUENCE": "Ese fichaje no corresponde ahora; se actualizaron los botones."
+      }
+    }
+  },
+  "profile": {
+    "last30": "Últimos 30 días",
+    "openDaily": "Abrir asistencia diaria",
+    "empty": "Sin asistencia en los últimos 30 días."
+  },
+  "swaps": {
+    "title": "Cambios de turno",
+    "description": "Solicitudes de cambio y cobertura pendientes del responsable.",
+    "statusLabel": "Estado",
+    "allStatuses": "Todos los estados",
+    "empty": "No hay solicitudes de cambio aquí.",
+    "ask": "Pedir cambio",
+    "accept": "Aceptar",
+    "accepted": "Aceptaste la solicitud de {{name}}; ahora pasa al responsable.",
+    "reject": "Rechazar",
+    "rejected": "Solicitud rechazada.",
+    "rejectTitle": "¿Rechazar la solicitud de {{name}}?",
+    "rejectDescription": "Verá tu motivo.",
+    "approve": "Aprobar",
+    "approved": "Cambio aprobado: los turnos se movieron.",
+    "cancel": "Cancelar solicitud",
+    "cancelTitle": "¿Cancelar esta solicitud?",
+    "cancelDescription": "Tu compañero y tu responsable dejarán de verla.",
+    "cancelConfirm": "Cancelar solicitud",
+    "cancelled": "Solicitud cancelada.",
+    "youArePart": "Formas parte de este cambio: decide otra persona.",
+    "statuses": {
+      "pending_target_approval": "Pendiente del compañero",
+      "pending_manager_approval": "Pendiente del responsable",
+      "approved": "Aprobado",
+      "rejected": "Rechazado",
+      "cancelled": "Cancelado",
+      "expired": "Caducado"
+    },
+    "kinds": {
+      "cover": "Cobertura",
+      "exchange": "Intercambio"
+    },
+    "expiring": {
+      "now": "Caduca en cualquier momento",
+      "hours_one": "Caduca en {{count}} hora",
+      "hours_other": "Caduca en {{count}} horas",
+      "minutes_one": "Caduca en {{count}} minuto",
+      "minutes_other": "Caduca en {{count}} minutos"
+    },
+    "card": {
+      "gives": "{{name}} da",
+      "givesBack": "{{name}} da a cambio",
+      "covers": "{{name}} cubre",
+      "nothingBack": "Nada a cambio"
+    },
+    "mine": {
+      "title": "Cambios de turno",
+      "description": "Pide a un compañero que cubra o cambie un turno.",
+      "waiting": "Esperan tu respuesta",
+      "requests": "Mis solicitudes",
+      "none": "No has pedido ningún cambio.",
+      "history": "Solicitudes anteriores para ti"
+    },
+    "form": {
+      "title": "Pedir cambio de este turno",
+      "kind": "Tipo",
+      "coverHint": "Un compañero se queda con este turno.",
+      "exchangeHint": "Tú te quedas con uno de sus turnos.",
+      "colleague": "Compañero",
+      "colleaguePlaceholder": "Elige un compañero",
+      "colleaguesNotConnected": "La lista de compañeros aún no está conectada",
+      "colleaguesNotConnectedHint": "Aparecerá cuando el servidor permita al personal ver a los compañeros de su sucursal.",
+      "shiftsNotConnected": "Sus turnos aún no están conectados.",
+      "theirShift": "Su turno",
+      "theirShiftPlaceholder": "Elige su turno",
+      "noTheirShifts": "No tiene turnos próximos para cambiar.",
+      "reason": "Motivo",
+      "reasonPlaceholder": "p. ej. Cita médica",
+      "flow": "Primero responde tu compañero y luego el responsable. Sin respuesta en 48 horas, la solicitud caduca.",
+      "submit": "Enviar solicitud",
+      "sent": "Solicitud enviada a tu compañero.",
+      "targetRequired": "Elige un compañero.",
+      "targetShiftRequired": "Elige su turno."
+    }
+  },
+  "strip": {
+    "label": "Asistencia de hoy",
+    "greeting": {
+      "morning": "Buenos días, {{name}}",
+      "afternoon": "Buenas tardes, {{name}}",
+      "evening": "Buenas noches, {{name}}"
+    },
+    "openAccount": "Mi cuenta",
+    "dayDone": "Ya terminaste por hoy"
+  }
+}

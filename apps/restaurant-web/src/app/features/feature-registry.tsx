@@ -5,6 +5,7 @@ import {
   BriefcaseBusiness,
   Network,
   BellRing,
+  FileWarning,
   Boxes,
   ClipboardList,
   Building2,
@@ -28,7 +29,55 @@ import {
   UserRound,
   Users,
   Warehouse,
+  CalendarCheck2,
+  CalendarDays,
+  Clock3,
+  FilePenLine,
+  Fingerprint,
+  HandHelping,
+  Timer,
 } from "lucide-react";
+
+import {
+  ATT,
+} from "@onsetway/self-service";
+
+import {
+  DailyAttendancePage,
+} from "./attendance/daily/DailyAttendancePage";
+
+import {
+  PunchesPage,
+} from "./attendance/daily/PunchesPage";
+
+import {
+  CorrectionsPage,
+} from "./attendance/decisions/CorrectionsPage";
+
+import {
+  OvertimePage,
+} from "./attendance/decisions/OvertimePage";
+
+
+import {
+  GoToAccount,
+} from "./attendance/me/GoToAccount";
+
+import {
+  AttendanceSettingsPage,
+} from "./attendance/settings/AttendanceSettingsPage";
+
+import {
+  ShiftSchedulePage,
+} from "./attendance/shifts/ShiftSchedulePage";
+
+import {
+  ShiftTemplatesPage,
+} from "./attendance/shifts/ShiftTemplatesPage";
+
+import {
+  ShiftSwapsPage,
+} from "./attendance/swaps/ShiftSwapsPage";
 
 import {
   StockCountPage,
@@ -153,6 +202,10 @@ import {
 } from "./hr/positions/PositionsPage";
 
 import {
+  HrAlertsPage,
+} from "./hr/alerts/HrAlertsPage";
+
+import {
   BatchDetailPage,
 } from "./inventory/batches/BatchDetailPage";
 
@@ -242,6 +295,27 @@ import type {
  * available (see restaurant-router.tsx).
  */
 export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
+  /*
+   * MY SERVICES moved to platform «My account»
+   * (/account): old links redirect there.
+   */
+  {
+    key: "my-services",
+    path: "me",
+    labelKey: "navigation.myServices",
+    icon: HandHelping,
+    element: <GoToAccount />,
+    hidden: true,
+  },
+  {
+    key: "my-attendance",
+    path: "me/attendance",
+    labelKey: "navigation.myAttendance",
+    icon: Fingerprint,
+    element: <GoToAccount />,
+    hidden: true,
+  },
+
   /*
    * ORGANIZATION
    * restaurant-profile-and-branches.md
@@ -647,6 +721,98 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: HR.positionView,
     element: <PositionsPage />,
   },
+  /*
+   * v1.0 §5–§6: documents and contracts that
+   * are about to expire
+   */
+  {
+    key: "hr-alerts",
+    section: "hr",
+    path: "hr/alerts",
+    labelKey: "navigation.hrAlerts",
+    descriptionKey: "features.hrAlerts",
+    icon: FileWarning,
+    permission: HR.documentView,
+    element: <HrAlertsPage />,
+  },
+
+  /*
+   * ATTENDANCE — HR & Attendance v1.0 §7–§11
+   * (codes: features/attendance/attendance-permissions.ts)
+   */
+  {
+    key: "attendance-daily",
+    section: "attendance",
+    path: "attendance/daily",
+    labelKey: "navigation.attendanceDaily",
+    descriptionKey: "features.attendanceDaily",
+    icon: CalendarCheck2,
+    permission: ATT.summaryView,
+    element: <DailyAttendancePage />,
+  },
+  {
+    key: "attendance-schedule",
+    section: "attendance",
+    path: "attendance/schedule",
+    labelKey: "navigation.attendanceSchedule",
+    descriptionKey: "features.attendanceSchedule",
+    icon: CalendarDays,
+    permission: ATT.shiftView,
+    element: <ShiftSchedulePage />,
+  },
+  {
+    key: "attendance-templates",
+    section: "attendance",
+    path: "attendance/shift-templates",
+    labelKey: "navigation.attendanceTemplates",
+    descriptionKey: "features.attendanceTemplates",
+    icon: Clock3,
+    permission: ATT.shiftView,
+    element: <ShiftTemplatesPage />,
+  },
+  {
+    key: "attendance-corrections",
+    section: "attendance",
+    path: "attendance/corrections",
+    labelKey: "navigation.attendanceCorrections",
+    descriptionKey: "features.attendanceCorrections",
+    icon: FilePenLine,
+    permission: ATT.correctionApprove,
+    element: <CorrectionsPage />,
+  },
+  {
+    key: "attendance-overtime",
+    section: "attendance",
+    path: "attendance/overtime",
+    labelKey: "navigation.attendanceOvertime",
+    descriptionKey: "features.attendanceOvertime",
+    icon: Timer,
+    permission: ATT.overtimeApprove,
+    element: <OvertimePage />,
+  },
+  /*
+   * HR v1.2 §4
+   */
+  {
+    key: "attendance-swaps",
+    section: "attendance",
+    path: "attendance/shift-swaps",
+    labelKey: "navigation.attendanceSwaps",
+    descriptionKey: "features.attendanceSwaps",
+    icon: ArrowLeftRight,
+    permission: HR.swapApprove,
+    element: <ShiftSwapsPage />,
+  },
+  {
+    key: "attendance-punches",
+    section: "attendance",
+    path: "attendance/punches",
+    labelKey: "navigation.attendancePunches",
+    descriptionKey: "features.attendancePunches",
+    icon: Fingerprint,
+    permission: ATT.checkInView,
+    element: <PunchesPage />,
+  },
 
   /*
    * ACCOUNTING (head office only)
@@ -762,6 +928,19 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: SlidersHorizontal,
     permission: INV.settingsConfigure,
     element: <InventorySettingsPage />,
+  },
+  /*
+   * HR & Attendance v1.0 §7
+   */
+  {
+    key: "attendance-settings",
+    section: "settings",
+    path: "settings/attendance",
+    labelKey: "navigation.attendanceSettings",
+    descriptionKey: "features.attendanceSettings",
+    icon: Fingerprint,
+    permission: ATT.settingsConfigure,
+    element: <AttendanceSettingsPage />,
   },
   /*
    * Inventory Completion v1.5 §5.3

@@ -1,9 +1,4 @@
 {
-  "eyebrow": "Account",
-  "title": "Account security",
-  "description": "Manage how you stay signed in to Onsetway.",
-  "backToApps": "Back to applications",
-  "signedInAs": "Signed in as {{email}}",
   "sessions": {
     "title": "Sign out of all devices",
     "description": "Signs you out everywhere your account is signed in — other computers, phones and browsers, including this one. Use it if you signed in on a shared device or think someone else may have access to your account.",
@@ -28,5 +23,40 @@
     "errors": {
       "rejected": "The new password was rejected. Check that it meets every rule."
     }
-  }
+  },
+  "page": {
+    "eyebrow": "My account"
+  },
+  "tabs": {
+    "label": "My account sections",
+    "today": "Today",
+    "schedule": "My schedule",
+    "attendance": "My attendance",
+    "requests": "My requests",
+    "security": "Security"
+  },
+  "identity": {
+    "code": "Employee no. {{code}}",
+    "notLinked": {
+      "title": "Your account isn't linked to an employee file",
+      "description": "Punching, shifts and requests show up here once HR links your sign-in to your employee file."
+    },
+    "notActive": {
+      "title": "Your employee file isn't active",
+      "description": "Talk to HR if this isn't right."
+    }
+  },
+  "today": {
+    "punches": "My punches",
+    "punchesHint": "Your punches and fixes.",
+    "corrections": "My correction requests",
+    "correctionsHint": "What you asked to fix and the answers."
+  },
+  "requests": {
+    "soon": {
+      "title": "More requests are on the way",
+      "description": "Leave, early leave, salary advances, payslips and reviews will show up here."
+    }
+  },
+  "loadError": "Your attendance couldn't be loaded."
 }

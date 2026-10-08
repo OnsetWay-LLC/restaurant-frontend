@@ -8,6 +8,7 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  AppsHomeButton,
   BranchSelector,
   IconButton,
   LanguageSwitcher,
@@ -24,6 +25,10 @@ import {
   AppBreadcrumb,
   type BreadcrumbItem,
 } from "../breadcrumb";
+
+import {
+  APPS_HOME_HREF,
+} from "../../lib/platform-links";
 
 export interface RestaurantHeaderProps {
   breadcrumbs:
@@ -176,6 +181,27 @@ export function RestaurantHeader({
             }
           />
         </div>
+
+        {/* Back to the apps page — on every
+            screen, every size */}
+        <AppsHomeButton
+          href={APPS_HOME_HREF}
+          label={tCommon(
+            "composite.apps",
+          )}
+        />
+
+        <span
+          aria-hidden="true"
+          className="
+            hidden
+            h-6
+            w-px
+            bg-border
+
+            sm:block
+          "
+        />
 
         {/* Breadcrumb */}
         <div
@@ -364,7 +390,7 @@ export function RestaurantHeader({
           dir={dir}
           ariaLabel={
             tCommon(
-              "composite.userMenu",
+              "userMenu",
             )
           }
         />

@@ -1,0 +1,501 @@
+{
+  "filters": {
+    "branch": "Sede",
+    "allBranches": "Tutte le sedi",
+    "from": "Dal",
+    "to": "Al"
+  },
+  "units": {
+    "minutes": "min",
+    "meters": "m"
+  },
+  "directions": {
+    "check_in": "Entrata",
+    "check_out": "Uscita",
+    "break_start": "Pausa",
+    "break_end": "Rientro dalla pausa"
+  },
+  "decisions": {
+    "pending_approval": "In attesa",
+    "approved": "Approvata",
+    "rejected": "Respinta"
+  },
+  "flags": {
+    "absent": "Assente",
+    "missing_check_out": "Senza uscita",
+    "break_auto_closed": "Pausa chiusa da sola",
+    "unpaired_punch": "Timbrature fuori ordine"
+  },
+  "dayTypes": {
+    "normal_day": "Giorno lavorativo",
+    "weekly_off": "Riposo settimanale",
+    "public_holiday": "Festivo"
+  },
+  "reject": {
+    "reason": "Motivo",
+    "cancel": "Annulla",
+    "confirm": "Respingi"
+  },
+  "settings": {
+    "title": "Impostazioni presenze",
+    "description": "Come si timbra in ogni sede, regole della giornata e straordinari.",
+    "notConfigured": {
+      "title": "La timbratura è spenta in questa sede",
+      "description": "Nessuno può timbrare qui finché queste impostazioni non vengono salvate la prima volta."
+    },
+    "mode": {
+      "title": "Come si timbra",
+      "description": "Cosa dimostra che il dipendente è in sede."
+    },
+    "modes": {
+      "ip": {
+        "title": "Rete della sede",
+        "description": "Solo dalla connessione della sede."
+      },
+      "gps": {
+        "title": "Posizione",
+        "description": "Dentro l'area della sede (posizione del telefono)."
+      },
+      "ip_or_gps": {
+        "title": "Rete o posizione",
+        "description": "Ne basta una."
+      },
+      "ip_and_gps": {
+        "title": "Rete e posizione",
+        "description": "Servono entrambe (più severo)."
+      }
+    },
+    "network": {
+      "title": "Rete della sede",
+      "description": "L'indirizzo internet pubblico della sede, o un intervallo.",
+      "ipLabel": "Indirizzo {{number}}",
+      "remove": "Rimuovi indirizzo {{number}}",
+      "add": "Aggiungi indirizzo",
+      "hint": "es. 212.34.10.5 o 212.34.10.0/24. Chiedi al tuo provider se non sei sicuro."
+    },
+    "location": {
+      "title": "Posizione della sede",
+      "description": "Il centro della sede e fino a che distanza si accetta la timbratura.",
+      "lat": "Latitudine",
+      "lng": "Longitudine",
+      "useMine": "Usa la mia posizione",
+      "locating": "Ricerca della posizione…",
+      "useMineHint": "Fallo stando in sede, poi controlla sulla mappa.",
+      "openMap": "Controlla sulla mappa",
+      "found": "Posizione impostata (precisione circa {{accuracy}} m).",
+      "denied": "Posizione non consentita. Consentila nel browser o scrivi i numeri.",
+      "unsupported": "Questo dispositivo non può condividere la posizione.",
+      "radius": "Raggio",
+      "radiusHint": "Da 10 a 5000 m dal centro.",
+      "accuracy": "Margine di precisione",
+      "accuracyHint": "Metri in più per l'errore del GPS.",
+      "total": "Timbratura accettata fino a {{meters}} m dal centro."
+    },
+    "day": {
+      "title": "Giornata lavorativa",
+      "description": "Minuti di tolleranza e tempo richiesto predefinito.",
+      "lateGrace": "Tolleranza ritardo",
+      "earlyGrace": "Tolleranza uscita anticipata",
+      "standard": "Tempo richiesto predefinito",
+      "graceHint": "Il ritardo conta solo oltre la tolleranza, e allora per intero. Un modello di turno può avere la sua."
+    },
+    "weeklyOff": {
+      "title": "Giorni di riposo settimanale",
+      "description": "Lavorare in questi giorni senza turno conta come riposo settimanale."
+    },
+    "overtime": {
+      "title": "Straordinari",
+      "description": "Quando il tempo in più diventa straordinario e come si conteggia.",
+      "threshold": "Tempo in più minimo",
+      "normal": "Giorno lavorativo",
+      "weeklyOff": "Riposo settimanale",
+      "holiday": "Festivo",
+      "hint": "Gli straordinari aspettano l'approvazione di un responsabile."
+    },
+    "errors": {
+      "ipsRequired": "Aggiungi almeno un indirizzo.",
+      "ipInvalid": "IP o intervallo non valido.",
+      "latInvalid": "Latitudine tra -90 e 90.",
+      "lngInvalid": "Longitudine tra -180 e 180.",
+      "radiusInvalid": "Tra 10 e 5000 m.",
+      "accuracyInvalid": "Fino a 500 m.",
+      "minutesInvalid": "Minuti interi fino a 240.",
+      "standardInvalid": "Tra 1 e 1440 minuti.",
+      "multiplierInvalid": "1 o più, massimo 2 decimali."
+    },
+    "save": "Salva impostazioni",
+    "saving": "Salvataggio…",
+    "saved": "Impostazioni presenze salvate.",
+    "lastSaved": "Salvato il {{date}}",
+    "neverSaved": "Non ancora salvato"
+  },
+  "templates": {
+    "title": "Modelli di turno",
+    "description": "Turni riutilizzabili: orari, giorni, pausa e tolleranza.",
+    "new": "Nuovo modello",
+    "edit": "Modifica",
+    "showStopped": "Mostra sospesi",
+    "stopped": "Sospeso",
+    "night": "Turno di notte",
+    "summary": "{{hours}} richieste · pausa {{breakMinutes}} min ({{breakType}})",
+    "ownGrace": "tolleranza propria {{minutes}} min",
+    "empty": {
+      "title": "Ancora nessun modello",
+      "description": "Aggiungi modelli come Mattina o Sera e assegnali nel calendario turni."
+    },
+    "breakTypes": {
+      "unpaid": "Non retribuita",
+      "paid": "Retribuita"
+    },
+    "breakHints": {
+      "unpaid": "Si scala tutta la pausa.",
+      "paid": "Si scala solo l'eccedenza oltre il limite."
+    },
+    "fields": {
+      "name": "Nome",
+      "start": "Inizio",
+      "end": "Fine",
+      "days": "Giorni",
+      "breakType": "Pausa",
+      "breakMax": "Limite pausa (min)",
+      "standard": "Tempo richiesto (min)",
+      "lateGrace": "Tolleranza ritardo (min)",
+      "earlyGrace": "Tolleranza uscita (min)",
+      "active": "Attivo"
+    },
+    "form": {
+      "newTitle": "Nuovo modello di turno",
+      "editTitle": "Modifica modello di turno",
+      "description": "Un turno da assegnare a molti dipendenti.",
+      "create": "Aggiungi modello",
+      "save": "Salva",
+      "created": "Modello «{{name}}» aggiunto.",
+      "updated": "Modello «{{name}}» salvato.",
+      "namePlaceholder": "es. Mattina",
+      "length": "Durata: {{length}}.",
+      "overnight": "Turno di notte: finisce il giorno dopo ({{length}}).",
+      "standardHint": "Vuoto = {{hours}} (durata meno pausa non retribuita).",
+      "graceHint": "Vuoto = quella della sede.",
+      "activeHint": "I modelli sospesi non si possono assegnare.",
+      "editNote": "Le modifiche valgono solo per i nuovi turni; quelli già assegnati restano.",
+      "branchRequired": "Scegli una sede.",
+      "nameRequired": "Inserisci un nome.",
+      "tooLong": "Troppo lungo.",
+      "timeInvalid": "Inserisci un orario come 08:00.",
+      "sameTimes": "Inizio e fine non possono coincidere.",
+      "daysRequired": "Scegli almeno un giorno.",
+      "standardInvalid": "Tra 1 minuto e la durata del turno."
+    }
+  },
+  "schedule": {
+    "title": "Calendario turni",
+    "description": "Chi lavora e quando, settimana per settimana.",
+    "previousWeek": "Settimana precedente",
+    "nextWeek": "Settimana successiva",
+    "thisWeek": "Questa settimana",
+    "noTemplates": "Questa sede non ha modelli di turno attivi.",
+    "toTemplates": "Modelli di turno",
+    "error": "Impossibile caricare il calendario.",
+    "retry": "Riprova",
+    "empty": {
+      "title": "Nessuno da pianificare",
+      "description": "Nessun dipendente attivo né turno in questa sede questa settimana."
+    },
+    "fields": {
+      "employee": "Dipendente",
+      "employees": "Dipendenti",
+      "template": "Turno",
+      "templatePlaceholder": "Scegli un turno"
+    },
+    "assign": {
+      "label": "Assegna un turno a {{name}} il {{day}}",
+      "title": "Assegna un turno",
+      "description": "{{name}} · {{day}}",
+      "submit": "Assegna turno",
+      "done": "Turno assegnato a {{name}}.",
+      "notUsualDay": "non è uno dei suoi giorni"
+    },
+    "remove": {
+      "label": "Rimuovi il turno di {{name}}",
+      "title": "Rimuovere questo turno?",
+      "description": "{{shift}} per {{name}} il {{day}}.",
+      "confirm": "Rimuovi",
+      "done": "Turno rimosso."
+    },
+    "bulk": {
+      "open": "Assegna in blocco",
+      "title": "Assegna turni in blocco",
+      "description": "Un turno a più dipendenti in un periodo (fino a {{max}} giorni), solo nei giorni del turno.",
+      "submit_one": "Assegna {{count}} turno",
+      "submit_other": "Assegna {{count}} turni",
+      "selectAll": "Tutti",
+      "estimate_one": "Verrà creato fino a {{count}} turno.",
+      "estimate_other": "Verranno creati fino a {{count}} turni.",
+      "estimateHint": "I giorni in conflitto vengono saltati ed elencati.",
+      "resultTitle": "Turni assegnati",
+      "created_one": "{{count}} turno creato.",
+      "created_other": "{{count}} turni creati.",
+      "skipped_one": "{{count}} saltato — vedi sotto il motivo.",
+      "skipped_other": "{{count}} saltati — vedi sotto i motivi.",
+      "done": "Fatto",
+      "employeesRequired": "Scegli almeno un dipendente.",
+      "templateRequired": "Scegli un turno.",
+      "fromRequired": "Scegli il primo giorno.",
+      "toRequired": "Scegli l'ultimo giorno.",
+      "toBeforeFrom": "L'ultimo giorno è prima del primo.",
+      "tooLong": "Massimo 62 giorni."
+    }
+  },
+  "daily": {
+    "title": "Presenze giornaliere",
+    "description": "La giornata di ogni dipendente: entrata, uscita, netto, ritardi e straordinari.",
+    "needsReview": "Da verificare",
+    "empty": {
+      "title": "Nessuna presenza nel periodo",
+      "description": "I giorni compaiono quando iniziano i turni o arrivano timbrature."
+    },
+    "planned": "Turno {{from}} – {{to}}",
+    "noShift": "Nessun turno",
+    "actual": "Entrata {{from}} · Uscita {{to}}",
+    "net": "Netto",
+    "late": "Ritardo",
+    "earlyLeave": "Uscita anticipata",
+    "overtime": "Straordinario",
+    "recompute": {
+      "open": "Ricalcola",
+      "title": "Ricalcola presenze",
+      "description": "Rifà i totali giornalieri dalle timbrature (fino a {{max}} giorni), es. prima del foglio mensile.",
+      "submit": "Ricalcola",
+      "done_one": "{{count}} giorno ricalcolato.",
+      "done_other": "{{count}} giorni ricalcolati."
+    }
+  },
+  "punches": {
+    "title": "Timbrature",
+    "description": "Ogni timbratura e come è stata verificata.",
+    "empty": {
+      "title": "Nessuna timbratura",
+      "description": "Niente in questo periodo."
+    },
+    "how": {
+      "ip": "Rete della sede",
+      "gps": "Posizione",
+      "gpsDistance": "Posizione · {{meters}} m",
+      "both": "Rete + posizione",
+      "correction": "Correzione"
+    },
+    "voided": "Sostituita"
+  },
+  "corrections": {
+    "title": "Richieste di correzione",
+    "description": "Timbrature mancanti o errate da correggere.",
+    "statusLabel": "Stato",
+    "empty": {
+      "pending_approval": "Niente in attesa.",
+      "approved": "Nessuna richiesta approvata.",
+      "rejected": "Nessuna richiesta respinta."
+    },
+    "add": "Aggiungi una timbratura mancante:",
+    "replace": "Sostituisci una timbratura con:",
+    "approve": "Approva",
+    "reject": "Respingi",
+    "approved": "Approvata per {{name}}.",
+    "rejected": "Richiesta respinta.",
+    "rejectTitle": "Respingere la richiesta di {{name}}?",
+    "rejectDescription": "Vedrà il tuo motivo.",
+    "rejectedBecause": "Respinta: {{reason}}",
+    "yours": "È una tua richiesta: decide un'altra persona.",
+    "form": {
+      "title": "Chiedi una correzione",
+      "description": "Le timbrature non si modificano: un responsabile approva e si aggiunge quella giusta.",
+      "day": "Giorno",
+      "dayHint": "Fino a {{days}} giorni indietro.",
+      "which": "Cosa correggere",
+      "missing": "Una timbratura mancante",
+      "replaceOption": "Sostituisci {{direction}} delle {{time}}",
+      "direction": "Timbratura",
+      "time": "Orario corretto",
+      "nextDay": "Mattina successiva",
+      "nextDayHint": "Per un turno di notte finito dopo mezzanotte.",
+      "reason": "Motivo",
+      "reasonPlaceholder": "es. Ho dimenticato l'uscita",
+      "note": "Il tuo responsabile viene avvisato. Seguila in Le mie presenze.",
+      "submit": "Invia richiesta",
+      "sent": "Richiesta inviata.",
+      "dayRequired": "Scegli il giorno.",
+      "dayFuture": "Quel giorno non è ancora arrivato.",
+      "dayTooOld": "Troppo indietro (oltre 7 giorni).",
+      "reasonRequired": "Scrivi il motivo.",
+      "tooLong": "Troppo lungo."
+    }
+  },
+  "overtime": {
+    "title": "Straordinari",
+    "description": "Tempo in più in attesa di approvazione.",
+    "note": "Se una correzione cambia uno straordinario approvato, torna qui da riapprovare.",
+    "empty": {
+      "pending_approval": "Nessuno straordinario in attesa.",
+      "approved": "Nessuno straordinario approvato.",
+      "rejected": "Nessuno straordinario respinto."
+    },
+    "approved": "Straordinario approvato per {{name}}.",
+    "rejected": "Straordinario respinto.",
+    "rejectTitle": "Respingere lo straordinario di {{name}}?",
+    "rejectDescription": "Vedrà il tuo motivo."
+  },
+  "me": {
+    "error": "Impossibile caricare.",
+    "schedule": {
+      "title": "I miei turni",
+      "description": "I tuoi turni dei prossimi {{days}} giorni.",
+      "today": "Oggi",
+      "empty": "Nessun turno in arrivo.",
+      "notConnected": "I tuoi turni non sono ancora collegati",
+      "notConnectedHint": "Compariranno qui quando il server permetterà al personale di vedere i propri turni."
+    },
+    "attendance": {
+      "title": "Le mie presenze",
+      "description": "Le tue timbrature e richieste di correzione.",
+      "tabs": "Vista",
+      "punches": "Timbrature",
+      "corrections": "Richieste di correzione",
+      "ask": "Chiedi una correzione",
+      "fix": "Correggi",
+      "noCorrections": "Non hai chiesto correzioni."
+    }
+  },
+  "today": {
+    "shift": "{{name}} · {{from}} – {{to}}",
+    "noShift": "Oggi nessun turno",
+    "states": {
+      "out": "Fuori servizio",
+      "in": "Al lavoro",
+      "on_break": "In pausa"
+    },
+    "modes": {
+      "ip": "Rete della sede",
+      "gps": "La tua posizione",
+      "ip_or_gps": "Rete o posizione",
+      "ip_and_gps": "Rete e posizione"
+    },
+    "buttons": {
+      "check_in": "Timbra entrata",
+      "check_out": "Timbra uscita",
+      "break_start": "Inizia pausa",
+      "break_end": "Fine pausa"
+    },
+    "done": {
+      "check_in": "Entrata timbrata alle {{time}}.",
+      "check_out": "Uscita timbrata alle {{time}}.",
+      "break_start": "Pausa iniziata alle {{time}}.",
+      "break_end": "Rientro dalla pausa alle {{time}}."
+    },
+    "locating": "Rilevo la posizione…",
+    "dayDone": "Per oggi hai finito.",
+    "punches": "Timbrature di oggi",
+    "errors": {
+      "locationTitle": "Attiva la posizione",
+      "locationDescription": "Questa sede verifica dove sei. Consenti la posizione e riprova.",
+      "farTitle": "Sei fuori dall'area della sede",
+      "farDescription": "Sei a {{distance}} m: il massimo è {{allowed}} m.",
+      "retrySafe": "Nessuna risposta. Riprovare è sicuro: non verrà timbrato due volte.",
+      "codes": {
+        "LOCATION_REQUIRED": "Attiva la posizione e riprova.",
+        "OUTSIDE_BRANCH_NETWORK": "Collegati alla rete della sede per timbrare.",
+        "ATTENDANCE_NOT_CONFIGURED": "La timbratura della tua sede non è configurata: avvisa il responsabile.",
+        "INVALID_PUNCH_SEQUENCE": "Questa timbratura ora non è possibile: i pulsanti sono stati aggiornati."
+      }
+    }
+  },
+  "profile": {
+    "last30": "Ultimi 30 giorni",
+    "openDaily": "Apri presenze giornaliere",
+    "empty": "Nessuna presenza negli ultimi 30 giorni."
+  },
+  "swaps": {
+    "title": "Scambi di turno",
+    "description": "Richieste di scambio e copertura in attesa del responsabile.",
+    "statusLabel": "Stato",
+    "allStatuses": "Tutti gli stati",
+    "empty": "Nessuna richiesta di scambio qui.",
+    "ask": "Chiedi scambio",
+    "accept": "Accetta",
+    "accepted": "Hai accettato la richiesta di {{name}}: ora passa al responsabile.",
+    "reject": "Respingi",
+    "rejected": "Richiesta respinta.",
+    "rejectTitle": "Respingere la richiesta di {{name}}?",
+    "rejectDescription": "Vedrà il tuo motivo.",
+    "approve": "Approva",
+    "approved": "Scambio approvato: i turni sono stati spostati.",
+    "cancel": "Annulla richiesta",
+    "cancelTitle": "Annullare questa richiesta?",
+    "cancelDescription": "Il collega e il responsabile non la vedranno più.",
+    "cancelConfirm": "Annulla richiesta",
+    "cancelled": "Richiesta annullata.",
+    "youArePart": "Fai parte di questo scambio: decide un'altra persona.",
+    "statuses": {
+      "pending_target_approval": "In attesa del collega",
+      "pending_manager_approval": "In attesa del responsabile",
+      "approved": "Approvato",
+      "rejected": "Respinto",
+      "cancelled": "Annullato",
+      "expired": "Scaduto"
+    },
+    "kinds": {
+      "cover": "Copertura",
+      "exchange": "Scambio"
+    },
+    "expiring": {
+      "now": "Scade a momenti",
+      "hours_one": "Scade tra {{count}} ora",
+      "hours_other": "Scade tra {{count}} ore",
+      "minutes_one": "Scade tra {{count}} minuto",
+      "minutes_other": "Scade tra {{count}} minuti"
+    },
+    "card": {
+      "gives": "{{name}} cede",
+      "givesBack": "{{name}} cede in cambio",
+      "covers": "{{name}} copre",
+      "nothingBack": "Niente in cambio"
+    },
+    "mine": {
+      "title": "Scambi di turno",
+      "description": "Chiedi a un collega di coprire o scambiare un turno.",
+      "waiting": "In attesa della tua risposta",
+      "requests": "Le mie richieste",
+      "none": "Non hai chiesto scambi.",
+      "history": "Richieste precedenti ricevute"
+    },
+    "form": {
+      "title": "Chiedi scambio per questo turno",
+      "kind": "Tipo",
+      "coverHint": "Un collega prende questo turno.",
+      "exchangeHint": "Tu prendi in cambio uno dei suoi turni.",
+      "colleague": "Collega",
+      "colleaguePlaceholder": "Scegli un collega",
+      "colleaguesNotConnected": "L'elenco dei colleghi non è ancora collegato",
+      "colleaguesNotConnectedHint": "Comparirà quando il server permetterà al personale di vedere i colleghi della sede.",
+      "shiftsNotConnected": "I suoi turni non sono ancora collegati.",
+      "theirShift": "Il suo turno",
+      "theirShiftPlaceholder": "Scegli il suo turno",
+      "noTheirShifts": "Non ha turni in arrivo da scambiare.",
+      "reason": "Motivo",
+      "reasonPlaceholder": "es. Visita medica",
+      "flow": "Prima risponde il collega, poi il responsabile. Senza risposta entro 48 ore la richiesta scade.",
+      "submit": "Invia richiesta",
+      "sent": "Richiesta inviata al collega.",
+      "targetRequired": "Scegli un collega.",
+      "targetShiftRequired": "Scegli il suo turno."
+    }
+  },
+  "strip": {
+    "label": "Presenze di oggi",
+    "greeting": {
+      "morning": "Buongiorno, {{name}}",
+      "afternoon": "Buon pomeriggio, {{name}}",
+      "evening": "Buonasera, {{name}}"
+    },
+    "openAccount": "Il mio account",
+    "dayDone": "Per oggi hai finito"
+  }
+}

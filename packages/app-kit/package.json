@@ -1,0 +1,22 @@
+{
+  "name": "@onsetway/app-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.9.1",
+    "@onsetway/api-client": "*",
+    "@onsetway/i18n": "*",
+    "@onsetway/ui": "*",
+    "@tanstack/react-query": "^5.104.0",
+    "lucide-react": "^1.33.0",
+    "react-hook-form": "^7.89.0",
+    "zod": "^4.6.5"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

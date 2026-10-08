@@ -1,0 +1,501 @@
+{
+  "filters": {
+    "branch": "Şube",
+    "allBranches": "Tüm şubeler",
+    "from": "Başlangıç",
+    "to": "Bitiş"
+  },
+  "units": {
+    "minutes": "dk",
+    "meters": "m"
+  },
+  "directions": {
+    "check_in": "Giriş",
+    "check_out": "Çıkış",
+    "break_start": "Mola",
+    "break_end": "Moladan dönüş"
+  },
+  "decisions": {
+    "pending_approval": "Bekliyor",
+    "approved": "Onaylandı",
+    "rejected": "Reddedildi"
+  },
+  "flags": {
+    "absent": "Devamsız",
+    "missing_check_out": "Çıkış yok",
+    "break_auto_closed": "Mola kendiliğinden kapandı",
+    "unpaired_punch": "Sırasız kayıtlar"
+  },
+  "dayTypes": {
+    "normal_day": "İş günü",
+    "weekly_off": "Hafta tatili",
+    "public_holiday": "Resmî tatil"
+  },
+  "reject": {
+    "reason": "Neden",
+    "cancel": "Vazgeç",
+    "confirm": "Reddet"
+  },
+  "settings": {
+    "title": "Devam ayarları",
+    "description": "Her şubede nasıl kayıt yapılır, iş günü kuralları ve fazla mesai.",
+    "notConfigured": {
+      "title": "Bu şubede kayıt kapalı",
+      "description": "Bu ayarlar ilk kez kaydedilene kadar burada kimse giriş-çıkış yapamaz."
+    },
+    "mode": {
+      "title": "Kayıt yöntemi",
+      "description": "Çalışanın şubede olduğunu ne kanıtlar."
+    },
+    "modes": {
+      "ip": {
+        "title": "Şube ağı",
+        "description": "Yalnızca şube internetinden."
+      },
+      "gps": {
+        "title": "Konum",
+        "description": "Şube alanı içinde (telefon konumu)."
+      },
+      "ip_or_gps": {
+        "title": "Ağ veya konum",
+        "description": "Biri yeterli."
+      },
+      "ip_and_gps": {
+        "title": "Ağ ve konum",
+        "description": "İkisi de gerekli (en sıkı)."
+      }
+    },
+    "network": {
+      "title": "Şube ağı",
+      "description": "Şubenin genel internet adresi veya bir aralık.",
+      "ipLabel": "Adres {{number}}",
+      "remove": "{{number}}. adresi kaldır",
+      "add": "Adres ekle",
+      "hint": "ör. 212.34.10.5 veya 212.34.10.0/24. Emin değilseniz servis sağlayıcınıza sorun."
+    },
+    "location": {
+      "title": "Şube konumu",
+      "description": "Şubenin merkezi ve kaydın hangi mesafeye kadar kabul edildiği.",
+      "lat": "Enlem",
+      "lng": "Boylam",
+      "useMine": "Konumumu kullan",
+      "locating": "Konum bulunuyor…",
+      "useMineHint": "Bunu şubedeyken yapın, sonra haritada kontrol edin.",
+      "openMap": "Haritada kontrol et",
+      "found": "Konum ayarlandı (yaklaşık {{accuracy}} m hassasiyet).",
+      "denied": "Konuma izin verilmedi. Tarayıcıda izin verin veya sayıları yazın.",
+      "unsupported": "Bu cihaz konum paylaşamıyor.",
+      "radius": "Yarıçap",
+      "radiusHint": "Merkezin çevresinde 10–5000 m.",
+      "accuracy": "Hassasiyet payı",
+      "accuracyHint": "GPS hatası için ek metre.",
+      "total": "Kayıt merkezden {{meters}} m'ye kadar kabul edilir."
+    },
+    "day": {
+      "title": "İş günü",
+      "description": "Tolerans dakikaları ve varsayılan gerekli süre.",
+      "lateGrace": "Geç kalma toleransı",
+      "earlyGrace": "Erken çıkış toleransı",
+      "standard": "Varsayılan gerekli süre",
+      "graceHint": "Gecikme yalnızca tolerans aşılınca — ve tamamı — sayılır. Bir vardiya şablonu kendi değerini koyabilir."
+    },
+    "weeklyOff": {
+      "title": "Hafta tatili günleri",
+      "description": "Bu günlerde vardiyasız çalışma hafta tatili sayılır."
+    },
+    "overtime": {
+      "title": "Fazla mesai",
+      "description": "Ek sürenin ne zaman fazla mesai sayıldığı ve nasıl hesaplandığı.",
+      "threshold": "En az ek süre",
+      "normal": "İş günü",
+      "weeklyOff": "Hafta tatili",
+      "holiday": "Resmî tatil",
+      "hint": "Fazla mesai, yönetici onaylayınca sayılır."
+    },
+    "errors": {
+      "ipsRequired": "En az bir adres ekleyin.",
+      "ipInvalid": "Geçerli bir IP veya aralık değil.",
+      "latInvalid": "-90 ile 90 arasında enlem girin.",
+      "lngInvalid": "-180 ile 180 arasında boylam girin.",
+      "radiusInvalid": "10 ile 5000 m arası.",
+      "accuracyInvalid": "En fazla 500 m.",
+      "minutesInvalid": "240'a kadar tam dakika.",
+      "standardInvalid": "1 ile 1440 dakika arası.",
+      "multiplierInvalid": "1 veya daha fazla, en fazla 2 ondalık."
+    },
+    "save": "Ayarları kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Devam ayarları kaydedildi.",
+    "lastSaved": "Son kayıt {{date}}",
+    "neverSaved": "Henüz kaydedilmedi"
+  },
+  "templates": {
+    "title": "Vardiya şablonları",
+    "description": "Tekrar kullanılabilir vardiyalar: saatler, günler, mola ve tolerans.",
+    "new": "Yeni şablon",
+    "edit": "Düzenle",
+    "showStopped": "Durdurulanları göster",
+    "stopped": "Durduruldu",
+    "night": "Gece vardiyası",
+    "summary": "{{hours}} gerekli · mola {{breakMinutes}} dk ({{breakType}})",
+    "ownGrace": "kendi toleransı {{minutes}} dk",
+    "empty": {
+      "title": "Henüz vardiya şablonu yok",
+      "description": "Sabah veya Akşam gibi şablonlar ekleyin, sonra vardiya planında dağıtın."
+    },
+    "breakTypes": {
+      "unpaid": "Ücretsiz",
+      "paid": "Ücretli"
+    },
+    "breakHints": {
+      "unpaid": "Molanın tamamı düşülür.",
+      "paid": "Yalnızca sınırı aşan kısım düşülür."
+    },
+    "fields": {
+      "name": "Ad",
+      "start": "Başlar",
+      "end": "Biter",
+      "days": "Günler",
+      "breakType": "Mola",
+      "breakMax": "Mola sınırı (dk)",
+      "standard": "Gerekli süre (dk)",
+      "lateGrace": "Geç kalma toleransı (dk)",
+      "earlyGrace": "Erken çıkış toleransı (dk)",
+      "active": "Aktif"
+    },
+    "form": {
+      "newTitle": "Yeni vardiya şablonu",
+      "editTitle": "Vardiya şablonunu düzenle",
+      "description": "Birçok çalışana verilebilen bir vardiya.",
+      "create": "Şablonu ekle",
+      "save": "Kaydet",
+      "created": "«{{name}}» şablonu eklendi.",
+      "updated": "«{{name}}» şablonu kaydedildi.",
+      "namePlaceholder": "ör. Sabah",
+      "length": "Vardiya süresi: {{length}}.",
+      "overnight": "Gece vardiyası: ertesi gün biter ({{length}}).",
+      "standardHint": "Boş = {{hours}} (süre eksi ücretsiz mola).",
+      "graceHint": "Boş = şubeninki.",
+      "activeHint": "Durdurulan şablonlar dağıtılamaz.",
+      "editNote": "Değişiklikler yalnızca yeni vardiyalara uygulanır; dağıtılmış olanlar aynı kalır.",
+      "branchRequired": "Bir şube seçin.",
+      "nameRequired": "Bir ad girin.",
+      "tooLong": "Çok uzun.",
+      "timeInvalid": "08:00 gibi bir saat girin.",
+      "sameTimes": "Başlangıç ve bitiş aynı olamaz.",
+      "daysRequired": "En az bir gün seçin.",
+      "standardInvalid": "1 dakika ile vardiya süresi arasında."
+    }
+  },
+  "schedule": {
+    "title": "Vardiya planı",
+    "description": "Kim ne zaman çalışıyor, hafta hafta.",
+    "previousWeek": "Önceki hafta",
+    "nextWeek": "Sonraki hafta",
+    "thisWeek": "Bu hafta",
+    "noTemplates": "Bu şubede aktif vardiya şablonu yok.",
+    "toTemplates": "Vardiya şablonları",
+    "error": "Plan yüklenemedi.",
+    "retry": "Tekrar dene",
+    "empty": {
+      "title": "Planlanacak kimse yok",
+      "description": "Bu hafta bu şubede aktif çalışan veya vardiya yok."
+    },
+    "fields": {
+      "employee": "Çalışan",
+      "employees": "Çalışanlar",
+      "template": "Vardiya",
+      "templatePlaceholder": "Vardiya seçin"
+    },
+    "assign": {
+      "label": "{{name}} için {{day}} günü vardiya ver",
+      "title": "Vardiya ver",
+      "description": "{{name}} · {{day}}",
+      "submit": "Vardiyayı ver",
+      "done": "{{name}} için vardiya verildi.",
+      "notUsualDay": "günlerinden biri değil"
+    },
+    "remove": {
+      "label": "{{name}} vardiyasını kaldır",
+      "title": "Bu vardiya kaldırılsın mı?",
+      "description": "{{name}} için {{day}} günü {{shift}}.",
+      "confirm": "Kaldır",
+      "done": "Vardiya kaldırıldı."
+    },
+    "bulk": {
+      "open": "Toplu vardiya ver",
+      "title": "Toplu vardiya ver",
+      "description": "Bir vardiyayı bir dönem boyunca birden çok çalışana verin (en fazla {{max}} gün), yalnızca vardiyanın günlerinde.",
+      "submit_one": "{{count}} vardiya ver",
+      "submit_other": "{{count}} vardiya ver",
+      "selectAll": "Herkes",
+      "estimate_one": "En fazla {{count}} vardiya oluşturulacak.",
+      "estimate_other": "En fazla {{count}} vardiya oluşturulacak.",
+      "estimateHint": "Çakışan günler atlanır ve listelenir.",
+      "resultTitle": "Verilen vardiyalar",
+      "created_one": "{{count}} vardiya oluşturuldu.",
+      "created_other": "{{count}} vardiya oluşturuldu.",
+      "skipped_one": "{{count}} atlandı — nedeni aşağıda.",
+      "skipped_other": "{{count}} atlandı — nedenleri aşağıda.",
+      "done": "Tamam",
+      "employeesRequired": "En az bir çalışan seçin.",
+      "templateRequired": "Bir vardiya seçin.",
+      "fromRequired": "İlk günü seçin.",
+      "toRequired": "Son günü seçin.",
+      "toBeforeFrom": "Son gün ilk günden önce.",
+      "tooLong": "En fazla 62 gün."
+    }
+  },
+  "daily": {
+    "title": "Günlük devam",
+    "description": "Her çalışanın günü: giriş, çıkış, net süre, gecikme ve fazla mesai.",
+    "needsReview": "İncelenmeli",
+    "empty": {
+      "title": "Bu dönemde devam kaydı yok",
+      "description": "Vardiyalar başlayınca veya kayıt gelince günler burada görünür."
+    },
+    "planned": "Vardiya {{from}} – {{to}}",
+    "noShift": "Vardiya yok",
+    "actual": "Giriş {{from}} · Çıkış {{to}}",
+    "net": "Net",
+    "late": "Gecikme",
+    "earlyLeave": "Erken çıkış",
+    "overtime": "Fazla mesai",
+    "recompute": {
+      "open": "Yeniden hesapla",
+      "title": "Devamı yeniden hesapla",
+      "description": "Günlük toplamları kayıtlardan yeniden oluşturun (en fazla {{max}} gün) — ör. aylık çizelgeden önce.",
+      "submit": "Yeniden hesapla",
+      "done_one": "{{count}} gün yeniden hesaplandı.",
+      "done_other": "{{count}} gün yeniden hesaplandı."
+    }
+  },
+  "punches": {
+    "title": "Kayıtlar",
+    "description": "Her giriş-çıkış kaydı ve nasıl doğrulandığı.",
+    "empty": {
+      "title": "Kayıt yok",
+      "description": "Bu dönemde bir şey yok."
+    },
+    "how": {
+      "ip": "Şube ağı",
+      "gps": "Konum",
+      "gpsDistance": "Konum · {{meters}} m",
+      "both": "Ağ + konum",
+      "correction": "Düzeltme"
+    },
+    "voided": "Değiştirildi"
+  },
+  "corrections": {
+    "title": "Düzeltme talepleri",
+    "description": "Eksik veya hatalı kayıtların düzeltilme istekleri.",
+    "statusLabel": "Durum",
+    "empty": {
+      "pending_approval": "Bekleyen bir şey yok.",
+      "approved": "Onaylanmış talep yok.",
+      "rejected": "Reddedilmiş talep yok."
+    },
+    "add": "Eksik bir kayıt ekle:",
+    "replace": "Bir kaydı şununla değiştir:",
+    "approve": "Onayla",
+    "reject": "Reddet",
+    "approved": "{{name}} için onaylandı.",
+    "rejected": "Talep reddedildi.",
+    "rejectTitle": "{{name}} talebi reddedilsin mi?",
+    "rejectDescription": "Nedeni görecek.",
+    "rejectedBecause": "Reddedildi: {{reason}}",
+    "yours": "Sizin talebiniz — başka biri karar verir.",
+    "form": {
+      "title": "Düzeltme iste",
+      "description": "Kayıtlar düzenlenmez: yönetici onaylar ve doğru kayıt eklenir.",
+      "day": "Gün",
+      "dayHint": "En fazla {{days}} gün geriye.",
+      "which": "Ne düzeltilecek",
+      "missing": "Eksik bir kayıt",
+      "replaceOption": "{{time}} {{direction}} kaydını değiştir",
+      "direction": "Kayıt",
+      "time": "Doğru saat",
+      "nextDay": "Ertesi sabah",
+      "nextDayHint": "Gece yarısından sonra biten gece vardiyası için.",
+      "reason": "Neden",
+      "reasonPlaceholder": "ör. Çıkış yapmayı unuttum",
+      "note": "Yöneticinize bildirilir. Devamım bölümünden takip edebilirsiniz.",
+      "submit": "Talebi gönder",
+      "sent": "Talep gönderildi.",
+      "dayRequired": "Günü seçin.",
+      "dayFuture": "O gün henüz gelmedi.",
+      "dayTooOld": "Çok eski (7 günden fazla).",
+      "reasonRequired": "Nedeni yazın.",
+      "tooLong": "Çok uzun."
+    }
+  },
+  "overtime": {
+    "title": "Fazla mesai",
+    "description": "Onay bekleyen ek süre.",
+    "note": "Bir düzeltme onaylı fazla mesaiyi değiştirirse yeniden onay için buraya döner.",
+    "empty": {
+      "pending_approval": "Bekleyen fazla mesai yok.",
+      "approved": "Onaylanmış fazla mesai yok.",
+      "rejected": "Reddedilmiş fazla mesai yok."
+    },
+    "approved": "{{name}} için fazla mesai onaylandı.",
+    "rejected": "Fazla mesai reddedildi.",
+    "rejectTitle": "{{name}} fazla mesaisi reddedilsin mi?",
+    "rejectDescription": "Nedeni görecek."
+  },
+  "me": {
+    "error": "Yüklenemedi.",
+    "schedule": {
+      "title": "Planım",
+      "description": "Önümüzdeki {{days}} gündeki vardiyalarınız.",
+      "today": "Bugün",
+      "empty": "Yaklaşan vardiya yok.",
+      "notConnected": "Planınız henüz bağlı değil",
+      "notConnectedHint": "Sunucu çalışanların kendi vardiyalarını okumasına izin verince burada görünecek."
+    },
+    "attendance": {
+      "title": "Devamım",
+      "description": "Kayıtlarınız ve düzeltme talepleriniz.",
+      "tabs": "Görünüm",
+      "punches": "Kayıtlar",
+      "corrections": "Düzeltme talepleri",
+      "ask": "Düzeltme iste",
+      "fix": "Düzelt",
+      "noCorrections": "Düzeltme istemediniz."
+    }
+  },
+  "today": {
+    "shift": "{{name}} · {{from}} – {{to}}",
+    "noShift": "Bugün vardiya yok",
+    "states": {
+      "out": "Mesai dışı",
+      "in": "İşte",
+      "on_break": "Molada"
+    },
+    "modes": {
+      "ip": "Şube ağı",
+      "gps": "Konumunuz",
+      "ip_or_gps": "Ağ veya konum",
+      "ip_and_gps": "Ağ ve konum"
+    },
+    "buttons": {
+      "check_in": "Giriş yap",
+      "check_out": "Çıkış yap",
+      "break_start": "Molaya başla",
+      "break_end": "Molayı bitir"
+    },
+    "done": {
+      "check_in": "Giriş {{time}} olarak kaydedildi.",
+      "check_out": "Çıkış {{time}} olarak kaydedildi.",
+      "break_start": "Mola {{time}} başladı.",
+      "break_end": "Moladan {{time}} dönüldü."
+    },
+    "locating": "Konumunuz alınıyor…",
+    "dayDone": "Bugünlük bitti.",
+    "punches": "Bugünkü kayıtlar",
+    "errors": {
+      "locationTitle": "Konumu açın",
+      "locationDescription": "Bu şube nerede olduğunuzu kontrol eder. Konuma izin verip tekrar deneyin.",
+      "farTitle": "Şube alanının dışındasınız",
+      "farDescription": "{{distance}} m uzaktasınız — en fazla {{allowed}} m'ye izin var.",
+      "retrySafe": "Yanıt gelmedi. Tekrar denemek güvenli — iki kez kaydedilmez.",
+      "codes": {
+        "LOCATION_REQUIRED": "Konumu açıp tekrar deneyin.",
+        "OUTSIDE_BRANCH_NETWORK": "Kayıt için şube ağına bağlanın.",
+        "ATTENDANCE_NOT_CONFIGURED": "Şubenizin kayıt ayarı yapılmamış — yöneticinize söyleyin.",
+        "INVALID_PUNCH_SEQUENCE": "Bu kayıt şu an uygun değil — düğmeler yenilendi."
+      }
+    }
+  },
+  "profile": {
+    "last30": "Son 30 gün",
+    "openDaily": "Günlük devamı aç",
+    "empty": "Son 30 günde devam kaydı yok."
+  },
+  "swaps": {
+    "title": "Vardiya değişimleri",
+    "description": "Yöneticiyi bekleyen değişim ve devir talepleri.",
+    "statusLabel": "Durum",
+    "allStatuses": "Tüm durumlar",
+    "empty": "Burada değişim talebi yok.",
+    "ask": "Değişim iste",
+    "accept": "Kabul et",
+    "accepted": "{{name}} talebini kabul ettiniz — şimdi yöneticiye gidiyor.",
+    "reject": "Reddet",
+    "rejected": "Talep reddedildi.",
+    "rejectTitle": "{{name}} talebi reddedilsin mi?",
+    "rejectDescription": "Nedeni görecek.",
+    "approve": "Onayla",
+    "approved": "Değişim onaylandı — vardiyalar taşındı.",
+    "cancel": "Talebi iptal et",
+    "cancelTitle": "Bu talep iptal edilsin mi?",
+    "cancelDescription": "İş arkadaşınız ve yöneticiniz artık görmeyecek.",
+    "cancelConfirm": "Talebi iptal et",
+    "cancelled": "Talep iptal edildi.",
+    "youArePart": "Bu değişimin tarafısınız — başka biri karar verir.",
+    "statuses": {
+      "pending_target_approval": "İş arkadaşını bekliyor",
+      "pending_manager_approval": "Yöneticiyi bekliyor",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi",
+      "cancelled": "İptal edildi",
+      "expired": "Süresi doldu"
+    },
+    "kinds": {
+      "cover": "Devir",
+      "exchange": "Değişim"
+    },
+    "expiring": {
+      "now": "Her an sona erebilir",
+      "hours_one": "{{count}} saat içinde sona erer",
+      "hours_other": "{{count}} saat içinde sona erer",
+      "minutes_one": "{{count}} dakika içinde sona erer",
+      "minutes_other": "{{count}} dakika içinde sona erer"
+    },
+    "card": {
+      "gives": "{{name}} veriyor",
+      "givesBack": "{{name}} karşılığında veriyor",
+      "covers": "{{name}} devralıyor",
+      "nothingBack": "Karşılık yok"
+    },
+    "mine": {
+      "title": "Vardiya değişimleri",
+      "description": "Bir iş arkadaşınızdan vardiyanızı devralmasını veya değişmesini isteyin.",
+      "waiting": "Yanıtınızı bekleyenler",
+      "requests": "Taleplerim",
+      "none": "Hiç değişim istemediniz.",
+      "history": "Size gelen önceki talepler"
+    },
+    "form": {
+      "title": "Bu vardiya için değişim iste",
+      "kind": "Tür",
+      "coverHint": "Bir iş arkadaşınız bu vardiyayı alır.",
+      "exchangeHint": "Karşılığında onun bir vardiyasını alırsınız.",
+      "colleague": "İş arkadaşı",
+      "colleaguePlaceholder": "İş arkadaşı seçin",
+      "colleaguesNotConnected": "İş arkadaşları listesi henüz bağlı değil",
+      "colleaguesNotConnectedHint": "Sunucu çalışanların şube arkadaşlarını görmesine izin verince görünecek.",
+      "shiftsNotConnected": "Vardiyaları henüz bağlı değil.",
+      "theirShift": "Onun vardiyası",
+      "theirShiftPlaceholder": "Vardiyasını seçin",
+      "noTheirShifts": "Değişebilecek yaklaşan vardiyası yok.",
+      "reason": "Neden",
+      "reasonPlaceholder": "ör. Doktor randevusu",
+      "flow": "Önce iş arkadaşınız, sonra yönetici yanıt verir. 48 saat içinde yanıt gelmezse talep sona erer.",
+      "submit": "Talebi gönder",
+      "sent": "Talep iş arkadaşınıza gönderildi.",
+      "targetRequired": "Bir iş arkadaşı seçin.",
+      "targetShiftRequired": "Vardiyasını seçin."
+    }
+  },
+  "strip": {
+    "label": "Bugünkü devam",
+    "greeting": {
+      "morning": "Günaydın, {{name}}",
+      "afternoon": "İyi günler, {{name}}",
+      "evening": "İyi akşamlar, {{name}}"
+    },
+    "openAccount": "Hesabım",
+    "dayDone": "Bugünlük işin bitti"
+  }
+}

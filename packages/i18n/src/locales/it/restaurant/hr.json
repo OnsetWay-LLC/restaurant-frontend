@@ -159,7 +159,10 @@
       "tabs": {
         "overview": "Panoramica",
         "personal": "Personale",
-        "pay": "Stipendio e banca"
+        "pay": "Stipendio e banca",
+        "documents": "Documenti",
+        "contracts": "Contratti",
+        "attendance": "Presenze"
       },
       "terminatedTitle": "Cessato il {{date}}",
       "terminatedDescription": "La scheda e lo storico restano.",
@@ -176,7 +179,9 @@
       },
       "pay": {
         "title": "Stipendio e banca",
-        "description": "Lo stipendio e dove viene pagato."
+        "description": "Lo stipendio e dove viene pagato.",
+        "fromContract": "Lo stipendio base viene dal contratto attivo.",
+        "openContracts": "Apri i contratti"
       },
       "yes": "Sì",
       "no": "No"
@@ -337,6 +342,210 @@
       "empty": "Nessuna posizione da mostrare.",
       "expand": "Mostra le posizioni sotto {{title}}",
       "collapse": "Nascondi le posizioni sotto {{title}}"
+    }
+  },
+  "documents": {
+    "types": {
+      "national_id": "Carta d'identità",
+      "passport": "Passaporto",
+      "residency": "Permesso di soggiorno",
+      "work_permit": "Permesso di lavoro",
+      "health_certificate": "Certificato sanitario",
+      "driving_license": "Patente di guida",
+      "certificate": "Certificato",
+      "other": "Altro"
+    },
+    "fields": {
+      "type": "Tipo",
+      "number": "Numero",
+      "issueDate": "Rilasciato il",
+      "expiryDate": "Scade il",
+      "notes": "Note",
+      "file": "File"
+    },
+    "form": {
+      "newTitle": "Aggiungi documento",
+      "editTitle": "Modifica documento",
+      "attachTitle": "Allega un file",
+      "replaceTitle": "Sostituisci il file",
+      "description": "Passaporto, permesso di soggiorno, permesso di lavoro… con la scansione.",
+      "create": "Aggiungi documento",
+      "save": "Salva",
+      "uploadFile": "Carica file",
+      "created": "{{type}} aggiunto.",
+      "updated": "{{type}} salvato.",
+      "fileSaved": "File caricato per {{type}}.",
+      "replaceHint": "Sostituisce {{name}}.",
+      "drop": "Trascina qui un file o sceglilo",
+      "fileHint": "PDF, JPG o PNG · fino a 10 MB",
+      "removeFile": "Rimuovi file",
+      "expiryHint": "Lascia vuoto se non scade.",
+      "fileType": "Solo file PDF, JPG o PNG.",
+      "fileTooLarge": "Il file supera i 10 MB.",
+      "fileRequired": "Scegli un file.",
+      "dateInvalid": "Inserisci una data valida.",
+      "expiryBeforeIssue": "La scadenza non può essere precedente al rilascio."
+    },
+    "expiry": {
+      "valid": "Valido",
+      "today": "Scade oggi",
+      "inDays_one": "Scade tra {{count}} giorno",
+      "inDays_other": "Scade tra {{count}} giorni",
+      "expiredToday": "Scaduto oggi",
+      "expiredAgo_one": "Scaduto da {{count}} giorno",
+      "expiredAgo_other": "Scaduto da {{count}} giorni"
+    },
+    "preview": {
+      "close": "Chiudi",
+      "error": "Impossibile aprire il file.",
+      "retry": "Riprova",
+      "noPreview": "Questo file non si può mostrare qui. Scaricalo per aprirlo.",
+      "download": "Scarica"
+    },
+    "actions": {
+      "for": "Azioni per {{type}}",
+      "edit": "Modifica dati",
+      "attachFile": "Allega file",
+      "replaceFile": "Sostituisci file",
+      "archive": "Archivia"
+    },
+    "archive": {
+      "title": "Archiviare {{type}}?",
+      "description": "Resta nello storico ma esce dagli avvisi e non si può più modificare.",
+      "cancel": "Annulla",
+      "confirm": "Archivia",
+      "success": "Documento archiviato."
+    },
+    "showArchived": "Mostra archiviati",
+    "add": "Aggiungi documento",
+    "error": "Impossibile caricare i documenti.",
+    "retry": "Riprova",
+    "empty": {
+      "title": "Ancora nessun documento",
+      "description": "Aggiungi carta d'identità, passaporto o permessi con la scadenza per ricevere gli avvisi in tempo."
+    },
+    "archived": "Archiviato",
+    "noExpiry": "Non scade",
+    "view": "Vedi file",
+    "noFile": "Nessun file allegato"
+  },
+  "contracts": {
+    "types": {
+      "permanent": "Tempo indeterminato",
+      "fixed_term": "Tempo determinato",
+      "probation": "Periodo di prova",
+      "part_time": "Part-time"
+    },
+    "typeHints": {
+      "permanent": "Senza data di fine.",
+      "fixed_term": "Termina in una data fissa.",
+      "probation": "Un periodo di prova con data di fine.",
+      "part_time": "La data di fine è facoltativa."
+    },
+    "fields": {
+      "type": "Tipo di contratto",
+      "startDate": "Inizia il",
+      "endDate": "Termina il",
+      "baseSalary": "Stipendio base",
+      "allowances": "Indennità",
+      "notes": "Note"
+    },
+    "form": {
+      "newTitle": "Nuovo contratto",
+      "renewTitle": "Rinnova contratto",
+      "description": "Il contratto di lavoro di {{name}}.",
+      "renewDescription": "Un nuovo contratto per {{name}} dopo quello attuale. Quello che lasci invariato viene copiato.",
+      "create": "Aggiungi contratto",
+      "renew": "Rinnova",
+      "created": "Contratto aggiunto per {{name}}.",
+      "renewed": "Contratto rinnovato per {{name}}.",
+      "endOptional": "Facoltativa per il part-time.",
+      "salaryHint": "Mensile, in {{currency}}.",
+      "allowancesHint": "Alloggio, trasporto… fino a {{max}}.",
+      "allowanceNameLabel": "Nome indennità {{number}}",
+      "allowanceNamePlaceholder": "es. Alloggio",
+      "allowanceAmountLabel": "Importo indennità {{number}}",
+      "removeAllowance": "Rimuovi indennità {{number}}",
+      "addAllowance": "Aggiungi indennità",
+      "allowancesTotal": "Totale:",
+      "salaryCopied": "Lo stipendio del contratto attivo viene copiato nella scheda del dipendente.",
+      "tooManyAllowances": "Massimo 20 indennità.",
+      "startRequired": "Scegli la data di inizio.",
+      "startBeforeHire": "Il contratto non può iniziare prima della data di assunzione.",
+      "startAfterOld": "Il rinnovo deve iniziare dopo la fine del contratto attuale.",
+      "mustStartAfter": "Deve iniziare dopo il {{date}}.",
+      "endRequired": "Scegli la data di fine.",
+      "endBeforeStart": "La fine deve essere successiva all'inizio.",
+      "allowanceName": "Inserisci un nome.",
+      "allowanceDuplicate": "Questo nome è già usato."
+    },
+    "terminate": {
+      "title": "Chiudi il contratto in anticipo",
+      "description": "Il contratto va dal {{from}} al {{to}}. Il giorno deve essere compreso.",
+      "date": "Ultimo giorno",
+      "reason": "Motivo",
+      "confirm": "Chiudi contratto",
+      "success": "Contratto chiuso.",
+      "reasonRequired": "Scrivi il motivo.",
+      "dateOutside": "Scegli un giorno durante il contratto.",
+      "employmentNote": "Questo non chiude il rapporto di lavoro. Per farlo usa «Termina rapporto» nella scheda."
+    },
+    "openEnded": "senza data di fine",
+    "error": "Impossibile caricare i contratti.",
+    "retry": "Riprova",
+    "actions": {
+      "renew": "Rinnova",
+      "terminate": "Chiudi in anticipo"
+    },
+    "status": {
+      "active": "Attivo",
+      "expired": "Scaduto",
+      "terminated": "Chiuso in anticipo"
+    },
+    "daysLeft_one": "Manca {{count}} giorno",
+    "daysLeft_other": "Mancano {{count}} giorni",
+    "gross": "Lordo mensile",
+    "noActive": {
+      "title": "Nessun contratto attivo",
+      "description": "L'ultimo contratto è terminato. Rinnovalo o aggiungine uno nuovo."
+    },
+    "empty": {
+      "title": "Ancora nessun contratto",
+      "description": "Aggiungi il contratto di lavoro con stipendio e indennità."
+    },
+    "add": "Nuovo contratto",
+    "oneActive": "Un dipendente ha un solo contratto attivo: rinnovalo o chiudilo per cambiarlo.",
+    "history": "Contratti precedenti",
+    "endedOn": "Chiuso il {{date}} · {{reason}}",
+    "renewedBy": "Rinnovato: il contratto successivo inizia il {{date}}",
+    "endBadge": {
+      "notRenewed": "Terminato, non rinnovato",
+      "today": "Termina oggi",
+      "inDays_one": "Termina tra {{count}} giorno",
+      "inDays_other": "Termina tra {{count}} giorni"
+    }
+  },
+  "alerts": {
+    "title": "Avvisi HR",
+    "description": "Documenti e contratti in scadenza.",
+    "tabsLabel": "Tipo di avviso",
+    "documents": "Documenti",
+    "contracts": "Contratti",
+    "within": "In scadenza entro",
+    "withinDays_one": "{{count}} giorno",
+    "withinDays_other": "{{count}} giorni",
+    "branch": "Sede",
+    "allBranches": "Tutte le sedi",
+    "showExpired": "Mostra scaduti",
+    "empty": {
+      "documents": {
+        "title": "Nessun documento in scadenza",
+        "description": "Nulla scade nel periodo scelto."
+      },
+      "contracts": {
+        "title": "Nessun contratto in scadenza",
+        "description": "Nessun contratto termina nel periodo scelto."
+      }
     }
   }
 }

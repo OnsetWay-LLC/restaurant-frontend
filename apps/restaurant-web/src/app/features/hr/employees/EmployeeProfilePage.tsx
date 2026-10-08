@@ -10,6 +10,9 @@ import {
   CalendarClock,
   CalendarX2,
   Cake,
+  CalendarCheck,
+  FileSignature,
+  FileText,
   Fingerprint,
   Flag,
   Hash,
@@ -28,6 +31,7 @@ import {
 } from "lucide-react";
 
 import {
+  Link,
   useParams,
 } from "react-router-dom";
 
@@ -79,8 +83,24 @@ import {
 } from "../hr-permissions";
 
 import {
+  ATT,
+} from "@onsetway/self-service";
+
+import {
+  EmployeeAttendanceTab,
+} from "../../attendance/components/EmployeeAttendanceTab";
+
+import {
+  EmployeeContractsTab,
+} from "../contracts/components/EmployeeContractsTab";
+
+import {
   useDepartments,
 } from "../departments/departments.queries";
+
+import {
+  EmployeeDocumentsTab,
+} from "../documents/components/EmployeeDocumentsTab";
 
 import {
   useAllPositions,
@@ -135,7 +155,9 @@ import type {
  *   clears the last day).
  *
  * Tabs: Overview (key facts) · Personal ·
- * Pay & bank.
+ * Pay & bank · Documents (hr.employee_document
+ * .view) · Contracts (hr.contract.view) ·
+ * Attendance log (att.summary.view).
  */
 export function EmployeeProfilePage() {
   const {
@@ -158,6 +180,15 @@ export function EmployeeProfilePage() {
 
   const canUpdate =
     useCan(HR.employeeUpdate);
+
+  const canViewDocuments =
+    useCan(HR.documentView);
+
+  const canViewContracts =
+    useCan(HR.contractView);
+
+  const canViewAttendance =
+    useCan(ATT.summaryView);
 
   const [
     editing,
@@ -398,6 +429,69 @@ export function EmployeeProfilePage() {
                     />
                   ),
                 },
+                ...(canViewDocuments
+                  ? [
+                      {
+                        value: "documents",
+                        label: t(
+                          "employees.profile.tabs.documents",
+                        ),
+                        icon: (
+                          <FileText
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EmployeeDocumentsTab
+                            employee={employee}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+                ...(canViewContracts
+                  ? [
+                      {
+                        value: "contracts",
+                        label: t(
+                          "employees.profile.tabs.contracts",
+                        ),
+                        icon: (
+                          <FileSignature
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EmployeeContractsTab
+                            employee={employee}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+                ...(canViewAttendance
+                  ? [
+                      {
+                        value: "attendance",
+                        label: t(
+                          "employees.profile.tabs.attendance",
+                        ),
+                        icon: (
+                          <CalendarCheck
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EmployeeAttendanceTab
+                            employeeId={employee.id}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
               ]
             : []
         }
@@ -783,8 +877,28 @@ function Pay({
     t,
   } = view;
 
+  const canViewContracts =
+    useCan(HR.contractView);
+
   return (
-    <DescriptionList
+    <div className="space-y-4">
+      {canViewContracts && (
+        <InfoBanner
+          tone="neutral"
+          icon={<FileSignature />}
+          title={t("employees.profile.pay.fromContract")}
+          action={
+            <Link
+              to="?tab=contracts"
+              className="type-body-sm font-semibold text-brand-primary hover:underline"
+            >
+              {t("employees.profile.pay.openContracts")}
+            </Link>
+          }
+        />
+      )}
+
+      <DescriptionList
       layout="rows"
       icon={<Wallet />}
       title={t("employees.profile.pay.title")}
@@ -821,6 +935,7 @@ function Pay({
         )}
         dir="ltr"
       />
-    </DescriptionList>
+      </DescriptionList>
+    </div>
   );
 }

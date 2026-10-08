@@ -1,9 +1,4 @@
 {
-  "eyebrow": "Cuenta",
-  "title": "Seguridad de la cuenta",
-  "description": "Gestiona cómo mantienes tu sesión iniciada en Onsetway.",
-  "backToApps": "Volver a las aplicaciones",
-  "signedInAs": "Sesión iniciada como {{email}}",
   "sessions": {
     "title": "Cerrar sesión en todos los dispositivos",
     "description": "Cierra tu sesión en todos los lugares donde tu cuenta está iniciada: otros ordenadores, teléfonos y navegadores, incluido este. Úsalo si iniciaste sesión en un dispositivo compartido o crees que otra persona puede acceder a tu cuenta.",
@@ -28,5 +23,40 @@
     "errors": {
       "rejected": "Se rechazó la nueva contraseña. Comprueba que cumple todas las reglas."
     }
-  }
+  },
+  "page": {
+    "eyebrow": "Mi cuenta"
+  },
+  "tabs": {
+    "label": "Secciones de Mi cuenta",
+    "today": "Hoy",
+    "schedule": "Mi horario",
+    "attendance": "Mi asistencia",
+    "requests": "Mis solicitudes",
+    "security": "Seguridad"
+  },
+  "identity": {
+    "code": "N.º de empleado {{code}}",
+    "notLinked": {
+      "title": "Tu cuenta no está vinculada a una ficha de empleado",
+      "description": "Los fichajes, turnos y solicitudes aparecerán aquí cuando RR. HH. vincule tu acceso a tu ficha de empleado."
+    },
+    "notActive": {
+      "title": "Tu ficha de empleado no está activa",
+      "description": "Habla con RR. HH. si no es correcto."
+    }
+  },
+  "today": {
+    "punches": "Mis fichajes",
+    "punchesHint": "Tus fichajes y correcciones.",
+    "corrections": "Mis solicitudes de corrección",
+    "correctionsHint": "Lo que pediste corregir y las respuestas."
+  },
+  "requests": {
+    "soon": {
+      "title": "Pronto habrá más solicitudes",
+      "description": "Vacaciones, salidas anticipadas, anticipos, nóminas y evaluaciones aparecerán aquí."
+    }
+  },
+  "loadError": "No se pudo cargar tu asistencia."
 }

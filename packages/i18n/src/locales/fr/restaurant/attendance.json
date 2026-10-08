@@ -1,0 +1,501 @@
+{
+  "filters": {
+    "branch": "Établissement",
+    "allBranches": "Tous les établissements",
+    "from": "Du",
+    "to": "Au"
+  },
+  "units": {
+    "minutes": "min",
+    "meters": "m"
+  },
+  "directions": {
+    "check_in": "Arrivée",
+    "check_out": "Départ",
+    "break_start": "Pause",
+    "break_end": "Retour de pause"
+  },
+  "decisions": {
+    "pending_approval": "En attente",
+    "approved": "Approuvée",
+    "rejected": "Refusée"
+  },
+  "flags": {
+    "absent": "Absent",
+    "missing_check_out": "Pas de départ",
+    "break_auto_closed": "Pause fermée automatiquement",
+    "unpaired_punch": "Pointages dans le désordre"
+  },
+  "dayTypes": {
+    "normal_day": "Jour travaillé",
+    "weekly_off": "Repos hebdomadaire",
+    "public_holiday": "Jour férié"
+  },
+  "reject": {
+    "reason": "Motif",
+    "cancel": "Annuler",
+    "confirm": "Refuser"
+  },
+  "settings": {
+    "title": "Réglages de présence",
+    "description": "Comment on pointe dans chaque établissement, règles de la journée et heures supplémentaires.",
+    "notConfigured": {
+      "title": "Le pointage est désactivé ici",
+      "description": "Personne ne peut pointer ici tant que ces réglages n'ont pas été enregistrés une première fois."
+    },
+    "mode": {
+      "title": "Comment on pointe",
+      "description": "Ce qui prouve que l'employé est sur place."
+    },
+    "modes": {
+      "ip": {
+        "title": "Réseau de l'établissement",
+        "description": "Uniquement via l'internet de l'établissement."
+      },
+      "gps": {
+        "title": "Position",
+        "description": "Dans la zone de l'établissement (position du téléphone)."
+      },
+      "ip_or_gps": {
+        "title": "Réseau ou position",
+        "description": "L'un des deux suffit."
+      },
+      "ip_and_gps": {
+        "title": "Réseau et position",
+        "description": "Les deux sont requis (le plus strict)."
+      }
+    },
+    "network": {
+      "title": "Réseau de l'établissement",
+      "description": "L'adresse internet publique de l'établissement, ou une plage.",
+      "ipLabel": "Adresse {{number}}",
+      "remove": "Retirer l'adresse {{number}}",
+      "add": "Ajouter une adresse",
+      "hint": "ex. 212.34.10.5 ou 212.34.10.0/24. Demandez à votre fournisseur en cas de doute."
+    },
+    "location": {
+      "title": "Position de l'établissement",
+      "description": "Le centre de l'établissement et la distance acceptée pour pointer.",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "useMine": "Utiliser ma position",
+      "locating": "Localisation…",
+      "useMineHint": "Faites-le sur place, puis vérifiez sur la carte.",
+      "openMap": "Vérifier sur la carte",
+      "found": "Position définie (précision env. {{accuracy}} m).",
+      "denied": "Position refusée. Autorisez-la dans le navigateur ou saisissez les chiffres.",
+      "unsupported": "Cet appareil ne peut pas partager sa position.",
+      "radius": "Rayon",
+      "radiusHint": "De 10 à 5000 m autour du centre.",
+      "accuracy": "Marge de précision",
+      "accuracyHint": "Mètres en plus pour l'imprécision du GPS.",
+      "total": "Pointage accepté jusqu'à {{meters}} m du centre."
+    },
+    "day": {
+      "title": "Journée de travail",
+      "description": "Minutes de tolérance et temps requis par défaut.",
+      "lateGrace": "Tolérance de retard",
+      "earlyGrace": "Tolérance de départ anticipé",
+      "standard": "Temps requis par défaut",
+      "graceHint": "Le retard ne compte qu'au-delà de la tolérance — et alors en entier. Un modèle de service peut avoir la sienne."
+    },
+    "weeklyOff": {
+      "title": "Jours de repos hebdomadaire",
+      "description": "Travailler ces jours-là sans service compte comme repos hebdomadaire."
+    },
+    "overtime": {
+      "title": "Heures supplémentaires",
+      "description": "Quand le temps en plus devient heure sup et comment il est compté.",
+      "threshold": "Temps en plus minimum",
+      "normal": "Jour travaillé",
+      "weeklyOff": "Repos hebdomadaire",
+      "holiday": "Jour férié",
+      "hint": "Les heures sup attendent l'approbation d'un responsable."
+    },
+    "errors": {
+      "ipsRequired": "Ajoutez au moins une adresse.",
+      "ipInvalid": "IP ou plage invalide.",
+      "latInvalid": "Latitude entre -90 et 90.",
+      "lngInvalid": "Longitude entre -180 et 180.",
+      "radiusInvalid": "Entre 10 et 5000 m.",
+      "accuracyInvalid": "Jusqu'à 500 m.",
+      "minutesInvalid": "Minutes entières, 240 max.",
+      "standardInvalid": "Entre 1 et 1440 minutes.",
+      "multiplierInvalid": "1 ou plus, 2 décimales max."
+    },
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Réglages de présence enregistrés.",
+    "lastSaved": "Enregistré le {{date}}",
+    "neverSaved": "Pas encore enregistré"
+  },
+  "templates": {
+    "title": "Modèles de service",
+    "description": "Services réutilisables : horaires, jours, pause et tolérance.",
+    "new": "Nouveau modèle",
+    "edit": "Modifier",
+    "showStopped": "Afficher les arrêtés",
+    "stopped": "Arrêté",
+    "night": "Service de nuit",
+    "summary": "{{hours}} requises · pause {{breakMinutes}} min ({{breakType}})",
+    "ownGrace": "tolérance propre {{minutes}} min",
+    "empty": {
+      "title": "Aucun modèle de service",
+      "description": "Ajoutez des modèles comme Matin ou Soir, puis attribuez-les dans le planning."
+    },
+    "breakTypes": {
+      "unpaid": "Non payée",
+      "paid": "Payée"
+    },
+    "breakHints": {
+      "unpaid": "Toute la pause est déduite.",
+      "paid": "Seul le dépassement est déduit."
+    },
+    "fields": {
+      "name": "Nom",
+      "start": "Début",
+      "end": "Fin",
+      "days": "Jours",
+      "breakType": "Pause",
+      "breakMax": "Limite de pause (min)",
+      "standard": "Temps requis (min)",
+      "lateGrace": "Tolérance retard (min)",
+      "earlyGrace": "Tolérance départ (min)",
+      "active": "Actif"
+    },
+    "form": {
+      "newTitle": "Nouveau modèle de service",
+      "editTitle": "Modifier le modèle",
+      "description": "Un service à attribuer à plusieurs employés.",
+      "create": "Ajouter le modèle",
+      "save": "Enregistrer",
+      "created": "Modèle « {{name}} » ajouté.",
+      "updated": "Modèle « {{name}} » enregistré.",
+      "namePlaceholder": "ex. Matin",
+      "length": "Durée : {{length}}.",
+      "overnight": "Service de nuit : se termine le lendemain ({{length}}).",
+      "standardHint": "Vide = {{hours}} (durée moins pause non payée).",
+      "graceHint": "Vide = celle de l'établissement.",
+      "activeHint": "Les modèles arrêtés ne peuvent pas être attribués.",
+      "editNote": "Les changements ne valent que pour les nouveaux services ; ceux déjà attribués restent.",
+      "branchRequired": "Choisissez un établissement.",
+      "nameRequired": "Saisissez un nom.",
+      "tooLong": "Trop long.",
+      "timeInvalid": "Saisissez une heure comme 08:00.",
+      "sameTimes": "Le début et la fin ne peuvent pas être identiques.",
+      "daysRequired": "Choisissez au moins un jour.",
+      "standardInvalid": "Entre 1 minute et la durée du service."
+    }
+  },
+  "schedule": {
+    "title": "Planning",
+    "description": "Qui travaille et quand, semaine par semaine.",
+    "previousWeek": "Semaine précédente",
+    "nextWeek": "Semaine suivante",
+    "thisWeek": "Cette semaine",
+    "noTemplates": "Aucun modèle de service actif pour cet établissement.",
+    "toTemplates": "Modèles de service",
+    "error": "Impossible de charger le planning.",
+    "retry": "Réessayer",
+    "empty": {
+      "title": "Personne à planifier",
+      "description": "Aucun employé actif ni service dans cet établissement cette semaine."
+    },
+    "fields": {
+      "employee": "Employé",
+      "employees": "Employés",
+      "template": "Service",
+      "templatePlaceholder": "Choisir un service"
+    },
+    "assign": {
+      "label": "Donner un service à {{name}} le {{day}}",
+      "title": "Donner un service",
+      "description": "{{name}} · {{day}}",
+      "submit": "Donner le service",
+      "done": "Service donné à {{name}}.",
+      "notUsualDay": "pas l'un de ses jours"
+    },
+    "remove": {
+      "label": "Retirer le service de {{name}}",
+      "title": "Retirer ce service ?",
+      "description": "{{shift}} pour {{name}} le {{day}}.",
+      "confirm": "Retirer",
+      "done": "Service retiré."
+    },
+    "bulk": {
+      "open": "Attribuer en masse",
+      "title": "Attribuer des services en masse",
+      "description": "Un service à plusieurs employés sur une période (jusqu'à {{max}} jours), uniquement les jours du service.",
+      "submit_one": "Attribuer {{count}} service",
+      "submit_other": "Attribuer {{count}} services",
+      "selectAll": "Tout le monde",
+      "estimate_one": "Jusqu'à {{count}} service sera créé.",
+      "estimate_other": "Jusqu'à {{count}} services seront créés.",
+      "estimateHint": "Les jours en conflit sont ignorés et listés.",
+      "resultTitle": "Services attribués",
+      "created_one": "{{count}} service créé.",
+      "created_other": "{{count}} services créés.",
+      "skipped_one": "{{count}} ignoré — voir pourquoi ci-dessous.",
+      "skipped_other": "{{count}} ignorés — voir pourquoi ci-dessous.",
+      "done": "Terminé",
+      "employeesRequired": "Choisissez au moins un employé.",
+      "templateRequired": "Choisissez un service.",
+      "fromRequired": "Choisissez le premier jour.",
+      "toRequired": "Choisissez le dernier jour.",
+      "toBeforeFrom": "Le dernier jour précède le premier.",
+      "tooLong": "62 jours maximum."
+    }
+  },
+  "daily": {
+    "title": "Présence du jour",
+    "description": "La journée de chaque employé : arrivée, départ, net, retards et heures sup.",
+    "needsReview": "À vérifier",
+    "empty": {
+      "title": "Aucune présence sur cette période",
+      "description": "Les jours apparaissent dès que les services commencent ou que les pointages arrivent."
+    },
+    "planned": "Service {{from}} – {{to}}",
+    "noShift": "Pas de service",
+    "actual": "Arrivée {{from}} · Départ {{to}}",
+    "net": "Net",
+    "late": "Retard",
+    "earlyLeave": "Départ anticipé",
+    "overtime": "Heures sup",
+    "recompute": {
+      "open": "Recalculer",
+      "title": "Recalculer la présence",
+      "description": "Refaire les totaux du jour à partir des pointages (jusqu'à {{max}} jours) — ex. avant la feuille mensuelle.",
+      "submit": "Recalculer",
+      "done_one": "{{count}} jour recalculé.",
+      "done_other": "{{count}} jours recalculés."
+    }
+  },
+  "punches": {
+    "title": "Pointages",
+    "description": "Chaque pointage et comment il a été vérifié.",
+    "empty": {
+      "title": "Aucun pointage",
+      "description": "Rien sur cette période."
+    },
+    "how": {
+      "ip": "Réseau de l'établissement",
+      "gps": "Position",
+      "gpsDistance": "Position · {{meters}} m",
+      "both": "Réseau + position",
+      "correction": "Correction"
+    },
+    "voided": "Remplacé"
+  },
+  "corrections": {
+    "title": "Demandes de correction",
+    "description": "Pointages manquants ou erronés à corriger.",
+    "statusLabel": "Statut",
+    "empty": {
+      "pending_approval": "Rien en attente.",
+      "approved": "Aucune demande approuvée.",
+      "rejected": "Aucune demande refusée."
+    },
+    "add": "Ajouter un pointage manquant :",
+    "replace": "Remplacer un pointage par :",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "approved": "Approuvée pour {{name}}.",
+    "rejected": "Demande refusée.",
+    "rejectTitle": "Refuser la demande de {{name}} ?",
+    "rejectDescription": "La personne verra votre motif.",
+    "rejectedBecause": "Refusée : {{reason}}",
+    "yours": "Votre propre demande — quelqu'un d'autre décide.",
+    "form": {
+      "title": "Demander une correction",
+      "description": "Les pointages ne sont pas modifiés : un responsable approuve et le bon pointage est ajouté.",
+      "day": "Jour",
+      "dayHint": "Jusqu'à {{days}} jours en arrière.",
+      "which": "Que corriger",
+      "missing": "Un pointage manquant",
+      "replaceOption": "Remplacer {{direction}} de {{time}}",
+      "direction": "Pointage",
+      "time": "Heure correcte",
+      "nextDay": "Lendemain matin",
+      "nextDayHint": "Pour un service de nuit terminé après minuit.",
+      "reason": "Motif",
+      "reasonPlaceholder": "ex. Oubli du pointage de départ",
+      "note": "Votre responsable est prévenu. Suivez-la dans Ma présence.",
+      "submit": "Envoyer la demande",
+      "sent": "Demande envoyée.",
+      "dayRequired": "Choisissez le jour.",
+      "dayFuture": "Ce jour n'est pas encore arrivé.",
+      "dayTooOld": "Trop ancien (plus de 7 jours).",
+      "reasonRequired": "Indiquez le motif.",
+      "tooLong": "Trop long."
+    }
+  },
+  "overtime": {
+    "title": "Heures supplémentaires",
+    "description": "Temps en plus en attente d'approbation.",
+    "note": "Si une correction modifie des heures sup approuvées, elles reviennent ici.",
+    "empty": {
+      "pending_approval": "Aucune heure sup en attente.",
+      "approved": "Aucune heure sup approuvée.",
+      "rejected": "Aucune heure sup refusée."
+    },
+    "approved": "Heures sup approuvées pour {{name}}.",
+    "rejected": "Heures sup refusées.",
+    "rejectTitle": "Refuser les heures sup de {{name}} ?",
+    "rejectDescription": "La personne verra votre motif."
+  },
+  "me": {
+    "error": "Chargement impossible.",
+    "schedule": {
+      "title": "Mon planning",
+      "description": "Vos services des {{days}} prochains jours.",
+      "today": "Aujourd'hui",
+      "empty": "Aucun service à venir.",
+      "notConnected": "Votre planning n'est pas encore connecté",
+      "notConnectedHint": "Il apparaîtra ici quand le serveur permettra au personnel de voir ses services."
+    },
+    "attendance": {
+      "title": "Ma présence",
+      "description": "Vos pointages et demandes de correction.",
+      "tabs": "Vue",
+      "punches": "Pointages",
+      "corrections": "Demandes de correction",
+      "ask": "Demander une correction",
+      "fix": "Corriger",
+      "noCorrections": "Aucune demande de correction."
+    }
+  },
+  "today": {
+    "shift": "{{name}} · {{from}} – {{to}}",
+    "noShift": "Pas de service aujourd'hui",
+    "states": {
+      "out": "Absent",
+      "in": "Au travail",
+      "on_break": "En pause"
+    },
+    "modes": {
+      "ip": "Réseau de l'établissement",
+      "gps": "Votre position",
+      "ip_or_gps": "Réseau ou position",
+      "ip_and_gps": "Réseau et position"
+    },
+    "buttons": {
+      "check_in": "Pointer l'arrivée",
+      "check_out": "Pointer le départ",
+      "break_start": "Commencer la pause",
+      "break_end": "Finir la pause"
+    },
+    "done": {
+      "check_in": "Arrivée pointée à {{time}}.",
+      "check_out": "Départ pointé à {{time}}.",
+      "break_start": "Pause commencée à {{time}}.",
+      "break_end": "Retour de pause à {{time}}."
+    },
+    "locating": "Localisation…",
+    "dayDone": "Votre journée est terminée.",
+    "punches": "Pointages du jour",
+    "errors": {
+      "locationTitle": "Activez la localisation",
+      "locationDescription": "Cet établissement vérifie où vous êtes. Autorisez la localisation et réessayez.",
+      "farTitle": "Vous êtes hors de la zone",
+      "farDescription": "Vous êtes à {{distance}} m — {{allowed}} m maximum.",
+      "retrySafe": "Aucune réponse reçue. Réessayer est sans risque : pas de double pointage.",
+      "codes": {
+        "LOCATION_REQUIRED": "Activez la localisation et réessayez.",
+        "OUTSIDE_BRANCH_NETWORK": "Connectez-vous au réseau de l’établissement pour pointer.",
+        "ATTENDANCE_NOT_CONFIGURED": "Le pointage de votre établissement n’est pas configuré — prévenez votre responsable.",
+        "INVALID_PUNCH_SEQUENCE": "Ce pointage ne convient pas maintenant — les boutons ont été actualisés."
+      }
+    }
+  },
+  "profile": {
+    "last30": "Les 30 derniers jours",
+    "openDaily": "Ouvrir la présence du jour",
+    "empty": "Aucune présence sur les 30 derniers jours."
+  },
+  "swaps": {
+    "title": "Échanges de services",
+    "description": "Demandes d'échange et de remplacement en attente du responsable.",
+    "statusLabel": "Statut",
+    "allStatuses": "Tous les statuts",
+    "empty": "Aucune demande d'échange ici.",
+    "ask": "Demander un échange",
+    "accept": "Accepter",
+    "accepted": "Vous avez accepté la demande de {{name}} — elle passe au responsable.",
+    "reject": "Refuser",
+    "rejected": "Demande refusée.",
+    "rejectTitle": "Refuser la demande de {{name}} ?",
+    "rejectDescription": "La personne verra votre motif.",
+    "approve": "Approuver",
+    "approved": "Échange approuvé — les services ont été déplacés.",
+    "cancel": "Annuler la demande",
+    "cancelTitle": "Annuler cette demande ?",
+    "cancelDescription": "Votre collègue et votre responsable ne la verront plus.",
+    "cancelConfirm": "Annuler la demande",
+    "cancelled": "Demande annulée.",
+    "youArePart": "Vous êtes concerné par cet échange — quelqu'un d'autre décide.",
+    "statuses": {
+      "pending_target_approval": "En attente du collègue",
+      "pending_manager_approval": "En attente du responsable",
+      "approved": "Approuvé",
+      "rejected": "Refusé",
+      "cancelled": "Annulé",
+      "expired": "Expiré"
+    },
+    "kinds": {
+      "cover": "Remplacement",
+      "exchange": "Échange"
+    },
+    "expiring": {
+      "now": "Expire d'un instant à l'autre",
+      "hours_one": "Expire dans {{count}} heure",
+      "hours_other": "Expire dans {{count}} heures",
+      "minutes_one": "Expire dans {{count}} minute",
+      "minutes_other": "Expire dans {{count}} minutes"
+    },
+    "card": {
+      "gives": "{{name}} cède",
+      "givesBack": "{{name}} cède en retour",
+      "covers": "{{name}} remplace",
+      "nothingBack": "Rien en retour"
+    },
+    "mine": {
+      "title": "Échanges de services",
+      "description": "Demandez à un collègue de vous remplacer ou d'échanger un service.",
+      "waiting": "En attente de votre réponse",
+      "requests": "Mes demandes",
+      "none": "Vous n'avez demandé aucun échange.",
+      "history": "Demandes reçues précédemment"
+    },
+    "form": {
+      "title": "Demander un échange pour ce service",
+      "kind": "Type",
+      "coverHint": "Un collègue prend ce service.",
+      "exchangeHint": "Vous prenez un de ses services en retour.",
+      "colleague": "Collègue",
+      "colleaguePlaceholder": "Choisir un collègue",
+      "colleaguesNotConnected": "La liste des collègues n'est pas encore connectée",
+      "colleaguesNotConnectedHint": "Elle apparaîtra quand le serveur permettra au personnel de voir ses collègues.",
+      "shiftsNotConnected": "Ses services ne sont pas encore connectés.",
+      "theirShift": "Son service",
+      "theirShiftPlaceholder": "Choisir son service",
+      "noTheirShifts": "Aucun service à venir à échanger.",
+      "reason": "Motif",
+      "reasonPlaceholder": "ex. Rendez-vous médical",
+      "flow": "Votre collègue répond d'abord, puis le responsable. Sans réponse sous 48 heures, la demande expire.",
+      "submit": "Envoyer la demande",
+      "sent": "Demande envoyée à votre collègue.",
+      "targetRequired": "Choisissez un collègue.",
+      "targetShiftRequired": "Choisissez son service."
+    }
+  },
+  "strip": {
+    "label": "Présence du jour",
+    "greeting": {
+      "morning": "Bonjour, {{name}}",
+      "afternoon": "Bon après-midi, {{name}}",
+      "evening": "Bonsoir, {{name}}"
+    },
+    "openAccount": "Mon compte",
+    "dayDone": "Votre journée est terminée"
+  }
+}

@@ -23,8 +23,12 @@ import {
 } from "@onsetway/access-control";
 
 import {
-  AccountSecurityPage,
-} from "../../pages/AccountSecurityPage";
+  AccountPage,
+} from "../../pages/account/AccountPage";
+
+import {
+  LegacySecurityRedirect,
+} from "../../pages/account/LegacySecurityRedirect";
 
 import {
   AppLauncherPage,
@@ -49,11 +53,15 @@ import {
  *   /login, /mfa
  *
  * Signed in only (else → /login?returnTo=):
- *   /apps, /no-access, /account/security
+ *   /apps, /no-access, /account
+ *   (/account/security → /account?tab=security)
  *
  * After sign-in (/apps):
- *   0 apps → /no-access, 1 app → open it,
- *   2+ apps → choose
+ *   0 apps → /no-access («My account» for an
+ *   employee), 1 app → open it (an employee
+ *   stays to punch), 2+ apps → choose.
+ *   /apps?stay=1 (every "Apps" button) never
+ *   bounces into the only app.
  */
 const PLATFORM_HOME_HREF =
   "/apps";
@@ -172,12 +180,27 @@ export const platformRouter =
 
         {
           path:
-            "/account/security",
+            "/account",
 
           element: (
             <RequireAuth>
-              <AccountSecurityPage />
+              <AccessProfileGate
+                homeHref={
+                  PLATFORM_HOME_HREF
+                }
+              >
+                <AccountPage />
+              </AccessProfileGate>
             </RequireAuth>
+          ),
+        },
+
+        {
+          path:
+            "/account/security",
+
+          element: (
+            <LegacySecurityRedirect />
           ),
         },
 

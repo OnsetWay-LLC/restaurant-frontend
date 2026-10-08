@@ -1,0 +1,501 @@
+{
+  "filters": {
+    "branch": "Filiale",
+    "allBranches": "Alle Filialen",
+    "from": "Von",
+    "to": "Bis"
+  },
+  "units": {
+    "minutes": "Min.",
+    "meters": "m"
+  },
+  "directions": {
+    "check_in": "Kommen",
+    "check_out": "Gehen",
+    "break_start": "Pause",
+    "break_end": "Pause beendet"
+  },
+  "decisions": {
+    "pending_approval": "Wartet",
+    "approved": "Genehmigt",
+    "rejected": "Abgelehnt"
+  },
+  "flags": {
+    "absent": "Abwesend",
+    "missing_check_out": "Kein Gehen",
+    "break_auto_closed": "Pause automatisch beendet",
+    "unpaired_punch": "Stempelungen in falscher Reihenfolge"
+  },
+  "dayTypes": {
+    "normal_day": "Arbeitstag",
+    "weekly_off": "Freier Tag",
+    "public_holiday": "Feiertag"
+  },
+  "reject": {
+    "reason": "Grund",
+    "cancel": "Abbrechen",
+    "confirm": "Ablehnen"
+  },
+  "settings": {
+    "title": "Zeiterfassung",
+    "description": "Wie in jeder Filiale gestempelt wird, Regeln des Arbeitstags und Überstunden.",
+    "notConfigured": {
+      "title": "Stempeln ist in dieser Filiale aus",
+      "description": "Hier kann niemand stempeln, bis diese Einstellungen zum ersten Mal gespeichert sind."
+    },
+    "mode": {
+      "title": "Wie gestempelt wird",
+      "description": "Was beweist, dass die Person in der Filiale ist."
+    },
+    "modes": {
+      "ip": {
+        "title": "Filialnetzwerk",
+        "description": "Nur über das Internet der Filiale."
+      },
+      "gps": {
+        "title": "Standort",
+        "description": "Im Bereich der Filiale (Handy-Standort)."
+      },
+      "ip_or_gps": {
+        "title": "Netzwerk oder Standort",
+        "description": "Eines von beiden genügt."
+      },
+      "ip_and_gps": {
+        "title": "Netzwerk und Standort",
+        "description": "Beides nötig (am strengsten)."
+      }
+    },
+    "network": {
+      "title": "Filialnetzwerk",
+      "description": "Die öffentliche Internetadresse der Filiale oder ein Bereich.",
+      "ipLabel": "Adresse {{number}}",
+      "remove": "Adresse {{number}} entfernen",
+      "add": "Adresse hinzufügen",
+      "hint": "z. B. 212.34.10.5 oder 212.34.10.0/24. Frag im Zweifel deinen Internetanbieter."
+    },
+    "location": {
+      "title": "Standort der Filiale",
+      "description": "Mittelpunkt der Filiale und bis zu welcher Entfernung gestempelt werden darf.",
+      "lat": "Breitengrad",
+      "lng": "Längengrad",
+      "useMine": "Meinen Standort verwenden",
+      "locating": "Standort wird gesucht…",
+      "useMineHint": "Mach das in der Filiale und prüfe es dann auf der Karte.",
+      "openMap": "Auf der Karte prüfen",
+      "found": "Standort gesetzt (Genauigkeit ca. {{accuracy}} m).",
+      "denied": "Standort nicht erlaubt. Erlaube ihn im Browser oder gib die Zahlen ein.",
+      "unsupported": "Dieses Gerät kann seinen Standort nicht teilen.",
+      "radius": "Radius",
+      "radiusHint": "10–5000 m um den Mittelpunkt.",
+      "accuracy": "Genauigkeitspuffer",
+      "accuracyHint": "Zusätzliche Meter für GPS-Ungenauigkeit.",
+      "total": "Stempeln bis {{meters}} m vom Mittelpunkt."
+    },
+    "day": {
+      "title": "Arbeitstag",
+      "description": "Toleranzminuten und die Standard-Sollzeit.",
+      "lateGrace": "Toleranz Verspätung",
+      "earlyGrace": "Toleranz früher Gehen",
+      "standard": "Standard-Sollzeit",
+      "graceHint": "Verspätung zählt erst nach der Toleranz – dann ganz. Eine Schichtvorlage kann eigene Werte haben."
+    },
+    "weeklyOff": {
+      "title": "Wöchentliche freie Tage",
+      "description": "Arbeit an diesen Tagen ohne Schicht zählt als freier Tag."
+    },
+    "overtime": {
+      "title": "Überstunden",
+      "description": "Wann Mehrzeit zu Überstunden wird und wie sie zählt.",
+      "threshold": "Mindest-Mehrzeit",
+      "normal": "Arbeitstag",
+      "weeklyOff": "Freier Tag",
+      "holiday": "Feiertag",
+      "hint": "Überstunden zählen erst nach Genehmigung durch die Leitung."
+    },
+    "errors": {
+      "ipsRequired": "Mindestens eine Adresse hinzufügen.",
+      "ipInvalid": "Keine gültige IP bzw. kein gültiger Bereich.",
+      "latInvalid": "Breitengrad zwischen -90 und 90.",
+      "lngInvalid": "Längengrad zwischen -180 und 180.",
+      "radiusInvalid": "Zwischen 10 und 5000 m.",
+      "accuracyInvalid": "Bis 500 m.",
+      "minutesInvalid": "Ganze Minuten bis 240.",
+      "standardInvalid": "Zwischen 1 und 1440 Minuten.",
+      "multiplierInvalid": "Mindestens 1, höchstens 2 Nachkommastellen."
+    },
+    "save": "Einstellungen speichern",
+    "saving": "Speichern…",
+    "saved": "Einstellungen gespeichert.",
+    "lastSaved": "Zuletzt gespeichert {{date}}",
+    "neverSaved": "Noch nicht gespeichert"
+  },
+  "templates": {
+    "title": "Schichtvorlagen",
+    "description": "Wiederverwendbare Schichten: Zeiten, Tage, Pause, Toleranz.",
+    "new": "Neue Vorlage",
+    "edit": "Bearbeiten",
+    "showStopped": "Gestoppte zeigen",
+    "stopped": "Gestoppt",
+    "night": "Nachtschicht",
+    "summary": "{{hours}} Soll · Pause {{breakMinutes}} Min. ({{breakType}})",
+    "ownGrace": "eigene Toleranz {{minutes}} Min.",
+    "empty": {
+      "title": "Noch keine Schichtvorlagen",
+      "description": "Lege Vorlagen wie Früh oder Spät an und verteile sie im Schichtplan."
+    },
+    "breakTypes": {
+      "unpaid": "Unbezahlt",
+      "paid": "Bezahlt"
+    },
+    "breakHints": {
+      "unpaid": "Die ganze Pause wird abgezogen.",
+      "paid": "Nur was über das Limit geht, wird abgezogen."
+    },
+    "fields": {
+      "name": "Name",
+      "start": "Beginn",
+      "end": "Ende",
+      "days": "Tage",
+      "breakType": "Pause",
+      "breakMax": "Pausenlimit (Min.)",
+      "standard": "Sollzeit (Min.)",
+      "lateGrace": "Toleranz Verspätung (Min.)",
+      "earlyGrace": "Toleranz früher Gehen (Min.)",
+      "active": "Aktiv"
+    },
+    "form": {
+      "newTitle": "Neue Schichtvorlage",
+      "editTitle": "Schichtvorlage bearbeiten",
+      "description": "Eine Schicht, die du vielen Personen geben kannst.",
+      "create": "Vorlage hinzufügen",
+      "save": "Speichern",
+      "created": "Vorlage „{{name}}“ hinzugefügt.",
+      "updated": "Vorlage „{{name}}“ gespeichert.",
+      "namePlaceholder": "z. B. Frühschicht",
+      "length": "Schichtdauer: {{length}}.",
+      "overnight": "Nachtschicht: endet am nächsten Tag ({{length}}).",
+      "standardHint": "Leer = {{hours}} (Dauer minus unbezahlte Pause).",
+      "graceHint": "Leer = Wert der Filiale.",
+      "activeHint": "Gestoppte Vorlagen können nicht verteilt werden.",
+      "editNote": "Änderungen gelten nur für neue Schichten – bereits verteilte bleiben.",
+      "branchRequired": "Wähle eine Filiale.",
+      "nameRequired": "Gib einen Namen ein.",
+      "tooLong": "Zu lang.",
+      "timeInvalid": "Zeit wie 08:00 eingeben.",
+      "sameTimes": "Beginn und Ende dürfen nicht gleich sein.",
+      "daysRequired": "Mindestens einen Tag wählen.",
+      "standardInvalid": "Zwischen 1 Minute und der Schichtdauer."
+    }
+  },
+  "schedule": {
+    "title": "Schichtplan",
+    "description": "Wer wann arbeitet, Woche für Woche.",
+    "previousWeek": "Vorherige Woche",
+    "nextWeek": "Nächste Woche",
+    "thisWeek": "Diese Woche",
+    "noTemplates": "Diese Filiale hat keine aktiven Schichtvorlagen.",
+    "toTemplates": "Schichtvorlagen",
+    "error": "Der Plan konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "empty": {
+      "title": "Niemand zu planen",
+      "description": "In dieser Filiale gibt es diese Woche keine aktiven Personen oder Schichten."
+    },
+    "fields": {
+      "employee": "Mitarbeiter:in",
+      "employees": "Mitarbeitende",
+      "template": "Schicht",
+      "templatePlaceholder": "Schicht wählen"
+    },
+    "assign": {
+      "label": "{{name}} am {{day}} eine Schicht geben",
+      "title": "Schicht geben",
+      "description": "{{name}} · {{day}}",
+      "submit": "Schicht geben",
+      "done": "Schicht an {{name}} gegeben.",
+      "notUsualDay": "nicht einer ihrer Tage"
+    },
+    "remove": {
+      "label": "Schicht von {{name}} entfernen",
+      "title": "Diese Schicht entfernen?",
+      "description": "{{shift}} für {{name}} am {{day}}.",
+      "confirm": "Entfernen",
+      "done": "Schicht entfernt."
+    },
+    "bulk": {
+      "open": "Schichten gesammelt verteilen",
+      "title": "Schichten gesammelt verteilen",
+      "description": "Eine Schicht an mehrere Personen über einen Zeitraum (bis {{max}} Tage), nur an den Tagen der Schicht.",
+      "submit_one": "{{count}} Schicht verteilen",
+      "submit_other": "{{count}} Schichten verteilen",
+      "selectAll": "Alle",
+      "estimate_one": "Bis zu {{count}} Schicht wird erstellt.",
+      "estimate_other": "Bis zu {{count}} Schichten werden erstellt.",
+      "estimateHint": "Tage mit Überschneidungen werden übersprungen und aufgelistet.",
+      "resultTitle": "Verteilte Schichten",
+      "created_one": "{{count}} Schicht erstellt.",
+      "created_other": "{{count}} Schichten erstellt.",
+      "skipped_one": "{{count}} übersprungen – Grund unten.",
+      "skipped_other": "{{count}} übersprungen – Gründe unten.",
+      "done": "Fertig",
+      "employeesRequired": "Mindestens eine Person wählen.",
+      "templateRequired": "Wähle eine Schicht.",
+      "fromRequired": "Ersten Tag wählen.",
+      "toRequired": "Letzten Tag wählen.",
+      "toBeforeFrom": "Der letzte Tag liegt vor dem ersten.",
+      "tooLong": "Höchstens 62 Tage."
+    }
+  },
+  "daily": {
+    "title": "Tägliche Anwesenheit",
+    "description": "Der Tag jeder Person: Kommen, Gehen, Nettozeit, Verspätung und Überstunden.",
+    "needsReview": "Zu prüfen",
+    "empty": {
+      "title": "Keine Anwesenheit in diesem Zeitraum",
+      "description": "Tage erscheinen, sobald Schichten beginnen oder gestempelt wird."
+    },
+    "planned": "Schicht {{from}} – {{to}}",
+    "noShift": "Keine Schicht",
+    "actual": "Kommen {{from}} · Gehen {{to}}",
+    "net": "Netto",
+    "late": "Verspätet",
+    "earlyLeave": "Früher gegangen",
+    "overtime": "Überstunden",
+    "recompute": {
+      "open": "Neu berechnen",
+      "title": "Anwesenheit neu berechnen",
+      "description": "Tageswerte aus den Stempelungen neu aufbauen (bis {{max}} Tage) – z. B. vor dem Monatsbogen.",
+      "submit": "Neu berechnen",
+      "done_one": "{{count}} Tag neu berechnet.",
+      "done_other": "{{count}} Tage neu berechnet."
+    }
+  },
+  "punches": {
+    "title": "Stempelungen",
+    "description": "Jede Stempelung und wie sie geprüft wurde.",
+    "empty": {
+      "title": "Keine Stempelungen",
+      "description": "In diesem Zeitraum nichts."
+    },
+    "how": {
+      "ip": "Filialnetzwerk",
+      "gps": "Standort",
+      "gpsDistance": "Standort · {{meters}} m",
+      "both": "Netzwerk + Standort",
+      "correction": "Korrektur"
+    },
+    "voided": "Ersetzt"
+  },
+  "corrections": {
+    "title": "Korrekturanfragen",
+    "description": "Fehlende oder falsche Stempelungen, die korrigiert werden sollen.",
+    "statusLabel": "Status",
+    "empty": {
+      "pending_approval": "Nichts offen.",
+      "approved": "Keine genehmigten Anfragen.",
+      "rejected": "Keine abgelehnten Anfragen."
+    },
+    "add": "Fehlende Stempelung ergänzen:",
+    "replace": "Stempelung ersetzen durch:",
+    "approve": "Genehmigen",
+    "reject": "Ablehnen",
+    "approved": "Für {{name}} genehmigt.",
+    "rejected": "Anfrage abgelehnt.",
+    "rejectTitle": "Anfrage von {{name}} ablehnen?",
+    "rejectDescription": "Die Person sieht deinen Grund.",
+    "rejectedBecause": "Abgelehnt: {{reason}}",
+    "yours": "Deine eigene Anfrage – jemand anderes entscheidet.",
+    "form": {
+      "title": "Korrektur anfragen",
+      "description": "Stempelungen werden nicht bearbeitet – die Leitung genehmigt und die richtige wird ergänzt.",
+      "day": "Tag",
+      "dayHint": "Bis {{days}} Tage zurück.",
+      "which": "Was korrigieren",
+      "missing": "Eine fehlende Stempelung",
+      "replaceOption": "{{direction}} um {{time}} ersetzen",
+      "direction": "Stempelung",
+      "time": "Richtige Zeit",
+      "nextDay": "Nächster Morgen",
+      "nextDayHint": "Für eine Nachtschicht nach Mitternacht.",
+      "reason": "Grund",
+      "reasonPlaceholder": "z. B. Gehen vergessen",
+      "note": "Deine Leitung wird informiert. Verfolge es unter Meine Anwesenheit.",
+      "submit": "Anfrage senden",
+      "sent": "Anfrage gesendet.",
+      "dayRequired": "Wähle den Tag.",
+      "dayFuture": "Dieser Tag ist noch nicht da.",
+      "dayTooOld": "Zu weit zurück (mehr als 7 Tage).",
+      "reasonRequired": "Gib den Grund an.",
+      "tooLong": "Zu lang."
+    }
+  },
+  "overtime": {
+    "title": "Überstunden",
+    "description": "Mehrzeit, die auf Genehmigung wartet.",
+    "note": "Ändert eine Korrektur genehmigte Überstunden, landen sie wieder hier.",
+    "empty": {
+      "pending_approval": "Keine offenen Überstunden.",
+      "approved": "Keine genehmigten Überstunden.",
+      "rejected": "Keine abgelehnten Überstunden."
+    },
+    "approved": "Überstunden für {{name}} genehmigt.",
+    "rejected": "Überstunden abgelehnt.",
+    "rejectTitle": "Überstunden von {{name}} ablehnen?",
+    "rejectDescription": "Die Person sieht deinen Grund."
+  },
+  "me": {
+    "error": "Konnte nicht geladen werden.",
+    "schedule": {
+      "title": "Mein Plan",
+      "description": "Deine Schichten der nächsten {{days}} Tage.",
+      "today": "Heute",
+      "empty": "Keine kommenden Schichten.",
+      "notConnected": "Dein Plan ist noch nicht verbunden",
+      "notConnectedHint": "Er erscheint hier, sobald der Server Mitarbeitenden ihre eigenen Schichten zeigt."
+    },
+    "attendance": {
+      "title": "Meine Anwesenheit",
+      "description": "Deine Stempelungen und Korrekturanfragen.",
+      "tabs": "Ansicht",
+      "punches": "Stempelungen",
+      "corrections": "Korrekturanfragen",
+      "ask": "Korrektur anfragen",
+      "fix": "Korrigieren",
+      "noCorrections": "Du hast keine Korrekturen angefragt."
+    }
+  },
+  "today": {
+    "shift": "{{name}} · {{from}} – {{to}}",
+    "noShift": "Heute keine Schicht",
+    "states": {
+      "out": "Nicht da",
+      "in": "Bei der Arbeit",
+      "on_break": "In der Pause"
+    },
+    "modes": {
+      "ip": "Filialnetzwerk",
+      "gps": "Dein Standort",
+      "ip_or_gps": "Netzwerk oder Standort",
+      "ip_and_gps": "Netzwerk und Standort"
+    },
+    "buttons": {
+      "check_in": "Kommen",
+      "check_out": "Gehen",
+      "break_start": "Pause beginnen",
+      "break_end": "Pause beenden"
+    },
+    "done": {
+      "check_in": "Kommen um {{time}} gestempelt.",
+      "check_out": "Gehen um {{time}} gestempelt.",
+      "break_start": "Pause um {{time}} begonnen.",
+      "break_end": "Pause um {{time}} beendet."
+    },
+    "locating": "Standort wird ermittelt…",
+    "dayDone": "Für heute fertig.",
+    "punches": "Heutige Stempelungen",
+    "errors": {
+      "locationTitle": "Standort einschalten",
+      "locationDescription": "Diese Filiale prüft, wo du bist. Erlaube den Standort und versuche es erneut.",
+      "farTitle": "Du bist außerhalb des Filialbereichs",
+      "farDescription": "Du bist {{distance}} m entfernt – erlaubt sind {{allowed}} m.",
+      "retrySafe": "Keine Antwort erhalten. Erneut versuchen ist sicher – es wird nicht doppelt gestempelt.",
+      "codes": {
+        "LOCATION_REQUIRED": "Schalte den Standort ein und versuche es erneut.",
+        "OUTSIDE_BRANCH_NETWORK": "Verbinde dich mit dem Filialnetzwerk, um zu stempeln.",
+        "ATTENDANCE_NOT_CONFIGURED": "Die Zeiterfassung deiner Filiale ist noch nicht eingerichtet – sag deiner Leitung Bescheid.",
+        "INVALID_PUNCH_SEQUENCE": "Diese Stempelung passt gerade nicht – die Schaltflächen wurden aktualisiert."
+      }
+    }
+  },
+  "profile": {
+    "last30": "Die letzten 30 Tage",
+    "openDaily": "Tägliche Anwesenheit öffnen",
+    "empty": "Keine Anwesenheit in den letzten 30 Tagen."
+  },
+  "swaps": {
+    "title": "Schichttausch",
+    "description": "Tausch- und Vertretungsanfragen, die auf die Leitung warten.",
+    "statusLabel": "Status",
+    "allStatuses": "Alle Status",
+    "empty": "Hier gibt es keine Tauschanfragen.",
+    "ask": "Tausch anfragen",
+    "accept": "Annehmen",
+    "accepted": "Du hast die Anfrage von {{name}} angenommen – sie geht jetzt an die Leitung.",
+    "reject": "Ablehnen",
+    "rejected": "Anfrage abgelehnt.",
+    "rejectTitle": "Anfrage von {{name}} ablehnen?",
+    "rejectDescription": "Die Person sieht deinen Grund.",
+    "approve": "Genehmigen",
+    "approved": "Tausch genehmigt – die Schichten wurden verschoben.",
+    "cancel": "Anfrage zurückziehen",
+    "cancelTitle": "Diese Anfrage zurückziehen?",
+    "cancelDescription": "Kolleg:in und Leitung sehen sie dann nicht mehr.",
+    "cancelConfirm": "Zurückziehen",
+    "cancelled": "Anfrage zurückgezogen.",
+    "youArePart": "Du bist Teil dieses Tauschs – jemand anderes entscheidet.",
+    "statuses": {
+      "pending_target_approval": "Wartet auf Kolleg:in",
+      "pending_manager_approval": "Wartet auf Leitung",
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt",
+      "cancelled": "Zurückgezogen",
+      "expired": "Abgelaufen"
+    },
+    "kinds": {
+      "cover": "Vertretung",
+      "exchange": "Tausch"
+    },
+    "expiring": {
+      "now": "Läuft gleich ab",
+      "hours_one": "Läuft in {{count}} Stunde ab",
+      "hours_other": "Läuft in {{count}} Stunden ab",
+      "minutes_one": "Läuft in {{count}} Minute ab",
+      "minutes_other": "Läuft in {{count}} Minuten ab"
+    },
+    "card": {
+      "gives": "{{name}} gibt ab",
+      "givesBack": "{{name}} gibt zurück",
+      "covers": "{{name}} übernimmt",
+      "nothingBack": "Nichts im Gegenzug"
+    },
+    "mine": {
+      "title": "Schichttausch",
+      "description": "Bitte jemanden, eine Schicht zu übernehmen oder zu tauschen.",
+      "waiting": "Wartet auf deine Antwort",
+      "requests": "Meine Anfragen",
+      "none": "Du hast noch keinen Tausch angefragt.",
+      "history": "Frühere Anfragen an dich"
+    },
+    "form": {
+      "title": "Tausch für diese Schicht anfragen",
+      "kind": "Art",
+      "coverHint": "Jemand übernimmt diese Schicht.",
+      "exchangeHint": "Du übernimmst dafür eine ihrer Schichten.",
+      "colleague": "Kolleg:in",
+      "colleaguePlaceholder": "Kolleg:in wählen",
+      "colleaguesNotConnected": "Die Kollegenliste ist noch nicht verbunden",
+      "colleaguesNotConnectedHint": "Sie erscheint, sobald der Server Mitarbeitenden die Kolleg:innen ihrer Filiale zeigt.",
+      "shiftsNotConnected": "Ihre Schichten sind noch nicht verbunden.",
+      "theirShift": "Ihre Schicht",
+      "theirShiftPlaceholder": "Ihre Schicht wählen",
+      "noTheirShifts": "Keine kommenden Schichten zum Tauschen.",
+      "reason": "Grund",
+      "reasonPlaceholder": "z. B. Arzttermin",
+      "flow": "Erst antwortet die Kolleg:in, dann die Leitung. Ohne Antwort in 48 Stunden läuft die Anfrage ab.",
+      "submit": "Anfrage senden",
+      "sent": "Anfrage an deine Kolleg:in gesendet.",
+      "targetRequired": "Wähle eine Kolleg:in.",
+      "targetShiftRequired": "Wähle ihre Schicht."
+    }
+  },
+  "strip": {
+    "label": "Anwesenheit heute",
+    "greeting": {
+      "morning": "Guten Morgen, {{name}}",
+      "afternoon": "Guten Tag, {{name}}",
+      "evening": "Guten Abend, {{name}}"
+    },
+    "openAccount": "Mein Konto",
+    "dayDone": "Für heute bist du fertig"
+  }
+}

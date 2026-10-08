@@ -159,7 +159,10 @@
       "tabs": {
         "overview": "Genel bakış",
         "personal": "Kişisel",
-        "pay": "Maaş ve banka"
+        "pay": "Maaş ve banka",
+        "documents": "Belgeler",
+        "contracts": "Sözleşmeler",
+        "attendance": "Devam kaydı"
       },
       "terminatedTitle": "{{date}} tarihinde ayrıldı",
       "terminatedDescription": "Kaydı ve geçmişi korunur.",
@@ -176,7 +179,9 @@
       },
       "pay": {
         "title": "Maaş ve banka",
-        "description": "Maaş ve nereye ödendiği."
+        "description": "Maaş ve nereye ödendiği.",
+        "fromContract": "Temel maaş aktif sözleşmeden gelir.",
+        "openContracts": "Sözleşmeleri aç"
       },
       "yes": "Evet",
       "no": "Hayır"
@@ -337,6 +342,210 @@
       "empty": "Gösterilecek pozisyon yok.",
       "expand": "{{title}} altındaki pozisyonları göster",
       "collapse": "{{title}} altındaki pozisyonları gizle"
+    }
+  },
+  "documents": {
+    "types": {
+      "national_id": "Kimlik kartı",
+      "passport": "Pasaport",
+      "residency": "Oturma izni",
+      "work_permit": "Çalışma izni",
+      "health_certificate": "Sağlık sertifikası",
+      "driving_license": "Sürücü belgesi",
+      "certificate": "Sertifika",
+      "other": "Diğer"
+    },
+    "fields": {
+      "type": "Tür",
+      "number": "Numara",
+      "issueDate": "Düzenlenme tarihi",
+      "expiryDate": "Bitiş tarihi",
+      "notes": "Notlar",
+      "file": "Dosya"
+    },
+    "form": {
+      "newTitle": "Belge ekle",
+      "editTitle": "Belgeyi düzenle",
+      "attachTitle": "Dosya ekle",
+      "replaceTitle": "Dosyayı değiştir",
+      "description": "Pasaport, oturma izni, çalışma izni… taranmış kopyasıyla.",
+      "create": "Belgeyi ekle",
+      "save": "Kaydet",
+      "uploadFile": "Dosyayı yükle",
+      "created": "{{type}} eklendi.",
+      "updated": "{{type}} kaydedildi.",
+      "fileSaved": "{{type}} için dosya yüklendi.",
+      "replaceHint": "{{name}} dosyasının yerine geçer.",
+      "drop": "Dosyayı buraya bırakın veya seçin",
+      "fileHint": "PDF, JPG veya PNG · en fazla 10 MB",
+      "removeFile": "Dosyayı kaldır",
+      "expiryHint": "Süresi dolmuyorsa boş bırakın.",
+      "fileType": "Yalnızca PDF, JPG veya PNG dosyaları.",
+      "fileTooLarge": "Dosya 10 MB'tan büyük.",
+      "fileRequired": "Bir dosya seçin.",
+      "dateInvalid": "Geçerli bir tarih girin.",
+      "expiryBeforeIssue": "Bitiş tarihi düzenlenme tarihinden önce olamaz."
+    },
+    "expiry": {
+      "valid": "Geçerli",
+      "today": "Bugün doluyor",
+      "inDays_one": "{{count}} gün içinde doluyor",
+      "inDays_other": "{{count}} gün içinde doluyor",
+      "expiredToday": "Bugün doldu",
+      "expiredAgo_one": "{{count}} gün önce doldu",
+      "expiredAgo_other": "{{count}} gün önce doldu"
+    },
+    "preview": {
+      "close": "Kapat",
+      "error": "Dosya açılamadı.",
+      "retry": "Tekrar dene",
+      "noPreview": "Bu dosya burada gösterilemiyor. Açmak için indirin.",
+      "download": "İndir"
+    },
+    "actions": {
+      "for": "{{type}} işlemleri",
+      "edit": "Bilgileri düzenle",
+      "attachFile": "Dosya ekle",
+      "replaceFile": "Dosyayı değiştir",
+      "archive": "Arşivle"
+    },
+    "archive": {
+      "title": "{{type}} arşivlensin mi?",
+      "description": "Kayıtta kalır ama uyarılardan çıkar ve artık değiştirilemez.",
+      "cancel": "Vazgeç",
+      "confirm": "Arşivle",
+      "success": "Belge arşivlendi."
+    },
+    "showArchived": "Arşivlenenleri göster",
+    "add": "Belge ekle",
+    "error": "Belgeler yüklenemedi.",
+    "retry": "Tekrar dene",
+    "empty": {
+      "title": "Henüz belge yok",
+      "description": "Zamanında hatırlatılmak için kimlik, pasaport veya izinleri bitiş tarihleriyle ekleyin."
+    },
+    "archived": "Arşivlendi",
+    "noExpiry": "Süresi dolmaz",
+    "view": "Dosyayı gör",
+    "noFile": "Ekli dosya yok"
+  },
+  "contracts": {
+    "types": {
+      "permanent": "Süresiz",
+      "fixed_term": "Belirli süreli",
+      "probation": "Deneme süresi",
+      "part_time": "Yarı zamanlı"
+    },
+    "typeHints": {
+      "permanent": "Bitiş tarihi yok.",
+      "fixed_term": "Belirli bir tarihte biter.",
+      "probation": "Bitiş tarihli deneme süresi.",
+      "part_time": "Bitiş tarihi isteğe bağlı."
+    },
+    "fields": {
+      "type": "Sözleşme türü",
+      "startDate": "Başlangıç",
+      "endDate": "Bitiş",
+      "baseSalary": "Temel maaş",
+      "allowances": "Ödenekler",
+      "notes": "Notlar"
+    },
+    "form": {
+      "newTitle": "Yeni sözleşme",
+      "renewTitle": "Sözleşmeyi yenile",
+      "description": "{{name}} için iş sözleşmesi.",
+      "renewDescription": "{{name}} için mevcut sözleşmeden sonra gelen yeni sözleşme. Değiştirmediğiniz alanlar kopyalanır.",
+      "create": "Sözleşmeyi ekle",
+      "renew": "Yenile",
+      "created": "{{name}} için sözleşme eklendi.",
+      "renewed": "{{name}} için sözleşme yenilendi.",
+      "endOptional": "Yarı zamanlıda isteğe bağlı.",
+      "salaryHint": "Aylık, {{currency}} cinsinden.",
+      "allowancesHint": "Konut, ulaşım… en fazla {{max}}.",
+      "allowanceNameLabel": "{{number}}. ödenek adı",
+      "allowanceNamePlaceholder": "ör. Konut",
+      "allowanceAmountLabel": "{{number}}. ödenek tutarı",
+      "removeAllowance": "{{number}}. ödeneği kaldır",
+      "addAllowance": "Ödenek ekle",
+      "allowancesTotal": "Toplam:",
+      "salaryCopied": "Aktif sözleşmenin maaşı çalışan dosyasına kopyalanır.",
+      "tooManyAllowances": "En fazla 20 ödenek.",
+      "startRequired": "Başlangıç tarihini seçin.",
+      "startBeforeHire": "Sözleşme işe giriş tarihinden önce başlayamaz.",
+      "startAfterOld": "Yenileme mevcut sözleşme bittikten sonra başlamalı.",
+      "mustStartAfter": "{{date}} tarihinden sonra başlamalı.",
+      "endRequired": "Bitiş tarihini seçin.",
+      "endBeforeStart": "Bitiş başlangıçtan sonra olmalı.",
+      "allowanceName": "Bir ad girin.",
+      "allowanceDuplicate": "Bu ad zaten kullanılıyor."
+    },
+    "terminate": {
+      "title": "Sözleşmeyi erken sonlandır",
+      "description": "Sözleşme {{from}} – {{to}} arasında. Gün bu aralıkta olmalı.",
+      "date": "Son gün",
+      "reason": "Neden",
+      "confirm": "Sözleşmeyi sonlandır",
+      "success": "Sözleşme sonlandırıldı.",
+      "reasonRequired": "Nedeni yazın.",
+      "dateOutside": "Sözleşme süresi içinde bir gün seçin.",
+      "employmentNote": "Bu, işten ayrılışı sonlandırmaz. Bunun için profildeki «İşten çıkışı yap» seçeneğini kullanın."
+    },
+    "openEnded": "bitiş tarihi yok",
+    "error": "Sözleşmeler yüklenemedi.",
+    "retry": "Tekrar dene",
+    "actions": {
+      "renew": "Yenile",
+      "terminate": "Erken sonlandır"
+    },
+    "status": {
+      "active": "Aktif",
+      "expired": "Süresi doldu",
+      "terminated": "Erken sonlandırıldı"
+    },
+    "daysLeft_one": "{{count}} gün kaldı",
+    "daysLeft_other": "{{count}} gün kaldı",
+    "gross": "Aylık brüt",
+    "noActive": {
+      "title": "Aktif sözleşme yok",
+      "description": "Son sözleşme sona erdi. Yenileyin veya yeni bir sözleşme ekleyin."
+    },
+    "empty": {
+      "title": "Henüz sözleşme yok",
+      "description": "İş sözleşmesini maaş ve ödeneklerle ekleyin."
+    },
+    "add": "Yeni sözleşme",
+    "oneActive": "Bir çalışanın aynı anda tek aktif sözleşmesi olur; değiştirmek için yenileyin veya sonlandırın.",
+    "history": "Önceki sözleşmeler",
+    "endedOn": "{{date}} tarihinde sonlandırıldı · {{reason}}",
+    "renewedBy": "Yenilendi — sonraki sözleşme {{date}} tarihinde başlıyor",
+    "endBadge": {
+      "notRenewed": "Bitti, yenilenmedi",
+      "today": "Bugün bitiyor",
+      "inDays_one": "{{count}} gün içinde bitiyor",
+      "inDays_other": "{{count}} gün içinde bitiyor"
+    }
+  },
+  "alerts": {
+    "title": "İK uyarıları",
+    "description": "Süresi dolmak üzere olan belgeler ve sözleşmeler.",
+    "tabsLabel": "Uyarı türü",
+    "documents": "Belgeler",
+    "contracts": "Sözleşmeler",
+    "within": "Süresi dolacak",
+    "withinDays_one": "{{count}} gün içinde",
+    "withinDays_other": "{{count}} gün içinde",
+    "branch": "Şube",
+    "allBranches": "Tüm şubeler",
+    "showExpired": "Süresi dolanları göster",
+    "empty": {
+      "documents": {
+        "title": "Süresi dolacak belge yok",
+        "description": "Seçilen dönemde süresi dolan bir şey yok."
+      },
+      "contracts": {
+        "title": "Bitecek sözleşme yok",
+        "description": "Seçilen dönemde biten sözleşme yok."
+      }
     }
   }
 }

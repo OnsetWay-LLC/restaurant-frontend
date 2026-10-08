@@ -7,13 +7,14 @@ import {
 import {
   Grid2X2,
   LogOut,
-  ShieldCheck,
+  UserRound,
   UtensilsCrossed,
 } from "lucide-react";
 
 import {
   Link,
   Navigate,
+  useSearchParams,
 } from "react-router-dom";
 
 import {
@@ -58,8 +59,21 @@ import {
 } from "@onsetway/brand";
 
 import {
+  PunchStrip,
+} from "@onsetway/self-service";
+
+import {
+  ACCOUNT_HREF,
   APP_CATALOG,
 } from "../config/app-catalog";
+
+import {
+  SelfServiceScope,
+} from "../app/self-service/SelfServiceScope";
+
+import {
+  useSelf,
+} from "../app/self-service/use-self";
 
 import {
   decideLauncherTarget,
@@ -120,6 +134,27 @@ export function AppLauncherPage() {
     );
 
   /*
+   * Is the user an employee (punch strip,
+   * never bounced away from here)? Did they
+   * come back on purpose (?stay=1 from an
+   * "Apps" button)?
+   */
+  const {
+    today,
+    link,
+  } =
+    useSelf();
+
+  const [
+    params,
+  ] =
+    useSearchParams();
+
+  const stay =
+    params.get("stay") ===
+    "1";
+
+  /*
    * ==========================================
    * THEME
    * ==========================================
@@ -150,8 +185,10 @@ export function AppLauncherPage() {
    * WHERE TO GO AFTER SIGN-IN
    * ==========================================
    *
-   * 0 apps  → /no-access
-   * 1 app   → open it directly
+   * 0 apps  → /no-access («My account» for
+   *           an employee)
+   * 1 app   → open it directly (not for an
+   *           employee, not after "Apps")
    * 2+ apps → choose here
    *
    * Only applications[] from the Backend,
@@ -164,9 +201,13 @@ export function AppLauncherPage() {
           ? decideLauncherTarget(
               profile,
               APP_CATALOG,
+              {
+                stay,
+                link,
+              },
             )
           : null,
-      [profile],
+      [profile, stay, link],
     );
 
   const availableApps =
@@ -279,13 +320,28 @@ export function AppLauncherPage() {
   if (
     !target ||
     target.type ===
-      "open"
+      "open" ||
+    target.type ===
+      "wait"
   ) {
     /*
-     * Opening the only application.
+     * Opening the only application, or still
+     * asking whether the user is an employee.
      */
     return (
       <FullPageLoader />
+    );
+  }
+
+  if (
+    target.type ===
+    "account"
+  ) {
+    return (
+      <Navigate
+        to={ACCOUNT_HREF}
+        replace
+      />
     );
   }
 
@@ -582,9 +638,9 @@ export function AppLauncherPage() {
               }
             />
 
-            {/* Account security (incl. sign out of all devices) */}
+            {/* My account (punch, requests, security) */}
             <Link
-              to="/account/security"
+              to={ACCOUNT_HREF}
               className={
                 buttonVariants({
                   variant: "ghost",
@@ -592,7 +648,7 @@ export function AppLauncherPage() {
                 })
               }
             >
-              <ShieldCheck
+              <UserRound
                 aria-hidden="true"
                 className="size-4"
               />
@@ -604,8 +660,8 @@ export function AppLauncherPage() {
                   sm:inline
                 "
               >
-                {t(
-                  "actions.security",
+                {tCommon(
+                  "composite.myAccount",
                 )}
               </span>
 
@@ -616,8 +672,8 @@ export function AppLauncherPage() {
                   sm:hidden
                 "
               >
-                {t(
-                  "actions.security",
+                {tCommon(
+                  "composite.myAccount",
                 )}
               </span>
             </Link>
@@ -637,18 +693,33 @@ export function AppLauncherPage() {
               )
             }
 
+            aria-label={tCommon(
+              "composite.signOut",
+            )}
+
             onClick={() => {
               void handleLogout();
             }}
           >
             <LogOut
               aria-hidden="true"
-              className="size-4"
+              className="size-4 rtl:rotate-180"
             />
 
-            {tCommon(
-              "composite.signOut",
-            )}
+            {/* Icon only on phones: the header
+                must fit 375px */}
+            <span
+              aria-hidden="true"
+              className="
+                hidden
+
+                sm:inline
+              "
+            >
+              {tCommon(
+                "composite.signOut",
+              )}
+            </span>
           </Button>
           </div>
         </header>
@@ -709,6 +780,33 @@ export function AppLauncherPage() {
         <MustChangePasswordBanner
           className="mt-5"
         />
+
+        {/* Employee: punch right here */}
+        {today.data && (
+          <div
+            className="
+              mx-auto
+              mt-6
+              w-full
+              max-w-4xl
+            "
+          >
+            <SelfServiceScope
+              branchId={
+                today.data.employee.branchId
+              }
+            >
+              <PunchStrip
+                today={
+                  today.data
+                }
+                accountHref={
+                  ACCOUNT_HREF
+                }
+              />
+            </SelfServiceScope>
+          </div>
+        )}
 
         {/* ==================================
             MAIN CONTENT

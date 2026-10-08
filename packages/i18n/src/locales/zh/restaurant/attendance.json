@@ -1,0 +1,494 @@
+{
+  "filters": {
+    "branch": "门店",
+    "allBranches": "所有门店",
+    "from": "从",
+    "to": "至"
+  },
+  "units": {
+    "minutes": "分钟",
+    "meters": "米"
+  },
+  "directions": {
+    "check_in": "上班",
+    "check_out": "下班",
+    "break_start": "休息",
+    "break_end": "休息结束"
+  },
+  "decisions": {
+    "pending_approval": "待审批",
+    "approved": "已批准",
+    "rejected": "已驳回"
+  },
+  "flags": {
+    "absent": "缺勤",
+    "missing_check_out": "未打下班卡",
+    "break_auto_closed": "休息自动结束",
+    "unpaired_punch": "打卡顺序有误"
+  },
+  "dayTypes": {
+    "normal_day": "工作日",
+    "weekly_off": "周休日",
+    "public_holiday": "法定假日"
+  },
+  "reject": {
+    "reason": "原因",
+    "cancel": "取消",
+    "confirm": "驳回"
+  },
+  "settings": {
+    "title": "考勤设置",
+    "description": "各门店的打卡方式、工作日规则和加班。",
+    "notConfigured": {
+      "title": "该门店尚未开启打卡",
+      "description": "首次保存这些设置之前，员工无法在此打卡。"
+    },
+    "mode": {
+      "title": "打卡方式",
+      "description": "用什么证明员工在门店。"
+    },
+    "modes": {
+      "ip": {
+        "title": "门店网络",
+        "description": "仅限门店网络。"
+      },
+      "gps": {
+        "title": "位置",
+        "description": "在门店范围内（手机定位）。"
+      },
+      "ip_or_gps": {
+        "title": "网络或位置",
+        "description": "满足其一即可。"
+      },
+      "ip_and_gps": {
+        "title": "网络和位置",
+        "description": "两者都需要（最严格）。"
+      }
+    },
+    "network": {
+      "title": "门店网络",
+      "description": "门店的公网地址或网段。",
+      "ipLabel": "地址 {{number}}",
+      "remove": "删除地址 {{number}}",
+      "add": "添加地址",
+      "hint": "例如 212.34.10.5 或 212.34.10.0/24。不确定时请咨询网络服务商。"
+    },
+    "location": {
+      "title": "门店位置",
+      "description": "门店中心点，以及距离多远内可以打卡。",
+      "lat": "纬度",
+      "lng": "经度",
+      "useMine": "使用我的位置",
+      "locating": "正在定位…",
+      "useMineHint": "请在门店内操作，然后在地图上确认。",
+      "openMap": "在地图上查看",
+      "found": "已设置位置（精度约 {{accuracy}} 米）。",
+      "denied": "未允许定位。请在浏览器中允许，或手动输入数字。",
+      "unsupported": "此设备无法共享位置。",
+      "radius": "半径",
+      "radiusHint": "中心点周围 10–5000 米。",
+      "accuracy": "精度余量",
+      "accuracyHint": "为手机 GPS 误差增加的米数。",
+      "total": "距中心 {{meters}} 米内可以打卡。"
+    },
+    "day": {
+      "title": "工作日",
+      "description": "宽限分钟数和默认要求工时。",
+      "lateGrace": "迟到宽限",
+      "earlyGrace": "早退宽限",
+      "standard": "默认要求工时",
+      "graceHint": "超过宽限才计迟到，并按全额计算。班次模板可单独设置。"
+    },
+    "weeklyOff": {
+      "title": "每周休息日",
+      "description": "在这些日子无班次上班计为周休日。"
+    },
+    "overtime": {
+      "title": "加班",
+      "description": "多出的时间何时算加班以及如何计算。",
+      "threshold": "最少加班时间",
+      "normal": "工作日",
+      "weeklyOff": "周休日",
+      "holiday": "法定假日",
+      "hint": "加班需经负责人批准后才计入。"
+    },
+    "errors": {
+      "ipsRequired": "请至少添加一个地址。",
+      "ipInvalid": "不是有效的 IP 或网段。",
+      "latInvalid": "请输入 -90 到 90 之间的纬度。",
+      "lngInvalid": "请输入 -180 到 180 之间的经度。",
+      "radiusInvalid": "10 到 5000 米之间。",
+      "accuracyInvalid": "最多 500 米。",
+      "minutesInvalid": "整数分钟，最多 240。",
+      "standardInvalid": "1 到 1440 分钟之间。",
+      "multiplierInvalid": "不小于 1，最多两位小数。"
+    },
+    "save": "保存设置",
+    "saving": "保存中…",
+    "saved": "考勤设置已保存。",
+    "lastSaved": "上次保存于 {{date}}",
+    "neverSaved": "尚未保存"
+  },
+  "templates": {
+    "title": "班次模板",
+    "description": "可复用的班次：时间、天数、休息和宽限。",
+    "new": "新建模板",
+    "edit": "编辑",
+    "showStopped": "显示已停用",
+    "stopped": "已停用",
+    "night": "夜班",
+    "summary": "要求 {{hours}} · 休息 {{breakMinutes}} 分钟（{{breakType}}）",
+    "ownGrace": "自有宽限 {{minutes}} 分钟",
+    "empty": {
+      "title": "还没有班次模板",
+      "description": "添加早班、晚班等模板，然后在排班表中分配。"
+    },
+    "breakTypes": {
+      "unpaid": "不带薪",
+      "paid": "带薪"
+    },
+    "breakHints": {
+      "unpaid": "整个休息时间都扣除。",
+      "paid": "只扣除超出上限的部分。"
+    },
+    "fields": {
+      "name": "名称",
+      "start": "开始",
+      "end": "结束",
+      "days": "天",
+      "breakType": "休息",
+      "breakMax": "休息上限（分钟）",
+      "standard": "要求工时（分钟）",
+      "lateGrace": "迟到宽限（分钟）",
+      "earlyGrace": "早退宽限（分钟）",
+      "active": "启用"
+    },
+    "form": {
+      "newTitle": "新建班次模板",
+      "editTitle": "编辑班次模板",
+      "description": "可分配给多名员工的班次。",
+      "create": "添加模板",
+      "save": "保存",
+      "created": "已添加模板“{{name}}”。",
+      "updated": "已保存模板“{{name}}”。",
+      "namePlaceholder": "例如：早班",
+      "length": "班次时长：{{length}}。",
+      "overnight": "夜班：次日结束（{{length}}）。",
+      "standardHint": "留空则为 {{hours}}（时长减去不带薪休息）。",
+      "graceHint": "留空 = 门店设置。",
+      "activeHint": "已停用的模板不能分配。",
+      "editNote": "修改只影响新班次，已分配的班次保持不变。",
+      "branchRequired": "请选择门店。",
+      "nameRequired": "请输入名称。",
+      "tooLong": "太长了。",
+      "timeInvalid": "请输入如 08:00 的时间。",
+      "sameTimes": "开始和结束时间不能相同。",
+      "daysRequired": "请至少选择一天。",
+      "standardInvalid": "介于 1 分钟和班次时长之间。"
+    }
+  },
+  "schedule": {
+    "title": "排班表",
+    "description": "按周查看谁在何时上班。",
+    "previousWeek": "上一周",
+    "nextWeek": "下一周",
+    "thisWeek": "本周",
+    "noTemplates": "该门店没有启用的班次模板。",
+    "toTemplates": "班次模板",
+    "error": "无法加载排班表。",
+    "retry": "重试",
+    "empty": {
+      "title": "没有可排班的人",
+      "description": "本周该门店没有在职员工或班次。"
+    },
+    "fields": {
+      "employee": "员工",
+      "employees": "员工",
+      "template": "班次",
+      "templatePlaceholder": "选择班次"
+    },
+    "assign": {
+      "label": "为 {{name}} 在 {{day}} 安排班次",
+      "title": "安排班次",
+      "description": "{{name}} · {{day}}",
+      "submit": "安排班次",
+      "done": "已为 {{name}} 安排班次。",
+      "notUsualDay": "不在其工作日内"
+    },
+    "remove": {
+      "label": "删除 {{name}} 的班次",
+      "title": "删除此班次？",
+      "description": "{{name}} 在 {{day}} 的 {{shift}}。",
+      "confirm": "删除",
+      "done": "班次已删除。"
+    },
+    "bulk": {
+      "open": "批量排班",
+      "title": "批量排班",
+      "description": "在一段时间内（最多 {{max}} 天）为多名员工安排同一班次，仅限班次的工作日。",
+      "submit_other": "安排 {{count}} 个班次",
+      "selectAll": "全部",
+      "estimate_other": "最多将创建 {{count}} 个班次。",
+      "estimateHint": "与其他班次冲突的日期会被跳过并列出。",
+      "resultTitle": "排班结果",
+      "created_other": "已创建 {{count}} 个班次。",
+      "skipped_other": "跳过 {{count}} 个——原因见下方。",
+      "done": "完成",
+      "employeesRequired": "请至少选择一名员工。",
+      "templateRequired": "请选择班次。",
+      "fromRequired": "请选择第一天。",
+      "toRequired": "请选择最后一天。",
+      "toBeforeFrom": "最后一天早于第一天。",
+      "tooLong": "最多 62 天。"
+    }
+  },
+  "daily": {
+    "title": "每日考勤",
+    "description": "每位员工的一天：上班、下班、净工时、迟到和加班。",
+    "needsReview": "需复核",
+    "empty": {
+      "title": "此期间没有考勤",
+      "description": "班次开始或有打卡后，日期会显示在这里。"
+    },
+    "planned": "班次 {{from}} – {{to}}",
+    "noShift": "无班次",
+    "actual": "上班 {{from}} · 下班 {{to}}",
+    "net": "净工时",
+    "late": "迟到",
+    "earlyLeave": "早退",
+    "overtime": "加班",
+    "recompute": {
+      "open": "重新计算",
+      "title": "重新计算考勤",
+      "description": "根据打卡重新生成每日汇总（最多 {{max}} 天）——例如在月度考勤表之前。",
+      "submit": "重新计算",
+      "done_other": "已重新计算 {{count}} 天。"
+    }
+  },
+  "punches": {
+    "title": "打卡记录",
+    "description": "每条打卡及其验证方式。",
+    "empty": {
+      "title": "没有打卡",
+      "description": "此期间没有记录。"
+    },
+    "how": {
+      "ip": "门店网络",
+      "gps": "位置",
+      "gpsDistance": "位置 · {{meters}} 米",
+      "both": "网络 + 位置",
+      "correction": "更正"
+    },
+    "voided": "已替换"
+  },
+  "corrections": {
+    "title": "更正申请",
+    "description": "员工申请更正的缺失或错误打卡。",
+    "statusLabel": "状态",
+    "empty": {
+      "pending_approval": "没有待审批的申请。",
+      "approved": "没有已批准的申请。",
+      "rejected": "没有已驳回的申请。"
+    },
+    "add": "补一条缺失的打卡：",
+    "replace": "替换一条打卡为：",
+    "approve": "批准",
+    "reject": "驳回",
+    "approved": "已批准 {{name}} 的申请。",
+    "rejected": "申请已驳回。",
+    "rejectTitle": "驳回 {{name}} 的申请？",
+    "rejectDescription": "对方会看到您的原因。",
+    "rejectedBecause": "已驳回：{{reason}}",
+    "yours": "这是您自己的申请——由他人审批。",
+    "form": {
+      "title": "申请更正",
+      "description": "打卡不会被直接修改：负责人批准后添加正确的打卡。",
+      "day": "日期",
+      "dayHint": "最多 {{days}} 天前。",
+      "which": "更正内容",
+      "missing": "缺失的打卡",
+      "replaceOption": "替换 {{time}} 的{{direction}}",
+      "direction": "打卡类型",
+      "time": "正确时间",
+      "nextDay": "次日早上",
+      "nextDayHint": "适用于午夜后结束的夜班。",
+      "reason": "原因",
+      "reasonPlaceholder": "例如：忘记打下班卡",
+      "note": "会通知您的负责人。可在“我的考勤”中跟进。",
+      "submit": "提交申请",
+      "sent": "申请已提交。",
+      "dayRequired": "请选择日期。",
+      "dayFuture": "该日期还没到。",
+      "dayTooOld": "太久之前（超过 7 天）。",
+      "reasonRequired": "请填写原因。",
+      "tooLong": "太长了。"
+    }
+  },
+  "overtime": {
+    "title": "加班",
+    "description": "待审批的额外工时。",
+    "note": "若更正改变了已批准的加班，它会回到这里重新审批。",
+    "empty": {
+      "pending_approval": "没有待审批的加班。",
+      "approved": "没有已批准的加班。",
+      "rejected": "没有已驳回的加班。"
+    },
+    "approved": "已批准 {{name}} 的加班。",
+    "rejected": "加班已驳回。",
+    "rejectTitle": "驳回 {{name}} 的加班？",
+    "rejectDescription": "对方会看到您的原因。"
+  },
+  "me": {
+    "error": "无法加载。",
+    "schedule": {
+      "title": "我的排班",
+      "description": "未来 {{days}} 天的班次。",
+      "today": "今天",
+      "empty": "近期没有班次。",
+      "notConnected": "您的排班尚未接通",
+      "notConnectedHint": "服务器允许员工查看自己的班次后会显示在这里。"
+    },
+    "attendance": {
+      "title": "我的考勤",
+      "description": "您的打卡和更正申请。",
+      "tabs": "视图",
+      "punches": "打卡",
+      "corrections": "更正申请",
+      "ask": "申请更正",
+      "fix": "更正",
+      "noCorrections": "您还没有申请过更正。"
+    }
+  },
+  "today": {
+    "shift": "{{name}} · {{from}} – {{to}}",
+    "noShift": "今天没有班次",
+    "states": {
+      "out": "未上班",
+      "in": "上班中",
+      "on_break": "休息中"
+    },
+    "modes": {
+      "ip": "门店网络",
+      "gps": "您的位置",
+      "ip_or_gps": "网络或位置",
+      "ip_and_gps": "网络和位置"
+    },
+    "buttons": {
+      "check_in": "上班打卡",
+      "check_out": "下班打卡",
+      "break_start": "开始休息",
+      "break_end": "结束休息"
+    },
+    "done": {
+      "check_in": "已于 {{time}} 上班打卡。",
+      "check_out": "已于 {{time}} 下班打卡。",
+      "break_start": "已于 {{time}} 开始休息。",
+      "break_end": "已于 {{time}} 结束休息。"
+    },
+    "locating": "正在获取位置…",
+    "dayDone": "今天的工作已结束。",
+    "punches": "今日打卡",
+    "errors": {
+      "locationTitle": "请开启定位",
+      "locationDescription": "该门店会核实您的位置。请允许定位后重试。",
+      "farTitle": "您不在门店范围内",
+      "farDescription": "您距离 {{distance}} 米——允许范围为 {{allowed}} 米。",
+      "retrySafe": "未收到回复。重试是安全的——不会重复打卡。",
+      "codes": {
+        "LOCATION_REQUIRED": "请开启定位后重试。",
+        "OUTSIDE_BRANCH_NETWORK": "请连接门店网络后打卡。",
+        "ATTENDANCE_NOT_CONFIGURED": "您门店的打卡尚未设置——请告知负责人。",
+        "INVALID_PUNCH_SEQUENCE": "当前不能进行此打卡——按钮已刷新。"
+      }
+    }
+  },
+  "profile": {
+    "last30": "最近 30 天",
+    "openDaily": "打开每日考勤",
+    "empty": "最近 30 天没有考勤。"
+  },
+  "swaps": {
+    "title": "换班",
+    "description": "等待负责人审批的换班和代班申请。",
+    "statusLabel": "状态",
+    "allStatuses": "所有状态",
+    "empty": "这里没有换班申请。",
+    "ask": "申请换班",
+    "accept": "同意",
+    "accepted": "您已同意 {{name}} 的申请——现在交由负责人审批。",
+    "reject": "拒绝",
+    "rejected": "申请已拒绝。",
+    "rejectTitle": "拒绝 {{name}} 的申请？",
+    "rejectDescription": "对方会看到您的原因。",
+    "approve": "批准",
+    "approved": "换班已批准——班次已调整。",
+    "cancel": "撤回申请",
+    "cancelTitle": "撤回此申请？",
+    "cancelDescription": "同事和负责人将不再看到它。",
+    "cancelConfirm": "撤回申请",
+    "cancelled": "申请已撤回。",
+    "youArePart": "您是此次换班的一方——由他人决定。",
+    "statuses": {
+      "pending_target_approval": "等待同事回复",
+      "pending_manager_approval": "等待负责人审批",
+      "approved": "已批准",
+      "rejected": "已拒绝",
+      "cancelled": "已撤回",
+      "expired": "已过期"
+    },
+    "kinds": {
+      "cover": "代班",
+      "exchange": "互换"
+    },
+    "expiring": {
+      "now": "即将过期",
+      "hours_other": "{{count}} 小时后过期",
+      "minutes_other": "{{count}} 分钟后过期"
+    },
+    "card": {
+      "gives": "{{name}} 让出",
+      "givesBack": "{{name}} 换出",
+      "covers": "{{name}} 代班",
+      "nothingBack": "无需回换"
+    },
+    "mine": {
+      "title": "换班",
+      "description": "请同事代班或与其换班。",
+      "waiting": "等待您回复",
+      "requests": "我的申请",
+      "none": "您还没有申请换班。",
+      "history": "之前收到的申请"
+    },
+    "form": {
+      "title": "为此班次申请换班",
+      "kind": "类型",
+      "coverHint": "同事接替此班次。",
+      "exchangeHint": "您接替同事的一个班次作为交换。",
+      "colleague": "同事",
+      "colleaguePlaceholder": "选择同事",
+      "colleaguesNotConnected": "同事列表尚未接通",
+      "colleaguesNotConnectedHint": "服务器允许员工查看本店同事后会显示在这里。",
+      "shiftsNotConnected": "同事的班次尚未接通。",
+      "theirShift": "对方班次",
+      "theirShiftPlaceholder": "选择对方班次",
+      "noTheirShifts": "对方没有可交换的近期班次。",
+      "reason": "原因",
+      "reasonPlaceholder": "例如：看医生",
+      "flow": "先由同事回复，再由负责人审批。48 小时内无回复则申请过期。",
+      "submit": "发送申请",
+      "sent": "申请已发送给同事。",
+      "targetRequired": "请选择同事。",
+      "targetShiftRequired": "请选择对方班次。"
+    }
+  },
+  "strip": {
+    "label": "今日考勤",
+    "greeting": {
+      "morning": "早上好，{{name}}",
+      "afternoon": "下午好，{{name}}",
+      "evening": "晚上好，{{name}}"
+    },
+    "openAccount": "我的账户",
+    "dayDone": "今天的工作已完成"
+  }
+}

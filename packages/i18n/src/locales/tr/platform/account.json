@@ -1,9 +1,4 @@
 {
-  "eyebrow": "Hesap",
-  "title": "Hesap güvenliği",
-  "description": "Onsetway oturumlarınızı yönetin.",
-  "backToApps": "Uygulamalara dön",
-  "signedInAs": "{{email}} olarak oturum açıldı",
   "sessions": {
     "title": "Tüm cihazlarda oturumu kapat",
     "description": "Hesabınızın açık olduğu her yerde oturumunuzu kapatır: diğer bilgisayarlar, telefonlar ve tarayıcılar, bu tarayıcı dahil. Ortak bir cihazda oturum açtıysanız veya başka birinin hesabınıza erişebileceğini düşünüyorsanız kullanın.",
@@ -28,5 +23,40 @@
     "errors": {
       "rejected": "Yeni şifre reddedildi. Tüm kuralları karşıladığını kontrol edin."
     }
-  }
+  },
+  "page": {
+    "eyebrow": "Hesabım"
+  },
+  "tabs": {
+    "label": "Hesabım bölümleri",
+    "today": "Bugün",
+    "schedule": "Vardiyalarım",
+    "attendance": "Devamım",
+    "requests": "Taleplerim",
+    "security": "Güvenlik"
+  },
+  "identity": {
+    "code": "Sicil no. {{code}}",
+    "notLinked": {
+      "title": "Hesabın bir personel dosyasına bağlı değil",
+      "description": "İK girişini personel dosyana bağladığında giriş-çıkış, vardiyalar ve talepler burada görünür."
+    },
+    "notActive": {
+      "title": "Personel dosyan aktif değil",
+      "description": "Bu doğru değilse İK ile görüş."
+    }
+  },
+  "today": {
+    "punches": "Kayıtlarım",
+    "punchesHint": "Giriş-çıkış kayıtların ve düzeltmeleri.",
+    "corrections": "Düzeltme taleplerim",
+    "correctionsHint": "Düzeltilmesini istediklerin ve yanıtlar."
+  },
+  "requests": {
+    "soon": {
+      "title": "Daha fazla talep geliyor",
+      "description": "İzin, erken çıkış, avans, maaş bordrosu ve değerlendirmeler burada görünecek."
+    }
+  },
+  "loadError": "Devam bilgilerin yüklenemedi."
 }

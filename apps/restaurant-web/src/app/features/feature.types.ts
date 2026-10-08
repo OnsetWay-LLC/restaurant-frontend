@@ -19,6 +19,7 @@ export const NAVIGATION_SECTIONS = [
   "inventory",
   "purchasing",
   "hr",
+  "attendance",
   "accounting",
   "settings",
 ] as const;

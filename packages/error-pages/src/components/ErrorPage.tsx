@@ -1,6 +1,7 @@
 import {
   useEffect,
   useState,
+  type ReactNode,
 } from "react";
 
 import {
@@ -61,6 +62,13 @@ export interface ErrorPageProps
   reference?:
     string
     | null;
+
+  /*
+   * More links after the catalog's actions
+   * (e.g. «My account» on "no access").
+   */
+  extraActions?:
+    ReactNode;
 }
 
 /*
@@ -95,6 +103,8 @@ export function ErrorPage({
 
   reference =
     null,
+
+  extraActions,
 }: ErrorPageProps) {
   const {
     t,
@@ -288,6 +298,8 @@ export function ErrorPage({
             definition.primaryAction,
             "primary",
           )}
+
+          {extraActions}
         </>
       }
       details={

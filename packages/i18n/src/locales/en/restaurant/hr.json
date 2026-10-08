@@ -159,7 +159,10 @@
       "tabs": {
         "overview": "Overview",
         "personal": "Personal",
-        "pay": "Pay & bank"
+        "pay": "Pay & bank",
+        "documents": "Documents",
+        "contracts": "Contracts",
+        "attendance": "Attendance log"
       },
       "terminatedTitle": "Left on {{date}}",
       "terminatedDescription": "Their record and history are kept.",
@@ -176,7 +179,9 @@
       },
       "pay": {
         "title": "Pay & bank",
-        "description": "Salary and where it's paid."
+        "description": "Salary and where it's paid.",
+        "fromContract": "The base salary comes from the active contract.",
+        "openContracts": "Open contracts"
       },
       "yes": "Yes",
       "no": "No"
@@ -337,6 +342,210 @@
       "empty": "No positions to show.",
       "expand": "Show the positions under {{title}}",
       "collapse": "Hide the positions under {{title}}"
+    }
+  },
+  "documents": {
+    "types": {
+      "national_id": "National ID",
+      "passport": "Passport",
+      "residency": "Residency permit",
+      "work_permit": "Work permit",
+      "health_certificate": "Health certificate",
+      "driving_license": "Driving licence",
+      "certificate": "Certificate",
+      "other": "Other"
+    },
+    "fields": {
+      "type": "Type",
+      "number": "Number",
+      "issueDate": "Issued on",
+      "expiryDate": "Expires on",
+      "notes": "Notes",
+      "file": "File"
+    },
+    "form": {
+      "newTitle": "Add document",
+      "editTitle": "Edit document",
+      "attachTitle": "Attach a file",
+      "replaceTitle": "Replace the file",
+      "description": "Passport, residency, work permit… with a scan.",
+      "create": "Add document",
+      "save": "Save",
+      "uploadFile": "Upload file",
+      "created": "{{type}} added.",
+      "updated": "{{type}} saved.",
+      "fileSaved": "File uploaded for {{type}}.",
+      "replaceHint": "Replaces {{name}}.",
+      "drop": "Drop a file here or choose one",
+      "fileHint": "PDF, JPG or PNG · up to 10 MB",
+      "removeFile": "Remove file",
+      "expiryHint": "Leave empty if it never expires.",
+      "fileType": "Only PDF, JPG or PNG files.",
+      "fileTooLarge": "The file is larger than 10 MB.",
+      "fileRequired": "Choose a file.",
+      "dateInvalid": "Enter a valid date.",
+      "expiryBeforeIssue": "The expiry date can't be before the issue date."
+    },
+    "expiry": {
+      "valid": "Valid",
+      "today": "Expires today",
+      "inDays_one": "Expires in {{count}} day",
+      "inDays_other": "Expires in {{count}} days",
+      "expiredToday": "Expired today",
+      "expiredAgo_one": "Expired {{count}} day ago",
+      "expiredAgo_other": "Expired {{count}} days ago"
+    },
+    "preview": {
+      "close": "Close",
+      "error": "The file couldn't be opened.",
+      "retry": "Try again",
+      "noPreview": "This file can't be shown here. Download it to open it.",
+      "download": "Download"
+    },
+    "actions": {
+      "for": "Actions for {{type}}",
+      "edit": "Edit details",
+      "attachFile": "Attach file",
+      "replaceFile": "Replace file",
+      "archive": "Archive"
+    },
+    "archive": {
+      "title": "Archive the {{type}}?",
+      "description": "It stays in the record but leaves the alerts and can't be changed any more.",
+      "cancel": "Cancel",
+      "confirm": "Archive",
+      "success": "Document archived."
+    },
+    "showArchived": "Show archived",
+    "add": "Add document",
+    "error": "Documents couldn't be loaded.",
+    "retry": "Try again",
+    "empty": {
+      "title": "No documents yet",
+      "description": "Add the ID, passport or permits with their expiry dates to get reminded in time."
+    },
+    "archived": "Archived",
+    "noExpiry": "Doesn't expire",
+    "view": "View file",
+    "noFile": "No file attached"
+  },
+  "contracts": {
+    "types": {
+      "permanent": "Permanent",
+      "fixed_term": "Fixed term",
+      "probation": "Probation",
+      "part_time": "Part time"
+    },
+    "typeHints": {
+      "permanent": "No end date.",
+      "fixed_term": "Ends on a set date.",
+      "probation": "A trial period with an end date.",
+      "part_time": "End date is optional."
+    },
+    "fields": {
+      "type": "Contract type",
+      "startDate": "Starts on",
+      "endDate": "Ends on",
+      "baseSalary": "Base salary",
+      "allowances": "Allowances",
+      "notes": "Notes"
+    },
+    "form": {
+      "newTitle": "New contract",
+      "renewTitle": "Renew contract",
+      "description": "The employment contract for {{name}}.",
+      "renewDescription": "A new contract for {{name}} that follows the current one. Anything you leave as is is copied.",
+      "create": "Add contract",
+      "renew": "Renew",
+      "created": "Contract added for {{name}}.",
+      "renewed": "Contract renewed for {{name}}.",
+      "endOptional": "Optional for part time.",
+      "salaryHint": "Monthly, in {{currency}}.",
+      "allowancesHint": "Housing, transport… up to {{max}}.",
+      "allowanceNameLabel": "Allowance {{number}} name",
+      "allowanceNamePlaceholder": "e.g. Housing",
+      "allowanceAmountLabel": "Allowance {{number}} amount",
+      "removeAllowance": "Remove allowance {{number}}",
+      "addAllowance": "Add allowance",
+      "allowancesTotal": "Total:",
+      "salaryCopied": "The active contract's salary is copied to the employee's file.",
+      "tooManyAllowances": "Up to 20 allowances.",
+      "startRequired": "Choose the start date.",
+      "startBeforeHire": "The contract can't start before the hire date.",
+      "startAfterOld": "The renewal must start after the current contract ends.",
+      "mustStartAfter": "Must start after {{date}}.",
+      "endRequired": "Choose the end date.",
+      "endBeforeStart": "The end date must be after the start date.",
+      "allowanceName": "Enter a name.",
+      "allowanceDuplicate": "This name is already used."
+    },
+    "terminate": {
+      "title": "End the contract early",
+      "description": "The contract runs {{from}} – {{to}}. The day must fall inside it.",
+      "date": "Last day",
+      "reason": "Reason",
+      "confirm": "End contract",
+      "success": "Contract ended.",
+      "reasonRequired": "Write the reason.",
+      "dateOutside": "Pick a day inside the contract.",
+      "employmentNote": "This doesn't end the employment. To do that, use End employment on the profile."
+    },
+    "openEnded": "no end date",
+    "error": "Contracts couldn't be loaded.",
+    "retry": "Try again",
+    "actions": {
+      "renew": "Renew",
+      "terminate": "End early"
+    },
+    "status": {
+      "active": "Active",
+      "expired": "Expired",
+      "terminated": "Ended early"
+    },
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "gross": "Gross monthly",
+    "noActive": {
+      "title": "No active contract",
+      "description": "The last contract has ended. Renew it or add a new one."
+    },
+    "empty": {
+      "title": "No contracts yet",
+      "description": "Add the employment contract with its salary and allowances."
+    },
+    "add": "New contract",
+    "oneActive": "An employee has one active contract at a time — renew or end this one to change it.",
+    "history": "Earlier contracts",
+    "endedOn": "Ended on {{date}} · {{reason}}",
+    "renewedBy": "Renewed — the next contract starts {{date}}",
+    "endBadge": {
+      "notRenewed": "Ended, not renewed",
+      "today": "Ends today",
+      "inDays_one": "Ends in {{count}} day",
+      "inDays_other": "Ends in {{count}} days"
+    }
+  },
+  "alerts": {
+    "title": "HR alerts",
+    "description": "Documents and contracts that are about to expire.",
+    "tabsLabel": "Alert type",
+    "documents": "Documents",
+    "contracts": "Contracts",
+    "within": "Expiring within",
+    "withinDays_one": "{{count}} day",
+    "withinDays_other": "{{count}} days",
+    "branch": "Branch",
+    "allBranches": "All branches",
+    "showExpired": "Show expired",
+    "empty": {
+      "documents": {
+        "title": "No documents expiring",
+        "description": "Nothing expires in the chosen period."
+      },
+      "contracts": {
+        "title": "No contracts ending",
+        "description": "No contract ends in the chosen period."
+      }
     }
   }
 }

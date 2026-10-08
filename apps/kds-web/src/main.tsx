@@ -92,6 +92,7 @@ async function bootstrap() {
 
     initialNamespaces: [
       "errors",
+      "platform/apps",
     ],
   });
 

@@ -1,9 +1,4 @@
 {
-  "eyebrow": "Conta",
-  "title": "Segurança da conta",
-  "description": "Gerencie como você permanece conectado ao Onsetway.",
-  "backToApps": "Voltar aos aplicativos",
-  "signedInAs": "Conectado como {{email}}",
   "sessions": {
     "title": "Sair de todos os dispositivos",
     "description": "Encerra sua sessão em todos os lugares onde sua conta está conectada — outros computadores, celulares e navegadores, incluindo este. Use se você entrou em um dispositivo compartilhado ou acha que outra pessoa pode ter acesso à sua conta.",
@@ -28,5 +23,40 @@
     "errors": {
       "rejected": "A nova palavra-passe foi rejeitada. Verifique se cumpre todas as regras."
     }
-  }
+  },
+  "page": {
+    "eyebrow": "A minha conta"
+  },
+  "tabs": {
+    "label": "Secções de A minha conta",
+    "today": "Hoje",
+    "schedule": "O meu horário",
+    "attendance": "A minha assiduidade",
+    "requests": "Os meus pedidos",
+    "security": "Segurança"
+  },
+  "identity": {
+    "code": "N.º de funcionário {{code}}",
+    "notLinked": {
+      "title": "A sua conta não está ligada a uma ficha de funcionário",
+      "description": "O registo de ponto, os turnos e os pedidos aparecem aqui quando os RH ligarem o seu acesso à sua ficha."
+    },
+    "notActive": {
+      "title": "A sua ficha de funcionário não está ativa",
+      "description": "Fale com os RH se isto não estiver certo."
+    }
+  },
+  "today": {
+    "punches": "Os meus registos",
+    "punchesHint": "Os seus registos de ponto e correções.",
+    "corrections": "Os meus pedidos de correção",
+    "correctionsHint": "O que pediu para corrigir e as respostas."
+  },
+  "requests": {
+    "soon": {
+      "title": "Mais pedidos a caminho",
+      "description": "Férias, saídas antecipadas, adiantamentos, recibos de vencimento e avaliações vão aparecer aqui."
+    }
+  },
+  "loadError": "Não foi possível carregar a sua assiduidade."
 }

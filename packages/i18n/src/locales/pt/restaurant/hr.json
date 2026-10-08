@@ -159,7 +159,10 @@
       "tabs": {
         "overview": "Visão geral",
         "personal": "Pessoal",
-        "pay": "Salário e banco"
+        "pay": "Salário e banco",
+        "documents": "Documentos",
+        "contracts": "Contratos",
+        "attendance": "Assiduidade"
       },
       "terminatedTitle": "Desligado em {{date}}",
       "terminatedDescription": "A ficha e o histórico são mantidos.",
@@ -176,7 +179,9 @@
       },
       "pay": {
         "title": "Salário e banco",
-        "description": "O salário e onde é pago."
+        "description": "O salário e onde é pago.",
+        "fromContract": "O salário base vem do contrato ativo.",
+        "openContracts": "Abrir contratos"
       },
       "yes": "Sim",
       "no": "Não"
@@ -337,6 +342,210 @@
       "empty": "Não há cargos para mostrar.",
       "expand": "Mostrar os cargos de {{title}}",
       "collapse": "Ocultar os cargos de {{title}}"
+    }
+  },
+  "documents": {
+    "types": {
+      "national_id": "Cartão de cidadão",
+      "passport": "Passaporte",
+      "residency": "Autorização de residência",
+      "work_permit": "Autorização de trabalho",
+      "health_certificate": "Certificado de saúde",
+      "driving_license": "Carta de condução",
+      "certificate": "Certificado",
+      "other": "Outro"
+    },
+    "fields": {
+      "type": "Tipo",
+      "number": "Número",
+      "issueDate": "Emitido em",
+      "expiryDate": "Válido até",
+      "notes": "Notas",
+      "file": "Ficheiro"
+    },
+    "form": {
+      "newTitle": "Adicionar documento",
+      "editTitle": "Editar documento",
+      "attachTitle": "Anexar ficheiro",
+      "replaceTitle": "Substituir ficheiro",
+      "description": "Passaporte, residência, autorização de trabalho… com a digitalização.",
+      "create": "Adicionar documento",
+      "save": "Guardar",
+      "uploadFile": "Carregar ficheiro",
+      "created": "{{type}} adicionado.",
+      "updated": "{{type}} guardado.",
+      "fileSaved": "Ficheiro carregado para {{type}}.",
+      "replaceHint": "Substitui {{name}}.",
+      "drop": "Largue um ficheiro aqui ou escolha um",
+      "fileHint": "PDF, JPG ou PNG · até 10 MB",
+      "removeFile": "Remover ficheiro",
+      "expiryHint": "Deixe vazio se não expirar.",
+      "fileType": "Só ficheiros PDF, JPG ou PNG.",
+      "fileTooLarge": "O ficheiro tem mais de 10 MB.",
+      "fileRequired": "Escolha um ficheiro.",
+      "dateInvalid": "Introduza uma data válida.",
+      "expiryBeforeIssue": "A validade não pode ser anterior à emissão."
+    },
+    "expiry": {
+      "valid": "Válido",
+      "today": "Expira hoje",
+      "inDays_one": "Expira em {{count}} dia",
+      "inDays_other": "Expira em {{count}} dias",
+      "expiredToday": "Expirou hoje",
+      "expiredAgo_one": "Expirou há {{count}} dia",
+      "expiredAgo_other": "Expirou há {{count}} dias"
+    },
+    "preview": {
+      "close": "Fechar",
+      "error": "Não foi possível abrir o ficheiro.",
+      "retry": "Tentar novamente",
+      "noPreview": "Este ficheiro não pode ser mostrado aqui. Descarregue-o para o abrir.",
+      "download": "Descarregar"
+    },
+    "actions": {
+      "for": "Ações de {{type}}",
+      "edit": "Editar dados",
+      "attachFile": "Anexar ficheiro",
+      "replaceFile": "Substituir ficheiro",
+      "archive": "Arquivar"
+    },
+    "archive": {
+      "title": "Arquivar {{type}}?",
+      "description": "Fica no histórico, mas sai dos alertas e deixa de poder ser alterado.",
+      "cancel": "Cancelar",
+      "confirm": "Arquivar",
+      "success": "Documento arquivado."
+    },
+    "showArchived": "Mostrar arquivados",
+    "add": "Adicionar documento",
+    "error": "Não foi possível carregar os documentos.",
+    "retry": "Tentar novamente",
+    "empty": {
+      "title": "Ainda não há documentos",
+      "description": "Adicione o documento de identificação, passaporte ou autorizações com a validade para ser avisado a tempo."
+    },
+    "archived": "Arquivado",
+    "noExpiry": "Não expira",
+    "view": "Ver ficheiro",
+    "noFile": "Sem ficheiro anexado"
+  },
+  "contracts": {
+    "types": {
+      "permanent": "Sem termo",
+      "fixed_term": "A termo",
+      "probation": "Período experimental",
+      "part_time": "Tempo parcial"
+    },
+    "typeHints": {
+      "permanent": "Sem data de fim.",
+      "fixed_term": "Termina numa data definida.",
+      "probation": "Um período experimental com data de fim.",
+      "part_time": "A data de fim é opcional."
+    },
+    "fields": {
+      "type": "Tipo de contrato",
+      "startDate": "Começa em",
+      "endDate": "Termina em",
+      "baseSalary": "Salário base",
+      "allowances": "Subsídios",
+      "notes": "Notas"
+    },
+    "form": {
+      "newTitle": "Novo contrato",
+      "renewTitle": "Renovar contrato",
+      "description": "O contrato de trabalho de {{name}}.",
+      "renewDescription": "Um novo contrato para {{name}} a seguir ao atual. O que deixar igual é copiado.",
+      "create": "Adicionar contrato",
+      "renew": "Renovar",
+      "created": "Contrato adicionado para {{name}}.",
+      "renewed": "Contrato renovado para {{name}}.",
+      "endOptional": "Opcional em tempo parcial.",
+      "salaryHint": "Mensal, em {{currency}}.",
+      "allowancesHint": "Habitação, transporte… até {{max}}.",
+      "allowanceNameLabel": "Nome do subsídio {{number}}",
+      "allowanceNamePlaceholder": "ex. Habitação",
+      "allowanceAmountLabel": "Valor do subsídio {{number}}",
+      "removeAllowance": "Remover subsídio {{number}}",
+      "addAllowance": "Adicionar subsídio",
+      "allowancesTotal": "Total:",
+      "salaryCopied": "O salário do contrato ativo é copiado para a ficha do funcionário.",
+      "tooManyAllowances": "Até 20 subsídios.",
+      "startRequired": "Escolha a data de início.",
+      "startBeforeHire": "O contrato não pode começar antes da data de admissão.",
+      "startAfterOld": "A renovação tem de começar depois do fim do contrato atual.",
+      "mustStartAfter": "Tem de começar depois de {{date}}.",
+      "endRequired": "Escolha a data de fim.",
+      "endBeforeStart": "A data de fim tem de ser posterior à de início.",
+      "allowanceName": "Introduza um nome.",
+      "allowanceDuplicate": "Este nome já está a ser usado."
+    },
+    "terminate": {
+      "title": "Terminar o contrato antecipadamente",
+      "description": "O contrato vai de {{from}} a {{to}}. O dia tem de estar dentro.",
+      "date": "Último dia",
+      "reason": "Motivo",
+      "confirm": "Terminar contrato",
+      "success": "Contrato terminado.",
+      "reasonRequired": "Escreva o motivo.",
+      "dateOutside": "Escolha um dia dentro do contrato.",
+      "employmentNote": "Isto não termina o vínculo. Para isso, use «Terminar vínculo» na ficha."
+    },
+    "openEnded": "sem data de fim",
+    "error": "Não foi possível carregar os contratos.",
+    "retry": "Tentar novamente",
+    "actions": {
+      "renew": "Renovar",
+      "terminate": "Terminar antes"
+    },
+    "status": {
+      "active": "Ativo",
+      "expired": "Expirado",
+      "terminated": "Terminado antes"
+    },
+    "daysLeft_one": "Falta {{count}} dia",
+    "daysLeft_other": "Faltam {{count}} dias",
+    "gross": "Bruto mensal",
+    "noActive": {
+      "title": "Sem contrato ativo",
+      "description": "O último contrato terminou. Renove-o ou adicione um novo."
+    },
+    "empty": {
+      "title": "Ainda não há contratos",
+      "description": "Adicione o contrato de trabalho com salário e subsídios."
+    },
+    "add": "Novo contrato",
+    "oneActive": "Cada funcionário tem um só contrato ativo: renove-o ou termine-o para o mudar.",
+    "history": "Contratos anteriores",
+    "endedOn": "Terminado em {{date}} · {{reason}}",
+    "renewedBy": "Renovado — o contrato seguinte começa em {{date}}",
+    "endBadge": {
+      "notRenewed": "Terminado, não renovado",
+      "today": "Termina hoje",
+      "inDays_one": "Termina em {{count}} dia",
+      "inDays_other": "Termina em {{count}} dias"
+    }
+  },
+  "alerts": {
+    "title": "Alertas de RH",
+    "description": "Documentos e contratos prestes a expirar.",
+    "tabsLabel": "Tipo de alerta",
+    "documents": "Documentos",
+    "contracts": "Contratos",
+    "within": "Expiram em",
+    "withinDays_one": "{{count}} dia",
+    "withinDays_other": "{{count}} dias",
+    "branch": "Filial",
+    "allBranches": "Todas as filiais",
+    "showExpired": "Mostrar expirados",
+    "empty": {
+      "documents": {
+        "title": "Nenhum documento a expirar",
+        "description": "Nada expira no período escolhido."
+      },
+      "contracts": {
+        "title": "Nenhum contrato a terminar",
+        "description": "Nenhum contrato termina no período escolhido."
+      }
     }
   }
 }

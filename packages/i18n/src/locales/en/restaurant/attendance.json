@@ -1,0 +1,501 @@
+{
+  "filters": {
+    "branch": "Branch",
+    "allBranches": "All branches",
+    "from": "From",
+    "to": "To"
+  },
+  "units": {
+    "minutes": "min",
+    "meters": "m"
+  },
+  "directions": {
+    "check_in": "In",
+    "check_out": "Out",
+    "break_start": "Break",
+    "break_end": "Back from break"
+  },
+  "decisions": {
+    "pending_approval": "Waiting",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "flags": {
+    "absent": "Absent",
+    "missing_check_out": "No check-out",
+    "break_auto_closed": "Break closed by itself",
+    "unpaired_punch": "Punches out of order"
+  },
+  "dayTypes": {
+    "normal_day": "Working day",
+    "weekly_off": "Weekly off",
+    "public_holiday": "Public holiday"
+  },
+  "reject": {
+    "reason": "Reason",
+    "cancel": "Cancel",
+    "confirm": "Reject"
+  },
+  "settings": {
+    "title": "Attendance settings",
+    "description": "How staff punch in each branch, working-day rules and overtime.",
+    "notConfigured": {
+      "title": "Punching is off in this branch",
+      "description": "Staff can't punch here until these settings are saved for the first time."
+    },
+    "mode": {
+      "title": "How staff punch",
+      "description": "What proves the employee is at the branch."
+    },
+    "modes": {
+      "ip": {
+        "title": "Branch network",
+        "description": "On the branch Wi-Fi / internet only."
+      },
+      "gps": {
+        "title": "Location",
+        "description": "Inside the branch area (phone location)."
+      },
+      "ip_or_gps": {
+        "title": "Network or location",
+        "description": "Either one is enough."
+      },
+      "ip_and_gps": {
+        "title": "Network and location",
+        "description": "Both are needed (strictest)."
+      }
+    },
+    "network": {
+      "title": "Branch network",
+      "description": "The public internet address of the branch, or a range.",
+      "ipLabel": "Address {{number}}",
+      "remove": "Remove address {{number}}",
+      "add": "Add address",
+      "hint": "e.g. 212.34.10.5 or 212.34.10.0/24. Ask your internet provider if you're not sure."
+    },
+    "location": {
+      "title": "Branch location",
+      "description": "The centre of the branch and how far from it a punch is accepted.",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "useMine": "Use my location",
+      "locating": "Finding you…",
+      "useMineHint": "Do this while standing inside the branch, then check it on the map.",
+      "openMap": "Check on the map",
+      "found": "Location set (accurate to about {{accuracy}} m).",
+      "denied": "Location wasn't allowed. Allow it in the browser, or type the numbers.",
+      "unsupported": "This device can't share its location.",
+      "radius": "Radius",
+      "radiusHint": "10 – 5000 m around the centre.",
+      "accuracy": "Accuracy margin",
+      "accuracyHint": "Extra metres for phone GPS error.",
+      "total": "Punches are accepted up to {{meters}} m from the centre."
+    },
+    "day": {
+      "title": "Working day",
+      "description": "Grace minutes and the default required hours.",
+      "lateGrace": "Late grace",
+      "earlyGrace": "Early-leave grace",
+      "standard": "Default required time",
+      "graceHint": "Lateness counts only past the grace — and then in full. A shift template can set its own."
+    },
+    "weeklyOff": {
+      "title": "Weekly off days",
+      "description": "Work on these days without a shift counts as a weekly-off day."
+    },
+    "overtime": {
+      "title": "Overtime",
+      "description": "When extra time becomes overtime, and how it's paid.",
+      "threshold": "Minimum extra time",
+      "normal": "Working day",
+      "weeklyOff": "Weekly off",
+      "holiday": "Public holiday",
+      "hint": "Overtime waits for a manager's approval before it counts."
+    },
+    "errors": {
+      "ipsRequired": "Add at least one address.",
+      "ipInvalid": "Not a valid IP or range.",
+      "latInvalid": "Enter a latitude between -90 and 90.",
+      "lngInvalid": "Enter a longitude between -180 and 180.",
+      "radiusInvalid": "Between 10 and 5000 m.",
+      "accuracyInvalid": "Up to 500 m.",
+      "minutesInvalid": "Whole minutes, up to 240.",
+      "standardInvalid": "Between 1 and 1440 minutes.",
+      "multiplierInvalid": "1 or more, up to 2 decimals."
+    },
+    "save": "Save settings",
+    "saving": "Saving…",
+    "saved": "Attendance settings saved.",
+    "lastSaved": "Last saved {{date}}",
+    "neverSaved": "Not saved yet"
+  },
+  "templates": {
+    "title": "Shift templates",
+    "description": "Reusable shifts: hours, days, break and grace.",
+    "new": "New template",
+    "edit": "Edit",
+    "showStopped": "Show stopped",
+    "stopped": "Stopped",
+    "night": "Night shift",
+    "summary": "{{hours}} required · break {{breakMinutes}} min ({{breakType}})",
+    "ownGrace": "own grace {{minutes}} min",
+    "empty": {
+      "title": "No shift templates yet",
+      "description": "Add templates like Morning or Evening, then give them out on the schedule."
+    },
+    "breakTypes": {
+      "unpaid": "Unpaid",
+      "paid": "Paid"
+    },
+    "breakHints": {
+      "unpaid": "The whole break is deducted.",
+      "paid": "Only what goes over the limit is deducted."
+    },
+    "fields": {
+      "name": "Name",
+      "start": "Starts",
+      "end": "Ends",
+      "days": "Days",
+      "breakType": "Break",
+      "breakMax": "Break limit (min)",
+      "standard": "Required time (min)",
+      "lateGrace": "Late grace (min)",
+      "earlyGrace": "Early-leave grace (min)",
+      "active": "Active"
+    },
+    "form": {
+      "newTitle": "New shift template",
+      "editTitle": "Edit shift template",
+      "description": "A shift you can give to many employees.",
+      "create": "Add template",
+      "save": "Save",
+      "created": "Template “{{name}}” added.",
+      "updated": "Template “{{name}}” saved.",
+      "namePlaceholder": "e.g. Morning",
+      "length": "Shift length: {{length}}.",
+      "overnight": "Night shift: ends the next day ({{length}}).",
+      "standardHint": "Leave empty for {{hours}} (length minus unpaid break).",
+      "graceHint": "Empty = the branch's.",
+      "activeHint": "Stopped templates can't be given out.",
+      "editNote": "Changes apply to new shifts only — shifts already given out stay as they are.",
+      "branchRequired": "Choose a branch.",
+      "nameRequired": "Enter a name.",
+      "tooLong": "Too long.",
+      "timeInvalid": "Enter a time like 08:00.",
+      "sameTimes": "Start and end can't be the same.",
+      "daysRequired": "Pick at least one day.",
+      "standardInvalid": "Between 1 minute and the shift's length."
+    }
+  },
+  "schedule": {
+    "title": "Shift schedule",
+    "description": "Who works when, week by week.",
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "thisWeek": "This week",
+    "noTemplates": "There are no active shift templates for this branch.",
+    "toTemplates": "Shift templates",
+    "error": "The schedule couldn't be loaded.",
+    "retry": "Try again",
+    "empty": {
+      "title": "Nobody to schedule",
+      "description": "There are no active employees or shifts in this branch for this week."
+    },
+    "fields": {
+      "employee": "Employee",
+      "employees": "Employees",
+      "template": "Shift",
+      "templatePlaceholder": "Choose a shift"
+    },
+    "assign": {
+      "label": "Give {{name}} a shift on {{day}}",
+      "title": "Give a shift",
+      "description": "{{name}} · {{day}}",
+      "submit": "Give shift",
+      "done": "Shift given to {{name}}.",
+      "notUsualDay": "not one of its days"
+    },
+    "remove": {
+      "label": "Remove {{name}}'s shift",
+      "title": "Remove this shift?",
+      "description": "{{shift}} for {{name}} on {{day}}.",
+      "confirm": "Remove",
+      "done": "Shift removed."
+    },
+    "bulk": {
+      "open": "Give shifts in bulk",
+      "title": "Give shifts in bulk",
+      "description": "One shift to several employees over a range (up to {{max}} days), on the shift's days only.",
+      "submit_one": "Give {{count}} shift",
+      "submit_other": "Give {{count}} shifts",
+      "selectAll": "Everyone",
+      "estimate_one": "Up to {{count}} shift will be made.",
+      "estimate_other": "Up to {{count}} shifts will be made.",
+      "estimateHint": "Days that clash with another shift are skipped and listed.",
+      "resultTitle": "Shifts given",
+      "created_one": "{{count}} shift made.",
+      "created_other": "{{count}} shifts made.",
+      "skipped_one": "{{count}} skipped — see why below.",
+      "skipped_other": "{{count}} skipped — see why below.",
+      "done": "Done",
+      "employeesRequired": "Pick at least one employee.",
+      "templateRequired": "Choose a shift.",
+      "fromRequired": "Choose the first day.",
+      "toRequired": "Choose the last day.",
+      "toBeforeFrom": "The last day is before the first.",
+      "tooLong": "Up to 62 days."
+    }
+  },
+  "daily": {
+    "title": "Daily attendance",
+    "description": "Each employee's day: in, out, net time, lateness and overtime.",
+    "needsReview": "Needs review",
+    "empty": {
+      "title": "No attendance in this period",
+      "description": "Days show up here once shifts start or punches come in."
+    },
+    "planned": "Shift {{from}} – {{to}}",
+    "noShift": "No shift",
+    "actual": "In {{from}} · Out {{to}}",
+    "net": "Net",
+    "late": "Late",
+    "earlyLeave": "Left early",
+    "overtime": "Overtime",
+    "recompute": {
+      "open": "Recompute",
+      "title": "Recompute attendance",
+      "description": "Rebuild the daily totals from the punches (up to {{max}} days) — e.g. before the monthly sheet.",
+      "submit": "Recompute",
+      "done_one": "{{count}} day recomputed.",
+      "done_other": "{{count}} days recomputed."
+    }
+  },
+  "punches": {
+    "title": "Punches",
+    "description": "Every punch with how it was checked.",
+    "empty": {
+      "title": "No punches",
+      "description": "Nothing in this period."
+    },
+    "how": {
+      "ip": "Branch network",
+      "gps": "Location",
+      "gpsDistance": "Location · {{meters}} m",
+      "both": "Network + location",
+      "correction": "Correction"
+    },
+    "voided": "Replaced"
+  },
+  "corrections": {
+    "title": "Correction requests",
+    "description": "Missing or wrong punches staff asked to fix.",
+    "statusLabel": "Status",
+    "empty": {
+      "pending_approval": "Nothing waiting.",
+      "approved": "No approved requests.",
+      "rejected": "No rejected requests."
+    },
+    "add": "Add a missing punch:",
+    "replace": "Replace a punch with:",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Approved for {{name}}.",
+    "rejected": "Request rejected.",
+    "rejectTitle": "Reject {{name}}'s request?",
+    "rejectDescription": "They'll see your reason.",
+    "rejectedBecause": "Rejected: {{reason}}",
+    "yours": "Your own request — someone else decides.",
+    "form": {
+      "title": "Ask for a correction",
+      "description": "Punches aren't edited — a manager approves and the right punch is added.",
+      "day": "Day",
+      "dayHint": "Up to {{days}} days back.",
+      "which": "What to fix",
+      "missing": "A missing punch",
+      "replaceOption": "Replace {{direction}} at {{time}}",
+      "direction": "Punch",
+      "time": "Right time",
+      "nextDay": "Next morning",
+      "nextDayHint": "For a night shift that ended after midnight.",
+      "reason": "Reason",
+      "reasonPlaceholder": "e.g. Forgot to punch out",
+      "note": "Your manager is told. You can follow it under My attendance.",
+      "submit": "Send request",
+      "sent": "Request sent.",
+      "dayRequired": "Choose the day.",
+      "dayFuture": "That day hasn't come yet.",
+      "dayTooOld": "Too far back (more than 7 days).",
+      "reasonRequired": "Write the reason.",
+      "tooLong": "Too long."
+    }
+  },
+  "overtime": {
+    "title": "Overtime",
+    "description": "Extra time waiting for approval.",
+    "note": "If a correction changes approved overtime, it comes back here to be approved again.",
+    "empty": {
+      "pending_approval": "No overtime waiting.",
+      "approved": "No approved overtime.",
+      "rejected": "No rejected overtime."
+    },
+    "approved": "Overtime approved for {{name}}.",
+    "rejected": "Overtime rejected.",
+    "rejectTitle": "Reject {{name}}'s overtime?",
+    "rejectDescription": "They'll see your reason."
+  },
+  "me": {
+    "error": "This couldn't be loaded.",
+    "schedule": {
+      "title": "My schedule",
+      "description": "Your shifts for the next {{days}} days.",
+      "today": "Today",
+      "empty": "No shifts coming up.",
+      "notConnected": "Your schedule isn't connected yet",
+      "notConnectedHint": "It shows here once the server lets staff read their own shifts."
+    },
+    "attendance": {
+      "title": "My attendance",
+      "description": "Your punches and correction requests.",
+      "tabs": "View",
+      "punches": "Punches",
+      "corrections": "Correction requests",
+      "ask": "Ask for a correction",
+      "fix": "Fix",
+      "noCorrections": "You haven't asked for corrections."
+    }
+  },
+  "today": {
+    "shift": "{{name}} · {{from}} – {{to}}",
+    "noShift": "No shift today",
+    "states": {
+      "out": "Not at work",
+      "in": "At work",
+      "on_break": "On a break"
+    },
+    "modes": {
+      "ip": "Branch network",
+      "gps": "Your location",
+      "ip_or_gps": "Network or location",
+      "ip_and_gps": "Network and location"
+    },
+    "buttons": {
+      "check_in": "Punch in",
+      "check_out": "Punch out",
+      "break_start": "Start break",
+      "break_end": "End break"
+    },
+    "done": {
+      "check_in": "Punched in at {{time}}.",
+      "check_out": "Punched out at {{time}}.",
+      "break_start": "Break started at {{time}}.",
+      "break_end": "Back from break at {{time}}."
+    },
+    "locating": "Getting your location…",
+    "dayDone": "You're done for today.",
+    "punches": "Today's punches",
+    "errors": {
+      "locationTitle": "Turn on location",
+      "locationDescription": "This branch checks where you are. Allow location for this site and try again.",
+      "farTitle": "You're outside the branch area",
+      "farDescription": "You're {{distance}} m away — up to {{allowed}} m is allowed.",
+      "retrySafe": "No answer came back. Trying again is safe — it won't punch twice.",
+      "codes": {
+        "LOCATION_REQUIRED": "Turn on location and try again.",
+        "OUTSIDE_BRANCH_NETWORK": "Connect to the branch network to punch.",
+        "ATTENDANCE_NOT_CONFIGURED": "Punching isn’t set up for your branch yet — tell your manager.",
+        "INVALID_PUNCH_SEQUENCE": "That punch doesn’t fit right now — the buttons were refreshed."
+      }
+    }
+  },
+  "profile": {
+    "last30": "The last 30 days",
+    "openDaily": "Open daily attendance",
+    "empty": "No attendance in the last 30 days."
+  },
+  "swaps": {
+    "title": "Shift swaps",
+    "description": "Swap and cover requests waiting for a manager.",
+    "statusLabel": "Status",
+    "allStatuses": "All statuses",
+    "empty": "No swap requests here.",
+    "ask": "Ask to swap",
+    "accept": "Accept",
+    "accepted": "You accepted {{name}}'s request — it now goes to the manager.",
+    "reject": "Reject",
+    "rejected": "Request rejected.",
+    "rejectTitle": "Reject {{name}}'s request?",
+    "rejectDescription": "They'll see your reason.",
+    "approve": "Approve",
+    "approved": "Swap approved — the shifts moved.",
+    "cancel": "Cancel request",
+    "cancelTitle": "Cancel this request?",
+    "cancelDescription": "Your colleague and manager won't see it any more.",
+    "cancelConfirm": "Cancel request",
+    "cancelled": "Request cancelled.",
+    "youArePart": "You're part of this swap — someone else decides.",
+    "statuses": {
+      "pending_target_approval": "Waiting for the colleague",
+      "pending_manager_approval": "Waiting for the manager",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "kinds": {
+      "cover": "Cover",
+      "exchange": "Exchange"
+    },
+    "expiring": {
+      "now": "Expires any moment",
+      "hours_one": "Expires in {{count}} hour",
+      "hours_other": "Expires in {{count}} hours",
+      "minutes_one": "Expires in {{count}} minute",
+      "minutes_other": "Expires in {{count}} minutes"
+    },
+    "card": {
+      "gives": "{{name}} gives",
+      "givesBack": "{{name}} gives back",
+      "covers": "{{name}} covers",
+      "nothingBack": "Nothing in return"
+    },
+    "mine": {
+      "title": "Shift swaps",
+      "description": "Ask a colleague to cover or swap a shift.",
+      "waiting": "Waiting for your answer",
+      "requests": "My requests",
+      "none": "You haven't asked for any swap.",
+      "history": "Earlier requests to you"
+    },
+    "form": {
+      "title": "Ask to swap this shift",
+      "kind": "Type",
+      "coverHint": "A colleague takes this shift.",
+      "exchangeHint": "You take one of their shifts in return.",
+      "colleague": "Colleague",
+      "colleaguePlaceholder": "Choose a colleague",
+      "colleaguesNotConnected": "The colleagues list isn't connected yet",
+      "colleaguesNotConnectedHint": "It shows once the server lets staff see their branch's colleagues.",
+      "shiftsNotConnected": "Their shifts aren't connected yet.",
+      "theirShift": "Their shift",
+      "theirShiftPlaceholder": "Choose their shift",
+      "noTheirShifts": "They have no coming shifts to swap.",
+      "reason": "Reason",
+      "reasonPlaceholder": "e.g. Doctor's appointment",
+      "flow": "Your colleague answers first, then the manager. Without an answer in 48 hours the request expires.",
+      "submit": "Send request",
+      "sent": "Request sent to your colleague.",
+      "targetRequired": "Choose a colleague.",
+      "targetShiftRequired": "Choose their shift."
+    }
+  },
+  "strip": {
+    "label": "Today's attendance",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "openAccount": "My account",
+    "dayDone": "You're done for today"
+  }
+}

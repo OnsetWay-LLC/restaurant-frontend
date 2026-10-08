@@ -159,7 +159,10 @@
       "tabs": {
         "overview": "Aperçu",
         "personal": "Personnel",
-        "pay": "Salaire et banque"
+        "pay": "Salaire et banque",
+        "documents": "Documents",
+        "contracts": "Contrats",
+        "attendance": "Présence"
       },
       "terminatedTitle": "Parti le {{date}}",
       "terminatedDescription": "Son dossier et son historique sont conservés.",
@@ -176,7 +179,9 @@
       },
       "pay": {
         "title": "Salaire et banque",
-        "description": "Le salaire et où il est versé."
+        "description": "Le salaire et où il est versé.",
+        "fromContract": "Le salaire de base vient du contrat actif.",
+        "openContracts": "Ouvrir les contrats"
       },
       "yes": "Oui",
       "no": "Non"
@@ -337,6 +342,210 @@
       "empty": "Aucun poste à afficher.",
       "expand": "Afficher les postes sous {{title}}",
       "collapse": "Masquer les postes sous {{title}}"
+    }
+  },
+  "documents": {
+    "types": {
+      "national_id": "Carte d'identité",
+      "passport": "Passeport",
+      "residency": "Titre de séjour",
+      "work_permit": "Permis de travail",
+      "health_certificate": "Certificat sanitaire",
+      "driving_license": "Permis de conduire",
+      "certificate": "Certificat",
+      "other": "Autre"
+    },
+    "fields": {
+      "type": "Type",
+      "number": "Numéro",
+      "issueDate": "Délivré le",
+      "expiryDate": "Expire le",
+      "notes": "Notes",
+      "file": "Fichier"
+    },
+    "form": {
+      "newTitle": "Ajouter un document",
+      "editTitle": "Modifier le document",
+      "attachTitle": "Joindre un fichier",
+      "replaceTitle": "Remplacer le fichier",
+      "description": "Passeport, titre de séjour, permis de travail… avec le scan.",
+      "create": "Ajouter le document",
+      "save": "Enregistrer",
+      "uploadFile": "Envoyer le fichier",
+      "created": "{{type}} ajouté.",
+      "updated": "{{type}} enregistré.",
+      "fileSaved": "Fichier envoyé pour {{type}}.",
+      "replaceHint": "Remplace {{name}}.",
+      "drop": "Déposez un fichier ici ou choisissez-en un",
+      "fileHint": "PDF, JPG ou PNG · 10 Mo max.",
+      "removeFile": "Retirer le fichier",
+      "expiryHint": "Laissez vide s'il n'expire pas.",
+      "fileType": "Fichiers PDF, JPG ou PNG uniquement.",
+      "fileTooLarge": "Le fichier dépasse 10 Mo.",
+      "fileRequired": "Choisissez un fichier.",
+      "dateInvalid": "Saisissez une date valide.",
+      "expiryBeforeIssue": "La date d'expiration ne peut pas précéder la date de délivrance."
+    },
+    "expiry": {
+      "valid": "Valide",
+      "today": "Expire aujourd'hui",
+      "inDays_one": "Expire dans {{count}} jour",
+      "inDays_other": "Expire dans {{count}} jours",
+      "expiredToday": "Expiré aujourd'hui",
+      "expiredAgo_one": "Expiré depuis {{count}} jour",
+      "expiredAgo_other": "Expiré depuis {{count}} jours"
+    },
+    "preview": {
+      "close": "Fermer",
+      "error": "Impossible d'ouvrir le fichier.",
+      "retry": "Réessayer",
+      "noPreview": "Ce fichier ne peut pas être affiché ici. Téléchargez-le pour l'ouvrir.",
+      "download": "Télécharger"
+    },
+    "actions": {
+      "for": "Actions pour {{type}}",
+      "edit": "Modifier les infos",
+      "attachFile": "Joindre un fichier",
+      "replaceFile": "Remplacer le fichier",
+      "archive": "Archiver"
+    },
+    "archive": {
+      "title": "Archiver {{type}} ?",
+      "description": "Il reste au dossier mais quitte les alertes et ne peut plus être modifié.",
+      "cancel": "Annuler",
+      "confirm": "Archiver",
+      "success": "Document archivé."
+    },
+    "showArchived": "Afficher les archivés",
+    "add": "Ajouter un document",
+    "error": "Impossible de charger les documents.",
+    "retry": "Réessayer",
+    "empty": {
+      "title": "Aucun document pour l'instant",
+      "description": "Ajoutez la pièce d'identité, le passeport ou les permis avec leur date d'expiration pour être prévenu à temps."
+    },
+    "archived": "Archivé",
+    "noExpiry": "N'expire pas",
+    "view": "Voir le fichier",
+    "noFile": "Aucun fichier joint"
+  },
+  "contracts": {
+    "types": {
+      "permanent": "CDI",
+      "fixed_term": "CDD",
+      "probation": "Période d'essai",
+      "part_time": "Temps partiel"
+    },
+    "typeHints": {
+      "permanent": "Sans date de fin.",
+      "fixed_term": "Se termine à une date fixée.",
+      "probation": "Une période d'essai avec une date de fin.",
+      "part_time": "La date de fin est facultative."
+    },
+    "fields": {
+      "type": "Type de contrat",
+      "startDate": "Débute le",
+      "endDate": "Se termine le",
+      "baseSalary": "Salaire de base",
+      "allowances": "Indemnités",
+      "notes": "Notes"
+    },
+    "form": {
+      "newTitle": "Nouveau contrat",
+      "renewTitle": "Renouveler le contrat",
+      "description": "Le contrat de travail de {{name}}.",
+      "renewDescription": "Un nouveau contrat pour {{name}} à la suite de l'actuel. Ce que vous laissez tel quel est repris.",
+      "create": "Ajouter le contrat",
+      "renew": "Renouveler",
+      "created": "Contrat ajouté pour {{name}}.",
+      "renewed": "Contrat renouvelé pour {{name}}.",
+      "endOptional": "Facultatif à temps partiel.",
+      "salaryHint": "Mensuel, en {{currency}}.",
+      "allowancesHint": "Logement, transport… jusqu'à {{max}}.",
+      "allowanceNameLabel": "Nom de l'indemnité {{number}}",
+      "allowanceNamePlaceholder": "ex. Logement",
+      "allowanceAmountLabel": "Montant de l'indemnité {{number}}",
+      "removeAllowance": "Retirer l'indemnité {{number}}",
+      "addAllowance": "Ajouter une indemnité",
+      "allowancesTotal": "Total :",
+      "salaryCopied": "Le salaire du contrat actif est repris dans la fiche de l'employé.",
+      "tooManyAllowances": "20 indemnités au plus.",
+      "startRequired": "Choisissez la date de début.",
+      "startBeforeHire": "Le contrat ne peut pas commencer avant la date d'embauche.",
+      "startAfterOld": "Le renouvellement doit commencer après la fin du contrat actuel.",
+      "mustStartAfter": "Doit commencer après le {{date}}.",
+      "endRequired": "Choisissez la date de fin.",
+      "endBeforeStart": "La date de fin doit suivre la date de début.",
+      "allowanceName": "Saisissez un nom.",
+      "allowanceDuplicate": "Ce nom est déjà utilisé."
+    },
+    "terminate": {
+      "title": "Résilier le contrat",
+      "description": "Le contrat court du {{from}} au {{to}}. Le jour doit y être compris.",
+      "date": "Dernier jour",
+      "reason": "Motif",
+      "confirm": "Résilier le contrat",
+      "success": "Contrat résilié.",
+      "reasonRequired": "Indiquez le motif.",
+      "dateOutside": "Choisissez un jour pendant le contrat.",
+      "employmentNote": "Cela ne met pas fin à l'emploi. Pour cela, utilisez « Mettre fin à l'emploi » sur la fiche."
+    },
+    "openEnded": "sans date de fin",
+    "error": "Impossible de charger les contrats.",
+    "retry": "Réessayer",
+    "actions": {
+      "renew": "Renouveler",
+      "terminate": "Résilier"
+    },
+    "status": {
+      "active": "Actif",
+      "expired": "Expiré",
+      "terminated": "Résilié"
+    },
+    "daysLeft_one": "{{count}} jour restant",
+    "daysLeft_other": "{{count}} jours restants",
+    "gross": "Brut mensuel",
+    "noActive": {
+      "title": "Aucun contrat actif",
+      "description": "Le dernier contrat est terminé. Renouvelez-le ou ajoutez-en un nouveau."
+    },
+    "empty": {
+      "title": "Aucun contrat pour l'instant",
+      "description": "Ajoutez le contrat de travail avec le salaire et les indemnités."
+    },
+    "add": "Nouveau contrat",
+    "oneActive": "Un employé n'a qu'un contrat actif : renouvelez-le ou résiliez-le pour le changer.",
+    "history": "Contrats précédents",
+    "endedOn": "Résilié le {{date}} · {{reason}}",
+    "renewedBy": "Renouvelé — le contrat suivant commence le {{date}}",
+    "endBadge": {
+      "notRenewed": "Terminé, non renouvelé",
+      "today": "Se termine aujourd'hui",
+      "inDays_one": "Se termine dans {{count}} jour",
+      "inDays_other": "Se termine dans {{count}} jours"
+    }
+  },
+  "alerts": {
+    "title": "Alertes RH",
+    "description": "Documents et contrats qui arrivent à échéance.",
+    "tabsLabel": "Type d'alerte",
+    "documents": "Documents",
+    "contracts": "Contrats",
+    "within": "Expire sous",
+    "withinDays_one": "{{count}} jour",
+    "withinDays_other": "{{count}} jours",
+    "branch": "Établissement",
+    "allBranches": "Tous les établissements",
+    "showExpired": "Afficher les expirés",
+    "empty": {
+      "documents": {
+        "title": "Aucun document à échéance",
+        "description": "Rien n'expire sur la période choisie."
+      },
+      "contracts": {
+        "title": "Aucun contrat à échéance",
+        "description": "Aucun contrat ne se termine sur la période choisie."
+      }
     }
   }
 }

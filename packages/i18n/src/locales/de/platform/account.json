@@ -1,9 +1,4 @@
 {
-  "eyebrow": "Konto",
-  "title": "Kontosicherheit",
-  "description": "Verwalten Sie, wie Sie bei Onsetway angemeldet bleiben.",
-  "backToApps": "Zurück zu den Anwendungen",
-  "signedInAs": "Angemeldet als {{email}}",
   "sessions": {
     "title": "Auf allen Geräten abmelden",
     "description": "Meldet Sie überall ab, wo Ihr Konto angemeldet ist – auf anderen Computern, Telefonen und Browsern, einschließlich diesem. Nutzen Sie dies, wenn Sie sich auf einem gemeinsam genutzten Gerät angemeldet haben oder vermuten, dass jemand anderes Zugriff auf Ihr Konto hat.",
@@ -28,5 +23,40 @@
     "errors": {
       "rejected": "Das neue Passwort wurde abgelehnt. Prüfen Sie, ob es alle Regeln erfüllt."
     }
-  }
+  },
+  "page": {
+    "eyebrow": "Mein Konto"
+  },
+  "tabs": {
+    "label": "Bereiche von Mein Konto",
+    "today": "Heute",
+    "schedule": "Mein Dienstplan",
+    "attendance": "Meine Anwesenheit",
+    "requests": "Meine Anträge",
+    "security": "Sicherheit"
+  },
+  "identity": {
+    "code": "Personalnr. {{code}}",
+    "notLinked": {
+      "title": "Dein Konto ist mit keiner Personalakte verknüpft",
+      "description": "Stempeln, Schichten und Anträge erscheinen hier, sobald die Personalabteilung deine Anmeldung mit deiner Personalakte verknüpft."
+    },
+    "notActive": {
+      "title": "Deine Personalakte ist nicht aktiv",
+      "description": "Sprich mit der Personalabteilung, falls das nicht stimmt."
+    }
+  },
+  "today": {
+    "punches": "Meine Stempelungen",
+    "punchesHint": "Deine Stempelungen und Korrekturen.",
+    "corrections": "Meine Korrekturanträge",
+    "correctionsHint": "Was du korrigieren lassen wolltest und die Antworten."
+  },
+  "requests": {
+    "soon": {
+      "title": "Weitere Anträge folgen",
+      "description": "Urlaub, früher gehen, Vorschüsse, Gehaltsabrechnungen und Bewertungen erscheinen hier."
+    }
+  },
+  "loadError": "Deine Anwesenheit konnte nicht geladen werden."
 }

@@ -22,12 +22,13 @@ import {
 } from "../session";
 
 /*
- * /account/security lives in platform-web:
+ * «My account» (Security tab) lives in
+ * platform-web:
  * a normal link (full navigation) works from
  * every staff app.
  */
 export const CHANGE_PASSWORD_HREF =
-  "/account/security#change-password";
+  "/account?tab=security#change-password";
 
 const DISMISS_KEY_PREFIX =
   "onsetway:must-change-password-dismissed:";

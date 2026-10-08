@@ -12,6 +12,14 @@ import {
 } from "react-router-dom";
 
 import {
+  QueryClientProvider,
+} from "@tanstack/react-query";
+
+import {
+  queryClient,
+} from "@onsetway/app-kit";
+
+import {
   configureApiClient,
   configureApiClientAuthBridge,
 } from "@onsetway/api-client";
@@ -122,6 +130,8 @@ async function bootstrap() {
         "validation",
         "errors",
         "platform/apps",
+        "platform/account",
+        "restaurant/attendance",
       ],
     });
 
@@ -136,17 +146,23 @@ async function bootstrap() {
     )!,
   ).render(
     <StrictMode>
-      <Suspense
-        fallback={null}
+      <QueryClientProvider
+        client={
+          queryClient
+        }
       >
-        <RouterProvider
-          router={
-            platformRouter
-          }
-        />
+        <Suspense
+          fallback={null}
+        >
+          <RouterProvider
+            router={
+              platformRouter
+            }
+          />
 
-        <PlatformToaster />
-      </Suspense>
+          <PlatformToaster />
+        </Suspense>
+      </QueryClientProvider>
     </StrictMode>,
   );
 }

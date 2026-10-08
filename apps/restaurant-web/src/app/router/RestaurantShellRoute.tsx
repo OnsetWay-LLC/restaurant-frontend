@@ -4,8 +4,9 @@ import {
 } from "react";
 
 import {
+  LayoutGrid,
   LogOut,
-  ShieldCheck,
+  UserRound,
 } from "lucide-react";
 
 import {
@@ -65,6 +66,11 @@ import {
   PageTitleContext,
   type BreadcrumbItem,
 } from "../shell/breadcrumb";
+
+import {
+  ACCOUNT_HREF,
+  APPS_HOME_HREF,
+} from "../lib/platform-links";
 
 import {
   isRestaurantRouteHandle,
@@ -278,7 +284,7 @@ export function RestaurantShellRoute() {
   /*
    * Sign out — this browser only.
    * "Sign out of all devices" lives in
-   * Account security (/account/security).
+   * «My account» → Security.
    */
   async function handleLogout() {
     if (
@@ -295,22 +301,40 @@ export function RestaurantShellRoute() {
   }
 
   const userMenuItems: UserMenuItem[] = [
+    /*
+     * Both live in platform-web: full document
+     * navigation through the Gateway.
+     *
+     * «My account»: punch, schedule, my
+     * attendance, requests, security.
+     */
     {
-      id: "account-security",
+      id: "my-account",
       label:
         tCommon(
-          "composite.accountSecurity",
+          "composite.myAccount",
         ),
       icon: (
-        <ShieldCheck className="size-4" />
+        <UserRound className="size-4" />
       ),
-      /*
-       * Lives in platform-web: full document
-       * navigation through the Gateway.
-       */
       onSelect: () => {
         window.location.assign(
-          "/account/security",
+          ACCOUNT_HREF,
+        );
+      },
+    },
+    {
+      id: "apps",
+      label:
+        tCommon(
+          "composite.apps",
+        ),
+      icon: (
+        <LayoutGrid className="size-4" />
+      ),
+      onSelect: () => {
+        window.location.assign(
+          APPS_HOME_HREF,
         );
       },
     },

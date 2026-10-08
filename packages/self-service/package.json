@@ -1,0 +1,24 @@
+{
+  "name": "@onsetway/self-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@onsetway/access-control": "*",
+    "@onsetway/api-client": "*",
+    "@onsetway/app-kit": "*",
+    "@onsetway/i18n": "*",
+    "@onsetway/ui": "*",
+    "@tanstack/react-query": "^5.104.0",
+    "lucide-react": "^1.33.0",
+    "react-hook-form": "^7.89.0",
+    "react-router-dom": "^7.18.2",
+    "zod": "^4.6.5"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

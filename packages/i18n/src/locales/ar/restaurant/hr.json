@@ -159,7 +159,10 @@
       "tabs": {
         "overview": "نظرة عامة",
         "personal": "البيانات الشخصية",
-        "pay": "الراتب والبنك"
+        "pay": "الراتب والبنك",
+        "documents": "الوثائق",
+        "contracts": "العقود",
+        "attendance": "سجل الحضور"
       },
       "terminatedTitle": "انتهت خدمته في {{date}}",
       "terminatedDescription": "يبقى ملفه وسجله محفوظين.",
@@ -176,7 +179,9 @@
       },
       "pay": {
         "title": "الراتب والبنك",
-        "description": "الراتب وأين يُحوَّل."
+        "description": "الراتب وأين يُحوَّل.",
+        "fromContract": "الراتب الأساسي مأخوذ من العقد الفعّال.",
+        "openContracts": "فتح العقود"
       },
       "yes": "نعم",
       "no": "لا"
@@ -345,6 +350,230 @@
       "empty": "لا توجد وظائف لعرضها.",
       "expand": "إظهار الوظائف التابعة لـ{{title}}",
       "collapse": "إخفاء الوظائف التابعة لـ{{title}}"
+    }
+  },
+  "documents": {
+    "types": {
+      "national_id": "الهوية الوطنية",
+      "passport": "جواز السفر",
+      "residency": "الإقامة",
+      "work_permit": "تصريح العمل",
+      "health_certificate": "الشهادة الصحية",
+      "driving_license": "رخصة القيادة",
+      "certificate": "شهادة",
+      "other": "أخرى"
+    },
+    "fields": {
+      "type": "النوع",
+      "number": "الرقم",
+      "issueDate": "تاريخ الإصدار",
+      "expiryDate": "تاريخ الانتهاء",
+      "notes": "ملاحظات",
+      "file": "الملف"
+    },
+    "form": {
+      "newTitle": "إضافة وثيقة",
+      "editTitle": "تعديل الوثيقة",
+      "attachTitle": "إرفاق ملف",
+      "replaceTitle": "استبدال الملف",
+      "description": "جواز، إقامة، تصريح عمل… مع نسخة ممسوحة.",
+      "create": "إضافة الوثيقة",
+      "save": "حفظ",
+      "uploadFile": "رفع الملف",
+      "created": "أُضيفت وثيقة «{{type}}».",
+      "updated": "حُفظت وثيقة «{{type}}».",
+      "fileSaved": "رُفع ملف وثيقة «{{type}}».",
+      "replaceHint": "يحلّ محل {{name}}.",
+      "drop": "اسحب الملف هنا أو اختره",
+      "fileHint": "PDF أو JPG أو PNG · حتى 10 ميغابايت",
+      "removeFile": "إزالة الملف",
+      "expiryHint": "اتركه فارغًا إذا كانت لا تنتهي.",
+      "fileType": "ملفات PDF أو JPG أو PNG فقط.",
+      "fileTooLarge": "حجم الملف أكبر من 10 ميغابايت.",
+      "fileRequired": "اختر ملفًا.",
+      "dateInvalid": "أدخل تاريخًا صحيحًا.",
+      "expiryBeforeIssue": "لا يمكن أن يكون الانتهاء قبل الإصدار."
+    },
+    "expiry": {
+      "valid": "سارية",
+      "today": "تنتهي اليوم",
+      "inDays_zero": "تنتهي اليوم",
+      "inDays_one": "تنتهي خلال يوم",
+      "inDays_two": "تنتهي خلال يومين",
+      "inDays_few": "تنتهي خلال {{count}} أيام",
+      "inDays_many": "تنتهي خلال {{count}} يومًا",
+      "inDays_other": "تنتهي خلال {{count}} يوم",
+      "expiredToday": "انتهت اليوم",
+      "expiredAgo_zero": "انتهت اليوم",
+      "expiredAgo_one": "انتهت منذ يوم",
+      "expiredAgo_two": "انتهت منذ يومين",
+      "expiredAgo_few": "انتهت منذ {{count}} أيام",
+      "expiredAgo_many": "انتهت منذ {{count}} يومًا",
+      "expiredAgo_other": "انتهت منذ {{count}} يوم"
+    },
+    "preview": {
+      "close": "إغلاق",
+      "error": "تعذّر فتح الملف.",
+      "retry": "إعادة المحاولة",
+      "noPreview": "لا يمكن عرض هذا الملف هنا. نزّله لفتحه.",
+      "download": "تنزيل"
+    },
+    "actions": {
+      "for": "إجراءات {{type}}",
+      "edit": "تعديل البيانات",
+      "attachFile": "إرفاق ملف",
+      "replaceFile": "استبدال الملف",
+      "archive": "أرشفة"
+    },
+    "archive": {
+      "title": "أرشفة «{{type}}»؟",
+      "description": "تبقى في السجل لكنها تخرج من التنبيهات ولا يمكن تعديلها بعد ذلك.",
+      "cancel": "إلغاء",
+      "confirm": "أرشفة",
+      "success": "أُرشفت الوثيقة."
+    },
+    "showArchived": "إظهار المؤرشفة",
+    "add": "إضافة وثيقة",
+    "error": "تعذّر تحميل الوثائق.",
+    "retry": "إعادة المحاولة",
+    "empty": {
+      "title": "لا توجد وثائق بعد",
+      "description": "أضف الهوية أو الجواز أو التصاريح مع تواريخ انتهائها ليصلك تنبيه في الوقت."
+    },
+    "archived": "مؤرشفة",
+    "noExpiry": "لا تنتهي",
+    "view": "عرض الملف",
+    "noFile": "لا يوجد ملف مرفق"
+  },
+  "contracts": {
+    "types": {
+      "permanent": "دائم",
+      "fixed_term": "محدد المدة",
+      "probation": "تجربة",
+      "part_time": "دوام جزئي"
+    },
+    "typeHints": {
+      "permanent": "بدون تاريخ نهاية.",
+      "fixed_term": "ينتهي في تاريخ محدد.",
+      "probation": "فترة تجربة لها تاريخ نهاية.",
+      "part_time": "تاريخ النهاية اختياري."
+    },
+    "fields": {
+      "type": "نوع العقد",
+      "startDate": "يبدأ في",
+      "endDate": "ينتهي في",
+      "baseSalary": "الراتب الأساسي",
+      "allowances": "البدلات",
+      "notes": "ملاحظات"
+    },
+    "form": {
+      "newTitle": "عقد جديد",
+      "renewTitle": "تجديد العقد",
+      "description": "عقد عمل {{name}}.",
+      "renewDescription": "عقد جديد لـ{{name}} يلي العقد الحالي. ما تتركه كما هو يُنسخ من القديم.",
+      "create": "إضافة العقد",
+      "renew": "تجديد",
+      "created": "أُضيف عقد {{name}}.",
+      "renewed": "جُدّد عقد {{name}}.",
+      "endOptional": "اختياري للدوام الجزئي.",
+      "salaryHint": "شهريًا، بعملة {{currency}}.",
+      "allowancesHint": "سكن، مواصلات… حتى {{max}} بدلًا.",
+      "allowanceNameLabel": "اسم البدل {{number}}",
+      "allowanceNamePlaceholder": "مثلًا: سكن",
+      "allowanceAmountLabel": "مبلغ البدل {{number}}",
+      "removeAllowance": "حذف البدل {{number}}",
+      "addAllowance": "إضافة بدل",
+      "allowancesTotal": "المجموع:",
+      "salaryCopied": "راتب العقد الفعّال يُنسخ إلى ملف الموظف.",
+      "tooManyAllowances": "حتى 20 بدلًا.",
+      "startRequired": "اختر تاريخ البداية.",
+      "startBeforeHire": "لا يمكن أن يبدأ العقد قبل تاريخ التعيين.",
+      "startAfterOld": "يجب أن يبدأ التجديد بعد انتهاء العقد الحالي.",
+      "mustStartAfter": "يجب أن يبدأ بعد {{date}}.",
+      "endRequired": "اختر تاريخ النهاية.",
+      "endBeforeStart": "يجب أن تكون النهاية بعد البداية.",
+      "allowanceName": "أدخل الاسم.",
+      "allowanceDuplicate": "هذا الاسم مستخدم."
+    },
+    "terminate": {
+      "title": "إنهاء العقد مبكرًا",
+      "description": "مدة العقد {{from}} – {{to}}. يجب أن يكون اليوم ضمنها.",
+      "date": "آخر يوم",
+      "reason": "السبب",
+      "confirm": "إنهاء العقد",
+      "success": "أُنهي العقد.",
+      "reasonRequired": "اكتب السبب.",
+      "dateOutside": "اختر يومًا ضمن مدة العقد.",
+      "employmentNote": "هذا لا يُنهي خدمة الموظف. لإنهائها استخدم «إنهاء الخدمة» من الملف."
+    },
+    "openEnded": "بدون نهاية",
+    "error": "تعذّر تحميل العقود.",
+    "retry": "إعادة المحاولة",
+    "actions": {
+      "renew": "تجديد",
+      "terminate": "إنهاء مبكر"
+    },
+    "status": {
+      "active": "فعّال",
+      "expired": "منتهٍ",
+      "terminated": "أُنهي مبكرًا"
+    },
+    "daysLeft_zero": "ينتهي اليوم",
+    "daysLeft_one": "باقٍ يوم واحد",
+    "daysLeft_two": "باقٍ يومان",
+    "daysLeft_few": "باقٍ {{count}} أيام",
+    "daysLeft_many": "باقٍ {{count}} يومًا",
+    "daysLeft_other": "باقٍ {{count}} يوم",
+    "gross": "الإجمالي الشهري",
+    "noActive": {
+      "title": "لا يوجد عقد فعّال",
+      "description": "انتهى آخر عقد. جدّده أو أضف عقدًا جديدًا."
+    },
+    "empty": {
+      "title": "لا توجد عقود بعد",
+      "description": "أضف عقد العمل مع الراتب والبدلات."
+    },
+    "add": "عقد جديد",
+    "oneActive": "للموظف عقد فعّال واحد فقط — جدّد هذا العقد أو أنهِه لتغييره.",
+    "history": "العقود السابقة",
+    "endedOn": "أُنهي في {{date}} · {{reason}}",
+    "renewedBy": "جُدّد — العقد التالي يبدأ في {{date}}",
+    "endBadge": {
+      "notRenewed": "انتهى ولم يُجدّد",
+      "today": "ينتهي اليوم",
+      "inDays_zero": "ينتهي اليوم",
+      "inDays_one": "ينتهي خلال يوم",
+      "inDays_two": "ينتهي خلال يومين",
+      "inDays_few": "ينتهي خلال {{count}} أيام",
+      "inDays_many": "ينتهي خلال {{count}} يومًا",
+      "inDays_other": "ينتهي خلال {{count}} يوم"
+    }
+  },
+  "alerts": {
+    "title": "تنبيهات الموظفين",
+    "description": "وثائق وعقود قاربت على الانتهاء.",
+    "tabsLabel": "نوع التنبيه",
+    "documents": "الوثائق",
+    "contracts": "العقود",
+    "within": "تنتهي خلال",
+    "withinDays_zero": "اليوم",
+    "withinDays_one": "يوم واحد",
+    "withinDays_two": "يومين",
+    "withinDays_few": "{{count}} أيام",
+    "withinDays_many": "{{count}} يومًا",
+    "withinDays_other": "{{count}} يوم",
+    "branch": "الفرع",
+    "allBranches": "كل الفروع",
+    "showExpired": "إظهار المنتهية",
+    "empty": {
+      "documents": {
+        "title": "لا توجد وثائق قاربت على الانتهاء",
+        "description": "لا شيء ينتهي في الفترة المختارة."
+      },
+      "contracts": {
+        "title": "لا توجد عقود قاربت على الانتهاء",
+        "description": "لا عقد ينتهي في الفترة المختارة."
+      }
     }
   }
 }

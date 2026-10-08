@@ -1,0 +1,529 @@
+{
+  "filters": {
+    "branch": "الفرع",
+    "allBranches": "كل الفروع",
+    "from": "من",
+    "to": "إلى"
+  },
+  "units": {
+    "minutes": "دقيقة",
+    "meters": "م"
+  },
+  "directions": {
+    "check_in": "دخول",
+    "check_out": "خروج",
+    "break_start": "استراحة",
+    "break_end": "عودة من الاستراحة"
+  },
+  "decisions": {
+    "pending_approval": "بانتظار الاعتماد",
+    "approved": "معتمد",
+    "rejected": "مرفوض"
+  },
+  "flags": {
+    "absent": "غائب",
+    "missing_check_out": "لم يبصم خروج",
+    "break_auto_closed": "استراحة أُغلقت تلقائيًا",
+    "unpaired_punch": "بصمات بترتيب خاطئ"
+  },
+  "dayTypes": {
+    "normal_day": "يوم عمل",
+    "weekly_off": "عطلة أسبوعية",
+    "public_holiday": "عطلة رسمية"
+  },
+  "reject": {
+    "reason": "السبب",
+    "cancel": "إلغاء",
+    "confirm": "رفض"
+  },
+  "settings": {
+    "title": "إعدادات الحضور",
+    "description": "طريقة البصمة في كل فرع، وقواعد يوم العمل، والإضافي.",
+    "notConfigured": {
+      "title": "البصمة متوقفة في هذا الفرع",
+      "description": "لا يستطيع الموظفون البصمة هنا حتى تُحفظ هذه الإعدادات أول مرة."
+    },
+    "mode": {
+      "title": "طريقة البصمة",
+      "description": "ما الذي يثبت أن الموظف موجود في الفرع."
+    },
+    "modes": {
+      "ip": {
+        "title": "شبكة الفرع",
+        "description": "من إنترنت الفرع فقط."
+      },
+      "gps": {
+        "title": "الموقع",
+        "description": "داخل نطاق الفرع (موقع الهاتف)."
+      },
+      "ip_or_gps": {
+        "title": "الشبكة أو الموقع",
+        "description": "يكفي أحدهما."
+      },
+      "ip_and_gps": {
+        "title": "الشبكة والموقع معًا",
+        "description": "يجب الاثنان (الأشد)."
+      }
+    },
+    "network": {
+      "title": "شبكة الفرع",
+      "description": "عنوان الإنترنت العام للفرع، أو نطاق.",
+      "ipLabel": "العنوان {{number}}",
+      "remove": "حذف العنوان {{number}}",
+      "add": "إضافة عنوان",
+      "hint": "مثلًا 212.34.10.5 أو 212.34.10.0/24. اسأل مزوّد الإنترنت إن لم تكن متأكدًا."
+    },
+    "location": {
+      "title": "موقع الفرع",
+      "description": "مركز الفرع، وإلى أي مسافة منه تُقبل البصمة.",
+      "lat": "خط العرض",
+      "lng": "خط الطول",
+      "useMine": "استخدم موقعي الحالي",
+      "locating": "جارٍ تحديد موقعك…",
+      "useMineHint": "افعل ذلك وأنت داخل الفرع، ثم تأكد منه على الخريطة.",
+      "openMap": "تأكد على الخريطة",
+      "found": "حُدّد الموقع (بدقة تقارب {{accuracy}} م).",
+      "denied": "لم يُسمح بالموقع. اسمح به من المتصفح، أو اكتب الأرقام.",
+      "unsupported": "هذا الجهاز لا يشارك موقعه.",
+      "radius": "نصف القطر",
+      "radiusHint": "من 10 إلى 5000 م حول المركز.",
+      "accuracy": "هامش الدقة",
+      "accuracyHint": "أمتار إضافية لخطأ GPS في الهاتف.",
+      "total": "تُقبل البصمة حتى {{meters}} م من المركز."
+    },
+    "day": {
+      "title": "يوم العمل",
+      "description": "دقائق السماح والوقت المطلوب الافتراضي.",
+      "lateGrace": "السماح بالتأخير",
+      "earlyGrace": "السماح بالخروج المبكر",
+      "standard": "الوقت المطلوب الافتراضي",
+      "graceHint": "التأخير يُحسب فقط إذا تجاوز السماح — ويُحسب كاملًا. ويمكن لقالب الوردية أن يحدد سماحه."
+    },
+    "weeklyOff": {
+      "title": "أيام العطلة الأسبوعية",
+      "description": "العمل في هذه الأيام بدون وردية يُحسب يوم عطلة."
+    },
+    "overtime": {
+      "title": "الإضافي",
+      "description": "متى يصبح الوقت الزائد إضافيًا، وكيف يُحتسب.",
+      "threshold": "أقل وقت زائد",
+      "normal": "يوم عمل",
+      "weeklyOff": "عطلة أسبوعية",
+      "holiday": "عطلة رسمية",
+      "hint": "الإضافي ينتظر اعتماد المدير قبل احتسابه."
+    },
+    "errors": {
+      "ipsRequired": "أضف عنوانًا واحدًا على الأقل.",
+      "ipInvalid": "ليس IP أو نطاقًا صحيحًا.",
+      "latInvalid": "أدخل خط عرض بين -90 و90.",
+      "lngInvalid": "أدخل خط طول بين -180 و180.",
+      "radiusInvalid": "بين 10 و5000 م.",
+      "accuracyInvalid": "حتى 500 م.",
+      "minutesInvalid": "دقائق صحيحة حتى 240.",
+      "standardInvalid": "بين 1 و1440 دقيقة.",
+      "multiplierInvalid": "1 أو أكثر، بمنزلتين عشريتين كحد أقصى."
+    },
+    "save": "حفظ الإعدادات",
+    "saving": "جارٍ الحفظ…",
+    "saved": "حُفظت إعدادات الحضور.",
+    "lastSaved": "آخر حفظ {{date}}",
+    "neverSaved": "لم تُحفظ بعد"
+  },
+  "templates": {
+    "title": "قوالب الورديات",
+    "description": "ورديات جاهزة: الساعات والأيام والاستراحة والسماح.",
+    "new": "قالب جديد",
+    "edit": "تعديل",
+    "showStopped": "إظهار الموقوفة",
+    "stopped": "موقوف",
+    "night": "وردية ليلية",
+    "summary": "{{hours}} مطلوبة · استراحة {{breakMinutes}} د ({{breakType}})",
+    "ownGrace": "سماح خاص {{minutes}} د",
+    "empty": {
+      "title": "لا توجد قوالب ورديات بعد",
+      "description": "أضف قوالب مثل صباحي أو مسائي، ثم وزّعها من جدول الورديات."
+    },
+    "breakTypes": {
+      "unpaid": "غير مدفوعة",
+      "paid": "مدفوعة"
+    },
+    "breakHints": {
+      "unpaid": "تُخصم الاستراحة كلها.",
+      "paid": "يُخصم فقط ما يزيد عن الحد."
+    },
+    "fields": {
+      "name": "الاسم",
+      "start": "تبدأ",
+      "end": "تنتهي",
+      "days": "الأيام",
+      "breakType": "الاستراحة",
+      "breakMax": "حد الاستراحة (د)",
+      "standard": "الوقت المطلوب (د)",
+      "lateGrace": "سماح التأخير (د)",
+      "earlyGrace": "سماح الخروج المبكر (د)",
+      "active": "فعّال"
+    },
+    "form": {
+      "newTitle": "قالب وردية جديد",
+      "editTitle": "تعديل قالب الوردية",
+      "description": "وردية يمكن إعطاؤها لعدة موظفين.",
+      "create": "إضافة القالب",
+      "save": "حفظ",
+      "created": "أُضيف القالب «{{name}}».",
+      "updated": "حُفظ القالب «{{name}}».",
+      "namePlaceholder": "مثلًا: صباحي",
+      "length": "طول الوردية: {{length}}.",
+      "overnight": "وردية ليلية: تنتهي اليوم التالي ({{length}}).",
+      "standardHint": "اتركه فارغًا ليكون {{hours}} (الطول ناقص الاستراحة غير المدفوعة).",
+      "graceHint": "فارغ = سماح الفرع.",
+      "activeHint": "القوالب الموقوفة لا تُوزّع.",
+      "editNote": "التعديل يسري على الورديات الجديدة فقط — الورديات الموزعة تبقى كما هي.",
+      "branchRequired": "اختر الفرع.",
+      "nameRequired": "أدخل الاسم.",
+      "tooLong": "طويل جدًا.",
+      "timeInvalid": "أدخل وقتًا مثل 08:00.",
+      "sameTimes": "لا يمكن أن تتساوى البداية والنهاية.",
+      "daysRequired": "اختر يومًا واحدًا على الأقل.",
+      "standardInvalid": "بين دقيقة واحدة وطول الوردية."
+    }
+  },
+  "schedule": {
+    "title": "جدول الورديات",
+    "description": "من يعمل ومتى، أسبوعًا بأسبوع.",
+    "previousWeek": "الأسبوع السابق",
+    "nextWeek": "الأسبوع التالي",
+    "thisWeek": "هذا الأسبوع",
+    "noTemplates": "لا توجد قوالب ورديات فعّالة لهذا الفرع.",
+    "toTemplates": "قوالب الورديات",
+    "error": "تعذّر تحميل الجدول.",
+    "retry": "إعادة المحاولة",
+    "empty": {
+      "title": "لا يوجد من يُجدول",
+      "description": "لا يوجد موظفون فعّالون أو ورديات في هذا الفرع لهذا الأسبوع."
+    },
+    "fields": {
+      "employee": "الموظف",
+      "employees": "الموظفون",
+      "template": "الوردية",
+      "templatePlaceholder": "اختر وردية"
+    },
+    "assign": {
+      "label": "إعطاء {{name}} وردية يوم {{day}}",
+      "title": "إعطاء وردية",
+      "description": "{{name}} · {{day}}",
+      "submit": "إعطاء الوردية",
+      "done": "أُعطيت الوردية لـ{{name}}.",
+      "notUsualDay": "ليس من أيامها"
+    },
+    "remove": {
+      "label": "حذف وردية {{name}}",
+      "title": "حذف هذه الوردية؟",
+      "description": "{{shift}} لـ{{name}} يوم {{day}}.",
+      "confirm": "حذف",
+      "done": "حُذفت الوردية."
+    },
+    "bulk": {
+      "open": "توزيع جماعي",
+      "title": "توزيع ورديات جماعي",
+      "description": "وردية واحدة لعدة موظفين على فترة (حتى {{max}} يومًا)، في أيام الوردية فقط.",
+      "submit_zero": "توزيع",
+      "submit_one": "توزيع وردية واحدة",
+      "submit_two": "توزيع ورديتين",
+      "submit_few": "توزيع {{count}} ورديات",
+      "submit_many": "توزيع {{count}} وردية",
+      "submit_other": "توزيع {{count}} وردية",
+      "selectAll": "الجميع",
+      "estimate_zero": "لن تُنشأ أي وردية.",
+      "estimate_one": "ستُنشأ وردية واحدة كحد أقصى.",
+      "estimate_two": "ستُنشأ ورديتان كحد أقصى.",
+      "estimate_few": "ستُنشأ حتى {{count}} ورديات.",
+      "estimate_many": "ستُنشأ حتى {{count}} وردية.",
+      "estimate_other": "ستُنشأ حتى {{count}} وردية.",
+      "estimateHint": "الأيام التي تتعارض مع وردية أخرى تُتخطّى وتظهر في القائمة.",
+      "resultTitle": "نتيجة التوزيع",
+      "created_zero": "لم تُنشأ أي وردية.",
+      "created_one": "أُنشئت وردية واحدة.",
+      "created_two": "أُنشئت ورديتان.",
+      "created_few": "أُنشئت {{count}} ورديات.",
+      "created_many": "أُنشئت {{count}} وردية.",
+      "created_other": "أُنشئت {{count}} وردية.",
+      "skipped_zero": "لم يُتخطَّ شيء.",
+      "skipped_one": "تُخطّيت وردية واحدة — السبب بالأسفل.",
+      "skipped_two": "تُخطّيت ورديتان — السبب بالأسفل.",
+      "skipped_few": "تُخطّيت {{count}} ورديات — السبب بالأسفل.",
+      "skipped_many": "تُخطّيت {{count}} وردية — السبب بالأسفل.",
+      "skipped_other": "تُخطّيت {{count}} وردية — السبب بالأسفل.",
+      "done": "تم",
+      "employeesRequired": "اختر موظفًا واحدًا على الأقل.",
+      "templateRequired": "اختر وردية.",
+      "fromRequired": "اختر أول يوم.",
+      "toRequired": "اختر آخر يوم.",
+      "toBeforeFrom": "آخر يوم قبل أول يوم.",
+      "tooLong": "حتى 62 يومًا."
+    }
+  },
+  "daily": {
+    "title": "الحضور اليومي",
+    "description": "يوم كل موظف: الدخول، الخروج، الصافي، التأخير والإضافي.",
+    "needsReview": "بحاجة لمراجعة",
+    "empty": {
+      "title": "لا يوجد حضور في هذه الفترة",
+      "description": "تظهر الأيام هنا عند بدء الورديات أو وصول البصمات."
+    },
+    "planned": "الوردية {{from}} – {{to}}",
+    "noShift": "بدون وردية",
+    "actual": "دخول {{from}} · خروج {{to}}",
+    "net": "الصافي",
+    "late": "تأخير",
+    "earlyLeave": "خروج مبكر",
+    "overtime": "إضافي",
+    "recompute": {
+      "open": "إعادة احتساب",
+      "title": "إعادة احتساب الحضور",
+      "description": "إعادة بناء أرقام كل يوم من البصمات (حتى {{max}} يومًا) — مثلًا قبل الكشف الشهري.",
+      "submit": "إعادة الاحتساب",
+      "done_zero": "لم يُعَد احتساب أي يوم.",
+      "done_one": "أُعيد احتساب يوم واحد.",
+      "done_two": "أُعيد احتساب يومين.",
+      "done_few": "أُعيد احتساب {{count}} أيام.",
+      "done_many": "أُعيد احتساب {{count}} يومًا.",
+      "done_other": "أُعيد احتساب {{count}} يوم."
+    }
+  },
+  "punches": {
+    "title": "البصمات",
+    "description": "كل بصمة وطريقة التحقق منها.",
+    "empty": {
+      "title": "لا توجد بصمات",
+      "description": "لا شيء في هذه الفترة."
+    },
+    "how": {
+      "ip": "شبكة الفرع",
+      "gps": "الموقع",
+      "gpsDistance": "الموقع · {{meters}} م",
+      "both": "الشبكة + الموقع",
+      "correction": "تصحيح"
+    },
+    "voided": "مستبدلة"
+  },
+  "corrections": {
+    "title": "طلبات التصحيح",
+    "description": "بصمات ناقصة أو خاطئة طلب الموظفون تصحيحها.",
+    "statusLabel": "الحالة",
+    "empty": {
+      "pending_approval": "لا شيء بانتظار الاعتماد.",
+      "approved": "لا طلبات معتمدة.",
+      "rejected": "لا طلبات مرفوضة."
+    },
+    "add": "إضافة بصمة ناقصة:",
+    "replace": "استبدال بصمة بـ:",
+    "approve": "اعتماد",
+    "reject": "رفض",
+    "approved": "اعتُمد طلب {{name}}.",
+    "rejected": "رُفض الطلب.",
+    "rejectTitle": "رفض طلب {{name}}؟",
+    "rejectDescription": "سيرى الموظف السبب.",
+    "rejectedBecause": "مرفوض: {{reason}}",
+    "yours": "طلبك أنت — يقرر فيه شخص آخر.",
+    "form": {
+      "title": "طلب تصحيح",
+      "description": "البصمات لا تُعدّل — المدير يعتمد فتُضاف البصمة الصحيحة.",
+      "day": "اليوم",
+      "dayHint": "حتى {{days}} أيام للخلف.",
+      "which": "ماذا تصحّح",
+      "missing": "بصمة ناقصة",
+      "replaceOption": "استبدال {{direction}} الساعة {{time}}",
+      "direction": "البصمة",
+      "time": "الوقت الصحيح",
+      "nextDay": "صباح اليوم التالي",
+      "nextDayHint": "لوردية ليلية انتهت بعد منتصف الليل.",
+      "reason": "السبب",
+      "reasonPlaceholder": "مثلًا: نسيت أبصم خروج",
+      "note": "سيصل الطلب لمديرك. تتابعه من «حضوري».",
+      "submit": "إرسال الطلب",
+      "sent": "أُرسل الطلب.",
+      "dayRequired": "اختر اليوم.",
+      "dayFuture": "هذا اليوم لم يأتِ بعد.",
+      "dayTooOld": "قديم جدًا (أكثر من 7 أيام).",
+      "reasonRequired": "اكتب السبب.",
+      "tooLong": "طويل جدًا."
+    }
+  },
+  "overtime": {
+    "title": "الإضافي",
+    "description": "وقت زائد بانتظار الاعتماد.",
+    "note": "إذا غيّر تصحيحٌ إضافيًا معتمدًا، يعود هنا ليُعتمد من جديد.",
+    "empty": {
+      "pending_approval": "لا إضافي بانتظار الاعتماد.",
+      "approved": "لا إضافي معتمد.",
+      "rejected": "لا إضافي مرفوض."
+    },
+    "approved": "اعتُمد إضافي {{name}}.",
+    "rejected": "رُفض الإضافي.",
+    "rejectTitle": "رفض إضافي {{name}}؟",
+    "rejectDescription": "سيرى الموظف السبب."
+  },
+  "me": {
+    "error": "تعذّر التحميل.",
+    "schedule": {
+      "title": "جدولي",
+      "description": "وردياتك خلال {{days}} يومًا القادمة.",
+      "today": "اليوم",
+      "empty": "لا ورديات قادمة.",
+      "notConnected": "جدولك غير متصل بعد",
+      "notConnectedHint": "سيظهر هنا عندما يسمح الخادم للموظفين بقراءة ورديّاتهم."
+    },
+    "attendance": {
+      "title": "حضوري",
+      "description": "بصماتك وطلبات التصحيح.",
+      "tabs": "العرض",
+      "punches": "البصمات",
+      "corrections": "طلبات التصحيح",
+      "ask": "طلب تصحيح",
+      "fix": "تصحيح",
+      "noCorrections": "لم تطلب أي تصحيح."
+    }
+  },
+  "today": {
+    "shift": "{{name}} · {{from}} – {{to}}",
+    "noShift": "لا وردية اليوم",
+    "states": {
+      "out": "خارج الدوام",
+      "in": "في الدوام",
+      "on_break": "في استراحة"
+    },
+    "modes": {
+      "ip": "شبكة الفرع",
+      "gps": "موقعك",
+      "ip_or_gps": "الشبكة أو الموقع",
+      "ip_and_gps": "الشبكة والموقع"
+    },
+    "buttons": {
+      "check_in": "بصمة دخول",
+      "check_out": "بصمة خروج",
+      "break_start": "بدء استراحة",
+      "break_end": "إنهاء الاستراحة"
+    },
+    "done": {
+      "check_in": "سُجّل دخولك الساعة {{time}}.",
+      "check_out": "سُجّل خروجك الساعة {{time}}.",
+      "break_start": "بدأت الاستراحة الساعة {{time}}.",
+      "break_end": "عدت من الاستراحة الساعة {{time}}."
+    },
+    "locating": "جارٍ تحديد موقعك…",
+    "dayDone": "انتهى يومك.",
+    "punches": "بصمات اليوم",
+    "errors": {
+      "locationTitle": "فعّل الموقع",
+      "locationDescription": "هذا الفرع يتحقق من مكانك. اسمح بالموقع لهذا الموقع وجرّب مرة أخرى.",
+      "farTitle": "أنت خارج نطاق الفرع",
+      "farDescription": "أنت على بعد {{distance}} م — والمسموح حتى {{allowed}} م.",
+      "retrySafe": "لم يصل رد. المحاولة مرة أخرى آمنة — لن تُسجّل البصمة مرتين.",
+      "codes": {
+        "LOCATION_REQUIRED": "فعّل الموقع وجرّب مرة أخرى.",
+        "OUTSIDE_BRANCH_NETWORK": "اتصل بشبكة الفرع لتبصم.",
+        "ATTENDANCE_NOT_CONFIGURED": "إعدادات البصمة لفرعك غير جاهزة — أخبر مديرك.",
+        "INVALID_PUNCH_SEQUENCE": "هذه البصمة لا تناسب الآن — تم تحديث الأزرار."
+      }
+    }
+  },
+  "profile": {
+    "last30": "آخر 30 يومًا",
+    "openDaily": "فتح الحضور اليومي",
+    "empty": "لا حضور في آخر 30 يومًا."
+  },
+  "swaps": {
+    "title": "تبديل الورديات",
+    "description": "طلبات التبديل والتغطية بانتظار المدير.",
+    "statusLabel": "الحالة",
+    "allStatuses": "كل الحالات",
+    "empty": "لا توجد طلبات تبديل هنا.",
+    "ask": "طلب تبديل",
+    "accept": "قبول",
+    "accepted": "قبلت طلب {{name}} — انتقل الآن للمدير.",
+    "reject": "رفض",
+    "rejected": "رُفض الطلب.",
+    "rejectTitle": "رفض طلب {{name}}؟",
+    "rejectDescription": "سيرى السبب.",
+    "approve": "اعتماد",
+    "approved": "اعتُمد التبديل — انتقلت الورديات.",
+    "cancel": "إلغاء الطلب",
+    "cancelTitle": "إلغاء هذا الطلب؟",
+    "cancelDescription": "لن يراه زميلك ولا المدير بعد ذلك.",
+    "cancelConfirm": "إلغاء الطلب",
+    "cancelled": "أُلغي الطلب.",
+    "youArePart": "أنت طرف في هذا التبديل — يقرر فيه شخص آخر.",
+    "statuses": {
+      "pending_target_approval": "بانتظار الزميل",
+      "pending_manager_approval": "بانتظار المدير",
+      "approved": "معتمد",
+      "rejected": "مرفوض",
+      "cancelled": "ملغى",
+      "expired": "منتهي"
+    },
+    "kinds": {
+      "cover": "تغطية",
+      "exchange": "تبادل"
+    },
+    "expiring": {
+      "now": "ينتهي في أي لحظة",
+      "hours_zero": "ينتهي الآن",
+      "hours_one": "ينتهي خلال ساعة",
+      "hours_two": "ينتهي خلال ساعتين",
+      "hours_few": "ينتهي خلال {{count}} ساعات",
+      "hours_many": "ينتهي خلال {{count}} ساعة",
+      "hours_other": "ينتهي خلال {{count}} ساعة",
+      "minutes_zero": "ينتهي الآن",
+      "minutes_one": "ينتهي خلال دقيقة",
+      "minutes_two": "ينتهي خلال دقيقتين",
+      "minutes_few": "ينتهي خلال {{count}} دقائق",
+      "minutes_many": "ينتهي خلال {{count}} دقيقة",
+      "minutes_other": "ينتهي خلال {{count}} دقيقة"
+    },
+    "card": {
+      "gives": "{{name}} يعطي",
+      "givesBack": "{{name}} يعطي بالمقابل",
+      "covers": "{{name}} يغطي",
+      "nothingBack": "بدون مقابل"
+    },
+    "mine": {
+      "title": "تبديل الورديات",
+      "description": "اطلب من زميل تغطية ورديتك أو تبادلها.",
+      "waiting": "بانتظار ردّك",
+      "requests": "طلباتي",
+      "none": "لم تطلب أي تبديل.",
+      "history": "طلبات سابقة وصلتك"
+    },
+    "form": {
+      "title": "طلب تبديل هذه الوردية",
+      "kind": "النوع",
+      "coverHint": "زميل يأخذ ورديتك.",
+      "exchangeHint": "تأخذ إحدى وردياته بالمقابل.",
+      "colleague": "الزميل",
+      "colleaguePlaceholder": "اختر زميلًا",
+      "colleaguesNotConnected": "قائمة الزملاء غير متصلة بعد",
+      "colleaguesNotConnectedHint": "ستظهر عندما يسمح الخادم للموظفين برؤية زملاء فرعهم.",
+      "shiftsNotConnected": "ورديات الزميل غير متصلة بعد.",
+      "theirShift": "ورديته",
+      "theirShiftPlaceholder": "اختر ورديته",
+      "noTheirShifts": "لا توجد له ورديات قادمة للتبادل.",
+      "reason": "السبب",
+      "reasonPlaceholder": "مثلًا: موعد طبيب",
+      "flow": "يرد الزميل أولًا ثم المدير. إذا لم يصل رد خلال 48 ساعة ينتهي الطلب.",
+      "submit": "إرسال الطلب",
+      "sent": "أُرسل الطلب لزميلك.",
+      "targetRequired": "اختر زميلًا.",
+      "targetShiftRequired": "اختر ورديته."
+    }
+  },
+  "strip": {
+    "label": "حضور اليوم",
+    "greeting": {
+      "morning": "صباح الخير، {{name}}",
+      "afternoon": "مساء الخير، {{name}}",
+      "evening": "مساء الخير، {{name}}"
+    },
+    "openAccount": "حسابي",
+    "dayDone": "انتهى يومك"
+  }
+}

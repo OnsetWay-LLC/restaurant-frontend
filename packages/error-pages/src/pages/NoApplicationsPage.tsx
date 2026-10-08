@@ -1,3 +1,7 @@
+import type {
+  ReactNode,
+} from "react";
+
 import {
   ErrorPage,
 } from "../components/ErrorPage";
@@ -15,6 +19,7 @@ export function NoApplicationsPage(
   props: ErrorPageBaseProps & {
     onRetry?: () => void;
     onSignOut?: () => void;
+    extraActions?: ReactNode;
   },
 ) {
   return (

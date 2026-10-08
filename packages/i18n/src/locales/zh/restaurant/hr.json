@@ -159,7 +159,10 @@
       "tabs": {
         "overview": "概览",
         "personal": "个人信息",
-        "pay": "薪资与银行"
+        "pay": "薪资与银行",
+        "documents": "证件",
+        "contracts": "合同",
+        "attendance": "考勤记录"
       },
       "terminatedTitle": "已于 {{date}} 离职",
       "terminatedDescription": "档案和记录会保留。",
@@ -176,7 +179,9 @@
       },
       "pay": {
         "title": "薪资与银行",
-        "description": "工资及发放账户。"
+        "description": "工资及发放账户。",
+        "fromContract": "基本工资取自生效中的合同。",
+        "openContracts": "查看合同"
       },
       "yes": "是",
       "no": "否"
@@ -335,6 +340,205 @@
       "empty": "暂无可显示的职位。",
       "expand": "显示 {{title}} 下的职位",
       "collapse": "隐藏 {{title}} 下的职位"
+    }
+  },
+  "documents": {
+    "types": {
+      "national_id": "身份证",
+      "passport": "护照",
+      "residency": "居留许可",
+      "work_permit": "工作许可",
+      "health_certificate": "健康证",
+      "driving_license": "驾驶证",
+      "certificate": "证书",
+      "other": "其他"
+    },
+    "fields": {
+      "type": "类型",
+      "number": "号码",
+      "issueDate": "签发日期",
+      "expiryDate": "到期日期",
+      "notes": "备注",
+      "file": "文件"
+    },
+    "form": {
+      "newTitle": "添加证件",
+      "editTitle": "编辑证件",
+      "attachTitle": "附加文件",
+      "replaceTitle": "替换文件",
+      "description": "护照、居留、工作许可……附扫描件。",
+      "create": "添加证件",
+      "save": "保存",
+      "uploadFile": "上传文件",
+      "created": "已添加{{type}}。",
+      "updated": "已保存{{type}}。",
+      "fileSaved": "已为{{type}}上传文件。",
+      "replaceHint": "将替换 {{name}}。",
+      "drop": "将文件拖到此处或选择文件",
+      "fileHint": "PDF、JPG 或 PNG · 最大 10 MB",
+      "removeFile": "移除文件",
+      "expiryHint": "不会过期则留空。",
+      "fileType": "仅限 PDF、JPG 或 PNG 文件。",
+      "fileTooLarge": "文件超过 10 MB。",
+      "fileRequired": "请选择文件。",
+      "dateInvalid": "请输入有效日期。",
+      "expiryBeforeIssue": "到期日期不能早于签发日期。"
+    },
+    "expiry": {
+      "valid": "有效",
+      "today": "今天到期",
+      "inDays_other": "{{count}} 天后到期",
+      "expiredToday": "今天已到期",
+      "expiredAgo_other": "已过期 {{count}} 天"
+    },
+    "preview": {
+      "close": "关闭",
+      "error": "无法打开文件。",
+      "retry": "重试",
+      "noPreview": "此文件无法在此显示，请下载后打开。",
+      "download": "下载"
+    },
+    "actions": {
+      "for": "{{type}}的操作",
+      "edit": "编辑信息",
+      "attachFile": "附加文件",
+      "replaceFile": "替换文件",
+      "archive": "归档"
+    },
+    "archive": {
+      "title": "归档{{type}}？",
+      "description": "仍保留在记录中，但不再出现在提醒里，也不能再修改。",
+      "cancel": "取消",
+      "confirm": "归档",
+      "success": "证件已归档。"
+    },
+    "showArchived": "显示已归档",
+    "add": "添加证件",
+    "error": "无法加载证件。",
+    "retry": "重试",
+    "empty": {
+      "title": "还没有证件",
+      "description": "添加身份证、护照或许可证及其到期日期，以便及时提醒。"
+    },
+    "archived": "已归档",
+    "noExpiry": "长期有效",
+    "view": "查看文件",
+    "noFile": "未附文件"
+  },
+  "contracts": {
+    "types": {
+      "permanent": "无固定期限",
+      "fixed_term": "固定期限",
+      "probation": "试用期",
+      "part_time": "兼职"
+    },
+    "typeHints": {
+      "permanent": "没有结束日期。",
+      "fixed_term": "在指定日期结束。",
+      "probation": "有结束日期的试用期。",
+      "part_time": "结束日期可选。"
+    },
+    "fields": {
+      "type": "合同类型",
+      "startDate": "开始日期",
+      "endDate": "结束日期",
+      "baseSalary": "基本工资",
+      "allowances": "津贴",
+      "notes": "备注"
+    },
+    "form": {
+      "newTitle": "新合同",
+      "renewTitle": "续签合同",
+      "description": "{{name}}的劳动合同。",
+      "renewDescription": "接续当前合同的{{name}}新合同。未修改的内容将沿用。",
+      "create": "添加合同",
+      "renew": "续签",
+      "created": "已为{{name}}添加合同。",
+      "renewed": "已为{{name}}续签合同。",
+      "endOptional": "兼职可不填。",
+      "salaryHint": "按月，单位 {{currency}}。",
+      "allowancesHint": "住房、交通……最多 {{max}} 项。",
+      "allowanceNameLabel": "第 {{number}} 项津贴名称",
+      "allowanceNamePlaceholder": "例如：住房",
+      "allowanceAmountLabel": "第 {{number}} 项津贴金额",
+      "removeAllowance": "删除第 {{number}} 项津贴",
+      "addAllowance": "添加津贴",
+      "allowancesTotal": "合计：",
+      "salaryCopied": "生效合同的工资会同步到员工档案。",
+      "tooManyAllowances": "最多 20 项津贴。",
+      "startRequired": "请选择开始日期。",
+      "startBeforeHire": "合同开始日期不能早于入职日期。",
+      "startAfterOld": "续签必须在当前合同结束后开始。",
+      "mustStartAfter": "必须晚于 {{date}} 开始。",
+      "endRequired": "请选择结束日期。",
+      "endBeforeStart": "结束日期必须晚于开始日期。",
+      "allowanceName": "请输入名称。",
+      "allowanceDuplicate": "该名称已被使用。"
+    },
+    "terminate": {
+      "title": "提前终止合同",
+      "description": "合同期为 {{from}} – {{to}}，所选日期须在此期间内。",
+      "date": "最后一天",
+      "reason": "原因",
+      "confirm": "终止合同",
+      "success": "合同已终止。",
+      "reasonRequired": "请填写原因。",
+      "dateOutside": "请选择合同期内的日期。",
+      "employmentNote": "这不会结束雇佣关系。如需离职，请在档案中使用“办理离职”。"
+    },
+    "openEnded": "无结束日期",
+    "error": "无法加载合同。",
+    "retry": "重试",
+    "actions": {
+      "renew": "续签",
+      "terminate": "提前终止"
+    },
+    "status": {
+      "active": "生效中",
+      "expired": "已到期",
+      "terminated": "已提前终止"
+    },
+    "daysLeft_other": "剩余 {{count}} 天",
+    "gross": "每月总额",
+    "noActive": {
+      "title": "没有生效中的合同",
+      "description": "上一份合同已结束。请续签或添加新合同。"
+    },
+    "empty": {
+      "title": "还没有合同",
+      "description": "添加劳动合同及其工资和津贴。"
+    },
+    "add": "新合同",
+    "oneActive": "每位员工同一时间只有一份生效合同——如需更改，请续签或终止当前合同。",
+    "history": "以往合同",
+    "endedOn": "于 {{date}} 终止 · {{reason}}",
+    "renewedBy": "已续签——下一份合同于 {{date}} 开始",
+    "endBadge": {
+      "notRenewed": "已结束，未续签",
+      "today": "今天结束",
+      "inDays_other": "{{count}} 天后结束"
+    }
+  },
+  "alerts": {
+    "title": "人事提醒",
+    "description": "即将到期的证件和合同。",
+    "tabsLabel": "提醒类型",
+    "documents": "证件",
+    "contracts": "合同",
+    "within": "到期范围",
+    "withinDays_other": "{{count}} 天内",
+    "branch": "门店",
+    "allBranches": "所有门店",
+    "showExpired": "显示已过期",
+    "empty": {
+      "documents": {
+        "title": "没有即将到期的证件",
+        "description": "所选期间内没有到期项。"
+      },
+      "contracts": {
+        "title": "没有即将结束的合同",
+        "description": "所选期间内没有合同结束。"
+      }
     }
   }
 }

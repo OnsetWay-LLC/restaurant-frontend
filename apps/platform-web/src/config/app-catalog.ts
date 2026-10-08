@@ -37,3 +37,12 @@ export const APP_CATALOG: readonly AppCatalogItem[] = [
     icon: ChefHat,
   },
 ];
+
+/*
+ * Every "Apps" button lands here: ?stay=1 keeps
+ * the user on the apps page even with one app
+ * (no bounce back into it).
+ */
+export const APPS_HOME_HREF = "/apps?stay=1";
+
+export const ACCOUNT_HREF = "/account";

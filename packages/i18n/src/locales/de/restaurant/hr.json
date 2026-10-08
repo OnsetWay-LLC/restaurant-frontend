@@ -159,7 +159,10 @@
       "tabs": {
         "overview": "Übersicht",
         "personal": "Persönlich",
-        "pay": "Gehalt & Bank"
+        "pay": "Gehalt & Bank",
+        "documents": "Dokumente",
+        "contracts": "Verträge",
+        "attendance": "Anwesenheit"
       },
       "terminatedTitle": "Ausgeschieden am {{date}}",
       "terminatedDescription": "Akte und Verlauf bleiben erhalten.",
@@ -176,7 +179,9 @@
       },
       "pay": {
         "title": "Gehalt & Bank",
-        "description": "Gehalt und Auszahlungskonto."
+        "description": "Gehalt und Auszahlungskonto.",
+        "fromContract": "Das Grundgehalt kommt aus dem aktiven Vertrag.",
+        "openContracts": "Verträge öffnen"
       },
       "yes": "Ja",
       "no": "Nein"
@@ -337,6 +342,210 @@
       "empty": "Keine Positionen anzuzeigen.",
       "expand": "Positionen unter {{title}} zeigen",
       "collapse": "Positionen unter {{title}} ausblenden"
+    }
+  },
+  "documents": {
+    "types": {
+      "national_id": "Personalausweis",
+      "passport": "Reisepass",
+      "residency": "Aufenthaltstitel",
+      "work_permit": "Arbeitserlaubnis",
+      "health_certificate": "Gesundheitszeugnis",
+      "driving_license": "Führerschein",
+      "certificate": "Zertifikat",
+      "other": "Sonstiges"
+    },
+    "fields": {
+      "type": "Art",
+      "number": "Nummer",
+      "issueDate": "Ausgestellt am",
+      "expiryDate": "Gültig bis",
+      "notes": "Notizen",
+      "file": "Datei"
+    },
+    "form": {
+      "newTitle": "Dokument hinzufügen",
+      "editTitle": "Dokument bearbeiten",
+      "attachTitle": "Datei anhängen",
+      "replaceTitle": "Datei ersetzen",
+      "description": "Reisepass, Aufenthaltstitel, Arbeitserlaubnis … mit Scan.",
+      "create": "Dokument hinzufügen",
+      "save": "Speichern",
+      "uploadFile": "Datei hochladen",
+      "created": "{{type}} hinzugefügt.",
+      "updated": "{{type}} gespeichert.",
+      "fileSaved": "Datei für {{type}} hochgeladen.",
+      "replaceHint": "Ersetzt {{name}}.",
+      "drop": "Datei hierher ziehen oder auswählen",
+      "fileHint": "PDF, JPG oder PNG · bis 10 MB",
+      "removeFile": "Datei entfernen",
+      "expiryHint": "Leer lassen, wenn es nie abläuft.",
+      "fileType": "Nur PDF-, JPG- oder PNG-Dateien.",
+      "fileTooLarge": "Die Datei ist größer als 10 MB.",
+      "fileRequired": "Wähle eine Datei.",
+      "dateInvalid": "Gib ein gültiges Datum ein.",
+      "expiryBeforeIssue": "Das Ablaufdatum darf nicht vor dem Ausstellungsdatum liegen."
+    },
+    "expiry": {
+      "valid": "Gültig",
+      "today": "Läuft heute ab",
+      "inDays_one": "Läuft in {{count}} Tag ab",
+      "inDays_other": "Läuft in {{count}} Tagen ab",
+      "expiredToday": "Heute abgelaufen",
+      "expiredAgo_one": "Vor {{count}} Tag abgelaufen",
+      "expiredAgo_other": "Vor {{count}} Tagen abgelaufen"
+    },
+    "preview": {
+      "close": "Schließen",
+      "error": "Die Datei konnte nicht geöffnet werden.",
+      "retry": "Erneut versuchen",
+      "noPreview": "Diese Datei kann hier nicht angezeigt werden. Lade sie herunter.",
+      "download": "Herunterladen"
+    },
+    "actions": {
+      "for": "Aktionen für {{type}}",
+      "edit": "Angaben bearbeiten",
+      "attachFile": "Datei anhängen",
+      "replaceFile": "Datei ersetzen",
+      "archive": "Archivieren"
+    },
+    "archive": {
+      "title": "{{type}} archivieren?",
+      "description": "Es bleibt in der Akte, verlässt aber die Hinweise und kann nicht mehr geändert werden.",
+      "cancel": "Abbrechen",
+      "confirm": "Archivieren",
+      "success": "Dokument archiviert."
+    },
+    "showArchived": "Archivierte zeigen",
+    "add": "Dokument hinzufügen",
+    "error": "Dokumente konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "empty": {
+      "title": "Noch keine Dokumente",
+      "description": "Füge Ausweis, Pass oder Genehmigungen mit Ablaufdatum hinzu, um rechtzeitig erinnert zu werden."
+    },
+    "archived": "Archiviert",
+    "noExpiry": "Läuft nicht ab",
+    "view": "Datei ansehen",
+    "noFile": "Keine Datei angehängt"
+  },
+  "contracts": {
+    "types": {
+      "permanent": "Unbefristet",
+      "fixed_term": "Befristet",
+      "probation": "Probezeit",
+      "part_time": "Teilzeit"
+    },
+    "typeHints": {
+      "permanent": "Kein Enddatum.",
+      "fixed_term": "Endet an einem festen Datum.",
+      "probation": "Eine Probezeit mit Enddatum.",
+      "part_time": "Enddatum optional."
+    },
+    "fields": {
+      "type": "Vertragsart",
+      "startDate": "Beginnt am",
+      "endDate": "Endet am",
+      "baseSalary": "Grundgehalt",
+      "allowances": "Zulagen",
+      "notes": "Notizen"
+    },
+    "form": {
+      "newTitle": "Neuer Vertrag",
+      "renewTitle": "Vertrag verlängern",
+      "description": "Der Arbeitsvertrag von {{name}}.",
+      "renewDescription": "Ein neuer Vertrag für {{name}} im Anschluss an den aktuellen. Was du so lässt, wird übernommen.",
+      "create": "Vertrag hinzufügen",
+      "renew": "Verlängern",
+      "created": "Vertrag für {{name}} hinzugefügt.",
+      "renewed": "Vertrag für {{name}} verlängert.",
+      "endOptional": "Bei Teilzeit optional.",
+      "salaryHint": "Monatlich, in {{currency}}.",
+      "allowancesHint": "Wohnung, Fahrt … bis zu {{max}}.",
+      "allowanceNameLabel": "Name der Zulage {{number}}",
+      "allowanceNamePlaceholder": "z. B. Wohnung",
+      "allowanceAmountLabel": "Betrag der Zulage {{number}}",
+      "removeAllowance": "Zulage {{number}} entfernen",
+      "addAllowance": "Zulage hinzufügen",
+      "allowancesTotal": "Summe:",
+      "salaryCopied": "Das Gehalt des aktiven Vertrags wird in die Personalakte übernommen.",
+      "tooManyAllowances": "Höchstens 20 Zulagen.",
+      "startRequired": "Wähle den Beginn.",
+      "startBeforeHire": "Der Vertrag kann nicht vor dem Eintrittsdatum beginnen.",
+      "startAfterOld": "Die Verlängerung muss nach dem Ende des aktuellen Vertrags beginnen.",
+      "mustStartAfter": "Muss nach dem {{date}} beginnen.",
+      "endRequired": "Wähle das Enddatum.",
+      "endBeforeStart": "Das Ende muss nach dem Beginn liegen.",
+      "allowanceName": "Gib einen Namen ein.",
+      "allowanceDuplicate": "Dieser Name wird schon verwendet."
+    },
+    "terminate": {
+      "title": "Vertrag vorzeitig beenden",
+      "description": "Der Vertrag läuft {{from}} – {{to}}. Der Tag muss darin liegen.",
+      "date": "Letzter Tag",
+      "reason": "Grund",
+      "confirm": "Vertrag beenden",
+      "success": "Vertrag beendet.",
+      "reasonRequired": "Gib den Grund an.",
+      "dateOutside": "Wähle einen Tag innerhalb des Vertrags.",
+      "employmentNote": "Das beendet nicht das Arbeitsverhältnis. Dafür „Beschäftigung beenden“ im Profil nutzen."
+    },
+    "openEnded": "ohne Enddatum",
+    "error": "Verträge konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "actions": {
+      "renew": "Verlängern",
+      "terminate": "Vorzeitig beenden"
+    },
+    "status": {
+      "active": "Aktiv",
+      "expired": "Abgelaufen",
+      "terminated": "Vorzeitig beendet"
+    },
+    "daysLeft_one": "Noch {{count}} Tag",
+    "daysLeft_other": "Noch {{count}} Tage",
+    "gross": "Brutto monatlich",
+    "noActive": {
+      "title": "Kein aktiver Vertrag",
+      "description": "Der letzte Vertrag ist beendet. Verlängere ihn oder lege einen neuen an."
+    },
+    "empty": {
+      "title": "Noch keine Verträge",
+      "description": "Füge den Arbeitsvertrag mit Gehalt und Zulagen hinzu."
+    },
+    "add": "Neuer Vertrag",
+    "oneActive": "Pro Person gibt es nur einen aktiven Vertrag – verlängere oder beende ihn, um etwas zu ändern.",
+    "history": "Frühere Verträge",
+    "endedOn": "Beendet am {{date}} · {{reason}}",
+    "renewedBy": "Verlängert – der nächste Vertrag beginnt am {{date}}",
+    "endBadge": {
+      "notRenewed": "Beendet, nicht verlängert",
+      "today": "Endet heute",
+      "inDays_one": "Endet in {{count}} Tag",
+      "inDays_other": "Endet in {{count}} Tagen"
+    }
+  },
+  "alerts": {
+    "title": "HR-Hinweise",
+    "description": "Dokumente und Verträge, die bald ablaufen.",
+    "tabsLabel": "Art des Hinweises",
+    "documents": "Dokumente",
+    "contracts": "Verträge",
+    "within": "Läuft ab innerhalb von",
+    "withinDays_one": "{{count}} Tag",
+    "withinDays_other": "{{count}} Tagen",
+    "branch": "Filiale",
+    "allBranches": "Alle Filialen",
+    "showExpired": "Abgelaufene zeigen",
+    "empty": {
+      "documents": {
+        "title": "Keine ablaufenden Dokumente",
+        "description": "Im gewählten Zeitraum läuft nichts ab."
+      },
+      "contracts": {
+        "title": "Keine endenden Verträge",
+        "description": "Im gewählten Zeitraum endet kein Vertrag."
+      }
     }
   }
 }

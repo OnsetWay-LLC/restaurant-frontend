@@ -1,0 +1,501 @@
+{
+  "filters": {
+    "branch": "Filial",
+    "allBranches": "Todas as filiais",
+    "from": "De",
+    "to": "Até"
+  },
+  "units": {
+    "minutes": "min",
+    "meters": "m"
+  },
+  "directions": {
+    "check_in": "Entrada",
+    "check_out": "Saída",
+    "break_start": "Pausa",
+    "break_end": "Regresso da pausa"
+  },
+  "decisions": {
+    "pending_approval": "Pendente",
+    "approved": "Aprovado",
+    "rejected": "Rejeitado"
+  },
+  "flags": {
+    "absent": "Ausente",
+    "missing_check_out": "Sem saída",
+    "break_auto_closed": "Pausa fechada sozinha",
+    "unpaired_punch": "Picagens fora de ordem"
+  },
+  "dayTypes": {
+    "normal_day": "Dia útil",
+    "weekly_off": "Folga semanal",
+    "public_holiday": "Feriado"
+  },
+  "reject": {
+    "reason": "Motivo",
+    "cancel": "Cancelar",
+    "confirm": "Rejeitar"
+  },
+  "settings": {
+    "title": "Definições de assiduidade",
+    "description": "Como se pica em cada filial, regras do dia e horas extra.",
+    "notConfigured": {
+      "title": "A picagem está desligada nesta filial",
+      "description": "Ninguém pode picar aqui até estas definições serem guardadas pela primeira vez."
+    },
+    "mode": {
+      "title": "Como se pica",
+      "description": "O que prova que o funcionário está na filial."
+    },
+    "modes": {
+      "ip": {
+        "title": "Rede da filial",
+        "description": "Só pela internet da filial."
+      },
+      "gps": {
+        "title": "Localização",
+        "description": "Dentro da área da filial (localização do telemóvel)."
+      },
+      "ip_or_gps": {
+        "title": "Rede ou localização",
+        "description": "Basta uma."
+      },
+      "ip_and_gps": {
+        "title": "Rede e localização",
+        "description": "São precisas as duas (mais rigoroso)."
+      }
+    },
+    "network": {
+      "title": "Rede da filial",
+      "description": "O endereço de internet público da filial, ou um intervalo.",
+      "ipLabel": "Endereço {{number}}",
+      "remove": "Remover endereço {{number}}",
+      "add": "Adicionar endereço",
+      "hint": "ex. 212.34.10.5 ou 212.34.10.0/24. Pergunte ao seu fornecedor se não tiver a certeza."
+    },
+    "location": {
+      "title": "Localização da filial",
+      "description": "O centro da filial e até que distância a picagem é aceite.",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "useMine": "Usar a minha localização",
+      "locating": "A localizar…",
+      "useMineHint": "Faça isto dentro da filial e confirme no mapa.",
+      "openMap": "Ver no mapa",
+      "found": "Localização definida (precisão de cerca de {{accuracy}} m).",
+      "denied": "Localização não permitida. Permita-a no navegador ou escreva os números.",
+      "unsupported": "Este dispositivo não partilha a localização.",
+      "radius": "Raio",
+      "radiusHint": "De 10 a 5000 m à volta do centro.",
+      "accuracy": "Margem de precisão",
+      "accuracyHint": "Metros extra para o erro do GPS.",
+      "total": "Picagem aceite até {{meters}} m do centro."
+    },
+    "day": {
+      "title": "Dia de trabalho",
+      "description": "Minutos de tolerância e o tempo exigido por omissão.",
+      "lateGrace": "Tolerância de atraso",
+      "earlyGrace": "Tolerância de saída antecipada",
+      "standard": "Tempo exigido por omissão",
+      "graceHint": "O atraso só conta depois da tolerância — e então por inteiro. Um modelo de turno pode ter a sua."
+    },
+    "weeklyOff": {
+      "title": "Folgas semanais",
+      "description": "Trabalhar nestes dias sem turno conta como folga semanal."
+    },
+    "overtime": {
+      "title": "Horas extra",
+      "description": "Quando o tempo a mais passa a hora extra e como conta.",
+      "threshold": "Tempo extra mínimo",
+      "normal": "Dia útil",
+      "weeklyOff": "Folga semanal",
+      "holiday": "Feriado",
+      "hint": "As horas extra esperam a aprovação de um responsável."
+    },
+    "errors": {
+      "ipsRequired": "Adicione pelo menos um endereço.",
+      "ipInvalid": "IP ou intervalo inválido.",
+      "latInvalid": "Latitude entre -90 e 90.",
+      "lngInvalid": "Longitude entre -180 e 180.",
+      "radiusInvalid": "Entre 10 e 5000 m.",
+      "accuracyInvalid": "Até 500 m.",
+      "minutesInvalid": "Minutos inteiros até 240.",
+      "standardInvalid": "Entre 1 e 1440 minutos.",
+      "multiplierInvalid": "1 ou mais, até 2 casas decimais."
+    },
+    "save": "Guardar definições",
+    "saving": "A guardar…",
+    "saved": "Definições guardadas.",
+    "lastSaved": "Guardado em {{date}}",
+    "neverSaved": "Ainda não guardado"
+  },
+  "templates": {
+    "title": "Modelos de turno",
+    "description": "Turnos reutilizáveis: horário, dias, pausa e tolerância.",
+    "new": "Novo modelo",
+    "edit": "Editar",
+    "showStopped": "Mostrar parados",
+    "stopped": "Parado",
+    "night": "Turno da noite",
+    "summary": "{{hours}} exigidas · pausa {{breakMinutes}} min ({{breakType}})",
+    "ownGrace": "tolerância própria {{minutes}} min",
+    "empty": {
+      "title": "Ainda não há modelos",
+      "description": "Adicione modelos como Manhã ou Tarde e distribua-os na escala."
+    },
+    "breakTypes": {
+      "unpaid": "Não paga",
+      "paid": "Paga"
+    },
+    "breakHints": {
+      "unpaid": "Toda a pausa é descontada.",
+      "paid": "Só se desconta o que passa do limite."
+    },
+    "fields": {
+      "name": "Nome",
+      "start": "Começa",
+      "end": "Termina",
+      "days": "Dias",
+      "breakType": "Pausa",
+      "breakMax": "Limite da pausa (min)",
+      "standard": "Tempo exigido (min)",
+      "lateGrace": "Tolerância de atraso (min)",
+      "earlyGrace": "Tolerância de saída (min)",
+      "active": "Ativo"
+    },
+    "form": {
+      "newTitle": "Novo modelo de turno",
+      "editTitle": "Editar modelo de turno",
+      "description": "Um turno para dar a vários funcionários.",
+      "create": "Adicionar modelo",
+      "save": "Guardar",
+      "created": "Modelo «{{name}}» adicionado.",
+      "updated": "Modelo «{{name}}» guardado.",
+      "namePlaceholder": "ex. Manhã",
+      "length": "Duração: {{length}}.",
+      "overnight": "Turno da noite: termina no dia seguinte ({{length}}).",
+      "standardHint": "Vazio = {{hours}} (duração menos pausa não paga).",
+      "graceHint": "Vazio = a da filial.",
+      "activeHint": "Modelos parados não podem ser distribuídos.",
+      "editNote": "As alterações só valem para turnos novos; os já dados ficam iguais.",
+      "branchRequired": "Escolha uma filial.",
+      "nameRequired": "Introduza um nome.",
+      "tooLong": "Demasiado longo.",
+      "timeInvalid": "Introduza uma hora como 08:00.",
+      "sameTimes": "O início e o fim não podem ser iguais.",
+      "daysRequired": "Escolha pelo menos um dia.",
+      "standardInvalid": "Entre 1 minuto e a duração do turno."
+    }
+  },
+  "schedule": {
+    "title": "Escala de turnos",
+    "description": "Quem trabalha e quando, semana a semana.",
+    "previousWeek": "Semana anterior",
+    "nextWeek": "Semana seguinte",
+    "thisWeek": "Esta semana",
+    "noTemplates": "Esta filial não tem modelos de turno ativos.",
+    "toTemplates": "Modelos de turno",
+    "error": "Não foi possível carregar a escala.",
+    "retry": "Tentar novamente",
+    "empty": {
+      "title": "Ninguém para escalar",
+      "description": "Não há funcionários ativos nem turnos nesta filial esta semana."
+    },
+    "fields": {
+      "employee": "Funcionário",
+      "employees": "Funcionários",
+      "template": "Turno",
+      "templatePlaceholder": "Escolha um turno"
+    },
+    "assign": {
+      "label": "Dar um turno a {{name}} em {{day}}",
+      "title": "Dar um turno",
+      "description": "{{name}} · {{day}}",
+      "submit": "Dar turno",
+      "done": "Turno dado a {{name}}.",
+      "notUsualDay": "não é um dos seus dias"
+    },
+    "remove": {
+      "label": "Remover o turno de {{name}}",
+      "title": "Remover este turno?",
+      "description": "{{shift}} de {{name}} em {{day}}.",
+      "confirm": "Remover",
+      "done": "Turno removido."
+    },
+    "bulk": {
+      "open": "Distribuir em bloco",
+      "title": "Distribuir turnos em bloco",
+      "description": "Um turno a vários funcionários num período (até {{max}} dias), só nos dias do turno.",
+      "submit_one": "Dar {{count}} turno",
+      "submit_other": "Dar {{count}} turnos",
+      "selectAll": "Todos",
+      "estimate_one": "Será criado até {{count}} turno.",
+      "estimate_other": "Serão criados até {{count}} turnos.",
+      "estimateHint": "Os dias em conflito são saltados e listados.",
+      "resultTitle": "Turnos distribuídos",
+      "created_one": "{{count}} turno criado.",
+      "created_other": "{{count}} turnos criados.",
+      "skipped_one": "{{count}} saltado — veja o motivo abaixo.",
+      "skipped_other": "{{count}} saltados — veja os motivos abaixo.",
+      "done": "Concluído",
+      "employeesRequired": "Escolha pelo menos um funcionário.",
+      "templateRequired": "Escolha um turno.",
+      "fromRequired": "Escolha o primeiro dia.",
+      "toRequired": "Escolha o último dia.",
+      "toBeforeFrom": "O último dia é antes do primeiro.",
+      "tooLong": "Até 62 dias."
+    }
+  },
+  "daily": {
+    "title": "Assiduidade diária",
+    "description": "O dia de cada funcionário: entrada, saída, líquido, atrasos e horas extra.",
+    "needsReview": "A rever",
+    "empty": {
+      "title": "Sem assiduidade neste período",
+      "description": "Os dias aparecem quando os turnos começam ou chegam picagens."
+    },
+    "planned": "Turno {{from}} – {{to}}",
+    "noShift": "Sem turno",
+    "actual": "Entrada {{from}} · Saída {{to}}",
+    "net": "Líquido",
+    "late": "Atraso",
+    "earlyLeave": "Saída antecipada",
+    "overtime": "Horas extra",
+    "recompute": {
+      "open": "Recalcular",
+      "title": "Recalcular assiduidade",
+      "description": "Refazer os totais diários a partir das picagens (até {{max}} dias) — ex. antes da folha mensal.",
+      "submit": "Recalcular",
+      "done_one": "{{count}} dia recalculado.",
+      "done_other": "{{count}} dias recalculados."
+    }
+  },
+  "punches": {
+    "title": "Picagens",
+    "description": "Cada picagem e como foi verificada.",
+    "empty": {
+      "title": "Sem picagens",
+      "description": "Nada neste período."
+    },
+    "how": {
+      "ip": "Rede da filial",
+      "gps": "Localização",
+      "gpsDistance": "Localização · {{meters}} m",
+      "both": "Rede + localização",
+      "correction": "Correção"
+    },
+    "voided": "Substituída"
+  },
+  "corrections": {
+    "title": "Pedidos de correção",
+    "description": "Picagens em falta ou erradas a corrigir.",
+    "statusLabel": "Estado",
+    "empty": {
+      "pending_approval": "Nada pendente.",
+      "approved": "Sem pedidos aprovados.",
+      "rejected": "Sem pedidos rejeitados."
+    },
+    "add": "Adicionar uma picagem em falta:",
+    "replace": "Substituir uma picagem por:",
+    "approve": "Aprovar",
+    "reject": "Rejeitar",
+    "approved": "Aprovado para {{name}}.",
+    "rejected": "Pedido rejeitado.",
+    "rejectTitle": "Rejeitar o pedido de {{name}}?",
+    "rejectDescription": "Verá o seu motivo.",
+    "rejectedBecause": "Rejeitado: {{reason}}",
+    "yours": "É o seu próprio pedido — decide outra pessoa.",
+    "form": {
+      "title": "Pedir uma correção",
+      "description": "As picagens não se editam: um responsável aprova e é adicionada a correta.",
+      "day": "Dia",
+      "dayHint": "Até {{days}} dias atrás.",
+      "which": "O que corrigir",
+      "missing": "Uma picagem em falta",
+      "replaceOption": "Substituir {{direction}} das {{time}}",
+      "direction": "Picagem",
+      "time": "Hora correta",
+      "nextDay": "Manhã seguinte",
+      "nextDayHint": "Para um turno da noite que acabou depois da meia-noite.",
+      "reason": "Motivo",
+      "reasonPlaceholder": "ex. Esqueci-me de picar a saída",
+      "note": "O seu responsável é avisado. Acompanhe em A minha assiduidade.",
+      "submit": "Enviar pedido",
+      "sent": "Pedido enviado.",
+      "dayRequired": "Escolha o dia.",
+      "dayFuture": "Esse dia ainda não chegou.",
+      "dayTooOld": "Demasiado antigo (mais de 7 dias).",
+      "reasonRequired": "Escreva o motivo.",
+      "tooLong": "Demasiado longo."
+    }
+  },
+  "overtime": {
+    "title": "Horas extra",
+    "description": "Tempo a mais à espera de aprovação.",
+    "note": "Se uma correção alterar horas extra aprovadas, voltam aqui para nova aprovação.",
+    "empty": {
+      "pending_approval": "Sem horas extra pendentes.",
+      "approved": "Sem horas extra aprovadas.",
+      "rejected": "Sem horas extra rejeitadas."
+    },
+    "approved": "Horas extra aprovadas para {{name}}.",
+    "rejected": "Horas extra rejeitadas.",
+    "rejectTitle": "Rejeitar as horas extra de {{name}}?",
+    "rejectDescription": "Verá o seu motivo."
+  },
+  "me": {
+    "error": "Não foi possível carregar.",
+    "schedule": {
+      "title": "A minha escala",
+      "description": "Os seus turnos dos próximos {{days}} dias.",
+      "today": "Hoje",
+      "empty": "Sem turnos próximos.",
+      "notConnected": "A sua escala ainda não está ligada",
+      "notConnectedHint": "Aparece aqui quando o servidor deixar o pessoal ver os próprios turnos."
+    },
+    "attendance": {
+      "title": "A minha assiduidade",
+      "description": "As suas picagens e pedidos de correção.",
+      "tabs": "Vista",
+      "punches": "Picagens",
+      "corrections": "Pedidos de correção",
+      "ask": "Pedir uma correção",
+      "fix": "Corrigir",
+      "noCorrections": "Não pediu correções."
+    }
+  },
+  "today": {
+    "shift": "{{name}} · {{from}} – {{to}}",
+    "noShift": "Hoje sem turno",
+    "states": {
+      "out": "Fora de serviço",
+      "in": "A trabalhar",
+      "on_break": "Em pausa"
+    },
+    "modes": {
+      "ip": "Rede da filial",
+      "gps": "A sua localização",
+      "ip_or_gps": "Rede ou localização",
+      "ip_and_gps": "Rede e localização"
+    },
+    "buttons": {
+      "check_in": "Picar entrada",
+      "check_out": "Picar saída",
+      "break_start": "Iniciar pausa",
+      "break_end": "Terminar pausa"
+    },
+    "done": {
+      "check_in": "Entrada picada às {{time}}.",
+      "check_out": "Saída picada às {{time}}.",
+      "break_start": "Pausa iniciada às {{time}}.",
+      "break_end": "Regresso da pausa às {{time}}."
+    },
+    "locating": "A obter a sua localização…",
+    "dayDone": "Por hoje terminou.",
+    "punches": "Picagens de hoje",
+    "errors": {
+      "locationTitle": "Ative a localização",
+      "locationDescription": "Esta filial verifica onde está. Permita a localização e tente novamente.",
+      "farTitle": "Está fora da área da filial",
+      "farDescription": "Está a {{distance}} m — o máximo são {{allowed}} m.",
+      "retrySafe": "Não chegou resposta. Tentar de novo é seguro — não pica duas vezes.",
+      "codes": {
+        "LOCATION_REQUIRED": "Ative a localização e tente novamente.",
+        "OUTSIDE_BRANCH_NETWORK": "Ligue-se à rede da filial para picar.",
+        "ATTENDANCE_NOT_CONFIGURED": "A picagem da sua filial ainda não está configurada — avise o responsável.",
+        "INVALID_PUNCH_SEQUENCE": "Essa picagem não se aplica agora — os botões foram atualizados."
+      }
+    }
+  },
+  "profile": {
+    "last30": "Últimos 30 dias",
+    "openDaily": "Abrir assiduidade diária",
+    "empty": "Sem assiduidade nos últimos 30 dias."
+  },
+  "swaps": {
+    "title": "Trocas de turno",
+    "description": "Pedidos de troca e cobertura à espera do responsável.",
+    "statusLabel": "Estado",
+    "allStatuses": "Todos os estados",
+    "empty": "Não há pedidos de troca aqui.",
+    "ask": "Pedir troca",
+    "accept": "Aceitar",
+    "accepted": "Aceitou o pedido de {{name}} — segue agora para o responsável.",
+    "reject": "Rejeitar",
+    "rejected": "Pedido rejeitado.",
+    "rejectTitle": "Rejeitar o pedido de {{name}}?",
+    "rejectDescription": "Verá o seu motivo.",
+    "approve": "Aprovar",
+    "approved": "Troca aprovada — os turnos foram movidos.",
+    "cancel": "Cancelar pedido",
+    "cancelTitle": "Cancelar este pedido?",
+    "cancelDescription": "O colega e o responsável deixam de o ver.",
+    "cancelConfirm": "Cancelar pedido",
+    "cancelled": "Pedido cancelado.",
+    "youArePart": "Faz parte desta troca — decide outra pessoa.",
+    "statuses": {
+      "pending_target_approval": "À espera do colega",
+      "pending_manager_approval": "À espera do responsável",
+      "approved": "Aprovado",
+      "rejected": "Rejeitado",
+      "cancelled": "Cancelado",
+      "expired": "Expirado"
+    },
+    "kinds": {
+      "cover": "Cobertura",
+      "exchange": "Troca"
+    },
+    "expiring": {
+      "now": "Expira a qualquer momento",
+      "hours_one": "Expira em {{count}} hora",
+      "hours_other": "Expira em {{count}} horas",
+      "minutes_one": "Expira em {{count}} minuto",
+      "minutes_other": "Expira em {{count}} minutos"
+    },
+    "card": {
+      "gives": "{{name}} cede",
+      "givesBack": "{{name}} cede em troca",
+      "covers": "{{name}} cobre",
+      "nothingBack": "Nada em troca"
+    },
+    "mine": {
+      "title": "Trocas de turno",
+      "description": "Peça a um colega para cobrir ou trocar um turno.",
+      "waiting": "À espera da sua resposta",
+      "requests": "Os meus pedidos",
+      "none": "Não pediu nenhuma troca.",
+      "history": "Pedidos anteriores recebidos"
+    },
+    "form": {
+      "title": "Pedir troca deste turno",
+      "kind": "Tipo",
+      "coverHint": "Um colega fica com este turno.",
+      "exchangeHint": "Fica com um dos turnos dele em troca.",
+      "colleague": "Colega",
+      "colleaguePlaceholder": "Escolha um colega",
+      "colleaguesNotConnected": "A lista de colegas ainda não está ligada",
+      "colleaguesNotConnectedHint": "Aparece quando o servidor deixar o pessoal ver os colegas da filial.",
+      "shiftsNotConnected": "Os turnos dele ainda não estão ligados.",
+      "theirShift": "O turno dele",
+      "theirShiftPlaceholder": "Escolha o turno dele",
+      "noTheirShifts": "Não tem turnos próximos para trocar.",
+      "reason": "Motivo",
+      "reasonPlaceholder": "ex. Consulta médica",
+      "flow": "Primeiro responde o colega, depois o responsável. Sem resposta em 48 horas o pedido expira.",
+      "submit": "Enviar pedido",
+      "sent": "Pedido enviado ao seu colega.",
+      "targetRequired": "Escolha um colega.",
+      "targetShiftRequired": "Escolha o turno dele."
+    }
+  },
+  "strip": {
+    "label": "Assiduidade de hoje",
+    "greeting": {
+      "morning": "Bom dia, {{name}}",
+      "afternoon": "Boa tarde, {{name}}",
+      "evening": "Boa noite, {{name}}"
+    },
+    "openAccount": "A minha conta",
+    "dayDone": "Terminou por hoje"
+  }
+}
