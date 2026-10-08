@@ -24,10 +24,10 @@ import {
 
 /*
  * ==========================================
- * SECURITY («My account» tab)
+ * SECURITY («My account» section)
  * ==========================================
  *
- * /account?tab=security — for everyone, an
+ * /account/security — for everyone, an
  * employee or not.
  *
  * Sign out            → this browser only
@@ -44,7 +44,7 @@ import {
  *                    "change your initial
  *                    password" reminder.
  */
-export function SecurityTab() {
+export function SecurityContent() {
   const {
     t,
   } =
@@ -58,28 +58,31 @@ export function SecurityTab() {
    * view and focus the first field.
    */
   useEffect(() => {
+    const target =
+      window.location.hash.slice(1);
+
     if (
-      window.location.hash !==
-      "#change-password"
+      target !== "change-password" &&
+      target !== "sessions"
     ) {
       return;
     }
 
     document
-      .getElementById(
-        "change-password",
-      )
+      .getElementById(target)
       ?.scrollIntoView({
         block: "start",
       });
 
-    document
-      .getElementById(
-        "current-password",
-      )
-      ?.focus({
-        preventScroll: true,
-      });
+    if (target === "change-password") {
+      document
+        .getElementById(
+          "current-password",
+        )
+        ?.focus({
+          preventScroll: true,
+        });
+    }
   }, []);
 
   return (
@@ -189,6 +192,7 @@ export function SecurityTab() {
 
       {/* Sessions */}
       <section
+        id="sessions"
         aria-labelledby="sessions-title"
         className="
           rounded-card

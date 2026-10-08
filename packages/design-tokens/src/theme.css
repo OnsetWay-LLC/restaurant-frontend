@@ -68,6 +68,13 @@
 --color-disabled-bg: var(--disabled-bg);
 --color-disabled-fg: var(--disabled-fg);
 
+  /*
+   * «My account»: brand-coloured surfaces
+   * (side menu, hero) and the text on them.
+   */
+  --color-profile-fg: var(--profile-fg);
+  --color-profile-fg-muted: var(--profile-fg-muted);
+
 
 
   /* Typography scale */
@@ -243,6 +250,13 @@
 --brand-logo-highlight: #FDBA74;
 --brand-logo-line: #C45B08;
 --brand-logo-shadow: #5A2404;
+
+  /* «My account» brand surfaces */
+  --profile-from: #E07B0A;
+  --profile-via: #B45309;
+  --profile-to: #8A3A06;
+  --profile-fg: #FFFFFF;
+  --profile-fg-muted: rgb(255 255 255 / 0.78);
 }
 
 /* DARK MODE */
@@ -311,6 +325,13 @@
   --brand-logo-highlight: #FDE68A;
   --brand-logo-line: #F59E0B;
   --brand-logo-shadow: #7C2D12;
+
+  /* «My account» brand surfaces (deeper at night) */
+  --profile-from: #B45309;
+  --profile-via: #8A3A06;
+  --profile-to: #4A1E04;
+  --profile-fg: #FFFFFF;
+  --profile-fg-muted: rgb(255 255 255 / 0.72);
 }
 
 @layer base {
@@ -372,6 +393,33 @@
         transparent 70%
       );
     background-attachment: fixed;
+  }
+
+  /*
+   * «My account» side menu and hero: the
+   * brand orange as a soft diagonal gradient
+   * with two light blooms (youthful, not
+   * flat). White text on top (profile-fg).
+   */
+  .bg-profile {
+    background-color: var(--profile-via);
+    background-image:
+      radial-gradient(
+        28rem 20rem at 110% -10%,
+        rgb(255 255 255 / 0.18),
+        transparent 60%
+      ),
+      radial-gradient(
+        22rem 18rem at -20% 110%,
+        rgb(0 0 0 / 0.18),
+        transparent 60%
+      ),
+      linear-gradient(
+        160deg,
+        var(--profile-from),
+        var(--profile-via) 55%,
+        var(--profile-to)
+      );
   }
 
   .scrollbar-none {

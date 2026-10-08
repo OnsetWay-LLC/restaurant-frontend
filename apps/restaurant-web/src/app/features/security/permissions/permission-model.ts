@@ -44,7 +44,12 @@ export type MatrixColumn = (typeof MATRIX_COLUMNS)[number];
  * Sections order: the ones an owner uses most
  * first; unknown areas follow A→Z.
  */
-const MODULE_ORDER = ["ORG", "SEC", "INV", "UOM", "POS", "KDS"];
+/*
+ * Sections in the order people think of the
+ * business; anything new (or a test module
+ * from the Backend) goes last.
+ */
+const MODULE_ORDER = ["ORG", "SEC", "HR", "HRM", "ATT", "INV", "TRF", "PUR", "UOM", "MNU", "POS", "KDS", "ACC"];
 
 export interface ParsedCode {
   module: string;
@@ -86,7 +91,12 @@ export function humanize(value: string): string {
 export type Translate = (key: string, options?: { defaultValue?: string }) => string;
 
 export interface MatrixLabels {
-  module: (module: string) => string;
+  /*
+   * codePrefix: the start of the codes in the
+   * section ("hr"), used when the Backend's
+   * owner_module ("HRM") has no text.
+   */
+  module: (module: string, codePrefix?: string) => string;
   resource: (resource: string, fallback: string) => string;
   resourceHint: (resource: string) => string | undefined;
   action: (action: string) => string;
@@ -98,7 +108,12 @@ export interface MatrixLabels {
  */
 export function matrixLabels(t: Translate): MatrixLabels {
   return {
-    module: (module) => t(`modules.${module}`, { defaultValue: module }),
+    module: (module, codePrefix) =>
+      t(`modules.${module}`, {
+        defaultValue: codePrefix
+          ? t(`modules.${codePrefix.toUpperCase()}`, { defaultValue: humanize(module.toLowerCase()) })
+          : humanize(module.toLowerCase()),
+      }),
     resource: (resource, fallback) =>
       t(`resources.${resource}`, { defaultValue: fallback }),
     resourceHint: (resource) => {
@@ -227,7 +242,7 @@ export function buildPermissionMatrix({
       const haystack = [
         label,
         row.resource,
-        labels.module(row.module),
+        labels.module(row.module, row.resource.split(".")[0]),
         ...allCells.flatMap((cell) => [cell.id, cell.label, cell.hint ?? ""]),
       ]
         .join(" ")
@@ -252,13 +267,31 @@ export function buildPermissionMatrix({
     ]);
   }
 
-  return [...groups.entries()]
-    .sort(([a], [b]) => moduleRank(a) - moduleRank(b) || a.localeCompare(b))
-    .map(([module, moduleRows]) => ({
-      key: module,
-      label: labels.module(module),
-      rows: moduleRows.sort((a, b) => String(a.label).localeCompare(String(b.label))),
-    }));
+  /*
+   * Two Backend modules with the same name
+   * (e.g. "HR" and "HRM" for hr.* codes) show
+   * as ONE section.
+   */
+  const sections: PermissionMatrixGroup[] = [];
+
+  for (const [module, moduleRows] of [...groups.entries()].sort(
+    ([a], [b]) => moduleRank(a) - moduleRank(b) || a.localeCompare(b),
+  )) {
+    const label = labels.module(module, String(moduleRows[0]?.key ?? "").split(".")[0]);
+    const same = sections.find((section) => section.label === label);
+
+    if (same) {
+      same.rows.push(...moduleRows);
+    } else {
+      sections.push({ key: module, label, rows: [...moduleRows] });
+    }
+  }
+
+  for (const section of sections) {
+    section.rows.sort((a, b) => String(a.label).localeCompare(String(b.label)));
+  }
+
+  return sections;
 }
 
 function moduleRank(module: string): number {

@@ -27,14 +27,6 @@
   "page": {
     "eyebrow": "Hesabım"
   },
-  "tabs": {
-    "label": "Hesabım bölümleri",
-    "today": "Bugün",
-    "schedule": "Vardiyalarım",
-    "attendance": "Devamım",
-    "requests": "Taleplerim",
-    "security": "Güvenlik"
-  },
   "identity": {
     "code": "Sicil no. {{code}}",
     "notLinked": {
@@ -46,17 +38,74 @@
       "description": "Bu doğru değilse İK ile görüş."
     }
   },
-  "today": {
-    "punches": "Kayıtlarım",
-    "punchesHint": "Giriş-çıkış kayıtların ve düzeltmeleri.",
-    "corrections": "Düzeltme taleplerim",
-    "correctionsHint": "Düzeltilmesini istediklerin ve yanıtlar."
-  },
   "requests": {
     "soon": {
       "title": "Daha fazla talep geliyor",
       "description": "İzin, erken çıkış, avans, maaş bordrosu ve değerlendirmeler burada görünecek."
     }
   },
-  "loadError": "Devam bilgilerin yüklenemedi."
+  "loadError": "Devam bilgilerin yüklenemedi.",
+  "nav": {
+    "label": "Hesabım bölümleri"
+  },
+  "sections": {
+    "home": {
+      "nav": "Ana sayfa",
+      "title": "Hesabım",
+      "description": "Günün, vardiyaların ve taleplerin bir bakışta."
+    },
+    "schedule": {
+      "nav": "Vardiyalar",
+      "title": "Vardiyalarım",
+      "description": "Önümüzdeki iki haftanın vardiyaları. Bir iş arkadaşından vardiya değişimi veya yerine geçmesini iste."
+    },
+    "attendance": {
+      "nav": "Devam",
+      "title": "Devamım",
+      "description": "Tüm giriş-çıkış kayıtların ve istediğin düzeltmeler."
+    },
+    "requests": {
+      "nav": "Talepler",
+      "title": "Taleplerim",
+      "description": "Yanıtını bekleyen ve gönderdiğin değişim talepleri."
+    },
+    "security": {
+      "nav": "Güvenlik",
+      "title": "Güvenlik",
+      "description": "Şifren ve oturum açtığın cihazlar."
+    }
+  },
+  "home": {
+    "welcome": "Tekrar hoş geldin",
+    "employee": "Çalışan",
+    "seeAll": "Tümünü gör",
+    "motto": "Her gün daha iyi bir deneyim yaratmak için bir fırsat",
+    "today": {
+      "title": "Bugün",
+      "subtitle": "Güne enerjiyle başla",
+      "shift": "Mevcut vardiya:"
+    },
+    "punches": {
+      "title": "Bugünkü kayıtlar",
+      "empty": "Bugün henüz kayıt yok."
+    },
+    "upcoming": {
+      "title": "Sıradaki vardiyalarım",
+      "empty": "Yaklaşan vardiya yok.",
+      "notConnected": "Vardiyaların henüz bağlı değil."
+    },
+    "requests": {
+      "title": "Son taleplerim",
+      "new": "Yeni talep",
+      "empty": "Henüz talep göndermedin.",
+      "swap": "Vardiya değişimi · {{kind}}"
+    },
+    "security": {
+      "title": "Güvenlik ve hesap",
+      "password": "Şifreyi değiştir",
+      "passwordHint": "Hesabını güvende tut",
+      "sessions": "Tüm cihazlardan çıkış yap",
+      "sessionsHint": "Tüm etkin oturumları sonlandır"
+    }
+  }
 }

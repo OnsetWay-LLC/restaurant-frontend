@@ -27,14 +27,6 @@
   "page": {
     "eyebrow": "Il mio account"
   },
-  "tabs": {
-    "label": "Sezioni di Il mio account",
-    "today": "Oggi",
-    "schedule": "I miei turni",
-    "attendance": "Le mie presenze",
-    "requests": "Le mie richieste",
-    "security": "Sicurezza"
-  },
   "identity": {
     "code": "Matricola {{code}}",
     "notLinked": {
@@ -46,17 +38,74 @@
       "description": "Parla con le Risorse Umane se non è corretto."
     }
   },
-  "today": {
-    "punches": "Le mie timbrature",
-    "punchesHint": "Le tue timbrature e correzioni.",
-    "corrections": "Le mie richieste di correzione",
-    "correctionsHint": "Cosa hai chiesto di correggere e le risposte."
-  },
   "requests": {
     "soon": {
       "title": "Altre richieste in arrivo",
       "description": "Ferie, uscite anticipate, anticipi, buste paga e valutazioni compariranno qui."
     }
   },
-  "loadError": "Impossibile caricare le tue presenze."
+  "loadError": "Impossibile caricare le tue presenze.",
+  "nav": {
+    "label": "Sezioni di Il mio account"
+  },
+  "sections": {
+    "home": {
+      "nav": "Home",
+      "title": "Il mio account",
+      "description": "La tua giornata, i turni e le richieste a colpo d’occhio."
+    },
+    "schedule": {
+      "nav": "Turni",
+      "title": "I miei turni",
+      "description": "I tuoi turni delle prossime due settimane. Chiedi a un collega di scambiare o coprire un turno."
+    },
+    "attendance": {
+      "nav": "Presenze",
+      "title": "Le mie presenze",
+      "description": "Tutte le tue timbrature e le correzioni richieste."
+    },
+    "requests": {
+      "nav": "Richieste",
+      "title": "Le mie richieste",
+      "description": "Le richieste di scambio che ti aspettano e quelle che hai inviato."
+    },
+    "security": {
+      "nav": "Sicurezza",
+      "title": "Sicurezza",
+      "description": "La tua password e i dispositivi su cui hai effettuato l’accesso."
+    }
+  },
+  "home": {
+    "welcome": "Bentornato",
+    "employee": "Dipendente",
+    "seeAll": "Vedi tutto",
+    "motto": "Ogni giorno è un’occasione per creare un’esperienza migliore",
+    "today": {
+      "title": "Oggi",
+      "subtitle": "Inizia la giornata con energia",
+      "shift": "Turno attuale:"
+    },
+    "punches": {
+      "title": "Timbrature di oggi",
+      "empty": "Nessuna timbratura oggi."
+    },
+    "upcoming": {
+      "title": "I miei prossimi turni",
+      "empty": "Nessun turno in arrivo.",
+      "notConnected": "I tuoi turni non sono ancora collegati."
+    },
+    "requests": {
+      "title": "Le mie ultime richieste",
+      "new": "Nuova richiesta",
+      "empty": "Non hai ancora inviato richieste.",
+      "swap": "Scambio di turno · {{kind}}"
+    },
+    "security": {
+      "title": "Sicurezza e account",
+      "password": "Cambia password",
+      "passwordHint": "Mantieni sicuro il tuo account",
+      "sessions": "Esci da tutti i dispositivi",
+      "sessionsHint": "Chiudi tutte le sessioni attive"
+    }
+  }
 }

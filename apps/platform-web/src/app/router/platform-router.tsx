@@ -23,12 +23,19 @@ import {
 } from "@onsetway/access-control";
 
 import {
-  AccountPage,
-} from "../../pages/account/AccountPage";
+  AccountLayout,
+} from "../../pages/account/AccountLayout";
 
 import {
-  LegacySecurityRedirect,
-} from "../../pages/account/LegacySecurityRedirect";
+  HomeSection,
+} from "../../pages/account/sections/HomeSection";
+
+import {
+  AttendanceSection,
+  RequestsSection,
+  ScheduleSection,
+  SecuritySection,
+} from "../../pages/account/sections/EmployeeSections";
 
 import {
   AppLauncherPage,
@@ -53,8 +60,9 @@ import {
  *   /login, /mfa
  *
  * Signed in only (else → /login?returnTo=):
- *   /apps, /no-access, /account
- *   (/account/security → /account?tab=security)
+ *   /apps, /no-access, /account (Home) and
+ *   /account/schedule | attendance | requests
+ *   | security (old ?tab= links redirect)
  *
  * After sign-in (/apps):
  *   0 apps → /no-access («My account» for an
@@ -189,19 +197,33 @@ export const platformRouter =
                   PLATFORM_HOME_HREF
                 }
               >
-                <AccountPage />
+                <AccountLayout />
               </AccessProfileGate>
             </RequireAuth>
           ),
-        },
 
-        {
-          path:
-            "/account/security",
-
-          element: (
-            <LegacySecurityRedirect />
-          ),
+          children: [
+            {
+              index: true,
+              element: <HomeSection />,
+            },
+            {
+              path: "schedule",
+              element: <ScheduleSection />,
+            },
+            {
+              path: "attendance",
+              element: <AttendanceSection />,
+            },
+            {
+              path: "requests",
+              element: <RequestsSection />,
+            },
+            {
+              path: "security",
+              element: <SecuritySection />,
+            },
+          ],
         },
 
         {

@@ -71,7 +71,11 @@ export function mapAssignment(dto: ShiftAssignmentDto): ShiftAssignment {
     employeeName: dto.employee_full_name,
     branchId: dto.branch_id,
     templateId: dto.shift_template_id,
-    templateName: dto.shift_template_name,
+    /*
+     * me/today's assignment comes without the
+     * template name on the live server.
+     */
+    templateName: dto.shift_template_name ?? "",
     workDate: dto.work_date,
     startAt: dto.planned_start_at,
     endAt: dto.planned_end_at,

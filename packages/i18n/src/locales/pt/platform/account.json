@@ -27,14 +27,6 @@
   "page": {
     "eyebrow": "A minha conta"
   },
-  "tabs": {
-    "label": "Secções de A minha conta",
-    "today": "Hoje",
-    "schedule": "O meu horário",
-    "attendance": "A minha assiduidade",
-    "requests": "Os meus pedidos",
-    "security": "Segurança"
-  },
   "identity": {
     "code": "N.º de funcionário {{code}}",
     "notLinked": {
@@ -46,17 +38,74 @@
       "description": "Fale com os RH se isto não estiver certo."
     }
   },
-  "today": {
-    "punches": "Os meus registos",
-    "punchesHint": "Os seus registos de ponto e correções.",
-    "corrections": "Os meus pedidos de correção",
-    "correctionsHint": "O que pediu para corrigir e as respostas."
-  },
   "requests": {
     "soon": {
       "title": "Mais pedidos a caminho",
       "description": "Férias, saídas antecipadas, adiantamentos, recibos de vencimento e avaliações vão aparecer aqui."
     }
   },
-  "loadError": "Não foi possível carregar a sua assiduidade."
+  "loadError": "Não foi possível carregar a sua assiduidade.",
+  "nav": {
+    "label": "Secções de A minha conta"
+  },
+  "sections": {
+    "home": {
+      "nav": "Início",
+      "title": "A minha conta",
+      "description": "O seu dia, turnos e pedidos num relance."
+    },
+    "schedule": {
+      "nav": "Horário",
+      "title": "O meu horário",
+      "description": "Os seus turnos das próximas duas semanas. Peça a um colega para trocar ou cobrir um turno."
+    },
+    "attendance": {
+      "nav": "Assiduidade",
+      "title": "A minha assiduidade",
+      "description": "Todos os seus registos e as correções pedidas."
+    },
+    "requests": {
+      "nav": "Pedidos",
+      "title": "Os meus pedidos",
+      "description": "Pedidos de troca à espera da sua resposta e os que enviou."
+    },
+    "security": {
+      "nav": "Segurança",
+      "title": "Segurança",
+      "description": "A sua palavra-passe e os dispositivos com sessão iniciada."
+    }
+  },
+  "home": {
+    "welcome": "Bem-vindo de volta",
+    "employee": "Funcionário",
+    "seeAll": "Ver tudo",
+    "motto": "Cada dia é uma oportunidade para criar uma experiência melhor",
+    "today": {
+      "title": "Hoje",
+      "subtitle": "Comece o seu dia com energia",
+      "shift": "Turno atual:"
+    },
+    "punches": {
+      "title": "Registos de hoje",
+      "empty": "Ainda sem registos hoje."
+    },
+    "upcoming": {
+      "title": "Os meus próximos turnos",
+      "empty": "Sem turnos próximos.",
+      "notConnected": "O seu horário ainda não está ligado."
+    },
+    "requests": {
+      "title": "Os meus últimos pedidos",
+      "new": "Novo pedido",
+      "empty": "Ainda não enviou pedidos.",
+      "swap": "Troca de turno · {{kind}}"
+    },
+    "security": {
+      "title": "Segurança e conta",
+      "password": "Alterar palavra-passe",
+      "passwordHint": "Mantenha a sua conta segura",
+      "sessions": "Terminar sessão em todos os dispositivos",
+      "sessionsHint": "Terminar todas as sessões ativas"
+    }
+  }
 }

@@ -27,14 +27,6 @@
   "page": {
     "eyebrow": "My account"
   },
-  "tabs": {
-    "label": "My account sections",
-    "today": "Today",
-    "schedule": "My schedule",
-    "attendance": "My attendance",
-    "requests": "My requests",
-    "security": "Security"
-  },
   "identity": {
     "code": "Employee no. {{code}}",
     "notLinked": {
@@ -46,17 +38,74 @@
       "description": "Talk to HR if this isn't right."
     }
   },
-  "today": {
-    "punches": "My punches",
-    "punchesHint": "Your punches and fixes.",
-    "corrections": "My correction requests",
-    "correctionsHint": "What you asked to fix and the answers."
-  },
   "requests": {
     "soon": {
       "title": "More requests are on the way",
       "description": "Leave, early leave, salary advances, payslips and reviews will show up here."
     }
   },
-  "loadError": "Your attendance couldn't be loaded."
+  "loadError": "Your attendance couldn't be loaded.",
+  "nav": {
+    "label": "My account sections"
+  },
+  "sections": {
+    "home": {
+      "nav": "Home",
+      "title": "My account",
+      "description": "Your day, your shifts and your requests at a glance."
+    },
+    "schedule": {
+      "nav": "Schedule",
+      "title": "My schedule",
+      "description": "Your shifts for the next two weeks. Ask a colleague to swap or cover a shift."
+    },
+    "attendance": {
+      "nav": "Attendance",
+      "title": "My attendance",
+      "description": "Every punch you made, and fixes you asked for."
+    },
+    "requests": {
+      "nav": "Requests",
+      "title": "My requests",
+      "description": "Swap requests waiting for you, and the ones you sent."
+    },
+    "security": {
+      "nav": "Security",
+      "title": "Security",
+      "description": "Your password and the devices you're signed in on."
+    }
+  },
+  "home": {
+    "welcome": "Welcome back",
+    "employee": "Employee",
+    "seeAll": "See all",
+    "motto": "Every day is a chance to make a better experience",
+    "today": {
+      "title": "Today",
+      "subtitle": "Start your day full of energy",
+      "shift": "Current shift:"
+    },
+    "punches": {
+      "title": "Today's punches",
+      "empty": "No punches yet today."
+    },
+    "upcoming": {
+      "title": "My next shifts",
+      "empty": "No shifts coming up.",
+      "notConnected": "Your schedule isn't connected yet."
+    },
+    "requests": {
+      "title": "My latest requests",
+      "new": "New request",
+      "empty": "You haven't sent any requests yet.",
+      "swap": "Shift swap · {{kind}}"
+    },
+    "security": {
+      "title": "Security & account",
+      "password": "Change password",
+      "passwordHint": "Keep your account safe",
+      "sessions": "Sign out of all devices",
+      "sessionsHint": "End every active session"
+    }
+  }
 }

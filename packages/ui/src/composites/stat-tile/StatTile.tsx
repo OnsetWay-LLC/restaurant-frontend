@@ -34,14 +34,48 @@ export interface StatTileProps {
    */
   valueDir?: "ltr" | "rtl" | "auto";
 
+  /*
+   * A soft colour wash for at-a-glance numbers
+   * (e.g. net time green, lateness red).
+   * Default: the neutral card.
+   */
+  tone?: StatTileTone;
+
   className?: string;
 }
+
+export type StatTileTone = "neutral" | "success" | "danger" | "info" | "warning";
+
+const TONE_CARD: Record<StatTileTone, string> = {
+  neutral: "",
+  success: "border-success/25 bg-success/8 dark:border-success/25 dark:bg-success/10",
+  danger: "border-danger/25 bg-danger/8 dark:border-danger/25 dark:bg-danger/10",
+  info: "border-info/25 bg-info/8 dark:border-info/25 dark:bg-info/10",
+  warning: "border-warning/25 bg-warning/8 dark:border-warning/25 dark:bg-warning/10",
+};
+
+const TONE_ICON: Record<StatTileTone, string> = {
+  neutral: "",
+  success: "bg-success/15 text-success ring-success/25",
+  danger: "bg-danger/15 text-danger ring-danger/25",
+  info: "bg-info/15 text-info ring-info/25",
+  warning: "bg-warning/15 text-warning ring-warning/25",
+};
+
+const TONE_LABEL: Record<StatTileTone, string> = {
+  neutral: "text-fg-muted",
+  success: "text-success",
+  danger: "text-danger",
+  info: "text-info",
+  warning: "text-warning",
+};
 
 export function StatTile({
   icon,
   label,
   value,
   valueDir,
+  tone = "neutral",
   className,
 }: StatTileProps) {
   return (
@@ -63,6 +97,7 @@ export function StatTile({
           dark:bg-surface-muted/40
           dark:shadow-none
         `,
+        TONE_CARD[tone],
         className,
       )}
     >
@@ -70,10 +105,11 @@ export function StatTile({
         icon={icon}
         size="lg"
         shape="circle"
+        className={TONE_ICON[tone]}
       />
 
       <div className="min-w-0">
-        <p className="type-caption font-semibold uppercase tracking-wider text-fg-muted">
+        <p className={cn("type-caption font-semibold uppercase tracking-wider", TONE_LABEL[tone])}>
           {label}
         </p>
         <p

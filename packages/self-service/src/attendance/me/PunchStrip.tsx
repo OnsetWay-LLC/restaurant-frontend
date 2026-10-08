@@ -21,7 +21,6 @@ import {
 } from "@onsetway/ui";
 
 import {
-  formatBranchTime,
   isolate,
   zonedClock,
 } from "@onsetway/app-kit";
@@ -40,6 +39,10 @@ import {
   BUTTON_ICON,
   STATE_TONE,
 } from "./TodayPunchCard";
+
+import {
+  shiftText,
+} from "./shift-text";
 
 import {
   usePunchAction,
@@ -124,13 +127,7 @@ export function PunchStrip({
                   aria-hidden="true"
                   className="size-3.5"
                 />
-                {today.assignment
-                  ? t("today.shift", {
-                      name: isolate(today.assignment.templateName),
-                      from: isolate(formatBranchTime(today.assignment.startAt, zone, locale)),
-                      to: isolate(formatBranchTime(today.assignment.endAt, zone, locale)),
-                    })
-                  : t("today.noShift")}
+                {shiftText(today.assignment, zone, locale, t)}
               </span>
             </div>
           </div>

@@ -27,14 +27,6 @@
   "page": {
     "eyebrow": "我的账户"
   },
-  "tabs": {
-    "label": "我的账户分区",
-    "today": "今天",
-    "schedule": "我的排班",
-    "attendance": "我的考勤",
-    "requests": "我的申请",
-    "security": "安全"
-  },
   "identity": {
     "code": "工号 {{code}}",
     "notLinked": {
@@ -46,17 +38,74 @@
       "description": "如有疑问请联系人事部。"
     }
   },
-  "today": {
-    "punches": "我的打卡",
-    "punchesHint": "你的打卡记录和更正。",
-    "corrections": "我的更正申请",
-    "correctionsHint": "你申请更正的内容及答复。"
-  },
   "requests": {
     "soon": {
       "title": "更多申请即将推出",
       "description": "请假、早退、预支工资、工资单和考评将显示在这里。"
     }
   },
-  "loadError": "无法加载你的考勤。"
+  "loadError": "无法加载你的考勤。",
+  "nav": {
+    "label": "我的账户分区"
+  },
+  "sections": {
+    "home": {
+      "nav": "首页",
+      "title": "我的账户",
+      "description": "一眼看清今天、排班和申请。"
+    },
+    "schedule": {
+      "nav": "排班",
+      "title": "我的排班",
+      "description": "未来两周的排班。可请同事换班或代班。"
+    },
+    "attendance": {
+      "nav": "考勤",
+      "title": "我的考勤",
+      "description": "你的所有打卡及申请的更正。"
+    },
+    "requests": {
+      "nav": "申请",
+      "title": "我的申请",
+      "description": "等你回复的换班申请，以及你发出的申请。"
+    },
+    "security": {
+      "nav": "安全",
+      "title": "安全",
+      "description": "你的密码和已登录的设备。"
+    }
+  },
+  "home": {
+    "welcome": "欢迎回来",
+    "employee": "员工",
+    "seeAll": "查看全部",
+    "motto": "每一天都是创造更好体验的机会",
+    "today": {
+      "title": "今天",
+      "subtitle": "元气满满地开始新的一天",
+      "shift": "当前班次："
+    },
+    "punches": {
+      "title": "今日打卡",
+      "empty": "今天还没有打卡。"
+    },
+    "upcoming": {
+      "title": "即将到来的班次",
+      "empty": "暂无即将到来的班次。",
+      "notConnected": "你的排班尚未接入。"
+    },
+    "requests": {
+      "title": "我最近的申请",
+      "new": "新申请",
+      "empty": "你还没有提交申请。",
+      "swap": "换班 · {{kind}}"
+    },
+    "security": {
+      "title": "安全与账户",
+      "password": "修改密码",
+      "passwordHint": "保护账户安全",
+      "sessions": "退出所有设备",
+      "sessionsHint": "结束所有活动会话"
+    }
+  }
 }

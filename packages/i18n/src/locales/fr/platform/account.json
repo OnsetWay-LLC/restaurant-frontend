@@ -27,14 +27,6 @@
   "page": {
     "eyebrow": "Mon compte"
   },
-  "tabs": {
-    "label": "Sections de Mon compte",
-    "today": "Aujourd’hui",
-    "schedule": "Mon planning",
-    "attendance": "Ma présence",
-    "requests": "Mes demandes",
-    "security": "Sécurité"
-  },
   "identity": {
     "code": "Matricule {{code}}",
     "notLinked": {
@@ -46,17 +38,74 @@
       "description": "Contactez les RH si ce n’est pas normal."
     }
   },
-  "today": {
-    "punches": "Mes pointages",
-    "punchesHint": "Vos pointages et corrections.",
-    "corrections": "Mes demandes de correction",
-    "correctionsHint": "Ce que vous avez demandé à corriger et les réponses."
-  },
   "requests": {
     "soon": {
       "title": "D’autres demandes arrivent",
       "description": "Congés, départs anticipés, avances, bulletins de paie et évaluations apparaîtront ici."
     }
   },
-  "loadError": "Impossible de charger votre présence."
+  "loadError": "Impossible de charger votre présence.",
+  "nav": {
+    "label": "Sections de Mon compte"
+  },
+  "sections": {
+    "home": {
+      "nav": "Accueil",
+      "title": "Mon compte",
+      "description": "Votre journée, vos services et vos demandes en un coup d’œil."
+    },
+    "schedule": {
+      "nav": "Planning",
+      "title": "Mon planning",
+      "description": "Vos services des deux prochaines semaines. Demandez à un collègue d’échanger ou de couvrir un service."
+    },
+    "attendance": {
+      "nav": "Présence",
+      "title": "Ma présence",
+      "description": "Tous vos pointages et les corrections demandées."
+    },
+    "requests": {
+      "nav": "Demandes",
+      "title": "Mes demandes",
+      "description": "Les demandes d’échange qui vous attendent et celles que vous avez envoyées."
+    },
+    "security": {
+      "nav": "Sécurité",
+      "title": "Sécurité",
+      "description": "Votre mot de passe et les appareils connectés."
+    }
+  },
+  "home": {
+    "welcome": "Bon retour",
+    "employee": "Employé",
+    "seeAll": "Tout voir",
+    "motto": "Chaque jour est une chance de créer une meilleure expérience",
+    "today": {
+      "title": "Aujourd’hui",
+      "subtitle": "Commencez votre journée plein d’énergie",
+      "shift": "Service actuel :"
+    },
+    "punches": {
+      "title": "Pointages du jour",
+      "empty": "Aucun pointage aujourd’hui."
+    },
+    "upcoming": {
+      "title": "Mes prochains services",
+      "empty": "Aucun service à venir.",
+      "notConnected": "Votre planning n’est pas encore connecté."
+    },
+    "requests": {
+      "title": "Mes dernières demandes",
+      "new": "Nouvelle demande",
+      "empty": "Vous n’avez encore envoyé aucune demande.",
+      "swap": "Échange de service · {{kind}}"
+    },
+    "security": {
+      "title": "Sécurité et compte",
+      "password": "Changer le mot de passe",
+      "passwordHint": "Protégez votre compte",
+      "sessions": "Se déconnecter de tous les appareils",
+      "sessionsHint": "Mettre fin à toutes les sessions actives"
+    }
+  }
 }

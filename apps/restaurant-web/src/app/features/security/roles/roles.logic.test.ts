@@ -250,3 +250,50 @@ describe("isRoleEditable", () => {
     expect(isRoleEditable({ isSystemRole: false }, false)).toBe(false);
   });
 });
+
+describe("section names (owner_module)", () => {
+  const texts: Record<string, string> = { "modules.HR": "Employees", "modules.ATT": "Attendance" };
+
+  const named = matrixLabels((key, options) => texts[key] ?? options?.defaultValue ?? key);
+
+  it("uses the section's own text when there is one", () => {
+    expect(named.module("ATT", "att")).toBe("Attendance");
+  });
+
+  it("falls back to the code prefix (Backend sends HRM for hr.* codes)", () => {
+    expect(named.module("HRM", "hr")).toBe("Employees");
+  });
+
+  it("never shows a raw code: unknown section → readable word", () => {
+    expect(named.module("TEST", "test")).toBe("Test");
+    expect(named.module("XYZ")).toBe("Xyz");
+  });
+
+  it("groups HRM codes under one translated section", () => {
+    const groups = buildPermissionMatrix({
+      catalog: [
+        { code: "hr.employee.view", name: "View Employees", module: "HRM", description: null },
+        { code: "hr.employee.create", name: "Create Employees", module: "HRM", description: null },
+      ],
+      values: new Map(),
+      labels: named,
+    });
+
+    expect(groups.map((group) => group.label)).toEqual(["Employees"]);
+  });
+
+  it("HR and HRM from the Backend show as one section", () => {
+    const groups = buildPermissionMatrix({
+      catalog: [
+        { code: "hr.salary.view", name: "View Salaries", module: "HR", description: null },
+        { code: "hr.employee.view", name: "View Employees", module: "HRM", description: null },
+      ],
+      values: new Map(),
+      labels: named,
+    });
+
+    expect(groups).toHaveLength(1);
+    expect(groups[0].label).toBe("Employees");
+    expect(groups[0].rows.map((row) => row.key).sort()).toEqual(["hr.employee", "hr.salary"]);
+  });
+});

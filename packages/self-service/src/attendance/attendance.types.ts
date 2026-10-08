@@ -110,7 +110,7 @@ export interface ShiftAssignmentDto {
   employee_full_name: string;
   branch_id: string;
   shift_template_id: string;
-  shift_template_name: string;
+  shift_template_name?: string;
   work_date: string;
   planned_start_at: string;
   planned_end_at: string;

@@ -27,14 +27,6 @@
   "page": {
     "eyebrow": "Mi cuenta"
   },
-  "tabs": {
-    "label": "Secciones de Mi cuenta",
-    "today": "Hoy",
-    "schedule": "Mi horario",
-    "attendance": "Mi asistencia",
-    "requests": "Mis solicitudes",
-    "security": "Seguridad"
-  },
   "identity": {
     "code": "N.º de empleado {{code}}",
     "notLinked": {
@@ -46,17 +38,74 @@
       "description": "Habla con RR. HH. si no es correcto."
     }
   },
-  "today": {
-    "punches": "Mis fichajes",
-    "punchesHint": "Tus fichajes y correcciones.",
-    "corrections": "Mis solicitudes de corrección",
-    "correctionsHint": "Lo que pediste corregir y las respuestas."
-  },
   "requests": {
     "soon": {
       "title": "Pronto habrá más solicitudes",
       "description": "Vacaciones, salidas anticipadas, anticipos, nóminas y evaluaciones aparecerán aquí."
     }
   },
-  "loadError": "No se pudo cargar tu asistencia."
+  "loadError": "No se pudo cargar tu asistencia.",
+  "nav": {
+    "label": "Secciones de Mi cuenta"
+  },
+  "sections": {
+    "home": {
+      "nav": "Inicio",
+      "title": "Mi cuenta",
+      "description": "Tu día, tus turnos y tus solicitudes de un vistazo."
+    },
+    "schedule": {
+      "nav": "Horario",
+      "title": "Mi horario",
+      "description": "Tus turnos de las próximas dos semanas. Pide a un compañero cambiar o cubrir un turno."
+    },
+    "attendance": {
+      "nav": "Asistencia",
+      "title": "Mi asistencia",
+      "description": "Todos tus fichajes y las correcciones que pediste."
+    },
+    "requests": {
+      "nav": "Solicitudes",
+      "title": "Mis solicitudes",
+      "description": "Solicitudes de cambio que esperan tu respuesta y las que enviaste."
+    },
+    "security": {
+      "nav": "Seguridad",
+      "title": "Seguridad",
+      "description": "Tu contraseña y los dispositivos con sesión iniciada."
+    }
+  },
+  "home": {
+    "welcome": "Bienvenido de nuevo",
+    "employee": "Empleado",
+    "seeAll": "Ver todo",
+    "motto": "Cada día es una oportunidad para crear una experiencia mejor",
+    "today": {
+      "title": "Hoy",
+      "subtitle": "Empieza tu día con energía",
+      "shift": "Turno actual:"
+    },
+    "punches": {
+      "title": "Fichajes de hoy",
+      "empty": "Aún no hay fichajes hoy."
+    },
+    "upcoming": {
+      "title": "Mis próximos turnos",
+      "empty": "No hay turnos próximos.",
+      "notConnected": "Tu horario aún no está conectado."
+    },
+    "requests": {
+      "title": "Mis últimas solicitudes",
+      "new": "Nueva solicitud",
+      "empty": "Aún no has enviado solicitudes.",
+      "swap": "Cambio de turno · {{kind}}"
+    },
+    "security": {
+      "title": "Seguridad y cuenta",
+      "password": "Cambiar contraseña",
+      "passwordHint": "Mantén tu cuenta segura",
+      "sessions": "Cerrar sesión en todos los dispositivos",
+      "sessionsHint": "Cerrar todas las sesiones activas"
+    }
+  }
 }

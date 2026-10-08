@@ -27,14 +27,6 @@
   "page": {
     "eyebrow": "Mein Konto"
   },
-  "tabs": {
-    "label": "Bereiche von Mein Konto",
-    "today": "Heute",
-    "schedule": "Mein Dienstplan",
-    "attendance": "Meine Anwesenheit",
-    "requests": "Meine Anträge",
-    "security": "Sicherheit"
-  },
   "identity": {
     "code": "Personalnr. {{code}}",
     "notLinked": {
@@ -46,17 +38,74 @@
       "description": "Sprich mit der Personalabteilung, falls das nicht stimmt."
     }
   },
-  "today": {
-    "punches": "Meine Stempelungen",
-    "punchesHint": "Deine Stempelungen und Korrekturen.",
-    "corrections": "Meine Korrekturanträge",
-    "correctionsHint": "Was du korrigieren lassen wolltest und die Antworten."
-  },
   "requests": {
     "soon": {
       "title": "Weitere Anträge folgen",
       "description": "Urlaub, früher gehen, Vorschüsse, Gehaltsabrechnungen und Bewertungen erscheinen hier."
     }
   },
-  "loadError": "Deine Anwesenheit konnte nicht geladen werden."
+  "loadError": "Deine Anwesenheit konnte nicht geladen werden.",
+  "nav": {
+    "label": "Bereiche von Mein Konto"
+  },
+  "sections": {
+    "home": {
+      "nav": "Start",
+      "title": "Mein Konto",
+      "description": "Dein Tag, deine Schichten und Anträge auf einen Blick."
+    },
+    "schedule": {
+      "nav": "Dienstplan",
+      "title": "Mein Dienstplan",
+      "description": "Deine Schichten der nächsten zwei Wochen. Bitte Kollegen, eine Schicht zu tauschen oder zu übernehmen."
+    },
+    "attendance": {
+      "nav": "Anwesenheit",
+      "title": "Meine Anwesenheit",
+      "description": "Alle deine Stempelungen und beantragten Korrekturen."
+    },
+    "requests": {
+      "nav": "Anträge",
+      "title": "Meine Anträge",
+      "description": "Tauschanfragen, die auf dich warten, und die du gesendet hast."
+    },
+    "security": {
+      "nav": "Sicherheit",
+      "title": "Sicherheit",
+      "description": "Dein Passwort und die Geräte, auf denen du angemeldet bist."
+    }
+  },
+  "home": {
+    "welcome": "Willkommen zurück",
+    "employee": "Mitarbeiter",
+    "seeAll": "Alle ansehen",
+    "motto": "Jeder Tag ist eine Chance für ein besseres Erlebnis",
+    "today": {
+      "title": "Heute",
+      "subtitle": "Starte voller Energie in den Tag",
+      "shift": "Aktuelle Schicht:"
+    },
+    "punches": {
+      "title": "Heutige Stempelungen",
+      "empty": "Heute noch keine Stempelungen."
+    },
+    "upcoming": {
+      "title": "Meine nächsten Schichten",
+      "empty": "Keine anstehenden Schichten.",
+      "notConnected": "Dein Dienstplan ist noch nicht verbunden."
+    },
+    "requests": {
+      "title": "Meine letzten Anträge",
+      "new": "Neuer Antrag",
+      "empty": "Du hast noch keine Anträge gesendet.",
+      "swap": "Schichttausch · {{kind}}"
+    },
+    "security": {
+      "title": "Sicherheit & Konto",
+      "password": "Passwort ändern",
+      "passwordHint": "Halte dein Konto sicher",
+      "sessions": "Auf allen Geräten abmelden",
+      "sessionsHint": "Alle aktiven Sitzungen beenden"
+    }
+  }
 }

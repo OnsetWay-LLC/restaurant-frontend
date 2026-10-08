@@ -21,7 +21,7 @@ export const ACCOUNT_HREF = "/account";
  */
 export function accountHrefFor(path: string, search: string): string {
   const params = new URLSearchParams(search);
-  const view = params.get("tab") === "corrections" ? "&view=corrections" : "";
+  const view = params.get("tab") === "corrections";
 
-  return path.endsWith("/attendance") ? `${ACCOUNT_HREF}?tab=attendance${view}` : ACCOUNT_HREF;
+  return path.endsWith("/attendance") ? `${ACCOUNT_HREF}/attendance${view ? "?view=corrections" : ""}` : ACCOUNT_HREF;
 }

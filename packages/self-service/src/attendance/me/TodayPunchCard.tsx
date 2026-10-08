@@ -36,7 +36,6 @@ import {
   formatBranchTime,
   formatDay,
   formatMinutes,
-  isolate,
 } from "@onsetway/app-kit";
 
 import {
@@ -52,6 +51,10 @@ import type {
 import {
   DirectionBadge,
 } from "../components/attendance-ui";
+
+import {
+  shiftText,
+} from "./shift-text";
 
 import {
   usePunchAction,
@@ -172,13 +175,7 @@ export function TodayPunchCard({
               aria-hidden="true"
               className="size-4"
             />
-            {today.assignment
-              ? t("today.shift", {
-                  name: isolate(today.assignment.templateName),
-                  from: isolate(formatBranchTime(today.assignment.startAt, zone, locale)),
-                  to: isolate(formatBranchTime(today.assignment.endAt, zone, locale)),
-                })
-              : t("today.noShift")}
+            {shiftText(today.assignment, zone, locale, t)}
           </p>
         </div>
         <div className="flex flex-col items-end gap-2">

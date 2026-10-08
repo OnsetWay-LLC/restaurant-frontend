@@ -28,7 +28,7 @@ import {
  * every staff app.
  */
 export const CHANGE_PASSWORD_HREF =
-  "/account?tab=security#change-password";
+  "/account/security#change-password";
 
 const DISMISS_KEY_PREFIX =
   "onsetway:must-change-password-dismissed:";

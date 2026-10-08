@@ -33,6 +33,7 @@ export * from "./attendance/me/MyScheduleSection";
 export * from "./attendance/me/MyAttendanceSection";
 export * from "./attendance/me/CorrectionRequestSheet";
 export * from "./attendance/me/use-punch-action";
+export * from "./attendance/me/shift-text";
 
 // shift swaps (v1.2 §4)
 export * from "./swaps/swaps.types";
