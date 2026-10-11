@@ -1,5 +1,6 @@
-import type {
-  ReactNode,
+import {
+  useState,
+  type ReactNode,
 } from "react";
 
 import {
@@ -9,11 +10,13 @@ import {
   Clock3,
   Fingerprint,
   KeyRound,
+  LoaderCircle,
+  LogOut,
   MonitorSmartphone,
   Moon,
+  PencilLine,
   Plus,
   ShieldCheck,
-  Sparkles,
   Sun,
   Timer,
   CalendarDays,
@@ -31,6 +34,10 @@ import {
 } from "@onsetway/access-control";
 
 import {
+  signOut,
+} from "@onsetway/auth";
+
+import {
   addDays,
   formatBranchTime,
   formatDay,
@@ -46,6 +53,7 @@ import {
 
 import {
   ATT,
+  DecisionBadge,
   formatDays,
   LeaveStatusBadge,
   SELF_SERVICE_HR,
@@ -53,15 +61,16 @@ import {
   useAssignments,
   useBranchZone,
   useMyBalances,
+  useMyCorrections,
   useMyLeaveRequests,
   useMyShortLeaves,
   useMySwaps,
+  shiftText,
   type MeToday,
   type PunchDirection,
 } from "@onsetway/self-service";
 
 import {
-  HeroBanner,
   SectionCard,
   StatTile,
   StatusBadge,
@@ -175,41 +184,8 @@ function RowLink({
 }
 
 /*
- * A warm line next to the punch panel.
- */
-export function MottoCard() {
-  const {
-    t,
-  } =
-    useTranslation(
-      "platform/account",
-    );
-
-  return (
-    <HeroBanner
-      decoration="compact"
-      className="flex h-full min-h-48 flex-col justify-end"
-    >
-      <div className="space-y-3 p-6">
-        <Sparkles
-          aria-hidden="true"
-          className="size-6 text-white/80"
-        />
-        <p className="max-w-xs text-[1.5rem] font-extrabold leading-snug">
-          {t("home.motto")}
-        </p>
-        <span
-          aria-hidden="true"
-          className="block h-1 w-12 rounded-full bg-white/70"
-        />
-      </div>
-    </HeroBanner>
-  );
-}
-
-/*
- * Net / late / overtime today (green / red /
- * blue).
+ * Annual leave left, then net / late /
+ * overtime today (green / red / blue).
  */
 export function TodayStats({
   me,
@@ -249,6 +225,21 @@ export function TodayStats({
 
   return (
     <div className={`grid gap-3 sm:grid-cols-2 ${canLeave ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
+      {canLeave && (
+        <StatTile
+          tone="warning"
+          icon={<CalendarHeart />}
+          label={annual ? annual.typeName : tLeaves("balances.available")}
+          value={
+            annual
+              ? tLeaves("balances.short", {
+                  days: formatDays(annual.available, locale),
+                  total: formatDays(annual.allocated, locale),
+                })
+              : "—"
+          }
+        />
+      )}
       <StatTile
         tone="success"
         icon={<Clock3 />}
@@ -271,25 +262,15 @@ export function TodayStats({
         label={t("daily.overtime")}
         value={summary ? formatMinutes(summary.overtime, locale) : "—"}
       />
-      {canLeave && (
-        <StatTile
-          tone="warning"
-          icon={<CalendarHeart />}
-          label={annual ? annual.typeName : tLeaves("balances.available")}
-          value={
-            annual
-              ? tLeaves("balances.short", {
-                  days: formatDays(annual.available, locale),
-                  total: formatDays(annual.allocated, locale),
-                })
-              : "—"
-          }
-        />
-      )}
     </div>
   );
 }
 
+/*
+ * What I actually punched today (newest
+ * first; replaced ones struck through), and
+ * my shift under it.
+ */
 export function TodayPunchesCard({
   me,
 }: {
@@ -325,19 +306,39 @@ export function TodayPunchesCard({
       icon={<Fingerprint />}
       actions={<SeeAll to={sectionHref("attendance")} />}
     >
-      {punches.length === 0 ? (
-        <Muted>{t("home.punches.empty")}</Muted>
-      ) : (
-        <Timeline
-          items={punches.map((punch) => ({
-            key: punch.id,
-            time: formatBranchTime(punch.at, zone, locale),
-            title: tAtt(`directions.${punch.direction}`),
-            tone: DIRECTION_TONE[punch.direction],
-            struck: punch.voided,
-          }))}
-        />
-      )}
+      <div className="space-y-4">
+        {punches.length === 0 ? (
+          <Muted>{t("home.punches.empty")}</Muted>
+        ) : (
+          <Timeline
+            items={punches.map((punch) => ({
+              key: punch.id,
+              time: formatBranchTime(punch.at, zone, locale),
+              title: tAtt(`directions.${punch.direction}`),
+              meta: punch.method === "correction" ? tAtt("punches.how.correction") : undefined,
+              tone: DIRECTION_TONE[punch.direction],
+              struck: punch.voided,
+            }))}
+          />
+        )}
+
+        <div className="flex items-center gap-3 rounded-2xl border border-brand-primary/20 bg-brand-soft/60 px-3.5 py-3">
+          <span
+            aria-hidden="true"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface text-brand-primary shadow-xs"
+          >
+            <Clock3 className="size-5" />
+          </span>
+          <div className="min-w-0">
+            <p className="type-caption font-medium text-fg-muted">
+              {t("home.shift.title")}
+            </p>
+            <p className="truncate type-body-sm font-semibold text-fg">
+              {shiftText(me.assignment, zone, locale, tAtt)}
+            </p>
+          </div>
+        </div>
+      </div>
     </SectionCard>
   );
 }
@@ -434,8 +435,9 @@ export function UpcomingShiftsCard({
 }
 
 /*
- * My latest requests: leaves, short leaves
- * and shift swaps together, newest first.
+ * My latest requests: leaves, short leaves,
+ * shift swaps and punch corrections together,
+ * newest first.
  */
 export function RecentRequestsCard() {
   const {
@@ -481,6 +483,9 @@ export function RecentRequestsCard() {
   const shorts =
     useMyShortLeaves({ page: 1, limit: 50 }, canShort);
 
+  const corrections =
+    useMyCorrections({ page: 1, limit: 20 });
+
   const day = (value: string) =>
     formatDay(value, locale, { weekday: "long", day: "numeric", month: "long" });
 
@@ -515,6 +520,15 @@ export function RecentRequestsCard() {
         </StatusBadge>
       ),
       to: `${sectionHref("requests")}?view=swaps`,
+    })),
+    ...(corrections.data?.items ?? []).map((row) => ({
+      key: `correction-${row.id}`,
+      date: row.createdAt.slice(0, 10),
+      icon: <PencilLine />,
+      title: t("home.requests.correction", { direction: tAtt(`directions.${row.direction}`) }),
+      hint: day(row.workDate),
+      badge: <DecisionBadge status={row.status} />,
+      to: `${sectionHref("attendance")}?view=corrections`,
     })),
   ]
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -571,6 +585,19 @@ export function SecurityShortcutsCard() {
       "platform/account",
     );
 
+  const {
+    t: tCommon,
+  } =
+    useTranslation(
+      "common",
+    );
+
+  const [
+    signingOut,
+    setSigningOut,
+  ] =
+    useState(false);
+
   const security =
     sectionHref("security");
 
@@ -595,6 +622,36 @@ export function SecurityShortcutsCard() {
             title={t("home.security.sessions")}
             hint={t("home.security.sessionsHint")}
           />
+        </li>
+        <li>
+          <button
+            type="button"
+            disabled={signingOut}
+            onClick={() => {
+              setSigningOut(true);
+              void signOut();
+            }}
+            className="group flex w-full items-center gap-3 rounded-2xl border border-danger/25 bg-danger/5 px-3.5 py-3 text-start transition-colors hover:bg-danger/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring disabled:opacity-60"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-danger/12 text-danger"
+            >
+              {signingOut ? (
+                <LoaderCircle className="size-5 animate-spin" />
+              ) : (
+                <LogOut className="size-5 rtl:rotate-180" />
+              )}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate type-body-sm font-semibold text-danger">
+                {tCommon("composite.signOut")}
+              </span>
+              <span className="block truncate type-caption text-fg-muted">
+                {t("home.security.signOutHint")}
+              </span>
+            </span>
+          </button>
         </li>
       </ul>
     </SectionCard>

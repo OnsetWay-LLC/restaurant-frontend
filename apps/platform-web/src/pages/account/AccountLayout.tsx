@@ -1,20 +1,16 @@
 import {
   useEffect,
   useState,
-  type ReactNode,
 } from "react";
 
 import {
-  CalendarDays,
-  Fingerprint,
-  House,
-  Inbox,
   LayoutGrid,
   LogOut,
   ShieldCheck,
 } from "lucide-react";
 
 import {
+  Link,
   Navigate,
   Outlet,
   useLocation,
@@ -31,7 +27,7 @@ import {
 } from "@onsetway/auth";
 
 import {
-  BrandSphere,
+  OnsetwayBrand,
 } from "@onsetway/brand";
 
 import {
@@ -49,23 +45,13 @@ import {
 } from "@onsetway/i18n";
 
 import {
-  formatDay,
-  todayDay,
-} from "@onsetway/app-kit";
-
-import {
-  initialsOf,
-} from "@onsetway/self-service";
-
-import {
-  AppsHomeButton,
-  BottomTabBar,
-  BrandSidebar,
-  IconButton,
   LanguageSwitcher,
+  PillNav,
   ThemeSwitcher,
+  UserMenu,
   type BrandNavItem,
   type LanguageOption,
+  type UserMenuItem,
 } from "@onsetway/ui";
 
 import {
@@ -90,8 +76,11 @@ import {
   sectionFromPath,
   sectionHref,
   visibleSections,
-  type AccountSectionKey,
 } from "./account-sections";
+
+import {
+  SECTION_ICON,
+} from "./account-icons";
 
 import type {
   AccountContext,
@@ -107,13 +96,6 @@ const languages: LanguageOption[] =
     }),
   );
 
-const SECTION_ICON: Record<AccountSectionKey, ReactNode> = {
-  home: <House />,
-  schedule: <CalendarDays />,
-  attendance: <Fingerprint />,
-  requests: <Inbox />,
-  security: <ShieldCheck />,
-};
 
 /*
  * ==========================================
@@ -122,12 +104,13 @@ const SECTION_ICON: Record<AccountSectionKey, ReactNode> = {
  *
  * A personal space, not an admin screen:
  *
- * - brand-orange side menu (wide: icon +
- *   label; tablet: icons; phone: a floating
- *   tab bar at the bottom)
- * - a light top bar: section title + today's
- *   date, language, theme, initials
- * - the section, full width
+ *  [logo]  ( Home | Schedule | … | Apps )  [lang][☀][SN▾]
+ *
+ * - one light top bar: the brand logo, the
+ *   sections as a pill bar (phones: its own
+ *   row, swipes sideways), language, theme
+ *   and a menu (security, apps, sign out)
+ * - the section, full width, under it
  *
  * Sections come from account-sections.ts.
  * Employee-only sections are hidden for a
@@ -246,8 +229,17 @@ export function AccountLayout() {
     profile?.user.username ??
     "";
 
-  const items: BrandNavItem[] =
-    visible.map(
+  const signOutNow = () => {
+    setSigningOut(true);
+    void signOut();
+  };
+
+  /*
+   * The sections, then Apps (another place,
+   * so it closes the bar).
+   */
+  const items: BrandNavItem[] = [
+    ...visible.map(
       (key) => ({
         key,
         label: t(`sections.${key}.nav`),
@@ -255,11 +247,57 @@ export function AccountLayout() {
         href: sectionHref(key),
         active: key === current,
       }),
-    );
+    ),
+    ...(hasApps
+      ? [
+          {
+            key: "apps",
+            label: tCommon("composite.apps"),
+            icon: <LayoutGrid />,
+            href: APPS_HOME_HREF,
+          },
+        ]
+      : []),
+  ];
 
-  const locale =
-    i18n.resolvedLanguage ??
-    "en";
+  const menu: UserMenuItem[] = [
+    {
+      id: "security",
+      label: t("sections.security.nav"),
+      icon: <ShieldCheck className="size-4" />,
+      onSelect: () => navigate(sectionHref("security")),
+    },
+    ...(hasApps
+      ? [
+          {
+            id: "apps",
+            label: tCommon("composite.apps"),
+            icon: <LayoutGrid className="size-4" />,
+            onSelect: () => navigate(APPS_HOME_HREF),
+          },
+        ]
+      : []),
+    {
+      id: "sign-out",
+      label: tCommon("composite.signOut"),
+      icon: <LogOut className="size-4 rtl:rotate-180" />,
+      destructive: true,
+      separatorBefore: true,
+      disabled: signingOut,
+      onSelect: signOutNow,
+    },
+  ];
+
+  const nav = (className: string) => (
+    <PillNav
+      ariaLabel={t("nav.label")}
+      items={items}
+      onNavigate={(item) => {
+        navigate(item.href);
+      }}
+      className={className}
+    />
+  );
 
   const language = (
     <LanguageSwitcher
@@ -289,85 +327,20 @@ export function AccountLayout() {
   };
 
   return (
-    <div className="flex min-h-dvh bg-app-canvas text-fg">
-      <BrandSidebar
-        ariaLabel={t("nav.label")}
-        header={
-          <span className="flex items-center gap-3">
-            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-md">
-              <BrandSphere className="size-full" />
-            </span>
-            <span className="hidden min-w-0 lg:block">
-              <span className="block type-section-title font-bold leading-tight">
-                {t("page.eyebrow")}
-              </span>
-              <span className="block type-caption text-profile-fg-muted">
-                Onsetway
-              </span>
-            </span>
-          </span>
-        }
-        items={items}
-        secondaryItems={
-          hasApps
-            ? [
-                {
-                  key: "apps",
-                  label: tCommon("composite.apps"),
-                  icon: <LayoutGrid />,
-                  href: APPS_HOME_HREF,
-                },
-              ]
-            : []
-        }
-        onNavigate={(item) => {
-          navigate(item.href);
-        }}
-        user={{
-          name,
-          initials: initialsOf(name),
-          subtitle: me
-            ? t("identity.code", { code: me.employee.code })
-            : profile?.user.email ?? undefined,
-        }}
-        signOutLabel={tCommon("composite.signOut")}
-        signingOut={signingOut}
-        onSignOut={() => {
-          setSigningOut(true);
-          void signOut();
-        }}
-      />
+    <div className="min-h-dvh bg-app-canvas text-fg">
+      <header className="sticky top-0 z-30 border-b border-border/70 bg-app-bg/85 backdrop-blur">
+        <div className="mx-auto flex w-full max-w-[96rem] items-center gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
+          <Link
+            to={sectionHref("home")}
+            aria-label={t("sections.home.title")}
+            className="shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          >
+            <OnsetwayBrand size="clamp(2.5rem, 4vw, 3.25rem)" />
+          </Link>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-border/70 bg-app-bg/80 backdrop-blur">
-          <div className="mx-auto flex w-full max-w-[96rem] items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-border md:hidden dark:bg-white/95">
-              <BrandSphere className="size-full" />
-            </span>
+          {nav("mx-auto hidden lg:block")}
 
-            <div className="min-w-0 flex-1">
-              <h1 className="truncate type-section-title font-bold text-fg sm:type-page-title">
-                {t(`sections.${current}.title`)}
-              </h1>
-              <p className="truncate type-caption text-fg-secondary sm:type-body-sm">
-                {formatDay(todayDay(), locale, {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </p>
-            </div>
-
-            {hasApps && (
-              <AppsHomeButton
-                appearance="icon"
-                href={APPS_HOME_HREF}
-                label={tCommon("composite.apps")}
-                className="md:hidden"
-              />
-            )}
-
+          <div className="ms-auto flex items-center gap-2 lg:ms-0">
             <div className="hidden w-[9.5rem] sm:block">
               {language}
             </div>
@@ -382,48 +355,37 @@ export function AccountLayout() {
               switchToDarkLabel={tCommon("theme.switchToDark")}
             />
 
-            {/* Phones: the side menu (with sign out) is hidden */}
-            <IconButton
-              variant="ghost"
-              className="md:hidden"
-              icon={<LogOut className="size-5 rtl:rotate-180" />}
-              aria-label={tCommon("composite.signOut")}
-              disabled={signingOut}
-              onClick={() => {
-                setSigningOut(true);
-                void signOut();
-              }}
+            <UserMenu
+              name={name}
+              email={
+                me
+                  ? t("identity.code", { code: me.employee.code })
+                  : profile?.user.email ?? undefined
+              }
+              items={menu}
+              dir={i18n.dir()}
+              ariaLabel={tCommon("userMenu")}
             />
-
-            <span
-              aria-hidden="true"
-              className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft type-body-sm font-bold text-brand-primary ring-2 ring-brand-primary/25 sm:inline-flex"
-            >
-              {initialsOf(name)}
-            </span>
           </div>
-        </header>
+        </div>
 
-        <main className="mx-auto w-full max-w-[96rem] flex-1 space-y-5 px-4 pb-28 pt-5 sm:px-6 md:pb-10 lg:px-8">
-          <div className="sm:hidden">
-            {language}
-          </div>
+        {/* Phones and tablets: the bar on its own row, swipe sideways */}
+        <div className="mx-auto w-full max-w-[96rem] px-4 pb-2.5 sm:px-6 lg:hidden">
+          {nav("w-full")}
+        </div>
+      </header>
 
-          <MustChangePasswordBanner />
+      <main className="mx-auto w-full max-w-[96rem] space-y-5 px-4 pb-10 pt-5 sm:px-6 lg:px-8">
+        <div className="sm:hidden">
+          {language}
+        </div>
 
-          <SelfServiceScope branchId={me?.employee.branchId ?? null}>
-            <Outlet context={context} />
-          </SelfServiceScope>
-        </main>
-      </div>
+        <MustChangePasswordBanner />
 
-      <BottomTabBar
-        ariaLabel={t("nav.label")}
-        items={items}
-        onNavigate={(item) => {
-          navigate(item.href);
-        }}
-      />
+        <SelfServiceScope branchId={me?.employee.branchId ?? null}>
+          <Outlet context={context} />
+        </SelfServiceScope>
+      </main>
     </div>
   );
 }

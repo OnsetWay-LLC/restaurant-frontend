@@ -81,6 +81,20 @@ export const buttonVariants = cva(
           "hover:bg-action-danger-hover",
           "active:bg-action-danger-active",
         ],
+
+        /*
+         * A serious action that isn't the main
+         * one on the screen (sign out
+         * everywhere).
+         */
+        "destructive-outline": [
+          "border",
+          "border-danger",
+          "bg-transparent",
+          "text-danger",
+          "hover:bg-danger/8",
+          "active:bg-danger/12",
+        ],
       },
 
       size: {

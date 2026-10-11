@@ -7,8 +7,8 @@ import type {
  * «MY ACCOUNT» SECTIONS
  * ==========================================
  *
- * The one list the side menu, the phone tab
- * bar and the routes are built from. A new
+ * The one list the top pill bar and the
+ * routes are built from. A new
  * section (leave, payslips…) is one line here
  * plus its screen.
  *

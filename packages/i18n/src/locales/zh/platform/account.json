@@ -1,8 +1,9 @@
 {
   "sessions": {
     "title": "退出所有设备",
-    "description": "在您账户已登录的所有地方退出登录——包括其他电脑、手机和浏览器，以及当前浏览器。如果您在共用设备上登录过，或怀疑他人可能在使用您的账户，请使用此功能。",
-    "action": "退出所有设备"
+    "action": "退出所有设备",
+    "short": "你登录过的所有电脑、手机和浏览器，包括这台设备。",
+    "when": "如果你发现账号有异常活动，或在共用设备上登录过并想结束所有会话，请使用此功能。"
   },
   "confirm": {
     "title": "要退出所有设备吗？",
@@ -22,7 +23,10 @@
     "success": "密码已修改",
     "errors": {
       "rejected": "新密码被拒绝，请检查是否满足所有规则。"
-    }
+    },
+    "currentPlaceholder": "输入当前密码",
+    "newPlaceholder": "输入新密码",
+    "confirmPlaceholder": "再次输入新密码"
   },
   "page": {
     "eyebrow": "我的账户"
@@ -79,12 +83,6 @@
     "welcome": "欢迎回来",
     "employee": "员工",
     "seeAll": "查看全部",
-    "motto": "每一天都是创造更好体验的机会",
-    "today": {
-      "title": "今天",
-      "subtitle": "元气满满地开始新的一天",
-      "shift": "当前班次："
-    },
     "punches": {
       "title": "今日打卡",
       "empty": "今天还没有打卡。"
@@ -95,17 +93,33 @@
       "notConnected": "你的排班尚未接入。"
     },
     "requests": {
-      "title": "我最近的申请",
+      "title": "申请与更正",
       "new": "新申请",
       "empty": "你还没有提交申请。",
-      "swap": "换班 · {{kind}}"
+      "swap": "换班 · {{kind}}",
+      "correction": "打卡更正 · {{direction}}"
     },
     "security": {
       "title": "安全与账户",
       "password": "修改密码",
       "passwordHint": "保护账户安全",
       "sessions": "退出所有设备",
-      "sessionsHint": "结束所有活动会话"
+      "sessionsHint": "结束所有活动会话",
+      "signOutHint": "在此设备上退出"
+    },
+    "state": {
+      "in": "你正在上班",
+      "on_break": "你正在休息",
+      "out": "你目前不在班"
+    },
+    "journey": {
+      "title": "我的一天",
+      "done": "已完成",
+      "skipped": "未休息",
+      "now": "现在"
+    },
+    "shift": {
+      "title": "当前班次"
     }
   }
 }

@@ -55,9 +55,9 @@ export * from "./apps-home-button";
 
 export * from "./app-top-bar";
 
-export * from "./brand-sidebar";
+export * from "./pill-nav";
 
-export * from "./bottom-tab-bar";
+export * from "./day-journey";
 
 export * from "./timeline";
 

@@ -1,8 +1,9 @@
 {
   "sessions": {
     "title": "Tüm cihazlarda oturumu kapat",
-    "description": "Hesabınızın açık olduğu her yerde oturumunuzu kapatır: diğer bilgisayarlar, telefonlar ve tarayıcılar, bu tarayıcı dahil. Ortak bir cihazda oturum açtıysanız veya başka birinin hesabınıza erişebileceğini düşünüyorsanız kullanın.",
-    "action": "Tüm cihazlarda oturumu kapat"
+    "action": "Tüm cihazlarda oturumu kapat",
+    "short": "Oturum açtığın tüm bilgisayarlar, telefonlar ve tarayıcılar — bu cihaz dahil.",
+    "when": "Hesabında olağan dışı bir şey fark edersen ya da ortak bir cihazda oturum açtıysan ve tüm oturumları kapatmak istersen kullan."
   },
   "confirm": {
     "title": "Tüm cihazlarda oturum kapatılsın mı?",
@@ -22,7 +23,10 @@
     "success": "Şifreniz değiştirildi",
     "errors": {
       "rejected": "Yeni şifre reddedildi. Tüm kuralları karşıladığını kontrol edin."
-    }
+    },
+    "currentPlaceholder": "Mevcut şifreni gir",
+    "newPlaceholder": "Yeni bir şifre gir",
+    "confirmPlaceholder": "Yeni şifreyi tekrar gir"
   },
   "page": {
     "eyebrow": "Hesabım"
@@ -79,12 +83,6 @@
     "welcome": "Tekrar hoş geldin",
     "employee": "Çalışan",
     "seeAll": "Tümünü gör",
-    "motto": "Her gün daha iyi bir deneyim yaratmak için bir fırsat",
-    "today": {
-      "title": "Bugün",
-      "subtitle": "Güne enerjiyle başla",
-      "shift": "Mevcut vardiya:"
-    },
     "punches": {
       "title": "Bugünkü kayıtlar",
       "empty": "Bugün henüz kayıt yok."
@@ -95,17 +93,33 @@
       "notConnected": "Vardiyaların henüz bağlı değil."
     },
     "requests": {
-      "title": "Son taleplerim",
+      "title": "Talepler ve düzeltmeler",
       "new": "Yeni talep",
       "empty": "Henüz talep göndermedin.",
-      "swap": "Vardiya değişimi · {{kind}}"
+      "swap": "Vardiya değişimi · {{kind}}",
+      "correction": "Giriş-çıkış düzeltmesi · {{direction}}"
     },
     "security": {
       "title": "Güvenlik ve hesap",
       "password": "Şifreyi değiştir",
       "passwordHint": "Hesabını güvende tut",
       "sessions": "Tüm cihazlardan çıkış yap",
-      "sessionsHint": "Tüm etkin oturumları sonlandır"
+      "sessionsHint": "Tüm etkin oturumları sonlandır",
+      "signOutHint": "Bu cihazda oturumu kapat"
+    },
+    "state": {
+      "in": "Şu an mesaidesin",
+      "on_break": "Şu an moladasın",
+      "out": "Şu an mesai dışındasın"
+    },
+    "journey": {
+      "title": "Günüm",
+      "done": "Tamam",
+      "skipped": "Kullanılmadı",
+      "now": "Şimdi"
+    },
+    "shift": {
+      "title": "Geçerli vardiya"
     }
   }
 }

@@ -42,6 +42,7 @@ const meta = {
         "outline",
         "ghost",
         "destructive",
+        "destructive-outline",
       ],
     },
 

@@ -35,13 +35,21 @@ import {
   SecurityContent,
 } from "../SecuritySection";
 
+import {
+  SECTION_ICON,
+} from "../account-icons";
+
+import type {
+  AccountSectionKey,
+} from "../account-sections";
+
 /*
  * ==========================================
  * «MY ACCOUNT» — SECTIONS
  * ==========================================
  *
- * Each section: a one-line description under
- * the top bar's title, then its content (the
+ * Each section: its title and a one-line
+ * description, then its content (the
  * same self-service screens as before, now
  * full width). Employee sections wait for
  * GET /attendance/me/today; the layout sends
@@ -51,7 +59,7 @@ function Intro({
   section,
   children,
 }: {
-  section: string;
+  section: AccountSectionKey;
   children: ReactNode;
 }) {
   const {
@@ -63,9 +71,22 @@ function Intro({
 
   return (
     <div className="space-y-5">
-      <p className="type-body text-fg-secondary">
-        {t(`sections.${section}.description`)}
-      </p>
+      <div className="flex items-center gap-4">
+        <span
+          aria-hidden="true"
+          className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand-primary ring-1 ring-brand-primary/15 [&>svg]:size-6"
+        >
+          {SECTION_ICON[section]}
+        </span>
+        <div className="min-w-0 space-y-0.5">
+          <h1 className="type-page-title font-bold text-fg">
+            {t(`sections.${section}.title`)}
+          </h1>
+          <p className="type-body text-fg-secondary">
+            {t(`sections.${section}.description`)}
+          </p>
+        </div>
+      </div>
       {children}
     </div>
   );
@@ -156,9 +177,7 @@ export function RequestsSection() {
 export function SecuritySection() {
   return (
     <Intro section="security">
-      <div className="max-w-4xl">
-        <SecurityContent />
-      </div>
+      <SecurityContent />
     </Intro>
   );
 }

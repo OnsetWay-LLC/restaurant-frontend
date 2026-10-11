@@ -537,6 +537,71 @@ export function punchButtons(allowed: readonly PunchDirection[]): { direction: P
   return list.map((direction) => ({ direction, primary: direction === main }));
 }
 
+/*
+ * «My day» on Home: the four punches in
+ * order. Done = a kept punch of that kind
+ * (its latest time); the step due now = the
+ * first one not done yet that the server
+ * allows (falls back to the main allowed
+ * punch, e.g. a second check-in); a break the
+ * day went past without = skipped. `others`
+ * are the other punches allowed right now
+ * (check out without a break).
+ */
+export type JourneyStatus = "done" | "current" | "upcoming" | "skipped";
+
+export interface JourneyStep {
+  direction: PunchDirection;
+  status: JourneyStatus;
+  at: string | null;
+}
+
+export function dayJourney(
+  me: Pick<MeToday, "allowed" | "punches">,
+): { steps: JourneyStep[]; current: PunchDirection | null; others: PunchDirection[] } {
+  const kept = me.punches.filter((punch) => !punch.voided);
+
+  const latest = (direction: PunchDirection): string | null =>
+    kept
+      .filter((punch) => punch.direction === direction)
+      .map((punch) => punch.at)
+      .sort()
+      .reverse()[0] ?? null;
+
+  const buttons = punchButtons(me.allowed);
+
+  const current =
+    PUNCH_ORDER.find((direction) => me.allowed.includes(direction) && latest(direction) === null) ??
+    buttons.find((button) => button.primary)?.direction ??
+    null;
+
+  const checkedOut = latest("check_out") !== null && current === null;
+
+  const steps = PUNCH_ORDER.map((direction): JourneyStep => {
+    const at = latest(direction);
+
+    if (direction === current) {
+      return { direction, status: "current", at };
+    }
+
+    if (at !== null) {
+      return { direction, status: "done", at };
+    }
+
+    const passed =
+      checkedOut ||
+      (current !== null && PUNCH_ORDER.indexOf(direction) < PUNCH_ORDER.indexOf(current));
+
+    return { direction, status: passed ? "skipped" : "upcoming", at };
+  });
+
+  return {
+    steps,
+    current,
+    others: buttons.map((button) => button.direction).filter((direction) => direction !== current),
+  };
+}
+
 export function newClientId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
     return crypto.randomUUID();

@@ -1,21 +1,13 @@
 import {
-  useEffect,
-  useState,
-} from "react";
-
-import {
-  CalendarDays,
-  Clock3,
   LoaderCircle,
   MapPin,
-  Sun,
+  Route,
   TriangleAlert,
   Wifi,
 } from "lucide-react";
 
 import {
   formatBranchTime,
-  formatDay,
 } from "@onsetway/app-kit";
 
 import {
@@ -25,28 +17,34 @@ import {
 
 import {
   BUTTON_ICON,
-  punchButtons,
-  shiftText,
-  STATE_TONE,
+  dayJourney,
   usePunchAction,
   type MeToday,
+  type PunchDirection,
 } from "@onsetway/self-service";
 
 import {
   Button,
+  DayJourney,
   InfoBanner,
-  StatusBadge,
+  SectionCard,
 } from "@onsetway/ui";
 
 /*
  * ==========================================
- * TODAY — PUNCH PANEL (Home)
+ * TODAY — MY DAY (Home)
  * ==========================================
  *
- * The day at a glance and the punch that
- * makes sense now (one big button; break /
- * other allowed punches as small ones). Same
- * rules and messages as everywhere
+ *  ✓ Check in      08:00  Done
+ *  ◉ Start break          [ Start break ]
+ *  ○ End break
+ *  ○ Check out
+ *
+ * The day as four steps; the punch is made
+ * from the step that's due (other punches the
+ * server allows right now — e.g. checking out
+ * without a break — as small buttons under
+ * it). Same rules and messages as everywhere
  * (usePunchAction → POST /attendance/
  * check-ins).
  */
@@ -82,33 +80,15 @@ export function TodayPanel({
   } =
     usePunchAction(me);
 
-  const [
-    now,
-    setNow,
-  ] =
-    useState(() => new Date());
+  const journey =
+    dayJourney(me);
 
-  useEffect(() => {
-    const timer =
-      window.setInterval(
-        () => setNow(new Date()),
-        30_000,
-      );
+  const label = (direction: PunchDirection) =>
+    busy === "locating" && active === direction
+      ? tAtt("today.locating")
+      : tAtt(`today.buttons.${direction}`);
 
-    return () =>
-      window.clearInterval(timer);
-  }, []);
-
-  const buttons =
-    punchButtons(me.allowed);
-
-  const main =
-    buttons.find((button) => button.primary);
-
-  const others =
-    buttons.filter((button) => !button.primary);
-
-  const icon = (direction: (typeof buttons)[number]["direction"]) =>
+  const icon = (direction: PunchDirection) =>
     busy !== null && active === direction ? (
       <LoaderCircle
         aria-hidden="true"
@@ -118,121 +98,92 @@ export function TodayPanel({
       BUTTON_ICON[direction]
     );
 
-  return (
-    <section className="flex h-full flex-col gap-5 rounded-[1.25rem] border border-border bg-surface p-5 shadow-xs sm:p-6 dark:shadow-none">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="flex items-center gap-2 type-section-title font-bold text-fg">
-            <Sun
-              aria-hidden="true"
-              className="size-5 text-warning"
-            />
-            {t("home.today.title")}
-          </h2>
-          <p className="type-caption text-fg-muted">
-            {t("home.today.subtitle")}
-          </p>
-        </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-muted px-3 py-1.5 type-caption font-medium text-fg-secondary">
-          <CalendarDays
-            aria-hidden="true"
-            className="size-3.5"
-          />
-          {formatDay(me.workDate, locale, {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-          })}
-        </span>
-      </div>
-
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-1">
-          <p
-            className="text-[2.75rem] font-extrabold leading-none tabular-nums text-fg sm:text-[3.25rem]"
-            aria-live="off"
-          >
-            {formatBranchTime(now.toISOString(), zone, locale)}
-          </p>
-          <p className="flex items-center gap-1.5 type-body-sm text-fg-secondary">
-            <Clock3
-              aria-hidden="true"
-              className="size-4 text-brand-primary"
-            />
-            <span className="font-medium text-fg-muted">
-              {t("home.today.shift")}
-            </span>
-            {shiftText(me.assignment, zone, locale, tAtt)}
-          </p>
-        </div>
-        <div className="flex flex-col items-end gap-1.5">
-          <StatusBadge status={STATE_TONE[me.state]}>
-            {tAtt(`today.states.${me.state}`)}
-          </StatusBadge>
-          <span className="inline-flex items-center gap-1 type-caption text-fg-muted">
-            {me.mode === "ip" ? (
-              <Wifi
-                aria-hidden="true"
-                className="size-3.5"
-              />
-            ) : (
-              <MapPin
-                aria-hidden="true"
-                className="size-3.5"
-              />
-            )}
-            {tAtt(`today.modes.${me.mode}`)}
-          </span>
-        </div>
-      </div>
-
-      {problem && (
-        <InfoBanner
-          tone="danger"
-          icon={<TriangleAlert />}
-          title={problem.title}
-          description={problem.description}
-        />
-      )}
-
-      <div className="mt-auto flex flex-col gap-2 sm:flex-row">
-        {main ? (
+  const action =
+    journey.current && (
+      <div className="flex flex-wrap gap-2">
+        <Button
+          className="rounded-xl shadow-md shadow-brand-primary/25"
+          disabled={busy !== null}
+          onClick={() => {
+            void send(journey.current as PunchDirection);
+          }}
+        >
+          {icon(journey.current)}
+          {label(journey.current)}
+        </Button>
+        {journey.others.map((direction) => (
           <Button
-            size="lg"
-            className="w-full rounded-2xl shadow-lg shadow-brand-primary/25 sm:flex-1"
+            key={direction}
+            variant="outline"
+            className="rounded-xl"
             disabled={busy !== null}
             onClick={() => {
-              void send(main.direction);
+              void send(direction);
             }}
           >
-            {icon(main.direction)}
-            {busy === "locating" && active === main.direction
-              ? tAtt("today.locating")
-              : tAtt(`today.buttons.${main.direction}`)}
+            {icon(direction)}
+            {label(direction)}
           </Button>
-        ) : (
-          <p className="w-full rounded-2xl bg-surface-muted sm:flex-1 px-4 py-3 text-center type-body-sm font-medium text-fg-secondary">
+        ))}
+      </div>
+    );
+
+  return (
+    <SectionCard
+      title={t("home.journey.title")}
+      icon={<Route />}
+      actions={
+        <span className="inline-flex items-center gap-1 rounded-full bg-surface-muted px-2.5 py-1 type-caption font-medium text-fg-secondary">
+          {me.mode === "ip" ? (
+            <Wifi
+              aria-hidden="true"
+              className="size-3.5"
+            />
+          ) : (
+            <MapPin
+              aria-hidden="true"
+              className="size-3.5"
+            />
+          )}
+          {tAtt(`today.modes.${me.mode}`)}
+        </span>
+      }
+    >
+      <div className="space-y-4">
+        {problem && (
+          <InfoBanner
+            tone="danger"
+            icon={<TriangleAlert />}
+            title={problem.title}
+            description={problem.description}
+          />
+        )}
+
+        <DayJourney
+          steps={journey.steps.map((step) => ({
+            key: step.direction,
+            label: tAtt(`directions.${step.direction}`),
+            icon: BUTTON_ICON[step.direction],
+            status: step.status,
+            time: step.at ? formatBranchTime(step.at, zone, locale) : undefined,
+            note:
+              step.status === "done"
+                ? t("home.journey.done")
+                : step.status === "skipped"
+                  ? t("home.journey.skipped")
+                  : step.status === "current"
+                    ? t("home.journey.now")
+                    : undefined,
+          }))}
+          action={action}
+        />
+
+        {!journey.current && (
+          <p className="rounded-2xl bg-surface-muted px-4 py-3 text-center type-body-sm font-medium text-fg-secondary">
             {tAtt("today.dayDone")}
           </p>
         )}
-        {others.map(
-          (button) => (
-            <Button
-              key={button.direction}
-              size="lg"
-              variant="outline"
-              className="rounded-2xl"
-              disabled={busy !== null}
-              onClick={() => {
-                void send(button.direction);
-              }}
-            >
-              {icon(button.direction)}
-              {tAtt(`today.buttons.${button.direction}`)}
-            </Button>
-          ),
-        )}
       </div>
-    </section>
+    </SectionCard>
   );
 }

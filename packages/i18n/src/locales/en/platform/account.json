@@ -1,8 +1,9 @@
 {
   "sessions": {
     "title": "Sign out of all devices",
-    "description": "Signs you out everywhere your account is signed in — other computers, phones and browsers, including this one. Use it if you signed in on a shared device or think someone else may have access to your account.",
-    "action": "Sign out of all devices"
+    "action": "Sign out of all devices",
+    "short": "Every computer, phone and browser you're signed in on — including this one.",
+    "when": "Use it if you notice anything unusual on your account, or if you signed in on a shared device and want to end every session."
   },
   "confirm": {
     "title": "Sign out of all devices?",
@@ -22,7 +23,10 @@
     "success": "Your password was changed",
     "errors": {
       "rejected": "The new password was rejected. Check that it meets every rule."
-    }
+    },
+    "currentPlaceholder": "Enter your current password",
+    "newPlaceholder": "Enter a new password",
+    "confirmPlaceholder": "Enter the new password again"
   },
   "page": {
     "eyebrow": "My account"
@@ -79,12 +83,6 @@
     "welcome": "Welcome back",
     "employee": "Employee",
     "seeAll": "See all",
-    "motto": "Every day is a chance to make a better experience",
-    "today": {
-      "title": "Today",
-      "subtitle": "Start your day full of energy",
-      "shift": "Current shift:"
-    },
     "punches": {
       "title": "Today's punches",
       "empty": "No punches yet today."
@@ -95,17 +93,33 @@
       "notConnected": "Your schedule isn't connected yet."
     },
     "requests": {
-      "title": "My latest requests",
+      "title": "Requests & corrections",
       "new": "New request",
       "empty": "You haven't sent any requests yet.",
-      "swap": "Shift swap · {{kind}}"
+      "swap": "Shift swap · {{kind}}",
+      "correction": "Punch fix · {{direction}}"
     },
     "security": {
       "title": "Security & account",
       "password": "Change password",
       "passwordHint": "Keep your account safe",
       "sessions": "Sign out of all devices",
-      "sessionsHint": "End every active session"
+      "sessionsHint": "End every active session",
+      "signOutHint": "Sign out on this device"
+    },
+    "state": {
+      "in": "You're on shift now",
+      "on_break": "You're on a break",
+      "out": "You're off shift"
+    },
+    "journey": {
+      "title": "My day",
+      "done": "Done",
+      "skipped": "Not taken",
+      "now": "Due now"
+    },
+    "shift": {
+      "title": "Current shift"
     }
   }
 }

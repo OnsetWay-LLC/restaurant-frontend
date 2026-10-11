@@ -1,8 +1,9 @@
 {
   "sessions": {
     "title": "Se déconnecter de tous les appareils",
-    "description": "Vous déconnecte partout où votre compte est connecté : autres ordinateurs, téléphones et navigateurs, y compris celui-ci. Utilisez cette option si vous vous êtes connecté sur un appareil partagé ou pensez que quelqu’un d’autre a accès à votre compte.",
-    "action": "Se déconnecter de tous les appareils"
+    "action": "Se déconnecter de tous les appareils",
+    "short": "Tous les ordinateurs, téléphones et navigateurs où vous êtes connecté, y compris celui-ci.",
+    "when": "À utiliser si vous remarquez une activité inhabituelle sur votre compte, ou si vous vous êtes connecté sur un appareil partagé et voulez fermer toutes les sessions."
   },
   "confirm": {
     "title": "Se déconnecter de tous les appareils ?",
@@ -22,7 +23,10 @@
     "success": "Votre mot de passe a été modifié",
     "errors": {
       "rejected": "Le nouveau mot de passe a été refusé. Vérifiez qu'il respecte toutes les règles."
-    }
+    },
+    "currentPlaceholder": "Saisissez votre mot de passe actuel",
+    "newPlaceholder": "Saisissez un nouveau mot de passe",
+    "confirmPlaceholder": "Saisissez à nouveau le nouveau mot de passe"
   },
   "page": {
     "eyebrow": "Mon compte"
@@ -79,12 +83,6 @@
     "welcome": "Bon retour",
     "employee": "Employé",
     "seeAll": "Tout voir",
-    "motto": "Chaque jour est une chance de créer une meilleure expérience",
-    "today": {
-      "title": "Aujourd’hui",
-      "subtitle": "Commencez votre journée plein d’énergie",
-      "shift": "Service actuel :"
-    },
     "punches": {
       "title": "Pointages du jour",
       "empty": "Aucun pointage aujourd’hui."
@@ -95,17 +93,33 @@
       "notConnected": "Votre planning n’est pas encore connecté."
     },
     "requests": {
-      "title": "Mes dernières demandes",
+      "title": "Demandes et corrections",
       "new": "Nouvelle demande",
       "empty": "Vous n’avez encore envoyé aucune demande.",
-      "swap": "Échange de service · {{kind}}"
+      "swap": "Échange de service · {{kind}}",
+      "correction": "Correction de pointage · {{direction}}"
     },
     "security": {
       "title": "Sécurité et compte",
       "password": "Changer le mot de passe",
       "passwordHint": "Protégez votre compte",
       "sessions": "Se déconnecter de tous les appareils",
-      "sessionsHint": "Mettre fin à toutes les sessions actives"
+      "sessionsHint": "Mettre fin à toutes les sessions actives",
+      "signOutHint": "Se déconnecter de cet appareil"
+    },
+    "state": {
+      "in": "Vous êtes en service",
+      "on_break": "Vous êtes en pause",
+      "out": "Vous n’êtes pas en service"
+    },
+    "journey": {
+      "title": "Ma journée",
+      "done": "Fait",
+      "skipped": "Non prise",
+      "now": "Maintenant"
+    },
+    "shift": {
+      "title": "Poste actuel"
     }
   }
 }

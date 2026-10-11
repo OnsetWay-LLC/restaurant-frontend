@@ -1,8 +1,9 @@
 {
   "sessions": {
     "title": "Auf allen Geräten abmelden",
-    "description": "Meldet Sie überall ab, wo Ihr Konto angemeldet ist – auf anderen Computern, Telefonen und Browsern, einschließlich diesem. Nutzen Sie dies, wenn Sie sich auf einem gemeinsam genutzten Gerät angemeldet haben oder vermuten, dass jemand anderes Zugriff auf Ihr Konto hat.",
-    "action": "Auf allen Geräten abmelden"
+    "action": "Auf allen Geräten abmelden",
+    "short": "Alle Computer, Handys und Browser, auf denen du angemeldet bist – auch dieser.",
+    "when": "Nutze das, wenn dir etwas Ungewöhnliches an deinem Konto auffällt oder du dich an einem geteilten Gerät angemeldet hast und alle Sitzungen beenden willst."
   },
   "confirm": {
     "title": "Auf allen Geräten abmelden?",
@@ -22,7 +23,10 @@
     "success": "Ihr Passwort wurde geändert",
     "errors": {
       "rejected": "Das neue Passwort wurde abgelehnt. Prüfen Sie, ob es alle Regeln erfüllt."
-    }
+    },
+    "currentPlaceholder": "Aktuelles Passwort eingeben",
+    "newPlaceholder": "Neues Passwort eingeben",
+    "confirmPlaceholder": "Neues Passwort wiederholen"
   },
   "page": {
     "eyebrow": "Mein Konto"
@@ -79,12 +83,6 @@
     "welcome": "Willkommen zurück",
     "employee": "Mitarbeiter",
     "seeAll": "Alle ansehen",
-    "motto": "Jeder Tag ist eine Chance für ein besseres Erlebnis",
-    "today": {
-      "title": "Heute",
-      "subtitle": "Starte voller Energie in den Tag",
-      "shift": "Aktuelle Schicht:"
-    },
     "punches": {
       "title": "Heutige Stempelungen",
       "empty": "Heute noch keine Stempelungen."
@@ -95,17 +93,33 @@
       "notConnected": "Dein Dienstplan ist noch nicht verbunden."
     },
     "requests": {
-      "title": "Meine letzten Anträge",
+      "title": "Anträge & Korrekturen",
       "new": "Neuer Antrag",
       "empty": "Du hast noch keine Anträge gesendet.",
-      "swap": "Schichttausch · {{kind}}"
+      "swap": "Schichttausch · {{kind}}",
+      "correction": "Stempelkorrektur · {{direction}}"
     },
     "security": {
       "title": "Sicherheit & Konto",
       "password": "Passwort ändern",
       "passwordHint": "Halte dein Konto sicher",
       "sessions": "Auf allen Geräten abmelden",
-      "sessionsHint": "Alle aktiven Sitzungen beenden"
+      "sessionsHint": "Alle aktiven Sitzungen beenden",
+      "signOutHint": "Auf diesem Gerät abmelden"
+    },
+    "state": {
+      "in": "Du bist gerade im Dienst",
+      "on_break": "Du machst gerade Pause",
+      "out": "Du hast gerade frei"
+    },
+    "journey": {
+      "title": "Mein Tag",
+      "done": "Erledigt",
+      "skipped": "Nicht genommen",
+      "now": "Jetzt fällig"
+    },
+    "shift": {
+      "title": "Aktuelle Schicht"
     }
   }
 }

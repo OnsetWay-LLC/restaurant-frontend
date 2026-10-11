@@ -252,9 +252,9 @@
 --brand-logo-shadow: #5A2404;
 
   /* «My account» brand surfaces */
-  --profile-from: #E07B0A;
+  --profile-from: #C4600B;
   --profile-via: #B45309;
-  --profile-to: #8A3A06;
+  --profile-to: #A84D08;
   --profile-fg: #FFFFFF;
   --profile-fg-muted: rgb(255 255 255 / 0.78);
 }
@@ -326,10 +326,10 @@
   --brand-logo-line: #F59E0B;
   --brand-logo-shadow: #7C2D12;
 
-  /* «My account» brand surfaces (deeper at night) */
-  --profile-from: #B45309;
-  --profile-via: #8A3A06;
-  --profile-to: #4A1E04;
+  /* «My account» brand surfaces (same orange at night) */
+  --profile-from: #C2690A;
+  --profile-via: #B45F08;
+  --profile-to: #A65507;
   --profile-fg: #FFFFFF;
   --profile-fg-muted: rgb(255 255 255 / 0.72);
 }
@@ -396,28 +396,23 @@
   }
 
   /*
-   * «My account» side menu and hero: the
-   * brand orange as a soft diagonal gradient
-   * with two light blooms (youthful, not
-   * flat). White text on top (profile-fg).
+   * «My account» hero: the brand orange
+   * itself with a light diagonal shift and one
+   * soft bloom, never a different colour.
+   * White text on top (profile-fg).
    */
   .bg-profile {
     background-color: var(--profile-via);
     background-image:
       radial-gradient(
-        28rem 20rem at 110% -10%,
-        rgb(255 255 255 / 0.18),
-        transparent 60%
-      ),
-      radial-gradient(
-        22rem 18rem at -20% 110%,
-        rgb(0 0 0 / 0.18),
-        transparent 60%
+        30rem 18rem at 100% 0%,
+        rgb(255 255 255 / 0.1),
+        transparent 65%
       ),
       linear-gradient(
-        160deg,
+        120deg,
         var(--profile-from),
-        var(--profile-via) 55%,
+        var(--profile-via) 50%,
         var(--profile-to)
       );
   }

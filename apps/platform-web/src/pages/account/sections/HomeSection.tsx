@@ -21,7 +21,6 @@ import {
 } from "../account-context";
 
 import {
-  MottoCard,
   RecentRequestsCard,
   SecurityShortcutsCard,
   TodayPunchesCard,
@@ -42,11 +41,12 @@ import {
  * MY ACCOUNT — HOME (/account)
  * ==========================================
  *
- *  [ Welcome back, Sara Nabil · Employee   ]
- *  [ Today: clock + punch ][ motto card    ]
- *  [ net ][ late ][ overtime ]
- *  [ today's punches ][ my next shifts     ]
- *  [ my latest requests ][ security        ]
+ *  [ Welcome back, Sara Nabil   date · 08:42 ● ]
+ *  [ annual ][ net ][ late ][ overtime ]
+ *  [ today's punches ][ my day ][ next shifts ]
+ *  [ requests & corrections    ][ security    ]
+ *
+ * Phones: "my day" (the punch) comes first.
  *
  * Without an employee file: who I am, why
  * punching isn't here, and Security.
@@ -95,6 +95,7 @@ export function HomeSection() {
 
     return (
       <div className="space-y-5">
+        <h1 className="sr-only">{t("sections.home.title")}</h1>
         <WelcomeHero me={null} />
 
         {(link === "not_linked" || link === "not_active") && (
@@ -133,24 +134,28 @@ export function HomeSection() {
 
   return (
     <div className="space-y-5">
-      <WelcomeHero me={me} />
+      <h1 className="sr-only">{t("sections.home.title")}</h1>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <TodayPanel me={me} />
-        <div className="hidden lg:block">
-          <MottoCard />
-        </div>
-      </div>
+      <WelcomeHero me={me} />
 
       <TodayStats me={me} />
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <TodayPunchesCard me={me} />
-        <UpcomingShiftsCard me={me} />
+      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="order-2 min-w-0 xl:order-1">
+          <TodayPunchesCard me={me} />
+        </div>
+        <div className="order-1 min-w-0 xl:order-2">
+          <TodayPanel me={me} />
+        </div>
+        <div className="order-3 min-w-0 md:col-span-2 xl:col-span-1">
+          <UpcomingShiftsCard me={me} />
+        </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <RecentRequestsCard />
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-3">
+        <div className="min-w-0 xl:col-span-2">
+          <RecentRequestsCard />
+        </div>
         <SecurityShortcutsCard />
       </div>
     </div>

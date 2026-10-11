@@ -1,10 +1,10 @@
 export {
-  BrandSidebar,
-} from "./BrandSidebar";
+  PillNav,
+} from "./PillNav";
 
 export type {
-  BrandSidebarProps,
-} from "./BrandSidebar";
+  PillNavProps,
+} from "./PillNav";
 
 export {
   followInApp,

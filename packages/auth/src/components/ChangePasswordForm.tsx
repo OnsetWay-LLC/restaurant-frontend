@@ -8,6 +8,7 @@ import {
 
 import {
   AlertCircle,
+  LockKeyhole,
 } from "lucide-react";
 
 import {
@@ -301,73 +302,89 @@ export function ChangePasswordForm({
         />
       )}
 
-      <FormField
-        id="current-password"
-        label={t("password.current")}
-        required
-        error={fieldError(
-          "currentPassword",
-        )}
-      >
-        <PasswordInput
-          id="current-password"
-          autoComplete="current-password"
-          {...passwordLabels}
-          {...form.register(
-            "currentPassword",
-          )}
-        />
-      </FormField>
+      {/*
+        * Wide: the policy on the start side,
+        * the fields next to it (checked live
+        * while typing). Phones: fields first.
+        */}
+      <div className="grid gap-5 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:items-start lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-5 md:order-last">
+          <FormField
+            id="current-password"
+            label={t("password.current")}
+            required
+            error={fieldError(
+              "currentPassword",
+            )}
+          >
+            <PasswordInput
+              id="current-password"
+              autoComplete="current-password"
+              placeholder={t("password.currentPlaceholder")}
+              {...passwordLabels}
+              {...form.register(
+                "currentPassword",
+              )}
+            />
+          </FormField>
 
-      <FormField
-        id="new-password"
-        label={t("password.new")}
-        required
-        error={fieldError(
-          "newPassword",
-        )}
-      >
-        <PasswordInput
-          id="new-password"
-          autoComplete="new-password"
-          aria-describedby="change-password-requirements"
-          {...passwordLabels}
-          {...form.register(
-            "newPassword",
-          )}
-        />
-      </FormField>
+          <FormField
+            id="new-password"
+            label={t("password.new")}
+            required
+            error={fieldError(
+              "newPassword",
+            )}
+          >
+            <PasswordInput
+              id="new-password"
+              autoComplete="new-password"
+              aria-describedby="change-password-requirements"
+              placeholder={t("password.newPlaceholder")}
+              {...passwordLabels}
+              {...form.register(
+                "newPassword",
+              )}
+            />
+          </FormField>
 
-      <PasswordRequirements
-        id="change-password-requirements"
-        password={newPassword}
-      />
+          <FormField
+            id="confirm-password"
+            label={t("password.confirm")}
+            required
+            error={fieldError(
+              "confirmPassword",
+            )}
+          >
+            <PasswordInput
+              id="confirm-password"
+              autoComplete="new-password"
+              placeholder={t("password.confirmPlaceholder")}
+              {...passwordLabels}
+              {...form.register(
+                "confirmPassword",
+              )}
+            />
+          </FormField>
+        </div>
 
-      <FormField
-        id="confirm-password"
-        label={t("password.confirm")}
-        required
-        error={fieldError(
-          "confirmPassword",
-        )}
-      >
-        <PasswordInput
-          id="confirm-password"
-          autoComplete="new-password"
-          {...passwordLabels}
-          {...form.register(
-            "confirmPassword",
-          )}
+        <PasswordRequirements
+          id="change-password-requirements"
+          password={newPassword}
         />
-      </FormField>
+      </div>
 
       <Button
         type="submit"
         size="lg"
-        className="w-full sm:w-auto"
+        className="w-full"
         isLoading={isSubmitting}
         loadingText={t("password.saving")}
       >
+        <LockKeyhole
+          aria-hidden="true"
+          className="size-4"
+        />
         {t("password.submit")}
       </Button>
     </form>

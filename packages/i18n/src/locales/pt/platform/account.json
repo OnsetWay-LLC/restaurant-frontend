@@ -1,8 +1,9 @@
 {
   "sessions": {
     "title": "Sair de todos os dispositivos",
-    "description": "Encerra sua sessão em todos os lugares onde sua conta está conectada — outros computadores, celulares e navegadores, incluindo este. Use se você entrou em um dispositivo compartilhado ou acha que outra pessoa pode ter acesso à sua conta.",
-    "action": "Sair de todos os dispositivos"
+    "action": "Sair de todos os dispositivos",
+    "short": "Todos os computadores, celulares e navegadores em que você entrou, incluindo este.",
+    "when": "Use se notar algo estranho na sua conta ou se entrou em um dispositivo compartilhado e quer encerrar todas as sessões."
   },
   "confirm": {
     "title": "Sair de todos os dispositivos?",
@@ -22,7 +23,10 @@
     "success": "A sua palavra-passe foi alterada",
     "errors": {
       "rejected": "A nova palavra-passe foi rejeitada. Verifique se cumpre todas as regras."
-    }
+    },
+    "currentPlaceholder": "Digite sua senha atual",
+    "newPlaceholder": "Digite uma nova senha",
+    "confirmPlaceholder": "Digite a nova senha novamente"
   },
   "page": {
     "eyebrow": "A minha conta"
@@ -79,12 +83,6 @@
     "welcome": "Bem-vindo de volta",
     "employee": "Funcionário",
     "seeAll": "Ver tudo",
-    "motto": "Cada dia é uma oportunidade para criar uma experiência melhor",
-    "today": {
-      "title": "Hoje",
-      "subtitle": "Comece o seu dia com energia",
-      "shift": "Turno atual:"
-    },
     "punches": {
       "title": "Registos de hoje",
       "empty": "Ainda sem registos hoje."
@@ -95,17 +93,33 @@
       "notConnected": "O seu horário ainda não está ligado."
     },
     "requests": {
-      "title": "Os meus últimos pedidos",
+      "title": "Pedidos e correções",
       "new": "Novo pedido",
       "empty": "Ainda não enviou pedidos.",
-      "swap": "Troca de turno · {{kind}}"
+      "swap": "Troca de turno · {{kind}}",
+      "correction": "Correção de ponto · {{direction}}"
     },
     "security": {
       "title": "Segurança e conta",
       "password": "Alterar palavra-passe",
       "passwordHint": "Mantenha a sua conta segura",
       "sessions": "Terminar sessão em todos os dispositivos",
-      "sessionsHint": "Terminar todas as sessões ativas"
+      "sessionsHint": "Terminar todas as sessões ativas",
+      "signOutHint": "Sair neste dispositivo"
+    },
+    "state": {
+      "in": "Você está no turno",
+      "on_break": "Você está no intervalo",
+      "out": "Você está fora do turno"
+    },
+    "journey": {
+      "title": "Meu dia",
+      "done": "Feito",
+      "skipped": "Não feito",
+      "now": "Agora"
+    },
+    "shift": {
+      "title": "Turno atual"
     }
   }
 }

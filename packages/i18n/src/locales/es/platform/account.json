@@ -1,8 +1,9 @@
 {
   "sessions": {
     "title": "Cerrar sesión en todos los dispositivos",
-    "description": "Cierra tu sesión en todos los lugares donde tu cuenta está iniciada: otros ordenadores, teléfonos y navegadores, incluido este. Úsalo si iniciaste sesión en un dispositivo compartido o crees que otra persona puede acceder a tu cuenta.",
-    "action": "Cerrar sesión en todos los dispositivos"
+    "action": "Cerrar sesión en todos los dispositivos",
+    "short": "Todos los ordenadores, teléfonos y navegadores donde has iniciado sesión, incluido este.",
+    "when": "Úsalo si notas algo raro en tu cuenta o si iniciaste sesión en un dispositivo compartido y quieres cerrar todas las sesiones."
   },
   "confirm": {
     "title": "¿Cerrar sesión en todos los dispositivos?",
@@ -22,7 +23,10 @@
     "success": "Tu contraseña se ha cambiado",
     "errors": {
       "rejected": "Se rechazó la nueva contraseña. Comprueba que cumple todas las reglas."
-    }
+    },
+    "currentPlaceholder": "Escribe tu contraseña actual",
+    "newPlaceholder": "Escribe una contraseña nueva",
+    "confirmPlaceholder": "Repite la contraseña nueva"
   },
   "page": {
     "eyebrow": "Mi cuenta"
@@ -79,12 +83,6 @@
     "welcome": "Bienvenido de nuevo",
     "employee": "Empleado",
     "seeAll": "Ver todo",
-    "motto": "Cada día es una oportunidad para crear una experiencia mejor",
-    "today": {
-      "title": "Hoy",
-      "subtitle": "Empieza tu día con energía",
-      "shift": "Turno actual:"
-    },
     "punches": {
       "title": "Fichajes de hoy",
       "empty": "Aún no hay fichajes hoy."
@@ -95,17 +93,33 @@
       "notConnected": "Tu horario aún no está conectado."
     },
     "requests": {
-      "title": "Mis últimas solicitudes",
+      "title": "Solicitudes y correcciones",
       "new": "Nueva solicitud",
       "empty": "Aún no has enviado solicitudes.",
-      "swap": "Cambio de turno · {{kind}}"
+      "swap": "Cambio de turno · {{kind}}",
+      "correction": "Corrección de fichaje · {{direction}}"
     },
     "security": {
       "title": "Seguridad y cuenta",
       "password": "Cambiar contraseña",
       "passwordHint": "Mantén tu cuenta segura",
       "sessions": "Cerrar sesión en todos los dispositivos",
-      "sessionsHint": "Cerrar todas las sesiones activas"
+      "sessionsHint": "Cerrar todas las sesiones activas",
+      "signOutHint": "Cerrar sesión en este dispositivo"
+    },
+    "state": {
+      "in": "Estás en tu turno",
+      "on_break": "Estás en un descanso",
+      "out": "Estás fuera de turno"
+    },
+    "journey": {
+      "title": "Mi día",
+      "done": "Hecho",
+      "skipped": "No tomado",
+      "now": "Ahora"
+    },
+    "shift": {
+      "title": "Turno actual"
     }
   }
 }

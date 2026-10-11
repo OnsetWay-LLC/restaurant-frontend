@@ -4,8 +4,8 @@ import type {
 } from "react";
 
 /*
- * One destination in a BrandSidebar /
- * BottomTabBar. Plain links (router-free):
+ * One destination in a PillNav. Plain
+ * links (router-free):
  * pass onNavigate to handle the click in an
  * SPA router; without it the browser follows
  * href.

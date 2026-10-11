@@ -1,8 +1,9 @@
 {
   "sessions": {
     "title": "Esci da tutti i dispositivi",
-    "description": "Ti disconnette ovunque il tuo account abbia effettuato l’accesso: altri computer, telefoni e browser, incluso questo. Usalo se hai effettuato l’accesso su un dispositivo condiviso o pensi che qualcun altro possa accedere al tuo account.",
-    "action": "Esci da tutti i dispositivi"
+    "action": "Esci da tutti i dispositivi",
+    "short": "Tutti i computer, telefoni e browser in cui hai effettuato l’accesso, compreso questo.",
+    "when": "Usalo se noti qualcosa di insolito sul tuo account o se hai effettuato l’accesso su un dispositivo condiviso e vuoi chiudere tutte le sessioni."
   },
   "confirm": {
     "title": "Uscire da tutti i dispositivi?",
@@ -22,7 +23,10 @@
     "success": "La password è stata cambiata",
     "errors": {
       "rejected": "La nuova password è stata rifiutata. Controlla che rispetti tutte le regole."
-    }
+    },
+    "currentPlaceholder": "Inserisci la password attuale",
+    "newPlaceholder": "Inserisci una nuova password",
+    "confirmPlaceholder": "Reinserisci la nuova password"
   },
   "page": {
     "eyebrow": "Il mio account"
@@ -79,12 +83,6 @@
     "welcome": "Bentornato",
     "employee": "Dipendente",
     "seeAll": "Vedi tutto",
-    "motto": "Ogni giorno è un’occasione per creare un’esperienza migliore",
-    "today": {
-      "title": "Oggi",
-      "subtitle": "Inizia la giornata con energia",
-      "shift": "Turno attuale:"
-    },
     "punches": {
       "title": "Timbrature di oggi",
       "empty": "Nessuna timbratura oggi."
@@ -95,17 +93,33 @@
       "notConnected": "I tuoi turni non sono ancora collegati."
     },
     "requests": {
-      "title": "Le mie ultime richieste",
+      "title": "Richieste e correzioni",
       "new": "Nuova richiesta",
       "empty": "Non hai ancora inviato richieste.",
-      "swap": "Scambio di turno · {{kind}}"
+      "swap": "Scambio di turno · {{kind}}",
+      "correction": "Correzione timbratura · {{direction}}"
     },
     "security": {
       "title": "Sicurezza e account",
       "password": "Cambia password",
       "passwordHint": "Mantieni sicuro il tuo account",
       "sessions": "Esci da tutti i dispositivi",
-      "sessionsHint": "Chiudi tutte le sessioni attive"
+      "sessionsHint": "Chiudi tutte le sessioni attive",
+      "signOutHint": "Esci da questo dispositivo"
+    },
+    "state": {
+      "in": "Sei in turno",
+      "on_break": "Sei in pausa",
+      "out": "Sei fuori turno"
+    },
+    "journey": {
+      "title": "La mia giornata",
+      "done": "Fatto",
+      "skipped": "Non presa",
+      "now": "Adesso"
+    },
+    "shift": {
+      "title": "Turno attuale"
     }
   }
 }
