@@ -51,3 +51,14 @@ export * from "./BranchZonesProvider";
 export {
   HR as SELF_SERVICE_HR,
 } from "./self-permissions";
+
+// leave, short leave, absence, lateness (HR v1.1 §2–§7)
+export * from "./leaves/leaves.types";
+export * from "./leaves/leave-logic";
+export * from "./leaves/leaves.api";
+export * from "./leaves/leaves.queries";
+export * from "./leaves/components/leave-ui";
+export * from "./leaves/components/LeaveRequestSheet";
+export * from "./leaves/components/ShortLeaveSheet";
+export * from "./leaves/components/LedgerSheet";
+export * from "./leaves/components/MyLeavesPanel";

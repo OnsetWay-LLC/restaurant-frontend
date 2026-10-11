@@ -36,7 +36,33 @@ import {
   Fingerprint,
   HandHelping,
   Timer,
+  CalendarHeart,
+  CalendarClock as CalendarClockIcon,
+  WalletCards,
+  CalendarX2,
+  CalendarCog,
+  AlarmClockMinus,
 } from "lucide-react";
+
+import {
+  AbsencesPage,
+} from "./attendance/leaves/AbsencesPage";
+
+import {
+  LatenessPolicyPage,
+} from "./attendance/leaves/LatenessPolicyPage";
+
+import {
+  LeaveBalancesPage,
+} from "./attendance/leaves/LeaveBalancesPage";
+
+import {
+  LeaveRequestsPage,
+} from "./attendance/leaves/LeaveRequestsPage";
+
+import {
+  LeaveTypesPage,
+} from "./attendance/leaves/LeaveTypesPage";
 
 import {
   ATT,
@@ -803,6 +829,50 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: HR.swapApprove,
     element: <ShiftSwapsPage />,
   },
+  /*
+   * HR v1.1 §2–§7 — leave, short leave,
+   * absence (lateness & leave types: Settings)
+   */
+  {
+    key: "attendance-leave-requests",
+    section: "attendance",
+    path: "attendance/leave-requests",
+    labelKey: "navigation.leaveRequests",
+    descriptionKey: "features.leaveRequests",
+    icon: CalendarHeart,
+    permission: ATT.leaveLedgerView,
+    element: <LeaveRequestsPage kind="leave" />,
+  },
+  {
+    key: "attendance-short-leaves",
+    section: "attendance",
+    path: "attendance/short-leaves",
+    labelKey: "navigation.shortLeaves",
+    descriptionKey: "features.shortLeaves",
+    icon: CalendarClockIcon,
+    permission: ATT.leaveLedgerView,
+    element: <LeaveRequestsPage kind="short" />,
+  },
+  {
+    key: "attendance-leave-balances",
+    section: "attendance",
+    path: "attendance/leave-balances",
+    labelKey: "navigation.leaveBalances",
+    descriptionKey: "features.leaveBalances",
+    icon: WalletCards,
+    permission: ATT.leaveLedgerView,
+    element: <LeaveBalancesPage />,
+  },
+  {
+    key: "attendance-absences",
+    section: "attendance",
+    path: "attendance/absences",
+    labelKey: "navigation.absences",
+    descriptionKey: "features.absences",
+    icon: CalendarX2,
+    permission: ATT.summaryView,
+    element: <AbsencesPage />,
+  },
   {
     key: "attendance-punches",
     section: "attendance",
@@ -941,6 +1011,29 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: Fingerprint,
     permission: ATT.settingsConfigure,
     element: <AttendanceSettingsPage />,
+  },
+  /*
+   * HR v1.1 §2, §7
+   */
+  {
+    key: "leave-types",
+    section: "settings",
+    path: "settings/leave-types",
+    labelKey: "navigation.leaveTypes",
+    descriptionKey: "features.leaveTypes",
+    icon: CalendarCog,
+    permission: ATT.leaveTypeConfigure,
+    element: <LeaveTypesPage />,
+  },
+  {
+    key: "lateness-policy",
+    section: "settings",
+    path: "settings/lateness-policy",
+    labelKey: "navigation.latenessPolicy",
+    descriptionKey: "features.latenessPolicy",
+    icon: AlarmClockMinus,
+    permission: ATT.latenessEvaluate,
+    element: <LatenessPolicyPage />,
   },
   /*
    * Inventory Completion v1.5 §5.3

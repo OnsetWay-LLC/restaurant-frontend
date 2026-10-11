@@ -17,6 +17,8 @@ import {
   Sun,
   Timer,
   CalendarDays,
+  CalendarClock,
+  CalendarHeart,
   Inbox,
 } from "lucide-react";
 
@@ -44,10 +46,15 @@ import {
 
 import {
   ATT,
+  formatDays,
+  LeaveStatusBadge,
   SELF_SERVICE_HR,
   SWAP_TONE,
   useAssignments,
   useBranchZone,
+  useMyBalances,
+  useMyLeaveRequests,
+  useMyShortLeaves,
   useMySwaps,
   type MeToday,
   type PunchDirection,
@@ -216,6 +223,13 @@ export function TodayStats({
       "restaurant/attendance",
     );
 
+  const {
+    t: tLeaves,
+  } =
+    useTranslation(
+      "restaurant/leaves",
+    );
+
   const locale =
     i18n.resolvedLanguage ??
     "en";
@@ -223,8 +237,18 @@ export function TodayStats({
   const summary =
     me.summary;
 
+  const canLeave =
+    useCan(ATT.leaveRequestCreate);
+
+  const balances =
+    useMyBalances(Number(todayDay().slice(0, 4)), canLeave);
+
+  const annual =
+    balances.data?.find((balance) => balance.typeCode === "ANNUAL") ??
+    balances.data?.[0];
+
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className={`grid gap-3 sm:grid-cols-2 ${canLeave ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
       <StatTile
         tone="success"
         icon={<Clock3 />}
@@ -247,6 +271,21 @@ export function TodayStats({
         label={t("daily.overtime")}
         value={summary ? formatMinutes(summary.overtime, locale) : "—"}
       />
+      {canLeave && (
+        <StatTile
+          tone="warning"
+          icon={<CalendarHeart />}
+          label={annual ? annual.typeName : tLeaves("balances.available")}
+          value={
+            annual
+              ? tLeaves("balances.short", {
+                  days: formatDays(annual.available, locale),
+                  total: formatDays(annual.allocated, locale),
+                })
+              : "—"
+          }
+        />
+      )}
     </div>
   );
 }
@@ -395,7 +434,8 @@ export function UpcomingShiftsCard({
 }
 
 /*
- * My latest requests (shift swaps for now).
+ * My latest requests: leaves, short leaves
+ * and shift swaps together, newest first.
  */
 export function RecentRequestsCard() {
   const {
@@ -412,6 +452,13 @@ export function RecentRequestsCard() {
       "restaurant/attendance",
     );
 
+  const {
+    t: tLeaves,
+  } =
+    useTranslation(
+      "restaurant/leaves",
+    );
+
   const locale =
     i18n.resolvedLanguage ??
     "en";
@@ -419,19 +466,59 @@ export function RecentRequestsCard() {
   const canSwap =
     useCan(SELF_SERVICE_HR.swapCreate);
 
-  const query =
-    useMySwaps(
-      {
-        page: 1,
-        limit: 50,
-      },
-      canSwap,
-    );
+  const canLeave =
+    useCan(ATT.leaveRequestCreate);
 
-  const rows =
-    [...(query.data?.items ?? [])]
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .slice(0, RECENT_COUNT);
+  const canShort =
+    useCan(ATT.shortLeaveCreate);
+
+  const swaps =
+    useMySwaps({ page: 1, limit: 50 }, canSwap);
+
+  const leaves =
+    useMyLeaveRequests({ page: 1, limit: 50 }, canLeave);
+
+  const shorts =
+    useMyShortLeaves({ page: 1, limit: 50 }, canShort);
+
+  const day = (value: string) =>
+    formatDay(value, locale, { weekday: "long", day: "numeric", month: "long" });
+
+  const rows: { key: string; date: string; icon: ReactNode; title: string; hint: string; badge: ReactNode; to: string }[] = [
+    ...(leaves.data?.items ?? []).map((row) => ({
+      key: `leave-${row.id}`,
+      date: row.startDate,
+      icon: <CalendarHeart />,
+      title: row.typeName,
+      hint: row.startDate === row.endDate ? day(row.startDate) : `${day(row.startDate)} – ${day(row.endDate)}`,
+      badge: <LeaveStatusBadge status={row.status} />,
+      to: `${sectionHref("requests")}?view=leaves`,
+    })),
+    ...(shorts.data?.items ?? []).map((row) => ({
+      key: `short-${row.id}`,
+      date: row.date,
+      icon: <CalendarClock />,
+      title: tLeaves("card.shortTitle"),
+      hint: `${day(row.date)} · ${row.startTime}–${row.endTime}`,
+      badge: <LeaveStatusBadge status={row.status} />,
+      to: `${sectionHref("requests")}?view=short`,
+    })),
+    ...(swaps.data?.items ?? []).map((swap) => ({
+      key: `swap-${swap.id}`,
+      date: swap.createdAt.slice(0, 10),
+      icon: <ArrowLeftRight />,
+      title: t("home.requests.swap", { kind: tAtt(`swaps.kinds.${swap.kind}`) }),
+      hint: day(swap.requesterShift.workDate),
+      badge: (
+        <StatusBadge status={SWAP_TONE[swap.status]}>
+          {tAtt(`swaps.statuses.${swap.status}`)}
+        </StatusBadge>
+      ),
+      to: `${sectionHref("requests")}?view=swaps`,
+    })),
+  ]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, RECENT_COUNT);
 
   return (
     <SectionCard
@@ -439,9 +526,9 @@ export function RecentRequestsCard() {
       icon={<Inbox />}
       actions={
         <>
-          {canSwap && (
+          {(canLeave || canShort) && (
             <Link
-              to={sectionHref("schedule")}
+              to={sectionHref("requests")}
               className="inline-flex items-center gap-1 rounded-full bg-action-primary px-3 py-1 type-caption font-semibold text-action-primary-fg transition-colors hover:bg-action-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               <Plus
@@ -455,28 +542,18 @@ export function RecentRequestsCard() {
         </>
       }
     >
-      {!canSwap || rows.length === 0 ? (
+      {rows.length === 0 ? (
         <Muted>{t("home.requests.empty")}</Muted>
       ) : (
         <ul className="space-y-2">
-          {rows.map((swap) => (
-            <li key={swap.id}>
+          {rows.map((row) => (
+            <li key={row.key}>
               <RowLink
-                to={sectionHref("requests")}
-                icon={<ArrowLeftRight />}
-                title={t("home.requests.swap", {
-                  kind: tAtt(`swaps.kinds.${swap.kind}`),
-                })}
-                hint={formatDay(swap.requesterShift.workDate, locale, {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                })}
-                end={
-                  <StatusBadge status={SWAP_TONE[swap.status]}>
-                    {tAtt(`swaps.statuses.${swap.status}`)}
-                  </StatusBadge>
-                }
+                to={row.to}
+                icon={row.icon}
+                title={row.title}
+                hint={row.hint}
+                end={row.badge}
               />
             </li>
           ))}

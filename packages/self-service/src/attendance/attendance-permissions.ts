@@ -21,4 +21,22 @@ export const ATT = {
   summaryView: "att.summary.view",
   summaryRecompute: "att.summary.recompute",
   overtimeApprove: "att.overtime.approve",
+
+  // HR v1.1 §1 — leave, short leave, absence, lateness
+  leaveTypeConfigure: "att.leave_type.configure",
+  entitlementConfigure: "att.leave_entitlement.configure",
+  leaveLedgerView: "att.leave_ledger.view",
+  leaveRequestCreate: "att.leave_request.create",
+  leaveHrApprove: "att.leave_request.hr_approve",
+  leaveApprove: "att.leave_request.approve",
+  leaveApproveExcess: "att.leave_request.approve_excess",
+  shortLeaveCreate: "att.short_leave.create",
+  shortLeaveRetroactive: "att.short_leave.retroactive",
+  shortLeaveHrApprove: "att.short_leave.hr_approve",
+  shortLeaveApprove: "att.short_leave.approve",
+  shortLeaveConversion: "att.short_leave_conversion.run",
+  absenceRun: "att.absence.run",
+  absenceVoid: "att.absence.void",
+  latenessPolicyConfigure: "att.lateness_policy.configure",
+  latenessEvaluate: "att.lateness.evaluate",
 } as const;

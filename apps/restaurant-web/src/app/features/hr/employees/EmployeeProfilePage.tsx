@@ -11,6 +11,7 @@ import {
   CalendarX2,
   Cake,
   CalendarCheck,
+  CalendarHeart,
   FileSignature,
   FileText,
   Fingerprint,
@@ -89,6 +90,10 @@ import {
 import {
   EmployeeAttendanceTab,
 } from "../../attendance/components/EmployeeAttendanceTab";
+
+import {
+  EmployeeLeavesPanel,
+} from "../../attendance/leaves/components/EmployeeLeavesPanel";
 
 import {
   EmployeeContractsTab,
@@ -189,6 +194,9 @@ export function EmployeeProfilePage() {
 
   const canViewAttendance =
     useCan(ATT.summaryView);
+
+  const canViewLeaves =
+    useCan(ATT.leaveLedgerView);
 
   const [
     editing,
@@ -487,6 +495,29 @@ export function EmployeeProfilePage() {
                         content: (
                           <EmployeeAttendanceTab
                             employeeId={employee.id}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+                ...(canViewLeaves
+                  ? [
+                      {
+                        value: "leaves",
+                        label: t(
+                          "employees.profile.tabs.leaves",
+                        ),
+                        icon: (
+                          <CalendarHeart
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EmployeeLeavesPanel
+                            employeeId={employee.id}
+                            employeeName={employee.fullName}
+                            year={Number(new Date().getFullYear())}
                           />
                         ),
                       },

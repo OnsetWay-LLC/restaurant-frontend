@@ -16,6 +16,7 @@ import {
 
 import {
   MyAttendanceSection,
+  MyLeavesPanel,
   MyScheduleSection,
   MySwapsSection,
   SELF_SERVICE_HR,
@@ -110,9 +111,11 @@ export function AttendanceSection() {
 }
 
 /*
- * Shift swaps today (waiting for my answer /
- * mine / past); leave, early leave, advances,
- * payslips and reviews join here next.
+ * Every request in one place: my leave
+ * balance, ask for a leave / short leave, and
+ * the lists (leaves · short leaves · shift
+ * swaps). Advances, payslips and reviews join
+ * here in the next phases.
  */
 export function RequestsSection() {
   const {
@@ -129,10 +132,14 @@ export function RequestsSection() {
     <Intro section="requests">
       <EmployeeOnly>
         {(me) => (
-          <div className="space-y-4">
-            {canSwap && (
-              <MySwapsSection myEmployeeId={me.employee.id} />
-            )}
+          <div className="space-y-5">
+            <MyLeavesPanel
+              swaps={
+                canSwap ? (
+                  <MySwapsSection myEmployeeId={me.employee.id} />
+                ) : undefined
+              }
+            />
             <InfoBanner
               tone="neutral"
               icon={<Inbox />}

@@ -8,7 +8,7 @@ import {
   cn,
 } from "../../lib/cn";
 
-interface FormControlProps {
+export interface FormControlProps {
   id?: string;
 
   required?: boolean;
