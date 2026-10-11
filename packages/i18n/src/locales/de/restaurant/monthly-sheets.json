@@ -1,0 +1,147 @@
+{
+  "tabs": {
+    "draft": "Entwurf",
+    "returned": "Zurückgegeben",
+    "manager_approved": "Wartet auf HR",
+    "approved": "Freigegeben 🔒"
+  },
+  "figures": {
+    "late": "Verspätung",
+    "lateValue_one": "{{count}} Tag · {{minutes}}",
+    "lateValue_other": "{{count}} Tage · {{minutes}}",
+    "absence": "Abwesend",
+    "daysValue_one": "{{days}} Tag",
+    "daysValue_other": "{{days}} Tage",
+    "overtime": "Überstunden",
+    "leave": "Urlaub",
+    "worked": "Arbeitstage",
+    "workedValue": "{{worked}} von {{scheduled}}"
+  },
+  "row": {
+    "incomplete_one": "{{count}} Tag ohne vollständige Stempelung",
+    "incomplete_other": "{{count}} Tage ohne vollständige Stempelung",
+    "returned": "Zurückgegeben: {{reason}}"
+  },
+  "decide": {
+    "managerTitle": "{{month}} von {{name}} freigeben?",
+    "managerDescription": "Du hast den Monat dieses Mitarbeiters in deiner Filiale geprüft. Danach geht er an HR.",
+    "managerConfirm": "Freigeben",
+    "managerDone": "Bogen von {{name}} ist bei HR.",
+    "hrTitle": "{{month}} von {{name}} freigeben und sperren?",
+    "hrDescription": "Der Monat wird endgültig und ist bereit für die Abrechnung.",
+    "hrConfirm": "Freigeben & sperren",
+    "hrDone": "Monat von {{name}} ist gesperrt.",
+    "lockTitle": "Das ist endgültig",
+    "lockDescription": "Nach dem Sperren kann niemand Stempelungen, Urlaub oder Überstunden dieses Monats für den Mitarbeiter ändern.",
+    "reject": "Zurückgeben",
+    "rejectTitle": "Bogen von {{name}} zurückgeben?",
+    "rejectDescription": "Er geht als Entwurf mit deinem Grund an die Filialleitung zurück.",
+    "rejected": "An die Filialleitung zurückgegeben.",
+    "cancel": "Abbrechen"
+  },
+  "bulk": {
+    "managerTitle_one": "{{count}} Bogen für {{month}} freigeben?",
+    "managerTitle_other": "{{count}} Bögen für {{month}} freigeben?",
+    "managerDescription": "Jeder Bogen wird einzeln freigegeben; was nicht durchgeht, wird mit Grund aufgelistet.",
+    "managerConfirm_one": "{{count}} freigeben",
+    "managerConfirm_other": "{{count}} freigeben",
+    "hrTitle_one": "{{count}} Bogen für {{month}} freigeben und sperren?",
+    "hrTitle_other": "{{count}} Bögen für {{month}} freigeben und sperren?",
+    "hrDescription": "Jeder Bogen wird einzeln gesperrt; was nicht durchgeht, wird mit Grund aufgelistet.",
+    "hrConfirm_one": "{{count}} sperren",
+    "hrConfirm_other": "{{count}} sperren",
+    "resultTitle": "Ergebnis",
+    "managerDone_one": "{{count}} Bogen ist bei HR.",
+    "managerDone_other": "{{count}} Bögen sind bei HR.",
+    "hrDone_one": "{{count}} Bogen gesperrt.",
+    "hrDone_other": "{{count}} Bögen gesperrt.",
+    "failed_one": "{{count}} Bogen ging nicht durch",
+    "failed_other": "{{count}} Bögen gingen nicht durch",
+    "failedHint": "Öffne jeden, um zu sehen, was im Weg ist.",
+    "open": "Öffnen",
+    "close": "Schließen"
+  },
+  "list": {
+    "title": "Monatsbögen",
+    "description": "Der Monat jedes Mitarbeiters auf einem Bogen: Arbeitstage, Verspätung, Abwesenheit, freigegebene Überstunden und Urlaub. Die Filialleitung gibt frei, dann sperrt HR den Monat für die Abrechnung.",
+    "generate": "Bögen erstellen",
+    "bulkManager_one": "Alle freigeben ({{count}})",
+    "bulkManager_other": "Alle freigeben ({{count}})",
+    "bulkHr_one": "Alle freigeben & sperren ({{count}})",
+    "bulkHr_other": "Alle freigeben & sperren ({{count}})",
+    "tabsLabel": "Bogenstatus",
+    "period": "Monat",
+    "notEnded": "{{month}} ist noch nicht vorbei",
+    "notEndedHint": "Du kannst die Bögen jetzt erstellen und prüfen; freigeben geht nach dem letzten Tag des Monats.",
+    "emptyMonth": "Keine Bögen für {{month}}",
+    "emptyMonthHint": "Erstelle sie: Der Monat jedes Mitarbeiters entsteht aus Stempelungen, Urlaub und Überstunden.",
+    "emptyTab": {
+      "draft": "Keine Entwürfe.",
+      "returned": "Keine zurückgegebenen Bögen.",
+      "manager_approved": "Nichts wartet auf HR.",
+      "approved": "Noch keine gesperrten Bögen."
+    }
+  },
+  "generate": {
+    "title": "Monatsbögen erstellen",
+    "description": "Erstellt den Monat für alle Mitarbeiter der Filiale oder aktualisiert noch nicht freigegebene Bögen.",
+    "note": "Freigegebene Bögen bleiben unverändert.",
+    "submit": "Erstellen",
+    "done_one": "{{count}} Bogen für {{month}} bereit ({{kept}} freigegebene behalten).",
+    "done_other": "{{count}} Bögen für {{month}} bereit ({{kept}} freigegebene behalten)."
+  },
+  "blockers": {
+    "corrections_one": "{{count}} Stempelkorrektur offen",
+    "corrections_other": "{{count}} Stempelkorrekturen offen",
+    "overtime_one": "{{count}} Überstundeneintrag offen",
+    "overtime_other": "{{count}} Überstundeneinträge offen",
+    "leaves_one": "{{count}} Urlaubsantrag offen",
+    "leaves_other": "{{count}} Urlaubsanträge offen",
+    "shortLeaves_one": "{{count}} Kurzabwesenheit offen",
+    "shortLeaves_other": "{{count}} Kurzabwesenheiten offen",
+    "incomplete_one": "{{count}} Tag ohne vollständige Stempelung",
+    "incomplete_other": "{{count}} Tage ohne vollständige Stempelung"
+  },
+  "stats": {
+    "net": "Nettostunden",
+    "late": "Verspätung",
+    "earlyLeave": "Früher gegangen",
+    "absence": "Abwesenheit",
+    "overtime": "Freigegebene Überstunden",
+    "overtimeValue": "{{time}} (zählt als {{weighted}})",
+    "leave": "Urlaub (bezahlt · unbezahlt)",
+    "leaveValue": "{{paid}} · {{unpaid}}",
+    "shortLeave": "Kurzabwesenheiten",
+    "incomplete": "Fehlende Stempelungen"
+  },
+  "detail": {
+    "back": "Monatsbögen",
+    "tabsLabel": "Bogenbereiche",
+    "subtitle": "Bogen {{month}}",
+    "tabs": {
+      "summary": "Übersicht",
+      "days": "Tage"
+    },
+    "month": "Der Monat",
+    "ready": "Nichts im Weg",
+    "readyHint": "Keine offenen Anträge und keine fehlenden Stempelungen: Der Bogen kann freigegeben werden.",
+    "blockersTitle": "Vor der Freigabe",
+    "blockersHint": "Erledige das zuerst und komm zurück – der Bogen aktualisiert sich selbst.",
+    "fix": "Klären",
+    "path": "Freigabeweg",
+    "pathManager": "Filialleitung",
+    "pathHr": "HR (sperrt den Monat)",
+    "locked": "{{month}} ist gesperrt",
+    "lockedHint": "Stempelungen, Urlaub und Überstunden dieses Monats lassen sich für den Mitarbeiter nicht mehr ändern.",
+    "returned": "HR hat diesen Bogen zurückgegeben",
+    "noDays": "Keine Tage in diesem Bogen."
+  },
+  "profile": {
+    "openList": "Alle Monatsbögen",
+    "open": "Bogen öffnen",
+    "empty": "Kein Bogen für {{month}}",
+    "emptyHint": "Bögen entstehen auf der Seite Monatsbögen (Bögen erstellen).",
+    "error": "Der Bogen konnte nicht geladen werden.",
+    "retry": "Erneut versuchen"
+  }
+}

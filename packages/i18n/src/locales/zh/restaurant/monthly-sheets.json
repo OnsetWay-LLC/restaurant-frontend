@@ -1,0 +1,129 @@
+{
+  "tabs": {
+    "draft": "草稿",
+    "returned": "已退回",
+    "manager_approved": "等待人事部",
+    "approved": "已批准 🔒"
+  },
+  "figures": {
+    "late": "迟到",
+    "lateValue_other": "{{count}} 天 · {{minutes}}",
+    "absence": "缺勤",
+    "daysValue_other": "{{days}} 天",
+    "overtime": "加班",
+    "leave": "请假",
+    "worked": "出勤天数",
+    "workedValue": "{{worked}} / {{scheduled}}"
+  },
+  "row": {
+    "incomplete_other": "{{count}} 天打卡不完整",
+    "returned": "已退回：{{reason}}"
+  },
+  "decide": {
+    "managerTitle": "批准 {{name}} 的 {{month}}？",
+    "managerDescription": "你已核对该员工在本店的当月考勤，随后交给人事部。",
+    "managerConfirm": "批准",
+    "managerDone": "{{name}} 的考勤表已交给人事部。",
+    "hrTitle": "批准并锁定 {{name}} 的 {{month}}？",
+    "hrDescription": "该月将成为最终数据，可用于发薪。",
+    "hrConfirm": "批准并锁定",
+    "hrDone": "{{name}} 的当月已锁定。",
+    "lockTitle": "锁定后无法撤销",
+    "lockDescription": "锁定后，任何人都无法再修改该员工当月的打卡、请假或加班。",
+    "reject": "退回",
+    "rejectTitle": "退回 {{name}} 的考勤表？",
+    "rejectDescription": "将附上你的原因，以草稿形式退回给分店经理。",
+    "rejected": "已退回给经理。",
+    "cancel": "取消"
+  },
+  "bulk": {
+    "managerTitle_other": "批准 {{month}} 的 {{count}} 张考勤表？",
+    "managerDescription": "逐张批准；未通过的会列出原因。",
+    "managerConfirm_other": "批准 {{count}} 张",
+    "hrTitle_other": "批准并锁定 {{month}} 的 {{count}} 张考勤表？",
+    "hrDescription": "逐张锁定；未通过的会列出原因。",
+    "hrConfirm_other": "锁定 {{count}} 张",
+    "resultTitle": "结果",
+    "managerDone_other": "{{count}} 张考勤表已交给人事部。",
+    "hrDone_other": "已锁定 {{count}} 张考勤表。",
+    "failed_other": "{{count}} 张考勤表未通过",
+    "failedHint": "逐一打开查看原因。",
+    "open": "打开",
+    "close": "关闭"
+  },
+  "list": {
+    "title": "月度考勤表",
+    "description": "每位员工的当月数据汇总在一张表中：出勤天数、迟到、缺勤、已批准加班和请假。分店经理批准后，人事部锁定该月用于发薪。",
+    "generate": "生成考勤表",
+    "bulkManager_other": "全部批准（{{count}}）",
+    "bulkHr_other": "全部批准并锁定（{{count}}）",
+    "tabsLabel": "考勤表状态",
+    "period": "月份",
+    "notEnded": "{{month}} 尚未结束",
+    "notEndedHint": "现在可以生成并核对考勤表；该月最后一天之后才能批准。",
+    "emptyMonth": "{{month}} 暂无考勤表",
+    "emptyMonthHint": "请先生成：每位员工的当月数据由打卡、请假和加班汇总而成。",
+    "emptyTab": {
+      "draft": "没有草稿。",
+      "returned": "没有退回的考勤表。",
+      "manager_approved": "没有等待人事部的考勤表。",
+      "approved": "暂无已锁定的考勤表。"
+    }
+  },
+  "generate": {
+    "title": "生成月度考勤表",
+    "description": "为分店所有员工生成当月考勤表，或更新尚未批准的考勤表。",
+    "note": "已批准的考勤表保持不变。",
+    "submit": "生成",
+    "done_other": "{{month}} 已有 {{count}} 张考勤表就绪（保留 {{kept}} 张已批准）。"
+  },
+  "blockers": {
+    "corrections_other": "{{count}} 条打卡更正待处理",
+    "overtime_other": "{{count}} 条加班待处理",
+    "leaves_other": "{{count}} 条请假申请待处理",
+    "shortLeaves_other": "{{count}} 条短时外出待处理",
+    "incomplete_other": "{{count}} 天打卡不完整"
+  },
+  "stats": {
+    "net": "净工时",
+    "late": "迟到",
+    "earlyLeave": "早退",
+    "absence": "缺勤",
+    "overtime": "已批准加班",
+    "overtimeValue": "{{time}}（折算 {{weighted}}）",
+    "leave": "请假（带薪 · 无薪）",
+    "leaveValue": "{{paid}} · {{unpaid}}",
+    "shortLeave": "短时外出",
+    "incomplete": "打卡不完整"
+  },
+  "detail": {
+    "back": "月度考勤表",
+    "tabsLabel": "考勤表栏目",
+    "subtitle": "{{month}} 考勤表",
+    "tabs": {
+      "summary": "概览",
+      "days": "每日"
+    },
+    "month": "当月",
+    "ready": "没有阻碍",
+    "readyHint": "没有待处理的申请，也没有不完整的打卡：可以批准。",
+    "blockersTitle": "批准前",
+    "blockersHint": "先处理以下事项再回来，考勤表会自动更新。",
+    "fix": "处理",
+    "path": "审批流程",
+    "pathManager": "分店经理",
+    "pathHr": "人事部（锁定当月）",
+    "locked": "{{month}} 已锁定",
+    "lockedHint": "该员工当月的打卡、请假和加班不再能修改。",
+    "returned": "人事部退回了此考勤表",
+    "noDays": "此考勤表没有日期数据。"
+  },
+  "profile": {
+    "openList": "全部月度考勤表",
+    "open": "打开考勤表",
+    "empty": "{{month}} 暂无考勤表",
+    "emptyHint": "考勤表在「月度考勤表」页面生成（生成考勤表）。",
+    "error": "无法加载考勤表。",
+    "retry": "重试"
+  }
+}

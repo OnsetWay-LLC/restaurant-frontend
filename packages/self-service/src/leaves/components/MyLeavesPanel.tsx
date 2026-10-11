@@ -76,7 +76,7 @@ import {
 
 const MY_LIMIT = 50;
 
-type View = "leaves" | "short" | "swaps";
+type View = "leaves" | "short" | "swaps" | "discipline";
 
 /*
  * ==========================================
@@ -96,11 +96,15 @@ type View = "leaves" | "short" | "swaps";
  *
  * swaps: the shift-swap list (rendered by the
  * page, it has its own rules).
+ * discipline: my penalties & incentives
+ * (read only).
  */
 export function MyLeavesPanel({
   swaps,
+  discipline,
 }: {
   swaps?: ReactNode;
+  discipline?: ReactNode;
 }) {
   const {
     t,
@@ -128,6 +132,7 @@ export function MyLeavesPanel({
     ...(canLeave ? (["leaves"] as const) : []),
     ...(canShort ? (["short"] as const) : []),
     ...(swaps ? (["swaps"] as const) : []),
+    ...(discipline ? (["discipline"] as const) : []),
   ];
 
   const asked =
@@ -250,7 +255,7 @@ export function MyLeavesPanel({
       )}
 
       {views.length > 1 && view && (
-        <div className="w-full sm:w-[28rem]">
+        <div className="w-full overflow-x-auto sm:w-auto">
           <SegmentedControl
             aria-label={t("mine.views")}
             dir={i18n.dir()}
@@ -303,6 +308,8 @@ export function MyLeavesPanel({
         )}
 
       {view === "swaps" && swaps}
+
+      {view === "discipline" && discipline}
 
       {!view && (
         <p className="flex items-center justify-center gap-2 rounded-2xl bg-surface-muted px-4 py-8 type-body-sm text-fg-secondary">

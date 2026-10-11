@@ -15,7 +15,9 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  ATT,
   MyAttendanceSection,
+  MyDisciplinePanel,
   MyLeavesPanel,
   MyScheduleSection,
   MySwapsSection,
@@ -135,8 +137,9 @@ export function AttendanceSection() {
  * Every request in one place: my leave
  * balance, ask for a leave / short leave, and
  * the lists (leaves · short leaves · shift
- * swaps). Advances, payslips and reviews join
- * here in the next phases.
+ * swaps · my penalties & incentives).
+ * Advances, payslips and reviews join here in
+ * the next phases.
  */
 export function RequestsSection() {
   const {
@@ -149,6 +152,13 @@ export function RequestsSection() {
   const canSwap =
     useCan(SELF_SERVICE_HR.swapCreate);
 
+  /*
+   * GET /hr/me/disciplinary-actions needs the
+   * punch permission (every working employee).
+   */
+  const canPunch =
+    useCan(ATT.checkInCreate);
+
   return (
     <Intro section="requests">
       <EmployeeOnly>
@@ -159,6 +169,9 @@ export function RequestsSection() {
                 canSwap ? (
                   <MySwapsSection myEmployeeId={me.employee.id} />
                 ) : undefined
+              }
+              discipline={
+                canPunch ? <MyDisciplinePanel /> : undefined
               }
             />
             <InfoBanner

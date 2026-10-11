@@ -40,7 +40,12 @@ import {
 } from "@onsetway/ui";
 
 import {
+  Link,
+} from "react-router-dom";
+
+import {
   ATT,
+  DISC,
   DEFAULT_TIERS,
   PENALTY_TYPES,
   tiersSchema,
@@ -101,6 +106,9 @@ export function LatenessPolicyPage() {
 
   const canEvaluate =
     useCan(ATT.latenessEvaluate);
+
+  const canReview =
+    useCan(DISC.view);
 
   const policy =
     useLatenessPolicy();
@@ -189,6 +197,16 @@ export function LatenessPolicyPage() {
           icon={<CircleCheck />}
           title={t("lateness.evaluated", { count: result.created })}
           description={t("lateness.evaluatedHint", { cancelled: result.cancelled, employees: result.employees.length })}
+          action={
+            canReview && result.created > 0 ? (
+              <Link
+                to="/hr/disciplinary-actions?status=pending_approval"
+                className="inline-flex min-h-9 items-center rounded-button border border-brand-primary px-3 type-body-sm font-semibold text-brand-secondary hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              >
+                {t("lateness.review")}
+              </Link>
+            ) : undefined
+          }
         />
       )}
 

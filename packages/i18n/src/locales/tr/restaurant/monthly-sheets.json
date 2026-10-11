@@ -1,0 +1,147 @@
+{
+  "tabs": {
+    "draft": "Taslak",
+    "returned": "Geri gönderildi",
+    "manager_approved": "İK bekleniyor",
+    "approved": "Onaylandı 🔒"
+  },
+  "figures": {
+    "late": "Gecikme",
+    "lateValue_one": "{{count}} gün · {{minutes}}",
+    "lateValue_other": "{{count}} gün · {{minutes}}",
+    "absence": "Devamsızlık",
+    "daysValue_one": "{{days}} gün",
+    "daysValue_other": "{{days}} gün",
+    "overtime": "Fazla mesai",
+    "leave": "İzin",
+    "worked": "Çalışılan gün",
+    "workedValue": "{{scheduled}} günün {{worked}} günü"
+  },
+  "row": {
+    "incomplete_one": "{{count}} günde eksik giriş-çıkış",
+    "incomplete_other": "{{count}} günde eksik giriş-çıkış",
+    "returned": "Geri gönderildi: {{reason}}"
+  },
+  "decide": {
+    "managerTitle": "{{name}} için {{month}} onaylansın mı?",
+    "managerDescription": "Bu çalışanın şubendeki ayını kontrol ettin. Sonra İK'ya gider.",
+    "managerConfirm": "Onayla",
+    "managerDone": "{{name}} çizelgesi İK'ya gitti.",
+    "hrTitle": "{{name}} için {{month}} onaylanıp kilitlensin mi?",
+    "hrDescription": "Ay kesinleşir ve bordroya hazır olur.",
+    "hrConfirm": "Onayla ve kilitle",
+    "hrDone": "{{name}} için ay kilitlendi.",
+    "lockTitle": "Geri dönüşü yok",
+    "lockDescription": "Kilitlendikten sonra kimse bu ayın giriş-çıkış, izin veya fazla mesai kayıtlarını çalışan için değiştiremez.",
+    "reject": "Geri gönder",
+    "rejectTitle": "{{name}} çizelgesi geri gönderilsin mi?",
+    "rejectDescription": "Gerekçenle birlikte taslak olarak şube müdürüne döner.",
+    "rejected": "Müdüre geri gönderildi.",
+    "cancel": "Vazgeç"
+  },
+  "bulk": {
+    "managerTitle_one": "{{month}} için {{count}} çizelge onaylansın mı?",
+    "managerTitle_other": "{{month}} için {{count}} çizelge onaylansın mı?",
+    "managerDescription": "Her çizelge sırayla onaylanır; geçemeyenler gerekçesiyle listelenir.",
+    "managerConfirm_one": "{{count}} onayla",
+    "managerConfirm_other": "{{count}} onayla",
+    "hrTitle_one": "{{month}} için {{count}} çizelge onaylanıp kilitlensin mi?",
+    "hrTitle_other": "{{month}} için {{count}} çizelge onaylanıp kilitlensin mi?",
+    "hrDescription": "Her çizelge sırayla kilitlenir; geçemeyenler gerekçesiyle listelenir.",
+    "hrConfirm_one": "{{count}} kilitle",
+    "hrConfirm_other": "{{count}} kilitle",
+    "resultTitle": "Sonuç",
+    "managerDone_one": "{{count}} çizelge İK'ya gitti.",
+    "managerDone_other": "{{count}} çizelge İK'ya gitti.",
+    "hrDone_one": "{{count}} çizelge kilitlendi.",
+    "hrDone_other": "{{count}} çizelge kilitlendi.",
+    "failed_one": "{{count}} çizelge geçmedi",
+    "failed_other": "{{count}} çizelge geçmedi",
+    "failedHint": "Neyin engellediğini görmek için her birini açın.",
+    "open": "Aç",
+    "close": "Kapat"
+  },
+  "list": {
+    "title": "Aylık çizelgeler",
+    "description": "Her çalışanın ayı tek çizelgede: çalışılan günler, gecikme, devamsızlık, onaylı fazla mesai ve izin. Şube müdürü onaylar, ardından İK ayı bordro için kilitler.",
+    "generate": "Çizelgeleri oluştur",
+    "bulkManager_one": "Tümünü onayla ({{count}})",
+    "bulkManager_other": "Tümünü onayla ({{count}})",
+    "bulkHr_one": "Tümünü onayla ve kilitle ({{count}})",
+    "bulkHr_other": "Tümünü onayla ve kilitle ({{count}})",
+    "tabsLabel": "Çizelge durumu",
+    "period": "Ay",
+    "notEnded": "{{month}} henüz bitmedi",
+    "notEndedHint": "Çizelgeleri şimdi oluşturup inceleyebilirsin; onay ayın son gününden sonra açılır.",
+    "emptyMonth": "{{month}} için çizelge yok",
+    "emptyMonthHint": "Oluşturun: her çalışanın ayı giriş-çıkış, izin ve fazla mesai kayıtlarından hazırlanır.",
+    "emptyTab": {
+      "draft": "Taslak yok.",
+      "returned": "Geri gönderilen çizelge yok.",
+      "manager_approved": "İK'yı bekleyen yok.",
+      "approved": "Henüz kilitli çizelge yok."
+    }
+  },
+  "generate": {
+    "title": "Aylık çizelgeleri oluştur",
+    "description": "Şubedeki tüm çalışanlar için ayı oluşturur veya henüz onaylanmamış çizelgeleri günceller.",
+    "note": "Onaylı çizelgeler olduğu gibi kalır.",
+    "submit": "Oluştur",
+    "done_one": "{{month}} için {{count}} çizelge hazır ({{kept}} onaylı korundu).",
+    "done_other": "{{month}} için {{count}} çizelge hazır ({{kept}} onaylı korundu)."
+  },
+  "blockers": {
+    "corrections_one": "{{count}} giriş-çıkış düzeltmesi bekliyor",
+    "corrections_other": "{{count}} giriş-çıkış düzeltmesi bekliyor",
+    "overtime_one": "{{count}} fazla mesai bekliyor",
+    "overtime_other": "{{count}} fazla mesai bekliyor",
+    "leaves_one": "{{count}} izin talebi bekliyor",
+    "leaves_other": "{{count}} izin talebi bekliyor",
+    "shortLeaves_one": "{{count}} kısa izin bekliyor",
+    "shortLeaves_other": "{{count}} kısa izin bekliyor",
+    "incomplete_one": "{{count}} günde eksik giriş-çıkış",
+    "incomplete_other": "{{count}} günde eksik giriş-çıkış"
+  },
+  "stats": {
+    "net": "Net saat",
+    "late": "Gecikme",
+    "earlyLeave": "Erken çıkış",
+    "absence": "Devamsızlık",
+    "overtime": "Onaylı fazla mesai",
+    "overtimeValue": "{{time}} ({{weighted}} sayılır)",
+    "leave": "İzin (ücretli · ücretsiz)",
+    "leaveValue": "{{paid}} · {{unpaid}}",
+    "shortLeave": "Kısa izinler",
+    "incomplete": "Eksik giriş-çıkış"
+  },
+  "detail": {
+    "back": "Aylık çizelgeler",
+    "tabsLabel": "Çizelge bölümleri",
+    "subtitle": "{{month}} çizelgesi",
+    "tabs": {
+      "summary": "Özet",
+      "days": "Günler"
+    },
+    "month": "Ay",
+    "ready": "Engel yok",
+    "readyHint": "Bekleyen talep veya eksik giriş-çıkış yok: çizelge onaylanabilir.",
+    "blockersTitle": "Onaylamadan önce",
+    "blockersHint": "Önce bunları çözün ve geri dönün; çizelge kendiliğinden güncellenir.",
+    "fix": "Çöz",
+    "path": "Onay süreci",
+    "pathManager": "Şube müdürü",
+    "pathHr": "İK (ayı kilitler)",
+    "locked": "{{month}} kilitli",
+    "lockedHint": "Bu ayın giriş-çıkış, izin ve fazla mesai kayıtları bu çalışan için artık değişmez.",
+    "returned": "İK bu çizelgeyi geri gönderdi",
+    "noDays": "Bu çizelgede gün yok."
+  },
+  "profile": {
+    "openList": "Tüm aylık çizelgeler",
+    "open": "Çizelgeyi aç",
+    "empty": "{{month}} için çizelge yok",
+    "emptyHint": "Çizelgeler Aylık çizelgeler ekranından oluşturulur (Çizelgeleri oluştur).",
+    "error": "Çizelge yüklenemedi.",
+    "retry": "Tekrar dene"
+  }
+}

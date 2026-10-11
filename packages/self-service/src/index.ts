@@ -62,3 +62,17 @@ export * from "./leaves/components/LeaveRequestSheet";
 export * from "./leaves/components/ShortLeaveSheet";
 export * from "./leaves/components/LedgerSheet";
 export * from "./leaves/components/MyLeavesPanel";
+
+// HR v1.1 §8 — penalties & incentives
+export * from "./discipline/discipline.types";
+export * from "./discipline/discipline-logic";
+export * from "./discipline/discipline.api";
+export * from "./discipline/discipline.queries";
+export * from "./discipline/components/discipline-ui";
+export * from "./discipline/components/MyDisciplinePanel";
+
+// HR v1.1 §9 — monthly attendance sheet
+export * from "./monthly/monthly.types";
+export * from "./monthly/monthly-logic";
+export * from "./monthly/monthly.api";
+export * from "./monthly/monthly.queries";

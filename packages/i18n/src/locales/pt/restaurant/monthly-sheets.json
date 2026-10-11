@@ -1,0 +1,147 @@
+{
+  "tabs": {
+    "draft": "Rascunho",
+    "returned": "Devolvido",
+    "manager_approved": "Aguardando o RH",
+    "approved": "Aprovado 🔒"
+  },
+  "figures": {
+    "late": "Atrasos",
+    "lateValue_one": "{{count}} dia · {{minutes}}",
+    "lateValue_other": "{{count}} dias · {{minutes}}",
+    "absence": "Faltas",
+    "daysValue_one": "{{days}} dia",
+    "daysValue_other": "{{days}} dias",
+    "overtime": "Horas extras",
+    "leave": "Licenças",
+    "worked": "Dias trabalhados",
+    "workedValue": "{{worked}} de {{scheduled}}"
+  },
+  "row": {
+    "incomplete_one": "{{count}} dia com ponto incompleto",
+    "incomplete_other": "{{count}} dias com ponto incompleto",
+    "returned": "Devolvido: {{reason}}"
+  },
+  "decide": {
+    "managerTitle": "Aprovar {{month}} de {{name}}?",
+    "managerDescription": "Você conferiu o mês deste funcionário na sua filial. Depois segue para o RH.",
+    "managerConfirm": "Aprovar",
+    "managerDone": "A folha de {{name}} foi para o RH.",
+    "hrTitle": "Aprovar e travar {{month}} de {{name}}?",
+    "hrDescription": "O mês fica definitivo e pronto para a folha de pagamento.",
+    "hrConfirm": "Aprovar e travar",
+    "hrDone": "O mês de {{name}} foi travado.",
+    "lockTitle": "Não tem volta",
+    "lockDescription": "Depois de travado, ninguém pode mudar pontos, licenças ou horas extras deste mês para o funcionário.",
+    "reject": "Devolver",
+    "rejectTitle": "Devolver a folha de {{name}}?",
+    "rejectDescription": "Volta para o gerente da filial como rascunho, com o seu motivo.",
+    "rejected": "Devolvida ao gerente.",
+    "cancel": "Cancelar"
+  },
+  "bulk": {
+    "managerTitle_one": "Aprovar {{count}} folha de {{month}}?",
+    "managerTitle_other": "Aprovar {{count}} folhas de {{month}}?",
+    "managerDescription": "Cada folha é aprovada por vez; as que não passarem aparecem com o motivo.",
+    "managerConfirm_one": "Aprovar {{count}}",
+    "managerConfirm_other": "Aprovar {{count}}",
+    "hrTitle_one": "Aprovar e travar {{count}} folha de {{month}}?",
+    "hrTitle_other": "Aprovar e travar {{count}} folhas de {{month}}?",
+    "hrDescription": "Cada folha é travada por vez; as que não passarem aparecem com o motivo.",
+    "hrConfirm_one": "Travar {{count}}",
+    "hrConfirm_other": "Travar {{count}}",
+    "resultTitle": "Resultado",
+    "managerDone_one": "{{count}} folha foi para o RH.",
+    "managerDone_other": "{{count}} folhas foram para o RH.",
+    "hrDone_one": "{{count}} folha travada.",
+    "hrDone_other": "{{count}} folhas travadas.",
+    "failed_one": "{{count}} folha não passou",
+    "failed_other": "{{count}} folhas não passaram",
+    "failedHint": "Abra cada uma para ver o que impede.",
+    "open": "Abrir",
+    "close": "Fechar"
+  },
+  "list": {
+    "title": "Folhas mensais",
+    "description": "O mês de cada funcionário em uma folha: dias trabalhados, atrasos, faltas, horas extras aprovadas e licenças. O gerente aprova e depois o RH trava o mês para a folha de pagamento.",
+    "generate": "Gerar folhas",
+    "bulkManager_one": "Aprovar tudo ({{count}})",
+    "bulkManager_other": "Aprovar tudo ({{count}})",
+    "bulkHr_one": "Aprovar e travar tudo ({{count}})",
+    "bulkHr_other": "Aprovar e travar tudo ({{count}})",
+    "tabsLabel": "Status da folha",
+    "period": "Mês",
+    "notEnded": "{{month}} ainda não terminou",
+    "notEndedHint": "Você pode gerar e revisar as folhas agora; a aprovação abre depois do último dia do mês.",
+    "emptyMonth": "Nenhuma folha de {{month}}",
+    "emptyMonthHint": "Gere-as: o mês de cada funcionário é montado a partir dos pontos, licenças e horas extras.",
+    "emptyTab": {
+      "draft": "Nenhum rascunho.",
+      "returned": "Nenhuma folha devolvida.",
+      "manager_approved": "Nada aguardando o RH.",
+      "approved": "Nenhuma folha travada ainda."
+    }
+  },
+  "generate": {
+    "title": "Gerar folhas mensais",
+    "description": "Cria o mês de todos os funcionários da filial ou atualiza as folhas ainda não aprovadas.",
+    "note": "As folhas aprovadas ficam como estão.",
+    "submit": "Gerar",
+    "done_one": "{{count}} folha pronta para {{month}} ({{kept}} aprovadas mantidas).",
+    "done_other": "{{count}} folhas prontas para {{month}} ({{kept}} aprovadas mantidas)."
+  },
+  "blockers": {
+    "corrections_one": "{{count}} correção de ponto pendente",
+    "corrections_other": "{{count}} correções de ponto pendentes",
+    "overtime_one": "{{count}} hora extra pendente",
+    "overtime_other": "{{count}} horas extras pendentes",
+    "leaves_one": "{{count}} pedido de licença pendente",
+    "leaves_other": "{{count}} pedidos de licença pendentes",
+    "shortLeaves_one": "{{count}} saída curta pendente",
+    "shortLeaves_other": "{{count}} saídas curtas pendentes",
+    "incomplete_one": "{{count}} dia com ponto incompleto",
+    "incomplete_other": "{{count}} dias com ponto incompleto"
+  },
+  "stats": {
+    "net": "Horas líquidas",
+    "late": "Atrasos",
+    "earlyLeave": "Saída antecipada",
+    "absence": "Faltas",
+    "overtime": "Horas extras aprovadas",
+    "overtimeValue": "{{time}} (conta como {{weighted}})",
+    "leave": "Licenças (pagas · não pagas)",
+    "leaveValue": "{{paid}} · {{unpaid}}",
+    "shortLeave": "Saídas curtas",
+    "incomplete": "Pontos incompletos"
+  },
+  "detail": {
+    "back": "Folhas mensais",
+    "tabsLabel": "Seções da folha",
+    "subtitle": "Folha de {{month}}",
+    "tabs": {
+      "summary": "Resumo",
+      "days": "Dias"
+    },
+    "month": "O mês",
+    "ready": "Nada impede",
+    "readyHint": "Sem pedidos pendentes nem pontos incompletos: a folha pode ser aprovada.",
+    "blockersTitle": "Antes de aprovar",
+    "blockersHint": "Resolva isto primeiro e volte: a folha se atualiza sozinha.",
+    "fix": "Resolver",
+    "path": "Caminho de aprovação",
+    "pathManager": "Gerente da filial",
+    "pathHr": "RH (trava o mês)",
+    "locked": "{{month}} está travado",
+    "lockedHint": "Pontos, licenças e horas extras deste mês não mudam mais para este funcionário.",
+    "returned": "O RH devolveu esta folha",
+    "noDays": "Nenhum dia nesta folha."
+  },
+  "profile": {
+    "openList": "Todas as folhas mensais",
+    "open": "Abrir a folha",
+    "empty": "Nenhuma folha de {{month}}",
+    "emptyHint": "As folhas são criadas na tela Folhas mensais (Gerar folhas).",
+    "error": "Não foi possível carregar a folha.",
+    "retry": "Tentar de novo"
+  }
+}

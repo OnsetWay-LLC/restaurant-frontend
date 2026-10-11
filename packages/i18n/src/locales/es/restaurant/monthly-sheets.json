@@ -1,0 +1,147 @@
+{
+  "tabs": {
+    "draft": "Borrador",
+    "returned": "Devuelto",
+    "manager_approved": "Pendiente de RR. HH.",
+    "approved": "Aprobado 🔒"
+  },
+  "figures": {
+    "late": "Retrasos",
+    "lateValue_one": "{{count}} día · {{minutes}}",
+    "lateValue_other": "{{count}} días · {{minutes}}",
+    "absence": "Ausencias",
+    "daysValue_one": "{{days}} día",
+    "daysValue_other": "{{days}} días",
+    "overtime": "Horas extra",
+    "leave": "Permisos",
+    "worked": "Días trabajados",
+    "workedValue": "{{worked}} de {{scheduled}}"
+  },
+  "row": {
+    "incomplete_one": "{{count}} día sin fichaje completo",
+    "incomplete_other": "{{count}} días sin fichaje completo",
+    "returned": "Devuelto: {{reason}}"
+  },
+  "decide": {
+    "managerTitle": "¿Aprobar {{month}} de {{name}}?",
+    "managerDescription": "Revisaste el mes de este empleado en tu sucursal. Luego pasa a RR. HH.",
+    "managerConfirm": "Aprobar",
+    "managerDone": "La hoja de {{name}} pasó a RR. HH.",
+    "hrTitle": "¿Aprobar y cerrar {{month}} de {{name}}?",
+    "hrDescription": "El mes queda definitivo y listo para la nómina.",
+    "hrConfirm": "Aprobar y cerrar",
+    "hrDone": "El mes de {{name}} quedó cerrado.",
+    "lockTitle": "No hay vuelta atrás",
+    "lockDescription": "Tras cerrarlo, nadie puede cambiar fichajes, permisos ni horas extra de este mes para el empleado.",
+    "reject": "Devolver",
+    "rejectTitle": "¿Devolver la hoja de {{name}}?",
+    "rejectDescription": "Vuelve al encargado de sucursal como borrador, con tu motivo.",
+    "rejected": "Devuelta al encargado.",
+    "cancel": "Cancelar"
+  },
+  "bulk": {
+    "managerTitle_one": "¿Aprobar {{count}} hoja de {{month}}?",
+    "managerTitle_other": "¿Aprobar {{count}} hojas de {{month}}?",
+    "managerDescription": "Cada hoja se aprueba por turno; las que no pasen se listan con el motivo.",
+    "managerConfirm_one": "Aprobar {{count}}",
+    "managerConfirm_other": "Aprobar {{count}}",
+    "hrTitle_one": "¿Aprobar y cerrar {{count}} hoja de {{month}}?",
+    "hrTitle_other": "¿Aprobar y cerrar {{count}} hojas de {{month}}?",
+    "hrDescription": "Cada hoja se cierra por turno; las que no pasen se listan con el motivo.",
+    "hrConfirm_one": "Cerrar {{count}}",
+    "hrConfirm_other": "Cerrar {{count}}",
+    "resultTitle": "Resultado",
+    "managerDone_one": "{{count}} hoja pasó a RR. HH.",
+    "managerDone_other": "{{count}} hojas pasaron a RR. HH.",
+    "hrDone_one": "{{count}} hoja cerrada.",
+    "hrDone_other": "{{count}} hojas cerradas.",
+    "failed_one": "{{count}} hoja no pasó",
+    "failed_other": "{{count}} hojas no pasaron",
+    "failedHint": "Abre cada una para ver qué lo impide.",
+    "open": "Abrir",
+    "close": "Cerrar"
+  },
+  "list": {
+    "title": "Hojas mensuales",
+    "description": "El mes de cada empleado en una hoja: días trabajados, retrasos, ausencias, horas extra aprobadas y permisos. El encargado aprueba y luego RR. HH. cierra el mes para la nómina.",
+    "generate": "Generar hojas",
+    "bulkManager_one": "Aprobar todo ({{count}})",
+    "bulkManager_other": "Aprobar todo ({{count}})",
+    "bulkHr_one": "Aprobar y cerrar todo ({{count}})",
+    "bulkHr_other": "Aprobar y cerrar todo ({{count}})",
+    "tabsLabel": "Estado de la hoja",
+    "period": "Mes",
+    "notEnded": "{{month}} aún no ha terminado",
+    "notEndedHint": "Puedes generar y revisar las hojas ya; la aprobación se abre tras el último día del mes.",
+    "emptyMonth": "No hay hojas de {{month}}",
+    "emptyMonthHint": "Genéralas: el mes de cada empleado se arma con sus fichajes, permisos y horas extra.",
+    "emptyTab": {
+      "draft": "No hay borradores.",
+      "returned": "No hay hojas devueltas.",
+      "manager_approved": "Nada pendiente de RR. HH.",
+      "approved": "Aún no hay hojas cerradas."
+    }
+  },
+  "generate": {
+    "title": "Generar hojas mensuales",
+    "description": "Crea el mes de todos los empleados de la sucursal o actualiza las hojas aún no aprobadas.",
+    "note": "Las hojas aprobadas se mantienen como están.",
+    "submit": "Generar",
+    "done_one": "{{count}} hoja lista para {{month}} ({{kept}} aprobadas sin cambios).",
+    "done_other": "{{count}} hojas listas para {{month}} ({{kept}} aprobadas sin cambios)."
+  },
+  "blockers": {
+    "corrections_one": "{{count}} corrección de fichaje pendiente",
+    "corrections_other": "{{count}} correcciones de fichaje pendientes",
+    "overtime_one": "{{count}} hora extra pendiente",
+    "overtime_other": "{{count}} horas extra pendientes",
+    "leaves_one": "{{count}} solicitud de permiso pendiente",
+    "leaves_other": "{{count}} solicitudes de permiso pendientes",
+    "shortLeaves_one": "{{count}} salida corta pendiente",
+    "shortLeaves_other": "{{count}} salidas cortas pendientes",
+    "incomplete_one": "{{count}} día sin fichaje completo",
+    "incomplete_other": "{{count}} días sin fichaje completo"
+  },
+  "stats": {
+    "net": "Horas netas",
+    "late": "Retrasos",
+    "earlyLeave": "Salida anticipada",
+    "absence": "Ausencias",
+    "overtime": "Horas extra aprobadas",
+    "overtimeValue": "{{time}} (cuenta como {{weighted}})",
+    "leave": "Permisos (pagados · no pagados)",
+    "leaveValue": "{{paid}} · {{unpaid}}",
+    "shortLeave": "Salidas cortas",
+    "incomplete": "Fichajes incompletos"
+  },
+  "detail": {
+    "back": "Hojas mensuales",
+    "tabsLabel": "Secciones de la hoja",
+    "subtitle": "Hoja de {{month}}",
+    "tabs": {
+      "summary": "Resumen",
+      "days": "Días"
+    },
+    "month": "El mes",
+    "ready": "Nada lo impide",
+    "readyHint": "Sin solicitudes pendientes ni fichajes incompletos: la hoja se puede aprobar.",
+    "blockersTitle": "Antes de aprobar",
+    "blockersHint": "Resuelve esto primero y vuelve: la hoja se actualiza sola.",
+    "fix": "Resolver",
+    "path": "Ruta de aprobación",
+    "pathManager": "Encargado de sucursal",
+    "pathHr": "RR. HH. (cierra el mes)",
+    "locked": "{{month}} está cerrado",
+    "lockedHint": "Los fichajes, permisos y horas extra de este mes ya no cambian para este empleado.",
+    "returned": "RR. HH. devolvió esta hoja",
+    "noDays": "No hay días en esta hoja."
+  },
+  "profile": {
+    "openList": "Todas las hojas mensuales",
+    "open": "Abrir la hoja",
+    "empty": "No hay hoja de {{month}}",
+    "emptyHint": "Las hojas se crean en la pantalla Hojas mensuales (Generar hojas).",
+    "error": "No se pudo cargar la hoja.",
+    "retry": "Reintentar"
+  }
+}

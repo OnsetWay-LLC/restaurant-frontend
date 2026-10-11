@@ -66,6 +66,18 @@ export interface MappedServerError<TField extends string> {
  * errors.server (anything else → GENERIC).
  */
 export const KNOWN_SERVER_CODES = new Set([
+  // HR v1.1 §8 — penalties & incentives (+ v1.2 §0)
+  "CANNOT_ACT_ON_SELF",
+  "REASON_REQUIRED",
+  "DISCIPLINARY_ACTION_NOT_FOUND",
+  "AMOUNT_NOT_ALLOWED",
+  "AMOUNT_OR_DAYS_REQUIRED",
+  "RECURRING_ONLY_FOR_BONUS",
+  // HR v1.1 §9 — monthly sheet
+  "PENDING_ITEMS_PRESENT",
+  "INCOMPLETE_DAYS_PRESENT",
+  "INVALID_SHEET_STATUS",
+  "MONTHLY_SHEET_NOT_FOUND",
   // HR v1.1 §2–§7 — leave, short leave, absence, lateness
   "LEAVE_TYPE_CODE_DUPLICATE",
   "MULTIPLE_CONVERSION_TARGETS_NOT_ALLOWED",

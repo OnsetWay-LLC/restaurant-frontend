@@ -1,0 +1,58 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+const get = vi.hoisted(() => vi.fn());
+
+vi.mock("@onsetway/api-client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@onsetway/api-client")>()),
+  getApiClient: () => ({ get }),
+}));
+
+import { listSheets } from "./monthly.api";
+
+const row = (name: string) => ({
+  id: name,
+  employee_code: "EMP-1",
+  employee_full_name: name,
+  period_month: "2026-09-01",
+  status: "draft",
+  scheduled_days: 26,
+  worked_days: 24,
+  net_minutes: 0,
+  late_days: 0,
+  late_minutes: 0,
+  early_leave_minutes: 0,
+  approved_overtime_minutes: 0,
+  approved_overtime_weighted_minutes: "0.00",
+  absence_days: 0,
+  paid_leave_days: "0.00",
+  unpaid_leave_days: "0.00",
+  short_leave_minutes: 0,
+  incomplete_days: 0,
+  manager_approved_by: null,
+  hr_approved_by: null,
+  rejection_reason: null,
+});
+
+afterEach(() => {
+  get.mockReset();
+});
+
+describe("listSheets (HR v1.1 §9)", () => {
+  it("sends only the contract's query — no page / limit", async () => {
+    get.mockResolvedValue({ data: [] });
+
+    await listSheets({ period: "2026-09", branchId: "b1" });
+
+    expect(get).toHaveBeenCalledWith("/attendance/monthly-sheets", {
+      params: { period: "2026-09", branch_id: "b1", employee_id: undefined, status: undefined },
+    });
+  });
+
+  it("reads a plain list or a page, sorted by name", async () => {
+    get.mockResolvedValueOnce({ data: [row("Sara"), row("Ahmad")] });
+    expect((await listSheets({ period: "2026-09" })).map((s) => s.employeeName)).toEqual(["Ahmad", "Sara"]);
+
+    get.mockResolvedValueOnce({ data: { items: [row("Omar")], total: 1, page: 1, limit: 20 } });
+    expect((await listSheets({ period: "2026-09" })).map((s) => s.employeeName)).toEqual(["Omar"]);
+  });
+});

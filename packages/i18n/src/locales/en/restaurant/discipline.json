@@ -1,0 +1,144 @@
+{
+  "statuses": {
+    "pending_approval": "Waiting for approval",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Withdrawn"
+  },
+  "categories": {
+    "warning": "Warning",
+    "written_warning": "Written warning",
+    "deduction": "Deduction",
+    "bonus": "Incentive"
+  },
+  "categoryHints": {
+    "warning": "A spoken warning, on record. No money.",
+    "written_warning": "A formal written warning. No money.",
+    "deduction": "Taken off the salary: an amount or days.",
+    "bonus": "Added to the salary: an amount or days."
+  },
+  "types": {
+    "penalty": "Penalty",
+    "incentive": "Incentive",
+    "penaltyPlural": "Penalties",
+    "incentivePlural": "Incentives"
+  },
+  "card": {
+    "amountUnit": "amount",
+    "days_one": "{{days}} day",
+    "days_other": "{{days}} days",
+    "recurring": "Every month",
+    "fromLateness_one": "From lateness · late {{count}} time",
+    "fromLateness_other": "From lateness · late {{count}} times",
+    "fromLatenessShort": "From lateness",
+    "movedFrom": "Moved from {{month}}",
+    "period": "Payroll month: {{month}}",
+    "rejectedBecause": "Rejected: {{reason}}"
+  },
+  "mine": {
+    "description": "Warnings, deductions and incentives your manager recorded, and the payroll month each one counts in. HR approves them first.",
+    "filter": "Show",
+    "filters": {
+      "all": "All",
+      "incentive": "Incentives",
+      "penalty": "Penalties"
+    },
+    "empty": {
+      "all": "Nothing recorded for you.",
+      "incentive": "No incentives yet.",
+      "penalty": "No penalties — keep it up!"
+    },
+    "more": "Show more"
+  },
+  "form": {
+    "title": "Record a penalty or an incentive",
+    "titleFor": "Penalty or incentive for {{name}}",
+    "description": "It waits for HR approval before it counts on the salary.",
+    "submit": "Record",
+    "saved": "Recorded for {{name}} ({{month}}). It waits for HR approval.",
+    "moved": "{{from}} is already closed, so it moved to {{to}}.",
+    "employee": "Employee",
+    "category": "What is it?",
+    "valueMode": "Value as",
+    "byAmount": "An amount",
+    "byDays": "Days",
+    "amountDeduction": "Amount to deduct",
+    "amountBonus": "Incentive amount",
+    "daysDeduction": "Days to deduct",
+    "daysBonus": "Days to add",
+    "daysHint": "Each day is worth the employee's day pay at payroll. Half a day = 0.5.",
+    "reason": "Reason",
+    "reasonPlaceholder": "What happened, so the employee and HR understand it",
+    "period": "Payroll month",
+    "periodHint": "The salary it's deducted from or paid with.",
+    "recurring": "Repeat every month",
+    "recurringHint": "A fixed monthly incentive. It counts towards social security.",
+    "preview": "{{what}} on the {{month}} salary",
+    "previewHint": "Waiting for HR approval once recorded.",
+    "closedMonthNote": "If that month's payroll is already closed, it moves to the first open month by itself.",
+    "employeeRequired": "Choose the employee.",
+    "categoryRequired": "Choose what it is.",
+    "reasonRequired": "Write the reason.",
+    "periodRequired": "Choose the payroll month.",
+    "amountRequired": "Enter the amount.",
+    "amountPositive": "Enter an amount above zero (up to 4 decimals).",
+    "daysRequired": "Enter the days.",
+    "daysPositive": "Enter days above zero (e.g. 0.5).",
+    "daysTooMany": "At most 31 days.",
+    "tooLong": "Too long (500 characters at most)."
+  },
+  "detail": {
+    "title": "Penalty or incentive",
+    "close": "Close",
+    "path": "Its path",
+    "recorded": "Recorded",
+    "recordedByPolicy": "Made by the lateness policy",
+    "waiting": "Waiting for HR",
+    "approved": "Approved by HR",
+    "rejected": "Rejected by HR",
+    "cancelled": "Withdrawn"
+  },
+  "list": {
+    "title": "Penalties & incentives",
+    "description": "Warnings, deductions and incentives. The branch manager records them, HR approves, and approved ones count on that month's salary.",
+    "record": "Record",
+    "statusLabel": "Status",
+    "type": "Kind",
+    "allTypes": "Penalties and incentives",
+    "period": "Payroll month",
+    "empty": {
+      "pending_approval": "Nothing waiting for approval.",
+      "approved": "Nothing approved yet.",
+      "rejected": "Nothing rejected.",
+      "cancelled": "Nothing withdrawn."
+    },
+    "emptyHint": "Record a warning, a deduction or an incentive. Lateness penalties show up here after Evaluate lateness."
+  },
+  "decide": {
+    "summary": "{{what}} · {{month}} salary",
+    "approve": "Approve",
+    "approveTitle": "Approve for {{name}}?",
+    "approveNote": "It will count on that month's salary.",
+    "approved": "Approved for {{name}}.",
+    "reject": "Reject",
+    "rejectTitle": "Reject for {{name}}?",
+    "rejected": "Rejected.",
+    "withdraw": "Withdraw",
+    "withdrawTitle": "Withdraw the record for {{name}}?",
+    "withdrawDescription": "It won't count anywhere. You can record it again later.",
+    "withdrawn": "Withdrawn.",
+    "keep": "Keep it",
+    "cancel": "Cancel"
+  },
+  "profile": {
+    "description": "What's recorded for this employee. Totals: approved in {{year}}.",
+    "openList": "All penalties & incentives",
+    "incentives_one": "{{count}} incentive",
+    "incentives_other": "{{count}} incentives",
+    "penalties_one": "{{count}} penalty",
+    "penalties_other": "{{count}} penalties",
+    "error": "Penalties and incentives couldn't be loaded.",
+    "retry": "Try again",
+    "empty": "Nothing recorded for this employee."
+  }
+}

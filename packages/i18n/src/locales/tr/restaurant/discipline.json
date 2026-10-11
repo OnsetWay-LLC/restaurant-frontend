@@ -1,0 +1,144 @@
+{
+  "statuses": {
+    "pending_approval": "Onay bekliyor",
+    "approved": "Onaylandı",
+    "rejected": "Reddedildi",
+    "cancelled": "Geri çekildi"
+  },
+  "categories": {
+    "warning": "Uyarı",
+    "written_warning": "Yazılı uyarı",
+    "deduction": "Kesinti",
+    "bonus": "Teşvik"
+  },
+  "categoryHints": {
+    "warning": "Kayda geçen sözlü uyarı. Tutarsız.",
+    "written_warning": "Resmî yazılı uyarı. Tutarsız.",
+    "deduction": "Maaştan düşülür: tutar veya gün.",
+    "bonus": "Maaşa eklenir: tutar veya gün."
+  },
+  "types": {
+    "penalty": "Ceza",
+    "incentive": "Teşvik",
+    "penaltyPlural": "Cezalar",
+    "incentivePlural": "Teşvikler"
+  },
+  "card": {
+    "amountUnit": "tutar",
+    "days_one": "{{days}} gün",
+    "days_other": "{{days}} gün",
+    "recurring": "Her ay",
+    "fromLateness_one": "Gecikmeden · {{count}} kez",
+    "fromLateness_other": "Gecikmeden · {{count}} kez",
+    "fromLatenessShort": "Gecikmeden",
+    "movedFrom": "{{month}} ayından taşındı",
+    "period": "Bordro ayı: {{month}}",
+    "rejectedBecause": "Reddedildi: {{reason}}"
+  },
+  "mine": {
+    "description": "Yöneticinin kaydettiği uyarılar, kesintiler ve teşvikler ile her birinin sayıldığı bordro ayı. Önce İK onaylar.",
+    "filter": "Göster",
+    "filters": {
+      "all": "Tümü",
+      "incentive": "Teşvikler",
+      "penalty": "Cezalar"
+    },
+    "empty": {
+      "all": "Senin için kayıt yok.",
+      "incentive": "Henüz teşvik yok.",
+      "penalty": "Ceza yok, böyle devam!"
+    },
+    "more": "Daha fazla"
+  },
+  "form": {
+    "title": "Ceza veya teşvik kaydet",
+    "titleFor": "{{name}} için ceza veya teşvik",
+    "description": "Maaşa yansımadan önce İK onayını bekler.",
+    "submit": "Kaydet",
+    "saved": "{{name}} için kaydedildi ({{month}}). İK onayı bekleniyor.",
+    "moved": "{{from}} zaten kapalı, bu yüzden {{to}} ayına taşındı.",
+    "employee": "Çalışan",
+    "category": "Ne türde?",
+    "valueMode": "Değer türü",
+    "byAmount": "Tutar",
+    "byDays": "Gün",
+    "amountDeduction": "Kesinti tutarı",
+    "amountBonus": "Teşvik tutarı",
+    "daysDeduction": "Kesilecek gün",
+    "daysBonus": "Eklenecek gün",
+    "daysHint": "Her gün, bordroda çalışanın günlük ücreti kadardır. Yarım gün = 0,5.",
+    "reason": "Gerekçe",
+    "reasonPlaceholder": "Ne olduğunu yazın, çalışan ve İK anlasın",
+    "period": "Bordro ayı",
+    "periodHint": "Kesintinin yapılacağı veya ödemenin ekleneceği maaş.",
+    "recurring": "Her ay tekrarla",
+    "recurringHint": "Sabit aylık teşvik. Sosyal güvenliğe dahil edilir.",
+    "preview": "{{month}} maaşında {{what}}",
+    "previewHint": "Kaydedildikten sonra İK'yı bekler.",
+    "closedMonthNote": "O ayın bordrosu kapandıysa, kendiliğinden ilk açık aya taşınır.",
+    "employeeRequired": "Çalışanı seçin.",
+    "categoryRequired": "Türü seçin.",
+    "reasonRequired": "Gerekçeyi yazın.",
+    "periodRequired": "Bordro ayını seçin.",
+    "amountRequired": "Tutarı girin.",
+    "amountPositive": "Sıfırdan büyük bir tutar girin (en fazla 4 ondalık).",
+    "daysRequired": "Gün sayısını girin.",
+    "daysPositive": "Sıfırdan büyük gün girin (ör. 0,5).",
+    "daysTooMany": "En fazla 31 gün.",
+    "tooLong": "Çok uzun (en fazla 500 karakter)."
+  },
+  "detail": {
+    "title": "Ceza veya teşvik",
+    "close": "Kapat",
+    "path": "Süreç",
+    "recorded": "Kaydedildi",
+    "recordedByPolicy": "Gecikme kuralı oluşturdu",
+    "waiting": "İK bekleniyor",
+    "approved": "İK onayladı",
+    "rejected": "İK reddetti",
+    "cancelled": "Geri çekildi"
+  },
+  "list": {
+    "title": "Cezalar ve teşvikler",
+    "description": "Uyarılar, kesintiler ve teşvikler. Şube müdürü kaydeder, İK onaylar ve onaylananlar o ayın maaşına yansır.",
+    "record": "Kaydet",
+    "statusLabel": "Durum",
+    "type": "Tür",
+    "allTypes": "Cezalar ve teşvikler",
+    "period": "Bordro ayı",
+    "empty": {
+      "pending_approval": "Onay bekleyen kayıt yok.",
+      "approved": "Henüz onaylanan yok.",
+      "rejected": "Reddedilen yok.",
+      "cancelled": "Geri çekilen yok."
+    },
+    "emptyHint": "Bir uyarı, kesinti veya teşvik kaydedin. Gecikme cezaları «Gecikmeyi değerlendir» sonrasında burada görünür."
+  },
+  "decide": {
+    "summary": "{{what}} · {{month}} maaşı",
+    "approve": "Onayla",
+    "approveTitle": "{{name}} için onaylansın mı?",
+    "approveNote": "O ayın maaşına yansıyacak.",
+    "approved": "{{name}} için onaylandı.",
+    "reject": "Reddet",
+    "rejectTitle": "{{name}} için reddedilsin mi?",
+    "rejected": "Reddedildi.",
+    "withdraw": "Geri çek",
+    "withdrawTitle": "{{name}} kaydı geri çekilsin mi?",
+    "withdrawDescription": "Hiçbir yerde sayılmaz. Daha sonra yeniden kaydedebilirsiniz.",
+    "withdrawn": "Geri çekildi.",
+    "keep": "Kalsın",
+    "cancel": "Vazgeç"
+  },
+  "profile": {
+    "description": "Bu çalışan için kayıtlar. Toplamlar: {{year}} yılında onaylananlar.",
+    "openList": "Tüm cezalar ve teşvikler",
+    "incentives_one": "{{count}} teşvik",
+    "incentives_other": "{{count}} teşvik",
+    "penalties_one": "{{count}} ceza",
+    "penalties_other": "{{count}} ceza",
+    "error": "Cezalar ve teşvikler yüklenemedi.",
+    "retry": "Tekrar dene",
+    "empty": "Bu çalışan için kayıt yok."
+  }
+}

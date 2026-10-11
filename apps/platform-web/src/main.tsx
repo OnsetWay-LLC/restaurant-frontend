@@ -133,6 +133,7 @@ async function bootstrap() {
         "platform/account",
         "restaurant/attendance",
         "restaurant/leaves",
+        "restaurant/discipline",
       ],
     });
 

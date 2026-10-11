@@ -1,0 +1,140 @@
+{
+  "statuses": {
+    "pending_approval": "待审批",
+    "approved": "已批准",
+    "rejected": "已驳回",
+    "cancelled": "已撤回"
+  },
+  "categories": {
+    "warning": "警告",
+    "written_warning": "书面警告",
+    "deduction": "扣款",
+    "bonus": "奖励"
+  },
+  "categoryHints": {
+    "warning": "口头警告并记录在案，不涉及金额。",
+    "written_warning": "正式书面警告，不涉及金额。",
+    "deduction": "从工资中扣除：金额或天数。",
+    "bonus": "计入工资：金额或天数。"
+  },
+  "types": {
+    "penalty": "处罚",
+    "incentive": "奖励",
+    "penaltyPlural": "处罚",
+    "incentivePlural": "奖励"
+  },
+  "card": {
+    "amountUnit": "金额",
+    "days_other": "{{days}} 天",
+    "recurring": "每月",
+    "fromLateness_other": "因迟到 · {{count}} 次",
+    "fromLatenessShort": "因迟到",
+    "movedFrom": "从 {{month}} 移入",
+    "period": "工资月份：{{month}}",
+    "rejectedBecause": "已驳回：{{reason}}"
+  },
+  "mine": {
+    "description": "主管为你记录的警告、扣款和奖励，以及各自计入的工资月份。人事部会先审批。",
+    "filter": "显示",
+    "filters": {
+      "all": "全部",
+      "incentive": "奖励",
+      "penalty": "处罚"
+    },
+    "empty": {
+      "all": "你没有任何记录。",
+      "incentive": "暂无奖励。",
+      "penalty": "没有处罚，继续保持！"
+    },
+    "more": "显示更多"
+  },
+  "form": {
+    "title": "记录处罚或奖励",
+    "titleFor": "{{name}} 的处罚或奖励",
+    "description": "在计入工资前需要人事部审批。",
+    "submit": "记录",
+    "saved": "已为 {{name}} 记录（{{month}}），等待人事部审批。",
+    "moved": "{{from}} 已关账，已移至 {{to}}。",
+    "employee": "员工",
+    "category": "类型",
+    "valueMode": "计算方式",
+    "byAmount": "金额",
+    "byDays": "天数",
+    "amountDeduction": "扣款金额",
+    "amountBonus": "奖励金额",
+    "daysDeduction": "扣除天数",
+    "daysBonus": "奖励天数",
+    "daysHint": "每天按员工在发薪时的日工资计算。半天 = 0.5。",
+    "reason": "原因",
+    "reasonPlaceholder": "说明发生了什么，便于员工和人事部理解",
+    "period": "工资月份",
+    "periodHint": "从哪个月的工资扣除或随哪个月工资发放。",
+    "recurring": "每月重复",
+    "recurringHint": "固定的月度奖励，计入社保基数。",
+    "preview": "{{month}} 工资中的{{what}}",
+    "previewHint": "记录后等待人事部审批。",
+    "closedMonthNote": "如果该月工资已关账，会自动移至第一个未关账的月份。",
+    "employeeRequired": "请选择员工。",
+    "categoryRequired": "请选择类型。",
+    "reasonRequired": "请填写原因。",
+    "periodRequired": "请选择工资月份。",
+    "amountRequired": "请输入金额。",
+    "amountPositive": "请输入大于零的金额（最多 4 位小数）。",
+    "daysRequired": "请输入天数。",
+    "daysPositive": "请输入大于零的天数（例如 0.5）。",
+    "daysTooMany": "最多 31 天。",
+    "tooLong": "内容过长（最多 500 个字符）。"
+  },
+  "detail": {
+    "title": "处罚或奖励",
+    "close": "关闭",
+    "path": "流程",
+    "recorded": "已记录",
+    "recordedByPolicy": "由迟到规则生成",
+    "waiting": "等待人事部",
+    "approved": "人事部已批准",
+    "rejected": "人事部已驳回",
+    "cancelled": "已撤回"
+  },
+  "list": {
+    "title": "处罚与奖励",
+    "description": "警告、扣款和奖励。由分店经理记录、人事部审批，批准后计入当月工资。",
+    "record": "记录",
+    "statusLabel": "状态",
+    "type": "类别",
+    "allTypes": "处罚与奖励",
+    "period": "工资月份",
+    "empty": {
+      "pending_approval": "没有待审批的记录。",
+      "approved": "暂无已批准的记录。",
+      "rejected": "没有已驳回的记录。",
+      "cancelled": "没有已撤回的记录。"
+    },
+    "emptyHint": "记录一条警告、扣款或奖励。执行「评估迟到」后，迟到处罚也会显示在这里。"
+  },
+  "decide": {
+    "summary": "{{what}} · {{month}} 工资",
+    "approve": "批准",
+    "approveTitle": "批准 {{name}} 的记录？",
+    "approveNote": "将计入该月工资。",
+    "approved": "已为 {{name}} 批准。",
+    "reject": "驳回",
+    "rejectTitle": "驳回 {{name}} 的记录？",
+    "rejected": "已驳回。",
+    "withdraw": "撤回",
+    "withdrawTitle": "撤回 {{name}} 的记录？",
+    "withdrawDescription": "它不会再计入任何地方，之后可以重新记录。",
+    "withdrawn": "已撤回。",
+    "keep": "保留",
+    "cancel": "取消"
+  },
+  "profile": {
+    "description": "该员工的记录。合计：{{year}} 年已批准。",
+    "openList": "全部处罚与奖励",
+    "incentives_other": "{{count}} 项奖励",
+    "penalties_other": "{{count}} 项处罚",
+    "error": "无法加载处罚与奖励。",
+    "retry": "重试",
+    "empty": "该员工没有任何记录。"
+  }
+}

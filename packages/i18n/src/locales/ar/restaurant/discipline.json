@@ -1,0 +1,160 @@
+{
+  "statuses": {
+    "pending_approval": "بانتظار الاعتماد",
+    "approved": "معتمد",
+    "rejected": "مرفوض",
+    "cancelled": "مسحوب"
+  },
+  "categories": {
+    "warning": "إنذار",
+    "written_warning": "إنذار كتابي",
+    "deduction": "خصم",
+    "bonus": "حافز"
+  },
+  "categoryHints": {
+    "warning": "تنبيه شفهي موثّق، بدون مبلغ.",
+    "written_warning": "إنذار رسمي مكتوب، بدون مبلغ.",
+    "deduction": "يُخصم من الراتب: مبلغ أو أيام.",
+    "bonus": "يُضاف للراتب: مبلغ أو أيام."
+  },
+  "types": {
+    "penalty": "جزاء",
+    "incentive": "حافز",
+    "penaltyPlural": "الجزاءات",
+    "incentivePlural": "الحوافز"
+  },
+  "card": {
+    "amountUnit": "مبلغ",
+    "days_zero": "{{days}} يوم",
+    "days_one": "{{days}} يوم",
+    "days_two": "{{days}} يومان",
+    "days_few": "{{days}} أيام",
+    "days_many": "{{days}} يومًا",
+    "days_other": "{{days}} يوم",
+    "recurring": "متكرر شهريًا",
+    "fromLateness_zero": "من التأخير · {{count}} مرة",
+    "fromLateness_one": "من التأخير · مرة واحدة",
+    "fromLateness_two": "من التأخير · مرتين",
+    "fromLateness_few": "من التأخير · {{count}} مرات",
+    "fromLateness_many": "من التأخير · {{count}} مرة",
+    "fromLateness_other": "من التأخير · {{count}} مرة",
+    "fromLatenessShort": "من التأخير",
+    "movedFrom": "انتقل من {{month}}",
+    "period": "شهر الراتب: {{month}}",
+    "rejectedBecause": "مرفوض: {{reason}}"
+  },
+  "mine": {
+    "description": "الإنذارات والخصومات والحوافز اللي سجّلها مديرك، وشهر الراتب اللي بتنحسب عليه. الـHR بيعتمدها أولًا.",
+    "filter": "عرض",
+    "filters": {
+      "all": "الكل",
+      "incentive": "الحوافز",
+      "penalty": "الجزاءات"
+    },
+    "empty": {
+      "all": "ما في شي مسجّل عليك.",
+      "incentive": "ما في حوافز لسا.",
+      "penalty": "ما في جزاءات، استمر هيك!"
+    },
+    "more": "عرض المزيد"
+  },
+  "form": {
+    "title": "تسجيل جزاء أو حافز",
+    "titleFor": "جزاء أو حافز لـ{{name}}",
+    "description": "بيستنى اعتماد الـHR قبل ما ينحسب على الراتب.",
+    "submit": "تسجيل",
+    "saved": "تم التسجيل لـ{{name}} ({{month}})، وبانتظار اعتماد الـHR.",
+    "moved": "رواتب {{from}} مسكّرة، فانتقل إلى {{to}}.",
+    "employee": "الموظف",
+    "category": "شو النوع؟",
+    "valueMode": "القيمة بـ",
+    "byAmount": "مبلغ",
+    "byDays": "أيام",
+    "amountDeduction": "مبلغ الخصم",
+    "amountBonus": "مبلغ الحافز",
+    "daysDeduction": "أيام الخصم",
+    "daysBonus": "أيام الحافز",
+    "daysHint": "كل يوم بقيمة يومية الموظف وقت احتساب الراتب. نص يوم = 0.5.",
+    "reason": "السبب",
+    "reasonPlaceholder": "شو صار، عشان الموظف والـHR يفهموا",
+    "period": "شهر الراتب",
+    "periodHint": "الراتب اللي بينخصم منه أو بينصرف معه.",
+    "recurring": "يتكرر كل شهر",
+    "recurringHint": "حافز شهري ثابت، وبيدخل بحساب الضمان الاجتماعي.",
+    "preview": "{{what}} على راتب {{month}}",
+    "previewHint": "بعد التسجيل بيستنى اعتماد الـHR.",
+    "closedMonthNote": "إذا رواتب هالشهر مسكّرة، بينتقل لحاله لأول شهر مفتوح.",
+    "employeeRequired": "اختر الموظف.",
+    "categoryRequired": "اختر النوع.",
+    "reasonRequired": "اكتب السبب.",
+    "periodRequired": "اختر شهر الراتب.",
+    "amountRequired": "اكتب المبلغ.",
+    "amountPositive": "اكتب مبلغ أكبر من صفر (لحد 4 منازل عشرية).",
+    "daysRequired": "اكتب عدد الأيام.",
+    "daysPositive": "اكتب أيام أكبر من صفر (مثل 0.5).",
+    "daysTooMany": "31 يوم كحد أقصى.",
+    "tooLong": "طويل كتير (500 حرف كحد أقصى)."
+  },
+  "detail": {
+    "title": "جزاء أو حافز",
+    "close": "إغلاق",
+    "path": "مساره",
+    "recorded": "تم التسجيل",
+    "recordedByPolicy": "من سياسة التأخير",
+    "waiting": "بانتظار الـHR",
+    "approved": "اعتمده الـHR",
+    "rejected": "رفضه الـHR",
+    "cancelled": "تم سحبه"
+  },
+  "list": {
+    "title": "الجزاءات والحوافز",
+    "description": "الإنذارات والخصومات والحوافز. مدير الفرع بيسجّل، والـHR بيعتمد، والمعتمد بينحسب على راتب الشهر.",
+    "record": "تسجيل",
+    "statusLabel": "الحالة",
+    "type": "النوع",
+    "allTypes": "الجزاءات والحوافز",
+    "period": "شهر الراتب",
+    "empty": {
+      "pending_approval": "ما في شي بانتظار الاعتماد.",
+      "approved": "ما في شي معتمد لسا.",
+      "rejected": "ما في شي مرفوض.",
+      "cancelled": "ما في شي مسحوب."
+    },
+    "emptyHint": "سجّل إنذار أو خصم أو حافز. جزاءات التأخير بتطلع هون بعد «تقييم التأخير»."
+  },
+  "decide": {
+    "summary": "{{what}} · راتب {{month}}",
+    "approve": "اعتماد",
+    "approveTitle": "اعتماد لـ{{name}}؟",
+    "approveNote": "بينحسب على راتب هالشهر.",
+    "approved": "تم الاعتماد لـ{{name}}.",
+    "reject": "رفض",
+    "rejectTitle": "رفض لـ{{name}}؟",
+    "rejected": "تم الرفض.",
+    "withdraw": "سحب",
+    "withdrawTitle": "سحب السجل عن {{name}}؟",
+    "withdrawDescription": "ما رح ينحسب بأي مكان، وبتقدر تسجّله مرة ثانية بعدين.",
+    "withdrawn": "تم السحب.",
+    "keep": "إبقاء",
+    "cancel": "إلغاء"
+  },
+  "profile": {
+    "description": "المسجّل على هالموظف. المجاميع: المعتمد بسنة {{year}}.",
+    "openList": "كل الجزاءات والحوافز",
+    "incentives_zero": "{{count}} حوافز",
+    "incentives_one": "حافز واحد",
+    "incentives_two": "حافزين",
+    "incentives_few": "{{count}} حوافز",
+    "incentives_many": "{{count}} حافزًا",
+    "incentives_other": "{{count}} حافز",
+    "penalties_zero": "{{count}} جزاءات",
+    "penalties_one": "جزاء واحد",
+    "penalties_two": "جزاءين",
+    "penalties_few": "{{count}} جزاءات",
+    "penalties_many": "{{count}} جزاءً",
+    "penalties_other": "{{count}} جزاء",
+    "error": "ما قدرنا نحمّل الجزاءات والحوافز.",
+    "retry": "حاول مرة ثانية",
+    "empty": "ما في شي مسجّل على هالموظف."
+  }
+}

@@ -268,6 +268,15 @@ export function useSaveLatenessPolicy() {
   return useMutation({ mutationFn: (body: { tiers: LatenessTierDto[] }) => saveLatenessPolicy(body), onSuccess: refresh });
 }
 
+/*
+ * New lateness penalties wait in Penalties &
+ * incentives: refresh those lists too.
+ */
 export function useEvaluateLateness() {
-  return useMutation({ mutationFn: evaluateLateness });
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: evaluateLateness,
+    onSuccess: () => client.invalidateQueries({ queryKey: ["discipline"] }),
+  });
 }

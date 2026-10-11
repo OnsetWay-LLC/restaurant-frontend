@@ -1,0 +1,147 @@
+{
+  "tabs": {
+    "draft": "Draft",
+    "returned": "Sent back",
+    "manager_approved": "Waiting for HR",
+    "approved": "Approved 🔒"
+  },
+  "figures": {
+    "late": "Late",
+    "lateValue_one": "{{count}} day · {{minutes}}",
+    "lateValue_other": "{{count}} days · {{minutes}}",
+    "absence": "Absent",
+    "daysValue_one": "{{days}} day",
+    "daysValue_other": "{{days}} days",
+    "overtime": "Overtime",
+    "leave": "Leave",
+    "worked": "Days worked",
+    "workedValue": "{{worked}} of {{scheduled}}"
+  },
+  "row": {
+    "incomplete_one": "{{count}} day missing a punch",
+    "incomplete_other": "{{count}} days missing a punch",
+    "returned": "Sent back: {{reason}}"
+  },
+  "decide": {
+    "managerTitle": "Approve {{name}}'s {{month}}?",
+    "managerDescription": "You checked this employee's month at your branch. It then goes to HR.",
+    "managerConfirm": "Approve",
+    "managerDone": "{{name}}'s sheet went to HR.",
+    "hrTitle": "Approve and lock {{name}}'s {{month}}?",
+    "hrDescription": "The month becomes final and is ready for payroll.",
+    "hrConfirm": "Approve & lock",
+    "hrDone": "{{name}}'s month is locked.",
+    "lockTitle": "There's no going back",
+    "lockDescription": "After locking, nobody can change this month's punches, leave or overtime for the employee.",
+    "reject": "Send back",
+    "rejectTitle": "Send {{name}}'s sheet back?",
+    "rejectDescription": "It goes back to the branch manager as a draft, with your reason.",
+    "rejected": "Sent back to the manager.",
+    "cancel": "Cancel"
+  },
+  "bulk": {
+    "managerTitle_one": "Approve {{count}} sheet for {{month}}?",
+    "managerTitle_other": "Approve {{count}} sheets for {{month}}?",
+    "managerDescription": "Each sheet is approved in turn; any that can't go through is listed with the reason.",
+    "managerConfirm_one": "Approve {{count}}",
+    "managerConfirm_other": "Approve {{count}}",
+    "hrTitle_one": "Approve and lock {{count}} sheet for {{month}}?",
+    "hrTitle_other": "Approve and lock {{count}} sheets for {{month}}?",
+    "hrDescription": "Each sheet is locked in turn; any that can't go through is listed with the reason.",
+    "hrConfirm_one": "Lock {{count}}",
+    "hrConfirm_other": "Lock {{count}}",
+    "resultTitle": "Result",
+    "managerDone_one": "{{count}} sheet went to HR.",
+    "managerDone_other": "{{count}} sheets went to HR.",
+    "hrDone_one": "{{count}} sheet locked.",
+    "hrDone_other": "{{count}} sheets locked.",
+    "failed_one": "{{count}} sheet didn't go through",
+    "failed_other": "{{count}} sheets didn't go through",
+    "failedHint": "Open each one to see what's in the way.",
+    "open": "Open",
+    "close": "Close"
+  },
+  "list": {
+    "title": "Monthly sheets",
+    "description": "Each employee's month in one sheet: days worked, lateness, absence, approved overtime and leave. The branch manager approves, then HR locks the month for payroll.",
+    "generate": "Generate sheets",
+    "bulkManager_one": "Approve all ({{count}})",
+    "bulkManager_other": "Approve all ({{count}})",
+    "bulkHr_one": "Approve & lock all ({{count}})",
+    "bulkHr_other": "Approve & lock all ({{count}})",
+    "tabsLabel": "Sheet status",
+    "period": "Month",
+    "notEnded": "{{month}} isn't over yet",
+    "notEndedHint": "You can generate and review the sheets now; approving opens after the month's last day.",
+    "emptyMonth": "No sheets for {{month}}",
+    "emptyMonthHint": "Generate them: each employee's month is built from their punches, leave and overtime.",
+    "emptyTab": {
+      "draft": "No drafts.",
+      "returned": "No sheets sent back.",
+      "manager_approved": "Nothing waiting for HR.",
+      "approved": "No locked sheets yet."
+    }
+  },
+  "generate": {
+    "title": "Generate monthly sheets",
+    "description": "Builds the month for every employee of the branch, or refreshes the sheets that aren't approved yet.",
+    "note": "Approved sheets are kept as they are.",
+    "submit": "Generate",
+    "done_one": "{{count}} sheet ready for {{month}} ({{kept}} approved kept).",
+    "done_other": "{{count}} sheets ready for {{month}} ({{kept}} approved kept)."
+  },
+  "blockers": {
+    "corrections_one": "{{count}} punch correction waiting",
+    "corrections_other": "{{count}} punch corrections waiting",
+    "overtime_one": "{{count}} overtime waiting",
+    "overtime_other": "{{count}} overtime records waiting",
+    "leaves_one": "{{count}} leave request waiting",
+    "leaves_other": "{{count}} leave requests waiting",
+    "shortLeaves_one": "{{count}} short leave waiting",
+    "shortLeaves_other": "{{count}} short leaves waiting",
+    "incomplete_one": "{{count}} day missing a punch",
+    "incomplete_other": "{{count}} days missing a punch"
+  },
+  "stats": {
+    "net": "Net hours",
+    "late": "Lateness",
+    "earlyLeave": "Left early",
+    "absence": "Absence",
+    "overtime": "Approved overtime",
+    "overtimeValue": "{{time}} (counts as {{weighted}})",
+    "leave": "Leave (paid · unpaid)",
+    "leaveValue": "{{paid}} · {{unpaid}}",
+    "shortLeave": "Short leaves",
+    "incomplete": "Missing punches"
+  },
+  "detail": {
+    "back": "Monthly sheets",
+    "tabsLabel": "Sheet sections",
+    "subtitle": "Sheet of {{month}}",
+    "tabs": {
+      "summary": "Summary",
+      "days": "Days"
+    },
+    "month": "The month",
+    "ready": "Nothing in the way",
+    "readyHint": "No requests waiting and no missing punches: this sheet can be approved.",
+    "blockersTitle": "Before approving",
+    "blockersHint": "Settle these first, then come back — the sheet updates by itself.",
+    "fix": "Fix",
+    "path": "Approval path",
+    "pathManager": "Branch manager",
+    "pathHr": "HR (locks the month)",
+    "locked": "{{month}} is locked",
+    "lockedHint": "This month's punches, leave and overtime can't change for this employee anymore.",
+    "returned": "HR sent this sheet back",
+    "noDays": "No days in this sheet."
+  },
+  "profile": {
+    "openList": "All monthly sheets",
+    "open": "Open the sheet",
+    "empty": "No sheet for {{month}}",
+    "emptyHint": "Sheets are made from the Monthly sheets screen (Generate sheets).",
+    "error": "The sheet couldn't be loaded.",
+    "retry": "Try again"
+  }
+}

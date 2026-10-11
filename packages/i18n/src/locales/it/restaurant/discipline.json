@@ -1,0 +1,144 @@
+{
+  "statuses": {
+    "pending_approval": "In attesa di approvazione",
+    "approved": "Approvato",
+    "rejected": "Rifiutato",
+    "cancelled": "Ritirato"
+  },
+  "categories": {
+    "warning": "Richiamo",
+    "written_warning": "Richiamo scritto",
+    "deduction": "Trattenuta",
+    "bonus": "Incentivo"
+  },
+  "categoryHints": {
+    "warning": "Richiamo verbale registrato. Senza importo.",
+    "written_warning": "Richiamo formale scritto. Senza importo.",
+    "deduction": "Trattenuto dallo stipendio: un importo o giorni.",
+    "bonus": "Aggiunto allo stipendio: un importo o giorni."
+  },
+  "types": {
+    "penalty": "Sanzione",
+    "incentive": "Incentivo",
+    "penaltyPlural": "Sanzioni",
+    "incentivePlural": "Incentivi"
+  },
+  "card": {
+    "amountUnit": "importo",
+    "days_one": "{{days}} giorno",
+    "days_other": "{{days}} giorni",
+    "recurring": "Ogni mese",
+    "fromLateness_one": "Da ritardi · {{count}} volta",
+    "fromLateness_other": "Da ritardi · {{count}} volte",
+    "fromLatenessShort": "Da ritardi",
+    "movedFrom": "Spostato da {{month}}",
+    "period": "Mese di paga: {{month}}",
+    "rejectedBecause": "Rifiutato: {{reason}}"
+  },
+  "mine": {
+    "description": "Richiami, trattenute e incentivi registrati dal tuo responsabile e il mese di paga in cui contano. Le risorse umane li approvano prima.",
+    "filter": "Mostra",
+    "filters": {
+      "all": "Tutto",
+      "incentive": "Incentivi",
+      "penalty": "Sanzioni"
+    },
+    "empty": {
+      "all": "Nulla di registrato per te.",
+      "incentive": "Ancora nessun incentivo.",
+      "penalty": "Nessuna sanzione, continua così!"
+    },
+    "more": "Mostra altro"
+  },
+  "form": {
+    "title": "Registra una sanzione o un incentivo",
+    "titleFor": "Sanzione o incentivo per {{name}}",
+    "description": "Attende l’approvazione delle risorse umane prima di contare sullo stipendio.",
+    "submit": "Registra",
+    "saved": "Registrato per {{name}} ({{month}}). In attesa delle risorse umane.",
+    "moved": "{{from}} è già chiuso, quindi spostato a {{to}}.",
+    "employee": "Dipendente",
+    "category": "Di cosa si tratta?",
+    "valueMode": "Valore in",
+    "byAmount": "Importo",
+    "byDays": "Giorni",
+    "amountDeduction": "Importo da trattenere",
+    "amountBonus": "Importo dell’incentivo",
+    "daysDeduction": "Giorni da trattenere",
+    "daysBonus": "Giorni da aggiungere",
+    "daysHint": "Ogni giorno vale la paga giornaliera del dipendente in busta paga. Mezza giornata = 0,5.",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Cosa è successo, perché dipendente e risorse umane capiscano",
+    "period": "Mese di paga",
+    "periodHint": "Lo stipendio da cui si trattiene o con cui si paga.",
+    "recurring": "Ripeti ogni mese",
+    "recurringHint": "Incentivo mensile fisso. Conta per la previdenza sociale.",
+    "preview": "{{what}} sullo stipendio di {{month}}",
+    "previewHint": "Una volta registrato, attende le risorse umane.",
+    "closedMonthNote": "Se le paghe di quel mese sono già chiuse, passa da solo al primo mese aperto.",
+    "employeeRequired": "Scegli il dipendente.",
+    "categoryRequired": "Scegli il tipo.",
+    "reasonRequired": "Scrivi il motivo.",
+    "periodRequired": "Scegli il mese di paga.",
+    "amountRequired": "Inserisci l’importo.",
+    "amountPositive": "Inserisci un importo maggiore di zero (fino a 4 decimali).",
+    "daysRequired": "Inserisci i giorni.",
+    "daysPositive": "Inserisci giorni maggiori di zero (es. 0,5).",
+    "daysTooMany": "Al massimo 31 giorni.",
+    "tooLong": "Troppo lungo (massimo 500 caratteri)."
+  },
+  "detail": {
+    "title": "Sanzione o incentivo",
+    "close": "Chiudi",
+    "path": "Percorso",
+    "recorded": "Registrato",
+    "recordedByPolicy": "Creato dalla regola sui ritardi",
+    "waiting": "In attesa delle risorse umane",
+    "approved": "Approvato dalle risorse umane",
+    "rejected": "Rifiutato dalle risorse umane",
+    "cancelled": "Ritirato"
+  },
+  "list": {
+    "title": "Sanzioni e incentivi",
+    "description": "Richiami, trattenute e incentivi. Il responsabile di filiale registra, le risorse umane approvano e ciò che è approvato conta sullo stipendio del mese.",
+    "record": "Registra",
+    "statusLabel": "Stato",
+    "type": "Tipo",
+    "allTypes": "Sanzioni e incentivi",
+    "period": "Mese di paga",
+    "empty": {
+      "pending_approval": "Nulla in attesa di approvazione.",
+      "approved": "Ancora nulla di approvato.",
+      "rejected": "Nulla di rifiutato.",
+      "cancelled": "Nulla di ritirato."
+    },
+    "emptyHint": "Registra un richiamo, una trattenuta o un incentivo. Le sanzioni per ritardo compaiono qui dopo «Valuta i ritardi»."
+  },
+  "decide": {
+    "summary": "{{what}} · stipendio di {{month}}",
+    "approve": "Approva",
+    "approveTitle": "Approvare per {{name}}?",
+    "approveNote": "Conterà sullo stipendio di quel mese.",
+    "approved": "Approvato per {{name}}.",
+    "reject": "Rifiuta",
+    "rejectTitle": "Rifiutare per {{name}}?",
+    "rejected": "Rifiutato.",
+    "withdraw": "Ritira",
+    "withdrawTitle": "Ritirare la registrazione di {{name}}?",
+    "withdrawDescription": "Non conterà da nessuna parte. Potrai registrarla di nuovo più tardi.",
+    "withdrawn": "Ritirato.",
+    "keep": "Mantieni",
+    "cancel": "Annulla"
+  },
+  "profile": {
+    "description": "Quanto registrato per questo dipendente. Totali: approvato nel {{year}}.",
+    "openList": "Tutte le sanzioni e gli incentivi",
+    "incentives_one": "{{count}} incentivo",
+    "incentives_other": "{{count}} incentivi",
+    "penalties_one": "{{count}} sanzione",
+    "penalties_other": "{{count}} sanzioni",
+    "error": "Impossibile caricare sanzioni e incentivi.",
+    "retry": "Riprova",
+    "empty": "Nulla di registrato per questo dipendente."
+  }
+}

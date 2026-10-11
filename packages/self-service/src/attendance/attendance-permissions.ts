@@ -39,4 +39,20 @@ export const ATT = {
   absenceVoid: "att.absence.void",
   latenessPolicyConfigure: "att.lateness_policy.configure",
   latenessEvaluate: "att.lateness.evaluate",
+
+  // HR v1.1 §9 — monthly sheet (HR approval locks the month)
+  monthlySheetView: "att.monthly_sheet.view",
+  monthlySheetGenerate: "att.monthly_sheet.generate",
+  monthlySheetApprove: "att.monthly_sheet.approve",
+  monthlySheetHrApprove: "att.monthly_sheet.hr_approve",
+} as const;
+
+/*
+ * HR v1.1 §8 — penalties & incentives: the
+ * branch manager records, HR approves.
+ */
+export const DISC = {
+  view: "hr.disciplinary_action.view",
+  create: "hr.disciplinary_action.create",
+  approve: "hr.disciplinary_action.approve",
 } as const;

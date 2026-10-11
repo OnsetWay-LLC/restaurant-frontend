@@ -1,0 +1,144 @@
+{
+  "statuses": {
+    "pending_approval": "Aguardando aprovação",
+    "approved": "Aprovado",
+    "rejected": "Recusado",
+    "cancelled": "Retirado"
+  },
+  "categories": {
+    "warning": "Advertência",
+    "written_warning": "Advertência escrita",
+    "deduction": "Desconto",
+    "bonus": "Incentivo"
+  },
+  "categoryHints": {
+    "warning": "Aviso verbal registrado. Sem valor.",
+    "written_warning": "Advertência formal por escrito. Sem valor.",
+    "deduction": "Descontado do salário: um valor ou dias.",
+    "bonus": "Somado ao salário: um valor ou dias."
+  },
+  "types": {
+    "penalty": "Penalidade",
+    "incentive": "Incentivo",
+    "penaltyPlural": "Penalidades",
+    "incentivePlural": "Incentivos"
+  },
+  "card": {
+    "amountUnit": "valor",
+    "days_one": "{{days}} dia",
+    "days_other": "{{days}} dias",
+    "recurring": "Todo mês",
+    "fromLateness_one": "Por atrasos · {{count}} vez",
+    "fromLateness_other": "Por atrasos · {{count}} vezes",
+    "fromLatenessShort": "Por atrasos",
+    "movedFrom": "Movido de {{month}}",
+    "period": "Mês da folha: {{month}}",
+    "rejectedBecause": "Recusado: {{reason}}"
+  },
+  "mine": {
+    "description": "Advertências, descontos e incentivos que seu gestor registrou e o mês da folha em que contam. O RH aprova primeiro.",
+    "filter": "Mostrar",
+    "filters": {
+      "all": "Tudo",
+      "incentive": "Incentivos",
+      "penalty": "Penalidades"
+    },
+    "empty": {
+      "all": "Nada registrado para você.",
+      "incentive": "Ainda sem incentivos.",
+      "penalty": "Sem penalidades, continue assim!"
+    },
+    "more": "Ver mais"
+  },
+  "form": {
+    "title": "Registrar uma penalidade ou um incentivo",
+    "titleFor": "Penalidade ou incentivo para {{name}}",
+    "description": "Aguarda a aprovação do RH antes de contar no salário.",
+    "submit": "Registrar",
+    "saved": "Registrado para {{name}} ({{month}}). Aguardando o RH.",
+    "moved": "{{from}} já está fechado, então foi para {{to}}.",
+    "employee": "Funcionário",
+    "category": "O que é?",
+    "valueMode": "Valor em",
+    "byAmount": "Valor",
+    "byDays": "Dias",
+    "amountDeduction": "Valor a descontar",
+    "amountBonus": "Valor do incentivo",
+    "daysDeduction": "Dias a descontar",
+    "daysBonus": "Dias a somar",
+    "daysHint": "Cada dia vale a diária do funcionário na folha. Meio dia = 0,5.",
+    "reason": "Motivo",
+    "reasonPlaceholder": "O que aconteceu, para o funcionário e o RH entenderem",
+    "period": "Mês da folha",
+    "periodHint": "O salário do qual é descontado ou com o qual é pago.",
+    "recurring": "Repetir todo mês",
+    "recurringHint": "Incentivo mensal fixo. Conta para a previdência social.",
+    "preview": "{{what}} no salário de {{month}}",
+    "previewHint": "Depois de registrado, aguarda o RH.",
+    "closedMonthNote": "Se a folha desse mês já estiver fechada, passa sozinho para o primeiro mês aberto.",
+    "employeeRequired": "Escolha o funcionário.",
+    "categoryRequired": "Escolha o tipo.",
+    "reasonRequired": "Escreva o motivo.",
+    "periodRequired": "Escolha o mês da folha.",
+    "amountRequired": "Digite o valor.",
+    "amountPositive": "Digite um valor maior que zero (até 4 casas decimais).",
+    "daysRequired": "Digite os dias.",
+    "daysPositive": "Digite dias maiores que zero (ex.: 0,5).",
+    "daysTooMany": "No máximo 31 dias.",
+    "tooLong": "Muito longo (no máximo 500 caracteres)."
+  },
+  "detail": {
+    "title": "Penalidade ou incentivo",
+    "close": "Fechar",
+    "path": "Percurso",
+    "recorded": "Registrado",
+    "recordedByPolicy": "Criado pela política de atrasos",
+    "waiting": "Aguardando o RH",
+    "approved": "Aprovado pelo RH",
+    "rejected": "Recusado pelo RH",
+    "cancelled": "Retirado"
+  },
+  "list": {
+    "title": "Penalidades e incentivos",
+    "description": "Advertências, descontos e incentivos. O gerente da filial registra, o RH aprova e o que for aprovado conta no salário do mês.",
+    "record": "Registrar",
+    "statusLabel": "Status",
+    "type": "Tipo",
+    "allTypes": "Penalidades e incentivos",
+    "period": "Mês da folha",
+    "empty": {
+      "pending_approval": "Nada aguardando aprovação.",
+      "approved": "Nada aprovado ainda.",
+      "rejected": "Nada recusado.",
+      "cancelled": "Nada retirado."
+    },
+    "emptyHint": "Registre uma advertência, um desconto ou um incentivo. As penalidades por atraso aparecem aqui depois de «Avaliar atrasos»."
+  },
+  "decide": {
+    "summary": "{{what}} · salário de {{month}}",
+    "approve": "Aprovar",
+    "approveTitle": "Aprovar para {{name}}?",
+    "approveNote": "Vai contar no salário desse mês.",
+    "approved": "Aprovado para {{name}}.",
+    "reject": "Recusar",
+    "rejectTitle": "Recusar para {{name}}?",
+    "rejected": "Recusado.",
+    "withdraw": "Retirar",
+    "withdrawTitle": "Retirar o registro de {{name}}?",
+    "withdrawDescription": "Não vai contar em lugar nenhum. Você pode registrá-lo de novo depois.",
+    "withdrawn": "Retirado.",
+    "keep": "Manter",
+    "cancel": "Cancelar"
+  },
+  "profile": {
+    "description": "O que está registrado para este funcionário. Totais: aprovado em {{year}}.",
+    "openList": "Todas as penalidades e incentivos",
+    "incentives_one": "{{count}} incentivo",
+    "incentives_other": "{{count}} incentivos",
+    "penalties_one": "{{count}} penalidade",
+    "penalties_other": "{{count}} penalidades",
+    "error": "Não foi possível carregar penalidades e incentivos.",
+    "retry": "Tentar de novo",
+    "empty": "Nada registrado para este funcionário."
+  }
+}

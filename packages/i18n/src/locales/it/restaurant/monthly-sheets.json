@@ -1,0 +1,147 @@
+{
+  "tabs": {
+    "draft": "Bozza",
+    "returned": "Rimandato",
+    "manager_approved": "In attesa delle risorse umane",
+    "approved": "Approvato 🔒"
+  },
+  "figures": {
+    "late": "Ritardi",
+    "lateValue_one": "{{count}} giorno · {{minutes}}",
+    "lateValue_other": "{{count}} giorni · {{minutes}}",
+    "absence": "Assenze",
+    "daysValue_one": "{{days}} giorno",
+    "daysValue_other": "{{days}} giorni",
+    "overtime": "Straordinari",
+    "leave": "Ferie",
+    "worked": "Giorni lavorati",
+    "workedValue": "{{worked}} su {{scheduled}}"
+  },
+  "row": {
+    "incomplete_one": "{{count}} giorno con timbratura incompleta",
+    "incomplete_other": "{{count}} giorni con timbratura incompleta",
+    "returned": "Rimandato: {{reason}}"
+  },
+  "decide": {
+    "managerTitle": "Approvare {{month}} di {{name}}?",
+    "managerDescription": "Hai controllato il mese di questo dipendente nella tua filiale. Poi passa alle risorse umane.",
+    "managerConfirm": "Approva",
+    "managerDone": "Il foglio di {{name}} è passato alle risorse umane.",
+    "hrTitle": "Approvare e bloccare {{month}} di {{name}}?",
+    "hrDescription": "Il mese diventa definitivo e pronto per le paghe.",
+    "hrConfirm": "Approva e blocca",
+    "hrDone": "Il mese di {{name}} è bloccato.",
+    "lockTitle": "Non si torna indietro",
+    "lockDescription": "Dopo il blocco nessuno può cambiare timbrature, ferie o straordinari di questo mese per il dipendente.",
+    "reject": "Rimanda",
+    "rejectTitle": "Rimandare il foglio di {{name}}?",
+    "rejectDescription": "Torna al responsabile come bozza, con il tuo motivo.",
+    "rejected": "Rimandato al responsabile.",
+    "cancel": "Annulla"
+  },
+  "bulk": {
+    "managerTitle_one": "Approvare {{count}} foglio di {{month}}?",
+    "managerTitle_other": "Approvare {{count}} fogli di {{month}}?",
+    "managerDescription": "Ogni foglio viene approvato a turno; quelli che non passano sono elencati con il motivo.",
+    "managerConfirm_one": "Approva {{count}}",
+    "managerConfirm_other": "Approva {{count}}",
+    "hrTitle_one": "Approvare e bloccare {{count}} foglio di {{month}}?",
+    "hrTitle_other": "Approvare e bloccare {{count}} fogli di {{month}}?",
+    "hrDescription": "Ogni foglio viene bloccato a turno; quelli che non passano sono elencati con il motivo.",
+    "hrConfirm_one": "Blocca {{count}}",
+    "hrConfirm_other": "Blocca {{count}}",
+    "resultTitle": "Risultato",
+    "managerDone_one": "{{count}} foglio è passato alle risorse umane.",
+    "managerDone_other": "{{count}} fogli sono passati alle risorse umane.",
+    "hrDone_one": "{{count}} foglio bloccato.",
+    "hrDone_other": "{{count}} fogli bloccati.",
+    "failed_one": "{{count}} foglio non è passato",
+    "failed_other": "{{count}} fogli non sono passati",
+    "failedHint": "Apri ciascuno per vedere cosa lo blocca.",
+    "open": "Apri",
+    "close": "Chiudi"
+  },
+  "list": {
+    "title": "Fogli mensili",
+    "description": "Il mese di ogni dipendente su un foglio: giorni lavorati, ritardi, assenze, straordinari approvati e ferie. Il responsabile approva, poi le risorse umane bloccano il mese per le paghe.",
+    "generate": "Genera fogli",
+    "bulkManager_one": "Approva tutto ({{count}})",
+    "bulkManager_other": "Approva tutto ({{count}})",
+    "bulkHr_one": "Approva e blocca tutto ({{count}})",
+    "bulkHr_other": "Approva e blocca tutto ({{count}})",
+    "tabsLabel": "Stato del foglio",
+    "period": "Mese",
+    "notEnded": "{{month}} non è ancora finito",
+    "notEndedHint": "Puoi generare e controllare i fogli ora; l’approvazione si apre dopo l’ultimo giorno del mese.",
+    "emptyMonth": "Nessun foglio per {{month}}",
+    "emptyMonthHint": "Generali: il mese di ogni dipendente si costruisce da timbrature, ferie e straordinari.",
+    "emptyTab": {
+      "draft": "Nessuna bozza.",
+      "returned": "Nessun foglio rimandato.",
+      "manager_approved": "Nulla in attesa delle risorse umane.",
+      "approved": "Ancora nessun foglio bloccato."
+    }
+  },
+  "generate": {
+    "title": "Genera fogli mensili",
+    "description": "Crea il mese per tutti i dipendenti della filiale o aggiorna i fogli non ancora approvati.",
+    "note": "I fogli approvati restano come sono.",
+    "submit": "Genera",
+    "done_one": "{{count}} foglio pronto per {{month}} ({{kept}} approvati mantenuti).",
+    "done_other": "{{count}} fogli pronti per {{month}} ({{kept}} approvati mantenuti)."
+  },
+  "blockers": {
+    "corrections_one": "{{count}} correzione di timbratura in attesa",
+    "corrections_other": "{{count}} correzioni di timbratura in attesa",
+    "overtime_one": "{{count}} straordinario in attesa",
+    "overtime_other": "{{count}} straordinari in attesa",
+    "leaves_one": "{{count}} richiesta di ferie in attesa",
+    "leaves_other": "{{count}} richieste di ferie in attesa",
+    "shortLeaves_one": "{{count}} permesso breve in attesa",
+    "shortLeaves_other": "{{count}} permessi brevi in attesa",
+    "incomplete_one": "{{count}} giorno con timbratura incompleta",
+    "incomplete_other": "{{count}} giorni con timbratura incompleta"
+  },
+  "stats": {
+    "net": "Ore nette",
+    "late": "Ritardi",
+    "earlyLeave": "Uscita anticipata",
+    "absence": "Assenze",
+    "overtime": "Straordinari approvati",
+    "overtimeValue": "{{time}} (vale {{weighted}})",
+    "leave": "Ferie (pagate · non pagate)",
+    "leaveValue": "{{paid}} · {{unpaid}}",
+    "shortLeave": "Permessi brevi",
+    "incomplete": "Timbrature incomplete"
+  },
+  "detail": {
+    "back": "Fogli mensili",
+    "tabsLabel": "Sezioni del foglio",
+    "subtitle": "Foglio di {{month}}",
+    "tabs": {
+      "summary": "Riepilogo",
+      "days": "Giorni"
+    },
+    "month": "Il mese",
+    "ready": "Nulla blocca",
+    "readyHint": "Nessuna richiesta in attesa né timbrature incomplete: il foglio si può approvare.",
+    "blockersTitle": "Prima di approvare",
+    "blockersHint": "Risolvi questi punti e torna: il foglio si aggiorna da solo.",
+    "fix": "Risolvi",
+    "path": "Percorso di approvazione",
+    "pathManager": "Responsabile di filiale",
+    "pathHr": "Risorse umane (blocca il mese)",
+    "locked": "{{month}} è bloccato",
+    "lockedHint": "Timbrature, ferie e straordinari di questo mese non cambiano più per questo dipendente.",
+    "returned": "Le risorse umane hanno rimandato questo foglio",
+    "noDays": "Nessun giorno in questo foglio."
+  },
+  "profile": {
+    "openList": "Tutti i fogli mensili",
+    "open": "Apri il foglio",
+    "empty": "Nessun foglio per {{month}}",
+    "emptyHint": "I fogli si creano dalla schermata Fogli mensili (Genera fogli).",
+    "error": "Impossibile caricare il foglio.",
+    "retry": "Riprova"
+  }
+}

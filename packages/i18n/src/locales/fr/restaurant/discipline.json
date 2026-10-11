@@ -1,0 +1,144 @@
+{
+  "statuses": {
+    "pending_approval": "En attente d’approbation",
+    "approved": "Approuvé",
+    "rejected": "Refusé",
+    "cancelled": "Retiré"
+  },
+  "categories": {
+    "warning": "Avertissement",
+    "written_warning": "Avertissement écrit",
+    "deduction": "Retenue",
+    "bonus": "Prime"
+  },
+  "categoryHints": {
+    "warning": "Avertissement oral consigné. Sans montant.",
+    "written_warning": "Avertissement écrit officiel. Sans montant.",
+    "deduction": "Retenu sur le salaire : un montant ou des jours.",
+    "bonus": "Ajouté au salaire : un montant ou des jours."
+  },
+  "types": {
+    "penalty": "Sanction",
+    "incentive": "Prime",
+    "penaltyPlural": "Sanctions",
+    "incentivePlural": "Primes"
+  },
+  "card": {
+    "amountUnit": "montant",
+    "days_one": "{{days}} jour",
+    "days_other": "{{days}} jours",
+    "recurring": "Chaque mois",
+    "fromLateness_one": "Retards · {{count}} fois",
+    "fromLateness_other": "Retards · {{count}} fois",
+    "fromLatenessShort": "Retards",
+    "movedFrom": "Déplacé depuis {{month}}",
+    "period": "Mois de paie : {{month}}",
+    "rejectedBecause": "Refusé : {{reason}}"
+  },
+  "mine": {
+    "description": "Avertissements, retenues et primes enregistrés par votre responsable, et le mois de paie où ils comptent. Les RH les approuvent d’abord.",
+    "filter": "Afficher",
+    "filters": {
+      "all": "Tout",
+      "incentive": "Primes",
+      "penalty": "Sanctions"
+    },
+    "empty": {
+      "all": "Rien n’est enregistré pour vous.",
+      "incentive": "Pas encore de primes.",
+      "penalty": "Aucune sanction, continuez ainsi !"
+    },
+    "more": "Voir plus"
+  },
+  "form": {
+    "title": "Enregistrer une sanction ou une prime",
+    "titleFor": "Sanction ou prime pour {{name}}",
+    "description": "Elle attend l’approbation des RH avant de compter sur le salaire.",
+    "submit": "Enregistrer",
+    "saved": "Enregistré pour {{name}} ({{month}}). En attente des RH.",
+    "moved": "{{from}} est déjà clôturé, donc déplacé vers {{to}}.",
+    "employee": "Employé",
+    "category": "De quoi s’agit-il ?",
+    "valueMode": "Valeur en",
+    "byAmount": "Montant",
+    "byDays": "Jours",
+    "amountDeduction": "Montant à retenir",
+    "amountBonus": "Montant de la prime",
+    "daysDeduction": "Jours à retenir",
+    "daysBonus": "Jours à ajouter",
+    "daysHint": "Chaque jour vaut le salaire journalier de l’employé à la paie. Demi-journée = 0,5.",
+    "reason": "Motif",
+    "reasonPlaceholder": "Ce qui s’est passé, pour que l’employé et les RH comprennent",
+    "period": "Mois de paie",
+    "periodHint": "Le salaire sur lequel c’est retenu ou avec lequel c’est versé.",
+    "recurring": "Répéter chaque mois",
+    "recurringHint": "Prime mensuelle fixe. Elle compte pour la sécurité sociale.",
+    "preview": "{{what}} sur le salaire de {{month}}",
+    "previewHint": "Une fois enregistré, il attend les RH.",
+    "closedMonthNote": "Si la paie de ce mois est déjà clôturée, il passe tout seul au premier mois ouvert.",
+    "employeeRequired": "Choisissez l’employé.",
+    "categoryRequired": "Choisissez le type.",
+    "reasonRequired": "Indiquez le motif.",
+    "periodRequired": "Choisissez le mois de paie.",
+    "amountRequired": "Saisissez le montant.",
+    "amountPositive": "Saisissez un montant supérieur à zéro (4 décimales max.).",
+    "daysRequired": "Saisissez les jours.",
+    "daysPositive": "Saisissez des jours supérieurs à zéro (ex. 0,5).",
+    "daysTooMany": "31 jours au maximum.",
+    "tooLong": "Trop long (500 caractères maximum)."
+  },
+  "detail": {
+    "title": "Sanction ou prime",
+    "close": "Fermer",
+    "path": "Parcours",
+    "recorded": "Enregistré",
+    "recordedByPolicy": "Créé par la règle des retards",
+    "waiting": "En attente des RH",
+    "approved": "Approuvé par les RH",
+    "rejected": "Refusé par les RH",
+    "cancelled": "Retiré"
+  },
+  "list": {
+    "title": "Sanctions et primes",
+    "description": "Avertissements, retenues et primes. Le responsable de l’établissement enregistre, les RH approuvent, et ce qui est approuvé compte sur le salaire du mois.",
+    "record": "Enregistrer",
+    "statusLabel": "Statut",
+    "type": "Type",
+    "allTypes": "Sanctions et primes",
+    "period": "Mois de paie",
+    "empty": {
+      "pending_approval": "Rien en attente d’approbation.",
+      "approved": "Rien d’approuvé pour l’instant.",
+      "rejected": "Rien de refusé.",
+      "cancelled": "Rien de retiré."
+    },
+    "emptyHint": "Enregistrez un avertissement, une retenue ou une prime. Les sanctions de retard apparaissent ici après « Évaluer les retards »."
+  },
+  "decide": {
+    "summary": "{{what}} · salaire de {{month}}",
+    "approve": "Approuver",
+    "approveTitle": "Approuver pour {{name}} ?",
+    "approveNote": "Cela comptera sur le salaire de ce mois.",
+    "approved": "Approuvé pour {{name}}.",
+    "reject": "Refuser",
+    "rejectTitle": "Refuser pour {{name}} ?",
+    "rejected": "Refusé.",
+    "withdraw": "Retirer",
+    "withdrawTitle": "Retirer l’enregistrement de {{name}} ?",
+    "withdrawDescription": "Il ne comptera nulle part. Vous pourrez l’enregistrer à nouveau plus tard.",
+    "withdrawn": "Retiré.",
+    "keep": "Garder",
+    "cancel": "Annuler"
+  },
+  "profile": {
+    "description": "Ce qui est enregistré pour cet employé. Totaux : approuvé en {{year}}.",
+    "openList": "Toutes les sanctions et primes",
+    "incentives_one": "{{count}} prime",
+    "incentives_other": "{{count}} primes",
+    "penalties_one": "{{count}} sanction",
+    "penalties_other": "{{count}} sanctions",
+    "error": "Impossible de charger les sanctions et primes.",
+    "retry": "Réessayer",
+    "empty": "Rien n’est enregistré pour cet employé."
+  }
+}

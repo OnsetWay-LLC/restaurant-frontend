@@ -13,6 +13,7 @@ import {
   CalendarCheck,
   CalendarHeart,
   FileSignature,
+  FileSpreadsheet,
   FileText,
   Fingerprint,
   Flag,
@@ -24,6 +25,7 @@ import {
   Pencil,
   Play,
   Plane,
+  Scale,
   ShieldCheck,
   UserRound,
   UserX,
@@ -85,6 +87,7 @@ import {
 
 import {
   ATT,
+  DISC,
 } from "@onsetway/self-service";
 
 import {
@@ -94,6 +97,14 @@ import {
 import {
   EmployeeLeavesPanel,
 } from "../../attendance/leaves/components/EmployeeLeavesPanel";
+
+import {
+  EmployeeMonthlyPanel,
+} from "../../attendance/monthly/components/EmployeeMonthlyPanel";
+
+import {
+  EmployeeDisciplinePanel,
+} from "../discipline/components/EmployeeDisciplinePanel";
 
 import {
   EmployeeContractsTab,
@@ -197,6 +208,12 @@ export function EmployeeProfilePage() {
 
   const canViewLeaves =
     useCan(ATT.leaveLedgerView);
+
+  const canViewSheets =
+    useCan(ATT.monthlySheetView);
+
+  const canViewDiscipline =
+    useCan(DISC.view);
 
   const [
     editing,
@@ -518,6 +535,49 @@ export function EmployeeProfilePage() {
                             employeeId={employee.id}
                             employeeName={employee.fullName}
                             year={Number(new Date().getFullYear())}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+                ...(canViewSheets
+                  ? [
+                      {
+                        value: "monthly",
+                        label: t(
+                          "employees.profile.tabs.monthly",
+                        ),
+                        icon: (
+                          <FileSpreadsheet
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EmployeeMonthlyPanel
+                            employeeId={employee.id}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+                ...(canViewDiscipline
+                  ? [
+                      {
+                        value: "discipline",
+                        label: t(
+                          "employees.profile.tabs.discipline",
+                        ),
+                        icon: (
+                          <Scale
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EmployeeDisciplinePanel
+                            employeeId={employee.id}
+                            employeeName={employee.fullName}
                           />
                         ),
                       },

@@ -1,0 +1,147 @@
+{
+  "tabs": {
+    "draft": "Brouillon",
+    "returned": "Renvoyé",
+    "manager_approved": "En attente des RH",
+    "approved": "Approuvé 🔒"
+  },
+  "figures": {
+    "late": "Retards",
+    "lateValue_one": "{{count}} jour · {{minutes}}",
+    "lateValue_other": "{{count}} jours · {{minutes}}",
+    "absence": "Absences",
+    "daysValue_one": "{{days}} jour",
+    "daysValue_other": "{{days}} jours",
+    "overtime": "Heures sup.",
+    "leave": "Congés",
+    "worked": "Jours travaillés",
+    "workedValue": "{{worked}} sur {{scheduled}}"
+  },
+  "row": {
+    "incomplete_one": "{{count}} jour avec pointage incomplet",
+    "incomplete_other": "{{count}} jours avec pointage incomplet",
+    "returned": "Renvoyé : {{reason}}"
+  },
+  "decide": {
+    "managerTitle": "Approuver {{month}} de {{name}} ?",
+    "managerDescription": "Vous avez vérifié le mois de cet employé dans votre établissement. Il passe ensuite aux RH.",
+    "managerConfirm": "Approuver",
+    "managerDone": "La fiche de {{name}} est passée aux RH.",
+    "hrTitle": "Approuver et verrouiller {{month}} de {{name}} ?",
+    "hrDescription": "Le mois devient définitif et prêt pour la paie.",
+    "hrConfirm": "Approuver et verrouiller",
+    "hrDone": "Le mois de {{name}} est verrouillé.",
+    "lockTitle": "Impossible de revenir en arrière",
+    "lockDescription": "Une fois verrouillé, personne ne peut modifier les pointages, congés ou heures sup. de ce mois pour l’employé.",
+    "reject": "Renvoyer",
+    "rejectTitle": "Renvoyer la fiche de {{name}} ?",
+    "rejectDescription": "Elle revient au responsable en brouillon, avec votre motif.",
+    "rejected": "Renvoyée au responsable.",
+    "cancel": "Annuler"
+  },
+  "bulk": {
+    "managerTitle_one": "Approuver {{count}} fiche de {{month}} ?",
+    "managerTitle_other": "Approuver {{count}} fiches de {{month}} ?",
+    "managerDescription": "Chaque fiche est approuvée tour à tour ; celles qui échouent sont listées avec le motif.",
+    "managerConfirm_one": "Approuver {{count}}",
+    "managerConfirm_other": "Approuver {{count}}",
+    "hrTitle_one": "Approuver et verrouiller {{count}} fiche de {{month}} ?",
+    "hrTitle_other": "Approuver et verrouiller {{count}} fiches de {{month}} ?",
+    "hrDescription": "Chaque fiche est verrouillée tour à tour ; celles qui échouent sont listées avec le motif.",
+    "hrConfirm_one": "Verrouiller {{count}}",
+    "hrConfirm_other": "Verrouiller {{count}}",
+    "resultTitle": "Résultat",
+    "managerDone_one": "{{count}} fiche est passée aux RH.",
+    "managerDone_other": "{{count}} fiches sont passées aux RH.",
+    "hrDone_one": "{{count}} fiche verrouillée.",
+    "hrDone_other": "{{count}} fiches verrouillées.",
+    "failed_one": "{{count}} fiche n’est pas passée",
+    "failed_other": "{{count}} fiches ne sont pas passées",
+    "failedHint": "Ouvrez chacune pour voir ce qui bloque.",
+    "open": "Ouvrir",
+    "close": "Fermer"
+  },
+  "list": {
+    "title": "Fiches mensuelles",
+    "description": "Le mois de chaque employé sur une fiche : jours travaillés, retards, absences, heures sup. approuvées et congés. Le responsable approuve, puis les RH verrouillent le mois pour la paie.",
+    "generate": "Générer les fiches",
+    "bulkManager_one": "Tout approuver ({{count}})",
+    "bulkManager_other": "Tout approuver ({{count}})",
+    "bulkHr_one": "Tout approuver et verrouiller ({{count}})",
+    "bulkHr_other": "Tout approuver et verrouiller ({{count}})",
+    "tabsLabel": "Statut de la fiche",
+    "period": "Mois",
+    "notEnded": "{{month}} n’est pas terminé",
+    "notEndedHint": "Vous pouvez générer et vérifier les fiches maintenant ; l’approbation s’ouvre après le dernier jour du mois.",
+    "emptyMonth": "Aucune fiche pour {{month}}",
+    "emptyMonthHint": "Générez-les : le mois de chaque employé est construit à partir de ses pointages, congés et heures sup.",
+    "emptyTab": {
+      "draft": "Aucun brouillon.",
+      "returned": "Aucune fiche renvoyée.",
+      "manager_approved": "Rien en attente des RH.",
+      "approved": "Aucune fiche verrouillée pour l’instant."
+    }
+  },
+  "generate": {
+    "title": "Générer les fiches mensuelles",
+    "description": "Crée le mois de tous les employés de l’établissement ou met à jour les fiches pas encore approuvées.",
+    "note": "Les fiches approuvées restent telles quelles.",
+    "submit": "Générer",
+    "done_one": "{{count}} fiche prête pour {{month}} ({{kept}} approuvées conservées).",
+    "done_other": "{{count}} fiches prêtes pour {{month}} ({{kept}} approuvées conservées)."
+  },
+  "blockers": {
+    "corrections_one": "{{count}} correction de pointage en attente",
+    "corrections_other": "{{count}} corrections de pointage en attente",
+    "overtime_one": "{{count}} heure sup. en attente",
+    "overtime_other": "{{count}} heures sup. en attente",
+    "leaves_one": "{{count}} demande de congé en attente",
+    "leaves_other": "{{count}} demandes de congé en attente",
+    "shortLeaves_one": "{{count}} sortie courte en attente",
+    "shortLeaves_other": "{{count}} sorties courtes en attente",
+    "incomplete_one": "{{count}} jour avec pointage incomplet",
+    "incomplete_other": "{{count}} jours avec pointage incomplet"
+  },
+  "stats": {
+    "net": "Heures nettes",
+    "late": "Retards",
+    "earlyLeave": "Départ anticipé",
+    "absence": "Absences",
+    "overtime": "Heures sup. approuvées",
+    "overtimeValue": "{{time}} (compte pour {{weighted}})",
+    "leave": "Congés (payés · non payés)",
+    "leaveValue": "{{paid}} · {{unpaid}}",
+    "shortLeave": "Sorties courtes",
+    "incomplete": "Pointages incomplets"
+  },
+  "detail": {
+    "back": "Fiches mensuelles",
+    "tabsLabel": "Sections de la fiche",
+    "subtitle": "Fiche de {{month}}",
+    "tabs": {
+      "summary": "Résumé",
+      "days": "Jours"
+    },
+    "month": "Le mois",
+    "ready": "Rien ne bloque",
+    "readyHint": "Aucune demande en attente ni pointage incomplet : la fiche peut être approuvée.",
+    "blockersTitle": "Avant d’approuver",
+    "blockersHint": "Réglez ces points d’abord, puis revenez : la fiche se met à jour toute seule.",
+    "fix": "Régler",
+    "path": "Circuit d’approbation",
+    "pathManager": "Responsable de l’établissement",
+    "pathHr": "RH (verrouille le mois)",
+    "locked": "{{month}} est verrouillé",
+    "lockedHint": "Les pointages, congés et heures sup. de ce mois ne changent plus pour cet employé.",
+    "returned": "Les RH ont renvoyé cette fiche",
+    "noDays": "Aucun jour dans cette fiche."
+  },
+  "profile": {
+    "openList": "Toutes les fiches mensuelles",
+    "open": "Ouvrir la fiche",
+    "empty": "Aucune fiche pour {{month}}",
+    "emptyHint": "Les fiches se créent depuis l’écran Fiches mensuelles (Générer les fiches).",
+    "error": "Impossible de charger la fiche.",
+    "retry": "Réessayer"
+  }
+}

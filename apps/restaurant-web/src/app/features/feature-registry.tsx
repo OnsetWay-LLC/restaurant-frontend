@@ -42,7 +42,21 @@ import {
   CalendarX2,
   CalendarCog,
   AlarmClockMinus,
+  FileSpreadsheet,
+  Gavel,
 } from "lucide-react";
+
+import {
+  MonthlySheetPage,
+} from "./attendance/monthly/MonthlySheetPage";
+
+import {
+  MonthlySheetsPage,
+} from "./attendance/monthly/MonthlySheetsPage";
+
+import {
+  DisciplinaryActionsPage,
+} from "./hr/discipline/DisciplinaryActionsPage";
 
 import {
   AbsencesPage,
@@ -66,6 +80,7 @@ import {
 
 import {
   ATT,
+  DISC,
 } from "@onsetway/self-service";
 
 import {
@@ -761,6 +776,19 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: HR.documentView,
     element: <HrAlertsPage />,
   },
+  /*
+   * HR v1.1 §8 — penalties & incentives
+   */
+  {
+    key: "hr-disciplinary-actions",
+    section: "hr",
+    path: "hr/disciplinary-actions",
+    labelKey: "navigation.disciplinaryActions",
+    descriptionKey: "features.disciplinaryActions",
+    icon: Gavel,
+    permission: DISC.view,
+    element: <DisciplinaryActionsPage />,
+  },
 
   /*
    * ATTENDANCE — HR & Attendance v1.0 §7–§11
@@ -872,6 +900,31 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: CalendarX2,
     permission: ATT.summaryView,
     element: <AbsencesPage />,
+  },
+  /*
+   * HR v1.1 §9 — the month per employee:
+   * manager approves, HR locks
+   */
+  {
+    key: "attendance-monthly-sheets",
+    section: "attendance",
+    path: "attendance/monthly-sheets",
+    labelKey: "navigation.monthlySheets",
+    descriptionKey: "features.monthlySheets",
+    icon: FileSpreadsheet,
+    permission: ATT.monthlySheetView,
+    element: <MonthlySheetsPage />,
+  },
+  {
+    key: "attendance-monthly-sheet",
+    section: "attendance",
+    path: "attendance/monthly-sheets/:sheetId",
+    labelKey: "navigation.monthlySheet",
+    icon: FileSpreadsheet,
+    permission: ATT.monthlySheetView,
+    hidden: true,
+    parentKey: "attendance-monthly-sheets",
+    element: <MonthlySheetPage />,
   },
   {
     key: "attendance-punches",

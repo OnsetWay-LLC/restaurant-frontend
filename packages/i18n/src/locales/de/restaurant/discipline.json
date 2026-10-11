@@ -1,0 +1,144 @@
+{
+  "statuses": {
+    "pending_approval": "Wartet auf Freigabe",
+    "approved": "Freigegeben",
+    "rejected": "Abgelehnt",
+    "cancelled": "Zurückgezogen"
+  },
+  "categories": {
+    "warning": "Ermahnung",
+    "written_warning": "Schriftliche Abmahnung",
+    "deduction": "Abzug",
+    "bonus": "Prämie"
+  },
+  "categoryHints": {
+    "warning": "Mündliche Ermahnung, dokumentiert. Ohne Betrag.",
+    "written_warning": "Formelle schriftliche Abmahnung. Ohne Betrag.",
+    "deduction": "Wird vom Gehalt abgezogen: Betrag oder Tage.",
+    "bonus": "Kommt zum Gehalt dazu: Betrag oder Tage."
+  },
+  "types": {
+    "penalty": "Sanktion",
+    "incentive": "Prämie",
+    "penaltyPlural": "Sanktionen",
+    "incentivePlural": "Prämien"
+  },
+  "card": {
+    "amountUnit": "Betrag",
+    "days_one": "{{days}} Tag",
+    "days_other": "{{days}} Tage",
+    "recurring": "Jeden Monat",
+    "fromLateness_one": "Aus Verspätung · {{count}}-mal zu spät",
+    "fromLateness_other": "Aus Verspätung · {{count}}-mal zu spät",
+    "fromLatenessShort": "Aus Verspätung",
+    "movedFrom": "Verschoben aus {{month}}",
+    "period": "Gehaltsmonat: {{month}}",
+    "rejectedBecause": "Abgelehnt: {{reason}}"
+  },
+  "mine": {
+    "description": "Ermahnungen, Abzüge und Prämien, die deine Leitung erfasst hat, und der Gehaltsmonat, in dem sie zählen. HR gibt sie zuerst frei.",
+    "filter": "Anzeigen",
+    "filters": {
+      "all": "Alle",
+      "incentive": "Prämien",
+      "penalty": "Sanktionen"
+    },
+    "empty": {
+      "all": "Für dich ist nichts erfasst.",
+      "incentive": "Noch keine Prämien.",
+      "penalty": "Keine Sanktionen – weiter so!"
+    },
+    "more": "Mehr anzeigen"
+  },
+  "form": {
+    "title": "Sanktion oder Prämie erfassen",
+    "titleFor": "Sanktion oder Prämie für {{name}}",
+    "description": "Sie wartet auf die Freigabe durch HR, bevor sie beim Gehalt zählt.",
+    "submit": "Erfassen",
+    "saved": "Für {{name}} erfasst ({{month}}). Wartet auf HR-Freigabe.",
+    "moved": "{{from}} ist bereits abgeschlossen, daher nach {{to}} verschoben.",
+    "employee": "Mitarbeiter",
+    "category": "Was ist es?",
+    "valueMode": "Wert als",
+    "byAmount": "Betrag",
+    "byDays": "Tage",
+    "amountDeduction": "Abzugsbetrag",
+    "amountBonus": "Prämienbetrag",
+    "daysDeduction": "Abzugstage",
+    "daysBonus": "Prämientage",
+    "daysHint": "Jeder Tag zählt mit dem Tageslohn bei der Abrechnung. Halber Tag = 0,5.",
+    "reason": "Grund",
+    "reasonPlaceholder": "Was passiert ist, damit Mitarbeiter und HR es verstehen",
+    "period": "Gehaltsmonat",
+    "periodHint": "Das Gehalt, von dem abgezogen oder mit dem ausgezahlt wird.",
+    "recurring": "Jeden Monat wiederholen",
+    "recurringHint": "Feste monatliche Prämie. Zählt für die Sozialversicherung.",
+    "preview": "{{what}} im Gehalt {{month}}",
+    "previewHint": "Nach dem Erfassen wartet es auf HR.",
+    "closedMonthNote": "Ist die Abrechnung dieses Monats schon abgeschlossen, wird es automatisch in den ersten offenen Monat verschoben.",
+    "employeeRequired": "Wähle den Mitarbeiter.",
+    "categoryRequired": "Wähle die Art.",
+    "reasonRequired": "Gib den Grund an.",
+    "periodRequired": "Wähle den Gehaltsmonat.",
+    "amountRequired": "Gib den Betrag ein.",
+    "amountPositive": "Gib einen Betrag über null ein (bis zu 4 Nachkommastellen).",
+    "daysRequired": "Gib die Tage ein.",
+    "daysPositive": "Gib Tage über null ein (z. B. 0,5).",
+    "daysTooMany": "Höchstens 31 Tage.",
+    "tooLong": "Zu lang (höchstens 500 Zeichen)."
+  },
+  "detail": {
+    "title": "Sanktion oder Prämie",
+    "close": "Schließen",
+    "path": "Verlauf",
+    "recorded": "Erfasst",
+    "recordedByPolicy": "Von der Verspätungsregel erstellt",
+    "waiting": "Wartet auf HR",
+    "approved": "Von HR freigegeben",
+    "rejected": "Von HR abgelehnt",
+    "cancelled": "Zurückgezogen"
+  },
+  "list": {
+    "title": "Sanktionen & Prämien",
+    "description": "Ermahnungen, Abzüge und Prämien. Die Filialleitung erfasst, HR gibt frei, und Freigegebenes zählt beim Gehalt des Monats.",
+    "record": "Erfassen",
+    "statusLabel": "Status",
+    "type": "Art",
+    "allTypes": "Sanktionen und Prämien",
+    "period": "Gehaltsmonat",
+    "empty": {
+      "pending_approval": "Nichts wartet auf Freigabe.",
+      "approved": "Noch nichts freigegeben.",
+      "rejected": "Nichts abgelehnt.",
+      "cancelled": "Nichts zurückgezogen."
+    },
+    "emptyHint": "Erfasse eine Ermahnung, einen Abzug oder eine Prämie. Verspätungssanktionen erscheinen hier nach „Verspätung auswerten“."
+  },
+  "decide": {
+    "summary": "{{what}} · Gehalt {{month}}",
+    "approve": "Freigeben",
+    "approveTitle": "Für {{name}} freigeben?",
+    "approveNote": "Es zählt beim Gehalt dieses Monats.",
+    "approved": "Für {{name}} freigegeben.",
+    "reject": "Ablehnen",
+    "rejectTitle": "Für {{name}} ablehnen?",
+    "rejected": "Abgelehnt.",
+    "withdraw": "Zurückziehen",
+    "withdrawTitle": "Eintrag für {{name}} zurückziehen?",
+    "withdrawDescription": "Er zählt nirgends. Du kannst ihn später neu erfassen.",
+    "withdrawn": "Zurückgezogen.",
+    "keep": "Behalten",
+    "cancel": "Abbrechen"
+  },
+  "profile": {
+    "description": "Was für diesen Mitarbeiter erfasst ist. Summen: freigegeben in {{year}}.",
+    "openList": "Alle Sanktionen & Prämien",
+    "incentives_one": "{{count}} Prämie",
+    "incentives_other": "{{count}} Prämien",
+    "penalties_one": "{{count}} Sanktion",
+    "penalties_other": "{{count}} Sanktionen",
+    "error": "Sanktionen und Prämien konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "empty": "Für diesen Mitarbeiter ist nichts erfasst."
+  }
+}

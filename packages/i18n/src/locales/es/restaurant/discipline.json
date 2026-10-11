@@ -1,0 +1,144 @@
+{
+  "statuses": {
+    "pending_approval": "Pendiente de aprobación",
+    "approved": "Aprobado",
+    "rejected": "Rechazado",
+    "cancelled": "Retirado"
+  },
+  "categories": {
+    "warning": "Amonestación",
+    "written_warning": "Amonestación escrita",
+    "deduction": "Descuento",
+    "bonus": "Incentivo"
+  },
+  "categoryHints": {
+    "warning": "Aviso verbal registrado. Sin importe.",
+    "written_warning": "Amonestación formal por escrito. Sin importe.",
+    "deduction": "Se descuenta del salario: un importe o días.",
+    "bonus": "Se suma al salario: un importe o días."
+  },
+  "types": {
+    "penalty": "Sanción",
+    "incentive": "Incentivo",
+    "penaltyPlural": "Sanciones",
+    "incentivePlural": "Incentivos"
+  },
+  "card": {
+    "amountUnit": "importe",
+    "days_one": "{{days}} día",
+    "days_other": "{{days}} días",
+    "recurring": "Cada mes",
+    "fromLateness_one": "Por retrasos · {{count}} vez",
+    "fromLateness_other": "Por retrasos · {{count}} veces",
+    "fromLatenessShort": "Por retrasos",
+    "movedFrom": "Movido desde {{month}}",
+    "period": "Mes de nómina: {{month}}",
+    "rejectedBecause": "Rechazado: {{reason}}"
+  },
+  "mine": {
+    "description": "Amonestaciones, descuentos e incentivos que registró tu responsable y el mes de nómina en que cuentan. RR. HH. los aprueba primero.",
+    "filter": "Mostrar",
+    "filters": {
+      "all": "Todo",
+      "incentive": "Incentivos",
+      "penalty": "Sanciones"
+    },
+    "empty": {
+      "all": "No hay nada registrado para ti.",
+      "incentive": "Aún no hay incentivos.",
+      "penalty": "Sin sanciones, ¡sigue así!"
+    },
+    "more": "Ver más"
+  },
+  "form": {
+    "title": "Registrar una sanción o un incentivo",
+    "titleFor": "Sanción o incentivo para {{name}}",
+    "description": "Espera la aprobación de RR. HH. antes de contar en el salario.",
+    "submit": "Registrar",
+    "saved": "Registrado para {{name}} ({{month}}). Pendiente de RR. HH.",
+    "moved": "{{from}} ya está cerrado, así que pasó a {{to}}.",
+    "employee": "Empleado",
+    "category": "¿Qué es?",
+    "valueMode": "Valor en",
+    "byAmount": "Importe",
+    "byDays": "Días",
+    "amountDeduction": "Importe a descontar",
+    "amountBonus": "Importe del incentivo",
+    "daysDeduction": "Días a descontar",
+    "daysBonus": "Días a sumar",
+    "daysHint": "Cada día vale el salario diario del empleado en la nómina. Medio día = 0,5.",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Qué pasó, para que el empleado y RR. HH. lo entiendan",
+    "period": "Mes de nómina",
+    "periodHint": "El salario del que se descuenta o con el que se paga.",
+    "recurring": "Repetir cada mes",
+    "recurringHint": "Incentivo mensual fijo. Cuenta para la seguridad social.",
+    "preview": "{{what}} en el salario de {{month}}",
+    "previewHint": "Al registrarlo, espera a RR. HH.",
+    "closedMonthNote": "Si la nómina de ese mes ya está cerrada, pasa sola al primer mes abierto.",
+    "employeeRequired": "Elige el empleado.",
+    "categoryRequired": "Elige qué es.",
+    "reasonRequired": "Escribe el motivo.",
+    "periodRequired": "Elige el mes de nómina.",
+    "amountRequired": "Escribe el importe.",
+    "amountPositive": "Escribe un importe mayor que cero (hasta 4 decimales).",
+    "daysRequired": "Escribe los días.",
+    "daysPositive": "Escribe días mayores que cero (p. ej. 0,5).",
+    "daysTooMany": "31 días como máximo.",
+    "tooLong": "Demasiado largo (máximo 500 caracteres)."
+  },
+  "detail": {
+    "title": "Sanción o incentivo",
+    "close": "Cerrar",
+    "path": "Recorrido",
+    "recorded": "Registrado",
+    "recordedByPolicy": "Creado por la política de retrasos",
+    "waiting": "Pendiente de RR. HH.",
+    "approved": "Aprobado por RR. HH.",
+    "rejected": "Rechazado por RR. HH.",
+    "cancelled": "Retirado"
+  },
+  "list": {
+    "title": "Sanciones e incentivos",
+    "description": "Amonestaciones, descuentos e incentivos. El encargado de sucursal registra, RR. HH. aprueba y lo aprobado cuenta en el salario de ese mes.",
+    "record": "Registrar",
+    "statusLabel": "Estado",
+    "type": "Tipo",
+    "allTypes": "Sanciones e incentivos",
+    "period": "Mes de nómina",
+    "empty": {
+      "pending_approval": "Nada pendiente de aprobación.",
+      "approved": "Aún no hay nada aprobado.",
+      "rejected": "Nada rechazado.",
+      "cancelled": "Nada retirado."
+    },
+    "emptyHint": "Registra una amonestación, un descuento o un incentivo. Las sanciones por retrasos aparecen aquí tras «Evaluar retrasos»."
+  },
+  "decide": {
+    "summary": "{{what}} · salario de {{month}}",
+    "approve": "Aprobar",
+    "approveTitle": "¿Aprobar para {{name}}?",
+    "approveNote": "Contará en el salario de ese mes.",
+    "approved": "Aprobado para {{name}}.",
+    "reject": "Rechazar",
+    "rejectTitle": "¿Rechazar para {{name}}?",
+    "rejected": "Rechazado.",
+    "withdraw": "Retirar",
+    "withdrawTitle": "¿Retirar el registro de {{name}}?",
+    "withdrawDescription": "No contará en ningún sitio. Puedes registrarlo de nuevo más tarde.",
+    "withdrawn": "Retirado.",
+    "keep": "Mantener",
+    "cancel": "Cancelar"
+  },
+  "profile": {
+    "description": "Lo registrado para este empleado. Totales: aprobado en {{year}}.",
+    "openList": "Todas las sanciones e incentivos",
+    "incentives_one": "{{count}} incentivo",
+    "incentives_other": "{{count}} incentivos",
+    "penalties_one": "{{count}} sanción",
+    "penalties_other": "{{count}} sanciones",
+    "error": "No se pudieron cargar las sanciones e incentivos.",
+    "retry": "Reintentar",
+    "empty": "No hay nada registrado para este empleado."
+  }
+}
