@@ -26,6 +26,7 @@ export * from "./attendance/attendance-permissions";
 export * from "./attendance/components/attendance-ui";
 export * from "./attendance/components/PunchRow";
 export * from "./attendance/components/CorrectionRow";
+export * from "./attendance/components/DaySummaryRow";
 export * from "./attendance/me/TodayPunchCard";
 export * from "./attendance/me/PunchStrip";
 export * from "./attendance/me/MyShiftsSection";
@@ -76,3 +77,15 @@ export * from "./monthly/monthly.types";
 export * from "./monthly/monthly-logic";
 export * from "./monthly/monthly.api";
 export * from "./monthly/monthly.queries";
+export * from "./monthly/components/sheet-ui";
+export * from "./monthly/components/MySheetPanel";
+
+// HR v1.2 §2 — employee advances
+export * from "./advances/advances.types";
+export * from "./advances/advance-permissions";
+export * from "./advances/advance-logic";
+export * from "./advances/advances.api";
+export * from "./advances/advances.queries";
+export * from "./advances/components/advance-ui";
+export * from "./advances/components/RequestAdvanceSheet";
+export * from "./advances/components/MyAdvancesPanel";

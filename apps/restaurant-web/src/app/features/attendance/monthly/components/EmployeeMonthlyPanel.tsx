@@ -24,7 +24,10 @@ import {
 } from "@onsetway/ui";
 
 import {
+  AttendanceBar,
   previousPeriod,
+  SheetFigures,
+  SheetStatusBadge,
   useSheets,
 } from "@onsetway/self-service";
 
@@ -35,12 +38,6 @@ import {
 import {
   monthName,
 } from "./month-name";
-
-import {
-  AttendanceBar,
-  SheetFigures,
-  SheetStatusBadge,
-} from "./sheet-ui";
 
 /*
  * ==========================================

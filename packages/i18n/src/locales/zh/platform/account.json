@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "更多申请即将推出",
-      "description": "预支工资、工资单和考评将显示在这里。"
+      "description": "工资单和绩效评估将显示在这里。"
     }
   },
   "loadError": "无法加载你的考勤。",
@@ -77,6 +77,11 @@
       "nav": "安全",
       "title": "安全",
       "description": "你的密码和已登录的设备。"
+    },
+    "advances": {
+      "nav": "我的预支",
+      "title": "我的预支",
+      "description": "申请工资预支，并跟进直至还清。"
     }
   },
   "home": {
@@ -90,14 +95,15 @@
     "upcoming": {
       "title": "即将到来的班次",
       "empty": "暂无即将到来的班次。",
-      "notConnected": "你的排班尚未接入。"
+      "error": "无法加载你的班次。"
     },
     "requests": {
       "title": "申请与更正",
       "new": "新申请",
       "empty": "你还没有提交申请。",
       "swap": "换班 · {{kind}}",
-      "correction": "打卡更正 · {{direction}}"
+      "correction": "打卡更正 · {{direction}}",
+      "advance": "预支 · {{amount}}"
     },
     "security": {
       "title": "安全与账户",

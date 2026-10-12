@@ -16,6 +16,7 @@ import {
 
 import {
   ATT,
+  MyAdvancesPanel,
   MyAttendanceSection,
   MyDisciplinePanel,
   MyLeavesPanel,
@@ -191,6 +192,21 @@ export function SecuritySection() {
   return (
     <Intro section="security">
       <SecurityContent />
+    </Intro>
+  );
+}
+
+/*
+ * My advances: ask for one (when none is
+ * open), follow it, see the installments,
+ * withdraw while it waits.
+ */
+export function AdvancesSection() {
+  return (
+    <Intro section="advances">
+      <EmployeeOnly>
+        {() => <MyAdvancesPanel />}
+      </EmployeeOnly>
     </Intro>
   );
 }

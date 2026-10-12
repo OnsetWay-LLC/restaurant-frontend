@@ -3,20 +3,16 @@ import type {
 } from "react";
 
 import {
-  AlarmClock,
   CalendarCheck2,
   CalendarClock,
   CalendarDays,
   CalendarHeart,
-  CalendarX2,
   CheckCheck,
   ChevronRight,
-  Clock3,
   ClipboardList,
   Hourglass,
   ListChecks,
   Lock,
-  LogOut,
   Timer,
   TriangleAlert,
   Undo2,
@@ -45,24 +41,24 @@ import {
   EmptyState,
   InfoBanner,
   SectionCard,
-  StatTile,
   Timeline,
 } from "@onsetway/ui";
 
 import {
   ATT,
-  formatDays,
+  AttendanceBar,
   lastDayOf,
   periodEnded,
   sheetActions,
   sheetBlockers,
+  SheetStats,
+  SheetStatusBadge,
   useSheet,
   type Blocker,
   type MonthlySheet,
 } from "@onsetway/self-service";
 
 import {
-  formatMinutes,
   todayDay,
 } from "../../../lib/calendar-day";
 
@@ -77,11 +73,6 @@ import {
 import {
   monthName,
 } from "./components/month-name";
-
-import {
-  AttendanceBar,
-  SheetStatusBadge,
-} from "./components/sheet-ui";
 
 import {
   useSheetDecisions,
@@ -229,12 +220,6 @@ export function MonthlySheetPage() {
   const days =
     [...(sheet?.days ?? [])].sort((a, b) => a.workDate.localeCompare(b.workDate));
 
-  const minutes = (value: number) =>
-    formatMinutes(value, locale);
-
-  const daysText = (value: number) =>
-    t("figures.daysValue", { count: value, days: formatDays(value, locale) });
-
   return (
     <>
       <DetailPageTemplate
@@ -351,60 +336,7 @@ export function MonthlySheetPage() {
                         >
                           <div className="space-y-4">
                             <AttendanceBar sheet={sheet} />
-                            <div className="grid gap-3 sm:grid-cols-2">
-                              <StatTile
-                                tone="success"
-                                icon={<Clock3 />}
-                                label={t("stats.net")}
-                                value={minutes(sheet.net)}
-                              />
-                              <StatTile
-                                tone={sheet.lateDays > 0 ? "warning" : "neutral"}
-                                icon={<AlarmClock />}
-                                label={t("stats.late")}
-                                value={sheet.lateDays > 0 ? t("figures.lateValue", { count: sheet.lateDays, minutes: minutes(sheet.late) }) : "—"}
-                              />
-                              <StatTile
-                                tone={sheet.earlyLeave > 0 ? "warning" : "neutral"}
-                                icon={<LogOut />}
-                                label={t("stats.earlyLeave")}
-                                value={sheet.earlyLeave > 0 ? minutes(sheet.earlyLeave) : "—"}
-                              />
-                              <StatTile
-                                tone={sheet.absenceDays > 0 ? "danger" : "neutral"}
-                                icon={<CalendarX2 />}
-                                label={t("stats.absence")}
-                                value={sheet.absenceDays > 0 ? daysText(sheet.absenceDays) : "—"}
-                              />
-                              <StatTile
-                                tone={sheet.overtime > 0 ? "info" : "neutral"}
-                                icon={<Timer />}
-                                label={t("stats.overtime")}
-                                value={
-                                  sheet.overtime > 0
-                                    ? t("stats.overtimeValue", { time: minutes(sheet.overtime), weighted: minutes(Math.round(sheet.overtimeWeighted)) })
-                                    : "—"
-                                }
-                              />
-                              <StatTile
-                                tone={sheet.paidLeaveDays + sheet.unpaidLeaveDays > 0 ? "info" : "neutral"}
-                                icon={<CalendarHeart />}
-                                label={t("stats.leave")}
-                                value={t("stats.leaveValue", { paid: formatDays(sheet.paidLeaveDays, locale), unpaid: formatDays(sheet.unpaidLeaveDays, locale) })}
-                              />
-                              <StatTile
-                                tone="neutral"
-                                icon={<CalendarClock />}
-                                label={t("stats.shortLeave")}
-                                value={sheet.shortLeave > 0 ? minutes(sheet.shortLeave) : "—"}
-                              />
-                              <StatTile
-                                tone={sheet.incompleteDays > 0 ? "warning" : "neutral"}
-                                icon={<TriangleAlert />}
-                                label={t("stats.incomplete")}
-                                value={sheet.incompleteDays > 0 ? daysText(sheet.incompleteDays) : "—"}
-                              />
-                            </div>
+                            <SheetStats sheet={sheet} />
                           </div>
                         </SectionCard>
 

@@ -72,7 +72,6 @@ export function MyScheduleSection({
   return (
     <>
       <MyShiftsSection
-        employeeId={today.employee.id}
         branchId={today.employee.branchId}
         action={
           canSwap
@@ -99,7 +98,6 @@ export function MyScheduleSection({
       {swapping && (
         <RequestSwapSheet
           shift={swapping}
-          myEmployeeId={today.employee.id}
           onOpenChange={(open) => {
             if (!open) {
               setSwapping(null);

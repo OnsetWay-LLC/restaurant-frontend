@@ -8,6 +8,7 @@ import {
 import {
   createSwap,
   listMySwaps,
+  listSwapCandidates,
   listSwaps,
   swapAction,
   type SwapAction,
@@ -22,6 +23,7 @@ export const swapKeys = {
   all: ["hr", "swaps"] as const,
   mine: (params: SwapListParams) => ["hr", "swaps", "mine", params] as const,
   list: (params: SwapListParams) => ["hr", "swaps", "list", params] as const,
+  candidates: (shiftId: string) => ["hr", "swaps", "candidates", shiftId] as const,
 };
 
 export function useMySwaps(params: SwapListParams, enabled = true) {
@@ -30,6 +32,14 @@ export function useMySwaps(params: SwapListParams, enabled = true) {
     queryFn: () => listMySwaps(params),
     placeholderData: keepPreviousData,
     enabled,
+  });
+}
+
+export function useSwapCandidates(shiftId: string, enabled = true) {
+  return useQuery({
+    queryKey: swapKeys.candidates(shiftId),
+    queryFn: () => listSwapCandidates(shiftId),
+    enabled: enabled && Boolean(shiftId),
   });
 }
 

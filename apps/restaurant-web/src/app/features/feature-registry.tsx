@@ -44,7 +44,16 @@ import {
   AlarmClockMinus,
   FileSpreadsheet,
   Gavel,
+  HandCoins,
 } from "lucide-react";
+
+import {
+  AdvancePage,
+} from "./hr/advances/AdvancePage";
+
+import {
+  AdvancesPage,
+} from "./hr/advances/AdvancesPage";
 
 import {
   MonthlySheetPage,
@@ -79,6 +88,7 @@ import {
 } from "./attendance/leaves/LeaveTypesPage";
 
 import {
+  ADV,
   ATT,
   DISC,
 } from "@onsetway/self-service";
@@ -788,6 +798,30 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: Gavel,
     permission: DISC.view,
     element: <DisciplinaryActionsPage />,
+  },
+  /*
+   * HR v1.2 §2 — employee advances
+   */
+  {
+    key: "hr-advances",
+    section: "hr",
+    path: "hr/advances",
+    labelKey: "navigation.advances",
+    descriptionKey: "features.advances",
+    icon: HandCoins,
+    permission: ADV.view,
+    element: <AdvancesPage />,
+  },
+  {
+    key: "hr-advance",
+    section: "hr",
+    path: "hr/advances/:advanceId",
+    labelKey: "navigation.advance",
+    icon: HandCoins,
+    permission: ADV.view,
+    hidden: true,
+    parentKey: "hr-advances",
+    element: <AdvancePage />,
   },
 
   /*

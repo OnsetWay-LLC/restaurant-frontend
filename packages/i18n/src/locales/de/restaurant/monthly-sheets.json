@@ -143,5 +143,29 @@
     "emptyHint": "Bögen entstehen auf der Seite Monatsbögen (Bögen erstellen).",
     "error": "Der Bogen konnte nicht geladen werden.",
     "retry": "Erneut versuchen"
+  },
+  "mine": {
+    "title": "Mein Bogen für {{month}}",
+    "empty": "Dein Bogen für {{month}} ist noch nicht fertig",
+    "emptyHint": "HR erstellt die Monatsbögen nach Monatsende. Schau später noch einmal vorbei.",
+    "status": {
+      "draft": "Vorläufig",
+      "manager_approved": "Von deiner Führungskraft freigegeben",
+      "approved": "Endgültig 🔒"
+    },
+    "stage": {
+      "draft": "Vorläufig – deine Führungskraft hat ihn noch nicht geprüft",
+      "manager_approved": "Deine Führungskraft hat ihn freigegeben – jetzt liegt er bei HR",
+      "approved": "Endgültig – dieser Monat ist abgeschlossen"
+    },
+    "stageHint": {
+      "draft": "Die Werte können sich noch ändern, wenn Anträge entschieden und Stempelungen korrigiert werden.",
+      "manager_approved": "HR prüft ihn zuletzt und schließt dann den Monat ab.",
+      "approved": "Nach diesen Werten wird dein Gehalt berechnet. Stempelungen und Urlaub dieses Monats lassen sich nicht mehr ändern."
+    },
+    "pendingTitle": "In diesem Monat noch offen",
+    "pendingHint": "Sobald das erledigt ist, aktualisiert sich dein Bogen von selbst.",
+    "askCorrection": "Korrektur anfragen",
+    "seeCorrections": "Meine Anfragen ansehen"
   }
 }

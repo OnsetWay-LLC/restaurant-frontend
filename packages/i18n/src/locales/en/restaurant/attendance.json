@@ -349,9 +349,7 @@
       "title": "My schedule",
       "description": "Your shifts for the next {{days}} days.",
       "today": "Today",
-      "empty": "No shifts coming up.",
-      "notConnected": "Your schedule isn't connected yet",
-      "notConnectedHint": "It shows here once the server lets staff read their own shifts."
+      "empty": "No shifts coming up."
     },
     "attendance": {
       "title": "My attendance",
@@ -361,7 +359,8 @@
       "corrections": "Correction requests",
       "ask": "Ask for a correction",
       "fix": "Fix",
-      "noCorrections": "You haven't asked for corrections."
+      "noCorrections": "You haven't asked for corrections.",
+      "monthly": "My monthly sheet"
     }
   },
   "today": {
@@ -474,9 +473,6 @@
       "exchangeHint": "You take one of their shifts in return.",
       "colleague": "Colleague",
       "colleaguePlaceholder": "Choose a colleague",
-      "colleaguesNotConnected": "The colleagues list isn't connected yet",
-      "colleaguesNotConnectedHint": "It shows once the server lets staff see their branch's colleagues.",
-      "shiftsNotConnected": "Their shifts aren't connected yet.",
       "theirShift": "Their shift",
       "theirShiftPlaceholder": "Choose their shift",
       "noTheirShifts": "They have no coming shifts to swap.",
@@ -486,7 +482,12 @@
       "submit": "Send request",
       "sent": "Request sent to your colleague.",
       "targetRequired": "Choose a colleague.",
-      "targetShiftRequired": "Choose their shift."
+      "targetShiftRequired": "Choose their shift.",
+      "noColleagues": "No colleagues to ask",
+      "noColleaguesHint": "Nobody else is currently working in this shift's branch.",
+      "busy": "Working at the same time",
+      "busyHint": "A colleague working at the same time can't cover your shift, but you can still exchange with them.",
+      "youWork": "You work at this time"
     }
   },
   "strip": {

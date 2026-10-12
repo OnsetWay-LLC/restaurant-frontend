@@ -143,5 +143,29 @@
     "emptyHint": "As folhas são criadas na tela Folhas mensais (Gerar folhas).",
     "error": "Não foi possível carregar a folha.",
     "retry": "Tentar de novo"
+  },
+  "mine": {
+    "title": "A minha folha de {{month}}",
+    "empty": "A sua folha de {{month}} ainda não está pronta",
+    "emptyHint": "O RH prepara as folhas mensais depois de o mês terminar. Volte a consultar mais tarde.",
+    "status": {
+      "draft": "Provisória",
+      "manager_approved": "Aprovada pela sua chefia",
+      "approved": "Definitiva 🔒"
+    },
+    "stage": {
+      "draft": "Provisória — a sua chefia ainda não a reviu",
+      "manager_approved": "A sua chefia aprovou-a — agora está com o RH",
+      "approved": "Definitiva — este mês está fechado"
+    },
+    "stageHint": {
+      "draft": "Os valores ainda podem mudar à medida que os pedidos são decididos e as marcações corrigidas.",
+      "manager_approved": "O RH revê-a por último e depois fecha o mês.",
+      "approved": "São estes os valores usados para calcular o seu salário. As marcações e as férias deste mês já não podem ser alteradas."
+    },
+    "pendingTitle": "Ainda pendente este mês",
+    "pendingHint": "Assim que isto ficar resolvido, a sua folha atualiza-se sozinha.",
+    "askCorrection": "Pedir uma correção",
+    "seeCorrections": "Ver os meus pedidos"
   }
 }

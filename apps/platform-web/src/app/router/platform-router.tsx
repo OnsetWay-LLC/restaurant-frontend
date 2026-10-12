@@ -32,6 +32,7 @@ import {
 
 import {
   AttendanceSection,
+  AdvancesSection,
   RequestsSection,
   ScheduleSection,
   SecuritySection,
@@ -218,6 +219,10 @@ export const platformRouter =
             {
               path: "requests",
               element: <RequestsSection />,
+            },
+            {
+              path: "advances",
+              element: <AdvancesSection />,
             },
             {
               path: "security",

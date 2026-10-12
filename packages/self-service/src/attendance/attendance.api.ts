@@ -48,6 +48,7 @@ import type {
  * §8  POST/GET/GET:id/PATCH /attendance/shift-templates  att.shift_template.configure / att.shift.view
  *     POST /attendance/shift-assignments (+ /bulk), GET, DELETE   att.shift.assign / att.shift.view
  * §9  GET /attendance/me/today · POST /attendance/check-ins · GET /attendance/me/check-ins   att.check_in.create
+ *     GET /attendance/me/shift-assignments (my own shifts, ≤ 62 days)                       att.check_in.create
  *     GET /attendance/check-ins                                    att.check_in.view
  * §10 POST /attendance/correction-requests · GET /attendance/me/correction-requests   att.correction.create
  *     GET /attendance/correction-requests · POST …/:id/approve · …/:id/reject   att.correction.approve
@@ -105,6 +106,19 @@ export interface AssignmentParams {
 export async function listAssignments(params: AssignmentParams): Promise<ShiftAssignment[]> {
   const { data } = await client().get<ShiftAssignmentDto[]>("/attendance/shift-assignments", {
     params: { branch_id: params.branchId, employee_id: params.employeeId, date_from: params.from, date_to: params.to },
+  });
+
+  return data.map(mapAssignment);
+}
+
+/*
+ * My own shifts (staff have no
+ * att.shift.view): same rows as the list
+ * above, only mine. Range ≤ 62 days.
+ */
+export async function listMyAssignments(params: { from: string; to: string }): Promise<ShiftAssignment[]> {
+  const { data } = await client().get<ShiftAssignmentDto[]>("/attendance/me/shift-assignments", {
+    params: { date_from: params.from, date_to: params.to },
   });
 
   return data.map(mapAssignment);

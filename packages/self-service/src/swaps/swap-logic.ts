@@ -6,6 +6,9 @@ import type {
   CreateSwapRequestDto,
   ShiftSwap,
   ShiftSwapDto,
+  SwapCandidate,
+  SwapCandidateDto,
+  SwapShift,
   SwapStatus,
 } from "./swaps.types";
 
@@ -45,6 +48,25 @@ export function mapSwap(dto: ShiftSwapDto): ShiftSwap {
     rejectionReason: dto.rejection_reason,
     rejectedBy: dto.rejected_by,
     createdAt: dto.created_at,
+  };
+}
+
+export function mapCandidate(dto: SwapCandidateDto): SwapCandidate {
+  return {
+    id: dto.employee_id,
+    name: dto.full_name,
+    code: dto.employee_code,
+    position: dto.position_title ?? null,
+    busy: Boolean(dto.busy_at_my_shift),
+    shifts: (dto.shifts ?? [])
+      .map((shift) => ({
+        assignmentId: shift.id,
+        workDate: shift.work_date,
+        startAt: shift.planned_start_at,
+        endAt: shift.planned_end_at,
+        name: shift.shift_name,
+      }))
+      .sort((a, b) => a.startAt.localeCompare(b.startAt)),
   };
 }
 
@@ -110,6 +132,46 @@ export function expiresIn(expiresAt: string | null, now: Date = new Date()): { u
  */
 export function canOfferShift(startAt: string, now: Date = new Date()): boolean {
   return Date.parse(startAt) > now.getTime();
+}
+
+/*
+ * The colleague list for the chosen kind:
+ * - cover: a colleague busy at my shift's time
+ *   can't take it (SHIFT_CONFLICT) — shown, but
+ *   disabled, with the reason
+ * - exchange: anyone; we swap shifts
+ * Free colleagues first, then by name.
+ */
+export function candidateOptions(candidates: readonly SwapCandidate[], kind: "cover" | "exchange") {
+  return candidates
+    .map((candidate) => ({ candidate, disabled: kind === "cover" && candidate.busy }))
+    .sort((a, b) => Number(a.disabled) - Number(b.disabled) || a.candidate.name.localeCompare(b.candidate.name));
+}
+
+/*
+ * Their shifts I can take in exchange: not
+ * started yet (SHIFT_ALREADY_STARTED), and not
+ * the very same time as mine (SAME_SHIFT_TIME).
+ */
+export function exchangeShifts(candidate: SwapCandidate | undefined, mine: { startAt: string; endAt: string }, now: Date = new Date()): SwapShift[] {
+  if (!candidate) return [];
+
+  return candidate.shifts.filter(
+    (shift) => canOfferShift(shift.startAt, now) && !(shift.startAt === mine.startAt && shift.endAt === mine.endAt),
+  );
+}
+
+/*
+ * Taking their shift would clash with another
+ * shift of mine (SHIFT_CONFLICT) — the one I
+ * give away doesn't count.
+ */
+export function clashesWithMine(
+  shift: { startAt: string; endAt: string },
+  myShifts: readonly { id: string; startAt: string; endAt: string }[],
+  givingAwayId: string,
+): boolean {
+  return myShifts.some((mine) => mine.id !== givingAwayId && mine.startAt < shift.endAt && shift.startAt < mine.endAt);
 }
 
 export const swapFormSchema = z

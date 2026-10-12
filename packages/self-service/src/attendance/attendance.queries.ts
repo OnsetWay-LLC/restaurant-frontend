@@ -20,6 +20,7 @@ import {
   getMyToday,
   listAssignments,
   listCorrections,
+  listMyAssignments,
   listMyCorrections,
   listMyPunches,
   listOvertime,
@@ -51,6 +52,7 @@ export const attendanceKeys = {
   templates: (params: { branchId?: string; includeInactive?: boolean }) => ["attendance", "templates", params] as const,
   assignments: (params: AssignmentParams) => ["attendance", "assignments", params] as const,
   today: ["attendance", "me", "today"] as const,
+  myAssignments: (params: { from: string; to: string }) => ["attendance", "me", "assignments", params] as const,
   myPunches: (params: { from: string; to: string }) => ["attendance", "me", "punches", params] as const,
   myCorrections: (params: DecisionListParams) => ["attendance", "me", "corrections", params] as const,
   punches: (params: AssignmentParams) => ["attendance", "punches", params] as const,
@@ -105,6 +107,19 @@ export function useAssignments(params: AssignmentParams, enabled = true) {
   return useQuery({
     queryKey: attendanceKeys.assignments(params),
     queryFn: () => listAssignments(params),
+    placeholderData: keepPreviousData,
+    enabled,
+  });
+}
+
+/*
+ * My schedule, the home "coming up" card and
+ * the swap request's shift.
+ */
+export function useMyAssignments(params: { from: string; to: string }, enabled = true) {
+  return useQuery({
+    queryKey: attendanceKeys.myAssignments(params),
+    queryFn: () => listMyAssignments(params),
     placeholderData: keepPreviousData,
     enabled,
   });

@@ -143,5 +143,29 @@
     "emptyHint": "Sheets are made from the Monthly sheets screen (Generate sheets).",
     "error": "The sheet couldn't be loaded.",
     "retry": "Try again"
+  },
+  "mine": {
+    "title": "My sheet for {{month}}",
+    "empty": "Your sheet for {{month}} isn't ready yet",
+    "emptyHint": "HR prepares the monthly sheets after the month ends. Check back later.",
+    "status": {
+      "draft": "Preliminary",
+      "manager_approved": "Approved by your manager",
+      "approved": "Final 🔒"
+    },
+    "stage": {
+      "draft": "Preliminary — your manager hasn't reviewed it yet",
+      "manager_approved": "Your manager approved it — now with HR",
+      "approved": "Final — this month is locked"
+    },
+    "stageHint": {
+      "draft": "The figures can still change as requests are decided and punches are corrected.",
+      "manager_approved": "HR reviews it last, then locks the month.",
+      "approved": "These are the figures your salary is based on. This month's punches and leave can no longer change."
+    },
+    "pendingTitle": "Still open this month",
+    "pendingHint": "Once these are settled, your sheet updates by itself.",
+    "askCorrection": "Ask for a correction",
+    "seeCorrections": "See my requests"
   }
 }

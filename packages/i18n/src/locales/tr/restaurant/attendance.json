@@ -349,9 +349,7 @@
       "title": "Planım",
       "description": "Önümüzdeki {{days}} gündeki vardiyalarınız.",
       "today": "Bugün",
-      "empty": "Yaklaşan vardiya yok.",
-      "notConnected": "Planınız henüz bağlı değil",
-      "notConnectedHint": "Sunucu çalışanların kendi vardiyalarını okumasına izin verince burada görünecek."
+      "empty": "Yaklaşan vardiya yok."
     },
     "attendance": {
       "title": "Devamım",
@@ -361,7 +359,8 @@
       "corrections": "Düzeltme talepleri",
       "ask": "Düzeltme iste",
       "fix": "Düzelt",
-      "noCorrections": "Düzeltme istemediniz."
+      "noCorrections": "Düzeltme istemediniz.",
+      "monthly": "Aylık çizelgem"
     }
   },
   "today": {
@@ -474,9 +473,6 @@
       "exchangeHint": "Karşılığında onun bir vardiyasını alırsınız.",
       "colleague": "İş arkadaşı",
       "colleaguePlaceholder": "İş arkadaşı seçin",
-      "colleaguesNotConnected": "İş arkadaşları listesi henüz bağlı değil",
-      "colleaguesNotConnectedHint": "Sunucu çalışanların şube arkadaşlarını görmesine izin verince görünecek.",
-      "shiftsNotConnected": "Vardiyaları henüz bağlı değil.",
       "theirShift": "Onun vardiyası",
       "theirShiftPlaceholder": "Vardiyasını seçin",
       "noTheirShifts": "Değişebilecek yaklaşan vardiyası yok.",
@@ -486,7 +482,12 @@
       "submit": "Talebi gönder",
       "sent": "Talep iş arkadaşınıza gönderildi.",
       "targetRequired": "Bir iş arkadaşı seçin.",
-      "targetShiftRequired": "Vardiyasını seçin."
+      "targetShiftRequired": "Vardiyasını seçin.",
+      "noColleagues": "Sorabileceğiniz iş arkadaşı yok",
+      "noColleaguesHint": "Bu vardiyanın şubesinde şu anda başka çalışan yok.",
+      "busy": "Aynı saatte çalışıyor",
+      "busyHint": "Aynı saatte çalışan bir iş arkadaşınız vardiyanızı devralamaz, ancak onunla vardiya değişebilirsiniz.",
+      "youWork": "Bu saatte çalışıyorsunuz"
     }
   },
   "strip": {

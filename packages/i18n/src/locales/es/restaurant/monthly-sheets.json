@@ -143,5 +143,29 @@
     "emptyHint": "Las hojas se crean en la pantalla Hojas mensuales (Generar hojas).",
     "error": "No se pudo cargar la hoja.",
     "retry": "Reintentar"
+  },
+  "mine": {
+    "title": "Mi hoja de {{month}}",
+    "empty": "Tu hoja de {{month}} aún no está lista",
+    "emptyHint": "RR. HH. prepara las hojas mensuales cuando termina el mes. Vuelve a mirar más tarde.",
+    "status": {
+      "draft": "Provisional",
+      "manager_approved": "Aprobada por tu responsable",
+      "approved": "Definitiva 🔒"
+    },
+    "stage": {
+      "draft": "Provisional: tu responsable aún no la ha revisado",
+      "manager_approved": "Tu responsable la aprobó; ahora está en RR. HH.",
+      "approved": "Definitiva: este mes está cerrado"
+    },
+    "stageHint": {
+      "draft": "Las cifras aún pueden cambiar a medida que se resuelvan solicitudes y se corrijan fichajes.",
+      "manager_approved": "RR. HH. la revisa en último lugar y después cierra el mes.",
+      "approved": "Estas son las cifras con las que se calcula tu salario. Los fichajes y las ausencias de este mes ya no se pueden cambiar."
+    },
+    "pendingTitle": "Aún pendiente este mes",
+    "pendingHint": "En cuanto se resuelva, tu hoja se actualizará sola.",
+    "askCorrection": "Pedir una corrección",
+    "seeCorrections": "Ver mis solicitudes"
   }
 }

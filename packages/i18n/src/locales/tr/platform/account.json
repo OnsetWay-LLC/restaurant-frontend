@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Daha fazla talep geliyor",
-      "description": "Avans, bordro ve değerlendirmeler burada görünecek."
+      "description": "Maaş bordroları ve performans değerlendirmeleri burada görünecek."
     }
   },
   "loadError": "Devam bilgilerin yüklenemedi.",
@@ -77,6 +77,11 @@
       "nav": "Güvenlik",
       "title": "Güvenlik",
       "description": "Şifren ve oturum açtığın cihazlar."
+    },
+    "advances": {
+      "nav": "Avanslarım",
+      "title": "Avanslarım",
+      "description": "Maaş avansı iste ve geri ödenene kadar takip et."
     }
   },
   "home": {
@@ -90,14 +95,15 @@
     "upcoming": {
       "title": "Sıradaki vardiyalarım",
       "empty": "Yaklaşan vardiya yok.",
-      "notConnected": "Vardiyaların henüz bağlı değil."
+      "error": "Vardiyalarınız yüklenemedi."
     },
     "requests": {
       "title": "Talepler ve düzeltmeler",
       "new": "Yeni talep",
       "empty": "Henüz talep göndermedin.",
       "swap": "Vardiya değişimi · {{kind}}",
-      "correction": "Giriş-çıkış düzeltmesi · {{direction}}"
+      "correction": "Giriş-çıkış düzeltmesi · {{direction}}",
+      "advance": "Avans · {{amount}}"
     },
     "security": {
       "title": "Güvenlik ve hesap",

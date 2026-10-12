@@ -66,6 +66,15 @@ export interface MappedServerError<TField extends string> {
  * errors.server (anything else → GENERIC).
  */
 export const KNOWN_SERVER_CODES = new Set([
+  // HR v1.2 §2 — employee advances
+  "ADVANCE_ALREADY_OPEN",
+  "NOT_ALLOWED_FOR_OTHERS",
+  "INVALID_FIRST_DUE_MONTH",
+  "INVALID_PAYMENT_ACCOUNT",
+  "AMOUNT_EXCEEDS_BALANCE",
+  "INVALID_ADVANCE_STATUS",
+  "ADVANCE_NOT_FOUND",
+  "CANNOT_CANCEL",
   // HR v1.1 §8 — penalties & incentives (+ v1.2 §0)
   "CANNOT_ACT_ON_SELF",
   "REASON_REQUIRED",
@@ -411,6 +420,7 @@ export const KNOWN_SERVER_CODES = new Set([
    * HR v1.2 §4 shift swaps
    */
   "NOT_YOUR_SHIFT",
+  "SHIFT_ASSIGNMENT_NOT_FOUND",
   "TARGET_IS_REQUESTER",
   "TARGET_NOT_ACTIVE",
   "TARGET_OTHER_BRANCH",

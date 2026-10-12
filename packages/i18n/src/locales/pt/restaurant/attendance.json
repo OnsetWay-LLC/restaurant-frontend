@@ -349,9 +349,7 @@
       "title": "A minha escala",
       "description": "Os seus turnos dos próximos {{days}} dias.",
       "today": "Hoje",
-      "empty": "Sem turnos próximos.",
-      "notConnected": "A sua escala ainda não está ligada",
-      "notConnectedHint": "Aparece aqui quando o servidor deixar o pessoal ver os próprios turnos."
+      "empty": "Sem turnos próximos."
     },
     "attendance": {
       "title": "A minha assiduidade",
@@ -361,7 +359,8 @@
       "corrections": "Pedidos de correção",
       "ask": "Pedir uma correção",
       "fix": "Corrigir",
-      "noCorrections": "Não pediu correções."
+      "noCorrections": "Não pediu correções.",
+      "monthly": "A minha folha mensal"
     }
   },
   "today": {
@@ -474,9 +473,6 @@
       "exchangeHint": "Fica com um dos turnos dele em troca.",
       "colleague": "Colega",
       "colleaguePlaceholder": "Escolha um colega",
-      "colleaguesNotConnected": "A lista de colegas ainda não está ligada",
-      "colleaguesNotConnectedHint": "Aparece quando o servidor deixar o pessoal ver os colegas da filial.",
-      "shiftsNotConnected": "Os turnos dele ainda não estão ligados.",
       "theirShift": "O turno dele",
       "theirShiftPlaceholder": "Escolha o turno dele",
       "noTheirShifts": "Não tem turnos próximos para trocar.",
@@ -486,7 +482,12 @@
       "submit": "Enviar pedido",
       "sent": "Pedido enviado ao seu colega.",
       "targetRequired": "Escolha um colega.",
-      "targetShiftRequired": "Escolha o turno dele."
+      "targetShiftRequired": "Escolha o turno dele.",
+      "noColleagues": "Não há colegas a quem pedir",
+      "noColleaguesHint": "Neste momento ninguém mais trabalha na filial deste turno.",
+      "busy": "Trabalha à mesma hora",
+      "busyHint": "Um colega que trabalha à mesma hora não pode cobrir o seu turno, mas pode trocar com ele.",
+      "youWork": "Trabalha a essa hora"
     }
   },
   "strip": {

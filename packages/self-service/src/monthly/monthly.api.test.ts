@@ -7,7 +7,7 @@ vi.mock("@onsetway/api-client", async (importOriginal) => ({
   getApiClient: () => ({ get }),
 }));
 
-import { listSheets } from "./monthly.api";
+import { getMySheet, listSheets } from "./monthly.api";
 
 const row = (name: string) => ({
   id: name,
@@ -54,5 +54,31 @@ describe("listSheets (HR v1.1 §9)", () => {
 
     get.mockResolvedValueOnce({ data: { items: [row("Omar")], total: 1, page: 1, limit: 20 } });
     expect((await listSheets({ period: "2026-09" })).map((s) => s.employeeName)).toEqual(["Omar"]);
+  });
+});
+
+describe("getMySheet (staff addendum §3)", () => {
+  it("asks for my own month — only period", async () => {
+    get.mockResolvedValue({ data: null });
+
+    await getMySheet("2026-09");
+
+    expect(get).toHaveBeenCalledWith("/attendance/me/monthly-sheets", { params: { period: "2026-09" } });
+  });
+
+  it("null while HR hasn't made the month's sheet", async () => {
+    get.mockResolvedValue({ data: null });
+
+    expect(await getMySheet("2026-09")).toBeNull();
+  });
+
+  it("the sheet with its days and what's pending", async () => {
+    get.mockResolvedValue({
+      data: { ...row("Ahmad"), status: "manager_approved", days: [], pending: { corrections: 1, overtime: 0, leaves: 0, short_leaves: 0 } },
+    });
+
+    const sheet = await getMySheet("2026-09");
+
+    expect(sheet).toMatchObject({ period: "2026-09", status: "manager_approved", pending: { corrections: 1 } });
   });
 });

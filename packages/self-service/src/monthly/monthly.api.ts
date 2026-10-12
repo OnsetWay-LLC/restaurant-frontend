@@ -27,6 +27,7 @@ import type {
  * POST /attendance/monthly-sheets/:id/manager-approve  att.monthly_sheet.approve
  * POST /attendance/monthly-sheets/:id/hr-approve       att.monthly_sheet.hr_approve (locks the month)
  * POST /attendance/monthly-sheets/:id/reject           att.monthly_sheet.hr_approve
+ * GET  /attendance/me/monthly-sheets?period=          att.check_in.create (my own; null = not made yet)
  */
 const client = () => getApiClient();
 
@@ -89,4 +90,15 @@ export async function rejectSheet(id: string, reason: string): Promise<MonthlySh
   const { data } = await client().post<MonthlySheetDto>(`/attendance/monthly-sheets/${id}/reject`, { reason });
 
   return mapSheet(data);
+}
+
+/*
+ * My own sheet for a month, with its days and
+ * what's still pending; null while HR hasn't
+ * made that month's sheets.
+ */
+export async function getMySheet(period: string): Promise<MonthlySheet | null> {
+  const { data } = await client().get<MonthlySheetDto | null>("/attendance/me/monthly-sheets", { params: { period } });
+
+  return data ? mapSheet(data) : null;
 }

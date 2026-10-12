@@ -1,7 +1,3 @@
-import type {
-  ReactNode,
-} from "react";
-
 import {
   ChevronRight,
   TriangleAlert,
@@ -13,186 +9,15 @@ import {
 } from "react-router-dom";
 
 import {
-  i18n,
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
-  Meter,
-  StatusBadge,
-} from "@onsetway/ui";
-
-import {
-  attendancePercent,
-  formatDays,
-  SHEET_TONE,
-  sheetTab,
+  AttendanceBar,
+  SheetFigures,
+  SheetStatusBadge,
   type MonthlySheet,
 } from "@onsetway/self-service";
-
-import {
-  formatMinutes,
-} from "../../../../lib/calendar-day";
-
-/*
- * ==========================================
- * MONTHLY SHEET — SHARED BITS
- * ==========================================
- */
-function useSheetLocale() {
-  return i18n.resolvedLanguage ?? "en";
-}
-
-/*
- * Draft · Sent back · Waiting for HR ·
- * Approved (locked).
- */
-export function SheetStatusBadge({
-  sheet,
-}: {
-  sheet: Pick<MonthlySheet, "status" | "rejectionReason">;
-}) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "restaurant/monthly-sheets",
-    );
-
-  const tab =
-    sheetTab(sheet);
-
-  return (
-    <StatusBadge status={SHEET_TONE[tab]}>
-      {t(`tabs.${tab}`)}
-    </StatusBadge>
-  );
-}
-
-function Figure({
-  label,
-  value,
-  hint,
-  tone,
-}: {
-  label: ReactNode;
-  value: ReactNode;
-  /*
-   * A second, smaller line (e.g. the minutes
-   * under "12 days").
-   */
-  hint?: ReactNode;
-  tone?: "warning" | "danger" | "success" | "info";
-}) {
-  const color =
-    tone === "warning"
-      ? "text-warning"
-      : tone === "danger"
-        ? "text-danger"
-        : tone === "success"
-          ? "text-success"
-          : tone === "info"
-            ? "text-info"
-            : "text-fg";
-
-  return (
-    <span className="flex min-w-0 flex-col">
-      <span className="truncate type-caption text-fg-muted">{label}</span>
-      <span className={`whitespace-nowrap type-body-sm font-semibold tabular-nums ${color}`}>{value}</span>
-      {hint && <span className="whitespace-nowrap type-caption tabular-nums text-fg-muted">{hint}</span>}
-    </span>
-  );
-}
-
-/*
- * The month in a few numbers: lateness,
- * absence, approved overtime, leave. A zero is
- * shown quietly, anything to look at in colour.
- */
-export function SheetFigures({
-  sheet,
-}: {
-  sheet: MonthlySheet;
-}) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "restaurant/monthly-sheets",
-    );
-
-  const locale =
-    useSheetLocale();
-
-  return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
-      <Figure
-        label={t("figures.late")}
-        value={sheet.lateDays > 0 ? t("figures.daysValue", { count: sheet.lateDays, days: formatDays(sheet.lateDays, locale) }) : "—"}
-        hint={sheet.lateDays > 0 ? formatMinutes(sheet.late, locale) : undefined}
-        tone={sheet.lateDays > 0 ? "warning" : undefined}
-      />
-      <Figure
-        label={t("figures.absence")}
-        value={sheet.absenceDays > 0 ? t("figures.daysValue", { count: sheet.absenceDays, days: formatDays(sheet.absenceDays, locale) }) : "—"}
-        tone={sheet.absenceDays > 0 ? "danger" : undefined}
-      />
-      <Figure
-        label={t("figures.overtime")}
-        value={sheet.overtime > 0 ? formatMinutes(sheet.overtime, locale) : "—"}
-        tone={sheet.overtime > 0 ? "success" : undefined}
-      />
-      <Figure
-        label={t("figures.leave")}
-        value={
-          sheet.paidLeaveDays + sheet.unpaidLeaveDays > 0
-            ? t("figures.daysValue", {
-                count: sheet.paidLeaveDays + sheet.unpaidLeaveDays,
-                days: formatDays(sheet.paidLeaveDays + sheet.unpaidLeaveDays, locale),
-              })
-            : "—"
-        }
-        tone={sheet.paidLeaveDays + sheet.unpaidLeaveDays > 0 ? "info" : undefined}
-      />
-    </div>
-  );
-}
-
-/*
- * Days worked of days scheduled, as a bar.
- */
-export function AttendanceBar({
-  sheet,
-}: {
-  sheet: MonthlySheet;
-}) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "restaurant/monthly-sheets",
-    );
-
-  const percent =
-    attendancePercent(sheet);
-
-  return (
-    <div className="space-y-1.5">
-      <div className="flex items-baseline justify-between gap-2 type-caption">
-        <span className="text-fg-muted">{t("figures.worked")}</span>
-        <span className="font-semibold tabular-nums text-fg">
-          {t("figures.workedValue", { worked: sheet.workedDays, scheduled: sheet.scheduledDays })}
-        </span>
-      </div>
-      <Meter
-        value={sheet.workedDays}
-        max={Math.max(sheet.scheduledDays, 1)}
-        label={t("figures.worked")}
-        tone={percent >= 95 ? "success" : percent >= 80 ? "warning" : "danger"}
-      />
-    </div>
-  );
-}
 
 /*
  * One employee's sheet in the list; the whole

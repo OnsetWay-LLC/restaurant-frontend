@@ -5,6 +5,7 @@ import {
   countByTab,
   lastDayOf,
   mapSheet,
+  myPendingItems,
   periodEnded,
   sheetActions,
   sheetBlockers,
@@ -134,5 +135,23 @@ describe("attendancePercent", () => {
   it("worked of scheduled, 0 without a schedule", () => {
     expect(attendancePercent({ scheduledDays: 26, workedDays: 24 })).toBe(92);
     expect(attendancePercent({ scheduledDays: 0, workedDays: 3 })).toBe(0);
+  });
+});
+
+describe("myPendingItems (my own sheet)", () => {
+  it("what is still open: waiting requests and days missing a punch, no links", () => {
+    expect(myPendingItems(mapSheet(dto))).toEqual([
+      { key: "corrections", count: 1 },
+      { key: "leaves", count: 2 },
+      { key: "incomplete", count: 2 },
+    ]);
+  });
+
+  it("nothing open on a final (approved) sheet", () => {
+    expect(myPendingItems(mapSheet({ ...dto, status: "approved" }))).toEqual([]);
+  });
+
+  it("nothing open when everything is settled", () => {
+    expect(myPendingItems(mapSheet({ ...dto, incomplete_days: 0, pending: { corrections: 0, overtime: 0, leaves: 0, short_leaves: 0 } }))).toEqual([]);
   });
 });

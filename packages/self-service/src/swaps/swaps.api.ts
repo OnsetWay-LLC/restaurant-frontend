@@ -8,6 +8,7 @@ import type {
 } from "../attendance/attendance.types";
 
 import {
+  mapCandidate,
   mapSwap,
 } from "./swap-logic";
 
@@ -15,6 +16,8 @@ import type {
   CreateSwapRequestDto,
   ShiftSwap,
   ShiftSwapDto,
+  SwapCandidate,
+  SwapCandidatesDto,
   SwapStatus,
 } from "./swaps.types";
 
@@ -24,6 +27,7 @@ import type {
  * ==========================================
  *
  *   POST /hr/shift-swap-requests                               hr.shift_swap.create
+ *   GET  /hr/shift-swap-requests/candidates?shift_assignment_id= hr.shift_swap.create (colleagues + their next 14 days)
  *   GET  /hr/me/shift-swap-requests                            hr.shift_swap.create (mine + sent to me)
  *   GET  /hr/shift-swap-requests                               hr.shift_swap.approve
  *   POST /hr/shift-swap-requests/:id/actions/approve-peer      hr.shift_swap.create (the colleague)
@@ -69,4 +73,16 @@ export async function swapAction(id: string, action: SwapAction, reason?: string
   );
 
   return mapSwap(data);
+}
+
+/*
+ * Who I can ask for this shift of mine.
+ * 403 NOT_YOUR_SHIFT · 404 SHIFT_ASSIGNMENT_NOT_FOUND.
+ */
+export async function listSwapCandidates(shiftAssignmentId: string): Promise<SwapCandidate[]> {
+  const { data } = await getApiClient().get<SwapCandidatesDto>("/hr/shift-swap-requests/candidates", {
+    params: { shift_assignment_id: shiftAssignmentId },
+  });
+
+  return (data.candidates ?? []).map(mapCandidate);
 }

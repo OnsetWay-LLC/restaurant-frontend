@@ -175,3 +175,15 @@ export function attendancePercent(sheet: Pick<MonthlySheet, "scheduledDays" | "w
 
   return Math.max(0, Math.min(100, Math.round((sheet.workedDays / sheet.scheduledDays) * 100)));
 }
+
+/*
+ * The employee's own sheet: what is still
+ * open in that month (requests waiting for a
+ * decision, days missing a punch) — the
+ * figures may still change until it's done.
+ */
+export function myPendingItems(sheet: Pick<MonthlySheet, "employeeId" | "period" | "incompleteDays" | "pending" | "status">): { key: BlockerKey; count: number }[] {
+  if (sheet.status === "approved") return [];
+
+  return sheetBlockers(sheet, lastDayOf(sheet.period)).map(({ key, count }) => ({ key, count }));
+}

@@ -17,6 +17,7 @@ import {
   FileText,
   Fingerprint,
   Flag,
+  HandCoins,
   Hash,
   IdCard,
   Info,
@@ -86,6 +87,7 @@ import {
 } from "../hr-permissions";
 
 import {
+  ADV,
   ATT,
   DISC,
 } from "@onsetway/self-service";
@@ -105,6 +107,10 @@ import {
 import {
   EmployeeDisciplinePanel,
 } from "../discipline/components/EmployeeDisciplinePanel";
+
+import {
+  EmployeeAdvancesPanel,
+} from "../advances/components/EmployeeAdvancesPanel";
 
 import {
   EmployeeContractsTab,
@@ -214,6 +220,9 @@ export function EmployeeProfilePage() {
 
   const canViewDiscipline =
     useCan(DISC.view);
+
+  const canViewAdvances =
+    useCan(ADV.view);
 
   const [
     editing,
@@ -578,6 +587,27 @@ export function EmployeeProfilePage() {
                           <EmployeeDisciplinePanel
                             employeeId={employee.id}
                             employeeName={employee.fullName}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+                ...(canViewAdvances
+                  ? [
+                      {
+                        value: "advances",
+                        label: t(
+                          "employees.profile.tabs.advances",
+                        ),
+                        icon: (
+                          <HandCoins
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EmployeeAdvancesPanel
+                            employeeId={employee.id}
                           />
                         ),
                       },

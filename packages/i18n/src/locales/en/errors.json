@@ -381,6 +381,15 @@
     "PENDING_ITEMS_PRESENT": "Requests in this month are still waiting (corrections, overtime or leave). Settle them first.",
     "INCOMPLETE_DAYS_PRESENT": "Some days are missing a punch. Fix them first.",
     "INVALID_SHEET_STATUS": "This sheet has already moved on. Refresh to see its status.",
-    "MONTHLY_SHEET_NOT_FOUND": "This monthly sheet no longer exists."
+    "MONTHLY_SHEET_NOT_FOUND": "This monthly sheet no longer exists.",
+    "ADVANCE_ALREADY_OPEN": "There's already an open advance request for this employee.",
+    "NOT_ALLOWED_FOR_OTHERS": "You can't ask for an advance on behalf of others.",
+    "INVALID_FIRST_DUE_MONTH": "The first installment month can't be in the past.",
+    "INVALID_PAYMENT_ACCOUNT": "Choose a till or bank account, not the employee advances account.",
+    "AMOUNT_EXCEEDS_BALANCE": "The amount is more than what's left on the advance.",
+    "INVALID_ADVANCE_STATUS": "This advance has already moved on. Refresh to see its status.",
+    "ADVANCE_NOT_FOUND": "This advance no longer exists.",
+    "CANNOT_CANCEL": "You can't cancel this advance.",
+    "SHIFT_ASSIGNMENT_NOT_FOUND": "That shift no longer exists — it may have been changed or removed."
   }
 }

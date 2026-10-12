@@ -369,9 +369,7 @@
       "title": "جدولي",
       "description": "وردياتك خلال {{days}} يومًا القادمة.",
       "today": "اليوم",
-      "empty": "لا ورديات قادمة.",
-      "notConnected": "جدولك غير متصل بعد",
-      "notConnectedHint": "سيظهر هنا عندما يسمح الخادم للموظفين بقراءة ورديّاتهم."
+      "empty": "لا ورديات قادمة."
     },
     "attendance": {
       "title": "حضوري",
@@ -381,7 +379,8 @@
       "corrections": "طلبات التصحيح",
       "ask": "طلب تصحيح",
       "fix": "تصحيح",
-      "noCorrections": "لم تطلب أي تصحيح."
+      "noCorrections": "لم تطلب أي تصحيح.",
+      "monthly": "كشفي الشهري"
     }
   },
   "today": {
@@ -502,9 +501,6 @@
       "exchangeHint": "تأخذ إحدى وردياته بالمقابل.",
       "colleague": "الزميل",
       "colleaguePlaceholder": "اختر زميلًا",
-      "colleaguesNotConnected": "قائمة الزملاء غير متصلة بعد",
-      "colleaguesNotConnectedHint": "ستظهر عندما يسمح الخادم للموظفين برؤية زملاء فرعهم.",
-      "shiftsNotConnected": "ورديات الزميل غير متصلة بعد.",
       "theirShift": "ورديته",
       "theirShiftPlaceholder": "اختر ورديته",
       "noTheirShifts": "لا توجد له ورديات قادمة للتبادل.",
@@ -514,7 +510,12 @@
       "submit": "إرسال الطلب",
       "sent": "أُرسل الطلب لزميلك.",
       "targetRequired": "اختر زميلًا.",
-      "targetShiftRequired": "اختر ورديته."
+      "targetShiftRequired": "اختر ورديته.",
+      "noColleagues": "لا يوجد زملاء يمكن الطلب منهم",
+      "noColleaguesHint": "لا يوجد موظفون آخرون على رأس عملهم في فرع هذه الوردية.",
+      "busy": "لديه دوام في الوقت نفسه",
+      "busyHint": "لا يستطيع الزميل الذي لديه دوام في الوقت نفسه أن يغطي ورديتك، لكن يمكنك التبادل معه.",
+      "youWork": "لديك دوام في هذا الوقت"
     }
   },
   "strip": {

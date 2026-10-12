@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Clock3,
   Fingerprint,
+  HandCoins,
   KeyRound,
   LoaderCircle,
   LogOut,
@@ -52,14 +53,18 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  ADV,
+  AdvanceStatusBadge,
   ATT,
   DecisionBadge,
+  formatAdvanceAmount,
   formatDays,
   LeaveStatusBadge,
   SELF_SERVICE_HR,
   SWAP_TONE,
-  useAssignments,
+  useMyAssignments,
   useBranchZone,
+  useMyAdvances,
   useMyBalances,
   useMyCorrections,
   useMyLeaveRequests,
@@ -344,8 +349,8 @@ export function TodayPunchesCard({
 }
 
 /*
- * The next shifts (att.shift.view for now —
- * no staff endpoint yet).
+ * My next shifts: GET /attendance/me/
+ * shift-assignments (any linked employee).
  */
 export function UpcomingShiftsCard({
   me,
@@ -366,25 +371,17 @@ export function UpcomingShiftsCard({
   const zone =
     useBranchZone(me.employee.branchId);
 
-  const canView =
-    useCan(ATT.shiftView);
-
   const today =
     todayDay();
 
   const query =
-    useAssignments(
-      {
-        employeeId: me.employee.id,
-        from: today,
-        to: addDays(today, 13),
-      },
-      canView,
-    );
+    useMyAssignments({
+      from: today,
+      to: addDays(today, 13),
+    });
 
   const rows =
     [...(query.data ?? [])]
-      .filter((shift) => shift.employeeId === me.employee.id)
       .sort((a, b) => a.startAt.localeCompare(b.startAt))
       .slice(0, UPCOMING_COUNT);
 
@@ -394,10 +391,10 @@ export function UpcomingShiftsCard({
       icon={<CalendarDays />}
       actions={<SeeAll to={sectionHref("schedule")} />}
     >
-      {!canView ? (
-        <Muted>{t("home.upcoming.notConnected")}</Muted>
-      ) : query.isPending ? (
+      {query.isPending ? (
         <div className="h-32 animate-pulse rounded-2xl bg-surface-muted" />
+      ) : query.isError ? (
+        <Muted>{t("home.upcoming.error")}</Muted>
       ) : rows.length === 0 ? (
         <Muted>{t("home.upcoming.empty")}</Muted>
       ) : (
@@ -486,6 +483,12 @@ export function RecentRequestsCard() {
   const corrections =
     useMyCorrections({ page: 1, limit: 20 });
 
+  const canAdvance =
+    useCan(ADV.create);
+
+  const advances =
+    useMyAdvances({ page: 1, limit: 20 }, canAdvance);
+
   const day = (value: string) =>
     formatDay(value, locale, { weekday: "long", day: "numeric", month: "long" });
 
@@ -529,6 +532,15 @@ export function RecentRequestsCard() {
       hint: day(row.workDate),
       badge: <DecisionBadge status={row.status} />,
       to: `${sectionHref("attendance")}?view=corrections`,
+    })),
+    ...(advances.data?.items ?? []).map((row) => ({
+      key: `advance-${row.id}`,
+      date: row.createdAt.slice(0, 10),
+      icon: <HandCoins />,
+      title: t("home.requests.advance", { amount: formatAdvanceAmount(row.amount, locale) }),
+      hint: day(row.createdAt.slice(0, 10)),
+      badge: <AdvanceStatusBadge status={row.status} />,
+      to: sectionHref("advances"),
     })),
   ]
     .sort((a, b) => b.date.localeCompare(a.date))

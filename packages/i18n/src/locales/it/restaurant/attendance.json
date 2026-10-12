@@ -349,9 +349,7 @@
       "title": "I miei turni",
       "description": "I tuoi turni dei prossimi {{days}} giorni.",
       "today": "Oggi",
-      "empty": "Nessun turno in arrivo.",
-      "notConnected": "I tuoi turni non sono ancora collegati",
-      "notConnectedHint": "Compariranno qui quando il server permetterà al personale di vedere i propri turni."
+      "empty": "Nessun turno in arrivo."
     },
     "attendance": {
       "title": "Le mie presenze",
@@ -361,7 +359,8 @@
       "corrections": "Richieste di correzione",
       "ask": "Chiedi una correzione",
       "fix": "Correggi",
-      "noCorrections": "Non hai chiesto correzioni."
+      "noCorrections": "Non hai chiesto correzioni.",
+      "monthly": "Il mio foglio mensile"
     }
   },
   "today": {
@@ -474,9 +473,6 @@
       "exchangeHint": "Tu prendi in cambio uno dei suoi turni.",
       "colleague": "Collega",
       "colleaguePlaceholder": "Scegli un collega",
-      "colleaguesNotConnected": "L'elenco dei colleghi non è ancora collegato",
-      "colleaguesNotConnectedHint": "Comparirà quando il server permetterà al personale di vedere i colleghi della sede.",
-      "shiftsNotConnected": "I suoi turni non sono ancora collegati.",
       "theirShift": "Il suo turno",
       "theirShiftPlaceholder": "Scegli il suo turno",
       "noTheirShifts": "Non ha turni in arrivo da scambiare.",
@@ -486,7 +482,12 @@
       "submit": "Invia richiesta",
       "sent": "Richiesta inviata al collega.",
       "targetRequired": "Scegli un collega.",
-      "targetShiftRequired": "Scegli il suo turno."
+      "targetShiftRequired": "Scegli il suo turno.",
+      "noColleagues": "Nessun collega a cui chiedere",
+      "noColleaguesHint": "Al momento nessun altro lavora nella filiale di questo turno.",
+      "busy": "Lavora alla stessa ora",
+      "busyHint": "Un collega che lavora alla stessa ora non può coprire il tuo turno, ma puoi comunque fare uno scambio con lui.",
+      "youWork": "Lavori a quell’ora"
     }
   },
   "strip": {

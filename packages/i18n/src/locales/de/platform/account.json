@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Weitere Anträge folgen",
-      "description": "Vorschüsse, Gehaltsabrechnungen und Bewertungen erscheinen hier."
+      "description": "Gehaltsabrechnungen und Leistungsbeurteilungen erscheinen hier."
     }
   },
   "loadError": "Deine Anwesenheit konnte nicht geladen werden.",
@@ -77,6 +77,11 @@
       "nav": "Sicherheit",
       "title": "Sicherheit",
       "description": "Dein Passwort und die Geräte, auf denen du angemeldet bist."
+    },
+    "advances": {
+      "nav": "Vorschüsse",
+      "title": "Meine Vorschüsse",
+      "description": "Beantrage einen Gehaltsvorschuss und verfolge ihn bis zur Rückzahlung."
     }
   },
   "home": {
@@ -90,14 +95,15 @@
     "upcoming": {
       "title": "Meine nächsten Schichten",
       "empty": "Keine anstehenden Schichten.",
-      "notConnected": "Dein Dienstplan ist noch nicht verbunden."
+      "error": "Deine Schichten konnten nicht geladen werden."
     },
     "requests": {
       "title": "Anträge & Korrekturen",
       "new": "Neuer Antrag",
       "empty": "Du hast noch keine Anträge gesendet.",
       "swap": "Schichttausch · {{kind}}",
-      "correction": "Stempelkorrektur · {{direction}}"
+      "correction": "Stempelkorrektur · {{direction}}",
+      "advance": "Vorschuss · {{amount}}"
     },
     "security": {
       "title": "Sicherheit & Konto",

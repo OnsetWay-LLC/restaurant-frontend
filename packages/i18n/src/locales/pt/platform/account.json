@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Mais pedidos a caminho",
-      "description": "Adiantamentos, recibos e avaliações vão aparecer aqui."
+      "description": "Holerites e avaliações de desempenho aparecerão aqui."
     }
   },
   "loadError": "Não foi possível carregar a sua assiduidade.",
@@ -77,6 +77,11 @@
       "nav": "Segurança",
       "title": "Segurança",
       "description": "A sua palavra-passe e os dispositivos com sessão iniciada."
+    },
+    "advances": {
+      "nav": "Adiantamentos",
+      "title": "Meus adiantamentos",
+      "description": "Peça um adiantamento do salário e acompanhe até a devolução."
     }
   },
   "home": {
@@ -90,14 +95,15 @@
     "upcoming": {
       "title": "Os meus próximos turnos",
       "empty": "Sem turnos próximos.",
-      "notConnected": "O seu horário ainda não está ligado."
+      "error": "Não foi possível carregar os seus turnos."
     },
     "requests": {
       "title": "Pedidos e correções",
       "new": "Novo pedido",
       "empty": "Ainda não enviou pedidos.",
       "swap": "Troca de turno · {{kind}}",
-      "correction": "Correção de ponto · {{direction}}"
+      "correction": "Correção de ponto · {{direction}}",
+      "advance": "Adiantamento · {{amount}}"
     },
     "security": {
       "title": "Segurança e conta",

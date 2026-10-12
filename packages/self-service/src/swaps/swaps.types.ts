@@ -84,3 +84,47 @@ export interface CreateSwapRequestDto {
   target_shift_assignment_id?: string;
   reason?: string;
 }
+
+/*
+ * GET /hr/shift-swap-requests/candidates?
+ * shift_assignment_id= — who I can ask for one
+ * of my shifts: colleagues of that shift's
+ * branch (active or on leave), never me.
+ */
+export interface SwapCandidateShiftDto {
+  id: string;
+  work_date: string;
+  planned_start_at: string;
+  planned_end_at: string;
+  shift_name: string;
+}
+
+export interface SwapCandidateDto {
+  employee_id: string;
+  full_name: string;
+  employee_code: string;
+  position_title: string | null;
+  /*
+   * Works at the same time as my shift: can't
+   * cover it, can still exchange.
+   */
+  busy_at_my_shift: boolean;
+  /*
+   * Their shifts in the next 14 days.
+   */
+  shifts: SwapCandidateShiftDto[];
+}
+
+export interface SwapCandidatesDto {
+  shift_assignment_id: string;
+  candidates: SwapCandidateDto[];
+}
+
+export interface SwapCandidate {
+  id: string;
+  name: string;
+  code: string;
+  position: string | null;
+  busy: boolean;
+  shifts: SwapShift[];
+}

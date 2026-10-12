@@ -143,5 +143,29 @@
     "emptyHint": "I fogli si creano dalla schermata Fogli mensili (Genera fogli).",
     "error": "Impossibile caricare il foglio.",
     "retry": "Riprova"
+  },
+  "mine": {
+    "title": "Il mio foglio di {{month}}",
+    "empty": "Il tuo foglio di {{month}} non è ancora pronto",
+    "emptyHint": "Le risorse umane preparano i fogli mensili a fine mese. Ricontrolla più tardi.",
+    "status": {
+      "draft": "Provvisorio",
+      "manager_approved": "Approvato dal tuo responsabile",
+      "approved": "Definitivo 🔒"
+    },
+    "stage": {
+      "draft": "Provvisorio: il tuo responsabile non l’ha ancora verificato",
+      "manager_approved": "Il tuo responsabile l’ha approvato: ora è alle risorse umane",
+      "approved": "Definitivo: questo mese è chiuso"
+    },
+    "stageHint": {
+      "draft": "I valori possono ancora cambiare man mano che le richieste vengono decise e le timbrature corrette.",
+      "manager_approved": "Le risorse umane lo verificano per ultime e poi chiudono il mese.",
+      "approved": "Sono i valori su cui si calcola il tuo stipendio. Timbrature e ferie di questo mese non si possono più modificare."
+    },
+    "pendingTitle": "Ancora in sospeso questo mese",
+    "pendingHint": "Appena risolte queste voci, il tuo foglio si aggiorna da solo.",
+    "askCorrection": "Chiedi una correzione",
+    "seeCorrections": "Vedi le mie richieste"
   }
 }

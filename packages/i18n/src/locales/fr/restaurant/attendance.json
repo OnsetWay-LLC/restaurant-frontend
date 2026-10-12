@@ -349,9 +349,7 @@
       "title": "Mon planning",
       "description": "Vos services des {{days}} prochains jours.",
       "today": "Aujourd'hui",
-      "empty": "Aucun service à venir.",
-      "notConnected": "Votre planning n'est pas encore connecté",
-      "notConnectedHint": "Il apparaîtra ici quand le serveur permettra au personnel de voir ses services."
+      "empty": "Aucun service à venir."
     },
     "attendance": {
       "title": "Ma présence",
@@ -361,7 +359,8 @@
       "corrections": "Demandes de correction",
       "ask": "Demander une correction",
       "fix": "Corriger",
-      "noCorrections": "Aucune demande de correction."
+      "noCorrections": "Aucune demande de correction.",
+      "monthly": "Ma fiche mensuelle"
     }
   },
   "today": {
@@ -474,9 +473,6 @@
       "exchangeHint": "Vous prenez un de ses services en retour.",
       "colleague": "Collègue",
       "colleaguePlaceholder": "Choisir un collègue",
-      "colleaguesNotConnected": "La liste des collègues n'est pas encore connectée",
-      "colleaguesNotConnectedHint": "Elle apparaîtra quand le serveur permettra au personnel de voir ses collègues.",
-      "shiftsNotConnected": "Ses services ne sont pas encore connectés.",
       "theirShift": "Son service",
       "theirShiftPlaceholder": "Choisir son service",
       "noTheirShifts": "Aucun service à venir à échanger.",
@@ -486,7 +482,12 @@
       "submit": "Envoyer la demande",
       "sent": "Demande envoyée à votre collègue.",
       "targetRequired": "Choisissez un collègue.",
-      "targetShiftRequired": "Choisissez son service."
+      "targetShiftRequired": "Choisissez son service.",
+      "noColleagues": "Aucun collègue à solliciter",
+      "noColleaguesHint": "Personne d’autre ne travaille actuellement dans l’établissement de ce service.",
+      "busy": "Travaille au même moment",
+      "busyHint": "Un collègue qui travaille au même moment ne peut pas reprendre votre service, mais vous pouvez toujours faire un échange avec lui.",
+      "youWork": "Vous travaillez à cette heure-là"
     }
   },
   "strip": {

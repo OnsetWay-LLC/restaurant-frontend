@@ -16,6 +16,13 @@ describe("«My account» sections", () => {
     expect(visibleSections("linked")[0]).toBe("home");
   });
 
+  it("a section with a permission needs it", () => {
+    expect(visibleSections("linked", new Set(["hr.advance.create"]))).toContain("advances");
+    expect(visibleSections("linked", new Set())).not.toContain("advances");
+    expect(visibleSections("linked", new Set())).toEqual(["home", "schedule", "attendance", "requests", "security"]);
+    expect(sectionFromPath("/account/advances")).toBe("advances");
+  });
+
   it("anyone else sees Home and Security only", () => {
     for (const link of ["not_linked", "not_active", "unavailable", "pending"] as const) {
       expect(visibleSections(link)).toEqual(["home", "security"]);

@@ -31,6 +31,14 @@ import {
 } from "@onsetway/app-kit";
 
 import {
+  previousPeriod,
+} from "../../leaves/leave-logic";
+
+import {
+  MySheetPanel,
+} from "../../monthly/components/MySheetPanel";
+
+import {
   useMyCorrections,
   useMyPunches,
 } from "../attendance.queries";
@@ -77,6 +85,9 @@ const PAGE_SIZE = 100;
  * - Corrections (?view=corrections): GET
  *   /attendance/me/correction-requests — status
  *   and the reason when rejected
+ * - My monthly sheet (?view=monthly&period=):
+ *   GET /attendance/me/monthly-sheets — the
+ *   month as HR sees it, read-only
  * - "Ask for a correction" (a missing punch)
  */
 export function MyAttendanceSection({
@@ -122,13 +133,21 @@ export function MyAttendanceSection({
       },
     );
 
+  const view =
+    params.get("view");
+
   const tab =
-    params.get("view") === "corrections"
-      ? "corrections"
+    view === "corrections" || view === "monthly"
+      ? view
       : "punches";
 
   const today =
     todayDay();
+
+  const period =
+    /^\d{4}-\d{2}$/.test(params.get("period") ?? "")
+      ? (params.get("period") as string)
+      : previousPeriod(today);
 
   const from =
     params.get("from") ??
@@ -178,7 +197,7 @@ export function MyAttendanceSection({
   return (
     <section className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="w-full sm:w-80">
+          <div className="w-full sm:w-[28rem]">
             <SegmentedControl
               aria-label={t(
                 "me.attendance.tabs",
@@ -192,6 +211,7 @@ export function MyAttendanceSection({
                     value === "punches"
                       ? null
                       : value,
+                  period: null,
                 })
               }
               options={[
@@ -205,6 +225,12 @@ export function MyAttendanceSection({
                   value: "corrections",
                   label: t(
                     "me.attendance.corrections",
+                  ),
+                },
+                {
+                  value: "monthly",
+                  label: t(
+                    "me.attendance.monthly",
                   ),
                 },
               ]}
@@ -225,7 +251,28 @@ export function MyAttendanceSection({
           </Button>
       </div>
 
-          {tab === "punches" ? (
+          {tab === "monthly" ? (
+            <MySheetPanel
+              period={period}
+              maxPeriod={today.slice(0, 7)}
+              onPeriodChange={(next) =>
+                setFilters({
+                  period: next,
+                })
+              }
+              onAskCorrection={() =>
+                setAsking({
+                  replacing: null,
+                })
+              }
+              onOpenCorrections={() =>
+                setFilters({
+                  view: "corrections",
+                  period: null,
+                })
+              }
+            />
+          ) : tab === "punches" ? (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2 lg:w-1/2">
                 <DayRangeFields

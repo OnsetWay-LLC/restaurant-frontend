@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Altre richieste in arrivo",
-      "description": "Anticipi, buste paga e valutazioni compariranno qui."
+      "description": "Qui compariranno buste paga e valutazioni delle prestazioni."
     }
   },
   "loadError": "Impossibile caricare le tue presenze.",
@@ -77,6 +77,11 @@
       "nav": "Sicurezza",
       "title": "Sicurezza",
       "description": "La tua password e i dispositivi su cui hai effettuato l’accesso."
+    },
+    "advances": {
+      "nav": "Anticipi",
+      "title": "I miei anticipi",
+      "description": "Richiedi un anticipo sullo stipendio e seguilo fino alla restituzione."
     }
   },
   "home": {
@@ -90,14 +95,15 @@
     "upcoming": {
       "title": "I miei prossimi turni",
       "empty": "Nessun turno in arrivo.",
-      "notConnected": "I tuoi turni non sono ancora collegati."
+      "error": "Impossibile caricare i tuoi turni."
     },
     "requests": {
       "title": "Richieste e correzioni",
       "new": "Nuova richiesta",
       "empty": "Non hai ancora inviato richieste.",
       "swap": "Scambio di turno · {{kind}}",
-      "correction": "Correzione timbratura · {{direction}}"
+      "correction": "Correzione timbratura · {{direction}}",
+      "advance": "Anticipo · {{amount}}"
     },
     "security": {
       "title": "Sicurezza e account",

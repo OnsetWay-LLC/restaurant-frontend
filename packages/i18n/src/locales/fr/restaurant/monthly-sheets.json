@@ -143,5 +143,29 @@
     "emptyHint": "Les fiches se créent depuis l’écran Fiches mensuelles (Générer les fiches).",
     "error": "Impossible de charger la fiche.",
     "retry": "Réessayer"
+  },
+  "mine": {
+    "title": "Ma fiche de {{month}}",
+    "empty": "Votre fiche de {{month}} n’est pas encore prête",
+    "emptyHint": "Les RH préparent les fiches mensuelles une fois le mois terminé. Revenez plus tard.",
+    "status": {
+      "draft": "Provisoire",
+      "manager_approved": "Approuvée par votre responsable",
+      "approved": "Définitive 🔒"
+    },
+    "stage": {
+      "draft": "Provisoire — votre responsable ne l’a pas encore vérifiée",
+      "manager_approved": "Votre responsable l’a approuvée — elle est maintenant chez les RH",
+      "approved": "Définitive — ce mois est clôturé"
+    },
+    "stageHint": {
+      "draft": "Les chiffres peuvent encore évoluer à mesure que les demandes sont traitées et les pointages corrigés.",
+      "manager_approved": "Les RH la vérifient en dernier, puis clôturent le mois.",
+      "approved": "Ce sont les chiffres retenus pour votre salaire. Les pointages et congés de ce mois ne peuvent plus être modifiés."
+    },
+    "pendingTitle": "Encore en attente ce mois-ci",
+    "pendingHint": "Dès que ces points sont réglés, votre fiche se met à jour d’elle-même.",
+    "askCorrection": "Demander une correction",
+    "seeCorrections": "Voir mes demandes"
   }
 }

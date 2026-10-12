@@ -5,12 +5,7 @@ import type {
 import {
   CalendarClock,
   Moon,
-  PlugZap,
 } from "lucide-react";
-
-import {
-  useCan,
-} from "@onsetway/access-control";
 
 import {
   i18n,
@@ -19,7 +14,7 @@ import {
 
 import {
   EmptyState,
-  InfoBanner,
+  ErrorState,
   Skeleton,
 } from "@onsetway/ui";
 
@@ -34,15 +29,11 @@ import {
 } from "@onsetway/app-kit";
 
 import {
-  ATT,
-} from "../attendance-permissions";
-
-import {
   isOvernight,
 } from "../attendance-logic";
 
 import {
-  useAssignments,
+  useMyAssignments,
 } from "../attendance.queries";
 
 import type {
@@ -60,25 +51,18 @@ const MY_SHIFTS_DAYS = 14;
  * MY SCHEDULE (My services)
  * ==========================================
  *
- * My shifts for the next 14 days.
- *
- * The contract has no "my shifts" endpoint:
- * GET /attendance/shift-assignments needs
- * att.shift.view, which staff don't have. With
- * it we filter by my employee id; without it
- * the section says it isn't connected yet
- * (asked the Backend for /attendance/me/
- * shift-assignments).
+ * My shifts for the next 14 days:
+ * GET /attendance/me/shift-assignments
+ * (att.check_in.create — every linked
+ * employee, no att.shift.view needed).
  *
  * `action` adds a button per shift (e.g.
  * "Ask to swap").
  */
 export function MyShiftsSection({
-  employeeId,
   branchId,
   action,
 }: {
-  employeeId: string;
   branchId: string;
   action?: (shift: ShiftAssignment) => ReactNode;
 }) {
@@ -93,9 +77,6 @@ export function MyShiftsSection({
     i18n.resolvedLanguage ??
     "en";
 
-  const canView =
-    useCan(ATT.shiftView);
-
   const zone =
     useBranchZone(branchId);
 
@@ -103,21 +84,13 @@ export function MyShiftsSection({
     todayDay();
 
   const query =
-    useAssignments(
-      {
-        employeeId,
-        from: today,
-        to: addDays(today, MY_SHIFTS_DAYS - 1),
-      },
-      canView,
-    );
+    useMyAssignments({
+      from: today,
+      to: addDays(today, MY_SHIFTS_DAYS - 1),
+    });
 
   const rows =
     [...(query.data ?? [])]
-      .filter(
-        (shift) =>
-          shift.employeeId === employeeId,
-      )
       .sort((a, b) =>
         a.startAt.localeCompare(b.startAt),
       );
@@ -141,17 +114,16 @@ export function MyShiftsSection({
         </div>
       </header>
 
-      {!canView ? (
-        <InfoBanner
-          tone="neutral"
-          icon={<PlugZap />}
-          title={t("me.schedule.notConnected")}
-          description={t(
-            "me.schedule.notConnectedHint",
-          )}
-        />
-      ) : query.isPending ? (
+      {query.isPending ? (
         <Skeleton className="h-24 w-full" />
+      ) : query.isError ? (
+        <ErrorState
+          title={t("me.error")}
+          onRetry={() => {
+            void query.refetch();
+          }}
+          retryLabel={t("schedule.retry")}
+        />
       ) : rows.length === 0 ? (
         <EmptyState
           title={t("me.schedule.empty")}

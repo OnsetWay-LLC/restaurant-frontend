@@ -143,5 +143,29 @@
     "emptyHint": "Çizelgeler Aylık çizelgeler ekranından oluşturulur (Çizelgeleri oluştur).",
     "error": "Çizelge yüklenemedi.",
     "retry": "Tekrar dene"
+  },
+  "mine": {
+    "title": "{{month}} çizelgem",
+    "empty": "{{month}} çizelgeniz henüz hazır değil",
+    "emptyHint": "İK, aylık çizelgeleri ay bittikten sonra hazırlar. Daha sonra tekrar bakın.",
+    "status": {
+      "draft": "Ön çizelge",
+      "manager_approved": "Yöneticiniz onayladı",
+      "approved": "Kesin 🔒"
+    },
+    "stage": {
+      "draft": "Ön çizelge: yöneticiniz henüz incelemedi",
+      "manager_approved": "Yöneticiniz onayladı, şimdi İK'da",
+      "approved": "Kesin: bu ay kapatıldı"
+    },
+    "stageHint": {
+      "draft": "Talepler sonuçlandıkça ve giriş-çıkış kayıtları düzeltildikçe rakamlar değişebilir.",
+      "manager_approved": "Son olarak İK inceler ve ardından ayı kapatır.",
+      "approved": "Maaşınız bu rakamlara göre hesaplanır. Bu ayın giriş-çıkış kayıtları ve izinleri artık değiştirilemez."
+    },
+    "pendingTitle": "Bu ay hâlâ açık olanlar",
+    "pendingHint": "Bunlar sonuçlandığında çizelgeniz kendiliğinden güncellenir.",
+    "askCorrection": "Düzeltme iste",
+    "seeCorrections": "Taleplerimi gör"
   }
 }

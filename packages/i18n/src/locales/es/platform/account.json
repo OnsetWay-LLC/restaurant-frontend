@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Pronto habrá más solicitudes",
-      "description": "Anticipos, nóminas y evaluaciones aparecerán aquí."
+      "description": "Aquí aparecerán las nóminas y las evaluaciones de desempeño."
     }
   },
   "loadError": "No se pudo cargar tu asistencia.",
@@ -77,6 +77,11 @@
       "nav": "Seguridad",
       "title": "Seguridad",
       "description": "Tu contraseña y los dispositivos con sesión iniciada."
+    },
+    "advances": {
+      "nav": "Anticipos",
+      "title": "Mis anticipos",
+      "description": "Solicita un anticipo de salario y síguelo hasta que esté devuelto."
     }
   },
   "home": {
@@ -90,14 +95,15 @@
     "upcoming": {
       "title": "Mis próximos turnos",
       "empty": "No hay turnos próximos.",
-      "notConnected": "Tu horario aún no está conectado."
+      "error": "No se pudieron cargar tus turnos."
     },
     "requests": {
       "title": "Solicitudes y correcciones",
       "new": "Nueva solicitud",
       "empty": "Aún no has enviado solicitudes.",
       "swap": "Cambio de turno · {{kind}}",
-      "correction": "Corrección de fichaje · {{direction}}"
+      "correction": "Corrección de fichaje · {{direction}}",
+      "advance": "Anticipo · {{amount}}"
     },
     "security": {
       "title": "Seguridad y cuenta",

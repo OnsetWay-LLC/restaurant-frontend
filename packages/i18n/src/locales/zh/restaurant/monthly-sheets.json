@@ -125,5 +125,29 @@
     "emptyHint": "考勤表在「月度考勤表」页面生成（生成考勤表）。",
     "error": "无法加载考勤表。",
     "retry": "重试"
+  },
+  "mine": {
+    "title": "我的 {{month}} 考勤表",
+    "empty": "你的 {{month}} 考勤表尚未生成",
+    "emptyHint": "人事部会在月底之后生成月度考勤表，请稍后再来查看。",
+    "status": {
+      "draft": "初稿",
+      "manager_approved": "主管已批准",
+      "approved": "最终版 🔒"
+    },
+    "stage": {
+      "draft": "初稿：主管尚未审核",
+      "manager_approved": "主管已批准，现由人事部处理",
+      "approved": "最终版：本月已锁定"
+    },
+    "stageHint": {
+      "draft": "随着申请得到处理、打卡得到更正，数据仍可能变化。",
+      "manager_approved": "人事部最后审核，然后锁定本月。",
+      "approved": "你的工资将按这些数据计算。本月的打卡和请假已无法再修改。"
+    },
+    "pendingTitle": "本月仍待处理",
+    "pendingHint": "这些事项处理完后，你的考勤表会自动更新。",
+    "askCorrection": "申请更正",
+    "seeCorrections": "查看我的申请"
   }
 }

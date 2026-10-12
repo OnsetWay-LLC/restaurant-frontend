@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "D’autres demandes arrivent",
-      "description": "Avances, bulletins de paie et évaluations apparaîtront ici."
+      "description": "Les bulletins de paie et les évaluations s’afficheront ici."
     }
   },
   "loadError": "Impossible de charger votre présence.",
@@ -77,6 +77,11 @@
       "nav": "Sécurité",
       "title": "Sécurité",
       "description": "Votre mot de passe et les appareils connectés."
+    },
+    "advances": {
+      "nav": "Avances",
+      "title": "Mes avances",
+      "description": "Demandez une avance sur salaire et suivez-la jusqu’à son remboursement."
     }
   },
   "home": {
@@ -90,14 +95,15 @@
     "upcoming": {
       "title": "Mes prochains services",
       "empty": "Aucun service à venir.",
-      "notConnected": "Votre planning n’est pas encore connecté."
+      "error": "Impossible de charger vos services."
     },
     "requests": {
       "title": "Demandes et corrections",
       "new": "Nouvelle demande",
       "empty": "Vous n’avez encore envoyé aucune demande.",
       "swap": "Échange de service · {{kind}}",
-      "correction": "Correction de pointage · {{direction}}"
+      "correction": "Correction de pointage · {{direction}}",
+      "advance": "Avance · {{amount}}"
     },
     "security": {
       "title": "Sécurité et compte",

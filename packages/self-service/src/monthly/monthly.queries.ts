@@ -7,6 +7,7 @@ import {
 
 import {
   generateSheets,
+  getMySheet,
   getSheet,
   hrApproveSheet,
   listSheets,
@@ -19,6 +20,7 @@ export const sheetKeys = {
   all: ["monthly-sheets"] as const,
   list: (params: SheetParams) => ["monthly-sheets", "list", params] as const,
   detail: (id: string) => ["monthly-sheets", "detail", id] as const,
+  mine: (period: string) => ["monthly-sheets", "mine", period] as const,
 };
 
 export function useSheets(params: SheetParams, enabled = true) {
@@ -35,6 +37,14 @@ export function useSheet(id: string | undefined) {
     queryKey: sheetKeys.detail(id ?? ""),
     queryFn: () => getSheet(id as string),
     enabled: Boolean(id),
+  });
+}
+
+export function useMySheet(period: string, enabled = true) {
+  return useQuery({
+    queryKey: sheetKeys.mine(period),
+    queryFn: () => getMySheet(period),
+    enabled: enabled && Boolean(period),
   });
 }
 

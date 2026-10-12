@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "More requests are on the way",
-      "description": "Salary advances, payslips and reviews will show up here."
+      "description": "Payslips and performance reviews will show up here."
     }
   },
   "loadError": "Your attendance couldn't be loaded.",
@@ -77,6 +77,11 @@
       "nav": "Security",
       "title": "Security",
       "description": "Your password and the devices you're signed in on."
+    },
+    "advances": {
+      "nav": "Advances",
+      "title": "My advances",
+      "description": "Ask for a salary advance and follow it until it's paid back."
     }
   },
   "home": {
@@ -90,14 +95,15 @@
     "upcoming": {
       "title": "My next shifts",
       "empty": "No shifts coming up.",
-      "notConnected": "Your schedule isn't connected yet."
+      "error": "Your shifts couldn't be loaded."
     },
     "requests": {
       "title": "Requests & corrections",
       "new": "New request",
       "empty": "You haven't sent any requests yet.",
       "swap": "Shift swap · {{kind}}",
-      "correction": "Punch fix · {{direction}}"
+      "correction": "Punch fix · {{direction}}",
+      "advance": "Advance · {{amount}}"
     },
     "security": {
       "title": "Security & account",

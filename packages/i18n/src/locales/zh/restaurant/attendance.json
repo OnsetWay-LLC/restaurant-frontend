@@ -344,9 +344,7 @@
       "title": "我的排班",
       "description": "未来 {{days}} 天的班次。",
       "today": "今天",
-      "empty": "近期没有班次。",
-      "notConnected": "您的排班尚未接通",
-      "notConnectedHint": "服务器允许员工查看自己的班次后会显示在这里。"
+      "empty": "近期没有班次。"
     },
     "attendance": {
       "title": "我的考勤",
@@ -356,7 +354,8 @@
       "corrections": "更正申请",
       "ask": "申请更正",
       "fix": "更正",
-      "noCorrections": "您还没有申请过更正。"
+      "noCorrections": "您还没有申请过更正。",
+      "monthly": "我的月度考勤表"
     }
   },
   "today": {
@@ -467,9 +466,6 @@
       "exchangeHint": "您接替同事的一个班次作为交换。",
       "colleague": "同事",
       "colleaguePlaceholder": "选择同事",
-      "colleaguesNotConnected": "同事列表尚未接通",
-      "colleaguesNotConnectedHint": "服务器允许员工查看本店同事后会显示在这里。",
-      "shiftsNotConnected": "同事的班次尚未接通。",
       "theirShift": "对方班次",
       "theirShiftPlaceholder": "选择对方班次",
       "noTheirShifts": "对方没有可交换的近期班次。",
@@ -479,7 +475,12 @@
       "submit": "发送申请",
       "sent": "申请已发送给同事。",
       "targetRequired": "请选择同事。",
-      "targetShiftRequired": "请选择对方班次。"
+      "targetShiftRequired": "请选择对方班次。",
+      "noColleagues": "没有可以请求的同事",
+      "noColleaguesHint": "该班次所在门店目前没有其他在职员工。",
+      "busy": "同一时间有班",
+      "busyHint": "同一时间有班的同事无法替你代班，但你仍可以与其换班。",
+      "youWork": "你在该时段有班"
     }
   },
   "strip": {

@@ -349,9 +349,7 @@
       "title": "Mein Plan",
       "description": "Deine Schichten der nächsten {{days}} Tage.",
       "today": "Heute",
-      "empty": "Keine kommenden Schichten.",
-      "notConnected": "Dein Plan ist noch nicht verbunden",
-      "notConnectedHint": "Er erscheint hier, sobald der Server Mitarbeitenden ihre eigenen Schichten zeigt."
+      "empty": "Keine kommenden Schichten."
     },
     "attendance": {
       "title": "Meine Anwesenheit",
@@ -361,7 +359,8 @@
       "corrections": "Korrekturanfragen",
       "ask": "Korrektur anfragen",
       "fix": "Korrigieren",
-      "noCorrections": "Du hast keine Korrekturen angefragt."
+      "noCorrections": "Du hast keine Korrekturen angefragt.",
+      "monthly": "Mein Monatsbogen"
     }
   },
   "today": {
@@ -474,9 +473,6 @@
       "exchangeHint": "Du übernimmst dafür eine ihrer Schichten.",
       "colleague": "Kolleg:in",
       "colleaguePlaceholder": "Kolleg:in wählen",
-      "colleaguesNotConnected": "Die Kollegenliste ist noch nicht verbunden",
-      "colleaguesNotConnectedHint": "Sie erscheint, sobald der Server Mitarbeitenden die Kolleg:innen ihrer Filiale zeigt.",
-      "shiftsNotConnected": "Ihre Schichten sind noch nicht verbunden.",
       "theirShift": "Ihre Schicht",
       "theirShiftPlaceholder": "Ihre Schicht wählen",
       "noTheirShifts": "Keine kommenden Schichten zum Tauschen.",
@@ -486,7 +482,12 @@
       "submit": "Anfrage senden",
       "sent": "Anfrage an deine Kolleg:in gesendet.",
       "targetRequired": "Wähle eine Kolleg:in.",
-      "targetShiftRequired": "Wähle ihre Schicht."
+      "targetShiftRequired": "Wähle ihre Schicht.",
+      "noColleagues": "Keine Kolleg:innen zum Fragen",
+      "noColleaguesHint": "In der Filiale dieser Schicht ist gerade sonst niemand beschäftigt.",
+      "busy": "Arbeitet zur gleichen Zeit",
+      "busyHint": "Wer zur gleichen Zeit arbeitet, kann deine Schicht nicht übernehmen – tauschen kannst du trotzdem.",
+      "youWork": "Du arbeitest zu dieser Zeit"
     }
   },
   "strip": {

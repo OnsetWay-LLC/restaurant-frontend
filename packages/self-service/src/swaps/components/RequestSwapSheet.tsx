@@ -1,15 +1,12 @@
 import {
-  PlugZap,
+  TriangleAlert,
+  UsersRound,
 } from "lucide-react";
 
 import {
   Controller,
   useWatch,
 } from "react-hook-form";
-
-import {
-  useCan,
-} from "@onsetway/access-control";
 
 import {
   i18n,
@@ -21,46 +18,24 @@ import {
   InfoBanner,
   Select,
   SelectableCardGroup,
+  Skeleton,
   Textarea,
   toast,
 } from "@onsetway/ui";
 
 import {
-  formatBranchTime,
-} from "@onsetway/app-kit";
-
-import {
   addDays,
+  fieldErrorText,
+  formatBranchTime,
   formatDay,
+  FormSheet,
+  mapServerError,
   todayDay,
-} from "@onsetway/app-kit";
-
-import {
   useServerForm,
 } from "@onsetway/app-kit";
 
 import {
-  FormSheet,
-} from "@onsetway/app-kit";
-
-import {
-  HR,
-} from "../../self-permissions";
-
-import {
-  useColleagues,
-} from "../../colleagues";
-
-import {
-  fieldErrorText,
-} from "@onsetway/app-kit";
-
-import {
-  ATT,
-} from "../../attendance/attendance-permissions";
-
-import {
-  useAssignments,
+  useMyAssignments,
 } from "../../attendance/attendance.queries";
 
 import type {
@@ -72,7 +47,9 @@ import {
 } from "../../zone-context";
 
 import {
-  canOfferShift,
+  candidateOptions,
+  clashesWithMine,
+  exchangeShifts,
   swapFormSchema,
   toSwapRequest,
   type SwapFormValues,
@@ -80,6 +57,7 @@ import {
 
 import {
   useCreateSwap,
+  useSwapCandidates,
 } from "../swaps.queries";
 
 /*
@@ -92,26 +70,25 @@ import {
  *
  * - Cover (a colleague takes my shift) or
  *   exchange (I take one of theirs)
- * - Colleague: same branch, active, not me
- * - Their shift (exchange only), within the
- *   next 14 days
+ * - Colleague: GET /hr/shift-swap-requests/
+ *   candidates?shift_assignment_id= — my
+ *   shift's branch, active or on leave, never
+ *   me. One busy at my shift's time can't
+ *   cover (shown, disabled, with why)
+ * - Their shift (exchange only): from the same
+ *   answer — their next 14 days; one at a time
+ *   I already work (my own schedule) is shown
+ *   disabled (SHIFT_CONFLICT)
  * - Reason (optional)
  *
  * The colleague answers first, then the
  * manager; 48 h without an answer → expired.
- *
- * Colleagues and their shifts come from
- * endpoints staff can't read yet
- * (hr.employee.view / att.shift.view): without
- * them the sheet says so instead of guessing.
  */
 export function RequestSwapSheet({
   shift,
-  myEmployeeId,
   onOpenChange,
 }: {
   shift: ShiftAssignment;
-  myEmployeeId: string;
   onOpenChange: (open: boolean) => void;
 }) {
   const {
@@ -121,6 +98,13 @@ export function RequestSwapSheet({
       "restaurant/attendance",
     );
 
+  const {
+    t: tErrors,
+  } =
+    useTranslation(
+      "errors",
+    );
+
   const locale =
     i18n.resolvedLanguage ??
     "en";
@@ -128,20 +112,20 @@ export function RequestSwapSheet({
   const zone =
     useBranchZone(shift.branchId);
 
-  const canListColleagues =
-    useCan(HR.employeeView);
-
-  const canSeeShifts =
-    useCan(ATT.shiftView);
-
   const create =
     useCreateSwap();
 
-  const colleagues =
-    useColleagues(
-      shift.branchId,
-      canListColleagues,
-    );
+  const candidates =
+    useSwapCandidates(shift.id);
+
+  const today =
+    todayDay();
+
+  const myShifts =
+    useMyAssignments({
+      from: today,
+      to: addDays(today, 13),
+    });
 
   const {
     form,
@@ -172,21 +156,6 @@ export function RequestSwapSheet({
       control: form.control,
     }) as SwapFormValues;
 
-  const today =
-    todayDay();
-
-  const theirShifts =
-    useAssignments(
-      {
-        employeeId: values.targetId,
-        from: today,
-        to: addDays(today, 13),
-      },
-      canSeeShifts &&
-        values.kind === "exchange" &&
-        Boolean(values.targetId),
-    );
-
   const {
     errors,
     isSubmitting,
@@ -194,22 +163,29 @@ export function RequestSwapSheet({
   } =
     form.formState;
 
-  const people =
-    (colleagues.data ?? []).filter(
-      (employee) =>
-        employee.id !== myEmployeeId,
+  const options =
+    candidateOptions(
+      candidates.data ?? [],
+      values.kind,
+    );
+
+  const target =
+    candidates.data?.find(
+      (candidate) =>
+        candidate.id === values.targetId,
     );
 
   const offerable =
-    (theirShifts.data ?? []).filter(
-      (entry) =>
-        entry.employeeId === values.targetId &&
-        canOfferShift(entry.startAt),
-    );
+    exchangeShifts(target, shift);
 
-  const blocked =
-    !canListColleagues ||
-    (values.kind === "exchange" && !canSeeShifts);
+  const loadError =
+    candidates.isError
+      ? mapServerError(candidates.error).alert?.messageKey ?? "server.GENERIC"
+      : null;
+
+  const nobody =
+    candidates.isSuccess &&
+    candidates.data.length === 0;
 
   const onSubmit =
     submit(
@@ -229,21 +205,21 @@ export function RequestSwapSheet({
       },
     );
 
-  const shiftLabel = (entry: ShiftAssignment) =>
+  const shiftLabel = (entry: { workDate: string; name: string; startAt: string; endAt: string }) =>
     `${formatDay(entry.workDate, locale, {
       weekday: "short",
       day: "numeric",
       month: "short",
-    })} · ${entry.templateName} · ${formatBranchTime(entry.startAt, zone, locale)}–${formatBranchTime(entry.endAt, zone, locale)}`;
+    })} · ${entry.name} · ${formatBranchTime(entry.startAt, zone, locale)}–${formatBranchTime(entry.endAt, zone, locale)}`;
 
   return (
     <FormSheet
       open
       onOpenChange={onOpenChange}
       title={t("swaps.form.title")}
-      description={shiftLabel(shift)}
+      description={shiftLabel({ ...shift, name: shift.templateName })}
       submitLabel={t("swaps.form.submit")}
-      submitDisabled={blocked}
+      submitDisabled={!candidates.isSuccess || nobody}
       isSubmitting={isSubmitting}
       isDirty={isDirty}
       alert={alert}
@@ -268,6 +244,17 @@ export function RequestSwapSheet({
                   "targetShiftId",
                   "",
                 );
+
+                /*
+                 * A busy colleague can't cover:
+                 * going back to "cover" clears them.
+                 */
+                if (next === "cover" && target?.busy) {
+                  form.setValue(
+                    "targetId",
+                    "",
+                  );
+                }
               }}
               className="sm:grid-cols-2"
               options={[
@@ -287,14 +274,20 @@ export function RequestSwapSheet({
         )}
       />
 
-      {!canListColleagues ? (
+      {candidates.isPending ? (
+        <Skeleton className="h-16 w-full" />
+      ) : loadError ? (
+        <InfoBanner
+          tone="danger"
+          icon={<TriangleAlert />}
+          title={tErrors(loadError)}
+        />
+      ) : nobody ? (
         <InfoBanner
           tone="neutral"
-          icon={<PlugZap />}
-          title={t("swaps.form.colleaguesNotConnected")}
-          description={t(
-            "swaps.form.colleaguesNotConnectedHint",
-          )}
+          icon={<UsersRound />}
+          title={t("swaps.form.noColleagues")}
+          description={t("swaps.form.noColleaguesHint")}
         />
       ) : (
         <Controller
@@ -305,6 +298,11 @@ export function RequestSwapSheet({
               id="swap-target"
               label={t("swaps.form.colleague")}
               required
+              description={
+                values.kind === "cover" && options.some((option) => option.disabled)
+                  ? t("swaps.form.busyHint")
+                  : undefined
+              }
               error={fieldErrorText(
                 errors.targetId,
                 t,
@@ -324,10 +322,25 @@ export function RequestSwapSheet({
                     "",
                   );
                 }}
-                options={people.map(
-                  (employee) => ({
-                    value: employee.id,
-                    label: employee.fullName,
+                options={options.map(
+                  ({ candidate, disabled }) => ({
+                    value: candidate.id,
+                    disabled,
+                    label: (
+                      <span className="flex min-w-0 flex-col text-start">
+                        <bdi className="truncate">{candidate.name}</bdi>
+                        {(candidate.position || candidate.busy) && (
+                          <span className="truncate type-caption text-fg-muted">
+                            {[
+                              candidate.position,
+                              candidate.busy ? t("swaps.form.busy") : null,
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </span>
+                        )}
+                      </span>
+                    ),
                   }),
                 )}
               />
@@ -337,14 +350,8 @@ export function RequestSwapSheet({
       )}
 
       {values.kind === "exchange" &&
-        canListColleagues &&
-        (!canSeeShifts ? (
-          <InfoBanner
-            tone="neutral"
-            icon={<PlugZap />}
-            title={t("swaps.form.shiftsNotConnected")}
-          />
-        ) : (
+        candidates.isSuccess &&
+        !nobody && (
           <Controller
             control={form.control}
             name="targetShiftId"
@@ -354,9 +361,7 @@ export function RequestSwapSheet({
                 label={t("swaps.form.theirShift")}
                 required
                 description={
-                  values.targetId &&
-                  theirShifts.isSuccess &&
-                  offerable.length === 0
+                  target && offerable.length === 0
                     ? t("swaps.form.noTheirShifts")
                     : undefined
                 }
@@ -371,22 +376,35 @@ export function RequestSwapSheet({
                   )}
                   dir={i18n.dir()}
                   value={field.value || undefined}
-                  disabled={!values.targetId}
+                  disabled={!target || offerable.length === 0}
                   placeholder={t("swaps.form.theirShiftPlaceholder")}
                   onValueChange={(next) =>
                     field.onChange(next ?? "")
                   }
                   options={offerable.map(
-                    (entry) => ({
-                      value: entry.id,
-                      label: shiftLabel(entry),
-                    }),
+                    (entry) => {
+                      const clash =
+                        clashesWithMine(entry, myShifts.data ?? [], shift.id);
+
+                      return {
+                        value: entry.assignmentId,
+                        disabled: clash,
+                        label: clash ? (
+                          <span className="flex min-w-0 flex-col text-start">
+                            <span className="truncate">{shiftLabel(entry)}</span>
+                            <span className="truncate type-caption text-fg-muted">{t("swaps.form.youWork")}</span>
+                          </span>
+                        ) : (
+                          shiftLabel(entry)
+                        ),
+                      };
+                    },
                   )}
                 />
               </FormField>
             )}
           />
-        ))}
+        )}
 
       <FormField
         id="swap-reason"
