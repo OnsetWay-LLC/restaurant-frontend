@@ -6,6 +6,7 @@ import {
   CalendarDays,
   Fingerprint,
   HandCoins,
+  ReceiptText,
   House,
   Inbox,
   ShieldCheck,
@@ -26,5 +27,6 @@ export const SECTION_ICON: Record<AccountSectionKey, ReactNode> = {
   attendance: <Fingerprint />,
   requests: <Inbox />,
   advances: <HandCoins />,
+  payslips: <ReceiptText />,
   security: <ShieldCheck />,
 };

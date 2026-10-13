@@ -18,6 +18,7 @@ import {
   Fingerprint,
   Flag,
   HandCoins,
+  Award,
   Hash,
   IdCard,
   Info,
@@ -90,6 +91,7 @@ import {
   ADV,
   ATT,
   DISC,
+  PAY,
 } from "@onsetway/self-service";
 
 import {
@@ -111,6 +113,10 @@ import {
 import {
   EmployeeAdvancesPanel,
 } from "../advances/components/EmployeeAdvancesPanel";
+
+import {
+  EndOfServicePanel,
+} from "../payroll/components/EndOfServicePanel";
 
 import {
   EmployeeContractsTab,
@@ -220,6 +226,9 @@ export function EmployeeProfilePage() {
 
   const canViewDiscipline =
     useCan(DISC.view);
+
+  const canViewPayroll =
+    useCan(PAY.view);
 
   const canViewAdvances =
     useCan(ADV.view);
@@ -607,6 +616,27 @@ export function EmployeeProfilePage() {
                         ),
                         content: (
                           <EmployeeAdvancesPanel
+                            employeeId={employee.id}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+                ...(canViewPayroll
+                  ? [
+                      {
+                        value: "endOfService",
+                        label: t(
+                          "employees.profile.tabs.endOfService",
+                        ),
+                        icon: (
+                          <Award
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EndOfServicePanel
                             employeeId={employee.id}
                           />
                         ),

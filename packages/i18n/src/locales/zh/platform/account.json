@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "更多申请即将推出",
-      "description": "工资单和绩效评估将显示在这里。"
+      "description": "绩效考核将显示在这里。"
     }
   },
   "loadError": "无法加载你的考勤。",
@@ -82,6 +82,11 @@
       "nav": "我的预支",
       "title": "我的预支",
       "description": "申请工资预支，并跟进直至还清。"
+    },
+    "payslips": {
+      "nav": "工资条",
+      "title": "我的工资条",
+      "description": "你的月度工资条：所有应发项目和每一项扣除。"
     }
   },
   "home": {
@@ -126,6 +131,12 @@
     },
     "shift": {
       "title": "当前班次"
+    },
+    "payslip": {
+      "title": "最近一次工资",
+      "empty": "暂无工资条。",
+      "error": "无法加载你的工资条。",
+      "net": "实发工资"
     }
   }
 }

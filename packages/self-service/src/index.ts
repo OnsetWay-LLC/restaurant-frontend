@@ -89,3 +89,12 @@ export * from "./advances/advances.queries";
 export * from "./advances/components/advance-ui";
 export * from "./advances/components/RequestAdvanceSheet";
 export * from "./advances/components/MyAdvancesPanel";
+
+// HR v1.1 §10 + v1.2 §0, §3 — payroll, payslips, end of service
+export * from "./payroll/payroll.types";
+export * from "./payroll/payroll-permissions";
+export * from "./payroll/payroll-logic";
+export * from "./payroll/payroll.api";
+export * from "./payroll/payroll.queries";
+export * from "./payroll/components/payroll-ui";
+export * from "./payroll/components/MyPayslipsPanel";

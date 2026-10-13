@@ -21,6 +21,7 @@ import {
 } from "../account-context";
 
 import {
+  LastPayslipCard,
   RecentRequestsCard,
   SecurityShortcutsCard,
   TodayPunchesCard,
@@ -156,7 +157,10 @@ export function HomeSection() {
         <div className="min-w-0 xl:col-span-2">
           <RecentRequestsCard />
         </div>
-        <SecurityShortcutsCard />
+        <div className="min-w-0 space-y-5">
+          <LastPayslipCard />
+          <SecurityShortcutsCard />
+        </div>
       </div>
     </div>
   );

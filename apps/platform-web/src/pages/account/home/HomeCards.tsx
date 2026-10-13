@@ -24,6 +24,8 @@ import {
   CalendarClock,
   CalendarHeart,
   Inbox,
+  ReceiptText,
+  Wallet,
 } from "lucide-react";
 
 import {
@@ -59,7 +61,9 @@ import {
   DecisionBadge,
   formatAdvanceAmount,
   formatDays,
+  formatPay,
   LeaveStatusBadge,
+  payMonth,
   SELF_SERVICE_HR,
   SWAP_TONE,
   useMyAssignments,
@@ -68,6 +72,7 @@ import {
   useMyBalances,
   useMyCorrections,
   useMyLeaveRequests,
+  useMyPayslips,
   useMyShortLeaves,
   useMySwaps,
   shiftText,
@@ -584,6 +589,63 @@ export function RecentRequestsCard() {
             </li>
           ))}
         </ul>
+      )}
+    </SectionCard>
+  );
+}
+
+/*
+ * My latest approved payslip: the month and
+ * the net, opening «Payslips». This year's,
+ * or last year's in January.
+ */
+export function LastPayslipCard() {
+  const {
+    t,
+  } =
+    useTranslation(
+      "platform/account",
+    );
+
+  const locale =
+    i18n.resolvedLanguage ??
+    "en";
+
+  const year =
+    Number(todayDay().slice(0, 4));
+
+  const thisYear =
+    useMyPayslips(year);
+
+  const lastYear =
+    useMyPayslips(year - 1, thisYear.isSuccess && thisYear.data.length === 0);
+
+  const latest =
+    thisYear.data?.[0] ?? lastYear.data?.[0];
+
+  const loading =
+    thisYear.isPending || (thisYear.isSuccess && thisYear.data.length === 0 && lastYear.isPending);
+
+  return (
+    <SectionCard
+      title={t("home.payslip.title")}
+      icon={<ReceiptText />}
+      actions={<SeeAll to={sectionHref("payslips")} />}
+    >
+      {loading ? (
+        <div className="h-16 animate-pulse rounded-2xl bg-surface-muted" />
+      ) : thisYear.isError ? (
+        <Muted>{t("home.payslip.error")}</Muted>
+      ) : !latest || !latest.period ? (
+        <Muted>{t("home.payslip.empty")}</Muted>
+      ) : (
+        <RowLink
+          to={sectionHref("payslips")}
+          icon={<Wallet />}
+          title={payMonth(latest.period, locale)}
+          hint={t("home.payslip.net")}
+          end={<span className="type-body font-bold tabular-nums text-brand-primary">{formatPay(latest.net, locale)}</span>}
+        />
       )}
     </SectionCard>
   );

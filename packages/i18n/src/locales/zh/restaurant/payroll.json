@@ -1,0 +1,377 @@
+{
+  "statuses": {
+    "draft": "草稿",
+    "pending_approval": "待审批",
+    "posted": "已审批 🔒",
+    "cancelled": "已取消"
+  },
+  "stages": {
+    "created": "已创建",
+    "calculated": "已计算",
+    "submitted": "已提交",
+    "posted": "已审批"
+  },
+  "guide": {
+    "step": "第 {{number}} 步",
+    "attendance": "结清考勤",
+    "attendanceHint": "缺勤、迟到、短时请假和更正",
+    "sheets": "审批月度考勤表",
+    "sheetsHint": "先由门店经理、再由人事部审批，覆盖所有门店",
+    "run": "准备工资单",
+    "runHint": "创建月份、计算、核对、提交",
+    "approve": "财务审批",
+    "approveHint": "会计凭证和银行文件",
+    "payslips": "员工查看工资条",
+    "payslipsHint": "在「我的账户」›「工资条」"
+  },
+  "list": {
+    "title": "工资",
+    "description": "每月为所有门店做一次工资：依据已审批的月度考勤表计算，由财务审批，再通过银行文件发放。",
+    "new": "新建工资单",
+    "statusLabel": "工资单状态",
+    "all": "全部",
+    "year": "年份",
+    "employees": "员工",
+    "empty": "{{year}} 年没有工资单",
+    "emptyHint": "当月考勤表审批后，点击「新建工资单」开始。",
+    "notCalculated": "尚未计算",
+    "returned": "已退回：{{reason}}"
+  },
+  "create": {
+    "title": "新建工资单",
+    "description": "以草稿形式创建当月工资。财务审批前不会发放任何款项。",
+    "period": "月份",
+    "periodHint": "通常是上个月，并在其考勤表审批之后。",
+    "submit": "创建工资单",
+    "done": "{{month}} 工资单已作为草稿创建。",
+    "exists": "{{month}} 已有工资单",
+    "openExisting": "打开",
+    "allBranches": "所有门店共用一张工资单",
+    "allBranchesHint": "在总部创建，包含当月在任何门店工作过的所有员工。"
+  },
+  "detail": {
+    "back": "工资",
+    "tabsLabel": "工资单分区",
+    "title": "{{month}} 工资",
+    "subtitle": "员工人数：{{count}}",
+    "tabs": {
+      "summary": "概览",
+      "employees": "员工",
+      "bank": "银行文件"
+    },
+    "path": "审批流程",
+    "returned": "财务已退回此工资单",
+    "calculateFirst": "计算工资",
+    "calculateFirstHint": "计算会根据已审批的月度考勤表、合同、已审批的奖金和处罚以及预支分期，生成每位员工的工资。提交前可以随时重新计算。",
+    "waitingApproval": "等待财务审批",
+    "ownSubmission": "此工资单由你提交，须由他人审批",
+    "waitingApprovalHint": "审批后将过账会计凭证、扣除预支分期、发布工资条并生成银行文件。审批人也可以填写原因退回。",
+    "posted": "{{month}} 工资已审批并锁定",
+    "postedHint": "已无法修改或取消。",
+    "openEntry": "打开会计凭证",
+    "cancelled": "此工资单已取消，可为同一月份重新创建。"
+  },
+  "path": {
+    "created": "创建",
+    "calculated": "最近计算",
+    "submitted": "提交审批",
+    "returned": "退回",
+    "approved": "审批并过账",
+    "cancelled": "取消"
+  },
+  "totals": {
+    "title": "当月合计",
+    "employees": "员工",
+    "earnings": "应发项目",
+    "deductions": "考勤扣款和处罚",
+    "gross": "应发工资",
+    "employeeSs": "社保（员工部分）",
+    "employerSs": "社保（公司部分）",
+    "advances": "预支分期",
+    "net": "实发工资"
+  },
+  "formula": {
+    "title": "计算方式",
+    "gross": "应发 = 应发项目 − 考勤扣款 − 处罚",
+    "ss": "社保基数 = 基本工资 + 津贴 + 固定月度奖金",
+    "ssRates": "员工比例 {{employee}} · 公司比例 {{employer}}（公司部分不从工资中扣除）。",
+    "net": "实发 = 应发 − 员工社保 − 预支分期",
+    "dayValue": "日薪 = 基本工资 ÷ {{divisor}} · 时薪 = 日薪 ÷ {{hours}}"
+  },
+  "warnings": {
+    "title": "计算发现的问题",
+    "none": "计算完成，无提醒（员工人数：{{count}}）。",
+    "count": "员工人数：{{count}}",
+    "blocks": "阻止提交",
+    "NEGATIVE_NET_PAY": {
+      "short": "实发为负",
+      "long": "扣款超过工资。请修正处罚或扣款后重新计算，否则无法提交。"
+    },
+    "MISSING_BANK_IBAN": {
+      "short": "无 IBAN",
+      "long": "未登记银行账户（IBAN）：该员工不会出现在银行文件中，需另行发放。"
+    },
+    "ADVANCE_PARTIALLY_DEDUCTED": {
+      "short": "分期部分扣除",
+      "long": "实发不足以扣除整期预支：已扣除可用金额，余额顺延至下月。"
+    },
+    "PARTIAL_MONTH": {
+      "short": "非整月",
+      "long": "当月入职或离职：基本工资和津贴仅按在职天数计算。"
+    },
+    "ZERO_BASE_SALARY": {
+      "short": "工资为零",
+      "long": "基本工资为零，请检查员工合同。"
+    }
+  },
+  "lines": {
+    "search": "按姓名或工号搜索",
+    "clear": "清除",
+    "employee": "员工",
+    "days": "计薪天数",
+    "gross": "应发",
+    "employeeSs": "社保",
+    "advances": "预支",
+    "net": "实发",
+    "warnings": "提醒",
+    "empty": "没有匹配的员工。",
+    "error": "无法加载员工。",
+    "retry": "重试",
+    "notCalculated": "尚未计算",
+    "notCalculatedHint": "计算工资单后即可查看每位员工的工资。"
+  },
+  "line": {
+    "source": "打开",
+    "bank": "发放至",
+    "noIban": "无 IBAN，请补充银行信息"
+  },
+  "breakdown": {
+    "net": "实发工资",
+    "earnings": "应发项目",
+    "deductions": "扣除项目",
+    "totalEarnings": "应发合计",
+    "totalDeductions": "扣除合计",
+    "company": "公司承担",
+    "companyHint": "公司承担的社保部分，不从工资中扣除。",
+    "days": "天数：{{count}}",
+    "payableDays": "计薪天数",
+    "dayValue": "日薪",
+    "hourValue": "时薪",
+    "ssBase": "社保基数"
+  },
+  "components": {
+    "base_salary": "基本工资",
+    "allowance": "津贴",
+    "overtime": "加班费",
+    "bonus": "奖金",
+    "recurring_bonus": "月度固定奖金",
+    "attendance_deduction": "考勤扣款",
+    "penalty": "处罚扣款",
+    "social_security_employee": "社保（员工部分）",
+    "social_security_employer": "社保（公司部分）",
+    "advance_installment": "预支分期"
+  },
+  "decide": {
+    "calculate": "计算",
+    "recalculate": "重新计算",
+    "calculated": "计算完成：{{count}} 名员工。",
+    "calculatedWithWarnings": "计算完成：{{count}} 名员工，有 {{warnings}} 条提醒需要核对。",
+    "submit": "提交审批",
+    "submitTitle": "提交 {{month}} 工资审批？",
+    "submitDescription": "员工人数：{{count}} · 实发 {{net}}。由财务（而非你本人）审批或退回。",
+    "submitConfirm": "提交",
+    "submitDone": "{{month}} 工资已提交审批。",
+    "approve": "审批并过账",
+    "approveTitle": "审批 {{month}} 工资？",
+    "approveDescription": "员工人数：{{count}} · 实发 {{net}}。",
+    "approveConfirm": "审批并过账",
+    "approveDone": "{{month}} 工资已审批并过账。",
+    "lockTitle": "此操作不可撤销",
+    "lockDescription": "将过账会计凭证、把预支分期标记为已还、向员工发布工资条并生成银行文件。之后无法修改或取消。",
+    "reject": "退回",
+    "rejectTitle": "退回 {{month}} 工资？",
+    "rejectDescription": "将附上你的原因退回为草稿，修正后重新计算。",
+    "rejected": "{{month}} 工资已退回。",
+    "cancel": "取消工资单",
+    "cancelTitle": "取消 {{month}} 工资？",
+    "cancelDescription": "尚未发放任何款项。之后可为该月重新创建工资单。",
+    "cancelConfirm": "取消工资单",
+    "cancelDone": "{{month}} 工资已取消。",
+    "back": "返回",
+    "close": "关闭"
+  },
+  "problems": {
+    "open": "打开",
+    "sheetStatus": {
+      "missing": "无考勤表",
+      "draft": "草稿",
+      "manager_approved": "等待人事部",
+      "approved": "已审批"
+    },
+    "ATTENDANCE_NOT_APPROVED": {
+      "title": "月度考勤表未审批",
+      "hint": "发工资前，人事部须审批每位员工的月度考勤表。以下尚未审批：",
+      "fix": "前往月度考勤表"
+    },
+    "NEGATIVE_NET_PAY": {
+      "title": "部分实发为负",
+      "hint": "请修正其处罚或扣款，重新计算后再提交。",
+      "fix": ""
+    },
+    "STATUTORY_CONFIG_MISSING": {
+      "title": "没有社保比例",
+      "hint": "请先添加本月适用的社保比例。",
+      "fix": "社保比例"
+    },
+    "HEAD_OFFICE_NOT_FOUND": {
+      "title": "没有总部门店",
+      "hint": "工资由总部处理，请将一家门店设为总部。",
+      "fix": "门店"
+    },
+    "ACCOUNT_MAPPING_MISSING": {
+      "title": "工资科目未关联",
+      "hint": "审批前请在财务中关联工资科目。缺少：{{key}}",
+      "fix": "科目映射"
+    },
+    "PERIOD_CLOSED": {
+      "title": "会计期间已关闭",
+      "hint": "凭证日期为当月最后一天。请重新打开该期间或联系财务。",
+      "fix": "会计期间"
+    },
+    "FISCAL_YEAR_NOT_CONFIGURED": {
+      "title": "未设置会计年度",
+      "hint": "审批前请先在财务中设置会计年度。",
+      "fix": "会计期间"
+    }
+  },
+  "bank": {
+    "title": "银行转账文件",
+    "description": "上传至银行的 CSV 文件：每位有 IBAN 的员工一行，附实发工资。可在 Excel 中打开，阿拉伯文显示正常。",
+    "download": "下载文件",
+    "included": "文件内员工",
+    "total": "转账总额",
+    "exceptions": "未纳入文件",
+    "filename": "文件名：",
+    "exceptionsTitle": "需另行发放",
+    "exceptionsHint": "这些员工没有 IBAN，因此不在文件中。请以现金或支票发放，或为下月补充其银行信息。",
+    "fixIban": "补充银行信息",
+    "error": "无法加载银行文件摘要。",
+    "retry": "重试"
+  },
+  "settings": {
+    "title": "工资设置",
+    "description": "日薪和时薪的计算方式，以及离职补偿的计算规则。",
+    "readOnly": "你可以查看这些设置；修改需要工资设置权限。",
+    "save": "保存更改",
+    "saved": "工资设置已保存。",
+    "day": {
+      "title": "日薪与时薪",
+      "description": "用于缺勤、无薪假、按天计的处罚和加班。",
+      "divisor": "每月天数",
+      "divisorHint": "日薪 = 基本工资 ÷ 此数（1–31）。",
+      "hours": "每日小时数",
+      "hoursHint": "时薪 = 日薪 ÷ 此数（1–24）。",
+      "example": "示例：工资 {{salary}}，日薪 {{day}}，时薪 {{hour}}。"
+    },
+    "eos": {
+      "title": "离职补偿",
+      "description": "员工服务结束时应得的金额。显示在员工档案中，不会自动发放或过账。",
+      "basis": "计算基数",
+      "bases": {
+        "base_salary": "基本工资",
+        "base_salaryHint": "不含津贴。",
+        "base_plus_allowances": "基本工资 + 津贴",
+        "base_plus_allowancesHint": "加上最新合同中的津贴。"
+      },
+      "daysPerYear": "每服务年天数",
+      "daysPerYearHint": "每满一年可得多少天工资（0–365）。",
+      "minMonths": "最短服务期（月）",
+      "minMonthsHint": "低于此期限则不予补偿（0–600）。",
+      "prorate": "不足一年按比例计算",
+      "prorateHint": "开启：2 年 6 个月按 2.5 年计算。关闭：只计整年。",
+      "exampleTitle": "示例",
+      "exampleEmployee": "基本工资 {{salary}}、津贴 {{allowances}} 的员工，服务 2 年 6 个月后：",
+      "exampleResult": "{{basis}} ÷ {{divisor}} × {{days}} 天 × {{years}} 年 = {{amount}}",
+      "exampleNotEntitled": "不予补偿：服务期不足最短 {{months}} 个月。",
+      "calcOnly": "仅为计算，实际支付在工资之外进行。"
+    }
+  },
+  "ss": {
+    "title": "社保比例",
+    "description": "员工和公司各自承担的百分比。工资单使用当月最后一天适用的比例。",
+    "add": "新比例",
+    "addTitle": "新增社保比例",
+    "addDescription": "自生效日期起适用，之前的月份保留原比例。",
+    "addSubmit": "添加比例",
+    "added": "社保比例已添加。",
+    "effectiveFrom": "生效日期",
+    "effectiveFromHint": "同一日期只能有一个比例生效。",
+    "employeeRate": "员工比例（%）",
+    "employerRate": "公司比例（%）",
+    "notes": "备注",
+    "example": "以 {{base}} 为基数：员工缴 {{employee}}，公司缴 {{employer}}。",
+    "baseHint": "基数为基本工资 + 津贴 + 固定月度奖金。",
+    "noEdit": "比例不可编辑或删除。如需变更，请自变更日期起新增一个比例。",
+    "current": "自 {{date}} 起适用",
+    "none": "尚无社保比例",
+    "noneHint": "没有社保比例无法计算工资，请添加当前适用的比例。",
+    "history": "全部比例",
+    "historyEmpty": "暂无比例。",
+    "from": "自 {{date}} 起",
+    "inForce": "适用中",
+    "error": "无法加载比例。",
+    "retry": "重试"
+  },
+  "eos": {
+    "asOf": "计算日期",
+    "asOfHint": "留空：服务结束日期，或今天。",
+    "settings": "离职补偿设置",
+    "owed": "截至 {{date}} 应得 {{amount}}",
+    "notOwed": "暂无应得补偿",
+    "notOwedHint": "最短服务期为 {{count}} 个月，该员工为 {{months}} 个月。",
+    "calcOnly": "仅为计算：此处不会发放或过账。",
+    "service": "服务期",
+    "serviceValue": "{{years}} 年（{{months}} 个月 · {{days}} 天）",
+    "basis": {
+      "base_salary": "基数：基本工资",
+      "base_plus_allowances": "基数：基本工资 + 津贴"
+    },
+    "counted": "计算年数",
+    "amount": "应得金额",
+    "howTitle": "计算过程",
+    "dates": "服务",
+    "datesValue": "{{from}} 至 {{to}}",
+    "salaryParts": "工资",
+    "salaryPartsValue": "基本 {{base}} · 津贴 {{allowances}}",
+    "formula": "计算",
+    "formulaValue": "日薪 {{day}} × {{days}} 天 × {{years}} 年 = {{amount}}",
+    "rules": "规则",
+    "rulesProrate": "不足一年按比例计算 · 最短服务期 {{count}} 个月。",
+    "rulesWhole": "只计整年 · 最短服务期 {{count}} 个月。",
+    "error": "无法计算离职补偿。",
+    "retry": "重试"
+  },
+  "mine": {
+    "year": "年份",
+    "gross": "应发 {{gross}}",
+    "empty": "{{year}} 年没有工资条",
+    "emptyHint": "当月工资审批后，工资条会显示在这里。",
+    "notLinked": "你的账户未关联员工档案",
+    "notLinkedHint": "请联系人事部关联后查看工资条。",
+    "error": "无法加载你的工资条。",
+    "retry": "重试",
+    "slipTitle": "{{month}} 工资条",
+    "slipDescription": "本月所有应发项目和每一项扣除。",
+    "close": "关闭"
+  },
+  "form": {
+    "required": "必填。",
+    "dayDivisorRange": "请输入 1 到 31 的整数。",
+    "hoursRange": "请输入 1 到 24 的数字（最多 2 位小数）。",
+    "daysPerYearRange": "请输入 0 到 365 的数字（最多 2 位小数）。",
+    "minMonthsRange": "请输入 0 到 600 的整数。",
+    "rateRange": "请输入 0 到 100 的百分比（最多 4 位小数）。",
+    "periodRequired": "请选择月份。",
+    "tooLong": "内容过长。"
+  }
+}

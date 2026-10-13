@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "D’autres demandes arrivent",
-      "description": "Les bulletins de paie et les évaluations s’afficheront ici."
+      "description": "Les entretiens d’évaluation apparaîtront ici."
     }
   },
   "loadError": "Impossible de charger votre présence.",
@@ -82,6 +82,11 @@
       "nav": "Avances",
       "title": "Mes avances",
       "description": "Demandez une avance sur salaire et suivez-la jusqu’à son remboursement."
+    },
+    "payslips": {
+      "nav": "Bulletins",
+      "title": "Mes bulletins de paie",
+      "description": "Vos bulletins mensuels : tous les gains et chaque retenue."
     }
   },
   "home": {
@@ -126,6 +131,12 @@
     },
     "shift": {
       "title": "Poste actuel"
+    },
+    "payslip": {
+      "title": "Mon dernier salaire",
+      "empty": "Aucun bulletin pour l’instant.",
+      "error": "Impossible de charger vos bulletins.",
+      "net": "Salaire net"
     }
   }
 }

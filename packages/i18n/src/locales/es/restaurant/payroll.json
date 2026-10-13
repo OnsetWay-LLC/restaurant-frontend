@@ -1,0 +1,377 @@
+{
+  "statuses": {
+    "draft": "Borrador",
+    "pending_approval": "Pendiente de aprobación",
+    "posted": "Aprobada 🔒",
+    "cancelled": "Cancelada"
+  },
+  "stages": {
+    "created": "Creada",
+    "calculated": "Calculada",
+    "submitted": "Enviada",
+    "posted": "Aprobada"
+  },
+  "guide": {
+    "step": "Paso {{number}}",
+    "attendance": "Cerrar la asistencia",
+    "attendanceHint": "Ausencias, retrasos, permisos y correcciones",
+    "sheets": "Aprobar las hojas mensuales",
+    "sheetsHint": "Responsable de sucursal y luego RR. HH., en todas las sucursales",
+    "run": "Preparar la nómina",
+    "runHint": "Crear el mes, calcular, revisar y enviar",
+    "approve": "Aprobación de contabilidad",
+    "approveHint": "Asiento contable y archivo bancario",
+    "payslips": "Recibos para la plantilla",
+    "payslipsHint": "En «Mi cuenta» › Nóminas"
+  },
+  "list": {
+    "title": "Nóminas",
+    "description": "Una nómina al mes para todas las sucursales: se calcula con las hojas mensuales aprobadas, la aprueba contabilidad y se paga con el archivo bancario.",
+    "new": "Nueva nómina",
+    "statusLabel": "Estado de la nómina",
+    "all": "Todas",
+    "year": "Año",
+    "employees": "Empleados",
+    "empty": "No hay nóminas en {{year}}",
+    "emptyHint": "Empieza con «Nueva nómina» cuando estén aprobadas las hojas del mes.",
+    "notCalculated": "Aún sin calcular",
+    "returned": "Devuelta: {{reason}}"
+  },
+  "create": {
+    "title": "Nueva nómina",
+    "description": "Crea la nómina del mes como borrador. No se paga nada hasta que contabilidad la apruebe.",
+    "period": "Mes",
+    "periodHint": "Normalmente el mes anterior, una vez aprobadas sus hojas de asistencia.",
+    "submit": "Crear nómina",
+    "done": "Nómina de {{month}} creada como borrador.",
+    "exists": "{{month}} ya tiene una nómina",
+    "openExisting": "Abrirla",
+    "allBranches": "Una nómina para todas las sucursales",
+    "allBranchesHint": "Se crea en la sede central e incluye a todos los que trabajaron durante el mes en cualquier sucursal."
+  },
+  "detail": {
+    "back": "Nóminas",
+    "tabsLabel": "Secciones de la nómina",
+    "title": "Nómina de {{month}}",
+    "subtitle": "Empleados: {{count}}",
+    "tabs": {
+      "summary": "Resumen",
+      "employees": "Empleados",
+      "bank": "Archivo bancario"
+    },
+    "path": "Circuito de aprobación",
+    "returned": "Contabilidad devolvió esta nómina",
+    "calculateFirst": "Calcula la nómina",
+    "calculateFirstHint": "El cálculo arma cada salario a partir de la hoja mensual aprobada, el contrato, los incentivos y sanciones aprobados y las cuotas de anticipos. Puedes recalcular las veces que necesites antes de enviarla.",
+    "waitingApproval": "Pendiente de la aprobación de contabilidad",
+    "ownSubmission": "Enviaste tú esta nómina: debe aprobarla otra persona",
+    "waitingApprovalHint": "Al aprobarla se contabiliza el asiento, se descuentan las cuotas de anticipos, se publican los recibos y se habilita el archivo bancario. También puede devolverse con un motivo.",
+    "posted": "La nómina de {{month}} está aprobada y bloqueada",
+    "postedHint": "Ya no se puede modificar ni cancelar.",
+    "openEntry": "Abrir el asiento contable",
+    "cancelled": "Esta nómina se canceló. Se puede crear otra para el mismo mes."
+  },
+  "path": {
+    "created": "Creada",
+    "calculated": "Último cálculo",
+    "submitted": "Enviada a aprobación",
+    "returned": "Devuelta",
+    "approved": "Aprobada y contabilizada",
+    "cancelled": "Cancelada"
+  },
+  "totals": {
+    "title": "Totales del mes",
+    "employees": "Empleados",
+    "earnings": "Devengos",
+    "deductions": "Descuentos de asistencia y sanciones",
+    "gross": "Salario bruto",
+    "employeeSs": "Seguridad social (empleados)",
+    "employerSs": "Seguridad social (empresa)",
+    "advances": "Cuotas de anticipos",
+    "net": "Salario neto"
+  },
+  "formula": {
+    "title": "Cómo se calcula",
+    "gross": "Bruto = devengos − descuentos de asistencia − sanciones",
+    "ss": "Seguridad social sobre salario base + complementos + incentivos recurrentes",
+    "ssRates": "Cuota del empleado {{employee}} · cuota de la empresa {{employer}} (la de la empresa no se descuenta del salario).",
+    "net": "Neto = bruto − seguridad social del empleado − cuotas de anticipos",
+    "dayValue": "Valor del día = salario base ÷ {{divisor}} · valor de la hora = día ÷ {{hours}}"
+  },
+  "warnings": {
+    "title": "Lo que encontró el cálculo",
+    "none": "Calculada sin avisos (empleados: {{count}}).",
+    "count": "Empleados: {{count}}",
+    "blocks": "Impide el envío",
+    "NEGATIVE_NET_PAY": {
+      "short": "Neto negativo",
+      "long": "Los descuentos superan el salario. Corrige las sanciones o descuentos y vuelve a calcular: así no se puede enviar."
+    },
+    "MISSING_BANK_IBAN": {
+      "short": "Sin IBAN",
+      "long": "No hay cuenta bancaria (IBAN): no figurará en el archivo bancario y habrá que pagarle de otra forma."
+    },
+    "ADVANCE_PARTIALLY_DEDUCTED": {
+      "short": "Cuota descontada en parte",
+      "long": "El neto no alcanzó para toda la cuota del anticipo: se descontó lo disponible y el resto pasa al mes siguiente."
+    },
+    "PARTIAL_MONTH": {
+      "short": "Mes parcial",
+      "long": "Alta o baja durante el mes: el salario base y los complementos cuentan solo por los días trabajados."
+    },
+    "ZERO_BASE_SALARY": {
+      "short": "Salario cero",
+      "long": "El salario base es cero. Revisa el contrato."
+    }
+  },
+  "lines": {
+    "search": "Buscar por nombre o código",
+    "clear": "Borrar",
+    "employee": "Empleado",
+    "days": "Días a pagar",
+    "gross": "Bruto",
+    "employeeSs": "Seguridad social",
+    "advances": "Anticipos",
+    "net": "Neto",
+    "warnings": "Avisos",
+    "empty": "Ningún empleado coincide.",
+    "error": "No se pudieron cargar los empleados.",
+    "retry": "Reintentar",
+    "notCalculated": "Aún sin calcular",
+    "notCalculatedHint": "Calcula la nómina para ver el salario de cada empleado."
+  },
+  "line": {
+    "source": "Abrir",
+    "bank": "Se transfiere a",
+    "noIban": "Sin IBAN: añade los datos bancarios"
+  },
+  "breakdown": {
+    "net": "Salario neto",
+    "earnings": "Devengos",
+    "deductions": "Deducciones",
+    "totalEarnings": "Total devengado",
+    "totalDeductions": "Total deducido",
+    "company": "A cargo de la empresa",
+    "companyHint": "La cuota de seguridad social de la empresa: no se descuenta del salario.",
+    "days": "días: {{count}}",
+    "payableDays": "Días a pagar",
+    "dayValue": "Valor del día",
+    "hourValue": "Valor de la hora",
+    "ssBase": "Base de cotización"
+  },
+  "components": {
+    "base_salary": "Salario base",
+    "allowance": "Complemento",
+    "overtime": "Horas extra",
+    "bonus": "Incentivo",
+    "recurring_bonus": "Incentivo mensual",
+    "attendance_deduction": "Descuento por asistencia",
+    "penalty": "Sanción",
+    "social_security_employee": "Seguridad social (empleado)",
+    "social_security_employer": "Seguridad social (empresa)",
+    "advance_installment": "Cuota de anticipo"
+  },
+  "decide": {
+    "calculate": "Calcular",
+    "recalculate": "Volver a calcular",
+    "calculated": "Calculada: {{count}} empleados.",
+    "calculatedWithWarnings": "Calculada: {{count}} empleados, con {{warnings}} avisos para revisar.",
+    "submit": "Enviar a aprobación",
+    "submitTitle": "¿Enviar {{month}} a aprobación?",
+    "submitDescription": "Empleados: {{count}} · neto {{net}}. Contabilidad (no tú) la aprueba o la devuelve.",
+    "submitConfirm": "Enviar",
+    "submitDone": "{{month}} enviada a aprobación.",
+    "approve": "Aprobar y contabilizar",
+    "approveTitle": "¿Aprobar la nómina de {{month}}?",
+    "approveDescription": "Empleados: {{count}} · neto {{net}}.",
+    "approveConfirm": "Aprobar y contabilizar",
+    "approveDone": "Nómina de {{month}} aprobada y contabilizada.",
+    "lockTitle": "Es definitivo",
+    "lockDescription": "Se contabiliza un asiento, las cuotas de anticipos quedan pagadas, los recibos se publican y se habilita el archivo bancario. Después ya no se puede modificar ni cancelar.",
+    "reject": "Devolver",
+    "rejectTitle": "¿Devolver {{month}}?",
+    "rejectDescription": "Vuelve a borrador con tu motivo para corregirla y recalcularla.",
+    "rejected": "{{month}} devuelta.",
+    "cancel": "Cancelar nómina",
+    "cancelTitle": "¿Cancelar la nómina de {{month}}?",
+    "cancelDescription": "No se ha pagado nada. Después se podrá crear otra nómina para el mes.",
+    "cancelConfirm": "Cancelar nómina",
+    "cancelDone": "Nómina de {{month}} cancelada.",
+    "back": "Volver",
+    "close": "Cerrar"
+  },
+  "problems": {
+    "open": "Abrir",
+    "sheetStatus": {
+      "missing": "Sin hoja",
+      "draft": "Borrador",
+      "manager_approved": "Pendiente de RR. HH.",
+      "approved": "Aprobada"
+    },
+    "ATTENDANCE_NOT_APPROVED": {
+      "title": "Hay hojas mensuales sin aprobar",
+      "hint": "RR. HH. debe aprobar la hoja mensual de cada empleado antes de la nómina. Faltan estas:",
+      "fix": "Ir a las hojas mensuales"
+    },
+    "NEGATIVE_NET_PAY": {
+      "title": "Algunos netos son negativos",
+      "hint": "Corrige sus sanciones o descuentos, vuelve a calcular y envíala.",
+      "fix": ""
+    },
+    "STATUTORY_CONFIG_MISSING": {
+      "title": "No hay tipo de seguridad social",
+      "hint": "Añade primero el tipo vigente para este mes.",
+      "fix": "Tipos de seguridad social"
+    },
+    "HEAD_OFFICE_NOT_FOUND": {
+      "title": "No hay sede central",
+      "hint": "La nómina se hace desde la sede central. Marca una sucursal como sede central.",
+      "fix": "Sucursales"
+    },
+    "ACCOUNT_MAPPING_MISSING": {
+      "title": "Las cuentas de nómina no están vinculadas",
+      "hint": "Vincula las cuentas de nómina en contabilidad antes de aprobar. Falta: {{key}}",
+      "fix": "Vinculación de cuentas"
+    },
+    "PERIOD_CLOSED": {
+      "title": "El periodo contable está cerrado",
+      "hint": "El asiento lleva la fecha del último día del mes. Reabre ese periodo o consulta a contabilidad.",
+      "fix": "Periodos contables"
+    },
+    "FISCAL_YEAR_NOT_CONFIGURED": {
+      "title": "El ejercicio no está configurado",
+      "hint": "Configura el ejercicio en contabilidad antes de aprobar.",
+      "fix": "Periodos contables"
+    }
+  },
+  "bank": {
+    "title": "Archivo de transferencias",
+    "description": "Un archivo CSV para subir al banco: una fila por empleado con IBAN y su neto. Se abre en Excel conservando el árabe.",
+    "download": "Descargar archivo",
+    "included": "Empleados en el archivo",
+    "total": "Total a transferir",
+    "exceptions": "Fuera del archivo",
+    "filename": "Nombre del archivo:",
+    "exceptionsTitle": "Pagar de otra forma",
+    "exceptionsHint": "Estos empleados no tienen IBAN, así que no figuran en el archivo. Págales en efectivo o con cheque, o añade sus datos bancarios para el próximo mes.",
+    "fixIban": "Añadir datos bancarios",
+    "error": "No se pudo cargar el resumen del archivo bancario.",
+    "retry": "Reintentar"
+  },
+  "settings": {
+    "title": "Ajustes de nómina",
+    "description": "Cómo se valoran el día y la hora y cómo se calcula la indemnización por fin de servicio.",
+    "readOnly": "Puedes ver estos ajustes; para cambiarlos necesitas el permiso de ajustes de nómina.",
+    "save": "Guardar cambios",
+    "saved": "Ajustes de nómina guardados.",
+    "day": {
+      "title": "Valor del día y de la hora",
+      "description": "Se usa para ausencias, permisos no retribuidos, sanciones en días y horas extra.",
+      "divisor": "Días del mes",
+      "divisorHint": "Valor del día = salario base ÷ este número (1–31).",
+      "hours": "Horas del día",
+      "hoursHint": "Valor de la hora = valor del día ÷ este número (1–24).",
+      "example": "Ejemplo: con un salario de {{salary}}, un día vale {{day}} y una hora {{hour}}."
+    },
+    "eos": {
+      "title": "Indemnización por fin de servicio",
+      "description": "Lo que corresponde al empleado cuando termina su servicio. Se muestra en su ficha; no se paga ni se contabiliza nada automáticamente.",
+      "basis": "Se calcula sobre",
+      "bases": {
+        "base_salary": "Salario base",
+        "base_salaryHint": "Los complementos no cuentan.",
+        "base_plus_allowances": "Base + complementos",
+        "base_plus_allowancesHint": "Se suman los complementos del último contrato."
+      },
+      "daysPerYear": "Días por año de servicio",
+      "daysPerYearHint": "Cuántos días de salario genera cada año (0–365).",
+      "minMonths": "Antigüedad mínima (meses)",
+      "minMonthsHint": "Por debajo no corresponde nada (0–600).",
+      "prorate": "Contar la parte del año",
+      "prorateHint": "Activado: 2 años y 6 meses cuentan como 2,5 años. Desactivado: solo cuentan los años completos.",
+      "exampleTitle": "Ejemplo",
+      "exampleEmployee": "Un empleado con salario base de {{salary}} y complementos de {{allowances}}, tras 2 años y 6 meses:",
+      "exampleResult": "{{basis}} ÷ {{divisor}} × {{days}} días × {{years}} años = {{amount}}",
+      "exampleNotEntitled": "No corresponde nada: la antigüedad no llega al mínimo de {{months}} meses.",
+      "calcOnly": "Solo es un cálculo: el pago se hace fuera de la nómina."
+    }
+  },
+  "ss": {
+    "title": "Tipos de seguridad social",
+    "description": "La cuota del empleado y la de la empresa, en porcentaje. Cada nómina usa el tipo vigente el último día del mes.",
+    "add": "Nuevo tipo",
+    "addTitle": "Nuevo tipo de seguridad social",
+    "addDescription": "Se aplica desde su fecha. Los meses anteriores conservan su tipo.",
+    "addSubmit": "Añadir tipo",
+    "added": "Tipo de seguridad social añadido.",
+    "effectiveFrom": "Vigente desde",
+    "effectiveFromHint": "Solo puede empezar un tipo en cada fecha.",
+    "employeeRate": "Cuota del empleado (%)",
+    "employerRate": "Cuota de la empresa (%)",
+    "notes": "Notas",
+    "example": "Sobre una base de {{base}}: el empleado paga {{employee}} y la empresa {{employer}}.",
+    "baseHint": "La base es el salario base + complementos + incentivos mensuales recurrentes.",
+    "noEdit": "Los tipos nunca se editan ni se borran. Para cambiarlo, añade uno nuevo desde la fecha del cambio.",
+    "current": "Vigente desde el {{date}}",
+    "none": "Aún no hay tipo de seguridad social",
+    "noneHint": "Sin él no se puede calcular la nómina. Añade el tipo vigente.",
+    "history": "Todos los tipos",
+    "historyEmpty": "Aún no hay tipos.",
+    "from": "Desde el {{date}}",
+    "inForce": "Vigente",
+    "error": "No se pudieron cargar los tipos.",
+    "retry": "Reintentar"
+  },
+  "eos": {
+    "asOf": "A fecha de",
+    "asOfHint": "Vacío: la fecha de fin de servicio, o hoy.",
+    "settings": "Ajustes de fin de servicio",
+    "owed": "Le corresponden {{amount}} a fecha de {{date}}",
+    "notOwed": "Aún no le corresponde nada",
+    "notOwedHint": "El mínimo son {{count}} meses de servicio; este empleado tiene {{months}}.",
+    "calcOnly": "Solo es un cálculo: desde aquí no se paga ni se contabiliza nada.",
+    "service": "Antigüedad",
+    "serviceValue": "{{years}} años ({{months}} meses · {{days}} días)",
+    "basis": {
+      "base_salary": "Base: salario base",
+      "base_plus_allowances": "Base: base + complementos"
+    },
+    "counted": "Años computados",
+    "amount": "Importe que corresponde",
+    "howTitle": "Cómo se calculó",
+    "dates": "Servicio",
+    "datesValue": "Del {{from}} al {{to}}",
+    "salaryParts": "Salario",
+    "salaryPartsValue": "Base {{base}} · complementos {{allowances}}",
+    "formula": "Cálculo",
+    "formulaValue": "Valor del día {{day}} × {{days}} días × {{years}} años = {{amount}}",
+    "rules": "Reglas",
+    "rulesProrate": "La parte del año cuenta en proporción · antigüedad mínima {{count}} meses.",
+    "rulesWhole": "Solo cuentan los años completos · antigüedad mínima {{count}} meses.",
+    "error": "No se pudo calcular la indemnización.",
+    "retry": "Reintentar"
+  },
+  "mine": {
+    "year": "Año",
+    "gross": "Bruto {{gross}}",
+    "empty": "No hay recibos en {{year}}",
+    "emptyHint": "El recibo aparece aquí cuando se aprueba la nómina del mes.",
+    "notLinked": "Tu cuenta no está vinculada a una ficha de empleado",
+    "notLinkedHint": "Pide a RR. HH. que la vinculen para ver tus recibos.",
+    "error": "No se pudieron cargar tus recibos.",
+    "retry": "Reintentar",
+    "slipTitle": "Recibo de {{month}}",
+    "slipDescription": "Todo lo que cobraste este mes y cada deducción.",
+    "close": "Cerrar"
+  },
+  "form": {
+    "required": "Obligatorio.",
+    "dayDivisorRange": "Introduce un número entero del 1 al 31.",
+    "hoursRange": "Introduce un número del 1 al 24 (hasta 2 decimales).",
+    "daysPerYearRange": "Introduce un número del 0 al 365 (hasta 2 decimales).",
+    "minMonthsRange": "Introduce un número entero del 0 al 600.",
+    "rateRange": "Introduce un porcentaje del 0 al 100 (hasta 4 decimales).",
+    "periodRequired": "Elige el mes.",
+    "tooLong": "Demasiado largo."
+  }
+}

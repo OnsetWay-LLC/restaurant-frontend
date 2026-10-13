@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Pronto habrá más solicitudes",
-      "description": "Aquí aparecerán las nóminas y las evaluaciones de desempeño."
+      "description": "Aquí aparecerán las evaluaciones de desempeño."
     }
   },
   "loadError": "No se pudo cargar tu asistencia.",
@@ -82,6 +82,11 @@
       "nav": "Anticipos",
       "title": "Mis anticipos",
       "description": "Solicita un anticipo de salario y síguelo hasta que esté devuelto."
+    },
+    "payslips": {
+      "nav": "Nóminas",
+      "title": "Mis nóminas",
+      "description": "Tus recibos mensuales: todo lo devengado y cada deducción."
     }
   },
   "home": {
@@ -126,6 +131,12 @@
     },
     "shift": {
       "title": "Turno actual"
+    },
+    "payslip": {
+      "title": "Mi último salario",
+      "empty": "Aún no hay recibos.",
+      "error": "No se pudieron cargar tus recibos.",
+      "net": "Salario neto"
     }
   }
 }

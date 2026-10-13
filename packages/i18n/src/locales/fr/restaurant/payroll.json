@@ -1,0 +1,377 @@
+{
+  "statuses": {
+    "draft": "Brouillon",
+    "pending_approval": "En attente de validation",
+    "posted": "Validée 🔒",
+    "cancelled": "Annulée"
+  },
+  "stages": {
+    "created": "Créée",
+    "calculated": "Calculée",
+    "submitted": "Soumise",
+    "posted": "Validée"
+  },
+  "guide": {
+    "step": "Étape {{number}}",
+    "attendance": "Clôturer les présences",
+    "attendanceHint": "Absences, retards, sorties et corrections",
+    "sheets": "Valider les fiches mensuelles",
+    "sheetsHint": "Responsable d’établissement puis RH, pour chaque établissement",
+    "run": "Préparer la paie",
+    "runHint": "Créer le mois, calculer, vérifier, soumettre",
+    "approve": "Validation par le comptable",
+    "approveHint": "Écriture comptable et fichier bancaire",
+    "payslips": "Bulletins pour les salariés",
+    "payslipsHint": "Dans « Mon compte » › Bulletins"
+  },
+  "list": {
+    "title": "Paie",
+    "description": "Une paie par mois pour tous les établissements : calculée à partir des fiches mensuelles validées, validée par le comptable, puis versée via le fichier bancaire.",
+    "new": "Nouvelle paie",
+    "statusLabel": "Statut de la paie",
+    "all": "Toutes",
+    "year": "Année",
+    "employees": "Salariés",
+    "empty": "Aucune paie en {{year}}",
+    "emptyHint": "Commencez par « Nouvelle paie » une fois les fiches du mois validées.",
+    "notCalculated": "Pas encore calculée",
+    "returned": "Renvoyée : {{reason}}"
+  },
+  "create": {
+    "title": "Nouvelle paie",
+    "description": "Crée la paie du mois en brouillon. Rien n’est versé avant la validation du comptable.",
+    "period": "Mois",
+    "periodHint": "En général le mois précédent, une fois ses fiches de présence validées.",
+    "submit": "Créer la paie",
+    "done": "Paie de {{month}} créée en brouillon.",
+    "exists": "{{month}} a déjà une paie",
+    "openExisting": "L’ouvrir",
+    "allBranches": "Une seule paie pour tous les établissements",
+    "allBranchesHint": "Elle est créée au siège et inclut toutes les personnes ayant travaillé dans le mois, quel que soit l’établissement."
+  },
+  "detail": {
+    "back": "Paie",
+    "tabsLabel": "Sections de la paie",
+    "title": "Paie de {{month}}",
+    "subtitle": "Salariés : {{count}}",
+    "tabs": {
+      "summary": "Synthèse",
+      "employees": "Salariés",
+      "bank": "Fichier bancaire"
+    },
+    "path": "Circuit de validation",
+    "returned": "Le comptable a renvoyé cette paie",
+    "calculateFirst": "Calculez la paie",
+    "calculateFirstHint": "Le calcul établit chaque salaire à partir de la fiche mensuelle validée, du contrat, des primes et sanctions validées et des échéances d’avances. Vous pouvez recalculer autant de fois que nécessaire avant de soumettre.",
+    "waitingApproval": "En attente de la validation du comptable",
+    "ownSubmission": "Vous avez soumis cette paie : une autre personne doit la valider",
+    "waitingApprovalHint": "La validation passe l’écriture comptable, prélève les échéances d’avances, publie les bulletins et ouvre le fichier bancaire. Elle peut aussi être renvoyée avec un motif.",
+    "posted": "La paie de {{month}} est validée et verrouillée",
+    "postedHint": "Elle ne peut plus être modifiée ni annulée.",
+    "openEntry": "Ouvrir l’écriture comptable",
+    "cancelled": "Cette paie a été annulée. Une nouvelle peut être créée pour le même mois."
+  },
+  "path": {
+    "created": "Créée",
+    "calculated": "Dernier calcul",
+    "submitted": "Soumise à validation",
+    "returned": "Renvoyée",
+    "approved": "Validée et comptabilisée",
+    "cancelled": "Annulée"
+  },
+  "totals": {
+    "title": "Totaux du mois",
+    "employees": "Salariés",
+    "earnings": "Gains",
+    "deductions": "Retenues de présence et sanctions",
+    "gross": "Salaire brut",
+    "employeeSs": "Sécurité sociale (salariés)",
+    "employerSs": "Sécurité sociale (employeur)",
+    "advances": "Échéances d’avances",
+    "net": "Salaire net"
+  },
+  "formula": {
+    "title": "Comment c’est calculé",
+    "gross": "Brut = gains − retenues de présence − sanctions",
+    "ss": "Sécurité sociale sur base + indemnités + primes mensuelles récurrentes",
+    "ssRates": "Part salariale {{employee}} · part patronale {{employer}} (la part patronale n’est pas prélevée sur les salaires).",
+    "net": "Net = brut − part salariale − échéances d’avances",
+    "dayValue": "Valeur du jour = salaire de base ÷ {{divisor}} · valeur de l’heure = jour ÷ {{hours}}"
+  },
+  "warnings": {
+    "title": "Ce que le calcul a relevé",
+    "none": "Calculée sans alerte (salariés : {{count}}).",
+    "count": "Salariés : {{count}}",
+    "blocks": "Bloque la soumission",
+    "NEGATIVE_NET_PAY": {
+      "short": "Net négatif",
+      "long": "Les retenues dépassent le salaire. Corrigez les sanctions ou retenues puis recalculez : la paie ne peut pas être soumise ainsi."
+    },
+    "MISSING_BANK_IBAN": {
+      "short": "Pas d’IBAN",
+      "long": "Aucun compte bancaire (IBAN) : la personne n’apparaîtra pas dans le fichier bancaire et devra être payée autrement."
+    },
+    "ADVANCE_PARTIALLY_DEDUCTED": {
+      "short": "Échéance prélevée en partie",
+      "long": "Le net ne suffisait pas pour toute l’échéance : le disponible a été prélevé, le reste passe au mois suivant."
+    },
+    "PARTIAL_MONTH": {
+      "short": "Mois incomplet",
+      "long": "Entrée ou sortie en cours de mois : la base et les indemnités ne comptent que pour les jours de présence."
+    },
+    "ZERO_BASE_SALARY": {
+      "short": "Salaire nul",
+      "long": "Le salaire de base est nul. Vérifiez le contrat."
+    }
+  },
+  "lines": {
+    "search": "Rechercher par nom ou matricule",
+    "clear": "Effacer",
+    "employee": "Salarié",
+    "days": "Jours payés",
+    "gross": "Brut",
+    "employeeSs": "Sécurité sociale",
+    "advances": "Avances",
+    "net": "Net",
+    "warnings": "Alertes",
+    "empty": "Aucun salarié ne correspond.",
+    "error": "Impossible de charger les salariés.",
+    "retry": "Réessayer",
+    "notCalculated": "Pas encore calculée",
+    "notCalculatedHint": "Calculez la paie pour voir le salaire de chacun."
+  },
+  "line": {
+    "source": "Ouvrir",
+    "bank": "Versé sur",
+    "noIban": "Pas d’IBAN : ajoutez les coordonnées bancaires"
+  },
+  "breakdown": {
+    "net": "Salaire net",
+    "earnings": "Gains",
+    "deductions": "Retenues",
+    "totalEarnings": "Total des gains",
+    "totalDeductions": "Total des retenues",
+    "company": "Payé par l’employeur",
+    "companyHint": "La part patronale de sécurité sociale, non prélevée sur le salaire.",
+    "days": "jours : {{count}}",
+    "payableDays": "Jours payés",
+    "dayValue": "Valeur du jour",
+    "hourValue": "Valeur de l’heure",
+    "ssBase": "Assiette de cotisation"
+  },
+  "components": {
+    "base_salary": "Salaire de base",
+    "allowance": "Indemnité",
+    "overtime": "Heures supplémentaires",
+    "bonus": "Prime",
+    "recurring_bonus": "Prime mensuelle",
+    "attendance_deduction": "Retenue de présence",
+    "penalty": "Sanction",
+    "social_security_employee": "Sécurité sociale (part salariale)",
+    "social_security_employer": "Sécurité sociale (part patronale)",
+    "advance_installment": "Échéance d’avance"
+  },
+  "decide": {
+    "calculate": "Calculer",
+    "recalculate": "Recalculer",
+    "calculated": "Calculée : {{count}} salariés.",
+    "calculatedWithWarnings": "Calculée : {{count}} salariés, {{warnings}} alertes à vérifier.",
+    "submit": "Soumettre à validation",
+    "submitTitle": "Soumettre {{month}} à validation ?",
+    "submitDescription": "Salariés : {{count}} · net {{net}}. Le comptable (pas vous) la valide ou la renvoie.",
+    "submitConfirm": "Soumettre",
+    "submitDone": "{{month}} soumise à validation.",
+    "approve": "Valider et comptabiliser",
+    "approveTitle": "Valider la paie de {{month}} ?",
+    "approveDescription": "Salariés : {{count}} · net {{net}}.",
+    "approveConfirm": "Valider et comptabiliser",
+    "approveDone": "Paie de {{month}} validée et comptabilisée.",
+    "lockTitle": "C’est définitif",
+    "lockDescription": "Une écriture comptable est passée, les échéances d’avances sont soldées, les bulletins sont publiés et le fichier bancaire s’ouvre. La paie ne peut plus être modifiée ni annulée ensuite.",
+    "reject": "Renvoyer",
+    "rejectTitle": "Renvoyer {{month}} ?",
+    "rejectDescription": "Elle repasse en brouillon avec votre motif, pour être corrigée et recalculée.",
+    "rejected": "{{month}} renvoyée.",
+    "cancel": "Annuler la paie",
+    "cancelTitle": "Annuler la paie de {{month}} ?",
+    "cancelDescription": "Rien n’a été versé. Une nouvelle paie pourra être créée pour ce mois.",
+    "cancelConfirm": "Annuler la paie",
+    "cancelDone": "Paie de {{month}} annulée.",
+    "back": "Retour",
+    "close": "Fermer"
+  },
+  "problems": {
+    "open": "Ouvrir",
+    "sheetStatus": {
+      "missing": "Pas de fiche",
+      "draft": "Brouillon",
+      "manager_approved": "En attente des RH",
+      "approved": "Validée"
+    },
+    "ATTENDANCE_NOT_APPROVED": {
+      "title": "Des fiches mensuelles ne sont pas validées",
+      "hint": "Les RH doivent valider la fiche mensuelle de chaque salarié avant la paie. Il manque :",
+      "fix": "Aller aux fiches mensuelles"
+    },
+    "NEGATIVE_NET_PAY": {
+      "title": "Certains nets sont négatifs",
+      "hint": "Corrigez leurs sanctions ou retenues, recalculez puis soumettez.",
+      "fix": ""
+    },
+    "STATUTORY_CONFIG_MISSING": {
+      "title": "Aucun taux de sécurité sociale",
+      "hint": "Ajoutez d’abord le taux en vigueur pour ce mois.",
+      "fix": "Taux de sécurité sociale"
+    },
+    "HEAD_OFFICE_NOT_FOUND": {
+      "title": "Pas de siège",
+      "hint": "La paie se fait depuis le siège. Désignez un établissement comme siège.",
+      "fix": "Établissements"
+    },
+    "ACCOUNT_MAPPING_MISSING": {
+      "title": "Les comptes de paie ne sont pas liés",
+      "hint": "Liez les comptes de paie en comptabilité avant de valider. Manquant : {{key}}",
+      "fix": "Correspondance des comptes"
+    },
+    "PERIOD_CLOSED": {
+      "title": "La période comptable est clôturée",
+      "hint": "L’écriture est datée du dernier jour du mois. Rouvrez cette période ou voyez avec le comptable.",
+      "fix": "Périodes comptables"
+    },
+    "FISCAL_YEAR_NOT_CONFIGURED": {
+      "title": "L’exercice n’est pas paramétré",
+      "hint": "Paramétrez l’exercice en comptabilité avant de valider.",
+      "fix": "Périodes comptables"
+    }
+  },
+  "bank": {
+    "title": "Fichier de virements",
+    "description": "Un fichier CSV à déposer à la banque : une ligne par salarié avec IBAN et son net. Il s’ouvre dans Excel en conservant l’arabe.",
+    "download": "Télécharger le fichier",
+    "included": "Salariés dans le fichier",
+    "total": "Total à virer",
+    "exceptions": "Hors fichier",
+    "filename": "Nom du fichier :",
+    "exceptionsTitle": "À payer autrement",
+    "exceptionsHint": "Ces salariés n’ont pas d’IBAN et ne figurent donc pas dans le fichier. Payez-les en espèces ou par chèque, ou ajoutez leurs coordonnées bancaires pour le mois prochain.",
+    "fixIban": "Ajouter les coordonnées",
+    "error": "Impossible de charger le résumé du fichier bancaire.",
+    "retry": "Réessayer"
+  },
+  "settings": {
+    "title": "Paramètres de paie",
+    "description": "Comment sont valorisés le jour et l’heure, et comment se calcule l’indemnité de fin de service.",
+    "readOnly": "Vous pouvez consulter ces paramètres ; les modifier nécessite l’autorisation des paramètres de paie.",
+    "save": "Enregistrer",
+    "saved": "Paramètres de paie enregistrés.",
+    "day": {
+      "title": "Valeur du jour et de l’heure",
+      "description": "Utilisée pour les absences, congés sans solde, sanctions en jours et heures supplémentaires.",
+      "divisor": "Jours dans un mois",
+      "divisorHint": "Valeur du jour = salaire de base ÷ ce nombre (1–31).",
+      "hours": "Heures dans une journée",
+      "hoursHint": "Valeur de l’heure = valeur du jour ÷ ce nombre (1–24).",
+      "example": "Exemple : pour un salaire de {{salary}}, un jour vaut {{day}} et une heure {{hour}}."
+    },
+    "eos": {
+      "title": "Indemnité de fin de service",
+      "description": "Ce qui est dû au salarié à la fin de son contrat. Affichée sur sa fiche ; rien n’est versé ni comptabilisé automatiquement.",
+      "basis": "Calculée sur",
+      "bases": {
+        "base_salary": "Salaire de base",
+        "base_salaryHint": "Les indemnités ne comptent pas.",
+        "base_plus_allowances": "Base + indemnités",
+        "base_plus_allowancesHint": "Les indemnités du dernier contrat sont ajoutées."
+      },
+      "daysPerYear": "Jours par année de service",
+      "daysPerYearHint": "Combien de jours de salaire chaque année ouvre (0–365).",
+      "minMonths": "Ancienneté minimale (mois)",
+      "minMonthsHint": "En dessous, rien n’est dû (0–600).",
+      "prorate": "Compter l’année entamée",
+      "prorateHint": "Activé : 2 ans et 6 mois comptent pour 2,5 ans. Désactivé : seules les années complètes comptent.",
+      "exampleTitle": "Exemple",
+      "exampleEmployee": "Un salarié avec un salaire de base de {{salary}} et {{allowances}} d’indemnités, après 2 ans et 6 mois :",
+      "exampleResult": "{{basis}} ÷ {{divisor}} × {{days}} jours × {{years}} ans = {{amount}}",
+      "exampleNotEntitled": "Rien n’est dû : l’ancienneté est inférieure au minimum de {{months}} mois.",
+      "calcOnly": "Simple calcul : le versement se fait hors paie."
+    }
+  },
+  "ss": {
+    "title": "Taux de sécurité sociale",
+    "description": "La part salariale et la part patronale, en pourcentage. La paie applique le taux en vigueur le dernier jour du mois.",
+    "add": "Nouveau taux",
+    "addTitle": "Nouveau taux de sécurité sociale",
+    "addDescription": "Il s’applique à partir de sa date. Les mois précédents gardent leur taux.",
+    "addSubmit": "Ajouter le taux",
+    "added": "Taux de sécurité sociale ajouté.",
+    "effectiveFrom": "En vigueur à partir du",
+    "effectiveFromHint": "Un seul taux peut commencer à une date donnée.",
+    "employeeRate": "Part salariale (%)",
+    "employerRate": "Part patronale (%)",
+    "notes": "Notes",
+    "example": "Sur une base de {{base}} : le salarié paie {{employee}}, l’employeur {{employer}}.",
+    "baseHint": "La base est le salaire de base + indemnités + primes mensuelles récurrentes.",
+    "noEdit": "Les taux ne sont jamais modifiés ni supprimés. Pour changer de taux, ajoutez-en un nouveau à la date du changement.",
+    "current": "En vigueur depuis le {{date}}",
+    "none": "Aucun taux de sécurité sociale",
+    "noneHint": "Sans taux, la paie ne peut pas être calculée. Ajoutez le taux en vigueur.",
+    "history": "Tous les taux",
+    "historyEmpty": "Aucun taux pour l’instant.",
+    "from": "À partir du {{date}}",
+    "inForce": "En vigueur",
+    "error": "Impossible de charger les taux.",
+    "retry": "Réessayer"
+  },
+  "eos": {
+    "asOf": "À la date du",
+    "asOfHint": "Vide : la date de fin de service, ou aujourd’hui.",
+    "settings": "Paramètres de fin de service",
+    "owed": "{{amount}} dus au {{date}}",
+    "notOwed": "Rien n’est encore dû",
+    "notOwedHint": "Le minimum est de {{count}} mois d’ancienneté ; ce salarié en a {{months}}.",
+    "calcOnly": "Simple calcul : rien n’est versé ni comptabilisé d’ici.",
+    "service": "Ancienneté",
+    "serviceValue": "{{years}} ans ({{months}} mois · {{days}} jours)",
+    "basis": {
+      "base_salary": "Base : salaire de base",
+      "base_plus_allowances": "Base : base + indemnités"
+    },
+    "counted": "Années retenues",
+    "amount": "Montant dû",
+    "howTitle": "Détail du calcul",
+    "dates": "Service",
+    "datesValue": "Du {{from}} au {{to}}",
+    "salaryParts": "Salaire",
+    "salaryPartsValue": "Base {{base}} · indemnités {{allowances}}",
+    "formula": "Calcul",
+    "formulaValue": "Valeur du jour {{day}} × {{days}} jours × {{years}} ans = {{amount}}",
+    "rules": "Règles",
+    "rulesProrate": "L’année entamée compte au prorata · ancienneté minimale {{count}} mois.",
+    "rulesWhole": "Seules les années complètes comptent · ancienneté minimale {{count}} mois.",
+    "error": "Impossible de calculer l’indemnité de fin de service.",
+    "retry": "Réessayer"
+  },
+  "mine": {
+    "year": "Année",
+    "gross": "Brut {{gross}}",
+    "empty": "Aucun bulletin en {{year}}",
+    "emptyHint": "Le bulletin apparaît ici dès que la paie du mois est validée.",
+    "notLinked": "Votre compte n’est lié à aucune fiche salarié",
+    "notLinkedHint": "Demandez aux RH de le lier pour voir vos bulletins.",
+    "error": "Impossible de charger vos bulletins.",
+    "retry": "Réessayer",
+    "slipTitle": "Bulletin de {{month}}",
+    "slipDescription": "Tout ce que vous avez gagné ce mois-ci et chaque retenue.",
+    "close": "Fermer"
+  },
+  "form": {
+    "required": "Obligatoire.",
+    "dayDivisorRange": "Saisissez un nombre entier de 1 à 31.",
+    "hoursRange": "Saisissez un nombre de 1 à 24 (2 décimales max.).",
+    "daysPerYearRange": "Saisissez un nombre de 0 à 365 (2 décimales max.).",
+    "minMonthsRange": "Saisissez un nombre entier de 0 à 600.",
+    "rateRange": "Saisissez un pourcentage de 0 à 100 (4 décimales max.).",
+    "periodRequired": "Choisissez le mois.",
+    "tooLong": "Trop long."
+  }
+}

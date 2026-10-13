@@ -390,6 +390,19 @@
     "INVALID_ADVANCE_STATUS": "This advance has already moved on. Refresh to see its status.",
     "ADVANCE_NOT_FOUND": "This advance no longer exists.",
     "CANNOT_CANCEL": "You can't cancel this advance.",
-    "SHIFT_ASSIGNMENT_NOT_FOUND": "That shift no longer exists — it may have been changed or removed."
+    "SHIFT_ASSIGNMENT_NOT_FOUND": "That shift no longer exists — it may have been changed or removed.",
+    "PAYROLL_RUN_EXISTS": "This month already has a payroll run.",
+    "HEAD_OFFICE_NOT_FOUND": "There is no head office branch to run payroll from.",
+    "STATUTORY_CONFIG_MISSING": "There is no social security rate in force for this month.",
+    "ATTENDANCE_NOT_APPROVED": "Some employees' monthly sheets aren't approved yet.",
+    "PAYROLL_NOT_CALCULATED": "Calculate the payroll before submitting it.",
+    "NEGATIVE_NET_PAY": "Some employees' net pay is below zero.",
+    "INVALID_PAYROLL_STATUS": "This can't be done at the run's current status. Refresh the page.",
+    "CANNOT_APPROVE_OWN_SUBMISSION": "You submitted this payroll, so someone else must approve it.",
+    "PAYROLL_NOT_APPROVED": "The bank file is available after the payroll is approved.",
+    "PAYROLL_RUN_NOT_FOUND": "This payroll run doesn't exist.",
+    "EFFECTIVE_DATE_EXISTS": "A rate already starts on this date.",
+    "INVALID_END_DATE": "The date is before the employee was hired.",
+    "EMPLOYEE_PROFILE_NOT_FOUND": "Your account isn't linked to an employee file."
   }
 }

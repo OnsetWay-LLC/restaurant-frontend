@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "More requests are on the way",
-      "description": "Payslips and performance reviews will show up here."
+      "description": "Performance reviews will show up here."
     }
   },
   "loadError": "Your attendance couldn't be loaded.",
@@ -82,6 +82,11 @@
       "nav": "Advances",
       "title": "My advances",
       "description": "Ask for a salary advance and follow it until it's paid back."
+    },
+    "payslips": {
+      "nav": "Payslips",
+      "title": "My payslips",
+      "description": "Your monthly payslips: everything earned and every deduction."
     }
   },
   "home": {
@@ -126,6 +131,12 @@
     },
     "shift": {
       "title": "Current shift"
+    },
+    "payslip": {
+      "title": "My latest salary",
+      "empty": "No payslip yet.",
+      "error": "Your payslips couldn't be loaded.",
+      "net": "Net pay"
     }
   }
 }

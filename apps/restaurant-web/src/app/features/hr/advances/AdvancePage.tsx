@@ -46,6 +46,7 @@ import {
   formatAdvanceAmount,
   InstallmentsTable,
   monthText,
+  PAY,
   planText,
   RepaymentProgress,
   useAdvance,
@@ -95,6 +96,41 @@ function EntryLink({
       className="inline-flex items-center gap-1 type-caption font-semibold text-brand-primary hover:underline"
     >
       {t("detail.openEntry")}
+      <ArrowUpRight
+        aria-hidden="true"
+        className="size-3.5 rtl:-scale-x-100"
+      />
+    </Link>
+  );
+}
+
+/*
+ * The payroll run that deducted an
+ * installment, when you may open runs.
+ */
+function RunLink({
+  id,
+}: {
+  id: string | null;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/advances",
+    );
+
+  const canView =
+    useCan(PAY.view);
+
+  if (!id || !canView) return null;
+
+  return (
+    <Link
+      to={`/hr/payroll/${id}`}
+      className="inline-flex items-center gap-1 type-caption font-semibold text-brand-primary hover:underline"
+    >
+      {t("detail.openRun")}
       <ArrowUpRight
         aria-hidden="true"
         className="size-3.5 rtl:-scale-x-100"
@@ -382,7 +418,10 @@ export function AdvancePage() {
                           {t("detail.firstDue", { month: monthText(advance.firstDueMonth, locale) })}
                         </p>
                       )}
-                      <InstallmentsTable lines={advance.lines} />
+                      <InstallmentsTable
+                        lines={advance.lines}
+                        renderRun={(id) => <RunLink id={id} />}
+                      />
                       <p className="type-caption text-fg-muted">{t("detail.payrollNote")}</p>
                     </div>
                   ),
@@ -423,6 +462,7 @@ export function AdvancePage() {
                                 <span>{when(tx.at)}</span>
                                 {tx.reference && <span dir="auto">{tx.reference}</span>}
                                 <EntryLink id={tx.journalEntryId} />
+                                <RunLink id={tx.payrollRunId} />
                               </p>
                             </div>
                             <span className="font-bold tabular-nums text-success">{money(tx.amount)}</span>

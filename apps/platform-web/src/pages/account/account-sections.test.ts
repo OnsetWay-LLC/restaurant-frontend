@@ -19,8 +19,9 @@ describe("«My account» sections", () => {
   it("a section with a permission needs it", () => {
     expect(visibleSections("linked", new Set(["hr.advance.create"]))).toContain("advances");
     expect(visibleSections("linked", new Set())).not.toContain("advances");
-    expect(visibleSections("linked", new Set())).toEqual(["home", "schedule", "attendance", "requests", "security"]);
+    expect(visibleSections("linked", new Set())).toEqual(["home", "schedule", "attendance", "requests", "payslips", "security"]);
     expect(sectionFromPath("/account/advances")).toBe("advances");
+    expect(sectionFromPath("/account/payslips")).toBe("payslips");
   });
 
   it("anyone else sees Home and Security only", () => {

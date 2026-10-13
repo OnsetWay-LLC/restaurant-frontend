@@ -1,0 +1,377 @@
+{
+  "statuses": {
+    "draft": "Draft",
+    "pending_approval": "Waiting for approval",
+    "posted": "Approved 🔒",
+    "cancelled": "Cancelled"
+  },
+  "stages": {
+    "created": "Created",
+    "calculated": "Calculated",
+    "submitted": "Submitted",
+    "posted": "Approved"
+  },
+  "guide": {
+    "step": "Step {{number}}",
+    "attendance": "Close attendance",
+    "attendanceHint": "Absences, lateness, short leaves and corrections",
+    "sheets": "Approve monthly sheets",
+    "sheetsHint": "Branch manager, then HR — for every branch",
+    "run": "Prepare the payroll",
+    "runHint": "Create the month, calculate, review, submit",
+    "approve": "Accountant approves",
+    "approveHint": "Journal entry and bank file",
+    "payslips": "Employees see payslips",
+    "payslipsHint": "In «My account» › Payslips"
+  },
+  "list": {
+    "title": "Payroll",
+    "description": "One payroll run a month for every branch: calculated from the approved monthly sheets, approved by the accountant, then paid through the bank file.",
+    "new": "New payroll run",
+    "statusLabel": "Run status",
+    "all": "All",
+    "year": "Year",
+    "employees": "Employees",
+    "empty": "No payroll runs in {{year}}",
+    "emptyHint": "Start with “New payroll run” once the month's sheets are approved.",
+    "notCalculated": "Not calculated yet",
+    "returned": "Sent back: {{reason}}"
+  },
+  "create": {
+    "title": "New payroll run",
+    "description": "Creates the month's payroll as a draft. Nothing is paid until the accountant approves it.",
+    "period": "Month",
+    "periodHint": "Usually last month, after its attendance sheets are approved.",
+    "submit": "Create run",
+    "done": "Payroll for {{month}} created as a draft.",
+    "exists": "{{month}} already has a payroll run",
+    "openExisting": "Open it",
+    "allBranches": "One run for every branch",
+    "allBranchesHint": "It is made at the head office and includes every employee who worked during the month, in any branch."
+  },
+  "detail": {
+    "back": "Payroll",
+    "tabsLabel": "Payroll run sections",
+    "title": "Payroll — {{month}}",
+    "subtitle": "Employees: {{count}}",
+    "tabs": {
+      "summary": "Summary",
+      "employees": "Employees",
+      "bank": "Bank file"
+    },
+    "path": "Approval path",
+    "returned": "The accountant sent this run back",
+    "calculateFirst": "Calculate the payroll",
+    "calculateFirstHint": "Calculating builds each employee's salary from the approved monthly sheet, the contract, approved bonuses, penalties and advance installments. You can calculate again as often as you need before submitting.",
+    "waitingApproval": "Waiting for the accountant's approval",
+    "ownSubmission": "You submitted this run — someone else must approve it",
+    "waitingApprovalHint": "Approving posts the journal entry, deducts advance installments, releases payslips and opens the bank file. The approver can also send it back with a reason.",
+    "posted": "{{month}} payroll is approved and locked",
+    "postedHint": "It can no longer be changed or cancelled.",
+    "openEntry": "Open the journal entry",
+    "cancelled": "This run was cancelled. A new run can be created for the same month."
+  },
+  "path": {
+    "created": "Created",
+    "calculated": "Last calculated",
+    "submitted": "Submitted for approval",
+    "returned": "Sent back",
+    "approved": "Approved and posted",
+    "cancelled": "Cancelled"
+  },
+  "totals": {
+    "title": "Month totals",
+    "employees": "Employees",
+    "earnings": "Earnings",
+    "deductions": "Attendance deductions and penalties",
+    "gross": "Gross pay",
+    "employeeSs": "Social security (employees)",
+    "employerSs": "Social security (company)",
+    "advances": "Advance installments",
+    "net": "Net pay"
+  },
+  "formula": {
+    "title": "How it adds up",
+    "gross": "Gross = earnings − attendance deductions − penalties",
+    "ss": "Social security on basic + allowances + recurring bonuses",
+    "ssRates": "Employee share {{employee}} · company share {{employer}} (the company share is not taken from salaries).",
+    "net": "Net = gross − employee social security − advance installments",
+    "dayValue": "Day value = basic ÷ {{divisor}} · hour value = day ÷ {{hours}}"
+  },
+  "warnings": {
+    "title": "What the calculation found",
+    "none": "Calculated with no warnings ({{count}} employees).",
+    "count": "Employees: {{count}}",
+    "blocks": "Stops submission",
+    "NEGATIVE_NET_PAY": {
+      "short": "Negative net",
+      "long": "Deductions are larger than the salary. Fix the penalties or deductions, then calculate again — the run can't be submitted like this."
+    },
+    "MISSING_BANK_IBAN": {
+      "short": "No IBAN",
+      "long": "No bank account (IBAN) on file: the employee won't be in the bank file and must be paid another way."
+    },
+    "ADVANCE_PARTIALLY_DEDUCTED": {
+      "short": "Installment partly deducted",
+      "long": "The net wasn't enough for the whole advance installment: what was available was deducted, the rest moves to next month."
+    },
+    "PARTIAL_MONTH": {
+      "short": "Part month",
+      "long": "Hired or left during the month: basic and allowances are counted for the days of service only."
+    },
+    "ZERO_BASE_SALARY": {
+      "short": "Zero salary",
+      "long": "The basic salary is zero. Check the employee's contract."
+    }
+  },
+  "lines": {
+    "search": "Search by name or code",
+    "clear": "Clear",
+    "employee": "Employee",
+    "days": "Payable days",
+    "gross": "Gross",
+    "employeeSs": "Social security",
+    "advances": "Advances",
+    "net": "Net",
+    "warnings": "Warnings",
+    "empty": "No employees match.",
+    "error": "The employees couldn't be loaded.",
+    "retry": "Try again",
+    "notCalculated": "Not calculated yet",
+    "notCalculatedHint": "Calculate the run to see every employee's salary."
+  },
+  "line": {
+    "source": "Open",
+    "bank": "Paid to",
+    "noIban": "No IBAN — add the bank details"
+  },
+  "breakdown": {
+    "net": "Net pay",
+    "earnings": "Earnings",
+    "deductions": "Deductions",
+    "totalEarnings": "Total earnings",
+    "totalDeductions": "Total deductions",
+    "company": "Paid by the company",
+    "companyHint": "The company's social security share — not taken from the salary.",
+    "days": "days: {{count}}",
+    "payableDays": "Payable days",
+    "dayValue": "Day value",
+    "hourValue": "Hour value",
+    "ssBase": "Social security base"
+  },
+  "components": {
+    "base_salary": "Basic salary",
+    "allowance": "Allowance",
+    "overtime": "Overtime",
+    "bonus": "Bonus",
+    "recurring_bonus": "Monthly bonus",
+    "attendance_deduction": "Attendance deduction",
+    "penalty": "Penalty",
+    "social_security_employee": "Social security (employee)",
+    "social_security_employer": "Social security (company)",
+    "advance_installment": "Advance installment"
+  },
+  "decide": {
+    "calculate": "Calculate",
+    "recalculate": "Calculate again",
+    "calculated": "Calculated: {{count}} employees.",
+    "calculatedWithWarnings": "Calculated: {{count}} employees, with {{warnings}} warnings to review.",
+    "submit": "Submit for approval",
+    "submitTitle": "Submit {{month}} for approval?",
+    "submitDescription": "Employees: {{count}} · net {{net}}. The accountant (not you) approves it or sends it back.",
+    "submitConfirm": "Submit",
+    "submitDone": "{{month}} submitted for approval.",
+    "approve": "Approve and post",
+    "approveTitle": "Approve {{month}} payroll?",
+    "approveDescription": "Employees: {{count}} · net {{net}}.",
+    "approveConfirm": "Approve and post",
+    "approveDone": "{{month}} payroll approved and posted.",
+    "lockTitle": "This is final",
+    "lockDescription": "A journal entry is posted, advance installments are marked paid, payslips are released to employees and the bank file opens. The run can't be changed or cancelled afterwards.",
+    "reject": "Send back",
+    "rejectTitle": "Send {{month}} back?",
+    "rejectDescription": "It returns to draft with your reason, to be fixed and calculated again.",
+    "rejected": "{{month}} sent back.",
+    "cancel": "Cancel run",
+    "cancelTitle": "Cancel {{month}} payroll?",
+    "cancelDescription": "Nothing has been paid. A new run can be created for the month afterwards.",
+    "cancelConfirm": "Cancel run",
+    "cancelDone": "{{month}} payroll cancelled.",
+    "back": "Back",
+    "close": "Close"
+  },
+  "problems": {
+    "open": "Open",
+    "sheetStatus": {
+      "missing": "No sheet",
+      "draft": "Draft",
+      "manager_approved": "Waiting for HR",
+      "approved": "Approved"
+    },
+    "ATTENDANCE_NOT_APPROVED": {
+      "title": "Monthly sheets aren't approved",
+      "hint": "Every employee's monthly sheet must be approved by HR before payroll. These still aren't:",
+      "fix": "Go to monthly sheets"
+    },
+    "NEGATIVE_NET_PAY": {
+      "title": "Some nets are below zero",
+      "hint": "Fix their penalties or deductions, calculate again, then submit.",
+      "fix": ""
+    },
+    "STATUTORY_CONFIG_MISSING": {
+      "title": "No social security rate",
+      "hint": "Add the social security rate in force for this month first.",
+      "fix": "Social security rates"
+    },
+    "HEAD_OFFICE_NOT_FOUND": {
+      "title": "No head office branch",
+      "hint": "Payroll is run from the head office. Mark one branch as the head office.",
+      "fix": "Branches"
+    },
+    "ACCOUNT_MAPPING_MISSING": {
+      "title": "Payroll accounts aren't linked",
+      "hint": "Link the payroll accounts in accounting before approving. Missing: {{key}}",
+      "fix": "Account mappings"
+    },
+    "PERIOD_CLOSED": {
+      "title": "The accounting period is closed",
+      "hint": "The entry is dated on the month's last day. Reopen that period, or ask the accountant.",
+      "fix": "Fiscal periods"
+    },
+    "FISCAL_YEAR_NOT_CONFIGURED": {
+      "title": "The fiscal year isn't set up",
+      "hint": "Set up the fiscal year in accounting before approving.",
+      "fix": "Fiscal periods"
+    }
+  },
+  "bank": {
+    "title": "Bank transfer file",
+    "description": "A CSV file to upload to your bank: one row per employee with an IBAN and their net pay. It opens in Excel with Arabic intact.",
+    "download": "Download file",
+    "included": "Employees in the file",
+    "total": "Total to transfer",
+    "exceptions": "Not in the file",
+    "filename": "File name:",
+    "exceptionsTitle": "To pay another way",
+    "exceptionsHint": "These employees have no IBAN, so they aren't in the file. Pay them by cash or cheque, or add their bank details for next month.",
+    "fixIban": "Add bank details",
+    "error": "The bank file summary couldn't be loaded.",
+    "retry": "Try again"
+  },
+  "settings": {
+    "title": "Payroll settings",
+    "description": "How a day and an hour are valued, and how end-of-service pay is counted.",
+    "readOnly": "You can view these settings; changing them needs the payroll settings permission.",
+    "save": "Save changes",
+    "saved": "Payroll settings saved.",
+    "day": {
+      "title": "Day and hour value",
+      "description": "Used for absence, unpaid leave, penalties in days and overtime.",
+      "divisor": "Days in a month",
+      "divisorHint": "Day value = basic salary ÷ this number (1–31).",
+      "hours": "Hours in a day",
+      "hoursHint": "Hour value = day value ÷ this number (1–24).",
+      "example": "Example: a salary of {{salary}} → a day is worth {{day}} and an hour {{hour}}."
+    },
+    "eos": {
+      "title": "End-of-service pay",
+      "description": "What an employee is owed when their service ends. Shown on the employee file; nothing is paid or posted automatically.",
+      "basis": "Calculated on",
+      "bases": {
+        "base_salary": "Basic salary",
+        "base_salaryHint": "Allowances don't count.",
+        "base_plus_allowances": "Basic + allowances",
+        "base_plus_allowancesHint": "The allowances of the latest contract are added."
+      },
+      "daysPerYear": "Days per year of service",
+      "daysPerYearHint": "How many days' pay each year earns (0–365).",
+      "minMonths": "Minimum service (months)",
+      "minMonthsHint": "Below this, nothing is owed (0–600).",
+      "prorate": "Count part of a year",
+      "prorateHint": "On: 2 years and 6 months count as 2.5 years. Off: only whole years count.",
+      "exampleTitle": "Example",
+      "exampleEmployee": "An employee with a basic of {{salary}} and allowances of {{allowances}}, after 2 years and 6 months:",
+      "exampleResult": "{{basis}} ÷ {{divisor}} × {{days}} days × {{years}} years = {{amount}}",
+      "exampleNotEntitled": "Nothing is owed: the service is under the minimum of {{months}} months.",
+      "calcOnly": "A calculation only — the payment itself is made outside payroll."
+    }
+  },
+  "ss": {
+    "title": "Social security rates",
+    "description": "The employee's and the company's share, as a percentage. A payroll uses the rate in force on the month's last day.",
+    "add": "New rate",
+    "addTitle": "New social security rate",
+    "addDescription": "It applies from its date. Earlier months keep the rate they had.",
+    "addSubmit": "Add rate",
+    "added": "Social security rate added.",
+    "effectiveFrom": "In force from",
+    "effectiveFromHint": "Only one rate can start on a given date.",
+    "employeeRate": "Employee share (%)",
+    "employerRate": "Company share (%)",
+    "notes": "Notes",
+    "example": "On a base of {{base}}: the employee pays {{employee}}, the company {{employer}}.",
+    "baseHint": "The base is the basic salary + allowances + recurring monthly bonuses.",
+    "noEdit": "Rates are never edited or deleted. To change a rate, add a new one from the date it changes.",
+    "current": "In force since {{date}}",
+    "none": "No social security rate yet",
+    "noneHint": "Payroll can't be calculated without one. Add the rate in force.",
+    "history": "All rates",
+    "historyEmpty": "No rates yet.",
+    "from": "From {{date}}",
+    "inForce": "In force",
+    "error": "The rates couldn't be loaded.",
+    "retry": "Try again"
+  },
+  "eos": {
+    "asOf": "As of",
+    "asOfHint": "Empty: the end of service date, or today.",
+    "settings": "End-of-service settings",
+    "owed": "{{amount}} owed as of {{date}}",
+    "notOwed": "Nothing owed yet",
+    "notOwedHint": "The minimum is {{count}} months of service; this employee has {{months}}.",
+    "calcOnly": "A calculation only: nothing is paid or posted from here.",
+    "service": "Service",
+    "serviceValue": "{{years}} years ({{months}} months · {{days}} days)",
+    "basis": {
+      "base_salary": "Basis: basic salary",
+      "base_plus_allowances": "Basis: basic + allowances"
+    },
+    "counted": "Years counted",
+    "amount": "Amount owed",
+    "howTitle": "How it was counted",
+    "dates": "Service",
+    "datesValue": "From {{from}} to {{to}}",
+    "salaryParts": "Salary",
+    "salaryPartsValue": "Basic {{base}} · allowances {{allowances}}",
+    "formula": "Calculation",
+    "formulaValue": "Day value {{day}} × {{days}} days × {{years}} years = {{amount}}",
+    "rules": "Rules",
+    "rulesProrate": "Part years count in proportion · minimum service {{count}} months.",
+    "rulesWhole": "Only whole years count · minimum service {{count}} months.",
+    "error": "The end-of-service amount couldn't be calculated.",
+    "retry": "Try again"
+  },
+  "mine": {
+    "year": "Year",
+    "gross": "Gross {{gross}}",
+    "empty": "No payslips in {{year}}",
+    "emptyHint": "A payslip appears here once the month's payroll is approved.",
+    "notLinked": "Your account isn't linked to an employee file",
+    "notLinkedHint": "Ask HR to link it to see your payslips.",
+    "error": "Your payslips couldn't be loaded.",
+    "retry": "Try again",
+    "slipTitle": "Payslip — {{month}}",
+    "slipDescription": "Everything you earned and every deduction this month.",
+    "close": "Close"
+  },
+  "form": {
+    "required": "Required.",
+    "dayDivisorRange": "Enter a whole number from 1 to 31.",
+    "hoursRange": "Enter a number from 1 to 24 (up to 2 decimals).",
+    "daysPerYearRange": "Enter a number from 0 to 365 (up to 2 decimals).",
+    "minMonthsRange": "Enter a whole number from 0 to 600.",
+    "rateRange": "Enter a percentage from 0 to 100 (up to 4 decimals).",
+    "periodRequired": "Choose the month.",
+    "tooLong": "Too long."
+  }
+}

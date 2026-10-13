@@ -159,8 +159,14 @@ const LINE_TONE: Record<Installment["status"], "success" | "pending" | "inactive
  */
 export function InstallmentsTable({
   lines,
+  renderRun,
 }: {
   lines: readonly Installment[];
+  /*
+   * A link to the payroll run that deducted
+   * the installment (manager screens).
+   */
+  renderRun?: (runId: string) => ReactNode;
 }) {
   const {
     t,
@@ -208,6 +214,7 @@ export function InstallmentsTable({
                 <StatusBadge status={LINE_TONE[line.status]}>
                   {t(line.status === "upcoming" && line.paid > 0 ? "installments.partly" : `installments.statuses.${line.status}`)}
                 </StatusBadge>
+                {line.payrollRunId && renderRun ? <span className="ms-2">{renderRun(line.payrollRunId)}</span> : null}
               </td>
             </tr>
           ))}

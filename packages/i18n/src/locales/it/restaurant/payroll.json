@@ -1,0 +1,377 @@
+{
+  "statuses": {
+    "draft": "Bozza",
+    "pending_approval": "In attesa di approvazione",
+    "posted": "Approvata 🔒",
+    "cancelled": "Annullata"
+  },
+  "stages": {
+    "created": "Creata",
+    "calculated": "Calcolata",
+    "submitted": "Inviata",
+    "posted": "Approvata"
+  },
+  "guide": {
+    "step": "Passo {{number}}",
+    "attendance": "Chiudere le presenze",
+    "attendanceHint": "Assenze, ritardi, permessi e correzioni",
+    "sheets": "Approvare i fogli mensili",
+    "sheetsHint": "Responsabile di filiale, poi risorse umane, per ogni filiale",
+    "run": "Preparare le paghe",
+    "runHint": "Creare il mese, calcolare, controllare, inviare",
+    "approve": "Approvazione della contabilità",
+    "approveHint": "Scrittura contabile e file bancario",
+    "payslips": "Cedolini per il personale",
+    "payslipsHint": "In «Il mio account» › Cedolini"
+  },
+  "list": {
+    "title": "Paghe",
+    "description": "Un'elaborazione paghe al mese per tutte le filiali: calcolata dai fogli mensili approvati, approvata dalla contabilità e pagata con il file bancario.",
+    "new": "Nuova elaborazione",
+    "statusLabel": "Stato dell'elaborazione",
+    "all": "Tutte",
+    "year": "Anno",
+    "employees": "Dipendenti",
+    "empty": "Nessuna elaborazione nel {{year}}",
+    "emptyHint": "Inizia con «Nuova elaborazione» quando i fogli del mese sono approvati.",
+    "notCalculated": "Non ancora calcolata",
+    "returned": "Rimandata: {{reason}}"
+  },
+  "create": {
+    "title": "Nuova elaborazione paghe",
+    "description": "Crea le paghe del mese come bozza. Nulla viene pagato prima dell'approvazione della contabilità.",
+    "period": "Mese",
+    "periodHint": "Di solito il mese scorso, dopo l'approvazione dei suoi fogli presenze.",
+    "submit": "Crea elaborazione",
+    "done": "Paghe di {{month}} create come bozza.",
+    "exists": "{{month}} ha già un'elaborazione paghe",
+    "openExisting": "Aprila",
+    "allBranches": "Un'elaborazione per tutte le filiali",
+    "allBranchesHint": "Si crea in sede e comprende chiunque abbia lavorato nel mese, in qualsiasi filiale."
+  },
+  "detail": {
+    "back": "Paghe",
+    "tabsLabel": "Sezioni dell'elaborazione",
+    "title": "Paghe di {{month}}",
+    "subtitle": "Dipendenti: {{count}}",
+    "tabs": {
+      "summary": "Riepilogo",
+      "employees": "Dipendenti",
+      "bank": "File bancario"
+    },
+    "path": "Percorso di approvazione",
+    "returned": "La contabilità ha rimandato questa elaborazione",
+    "calculateFirst": "Calcola le paghe",
+    "calculateFirstHint": "Il calcolo costruisce ogni stipendio dal foglio mensile approvato, dal contratto, da premi e sanzioni approvati e dalle rate degli anticipi. Puoi ricalcolare tutte le volte che serve prima dell'invio.",
+    "waitingApproval": "In attesa dell'approvazione della contabilità",
+    "ownSubmission": "L'hai inviata tu: deve approvarla un'altra persona",
+    "waitingApprovalHint": "L'approvazione registra la scrittura contabile, trattiene le rate degli anticipi, pubblica i cedolini e apre il file bancario. Si può anche rimandare con una motivazione.",
+    "posted": "Le paghe di {{month}} sono approvate e bloccate",
+    "postedHint": "Non si possono più modificare né annullare.",
+    "openEntry": "Apri la scrittura contabile",
+    "cancelled": "Questa elaborazione è stata annullata. Se ne può creare un'altra per lo stesso mese."
+  },
+  "path": {
+    "created": "Creata",
+    "calculated": "Ultimo calcolo",
+    "submitted": "Inviata per approvazione",
+    "returned": "Rimandata",
+    "approved": "Approvata e registrata",
+    "cancelled": "Annullata"
+  },
+  "totals": {
+    "title": "Totali del mese",
+    "employees": "Dipendenti",
+    "earnings": "Competenze",
+    "deductions": "Trattenute di presenza e sanzioni",
+    "gross": "Lordo",
+    "employeeSs": "Previdenza (dipendenti)",
+    "employerSs": "Previdenza (azienda)",
+    "advances": "Rate degli anticipi",
+    "net": "Netto"
+  },
+  "formula": {
+    "title": "Come si calcola",
+    "gross": "Lordo = competenze − trattenute di presenza − sanzioni",
+    "ss": "Previdenza su base + indennità + premi mensili ricorrenti",
+    "ssRates": "Quota dipendente {{employee}} · quota azienda {{employer}} (la quota aziendale non si trattiene dallo stipendio).",
+    "net": "Netto = lordo − previdenza del dipendente − rate degli anticipi",
+    "dayValue": "Valore del giorno = base ÷ {{divisor}} · valore dell'ora = giorno ÷ {{hours}}"
+  },
+  "warnings": {
+    "title": "Cosa ha rilevato il calcolo",
+    "none": "Calcolata senza avvisi (dipendenti: {{count}}).",
+    "count": "Dipendenti: {{count}}",
+    "blocks": "Blocca l'invio",
+    "NEGATIVE_NET_PAY": {
+      "short": "Netto negativo",
+      "long": "Le trattenute superano lo stipendio. Correggi sanzioni o trattenute e ricalcola: così non si può inviare."
+    },
+    "MISSING_BANK_IBAN": {
+      "short": "Senza IBAN",
+      "long": "Nessun conto bancario (IBAN): la persona non sarà nel file bancario e va pagata in altro modo."
+    },
+    "ADVANCE_PARTIALLY_DEDUCTED": {
+      "short": "Rata trattenuta in parte",
+      "long": "Il netto non bastava per tutta la rata: è stato trattenuto il disponibile, il resto passa al mese successivo."
+    },
+    "PARTIAL_MONTH": {
+      "short": "Mese parziale",
+      "long": "Assunzione o cessazione nel mese: base e indennità contano solo per i giorni di servizio."
+    },
+    "ZERO_BASE_SALARY": {
+      "short": "Stipendio zero",
+      "long": "Lo stipendio base è zero. Controlla il contratto."
+    }
+  },
+  "lines": {
+    "search": "Cerca per nome o matricola",
+    "clear": "Cancella",
+    "employee": "Dipendente",
+    "days": "Giorni pagati",
+    "gross": "Lordo",
+    "employeeSs": "Previdenza",
+    "advances": "Anticipi",
+    "net": "Netto",
+    "warnings": "Avvisi",
+    "empty": "Nessun dipendente corrisponde.",
+    "error": "Impossibile caricare i dipendenti.",
+    "retry": "Riprova",
+    "notCalculated": "Non ancora calcolata",
+    "notCalculatedHint": "Calcola l'elaborazione per vedere lo stipendio di ciascuno."
+  },
+  "line": {
+    "source": "Apri",
+    "bank": "Accredito su",
+    "noIban": "Senza IBAN: aggiungi i dati bancari"
+  },
+  "breakdown": {
+    "net": "Stipendio netto",
+    "earnings": "Competenze",
+    "deductions": "Trattenute",
+    "totalEarnings": "Totale competenze",
+    "totalDeductions": "Totale trattenute",
+    "company": "A carico dell'azienda",
+    "companyHint": "La quota previdenziale dell'azienda: non trattenuta dallo stipendio.",
+    "days": "giorni: {{count}}",
+    "payableDays": "Giorni pagati",
+    "dayValue": "Valore del giorno",
+    "hourValue": "Valore dell'ora",
+    "ssBase": "Imponibile previdenziale"
+  },
+  "components": {
+    "base_salary": "Stipendio base",
+    "allowance": "Indennità",
+    "overtime": "Straordinari",
+    "bonus": "Premio",
+    "recurring_bonus": "Premio mensile",
+    "attendance_deduction": "Trattenuta di presenza",
+    "penalty": "Sanzione",
+    "social_security_employee": "Previdenza (dipendente)",
+    "social_security_employer": "Previdenza (azienda)",
+    "advance_installment": "Rata di anticipo"
+  },
+  "decide": {
+    "calculate": "Calcola",
+    "recalculate": "Ricalcola",
+    "calculated": "Calcolata: {{count}} dipendenti.",
+    "calculatedWithWarnings": "Calcolata: {{count}} dipendenti, con {{warnings}} avvisi da controllare.",
+    "submit": "Invia per approvazione",
+    "submitTitle": "Inviare {{month}} per approvazione?",
+    "submitDescription": "Dipendenti: {{count}} · netto {{net}}. La contabilità (non tu) la approva o la rimanda.",
+    "submitConfirm": "Invia",
+    "submitDone": "{{month}} inviata per approvazione.",
+    "approve": "Approva e registra",
+    "approveTitle": "Approvare le paghe di {{month}}?",
+    "approveDescription": "Dipendenti: {{count}} · netto {{net}}.",
+    "approveConfirm": "Approva e registra",
+    "approveDone": "Paghe di {{month}} approvate e registrate.",
+    "lockTitle": "È definitivo",
+    "lockDescription": "Si registra una scrittura contabile, le rate degli anticipi risultano pagate, i cedolini vengono pubblicati e si apre il file bancario. Dopo non si può più modificare né annullare.",
+    "reject": "Rimanda",
+    "rejectTitle": "Rimandare {{month}}?",
+    "rejectDescription": "Torna in bozza con la tua motivazione, per essere corretta e ricalcolata.",
+    "rejected": "{{month}} rimandata.",
+    "cancel": "Annulla elaborazione",
+    "cancelTitle": "Annullare le paghe di {{month}}?",
+    "cancelDescription": "Non è stato pagato nulla. Poi si potrà creare un'altra elaborazione per il mese.",
+    "cancelConfirm": "Annulla elaborazione",
+    "cancelDone": "Paghe di {{month}} annullate.",
+    "back": "Indietro",
+    "close": "Chiudi"
+  },
+  "problems": {
+    "open": "Apri",
+    "sheetStatus": {
+      "missing": "Nessun foglio",
+      "draft": "Bozza",
+      "manager_approved": "In attesa delle risorse umane",
+      "approved": "Approvato"
+    },
+    "ATTENDANCE_NOT_APPROVED": {
+      "title": "Fogli mensili non approvati",
+      "hint": "Le risorse umane devono approvare il foglio mensile di ogni dipendente prima delle paghe. Mancano questi:",
+      "fix": "Vai ai fogli mensili"
+    },
+    "NEGATIVE_NET_PAY": {
+      "title": "Alcuni netti sono negativi",
+      "hint": "Correggi sanzioni o trattenute, ricalcola e poi invia.",
+      "fix": ""
+    },
+    "STATUTORY_CONFIG_MISSING": {
+      "title": "Nessuna aliquota previdenziale",
+      "hint": "Aggiungi prima l'aliquota in vigore per questo mese.",
+      "fix": "Aliquote previdenziali"
+    },
+    "HEAD_OFFICE_NOT_FOUND": {
+      "title": "Nessuna sede centrale",
+      "hint": "Le paghe si elaborano dalla sede. Indica una filiale come sede centrale.",
+      "fix": "Filiali"
+    },
+    "ACCOUNT_MAPPING_MISSING": {
+      "title": "Conti paghe non collegati",
+      "hint": "Collega i conti delle paghe in contabilità prima di approvare. Manca: {{key}}",
+      "fix": "Collegamento conti"
+    },
+    "PERIOD_CLOSED": {
+      "title": "Il periodo contabile è chiuso",
+      "hint": "La scrittura ha la data dell'ultimo giorno del mese. Riapri il periodo o chiedi alla contabilità.",
+      "fix": "Periodi contabili"
+    },
+    "FISCAL_YEAR_NOT_CONFIGURED": {
+      "title": "Esercizio non configurato",
+      "hint": "Configura l'esercizio in contabilità prima di approvare.",
+      "fix": "Periodi contabili"
+    }
+  },
+  "bank": {
+    "title": "File dei bonifici",
+    "description": "Un file CSV da caricare in banca: una riga per dipendente con IBAN e netto. Si apre in Excel mantenendo l'arabo.",
+    "download": "Scarica il file",
+    "included": "Dipendenti nel file",
+    "total": "Totale da bonificare",
+    "exceptions": "Fuori dal file",
+    "filename": "Nome del file:",
+    "exceptionsTitle": "Da pagare in altro modo",
+    "exceptionsHint": "Questi dipendenti non hanno IBAN e non sono nel file. Pagali in contanti o con assegno, oppure aggiungi i dati bancari per il mese prossimo.",
+    "fixIban": "Aggiungi dati bancari",
+    "error": "Impossibile caricare il riepilogo del file bancario.",
+    "retry": "Riprova"
+  },
+  "settings": {
+    "title": "Impostazioni paghe",
+    "description": "Come si valorizzano giorno e ora e come si calcola l'indennità di fine servizio.",
+    "readOnly": "Puoi vedere queste impostazioni; per modificarle serve il permesso delle impostazioni paghe.",
+    "save": "Salva modifiche",
+    "saved": "Impostazioni paghe salvate.",
+    "day": {
+      "title": "Valore del giorno e dell'ora",
+      "description": "Usato per assenze, permessi non retribuiti, sanzioni in giorni e straordinari.",
+      "divisor": "Giorni del mese",
+      "divisorHint": "Valore del giorno = stipendio base ÷ questo numero (1–31).",
+      "hours": "Ore del giorno",
+      "hoursHint": "Valore dell'ora = valore del giorno ÷ questo numero (1–24).",
+      "example": "Esempio: con uno stipendio di {{salary}} un giorno vale {{day}} e un'ora {{hour}}."
+    },
+    "eos": {
+      "title": "Indennità di fine servizio",
+      "description": "Quanto spetta al dipendente a fine servizio. Mostrata nella sua scheda; nulla viene pagato o registrato in automatico.",
+      "basis": "Calcolata su",
+      "bases": {
+        "base_salary": "Stipendio base",
+        "base_salaryHint": "Le indennità non contano.",
+        "base_plus_allowances": "Base + indennità",
+        "base_plus_allowancesHint": "Si aggiungono le indennità dell'ultimo contratto."
+      },
+      "daysPerYear": "Giorni per anno di servizio",
+      "daysPerYearHint": "Quanti giorni di stipendio matura ogni anno (0–365).",
+      "minMonths": "Servizio minimo (mesi)",
+      "minMonthsHint": "Al di sotto non spetta nulla (0–600).",
+      "prorate": "Conteggiare l'anno parziale",
+      "prorateHint": "Attivo: 2 anni e 6 mesi valgono 2,5 anni. Disattivo: contano solo gli anni interi.",
+      "exampleTitle": "Esempio",
+      "exampleEmployee": "Un dipendente con base di {{salary}} e indennità di {{allowances}}, dopo 2 anni e 6 mesi:",
+      "exampleResult": "{{basis}} ÷ {{divisor}} × {{days}} giorni × {{years}} anni = {{amount}}",
+      "exampleNotEntitled": "Non spetta nulla: il servizio è sotto il minimo di {{months}} mesi.",
+      "calcOnly": "Solo un calcolo: il pagamento avviene fuori dalle paghe."
+    }
+  },
+  "ss": {
+    "title": "Aliquote previdenziali",
+    "description": "La quota del dipendente e quella dell'azienda, in percentuale. Ogni elaborazione usa l'aliquota in vigore l'ultimo giorno del mese.",
+    "add": "Nuova aliquota",
+    "addTitle": "Nuova aliquota previdenziale",
+    "addDescription": "Vale dalla sua data. I mesi precedenti mantengono la loro aliquota.",
+    "addSubmit": "Aggiungi aliquota",
+    "added": "Aliquota previdenziale aggiunta.",
+    "effectiveFrom": "In vigore dal",
+    "effectiveFromHint": "In una data può iniziare una sola aliquota.",
+    "employeeRate": "Quota dipendente (%)",
+    "employerRate": "Quota azienda (%)",
+    "notes": "Note",
+    "example": "Su una base di {{base}}: il dipendente paga {{employee}}, l'azienda {{employer}}.",
+    "baseHint": "La base è lo stipendio base + indennità + premi mensili ricorrenti.",
+    "noEdit": "Le aliquote non si modificano né si eliminano. Per cambiarla, aggiungine una nuova dalla data del cambio.",
+    "current": "In vigore dal {{date}}",
+    "none": "Nessuna aliquota previdenziale",
+    "noneHint": "Senza aliquota le paghe non si possono calcolare. Aggiungi quella in vigore.",
+    "history": "Tutte le aliquote",
+    "historyEmpty": "Nessuna aliquota.",
+    "from": "Dal {{date}}",
+    "inForce": "In vigore",
+    "error": "Impossibile caricare le aliquote.",
+    "retry": "Riprova"
+  },
+  "eos": {
+    "asOf": "Alla data del",
+    "asOfHint": "Vuoto: la data di fine servizio, o oggi.",
+    "settings": "Impostazioni di fine servizio",
+    "owed": "Spettano {{amount}} al {{date}}",
+    "notOwed": "Non spetta ancora nulla",
+    "notOwedHint": "Il minimo è di {{count}} mesi di servizio; questo dipendente ne ha {{months}}.",
+    "calcOnly": "Solo un calcolo: da qui non si paga né si registra nulla.",
+    "service": "Servizio",
+    "serviceValue": "{{years}} anni ({{months}} mesi · {{days}} giorni)",
+    "basis": {
+      "base_salary": "Base: stipendio base",
+      "base_plus_allowances": "Base: base + indennità"
+    },
+    "counted": "Anni conteggiati",
+    "amount": "Importo spettante",
+    "howTitle": "Come è stato calcolato",
+    "dates": "Servizio",
+    "datesValue": "Dal {{from}} al {{to}}",
+    "salaryParts": "Stipendio",
+    "salaryPartsValue": "Base {{base}} · indennità {{allowances}}",
+    "formula": "Calcolo",
+    "formulaValue": "Valore del giorno {{day}} × {{days}} giorni × {{years}} anni = {{amount}}",
+    "rules": "Regole",
+    "rulesProrate": "L'anno parziale conta in proporzione · servizio minimo {{count}} mesi.",
+    "rulesWhole": "Contano solo gli anni interi · servizio minimo {{count}} mesi.",
+    "error": "Impossibile calcolare l'indennità di fine servizio.",
+    "retry": "Riprova"
+  },
+  "mine": {
+    "year": "Anno",
+    "gross": "Lordo {{gross}}",
+    "empty": "Nessun cedolino nel {{year}}",
+    "emptyHint": "Il cedolino compare qui quando le paghe del mese sono approvate.",
+    "notLinked": "Il tuo account non è collegato a una scheda dipendente",
+    "notLinkedHint": "Chiedi alle risorse umane di collegarlo per vedere i tuoi cedolini.",
+    "error": "Impossibile caricare i tuoi cedolini.",
+    "retry": "Riprova",
+    "slipTitle": "Cedolino di {{month}}",
+    "slipDescription": "Tutto ciò che hai guadagnato questo mese e ogni trattenuta.",
+    "close": "Chiudi"
+  },
+  "form": {
+    "required": "Obbligatorio.",
+    "dayDivisorRange": "Inserisci un numero intero da 1 a 31.",
+    "hoursRange": "Inserisci un numero da 1 a 24 (fino a 2 decimali).",
+    "daysPerYearRange": "Inserisci un numero da 0 a 365 (fino a 2 decimali).",
+    "minMonthsRange": "Inserisci un numero intero da 0 a 600.",
+    "rateRange": "Inserisci una percentuale da 0 a 100 (fino a 4 decimali).",
+    "periodRequired": "Scegli il mese.",
+    "tooLong": "Troppo lungo."
+  }
+}

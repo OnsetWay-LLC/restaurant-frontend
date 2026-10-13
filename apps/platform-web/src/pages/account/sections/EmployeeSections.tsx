@@ -17,6 +17,7 @@ import {
 import {
   ATT,
   MyAdvancesPanel,
+  MyPayslipsPanel,
   MyAttendanceSection,
   MyDisciplinePanel,
   MyLeavesPanel,
@@ -206,6 +207,21 @@ export function AdvancesSection() {
     <Intro section="advances">
       <EmployeeOnly>
         {() => <MyAdvancesPanel />}
+      </EmployeeOnly>
+    </Intro>
+  );
+}
+
+/*
+ * My payslips: one card per approved month,
+ * each opening the whole payslip
+ * (GET /hr/me/payslips).
+ */
+export function PayslipsSection() {
+  return (
+    <Intro section="payslips">
+      <EmployeeOnly>
+        {() => <MyPayslipsPanel />}
       </EmployeeOnly>
     </Intro>
   );

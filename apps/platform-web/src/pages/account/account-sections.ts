@@ -21,7 +21,7 @@ import type {
  * advances: hr.advance.create).
  */
 export const ACCOUNT_SECTIONS: readonly {
-  key: "home" | "schedule" | "attendance" | "requests" | "advances" | "security";
+  key: "home" | "schedule" | "attendance" | "requests" | "advances" | "payslips" | "security";
   path: string;
   needsEmployee: boolean;
   permission?: string;
@@ -31,6 +31,7 @@ export const ACCOUNT_SECTIONS: readonly {
   { key: "attendance", path: "attendance", needsEmployee: true },
   { key: "requests", path: "requests", needsEmployee: true },
   { key: "advances", path: "advances", needsEmployee: true, permission: "hr.advance.create" },
+  { key: "payslips", path: "payslips", needsEmployee: true },
   { key: "security", path: "security", needsEmployee: false },
 ];
 

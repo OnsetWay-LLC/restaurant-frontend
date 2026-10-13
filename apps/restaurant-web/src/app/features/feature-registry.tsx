@@ -45,7 +45,26 @@ import {
   FileSpreadsheet,
   Gavel,
   HandCoins,
+  Wallet,
+  Calculator,
+  ShieldPlus,
 } from "lucide-react";
+
+import {
+  PayrollRunPage,
+} from "./hr/payroll/PayrollRunPage";
+
+import {
+  PayrollRunsPage,
+} from "./hr/payroll/PayrollRunsPage";
+
+import {
+  PayrollSettingsPage,
+} from "./settings/payroll/PayrollSettingsPage";
+
+import {
+  SocialSecurityRatesPage,
+} from "./settings/payroll/SocialSecurityRatesPage";
 
 import {
   AdvancePage,
@@ -91,6 +110,7 @@ import {
   ADV,
   ATT,
   DISC,
+  PAY,
 } from "@onsetway/self-service";
 
 import {
@@ -823,6 +843,31 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     parentKey: "hr-advances",
     element: <AdvancePage />,
   },
+  /*
+   * HR v1.1 §10 + v1.2 §0 — payroll: one run a
+   * month for every branch
+   */
+  {
+    key: "hr-payroll",
+    section: "hr",
+    path: "hr/payroll",
+    labelKey: "navigation.payroll",
+    descriptionKey: "features.payroll",
+    icon: Wallet,
+    permission: PAY.view,
+    element: <PayrollRunsPage />,
+  },
+  {
+    key: "hr-payroll-run",
+    section: "hr",
+    path: "hr/payroll/:runId",
+    labelKey: "navigation.payrollRun",
+    icon: Wallet,
+    permission: PAY.view,
+    hidden: true,
+    parentKey: "hr-payroll",
+    element: <PayrollRunPage />,
+  },
 
   /*
    * ATTENDANCE — HR & Attendance v1.0 §7–§11
@@ -1121,6 +1166,29 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: AlarmClockMinus,
     permission: ATT.latenessEvaluate,
     element: <LatenessPolicyPage />,
+  },
+  /*
+   * HR v1.1 §10.1–10.2 + v1.2 §3
+   */
+  {
+    key: "payroll-settings",
+    section: "settings",
+    path: "settings/payroll",
+    labelKey: "navigation.payrollSettings",
+    descriptionKey: "features.payrollSettings",
+    icon: Calculator,
+    permission: PAY.view,
+    element: <PayrollSettingsPage />,
+  },
+  {
+    key: "social-security",
+    section: "settings",
+    path: "settings/social-security",
+    labelKey: "navigation.socialSecurity",
+    descriptionKey: "features.socialSecurity",
+    icon: ShieldPlus,
+    permission: PAY.view,
+    element: <SocialSecurityRatesPage />,
   },
   /*
    * Inventory Completion v1.5 §5.3

@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Daha fazla talep geliyor",
-      "description": "Maaş bordroları ve performans değerlendirmeleri burada görünecek."
+      "description": "Performans değerlendirmeleri burada görünecek."
     }
   },
   "loadError": "Devam bilgilerin yüklenemedi.",
@@ -82,6 +82,11 @@
       "nav": "Avanslarım",
       "title": "Avanslarım",
       "description": "Maaş avansı iste ve geri ödenene kadar takip et."
+    },
+    "payslips": {
+      "nav": "Bordrolar",
+      "title": "Bordrolarım",
+      "description": "Aylık bordrolarınız: tüm kazançlar ve her kesinti."
     }
   },
   "home": {
@@ -126,6 +131,12 @@
     },
     "shift": {
       "title": "Geçerli vardiya"
+    },
+    "payslip": {
+      "title": "Son maaşım",
+      "empty": "Henüz bordro yok.",
+      "error": "Bordrolarınız yüklenemedi.",
+      "net": "Net maaş"
     }
   }
 }

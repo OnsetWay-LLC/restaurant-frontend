@@ -77,7 +77,13 @@ export function SelectableCardGroup({
       name={name}
       aria-label={ariaLabel}
       aria-invalid={isInvalid || undefined}
-      className={cn("grid gap-2", className)}
+      /*
+       * Inside a <form> Radix adds a hidden radio
+       * per card, shifted by its own width — in RTL
+       * that pushes it off the page and makes it
+       * scroll sideways. Keep it inside the group.
+       */
+      className={cn("relative grid gap-2 [&>input]:![transform:none]", className)}
     >
       {options.map((option) => (
         <RadioGroupPrimitive.Item

@@ -136,6 +136,7 @@ async function bootstrap() {
         "restaurant/discipline",
         "restaurant/advances",
         "restaurant/monthly-sheets",
+        "restaurant/payroll",
       ],
     });
 

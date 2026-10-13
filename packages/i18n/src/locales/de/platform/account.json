@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Weitere Anträge folgen",
-      "description": "Gehaltsabrechnungen und Leistungsbeurteilungen erscheinen hier."
+      "description": "Hier erscheinen bald Leistungsbeurteilungen."
     }
   },
   "loadError": "Deine Anwesenheit konnte nicht geladen werden.",
@@ -82,6 +82,11 @@
       "nav": "Vorschüsse",
       "title": "Meine Vorschüsse",
       "description": "Beantrage einen Gehaltsvorschuss und verfolge ihn bis zur Rückzahlung."
+    },
+    "payslips": {
+      "nav": "Abrechnungen",
+      "title": "Meine Abrechnungen",
+      "description": "Deine monatlichen Gehaltsabrechnungen: alle Bezüge und jeder Abzug."
     }
   },
   "home": {
@@ -126,6 +131,12 @@
     },
     "shift": {
       "title": "Aktuelle Schicht"
+    },
+    "payslip": {
+      "title": "Mein letztes Gehalt",
+      "empty": "Noch keine Abrechnung.",
+      "error": "Deine Abrechnungen konnten nicht geladen werden.",
+      "net": "Nettogehalt"
     }
   }
 }

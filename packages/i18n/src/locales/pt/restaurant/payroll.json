@@ -1,0 +1,377 @@
+{
+  "statuses": {
+    "draft": "Rascunho",
+    "pending_approval": "A aguardar aprovação",
+    "posted": "Aprovada 🔒",
+    "cancelled": "Cancelada"
+  },
+  "stages": {
+    "created": "Criada",
+    "calculated": "Calculada",
+    "submitted": "Submetida",
+    "posted": "Aprovada"
+  },
+  "guide": {
+    "step": "Passo {{number}}",
+    "attendance": "Fechar a assiduidade",
+    "attendanceHint": "Faltas, atrasos, saídas e correções",
+    "sheets": "Aprovar as folhas mensais",
+    "sheetsHint": "Gerente da filial e depois RH, em todas as filiais",
+    "run": "Preparar o processamento",
+    "runHint": "Criar o mês, calcular, rever, submeter",
+    "approve": "Aprovação da contabilidade",
+    "approveHint": "Lançamento contabilístico e ficheiro bancário",
+    "payslips": "Recibos para os colaboradores",
+    "payslipsHint": "Em «A minha conta» › Recibos"
+  },
+  "list": {
+    "title": "Salários",
+    "description": "Um processamento de salários por mês para todas as filiais: calculado a partir das folhas mensais aprovadas, aprovado pela contabilidade e pago com o ficheiro bancário.",
+    "new": "Novo processamento",
+    "statusLabel": "Estado do processamento",
+    "all": "Todos",
+    "year": "Ano",
+    "employees": "Colaboradores",
+    "empty": "Sem processamentos em {{year}}",
+    "emptyHint": "Comece por «Novo processamento» quando as folhas do mês estiverem aprovadas.",
+    "notCalculated": "Ainda não calculado",
+    "returned": "Devolvido: {{reason}}"
+  },
+  "create": {
+    "title": "Novo processamento de salários",
+    "description": "Cria os salários do mês como rascunho. Nada é pago antes da aprovação da contabilidade.",
+    "period": "Mês",
+    "periodHint": "Normalmente o mês anterior, depois de aprovadas as folhas de assiduidade.",
+    "submit": "Criar processamento",
+    "done": "Salários de {{month}} criados como rascunho.",
+    "exists": "{{month}} já tem um processamento",
+    "openExisting": "Abri-lo",
+    "allBranches": "Um processamento para todas as filiais",
+    "allBranchesHint": "É criado na sede e inclui todos os que trabalharam no mês, em qualquer filial."
+  },
+  "detail": {
+    "back": "Salários",
+    "tabsLabel": "Secções do processamento",
+    "title": "Salários de {{month}}",
+    "subtitle": "Colaboradores: {{count}}",
+    "tabs": {
+      "summary": "Resumo",
+      "employees": "Colaboradores",
+      "bank": "Ficheiro bancário"
+    },
+    "path": "Circuito de aprovação",
+    "returned": "A contabilidade devolveu este processamento",
+    "calculateFirst": "Calcule os salários",
+    "calculateFirstHint": "O cálculo monta cada salário a partir da folha mensal aprovada, do contrato, dos prémios e sanções aprovados e das prestações de adiantamentos. Pode recalcular sempre que precisar antes de submeter.",
+    "waitingApproval": "A aguardar a aprovação da contabilidade",
+    "ownSubmission": "Foi o próprio a submeter: tem de ser outra pessoa a aprovar",
+    "waitingApprovalHint": "A aprovação regista o lançamento, desconta as prestações de adiantamentos, disponibiliza os recibos e abre o ficheiro bancário. Também pode ser devolvido com um motivo.",
+    "posted": "Os salários de {{month}} estão aprovados e bloqueados",
+    "postedHint": "Já não podem ser alterados nem cancelados.",
+    "openEntry": "Abrir o lançamento contabilístico",
+    "cancelled": "Este processamento foi cancelado. Pode criar outro para o mesmo mês."
+  },
+  "path": {
+    "created": "Criado",
+    "calculated": "Último cálculo",
+    "submitted": "Submetido para aprovação",
+    "returned": "Devolvido",
+    "approved": "Aprovado e lançado",
+    "cancelled": "Cancelado"
+  },
+  "totals": {
+    "title": "Totais do mês",
+    "employees": "Colaboradores",
+    "earnings": "Abonos",
+    "deductions": "Descontos de assiduidade e sanções",
+    "gross": "Salário bruto",
+    "employeeSs": "Segurança social (colaboradores)",
+    "employerSs": "Segurança social (entidade patronal)",
+    "advances": "Prestações de adiantamentos",
+    "net": "Salário líquido"
+  },
+  "formula": {
+    "title": "Como se calcula",
+    "gross": "Bruto = abonos − descontos de assiduidade − sanções",
+    "ss": "Segurança social sobre base + subsídios + prémios mensais recorrentes",
+    "ssRates": "Parte do colaborador {{employee}} · parte da entidade patronal {{employer}} (esta não é descontada no salário).",
+    "net": "Líquido = bruto − segurança social do colaborador − prestações de adiantamentos",
+    "dayValue": "Valor do dia = base ÷ {{divisor}} · valor da hora = dia ÷ {{hours}}"
+  },
+  "warnings": {
+    "title": "O que o cálculo encontrou",
+    "none": "Calculado sem avisos (colaboradores: {{count}}).",
+    "count": "Colaboradores: {{count}}",
+    "blocks": "Impede a submissão",
+    "NEGATIVE_NET_PAY": {
+      "short": "Líquido negativo",
+      "long": "Os descontos excedem o salário. Corrija as sanções ou os descontos e recalcule: assim não pode ser submetido."
+    },
+    "MISSING_BANK_IBAN": {
+      "short": "Sem IBAN",
+      "long": "Sem conta bancária (IBAN): não fica no ficheiro bancário e tem de ser pago de outra forma."
+    },
+    "ADVANCE_PARTIALLY_DEDUCTED": {
+      "short": "Prestação descontada em parte",
+      "long": "O líquido não chegou para toda a prestação: descontou-se o disponível e o resto passa para o mês seguinte."
+    },
+    "PARTIAL_MONTH": {
+      "short": "Mês incompleto",
+      "long": "Admissão ou saída durante o mês: base e subsídios contam só pelos dias de serviço."
+    },
+    "ZERO_BASE_SALARY": {
+      "short": "Salário zero",
+      "long": "O salário base é zero. Verifique o contrato."
+    }
+  },
+  "lines": {
+    "search": "Pesquisar por nome ou número",
+    "clear": "Limpar",
+    "employee": "Colaborador",
+    "days": "Dias a pagar",
+    "gross": "Bruto",
+    "employeeSs": "Segurança social",
+    "advances": "Adiantamentos",
+    "net": "Líquido",
+    "warnings": "Avisos",
+    "empty": "Nenhum colaborador corresponde.",
+    "error": "Não foi possível carregar os colaboradores.",
+    "retry": "Tentar novamente",
+    "notCalculated": "Ainda não calculado",
+    "notCalculatedHint": "Calcule o processamento para ver o salário de cada um."
+  },
+  "line": {
+    "source": "Abrir",
+    "bank": "Transferido para",
+    "noIban": "Sem IBAN: acrescente os dados bancários"
+  },
+  "breakdown": {
+    "net": "Salário líquido",
+    "earnings": "Abonos",
+    "deductions": "Descontos",
+    "totalEarnings": "Total de abonos",
+    "totalDeductions": "Total de descontos",
+    "company": "Pago pela entidade patronal",
+    "companyHint": "A parte da entidade patronal na segurança social: não é descontada no salário.",
+    "days": "dias: {{count}}",
+    "payableDays": "Dias a pagar",
+    "dayValue": "Valor do dia",
+    "hourValue": "Valor da hora",
+    "ssBase": "Base de incidência"
+  },
+  "components": {
+    "base_salary": "Salário base",
+    "allowance": "Subsídio",
+    "overtime": "Horas extra",
+    "bonus": "Prémio",
+    "recurring_bonus": "Prémio mensal",
+    "attendance_deduction": "Desconto de assiduidade",
+    "penalty": "Sanção",
+    "social_security_employee": "Segurança social (colaborador)",
+    "social_security_employer": "Segurança social (entidade patronal)",
+    "advance_installment": "Prestação de adiantamento"
+  },
+  "decide": {
+    "calculate": "Calcular",
+    "recalculate": "Recalcular",
+    "calculated": "Calculado: {{count}} colaboradores.",
+    "calculatedWithWarnings": "Calculado: {{count}} colaboradores, com {{warnings}} avisos a rever.",
+    "submit": "Submeter para aprovação",
+    "submitTitle": "Submeter {{month}} para aprovação?",
+    "submitDescription": "Colaboradores: {{count}} · líquido {{net}}. A contabilidade (não o próprio) aprova ou devolve.",
+    "submitConfirm": "Submeter",
+    "submitDone": "{{month}} submetido para aprovação.",
+    "approve": "Aprovar e lançar",
+    "approveTitle": "Aprovar os salários de {{month}}?",
+    "approveDescription": "Colaboradores: {{count}} · líquido {{net}}.",
+    "approveConfirm": "Aprovar e lançar",
+    "approveDone": "Salários de {{month}} aprovados e lançados.",
+    "lockTitle": "É definitivo",
+    "lockDescription": "É registado um lançamento, as prestações de adiantamentos ficam pagas, os recibos são disponibilizados e abre-se o ficheiro bancário. Depois já não pode ser alterado nem cancelado.",
+    "reject": "Devolver",
+    "rejectTitle": "Devolver {{month}}?",
+    "rejectDescription": "Volta a rascunho com o seu motivo, para ser corrigido e recalculado.",
+    "rejected": "{{month}} devolvido.",
+    "cancel": "Cancelar processamento",
+    "cancelTitle": "Cancelar os salários de {{month}}?",
+    "cancelDescription": "Nada foi pago. Depois pode criar outro processamento para o mês.",
+    "cancelConfirm": "Cancelar processamento",
+    "cancelDone": "Salários de {{month}} cancelados.",
+    "back": "Voltar",
+    "close": "Fechar"
+  },
+  "problems": {
+    "open": "Abrir",
+    "sheetStatus": {
+      "missing": "Sem folha",
+      "draft": "Rascunho",
+      "manager_approved": "A aguardar o RH",
+      "approved": "Aprovada"
+    },
+    "ATTENDANCE_NOT_APPROVED": {
+      "title": "Há folhas mensais por aprovar",
+      "hint": "O RH tem de aprovar a folha mensal de cada colaborador antes dos salários. Faltam estas:",
+      "fix": "Ir para as folhas mensais"
+    },
+    "NEGATIVE_NET_PAY": {
+      "title": "Alguns líquidos são negativos",
+      "hint": "Corrija as sanções ou os descontos, recalcule e submeta.",
+      "fix": ""
+    },
+    "STATUTORY_CONFIG_MISSING": {
+      "title": "Sem taxa de segurança social",
+      "hint": "Acrescente primeiro a taxa em vigor neste mês.",
+      "fix": "Taxas de segurança social"
+    },
+    "HEAD_OFFICE_NOT_FOUND": {
+      "title": "Sem sede",
+      "hint": "Os salários são processados na sede. Indique uma filial como sede.",
+      "fix": "Filiais"
+    },
+    "ACCOUNT_MAPPING_MISSING": {
+      "title": "Contas de salários não associadas",
+      "hint": "Associe as contas de salários na contabilidade antes de aprovar. Falta: {{key}}",
+      "fix": "Associação de contas"
+    },
+    "PERIOD_CLOSED": {
+      "title": "O período contabilístico está fechado",
+      "hint": "O lançamento tem a data do último dia do mês. Reabra esse período ou fale com a contabilidade.",
+      "fix": "Períodos contabilísticos"
+    },
+    "FISCAL_YEAR_NOT_CONFIGURED": {
+      "title": "O exercício não está configurado",
+      "hint": "Configure o exercício na contabilidade antes de aprovar.",
+      "fix": "Períodos contabilísticos"
+    }
+  },
+  "bank": {
+    "title": "Ficheiro de transferências",
+    "description": "Um ficheiro CSV para carregar no banco: uma linha por colaborador com IBAN e o seu líquido. Abre no Excel mantendo o árabe.",
+    "download": "Descarregar ficheiro",
+    "included": "Colaboradores no ficheiro",
+    "total": "Total a transferir",
+    "exceptions": "Fora do ficheiro",
+    "filename": "Nome do ficheiro:",
+    "exceptionsTitle": "A pagar de outra forma",
+    "exceptionsHint": "Estes colaboradores não têm IBAN, por isso não estão no ficheiro. Pague em numerário ou cheque, ou acrescente os dados bancários para o próximo mês.",
+    "fixIban": "Acrescentar dados bancários",
+    "error": "Não foi possível carregar o resumo do ficheiro bancário.",
+    "retry": "Tentar novamente"
+  },
+  "settings": {
+    "title": "Definições de salários",
+    "description": "Como se valorizam o dia e a hora e como se calcula a compensação de fim de serviço.",
+    "readOnly": "Pode consultar estas definições; para as alterar precisa da permissão de definições de salários.",
+    "save": "Guardar alterações",
+    "saved": "Definições de salários guardadas.",
+    "day": {
+      "title": "Valor do dia e da hora",
+      "description": "Usado em faltas, licenças sem vencimento, sanções em dias e horas extra.",
+      "divisor": "Dias do mês",
+      "divisorHint": "Valor do dia = salário base ÷ este número (1–31).",
+      "hours": "Horas do dia",
+      "hoursHint": "Valor da hora = valor do dia ÷ este número (1–24).",
+      "example": "Exemplo: com um salário de {{salary}}, um dia vale {{day}} e uma hora {{hour}}."
+    },
+    "eos": {
+      "title": "Compensação de fim de serviço",
+      "description": "O que é devido ao colaborador no fim do serviço. Mostrada na ficha; nada é pago nem lançado automaticamente.",
+      "basis": "Calculada sobre",
+      "bases": {
+        "base_salary": "Salário base",
+        "base_salaryHint": "Os subsídios não contam.",
+        "base_plus_allowances": "Base + subsídios",
+        "base_plus_allowancesHint": "Somam-se os subsídios do último contrato."
+      },
+      "daysPerYear": "Dias por ano de serviço",
+      "daysPerYearHint": "Quantos dias de salário cada ano gera (0–365).",
+      "minMonths": "Serviço mínimo (meses)",
+      "minMonthsHint": "Abaixo disto nada é devido (0–600).",
+      "prorate": "Contar a fração do ano",
+      "prorateHint": "Ligado: 2 anos e 6 meses contam como 2,5 anos. Desligado: só contam os anos completos.",
+      "exampleTitle": "Exemplo",
+      "exampleEmployee": "Um colaborador com base de {{salary}} e subsídios de {{allowances}}, após 2 anos e 6 meses:",
+      "exampleResult": "{{basis}} ÷ {{divisor}} × {{days}} dias × {{years}} anos = {{amount}}",
+      "exampleNotEntitled": "Nada é devido: o serviço é inferior ao mínimo de {{months}} meses.",
+      "calcOnly": "Apenas um cálculo: o pagamento é feito fora dos salários."
+    }
+  },
+  "ss": {
+    "title": "Taxas de segurança social",
+    "description": "A parte do colaborador e a da entidade patronal, em percentagem. O processamento usa a taxa em vigor no último dia do mês.",
+    "add": "Nova taxa",
+    "addTitle": "Nova taxa de segurança social",
+    "addDescription": "Aplica-se a partir da sua data. Os meses anteriores mantêm a sua taxa.",
+    "addSubmit": "Acrescentar taxa",
+    "added": "Taxa de segurança social acrescentada.",
+    "effectiveFrom": "Em vigor desde",
+    "effectiveFromHint": "Só pode começar uma taxa em cada data.",
+    "employeeRate": "Parte do colaborador (%)",
+    "employerRate": "Parte da entidade patronal (%)",
+    "notes": "Notas",
+    "example": "Sobre uma base de {{base}}: o colaborador paga {{employee}} e a entidade patronal {{employer}}.",
+    "baseHint": "A base é o salário base + subsídios + prémios mensais recorrentes.",
+    "noEdit": "As taxas nunca são editadas nem apagadas. Para mudar, acrescente uma nova a partir da data da mudança.",
+    "current": "Em vigor desde {{date}}",
+    "none": "Ainda sem taxa de segurança social",
+    "noneHint": "Sem ela não é possível calcular salários. Acrescente a taxa em vigor.",
+    "history": "Todas as taxas",
+    "historyEmpty": "Ainda sem taxas.",
+    "from": "Desde {{date}}",
+    "inForce": "Em vigor",
+    "error": "Não foi possível carregar as taxas.",
+    "retry": "Tentar novamente"
+  },
+  "eos": {
+    "asOf": "Na data de",
+    "asOfHint": "Vazio: a data de fim de serviço, ou hoje.",
+    "settings": "Definições de fim de serviço",
+    "owed": "{{amount}} devidos em {{date}}",
+    "notOwed": "Ainda nada é devido",
+    "notOwedHint": "O mínimo é de {{count}} meses de serviço; este colaborador tem {{months}}.",
+    "calcOnly": "Apenas um cálculo: daqui nada é pago nem lançado.",
+    "service": "Serviço",
+    "serviceValue": "{{years}} anos ({{months}} meses · {{days}} dias)",
+    "basis": {
+      "base_salary": "Base: salário base",
+      "base_plus_allowances": "Base: base + subsídios"
+    },
+    "counted": "Anos contados",
+    "amount": "Montante devido",
+    "howTitle": "Como foi calculado",
+    "dates": "Serviço",
+    "datesValue": "De {{from}} a {{to}}",
+    "salaryParts": "Salário",
+    "salaryPartsValue": "Base {{base}} · subsídios {{allowances}}",
+    "formula": "Cálculo",
+    "formulaValue": "Valor do dia {{day}} × {{days}} dias × {{years}} anos = {{amount}}",
+    "rules": "Regras",
+    "rulesProrate": "A fração do ano conta proporcionalmente · serviço mínimo {{count}} meses.",
+    "rulesWhole": "Só contam os anos completos · serviço mínimo {{count}} meses.",
+    "error": "Não foi possível calcular a compensação de fim de serviço.",
+    "retry": "Tentar novamente"
+  },
+  "mine": {
+    "year": "Ano",
+    "gross": "Bruto {{gross}}",
+    "empty": "Sem recibos em {{year}}",
+    "emptyHint": "O recibo aparece aqui quando os salários do mês são aprovados.",
+    "notLinked": "A sua conta não está associada a uma ficha de colaborador",
+    "notLinkedHint": "Peça ao RH para a associar e ver os seus recibos.",
+    "error": "Não foi possível carregar os seus recibos.",
+    "retry": "Tentar novamente",
+    "slipTitle": "Recibo de {{month}}",
+    "slipDescription": "Tudo o que ganhou este mês e cada desconto.",
+    "close": "Fechar"
+  },
+  "form": {
+    "required": "Obrigatório.",
+    "dayDivisorRange": "Introduza um número inteiro de 1 a 31.",
+    "hoursRange": "Introduza um número de 1 a 24 (até 2 casas decimais).",
+    "daysPerYearRange": "Introduza um número de 0 a 365 (até 2 casas decimais).",
+    "minMonthsRange": "Introduza um número inteiro de 0 a 600.",
+    "rateRange": "Introduza uma percentagem de 0 a 100 (até 4 casas decimais).",
+    "periodRequired": "Escolha o mês.",
+    "tooLong": "Demasiado longo."
+  }
+}

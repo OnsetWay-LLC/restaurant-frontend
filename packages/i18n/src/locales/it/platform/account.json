@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Altre richieste in arrivo",
-      "description": "Qui compariranno buste paga e valutazioni delle prestazioni."
+      "description": "Qui compariranno le valutazioni delle prestazioni."
     }
   },
   "loadError": "Impossibile caricare le tue presenze.",
@@ -82,6 +82,11 @@
       "nav": "Anticipi",
       "title": "I miei anticipi",
       "description": "Richiedi un anticipo sullo stipendio e seguilo fino alla restituzione."
+    },
+    "payslips": {
+      "nav": "Cedolini",
+      "title": "I miei cedolini",
+      "description": "I tuoi cedolini mensili: tutte le competenze e ogni trattenuta."
     }
   },
   "home": {
@@ -126,6 +131,12 @@
     },
     "shift": {
       "title": "Turno attuale"
+    },
+    "payslip": {
+      "title": "Il mio ultimo stipendio",
+      "empty": "Ancora nessun cedolino.",
+      "error": "Impossibile caricare i tuoi cedolini.",
+      "net": "Stipendio netto"
     }
   }
 }

@@ -1,0 +1,377 @@
+{
+  "statuses": {
+    "draft": "Entwurf",
+    "pending_approval": "Wartet auf Freigabe",
+    "posted": "Freigegeben 🔒",
+    "cancelled": "Storniert"
+  },
+  "stages": {
+    "created": "Angelegt",
+    "calculated": "Berechnet",
+    "submitted": "Eingereicht",
+    "posted": "Freigegeben"
+  },
+  "guide": {
+    "step": "Schritt {{number}}",
+    "attendance": "Anwesenheit abschließen",
+    "attendanceHint": "Abwesenheiten, Verspätungen, Kurzurlaube, Korrekturen",
+    "sheets": "Monatsbögen freigeben",
+    "sheetsHint": "Filialleitung, dann HR – für jede Filiale",
+    "run": "Gehaltslauf vorbereiten",
+    "runHint": "Monat anlegen, berechnen, prüfen, einreichen",
+    "approve": "Buchhaltung gibt frei",
+    "approveHint": "Buchungssatz und Bankdatei",
+    "payslips": "Abrechnungen für alle",
+    "payslipsHint": "Unter «Mein Konto» › Abrechnungen"
+  },
+  "list": {
+    "title": "Gehaltsabrechnung",
+    "description": "Ein Gehaltslauf pro Monat für alle Filialen: aus den freigegebenen Monatsbögen berechnet, von der Buchhaltung freigegeben und per Bankdatei ausgezahlt.",
+    "new": "Neuer Gehaltslauf",
+    "statusLabel": "Status des Laufs",
+    "all": "Alle",
+    "year": "Jahr",
+    "employees": "Mitarbeitende",
+    "empty": "Keine Gehaltsläufe in {{year}}",
+    "emptyHint": "Starte mit „Neuer Gehaltslauf“, sobald die Monatsbögen freigegeben sind.",
+    "notCalculated": "Noch nicht berechnet",
+    "returned": "Zurückgegeben: {{reason}}"
+  },
+  "create": {
+    "title": "Neuer Gehaltslauf",
+    "description": "Legt die Gehälter des Monats als Entwurf an. Ausgezahlt wird erst nach der Freigabe durch die Buchhaltung.",
+    "period": "Monat",
+    "periodHint": "Meist der Vormonat, nachdem seine Anwesenheitsbögen freigegeben sind.",
+    "submit": "Lauf anlegen",
+    "done": "Gehälter für {{month}} als Entwurf angelegt.",
+    "exists": "Für {{month}} gibt es bereits einen Gehaltslauf",
+    "openExisting": "Öffnen",
+    "allBranches": "Ein Lauf für alle Filialen",
+    "allBranchesHint": "Er wird in der Zentrale angelegt und umfasst alle, die im Monat in irgendeiner Filiale gearbeitet haben."
+  },
+  "detail": {
+    "back": "Gehaltsabrechnung",
+    "tabsLabel": "Bereiche des Gehaltslaufs",
+    "title": "Gehälter – {{month}}",
+    "subtitle": "Mitarbeitende: {{count}}",
+    "tabs": {
+      "summary": "Übersicht",
+      "employees": "Mitarbeitende",
+      "bank": "Bankdatei"
+    },
+    "path": "Freigabeweg",
+    "returned": "Die Buchhaltung hat diesen Lauf zurückgegeben",
+    "calculateFirst": "Gehälter berechnen",
+    "calculateFirstHint": "Die Berechnung bildet jedes Gehalt aus dem freigegebenen Monatsbogen, dem Vertrag, freigegebenen Prämien und Abzügen sowie Vorschussraten. Vor dem Einreichen kannst du beliebig oft neu berechnen.",
+    "waitingApproval": "Wartet auf die Freigabe der Buchhaltung",
+    "ownSubmission": "Du hast diesen Lauf eingereicht – jemand anderes muss ihn freigeben",
+    "waitingApprovalHint": "Die Freigabe bucht den Buchungssatz, zieht Vorschussraten ab, stellt die Abrechnungen bereit und öffnet die Bankdatei. Er kann auch mit Begründung zurückgegeben werden.",
+    "posted": "Die Gehälter für {{month}} sind freigegeben und gesperrt",
+    "postedHint": "Sie können nicht mehr geändert oder storniert werden.",
+    "openEntry": "Buchungssatz öffnen",
+    "cancelled": "Dieser Lauf wurde storniert. Für denselben Monat kann ein neuer angelegt werden."
+  },
+  "path": {
+    "created": "Angelegt",
+    "calculated": "Zuletzt berechnet",
+    "submitted": "Zur Freigabe eingereicht",
+    "returned": "Zurückgegeben",
+    "approved": "Freigegeben und gebucht",
+    "cancelled": "Storniert"
+  },
+  "totals": {
+    "title": "Summen des Monats",
+    "employees": "Mitarbeitende",
+    "earnings": "Bezüge",
+    "deductions": "Anwesenheitsabzüge und Strafen",
+    "gross": "Brutto",
+    "employeeSs": "Sozialversicherung (Mitarbeitende)",
+    "employerSs": "Sozialversicherung (Unternehmen)",
+    "advances": "Vorschussraten",
+    "net": "Netto"
+  },
+  "formula": {
+    "title": "So setzt es sich zusammen",
+    "gross": "Brutto = Bezüge − Anwesenheitsabzüge − Strafen",
+    "ss": "Sozialversicherung auf Grundgehalt + Zulagen + monatliche Prämien",
+    "ssRates": "Anteil Mitarbeitende {{employee}} · Anteil Unternehmen {{employer}} (der Unternehmensanteil wird nicht vom Gehalt abgezogen).",
+    "net": "Netto = Brutto − SV-Anteil Mitarbeitende − Vorschussraten",
+    "dayValue": "Tageswert = Grundgehalt ÷ {{divisor}} · Stundenwert = Tageswert ÷ {{hours}}"
+  },
+  "warnings": {
+    "title": "Was die Berechnung gefunden hat",
+    "none": "Ohne Hinweise berechnet (Mitarbeitende: {{count}}).",
+    "count": "Mitarbeitende: {{count}}",
+    "blocks": "Verhindert das Einreichen",
+    "NEGATIVE_NET_PAY": {
+      "short": "Negatives Netto",
+      "long": "Die Abzüge übersteigen das Gehalt. Korrigiere Strafen oder Abzüge und berechne neu – so kann der Lauf nicht eingereicht werden."
+    },
+    "MISSING_BANK_IBAN": {
+      "short": "Keine IBAN",
+      "long": "Keine Bankverbindung (IBAN) hinterlegt: Die Person fehlt in der Bankdatei und muss anders bezahlt werden."
+    },
+    "ADVANCE_PARTIALLY_DEDUCTED": {
+      "short": "Rate teilweise abgezogen",
+      "long": "Das Netto reichte nicht für die ganze Vorschussrate: Der verfügbare Betrag wurde abgezogen, der Rest folgt im nächsten Monat."
+    },
+    "PARTIAL_MONTH": {
+      "short": "Teilmonat",
+      "long": "Eintritt oder Austritt im Laufe des Monats: Grundgehalt und Zulagen zählen nur für die Beschäftigungstage."
+    },
+    "ZERO_BASE_SALARY": {
+      "short": "Gehalt null",
+      "long": "Das Grundgehalt ist null. Prüfe den Vertrag."
+    }
+  },
+  "lines": {
+    "search": "Nach Name oder Nummer suchen",
+    "clear": "Leeren",
+    "employee": "Mitarbeitende",
+    "days": "Bezahlte Tage",
+    "gross": "Brutto",
+    "employeeSs": "Sozialversicherung",
+    "advances": "Vorschüsse",
+    "net": "Netto",
+    "warnings": "Hinweise",
+    "empty": "Keine Treffer.",
+    "error": "Die Mitarbeitenden konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "notCalculated": "Noch nicht berechnet",
+    "notCalculatedHint": "Berechne den Lauf, um jedes Gehalt zu sehen."
+  },
+  "line": {
+    "source": "Öffnen",
+    "bank": "Überweisung an",
+    "noIban": "Keine IBAN – Bankdaten ergänzen"
+  },
+  "breakdown": {
+    "net": "Nettogehalt",
+    "earnings": "Bezüge",
+    "deductions": "Abzüge",
+    "totalEarnings": "Summe Bezüge",
+    "totalDeductions": "Summe Abzüge",
+    "company": "Zahlt das Unternehmen",
+    "companyHint": "Der Unternehmensanteil der Sozialversicherung – nicht vom Gehalt abgezogen.",
+    "days": "Tage: {{count}}",
+    "payableDays": "Bezahlte Tage",
+    "dayValue": "Tageswert",
+    "hourValue": "Stundenwert",
+    "ssBase": "SV-Bemessungsgrundlage"
+  },
+  "components": {
+    "base_salary": "Grundgehalt",
+    "allowance": "Zulage",
+    "overtime": "Überstunden",
+    "bonus": "Prämie",
+    "recurring_bonus": "Monatliche Prämie",
+    "attendance_deduction": "Anwesenheitsabzug",
+    "penalty": "Abzug (Strafe)",
+    "social_security_employee": "Sozialversicherung (Mitarbeitende)",
+    "social_security_employer": "Sozialversicherung (Unternehmen)",
+    "advance_installment": "Vorschussrate"
+  },
+  "decide": {
+    "calculate": "Berechnen",
+    "recalculate": "Neu berechnen",
+    "calculated": "Berechnet: {{count}} Mitarbeitende.",
+    "calculatedWithWarnings": "Berechnet: {{count}} Mitarbeitende, {{warnings}} Hinweise zu prüfen.",
+    "submit": "Zur Freigabe einreichen",
+    "submitTitle": "{{month}} zur Freigabe einreichen?",
+    "submitDescription": "Mitarbeitende: {{count}} · Netto {{net}}. Die Buchhaltung (nicht du) gibt frei oder gibt zurück.",
+    "submitConfirm": "Einreichen",
+    "submitDone": "{{month}} zur Freigabe eingereicht.",
+    "approve": "Freigeben und buchen",
+    "approveTitle": "Gehälter für {{month}} freigeben?",
+    "approveDescription": "Mitarbeitende: {{count}} · Netto {{net}}.",
+    "approveConfirm": "Freigeben und buchen",
+    "approveDone": "Gehälter für {{month}} freigegeben und gebucht.",
+    "lockTitle": "Das ist endgültig",
+    "lockDescription": "Ein Buchungssatz wird gebucht, Vorschussraten gelten als bezahlt, die Abrechnungen werden bereitgestellt und die Bankdatei geöffnet. Danach kann der Lauf weder geändert noch storniert werden.",
+    "reject": "Zurückgeben",
+    "rejectTitle": "{{month}} zurückgeben?",
+    "rejectDescription": "Er wird mit deiner Begründung wieder Entwurf, um korrigiert und neu berechnet zu werden.",
+    "rejected": "{{month}} zurückgegeben.",
+    "cancel": "Lauf stornieren",
+    "cancelTitle": "Gehälter für {{month}} stornieren?",
+    "cancelDescription": "Es wurde nichts ausgezahlt. Danach kann ein neuer Lauf für den Monat angelegt werden.",
+    "cancelConfirm": "Lauf stornieren",
+    "cancelDone": "Gehälter für {{month}} storniert.",
+    "back": "Zurück",
+    "close": "Schließen"
+  },
+  "problems": {
+    "open": "Öffnen",
+    "sheetStatus": {
+      "missing": "Kein Bogen",
+      "draft": "Entwurf",
+      "manager_approved": "Wartet auf HR",
+      "approved": "Freigegeben"
+    },
+    "ATTENDANCE_NOT_APPROVED": {
+      "title": "Monatsbögen nicht freigegeben",
+      "hint": "Vor der Gehaltsabrechnung muss HR den Monatsbogen aller Mitarbeitenden freigeben. Diese fehlen noch:",
+      "fix": "Zu den Monatsbögen"
+    },
+    "NEGATIVE_NET_PAY": {
+      "title": "Einige Nettogehälter sind negativ",
+      "hint": "Korrigiere ihre Strafen oder Abzüge, berechne neu und reiche dann ein.",
+      "fix": ""
+    },
+    "STATUTORY_CONFIG_MISSING": {
+      "title": "Kein Sozialversicherungssatz",
+      "hint": "Lege zuerst den für diesen Monat gültigen Satz an.",
+      "fix": "Sozialversicherungssätze"
+    },
+    "HEAD_OFFICE_NOT_FOUND": {
+      "title": "Keine Zentrale",
+      "hint": "Die Gehaltsabrechnung läuft über die Zentrale. Markiere eine Filiale als Zentrale.",
+      "fix": "Filialen"
+    },
+    "ACCOUNT_MAPPING_MISSING": {
+      "title": "Gehaltskonten nicht verknüpft",
+      "hint": "Verknüpfe vor der Freigabe die Gehaltskonten in der Buchhaltung. Es fehlt: {{key}}",
+      "fix": "Kontenzuordnung"
+    },
+    "PERIOD_CLOSED": {
+      "title": "Die Buchungsperiode ist geschlossen",
+      "hint": "Der Buchungssatz trägt das Datum des letzten Monatstags. Öffne die Periode wieder oder frage die Buchhaltung.",
+      "fix": "Buchungsperioden"
+    },
+    "FISCAL_YEAR_NOT_CONFIGURED": {
+      "title": "Geschäftsjahr nicht eingerichtet",
+      "hint": "Richte vor der Freigabe das Geschäftsjahr in der Buchhaltung ein.",
+      "fix": "Buchungsperioden"
+    }
+  },
+  "bank": {
+    "title": "Bankdatei für Überweisungen",
+    "description": "Eine CSV-Datei für deine Bank: eine Zeile pro Person mit IBAN und Nettogehalt. Sie öffnet sich in Excel, Arabisch bleibt erhalten.",
+    "download": "Datei herunterladen",
+    "included": "Personen in der Datei",
+    "total": "Gesamtbetrag",
+    "exceptions": "Nicht in der Datei",
+    "filename": "Dateiname:",
+    "exceptionsTitle": "Anders auszuzahlen",
+    "exceptionsHint": "Diese Personen haben keine IBAN und fehlen daher in der Datei. Zahle bar oder per Scheck aus oder ergänze ihre Bankdaten für den nächsten Monat.",
+    "fixIban": "Bankdaten ergänzen",
+    "error": "Die Übersicht der Bankdatei konnte nicht geladen werden.",
+    "retry": "Erneut versuchen"
+  },
+  "settings": {
+    "title": "Gehaltseinstellungen",
+    "description": "Wie Tag und Stunde bewertet werden und wie die Abfindung bei Dienstende berechnet wird.",
+    "readOnly": "Du kannst diese Einstellungen ansehen; Änderungen erfordern die Berechtigung für Gehaltseinstellungen.",
+    "save": "Änderungen speichern",
+    "saved": "Gehaltseinstellungen gespeichert.",
+    "day": {
+      "title": "Tages- und Stundenwert",
+      "description": "Wird für Abwesenheit, unbezahlten Urlaub, Strafen in Tagen und Überstunden verwendet.",
+      "divisor": "Tage pro Monat",
+      "divisorHint": "Tageswert = Grundgehalt ÷ diese Zahl (1–31).",
+      "hours": "Stunden pro Tag",
+      "hoursHint": "Stundenwert = Tageswert ÷ diese Zahl (1–24).",
+      "example": "Beispiel: Ein Gehalt von {{salary}} → ein Tag ist {{day}} wert, eine Stunde {{hour}}."
+    },
+    "eos": {
+      "title": "Abfindung bei Dienstende",
+      "description": "Was einer Person bei Ende des Dienstverhältnisses zusteht. Wird in der Personalakte angezeigt; nichts wird automatisch ausgezahlt oder gebucht.",
+      "basis": "Berechnet auf",
+      "bases": {
+        "base_salary": "Grundgehalt",
+        "base_salaryHint": "Zulagen zählen nicht.",
+        "base_plus_allowances": "Grundgehalt + Zulagen",
+        "base_plus_allowancesHint": "Die Zulagen des letzten Vertrags werden addiert."
+      },
+      "daysPerYear": "Tage pro Dienstjahr",
+      "daysPerYearHint": "Wie viele Tagesgehälter jedes Jahr bringt (0–365).",
+      "minMonths": "Mindestdienstzeit (Monate)",
+      "minMonthsHint": "Darunter besteht kein Anspruch (0–600).",
+      "prorate": "Angefangene Jahre anteilig",
+      "prorateHint": "An: 2 Jahre und 6 Monate zählen als 2,5 Jahre. Aus: Nur volle Jahre zählen.",
+      "exampleTitle": "Beispiel",
+      "exampleEmployee": "Eine Person mit {{salary}} Grundgehalt und {{allowances}} Zulagen nach 2 Jahren und 6 Monaten:",
+      "exampleResult": "{{basis}} ÷ {{divisor}} × {{days}} Tage × {{years}} Jahre = {{amount}}",
+      "exampleNotEntitled": "Kein Anspruch: Die Dienstzeit liegt unter dem Minimum von {{months}} Monaten.",
+      "calcOnly": "Nur eine Berechnung – die Auszahlung erfolgt außerhalb der Gehaltsabrechnung."
+    }
+  },
+  "ss": {
+    "title": "Sozialversicherungssätze",
+    "description": "Anteil der Mitarbeitenden und des Unternehmens in Prozent. Ein Gehaltslauf nutzt den am letzten Monatstag gültigen Satz.",
+    "add": "Neuer Satz",
+    "addTitle": "Neuer Sozialversicherungssatz",
+    "addDescription": "Er gilt ab seinem Datum. Frühere Monate behalten ihren Satz.",
+    "addSubmit": "Satz hinzufügen",
+    "added": "Sozialversicherungssatz hinzugefügt.",
+    "effectiveFrom": "Gültig ab",
+    "effectiveFromHint": "An einem Datum kann nur ein Satz beginnen.",
+    "employeeRate": "Anteil Mitarbeitende (%)",
+    "employerRate": "Anteil Unternehmen (%)",
+    "notes": "Notizen",
+    "example": "Bei einer Grundlage von {{base}}: Mitarbeitende zahlen {{employee}}, das Unternehmen {{employer}}.",
+    "baseHint": "Grundlage ist das Grundgehalt + Zulagen + monatliche Prämien.",
+    "noEdit": "Sätze werden nie geändert oder gelöscht. Für eine Änderung einen neuen Satz ab dem Änderungsdatum anlegen.",
+    "current": "Gültig seit {{date}}",
+    "none": "Noch kein Sozialversicherungssatz",
+    "noneHint": "Ohne Satz kann keine Gehaltsabrechnung berechnet werden. Lege den gültigen Satz an.",
+    "history": "Alle Sätze",
+    "historyEmpty": "Noch keine Sätze.",
+    "from": "Ab {{date}}",
+    "inForce": "Gültig",
+    "error": "Die Sätze konnten nicht geladen werden.",
+    "retry": "Erneut versuchen"
+  },
+  "eos": {
+    "asOf": "Stichtag",
+    "asOfHint": "Leer: Datum des Dienstendes oder heute.",
+    "settings": "Einstellungen zur Abfindung",
+    "owed": "{{amount}} Anspruch zum {{date}}",
+    "notOwed": "Noch kein Anspruch",
+    "notOwedHint": "Das Minimum sind {{count}} Monate Dienstzeit; diese Person hat {{months}}.",
+    "calcOnly": "Nur eine Berechnung: Von hier wird nichts ausgezahlt oder gebucht.",
+    "service": "Dienstzeit",
+    "serviceValue": "{{years}} Jahre ({{months}} Monate · {{days}} Tage)",
+    "basis": {
+      "base_salary": "Grundlage: Grundgehalt",
+      "base_plus_allowances": "Grundlage: Grundgehalt + Zulagen"
+    },
+    "counted": "Gezählte Jahre",
+    "amount": "Anspruch",
+    "howTitle": "So wurde gerechnet",
+    "dates": "Dienstzeit",
+    "datesValue": "Vom {{from}} bis {{to}}",
+    "salaryParts": "Gehalt",
+    "salaryPartsValue": "Grundgehalt {{base}} · Zulagen {{allowances}}",
+    "formula": "Berechnung",
+    "formulaValue": "Tageswert {{day}} × {{days}} Tage × {{years}} Jahre = {{amount}}",
+    "rules": "Regeln",
+    "rulesProrate": "Angefangene Jahre zählen anteilig · Mindestdienstzeit {{count}} Monate.",
+    "rulesWhole": "Nur volle Jahre zählen · Mindestdienstzeit {{count}} Monate.",
+    "error": "Die Abfindung konnte nicht berechnet werden.",
+    "retry": "Erneut versuchen"
+  },
+  "mine": {
+    "year": "Jahr",
+    "gross": "Brutto {{gross}}",
+    "empty": "Keine Abrechnungen in {{year}}",
+    "emptyHint": "Eine Abrechnung erscheint hier, sobald die Gehälter des Monats freigegeben sind.",
+    "notLinked": "Dein Konto ist mit keiner Personalakte verknüpft",
+    "notLinkedHint": "Bitte HR um die Verknüpfung, um deine Abrechnungen zu sehen.",
+    "error": "Deine Abrechnungen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "slipTitle": "Abrechnung – {{month}}",
+    "slipDescription": "Alles, was du in diesem Monat verdient hast, und jeder Abzug.",
+    "close": "Schließen"
+  },
+  "form": {
+    "required": "Pflichtfeld.",
+    "dayDivisorRange": "Gib eine ganze Zahl von 1 bis 31 ein.",
+    "hoursRange": "Gib eine Zahl von 1 bis 24 ein (bis zu 2 Nachkommastellen).",
+    "daysPerYearRange": "Gib eine Zahl von 0 bis 365 ein (bis zu 2 Nachkommastellen).",
+    "minMonthsRange": "Gib eine ganze Zahl von 0 bis 600 ein.",
+    "rateRange": "Gib einen Prozentsatz von 0 bis 100 ein (bis zu 4 Nachkommastellen).",
+    "periodRequired": "Wähle den Monat.",
+    "tooLong": "Zu lang."
+  }
+}

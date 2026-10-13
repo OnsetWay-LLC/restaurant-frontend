@@ -1,0 +1,377 @@
+{
+  "statuses": {
+    "draft": "Taslak",
+    "pending_approval": "Onay bekliyor",
+    "posted": "Onaylandı 🔒",
+    "cancelled": "İptal edildi"
+  },
+  "stages": {
+    "created": "Oluşturuldu",
+    "calculated": "Hesaplandı",
+    "submitted": "Gönderildi",
+    "posted": "Onaylandı"
+  },
+  "guide": {
+    "step": "{{number}}. adım",
+    "attendance": "Devamı kapatın",
+    "attendanceHint": "Devamsızlık, gecikme, kısa izin ve düzeltmeler",
+    "sheets": "Aylık çizelgeleri onaylayın",
+    "sheetsHint": "Önce şube müdürü, sonra İK – her şube için",
+    "run": "Bordroyu hazırlayın",
+    "runHint": "Ayı oluşturun, hesaplayın, inceleyin, gönderin",
+    "approve": "Muhasebe onaylar",
+    "approveHint": "Muhasebe kaydı ve banka dosyası",
+    "payslips": "Çalışanlar bordrolarını görür",
+    "payslipsHint": "«Hesabım» › Bordrolar bölümünde"
+  },
+  "list": {
+    "title": "Bordro",
+    "description": "Tüm şubeler için ayda bir bordro: onaylı aylık çizelgelerden hesaplanır, muhasebe onaylar, banka dosyasıyla ödenir.",
+    "new": "Yeni bordro",
+    "statusLabel": "Bordro durumu",
+    "all": "Tümü",
+    "year": "Yıl",
+    "employees": "Çalışanlar",
+    "empty": "{{year}} yılında bordro yok",
+    "emptyHint": "Ayın çizelgeleri onaylanınca «Yeni bordro» ile başlayın.",
+    "notCalculated": "Henüz hesaplanmadı",
+    "returned": "Geri gönderildi: {{reason}}"
+  },
+  "create": {
+    "title": "Yeni bordro",
+    "description": "Ayın bordrosunu taslak olarak oluşturur. Muhasebe onaylamadan hiçbir ödeme yapılmaz.",
+    "period": "Ay",
+    "periodHint": "Genellikle geçen ay, devam çizelgeleri onaylandıktan sonra.",
+    "submit": "Bordroyu oluştur",
+    "done": "{{month}} bordrosu taslak olarak oluşturuldu.",
+    "exists": "{{month}} için zaten bir bordro var",
+    "openExisting": "Aç",
+    "allBranches": "Tüm şubeler için tek bordro",
+    "allBranchesHint": "Merkez şubede oluşturulur ve ay içinde herhangi bir şubede çalışan herkesi kapsar."
+  },
+  "detail": {
+    "back": "Bordro",
+    "tabsLabel": "Bordro bölümleri",
+    "title": "{{month}} bordrosu",
+    "subtitle": "Çalışan sayısı: {{count}}",
+    "tabs": {
+      "summary": "Özet",
+      "employees": "Çalışanlar",
+      "bank": "Banka dosyası"
+    },
+    "path": "Onay akışı",
+    "returned": "Muhasebe bu bordroyu geri gönderdi",
+    "calculateFirst": "Bordroyu hesaplayın",
+    "calculateFirstHint": "Hesaplama her maaşı onaylı aylık çizelgeden, sözleşmeden, onaylı prim ve cezalardan ve avans taksitlerinden oluşturur. Göndermeden önce istediğiniz kadar yeniden hesaplayabilirsiniz.",
+    "waitingApproval": "Muhasebe onayı bekleniyor",
+    "ownSubmission": "Bu bordroyu siz gönderdiniz; başka biri onaylamalı",
+    "waitingApprovalHint": "Onay; muhasebe kaydını işler, avans taksitlerini keser, bordroları yayınlar ve banka dosyasını açar. Gerekçeyle geri de gönderilebilir.",
+    "posted": "{{month}} bordrosu onaylandı ve kilitlendi",
+    "postedHint": "Artık değiştirilemez veya iptal edilemez.",
+    "openEntry": "Muhasebe kaydını aç",
+    "cancelled": "Bu bordro iptal edildi. Aynı ay için yenisi oluşturulabilir."
+  },
+  "path": {
+    "created": "Oluşturuldu",
+    "calculated": "Son hesaplama",
+    "submitted": "Onaya gönderildi",
+    "returned": "Geri gönderildi",
+    "approved": "Onaylandı ve işlendi",
+    "cancelled": "İptal edildi"
+  },
+  "totals": {
+    "title": "Ay toplamları",
+    "employees": "Çalışanlar",
+    "earnings": "Kazançlar",
+    "deductions": "Devam kesintileri ve cezalar",
+    "gross": "Brüt",
+    "employeeSs": "SGK (çalışan payı)",
+    "employerSs": "SGK (işveren payı)",
+    "advances": "Avans taksitleri",
+    "net": "Net"
+  },
+  "formula": {
+    "title": "Nasıl hesaplanır",
+    "gross": "Brüt = kazançlar − devam kesintileri − cezalar",
+    "ss": "SGK; temel ücret + yan ödemeler + düzenli aylık primler üzerinden",
+    "ssRates": "Çalışan payı {{employee}} · işveren payı {{employer}} (işveren payı maaştan kesilmez).",
+    "net": "Net = brüt − çalışan SGK payı − avans taksitleri",
+    "dayValue": "Gün değeri = temel ücret ÷ {{divisor}} · saat değeri = gün ÷ {{hours}}"
+  },
+  "warnings": {
+    "title": "Hesaplamanın bulduğu",
+    "none": "Uyarısız hesaplandı (çalışan sayısı: {{count}}).",
+    "count": "Çalışan sayısı: {{count}}",
+    "blocks": "Göndermeyi engeller",
+    "NEGATIVE_NET_PAY": {
+      "short": "Eksi net",
+      "long": "Kesintiler maaştan fazla. Ceza veya kesintileri düzeltip yeniden hesaplayın; bu hâliyle gönderilemez."
+    },
+    "MISSING_BANK_IBAN": {
+      "short": "IBAN yok",
+      "long": "Kayıtlı banka hesabı (IBAN) yok: banka dosyasında yer almaz, başka yolla ödenmelidir."
+    },
+    "ADVANCE_PARTIALLY_DEDUCTED": {
+      "short": "Taksit kısmen kesildi",
+      "long": "Net, avans taksitinin tamamına yetmedi: mevcut tutar kesildi, kalanı sonraki aya aktarıldı."
+    },
+    "PARTIAL_MONTH": {
+      "short": "Kısmi ay",
+      "long": "Ay içinde işe giriş veya çıkış: temel ücret ve yan ödemeler yalnızca çalışılan günler için sayılır."
+    },
+    "ZERO_BASE_SALARY": {
+      "short": "Sıfır maaş",
+      "long": "Temel ücret sıfır. Sözleşmeyi kontrol edin."
+    }
+  },
+  "lines": {
+    "search": "Ad veya sicil no ile arayın",
+    "clear": "Temizle",
+    "employee": "Çalışan",
+    "days": "Ödenecek gün",
+    "gross": "Brüt",
+    "employeeSs": "SGK",
+    "advances": "Avanslar",
+    "net": "Net",
+    "warnings": "Uyarılar",
+    "empty": "Eşleşen çalışan yok.",
+    "error": "Çalışanlar yüklenemedi.",
+    "retry": "Tekrar dene",
+    "notCalculated": "Henüz hesaplanmadı",
+    "notCalculatedHint": "Her çalışanın maaşını görmek için bordroyu hesaplayın."
+  },
+  "line": {
+    "source": "Aç",
+    "bank": "Ödeneceği hesap",
+    "noIban": "IBAN yok — banka bilgilerini ekleyin"
+  },
+  "breakdown": {
+    "net": "Net maaş",
+    "earnings": "Kazançlar",
+    "deductions": "Kesintiler",
+    "totalEarnings": "Toplam kazanç",
+    "totalDeductions": "Toplam kesinti",
+    "company": "İşverenin ödediği",
+    "companyHint": "İşverenin SGK payı; maaştan kesilmez.",
+    "days": "gün: {{count}}",
+    "payableDays": "Ödenecek gün",
+    "dayValue": "Gün değeri",
+    "hourValue": "Saat değeri",
+    "ssBase": "SGK matrahı"
+  },
+  "components": {
+    "base_salary": "Temel ücret",
+    "allowance": "Yan ödeme",
+    "overtime": "Fazla mesai",
+    "bonus": "Prim",
+    "recurring_bonus": "Aylık prim",
+    "attendance_deduction": "Devam kesintisi",
+    "penalty": "Ceza",
+    "social_security_employee": "SGK (çalışan payı)",
+    "social_security_employer": "SGK (işveren payı)",
+    "advance_installment": "Avans taksiti"
+  },
+  "decide": {
+    "calculate": "Hesapla",
+    "recalculate": "Yeniden hesapla",
+    "calculated": "Hesaplandı: {{count}} çalışan.",
+    "calculatedWithWarnings": "Hesaplandı: {{count}} çalışan, incelenecek {{warnings}} uyarı var.",
+    "submit": "Onaya gönder",
+    "submitTitle": "{{month}} onaya gönderilsin mi?",
+    "submitDescription": "Çalışan sayısı: {{count}} · net {{net}}. Muhasebe (siz değil) onaylar veya geri gönderir.",
+    "submitConfirm": "Gönder",
+    "submitDone": "{{month}} onaya gönderildi.",
+    "approve": "Onayla ve işle",
+    "approveTitle": "{{month}} bordrosu onaylansın mı?",
+    "approveDescription": "Çalışan sayısı: {{count}} · net {{net}}.",
+    "approveConfirm": "Onayla ve işle",
+    "approveDone": "{{month}} bordrosu onaylandı ve işlendi.",
+    "lockTitle": "Bu işlem kesindir",
+    "lockDescription": "Muhasebe kaydı işlenir, avans taksitleri ödendi sayılır, bordrolar çalışanlara açılır ve banka dosyası oluşur. Sonrasında bordro değiştirilemez veya iptal edilemez.",
+    "reject": "Geri gönder",
+    "rejectTitle": "{{month}} geri gönderilsin mi?",
+    "rejectDescription": "Gerekçenizle taslağa döner; düzeltilip yeniden hesaplanır.",
+    "rejected": "{{month}} geri gönderildi.",
+    "cancel": "Bordroyu iptal et",
+    "cancelTitle": "{{month}} bordrosu iptal edilsin mi?",
+    "cancelDescription": "Henüz ödeme yapılmadı. Sonra bu ay için yeni bordro oluşturulabilir.",
+    "cancelConfirm": "Bordroyu iptal et",
+    "cancelDone": "{{month}} bordrosu iptal edildi.",
+    "back": "Geri",
+    "close": "Kapat"
+  },
+  "problems": {
+    "open": "Aç",
+    "sheetStatus": {
+      "missing": "Çizelge yok",
+      "draft": "Taslak",
+      "manager_approved": "İK bekleniyor",
+      "approved": "Onaylı"
+    },
+    "ATTENDANCE_NOT_APPROVED": {
+      "title": "Aylık çizelgeler onaylanmamış",
+      "hint": "Bordrodan önce İK her çalışanın aylık çizelgesini onaylamalı. Eksik olanlar:",
+      "fix": "Aylık çizelgelere git"
+    },
+    "NEGATIVE_NET_PAY": {
+      "title": "Bazı netler eksi",
+      "hint": "Ceza veya kesintilerini düzeltin, yeniden hesaplayıp gönderin.",
+      "fix": ""
+    },
+    "STATUTORY_CONFIG_MISSING": {
+      "title": "SGK oranı yok",
+      "hint": "Önce bu ay için geçerli oranı ekleyin.",
+      "fix": "SGK oranları"
+    },
+    "HEAD_OFFICE_NOT_FOUND": {
+      "title": "Merkez şube yok",
+      "hint": "Bordro merkez şubeden hazırlanır. Bir şubeyi merkez olarak işaretleyin.",
+      "fix": "Şubeler"
+    },
+    "ACCOUNT_MAPPING_MISSING": {
+      "title": "Bordro hesapları eşleşmemiş",
+      "hint": "Onaydan önce muhasebede bordro hesaplarını eşleştirin. Eksik: {{key}}",
+      "fix": "Hesap eşleştirme"
+    },
+    "PERIOD_CLOSED": {
+      "title": "Muhasebe dönemi kapalı",
+      "hint": "Kayıt ayın son günü tarihlidir. Dönemi yeniden açın veya muhasebeye danışın.",
+      "fix": "Mali dönemler"
+    },
+    "FISCAL_YEAR_NOT_CONFIGURED": {
+      "title": "Mali yıl ayarlanmamış",
+      "hint": "Onaydan önce muhasebede mali yılı ayarlayın.",
+      "fix": "Mali dönemler"
+    }
+  },
+  "bank": {
+    "title": "Banka transfer dosyası",
+    "description": "Bankaya yüklenecek bir CSV dosyası: IBAN'ı olan her çalışan için net maaşıyla bir satır. Excel'de Arapça bozulmadan açılır.",
+    "download": "Dosyayı indir",
+    "included": "Dosyadaki çalışanlar",
+    "total": "Transfer toplamı",
+    "exceptions": "Dosya dışında",
+    "filename": "Dosya adı:",
+    "exceptionsTitle": "Başka yolla ödenecekler",
+    "exceptionsHint": "Bu çalışanların IBAN'ı olmadığı için dosyada değiller. Nakit veya çekle ödeyin ya da gelecek ay için banka bilgilerini ekleyin.",
+    "fixIban": "Banka bilgisi ekle",
+    "error": "Banka dosyası özeti yüklenemedi.",
+    "retry": "Tekrar dene"
+  },
+  "settings": {
+    "title": "Bordro ayarları",
+    "description": "Gün ve saat değerinin nasıl bulunduğu ve kıdem tazminatının nasıl hesaplandığı.",
+    "readOnly": "Bu ayarları görebilirsiniz; değiştirmek için bordro ayarları yetkisi gerekir.",
+    "save": "Değişiklikleri kaydet",
+    "saved": "Bordro ayarları kaydedildi.",
+    "day": {
+      "title": "Gün ve saat değeri",
+      "description": "Devamsızlık, ücretsiz izin, gün bazlı cezalar ve fazla mesaide kullanılır.",
+      "divisor": "Aydaki gün sayısı",
+      "divisorHint": "Gün değeri = temel ücret ÷ bu sayı (1–31).",
+      "hours": "Gündeki saat sayısı",
+      "hoursHint": "Saat değeri = gün değeri ÷ bu sayı (1–24).",
+      "example": "Örnek: {{salary}} maaşta bir gün {{day}}, bir saat {{hour}} eder."
+    },
+    "eos": {
+      "title": "Kıdem tazminatı",
+      "description": "Hizmet bittiğinde çalışana ödenecek tutar. Çalışan dosyasında gösterilir; otomatik ödeme veya kayıt yapılmaz.",
+      "basis": "Hesaplama esası",
+      "bases": {
+        "base_salary": "Temel ücret",
+        "base_salaryHint": "Yan ödemeler sayılmaz.",
+        "base_plus_allowances": "Temel ücret + yan ödemeler",
+        "base_plus_allowancesHint": "Son sözleşmedeki yan ödemeler eklenir."
+      },
+      "daysPerYear": "Hizmet yılı başına gün",
+      "daysPerYearHint": "Her yılın kaç günlük ücret kazandırdığı (0–365).",
+      "minMonths": "Asgari hizmet (ay)",
+      "minMonthsHint": "Bunun altında hak doğmaz (0–600).",
+      "prorate": "Kısmi yılı say",
+      "prorateHint": "Açık: 2 yıl 6 ay, 2,5 yıl sayılır. Kapalı: yalnızca tam yıllar sayılır.",
+      "exampleTitle": "Örnek",
+      "exampleEmployee": "Temel ücreti {{salary}}, yan ödemesi {{allowances}} olan bir çalışan, 2 yıl 6 ay sonra:",
+      "exampleResult": "{{basis}} ÷ {{divisor}} × {{days}} gün × {{years}} yıl = {{amount}}",
+      "exampleNotEntitled": "Hak doğmaz: hizmet asgari {{months}} ayın altında.",
+      "calcOnly": "Yalnızca hesaplama; ödeme bordro dışında yapılır."
+    }
+  },
+  "ss": {
+    "title": "SGK oranları",
+    "description": "Çalışan ve işveren payları, yüzde olarak. Bordro, ayın son günü geçerli olan oranı kullanır.",
+    "add": "Yeni oran",
+    "addTitle": "Yeni SGK oranı",
+    "addDescription": "Tarihinden itibaren geçerlidir. Önceki aylar kendi oranlarını korur.",
+    "addSubmit": "Oranı ekle",
+    "added": "SGK oranı eklendi.",
+    "effectiveFrom": "Geçerlilik başlangıcı",
+    "effectiveFromHint": "Bir tarihte yalnızca bir oran başlayabilir.",
+    "employeeRate": "Çalışan payı (%)",
+    "employerRate": "İşveren payı (%)",
+    "notes": "Notlar",
+    "example": "{{base}} matrah üzerinden: çalışan {{employee}}, işveren {{employer}} öder.",
+    "baseHint": "Matrah; temel ücret + yan ödemeler + düzenli aylık primlerdir.",
+    "noEdit": "Oranlar düzenlenmez ve silinmez. Değiştirmek için değişiklik tarihinden başlayan yeni bir oran ekleyin.",
+    "current": "{{date}} tarihinden beri geçerli",
+    "none": "Henüz SGK oranı yok",
+    "noneHint": "Oran olmadan bordro hesaplanamaz. Geçerli oranı ekleyin.",
+    "history": "Tüm oranlar",
+    "historyEmpty": "Henüz oran yok.",
+    "from": "{{date}} itibarıyla",
+    "inForce": "Geçerli",
+    "error": "Oranlar yüklenemedi.",
+    "retry": "Tekrar dene"
+  },
+  "eos": {
+    "asOf": "Hesap tarihi",
+    "asOfHint": "Boşsa: hizmet bitiş tarihi ya da bugün.",
+    "settings": "Kıdem tazminatı ayarları",
+    "owed": "{{date}} itibarıyla {{amount}} hak edildi",
+    "notOwed": "Henüz hak doğmadı",
+    "notOwedHint": "Asgari süre {{count}} aylık hizmettir; bu çalışanın {{months}} ayı var.",
+    "calcOnly": "Yalnızca hesaplama: buradan ödeme veya kayıt yapılmaz.",
+    "service": "Hizmet süresi",
+    "serviceValue": "{{years}} yıl ({{months}} ay · {{days}} gün)",
+    "basis": {
+      "base_salary": "Esas: temel ücret",
+      "base_plus_allowances": "Esas: temel ücret + yan ödemeler"
+    },
+    "counted": "Sayılan yıl",
+    "amount": "Hak edilen tutar",
+    "howTitle": "Nasıl hesaplandı",
+    "dates": "Hizmet",
+    "datesValue": "{{from}} – {{to}}",
+    "salaryParts": "Ücret",
+    "salaryPartsValue": "Temel {{base}} · yan ödemeler {{allowances}}",
+    "formula": "Hesap",
+    "formulaValue": "Gün değeri {{day}} × {{days}} gün × {{years}} yıl = {{amount}}",
+    "rules": "Kurallar",
+    "rulesProrate": "Kısmi yıl orantılı sayılır · asgari hizmet {{count}} ay.",
+    "rulesWhole": "Yalnızca tam yıllar sayılır · asgari hizmet {{count}} ay.",
+    "error": "Kıdem tazminatı hesaplanamadı.",
+    "retry": "Tekrar dene"
+  },
+  "mine": {
+    "year": "Yıl",
+    "gross": "Brüt {{gross}}",
+    "empty": "{{year}} yılında bordro yok",
+    "emptyHint": "Ayın bordrosu onaylanınca burada görünür.",
+    "notLinked": "Hesabınız bir çalışan dosyasına bağlı değil",
+    "notLinkedHint": "Bordrolarınızı görmek için İK'dan bağlamasını isteyin.",
+    "error": "Bordrolarınız yüklenemedi.",
+    "retry": "Tekrar dene",
+    "slipTitle": "{{month}} bordrosu",
+    "slipDescription": "Bu ay kazandığınız her şey ve her kesinti.",
+    "close": "Kapat"
+  },
+  "form": {
+    "required": "Zorunlu.",
+    "dayDivisorRange": "1 ile 31 arasında bir tam sayı girin.",
+    "hoursRange": "1 ile 24 arasında bir sayı girin (en fazla 2 ondalık).",
+    "daysPerYearRange": "0 ile 365 arasında bir sayı girin (en fazla 2 ondalık).",
+    "minMonthsRange": "0 ile 600 arasında bir tam sayı girin.",
+    "rateRange": "0 ile 100 arasında bir yüzde girin (en fazla 4 ondalık).",
+    "periodRequired": "Ayı seçin.",
+    "tooLong": "Çok uzun."
+  }
+}

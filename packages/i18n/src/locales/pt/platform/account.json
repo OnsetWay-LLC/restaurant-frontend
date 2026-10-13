@@ -45,7 +45,7 @@
   "requests": {
     "soon": {
       "title": "Mais pedidos a caminho",
-      "description": "Holerites e avaliações de desempenho aparecerão aqui."
+      "description": "As avaliações de desempenho vão aparecer aqui."
     }
   },
   "loadError": "Não foi possível carregar a sua assiduidade.",
@@ -82,6 +82,11 @@
       "nav": "Adiantamentos",
       "title": "Meus adiantamentos",
       "description": "Peça um adiantamento do salário e acompanhe até a devolução."
+    },
+    "payslips": {
+      "nav": "Recibos",
+      "title": "Os meus recibos",
+      "description": "Os seus recibos mensais: todos os abonos e cada desconto."
     }
   },
   "home": {
@@ -126,6 +131,12 @@
     },
     "shift": {
       "title": "Turno atual"
+    },
+    "payslip": {
+      "title": "O meu último salário",
+      "empty": "Ainda sem recibos.",
+      "error": "Não foi possível carregar os seus recibos.",
+      "net": "Salário líquido"
     }
   }
 }
