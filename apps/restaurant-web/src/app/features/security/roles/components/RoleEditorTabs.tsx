@@ -16,6 +16,10 @@ import {
 } from "../../permissions/tenant-only";
 
 import {
+  isSelfServiceResource,
+} from "../../permissions/self-service";
+
+import {
   EmptyState,
   PermissionMatrix,
   SearchBar,
@@ -294,7 +298,9 @@ export function RolePermissionsTab({
           groups={groups.map((group) =>
             group.rows.some((row) => isTenantOnlyCode(row.key))
               ? { ...group, note: t("permissions.tenantOnlyNote") }
-              : group,
+              : group.rows.some((row) => isSelfServiceResource(row.key))
+                ? { ...group, note: t("permissions.selfServiceNote") }
+                : group,
           )}
           expandAll={Boolean(search)}
           onChange={onChange}

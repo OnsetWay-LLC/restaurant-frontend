@@ -13,24 +13,25 @@ import type {
  * plus its screen.
  *
  * needsEmployee: only for a sign-in linked to
- * an employee file (punch, schedule…). Anyone
- * else sees Home (who I am + why punching
- * isn't here) and Security.
+ * an active employee file (punch, schedule…).
+ * Anyone else sees Home (who I am + why
+ * punching isn't here) and Security.
  *
- * permission: shown only with that code (e.g.
- * advances: hr.advance.create).
+ * No role permission is needed: a linked
+ * employee serves themselves (HR Self-Service
+ * §1) — the six request permissions only
+ * mean "for another employee" now.
  */
 export const ACCOUNT_SECTIONS: readonly {
   key: "home" | "schedule" | "attendance" | "requests" | "advances" | "payslips" | "security";
   path: string;
   needsEmployee: boolean;
-  permission?: string;
 }[] = [
   { key: "home", path: "", needsEmployee: false },
   { key: "schedule", path: "schedule", needsEmployee: true },
   { key: "attendance", path: "attendance", needsEmployee: true },
   { key: "requests", path: "requests", needsEmployee: true },
-  { key: "advances", path: "advances", needsEmployee: true, permission: "hr.advance.create" },
+  { key: "advances", path: "advances", needsEmployee: true },
   { key: "payslips", path: "payslips", needsEmployee: true },
   { key: "security", path: "security", needsEmployee: false },
 ];
@@ -48,16 +49,10 @@ export function sectionHref(key: AccountSectionKey): string {
 
 /*
  * While still asking whether the user is an
- * employee, show what everybody has. A section
- * with a permission needs it (allowed codes of
- * the current scope).
+ * employee, show what everybody has.
  */
-export function visibleSections(link: LinkStatus, allowed?: ReadonlySet<string>): AccountSectionKey[] {
-  return ACCOUNT_SECTIONS.filter(
-    (section) =>
-      (link === "linked" || !section.needsEmployee) &&
-      (!section.permission || !allowed || allowed.has(section.permission)),
-  ).map((section) => section.key);
+export function visibleSections(link: LinkStatus): AccountSectionKey[] {
+  return ACCOUNT_SECTIONS.filter((section) => link === "linked" || !section.needsEmployee).map((section) => section.key);
 }
 
 /*

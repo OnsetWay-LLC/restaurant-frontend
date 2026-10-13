@@ -7,16 +7,11 @@ import {
   CalendarPlus,
   ClockPlus,
   History,
-  Inbox,
 } from "lucide-react";
 
 import {
   useSearchParams,
 } from "react-router-dom";
-
-import {
-  useCan,
-} from "@onsetway/access-control";
 
 import {
   todayDay,
@@ -36,10 +31,6 @@ import {
   Skeleton,
   toast,
 } from "@onsetway/ui";
-
-import {
-  ATT,
-} from "../../attendance/attendance-permissions";
 
 import {
   canCancelMine,
@@ -116,21 +107,20 @@ export function MyLeavesPanel({
   const showError =
     useErrorToast();
 
-  const canLeave =
-    useCan(ATT.leaveRequestCreate);
-
-  const canShort =
-    useCan(ATT.shortLeaveCreate);
-
   const [
     params,
     setParams,
   ] =
     useSearchParams();
 
+  /*
+   * Leaves and short leaves are every linked
+   * employee's own (HR Self-Service §3.3–3.4):
+   * no role permission decides the tabs.
+   */
   const views: View[] = [
-    ...(canLeave ? (["leaves"] as const) : []),
-    ...(canShort ? (["short"] as const) : []),
+    "leaves",
+    "short",
     ...(swaps ? (["swaps"] as const) : []),
     ...(discipline ? (["discipline"] as const) : []),
   ];
@@ -138,20 +128,20 @@ export function MyLeavesPanel({
   const asked =
     params.get("view") as View | null;
 
-  const view: View | undefined =
-    views.find((entry) => entry === asked) ?? views[0];
+  const view: View =
+    views.find((entry) => entry === asked) ?? "leaves";
 
   const year =
     Number(todayDay().slice(0, 4));
 
   const balances =
-    useMyBalances(year, canLeave);
+    useMyBalances(year);
 
   const leaves =
-    useMyLeaveRequests({ page: 1, limit: MY_LIMIT }, canLeave && view === "leaves");
+    useMyLeaveRequests({ page: 1, limit: MY_LIMIT }, view === "leaves");
 
   const shorts =
-    useMyShortLeaves({ page: 1, limit: MY_LIMIT }, canShort && view === "short");
+    useMyShortLeaves({ page: 1, limit: MY_LIMIT }, view === "short");
 
   const cancel =
     useCancelLeave();
@@ -197,64 +187,56 @@ export function MyLeavesPanel({
 
   return (
     <div className="space-y-5">
-      {canLeave && (
-        <SectionCard
-          title={t("balances.myTitle", { year })}
-          icon={<CalendarPlus />}
-          actions={
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setLedgerOpen(true)}
-            >
-              <History
-                aria-hidden="true"
-                className="size-4"
-              />
-              {t("ledger.open")}
-            </Button>
-          }
+      <SectionCard
+        title={t("balances.myTitle", { year })}
+        icon={<CalendarPlus />}
+        actions={
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => setLedgerOpen(true)}
+          >
+            <History
+              aria-hidden="true"
+              className="size-4"
+            />
+            {t("ledger.open")}
+          </Button>
+        }
+      >
+        <BalancesGrid
+          balances={balances.data ?? []}
+          loading={balances.isPending}
+        />
+      </SectionCard>
+
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <Button
+          size="lg"
+          className="rounded-2xl"
+          onClick={() => setAsking("leave")}
         >
-          <BalancesGrid
-            balances={balances.data ?? []}
-            loading={balances.isPending}
+          <CalendarPlus
+            aria-hidden="true"
+            className="size-5"
           />
-        </SectionCard>
-      )}
+          {t("mine.askLeave")}
+        </Button>
+        <Button
+          size="lg"
+          variant="outline"
+          className="rounded-2xl"
+          onClick={() => setAsking("short")}
+        >
+          <ClockPlus
+            aria-hidden="true"
+            className="size-5"
+          />
+          {t("mine.askShort")}
+        </Button>
+      </div>
 
-      {(canLeave || canShort) && (
-        <div className="flex flex-col gap-2 sm:flex-row">
-          {canLeave && (
-            <Button
-              size="lg"
-              className="rounded-2xl"
-              onClick={() => setAsking("leave")}
-            >
-              <CalendarPlus
-                aria-hidden="true"
-                className="size-5"
-              />
-              {t("mine.askLeave")}
-            </Button>
-          )}
-          {canShort && (
-            <Button
-              size="lg"
-              variant="outline"
-              className="rounded-2xl"
-              onClick={() => setAsking("short")}
-            >
-              <ClockPlus
-                aria-hidden="true"
-                className="size-5"
-              />
-              {t("mine.askShort")}
-            </Button>
-          )}
-        </div>
-      )}
-
-      {views.length > 1 && view && (
+      {views.length > 1 && (
         <div className="w-full overflow-x-auto sm:w-auto">
           <SegmentedControl
             aria-label={t("mine.views")}
@@ -310,16 +292,6 @@ export function MyLeavesPanel({
       {view === "swaps" && swaps}
 
       {view === "discipline" && discipline}
-
-      {!view && (
-        <p className="flex items-center justify-center gap-2 rounded-2xl bg-surface-muted px-4 py-8 type-body-sm text-fg-secondary">
-          <Inbox
-            aria-hidden="true"
-            className="size-4"
-          />
-          {t("mine.nothing")}
-        </p>
-      )}
 
       {asking === "leave" && (
         <LeaveRequestSheet

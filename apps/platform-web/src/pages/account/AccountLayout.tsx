@@ -19,7 +19,6 @@ import {
 
 import {
   useAccessProfile,
-  useAllowedPermissions,
 } from "@onsetway/access-control";
 
 import {
@@ -174,11 +173,8 @@ export function AccountLayout() {
       location.pathname,
     );
 
-  const allowed =
-    useAllowedPermissions();
-
   const visible =
-    visibleSections(link, allowed);
+    visibleSections(link);
 
   /*
    * Each section starts at the top.

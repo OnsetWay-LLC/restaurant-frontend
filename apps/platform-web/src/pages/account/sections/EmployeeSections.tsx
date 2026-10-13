@@ -7,15 +7,10 @@ import {
 } from "lucide-react";
 
 import {
-  useCan,
-} from "@onsetway/access-control";
-
-import {
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
-  ATT,
   MyAdvancesPanel,
   MyPayslipsPanel,
   MyAttendanceSection,
@@ -23,7 +18,6 @@ import {
   MyLeavesPanel,
   MyScheduleSection,
   MySwapsSection,
-  SELF_SERVICE_HR,
 } from "@onsetway/self-service";
 
 import {
@@ -151,30 +145,19 @@ export function RequestsSection() {
       "platform/account",
     );
 
-  const canSwap =
-    useCan(SELF_SERVICE_HR.swapCreate);
-
   /*
-   * GET /hr/me/disciplinary-actions needs the
-   * punch permission (every working employee).
+   * Every list here is the employee's own: a
+   * linked employee needs no role permission
+   * (HR Self-Service §1).
    */
-  const canPunch =
-    useCan(ATT.checkInCreate);
-
   return (
     <Intro section="requests">
       <EmployeeOnly>
         {(me) => (
           <div className="space-y-5">
             <MyLeavesPanel
-              swaps={
-                canSwap ? (
-                  <MySwapsSection myEmployeeId={me.employee.id} />
-                ) : undefined
-              }
-              discipline={
-                canPunch ? <MyDisciplinePanel /> : undefined
-              }
+              swaps={<MySwapsSection myEmployeeId={me.employee.id} />}
+              discipline={<MyDisciplinePanel />}
             />
             <InfoBanner
               tone="neutral"

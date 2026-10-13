@@ -7,10 +7,6 @@ import {
 } from "lucide-react";
 
 import {
-  useCan,
-} from "@onsetway/access-control";
-
-import {
   useTranslation,
 } from "@onsetway/i18n";
 
@@ -22,10 +18,6 @@ import type {
   MeToday,
   ShiftAssignment,
 } from "../attendance.types";
-
-import {
-  HR,
-} from "../../self-permissions";
 
 import {
   RequestSwapSheet,
@@ -60,9 +52,10 @@ export function MyScheduleSection({
       "restaurant/attendance",
     );
 
-  const canSwap =
-    useCan(HR.swapCreate);
-
+  /*
+   * Any linked employee offers their own shift
+   * (HR Self-Service §3.5).
+   */
   const [
     swapping,
     setSwapping,
@@ -73,25 +66,22 @@ export function MyScheduleSection({
     <>
       <MyShiftsSection
         branchId={today.employee.branchId}
-        action={
-          canSwap
-            ? (shift) =>
-                canOfferShift(shift.startAt) ? (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() =>
-                      setSwapping(shift)
-                    }
-                  >
-                    <ArrowLeftRight
-                      aria-hidden="true"
-                      className="size-4"
-                    />
-                    {t("swaps.ask")}
-                  </Button>
-                ) : null
-            : undefined
+        action={(shift) =>
+          canOfferShift(shift.startAt) ? (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                setSwapping(shift)
+              }
+            >
+              <ArrowLeftRight
+                aria-hidden="true"
+                className="size-4"
+              />
+              {t("swaps.ask")}
+            </Button>
+          ) : null
         }
       />
 

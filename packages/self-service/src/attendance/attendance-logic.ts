@@ -743,9 +743,16 @@ export function initialsOf(name: string): string {
  * - pending      → still asking
  * - linked       → yes (punch, schedule…)
  * - not_linked   → no employee file
- *                  (NOT_LINKED_TO_EMPLOYEE)
+ *                  (EMPLOYEE_NOT_LINKED, older
+ *                  NOT_LINKED_TO_EMPLOYEE)
  * - not_active   → file not active
- *                  (EMPLOYEE_NOT_ACTIVE)
+ *                  (EMPLOYEE_INACTIVE, older
+ *                  EMPLOYEE_NOT_ACTIVE)
+ *
+ * HR Self-Service: a linked, active employee
+ * serves themselves with no permission, so
+ * this — not a role — decides what «My
+ * account» shows.
  * - unavailable  → anything else (no
  *                  permission, offline…)
  */
@@ -757,8 +764,8 @@ export function linkStatus(query: { isPending: boolean; data?: unknown; error?: 
 
   const code = toApiError(query.error).code;
 
-  if (code === "NOT_LINKED_TO_EMPLOYEE") return "not_linked";
-  if (code === "EMPLOYEE_NOT_ACTIVE") return "not_active";
+  if (code === "EMPLOYEE_NOT_LINKED" || code === "NOT_LINKED_TO_EMPLOYEE") return "not_linked";
+  if (code === "EMPLOYEE_INACTIVE" || code === "EMPLOYEE_NOT_ACTIVE") return "not_active";
 
   return "unavailable";
 }

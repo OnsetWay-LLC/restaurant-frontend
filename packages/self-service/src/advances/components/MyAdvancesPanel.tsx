@@ -10,10 +10,6 @@ import {
 } from "lucide-react";
 
 import {
-  useCan,
-} from "@onsetway/access-control";
-
-import {
   useErrorToast,
 } from "@onsetway/app-kit";
 
@@ -30,10 +26,6 @@ import {
   Skeleton,
   toast,
 } from "@onsetway/ui";
-
-import {
-  ADV,
-} from "../advance-permissions";
 
 import {
   canCancelMyAdvance,
@@ -85,11 +77,12 @@ export function MyAdvancesPanel() {
   const showError =
     useErrorToast();
 
-  const canAsk =
-    useCan(ADV.create);
-
+  /*
+   * Any linked employee asks for their own
+   * advance (HR Self-Service §3.6).
+   */
   const query =
-    useMyAdvances({ page: 1, limit: MY_LIMIT }, canAsk);
+    useMyAdvances({ page: 1, limit: MY_LIMIT });
 
   const decide =
     useDecideAdvance();
@@ -136,7 +129,7 @@ export function MyAdvancesPanel() {
         <Button
           size="lg"
           className="rounded-2xl"
-          disabled={!canAsk || Boolean(open) || query.isPending}
+          disabled={Boolean(open) || query.isPending}
           onClick={() => setAsking(true)}
         >
           <Plus

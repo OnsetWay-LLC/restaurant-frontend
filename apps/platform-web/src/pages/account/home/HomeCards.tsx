@@ -33,10 +33,6 @@ import {
 } from "react-router-dom";
 
 import {
-  useCan,
-} from "@onsetway/access-control";
-
-import {
   signOut,
 } from "@onsetway/auth";
 
@@ -55,16 +51,13 @@ import {
 } from "@onsetway/i18n";
 
 import {
-  ADV,
   AdvanceStatusBadge,
-  ATT,
   DecisionBadge,
   formatAdvanceAmount,
   formatDays,
   formatPay,
   LeaveStatusBadge,
   payMonth,
-  SELF_SERVICE_HR,
   SWAP_TONE,
   useMyAssignments,
   useBranchZone,
@@ -223,33 +216,32 @@ export function TodayStats({
   const summary =
     me.summary;
 
-  const canLeave =
-    useCan(ATT.leaveRequestCreate);
-
+  /*
+   * Any linked employee reads their own
+   * balances (HR Self-Service §3.3).
+   */
   const balances =
-    useMyBalances(Number(todayDay().slice(0, 4)), canLeave);
+    useMyBalances(Number(todayDay().slice(0, 4)));
 
   const annual =
     balances.data?.find((balance) => balance.typeCode === "ANNUAL") ??
     balances.data?.[0];
 
   return (
-    <div className={`grid gap-3 sm:grid-cols-2 ${canLeave ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
-      {canLeave && (
-        <StatTile
-          tone="warning"
-          icon={<CalendarHeart />}
-          label={annual ? annual.typeName : tLeaves("balances.available")}
-          value={
-            annual
-              ? tLeaves("balances.short", {
-                  days: formatDays(annual.available, locale),
-                  total: formatDays(annual.allocated, locale),
-                })
-              : "—"
-          }
-        />
-      )}
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <StatTile
+        tone="warning"
+        icon={<CalendarHeart />}
+        label={annual ? annual.typeName : tLeaves("balances.available")}
+        value={
+          annual
+            ? tLeaves("balances.short", {
+                days: formatDays(annual.available, locale),
+                total: formatDays(annual.allocated, locale),
+              })
+            : "—"
+        }
+      />
       <StatTile
         tone="success"
         icon={<Clock3 />}
@@ -467,32 +459,25 @@ export function RecentRequestsCard() {
     i18n.resolvedLanguage ??
     "en";
 
-  const canSwap =
-    useCan(SELF_SERVICE_HR.swapCreate);
-
-  const canLeave =
-    useCan(ATT.leaveRequestCreate);
-
-  const canShort =
-    useCan(ATT.shortLeaveCreate);
-
+  /*
+   * A linked employee has every kind of
+   * request — no role needed
+   * (HR Self-Service §1).
+   */
   const swaps =
-    useMySwaps({ page: 1, limit: 50 }, canSwap);
+    useMySwaps({ page: 1, limit: 50 });
 
   const leaves =
-    useMyLeaveRequests({ page: 1, limit: 50 }, canLeave);
+    useMyLeaveRequests({ page: 1, limit: 50 });
 
   const shorts =
-    useMyShortLeaves({ page: 1, limit: 50 }, canShort);
+    useMyShortLeaves({ page: 1, limit: 50 });
 
   const corrections =
     useMyCorrections({ page: 1, limit: 20 });
 
-  const canAdvance =
-    useCan(ADV.create);
-
   const advances =
-    useMyAdvances({ page: 1, limit: 20 }, canAdvance);
+    useMyAdvances({ page: 1, limit: 20 });
 
   const day = (value: string) =>
     formatDay(value, locale, { weekday: "long", day: "numeric", month: "long" });
@@ -557,18 +542,16 @@ export function RecentRequestsCard() {
       icon={<Inbox />}
       actions={
         <>
-          {(canLeave || canShort) && (
-            <Link
-              to={sectionHref("requests")}
-              className="inline-flex items-center gap-1 rounded-full bg-action-primary px-3 py-1 type-caption font-semibold text-action-primary-fg transition-colors hover:bg-action-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-            >
-              <Plus
-                aria-hidden="true"
-                className="size-3.5"
-              />
-              {t("home.requests.new")}
-            </Link>
-          )}
+          <Link
+            to={sectionHref("requests")}
+            className="inline-flex items-center gap-1 rounded-full bg-action-primary px-3 py-1 type-caption font-semibold text-action-primary-fg transition-colors hover:bg-action-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          >
+            <Plus
+              aria-hidden="true"
+              className="size-3.5"
+            />
+            {t("home.requests.new")}
+          </Link>
           <SeeAll to={sectionHref("requests")} />
         </>
       }

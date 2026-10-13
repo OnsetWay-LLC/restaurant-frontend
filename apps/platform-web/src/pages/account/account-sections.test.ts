@@ -16,10 +16,8 @@ describe("«My account» sections", () => {
     expect(visibleSections("linked")[0]).toBe("home");
   });
 
-  it("a section with a permission needs it", () => {
-    expect(visibleSections("linked", new Set(["hr.advance.create"]))).toContain("advances");
-    expect(visibleSections("linked", new Set())).not.toContain("advances");
-    expect(visibleSections("linked", new Set())).toEqual(["home", "schedule", "attendance", "requests", "payslips", "security"]);
+  it("a linked employee needs no role permission (HR Self-Service)", () => {
+    expect(visibleSections("linked")).toEqual(["home", "schedule", "attendance", "requests", "advances", "payslips", "security"]);
     expect(sectionFromPath("/account/advances")).toBe("advances");
     expect(sectionFromPath("/account/payslips")).toBe("payslips");
   });
@@ -60,6 +58,8 @@ describe("linkStatus (is the user an employee?)", () => {
   it("reads the Backend code", () => {
     expect(linkStatus({ isPending: false, error: apiError(403, "NOT_LINKED_TO_EMPLOYEE") })).toBe("not_linked");
     expect(linkStatus({ isPending: false, error: apiError(403, "EMPLOYEE_NOT_ACTIVE") })).toBe("not_active");
+    expect(linkStatus({ isPending: false, error: apiError(403, "EMPLOYEE_NOT_LINKED") })).toBe("not_linked");
+    expect(linkStatus({ isPending: false, error: apiError(403, "EMPLOYEE_INACTIVE") })).toBe("not_active");
     expect(linkStatus({ isPending: false, error: apiError(403, "FORBIDDEN") })).toBe("unavailable");
     expect(linkStatus({ isPending: false, error: new Error("offline") })).toBe("unavailable");
   });

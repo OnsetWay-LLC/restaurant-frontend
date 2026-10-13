@@ -108,7 +108,9 @@ type Row = LeaveRequest | ShortLeave;
  *   approve_excess permission)
  * - Approved, not started → HR cancel
  *
- * HR can ask on behalf of an employee; short
+ * HR can ask on behalf of an employee (the
+ * create code — now "for another employee",
+ * HR Self-Service §1 — plus HR approve); short
  * leaves have "Turn the month into days".
  */
 export function LeaveRequestsPage({
@@ -138,6 +140,9 @@ export function LeaveRequestsPage({
 
   const canConvert =
     useCan(ATT.shortLeaveConversion);
+
+  const canBehalf =
+    useCan(short ? ATT.shortLeaveCreate : ATT.leaveRequestCreate) && perms.hrApprove;
 
   const showError =
     useHrErrorToast();
@@ -331,7 +336,7 @@ export function LeaveRequestsPage({
                 {t("conversion.open")}
               </Button>
             )}
-            {perms.hrApprove && (
+            {canBehalf && (
               <Button onClick={() => setAsking(true)}>
                 {short ? (
                   <ClockPlus

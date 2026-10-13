@@ -49,10 +49,6 @@ export * from "./swaps/components/RequestSwapSheet";
 export * from "./zone-context";
 export * from "./BranchZonesProvider";
 
-export {
-  HR as SELF_SERVICE_HR,
-} from "./self-permissions";
-
 // leave, short leave, absence, lateness (HR v1.1 §2–§7)
 export * from "./leaves/leaves.types";
 export * from "./leaves/leave-logic";
