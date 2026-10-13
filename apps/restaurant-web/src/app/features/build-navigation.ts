@@ -18,15 +18,21 @@ import {
  *
  * Features the user may open (permission
  * codes only), in registry order.
+ *
+ * `permissions`: the picked branch's (or the
+ * restaurant's). `tenantPermissions`: granted
+ * for the whole restaurant — head-office-only
+ * screens (tenantOnly) need the code there.
  */
 export function getAllowedFeatures(
   features: readonly FeatureDefinition[],
   permissions: ReadonlySet<string>,
+  tenantPermissions: ReadonlySet<string> = permissions,
 ): FeatureDefinition[] {
   return features.filter(
     (feature) =>
       !feature.permission ||
-      permissions.has(
+      (feature.tenantOnly ? tenantPermissions : permissions).has(
         feature.permission,
       ),
   );
@@ -46,11 +52,13 @@ export function getAllowedFeatures(
 export function buildNavigation(
   features: readonly FeatureDefinition[],
   permissions: ReadonlySet<string>,
+  tenantPermissions: ReadonlySet<string> = permissions,
 ): NavigationItem[] {
   const allowed =
     getAllowedFeatures(
       features,
       permissions,
+      tenantPermissions,
     ).filter(
       (feature) =>
         !feature.hidden,

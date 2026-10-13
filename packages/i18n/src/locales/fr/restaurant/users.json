@@ -186,6 +186,10 @@
       "title": "Ce rôle n'ouvre aucune application",
       "description": "L'utilisateur pourra se connecter mais ne verra que « Aucune application ». Donnez d'abord au rôle l'accès à une application (par exemple Restaurant) dans Rôles et autorisations.",
       "manage": "Gérer ce rôle"
+    },
+    "tenantOnlyWarning": {
+      "title": "La comptabilité ne fonctionne pas au niveau d’un établissement",
+      "description": "Ce rôle comporte des autorisations de comptabilité, qui ne fonctionne que pour tout le restaurant. Attribué à des établissements, ces écrans ne s’ouvriront pas ; choisissez « Tout le restaurant » si l’utilisateur en a besoin."
     }
   },
   "permissions": {

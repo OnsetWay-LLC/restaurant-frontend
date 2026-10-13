@@ -186,6 +186,10 @@
       "title": "This role doesn't open any app",
       "description": "The user can sign in but will only see \"No applications\". Give the role app access (for example Restaurant) from Roles & permissions first.",
       "manage": "Manage this role"
+    },
+    "tenantOnlyWarning": {
+      "title": "Accounting won't work on a branch",
+      "description": "This role has accounting permissions, and accounting is done for the whole restaurant only. Given on branches, those screens won't open for the user — choose “Whole restaurant” if they should use them."
     }
   },
   "permissions": {

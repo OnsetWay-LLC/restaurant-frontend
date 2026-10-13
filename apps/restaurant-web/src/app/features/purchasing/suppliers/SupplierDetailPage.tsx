@@ -86,6 +86,10 @@ import {
   useSupplierActions,
 } from "./use-supplier-actions";
 
+import {
+  useHeadOfficeCan,
+} from "../../../lib/use-head-office-can";
+
 /*
  * ==========================================
  * SUPPLIER — /purchasing/suppliers/:id
@@ -342,7 +346,7 @@ function Overview({
     "en";
 
   const canViewLedger =
-    useCan(ACC.ledgerView);
+    useHeadOfficeCan(ACC.ledgerView);
 
   return (
     <div className="space-y-5">

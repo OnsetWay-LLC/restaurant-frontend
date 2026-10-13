@@ -82,6 +82,12 @@ export interface PermissionMatrixGroup {
 
   icon?: ReactNode;
 
+  /*
+   * A note under the group's title (e.g. "only
+   * works when given for the whole restaurant").
+   */
+  note?: ReactNode;
+
   rows: PermissionMatrixRow[];
 }
 
@@ -220,6 +226,12 @@ export function PermissionMatrix({
               </Badge>
             }
           >
+            {group.note && (
+              <p className="border-b border-border bg-info/5 px-5 py-2.5 type-caption text-fg-secondary">
+                {group.note}
+              </p>
+            )}
+
             {mode === "edit" && (
               <SelectAllRow
                 group={group}

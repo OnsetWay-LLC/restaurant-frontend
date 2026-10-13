@@ -1,5 +1,10 @@
 import {
+  useMemo,
+} from "react";
+
+import {
   canAtTenant,
+  getTenantPermissions,
   useAccessProfile,
 } from "@onsetway/access-control";
 
@@ -23,5 +28,29 @@ export function useHeadOfficeCan(permissionCode: string): boolean {
         profile,
         permissionCode,
       ),
+  );
+}
+
+/*
+ * Codes granted for the whole restaurant —
+ * for screens that work at the head office
+ * only (e.g. accounting).
+ */
+export function useTenantPermissions(): ReadonlySet<string> {
+  const {
+    profile,
+  } =
+    useAccessProfile();
+
+  return useMemo(
+    () =>
+      new Set(
+        profile
+          ? getTenantPermissions(profile)
+              .filter((permission) => permission.effect === "allow")
+              .map((permission) => permission.code)
+          : [],
+      ),
+    [profile],
   );
 }

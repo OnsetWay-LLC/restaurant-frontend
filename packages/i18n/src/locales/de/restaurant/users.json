@@ -186,6 +186,10 @@
       "title": "Diese Rolle öffnet keine App",
       "description": "Der Benutzer kann sich anmelden, sieht aber nur \"Keine Anwendungen\". Geben Sie der Rolle zuerst App-Zugriff (z. B. Restaurant) unter Rollen & Berechtigungen.",
       "manage": "Rolle verwalten"
+    },
+    "tenantOnlyWarning": {
+      "title": "Buchhaltung funktioniert nicht auf Filialebene",
+      "description": "Diese Rolle enthält Buchhaltungsrechte, und die Buchhaltung gilt nur für das ganze Restaurant. Für Filialen vergeben, öffnen sich diese Bildschirme nicht – wähle „Gesamtes Restaurant“, wenn die Person sie braucht."
     }
   },
   "permissions": {

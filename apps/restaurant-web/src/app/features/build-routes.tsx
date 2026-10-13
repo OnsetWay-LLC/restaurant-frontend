@@ -18,6 +18,10 @@ import {
   ForbiddenContent,
 } from "./ForbiddenContent";
 
+import {
+  TenantOnlyRoute,
+} from "./TenantOnlyRoute";
+
 import type {
   FeatureDefinition,
 } from "./feature.types";
@@ -104,7 +108,11 @@ export function buildFeatureRoutes(
         handle,
 
         element:
-          feature.permission ? (
+          feature.permission && feature.tenantOnly ? (
+            <TenantOnlyRoute permission={feature.permission}>
+              {feature.element}
+            </TenantOnlyRoute>
+          ) : feature.permission ? (
             <RequirePermission
               permission={
                 feature.permission

@@ -70,6 +70,10 @@ import type {
   MovementGroup,
 } from "../stock.types";
 
+import {
+  useHeadOfficeCan,
+} from "../../../../lib/use-head-office-can";
+
 /*
  * ==========================================
  * MOVEMENT SAVED — WHERE IT WENT
@@ -130,7 +134,7 @@ export function MovementResultSheet({
     useCan(INV.warehouseView);
 
   const canViewEntries =
-    useCan(ACC.entryView);
+    useHeadOfficeCan(ACC.entryView);
 
   /*
    * Shelf labels (v1.5 §1.5 allocations

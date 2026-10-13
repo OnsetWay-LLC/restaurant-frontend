@@ -37,6 +37,10 @@ import {
 } from "../build-navigation";
 
 import {
+  useTenantPermissions,
+} from "../../lib/use-head-office-can";
+
+import {
   RESTAURANT_FEATURES,
 } from "../feature-registry";
 
@@ -93,6 +97,9 @@ export function HomePage() {
   const permissions =
     useAllowedPermissions();
 
+  const tenantPermissions =
+    useTenantPermissions();
+
   const {
     branches,
     selectedBranchId,
@@ -105,12 +112,13 @@ export function HomePage() {
         getAllowedFeatures(
           RESTAURANT_FEATURES,
           permissions,
+          tenantPermissions,
         ).filter(
           (feature) =>
             !feature.hidden &&
             feature.descriptionKey,
         ),
-      [permissions],
+      [permissions, tenantPermissions],
     );
 
   const now =

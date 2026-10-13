@@ -90,6 +90,10 @@ import type {
   Voucher,
 } from "./vouchers.types";
 
+import {
+  useHeadOfficeCan,
+} from "../../../lib/use-head-office-can";
+
 /*
  * ==========================================
  * VOUCHER — /inventory/vouchers/:id
@@ -499,7 +503,7 @@ function Lines({
     });
 
   const canViewEntries =
-    useCan(ACC.entryView);
+    useHeadOfficeCan(ACC.entryView);
 
   const canViewBatches =
     useCan(INV.batchView);

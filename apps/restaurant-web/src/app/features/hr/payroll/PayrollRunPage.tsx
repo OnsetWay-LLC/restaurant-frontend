@@ -78,6 +78,10 @@ import {
   useRunDecisions,
 } from "./components/use-run-decisions";
 
+import {
+  useHeadOfficeCan,
+} from "../../../lib/use-head-office-can";
+
 /*
  * Created → calculated → submitted → approved.
  */
@@ -392,7 +396,7 @@ export function PayrollRunPage() {
     useCan(PAY.bankFile);
 
   const canEntry =
-    useCan(ACC.entryView);
+    useHeadOfficeCan(ACC.entryView);
 
   const notFound =
     query.isError &&

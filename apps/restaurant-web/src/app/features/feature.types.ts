@@ -76,4 +76,14 @@ export interface FeatureDefinition {
    * user profile sits under "users".
    */
   parentKey?: string;
+
+  /*
+   * Head office only (e.g. accounting —
+   * Accounting Core §1): the permission must
+   * be granted for the whole restaurant. A
+   * role given on a branch doesn't open it,
+   * whichever branch is picked (the server
+   * answers 403).
+   */
+  tenantOnly?: boolean;
 }

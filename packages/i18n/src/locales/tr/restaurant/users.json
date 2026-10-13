@@ -186,6 +186,10 @@
       "title": "Bu rol hiçbir uygulamayı açmıyor",
       "description": "Kullanıcı giriş yapabilir ama yalnızca \"Uygulama yok\" görür. Önce Roller ve izinler bölümünden role bir uygulama erişimi (örneğin Restoran) verin.",
       "manage": "Bu rolü yönet"
+    },
+    "tenantOnlyWarning": {
+      "title": "Muhasebe şube düzeyinde çalışmaz",
+      "description": "Bu rolde muhasebe yetkileri var ve muhasebe yalnızca tüm restoran için çalışır. Şubelere verilirse bu ekranlar kullanıcıya açılmaz; ihtiyacı varsa «Tüm restoran»ı seçin."
     }
   },
   "permissions": {

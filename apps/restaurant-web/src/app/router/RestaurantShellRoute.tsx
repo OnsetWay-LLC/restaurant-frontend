@@ -47,6 +47,10 @@ import {
 } from "../branch/branch-context";
 
 import {
+  useTenantPermissions,
+} from "../lib/use-head-office-can";
+
+import {
   ALL_BRANCHES,
 } from "../branch/branch.types";
 
@@ -113,6 +117,9 @@ export function RestaurantShellRoute() {
   const permissions =
     useAllowedPermissions();
 
+  const tenantPermissions =
+    useTenantPermissions();
+
   const {
     branches,
     selectedBranchId,
@@ -173,8 +180,9 @@ export function RestaurantShellRoute() {
         buildNavigation(
           RESTAURANT_FEATURES,
           permissions,
+          tenantPermissions,
         ),
-      [permissions],
+      [permissions, tenantPermissions],
     );
 
   /*

@@ -186,6 +186,10 @@
       "title": "Questo ruolo non apre nessuna app",
       "description": "L'utente potrà accedere ma vedrà solo \"Nessuna applicazione\". Prima dai al ruolo l'accesso a un'app (ad esempio Ristorante) da Ruoli e permessi.",
       "manage": "Gestisci questo ruolo"
+    },
+    "tenantOnlyWarning": {
+      "title": "La contabilità non funziona a livello di filiale",
+      "description": "Questo ruolo ha permessi di contabilità, che funziona solo per tutto il ristorante. Assegnato alle filiali, quelle schermate non si apriranno: scegli «Tutto il ristorante» se l'utente ne ha bisogno."
     }
   },
   "permissions": {

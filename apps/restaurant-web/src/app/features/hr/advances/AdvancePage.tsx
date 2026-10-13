@@ -69,6 +69,10 @@ import {
   useAdvanceDecisions,
 } from "./components/use-advance-decisions";
 
+import {
+  useHeadOfficeCan,
+} from "../../../lib/use-head-office-can";
+
 /*
  * A journal entry the advance made (payout,
  * cash repayment), when you may open entries.
@@ -86,7 +90,7 @@ function EntryLink({
     );
 
   const canView =
-    useCan(ACC.entryView);
+    useHeadOfficeCan(ACC.entryView);
 
   if (!id || !canView) return null;
 

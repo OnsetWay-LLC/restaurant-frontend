@@ -186,6 +186,10 @@
       "title": "Esta função não abre nenhuma app",
       "description": "O utilizador consegue iniciar sessão, mas só verá \"Sem aplicações\". Primeiro dê à função acesso a uma app (por exemplo Restaurante) em Funções e permissões.",
       "manage": "Gerir esta função"
+    },
+    "tenantOnlyWarning": {
+      "title": "A contabilidade não funciona ao nível de uma filial",
+      "description": "Esta função tem permissões de contabilidade, que só funciona para todo o restaurante. Atribuída a filiais, esses ecrãs não abrem; escolha «Todo o restaurante» se o utilizador precisar deles."
     }
   },
   "permissions": {

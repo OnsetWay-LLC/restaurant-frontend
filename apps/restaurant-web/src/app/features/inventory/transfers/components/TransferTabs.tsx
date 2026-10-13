@@ -60,6 +60,10 @@ import type {
   TransferLine,
 } from "../transfers.types";
 
+import {
+  useHeadOfficeCan,
+} from "../../../../lib/use-head-office-can";
+
 /*
  * ==========================================
  * TRANSFER PAGE TABS (§4.12)
@@ -441,7 +445,7 @@ export function TransferDocumentsTab({
     useMoney();
 
   const canViewEntries =
-    useCan(ACC.entryView);
+    useHeadOfficeCan(ACC.entryView);
 
   const canViewBatches =
     useCan(INV.batchView);

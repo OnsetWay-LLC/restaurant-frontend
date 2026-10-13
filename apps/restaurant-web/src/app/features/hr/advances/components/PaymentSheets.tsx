@@ -8,10 +8,6 @@ import {
 } from "react-hook-form";
 
 import {
-  useCan,
-} from "@onsetway/access-control";
-
-import {
   i18n,
   useTranslation,
 } from "@onsetway/i18n";
@@ -65,6 +61,10 @@ import {
   fieldErrorText,
 } from "../../../security/users/components/field-error";
 
+import {
+  useHeadOfficeCan,
+} from "../../../../lib/use-head-office-can";
+
 /*
  * The till or bank the money goes out of /
  * comes into: active asset accounts that take
@@ -74,7 +74,7 @@ import {
  */
 function useCashAccounts() {
   const canView =
-    useCan(ACC.chartView);
+    useHeadOfficeCan(ACC.chartView);
 
   const query =
     usePostableAccounts(canView);

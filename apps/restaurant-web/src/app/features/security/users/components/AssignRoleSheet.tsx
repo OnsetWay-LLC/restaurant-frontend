@@ -49,6 +49,10 @@ import {
 } from "../../../../lib/use-server-form";
 
 import {
+  grantsTenantOnly,
+} from "../../permissions/tenant-only";
+
+import {
   FormSheet,
 } from "../../../../templates/FormSheet";
 
@@ -202,6 +206,14 @@ export function AssignRoleSheet({
    * Only warn when we are sure: a parent
    * role may still grant an app.
    */
+  /*
+   * Accounting codes given on a branch open
+   * nothing (head office only).
+   */
+  const tenantOnlyOnBranch =
+    scope === "branch" &&
+    Boolean(selectedRole && grantsTenantOnly(selectedRole.permissions));
+
   const selectedOpensNoApp =
     Boolean(selectedRole) &&
     selectedRole?.appCodes.length === 0 &&
@@ -502,6 +514,15 @@ export function AssignRoleSheet({
           )}
         />
       </Step>
+
+      {tenantOnlyOnBranch && (
+        <InfoBanner
+          tone="warning"
+          icon={<Building2 />}
+          title={t("assign.tenantOnlyWarning.title")}
+          description={t("assign.tenantOnlyWarning.description")}
+        />
+      )}
 
       {/* 3. Branches */}
       {scope === "branch" && (

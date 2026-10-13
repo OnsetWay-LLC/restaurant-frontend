@@ -186,6 +186,10 @@
       "title": "Este rol no abre ninguna app",
       "description": "El usuario podrá iniciar sesión, pero solo verá \"Sin aplicaciones\". Primero da al rol acceso a una app (por ejemplo Restaurante) en Roles y permisos.",
       "manage": "Gestionar este rol"
+    },
+    "tenantOnlyWarning": {
+      "title": "La contabilidad no funciona a nivel de sucursal",
+      "description": "Este rol tiene permisos de contabilidad, que solo funciona para todo el restaurante. Asignado a sucursales, esas pantallas no se abrirán; elige «Todo el restaurante» si el usuario las necesita."
     }
   },
   "permissions": {

@@ -12,6 +12,10 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  isTenantOnlyCode,
+} from "../../permissions/tenant-only";
+
+import {
   EmptyState,
   PermissionMatrix,
   SearchBar,
@@ -287,7 +291,11 @@ export function RolePermissionsTab({
           allowDeny={advanced}
           columns={text.columns}
           labels={text.ui}
-          groups={groups}
+          groups={groups.map((group) =>
+            group.rows.some((row) => isTenantOnlyCode(row.key))
+              ? { ...group, note: t("permissions.tenantOnlyNote") }
+              : group,
+          )}
           expandAll={Boolean(search)}
           onChange={onChange}
         />

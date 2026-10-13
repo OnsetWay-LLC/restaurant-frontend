@@ -69,3 +69,25 @@ describe("getAllowedFeatures", () => {
     ).toEqual(["open"]);
   });
 });
+
+describe("head-office-only screens (accounting)", () => {
+  const ledger: FeatureDefinition = { ...feature("journal-entries", "accounting", "acc.journal-entry.view"), tenantOnly: true };
+  const list = [...FEATURES, ledger];
+
+  it("a role given on a branch only: accounting stays hidden, whichever branch is picked", () => {
+    const branch = new Set(["acc.journal-entry.view", "inv.warehouse.view"]);
+
+    expect(keys(buildNavigation(list, branch, new Set()))).toEqual(["home", "warehouses"]);
+    expect(keys(getAllowedFeatures(list, branch, new Set()))).not.toContain("journal-entries");
+  });
+
+  it("given for the whole restaurant: accounting shows", () => {
+    const tenant = new Set(["acc.journal-entry.view"]);
+
+    expect(keys(buildNavigation(list, tenant, tenant))).toContain("journal-entries");
+  });
+
+  it("without the tenant set, the old behaviour (one set for both) stays", () => {
+    expect(keys(getAllowedFeatures(list, new Set(["acc.journal-entry.view"])))).toContain("journal-entries");
+  });
+});

@@ -1024,6 +1024,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "journal-entries",
     section: "accounting",
+    tenantOnly: true,
     path: "accounting/journal-entries",
     labelKey: "navigation.journalEntries",
     descriptionKey: "features.journalEntries",
@@ -1034,6 +1035,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "journal-entry",
     section: "accounting",
+    tenantOnly: true,
     path: "accounting/journal-entries/:entryId",
     labelKey: "navigation.journalEntry",
     icon: BookOpenText,
@@ -1045,6 +1047,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "chart-of-accounts",
     section: "accounting",
+    tenantOnly: true,
     path: "accounting/accounts",
     labelKey: "navigation.chartOfAccounts",
     descriptionKey: "features.chartOfAccounts",
@@ -1055,6 +1058,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "general-ledger",
     section: "accounting",
+    tenantOnly: true,
     path: "accounting/general-ledger",
     labelKey: "navigation.generalLedger",
     descriptionKey: "features.generalLedger",
@@ -1065,6 +1069,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "trial-balance",
     section: "accounting",
+    tenantOnly: true,
     path: "accounting/trial-balance",
     labelKey: "navigation.trialBalance",
     descriptionKey: "features.trialBalance",
@@ -1075,6 +1080,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "fiscal-periods",
     section: "accounting",
+    tenantOnly: true,
     path: "accounting/periods",
     labelKey: "navigation.fiscalPeriods",
     descriptionKey: "features.fiscalPeriods",
@@ -1085,6 +1091,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "account-mappings",
     section: "accounting",
+    tenantOnly: true,
     path: "accounting/mappings",
     labelKey: "navigation.accountMappings",
     descriptionKey: "features.accountMappings",
