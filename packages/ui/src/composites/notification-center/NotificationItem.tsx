@@ -137,10 +137,7 @@ export function NotificationItem({
         </span>
 
         {description && (
-          <span
-            dir="auto"
-            className="line-clamp-2 block text-start type-caption text-fg-secondary"
-          >
+          <span className="line-clamp-2 block text-start type-caption text-fg-secondary">
             {description}
           </span>
         )}

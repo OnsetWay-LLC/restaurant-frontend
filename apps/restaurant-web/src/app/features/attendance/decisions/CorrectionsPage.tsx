@@ -28,6 +28,10 @@ import {
 } from "../../../lib/use-list-url-state";
 
 import {
+  useOpenParam,
+} from "../../../lib/use-open-param";
+
+import {
   ListPageTemplate,
 } from "../../../templates/ListPageTemplate";
 
@@ -130,6 +134,9 @@ export function CorrectionsPage() {
 
   const decide =
     useDecideCorrection();
+
+  const linked =
+    useOpenParam();
 
   const [
     rejecting,
@@ -285,6 +292,7 @@ export function CorrectionsPage() {
                   key={row.id}
                   row={row}
                   locale={locale}
+                  linked={row.id === linked}
                   actions={
                     own ? (
                       <span className="type-caption text-fg-muted">

@@ -15,6 +15,10 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  useLinkedItem,
+} from "@onsetway/ui";
+
+import {
   formatBranchDateTime,
   formatDay,
 } from "@onsetway/app-kit";
@@ -47,11 +51,17 @@ export function CorrectionRow({
   locale,
   actions,
   showEmployee = true,
+  linked = false,
 }: {
   row: Correction;
   locale: string;
   actions?: ReactNode;
   showEmployee?: boolean;
+  /*
+   * Opened from a notification: scrolled to and
+   * highlighted.
+   */
+  linked?: boolean;
 }) {
   const {
     t,
@@ -63,8 +73,14 @@ export function CorrectionRow({
   const zone =
     useBranchZone(row.branchId);
 
+  const mark =
+    useLinkedItem(linked);
+
   return (
-    <li className="grid gap-3 px-4 py-3.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] lg:items-center lg:gap-6">
+    <li
+      ref={mark.ref}
+      className={`grid gap-3 px-4 py-3.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] lg:items-center lg:gap-6 ${mark.className}`}
+    >
       <div className="min-w-0 space-y-1">
         {showEmployee && (
           <Link

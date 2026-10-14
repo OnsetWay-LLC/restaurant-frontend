@@ -141,7 +141,31 @@
     "days_other": "{{days}} 天",
     "excess_one": "超出余额 {{days}} 天",
     "excess_other": "超出余额 {{days}} 天",
-    "reason": "原因：{{reason}}"
+    "reason": "原因：{{reason}}",
+    "hours_one": "{{value}} 小时",
+    "hours_other": "{{value}} 小时",
+    "minutes_one": "{{value}} 分钟",
+    "minutes_other": "{{value}} 分钟",
+    "hoursAndMinutes": "{{hours}} {{minutes}}",
+    "employees_one": "{{value}} 名员工",
+    "employees_other": "{{value}} 名员工",
+    "withComment": "附有回复",
+    "direction": {
+      "check_in": "上班打卡",
+      "check_out": "下班打卡",
+      "break_start": "开始休息",
+      "break_end": "休息结束"
+    },
+    "swapKind": {
+      "cover": "代班",
+      "exchange": "换班"
+    },
+    "discipline": {
+      "warning": "警告",
+      "written_warning": "书面警告",
+      "deduction": "扣款",
+      "bonus": "奖励"
+    }
   },
   "categories": {
     "approvals": {
@@ -359,7 +383,9 @@
         "title": "你的班次有变动"
       },
       "shift_assigned": {
-        "title": "你的排班新增了一个班次"
+        "title": "你的排班新增了一个班次",
+        "group_one": "你的排班新增了 {{count}} 个班次",
+        "group_other": "你的排班新增了 {{count}} 个班次"
       },
       "shift_starting": {
         "title": "你的班次即将开始，别忘了打卡"

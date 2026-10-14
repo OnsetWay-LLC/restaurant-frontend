@@ -1,9 +1,14 @@
 import {
+  CalendarX,
+} from "lucide-react";
+
+import {
   i18n,
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
+  EmptyState,
   Sheet,
   SheetBody,
   SheetContent,
@@ -24,7 +29,10 @@ import {
  * GET /attendance/leave-requests/:id
  * (att.leave_ledger.view): the request and its
  * path — sent, HR decision, manager decision —
- * with the dates.
+ * with the dates. One that is gone (or no
+ * longer yours to see — a link from an old
+ * notification) says so instead of loading
+ * forever.
  */
 export function LeaveDetailSheet({
   id,
@@ -67,7 +75,13 @@ export function LeaveDetailSheet({
         closeLabel={t("ledger.close")}
       >
         <SheetBody className="space-y-5">
-          {!row ? (
+          {query.isError ? (
+            <EmptyState
+              icon={<CalendarX className="size-6" />}
+              title={t("detail.missingTitle")}
+              description={t("detail.missingHint")}
+            />
+          ) : !row ? (
             <Skeleton className="h-48 w-full" />
           ) : (
             <>

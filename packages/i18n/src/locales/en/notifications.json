@@ -141,7 +141,31 @@
     "days_other": "{{days}} days",
     "excess_one": "{{days}} day over the balance",
     "excess_other": "{{days}} days over the balance",
-    "reason": "Reason: {{reason}}"
+    "reason": "Reason: {{reason}}",
+    "hours_one": "1 hour",
+    "hours_other": "{{value}} hours",
+    "minutes_one": "1 minute",
+    "minutes_other": "{{value}} minutes",
+    "hoursAndMinutes": "{{hours}} {{minutes}}",
+    "employees_one": "1 employee",
+    "employees_other": "{{value}} employees",
+    "withComment": "With a reply",
+    "direction": {
+      "check_in": "Punch in",
+      "check_out": "Punch out",
+      "break_start": "Break start",
+      "break_end": "Back from break"
+    },
+    "swapKind": {
+      "cover": "Cover",
+      "exchange": "Shift exchange"
+    },
+    "discipline": {
+      "warning": "Warning",
+      "written_warning": "Written warning",
+      "deduction": "Deduction",
+      "bonus": "Incentive"
+    }
   },
   "categories": {
     "approvals": {
@@ -359,7 +383,9 @@
         "title": "Your shift was changed"
       },
       "shift_assigned": {
-        "title": "A new shift was added to your schedule"
+        "title": "A new shift was added to your schedule",
+        "group_one": "A new shift was added to your schedule",
+        "group_other": "{{count}} new shifts were added to your schedule"
       },
       "shift_starting": {
         "title": "Your shift starts soon. Don't forget to punch in"

@@ -78,6 +78,26 @@ export interface CatalogEntry {
    * hour = one line with a count.
    */
   groups?: boolean;
+  /*
+   * About my own thing (my leave, my payslip):
+   * the employee in the params is me, so the
+   * details don't name them. Default: from the
+   * category (my requests, pay, reviews,
+   * security).
+   */
+  self?: boolean;
+  /*
+   * Who the details name, when it isn't the
+   * usual employee: e.g. the colleague asking
+   * to swap, or both sides of a swap.
+   */
+  people?: readonly string[];
+  /*
+   * The count is in this param (one
+   * notification standing for several things,
+   * e.g. 3 monthly sheets), not in group.count.
+   */
+  countParam?: string;
   href: (n: AppNotification) => string;
 }
 
@@ -120,7 +140,36 @@ const e = (
   tone: NotificationToneName,
   href: CatalogEntry["href"],
   groups = false,
-): CatalogEntry => ({ category, icon, tone, href, groups });
+  extra: Pick<CatalogEntry, "self" | "people" | "countParam"> = {},
+): CatalogEntry => ({ category, icon, tone, href, groups, ...extra });
+
+const param = (n: AppNotification, key: string): string | null => {
+  const value = n.params[key];
+
+  return typeof value === "string" && value ? value : null;
+};
+
+/*
+ * A step-based approval (step = hr / manager)
+ * opens the list on that stage's tab.
+ */
+const stageStatus = (n: AppNotification) => (param(n, "step") === "manager" ? "pending_manager" : "pending_hr");
+
+/*
+ * monthly_sheet.pending stands for every sheet
+ * of a branch and month at one step (entity id
+ * "branch:period:step"): the branch's sheets
+ * for that month, on the step's tab.
+ */
+const monthlySheets = (n: AppNotification) => {
+  const [branchFromId] = (n.entity?.id ?? "").split(":");
+
+  return withQuery(`${RESTAURANT}/attendance/monthly-sheets`, {
+    period: param(n, "period"),
+    branch: n.branch?.id ?? (branchFromId || null),
+    tab: param(n, "step") === "hr" ? "manager_approved" : "draft",
+  });
+};
 
 export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   // ---------- leaves (N-1, live) ----------
@@ -135,12 +184,12 @@ export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   "short_leave.rejected": e("my_requests", "shortLeave", "danger", account("requests", { view: "short" })),
   "correction.approved": e("my_requests", "correction", "success", account("attendance", { view: "corrections" })),
   "correction.rejected": e("my_requests", "correction", "danger", account("attendance", { view: "corrections" })),
-  "swap.requested_to_me": e("my_requests", "swap", "warning", account("requests", { view: "swaps" })),
-  "swap.peer_accepted": e("my_requests", "swap", "success", account("requests", { view: "swaps" })),
-  "swap.peer_rejected": e("my_requests", "swap", "danger", account("requests", { view: "swaps" })),
+  "swap.requested_to_me": e("my_requests", "swap", "warning", account("requests", { view: "swaps" }), false, { people: ["requester_name"] }),
+  "swap.peer_accepted": e("my_requests", "swap", "success", account("requests", { view: "swaps" }), false, { people: ["target_name"] }),
+  "swap.peer_rejected": e("my_requests", "swap", "danger", account("requests", { view: "swaps" }), false, { people: ["target_name"] }),
   "swap.approved": e("my_requests", "swap", "success", account("requests", { view: "swaps" })),
   "swap.rejected": e("my_requests", "swap", "danger", account("requests", { view: "swaps" })),
-  "swap.cancelled": e("my_requests", "swap", "neutral", account("requests", { view: "swaps" })),
+  "swap.cancelled": e("my_requests", "swap", "neutral", account("requests", { view: "swaps" }), false, { people: ["requester_name"] }),
   "advance.approved": e("my_requests", "advance", "success", account("advances")),
   "advance.rejected": e("my_requests", "advance", "danger", account("advances")),
   "advance.disbursed": e("my_requests", "advance", "success", account("advances")),
@@ -157,29 +206,30 @@ export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   "payroll.bank_file_ready": e("payroll", "payroll", "info", restaurantItem("hr/payroll")),
 
   // ---------- reviews (N-2) ----------
-  "performance.review_received": e("performance", "review", "warning", account("requests", { view: "reviews" })),
-  "performance.acknowledged": e("performance", "review", "success", restaurantItem("hr/performance-reviews")),
+  "performance.review_received": e("performance", "review", "warning", account("requests", { view: "reviews" }), false, { people: ["reviewer_name"] }),
+  // To the reviewer: names the employee who read it.
+  "performance.acknowledged": e("performance", "review", "success", restaurantItem("hr/performance-reviews"), false, { self: false }),
 
   // ---------- attendance (N-2 / N-5) ----------
   "attendance.absence_recorded": e("attendance", "absence", "warning", account("attendance")),
   "attendance.late_today": e("attendance", "attendance", "info", account("attendance")),
-  "attendance.monthly_sheet_ready": e("attendance", "sheet", "info", account("attendance")),
+  "attendance.monthly_sheet_ready": e("attendance", "sheet", "info", (n) => withQuery(`${ACCOUNT}/attendance`, { view: "monthly", period: param(n, "period") })),
   "attendance.shift_changed": e("attendance", "shift", "info", account("schedule")),
-  "attendance.shift_assigned": e("attendance", "shift", "info", account("schedule")),
+  "attendance.shift_assigned": e("attendance", "shift", "info", account("schedule"), true),
   "attendance.shift_starting": e("attendance", "shift", "warning", account()),
   "attendance.missing_checkout": e("attendance", "attendance", "warning", account("attendance")),
   "attendance.absent_today": e("attendance", "absence", "warning", restaurantList("attendance/daily")),
 
   // ---------- approvals (N-2 / N-3) ----------
-  "short_leave.pending": e("approvals", "shortLeave", "warning", restaurantList("attendance/short-leaves"), true),
+  "short_leave.pending": e("approvals", "shortLeave", "warning", (n) => restaurantList("attendance/short-leaves", { status: stageStatus(n) })(n), true),
   "correction.pending": e("approvals", "correction", "warning", restaurantList("attendance/corrections"), true),
   "overtime.pending": e("approvals", "overtime", "warning", restaurantList("attendance/overtime"), true),
-  "swap.pending_manager": e("approvals", "swap", "warning", restaurantList("attendance/shift-swaps"), true),
+  "swap.pending_manager": e("approvals", "swap", "warning", restaurantList("attendance/shift-swaps"), true, { people: ["requester_name", "target_name"] }),
   "advance.pending_manager": e("approvals", "advance", "warning", restaurantItem("hr/advances"), true),
   "advance.pending_hr": e("approvals", "advance", "warning", restaurantItem("hr/advances"), true),
   "advance.pending_disbursement": e("approvals", "advance", "warning", restaurantItem("hr/advances"), true),
   "discipline.pending": e("approvals", "discipline", "warning", restaurantList("hr/disciplinary-actions"), true),
-  "monthly_sheet.pending": e("approvals", "sheet", "warning", restaurantItem("attendance/monthly-sheets"), true),
+  "monthly_sheet.pending": e("approvals", "sheet", "warning", monthlySheets, true, { countParam: "count" }),
   "journal_entry.pending": e("approvals", "accounting", "warning", restaurantItem("accounting/journal-entries"), true),
   "inventory.count_pending": e("approvals", "count", "warning", restaurantItem("inventory/counts"), true),
   "inventory.voucher_pending": e("approvals", "voucher", "warning", restaurantItem("inventory/vouchers"), true),
@@ -256,6 +306,28 @@ export function catalogEntry(type: string): CatalogEntry | null {
  */
 export function notificationHref(n: AppNotification): string {
   return catalogEntry(n.type)?.href(n) ?? NOTIFICATIONS_HREF;
+}
+
+/*
+ * How many things the notification stands for:
+ * its own count param (monthly sheets) or the
+ * group's count.
+ */
+export function notificationCount(n: Pick<AppNotification, "type" | "params" | "groupCount">): number {
+  const key = catalogEntry(n.type)?.countParam;
+  const value = key ? Number(n.params[key]) : Number.NaN;
+
+  return Number.isInteger(value) && value >= 1 ? value : n.groupCount;
+}
+
+const SELF_CATEGORIES: readonly NotificationCategory[] = ["my_requests", "payroll", "performance", "security"];
+
+/*
+ * About my own thing, so the employee named in
+ * the params is me (see CatalogEntry.self).
+ */
+export function isAboutMe(n: Pick<AppNotification, "type" | "category">): boolean {
+  return catalogEntry(n.type)?.self ?? SELF_CATEGORIES.includes(n.category);
 }
 
 export function notificationLook(n: Pick<AppNotification, "type" | "category" | "priority" | "resolved">): {

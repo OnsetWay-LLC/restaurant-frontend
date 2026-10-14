@@ -232,7 +232,9 @@ export function LeaveRequestsPage({
 
   /*
    * ?open=<id> (from a notification) opens
-   * that request; a row click opens one too.
+   * that leave; a row click opens one too. A
+   * short leave has no page of its own: its
+   * card is scrolled to and highlighted.
    */
   const asked =
     searchParams.get("open");
@@ -244,7 +246,7 @@ export function LeaveRequestsPage({
     useState<string | null>(null);
 
   const opened =
-    clicked ?? asked;
+    clicked ?? (short ? null : asked);
 
   const closeOpened = () => {
     setOpened(null);
@@ -454,6 +456,7 @@ export function LeaveRequestsPage({
                 key={row.id}
                 row={row}
                 showEmployee
+                linked={row.id === asked}
                 actions={actionsFor(row)}
               />
             ),

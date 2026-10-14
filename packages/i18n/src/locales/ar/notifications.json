@@ -169,7 +169,43 @@
     "excess_few": "{{days}} أيام فوق الرصيد",
     "excess_many": "{{days}} يومًا فوق الرصيد",
     "excess_other": "{{days}} يوم فوق الرصيد",
-    "reason": "السبب: {{reason}}"
+    "reason": "السبب: {{reason}}",
+    "hours_zero": "{{value}} ساعة",
+    "hours_one": "ساعة واحدة",
+    "hours_two": "ساعتان",
+    "hours_few": "{{value}} ساعات",
+    "hours_many": "{{value}} ساعةً",
+    "hours_other": "{{value}} ساعة",
+    "minutes_zero": "{{value}} دقيقة",
+    "minutes_one": "دقيقة واحدة",
+    "minutes_two": "دقيقتان",
+    "minutes_few": "{{value}} دقائق",
+    "minutes_many": "{{value}} دقيقةً",
+    "minutes_other": "{{value}} دقيقة",
+    "hoursAndMinutes": "{{hours}} و{{minutes}}",
+    "employees_zero": "بلا موظفين",
+    "employees_one": "موظف واحد",
+    "employees_two": "موظفان",
+    "employees_few": "{{value}} موظفين",
+    "employees_many": "{{value}} موظفًا",
+    "employees_other": "{{value}} موظف",
+    "withComment": "مع ردّ",
+    "direction": {
+      "check_in": "بصمة دخول",
+      "check_out": "بصمة خروج",
+      "break_start": "بداية استراحة",
+      "break_end": "عودة من الاستراحة"
+    },
+    "swapKind": {
+      "cover": "تغطية مناوبة",
+      "exchange": "تبادل مناوبات"
+    },
+    "discipline": {
+      "warning": "إنذار",
+      "written_warning": "إنذار كتابي",
+      "deduction": "خصم",
+      "bonus": "حافز"
+    }
   },
   "categories": {
     "approvals": {
@@ -427,7 +463,13 @@
         "title": "تغيّرت مناوبتك"
       },
       "shift_assigned": {
-        "title": "أُضيفت مناوبة جديدة إلى جدولك"
+        "title": "أُضيفت مناوبة جديدة إلى جدولك",
+        "group_zero": "لا مناوبات جديدة في جدولك",
+        "group_one": "أُضيفت مناوبة جديدة إلى جدولك",
+        "group_two": "أُضيفت مناوبتان جديدتان إلى جدولك",
+        "group_few": "أُضيفت {{count}} مناوبات جديدة إلى جدولك",
+        "group_many": "أُضيفت {{count}} مناوبةً جديدةً إلى جدولك",
+        "group_other": "أُضيفت {{count}} مناوبة جديدة إلى جدولك"
       },
       "shift_starting": {
         "title": "تبدأ مناوبتك قريبًا، فلا تنسَ تسجيل الحضور"

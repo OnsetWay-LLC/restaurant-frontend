@@ -141,7 +141,31 @@
     "days_other": "{{days}} jours",
     "excess_one": "{{days}} jour au-delà du solde",
     "excess_other": "{{days}} jours au-delà du solde",
-    "reason": "Motif : {{reason}}"
+    "reason": "Motif : {{reason}}",
+    "hours_one": "1 heure",
+    "hours_other": "{{value}} heures",
+    "minutes_one": "1 minute",
+    "minutes_other": "{{value}} minutes",
+    "hoursAndMinutes": "{{hours}} {{minutes}}",
+    "employees_one": "1 salarié",
+    "employees_other": "{{value}} salariés",
+    "withComment": "Avec un commentaire",
+    "direction": {
+      "check_in": "Pointage d’arrivée",
+      "check_out": "Pointage de départ",
+      "break_start": "Début de pause",
+      "break_end": "Retour de pause"
+    },
+    "swapKind": {
+      "cover": "Remplacement",
+      "exchange": "Échange de services"
+    },
+    "discipline": {
+      "warning": "Avertissement",
+      "written_warning": "Avertissement écrit",
+      "deduction": "Retenue",
+      "bonus": "Prime"
+    }
   },
   "categories": {
     "approvals": {
@@ -359,7 +383,9 @@
         "title": "Votre service a changé"
       },
       "shift_assigned": {
-        "title": "Un nouveau service a été ajouté à votre planning"
+        "title": "Un nouveau service a été ajouté à votre planning",
+        "group_one": "Un nouveau service a été ajouté à votre planning",
+        "group_other": "{{count}} nouveaux services ont été ajoutés à votre planning"
       },
       "shift_starting": {
         "title": "Votre service commence bientôt : pensez à pointer"

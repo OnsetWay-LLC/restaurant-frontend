@@ -141,7 +141,31 @@
     "days_other": "{{days}} dias",
     "excess_one": "{{days}} dia acima do saldo",
     "excess_other": "{{days}} dias acima do saldo",
-    "reason": "Motivo: {{reason}}"
+    "reason": "Motivo: {{reason}}",
+    "hours_one": "1 hora",
+    "hours_other": "{{value}} horas",
+    "minutes_one": "1 minuto",
+    "minutes_other": "{{value}} minutos",
+    "hoursAndMinutes": "{{hours}} e {{minutes}}",
+    "employees_one": "1 funcionário",
+    "employees_other": "{{value}} funcionários",
+    "withComment": "Com comentário",
+    "direction": {
+      "check_in": "Registro de entrada",
+      "check_out": "Registro de saída",
+      "break_start": "Início do intervalo",
+      "break_end": "Retorno do intervalo"
+    },
+    "swapKind": {
+      "cover": "Cobertura",
+      "exchange": "Troca de turnos"
+    },
+    "discipline": {
+      "warning": "Advertência",
+      "written_warning": "Advertência escrita",
+      "deduction": "Desconto",
+      "bonus": "Incentivo"
+    }
   },
   "categories": {
     "approvals": {
@@ -359,7 +383,9 @@
         "title": "Seu turno mudou"
       },
       "shift_assigned": {
-        "title": "Um novo turno foi adicionado à sua escala"
+        "title": "Um novo turno foi adicionado à sua escala",
+        "group_one": "Um novo turno foi adicionado à sua escala",
+        "group_other": "{{count}} novos turnos foram adicionados à sua escala"
       },
       "shift_starting": {
         "title": "Seu turno começa em breve. Não esqueça de bater o ponto"

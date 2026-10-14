@@ -12,6 +12,11 @@ export {
   NotificationTag,
 } from "./NotificationItem";
 
+export {
+  LINKED_ITEM_CLASS,
+  useLinkedItem,
+} from "./use-linked-item";
+
 export type {
   NotificationItemProps,
   NotificationTone,

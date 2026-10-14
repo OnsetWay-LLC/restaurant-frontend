@@ -23,6 +23,7 @@ import {
   Meter,
   Skeleton,
   StatusBadge,
+  useLinkedItem,
 } from "@onsetway/ui";
 
 import {
@@ -80,6 +81,7 @@ function CardShell({
   employee,
   actions,
   onOpen,
+  linked = false,
 }: {
   title: ReactNode;
   status: LeaveStatus;
@@ -89,6 +91,7 @@ function CardShell({
   employee?: ReactNode;
   actions?: ReactNode;
   onOpen?: () => void;
+  linked?: boolean;
 }) {
   const {
     t,
@@ -97,8 +100,14 @@ function CardShell({
       "restaurant/leaves",
     );
 
+  const mark =
+    useLinkedItem(linked);
+
   return (
-    <li className="space-y-3 rounded-[1.25rem] border border-border bg-surface p-4 shadow-xs dark:shadow-none">
+    <li
+      ref={mark.ref}
+      className={`space-y-3 rounded-[1.25rem] border border-border bg-surface p-4 shadow-xs dark:shadow-none ${mark.className}`}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 space-y-0.5">
           {employee}
@@ -250,10 +259,17 @@ export function ShortLeaveCard({
   row,
   showEmployee = false,
   actions,
+  linked = false,
 }: {
   row: ShortLeave;
   showEmployee?: boolean;
   actions?: ReactNode;
+  /*
+   * Opened from a notification (there's no
+   * page for one short leave): scrolled to and
+   * highlighted.
+   */
+  linked?: boolean;
 }) {
   const {
     t,
@@ -273,6 +289,7 @@ export function ShortLeaveCard({
       reason={row.reason}
       rejection={row.rejectionReason}
       actions={actions}
+      linked={linked}
       lines={
         <>
           <span className="inline-flex items-center gap-1.5">

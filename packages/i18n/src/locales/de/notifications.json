@@ -141,7 +141,31 @@
     "days_other": "{{days}} Tage",
     "excess_one": "{{days}} Tag über dem Kontingent",
     "excess_other": "{{days}} Tage über dem Kontingent",
-    "reason": "Grund: {{reason}}"
+    "reason": "Grund: {{reason}}",
+    "hours_one": "1 Stunde",
+    "hours_other": "{{value}} Stunden",
+    "minutes_one": "1 Minute",
+    "minutes_other": "{{value}} Minuten",
+    "hoursAndMinutes": "{{hours}} und {{minutes}}",
+    "employees_one": "1 Person",
+    "employees_other": "{{value}} Personen",
+    "withComment": "Mit Kommentar",
+    "direction": {
+      "check_in": "Kommen-Stempel",
+      "check_out": "Gehen-Stempel",
+      "break_start": "Pausenbeginn",
+      "break_end": "Pausenende"
+    },
+    "swapKind": {
+      "cover": "Vertretung",
+      "exchange": "Schichttausch"
+    },
+    "discipline": {
+      "warning": "Ermahnung",
+      "written_warning": "Schriftliche Abmahnung",
+      "deduction": "Abzug",
+      "bonus": "Prämie"
+    }
   },
   "categories": {
     "approvals": {
@@ -359,7 +383,9 @@
         "title": "Deine Schicht wurde geändert"
       },
       "shift_assigned": {
-        "title": "Deinem Plan wurde eine neue Schicht hinzugefügt"
+        "title": "Deinem Plan wurde eine neue Schicht hinzugefügt",
+        "group_one": "Deinem Plan wurde eine neue Schicht hinzugefügt",
+        "group_other": "Deinem Plan wurden {{count}} neue Schichten hinzugefügt"
       },
       "shift_starting": {
         "title": "Deine Schicht beginnt bald – vergiss das Einstempeln nicht"

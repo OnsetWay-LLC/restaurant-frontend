@@ -141,7 +141,31 @@
     "days_other": "{{days}} gün",
     "excess_one": "Bakiyenin {{days}} gün üzerinde",
     "excess_other": "Bakiyenin {{days}} gün üzerinde",
-    "reason": "Neden: {{reason}}"
+    "reason": "Neden: {{reason}}",
+    "hours_one": "1 saat",
+    "hours_other": "{{value}} saat",
+    "minutes_one": "1 dakika",
+    "minutes_other": "{{value}} dakika",
+    "hoursAndMinutes": "{{hours}} {{minutes}}",
+    "employees_one": "1 çalışan",
+    "employees_other": "{{value}} çalışan",
+    "withComment": "Yorumlu",
+    "direction": {
+      "check_in": "Giriş kaydı",
+      "check_out": "Çıkış kaydı",
+      "break_start": "Mola başlangıcı",
+      "break_end": "Moladan dönüş"
+    },
+    "swapKind": {
+      "cover": "Vardiya devri",
+      "exchange": "Vardiya değişimi"
+    },
+    "discipline": {
+      "warning": "Uyarı",
+      "written_warning": "Yazılı uyarı",
+      "deduction": "Kesinti",
+      "bonus": "Teşvik"
+    }
   },
   "categories": {
     "approvals": {
@@ -359,7 +383,9 @@
         "title": "Vardiyanız değişti"
       },
       "shift_assigned": {
-        "title": "Programınıza yeni bir vardiya eklendi"
+        "title": "Programınıza yeni bir vardiya eklendi",
+        "group_one": "Programınıza yeni bir vardiya eklendi",
+        "group_other": "Programınıza {{count}} yeni vardiya eklendi"
       },
       "shift_starting": {
         "title": "Vardiyanız birazdan başlıyor; giriş yapmayı unutmayın"

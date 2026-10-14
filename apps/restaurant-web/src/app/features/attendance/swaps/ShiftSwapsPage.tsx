@@ -29,6 +29,10 @@ import {
 } from "../../../lib/use-list-url-state";
 
 import {
+  useOpenParam,
+} from "../../../lib/use-open-param";
+
+import {
   ListPageTemplate,
 } from "../../../templates/ListPageTemplate";
 
@@ -130,6 +134,9 @@ export function ShiftSwapsPage() {
 
   const act =
     useSwapAction();
+
+  const linked =
+    useOpenParam();
 
   const [
     rejecting,
@@ -278,6 +285,7 @@ export function ShiftSwapsPage() {
                 <SwapCard
                   key={swap.id}
                   swap={swap}
+                  linked={swap.id === linked}
                   note={
                     can.managerIsParty
                       ? t("swaps.youArePart")

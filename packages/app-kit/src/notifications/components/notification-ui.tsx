@@ -40,8 +40,9 @@ import {
   Warehouse,
 } from "lucide-react";
 
-import type {
-  ReactNode,
+import {
+  Fragment,
+  type ReactNode,
 } from "react";
 
 import {
@@ -62,6 +63,7 @@ import {
 } from "../../use-error-toast";
 
 import {
+  notificationCount,
   notificationHref,
   notificationLook,
   typeKey,
@@ -70,7 +72,7 @@ import {
 
 import {
   isWaiting,
-  notificationDetails,
+  notificationDetailParts,
   notificationTime,
 } from "../notification-logic";
 
@@ -198,18 +200,32 @@ export function useNotificationText() {
   return (n: AppNotification) => {
     const key = typeKey(n.type);
     const known = i18n.exists(`${key}.title`, { ns: "notifications" });
+    const count = notificationCount(n);
 
     const title =
-      n.groupCount > 1 && i18n.exists(`${key}.group`, { ns: "notifications", count: n.groupCount })
-        ? t(`${key}.group`, { count: n.groupCount })
+      count > 1 && i18n.exists(`${key}.group`, { ns: "notifications", count })
+        ? t(`${key}.group`, { count })
         : known
           ? t(`${key}.title`)
           : t(`categories.${n.category}.fallback`);
 
-    const details = notificationDetails(n, locale, {
+    const details = notificationDetailParts(n, locale, {
       days: (count, days) => t("details.days", { count, days }),
       excess: (count, days) => t("details.excess", { count, days }),
       reason: (reason) => t("details.reason", { reason }),
+      duration: (hours, minutes, format) => {
+        const h = hours > 0 ? t("details.hours", { count: hours, value: format(hours) }) : "";
+        const m = minutes > 0 ? t("details.minutes", { count: minutes, value: format(minutes) }) : "";
+
+        return h && m ? t("details.hoursAndMinutes", { hours: h, minutes: m }) : h || m;
+      },
+      employees: (count, value) => t("details.employees", { count, value }),
+      term: (group, value) => {
+        const termKey = `details.${group}.${value}`;
+
+        return i18n.exists(termKey, { ns: "notifications" }) ? t(termKey) : null;
+      },
+      withComment: t("details.withComment"),
     });
 
     return { title, details };
@@ -361,7 +377,16 @@ export function NotificationRow({
       icon={NOTIFICATION_ICONS[look.icon]}
       tone={look.tone}
       title={title}
-      description={details || undefined}
+      description={
+        details.length > 0
+          ? details.map((part, index) => (
+              <Fragment key={index}>
+                {index > 0 && " · "}
+                <bdi>{part}</bdi>
+              </Fragment>
+            ))
+          : undefined
+      }
       time={time.short}
       timeTitle={time.full}
       tags={tags}

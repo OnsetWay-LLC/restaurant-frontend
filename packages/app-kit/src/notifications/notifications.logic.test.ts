@@ -13,6 +13,8 @@ import {
   NOTIFICATION_CATALOG,
   NOTIFICATION_TYPES,
   NOTIFICATIONS_HREF,
+  isAboutMe,
+  notificationCount,
   notificationHref,
   notificationLook,
   withQuery,
@@ -30,6 +32,7 @@ import {
   notificationTime,
   tabCount,
   tabFilters,
+  type DetailWords,
 } from "./notification-logic";
 
 import { createNotificationNavigate, platformRoutes, underBase } from "./components/notification-ui";
@@ -56,10 +59,16 @@ const dto = (extra: Partial<NotificationDto> = {}): NotificationDto => ({
 
 const n = (extra: Partial<NotificationDto> = {}): AppNotification => mapNotification(dto(extra));
 
-const WORDS = {
-  days: (count: number, days: string) => (count === 1 ? `${days} day` : `${days} days`),
-  excess: (count: number, days: string) => `${days} over`,
-  reason: (reason: string) => `Reason: ${reason}`,
+const TERMS: Record<string, string> = { "direction.check_in": "Punch in", "swapKind.cover": "Cover", "discipline.deduction": "Deduction" };
+
+const WORDS: DetailWords = {
+  days: (count, days) => (count === 1 ? `${days} day` : `${days} days`),
+  excess: (_count, days) => `${days} over`,
+  reason: (reason) => `Reason: ${reason}`,
+  duration: (hours, minutes) => [hours ? `${hours} h` : "", minutes ? `${minutes} min` : ""].filter(Boolean).join(" "),
+  employees: (_count, value) => `${value} employees`,
+  term: (group, value) => TERMS[`${group}.${value}`] ?? null,
+  withComment: "With a reply",
 };
 
 describe("mapping (contract N-1)", () => {
@@ -205,6 +214,100 @@ describe("the details line", () => {
   });
 });
 
+describe("the details line (contract N-2)", () => {
+  const base = { branch: null, entity: null, actor: null } as const;
+
+  it("a short leave: the day and its time window", () => {
+    const short = n({ ...base, type: "short_leave.pending", params: { employee_name: "Sara", date: "2026-10-16", start: "10:00", end: "12:00", step: "hr" } });
+
+    expect(notificationDetails(short, "en-GB", WORDS)).toBe("Sara · 16 Oct · 10:00\u00a0–\u2060\u00a012:00");
+  });
+
+  it("a punch correction says in or out; an unknown word is left out", () => {
+    const fix = n({ ...base, type: "correction.pending", params: { employee_name: "Sara", work_date: "2026-10-15", direction: "check_in" } });
+
+    expect(notificationDetails(fix, "en", WORDS)).toBe("Sara · Punch in · Oct 15");
+
+    const odd = n({ ...base, type: "correction.pending", params: { employee_name: "Sara", direction: "sideways" } });
+
+    expect(notificationDetails(odd, "en", WORDS)).toBe("Sara");
+  });
+
+  it("overtime in hours and minutes", () => {
+    const extra = n({ ...base, type: "overtime.pending", params: { employee_name: "Sara", date: "2026-10-15", minutes: 150 } });
+
+    expect(notificationDetails(extra, "en", WORDS)).toBe("Sara · Oct 15 · 2 h 30 min");
+    expect(notificationDetails(n({ ...base, type: "overtime.pending", params: { minutes: "45" } }), "en", WORDS)).toBe("45 min");
+  });
+
+  it("a swap for the manager names both sides and the kind", () => {
+    const swap = n({ ...base, type: "swap.pending_manager", params: { requester_name: "Omar", target_name: "Lina", kind: "cover", shift_date: "2026-10-18" } });
+
+    expect(notificationDetails(swap, "en", WORDS)).toBe("Omar ⇄ Lina · Cover · Oct 18");
+
+    const accepted = n({ ...base, type: "swap.peer_accepted", category: "my_requests", params: { requester_name: "Me", target_name: "Lina", kind: "cover" } });
+
+    expect(notificationDetails(accepted, "en", WORDS)).toBe("Lina · Cover");
+  });
+
+  it("a penalty: its kind, amount and month (it's mine: no name)", () => {
+    const penalty = n({
+      ...base,
+      type: "discipline.penalty_applied",
+      category: "payroll",
+      params: { employee_name: "Me", category: "deduction", amount: "15", currency_code: "JOD", period: "2026-10" },
+    });
+
+    expect(notificationDetails(penalty, "en", WORDS)).toBe("Deduction · October 2026 · 15 JOD");
+  });
+
+  it("a shift: its name, day and hours", () => {
+    const shift = n({ ...base, type: "attendance.shift_assigned", category: "attendance", params: { date: "2026-10-20", start: "08:00", end: "16:00", shift_name: "Morning" } });
+
+    expect(notificationDetails(shift, "en-GB", WORDS)).toBe("Morning · 20 Oct · 08:00\u00a0–\u2060\u00a016:00");
+  });
+
+  it("a payroll run: month, total, people; the branch from its name", () => {
+    const run = n({
+      ...base,
+      type: "payroll.pending_approval",
+      category: "approvals",
+      entity: { kind: "payroll_run", id: "r1", label: "2026-09" },
+      params: { period: "2026-09", employee_count: 12, total_net: "5400", currency_code: "JOD" },
+    });
+
+    expect(notificationDetails(run, "en", WORDS)).toBe("September 2026 · 5,400 JOD · 12 employees");
+
+    const sheets = n({ ...base, type: "monthly_sheet.pending", params: { period: "2026-09", branch_name: "Khalda", count: 3, step: "manager" } });
+
+    expect(notificationDetails(sheets, "en", WORDS)).toBe("September 2026 · Khalda");
+  });
+
+  it("the reviewer sees who read the review, and if they replied", () => {
+    const read = n({ ...base, type: "performance.acknowledged", category: "performance", params: { employee_name: "Sara", has_comment: true } });
+
+    expect(isAboutMe(read)).toBe(false);
+    expect(notificationDetails(read, "en", WORDS)).toBe("Sara · With a reply");
+    expect(notificationDetails(n({ ...base, type: "performance.acknowledged", category: "performance", params: { employee_name: "Sara", has_comment: false } }), "en", WORDS)).toBe("Sara");
+
+    const got = n({ ...base, type: "performance.review_received", category: "performance", params: { reviewer_name: "Lina", period_from: "2026-07-01", period_to: "2026-09-30" } });
+
+    expect(isAboutMe(got)).toBe(true);
+    expect(notificationDetails(got, "en", WORDS)).toBe("Lina · Jul 1 – Sep 30");
+  });
+
+  it("an advance shows its number and amount", () => {
+    const advance = n({
+      ...base,
+      type: "advance.pending_hr",
+      entity: { kind: "advance", id: "a1", label: "ADV-0007" },
+      params: { employee_name: "Sara", request_number: "ADV-0007", amount: "200", currency_code: "JOD" },
+    });
+
+    expect(notificationDetails(advance, "en", WORDS)).toBe("Sara · ADV-0007 · 200 JOD");
+  });
+});
+
 describe("where a notification opens", () => {
   it("one leave request opens it; a group opens the filtered list", () => {
     expect(notificationHref(n())).toBe("/apps/restaurant/attendance/leave-requests?status=pending_hr&branch=b1&open=lr-1");
@@ -221,6 +324,37 @@ describe("where a notification opens", () => {
   it("an item page (one) or its list (a group)", () => {
     expect(notificationHref(n({ type: "advance.pending_hr", entity: { kind: "advance", id: "a1" } }))).toBe("/apps/restaurant/hr/advances/a1");
     expect(notificationHref(n({ type: "advance.pending_hr", group: { key: "k", count: 2 } }))).toBe("/apps/restaurant/hr/advances");
+  });
+
+  it("a short leave opens its stage; monthly sheets open the branch's month", () => {
+    const short = n({ type: "short_leave.pending", entity: { kind: "short_leave_request", id: "s1" }, params: { step: "manager" } });
+
+    expect(notificationHref(short)).toBe("/apps/restaurant/attendance/short-leaves?status=pending_manager&branch=b1&open=s1");
+    expect(notificationHref(n({ type: "short_leave.pending", params: { step: "hr" }, group: { key: "k", count: 2 } }))).toBe(
+      "/apps/restaurant/attendance/short-leaves?status=pending_hr&branch=b1",
+    );
+
+    const sheets: Partial<NotificationDto> = {
+      type: "monthly_sheet.pending",
+      branch: null,
+      entity: { kind: "monthly_sheet_batch", id: "b9:2026-09:hr" },
+      params: { period: "2026-09", branch_name: "Khalda", count: 3, step: "hr" },
+    };
+
+    expect(notificationHref(n(sheets))).toBe("/apps/restaurant/attendance/monthly-sheets?period=2026-09&branch=b9&tab=manager_approved");
+    expect(notificationHref(n({ ...sheets, branch: { id: "b1", name: "Khalda" }, params: { period: "2026-09", step: "manager" } }))).toBe(
+      "/apps/restaurant/attendance/monthly-sheets?period=2026-09&branch=b1&tab=draft",
+    );
+  });
+
+  it("corrections, overtime and swaps point at the one item", () => {
+    expect(notificationHref(n({ type: "correction.pending", entity: { kind: "correction_request", id: "c1" } }))).toBe("/apps/restaurant/attendance/corrections?branch=b1&open=c1");
+    expect(notificationHref(n({ type: "overtime.pending", entity: { kind: "overtime_record", id: "o1" } }))).toBe("/apps/restaurant/attendance/overtime?branch=b1&open=o1");
+    expect(notificationHref(n({ type: "swap.pending_manager", entity: { kind: "shift_swap", id: "w1" } }))).toBe("/apps/restaurant/attendance/shift-swaps?branch=b1&open=w1");
+  });
+
+  it("my monthly sheet opens that month in «My attendance»", () => {
+    expect(notificationHref(n({ type: "attendance.monthly_sheet_ready", params: { period: "2026-09" } }))).toBe("/account/attendance?view=monthly&period=2026-09");
   });
 
   it("builds query strings without empty values", () => {
@@ -247,6 +381,15 @@ describe("where a notification opens", () => {
     expect(platformRoutes("/apps/restaurant/hr/payroll")).toBeNull();
 
     vi.unstubAllGlobals();
+  });
+});
+
+describe("counts", () => {
+  it("monthly sheets count from their param; others from the group", () => {
+    expect(notificationCount(n({ type: "monthly_sheet.pending", params: { count: 3 } }))).toBe(3);
+    expect(notificationCount(n({ type: "monthly_sheet.pending", params: { count: "x" }, group: { key: "k", count: 2 } }))).toBe(2);
+    expect(notificationCount(n({ group: { key: "k", count: 4 } }))).toBe(4);
+    expect(NOTIFICATION_CATALOG["attendance.shift_assigned"].groups).toBe(true);
   });
 });
 
@@ -284,6 +427,18 @@ describe("every type speaks 9 languages", () => {
 
         if (NOTIFICATION_CATALOG[type].groups) {
           expect(entry?.group_other, `${lang} ${type} group`).toBeTruthy();
+        }
+      }
+
+      const details = (words as unknown as { details: Record<string, Record<string, string>> }).details;
+
+      for (const [group, values] of Object.entries({
+        direction: ["check_in", "check_out", "break_start", "break_end"],
+        swapKind: ["cover", "exchange"],
+        discipline: ["warning", "written_warning", "deduction", "bonus"],
+      })) {
+        for (const value of values) {
+          expect(details[group]?.[value], `${lang} details.${group}.${value}`).toBeTruthy();
         }
       }
 

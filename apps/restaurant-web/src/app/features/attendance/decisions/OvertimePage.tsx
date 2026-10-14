@@ -27,6 +27,7 @@ import {
   SegmentedControl,
   StatusBadge,
   toast,
+  useLinkedItem,
 } from "@onsetway/ui";
 
 import {
@@ -40,6 +41,10 @@ import {
 import {
   useListUrlState,
 } from "../../../lib/use-list-url-state";
+
+import {
+  useOpenParam,
+} from "../../../lib/use-open-param";
 
 import {
   ListPageTemplate,
@@ -150,6 +155,16 @@ export function OvertimePage() {
 
   const rows =
     query.data?.items ?? [];
+
+  /*
+   * The record a notification points to:
+   * scrolled to and highlighted.
+   */
+  const linked =
+    useOpenParam();
+
+  const mark =
+    useLinkedItem(rows.some((row) => row.id === linked));
 
   const total =
     query.data?.total ?? 0;
@@ -294,7 +309,8 @@ export function OvertimePage() {
               return (
                 <li
                   key={row.id}
-                  className="grid gap-3 px-4 py-3.5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-6"
+                  ref={row.id === linked ? mark.ref : undefined}
+                  className={`grid gap-3 px-4 py-3.5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-6 ${row.id === linked ? mark.className : ""}`}
                 >
                   <div className="min-w-0 space-y-1">
                     <Link

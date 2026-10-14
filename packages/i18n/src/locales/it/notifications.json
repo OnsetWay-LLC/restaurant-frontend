@@ -141,7 +141,31 @@
     "days_other": "{{days}} giorni",
     "excess_one": "{{days}} giorno oltre il saldo",
     "excess_other": "{{days}} giorni oltre il saldo",
-    "reason": "Motivo: {{reason}}"
+    "reason": "Motivo: {{reason}}",
+    "hours_one": "1 ora",
+    "hours_other": "{{value}} ore",
+    "minutes_one": "1 minuto",
+    "minutes_other": "{{value}} minuti",
+    "hoursAndMinutes": "{{hours}} e {{minutes}}",
+    "employees_one": "1 dipendente",
+    "employees_other": "{{value}} dipendenti",
+    "withComment": "Con un commento",
+    "direction": {
+      "check_in": "Timbratura di entrata",
+      "check_out": "Timbratura di uscita",
+      "break_start": "Inizio pausa",
+      "break_end": "Rientro dalla pausa"
+    },
+    "swapKind": {
+      "cover": "Copertura",
+      "exchange": "Scambio di turni"
+    },
+    "discipline": {
+      "warning": "Richiamo",
+      "written_warning": "Richiamo scritto",
+      "deduction": "Trattenuta",
+      "bonus": "Incentivo"
+    }
   },
   "categories": {
     "approvals": {
@@ -359,7 +383,9 @@
         "title": "Il tuo turno è cambiato"
       },
       "shift_assigned": {
-        "title": "Un nuovo turno è stato aggiunto al tuo orario"
+        "title": "Un nuovo turno è stato aggiunto al tuo orario",
+        "group_one": "Un nuovo turno è stato aggiunto al tuo orario",
+        "group_other": "{{count}} nuovi turni sono stati aggiunti al tuo orario"
       },
       "shift_starting": {
         "title": "Il tuo turno inizia a breve: ricordati di timbrare l'entrata"

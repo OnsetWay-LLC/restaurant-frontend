@@ -141,7 +141,31 @@
     "days_other": "{{days}} días",
     "excess_one": "{{days}} día por encima del saldo",
     "excess_other": "{{days}} días por encima del saldo",
-    "reason": "Motivo: {{reason}}"
+    "reason": "Motivo: {{reason}}",
+    "hours_one": "1 hora",
+    "hours_other": "{{value}} horas",
+    "minutes_one": "1 minuto",
+    "minutes_other": "{{value}} minutos",
+    "hoursAndMinutes": "{{hours}} y {{minutes}}",
+    "employees_one": "1 empleado",
+    "employees_other": "{{value}} empleados",
+    "withComment": "Con comentario",
+    "direction": {
+      "check_in": "Fichaje de entrada",
+      "check_out": "Fichaje de salida",
+      "break_start": "Inicio del descanso",
+      "break_end": "Vuelta del descanso"
+    },
+    "swapKind": {
+      "cover": "Cobertura",
+      "exchange": "Intercambio de turnos"
+    },
+    "discipline": {
+      "warning": "Amonestación",
+      "written_warning": "Amonestación escrita",
+      "deduction": "Descuento",
+      "bonus": "Incentivo"
+    }
   },
   "categories": {
     "approvals": {
@@ -359,7 +383,9 @@
         "title": "Tu turno cambió"
       },
       "shift_assigned": {
-        "title": "Se añadió un turno nuevo a tu horario"
+        "title": "Se añadió un turno nuevo a tu horario",
+        "group_one": "Se añadió un turno nuevo a tu horario",
+        "group_other": "Se añadieron {{count}} turnos nuevos a tu horario"
       },
       "shift_starting": {
         "title": "Tu turno empieza pronto; no olvides fichar la entrada"

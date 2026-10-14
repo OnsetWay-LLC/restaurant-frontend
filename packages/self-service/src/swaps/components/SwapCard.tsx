@@ -15,6 +15,7 @@ import {
 
 import {
   StatusBadge,
+  useLinkedItem,
 } from "@onsetway/ui";
 
 import {
@@ -55,10 +56,16 @@ export function SwapCard({
   swap,
   actions,
   note,
+  linked = false,
 }: {
   swap: ShiftSwap;
   actions?: ReactNode;
   note?: ReactNode;
+  /*
+   * Opened from a notification: scrolled to and
+   * highlighted.
+   */
+  linked?: boolean;
 }) {
   const {
     t,
@@ -73,6 +80,9 @@ export function SwapCard({
 
   const zone =
     useBranchZone(swap.branchId);
+
+  const mark =
+    useLinkedItem(linked);
 
   const left =
     isPendingSwap(swap.status)
@@ -98,7 +108,10 @@ export function SwapCard({
   );
 
   return (
-    <li className="space-y-3 rounded-card border border-border bg-surface p-4 shadow-xs dark:shadow-none">
+    <li
+      ref={mark.ref}
+      className={`space-y-3 rounded-card border border-border bg-surface p-4 shadow-xs dark:shadow-none ${mark.className}`}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={SWAP_TONE[swap.status]}>
