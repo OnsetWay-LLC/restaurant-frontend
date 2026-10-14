@@ -1,9 +1,11 @@
 import {
   useEffect,
+  useMemo,
   useState,
 } from "react";
 
 import {
+  Bell,
   LayoutGrid,
   LogOut,
   ShieldCheck,
@@ -20,6 +22,13 @@ import {
 import {
   useAccessProfile,
 } from "@onsetway/access-control";
+
+import {
+  createNotificationNavigate,
+  NOTIFICATIONS_HREF,
+  NotificationBellButton,
+  platformRoutes,
+} from "@onsetway/app-kit";
 
 import {
   MustChangePasswordBanner,
@@ -104,7 +113,7 @@ const languages: LanguageOption[] =
  *
  * A personal space, not an admin screen:
  *
- *  [logo]  ( Home | Schedule | … | Apps )  [lang][☀][SN▾]
+ *  [logo]  ( Home | Schedule | … | Apps )  [lang][☀][🔔][SN▾]
  *
  * - one light top bar: the brand logo, the
  *   sections as a pill bar (phones: its own
@@ -171,6 +180,19 @@ export function AccountLayout() {
   const current =
     sectionFromPath(
       location.pathname,
+    );
+
+  /*
+   * /account/notifications isn't a section:
+   * no pill is lit there.
+   */
+  const onNotifications =
+    location.pathname.startsWith(NOTIFICATIONS_HREF);
+
+  const notifyNavigate =
+    useMemo(
+      () => createNotificationNavigate(platformRoutes, (path) => navigate(path)),
+      [navigate],
     );
 
   const visible =
@@ -245,7 +267,7 @@ export function AccountLayout() {
         label: t(`sections.${key}.nav`),
         icon: SECTION_ICON[key],
         href: sectionHref(key),
-        active: key === current,
+        active: key === current && !onNotifications,
       }),
     ),
     ...(hasApps
@@ -261,6 +283,12 @@ export function AccountLayout() {
   ];
 
   const menu: UserMenuItem[] = [
+    {
+      id: "notifications",
+      label: tCommon("composite.notifications"),
+      icon: <Bell className="size-4" />,
+      onSelect: () => navigate(NOTIFICATIONS_HREF),
+    },
     {
       id: "security",
       label: t("sections.security.nav"),
@@ -354,6 +382,8 @@ export function AccountLayout() {
               switchToLightLabel={tCommon("theme.switchToLight")}
               switchToDarkLabel={tCommon("theme.switchToDark")}
             />
+
+            <NotificationBellButton onNavigate={notifyNavigate} />
 
             <UserMenu
               name={name}

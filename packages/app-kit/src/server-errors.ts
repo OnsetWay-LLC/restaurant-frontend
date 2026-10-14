@@ -468,6 +468,14 @@ export const KNOWN_SERVER_CODES = new Set([
   "INVALID_REVIEW_STATUS",
   "REVIEW_NOT_FOUND",
   "CRITERION_NOT_FOUND",
+  /*
+   * Notifications (contract N-1)
+   */
+  "NOTIFICATION_NOT_FOUND",
+  "NOTIFICATION_TYPE_LOCKED",
+  "UNKNOWN_NOTIFICATION_TYPE",
+  "INVALID_CATEGORY",
+  "INVALID_CURSOR",
 ]);
 
 function formatAmount(value: unknown): string {

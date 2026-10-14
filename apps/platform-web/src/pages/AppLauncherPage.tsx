@@ -14,8 +14,15 @@ import {
 import {
   Link,
   Navigate,
+  useNavigate,
   useSearchParams,
 } from "react-router-dom";
+
+import {
+  createNotificationNavigate,
+  NotificationBellButton,
+  platformRoutes,
+} from "@onsetway/app-kit";
 
 import {
   changeAppLanguage,
@@ -208,6 +215,19 @@ export function AppLauncherPage() {
             )
           : null,
       [profile, stay, link],
+    );
+
+  /*
+   * The bell: restaurant links open the app,
+   * «My account» links stay in this router.
+   */
+  const routerNavigate =
+    useNavigate();
+
+  const notifyNavigate =
+    useMemo(
+      () => createNotificationNavigate(platformRoutes, (path) => routerNavigate(path)),
+      [routerNavigate],
     );
 
   const availableApps =
@@ -637,6 +657,8 @@ export function AppLauncherPage() {
                 )
               }
             />
+
+            <NotificationBellButton onNavigate={notifyNavigate} />
 
             {/* My account (punch, requests, security) */}
             <Link

@@ -1,0 +1,533 @@
+{
+  "bell": {
+    "label": "Bildirimler",
+    "labelUnread_one": "Bildirimler, {{count}} okunmamış",
+    "labelUnread_other": "Bildirimler, {{count}} okunmamış",
+    "urgentArrived_one": "Yeni bir önemli bildirim",
+    "urgentArrived_other": "{{count}} yeni önemli bildirim",
+    "urgentHint": "Görmek için zile dokunun."
+  },
+  "panel": {
+    "title": "Bildirimler",
+    "unread_one": "{{count}} okunmamış",
+    "unread_other": "{{count}} okunmamış",
+    "allRead": "Hepsini okudunuz",
+    "close": "Kapat",
+    "tabs": "Göster",
+    "settings": "Ayarlar",
+    "seeAll": "Tüm bildirimleri gör"
+  },
+  "tabs": {
+    "all": "Tümü",
+    "unread": "Okunmamış",
+    "read": "Okunmuş",
+    "important": "Önemli",
+    "waiting": "Sizi bekleyenler"
+  },
+  "actions": {
+    "markAllRead": "Tümünü okundu yap",
+    "markedAllRead_one": "{{count}} bildirim okundu olarak işaretlendi",
+    "markedAllRead_other": "{{count}} bildirim okundu olarak işaretlendi",
+    "clearRead": "Okunmuşları temizle",
+    "nothingToClear": "Burada temizlenecek bir şey yok.",
+    "more": "Diğer işlemler",
+    "clearEverything": "Tümünü temizle",
+    "cleared_one": "{{count}} bildirim temizlendi",
+    "cleared_other": "{{count}} bildirim temizlendi",
+    "clearEverythingTitle": "Bu görünümdeki tüm bildirimler temizlensin mi?",
+    "clearEverythingDescription": "Okunmamış olanlar da temizlenir. Hemen ardından geri alabilirsiniz.",
+    "cancel": "İptal"
+  },
+  "list": {
+    "error": "Bildirimler yüklenemedi.",
+    "retry": "Tekrar dene",
+    "removed": "Bildirim kaldırıldı.",
+    "undo": "Geri al",
+    "loading": "Yükleniyor…",
+    "more": "Daha fazla göster"
+  },
+  "empty": {
+    "all": {
+      "title": "Henüz bildirim yok",
+      "hint": "Sizi ilgilendiren bir şey olduğunda hemen haber vereceğiz."
+    },
+    "unread": {
+      "title": "Hepsini okudunuz",
+      "hint": "Okunmamış bildirim yok."
+    },
+    "read": {
+      "title": "Henüz okunan bir şey yok",
+      "hint": "Açtığınız bildirimler burada görünür."
+    },
+    "important": {
+      "title": "Önemli bir şey yok",
+      "hint": "Acil uyarılar burada görünür."
+    },
+    "waiting": {
+      "title": "Sizi bekleyen bir şey yok",
+      "hint": "Kararınızı bekleyen talepler burada görünür."
+    },
+    "filtered": {
+      "title": "Eşleşen sonuç yok",
+      "hint": "Başka bir kelime veya tür deneyin."
+    }
+  },
+  "groups": {
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "thisWeek": "Bu hafta",
+    "earlier": "Daha önce"
+  },
+  "center": {
+    "title": "Bildirim merkezi",
+    "description": "Önemli olan her şey tek bir yerde.",
+    "search": "Bildirimlerde ara",
+    "clearSearch": "Aramayı temizle",
+    "tabs": "Gösterilen bildirimler",
+    "groupBy": "Gruplama",
+    "byDate": "Tarihe göre",
+    "byCategory": "Türe göre",
+    "filter": "Tür",
+    "allKinds": "Tüm türler",
+    "kindWithUnread": "{{kind}} ({{count}})",
+    "tipTitle": "İpucu",
+    "tip": "Herhangi bir bildirimdeki ⋯ menüsünden o türü durdurabilir, istediğiniz zaman buradan yeniden açabilirsiniz.",
+    "refreshNote": "Yeni bildirimler bir dakika içinde görünür."
+  },
+  "page": {
+    "title": "Bildirimler",
+    "description": "Sizi bekleyen talepler, kendi taleplerinizdeki gelişmeler ve önemli uyarılar."
+  },
+  "item": {
+    "open": "Aç",
+    "markRead": "Okundu yap",
+    "markUnread": "Okunmadı yap",
+    "muteType": "Bu türü durdur",
+    "muted": "Bu türde bildirim artık almayacaksınız",
+    "mutedHint": "Bildirim ayarlarından yeniden açabilirsiniz.",
+    "remove": "Kaldır",
+    "important": "Önemli",
+    "waiting": "Sizi bekliyor",
+    "done": "Tamamlandı",
+    "read": "Okundu",
+    "unread": "Okunmadı",
+    "actionsFor": "İşlemler: {{title}}"
+  },
+  "settings": {
+    "title": "Bildirim ayarları",
+    "description": "Nelerden haberdar olmak istediğinizi seçin. Değişiklikler hemen kaydedilir.",
+    "error": "Ayarlar yüklenemedi.",
+    "alwaysOn": "Her zaman açık",
+    "alwaysOnHint": "Güvenlik uyarıları size her zaman ulaşır.",
+    "mustHave": "Her zaman gönderilir: {{list}}",
+    "muted": {
+      "title": "Durdurduğunuz türler",
+      "empty": "Hiçbir türü durdurmadınız.",
+      "turnOn": "Yeniden aç",
+      "restored": "Yeniden açıldı"
+    },
+    "quiet": {
+      "title": "Sessiz saatler",
+      "hint": "Bu saatlerde açılır uyarı gösterilmez; bildirimler yine saklanır.",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "invalid": "İki farklı saat seçin.",
+      "save": "Sessiz saatleri kaydet",
+      "saved": "Sessiz saatler kaydedildi"
+    }
+  },
+  "details": {
+    "days_one": "{{days}} gün",
+    "days_other": "{{days}} gün",
+    "excess_one": "Bakiyenin {{days}} gün üzerinde",
+    "excess_other": "Bakiyenin {{days}} gün üzerinde",
+    "reason": "Neden: {{reason}}"
+  },
+  "categories": {
+    "approvals": {
+      "label": "Onaylar",
+      "description": "Kararınızı bekleyen talepler",
+      "fallback": "Onayınızı bekleyen bir konu var"
+    },
+    "my_requests": {
+      "label": "Taleplerim",
+      "description": "İzin, vardiya değişimi ve avans talebinizdeki gelişmeler",
+      "fallback": "Talebinizde bir gelişme var"
+    },
+    "attendance": {
+      "label": "Devam ve vardiyalar",
+      "description": "Giriş-çıkışlar, devamsızlık, gecikmeler ve programınız",
+      "fallback": "Devam bilginizde bir gelişme var"
+    },
+    "payroll": {
+      "label": "Maaş",
+      "description": "Bordrolar, kesintiler, teşvikler ve maaş hesaplamaları",
+      "fallback": "Maaşınızla ilgili bir gelişme var"
+    },
+    "performance": {
+      "label": "Performans değerlendirmeleri",
+      "description": "Yeni değerlendirmeler ve yanıtlar",
+      "fallback": "Bir değerlendirmede gelişme var"
+    },
+    "documents": {
+      "label": "Belgeler ve sözleşmeler",
+      "description": "Süresi dolmak üzere olan belgeler ve sözleşmeler",
+      "fallback": "Bir belgede gelişme var"
+    },
+    "inventory": {
+      "label": "Stok",
+      "description": "Düşük stok, süresi dolan partiler ve sayımlar",
+      "fallback": "Stokta bir gelişme var"
+    },
+    "transfers": {
+      "label": "Transferler",
+      "description": "Şubeler arası gönderiler",
+      "fallback": "Bir transferde gelişme var"
+    },
+    "accounting": {
+      "label": "Muhasebe",
+      "description": "Yevmiye kayıtları, dönemler ve hesap eşleştirmeleri",
+      "fallback": "Muhasebede bir gelişme var"
+    },
+    "security": {
+      "label": "Güvenlik",
+      "description": "Oturum açmalar, parola ve roller",
+      "fallback": "Bir güvenlik uyarısı"
+    },
+    "announcements": {
+      "label": "Duyurular",
+      "description": "Yönetimden haberler",
+      "fallback": "Yeni bir duyuru"
+    }
+  },
+  "types": {
+    "leave": {
+      "pending_hr": {
+        "title": "Bir izin talebi onayınızı bekliyor",
+        "group_one": "Bir izin talebi onayınızı bekliyor",
+        "group_other": "{{count}} izin talebi onayınızı bekliyor"
+      },
+      "pending_manager": {
+        "title": "Bir izin talebi onayınızı bekliyor",
+        "group_one": "Bir izin talebi onayınızı bekliyor",
+        "group_other": "{{count}} izin talebi onayınızı bekliyor"
+      },
+      "approved": {
+        "title": "İzniniz onaylandı"
+      },
+      "rejected": {
+        "title": "İzniniz reddedildi"
+      },
+      "converted_to_deduction": {
+        "title": "İzninizin bir kısmı maaşınızdan kesilecek"
+      }
+    },
+    "short_leave": {
+      "approved": {
+        "title": "Kısa izniniz onaylandı"
+      },
+      "rejected": {
+        "title": "Kısa izniniz reddedildi"
+      },
+      "pending": {
+        "title": "Bir kısa izin onayınızı bekliyor",
+        "group_one": "Bir kısa izin onayınızı bekliyor",
+        "group_other": "{{count}} kısa izin onayınızı bekliyor"
+      }
+    },
+    "correction": {
+      "approved": {
+        "title": "Giriş-çıkış düzeltmeniz onaylandı"
+      },
+      "rejected": {
+        "title": "Giriş-çıkış düzeltmeniz reddedildi"
+      },
+      "pending": {
+        "title": "Bir giriş-çıkış düzeltmesi onayınızı bekliyor",
+        "group_one": "Bir giriş-çıkış düzeltmesi onayınızı bekliyor",
+        "group_other": "{{count}} giriş-çıkış düzeltmesi onayınızı bekliyor"
+      }
+    },
+    "swap": {
+      "requested_to_me": {
+        "title": "Bir çalışma arkadaşınız sizinle vardiya değiştirmek istiyor"
+      },
+      "peer_accepted": {
+        "title": "Çalışma arkadaşınız vardiya değişimini kabul etti"
+      },
+      "peer_rejected": {
+        "title": "Çalışma arkadaşınız vardiya değişimini reddetti"
+      },
+      "approved": {
+        "title": "Vardiya değişiminiz onaylandı"
+      },
+      "rejected": {
+        "title": "Vardiya değişiminiz reddedildi"
+      },
+      "cancelled": {
+        "title": "Bir vardiya değişimi iptal edildi"
+      },
+      "pending_manager": {
+        "title": "Bir vardiya değişimi onayınızı bekliyor",
+        "group_one": "Bir vardiya değişimi onayınızı bekliyor",
+        "group_other": "{{count}} vardiya değişimi onayınızı bekliyor"
+      }
+    },
+    "advance": {
+      "approved": {
+        "title": "Avansınız onaylandı"
+      },
+      "rejected": {
+        "title": "Avansınız reddedildi"
+      },
+      "disbursed": {
+        "title": "Avansınız ödendi"
+      },
+      "installment_deducted": {
+        "title": "Avansınızın bir taksiti kesildi"
+      },
+      "pending_manager": {
+        "title": "Bir avans talebi onayınızı bekliyor",
+        "group_one": "Bir avans talebi onayınızı bekliyor",
+        "group_other": "{{count}} avans talebi onayınızı bekliyor"
+      },
+      "pending_hr": {
+        "title": "Bir avans talebi onayınızı bekliyor",
+        "group_one": "Bir avans talebi onayınızı bekliyor",
+        "group_other": "{{count}} avans talebi onayınızı bekliyor"
+      },
+      "pending_disbursement": {
+        "title": "Onaylanan bir avans ödenmeyi bekliyor",
+        "group_one": "Onaylanan bir avans ödenmeyi bekliyor",
+        "group_other": "Onaylanan {{count}} avans ödenmeyi bekliyor"
+      }
+    },
+    "discipline": {
+      "penalty_applied": {
+        "title": "Dosyanıza bir ceza kaydedildi"
+      },
+      "incentive_added": {
+        "title": "Bir teşvik aldınız"
+      },
+      "pending": {
+        "title": "Bir ceza veya teşvik onayınızı bekliyor",
+        "group_one": "Bir ceza veya teşvik onayınızı bekliyor",
+        "group_other": "{{count}} ceza ve teşvik onayınızı bekliyor"
+      }
+    },
+    "payroll": {
+      "payslip_ready": {
+        "title": "Bordronuz hazır"
+      },
+      "pending_approval": {
+        "title": "Bir maaş hesaplaması onayınızı bekliyor",
+        "group_one": "Bir maaş hesaplaması onayınızı bekliyor",
+        "group_other": "{{count}} maaş hesaplaması onayınızı bekliyor"
+      },
+      "returned": {
+        "title": "Maaş hesaplaması size geri gönderildi"
+      },
+      "approved": {
+        "title": "Maaş hesaplaması onaylandı"
+      },
+      "calculation_problem": {
+        "title": "Maaş hesaplamasında bir sorun var"
+      },
+      "bank_file_ready": {
+        "title": "Banka transfer dosyası hazır"
+      }
+    },
+    "performance": {
+      "review_received": {
+        "title": "Yeni bir performans değerlendirmeniz var"
+      },
+      "acknowledged": {
+        "title": "Çalışan değerlendirmenizi okudu"
+      }
+    },
+    "attendance": {
+      "absence_recorded": {
+        "title": "Adınıza bir devamsızlık kaydedildi"
+      },
+      "late_today": {
+        "title": "Bugün geç kaldınız"
+      },
+      "monthly_sheet_ready": {
+        "title": "Aylık devam çizelgeniz hazır"
+      },
+      "shift_changed": {
+        "title": "Vardiyanız değişti"
+      },
+      "shift_assigned": {
+        "title": "Programınıza yeni bir vardiya eklendi"
+      },
+      "shift_starting": {
+        "title": "Vardiyanız birazdan başlıyor; giriş yapmayı unutmayın"
+      },
+      "missing_checkout": {
+        "title": "Çıkış yapmadınız"
+      },
+      "absent_today": {
+        "title": "Bir çalışan bugün gelmedi"
+      }
+    },
+    "overtime": {
+      "pending": {
+        "title": "Fazla mesai onayınızı bekliyor",
+        "group_one": "Bir fazla mesai kaydı onayınızı bekliyor",
+        "group_other": "{{count}} fazla mesai kaydı onayınızı bekliyor"
+      }
+    },
+    "monthly_sheet": {
+      "pending": {
+        "title": "Bir aylık çizelge onayınızı bekliyor",
+        "group_one": "Bir aylık çizelge onayınızı bekliyor",
+        "group_other": "{{count}} aylık çizelge onayınızı bekliyor"
+      }
+    },
+    "journal_entry": {
+      "pending": {
+        "title": "Bir yevmiye kaydı onayınızı bekliyor",
+        "group_one": "Bir yevmiye kaydı onayınızı bekliyor",
+        "group_other": "{{count}} yevmiye kaydı onayınızı bekliyor"
+      }
+    },
+    "inventory": {
+      "count_pending": {
+        "title": "Bir stok sayımı onayınızı bekliyor",
+        "group_one": "Bir stok sayımı onayınızı bekliyor",
+        "group_other": "{{count}} stok sayımı onayınızı bekliyor"
+      },
+      "voucher_pending": {
+        "title": "Bir fiş kaydedilmeyi bekliyor",
+        "group_one": "Bir fiş kaydedilmeyi bekliyor",
+        "group_other": "{{count}} fiş kaydedilmeyi bekliyor"
+      },
+      "reorder_needed": {
+        "title": "Bir ürün yeniden sipariş noktasına ulaştı",
+        "group_one": "Bir ürün yeniden sipariş noktasına ulaştı",
+        "group_other": "{{count}} ürün yeniden sipariş noktasına ulaştı"
+      },
+      "out_of_stock": {
+        "title": "Bir ürünün stoğu tükendi",
+        "group_one": "Bir ürünün stoğu tükendi",
+        "group_other": "{{count}} ürünün stoğu tükendi"
+      },
+      "batch_expiring": {
+        "title": "Bir partinin süresi yakında doluyor",
+        "group_one": "Bir partinin süresi yakında doluyor",
+        "group_other": "{{count}} partinin süresi yakında doluyor"
+      },
+      "batch_expired": {
+        "title": "Bir partinin süresi doldu",
+        "group_one": "Bir partinin süresi doldu",
+        "group_other": "{{count}} partinin süresi doldu"
+      },
+      "warehouse_frozen": {
+        "title": "Bir depo donduruldu"
+      }
+    },
+    "transfer": {
+      "pending_approval": {
+        "title": "Bir transfer talebi onayınızı bekliyor",
+        "group_one": "Bir transfer talebi onayınızı bekliyor",
+        "group_other": "{{count}} transfer talebi onayınızı bekliyor"
+      },
+      "shipped_to_me": {
+        "title": "Bir transfer şubenize doğru yolda"
+      },
+      "received": {
+        "title": "Transferiniz teslim alındı"
+      },
+      "variance_to_classify": {
+        "title": "Bir transferde sınıflandırılacak farklar var"
+      },
+      "recalled": {
+        "title": "Bir transfer geri çağrıldı"
+      },
+      "reversed": {
+        "title": "Bir transfer ters kayıtla iptal edildi"
+      }
+    },
+    "approvals": {
+      "overdue_digest": {
+        "title": "İki günden uzun süredir sizi bekleyen talepler var"
+      }
+    },
+    "documents": {
+      "my_expiring": {
+        "title": "Belgelerinizden birinin süresi yakında doluyor"
+      },
+      "expiring": {
+        "title": "Bir çalışan belgesinin süresi yakında doluyor",
+        "group_one": "Bir çalışan belgesinin süresi yakında doluyor",
+        "group_other": "{{count}} çalışan belgesinin süresi yakında doluyor"
+      },
+      "expired": {
+        "title": "Bir çalışan belgesinin süresi doldu",
+        "group_one": "Bir çalışan belgesinin süresi doldu",
+        "group_other": "{{count}} çalışan belgesinin süresi doldu"
+      },
+      "contract_ending": {
+        "title": "Bir iş sözleşmesi yakında bitiyor",
+        "group_one": "Bir iş sözleşmesi yakında bitiyor",
+        "group_other": "{{count}} iş sözleşmesi yakında bitiyor"
+      }
+    },
+    "hr": {
+      "probation_ending": {
+        "title": "Bir deneme süresi yakında bitiyor",
+        "group_one": "Bir deneme süresi yakında bitiyor",
+        "group_other": "{{count}} deneme süresi yakında bitiyor"
+      },
+      "user_not_linked": {
+        "title": "Bir çalışanın bağlı hesabı yok"
+      }
+    },
+    "accounting": {
+      "period_closing": {
+        "title": "Bir mali dönem yakında kapanıyor"
+      },
+      "period_closed": {
+        "title": "Bir mali dönem kapatıldı"
+      },
+      "mapping_missing": {
+        "title": "Bir hesap eşleştirmesi eksik"
+      }
+    },
+    "security": {
+      "new_login": {
+        "title": "Hesabınızda yeni oturum açıldı"
+      },
+      "password_changed": {
+        "title": "Parolanız değiştirildi"
+      },
+      "mfa_enabled": {
+        "title": "İki adımlı doğrulama açıldı"
+      },
+      "mfa_disabled": {
+        "title": "İki adımlı doğrulama kapatıldı"
+      },
+      "role_assigned": {
+        "title": "Size yeni bir rol verildi"
+      },
+      "role_revoked": {
+        "title": "Sizden bir rol kaldırıldı"
+      },
+      "account_locked": {
+        "title": "Bir hesap kilitlendi"
+      },
+      "user_created": {
+        "title": "Yeni bir kullanıcı eklendi"
+      },
+      "role_changed": {
+        "title": "Bir rol değiştirildi"
+      }
+    },
+    "announcement": {
+      "published": {
+        "title": "Yönetimden yeni duyuru"
+      }
+    }
+  }
+}

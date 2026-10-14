@@ -9,6 +9,10 @@ import type {
 } from "@storybook/react-vite";
 
 import {
+  NotificationBell,
+} from "@onsetway/ui";
+
+import {
   RestaurantAppShell,
 } from "./RestaurantAppShell";
 
@@ -127,8 +131,11 @@ function ShellStory() {
   onLanguageChange={() => {}}
 
 
-  notificationCount={
-    4
+  notifications={
+    <NotificationBell
+      count={4}
+      label="Notifications, 4 unread"
+    />
   }
 
   user={{

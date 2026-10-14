@@ -11,7 +11,14 @@ import {
 
 import {
   useMatches,
+  useNavigate,
 } from "react-router-dom";
+
+import {
+  createNotificationNavigate,
+  NotificationBellButton,
+  underBase,
+} from "@onsetway/app-kit";
 
 import {
   signOut,
@@ -74,6 +81,7 @@ import {
 import {
   ACCOUNT_HREF,
   APPS_HOME_HREF,
+  RESTAURANT_BASE,
 } from "../lib/platform-links";
 
 import {
@@ -367,6 +375,24 @@ export function RestaurantShellRoute() {
     },
   ];
 
+  /*
+   * Notifications open restaurant screens in
+   * this app's router, «My account» with a
+   * page load (contract N-1).
+   */
+  const routerNavigate =
+    useNavigate();
+
+  const notifyNavigate =
+    useMemo(
+      () =>
+        createNotificationNavigate(
+          underBase(RESTAURANT_BASE),
+          (path) => routerNavigate(path),
+        ),
+      [routerNavigate],
+    );
+
   if (
     !profile
   ) {
@@ -445,6 +471,11 @@ export function RestaurantShellRoute() {
       }}
       userMenuItems={
         userMenuItems
+      }
+      notifications={
+        <NotificationBellButton
+          onNavigate={notifyNavigate}
+        />
       }
     />
     </PageTitleContext.Provider>

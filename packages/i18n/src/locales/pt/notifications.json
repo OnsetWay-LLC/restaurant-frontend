@@ -1,0 +1,533 @@
+{
+  "bell": {
+    "label": "Notificações",
+    "labelUnread_one": "Notificações, {{count}} não lida",
+    "labelUnread_other": "Notificações, {{count}} não lidas",
+    "urgentArrived_one": "Uma nova notificação importante",
+    "urgentArrived_other": "{{count}} novas notificações importantes",
+    "urgentHint": "Abra o sino para ver."
+  },
+  "panel": {
+    "title": "Notificações",
+    "unread_one": "{{count}} não lida",
+    "unread_other": "{{count}} não lidas",
+    "allRead": "Você está em dia",
+    "close": "Fechar",
+    "tabs": "Mostrar",
+    "settings": "Configurações",
+    "seeAll": "Ver todas as notificações"
+  },
+  "tabs": {
+    "all": "Todas",
+    "unread": "Não lidas",
+    "read": "Lidas",
+    "important": "Importantes",
+    "waiting": "Aguardando você"
+  },
+  "actions": {
+    "markAllRead": "Marcar todas como lidas",
+    "markedAllRead_one": "{{count}} notificação marcada como lida",
+    "markedAllRead_other": "{{count}} notificações marcadas como lidas",
+    "clearRead": "Limpar lidas",
+    "nothingToClear": "Não há nada para limpar aqui.",
+    "more": "Mais ações",
+    "clearEverything": "Limpar tudo",
+    "cleared_one": "{{count}} notificação limpa",
+    "cleared_other": "{{count}} notificações limpas",
+    "clearEverythingTitle": "Limpar todas as notificações desta visualização?",
+    "clearEverythingDescription": "As não lidas também serão limpas. Você pode desfazer logo em seguida.",
+    "cancel": "Cancelar"
+  },
+  "list": {
+    "error": "Não foi possível carregar as notificações.",
+    "retry": "Tentar novamente",
+    "removed": "Notificação removida.",
+    "undo": "Desfazer",
+    "loading": "Carregando…",
+    "more": "Ver mais"
+  },
+  "empty": {
+    "all": {
+      "title": "Nenhuma notificação ainda",
+      "hint": "Avisaremos você assim que algo precisar da sua atenção."
+    },
+    "unread": {
+      "title": "Você está em dia",
+      "hint": "Nenhuma notificação não lida."
+    },
+    "read": {
+      "title": "Nada lido ainda",
+      "hint": "As notificações que você abre aparecem aqui."
+    },
+    "important": {
+      "title": "Nada importante",
+      "hint": "Os alertas urgentes aparecem aqui."
+    },
+    "waiting": {
+      "title": "Nada aguardando você",
+      "hint": "As solicitações que precisam da sua decisão aparecem aqui."
+    },
+    "filtered": {
+      "title": "Nenhum resultado",
+      "hint": "Tente outra palavra ou outro tipo."
+    }
+  },
+  "groups": {
+    "today": "Hoje",
+    "yesterday": "Ontem",
+    "thisWeek": "Esta semana",
+    "earlier": "Anteriores"
+  },
+  "center": {
+    "title": "Central de notificações",
+    "description": "Tudo o que importa, em um só lugar.",
+    "search": "Pesquisar notificações",
+    "clearSearch": "Limpar pesquisa",
+    "tabs": "Notificações exibidas",
+    "groupBy": "Agrupar",
+    "byDate": "Por data",
+    "byCategory": "Por tipo",
+    "filter": "Tipo",
+    "allKinds": "Todos os tipos",
+    "kindWithUnread": "{{kind}} ({{count}})",
+    "tipTitle": "Dica",
+    "tip": "Use ⋯ em qualquer notificação para desativar esse tipo. Você pode reativá-lo aqui quando quiser.",
+    "refreshNote": "As novas notificações aparecem em até um minuto."
+  },
+  "page": {
+    "title": "Notificações",
+    "description": "Solicitações aguardando você, novidades das suas solicitações e alertas importantes."
+  },
+  "item": {
+    "open": "Abrir",
+    "markRead": "Marcar como lida",
+    "markUnread": "Marcar como não lida",
+    "muteType": "Desativar este tipo",
+    "muted": "Você não receberá mais este tipo de notificação",
+    "mutedHint": "Você pode reativá-lo nas configurações de notificações.",
+    "remove": "Remover",
+    "important": "Importante",
+    "waiting": "Aguardando você",
+    "done": "Concluída",
+    "read": "Lida",
+    "unread": "Não lida",
+    "actionsFor": "Ações: {{title}}"
+  },
+  "settings": {
+    "title": "Configurações de notificações",
+    "description": "Escolha sobre o que você quer ser avisado. As mudanças são salvas na hora.",
+    "error": "Não foi possível carregar as configurações.",
+    "alwaysOn": "Sempre ativo",
+    "alwaysOnHint": "Os alertas de segurança sempre chegam até você.",
+    "mustHave": "Sempre enviado: {{list}}",
+    "muted": {
+      "title": "Tipos desativados",
+      "empty": "Você não desativou nenhum tipo.",
+      "turnOn": "Reativar",
+      "restored": "Reativado"
+    },
+    "quiet": {
+      "title": "Horário de silêncio",
+      "hint": "Sem alertas pop-up nesse horário; as notificações continuam sendo guardadas.",
+      "from": "Das",
+      "to": "Às",
+      "invalid": "Escolha dois horários diferentes.",
+      "save": "Salvar horário de silêncio",
+      "saved": "Horário de silêncio salvo"
+    }
+  },
+  "details": {
+    "days_one": "{{days}} dia",
+    "days_other": "{{days}} dias",
+    "excess_one": "{{days}} dia acima do saldo",
+    "excess_other": "{{days}} dias acima do saldo",
+    "reason": "Motivo: {{reason}}"
+  },
+  "categories": {
+    "approvals": {
+      "label": "Aprovações",
+      "description": "Solicitações aguardando sua decisão",
+      "fallback": "Algo aguarda sua aprovação"
+    },
+    "my_requests": {
+      "label": "Minhas solicitações",
+      "description": "Novidades de licenças, trocas de turno e adiantamentos",
+      "fallback": "Novidade na sua solicitação"
+    },
+    "attendance": {
+      "label": "Ponto e turnos",
+      "description": "Registros de ponto, faltas, atrasos e sua escala",
+      "fallback": "Novidade no seu ponto"
+    },
+    "payroll": {
+      "label": "Salário",
+      "description": "Recibos, descontos, bonificações e folhas de pagamento",
+      "fallback": "Novidade no seu salário"
+    },
+    "performance": {
+      "label": "Avaliações de desempenho",
+      "description": "Novas avaliações e respostas",
+      "fallback": "Novidade em uma avaliação"
+    },
+    "documents": {
+      "label": "Documentos e contratos",
+      "description": "Documentos e contratos perto do vencimento",
+      "fallback": "Novidade em um documento"
+    },
+    "inventory": {
+      "label": "Estoque",
+      "description": "Estoque baixo, lotes vencendo e contagens",
+      "fallback": "Novidade no estoque"
+    },
+    "transfers": {
+      "label": "Transferências",
+      "description": "Envios entre filiais",
+      "fallback": "Novidade em uma transferência"
+    },
+    "accounting": {
+      "label": "Contabilidade",
+      "description": "Lançamentos, períodos e mapeamento de contas",
+      "fallback": "Novidade contábil"
+    },
+    "security": {
+      "label": "Segurança",
+      "description": "Acessos, senha e funções",
+      "fallback": "Um alerta de segurança"
+    },
+    "announcements": {
+      "label": "Comunicados",
+      "description": "Novidades da gestão",
+      "fallback": "Um novo comunicado"
+    }
+  },
+  "types": {
+    "leave": {
+      "pending_hr": {
+        "title": "Uma solicitação de licença aguarda sua aprovação",
+        "group_one": "Uma solicitação de licença aguarda sua aprovação",
+        "group_other": "{{count}} solicitações de licença aguardam sua aprovação"
+      },
+      "pending_manager": {
+        "title": "Uma solicitação de licença aguarda sua aprovação",
+        "group_one": "Uma solicitação de licença aguarda sua aprovação",
+        "group_other": "{{count}} solicitações de licença aguardam sua aprovação"
+      },
+      "approved": {
+        "title": "Sua licença foi aprovada"
+      },
+      "rejected": {
+        "title": "Sua licença foi recusada"
+      },
+      "converted_to_deduction": {
+        "title": "Parte da sua licença será descontada do salário"
+      }
+    },
+    "short_leave": {
+      "approved": {
+        "title": "Sua saída curta foi aprovada"
+      },
+      "rejected": {
+        "title": "Sua saída curta foi recusada"
+      },
+      "pending": {
+        "title": "Uma saída curta aguarda sua aprovação",
+        "group_one": "Uma saída curta aguarda sua aprovação",
+        "group_other": "{{count}} saídas curtas aguardam sua aprovação"
+      }
+    },
+    "correction": {
+      "approved": {
+        "title": "Sua correção de ponto foi aprovada"
+      },
+      "rejected": {
+        "title": "Sua correção de ponto foi recusada"
+      },
+      "pending": {
+        "title": "Uma correção de ponto aguarda sua aprovação",
+        "group_one": "Uma correção de ponto aguarda sua aprovação",
+        "group_other": "{{count}} correções de ponto aguardam sua aprovação"
+      }
+    },
+    "swap": {
+      "requested_to_me": {
+        "title": "Um colega pediu para trocar um turno com você"
+      },
+      "peer_accepted": {
+        "title": "Seu colega aceitou a troca de turno"
+      },
+      "peer_rejected": {
+        "title": "Seu colega recusou a troca de turno"
+      },
+      "approved": {
+        "title": "Sua troca de turno foi aprovada"
+      },
+      "rejected": {
+        "title": "Sua troca de turno foi recusada"
+      },
+      "cancelled": {
+        "title": "Uma troca de turno foi cancelada"
+      },
+      "pending_manager": {
+        "title": "Uma troca de turno aguarda sua aprovação",
+        "group_one": "Uma troca de turno aguarda sua aprovação",
+        "group_other": "{{count}} trocas de turno aguardam sua aprovação"
+      }
+    },
+    "advance": {
+      "approved": {
+        "title": "Seu adiantamento foi aprovado"
+      },
+      "rejected": {
+        "title": "Seu adiantamento foi recusado"
+      },
+      "disbursed": {
+        "title": "Seu adiantamento foi pago"
+      },
+      "installment_deducted": {
+        "title": "Uma parcela do seu adiantamento foi descontada"
+      },
+      "pending_manager": {
+        "title": "Uma solicitação de adiantamento aguarda sua aprovação",
+        "group_one": "Uma solicitação de adiantamento aguarda sua aprovação",
+        "group_other": "{{count}} solicitações de adiantamento aguardam sua aprovação"
+      },
+      "pending_hr": {
+        "title": "Uma solicitação de adiantamento aguarda sua aprovação",
+        "group_one": "Uma solicitação de adiantamento aguarda sua aprovação",
+        "group_other": "{{count}} solicitações de adiantamento aguardam sua aprovação"
+      },
+      "pending_disbursement": {
+        "title": "Um adiantamento aprovado aguarda pagamento",
+        "group_one": "Um adiantamento aprovado aguarda pagamento",
+        "group_other": "{{count}} adiantamentos aprovados aguardam pagamento"
+      }
+    },
+    "discipline": {
+      "penalty_applied": {
+        "title": "Uma penalidade foi registrada na sua ficha"
+      },
+      "incentive_added": {
+        "title": "Você recebeu uma bonificação"
+      },
+      "pending": {
+        "title": "Uma penalidade ou bonificação aguarda sua aprovação",
+        "group_one": "Uma penalidade ou bonificação aguarda sua aprovação",
+        "group_other": "{{count}} penalidades e bonificações aguardam sua aprovação"
+      }
+    },
+    "payroll": {
+      "payslip_ready": {
+        "title": "Seu recibo de pagamento está pronto"
+      },
+      "pending_approval": {
+        "title": "Uma folha de pagamento aguarda sua aprovação",
+        "group_one": "Uma folha de pagamento aguarda sua aprovação",
+        "group_other": "{{count}} folhas de pagamento aguardam sua aprovação"
+      },
+      "returned": {
+        "title": "A folha de pagamento foi devolvida para você"
+      },
+      "approved": {
+        "title": "A folha de pagamento foi aprovada"
+      },
+      "calculation_problem": {
+        "title": "Há um problema no cálculo da folha de pagamento"
+      },
+      "bank_file_ready": {
+        "title": "O arquivo de transferências bancárias está pronto"
+      }
+    },
+    "performance": {
+      "review_received": {
+        "title": "Você tem uma nova avaliação de desempenho"
+      },
+      "acknowledged": {
+        "title": "O funcionário leu sua avaliação"
+      }
+    },
+    "attendance": {
+      "absence_recorded": {
+        "title": "Uma falta foi registrada para você"
+      },
+      "late_today": {
+        "title": "Você chegou atrasado hoje"
+      },
+      "monthly_sheet_ready": {
+        "title": "Seu espelho de ponto do mês está pronto"
+      },
+      "shift_changed": {
+        "title": "Seu turno mudou"
+      },
+      "shift_assigned": {
+        "title": "Um novo turno foi adicionado à sua escala"
+      },
+      "shift_starting": {
+        "title": "Seu turno começa em breve. Não esqueça de bater o ponto"
+      },
+      "missing_checkout": {
+        "title": "Você não registrou a saída"
+      },
+      "absent_today": {
+        "title": "Um funcionário não compareceu hoje"
+      }
+    },
+    "overtime": {
+      "pending": {
+        "title": "Horas extras aguardam sua aprovação",
+        "group_one": "Um registro de horas extras aguarda sua aprovação",
+        "group_other": "{{count}} registros de horas extras aguardam sua aprovação"
+      }
+    },
+    "monthly_sheet": {
+      "pending": {
+        "title": "Um espelho de ponto mensal aguarda sua aprovação",
+        "group_one": "Um espelho de ponto mensal aguarda sua aprovação",
+        "group_other": "{{count}} espelhos de ponto mensais aguardam sua aprovação"
+      }
+    },
+    "journal_entry": {
+      "pending": {
+        "title": "Um lançamento contábil aguarda sua aprovação",
+        "group_one": "Um lançamento contábil aguarda sua aprovação",
+        "group_other": "{{count}} lançamentos contábeis aguardam sua aprovação"
+      }
+    },
+    "inventory": {
+      "count_pending": {
+        "title": "Uma contagem de estoque aguarda sua aprovação",
+        "group_one": "Uma contagem de estoque aguarda sua aprovação",
+        "group_other": "{{count}} contagens de estoque aguardam sua aprovação"
+      },
+      "voucher_pending": {
+        "title": "Um comprovante aguarda lançamento",
+        "group_one": "Um comprovante aguarda lançamento",
+        "group_other": "{{count}} comprovantes aguardam lançamento"
+      },
+      "reorder_needed": {
+        "title": "Um item atingiu o ponto de reposição",
+        "group_one": "Um item atingiu o ponto de reposição",
+        "group_other": "{{count}} itens atingiram o ponto de reposição"
+      },
+      "out_of_stock": {
+        "title": "Um item está sem estoque",
+        "group_one": "Um item está sem estoque",
+        "group_other": "{{count}} itens estão sem estoque"
+      },
+      "batch_expiring": {
+        "title": "Um lote vence em breve",
+        "group_one": "Um lote vence em breve",
+        "group_other": "{{count}} lotes vencem em breve"
+      },
+      "batch_expired": {
+        "title": "Um lote venceu",
+        "group_one": "Um lote venceu",
+        "group_other": "{{count}} lotes venceram"
+      },
+      "warehouse_frozen": {
+        "title": "Um depósito foi bloqueado"
+      }
+    },
+    "transfer": {
+      "pending_approval": {
+        "title": "Uma solicitação de transferência aguarda sua aprovação",
+        "group_one": "Uma solicitação de transferência aguarda sua aprovação",
+        "group_other": "{{count}} solicitações de transferência aguardam sua aprovação"
+      },
+      "shipped_to_me": {
+        "title": "Uma transferência está a caminho da sua filial"
+      },
+      "received": {
+        "title": "Sua transferência foi recebida"
+      },
+      "variance_to_classify": {
+        "title": "Uma transferência tem diferenças para classificar"
+      },
+      "recalled": {
+        "title": "Uma transferência foi recolhida"
+      },
+      "reversed": {
+        "title": "Uma transferência foi estornada"
+      }
+    },
+    "approvals": {
+      "overdue_digest": {
+        "title": "Há solicitações aguardando você há mais de dois dias"
+      }
+    },
+    "documents": {
+      "my_expiring": {
+        "title": "Um dos seus documentos vence em breve"
+      },
+      "expiring": {
+        "title": "Um documento de funcionário vence em breve",
+        "group_one": "Um documento de funcionário vence em breve",
+        "group_other": "{{count}} documentos de funcionários vencem em breve"
+      },
+      "expired": {
+        "title": "Um documento de funcionário venceu",
+        "group_one": "Um documento de funcionário venceu",
+        "group_other": "{{count}} documentos de funcionários venceram"
+      },
+      "contract_ending": {
+        "title": "Um contrato de trabalho termina em breve",
+        "group_one": "Um contrato de trabalho termina em breve",
+        "group_other": "{{count}} contratos de trabalho terminam em breve"
+      }
+    },
+    "hr": {
+      "probation_ending": {
+        "title": "Um período de experiência termina em breve",
+        "group_one": "Um período de experiência termina em breve",
+        "group_other": "{{count}} períodos de experiência terminam em breve"
+      },
+      "user_not_linked": {
+        "title": "Um funcionário não tem conta vinculada"
+      }
+    },
+    "accounting": {
+      "period_closing": {
+        "title": "Um período contábil fecha em breve"
+      },
+      "period_closed": {
+        "title": "Um período contábil foi fechado"
+      },
+      "mapping_missing": {
+        "title": "Falta um mapeamento de contas"
+      }
+    },
+    "security": {
+      "new_login": {
+        "title": "Novo acesso à sua conta"
+      },
+      "password_changed": {
+        "title": "Sua senha foi alterada"
+      },
+      "mfa_enabled": {
+        "title": "A verificação em duas etapas foi ativada"
+      },
+      "mfa_disabled": {
+        "title": "A verificação em duas etapas foi desativada"
+      },
+      "role_assigned": {
+        "title": "Você recebeu uma nova função"
+      },
+      "role_revoked": {
+        "title": "Uma função foi removida de você"
+      },
+      "account_locked": {
+        "title": "Uma conta foi bloqueada"
+      },
+      "user_created": {
+        "title": "Um novo usuário foi adicionado"
+      },
+      "role_changed": {
+        "title": "Uma função foi alterada"
+      }
+    },
+    "announcement": {
+      "published": {
+        "title": "Novo comunicado da gestão"
+      }
+    }
+  }
+}

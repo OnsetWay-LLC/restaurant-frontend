@@ -1,5 +1,6 @@
 import {
   useState,
+  type ReactNode,
 } from "react";
 
 import {
@@ -77,13 +78,9 @@ onThemeChange:
 
 
   /*
-   * Bell is shown only when a handler is
-   * given (no notifications API yet).
+   * The notification bell (contract N-1).
    */
-  notificationCount?: number;
-
-  onNotificationsClick?:
-    () => void;
+  notifications?: ReactNode;
 
   user: {
     name: string;
@@ -107,8 +104,7 @@ export function RestaurantAppShell({
   languages,
   language,
   onLanguageChange,
-  notificationCount,
-  onNotificationsClick,
+  notifications,
   user,
   userMenuItems,
 }: RestaurantAppShellProps) {
@@ -254,11 +250,8 @@ onThemeChange={
           onLanguageChange={
             onLanguageChange
           }
-          notificationCount={
-            notificationCount
-          }
-          onNotificationsClick={
-            onNotificationsClick
+          notifications={
+            notifications
           }
           user={
             user

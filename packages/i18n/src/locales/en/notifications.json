@@ -1,0 +1,533 @@
+{
+  "bell": {
+    "label": "Notifications",
+    "labelUnread_one": "Notifications, {{count}} unread",
+    "labelUnread_other": "Notifications, {{count}} unread",
+    "urgentArrived_one": "A new important notification",
+    "urgentArrived_other": "{{count}} new important notifications",
+    "urgentHint": "Open the bell to see it."
+  },
+  "panel": {
+    "title": "Notifications",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "allRead": "You're all caught up",
+    "close": "Close",
+    "tabs": "Show",
+    "settings": "Settings",
+    "seeAll": "See all notifications"
+  },
+  "tabs": {
+    "all": "All",
+    "unread": "Unread",
+    "read": "Read",
+    "important": "Important",
+    "waiting": "Waiting for you"
+  },
+  "actions": {
+    "markAllRead": "Mark all as read",
+    "markedAllRead_one": "{{count}} notification marked as read",
+    "markedAllRead_other": "{{count}} notifications marked as read",
+    "clearRead": "Clear read",
+    "nothingToClear": "Nothing to clear here.",
+    "more": "More actions",
+    "clearEverything": "Clear everything",
+    "cleared_one": "{{count}} notification cleared",
+    "cleared_other": "{{count}} notifications cleared",
+    "clearEverythingTitle": "Clear every notification in this view?",
+    "clearEverythingDescription": "Unread ones go too. You can undo it right after.",
+    "cancel": "Cancel"
+  },
+  "list": {
+    "error": "Notifications couldn't be loaded.",
+    "retry": "Try again",
+    "removed": "Notification removed.",
+    "undo": "Undo",
+    "loading": "Loading…",
+    "more": "Show more"
+  },
+  "empty": {
+    "all": {
+      "title": "No notifications yet",
+      "hint": "We'll let you know as soon as something needs you."
+    },
+    "unread": {
+      "title": "You're all caught up",
+      "hint": "No unread notifications."
+    },
+    "read": {
+      "title": "Nothing read yet",
+      "hint": "Notifications you open show up here."
+    },
+    "important": {
+      "title": "Nothing important",
+      "hint": "Urgent alerts show up here."
+    },
+    "waiting": {
+      "title": "Nothing waiting for you",
+      "hint": "Requests that need your decision show up here."
+    },
+    "filtered": {
+      "title": "No matches",
+      "hint": "Try another word or kind."
+    }
+  },
+  "groups": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "thisWeek": "This week",
+    "earlier": "Earlier"
+  },
+  "center": {
+    "title": "Notification centre",
+    "description": "Everything that matters, in one place.",
+    "search": "Search notifications",
+    "clearSearch": "Clear search",
+    "tabs": "Notifications to show",
+    "groupBy": "Group",
+    "byDate": "By date",
+    "byCategory": "By kind",
+    "filter": "Kind",
+    "allKinds": "All kinds",
+    "kindWithUnread": "{{kind}} ({{count}})",
+    "tipTitle": "Tip",
+    "tip": "Use ⋯ on any notification to stop that kind. You can turn it back on here.",
+    "refreshNote": "New notifications appear within a minute."
+  },
+  "page": {
+    "title": "Notifications",
+    "description": "Requests waiting for you, updates on your own requests and important alerts."
+  },
+  "item": {
+    "open": "Open",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread",
+    "muteType": "Stop this kind",
+    "muted": "You won't get this kind any more",
+    "mutedHint": "Turn it back on in the notification settings.",
+    "remove": "Remove",
+    "important": "Important",
+    "waiting": "Waiting for you",
+    "done": "Done",
+    "read": "Read",
+    "unread": "Unread",
+    "actionsFor": "Actions for: {{title}}"
+  },
+  "settings": {
+    "title": "Notification settings",
+    "description": "Choose what you hear about. Changes save at once.",
+    "error": "Settings couldn't be loaded.",
+    "alwaysOn": "Always on",
+    "alwaysOnHint": "Security alerts always reach you.",
+    "mustHave": "Always sent: {{list}}",
+    "muted": {
+      "title": "Kinds you stopped",
+      "empty": "You haven't stopped any kind.",
+      "turnOn": "Turn back on",
+      "restored": "Turned back on"
+    },
+    "quiet": {
+      "title": "Quiet hours",
+      "hint": "No pop-ups during these hours; notifications are still kept.",
+      "from": "From",
+      "to": "To",
+      "invalid": "Choose two different times.",
+      "save": "Save quiet hours",
+      "saved": "Quiet hours saved"
+    }
+  },
+  "details": {
+    "days_one": "{{days}} day",
+    "days_other": "{{days}} days",
+    "excess_one": "{{days}} day over the balance",
+    "excess_other": "{{days}} days over the balance",
+    "reason": "Reason: {{reason}}"
+  },
+  "categories": {
+    "approvals": {
+      "label": "Approvals",
+      "description": "Requests waiting for your decision",
+      "fallback": "Something needs your approval"
+    },
+    "my_requests": {
+      "label": "My requests",
+      "description": "Updates on your leaves, swaps and advances",
+      "fallback": "An update on your request"
+    },
+    "attendance": {
+      "label": "Attendance & shifts",
+      "description": "Punches, absences, lateness and your schedule",
+      "fallback": "An attendance update"
+    },
+    "payroll": {
+      "label": "Pay",
+      "description": "Payslips, deductions, incentives and payroll runs",
+      "fallback": "A pay update"
+    },
+    "performance": {
+      "label": "Performance reviews",
+      "description": "New reviews and replies",
+      "fallback": "A performance review update"
+    },
+    "documents": {
+      "label": "Documents & contracts",
+      "description": "Documents and contracts about to expire",
+      "fallback": "A document update"
+    },
+    "inventory": {
+      "label": "Inventory",
+      "description": "Low stock, expiring batches and counts",
+      "fallback": "An inventory update"
+    },
+    "transfers": {
+      "label": "Transfers",
+      "description": "Shipments between branches",
+      "fallback": "A transfer update"
+    },
+    "accounting": {
+      "label": "Accounting",
+      "description": "Journal entries, periods and account mappings",
+      "fallback": "An accounting update"
+    },
+    "security": {
+      "label": "Security",
+      "description": "Sign-ins, password and roles",
+      "fallback": "A security alert"
+    },
+    "announcements": {
+      "label": "Announcements",
+      "description": "News from the management",
+      "fallback": "A new announcement"
+    }
+  },
+  "types": {
+    "leave": {
+      "pending_hr": {
+        "title": "A leave request needs your approval",
+        "group_one": "A leave request needs your approval",
+        "group_other": "{{count}} leave requests need your approval"
+      },
+      "pending_manager": {
+        "title": "A leave request needs your approval",
+        "group_one": "A leave request needs your approval",
+        "group_other": "{{count}} leave requests need your approval"
+      },
+      "approved": {
+        "title": "Your leave was approved"
+      },
+      "rejected": {
+        "title": "Your leave was declined"
+      },
+      "converted_to_deduction": {
+        "title": "Part of your leave will be deducted from your salary"
+      }
+    },
+    "short_leave": {
+      "approved": {
+        "title": "Your short leave was approved"
+      },
+      "rejected": {
+        "title": "Your short leave was declined"
+      },
+      "pending": {
+        "title": "A short leave needs your approval",
+        "group_one": "A short leave needs your approval",
+        "group_other": "{{count}} short leaves need your approval"
+      }
+    },
+    "correction": {
+      "approved": {
+        "title": "Your punch correction was approved"
+      },
+      "rejected": {
+        "title": "Your punch correction was declined"
+      },
+      "pending": {
+        "title": "A punch correction needs your approval",
+        "group_one": "A punch correction needs your approval",
+        "group_other": "{{count}} punch corrections need your approval"
+      }
+    },
+    "swap": {
+      "requested_to_me": {
+        "title": "A colleague asked to swap a shift with you"
+      },
+      "peer_accepted": {
+        "title": "Your colleague accepted the shift swap"
+      },
+      "peer_rejected": {
+        "title": "Your colleague declined the shift swap"
+      },
+      "approved": {
+        "title": "Your shift swap was approved"
+      },
+      "rejected": {
+        "title": "Your shift swap was declined"
+      },
+      "cancelled": {
+        "title": "A shift swap was cancelled"
+      },
+      "pending_manager": {
+        "title": "A shift swap needs your approval",
+        "group_one": "A shift swap needs your approval",
+        "group_other": "{{count}} shift swaps need your approval"
+      }
+    },
+    "advance": {
+      "approved": {
+        "title": "Your advance was approved"
+      },
+      "rejected": {
+        "title": "Your advance was declined"
+      },
+      "disbursed": {
+        "title": "Your advance was paid out"
+      },
+      "installment_deducted": {
+        "title": "An advance installment was deducted"
+      },
+      "pending_manager": {
+        "title": "An advance request needs your approval",
+        "group_one": "An advance request needs your approval",
+        "group_other": "{{count}} advance requests need your approval"
+      },
+      "pending_hr": {
+        "title": "An advance request needs your approval",
+        "group_one": "An advance request needs your approval",
+        "group_other": "{{count}} advance requests need your approval"
+      },
+      "pending_disbursement": {
+        "title": "An approved advance is waiting to be paid out",
+        "group_one": "An approved advance is waiting to be paid out",
+        "group_other": "{{count}} approved advances are waiting to be paid out"
+      }
+    },
+    "discipline": {
+      "penalty_applied": {
+        "title": "A penalty was recorded on your file"
+      },
+      "incentive_added": {
+        "title": "You received an incentive"
+      },
+      "pending": {
+        "title": "A penalty or incentive needs your approval",
+        "group_one": "A penalty or incentive needs your approval",
+        "group_other": "{{count}} penalties and incentives need your approval"
+      }
+    },
+    "payroll": {
+      "payslip_ready": {
+        "title": "Your payslip is ready"
+      },
+      "pending_approval": {
+        "title": "A payroll run needs your approval",
+        "group_one": "A payroll run needs your approval",
+        "group_other": "{{count}} payroll runs need your approval"
+      },
+      "returned": {
+        "title": "The payroll run was returned to you"
+      },
+      "approved": {
+        "title": "The payroll run was approved"
+      },
+      "calculation_problem": {
+        "title": "The payroll calculation has a problem"
+      },
+      "bank_file_ready": {
+        "title": "The bank transfer file is ready"
+      }
+    },
+    "performance": {
+      "review_received": {
+        "title": "You have a new performance review"
+      },
+      "acknowledged": {
+        "title": "The employee read your review"
+      }
+    },
+    "attendance": {
+      "absence_recorded": {
+        "title": "An absence was recorded for you"
+      },
+      "late_today": {
+        "title": "You were late today"
+      },
+      "monthly_sheet_ready": {
+        "title": "Your monthly attendance sheet is ready"
+      },
+      "shift_changed": {
+        "title": "Your shift was changed"
+      },
+      "shift_assigned": {
+        "title": "A new shift was added to your schedule"
+      },
+      "shift_starting": {
+        "title": "Your shift starts soon. Don't forget to punch in"
+      },
+      "missing_checkout": {
+        "title": "You didn't punch out"
+      },
+      "absent_today": {
+        "title": "An employee hasn't shown up today"
+      }
+    },
+    "overtime": {
+      "pending": {
+        "title": "Overtime needs your approval",
+        "group_one": "An overtime record needs your approval",
+        "group_other": "{{count}} overtime records need your approval"
+      }
+    },
+    "monthly_sheet": {
+      "pending": {
+        "title": "A monthly attendance sheet needs your approval",
+        "group_one": "A monthly sheet needs your approval",
+        "group_other": "{{count}} monthly sheets need your approval"
+      }
+    },
+    "journal_entry": {
+      "pending": {
+        "title": "A journal entry needs your approval",
+        "group_one": "A journal entry needs your approval",
+        "group_other": "{{count}} journal entries need your approval"
+      }
+    },
+    "inventory": {
+      "count_pending": {
+        "title": "A stock count needs your approval",
+        "group_one": "A stock count needs your approval",
+        "group_other": "{{count}} stock counts need your approval"
+      },
+      "voucher_pending": {
+        "title": "A voucher is waiting to be posted",
+        "group_one": "A voucher is waiting to be posted",
+        "group_other": "{{count}} vouchers are waiting to be posted"
+      },
+      "reorder_needed": {
+        "title": "An item has reached its reorder point",
+        "group_one": "An item has reached its reorder point",
+        "group_other": "{{count}} items have reached their reorder point"
+      },
+      "out_of_stock": {
+        "title": "An item is out of stock",
+        "group_one": "An item is out of stock",
+        "group_other": "{{count}} items are out of stock"
+      },
+      "batch_expiring": {
+        "title": "A batch expires soon",
+        "group_one": "A batch expires soon",
+        "group_other": "{{count}} batches expire soon"
+      },
+      "batch_expired": {
+        "title": "A batch has expired",
+        "group_one": "A batch has expired",
+        "group_other": "{{count}} batches have expired"
+      },
+      "warehouse_frozen": {
+        "title": "A warehouse was frozen"
+      }
+    },
+    "transfer": {
+      "pending_approval": {
+        "title": "A transfer request needs your approval",
+        "group_one": "A transfer request needs your approval",
+        "group_other": "{{count}} transfer requests need your approval"
+      },
+      "shipped_to_me": {
+        "title": "A transfer is on its way to your branch"
+      },
+      "received": {
+        "title": "Your transfer was received"
+      },
+      "variance_to_classify": {
+        "title": "A transfer has differences to classify"
+      },
+      "recalled": {
+        "title": "A transfer was recalled"
+      },
+      "reversed": {
+        "title": "A transfer was reversed"
+      }
+    },
+    "approvals": {
+      "overdue_digest": {
+        "title": "Requests have been waiting for you for over two days"
+      }
+    },
+    "documents": {
+      "my_expiring": {
+        "title": "One of your documents expires soon"
+      },
+      "expiring": {
+        "title": "An employee document expires soon",
+        "group_one": "An employee document expires soon",
+        "group_other": "{{count}} employee documents expire soon"
+      },
+      "expired": {
+        "title": "An employee document has expired",
+        "group_one": "An employee document has expired",
+        "group_other": "{{count}} employee documents have expired"
+      },
+      "contract_ending": {
+        "title": "An employment contract ends soon",
+        "group_one": "An employment contract ends soon",
+        "group_other": "{{count}} employment contracts end soon"
+      }
+    },
+    "hr": {
+      "probation_ending": {
+        "title": "A probation period ends soon",
+        "group_one": "A probation period ends soon",
+        "group_other": "{{count}} probation periods end soon"
+      },
+      "user_not_linked": {
+        "title": "An employee has no sign-in linked"
+      }
+    },
+    "accounting": {
+      "period_closing": {
+        "title": "A financial period closes soon"
+      },
+      "period_closed": {
+        "title": "A financial period was closed"
+      },
+      "mapping_missing": {
+        "title": "An account mapping is missing"
+      }
+    },
+    "security": {
+      "new_login": {
+        "title": "New sign-in to your account"
+      },
+      "password_changed": {
+        "title": "Your password was changed"
+      },
+      "mfa_enabled": {
+        "title": "Two-step verification was turned on"
+      },
+      "mfa_disabled": {
+        "title": "Two-step verification was turned off"
+      },
+      "role_assigned": {
+        "title": "You were given a new role"
+      },
+      "role_revoked": {
+        "title": "A role was removed from you"
+      },
+      "account_locked": {
+        "title": "An account was locked"
+      },
+      "user_created": {
+        "title": "A new user was added"
+      },
+      "role_changed": {
+        "title": "A role was changed"
+      }
+    },
+    "announcement": {
+      "published": {
+        "title": "New announcement from the management"
+      }
+    }
+  }
+}

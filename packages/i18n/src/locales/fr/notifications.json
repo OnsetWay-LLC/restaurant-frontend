@@ -1,0 +1,533 @@
+{
+  "bell": {
+    "label": "Notifications",
+    "labelUnread_one": "Notifications, {{count}} non lue",
+    "labelUnread_other": "Notifications, {{count}} non lues",
+    "urgentArrived_one": "Une nouvelle notification importante",
+    "urgentArrived_other": "{{count}} nouvelles notifications importantes",
+    "urgentHint": "Ouvrez la cloche pour la consulter."
+  },
+  "panel": {
+    "title": "Notifications",
+    "unread_one": "{{count}} non lue",
+    "unread_other": "{{count}} non lues",
+    "allRead": "Vous êtes à jour",
+    "close": "Fermer",
+    "tabs": "Afficher",
+    "settings": "Paramètres",
+    "seeAll": "Voir toutes les notifications"
+  },
+  "tabs": {
+    "all": "Toutes",
+    "unread": "Non lues",
+    "read": "Lues",
+    "important": "Importantes",
+    "waiting": "En attente de vous"
+  },
+  "actions": {
+    "markAllRead": "Tout marquer comme lu",
+    "markedAllRead_one": "{{count}} notification marquée comme lue",
+    "markedAllRead_other": "{{count}} notifications marquées comme lues",
+    "clearRead": "Effacer les lues",
+    "nothingToClear": "Rien à effacer ici.",
+    "more": "Autres actions",
+    "clearEverything": "Tout effacer",
+    "cleared_one": "{{count}} notification effacée",
+    "cleared_other": "{{count}} notifications effacées",
+    "clearEverythingTitle": "Effacer toutes les notifications de cette vue ?",
+    "clearEverythingDescription": "Les non lues sont aussi effacées. Vous pouvez annuler juste après.",
+    "cancel": "Annuler"
+  },
+  "list": {
+    "error": "Impossible de charger les notifications.",
+    "retry": "Réessayer",
+    "removed": "Notification supprimée.",
+    "undo": "Annuler",
+    "loading": "Chargement…",
+    "more": "Voir plus"
+  },
+  "empty": {
+    "all": {
+      "title": "Aucune notification pour l’instant",
+      "hint": "Nous vous préviendrons dès que quelque chose vous concerne."
+    },
+    "unread": {
+      "title": "Vous êtes à jour",
+      "hint": "Aucune notification non lue."
+    },
+    "read": {
+      "title": "Rien de lu pour l’instant",
+      "hint": "Les notifications que vous ouvrez apparaissent ici."
+    },
+    "important": {
+      "title": "Rien d’important",
+      "hint": "Les alertes urgentes apparaissent ici."
+    },
+    "waiting": {
+      "title": "Rien ne vous attend",
+      "hint": "Les demandes qui attendent votre décision apparaissent ici."
+    },
+    "filtered": {
+      "title": "Aucun résultat",
+      "hint": "Essayez un autre mot ou un autre type."
+    }
+  },
+  "groups": {
+    "today": "Aujourd’hui",
+    "yesterday": "Hier",
+    "thisWeek": "Cette semaine",
+    "earlier": "Plus ancien"
+  },
+  "center": {
+    "title": "Centre de notifications",
+    "description": "Tout ce qui compte, au même endroit.",
+    "search": "Rechercher dans les notifications",
+    "clearSearch": "Effacer la recherche",
+    "tabs": "Notifications affichées",
+    "groupBy": "Regrouper",
+    "byDate": "Par date",
+    "byCategory": "Par type",
+    "filter": "Type",
+    "allKinds": "Tous les types",
+    "kindWithUnread": "{{kind}} ({{count}})",
+    "tipTitle": "Astuce",
+    "tip": "Le menu ⋯ de chaque notification permet d’arrêter ce type ; vous pouvez le réactiver ici à tout moment.",
+    "refreshNote": "Les nouvelles notifications apparaissent en moins d’une minute."
+  },
+  "page": {
+    "title": "Notifications",
+    "description": "Les demandes qui vous attendent, le suivi de vos demandes et les alertes importantes."
+  },
+  "item": {
+    "open": "Ouvrir",
+    "markRead": "Marquer comme lue",
+    "markUnread": "Marquer comme non lue",
+    "muteType": "Arrêter ce type",
+    "muted": "Vous ne recevrez plus ce type de notification",
+    "mutedHint": "Vous pouvez le réactiver dans les paramètres de notification.",
+    "remove": "Supprimer",
+    "important": "Important",
+    "waiting": "En attente de vous",
+    "done": "Traitée",
+    "read": "Lue",
+    "unread": "Non lue",
+    "actionsFor": "Actions : {{title}}"
+  },
+  "settings": {
+    "title": "Paramètres de notification",
+    "description": "Choisissez ce dont vous voulez être informé. Les changements sont enregistrés aussitôt.",
+    "error": "Impossible de charger les paramètres.",
+    "alwaysOn": "Toujours actif",
+    "alwaysOnHint": "Les alertes de sécurité vous parviennent toujours.",
+    "mustHave": "Toujours envoyé : {{list}}",
+    "muted": {
+      "title": "Types arrêtés",
+      "empty": "Vous n’avez arrêté aucun type.",
+      "turnOn": "Réactiver",
+      "restored": "Réactivé"
+    },
+    "quiet": {
+      "title": "Heures calmes",
+      "hint": "Pas d’alertes contextuelles pendant ces heures ; les notifications sont conservées.",
+      "from": "De",
+      "to": "À",
+      "invalid": "Choisissez deux heures différentes.",
+      "save": "Enregistrer les heures calmes",
+      "saved": "Heures calmes enregistrées"
+    }
+  },
+  "details": {
+    "days_one": "{{days}} jour",
+    "days_other": "{{days}} jours",
+    "excess_one": "{{days}} jour au-delà du solde",
+    "excess_other": "{{days}} jours au-delà du solde",
+    "reason": "Motif : {{reason}}"
+  },
+  "categories": {
+    "approvals": {
+      "label": "Approbations",
+      "description": "Demandes qui attendent votre décision",
+      "fallback": "Une demande attend votre approbation"
+    },
+    "my_requests": {
+      "label": "Mes demandes",
+      "description": "Suivi de vos congés, échanges de service et avances",
+      "fallback": "Du nouveau sur votre demande"
+    },
+    "attendance": {
+      "label": "Présence et services",
+      "description": "Pointages, absences, retards et votre planning",
+      "fallback": "Du nouveau sur votre présence"
+    },
+    "payroll": {
+      "label": "Paie",
+      "description": "Bulletins, retenues, primes et paies",
+      "fallback": "Du nouveau sur votre paie"
+    },
+    "performance": {
+      "label": "Évaluations de performance",
+      "description": "Nouvelles évaluations et réponses",
+      "fallback": "Du nouveau sur une évaluation"
+    },
+    "documents": {
+      "label": "Documents et contrats",
+      "description": "Documents et contrats qui arrivent à échéance",
+      "fallback": "Du nouveau sur un document"
+    },
+    "inventory": {
+      "label": "Stock",
+      "description": "Stock bas, lots qui expirent et inventaires",
+      "fallback": "Du nouveau sur le stock"
+    },
+    "transfers": {
+      "label": "Transferts",
+      "description": "Envois entre établissements",
+      "fallback": "Du nouveau sur un transfert"
+    },
+    "accounting": {
+      "label": "Comptabilité",
+      "description": "Écritures, périodes et correspondances de comptes",
+      "fallback": "Du nouveau en comptabilité"
+    },
+    "security": {
+      "label": "Sécurité",
+      "description": "Connexions, mot de passe et rôles",
+      "fallback": "Une alerte de sécurité"
+    },
+    "announcements": {
+      "label": "Annonces",
+      "description": "Nouvelles de la direction",
+      "fallback": "Une nouvelle annonce"
+    }
+  },
+  "types": {
+    "leave": {
+      "pending_hr": {
+        "title": "Une demande de congé attend votre approbation",
+        "group_one": "Une demande de congé attend votre approbation",
+        "group_other": "{{count}} demandes de congé attendent votre approbation"
+      },
+      "pending_manager": {
+        "title": "Une demande de congé attend votre approbation",
+        "group_one": "Une demande de congé attend votre approbation",
+        "group_other": "{{count}} demandes de congé attendent votre approbation"
+      },
+      "approved": {
+        "title": "Votre congé a été approuvé"
+      },
+      "rejected": {
+        "title": "Votre congé a été refusé"
+      },
+      "converted_to_deduction": {
+        "title": "Une partie de votre congé sera retenue sur votre salaire"
+      }
+    },
+    "short_leave": {
+      "approved": {
+        "title": "Votre absence courte a été approuvée"
+      },
+      "rejected": {
+        "title": "Votre absence courte a été refusée"
+      },
+      "pending": {
+        "title": "Une absence courte attend votre approbation",
+        "group_one": "Une absence courte attend votre approbation",
+        "group_other": "{{count}} absences courtes attendent votre approbation"
+      }
+    },
+    "correction": {
+      "approved": {
+        "title": "Votre correction de pointage a été approuvée"
+      },
+      "rejected": {
+        "title": "Votre correction de pointage a été refusée"
+      },
+      "pending": {
+        "title": "Une correction de pointage attend votre approbation",
+        "group_one": "Une correction de pointage attend votre approbation",
+        "group_other": "{{count}} corrections de pointage attendent votre approbation"
+      }
+    },
+    "swap": {
+      "requested_to_me": {
+        "title": "Un collègue vous propose un échange de service"
+      },
+      "peer_accepted": {
+        "title": "Votre collègue a accepté l’échange de service"
+      },
+      "peer_rejected": {
+        "title": "Votre collègue a refusé l’échange de service"
+      },
+      "approved": {
+        "title": "Votre échange de service a été approuvé"
+      },
+      "rejected": {
+        "title": "Votre échange de service a été refusé"
+      },
+      "cancelled": {
+        "title": "Un échange de service a été annulé"
+      },
+      "pending_manager": {
+        "title": "Un échange de service attend votre approbation",
+        "group_one": "Un échange de service attend votre approbation",
+        "group_other": "{{count}} échanges de service attendent votre approbation"
+      }
+    },
+    "advance": {
+      "approved": {
+        "title": "Votre avance a été approuvée"
+      },
+      "rejected": {
+        "title": "Votre avance a été refusée"
+      },
+      "disbursed": {
+        "title": "Votre avance a été versée"
+      },
+      "installment_deducted": {
+        "title": "Une échéance de votre avance a été retenue"
+      },
+      "pending_manager": {
+        "title": "Une demande d’avance attend votre approbation",
+        "group_one": "Une demande d’avance attend votre approbation",
+        "group_other": "{{count}} demandes d’avance attendent votre approbation"
+      },
+      "pending_hr": {
+        "title": "Une demande d’avance attend votre approbation",
+        "group_one": "Une demande d’avance attend votre approbation",
+        "group_other": "{{count}} demandes d’avance attendent votre approbation"
+      },
+      "pending_disbursement": {
+        "title": "Une avance approuvée attend son versement",
+        "group_one": "Une avance approuvée attend son versement",
+        "group_other": "{{count}} avances approuvées attendent leur versement"
+      }
+    },
+    "discipline": {
+      "penalty_applied": {
+        "title": "Une sanction a été inscrite à votre dossier"
+      },
+      "incentive_added": {
+        "title": "Vous avez reçu une prime"
+      },
+      "pending": {
+        "title": "Une sanction ou une prime attend votre approbation",
+        "group_one": "Une sanction ou une prime attend votre approbation",
+        "group_other": "{{count}} sanctions et primes attendent votre approbation"
+      }
+    },
+    "payroll": {
+      "payslip_ready": {
+        "title": "Votre bulletin de paie est disponible"
+      },
+      "pending_approval": {
+        "title": "Une paie attend votre approbation",
+        "group_one": "Une paie attend votre approbation",
+        "group_other": "{{count}} paies attendent votre approbation"
+      },
+      "returned": {
+        "title": "La paie vous a été renvoyée"
+      },
+      "approved": {
+        "title": "La paie a été approuvée"
+      },
+      "calculation_problem": {
+        "title": "Le calcul de la paie présente un problème"
+      },
+      "bank_file_ready": {
+        "title": "Le fichier de virements est prêt"
+      }
+    },
+    "performance": {
+      "review_received": {
+        "title": "Vous avez une nouvelle évaluation de performance"
+      },
+      "acknowledged": {
+        "title": "L’employé a lu votre évaluation"
+      }
+    },
+    "attendance": {
+      "absence_recorded": {
+        "title": "Une absence a été enregistrée à votre nom"
+      },
+      "late_today": {
+        "title": "Vous étiez en retard aujourd’hui"
+      },
+      "monthly_sheet_ready": {
+        "title": "Votre relevé mensuel de présence est prêt"
+      },
+      "shift_changed": {
+        "title": "Votre service a changé"
+      },
+      "shift_assigned": {
+        "title": "Un nouveau service a été ajouté à votre planning"
+      },
+      "shift_starting": {
+        "title": "Votre service commence bientôt : pensez à pointer"
+      },
+      "missing_checkout": {
+        "title": "Vous n’avez pas pointé votre départ"
+      },
+      "absent_today": {
+        "title": "Un employé ne s’est pas présenté aujourd’hui"
+      }
+    },
+    "overtime": {
+      "pending": {
+        "title": "Des heures supplémentaires attendent votre approbation",
+        "group_one": "Des heures supplémentaires attendent votre approbation",
+        "group_other": "{{count}} relevés d’heures supplémentaires attendent votre approbation"
+      }
+    },
+    "monthly_sheet": {
+      "pending": {
+        "title": "Un relevé mensuel attend votre approbation",
+        "group_one": "Un relevé mensuel attend votre approbation",
+        "group_other": "{{count}} relevés mensuels attendent votre approbation"
+      }
+    },
+    "journal_entry": {
+      "pending": {
+        "title": "Une écriture comptable attend votre approbation",
+        "group_one": "Une écriture comptable attend votre approbation",
+        "group_other": "{{count}} écritures comptables attendent votre approbation"
+      }
+    },
+    "inventory": {
+      "count_pending": {
+        "title": "Un inventaire attend votre approbation",
+        "group_one": "Un inventaire attend votre approbation",
+        "group_other": "{{count}} inventaires attendent votre approbation"
+      },
+      "voucher_pending": {
+        "title": "Un bon attend d’être comptabilisé",
+        "group_one": "Un bon attend d’être comptabilisé",
+        "group_other": "{{count}} bons attendent d’être comptabilisés"
+      },
+      "reorder_needed": {
+        "title": "Un article a atteint son seuil de réapprovisionnement",
+        "group_one": "Un article a atteint son seuil de réapprovisionnement",
+        "group_other": "{{count}} articles ont atteint leur seuil de réapprovisionnement"
+      },
+      "out_of_stock": {
+        "title": "Un article est en rupture de stock",
+        "group_one": "Un article est en rupture de stock",
+        "group_other": "{{count}} articles sont en rupture de stock"
+      },
+      "batch_expiring": {
+        "title": "Un lot expire bientôt",
+        "group_one": "Un lot expire bientôt",
+        "group_other": "{{count}} lots expirent bientôt"
+      },
+      "batch_expired": {
+        "title": "Un lot a expiré",
+        "group_one": "Un lot a expiré",
+        "group_other": "{{count}} lots ont expiré"
+      },
+      "warehouse_frozen": {
+        "title": "Un entrepôt a été gelé"
+      }
+    },
+    "transfer": {
+      "pending_approval": {
+        "title": "Une demande de transfert attend votre approbation",
+        "group_one": "Une demande de transfert attend votre approbation",
+        "group_other": "{{count}} demandes de transfert attendent votre approbation"
+      },
+      "shipped_to_me": {
+        "title": "Un transfert est en route vers votre établissement"
+      },
+      "received": {
+        "title": "Votre transfert a été réceptionné"
+      },
+      "variance_to_classify": {
+        "title": "Un transfert présente des écarts à classer"
+      },
+      "recalled": {
+        "title": "Un transfert a été rappelé"
+      },
+      "reversed": {
+        "title": "Un transfert a été annulé"
+      }
+    },
+    "approvals": {
+      "overdue_digest": {
+        "title": "Des demandes vous attendent depuis plus de deux jours"
+      }
+    },
+    "documents": {
+      "my_expiring": {
+        "title": "L’un de vos documents expire bientôt"
+      },
+      "expiring": {
+        "title": "Un document d’employé expire bientôt",
+        "group_one": "Un document d’employé expire bientôt",
+        "group_other": "{{count}} documents d’employés expirent bientôt"
+      },
+      "expired": {
+        "title": "Un document d’employé a expiré",
+        "group_one": "Un document d’employé a expiré",
+        "group_other": "{{count}} documents d’employés ont expiré"
+      },
+      "contract_ending": {
+        "title": "Un contrat de travail se termine bientôt",
+        "group_one": "Un contrat de travail se termine bientôt",
+        "group_other": "{{count}} contrats de travail se terminent bientôt"
+      }
+    },
+    "hr": {
+      "probation_ending": {
+        "title": "Une période d’essai se termine bientôt",
+        "group_one": "Une période d’essai se termine bientôt",
+        "group_other": "{{count}} périodes d’essai se terminent bientôt"
+      },
+      "user_not_linked": {
+        "title": "Un employé n’a pas de compte lié"
+      }
+    },
+    "accounting": {
+      "period_closing": {
+        "title": "Une période comptable se clôture bientôt"
+      },
+      "period_closed": {
+        "title": "Une période comptable a été clôturée"
+      },
+      "mapping_missing": {
+        "title": "Une correspondance de comptes manque"
+      }
+    },
+    "security": {
+      "new_login": {
+        "title": "Nouvelle connexion à votre compte"
+      },
+      "password_changed": {
+        "title": "Votre mot de passe a été modifié"
+      },
+      "mfa_enabled": {
+        "title": "La validation en deux étapes a été activée"
+      },
+      "mfa_disabled": {
+        "title": "La validation en deux étapes a été désactivée"
+      },
+      "role_assigned": {
+        "title": "Un nouveau rôle vous a été attribué"
+      },
+      "role_revoked": {
+        "title": "Un rôle vous a été retiré"
+      },
+      "account_locked": {
+        "title": "Un compte a été verrouillé"
+      },
+      "user_created": {
+        "title": "Un nouvel utilisateur a été ajouté"
+      },
+      "role_changed": {
+        "title": "Un rôle a été modifié"
+      }
+    },
+    "announcement": {
+      "published": {
+        "title": "Nouvelle annonce de la direction"
+      }
+    }
+  }
+}

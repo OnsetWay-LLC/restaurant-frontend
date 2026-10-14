@@ -40,6 +40,10 @@ import {
 } from "../../pages/account/sections/EmployeeSections";
 
 import {
+  NotificationsSection,
+} from "../../pages/account/sections/NotificationsSection";
+
+import {
   AppLauncherPage,
 } from "../../pages/AppLauncherPage";
 
@@ -65,6 +69,7 @@ import {
  *   /apps, /no-access, /account (Home) and
  *   /account/schedule | attendance | requests
  *   | security (old ?tab= links redirect)
+ *   | notifications (every user, N-1)
  *
  * After sign-in (/apps):
  *   0 apps → /no-access («My account» for an
@@ -232,6 +237,10 @@ export const platformRouter =
             {
               path: "security",
               element: <SecuritySection />,
+            },
+            {
+              path: "notifications",
+              element: <NotificationsSection />,
             },
           ],
         },

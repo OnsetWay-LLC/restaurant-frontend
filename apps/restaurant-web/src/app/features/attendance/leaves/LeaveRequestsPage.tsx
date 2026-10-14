@@ -3,6 +3,10 @@ import {
 } from "react";
 
 import {
+  useSearchParams,
+} from "react-router-dom";
+
+import {
   CalendarDays,
   CalendarPlus,
   Check,
@@ -221,10 +225,43 @@ export function LeaveRequestsPage({
     useState(false);
 
   const [
-    opened,
+    searchParams,
+    setSearchParams,
+  ] =
+    useSearchParams();
+
+  /*
+   * ?open=<id> (from a notification) opens
+   * that request; a row click opens one too.
+   */
+  const asked =
+    searchParams.get("open");
+
+  const [
+    clicked,
     setOpened,
   ] =
     useState<string | null>(null);
+
+  const opened =
+    clicked ?? asked;
+
+  const closeOpened = () => {
+    setOpened(null);
+
+    if (asked) {
+      setSearchParams(
+        (current) => {
+          const next = new URLSearchParams(current);
+
+          next.delete("open");
+
+          return next;
+        },
+        { replace: true },
+      );
+    }
+  };
 
   const startOf = (row: Row) =>
     "startDate" in row ? row.startDate : row.date;
@@ -530,7 +567,7 @@ export function LeaveRequestsPage({
         <LeaveDetailSheet
           id={opened}
           onOpenChange={(open) => {
-            if (!open) setOpened(null);
+            if (!open) closeOpened();
           }}
         />
       )}

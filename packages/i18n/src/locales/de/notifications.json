@@ -1,0 +1,533 @@
+{
+  "bell": {
+    "label": "Benachrichtigungen",
+    "labelUnread_one": "Benachrichtigungen, {{count}} ungelesen",
+    "labelUnread_other": "Benachrichtigungen, {{count}} ungelesen",
+    "urgentArrived_one": "Eine neue wichtige Benachrichtigung",
+    "urgentArrived_other": "{{count}} neue wichtige Benachrichtigungen",
+    "urgentHint": "Öffne die Glocke, um sie zu sehen."
+  },
+  "panel": {
+    "title": "Benachrichtigungen",
+    "unread_one": "{{count}} ungelesen",
+    "unread_other": "{{count}} ungelesen",
+    "allRead": "Du bist auf dem neuesten Stand",
+    "close": "Schließen",
+    "tabs": "Anzeigen",
+    "settings": "Einstellungen",
+    "seeAll": "Alle Benachrichtigungen"
+  },
+  "tabs": {
+    "all": "Alle",
+    "unread": "Ungelesen",
+    "read": "Gelesen",
+    "important": "Wichtig",
+    "waiting": "Wartet auf dich"
+  },
+  "actions": {
+    "markAllRead": "Alle als gelesen markieren",
+    "markedAllRead_one": "{{count}} Benachrichtigung als gelesen markiert",
+    "markedAllRead_other": "{{count}} Benachrichtigungen als gelesen markiert",
+    "clearRead": "Gelesene löschen",
+    "nothingToClear": "Hier gibt es nichts zu löschen.",
+    "more": "Weitere Aktionen",
+    "clearEverything": "Alles löschen",
+    "cleared_one": "{{count}} Benachrichtigung gelöscht",
+    "cleared_other": "{{count}} Benachrichtigungen gelöscht",
+    "clearEverythingTitle": "Alle Benachrichtigungen in dieser Ansicht löschen?",
+    "clearEverythingDescription": "Auch ungelesene werden gelöscht. Du kannst es direkt danach rückgängig machen.",
+    "cancel": "Abbrechen"
+  },
+  "list": {
+    "error": "Die Benachrichtigungen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "removed": "Benachrichtigung entfernt.",
+    "undo": "Rückgängig",
+    "loading": "Wird geladen …",
+    "more": "Mehr anzeigen"
+  },
+  "empty": {
+    "all": {
+      "title": "Noch keine Benachrichtigungen",
+      "hint": "Wir melden uns, sobald dich etwas braucht."
+    },
+    "unread": {
+      "title": "Du bist auf dem neuesten Stand",
+      "hint": "Keine ungelesenen Benachrichtigungen."
+    },
+    "read": {
+      "title": "Noch nichts gelesen",
+      "hint": "Benachrichtigungen, die du öffnest, erscheinen hier."
+    },
+    "important": {
+      "title": "Nichts Wichtiges",
+      "hint": "Dringende Hinweise erscheinen hier."
+    },
+    "waiting": {
+      "title": "Nichts wartet auf dich",
+      "hint": "Anfragen, über die du entscheiden musst, erscheinen hier."
+    },
+    "filtered": {
+      "title": "Keine Treffer",
+      "hint": "Versuche ein anderes Wort oder eine andere Art."
+    }
+  },
+  "groups": {
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "thisWeek": "Diese Woche",
+    "earlier": "Früher"
+  },
+  "center": {
+    "title": "Benachrichtigungscenter",
+    "description": "Alles Wichtige an einem Ort.",
+    "search": "Benachrichtigungen durchsuchen",
+    "clearSearch": "Suche löschen",
+    "tabs": "Angezeigte Benachrichtigungen",
+    "groupBy": "Gruppieren",
+    "byDate": "Nach Datum",
+    "byCategory": "Nach Art",
+    "filter": "Art",
+    "allKinds": "Alle Arten",
+    "kindWithUnread": "{{kind}} ({{count}})",
+    "tipTitle": "Tipp",
+    "tip": "Über ⋯ an jeder Benachrichtigung kannst du diese Art stoppen und hier jederzeit wieder einschalten.",
+    "refreshNote": "Neue Benachrichtigungen erscheinen innerhalb einer Minute."
+  },
+  "page": {
+    "title": "Benachrichtigungen",
+    "description": "Anfragen, die auf dich warten, Neuigkeiten zu deinen Anträgen und wichtige Hinweise."
+  },
+  "item": {
+    "open": "Öffnen",
+    "markRead": "Als gelesen markieren",
+    "markUnread": "Als ungelesen markieren",
+    "muteType": "Diese Art stoppen",
+    "muted": "Diese Art erhältst du nicht mehr",
+    "mutedHint": "Du kannst sie in den Benachrichtigungseinstellungen wieder einschalten.",
+    "remove": "Entfernen",
+    "important": "Wichtig",
+    "waiting": "Wartet auf dich",
+    "done": "Erledigt",
+    "read": "Gelesen",
+    "unread": "Ungelesen",
+    "actionsFor": "Aktionen: {{title}}"
+  },
+  "settings": {
+    "title": "Benachrichtigungseinstellungen",
+    "description": "Wähle, worüber du informiert wirst. Änderungen werden sofort gespeichert.",
+    "error": "Die Einstellungen konnten nicht geladen werden.",
+    "alwaysOn": "Immer aktiv",
+    "alwaysOnHint": "Sicherheitshinweise erhältst du immer.",
+    "mustHave": "Wird immer gesendet: {{list}}",
+    "muted": {
+      "title": "Gestoppte Arten",
+      "empty": "Du hast keine Art gestoppt.",
+      "turnOn": "Wieder einschalten",
+      "restored": "Wieder eingeschaltet"
+    },
+    "quiet": {
+      "title": "Ruhezeiten",
+      "hint": "In dieser Zeit keine Pop-ups; Benachrichtigungen bleiben trotzdem erhalten.",
+      "from": "Von",
+      "to": "Bis",
+      "invalid": "Wähle zwei unterschiedliche Uhrzeiten.",
+      "save": "Ruhezeiten speichern",
+      "saved": "Ruhezeiten gespeichert"
+    }
+  },
+  "details": {
+    "days_one": "{{days}} Tag",
+    "days_other": "{{days}} Tage",
+    "excess_one": "{{days}} Tag über dem Kontingent",
+    "excess_other": "{{days}} Tage über dem Kontingent",
+    "reason": "Grund: {{reason}}"
+  },
+  "categories": {
+    "approvals": {
+      "label": "Genehmigungen",
+      "description": "Anfragen, die auf deine Entscheidung warten",
+      "fallback": "Etwas wartet auf deine Genehmigung"
+    },
+    "my_requests": {
+      "label": "Meine Anträge",
+      "description": "Neues zu Urlaub, Schichttausch und Vorschüssen",
+      "fallback": "Neuigkeit zu deinem Antrag"
+    },
+    "attendance": {
+      "label": "Anwesenheit & Schichten",
+      "description": "Stempeln, Abwesenheiten, Verspätungen und dein Plan",
+      "fallback": "Neuigkeit zur Anwesenheit"
+    },
+    "payroll": {
+      "label": "Gehalt",
+      "description": "Abrechnungen, Abzüge, Prämien und Gehaltsläufe",
+      "fallback": "Neuigkeit zum Gehalt"
+    },
+    "performance": {
+      "label": "Leistungsbeurteilungen",
+      "description": "Neue Beurteilungen und Antworten",
+      "fallback": "Neuigkeit zu einer Beurteilung"
+    },
+    "documents": {
+      "label": "Dokumente & Verträge",
+      "description": "Dokumente und Verträge, die bald ablaufen",
+      "fallback": "Neuigkeit zu einem Dokument"
+    },
+    "inventory": {
+      "label": "Lager",
+      "description": "Niedriger Bestand, ablaufende Chargen und Inventuren",
+      "fallback": "Neuigkeit zum Lager"
+    },
+    "transfers": {
+      "label": "Umlagerungen",
+      "description": "Lieferungen zwischen Filialen",
+      "fallback": "Neuigkeit zu einer Umlagerung"
+    },
+    "accounting": {
+      "label": "Buchhaltung",
+      "description": "Buchungen, Perioden und Kontenzuordnungen",
+      "fallback": "Neuigkeit aus der Buchhaltung"
+    },
+    "security": {
+      "label": "Sicherheit",
+      "description": "Anmeldungen, Passwort und Rollen",
+      "fallback": "Ein Sicherheitshinweis"
+    },
+    "announcements": {
+      "label": "Mitteilungen",
+      "description": "Neuigkeiten von der Geschäftsleitung",
+      "fallback": "Eine neue Mitteilung"
+    }
+  },
+  "types": {
+    "leave": {
+      "pending_hr": {
+        "title": "Ein Urlaubsantrag wartet auf deine Genehmigung",
+        "group_one": "Ein Urlaubsantrag wartet auf deine Genehmigung",
+        "group_other": "{{count}} Urlaubsanträge warten auf deine Genehmigung"
+      },
+      "pending_manager": {
+        "title": "Ein Urlaubsantrag wartet auf deine Genehmigung",
+        "group_one": "Ein Urlaubsantrag wartet auf deine Genehmigung",
+        "group_other": "{{count}} Urlaubsanträge warten auf deine Genehmigung"
+      },
+      "approved": {
+        "title": "Dein Urlaub wurde genehmigt"
+      },
+      "rejected": {
+        "title": "Dein Urlaub wurde abgelehnt"
+      },
+      "converted_to_deduction": {
+        "title": "Ein Teil deines Urlaubs wird vom Gehalt abgezogen"
+      }
+    },
+    "short_leave": {
+      "approved": {
+        "title": "Deine kurze Abwesenheit wurde genehmigt"
+      },
+      "rejected": {
+        "title": "Deine kurze Abwesenheit wurde abgelehnt"
+      },
+      "pending": {
+        "title": "Eine kurze Abwesenheit wartet auf deine Genehmigung",
+        "group_one": "Eine kurze Abwesenheit wartet auf deine Genehmigung",
+        "group_other": "{{count}} kurze Abwesenheiten warten auf deine Genehmigung"
+      }
+    },
+    "correction": {
+      "approved": {
+        "title": "Deine Stempelkorrektur wurde genehmigt"
+      },
+      "rejected": {
+        "title": "Deine Stempelkorrektur wurde abgelehnt"
+      },
+      "pending": {
+        "title": "Eine Stempelkorrektur wartet auf deine Genehmigung",
+        "group_one": "Eine Stempelkorrektur wartet auf deine Genehmigung",
+        "group_other": "{{count}} Stempelkorrekturen warten auf deine Genehmigung"
+      }
+    },
+    "swap": {
+      "requested_to_me": {
+        "title": "Eine Kollegin oder ein Kollege möchte mit dir eine Schicht tauschen"
+      },
+      "peer_accepted": {
+        "title": "Der Schichttausch wurde angenommen"
+      },
+      "peer_rejected": {
+        "title": "Der Schichttausch wurde abgelehnt"
+      },
+      "approved": {
+        "title": "Dein Schichttausch wurde genehmigt"
+      },
+      "rejected": {
+        "title": "Dein Schichttausch wurde abgelehnt"
+      },
+      "cancelled": {
+        "title": "Ein Schichttausch wurde abgesagt"
+      },
+      "pending_manager": {
+        "title": "Ein Schichttausch wartet auf deine Genehmigung",
+        "group_one": "Ein Schichttausch wartet auf deine Genehmigung",
+        "group_other": "{{count}} Schichttausche warten auf deine Genehmigung"
+      }
+    },
+    "advance": {
+      "approved": {
+        "title": "Dein Vorschuss wurde genehmigt"
+      },
+      "rejected": {
+        "title": "Dein Vorschuss wurde abgelehnt"
+      },
+      "disbursed": {
+        "title": "Dein Vorschuss wurde ausgezahlt"
+      },
+      "installment_deducted": {
+        "title": "Eine Vorschussrate wurde abgezogen"
+      },
+      "pending_manager": {
+        "title": "Ein Vorschussantrag wartet auf deine Genehmigung",
+        "group_one": "Ein Vorschussantrag wartet auf deine Genehmigung",
+        "group_other": "{{count}} Vorschussanträge warten auf deine Genehmigung"
+      },
+      "pending_hr": {
+        "title": "Ein Vorschussantrag wartet auf deine Genehmigung",
+        "group_one": "Ein Vorschussantrag wartet auf deine Genehmigung",
+        "group_other": "{{count}} Vorschussanträge warten auf deine Genehmigung"
+      },
+      "pending_disbursement": {
+        "title": "Ein genehmigter Vorschuss wartet auf die Auszahlung",
+        "group_one": "Ein genehmigter Vorschuss wartet auf die Auszahlung",
+        "group_other": "{{count}} genehmigte Vorschüsse warten auf die Auszahlung"
+      }
+    },
+    "discipline": {
+      "penalty_applied": {
+        "title": "In deiner Akte wurde eine Sanktion eingetragen"
+      },
+      "incentive_added": {
+        "title": "Du hast eine Prämie erhalten"
+      },
+      "pending": {
+        "title": "Eine Sanktion oder Prämie wartet auf deine Genehmigung",
+        "group_one": "Eine Sanktion oder Prämie wartet auf deine Genehmigung",
+        "group_other": "{{count}} Sanktionen und Prämien warten auf deine Genehmigung"
+      }
+    },
+    "payroll": {
+      "payslip_ready": {
+        "title": "Deine Gehaltsabrechnung ist da"
+      },
+      "pending_approval": {
+        "title": "Ein Gehaltslauf wartet auf deine Genehmigung",
+        "group_one": "Ein Gehaltslauf wartet auf deine Genehmigung",
+        "group_other": "{{count}} Gehaltsläufe warten auf deine Genehmigung"
+      },
+      "returned": {
+        "title": "Der Gehaltslauf wurde an dich zurückgegeben"
+      },
+      "approved": {
+        "title": "Der Gehaltslauf wurde genehmigt"
+      },
+      "calculation_problem": {
+        "title": "Bei der Gehaltsberechnung gibt es ein Problem"
+      },
+      "bank_file_ready": {
+        "title": "Die Überweisungsdatei ist bereit"
+      }
+    },
+    "performance": {
+      "review_received": {
+        "title": "Du hast eine neue Leistungsbeurteilung"
+      },
+      "acknowledged": {
+        "title": "Die Person hat deine Beurteilung gelesen"
+      }
+    },
+    "attendance": {
+      "absence_recorded": {
+        "title": "Für dich wurde eine Abwesenheit erfasst"
+      },
+      "late_today": {
+        "title": "Du warst heute zu spät"
+      },
+      "monthly_sheet_ready": {
+        "title": "Deine monatliche Anwesenheitsübersicht ist bereit"
+      },
+      "shift_changed": {
+        "title": "Deine Schicht wurde geändert"
+      },
+      "shift_assigned": {
+        "title": "Deinem Plan wurde eine neue Schicht hinzugefügt"
+      },
+      "shift_starting": {
+        "title": "Deine Schicht beginnt bald – vergiss das Einstempeln nicht"
+      },
+      "missing_checkout": {
+        "title": "Du hast nicht ausgestempelt"
+      },
+      "absent_today": {
+        "title": "Eine mitarbeitende Person ist heute nicht erschienen"
+      }
+    },
+    "overtime": {
+      "pending": {
+        "title": "Überstunden warten auf deine Genehmigung",
+        "group_one": "Ein Überstundeneintrag wartet auf deine Genehmigung",
+        "group_other": "{{count}} Überstundeneinträge warten auf deine Genehmigung"
+      }
+    },
+    "monthly_sheet": {
+      "pending": {
+        "title": "Eine Monatsübersicht wartet auf deine Genehmigung",
+        "group_one": "Eine Monatsübersicht wartet auf deine Genehmigung",
+        "group_other": "{{count}} Monatsübersichten warten auf deine Genehmigung"
+      }
+    },
+    "journal_entry": {
+      "pending": {
+        "title": "Eine Buchung wartet auf deine Genehmigung",
+        "group_one": "Eine Buchung wartet auf deine Genehmigung",
+        "group_other": "{{count}} Buchungen warten auf deine Genehmigung"
+      }
+    },
+    "inventory": {
+      "count_pending": {
+        "title": "Eine Inventur wartet auf deine Genehmigung",
+        "group_one": "Eine Inventur wartet auf deine Genehmigung",
+        "group_other": "{{count}} Inventuren warten auf deine Genehmigung"
+      },
+      "voucher_pending": {
+        "title": "Ein Beleg wartet auf die Buchung",
+        "group_one": "Ein Beleg wartet auf die Buchung",
+        "group_other": "{{count}} Belege warten auf die Buchung"
+      },
+      "reorder_needed": {
+        "title": "Ein Artikel hat den Meldebestand erreicht",
+        "group_one": "Ein Artikel hat den Meldebestand erreicht",
+        "group_other": "{{count}} Artikel haben den Meldebestand erreicht"
+      },
+      "out_of_stock": {
+        "title": "Ein Artikel ist nicht mehr vorrätig",
+        "group_one": "Ein Artikel ist nicht mehr vorrätig",
+        "group_other": "{{count}} Artikel sind nicht mehr vorrätig"
+      },
+      "batch_expiring": {
+        "title": "Eine Charge läuft bald ab",
+        "group_one": "Eine Charge läuft bald ab",
+        "group_other": "{{count}} Chargen laufen bald ab"
+      },
+      "batch_expired": {
+        "title": "Eine Charge ist abgelaufen",
+        "group_one": "Eine Charge ist abgelaufen",
+        "group_other": "{{count}} Chargen sind abgelaufen"
+      },
+      "warehouse_frozen": {
+        "title": "Ein Lager wurde gesperrt"
+      }
+    },
+    "transfer": {
+      "pending_approval": {
+        "title": "Eine Umlagerungsanfrage wartet auf deine Genehmigung",
+        "group_one": "Eine Umlagerungsanfrage wartet auf deine Genehmigung",
+        "group_other": "{{count}} Umlagerungsanfragen warten auf deine Genehmigung"
+      },
+      "shipped_to_me": {
+        "title": "Eine Umlagerung ist auf dem Weg zu deiner Filiale"
+      },
+      "received": {
+        "title": "Deine Umlagerung wurde empfangen"
+      },
+      "variance_to_classify": {
+        "title": "Eine Umlagerung hat Abweichungen zum Zuordnen"
+      },
+      "recalled": {
+        "title": "Eine Umlagerung wurde zurückgerufen"
+      },
+      "reversed": {
+        "title": "Eine Umlagerung wurde storniert"
+      }
+    },
+    "approvals": {
+      "overdue_digest": {
+        "title": "Anfragen warten seit über zwei Tagen auf dich"
+      }
+    },
+    "documents": {
+      "my_expiring": {
+        "title": "Eines deiner Dokumente läuft bald ab"
+      },
+      "expiring": {
+        "title": "Ein Mitarbeiterdokument läuft bald ab",
+        "group_one": "Ein Mitarbeiterdokument läuft bald ab",
+        "group_other": "{{count}} Mitarbeiterdokumente laufen bald ab"
+      },
+      "expired": {
+        "title": "Ein Mitarbeiterdokument ist abgelaufen",
+        "group_one": "Ein Mitarbeiterdokument ist abgelaufen",
+        "group_other": "{{count}} Mitarbeiterdokumente sind abgelaufen"
+      },
+      "contract_ending": {
+        "title": "Ein Arbeitsvertrag endet bald",
+        "group_one": "Ein Arbeitsvertrag endet bald",
+        "group_other": "{{count}} Arbeitsverträge enden bald"
+      }
+    },
+    "hr": {
+      "probation_ending": {
+        "title": "Eine Probezeit endet bald",
+        "group_one": "Eine Probezeit endet bald",
+        "group_other": "{{count}} Probezeiten enden bald"
+      },
+      "user_not_linked": {
+        "title": "Eine mitarbeitende Person hat kein verknüpftes Konto"
+      }
+    },
+    "accounting": {
+      "period_closing": {
+        "title": "Eine Buchungsperiode wird bald abgeschlossen"
+      },
+      "period_closed": {
+        "title": "Eine Buchungsperiode wurde abgeschlossen"
+      },
+      "mapping_missing": {
+        "title": "Eine Kontenzuordnung fehlt"
+      }
+    },
+    "security": {
+      "new_login": {
+        "title": "Neue Anmeldung bei deinem Konto"
+      },
+      "password_changed": {
+        "title": "Dein Passwort wurde geändert"
+      },
+      "mfa_enabled": {
+        "title": "Die Zwei-Faktor-Bestätigung wurde eingeschaltet"
+      },
+      "mfa_disabled": {
+        "title": "Die Zwei-Faktor-Bestätigung wurde ausgeschaltet"
+      },
+      "role_assigned": {
+        "title": "Dir wurde eine neue Rolle zugewiesen"
+      },
+      "role_revoked": {
+        "title": "Dir wurde eine Rolle entzogen"
+      },
+      "account_locked": {
+        "title": "Ein Konto wurde gesperrt"
+      },
+      "user_created": {
+        "title": "Ein neuer Benutzer wurde angelegt"
+      },
+      "role_changed": {
+        "title": "Eine Rolle wurde geändert"
+      }
+    },
+    "announcement": {
+      "published": {
+        "title": "Neue Mitteilung der Geschäftsleitung"
+      }
+    }
+  }
+}

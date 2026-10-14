@@ -66,3 +66,5 @@ export * from "./hero-banner";
 export * from "./section-card";
 
 export * from "./rating";
+
+export * from "./notification-center";

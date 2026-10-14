@@ -1,5 +1,8 @@
+import type {
+  ReactNode,
+} from "react";
+
 import {
-  Bell,
   Menu,
 } from "lucide-react";
 
@@ -62,10 +65,12 @@ export interface RestaurantHeaderProps {
   onLanguageChange:
     (language: string) => void;
 
-  notificationCount?: number;
-
-  onNotificationsClick?:
-    () => void;
+  /*
+   * The notification bell (app-kit's
+   * NotificationBellButton), before the user
+   * menu.
+   */
+  notifications?: ReactNode;
 
   user: {
     name: string;
@@ -94,8 +99,7 @@ export function RestaurantHeader({
   language,
   onLanguageChange,
 
-  notificationCount = 0,
-  onNotificationsClick,
+  notifications,
 
   user,
   userMenuItems,
@@ -318,60 +322,8 @@ export function RestaurantHeader({
 />
         </div>
 
-        {/* Notifications (only with a real handler) */}
-        {onNotificationsClick && (
-        <div className="relative">
-          <IconButton
-            variant="ghost"
-            icon={
-              <Bell className="size-5" />
-            }
-            aria-label={
-              tRestaurant(
-                "shell.notifications",
-              )
-            }
-            onClick={
-              onNotificationsClick
-            }
-          />
-
-          {notificationCount >
-            0 && (
-            <span
-              className="
-                pointer-events-none
-
-                absolute
-                end-0
-                top-0
-
-                flex
-                min-h-4
-                min-w-4
-                items-center
-                justify-center
-
-                rounded-chip
-
-                bg-danger
-
-                px-1
-
-                text-[10px]
-                font-semibold
-                leading-4
-                text-white
-              "
-            >
-              {notificationCount >
-              99
-                ? "99+"
-                : notificationCount}
-            </span>
-          )}
-        </div>
-        )}
+        {/* Notifications (on every screen, phones too) */}
+        {notifications}
 
         {/* User */}
         <UserMenu

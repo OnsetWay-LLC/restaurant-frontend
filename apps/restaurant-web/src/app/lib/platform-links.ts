@@ -15,6 +15,12 @@ export const APPS_HOME_HREF = "/apps?stay=1";
 export const ACCOUNT_HREF = "/account";
 
 /*
+ * This app's own base (router basename):
+ * links under it stay in the router.
+ */
+export const RESTAURANT_BASE = "/apps/restaurant";
+
+/*
  * Old «My services» links (/me, /me/
  * attendance?tab=corrections) → the matching
  * «My account» tab.
