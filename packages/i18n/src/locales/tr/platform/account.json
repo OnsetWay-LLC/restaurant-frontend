@@ -42,12 +42,6 @@
       "description": "Bu doğru değilse İK ile görüş."
     }
   },
-  "requests": {
-    "soon": {
-      "title": "Daha fazla talep geliyor",
-      "description": "Performans değerlendirmeleri burada görünecek."
-    }
-  },
   "loadError": "Devam bilgilerin yüklenemedi.",
   "nav": {
     "label": "Hesabım bölümleri"
@@ -71,7 +65,7 @@
     "requests": {
       "nav": "Talepler",
       "title": "Taleplerim",
-      "description": "İzin bakiyen, izin ve kısa izin talepleri, vardiya değişimleri ile cezaların ve teşviklerin."
+      "description": "İzin bakiyen, izin ve kısa izin talepleri, vardiya değişimleri, cezaların ve teşviklerin ile performans değerlendirmelerin."
     },
     "security": {
       "nav": "Güvenlik",
@@ -108,7 +102,8 @@
       "empty": "Henüz talep göndermedin.",
       "swap": "Vardiya değişimi · {{kind}}",
       "correction": "Giriş-çıkış düzeltmesi · {{direction}}",
-      "advance": "Avans · {{amount}}"
+      "advance": "Avans · {{amount}}",
+      "review": "Okunacak yeni performans değerlendirmesi"
     },
     "security": {
       "title": "Güvenlik ve hesap",

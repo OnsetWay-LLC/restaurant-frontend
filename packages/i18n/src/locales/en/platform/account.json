@@ -42,12 +42,6 @@
       "description": "Talk to HR if this isn't right."
     }
   },
-  "requests": {
-    "soon": {
-      "title": "More requests are on the way",
-      "description": "Performance reviews will show up here."
-    }
-  },
   "loadError": "Your attendance couldn't be loaded.",
   "nav": {
     "label": "My account sections"
@@ -71,7 +65,7 @@
     "requests": {
       "nav": "Requests",
       "title": "My requests",
-      "description": "Your leave balance, leave and short-leave requests, shift swaps, and your penalties & incentives."
+      "description": "Your leave balance, leave and short-leave requests, shift swaps, your penalties & incentives, and your performance reviews."
     },
     "security": {
       "nav": "Security",
@@ -108,7 +102,8 @@
       "empty": "You haven't sent any requests yet.",
       "swap": "Shift swap · {{kind}}",
       "correction": "Punch fix · {{direction}}",
-      "advance": "Advance · {{amount}}"
+      "advance": "Advance · {{amount}}",
+      "review": "New performance review to read"
     },
     "security": {
       "title": "Security & account",

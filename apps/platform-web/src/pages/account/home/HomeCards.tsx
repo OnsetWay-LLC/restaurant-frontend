@@ -20,6 +20,7 @@ import {
   ShieldCheck,
   Sun,
   Timer,
+  TrendingUp,
   CalendarDays,
   CalendarClock,
   CalendarHeart,
@@ -52,6 +53,9 @@ import {
 
 import {
   AdvanceStatusBadge,
+  canAcknowledge,
+  ReviewStatusBadge,
+  reviewPeriodText,
   DecisionBadge,
   formatAdvanceAmount,
   formatDays,
@@ -66,6 +70,7 @@ import {
   useMyCorrections,
   useMyLeaveRequests,
   useMyPayslips,
+  useMyReviews,
   useMyShortLeaves,
   useMySwaps,
   shiftText,
@@ -479,6 +484,16 @@ export function RecentRequestsCard() {
   const advances =
     useMyAdvances({ page: 1, limit: 20 });
 
+  /*
+   * A review the manager sent me and I haven't
+   * read yet: pinned on top (HR v1.2 §5).
+   */
+  const reviews =
+    useMyReviews();
+
+  const waitingReviews =
+    (reviews.data ?? []).filter(canAcknowledge);
+
   const day = (value: string) =>
     formatDay(value, locale, { weekday: "long", day: "numeric", month: "long" });
 
@@ -556,9 +571,27 @@ export function RecentRequestsCard() {
         </>
       }
     >
-      {rows.length === 0 ? (
+      {waitingReviews.length > 0 && (
+        <ul className="mb-2 space-y-2">
+          {waitingReviews.map((review) => (
+            <li
+              key={review.id}
+              className="rounded-2xl ring-1 ring-info/30"
+            >
+              <RowLink
+                to={`${sectionHref("requests")}?view=reviews`}
+                icon={<TrendingUp />}
+                title={t("home.requests.review")}
+                hint={reviewPeriodText(review.periodFrom, review.periodTo, locale)}
+                end={<ReviewStatusBadge status={review.status} />}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+      {rows.length === 0 && waitingReviews.length === 0 ? (
         <Muted>{t("home.requests.empty")}</Muted>
-      ) : (
+      ) : rows.length === 0 ? null : (
         <ul className="space-y-2">
           {rows.map((row) => (
             <li key={row.key}>

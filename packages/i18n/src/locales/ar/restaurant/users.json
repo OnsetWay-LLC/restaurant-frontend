@@ -158,8 +158,6 @@
       "title": "لا يمكن عرض الأدوار",
       "description": "حسابك لا يملك صلاحية عرض الأدوار. تواصل مع مدير النظام."
     },
-    "permissionsCount_one": "صلاحية واحدة",
-    "permissionsCount_other": "{{count}} صلاحية",
     "mfa": "تحقق ثنائي",
     "system": "نظامي",
     "scope": {
@@ -190,18 +188,28 @@
     "tenantOnlyWarning": {
       "title": "صلاحيات المحاسبة لن تعمل على مستوى فرع",
       "description": "يتضمّن هذا الدور صلاحيات محاسبة، والمحاسبة تعمل على مستوى المطعم كاملًا فقط. عند إسناده على فروع لن تظهر شاشاتها للمستخدم؛ فاختر «المطعم كاملاً» إن كان يحتاجها."
-    }
+    },
+    "permissionsCount_zero": "بلا صلاحيات",
+    "permissionsCount_one": "صلاحية واحدة",
+    "permissionsCount_two": "صلاحيتان",
+    "permissionsCount_few": "{{count}} صلاحيات",
+    "permissionsCount_many": "{{count}} صلاحية",
+    "permissionsCount_other": "{{count}} صلاحية"
   },
   "permissions": {
     "summary": {
       "tenant": "المطعم كاملاً",
       "yes": "نعم",
       "no": "لا",
-      "branches_one": "فرع واحد",
-      "branches_other": "{{count}} فروع",
       "mfa": "التحقق الثنائي",
       "required": "مطلوب",
-      "notRequired": "غير مطلوب"
+      "notRequired": "غير مطلوب",
+      "branches_zero": "بلا فروع",
+      "branches_one": "فرع واحد",
+      "branches_two": "فرعان",
+      "branches_few": "{{count}} فروع",
+      "branches_many": "{{count}} فرعًا",
+      "branches_other": "{{count}} فرع"
     },
     "scopeLabel": "عرض الصلاحيات على",
     "tenant": "المطعم كاملاً",

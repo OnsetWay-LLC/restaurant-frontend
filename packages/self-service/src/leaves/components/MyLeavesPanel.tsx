@@ -67,7 +67,7 @@ import {
 
 const MY_LIMIT = 50;
 
-type View = "leaves" | "short" | "swaps" | "discipline";
+type View = "leaves" | "short" | "swaps" | "discipline" | "reviews";
 
 /*
  * ==========================================
@@ -87,15 +87,19 @@ type View = "leaves" | "short" | "swaps" | "discipline";
  *
  * swaps: the shift-swap list (rendered by the
  * page, it has its own rules).
+ * reviews: my performance reviews (read +
+ * acknowledge).
  * discipline: my penalties & incentives
  * (read only).
  */
 export function MyLeavesPanel({
   swaps,
   discipline,
+  reviews,
 }: {
   swaps?: ReactNode;
   discipline?: ReactNode;
+  reviews?: ReactNode;
 }) {
   const {
     t,
@@ -123,6 +127,7 @@ export function MyLeavesPanel({
     "short",
     ...(swaps ? (["swaps"] as const) : []),
     ...(discipline ? (["discipline"] as const) : []),
+    ...(reviews ? (["reviews"] as const) : []),
   ];
 
   const asked =
@@ -292,6 +297,8 @@ export function MyLeavesPanel({
       {view === "swaps" && swaps}
 
       {view === "discipline" && discipline}
+
+      {view === "reviews" && reviews}
 
       {asking === "leave" && (
         <LeaveRequestSheet

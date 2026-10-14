@@ -42,12 +42,6 @@
       "description": "Sprich mit der Personalabteilung, falls das nicht stimmt."
     }
   },
-  "requests": {
-    "soon": {
-      "title": "Weitere Anträge folgen",
-      "description": "Hier erscheinen bald Leistungsbeurteilungen."
-    }
-  },
   "loadError": "Deine Anwesenheit konnte nicht geladen werden.",
   "nav": {
     "label": "Bereiche von Mein Konto"
@@ -71,7 +65,7 @@
     "requests": {
       "nav": "Anträge",
       "title": "Meine Anträge",
-      "description": "Dein Urlaubskonto, Urlaubs- und Kurzabwesenheitsanträge, Schichttausch sowie deine Sanktionen & Prämien."
+      "description": "Dein Urlaubskonto, Urlaubs- und Kurzabwesenheitsanträge, Schichttausch, deine Sanktionen & Prämien sowie deine Leistungsbeurteilungen."
     },
     "security": {
       "nav": "Sicherheit",
@@ -108,7 +102,8 @@
       "empty": "Du hast noch keine Anträge gesendet.",
       "swap": "Schichttausch · {{kind}}",
       "correction": "Stempelkorrektur · {{direction}}",
-      "advance": "Vorschuss · {{amount}}"
+      "advance": "Vorschuss · {{amount}}",
+      "review": "Neue Leistungsbeurteilung zum Lesen"
     },
     "security": {
       "title": "Sicherheit & Konto",

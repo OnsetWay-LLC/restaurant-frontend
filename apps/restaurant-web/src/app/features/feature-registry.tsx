@@ -48,11 +48,25 @@ import {
   Wallet,
   Calculator,
   ShieldPlus,
+  TrendingUp,
+  ListChecks,
 } from "lucide-react";
 
 import {
   PayrollRunPage,
 } from "./hr/payroll/PayrollRunPage";
+
+import {
+  ReviewCriteriaPage,
+} from "./hr/performance/ReviewCriteriaPage";
+
+import {
+  ReviewPage,
+} from "./hr/performance/ReviewPage";
+
+import {
+  ReviewsListPage,
+} from "./hr/performance/ReviewsListPage";
 
 import {
   PayrollRunsPage,
@@ -111,6 +125,7 @@ import {
   ATT,
   DISC,
   PAY,
+  PERF,
 } from "@onsetway/self-service";
 
 import {
@@ -868,6 +883,42 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     parentKey: "hr-payroll",
     element: <PayrollRunPage />,
   },
+  /*
+   * HR v1.2 §5 — performance reviews (never
+   * touch pay)
+   */
+  {
+    key: "hr-performance-reviews",
+    section: "hr",
+    path: "hr/performance-reviews",
+    labelKey: "navigation.performanceReviews",
+    descriptionKey: "features.performanceReviews",
+    icon: TrendingUp,
+    permission: PERF.view,
+    element: <ReviewsListPage />,
+  },
+  {
+    key: "hr-performance-review-new",
+    section: "hr",
+    path: "hr/performance-reviews/new",
+    labelKey: "navigation.performanceReviewNew",
+    icon: TrendingUp,
+    permission: PERF.review,
+    hidden: true,
+    parentKey: "hr-performance-reviews",
+    element: <ReviewPage />,
+  },
+  {
+    key: "hr-performance-review",
+    section: "hr",
+    path: "hr/performance-reviews/:reviewId",
+    labelKey: "navigation.performanceReview",
+    icon: TrendingUp,
+    permission: PERF.view,
+    hidden: true,
+    parentKey: "hr-performance-reviews",
+    element: <ReviewPage />,
+  },
 
   /*
    * ATTENDANCE — HR & Attendance v1.0 §7–§11
@@ -1196,6 +1247,19 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: ShieldPlus,
     permission: PAY.view,
     element: <SocialSecurityRatesPage />,
+  },
+  /*
+   * HR v1.2 §5 — what every review scores
+   */
+  {
+    key: "review-criteria",
+    section: "settings",
+    path: "settings/review-criteria",
+    labelKey: "navigation.reviewCriteria",
+    descriptionKey: "features.reviewCriteria",
+    icon: ListChecks,
+    permission: PERF.configure,
+    element: <ReviewCriteriaPage />,
   },
   /*
    * Inventory Completion v1.5 §5.3

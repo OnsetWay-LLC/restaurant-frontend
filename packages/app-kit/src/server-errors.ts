@@ -457,6 +457,17 @@ export const KNOWN_SERVER_CODES = new Set([
   "EFFECTIVE_DATE_EXISTS",
   "INVALID_END_DATE",
   "EMPLOYEE_PROFILE_NOT_FOUND",
+  /*
+   * HR v1.2 §5 performance reviews
+   */
+  "MISSING_SCORES",
+  "INVALID_CRITERION",
+  "DUPLICATE_CRITERION",
+  "CANNOT_REVIEW_SELF",
+  "NOT_THE_REVIEWER",
+  "INVALID_REVIEW_STATUS",
+  "REVIEW_NOT_FOUND",
+  "CRITERION_NOT_FOUND",
 ]);
 
 function formatAmount(value: unknown): string {

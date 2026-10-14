@@ -39,6 +39,8 @@ import {
  * offered. `branchId` narrows to one branch.
  *
  * Shows "name · EMP-00002 · position".
+ * excludeId hides one employee (e.g. me,
+ * when I can't act on myself).
  */
 export function EmployeePicker({
   id,
@@ -48,6 +50,7 @@ export function EmployeePicker({
   branchId,
   isInvalid,
   disabled,
+  excludeId,
 }: {
   id?: string;
   value: string;
@@ -56,6 +59,7 @@ export function EmployeePicker({
   branchId?: string | null;
   isInvalid?: boolean;
   disabled?: boolean;
+  excludeId?: string | null;
 }) {
   const {
     t,
@@ -97,9 +101,10 @@ export function EmployeePicker({
       () =>
         (remote.data?.items ?? []).filter(
           (row) =>
-            row.status !== "terminated",
+            row.status !== "terminated" &&
+            row.id !== excludeId,
         ),
-      [remote.data],
+      [remote.data, excludeId],
     );
 
   const options =

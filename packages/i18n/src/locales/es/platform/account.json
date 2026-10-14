@@ -42,12 +42,6 @@
       "description": "Habla con RR. HH. si no es correcto."
     }
   },
-  "requests": {
-    "soon": {
-      "title": "Pronto habrá más solicitudes",
-      "description": "Aquí aparecerán las evaluaciones de desempeño."
-    }
-  },
   "loadError": "No se pudo cargar tu asistencia.",
   "nav": {
     "label": "Secciones de Mi cuenta"
@@ -71,7 +65,7 @@
     "requests": {
       "nav": "Solicitudes",
       "title": "Mis solicitudes",
-      "description": "Tu saldo de permisos, solicitudes de permiso y salidas cortas, cambios de turno, y tus sanciones e incentivos."
+      "description": "Tu saldo de permisos, solicitudes de permiso y salidas cortas, cambios de turno, tus sanciones e incentivos, y tus evaluaciones del desempeño."
     },
     "security": {
       "nav": "Seguridad",
@@ -108,7 +102,8 @@
       "empty": "Aún no has enviado solicitudes.",
       "swap": "Cambio de turno · {{kind}}",
       "correction": "Corrección de fichaje · {{direction}}",
-      "advance": "Anticipo · {{amount}}"
+      "advance": "Anticipo · {{amount}}",
+      "review": "Nueva evaluación del desempeño por leer"
     },
     "security": {
       "title": "Seguridad y cuenta",

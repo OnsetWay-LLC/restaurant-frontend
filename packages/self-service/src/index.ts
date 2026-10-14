@@ -94,3 +94,11 @@ export * from "./payroll/payroll.api";
 export * from "./payroll/payroll.queries";
 export * from "./payroll/components/payroll-ui";
 export * from "./payroll/components/MyPayslipsPanel";
+
+// HR v1.2 §5 — performance reviews
+export * from "./performance/performance.types";
+export * from "./performance/performance-logic";
+export * from "./performance/performance.api";
+export * from "./performance/performance.queries";
+export * from "./performance/components/review-ui";
+export * from "./performance/components/MyReviewsPanel";

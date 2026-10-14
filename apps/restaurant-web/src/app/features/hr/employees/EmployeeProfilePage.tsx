@@ -29,6 +29,7 @@ import {
   Plane,
   Scale,
   ShieldCheck,
+  TrendingUp,
   UserRound,
   UserX,
   Wallet,
@@ -92,6 +93,7 @@ import {
   ATT,
   DISC,
   PAY,
+  PERF,
 } from "@onsetway/self-service";
 
 import {
@@ -109,6 +111,10 @@ import {
 import {
   EmployeeDisciplinePanel,
 } from "../discipline/components/EmployeeDisciplinePanel";
+
+import {
+  EmployeeReviewsPanel,
+} from "../performance/components/EmployeeReviewsPanel";
 
 import {
   EmployeeAdvancesPanel,
@@ -226,6 +232,9 @@ export function EmployeeProfilePage() {
 
   const canViewDiscipline =
     useCan(DISC.view);
+
+  const canViewReviews =
+    useCan(PERF.view);
 
   const canViewPayroll =
     useCan(PAY.view);
@@ -617,6 +626,28 @@ export function EmployeeProfilePage() {
                         content: (
                           <EmployeeAdvancesPanel
                             employeeId={employee.id}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+                ...(canViewReviews
+                  ? [
+                      {
+                        value: "reviews",
+                        label: t(
+                          "employees.profile.tabs.reviews",
+                        ),
+                        icon: (
+                          <TrendingUp
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EmployeeReviewsPanel
+                            employeeId={employee.id}
+                            employeeName={employee.fullName}
                           />
                         ),
                       },

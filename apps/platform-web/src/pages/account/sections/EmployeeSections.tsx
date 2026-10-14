@@ -3,10 +3,6 @@ import type {
 } from "react";
 
 import {
-  Inbox,
-} from "lucide-react";
-
-import {
   useTranslation,
 } from "@onsetway/i18n";
 
@@ -16,12 +12,12 @@ import {
   MyAttendanceSection,
   MyDisciplinePanel,
   MyLeavesPanel,
+  MyReviewsPanel,
   MyScheduleSection,
   MySwapsSection,
 } from "@onsetway/self-service";
 
 import {
-  InfoBanner,
   Skeleton,
 } from "@onsetway/ui";
 
@@ -133,18 +129,10 @@ export function AttendanceSection() {
  * Every request in one place: my leave
  * balance, ask for a leave / short leave, and
  * the lists (leaves · short leaves · shift
- * swaps · my penalties & incentives).
- * Advances, payslips and reviews join here in
- * the next phases.
+ * swaps · my penalties & incentives · my
+ * performance reviews).
  */
 export function RequestsSection() {
-  const {
-    t,
-  } =
-    useTranslation(
-      "platform/account",
-    );
-
   /*
    * Every list here is the employee's own: a
    * linked employee needs no role permission
@@ -154,18 +142,11 @@ export function RequestsSection() {
     <Intro section="requests">
       <EmployeeOnly>
         {(me) => (
-          <div className="space-y-5">
-            <MyLeavesPanel
-              swaps={<MySwapsSection myEmployeeId={me.employee.id} />}
-              discipline={<MyDisciplinePanel />}
-            />
-            <InfoBanner
-              tone="neutral"
-              icon={<Inbox />}
-              title={t("requests.soon.title")}
-              description={t("requests.soon.description")}
-            />
-          </div>
+          <MyLeavesPanel
+            swaps={<MySwapsSection myEmployeeId={me.employee.id} />}
+            discipline={<MyDisciplinePanel />}
+            reviews={<MyReviewsPanel />}
+          />
         )}
       </EmployeeOnly>
     </Intro>

@@ -42,12 +42,6 @@
       "description": "如有疑问请联系人事部。"
     }
   },
-  "requests": {
-    "soon": {
-      "title": "更多申请即将推出",
-      "description": "绩效考核将显示在这里。"
-    }
-  },
   "loadError": "无法加载你的考勤。",
   "nav": {
     "label": "我的账户分区"
@@ -71,7 +65,7 @@
     "requests": {
       "nav": "申请",
       "title": "我的申请",
-      "description": "你的假期余额、请假和短时外出申请、换班，以及你的处罚与奖励。"
+      "description": "你的假期余额、请假和短时外出申请、换班、你的处罚与奖励，以及你的绩效考核。"
     },
     "security": {
       "nav": "安全",
@@ -108,7 +102,8 @@
       "empty": "你还没有提交申请。",
       "swap": "换班 · {{kind}}",
       "correction": "打卡更正 · {{direction}}",
-      "advance": "预支 · {{amount}}"
+      "advance": "预支 · {{amount}}",
+      "review": "有新的绩效考核待查阅"
     },
     "security": {
       "title": "安全与账户",

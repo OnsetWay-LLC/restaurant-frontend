@@ -42,12 +42,6 @@
       "description": "Contactez les RH si ce n’est pas normal."
     }
   },
-  "requests": {
-    "soon": {
-      "title": "D’autres demandes arrivent",
-      "description": "Les entretiens d’évaluation apparaîtront ici."
-    }
-  },
   "loadError": "Impossible de charger votre présence.",
   "nav": {
     "label": "Sections de Mon compte"
@@ -71,7 +65,7 @@
     "requests": {
       "nav": "Demandes",
       "title": "Mes demandes",
-      "description": "Votre solde de congés, vos demandes de congé et de sortie courte, les échanges de poste, et vos sanctions et primes."
+      "description": "Votre solde de congés, vos demandes de congé et de sortie courte, les échanges de poste, vos sanctions et primes, et vos évaluations de performance."
     },
     "security": {
       "nav": "Sécurité",
@@ -108,7 +102,8 @@
       "empty": "Vous n’avez encore envoyé aucune demande.",
       "swap": "Échange de service · {{kind}}",
       "correction": "Correction de pointage · {{direction}}",
-      "advance": "Avance · {{amount}}"
+      "advance": "Avance · {{amount}}",
+      "review": "Nouvelle évaluation de performance à lire"
     },
     "security": {
       "title": "Sécurité et compte",
