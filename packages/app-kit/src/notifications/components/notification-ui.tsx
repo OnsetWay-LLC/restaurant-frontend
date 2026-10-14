@@ -85,6 +85,10 @@ import type {
   AppNotification,
 } from "../notifications.types";
 
+import {
+  useNotificationViewer,
+} from "./notification-viewer";
+
 export const NOTIFICATION_ICONS: Record<NotificationIcon, ReactNode> = {
   approval: <ClipboardCheck />,
   leave: <CalendarClock />,
@@ -226,6 +230,11 @@ export function useNotificationText() {
         return i18n.exists(termKey, { ns: "notifications" }) ? t(termKey) : null;
       },
       withComment: t("details.withComment"),
+      lines: (count, value) => t("details.lines", { count, value }),
+      branches: (count, value) => t("details.branches", { count, value }),
+      route: (from, to) => t("details.route", { from, to }),
+      stock: (qty, level, unit) => (unit ? t("details.stock", { qty, level, unit }) : t("details.stockNoUnit", { qty, level })),
+      until: (when) => t("details.until", { when }),
     });
 
     return { title, details };
@@ -265,6 +274,9 @@ export function NotificationRow({
   const write =
     useNotificationText();
 
+  const viewerId =
+    useNotificationViewer();
+
   const act =
     useNotificationAction();
 
@@ -296,7 +308,7 @@ export function NotificationRow({
       act.mutate({ id: n.id, action: "read" });
     }
 
-    onNavigate(notificationHref(n));
+    onNavigate(notificationHref(n, viewerId));
   };
 
   const items: RowActionItem[] = [

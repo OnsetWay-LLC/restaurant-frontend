@@ -33,6 +33,7 @@ import {
 import {
   MustChangePasswordBanner,
   signOut,
+  useAuthSession,
 } from "@onsetway/auth";
 
 import {
@@ -189,6 +190,13 @@ export function AccountLayout() {
   const onNotifications =
     location.pathname.startsWith(NOTIFICATIONS_HREF);
 
+  /*
+   * The signed-in user: a notification about
+   * them (their account locked) opens their own
+   * page, not the admin one.
+   */
+  const viewerId =
+    useAuthSession()?.user.id ?? null;
   const notifyNavigate =
     useMemo(
       () => createNotificationNavigate(platformRoutes, (path) => navigate(path)),
@@ -383,7 +391,10 @@ export function AccountLayout() {
               switchToDarkLabel={tCommon("theme.switchToDark")}
             />
 
-            <NotificationBellButton onNavigate={notifyNavigate} />
+            <NotificationBellButton
+              onNavigate={notifyNavigate}
+              viewerId={viewerId}
+            />
 
             <UserMenu
               name={name}

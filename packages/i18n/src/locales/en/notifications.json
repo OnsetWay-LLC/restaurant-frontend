@@ -165,6 +165,42 @@
       "written_warning": "Written warning",
       "deduction": "Deduction",
       "bonus": "Incentive"
+    },
+    "lines_one": "1 line",
+    "lines_other": "{{value}} lines",
+    "branches_one": "1 branch",
+    "branches_other": "{{value}} branches",
+    "route": "From {{from}} to {{to}}",
+    "stock": "{{qty}} {{unit}} left (reorder at {{level}})",
+    "stockNoUnit": "{{qty}} left (reorder at {{level}})",
+    "until": "Until {{when}}",
+    "countType": {
+      "full": "Full count",
+      "spot": "Spot count"
+    },
+    "voucherDirection": {
+      "in": "Stock in",
+      "out": "Stock out"
+    },
+    "freezeSource": {
+      "manual": "Frozen by hand",
+      "stock_count": "Frozen for a stock count"
+    },
+    "passwordMethod": {
+      "change": "Changed from your account",
+      "reset": "Reset by email link"
+    },
+    "lockFactor": {
+      "password": "Too many wrong passwords",
+      "mfa": "Too many wrong verification codes"
+    },
+    "scope": {
+      "tenant": "Whole restaurant",
+      "branch": "Specific branches"
+    },
+    "roleChange": {
+      "permissions": "Permissions changed",
+      "parent": "Parent role changed"
     }
   },
   "categories": {
@@ -416,6 +452,12 @@
         "title": "A journal entry needs your approval",
         "group_one": "A journal entry needs your approval",
         "group_other": "{{count}} journal entries need your approval"
+      },
+      "approved": {
+        "title": "Your journal entry was posted"
+      },
+      "rejected": {
+        "title": "Your journal entry was declined"
       }
     },
     "inventory": {
@@ -460,7 +502,9 @@
         "group_other": "{{count}} transfer requests need your approval"
       },
       "shipped_to_me": {
-        "title": "A transfer is on its way to your branch"
+        "title": "A transfer is on its way to your branch",
+        "group_one": "A transfer is on its way to your branch",
+        "group_other": "{{count}} transfers are on their way to your branch"
       },
       "received": {
         "title": "Your transfer was received"
@@ -473,6 +517,12 @@
       },
       "reversed": {
         "title": "A transfer was reversed"
+      },
+      "approved": {
+        "title": "Your transfer request was approved"
+      },
+      "rejected": {
+        "title": "Your transfer request was declined"
       }
     },
     "approvals": {

@@ -4,6 +4,7 @@ export * from "./notification-logic";
 export * from "./notifications.api";
 export * from "./notifications.queries";
 export * from "./components/notification-ui";
+export * from "./components/notification-viewer";
 export * from "./components/NotificationList";
 export * from "./components/NotificationPanel";
 export * from "./components/NotificationBellButton";

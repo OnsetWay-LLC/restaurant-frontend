@@ -45,6 +45,7 @@ import {
 import {
   MustChangePasswordBanner,
   signOut,
+  useAuthSession,
 } from "@onsetway/auth";
 
 import {
@@ -224,6 +225,13 @@ export function AppLauncherPage() {
   const routerNavigate =
     useNavigate();
 
+  /*
+   * The signed-in user: a notification about
+   * them (their account locked) opens their own
+   * page, not the admin one.
+   */
+  const viewerId =
+    useAuthSession()?.user.id ?? null;
   const notifyNavigate =
     useMemo(
       () => createNotificationNavigate(platformRoutes, (path) => routerNavigate(path)),
@@ -658,7 +666,10 @@ export function AppLauncherPage() {
               }
             />
 
-            <NotificationBellButton onNavigate={notifyNavigate} />
+            <NotificationBellButton
+              onNavigate={notifyNavigate}
+              viewerId={viewerId}
+            />
 
             {/* My account (punch, requests, security) */}
             <Link

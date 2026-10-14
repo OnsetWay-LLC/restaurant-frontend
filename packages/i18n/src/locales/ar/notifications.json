@@ -205,6 +205,50 @@
       "written_warning": "إنذار كتابي",
       "deduction": "خصم",
       "bonus": "حافز"
+    },
+    "lines_zero": "بلا بنود",
+    "lines_one": "بند واحد",
+    "lines_two": "بندان",
+    "lines_few": "{{value}} بنود",
+    "lines_many": "{{value}} بندًا",
+    "lines_other": "{{value}} بند",
+    "branches_zero": "بلا فروع",
+    "branches_one": "فرع واحد",
+    "branches_two": "فرعان",
+    "branches_few": "{{value}} فروع",
+    "branches_many": "{{value}} فرعًا",
+    "branches_other": "{{value}} فرع",
+    "route": "من {{from}} إلى {{to}}",
+    "stock": "المتبقي {{qty}} {{unit}} (حدّ إعادة الطلب {{level}})",
+    "stockNoUnit": "المتبقي {{qty}} (حدّ إعادة الطلب {{level}})",
+    "until": "حتى {{when}}",
+    "countType": {
+      "full": "جرد كامل",
+      "spot": "جرد جزئي"
+    },
+    "voucherDirection": {
+      "in": "إدخال",
+      "out": "إخراج"
+    },
+    "freezeSource": {
+      "manual": "جُمِّد يدويًا",
+      "stock_count": "جُمِّد بسبب جرد"
+    },
+    "passwordMethod": {
+      "change": "غُيِّرت من حسابك",
+      "reset": "استُعيدت عبر رابط البريد"
+    },
+    "lockFactor": {
+      "password": "محاولات كثيرة بكلمة مرور خاطئة",
+      "mfa": "محاولات كثيرة برمز تحقق خاطئ"
+    },
+    "scope": {
+      "tenant": "المطعم كاملاً",
+      "branch": "فروع محددة"
+    },
+    "roleChange": {
+      "permissions": "تغيّرت الصلاحيات",
+      "parent": "تغيّر الدور الأب"
     }
   },
   "categories": {
@@ -512,6 +556,12 @@
         "group_few": "{{count}} قيود يومية بانتظار اعتمادك",
         "group_many": "{{count}} قيدًا بانتظار اعتمادك",
         "group_other": "{{count}} قيد يومية بانتظار اعتمادك"
+      },
+      "approved": {
+        "title": "رُحِّل قيد اليومية الخاص بك"
+      },
+      "rejected": {
+        "title": "رُفض قيد اليومية الخاص بك"
       }
     },
     "inventory": {
@@ -584,7 +634,13 @@
         "group_other": "{{count}} طلب تحويل بانتظار موافقتك"
       },
       "shipped_to_me": {
-        "title": "تحويل في طريقه إلى فرعك"
+        "title": "تحويل في طريقه إلى فرعك",
+        "group_zero": "لا تحويلات في الطريق إلى فرعك",
+        "group_one": "تحويل في الطريق إلى فرعك",
+        "group_two": "تحويلان في الطريق إلى فرعك",
+        "group_few": "{{count}} تحويلات في الطريق إلى فرعك",
+        "group_many": "{{count}} تحويلًا في الطريق إلى فرعك",
+        "group_other": "{{count}} تحويل في الطريق إلى فرعك"
       },
       "received": {
         "title": "استُلم تحويلك"
@@ -597,6 +653,12 @@
       },
       "reversed": {
         "title": "عُكس تحويل"
+      },
+      "approved": {
+        "title": "قُبل طلب التحويل الخاص بك"
+      },
+      "rejected": {
+        "title": "رُفض طلب التحويل الخاص بك"
       }
     },
     "approvals": {

@@ -66,6 +66,10 @@ import {
   type NotificationNavigate,
 } from "./notification-ui";
 
+import {
+  NotificationViewerProvider,
+} from "./notification-viewer";
+
 const CENTER_TABS: readonly NotificationTab[] = ["all", "unread", "read", "important", "waiting"];
 
 const ALL = "all";
@@ -93,6 +97,24 @@ function initialTab(): NotificationTab {
  * - the settings on the side (#settings)
  */
 export function NotificationCenter({
+  onNavigate,
+  viewerId,
+}: {
+  onNavigate?: NotificationNavigate;
+  /*
+   * The signed-in user (see
+   * NotificationViewerProvider).
+   */
+  viewerId?: string | null;
+}) {
+  return (
+    <NotificationViewerProvider viewerId={viewerId}>
+      <CenterBody onNavigate={onNavigate} />
+    </NotificationViewerProvider>
+  );
+}
+
+function CenterBody({
   onNavigate = defaultNavigate,
 }: {
   onNavigate?: NotificationNavigate;

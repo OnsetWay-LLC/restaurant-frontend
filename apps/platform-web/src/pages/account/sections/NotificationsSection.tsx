@@ -17,6 +17,10 @@ import {
 } from "@onsetway/app-kit";
 
 import {
+  useAuthSession,
+} from "@onsetway/auth";
+
+import {
   useTranslation,
 } from "@onsetway/i18n";
 
@@ -43,6 +47,13 @@ export function NotificationsSection() {
   const navigate =
     useNavigate();
 
+  /*
+   * The signed-in user: a notification about
+   * them (their account locked) opens their own
+   * page, not the admin one.
+   */
+  const viewerId =
+    useAuthSession()?.user.id ?? null;
   const onNavigate =
     useMemo(
       () => createNotificationNavigate(platformRoutes, (path) => navigate(path)),
@@ -64,7 +75,10 @@ export function NotificationsSection() {
         </div>
       </div>
 
-      <NotificationCenter onNavigate={onNavigate} />
+      <NotificationCenter
+        onNavigate={onNavigate}
+        viewerId={viewerId}
+      />
     </div>
   );
 }

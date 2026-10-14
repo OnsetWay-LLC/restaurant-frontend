@@ -98,7 +98,12 @@ export interface CatalogEntry {
    * e.g. 3 monthly sheets), not in group.count.
    */
   countParam?: string;
-  href: (n: AppNotification) => string;
+  /*
+   * Where it opens. `viewerId` is the signed-in
+   * user (one type goes both to the person it
+   * is about and to the admins).
+   */
+  href: (n: AppNotification, viewerId?: string | null) => string;
 }
 
 /*
@@ -129,6 +134,12 @@ const restaurantItem = (list: string) => (n: AppNotification) => {
 
   return id ? `${RESTAURANT}/${list}/${id}` : `${RESTAURANT}/${list}`;
 };
+
+/*
+ * A list that has no item to open (reorder
+ * alerts, periods, mappings): only the branch.
+ */
+const restaurantPage = (path: string) => (n: AppNotification) => withQuery(`${RESTAURANT}/${path}`, { branch: n.branch?.id });
 
 const account = (path = "", query: Record<string, string> = {}) => () => withQuery(`${ACCOUNT}${path ? `/${path}` : ""}`, query);
 
@@ -231,6 +242,8 @@ export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   "discipline.pending": e("approvals", "discipline", "warning", restaurantList("hr/disciplinary-actions"), true),
   "monthly_sheet.pending": e("approvals", "sheet", "warning", monthlySheets, true, { countParam: "count" }),
   "journal_entry.pending": e("approvals", "accounting", "warning", restaurantItem("accounting/journal-entries"), true),
+  "journal_entry.approved": e("accounting", "accounting", "success", restaurantItem("accounting/journal-entries")),
+  "journal_entry.rejected": e("accounting", "accounting", "danger", restaurantItem("accounting/journal-entries")),
   "inventory.count_pending": e("approvals", "count", "warning", restaurantItem("inventory/counts"), true),
   "inventory.voucher_pending": e("approvals", "voucher", "warning", restaurantItem("inventory/vouchers"), true),
   "transfer.pending_approval": e("approvals", "transfer", "warning", restaurantItem("inventory/transfers"), true),
@@ -245,21 +258,30 @@ export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   "hr.user_not_linked": e("documents", "user", "info", restaurantItem("hr/employees")),
 
   // ---------- inventory & transfers (N-3) ----------
-  "inventory.reorder_needed": e("inventory", "inventory", "warning", restaurantList("inventory/reorder-alerts"), true),
-  "inventory.out_of_stock": e("inventory", "outOfStock", "danger", restaurantList("inventory/reorder-alerts"), true),
+  "inventory.reorder_needed": e("inventory", "inventory", "warning", restaurantPage("inventory/reorder-alerts"), true),
+  "inventory.out_of_stock": e("inventory", "outOfStock", "danger", restaurantPage("inventory/reorder-alerts"), true),
   "inventory.batch_expiring": e("inventory", "batch", "warning", restaurantItem("inventory/batches"), true),
   "inventory.batch_expired": e("inventory", "batch", "danger", restaurantItem("inventory/batches"), true),
   "inventory.warehouse_frozen": e("inventory", "warehouse", "info", restaurantItem("inventory/warehouses")),
-  "transfer.shipped_to_me": e("transfers", "transfer", "warning", restaurantItem("inventory/transfers")),
+  // Several on their way → the goods in transit.
+  "transfer.shipped_to_me": e(
+    "transfers",
+    "transfer",
+    "warning",
+    (n) => (n.groupCount > 1 ? withQuery(`${RESTAURANT}/inventory/transfers/in-transit`, { branch: n.branch?.id }) : restaurantItem("inventory/transfers")(n)),
+    true,
+  ),
+  "transfer.approved": e("transfers", "transfer", "success", restaurantItem("inventory/transfers")),
+  "transfer.rejected": e("transfers", "transfer", "danger", restaurantItem("inventory/transfers")),
   "transfer.received": e("transfers", "transfer", "success", restaurantItem("inventory/transfers")),
   "transfer.variance_to_classify": e("transfers", "transfer", "warning", restaurantItem("inventory/transfers")),
   "transfer.recalled": e("transfers", "transfer", "neutral", restaurantItem("inventory/transfers")),
   "transfer.reversed": e("transfers", "transfer", "neutral", restaurantItem("inventory/transfers")),
 
   // ---------- accounting (N-3 / N-5) ----------
-  "accounting.period_closing": e("accounting", "accounting", "info", restaurantList("accounting/periods")),
-  "accounting.period_closed": e("accounting", "accounting", "info", restaurantList("accounting/periods")),
-  "accounting.mapping_missing": e("accounting", "accounting", "danger", restaurantList("accounting/mappings")),
+  "accounting.period_closing": e("accounting", "accounting", "info", restaurantPage("accounting/periods")),
+  "accounting.period_closed": e("accounting", "accounting", "info", restaurantPage("accounting/periods")),
+  "accounting.mapping_missing": e("accounting", "accounting", "danger", restaurantPage("accounting/mappings")),
 
   // ---------- security (N-3) ----------
   "security.new_login": e("security", "login", "danger", account("security")),
@@ -268,8 +290,16 @@ export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   "security.mfa_disabled": e("security", "security", "danger", account("security")),
   "security.role_assigned": e("security", "role", "info", () => "/apps"),
   "security.role_revoked": e("security", "role", "neutral", () => "/apps"),
-  "security.account_locked": e("security", "user", "danger", restaurantItem("security/users")),
-  "security.user_created": e("security", "user", "info", restaurantItem("security/users")),
+  // To the locked user (their own security page) and to the admins (the user).
+  "security.account_locked": e(
+    "security",
+    "user",
+    "danger",
+    (n, viewerId) => (viewerId && n.entity?.id === viewerId ? `${ACCOUNT}/security` : restaurantItem("security/users")(n)),
+    false,
+    { people: ["full_name"] },
+  ),
+  "security.user_created": e("security", "user", "info", restaurantItem("security/users"), false, { people: ["full_name"] }),
   "security.role_changed": e("security", "role", "info", restaurantItem("security/roles")),
 
   // ---------- announcements (N-5) ----------
@@ -304,8 +334,8 @@ export function catalogEntry(type: string): CatalogEntry | null {
  * Where the notification opens. Unknown types
  * open the notification centre.
  */
-export function notificationHref(n: AppNotification): string {
-  return catalogEntry(n.type)?.href(n) ?? NOTIFICATIONS_HREF;
+export function notificationHref(n: AppNotification, viewerId?: string | null): string {
+  return catalogEntry(n.type)?.href(n, viewerId) ?? NOTIFICATIONS_HREF;
 }
 
 /*

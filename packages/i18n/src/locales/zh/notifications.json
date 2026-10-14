@@ -165,6 +165,42 @@
       "written_warning": "书面警告",
       "deduction": "扣款",
       "bonus": "奖励"
+    },
+    "lines_one": "{{value}} 行",
+    "lines_other": "{{value}} 行",
+    "branches_one": "{{value}} 家分店",
+    "branches_other": "{{value}} 家分店",
+    "route": "从 {{from}} 到 {{to}}",
+    "stock": "剩余 {{qty}} {{unit}}（再订货点 {{level}}）",
+    "stockNoUnit": "剩余 {{qty}}（再订货点 {{level}}）",
+    "until": "至 {{when}}",
+    "countType": {
+      "full": "全面盘点",
+      "spot": "抽盘"
+    },
+    "voucherDirection": {
+      "in": "入库",
+      "out": "出库"
+    },
+    "freezeSource": {
+      "manual": "手动冻结",
+      "stock_count": "因盘点冻结"
+    },
+    "passwordMethod": {
+      "change": "在你的账户中修改",
+      "reset": "通过邮件链接重置"
+    },
+    "lockFactor": {
+      "password": "密码错误次数过多",
+      "mfa": "验证码错误次数过多"
+    },
+    "scope": {
+      "tenant": "整个餐厅",
+      "branch": "指定分店"
+    },
+    "roleChange": {
+      "permissions": "权限已更改",
+      "parent": "上级角色已更改"
     }
   },
   "categories": {
@@ -416,6 +452,12 @@
         "title": "有一张凭证等待你审批",
         "group_one": "有 {{count}} 张凭证等待你审批",
         "group_other": "有 {{count}} 张凭证等待你审批"
+      },
+      "approved": {
+        "title": "你的凭证已过账"
+      },
+      "rejected": {
+        "title": "你的凭证被拒绝"
       }
     },
     "inventory": {
@@ -460,7 +502,9 @@
         "group_other": "有 {{count}} 条调拨申请等待你审批"
       },
       "shipped_to_me": {
-        "title": "有一笔调拨正发往你的门店"
+        "title": "有一笔调拨正发往你的门店",
+        "group_one": "有 {{count}} 笔调拨正在运往你的分店",
+        "group_other": "有 {{count}} 笔调拨正在运往你的分店"
       },
       "received": {
         "title": "你的调拨已签收"
@@ -473,6 +517,12 @@
       },
       "reversed": {
         "title": "有调拨已冲回"
+      },
+      "approved": {
+        "title": "你的调拨申请已获批准"
+      },
+      "rejected": {
+        "title": "你的调拨申请被拒绝"
       }
     },
     "approvals": {

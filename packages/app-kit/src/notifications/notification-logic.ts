@@ -246,7 +246,17 @@ const isClock = (value: string | null): value is string => Boolean(value && /^\d
  * known gives null and is left out (never a
  * raw code on screen).
  */
-export type DetailTerm = "direction" | "swapKind" | "discipline";
+export type DetailTerm =
+  | "direction"
+  | "swapKind"
+  | "discipline"
+  | "countType"
+  | "voucherDirection"
+  | "freezeSource"
+  | "passwordMethod"
+  | "lockFactor"
+  | "scope"
+  | "roleChange";
 
 export interface DetailWords {
   days: (count: number, days: string) => string;
@@ -259,6 +269,38 @@ export interface DetailWords {
   employees: (count: number, value: string) => string;
   term: (group: DetailTerm, value: string) => string | null;
   withComment: string;
+  lines: (count: number, value: string) => string;
+  branches: (count: number, value: string) => string;
+  /*
+   * "Main warehouse → Khalda", as a sentence
+   * (an arrow would turn around in Arabic).
+   */
+  route: (from: string, to: string) => string;
+  /*
+   * "23 L left (reorder at 100)".
+   */
+  stock: (qty: string, level: string, unit: string) => string;
+  until: (when: string) => string;
+}
+
+/*
+ * Which word list a param's value belongs to,
+ * by type (a voucher's in / out is not a
+ * punch's check_in / check_out).
+ */
+function kindOf(type: string, p: Record<string, unknown>): [DetailTerm, unknown] | null {
+  if (type === "inventory.voucher_pending") return ["voucherDirection", p.direction];
+  if (type === "inventory.count_pending") return ["countType", p.count_type];
+  if (type === "inventory.warehouse_frozen") return ["freezeSource", p.source];
+  if (type === "security.password_changed") return ["passwordMethod", p.method];
+  if (type === "security.account_locked") return ["lockFactor", p.factor];
+  if (type === "security.role_assigned" || type === "security.role_revoked") return ["scope", p.scope_type];
+  if (type === "security.role_changed") return ["roleChange", p.change];
+  if (type.startsWith("swap.")) return ["swapKind", p.kind];
+  if (type.startsWith("discipline.")) return ["discipline", p.category];
+  if (p.direction !== undefined) return ["direction", p.direction];
+
+  return null;
 }
 
 type DetailSource = Pick<AppNotification, "type" | "params" | "entity" | "branch" | "actor" | "category">;
@@ -308,16 +350,22 @@ export function notificationDetailParts(n: DetailSource, locale: string, words: 
     text(p.item_name) ??
     text(p.role_name) ??
     text(p.document_type) ??
-    text(p.warehouse_name) ??
     text(p.number) ??
+    text(p.transfer_number) ??
     text(p.request_number) ??
     text(p.entry_number) ??
     text(p.voucher_number) ??
     text(p.count_number) ??
+    text(p.mapping_label) ??
+    text(p.warehouse_name) ??
     n.entity?.label ??
     null;
 
-  const periodParam = text(p.period);
+  /*
+   * A month label ("2026-10", a closed period)
+   * is written out below like a pay month.
+   */
+  const periodParam = text(p.period) ?? (isMonth(label) ? label : null);
 
   /*
    * A label that only repeats the pay month
@@ -326,30 +374,58 @@ export function notificationDetailParts(n: DetailSource, locale: string, words: 
    */
   if (label && !people.includes(label) && label !== periodParam) parts.push(label);
 
+  const voucherType = text(p.voucher_type_name);
+
+  if (voucherType) parts.push(voucherType);
+
   /*
    * What kind: punch in / out, cover /
-   * exchange, warning / deduction / bonus.
+   * exchange, warning / deduction / bonus, full
+   * or spot count…
    */
-  const directionValue = text(p.direction);
-  const kindValue = text(p.kind);
-  const disciplineValue = n.type.startsWith("discipline.") ? text(p.category) : null;
-
-  const kind =
-    (directionValue && words.term("direction", directionValue)) ||
-    (kindValue && n.type.startsWith("swap.") && words.term("swapKind", kindValue)) ||
-    (disciplineValue && words.term("discipline", disciplineValue)) ||
-    null;
+  const kindParam = kindOf(n.type, p);
+  const kindValue = kindParam ? text(kindParam[1]) : null;
+  // A role on some branches says how many ("3 branches", below) instead.
+  const onBranches = kindParam?.[0] === "scope" && kindValue === "branch" && Number(text(p.branch_count)) > 0;
+  const kind = kindParam && kindValue && !onBranches ? words.term(kindParam[0], kindValue) : null;
 
   if (kind) parts.push(kind);
 
+  /*
+   * Where: a transfer's route, or the
+   * warehouse.
+   */
+  const source = text(p.source_warehouse_name);
+  const destination = text(p.destination_warehouse_name);
+  const warehouse = text(p.warehouse_name);
+
+  if (source && destination) {
+    parts.push(words.route(source, destination));
+  } else if (warehouse && warehouse !== label) {
+    parts.push(warehouse);
+  }
+
+  /*
+   * Stock against its reorder level.
+   */
+  const qty = Number(text(p.current_qty));
+  const level = Number(text(p.reorder_level));
+
+  if (Number.isFinite(qty) && Number.isFinite(level) && text(p.current_qty) && text(p.reorder_level)) {
+    parts.push(words.stock(number(qty), number(level), text(p.uom_code) ?? ""));
+  }
+
   const day = (value: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${value.slice(0, 10)}T00:00:00Z`));
 
-  const from = text(p.from) ?? text(p.period_from);
-  const to = text(p.to) ?? text(p.period_to);
-  const single = text(p.date) ?? text(p.work_date) ?? text(p.shift_date) ?? text(p.expires_on) ?? text(p.ends_on);
+  const from = text(p.from) ?? text(p.period_from) ?? text(p.start_date);
+  const to = text(p.to) ?? text(p.period_to) ?? text(p.end_date);
+  const single = text(p.date) ?? text(p.work_date) ?? text(p.shift_date) ?? text(p.entry_date) ?? text(p.expires_on) ?? text(p.ends_on);
   const period = periodParam;
 
-  if (isDay(from) && isDay(to)) {
+  // A period that has a month says it as a month, not as its first and last day.
+  if (isMonth(period) && !text(p.from) && !text(p.period_from)) {
+    parts.push(new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${period}-01T00:00:00Z`)));
+  } else if (isDay(from) && isDay(to)) {
     parts.push(from.slice(0, 10) === to.slice(0, 10) ? day(from) : `${day(from)} – ${day(to)}`);
   } else if (isDay(single)) {
     parts.push(day(single));
@@ -394,7 +470,13 @@ export function notificationDetailParts(n: DetailSource, locale: string, words: 
     parts.push(words.duration(Math.floor(whole / 60), whole % 60, (value) => number(value)));
   }
 
-  const amount = text(p.amount) ?? text(p.net) ?? text(p.total_net);
+  const linesCount = Number(text(p.lines_count));
+
+  if (Number.isInteger(linesCount) && linesCount > 0) {
+    parts.push(words.lines(linesCount, number(linesCount)));
+  }
+
+  const amount = text(p.amount) ?? text(p.net) ?? text(p.total_net) ?? text(p.total);
 
   if (amount && !Number.isNaN(Number(amount))) {
     const currency = text(p.currency_code);
@@ -412,6 +494,36 @@ export function notificationDetailParts(n: DetailSource, locale: string, words: 
   const branchName = n.branch?.name ?? text(p.branch_name);
 
   if (branchName) parts.push(branchName);
+
+  const branchCount = Number(text(p.branch_count));
+
+  if (p.scope_type === "branch" && Number.isInteger(branchCount) && branchCount > 0) {
+    parts.push(words.branches(branchCount, number(branchCount)));
+  }
+
+  /*
+   * Security: the address it came from, the
+   * new user's email, how long it stays
+   * locked. (device_id and username are codes:
+   * never shown.)
+   */
+  const ip = text(p.ip_address);
+
+  if (ip) parts.push(ip);
+
+  const email = text(p.email);
+
+  if (email) parts.push(email);
+
+  const lockedUntil = text(p.locked_until);
+
+  if (lockedUntil && !Number.isNaN(Date.parse(lockedUntil))) {
+    parts.push(words.until(new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(lockedUntil))));
+  }
+
+  const description = text(p.description);
+
+  if (description) parts.push(description.length > 60 ? `${description.slice(0, 59)}…` : description);
 
   if (p.has_comment === true) parts.push(words.withComment);
 

@@ -26,6 +26,10 @@ import {
   type NotificationNavigate,
 } from "./notification-ui";
 
+import {
+  NotificationViewerProvider,
+} from "./notification-viewer";
+
 /*
  * ==========================================
  * THE BELL (every top bar)
@@ -41,9 +45,15 @@ import {
 export function NotificationBellButton({
   onNavigate = defaultNavigate,
   className,
+  viewerId,
 }: {
   onNavigate?: NotificationNavigate;
   className?: string;
+  /*
+   * The signed-in user (see
+   * NotificationViewerProvider).
+   */
+  viewerId?: string | null;
 }) {
   const {
     t,
@@ -100,7 +110,7 @@ export function NotificationBellButton({
     counts.data?.unread ?? 0;
 
   return (
-    <>
+    <NotificationViewerProvider viewerId={viewerId}>
       <NotificationBell
         count={unread}
         ringing={ringing}
@@ -117,6 +127,6 @@ export function NotificationBellButton({
         onOpenChange={setOpen}
         onNavigate={onNavigate}
       />
-    </>
+    </NotificationViewerProvider>
   );
 }

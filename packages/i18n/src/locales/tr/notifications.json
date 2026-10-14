@@ -165,6 +165,42 @@
       "written_warning": "Yazılı uyarı",
       "deduction": "Kesinti",
       "bonus": "Teşvik"
+    },
+    "lines_one": "1 kalem",
+    "lines_other": "{{value}} kalem",
+    "branches_one": "1 şube",
+    "branches_other": "{{value}} şube",
+    "route": "{{from}} → {{to}}",
+    "stock": "Kalan {{qty}} {{unit}} (sipariş seviyesi {{level}})",
+    "stockNoUnit": "Kalan {{qty}} (sipariş seviyesi {{level}})",
+    "until": "{{when}} tarihine kadar",
+    "countType": {
+      "full": "Tam sayım",
+      "spot": "Kısmi sayım"
+    },
+    "voucherDirection": {
+      "in": "Giriş",
+      "out": "Çıkış"
+    },
+    "freezeSource": {
+      "manual": "Elle donduruldu",
+      "stock_count": "Sayım için donduruldu"
+    },
+    "passwordMethod": {
+      "change": "Hesabınızdan değiştirildi",
+      "reset": "E-posta bağlantısıyla sıfırlandı"
+    },
+    "lockFactor": {
+      "password": "Çok fazla hatalı şifre",
+      "mfa": "Çok fazla hatalı doğrulama kodu"
+    },
+    "scope": {
+      "tenant": "Tüm restoran",
+      "branch": "Belirli şubeler"
+    },
+    "roleChange": {
+      "permissions": "Yetkiler değişti",
+      "parent": "Üst rol değişti"
     }
   },
   "categories": {
@@ -416,6 +452,12 @@
         "title": "Bir yevmiye kaydı onayınızı bekliyor",
         "group_one": "Bir yevmiye kaydı onayınızı bekliyor",
         "group_other": "{{count}} yevmiye kaydı onayınızı bekliyor"
+      },
+      "approved": {
+        "title": "Yevmiye kaydınız deftere işlendi"
+      },
+      "rejected": {
+        "title": "Yevmiye kaydınız reddedildi"
       }
     },
     "inventory": {
@@ -460,7 +502,9 @@
         "group_other": "{{count}} transfer talebi onayınızı bekliyor"
       },
       "shipped_to_me": {
-        "title": "Bir transfer şubenize doğru yolda"
+        "title": "Bir transfer şubenize doğru yolda",
+        "group_one": "Şubenize bir transfer yolda",
+        "group_other": "Şubenize {{count}} transfer yolda"
       },
       "received": {
         "title": "Transferiniz teslim alındı"
@@ -473,6 +517,12 @@
       },
       "reversed": {
         "title": "Bir transfer ters kayıtla iptal edildi"
+      },
+      "approved": {
+        "title": "Transfer talebiniz onaylandı"
+      },
+      "rejected": {
+        "title": "Transfer talebiniz reddedildi"
       }
     },
     "approvals": {

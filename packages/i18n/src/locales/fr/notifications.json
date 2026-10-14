@@ -165,6 +165,42 @@
       "written_warning": "Avertissement écrit",
       "deduction": "Retenue",
       "bonus": "Prime"
+    },
+    "lines_one": "1 ligne",
+    "lines_other": "{{value}} lignes",
+    "branches_one": "1 succursale",
+    "branches_other": "{{value}} succursales",
+    "route": "De {{from}} vers {{to}}",
+    "stock": "Reste {{qty}} {{unit}} (seuil de réapprovisionnement : {{level}})",
+    "stockNoUnit": "Reste {{qty}} (seuil de réapprovisionnement : {{level}})",
+    "until": "Jusqu’au {{when}}",
+    "countType": {
+      "full": "Inventaire complet",
+      "spot": "Inventaire tournant"
+    },
+    "voucherDirection": {
+      "in": "Entrée",
+      "out": "Sortie"
+    },
+    "freezeSource": {
+      "manual": "Gelé manuellement",
+      "stock_count": "Gelé pour un inventaire"
+    },
+    "passwordMethod": {
+      "change": "Modifié depuis votre compte",
+      "reset": "Réinitialisé par lien e-mail"
+    },
+    "lockFactor": {
+      "password": "Trop de mots de passe erronés",
+      "mfa": "Trop de codes de vérification erronés"
+    },
+    "scope": {
+      "tenant": "Tout le restaurant",
+      "branch": "Succursales précises"
+    },
+    "roleChange": {
+      "permissions": "Autorisations modifiées",
+      "parent": "Rôle parent modifié"
     }
   },
   "categories": {
@@ -416,6 +452,12 @@
         "title": "Une écriture comptable attend votre approbation",
         "group_one": "Une écriture comptable attend votre approbation",
         "group_other": "{{count}} écritures comptables attendent votre approbation"
+      },
+      "approved": {
+        "title": "Votre écriture comptable a été comptabilisée"
+      },
+      "rejected": {
+        "title": "Votre écriture comptable a été refusée"
       }
     },
     "inventory": {
@@ -460,7 +502,9 @@
         "group_other": "{{count}} demandes de transfert attendent votre approbation"
       },
       "shipped_to_me": {
-        "title": "Un transfert est en route vers votre établissement"
+        "title": "Un transfert est en route vers votre établissement",
+        "group_one": "Un transfert est en route vers votre succursale",
+        "group_other": "{{count}} transferts sont en route vers votre succursale"
       },
       "received": {
         "title": "Votre transfert a été réceptionné"
@@ -473,6 +517,12 @@
       },
       "reversed": {
         "title": "Un transfert a été annulé"
+      },
+      "approved": {
+        "title": "Votre demande de transfert a été approuvée"
+      },
+      "rejected": {
+        "title": "Votre demande de transfert a été refusée"
       }
     },
     "approvals": {

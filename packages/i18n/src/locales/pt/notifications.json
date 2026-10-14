@@ -165,6 +165,42 @@
       "written_warning": "Advertência escrita",
       "deduction": "Desconto",
       "bonus": "Incentivo"
+    },
+    "lines_one": "1 item",
+    "lines_other": "{{value}} itens",
+    "branches_one": "1 filial",
+    "branches_other": "{{value}} filiais",
+    "route": "De {{from}} para {{to}}",
+    "stock": "Restam {{qty}} {{unit}} (ponto de pedido: {{level}})",
+    "stockNoUnit": "Restam {{qty}} (ponto de pedido: {{level}})",
+    "until": "Até {{when}}",
+    "countType": {
+      "full": "Contagem completa",
+      "spot": "Contagem parcial"
+    },
+    "voucherDirection": {
+      "in": "Entrada",
+      "out": "Saída"
+    },
+    "freezeSource": {
+      "manual": "Congelado manualmente",
+      "stock_count": "Congelado para uma contagem"
+    },
+    "passwordMethod": {
+      "change": "Alterada na sua conta",
+      "reset": "Redefinida pelo link do e-mail"
+    },
+    "lockFactor": {
+      "password": "Muitas senhas incorretas",
+      "mfa": "Muitos códigos de verificação incorretos"
+    },
+    "scope": {
+      "tenant": "Todo o restaurante",
+      "branch": "Filiais específicas"
+    },
+    "roleChange": {
+      "permissions": "Permissões alteradas",
+      "parent": "Função superior alterada"
     }
   },
   "categories": {
@@ -416,6 +452,12 @@
         "title": "Um lançamento contábil aguarda sua aprovação",
         "group_one": "Um lançamento contábil aguarda sua aprovação",
         "group_other": "{{count}} lançamentos contábeis aguardam sua aprovação"
+      },
+      "approved": {
+        "title": "Seu lançamento contábil foi efetivado"
+      },
+      "rejected": {
+        "title": "Seu lançamento contábil foi recusado"
       }
     },
     "inventory": {
@@ -460,7 +502,9 @@
         "group_other": "{{count}} solicitações de transferência aguardam sua aprovação"
       },
       "shipped_to_me": {
-        "title": "Uma transferência está a caminho da sua filial"
+        "title": "Uma transferência está a caminho da sua filial",
+        "group_one": "Uma transferência está a caminho da sua filial",
+        "group_other": "{{count}} transferências estão a caminho da sua filial"
       },
       "received": {
         "title": "Sua transferência foi recebida"
@@ -473,6 +517,12 @@
       },
       "reversed": {
         "title": "Uma transferência foi estornada"
+      },
+      "approved": {
+        "title": "Sua solicitação de transferência foi aprovada"
+      },
+      "rejected": {
+        "title": "Sua solicitação de transferência foi recusada"
       }
     },
     "approvals": {

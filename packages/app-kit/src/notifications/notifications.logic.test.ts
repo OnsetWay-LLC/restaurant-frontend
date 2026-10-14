@@ -59,7 +59,19 @@ const dto = (extra: Partial<NotificationDto> = {}): NotificationDto => ({
 
 const n = (extra: Partial<NotificationDto> = {}): AppNotification => mapNotification(dto(extra));
 
-const TERMS: Record<string, string> = { "direction.check_in": "Punch in", "swapKind.cover": "Cover", "discipline.deduction": "Deduction" };
+const TERMS: Record<string, string> = {
+  "direction.check_in": "Punch in",
+  "swapKind.cover": "Cover",
+  "discipline.deduction": "Deduction",
+  "countType.full": "Full count",
+  "voucherDirection.in": "Stock in",
+  "freezeSource.stock_count": "Frozen for a count",
+  "passwordMethod.reset": "Reset by email",
+  "lockFactor.password": "Wrong passwords",
+  "scope.tenant": "Whole restaurant",
+  "scope.branch": "Specific branches",
+  "roleChange.permissions": "Permissions changed",
+};
 
 const WORDS: DetailWords = {
   days: (count, days) => (count === 1 ? `${days} day` : `${days} days`),
@@ -69,6 +81,11 @@ const WORDS: DetailWords = {
   employees: (_count, value) => `${value} employees`,
   term: (group, value) => TERMS[`${group}.${value}`] ?? null,
   withComment: "With a reply",
+  lines: (_count, value) => `${value} lines`,
+  branches: (_count, value) => `${value} branches`,
+  route: (from, to) => `From ${from} to ${to}`,
+  stock: (qty, level, unit) => `${qty} ${unit} left (reorder at ${level})`,
+  until: (when) => `Until ${when}`,
 };
 
 describe("mapping (contract N-1)", () => {
@@ -384,6 +401,124 @@ describe("where a notification opens", () => {
   });
 });
 
+describe("the details line (contract N-3)", () => {
+  const base = { branch: null, entity: null, actor: null } as const;
+
+  it("a stock count: number, kind, warehouse, lines", () => {
+    const count = n({ ...base, type: "inventory.count_pending", params: { count_number: "SC-0004", count_type: "full", warehouse_name: "Main", lines_count: 12 } });
+
+    expect(notificationDetails(count, "en", WORDS)).toBe("SC-0004 · Full count · Main · 12 lines");
+  });
+
+  it("a voucher: its in / out is not a punch direction", () => {
+    const voucher = n({
+      ...base,
+      type: "inventory.voucher_pending",
+      params: { voucher_number: "SV-00012", direction: "in", voucher_type_name: "Purchase", warehouse_name: "Main", lines_count: 3 },
+    });
+
+    expect(notificationDetails(voucher, "en", WORDS)).toBe("SV-00012 · Purchase · Stock in · Main · 3 lines");
+  });
+
+  it("an item low on stock, with its unit; codes stay hidden", () => {
+    const low = n({ ...base, type: "inventory.reorder_needed", category: "inventory", params: { item_name: "Olive oil", sku: "OIL-1", current_qty: "23.00", reorder_level: "100.00", uom_code: "L" } });
+
+    expect(notificationDetails(low, "en", WORDS)).toBe("Olive oil · 23 L left (reorder at 100)");
+
+    const frozen = n({ ...base, type: "inventory.warehouse_frozen", category: "inventory", params: { warehouse_name: "Main", warehouse_code: "WH-1", source: "stock_count", reason: "SC-0004" } });
+
+    expect(notificationDetails(frozen, "en", WORDS)).toBe("Main · Frozen for a count · Reason: SC-0004");
+  });
+
+  it("a transfer says where from and where to", () => {
+    const transfer = n({
+      ...base,
+      type: "transfer.rejected",
+      category: "transfers",
+      entity: { kind: "transfer", id: "t1", label: "TR-0009" },
+      params: { transfer_number: "TR-0009", source_warehouse_name: "Main", destination_warehouse_name: "Khalda", reason: "No stock" },
+    });
+
+    expect(notificationDetails(transfer, "en", WORDS)).toBe("TR-0009 · From Main to Khalda · Reason: No stock");
+  });
+
+  it("a journal entry and a closed period (written as its month)", () => {
+    const entry = n({ ...base, type: "journal_entry.pending", params: { entry_number: "JE-0101", entry_date: "2026-10-12", total: "1250.00", description: "Kitchen gas" } });
+
+    expect(notificationDetails(entry, "en", WORDS)).toBe("JE-0101 · Oct 12 · 1,250 · Kitchen gas");
+
+    const period = n({
+      ...base,
+      type: "accounting.period_closed",
+      category: "accounting",
+      entity: { kind: "accounting_period", id: "p1", label: "2026-10" },
+      params: { fiscal_year: 2026, period_number: 10, start_date: "2026-10-01", end_date: "2026-10-31" },
+    });
+
+    expect(notificationDetails(period, "en", WORDS)).toBe("October 2026");
+
+    const mapping = n({ ...base, type: "accounting.mapping_missing", category: "accounting", entity: { kind: "account_mapping", id: "inventory" }, params: { mapping_key: "inventory", mapping_label: "Inventory" } });
+
+    expect(notificationDetails(mapping, "en", WORDS)).toBe("Inventory");
+  });
+
+  it("security: the address, how a password changed, who got locked and until when", () => {
+    expect(notificationDetails(n({ ...base, type: "security.new_login", category: "security", params: { ip_address: "82.212.1.1", device_id: "dev-9" } }), "en", WORDS)).toBe("82.212.1.1");
+    expect(notificationDetails(n({ ...base, type: "security.password_changed", category: "security", params: { method: "reset" } }), "en", WORDS)).toBe("Reset by email");
+
+    const locked = n({
+      ...base,
+      type: "security.account_locked",
+      category: "security",
+      params: { username: "sara_nabil", full_name: "Sara Nabil", factor: "password", locked_until: "2026-10-14T12:30:00Z" },
+    });
+
+    expect(notificationDetails(locked, "en", WORDS)).toMatch(/^Sara Nabil · Wrong passwords · Until /);
+  });
+
+  it("a role: its name and where it applies", () => {
+    const tenant = n({ ...base, type: "security.role_assigned", category: "security", params: { role_name: "Cashier", role_code: "cashier", scope_type: "tenant" } });
+
+    expect(notificationDetails(tenant, "en", WORDS)).toBe("Cashier · Whole restaurant");
+
+    const some = n({ ...base, type: "security.role_assigned", category: "security", params: { role_name: "Cashier", scope_type: "branch", branch_count: 3 } });
+
+    expect(notificationDetails(some, "en", WORDS)).toBe("Cashier · 3 branches");
+
+    const changed = n({ ...base, type: "security.role_changed", category: "security", params: { role_name: "Cashier", change: "permissions" } });
+
+    expect(notificationDetails(changed, "en", WORDS)).toBe("Cashier · Permissions changed");
+
+    const created = n({ ...base, type: "security.user_created", category: "security", params: { username: "omar_h", full_name: "Omar Haddad", email: "omar@onsetway.test" } });
+
+    expect(notificationDetails(created, "en", WORDS)).toBe("Omar Haddad · omar@onsetway.test");
+  });
+});
+
+describe("where an N-3 notification opens", () => {
+  it("lists with nothing to open keep only the branch", () => {
+    expect(notificationHref(n({ type: "inventory.reorder_needed", entity: { kind: "reorder_alert", id: "ra1" } }))).toBe("/apps/restaurant/inventory/reorder-alerts?branch=b1");
+    expect(notificationHref(n({ type: "accounting.mapping_missing", branch: null, entity: { kind: "account_mapping", id: "inventory" } }))).toBe("/apps/restaurant/accounting/mappings");
+    expect(notificationHref(n({ type: "accounting.period_closed", branch: null, entity: { kind: "accounting_period", id: "p1" } }))).toBe("/apps/restaurant/accounting/periods");
+  });
+
+  it("transfers and entries open the item; several shipments open the goods in transit", () => {
+    expect(notificationHref(n({ type: "transfer.approved", entity: { kind: "transfer", id: "t1" } }))).toBe("/apps/restaurant/inventory/transfers/t1");
+    expect(notificationHref(n({ type: "journal_entry.rejected", entity: { kind: "journal_entry", id: "j1" } }))).toBe("/apps/restaurant/accounting/journal-entries/j1");
+    expect(notificationHref(n({ type: "transfer.shipped_to_me", entity: { kind: "transfer", id: "t2" } }))).toBe("/apps/restaurant/inventory/transfers/t2");
+    expect(notificationHref(n({ type: "transfer.shipped_to_me", group: { key: "k", count: 3 } }))).toBe("/apps/restaurant/inventory/transfers/in-transit?branch=b1");
+    expect(NOTIFICATION_CATALOG["transfer.shipped_to_me"].groups).toBe(true);
+  });
+
+  it("a locked account: my own security page for me, the user for the admins", () => {
+    const locked = n({ type: "security.account_locked", category: "security", entity: { kind: "user", id: "u7" } });
+
+    expect(notificationHref(locked, "u7")).toBe("/account/security");
+    expect(notificationHref(locked, "admin-1")).toBe("/apps/restaurant/security/users/u7");
+    expect(notificationHref(locked)).toBe("/apps/restaurant/security/users/u7");
+  });
+});
+
 describe("counts", () => {
   it("monthly sheets count from their param; others from the group", () => {
     expect(notificationCount(n({ type: "monthly_sheet.pending", params: { count: 3 } }))).toBe(3);
@@ -436,6 +571,13 @@ describe("every type speaks 9 languages", () => {
         direction: ["check_in", "check_out", "break_start", "break_end"],
         swapKind: ["cover", "exchange"],
         discipline: ["warning", "written_warning", "deduction", "bonus"],
+        countType: ["full", "spot"],
+        voucherDirection: ["in", "out"],
+        freezeSource: ["manual", "stock_count"],
+        passwordMethod: ["change", "reset"],
+        lockFactor: ["password", "mfa"],
+        scope: ["tenant", "branch"],
+        roleChange: ["permissions", "parent"],
       })) {
         for (const value of values) {
           expect(details[group]?.[value], `${lang} details.${group}.${value}`).toBeTruthy();

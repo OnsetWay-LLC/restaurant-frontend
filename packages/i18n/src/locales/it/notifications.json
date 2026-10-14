@@ -165,6 +165,42 @@
       "written_warning": "Richiamo scritto",
       "deduction": "Trattenuta",
       "bonus": "Incentivo"
+    },
+    "lines_one": "1 riga",
+    "lines_other": "{{value}} righe",
+    "branches_one": "1 sede",
+    "branches_other": "{{value}} sedi",
+    "route": "Da {{from}} a {{to}}",
+    "stock": "Restano {{qty}} {{unit}} (punto di riordino: {{level}})",
+    "stockNoUnit": "Restano {{qty}} (punto di riordino: {{level}})",
+    "until": "Fino al {{when}}",
+    "countType": {
+      "full": "Inventario completo",
+      "spot": "Inventario parziale"
+    },
+    "voucherDirection": {
+      "in": "Carico",
+      "out": "Scarico"
+    },
+    "freezeSource": {
+      "manual": "Congelato manualmente",
+      "stock_count": "Congelato per un inventario"
+    },
+    "passwordMethod": {
+      "change": "Cambiata dal tuo account",
+      "reset": "Reimpostata con il link via email"
+    },
+    "lockFactor": {
+      "password": "Troppe password errate",
+      "mfa": "Troppi codici di verifica errati"
+    },
+    "scope": {
+      "tenant": "Tutto il ristorante",
+      "branch": "Sedi specifiche"
+    },
+    "roleChange": {
+      "permissions": "Permessi modificati",
+      "parent": "Ruolo padre modificato"
     }
   },
   "categories": {
@@ -416,6 +452,12 @@
         "title": "Una registrazione contabile attende la tua approvazione",
         "group_one": "Una registrazione contabile attende la tua approvazione",
         "group_other": "{{count}} registrazioni contabili attendono la tua approvazione"
+      },
+      "approved": {
+        "title": "La tua registrazione contabile è stata contabilizzata"
+      },
+      "rejected": {
+        "title": "La tua registrazione contabile è stata rifiutata"
       }
     },
     "inventory": {
@@ -460,7 +502,9 @@
         "group_other": "{{count}} richieste di trasferimento attendono la tua approvazione"
       },
       "shipped_to_me": {
-        "title": "Un trasferimento è in arrivo alla tua filiale"
+        "title": "Un trasferimento è in arrivo alla tua filiale",
+        "group_one": "Un trasferimento è in viaggio verso la tua sede",
+        "group_other": "{{count}} trasferimenti sono in viaggio verso la tua sede"
       },
       "received": {
         "title": "Il tuo trasferimento è stato ricevuto"
@@ -473,6 +517,12 @@
       },
       "reversed": {
         "title": "Un trasferimento è stato stornato"
+      },
+      "approved": {
+        "title": "La tua richiesta di trasferimento è stata approvata"
+      },
+      "rejected": {
+        "title": "La tua richiesta di trasferimento è stata rifiutata"
       }
     },
     "approvals": {

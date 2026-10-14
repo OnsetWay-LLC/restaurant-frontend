@@ -165,6 +165,42 @@
       "written_warning": "Amonestación escrita",
       "deduction": "Descuento",
       "bonus": "Incentivo"
+    },
+    "lines_one": "1 línea",
+    "lines_other": "{{value}} líneas",
+    "branches_one": "1 sucursal",
+    "branches_other": "{{value}} sucursales",
+    "route": "De {{from}} a {{to}}",
+    "stock": "Quedan {{qty}} {{unit}} (punto de pedido: {{level}})",
+    "stockNoUnit": "Quedan {{qty}} (punto de pedido: {{level}})",
+    "until": "Hasta {{when}}",
+    "countType": {
+      "full": "Recuento completo",
+      "spot": "Recuento parcial"
+    },
+    "voucherDirection": {
+      "in": "Entrada",
+      "out": "Salida"
+    },
+    "freezeSource": {
+      "manual": "Congelado manualmente",
+      "stock_count": "Congelado por un recuento"
+    },
+    "passwordMethod": {
+      "change": "Cambiada desde tu cuenta",
+      "reset": "Restablecida con el enlace del correo"
+    },
+    "lockFactor": {
+      "password": "Demasiadas contraseñas incorrectas",
+      "mfa": "Demasiados códigos de verificación incorrectos"
+    },
+    "scope": {
+      "tenant": "Todo el restaurante",
+      "branch": "Sucursales concretas"
+    },
+    "roleChange": {
+      "permissions": "Cambiaron los permisos",
+      "parent": "Cambió el rol superior"
     }
   },
   "categories": {
@@ -416,6 +452,12 @@
         "title": "Un asiento contable espera tu aprobación",
         "group_one": "Un asiento contable espera tu aprobación",
         "group_other": "{{count}} asientos contables esperan tu aprobación"
+      },
+      "approved": {
+        "title": "Se contabilizó tu asiento contable"
+      },
+      "rejected": {
+        "title": "Se rechazó tu asiento contable"
       }
     },
     "inventory": {
@@ -460,7 +502,9 @@
         "group_other": "{{count}} solicitudes de traspaso esperan tu aprobación"
       },
       "shipped_to_me": {
-        "title": "Un traspaso va camino de tu sucursal"
+        "title": "Un traspaso va camino de tu sucursal",
+        "group_one": "Un traspaso va de camino a tu sucursal",
+        "group_other": "{{count}} traspasos van de camino a tu sucursal"
       },
       "received": {
         "title": "Tu traspaso fue recibido"
@@ -473,6 +517,12 @@
       },
       "reversed": {
         "title": "Se revirtió un traspaso"
+      },
+      "approved": {
+        "title": "Se aprobó tu solicitud de traspaso"
+      },
+      "rejected": {
+        "title": "Se rechazó tu solicitud de traspaso"
       }
     },
     "approvals": {

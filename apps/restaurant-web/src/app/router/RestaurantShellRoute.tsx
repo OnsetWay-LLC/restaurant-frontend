@@ -22,6 +22,7 @@ import {
 
 import {
   signOut,
+  useAuthSession,
 } from "@onsetway/auth";
 
 import {
@@ -383,6 +384,13 @@ export function RestaurantShellRoute() {
   const routerNavigate =
     useNavigate();
 
+  /*
+   * The signed-in user: a notification about
+   * them (their account locked) opens their own
+   * page, not the admin one.
+   */
+  const viewerId =
+    useAuthSession()?.user.id ?? null;
   const notifyNavigate =
     useMemo(
       () =>
@@ -475,6 +483,7 @@ export function RestaurantShellRoute() {
       notifications={
         <NotificationBellButton
           onNavigate={notifyNavigate}
+          viewerId={viewerId}
         />
       }
     />

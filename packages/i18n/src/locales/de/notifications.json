@@ -165,6 +165,42 @@
       "written_warning": "Schriftliche Abmahnung",
       "deduction": "Abzug",
       "bonus": "Prämie"
+    },
+    "lines_one": "1 Position",
+    "lines_other": "{{value}} Positionen",
+    "branches_one": "1 Filiale",
+    "branches_other": "{{value}} Filialen",
+    "route": "Von {{from}} nach {{to}}",
+    "stock": "Noch {{qty}} {{unit}} (Meldebestand {{level}})",
+    "stockNoUnit": "Noch {{qty}} (Meldebestand {{level}})",
+    "until": "Bis {{when}}",
+    "countType": {
+      "full": "Vollinventur",
+      "spot": "Stichprobe"
+    },
+    "voucherDirection": {
+      "in": "Zugang",
+      "out": "Abgang"
+    },
+    "freezeSource": {
+      "manual": "Manuell eingefroren",
+      "stock_count": "Wegen einer Inventur eingefroren"
+    },
+    "passwordMethod": {
+      "change": "In deinem Konto geändert",
+      "reset": "Per E-Mail-Link zurückgesetzt"
+    },
+    "lockFactor": {
+      "password": "Zu viele falsche Passwörter",
+      "mfa": "Zu viele falsche Bestätigungscodes"
+    },
+    "scope": {
+      "tenant": "Gesamtes Restaurant",
+      "branch": "Bestimmte Filialen"
+    },
+    "roleChange": {
+      "permissions": "Berechtigungen geändert",
+      "parent": "Übergeordnete Rolle geändert"
     }
   },
   "categories": {
@@ -416,6 +452,12 @@
         "title": "Eine Buchung wartet auf deine Genehmigung",
         "group_one": "Eine Buchung wartet auf deine Genehmigung",
         "group_other": "{{count}} Buchungen warten auf deine Genehmigung"
+      },
+      "approved": {
+        "title": "Deine Buchung wurde verbucht"
+      },
+      "rejected": {
+        "title": "Deine Buchung wurde abgelehnt"
       }
     },
     "inventory": {
@@ -460,7 +502,9 @@
         "group_other": "{{count}} Umlagerungsanfragen warten auf deine Genehmigung"
       },
       "shipped_to_me": {
-        "title": "Eine Umlagerung ist auf dem Weg zu deiner Filiale"
+        "title": "Eine Umlagerung ist auf dem Weg zu deiner Filiale",
+        "group_one": "Eine Umlagerung ist auf dem Weg zu deiner Filiale",
+        "group_other": "{{count}} Umlagerungen sind auf dem Weg zu deiner Filiale"
       },
       "received": {
         "title": "Deine Umlagerung wurde empfangen"
@@ -473,6 +517,12 @@
       },
       "reversed": {
         "title": "Eine Umlagerung wurde storniert"
+      },
+      "approved": {
+        "title": "Deine Umlagerungsanfrage wurde genehmigt"
+      },
+      "rejected": {
+        "title": "Deine Umlagerungsanfrage wurde abgelehnt"
       }
     },
     "approvals": {
