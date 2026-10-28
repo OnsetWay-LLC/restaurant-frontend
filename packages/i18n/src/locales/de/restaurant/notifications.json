@@ -1,0 +1,170 @@
+{
+  "settings": {
+    "title": "Benachrichtigungseinstellungen",
+    "description": "Wann Erinnerungen rausgehen und wie lange Benachrichtigungen bleiben.",
+    "scheduler": {
+      "title": "Automatische Erinnerungen",
+      "on": "An: Das System schickt Erinnerungen selbst zu den Zeiten unten.",
+      "off": "Aus: Es geht keine Erinnerung raus.",
+      "offTitle": "Alle automatischen Erinnerungen sind aus",
+      "offDescription": "Erinnerungen zu Schichten, Dokumenten, Chargen und Genehmigungen stoppen. Benachrichtigungen zu Anträgen und Entscheidungen kommen weiter an."
+    },
+    "runHour": {
+      "label": "Tägliche Laufzeit",
+      "hint": "Tägliche Erinnerungen (Dokumente, Verträge, Chargen, Perioden, Genehmigungsübersicht) gehen zu dieser Stunde raus, Restaurantzeit."
+    },
+    "groups": {
+      "attendance": {
+        "title": "Anwesenheit",
+        "description": "Erinnerungen zu Schichten und Stempeln."
+      },
+      "documents": {
+        "title": "Dokumente und Verträge",
+        "description": "Wie früh HR erfährt, was bald endet."
+      },
+      "work": {
+        "title": "Buchhaltung und Genehmigungen",
+        "description": "Perioden vor dem Abschluss und liegengebliebene Anfragen."
+      },
+      "retention": {
+        "title": "Aufbewahrung",
+        "description": "Ältere Benachrichtigungen werden danach gelöscht."
+      }
+    },
+    "fields": {
+      "shift_reminder_minutes": "Mitarbeitende vor der Schicht erinnern",
+      "absent_after_minutes": "Die Leitung informieren, wenn niemand gestempelt hat, nach",
+      "missing_checkout_minutes": "An fehlendes Gehen-Stempeln erinnern, nach Schichtende",
+      "document_expiry_days": "Vor Ablauf eines Dokuments",
+      "contract_ending_days": "Vor Vertragsende",
+      "probation_ending_days": "Vor Ende der Probezeit",
+      "period_closing_days": "Vor dem Abschluss einer Periode",
+      "overdue_approval_hours": "An Genehmigungen erinnern, die länger warten als",
+      "retention_read_days": "Gelesene Benachrichtigungen löschen nach",
+      "retention_all_days": "Alle Benachrichtigungen löschen nach",
+      "daily_run_hour": "Tägliche Laufzeit"
+    },
+    "units": {
+      "minutes": "Minuten",
+      "hours": "Stunden",
+      "days": "Tagen"
+    },
+    "range": "Von {{min}} bis {{max}} {{unit}}",
+    "zeroOff": "0 schaltet es aus",
+    "isOff": "Aus",
+    "batches": {
+      "title": "Erinnerungen zum Chargenablauf folgen den Lagereinstellungen.",
+      "link": "Lagereinstellungen öffnen"
+    },
+    "errors": {
+      "whole": "Gib eine ganze Zahl ein.",
+      "range": "Gib eine Zahl im erlaubten Bereich ein.",
+      "retention": "Muss mindestens so lang sein wie bei gelesenen Benachrichtigungen."
+    },
+    "saved": "Benachrichtigungseinstellungen gespeichert",
+    "discard": "Änderungen verwerfen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "updatedAt": "Zuletzt geändert {{when}}",
+    "neverUpdated": "Standardeinstellungen aktiv"
+  },
+  "jobs": {
+    "title": "Geplante Jobs",
+    "description": "Was von selbst läuft, wann es zuletzt lief und wie es ausging. „Jetzt ausführen“ schickt keine Erinnerung doppelt.",
+    "empty": "Noch keine Jobs.",
+    "names": {
+      "shift_starting": "Schicht beginnt bald",
+      "absent_today": "Heute abwesend",
+      "missing_checkout": "Fehlendes Gehen-Stempeln",
+      "documents_expiry": "Ablaufende Dokumente",
+      "contracts_ending": "Ende von Verträgen und Probezeit",
+      "batches_expiry": "Ablaufende Chargen",
+      "period_closing": "Periodenabschluss naht",
+      "overdue_digest": "Übersicht wartender Genehmigungen",
+      "retention": "Alte Benachrichtigungen löschen"
+    },
+    "unknown": "Anderer Job",
+    "frequency": {
+      "minute": "Jede Minute",
+      "daily": "Täglich"
+    },
+    "status": {
+      "ok": "Erfolgreich",
+      "error": "Fehlgeschlagen",
+      "running": "Läuft",
+      "never": "Noch nicht gelaufen"
+    },
+    "count_one": "1 Benachrichtigung gesendet",
+    "count_other": "{{count}} Benachrichtigungen gesendet",
+    "lastRun": "Zuletzt gelaufen {{when}}",
+    "neverRun": "Noch nicht gelaufen",
+    "run": "Jetzt ausführen",
+    "ran_one": "{{name}} ist gelaufen: 1 neue Benachrichtigung",
+    "ran_other": "{{name}} ist gelaufen: {{count}} neue Benachrichtigungen",
+    "failed": "{{name}} ist fehlgeschlagen"
+  },
+  "announcements": {
+    "title": "Ankündigungen",
+    "description": "Nachrichten der Leitung, die in der Glocke aller ankommen.",
+    "new": "Neue Ankündigung",
+    "showWithdrawn": "Zurückgezogene anzeigen",
+    "empty": {
+      "title": "Noch keine Ankündigungen",
+      "description": "Schreib eine, um alle, bestimmte Filialen oder Rollen auf einmal zu erreichen."
+    },
+    "sentBy": "{{name}} · {{when}}",
+    "active": "Aktiv",
+    "withdrawnOn": "Zurückgezogen {{when}}",
+    "recipients_one": "1 Person erreicht",
+    "recipients_other": "{{count}} Personen erreicht",
+    "withdraw": "Zurückziehen",
+    "withdrawTitle": "„{{title}}“ zurückziehen?",
+    "withdrawDescription_one": "Sie verschwindet aus der Glocke der Person, die sie erhalten hat. Das lässt sich nicht rückgängig machen.",
+    "withdrawDescription_other": "Sie verschwindet aus der Glocke der {{count}} Personen, die sie erhalten haben. Das lässt sich nicht rückgängig machen.",
+    "cancel": "Abbrechen",
+    "withdrawn": "Ankündigung zurückgezogen",
+    "sent_one": "Ankündigung an 1 Person gesendet",
+    "sent_other": "Ankündigung an {{count}} Personen gesendet",
+    "audience": {
+      "all": "Alle",
+      "allHint": "Alle aktiven Nutzer im Restaurant",
+      "branches": "Filialen",
+      "branchesHint": "Alle, die in den gewählten Filialen arbeiten",
+      "roles": "Rollen",
+      "rolesHint": "Alle mit den gewählten Rollen",
+      "branchesCount_one": "1 Filiale",
+      "branchesCount_other": "{{count}} Filialen",
+      "rolesCount_one": "1 Rolle",
+      "rolesCount_other": "{{count}} Rollen",
+      "andMore": "{{names}} und {{count}} weitere"
+    },
+    "form": {
+      "title": "Neue Ankündigung",
+      "description": "Sie erreicht sofort die Glocke aller, die du auswählst.",
+      "send": "Ankündigung senden",
+      "preview": "So sieht sie aus",
+      "previewTitle": "Hier steht dein Titel",
+      "previewBody": "Und hier die ersten Zeilen deines Textes."
+    },
+    "fields": {
+      "title": "Titel",
+      "titlePlaceholder": "z. B. Teambesprechung am Donnerstag",
+      "body": "Text",
+      "bodyPlaceholder": "Schreib, was alle wissen müssen…",
+      "audience": "Wer sie erhält",
+      "branches": "Filialen",
+      "allBranches": "Alle meine Filialen",
+      "roles": "Rollen",
+      "left_one": "Noch 1 Zeichen",
+      "left_other": "Noch {{count}} Zeichen"
+    },
+    "errors": {
+      "title": "Gib einen Titel ein.",
+      "titleMax": "Der Titel ist zu lang.",
+      "body": "Gib den Text ein.",
+      "bodyMax": "Der Text ist zu lang.",
+      "branches": "Wähle mindestens eine Filiale.",
+      "roles": "Wähle mindestens eine Rolle."
+    }
+  }
+}

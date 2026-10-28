@@ -1,4 +1,5 @@
 import {
+  Bug,
   FileQuestion,
   LockKeyhole,
   ServerCrash,
@@ -33,6 +34,7 @@ export type ErrorPageKind =
   | "noAppAccess"
   | "noApplications"
   | "serverError"
+  | "appError"
   | "serviceUnavailable"
   | "offline";
 
@@ -131,6 +133,18 @@ export const ERROR_PAGE_CATALOG: Record<
   serverError: {
     code: "500",
     icon: ServerCrash,
+    primaryAction: "tryAgain",
+    secondaryAction: "goHome",
+    showReference: true,
+  },
+
+  /*
+   * The page itself broke while drawing (not
+   * the server): no "500", same way out.
+   */
+  appError: {
+    code: null,
+    icon: Bug,
     primaryAction: "tryAgain",
     secondaryAction: "goHome",
     showReference: true,

@@ -13,6 +13,8 @@ import {
   listAllItems,
   listItems,
   updateItem,
+  listItemWarehouses,
+  deleteItem,
 } from "./items.api";
 
 import type {
@@ -35,6 +37,11 @@ export const itemsKeys = {
    * Under "stock": every movement changes it.
    */
   valuation: (itemId: string) => ["inventory", "stock", "valuation", itemId] as const,
+  /*
+   * Under "stock" too: every movement
+   * changes where it is.
+   */
+  warehouses: (itemId: string) => ["inventory", "stock", "item-warehouses", itemId] as const,
 };
 
 export function useItems(params: ItemListParams, enabled = true) {
@@ -124,6 +131,29 @@ export function useChangeCostingMethod(itemId: string) {
       Promise.all([
         queryClient.invalidateQueries({ queryKey: itemsKeys.all }),
         queryClient.invalidateQueries({ queryKey: itemsKeys.valuation(itemId) }),
+      ]),
+  });
+}
+/*
+ * Warehouses that hold this item (after-test
+ * §E1) — for issue / waste.
+ */
+export function useItemWarehouses(itemId: string, enabled = true) {
+  return useQuery({
+    queryKey: itemsKeys.warehouses(itemId),
+    queryFn: () => listItemWarehouses(itemId),
+    enabled: enabled && Boolean(itemId),
+  });
+}
+
+export function useDeleteItem() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => deleteItem(id),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: itemsKeys.all }),
       ]),
   });
 }

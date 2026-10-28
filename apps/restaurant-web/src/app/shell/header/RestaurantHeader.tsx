@@ -165,7 +165,8 @@ export function RestaurantHeader({
           w-full
           min-w-0
           items-center
-          gap-3
+          gap-2
+          xl:gap-3
         "
       >
         {/* Mobile sidebar button */}
@@ -225,9 +226,10 @@ export function RestaurantHeader({
           className="
             hidden
             items-center
-            gap-3
+            gap-2
 
             lg:flex
+            xl:gap-3
           "
         >
           {/* Branch */}

@@ -610,6 +610,7 @@ export function VouchersListPage() {
             ? "error"
             : "ready"
       }
+      error={query.error}
       onRetry={() => {
         void query.refetch();
       }}

@@ -2,6 +2,10 @@ import {
   getApiClient,
 } from "@onsetway/api-client";
 
+import type {
+  DeleteResultDto,
+} from "@onsetway/app-kit";
+
 import {
   mapDepartment,
 } from "./department-logic";
@@ -47,4 +51,15 @@ export async function updateDepartment(departmentId: string, body: UpdateDepartm
   const { data } = await getApiClient().patch<DepartmentDto>(`/org/departments/${departmentId}`, body);
 
   return mapDepartment(data);
+}
+
+/*
+ * DELETE (after-test contract §A): never used
+ * → { deleted }; has history → { archived }.
+ * org.department.manage — sub-departments / job titles → 409 DEPARTMENT_IN_USE
+ */
+export async function deleteDepartment(id: string): Promise<DeleteResultDto> {
+  const { data } = await getApiClient().delete<DeleteResultDto>(`/org/departments/${id}`);
+
+  return data ?? {};
 }

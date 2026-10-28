@@ -6,6 +6,7 @@ import {
 } from "react";
 
 import {
+  ArrowLeftRight,
   ArrowRight,
   Banknote,
   Info,
@@ -35,6 +36,7 @@ import {
 
 import {
   Combobox,
+  type ComboboxOption,
   FormField,
   InfoBanner,
   Input,
@@ -126,7 +128,24 @@ import {
 
 import {
   useItem,
+  useItemWarehouses,
 } from "../../items/items.queries";
+
+import {
+  NoLinksBanner,
+} from "../../supply-links/components/NoLinksBanner";
+
+import {
+  useSupplierWarehouses,
+} from "../../supply-links/link-pickers";
+
+import {
+  supplierAccessOf,
+} from "../../supply-links/supply-links-logic";
+
+import {
+  useSupplyLinks,
+} from "../../supply-links/supply-links.queries";
 
 import {
   checkQtyForUnit,
@@ -527,6 +546,16 @@ function MovementForm({
           "supplierId",
         SUPPLIER_INACTIVE:
           "supplierId",
+        SUPPLIER_ARCHIVED:
+          "supplierId",
+        /*
+         * After-test §D: this supplier may
+         * not deliver to this warehouse.
+         */
+        SUPPLY_LINK_REQUIRED:
+          "warehouseId",
+        WAREHOUSE_ARCHIVED:
+          "warehouseId",
       },
     });
 
@@ -549,6 +578,141 @@ function MovementForm({
       values.itemId
       ? pickedItem
       : null;
+
+  /*
+   * ---------- which warehouses (after-test §D9 / §E1) ----------
+   *
+   * - receive from a supplier: only where
+   *   that supplier may deliver
+   * - issue / waste: only where the item is,
+   *   with how much
+   */
+  /*
+   * Opened from a warehouse's page: that
+   * warehouse stays (it is never narrowed
+   * away or cleared). What it may receive
+   * from comes from ITS supplier links:
+   * none → it only gets goods by transfer.
+   */
+  const lockedWarehouseId =
+    defaults.warehouseId ?? "";
+
+  const lockedLinksQuery =
+    useSupplyLinks(
+      {
+        warehouseId: lockedWarehouseId,
+        sourceType: "supplier",
+      },
+      Boolean(lockedWarehouseId) &&
+        values.type === "receive",
+    );
+
+  const lockedAccess =
+    lockedWarehouseId && lockedLinksQuery.data
+      ? supplierAccessOf(
+          lockedLinksQuery.data.filter(
+            (link) =>
+              link.target.id ===
+              lockedWarehouseId,
+          ),
+        )
+      : null;
+
+  /*
+   * No supplier may deliver here: a receipt
+   * can only be opening stock.
+   */
+  useEffect(() => {
+    if (
+      lockedAccess === "none" &&
+      form.getValues("source") === "supplier"
+    ) {
+      form.setValue("source", "opening");
+      form.setValue("supplierId", "");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lockedAccess]);
+
+  const fromSupplier =
+    values.type === "receive" &&
+    values.source === "supplier" &&
+    !lockedWarehouseId;
+
+  const supplierWarehouses =
+    useSupplierWarehouses(
+      fromSupplier
+        ? values.supplierId
+        : "",
+      values.warehouseId,
+    );
+
+  const takesOut =
+    values.type === "issue" ||
+    values.type === "waste";
+
+  const stockedQuery =
+    useItemWarehouses(
+      values.itemId,
+      takesOut &&
+        !lockedWarehouseId,
+    );
+
+  const stockedOptions =
+    takesOut && values.itemId && stockedQuery.data
+      ? stockedQuery.data.map((row) => ({
+          value: row.warehouseId,
+          label: row.frozen
+            ? t("movements.form.frozenOption", {
+                name: row.name,
+              })
+            : row.name,
+          description: [
+            row.branchName,
+            item
+              ? t("supplyLinks.picker.onHand", {
+                  qty: lookups.qtyWithUnit(
+                    row.qtyOnHand,
+                    item.baseUomId,
+                  ),
+                })
+              : null,
+          ]
+            .filter(Boolean)
+            .join(" · "),
+          disabled: row.frozen,
+        }))
+      : null;
+
+  /*
+   * A warehouse that no longer fits (other
+   * supplier / item) is cleared.
+   */
+  useEffect(() => {
+    const current =
+      form.getValues("warehouseId");
+
+    if (!current || lockedWarehouseId) {
+      return;
+    }
+
+    if (
+      fromSupplier &&
+      values.supplierId &&
+      supplierWarehouses.options.length > 0 &&
+      !supplierWarehouses.allows(current)
+    ) {
+      form.setValue("warehouseId", "");
+    }
+
+    if (
+      takesOut &&
+      stockedQuery.data &&
+      !stockedQuery.data.some((row) => row.warehouseId === current)
+    ) {
+      form.setValue("warehouseId", "");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [values.supplierId, supplierWarehouses.options, stockedQuery.data]);
 
   /*
    * ---------- units of this item ----------
@@ -1113,6 +1277,9 @@ function MovementForm({
                 <p className="type-label font-medium text-fg">
                   {t("movements.form.source.label")}
                 </p>
+                <p className="type-caption text-fg-secondary">
+                  {t("movements.form.source.explainer")}
+                </p>
                 <SelectableCardGroup
                   aria-label={t(
                     "movements.form.source.label",
@@ -1130,7 +1297,8 @@ function MovementForm({
                     {
                       value: "supplier",
                       disabled:
-                        !canViewSuppliers,
+                        !canViewSuppliers ||
+                        lockedAccess === "none",
                       title: (
                         <span className="inline-flex items-center gap-2">
                           <Truck
@@ -1168,6 +1336,46 @@ function MovementForm({
               </div>
             )}
           />
+
+          {lockedAccess === "none" && (
+            <InfoBanner
+              tone="info"
+              icon={<ArrowLeftRight />}
+              title={t(
+                "movements.form.source.noSupplierLinks",
+                {
+                  name: lookups.warehouseName(
+                    lockedWarehouseId,
+                  ),
+                },
+              )}
+              action={
+                <Link
+                  to={`/inventory/transfers/new?to=${lockedWarehouseId}`}
+                  className="whitespace-nowrap type-body-sm font-semibold text-brand-primary hover:underline"
+                >
+                  {t(
+                    "movements.form.source.requestTransfer",
+                  )}
+                </Link>
+              }
+            />
+          )}
+
+          {lockedAccess &&
+            typeof lockedAccess === "object" &&
+            values.source === "supplier" && (
+              <p className="type-caption text-fg-secondary">
+                {t(
+                  "movements.form.source.allowedSuppliers",
+                  {
+                    names: lockedAccess.suppliers
+                      .map((supplier) => supplier.name)
+                      .join("، "),
+                  },
+                )}
+              </p>
+            )}
 
           {values.source === "supplier" &&
             canViewSuppliers && (
@@ -1319,6 +1527,27 @@ function MovementForm({
             )}
           >
             <WarehouseCombobox
+              options={
+                fromSupplier
+                  ? supplierWarehouses.options
+                  : (stockedOptions ?? undefined)
+              }
+              disabled={
+                fromSupplier &&
+                !values.supplierId
+              }
+              isLoading={
+                supplierWarehouses.isLoading ||
+                (takesOut &&
+                  Boolean(values.itemId) &&
+                  stockedQuery.isPending)
+              }
+              placeholder={
+                fromSupplier &&
+                !values.supplierId
+                  ? t("supplyLinks.picker.supplierFirst")
+                  : undefined
+              }
               value={field.value}
               onChange={(next) => {
                 field.onChange(next);
@@ -1338,6 +1567,26 @@ function MovementForm({
           </FormField>
         )}
       />
+
+      {fromSupplier &&
+        supplierWarehouses.isEmpty && (
+          <NoLinksBanner
+            title={t(
+              "supplyLinks.picker.noSupplierTargets",
+            )}
+            description={t(
+              "supplyLinks.picker.noSupplierTargetsHint",
+            )}
+          />
+        )}
+
+      {takesOut &&
+        stockedQuery.data &&
+        stockedQuery.data.length === 0 && (
+          <p className="type-body-sm text-warning">
+            {t("supplyLinks.picker.notStocked")}
+          </p>
+        )}
 
       {/* Shelf (v1.5 §1.5) */}
       {canViewWarehouses &&
@@ -1830,11 +2079,24 @@ function WarehouseCombobox({
   onChange,
   onBlur,
   lookups,
+  options,
+  disabled,
+  isLoading,
+  placeholder,
 }: {
   value: string;
   onChange: (value: string) => void;
   onBlur: () => void;
   lookups: ReturnType<typeof useInventoryLookups>;
+
+  /*
+   * Narrowed list (supply links, where the
+   * item is). Default: every warehouse.
+   */
+  options?: ComboboxOption[];
+  disabled?: boolean;
+  isLoading?: boolean;
+  placeholder?: string;
 }) {
   const {
     t,
@@ -1849,7 +2111,10 @@ function WarehouseCombobox({
       value={value}
       onValueChange={onChange}
       onBlur={onBlur}
-      options={lookups.pickableWarehouses.map(
+      disabled={disabled}
+      isLoading={isLoading}
+      loadingLabel={t("supplyLinks.picker.loading")}
+      options={options ?? lookups.pickableWarehouses.map(
         (option) => ({
           value: option.id,
           label:
@@ -1871,9 +2136,12 @@ function WarehouseCombobox({
             "frozen",
         }),
       )}
-      placeholder={t(
-        "movements.form.warehousePlaceholder",
-      )}
+      placeholder={
+        placeholder ??
+        t(
+          "movements.form.warehousePlaceholder",
+        )
+      }
       emptyLabel={t(
         "common.noMatches",
       )}

@@ -100,6 +100,12 @@ export interface ComboboxProps {
   "aria-describedby"?: string;
 
   className?: string;
+
+  /*
+   * Extra classes for the open list (e.g. a
+   * wider list under a narrow field).
+   */
+  listClassName?: string;
 }
 
 /*
@@ -182,6 +188,7 @@ export function Combobox({
   "aria-label": ariaLabel,
   "aria-describedby": ariaDescribedBy,
   className,
+  listClassName,
 }: ComboboxProps) {
   const isRemote = onQueryChange !== undefined;
 
@@ -385,22 +392,10 @@ export function Combobox({
           id={listId}
           role="listbox"
           aria-label={ariaLabel}
-          className="
-            absolute
-            inset-x-0
-            top-full
-            z-50
-            mt-1.5
-            max-h-64
-            overflow-y-auto
-            rounded-input
-            border
-            border-border
-            bg-surface
-            p-1
-            text-fg
-            shadow-lg
-          "
+          className={cn(
+            "absolute inset-x-0 top-full z-50 mt-1.5 max-h-64 overflow-y-auto rounded-input border border-border bg-surface p-1 text-fg shadow-lg",
+            listClassName,
+          )}
           /*
            * Keep focus in the input while
            * clicking an option.

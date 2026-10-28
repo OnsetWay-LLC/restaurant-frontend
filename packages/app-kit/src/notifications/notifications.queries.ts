@@ -1,4 +1,9 @@
 import {
+  useEffect,
+  useSyncExternalStore,
+} from "react";
+
+import {
   useInfiniteQuery,
   useMutation,
   useQuery,
@@ -18,6 +23,12 @@ import {
   type NotificationAction,
 } from "./notifications.api";
 
+import {
+  isNotificationStreamLive,
+  startNotificationStream,
+  subscribeNotificationStream,
+} from "./notifications.stream";
+
 import type {
   NotificationFilters,
   NotificationPreferences,
@@ -25,11 +36,34 @@ import type {
 } from "./notifications.types";
 
 /*
- * Until live updates (N-4): the bell asks
- * every minute, and again when the user comes
- * back to the tab.
+ * When the live connection (N-4) is down: the
+ * bell asks every minute, and again when the
+ * user comes back to the tab.
  */
 export const COUNTS_REFRESH_MS = 60_000;
+
+/*
+ * Is the live connection up? (The polling
+ * stops while it is.)
+ */
+export function useNotificationStreamLive(): boolean {
+  return useSyncExternalStore(subscribeNotificationStream, isNotificationStreamLive, () => false);
+}
+
+/*
+ * Opens the tab's live connection while the
+ * component is shown (the bell does it; one
+ * connection however many ask).
+ */
+export function useNotificationStream(enabled = true) {
+  const client = useQueryClient();
+
+  useEffect(() => {
+    if (!enabled) return undefined;
+
+    return startNotificationStream(client);
+  }, [client, enabled]);
+}
 
 export const notificationKeys = {
   all: ["notifications"] as const,
@@ -39,14 +73,16 @@ export const notificationKeys = {
 };
 
 export function useNotificationCounts(enabled = true) {
+  const live = useNotificationStreamLive();
+
   return useQuery({
     queryKey: notificationKeys.counts,
     queryFn: getNotificationCounts,
     enabled,
-    staleTime: 15_000,
-    refetchInterval: COUNTS_REFRESH_MS,
+    staleTime: live ? Infinity : 15_000,
+    refetchInterval: live ? false : COUNTS_REFRESH_MS,
     refetchIntervalInBackground: false,
-    refetchOnWindowFocus: true,
+    refetchOnWindowFocus: !live,
   });
 }
 

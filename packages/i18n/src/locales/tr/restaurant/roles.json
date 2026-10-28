@@ -60,8 +60,8 @@
   },
   "notices": {
     "system": {
-      "title": "Sistem rolü — yalnızca görüntüleme",
-      "description": "Sistem rolleri her restoranla gelir ve burada değiştirilemez. Kendi sürümünüz için \"Benzer rol oluştur\"u kullanın."
+      "title": "Sistem rolü — salt okunur",
+      "description": "Sistem rolleri her restoranla gelir; değiştirilemez ve silinemez. Düzenleyebileceğiniz kendi sürümünüz için «Benzer rol oluştur»u kullanın."
     },
     "readOnly": "Bu rolü görebilirsiniz ama değiştiremezsiniz.",
     "noApp": {
@@ -94,7 +94,7 @@
   "access": {
     "title": "Uygulama erişimi",
     "description": "Bu role sahip olanlar hangi uygulamaları açabilir?",
-    "note": "Uygulama açmak da diğerleri gibi bir izindir (app.restaurant.access, app.pos.access, app.kds.access)."
+    "note": "Bir uygulamayı açmak da bir izindir: rolle birlikte kaydedilir ve bir sonraki girişte geçerli olur."
   },
   "permissions": {
     "title": "İzinler",
@@ -104,8 +104,11 @@
     "advanced": "Gelişmiş",
     "advancedHint": "\"Yasak\" seçeneğini de aç (diğer tüm rollerin önüne geçer)",
     "noResults": "Aramanızla eşleşen izin yok.",
-    "tenantOnlyNote": "Bu yetkiler yalnızca rol tüm restoran için verildiğinde çalışır. Bir şubeye verildiğinde hiçbir şey açmaz; muhasebe merkezden yürütülür.",
-    "selfServiceNote": "Hesabına bağlı her çalışan, hiçbir yetki gerekmeden kendisi için giriş-çıkış yapar ve düzeltme, izin, kısa izin, vardiya değişimi ve avans talep eder. Buradaki «Ekle» yetkileri yalnızca başka bir çalışan adına talepte bulunmak içindir."
+    "tenantOnlyNote": "Bu yetkiler yalnızca rol tüm restoran için verildiğinde çalışır. Bir şubede verildiğinde hiçbir şey açmaz — bu veriler tüm şubelerce ortak kullanılır ve merkezden yönetilir.",
+    "selfServiceNote": "Hesabına bağlı her çalışan, hiçbir yetki gerekmeden kendisi için giriş-çıkış yapar ve düzeltme, izin, kısa izin, vardiya değişimi ve avans talep eder. Buradaki «Ekle» yetkileri yalnızca başka bir çalışan adına talepte bulunmak içindir.",
+    "tenantOnlyRow": "Yalnızca tüm restoran için: {{actions}}",
+    "viewAutoAdded": "“Görüntüle” de açıldı — bu satırdaki diğer işlemler buna ihtiyaç duyar.",
+    "viewRemovedActions": "Bu satırdaki diğer işlemler de kapatıldı, çünkü “Görüntüle” gerektirirler."
   },
   "parent": {
     "title": "Üst rol",
@@ -120,5 +123,116 @@
     "saved": "Artık {{name}} rolünden devralıyor",
     "removed": "Üst rol kaldırıldı",
     "signOutNote": "Üst rolü değiştirmek erişimi değiştirir: bu role sahip olanların yeniden giriş yapması istenir."
+  },
+  "systemRoles": {
+    "OWNER": {
+      "name": "Sahip",
+      "description": "Restorana ve tüm şubelere tam erişim."
+    },
+    "SYSTEM_ADMIN": {
+      "name": "Sistem yöneticisi",
+      "description": "Kullanıcıları, rolleri ve sistem ayarlarını yönetir."
+    },
+    "GENERAL_MANAGER": {
+      "name": "Genel müdür",
+      "description": "Tüm şubelerde operasyonları yönetir."
+    },
+    "BRANCH_MANAGER": {
+      "name": "Şube müdürü",
+      "description": "Bir şubeyi yönetir: personel, devam, stok ve onaylar."
+    },
+    "SHIFT_SUPERVISOR": {
+      "name": "Vardiya amiri",
+      "description": "Şubedeki vardiyayı ve ekibi takip eder."
+    },
+    "HR_MANAGER": {
+      "name": "İK müdürü",
+      "description": "Tüm şubelerde çalışanları, bordroyu ve izinleri yönetir."
+    },
+    "HR_OFFICER": {
+      "name": "İK uzmanı",
+      "description": "Kendi şubesinde günlük İK işlerini yürütür."
+    },
+    "PAYROLL_OFFICER": {
+      "name": "Bordro uzmanı",
+      "description": "Maaşları hesaplar ve bordroları hazırlar."
+    },
+    "FINANCE_MANAGER": {
+      "name": "Finans müdürü",
+      "description": "Muhasebeyi yönetir; kayıtları ve dönemleri onaylar."
+    },
+    "ACCOUNTANT": {
+      "name": "Muhasebeci",
+      "description": "Yevmiye kayıtlarını girer ve hesapları takip eder."
+    },
+    "AUDITOR": {
+      "name": "Denetçi",
+      "description": "Kayıtları ve raporları değiştirmeden görüntüler."
+    },
+    "INVENTORY_MANAGER": {
+      "name": "Envanter müdürü",
+      "description": "Tüm şubelerde ürünleri, depoları ve transferleri yönetir."
+    },
+    "PURCHASING_OFFICER": {
+      "name": "Satın alma uzmanı",
+      "description": "Tedarikçileri ve satın almaları yönetir."
+    },
+    "STOREKEEPER": {
+      "name": "Depo sorumlusu",
+      "description": "Şubesinin depolarında mal kabul eder, çıkış yapar ve sayar."
+    },
+    "KITCHEN_MANAGER": {
+      "name": "Mutfak müdürü",
+      "description": "Şubede mutfağı, tarifleri ve hazırlığı yönetir."
+    },
+    "CHEF": {
+      "name": "Şef",
+      "description": "Tariflere göre yemekleri hazırlar."
+    },
+    "KITCHEN": {
+      "name": "Mutfak",
+      "description": "Siparişleri mutfak ekranında görür ve günceller."
+    },
+    "CASHIER": {
+      "name": "Kasiyer",
+      "description": "Satış noktasında satış yapar ve ödeme alır."
+    },
+    "WAITER": {
+      "name": "Garson",
+      "description": "Masalarda sipariş alır."
+    },
+    "DRIVER": {
+      "name": "Sürücü",
+      "description": "Paket siparişleri teslim eder."
+    },
+    "EMPLOYEE": {
+      "name": "Çalışan",
+      "description": "Yalnızca self servis: giriş-çıkış, talepler ve bordro pusulaları."
+    }
+  },
+  "clone": {
+    "defaultName": "{{name}} kopyası",
+    "title": "«{{name}}» gibi bir rol oluştur",
+    "description": "Yeni rol aynı izinler ve aynı üst rol ile başlar. Sonra değiştirebilirsiniz.",
+    "willCopy_one": "«{{source}}» rolünden 1 izin alır.",
+    "willCopy_other": "«{{source}}» rolünden {{count}} izin alır.",
+    "willInherit": "Ayrıca aslı gibi «{{parent}}» rolünden miras alır.",
+    "submit": "Rolü oluştur",
+    "created": "«{{name}}», «{{source}}» izinleriyle oluşturuldu."
+  },
+  "edit": {
+    "button": "Ayrıntıları düzenle",
+    "title": "«{{name}}» düzenle",
+    "description": "Ad, açıklama ve iki adımlı doğrulama. İzinler kendi sekmelerinden değiştirilir.",
+    "submit": "Kaydet",
+    "saved": "«{{name}}» kaydedildi.",
+    "noChanges": "Hiçbir şey değişmedi."
+  },
+  "remove": {
+    "button": "Rolü sil",
+    "description": "Bu role sahip olanlar verdiği yetkileri kaybeder. Daha önce atandıysa silinmek yerine arşivlenir."
+  },
+  "assign": {
+    "suggested": "Bu rol için önerilen"
   }
 }

@@ -35,16 +35,29 @@ export function isLockedNow(user: Pick<UserDetail, "lockedUntil">, now = new Dat
 
 /*
  * Which status changes make sense from the
- * current status (FR-SEC-001: terminate is a
- * soft delete; a terminated account stays).
+ * current status. Ending an account is now
+ * "Delete" (DELETE /security/users/:id — the
+ * server terminates it when it has history),
+ * see canDeleteUser.
  */
 export function availableStatusActions(status: UserStatus): UserStatusAction[] {
   switch (status) {
     case "active":
-      return ["suspend", "terminate"];
+      return ["suspend"];
     case "suspended":
-      return ["reactivate", "terminate"];
+      return ["reactivate"];
     case "terminated":
       return [];
   }
+}
+
+/*
+ * Delete shows for anyone but yourself, until
+ * the account is already ended.
+ */
+export function canDeleteUser(
+  user: { id: string; status: UserStatus },
+  myId: string | null | undefined,
+): boolean {
+  return user.status !== "terminated" && user.id !== myId;
 }

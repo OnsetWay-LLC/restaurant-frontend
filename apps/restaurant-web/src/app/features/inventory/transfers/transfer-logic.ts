@@ -23,6 +23,8 @@ import type {
   InTransitRowDto,
   RejectionReason,
   ReturnRequestDto,
+  SourceStockDto,
+  SourceStockItem,
   ShipmentDto,
   Transfer,
   TransferDto,
@@ -289,6 +291,67 @@ export function transferActions(
     writeOff: status === "in_transit" && inTransit && can.writeOff,
     finalize: status === "received" && can.finalize,
     reverse: status === "closed" && can.reverse,
+  };
+}
+
+/*
+ * ==========================================
+ * WHAT'S LEFT TO DO
+ * ==========================================
+ *
+ * in_transit, nothing left to receive, but
+ * some stock still in transit (rejected on
+ * receipt, §4.7: "stays in transit until
+ * returned or written off") → return it to
+ * the sender or write it off; then the
+ * server moves it to "received" by itself.
+ * received → close it (finalize).
+ */
+export type TransferNextStep =
+  | {
+      kind: "resolve";
+      lines: {
+        lineId: string;
+        itemName: string;
+        baseUomId: string;
+        qty: string;
+        reason: RejectionReason | null;
+      }[];
+      canReturn: boolean;
+      canWriteOff: boolean;
+    }
+  | { kind: "finalize"; canFinalize: boolean };
+
+export function transferNextStep(
+  transfer: Pick<Transfer, "status" | "lines">,
+  actions: Pick<TransferActions, "returnStock" | "writeOff" | "finalize">,
+): TransferNextStep | null {
+  if (transfer.status === "received") {
+    return { kind: "finalize", canFinalize: actions.finalize };
+  }
+
+  if (transfer.status !== "in_transit") {
+    return null;
+  }
+
+  const awaiting = transfer.lines.some((line) => positive(line.awaitingReceiptQty));
+  const left = transfer.lines.filter((line) => positive(line.inTransitQty));
+
+  if (awaiting || left.length === 0) {
+    return null;
+  }
+
+  return {
+    kind: "resolve",
+    lines: left.map((line) => ({
+      lineId: line.id,
+      itemName: line.itemName,
+      baseUomId: line.baseUomId,
+      qty: line.inTransitQty,
+      reason: positive(line.rejectedPendingQty) ? line.rejectionReason : null,
+    })),
+    canReturn: actions.returnStock,
+    canWriteOff: actions.writeOff,
   };
 }
 
@@ -568,6 +631,7 @@ export const shipmentFormSchema = z.object({
   vehicleNo: z.string().max(50, "movements.form.errors.tooLong"),
   driverName: z.string().max(100, "movements.form.errors.tooLong"),
   driverPhone: z.string().max(30, "movements.form.errors.tooLong"),
+  /* After-test §B: checked in ShipmentFields (international format). */
   trackingRef: z.string().max(100, "movements.form.errors.tooLong"),
 
   /*
@@ -840,11 +904,17 @@ export function toGoodsReceiptRequest(values: readonly ReceiptLineValues[], note
  *
  * Both take stock that is still in transit
  * (qty ≤ in_transit_qty).
+ *
+ * A return never names a shelf: the one who
+ * sends it back doesn't choose a shelf in
+ * someone else's warehouse — the server puts
+ * it back where the line came from (§4.7, no
+ * to_location_id), and the sending warehouse
+ * moves it if it wants.
  */
 export interface InTransitLineValues {
   lineId: string;
   qty: string;
-  toLocationId: string;
   varianceType: VarianceType | "";
   notes: string;
 }
@@ -860,7 +930,6 @@ export function inTransitDefaults(lines: readonly TransferLine[], mode: "return"
        * back; start there.
        */
       qty: mode === "return" && positive(line.rejectedPendingQty) ? String(Number(line.rejectedPendingQty)) : "",
-      toLocationId: "",
       varianceType: "",
       notes: "",
     }));
@@ -914,7 +983,6 @@ export function toReturnRequest(values: readonly InTransitLineValues[], reason: 
       .map((value) => ({
         line_id: value.lineId,
         qty: readOrZero(value.qty) ?? 0,
-        ...(value.toLocationId ? { to_location_id: value.toLocationId } : {}),
       })),
   };
 
@@ -960,4 +1028,300 @@ export function toTemplateRequest(name: string, values: TransferFormValues): Cre
   }
 
   return body;
+}
+
+/*
+ * ==========================================
+ * WHAT PEOPLE WANT TO DO (after-test §D)
+ * ==========================================
+ *
+ * - "request": goods FOR my warehouse —
+ *   pick "To" (mine) first; "From" lists the
+ *   warehouses linked to send there
+ *   (GET …/sources). The sender approves and
+ *   ships; I receive.
+ * - "send": goods FROM my warehouse
+ *   (distribute, or return to a main one) —
+ *   pick "From" first; "To" follows its links
+ *   (GET …/targets).
+ *
+ * Default: a branch user (all their
+ * warehouses belong to a branch) usually
+ * requests; a whole-restaurant user sends.
+ * A saved draft opens as "send"; ?to=… as
+ * "request".
+ */
+export type TransferIntent = "request" | "send";
+
+export function transferIntentDefault({
+  editing,
+  sourceIsMine = true,
+  presetTo,
+  warehouses,
+}: {
+  editing: boolean;
+
+  /*
+   * Editing: the sending warehouse is one of
+   * mine → I'm sending; otherwise I asked for
+   * it.
+   */
+  sourceIsMine?: boolean;
+  presetTo: string;
+  warehouses: readonly { branchId: string | null }[];
+}): TransferIntent {
+  if (editing) {
+    return sourceIsMine ? "send" : "request";
+  }
+
+  if (presetTo) {
+    return "request";
+  }
+
+  return warehouses.length > 0 && warehouses.every((warehouse) => Boolean(warehouse.branchId))
+    ? "request"
+    : "send";
+}
+
+/*
+ * Branch warehouse → main warehouse.
+ */
+export function isReturnRoute(
+  sourceType: "parent" | "child" | null | undefined,
+  destinationType: "parent" | "child" | null | undefined,
+): boolean {
+  return sourceType === "child" && destinationType === "parent";
+}
+
+/*
+ * ==========================================
+ * WHERE A LINE'S GOODS COME FROM
+ * ==========================================
+ *
+ * "Request" (for my warehouse): items from
+ * GET /transfers/source-stock, never a shelf
+ * or batch — the sender's issue takes them
+ * (nearest expiry first).
+ *
+ * "Send" (from my warehouse): items, shelves
+ * and batches from GET
+ * /inventory/location-balances of my
+ * warehouse — the shelf is required, and the
+ * batch too when there are batches on it.
+ */
+export function mapSourceStock(dto: SourceStockDto): SourceStockItem {
+  return {
+    id: dto.item_id,
+    sku: dto.sku,
+    name: dto.name,
+    baseUomId: dto.base_uom_id,
+    baseUomCode: dto.base_uom_code,
+    baseUomName: dto.base_uom_name,
+    qtyAvailable: dto.qty_available,
+  };
+}
+
+/*
+ * One row of GET /inventory/location-balances
+ * (item + shelf + batch).
+ */
+export interface ShelfStockRow {
+  locationId: string | null;
+  locationCode: string | null;
+  locationName: string | null;
+  itemId: string;
+  itemSku: string | null;
+  itemName: string;
+  batchId: string | null;
+  batchNo: string | null;
+  expiryDate: string | null;
+  qtyOnHand: string;
+}
+
+export interface StockedItem {
+  id: string;
+  name: string;
+  sku: string | null;
+  qty: number;
+}
+
+export interface LineShelf {
+  id: string;
+  code: string;
+  name: string;
+  qty: number;
+}
+
+export interface LineBatch {
+  id: string;
+  batchNo: string;
+  expiryDate: string | null;
+  qty: number;
+}
+
+const positiveQty = (value: string) => {
+  const qty = Number(value);
+
+  return Number.isFinite(qty) && qty > 0 ? qty : 0;
+};
+
+/*
+ * Items with stock in the warehouse, by name.
+ */
+export function stockedItems(rows: readonly ShelfStockRow[], locale = "en"): StockedItem[] {
+  const byItem = new Map<string, StockedItem>();
+
+  for (const row of rows) {
+    const qty = positiveQty(row.qtyOnHand);
+
+    if (qty === 0) {
+      continue;
+    }
+
+    const current = byItem.get(row.itemId);
+
+    if (current) {
+      current.qty += qty;
+    } else {
+      byItem.set(row.itemId, { id: row.itemId, name: row.itemName, sku: row.itemSku, qty });
+    }
+  }
+
+  return [...byItem.values()].sort((a, b) => a.name.localeCompare(b.name, locale));
+}
+
+/*
+ * The shelves holding the item (and how much
+ * isn't on any shelf).
+ */
+export function shelvesForItem(
+  rows: readonly ShelfStockRow[],
+  itemId: string,
+  locale = "en",
+): { shelves: LineShelf[]; unassignedQty: number } {
+  const byShelf = new Map<string, LineShelf>();
+  let unassignedQty = 0;
+
+  for (const row of rows) {
+    const qty = positiveQty(row.qtyOnHand);
+
+    if (row.itemId !== itemId || qty === 0) {
+      continue;
+    }
+
+    if (!row.locationId) {
+      unassignedQty += qty;
+      continue;
+    }
+
+    const current = byShelf.get(row.locationId);
+
+    if (current) {
+      current.qty += qty;
+    } else {
+      byShelf.set(row.locationId, {
+        id: row.locationId,
+        code: row.locationCode ?? "",
+        name: row.locationName ?? "",
+        qty,
+      });
+    }
+  }
+
+  return {
+    shelves: [...byShelf.values()].sort((a, b) => a.code.localeCompare(b.code, locale)),
+    unassignedQty,
+  };
+}
+
+/*
+ * The item's batches on one shelf (null = not
+ * on a shelf), nearest expiry first.
+ */
+export function batchesOnShelf(
+  rows: readonly ShelfStockRow[],
+  itemId: string,
+  locationId: string | null,
+): LineBatch[] {
+  const byBatch = new Map<string, LineBatch>();
+
+  for (const row of rows) {
+    const qty = positiveQty(row.qtyOnHand);
+
+    if (row.itemId !== itemId || !row.batchId || qty === 0 || (row.locationId ?? null) !== locationId) {
+      continue;
+    }
+
+    const current = byBatch.get(row.batchId);
+
+    if (current) {
+      current.qty += qty;
+    } else {
+      byBatch.set(row.batchId, {
+        id: row.batchId,
+        batchNo: row.batchNo ?? "",
+        expiryDate: row.expiryDate,
+        qty,
+      });
+    }
+  }
+
+  return [...byBatch.values()].sort((a, b) =>
+    (a.expiryDate ?? "9999-12-31").localeCompare(b.expiryDate ?? "9999-12-31"),
+  );
+}
+
+/*
+ * "Send": what's missing on a line. The shelf
+ * is needed when the item is on any shelf;
+ * the batch when the chosen shelf holds
+ * batches.
+ */
+export function lineSourceProblems(
+  rows: readonly ShelfStockRow[],
+  line: { itemId: string; fromLocationId: string; batchId: string },
+): { shelf: boolean; batch: boolean } {
+  if (!line.itemId) {
+    return { shelf: false, batch: false };
+  }
+
+  const { shelves } = shelvesForItem(rows, line.itemId);
+  const shelfNeeded = shelves.length > 0;
+
+  if (shelfNeeded && !shelves.some((shelf) => shelf.id === line.fromLocationId)) {
+    return { shelf: true, batch: false };
+  }
+
+  const batches = batchesOnShelf(rows, line.itemId, shelfNeeded ? line.fromLocationId : null);
+
+  return {
+    shelf: false,
+    batch: batches.length > 0 && !batches.some((batch) => batch.id === line.batchId),
+  };
+}
+
+/*
+ * "Request": a line never names a shelf or
+ * batch.
+ */
+export function withoutLineSources(values: TransferFormValues): TransferFormValues {
+  return {
+    ...values,
+    lines: values.lines.map((line) => ({ ...line, fromLocationId: "", batchId: "" })),
+  };
+}
+
+/*
+ * The quantity in the base unit is more than
+ * is available.
+ */
+export function exceedsAvailable(qtyInput: string, factorToBase: number, available: string): boolean {
+  const qty = readQtyInput(qtyInput);
+  const limit = Number(available);
+
+  if (qty === null || !Number.isFinite(limit)) {
+    return false;
+  }
+
+  return qty * factorToBase > limit + 1e-9;
 }

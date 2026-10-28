@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  batchesOnShelf,
+  exceedsAvailable,
+  lineSourceProblems,
+  mapSourceStock,
+  shelvesForItem,
+  stockedItems,
+  withoutLineSources,
+  type ShelfStockRow,
   inTransitDefaults,
   isOverdue,
   issueDefaults,
@@ -18,8 +26,11 @@ import {
   toShipmentRequest,
   toTemplateRequest,
   toVarianceRequest,
+  isReturnRoute,
   transferActions,
   transferFormSchema,
+  transferIntentDefault,
+  transferNextStep,
   transferToForm,
   validateInTransit,
   validateIssue,
@@ -184,6 +195,46 @@ describe("transfers (v1.5 §4)", () => {
     expect(transferActions(partly, { ...all, receive: false }, "x").receive).toBe(false);
   });
 
+  it("says what is left: rejected stock to return / write off, then close", () => {
+    const can = { returnStock: true, writeOff: false, finalize: true };
+    const step = (over: Partial<TransferDto>, perms = can) => transferNextStep(mapTransfer(transferDto(over)), perms);
+
+    // still something to receive → no banner
+    expect(
+      step({ status: "in_transit", lines: [lineDto({ issued_qty: "2", in_transit_qty: "2", awaiting_receipt_qty: "2" })] }),
+    ).toBeNull();
+
+    // received 1, rejected 1 (expired) → return or write off
+    const rejected = step({
+      status: "in_transit",
+      lines: [
+        lineDto({
+          issued_qty: "2",
+          received_qty: "1",
+          rejected_qty: "1",
+          rejection_reason: "expired",
+          in_transit_qty: "1",
+          rejected_pending_qty: "1",
+          awaiting_receipt_qty: "0",
+        }),
+      ],
+    });
+
+    expect(rejected).toMatchObject({ kind: "resolve", canReturn: true, canWriteOff: false });
+    expect(rejected?.kind === "resolve" && rejected.lines.map((line) => [line.qty, line.reason])).toEqual([["1", "expired"]]);
+
+    // no rights → still explained, without buttons
+    expect(
+      step(
+        { status: "in_transit", lines: [lineDto({ in_transit_qty: "1", rejected_pending_qty: "1", awaiting_receipt_qty: "0" })] },
+        { returnStock: false, writeOff: false, finalize: false },
+      ),
+    ).toMatchObject({ kind: "resolve", canReturn: false, canWriteOff: false });
+
+    expect(step({ status: "received" })).toEqual({ kind: "finalize", canFinalize: true });
+    expect(step({ status: "closed" })).toBeNull();
+  });
+
   it("late: in transit for more than 24 h or past the expected arrival", () => {
     const now = Date.parse("2026-10-07T12:00:00.000Z");
     const base = mapTransfer(transferDto({ status: "in_transit", issued_at: "2026-10-07T08:00:00.000Z" }));
@@ -322,17 +373,17 @@ describe("transfers (v1.5 §4)", () => {
 
     expect(inTransitDefaults(lines, "return")[0]?.qty).toBe("2");
     expect(inTransitDefaults(lines, "writeOff")[0]?.qty).toBe("");
-    expect(validateInTransit(lines, [{ lineId: "l1", qty: "3", toLocationId: "", varianceType: "", notes: "" }], "return")).toEqual({
+    expect(validateInTransit(lines, [{ lineId: "l1", qty: "3", varianceType: "", notes: "" }], "return")).toEqual({
       l1: "transfers.inTransit.moreThanInTransit",
     });
-    expect(validateInTransit(lines, [{ lineId: "l1", qty: "1", toLocationId: "", varianceType: "", notes: "" }], "writeOff")).toEqual({
+    expect(validateInTransit(lines, [{ lineId: "l1", qty: "1", varianceType: "", notes: "" }], "writeOff")).toEqual({
       l1: "transfers.writeOff.typeRequired",
     });
-    expect(toReturnRequest([{ lineId: "l1", qty: "2", toLocationId: "", varianceType: "", notes: "" }], " broken ")).toEqual({
+    expect(toReturnRequest([{ lineId: "l1", qty: "2", varianceType: "", notes: "" }], " broken ")).toEqual({
       lines: [{ line_id: "l1", qty: 2 }],
       reason: "broken",
     });
-    expect(toVarianceRequest([{ lineId: "l1", qty: "1", toLocationId: "", varianceType: "lost", notes: "x" }])).toEqual({
+    expect(toVarianceRequest([{ lineId: "l1", qty: "1", varianceType: "lost", notes: "x" }])).toEqual({
       lines: [{ line_id: "l1", qty: 1, variance_type: "lost", notes: "x" }],
     });
   });
@@ -353,5 +404,112 @@ describe("transfers (v1.5 §4)", () => {
       destination_warehouse_id: "w2",
       lines: [{ item_id: "oil", qty: 2, uom_id: "l" }],
     });
+  });
+});
+
+describe("request / send (after-test §D)", () => {
+  it("a branch user requests goods; a whole-restaurant user sends", () => {
+    expect(transferIntentDefault({ editing: false, presetTo: "", warehouses: [{ branchId: "b1" }] })).toBe("request");
+    expect(
+      transferIntentDefault({ editing: false, presetTo: "", warehouses: [{ branchId: null }, { branchId: "b1" }] }),
+    ).toBe("send");
+  });
+
+  it("?to= means request; a saved draft opens by whose warehouse sends", () => {
+    expect(transferIntentDefault({ editing: false, presetTo: "wh-kh", warehouses: [] })).toBe("request");
+    expect(transferIntentDefault({ editing: true, presetTo: "", warehouses: [{ branchId: "b1" }] })).toBe("send");
+    expect(
+      transferIntentDefault({ editing: true, sourceIsMine: false, presetTo: "", warehouses: [{ branchId: "b1" }] }),
+    ).toBe("request");
+  });
+
+  it("branch → main is a return", () => {
+    expect(isReturnRoute("child", "parent")).toBe(true);
+    expect(isReturnRoute("parent", "child")).toBe(false);
+    expect(isReturnRoute(undefined, "parent")).toBe(false);
+  });
+});
+
+describe("where a line's goods come from (source-stock contract)", () => {
+  const row = (over: Partial<ShelfStockRow>): ShelfStockRow => ({
+    locationId: "a01",
+    locationCode: "A-01",
+    locationName: "Dry",
+    itemId: "coffee",
+    itemSku: "COF",
+    itemName: "Turkish coffee",
+    batchId: null,
+    batchNo: null,
+    expiryDate: null,
+    qtyOnHand: "0",
+    ...over,
+  });
+
+  const rows = [
+    row({ batchId: "b2", batchNo: "B-2", expiryDate: "2027-03-01", qtyOnHand: "4" }),
+    row({ batchId: "b1", batchNo: "B-1", expiryDate: "2026-12-01", qtyOnHand: "6" }),
+    row({ locationId: "b02", locationCode: "B-02", locationName: "Back", qtyOnHand: "3" }),
+    row({ itemId: "oil", itemName: "Oil", itemSku: "OIL", locationId: null, locationCode: null, locationName: null, qtyOnHand: "5" }),
+    row({ itemId: "salt", itemName: "Salt", qtyOnHand: "0" }),
+  ];
+
+  it("maps source-stock rows", () => {
+    expect(
+      mapSourceStock({
+        item_id: "coffee",
+        sku: "COF",
+        name: "Turkish coffee",
+        base_uom_id: "kg",
+        base_uom_code: "KG",
+        base_uom_name: "Kilogram",
+        qty_available: "10.0000",
+      }),
+    ).toEqual({
+      id: "coffee",
+      sku: "COF",
+      name: "Turkish coffee",
+      baseUomId: "kg",
+      baseUomCode: "KG",
+      baseUomName: "Kilogram",
+      qtyAvailable: "10.0000",
+    });
+  });
+
+  it("lists items on hand, shelves and batches (nearest expiry first)", () => {
+    expect(stockedItems(rows).map((item) => [item.id, item.qty])).toEqual([
+      ["oil", 5],
+      ["coffee", 13],
+    ]);
+    expect(shelvesForItem(rows, "coffee").shelves.map((shelf) => [shelf.code, shelf.qty])).toEqual([
+      ["A-01", 10],
+      ["B-02", 3],
+    ]);
+    expect(shelvesForItem(rows, "oil")).toEqual({ shelves: [], unassignedQty: 5 });
+    expect(batchesOnShelf(rows, "coffee", "a01").map((batch) => batch.id)).toEqual(["b1", "b2"]);
+    expect(batchesOnShelf(rows, "coffee", "b02")).toEqual([]);
+  });
+
+  it("sending needs the shelf, and the batch when the shelf has batches", () => {
+    expect(lineSourceProblems(rows, { itemId: "coffee", fromLocationId: "", batchId: "" })).toEqual({ shelf: true, batch: false });
+    expect(lineSourceProblems(rows, { itemId: "coffee", fromLocationId: "a01", batchId: "" })).toEqual({ shelf: false, batch: true });
+    expect(lineSourceProblems(rows, { itemId: "coffee", fromLocationId: "a01", batchId: "b1" })).toEqual({ shelf: false, batch: false });
+    expect(lineSourceProblems(rows, { itemId: "coffee", fromLocationId: "b02", batchId: "" })).toEqual({ shelf: false, batch: false });
+    expect(lineSourceProblems(rows, { itemId: "oil", fromLocationId: "", batchId: "" })).toEqual({ shelf: false, batch: false });
+  });
+
+  it("requesting never sends a shelf or batch", () => {
+    const form = withoutLineSources({
+      ...newTransferForm({ sourceWarehouseId: "main", destinationWarehouseId: "kh" }),
+      lines: [{ ...newTransferLine(), itemId: "coffee", qty: "2", uomId: "kg", fromLocationId: "a01", batchId: "b1" }],
+    });
+
+    expect(toCreateTransferRequest(form).lines).toEqual([{ item_id: "coffee", qty: 2, uom_id: "kg" }]);
+  });
+
+  it("warns above what is available, in the base unit", () => {
+    expect(exceedsAvailable("12", 1, "10.0000")).toBe(true);
+    expect(exceedsAvailable("10", 1, "10.0000")).toBe(false);
+    expect(exceedsAvailable("2", 6, "10")).toBe(true);
+    expect(exceedsAvailable("", 1, "10")).toBe(false);
   });
 });

@@ -200,8 +200,17 @@
     },
     "roleChange": {
       "permissions": "Permissions changed",
-      "parent": "Parent role changed"
-    }
+      "parent": "Parent role changed",
+      "details": "Name or description changed",
+      "deleted": "Role deleted"
+    },
+    "today": "Today",
+    "daysLeft_one": "In 1 day",
+    "daysLeft_other": "In {{value}} days",
+    "daysAgo_one": "1 day ago",
+    "daysAgo_other": "{{value}} days ago",
+    "waiting_one": "Oldest waiting 1 hour",
+    "waiting_other": "Oldest waiting {{value}} hours"
   },
   "categories": {
     "approvals": {
@@ -430,7 +439,9 @@
         "title": "You didn't punch out"
       },
       "absent_today": {
-        "title": "An employee hasn't shown up today"
+        "title": "An employee hasn't shown up today",
+        "group_one": "An employee hasn't shown up today",
+        "group_other": "{{count}} employees haven't shown up today"
       }
     },
     "overtime": {
@@ -527,7 +538,9 @@
     },
     "approvals": {
       "overdue_digest": {
-        "title": "Requests have been waiting for you for over two days"
+        "title": "Requests are waiting for your decision",
+        "group_one": "A request has been waiting for your decision",
+        "group_other": "{{count}} requests have been waiting for your decision"
       }
     },
     "documents": {
@@ -605,5 +618,9 @@
         "title": "New announcement from the management"
       }
     }
+  },
+  "announcement": {
+    "from": "From {{name}} · {{when}}",
+    "close": "Close"
   }
 }

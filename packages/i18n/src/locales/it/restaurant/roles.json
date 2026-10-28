@@ -60,8 +60,8 @@
   },
   "notices": {
     "system": {
-      "title": "Ruolo di sistema: sola lettura",
-      "description": "I ruoli di sistema sono inclusi in ogni ristorante e non si possono modificare qui. Usa \"Crea un ruolo simile\" per una tua versione."
+      "title": "Ruolo di sistema — sola lettura",
+      "description": "I ruoli di sistema sono inclusi in ogni ristorante e non si possono modificare né eliminare. Usa «Crea un ruolo simile» per avere la tua versione modificabile."
     },
     "readOnly": "Puoi vedere questo ruolo ma non modificarlo.",
     "noApp": {
@@ -94,7 +94,7 @@
   "access": {
     "title": "Accesso alle app",
     "description": "Quali app possono aprire le persone con questo ruolo?",
-    "note": "Aprire un'app è un permesso come gli altri (app.restaurant.access, app.pos.access, app.kds.access)."
+    "note": "Aprire un'app è un permesso come gli altri: viene salvato con il ruolo e vale dal prossimo accesso."
   },
   "permissions": {
     "title": "Permessi",
@@ -104,8 +104,11 @@
     "advanced": "Avanzate",
     "advancedHint": "Consenti anche \"Negato\" (prevale su ogni altro ruolo)",
     "noResults": "Nessun permesso corrisponde alla ricerca.",
-    "tenantOnlyNote": "Questi permessi funzionano solo se il ruolo è assegnato per tutto il ristorante. Assegnato a una filiale non apre nulla: la contabilità si gestisce in sede.",
-    "selfServiceNote": "Ogni dipendente collegato al proprio account timbra e chiede correzioni, ferie, permessi brevi, cambi turno e anticipi per sé, senza alcun permesso. I permessi «Aggiungere» qui servono solo per fare richieste a nome di un altro dipendente."
+    "tenantOnlyNote": "Queste autorizzazioni funzionano solo se il ruolo è assegnato per l'intero ristorante. Assegnate su una sede non aprono nulla: questi dati sono condivisi da tutte le sedi e gestiti dalla sede centrale.",
+    "selfServiceNote": "Ogni dipendente collegato al proprio account timbra e chiede correzioni, ferie, permessi brevi, cambi turno e anticipi per sé, senza alcun permesso. I permessi «Aggiungere» qui servono solo per fare richieste a nome di un altro dipendente.",
+    "tenantOnlyRow": "Solo per l'intero ristorante: {{actions}}",
+    "viewAutoAdded": "È stato attivato anche «Visualizza»: le altre azioni di questa riga ne hanno bisogno.",
+    "viewRemovedActions": "Sono state disattivate anche le altre azioni di questa riga, perché richiedono «Visualizza»."
   },
   "parent": {
     "title": "Ruolo padre",
@@ -120,5 +123,116 @@
     "saved": "Ora eredita da {{name}}",
     "removed": "Ruolo padre rimosso",
     "signOutNote": "Cambiare il ruolo padre cambia gli accessi: chi ha questo ruolo dovrà accedere di nuovo."
+  },
+  "systemRoles": {
+    "OWNER": {
+      "name": "Proprietario",
+      "description": "Accesso completo al ristorante e a tutte le filiali."
+    },
+    "SYSTEM_ADMIN": {
+      "name": "Amministratore di sistema",
+      "description": "Gestisce utenti, ruoli e impostazioni di sistema."
+    },
+    "GENERAL_MANAGER": {
+      "name": "Direttore generale",
+      "description": "Gestisce le attività in tutte le filiali."
+    },
+    "BRANCH_MANAGER": {
+      "name": "Responsabile di filiale",
+      "description": "Gestisce una filiale: personale, presenze, magazzino e approvazioni."
+    },
+    "SHIFT_SUPERVISOR": {
+      "name": "Capoturno",
+      "description": "Segue il turno e la squadra della filiale."
+    },
+    "HR_MANAGER": {
+      "name": "Responsabile HR",
+      "description": "Gestisce dipendenti, paghe e ferie in tutte le filiali."
+    },
+    "HR_OFFICER": {
+      "name": "Addetto HR",
+      "description": "Si occupa delle attività HR quotidiane nella sua filiale."
+    },
+    "PAYROLL_OFFICER": {
+      "name": "Addetto paghe",
+      "description": "Calcola gli stipendi e prepara le elaborazioni paghe."
+    },
+    "FINANCE_MANAGER": {
+      "name": "Responsabile finanziario",
+      "description": "Gestisce la contabilità e approva scritture e periodi."
+    },
+    "ACCOUNTANT": {
+      "name": "Contabile",
+      "description": "Registra le scritture e segue i conti."
+    },
+    "AUDITOR": {
+      "name": "Revisore",
+      "description": "Consulta registri e report senza modificarli."
+    },
+    "INVENTORY_MANAGER": {
+      "name": "Responsabile magazzino",
+      "description": "Gestisce articoli, magazzini e trasferimenti in tutte le filiali."
+    },
+    "PURCHASING_OFFICER": {
+      "name": "Addetto acquisti",
+      "description": "Gestisce fornitori e acquisti."
+    },
+    "STOREKEEPER": {
+      "name": "Magazziniere",
+      "description": "Riceve, scarica e conta la merce nei magazzini della sua filiale."
+    },
+    "KITCHEN_MANAGER": {
+      "name": "Responsabile di cucina",
+      "description": "Gestisce cucina, ricette e preparazioni nella filiale."
+    },
+    "CHEF": {
+      "name": "Chef",
+      "description": "Prepara i piatti seguendo le ricette."
+    },
+    "KITCHEN": {
+      "name": "Cucina",
+      "description": "Vede gli ordini sullo schermo di cucina e li aggiorna."
+    },
+    "CASHIER": {
+      "name": "Cassiere",
+      "description": "Vende e incassa alla cassa."
+    },
+    "WAITER": {
+      "name": "Cameriere",
+      "description": "Prende gli ordini ai tavoli."
+    },
+    "DRIVER": {
+      "name": "Autista",
+      "description": "Consegna gli ordini a domicilio."
+    },
+    "EMPLOYEE": {
+      "name": "Dipendente",
+      "description": "Solo self-service: timbrature, richieste e cedolini."
+    }
+  },
+  "clone": {
+    "defaultName": "Copia di {{name}}",
+    "title": "Crea un ruolo come «{{name}}»",
+    "description": "Il nuovo ruolo parte con gli stessi permessi e lo stesso ruolo padre. Puoi modificarli dopo.",
+    "willCopy_one": "Prende 1 permesso da «{{source}}».",
+    "willCopy_other": "Prende {{count}} permessi da «{{source}}».",
+    "willInherit": "Eredita anche da «{{parent}}», come l'originale.",
+    "submit": "Crea il ruolo",
+    "created": "«{{name}}» è stato creato con i permessi di «{{source}}»."
+  },
+  "edit": {
+    "button": "Modifica dettagli",
+    "title": "Modifica «{{name}}»",
+    "description": "Nome, descrizione e verifica in due passaggi. I permessi si modificano nelle loro schede.",
+    "submit": "Salva",
+    "saved": "«{{name}}» è stato salvato.",
+    "noChanges": "Non è cambiato nulla."
+  },
+  "remove": {
+    "button": "Elimina ruolo",
+    "description": "Chi ha questo ruolo perde ciò che gli dava. Se è già stato assegnato, viene archiviato invece che eliminato."
+  },
+  "assign": {
+    "suggested": "Consigliato per questo ruolo"
   }
 }

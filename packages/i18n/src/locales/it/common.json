@@ -69,7 +69,10 @@
     "apps": "App",
     "backToApps": "Torna alle app",
     "myAccount": "Il mio account",
-    "notifications": "Notifiche"
+    "notifications": "Notifiche",
+    "forbiddenTitle": "Non hai accesso a questa pagina",
+    "forbiddenDescription": "Il tuo ruolo non lo consente. Chiedi all'amministratore l'autorizzazione, o di assegnare il ruolo al livello giusto.",
+    "forbiddenNeeds": "Autorizzazione mancante: {{permission}}. Chiedi all'amministratore di aggiungerla, o di assegnare il ruolo per l'intero ristorante se si tratta di dati condivisi."
   },
   "theme": {
     "appearance": "Aspetto",
@@ -102,5 +105,64 @@
   "comingSoon": {
     "title": "{{application}} è in arrivo",
     "description": "Questa app non è ancora pronta. Nel frattempo timbra e consulta i tuoi turni in Il mio account."
+  },
+  "delete": {
+    "title": "Eliminare «{{name}}»?",
+    "description": "Controlla prima di continuare.",
+    "outcomes": {
+      "deleted": "Mai usato → eliminato definitivamente.",
+      "archived": "Con cronologia → archiviato: nascosto dagli elenchi, ancora visibile nei vecchi record."
+    },
+    "confirm": "Elimina",
+    "deleting": "Eliminazione…",
+    "blockedTitle": "Non si può ancora eliminare:",
+    "success": {
+      "deleted": "«{{name}}» è stato eliminato.",
+      "archived": "«{{name}}» è stato archiviato. Resta nei vecchi record — attiva «Mostra archiviati» per vederlo."
+    },
+    "blockers": {
+      "assignments_one": "Assegnato a 1 utente",
+      "assignments_other": "Assegnato a {{count}} utenti",
+      "childRoles_one": "1 ruolo eredita da esso",
+      "childRoles_other": "{{count}} ruoli ereditano da esso",
+      "childBranches_one": "1 filiale dipende da essa",
+      "childBranches_other": "{{count}} filiali dipendono da essa",
+      "warehouses_one": "Contiene 1 magazzino",
+      "warehouses_other": "Contiene {{count}} magazzini",
+      "employees_one": "1 dipendente attivo",
+      "employees_other": "{{count}} dipendenti attivi",
+      "subDepartments_one": "1 sottoreparto",
+      "subDepartments_other": "{{count}} sottoreparti",
+      "positions_one": "1 mansione",
+      "positions_other": "{{count}} mansioni",
+      "childPositions_one": "1 mansione dipende da essa",
+      "childPositions_other": "{{count}} mansioni dipendono da essa",
+      "inUse": "È ancora in uso.",
+      "stock": "C'è ancora giacenza.",
+      "stockQty": "C'è ancora giacenza: {{qty}}.",
+      "headOffice": "La sede centrale non si può eliminare.",
+      "systemRole": "I ruoli di sistema non si possono modificare né eliminare.",
+      "systemWarehouse": "I magazzini di sistema non si possono eliminare.",
+      "openTransfers": "Ha trasferimenti aperti — completali o annullali prima.",
+      "openCount": "Ha un inventario aperto — completalo prima.",
+      "lastOwner": "È l'ultimo proprietario attivo — assegna prima il ruolo di proprietario a qualcun altro.",
+      "self": "Non puoi eliminare il tuo account."
+    }
+  },
+  "archived": {
+    "show": "Mostra archiviati",
+    "badge": "Archiviato",
+    "since": "Archiviato {{date}}",
+    "notConnected": "non ancora collegato",
+    "restore": "Ripristina",
+    "on": "Archiviato il {{date}}"
+  },
+  "phone": {
+    "country": "Prefisso internazionale",
+    "noCountry": "Nessun paese corrispondente",
+    "placeholder": "79 123 4567",
+    "hint": "Con il prefisso internazionale, es. +962 79 123 4567.",
+    "invalid": "Inserisci il numero con il prefisso: + e 7–15 cifre.",
+    "legacy": "Salvato nel vecchio formato. Verrà salvato nel formato internazionale al salvataggio."
   }
 }

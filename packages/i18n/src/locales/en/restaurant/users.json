@@ -189,8 +189,9 @@
     },
     "tenantOnlyWarning": {
       "title": "Accounting won't work on a branch",
-      "description": "This role has accounting permissions, and accounting is done for the whole restaurant only. Given on branches, those screens won't open for the user — choose “Whole restaurant” if they should use them."
-    }
+      "description": "This role has permissions for shared restaurant data (accounting, units, the item catalogue or settings), which work for the whole restaurant only. Given on branches, these won't work for the user — choose “Whole restaurant” if they need them:"
+    },
+    "headOfficeIsBranch": "The head office is a branch like the others: choosing it doesn't mean the whole restaurant."
   },
   "permissions": {
     "summary": {
@@ -263,5 +264,13 @@
     "sending": "Sending…",
     "resent": "New link sent to {{email}}",
     "oldLinkInvalid": "The previous link no longer works."
+  },
+  "remove": {
+    "button": "Delete user",
+    "description": "Their roles end and they're signed out everywhere. If they never signed in, the account is removed for good; otherwise it stays in the records under “Terminated”.",
+    "success": {
+      "deleted": "{{name}}'s account was deleted.",
+      "archived": "{{name}}'s account was ended. It stays in the records — see the “Terminated” filter."
+    }
   }
 }

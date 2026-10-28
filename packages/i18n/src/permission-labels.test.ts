@@ -125,6 +125,8 @@ const CODES: [code: string, ownerModule: string][] = [
   ["inv.warehouse.view", "INV"],
   ["inv.warehouse_supply_link.create", "INV"],
   ["inv.warehouse_supply_link.view", "INV"],
+  ["mnu.branding.configure", "MNU"],
+  ["mnu.branding.view", "MNU"],
   ["mnu.category.create", "MNU"],
   ["mnu.category.update", "MNU"],
   ["mnu.combo.create", "MNU"],

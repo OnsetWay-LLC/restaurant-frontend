@@ -100,6 +100,7 @@ export function mapInventorySettings(dto: InventorySettingsDto): InventorySettin
     allowNegativeStock: Boolean(dto.allow_negative_stock),
     nearExpiryAlertDays: dto.near_expiry_alert_days,
     updatedAt: dto.updated_at ?? null,
+    supplyLinkMode: dto.supply_link_mode ?? null,
   };
 }
 

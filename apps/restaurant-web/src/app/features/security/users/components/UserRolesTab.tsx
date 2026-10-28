@@ -56,6 +56,10 @@ import type {
   UserDetail,
 } from "../users.types";
 
+import {
+  roleLabel,
+} from "../../roles/role-logic";
+
 /*
  * ==========================================
  * ASSIGNED ROLES TAB
@@ -329,7 +333,7 @@ function AssignmentCard({
             to={`/security/roles/${assignment.role.id}`}
             className="block truncate type-body font-semibold text-fg hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-sm"
           >
-            {assignment.role.name}
+            {roleLabel(assignment.role)}
           </Link>
         </div>
 
@@ -392,7 +396,7 @@ function AssignmentCard({
                 "roles.revokeDialog.title",
                 {
                   role:
-                    assignment.role.name,
+                    roleLabel(assignment.role),
                 },
               )}
               description={
@@ -428,7 +432,7 @@ function AssignmentCard({
                 toast.success(
                   t("roles.revoked", {
                     role:
-                      assignment.role.name,
+                      roleLabel(assignment.role),
                     name:
                       user.fullName,
                   }),

@@ -8,6 +8,7 @@ import {
   Pencil,
   Plus,
   RotateCcw,
+  Trash2,
   UserRound,
   UserX,
   Users,
@@ -74,11 +75,16 @@ import {
 } from "./components/UserStatusButton";
 
 import {
+  DeleteUserDialog,
+} from "./components/DeleteUserDialog";
+
+import {
   useRoleNames,
 } from "./use-role-names";
 
 import {
   availableStatusActions,
+  canDeleteUser,
 } from "./user-status";
 
 import {
@@ -188,6 +194,12 @@ export function UsersListPage() {
       "sec.user.update",
     );
 
+  const [
+    deleting,
+    setDeleting,
+  ] =
+    useState<UserListItem | null>(null);
+
   const session =
     useAuthSession();
 
@@ -254,6 +266,25 @@ export function UsersListPage() {
             });
           },
         );
+      }
+
+      if (
+        canDeleteUser(
+          user,
+          session?.user.id,
+        )
+      ) {
+        items.push({
+          id: "delete",
+          label: t(
+            "remove.button",
+          ),
+          icon: <Trash2 />,
+          destructive: true,
+          separatorBefore: true,
+          onSelect: () =>
+            setDeleting(user),
+        });
       }
 
       return items;
@@ -483,6 +514,7 @@ export function UsersListPage() {
               ? "error"
               : "ready"
         }
+        error={query.error}
         onRetry={() => {
           void query.refetch();
         }}
@@ -633,6 +665,22 @@ export function UsersListPage() {
           Mounted per opening: a fresh
           Idempotency-Key each time.
         */}
+      {deleting && (
+        <DeleteUserDialog
+          key={deleting.id}
+          user={{
+            id: deleting.id,
+            fullName:
+              deleting.fullName,
+          }}
+          onOpenChange={(open) => {
+            if (!open) {
+              setDeleting(null);
+            }
+          }}
+        />
+      )}
+
       {statusChange && (
         <UserStatusButton
           key={`${statusChange.user.id}-${statusChange.action}`}

@@ -5,8 +5,17 @@ import {
 import {
   FormField,
   Input,
+  isValidPhone,
   Textarea,
 } from "@onsetway/ui";
+
+import {
+  PHONE_INVALID_KEY,
+} from "../../../../lib/phone";
+
+import {
+  PhoneField,
+} from "../../../../lib/phone-field";
 
 import {
   TRANSFER_NOTES_MAX,
@@ -40,6 +49,15 @@ export function ShipmentFields({
           ...values,
           [key]: event.target.value,
         });
+
+  /*
+   * After-test §B: +<country code><number>
+   * (the server answers INVALID_PHONE with
+   * field "driver_phone").
+   */
+  const phoneInvalid =
+    values.driverPhone.startsWith("+") &&
+    !isValidPhone(values.driverPhone);
 
   return (
     <div className="grid gap-3 sm:grid-cols-2">
@@ -83,14 +101,22 @@ export function ShipmentFields({
       <FormField
         id={`${idPrefix}-phone`}
         label={t("transfers.shipment.phone")}
+        error={
+          phoneInvalid
+            ? t(PHONE_INVALID_KEY)
+            : undefined
+        }
       >
-        <Input
+        <PhoneField
           id={`${idPrefix}-phone`}
-          dir="ltr"
-          inputMode="tel"
-          maxLength={30}
           value={values.driverPhone}
-          onChange={set("driverPhone")}
+          isInvalid={phoneInvalid}
+          onChange={(driverPhone) =>
+            onChange({
+              ...values,
+              driverPhone,
+            })
+          }
         />
       </FormField>
       <FormField

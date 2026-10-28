@@ -200,8 +200,17 @@
     },
     "roleChange": {
       "permissions": "Permessi modificati",
-      "parent": "Ruolo padre modificato"
-    }
+      "parent": "Ruolo padre modificato",
+      "details": "Nome o descrizione modificati",
+      "deleted": "Ruolo eliminato"
+    },
+    "today": "Oggi",
+    "daysLeft_one": "Tra 1 giorno",
+    "daysLeft_other": "Tra {{value}} giorni",
+    "daysAgo_one": "1 giorno fa",
+    "daysAgo_other": "{{value}} giorni fa",
+    "waiting_one": "La più vecchia attende da 1 ora",
+    "waiting_other": "La più vecchia attende da {{value}} ore"
   },
   "categories": {
     "approvals": {
@@ -430,7 +439,9 @@
         "title": "Non hai timbrato l'uscita"
       },
       "absent_today": {
-        "title": "Un dipendente oggi non si è presentato"
+        "title": "Un dipendente oggi non si è presentato",
+        "group_one": "Un dipendente oggi non si è presentato",
+        "group_other": "{{count}} dipendenti oggi non si sono presentati"
       }
     },
     "overtime": {
@@ -527,7 +538,9 @@
     },
     "approvals": {
       "overdue_digest": {
-        "title": "Alcune richieste ti aspettano da più di due giorni"
+        "title": "Ci sono richieste in attesa della tua decisione",
+        "group_one": "Una richiesta attende da tempo la tua decisione",
+        "group_other": "{{count}} richieste attendono da tempo la tua decisione"
       }
     },
     "documents": {
@@ -605,5 +618,9 @@
         "title": "Nuova comunicazione dalla direzione"
       }
     }
+  },
+  "announcement": {
+    "from": "Da {{name}} · {{when}}",
+    "close": "Chiudi"
   }
 }

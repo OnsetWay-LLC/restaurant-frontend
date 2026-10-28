@@ -1,7 +1,10 @@
 import {
-  useMemo,
   useState,
 } from "react";
+
+import {
+  Info,
+} from "lucide-react";
 
 import {
   i18n,
@@ -23,14 +26,6 @@ import {
 import {
   isolate,
 } from "../../inventory-format";
-
-import {
-  sortLocations,
-} from "../../locations/locations-logic";
-
-import {
-  useLocations,
-} from "../../locations/locations.queries";
 
 import {
   useInventoryLookups,
@@ -71,9 +66,10 @@ import {
  * destination rejected.
  *
  * return    POST …/returns (trf.return_in_transit.create)
- *           back to the source: shelf there
- *           (else the line's / default one) +
- *           a reason
+ *           back to the source + a reason. No
+ *           shelf: the source's shelves are its
+ *           own call — the goods go back where
+ *           they came from
  * writeOff  POST …/variances (trf.variance.classify)
  *           lost on the way: kind (damage,
  *           theft, count error, expiry, lost,
@@ -110,28 +106,6 @@ export function InTransitSheet({
   const writeOff =
     useWriteOffVariance(
       transfer.id,
-    );
-
-  const shelvesQuery =
-    useLocations(
-      transfer.sourceWarehouseId,
-      {
-        enabled:
-          mode === "return",
-      },
-    );
-
-  const shelves =
-    useMemo(
-      () =>
-        sortLocations(
-          (shelvesQuery.data ?? []).filter(
-            (shelf) =>
-              shelf.isActive,
-          ),
-          lookups.locale,
-        ),
-      [shelvesQuery.data, lookups.locale],
     );
 
   const [
@@ -257,6 +231,18 @@ export function InTransitSheet({
       onSubmit={onSubmit}
       size="lg"
     >
+      {mode === "return" && (
+        <p className="flex items-start gap-2 rounded-input bg-surface-muted px-3 py-2.5 type-body-sm text-fg-secondary">
+          <Info
+            aria-hidden="true"
+            className="mt-0.5 size-4 shrink-0 text-fg-muted"
+          />
+          {t("transfers.return.autoShelf", {
+            from: transfer.sourceWarehouseName,
+          })}
+        </p>
+      )}
+
       {errors._form && (
         <p className="type-body-sm text-danger">
           {t(errors._form)}
@@ -348,48 +334,7 @@ export function InTransitSheet({
                     />
                   </FormField>
 
-                  {mode === "return" ? (
-                    <FormField
-                      id={`return-${line.id}-shelf`}
-                      label={t("transfers.return.shelf")}
-                    >
-                      <Select
-                        aria-label={t(
-                          "transfers.return.shelf",
-                        )}
-                        dir={i18n.dir()}
-                        value={
-                          value.toLocationId ||
-                          "default"
-                        }
-                        onValueChange={(next) =>
-                          setLine(
-                            line.id,
-                            {
-                              toLocationId:
-                                next === "default"
-                                  ? ""
-                                  : (next ?? ""),
-                            },
-                          )
-                        }
-                        options={[
-                          {
-                            value: "default",
-                            label: t(
-                              "transfers.return.defaultShelf",
-                            ),
-                          },
-                          ...shelves.map(
-                            (shelf) => ({
-                              value: shelf.id,
-                              label: `${shelf.code} — ${shelf.name}`,
-                            }),
-                          ),
-                        ]}
-                      />
-                    </FormField>
-                  ) : (
+                  {mode === "writeOff" && (
                     <FormField
                       id={`writeoff-${line.id}-type`}
                       label={t("transfers.writeOff.type")}

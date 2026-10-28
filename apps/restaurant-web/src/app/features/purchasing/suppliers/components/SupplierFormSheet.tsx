@@ -48,6 +48,14 @@ import type {
   Supplier,
 } from "../suppliers.types";
 
+import {
+  Controller,
+} from "react-hook-form";
+
+import {
+  PhoneField,
+} from "../../../../lib/phone-field";
+
 /*
  * ==========================================
  * NEW / EDIT SUPPLIER
@@ -121,6 +129,8 @@ export function SupplierFormSheet({
       fieldCodes: {
         SUPPLIER_TAX_NO_DUPLICATE:
           "taxNo",
+        INVALID_PHONE:
+          "phone",
       },
     });
 
@@ -243,17 +253,22 @@ export function SupplierFormSheet({
             errors.phone,
             t,
           )}
+          className="sm:col-span-2"
         >
-          <Input
-            id="supplier-phone"
-            type="tel"
-            dir="ltr"
-            autoComplete="off"
-            maxLength={30}
-            isInvalid={Boolean(
-              errors.phone,
+          <Controller
+            control={form.control}
+            name="phone"
+            render={({ field }) => (
+              <PhoneField
+                id="supplier-phone"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                isInvalid={Boolean(
+                  errors.phone,
+                )}
+              />
             )}
-            {...form.register("phone")}
           />
         </FormField>
 

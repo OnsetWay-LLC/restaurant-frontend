@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { BackendPendingError, KNOWN_SERVER_CODES, mapServerError } from "./server-errors";
+import { BackendPendingError, KNOWN_SERVER_CODES, loadErrorOf, mapServerError, missingPermissionOf } from "./server-errors";
 
 /*
  * errors.json of every language, read at
@@ -176,5 +176,27 @@ describe("mapServerError", () => {
     [httpError(409, { code: "SOMETHING_NEW" }), "server.GENERIC"],
   ])("fallbacks %#", (error, key) => {
     expect(mapServerError(error).alert?.messageKey).toBe(key);
+  });
+});
+
+describe("403 without the permission", () => {
+  it("finds the missing permission (field or message)", () => {
+    expect(missingPermissionOf(httpError(403, { required_permission: "inv.warehouse.view" }))).toBe("inv.warehouse.view");
+    expect(missingPermissionOf(httpError(403, { message: "Missing permission 'trf.transfer_request.update'" }))).toBe("trf.transfer_request.update");
+    expect(missingPermissionOf(httpError(403, {}))).toBeNull();
+    expect(missingPermissionOf(httpError(500, { permission: "x.y.view" }))).toBeNull();
+  });
+
+  it("a load error: forbidden or not", () => {
+    expect(loadErrorOf(httpError(403, { permission: "inv.warehouse.view" }))).toMatchObject({ forbidden: true });
+    expect(loadErrorOf(httpError(403, { permission: "inv.warehouse.view" })).permission).not.toBeNull();
+    expect(loadErrorOf(httpError(403, {}))).toEqual({ forbidden: true, permission: null });
+    expect(loadErrorOf(httpError(500, {}))).toEqual({ forbidden: false, permission: null });
+  });
+
+  it("an action's 403 names the permission", () => {
+    expect(mapServerError(httpError(403, { code: "PERMISSION_DENIED", required_permission: "trf.transfer_request.update" })).alert?.messageKey).toBe(
+      "server.PERMISSION_DENIED_NEEDS",
+    );
   });
 });

@@ -16,6 +16,12 @@ export interface RestaurantProfileDto {
   country_code: string;
   currency_code: string;
   timezone: string;
+
+  /*
+   * Menu v2.0 §1.1: one or two menu languages,
+   * the first is the main one.
+   */
+  menu_languages?: string[];
   created_at: string;
   updated_at: string;
 }
@@ -31,6 +37,7 @@ export interface RestaurantProfile {
   countryCode: string;
   currencyCode: string;
   timezone: string;
+  menuLanguages: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -51,6 +58,7 @@ export type UpdateRestaurantRequestDto = Partial<
     | "country_code"
     | "currency_code"
     | "timezone"
+    | "menu_languages"
   >
 >;
 
@@ -66,6 +74,7 @@ export function mapRestaurantProfile(dto: RestaurantProfileDto): RestaurantProfi
     countryCode: dto.country_code,
     currencyCode: dto.currency_code,
     timezone: dto.timezone,
+    menuLanguages: dto.menu_languages?.length ? dto.menu_languages : [],
     createdAt: dto.created_at,
     updatedAt: dto.updated_at,
   };

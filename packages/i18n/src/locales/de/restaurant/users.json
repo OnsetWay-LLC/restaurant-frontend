@@ -189,8 +189,9 @@
     },
     "tenantOnlyWarning": {
       "title": "Buchhaltung funktioniert nicht auf Filialebene",
-      "description": "Diese Rolle enthält Buchhaltungsrechte, und die Buchhaltung gilt nur für das ganze Restaurant. Für Filialen vergeben, öffnen sich diese Bildschirme nicht – wähle „Gesamtes Restaurant“, wenn die Person sie braucht."
-    }
+      "description": "Diese Rolle enthält Berechtigungen für gemeinsame Restaurantdaten (Buchhaltung, Einheiten, Artikelkatalog oder Einstellungen), die nur für das gesamte Restaurant wirken. Auf Filialen vergeben, funktionieren sie für den Benutzer nicht – wählen Sie „Gesamtes Restaurant“, wenn er sie braucht:"
+    },
+    "headOfficeIsBranch": "Die Zentrale ist eine Filiale wie jede andere: Sie zu wählen bedeutet nicht das gesamte Restaurant."
   },
   "permissions": {
     "summary": {
@@ -263,5 +264,13 @@
     "sending": "Wird gesendet…",
     "resent": "Neuer Link an {{email}} gesendet",
     "oldLinkInvalid": "Der vorherige Link funktioniert nicht mehr."
+  },
+  "remove": {
+    "button": "Benutzer löschen",
+    "description": "Die Rollen enden und die Person wird überall abgemeldet. Hat sie sich nie angemeldet, wird das Konto endgültig gelöscht; sonst bleibt es unter „Beendet“ in den Einträgen.",
+    "success": {
+      "deleted": "Das Konto von {{name}} wurde gelöscht.",
+      "archived": "Das Konto von {{name}} wurde beendet. Es bleibt in den Einträgen — Filter „Beendet“."
+    }
   }
 }

@@ -155,6 +155,29 @@
         "title": "Entrepôt système : rebut",
         "description": "Contient le stock abîmé retiré de l'usage. Il est géré par le système : impossible de le modifier, de le geler ou d'y saisir des mouvements."
       }
+    },
+    "remove": {
+      "button": "Supprimer l'entrepôt",
+      "description": "Ses étagères sont archivées et ses liens d'approvisionnement retirés. Il doit être vide, sans transferts ni inventaires ouverts.",
+      "fix": {
+        "stock": "Voir le stock",
+        "stockQty": "Voir le stock",
+        "openTransfers": "Ouvrir les transferts",
+        "openCount": "Ouvrir les inventaires"
+      }
+    },
+    "restore": {
+      "title": "Restaurer « {{name}} » ?",
+      "description": "Il revient dans les listes et peut être réutilisé.",
+      "shelves": "Les emplacements archivés avec lui reviennent aussi.",
+      "links": "Ses liens d'approvisionnement reviennent en mode automatique ; en mode manuel, ajoutez-les à nouveau.",
+      "defaults": "Les emplacements par défaut des articles ne sont pas restaurés ; redéfinissez-les si besoin.",
+      "frozen": "S'il était gelé, il reste gelé.",
+      "confirm": "Restaurer l'entrepôt",
+      "cancel": "Annuler",
+      "success": "« {{name}} » a été restauré.",
+      "bannerTitle": "Cet entrepôt est archivé",
+      "bannerHint": "Il est masqué des listes et inutilisable jusqu'à sa restauration."
     }
   },
   "detail": {
@@ -409,8 +432,12 @@
         "supplier": "D'un fournisseur",
         "supplierHint": "Un achat : le compte du fournisseur est crédité.",
         "opening": "Stock initial",
-        "openingHint": "Stock que vous aviez déjà, saisi pour la première fois.",
-        "supplierField": "Fournisseur"
+        "openingHint": "Pour le premier jour sur le système, ou la première saisie d'un stock déjà présent.",
+        "supplierField": "Fournisseur",
+        "explainer": "Une réception, c'est du stock neuf venant de l'extérieur. Pour déplacer du stock entre vos entrepôts, utilisez une demande de transfert.",
+        "noSupplierLinks": "« {{name}} » ne reçoit pas de fournisseurs — son stock arrive par demande de transfert.",
+        "requestTransfer": "Demander un transfert vers cet entrepôt",
+        "allowedSuppliers": "Fournisseurs autorisés à livrer ici : {{names}}."
       }
     },
     "reasonLine": "Note : {{reason}}",
@@ -674,6 +701,10 @@
       "changed": "Méthode de coût changée en {{method}}.",
       "currentOption": "{{method}} (actuelle)",
       "futureOnly": "S'applique aux prochains mouvements seulement. Les coûts passés ne changent jamais."
+    },
+    "remove": {
+      "button": "Supprimer l'article",
+      "description": "Seul un article sans stock peut être supprimé. Un article avec historique est archivé — vous pourrez le restaurer."
     }
   },
   "batches": {
@@ -918,6 +949,10 @@
       "removeTitle": "Retirer l'étagère par défaut dans {{warehouse}} ?",
       "removeDescription": "Les réceptions ici demanderont de choisir une étagère à chaque fois.",
       "removed": "Étagère par défaut retirée."
+    },
+    "remove": {
+      "button": "Supprimer l'étagère",
+      "description": "Seule une étagère vide peut être supprimée. Elle n'est plus l'étagère par défaut d'aucun article."
     }
   },
   "relocation": {
@@ -1493,7 +1528,8 @@
       "rejected": "Refusé",
       "returned": "Retourné",
       "writtenOff": "Passé en perte",
-      "inTransit": "En route"
+      "inTransit": "En route",
+      "pendingRejected": "Refusé, en attente de retour ou d'écart"
     },
     "form": {
       "back": "Transferts",
@@ -1512,11 +1548,7 @@
       "addLine": "Ajouter une ligne",
       "removeLine": "Supprimer la ligne {{line}}",
       "batch": "Lot",
-      "batchAuto": "Automatique (péremption la plus proche)",
-      "batchHint": "Laissez automatique sauf si un lot précis doit partir.",
       "fromShelf": "Depuis l'étagère",
-      "fromShelfHint": "Facultatif — vide = n'importe quelle étagère.",
-      "anyShelf": "N'importe quelle étagère",
       "lineNote": "Note",
       "tooManyLines": "200 lignes au maximum par transfert.",
       "noLines": "Ajoutez au moins une ligne avant de soumettre.",
@@ -1532,7 +1564,45 @@
       "rejectedTitle": "Cette demande a été refusée — corrigez-la et soumettez-la à nouveau",
       "notDraft": "Seuls les brouillons peuvent être modifiés.",
       "openTransfer": "Ouvrir le transfert",
-      "shortageToast": "Certaines lignes manquent de stock — voir les lignes signalées."
+      "shortageToast": "Certaines lignes manquent de stock — voir les lignes signalées.",
+      "warehousesBlocked": "Impossible de charger la liste des entrepôts",
+      "warehousesBlockedHint": "Le serveur a refusé la liste des entrepôts pour votre rôle, d'où les listes vides. Demandez à votre administrateur de vérifier l'autorisation « Entrepôts → Voir » et le niveau du rôle.",
+      "readOnlyDraft": "Ce brouillon peut seulement être soumis",
+      "readOnlyDraftHint": "Vous n'avez pas l'autorisation de modifier les brouillons de transfert : vos modifications ici ne seront pas enregistrées. Vous pouvez le soumettre tel quel.",
+      "intent": {
+        "label": "Que voulez-vous faire ?",
+        "request": "Demander du stock pour mon entrepôt",
+        "requestHint": "Demandez à un entrepôt relié au vôtre de vous envoyer du stock.",
+        "send": "Envoyer du stock depuis mon entrepôt",
+        "sendHint": "Distribuer du stock, ou le retourner à un entrepôt principal.",
+        "sourceFromLinks": "Seuls les entrepôts reliés pour envoyer au vôtre.",
+        "destinationMine": "L'entrepôt où la marchandise doit arriver (le vôtre).",
+        "destinationFirst": "Choisissez d'abord « Vers »"
+      },
+      "summary": {
+        "request": "Vous demandez à « {{from}} » d'envoyer de la marchandise à « {{to}} ». L'entrepôt expéditeur valide et expédie ; vous réceptionnez.",
+        "send": "Vous envoyez de la marchandise de « {{from}} » à « {{to}} ». Une personne autorisée à valider pour l'entrepôt expéditeur la valide."
+      },
+      "available": "Disponible : {{qty}}",
+      "noStockIn": "Aucun stock disponible dans « {{name}} ».",
+      "overAvailable": "Plus que le disponible ({{qty}}). La demande peut être refusée à la soumission.",
+      "noBatch": "Sans lot",
+      "lineSource": {
+        "byIssuer": "L'entrepôt expéditeur choisit l'emplacement et le lot à la sortie des marchandises.",
+        "sourceFirst": "Choisissez d'abord les entrepôts",
+        "itemFirst": "Choisissez d'abord l'article",
+        "pickShelf": "Choisissez l'emplacement",
+        "noShelf": "Hors emplacement",
+        "notOnShelf": "Cet article n'est sur aucun emplacement de cet entrepôt.",
+        "shelfFirst": "Choisissez d'abord l'emplacement",
+        "pickBatch": "Choisissez le lot",
+        "shelfRequired": "Choisissez l'emplacement d'où envoyer",
+        "batchRequired": "Choisissez le lot à envoyer",
+        "fixLines_one": "Choisissez l'emplacement et le lot sur {{count}} ligne.",
+        "fixLines_other": "Choisissez l'emplacement et le lot sur {{count}} lignes."
+      },
+      "linesCleared_one": "{{count}} ligne vidée : « {{name}} » n'a pas son article.",
+      "linesCleared_other": "{{count}} lignes vidées : « {{name}} » n'a pas leurs articles."
     },
     "actions": {
       "edit": "Modifier",
@@ -1680,12 +1750,11 @@
       "button": "Retourner à l'expéditeur",
       "title": "Retourner à l'entrepôt d'origine",
       "description": "Le stock encore en route retourne à {{from}}.",
-      "shelf": "Vers l'étagère",
-      "defaultShelf": "Étagère de la ligne ou par défaut",
       "reason": "Motif",
       "reasonPlaceholder": "p. ex. abîmé pendant le transport",
       "submit": "Retourner",
-      "success": "Retour de {{number}} enregistré."
+      "success": "Retour de {{number}} enregistré.",
+      "autoShelf": "La marchandise retourne à « {{from}} », sur l'emplacement et le lot d'où elle est partie. L'entrepôt expéditeur peut la déplacer ensuite."
     },
     "writeOff": {
       "button": "Passer en perte",
@@ -1801,6 +1870,190 @@
       "quantities": "Quantités",
       "mixedUnits": "Totaux en unités de base, tous articles confondus.",
       "byStatus": "Par statut"
+    },
+    "nextStep": {
+      "resolveTitle": "Encore une étape avant que ce transfert soit reçu",
+      "resolveBody": "Tout ce qui est arrivé a été réceptionné. Encore en transit : {{items}}. Retournez-le à « {{source}} » ou passez-le en écart — le transfert passe alors à « Reçu ».",
+      "resolveTip": "Si la marchandise est vraiment abîmée ou périmée, passez-la en écart ; si elle est bonne, retournez-la à l'expéditeur.",
+      "resolveNoPermission": "Il faut le droit de retourner la marchandise en transit ou de passer des écarts sur « {{warehouse}} ». Demandez à votre responsable de stock.",
+      "item": "{{qty}} {{item}}",
+      "itemWithReason": "{{item}} (refusé : {{reason}})",
+      "finalizeTitle": "Dernière étape : clôturez le transfert",
+      "finalizeBody": "Toute la marchandise est réglée. La clôture verrouille le transfert définitivement.",
+      "finalizeNoPermission": "La clôture demande le droit de clôturer les réceptions sur « {{warehouse}} ». Demandez à votre responsable de stock."
     }
+  },
+  "unknown": {
+    "movement": "Autre mouvement",
+    "status": "Autre statut",
+    "storage": "Autre stockage"
+  },
+  "supplyLinks": {
+    "title": "Liens d'approvisionnement",
+    "description": "Qui peut envoyer à qui : entre entrepôts pour les transferts, et depuis les fournisseurs pour les réceptions.",
+    "add": "Nouveau lien",
+    "search": "Rechercher un entrepôt, une succursale ou un fournisseur",
+    "tabIntro": "D'où cet entrepôt reçoit et vers où il envoie. Tous les liens se gèrent ensemble dans",
+    "openPage": "Liens d'approvisionnement",
+    "here": "ici",
+    "mainWarehouse": "Entrepôt principal",
+    "supplier": "Fournisseur",
+    "anySupplier": "N'importe quel fournisseur",
+    "anySupplierHint": "Tous les fournisseurs",
+    "priority": "Priorité {{priority}}",
+    "return": "Retour",
+    "disabledBadge": "Désactivé",
+    "showOff": "Afficher les désactivés",
+    "openTransfersNote": "Modifier ou supprimer un lien n'affecte jamais les transferts déjà ouverts.",
+    "origin": {
+      "auto": "Automatique",
+      "manual": "Manuel"
+    },
+    "originFilter": {
+      "all": "Tous",
+      "auto": "Automatiques",
+      "manual": "Manuels"
+    },
+    "kind": {
+      "label": "Type de lien",
+      "warehouse": "Entre entrepôts",
+      "supplier": "Depuis les fournisseurs"
+    },
+    "receives_one": "Reçoit de (1)",
+    "receives_other": "Reçoit de ({{count}})",
+    "sends_one": "Envoie à (1)",
+    "sends_other": "Envoie à ({{count}})",
+    "receivesNone": "Ne reçoit de personne pour l'instant.",
+    "sendsNone": "N'envoie à personne pour l'instant.",
+    "groups": {
+      "main": "Entrepôts principaux",
+      "branches": "Entrepôts des succursales"
+    },
+    "empty": {
+      "warehouse": {
+        "title": "Aucun lien entre entrepôts",
+        "description": "Ajoutez un lien pour qu'un entrepôt puisse envoyer des transferts à un autre."
+      },
+      "supplier": {
+        "title": "Aucun lien fournisseur",
+        "description": "Ajoutez un lien pour qu'un entrepôt puisse recevoir d'un fournisseur (ou de n'importe lequel)."
+      }
+    },
+    "row": {
+      "actions": "Actions pour {{link}}",
+      "changePriority": "Modifier la priorité",
+      "disable": "Désactiver",
+      "enable": "Activer",
+      "delete": "Supprimer le lien",
+      "enabled": "{{link}} est de nouveau actif.",
+      "disabled": "{{link}} est désactivé."
+    },
+    "delete": {
+      "remove": "Le lien est supprimé définitivement. Les transferts ouverts ne sont pas affectés.",
+      "switchOff": "C'est un lien automatique : il sera désactivé définitivement et le système ne le recréera pas. Vous pouvez le réactiver depuis « Afficher les désactivés ». Les transferts ouverts ne sont pas affectés.",
+      "removed": "Le lien a été supprimé.",
+      "switchedOff": "Le lien a été désactivé. Le système ne le recréera pas."
+    },
+    "priorityDialog": {
+      "title": "Modifier la priorité",
+      "description": "S'il y a plusieurs sources, la priorité 1 est proposée en premier.",
+      "saved": "La priorité est maintenant {{priority}}."
+    },
+    "mode": {
+      "label": "Création des liens",
+      "ownerOnly": "Seul un propriétaire peut modifier ce réglage.",
+      "automatic": {
+        "title": "Automatique",
+        "short": "Automatique",
+        "description": "Le système crée et entretient lui-même les liens habituels, y compris pour les nouveaux entrepôts. Vous pouvez quand même ajouter les vôtres."
+      },
+      "manual": {
+        "title": "Manuel",
+        "short": "Manuel",
+        "description": "Seuls les liens que vous créez existent. Un nouvel entrepôt ne peut ni envoyer ni recevoir tant que vous ne le reliez pas."
+      },
+      "flow": {
+        "anySupplier": "N'importe quel fournisseur",
+        "main": "Entrepôts principaux",
+        "branches": "Entrepôts des succursales",
+        "returns": "(retours)",
+        "note": "Pas de liens automatiques entre deux entrepôts d'une même succursale, ni entre deux entrepôts principaux."
+      },
+      "toManual": {
+        "title": "Passer en manuel ?",
+        "description": "Désormais vous créez chaque lien vous-même. Que faire des liens automatiques ?",
+        "confirm": "Passer en manuel",
+        "keep": "Les garder et en ajouter",
+        "keepHint": "Rien ne change maintenant ; les nouveaux entrepôts ne seront plus reliés automatiquement.",
+        "remove_one": "Supprimer le lien automatique (1)",
+        "remove_other": "Supprimer les liens automatiques ({{count}})",
+        "removeHint": "Les transferts et réceptions s'arrêtent là où vous n'ajoutez pas de lien.",
+        "removed_one": "Mode manuel. 1 lien automatique a été supprimé.",
+        "removed_other": "Mode manuel. {{count}} liens automatiques ont été supprimés.",
+        "kept": "Mode manuel. Les liens automatiques ont été conservés."
+      },
+      "toAutomatic": {
+        "title": "Passer en automatique ?",
+        "description": "Le système ajoutera les liens habituels manquants et les entretiendra pour les nouveaux entrepôts. Vos liens restent.",
+        "confirm": "Passer en automatique",
+        "done": "Mode automatique. Les liens manquants ont été ajoutés."
+      }
+    },
+    "form": {
+      "title": "Nouveau lien d'approvisionnement",
+      "description": "Indiquez qui peut envoyer à qui.",
+      "submit": "Ajouter le lien",
+      "created": "Le lien a été ajouté.",
+      "switchedOn": "Le lien existant est de nouveau actif.",
+      "from": "De",
+      "fromWarehouse": "Un entrepôt",
+      "fromWarehouseHint": "Pour les transferts entre entrepôts.",
+      "fromSupplier": "Un fournisseur",
+      "fromSupplierHint": "Pour réceptionner la marchandise des fournisseurs.",
+      "sourceWarehouse": "Entrepôt expéditeur",
+      "pickWarehouse": "Choisir un entrepôt",
+      "noWarehouses": "Aucun entrepôt correspondant",
+      "whichSupplier": "Quel fournisseur",
+      "oneSupplier": "Un fournisseur précis",
+      "to": "Vers",
+      "targetWarehouse": "Entrepôt destinataire",
+      "priority": "Priorité",
+      "priorityHint": "1 = proposé en premier. 2, 3… en secours.",
+      "preview": "Ce que permet ce lien",
+      "sentence": {
+        "warehouse": "« {{source}} » peut envoyer des transferts à « {{target}} ».",
+        "anySupplier": "« {{target}} » peut recevoir de la marchandise de n'importe quel fournisseur.",
+        "supplier": "« {{target}} » peut recevoir de la marchandise de « {{supplier}} »."
+      },
+      "existsOff": {
+        "title": "Ce lien existe déjà, mais il est désactivé",
+        "description": "Réactivez le lien existant au lieu d'en ajouter un nouveau.",
+        "action": "Le réactiver"
+      },
+      "errors": {
+        "targetRequired": "Choisissez l'entrepôt destinataire.",
+        "sourceRequired": "Choisissez l'entrepôt expéditeur.",
+        "supplierRequired": "Choisissez un fournisseur.",
+        "self": "Un entrepôt ne peut pas s'envoyer à lui-même.",
+        "priority": "Nombre entier de 1 à 99."
+      }
+    },
+    "picker": {
+      "loading": "Chargement…",
+      "sourceFirst": "Choisissez d'abord « De »",
+      "noTargets": "« {{name}} » n'a pas encore de liens d'approvisionnement",
+      "noTargetsHint": "Un entrepôt ne peut envoyer que là où un lien le permet. Demandez à un propriétaire d'en ajouter un.",
+      "unlinkedTitle": "Le « Vers » choisi n'a plus de lien d'approvisionnement",
+      "unlinkedHint": "Choisissez un autre entrepôt ou demandez à réactiver le lien.",
+      "noLink": "{{name}} — plus de lien",
+      "onHand": "En stock {{qty}}",
+      "supplierFirst": "Choisissez d'abord le fournisseur",
+      "noSupplierTargets": "Ce fournisseur n'est relié à aucun entrepôt",
+      "noSupplierTargetsHint": "Recevoir d'un fournisseur nécessite un lien vers l'entrepôt. Demandez à un propriétaire de l'ajouter.",
+      "notStocked": "Cet article n'a de stock dans aucun entrepôt accessible.",
+      "supplierNotLinked": "Ce fournisseur n'est pas relié à cet entrepôt — choisissez-en un dans la liste.",
+      "noSources": "Aucun entrepôt n'est encore relié pour envoyer à « {{name}} »"
+    },
+    "routeName": "{{source}} vers {{target}}"
   }
 }

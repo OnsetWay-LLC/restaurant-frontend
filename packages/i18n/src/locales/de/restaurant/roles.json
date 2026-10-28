@@ -60,8 +60,8 @@
   },
   "notices": {
     "system": {
-      "title": "Systemrolle – nur Ansicht",
-      "description": "Systemrollen gehören zu jedem Restaurant und können hier nicht geändert werden. Mit \"Ähnliche Rolle erstellen\" machen Sie Ihre eigene Version."
+      "title": "Systemrolle — nur lesen",
+      "description": "Systemrollen gibt es in jedem Restaurant; sie können weder geändert noch gelöscht werden. Mit „Ähnliche Rolle erstellen“ legen Sie eine eigene, änderbare Version an."
     },
     "readOnly": "Sie können diese Rolle ansehen, aber nicht ändern.",
     "noApp": {
@@ -94,7 +94,7 @@
   "access": {
     "title": "App-Zugriff",
     "description": "Welche Apps dürfen Personen mit dieser Rolle öffnen?",
-    "note": "Das Öffnen einer App ist eine normale Berechtigung (app.restaurant.access, app.pos.access, app.kds.access)."
+    "note": "Eine App zu öffnen ist eine Berechtigung wie jede andere: Sie wird mit der Rolle gespeichert und gilt ab der nächsten Anmeldung."
   },
   "permissions": {
     "title": "Berechtigungen",
@@ -104,8 +104,11 @@
     "advanced": "Erweitert",
     "advancedHint": "Auch \"Verweigert\" erlauben (schlägt jede andere Rolle)",
     "noResults": "Keine Berechtigungen passen zur Suche.",
-    "tenantOnlyNote": "Diese Berechtigungen gelten nur, wenn die Rolle für das ganze Restaurant vergeben wird. Für eine Filiale vergeben, öffnen sie nichts – die Buchhaltung läuft in der Zentrale.",
-    "selfServiceNote": "Jede mit ihrem Konto verknüpfte Person stempelt und beantragt Korrekturen, Urlaub, kurze Abwesenheiten, Schichttausch und Vorschüsse für sich selbst – ohne Berechtigung. Die „Hinzufügen“-Rechte hier braucht man nur, um im Namen anderer Mitarbeitender zu beantragen."
+    "tenantOnlyNote": "Diese Berechtigungen wirken nur, wenn die Rolle für das gesamte Restaurant vergeben ist. Auf einer Filiale öffnen sie nichts – diese Daten teilen sich alle Filialen und werden zentral verwaltet.",
+    "selfServiceNote": "Jede mit ihrem Konto verknüpfte Person stempelt und beantragt Korrekturen, Urlaub, kurze Abwesenheiten, Schichttausch und Vorschüsse für sich selbst – ohne Berechtigung. Die „Hinzufügen“-Rechte hier braucht man nur, um im Namen anderer Mitarbeitender zu beantragen.",
+    "tenantOnlyRow": "Nur für das gesamte Restaurant: {{actions}}",
+    "viewAutoAdded": "„Anzeigen“ wurde ebenfalls aktiviert – die anderen Aktionen dieser Zeile benötigen es.",
+    "viewRemovedActions": "Die anderen Aktionen dieser Zeile wurden ebenfalls deaktiviert, da sie „Anzeigen“ benötigen."
   },
   "parent": {
     "title": "Übergeordnete Rolle",
@@ -120,5 +123,116 @@
     "saved": "Erbt jetzt von {{name}}",
     "removed": "Übergeordnete Rolle entfernt",
     "signOutNote": "Eine neue übergeordnete Rolle ändert den Zugriff: Personen mit dieser Rolle müssen sich erneut anmelden."
+  },
+  "systemRoles": {
+    "OWNER": {
+      "name": "Inhaber",
+      "description": "Voller Zugriff auf das Restaurant und alle Filialen."
+    },
+    "SYSTEM_ADMIN": {
+      "name": "Systemadministrator",
+      "description": "Verwaltet Benutzer, Rollen und Systemeinstellungen."
+    },
+    "GENERAL_MANAGER": {
+      "name": "Geschäftsführer",
+      "description": "Leitet den Betrieb in allen Filialen."
+    },
+    "BRANCH_MANAGER": {
+      "name": "Filialleiter",
+      "description": "Leitet eine Filiale: Personal, Anwesenheit, Bestand und Freigaben."
+    },
+    "SHIFT_SUPERVISOR": {
+      "name": "Schichtleiter",
+      "description": "Betreut die Schicht und das Team in der Filiale."
+    },
+    "HR_MANAGER": {
+      "name": "Personalleiter",
+      "description": "Verwaltet Mitarbeiter, Gehälter und Urlaub in allen Filialen."
+    },
+    "HR_OFFICER": {
+      "name": "Personalsachbearbeiter",
+      "description": "Erledigt die tägliche Personalarbeit in der eigenen Filiale."
+    },
+    "PAYROLL_OFFICER": {
+      "name": "Lohnbuchhalter",
+      "description": "Berechnet Gehälter und bereitet Lohnläufe vor."
+    },
+    "FINANCE_MANAGER": {
+      "name": "Finanzleiter",
+      "description": "Verwaltet die Buchhaltung und gibt Buchungen und Perioden frei."
+    },
+    "ACCOUNTANT": {
+      "name": "Buchhalter",
+      "description": "Erfasst Buchungen und betreut die Konten."
+    },
+    "AUDITOR": {
+      "name": "Prüfer",
+      "description": "Liest Einträge und Berichte, ohne sie zu ändern."
+    },
+    "INVENTORY_MANAGER": {
+      "name": "Lagerleiter",
+      "description": "Verwaltet Artikel, Lager und Umlagerungen in allen Filialen."
+    },
+    "PURCHASING_OFFICER": {
+      "name": "Einkäufer",
+      "description": "Verwaltet Lieferanten und Einkäufe."
+    },
+    "STOREKEEPER": {
+      "name": "Lagerist",
+      "description": "Nimmt Ware an, gibt sie aus und zählt sie in den Lagern der Filiale."
+    },
+    "KITCHEN_MANAGER": {
+      "name": "Küchenchef",
+      "description": "Leitet Küche, Rezepte und Vorbereitung in der Filiale."
+    },
+    "CHEF": {
+      "name": "Koch",
+      "description": "Bereitet Gerichte nach Rezept zu."
+    },
+    "KITCHEN": {
+      "name": "Küche",
+      "description": "Sieht Bestellungen am Küchenbildschirm und aktualisiert sie."
+    },
+    "CASHIER": {
+      "name": "Kassierer",
+      "description": "Verkauft und kassiert an der Kasse."
+    },
+    "WAITER": {
+      "name": "Kellner",
+      "description": "Nimmt Bestellungen an den Tischen auf."
+    },
+    "DRIVER": {
+      "name": "Fahrer",
+      "description": "Liefert Lieferbestellungen aus."
+    },
+    "EMPLOYEE": {
+      "name": "Mitarbeiter",
+      "description": "Nur Self-Service: Stempeln, Anträge und Lohnzettel."
+    }
+  },
+  "clone": {
+    "defaultName": "Kopie von {{name}}",
+    "title": "Rolle wie «{{name}}» erstellen",
+    "description": "Die neue Rolle startet mit denselben Berechtigungen und derselben übergeordneten Rolle. Sie können sie danach ändern.",
+    "willCopy_one": "Sie übernimmt 1 Berechtigung von «{{source}}».",
+    "willCopy_other": "Sie übernimmt {{count}} Berechtigungen von «{{source}}».",
+    "willInherit": "Sie erbt außerdem von «{{parent}}», wie das Original.",
+    "submit": "Rolle erstellen",
+    "created": "«{{name}}» wurde mit den Berechtigungen von «{{source}}» erstellt."
+  },
+  "edit": {
+    "button": "Details bearbeiten",
+    "title": "«{{name}}» bearbeiten",
+    "description": "Name, Beschreibung und Zwei-Faktor-Prüfung. Berechtigungen ändern Sie in ihren Registerkarten.",
+    "submit": "Speichern",
+    "saved": "«{{name}}» wurde gespeichert.",
+    "noChanges": "Nichts geändert."
+  },
+  "remove": {
+    "button": "Rolle löschen",
+    "description": "Wer diese Rolle hat, verliert, was sie gewährt hat. Wurde sie schon einmal zugewiesen, wird sie archiviert statt gelöscht."
+  },
+  "assign": {
+    "suggested": "Für diese Rolle empfohlen"
   }
 }

@@ -1,0 +1,202 @@
+{
+  "settings": {
+    "title": "إعدادات الإشعارات",
+    "description": "متى تُرسَل التذكيرات، وكم تُحفظ الإشعارات.",
+    "scheduler": {
+      "title": "التذكيرات التلقائية",
+      "on": "مفعّلة: يرسل النظام التذكيرات من تلقاء نفسه في المواعيد أدناه.",
+      "off": "متوقفة: لا يُرسَل أي تذكير.",
+      "offTitle": "كل التذكيرات التلقائية متوقفة",
+      "offDescription": "تتوقف تذكيرات المناوبات والوثائق والدفعات والموافقات. أمّا إشعارات الطلبات والقرارات فتصل كالمعتاد."
+    },
+    "runHour": {
+      "label": "ساعة التشغيل اليومية",
+      "hint": "تُرسَل التذكيرات اليومية (الوثائق، العقود، الدفعات، الفترات، ملخّص الموافقات) في هذه الساعة بتوقيت المطعم."
+    },
+    "groups": {
+      "attendance": {
+        "title": "الحضور",
+        "description": "تذكيرات المناوبات والبصمة."
+      },
+      "documents": {
+        "title": "الوثائق والعقود",
+        "description": "كم مبكرًا تعلم الموارد البشرية بما يوشك على الانتهاء."
+      },
+      "work": {
+        "title": "المحاسبة والموافقات",
+        "description": "الفترات التي توشك أن تُغلق، والطلبات المتأخرة."
+      },
+      "retention": {
+        "title": "الاحتفاظ بالإشعارات",
+        "description": "تُحذف الإشعارات الأقدم بعد هذه المدة."
+      }
+    },
+    "fields": {
+      "shift_reminder_minutes": "تذكير الموظف قبل المناوبة بـ",
+      "absent_after_minutes": "إبلاغ المدير إن لم يبصم الموظف بعد",
+      "missing_checkout_minutes": "التذكير ببصمة الخروج بعد نهاية المناوبة بـ",
+      "document_expiry_days": "قبل انتهاء الوثيقة بـ",
+      "contract_ending_days": "قبل انتهاء العقد بـ",
+      "probation_ending_days": "قبل انتهاء فترة التجربة بـ",
+      "period_closing_days": "قبل إغلاق الفترة المالية بـ",
+      "overdue_approval_hours": "التذكير بالموافقات المنتظرة أكثر من",
+      "retention_read_days": "حذف الإشعارات المقروءة بعد",
+      "retention_all_days": "حذف كل الإشعارات بعد",
+      "daily_run_hour": "ساعة التشغيل اليومية"
+    },
+    "units": {
+      "minutes": "دقيقة",
+      "hours": "ساعة",
+      "days": "يوم"
+    },
+    "range": "من {{min}} إلى {{max}} {{unit}}",
+    "zeroOff": "القيمة 0 توقفه",
+    "isOff": "متوقف",
+    "batches": {
+      "title": "تذكيرات انتهاء الدفعات تتبع إعدادات المخزون.",
+      "link": "فتح إعدادات المخزون"
+    },
+    "errors": {
+      "whole": "أدخل عددًا صحيحًا.",
+      "range": "أدخل عددًا ضمن المدى المسموح.",
+      "retention": "يجب ألّا تقل عن مدة الإشعارات المقروءة."
+    },
+    "saved": "حُفظت إعدادات الإشعارات",
+    "discard": "تجاهل التغييرات",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…",
+    "updatedAt": "آخر تعديل {{when}}",
+    "neverUpdated": "تُستخدم الإعدادات الافتراضية"
+  },
+  "jobs": {
+    "title": "المهام المجدولة",
+    "description": "ما يعمل من تلقاء نفسه، ومتى عمل آخر مرة، وكيف كانت النتيجة. «التشغيل الآن» لا يرسل التذكير نفسه مرتين.",
+    "empty": "لا مهام بعد.",
+    "names": {
+      "shift_starting": "اقتراب بدء المناوبة",
+      "absent_today": "الغياب اليوم",
+      "missing_checkout": "نسيان بصمة الخروج",
+      "documents_expiry": "الوثائق القريبة من الانتهاء",
+      "contracts_ending": "انتهاء العقود وفترات التجربة",
+      "batches_expiry": "الدفعات القريبة من الانتهاء",
+      "period_closing": "اقتراب إغلاق الفترة",
+      "overdue_digest": "ملخّص الموافقات المنتظرة",
+      "retention": "حذف الإشعارات القديمة"
+    },
+    "unknown": "مهمة أخرى",
+    "frequency": {
+      "minute": "كل دقيقة",
+      "daily": "كل يوم"
+    },
+    "status": {
+      "ok": "نجحت",
+      "error": "فشلت",
+      "running": "قيد التشغيل",
+      "never": "لم تعمل بعد"
+    },
+    "count_zero": "لم يُرسَل أي إشعار",
+    "count_one": "أُرسل إشعار واحد",
+    "count_two": "أُرسل إشعاران",
+    "count_few": "أُرسلت {{count}} إشعارات",
+    "count_many": "أُرسل {{count}} إشعارًا",
+    "count_other": "أُرسل {{count}} إشعار",
+    "lastRun": "آخر تشغيل {{when}}",
+    "neverRun": "لم تعمل بعد",
+    "run": "تشغيل الآن",
+    "ran_zero": "عملت «{{name}}»: لا إشعارات جديدة",
+    "ran_one": "عملت «{{name}}»: إشعار جديد واحد",
+    "ran_two": "عملت «{{name}}»: إشعاران جديدان",
+    "ran_few": "عملت «{{name}}»: {{count}} إشعارات جديدة",
+    "ran_many": "عملت «{{name}}»: {{count}} إشعارًا جديدًا",
+    "ran_other": "عملت «{{name}}»: {{count}} إشعار جديد",
+    "failed": "فشلت «{{name}}»"
+  },
+  "announcements": {
+    "title": "الإعلانات",
+    "description": "رسائل الإدارة التي تصل إلى جرس الجميع.",
+    "new": "إعلان جديد",
+    "showWithdrawn": "عرض المسحوبة",
+    "empty": {
+      "title": "لا إعلانات بعد",
+      "description": "اكتب إعلانًا ليصل إلى كل الموظفين، أو إلى فروع أو أدوار محددة دفعة واحدة."
+    },
+    "sentBy": "{{name}} · {{when}}",
+    "active": "نشط",
+    "withdrawnOn": "سُحب {{when}}",
+    "recipients_zero": "لم يصل إلى أحد",
+    "recipients_one": "وصل إلى شخص واحد",
+    "recipients_two": "وصل إلى شخصين",
+    "recipients_few": "وصل إلى {{count}} أشخاص",
+    "recipients_many": "وصل إلى {{count}} شخصًا",
+    "recipients_other": "وصل إلى {{count}} شخص",
+    "withdraw": "سحب",
+    "withdrawTitle": "سحب «{{title}}»؟",
+    "withdrawDescription_zero": "سيختفي من الجرس. لا يمكن التراجع عن ذلك.",
+    "withdrawDescription_one": "سيختفي من جرس الشخص الذي وصله. لا يمكن التراجع عن ذلك.",
+    "withdrawDescription_two": "سيختفي من جرس الشخصين اللذين وصلهما. لا يمكن التراجع عن ذلك.",
+    "withdrawDescription_few": "سيختفي من جرس {{count}} أشخاص وصلهم. لا يمكن التراجع عن ذلك.",
+    "withdrawDescription_many": "سيختفي من جرس {{count}} شخصًا وصلهم. لا يمكن التراجع عن ذلك.",
+    "withdrawDescription_other": "سيختفي من جرس {{count}} شخص وصلهم. لا يمكن التراجع عن ذلك.",
+    "cancel": "إلغاء",
+    "withdrawn": "سُحب الإعلان",
+    "sent_zero": "أُرسل الإعلان",
+    "sent_one": "أُرسل الإعلان إلى شخص واحد",
+    "sent_two": "أُرسل الإعلان إلى شخصين",
+    "sent_few": "أُرسل الإعلان إلى {{count}} أشخاص",
+    "sent_many": "أُرسل الإعلان إلى {{count}} شخصًا",
+    "sent_other": "أُرسل الإعلان إلى {{count}} شخص",
+    "audience": {
+      "all": "الجميع",
+      "allHint": "كل المستخدمين النشطين في المطعم",
+      "branches": "فروع",
+      "branchesHint": "كل من يعمل في الفروع التي تختارها",
+      "roles": "أدوار",
+      "rolesHint": "كل من لديه الأدوار التي تختارها",
+      "branchesCount_zero": "بلا فروع",
+      "branchesCount_one": "فرع واحد",
+      "branchesCount_two": "فرعان",
+      "branchesCount_few": "{{count}} فروع",
+      "branchesCount_many": "{{count}} فرعًا",
+      "branchesCount_other": "{{count}} فرع",
+      "rolesCount_zero": "بلا أدوار",
+      "rolesCount_one": "دور واحد",
+      "rolesCount_two": "دوران",
+      "rolesCount_few": "{{count}} أدوار",
+      "rolesCount_many": "{{count}} دورًا",
+      "rolesCount_other": "{{count}} دور",
+      "andMore": "{{names}} و{{count}} غيرها"
+    },
+    "form": {
+      "title": "إعلان جديد",
+      "description": "يصل إلى جرس كل من تختارهم فورًا.",
+      "send": "إرسال الإعلان",
+      "preview": "كيف سيظهر",
+      "previewTitle": "يظهر العنوان هنا",
+      "previewBody": "وأول أسطر النص هنا."
+    },
+    "fields": {
+      "title": "العنوان",
+      "titlePlaceholder": "مثلًا: اجتماع الموظفين يوم الخميس",
+      "body": "النص",
+      "bodyPlaceholder": "اكتب ما يحتاج الجميع إلى معرفته…",
+      "audience": "من يصله",
+      "branches": "الفروع",
+      "allBranches": "كل فروعي",
+      "roles": "الأدوار",
+      "left_zero": "لم يتبقَّ أي حرف",
+      "left_one": "يتبقّى حرف واحد",
+      "left_two": "يتبقّى حرفان",
+      "left_few": "يتبقّى {{count}} أحرف",
+      "left_many": "يتبقّى {{count}} حرفًا",
+      "left_other": "يتبقّى {{count}} حرف"
+    },
+    "errors": {
+      "title": "اكتب عنوانًا.",
+      "titleMax": "العنوان طويل جدًا.",
+      "body": "اكتب النص.",
+      "bodyMax": "النص طويل جدًا.",
+      "branches": "اختر فرعًا واحدًا على الأقل.",
+      "roles": "اختر دورًا واحدًا على الأقل."
+    }
+  }
+}

@@ -1,0 +1,371 @@
+import {
+  forwardRef,
+  useState,
+} from "react";
+
+import {
+  ArrowLeft,
+  Banknote,
+  Check,
+  CreditCard,
+  Loader2,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+  UtensilsCrossed,
+  ShoppingBasket,
+} from "lucide-react";
+
+import {
+  cartTotals,
+} from "../cart/cart";
+
+import type {
+  CartAction,
+  CartLine,
+  CartState,
+} from "../cart/cart";
+
+import {
+  ItemPicture,
+} from "../shared/ItemPicture";
+
+import {
+  BottomSheet,
+} from "./BottomSheet";
+
+import {
+  useDigital,
+} from "./digital-context";
+
+/*
+ * ==========================================
+ * CART BAR → CART → CHECKOUT → SENT
+ * ==========================================
+ *
+ * Checkout is DESIGN ONLY for now: there is
+ * no orders module or payment in the
+ * contracts yet. "Place order" goes through
+ * `onPlaceOrder` (a pretend one by default)
+ * so the real call drops in later.
+ */
+
+/*
+ * What just landed in the cart: a card rises
+ * over the bar with its picture and name, the
+ * bag gulps, the count jumps, a shine runs
+ * across the bar.
+ */
+export interface JustAdded {
+  key: number;
+  name: string;
+  qty: number;
+  imageUrl: string | null;
+  art: CartLine["art"];
+}
+
+export const CartBar = forwardRef<HTMLButtonElement, { cart: CartState; onOpen: () => void; added?: JustAdded | null }>(function CartBar({ cart, onOpen, added = null }, ref) {
+  const { t, price, mediaBase } = useDigital();
+  const { count, subtotal } = cartTotals(cart);
+
+  if (count === 0) {
+    return null;
+  }
+
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 p-3">
+      {added && (
+        <div key={added.key} role="status" className="mr-added mb-2 flex items-center gap-3 rounded-2xl bg-(--mr-surface) p-2 pe-4 text-(--mr-text) shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] ring-1 ring-(--mr-border)">
+          <span className="relative size-12 shrink-0 overflow-hidden rounded-xl">
+            <ItemPicture name={added.name} imageUrl={added.imageUrl} art={added.art} mediaBase={mediaBase} className="size-full" />
+          </span>
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block text-xs font-semibold text-(--mr-accent-text)">{t("cart.added")}</span>
+            <span className="block truncate font-bold" style={{ fontFamily: "var(--mr-font-item)" }}>
+              {added.qty > 1 ? `${added.qty} × ${added.name}` : added.name}
+            </span>
+          </span>
+          <span className="flex size-7 items-center justify-center rounded-full bg-(--mr-primary) text-(--mr-on-primary)">
+            <Check className="size-4" strokeWidth={3} aria-hidden="true" />
+          </span>
+        </div>
+      )}
+      <button
+        ref={ref}
+        key={added?.key ?? 0}
+        type="button"
+        onClick={onOpen}
+        className={`mr-rise pointer-events-auto relative flex h-14 w-full items-center gap-3 overflow-hidden rounded-full bg-(--mr-primary) ps-2 pe-5 text-(--mr-on-primary) shadow-[0_12px_30px_rgba(0,0,0,0.3)] ${added ? "mr-shine" : ""}`}
+      >
+        <span className={`relative flex size-10 items-center justify-center rounded-full bg-(--mr-on-primary)/15 ${added ? "mr-gulp" : ""}`}>
+          <ShoppingBag className="size-5" aria-hidden="true" />
+          <span className={`absolute -end-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-(--mr-accent) px-1 text-[0.7rem] leading-5 font-bold text-(--mr-on-accent) ${added ? "mr-count-bump" : ""}`}>
+            {count}
+          </span>
+        </span>
+        <span className="flex flex-1 flex-col items-start leading-tight">
+          <span className="font-bold">{t("cart.viewOrder")}</span>
+          <span className="text-xs opacity-85">{t("cart.items", { count })}</span>
+        </span>
+        <span className="text-lg font-extrabold" style={{ fontFamily: "var(--mr-font-price)" }}>
+          {price(subtotal)}
+        </span>
+      </button>
+    </div>
+  );
+});
+
+export interface CartSheetProps {
+  open: boolean;
+  cart: CartState;
+  dispatch: (action: CartAction) => void;
+  onClose: () => void;
+  onCheckout: () => void;
+}
+
+export function CartSheet({ open, cart, dispatch, onClose, onCheckout }: CartSheetProps) {
+  const { t, price, mediaBase } = useDigital();
+  const { count, subtotal } = cartTotals(cart);
+
+  return (
+    <BottomSheet
+      open={open}
+      onClose={onClose}
+      label={t("cart.title")}
+      footer={
+        count > 0 && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between font-bold">
+              <span>{t("cart.subtotal")}</span>
+              <span className="text-lg">{price(subtotal)}</span>
+            </div>
+            <button type="button" onClick={onCheckout} className="flex h-12 w-full items-center justify-center rounded-full bg-(--mr-primary) font-bold text-(--mr-on-primary) shadow-md">
+              {t("cart.checkout")}
+            </button>
+          </div>
+        )
+      }
+    >
+      <div className="px-5 pt-3 pb-4">
+        <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>
+          {t("cart.title")}
+        </h2>
+        {count > 0 && <p className="text-sm text-(--mr-muted)">{t("cart.items", { count })}</p>}
+
+        {count === 0 ? (
+          <div className="flex flex-col items-center py-10 text-center">
+            <div className="flex size-16 items-center justify-center rounded-full bg-(--mr-primary-soft) text-(--mr-primary-text)">
+              <ShoppingBasket className="size-7" aria-hidden="true" />
+            </div>
+            <p className="mt-3 font-bold">{t("cart.empty")}</p>
+            <p className="text-sm text-(--mr-muted)">{t("cart.emptyHint")}</p>
+          </div>
+        ) : (
+          <ul className="mt-3 divide-y divide-(--mr-border)">
+            {cart.lines.map((line) => (
+              <li key={line.key} className="mr-fade flex gap-3 py-3">
+                <div className="size-14 shrink-0 overflow-hidden rounded-xl">
+                  <ItemPicture name={line.name} imageUrl={line.imageUrl} art={line.art} mediaBase={mediaBase} className="size-full" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="font-bold">{line.name}</p>
+                  {line.options.length > 0 && <p className="text-xs text-(--mr-muted)">{line.options.map((option) => option.name).join(" · ")}</p>}
+                  <p className="mt-0.5 text-sm font-bold text-(--mr-primary-text)">{price(line.unitPrice * BigInt(line.qty))}</p>
+                </div>
+                <div className="flex items-center self-center rounded-full ring-1 ring-(--mr-border)">
+                  <button
+                    type="button"
+                    aria-label={line.qty === 1 ? t("cart.remove", { name: line.name }) : t("cart.decrease", { name: line.name })}
+                    onClick={() => dispatch({ type: "setQty", key: line.key, qty: line.qty - 1 })}
+                    className="flex size-8 items-center justify-center"
+                  >
+                    {line.qty === 1 ? <Trash2 className="size-3.5" aria-hidden="true" /> : <Minus className="size-3.5" aria-hidden="true" />}
+                  </button>
+                  <span className="w-6 text-center text-sm font-bold tabular-nums">{line.qty}</span>
+                  <button
+                    type="button"
+                    aria-label={t("cart.increase", { name: line.name })}
+                    onClick={() => dispatch({ type: "setQty", key: line.key, qty: line.qty + 1 })}
+                    className="flex size-8 items-center justify-center"
+                  >
+                    <Plus className="size-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </BottomSheet>
+  );
+}
+
+/* ------------------------------------------
+ * CHECKOUT (design) + SENT
+ * ------------------------------------------ */
+
+export interface PlacedOrder {
+  number: string;
+}
+
+export interface OrderRequest {
+  orderType: "dine_in" | "takeaway";
+  table: string;
+  name: string;
+  payment: "counter" | "card";
+  cart: CartState;
+}
+
+export interface CheckoutSheetProps {
+  open: boolean;
+  cart: CartState;
+  onClose: () => void;
+  onBack: () => void;
+  onPlace: (order: OrderRequest) => Promise<PlacedOrder>;
+  onDone: () => void;
+}
+
+function Choice({ on, icon, label, onClick }: { on: boolean; icon: React.ReactNode; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      className={`flex flex-1 flex-col items-center gap-1.5 rounded-2xl p-3 text-sm font-bold transition ${on ? "bg-(--mr-primary) text-(--mr-on-primary) shadow-md" : "bg-(--mr-surface) ring-1 ring-(--mr-border)"}`}
+    >
+      {icon}
+      {label}
+    </button>
+  );
+}
+
+export function CheckoutSheet({ open, cart, onClose, onBack, onPlace, onDone }: CheckoutSheetProps) {
+  const { t, price } = useDigital();
+  const [orderType, setOrderType] = useState<OrderRequest["orderType"]>("dine_in");
+  const [table, setTable] = useState("");
+  const [name, setName] = useState("");
+  const [payment, setPayment] = useState<OrderRequest["payment"]>("counter");
+  const [busy, setBusy] = useState(false);
+  const [placed, setPlaced] = useState<PlacedOrder | null>(null);
+  const [tableError, setTableError] = useState(false);
+  const { subtotal } = cartTotals(cart);
+
+  const place = async () => {
+    if (orderType === "dine_in" && !table.trim()) {
+      setTableError(true);
+
+      return;
+    }
+
+    setBusy(true);
+
+    try {
+      setPlaced(await onPlace({ orderType, table: table.trim(), name: name.trim(), payment, cart }));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const finish = () => {
+    setPlaced(null);
+    setTable("");
+    setName("");
+    onDone();
+  };
+
+  const field = "h-12 w-full rounded-2xl bg-(--mr-surface) px-4 ring-1 ring-(--mr-border) outline-none focus:ring-2 focus:ring-(--mr-primary)";
+
+  return (
+    <BottomSheet open={open} onClose={placed ? finish : onClose} label={t("checkout.title")} tall>
+      {placed ? (
+        <div className="flex min-h-full flex-col items-center justify-center px-8 py-10 text-center">
+          <svg viewBox="0 0 100 100" className="size-28" aria-hidden="true">
+            <circle cx="50" cy="50" r="44" fill="var(--mr-primary-soft)" />
+            <circle className="mr-draw" pathLength={1} cx="50" cy="50" r="44" fill="none" stroke="var(--mr-primary)" strokeWidth="5" strokeLinecap="round" transform="rotate(-90 50 50)" />
+            <path className="mr-draw" pathLength={1} d="M31 52l13 13 26-29" fill="none" stroke="var(--mr-primary)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: "650ms" }} />
+          </svg>
+          <h2 className="mr-rise mt-5 text-3xl font-bold" style={{ fontFamily: "var(--mr-font-heading)", animationDelay: "500ms" }}>
+            {t("success.title")}
+          </h2>
+          <p className="mr-rise mt-1 text-(--mr-muted)" style={{ animationDelay: "650ms" }}>
+            {t("success.body")}
+          </p>
+          <p className="mr-rise mt-4 rounded-full bg-(--mr-primary-soft) px-4 py-1.5 font-bold text-(--mr-primary-text)" style={{ animationDelay: "800ms" }}>
+            {t("success.number", { number: placed.number })}
+          </p>
+          <button type="button" onClick={finish} className="mt-8 h-12 rounded-full bg-(--mr-primary) px-8 font-bold text-(--mr-on-primary) shadow-md">
+            {t("success.again")}
+          </button>
+        </div>
+      ) : (
+        <div className="flex min-h-full flex-col">
+          <div className="flex items-center gap-2 px-3 pt-2">
+            <button type="button" onClick={onBack} aria-label={t("checkout.back")} className="flex size-10 items-center justify-center rounded-full hover:bg-(--mr-primary-soft)">
+              <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden="true" />
+            </button>
+            <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>
+              {t("checkout.title")}
+            </h2>
+          </div>
+
+          <div className="flex-1 space-y-6 px-5 py-4">
+            <div className="space-y-2">
+              <p className="font-bold">{t("checkout.orderType")}</p>
+              <div className="flex gap-2">
+                <Choice on={orderType === "dine_in"} icon={<UtensilsCrossed className="size-5" aria-hidden="true" />} label={t("checkout.dineIn")} onClick={() => setOrderType("dine_in")} />
+                <Choice on={orderType === "takeaway"} icon={<ShoppingBag className="size-5" aria-hidden="true" />} label={t("checkout.takeaway")} onClick={() => setOrderType("takeaway")} />
+              </div>
+            </div>
+
+            {orderType === "dine_in" && (
+              <label className="block space-y-1.5">
+                <span className="font-bold">{t("checkout.table")}</span>
+                <input
+                  value={table}
+                  inputMode="numeric"
+                  onChange={(event) => {
+                    setTable(event.target.value);
+                    setTableError(false);
+                  }}
+                  aria-invalid={tableError}
+                  className={`${field} ${tableError ? "ring-2 ring-(--mr-accent)" : ""}`}
+                />
+                {tableError && <span className="text-sm font-semibold text-(--mr-accent-text)">{t("checkout.tableRequired")}</span>}
+              </label>
+            )}
+
+            <label className="block space-y-1.5">
+              <span className="font-bold">{t("checkout.name")}</span>
+              <input value={name} onChange={(event) => setName(event.target.value)} autoComplete="given-name" className={field} />
+            </label>
+
+            <div className="space-y-2">
+              <p className="font-bold">{t("checkout.payment")}</p>
+              <div className="flex gap-2">
+                <Choice on={payment === "counter"} icon={<Banknote className="size-5" aria-hidden="true" />} label={t("checkout.payCounter")} onClick={() => setPayment("counter")} />
+                <Choice on={payment === "card"} icon={<CreditCard className="size-5" aria-hidden="true" />} label={t("checkout.payCard")} onClick={() => setPayment("card")} />
+              </div>
+            </div>
+          </div>
+
+          <div className="sticky bottom-0 space-y-3 border-t border-(--mr-border) bg-(--mr-bg) p-4">
+            <div className="flex items-center justify-between font-bold">
+              <span>{t("checkout.total")}</span>
+              <span className="text-lg">{price(subtotal)}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void place()}
+              disabled={busy}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-(--mr-primary) font-bold text-(--mr-on-primary) shadow-md disabled:opacity-70"
+            >
+              {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+              {t("checkout.place", { total: price(subtotal) })}
+            </button>
+          </div>
+        </div>
+      )}
+    </BottomSheet>
+  );
+}

@@ -71,6 +71,10 @@ import type {
   DefaultLocation,
 } from "../locations.types";
 
+import {
+  useItemWarehouses,
+} from "../../items/items.queries";
+
 /*
  * ==========================================
  * DEFAULT SHELVES (item page, ?tab=shelves)
@@ -88,8 +92,10 @@ import type {
  *
  * One row per warehouse people move stock in
  * (no system ones; for a branch item only
- * that branch's warehouses): its default
- * shelf, or "None" with "Set".
+ * that branch's warehouses — plus any
+ * warehouse that holds the item, after-test
+ * §E1): its default shelf, or "None" with
+ * "Set".
  */
 export function ItemDefaultLocationsTab({
   item,
@@ -135,16 +141,35 @@ export function ItemDefaultLocationsTab({
   ] =
     useState<DefaultLocation | null>(null);
 
+  /*
+   * Where the item is now — e.g. a branch
+   * item that was sent to a main warehouse
+   * still needs a shelf there.
+   */
+  const stockedQuery =
+    useItemWarehouses(
+      item.id,
+    );
+
   const warehouses =
     useMemo(
-      () =>
-        lookups.pickableWarehouses.filter(
+      () => {
+        const holding =
+          new Set(
+            (stockedQuery.data ?? []).map(
+              (row) => row.warehouseId,
+            ),
+          );
+
+        return lookups.pickableWarehouses.filter(
           (warehouse) =>
             !item.branchId ||
             warehouse.branchId ===
-              item.branchId,
-        ),
-      [lookups.pickableWarehouses, item.branchId],
+              item.branchId ||
+            holding.has(warehouse.id),
+        );
+      },
+      [lookups.pickableWarehouses, item.branchId, stockedQuery.data],
     );
 
   const byWarehouse =

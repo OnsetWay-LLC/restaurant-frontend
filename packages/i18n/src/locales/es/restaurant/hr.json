@@ -266,6 +266,10 @@
       "save": "Guardar",
       "created": "Departamento «{{name}}» añadido.",
       "updated": "Departamento «{{name}}» guardado."
+    },
+    "remove": {
+      "button": "Eliminar departamento",
+      "description": "Solo se puede eliminar un departamento sin subdepartamentos ni puestos."
     }
   },
   "positions": {
@@ -348,6 +352,20 @@
       "empty": "No hay puestos que mostrar.",
       "expand": "Mostrar los puestos de {{title}}",
       "collapse": "Ocultar los puestos de {{title}}"
+    },
+    "remove": {
+      "button": "Eliminar puesto",
+      "description": "Solo se puede eliminar un puesto sin empleados ni puestos dependientes.",
+      "openEmployees": "Abrir empleados"
+    },
+    "restore": {
+      "title": "¿Restaurar «{{title}}»?",
+      "description": "Vuelve a estar activo y aparece en listas y selectores.",
+      "confirm": "Restaurar puesto",
+      "cancel": "Cancelar",
+      "success": "«{{title}}» se restauró.",
+      "parentTitle": "Restaura primero «{{parent}}»",
+      "parentHint": "Este puesto depende de «{{parent}}», que está archivado o detenido."
     }
   },
   "documents": {

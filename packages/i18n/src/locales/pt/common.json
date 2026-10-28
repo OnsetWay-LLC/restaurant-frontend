@@ -69,7 +69,10 @@
     "apps": "Aplicações",
     "backToApps": "Voltar às aplicações",
     "myAccount": "A minha conta",
-    "notifications": "Notificações"
+    "notifications": "Notificações",
+    "forbiddenTitle": "Você não tem acesso a esta página",
+    "forbiddenDescription": "Sua função não permite isso. Peça a permissão ao administrador, ou que atribua a função no nível certo.",
+    "forbiddenNeeds": "Permissão em falta: {{permission}}. Peça ao administrador para adicioná-la, ou para atribuir a função ao restaurante inteiro se forem dados compartilhados."
   },
   "theme": {
     "appearance": "Aparência",
@@ -102,5 +105,64 @@
   "comingSoon": {
     "title": "{{application}} está a chegar",
     "description": "Esta aplicação ainda não está pronta. Entretanto, registe o ponto e veja o seu horário em A minha conta."
+  },
+  "delete": {
+    "title": "Excluir «{{name}}»?",
+    "description": "Verifique antes de continuar.",
+    "outcomes": {
+      "deleted": "Nunca usado → excluído definitivamente.",
+      "archived": "Com histórico → arquivado: some das listas e continua nos registros antigos."
+    },
+    "confirm": "Excluir",
+    "deleting": "Excluindo…",
+    "blockedTitle": "Ainda não pode ser excluído:",
+    "success": {
+      "deleted": "«{{name}}» foi excluído.",
+      "archived": "«{{name}}» foi arquivado. Continua nos registros antigos — ative «Mostrar arquivados» para vê-lo."
+    },
+    "blockers": {
+      "assignments_one": "Atribuído a 1 usuário",
+      "assignments_other": "Atribuído a {{count}} usuários",
+      "childRoles_one": "1 função herda dela",
+      "childRoles_other": "{{count}} funções herdam dela",
+      "childBranches_one": "1 filial depende dela",
+      "childBranches_other": "{{count}} filiais dependem dela",
+      "warehouses_one": "Tem 1 armazém",
+      "warehouses_other": "Tem {{count}} armazéns",
+      "employees_one": "1 funcionário ativo",
+      "employees_other": "{{count}} funcionários ativos",
+      "subDepartments_one": "1 subdepartamento",
+      "subDepartments_other": "{{count}} subdepartamentos",
+      "positions_one": "1 cargo",
+      "positions_other": "{{count}} cargos",
+      "childPositions_one": "1 cargo depende dele",
+      "childPositions_other": "{{count}} cargos dependem dele",
+      "inUse": "Ainda está em uso.",
+      "stock": "Ainda há estoque.",
+      "stockQty": "Ainda há estoque: {{qty}}.",
+      "headOffice": "A sede não pode ser excluída.",
+      "systemRole": "Funções do sistema não podem ser alteradas nem excluídas.",
+      "systemWarehouse": "Armazéns do sistema não podem ser excluídos.",
+      "openTransfers": "Há transferências abertas — conclua ou cancele-as primeiro.",
+      "openCount": "Há um inventário aberto — conclua-o primeiro.",
+      "lastOwner": "É o último proprietário ativo — dê a função de proprietário a outra pessoa primeiro.",
+      "self": "Você não pode excluir a sua própria conta."
+    }
+  },
+  "archived": {
+    "show": "Mostrar arquivados",
+    "badge": "Arquivado",
+    "since": "Arquivado {{date}}",
+    "notConnected": "ainda não conectado",
+    "restore": "Restaurar",
+    "on": "Arquivado em {{date}}"
+  },
+  "phone": {
+    "country": "Código do país",
+    "noCountry": "Nenhum país correspondente",
+    "placeholder": "79 123 4567",
+    "hint": "Com o código do país, ex. +962 79 123 4567.",
+    "invalid": "Digite o número com o código do país: + e 7–15 dígitos.",
+    "legacy": "Salvo no formato antigo. Será salvo no formato internacional ao salvar."
   }
 }

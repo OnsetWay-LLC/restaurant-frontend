@@ -263,6 +263,7 @@ export function OvertimePage() {
               ? "error"
               : "ready"
         }
+        error={query.error}
         onRetry={() => {
           void query.refetch();
         }}

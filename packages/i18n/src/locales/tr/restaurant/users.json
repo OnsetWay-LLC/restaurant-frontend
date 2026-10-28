@@ -189,8 +189,9 @@
     },
     "tenantOnlyWarning": {
       "title": "Muhasebe şube düzeyinde çalışmaz",
-      "description": "Bu rolde muhasebe yetkileri var ve muhasebe yalnızca tüm restoran için çalışır. Şubelere verilirse bu ekranlar kullanıcıya açılmaz; ihtiyacı varsa «Tüm restoran»ı seçin."
-    }
+      "description": "Bu rol, yalnızca tüm restoran düzeyinde çalışan ortak restoran verilerine (muhasebe, birimler, ürün kataloğu veya ayarlar) yetkiler içeriyor. Şubelerde verildiğinde kullanıcı için çalışmaz — ihtiyacı varsa “Tüm restoran”ı seçin:"
+    },
+    "headOfficeIsBranch": "Merkez de diğerleri gibi bir şubedir: onu seçmek tüm restoran anlamına gelmez."
   },
   "permissions": {
     "summary": {
@@ -263,5 +264,13 @@
     "sending": "Gönderiliyor…",
     "resent": "Yeni bağlantı {{email}} adresine gönderildi",
     "oldLinkInvalid": "Önceki bağlantı artık çalışmıyor."
+  },
+  "remove": {
+    "button": "Kullanıcıyı sil",
+    "description": "Rolleri sona erer ve her yerden çıkış yapılır. Hiç giriş yapmadıysa hesap kalıcı olarak silinir; yoksa kayıtlarda «Sonlandırıldı» olarak kalır.",
+    "success": {
+      "deleted": "{{name}} hesabı silindi.",
+      "archived": "{{name}} hesabı sonlandırıldı. Kayıtlarda kalır — «Sonlandırıldı» filtresine bakın."
+    }
   }
 }

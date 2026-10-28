@@ -548,3 +548,35 @@ export interface CreateTemplateRequestDto {
   lines: { item_id: string; qty: number; uom_id: string }[];
   notes?: string;
 }
+
+/*
+ * GET /transfers/source-stock (contract
+ * 2026-10-21): what the sending warehouse can
+ * give, for a request from a linked warehouse.
+ * No shelves or batches — the sender's issue
+ * picks them.
+ */
+export interface SourceStockDto {
+  item_id: string;
+  sku: string | null;
+  name: string;
+  base_uom_id: string;
+  base_uom_code: string | null;
+  base_uom_name: string | null;
+
+  /*
+   * Base unit: usable stock minus what open
+   * requests hold.
+   */
+  qty_available: string;
+}
+
+export interface SourceStockItem {
+  id: string;
+  sku: string | null;
+  name: string;
+  baseUomId: string;
+  baseUomCode: string | null;
+  baseUomName: string | null;
+  qtyAvailable: string;
+}

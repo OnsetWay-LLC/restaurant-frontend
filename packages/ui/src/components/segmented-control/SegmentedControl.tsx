@@ -55,6 +55,13 @@ export interface SegmentedControlProps {
 
   name?: string;
 
+  /*
+   * "primary": the chosen option is filled
+   * with the brand colour (for a main
+   * question, e.g. "Request | Send").
+   */
+  tone?: "neutral" | "primary";
+
   className?: string;
 }
 
@@ -67,6 +74,7 @@ export function SegmentedControl({
   disabled,
   dir,
   name,
+  tone = "neutral",
   className,
   "aria-label": ariaLabel,
 }: SegmentedControlProps) {
@@ -100,8 +108,9 @@ export function SegmentedControl({
             "text-fg-secondary transition-[background-color,color,box-shadow]",
             "hover:text-fg",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
-            "group data-[state=checked]:bg-surface data-[state=checked]:text-fg data-[state=checked]:shadow-sm",
-            "data-[state=checked]:ring-1 data-[state=checked]:ring-brand-primary/45",
+            tone === "primary"
+              ? "group data-[state=checked]:bg-action-primary data-[state=checked]:text-action-primary-fg data-[state=checked]:shadow-sm"
+              : "group data-[state=checked]:bg-surface data-[state=checked]:text-fg data-[state=checked]:shadow-sm data-[state=checked]:ring-1 data-[state=checked]:ring-brand-primary/45",
             "disabled:cursor-not-allowed disabled:opacity-50",
             hasDescriptions ? "py-2.5" : size === "sm" ? "h-8" : "h-10",
           )}
@@ -118,7 +127,12 @@ export function SegmentedControl({
               </span>
             )}
 
-            <span className="truncate">{option.label}</span>
+            {/*
+              With a description the option is a
+              small card: let the title wrap on
+              narrow screens instead of cutting it.
+            */}
+            <span className={hasDescriptions ? "text-balance" : "truncate"}>{option.label}</span>
 
             {option.count !== undefined && (
               <span
@@ -144,7 +158,14 @@ export function SegmentedControl({
           </span>
 
           {option.description && (
-            <span className="type-caption text-fg-muted">{option.description}</span>
+            <span
+              className={cn(
+                "type-caption text-fg-muted",
+                tone === "primary" && "group-data-[state=checked]:text-action-primary-fg/85",
+              )}
+            >
+              {option.description}
+            </span>
           )}
         </RadioGroupPrimitive.Item>
       ))}

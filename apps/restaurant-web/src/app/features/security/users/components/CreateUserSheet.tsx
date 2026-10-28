@@ -61,6 +61,10 @@ import {
   fieldErrorText,
 } from "./field-error";
 
+import {
+  PhoneField,
+} from "../../../../lib/phone-field";
+
 export interface CreateUserSheetProps {
   open: boolean;
 
@@ -98,6 +102,13 @@ export function CreateUserSheet({
       "restaurant/users",
     );
 
+  const {
+    t: tCommon,
+  } =
+    useTranslation(
+      "common",
+    );
+
   const createUser =
     useCreateUser();
 
@@ -118,6 +129,8 @@ export function CreateUserSheet({
         SEC_USER_EMAIL_EXISTS:
           "email",
         SEC_USER_PHONE_EXISTS:
+          "phone",
+        INVALID_PHONE:
           "phone",
         BRANCH_NOT_FOUND:
           "defaultBranchId",
@@ -390,15 +403,23 @@ export function CreateUserSheet({
           errors.phone,
           t,
         )}
+        description={tCommon(
+          "phone.hint",
+        )}
       >
-        <Input
-          id="user-phone"
-          type="tel"
-          dir="ltr"
-          autoComplete="off"
-          maxLength={30}
-          {...form.register(
-            "phone",
+        <Controller
+          control={form.control}
+          name="phone"
+          render={({ field }) => (
+            <PhoneField
+              id="user-phone"
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              isInvalid={Boolean(
+                errors.phone,
+              )}
+            />
           )}
         />
       </FormField>

@@ -3,6 +3,10 @@ import {
 } from "@onsetway/api-client";
 
 import type {
+  DeleteResultDto,
+} from "@onsetway/app-kit";
+
+import type {
   AccessibleBranchApiDto,
 } from "../../../branch/branch.types";
 
@@ -89,4 +93,15 @@ export async function updateBranch(
   );
 
   return mapBranch(data);
+}
+
+/*
+ * DELETE (after-test contract §A): never used
+ * → { deleted }; has history → { archived }.
+ * org.branch.update (tenant) — head office / in use → 409
+ */
+export async function deleteBranch(id: string): Promise<DeleteResultDto> {
+  const { data } = await getApiClient().delete<DeleteResultDto>(`/organization/branches/${id}`);
+
+  return data ?? {};
 }

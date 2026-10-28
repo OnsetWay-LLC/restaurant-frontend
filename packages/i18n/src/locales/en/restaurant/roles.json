@@ -60,8 +60,8 @@
   },
   "notices": {
     "system": {
-      "title": "System role — view only",
-      "description": "System roles come with every restaurant and can't be changed here. Use \"Create a similar role\" to make your own version."
+      "title": "System role — read only",
+      "description": "System roles come with every restaurant and can't be changed or deleted. Use “Create a similar role” to make your own version you can edit."
     },
     "readOnly": "You can view this role but not change it.",
     "noApp": {
@@ -94,7 +94,7 @@
   "access": {
     "title": "App access",
     "description": "Which apps can people with this role open?",
-    "note": "Opening an app is a permission like any other (app.restaurant.access, app.pos.access, app.kds.access)."
+    "note": "Opening an app is a permission like any other: it's saved with the role and applies on the next sign-in."
   },
   "permissions": {
     "title": "Permissions",
@@ -104,8 +104,11 @@
     "advanced": "Advanced",
     "advancedHint": "Also allow \"Denied\" (beats every other role)",
     "noResults": "No permissions match your search.",
-    "tenantOnlyNote": "These permissions work only when the role is given for the whole restaurant. Given on a branch, they open nothing — accounting is done at the head office.",
-    "selfServiceNote": "Every employee linked to their account punches and asks for corrections, leaves, short leaves, shift swaps and advances for themselves — no permission needed. The “Add” permissions here are only for asking on behalf of another employee."
+    "tenantOnlyNote": "These permissions work only when the role is given for the whole restaurant. Given on a branch, they open nothing — this data is shared by every branch and managed at the head office.",
+    "selfServiceNote": "Every employee linked to their account punches and asks for corrections, leaves, short leaves, shift swaps and advances for themselves — no permission needed. The “Add” permissions here are only for asking on behalf of another employee.",
+    "tenantOnlyRow": "Whole restaurant only: {{actions}}",
+    "viewAutoAdded": "“View” was turned on too — the other actions in this row need it.",
+    "viewRemovedActions": "The other actions in this row were turned off too, because they need “View”."
   },
   "parent": {
     "title": "Parent role",
@@ -120,5 +123,116 @@
     "saved": "Now inherits from {{name}}",
     "removed": "Parent role removed",
     "signOutNote": "Changing the parent changes access: people with this role will be asked to sign in again."
+  },
+  "systemRoles": {
+    "OWNER": {
+      "name": "Owner",
+      "description": "Full access to the restaurant and every branch."
+    },
+    "SYSTEM_ADMIN": {
+      "name": "System administrator",
+      "description": "Manages users, roles and system settings."
+    },
+    "GENERAL_MANAGER": {
+      "name": "General manager",
+      "description": "Runs the restaurant's operations across all branches."
+    },
+    "BRANCH_MANAGER": {
+      "name": "Branch manager",
+      "description": "Runs one branch: staff, attendance, stock and approvals."
+    },
+    "SHIFT_SUPERVISOR": {
+      "name": "Shift supervisor",
+      "description": "Oversees the shift and the team in the branch."
+    },
+    "HR_MANAGER": {
+      "name": "HR manager",
+      "description": "Manages employees, payroll and leave in all branches."
+    },
+    "HR_OFFICER": {
+      "name": "HR officer",
+      "description": "Handles day-to-day HR work in their branch."
+    },
+    "PAYROLL_OFFICER": {
+      "name": "Payroll officer",
+      "description": "Calculates salaries and prepares payroll runs."
+    },
+    "FINANCE_MANAGER": {
+      "name": "Finance manager",
+      "description": "Manages accounting and approves entries and periods."
+    },
+    "ACCOUNTANT": {
+      "name": "Accountant",
+      "description": "Records journal entries and follows the accounts."
+    },
+    "AUDITOR": {
+      "name": "Auditor",
+      "description": "Reads records and reports without changing them."
+    },
+    "INVENTORY_MANAGER": {
+      "name": "Inventory manager",
+      "description": "Manages items, warehouses and transfers in all branches."
+    },
+    "PURCHASING_OFFICER": {
+      "name": "Purchasing officer",
+      "description": "Manages suppliers and purchases."
+    },
+    "STOREKEEPER": {
+      "name": "Storekeeper",
+      "description": "Receives, issues and counts stock in their branch's warehouses."
+    },
+    "KITCHEN_MANAGER": {
+      "name": "Kitchen manager",
+      "description": "Runs the kitchen, recipes and prep in the branch."
+    },
+    "CHEF": {
+      "name": "Chef",
+      "description": "Prepares dishes and follows the recipes."
+    },
+    "KITCHEN": {
+      "name": "Kitchen",
+      "description": "Sees orders on the kitchen screen and updates them."
+    },
+    "CASHIER": {
+      "name": "Cashier",
+      "description": "Sells and takes payments at the point of sale."
+    },
+    "WAITER": {
+      "name": "Waiter",
+      "description": "Takes orders at the tables."
+    },
+    "DRIVER": {
+      "name": "Driver",
+      "description": "Delivers delivery orders."
+    },
+    "EMPLOYEE": {
+      "name": "Employee",
+      "description": "Self-service only: clock in, requests and payslips."
+    }
+  },
+  "clone": {
+    "defaultName": "Copy of {{name}}",
+    "title": "Create a role like «{{name}}»",
+    "description": "The new role starts with the same permissions and parent role. You can change them after.",
+    "willCopy_one": "It takes 1 permission from «{{source}}».",
+    "willCopy_other": "It takes {{count}} permissions from «{{source}}».",
+    "willInherit": "It also inherits from «{{parent}}», like the original.",
+    "submit": "Create the role",
+    "created": "«{{name}}» was created with the permissions of «{{source}}»."
+  },
+  "edit": {
+    "button": "Edit details",
+    "title": "Edit «{{name}}»",
+    "description": "Name, description and two-step verification. Permissions are changed in their tabs.",
+    "submit": "Save",
+    "saved": "«{{name}}» was saved.",
+    "noChanges": "Nothing changed."
+  },
+  "remove": {
+    "button": "Delete role",
+    "description": "People who have this role lose what it gave them. If it was ever assigned, it's archived instead of removed."
+  },
+  "assign": {
+    "suggested": "Suggested for this role"
   }
 }

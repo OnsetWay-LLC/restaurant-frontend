@@ -9,6 +9,7 @@ import {
 
 import {
   ArrowDownToLine,
+  ArrowLeftRight,
   ArrowRight,
   ArrowUpFromLine,
   Info,
@@ -144,6 +145,22 @@ import type {
   Voucher,
   VoucherDirection,
 } from "./vouchers.types";
+
+import {
+  NoLinksBanner,
+} from "../supply-links/components/NoLinksBanner";
+
+import {
+  useSupplierWarehouses,
+} from "../supply-links/link-pickers";
+
+import {
+  supplierAccessOf,
+} from "../supply-links/supply-links-logic";
+
+import {
+  useSupplyLinks,
+} from "../supply-links/supply-links.queries";
 
 /*
  * ==========================================
@@ -433,6 +450,16 @@ function VoucherEditor({
           "supplierId",
         SUPPLIER_NOT_FOUND:
           "supplierId",
+        SUPPLIER_ARCHIVED:
+          "supplierId",
+        /*
+         * After-test §D: the supplier may not
+         * deliver to this warehouse.
+         */
+        SUPPLY_LINK_REQUIRED:
+          "warehouseId",
+        WAREHOUSE_ARCHIVED:
+          "warehouseId",
       },
     });
 
@@ -462,6 +489,50 @@ function VoucherEditor({
       direction,
       values.baseEffect as BaseEffect | "",
     );
+
+  /*
+   * A purchase: only the warehouses this
+   * supplier may deliver to (after-test
+   * §D9).
+   */
+  const purchaseSupplierId =
+    rules.supplierRequired
+      ? (values.supplierId ?? "")
+      : "";
+
+  const supplierWarehouses =
+    useSupplierWarehouses(
+      purchaseSupplierId,
+      values.warehouseId ?? "",
+    );
+
+  /*
+   * A purchase into a warehouse no supplier
+   * may deliver to (e.g. a branch store in
+   * automatic mode): say so, and offer a
+   * transfer instead.
+   */
+  const warehouseSupplierLinks =
+    useSupplyLinks(
+      {
+        warehouseId: values.warehouseId ?? "",
+        sourceType: "supplier",
+      },
+      rules.supplierRequired &&
+        Boolean(values.warehouseId),
+    );
+
+  const warehouseTakesNoSupplier =
+    rules.supplierRequired &&
+    Boolean(values.warehouseId) &&
+    Boolean(warehouseSupplierLinks.data) &&
+    supplierAccessOf(
+      (warehouseSupplierLinks.data ?? []).filter(
+        (link) =>
+          link.target.id ===
+          values.warehouseId,
+      ),
+    ) === "none";
 
   const shelvesQuery =
     useLocations(
@@ -770,6 +841,11 @@ function VoucherEditor({
           name="warehouseId"
           render={({ field }) => (
             <FormField
+              description={
+                supplierWarehouses.currentUnlinked
+                  ? t("supplyLinks.picker.supplierNotLinked")
+                  : undefined
+              }
               id="voucher-warehouse"
               label={t("vouchers.fields.warehouse")}
               required
@@ -800,7 +876,10 @@ function VoucherEditor({
                 isInvalid={Boolean(
                   errors.warehouseId,
                 )}
-                options={lookups.pickableWarehouses.map(
+                options={
+                  purchaseSupplierId
+                    ? supplierWarehouses.options
+                    : lookups.pickableWarehouses.map(
                   (warehouse) => ({
                     value: warehouse.id,
                     label:
@@ -821,6 +900,12 @@ function VoucherEditor({
                       warehouse.status ===
                       "frozen",
                   }),
+                )}
+                isLoading={
+                  supplierWarehouses.isLoading
+                }
+                loadingLabel={t(
+                  "supplyLinks.picker.loading",
                 )}
                 placeholder={t(
                   "movements.form.warehousePlaceholder",
@@ -843,6 +928,46 @@ function VoucherEditor({
               `vouchers.effects.${direction}.${values.baseEffect}.description`,
             )}
           </p>
+        )}
+
+        {warehouseTakesNoSupplier && (
+          <div className="sm:col-span-2">
+            <InfoBanner
+              tone="warning"
+              icon={<ArrowLeftRight />}
+              title={t(
+                "movements.form.source.noSupplierLinks",
+                {
+                  name: lookups.warehouseName(
+                    values.warehouseId ?? "",
+                  ),
+                },
+              )}
+              action={
+                <Link
+                  to={`/inventory/transfers/new?to=${values.warehouseId}`}
+                  className="whitespace-nowrap type-body-sm font-semibold text-brand-primary hover:underline"
+                >
+                  {t(
+                    "movements.form.source.requestTransfer",
+                  )}
+                </Link>
+              }
+            />
+          </div>
+        )}
+
+        {supplierWarehouses.isEmpty && (
+          <div className="sm:col-span-2">
+            <NoLinksBanner
+              title={t(
+                "supplyLinks.picker.noSupplierTargets",
+              )}
+              description={t(
+                "supplyLinks.picker.noSupplierTargetsHint",
+              )}
+            />
+          </div>
         )}
 
         {rules.supplierRequired && (

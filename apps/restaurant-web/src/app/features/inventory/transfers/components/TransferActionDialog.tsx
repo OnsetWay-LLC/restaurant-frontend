@@ -7,6 +7,10 @@ import {
 } from "lucide-react";
 
 import {
+  toApiError,
+} from "@onsetway/api-client";
+
+import {
   useTranslation,
 } from "@onsetway/i18n";
 
@@ -178,6 +182,29 @@ export function TransferActionDialog({
         );
       }}
       onConfirmError={(error) => {
+        /*
+         * Recall / reverse send the goods back
+         * to the shelf they left from — the
+         * server should know it. If it asks
+         * for a shelf, say so plainly (the
+         * dialog has no shelf to pick).
+         */
+        const code =
+          toApiError(error).code;
+
+        if (
+          (action === "recall" || action === "reverse") &&
+          (code === "LOCATION_REQUIRED" ||
+            code === "WAREHOUSE_HAS_NO_LOCATIONS")
+        ) {
+          toast.error(
+            tErrors(
+              "server.RECALL_LOCATION_REQUIRED",
+            ),
+          );
+          return;
+        }
+
         const mapped =
           mapServerError(
             error,

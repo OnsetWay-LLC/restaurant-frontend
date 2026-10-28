@@ -2,6 +2,10 @@ import {
   toApiError,
 } from "@onsetway/api-client";
 
+import {
+  i18n,
+} from "@onsetway/i18n";
+
 /*
  * ==========================================
  * SERVER ERROR → WHERE TO SHOW IT
@@ -476,7 +480,108 @@ export const KNOWN_SERVER_CODES = new Set([
   "UNKNOWN_NOTIFICATION_TYPE",
   "INVALID_CATEGORY",
   "INVALID_CURSOR",
+  /*
+   * Notifications N-5: settings and
+   * announcements
+   */
+  "INVALID_RETENTION",
+  "NOTIFICATION_JOB_NOT_FOUND",
+  "ANNOUNCEMENT_AUDIENCE_REQUIRED",
+  "ANNOUNCEMENT_NO_RECIPIENTS",
+  "ANNOUNCEMENT_NOT_FOUND",
+  "ANNOUNCEMENT_ALREADY_WITHDRAWN",
+
+  /*
+   * After-test changes (delete · roles ·
+   * phone · supply links).
+   */
+  "SYSTEM_ROLE_READONLY",
+  "ROLE_IN_USE",
+  "ROLE_NAME_ALREADY_EXISTS",
+  "LAST_OWNER",
+  "SEC_SELF_DELETE_DENIED",
+  "INVALID_PHONE",
+  "USER_ARCHIVED",
+  "HEAD_OFFICE_CANNOT_BE_DELETED",
+  "BRANCH_IN_USE",
+  "DEPARTMENT_IN_USE",
+  "WAREHOUSE_HAS_STOCK",
+  "WAREHOUSE_HAS_OPEN_TRANSFERS",
+  "SUPPLIER_ARCHIVED",
+  "WAREHOUSE_ARCHIVED",
+  "LOCATION_ARCHIVED",
+  "SUPPLY_LINK_REQUIRED",
+  "SUPPLIER_LINK_HAS_NO_SOURCE_WAREHOUSE",
+  "WAREHOUSE_NOT_ARCHIVED",
+  "BRANCH_ARCHIVED",
+  "POSITION_NOT_ARCHIVED",
+  "PARENT_POSITION_ARCHIVED",
+  // Menu branding (front proposal, mock) + Menu v2.0 images / names
+  "INVALID_COLOR",
+  "INVALID_TEMPLATE",
+  "INVALID_FONT",
+  "BRANDING_NO_DRAFT",
+  "IMAGE_TOO_LARGE",
+  "IMAGE_TYPE_NOT_ALLOWED",
+  "LANGUAGE_NOT_ENABLED",
+  "TEXT_TOO_LONG",
+  "INVALID_URL",
+  "INVALID_EMAIL",
 ]);
+
+/*
+ * The permission a 403 asks for: the body's
+ * `required_permission`, or the code quoted in
+ * its message ("Permission 'x.y.z' is
+ * required."). null when it doesn't say.
+ */
+export function missingPermissionOf(error: unknown): string | null {
+  const apiError = toApiError(error);
+
+  if (apiError.status !== 403) return null;
+
+  const direct = apiError.data.required_permission ?? apiError.data.permission;
+
+  if (typeof direct === "string" && direct) return direct;
+
+  const message = typeof apiError.message === "string" ? apiError.message : typeof apiError.data.message === "string" ? apiError.data.message : "";
+  const match = /permission\s+'([a-z0-9_.-]+)'/i.exec(message);
+
+  return match ? match[1] : null;
+}
+
+/*
+ * "trf.transfer_request.update" → "طلبات
+ * التحويل ← تعديل", from the names the role
+ * screen shows (restaurant/permissions).
+ */
+export function describePermission(code: string): string {
+  const cut = code.lastIndexOf(".");
+  const resource = cut > 0 ? code.slice(0, cut) : code;
+  const action = cut > 0 ? code.slice(cut + 1) : "";
+  const ns = "restaurant/permissions";
+  const resourceLabel = i18n.t(`resources.${resource}`, { ns, defaultValue: resource });
+  const actionLabel = action ? i18n.t(`actions.${action}`, { ns, defaultValue: action }) : "";
+
+  const arrow = i18n.dir() === "rtl" ? "←" : "→";
+
+  return actionLabel ? `${resourceLabel} ${arrow} ${actionLabel}` : resourceLabel;
+}
+
+/*
+ * Why a screen couldn't load, for its error
+ * state: no permission (and which), or
+ * something else (retry may help).
+ */
+export function loadErrorOf(error: unknown): { forbidden: boolean; permission: string | null } {
+  const apiError = toApiError(error);
+
+  if (apiError.status !== 403) return { forbidden: false, permission: null };
+
+  const permission = missingPermissionOf(error);
+
+  return { forbidden: true, permission: permission ? describePermission(permission) : null };
+}
 
 function formatAmount(value: unknown): string {
   const number = Number(value);
@@ -627,6 +732,24 @@ export function mapServerError<TField extends string>(
         },
       },
     };
+  }
+
+  /*
+   * 403 that names the missing permission
+   * ("Permission 'inv.item.configure' is
+   * required"): say which one, in words.
+   */
+  if (apiError.status === 403 && (code === "PERMISSION_DENIED" || !code)) {
+    const permission = missingPermissionOf(error);
+
+    if (permission) {
+      return {
+        alert: {
+          messageKey: "server.PERMISSION_DENIED_NEEDS",
+          values: { permission: describePermission(permission) },
+        },
+      };
+    }
   }
 
   if (code && KNOWN_SERVER_CODES.has(code)) {

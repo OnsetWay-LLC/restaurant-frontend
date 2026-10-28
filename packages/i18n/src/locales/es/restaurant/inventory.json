@@ -155,6 +155,29 @@
         "title": "Almacén del sistema: merma",
         "description": "Guarda las existencias dañadas retiradas del uso. Lo gestiona el sistema: no se puede editar, congelar ni registrar movimientos aquí."
       }
+    },
+    "remove": {
+      "button": "Eliminar almacén",
+      "description": "Sus estantes se archivan y sus vínculos de suministro se quitan. Debe estar vacío, sin transferencias ni inventarios abiertos.",
+      "fix": {
+        "stock": "Ver existencias",
+        "stockQty": "Ver existencias",
+        "openTransfers": "Abrir transferencias",
+        "openCount": "Abrir inventarios"
+      }
+    },
+    "restore": {
+      "title": "¿Restaurar «{{name}}»?",
+      "description": "Vuelve a las listas y se puede usar de nuevo.",
+      "shelves": "Las ubicaciones archivadas con él también vuelven.",
+      "links": "Sus vínculos de suministro vuelven en modo automático; en modo manual, agrégalos de nuevo.",
+      "defaults": "Las ubicaciones predeterminadas de artículos en él no se restauran; vuelve a asignarlas si hace falta.",
+      "frozen": "Si estaba congelado, sigue congelado.",
+      "confirm": "Restaurar almacén",
+      "cancel": "Cancelar",
+      "success": "«{{name}}» se restauró.",
+      "bannerTitle": "Este almacén está archivado",
+      "bannerHint": "Está oculto en las listas y no se puede usar hasta restaurarlo."
     }
   },
   "detail": {
@@ -409,8 +432,12 @@
         "supplier": "De un proveedor",
         "supplierHint": "Una compra: se abona a la cuenta del proveedor.",
         "opening": "Existencias iniciales",
-        "openingHint": "Mercancía que ya tenías, registrada por primera vez.",
-        "supplierField": "Proveedor"
+        "openingHint": "Para el primer día en el sistema o la primera entrada de mercancía que ya tenías.",
+        "supplierField": "Proveedor",
+        "explainer": "Una recepción es mercancía nueva de fuera del restaurante. Para mover mercancía entre tus almacenes, usa una solicitud de transferencia.",
+        "noSupplierLinks": "«{{name}}» no recibe de proveedores: su mercancía llega por solicitud de transferencia.",
+        "requestTransfer": "Solicitar una transferencia a este almacén",
+        "allowedSuppliers": "Proveedores que pueden entregar aquí: {{names}}."
       }
     },
     "reasonLine": "Nota: {{reason}}",
@@ -674,6 +701,10 @@
       "changed": "Método de coste cambiado a {{method}}.",
       "currentOption": "{{method}} (actual)",
       "futureOnly": "Solo afecta a los próximos movimientos. Los costes pasados no cambian nunca."
+    },
+    "remove": {
+      "button": "Eliminar artículo",
+      "description": "Solo se puede eliminar un artículo sin existencias. Si tiene historial se archiva y podrás restaurarlo."
     }
   },
   "batches": {
@@ -918,6 +949,10 @@
       "removeTitle": "¿Quitar el estante predeterminado en {{warehouse}}?",
       "removeDescription": "Las recepciones aquí necesitarán elegir un estante cada vez.",
       "removed": "Estante predeterminado quitado."
+    },
+    "remove": {
+      "button": "Eliminar estante",
+      "description": "Solo se puede eliminar un estante vacío. Deja de ser el estante predeterminado de cualquier artículo."
     }
   },
   "relocation": {
@@ -1493,7 +1528,8 @@
       "rejected": "Rechazado",
       "returned": "Devuelto",
       "writtenOff": "Dado de baja",
-      "inTransit": "En camino"
+      "inTransit": "En camino",
+      "pendingRejected": "Rechazado, pendiente de devolución o baja"
     },
     "form": {
       "back": "Traspasos",
@@ -1512,11 +1548,7 @@
       "addLine": "Añadir línea",
       "removeLine": "Quitar la línea {{line}}",
       "batch": "Lote",
-      "batchAuto": "Automático (caducidad más próxima)",
-      "batchHint": "Déjalo automático salvo que deba salir un lote concreto.",
       "fromShelf": "Desde el estante",
-      "fromShelfHint": "Opcional; vacío = cualquier estante.",
-      "anyShelf": "Cualquier estante",
       "lineNote": "Nota",
       "tooManyLines": "Hasta 200 líneas por traspaso.",
       "noLines": "Añade al menos una línea antes de enviar.",
@@ -1532,7 +1564,45 @@
       "rejectedTitle": "Esta solicitud fue rechazada: corrígela y envíala de nuevo",
       "notDraft": "Solo se pueden editar los borradores.",
       "openTransfer": "Abrir el traspaso",
-      "shortageToast": "A algunas líneas les falta existencia: revisa las líneas marcadas."
+      "shortageToast": "A algunas líneas les falta existencia: revisa las líneas marcadas.",
+      "warehousesBlocked": "No se pudo cargar la lista de almacenes",
+      "warehousesBlockedHint": "El servidor rechazó la lista de almacenes para tu rol, por eso los selectores están vacíos. Pide a tu administrador que revise el permiso «Almacenes → Ver» y el nivel del rol.",
+      "readOnlyDraft": "Este borrador solo se puede enviar",
+      "readOnlyDraftHint": "No tienes permiso para modificar borradores de traspaso, así que tus cambios aquí no se guardarán. Puedes enviarlo tal como está.",
+      "intent": {
+        "label": "¿Qué quieres hacer?",
+        "request": "Pedir mercancía para mi almacén",
+        "requestHint": "Pide a un almacén vinculado al tuyo que te envíe existencias.",
+        "send": "Enviar mercancía desde mi almacén",
+        "sendHint": "Distribuye existencias o devuélvelas a un almacén principal.",
+        "sourceFromLinks": "Solo almacenes vinculados para enviar al tuyo.",
+        "destinationMine": "El almacén al que debe llegar la mercancía (el tuyo).",
+        "destinationFirst": "Elige primero «Hacia»"
+      },
+      "summary": {
+        "request": "Pides a «{{from}}» que envíe mercancía a «{{to}}». El almacén que envía la aprueba y la despacha; tú la recibes.",
+        "send": "Envías mercancía de «{{from}}» a «{{to}}». La aprueba alguien con permiso de aprobación en el almacén que envía."
+      },
+      "available": "Disponible: {{qty}}",
+      "noStockIn": "No hay existencias disponibles en «{{name}}».",
+      "overAvailable": "Más de lo disponible ({{qty}}). La solicitud puede rechazarse al enviarla.",
+      "noBatch": "Sin lote",
+      "lineSource": {
+        "byIssuer": "El almacén que envía elige la ubicación y el lote al despachar la mercancía.",
+        "sourceFirst": "Elige primero los almacenes",
+        "itemFirst": "Elige primero el artículo",
+        "pickShelf": "Elige la ubicación",
+        "noShelf": "Sin ubicación",
+        "notOnShelf": "Este artículo no está en ninguna ubicación de este almacén.",
+        "shelfFirst": "Elige primero la ubicación",
+        "pickBatch": "Elige el lote",
+        "shelfRequired": "Elige la ubicación desde la que envías",
+        "batchRequired": "Elige el lote que envías",
+        "fixLines_one": "Elige la ubicación y el lote en {{count}} línea.",
+        "fixLines_other": "Elige la ubicación y el lote en {{count}} líneas."
+      },
+      "linesCleared_one": "Se vació {{count}} línea: «{{name}}» no tiene su artículo.",
+      "linesCleared_other": "Se vaciaron {{count}} líneas: «{{name}}» no tiene sus artículos."
     },
     "actions": {
       "edit": "Editar",
@@ -1680,12 +1750,11 @@
       "button": "Devolver al origen",
       "title": "Devolver al almacén de origen",
       "description": "La mercancía aún en camino vuelve a {{from}}.",
-      "shelf": "Al estante",
-      "defaultShelf": "Estante de la línea o el predeterminado",
       "reason": "Motivo",
       "reasonPlaceholder": "p. ej. dañado en el trayecto",
       "submit": "Devolver",
-      "success": "Devolución de {{number}} registrada."
+      "success": "Devolución de {{number}} registrada.",
+      "autoShelf": "La mercancía vuelve a «{{from}}», a la ubicación y el lote de donde salió. El almacén que envía puede moverla a otra ubicación después."
     },
     "writeOff": {
       "button": "Dar de baja",
@@ -1801,6 +1870,190 @@
       "quantities": "Cantidades",
       "mixedUnits": "Totales en unidades base de todos los artículos.",
       "byStatus": "Por estado"
+    },
+    "nextStep": {
+      "resolveTitle": "Falta un paso para que la transferencia quede recibida",
+      "resolveBody": "Se recibió todo lo que llegó. Sigue en tránsito: {{items}}. Devuélvelo a «{{source}}» o dalo de baja como diferencia; después la transferencia pasa a «Recibida».",
+      "resolveTip": "Si la mercancía está realmente dañada o caducada, dala de baja; si está bien, devuélvela al remitente.",
+      "resolveNoPermission": "Se necesita permiso para devolver mercancía en tránsito o dar de baja diferencias en «{{warehouse}}». Consulta a tu responsable de inventario.",
+      "item": "{{qty}} {{item}}",
+      "itemWithReason": "{{item}} (rechazado: {{reason}})",
+      "finalizeTitle": "Último paso: cierra la transferencia",
+      "finalizeBody": "Toda la mercancía está resuelta. Cerrar bloquea la transferencia definitivamente.",
+      "finalizeNoPermission": "Cerrar requiere permiso para cerrar recepciones en «{{warehouse}}». Consulta a tu responsable de inventario."
     }
+  },
+  "unknown": {
+    "movement": "Otro movimiento",
+    "status": "Otro estado",
+    "storage": "Otro almacenamiento"
+  },
+  "supplyLinks": {
+    "title": "Vínculos de suministro",
+    "description": "Quién puede enviar a quién: entre almacenes para transferencias y desde proveedores para recepciones.",
+    "add": "Nuevo vínculo",
+    "search": "Busca un almacén, sucursal o proveedor",
+    "tabIntro": "De dónde recibe este almacén y a dónde envía. Todos los vínculos se gestionan juntos en",
+    "openPage": "Vínculos de suministro",
+    "here": "aquí",
+    "mainWarehouse": "Almacén principal",
+    "supplier": "Proveedor",
+    "anySupplier": "Cualquier proveedor",
+    "anySupplierHint": "Todos los proveedores",
+    "priority": "Prioridad {{priority}}",
+    "return": "Devolución",
+    "disabledBadge": "Desactivado",
+    "showOff": "Mostrar desactivados",
+    "openTransfersNote": "Cambiar o eliminar un vínculo nunca afecta a las transferencias ya abiertas.",
+    "origin": {
+      "auto": "Automático",
+      "manual": "Manual"
+    },
+    "originFilter": {
+      "all": "Todos",
+      "auto": "Automáticos",
+      "manual": "Manuales"
+    },
+    "kind": {
+      "label": "Tipo de vínculo",
+      "warehouse": "Entre almacenes",
+      "supplier": "Desde proveedores"
+    },
+    "receives_one": "Recibe de (1)",
+    "receives_other": "Recibe de ({{count}})",
+    "sends_one": "Envía a (1)",
+    "sends_other": "Envía a ({{count}})",
+    "receivesNone": "Todavía no recibe de nadie.",
+    "sendsNone": "Todavía no envía a nadie.",
+    "groups": {
+      "main": "Almacenes principales",
+      "branches": "Almacenes de sucursales"
+    },
+    "empty": {
+      "warehouse": {
+        "title": "No hay vínculos entre almacenes",
+        "description": "Añade un vínculo para que un almacén pueda enviar transferencias a otro."
+      },
+      "supplier": {
+        "title": "No hay vínculos con proveedores",
+        "description": "Añade un vínculo para que un almacén pueda recibir de un proveedor (o de cualquiera)."
+      }
+    },
+    "row": {
+      "actions": "Acciones de {{link}}",
+      "changePriority": "Cambiar prioridad",
+      "disable": "Desactivar",
+      "enable": "Activar",
+      "delete": "Eliminar vínculo",
+      "enabled": "{{link}} vuelve a estar activo.",
+      "disabled": "{{link}} se desactivó."
+    },
+    "delete": {
+      "remove": "El vínculo se elimina definitivamente. Las transferencias abiertas no se ven afectadas.",
+      "switchOff": "Es un vínculo automático: se desactivará para siempre y el sistema no lo volverá a crear. Puedes activarlo de nuevo desde «Mostrar desactivados». Las transferencias abiertas no se ven afectadas.",
+      "removed": "Se eliminó el vínculo.",
+      "switchedOff": "Se desactivó el vínculo. El sistema no lo volverá a crear."
+    },
+    "priorityDialog": {
+      "title": "Cambiar prioridad",
+      "description": "Si hay más de un origen, se sugiere primero la prioridad 1.",
+      "saved": "La prioridad ahora es {{priority}}."
+    },
+    "mode": {
+      "label": "Cómo se crean los vínculos",
+      "ownerOnly": "Solo un propietario puede cambiarlo.",
+      "automatic": {
+        "title": "Automático",
+        "short": "Automático",
+        "description": "El sistema crea y mantiene los vínculos habituales, también para almacenes nuevos. Igual puedes añadir los tuyos."
+      },
+      "manual": {
+        "title": "Manual",
+        "short": "Manual",
+        "description": "Solo existen los vínculos que creas. Un almacén nuevo no puede enviar ni recibir hasta que lo vincules."
+      },
+      "flow": {
+        "anySupplier": "Cualquier proveedor",
+        "main": "Almacenes principales",
+        "branches": "Almacenes de sucursales",
+        "returns": "(devoluciones)",
+        "note": "No hay vínculos automáticos entre dos almacenes de la misma sucursal ni entre dos almacenes principales."
+      },
+      "toManual": {
+        "title": "¿Pasar a manual?",
+        "description": "Desde ahora creas tú cada vínculo. ¿Qué hacemos con los vínculos automáticos?",
+        "confirm": "Pasar a manual",
+        "keep": "Mantenerlos y añadir más",
+        "keepHint": "Ahora no cambia nada; los almacenes nuevos no se vincularán solos.",
+        "remove_one": "Eliminar el vínculo automático (1)",
+        "remove_other": "Eliminar los vínculos automáticos ({{count}})",
+        "removeHint": "Las transferencias y recepciones se detienen donde no añadas un vínculo.",
+        "removed_one": "Ahora es manual. Se eliminó 1 vínculo automático.",
+        "removed_other": "Ahora es manual. Se eliminaron {{count}} vínculos automáticos.",
+        "kept": "Ahora es manual. Se mantuvieron los vínculos automáticos."
+      },
+      "toAutomatic": {
+        "title": "¿Pasar a automático?",
+        "description": "El sistema añadirá los vínculos habituales que falten y los mantendrá para almacenes nuevos. Tus vínculos se quedan.",
+        "confirm": "Pasar a automático",
+        "done": "Ahora es automático. Se añadieron los vínculos que faltaban."
+      }
+    },
+    "form": {
+      "title": "Nuevo vínculo de suministro",
+      "description": "Indica quién puede enviar a quién.",
+      "submit": "Añadir vínculo",
+      "created": "Se añadió el vínculo.",
+      "switchedOn": "El vínculo existente vuelve a estar activo.",
+      "from": "Desde",
+      "fromWarehouse": "Un almacén",
+      "fromWarehouseHint": "Para transferencias entre almacenes.",
+      "fromSupplier": "Un proveedor",
+      "fromSupplierHint": "Para recibir mercancía de proveedores.",
+      "sourceWarehouse": "Almacén que envía",
+      "pickWarehouse": "Elige un almacén",
+      "noWarehouses": "Ningún almacén coincide",
+      "whichSupplier": "Qué proveedor",
+      "oneSupplier": "Un proveedor concreto",
+      "to": "Hacia",
+      "targetWarehouse": "Almacén que recibe",
+      "priority": "Prioridad",
+      "priorityHint": "1 = se sugiere primero. Usa 2, 3… como respaldo.",
+      "preview": "Lo que permite este vínculo",
+      "sentence": {
+        "warehouse": "«{{source}}» puede enviar transferencias a «{{target}}».",
+        "anySupplier": "«{{target}}» puede recibir mercancía de cualquier proveedor.",
+        "supplier": "«{{target}}» puede recibir mercancía de «{{supplier}}»."
+      },
+      "existsOff": {
+        "title": "Este vínculo ya existe, pero está desactivado",
+        "description": "Activa el vínculo existente en lugar de añadir uno nuevo.",
+        "action": "Activarlo"
+      },
+      "errors": {
+        "targetRequired": "Elige el almacén que recibe.",
+        "sourceRequired": "Elige el almacén que envía.",
+        "supplierRequired": "Elige un proveedor.",
+        "self": "Un almacén no puede enviarse a sí mismo.",
+        "priority": "Usa un número entero del 1 al 99."
+      }
+    },
+    "picker": {
+      "loading": "Cargando…",
+      "sourceFirst": "Elige primero «Desde»",
+      "noTargets": "«{{name}}» aún no tiene vínculos de suministro",
+      "noTargetsHint": "Un almacén solo puede enviar donde lo permite un vínculo. Pide a un propietario que lo añada.",
+      "unlinkedTitle": "El «Hacia» elegido ya no tiene vínculo de suministro",
+      "unlinkedHint": "Elige otro almacén o pide que se vuelva a activar el vínculo.",
+      "noLink": "{{name}} — sin vínculo ahora",
+      "onHand": "Existencias {{qty}}",
+      "supplierFirst": "Elige primero el proveedor",
+      "noSupplierTargets": "Este proveedor no está vinculado a ningún almacén",
+      "noSupplierTargetsHint": "Recibir de un proveedor necesita un vínculo con el almacén. Pide a un propietario que lo añada.",
+      "notStocked": "Este artículo no tiene existencias en ningún almacén que puedas usar.",
+      "supplierNotLinked": "Este proveedor no está vinculado a este almacén: elige uno de la lista.",
+      "noSources": "Aún no hay ningún almacén vinculado para enviar a «{{name}}»"
+    },
+    "routeName": "{{source}} a {{target}}"
   }
 }

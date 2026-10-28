@@ -2,6 +2,10 @@ import {
   getApiClient,
 } from "@onsetway/api-client";
 
+import type {
+  DeleteResultDto,
+} from "@onsetway/app-kit";
+
 import {
   IDEMPOTENCY_HEADER,
 } from "../../../lib/idempotency";
@@ -146,4 +150,15 @@ export async function createRelocation(
   );
 
   return mapMovementGroup(data);
+}
+
+/*
+ * DELETE (after-test contract §A): never used
+ * → { deleted }; has history → { archived }.
+ * inv.warehouse.update — stock on it → 409 LOCATION_HAS_STOCK
+ */
+export async function deleteLocation(id: string): Promise<DeleteResultDto> {
+  const { data } = await getApiClient().delete<DeleteResultDto>(`/inventory/locations/${id}`);
+
+  return data ?? {};
 }

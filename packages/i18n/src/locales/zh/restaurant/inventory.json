@@ -155,6 +155,29 @@
         "title": "系统仓库：报废",
         "description": "存放已停止使用的损坏库存。由系统管理——不能编辑、冻结或手动记录库存变动。"
       }
+    },
+    "remove": {
+      "button": "删除仓库",
+      "description": "其货架将被归档，供货关系将被移除。仓库必须为空，且没有未完成的调拨或盘点。",
+      "fix": {
+        "stock": "查看库存",
+        "stockQty": "查看库存",
+        "openTransfers": "打开调拨",
+        "openCount": "打开盘点"
+      }
+    },
+    "restore": {
+      "title": "恢复「{{name}}」？",
+      "description": "它会重新出现在列表中并可再次使用。",
+      "shelves": "与其一同归档的货位也会恢复。",
+      "links": "自动模式下其供货关联会恢复；手动模式下需重新添加。",
+      "defaults": "其中物料的默认货位不会恢复；如有需要请重新设置。",
+      "frozen": "如果它已冻结，将保持冻结。",
+      "confirm": "恢复仓库",
+      "cancel": "取消",
+      "success": "「{{name}}」已恢复。",
+      "bannerTitle": "此仓库已归档",
+      "bannerHint": "它在列表中隐藏，恢复前无法使用。"
     }
   },
   "detail": {
@@ -406,8 +429,12 @@
         "supplier": "来自供应商",
         "supplierHint": "采购：记入供应商科目贷方。",
         "opening": "期初库存",
-        "openingHint": "你原本就有、首次录入的货物。",
-        "supplierField": "供应商"
+        "openingHint": "用于系统上线第一天，或首次录入已有库存。",
+        "supplierField": "供应商",
+        "explainer": "收货是指来自餐厅外部的新库存。要在你的仓库之间移动库存，请使用调拨申请。",
+        "noSupplierLinks": "「{{name}}」不从供应商收货——其库存通过调拨申请送达。",
+        "requestTransfer": "申请调拨到此仓库",
+        "allowedSuppliers": "可向此处供货的供应商：{{names}}。"
       }
     },
     "reasonLine": "备注：{{reason}}",
@@ -670,6 +697,10 @@
       "changed": "成本方法已改为 {{method}}。",
       "currentOption": "{{method}}（当前）",
       "futureOnly": "只影响之后的变动。过去的成本永远不会改变。"
+    },
+    "remove": {
+      "button": "删除物料",
+      "description": "只有没有库存的物料才能删除。有历史记录的物料会被归档，之后可以恢复。"
     }
   },
   "batches": {
@@ -903,6 +934,10 @@
       "removeTitle": "移除 {{warehouse}} 的默认货架？",
       "removeDescription": "此后在这里入库每次都需要选择货架。",
       "removed": "默认货架已移除。"
+    },
+    "remove": {
+      "button": "删除货架",
+      "description": "只有空货架才能删除。它将不再是任何物料的默认货架。"
     }
   },
   "relocation": {
@@ -1467,7 +1502,8 @@
       "rejected": "拒收",
       "returned": "退回",
       "writtenOff": "核销",
-      "inTransit": "在途"
+      "inTransit": "在途",
+      "pendingRejected": "已拒收，等待退回或核销"
     },
     "form": {
       "back": "调拨",
@@ -1485,11 +1521,7 @@
       "addLine": "添加行",
       "removeLine": "删除第 {{line}} 行",
       "batch": "批次",
-      "batchAuto": "自动（最近到期）",
-      "batchHint": "除非必须发出特定批次，否则保持自动。",
       "fromShelf": "从货架",
-      "fromShelfHint": "可选——留空表示任意货架。",
-      "anyShelf": "任意货架",
       "lineNote": "备注",
       "tooManyLines": "每张调拨单最多 200 行。",
       "noLines": "提交前请至少添加一行。",
@@ -1505,7 +1537,43 @@
       "rejectedTitle": "此申请已被驳回——修改后重新提交",
       "notDraft": "只能编辑草稿。",
       "openTransfer": "打开调拨单",
-      "shortageToast": "部分行库存不足——请查看标记的行。"
+      "shortageToast": "部分行库存不足——请查看标记的行。",
+      "warehousesBlocked": "无法加载仓库列表",
+      "warehousesBlockedHint": "服务器拒绝为您的角色返回仓库列表，因此选择框为空。请让管理员检查“仓库 → 查看”权限以及角色的分配范围。",
+      "readOnlyDraft": "此草稿只能提交",
+      "readOnlyDraftHint": "您没有修改调拨草稿的权限，因此此处的更改不会被保存。您可以按原样提交。",
+      "intent": {
+        "label": "你想做什么？",
+        "request": "为我的仓库申请货物",
+        "requestHint": "请与你的仓库关联的仓库给你发货。",
+        "send": "从我的仓库发货",
+        "sendHint": "分配库存，或退回总仓。",
+        "sourceFromLinks": "仅显示关联可向你的仓库发货的仓库。",
+        "destinationMine": "货物应到达的仓库（你的）。",
+        "destinationFirst": "请先选择“到”"
+      },
+      "summary": {
+        "request": "你在请求「{{from}}」把货物发到「{{to}}」。发货仓库审批并发出，你负责收货。",
+        "send": "你正在把货物从「{{from}}」发到「{{to}}」。由在发货仓库拥有审批权限的人审批。"
+      },
+      "available": "可用：{{qty}}",
+      "noStockIn": "「{{name}}」中没有可用库存。",
+      "overAvailable": "超过可用数量（{{qty}}）。提交时可能被拒绝。",
+      "noBatch": "无批次",
+      "lineSource": {
+        "byIssuer": "发货仓库在出库时选择货位和批次。",
+        "sourceFirst": "请先选择仓库",
+        "itemFirst": "请先选择物料",
+        "pickShelf": "选择货位",
+        "noShelf": "未放在货位上",
+        "notOnShelf": "该物料不在此仓库的任何货位上。",
+        "shelfFirst": "请先选择货位",
+        "pickBatch": "选择批次",
+        "shelfRequired": "请选择发货的货位",
+        "batchRequired": "请选择发货的批次",
+        "fixLines_other": "请为 {{count}} 行选择货位和批次。"
+      },
+      "linesCleared_other": "已清空 {{count}} 行：「{{name}}」没有对应物料。"
     },
     "actions": {
       "edit": "编辑",
@@ -1653,12 +1721,11 @@
       "button": "退回调出方",
       "title": "退回调出仓库",
       "description": "仍在途的库存退回 {{from}}。",
-      "shelf": "退回货架",
-      "defaultShelf": "原行货架或默认货架",
       "reason": "原因",
       "reasonPlaceholder": "例如：运输途中损坏",
       "submit": "退回",
-      "success": "已记录 {{number}} 的退回。"
+      "success": "已记录 {{number}} 的退回。",
+      "autoShelf": "货物将退回「{{from}}」，回到其出库时的货位和批次。发货仓库之后可将其移至其他货位。"
     },
     "writeOff": {
       "button": "核销",
@@ -1773,6 +1840,186 @@
       "quantities": "数量",
       "mixedUnits": "各品项按基本单位合计。",
       "byStatus": "按状态"
+    },
+    "nextStep": {
+      "resolveTitle": "还差一步，此调拨即可完成收货",
+      "resolveBody": "已到货的都已收货。仍在途中：{{items}}。请退回「{{source}}」或作为差异核销，之后调拨将变为「已收货」。",
+      "resolveTip": "如果货物确实损坏或过期，请核销；如果完好，请退回发货方。",
+      "resolveNoPermission": "这需要在「{{warehouse}}」退回在途货物或核销差异的权限。请联系库存经理。",
+      "item": "{{qty}} {{item}}",
+      "itemWithReason": "{{item}}（拒收：{{reason}}）",
+      "finalizeTitle": "最后一步：关闭调拨",
+      "finalizeBody": "所有货物均已处理。关闭后调拨将永久锁定。",
+      "finalizeNoPermission": "关闭需要在「{{warehouse}}」关闭收货的权限。请联系库存经理。"
     }
+  },
+  "unknown": {
+    "movement": "其他变动",
+    "status": "其他状态",
+    "storage": "其他存储"
+  },
+  "supplyLinks": {
+    "title": "供货关系",
+    "description": "谁可以发给谁：仓库之间用于调拨，供应商到仓库用于收货。",
+    "add": "新建关系",
+    "search": "搜索仓库、分店或供应商",
+    "tabIntro": "此仓库从哪里收货、发往哪里。所有关系统一在此管理：",
+    "openPage": "供货关系",
+    "here": "此处",
+    "mainWarehouse": "总仓",
+    "supplier": "供应商",
+    "anySupplier": "任意供应商",
+    "anySupplierHint": "所有供应商",
+    "priority": "优先级 {{priority}}",
+    "return": "退回",
+    "disabledBadge": "已停用",
+    "showOff": "显示已停用",
+    "openTransfersNote": "修改或删除关系不会影响已经打开的调拨。",
+    "origin": {
+      "auto": "自动",
+      "manual": "手动"
+    },
+    "originFilter": {
+      "all": "全部",
+      "auto": "自动",
+      "manual": "手动"
+    },
+    "kind": {
+      "label": "关系类型",
+      "warehouse": "仓库之间",
+      "supplier": "来自供应商"
+    },
+    "receives_other": "收货来源（{{count}}）",
+    "sends_other": "发往（{{count}}）",
+    "receivesNone": "暂无收货来源。",
+    "sendsNone": "暂无发往对象。",
+    "groups": {
+      "main": "总仓",
+      "branches": "分店仓库"
+    },
+    "empty": {
+      "warehouse": {
+        "title": "暂无仓库之间的关系",
+        "description": "添加关系后，一个仓库即可向另一个仓库发起调拨。"
+      },
+      "supplier": {
+        "title": "暂无供应商关系",
+        "description": "添加关系后，仓库即可从某个供应商（或任意供应商）收货。"
+      }
+    },
+    "row": {
+      "actions": "{{link}} 的操作",
+      "changePriority": "修改优先级",
+      "disable": "停用",
+      "enable": "启用",
+      "delete": "删除关系",
+      "enabled": "{{link}} 已重新启用。",
+      "disabled": "{{link}} 已停用。"
+    },
+    "delete": {
+      "remove": "该关系将被永久删除。已打开的调拨不受影响。",
+      "switchOff": "这是自动关系：它将被永久停用，系统不会再恢复它。可在“显示已停用”中重新启用。已打开的调拨不受影响。",
+      "removed": "关系已删除。",
+      "switchedOff": "关系已停用，系统不会再恢复它。"
+    },
+    "priorityDialog": {
+      "title": "修改优先级",
+      "description": "有多个来源时，优先推荐优先级 1。",
+      "saved": "优先级已改为 {{priority}}。"
+    },
+    "mode": {
+      "label": "关系的建立方式",
+      "ownerOnly": "只有所有者可以修改。",
+      "automatic": {
+        "title": "自动",
+        "short": "自动",
+        "description": "系统自动建立并维护常用关系，新仓库也会自动关联。你仍可添加自己的关系。"
+      },
+      "manual": {
+        "title": "手动",
+        "short": "手动",
+        "description": "只存在你创建的关系。新仓库在你关联之前无法发货或收货。"
+      },
+      "flow": {
+        "anySupplier": "任意供应商",
+        "main": "总仓",
+        "branches": "分店仓库",
+        "returns": "（退回）",
+        "note": "同一分店的两个仓库之间、两个总仓之间不会自动建立关系。"
+      },
+      "toManual": {
+        "title": "切换为手动？",
+        "description": "从现在起每个关系都由你创建。自动关系如何处理？",
+        "confirm": "切换为手动",
+        "keep": "保留并继续添加",
+        "keepHint": "现在不会有变化，但新仓库不会再自动关联。",
+        "remove_other": "删除自动关系（{{count}}）",
+        "removeHint": "没有你添加关系的地方，调拨和收货将停止。",
+        "removed_other": "已切换为手动，删除了 {{count}} 个自动关系。",
+        "kept": "已切换为手动，自动关系已保留。"
+      },
+      "toAutomatic": {
+        "title": "切换为自动？",
+        "description": "系统会补齐缺少的常用关系，并为新仓库维护它们。你的关系保持不变。",
+        "confirm": "切换为自动",
+        "done": "已切换为自动，缺少的关系已补齐。"
+      }
+    },
+    "form": {
+      "title": "新建供货关系",
+      "description": "设置谁可以发给谁。",
+      "submit": "添加关系",
+      "created": "关系已添加。",
+      "switchedOn": "已有关系已重新启用。",
+      "from": "从",
+      "fromWarehouse": "仓库",
+      "fromWarehouseHint": "用于仓库之间的调拨。",
+      "fromSupplier": "供应商",
+      "fromSupplierHint": "用于从供应商收货。",
+      "sourceWarehouse": "发货仓库",
+      "pickWarehouse": "选择仓库",
+      "noWarehouses": "没有匹配的仓库",
+      "whichSupplier": "哪个供应商",
+      "oneSupplier": "指定供应商",
+      "to": "到",
+      "targetWarehouse": "收货仓库",
+      "priority": "优先级",
+      "priorityHint": "1 = 优先推荐。备用请用 2、3…",
+      "preview": "此关系允许的操作",
+      "sentence": {
+        "warehouse": "「{{source}}」可以向「{{target}}」发起调拨。",
+        "anySupplier": "「{{target}}」可以从任意供应商收货。",
+        "supplier": "「{{target}}」可以从「{{supplier}}」收货。"
+      },
+      "existsOff": {
+        "title": "该关系已存在，但已停用",
+        "description": "请启用已有关系，而不是新建。",
+        "action": "启用"
+      },
+      "errors": {
+        "targetRequired": "请选择收货仓库。",
+        "sourceRequired": "请选择发货仓库。",
+        "supplierRequired": "请选择供应商。",
+        "self": "仓库不能发给自己。",
+        "priority": "请输入 1 到 99 的整数。"
+      }
+    },
+    "picker": {
+      "loading": "加载中…",
+      "sourceFirst": "请先选择“从”",
+      "noTargets": "「{{name}}」还没有供货关系",
+      "noTargetsHint": "仓库只能发往供货关系允许的地方。请让所有者添加。",
+      "unlinkedTitle": "所选的“到”已没有供货关系",
+      "unlinkedHint": "请选择其他仓库，或请所有者重新启用该关系。",
+      "noLink": "{{name}}——目前无关系",
+      "onHand": "现有 {{qty}}",
+      "supplierFirst": "请先选择供应商",
+      "noSupplierTargets": "该供应商未关联任何仓库",
+      "noSupplierTargetsHint": "从供应商收货需要与仓库建立供货关系。请让所有者添加。",
+      "notStocked": "此物料在你可用的仓库中都没有库存。",
+      "supplierNotLinked": "该供应商未关联此仓库——请从列表中选择。",
+      "noSources": "还没有仓库关联可向「{{name}}」发货"
+    },
+    "routeName": "{{source}} 到 {{target}}"
   }
 }

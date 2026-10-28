@@ -7,6 +7,10 @@ import type {
   UpdateRestaurantRequestDto,
 } from "./restaurant.types";
 
+import {
+  phoneSchema,
+} from "../../../lib/phone";
+
 /*
  * ==========================================
  * RESTAURANT FORM (PATCH)
@@ -33,7 +37,10 @@ export const restaurantFormSchema = z.object({
       (value) => !value || z.string().email().safeParse(value).success,
       "form.errors.emailInvalid",
     ),
-  phone: optionalText(30),
+  /*
+   * After-test §B: +<country code><number>.
+   */
+  phone: phoneSchema(30),
   commercialRegistrationNumber: optionalText(100),
   taxNumber: optionalText(100),
   countryCode: z.string().length(2, "form.errors.countryRequired"),

@@ -17,10 +17,12 @@ import {
   ReceiptText,
   Tag,
   Timer,
+  Trash2,
 } from "lucide-react";
 
 import {
   Link,
+  useNavigate,
   useParams,
 } from "react-router-dom";
 
@@ -134,9 +136,16 @@ export function SupplierDetailPage() {
   const supplier =
     query.data;
 
+  const navigate =
+    useNavigate();
+
   const actions =
     useSupplierActions({
       includeOpen: false,
+      onDeleted: () =>
+        navigate(
+          "/purchasing/suppliers",
+        ),
     });
 
   const canReceive =
@@ -247,6 +256,18 @@ export function SupplierDetailPage() {
                       </Button>
                     ),
                   )}
+                  <Button
+                    variant="destructive-outline"
+                    onClick={() =>
+                      actions.remove(supplier)
+                    }
+                  >
+                    <Trash2
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("suppliers.remove.button")}
+                  </Button>
                 </>
               )}
             </div>

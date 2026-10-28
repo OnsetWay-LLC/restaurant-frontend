@@ -175,12 +175,18 @@ export interface InventorySettingsDto {
   near_expiry_alert_days: number;
   updated_at: string | null;
   updated_by: string | null;
+  /*
+   * After-test §D (shown only; changed on
+   * the Supply links page).
+   */
+  supply_link_mode?: "automatic" | "manual";
 }
 
 export interface InventorySettings {
   allowNegativeStock: boolean;
   nearExpiryAlertDays: number;
   updatedAt: string | null;
+  supplyLinkMode: "automatic" | "manual" | null;
 }
 
 export interface UpdateInventorySettingsDto {

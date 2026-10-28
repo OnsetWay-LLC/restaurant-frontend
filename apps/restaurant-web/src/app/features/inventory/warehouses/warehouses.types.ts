@@ -70,6 +70,12 @@ export interface WarehouseDto {
    */
   storage_kind?: AnyStorageKind | null;
   is_system?: boolean;
+
+  /*
+   * Archive contract (2026-10-21): set when
+   * archived.
+   */
+  archived_at?: string | null;
 }
 
 export interface Warehouse {
@@ -100,6 +106,12 @@ export interface Warehouse {
    * (SYSTEM_WAREHOUSE_LOCKED).
    */
   isSystem: boolean;
+
+  /*
+   * Archived (hidden from the default list;
+   * "Restore" brings it back).
+   */
+  archivedAt: string | null;
 }
 
 /*
@@ -122,29 +134,4 @@ export type CreateWarehouseRequestDto = (
 export interface UpdateWarehouseRequestDto {
   name?: string;
   storage_kind?: StorageKind;
-}
-
-export interface SupplyLinkDto {
-  id: string;
-  source_warehouse_id: string;
-  target_warehouse_id: string;
-  priority: number;
-  is_active: boolean;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface SupplyLink {
-  id: string;
-  sourceWarehouseId: string;
-  targetWarehouseId: string;
-  priority: number;
-  isActive: boolean;
-  createdAt: string;
-}
-
-export interface CreateSupplyLinkRequestDto {
-  source_warehouse_id: string;
-  target_warehouse_id: string;
-  priority?: number;
 }

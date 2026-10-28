@@ -266,6 +266,10 @@
       "save": "Save",
       "created": "Department “{{name}}” added.",
       "updated": "Department “{{name}}” saved."
+    },
+    "remove": {
+      "button": "Delete department",
+      "description": "Only a department with no sub-departments and no job titles can go."
     }
   },
   "positions": {
@@ -348,6 +352,20 @@
       "empty": "No positions to show.",
       "expand": "Show the positions under {{title}}",
       "collapse": "Hide the positions under {{title}}"
+    },
+    "remove": {
+      "button": "Delete job title",
+      "description": "Only a job title with no employees and no titles under it can go.",
+      "openEmployees": "Open employees"
+    },
+    "restore": {
+      "title": "Restore “{{title}}”?",
+      "description": "It becomes active again and shows in lists and pickers.",
+      "confirm": "Restore job title",
+      "cancel": "Cancel",
+      "success": "“{{title}}” is restored.",
+      "parentTitle": "Restore “{{parent}}” first",
+      "parentHint": "This title reports to “{{parent}}”, which is archived or stopped."
     }
   },
   "documents": {

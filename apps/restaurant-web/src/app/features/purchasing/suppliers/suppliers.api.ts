@@ -2,6 +2,10 @@ import {
   getApiClient,
 } from "@onsetway/api-client";
 
+import type {
+  DeleteResultDto,
+} from "@onsetway/app-kit";
+
 import {
   mapSupplier,
 } from "./supplier-logic";
@@ -64,4 +68,15 @@ export async function updateSupplier(
   );
 
   return mapSupplier(data);
+}
+
+/*
+ * DELETE (after-test contract §A): never used
+ * → { deleted }; has history → { archived }.
+ * pur.supplier.update — has history → archived (status inactive, links removed)
+ */
+export async function deleteSupplier(id: string): Promise<DeleteResultDto> {
+  const { data } = await getApiClient().delete<DeleteResultDto>(`/purchasing/suppliers/${id}`);
+
+  return data ?? {};
 }

@@ -40,7 +40,8 @@ describe("errorPageKindFromError", () => {
     ["404", httpError(404), "notFound"],
     ["500", httpError(500), "serverError"],
     ["502", httpError(502), "serverError"],
-    ["plain Error", new Error("boom"), "serverError"],
+    // A page that broke while drawing (no HTTP status): not "500".
+    ["plain Error", new Error("boom"), "appError"],
   ])("%s → page", (_label, error, kind) => {
     expect(errorPageKindFromError(error)).toBe(kind);
   });

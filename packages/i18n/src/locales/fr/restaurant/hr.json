@@ -266,6 +266,10 @@
       "save": "Enregistrer",
       "created": "Service « {{name}} » ajouté.",
       "updated": "Service « {{name}} » enregistré."
+    },
+    "remove": {
+      "button": "Supprimer le service",
+      "description": "Seul un service sans sous-services ni intitulés peut être supprimé."
     }
   },
   "positions": {
@@ -348,6 +352,20 @@
       "empty": "Aucun poste à afficher.",
       "expand": "Afficher les postes sous {{title}}",
       "collapse": "Masquer les postes sous {{title}}"
+    },
+    "remove": {
+      "button": "Supprimer l'intitulé",
+      "description": "Seul un intitulé sans employés ni intitulés rattachés peut être supprimé.",
+      "openEmployees": "Ouvrir les employés"
+    },
+    "restore": {
+      "title": "Restaurer « {{title}} » ?",
+      "description": "Il redevient actif et apparaît dans les listes et sélecteurs.",
+      "confirm": "Restaurer le poste",
+      "cancel": "Annuler",
+      "success": "« {{title}} » a été restauré.",
+      "parentTitle": "Restaurez d'abord « {{parent}} »",
+      "parentHint": "Ce poste dépend de « {{parent}} », qui est archivé ou arrêté."
     }
   },
   "documents": {

@@ -3,7 +3,9 @@ import {
 } from "react";
 
 import {
+  PackagePlus,
   Plus,
+  Send,
   Trash2,
 } from "lucide-react";
 
@@ -18,6 +20,7 @@ import {
   FormField,
   IconButton,
   Input,
+  SegmentedControl,
   Select,
   toast,
 } from "@onsetway/ui";
@@ -53,6 +56,8 @@ import {
   toTemplateRequest,
   TRANSFER_LINES_MAX,
   type TransferLineValues,
+  transferIntentDefault,
+  type TransferIntent,
 } from "../transfer-logic";
 
 import {
@@ -62,6 +67,15 @@ import {
 import {
   useSheetSubmit,
 } from "./use-sheet-submit";
+
+import {
+  NoLinksBanner,
+} from "../../supply-links/components/NoLinksBanner";
+
+import {
+  useTransferDestinations,
+  useTransferSources,
+} from "../../supply-links/link-pickers";
 
 /*
  * ==========================================
@@ -147,11 +161,55 @@ export function TemplateFormSheet({
       Boolean(line.uomId) &&
       (readQtyInput(line.qty) ?? 0) > 0;
 
+  /*
+   * "To" follows the supply links of "From"
+   * (after-test §D9).
+   */
+  /*
+   * "Request" (for my warehouse): "To" first,
+   * "From" from its links. "Send": "From"
+   * first, "To" from its links.
+   */
+  const [
+    chosenIntent,
+    setChosenIntent,
+  ] =
+    useState<TransferIntent | null>(null);
+
+  const requesting =
+    (chosenIntent ??
+      transferIntentDefault({
+        editing: false,
+        presetTo: "",
+        warehouses: lookups.pickableWarehouses,
+      })) === "request";
+
+  const destinations =
+    useTransferDestinations(
+      requesting ? "" : sourceId,
+      destinationId,
+    );
+
+  const sources =
+    useTransferSources(
+      requesting ? destinationId : "",
+      sourceId,
+    );
+
+  const nameOf =
+    (warehouseId: string) =>
+      lookups.warehouseById.get(warehouseId)?.name ??
+      sources.find(warehouseId)?.name ??
+      destinations.find(warehouseId)?.name ??
+      lookups.warehouseName(warehouseId);
+
   const valid =
     Boolean(name.trim()) &&
     Boolean(sourceId) &&
     Boolean(destinationId) &&
     sourceId !== destinationId &&
+    !destinations.currentUnlinked &&
+    !sources.currentUnlinked &&
     lines.length > 0 &&
     lines.every(lineOk);
 
@@ -265,11 +323,38 @@ export function TemplateFormSheet({
         />
       </FormField>
 
+      <SegmentedControl
+        aria-label={t("transfers.form.intent.label")}
+        dir={i18n.dir()}
+        tone="primary"
+        size="sm"
+        className="w-full"
+        value={requesting ? "request" : "send"}
+        onValueChange={(next) => {
+          setChosenIntent(next as TransferIntent);
+          setSourceId("");
+          setDestinationId("");
+        }}
+        options={[
+          {
+            value: "request",
+            label: t("transfers.form.intent.request"),
+            icon: <PackagePlus />,
+          },
+          {
+            value: "send",
+            label: t("transfers.form.intent.send"),
+            icon: <Send />,
+          },
+        ]}
+      />
+
       <div className="grid gap-3 sm:grid-cols-2">
         <FormField
           id="tpl-source"
           label={t("transfers.fields.source")}
           required
+          className={requesting ? "sm:order-2" : "sm:order-1"}
           error={
             showErrors &&
             !sourceId
@@ -280,11 +365,28 @@ export function TemplateFormSheet({
           <Combobox
             id="tpl-source"
             value={sourceId}
-            onValueChange={setSourceId}
-            options={options(destinationId)}
-            placeholder={t(
-              "movements.form.warehousePlaceholder",
+            onValueChange={(next) => {
+              setSourceId(next);
+              if (!requesting) {
+                setDestinationId("");
+              }
+            }}
+            disabled={requesting && !destinationId}
+            selectedLabel={sourceId ? nameOf(sourceId) : undefined}
+            isLoading={sources.isLoading}
+            loadingLabel={t(
+              "supplyLinks.picker.loading",
             )}
+            options={
+              requesting
+                ? sources.options
+                : options("")
+            }
+            placeholder={
+              requesting && !destinationId
+                ? t("transfers.form.intent.destinationFirst")
+                : t("movements.form.warehousePlaceholder")
+            }
             emptyLabel={t(
               "common.noMatches",
             )}
@@ -294,6 +396,7 @@ export function TemplateFormSheet({
           id="tpl-destination"
           label={t("transfers.fields.destination")}
           required
+          className={requesting ? "sm:order-1" : "sm:order-2"}
           error={
             showErrors &&
             !destinationId
@@ -304,17 +407,62 @@ export function TemplateFormSheet({
           <Combobox
             id="tpl-destination"
             value={destinationId}
-            onValueChange={setDestinationId}
-            options={options(sourceId)}
-            placeholder={t(
-              "movements.form.warehousePlaceholder",
+            onValueChange={(next) => {
+              setDestinationId(next);
+              if (requesting) {
+                setSourceId("");
+              }
+            }}
+            disabled={!requesting && !sourceId}
+            selectedLabel={destinationId ? nameOf(destinationId) : undefined}
+            isLoading={destinations.isLoading}
+            loadingLabel={t(
+              "supplyLinks.picker.loading",
             )}
+            options={
+              requesting
+                ? options("")
+                : destinations.options
+            }
+            placeholder={
+              !requesting && !sourceId
+                ? t("supplyLinks.picker.sourceFirst")
+                : t("movements.form.warehousePlaceholder")
+            }
             emptyLabel={t(
               "common.noMatches",
             )}
           />
         </FormField>
       </div>
+
+      {!requesting && destinations.isEmpty && (
+        <NoLinksBanner
+          title={t(
+            "supplyLinks.picker.noTargets",
+            {
+              name: nameOf(sourceId),
+            },
+          )}
+          description={t(
+            "supplyLinks.picker.noTargetsHint",
+          )}
+        />
+      )}
+
+      {requesting && sources.isEmpty && (
+        <NoLinksBanner
+          title={t(
+            "supplyLinks.picker.noSources",
+            {
+              name: nameOf(destinationId),
+            },
+          )}
+          description={t(
+            "supplyLinks.picker.noTargetsHint",
+          )}
+        />
+      )}
 
       <section className="space-y-3">
         <h3 className="type-label text-fg">

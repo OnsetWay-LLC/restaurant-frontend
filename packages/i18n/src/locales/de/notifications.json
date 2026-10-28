@@ -200,8 +200,17 @@
     },
     "roleChange": {
       "permissions": "Berechtigungen geändert",
-      "parent": "Übergeordnete Rolle geändert"
-    }
+      "parent": "Übergeordnete Rolle geändert",
+      "details": "Name oder Beschreibung geändert",
+      "deleted": "Rolle gelöscht"
+    },
+    "today": "Heute",
+    "daysLeft_one": "In 1 Tag",
+    "daysLeft_other": "In {{value}} Tagen",
+    "daysAgo_one": "Vor 1 Tag",
+    "daysAgo_other": "Vor {{value}} Tagen",
+    "waiting_one": "Älteste wartet seit 1 Stunde",
+    "waiting_other": "Älteste wartet seit {{value}} Stunden"
   },
   "categories": {
     "approvals": {
@@ -430,7 +439,9 @@
         "title": "Du hast nicht ausgestempelt"
       },
       "absent_today": {
-        "title": "Eine mitarbeitende Person ist heute nicht erschienen"
+        "title": "Eine mitarbeitende Person ist heute nicht erschienen",
+        "group_one": "Ein Mitarbeiter ist heute nicht erschienen",
+        "group_other": "{{count}} Mitarbeitende sind heute nicht erschienen"
       }
     },
     "overtime": {
@@ -527,7 +538,9 @@
     },
     "approvals": {
       "overdue_digest": {
-        "title": "Anfragen warten seit über zwei Tagen auf dich"
+        "title": "Anfragen warten auf deine Entscheidung",
+        "group_one": "Eine Anfrage wartet schon länger auf deine Entscheidung",
+        "group_other": "{{count}} Anfragen warten schon länger auf deine Entscheidung"
       }
     },
     "documents": {
@@ -605,5 +618,9 @@
         "title": "Neue Mitteilung der Geschäftsleitung"
       }
     }
+  },
+  "announcement": {
+    "from": "Von {{name}} · {{when}}",
+    "close": "Schließen"
   }
 }

@@ -60,8 +60,8 @@
   },
   "notices": {
     "system": {
-      "title": "系统角色（只读）",
-      "description": "系统角色随每家餐厅提供，无法在此修改。使用“创建类似角色”制作你自己的版本。"
+      "title": "系统角色——只读",
+      "description": "系统角色随每家餐厅提供，无法修改或删除。使用“创建相似角色”可得到你自己的可编辑版本。"
     },
     "readOnly": "你可以查看此角色，但不能修改。",
     "noApp": {
@@ -94,7 +94,7 @@
   "access": {
     "title": "应用访问",
     "description": "拥有此角色的人可以打开哪些应用？",
-    "note": "打开应用也是一项普通权限（app.restaurant.access、app.pos.access、app.kds.access）。"
+    "note": "打开应用也是一项权限：随角色保存，并在下次登录时生效。"
   },
   "permissions": {
     "title": "权限",
@@ -104,8 +104,11 @@
     "advanced": "高级",
     "advancedHint": "同时允许“禁止”（优先于任何其他角色）",
     "noResults": "没有与搜索匹配的权限。",
-    "tenantOnlyNote": "这些权限仅在角色授予整个餐厅时生效。授予单个门店时不会开放任何内容——财务由总部处理。",
-    "selfServiceNote": "每位与账户关联的员工都可以为自己打卡，并申请考勤更正、休假、短时离岗、换班和预支工资，无需任何权限。此处的“新增”权限仅用于代其他员工提交申请。"
+    "tenantOnlyNote": "仅当角色分配给整个餐厅时，这些权限才生效。分配到门店时不会打开任何内容——这些数据由所有门店共享，并由总部管理。",
+    "selfServiceNote": "每位与账户关联的员工都可以为自己打卡，并申请考勤更正、休假、短时离岗、换班和预支工资，无需任何权限。此处的“新增”权限仅用于代其他员工提交申请。",
+    "tenantOnlyRow": "仅限整个餐厅：{{actions}}",
+    "viewAutoAdded": "已同时开启“查看”——此行的其他操作需要它。",
+    "viewRemovedActions": "此行的其他操作也已关闭，因为它们需要“查看”。"
   },
   "parent": {
     "title": "上级角色",
@@ -120,5 +123,115 @@
     "saved": "现在继承自 {{name}}",
     "removed": "已移除上级角色",
     "signOutNote": "更改上级角色会改变权限：拥有此角色的人需要重新登录。"
+  },
+  "systemRoles": {
+    "OWNER": {
+      "name": "所有者",
+      "description": "可完全访问餐厅及所有分店。"
+    },
+    "SYSTEM_ADMIN": {
+      "name": "系统管理员",
+      "description": "管理用户、角色和系统设置。"
+    },
+    "GENERAL_MANAGER": {
+      "name": "总经理",
+      "description": "负责所有分店的运营。"
+    },
+    "BRANCH_MANAGER": {
+      "name": "分店经理",
+      "description": "管理一家分店：员工、考勤、库存和审批。"
+    },
+    "SHIFT_SUPERVISOR": {
+      "name": "值班主管",
+      "description": "负责分店的班次和团队。"
+    },
+    "HR_MANAGER": {
+      "name": "人力资源经理",
+      "description": "管理所有分店的员工、薪资和休假。"
+    },
+    "HR_OFFICER": {
+      "name": "人力资源专员",
+      "description": "负责本分店的日常人事工作。"
+    },
+    "PAYROLL_OFFICER": {
+      "name": "薪资专员",
+      "description": "计算工资并准备薪资批次。"
+    },
+    "FINANCE_MANAGER": {
+      "name": "财务经理",
+      "description": "管理会计并审批凭证和期间。"
+    },
+    "ACCOUNTANT": {
+      "name": "会计",
+      "description": "录入凭证并跟进账户。"
+    },
+    "AUDITOR": {
+      "name": "审计员",
+      "description": "查看记录和报表，但不做修改。"
+    },
+    "INVENTORY_MANAGER": {
+      "name": "库存经理",
+      "description": "管理所有分店的物料、仓库和调拨。"
+    },
+    "PURCHASING_OFFICER": {
+      "name": "采购专员",
+      "description": "管理供应商和采购。"
+    },
+    "STOREKEEPER": {
+      "name": "仓管员",
+      "description": "在本分店仓库收货、发货和盘点。"
+    },
+    "KITCHEN_MANAGER": {
+      "name": "厨房经理",
+      "description": "管理分店的厨房、配方和备料。"
+    },
+    "CHEF": {
+      "name": "厨师",
+      "description": "按配方制作菜品。"
+    },
+    "KITCHEN": {
+      "name": "厨房",
+      "description": "在厨房屏幕上查看并更新订单。"
+    },
+    "CASHIER": {
+      "name": "收银员",
+      "description": "在收银台销售和收款。"
+    },
+    "WAITER": {
+      "name": "服务员",
+      "description": "在餐桌点单。"
+    },
+    "DRIVER": {
+      "name": "司机",
+      "description": "配送外卖订单。"
+    },
+    "EMPLOYEE": {
+      "name": "员工",
+      "description": "仅限自助服务：打卡、申请和工资单。"
+    }
+  },
+  "clone": {
+    "defaultName": "{{name}} 副本",
+    "title": "创建与「{{name}}」相似的角色",
+    "description": "新角色以相同的权限和上级角色开始，之后可以修改。",
+    "willCopy_other": "将从「{{source}}」获得 {{count}} 项权限。",
+    "willInherit": "并像原角色一样继承「{{parent}}」。",
+    "submit": "创建角色",
+    "created": "已按「{{source}}」的权限创建「{{name}}」。"
+  },
+  "edit": {
+    "button": "编辑详情",
+    "title": "编辑「{{name}}」",
+    "description": "名称、描述和双重验证。权限在各自的标签页中修改。",
+    "submit": "保存",
+    "saved": "「{{name}}」已保存。",
+    "noChanges": "没有任何更改。"
+  },
+  "remove": {
+    "button": "删除角色",
+    "description": "拥有此角色的人将失去它带来的权限。如果曾经分配过，它会被归档而不是删除。"
+  },
+  "assign": {
+    "suggested": "此角色的建议范围"
   }
 }

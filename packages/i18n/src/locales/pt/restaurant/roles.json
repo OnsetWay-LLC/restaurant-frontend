@@ -60,8 +60,8 @@
   },
   "notices": {
     "system": {
-      "title": "Função do sistema — só leitura",
-      "description": "As funções do sistema vêm com cada restaurante e não podem ser alteradas aqui. Use \"Criar uma função semelhante\" para ter a sua versão."
+      "title": "Função do sistema — somente leitura",
+      "description": "As funções do sistema vêm com todo restaurante e não podem ser alteradas nem excluídas. Use «Criar uma função semelhante» para ter a sua própria versão editável."
     },
     "readOnly": "Pode ver esta função, mas não alterá-la.",
     "noApp": {
@@ -94,7 +94,7 @@
   "access": {
     "title": "Acesso às apps",
     "description": "Que apps podem abrir as pessoas com esta função?",
-    "note": "Abrir uma app é uma permissão como as outras (app.restaurant.access, app.pos.access, app.kds.access)."
+    "note": "Abrir um aplicativo é uma permissão como qualquer outra: fica salva na função e vale a partir do próximo acesso."
   },
   "permissions": {
     "title": "Permissões",
@@ -104,8 +104,11 @@
     "advanced": "Avançado",
     "advancedHint": "Permite também \"Negado\" (vence qualquer outra função)",
     "noResults": "Nenhuma permissão corresponde à pesquisa.",
-    "tenantOnlyNote": "Estas permissões só funcionam quando a função é atribuída para todo o restaurante. Atribuída a uma filial, não abre nada: a contabilidade é feita na sede.",
-    "selfServiceNote": "Cada colaborador ligado à sua conta regista o ponto e pede correções, férias, saídas curtas, trocas de turno e adiantamentos para si próprio, sem qualquer permissão. As permissões «Adicionar» aqui só servem para pedir em nome de outro colaborador."
+    "tenantOnlyNote": "Estas permissões só funcionam quando a função é atribuída ao restaurante inteiro. Atribuídas a uma filial, não abrem nada — estes dados são compartilhados por todas as filiais e geridos pela sede.",
+    "selfServiceNote": "Cada colaborador ligado à sua conta regista o ponto e pede correções, férias, saídas curtas, trocas de turno e adiantamentos para si próprio, sem qualquer permissão. As permissões «Adicionar» aqui só servem para pedir em nome de outro colaborador.",
+    "tenantOnlyRow": "Somente para o restaurante inteiro: {{actions}}",
+    "viewAutoAdded": "“Ver” também foi ativado — as outras ações desta linha precisam dele.",
+    "viewRemovedActions": "As outras ações desta linha também foram desativadas, porque precisam de “Ver”."
   },
   "parent": {
     "title": "Função principal",
@@ -120,5 +123,116 @@
     "saved": "Agora herda de {{name}}",
     "removed": "Função principal removida",
     "signOutNote": "Mudar a função principal muda o acesso: quem tiver esta função terá de iniciar sessão de novo."
+  },
+  "systemRoles": {
+    "OWNER": {
+      "name": "Proprietário",
+      "description": "Acesso total ao restaurante e a todas as filiais."
+    },
+    "SYSTEM_ADMIN": {
+      "name": "Administrador do sistema",
+      "description": "Gerencia usuários, funções e configurações do sistema."
+    },
+    "GENERAL_MANAGER": {
+      "name": "Gerente geral",
+      "description": "Dirige as operações em todas as filiais."
+    },
+    "BRANCH_MANAGER": {
+      "name": "Gerente de filial",
+      "description": "Dirige uma filial: equipe, presença, estoque e aprovações."
+    },
+    "SHIFT_SUPERVISOR": {
+      "name": "Supervisor de turno",
+      "description": "Acompanha o turno e a equipe da filial."
+    },
+    "HR_MANAGER": {
+      "name": "Gerente de RH",
+      "description": "Gerencia funcionários, folha e férias em todas as filiais."
+    },
+    "HR_OFFICER": {
+      "name": "Analista de RH",
+      "description": "Cuida do trabalho diário de RH na sua filial."
+    },
+    "PAYROLL_OFFICER": {
+      "name": "Responsável pela folha",
+      "description": "Calcula salários e prepara as folhas de pagamento."
+    },
+    "FINANCE_MANAGER": {
+      "name": "Gerente financeiro",
+      "description": "Gerencia a contabilidade e aprova lançamentos e períodos."
+    },
+    "ACCOUNTANT": {
+      "name": "Contador",
+      "description": "Registra lançamentos e acompanha as contas."
+    },
+    "AUDITOR": {
+      "name": "Auditor",
+      "description": "Consulta registros e relatórios sem alterá-los."
+    },
+    "INVENTORY_MANAGER": {
+      "name": "Gerente de estoque",
+      "description": "Gerencia itens, armazéns e transferências em todas as filiais."
+    },
+    "PURCHASING_OFFICER": {
+      "name": "Comprador",
+      "description": "Gerencia fornecedores e compras."
+    },
+    "STOREKEEPER": {
+      "name": "Almoxarife",
+      "description": "Recebe, baixa e conta o estoque nos armazéns da sua filial."
+    },
+    "KITCHEN_MANAGER": {
+      "name": "Gerente de cozinha",
+      "description": "Dirige a cozinha, as receitas e o preparo na filial."
+    },
+    "CHEF": {
+      "name": "Chef",
+      "description": "Prepara os pratos seguindo as receitas."
+    },
+    "KITCHEN": {
+      "name": "Cozinha",
+      "description": "Vê os pedidos na tela da cozinha e os atualiza."
+    },
+    "CASHIER": {
+      "name": "Caixa",
+      "description": "Vende e recebe pagamentos no ponto de venda."
+    },
+    "WAITER": {
+      "name": "Garçom",
+      "description": "Anota os pedidos nas mesas."
+    },
+    "DRIVER": {
+      "name": "Entregador",
+      "description": "Entrega os pedidos de delivery."
+    },
+    "EMPLOYEE": {
+      "name": "Funcionário",
+      "description": "Somente autoatendimento: ponto, solicitações e holerites."
+    }
+  },
+  "clone": {
+    "defaultName": "Cópia de {{name}}",
+    "title": "Criar uma função como «{{name}}»",
+    "description": "A nova função começa com as mesmas permissões e a mesma função pai. Você pode alterá-las depois.",
+    "willCopy_one": "Ela recebe 1 permissão de «{{source}}».",
+    "willCopy_other": "Ela recebe {{count}} permissões de «{{source}}».",
+    "willInherit": "Ela também herda de «{{parent}}», como a original.",
+    "submit": "Criar a função",
+    "created": "«{{name}}» foi criada com as permissões de «{{source}}»."
+  },
+  "edit": {
+    "button": "Editar detalhes",
+    "title": "Editar «{{name}}»",
+    "description": "Nome, descrição e verificação em duas etapas. As permissões são alteradas nas suas abas.",
+    "submit": "Salvar",
+    "saved": "«{{name}}» foi salva.",
+    "noChanges": "Nada mudou."
+  },
+  "remove": {
+    "button": "Excluir função",
+    "description": "Quem tem esta função perde o que ela dava. Se já foi atribuída, ela é arquivada em vez de excluída."
+  },
+  "assign": {
+    "suggested": "Sugerido para esta função"
   }
 }

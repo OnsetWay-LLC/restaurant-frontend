@@ -1,0 +1,170 @@
+{
+  "settings": {
+    "title": "Notification settings",
+    "description": "When reminders go out, and how long notifications are kept.",
+    "scheduler": {
+      "title": "Automatic reminders",
+      "on": "On: the system sends reminders by itself at the times below.",
+      "off": "Off: no reminder goes out.",
+      "offTitle": "All automatic reminders are off",
+      "offDescription": "Shift, document, batch and approval reminders stop. Notifications about requests and decisions still arrive."
+    },
+    "runHour": {
+      "label": "Daily run time",
+      "hint": "Daily reminders (documents, contracts, batches, periods, the approvals summary) go out at this hour, restaurant time."
+    },
+    "groups": {
+      "attendance": {
+        "title": "Attendance",
+        "description": "Reminders about shifts and punches."
+      },
+      "documents": {
+        "title": "Documents and contracts",
+        "description": "How early HR hears about what is ending."
+      },
+      "work": {
+        "title": "Accounting and approvals",
+        "description": "Closing periods and requests left waiting."
+      },
+      "retention": {
+        "title": "Keeping notifications",
+        "description": "Older notifications are deleted after this."
+      }
+    },
+    "fields": {
+      "shift_reminder_minutes": "Remind the employee before the shift",
+      "absent_after_minutes": "Tell the manager when nobody punched in after",
+      "missing_checkout_minutes": "Remind about a missing punch-out after the shift",
+      "document_expiry_days": "Before a document expires",
+      "contract_ending_days": "Before a contract ends",
+      "probation_ending_days": "Before a probation period ends",
+      "period_closing_days": "Before a financial period closes",
+      "overdue_approval_hours": "Remind about approvals waiting longer than",
+      "retention_read_days": "Delete read notifications after",
+      "retention_all_days": "Delete all notifications after",
+      "daily_run_hour": "Daily run time"
+    },
+    "units": {
+      "minutes": "minutes",
+      "hours": "hours",
+      "days": "days"
+    },
+    "range": "From {{min}} to {{max}} {{unit}}",
+    "zeroOff": "0 turns it off",
+    "isOff": "Off",
+    "batches": {
+      "title": "Batch expiry reminders follow the inventory settings.",
+      "link": "Open the inventory settings"
+    },
+    "errors": {
+      "whole": "Enter a whole number.",
+      "range": "Enter a number in the allowed range.",
+      "retention": "Must be at least as long as for read notifications."
+    },
+    "saved": "Notification settings saved",
+    "discard": "Discard changes",
+    "save": "Save",
+    "saving": "Saving…",
+    "updatedAt": "Last changed {{when}}",
+    "neverUpdated": "Using the default settings"
+  },
+  "jobs": {
+    "title": "Scheduled jobs",
+    "description": "What runs by itself, when it last ran and how it went. “Run now” never sends the same reminder twice.",
+    "empty": "No jobs yet.",
+    "names": {
+      "shift_starting": "Shift starting soon",
+      "absent_today": "Absent today",
+      "missing_checkout": "Missing punch-out",
+      "documents_expiry": "Documents expiring",
+      "contracts_ending": "Contracts and probation ending",
+      "batches_expiry": "Batches expiring",
+      "period_closing": "Period closing",
+      "overdue_digest": "Waiting approvals summary",
+      "retention": "Deleting old notifications"
+    },
+    "unknown": "Other job",
+    "frequency": {
+      "minute": "Every minute",
+      "daily": "Every day"
+    },
+    "status": {
+      "ok": "Worked",
+      "error": "Failed",
+      "running": "Running",
+      "never": "Not run yet"
+    },
+    "count_one": "1 notification sent",
+    "count_other": "{{count}} notifications sent",
+    "lastRun": "Last run {{when}}",
+    "neverRun": "Hasn't run yet",
+    "run": "Run now",
+    "ran_one": "{{name}} ran: 1 new notification",
+    "ran_other": "{{name}} ran: {{count}} new notifications",
+    "failed": "{{name}} failed"
+  },
+  "announcements": {
+    "title": "Announcements",
+    "description": "Messages from the management that reach everyone's bell.",
+    "new": "New announcement",
+    "showWithdrawn": "Show withdrawn",
+    "empty": {
+      "title": "No announcements yet",
+      "description": "Write one to reach every employee, some branches or some roles at once."
+    },
+    "sentBy": "{{name}} · {{when}}",
+    "active": "Active",
+    "withdrawnOn": "Withdrawn {{when}}",
+    "recipients_one": "Reached 1 person",
+    "recipients_other": "Reached {{count}} people",
+    "withdraw": "Withdraw",
+    "withdrawTitle": "Withdraw “{{title}}”?",
+    "withdrawDescription_one": "It disappears from the bell of the person who got it. This can't be undone.",
+    "withdrawDescription_other": "It disappears from the bell of the {{count}} people who got it. This can't be undone.",
+    "cancel": "Cancel",
+    "withdrawn": "Announcement withdrawn",
+    "sent_one": "Announcement sent to 1 person",
+    "sent_other": "Announcement sent to {{count}} people",
+    "audience": {
+      "all": "Everyone",
+      "allHint": "Every active user in the restaurant",
+      "branches": "Branches",
+      "branchesHint": "Everyone working in the branches you pick",
+      "roles": "Roles",
+      "rolesHint": "Everyone with the roles you pick",
+      "branchesCount_one": "1 branch",
+      "branchesCount_other": "{{count}} branches",
+      "rolesCount_one": "1 role",
+      "rolesCount_other": "{{count}} roles",
+      "andMore": "{{names}} and {{count}} more"
+    },
+    "form": {
+      "title": "New announcement",
+      "description": "It reaches the bell of everyone you choose at once.",
+      "send": "Send announcement",
+      "preview": "How it will look",
+      "previewTitle": "Your title shows here",
+      "previewBody": "And the first lines of your text here."
+    },
+    "fields": {
+      "title": "Title",
+      "titlePlaceholder": "e.g. Staff meeting on Thursday",
+      "body": "Text",
+      "bodyPlaceholder": "Write what everyone needs to know…",
+      "audience": "Who gets it",
+      "branches": "Branches",
+      "allBranches": "All my branches",
+      "roles": "Roles",
+      "left_one": "1 character left",
+      "left_other": "{{count}} characters left"
+    },
+    "errors": {
+      "title": "Write a title.",
+      "titleMax": "The title is too long.",
+      "body": "Write the text.",
+      "bodyMax": "The text is too long.",
+      "branches": "Pick at least one branch.",
+      "roles": "Pick at least one role."
+    }
+  }
+}

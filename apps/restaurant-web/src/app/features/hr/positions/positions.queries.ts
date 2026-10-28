@@ -9,6 +9,8 @@ import {
   getOrgChart,
   listAllPositions,
   updatePosition,
+  deletePosition,
+  restorePosition,
 } from "./positions.api";
 
 import type {
@@ -19,15 +21,24 @@ import type {
 export const positionKeys = {
   all: ["hr", "positions"] as const,
   list: ["hr", "positions", "all"] as const,
+  archived: ["hr", "positions", "archived"] as const,
   chart: (branchId: string | null) => ["hr", "positions", "chart", branchId ?? "all"] as const,
 };
 
 export function useAllPositions(enabled = true) {
   return useQuery({
     queryKey: positionKeys.list,
-    queryFn: listAllPositions,
+    queryFn: () => listAllPositions(),
     enabled,
     staleTime: 30_000,
+  });
+}
+
+export function useArchivedPositions(enabled: boolean) {
+  return useQuery({
+    queryKey: positionKeys.archived,
+    queryFn: () => listAllPositions("archived"),
+    enabled,
   });
 }
 
@@ -68,6 +79,28 @@ export function useUpdatePosition() {
   return useMutation({
     mutationFn: ({ positionId, body }: { positionId: string; body: UpdatePositionRequestDto }) =>
       updatePosition(positionId, body),
+    onSuccess: refresh,
+  });
+}
+
+export function useDeletePosition() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => deletePosition(id),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: positionKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["hr", "employees"] as const }),
+      ]),
+  });
+}
+
+export function useRestorePosition() {
+  const refresh = useRefresh();
+
+  return useMutation({
+    mutationFn: (positionId: string) => restorePosition(positionId),
     onSuccess: refresh,
   });
 }

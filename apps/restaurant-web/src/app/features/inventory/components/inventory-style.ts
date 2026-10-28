@@ -4,6 +4,7 @@ import {
   ArrowUpFromLine,
   Building2,
   ChefHat,
+  CircleDot,
   ClipboardCheck,
   MapPin,
   Package,
@@ -66,4 +67,14 @@ export const MOVEMENT_STYLE: Record<
   adjustment: { icon: SlidersHorizontal, status: "info" },
   transfer: { icon: ArrowLeftRight, status: "inactive" },
   count: { icon: ClipboardCheck, status: "inactive" },
+};
+
+/*
+ * A value the screen doesn't know yet (the
+ * Backend added a type or status): calm grey
+ * and a neutral dot, never a broken page.
+ */
+export const UNKNOWN_STYLE: { icon: LucideIcon; status: StatusBadgeStatus } = {
+  icon: CircleDot,
+  status: "inactive",
 };

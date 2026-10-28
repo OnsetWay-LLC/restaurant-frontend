@@ -63,7 +63,10 @@ describe("suppliers (Postings & Suppliers v1.2 §1)", () => {
     expect(supplierFormSchema.safeParse({ ...form, email: "veg@example.com" }).success).toBe(true);
     expect(supplierFormSchema.safeParse({ ...form, paymentTermsDays: "366" }).success).toBe(false);
     expect(supplierFormSchema.safeParse({ ...form, paymentTermsDays: "2.5" }).success).toBe(false);
-    expect(supplierFormSchema.safeParse({ ...form, phone: "07x" }).success).toBe(false);
+    // After-test §B: international format; an old saved number may stay untouched.
+    expect(supplierFormSchema.safeParse({ ...form, phone: "+96279" }).success).toBe(false);
+    expect(supplierFormSchema.safeParse({ ...form, phone: "+962791234567" }).success).toBe(true);
+    expect(supplierFormSchema.safeParse({ ...form, phone: "0790000000" }).success).toBe(true);
   });
 
   it("create: empty optional fields are left out", () => {

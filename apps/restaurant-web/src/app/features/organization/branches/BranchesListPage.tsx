@@ -12,7 +12,16 @@ import {
   Power,
   PowerOff,
   ShieldX,
+  Trash2,
 } from "lucide-react";
+
+import {
+  Link,
+} from "react-router-dom";
+
+import {
+  DeleteEntityDialog,
+} from "@onsetway/app-kit";
 
 import {
   toApiError,
@@ -39,7 +48,7 @@ import {
   InfoBanner,
   PageHeader,
   RowActionsMenu,
-  SegmentedControl,
+  ArchivedToggle,
   StatusBadge,
   type DataTableColumnDef,
   type RowActionItem,
@@ -65,6 +74,7 @@ import {
 
 import {
   useBranchList,
+  useDeleteBranch,
 } from "./branches.queries";
 
 import {
@@ -112,6 +122,13 @@ export function BranchesListPage() {
   } =
     useTranslation(
       "restaurant/organization",
+    );
+
+  const {
+    t: tCommon,
+  } =
+    useTranslation(
+      "common",
     );
 
   const {
@@ -211,6 +228,19 @@ export function BranchesListPage() {
   ] =
     useState<Branch | null>(null);
 
+  /*
+   * After-test §A: delete (or archive when
+   * it has history).
+   */
+  const [
+    deleting,
+    setDeleting,
+  ] =
+    useState<Branch | null>(null);
+
+  const removeBranch =
+    useDeleteBranch();
+
   const locale =
     i18n.resolvedLanguage ??
     "en";
@@ -237,41 +267,6 @@ export function BranchesListPage() {
           },
         ),
       [branches, locale, list.search, statusFilter],
-    );
-
-  /*
-   * How many branches each status tab shows
-   * (for the current search).
-   */
-  const counts =
-    useMemo(
-      () => {
-        const searched =
-          filterBranchRows(
-            orderBranchTree(
-              branches,
-            ),
-            {
-              search:
-                list.search,
-            },
-          );
-
-        return {
-          all: searched.length,
-          active: searched.filter(
-            (row) =>
-              row.branch.status ===
-              "active",
-          ).length,
-          inactive: searched.filter(
-            (row) =>
-              row.branch.status ===
-              "inactive",
-          ).length,
-        };
-      },
-      [branches, list.search],
     );
 
   /*
@@ -378,6 +373,20 @@ export function BranchesListPage() {
               branch,
             ),
         });
+
+        /*
+         * The head office can't be deleted.
+         */
+        if (!branch.isHeadOffice) {
+          items.push({
+            id: "delete",
+            label: t("branches.remove.button"),
+            icon: <Trash2 />,
+            destructive: true,
+            onSelect: () =>
+              setDeleting(branch),
+          });
+        }
       }
 
       return (
@@ -564,43 +573,19 @@ export function BranchesListPage() {
           }}
           filters={
             tenant ? (
-              <div className="w-full lg:w-96 lg:shrink-0">
-                <SegmentedControl
-                  aria-label={t(
-                    "branches.statusFilter",
-                  )}
-                  dir={i18n.dir()}
-                  size="sm"
-                  value={
-                    statusFilter ??
-                    "all"
-                  }
-                  onValueChange={(value) =>
-                    list.setFilter(
-                      "status",
-                      value === "all"
-                        ? null
-                        : value,
-                    )
-                  }
-                  options={[
-                    "all",
-                    ...BRANCH_STATUSES,
-                  ].map(
-                    (value) => ({
-                      value,
-                      label: t(
-                        `branches.statuses.${value}`,
-                      ),
-                      count: query.data
-                        ? counts[
-                            value as keyof typeof counts
-                          ]
-                        : undefined,
-                    }),
-                  )}
-                />
-              </div>
+              /*
+               * After-test §A: a stopped branch
+               * is archived and hidden from the
+               * list. Showing them needs a list
+               * option the server doesn't have yet.
+               */
+              <ArchivedToggle
+                checked={false}
+                onCheckedChange={() => undefined}
+                disabled
+                label={tCommon("archived.show")}
+                hint={tCommon("archived.notConnected")}
+              />
             ) : undefined
           }
           status={
@@ -610,6 +595,7 @@ export function BranchesListPage() {
                 ? "error"
                 : "ready"
           }
+          error={query.error}
           onRetry={() => {
             void query.refetch();
           }}
@@ -729,6 +715,42 @@ export function BranchesListPage() {
         branches={branches}
         defaults={defaults}
       />
+
+      {deleting && (
+        <DeleteEntityDialog
+          key={deleting.id}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setDeleting(null);
+            }
+          }}
+          name={deleting.name}
+          description={t("branches.remove.description")}
+          request={() =>
+            removeBranch.mutateAsync(
+              deleting.id,
+            )
+          }
+          blockerAction={(blocker) =>
+            blocker.key === "warehouses" ? (
+              <Link
+                to="/inventory/warehouses"
+                className="type-caption font-semibold text-brand-primary hover:underline"
+              >
+                {t("branches.remove.openWarehouses")}
+              </Link>
+            ) : blocker.key === "employees" ? (
+              <Link
+                to="/hr/employees"
+                className="type-caption font-semibold text-brand-primary hover:underline"
+              >
+                {t("branches.remove.openEmployees")}
+              </Link>
+            ) : undefined
+          }
+        />
+      )}
 
       {statusTarget && (
         <BranchStatusDialog

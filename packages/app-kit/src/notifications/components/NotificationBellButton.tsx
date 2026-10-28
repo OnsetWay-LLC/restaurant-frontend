@@ -14,7 +14,13 @@ import {
 } from "@onsetway/ui";
 
 import {
+  isQuietNow,
+} from "../notification-logic";
+
+import {
   useNotificationCounts,
+  useNotificationPreferences,
+  useNotificationStream,
 } from "../notifications.queries";
 
 import {
@@ -35,12 +41,15 @@ import {
  * THE BELL (every top bar)
  * ==========================================
  *
+ * Opens the tab's live connection (N-4): the
+ * unread count in the bubble changes the
+ * moment something happens. If it is down,
  * GET /notifications/counts every minute and
- * when the user comes back to the tab: the
- * unread count in the bubble. When the number
- * of important ones goes up, the bell rings
- * once and a short message says so (not on
- * the first load). Opens NotificationPanel.
+ * when the user comes back to the tab. When
+ * the number of important ones goes up, the
+ * bell rings once and a short message says so
+ * (not on the first load, not in the user's
+ * quiet hours). Opens NotificationPanel.
  */
 export function NotificationBellButton({
   onNavigate = defaultNavigate,
@@ -62,8 +71,13 @@ export function NotificationBellButton({
       "notifications",
     );
 
+  useNotificationStream();
+
   const counts =
     useNotificationCounts();
+
+  const quietHours =
+    useNotificationPreferences().data?.quietHours;
 
   const [
     open,
@@ -96,6 +110,10 @@ export function NotificationBellButton({
       return;
     }
 
+    if (quietHours && isQuietNow(quietHours)) {
+      return;
+    }
+
     setRinging(true);
     toast.warning(t("bell.urgentArrived", { count: urgent - before }), {
       description: t("bell.urgentHint"),
@@ -104,7 +122,7 @@ export function NotificationBellButton({
     const timer = window.setTimeout(() => setRinging(false), 2_000);
 
     return () => window.clearTimeout(timer);
-  }, [urgent, t]);
+  }, [urgent, t, quietHours]);
 
   const unread =
     counts.data?.unread ?? 0;

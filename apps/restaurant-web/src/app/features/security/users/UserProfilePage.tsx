@@ -7,11 +7,13 @@ import {
   Pencil,
   Plus,
   ShieldCheck,
+  Trash2,
   UserRound,
   Users,
 } from "lucide-react";
 
 import {
+  useNavigate,
   useParams,
 } from "react-router-dom";
 
@@ -78,7 +80,12 @@ import {
 } from "./components/UserWarnings";
 
 import {
+  DeleteUserDialog,
+} from "./components/DeleteUserDialog";
+
+import {
   availableStatusActions,
+  canDeleteUser,
 } from "./user-status";
 
 import {
@@ -159,6 +166,15 @@ export function UserProfilePage() {
     setEditOpen,
   ] =
     useState(false);
+
+  const [
+    deleteOpen,
+    setDeleteOpen,
+  ] =
+    useState(false);
+
+  const navigate =
+    useNavigate();
 
   const status =
     query.isPending
@@ -257,6 +273,24 @@ export function UserProfilePage() {
                 ),
               )}
 
+              {canDeleteUser(
+                user,
+                session?.user.id,
+              ) && (
+                <Button
+                  variant="destructive-outline"
+                  onClick={() =>
+                    setDeleteOpen(true)
+                  }
+                >
+                  <Trash2
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                  {t("remove.button")}
+                </Button>
+              )}
+
               {canViewRoles &&
                 user.status ===
                   "active" && (
@@ -340,6 +374,20 @@ export function UserProfilePage() {
             : []
         }
       />
+
+      {user && deleteOpen && (
+        <DeleteUserDialog
+          user={user}
+          onOpenChange={
+            setDeleteOpen
+          }
+          onDone={() =>
+            navigate(
+              "/security/users",
+            )
+          }
+        />
+      )}
 
       {user && (
         <>

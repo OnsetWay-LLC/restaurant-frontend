@@ -9,8 +9,13 @@ import {
   FolderTree,
   Pencil,
   Plus,
+  Trash2,
   UserRound,
 } from "lucide-react";
+
+import {
+  DeleteEntityDialog,
+} from "@onsetway/app-kit";
 
 import {
   useCan,
@@ -56,6 +61,7 @@ import {
 
 import {
   useDepartments,
+  useDeleteDepartment,
 } from "./departments.queries";
 
 import type {
@@ -127,6 +133,19 @@ export function DepartmentsPage() {
       department: Department | null;
       defaults?: Partial<DepartmentFormValues>;
     } | null>(null);
+
+  /*
+   * After-test §A: refused while it has
+   * sub-departments or job titles.
+   */
+  const [
+    deleting,
+    setDeleting,
+  ] =
+    useState<Department | null>(null);
+
+  const removeDepartment =
+    useDeleteDepartment();
 
   /*
    * Every department (for parents in the
@@ -249,6 +268,15 @@ export function DepartmentsPage() {
                 setEditing({
                   department,
                 }),
+            },
+            {
+              id: "delete",
+              label: t("departments.remove.button"),
+              icon: <Trash2 />,
+              destructive: true,
+              separatorBefore: true,
+              onSelect: () =>
+                setDeleting(department),
             },
           ]
         : [];
@@ -478,6 +506,25 @@ export function DepartmentsPage() {
                   )?.name ?? "",
               }),
           }}
+        />
+      )}
+
+      {deleting && (
+        <DeleteEntityDialog
+          key={deleting.id}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setDeleting(null);
+            }
+          }}
+          name={deleting.name}
+          description={t("departments.remove.description")}
+          request={() =>
+            removeDepartment.mutateAsync(
+              deleting.id,
+            )
+          }
         />
       )}
 

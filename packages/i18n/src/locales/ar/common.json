@@ -69,7 +69,10 @@
     "apps": "التطبيقات",
     "backToApps": "العودة إلى التطبيقات",
     "myAccount": "حسابي",
-    "notifications": "الإشعارات"
+    "notifications": "الإشعارات",
+    "forbiddenTitle": "لا تملك صلاحية الوصول إلى هذه الصفحة",
+    "forbiddenDescription": "دورك لا يسمح بهذا. اطلب من مسؤول النظام منحك الصلاحية، أو إسناد الدور على المستوى الصحيح.",
+    "forbiddenNeeds": "الصلاحية الناقصة: {{permission}}. اطلب من مسؤول النظام إضافتها، أو إسناد الدور على مستوى المطعم كاملًا إن كانت بيانات مشتركة."
   },
   "theme": {
     "appearance": "المظهر",
@@ -102,5 +105,96 @@
   "comingSoon": {
     "title": "{{application}} قادم قريبًا",
     "description": "هذا التطبيق غير جاهز بعد. إلى ذلك الحين، سجّل حضورك واطّلع على جدولك من «حسابي»."
+  },
+  "delete": {
+    "title": "حذف «{{name}}»؟",
+    "description": "تحقّق قبل المتابعة.",
+    "outcomes": {
+      "deleted": "إذا لم يُستخدم أبدًا ← يُحذف نهائيًا.",
+      "archived": "إذا كان له سجل ← يُؤرشف: يختفي من القوائم ويبقى ظاهرًا في السجلات القديمة."
+    },
+    "confirm": "حذف",
+    "deleting": "جارٍ الحذف…",
+    "blockedTitle": "لا يمكن الحذف الآن:",
+    "success": {
+      "deleted": "حُذف «{{name}}» نهائيًا.",
+      "archived": "أُرشف «{{name}}». يبقى في السجلات القديمة — فعّل «إظهار المؤرشف» لرؤيته."
+    },
+    "blockers": {
+      "assignments_zero": "غير مُعيَّن لأي مستخدم",
+      "assignments_one": "مُعيَّن لمستخدم واحد",
+      "assignments_two": "مُعيَّن لمستخدمَين",
+      "assignments_few": "مُعيَّن لـ{{count}} مستخدمين",
+      "assignments_many": "مُعيَّن لـ{{count}} مستخدمًا",
+      "assignments_other": "مُعيَّن لـ{{count}} مستخدم",
+      "childRoles_zero": "لا أدوار ترث منه",
+      "childRoles_one": "دور واحد يرث منه",
+      "childRoles_two": "دوران يرثان منه",
+      "childRoles_few": "{{count}} أدوار ترث منه",
+      "childRoles_many": "{{count}} دورًا يرث منه",
+      "childRoles_other": "{{count}} دور يرث منه",
+      "childBranches_zero": "لا فروع تابعة له",
+      "childBranches_one": "فرع واحد تابع له",
+      "childBranches_two": "فرعان تابعان له",
+      "childBranches_few": "{{count}} فروع تابعة له",
+      "childBranches_many": "{{count}} فرعًا تابعًا له",
+      "childBranches_other": "{{count}} فرع تابع له",
+      "warehouses_zero": "لا مستودعات فيه",
+      "warehouses_one": "فيه مستودع واحد",
+      "warehouses_two": "فيه مستودعان",
+      "warehouses_few": "فيه {{count}} مستودعات",
+      "warehouses_many": "فيه {{count}} مستودعًا",
+      "warehouses_other": "فيه {{count}} مستودع",
+      "employees_zero": "لا موظفين فعّالين",
+      "employees_one": "موظف فعّال واحد",
+      "employees_two": "موظفان فعّالان",
+      "employees_few": "{{count}} موظفين فعّالين",
+      "employees_many": "{{count}} موظفًا فعّالًا",
+      "employees_other": "{{count}} موظف فعّال",
+      "subDepartments_zero": "لا أقسام فرعية",
+      "subDepartments_one": "قسم فرعي واحد",
+      "subDepartments_two": "قسمان فرعيان",
+      "subDepartments_few": "{{count}} أقسام فرعية",
+      "subDepartments_many": "{{count}} قسمًا فرعيًا",
+      "subDepartments_other": "{{count}} قسم فرعي",
+      "positions_zero": "لا مسميات",
+      "positions_one": "مسمى وظيفي واحد",
+      "positions_two": "مسميان وظيفيان",
+      "positions_few": "{{count}} مسميات وظيفية",
+      "positions_many": "{{count}} مسمى وظيفيًا",
+      "positions_other": "{{count}} مسمى وظيفي",
+      "childPositions_zero": "لا مسميات تابعة",
+      "childPositions_one": "مسمى تابع واحد",
+      "childPositions_two": "مسميان تابعان",
+      "childPositions_few": "{{count}} مسميات تابعة",
+      "childPositions_many": "{{count}} مسمى تابعًا",
+      "childPositions_other": "{{count}} مسمى تابع",
+      "inUse": "ما زال مستخدمًا.",
+      "stock": "ما زال فيه رصيد.",
+      "stockQty": "ما زال فيه رصيد: {{qty}}.",
+      "headOffice": "لا يمكن حذف الإدارة العامة.",
+      "systemRole": "الأدوار النظامية لا تُعدَّل ولا تُحذف.",
+      "systemWarehouse": "المستودعات النظامية لا تُحذف.",
+      "openTransfers": "عليه تحويلات مفتوحة — أنهِها أو ألغِها أولًا.",
+      "openCount": "فيه جرد مفتوح — أنهِه أولًا.",
+      "lastOwner": "هذا آخر مالك فعّال — أعطِ دور المالك لشخص آخر أولًا.",
+      "self": "لا يمكنك حذف حسابك."
+    }
+  },
+  "archived": {
+    "show": "إظهار المؤرشف",
+    "badge": "مؤرشف",
+    "since": "مؤرشف منذ {{date}}",
+    "notConnected": "غير مربوط بعد",
+    "restore": "إرجاع",
+    "on": "مؤرشف في {{date}}"
+  },
+  "phone": {
+    "country": "رمز الدولة",
+    "noCountry": "لا توجد دولة مطابقة",
+    "placeholder": "79 123 4567",
+    "hint": "مع رمز الدولة، مثلًا ⁦+962 79 123 4567⁩.",
+    "invalid": "أدخل الرقم مع رمز الدولة: ⁦+⁩ ثم 7 إلى 15 رقمًا.",
+    "legacy": "محفوظ بالصيغة القديمة. سيُحفظ بالصيغة الدولية عند الحفظ."
   }
 }

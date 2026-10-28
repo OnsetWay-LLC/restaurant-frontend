@@ -532,6 +532,7 @@ export function UnitsSettingsPage() {
               ? "error"
               : "ready"
         }
+        error={query.error}
         onRetry={() => {
           void query.refetch();
         }}

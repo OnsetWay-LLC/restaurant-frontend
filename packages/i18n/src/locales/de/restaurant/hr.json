@@ -266,6 +266,10 @@
       "save": "Speichern",
       "created": "Abteilung „{{name}}“ hinzugefügt.",
       "updated": "Abteilung „{{name}}“ gespeichert."
+    },
+    "remove": {
+      "button": "Abteilung löschen",
+      "description": "Nur eine Abteilung ohne Unterabteilungen und Stellen kann gelöscht werden."
     }
   },
   "positions": {
@@ -348,6 +352,20 @@
       "empty": "Keine Positionen anzuzeigen.",
       "expand": "Positionen unter {{title}} zeigen",
       "collapse": "Positionen unter {{title}} ausblenden"
+    },
+    "remove": {
+      "button": "Stelle löschen",
+      "description": "Nur eine Stelle ohne Mitarbeiter und ohne untergeordnete Stellen kann gelöscht werden.",
+      "openEmployees": "Mitarbeiter öffnen"
+    },
+    "restore": {
+      "title": "„{{title}}“ wiederherstellen?",
+      "description": "Sie wird wieder aktiv und erscheint in Listen und Auswahlfeldern.",
+      "confirm": "Stellenbezeichnung wiederherstellen",
+      "cancel": "Abbrechen",
+      "success": "„{{title}}“ wurde wiederhergestellt.",
+      "parentTitle": "Zuerst „{{parent}}“ wiederherstellen",
+      "parentHint": "Diese Stelle ist „{{parent}}“ unterstellt, die archiviert oder gestoppt ist."
     }
   },
   "documents": {

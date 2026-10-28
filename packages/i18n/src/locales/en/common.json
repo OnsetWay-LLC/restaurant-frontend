@@ -69,7 +69,10 @@
     "apps": "Apps",
     "backToApps": "Back to apps",
     "myAccount": "My account",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "forbiddenTitle": "You don't have access to this page",
+    "forbiddenDescription": "Your role doesn't allow this. Ask your administrator for the permission, or to give the role at the right level.",
+    "forbiddenNeeds": "Missing permission: {{permission}}. Ask your administrator to add it, or to give the role for the whole restaurant if it is shared data."
   },
   "theme": {
     "appearance": "Appearance",
@@ -102,5 +105,64 @@
   "comingSoon": {
     "title": "{{application}} is on its way",
     "description": "This app isn't ready yet. Meanwhile, punch in and see your schedule in My account."
+  },
+  "delete": {
+    "title": "Delete «{{name}}»?",
+    "description": "Check before you continue.",
+    "outcomes": {
+      "deleted": "Never used → removed for good.",
+      "archived": "Has history → archived: hidden from lists, still shown in old records."
+    },
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "blockedTitle": "It can't be deleted yet:",
+    "success": {
+      "deleted": "«{{name}}» was deleted.",
+      "archived": "«{{name}}» was archived. It stays in old records — turn on “Show archived” to see it."
+    },
+    "blockers": {
+      "assignments_one": "Assigned to 1 user",
+      "assignments_other": "Assigned to {{count}} users",
+      "childRoles_one": "1 role inherits from it",
+      "childRoles_other": "{{count}} roles inherit from it",
+      "childBranches_one": "1 branch is under it",
+      "childBranches_other": "{{count}} branches are under it",
+      "warehouses_one": "1 warehouse is in it",
+      "warehouses_other": "{{count}} warehouses are in it",
+      "employees_one": "1 active employee",
+      "employees_other": "{{count}} active employees",
+      "subDepartments_one": "1 sub-department",
+      "subDepartments_other": "{{count}} sub-departments",
+      "positions_one": "1 job title",
+      "positions_other": "{{count}} job titles",
+      "childPositions_one": "1 job title is under it",
+      "childPositions_other": "{{count}} job titles are under it",
+      "inUse": "It's still in use.",
+      "stock": "There's still stock in it.",
+      "stockQty": "There's still stock: {{qty}}.",
+      "headOffice": "The head office can't be deleted.",
+      "systemRole": "System roles can't be changed or deleted.",
+      "systemWarehouse": "System warehouses can't be deleted.",
+      "openTransfers": "It has open transfers — finish or cancel them first.",
+      "openCount": "It has an open stock count — finish it first.",
+      "lastOwner": "This is the last active owner — give the Owner role to someone else first.",
+      "self": "You can't delete your own account."
+    }
+  },
+  "archived": {
+    "show": "Show archived",
+    "badge": "Archived",
+    "since": "Archived {{date}}",
+    "notConnected": "not connected yet",
+    "restore": "Restore",
+    "on": "Archived on {{date}}"
+  },
+  "phone": {
+    "country": "Country code",
+    "noCountry": "No matching country",
+    "placeholder": "79 123 4567",
+    "hint": "With the country code, e.g. +962 79 123 4567.",
+    "invalid": "Enter the number with its country code: + then 7–15 digits.",
+    "legacy": "Saved in the old format. It will be saved in the international format when you save."
   }
 }

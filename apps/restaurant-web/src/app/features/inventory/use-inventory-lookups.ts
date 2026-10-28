@@ -12,8 +12,16 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  loadErrorOf,
+} from "@onsetway/app-kit";
+
+import {
   useBranchContext,
 } from "../../branch/branch-context";
+
+import {
+  useTenantPermissions,
+} from "../../lib/use-head-office-can";
 
 import {
   INV,
@@ -111,14 +119,25 @@ export function useInventoryLookups({
   const canViewBalances =
     useCan(INV.balanceView);
 
+  /*
+   * The item catalogue and the units are
+   * shared by the whole restaurant: the server
+   * answers them only for a role given there
+   * (on a branch → 403). Without it, items come
+   * from the balances and quantities say
+   * "base unit".
+   */
+  const tenantPermissions =
+    useTenantPermissions();
+
   const canListItems =
-    useCan(INV.itemConfigure);
+    tenantPermissions.has(INV.itemConfigure);
 
   const canViewUnits =
-    useCan(UOM.unitView);
+    tenantPermissions.has(UOM.unitView);
 
   const canViewCategories =
-    useCan(UOM.categoryView);
+    tenantPermissions.has(UOM.categoryView);
 
   const warehousesQuery =
     useWarehouses(
@@ -347,6 +366,12 @@ export function useInventoryLookups({
     categoryName,
     canListItems,
     canViewUnits,
+    /*
+     * The warehouse list was refused (403):
+     * pickers say so instead of looking empty.
+     */
+    warehousesBlocked:
+      loadErrorOf(warehousesQuery.error).forbidden,
     isLoading:
       warehousesQuery.isPending ||
       (withItems &&

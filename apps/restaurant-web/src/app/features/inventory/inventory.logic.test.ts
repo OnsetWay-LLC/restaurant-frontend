@@ -21,17 +21,15 @@ import {
   countWarehouses,
   filterWarehouses,
   generateWarehouseCode,
-  linksOf,
   mapWarehouse,
   pickableStorageKind,
   selectableWarehouses,
   sortWarehouses,
-  supplyLinkProblem,
   toCreateWarehouseRequest,
   warehouseFormSchema,
 } from "./warehouses/warehouse-logic";
 
-import type { SupplyLink, Warehouse } from "./warehouses/warehouses.types";
+import type { Warehouse } from "./warehouses/warehouses.types";
 
 const warehouse = (id: string, name: string, extra: Partial<Warehouse> = {}): Warehouse => ({
   id,
@@ -49,6 +47,7 @@ const warehouse = (id: string, name: string, extra: Partial<Warehouse> = {}): Wa
   updatedAt: "2026-09-01T00:00:00Z",
   storageKind: "general",
   isSystem: false,
+  archivedAt: null,
   ...extra,
 });
 
@@ -147,7 +146,25 @@ describe("warehouses", () => {
         storage_kind: "in_transit",
         is_system: true,
       }),
-    ).toMatchObject({ storageKind: "in_transit", isSystem: true });
+    ).toMatchObject({ storageKind: "in_transit", isSystem: true, archivedAt: null });
+    expect(
+      mapWarehouse({
+        id: "old",
+        branch_id: "abdoun",
+        code: "OLD",
+        name: "Old store",
+        warehouse_type: "child",
+        costing_method: "weighted_average",
+        status: "active",
+        is_active: false,
+        frozen_at: null,
+        frozen_reason: null,
+        frozen_by: null,
+        created_at: "",
+        updated_at: "",
+        archived_at: "2026-10-20T08:00:00Z",
+      }).archivedAt,
+    ).toBe("2026-10-20T08:00:00Z");
     expect(pickableStorageKind("scrap")).toBe("general");
     expect(pickableStorageKind("freezer")).toBe("freezer");
   });
@@ -183,19 +200,6 @@ describe("warehouses", () => {
     ).toMatchObject({ all: 2, active: 1 });
   });
 
-  it("supply link rules: self, child → parent, duplicate", () => {
-    const parent = warehouse("p", "Central");
-    const child = warehouse("c", "Abdoun", { type: "child" });
-    const links: SupplyLink[] = [
-      { id: "l1", sourceWarehouseId: "p", targetWarehouseId: "c", priority: 1, isActive: true, createdAt: "" },
-    ];
-
-    expect(supplyLinkProblem(parent, parent, [])).toBe("self");
-    expect(supplyLinkProblem(child, parent, [])).toBe("direction");
-    expect(supplyLinkProblem(parent, child, links)).toBe("duplicate");
-    expect(supplyLinkProblem(parent, child, [])).toBeNull();
-    expect(linksOf(links, "c").suppliedBy).toHaveLength(1);
-  });
 });
 
 describe("stock", () => {

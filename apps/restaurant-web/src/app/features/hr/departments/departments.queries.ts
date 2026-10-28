@@ -9,6 +9,7 @@ import {
   createDepartment,
   listDepartments,
   updateDepartment,
+  deleteDepartment,
 } from "./departments.api";
 
 import type {
@@ -56,5 +57,17 @@ export function useUpdateDepartment(departmentId: string) {
   return useMutation({
     mutationFn: (body: UpdateDepartmentRequestDto) => updateDepartment(departmentId, body),
     onSuccess: refresh,
+  });
+}
+
+export function useDeleteDepartment() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => deleteDepartment(id),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: departmentKeys.all }),
+      ]),
   });
 }

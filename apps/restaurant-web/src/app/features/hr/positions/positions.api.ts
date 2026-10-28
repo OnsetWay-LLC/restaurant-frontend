@@ -2,6 +2,10 @@ import {
   getApiClient,
 } from "@onsetway/api-client";
 
+import type {
+  DeleteResultDto,
+} from "@onsetway/app-kit";
+
 import {
   flattenOrgChart,
   mapPosition,
@@ -28,7 +32,16 @@ import type {
  *   PATCH /hr/positions/:id                    hr.position.update (null clears; active)
  *   GET   /hr/org-chart?branch_id=             hr.position.view
  */
-export async function listPositions(params: { page: number; limit: number; search?: string }): Promise<{
+export async function listPositions(params: {
+  page: number;
+  limit: number;
+  search?: string;
+  /*
+   * Archive contract (2026-10-21): default
+   * (active) | archived | all.
+   */
+  status?: "active" | "archived" | "all";
+}): Promise<{
   items: Position[];
   total: number;
 }> {
@@ -37,6 +50,7 @@ export async function listPositions(params: { page: number; limit: number; searc
       page: params.page,
       limit: params.limit,
       search: params.search?.trim() || undefined,
+      status: params.status,
     },
   });
 
@@ -47,11 +61,13 @@ export async function listPositions(params: { page: number; limit: number; searc
  * Every position (pickers and the "reports
  * to" names), 100 per page.
  */
-export async function listAllPositions(): Promise<Position[]> {
+export async function listAllPositions(
+  status?: "active" | "archived" | "all",
+): Promise<Position[]> {
   const all: Position[] = [];
 
   for (let page = 1; page <= 20; page += 1) {
-    const { items, total } = await listPositions({ page, limit: 100 });
+    const { items, total } = await listPositions({ page, limit: 100, status });
 
     all.push(...items);
 
@@ -89,4 +105,26 @@ export async function getOrgChart(branchId: string | null): Promise<OrgChartRow[
   });
 
   return flattenOrgChart(data.roots ?? []);
+}
+
+/*
+ * DELETE (after-test contract §A): never used
+ * → { deleted }; has history → { archived }.
+ * hr.position.update — employees / child titles → 409 POSITION_IN_USE
+ */
+export async function deletePosition(id: string): Promise<DeleteResultDto> {
+  const { data } = await getApiClient().delete<DeleteResultDto>(`/hr/positions/${id}`);
+
+  return data ?? {};
+}
+
+/*
+ * POST /hr/positions/:id/restore (hr.position.update, tenant)
+ * 409 PARENT_POSITION_ARCHIVED when the title
+ * it reports to is archived / stopped.
+ */
+export async function restorePosition(positionId: string): Promise<Position> {
+  const { data } = await getApiClient().post<PositionDto>(`/hr/positions/${positionId}/restore`);
+
+  return mapPosition(data);
 }

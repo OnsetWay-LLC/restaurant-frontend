@@ -266,6 +266,10 @@
       "save": "Kaydet",
       "created": "“{{name}}” departmanı eklendi.",
       "updated": "“{{name}}” departmanı kaydedildi."
+    },
+    "remove": {
+      "button": "Departmanı sil",
+      "description": "Yalnızca alt departmanı ve unvanı olmayan bir departman silinebilir."
     }
   },
   "positions": {
@@ -348,6 +352,20 @@
       "empty": "Gösterilecek pozisyon yok.",
       "expand": "{{title}} altındaki pozisyonları göster",
       "collapse": "{{title}} altındaki pozisyonları gizle"
+    },
+    "remove": {
+      "button": "Unvanı sil",
+      "description": "Yalnızca çalışanı ve alt unvanı olmayan bir unvan silinebilir.",
+      "openEmployees": "Çalışanları aç"
+    },
+    "restore": {
+      "title": "«{{title}}» geri yüklensin mi?",
+      "description": "Yeniden etkin olur ve listelerde ve seçicilerde görünür.",
+      "confirm": "Unvanı geri yükle",
+      "cancel": "İptal",
+      "success": "«{{title}}» geri yüklendi.",
+      "parentTitle": "Önce «{{parent}}» unvanını geri yükleyin",
+      "parentHint": "Bu unvan «{{parent}}» unvanına bağlı; o arşivlenmiş veya durdurulmuş."
     }
   },
   "documents": {

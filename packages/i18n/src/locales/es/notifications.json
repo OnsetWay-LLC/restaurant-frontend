@@ -200,8 +200,17 @@
     },
     "roleChange": {
       "permissions": "Cambiaron los permisos",
-      "parent": "Cambió el rol superior"
-    }
+      "parent": "Cambió el rol superior",
+      "details": "Cambió el nombre o la descripción",
+      "deleted": "Rol eliminado"
+    },
+    "today": "Hoy",
+    "daysLeft_one": "En 1 día",
+    "daysLeft_other": "En {{value}} días",
+    "daysAgo_one": "Hace 1 día",
+    "daysAgo_other": "Hace {{value}} días",
+    "waiting_one": "La más antigua espera desde hace 1 hora",
+    "waiting_other": "La más antigua espera desde hace {{value}} horas"
   },
   "categories": {
     "approvals": {
@@ -430,7 +439,9 @@
         "title": "No fichaste la salida"
       },
       "absent_today": {
-        "title": "Un empleado no se ha presentado hoy"
+        "title": "Un empleado no se ha presentado hoy",
+        "group_one": "Un empleado no se ha presentado hoy",
+        "group_other": "{{count}} empleados no se han presentado hoy"
       }
     },
     "overtime": {
@@ -527,7 +538,9 @@
     },
     "approvals": {
       "overdue_digest": {
-        "title": "Hay solicitudes que te esperan desde hace más de dos días"
+        "title": "Hay solicitudes esperando tu decisión",
+        "group_one": "Una solicitud lleva tiempo esperando tu decisión",
+        "group_other": "{{count}} solicitudes llevan tiempo esperando tu decisión"
       }
     },
     "documents": {
@@ -605,5 +618,9 @@
         "title": "Nuevo comunicado de la dirección"
       }
     }
+  },
+  "announcement": {
+    "from": "De {{name}} · {{when}}",
+    "close": "Cerrar"
   }
 }

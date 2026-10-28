@@ -408,6 +408,7 @@ export function ItemsListPage() {
               ? "error"
               : "ready"
         }
+        error={query.error}
         onRetry={() => {
           void query.refetch();
         }}

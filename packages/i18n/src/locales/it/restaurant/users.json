@@ -189,8 +189,9 @@
     },
     "tenantOnlyWarning": {
       "title": "La contabilità non funziona a livello di filiale",
-      "description": "Questo ruolo ha permessi di contabilità, che funziona solo per tutto il ristorante. Assegnato alle filiali, quelle schermate non si apriranno: scegli «Tutto il ristorante» se l'utente ne ha bisogno."
-    }
+      "description": "Questo ruolo ha autorizzazioni su dati condivisi del ristorante (contabilità, unità, catalogo articoli o impostazioni), che funzionano solo per l'intero ristorante. Assegnate su sedi, non funzioneranno per l'utente: scegli «Intero ristorante» se gli servono:"
+    },
+    "headOfficeIsBranch": "La sede centrale è una sede come le altre: sceglierla non significa l'intero ristorante."
   },
   "permissions": {
     "summary": {
@@ -263,5 +264,13 @@
     "sending": "Invio…",
     "resent": "Nuovo link inviato a {{email}}",
     "oldLinkInvalid": "Il link precedente non funziona più."
+  },
+  "remove": {
+    "button": "Elimina utente",
+    "description": "I suoi ruoli terminano e viene disconnesso ovunque. Se non ha mai effettuato l'accesso, l'account viene eliminato definitivamente; altrimenti resta nei record come «Cessato».",
+    "success": {
+      "deleted": "L'account di {{name}} è stato eliminato.",
+      "archived": "L'account di {{name}} è stato chiuso. Resta nei record — filtro «Cessato»."
+    }
   }
 }

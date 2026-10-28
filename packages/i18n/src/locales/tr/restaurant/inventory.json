@@ -155,6 +155,29 @@
         "title": "Sistem deposu: hurda",
         "description": "Kullanımdan çekilen hasarlı stoku tutar. Sistem yönetir: düzenlenemez, dondurulamaz, elle hareket kaydedilemez."
       }
+    },
+    "remove": {
+      "button": "Depoyu sil",
+      "description": "Rafları arşivlenir ve tedarik bağlantıları kaldırılır. Boş olmalı; açık transfer veya sayım olmamalı.",
+      "fix": {
+        "stock": "Stoku gör",
+        "stockQty": "Stoku gör",
+        "openTransfers": "Transferleri aç",
+        "openCount": "Sayımları aç"
+      }
+    },
+    "restore": {
+      "title": "«{{name}}» geri yüklensin mi?",
+      "description": "Listelere geri döner ve yeniden kullanılabilir.",
+      "shelves": "Onunla birlikte arşivlenen raflar da geri gelir.",
+      "links": "Tedarik bağlantıları otomatik modda geri gelir; manuel modda yeniden ekleyin.",
+      "defaults": "Kalemlerin içindeki varsayılan rafları geri yüklenmez; gerekirse yeniden atayın.",
+      "frozen": "Dondurulmuşsa dondurulmuş kalır.",
+      "confirm": "Depoyu geri yükle",
+      "cancel": "İptal",
+      "success": "«{{name}}» geri yüklendi.",
+      "bannerTitle": "Bu depo arşivlenmiş",
+      "bannerHint": "Listelerde gizlidir ve geri yüklenene kadar kullanılamaz."
     }
   },
   "detail": {
@@ -406,8 +429,12 @@
         "supplier": "Bir tedarikçiden",
         "supplierHint": "Bir satın alma: tedarikçinin hesabı alacaklandırılır.",
         "opening": "Açılış stoku",
-        "openingHint": "Zaten elinizde olan, ilk kez girilen mal.",
-        "supplierField": "Tedarikçi"
+        "openingHint": "Sistemdeki ilk gün veya zaten elinizde olan stokun ilk girişi için.",
+        "supplierField": "Tedarikçi",
+        "explainer": "Mal kabul, restoranın dışından gelen yeni stoktur. Depolarınız arasında stok taşımak için transfer talebi kullanın.",
+        "noSupplierLinks": "«{{name}}» tedarikçilerden mal almaz — stoku transfer talebiyle gelir.",
+        "requestTransfer": "Bu depoya transfer talep et",
+        "allowedSuppliers": "Buraya teslim edebilecek tedarikçiler: {{names}}."
       }
     },
     "reasonLine": "Not: {{reason}}",
@@ -671,6 +698,10 @@
       "changed": "Maliyet yöntemi {{method}} olarak değişti.",
       "currentOption": "{{method}} (şu an)",
       "futureOnly": "Yalnızca gelecek hareketlere uygulanır. Geçmiş maliyetler asla değişmez."
+    },
+    "remove": {
+      "button": "Ürünü sil",
+      "description": "Yalnızca stoku kalmayan bir ürün silinebilir. Geçmişi olan ürün arşivlenir; daha sonra geri yükleyebilirsiniz."
     }
   },
   "batches": {
@@ -915,6 +946,10 @@
       "removeTitle": "{{warehouse}} içindeki varsayılan raf kaldırılsın mı?",
       "removeDescription": "Buradaki girişlerde her seferinde raf seçmek gerekecek.",
       "removed": "Varsayılan raf kaldırıldı."
+    },
+    "remove": {
+      "button": "Rafı sil",
+      "description": "Yalnızca boş bir raf silinebilir. Artık hiçbir ürünün varsayılan rafı olmaz."
     }
   },
   "relocation": {
@@ -1490,7 +1525,8 @@
       "rejected": "Reddedilen",
       "returned": "İade edilen",
       "writtenOff": "Zarar yazılan",
-      "inTransit": "Yolda"
+      "inTransit": "Yolda",
+      "pendingRejected": "Reddedildi, iade ya da silme bekliyor"
     },
     "form": {
       "back": "Transferler",
@@ -1509,11 +1545,7 @@
       "addLine": "Satır ekle",
       "removeLine": "{{line}}. satırı kaldır",
       "batch": "Parti",
-      "batchAuto": "Otomatik (en yakın son kullanma)",
-      "batchHint": "Belirli bir parti gitmeyecekse otomatik bırakın.",
       "fromShelf": "Raftan",
-      "fromShelfHint": "İsteğe bağlı — boşsa herhangi bir raf.",
-      "anyShelf": "Herhangi bir raf",
       "lineNote": "Not",
       "tooManyLines": "Bir transferde en fazla 200 satır.",
       "noLines": "Göndermeden önce en az bir satır ekleyin.",
@@ -1529,7 +1561,45 @@
       "rejectedTitle": "Bu talep reddedildi — düzeltip yeniden gönderin",
       "notDraft": "Yalnızca taslaklar düzenlenebilir.",
       "openTransfer": "Transferi aç",
-      "shortageToast": "Bazı satırlarda stok yetersiz — işaretli satırlara bakın."
+      "shortageToast": "Bazı satırlarda stok yetersiz — işaretli satırlara bakın.",
+      "warehousesBlocked": "Depo listesi yüklenemedi",
+      "warehousesBlockedHint": "Sunucu rolünüz için depo listesini reddetti, bu yüzden seçim listeleri boş. Yöneticinizden “Depolar → Görüntüle” yetkisini ve rolün düzeyini kontrol etmesini isteyin.",
+      "readOnlyDraft": "Bu taslak yalnızca gönderilebilir",
+      "readOnlyDraftHint": "Transfer taslaklarını değiştirme yetkiniz yok, bu yüzden buradaki değişiklikleriniz kaydedilmez. Taslağı olduğu gibi gönderebilirsiniz.",
+      "intent": {
+        "label": "Ne yapmak istiyorsunuz?",
+        "request": "Depom için mal talep et",
+        "requestHint": "Deponuza bağlı bir depodan size mal göndermesini isteyin.",
+        "send": "Depomdan mal gönder",
+        "sendHint": "Stok dağıtın veya bir ana depoya iade edin.",
+        "sourceFromLinks": "Yalnızca deponuza göndermek için bağlı depolar.",
+        "destinationMine": "Malın ulaşması gereken depo (sizinki).",
+        "destinationFirst": "Önce «Nereye»yi seçin"
+      },
+      "summary": {
+        "request": "«{{from}}» deposundan «{{to}}» deposuna mal göndermesini istiyorsunuz. Gönderen depo onaylar ve sevk eder; siz teslim alırsınız.",
+        "send": "«{{from}}» deposundan «{{to}}» deposuna mal gönderiyorsunuz. Gönderen depoda onay yetkisi olan biri onaylar."
+      },
+      "available": "Mevcut: {{qty}}",
+      "noStockIn": "«{{name}}» deposunda mevcut stok yok.",
+      "overAvailable": "Mevcut miktardan fazla ({{qty}}). Talep gönderilirken reddedilebilir.",
+      "noBatch": "Partisiz",
+      "lineSource": {
+        "byIssuer": "Gönderen depo, malı çıkarırken rafı ve partiyi seçer.",
+        "sourceFirst": "Önce depoları seçin",
+        "itemFirst": "Önce kalemi seçin",
+        "pickShelf": "Rafı seçin",
+        "noShelf": "Rafta değil",
+        "notOnShelf": "Bu kalem bu depoda hiçbir rafta değil.",
+        "shelfFirst": "Önce rafı seçin",
+        "pickBatch": "Partiyi seçin",
+        "shelfRequired": "Gönderilecek rafı seçin",
+        "batchRequired": "Gönderilecek partiyi seçin",
+        "fixLines_one": "{{count}} satırda rafı ve partiyi seçin.",
+        "fixLines_other": "{{count}} satırda rafı ve partiyi seçin."
+      },
+      "linesCleared_one": "{{count}} satır boşaltıldı: «{{name}}» deposunda kalemi yok.",
+      "linesCleared_other": "{{count}} satır boşaltıldı: «{{name}}» deposunda kalemleri yok."
     },
     "actions": {
       "edit": "Düzenle",
@@ -1677,12 +1747,11 @@
       "button": "Göndericiye iade",
       "title": "Çıkış deposuna iade",
       "description": "Hâlâ yolda olan stok {{from}} deposuna döner.",
-      "shelf": "Rafa",
-      "defaultShelf": "Satırın rafı veya varsayılan raf",
       "reason": "Neden",
       "reasonPlaceholder": "ör. taşımada hasar gördü",
       "submit": "İade et",
-      "success": "{{number}} iadesi kaydedildi."
+      "success": "{{number}} iadesi kaydedildi.",
+      "autoShelf": "Mal, «{{from}}» deposuna çıktığı raf ve partiye geri döner. Gönderen depo onu daha sonra başka bir rafa taşıyabilir."
     },
     "writeOff": {
       "button": "Zarar yaz",
@@ -1798,6 +1867,190 @@
       "quantities": "Miktarlar",
       "mixedUnits": "Tüm ürünlerde temel birimle toplamlar.",
       "byStatus": "Duruma göre"
+    },
+    "nextStep": {
+      "resolveTitle": "Bu transferin teslim alınmasına bir adım kaldı",
+      "resolveBody": "Gelen her şey teslim alındı. Hâlâ yolda: {{items}}. «{{source}}» deposuna iade edin ya da fark olarak silin; ardından transfer «Teslim alındı» olur.",
+      "resolveTip": "Mal gerçekten hasarlı ya da süresi geçmişse silin; sağlamsa gönderene iade edin.",
+      "resolveNoPermission": "Bunun için «{{warehouse}}» üzerinde yoldaki malı iade etme ya da fark silme yetkisi gerekir. Stok yöneticinize başvurun.",
+      "item": "{{qty}} {{item}}",
+      "itemWithReason": "{{item}} (reddedildi: {{reason}})",
+      "finalizeTitle": "Son adım: transferi kapatın",
+      "finalizeBody": "Tüm mal çözüldü. Kapatmak transferi kalıcı olarak kilitler.",
+      "finalizeNoPermission": "Kapatmak için «{{warehouse}}» üzerinde teslim almayı kapatma yetkisi gerekir. Stok yöneticinize başvurun."
     }
+  },
+  "unknown": {
+    "movement": "Diğer hareket",
+    "status": "Diğer durum",
+    "storage": "Diğer depolama"
+  },
+  "supplyLinks": {
+    "title": "Tedarik bağlantıları",
+    "description": "Kim kime gönderebilir: transferler için depolar arasında, mal kabul için tedarikçilerden.",
+    "add": "Yeni bağlantı",
+    "search": "Depo, şube veya tedarikçi ara",
+    "tabIntro": "Bu deponun nereden aldığı ve nereye gönderdiği. Tüm bağlantılar birlikte şurada yönetilir:",
+    "openPage": "Tedarik bağlantıları",
+    "here": "burası",
+    "mainWarehouse": "Ana depo",
+    "supplier": "Tedarikçi",
+    "anySupplier": "Herhangi bir tedarikçi",
+    "anySupplierHint": "Tüm tedarikçiler",
+    "priority": "Öncelik {{priority}}",
+    "return": "İade",
+    "disabledBadge": "Kapalı",
+    "showOff": "Kapalıları göster",
+    "openTransfersNote": "Bir bağlantıyı değiştirmek veya silmek açık transferleri hiçbir zaman etkilemez.",
+    "origin": {
+      "auto": "Otomatik",
+      "manual": "Manuel"
+    },
+    "originFilter": {
+      "all": "Tümü",
+      "auto": "Otomatik",
+      "manual": "Manuel"
+    },
+    "kind": {
+      "label": "Bağlantı türü",
+      "warehouse": "Depolar arasında",
+      "supplier": "Tedarikçilerden"
+    },
+    "receives_one": "Şuradan alır (1)",
+    "receives_other": "Şuradan alır ({{count}})",
+    "sends_one": "Şuraya gönderir (1)",
+    "sends_other": "Şuraya gönderir ({{count}})",
+    "receivesNone": "Henüz kimseden almıyor.",
+    "sendsNone": "Henüz kimseye göndermiyor.",
+    "groups": {
+      "main": "Ana depolar",
+      "branches": "Şube depoları"
+    },
+    "empty": {
+      "warehouse": {
+        "title": "Depolar arasında bağlantı yok",
+        "description": "Bir deponun diğerine transfer gönderebilmesi için bağlantı ekleyin."
+      },
+      "supplier": {
+        "title": "Tedarikçi bağlantısı yok",
+        "description": "Bir deponun bir tedarikçiden (veya herhangi birinden) mal alabilmesi için bağlantı ekleyin."
+      }
+    },
+    "row": {
+      "actions": "{{link}} işlemleri",
+      "changePriority": "Önceliği değiştir",
+      "disable": "Kapat",
+      "enable": "Aç",
+      "delete": "Bağlantıyı sil",
+      "enabled": "{{link}} yeniden açık.",
+      "disabled": "{{link}} kapatıldı."
+    },
+    "delete": {
+      "remove": "Bağlantı kalıcı olarak silinir. Açık transferler etkilenmez.",
+      "switchOff": "Bu otomatik bir bağlantıdır: kalıcı olarak kapatılır ve sistem onu geri getirmez. «Kapalıları göster» ile yeniden açabilirsiniz. Açık transferler etkilenmez.",
+      "removed": "Bağlantı silindi.",
+      "switchedOff": "Bağlantı kapatıldı. Sistem onu geri getirmeyecek."
+    },
+    "priorityDialog": {
+      "title": "Önceliği değiştir",
+      "description": "Birden fazla kaynak varsa önce öncelik 1 önerilir.",
+      "saved": "Öncelik artık {{priority}}."
+    },
+    "mode": {
+      "label": "Bağlantılar nasıl oluşur",
+      "ownerOnly": "Bunu yalnızca bir sahip değiştirebilir.",
+      "automatic": {
+        "title": "Otomatik",
+        "short": "Otomatik",
+        "description": "Sistem olağan bağlantıları kendisi oluşturur ve günceller, yeni depolar için de. Yine de kendi bağlantılarınızı ekleyebilirsiniz."
+      },
+      "manual": {
+        "title": "Manuel",
+        "short": "Manuel",
+        "description": "Yalnızca sizin oluşturduğunuz bağlantılar vardır. Yeni bir depo, siz bağlayana kadar gönderemez ve alamaz."
+      },
+      "flow": {
+        "anySupplier": "Herhangi bir tedarikçi",
+        "main": "Ana depolar",
+        "branches": "Şube depoları",
+        "returns": "(iadeler)",
+        "note": "Aynı şubenin iki deposu arasında veya iki ana depo arasında otomatik bağlantı yoktur."
+      },
+      "toManual": {
+        "title": "Manuele geçilsin mi?",
+        "description": "Bundan sonra her bağlantıyı siz oluşturursunuz. Otomatik bağlantılar ne olsun?",
+        "confirm": "Manuele geç",
+        "keep": "Koru ve ekle",
+        "keepHint": "Şu an hiçbir şey değişmez; yeni depolar kendiliğinden bağlanmaz.",
+        "remove_one": "Otomatik bağlantıyı sil (1)",
+        "remove_other": "Otomatik bağlantıları sil ({{count}})",
+        "removeHint": "Kendiniz bağlantı eklemediğiniz yerlerde transfer ve mal kabul durur.",
+        "removed_one": "Artık manuel. 1 otomatik bağlantı silindi.",
+        "removed_other": "Artık manuel. {{count}} otomatik bağlantı silindi.",
+        "kept": "Artık manuel. Otomatik bağlantılar korundu."
+      },
+      "toAutomatic": {
+        "title": "Otomatiğe geçilsin mi?",
+        "description": "Sistem eksik olağan bağlantıları ekler ve yeni depolar için günceller. Kendi bağlantılarınız kalır.",
+        "confirm": "Otomatiğe geç",
+        "done": "Artık otomatik. Eksik bağlantılar eklendi."
+      }
+    },
+    "form": {
+      "title": "Yeni tedarik bağlantısı",
+      "description": "Kimin kime gönderebileceğini belirleyin.",
+      "submit": "Bağlantı ekle",
+      "created": "Bağlantı eklendi.",
+      "switchedOn": "Mevcut bağlantı yeniden açıldı.",
+      "from": "Nereden",
+      "fromWarehouse": "Bir depo",
+      "fromWarehouseHint": "Depolar arası transferler için.",
+      "fromSupplier": "Bir tedarikçi",
+      "fromSupplierHint": "Tedarikçilerden mal kabul için.",
+      "sourceWarehouse": "Gönderen depo",
+      "pickWarehouse": "Depo seçin",
+      "noWarehouses": "Eşleşen depo yok",
+      "whichSupplier": "Hangi tedarikçi",
+      "oneSupplier": "Belirli bir tedarikçi",
+      "to": "Nereye",
+      "targetWarehouse": "Alan depo",
+      "priority": "Öncelik",
+      "priorityHint": "1 = önce önerilir. Yedek için 2, 3… kullanın.",
+      "preview": "Bu bağlantının izin verdiği",
+      "sentence": {
+        "warehouse": "«{{source}}», «{{target}}» deposuna transfer gönderebilir.",
+        "anySupplier": "«{{target}}» herhangi bir tedarikçiden mal alabilir.",
+        "supplier": "«{{target}}», «{{supplier}}» tedarikçisinden mal alabilir."
+      },
+      "existsOff": {
+        "title": "Bu bağlantı zaten var ama kapalı",
+        "description": "Yeni bir bağlantı eklemek yerine mevcut olanı açın.",
+        "action": "Aç"
+      },
+      "errors": {
+        "targetRequired": "Alan depoyu seçin.",
+        "sourceRequired": "Gönderen depoyu seçin.",
+        "supplierRequired": "Bir tedarikçi seçin.",
+        "self": "Bir depo kendine gönderemez.",
+        "priority": "1 ile 99 arasında bir tam sayı girin."
+      }
+    },
+    "picker": {
+      "loading": "Yükleniyor…",
+      "sourceFirst": "Önce «Nereden»i seçin",
+      "noTargets": "«{{name}}» deposunun henüz tedarik bağlantısı yok",
+      "noTargetsHint": "Bir depo yalnızca bağlantının izin verdiği yere gönderebilir. Bir sahipten bağlantı eklemesini isteyin.",
+      "unlinkedTitle": "Seçilen «Nereye» artık bağlantılı değil",
+      "unlinkedHint": "Başka bir depo seçin veya bağlantının yeniden açılmasını isteyin.",
+      "noLink": "{{name}} — şu an bağlantı yok",
+      "onHand": "Stok {{qty}}",
+      "supplierFirst": "Önce tedarikçiyi seçin",
+      "noSupplierTargets": "Bu tedarikçi hiçbir depoya bağlı değil",
+      "noSupplierTargetsHint": "Tedarikçiden mal kabul, depoya bir tedarik bağlantısı gerektirir. Bir sahipten eklemesini isteyin.",
+      "notStocked": "Bu ürünün kullanabileceğiniz hiçbir depoda stoku yok.",
+      "supplierNotLinked": "Bu tedarikçi bu depoya bağlı değil — listeden birini seçin.",
+      "noSources": "«{{name}}» deposuna göndermek için henüz bağlı depo yok"
+    },
+    "routeName": "{{source}} → {{target}}"
   }
 }

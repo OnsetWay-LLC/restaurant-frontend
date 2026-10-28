@@ -39,7 +39,13 @@ import type {
 import {
   MOVEMENT_STYLE,
   STORAGE_KIND_ICON,
+  UNKNOWN_STYLE,
 } from "./inventory-style";
+
+import {
+  isKnown,
+  styleOf,
+} from "../../../lib/style-of";
 
 /*
  * Frozen reads as "cold" (info blue +
@@ -131,7 +137,7 @@ export function StorageKindLabel({
     );
 
   const Icon =
-    STORAGE_KIND_ICON[kind];
+    STORAGE_KIND_ICON[kind] ?? UNKNOWN_STYLE.icon;
 
   return (
     <span
@@ -141,7 +147,7 @@ export function StorageKindLabel({
         aria-hidden="true"
         className="size-3.5 shrink-0"
       />
-      {t(`warehouses.storage.${kind}.label`)}
+      {isKnown(STORAGE_KIND_ICON, kind) ? t(`warehouses.storage.${kind}.label`) : t("unknown.storage")}
     </span>
   );
 }
@@ -201,8 +207,12 @@ export function MovementTypeBadge({
     );
   }
 
+  /*
+   * A movement type the screen doesn't know
+   * yet: "Other movement", never a crash.
+   */
   const style =
-    MOVEMENT_STYLE[type];
+    styleOf(MOVEMENT_STYLE, type, UNKNOWN_STYLE);
 
   const Icon =
     style.icon;
@@ -212,7 +222,7 @@ export function MovementTypeBadge({
       status={style.status}
       icon={<Icon />}
     >
-      {t(`movements.types.${type}.label`)}
+      {isKnown(MOVEMENT_STYLE, type) ? t(`movements.types.${type}.label`) : t("unknown.movement")}
     </StatusBadge>
   );
 }
@@ -234,7 +244,7 @@ export function BatchStatusBadge({
     );
 
   const style =
-    BATCH_STATUS_STYLE[status];
+    styleOf(BATCH_STATUS_STYLE, status, UNKNOWN_STYLE);
 
   const Icon =
     style.icon;
@@ -244,7 +254,7 @@ export function BatchStatusBadge({
       status={style.status}
       icon={<Icon />}
     >
-      {t(`batches.status.${status}`)}
+      {isKnown(BATCH_STATUS_STYLE, status) ? t(`batches.status.${status}`) : t("unknown.status")}
     </StatusBadge>
   );
 }

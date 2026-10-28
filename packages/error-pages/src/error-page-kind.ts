@@ -19,6 +19,8 @@ import type {
  * 403      → forbidden
  * 404      → notFound
  * other    → serverError
+ * no HTTP status (the page itself broke
+ *   while drawing) → appError
  */
 export function errorPageKindFromError(
   error:
@@ -34,6 +36,15 @@ export function errorPageKindFromError(
     "network"
   ) {
     return "offline";
+  }
+
+  if (
+    apiError.kind ===
+      "unknown" &&
+    apiError.status ===
+      null
+  ) {
+    return "appError";
   }
 
   switch (

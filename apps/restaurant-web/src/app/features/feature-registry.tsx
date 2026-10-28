@@ -1,4 +1,6 @@
 import {
+  BellDot,
+  Megaphone,
   BookMarked,
   BookOpenText,
   ArrowLeftRight,
@@ -50,6 +52,7 @@ import {
   ShieldPlus,
   TrendingUp,
   ListChecks,
+  Palette,
 } from "lucide-react";
 
 import {
@@ -308,6 +311,23 @@ import {
 } from "./settings/inventory/InventorySettingsPage";
 
 import {
+  NotificationSettingsPage,
+} from "./settings/notifications/NotificationSettingsPage";
+
+import {
+  MenuBrandingPage,
+} from "./settings/menu-branding/MenuBrandingPage";
+
+import {
+  MNU_BRANDING,
+} from "./settings/menu-branding/menu-branding-permissions";
+
+import {
+  ANNOUNCEMENT_CREATE,
+  AnnouncementsPage,
+} from "./organization/announcements/AnnouncementsPage";
+
+import {
   ItemsListPage,
 } from "./inventory/items/ItemsListPage";
 
@@ -330,6 +350,10 @@ import {
 import {
   WarehouseDetailPage,
 } from "./inventory/warehouses/WarehouseDetailPage";
+
+import {
+  SupplyLinksPage,
+} from "./inventory/supply-links/SupplyLinksPage";
 
 import {
   WarehousesListPage,
@@ -426,6 +450,20 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: "org.branch.view",
     element: <BranchesListPage />,
   },
+  /*
+   * Notifications N-5 §3 — announcements to
+   * everyone, branches or roles.
+   */
+  {
+    key: "announcements",
+    section: "organization",
+    path: "organization/announcements",
+    labelKey: "navigation.announcements",
+    descriptionKey: "features.announcements",
+    icon: Megaphone,
+    permission: ANNOUNCEMENT_CREATE,
+    element: <AnnouncementsPage />,
+  },
 
   /*
    * SECURITY
@@ -502,11 +540,26 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     element: <WarehouseDetailPage />,
   },
   /*
+   * After-test contract §D: who may send to
+   * whom (automatic / manual, suppliers).
+   */
+  {
+    key: "supply-links",
+    section: "inventory",
+    path: "inventory/supply-links",
+    labelKey: "navigation.supplyLinks",
+    descriptionKey: "features.supplyLinks",
+    icon: Link2,
+    permission: INV.supplyLinkView,
+    element: <SupplyLinksPage />,
+  },
+  /*
    * Inventory — Items.md
    */
   {
     key: "items",
     section: "inventory",
+    tenantOnly: true,
     path: "inventory/items",
     labelKey: "navigation.items",
     descriptionKey: "features.items",
@@ -517,6 +570,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "item-detail",
     section: "inventory",
+    tenantOnly: true,
     path: "inventory/items/:itemId",
     labelKey: "navigation.itemDetail",
     icon: Package,
@@ -1159,6 +1213,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "uom-units",
     section: "settings",
+    tenantOnly: true,
     path: "settings/uom/units",
     labelKey: "navigation.unitsOfMeasure",
     descriptionKey: "features.unitsOfMeasure",
@@ -1169,6 +1224,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "uom-categories",
     section: "settings",
+    tenantOnly: true,
     path: "settings/uom/categories",
     labelKey: "navigation.unitCategories",
     descriptionKey: "features.unitCategories",
@@ -1182,12 +1238,43 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "inventory-settings",
     section: "settings",
+    tenantOnly: true,
     path: "settings/inventory",
     labelKey: "navigation.inventorySettings",
     descriptionKey: "features.inventorySettings",
     icon: SlidersHorizontal,
     permission: INV.settingsConfigure,
     element: <InventorySettingsPage />,
+  },
+  /*
+   * Menu branding (front proposal, mock): the
+   * QR + printed menu look, restaurant-wide.
+   */
+  {
+    key: "menu-branding",
+    section: "settings",
+    tenantOnly: true,
+    path: "settings/menu-branding",
+    labelKey: "navigation.menuBranding",
+    descriptionKey: "features.menuBranding",
+    icon: Palette,
+    permission: MNU_BRANDING.view,
+    element: <MenuBrandingPage />,
+  },
+  /*
+   * Notifications N-5 §2 — reminders, run hour,
+   * keeping, the scheduled jobs.
+   */
+  {
+    key: "notification-settings",
+    section: "settings",
+    tenantOnly: true,
+    path: "settings/notifications",
+    labelKey: "navigation.notificationSettings",
+    descriptionKey: "features.notificationSettings",
+    icon: BellDot,
+    permission: "ntf.settings.configure",
+    element: <NotificationSettingsPage />,
   },
   /*
    * HR & Attendance v1.0 §7
@@ -1267,6 +1354,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "voucher-types",
     section: "settings",
+    tenantOnly: true,
     path: "settings/voucher-types",
     labelKey: "navigation.voucherTypes",
     descriptionKey: "features.voucherTypes",

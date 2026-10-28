@@ -14,6 +14,7 @@ import {
   Building2,
   MapPin,
   ShieldAlert,
+  Sparkles,
 } from "lucide-react";
 
 import {
@@ -50,7 +51,12 @@ import {
 
 import {
   grantsTenantOnly,
+  tenantOnlyGranted,
 } from "../../permissions/tenant-only";
+
+import {
+  describePermission,
+} from "@onsetway/app-kit";
 
 import {
   FormSheet,
@@ -75,6 +81,12 @@ import type {
 import {
   fieldErrorText,
 } from "./field-error";
+
+import {
+  roleDescription,
+  roleLabel,
+  suggestedScope,
+} from "../../roles/role-logic";
 
 /*
  * ==========================================
@@ -116,6 +128,13 @@ export function AssignRoleSheet({
   } =
     useTranslation(
       "common",
+    );
+
+  const {
+    t: tRoles,
+  } =
+    useTranslation(
+      "restaurant/roles",
     );
 
   const canViewRoles =
@@ -203,6 +222,30 @@ export function AssignRoleSheet({
     );
 
   /*
+   * System roles have a usual scope (OWNER →
+   * whole restaurant, STOREKEEPER → chosen
+   * branches): pick it for the owner until
+   * they choose themselves.
+   */
+  const suggested =
+    selectedRole
+      ? suggestedScope(selectedRole)
+      : null;
+
+  useEffect(() => {
+    if (
+      suggested &&
+      !form.getFieldState("scope").isDirty
+    ) {
+      form.setValue(
+        "scope",
+        suggested,
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedRoleId]);
+
+  /*
    * Only warn when we are sure: a parent
    * role may still grant an app.
    */
@@ -231,7 +274,7 @@ export function AssignRoleSheet({
           .filter(
             (role) =>
               !needle ||
-              role.name
+              roleLabel(role)
                 .toLowerCase()
                 .includes(needle),
           )
@@ -239,8 +282,8 @@ export function AssignRoleSheet({
             (a, b) =>
               Number(b.isActive) -
                 Number(a.isActive) ||
-              a.name.localeCompare(
-                b.name,
+              roleLabel(a).localeCompare(
+                roleLabel(b),
               ),
           );
       },
@@ -266,7 +309,7 @@ export function AssignRoleSheet({
         toast.success(
           t("assign.success", {
             role:
-              role?.name ?? "",
+              role ? roleLabel(role) : "",
             name:
               user.fullName,
           }),
@@ -379,9 +422,9 @@ export function AssignRoleSheet({
                         disabled:
                           !role.isActive,
                         title:
-                          role.name,
+                          roleLabel(role),
                         description: [
-                          role.description,
+                          roleDescription(role),
                           t(
                             "assign.permissionsCount",
                             {
@@ -481,7 +524,15 @@ export function AssignRoleSheet({
               )}
               dir={i18n.dir()}
               value={field.value}
-              onValueChange={field.onChange}
+              onValueChange={(next) =>
+                form.setValue(
+                  "scope",
+                  next as typeof field.value,
+                  {
+                    shouldDirty: true,
+                  },
+                )
+              }
               options={[
                 {
                   value:
@@ -513,6 +564,22 @@ export function AssignRoleSheet({
             />
           )}
         />
+
+        {suggested && (
+          <p className="mt-2 flex items-center gap-1.5 type-caption text-fg-secondary">
+            <Sparkles
+              aria-hidden="true"
+              className="size-3.5 text-brand-primary"
+            />
+            {tRoles("assign.suggested")}
+            {": "}
+            <span className="font-semibold text-fg">
+              {t(
+                `assign.scope.${suggested}`,
+              )}
+            </span>
+          </p>
+        )}
       </Step>
 
       {tenantOnlyOnBranch && (
@@ -520,8 +587,25 @@ export function AssignRoleSheet({
           tone="warning"
           icon={<Building2 />}
           title={t("assign.tenantOnlyWarning.title")}
-          description={t("assign.tenantOnlyWarning.description")}
+          description={
+            <>
+              {t("assign.tenantOnlyWarning.description")}
+              <span className="mt-1 block font-medium">
+                {new Intl.ListFormat(i18n.resolvedLanguage ?? "en", { style: "narrow", type: "unit" }).format(
+                  tenantOnlyGranted(selectedRole?.permissions ?? [])
+                    .slice(0, 6)
+                    .map((code) => describePermission(code)),
+                )}
+                {tenantOnlyGranted(selectedRole?.permissions ?? []).length > 6 ? "…" : ""}
+              </span>
+            </>
+          }
         />
+      )}
+
+      {/* The head office is a branch like the others, not "the whole restaurant". */}
+      {scope === "branch" && (
+        <p className="type-caption text-fg-secondary">{t("assign.headOfficeIsBranch")}</p>
       )}
 
       {/* 3. Branches */}

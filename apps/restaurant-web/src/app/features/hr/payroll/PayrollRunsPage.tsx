@@ -225,6 +225,7 @@ export function PayrollRunsPage() {
           </div>
         }
         status={query.isPending ? "loading" : query.isError ? "error" : "ready"}
+        error={query.error}
         onRetry={() => {
           void query.refetch();
         }}

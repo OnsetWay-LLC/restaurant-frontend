@@ -152,6 +152,12 @@
       "created": "{{name}} adicionada.",
       "saved": "{{name}} guardada."
     },
-    "childCount_many": "{{count}} filiais dependentes"
+    "childCount_many": "{{count}} filiais dependentes",
+    "remove": {
+      "button": "Excluir filial",
+      "description": "Só é possível excluir uma filial sem filiais, armazéns ou funcionários. Se tiver histórico, ela é arquivada.",
+      "openWarehouses": "Abrir armazéns",
+      "openEmployees": "Abrir funcionários"
+    }
   }
 }

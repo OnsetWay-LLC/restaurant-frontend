@@ -9,6 +9,15 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  isKnown,
+  styleOf,
+} from "../../../../lib/style-of";
+
+import {
+  UNKNOWN_STYLE,
+} from "../../components/inventory-style";
+
+import {
   StatusBadge,
 } from "@onsetway/ui";
 
@@ -42,15 +51,16 @@ export function SeverityBadge({
       "restaurant/inventory",
     );
 
+  // A level the screen doesn't know yet: calm grey, never a crash.
   const Icon =
-    ICON[severity];
+    ICON[severity] ?? UNKNOWN_STYLE.icon;
 
   return (
     <StatusBadge
-      status={SEVERITY_TONE[severity]}
+      status={styleOf(SEVERITY_TONE, severity, UNKNOWN_STYLE.status)}
       icon={<Icon />}
     >
-      {t(`reorder.severity.${severity}`)}
+      {isKnown(ICON, severity) ? t(`reorder.severity.${severity}`) : t("unknown.status")}
     </StatusBadge>
   );
 }

@@ -31,6 +31,7 @@ import {
   updateShipment,
   writeOffVariance,
   type TransferAction,
+  listSourceStock,
 } from "./transfers.api";
 
 import type {
@@ -57,7 +58,22 @@ export const transferKeys = {
   performance: (params: { branchId?: string; dateFrom?: string; dateTo?: string }) =>
     ["transfers", "performance", params] as const,
   templates: ["transfers", "templates"] as const,
+  sourceStock: (source: string, target: string) => ["transfers", "source-stock", source, target] as const,
 };
+
+/*
+ * "Request goods": what the sending warehouse
+ * can give the requesting one.
+ */
+export function useSourceStock(sourceWarehouseId: string, targetWarehouseId: string, enabled = true) {
+  return useQuery({
+    queryKey: transferKeys.sourceStock(sourceWarehouseId, targetWarehouseId),
+    queryFn: () => listSourceStock({ sourceWarehouseId, targetWarehouseId }),
+    enabled: enabled && Boolean(sourceWarehouseId) && Boolean(targetWarehouseId),
+    staleTime: 30_000,
+    retry: false,
+  });
+}
 
 export function useTransfers(params: TransferListParams, enabled = true) {
   return useQuery({

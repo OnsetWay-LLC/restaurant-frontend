@@ -248,8 +248,28 @@
     },
     "roleChange": {
       "permissions": "تغيّرت الصلاحيات",
-      "parent": "تغيّر الدور الأب"
-    }
+      "parent": "تغيّر الدور الأب",
+      "details": "تغيّر الاسم أو الوصف",
+      "deleted": "حُذف الدور"
+    },
+    "today": "اليوم",
+    "daysLeft_zero": "اليوم",
+    "daysLeft_one": "بعد يوم واحد",
+    "daysLeft_two": "بعد يومين",
+    "daysLeft_few": "بعد {{value}} أيام",
+    "daysLeft_many": "بعد {{value}} يومًا",
+    "daysLeft_other": "بعد {{value}} يوم",
+    "daysAgo_zero": "اليوم",
+    "daysAgo_one": "منذ يوم واحد",
+    "daysAgo_two": "منذ يومين",
+    "daysAgo_few": "منذ {{value}} أيام",
+    "daysAgo_many": "منذ {{value}} يومًا",
+    "daysAgo_other": "منذ {{value}} يوم",
+    "waiting_one": "أقدمها ينتظر منذ ساعة",
+    "waiting_two": "أقدمها ينتظر منذ ساعتين",
+    "waiting_few": "أقدمها ينتظر منذ {{value}} ساعات",
+    "waiting_many": "أقدمها ينتظر منذ {{value}} ساعةً",
+    "waiting_other": "أقدمها ينتظر منذ {{value}} ساعة"
   },
   "categories": {
     "approvals": {
@@ -522,7 +542,13 @@
         "title": "لم تسجّل انصرافك"
       },
       "absent_today": {
-        "title": "موظف لم يحضر اليوم"
+        "title": "موظف لم يحضر اليوم",
+        "group_zero": "لا غياب اليوم",
+        "group_one": "موظف لم يحضر اليوم",
+        "group_two": "موظفان لم يحضرا اليوم",
+        "group_few": "{{count}} موظفين لم يحضروا اليوم",
+        "group_many": "{{count}} موظفًا لم يحضروا اليوم",
+        "group_other": "{{count}} موظف لم يحضروا اليوم"
       }
     },
     "overtime": {
@@ -663,7 +689,13 @@
     },
     "approvals": {
       "overdue_digest": {
-        "title": "طلبات تنتظرك منذ أكثر من يومين"
+        "title": "طلبات تنتظر قرارك",
+        "group_zero": "لا طلبات تنتظرك",
+        "group_one": "طلب ينتظر قرارك منذ مدة",
+        "group_two": "طلبان ينتظران قرارك منذ مدة",
+        "group_few": "{{count}} طلبات تنتظر قرارك منذ مدة",
+        "group_many": "{{count}} طلبًا تنتظر قرارك منذ مدة",
+        "group_other": "{{count}} طلب تنتظر قرارك منذ مدة"
       }
     },
     "documents": {
@@ -757,5 +789,9 @@
         "title": "إعلان جديد من الإدارة"
       }
     }
+  },
+  "announcement": {
+    "from": "من {{name}} · {{when}}",
+    "close": "إغلاق"
   }
 }

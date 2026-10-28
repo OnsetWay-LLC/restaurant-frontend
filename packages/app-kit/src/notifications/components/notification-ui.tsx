@@ -42,6 +42,7 @@ import {
 
 import {
   Fragment,
+  useState,
   type ReactNode,
 } from "react";
 
@@ -71,6 +72,7 @@ import {
 } from "../notification-catalog";
 
 import {
+  announcementText,
   isWaiting,
   notificationDetailParts,
   notificationTime,
@@ -88,6 +90,10 @@ import type {
 import {
   useNotificationViewer,
 } from "./notification-viewer";
+
+import {
+  AnnouncementSheet,
+} from "./AnnouncementSheet";
 
 export const NOTIFICATION_ICONS: Record<NotificationIcon, ReactNode> = {
   approval: <ClipboardCheck />,
@@ -206,8 +212,11 @@ export function useNotificationText() {
     const known = i18n.exists(`${key}.title`, { ns: "notifications" });
     const count = notificationCount(n);
 
-    const title =
-      count > 1 && i18n.exists(`${key}.group`, { ns: "notifications", count })
+    const announcement = announcementText(n);
+
+    const title = announcement
+      ? announcement.title
+      : count > 1 && i18n.exists(`${key}.group`, { ns: "notifications", count })
         ? t(`${key}.group`, { count })
         : known
           ? t(`${key}.title`)
@@ -235,6 +244,13 @@ export function useNotificationText() {
       route: (from, to) => t("details.route", { from, to }),
       stock: (qty, level, unit) => (unit ? t("details.stock", { qty, level, unit }) : t("details.stockNoUnit", { qty, level })),
       until: (when) => t("details.until", { when }),
+      daysLeft: (days) =>
+        days === 0
+          ? t("details.today")
+          : days > 0
+            ? t("details.daysLeft", { count: days, value: new Intl.NumberFormat(locale).format(days) })
+            : t("details.daysAgo", { count: -days, value: new Intl.NumberFormat(locale).format(-days) }),
+      waiting: (hours) => t("details.waiting", { count: hours, value: new Intl.NumberFormat(locale).format(hours) }),
     });
 
     return { title, details };
@@ -277,6 +293,16 @@ export function NotificationRow({
   const viewerId =
     useNotificationViewer();
 
+  /*
+   * An announcement opens here (read whole),
+   * not somewhere else.
+   */
+  const [
+    reading,
+    setReading,
+  ] =
+    useState(false);
+
   const act =
     useNotificationAction();
 
@@ -306,6 +332,12 @@ export function NotificationRow({
   const open = () => {
     if (!n.read) {
       act.mutate({ id: n.id, action: "read" });
+    }
+
+    if (announcementText(n)) {
+      setReading(true);
+
+      return;
     }
 
     onNavigate(notificationHref(n, viewerId));
@@ -381,35 +413,46 @@ export function NotificationRow({
   );
 
   return (
-    <NotificationItem
-      compact={compact}
-      unread={!n.read}
-      unreadLabel={t("item.unread")}
-      muted={n.resolved}
-      icon={NOTIFICATION_ICONS[look.icon]}
-      tone={look.tone}
-      title={title}
-      description={
-        details.length > 0
-          ? details.map((part, index) => (
-              <Fragment key={index}>
-                {index > 0 && " · "}
-                <bdi>{part}</bdi>
-              </Fragment>
-            ))
-          : undefined
-      }
-      time={time.short}
-      timeTitle={time.full}
-      tags={tags}
-      onOpen={open}
-      menu={
-        <RowActionsMenu
-          dir={i18n.dir()}
-          label={t("item.actionsFor", { title })}
-          items={items}
+    <>
+      <NotificationItem
+        compact={compact}
+        unread={!n.read}
+        unreadLabel={t("item.unread")}
+        muted={n.resolved}
+        icon={NOTIFICATION_ICONS[look.icon]}
+        tone={look.tone}
+        title={title}
+        description={
+          details.length > 0
+            ? details.map((part, index) => (
+                <Fragment key={index}>
+                  {index > 0 && " · "}
+                  <bdi>{part}</bdi>
+                </Fragment>
+              ))
+            : undefined
+        }
+        time={time.short}
+        timeTitle={time.full}
+        tags={tags}
+        onOpen={open}
+        menu={
+          <RowActionsMenu
+            dir={i18n.dir()}
+            label={t("item.actionsFor", { title })}
+            items={items}
+          />
+        }
+      />
+
+      {reading && (
+        <AnnouncementSheet
+          notification={n}
+          onOpenChange={(open) => {
+            if (!open) setReading(false);
+          }}
         />
-      }
-    />
+      )}
+    </>
   );
 }

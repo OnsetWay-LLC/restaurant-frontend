@@ -17,6 +17,8 @@ export interface PositionDto {
   reports_to_position_id: string | null;
   grade_level: number | null;
   active: boolean;
+  /* Archive contract (2026-10-21) */
+  archived_at?: string | null;
   created_by: string | null;
   updated_by: string | null;
   created_at: string;
@@ -30,6 +32,7 @@ export interface Position {
   reportsToId: string | null;
   gradeLevel: number | null;
   active: boolean;
+  archivedAt: string | null;
   createdAt: string;
 }
 

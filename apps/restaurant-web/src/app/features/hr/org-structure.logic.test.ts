@@ -57,6 +57,7 @@ const pos = (id: string, reportsToId: string | null, over: Partial<Position> = {
   reportsToId,
   gradeLevel: null,
   active: true,
+  archivedAt: null,
   createdAt: "2026-10-07T08:00:00.000Z",
   ...over,
 });
@@ -126,6 +127,22 @@ describe("positions (v1.0 §3)", () => {
       updated_at: null,
     });
 
+    expect(position.archivedAt).toBeNull();
+    expect(
+      mapPosition({
+        id: "p9",
+        title: "Old title",
+        department_id: null,
+        reports_to_position_id: null,
+        grade_level: null,
+        active: false,
+        archived_at: "2026-10-20T08:00:00.000Z",
+        created_by: null,
+        updated_by: null,
+        created_at: "2026-10-07T08:00:00.000Z",
+        updated_at: null,
+      }).archivedAt,
+    ).toBe("2026-10-20T08:00:00.000Z");
     expect(positionToForm(position)).toEqual({ title: "Branch Manager", departmentId: "", reportsToId: "p0", gradeLevel: "2" });
     expect(positionFormSchema.safeParse({ title: "x", departmentId: "", reportsToId: "", gradeLevel: "1.5" }).success).toBe(false);
     expect(positionFormSchema.safeParse({ title: "x", departmentId: "", reportsToId: "", gradeLevel: "100" }).success).toBe(false);

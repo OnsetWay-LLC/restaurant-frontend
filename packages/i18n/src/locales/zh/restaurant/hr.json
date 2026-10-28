@@ -266,6 +266,10 @@
       "save": "保存",
       "created": "已添加部门“{{name}}”。",
       "updated": "已保存部门“{{name}}”。"
+    },
+    "remove": {
+      "button": "删除部门",
+      "description": "只有没有子部门且没有职位的部门才能删除。"
     }
   },
   "positions": {
@@ -346,6 +350,20 @@
       "empty": "暂无可显示的职位。",
       "expand": "显示 {{title}} 下的职位",
       "collapse": "隐藏 {{title}} 下的职位"
+    },
+    "remove": {
+      "button": "删除职位",
+      "description": "只有没有员工且没有下属职位的职位才能删除。",
+      "openEmployees": "打开员工"
+    },
+    "restore": {
+      "title": "恢复「{{title}}」？",
+      "description": "它将重新启用，并出现在列表和选择框中。",
+      "confirm": "恢复职位",
+      "cancel": "取消",
+      "success": "「{{title}}」已恢复。",
+      "parentTitle": "请先恢复「{{parent}}」",
+      "parentHint": "该职位的上级是「{{parent}}」，它已归档或已停用。"
     }
   },
   "documents": {

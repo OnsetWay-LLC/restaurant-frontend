@@ -3,6 +3,10 @@ import {
 } from "react";
 
 import {
+  Copy,
+} from "lucide-react";
+
+import {
   Controller,
 } from "react-hook-form";
 
@@ -25,10 +29,6 @@ import {
 } from "@onsetway/ui";
 
 import {
-  mapServerError,
-} from "../../../../lib/server-errors";
-
-import {
   useServerForm,
 } from "../../../../lib/use-server-form";
 
@@ -45,17 +45,17 @@ import type {
 } from "../../users/users.types";
 
 import {
-  replaceRolePermissions,
-} from "../roles.api";
-
-import {
+  useCloneRole,
   useCreateRole,
 } from "../roles.queries";
 
 import {
   CREATE_ROLE_DEFAULTS,
+  cloneRoleName,
   createRoleSchema,
   generateRoleCode,
+  roleDescription,
+  roleLabel,
   type CreateRoleFormValues,
 } from "../role-logic";
 
@@ -78,13 +78,14 @@ const EMPTY = "__empty__";
  *   (generateRoleCode); if it is taken we
  *   retry with a random tail
  * - two roles can't share a name (checked
- *   here, the server only checks codes)
- * - the name can't be changed later (the
- *   contract has no edit)
- * - "Start from": copy another role's
- *   permissions right after creating
- *   (PUT …/permissions) — the quick way to a
- *   custom version of a system role
+ *   here and by the server:
+ *   ROLE_NAME_ALREADY_EXISTS)
+ * - "Start from" another role = "Create a
+ *   similar role": POST /roles/:id/clone
+ *   copies its permissions and parent in one
+ *   step (after-test contract §F). Opened
+ *   from a role, the name is suggested
+ *   ("Copy of …") and 2FA follows the source
  * - a new role opens no app and does nothing
  *   yet: we open it on "App access"
  */
@@ -108,15 +109,18 @@ export function CreateRoleSheet({
       "restaurant/roles",
     );
 
-  const {
-    t: tErrors,
-  } =
-    useTranslation(
-      "errors",
-    );
-
   const createRole =
     useCreateRole();
+
+  const cloneRole =
+    useCloneRole();
+
+  const fromRole =
+    roles.find(
+      (item) =>
+        item.id ===
+        initialCopyFromId,
+    );
 
   const {
     form,
@@ -129,6 +133,9 @@ export function CreateRoleSheet({
         createRoleSchema,
       defaultValues:
         CREATE_ROLE_DEFAULTS,
+      fieldCodes: {
+        ROLE_NAME_ALREADY_EXISTS: "name",
+      },
     });
 
   const {
@@ -148,6 +155,17 @@ export function CreateRoleSheet({
         ...CREATE_ROLE_DEFAULTS,
         copyFromRoleId:
           initialCopyFromId,
+        name: fromRole
+          ? cloneRoleName(
+              roleLabel(fromRole),
+            )
+          : "",
+        description: fromRole
+          ? roleDescription(fromRole)
+          : "",
+        requiresMfa:
+          fromRole?.requiresMfa ??
+          false,
       });
       clearAlert();
     }
@@ -163,10 +181,13 @@ export function CreateRoleSheet({
         if (
           roles.some(
             (item) =>
-              item.name
-                .trim()
-                .toLowerCase() ===
-              name.toLowerCase(),
+              [item.name, roleLabel(item)].some(
+                (existing) =>
+                  existing
+                    .trim()
+                    .toLowerCase() ===
+                  name.toLowerCase(),
+              ),
           )
         ) {
           form.setError(
@@ -185,15 +206,6 @@ export function CreateRoleSheet({
           return;
         }
 
-        const role =
-          await createWithFreshCode({
-            name,
-            description:
-              values.description.trim(),
-            requiresMfa:
-              values.requiresMfa,
-          });
-
         const source =
           roles.find(
             (item) =>
@@ -201,52 +213,27 @@ export function CreateRoleSheet({
               values.copyFromRoleId,
           );
 
-        if (
-          source &&
-          source.permissions.length > 0
-        ) {
-          try {
-            await replaceRolePermissions(
-              role.id,
-              source.permissions,
-            );
+        const role =
+          await createWithFreshCode({
+            name,
+            description:
+              values.description.trim(),
+            requiresMfa:
+              values.requiresMfa,
+            sourceRoleId:
+              source?.id,
+          });
 
-            toast.success(
-              t("create.createdCopied", {
+        toast.success(
+          source
+            ? t("clone.created", {
                 name: role.name,
-                source: source.name,
-              }),
-            );
-          } catch (error) {
-            /*
-             * The role exists; only the copy
-             * failed (e.g. permissions you
-             * don't hold yourself).
-             */
-            const mapped =
-              mapServerError(error);
-
-            toast.warning(
-              t("create.createdCopyFailed", {
+                source: roleLabel(source),
+              })
+            : t("create.created", {
                 name: role.name,
               }),
-              {
-                description: tErrors(
-                  mapped.alert?.messageKey ??
-                    "server.GENERIC",
-                  mapped.alert?.values,
-                ),
-                duration: 9000,
-              },
-            );
-          }
-        } else {
-          toast.success(
-            t("create.created", {
-              name: role.name,
-            }),
-          );
-        }
+        );
 
         onOpenChange(false);
 
@@ -263,32 +250,43 @@ export function CreateRoleSheet({
     name,
     description,
     requiresMfa,
+    sourceRoleId,
   }: {
     name: string;
     description: string;
     requiresMfa: boolean;
+    sourceRoleId?: string;
   }) {
     for (
       let attempt = 0;
       ;
       attempt += 1
     ) {
+      const body = {
+        code:
+          generateRoleCode(
+            name,
+            attempt,
+          ),
+        name,
+        ...(description
+          ? {
+              description,
+            }
+          : {}),
+        requires_mfa:
+          requiresMfa,
+      };
+
       try {
-        return await createRole.mutateAsync({
-          code:
-            generateRoleCode(
-              name,
-              attempt,
-            ),
-          name,
-          ...(description
-            ? {
-                description,
-              }
-            : {}),
-          requires_mfa:
-            requiresMfa,
-        });
+        return sourceRoleId
+          ? await cloneRole.mutateAsync({
+              sourceRoleId,
+              body,
+            })
+          : await createRole.mutateAsync(
+              body,
+            );
       } catch (error) {
         if (
           attempt < 2 &&
@@ -303,6 +301,11 @@ export function CreateRoleSheet({
     }
   }
 
+  const copyFromRoleId =
+    form.watch(
+      "copyFromRoleId",
+    );
+
   const optional = (label: string) =>
     `${label} (${t("create.optional")})`;
 
@@ -310,11 +313,23 @@ export function CreateRoleSheet({
     <FormSheet
       open={open}
       onOpenChange={onOpenChange}
-      title={t("create.title")}
-      description={t(
-        "create.description",
-      )}
-      submitLabel={t("create.submit")}
+      title={
+        fromRole
+          ? t("clone.title", {
+              name: roleLabel(fromRole),
+            })
+          : t("create.title")
+      }
+      description={
+        fromRole
+          ? t("clone.description")
+          : t("create.description")
+      }
+      submitLabel={
+        fromRole
+          ? t("clone.submit")
+          : t("create.submit")
+      }
       isSubmitting={isSubmitting}
       isDirty={isDirty}
       alert={alert}
@@ -402,7 +417,7 @@ export function CreateRoleSheet({
                     label: t(
                       "create.copyFromOption",
                       {
-                        name: role.name,
+                        name: roleLabel(role),
                         count:
                           role.permissionCount,
                       },
@@ -413,6 +428,15 @@ export function CreateRoleSheet({
             />
           </FormField>
         )}
+      />
+
+      <CloneSummary
+        source={roles.find(
+          (item) =>
+            item.id ===
+            copyFromRoleId,
+        )}
+        roles={roles}
       />
 
       <Controller
@@ -443,9 +467,68 @@ export function CreateRoleSheet({
         )}
       />
 
-      <p className="type-caption text-fg-muted">
-        {t("create.finalNote")}
-      </p>
+      {!copyFromRoleId && (
+        <p className="type-caption text-fg-muted">
+          {t("create.finalNote")}
+        </p>
+      )}
     </FormSheet>
+  );
+}
+
+/*
+ * What "Start from" will copy, in words:
+ * "It takes 91 permissions from «Branch
+ * manager». It also inherits from «…»."
+ */
+function CloneSummary({
+  source,
+  roles,
+}: {
+  source: Role | undefined;
+  roles: readonly Role[];
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/roles",
+    );
+
+  if (!source) {
+    return null;
+  }
+
+  const parent =
+    source.parentRoleId
+      ? roles.find(
+          (item) =>
+            item.id ===
+            source.parentRoleId,
+        )
+      : undefined;
+
+  return (
+    <p className="flex items-start gap-2 rounded-input border border-brand-primary/25 bg-brand-primary/5 px-3 py-2.5 type-body-sm text-fg">
+      <Copy
+        aria-hidden="true"
+        className="mt-0.5 size-4 shrink-0 text-brand-primary"
+      />
+      <span>
+        {t("clone.willCopy", {
+          count:
+            source.permissionCount,
+          source: roleLabel(source),
+        })}
+        {parent && (
+          <>
+            {" "}
+            {t("clone.willInherit", {
+              parent: roleLabel(parent),
+            })}
+          </>
+        )}
+      </span>
+    </p>
   );
 }

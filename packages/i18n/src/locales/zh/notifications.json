@@ -200,8 +200,17 @@
     },
     "roleChange": {
       "permissions": "权限已更改",
-      "parent": "上级角色已更改"
-    }
+      "parent": "上级角色已更改",
+      "details": "名称或描述已更改",
+      "deleted": "角色已删除"
+    },
+    "today": "今天",
+    "daysLeft_one": "{{value}} 天后",
+    "daysLeft_other": "{{value}} 天后",
+    "daysAgo_one": "{{value}} 天前",
+    "daysAgo_other": "{{value}} 天前",
+    "waiting_one": "最早的已等待 {{value}} 小时",
+    "waiting_other": "最早的已等待 {{value}} 小时"
   },
   "categories": {
     "approvals": {
@@ -430,7 +439,9 @@
         "title": "你没有打下班卡"
       },
       "absent_today": {
-        "title": "有员工今天未到岗"
+        "title": "有员工今天未到岗",
+        "group_one": "今天有 {{count}} 名员工未到岗",
+        "group_other": "今天有 {{count}} 名员工未到岗"
       }
     },
     "overtime": {
@@ -527,7 +538,9 @@
     },
     "approvals": {
       "overdue_digest": {
-        "title": "有申请已等待你超过两天"
+        "title": "有申请在等你决定",
+        "group_one": "有 {{count}} 条申请已等待你决定多时",
+        "group_other": "有 {{count}} 条申请已等待你决定多时"
       }
     },
     "documents": {
@@ -605,5 +618,9 @@
         "title": "管理层发布了新公告"
       }
     }
+  },
+  "announcement": {
+    "from": "来自 {{name}} · {{when}}",
+    "close": "关闭"
   }
 }

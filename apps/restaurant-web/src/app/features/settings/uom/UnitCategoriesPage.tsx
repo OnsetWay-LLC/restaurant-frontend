@@ -436,6 +436,7 @@ export function UnitCategoriesPage() {
               ? "error"
               : "ready"
         }
+        error={query.error}
         onRetry={() => {
           void query.refetch();
         }}
@@ -624,7 +625,7 @@ function CategoryNameCell({
   const Icon =
     DIMENSION_ICON[
       category.dimension
-    ];
+    ] ?? Layers;
 
   return (
     <div className="flex min-w-0 items-center gap-3">

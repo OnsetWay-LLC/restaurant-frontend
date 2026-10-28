@@ -5,18 +5,17 @@ import {
 } from "@tanstack/react-query";
 
 import {
-  createSupplyLink,
   createWarehouse,
   freezeWarehouse,
+  restoreWarehouse,
   getWarehouse,
-  listSupplyLinks,
   listWarehouses,
   unfreezeWarehouse,
   updateWarehouse,
+  deleteWarehouse,
 } from "./warehouses.api";
 
 import type {
-  CreateSupplyLinkRequestDto,
   CreateWarehouseRequestDto,
   UpdateWarehouseRequestDto,
 } from "./warehouses.types";
@@ -31,13 +30,25 @@ export const warehousesKeys = {
   all: ["inventory", "warehouses"] as const,
   list: ["inventory", "warehouses", "list"] as const,
   detail: (id: string) => ["inventory", "warehouses", "detail", id] as const,
-  links: ["inventory", "supply-links"] as const,
+  archived: ["inventory", "warehouses", "archived"] as const,
 };
 
 export function useWarehouses(enabled = true) {
   return useQuery({
     queryKey: warehousesKeys.list,
-    queryFn: listWarehouses,
+    queryFn: () => listWarehouses(),
+    enabled,
+  });
+}
+
+/*
+ * The archived ones, only when asked for
+ * ("Show archived").
+ */
+export function useArchivedWarehouses(enabled: boolean) {
+  return useQuery({
+    queryKey: warehousesKeys.archived,
+    queryFn: () => listWarehouses("archived"),
     enabled,
   });
 }
@@ -46,14 +57,6 @@ export function useWarehouse(warehouseId: string) {
   return useQuery({
     queryKey: warehousesKeys.detail(warehouseId),
     queryFn: () => getWarehouse(warehouseId),
-  });
-}
-
-export function useSupplyLinks(enabled: boolean) {
-  return useQuery({
-    queryKey: warehousesKeys.links,
-    queryFn: listSupplyLinks,
-    enabled,
   });
 }
 
@@ -99,11 +102,33 @@ export function useUnfreezeWarehouse(warehouseId: string) {
   });
 }
 
-export function useCreateSupplyLink() {
+export function useDeleteWarehouse() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (body: CreateSupplyLinkRequestDto) => createSupplyLink(body),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: warehousesKeys.links }),
+    mutationFn: (id: string) => deleteWarehouse(id),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: warehousesKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["inventory", "supply-links"] as const }),
+      ]),
+  });
+}
+
+/*
+ * Restore: shelves archived with it and (in
+ * automatic mode) its supply links come back.
+ */
+export function useRestoreWarehouse() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (warehouseId: string) => restoreWarehouse(warehouseId),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: warehousesKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["inventory", "supply-links"] }),
+        queryClient.invalidateQueries({ queryKey: ["inventory", "locations"] }),
+      ]),
   });
 }

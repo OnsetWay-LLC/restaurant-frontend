@@ -21,7 +21,9 @@ import {
 } from "./notification-catalog";
 
 import {
+  announcementText,
   dayBucket,
+  isQuietNow,
   groupByCategory,
   groupByDay,
   isWaiting,
@@ -36,6 +38,10 @@ import {
 } from "./notification-logic";
 
 import { createNotificationNavigate, platformRoutes, underBase } from "./components/notification-ui";
+
+import { QueryClient } from "@tanstack/react-query";
+
+import { patchNotificationLists } from "./notifications.stream";
 
 import { NOTIFICATION_CATEGORIES, type AppNotification, type NotificationDto } from "./notifications.types";
 
@@ -86,6 +92,8 @@ const WORDS: DetailWords = {
   route: (from, to) => `From ${from} to ${to}`,
   stock: (qty, level, unit) => `${qty} ${unit} left (reorder at ${level})`,
   until: (when) => `Until ${when}`,
+  daysLeft: (days) => (days === 0 ? "Today" : days > 0 ? `In ${days} days` : `${-days} days ago`),
+  waiting: (hours) => `Oldest waiting ${hours} hours`,
 };
 
 describe("mapping (contract N-1)", () => {
@@ -516,6 +524,142 @@ describe("where an N-3 notification opens", () => {
     expect(notificationHref(locked, "u7")).toBe("/account/security");
     expect(notificationHref(locked, "admin-1")).toBe("/apps/restaurant/security/users/u7");
     expect(notificationHref(locked)).toBe("/apps/restaurant/security/users/u7");
+  });
+});
+
+describe("live updates (contract N-4)", () => {
+  it("an updated notification is patched in every cached list; an archived one leaves", () => {
+    const client = new QueryClient();
+    const first = n({ id: "a" });
+    const second = n({ id: "b" });
+    const key = ["notifications", "list", { status: "all" }, 20];
+
+    client.setQueryData(key, { pages: [{ items: [first, second], nextCursor: null }], pageParams: [null] });
+
+    patchNotificationLists(client, { ...first, read: true }, false);
+
+    const read = client.getQueryData<{ pages: { items: AppNotification[] }[] }>(key);
+
+    expect(read?.pages[0].items.map((item) => [item.id, item.read])).toEqual([
+      ["a", true],
+      ["b", false],
+    ]);
+
+    patchNotificationLists(client, second, true);
+
+    expect(client.getQueryData<{ pages: { items: AppNotification[] }[] }>(key)?.pages[0].items.map((item) => item.id)).toEqual(["a"]);
+  });
+
+  it("quiet hours: same day and across midnight", () => {
+    const at = (h: number, m = 0) => new Date(2026, 9, 14, h, m);
+    const night = { enabled: true, from: "22:00", to: "07:00" };
+
+    expect(isQuietNow(night, at(23))).toBe(true);
+    expect(isQuietNow(night, at(6, 59))).toBe(true);
+    expect(isQuietNow(night, at(7))).toBe(false);
+    expect(isQuietNow(night, at(12))).toBe(false);
+    expect(isQuietNow({ enabled: true, from: "13:00", to: "15:00" }, at(14))).toBe(true);
+    expect(isQuietNow({ ...night, enabled: false }, at(23))).toBe(false);
+    expect(isQuietNow({ enabled: true, from: null, to: null }, at(23))).toBe(false);
+  });
+});
+
+describe("reminders and announcements (contract N-5)", () => {
+  const base = { branch: null, entity: null, actor: null } as const;
+
+  it("a document: the employee, its kind, the date and how far it is", () => {
+    const soon = n({
+      ...base,
+      type: "documents.expiring",
+      category: "documents",
+      params: { employee_name: "Sara Nabil", document_type: "Passport", document_number: "N123", expiry_date: "2026-10-26", days_left: 12 },
+    });
+
+    expect(notificationDetails(soon, "en", WORDS)).toBe("Sara Nabil · Passport · Oct 26 · In 12 days");
+
+    const gone = n({ ...base, type: "documents.expired", category: "documents", params: { employee_name: "Sara", document_type: "Visa", expiry_date: "2026-10-11", days_left: -3 } });
+
+    expect(notificationDetails(gone, "en", WORDS)).toBe("Sara · Visa · Oct 11 · 3 days ago");
+
+    const mine = n({ ...base, type: "documents.my_expiring", category: "documents", params: { employee_name: "Me", document_type: "Passport", days_left: 0 } });
+
+    expect(notificationDetails(mine, "en", WORDS)).toBe("Passport · Today");
+  });
+
+  it("a contract ending, a batch expiring, a period closing", () => {
+    const contract = n({ ...base, type: "documents.contract_ending", category: "documents", params: { employee_name: "Omar", end_date: "2026-11-13", days_left: 30 } });
+
+    expect(notificationDetails(contract, "en", WORDS)).toBe("Omar · Nov 13 · In 30 days");
+
+    const batch = n({
+      ...base,
+      type: "inventory.batch_expiring",
+      category: "inventory",
+      params: { item_name: "Milk", sku: "MLK", batch_no: "B-77", expiry_date: "2026-10-17", days_left: 3, qty: "12.50", uom_code: "L" },
+    });
+
+    expect(notificationDetails(batch, "en", WORDS)).toBe("Milk · B-77 · Oct 17 · In 3 days · 12.5 L");
+
+    const closing = n({
+      ...base,
+      type: "accounting.period_closing",
+      category: "accounting",
+      entity: { kind: "accounting_period", id: "p10", label: "2026-10" },
+      params: { start_date: "2026-10-01", end_date: "2026-10-31", days_left: 3 },
+    });
+
+    expect(notificationDetails(closing, "en", WORDS)).toBe("October 2026 · In 3 days");
+  });
+
+  it("shift reminders are mine; the manager sees who is absent", () => {
+    const starting = n({ ...base, type: "attendance.shift_starting", category: "attendance", params: { employee_name: "Me", date: "2026-10-14", start: "16:00", end: "23:00", shift_name: "Evening" } });
+
+    expect(notificationDetails(starting, "en-GB", WORDS)).toBe("Evening · 14 Oct · 16:00 –⁠ 23:00");
+
+    const absent = n({
+      ...base,
+      type: "attendance.absent_today",
+      category: "attendance",
+      branch: { id: "b1", name: "Khalda" },
+      entity: { kind: "shift_assignment", id: "s1", label: "Ahmad Saleh" },
+      params: { employee_name: "Ahmad Saleh", date: "2026-10-14", start: "16:00", end: "23:00", shift_name: "Evening" },
+    });
+
+    expect(notificationDetails(absent, "en-GB", WORDS)).toBe("Ahmad Saleh · Evening · 14 Oct · 16:00 –⁠ 23:00 · Khalda");
+    expect(notificationHref(absent)).toBe("/apps/restaurant/attendance/daily?branch=b1&from=2026-10-14&to=2026-10-14");
+    expect(NOTIFICATION_CATALOG["attendance.absent_today"].groups).toBe(true);
+  });
+
+  it("the approvals summary counts from its param and says how long", () => {
+    const digest = n({ ...base, type: "approvals.overdue_digest", category: "approvals", params: { count: 5, oldest_at: "2026-10-13T06:00:00Z", hours: 30 } });
+
+    expect(notificationCount(digest)).toBe(5);
+    expect(notificationDetails(digest, "en", WORDS)).toBe("Oldest waiting 30 hours");
+    expect(notificationHref(digest)).toBe("/account/notifications?tab=waiting");
+  });
+
+  it("HR alerts open the right tab for the branch", () => {
+    expect(notificationHref(n({ type: "documents.expiring" }))).toBe("/apps/restaurant/hr/alerts?branch=b1");
+    expect(notificationHref(n({ type: "hr.probation_ending" }))).toBe("/apps/restaurant/hr/alerts?tab=contracts&branch=b1");
+  });
+
+  it("an announcement shows its own title and its text", () => {
+    const note = n({
+      ...base,
+      type: "announcement.published",
+      category: "announcements",
+      params: { title: "Staff meeting", body: "At 5 pm\nin Khalda" },
+      entity: { kind: "announcement", id: "an1" },
+    });
+
+    expect(announcementText(note)).toEqual({ title: "Staff meeting", body: "At 5 pm\nin Khalda" });
+    expect(notificationDetails(note, "en", WORDS)).toBe("At 5 pm in Khalda");
+    expect(announcementText(n({ ...base, type: "announcement.published", params: {} }))).toBeNull();
+    expect(announcementText(n())).toBeNull();
+
+    const long = n({ ...base, type: "announcement.published", params: { title: "T", body: "x".repeat(300) } });
+
+    expect(notificationDetails(long, "en", WORDS).length).toBe(140);
   });
 });
 

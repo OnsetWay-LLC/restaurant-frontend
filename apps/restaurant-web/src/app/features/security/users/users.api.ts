@@ -2,6 +2,10 @@ import {
   getApiClient,
 } from "@onsetway/api-client";
 
+import type {
+  DeleteResultDto,
+} from "@onsetway/app-kit";
+
 import {
   IDEMPOTENCY_HEADER,
 } from "../../../lib/idempotency";
@@ -122,8 +126,15 @@ export async function listPermissionCatalog(): Promise<PermissionCatalogItem[]> 
  *         (Idempotency-Key header required)
  *
  * A status change is the same PATCH with
- * { status } only. There is no DELETE:
- * "terminated" is the delete.
+ * { status } only.
+ *
+ *   DELETE /security/users/:id  sec.user.update (tenant)
+ *          after-test contract §A: never signed
+ *          in → { deleted }; otherwise the
+ *          account becomes "terminated" (roles
+ *          end, sessions end) → { archived }.
+ *          Yourself → 403 SEC_SELF_DELETE_DENIED,
+ *          last owner → 409 LAST_OWNER.
  */
 export async function createUser(body: CreateUserRequestDto): Promise<CreatedUser> {
   const { data } = await getApiClient().post<CreateUserResponseDto>("/security/users", body);
@@ -172,4 +183,10 @@ export async function updateUser(
   );
 
   return mapUserDetail(data);
+}
+
+export async function deleteUser(userId: string): Promise<DeleteResultDto> {
+  const { data } = await getApiClient().delete<DeleteResultDto>(`/security/users/${userId}`);
+
+  return data ?? {};
 }

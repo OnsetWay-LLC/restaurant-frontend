@@ -7,6 +7,14 @@ import {
 } from "../users/users.mappers";
 
 import type {
+  DeleteResultDto,
+} from "@onsetway/app-kit";
+
+import type {
+  UpdateRoleRequestDto,
+} from "./role-logic";
+
+import type {
   EffectivePermission,
   Role,
   RoleDto,
@@ -25,9 +33,16 @@ import type {
  *        FULL REPLACEMENT: send the whole set
  *   PUT  /security/roles/:id/parent       sec.role.update
  *
- * The contract has no edit (name /
- * description / 2FA), delete or deactivate
- * for roles — so the UI has none either.
+ * After-test contract §F (owner's roles only;
+ * system roles → 403 SYSTEM_ROLE_READONLY):
+ *   PATCH  /security/roles/:id            sec.role.update
+ *          { name?, description?, requires_mfa? }
+ *   POST   /security/roles/:id/clone      sec.role.create
+ *          "Create similar": same permissions
+ *          and parent, in one step
+ *   DELETE /security/roles/:id            sec.role.update
+ *          { deleted } | { archived } —
+ *          409 ROLE_IN_USE while assigned
  */
 export interface CreateRoleRequestDto {
   code: string;
@@ -64,4 +79,29 @@ export async function setRoleParent(roleId: string, parentRoleId: string | null)
   await getApiClient().put(`/security/roles/${roleId}/parent`, {
     parent_role_id: parentRoleId,
   });
+}
+
+export async function updateRole(roleId: string, body: UpdateRoleRequestDto): Promise<Role> {
+  const { data } = await getApiClient().patch<RoleDto>(`/security/roles/${roleId}`, body);
+
+  return mapRole(data);
+}
+
+export interface CloneRoleRequestDto {
+  code: string;
+  name: string;
+  description?: string;
+  requires_mfa?: boolean;
+}
+
+export async function cloneRole(sourceRoleId: string, body: CloneRoleRequestDto): Promise<Role> {
+  const { data } = await getApiClient().post<RoleDto>(`/security/roles/${sourceRoleId}/clone`, body);
+
+  return mapRole(data);
+}
+
+export async function deleteRole(roleId: string): Promise<DeleteResultDto> {
+  const { data } = await getApiClient().delete<DeleteResultDto>(`/security/roles/${roleId}`);
+
+  return data ?? {};
 }

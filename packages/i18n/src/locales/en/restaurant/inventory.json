@@ -155,6 +155,29 @@
         "title": "System warehouse: scrap",
         "description": "Holds damaged stock taken out of use. It's managed by the system — you can't edit it, freeze it or record movements here."
       }
+    },
+    "remove": {
+      "button": "Delete warehouse",
+      "description": "Its shelves are archived and its supply links removed. It must be empty, with no open transfers or counts.",
+      "fix": {
+        "stock": "See stock",
+        "stockQty": "See stock",
+        "openTransfers": "Open transfers",
+        "openCount": "Open counts"
+      }
+    },
+    "restore": {
+      "title": "Restore “{{name}}”?",
+      "description": "It comes back to the lists and can be used again.",
+      "shelves": "Shelves archived with it come back too.",
+      "links": "Its supply links come back in automatic mode; in manual mode, add them again.",
+      "defaults": "Items' default shelves in it aren't restored; set them again if needed.",
+      "frozen": "If it was frozen, it stays frozen.",
+      "confirm": "Restore warehouse",
+      "cancel": "Cancel",
+      "success": "“{{name}}” is restored.",
+      "bannerTitle": "This warehouse is archived",
+      "bannerHint": "It's hidden from lists and can't be used until it's restored."
     }
   },
   "detail": {
@@ -406,8 +429,12 @@
         "supplier": "From a supplier",
         "supplierHint": "A purchase: the supplier's account is credited.",
         "opening": "Opening stock",
-        "openingHint": "Stock you already had, entered for the first time.",
-        "supplierField": "Supplier"
+        "openingHint": "For the first day on the system, or the first entry of stock you already had.",
+        "supplierField": "Supplier",
+        "explainer": "A receipt is new stock from outside the restaurant. To move stock between your warehouses, use a transfer request.",
+        "noSupplierLinks": "«{{name}}» doesn't receive from suppliers — its stock arrives by transfer request.",
+        "requestTransfer": "Request a transfer to this warehouse",
+        "allowedSuppliers": "Suppliers that may deliver here: {{names}}."
       }
     },
     "reasonLine": "Note: {{reason}}",
@@ -671,6 +698,10 @@
       "changed": "Costing method changed to {{method}}.",
       "currentOption": "{{method}} (now)",
       "futureOnly": "Applies to the coming movements only. Past costs never change."
+    },
+    "remove": {
+      "button": "Delete item",
+      "description": "Only an item with no stock left can go. An item with history is archived — you can restore it later."
     }
   },
   "batches": {
@@ -915,6 +946,10 @@
       "removeTitle": "Remove the default shelf in {{warehouse}}?",
       "removeDescription": "Receipts here will need a shelf picked every time.",
       "removed": "Default shelf removed."
+    },
+    "remove": {
+      "button": "Delete shelf",
+      "description": "Only an empty shelf can go. It stops being anyone's default shelf."
     }
   },
   "relocation": {
@@ -1490,7 +1525,8 @@
       "rejected": "Rejected",
       "returned": "Returned",
       "writtenOff": "Written off",
-      "inTransit": "On the way"
+      "inTransit": "On the way",
+      "pendingRejected": "Rejected, awaiting return or write-off"
     },
     "form": {
       "back": "Transfers",
@@ -1509,11 +1545,7 @@
       "addLine": "Add line",
       "removeLine": "Remove line {{line}}",
       "batch": "Batch",
-      "batchAuto": "Automatic (nearest expiry)",
-      "batchHint": "Leave automatic unless a specific batch must go.",
       "fromShelf": "From shelf",
-      "fromShelfHint": "Optional — any shelf when empty.",
-      "anyShelf": "Any shelf",
       "lineNote": "Note",
       "tooManyLines": "Up to 200 lines in one transfer.",
       "noLines": "Add at least one line before submitting.",
@@ -1529,7 +1561,45 @@
       "rejectedTitle": "This request was rejected — fix it and submit again",
       "notDraft": "Only drafts can be edited.",
       "openTransfer": "Open the transfer",
-      "shortageToast": "Some lines are short of stock — see the marked lines."
+      "shortageToast": "Some lines are short of stock — see the marked lines.",
+      "warehousesBlocked": "The warehouse list couldn't be loaded",
+      "warehousesBlockedHint": "The server refused the warehouse list for your role, so the pickers are empty. Ask your administrator to check the “Warehouses → View” permission and the role's level.",
+      "readOnlyDraft": "This draft can only be submitted",
+      "readOnlyDraftHint": "You don't have the permission to change transfer drafts, so your edits here won't be saved. You can submit it as it is.",
+      "intent": {
+        "label": "What do you want to do?",
+        "request": "Request goods for my warehouse",
+        "requestHint": "Ask a warehouse linked to yours to send you stock.",
+        "send": "Send goods from my warehouse",
+        "sendHint": "Distribute stock, or return it to a main warehouse.",
+        "sourceFromLinks": "Only warehouses linked to send to yours.",
+        "destinationMine": "The warehouse the goods should reach (yours).",
+        "destinationFirst": "Choose “To” first"
+      },
+      "summary": {
+        "request": "You're asking «{{from}}» to send goods to «{{to}}». The sending warehouse approves and ships it; you receive it.",
+        "send": "You're sending goods from «{{from}}» to «{{to}}». Someone allowed to approve at the sending warehouse approves it."
+      },
+      "available": "Available: {{qty}}",
+      "noStockIn": "No stock available in «{{name}}».",
+      "overAvailable": "More than is available ({{qty}}). The request may be refused on submit.",
+      "noBatch": "No batch",
+      "lineSource": {
+        "byIssuer": "The sending warehouse picks the shelf and batch when it issues the goods.",
+        "sourceFirst": "Choose the warehouses first",
+        "itemFirst": "Choose the item first",
+        "pickShelf": "Choose the shelf",
+        "noShelf": "Not on a shelf",
+        "notOnShelf": "This item isn't on any shelf in this warehouse.",
+        "shelfFirst": "Choose the shelf first",
+        "pickBatch": "Choose the batch",
+        "shelfRequired": "Choose the shelf to send from",
+        "batchRequired": "Choose the batch to send",
+        "fixLines_one": "Choose the shelf and batch on {{count}} line.",
+        "fixLines_other": "Choose the shelf and batch on {{count}} lines."
+      },
+      "linesCleared_one": "{{count}} line was emptied: «{{name}}» doesn't have its item.",
+      "linesCleared_other": "{{count}} lines were emptied: «{{name}}» doesn't have their items."
     },
     "actions": {
       "edit": "Edit",
@@ -1677,12 +1747,11 @@
       "button": "Return to sender",
       "title": "Return to the sending warehouse",
       "description": "Stock still on the way goes back to {{from}}.",
-      "shelf": "Back to shelf",
-      "defaultShelf": "The line's shelf or the default one",
       "reason": "Reason",
       "reasonPlaceholder": "e.g. damaged on the way",
       "submit": "Return",
-      "success": "Return of {{number}} recorded."
+      "success": "Return of {{number}} recorded.",
+      "autoShelf": "The goods go back to «{{from}}», to the shelf and batch they left from. The sending warehouse can move them to another shelf later."
     },
     "writeOff": {
       "button": "Write off",
@@ -1798,6 +1867,190 @@
       "quantities": "Quantities",
       "mixedUnits": "Totals in base units across items.",
       "byStatus": "By status"
+    },
+    "nextStep": {
+      "resolveTitle": "One step left before this transfer is received",
+      "resolveBody": "Everything that arrived has been received. Still in transit: {{items}}. Return it to «{{source}}» or write it off — then the transfer becomes «Received».",
+      "resolveTip": "If the goods really are damaged or expired, write them off; if they're fine, return them to the sender.",
+      "resolveNoPermission": "This needs the right to return goods in transit or to write off differences on «{{warehouse}}». Ask your inventory manager.",
+      "item": "{{qty}} {{item}}",
+      "itemWithReason": "{{item}} (rejected: {{reason}})",
+      "finalizeTitle": "Last step: close the transfer",
+      "finalizeBody": "All goods are settled. Closing locks the transfer for good.",
+      "finalizeNoPermission": "Closing needs the right to close receipts on «{{warehouse}}». Ask your inventory manager."
     }
+  },
+  "unknown": {
+    "movement": "Other movement",
+    "status": "Other status",
+    "storage": "Other storage"
+  },
+  "supplyLinks": {
+    "title": "Supply links",
+    "description": "Who may send to whom: between warehouses for transfers, and from suppliers for receiving.",
+    "add": "New link",
+    "search": "Search a warehouse, branch or supplier",
+    "tabIntro": "Where this warehouse receives from and sends to. All links are managed together in",
+    "openPage": "Supply links",
+    "here": "here",
+    "mainWarehouse": "Main warehouse",
+    "supplier": "Supplier",
+    "anySupplier": "Any supplier",
+    "anySupplierHint": "Every supplier",
+    "priority": "Priority {{priority}}",
+    "return": "Return",
+    "disabledBadge": "Switched off",
+    "showOff": "Show switched off",
+    "openTransfersNote": "Changing or removing a link never affects transfers that are already open.",
+    "origin": {
+      "auto": "Automatic",
+      "manual": "Manual"
+    },
+    "originFilter": {
+      "all": "All",
+      "auto": "Automatic",
+      "manual": "Manual"
+    },
+    "kind": {
+      "label": "Kind of link",
+      "warehouse": "Between warehouses",
+      "supplier": "From suppliers"
+    },
+    "receives_one": "Receives from (1)",
+    "receives_other": "Receives from ({{count}})",
+    "sends_one": "Sends to (1)",
+    "sends_other": "Sends to ({{count}})",
+    "receivesNone": "Receives from no one yet.",
+    "sendsNone": "Sends to no one yet.",
+    "groups": {
+      "main": "Main warehouses",
+      "branches": "Branch warehouses"
+    },
+    "empty": {
+      "warehouse": {
+        "title": "No links between warehouses",
+        "description": "Add a link so one warehouse can send transfers to another."
+      },
+      "supplier": {
+        "title": "No supplier links",
+        "description": "Add a link so a warehouse can receive from a supplier (or from any supplier)."
+      }
+    },
+    "row": {
+      "actions": "Actions for {{link}}",
+      "changePriority": "Change priority",
+      "disable": "Switch off",
+      "enable": "Switch on",
+      "delete": "Delete link",
+      "enabled": "{{link}} is on again.",
+      "disabled": "{{link}} is switched off."
+    },
+    "delete": {
+      "remove": "The link is removed for good. Open transfers are not affected.",
+      "switchOff": "This is an automatic link: it will be switched off for good and the system won't bring it back. You can switch it on again from “Show switched off”. Open transfers are not affected.",
+      "removed": "The link was deleted.",
+      "switchedOff": "The link was switched off. The system won't bring it back."
+    },
+    "priorityDialog": {
+      "title": "Change priority",
+      "description": "When there is more than one source, priority 1 is suggested first.",
+      "saved": "Priority is now {{priority}}."
+    },
+    "mode": {
+      "label": "How links are made",
+      "ownerOnly": "Only an owner can change this.",
+      "automatic": {
+        "title": "Automatic",
+        "short": "Automatic",
+        "description": "The system makes and keeps the usual links itself, also for new warehouses. You can still add your own."
+      },
+      "manual": {
+        "title": "Manual",
+        "short": "Manual",
+        "description": "Only the links you make exist. A new warehouse can't send or receive until you link it."
+      },
+      "flow": {
+        "anySupplier": "Any supplier",
+        "main": "Main warehouses",
+        "branches": "Branch warehouses",
+        "returns": "(returns)",
+        "note": "No automatic links between two warehouses of the same branch, or between two main warehouses."
+      },
+      "toManual": {
+        "title": "Switch to manual?",
+        "description": "From now on you make every link yourself. What should happen to the automatic links?",
+        "confirm": "Switch to manual",
+        "keep": "Keep them and add more",
+        "keepHint": "Nothing changes now; new warehouses won't be linked by themselves.",
+        "remove_one": "Delete the automatic link (1)",
+        "remove_other": "Delete the automatic links ({{count}})",
+        "removeHint": "Transfers and receiving stop where you don't add a link yourself.",
+        "removed_one": "Manual now. 1 automatic link was deleted.",
+        "removed_other": "Manual now. {{count}} automatic links were deleted.",
+        "kept": "Manual now. The automatic links were kept."
+      },
+      "toAutomatic": {
+        "title": "Switch to automatic?",
+        "description": "The system will add the usual links that are missing and keep them for new warehouses. Your own links stay.",
+        "confirm": "Switch to automatic",
+        "done": "Automatic now. Missing links were added."
+      }
+    },
+    "form": {
+      "title": "New supply link",
+      "description": "Say who may send to whom.",
+      "submit": "Add link",
+      "created": "The link was added.",
+      "switchedOn": "The existing link is on again.",
+      "from": "From",
+      "fromWarehouse": "A warehouse",
+      "fromWarehouseHint": "For transfers between warehouses.",
+      "fromSupplier": "A supplier",
+      "fromSupplierHint": "For receiving goods from suppliers.",
+      "sourceWarehouse": "Sending warehouse",
+      "pickWarehouse": "Choose a warehouse",
+      "noWarehouses": "No matching warehouse",
+      "whichSupplier": "Which supplier",
+      "oneSupplier": "One supplier",
+      "to": "To",
+      "targetWarehouse": "Receiving warehouse",
+      "priority": "Priority",
+      "priorityHint": "1 = suggested first. Use 2, 3… for backups.",
+      "preview": "What this link allows",
+      "sentence": {
+        "warehouse": "«{{source}}» can send transfers to «{{target}}».",
+        "anySupplier": "«{{target}}» can receive goods from any supplier.",
+        "supplier": "«{{target}}» can receive goods from «{{supplier}}»."
+      },
+      "existsOff": {
+        "title": "This link already exists, but it's switched off",
+        "description": "Switch the existing link on instead of adding a new one.",
+        "action": "Switch it on"
+      },
+      "errors": {
+        "targetRequired": "Choose the receiving warehouse.",
+        "sourceRequired": "Choose the sending warehouse.",
+        "supplierRequired": "Choose a supplier.",
+        "self": "A warehouse can't send to itself.",
+        "priority": "Use a whole number from 1 to 99."
+      }
+    },
+    "picker": {
+      "loading": "Loading…",
+      "sourceFirst": "Choose “From” first",
+      "noTargets": "«{{name}}» has no supply links yet",
+      "noTargetsHint": "A warehouse can only send where a supply link allows. Ask an owner to add one.",
+      "unlinkedTitle": "The chosen “To” has no supply link anymore",
+      "unlinkedHint": "Pick another warehouse, or ask an owner to switch the link back on.",
+      "noLink": "{{name}} — no link now",
+      "onHand": "On hand {{qty}}",
+      "supplierFirst": "Choose the supplier first",
+      "noSupplierTargets": "This supplier isn't linked to any warehouse",
+      "noSupplierTargetsHint": "Receiving from a supplier needs a supply link to the warehouse. Ask an owner to add one.",
+      "notStocked": "This item has no stock in any warehouse you can use.",
+      "supplierNotLinked": "This supplier isn't linked to this warehouse — pick one from the list.",
+      "noSources": "No warehouse is linked to send to «{{name}}» yet"
+    },
+    "routeName": "{{source}} to {{target}}"
   }
 }

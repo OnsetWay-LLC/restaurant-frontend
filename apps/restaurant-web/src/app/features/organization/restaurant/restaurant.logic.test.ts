@@ -20,6 +20,7 @@ const PROFILE: RestaurantProfile = {
   countryCode: "JO",
   currencyCode: "JOD",
   timezone: "Asia/Amman",
+  menuLanguages: ["ar", "en"],
   createdAt: "2026-08-31T12:17:34.920Z",
   updatedAt: "2026-09-20T08:43:42.519Z",
 };

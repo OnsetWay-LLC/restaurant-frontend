@@ -2,16 +2,16 @@ import {
   getApiClient,
 } from "@onsetway/api-client";
 
+import type {
+  DeleteResultDto,
+} from "@onsetway/app-kit";
+
 import {
-  mapSupplyLink,
   mapWarehouse,
 } from "./warehouse-logic";
 
 import type {
-  CreateSupplyLinkRequestDto,
   CreateWarehouseRequestDto,
-  SupplyLink,
-  SupplyLinkDto,
   UpdateWarehouseRequestDto,
   Warehouse,
   WarehouseDto,
@@ -28,18 +28,31 @@ import type {
  *   PATCH /inventory/warehouses/:id          inv.warehouse.update  §5
  *   POST  /inventory/warehouses/:id/freeze   inv.warehouse.freeze  §6
  *   POST  /inventory/warehouses/:id/unfreeze inv.warehouse.freeze  §7
- *   GET   /inventory/warehouse-supply-links  inv.warehouse_supply_link.view    §10
- *   POST  /inventory/warehouse-supply-links  inv.warehouse_supply_link.create  §9
  *
- * Not used: GET /warehouse-supply-links/:id
- * (§11) — the list already has every link.
- * The Backend returns only what the user may
- * see (RBAC scope).
+ * Supply links moved to ../supply-links
+ * (after-test contract §D).
  */
-export async function listWarehouses(): Promise<Warehouse[]> {
-  const { data } = await getApiClient().get<WarehouseDto[]>("/inventory/warehouses");
+/*
+ * Archive contract (2026-10-21):
+ *   ?status=active (default) | archived | all
+ *   POST /inventory/warehouses/:id/restore  inv.warehouse.update
+ */
+export async function listWarehouses(
+  status?: "active" | "archived" | "all",
+): Promise<Warehouse[]> {
+  const { data } = await getApiClient().get<WarehouseDto[]>("/inventory/warehouses", {
+    params: { status },
+  });
 
   return data.map(mapWarehouse);
+}
+
+export async function restoreWarehouse(warehouseId: string): Promise<Warehouse> {
+  const { data } = await getApiClient().post<WarehouseDto>(
+    `/inventory/warehouses/${warehouseId}/restore`,
+  );
+
+  return mapWarehouse(data);
 }
 
 export async function getWarehouse(warehouseId: string): Promise<Warehouse> {
@@ -76,19 +89,13 @@ export async function unfreezeWarehouse(warehouseId: string): Promise<void> {
   await getApiClient().post(`/inventory/warehouses/${warehouseId}/unfreeze`);
 }
 
-export async function listSupplyLinks(): Promise<SupplyLink[]> {
-  const { data } = await getApiClient().get<SupplyLinkDto[]>(
-    "/inventory/warehouse-supply-links",
-  );
+/*
+ * DELETE (after-test contract §A): never used
+ * → { deleted }; has history → { archived }.
+ * inv.warehouse.update — system / stock / open transfers / open count → 409
+ */
+export async function deleteWarehouse(id: string): Promise<DeleteResultDto> {
+  const { data } = await getApiClient().delete<DeleteResultDto>(`/inventory/warehouses/${id}`);
 
-  return data.map(mapSupplyLink);
-}
-
-export async function createSupplyLink(body: CreateSupplyLinkRequestDto): Promise<SupplyLink> {
-  const { data } = await getApiClient().post<SupplyLinkDto>(
-    "/inventory/warehouse-supply-links",
-    body,
-  );
-
-  return mapSupplyLink(data);
+  return data ?? {};
 }

@@ -1,0 +1,170 @@
+{
+  "settings": {
+    "title": "Impostazioni notifiche",
+    "description": "Quando partono i promemoria e per quanto si conservano le notifiche.",
+    "scheduler": {
+      "title": "Promemoria automatici",
+      "on": "Attivi: il sistema invia i promemoria da solo agli orari qui sotto.",
+      "off": "Disattivati: non parte nessun promemoria.",
+      "offTitle": "Tutti i promemoria automatici sono disattivati",
+      "offDescription": "Si fermano i promemoria di turni, documenti, lotti e approvazioni. Le notifiche su richieste e decisioni continuano ad arrivare."
+    },
+    "runHour": {
+      "label": "Ora di esecuzione giornaliera",
+      "hint": "I promemoria giornalieri (documenti, contratti, lotti, periodi, riepilogo approvazioni) partono a quest’ora, ora del ristorante."
+    },
+    "groups": {
+      "attendance": {
+        "title": "Presenze",
+        "description": "Promemoria su turni e timbrature."
+      },
+      "documents": {
+        "title": "Documenti e contratti",
+        "description": "Con quanto anticipo l’HR viene a sapere cosa sta per scadere."
+      },
+      "work": {
+        "title": "Contabilità e approvazioni",
+        "description": "Periodi in chiusura e richieste in sospeso."
+      },
+      "retention": {
+        "title": "Conservazione",
+        "description": "Le notifiche più vecchie vengono eliminate dopo questo tempo."
+      }
+    },
+    "fields": {
+      "shift_reminder_minutes": "Ricorda al dipendente prima del turno",
+      "absent_after_minutes": "Avvisa il responsabile se nessuno ha timbrato dopo",
+      "missing_checkout_minutes": "Ricorda la timbratura di uscita dopo la fine del turno",
+      "document_expiry_days": "Prima della scadenza di un documento",
+      "contract_ending_days": "Prima della fine di un contratto",
+      "probation_ending_days": "Prima della fine del periodo di prova",
+      "period_closing_days": "Prima della chiusura di un periodo contabile",
+      "overdue_approval_hours": "Ricorda le approvazioni in attesa da più di",
+      "retention_read_days": "Elimina le notifiche lette dopo",
+      "retention_all_days": "Elimina tutte le notifiche dopo",
+      "daily_run_hour": "Ora di esecuzione giornaliera"
+    },
+    "units": {
+      "minutes": "minuti",
+      "hours": "ore",
+      "days": "giorni"
+    },
+    "range": "Da {{min}} a {{max}} {{unit}}",
+    "zeroOff": "0 lo disattiva",
+    "isOff": "Disattivato",
+    "batches": {
+      "title": "I promemoria di scadenza dei lotti seguono le impostazioni di magazzino.",
+      "link": "Apri le impostazioni di magazzino"
+    },
+    "errors": {
+      "whole": "Inserisci un numero intero.",
+      "range": "Inserisci un numero nell’intervallo consentito.",
+      "retention": "Deve essere almeno pari a quello delle notifiche lette."
+    },
+    "saved": "Impostazioni notifiche salvate",
+    "discard": "Annulla le modifiche",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "updatedAt": "Ultima modifica {{when}}",
+    "neverUpdated": "Sono in uso le impostazioni predefinite"
+  },
+  "jobs": {
+    "title": "Attività pianificate",
+    "description": "Ciò che gira da solo, quando è stato eseguito l’ultima volta e com’è andata. «Esegui ora» non invia mai due volte lo stesso promemoria.",
+    "empty": "Ancora nessuna attività.",
+    "names": {
+      "shift_starting": "Turno in partenza",
+      "absent_today": "Assenti oggi",
+      "missing_checkout": "Timbratura di uscita mancante",
+      "documents_expiry": "Documenti in scadenza",
+      "contracts_ending": "Fine di contratti e periodi di prova",
+      "batches_expiry": "Lotti in scadenza",
+      "period_closing": "Chiusura del periodo",
+      "overdue_digest": "Riepilogo approvazioni in attesa",
+      "retention": "Eliminazione delle notifiche vecchie"
+    },
+    "unknown": "Altra attività",
+    "frequency": {
+      "minute": "Ogni minuto",
+      "daily": "Ogni giorno"
+    },
+    "status": {
+      "ok": "Riuscita",
+      "error": "Non riuscita",
+      "running": "In esecuzione",
+      "never": "Non ancora eseguita"
+    },
+    "count_one": "1 notifica inviata",
+    "count_other": "{{count}} notifiche inviate",
+    "lastRun": "Ultima esecuzione {{when}}",
+    "neverRun": "Non ancora eseguita",
+    "run": "Esegui ora",
+    "ran_one": "{{name}} eseguita: 1 nuova notifica",
+    "ran_other": "{{name}} eseguita: {{count}} nuove notifiche",
+    "failed": "{{name}} non è riuscita"
+  },
+  "announcements": {
+    "title": "Annunci",
+    "description": "I messaggi della direzione che arrivano nella campanella di tutti.",
+    "new": "Nuovo annuncio",
+    "showWithdrawn": "Mostra ritirati",
+    "empty": {
+      "title": "Ancora nessun annuncio",
+      "description": "Scrivine uno per raggiungere tutti, alcune sedi o alcuni ruoli in una volta."
+    },
+    "sentBy": "{{name}} · {{when}}",
+    "active": "Attivo",
+    "withdrawnOn": "Ritirato {{when}}",
+    "recipients_one": "Ha raggiunto 1 persona",
+    "recipients_other": "Ha raggiunto {{count}} persone",
+    "withdraw": "Ritira",
+    "withdrawTitle": "Ritirare «{{title}}»?",
+    "withdrawDescription_one": "Sparirà dalla campanella della persona che l’ha ricevuto. Non si può annullare.",
+    "withdrawDescription_other": "Sparirà dalla campanella delle {{count}} persone che l’hanno ricevuto. Non si può annullare.",
+    "cancel": "Annulla",
+    "withdrawn": "Annuncio ritirato",
+    "sent_one": "Annuncio inviato a 1 persona",
+    "sent_other": "Annuncio inviato a {{count}} persone",
+    "audience": {
+      "all": "Tutti",
+      "allHint": "Tutti gli utenti attivi del ristorante",
+      "branches": "Sedi",
+      "branchesHint": "Tutti quelli che lavorano nelle sedi che scegli",
+      "roles": "Ruoli",
+      "rolesHint": "Tutti quelli con i ruoli che scegli",
+      "branchesCount_one": "1 sede",
+      "branchesCount_other": "{{count}} sedi",
+      "rolesCount_one": "1 ruolo",
+      "rolesCount_other": "{{count}} ruoli",
+      "andMore": "{{names}} e altri {{count}}"
+    },
+    "form": {
+      "title": "Nuovo annuncio",
+      "description": "Arriva subito nella campanella di tutte le persone che scegli.",
+      "send": "Invia annuncio",
+      "preview": "Anteprima",
+      "previewTitle": "Qui compare il tuo titolo",
+      "previewBody": "E qui le prime righe del tuo testo."
+    },
+    "fields": {
+      "title": "Titolo",
+      "titlePlaceholder": "es. Riunione del personale giovedì",
+      "body": "Testo",
+      "bodyPlaceholder": "Scrivi quello che tutti devono sapere…",
+      "audience": "Chi lo riceve",
+      "branches": "Sedi",
+      "allBranches": "Tutte le mie sedi",
+      "roles": "Ruoli",
+      "left_one": "Resta 1 carattere",
+      "left_other": "Restano {{count}} caratteri"
+    },
+    "errors": {
+      "title": "Scrivi un titolo.",
+      "titleMax": "Il titolo è troppo lungo.",
+      "body": "Scrivi il testo.",
+      "bodyMax": "Il testo è troppo lungo.",
+      "branches": "Scegli almeno una sede.",
+      "roles": "Scegli almeno un ruolo."
+    }
+  }
+}

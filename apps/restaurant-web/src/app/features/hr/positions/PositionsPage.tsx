@@ -11,8 +11,18 @@ import {
   Network,
   Pencil,
   Plus,
+  RotateCcw,
+  Trash2,
   UserRound,
 } from "lucide-react";
+
+import {
+  Link,
+} from "react-router-dom";
+
+import {
+  DeleteEntityDialog,
+} from "@onsetway/app-kit";
 
 import {
   useCan,
@@ -37,7 +47,7 @@ import {
   Select,
   Skeleton,
   StatusBadge,
-  Switch,
+  ArchivedToggle,
   TreeList,
   type DataTableColumnDef,
   type RowActionItem,
@@ -69,13 +79,19 @@ import {
 } from "./components/PositionStatusDialog";
 
 import {
+  RestorePositionDialog,
+} from "./components/RestorePositionDialog";
+
+import {
   sortPositions,
   type PositionFormValues,
 } from "./position-logic";
 
 import {
   useAllPositions,
+  useArchivedPositions,
   useOrgChart,
+  useDeletePosition,
 } from "./positions.queries";
 
 import type {
@@ -135,6 +151,7 @@ export function PositionsPage() {
     useListUrlState([
       "view",
       "branch",
+      "archived",
     ]);
 
   const view =
@@ -148,11 +165,29 @@ export function PositionsPage() {
   ] =
     useState("");
 
+  /*
+   * After-test §A: a stopped job title is
+   * archived and hidden from the list.
+   * "Show archived" (archive contract):
+   * ?status=archived, each with "Restore".
+   */
+  const showArchived =
+    list.filters.archived === "1";
+
   const [
-    showStopped,
-    setShowStopped,
+    restoring,
+    setRestoring,
   ] =
-    useState(false);
+    useState<Position | null>(null);
+
+  const [
+    deleting,
+    setDeleting,
+  ] =
+    useState<Position | null>(null);
+
+  const removePosition =
+    useDeletePosition();
 
   const [
     editing,
@@ -171,6 +206,12 @@ export function PositionsPage() {
 
   const query =
     useAllPositions();
+
+  const archivedQuery =
+    useArchivedPositions(
+      showArchived &&
+        view === "list",
+    );
 
   const departmentsQuery =
     useDepartments(
@@ -197,18 +238,40 @@ export function PositionsPage() {
       [departmentsQuery.data],
     );
 
+  const archived =
+    useMemo(
+      () =>
+        showArchived
+          ? (archivedQuery.data ?? []).filter(
+              (position) =>
+                !positions.some(
+                  (live) =>
+                    live.id === position.id,
+                ),
+            )
+          : [],
+      [showArchived, archivedQuery.data, positions],
+    );
+
+  /*
+   * Archived titles too, so "reports to"
+   * still has a name.
+   */
   const byId =
     useMemo(
       () =>
         new Map(
-          positions.map(
+          [
+            ...(archivedQuery.data ?? []),
+            ...positions,
+          ].map(
             (position) => [
               position.id,
               position,
             ],
           ),
         ),
-      [positions],
+      [positions, archivedQuery.data],
     );
 
   const departmentName =
@@ -229,26 +292,50 @@ export function PositionsPage() {
             .trim()
             .toLocaleLowerCase();
 
-        return sortPositions(
-          positions.filter(
-            (position) =>
-              (showStopped ||
-                position.active) &&
-              (!needle ||
-                position.title
-                  .toLocaleLowerCase()
-                  .includes(needle)),
+        const matches =
+          (position: Position) =>
+            !needle ||
+            position.title
+              .toLocaleLowerCase()
+              .includes(needle);
+
+        return [
+          ...sortPositions(
+            positions.filter(
+              (position) =>
+                (showArchived ||
+                  position.active) &&
+                matches(position),
+            ),
+            locale,
           ),
-          locale,
-        );
+          ...sortPositions(
+            archived.filter(matches),
+            locale,
+          ),
+        ];
       },
-      [positions, search, showStopped, locale],
+      [positions, archived, search, showArchived, locale],
     );
 
   const menuFor =
     (position: Position): RowActionItem[] => {
       if (!canUpdate && !canCreate) {
         return [];
+      }
+
+      if (position.archivedAt) {
+        return canUpdate
+          ? [
+              {
+                id: "restore",
+                label: t("positions.restore.confirm"),
+                icon: <RotateCcw />,
+                onSelect: () =>
+                  setRestoring(position),
+              },
+            ]
+          : [];
       }
 
       const items: RowActionItem[] = [];
@@ -304,6 +391,14 @@ export function PositionsPage() {
                 onSelect: () =>
                   setStatusOf(position),
               },
+          {
+            id: "delete",
+            label: t("positions.remove.button"),
+            icon: <Trash2 />,
+            destructive: true,
+            onSelect: () =>
+              setDeleting(position),
+          },
         );
       }
 
@@ -370,11 +465,13 @@ export function PositionsPage() {
               : "inactive"
           }
         >
-          {t(
-            row.original.active
-              ? "positions.active"
-              : "positions.stopped",
-          )}
+          {row.original.archivedAt
+            ? tCommon("archived.badge")
+            : t(
+                row.original.active
+                  ? "positions.active"
+                  : "positions.stopped",
+              )}
         </StatusBadge>
       ),
     },
@@ -524,17 +621,24 @@ export function PositionsPage() {
                 )}
               />
             </div>
-            <label className="flex items-center gap-3">
-              <span className="type-body-sm text-fg">
-                {t("positions.showStopped")}
-              </span>
-              <Switch
-                checked={showStopped}
-                onCheckedChange={
-                  setShowStopped
-                }
-              />
-            </label>
+            <ArchivedToggle
+              checked={showArchived}
+              onCheckedChange={(checked) =>
+                list.setFilter(
+                  "archived",
+                  checked
+                    ? "1"
+                    : null,
+                )
+              }
+              label={tCommon("archived.show")}
+              hint={
+                showArchived &&
+                archivedQuery.data
+                  ? `(${archivedQuery.data.length})`
+                  : undefined
+              }
+            />
           </div>
 
           {query.isPending ? (
@@ -609,6 +713,11 @@ export function PositionsPage() {
                           >
                             {position.title}
                           </p>
+                          {position.archivedAt && (
+                            <p className="type-caption text-fg-muted">
+                              {tCommon("archived.badge")}
+                            </p>
+                          )}
                           <p className="type-caption text-fg-secondary">
                             {position.reportsToId
                               ? t("positions.reportsToLine", {
@@ -748,6 +857,50 @@ export function PositionsPage() {
           onOpenChange={(open) => {
             if (!open) {
               setEditing(null);
+            }
+          }}
+        />
+      )}
+
+      {deleting && (
+        <DeleteEntityDialog
+          key={deleting.id}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setDeleting(null);
+            }
+          }}
+          name={deleting.title}
+          description={t("positions.remove.description")}
+          request={() =>
+            removePosition.mutateAsync(
+              deleting.id,
+            )
+          }
+          blockerAction={(blocker) =>
+            blocker.key === "employees" ? (
+              <Link
+                to="/hr/employees"
+                className="type-caption font-semibold text-brand-primary hover:underline"
+              >
+                {t("positions.remove.openEmployees")}
+              </Link>
+            ) : undefined
+          }
+        />
+      )}
+
+      {restoring && (
+        <RestorePositionDialog
+          key={restoring.id}
+          position={restoring}
+          titleOf={(positionId) =>
+            byId.get(positionId)?.title
+          }
+          onOpenChange={(open) => {
+            if (!open) {
+              setRestoring(null);
             }
           }}
         />

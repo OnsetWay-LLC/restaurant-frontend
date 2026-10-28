@@ -189,8 +189,9 @@
     },
     "tenantOnlyWarning": {
       "title": "A contabilidade não funciona ao nível de uma filial",
-      "description": "Esta função tem permissões de contabilidade, que só funciona para todo o restaurante. Atribuída a filiais, esses ecrãs não abrem; escolha «Todo o restaurante» se o utilizador precisar deles."
-    }
+      "description": "Esta função tem permissões sobre dados compartilhados do restaurante (contabilidade, unidades, catálogo de itens ou configurações), que só funcionam para o restaurante inteiro. Atribuída a filiais, não funcionarão para o usuário — escolha “Restaurante inteiro” se ele precisar delas:"
+    },
+    "headOfficeIsBranch": "A sede é uma filial como as outras: escolhê-la não significa o restaurante inteiro."
   },
   "permissions": {
     "summary": {
@@ -263,5 +264,13 @@
     "sending": "A enviar…",
     "resent": "Novo link enviado para {{email}}",
     "oldLinkInvalid": "O link anterior deixou de funcionar."
+  },
+  "remove": {
+    "button": "Excluir usuário",
+    "description": "As funções dele terminam e a sessão é encerrada em todos os lugares. Se nunca entrou, a conta é excluída definitivamente; senão, fica nos registros como «Desligado».",
+    "success": {
+      "deleted": "A conta de {{name}} foi excluída.",
+      "archived": "A conta de {{name}} foi encerrada. Fica nos registros — filtro «Desligado»."
+    }
   }
 }

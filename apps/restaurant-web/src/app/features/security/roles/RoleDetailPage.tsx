@@ -10,7 +10,9 @@ import {
   KeyRound,
   Lock,
   LogOut,
+  Pencil,
   ShieldAlert,
+  Trash2,
 } from "lucide-react";
 
 import {
@@ -27,6 +29,10 @@ import {
 import {
   toApiError,
 } from "@onsetway/api-client";
+
+import {
+  DeleteEntityDialog,
+} from "@onsetway/app-kit";
 
 import {
   useTranslation,
@@ -83,6 +89,10 @@ import {
 } from "./components/CreateRoleSheet";
 
 import {
+  EditRoleSheet,
+} from "./components/EditRoleSheet";
+
+import {
   RoleAppBadges,
 } from "./components/RoleAppBadges";
 
@@ -96,17 +106,20 @@ import {
 } from "./components/RoleParentTab";
 
 import {
+  useDeleteRole,
   useReplaceRolePermissions,
   useRole,
 } from "./roles.queries";
 
 import {
-  applyToDraft,
+  applyWithViewRule,
   diffDraft,
   draftFromRole,
   draftToPermissions,
   inheritedFromParents,
   isRoleEditable,
+  roleDescription,
+  roleLabel,
   type RoleDraft,
 } from "./role-logic";
 
@@ -169,13 +182,24 @@ export function RoleDetailPage() {
   const role =
     query.data;
 
-  usePageTitle(role?.name);
+  const label =
+    role
+      ? roleLabel(role)
+      : "";
+
+  usePageTitle(label || undefined);
 
   const rolesQuery =
     useRoleCatalog(true);
 
   const catalog =
     usePermissionCatalog(true);
+
+  const catalogCodes =
+    useMemo(
+      () => new Set((catalog.data ?? []).map((item) => item.code)),
+      [catalog.data],
+    );
 
   const roles =
     useMemo(
@@ -265,14 +289,25 @@ export function RoleDetailPage() {
     codes: string[],
     state: "none" | "allow" | "deny",
   ) {
-    setEdit({
-      base: original,
-      draft: applyToDraft(
+    const result =
+      applyWithViewRule(
         draft,
         codes,
         state,
-      ),
+        catalogCodes,
+        inherited,
+      );
+
+    setEdit({
+      base: original,
+      draft: result.draft,
     });
+
+    if (result.viewAdded.length > 0) {
+      toast.info(t("permissions.viewAutoAdded"));
+    } else if (result.actionsRemoved.length > 0) {
+      toast.info(t("permissions.viewRemovedActions"));
+    }
 
     setSaveAlert(null);
   }
@@ -322,7 +357,7 @@ export function RoleDetailPage() {
 
       toast.success(
         t("editor.saved", {
-          name: role?.name ?? "",
+          name: label,
         }),
       );
     } catch (error) {
@@ -353,6 +388,28 @@ export function RoleDetailPage() {
     setCopyOpen,
   ] =
     useState(false);
+
+  /*
+   * ---------- Edit details / delete ----------
+   * (the owner's own roles only)
+   */
+  const [
+    editOpen,
+    setEditOpen,
+  ] =
+    useState(false);
+
+  const [
+    deleteOpen,
+    setDeleteOpen,
+  ] =
+    useState(false);
+
+  const remove =
+    useDeleteRole(
+      roleId,
+      role?.code,
+    );
 
   /*
    * ---------- Status ----------
@@ -428,11 +485,12 @@ export function RoleDetailPage() {
           "detail.tabsLabel",
         )}
         header={{
-          title:
-            role?.name ?? "",
+          title: label,
           subtitle:
-            role?.description ??
-            undefined,
+            role
+              ? roleDescription(role) ||
+                undefined
+              : undefined,
           badges: role ? (
             <>
               {role.isSystemRole && (
@@ -456,22 +514,56 @@ export function RoleDetailPage() {
             </>
           ) : undefined,
           actions: role ? (
-            <Can permission="sec.role.create">
-              <Button
-                variant="outline"
-                onClick={() =>
-                  setCopyOpen(true)
-                }
-              >
-                <Copy
-                  aria-hidden="true"
-                  className="size-4"
-                />
-                {t(
-                  "detail.createSimilar",
-                )}
-              </Button>
-            </Can>
+            <div className="flex flex-wrap gap-2">
+              <Can permission="sec.role.create">
+                <Button
+                  variant={
+                    role.isSystemRole
+                      ? "primary"
+                      : "outline"
+                  }
+                  onClick={() =>
+                    setCopyOpen(true)
+                  }
+                >
+                  <Copy
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                  {t(
+                    "detail.createSimilar",
+                  )}
+                </Button>
+              </Can>
+              {editable && (
+                <>
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      setEditOpen(true)
+                    }
+                  >
+                    <Pencil
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("edit.button")}
+                  </Button>
+                  <Button
+                    variant="destructive-outline"
+                    onClick={() =>
+                      setDeleteOpen(true)
+                    }
+                  >
+                    <Trash2
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("remove.button")}
+                  </Button>
+                </>
+              )}
+            </div>
           ) : undefined,
         }}
         notices={
@@ -628,8 +720,7 @@ export function RoleDetailPage() {
         title={t(
           "editor.confirm.title",
           {
-            name:
-              role?.name ?? "",
+            name: label,
           },
         )}
         description={t(
@@ -678,6 +769,37 @@ export function RoleDetailPage() {
       <LeavePageGuard
         when={dirty}
       />
+
+      {role && editOpen && (
+        <EditRoleSheet
+          role={role}
+          open={editOpen}
+          onOpenChange={
+            setEditOpen
+          }
+        />
+      )}
+
+      {role && deleteOpen && (
+        <DeleteEntityDialog
+          open={deleteOpen}
+          onOpenChange={
+            setDeleteOpen
+          }
+          name={label}
+          description={t(
+            "remove.description",
+          )}
+          request={() =>
+            remove.mutateAsync()
+          }
+          onDone={() =>
+            navigate(
+              "/security/roles",
+            )
+          }
+        />
+      )}
 
       {role && (
         <CreateRoleSheet

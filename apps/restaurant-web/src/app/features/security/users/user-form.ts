@@ -14,6 +14,10 @@ import type {
   UserDetail,
 } from "./users.types";
 
+import {
+  phoneSchema,
+} from "../../../lib/phone";
+
 /*
  * ==========================================
  * USER FORMS (App Access Contract v1.2)
@@ -57,7 +61,7 @@ export const createUserSchema = z.object({
     .min(1, "form.errors.emailRequired")
     .max(255, "form.errors.tooLong")
     .email("form.errors.emailInvalid"),
-  phone: z.string().trim().max(30, "form.errors.tooLong"),
+  phone: phoneSchema(30),
   defaultBranchId: z.string(),
   password: z
     .string()

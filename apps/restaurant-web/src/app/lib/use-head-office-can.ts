@@ -3,6 +3,7 @@ import {
 } from "react";
 
 import {
+  canAtBranch,
   canAtTenant,
   getTenantPermissions,
   useAccessProfile,
@@ -52,5 +53,29 @@ export function useTenantPermissions(): ReadonlySet<string> {
           : [],
       ),
     [profile],
+  );
+}
+
+/*
+ * Allowed for this branch: granted for the
+ * whole restaurant, or for that branch.
+ * A main warehouse has no branch → whole
+ * restaurant only. E.g. returning / writing
+ * off transfer differences belongs to the
+ * destination branch (after-test §D11).
+ */
+export function useCanForBranch(permissionCode: string, branchId: string | null | undefined): boolean {
+  const {
+    profile,
+  } =
+    useAccessProfile();
+
+  if (!profile) {
+    return false;
+  }
+
+  return (
+    canAtTenant(profile, permissionCode) ||
+    Boolean(branchId && canAtBranch(profile, branchId, permissionCode))
   );
 }

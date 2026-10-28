@@ -61,7 +61,7 @@
   "notices": {
     "system": {
       "title": "Rol del sistema: solo lectura",
-      "description": "Los roles del sistema vienen con cada restaurante y no se pueden cambiar aquí. Usa \"Crear un rol similar\" para hacer tu propia versión."
+      "description": "Los roles del sistema vienen con cada restaurante y no se pueden cambiar ni eliminar. Usa «Crear un rol similar» para tener tu propia versión editable."
     },
     "readOnly": "Puedes ver este rol, pero no cambiarlo.",
     "noApp": {
@@ -94,7 +94,7 @@
   "access": {
     "title": "Acceso a apps",
     "description": "¿Qué apps pueden abrir quienes tienen este rol?",
-    "note": "Abrir una app es un permiso como cualquier otro (app.restaurant.access, app.pos.access, app.kds.access)."
+    "note": "Abrir una aplicación es un permiso como cualquier otro: se guarda con el rol y se aplica en el siguiente inicio de sesión."
   },
   "permissions": {
     "title": "Permisos",
@@ -104,8 +104,11 @@
     "advanced": "Avanzado",
     "advancedHint": "Permite también \"Denegado\" (gana a cualquier otro rol)",
     "noResults": "Ningún permiso coincide con la búsqueda.",
-    "tenantOnlyNote": "Estos permisos solo funcionan si el rol se asigna para todo el restaurante. Asignado a una sucursal no abre nada: la contabilidad se lleva en la sede central.",
-    "selfServiceNote": "Cada empleado vinculado a su cuenta ficha y pide correcciones, permisos, salidas cortas, cambios de turno y anticipos para sí mismo, sin ningún permiso. Los permisos de «Añadir» de aquí solo sirven para solicitar en nombre de otro empleado."
+    "tenantOnlyNote": "Estos permisos solo funcionan si el rol se asigna para todo el restaurante. Asignados en una sucursal no abren nada: estos datos los comparten todas las sucursales y se gestionan desde la oficina central.",
+    "selfServiceNote": "Cada empleado vinculado a su cuenta ficha y pide correcciones, permisos, salidas cortas, cambios de turno y anticipos para sí mismo, sin ningún permiso. Los permisos de «Añadir» de aquí solo sirven para solicitar en nombre de otro empleado.",
+    "tenantOnlyRow": "Solo para todo el restaurante: {{actions}}",
+    "viewAutoAdded": "También se activó «Ver»: las demás acciones de esta fila lo necesitan.",
+    "viewRemovedActions": "También se desactivaron las demás acciones de esta fila, porque necesitan «Ver»."
   },
   "parent": {
     "title": "Rol padre",
@@ -120,5 +123,116 @@
     "saved": "Ahora hereda de {{name}}",
     "removed": "Rol padre quitado",
     "signOutNote": "Cambiar el rol padre cambia el acceso: quienes tengan este rol tendrán que volver a iniciar sesión."
+  },
+  "systemRoles": {
+    "OWNER": {
+      "name": "Propietario",
+      "description": "Acceso total al restaurante y a todas las sucursales."
+    },
+    "SYSTEM_ADMIN": {
+      "name": "Administrador del sistema",
+      "description": "Gestiona usuarios, roles y la configuración del sistema."
+    },
+    "GENERAL_MANAGER": {
+      "name": "Gerente general",
+      "description": "Dirige las operaciones en todas las sucursales."
+    },
+    "BRANCH_MANAGER": {
+      "name": "Gerente de sucursal",
+      "description": "Dirige una sucursal: personal, asistencia, inventario y aprobaciones."
+    },
+    "SHIFT_SUPERVISOR": {
+      "name": "Supervisor de turno",
+      "description": "Supervisa el turno y el equipo de la sucursal."
+    },
+    "HR_MANAGER": {
+      "name": "Gerente de RR. HH.",
+      "description": "Gestiona empleados, nómina y permisos en todas las sucursales."
+    },
+    "HR_OFFICER": {
+      "name": "Técnico de RR. HH.",
+      "description": "Se encarga del trabajo diario de RR. HH. en su sucursal."
+    },
+    "PAYROLL_OFFICER": {
+      "name": "Responsable de nómina",
+      "description": "Calcula los salarios y prepara las nóminas."
+    },
+    "FINANCE_MANAGER": {
+      "name": "Gerente financiero",
+      "description": "Gestiona la contabilidad y aprueba asientos y periodos."
+    },
+    "ACCOUNTANT": {
+      "name": "Contador",
+      "description": "Registra asientos y sigue las cuentas."
+    },
+    "AUDITOR": {
+      "name": "Auditor",
+      "description": "Consulta registros e informes sin modificarlos."
+    },
+    "INVENTORY_MANAGER": {
+      "name": "Gerente de inventario",
+      "description": "Gestiona artículos, almacenes y transferencias en todas las sucursales."
+    },
+    "PURCHASING_OFFICER": {
+      "name": "Responsable de compras",
+      "description": "Gestiona proveedores y compras."
+    },
+    "STOREKEEPER": {
+      "name": "Almacenero",
+      "description": "Recibe, despacha y cuenta existencias en los almacenes de su sucursal."
+    },
+    "KITCHEN_MANAGER": {
+      "name": "Jefe de cocina",
+      "description": "Dirige la cocina, las recetas y la preparación en la sucursal."
+    },
+    "CHEF": {
+      "name": "Chef",
+      "description": "Prepara los platos siguiendo las recetas."
+    },
+    "KITCHEN": {
+      "name": "Cocina",
+      "description": "Ve los pedidos en la pantalla de cocina y los actualiza."
+    },
+    "CASHIER": {
+      "name": "Cajero",
+      "description": "Vende y cobra en el punto de venta."
+    },
+    "WAITER": {
+      "name": "Mesero",
+      "description": "Toma pedidos en las mesas."
+    },
+    "DRIVER": {
+      "name": "Repartidor",
+      "description": "Entrega los pedidos a domicilio."
+    },
+    "EMPLOYEE": {
+      "name": "Empleado",
+      "description": "Solo autoservicio: fichaje, solicitudes y recibos de nómina."
+    }
+  },
+  "clone": {
+    "defaultName": "Copia de {{name}}",
+    "title": "Crear un rol como «{{name}}»",
+    "description": "El nuevo rol empieza con los mismos permisos y el mismo rol padre. Puedes cambiarlos después.",
+    "willCopy_one": "Toma 1 permiso de «{{source}}».",
+    "willCopy_other": "Toma {{count}} permisos de «{{source}}».",
+    "willInherit": "También hereda de «{{parent}}», como el original.",
+    "submit": "Crear el rol",
+    "created": "«{{name}}» se creó con los permisos de «{{source}}»."
+  },
+  "edit": {
+    "button": "Editar detalles",
+    "title": "Editar «{{name}}»",
+    "description": "Nombre, descripción y verificación en dos pasos. Los permisos se cambian en sus pestañas.",
+    "submit": "Guardar",
+    "saved": "«{{name}}» se guardó.",
+    "noChanges": "No cambió nada."
+  },
+  "remove": {
+    "button": "Eliminar rol",
+    "description": "Quienes tienen este rol pierden lo que les daba. Si alguna vez se asignó, se archiva en lugar de eliminarse."
+  },
+  "assign": {
+    "suggested": "Sugerido para este rol"
   }
 }

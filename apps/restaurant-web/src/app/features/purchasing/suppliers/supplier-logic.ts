@@ -10,6 +10,10 @@ import type {
   UpdateSupplierRequestDto,
 } from "./suppliers.types";
 
+import {
+  phoneSchema,
+} from "../../../lib/phone";
+
 export function mapSupplier(dto: SupplierDto): Supplier {
   return {
     id: dto.id,
@@ -51,11 +55,10 @@ export const supplierFormSchema = z.object({
     .min(1, "suppliers.form.errors.nameRequired")
     .max(200, "suppliers.form.errors.tooLong"),
   taxNo: z.string().trim().max(50, "suppliers.form.errors.tooLong"),
-  phone: z
-    .string()
-    .trim()
-    .max(30, "suppliers.form.errors.tooLong")
-    .regex(/^[+\d\s()-]*$/, "suppliers.form.errors.phoneInvalid"),
+  /*
+   * After-test §B: +<country code><number>.
+   */
+  phone: phoneSchema(30),
   email: z
     .string()
     .trim()

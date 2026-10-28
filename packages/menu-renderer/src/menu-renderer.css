@@ -1,0 +1,1632 @@
+/*
+ * ==========================================
+ * MENU RENDERER — MOTION + PRINT
+ * ==========================================
+ *
+ * Everything else is utility classes reading
+ * the --mr-* variables. Motion is calm and
+ * short; with "reduce motion" on, it stops.
+ */
+
+
+/* ------------------------------------------
+ * COLORS GLIDE WHEN THE OWNER CHANGES THEM
+ * ------------------------------------------
+ *
+ * Registered as real colors, the --mr-*
+ * variables can animate: every surface that
+ * reads them fades to the new palette at
+ * once (calm, ~0.65 s) instead of snapping.
+ */
+@property --mr-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2F4A2B;
+}
+
+@property --mr-on-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #FFFFFF;
+}
+
+@property --mr-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #B8894D;
+}
+
+@property --mr-on-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #141414;
+}
+
+@property --mr-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #F7F1E6;
+}
+
+@property --mr-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #FFFDF8;
+}
+
+@property --mr-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2A2A24;
+}
+
+@property --mr-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6B6B60;
+}
+
+@property --mr-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #DCD6CA;
+}
+
+@property --mr-primary-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #E7E5D9;
+}
+
+@property --mr-primary-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2F4A2B;
+}
+
+@property --mr-accent-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8A6532;
+}
+
+[data-mr-template] {
+  transition:
+    --mr-primary 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-on-primary 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-accent 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-on-accent 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-bg 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-surface 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-text 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-muted 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-border 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-primary-soft 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-primary-text 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    --mr-accent-text 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mr-template] {
+    transition: none;
+  }
+}
+
+@keyframes mr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mr-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes mr-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.28);
+  }
+
+  70% {
+    transform: scale(0.92);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes mr-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mr-splash-logo {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+    filter: blur(6px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.06) rotate(0deg);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mr-splash-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4%) scale(1.04);
+    visibility: hidden;
+  }
+}
+
+@keyframes mr-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.mr-rise {
+  animation: mr-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mr-fade {
+  animation: mr-fade 260ms ease-out both;
+}
+
+.mr-sheet-in {
+  animation: mr-sheet-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.mr-pop {
+  animation: mr-pop 520ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.mr-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mr-draw 900ms 120ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+.mr-splash-logo {
+  animation: mr-splash-logo 900ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.mr-splash-out {
+  animation: mr-splash-out 520ms cubic-bezier(0.6, 0, 0.4, 1) forwards;
+}
+
+/* ------------------------------------------
+ * OPENINGS (see digital/Splash.tsx)
+ * ------------------------------------------ */
+
+@property --mr-spot-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@keyframes mr-door-left {
+  to {
+    transform: translateX(-101%);
+  }
+}
+
+@keyframes mr-door-right {
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes mr-fade-away {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes mr-splash-curtain-out {
+  0%,
+  99% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    visibility: hidden;
+  }
+}
+
+@keyframes mr-plate-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-160%) rotate(-220deg) scale(0.9);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translateY(5%) rotate(8deg) scale(1);
+  }
+
+  80% {
+    transform: translateY(-2%) rotate(-3deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-plate-land {
+  0%,
+  50% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+
+  75% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mr-crumb {
+  0%,
+  55% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.6);
+  }
+}
+
+@keyframes mr-steam {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 130;
+    transform: translateY(10px);
+  }
+
+  40% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes mr-sketch-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mr-sketch-fill {
+  to {
+    fill-opacity: 1;
+    stroke-width: 0;
+  }
+}
+
+@keyframes mr-wave {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes mr-confetti {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(220deg);
+  }
+}
+
+@keyframes mr-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+
+  78% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mr-splash-zoom-out {
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+    visibility: hidden;
+  }
+}
+
+@keyframes mr-spot {
+  0% {
+    --mr-spot-x: -25%;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  60% {
+    --mr-spot-x: 85%;
+  }
+
+  100% {
+    --mr-spot-x: 50%;
+    opacity: 1;
+  }
+}
+
+@keyframes mr-spot-logo {
+  0% {
+    filter: brightness(0.12);
+    transform: scale(0.94);
+  }
+
+  70% {
+    filter: brightness(0.5);
+  }
+
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+@keyframes mr-spot-name {
+  from {
+    opacity: 0;
+    letter-spacing: 0.45em;
+  }
+
+  to {
+    opacity: 1;
+    letter-spacing: normal;
+  }
+}
+
+@keyframes mr-splash-iris-out {
+  from {
+    clip-path: circle(150% at 50% 45%);
+  }
+
+  to {
+    clip-path: circle(0% at 50% 45%);
+    visibility: hidden;
+  }
+}
+
+.mr-door-left {
+  animation: mr-door-left 760ms cubic-bezier(0.7, 0, 0.25, 1) forwards;
+}
+
+.mr-door-right {
+  animation: mr-door-right 760ms cubic-bezier(0.7, 0, 0.25, 1) forwards;
+}
+
+.mr-fade-away {
+  animation: mr-fade-away 320ms ease-in forwards;
+}
+
+.mr-splash-curtain-out {
+  animation: mr-splash-curtain-out 780ms linear forwards;
+}
+
+.mr-plate-drop {
+  animation: mr-plate-drop 820ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.mr-plate-land {
+  animation: mr-plate-land 1150ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.mr-crumb {
+  animation: mr-crumb 1300ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.mr-steam {
+  stroke-dasharray: 130;
+  animation: mr-steam 1600ms ease-out infinite both;
+}
+
+.mr-sketch {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  fill-opacity: 0;
+  animation:
+    mr-sketch-draw 1500ms 150ms cubic-bezier(0.5, 0, 0.4, 1) forwards,
+    mr-sketch-fill 600ms 1350ms ease-out forwards;
+}
+
+.mr-wave {
+  animation: mr-wave 1100ms 120ms cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+.mr-confetti {
+  animation: mr-confetti 1000ms cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+
+.mr-pop-in {
+  animation: mr-pop-in 650ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.mr-splash-zoom-out {
+  animation: mr-splash-zoom-out 450ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+.mr-spot {
+  background: radial-gradient(circle at var(--mr-spot-x) 42%, rgb(255 244 220 / 0.28) 0, rgb(255 244 220 / 0.08) 22%, transparent 40%);
+  animation: mr-spot 1500ms cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+
+.mr-spot-logo {
+  animation: mr-spot-logo 1300ms ease-out both;
+}
+
+.mr-spot-name {
+  animation: mr-spot-name 900ms 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mr-splash-iris-out {
+  animation: mr-splash-iris-out 650ms cubic-bezier(0.6, 0, 0.4, 1) forwards;
+}
+
+/* ------------------------------------------
+ * DISHES COMING INTO VIEW (owner's choice)
+ * ------------------------------------------ */
+
+@keyframes mr-in-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-in-slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--mr-slide-from, 28px));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-in-flip {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-55deg);
+    transform-origin: top center;
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    transform-origin: top center;
+  }
+}
+
+[dir="rtl"] {
+  --mr-slide-from: -28px;
+}
+
+.mr-in-rise {
+  animation: mr-rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mr-in-fade {
+  animation: mr-fade 600ms ease-out both;
+}
+
+.mr-in-zoom {
+  animation: mr-in-zoom 520ms cubic-bezier(0.2, 0.8, 0.2, 1.1) both;
+}
+
+.mr-in-slide {
+  animation: mr-in-slide 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mr-in-flip {
+  animation: mr-in-flip 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ------------------------------------------
+ * "ADDED TO YOUR ORDER"
+ * ------------------------------------------ */
+
+@keyframes mr-gulp {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+
+  25% {
+    transform: scale(1.3, 0.8) rotate(-6deg);
+  }
+
+  55% {
+    transform: scale(0.9, 1.15) rotate(4deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes mr-added-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+
+  18%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+@keyframes mr-count-bump {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.6);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes mr-shine {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+
+  to {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+
+.mr-gulp {
+  animation: mr-gulp 560ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.mr-added {
+  animation: mr-added-in 2200ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.mr-count-bump {
+  animation: mr-count-bump 480ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.mr-shine::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  animation: mr-shine 900ms ease-out;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-in-rise,
+  .mr-in-fade,
+  .mr-in-zoom,
+  .mr-in-slide,
+  .mr-in-flip,
+  .mr-gulp,
+  .mr-count-bump,
+  .mr-added {
+    animation: none !important;
+  }
+
+  .mr-shine::after {
+    display: none;
+  }
+}
+
+/*
+ * A cover photo that drifts slowly closer.
+ */
+@keyframes mr-ken-burns {
+  from {
+    transform: scale(1.12);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.mr-ken-burns {
+  animation: mr-ken-burns 9s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-ken-burns {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------
+ * BUILD YOUR ORDER (see builder/)
+ * ------------------------------------------ */
+
+@keyframes mr-layer-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-120px) rotate(-4deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(6px) rotate(1deg);
+  }
+
+  80% {
+    transform: translateY(-3px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-topping-drop {
+  0% {
+    opacity: 0;
+    scale: 1.9;
+  }
+
+  70% {
+    opacity: 1;
+    scale: 0.92;
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes mr-sauce-spread {
+  from {
+    transform: scale(0.15);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mr-cheese-melt {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 0.92;
+    filter: blur(0);
+  }
+}
+
+@keyframes mr-squash {
+  0% {
+    transform: none;
+  }
+
+  30% {
+    transform: scale(1.06, 0.9);
+  }
+
+  55% {
+    transform: scale(0.97, 1.05);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes mr-oven {
+  0% {
+    filter: none;
+  }
+
+  50% {
+    filter: brightness(1.08) saturate(1.3);
+  }
+
+  100% {
+    filter: brightness(1.04) saturate(1.2);
+  }
+}
+
+@keyframes mr-oven-glow {
+  0% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes mr-fill-up {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.mr-fill-up {
+  animation: mr-fill-up 520ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.mr-layer-drop {
+  animation: mr-layer-drop 560ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.mr-topping-drop {
+  animation: mr-topping-drop 420ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.mr-sauce-spread {
+  animation: mr-sauce-spread 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.mr-cheese-melt {
+  animation: mr-cheese-melt 600ms ease-out both;
+}
+
+.mr-squash {
+  animation: mr-squash 620ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.mr-oven {
+  animation: mr-oven 1100ms ease-in-out forwards;
+}
+
+.mr-oven-glow {
+  background: radial-gradient(circle at 50% 60%, rgb(255 140 40 / 0.45), rgb(255 80 0 / 0.15) 45%, transparent 70%);
+  animation: mr-oven-glow 1100ms ease-out forwards;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-layer-drop,
+  .mr-fill-up,
+  .mr-topping-drop,
+  .mr-sauce-spread,
+  .mr-cheese-melt,
+  .mr-squash,
+  .mr-oven,
+  .mr-oven-glow {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------
+ * MORE OPENINGS (see digital/Splash.tsx)
+ * ------------------------------------------ */
+
+@keyframes mr-i-bounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-220px) scale(0.9);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08, 0.88);
+  }
+
+  58% {
+    transform: translateY(-60px) scale(0.96, 1.05);
+  }
+
+  74% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+
+  86% {
+    transform: translateY(-14px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-i-spin {
+  0% {
+    opacity: 0;
+    transform: rotate(-540deg) scale(0.2);
+  }
+
+  70% {
+    opacity: 1;
+    transform: rotate(12deg) scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-i-flip {
+  0% {
+    opacity: 0;
+    transform: rotateY(-540deg) scale(0.7);
+  }
+
+  75% {
+    opacity: 1;
+    transform: rotateY(12deg) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-i-zoom {
+  0% {
+    opacity: 0;
+    transform: scale(3.2);
+    filter: blur(14px);
+  }
+
+  70% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-i-elastic {
+  0% {
+    opacity: 0;
+    transform: scale(0.1, 0.1);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1.35, 0.6);
+  }
+
+  50% {
+    transform: scale(0.75, 1.3);
+  }
+
+  68% {
+    transform: scale(1.12, 0.9);
+  }
+
+  84% {
+    transform: scale(0.96, 1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-i-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.6) rotate(-14deg);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scale(0.94) rotate(3deg);
+  }
+
+  55% {
+    transform: scale(1) translateX(-4px) rotate(-2deg);
+  }
+
+  65% {
+    transform: translateX(4px);
+  }
+
+  75% {
+    transform: translateX(-2px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-i-stamp-ring {
+  0%,
+  42% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes mr-i-heartbeat {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  32% {
+    transform: scale(1.14);
+  }
+
+  44% {
+    transform: scale(1);
+  }
+
+  56% {
+    transform: scale(1.12);
+  }
+
+  70%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mr-i-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-i-shine {
+  0%,
+  35% {
+    transform: translateX(0) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(400%) skewX(-20deg);
+  }
+}
+
+@keyframes mr-type-char {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mr-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mr-letter-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.4);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-neon {
+  0%,
+  8% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  14% {
+    opacity: 0.2;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  24% {
+    opacity: 0.35;
+  }
+
+  30%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes mr-i-wipe-bar {
+  from {
+    inset-inline-start: -35%;
+  }
+
+  to {
+    inset-inline-start: 105%;
+  }
+}
+
+@keyframes mr-i-wipe-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mr-i-slat {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes mr-i-orbit {
+  0% {
+    transform: rotate(0) scale(1.15);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  75% {
+    transform: rotate(540deg) scale(0.35);
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(720deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes mr-i-orbit-logo {
+  0%,
+  65% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  85% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-i-fill {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(8%);
+  }
+}
+
+@keyframes mr-i-wave {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes mr-i-ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+.mr-i-bounce {
+  animation: mr-i-bounce 1000ms cubic-bezier(0.3, 0.6, 0.4, 1) both;
+}
+
+.mr-i-spin {
+  animation: mr-i-spin 950ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.mr-i-flip {
+  animation: mr-i-flip 1100ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.mr-i-zoom {
+  animation: mr-i-zoom 900ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.mr-i-elastic {
+  animation: mr-i-elastic 1100ms cubic-bezier(0.3, 0.6, 0.4, 1) both;
+}
+
+.mr-i-stamp {
+  animation: mr-i-stamp 800ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.mr-i-stamp-ring {
+  animation: mr-i-stamp-ring 900ms ease-out both;
+}
+
+.mr-i-heartbeat {
+  animation: mr-i-heartbeat 1300ms ease-in-out both;
+}
+
+.mr-i-fade {
+  animation: mr-i-fade 600ms ease-out both;
+}
+
+.mr-i-shine {
+  animation: mr-i-shine 1300ms 300ms ease-in-out both;
+}
+
+.mr-type-char {
+  opacity: 0;
+  animation: mr-type-char 1ms forwards;
+}
+
+.mr-caret {
+  height: 1.1em;
+  animation: mr-caret 700ms step-end infinite;
+}
+
+.mr-letter-in {
+  animation: mr-letter-in 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.mr-neon {
+  animation: mr-neon 1400ms linear both;
+}
+
+.mr-i-wipe-bar {
+  animation: mr-i-wipe-bar 900ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+.mr-i-wipe-reveal {
+  animation: mr-i-wipe-reveal 900ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+[dir="rtl"] .mr-i-wipe-reveal {
+  animation-name: mr-i-wipe-reveal-rtl;
+}
+
+@keyframes mr-i-wipe-reveal-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.mr-i-slat {
+  animation: mr-i-slat 620ms cubic-bezier(0.6, 0, 0.3, 1) 150ms both;
+}
+
+.mr-i-orbit {
+  animation: mr-i-orbit 1300ms cubic-bezier(0.5, 0, 0.5, 1) both;
+}
+
+.mr-i-orbit-logo {
+  animation: mr-i-orbit-logo 1500ms ease-out both;
+}
+
+.mr-i-fill {
+  animation: mr-i-fill 1300ms cubic-bezier(0.3, 0.6, 0.3, 1) both;
+}
+
+.mr-i-wave {
+  animation: mr-i-wave 900ms linear infinite;
+}
+
+.mr-i-ripple {
+  animation: mr-i-ripple 1300ms ease-out infinite both;
+}
+
+/* ------------------------------------------
+ * MORE WAYS FOR DISHES TO APPEAR
+ * ------------------------------------------ */
+
+@keyframes mr-in-blur {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: scale(1.04);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes mr-in-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+
+  80% {
+    transform: translateY(-2px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-in-swing {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) translateY(16px);
+    transform-origin: top left;
+  }
+
+  60% {
+    opacity: 1;
+    transform: rotate(3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-in-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-in-alternate {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--mr-side, 1) * 48px));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-in-tilt {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateY(calc(var(--mr-side, 1) * 35deg)) translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mr-in-unfold {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+    transform-origin: top;
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    transform-origin: top;
+  }
+}
+
+@keyframes mr-in-rotate {
+  from {
+    opacity: 0;
+    transform: rotate(calc(var(--mr-side, 1) * -8deg)) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mr-in-blur {
+  animation: mr-in-blur 650ms ease-out both;
+}
+
+.mr-in-drop {
+  animation: mr-in-drop 620ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.mr-in-swing {
+  animation: mr-in-swing 700ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.mr-in-pop {
+  animation: mr-in-pop 520ms cubic-bezier(0.3, 0.7, 0.3, 1.2) both;
+}
+
+.mr-in-alternate {
+  animation: mr-in-alternate 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mr-in-tilt {
+  animation: mr-in-tilt 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mr-in-unfold {
+  animation: mr-in-unfold 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mr-in-rotate {
+  animation: mr-in-rotate 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-i-bounce,
+  .mr-i-spin,
+  .mr-i-flip,
+  .mr-i-zoom,
+  .mr-i-elastic,
+  .mr-i-stamp,
+  .mr-i-stamp-ring,
+  .mr-i-heartbeat,
+  .mr-i-fade,
+  .mr-i-shine,
+  .mr-letter-in,
+  .mr-neon,
+  .mr-i-wipe-bar,
+  .mr-i-wipe-reveal,
+  .mr-i-slat,
+  .mr-i-orbit,
+  .mr-i-orbit-logo,
+  .mr-i-fill,
+  .mr-i-wave,
+  .mr-i-ripple,
+  .mr-in-blur,
+  .mr-in-drop,
+  .mr-in-swing,
+  .mr-in-pop,
+  .mr-in-alternate,
+  .mr-in-tilt,
+  .mr-in-unfold,
+  .mr-in-rotate {
+    animation: none !important;
+  }
+
+  .mr-type-char {
+    opacity: 1;
+  }
+}
+
+.mr-scroll {
+  scrollbar-width: none;
+}
+
+.mr-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.mr-leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 1.5px dotted var(--mr-border);
+  transform: translateY(-0.3em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-rise,
+  .mr-fade,
+  .mr-sheet-in,
+  .mr-pop,
+  .mr-splash-logo {
+    animation: none !important;
+  }
+
+  .mr-draw {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ------------------------------------------
+ * PRINT: colors kept on paper (printing
+ * itself happens in a separate frame, see
+ * print/print-menu.ts).
+ * ------------------------------------------ */
+
+.mr-print-page {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}

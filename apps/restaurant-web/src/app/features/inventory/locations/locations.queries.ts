@@ -18,6 +18,7 @@ import {
   removeDefaultLocation,
   setDefaultLocation,
   updateLocation,
+  deleteLocation,
 } from "./locations.api";
 
 import type {
@@ -142,5 +143,18 @@ export function useCreateRelocation() {
       idempotencyKey: string;
     }) => createRelocation(body, idempotencyKey),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: stockKeys.all }),
+  });
+}
+
+export function useDeleteLocation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => deleteLocation(id),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: locationKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["inventory", "default-locations"] as const }),
+      ]),
   });
 }

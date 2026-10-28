@@ -88,6 +88,12 @@ export type { SelectProps, SelectOption } from "./components/select";
 export * from "./components/combobox";
 
 /* =========================
+   Phone input (international format)
+========================= */
+
+export * from "./components/phone-input";
+
+/* =========================
    Checkbox
 ========================= */
 
@@ -238,5 +244,8 @@ export * from "./components/meter";
 export * from "./components/choice-chip";
 
 export * from "./components/file-dropzone";
+export * from "./components/color-field";
+export * from "./components/slider";
+export * from "./components/stepper";
 
 export * from "./composites";

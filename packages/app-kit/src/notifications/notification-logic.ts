@@ -84,6 +84,30 @@ export function mapPreferences(dto: NotificationPreferencesDto): NotificationPre
   };
 }
 
+// ---------- quiet hours ----------
+/*
+ * Inside the user's quiet hours ("22:00" →
+ * "07:00" crosses midnight)? Then no pop-up
+ * and no ring; the notification is still kept.
+ */
+export function isQuietNow(quiet: NotificationPreferences["quietHours"], now: Date = new Date()): boolean {
+  if (!quiet.enabled || !quiet.from || !quiet.to) return false;
+
+  const minutes = (value: string) => {
+    const [h, m] = value.split(":").map(Number);
+
+    return h * 60 + (m || 0);
+  };
+
+  const from = minutes(quiet.from);
+  const to = minutes(quiet.to);
+  const current = now.getHours() * 60 + now.getMinutes();
+
+  if (from === to) return false;
+
+  return from < to ? current >= from && current < to : current >= from || current < to;
+}
+
 // ---------- tabs ----------
 export type NotificationTab = "all" | "unread" | "read" | "important" | "waiting";
 
@@ -281,6 +305,28 @@ export interface DetailWords {
    */
   stock: (qty: string, level: string, unit: string) => string;
   until: (when: string) => string;
+  /*
+   * 12 → "in 12 days", 0 → "today",
+   * -3 → "3 days ago" (a document or batch).
+   */
+  daysLeft: (days: number) => string;
+  /*
+   * The oldest approval has waited 30 hours.
+   */
+  waiting: (hours: number) => string;
+}
+
+/*
+ * An announcement is the one notification
+ * whose words come from a person (its author):
+ * its own title, and its text as the details.
+ */
+export function announcementText(n: Pick<AppNotification, "type" | "params">): { title: string; body: string } | null {
+  if (n.type !== "announcement.published") return null;
+
+  const title = text(n.params.title);
+
+  return title ? { title, body: text(n.params.body) ?? "" } : null;
 }
 
 /*
@@ -321,6 +367,14 @@ export function notificationDetails(n: DetailSource, locale: string, words: Deta
  * an Arabic line around).
  */
 export function notificationDetailParts(n: DetailSource, locale: string, words: DetailWords): string[] {
+  const announcement = announcementText(n);
+
+  if (announcement) {
+    const body = announcement.body.replace(/\s+/g, " ");
+
+    return body ? [body.length > 140 ? `${body.slice(0, 139)}…` : body] : [];
+  }
+
   const p = n.params;
   const parts: string[] = [];
   const entry = catalogEntry(n.type);
@@ -378,6 +432,10 @@ export function notificationDetailParts(n: DetailSource, locale: string, words: 
 
   if (voucherType) parts.push(voucherType);
 
+  const batch = text(p.batch_no);
+
+  if (batch && batch !== label) parts.push(batch);
+
   /*
    * What kind: punch in / out, cover /
    * exchange, warning / deduction / bonus, full
@@ -419,7 +477,15 @@ export function notificationDetailParts(n: DetailSource, locale: string, words: 
 
   const from = text(p.from) ?? text(p.period_from) ?? text(p.start_date);
   const to = text(p.to) ?? text(p.period_to) ?? text(p.end_date);
-  const single = text(p.date) ?? text(p.work_date) ?? text(p.shift_date) ?? text(p.entry_date) ?? text(p.expires_on) ?? text(p.ends_on);
+  const single =
+    text(p.date) ??
+    text(p.work_date) ??
+    text(p.shift_date) ??
+    text(p.entry_date) ??
+    text(p.expiry_date) ??
+    text(p.expires_on) ??
+    text(p.ends_on) ??
+    (text(p.start_date) ? null : text(p.end_date));
   const period = periodParam;
 
   // A period that has a month says it as a month, not as its first and last day.
@@ -468,6 +534,29 @@ export function notificationDetailParts(n: DetailSource, locale: string, words: 
     const whole = Math.round(minutes);
 
     parts.push(words.duration(Math.floor(whole / 60), whole % 60, (value) => number(value)));
+  }
+
+  /*
+   * How far the date is: "in 12 days",
+   * "today", "3 days ago".
+   */
+  const daysLeftValue = text(p.days_left);
+
+  if (daysLeftValue !== null && Number.isInteger(Number(daysLeftValue))) {
+    parts.push(words.daysLeft(Number(daysLeftValue)));
+  }
+
+  // A batch's quantity (stock against a reorder level is said above).
+  const batchQty = Number(text(p.qty));
+
+  if (text(p.qty) && Number.isFinite(batchQty) && !text(p.current_qty)) {
+    parts.push(`${number(batchQty)}${text(p.uom_code) ? ` ${text(p.uom_code)}` : ""}`);
+  }
+
+  const hours = Number(text(p.hours));
+
+  if (Number.isFinite(hours) && hours > 0) {
+    parts.push(words.waiting(Math.round(hours)));
   }
 
   const linesCount = Number(text(p.lines_count));

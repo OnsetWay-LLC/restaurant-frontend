@@ -5,8 +5,13 @@ import {
 } from "react";
 
 import {
+  LockKeyhole,
   SearchX,
 } from "lucide-react";
+
+import {
+  loadErrorOf,
+} from "@onsetway/app-kit";
 
 import {
   useTranslation,
@@ -62,6 +67,13 @@ export interface ListPageTemplateProps {
   status: ListStatus;
 
   onRetry?: () => void;
+
+  /*
+   * What failed (the query's error): a 403
+   * says which permission is missing instead
+   * of offering a retry that can't help.
+   */
+  error?: unknown;
 
   /*
    * Search or a filter is active: an empty
@@ -123,6 +135,7 @@ export function ListPageTemplate({
   filters,
   status,
   onRetry,
+  error,
   isFiltered = false,
   onClearFilters,
   isEmpty,
@@ -221,12 +234,24 @@ export function ListPageTemplate({
           <ListSkeleton />
         ) : status === "error" ? (
           <div className="py-8">
-            <ErrorState
-              title={t("composite.errorTitle")}
-              description={t("composite.errorDescription")}
-              retryLabel={t("composite.retry")}
-              onRetry={onRetry}
-            />
+            {loadErrorOf(error).forbidden ? (
+              <ErrorState
+                icon={<LockKeyhole aria-hidden="true" />}
+                title={t("composite.forbiddenTitle")}
+                description={
+                  loadErrorOf(error).permission
+                    ? t("composite.forbiddenNeeds", { permission: loadErrorOf(error).permission })
+                    : t("composite.forbiddenDescription")
+                }
+              />
+            ) : (
+              <ErrorState
+                title={t("composite.errorTitle")}
+                description={t("composite.errorDescription")}
+                retryLabel={t("composite.retry")}
+                onRetry={onRetry}
+              />
+            )}
           </div>
         ) : isEmpty ? (
           <div className="py-8">

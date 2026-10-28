@@ -266,6 +266,10 @@
       "save": "Guardar",
       "created": "Departamento «{{name}}» adicionado.",
       "updated": "Departamento «{{name}}» guardado."
+    },
+    "remove": {
+      "button": "Excluir departamento",
+      "description": "Só é possível excluir um departamento sem subdepartamentos nem cargos."
     }
   },
   "positions": {
@@ -348,6 +352,20 @@
       "empty": "Não há cargos para mostrar.",
       "expand": "Mostrar os cargos de {{title}}",
       "collapse": "Ocultar os cargos de {{title}}"
+    },
+    "remove": {
+      "button": "Excluir cargo",
+      "description": "Só é possível excluir um cargo sem funcionários e sem cargos subordinados.",
+      "openEmployees": "Abrir funcionários"
+    },
+    "restore": {
+      "title": "Restaurar «{{title}}»?",
+      "description": "Ele volta a ficar ativo e aparece nas listas e seletores.",
+      "confirm": "Restaurar cargo",
+      "cancel": "Cancelar",
+      "success": "«{{title}}» foi restaurado.",
+      "parentTitle": "Restaure «{{parent}}» primeiro",
+      "parentHint": "Este cargo se reporta a «{{parent}}», que está arquivado ou parado."
     }
   },
   "documents": {

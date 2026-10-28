@@ -9,6 +9,7 @@ import {
   PencilLine,
   Undo2,
   Wallet,
+  FileText,
 } from "lucide-react";
 
 import {
@@ -86,8 +87,9 @@ export function EntryTypeBadge({
       "restaurant/accounting",
     );
 
+  // A type the screen doesn't know yet (a new source of entries): a neutral icon.
   const Icon =
-    TYPE_ICON[type];
+    TYPE_ICON[type] ?? FileText;
 
   return (
     <Badge>
@@ -95,9 +97,7 @@ export function EntryTypeBadge({
         aria-hidden="true"
         className="size-3"
       />
-      {t(`entries.type.${type}`, {
-        defaultValue: type,
-      })}
+      {TYPE_ICON[type] ? t(`entries.type.${type}`) : t("entries.type.other")}
     </Badge>
   );
 }

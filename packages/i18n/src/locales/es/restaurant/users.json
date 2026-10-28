@@ -189,8 +189,9 @@
     },
     "tenantOnlyWarning": {
       "title": "La contabilidad no funciona a nivel de sucursal",
-      "description": "Este rol tiene permisos de contabilidad, que solo funciona para todo el restaurante. Asignado a sucursales, esas pantallas no se abrirán; elige «Todo el restaurante» si el usuario las necesita."
-    }
+      "description": "Este rol tiene permisos sobre datos compartidos del restaurante (contabilidad, unidades, catálogo de artículos o ajustes), que solo funcionan para todo el restaurante. Asignado en sucursales, no funcionarán para el usuario; elige «Todo el restaurante» si los necesita:"
+    },
+    "headOfficeIsBranch": "La oficina central es una sucursal más: elegirla no significa todo el restaurante."
   },
   "permissions": {
     "summary": {
@@ -263,5 +264,13 @@
     "sending": "Enviando…",
     "resent": "Nuevo enlace enviado a {{email}}",
     "oldLinkInvalid": "El enlace anterior ya no funciona."
+  },
+  "remove": {
+    "button": "Eliminar usuario",
+    "description": "Sus roles terminan y se cierra su sesión en todas partes. Si nunca inició sesión, la cuenta se elimina definitivamente; si no, queda en los registros como «Dado de baja».",
+    "success": {
+      "deleted": "Se eliminó la cuenta de {{name}}.",
+      "archived": "Se dio de baja la cuenta de {{name}}. Sigue en los registros: filtro «Dado de baja»."
+    }
   }
 }

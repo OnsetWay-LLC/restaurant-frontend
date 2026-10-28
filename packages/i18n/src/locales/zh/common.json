@@ -69,7 +69,10 @@
     "apps": "应用",
     "backToApps": "返回应用",
     "myAccount": "我的账户",
-    "notifications": "通知"
+    "notifications": "通知",
+    "forbiddenTitle": "您无权访问此页面",
+    "forbiddenDescription": "您的角色不允许此操作。请向管理员申请权限，或让其在正确的范围分配角色。",
+    "forbiddenNeeds": "缺少权限：{{permission}}。请让管理员添加；如果是共享数据，请让其将角色分配给整个餐厅。"
   },
   "theme": {
     "appearance": "外观",
@@ -102,5 +105,56 @@
   "comingSoon": {
     "title": "{{application}} 即将推出",
     "description": "此应用尚未就绪。在此期间，可在“我的账户”中打卡并查看排班。"
+  },
+  "delete": {
+    "title": "删除「{{name}}」？",
+    "description": "继续之前请确认。",
+    "outcomes": {
+      "deleted": "从未使用 → 永久删除。",
+      "archived": "有历史记录 → 归档：从列表中隐藏，旧记录中仍可见。"
+    },
+    "confirm": "删除",
+    "deleting": "正在删除…",
+    "blockedTitle": "暂时无法删除：",
+    "success": {
+      "deleted": "「{{name}}」已删除。",
+      "archived": "「{{name}}」已归档。旧记录中仍保留——打开“显示已归档”即可查看。"
+    },
+    "blockers": {
+      "assignments_other": "已分配给 {{count}} 个用户",
+      "childRoles_other": "{{count}} 个角色继承自它",
+      "childBranches_other": "下属 {{count}} 个分店",
+      "warehouses_other": "包含 {{count}} 个仓库",
+      "employees_other": "{{count}} 名在职员工",
+      "subDepartments_other": "{{count}} 个子部门",
+      "positions_other": "{{count}} 个职位",
+      "childPositions_other": "下属 {{count}} 个职位",
+      "inUse": "仍在使用中。",
+      "stock": "仍有库存。",
+      "stockQty": "仍有库存：{{qty}}。",
+      "headOffice": "总部无法删除。",
+      "systemRole": "系统角色无法修改或删除。",
+      "systemWarehouse": "系统仓库无法删除。",
+      "openTransfers": "存在未完成的调拨——请先完成或取消。",
+      "openCount": "存在未完成的盘点——请先完成。",
+      "lastOwner": "这是最后一位在职所有者——请先将所有者角色授予他人。",
+      "self": "不能删除自己的账户。"
+    }
+  },
+  "archived": {
+    "show": "显示已归档",
+    "badge": "已归档",
+    "since": "归档于 {{date}}",
+    "notConnected": "尚未连接",
+    "restore": "恢复",
+    "on": "归档于 {{date}}"
+  },
+  "phone": {
+    "country": "国家区号",
+    "noCountry": "没有匹配的国家",
+    "placeholder": "79 123 4567",
+    "hint": "请带国家区号，例如 +962 79 123 4567。",
+    "invalid": "请输入带区号的号码：+ 加 7–15 位数字。",
+    "legacy": "以旧格式保存。保存时将改为国际格式。"
   }
 }

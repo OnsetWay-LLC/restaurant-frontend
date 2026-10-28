@@ -3,6 +3,7 @@ export * from "./notification-catalog";
 export * from "./notification-logic";
 export * from "./notifications.api";
 export * from "./notifications.queries";
+export * from "./notifications.stream";
 export * from "./components/notification-ui";
 export * from "./components/notification-viewer";
 export * from "./components/NotificationList";

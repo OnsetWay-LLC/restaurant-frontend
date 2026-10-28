@@ -36,6 +36,7 @@ import {
 
 import {
   formatDateTime,
+  i18n,
   useTranslation,
 } from "@onsetway/i18n";
 
@@ -46,6 +47,7 @@ import {
 } from "@onsetway/ui";
 
 import {
+  useCanForBranch,
   useHeadOfficeCan,
 } from "../../../lib/use-head-office-can";
 
@@ -99,6 +101,8 @@ import {
 import {
   isOverdue,
   transferActions,
+  transferNextStep,
+  type TransferNextStep,
 } from "./transfer-logic";
 
 import {
@@ -196,10 +200,20 @@ export function TransferDetailPage() {
       useCan(TRF.recall),
     receive:
       useCan(TRF.receive),
+    /*
+     * After-test §D11: the destination
+     * branch only (else 403 SCOPE_OUT_OF_BOUNDS).
+     */
     returnStock:
-      useCan(TRF.returnInTransit),
+      useCanForBranch(
+        TRF.returnInTransit,
+        transfer?.destinationBranchId,
+      ),
     writeOff:
-      useCan(TRF.classifyVariance),
+      useCanForBranch(
+        TRF.classifyVariance,
+        transfer?.destinationBranchId,
+      ),
     finalize:
       useCan(TRF.finalize),
     reverse:
@@ -485,6 +499,17 @@ export function TransferDetailPage() {
                 transfer={transfer}
                 locale={lookups.locale}
               />
+              {actions && (
+                <NextStepBanner
+                  transfer={transfer}
+                  step={transferNextStep(
+                    transfer,
+                    actions,
+                  )}
+                  qtyWithUnit={lookups.qtyWithUnit}
+                  onOpen={setPanel}
+                />
+              )}
               {ownPending && (
                 <InfoBanner
                   tone="neutral"
@@ -623,6 +648,164 @@ export function TransferDetailPage() {
           />
         )}
     </>
+  );
+}
+
+/*
+ * ==========================================
+ * NEXT STEP
+ * ==========================================
+ *
+ * After a receipt with a rejection the
+ * transfer stays "in transit" until the
+ * rejected stock is returned or written off:
+ * say so, with the buttons (or who can).
+ * "Received": close it.
+ */
+function NextStepBanner({
+  transfer,
+  step,
+  qtyWithUnit,
+  onOpen,
+}: {
+  transfer: Transfer;
+  step: TransferNextStep | null;
+  qtyWithUnit: (qty: string, unitId: string) => string;
+  onOpen: (panel: "return" | "writeOff" | "finalize") => void;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  if (!step) {
+    return null;
+  }
+
+  if (step.kind === "finalize") {
+    return (
+      <InfoBanner
+        tone="info"
+        icon={<CircleCheck />}
+        title={t("transfers.nextStep.finalizeTitle")}
+        description={
+          step.canFinalize
+            ? t("transfers.nextStep.finalizeBody")
+            : t("transfers.nextStep.finalizeNoPermission", {
+                warehouse: transfer.destinationWarehouseName,
+              })
+        }
+        action={
+          step.canFinalize ? (
+            <Button
+              size="sm"
+              onClick={() =>
+                onOpen("finalize")
+              }
+            >
+              <CircleCheck
+                aria-hidden="true"
+                className="size-4"
+              />
+              {t("transfers.actions.finalize.button")}
+            </Button>
+          ) : undefined
+        }
+      />
+    );
+  }
+
+  const items =
+    new Intl.ListFormat(
+      i18n.resolvedLanguage ?? "en",
+      { type: "conjunction" },
+    ).format(
+    step.lines
+      .map((line) => {
+        const what =
+          t("transfers.nextStep.item", {
+            qty: qtyWithUnit(
+              line.qty,
+              line.baseUomId,
+            ),
+            item: line.itemName,
+          });
+
+        return line.reason
+          ? t("transfers.nextStep.itemWithReason", {
+              item: what,
+              reason: t(
+                `transfers.rejectionReasons.${line.reason}`,
+              ),
+            })
+          : what;
+      }),
+    );
+
+  const canAct =
+    step.canReturn ||
+    step.canWriteOff;
+
+  return (
+    <InfoBanner
+      tone="warning"
+      icon={<PackageX />}
+      title={t("transfers.nextStep.resolveTitle")}
+      description={
+        <span className="block space-y-1.5">
+          <span className="block">
+            {t("transfers.nextStep.resolveBody", {
+              items,
+              source: transfer.sourceWarehouseName,
+            })}
+          </span>
+          <span className="block type-caption text-fg-secondary">
+            {canAct
+              ? t("transfers.nextStep.resolveTip")
+              : t("transfers.nextStep.resolveNoPermission", {
+                  warehouse: transfer.destinationWarehouseName,
+                })}
+          </span>
+        </span>
+      }
+      action={
+        canAct ? (
+          <span className="flex flex-wrap gap-2">
+            {step.canReturn && (
+              <Button
+                size="sm"
+                onClick={() =>
+                  onOpen("return")
+                }
+              >
+                <ArchiveRestore
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                {t("transfers.return.button")}
+              </Button>
+            )}
+            {step.canWriteOff && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  onOpen("writeOff")
+                }
+              >
+                <PackageX
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                {t("transfers.writeOff.button")}
+              </Button>
+            )}
+          </span>
+        ) : undefined
+      }
+    />
   );
 }
 

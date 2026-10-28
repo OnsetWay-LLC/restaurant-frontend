@@ -9,6 +9,7 @@ import {
   listBranches,
   listMyBranches,
   updateBranch,
+  deleteBranch,
 } from "./branches.api";
 
 import type {
@@ -58,5 +59,17 @@ export function useUpdateBranch(branchId: string) {
   return useMutation({
     mutationFn: (body: UpdateBranchRequestDto) => updateBranch(branchId, body),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: branchesKeys.all }),
+  });
+}
+
+export function useDeleteBranch() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => deleteBranch(id),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: branchesKeys.all }),
+      ]),
   });
 }

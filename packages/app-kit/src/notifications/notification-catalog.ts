@@ -141,6 +141,13 @@ const restaurantItem = (list: string) => (n: AppNotification) => {
  */
 const restaurantPage = (path: string) => (n: AppNotification) => withQuery(`${RESTAURANT}/${path}`, { branch: n.branch?.id });
 
+/*
+ * HR alerts on the documents or contracts tab,
+ * for the branch.
+ */
+const hrAlerts = (tab: "documents" | "contracts") => (n: AppNotification) =>
+  withQuery(`${RESTAURANT}/hr/alerts`, { tab: tab === "contracts" ? "contracts" : null, branch: n.branch?.id });
+
 const account = (path = "", query: Record<string, string> = {}) => () => withQuery(`${ACCOUNT}${path ? `/${path}` : ""}`, query);
 
 const center = (query: Record<string, string> = {}) => () => withQuery(NOTIFICATIONS_HREF, query);
@@ -227,9 +234,17 @@ export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   "attendance.monthly_sheet_ready": e("attendance", "sheet", "info", (n) => withQuery(`${ACCOUNT}/attendance`, { view: "monthly", period: param(n, "period") })),
   "attendance.shift_changed": e("attendance", "shift", "info", account("schedule")),
   "attendance.shift_assigned": e("attendance", "shift", "info", account("schedule"), true),
-  "attendance.shift_starting": e("attendance", "shift", "warning", account()),
-  "attendance.missing_checkout": e("attendance", "attendance", "warning", account("attendance")),
-  "attendance.absent_today": e("attendance", "absence", "warning", restaurantList("attendance/daily")),
+  // To the employee: the shift and the punch are theirs.
+  "attendance.shift_starting": e("attendance", "shift", "warning", account(), false, { self: true }),
+  "attendance.missing_checkout": e("attendance", "attendance", "warning", account("attendance"), false, { self: true }),
+  // To the branch manager, grouped per branch and day: that day's attendance.
+  "attendance.absent_today": e(
+    "attendance",
+    "absence",
+    "warning",
+    (n) => withQuery(`${RESTAURANT}/attendance/daily`, { branch: n.branch?.id, from: param(n, "date"), to: param(n, "date") }),
+    true,
+  ),
 
   // ---------- approvals (N-2 / N-3) ----------
   "short_leave.pending": e("approvals", "shortLeave", "warning", (n) => restaurantList("attendance/short-leaves", { status: stageStatus(n) })(n), true),
@@ -247,14 +262,14 @@ export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   "inventory.count_pending": e("approvals", "count", "warning", restaurantItem("inventory/counts"), true),
   "inventory.voucher_pending": e("approvals", "voucher", "warning", restaurantItem("inventory/vouchers"), true),
   "transfer.pending_approval": e("approvals", "transfer", "warning", restaurantItem("inventory/transfers"), true),
-  "approvals.overdue_digest": e("approvals", "digest", "warning", center({ tab: "waiting" })),
+  "approvals.overdue_digest": e("approvals", "digest", "warning", center({ tab: "waiting" }), false, { countParam: "count" }),
 
   // ---------- documents & HR (N-2 / N-5) ----------
-  "documents.my_expiring": e("documents", "document", "warning", account()),
-  "documents.expiring": e("documents", "document", "warning", restaurantList("hr/alerts"), true),
-  "documents.expired": e("documents", "document", "danger", restaurantList("hr/alerts"), true),
-  "documents.contract_ending": e("documents", "contract", "warning", restaurantList("hr/alerts"), true),
-  "hr.probation_ending": e("documents", "contract", "warning", restaurantList("hr/alerts"), true),
+  "documents.my_expiring": e("documents", "document", "warning", account(), false, { self: true }),
+  "documents.expiring": e("documents", "document", "warning", hrAlerts("documents"), true),
+  "documents.expired": e("documents", "document", "danger", hrAlerts("documents"), true),
+  "documents.contract_ending": e("documents", "contract", "warning", hrAlerts("contracts"), true),
+  "hr.probation_ending": e("documents", "contract", "warning", hrAlerts("contracts"), true),
   "hr.user_not_linked": e("documents", "user", "info", restaurantItem("hr/employees")),
 
   // ---------- inventory & transfers (N-3) ----------

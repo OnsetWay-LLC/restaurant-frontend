@@ -82,7 +82,12 @@ export function StatusBadge({
   icon,
   className,
 }: StatusBadgeProps) {
-  const tone = TONE[status];
+  /*
+   * A tone the caller didn't map (e.g. a new
+   * status from the server) reads as neutral
+   * instead of breaking the page.
+   */
+  const tone = TONE[status] ?? TONE.inactive;
 
   return (
     <span

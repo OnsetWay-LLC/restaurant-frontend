@@ -69,7 +69,10 @@
     "apps": "Apps",
     "backToApps": "Zurück zu den Apps",
     "myAccount": "Mein Konto",
-    "notifications": "Benachrichtigungen"
+    "notifications": "Benachrichtigungen",
+    "forbiddenTitle": "Kein Zugriff auf diese Seite",
+    "forbiddenDescription": "Ihre Rolle erlaubt das nicht. Bitten Sie Ihren Administrator um die Berechtigung oder darum, die Rolle auf der richtigen Ebene zu vergeben.",
+    "forbiddenNeeds": "Fehlende Berechtigung: {{permission}}. Bitten Sie Ihren Administrator, sie hinzuzufügen – oder die Rolle für das gesamte Restaurant zu vergeben, wenn es um gemeinsame Daten geht."
   },
   "theme": {
     "appearance": "Erscheinungsbild",
@@ -102,5 +105,64 @@
   "comingSoon": {
     "title": "{{application}} kommt bald",
     "description": "Diese App ist noch nicht fertig. Bis dahin kannst du in „Mein Konto“ stempeln und deinen Dienstplan sehen."
+  },
+  "delete": {
+    "title": "«{{name}}» löschen?",
+    "description": "Bitte prüfen, bevor Sie fortfahren.",
+    "outcomes": {
+      "deleted": "Nie verwendet → endgültig gelöscht.",
+      "archived": "Mit Verlauf → archiviert: aus Listen ausgeblendet, in alten Einträgen weiter sichtbar."
+    },
+    "confirm": "Löschen",
+    "deleting": "Wird gelöscht…",
+    "blockedTitle": "Kann noch nicht gelöscht werden:",
+    "success": {
+      "deleted": "«{{name}}» wurde gelöscht.",
+      "archived": "«{{name}}» wurde archiviert. Es bleibt in alten Einträgen — mit „Archivierte anzeigen“ sichtbar."
+    },
+    "blockers": {
+      "assignments_one": "1 Benutzer zugewiesen",
+      "assignments_other": "{{count}} Benutzern zugewiesen",
+      "childRoles_one": "1 Rolle erbt davon",
+      "childRoles_other": "{{count}} Rollen erben davon",
+      "childBranches_one": "1 Filiale darunter",
+      "childBranches_other": "{{count}} Filialen darunter",
+      "warehouses_one": "1 Lager darin",
+      "warehouses_other": "{{count}} Lager darin",
+      "employees_one": "1 aktiver Mitarbeiter",
+      "employees_other": "{{count}} aktive Mitarbeiter",
+      "subDepartments_one": "1 Unterabteilung",
+      "subDepartments_other": "{{count}} Unterabteilungen",
+      "positions_one": "1 Stellenbezeichnung",
+      "positions_other": "{{count}} Stellenbezeichnungen",
+      "childPositions_one": "1 Stelle darunter",
+      "childPositions_other": "{{count}} Stellen darunter",
+      "inUse": "Wird noch verwendet.",
+      "stock": "Es ist noch Bestand vorhanden.",
+      "stockQty": "Es ist noch Bestand vorhanden: {{qty}}.",
+      "headOffice": "Die Zentrale kann nicht gelöscht werden.",
+      "systemRole": "Systemrollen können nicht geändert oder gelöscht werden.",
+      "systemWarehouse": "Systemlager können nicht gelöscht werden.",
+      "openTransfers": "Es gibt offene Umlagerungen — zuerst abschließen oder stornieren.",
+      "openCount": "Es gibt eine offene Inventur — zuerst abschließen.",
+      "lastOwner": "Das ist der letzte aktive Inhaber — zuerst jemand anderem die Inhaberrolle geben.",
+      "self": "Sie können Ihr eigenes Konto nicht löschen."
+    }
+  },
+  "archived": {
+    "show": "Archivierte anzeigen",
+    "badge": "Archiviert",
+    "since": "Archiviert {{date}}",
+    "notConnected": "noch nicht verbunden",
+    "restore": "Wiederherstellen",
+    "on": "Archiviert am {{date}}"
+  },
+  "phone": {
+    "country": "Ländervorwahl",
+    "noCountry": "Kein passendes Land",
+    "placeholder": "79 123 4567",
+    "hint": "Mit Ländervorwahl, z. B. +962 79 123 4567.",
+    "invalid": "Nummer mit Ländervorwahl eingeben: + und 7–15 Ziffern.",
+    "legacy": "Im alten Format gespeichert. Beim Speichern wird das internationale Format verwendet."
   }
 }

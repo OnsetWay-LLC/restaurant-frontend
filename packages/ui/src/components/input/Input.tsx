@@ -1,5 +1,6 @@
 import type {
   ComponentPropsWithRef,
+  ReactNode,
 } from "react";
 
 import {
@@ -23,6 +24,14 @@ export type InputProps =
   >
   & {
     isInvalid?: boolean;
+
+    /*
+     * A small icon inside the field, at the
+     * start (mail, globe…). The field itself
+     * stays the element that gets the id, so a
+     * FormField label still points at it.
+     */
+    startIcon?: ReactNode;
   };
 
 export function Input({
@@ -30,10 +39,11 @@ export function Input({
   size,
   isInvalid = false,
   type = "text",
+  startIcon,
   ref,
   ...props
 }: InputProps) {
-  return (
+  const field = (
     <input
       ref={ref}
       type={type}
@@ -47,9 +57,37 @@ export function Input({
             isInvalid,
         }),
 
+        startIcon && "ps-9",
+
         className,
       )}
       {...props}
     />
+  );
+
+  if (!startIcon) {
+    return field;
+  }
+
+  return (
+    <div className="relative">
+      <span
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute
+          start-3
+          top-1/2
+          flex
+          -translate-y-1/2
+          text-fg-muted
+          [&>svg]:size-4
+        "
+      >
+        {startIcon}
+      </span>
+
+      {field}
+    </div>
   );
 }

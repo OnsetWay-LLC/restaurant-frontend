@@ -11,6 +11,15 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  isKnown,
+  styleOf,
+} from "../../../../lib/style-of";
+
+import {
+  UNKNOWN_STYLE,
+} from "../../components/inventory-style";
+
+import {
   StatusBadge,
   type StatusBadgeStatus,
 } from "@onsetway/ui";
@@ -54,8 +63,9 @@ export function CountStatusBadge({
       "restaurant/inventory",
     );
 
+  // A status the screen doesn't know yet: calm grey, never a crash.
   const style =
-    STATUS_STYLE[status];
+    styleOf(STATUS_STYLE, status, UNKNOWN_STYLE);
 
   const Icon =
     style.icon;
@@ -65,7 +75,7 @@ export function CountStatusBadge({
       status={style.status}
       icon={<Icon />}
     >
-      {t(`counts.status.${status}`)}
+      {isKnown(STATUS_STYLE, status) ? t(`counts.status.${status}`) : t("unknown.status")}
     </StatusBadge>
   );
 }

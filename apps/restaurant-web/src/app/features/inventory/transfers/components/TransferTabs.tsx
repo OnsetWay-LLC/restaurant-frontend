@@ -179,7 +179,17 @@ function QtyStrip({
     { key: "rejected", value: line.rejectedQty, tone: "text-danger" },
     { key: "returned", value: line.returnedQty, tone: "text-fg-secondary" },
     { key: "writtenOff", value: line.writtenOffQty, tone: "text-danger" },
-    { key: "inTransit", value: line.inTransitQty, tone: "text-warning" },
+    /*
+     * Rejected on receipt and still waiting
+     * to be returned or written off — said
+     * apart from what is really on the road.
+     */
+    { key: "pendingRejected", value: line.rejectedPendingQty, tone: "text-danger" },
+    {
+      key: "inTransit",
+      value: String(Math.max(Number(line.inTransitQty) - Number(line.rejectedPendingQty || 0), 0)),
+      tone: "text-warning",
+    },
   ].filter(
     (part) =>
       Number(part.value) > 0,

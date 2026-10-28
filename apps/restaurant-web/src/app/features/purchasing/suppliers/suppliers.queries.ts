@@ -10,6 +10,7 @@ import {
   getSupplier,
   listSuppliers,
   updateSupplier,
+  deleteSupplier,
 } from "./suppliers.api";
 
 import type {
@@ -72,5 +73,18 @@ export function useUpdateSupplier(supplierId: string) {
 
       return queryClient.invalidateQueries({ queryKey: supplierKeys.all });
     },
+  });
+}
+
+export function useDeleteSupplier() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => deleteSupplier(id),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: supplierKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["inventory", "supply-links"] as const }),
+      ]),
   });
 }

@@ -11,8 +11,6 @@ import {
   WAREHOUSE_TYPES,
   type CreateWarehouseRequestDto,
   type StorageKind,
-  type SupplyLink,
-  type SupplyLinkDto,
   type UpdateWarehouseRequestDto,
   type Warehouse,
   type WarehouseDto,
@@ -36,6 +34,7 @@ export function mapWarehouse(dto: WarehouseDto): Warehouse {
     updatedAt: dto.updated_at,
     storageKind: dto.storage_kind ?? "general",
     isSystem: Boolean(dto.is_system),
+    archivedAt: dto.archived_at ?? null,
   };
 }
 
@@ -64,17 +63,6 @@ export function pickableStorageKind(kind: string | null | undefined): StorageKin
   return (STORAGE_KINDS as readonly string[]).includes(kind ?? "")
     ? (kind as StorageKind)
     : "general";
-}
-
-export function mapSupplyLink(dto: SupplyLinkDto): SupplyLink {
-  return {
-    id: dto.id,
-    sourceWarehouseId: dto.source_warehouse_id,
-    targetWarehouseId: dto.target_warehouse_id,
-    priority: dto.priority,
-    isActive: dto.is_active,
-    createdAt: dto.created_at,
-  };
 }
 
 /*
@@ -268,70 +256,3 @@ export const freezeSchema = z.object({
 });
 
 export type FreezeFormValues = z.infer<typeof freezeSchema>;
-
-/*
- * ==========================================
- * SUPPLY LINKS
- * ==========================================
- *
- * Checked before sending (the server checks
- * again — §9 Business validations):
- * - not the same warehouse
- * - never child → parent
- * - no duplicate source → target
- */
-export type SupplyLinkProblem = "self" | "direction" | "duplicate";
-
-export function supplyLinkProblem(
-  source: Pick<Warehouse, "id" | "type"> | undefined,
-  target: Pick<Warehouse, "id" | "type"> | undefined,
-  links: readonly SupplyLink[],
-): SupplyLinkProblem | null {
-  if (!source || !target) {
-    return null;
-  }
-
-  if (source.id === target.id) {
-    return "self";
-  }
-
-  if (source.type === "child" && target.type === "parent") {
-    return "direction";
-  }
-
-  if (
-    links.some(
-      (link) => link.sourceWarehouseId === source.id && link.targetWarehouseId === target.id,
-    )
-  ) {
-    return "duplicate";
-  }
-
-  return null;
-}
-
-/*
- * Links where this warehouse is the source
- * ("supplies") or the target ("supplied by"),
- * highest priority (1) first.
- */
-export function linksOf(links: readonly SupplyLink[], warehouseId: string) {
-  const byPriority = (a: SupplyLink, b: SupplyLink) => a.priority - b.priority;
-
-  return {
-    supplies: links.filter((link) => link.sourceWarehouseId === warehouseId).sort(byPriority),
-    suppliedBy: links.filter((link) => link.targetWarehouseId === warehouseId).sort(byPriority),
-  };
-}
-
-export const supplyLinkSchema = z.object({
-  direction: z.enum(["supplies", "suppliedBy"]),
-  otherWarehouseId: z.string().min(1, "links.form.errors.warehouseRequired"),
-  priority: z
-    .number({ message: "links.form.errors.priority" })
-    .int("links.form.errors.priority")
-    .min(1, "links.form.errors.priority")
-    .max(99, "links.form.errors.priority"),
-});
-
-export type SupplyLinkFormValues = z.infer<typeof supplyLinkSchema>;

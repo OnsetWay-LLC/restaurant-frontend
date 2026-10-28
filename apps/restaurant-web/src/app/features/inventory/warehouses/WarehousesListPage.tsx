@@ -4,12 +4,14 @@ import {
 } from "react";
 
 import {
+  Archive,
   Building2,
   CheckCircle2,
   MapPin,
   Plus,
   Snowflake,
   Warehouse as WarehouseIcon,
+  Package,
 } from "lucide-react";
 
 import {
@@ -22,12 +24,15 @@ import {
 } from "@onsetway/access-control";
 
 import {
+  formatDate,
   formatRelativeTime,
   i18n,
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
+  ArchivedToggle,
+  Badge,
   Button,
   DataTable,
   IconTile,
@@ -80,6 +85,7 @@ import {
 } from "./warehouse-logic";
 
 import {
+  useArchivedWarehouses,
   useWarehouses,
 } from "./warehouses.queries";
 
@@ -105,6 +111,9 @@ import {
  * - search / status in the URL (the list is
  *   small: filtered in the browser)
  * - ⋯: open, edit, freeze / unfreeze
+ * - "Show archived" (archive contract):
+ *   ?status=archived, added dimmed after the
+ *   live ones; ⋯ Restore brings one back
  * - "New warehouse" (inv.warehouse.create)
  */
 export function WarehousesListPage() {
@@ -115,11 +124,32 @@ export function WarehousesListPage() {
       "restaurant/inventory",
     );
 
+  const {
+    t: tCommon,
+  } =
+    useTranslation(
+      "common",
+    );
+
   const navigate =
     useNavigate();
 
   const query =
     useWarehouses();
+
+  const list =
+    useListUrlState([
+      "status",
+      "archived",
+    ]);
+
+  const showArchived =
+    list.filters.archived === "1";
+
+  const archivedQuery =
+    useArchivedWarehouses(
+      showArchived,
+    );
 
   const {
     branchName,
@@ -128,11 +158,6 @@ export function WarehousesListPage() {
     useInventoryLookups({
       withItems: false,
     });
-
-  const list =
-    useListUrlState([
-      "status",
-    ]);
 
   const statusFilter =
     WAREHOUSE_STATUSES.includes(
@@ -158,10 +183,15 @@ export function WarehousesListPage() {
       warehouses,
     );
 
+  /*
+   * Archived ones come after the live ones
+   * (search applies; the status tabs are for
+   * live warehouses).
+   */
   const rows =
     useMemo(
-      () =>
-        sortWarehouses(
+      () => [
+        ...sortWarehouses(
           filterWarehouses(
             warehouses,
             {
@@ -175,7 +205,22 @@ export function WarehousesListPage() {
           branchName,
           locale,
         ),
-      [warehouses, list.search, statusFilter, branchName, locale],
+        ...(showArchived
+          ? sortWarehouses(
+              filterWarehouses(
+                archivedQuery.data ?? [],
+                {
+                  search:
+                    list.search,
+                },
+                branchName,
+              ),
+              branchName,
+              locale,
+            )
+          : []),
+      ],
+      [warehouses, archivedQuery.data, showArchived, list.search, statusFilter, branchName, locale],
     );
 
   const counts =
@@ -244,7 +289,9 @@ export function WarehousesListPage() {
             "warehouses.columns.status",
           ),
           cell: ({ row }) =>
-            row.original.isSystem ? (
+            row.original.archivedAt ? (
+              <ArchivedBadge />
+            ) : row.original.isSystem ? (
               <SystemWarehouseBadge />
             ) : (
               <WarehouseStatusBadge
@@ -375,6 +422,7 @@ export function WarehousesListPage() {
             ),
           }}
           filters={
+            <div className="flex w-full flex-col gap-3 lg:w-auto lg:flex-row lg:items-center">
             <div className="w-full lg:w-96 lg:shrink-0">
               <SegmentedControl
                 aria-label={t(
@@ -414,6 +462,26 @@ export function WarehousesListPage() {
                 )}
               />
             </div>
+            <ArchivedToggle
+              checked={showArchived}
+              onCheckedChange={(checked) =>
+                list.setFilter(
+                  "archived",
+                  checked
+                    ? "1"
+                    : null,
+                )
+              }
+              label={tCommon("archived.show")}
+              hint={
+                showArchived &&
+                archivedQuery.data
+                  ? `(${archivedQuery.data.length})`
+                  : undefined
+              }
+              className="shrink-0"
+            />
+            </div>
           }
           status={
             query.isPending
@@ -422,6 +490,7 @@ export function WarehousesListPage() {
                 ? "error"
                 : "ready"
           }
+          error={query.error}
           onRetry={() => {
             void query.refetch();
           }}
@@ -431,7 +500,8 @@ export function WarehousesListPage() {
             ) ||
             Boolean(
               statusFilter,
-            )
+            ) ||
+            showArchived
           }
           onClearFilters={
             list.clearAll
@@ -458,7 +528,8 @@ export function WarehousesListPage() {
         >
           <div
             aria-busy={
-              query.isFetching
+              query.isFetching ||
+              archivedQuery.isFetching
             }
           >
             {/* Desktop: table */}
@@ -499,7 +570,9 @@ export function WarehousesListPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 ps-12">
-                      {warehouse.isSystem ? (
+                      {warehouse.archivedAt ? (
+                        <ArchivedBadge />
+                      ) : warehouse.isSystem ? (
                         <SystemWarehouseBadge />
                       ) : (
                         <WarehouseStatusBadge
@@ -562,24 +635,41 @@ function WarehouseNameCell({
       "restaurant/inventory",
     );
 
+  const {
+    t: tCommon,
+  } =
+    useTranslation(
+      "common",
+    );
+
   /*
    * System warehouses: their kind's icon
    * (truck, bin).
    */
   const Icon =
     warehouse.isSystem
-      ? STORAGE_KIND_ICON[warehouse.storageKind]
-      : WAREHOUSE_TYPE_ICON[warehouse.type];
+      ? (STORAGE_KIND_ICON[warehouse.storageKind] ?? Package)
+      : (WAREHOUSE_TYPE_ICON[warehouse.type] ?? Package);
+
+  const archived =
+    Boolean(warehouse.archivedAt);
 
   const frozen =
+    !archived &&
     warehouse.status ===
     "frozen";
 
   return (
-    <div className="flex min-w-0 items-center gap-3">
+    <div
+      className={`flex min-w-0 items-center gap-3 ${
+        archived ? "opacity-75" : ""
+      }`}
+    >
       <IconTile
         icon={
-          frozen ? (
+          archived ? (
+            <Archive />
+          ) : frozen ? (
             <Snowflake />
           ) : warehouse.type === "parent" &&
             !warehouse.isSystem ? (
@@ -591,7 +681,9 @@ function WarehouseNameCell({
         size="md"
         shape="circle"
         className={
-          frozen
+          archived
+            ? "bg-surface-muted text-fg-muted ring-border"
+            : frozen
             ? "bg-info/10 text-info ring-info/25"
             : warehouse.isSystem
               ? "bg-surface-muted text-fg-muted ring-border"
@@ -618,7 +710,18 @@ function WarehouseNameCell({
           {warehouse.name}
         </Link>
 
-        {!frozen && (
+        {warehouse.archivedAt && (
+          <p className="truncate type-caption text-fg-muted">
+            {tCommon("archived.on", {
+              date: formatDate(
+                warehouse.archivedAt,
+                locale,
+              ),
+            })}
+          </p>
+        )}
+
+        {!frozen && !archived && (
           <StorageKindLabel
             kind={warehouse.storageKind}
             className="mt-0.5"
@@ -645,5 +748,24 @@ function WarehouseNameCell({
         )}
       </div>
     </div>
+  );
+}
+
+function ArchivedBadge() {
+  const {
+    t,
+  } =
+    useTranslation(
+      "common",
+    );
+
+  return (
+    <Badge variant="neutral">
+      <Archive
+        aria-hidden="true"
+        className="size-3"
+      />
+      {t("archived.badge")}
+    </Badge>
   );
 }

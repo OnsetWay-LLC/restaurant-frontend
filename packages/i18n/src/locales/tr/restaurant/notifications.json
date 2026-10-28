@@ -1,0 +1,170 @@
+{
+  "settings": {
+    "title": "Bildirim ayarları",
+    "description": "Hatırlatmaların ne zaman gideceği ve bildirimlerin ne kadar saklanacağı.",
+    "scheduler": {
+      "title": "Otomatik hatırlatmalar",
+      "on": "Açık: sistem hatırlatmaları aşağıdaki zamanlarda kendisi gönderir.",
+      "off": "Kapalı: hiçbir hatırlatma gönderilmez.",
+      "offTitle": "Tüm otomatik hatırlatmalar kapalı",
+      "offDescription": "Vardiya, belge, parti ve onay hatırlatmaları durur. Talep ve kararlarla ilgili bildirimler gelmeye devam eder."
+    },
+    "runHour": {
+      "label": "Günlük çalışma saati",
+      "hint": "Günlük hatırlatmalar (belgeler, sözleşmeler, partiler, dönemler, onay özeti) restoran saatiyle bu saatte gönderilir."
+    },
+    "groups": {
+      "attendance": {
+        "title": "Devam",
+        "description": "Vardiya ve giriş-çıkış kayıtlarıyla ilgili hatırlatmalar."
+      },
+      "documents": {
+        "title": "Belgeler ve sözleşmeler",
+        "description": "İK'nın süresi dolacak şeyleri ne kadar önceden öğreneceği."
+      },
+      "work": {
+        "title": "Muhasebe ve onaylar",
+        "description": "Kapanacak dönemler ve bekleyen talepler."
+      },
+      "retention": {
+        "title": "Saklama",
+        "description": "Daha eski bildirimler bu süreden sonra silinir."
+      }
+    },
+    "fields": {
+      "shift_reminder_minutes": "Çalışana vardiyadan önce hatırlat",
+      "absent_after_minutes": "Kimse giriş yapmadıysa yöneticiye şu süre sonra bildir",
+      "missing_checkout_minutes": "Vardiya bitiminden sonra eksik çıkışı hatırlat",
+      "document_expiry_days": "Belgenin süresi dolmadan önce",
+      "contract_ending_days": "Sözleşme bitmeden önce",
+      "probation_ending_days": "Deneme süresi bitmeden önce",
+      "period_closing_days": "Mali dönem kapanmadan önce",
+      "overdue_approval_hours": "Şu süreden uzun bekleyen onayları hatırlat",
+      "retention_read_days": "Okunan bildirimleri şu süre sonra sil",
+      "retention_all_days": "Tüm bildirimleri şu süre sonra sil",
+      "daily_run_hour": "Günlük çalışma saati"
+    },
+    "units": {
+      "minutes": "dakika",
+      "hours": "saat",
+      "days": "gün"
+    },
+    "range": "{{min}} ile {{max}} {{unit}} arası",
+    "zeroOff": "0 kapatır",
+    "isOff": "Kapalı",
+    "batches": {
+      "title": "Parti son kullanma hatırlatmaları stok ayarlarına bağlıdır.",
+      "link": "Stok ayarlarını aç"
+    },
+    "errors": {
+      "whole": "Tam sayı girin.",
+      "range": "İzin verilen aralıkta bir sayı girin.",
+      "retention": "En az okunan bildirimlerin süresi kadar olmalıdır."
+    },
+    "saved": "Bildirim ayarları kaydedildi",
+    "discard": "Değişiklikleri at",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "updatedAt": "Son değişiklik {{when}}",
+    "neverUpdated": "Varsayılan ayarlar kullanılıyor"
+  },
+  "jobs": {
+    "title": "Zamanlanmış görevler",
+    "description": "Kendiliğinden çalışanlar, en son ne zaman çalıştıkları ve sonucu. “Şimdi çalıştır” aynı hatırlatmayı asla iki kez göndermez.",
+    "empty": "Henüz görev yok.",
+    "names": {
+      "shift_starting": "Vardiya başlamak üzere",
+      "absent_today": "Bugün gelmeyenler",
+      "missing_checkout": "Unutulan çıkış kaydı",
+      "documents_expiry": "Süresi dolacak belgeler",
+      "contracts_ending": "Biten sözleşmeler ve deneme süreleri",
+      "batches_expiry": "Süresi dolacak partiler",
+      "period_closing": "Dönem kapanışı",
+      "overdue_digest": "Bekleyen onaylar özeti",
+      "retention": "Eski bildirimlerin silinmesi"
+    },
+    "unknown": "Diğer görev",
+    "frequency": {
+      "minute": "Her dakika",
+      "daily": "Her gün"
+    },
+    "status": {
+      "ok": "Başarılı",
+      "error": "Başarısız",
+      "running": "Çalışıyor",
+      "never": "Henüz çalışmadı"
+    },
+    "count_one": "1 bildirim gönderildi",
+    "count_other": "{{count}} bildirim gönderildi",
+    "lastRun": "Son çalışma {{when}}",
+    "neverRun": "Henüz çalışmadı",
+    "run": "Şimdi çalıştır",
+    "ran_one": "{{name}} çalıştı: 1 yeni bildirim",
+    "ran_other": "{{name}} çalıştı: {{count}} yeni bildirim",
+    "failed": "{{name}} başarısız oldu"
+  },
+  "announcements": {
+    "title": "Duyurular",
+    "description": "Yönetimden herkesin zilinde görünen mesajlar.",
+    "new": "Yeni duyuru",
+    "showWithdrawn": "Geri çekilenleri göster",
+    "empty": {
+      "title": "Henüz duyuru yok",
+      "description": "Herkese, bazı şubelere veya bazı rollere tek seferde ulaşmak için bir duyuru yazın."
+    },
+    "sentBy": "{{name}} · {{when}}",
+    "active": "Etkin",
+    "withdrawnOn": "Geri çekildi {{when}}",
+    "recipients_one": "1 kişiye ulaştı",
+    "recipients_other": "{{count}} kişiye ulaştı",
+    "withdraw": "Geri çek",
+    "withdrawTitle": "“{{title}}” geri çekilsin mi?",
+    "withdrawDescription_one": "Alan kişinin zilinden kaybolur. Bu işlem geri alınamaz.",
+    "withdrawDescription_other": "Alan {{count}} kişinin zilinden kaybolur. Bu işlem geri alınamaz.",
+    "cancel": "Vazgeç",
+    "withdrawn": "Duyuru geri çekildi",
+    "sent_one": "Duyuru 1 kişiye gönderildi",
+    "sent_other": "Duyuru {{count}} kişiye gönderildi",
+    "audience": {
+      "all": "Herkes",
+      "allHint": "Restorandaki tüm etkin kullanıcılar",
+      "branches": "Şubeler",
+      "branchesHint": "Seçtiğiniz şubelerde çalışan herkes",
+      "roles": "Roller",
+      "rolesHint": "Seçtiğiniz rollere sahip herkes",
+      "branchesCount_one": "1 şube",
+      "branchesCount_other": "{{count}} şube",
+      "rolesCount_one": "1 rol",
+      "rolesCount_other": "{{count}} rol",
+      "andMore": "{{names}} ve {{count}} tane daha"
+    },
+    "form": {
+      "title": "Yeni duyuru",
+      "description": "Seçtiğiniz herkesin ziline anında ulaşır.",
+      "send": "Duyuruyu gönder",
+      "preview": "Nasıl görünecek",
+      "previewTitle": "Başlığınız burada görünür",
+      "previewBody": "Metninizin ilk satırları da burada."
+    },
+    "fields": {
+      "title": "Başlık",
+      "titlePlaceholder": "ör. Perşembe günü personel toplantısı",
+      "body": "Metin",
+      "bodyPlaceholder": "Herkesin bilmesi gerekeni yazın…",
+      "audience": "Kime gidecek",
+      "branches": "Şubeler",
+      "allBranches": "Tüm şubelerim",
+      "roles": "Roller",
+      "left_one": "1 karakter kaldı",
+      "left_other": "{{count}} karakter kaldı"
+    },
+    "errors": {
+      "title": "Bir başlık yazın.",
+      "titleMax": "Başlık çok uzun.",
+      "body": "Metni yazın.",
+      "bodyMax": "Metin çok uzun.",
+      "branches": "En az bir şube seçin.",
+      "roles": "En az bir rol seçin."
+    }
+  }
+}

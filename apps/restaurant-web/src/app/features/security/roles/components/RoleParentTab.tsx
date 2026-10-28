@@ -39,6 +39,7 @@ import {
 import {
   descendantIds,
   inheritedFromParents,
+  roleLabel,
 } from "../role-logic";
 
 const NONE = "__none__";
@@ -164,7 +165,7 @@ export function RoleParentTab({
         value
           ? t("parent.saved", {
               name:
-                parent?.name ?? "",
+                parent ? roleLabel(parent) : "",
             })
           : t("parent.removed"),
       );
@@ -248,7 +249,7 @@ export function RoleParentTab({
             ...options.map(
               (item) => ({
                 value: item.id,
-                label: item.name,
+                label: roleLabel(item),
               }),
             ),
           ]}
@@ -266,7 +267,7 @@ export function RoleParentTab({
               className="size-4"
             />
             {t("parent.open", {
-              name: parent.name,
+              name: roleLabel(parent),
             })}
           </Link>
         )}

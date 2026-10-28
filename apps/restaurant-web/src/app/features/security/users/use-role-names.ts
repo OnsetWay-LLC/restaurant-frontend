@@ -10,6 +10,10 @@ import {
   useRoleCatalog,
 } from "./users.queries";
 
+import {
+  roleLabel,
+} from "../roles/role-logic";
+
 /*
  * ==========================================
  * ROLE CODE → READABLE NAME
@@ -36,9 +40,10 @@ export function useRoleNames(): (code: string) => string {
   const { data: roles } = useRoleCatalog(canViewRoles);
 
   const names = useMemo(
-    () => new Map((roles ?? []).map((role) => [role.code, role.name])),
+    () => new Map((roles ?? []).map((role) => [role.code, roleLabel(role)])),
     [roles],
   );
 
-  return (code: string) => names.get(code) ?? prettifyCode(code);
+  return (code: string) =>
+    names.get(code) ?? roleLabel({ code, name: prettifyCode(code) });
 }

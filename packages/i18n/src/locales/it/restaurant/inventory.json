@@ -155,6 +155,29 @@
         "title": "Magazzino di sistema: scarti",
         "description": "Contiene le scorte danneggiate tolte dall'uso. È gestito dal sistema: non si può modificare, congelare né registrarvi movimenti."
       }
+    },
+    "remove": {
+      "button": "Elimina magazzino",
+      "description": "I suoi scaffali vengono archiviati e i collegamenti di fornitura rimossi. Deve essere vuoto, senza trasferimenti o inventari aperti.",
+      "fix": {
+        "stock": "Vedi giacenza",
+        "stockQty": "Vedi giacenza",
+        "openTransfers": "Apri trasferimenti",
+        "openCount": "Apri inventari"
+      }
+    },
+    "restore": {
+      "title": "Ripristinare «{{name}}»?",
+      "description": "Torna negli elenchi e può essere usato di nuovo.",
+      "shelves": "Tornano anche le ubicazioni archiviate con esso.",
+      "links": "I suoi collegamenti di fornitura tornano in modalità automatica; in modalità manuale aggiungili di nuovo.",
+      "defaults": "Le ubicazioni predefinite degli articoli non vengono ripristinate; reimpostale se serve.",
+      "frozen": "Se era congelato, resta congelato.",
+      "confirm": "Ripristina magazzino",
+      "cancel": "Annulla",
+      "success": "«{{name}}» è stato ripristinato.",
+      "bannerTitle": "Questo magazzino è archiviato",
+      "bannerHint": "È nascosto dagli elenchi e non utilizzabile finché non viene ripristinato."
     }
   },
   "detail": {
@@ -409,8 +432,12 @@
         "supplier": "Da un fornitore",
         "supplierHint": "Un acquisto: viene accreditato il conto del fornitore.",
         "opening": "Giacenza iniziale",
-        "openingHint": "Merce che avevi già, registrata per la prima volta.",
-        "supplierField": "Fornitore"
+        "openingHint": "Per il primo giorno sul sistema o il primo inserimento di merce già presente.",
+        "supplierField": "Fornitore",
+        "explainer": "Un ricevimento è merce nuova dall'esterno del ristorante. Per spostare merce tra i tuoi magazzini usa una richiesta di trasferimento.",
+        "noSupplierLinks": "«{{name}}» non riceve dai fornitori: la sua merce arriva con una richiesta di trasferimento.",
+        "requestTransfer": "Richiedi un trasferimento verso questo magazzino",
+        "allowedSuppliers": "Fornitori che possono consegnare qui: {{names}}."
       }
     },
     "reasonLine": "Nota: {{reason}}",
@@ -674,6 +701,10 @@
       "changed": "Metodo di costo cambiato in {{method}}.",
       "currentOption": "{{method}} (attuale)",
       "futureOnly": "Vale solo per i prossimi movimenti. I costi passati non cambiano mai."
+    },
+    "remove": {
+      "button": "Elimina articolo",
+      "description": "Si può eliminare solo un articolo senza giacenza. Un articolo con cronologia viene archiviato e puoi ripristinarlo."
     }
   },
   "batches": {
@@ -918,6 +949,10 @@
       "removeTitle": "Rimuovere lo scaffale predefinito in {{warehouse}}?",
       "removeDescription": "I carichi qui richiederanno ogni volta la scelta di uno scaffale.",
       "removed": "Scaffale predefinito rimosso."
+    },
+    "remove": {
+      "button": "Elimina scaffale",
+      "description": "Si può eliminare solo uno scaffale vuoto. Non sarà più lo scaffale predefinito di nessun articolo."
     }
   },
   "relocation": {
@@ -1493,7 +1528,8 @@
       "rejected": "Rifiutato",
       "returned": "Reso",
       "writtenOff": "Stralciato",
-      "inTransit": "In viaggio"
+      "inTransit": "In viaggio",
+      "pendingRejected": "Rifiutato, in attesa di reso o differenza"
     },
     "form": {
       "back": "Trasferimenti",
@@ -1512,11 +1548,7 @@
       "addLine": "Aggiungi riga",
       "removeLine": "Rimuovi la riga {{line}}",
       "batch": "Lotto",
-      "batchAuto": "Automatico (scadenza più vicina)",
-      "batchHint": "Lascia automatico a meno che debba partire un lotto preciso.",
       "fromShelf": "Dallo scaffale",
-      "fromShelfHint": "Facoltativo — vuoto = qualsiasi scaffale.",
-      "anyShelf": "Qualsiasi scaffale",
       "lineNote": "Nota",
       "tooManyLines": "Massimo 200 righe per trasferimento.",
       "noLines": "Aggiungi almeno una riga prima dell'invio.",
@@ -1532,7 +1564,45 @@
       "rejectedTitle": "Questa richiesta è stata rifiutata — correggila e inviala di nuovo",
       "notDraft": "Si possono modificare solo le bozze.",
       "openTransfer": "Apri il trasferimento",
-      "shortageToast": "Per alcune righe la merce non basta: vedi le righe segnalate."
+      "shortageToast": "Per alcune righe la merce non basta: vedi le righe segnalate.",
+      "warehousesBlocked": "Impossibile caricare l'elenco dei magazzini",
+      "warehousesBlockedHint": "Il server ha rifiutato l'elenco dei magazzini per il tuo ruolo, quindi i selettori sono vuoti. Chiedi all'amministratore di controllare l'autorizzazione «Magazzini → Visualizza» e il livello del ruolo.",
+      "readOnlyDraft": "Questa bozza può solo essere inviata",
+      "readOnlyDraftHint": "Non hai l'autorizzazione a modificare le bozze di trasferimento, quindi le modifiche qui non verranno salvate. Puoi inviarla così com'è.",
+      "intent": {
+        "label": "Cosa vuoi fare?",
+        "request": "Richiedi merce per il mio magazzino",
+        "requestHint": "Chiedi a un magazzino collegato al tuo di inviarti merce.",
+        "send": "Invia merce dal mio magazzino",
+        "sendHint": "Distribuisci merce o restituiscila a un magazzino principale.",
+        "sourceFromLinks": "Solo magazzini collegati per inviare al tuo.",
+        "destinationMine": "Il magazzino dove deve arrivare la merce (il tuo).",
+        "destinationFirst": "Scegli prima «A»"
+      },
+      "summary": {
+        "request": "Chiedi a «{{from}}» di inviare merce a «{{to}}». Il magazzino che invia approva e spedisce; tu ricevi.",
+        "send": "Invii merce da «{{from}}» a «{{to}}». La approva chi ha il permesso di approvazione sul magazzino che invia."
+      },
+      "available": "Disponibile: {{qty}}",
+      "noStockIn": "Nessuna merce disponibile in «{{name}}».",
+      "overAvailable": "Più del disponibile ({{qty}}). La richiesta può essere rifiutata all'invio.",
+      "noBatch": "Senza lotto",
+      "lineSource": {
+        "byIssuer": "Il magazzino che invia sceglie ubicazione e lotto all'uscita della merce.",
+        "sourceFirst": "Scegli prima i magazzini",
+        "itemFirst": "Scegli prima l'articolo",
+        "pickShelf": "Scegli l'ubicazione",
+        "noShelf": "Senza ubicazione",
+        "notOnShelf": "Questo articolo non è su nessuna ubicazione di questo magazzino.",
+        "shelfFirst": "Scegli prima l'ubicazione",
+        "pickBatch": "Scegli il lotto",
+        "shelfRequired": "Scegli l'ubicazione da cui inviare",
+        "batchRequired": "Scegli il lotto da inviare",
+        "fixLines_one": "Scegli ubicazione e lotto in {{count}} riga.",
+        "fixLines_other": "Scegli ubicazione e lotto in {{count}} righe."
+      },
+      "linesCleared_one": "{{count}} riga svuotata: «{{name}}» non ha il suo articolo.",
+      "linesCleared_other": "{{count}} righe svuotate: «{{name}}» non ha i loro articoli."
     },
     "actions": {
       "edit": "Modifica",
@@ -1680,12 +1750,11 @@
       "button": "Rendi al mittente",
       "title": "Rendi al magazzino di origine",
       "description": "La merce ancora in viaggio torna a {{from}}.",
-      "shelf": "Allo scaffale",
-      "defaultShelf": "Scaffale della riga o predefinito",
       "reason": "Motivo",
       "reasonPlaceholder": "es. danneggiato durante il trasporto",
       "submit": "Rendi",
-      "success": "Reso di {{number}} registrato."
+      "success": "Reso di {{number}} registrato.",
+      "autoShelf": "La merce torna a «{{from}}», nell'ubicazione e nel lotto da cui è uscita. Il magazzino che invia può spostarla in seguito."
     },
     "writeOff": {
       "button": "Stralcia",
@@ -1801,6 +1870,190 @@
       "quantities": "Quantità",
       "mixedUnits": "Totali in unità base su tutti gli articoli.",
       "byStatus": "Per stato"
+    },
+    "nextStep": {
+      "resolveTitle": "Manca un passo perché il trasferimento risulti ricevuto",
+      "resolveBody": "Tutto ciò che è arrivato è stato ricevuto. Ancora in transito: {{items}}. Restituiscilo a «{{source}}» o registralo come differenza: poi il trasferimento diventa «Ricevuto».",
+      "resolveTip": "Se la merce è davvero danneggiata o scaduta, registrala come differenza; se è in buono stato, restituiscila al mittente.",
+      "resolveNoPermission": "Serve il permesso di restituire merce in transito o registrare differenze su «{{warehouse}}». Chiedi al responsabile di magazzino.",
+      "item": "{{qty}} {{item}}",
+      "itemWithReason": "{{item}} (rifiutato: {{reason}})",
+      "finalizeTitle": "Ultimo passo: chiudi il trasferimento",
+      "finalizeBody": "Tutta la merce è sistemata. La chiusura blocca il trasferimento definitivamente.",
+      "finalizeNoPermission": "La chiusura richiede il permesso di chiudere i ricevimenti su «{{warehouse}}». Chiedi al responsabile di magazzino."
     }
+  },
+  "unknown": {
+    "movement": "Altro movimento",
+    "status": "Altro stato",
+    "storage": "Altro tipo di deposito"
+  },
+  "supplyLinks": {
+    "title": "Collegamenti di fornitura",
+    "description": "Chi può inviare a chi: tra magazzini per i trasferimenti e dai fornitori per i ricevimenti.",
+    "add": "Nuovo collegamento",
+    "search": "Cerca un magazzino, una filiale o un fornitore",
+    "tabIntro": "Da dove riceve questo magazzino e dove invia. Tutti i collegamenti si gestiscono insieme in",
+    "openPage": "Collegamenti di fornitura",
+    "here": "qui",
+    "mainWarehouse": "Magazzino principale",
+    "supplier": "Fornitore",
+    "anySupplier": "Qualsiasi fornitore",
+    "anySupplierHint": "Tutti i fornitori",
+    "priority": "Priorità {{priority}}",
+    "return": "Reso",
+    "disabledBadge": "Disattivato",
+    "showOff": "Mostra disattivati",
+    "openTransfersNote": "Modificare o eliminare un collegamento non influisce mai sui trasferimenti già aperti.",
+    "origin": {
+      "auto": "Automatico",
+      "manual": "Manuale"
+    },
+    "originFilter": {
+      "all": "Tutti",
+      "auto": "Automatici",
+      "manual": "Manuali"
+    },
+    "kind": {
+      "label": "Tipo di collegamento",
+      "warehouse": "Tra magazzini",
+      "supplier": "Dai fornitori"
+    },
+    "receives_one": "Riceve da (1)",
+    "receives_other": "Riceve da ({{count}})",
+    "sends_one": "Invia a (1)",
+    "sends_other": "Invia a ({{count}})",
+    "receivesNone": "Non riceve ancora da nessuno.",
+    "sendsNone": "Non invia ancora a nessuno.",
+    "groups": {
+      "main": "Magazzini principali",
+      "branches": "Magazzini delle filiali"
+    },
+    "empty": {
+      "warehouse": {
+        "title": "Nessun collegamento tra magazzini",
+        "description": "Aggiungi un collegamento perché un magazzino possa inviare trasferimenti a un altro."
+      },
+      "supplier": {
+        "title": "Nessun collegamento con fornitori",
+        "description": "Aggiungi un collegamento perché un magazzino possa ricevere da un fornitore (o da qualsiasi fornitore)."
+      }
+    },
+    "row": {
+      "actions": "Azioni per {{link}}",
+      "changePriority": "Cambia priorità",
+      "disable": "Disattiva",
+      "enable": "Attiva",
+      "delete": "Elimina collegamento",
+      "enabled": "{{link}} è di nuovo attivo.",
+      "disabled": "{{link}} è stato disattivato."
+    },
+    "delete": {
+      "remove": "Il collegamento viene eliminato definitivamente. I trasferimenti aperti non cambiano.",
+      "switchOff": "È un collegamento automatico: verrà disattivato per sempre e il sistema non lo ricreerà. Puoi riattivarlo da «Mostra disattivati». I trasferimenti aperti non cambiano.",
+      "removed": "Il collegamento è stato eliminato.",
+      "switchedOff": "Il collegamento è stato disattivato. Il sistema non lo ricreerà."
+    },
+    "priorityDialog": {
+      "title": "Cambia priorità",
+      "description": "Se ci sono più origini, la priorità 1 viene proposta per prima.",
+      "saved": "Ora la priorità è {{priority}}."
+    },
+    "mode": {
+      "label": "Come nascono i collegamenti",
+      "ownerOnly": "Solo un proprietario può cambiarlo.",
+      "automatic": {
+        "title": "Automatico",
+        "short": "Automatico",
+        "description": "Il sistema crea e mantiene da solo i collegamenti abituali, anche per i nuovi magazzini. Puoi comunque aggiungere i tuoi."
+      },
+      "manual": {
+        "title": "Manuale",
+        "short": "Manuale",
+        "description": "Esistono solo i collegamenti che crei tu. Un nuovo magazzino non può inviare né ricevere finché non lo colleghi."
+      },
+      "flow": {
+        "anySupplier": "Qualsiasi fornitore",
+        "main": "Magazzini principali",
+        "branches": "Magazzini delle filiali",
+        "returns": "(resi)",
+        "note": "Nessun collegamento automatico tra due magazzini della stessa filiale o tra due magazzini principali."
+      },
+      "toManual": {
+        "title": "Passare a manuale?",
+        "description": "Da ora crei tu ogni collegamento. Cosa facciamo con quelli automatici?",
+        "confirm": "Passa a manuale",
+        "keep": "Tenerli e aggiungerne",
+        "keepHint": "Ora non cambia nulla; i nuovi magazzini non verranno collegati da soli.",
+        "remove_one": "Elimina il collegamento automatico (1)",
+        "remove_other": "Elimina i collegamenti automatici ({{count}})",
+        "removeHint": "Trasferimenti e ricevimenti si fermano dove non aggiungi un collegamento.",
+        "removed_one": "Ora è manuale. È stato eliminato 1 collegamento automatico.",
+        "removed_other": "Ora è manuale. Sono stati eliminati {{count}} collegamenti automatici.",
+        "kept": "Ora è manuale. I collegamenti automatici sono stati mantenuti."
+      },
+      "toAutomatic": {
+        "title": "Passare ad automatico?",
+        "description": "Il sistema aggiungerà i collegamenti abituali mancanti e li manterrà per i nuovi magazzini. I tuoi collegamenti restano.",
+        "confirm": "Passa ad automatico",
+        "done": "Ora è automatico. Sono stati aggiunti i collegamenti mancanti."
+      }
+    },
+    "form": {
+      "title": "Nuovo collegamento di fornitura",
+      "description": "Indica chi può inviare a chi.",
+      "submit": "Aggiungi collegamento",
+      "created": "Il collegamento è stato aggiunto.",
+      "switchedOn": "Il collegamento esistente è di nuovo attivo.",
+      "from": "Da",
+      "fromWarehouse": "Un magazzino",
+      "fromWarehouseHint": "Per i trasferimenti tra magazzini.",
+      "fromSupplier": "Un fornitore",
+      "fromSupplierHint": "Per ricevere merce dai fornitori.",
+      "sourceWarehouse": "Magazzino che invia",
+      "pickWarehouse": "Scegli un magazzino",
+      "noWarehouses": "Nessun magazzino corrispondente",
+      "whichSupplier": "Quale fornitore",
+      "oneSupplier": "Un fornitore specifico",
+      "to": "A",
+      "targetWarehouse": "Magazzino che riceve",
+      "priority": "Priorità",
+      "priorityHint": "1 = proposto per primo. Usa 2, 3… come riserva.",
+      "preview": "Cosa permette questo collegamento",
+      "sentence": {
+        "warehouse": "«{{source}}» può inviare trasferimenti a «{{target}}».",
+        "anySupplier": "«{{target}}» può ricevere merce da qualsiasi fornitore.",
+        "supplier": "«{{target}}» può ricevere merce da «{{supplier}}»."
+      },
+      "existsOff": {
+        "title": "Questo collegamento esiste già, ma è disattivato",
+        "description": "Riattiva il collegamento esistente invece di aggiungerne uno nuovo.",
+        "action": "Riattivalo"
+      },
+      "errors": {
+        "targetRequired": "Scegli il magazzino che riceve.",
+        "sourceRequired": "Scegli il magazzino che invia.",
+        "supplierRequired": "Scegli un fornitore.",
+        "self": "Un magazzino non può inviare a se stesso.",
+        "priority": "Usa un numero intero da 1 a 99."
+      }
+    },
+    "picker": {
+      "loading": "Caricamento…",
+      "sourceFirst": "Scegli prima «Da»",
+      "noTargets": "«{{name}}» non ha ancora collegamenti di fornitura",
+      "noTargetsHint": "Un magazzino può inviare solo dove lo consente un collegamento. Chiedi a un proprietario di aggiungerlo.",
+      "unlinkedTitle": "Il «A» scelto non ha più un collegamento di fornitura",
+      "unlinkedHint": "Scegli un altro magazzino o chiedi di riattivare il collegamento.",
+      "noLink": "{{name}} — nessun collegamento ora",
+      "onHand": "Giacenza {{qty}}",
+      "supplierFirst": "Scegli prima il fornitore",
+      "noSupplierTargets": "Questo fornitore non è collegato a nessun magazzino",
+      "noSupplierTargetsHint": "Ricevere da un fornitore richiede un collegamento al magazzino. Chiedi a un proprietario di aggiungerlo.",
+      "notStocked": "Questo articolo non ha giacenza in nessun magazzino disponibile.",
+      "supplierNotLinked": "Questo fornitore non è collegato a questo magazzino: scegline uno dall'elenco.",
+      "noSources": "Nessun magazzino è ancora collegato per inviare a «{{name}}»"
+    },
+    "routeName": "{{source}} a {{target}}"
   }
 }

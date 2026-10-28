@@ -6,6 +6,7 @@ import {
   mapBatchTraceRow,
   mapChainVoucher,
   mapInTransitRow,
+  mapSourceStock,
   mapTemplate,
   mapTransfer,
   mapTransferLine,
@@ -28,6 +29,8 @@ import type {
   ReconciliationDto,
   ReturnRequestDto,
   ShipmentDto,
+  SourceStockDto,
+  SourceStockItem,
   Transfer,
   TransferDto,
   TransferLineRequestDto,
@@ -285,4 +288,25 @@ export async function createTemplate(body: CreateTemplateRequestDto): Promise<Tr
 
 export async function deleteTemplate(templateId: string): Promise<void> {
   await getApiClient().delete(`/transfers/templates/${templateId}`);
+}
+
+/*
+ * GET /transfers/source-stock (contract
+ * 2026-10-21) — trf.transfer_request.create
+ * on the requesting warehouse's branch; needs
+ * an active supply link source → target.
+ */
+export async function listSourceStock(params: {
+  sourceWarehouseId: string;
+  targetWarehouseId: string;
+}): Promise<SourceStockItem[]> {
+  const { data } = await getApiClient().get<SourceStockDto[]>("/transfers/source-stock", {
+    params: {
+      source_warehouse_id: params.sourceWarehouseId,
+      target_warehouse_id: params.targetWarehouseId,
+      limit: 500,
+    },
+  });
+
+  return data.map(mapSourceStock);
 }

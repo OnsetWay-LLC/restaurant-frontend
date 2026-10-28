@@ -18,12 +18,20 @@ import type {
 } from "../users/users.types";
 
 import {
+  cloneRole,
   createRole,
+  deleteRole,
   getRole,
   replaceRolePermissions,
   setRoleParent,
+  updateRole,
+  type CloneRoleRequestDto,
   type CreateRoleRequestDto,
 } from "./roles.api";
+
+import type {
+  UpdateRoleRequestDto,
+} from "./role-logic";
 
 /*
  * ["security", "roles"] is the roles list
@@ -86,6 +94,38 @@ export function useSetRoleParent(roleId: string, roleCode?: string) {
 
   return useMutation({
     mutationFn: (parentRoleId: string | null) => setRoleParent(roleId, parentRoleId),
+    onSuccess: refresh,
+  });
+}
+
+export function useUpdateRole(roleId: string, roleCode?: string) {
+  const refresh = useRefreshAfterRoleChange(roleCode);
+
+  return useMutation({
+    mutationFn: (body: UpdateRoleRequestDto) => updateRole(roleId, body),
+    onSuccess: refresh,
+  });
+}
+
+export function useCloneRole() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ sourceRoleId, body }: { sourceRoleId: string; body: CloneRoleRequestDto }) =>
+      cloneRole(sourceRoleId, body),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: rolesKeys.all }),
+  });
+}
+
+/*
+ * After a delete the role leaves every list
+ * (and the users' role names).
+ */
+export function useDeleteRole(roleId: string, roleCode?: string) {
+  const refresh = useRefreshAfterRoleChange(roleCode);
+
+  return useMutation({
+    mutationFn: () => deleteRole(roleId),
     onSuccess: refresh,
   });
 }

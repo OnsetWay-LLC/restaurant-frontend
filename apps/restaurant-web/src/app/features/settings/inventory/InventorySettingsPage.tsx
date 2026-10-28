@@ -5,9 +5,15 @@ import {
 import {
   BellRing,
   CalendarClock,
+  ExternalLink,
+  Link2,
   TrendingDown,
   TriangleAlert,
 } from "lucide-react";
+
+import {
+  Link,
+} from "react-router-dom";
 
 import {
   Controller,
@@ -370,6 +376,40 @@ export function InventorySettingsPage() {
               />
             )}
           </div>
+
+          {/* Supply links mode (after-test §D) — changed on its own page */}
+          {settings.supplyLinkMode && (
+            <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:shadow-none">
+              <span className="flex items-start gap-3">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary">
+                  <Link2
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                </span>
+                <span>
+                  <span className="block type-body font-semibold text-fg">
+                    {t("supplyLinks.mode.label")}
+                    {": "}
+                    {t(`supplyLinks.mode.${settings.supplyLinkMode}.title`)}
+                  </span>
+                  <span className="block type-body-sm text-fg-secondary">
+                    {t(`supplyLinks.mode.${settings.supplyLinkMode}.description`)}
+                  </span>
+                </span>
+              </span>
+              <Link
+                to="/inventory/supply-links"
+                className="inline-flex shrink-0 items-center gap-1 type-body-sm font-semibold text-brand-primary hover:underline"
+              >
+                {t("supplyLinks.openPage")}
+                <ExternalLink
+                  aria-hidden="true"
+                  className="size-3.5"
+                />
+              </Link>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="type-caption text-fg-muted">

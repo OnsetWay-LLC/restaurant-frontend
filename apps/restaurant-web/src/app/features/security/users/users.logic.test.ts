@@ -11,7 +11,7 @@ import {
   toCreateUserRequest,
 } from "./user-form";
 
-import { availableStatusActions, isLockedNow } from "./user-status";
+import { availableStatusActions, canDeleteUser, isLockedNow } from "./user-status";
 
 import { mapUserDetail, mapUserListItem } from "./users.mappers";
 
@@ -57,10 +57,17 @@ describe("user status", () => {
     expect(isLockedNow({ lockedUntil: null }, now)).toBe(false);
   });
 
-  it("allowed status actions", () => {
-    expect(availableStatusActions("active")).toEqual(["suspend", "terminate"]);
-    expect(availableStatusActions("suspended")).toEqual(["reactivate", "terminate"]);
+  it("allowed status actions (ending an account is Delete now)", () => {
+    expect(availableStatusActions("active")).toEqual(["suspend"]);
+    expect(availableStatusActions("suspended")).toEqual(["reactivate"]);
     expect(availableStatusActions("terminated")).toEqual([]);
+  });
+
+  it("delete: anyone but yourself, until already ended", () => {
+    expect(canDeleteUser({ id: "u1", status: "active" }, "me")).toBe(true);
+    expect(canDeleteUser({ id: "u1", status: "suspended" }, "me")).toBe(true);
+    expect(canDeleteUser({ id: "me", status: "active" }, "me")).toBe(false);
+    expect(canDeleteUser({ id: "u1", status: "terminated" }, "me")).toBe(false);
   });
 });
 

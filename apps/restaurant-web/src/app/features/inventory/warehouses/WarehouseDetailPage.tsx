@@ -3,6 +3,7 @@ import {
 } from "react";
 
 import {
+  Archive,
   Boxes,
   Building2,
   CalendarClock,
@@ -16,12 +17,15 @@ import {
   PackageSearch,
   Pencil,
   Plus,
+  RotateCcw,
   Snowflake,
   Sun,
+  Trash2,
 } from "lucide-react";
 
 import {
   Link,
+  useNavigate,
   useParams,
 } from "react-router-dom";
 
@@ -42,12 +46,14 @@ import {
 } from "@onsetway/access-control";
 
 import {
+  formatDate,
   formatDateTime,
   formatRelativeTime,
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
+  Badge,
   Button,
   buttonVariants,
   DescriptionItem,
@@ -142,6 +148,9 @@ import {
  *   what's on each shelf + move between them
  * - Supply links (inv.warehouse_supply_link.view)
  *
+ * Archived (archive contract): a banner with
+ * "Restore" and no other actions.
+ *
  * System warehouses (in transit, scrap — v1.5
  * §1.1): a "System" badge, no Edit / Freeze /
  * New movement (SYSTEM_WAREHOUSE_LOCKED).
@@ -159,6 +168,13 @@ export function WarehouseDetailPage() {
       "restaurant/inventory",
     );
 
+  const {
+    t: tCommon,
+  } =
+    useTranslation(
+      "common",
+    );
+
   const query =
     useWarehouse(
       warehouseId,
@@ -172,11 +188,18 @@ export function WarehouseDetailPage() {
   const warehouse =
     query.data;
 
+  const navigate =
+    useNavigate();
+
   const actions =
     useWarehouseActions(
       lookups.warehouses,
       {
         includeOpen: false,
+        onDeleted: () =>
+          navigate(
+            "/inventory/warehouses",
+          ),
       },
     );
 
@@ -215,7 +238,8 @@ export function WarehouseDetailPage() {
     useOpenCount(
       warehouseId,
       canCount &&
-        !(query.data?.isSystem ?? true),
+        !(query.data?.isSystem ?? true) &&
+        !query.data?.archivedAt,
     );
 
   const notFound =
@@ -233,6 +257,25 @@ export function WarehouseDetailPage() {
   const isSystem =
     warehouse?.isSystem ??
     false;
+
+  const archived =
+    Boolean(warehouse?.archivedAt);
+
+  const restoreButton =
+    warehouse && actions.canUpdate ? (
+      <Button
+        size="sm"
+        onClick={() =>
+          actions.restore(warehouse)
+        }
+      >
+        <RotateCcw
+          aria-hidden="true"
+          className="size-4"
+        />
+        {t("warehouses.restore.confirm")}
+      </Button>
+    ) : undefined;
 
   return (
     <>
@@ -271,12 +314,22 @@ export function WarehouseDetailPage() {
                   type={warehouse.type}
                 />
               )}
-              <WarehouseStatusBadge
-                status={warehouse.status}
-              />
+              {archived ? (
+                <Badge variant="neutral">
+                  <Archive
+                    aria-hidden="true"
+                    className="size-3"
+                  />
+                  {tCommon("archived.badge")}
+                </Badge>
+              ) : (
+                <WarehouseStatusBadge
+                  status={warehouse.status}
+                />
+              )}
             </>
           ) : undefined,
-          actions: warehouse && !isSystem ? (
+          actions: warehouse && !isSystem && !archived ? (
             <div className="flex flex-wrap gap-2">
               {canMove && !frozen && (
                 <Button
@@ -338,11 +391,50 @@ export function WarehouseDetailPage() {
                     )}
                   </Button>
                 )}
+              {actions.canUpdate &&
+                !isSystem && (
+                  <Button
+                    variant="destructive-outline"
+                    onClick={() =>
+                      actions.remove(warehouse)
+                    }
+                  >
+                    <Trash2
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t(
+                      "warehouses.remove.button",
+                    )}
+                  </Button>
+                )}
             </div>
           ) : undefined,
         }}
         notices={
-          warehouse && isSystem ? (
+          warehouse && archived ? (
+            <InfoBanner
+              tone="neutral"
+              icon={<Archive />}
+              title={t(
+                "warehouses.restore.bannerTitle",
+              )}
+              description={[
+                warehouse.archivedAt
+                  ? tCommon("archived.on", {
+                      date: formatDate(
+                        warehouse.archivedAt,
+                        lookups.locale,
+                      ),
+                    })
+                  : null,
+                t("warehouses.restore.bannerHint"),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+              action={restoreButton}
+            />
+          ) : warehouse && isSystem ? (
             <InfoBanner
               tone="neutral"
               icon={<Lock />}
@@ -526,9 +618,6 @@ export function WarehouseDetailPage() {
                   content: (
                     <SupplyLinksTab
                       warehouse={warehouse}
-                      warehouses={
-                        lookups.warehouses
-                      }
                     />
                   ),
                 },
@@ -681,7 +770,15 @@ function Overview({
           icon={<Snowflake />}
           label={t("warehouses.fields.status")}
           value={
-            warehouse.status === "frozen"
+            warehouse.archivedAt
+              ? t("archived.on", {
+                  ns: "common",
+                  date: formatDate(
+                    warehouse.archivedAt,
+                    lookups.locale,
+                  ),
+                })
+              : warehouse.status === "frozen"
               ? t("detail.info.frozenValue", {
                   reason:
                     warehouse.frozenReason ??

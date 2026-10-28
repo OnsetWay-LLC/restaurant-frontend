@@ -61,7 +61,7 @@
   "notices": {
     "system": {
       "title": "Rôle système — lecture seule",
-      "description": "Les rôles système sont fournis avec chaque restaurant et ne peuvent pas être modifiés ici. Utilisez « Créer un rôle similaire » pour votre propre version."
+      "description": "Les rôles système sont fournis avec chaque restaurant et ne peuvent être ni modifiés ni supprimés. Utilisez « Créer un rôle similaire » pour avoir votre propre version modifiable."
     },
     "readOnly": "Vous pouvez voir ce rôle mais pas le modifier.",
     "noApp": {
@@ -94,7 +94,7 @@
   "access": {
     "title": "Accès aux applications",
     "description": "Quelles applications les personnes ayant ce rôle peuvent-elles ouvrir ?",
-    "note": "Ouvrir une application est une autorisation comme les autres (app.restaurant.access, app.pos.access, app.kds.access)."
+    "note": "Ouvrir une application est une autorisation comme une autre : elle est enregistrée avec le rôle et s'applique à la prochaine connexion."
   },
   "permissions": {
     "title": "Autorisations",
@@ -104,8 +104,11 @@
     "advanced": "Avancé",
     "advancedHint": "Permet aussi « Refusé » (l'emporte sur tout autre rôle)",
     "noResults": "Aucune autorisation ne correspond.",
-    "tenantOnlyNote": "Ces autorisations ne fonctionnent que si le rôle est attribué pour tout le restaurant. Attribué à un établissement, il n’ouvre rien : la comptabilité se fait au siège.",
-    "selfServiceNote": "Chaque employé lié à son compte pointe et demande corrections, congés, absences courtes, échanges de service et avances pour lui-même, sans aucune autorisation. Les autorisations « Ajouter » ici servent uniquement à faire une demande pour un autre employé."
+    "tenantOnlyNote": "Ces autorisations ne fonctionnent que si le rôle est attribué pour tout le restaurant. Attribuées sur un établissement, elles n'ouvrent rien : ces données sont partagées par tous les établissements et gérées au siège.",
+    "selfServiceNote": "Chaque employé lié à son compte pointe et demande corrections, congés, absences courtes, échanges de service et avances pour lui-même, sans aucune autorisation. Les autorisations « Ajouter » ici servent uniquement à faire une demande pour un autre employé.",
+    "tenantOnlyRow": "Tout le restaurant uniquement : {{actions}}",
+    "viewAutoAdded": "« Voir » a aussi été activé : les autres actions de cette ligne en ont besoin.",
+    "viewRemovedActions": "Les autres actions de cette ligne ont aussi été désactivées, car elles ont besoin de « Voir »."
   },
   "parent": {
     "title": "Rôle parent",
@@ -120,5 +123,116 @@
     "saved": "Hérite maintenant de {{name}}",
     "removed": "Rôle parent retiré",
     "signOutNote": "Changer le parent change les accès : les personnes ayant ce rôle devront se reconnecter."
+  },
+  "systemRoles": {
+    "OWNER": {
+      "name": "Propriétaire",
+      "description": "Accès complet au restaurant et à toutes les succursales."
+    },
+    "SYSTEM_ADMIN": {
+      "name": "Administrateur système",
+      "description": "Gère les utilisateurs, les rôles et les paramètres du système."
+    },
+    "GENERAL_MANAGER": {
+      "name": "Directeur général",
+      "description": "Dirige les opérations dans toutes les succursales."
+    },
+    "BRANCH_MANAGER": {
+      "name": "Responsable de succursale",
+      "description": "Dirige une succursale : personnel, présences, stock et validations."
+    },
+    "SHIFT_SUPERVISOR": {
+      "name": "Superviseur d'équipe",
+      "description": "Encadre le service et l'équipe de la succursale."
+    },
+    "HR_MANAGER": {
+      "name": "Responsable RH",
+      "description": "Gère les employés, la paie et les congés dans toutes les succursales."
+    },
+    "HR_OFFICER": {
+      "name": "Chargé RH",
+      "description": "Assure le travail RH quotidien dans sa succursale."
+    },
+    "PAYROLL_OFFICER": {
+      "name": "Gestionnaire de paie",
+      "description": "Calcule les salaires et prépare les paies."
+    },
+    "FINANCE_MANAGER": {
+      "name": "Directeur financier",
+      "description": "Gère la comptabilité et valide écritures et périodes."
+    },
+    "ACCOUNTANT": {
+      "name": "Comptable",
+      "description": "Saisit les écritures et suit les comptes."
+    },
+    "AUDITOR": {
+      "name": "Auditeur",
+      "description": "Consulte les enregistrements et rapports sans les modifier."
+    },
+    "INVENTORY_MANAGER": {
+      "name": "Responsable des stocks",
+      "description": "Gère articles, entrepôts et transferts dans toutes les succursales."
+    },
+    "PURCHASING_OFFICER": {
+      "name": "Acheteur",
+      "description": "Gère les fournisseurs et les achats."
+    },
+    "STOREKEEPER": {
+      "name": "Magasinier",
+      "description": "Réceptionne, sort et compte le stock dans les entrepôts de sa succursale."
+    },
+    "KITCHEN_MANAGER": {
+      "name": "Chef de cuisine",
+      "description": "Dirige la cuisine, les recettes et la préparation de la succursale."
+    },
+    "CHEF": {
+      "name": "Chef",
+      "description": "Prépare les plats en suivant les recettes."
+    },
+    "KITCHEN": {
+      "name": "Cuisine",
+      "description": "Voit les commandes sur l'écran cuisine et les met à jour."
+    },
+    "CASHIER": {
+      "name": "Caissier",
+      "description": "Vend et encaisse au point de vente."
+    },
+    "WAITER": {
+      "name": "Serveur",
+      "description": "Prend les commandes aux tables."
+    },
+    "DRIVER": {
+      "name": "Livreur",
+      "description": "Livre les commandes en livraison."
+    },
+    "EMPLOYEE": {
+      "name": "Employé",
+      "description": "Libre-service uniquement : pointage, demandes et fiches de paie."
+    }
+  },
+  "clone": {
+    "defaultName": "Copie de {{name}}",
+    "title": "Créer un rôle comme « {{name}} »",
+    "description": "Le nouveau rôle commence avec les mêmes autorisations et le même rôle parent. Vous pourrez les modifier ensuite.",
+    "willCopy_one": "Il reprend 1 autorisation de « {{source}} ».",
+    "willCopy_other": "Il reprend {{count}} autorisations de « {{source}} ».",
+    "willInherit": "Il hérite aussi de « {{parent}} », comme l'original.",
+    "submit": "Créer le rôle",
+    "created": "« {{name}} » a été créé avec les autorisations de « {{source}} »."
+  },
+  "edit": {
+    "button": "Modifier les détails",
+    "title": "Modifier « {{name}} »",
+    "description": "Nom, description et vérification en deux étapes. Les autorisations se modifient dans leurs onglets.",
+    "submit": "Enregistrer",
+    "saved": "« {{name}} » a été enregistré.",
+    "noChanges": "Rien n'a changé."
+  },
+  "remove": {
+    "button": "Supprimer le rôle",
+    "description": "Les personnes qui ont ce rôle perdent ce qu'il leur donnait. S'il a déjà été attribué, il est archivé au lieu d'être supprimé."
+  },
+  "assign": {
+    "suggested": "Suggéré pour ce rôle"
   }
 }

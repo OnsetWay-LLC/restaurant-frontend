@@ -200,8 +200,17 @@
     },
     "roleChange": {
       "permissions": "Autorisations modifiées",
-      "parent": "Rôle parent modifié"
-    }
+      "parent": "Rôle parent modifié",
+      "details": "Nom ou description modifié",
+      "deleted": "Rôle supprimé"
+    },
+    "today": "Aujourd’hui",
+    "daysLeft_one": "Dans 1 jour",
+    "daysLeft_other": "Dans {{value}} jours",
+    "daysAgo_one": "Il y a 1 jour",
+    "daysAgo_other": "Il y a {{value}} jours",
+    "waiting_one": "La plus ancienne attend depuis 1 heure",
+    "waiting_other": "La plus ancienne attend depuis {{value}} heures"
   },
   "categories": {
     "approvals": {
@@ -430,7 +439,9 @@
         "title": "Vous n’avez pas pointé votre départ"
       },
       "absent_today": {
-        "title": "Un employé ne s’est pas présenté aujourd’hui"
+        "title": "Un employé ne s’est pas présenté aujourd’hui",
+        "group_one": "Un salarié ne s’est pas présenté aujourd’hui",
+        "group_other": "{{count}} salariés ne se sont pas présentés aujourd’hui"
       }
     },
     "overtime": {
@@ -527,7 +538,9 @@
     },
     "approvals": {
       "overdue_digest": {
-        "title": "Des demandes vous attendent depuis plus de deux jours"
+        "title": "Des demandes attendent votre décision",
+        "group_one": "Une demande attend votre décision depuis un moment",
+        "group_other": "{{count}} demandes attendent votre décision depuis un moment"
       }
     },
     "documents": {
@@ -605,5 +618,9 @@
         "title": "Nouvelle annonce de la direction"
       }
     }
+  },
+  "announcement": {
+    "from": "De {{name}} · {{when}}",
+    "close": "Fermer"
   }
 }

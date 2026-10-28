@@ -17,6 +17,7 @@ import {
 import {
   assignRole,
   createUser,
+  deleteUser,
   getEffectivePermissions,
   getUser,
   getUserRoles,
@@ -231,5 +232,19 @@ export function useSendVerificationEmail(userId: string) {
         void refreshUser();
       }
     },
+  });
+}
+
+/*
+ * Delete (or terminate, when they have
+ * history): refresh the lists and the
+ * profile.
+ */
+export function useDeleteUser(userId: string) {
+  const refresh = useRefreshUserAccess();
+
+  return useMutation({
+    mutationFn: () => deleteUser(userId),
+    onSuccess: () => refresh(userId),
   });
 }

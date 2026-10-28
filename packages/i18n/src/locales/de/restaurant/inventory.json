@@ -155,6 +155,29 @@
         "title": "Systemlager: Ausschuss",
         "description": "Enthält beschädigte, ausgesonderte Ware. Es wird vom System verwaltet – Bearbeiten, Sperren und Bewegungen sind nicht möglich."
       }
+    },
+    "remove": {
+      "button": "Lager löschen",
+      "description": "Seine Regale werden archiviert und seine Lieferverbindungen entfernt. Es muss leer sein, ohne offene Umlagerungen oder Inventuren.",
+      "fix": {
+        "stock": "Bestand ansehen",
+        "stockQty": "Bestand ansehen",
+        "openTransfers": "Umlagerungen öffnen",
+        "openCount": "Inventuren öffnen"
+      }
+    },
+    "restore": {
+      "title": "„{{name}}“ wiederherstellen?",
+      "description": "Es erscheint wieder in den Listen und kann erneut verwendet werden.",
+      "shelves": "Mit ihm archivierte Lagerplätze kommen ebenfalls zurück.",
+      "links": "Seine Lieferverbindungen kommen im automatischen Modus zurück; im manuellen Modus fügen Sie sie erneut hinzu.",
+      "defaults": "Standardlagerplätze von Artikeln darin werden nicht wiederhergestellt; legen Sie sie bei Bedarf neu fest.",
+      "frozen": "War es gesperrt, bleibt es gesperrt.",
+      "confirm": "Lager wiederherstellen",
+      "cancel": "Abbrechen",
+      "success": "„{{name}}“ wurde wiederhergestellt.",
+      "bannerTitle": "Dieses Lager ist archiviert",
+      "bannerHint": "Es ist in Listen ausgeblendet und kann erst nach der Wiederherstellung verwendet werden."
     }
   },
   "detail": {
@@ -406,8 +429,12 @@
         "supplier": "Von einem Lieferanten",
         "supplierHint": "Ein Einkauf: Das Lieferantenkonto wird belastet.",
         "opening": "Anfangsbestand",
-        "openingHint": "Ware, die Sie schon hatten, zum ersten Mal erfasst.",
-        "supplierField": "Lieferant"
+        "openingHint": "Für den ersten Tag im System oder die erste Erfassung vorhandener Ware.",
+        "supplierField": "Lieferant",
+        "explainer": "Ein Wareneingang ist neue Ware von außerhalb des Restaurants. Um Ware zwischen Ihren Lagern zu bewegen, nutzen Sie eine Umlagerungsanfrage.",
+        "noSupplierLinks": "«{{name}}» erhält keine Ware von Lieferanten – sie kommt per Umlagerungsanfrage.",
+        "requestTransfer": "Umlagerung in dieses Lager anfragen",
+        "allowedSuppliers": "Lieferanten, die hierher liefern dürfen: {{names}}."
       }
     },
     "reasonLine": "Notiz: {{reason}}",
@@ -671,6 +698,10 @@
       "changed": "Bewertungsmethode auf {{method}} geändert.",
       "currentOption": "{{method}} (aktuell)",
       "futureOnly": "Gilt nur für kommende Bewegungen. Vergangene Kosten ändern sich nie."
+    },
+    "remove": {
+      "button": "Artikel löschen",
+      "description": "Nur ein Artikel ohne Bestand kann gelöscht werden. Ein Artikel mit Verlauf wird archiviert – Sie können ihn später wiederherstellen."
     }
   },
   "batches": {
@@ -915,6 +946,10 @@
       "removeTitle": "Standardregal in {{warehouse}} entfernen?",
       "removeDescription": "Eingänge hier brauchen dann jedes Mal ein gewähltes Regal.",
       "removed": "Standardregal entfernt."
+    },
+    "remove": {
+      "button": "Regal löschen",
+      "description": "Nur ein leeres Regal kann gelöscht werden. Es ist dann für keinen Artikel mehr Standardregal."
     }
   },
   "relocation": {
@@ -1490,7 +1525,8 @@
       "rejected": "Abgelehnt",
       "returned": "Zurückgeschickt",
       "writtenOff": "Abgeschrieben",
-      "inTransit": "Unterwegs"
+      "inTransit": "Unterwegs",
+      "pendingRejected": "Abgelehnt, wartet auf Rückgabe oder Ausbuchung"
     },
     "form": {
       "back": "Umlagerungen",
@@ -1509,11 +1545,7 @@
       "addLine": "Zeile hinzufügen",
       "removeLine": "Zeile {{line}} entfernen",
       "batch": "Charge",
-      "batchAuto": "Automatisch (nächstes Ablaufdatum)",
-      "batchHint": "Automatisch lassen, außer eine bestimmte Charge muss raus.",
       "fromShelf": "Aus Regal",
-      "fromShelfHint": "Optional – leer = beliebiges Regal.",
-      "anyShelf": "Beliebiges Regal",
       "lineNote": "Notiz",
       "tooManyLines": "Höchstens 200 Zeilen pro Umlagerung.",
       "noLines": "Vor dem Einreichen mindestens eine Zeile hinzufügen.",
@@ -1529,7 +1561,45 @@
       "rejectedTitle": "Diese Anforderung wurde abgelehnt – korrigieren und erneut einreichen",
       "notDraft": "Nur Entwürfe können bearbeitet werden.",
       "openTransfer": "Umlagerung öffnen",
-      "shortageToast": "Für einige Zeilen reicht der Bestand nicht – siehe markierte Zeilen."
+      "shortageToast": "Für einige Zeilen reicht der Bestand nicht – siehe markierte Zeilen.",
+      "warehousesBlocked": "Die Lagerliste konnte nicht geladen werden",
+      "warehousesBlockedHint": "Der Server hat die Lagerliste für Ihre Rolle verweigert, daher sind die Auswahlfelder leer. Bitten Sie Ihren Administrator, die Berechtigung „Lager → Anzeigen“ und die Ebene der Rolle zu prüfen.",
+      "readOnlyDraft": "Dieser Entwurf kann nur eingereicht werden",
+      "readOnlyDraftHint": "Sie dürfen Umlagerungsentwürfe nicht ändern, daher werden Ihre Änderungen hier nicht gespeichert. Sie können ihn unverändert einreichen.",
+      "intent": {
+        "label": "Was möchten Sie tun?",
+        "request": "Ware für mein Lager anfordern",
+        "requestHint": "Bitten Sie ein mit Ihrem verbundenes Lager, Ihnen Ware zu senden.",
+        "send": "Ware aus meinem Lager senden",
+        "sendHint": "Ware verteilen oder an ein Hauptlager zurückgeben.",
+        "sourceFromLinks": "Nur Lager, die an Ihres senden dürfen.",
+        "destinationMine": "Das Lager, in dem die Ware ankommen soll (Ihres).",
+        "destinationFirst": "Zuerst „An“ wählen"
+      },
+      "summary": {
+        "request": "Sie bitten «{{from}}», Ware an «{{to}}» zu senden. Das sendende Lager gibt frei und versendet; Sie nehmen sie an.",
+        "send": "Sie senden Ware von «{{from}}» an «{{to}}». Freigegeben wird sie von jemandem mit Freigaberecht beim sendenden Lager."
+      },
+      "available": "Verfügbar: {{qty}}",
+      "noStockIn": "Keine Ware verfügbar in «{{name}}».",
+      "overAvailable": "Mehr als verfügbar ({{qty}}). Die Anfrage kann beim Einreichen abgelehnt werden.",
+      "noBatch": "Keine Charge",
+      "lineSource": {
+        "byIssuer": "Das sendende Lager wählt Lagerplatz und Charge beim Warenausgang.",
+        "sourceFirst": "Zuerst die Lager wählen",
+        "itemFirst": "Zuerst den Artikel wählen",
+        "pickShelf": "Lagerplatz wählen",
+        "noShelf": "Auf keinem Lagerplatz",
+        "notOnShelf": "Dieser Artikel liegt in diesem Lager auf keinem Lagerplatz.",
+        "shelfFirst": "Zuerst den Lagerplatz wählen",
+        "pickBatch": "Charge wählen",
+        "shelfRequired": "Wählen Sie den Lagerplatz, von dem gesendet wird",
+        "batchRequired": "Wählen Sie die zu sendende Charge",
+        "fixLines_one": "Lagerplatz und Charge in {{count}} Zeile wählen.",
+        "fixLines_other": "Lagerplatz und Charge in {{count}} Zeilen wählen."
+      },
+      "linesCleared_one": "{{count}} Zeile geleert: «{{name}}» hat den Artikel nicht.",
+      "linesCleared_other": "{{count}} Zeilen geleert: «{{name}}» hat die Artikel nicht."
     },
     "actions": {
       "edit": "Bearbeiten",
@@ -1677,12 +1747,11 @@
       "button": "An Absender zurück",
       "title": "Zurück ins abgebende Lager",
       "description": "Noch unterwegs befindliche Ware geht zurück nach {{from}}.",
-      "shelf": "Zurück ins Regal",
-      "defaultShelf": "Regal der Zeile oder Standardregal",
       "reason": "Grund",
       "reasonPlaceholder": "z. B. beim Transport beschädigt",
       "submit": "Zurückschicken",
-      "success": "Rücksendung von {{number}} erfasst."
+      "success": "Rücksendung von {{number}} erfasst.",
+      "autoShelf": "Die Ware geht an «{{from}}» zurück, auf den Lagerplatz und die Charge, von denen sie kam. Das sendende Lager kann sie später umlagern."
     },
     "writeOff": {
       "button": "Abschreiben",
@@ -1798,6 +1867,190 @@
       "quantities": "Mengen",
       "mixedUnits": "Summen in Basiseinheiten über alle Artikel.",
       "byStatus": "Nach Status"
+    },
+    "nextStep": {
+      "resolveTitle": "Noch ein Schritt, bis diese Umlagerung empfangen ist",
+      "resolveBody": "Alles Angekommene wurde angenommen. Noch unterwegs: {{items}}. Geben Sie es an «{{source}}» zurück oder buchen Sie es als Differenz aus – dann wird die Umlagerung «Empfangen».",
+      "resolveTip": "Ist die Ware wirklich beschädigt oder abgelaufen, buchen Sie sie aus; ist sie in Ordnung, geben Sie sie an den Absender zurück.",
+      "resolveNoPermission": "Dafür braucht es das Recht, Ware unterwegs zurückzugeben oder Differenzen auszubuchen, für «{{warehouse}}». Fragen Sie Ihre Lagerleitung.",
+      "item": "{{qty}} {{item}}",
+      "itemWithReason": "{{item}} (abgelehnt: {{reason}})",
+      "finalizeTitle": "Letzter Schritt: Umlagerung abschließen",
+      "finalizeBody": "Die gesamte Ware ist geklärt. Der Abschluss sperrt die Umlagerung endgültig.",
+      "finalizeNoPermission": "Der Abschluss braucht das Recht, Eingänge für «{{warehouse}}» abzuschließen. Fragen Sie Ihre Lagerleitung."
     }
+  },
+  "unknown": {
+    "movement": "Andere Lagerbewegung",
+    "status": "Anderer Status",
+    "storage": "Andere Lagerart"
+  },
+  "supplyLinks": {
+    "title": "Lieferverbindungen",
+    "description": "Wer an wen liefern darf: zwischen Lagern für Umlagerungen und von Lieferanten für den Wareneingang.",
+    "add": "Neue Verbindung",
+    "search": "Lager, Filiale oder Lieferant suchen",
+    "tabIntro": "Woher dieses Lager Ware bekommt und wohin es sendet. Alle Verbindungen werden gemeinsam verwaltet unter",
+    "openPage": "Lieferverbindungen",
+    "here": "hier",
+    "mainWarehouse": "Hauptlager",
+    "supplier": "Lieferant",
+    "anySupplier": "Jeder Lieferant",
+    "anySupplierHint": "Alle Lieferanten",
+    "priority": "Priorität {{priority}}",
+    "return": "Rückgabe",
+    "disabledBadge": "Ausgeschaltet",
+    "showOff": "Ausgeschaltete anzeigen",
+    "openTransfersNote": "Das Ändern oder Löschen einer Verbindung wirkt sich nie auf bereits offene Umlagerungen aus.",
+    "origin": {
+      "auto": "Automatisch",
+      "manual": "Manuell"
+    },
+    "originFilter": {
+      "all": "Alle",
+      "auto": "Automatisch",
+      "manual": "Manuell"
+    },
+    "kind": {
+      "label": "Art der Verbindung",
+      "warehouse": "Zwischen Lagern",
+      "supplier": "Von Lieferanten"
+    },
+    "receives_one": "Erhält von (1)",
+    "receives_other": "Erhält von ({{count}})",
+    "sends_one": "Sendet an (1)",
+    "sends_other": "Sendet an ({{count}})",
+    "receivesNone": "Erhält noch von niemandem.",
+    "sendsNone": "Sendet noch an niemanden.",
+    "groups": {
+      "main": "Hauptlager",
+      "branches": "Filiallager"
+    },
+    "empty": {
+      "warehouse": {
+        "title": "Keine Verbindungen zwischen Lagern",
+        "description": "Fügen Sie eine Verbindung hinzu, damit ein Lager an ein anderes umlagern kann."
+      },
+      "supplier": {
+        "title": "Keine Lieferantenverbindungen",
+        "description": "Fügen Sie eine Verbindung hinzu, damit ein Lager von einem Lieferanten (oder jedem Lieferanten) empfangen kann."
+      }
+    },
+    "row": {
+      "actions": "Aktionen für {{link}}",
+      "changePriority": "Priorität ändern",
+      "disable": "Ausschalten",
+      "enable": "Einschalten",
+      "delete": "Verbindung löschen",
+      "enabled": "{{link}} ist wieder aktiv.",
+      "disabled": "{{link}} ist ausgeschaltet."
+    },
+    "delete": {
+      "remove": "Die Verbindung wird endgültig gelöscht. Offene Umlagerungen sind nicht betroffen.",
+      "switchOff": "Das ist eine automatische Verbindung: Sie wird dauerhaft ausgeschaltet und das System stellt sie nicht wieder her. Unter „Ausgeschaltete anzeigen“ können Sie sie wieder einschalten. Offene Umlagerungen sind nicht betroffen.",
+      "removed": "Die Verbindung wurde gelöscht.",
+      "switchedOff": "Die Verbindung wurde ausgeschaltet. Das System stellt sie nicht wieder her."
+    },
+    "priorityDialog": {
+      "title": "Priorität ändern",
+      "description": "Gibt es mehrere Quellen, wird Priorität 1 zuerst vorgeschlagen.",
+      "saved": "Die Priorität ist jetzt {{priority}}."
+    },
+    "mode": {
+      "label": "Wie Verbindungen entstehen",
+      "ownerOnly": "Nur ein Inhaber kann das ändern.",
+      "automatic": {
+        "title": "Automatisch",
+        "short": "Automatisch",
+        "description": "Das System legt die üblichen Verbindungen selbst an und hält sie aktuell, auch für neue Lager. Eigene Verbindungen können Sie trotzdem hinzufügen."
+      },
+      "manual": {
+        "title": "Manuell",
+        "short": "Manuell",
+        "description": "Es gibt nur die Verbindungen, die Sie anlegen. Ein neues Lager kann erst senden oder empfangen, wenn Sie es verbinden."
+      },
+      "flow": {
+        "anySupplier": "Jeder Lieferant",
+        "main": "Hauptlager",
+        "branches": "Filiallager",
+        "returns": "(Rückgaben)",
+        "note": "Keine automatischen Verbindungen zwischen zwei Lagern derselben Filiale oder zwischen zwei Hauptlagern."
+      },
+      "toManual": {
+        "title": "Auf manuell umstellen?",
+        "description": "Ab jetzt legen Sie jede Verbindung selbst an. Was soll mit den automatischen Verbindungen geschehen?",
+        "confirm": "Auf manuell umstellen",
+        "keep": "Behalten und ergänzen",
+        "keepHint": "Jetzt ändert sich nichts; neue Lager werden aber nicht mehr automatisch verbunden.",
+        "remove_one": "Die automatische Verbindung löschen (1)",
+        "remove_other": "Die automatischen Verbindungen löschen ({{count}})",
+        "removeHint": "Umlagerungen und Wareneingang stoppen dort, wo Sie keine eigene Verbindung anlegen.",
+        "removed_one": "Jetzt manuell. 1 automatische Verbindung wurde gelöscht.",
+        "removed_other": "Jetzt manuell. {{count}} automatische Verbindungen wurden gelöscht.",
+        "kept": "Jetzt manuell. Die automatischen Verbindungen wurden behalten."
+      },
+      "toAutomatic": {
+        "title": "Auf automatisch umstellen?",
+        "description": "Das System ergänzt fehlende übliche Verbindungen und hält sie für neue Lager aktuell. Ihre eigenen Verbindungen bleiben.",
+        "confirm": "Auf automatisch umstellen",
+        "done": "Jetzt automatisch. Fehlende Verbindungen wurden ergänzt."
+      }
+    },
+    "form": {
+      "title": "Neue Lieferverbindung",
+      "description": "Legen Sie fest, wer an wen senden darf.",
+      "submit": "Verbindung hinzufügen",
+      "created": "Die Verbindung wurde hinzugefügt.",
+      "switchedOn": "Die vorhandene Verbindung ist wieder aktiv.",
+      "from": "Von",
+      "fromWarehouse": "Ein Lager",
+      "fromWarehouseHint": "Für Umlagerungen zwischen Lagern.",
+      "fromSupplier": "Ein Lieferant",
+      "fromSupplierHint": "Für den Wareneingang von Lieferanten.",
+      "sourceWarehouse": "Sendendes Lager",
+      "pickWarehouse": "Lager wählen",
+      "noWarehouses": "Kein passendes Lager",
+      "whichSupplier": "Welcher Lieferant",
+      "oneSupplier": "Ein bestimmter Lieferant",
+      "to": "An",
+      "targetWarehouse": "Empfangendes Lager",
+      "priority": "Priorität",
+      "priorityHint": "1 = wird zuerst vorgeschlagen. 2, 3 … als Reserve.",
+      "preview": "Was diese Verbindung erlaubt",
+      "sentence": {
+        "warehouse": "«{{source}}» kann Umlagerungen an «{{target}}» senden.",
+        "anySupplier": "«{{target}}» kann Ware von jedem Lieferanten empfangen.",
+        "supplier": "«{{target}}» kann Ware von «{{supplier}}» empfangen."
+      },
+      "existsOff": {
+        "title": "Diese Verbindung gibt es schon, sie ist aber ausgeschaltet",
+        "description": "Schalten Sie die vorhandene Verbindung ein, statt eine neue anzulegen.",
+        "action": "Einschalten"
+      },
+      "errors": {
+        "targetRequired": "Wählen Sie das empfangende Lager.",
+        "sourceRequired": "Wählen Sie das sendende Lager.",
+        "supplierRequired": "Wählen Sie einen Lieferanten.",
+        "self": "Ein Lager kann nicht an sich selbst senden.",
+        "priority": "Ganze Zahl von 1 bis 99 verwenden."
+      }
+    },
+    "picker": {
+      "loading": "Wird geladen…",
+      "sourceFirst": "Zuerst „Von“ wählen",
+      "noTargets": "«{{name}}» hat noch keine Lieferverbindungen",
+      "noTargetsHint": "Ein Lager kann nur dorthin senden, wo eine Lieferverbindung es erlaubt. Bitten Sie einen Inhaber, eine anzulegen.",
+      "unlinkedTitle": "Das gewählte „An“ hat keine Lieferverbindung mehr",
+      "unlinkedHint": "Wählen Sie ein anderes Lager oder lassen Sie die Verbindung wieder einschalten.",
+      "noLink": "{{name}} — derzeit keine Verbindung",
+      "onHand": "Bestand {{qty}}",
+      "supplierFirst": "Zuerst den Lieferanten wählen",
+      "noSupplierTargets": "Dieser Lieferant ist mit keinem Lager verbunden",
+      "noSupplierTargetsHint": "Der Wareneingang von einem Lieferanten braucht eine Lieferverbindung zum Lager. Bitten Sie einen Inhaber, sie anzulegen.",
+      "notStocked": "Dieser Artikel hat in keinem verfügbaren Lager Bestand.",
+      "supplierNotLinked": "Dieser Lieferant ist nicht mit diesem Lager verbunden — wählen Sie eines aus der Liste.",
+      "noSources": "Noch kein Lager ist verbunden, um an «{{name}}» zu senden"
+    },
+    "routeName": "{{source}} an {{target}}"
   }
 }

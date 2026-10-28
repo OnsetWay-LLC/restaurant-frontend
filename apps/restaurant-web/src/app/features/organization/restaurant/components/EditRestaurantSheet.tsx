@@ -53,6 +53,14 @@ import type {
   RestaurantProfile,
 } from "../restaurant.types";
 
+import {
+  Controller,
+} from "react-hook-form";
+
+import {
+  PhoneField,
+} from "../../../../lib/phone-field";
+
 type TextField = Exclude<
   keyof RestaurantFormValues,
   "countryCode" | "currencyCode" | "timezone"
@@ -121,6 +129,10 @@ export function EditRestaurantSheet({
         restaurantFormValues(
           restaurant,
         ),
+      fieldCodes: {
+        INVALID_PHONE:
+          "phone",
+      },
     });
 
   const {
@@ -250,6 +262,23 @@ export function EditRestaurantSheet({
                 t,
               )}
             >
+              {field.name === "phone" ? (
+                <Controller
+                  control={form.control}
+                  name="phone"
+                  render={({ field: phone }) => (
+                    <PhoneField
+                      id="restaurant-phone"
+                      value={phone.value}
+                      onChange={phone.onChange}
+                      onBlur={phone.onBlur}
+                      isInvalid={Boolean(
+                        errors.phone,
+                      )}
+                    />
+                  )}
+                />
+              ) : (
               <Input
                 type={
                   field.type ??
@@ -268,6 +297,7 @@ export function EditRestaurantSheet({
                   field.name,
                 )}
               />
+              )}
             </FormField>
           ),
         )}

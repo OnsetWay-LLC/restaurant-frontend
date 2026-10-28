@@ -11,6 +11,7 @@ import type { Role } from "../users/users.types";
 
 import {
   applyToDraft,
+  applyWithViewRule,
   createRoleSchema,
   CREATE_ROLE_DEFAULTS,
   descendantIds,
@@ -20,7 +21,11 @@ import {
   inheritedFromParents,
   isRoleEditable,
   ROLE_CODE_PATTERN,
+  roleDetailsPatch,
+  roleLabel,
+  suggestedScope,
   suggestRoleCode,
+  SYSTEM_ROLES,
 } from "./role-logic";
 
 /*
@@ -195,6 +200,33 @@ describe("role draft", () => {
   });
 });
 
+describe("every action needs its view", () => {
+  const catalog = new Set(["trf.transfer_request.view", "trf.transfer_request.create", "trf.transfer_request.update", "app.pos.access"]);
+
+  it("allowing an action allows its view", () => {
+    const result = applyWithViewRule(new Map(), ["trf.transfer_request.create"], "allow", catalog);
+    expect(result.draft.get("trf.transfer_request.view")).toBe("allow");
+    expect(result.viewAdded).toEqual(["trf.transfer_request.view"]);
+  });
+
+  it("not when a parent role already gives the view, nor for codes without a view", () => {
+    const inherited = new Map<string, "allow" | "deny">([["trf.transfer_request.view", "allow"]]);
+    expect(applyWithViewRule(new Map(), ["trf.transfer_request.create"], "allow", catalog, inherited).viewAdded).toEqual([]);
+    expect(applyWithViewRule(new Map(), ["app.pos.access"], "allow", catalog).viewAdded).toEqual([]);
+  });
+
+  it("taking the view away takes the row's allowed actions, keeps denies", () => {
+    const draft = new Map<string, "allow" | "deny">([
+      ["trf.transfer_request.view", "allow"],
+      ["trf.transfer_request.create", "allow"],
+      ["trf.transfer_request.update", "deny"],
+    ]);
+    const result = applyWithViewRule(draft, ["trf.transfer_request.view"], "none", catalog);
+    expect([...result.draft]).toEqual([["trf.transfer_request.update", "deny"]]);
+    expect(result.actionsRemoved).toEqual(["trf.transfer_request.create"]);
+  });
+});
+
 function role(id: string, parentRoleId: string | null, permissions: Role["permissions"] = []): Role {
   return {
     id,
@@ -295,5 +327,36 @@ describe("section names (owner_module)", () => {
     expect(groups).toHaveLength(1);
     expect(groups[0].label).toBe("Employees");
     expect(groups[0].rows.map((row) => row.key).sort()).toEqual(["hr.employee", "hr.salary"]);
+  });
+});
+
+describe("system roles (after-test contract §F)", () => {
+  it("the 21 fixed roles, each with a usual scope", () => {
+    expect(Object.keys(SYSTEM_ROLES)).toHaveLength(21);
+    expect(suggestedScope({ code: "OWNER", isSystemRole: true })).toBe("tenant");
+    expect(suggestedScope({ code: "STOREKEEPER", isSystemRole: true })).toBe("branch");
+    expect(suggestedScope({ code: "HR_MANAGER" })).toBe("tenant");
+  });
+
+  it("the owner's own roles keep their own name and get no suggestion", () => {
+    expect(roleLabel({ code: "FLOOR_SUPERVISOR", name: "مشرف صالة", isSystemRole: false })).toBe("مشرف صالة");
+    expect(suggestedScope({ code: "ACCOUNTANT", isSystemRole: false })).toBeNull();
+  });
+
+  it("a system role is always named (never blank)", () => {
+    expect(roleLabel({ code: "CASHIER", name: "Cashier", isSystemRole: true })).not.toBe("");
+  });
+});
+
+describe("roleDetailsPatch", () => {
+  const role = { name: "Floor", description: null, requiresMfa: false };
+
+  it("sends only what changed", () => {
+    expect(roleDetailsPatch(role, { name: " Floor ", description: "", requiresMfa: false })).toEqual({});
+    expect(roleDetailsPatch(role, { name: "Hall", description: "Evenings", requiresMfa: true })).toEqual({
+      name: "Hall",
+      description: "Evenings",
+      requires_mfa: true,
+    });
   });
 });

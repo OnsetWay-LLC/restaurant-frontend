@@ -1,0 +1,170 @@
+{
+  "settings": {
+    "title": "Ajustes de notificaciones",
+    "description": "Cuándo salen los recordatorios y cuánto se guardan las notificaciones.",
+    "scheduler": {
+      "title": "Recordatorios automáticos",
+      "on": "Activados: el sistema envía los recordatorios solo, a las horas de abajo.",
+      "off": "Desactivados: no sale ningún recordatorio.",
+      "offTitle": "Todos los recordatorios automáticos están desactivados",
+      "offDescription": "Se detienen los recordatorios de turnos, documentos, lotes y aprobaciones. Las notificaciones de solicitudes y decisiones siguen llegando."
+    },
+    "runHour": {
+      "label": "Hora de ejecución diaria",
+      "hint": "Los recordatorios diarios (documentos, contratos, lotes, períodos, resumen de aprobaciones) salen a esta hora, hora del restaurante."
+    },
+    "groups": {
+      "attendance": {
+        "title": "Asistencia",
+        "description": "Recordatorios de turnos y fichajes."
+      },
+      "documents": {
+        "title": "Documentos y contratos",
+        "description": "Con cuánta antelación se entera RR. HH. de lo que vence."
+      },
+      "work": {
+        "title": "Contabilidad y aprobaciones",
+        "description": "Períodos por cerrar y solicitudes pendientes."
+      },
+      "retention": {
+        "title": "Conservación",
+        "description": "Las notificaciones más antiguas se borran pasado este tiempo."
+      }
+    },
+    "fields": {
+      "shift_reminder_minutes": "Recordar al empleado antes del turno",
+      "absent_after_minutes": "Avisar al encargado si nadie ha fichado tras",
+      "missing_checkout_minutes": "Recordar el fichaje de salida tras el fin del turno",
+      "document_expiry_days": "Antes de que venza un documento",
+      "contract_ending_days": "Antes de que termine un contrato",
+      "probation_ending_days": "Antes de que termine el período de prueba",
+      "period_closing_days": "Antes de que cierre un período contable",
+      "overdue_approval_hours": "Recordar aprobaciones que esperan más de",
+      "retention_read_days": "Borrar las notificaciones leídas tras",
+      "retention_all_days": "Borrar todas las notificaciones tras",
+      "daily_run_hour": "Hora de ejecución diaria"
+    },
+    "units": {
+      "minutes": "minutos",
+      "hours": "horas",
+      "days": "días"
+    },
+    "range": "De {{min}} a {{max}} {{unit}}",
+    "zeroOff": "0 lo desactiva",
+    "isOff": "Desactivado",
+    "batches": {
+      "title": "Los recordatorios de vencimiento de lotes siguen los ajustes de inventario.",
+      "link": "Abrir los ajustes de inventario"
+    },
+    "errors": {
+      "whole": "Escribe un número entero.",
+      "range": "Escribe un número dentro del rango permitido.",
+      "retention": "Debe ser al menos igual al de las notificaciones leídas."
+    },
+    "saved": "Ajustes de notificaciones guardados",
+    "discard": "Descartar cambios",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "updatedAt": "Último cambio {{when}}",
+    "neverUpdated": "Se usan los ajustes predeterminados"
+  },
+  "jobs": {
+    "title": "Tareas programadas",
+    "description": "Lo que se ejecuta solo, cuándo se ejecutó por última vez y cómo fue. «Ejecutar ahora» nunca envía dos veces el mismo recordatorio.",
+    "empty": "Aún no hay tareas.",
+    "names": {
+      "shift_starting": "Turno a punto de empezar",
+      "absent_today": "Ausencias de hoy",
+      "missing_checkout": "Fichaje de salida olvidado",
+      "documents_expiry": "Documentos por vencer",
+      "contracts_ending": "Fin de contratos y períodos de prueba",
+      "batches_expiry": "Lotes por vencer",
+      "period_closing": "Cierre de período",
+      "overdue_digest": "Resumen de aprobaciones pendientes",
+      "retention": "Borrado de notificaciones antiguas"
+    },
+    "unknown": "Otra tarea",
+    "frequency": {
+      "minute": "Cada minuto",
+      "daily": "Cada día"
+    },
+    "status": {
+      "ok": "Correcta",
+      "error": "Fallida",
+      "running": "En curso",
+      "never": "Aún no se ha ejecutado"
+    },
+    "count_one": "1 notificación enviada",
+    "count_other": "{{count}} notificaciones enviadas",
+    "lastRun": "Última ejecución {{when}}",
+    "neverRun": "Aún no se ha ejecutado",
+    "run": "Ejecutar ahora",
+    "ran_one": "{{name}} se ejecutó: 1 notificación nueva",
+    "ran_other": "{{name}} se ejecutó: {{count}} notificaciones nuevas",
+    "failed": "{{name}} falló"
+  },
+  "announcements": {
+    "title": "Anuncios",
+    "description": "Mensajes de la dirección que llegan a la campana de todos.",
+    "new": "Nuevo anuncio",
+    "showWithdrawn": "Mostrar retirados",
+    "empty": {
+      "title": "Aún no hay anuncios",
+      "description": "Escribe uno para llegar a todos, a algunas sucursales o a algunos roles a la vez."
+    },
+    "sentBy": "{{name}} · {{when}}",
+    "active": "Activo",
+    "withdrawnOn": "Retirado {{when}}",
+    "recipients_one": "Llegó a 1 persona",
+    "recipients_other": "Llegó a {{count}} personas",
+    "withdraw": "Retirar",
+    "withdrawTitle": "¿Retirar «{{title}}»?",
+    "withdrawDescription_one": "Desaparecerá de la campana de la persona que lo recibió. No se puede deshacer.",
+    "withdrawDescription_other": "Desaparecerá de la campana de las {{count}} personas que lo recibieron. No se puede deshacer.",
+    "cancel": "Cancelar",
+    "withdrawn": "Anuncio retirado",
+    "sent_one": "Anuncio enviado a 1 persona",
+    "sent_other": "Anuncio enviado a {{count}} personas",
+    "audience": {
+      "all": "Todos",
+      "allHint": "Todos los usuarios activos del restaurante",
+      "branches": "Sucursales",
+      "branchesHint": "Todos los que trabajan en las sucursales que elijas",
+      "roles": "Roles",
+      "rolesHint": "Todos los que tengan los roles que elijas",
+      "branchesCount_one": "1 sucursal",
+      "branchesCount_other": "{{count}} sucursales",
+      "rolesCount_one": "1 rol",
+      "rolesCount_other": "{{count}} roles",
+      "andMore": "{{names}} y {{count}} más"
+    },
+    "form": {
+      "title": "Nuevo anuncio",
+      "description": "Llega al instante a la campana de todos los que elijas.",
+      "send": "Enviar anuncio",
+      "preview": "Así se verá",
+      "previewTitle": "Aquí aparece tu título",
+      "previewBody": "Y aquí las primeras líneas de tu texto."
+    },
+    "fields": {
+      "title": "Título",
+      "titlePlaceholder": "p. ej. Reunión de equipo el jueves",
+      "body": "Texto",
+      "bodyPlaceholder": "Escribe lo que todos deben saber…",
+      "audience": "Quién lo recibe",
+      "branches": "Sucursales",
+      "allBranches": "Todas mis sucursales",
+      "roles": "Roles",
+      "left_one": "Queda 1 carácter",
+      "left_other": "Quedan {{count}} caracteres"
+    },
+    "errors": {
+      "title": "Escribe un título.",
+      "titleMax": "El título es demasiado largo.",
+      "body": "Escribe el texto.",
+      "bodyMax": "El texto es demasiado largo.",
+      "branches": "Elige al menos una sucursal.",
+      "roles": "Elige al menos un rol."
+    }
+  }
+}

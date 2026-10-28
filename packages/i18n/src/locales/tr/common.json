@@ -69,7 +69,10 @@
     "apps": "Uygulamalar",
     "backToApps": "Uygulamalara dön",
     "myAccount": "Hesabım",
-    "notifications": "Bildirimler"
+    "notifications": "Bildirimler",
+    "forbiddenTitle": "Bu sayfaya erişiminiz yok",
+    "forbiddenDescription": "Rolünüz buna izin vermiyor. Yöneticinizden yetki isteyin veya rolü doğru düzeyde vermesini isteyin.",
+    "forbiddenNeeds": "Eksik yetki: {{permission}}. Yöneticinizden eklemesini ya da ortak veriyse rolü tüm restoran için vermesini isteyin."
   },
   "theme": {
     "appearance": "Görünüm",
@@ -102,5 +105,64 @@
   "comingSoon": {
     "title": "{{application}} yakında geliyor",
     "description": "Bu uygulama henüz hazır değil. Bu arada Hesabım bölümünden giriş-çıkış yapabilir ve vardiyalarını görebilirsin."
+  },
+  "delete": {
+    "title": "«{{name}}» silinsin mi?",
+    "description": "Devam etmeden önce kontrol edin.",
+    "outcomes": {
+      "deleted": "Hiç kullanılmadıysa → kalıcı olarak silinir.",
+      "archived": "Geçmişi varsa → arşivlenir: listelerden gizlenir, eski kayıtlarda görünmeye devam eder."
+    },
+    "confirm": "Sil",
+    "deleting": "Siliniyor…",
+    "blockedTitle": "Henüz silinemez:",
+    "success": {
+      "deleted": "«{{name}}» silindi.",
+      "archived": "«{{name}}» arşivlendi. Eski kayıtlarda kalır — görmek için «Arşivlenenleri göster»i açın."
+    },
+    "blockers": {
+      "assignments_one": "1 kullanıcıya atanmış",
+      "assignments_other": "{{count}} kullanıcıya atanmış",
+      "childRoles_one": "1 rol ondan miras alıyor",
+      "childRoles_other": "{{count}} rol ondan miras alıyor",
+      "childBranches_one": "Altında 1 şube var",
+      "childBranches_other": "Altında {{count}} şube var",
+      "warehouses_one": "İçinde 1 depo var",
+      "warehouses_other": "İçinde {{count}} depo var",
+      "employees_one": "1 aktif çalışan",
+      "employees_other": "{{count}} aktif çalışan",
+      "subDepartments_one": "1 alt departman",
+      "subDepartments_other": "{{count}} alt departman",
+      "positions_one": "1 unvan",
+      "positions_other": "{{count}} unvan",
+      "childPositions_one": "Altında 1 unvan var",
+      "childPositions_other": "Altında {{count}} unvan var",
+      "inUse": "Hâlâ kullanımda.",
+      "stock": "Hâlâ stok var.",
+      "stockQty": "Hâlâ stok var: {{qty}}.",
+      "headOffice": "Merkez ofis silinemez.",
+      "systemRole": "Sistem rolleri değiştirilemez veya silinemez.",
+      "systemWarehouse": "Sistem depoları silinemez.",
+      "openTransfers": "Açık transferler var — önce tamamlayın veya iptal edin.",
+      "openCount": "Açık bir sayım var — önce tamamlayın.",
+      "lastOwner": "Bu son aktif sahip — önce sahip rolünü başka birine verin.",
+      "self": "Kendi hesabınızı silemezsiniz."
+    }
+  },
+  "archived": {
+    "show": "Arşivlenenleri göster",
+    "badge": "Arşivlendi",
+    "since": "Arşivlendi {{date}}",
+    "notConnected": "henüz bağlı değil",
+    "restore": "Geri yükle",
+    "on": "{{date}} tarihinde arşivlendi"
+  },
+  "phone": {
+    "country": "Ülke kodu",
+    "noCountry": "Eşleşen ülke yok",
+    "placeholder": "79 123 4567",
+    "hint": "Ülke koduyla, ör. +962 79 123 4567.",
+    "invalid": "Numarayı ülke koduyla girin: + ve 7–15 rakam.",
+    "legacy": "Eski biçimde kaydedilmiş. Kaydederken uluslararası biçimde kaydedilecek."
   }
 }

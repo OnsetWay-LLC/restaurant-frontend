@@ -3,13 +3,17 @@ import {
 } from "react";
 
 import {
-  Archive,
   ArchiveRestore,
   ArrowDownToLine,
   Eye,
   Pencil,
   Ruler,
+  Trash2,
 } from "lucide-react";
+
+import {
+  DeleteEntityDialog,
+} from "@onsetway/app-kit";
 
 import {
   useNavigate,
@@ -37,9 +41,12 @@ import {
 } from "../stock/components/MovementSheet";
 
 import {
-  ArchiveItemDialog,
   RestoreItemDialog,
 } from "./components/ArchiveItemDialogs";
+
+import {
+  useDeleteItem,
+} from "./items.queries";
 
 import {
   ItemFormSheet,
@@ -56,7 +63,10 @@ import type {
  *
  * Same actions in the list's ⋯ menu and on
  * the item page, each behind its code:
- *   Open, Edit, Archive/Restore  inv.item.configure
+ *   Open, Edit, Delete/Restore   inv.item.configure
+ *     Delete (after-test §A): removed when
+ *     never used, archived when it has
+ *     history; refused while stock is left
  *   Units                        uom.item-unit.view
  *   Record movement              inv.movement.create
  *                                (active items only)
@@ -66,8 +76,10 @@ import type {
  */
 export function useItemActions({
   includeOpen = true,
+  onDeleted,
 }: {
   includeOpen?: boolean;
+  onDeleted?: () => void;
 } = {}) {
   const {
     t,
@@ -95,10 +107,13 @@ export function useItemActions({
     useState<Item | null>(null);
 
   const [
-    archiving,
-    setArchiving,
+    deleting,
+    setDeleting,
   ] =
     useState<Item | null>(null);
+
+  const removeItem =
+    useDeleteItem();
 
   const [
     restoring,
@@ -173,13 +188,13 @@ export function useItemActions({
                   setRestoring(item),
               }
             : {
-                id: "archive",
-                label: t("items.actions.archive"),
-                icon: <Archive />,
+                id: "delete",
+                label: t("items.remove.button"),
+                icon: <Trash2 />,
                 destructive: true,
                 separatorBefore: true,
                 onSelect: () =>
-                  setArchiving(item),
+                  setDeleting(item),
               },
         );
       }
@@ -199,13 +214,25 @@ export function useItemActions({
         item={editing}
       />
 
-      {archiving && (
-        <ArchiveItemDialog
-          key={archiving.id}
-          item={archiving}
+      {deleting && (
+        <DeleteEntityDialog
+          key={deleting.id}
+          open
           onOpenChange={(open) => {
             if (!open) {
-              setArchiving(null);
+              setDeleting(null);
+            }
+          }}
+          name={deleting.name}
+          description={t("items.remove.description")}
+          request={() =>
+            removeItem.mutateAsync(
+              deleting.id,
+            )
+          }
+          onDone={(outcome) => {
+            if (outcome === "deleted") {
+              onDeleted?.();
             }
           }}
         />
@@ -245,7 +272,7 @@ export function useItemActions({
     canConfigure,
     canMove,
     edit: setEditing,
-    archive: setArchiving,
+    remove: setDeleting,
     restore: setRestoring,
     move: setMoving,
   };

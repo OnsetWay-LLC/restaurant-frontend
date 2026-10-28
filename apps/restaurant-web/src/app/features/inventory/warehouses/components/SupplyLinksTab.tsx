@@ -1,9 +1,12 @@
 import {
   useState,
+  type ReactNode,
 } from "react";
 
 import {
-  ArrowRight,
+  ArrowDownToLine,
+  ArrowUpFromLine,
+  ExternalLink,
   Link2,
   Plus,
 } from "lucide-react";
@@ -21,63 +24,52 @@ import {
 } from "@onsetway/i18n";
 
 import {
-  Badge,
   Button,
   EmptyState,
   ErrorState,
-  IconTile,
   Skeleton,
 } from "@onsetway/ui";
-
-import {
-  WAREHOUSE_TYPE_ICON,
-} from "../../components/inventory-style";
 
 import {
   INV,
 } from "../../inventory-permissions";
 
 import {
-  linksOf,
-} from "../warehouse-logic";
+  SupplyLinkFormSheet,
+} from "../../supply-links/components/SupplyLinkFormSheet";
 
 import {
+  SupplyLinkRow,
+} from "../../supply-links/components/SupplyLinkRow";
+
+import {
+  useSupplyLinkMode,
   useSupplyLinks,
-} from "../warehouses.queries";
+} from "../../supply-links/supply-links.queries";
 
 import type {
   SupplyLink,
+} from "../../supply-links/supply-links.types";
+
+import type {
   Warehouse,
 } from "../warehouses.types";
 
-import {
-  SupplyLinkSheet,
-} from "./SupplyLinkSheet";
-
 /*
  * ==========================================
- * SUPPLY LINKS TAB
+ * SUPPLY LINKS TAB (one warehouse)
  * ==========================================
  *
  * GET /inventory/warehouse-supply-links
- * (inv.warehouse_supply_link.view, §10)
- *
- * Which warehouse restocks which — e.g. the
- * central store supplies Abdoun's store.
- * Two groups for this warehouse: "Supplies"
- * and "Supplied by", each link as a flow
- * card (source → target, priority 1 first).
- *
- * The API returns every link: filtered here
- * by this warehouse (asked the Backend for a
- * ?warehouse_id filter — question 6).
+ * ?warehouse_id= (after-test contract §D):
+ * links where this warehouse sends or
+ * receives — the same rows as the Supply
+ * links page, which manages them all.
  */
 export function SupplyLinksTab({
   warehouse,
-  warehouses,
 }: {
   warehouse: Warehouse;
-  warehouses: readonly Warehouse[];
 }) {
   const {
     t,
@@ -94,23 +86,18 @@ export function SupplyLinksTab({
     );
 
   const query =
-    useSupplyLinks(true);
+    useSupplyLinks({
+      warehouseId: warehouse.id,
+    });
+
+  const modeQuery =
+    useSupplyLinkMode();
 
   const [
     addOpen,
     setAddOpen,
   ] =
     useState(false);
-
-  const byId =
-    new Map(
-      warehouses.map(
-        (item) => [
-          item.id,
-          item,
-        ],
-      ),
-    );
 
   const addButton = (
     <Can permission={INV.supplyLinkCreate}>
@@ -124,7 +111,7 @@ export function SupplyLinksTab({
           aria-hidden="true"
           className="size-4"
         />
-        {t("links.add")}
+        {t("supplyLinks.add")}
       </Button>
     </Can>
   );
@@ -133,13 +120,13 @@ export function SupplyLinksTab({
     return (
       <div
         aria-busy="true"
-        className="grid gap-3 md:grid-cols-2"
+        className="grid gap-3"
       >
-        {[0, 1, 2, 3].map(
+        {[0, 1, 2].map(
           (index) => (
             <Skeleton
               key={index}
-              className="h-20 rounded-card"
+              className="h-16 rounded-card"
             />
           ),
         )}
@@ -150,15 +137,9 @@ export function SupplyLinksTab({
   if (query.isError) {
     return (
       <ErrorState
-        title={tCommon(
-          "composite.errorTitle",
-        )}
-        description={tCommon(
-          "composite.errorDescription",
-        )}
-        retryLabel={tCommon(
-          "composite.retry",
-        )}
+        title={tCommon("composite.errorTitle")}
+        description={tCommon("composite.errorDescription")}
+        retryLabel={tCommon("composite.retry")}
         onRetry={() => {
           void query.refetch();
         }}
@@ -169,26 +150,36 @@ export function SupplyLinksTab({
   const links =
     query.data ?? [];
 
-  const {
-    supplies,
-    suppliedBy,
-  } =
-    linksOf(
-      links,
-      warehouse.id,
-    );
+  const receives =
+    links
+      .filter((link) => link.target.id === warehouse.id)
+      .sort((a, b) => a.priority - b.priority);
+
+  const sends =
+    links
+      .filter((link) => link.source.id === warehouse.id)
+      .sort((a, b) => a.priority - b.priority);
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-2xl type-body-sm text-fg-secondary">
-          {t("links.intro")}
+          {t("supplyLinks.tabIntro")}{" "}
+          <Link
+            to="/inventory/supply-links"
+            className="inline-flex items-center gap-1 font-semibold text-brand-primary hover:underline"
+          >
+            {t("supplyLinks.openPage")}
+            <ExternalLink
+              aria-hidden="true"
+              className="size-3.5"
+            />
+          </Link>
         </p>
         {addButton}
       </div>
 
-      {supplies.length === 0 &&
-      suppliedBy.length === 0 ? (
+      {links.length === 0 ? (
         <div className="rounded-card border border-dashed border-border py-10">
           <EmptyState
             icon={
@@ -197,41 +188,39 @@ export function SupplyLinksTab({
                 className="size-6"
               />
             }
-            title={t("links.empty.title")}
-            description={t(
-              "links.empty.description",
-            )}
+            title={t("supplyLinks.empty.warehouse.title")}
+            description={t("supplyLinks.empty.warehouse.description")}
             action={addButton}
           />
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
-          <LinkGroup
-            title={t("links.suppliedBy")}
-            hint={t("links.suppliedByHint", {
-              name: warehouse.name,
+          <Group
+            icon={<ArrowDownToLine />}
+            title={t("supplyLinks.receives", {
+              count: receives.length,
             })}
-            links={suppliedBy}
-            byId={byId}
-            currentId={warehouse.id}
+            empty={t("supplyLinks.receivesNone")}
+            links={receives}
+            warehouseId={warehouse.id}
+            mode={modeQuery.data}
           />
-          <LinkGroup
-            title={t("links.supplies")}
-            hint={t("links.suppliesHint", {
-              name: warehouse.name,
+          <Group
+            icon={<ArrowUpFromLine />}
+            title={t("supplyLinks.sends", {
+              count: sends.length,
             })}
-            links={supplies}
-            byId={byId}
-            currentId={warehouse.id}
+            empty={t("supplyLinks.sendsNone")}
+            links={sends}
+            warehouseId={warehouse.id}
+            mode={modeQuery.data}
           />
         </div>
       )}
 
       {addOpen && (
-        <SupplyLinkSheet
-          warehouse={warehouse}
-          warehouses={warehouses}
-          links={links}
+        <SupplyLinkFormSheet
+          presetTargetId={warehouse.id}
           onOpenChange={setAddOpen}
         />
       )}
@@ -239,152 +228,43 @@ export function SupplyLinksTab({
   );
 }
 
-function LinkGroup({
+function Group({
+  icon,
   title,
-  hint,
+  empty,
   links,
-  byId,
-  currentId,
+  warehouseId,
+  mode,
 }: {
+  icon: ReactNode;
   title: string;
-  hint: string;
+  empty: string;
   links: SupplyLink[];
-  byId: Map<string, Warehouse>;
-  currentId: string;
+  warehouseId: string;
+  mode: Parameters<typeof SupplyLinkRow>[0]["mode"];
 }) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "restaurant/inventory",
-    );
-
   return (
-    <section className="space-y-3">
-      <div>
-        <h3 className="type-body font-semibold text-fg">
-          {title}{" "}
-          <span className="type-caption font-semibold text-fg-muted">
-            ({links.length})
-          </span>
-        </h3>
-        <p className="type-caption text-fg-secondary">
-          {hint}
-        </p>
-      </div>
-
+    <section className="min-w-0 space-y-3">
+      <h3 className="flex items-center gap-1.5 type-body font-semibold text-fg [&_svg]:size-4 [&_svg]:text-brand-primary">
+        {icon}
+        {title}
+      </h3>
       {links.length === 0 ? (
         <p className="rounded-card border border-dashed border-border px-4 py-5 text-center type-body-sm text-fg-muted">
-          {t("links.none")}
+          {empty}
         </p>
       ) : (
         <ul className="space-y-2.5">
-          {links.map(
-            (link) => (
-              <li
-                key={link.id}
-                className="
-                  flex
-                  items-center
-                  gap-3
-                  rounded-card
-                  border
-                  border-border
-                  bg-surface
-                  p-3.5
-                  shadow-xs
-                  dark:shadow-none
-                "
-              >
-                <Badge
-                  variant={
-                    link.priority === 1
-                      ? "primary"
-                      : "neutral"
-                  }
-                  className="shrink-0 tabular-nums"
-                >
-                  {t("links.priority", {
-                    priority:
-                      link.priority,
-                  })}
-                </Badge>
-
-                <FlowEnd
-                  warehouse={byId.get(
-                    link.sourceWarehouseId,
-                  )}
-                  isCurrent={
-                    link.sourceWarehouseId ===
-                    currentId
-                  }
-                />
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-brand-primary rtl:rotate-180"
-                />
-                <FlowEnd
-                  warehouse={byId.get(
-                    link.targetWarehouseId,
-                  )}
-                  isCurrent={
-                    link.targetWarehouseId ===
-                    currentId
-                  }
-                />
-              </li>
-            ),
-          )}
+          {links.map((link) => (
+            <SupplyLinkRow
+              key={link.id}
+              link={link}
+              currentWarehouseId={warehouseId}
+              mode={mode}
+            />
+          ))}
         </ul>
       )}
     </section>
-  );
-}
-
-function FlowEnd({
-  warehouse,
-  isCurrent,
-}: {
-  warehouse: Warehouse | undefined;
-  isCurrent: boolean;
-}) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "restaurant/inventory",
-    );
-
-  if (!warehouse) {
-    return (
-      <span className="min-w-0 flex-1 truncate type-body-sm text-fg-muted">
-        {t("common.unknownWarehouse")}
-      </span>
-    );
-  }
-
-  const Icon =
-    WAREHOUSE_TYPE_ICON[warehouse.type];
-
-  return (
-    <div className="flex min-w-0 flex-1 items-center gap-2">
-      <IconTile
-        icon={<Icon />}
-        size="sm"
-        shape="circle"
-      />
-      {isCurrent ? (
-        <span className="truncate type-body-sm font-semibold text-fg">
-          {warehouse.name}
-        </span>
-      ) : (
-        <Link
-          to={`/inventory/warehouses/${warehouse.id}`}
-          className="truncate rounded-sm type-body-sm font-semibold text-fg transition-colors hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-        >
-          {warehouse.name}
-        </Link>
-      )}
-    </div>
   );
 }

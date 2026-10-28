@@ -8,7 +8,12 @@ import {
   CirclePlay,
   Eye,
   Pencil,
+  Trash2,
 } from "lucide-react";
+
+import {
+  DeleteEntityDialog,
+} from "@onsetway/app-kit";
 
 import {
   useNavigate,
@@ -39,6 +44,10 @@ import {
 } from "./components/SupplierStatusDialog";
 
 import {
+  useDeleteSupplier,
+} from "./suppliers.queries";
+
+import {
   supplierStatusActions,
   type SupplierStatusAction,
 } from "./supplier-logic";
@@ -62,12 +71,17 @@ const STATUS_ICON = {
  * the supplier page:
  *   Open                          pur.supplier.view
  *   Edit / Stop / Reactivate /
- *   Blacklist                     pur.supplier.update (head office)
+ *   Blacklist / Delete            pur.supplier.update (head office)
+ *     Delete (after-test §A): removed when
+ *     never used; with history → archived
+ *     (stopped, its supply links removed)
  */
 export function useSupplierActions({
   includeOpen = true,
+  onDeleted,
 }: {
   includeOpen?: boolean;
+  onDeleted?: () => void;
 } = {}) {
   const {
     t,
@@ -98,6 +112,15 @@ export function useSupplierActions({
       supplier: Supplier;
       action: SupplierStatusAction;
     } | null>(null);
+
+  const [
+    deleting,
+    setDeleting,
+  ] =
+    useState<Supplier | null>(null);
+
+  const removeSupplier =
+    useDeleteSupplier();
 
   const itemsFor =
     (supplier: Supplier): RowActionItem[] => {
@@ -149,6 +172,16 @@ export function useSupplierActions({
           }),
       );
 
+      items.push({
+        id: "delete",
+        label: t("suppliers.remove.button"),
+        icon: <Trash2 />,
+        destructive: true,
+        separatorBefore: true,
+        onSelect: () =>
+          setDeleting(supplier),
+      });
+
       return items;
     };
 
@@ -163,6 +196,28 @@ export function useSupplierActions({
         }}
         supplier={editing}
       />
+
+      {deleting && (
+        <DeleteEntityDialog
+          key={deleting.id}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setDeleting(null);
+            }
+          }}
+          name={deleting.name}
+          description={t("suppliers.remove.description")}
+          request={() =>
+            removeSupplier.mutateAsync(
+              deleting.id,
+            )
+          }
+          onDone={() =>
+            onDeleted?.()
+          }
+        />
+      )}
 
       {changing && (
         <SupplierStatusDialog
@@ -184,6 +239,7 @@ export function useSupplierActions({
     dialogs,
     canUpdate,
     edit: setEditing,
+    remove: setDeleting,
     changeStatus: (
       supplier: Supplier,
       action: SupplierStatusAction,

@@ -1,5 +1,8 @@
 import {
+  useCallback,
+  useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -9,10 +12,13 @@ import {
 
 import {
   ArrowLeftRight,
+  ArrowDown,
   ArrowRight,
   BookmarkPlus,
   FileStack,
   Info,
+  LockKeyhole,
+  PackagePlus,
   Plus,
   Send,
 } from "lucide-react";
@@ -27,6 +33,7 @@ import {
   Link,
   useNavigate,
   useParams,
+  useSearchParams,
 } from "react-router-dom";
 
 import {
@@ -34,10 +41,12 @@ import {
 } from "@onsetway/access-control";
 
 import {
+  i18n,
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
+  Badge,
   Button,
   buttonVariants,
   Combobox,
@@ -46,12 +55,14 @@ import {
   FormField,
   InfoBanner,
   PageHeader,
+  SegmentedControl,
   Skeleton,
   Textarea,
   toast,
 } from "@onsetway/ui";
 
 import {
+  loadErrorOf,
   mapServerError,
 } from "../../../lib/server-errors";
 
@@ -72,15 +83,21 @@ import {
 } from "../../security/users/components/field-error";
 
 import {
+  formatQty,
+  isolate,
+} from "../inventory-format";
+
+import {
+  INV,
   TRF,
 } from "../inventory-permissions";
 
-import {
-  sortLocations,
-} from "../locations/locations-logic";
+import type {
+  StockPickList,
+} from "../items/components/ItemPicker";
 
 import {
-  useLocations,
+  useLocationBalances,
 } from "../locations/locations.queries";
 
 import type {
@@ -90,6 +107,15 @@ import type {
 import {
   useInventoryLookups,
 } from "../use-inventory-lookups";
+
+import {
+  NoLinksBanner,
+} from "../supply-links/components/NoLinksBanner";
+
+import {
+  useTransferDestinations,
+  useTransferSources,
+} from "../supply-links/link-pickers";
 
 import {
   SaveTemplateDialog,
@@ -114,6 +140,12 @@ import {
   TRANSFER_LINES_MAX,
   TRANSFER_NOTES_MAX,
   type TransferFormValues,
+  isReturnRoute,
+  lineSourceProblems,
+  stockedItems,
+  transferIntentDefault,
+  withoutLineSources,
+  type TransferIntent,
 } from "./transfer-logic";
 
 import {
@@ -126,6 +158,7 @@ import {
 
 import {
   useCreateTransfer,
+  useSourceStock,
   useStoreTransfer,
   useTransfer,
   useTransferAction,
@@ -212,8 +245,22 @@ export function TransferFormPage() {
   }
 
   if (query.isError || !query.data) {
+    const blocked =
+      loadErrorOf(query.error);
+
     return (
       <div className="rounded-card border border-border bg-surface py-10">
+        {blocked.forbidden ? (
+          <ErrorState
+            icon={<LockKeyhole aria-hidden="true" />}
+            title={tCommon("composite.forbiddenTitle")}
+            description={
+              blocked.permission
+                ? tCommon("composite.forbiddenNeeds", { permission: blocked.permission })
+                : tCommon("composite.forbiddenDescription")
+            }
+          />
+        ) : (
         <ErrorState
           title={tCommon(
             "composite.errorTitle",
@@ -228,6 +275,7 @@ export function TransferFormPage() {
             void query.refetch();
           }}
         />
+        )}
       </div>
     );
   }
@@ -296,11 +344,25 @@ function TransferEditor({
   const canSubmit =
     useCan(TRF.submit);
 
+  /*
+   * Changing a saved draft (its lines, its
+   * warehouses) needs trf.transfer_request.update.
+   */
+  const canUpdate =
+    useCan(TRF.update);
+
   const canUseTemplates =
     useCan(TRF.templateView);
 
   const canSaveTemplate =
     useCan(TRF.templateCreate);
+
+  /*
+   * "Send": shelves and batches of my
+   * warehouse (GET /inventory/location-balances).
+   */
+  const canViewBalances =
+    useCan(INV.balanceView);
 
   const create =
     useCreateTransfer();
@@ -353,6 +415,22 @@ function TransferEditor({
   ] =
     useState<"template" | "saveTemplate" | null>(null);
 
+  /*
+   * "Request a transfer to this warehouse"
+   * (?to=<id>, new requests only): "To" is
+   * set and "From" lists only warehouses
+   * linked to send there.
+   */
+  const [
+    searchParams,
+  ] =
+    useSearchParams();
+
+  const presetTo =
+    transfer
+      ? ""
+      : (searchParams.get("to") ?? "");
+
   const {
     form,
     alert,
@@ -364,7 +442,10 @@ function TransferEditor({
       defaultValues:
         transfer
           ? transferToForm(transfer)
-          : newTransferForm(),
+          : newTransferForm({
+              destinationWarehouseId:
+                presetTo,
+            }),
       fieldCodes: {
         SAME_WAREHOUSE:
           "destinationWarehouseId",
@@ -373,6 +454,14 @@ function TransferEditor({
         WAREHOUSE_FROZEN:
           "sourceWarehouseId",
         WAREHOUSE_NOT_FOUND:
+          "sourceWarehouseId",
+        /*
+         * After-test §D: no active link from
+         * "From" to "To".
+         */
+        SUPPLY_LINK_REQUIRED:
+          "destinationWarehouseId",
+        WAREHOUSE_ARCHIVED:
           "sourceWarehouseId",
       },
     });
@@ -398,24 +487,330 @@ function TransferEditor({
         form.control,
     }) as TransferFormValues;
 
-  const shelvesQuery =
-    useLocations(
-      values.sourceWarehouseId ||
-        null,
+  /*
+   * ---------- what people want to do ----------
+   * "request" (for my warehouse): "To" first,
+   * "From" follows its links (…/sources).
+   * "send" (from my warehouse): "From" first,
+   * "To" follows its links (…/targets).
+   */
+  const [
+    chosenIntent,
+    setChosenIntent,
+  ] =
+    useState<TransferIntent | null>(null);
+
+  const intent: TransferIntent =
+    chosenIntent ??
+    transferIntentDefault({
+      editing: Boolean(transfer),
+      sourceIsMine: transfer
+        ? lookups.warehouseById.has(
+            transfer.sourceWarehouseId,
+          )
+        : true,
+      presetTo,
+      warehouses: lookups.pickableWarehouses,
+    });
+
+  const requesting =
+    intent === "request";
+
+  const destinations =
+    useTransferDestinations(
+      requesting
+        ? ""
+        : (values.sourceWarehouseId ?? ""),
+      values.destinationWarehouseId ?? "",
+      saved?.destinationWarehouseName ??
+        lookups.warehouseName(
+          values.destinationWarehouseId,
+        ),
     );
 
-  const shelves =
+  const sources =
+    useTransferSources(
+      requesting
+        ? (values.destinationWarehouseId ?? "")
+        : "",
+      values.sourceWarehouseId ?? "",
+      saved?.sourceWarehouseName,
+    );
+
+  /*
+   * A warehouse that isn't mine (e.g. the
+   * main store for a branch user) is named
+   * from the link lists.
+   */
+  const nameOf =
+    (warehouseId: string | undefined) => {
+      if (!warehouseId) {
+        return "";
+      }
+
+      return (
+        lookups.warehouseById.get(warehouseId)?.name ??
+        sources.find(warehouseId)?.name ??
+        destinations.find(warehouseId)?.name ??
+        (warehouseId === saved?.sourceWarehouseId
+          ? saved.sourceWarehouseName
+          : warehouseId === saved?.destinationWarehouseId
+            ? saved.destinationWarehouseName
+            : lookups.warehouseName(warehouseId))
+      );
+    };
+
+  const typeOf =
+    (warehouseId: string | undefined) =>
+      warehouseId
+        ? (lookups.warehouseById.get(warehouseId)?.type ??
+          sources.find(warehouseId)?.warehouseType ??
+          destinations.find(warehouseId)?.warehouseType)
+        : undefined;
+
+  const sourceName =
+    nameOf(values.sourceWarehouseId);
+
+  const destinationName =
+    nameOf(values.destinationWarehouseId);
+
+  /*
+   * ---------- what the lines can take ----------
+   * "Request": GET /transfers/source-stock
+   * (items + available, no shelves).
+   * "Send": my warehouse's stock per shelf
+   * and batch.
+   */
+  const sourceStock =
+    useSourceStock(
+      values.sourceWarehouseId ?? "",
+      values.destinationWarehouseId ?? "",
+      requesting,
+    );
+
+  const shelfStock =
+    useLocationBalances(
+      {
+        warehouseId:
+          values.sourceWarehouseId ?? "",
+      },
+      !requesting &&
+        canViewBalances,
+    );
+
+  const shelfRows =
+    useMemo(
+      () => shelfStock.data ?? [],
+      [shelfStock.data],
+    );
+
+  const availableById =
     useMemo(
       () =>
-        sortLocations(
-          (shelvesQuery.data ?? []).filter(
-            (shelf) =>
-              shelf.isActive,
+        new Map(
+          (sourceStock.data ?? []).map(
+            (row) => [
+              row.id,
+              {
+                qty: row.qtyAvailable,
+                unitName:
+                  row.baseUomName ??
+                  row.baseUomCode,
+                label: isolate(
+                  `${formatQty(row.qtyAvailable, lookups.locale)} ${
+                    row.baseUomCode ??
+                    lookups.unitShort(row.baseUomId)
+                  }`,
+                ),
+              },
+            ],
           ),
-          lookups.locale,
         ),
-      [shelvesQuery.data, lookups.locale],
+      [sourceStock.data, lookups],
     );
+
+  const availableOf =
+    useCallback(
+      (itemId: string) =>
+        availableById.get(itemId),
+      [availableById],
+    );
+
+  const stockList =
+    useMemo<StockPickList | undefined>(
+      () => {
+        if (!values.sourceWarehouseId) {
+          return {
+            items: [],
+            isLoading: false,
+            emptyLabel: t("transfers.form.lineSource.sourceFirst"),
+          };
+        }
+
+        if (requesting) {
+          return {
+            items: (sourceStock.data ?? []).map(
+              (row) => ({
+                id: row.id,
+                name: row.name,
+                sku: row.sku,
+                baseUomId: row.baseUomId,
+                status: "active" as const,
+                availableLabel: t("transfers.form.available", {
+                  qty: availableById.get(row.id)?.label ?? "",
+                }),
+              }),
+            ),
+            isLoading: sourceStock.isPending,
+            emptyLabel: sourceStock.isError
+              ? tErrors(
+                  mapServerError(sourceStock.error)
+                    .alert?.messageKey ??
+                    "server.GENERIC",
+                )
+              : t("transfers.form.noStockIn", {
+                  name: sourceName,
+                }),
+          };
+        }
+
+        /*
+         * Without the right to see balances the
+         * usual item list stays (the server
+         * still checks the stock on submit).
+         */
+        if (!canViewBalances) {
+          return undefined;
+        }
+
+        return {
+          items: stockedItems(
+            shelfRows,
+            lookups.locale,
+          ).map(
+            (row) => {
+              const baseUomId =
+                lookups.itemById.get(row.id)
+                  ?.baseUomId ?? "";
+
+              return {
+                id: row.id,
+                name: row.name,
+                sku: row.sku,
+                baseUomId,
+                status: "active" as const,
+                availableLabel: t("transfers.form.available", {
+                  qty: lookups.qtyWithUnit(
+                    row.qty,
+                    baseUomId,
+                  ),
+                }),
+              };
+            },
+          ),
+          isLoading: shelfStock.isPending,
+          emptyLabel: t("transfers.form.noStockIn", {
+            name: sourceName,
+          }),
+        };
+      },
+      [values.sourceWarehouseId, requesting, sourceStock.data, sourceStock.isPending, sourceStock.isError, sourceStock.error, availableById, canViewBalances, shelfRows, shelfStock.isPending, lookups, sourceName, t, tErrors],
+    );
+
+  /*
+   * A new "From" / "To": lines whose item the
+   * sending warehouse doesn't have are
+   * emptied (not when the page first loads a
+   * saved draft).
+   */
+  const checkedFor =
+    useRef<string | null>(null);
+
+  useEffect(
+    () => {
+      if (!stockList || stockList.isLoading || !values.sourceWarehouseId) {
+        return;
+      }
+
+      const key =
+        `${intent}|${values.sourceWarehouseId}|${values.destinationWarehouseId}`;
+
+      if (checkedFor.current === key) {
+        return;
+      }
+
+      const first =
+        checkedFor.current === null;
+
+      checkedFor.current = key;
+
+      if (first && transfer) {
+        return;
+      }
+
+      const ids =
+        new Set(
+          stockList.items.map(
+            (item) => item.id,
+          ),
+        );
+
+      let cleared = 0;
+
+      form.getValues("lines").forEach(
+        (line, index) => {
+          if (line.itemId && !ids.has(line.itemId)) {
+            cleared += 1;
+            form.setValue(`lines.${index}.itemId`, "");
+            form.setValue(`lines.${index}.uomId`, "");
+            form.setValue(`lines.${index}.fromLocationId`, "");
+            form.setValue(`lines.${index}.batchId`, "");
+          }
+        },
+      );
+
+      if (cleared > 0) {
+        toast.info(
+          t("transfers.form.linesCleared", {
+            count: cleared,
+            name: sourceName,
+          }),
+        );
+      }
+    },
+    [stockList, intent, values.sourceWarehouseId, values.destinationWarehouseId, transfer, form, sourceName, t],
+  );
+
+  /*
+   * Lines keep their items; only where they
+   * come from (shelf, batch) starts over.
+   */
+  const resetLineSources =
+    () =>
+      (values.lines ?? []).forEach(
+        (_, index) => {
+          form.setValue(
+            `lines.${index}.fromLocationId`,
+            "",
+          );
+          form.setValue(
+            `lines.${index}.batchId`,
+            "",
+          );
+        },
+      );
+
+  const changeIntent =
+    (next: TransferIntent) => {
+      if (next === intent) {
+        return;
+      }
+
+      setChosenIntent(next);
+      form.setValue("sourceWarehouseId", "", { shouldDirty: true });
+      form.setValue("destinationWarehouseId", "", { shouldDirty: true });
+      resetLineSources();
+    };
 
   const warehouseOptions =
     (exclude: string) =>
@@ -466,6 +861,14 @@ function TransferEditor({
           form_,
         ),
       );
+    }
+
+    /*
+     * Without the right to change a draft, it
+     * goes in as it is (submit only).
+     */
+    if (!canUpdate) {
+      return saved;
     }
 
     const plan =
@@ -557,6 +960,50 @@ function TransferEditor({
             return;
           }
 
+          /*
+           * "Request": never a shelf or batch.
+           * "Send": the shelf (and batch, when
+           * the shelf holds batches) on every
+           * line.
+           */
+          if (requesting) {
+            form_ = withoutLineSources(form_);
+          } else if (canViewBalances && shelfStock.data) {
+            let missing = 0;
+
+            form_.lines.forEach(
+              (line, index) => {
+                const gaps =
+                  lineSourceProblems(
+                    shelfStock.data,
+                    line,
+                  );
+
+                if (gaps.shelf) {
+                  missing += 1;
+                  form.setError(`lines.${index}.fromLocationId`, {
+                    message: "transfers.form.lineSource.shelfRequired",
+                  });
+                } else if (gaps.batch) {
+                  missing += 1;
+                  form.setError(`lines.${index}.batchId`, {
+                    message: "transfers.form.lineSource.batchRequired",
+                  });
+                }
+              },
+            );
+
+            if (missing > 0) {
+              toast.error(
+                t("transfers.form.lineSource.fixLines", {
+                  count: missing,
+                }),
+              );
+
+              return;
+            }
+          }
+
           setPending(mode);
           setProblems({});
 
@@ -626,6 +1073,20 @@ function TransferEditor({
               toast.info(
                 t("transfers.form.savedNotSubmitted"),
               );
+
+              /*
+               * The draft is saved: unless the
+               * lines can be fixed right here (a
+               * shortage, and the right to change
+               * the draft), go to its page — submit
+               * is there, and nothing is edited by
+               * a second save.
+               */
+              if (!marked || !canUpdate) {
+                leaveTo(
+                  `/inventory/transfers/${next.id}`,
+                );
+              }
             }
           } finally {
             setPending(null);
@@ -787,6 +1248,24 @@ function TransferEditor({
 
       <FormAlertBox alert={alert} />
 
+      {lookups.warehousesBlocked && (
+        <InfoBanner
+          tone="warning"
+          icon={<LockKeyhole />}
+          title={t("transfers.form.warehousesBlocked")}
+          description={t("transfers.form.warehousesBlockedHint")}
+        />
+      )}
+
+      {saved && !canUpdate && (
+        <InfoBanner
+          tone="info"
+          icon={<LockKeyhole />}
+          title={t("transfers.form.readOnlyDraft")}
+          description={t("transfers.form.readOnlyDraftHint")}
+        />
+      )}
+
       {saved?.rejectionReason && (
         <InfoBanner
           tone="warning"
@@ -801,6 +1280,41 @@ function TransferEditor({
       )}
 
       <section className="grid gap-4 rounded-card border border-border bg-surface p-4 shadow-xs sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] dark:shadow-none">
+        {/* What do you want to do? */}
+        {!saved && (
+          <div className="space-y-2 lg:col-span-3">
+            <p className="type-label font-medium text-fg">
+              {t("transfers.form.intent.label")}
+            </p>
+            <SegmentedControl
+              aria-label={t("transfers.form.intent.label")}
+              dir={i18n.dir()}
+              tone="primary"
+              className="w-full"
+              value={intent}
+              onValueChange={(next) =>
+                changeIntent(next as TransferIntent)
+              }
+              options={[
+                {
+                  value: "request",
+                  label: t("transfers.form.intent.request"),
+                  description: t("transfers.form.intent.requestHint"),
+                  icon: <PackagePlus />,
+                },
+                {
+                  value: "send",
+                  label: t("transfers.form.intent.send"),
+                  description: t("transfers.form.intent.sendHint"),
+                  icon: <Send />,
+                },
+              ]}
+            />
+          </div>
+        )}
+
+        {/* The warehouse you start from: mine. */}
+        <div className={requesting ? "order-3" : "order-1"}>
         <Controller
           control={form.control}
           name="sourceWarehouseId"
@@ -810,7 +1324,9 @@ function TransferEditor({
               label={t("transfers.fields.source")}
               required
               description={t(
-                "transfers.form.sourceHint",
+                requesting
+                  ? "transfers.form.intent.sourceFromLinks"
+                  : "transfers.form.sourceHint",
               )}
               error={fieldErrorText(
                 errors.sourceWarehouseId,
@@ -822,29 +1338,52 @@ function TransferEditor({
                 value={field.value}
                 onValueChange={(next) => {
                   field.onChange(next);
-                  (values.lines ?? []).forEach(
-                    (_, index) => {
-                      form.setValue(
-                        `lines.${index}.fromLocationId`,
-                        "",
-                      );
-                      form.setValue(
-                        `lines.${index}.batchId`,
-                        "",
-                      );
-                    },
-                  );
+                  /*
+                   * Sending: a new "From" has its
+                   * own links, "To" starts over.
+                   */
+                  if (!requesting) {
+                    form.setValue(
+                      "destinationWarehouseId",
+                      "",
+                    );
+                  }
+                  resetLineSources();
                 }}
                 onBlur={field.onBlur}
-                isInvalid={Boolean(
-                  errors.sourceWarehouseId,
+                disabled={
+                  requesting &&
+                  !values.destinationWarehouseId
+                }
+                selectedLabel={
+                  values.sourceWarehouseId
+                    ? sourceName
+                    : undefined
+                }
+                isInvalid={
+                  Boolean(
+                    errors.sourceWarehouseId,
+                  ) ||
+                  (requesting &&
+                    sources.currentUnlinked)
+                }
+                options={
+                  requesting
+                    ? sources.options
+                    : warehouseOptions("")
+                }
+                isLoading={
+                  sources.isLoading
+                }
+                loadingLabel={t(
+                  "supplyLinks.picker.loading",
                 )}
-                options={warehouseOptions(
-                  values.destinationWarehouseId,
-                )}
-                placeholder={t(
-                  "movements.form.warehousePlaceholder",
-                )}
+                placeholder={
+                  requesting &&
+                  !values.destinationWarehouseId
+                    ? t("transfers.form.intent.destinationFirst")
+                    : t("movements.form.warehousePlaceholder")
+                }
                 emptyLabel={t(
                   "common.noMatches",
                 )}
@@ -852,12 +1391,35 @@ function TransferEditor({
             </FormField>
           )}
         />
+        </div>
 
-        <ArrowLeftRight
+        {/*
+          * Points the way the goods go (From → To)
+          * and visibly flips when "Request / Send"
+          * changes: side by side on wide screens,
+          * up / down when the fields stack.
+          */}
+        <span
           aria-hidden="true"
-          className="mx-auto hidden size-5 text-brand-primary lg:mt-9 lg:block"
-        />
+          className="order-2 mx-auto flex size-9 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary ring-1 ring-brand-primary/25 lg:mt-7"
+        >
+          <ArrowRight
+            className={`hidden size-5 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none lg:block ${
+              requesting
+                ? "rotate-180 rtl:rotate-0"
+                : "rtl:rotate-180"
+            }`}
+          />
+          <ArrowDown
+            className={`size-5 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none lg:hidden ${
+              requesting
+                ? "rotate-180"
+                : ""
+            }`}
+          />
+        </span>
 
+        <div className={requesting ? "order-1" : "order-3"}>
         <Controller
           control={form.control}
           name="destinationWarehouseId"
@@ -867,7 +1429,9 @@ function TransferEditor({
               label={t("transfers.fields.destination")}
               required
               description={t(
-                "transfers.form.destinationHint",
+                requesting
+                  ? "transfers.form.intent.destinationMine"
+                  : "transfers.form.destinationHint",
               )}
               error={fieldErrorText(
                 errors.destinationWarehouseId,
@@ -877,19 +1441,55 @@ function TransferEditor({
               <Combobox
                 id="trf-destination"
                 value={field.value}
-                onValueChange={
-                  field.onChange
-                }
+                onValueChange={(next) => {
+                  field.onChange(next);
+                  /*
+                   * Requesting: a new "To" has its
+                   * own senders, "From" starts
+                   * over.
+                   */
+                  if (requesting) {
+                    form.setValue(
+                      "sourceWarehouseId",
+                      "",
+                    );
+                    resetLineSources();
+                  }
+                }}
                 onBlur={field.onBlur}
-                isInvalid={Boolean(
-                  errors.destinationWarehouseId,
+                disabled={
+                  !requesting &&
+                  !values.sourceWarehouseId
+                }
+                selectedLabel={
+                  values.destinationWarehouseId
+                    ? destinationName
+                    : undefined
+                }
+                isLoading={
+                  destinations.isLoading
+                }
+                loadingLabel={t(
+                  "supplyLinks.picker.loading",
                 )}
-                options={warehouseOptions(
-                  values.sourceWarehouseId,
-                )}
-                placeholder={t(
-                  "movements.form.warehousePlaceholder",
-                )}
+                isInvalid={
+                  Boolean(
+                    errors.destinationWarehouseId,
+                  ) ||
+                  (!requesting &&
+                    destinations.currentUnlinked)
+                }
+                options={
+                  requesting
+                    ? warehouseOptions("")
+                    : destinations.options
+                }
+                placeholder={
+                  !requesting &&
+                  !values.sourceWarehouseId
+                    ? t("supplyLinks.picker.sourceFirst")
+                    : t("movements.form.warehousePlaceholder")
+                }
                 emptyLabel={t(
                   "common.noMatches",
                 )}
@@ -897,6 +1497,83 @@ function TransferEditor({
             </FormField>
           )}
         />
+        </div>
+
+        {/* What will happen, in one sentence */}
+        {values.sourceWarehouseId &&
+          values.destinationWarehouseId && (
+            <p className="flex flex-wrap items-center gap-2 rounded-input border border-brand-primary/25 bg-brand-primary/5 px-3 py-2.5 type-body-sm text-fg order-4 lg:col-span-3">
+              <Info
+                aria-hidden="true"
+                className="size-4 shrink-0 text-brand-primary"
+              />
+              <span className="min-w-0 flex-1">
+                {t(
+                  requesting
+                    ? "transfers.form.summary.request"
+                    : "transfers.form.summary.send",
+                  {
+                    from: sourceName,
+                    to: destinationName,
+                  },
+                )}
+              </span>
+              {isReturnRoute(
+                typeOf(values.sourceWarehouseId),
+                typeOf(values.destinationWarehouseId),
+              ) && (
+                <Badge variant="neutral">
+                  {t("supplyLinks.return")}
+                </Badge>
+              )}
+            </p>
+          )}
+
+        {requesting && sources.isEmpty && (
+          <div className="order-5 lg:col-span-3">
+            <NoLinksBanner
+              title={t(
+                "supplyLinks.picker.noSources",
+                {
+                  name: destinationName,
+                },
+              )}
+              description={t(
+                "supplyLinks.picker.noTargetsHint",
+              )}
+            />
+          </div>
+        )}
+
+        {!requesting && destinations.isEmpty && (
+          <div className="order-5 lg:col-span-3">
+            <NoLinksBanner
+              title={t(
+                "supplyLinks.picker.noTargets",
+                {
+                  name: sourceName,
+                },
+              )}
+              description={t(
+                "supplyLinks.picker.noTargetsHint",
+              )}
+            />
+          </div>
+        )}
+
+        {((!requesting && destinations.currentUnlinked) ||
+          (requesting && sources.currentUnlinked)) && (
+          <div className="order-5 lg:col-span-3">
+            <NoLinksBanner
+              title={t(
+                "supplyLinks.picker.unlinkedTitle",
+              )}
+              description={t(
+                "supplyLinks.picker.unlinkedHint",
+              )}
+            />
+          </div>
+        )}
 
         <FormField
           id="trf-notes"
@@ -905,7 +1582,7 @@ function TransferEditor({
             errors.notes,
             t,
           )}
-          className="lg:col-span-3"
+          className="order-6 lg:col-span-3"
         >
           <Textarea
             id="trf-notes"
@@ -957,10 +1634,13 @@ function TransferEditor({
                 key={line.fieldKey}
                 form={form}
                 index={index}
+                mode={intent}
                 sourceWarehouseId={
                   values.sourceWarehouseId
                 }
-                shelves={shelves}
+                stock={stockList}
+                availableOf={availableOf}
+                shelfRows={shelfRows}
                 picked={
                   picked[line.key] ??
                   null
@@ -1024,6 +1704,7 @@ function TransferEditor({
           <p className="me-auto hidden type-caption text-fg-muted sm:block">
             {t("transfers.form.draftHint")}
           </p>
+          {(!saved || canUpdate) && (
           <Button
             type="submit"
             variant="outline"
@@ -1034,6 +1715,7 @@ function TransferEditor({
           >
             {t("transfers.form.saveDraft")}
           </Button>
+          )}
           {canSubmit && (
             <Button
               type="button"

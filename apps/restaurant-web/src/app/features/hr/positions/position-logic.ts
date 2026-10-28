@@ -28,6 +28,7 @@ export function mapPosition(dto: PositionDto): Position {
     reportsToId: dto.reports_to_position_id,
     gradeLevel: dto.grade_level,
     active: dto.active,
+    archivedAt: dto.archived_at ?? null,
     createdAt: dto.created_at,
   };
 }

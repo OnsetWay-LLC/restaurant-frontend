@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import {
+  i18n,
   useTranslation,
 } from "@onsetway/i18n";
 
@@ -295,13 +296,33 @@ export function RolePermissionsTab({
           allowDeny={advanced}
           columns={text.columns}
           labels={text.ui}
-          groups={groups.map((group) =>
-            group.rows.some((row) => isTenantOnlyCode(row.key))
-              ? { ...group, note: t("permissions.tenantOnlyNote") }
-              : group.rows.some((row) => isSelfServiceResource(row.key))
-                ? { ...group, note: t("permissions.selfServiceNote") }
-                : group,
-          )}
+          groups={groups.map((group) => {
+            const cellsOf = (row: (typeof group.rows)[number]) => [...Object.values(row.cells), ...row.extra].filter(Boolean) as { id: string; label: string }[];
+
+            /*
+             * A whole section of shared data
+             * (accounting, units): one note on
+             * top. Some rows only (items, voucher
+             * types…): a note on those rows.
+             */
+            if (group.rows.every((row) => cellsOf(row).every((cell) => isTenantOnlyCode(cell.id)))) {
+              return { ...group, note: t("permissions.tenantOnlyNote") };
+            }
+
+            const rows = group.rows.map((row) => {
+              const shared = cellsOf(row).filter((cell) => isTenantOnlyCode(cell.id));
+
+              if (shared.length === 0) return row;
+
+              const note = t("permissions.tenantOnlyRow", { actions: new Intl.ListFormat(i18n.resolvedLanguage ?? "en", { style: "narrow", type: "unit" }).format(shared.map((cell) => cell.label)) });
+
+              return { ...row, description: row.description ? `${String(row.description)} · ${note}` : note };
+            });
+
+            return group.rows.some((row) => isSelfServiceResource(row.key))
+              ? { ...group, rows, note: t("permissions.selfServiceNote") }
+              : { ...group, rows };
+          })}
           expandAll={Boolean(search)}
           onChange={onChange}
         />

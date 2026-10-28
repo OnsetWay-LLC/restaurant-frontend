@@ -45,7 +45,16 @@ import {
  *
  * Archived items are never offered (they
  * take no new movement).
+ *
+ * `stock`: only these items, each with what's
+ * available (a transfer's sending warehouse).
  */
+export interface StockPickList {
+  items: readonly (KnownItem & { availableLabel: string })[];
+  isLoading: boolean;
+  emptyLabel: string;
+}
+
 export function ItemPicker({
   id,
   value,
@@ -54,6 +63,8 @@ export function ItemPicker({
   onBlur,
   isInvalid,
   placeholder,
+  stock,
+  disabled,
 }: {
   id?: string;
   value: string;
@@ -68,6 +79,8 @@ export function ItemPicker({
   onBlur?: () => void;
   isInvalid?: boolean;
   placeholder: string;
+  stock?: StockPickList;
+  disabled?: boolean;
 }) {
   const {
     t,
@@ -99,13 +112,15 @@ export function ItemPicker({
         status: "active",
         search,
       },
-      lookups.canListItems,
+      lookups.canListItems && !stock,
     );
 
   const found =
     useMemo<KnownItem[]>(
       () =>
-        lookups.canListItems
+        stock
+          ? [...stock.items]
+          : lookups.canListItems
           ? (remote.data?.items ?? []).map(
               (item) => ({
                 id: item.id,
@@ -119,7 +134,7 @@ export function ItemPicker({
               (item) =>
                 item.status !== "archived",
             ),
-      [lookups.canListItems, lookups.items, remote.data],
+      [stock, lookups.canListItems, lookups.items, remote.data],
     );
 
   const options =
@@ -131,7 +146,9 @@ export function ItemPicker({
             label: item.name,
             description: [
               item.sku,
-              lookups.unitOf(item.baseUomId)?.name,
+              "availableLabel" in item
+                ? String(item.availableLabel)
+                : lookups.unitOf(item.baseUomId)?.name,
             ]
               .filter(Boolean)
               .join(" · "),
@@ -159,15 +176,18 @@ export function ItemPicker({
           ) ?? null,
         )
       }
+      disabled={disabled}
       onQueryChange={
-        lookups.canListItems
+        lookups.canListItems && !stock
           ? setQuery
           : undefined
       }
       isLoading={
-        lookups.canListItems &&
-        (remote.isFetching ||
-          query !== search)
+        stock
+          ? stock.isLoading
+          : lookups.canListItems &&
+            (remote.isFetching ||
+              query !== search)
       }
       loadingLabel={t(
         "items.picker.searching",
@@ -176,7 +196,9 @@ export function ItemPicker({
       isInvalid={isInvalid}
       placeholder={placeholder}
       emptyLabel={
-        lookups.canListItems
+        stock
+          ? stock.emptyLabel
+          : lookups.canListItems
           ? t("items.picker.noMatches")
           : t("movements.form.noItems")
       }

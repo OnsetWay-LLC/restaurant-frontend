@@ -54,6 +54,11 @@ import {
   RoleAppBadges,
 } from "./components/RoleAppBadges";
 
+import {
+  roleDescription,
+  roleLabel,
+} from "./role-logic";
+
 type Kind = "all" | "system" | "custom";
 
 /*
@@ -139,7 +144,7 @@ export function RolesListPage() {
           .filter(
             (role) =>
               !needle ||
-              role.name
+              roleLabel(role)
                 .toLowerCase()
                 .includes(needle),
           )
@@ -149,8 +154,8 @@ export function RolesListPage() {
                 Number(a.isActive) ||
               Number(b.isSystemRole) -
                 Number(a.isSystemRole) ||
-              a.name.localeCompare(
-                b.name,
+              roleLabel(a).localeCompare(
+                roleLabel(b),
               ),
           );
       },
@@ -249,6 +254,7 @@ export function RolesListPage() {
               ? "error"
               : "ready"
         }
+        error={query.error}
         onRetry={() => {
           void query.refetch();
         }}
@@ -350,7 +356,7 @@ function RoleCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate type-body font-semibold text-fg group-hover:text-brand-primary">
-            {role.name}
+            {roleLabel(role)}
           </p>
         </div>
 
@@ -360,9 +366,9 @@ function RoleCard({
         />
       </div>
 
-      {role.description && (
+      {roleDescription(role) && (
         <p className="line-clamp-2 type-body-sm text-fg-secondary">
-          {role.description}
+          {roleDescription(role)}
         </p>
       )}
 
@@ -410,7 +416,7 @@ function RoleCard({
             "list.inheritsFrom",
             {
               name:
-                parent.name,
+                roleLabel(parent),
             },
           )}
         </p>

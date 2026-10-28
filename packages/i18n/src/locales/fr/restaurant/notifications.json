@@ -1,0 +1,170 @@
+{
+  "settings": {
+    "title": "Paramètres des notifications",
+    "description": "Quand partent les rappels, et combien de temps les notifications sont conservées.",
+    "scheduler": {
+      "title": "Rappels automatiques",
+      "on": "Activés : le système envoie les rappels de lui-même aux horaires ci-dessous.",
+      "off": "Désactivés : aucun rappel ne part.",
+      "offTitle": "Tous les rappels automatiques sont désactivés",
+      "offDescription": "Les rappels de services, documents, lots et validations s’arrêtent. Les notifications de demandes et de décisions arrivent toujours."
+    },
+    "runHour": {
+      "label": "Heure d’exécution quotidienne",
+      "hint": "Les rappels quotidiens (documents, contrats, lots, périodes, récapitulatif des validations) partent à cette heure, heure du restaurant."
+    },
+    "groups": {
+      "attendance": {
+        "title": "Présence",
+        "description": "Rappels sur les services et les pointages."
+      },
+      "documents": {
+        "title": "Documents et contrats",
+        "description": "Combien de temps à l’avance les RH sont prévenues de ce qui arrive à échéance."
+      },
+      "work": {
+        "title": "Comptabilité et validations",
+        "description": "Périodes à clôturer et demandes en attente."
+      },
+      "retention": {
+        "title": "Conservation",
+        "description": "Les notifications plus anciennes sont supprimées après ce délai."
+      }
+    },
+    "fields": {
+      "shift_reminder_minutes": "Rappeler au salarié avant le service",
+      "absent_after_minutes": "Prévenir le responsable si personne n’a pointé après",
+      "missing_checkout_minutes": "Rappeler le pointage de départ après la fin du service",
+      "document_expiry_days": "Avant l’expiration d’un document",
+      "contract_ending_days": "Avant la fin d’un contrat",
+      "probation_ending_days": "Avant la fin d’une période d’essai",
+      "period_closing_days": "Avant la clôture d’une période comptable",
+      "overdue_approval_hours": "Rappeler les validations en attente depuis plus de",
+      "retention_read_days": "Supprimer les notifications lues après",
+      "retention_all_days": "Supprimer toutes les notifications après",
+      "daily_run_hour": "Heure d’exécution quotidienne"
+    },
+    "units": {
+      "minutes": "minutes",
+      "hours": "heures",
+      "days": "jours"
+    },
+    "range": "De {{min}} à {{max}} {{unit}}",
+    "zeroOff": "0 le désactive",
+    "isOff": "Désactivé",
+    "batches": {
+      "title": "Les rappels d’expiration des lots suivent les paramètres de stock.",
+      "link": "Ouvrir les paramètres de stock"
+    },
+    "errors": {
+      "whole": "Saisissez un nombre entier.",
+      "range": "Saisissez un nombre dans la plage autorisée.",
+      "retention": "Doit être au moins égal à la durée des notifications lues."
+    },
+    "saved": "Paramètres des notifications enregistrés",
+    "discard": "Annuler les modifications",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "updatedAt": "Dernière modification {{when}}",
+    "neverUpdated": "Paramètres par défaut utilisés"
+  },
+  "jobs": {
+    "title": "Tâches planifiées",
+    "description": "Ce qui tourne tout seul, sa dernière exécution et son résultat. « Exécuter maintenant » n’envoie jamais deux fois le même rappel.",
+    "empty": "Aucune tâche pour l’instant.",
+    "names": {
+      "shift_starting": "Service sur le point de commencer",
+      "absent_today": "Absences du jour",
+      "missing_checkout": "Pointage de départ oublié",
+      "documents_expiry": "Documents bientôt expirés",
+      "contracts_ending": "Fin des contrats et des périodes d’essai",
+      "batches_expiry": "Lots bientôt périmés",
+      "period_closing": "Clôture de période",
+      "overdue_digest": "Récapitulatif des validations en attente",
+      "retention": "Suppression des anciennes notifications"
+    },
+    "unknown": "Autre tâche",
+    "frequency": {
+      "minute": "Chaque minute",
+      "daily": "Chaque jour"
+    },
+    "status": {
+      "ok": "Réussie",
+      "error": "Échouée",
+      "running": "En cours",
+      "never": "Pas encore exécutée"
+    },
+    "count_one": "1 notification envoyée",
+    "count_other": "{{count}} notifications envoyées",
+    "lastRun": "Dernière exécution {{when}}",
+    "neverRun": "Pas encore exécutée",
+    "run": "Exécuter maintenant",
+    "ran_one": "{{name}} exécutée : 1 nouvelle notification",
+    "ran_other": "{{name}} exécutée : {{count}} nouvelles notifications",
+    "failed": "{{name}} a échoué"
+  },
+  "announcements": {
+    "title": "Annonces",
+    "description": "Les messages de la direction qui arrivent dans la cloche de chacun.",
+    "new": "Nouvelle annonce",
+    "showWithdrawn": "Afficher les annonces retirées",
+    "empty": {
+      "title": "Aucune annonce pour l’instant",
+      "description": "Rédigez-en une pour joindre tout le monde, certaines succursales ou certains rôles d’un coup."
+    },
+    "sentBy": "{{name}} · {{when}}",
+    "active": "Active",
+    "withdrawnOn": "Retirée {{when}}",
+    "recipients_one": "1 personne jointe",
+    "recipients_other": "{{count}} personnes jointes",
+    "withdraw": "Retirer",
+    "withdrawTitle": "Retirer « {{title}} » ?",
+    "withdrawDescription_one": "Elle disparaîtra de la cloche de la personne qui l’a reçue. C’est irréversible.",
+    "withdrawDescription_other": "Elle disparaîtra de la cloche des {{count}} personnes qui l’ont reçue. C’est irréversible.",
+    "cancel": "Annuler",
+    "withdrawn": "Annonce retirée",
+    "sent_one": "Annonce envoyée à 1 personne",
+    "sent_other": "Annonce envoyée à {{count}} personnes",
+    "audience": {
+      "all": "Tout le monde",
+      "allHint": "Tous les utilisateurs actifs du restaurant",
+      "branches": "Succursales",
+      "branchesHint": "Tous ceux qui travaillent dans les succursales choisies",
+      "roles": "Rôles",
+      "rolesHint": "Tous ceux qui ont les rôles choisis",
+      "branchesCount_one": "1 succursale",
+      "branchesCount_other": "{{count}} succursales",
+      "rolesCount_one": "1 rôle",
+      "rolesCount_other": "{{count}} rôles",
+      "andMore": "{{names}} et {{count}} autres"
+    },
+    "form": {
+      "title": "Nouvelle annonce",
+      "description": "Elle arrive aussitôt dans la cloche de toutes les personnes choisies.",
+      "send": "Envoyer l’annonce",
+      "preview": "Aperçu",
+      "previewTitle": "Votre titre s’affiche ici",
+      "previewBody": "Et les premières lignes de votre texte ici."
+    },
+    "fields": {
+      "title": "Titre",
+      "titlePlaceholder": "ex. Réunion d’équipe jeudi",
+      "body": "Texte",
+      "bodyPlaceholder": "Écrivez ce que tout le monde doit savoir…",
+      "audience": "Destinataires",
+      "branches": "Succursales",
+      "allBranches": "Toutes mes succursales",
+      "roles": "Rôles",
+      "left_one": "Il reste 1 caractère",
+      "left_other": "Il reste {{count}} caractères"
+    },
+    "errors": {
+      "title": "Saisissez un titre.",
+      "titleMax": "Le titre est trop long.",
+      "body": "Saisissez le texte.",
+      "bodyMax": "Le texte est trop long.",
+      "branches": "Choisissez au moins une succursale.",
+      "roles": "Choisissez au moins un rôle."
+    }
+  }
+}

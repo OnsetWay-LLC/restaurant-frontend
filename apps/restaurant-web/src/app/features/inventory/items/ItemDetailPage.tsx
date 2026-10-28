@@ -1,5 +1,6 @@
 import {
   Archive,
+  Trash2,
   ArchiveRestore,
   ArrowDownToLine,
   Boxes,
@@ -24,6 +25,7 @@ import {
 
 import {
   Link,
+  useNavigate,
   useParams,
   useSearchParams,
 } from "react-router-dom";
@@ -175,9 +177,16 @@ export function ItemDetailPage() {
       withItems: false,
     });
 
+  const navigate =
+    useNavigate();
+
   const actions =
     useItemActions({
       includeOpen: false,
+      onDeleted: () =>
+        navigate(
+          "/inventory/items",
+        ),
     });
 
   const canViewBalance =
@@ -309,16 +318,16 @@ export function ItemDetailPage() {
               {actions.canConfigure &&
                 !archived && (
                   <Button
-                    variant="outline"
+                    variant="destructive-outline"
                     onClick={() =>
-                      actions.archive(item)
+                      actions.remove(item)
                     }
                   >
-                    <Archive
+                    <Trash2
                       aria-hidden="true"
                       className="size-4"
                     />
-                    {t("items.actions.archive")}
+                    {t("items.remove.button")}
                   </Button>
                 )}
             </div>

@@ -266,6 +266,10 @@
       "save": "Salva",
       "created": "Reparto «{{name}}» aggiunto.",
       "updated": "Reparto «{{name}}» salvato."
+    },
+    "remove": {
+      "button": "Elimina reparto",
+      "description": "Si può eliminare solo un reparto senza sottoreparti né mansioni."
     }
   },
   "positions": {
@@ -348,6 +352,20 @@
       "empty": "Nessuna posizione da mostrare.",
       "expand": "Mostra le posizioni sotto {{title}}",
       "collapse": "Nascondi le posizioni sotto {{title}}"
+    },
+    "remove": {
+      "button": "Elimina mansione",
+      "description": "Si può eliminare solo una mansione senza dipendenti né mansioni dipendenti.",
+      "openEmployees": "Apri dipendenti"
+    },
+    "restore": {
+      "title": "Ripristinare «{{title}}»?",
+      "description": "Torna attiva e appare negli elenchi e nei selettori.",
+      "confirm": "Ripristina mansione",
+      "cancel": "Annulla",
+      "success": "«{{title}}» è stata ripristinata.",
+      "parentTitle": "Ripristina prima «{{parent}}»",
+      "parentHint": "Questa mansione dipende da «{{parent}}», che è archiviata o sospesa."
     }
   },
   "documents": {

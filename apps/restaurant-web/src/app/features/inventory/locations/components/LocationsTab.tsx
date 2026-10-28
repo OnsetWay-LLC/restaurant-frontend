@@ -11,8 +11,13 @@ import {
   PackageOpen,
   Pencil,
   Plus,
+  Trash2,
   TriangleAlert,
 } from "lucide-react";
+
+import {
+  DeleteEntityDialog,
+} from "@onsetway/app-kit";
 
 import {
   useSearchParams,
@@ -35,7 +40,7 @@ import {
   RowActionsMenu,
   Skeleton,
   StatusBadge,
-  Switch,
+  ArchivedToggle,
   type RowActionItem,
 } from "@onsetway/ui";
 
@@ -58,6 +63,7 @@ import {
 
 import {
   useLocations,
+  useDeleteLocation,
 } from "../locations.queries";
 
 import type {
@@ -157,6 +163,19 @@ export function LocationsTab({
     setToggling,
   ] =
     useState<Location | null>(null);
+
+  /*
+   * After-test §A: delete (archived when it
+   * has history; refused while stock is on it).
+   */
+  const [
+    deleting,
+    setDeleting,
+  ] =
+    useState<Location | null>(null);
+
+  const removeLocation =
+    useDeleteLocation();
 
   const all =
     useMemo(
@@ -299,6 +318,14 @@ export function LocationsTab({
                 onSelect: () =>
                   setToggling(location),
               },
+          {
+            id: "delete",
+            label: t("locations.remove.button"),
+            icon: <Trash2 />,
+            destructive: true,
+            onSelect: () =>
+              setDeleting(location),
+          },
         );
       }
 
@@ -325,17 +352,14 @@ export function LocationsTab({
 
         <div className="flex flex-wrap items-center gap-3">
           {stoppedCount > 0 && (
-            <label className="inline-flex items-center gap-2 type-body-sm text-fg-secondary">
-              <Switch
-                checked={showStopped}
-                onCheckedChange={
-                  setShowStopped
-                }
-              />
-              {t("locations.showStopped", {
-                count: stoppedCount,
-              })}
-            </label>
+            <ArchivedToggle
+              checked={showStopped}
+              onCheckedChange={
+                setShowStopped
+              }
+              label={tCommon("archived.show")}
+              hint={`(${stoppedCount})`}
+            />
           )}
           {addButton}
         </div>
@@ -464,6 +488,41 @@ export function LocationsTab({
         location={editing ?? null}
         locations={all}
       />
+
+      {deleting && (
+        <DeleteEntityDialog
+          key={deleting.id}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setDeleting(null);
+            }
+          }}
+          name={`${deleting.code} — ${deleting.name}`}
+          description={t("locations.remove.description")}
+          request={() =>
+            removeLocation.mutateAsync(
+              deleting.id,
+            )
+          }
+          blockerAction={(blocker) =>
+            blocker.key.startsWith("stock") ? (
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  const shelf = deleting;
+
+                  setDeleting(null);
+                  showStock(shelf);
+                }}
+              >
+                {t("locations.actions.stock")}
+              </Button>
+            ) : undefined
+          }
+        />
+      )}
 
       {toggling && (
         <LocationStatusDialog
