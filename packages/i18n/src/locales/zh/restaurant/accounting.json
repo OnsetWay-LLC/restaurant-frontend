@@ -7,7 +7,7 @@
   },
   "accounts": {
     "title": "会计科目表",
-    "description": "所有科目都归在五个一级科目之下。只能在末级科目记账。",
+    "description": "每个账簿的科目分为 4 级：类型、组、类别和科目。分录只能记入科目（最末级）。",
     "search": "按编码或名称搜索",
     "showInactive": "显示已停用",
     "noMatches": "没有匹配的科目",
@@ -22,14 +22,16 @@
       "liability": "负债",
       "equity": "所有者权益",
       "revenue": "收入",
-      "expense": "费用"
+      "expense": "费用",
+      "other": "其他"
     },
     "typesPlural": {
       "asset": "资产",
       "liability": "负债",
       "equity": "所有者权益",
       "revenue": "收入",
-      "expense": "费用"
+      "expense": "费用",
+      "other": "其他"
     },
     "unmapped": {
       "title_other": "有 {{count}} 个系统科目未关联",
@@ -38,38 +40,84 @@
     },
     "actions": {
       "add": "在其下添加科目",
-      "rename": "重命名",
-      "editOrDisable": "重命名或停用",
-      "editOrEnable": "重命名或启用"
+      "edit": "编辑",
+      "ledger": "打开明细账",
+      "delete": "删除"
     },
     "fields": {
       "name": "科目名称",
       "code": "编码",
-      "active": "使用中"
+      "active": "使用中",
+      "nature": "余额方向",
+      "statement": "报表",
+      "cashFlow": "现金流量类别",
+      "motherAccount": "总部科目"
     },
     "form": {
       "newTitle": "新科目",
       "editTitle": "编辑 {{account}}",
       "newDescription": "沿用上级科目的类别。",
-      "editDescription": "只能修改名称和是否启用。",
+      "editDescription": "名称、翻译、是否启用以及在报表中的显示方式。",
       "create": "添加科目",
       "save": "保存更改",
       "created": "已添加 {{account}}。",
       "updated": "已保存 {{name}}。",
       "thisAccount": "当前科目",
       "under": "上级",
-      "systemLocked": "一级科目：只能重命名。",
+      "systemLocked": "类型、类别或系统科目：无法停用。",
       "activeOn": "可用于新分录。",
       "activeOff": "已停用：保留在报表中，不能用于新分录。",
       "errors": {
         "nameRequired": "请输入名称。",
-        "tooLong": "内容太长。"
+        "tooLong": "内容太长。",
+        "natureRequired": "请选择余额方向。",
+        "statementRequired": "请选择报表。"
       },
-      "codeAuto": "在类别下自动分配。"
+      "codeAuto": "在类别下自动分配。",
+      "inBook": "账簿：{{name}}",
+      "fromMother": "此科目来自总部：其名称需在总部修改。",
+      "nameHint": "当用户的语言没有翻译时，所有人看到的名称。",
+      "translations_other": "其他语言名称（已添加 {{count}} 个）",
+      "pick": "选择",
+      "cashFlowHint": "其发生额在现金流量表中的归类。未分类 = 按科目代码。",
+      "motherHint": "在合并视图中汇总到的总部科目。",
+      "sameCode": "代码相同的科目",
+      "toggleNoPermission": "只有有权停用科目的人员才能更改此项。"
     },
     "autoLocked": "自动科目表无法修改。",
     "linkedCopy": "总部科目表的关联副本：请在总部账簿中修改科目。",
-    "types_other": "其他"
+    "category": "类别",
+    "system": "系统科目",
+    "counterpart": "{{name}}往来",
+    "fromMother": "来自总部",
+    "showBalances": "显示余额",
+    "view": {
+      "label": "显示",
+      "book": "单个账簿",
+      "all": "所有账簿",
+      "allHint": "您可查看的所有账簿，各列在其名称下。每次只能在一个账簿中进行修改。"
+    },
+    "cashFlow": {
+      "none": "未分类",
+      "cash": "现金",
+      "operating": "经营活动",
+      "investing": "投资活动",
+      "financing": "筹资活动"
+    },
+    "nature": {
+      "debit": "借方",
+      "credit": "贷方"
+    },
+    "statement": {
+      "balance_sheet": "资产负债表",
+      "income_statement": "利润表"
+    },
+    "delete": {
+      "title": "删除 {{account}}？",
+      "description": "只有没有分录且未被任何系统科目使用的科目才能删除。有分录的科目只能停用。",
+      "action": "删除科目",
+      "done": "已删除 {{account}}。"
+    }
   },
   "setup": {
     "title": "设置会计",

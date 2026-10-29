@@ -7,7 +7,7 @@
   },
   "accounts": {
     "title": "Kontenplan",
-    "description": "Alle Konten unter den fünf Hauptkonten. Gebucht wird nur auf der letzten Ebene.",
+    "description": "Die Konten jedes Buchs in 4 Ebenen: Art, Gruppe, Kategorie und Konto. Buchungen erfolgen nur auf Konten (letzte Ebene).",
     "search": "Nach Nummer oder Name suchen",
     "showInactive": "Deaktivierte zeigen",
     "noMatches": "Keine passenden Konten",
@@ -22,14 +22,16 @@
       "liability": "Verbindlichkeit",
       "equity": "Eigenkapital",
       "revenue": "Ertrag",
-      "expense": "Aufwand"
+      "expense": "Aufwand",
+      "other": "Sonstige"
     },
     "typesPlural": {
       "asset": "Aktiva",
       "liability": "Verbindlichkeiten",
       "equity": "Eigenkapital",
       "revenue": "Erträge",
-      "expense": "Aufwendungen"
+      "expense": "Aufwendungen",
+      "other": "Sonstige"
     },
     "unmapped": {
       "title_one": "{{count}} Systemkonto ist nicht verknüpft",
@@ -39,39 +41,85 @@
     },
     "actions": {
       "add": "Konto darunter anlegen",
-      "rename": "Umbenennen",
-      "editOrDisable": "Umbenennen oder deaktivieren",
-      "editOrEnable": "Umbenennen oder aktivieren"
+      "edit": "Bearbeiten",
+      "ledger": "Kontoblatt öffnen",
+      "delete": "Löschen"
     },
     "fields": {
       "name": "Kontoname",
       "code": "Nummer",
-      "active": "In Gebrauch"
+      "active": "In Gebrauch",
+      "nature": "Saldoseite",
+      "statement": "Abschluss",
+      "cashFlow": "Cashflow-Klasse",
+      "motherAccount": "Zentralkonto"
     },
     "form": {
       "newTitle": "Neues Konto",
       "editTitle": "{{account}} bearbeiten",
       "newDescription": "Es übernimmt die Art des übergeordneten Kontos.",
-      "editDescription": "Nur Name und Aktivierung lassen sich ändern.",
+      "editDescription": "Name, Übersetzungen, Verwendungsstatus und Darstellung in den Berichten.",
       "create": "Konto anlegen",
       "save": "Änderungen speichern",
       "created": "{{account}} angelegt.",
       "updated": "{{name}} gespeichert.",
       "thisAccount": "Dieses Konto",
       "under": "Unter",
-      "systemLocked": "Ein Hauptkonto: nur umbenennbar.",
+      "systemLocked": "Art, Kategorie oder Systemkonto: kann nicht deaktiviert werden.",
       "activeOn": "Für neue Buchungen nutzbar.",
       "activeOff": "Deaktiviert: bleibt in Berichten, nicht für neue Buchungen.",
       "errors": {
         "nameRequired": "Gib einen Namen ein.",
-        "tooLong": "Das ist zu lang."
+        "tooLong": "Das ist zu lang.",
+        "natureRequired": "Wählen Sie die Saldoseite.",
+        "statementRequired": "Wählen Sie den Abschluss."
       },
-      "codeAuto": "Wird automatisch unter der Kategorie vergeben."
+      "codeAuto": "Wird automatisch unter der Kategorie vergeben.",
+      "inBook": "Buch: {{name}}",
+      "fromMother": "Dieses Konto stammt aus der Zentrale: Sein Name wird dort geändert.",
+      "nameHint": "Der Name, den alle sehen, wenn es keine Übersetzung in ihrer Sprache gibt.",
+      "translations_one": "Namen in anderen Sprachen (1 hinzugefügt)",
+      "translations_other": "Namen in anderen Sprachen ({{count}} hinzugefügt)",
+      "pick": "Auswählen",
+      "cashFlowHint": "Wo seine Bewegungen in der Kapitalflussrechnung erscheinen. Nicht zugeordnet = nach Kontonummer.",
+      "motherHint": "Das Zentralkonto, in das es in der konsolidierten Ansicht einfließt.",
+      "sameCode": "Das Konto mit derselben Nummer",
+      "toggleNoPermission": "Nur Personen mit Berechtigung zum Deaktivieren von Konten können dies ändern."
     },
     "autoLocked": "Ein automatischer Kontenplan kann nicht geändert werden.",
     "linkedCopy": "Eine verknüpfte Kopie des Kontenplans der Zentrale: Konten im Buch der Zentrale ändern.",
-    "types_one": "Sonstige",
-    "types_other": "Sonstige"
+    "category": "Kategorie",
+    "system": "Systemkonto",
+    "counterpart": "Verrechnungskonto {{name}}",
+    "fromMother": "Von der Zentrale",
+    "showBalances": "Salden anzeigen",
+    "view": {
+      "label": "Anzeigen",
+      "book": "Ein Buch",
+      "all": "Alle Bücher",
+      "allHint": "Alle Bücher, die Sie sehen können, jeweils unter ihrem Namen. Änderungen erfolgen immer in einem Buch."
+    },
+    "cashFlow": {
+      "none": "Nicht zugeordnet",
+      "cash": "Zahlungsmittel",
+      "operating": "Betriebstätigkeit",
+      "investing": "Investitionstätigkeit",
+      "financing": "Finanzierungstätigkeit"
+    },
+    "nature": {
+      "debit": "Soll",
+      "credit": "Haben"
+    },
+    "statement": {
+      "balance_sheet": "Bilanz",
+      "income_statement": "Gewinn- und Verlustrechnung"
+    },
+    "delete": {
+      "title": "{{account}} löschen?",
+      "description": "Nur ein Konto ohne Buchungen, das von keinem Systemkonto verwendet wird, kann gelöscht werden. Ein Konto mit Buchungen kann nur deaktiviert werden.",
+      "action": "Konto löschen",
+      "done": "{{account}} gelöscht."
+    }
   },
   "setup": {
     "title": "Buchhaltung einrichten",

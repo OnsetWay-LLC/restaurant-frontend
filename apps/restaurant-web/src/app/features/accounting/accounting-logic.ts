@@ -21,6 +21,8 @@ import type {
   Book,
   BookMode,
   BookViewDto,
+  CashFlowClass,
+  CreateAccountRequestDto,
   EntryLine,
   EntryStatus,
   EntryType,
@@ -35,9 +37,12 @@ import type {
   PeriodDto,
   PeriodState,
   PeriodYear,
+  NormalBalance,
   PeriodYearDto,
   RootType,
   SaveEntryRequestDto,
+  Statement,
+  UpdateAccountRequestDto,
 } from "./accounting.types";
 
 import {
@@ -69,6 +74,7 @@ export function mapAccount(dto: AccountDto, lang?: string): Account {
     bookId: dto.book_branch_id ?? null,
     code: dto.code,
     name: localName(dto.name, dto.names, lang),
+    baseName: dto.name,
     names: dto.names ?? {},
     type: dto.account_type,
     normalBalance: dto.normal_balance,
@@ -466,7 +472,11 @@ export function matchAccounts(
   const keep = new Set<string>();
 
   for (const account of visible) {
-    if (account.code.includes(query) || account.name.toLowerCase().includes(query)) {
+    if (
+      account.code.includes(query) ||
+      account.name.toLowerCase().includes(query) ||
+      Object.values(account.names ?? {}).some((name) => name?.toLowerCase().includes(query))
+    ) {
       let current: Account | undefined = account;
 
       while (current && !keep.has(current.id)) {
@@ -763,4 +773,136 @@ export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["manual", "reversal", "in
  */
 export function isAgainstNature(balance: string): boolean {
   return (toUnits(balance) ?? 0n) < 0n;
+}
+
+/*
+ * ==========================================
+ * CHART OF ACCOUNTS — WHAT CAN BE DONE (§4)
+ * ==========================================
+ *
+ * auto: names locked; a linked copy's
+ * accounts come from the mother (changed
+ * there); types, categories and system
+ * accounts never deleted or turned off.
+ * Turning on/off needs its own permission
+ * (CFO). The mother link: a level-4 account
+ * of a branch's own chart (not the mother,
+ * not a copy).
+ */
+export const NAME_LANGUAGES = ["ar", "en", "zh", "de", "es", "pt", "it", "fr", "tr"] as const;
+
+export interface ChartPermissions {
+  configure: boolean;
+  deactivate: boolean;
+}
+
+export function accountCaps(
+  account: Pick<Account, "level" | "isSystem" | "fromMother" | "isActive">,
+  book: Pick<Book, "mode" | "isMother" | "linkedToMother"> | null,
+  can: ChartPermissions,
+) {
+  const unlocked = Boolean(book) && book?.mode !== "auto" && !account.fromMother;
+
+  return {
+    add: can.configure && unlocked && account.level === 3 && account.isActive,
+    rename: can.configure && unlocked,
+    toggle: can.deactivate && !account.isSystem && !account.fromMother,
+    cashFlow: can.configure && account.level === 4,
+    motherLink: can.configure && account.level === 4 && Boolean(book) && !book?.isMother && !book?.linkedToMother,
+    remove: can.configure && unlocked && account.level === 4 && !account.isSystem,
+  };
+}
+
+export type AccountCaps = ReturnType<typeof accountCaps>;
+
+export const accountFormSchema = z
+  .object({
+    name: z.string().trim().min(1, "accounts.form.errors.nameRequired").max(200, "accounts.form.errors.tooLong"),
+    names: z.record(z.string(), z.string().trim().max(200, "accounts.form.errors.tooLong")),
+    isActive: z.boolean(),
+    cashFlowClass: z.string(),
+    motherCode: z.string().trim(),
+    needsNature: z.boolean(),
+    normalBalance: z.string(),
+    statement: z.string(),
+  })
+  .superRefine((values, context) => {
+    if (values.needsNature && !values.normalBalance) {
+      context.addIssue({ code: "custom", path: ["normalBalance"], message: "accounts.form.errors.natureRequired" });
+    }
+
+    if (values.needsNature && !values.statement) {
+      context.addIssue({ code: "custom", path: ["statement"], message: "accounts.form.errors.statementRequired" });
+    }
+  });
+
+export type AccountFormValues = z.infer<typeof accountFormSchema>;
+
+/*
+ * A new account under "Other" (type other)
+ * says its side and statement.
+ */
+export function accountFormValues(account: Account | null, parent: Account | null): AccountFormValues {
+  return {
+    name: account?.baseName ?? "",
+    names: Object.fromEntries(NAME_LANGUAGES.map((lang) => [lang, account?.names[lang] ?? ""])),
+    isActive: account?.isActive ?? true,
+    cashFlowClass: account?.cashFlowClass ?? "",
+    motherCode: account?.motherAccountCode ?? "",
+    needsNature: !account && parent?.type === "other",
+    normalBalance: "",
+    statement: "",
+  };
+}
+
+const cleanNames = (names: Record<string, string>) =>
+  Object.fromEntries(Object.entries(names).map(([lang, value]) => [lang, value.trim()]).filter(([, value]) => value)) as AccountNames;
+
+export function toCreateAccountBody(values: AccountFormValues, parentId: string): CreateAccountRequestDto {
+  const names = cleanNames(values.names);
+
+  return {
+    parent_account_id: parentId,
+    name: values.name.trim(),
+    ...(Object.keys(names).length ? { names } : {}),
+    ...(values.needsNature ? { normal_balance: values.normalBalance as NormalBalance, statement: values.statement as Statement } : {}),
+  };
+}
+
+/*
+ * Only what changed and what the user may
+ * change. A new name always goes with its
+ * translations (a name alone wipes them).
+ */
+export function toUpdateAccountBody(values: AccountFormValues, account: Account, caps: AccountCaps): UpdateAccountRequestDto {
+  const body: UpdateAccountRequestDto = {};
+  const names = cleanNames(values.names);
+  const sameNames = JSON.stringify(Object.entries(names).sort()) === JSON.stringify(Object.entries(cleanNames(account.names as Record<string, string>)).sort());
+  if (caps.rename && (values.name.trim() !== account.baseName || !sameNames)) {
+    body.name = values.name.trim();
+    body.names = names;
+  }
+
+  if (caps.toggle && values.isActive !== account.isActive) {
+    body.is_active = values.isActive;
+  }
+
+  if (caps.cashFlow && (values.cashFlowClass || null) !== account.cashFlowClass) {
+    body.cash_flow_class = (values.cashFlowClass || null) as CashFlowClass | null;
+  }
+
+  if (caps.motherLink && (values.motherCode || null) !== account.motherAccountCode) {
+    body.mother_account_code = values.motherCode || null;
+  }
+
+  return body;
+}
+
+/*
+ * Mother accounts a branch account may roll
+ * into in the consolidated view: level 4,
+ * same type.
+ */
+export function motherLinkChoices(account: Pick<Account, "type">, motherAccounts: readonly Account[]): Account[] {
+  return motherAccounts.filter((item) => item.level === 4 && item.type === account.type && item.isActive);
 }

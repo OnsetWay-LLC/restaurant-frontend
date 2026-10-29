@@ -7,7 +7,7 @@
   },
   "accounts": {
     "title": "Chart of accounts",
-    "description": "Every account, grouped under the five main ones. Entries go on the last level only.",
+    "description": "Each book's accounts in 4 levels: type, group, category and account. Entries go on accounts (the last level) only.",
     "search": "Search by code or name",
     "showInactive": "Show turned-off",
     "noMatches": "No accounts match",
@@ -22,14 +22,16 @@
       "liability": "Liability",
       "equity": "Equity",
       "revenue": "Revenue",
-      "expense": "Expense"
+      "expense": "Expense",
+      "other": "Other"
     },
     "typesPlural": {
       "asset": "Assets",
       "liability": "Liabilities",
       "equity": "Equity",
       "revenue": "Revenue",
-      "expense": "Expenses"
+      "expense": "Expenses",
+      "other": "Other"
     },
     "unmapped": {
       "title_one": "{{count}} system account isn't linked",
@@ -39,39 +41,85 @@
     },
     "actions": {
       "add": "Add account under it",
-      "rename": "Rename",
-      "editOrDisable": "Rename or turn off",
-      "editOrEnable": "Rename or turn on"
+      "edit": "Edit",
+      "ledger": "Open its ledger",
+      "delete": "Delete"
     },
     "fields": {
       "name": "Account name",
       "code": "Code",
-      "active": "In use"
+      "active": "In use",
+      "nature": "Balance side",
+      "statement": "Statement",
+      "cashFlow": "Cash flow class",
+      "motherAccount": "Head office account"
     },
     "form": {
       "newTitle": "New account",
       "editTitle": "Edit {{account}}",
       "newDescription": "It takes its parent's type.",
-      "editDescription": "Only the name and whether it's in use can change.",
+      "editDescription": "Its name, translations, whether it's in use and how it shows in the reports.",
       "create": "Add account",
       "save": "Save changes",
       "created": "{{account}} added.",
       "updated": "{{name}} saved.",
       "thisAccount": "This account",
       "under": "Under",
-      "systemLocked": "A main account: it can only be renamed.",
+      "systemLocked": "A type, category or system account: it can't be turned off.",
       "activeOn": "Can be used in new entries.",
       "activeOff": "Turned off: kept in reports, not for new entries.",
       "errors": {
         "nameRequired": "Enter a name.",
-        "tooLong": "That's too long."
+        "tooLong": "That's too long.",
+        "natureRequired": "Choose the balance side.",
+        "statementRequired": "Choose the statement."
       },
-      "codeAuto": "Given automatically under the category."
+      "codeAuto": "Given automatically under the category.",
+      "inBook": "Book: {{name}}",
+      "fromMother": "This account comes from the head office: its name changes there.",
+      "nameHint": "The name everyone sees when there's no translation in their language.",
+      "translations_one": "Names in other languages (1 added)",
+      "translations_other": "Names in other languages ({{count}} added)",
+      "pick": "Choose",
+      "cashFlowHint": "Where its movements go in the cash flow statement. Not classified = by its code.",
+      "motherHint": "The head office account it adds up into in the consolidated view.",
+      "sameCode": "The one with the same code",
+      "toggleNoPermission": "Only someone allowed to turn accounts off can change this."
     },
     "autoLocked": "An automatic chart can't be changed.",
     "linkedCopy": "A linked copy of the head office's chart: change accounts in the head office book.",
-    "types_one": "Other",
-    "types_other": "Other"
+    "category": "Category",
+    "system": "System account",
+    "counterpart": "{{name}} current",
+    "fromMother": "From the head office",
+    "showBalances": "Show balances",
+    "view": {
+      "label": "Show",
+      "book": "One book",
+      "all": "All books",
+      "allHint": "Every book you can see, each under its name. Changes are made in one book at a time."
+    },
+    "cashFlow": {
+      "none": "Not classified",
+      "cash": "Cash",
+      "operating": "Operating",
+      "investing": "Investing",
+      "financing": "Financing"
+    },
+    "nature": {
+      "debit": "Debit",
+      "credit": "Credit"
+    },
+    "statement": {
+      "balance_sheet": "Balance sheet",
+      "income_statement": "Income statement"
+    },
+    "delete": {
+      "title": "Delete {{account}}?",
+      "description": "Only an account with no entries that no system account uses can be deleted. One with entries can only be turned off.",
+      "action": "Delete account",
+      "done": "{{account}} deleted."
+    }
   },
   "setup": {
     "title": "Set up accounting",

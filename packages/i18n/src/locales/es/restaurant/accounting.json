@@ -7,7 +7,7 @@
   },
   "accounts": {
     "title": "Plan de cuentas",
-    "description": "Todas las cuentas bajo las cinco principales. Solo se asienta en el último nivel.",
+    "description": "Las cuentas de cada libro en 4 niveles: tipo, grupo, categoría y cuenta. Los asientos solo se registran en cuentas (el último nivel).",
     "search": "Busca por código o nombre",
     "showInactive": "Mostrar desactivadas",
     "noMatches": "Ninguna cuenta coincide",
@@ -22,14 +22,16 @@
       "liability": "Pasivo",
       "equity": "Patrimonio",
       "revenue": "Ingreso",
-      "expense": "Gasto"
+      "expense": "Gasto",
+      "other": "Otro"
     },
     "typesPlural": {
       "asset": "Activos",
       "liability": "Pasivos",
       "equity": "Patrimonio",
       "revenue": "Ingresos",
-      "expense": "Gastos"
+      "expense": "Gastos",
+      "other": "Otros"
     },
     "unmapped": {
       "title_one": "{{count}} cuenta del sistema sin vincular",
@@ -39,39 +41,85 @@
     },
     "actions": {
       "add": "Añadir cuenta debajo",
-      "rename": "Renombrar",
-      "editOrDisable": "Renombrar o desactivar",
-      "editOrEnable": "Renombrar o activar"
+      "edit": "Editar",
+      "ledger": "Abrir su mayor",
+      "delete": "Eliminar"
     },
     "fields": {
       "name": "Nombre de la cuenta",
       "code": "Código",
-      "active": "En uso"
+      "active": "En uso",
+      "nature": "Naturaleza del saldo",
+      "statement": "Estado financiero",
+      "cashFlow": "Clase de flujo de efectivo",
+      "motherAccount": "Cuenta de la oficina central"
     },
     "form": {
       "newTitle": "Nueva cuenta",
       "editTitle": "Editar {{account}}",
       "newDescription": "Hereda el tipo de su cuenta padre.",
-      "editDescription": "Solo cambian el nombre y si está en uso.",
+      "editDescription": "Su nombre, traducciones, si está en uso y cómo aparece en los informes.",
       "create": "Añadir cuenta",
       "save": "Guardar cambios",
       "created": "{{account}} añadida.",
       "updated": "{{name}} guardada.",
       "thisAccount": "Esta cuenta",
       "under": "Debajo de",
-      "systemLocked": "Cuenta principal: solo se puede renombrar.",
+      "systemLocked": "Tipo, categoría o cuenta del sistema: no se puede desactivar.",
       "activeOn": "Se puede usar en asientos nuevos.",
       "activeOff": "Desactivada: sigue en los informes, no en asientos nuevos.",
       "errors": {
         "nameRequired": "Escribe un nombre.",
-        "tooLong": "Es demasiado largo."
+        "tooLong": "Es demasiado largo.",
+        "natureRequired": "Elija la naturaleza del saldo.",
+        "statementRequired": "Elija el estado financiero."
       },
-      "codeAuto": "Se asigna automáticamente dentro de la categoría."
+      "codeAuto": "Se asigna automáticamente dentro de la categoría.",
+      "inBook": "Libro: {{name}}",
+      "fromMother": "Esta cuenta proviene de la oficina central: su nombre se cambia allí.",
+      "nameHint": "El nombre que todos ven cuando no hay traducción en su idioma.",
+      "translations_one": "Nombres en otros idiomas (1 añadido)",
+      "translations_other": "Nombres en otros idiomas ({{count}} añadidos)",
+      "pick": "Elegir",
+      "cashFlowHint": "Dónde aparecen sus movimientos en el estado de flujos de efectivo. Sin clasificar = según su código.",
+      "motherHint": "La cuenta de la oficina central en la que se suma en la vista consolidada.",
+      "sameCode": "La que tiene el mismo código",
+      "toggleNoPermission": "Solo quien tenga permiso para desactivar cuentas puede cambiar esto."
     },
     "autoLocked": "Un plan automático no se puede cambiar.",
     "linkedCopy": "Una copia vinculada del plan de la oficina central: cambie las cuentas en el libro de la oficina central.",
-    "types_one": "Otros",
-    "types_other": "Otros"
+    "category": "Categoría",
+    "system": "Cuenta del sistema",
+    "counterpart": "Cuenta corriente {{name}}",
+    "fromMother": "De la oficina central",
+    "showBalances": "Mostrar saldos",
+    "view": {
+      "label": "Mostrar",
+      "book": "Un libro",
+      "all": "Todos los libros",
+      "allHint": "Todos los libros que puede ver, cada uno bajo su nombre. Los cambios se hacen en un libro a la vez."
+    },
+    "cashFlow": {
+      "none": "Sin clasificar",
+      "cash": "Efectivo",
+      "operating": "Operación",
+      "investing": "Inversión",
+      "financing": "Financiación"
+    },
+    "nature": {
+      "debit": "Débito",
+      "credit": "Crédito"
+    },
+    "statement": {
+      "balance_sheet": "Balance general",
+      "income_statement": "Estado de resultados"
+    },
+    "delete": {
+      "title": "¿Eliminar {{account}}?",
+      "description": "Solo se puede eliminar una cuenta sin asientos que no use ninguna cuenta del sistema. Una con asientos solo se puede desactivar.",
+      "action": "Eliminar cuenta",
+      "done": "{{account}} eliminada."
+    }
   },
   "setup": {
     "title": "Configurar la contabilidad",

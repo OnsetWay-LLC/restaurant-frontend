@@ -25,6 +25,8 @@ import type {
   AccountingSettingsDto,
   AccountListParams,
   Book,
+  BookTree,
+  BookTreeDto,
   BookViewDto,
   CashAccountMode,
   CreateAccountRequestDto,
@@ -111,12 +113,30 @@ export async function updateBook(branchId: string, cashAccountMode: CashAccountM
  * One book's whole tree (no filters with
  * tree=true, §4), flattened in code order.
  */
-export async function getAccountTree(bookId?: string): Promise<Account[]> {
+export async function getAccountTree(bookId?: string, withBalances = false): Promise<Account[]> {
   const { data } = await getApiClient().get<AccountDto[]>("/accounting/accounts", {
-    params: { tree: "true", book_branch_id: bookId },
+    params: { tree: "true", book_branch_id: bookId, with_balances: withBalances ? "true" : undefined },
   });
 
   return flattenAccounts(data, lang());
+}
+
+/*
+ * Every book side by side (§4 "group view").
+ */
+export async function getBookTrees(withBalances = false): Promise<BookTree[]> {
+  const { data } = await getApiClient().get<BookTreeDto[]>("/accounting/accounts", {
+    params: { tree: "true", with_balances: withBalances ? "true" : undefined },
+  });
+
+  return data.map((group) => ({
+    bookId: group.branch_id,
+    bookName: group.branch_name,
+    isMother: Boolean(group.is_mother),
+    mode: group.mode,
+    linkedToMother: Boolean(group.linked_to_mother),
+    accounts: flattenAccounts(group.accounts, lang()),
+  }));
 }
 
 export async function listAccounts(params: AccountListParams = {}): Promise<Account[]> {

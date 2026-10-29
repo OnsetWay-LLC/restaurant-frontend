@@ -17,6 +17,7 @@ import {
   deleteEntry,
   getAccountingSettings,
   getAccountTree,
+  getBookTrees,
   getEntry,
   getLedger,
   getMappings,
@@ -64,7 +65,8 @@ export const accountingKeys = {
    * Account names come in the reader's
    * language (names[lang] ?? name).
    */
-  tree: (bookId: string, lang: string) => ["accounting", "accounts", "tree", bookId, lang] as const,
+  tree: (bookId: string, lang: string, balances = false) => ["accounting", "accounts", "tree", bookId, lang, balances] as const,
+  groups: (lang: string, balances: boolean) => ["accounting", "accounts", "groups", lang, balances] as const,
   postable: (bookId: string, lang: string) => ["accounting", "accounts", "postable", bookId, lang] as const,
   nextCode: (parentId: string) => ["accounting", "accounts", "next-code", parentId] as const,
   mappings: (bookId: string) => ["accounting", "mappings", bookId] as const,
@@ -120,12 +122,22 @@ export function useUpdateBook() {
  * No book = the mother's (the server's
  * default).
  */
-export function useAccountTree(bookId: string | null | undefined, enabled = true) {
+export function useAccountTree(bookId: string | null | undefined, enabled = true, withBalances = false) {
   const lang = useLang();
 
   return useQuery({
-    queryKey: accountingKeys.tree(bookId ?? "", lang),
-    queryFn: () => getAccountTree(bookId || undefined),
+    queryKey: accountingKeys.tree(bookId ?? "", lang, withBalances),
+    queryFn: () => getAccountTree(bookId || undefined, withBalances),
+    enabled,
+  });
+}
+
+export function useBookTrees(enabled: boolean, withBalances = false) {
+  const lang = useLang();
+
+  return useQuery({
+    queryKey: accountingKeys.groups(lang, withBalances),
+    queryFn: () => getBookTrees(withBalances),
     enabled,
   });
 }

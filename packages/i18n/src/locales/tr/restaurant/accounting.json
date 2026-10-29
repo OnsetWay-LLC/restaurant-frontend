@@ -7,7 +7,7 @@
   },
   "accounts": {
     "title": "Hesap planı",
-    "description": "Beş ana hesabın altındaki tüm hesaplar. Kayıt yalnızca son seviyeye yapılır.",
+    "description": "Her defterin hesapları 4 seviyede: tür, grup, kategori ve hesap. Kayıtlar yalnızca hesaplara (son seviye) yapılır.",
     "search": "Kod veya adla ara",
     "showInactive": "Kapalıları göster",
     "noMatches": "Eşleşen hesap yok",
@@ -22,14 +22,16 @@
       "liability": "Yükümlülük",
       "equity": "Özkaynak",
       "revenue": "Gelir",
-      "expense": "Gider"
+      "expense": "Gider",
+      "other": "Diğer"
     },
     "typesPlural": {
       "asset": "Varlıklar",
       "liability": "Yükümlülükler",
       "equity": "Özkaynaklar",
       "revenue": "Gelirler",
-      "expense": "Giderler"
+      "expense": "Giderler",
+      "other": "Diğer"
     },
     "unmapped": {
       "title_one": "{{count}} sistem hesabı bağlı değil",
@@ -39,39 +41,85 @@
     },
     "actions": {
       "add": "Altına hesap ekle",
-      "rename": "Yeniden adlandır",
-      "editOrDisable": "Yeniden adlandır veya kapat",
-      "editOrEnable": "Yeniden adlandır veya aç"
+      "edit": "Düzenle",
+      "ledger": "Muavin defterini aç",
+      "delete": "Sil"
     },
     "fields": {
       "name": "Hesap adı",
       "code": "Kod",
-      "active": "Kullanımda"
+      "active": "Kullanımda",
+      "nature": "Bakiye yönü",
+      "statement": "Mali tablo",
+      "cashFlow": "Nakit akışı sınıfı",
+      "motherAccount": "Merkez ofis hesabı"
     },
     "form": {
       "newTitle": "Yeni hesap",
       "editTitle": "{{account}} düzenle",
       "newDescription": "Üst hesabının türünü alır.",
-      "editDescription": "Yalnızca ad ve kullanım durumu değişebilir.",
+      "editDescription": "Adı, çevirileri, kullanımda olup olmadığı ve raporlarda nasıl göründüğü.",
       "create": "Hesap ekle",
       "save": "Değişiklikleri kaydet",
       "created": "{{account}} eklendi.",
       "updated": "{{name}} kaydedildi.",
       "thisAccount": "Bu hesap",
       "under": "Altında",
-      "systemLocked": "Ana hesap: yalnızca yeniden adlandırılabilir.",
+      "systemLocked": "Tür, kategori veya sistem hesabı: pasif yapılamaz.",
       "activeOn": "Yeni kayıtlarda kullanılabilir.",
       "activeOff": "Kapalı: raporlarda kalır, yeni kayıtlarda kullanılmaz.",
       "errors": {
         "nameRequired": "Bir ad girin.",
-        "tooLong": "Bu çok uzun."
+        "tooLong": "Bu çok uzun.",
+        "natureRequired": "Bakiye yönünü seçin.",
+        "statementRequired": "Mali tabloyu seçin."
       },
-      "codeAuto": "Kategori altında otomatik verilir."
+      "codeAuto": "Kategori altında otomatik verilir.",
+      "inBook": "Defter: {{name}}",
+      "fromMother": "Bu hesap merkez ofisten gelir: adı orada değiştirilir.",
+      "nameHint": "Kendi dillerinde çeviri olmadığında herkesin gördüğü ad.",
+      "translations_one": "Diğer dillerdeki adlar (1 eklendi)",
+      "translations_other": "Diğer dillerdeki adlar ({{count}} eklendi)",
+      "pick": "Seç",
+      "cashFlowHint": "Hareketlerinin nakit akış tablosunda nerede yer aldığı. Sınıflandırılmamış = koduna göre.",
+      "motherHint": "Konsolide görünümde toplandığı merkez ofis hesabı.",
+      "sameCode": "Aynı koda sahip hesap",
+      "toggleNoPermission": "Bunu yalnızca hesapları pasif yapma yetkisi olan biri değiştirebilir."
     },
     "autoLocked": "Otomatik bir plan değiştirilemez.",
     "linkedCopy": "Merkez ofis planının bağlı bir kopyası: hesapları merkez ofis defterinde değiştirin.",
-    "types_one": "Diğer",
-    "types_other": "Diğer"
+    "category": "Kategori",
+    "system": "Sistem hesabı",
+    "counterpart": "{{name}} cari hesabı",
+    "fromMother": "Merkez ofisten",
+    "showBalances": "Bakiyeleri göster",
+    "view": {
+      "label": "Göster",
+      "book": "Tek defter",
+      "all": "Tüm defterler",
+      "allHint": "Görebildiğiniz tüm defterler, her biri kendi adı altında. Değişiklikler her seferinde tek bir defterde yapılır."
+    },
+    "cashFlow": {
+      "none": "Sınıflandırılmamış",
+      "cash": "Nakit",
+      "operating": "İşletme",
+      "investing": "Yatırım",
+      "financing": "Finansman"
+    },
+    "nature": {
+      "debit": "Borç",
+      "credit": "Alacak"
+    },
+    "statement": {
+      "balance_sheet": "Bilanço",
+      "income_statement": "Gelir tablosu"
+    },
+    "delete": {
+      "title": "{{account}} silinsin mi?",
+      "description": "Yalnızca kaydı olmayan ve hiçbir sistem hesabının kullanmadığı bir hesap silinebilir. Kaydı olan bir hesap yalnızca pasif yapılabilir.",
+      "action": "Hesabı sil",
+      "done": "{{account}} silindi."
+    }
   },
   "setup": {
     "title": "Muhasebeyi kur",

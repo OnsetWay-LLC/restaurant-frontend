@@ -7,7 +7,7 @@
   },
   "accounts": {
     "title": "Plan comptable",
-    "description": "Tous les comptes, sous les cinq comptes principaux. On ne saisit que sur le dernier niveau.",
+    "description": "Les comptes de chaque livre sur 4 niveaux : type, groupe, catégorie et compte. Les écritures ne se passent que sur les comptes (dernier niveau).",
     "search": "Rechercher par numéro ou nom",
     "showInactive": "Afficher les désactivés",
     "noMatches": "Aucun compte ne correspond",
@@ -22,14 +22,16 @@
       "liability": "Passif",
       "equity": "Capitaux propres",
       "revenue": "Produit",
-      "expense": "Charge"
+      "expense": "Charge",
+      "other": "Autre"
     },
     "typesPlural": {
       "asset": "Actifs",
       "liability": "Passifs",
       "equity": "Capitaux propres",
       "revenue": "Produits",
-      "expense": "Charges"
+      "expense": "Charges",
+      "other": "Autres"
     },
     "unmapped": {
       "title_one": "{{count}} compte système n'est pas lié",
@@ -39,39 +41,85 @@
     },
     "actions": {
       "add": "Ajouter un compte dessous",
-      "rename": "Renommer",
-      "editOrDisable": "Renommer ou désactiver",
-      "editOrEnable": "Renommer ou activer"
+      "edit": "Modifier",
+      "ledger": "Ouvrir son grand livre",
+      "delete": "Supprimer"
     },
     "fields": {
       "name": "Nom du compte",
       "code": "Numéro",
-      "active": "Utilisé"
+      "active": "Utilisé",
+      "nature": "Sens du solde",
+      "statement": "État financier",
+      "cashFlow": "Catégorie de flux de trésorerie",
+      "motherAccount": "Compte du siège"
     },
     "form": {
       "newTitle": "Nouveau compte",
       "editTitle": "Modifier {{account}}",
       "newDescription": "Il prend le type de son compte parent.",
-      "editDescription": "Seuls le nom et l'activation peuvent changer.",
+      "editDescription": "Son nom, ses traductions, son statut d'utilisation et son affichage dans les rapports.",
       "create": "Ajouter le compte",
       "save": "Enregistrer",
       "created": "{{account}} ajouté.",
       "updated": "{{name}} enregistré.",
       "thisAccount": "Ce compte",
       "under": "Sous",
-      "systemLocked": "Compte principal : il ne peut qu'être renommé.",
+      "systemLocked": "Type, catégorie ou compte système : il ne peut pas être désactivé.",
       "activeOn": "Utilisable dans les nouvelles écritures.",
       "activeOff": "Désactivé : reste dans les rapports, pas pour de nouvelles écritures.",
       "errors": {
         "nameRequired": "Saisissez un nom.",
-        "tooLong": "C'est trop long."
+        "tooLong": "C'est trop long.",
+        "natureRequired": "Choisissez le sens du solde.",
+        "statementRequired": "Choisissez l'état financier."
       },
-      "codeAuto": "Attribué automatiquement dans la catégorie."
+      "codeAuto": "Attribué automatiquement dans la catégorie.",
+      "inBook": "Livre : {{name}}",
+      "fromMother": "Ce compte provient du siège : son nom se modifie là-bas.",
+      "nameHint": "Le nom que tout le monde voit en l'absence de traduction dans sa langue.",
+      "translations_one": "Noms dans d'autres langues (1 ajouté)",
+      "translations_other": "Noms dans d'autres langues ({{count}} ajoutés)",
+      "pick": "Choisir",
+      "cashFlowHint": "Où ses mouvements apparaissent dans le tableau des flux de trésorerie. Non classé = selon son code.",
+      "motherHint": "Le compte du siège dans lequel il est cumulé dans la vue consolidée.",
+      "sameCode": "Celui ayant le même code",
+      "toggleNoPermission": "Seule une personne autorisée à désactiver des comptes peut modifier ceci."
     },
     "autoLocked": "Un plan automatique ne peut pas être modifié.",
     "linkedCopy": "Une copie liée du plan du siège : modifiez les comptes dans le livre du siège.",
-    "types_one": "Autres",
-    "types_other": "Autres"
+    "category": "Catégorie",
+    "system": "Compte système",
+    "counterpart": "Compte courant {{name}}",
+    "fromMother": "Du siège",
+    "showBalances": "Afficher les soldes",
+    "view": {
+      "label": "Afficher",
+      "book": "Un livre",
+      "all": "Tous les livres",
+      "allHint": "Tous les livres que vous pouvez voir, chacun sous son nom. Les modifications se font livre par livre."
+    },
+    "cashFlow": {
+      "none": "Non classé",
+      "cash": "Trésorerie",
+      "operating": "Exploitation",
+      "investing": "Investissement",
+      "financing": "Financement"
+    },
+    "nature": {
+      "debit": "Débit",
+      "credit": "Crédit"
+    },
+    "statement": {
+      "balance_sheet": "Bilan",
+      "income_statement": "Compte de résultat"
+    },
+    "delete": {
+      "title": "Supprimer {{account}} ?",
+      "description": "Seul un compte sans écritures et non utilisé par un compte système peut être supprimé. Un compte avec écritures peut seulement être désactivé.",
+      "action": "Supprimer le compte",
+      "done": "{{account}} supprimé."
+    }
   },
   "setup": {
     "title": "Configurer la comptabilité",

@@ -40,6 +40,7 @@ const account = (extra: Partial<Account>): Account => ({
   bookId: "b-ho",
   code: "1101001",
   name: "Cash",
+  baseName: "Cash",
   names: {},
   type: "asset",
   normalBalance: "debit",

@@ -77,6 +77,12 @@ export interface Account {
    * Already in the reader's language.
    */
   name: string;
+
+  /*
+   * The name as saved (names[lang] are its
+   * translations).
+   */
+  baseName: string;
   names: AccountNames;
   type: AccountType;
   normalBalance: NormalBalance;
@@ -196,6 +202,28 @@ export interface Book {
    * entries go through.
    */
   readyToPost: boolean;
+}
+
+/*
+ * ?tree=true without a book: every open book
+ * the user sees, each with its tree (§4).
+ */
+export interface BookTreeDto {
+  branch_id: string;
+  branch_name: string;
+  is_mother: boolean;
+  mode: BookMode;
+  linked_to_mother: boolean;
+  accounts: AccountDto[];
+}
+
+export interface BookTree {
+  bookId: string;
+  bookName: string;
+  isMother: boolean;
+  mode: BookMode;
+  linkedToMother: boolean;
+  accounts: Account[];
 }
 
 export interface InitializeBookRequestDto {
