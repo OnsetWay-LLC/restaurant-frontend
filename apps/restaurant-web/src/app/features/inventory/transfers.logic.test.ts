@@ -192,6 +192,15 @@ describe("transfers (v1.5 §4)", () => {
     );
 
     expect(transferActions(partly, all, "x").recall).toBe(false);
+
+    // APR §5: with approval levels the inbox decides, not the permission
+    const levels = {
+      ...mapTransfer(transferDto({ status: "pending_approval", created_by: "x" })),
+      approval: { mode: "policy" as const, requiresApproval: true, roundNo: 1, totalLevels: 2, currentLevel: 1, levels: [], history: [] },
+    };
+
+    expect(transferActions(levels, all, "me").approve).toBe(false);
+    expect(transferActions(levels, all, "me", true)).toMatchObject({ approve: true, reject: true });
     expect(transferActions(partly, { ...all, receive: false }, "x").receive).toBe(false);
   });
 

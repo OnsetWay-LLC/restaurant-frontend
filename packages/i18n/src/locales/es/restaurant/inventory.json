@@ -9,7 +9,8 @@
     "unknownBranch": "Sucursal desconocida",
     "wholeRestaurant": "Todo el restaurante",
     "unknownWarehouse": "Almacén desconocido",
-    "unknownItem": "Artículo desconocido"
+    "unknownItem": "Artículo desconocido",
+    "optional": "opcional"
   },
   "warehouses": {
     "title": "Almacenes",
@@ -75,7 +76,8 @@
       "status": "Estado",
       "createdAt": "Creado",
       "updatedAt": "Última actualización",
-      "storageKind": "Tipo de almacenamiento"
+      "storageKind": "Tipo de almacenamiento",
+      "relocation": "Al archivar, trasladar el stock a"
     },
     "form": {
       "createTitle": "Nuevo almacén",
@@ -94,7 +96,9 @@
         "tooLong": "El texto es demasiado largo.",
         "branchRequired": "Elige la sucursal de este almacén.",
         "nameTaken": "Otro almacén ya tiene este nombre."
-      }
+      },
+      "relocationHint": "Si este almacén aún tiene stock al archivarlo, todo se traslada aquí primero (a su coste, primero lo que caduca antes). Déjalo vacío para exigir que el almacén esté vacío.",
+      "noRelocation": "No trasladar: el almacén debe estar vacío"
     },
     "freeze": {
       "title": "¿Congelar {{name}}?",
@@ -163,8 +167,10 @@
         "stock": "Ver existencias",
         "stockQty": "Ver existencias",
         "openTransfers": "Abrir transferencias",
-        "openCount": "Abrir inventarios"
-      }
+        "openCount": "Abrir inventarios",
+        "pickRelocation": "Elegir un almacén al que trasladarlo"
+      },
+      "relocates": "El stock que quede se traslada primero a «{{name}}» y luego se archiva el almacén. Sus estantes se archivan y se quitan sus vínculos de suministro."
     },
     "restore": {
       "title": "¿Restaurar «{{name}}»?",
@@ -996,7 +1002,8 @@
       "draft": "Borrador",
       "posted": "Contabilizado",
       "cancelled": "Cancelado",
-      "reversed": "Revertido"
+      "reversed": "Revertido",
+      "pending_approval": "Pendiente de aprobación"
     },
     "columns": {
       "number": "Número",
@@ -1170,6 +1177,18 @@
         "confirm": "Revertir",
         "success": "{{number}} revertido.",
         "inWarning": "Falla si parte de esta mercancía ya se usó."
+      },
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "submit": {
+        "button": "Enviar a aprobación",
+        "title": "¿Enviar {{number}} a aprobación?",
+        "description": {
+          "in": "Va al primer nivel de aprobación. El stock y las cuentas cambian solo tras la última firma.",
+          "out": "Va al primer nivel de aprobación. El stock y las cuentas cambian solo tras la última firma."
+        },
+        "confirm": "Enviar",
+        "success": "{{number}} enviado a aprobación."
       }
     },
     "lineError": "Línea {{line}}: {{message}}",
@@ -1186,7 +1205,12 @@
       "reversedTitle": "Revertido {{date}}",
       "batch": "Lote",
       "newBatch": "nuevo",
-      "unitCost": "{{cost}} por unidad"
+      "unitCost": "{{cost}} por unidad",
+      "rejectedTitle": "Rechazado — vuelve a borrador",
+      "rejectedDescription": "Motivo: {{reason}}. Corrígelo y envíalo de nuevo.",
+      "draftNeedsApproval": "Este tipo de vale necesita aprobación: envíalo y la última firma lo contabiliza.",
+      "pendingTitle": "Pendiente de aprobación",
+      "pendingStep": "Nivel {{n}} de {{total}} — {{name}}. No se puede editar mientras espera."
     }
   },
   "voucherTypes": {
@@ -1214,7 +1238,8 @@
       "name": "Nombre",
       "direction": "Dirección",
       "effect": "Efecto",
-      "order": "Orden en la lista"
+      "order": "Orden en la lista",
+      "prefix": "Prefijo de numeración"
     },
     "directionHint": {
       "in": "Suma existencias.",
@@ -1235,8 +1260,11 @@
         "nameRequired": "Escribe el nombre.",
         "tooLong": "Es demasiado largo.",
         "effectRequired": "Elige qué hace el tipo.",
-        "sortInvalid": "Escribe un número entero, 0 o más."
-      }
+        "sortInvalid": "Escribe un número entero, 0 o más.",
+        "prefixInvalid": "Usa de 2 a 10 letras latinas o dígitos, sin espacios ni símbolos."
+      },
+      "prefixHint": "De 2 a 10 letras o dígitos. El primer comprobante será {{example}}. Déjalo vacío para numerar por dirección como antes; los comprobantes existentes conservan su número.",
+      "prefixBranch": "SUCURSAL"
     }
   },
   "counts": {
@@ -1248,7 +1276,8 @@
     "status": {
       "open": "Contando",
       "posted": "Aprobado",
-      "cancelled": "Cancelado"
+      "cancelled": "Cancelado",
+      "pending_approval": "Pendiente de aprobación"
     },
     "type": {
       "full": {
@@ -1344,7 +1373,11 @@
       "postedTitle": "Aprobado {{date}}",
       "postedDescription": "Cada diferencia se registró como ajuste con su asiento.",
       "toMovements": "Ver los ajustes",
-      "cancelledTitle": "Cancelado {{date}}"
+      "cancelledTitle": "Cancelado {{date}}",
+      "rejectedTitle": "Rechazado — contar de nuevo",
+      "rejectedDescription": "Motivo: {{reason}}. Corrige las cantidades y envíalo de nuevo.",
+      "pendingTitle": "Pendiente de aprobación",
+      "pendingStep": "Nivel {{n}} de {{total}} — {{name}}. Las cantidades no se pueden cambiar mientras espera."
     },
     "stats": {
       "counted": "Contadas",
@@ -1380,6 +1413,15 @@
         "confirm": "Cancelar recuento",
         "success": "Recuento {{number}} cancelado.",
         "description": "No se registra nada. Un almacén congelado se descongela."
+      },
+      "approveLevel": "Aprobar",
+      "reject": "Rechazar",
+      "submit": {
+        "button": "Enviar a aprobación",
+        "title": "¿Enviar el inventario {{number}} a aprobación?",
+        "description": "Todas las líneas deben estar contadas. El almacén sigue congelado hasta que la última firma contabilice el inventario o se cancele.",
+        "confirm": "Enviar",
+        "success": "Inventario {{number}} enviado a aprobación."
       }
     },
     "add": {
@@ -1817,7 +1859,8 @@
       "fully_received": "Recibido por completo",
       "closed": "Cerrado",
       "recalled": "Envío recuperado",
-      "reversed": "Revertido"
+      "reversed": "Revertido",
+      "approval_signed": "Un nivel de aprobación firmado"
     },
     "templates": {
       "title": "Plantillas",

@@ -9,7 +9,8 @@
     "unknownBranch": "Établissement inconnu",
     "wholeRestaurant": "Tout le restaurant",
     "unknownWarehouse": "Entrepôt inconnu",
-    "unknownItem": "Article inconnu"
+    "unknownItem": "Article inconnu",
+    "optional": "facultatif"
   },
   "warehouses": {
     "title": "Entrepôts",
@@ -75,7 +76,8 @@
       "status": "Statut",
       "createdAt": "Créé le",
       "updatedAt": "Dernière mise à jour",
-      "storageKind": "Type de stockage"
+      "storageKind": "Type de stockage",
+      "relocation": "À l'archivage, déplacer le stock vers"
     },
     "form": {
       "createTitle": "Nouvel entrepôt",
@@ -94,7 +96,9 @@
         "tooLong": "Le texte est trop long.",
         "branchRequired": "Choisissez l'établissement de cet entrepôt.",
         "nameTaken": "Un autre entrepôt porte déjà ce nom."
-      }
+      },
+      "relocationHint": "Si cet entrepôt contient encore du stock lors de l'archivage, tout est d'abord déplacé ici (à son coût, la date d'expiration la plus proche d'abord). Laissez vide pour exiger un entrepôt vide.",
+      "noRelocation": "Ne pas déplacer : l'entrepôt doit être vide"
     },
     "freeze": {
       "title": "Geler {{name}} ?",
@@ -163,8 +167,10 @@
         "stock": "Voir le stock",
         "stockQty": "Voir le stock",
         "openTransfers": "Ouvrir les transferts",
-        "openCount": "Ouvrir les inventaires"
-      }
+        "openCount": "Ouvrir les inventaires",
+        "pickRelocation": "Choisir un entrepôt de destination"
+      },
+      "relocates": "Le stock restant est d'abord déplacé vers « {{name}} », puis l'entrepôt est archivé. Ses emplacements sont archivés et ses liens d'approvisionnement supprimés."
     },
     "restore": {
       "title": "Restaurer « {{name}} » ?",
@@ -996,7 +1002,8 @@
       "draft": "Brouillon",
       "posted": "Validé",
       "cancelled": "Annulé",
-      "reversed": "Contre-passé"
+      "reversed": "Contre-passé",
+      "pending_approval": "En attente d’approbation"
     },
     "columns": {
       "number": "Numéro",
@@ -1170,6 +1177,18 @@
         "confirm": "Contre-passer",
         "success": "{{number}} contre-passé.",
         "inWarning": "Échoue si une partie de ce stock a déjà été utilisée."
+      },
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "submit": {
+        "button": "Envoyer pour approbation",
+        "title": "Envoyer {{number}} pour approbation ?",
+        "description": {
+          "in": "Il passe au premier niveau d’approbation. Le stock et les comptes ne changent qu’après la dernière signature.",
+          "out": "Il passe au premier niveau d’approbation. Le stock et les comptes ne changent qu’après la dernière signature."
+        },
+        "confirm": "Envoyer",
+        "success": "{{number}} envoyé pour approbation."
       }
     },
     "lineError": "Ligne {{line}} : {{message}}",
@@ -1186,7 +1205,12 @@
       "reversedTitle": "Contre-passé {{date}}",
       "batch": "Lot",
       "newBatch": "nouveau",
-      "unitCost": "{{cost}} l'unité"
+      "unitCost": "{{cost}} l'unité",
+      "rejectedTitle": "Refusé — retour en brouillon",
+      "rejectedDescription": "Motif : {{reason}}. Corrigez-le puis renvoyez-le.",
+      "draftNeedsApproval": "Ce type de bon demande une approbation : envoyez-le, la dernière signature le comptabilise.",
+      "pendingTitle": "En attente d’approbation",
+      "pendingStep": "Niveau {{n}} sur {{total}} — {{name}}. Non modifiable pendant l’attente."
     }
   },
   "voucherTypes": {
@@ -1214,7 +1238,8 @@
       "name": "Nom",
       "direction": "Sens",
       "effect": "Effet",
-      "order": "Ordre dans la liste"
+      "order": "Ordre dans la liste",
+      "prefix": "Préfixe de numérotation"
     },
     "directionHint": {
       "in": "Ajoute du stock.",
@@ -1235,8 +1260,11 @@
         "nameRequired": "Saisissez le nom.",
         "tooLong": "C'est trop long.",
         "effectRequired": "Choisissez ce que fait le type.",
-        "sortInvalid": "Saisissez un nombre entier, 0 ou plus."
-      }
+        "sortInvalid": "Saisissez un nombre entier, 0 ou plus.",
+        "prefixInvalid": "Utilisez 2 à 10 lettres latines ou chiffres, sans espaces ni symboles."
+      },
+      "prefixHint": "2 à 10 lettres ou chiffres. Le premier bon sera {{example}}. Laissez vide pour numéroter par sens comme avant ; les bons existants gardent leur numéro.",
+      "prefixBranch": "SUCCURSALE"
     }
   },
   "counts": {
@@ -1248,7 +1276,8 @@
     "status": {
       "open": "En cours",
       "posted": "Validé",
-      "cancelled": "Annulé"
+      "cancelled": "Annulé",
+      "pending_approval": "En attente d’approbation"
     },
     "type": {
       "full": {
@@ -1344,7 +1373,11 @@
       "postedTitle": "Validé {{date}}",
       "postedDescription": "Chaque écart a été passé en ajustement avec son écriture.",
       "toMovements": "Voir les ajustements",
-      "cancelledTitle": "Annulé {{date}}"
+      "cancelledTitle": "Annulé {{date}}",
+      "rejectedTitle": "Refusé — à recompter",
+      "rejectedDescription": "Motif : {{reason}}. Corrigez les quantités puis renvoyez-le.",
+      "pendingTitle": "En attente d’approbation",
+      "pendingStep": "Niveau {{n}} sur {{total}} — {{name}}. Les quantités sont figées pendant l’attente."
     },
     "stats": {
       "counted": "Comptées",
@@ -1380,6 +1413,15 @@
         "confirm": "Annuler l'inventaire",
         "success": "Inventaire {{number}} annulé.",
         "description": "Rien n'est passé. Un entrepôt gelé est dégelé."
+      },
+      "approveLevel": "Approuver",
+      "reject": "Refuser",
+      "submit": {
+        "button": "Envoyer pour approbation",
+        "title": "Envoyer l’inventaire {{number}} pour approbation ?",
+        "description": "Chaque ligne doit être comptée. L’entrepôt reste gelé jusqu’à ce que la dernière signature comptabilise l’inventaire, ou qu’il soit annulé.",
+        "confirm": "Envoyer",
+        "success": "Inventaire {{number}} envoyé pour approbation."
       }
     },
     "add": {
@@ -1817,7 +1859,8 @@
       "fully_received": "Entièrement reçu",
       "closed": "Clôturé",
       "recalled": "Expédition rappelée",
-      "reversed": "Contrepassé"
+      "reversed": "Contrepassé",
+      "approval_signed": "Un niveau d’approbation signé"
     },
     "templates": {
       "title": "Modèles",

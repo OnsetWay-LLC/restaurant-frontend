@@ -217,6 +217,8 @@ export async function listEntries(params: EntryListParams): Promise<{
         account_id: params.accountId,
         branch_id: params.branchId,
         search: params.search?.trim() || undefined,
+        has_fx: params.hasFx,
+        fx_stale: params.fxStale,
       },
     },
   );

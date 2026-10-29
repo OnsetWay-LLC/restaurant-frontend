@@ -647,6 +647,12 @@
       },
       "warehouse_frozen": {
         "title": "جُمِّد مستودع"
+      },
+      "voucher_rejected": {
+        "title": "أُعيد سندك إليك"
+      },
+      "count_rejected": {
+        "title": "أُعيد جردك إليك"
       }
     },
     "transfer": {
@@ -753,6 +759,12 @@
       },
       "mapping_missing": {
         "title": "ربط حساب نظامي ناقص"
+      },
+      "fx_fetch_failed": {
+        "title": "تعذّر جلب أسعار الصرف"
+      },
+      "fx_rate_missing": {
+        "title": "بعض العملات بلا سعر اليوم"
       }
     },
     "security": {
@@ -787,6 +799,23 @@
     "announcement": {
       "published": {
         "title": "إعلان جديد من الإدارة"
+      }
+    },
+    "tax": {
+      "exemption_pending": {
+        "title": "فاتورة معفاة بانتظار موافقتك",
+        "group_zero": "{{count}} فاتورة معفاة بانتظار موافقتك",
+        "group_one": "فاتورة معفاة بانتظار موافقتك",
+        "group_two": "فاتورتان معفاتان بانتظار موافقتك",
+        "group_few": "{{count}} فواتير معفاة بانتظار موافقتك",
+        "group_many": "{{count}} فاتورة معفاة بانتظار موافقتك",
+        "group_other": "{{count}} فاتورة معفاة بانتظار موافقتك"
+      },
+      "exemption_approved": {
+        "title": "تمت الموافقة على إعفائك الضريبي"
+      },
+      "exemption_rejected": {
+        "title": "رُفض إعفاؤك الضريبي"
       }
     }
   },

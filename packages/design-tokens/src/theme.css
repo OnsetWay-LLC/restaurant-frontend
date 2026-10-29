@@ -276,6 +276,22 @@
   --profile-to: #A84D08;
   --profile-fg: #FFFFFF;
   --profile-fg-muted: rgb(255 255 255 / 0.78);
+
+  /*
+   * Map (delivery zones): one colour per zone
+   * in turn, the branch pin and a tested
+   * address. Read at runtime by the map
+   * (SVG attributes can't use var()).
+   */
+  --map-zone-1: #2563EB;
+  --map-zone-2: #16A34A;
+  --map-zone-3: #9333EA;
+  --map-zone-4: #DB2777;
+  --map-zone-5: #0891B2;
+  --map-zone-6: #CA8A04;
+  --map-branch: #C2410C;
+  --map-point: #1D4ED8;
+  --map-pin-ring: #FFFFFF;
 }
 
 /* DARK MODE */
@@ -351,6 +367,16 @@
   --profile-to: #A65507;
   --profile-fg: #FFFFFF;
   --profile-fg-muted: rgb(255 255 255 / 0.72);
+
+  --map-zone-1: #60A5FA;
+  --map-zone-2: #4ADE80;
+  --map-zone-3: #C084FC;
+  --map-zone-4: #F472B6;
+  --map-zone-5: #22D3EE;
+  --map-zone-6: #FACC15;
+  --map-branch: #FB923C;
+  --map-point: #93C5FD;
+  --map-pin-ring: #0B0B0F;
 }
 
 @layer base {

@@ -211,6 +211,10 @@
       "employee_advances": {
         "title": "Avances au personnel",
         "description": "Sommes avancées aux employés et pas encore remboursées."
+      },
+      "fx_gain_loss": {
+        "title": "Écarts de change",
+        "description": "Écarts réels entre devises, p. ex. un transfert entre succursales dans deux devises."
       }
     }
   },
@@ -474,5 +478,108 @@
       "credit": "Crédit"
     },
     "totals": "Totaux"
+  },
+  "fx": {
+    "title": "Taux de change",
+    "description": "La comptabilité est tenue en {{base}}. Les écritures des succursales dans une autre devise sont converties au taux de leur jour.",
+    "autoOff": "La récupération automatique est désactivée — les taux sont saisis manuellement",
+    "staleLimit_one": "un taux plus ancien est utilisé jusqu'à 1 jour",
+    "staleLimit_other": "un taux plus ancien est utilisé jusqu'à {{count}} jours",
+    "lastFetch": "dernière récupération {{at}}",
+    "staleEntries_one": "1 écriture a été convertie à un taux plus ancien",
+    "staleEntries_other": "{{count}} écritures ont été converties à un taux plus ancien",
+    "showStaleEntries": "Les afficher",
+    "noForeign": "Toutes les succursales utilisent {{base}}",
+    "noForeignHint": "Les taux ne sont nécessaires que si une succursale travaille dans une autre devise.",
+    "badges": {
+      "foreign": "Devise étrangère",
+      "stale": "Taux plus ancien"
+    },
+    "filter": {
+      "label": "Devise",
+      "all": "Toutes les écritures",
+      "foreign": "Devise étrangère",
+      "stale": "À un taux plus ancien"
+    },
+    "source": {
+      "api": "Récupéré",
+      "manual": "Saisi manuellement"
+    },
+    "card": {
+      "upToDate": "Taux du jour",
+      "staleToday": "Aucun taux aujourd'hui",
+      "blocked": "Écritures bloquées",
+      "noRate": "Pas encore de taux",
+      "blockedHint": "Les écritures en {{currency}} sont refusées tant qu'un taux récent n'est pas saisi.",
+      "enterRate": "Saisir un taux"
+    },
+    "fetch": {
+      "now": "Récupérer maintenant",
+      "running": "Récupération…",
+      "done_one": "1 taux enregistré.",
+      "done_other": "{{count}} taux enregistrés.",
+      "keptManual": "Taux manuel conservé pour : {{list}}.",
+      "missing": "Introuvable : {{list}}.",
+      "failedTitle": "La dernière récupération depuis {{provider}} a échoué"
+    },
+    "form": {
+      "open": "Saisir un taux",
+      "title": "Saisir un taux",
+      "description": "Il remplace le taux récupéré pour ce jour. Les taux déjà utilisés par des écritures ne changent pas.",
+      "currency": "Devise",
+      "pickCurrency": "Choisir une devise",
+      "direction": "Sens de cotation",
+      "directionHint": "Saisissez-le comme vous le voyez habituellement — l'inverse est calculé.",
+      "rate": "Taux",
+      "date": "Pour le jour",
+      "dateHint": "Aujourd'hui ou un jour antérieur.",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "cancel": "Annuler",
+      "saved": "Taux {{currency}} enregistré.",
+      "errors": {
+        "currencyRequired": "Choisissez la devise.",
+        "rateRequired": "Saisissez le taux.",
+        "ratePositive": "Un nombre supérieur à 0, jusqu'à 8 décimales.",
+        "dateRequired": "Choisissez le jour.",
+        "dateFuture": "Le jour ne peut pas être dans le futur."
+      }
+    },
+    "settings": {
+      "open": "Paramètres",
+      "title": "Paramètres des taux de change",
+      "description": "Comment les taux sont tenus à jour et quelle ancienneté un taux peut avoir.",
+      "autoFetch": "Récupérer les taux automatiquement",
+      "autoFetchHint": "Depuis {{provider}}, au début de chaque jour puis régulièrement.",
+      "interval": "Toutes les (heures)",
+      "intervalHint": "De 1 à 24.",
+      "staleDays": "Utiliser un taux plus ancien jusqu'à (jours)",
+      "staleDaysHint": "Sans taux pour le jour, le dernier est utilisé — jusqu'à ce nombre de jours. Au-delà, les écritures sont bloquées.",
+      "saved": "Paramètres enregistrés.",
+      "errors": {
+        "interval": "Un nombre entier de 1 à 24.",
+        "staleDays": "Un nombre entier, 0 ou plus."
+      }
+    },
+    "history": {
+      "title": "Tous les taux",
+      "date": "Jour",
+      "rate": "Taux",
+      "source": "Source",
+      "by": "Saisi par",
+      "automatic": "Automatique",
+      "actions": "Actions",
+      "allCurrencies": "Toutes les devises",
+      "allSources": "Toutes les sources",
+      "empty": "Aucun taux",
+      "emptyHint": "Récupérez maintenant ou saisissez un taux.",
+      "delete": "Supprimer le taux du {{date}}",
+      "deleteTitle": "Supprimer le taux du {{date}} ?",
+      "deleteDescription": "Seul un taux qu'aucune écriture n'a utilisé peut être supprimé.",
+      "deleteConfirm": "Supprimer",
+      "deleted": "Taux supprimé."
+    },
+    "autoOn_one": "Récupérés automatiquement toutes les {{count}} h depuis {{provider}}",
+    "autoOn_other": "Récupérés automatiquement toutes les {{count}} h depuis {{provider}}"
   }
 }

@@ -27,7 +27,9 @@
       "hr": "Personel",
       "accounting": "Muhasebe",
       "purchasing": "Satın alma",
-      "attendance": "Devam"
+      "attendance": "Devam",
+      "tax": "Vergi",
+      "delivery": "Teslimat"
     },
     "roleDetail": "Rol",
     "warehouseDetail": "Depo",
@@ -101,7 +103,22 @@
     "announcements": "Duyurular",
     "notificationSettings": "Bildirim ayarları",
     "supplyLinks": "Tedarik bağlantıları",
-    "menuBranding": "Menü kimliği"
+    "menuBranding": "Menü kimliği",
+    "approvalSettings": "Onaylar",
+    "approvalInbox": "İmzamı bekleyenler",
+    "taxSetup": "Vergi ayarları",
+    "taxBranchRates": "Şubemin oranları",
+    "taxOverrides": "Kendi oranı olan şubeler",
+    "taxExemptions": "Vergisiz faturalar",
+    "taxPreview": "Vergi önizlemesi",
+    "taxAudit": "Vergi değişiklik kaydı",
+    "taxCalculationLog": "Hesaplama kaydı",
+    "exchangeRates": "Döviz kurları",
+    "deliveryDrivers": "Kuryeler",
+    "deliveryZones": "Teslimat bölgeleri",
+    "deliveryProviders": "Teslimat şirketleri",
+    "deliveryProvider": "Teslimat şirketi",
+    "deliveryPriceList": "Fiyat listesi"
   },
   "shell": {
     "online": "Çevrimiçi",
@@ -163,7 +180,20 @@
     "announcements": "Herkese, bazı şubelere veya bazı rollere mesaj gönderin.",
     "notificationSettings": "Hatırlatma zamanları, günlük çalışma saati ve bildirimlerin ne kadar saklanacağı.",
     "supplyLinks": "Kim kime gönderebilir: depolar ve tedarikçiler.",
-    "menuBranding": "QR ve basılı menünüz: tasarım, renkler, logo ve içerik."
+    "menuBranding": "QR ve basılı menünüz: tasarım, renkler, logo ve içerik.",
+    "approvalSettings": "Fişleri, transferleri ve sayımları kimin, hangi sırayla imzaladığı.",
+    "approvalInbox": "İmzanızı bekleyen belgeler.",
+    "taxSetup": "Gruplar, oranlar, fiyatlar, servis ücreti ve hâlâ eksik olanlar.",
+    "taxBranchRates": "Bu şubenin kullandığı oranlar ve kendi oranı.",
+    "taxOverrides": "Merkez şube oranını kullanmayan şubeler ve nedenleri.",
+    "taxExemptions": "Muaf kurumlar, belgeleri ve onayları.",
+    "taxPreview": "Bir fatura deneyin ve verginin nasıl hesaplandığını görün.",
+    "taxAudit": "Vergi kurulumundaki her değişiklik.",
+    "taxCalculationLog": "Her vergi hesaplaması, yapıldığı haliyle.",
+    "exchangeRates": "Başka para birimindeki şubeler için kurlar.",
+    "deliveryDrivers": "Kuryeler, vardiyaları ve durumları.",
+    "deliveryZones": "Her şubenin nereye ve hangi ücretle teslim ettiği.",
+    "deliveryProviders": "Platformlar ve filolar: şartlar, anahtarlar, komisyonlar ve ücretler."
   },
   "home": {
     "greeting": {

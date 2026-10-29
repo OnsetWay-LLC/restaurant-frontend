@@ -1,0 +1,159 @@
+{
+  "documents": {
+    "inv_voucher": "Fişler (giriş ve çıkış)",
+    "trf_transfer": "Transferler",
+    "inv_stock_count": "Sayımlar",
+    "one": {
+      "inv_voucher": "Fiş",
+      "trf_transfer": "Transfer",
+      "inv_stock_count": "Sayım"
+    }
+  },
+  "direction": {
+    "in": "Giriş",
+    "out": "Çıkış"
+  },
+  "roleFallback": "Rol",
+  "path": {
+    "title": "İmzalar",
+    "description": "Her seviye sırayla imzalar; son imza belgeyi geçerli kılar.",
+    "round": "Tur {{n}}: bir retten sonra imzalar yeniden başladı.",
+    "roundN": "Tur {{n}}",
+    "earlier": "Önceki turlar",
+    "levelN": "Seviye {{n}}",
+    "levelOf": "Seviye {{n}} / {{total}}",
+    "now": "Şu an bekliyor",
+    "whoSigns": "İmzalayan: {{who}}",
+    "approved": "{{name}} onayladı",
+    "rejected": "{{name}} reddetti",
+    "asRole": "{{role}} olarak",
+    "byName": "isimle",
+    "byPermission": "yetkiyle",
+    "mode": {
+      "none": {
+        "title": "Onay gerekmez",
+        "description": "Tamamlandığı anda geçerli olur."
+      },
+      "permission": {
+        "title": "Yetkiyle onay",
+        "description": "Onay yetkisi olan herkes onaylayabilir; seviye yok."
+      },
+      "policy": {
+        "title": "Seviyeli onay",
+        "description": "Her seviye sırayla imzalar."
+      }
+    }
+  },
+  "decide": {
+    "cancel": "İptal",
+    "saving": "Kaydediliyor…",
+    "note": "Not",
+    "noteHint": "İsteğe bağlı — imzanızla birlikte görünür.",
+    "reason": "Neden",
+    "reasonHint": "Zorunlu, 3–500 karakter. Gönderen kişi görür.",
+    "notApprover": "“{{level}}” seviyesinin imzacılarından değilsiniz. İmzalayabilecekler: {{who}}.",
+    "approve": {
+      "button": "Onayla",
+      "title": "{{number}} onaylansın mı?",
+      "confirm": "Onayla",
+      "success": "{{number}} üzerindeki imzanız kaydedildi.",
+      "description": {
+        "inv_voucher": "Son seviye sizseniz fiş kaydedilir ve stok hemen hareket eder.",
+        "trf_transfer": "Son seviye sizseniz transfer onaylanır ve sevk edilebilir.",
+        "inv_stock_count": "Son seviye sizseniz sayım kaydedilir ve farklar düzeltmeye dönüşür."
+      }
+    },
+    "reject": {
+      "button": "Reddet",
+      "title": "{{number}} reddedilsin mi?",
+      "confirm": "Reddet",
+      "success": "{{number}} reddedildi.",
+      "description": {
+        "inv_voucher": "Fiş nedeninizle birlikte taslağa döner. Yeniden gönderildiğinde imzalar baştan başlar.",
+        "trf_transfer": "Transfer reddedilir ve talep eden nedeninizi görür.",
+        "inv_stock_count": "Sayım nedeninizle birlikte yeniden sayıma açılır. Yeniden gönderildiğinde imzalar baştan başlar."
+      }
+    },
+    "namedPeople_one": "{{count}} isimli kişi",
+    "namedPeople_other": "{{count}} isimli kişi"
+  },
+  "settings": {
+    "title": "Onaylar",
+    "description": "Fişler, transferler ve sayımlar geçerli olmadan önce kimin imzalayacağını seçin.",
+    "error": "Onay ayarları yüklenemedi.",
+    "retry": "Tekrar dene",
+    "edit": "Düzenle",
+    "set": "Ayarla",
+    "remove": "Kaldır",
+    "removeTitle": "{{name}} ayarı kaldırılsın mı?",
+    "removeDescription": "Bu belgeler olağan yönteme döner: onay yetkisi olan onaylar. Bekleyen belgeler imzalarını korur.",
+    "removed": "{{name}} ayarı kaldırıldı.",
+    "saved": "{{name}} ayarı kaydedildi.",
+    "save": "Ayarı kaydet",
+    "sheetDescription": "Kim imzalar ve hangi sırayla.",
+    "modeLabel": "Onay",
+    "levelsTitle": "Seviyeli onay",
+    "levelsHint": "Sırayla 1–5 seviye; seviyede adı geçen herkes imzalayabilir.",
+    "noneTitle": "Onaysız",
+    "levelN": "Seviye {{n}}",
+    "afterPrevious": "öncekinden sonra",
+    "removeLevel": "Seviye {{n}}'i kaldır",
+    "levelName": "Seviye adı",
+    "levelNamePlaceholder": "ör. Şube müdürü",
+    "whoSigns": "Kim imzalar",
+    "whoSignsHint": "Rol, kişi veya ikisini seçin. Birinin imzası yeterli.",
+    "rolesOf": "Seviye {{n}} rolleri",
+    "people": "İsimle kişiler",
+    "peopleHint": "İsteğe bağlı, rollere ek olarak.",
+    "addPerson": "Kişi ekle…",
+    "noPeople": "Eşleşen kişi yok",
+    "removePerson": "{{name}} kişisini kaldır",
+    "addLevel": "Seviye ekle",
+    "maxLevels": "En fazla {{max}} seviye.",
+    "notes": "Notlar",
+    "optional": "isteğe bağlı",
+    "appliesToWaiting": "Değişiklik bekleyen belgeleri de etkiler: mevcut seviyeleri yeni ayardan okunur.",
+    "forType": "Fiş türü: {{type}}",
+    "addType": "Ekle",
+    "addTypeTitle": "Tek bir fiş türü için ayar",
+    "addTypeHint": "Yalnızca o tür için genel fiş ayarının yerine geçer.",
+    "pickType": "Fiş türü seçin",
+    "voucherHint": "Kendi ayarı olmayan her fiş türüne uygulanır.",
+    "signingNote": "İmzalamak “Onayla”ya tek tıklamadır — PIN veya parola yok. Kimse kendi oluşturduğu belgeyi veya aynı turda iki seviyeyi imzalayamaz.",
+    "noneHint": {
+      "inv_voucher": "Fişler hemen kaydedilir.",
+      "trf_transfer": "Transferler gönderilince kendiliğinden onaylanır.",
+      "inv_stock_count": "Sayımlar doğrudan onaylanır."
+    },
+    "state": {
+      "levels_one": "{{count}} seviye",
+      "levels_other": "{{count}} seviye",
+      "none": "Onaysız",
+      "noneHint": "Hemen geçerli olur.",
+      "permission": "Yetkiyle",
+      "permissionHint": "Ayarlanmamış: onay yetkisi olan onaylar."
+    },
+    "hint": {
+      "inv_voucher": "Giriş ve çıkış fişleri.",
+      "trf_transfer": "Depolar arası stok taşıma talepleri.",
+      "inv_stock_count": "Farklar kaydedilmeden önce tam ve anlık sayımlar."
+    },
+    "errors": {
+      "levelNameRequired": "Seviyeye bir ad verin.",
+      "tooLong": "Çok uzun.",
+      "tooManyLevels": "En fazla 5 seviye.",
+      "levelsRequired": "En az bir seviye ekleyin.",
+      "levelEmpty": "Bu seviye için en az bir rol veya kişi seçin."
+    }
+  },
+  "inbox": {
+    "title": "İmzamı bekleyenler",
+    "description": "Mevcut seviyesini imzalayabileceğiniz fişler, transferler ve sayımlar.",
+    "error": "Bekleyen belgeler yüklenemedi.",
+    "empty": "Sizi bekleyen bir şey yok",
+    "emptyHint": "Bir belge imzaladığınız seviyeye geldiğinde burada görünür.",
+    "step": "Seviye {{n}} / {{total}}",
+    "madeBy": "Oluşturan: {{name}}",
+    "sentBy": "gönderen: {{name}}"
+  }
+}

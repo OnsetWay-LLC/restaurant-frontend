@@ -261,7 +261,14 @@ export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   "journal_entry.rejected": e("accounting", "accounting", "danger", restaurantItem("accounting/journal-entries")),
   "inventory.count_pending": e("approvals", "count", "warning", restaurantItem("inventory/counts"), true),
   "inventory.voucher_pending": e("approvals", "voucher", "warning", restaurantItem("inventory/vouchers"), true),
+  // APR §5: the one who sent it hears it came back (it's editable again)
+  "inventory.voucher_rejected": e("my_requests", "voucher", "danger", restaurantItem("inventory/vouchers")),
+  "inventory.count_rejected": e("my_requests", "count", "danger", restaurantItem("inventory/counts")),
   "transfer.pending_approval": e("approvals", "transfer", "warning", restaurantItem("inventory/transfers"), true),
+  // TAX v2.1 §14: a tax-free invoice to decide; the requester hears back
+  "tax.exemption_pending": e("approvals", "approval", "warning", restaurantList("tax/exemptions", { status: "pending_approval" }), true),
+  "tax.exemption_approved": e("my_requests", "approval", "success", restaurantList("tax/exemptions")),
+  "tax.exemption_rejected": e("my_requests", "approval", "danger", restaurantList("tax/exemptions")),
   "approvals.overdue_digest": e("approvals", "digest", "warning", center({ tab: "waiting" }), false, { countParam: "count" }),
 
   // ---------- documents & HR (N-2 / N-5) ----------
@@ -296,6 +303,9 @@ export const NOTIFICATION_CATALOG: Record<string, CatalogEntry> = {
   // ---------- accounting (N-3 / N-5) ----------
   "accounting.period_closing": e("accounting", "accounting", "info", restaurantPage("accounting/periods")),
   "accounting.period_closed": e("accounting", "accounting", "info", restaurantPage("accounting/periods")),
+  // ACC-FX §5: rates couldn't be fetched / a currency has no rate today
+  "accounting.fx_fetch_failed": e("accounting", "accounting", "danger", restaurantPage("accounting/exchange-rates")),
+  "accounting.fx_rate_missing": e("accounting", "accounting", "warning", restaurantPage("accounting/exchange-rates")),
   "accounting.mapping_missing": e("accounting", "accounting", "danger", restaurantPage("accounting/mappings")),
 
   // ---------- security (N-3) ----------

@@ -53,7 +53,90 @@ import {
   TrendingUp,
   ListChecks,
   Palette,
+  Signature,
+  Landmark,
+  Percent,
+  GitBranch,
+  BadgePercent,
+  FileClock,
+  ReceiptText,
+  Coins,
+  Bike,
+  MapPinned,
+  Store,
 } from "lucide-react";
+
+import {
+  ApprovalInboxPage,
+} from "./approvals/ApprovalInboxPage";
+
+import {
+  ApprovalSettingsPage,
+} from "./approvals/ApprovalSettingsPage";
+
+import {
+  APR,
+} from "./approvals/approvals-permissions";
+
+import {
+  ExchangeRatesPage,
+} from "./accounting/fx/ExchangeRatesPage";
+
+import {
+  DriversPage,
+} from "./delivery/drivers/DriversPage";
+
+import {
+  ZonesPage,
+} from "./delivery/zones/ZonesPage";
+
+import {
+  ProvidersPage,
+} from "./delivery/providers/ProvidersPage";
+
+import {
+  ProviderDetailPage,
+} from "./delivery/providers/ProviderDetailPage";
+
+import {
+  PriceListPage,
+} from "./delivery/catalog/PriceListPage";
+
+import {
+  DLV,
+} from "./delivery/delivery-permissions";
+
+import {
+  TaxSetupPage,
+} from "./tax/TaxSetupPage";
+
+import {
+  BranchRatesPage,
+} from "./tax/BranchRatesPage";
+
+import {
+  RateOverridesPage,
+} from "./tax/RateOverridesPage";
+
+import {
+  ExemptionsPage,
+} from "./tax/ExemptionsPage";
+
+import {
+  TaxPreviewPage,
+} from "./tax/TaxPreviewPage";
+
+import {
+  TaxAuditPage,
+} from "./tax/TaxAuditPage";
+
+import {
+  CalculationLogPage,
+} from "./tax/CalculationLogPage";
+
+import {
+  TAX,
+} from "./tax/tax-permissions";
 
 import {
   PayrollRunPage,
@@ -240,6 +323,7 @@ import {
 
 import {
   ACC,
+  FX,
 } from "./accounting/accounting-permissions";
 
 import {
@@ -673,6 +757,20 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
    * Inventory Completion v1.5 §2 (stock
    * counts) and §3 (reorder alerts)
    */
+  /*
+   * APR v1.0 §3 — what waits for my
+   * signature (no permission: the policy
+   * says who signs).
+   */
+  {
+    key: "approval-inbox",
+    section: "inventory",
+    path: "approvals",
+    labelKey: "navigation.approvalInbox",
+    descriptionKey: "features.approvalInbox",
+    icon: Signature,
+    element: <ApprovalInboxPage />,
+  },
   {
     key: "counts",
     section: "inventory",
@@ -1182,6 +1280,166 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: ACC.trialBalanceView,
     element: <TrialBalancePage />,
   },
+  /*
+   * DLV v1 §2–§3 — drivers and delivery
+   * zones (orders and dispatch come with the
+   * POS).
+   */
+  {
+    key: "delivery-drivers",
+    section: "delivery",
+    path: "delivery/drivers",
+    labelKey: "navigation.deliveryDrivers",
+    descriptionKey: "features.deliveryDrivers",
+    icon: Bike,
+    permission: DLV.driverView,
+    element: <DriversPage />,
+  },
+  {
+    key: "delivery-zones",
+    section: "delivery",
+    path: "delivery/zones",
+    labelKey: "navigation.deliveryZones",
+    descriptionKey: "features.deliveryZones",
+    icon: MapPinned,
+    permission: DLV.zoneView,
+    element: <ZonesPage />,
+  },
+  /*
+   * DLV v1 §4–§5 — delivery companies: their
+   * branches, terms, keys, commissions, fees
+   * and the simulator.
+   */
+  {
+    key: "delivery-providers",
+    section: "delivery",
+    path: "delivery/providers",
+    labelKey: "navigation.deliveryProviders",
+    descriptionKey: "features.deliveryProviders",
+    icon: Store,
+    permission: DLV.providerView,
+    element: <ProvidersPage />,
+  },
+  {
+    key: "delivery-provider",
+    section: "delivery",
+    path: "delivery/providers/:id",
+    labelKey: "navigation.deliveryProvider",
+    icon: Store,
+    permission: DLV.providerView,
+    hidden: true,
+    parentKey: "delivery-providers",
+    element: <ProviderDetailPage />,
+  },
+  /*
+   * DLV v1 §6 — one platform price list.
+   */
+  {
+    key: "delivery-price-list",
+    section: "delivery",
+    path: "delivery/price-lists/:listId",
+    labelKey: "navigation.deliveryPriceList",
+    icon: Store,
+    permission: DLV.priceListView,
+    hidden: true,
+    parentKey: "delivery-providers",
+    element: <PriceListPage />,
+  },
+  /*
+   * ACC-FX §2 — rates for branches in another
+   * currency.
+   */
+  {
+    key: "exchange-rates",
+    section: "accounting",
+    tenantOnly: true,
+    path: "accounting/exchange-rates",
+    labelKey: "navigation.exchangeRates",
+    descriptionKey: "features.exchangeRates",
+    icon: Coins,
+    permission: FX.view,
+    element: <ExchangeRatesPage />,
+  },
+  /*
+   * TAX v2.1 — set-up and rates at the head
+   * office; a branch sees and changes its
+   * own rate; exemptions, the preview and the
+   * two logs.
+   */
+  {
+    key: "tax-setup",
+    section: "tax",
+    tenantOnly: true,
+    path: "tax/setup",
+    labelKey: "navigation.taxSetup",
+    descriptionKey: "features.taxSetup",
+    icon: Landmark,
+    permission: TAX.configView,
+    element: <TaxSetupPage />,
+  },
+  {
+    key: "tax-branch-rates",
+    section: "tax",
+    path: "tax/branch-rates",
+    labelKey: "navigation.taxBranchRates",
+    descriptionKey: "features.taxBranchRates",
+    icon: Percent,
+    permission: TAX.configView,
+    element: <BranchRatesPage />,
+  },
+  {
+    key: "tax-overrides",
+    section: "tax",
+    tenantOnly: true,
+    path: "tax/overrides",
+    labelKey: "navigation.taxOverrides",
+    descriptionKey: "features.taxOverrides",
+    icon: GitBranch,
+    permission: TAX.configView,
+    element: <RateOverridesPage />,
+  },
+  {
+    key: "tax-exemptions",
+    section: "tax",
+    path: "tax/exemptions",
+    labelKey: "navigation.taxExemptions",
+    descriptionKey: "features.taxExemptions",
+    icon: BadgePercent,
+    permission: TAX.exemptionView,
+    element: <ExemptionsPage />,
+  },
+  {
+    key: "tax-preview",
+    section: "tax",
+    path: "tax/preview",
+    labelKey: "navigation.taxPreview",
+    descriptionKey: "features.taxPreview",
+    icon: Calculator,
+    permission: TAX.computePreview,
+    element: <TaxPreviewPage />,
+  },
+  {
+    key: "tax-audit",
+    section: "tax",
+    tenantOnly: true,
+    path: "tax/audit",
+    labelKey: "navigation.taxAudit",
+    descriptionKey: "features.taxAudit",
+    icon: FileClock,
+    permission: TAX.configView,
+    element: <TaxAuditPage />,
+  },
+  {
+    key: "tax-calculation-log",
+    section: "tax",
+    tenantOnly: true,
+    path: "tax/calculation-log",
+    labelKey: "navigation.taxCalculationLog",
+    descriptionKey: "features.taxCalculationLog",
+    icon: ReceiptText,
+    permission: TAX.calcLogView,
+    element: <CalculationLogPage />,
+  },
   {
     key: "fiscal-periods",
     section: "accounting",
@@ -1361,5 +1619,20 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: FileCog,
     permission: INV.voucherTypeManage,
     element: <VoucherTypesPage />,
+  },
+  /*
+   * APR v1.0 §2 — who signs vouchers,
+   * transfers and stock counts.
+   */
+  {
+    key: "approval-settings",
+    section: "settings",
+    tenantOnly: true,
+    path: "settings/approvals",
+    labelKey: "navigation.approvalSettings",
+    descriptionKey: "features.approvalSettings",
+    icon: ShieldCheck,
+    permission: APR.policyView,
+    element: <ApprovalSettingsPage />,
   },
 ];

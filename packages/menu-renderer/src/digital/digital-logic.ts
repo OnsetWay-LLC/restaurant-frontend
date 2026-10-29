@@ -20,7 +20,7 @@ export function priceText(item: SellableItem, price: (units: bigint | null) => s
 export function reasonText(item: SellableItem, t: (key: string) => string): string {
   const reason = item.unavailableReason;
 
-  return reason === "suspended" || reason === "outside_schedule" ? t(`reason.${reason}`) : t("reason.unavailable");
+  return reason === "suspended" || reason === "outside_schedule" || reason === "component_unavailable" ? t(`reason.${reason}`) : t("reason.unavailable");
 }
 
 /*

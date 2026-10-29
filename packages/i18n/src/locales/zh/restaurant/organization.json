@@ -12,7 +12,9 @@
     "branchName": "门店名称",
     "contractType": "所有权类型",
     "headOffice": "总部",
-    "parentBranch": "上级门店"
+    "parentBranch": "上级门店",
+    "latitude": "纬度",
+    "longitude": "经度"
   },
   "form": {
     "save": "保存更改",
@@ -31,7 +33,13 @@
       "countryRequired": "请选择国家/地区。",
       "currencyRequired": "请选择货币。",
       "timezoneRequired": "请选择时区。",
-      "headOfficeParent": "总部不能隶属于其他门店。"
+      "headOfficeParent": "总部不能隶属于其他门店。",
+      "taxNumberRequired": "请输入分店的税号。",
+      "commercialNumberRequired": "请输入分店的商业登记号。",
+      "coordinateFormat": "请输入最多 6 位小数的数字（例如 31.953900）。",
+      "latitudeRange": "纬度应在 -90 到 90 之间。",
+      "longitudeRange": "经度应在 -180 到 180 之间。",
+      "coordinatesPair": "请同时填写纬度和经度，或两者都留空。"
     }
   },
   "restaurant": {
@@ -150,7 +158,11 @@
       "structureFixed": "门店创建后，其在结构中的位置不能更改。",
       "localeFromRestaurant": "国家/地区、货币和时区取自餐厅资料。",
       "created": "已添加 {{name}}。",
-      "saved": "已保存 {{name}}。"
+      "saved": "已保存 {{name}}。",
+      "registrationTitle": "税务登记",
+      "registrationHint": "每个分店都是独立的纳税主体：这两个号码为必填项，且不能被其他分店使用。之后可在分店的税务设置中修改。",
+      "locationTitle": "地图位置",
+      "locationHint": "以分店为圆心绘制的配送区域需要此信息。可从任意地图应用复制（最多 {{decimals}} 位小数）。"
     },
     "remove": {
       "button": "删除分店",

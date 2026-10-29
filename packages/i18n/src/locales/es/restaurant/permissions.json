@@ -16,7 +16,9 @@
     "HRM": "Empleados (RR. HH.)",
     "MNU": "Menú",
     "TEST": "Prueba del sistema",
-    "NTF": "Notificaciones"
+    "NTF": "Notificaciones",
+    "TAX": "Impuestos",
+    "DLV": "Reparto"
   },
   "resources": {
     "org.restaurant": "Perfil del restaurante",
@@ -116,7 +118,22 @@
     "test": "Permiso de prueba",
     "ntf.settings": "Ajustes de notificaciones",
     "ntf.announcement": "Anuncios",
-    "mnu.branding": "Imagen del menú"
+    "mnu.branding": "Imagen del menú",
+    "tax.config": "Configuración de impuestos",
+    "tax.branch_rate": "Tasa de impuesto de sucursal",
+    "tax.compute": "Cálculo de impuestos",
+    "tax.calculation_log": "Registro de cálculos de impuestos",
+    "tax.exemption": "Exenciones de impuestos",
+    "org.fx_rate": "Tipos de cambio",
+    "delivery.zone": "Zonas de reparto",
+    "delivery.driver": "Repartidores",
+    "delivery.driver.shift": "Turnos de repartidores",
+    "delivery.provider": "Empresas de reparto",
+    "delivery.provider.credentials": "Claves de empresas de reparto",
+    "delivery.commission": "Comisiones de reparto",
+    "delivery.fee_policy": "Quién paga la tarifa de envío",
+    "delivery.price_list": "Listas de precios de plataformas",
+    "delivery.menu_mapping": "Correspondencia de productos con plataformas"
   },
   "resourceHints": {
     "sec.scope": "Quién tiene qué rol y dónde",
@@ -178,7 +195,11 @@
     "configure_tax": "Impuesto",
     "suspend": "Dejar de vender (86)",
     "override_branch": "Por sucursal",
-    "read": "Leer"
+    "read": "Leer",
+    "preview": "Vista previa",
+    "request": "Solicitar",
+    "override": "Anular",
+    "publish": "Publicar"
   },
   "apps": {
     "restaurant": {

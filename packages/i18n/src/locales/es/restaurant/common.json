@@ -27,7 +27,9 @@
       "hr": "Personal",
       "accounting": "Contabilidad",
       "purchasing": "Compras",
-      "attendance": "Asistencia"
+      "attendance": "Asistencia",
+      "tax": "Impuestos",
+      "delivery": "Reparto"
     },
     "roleDetail": "Rol",
     "warehouseDetail": "Almacén",
@@ -101,7 +103,22 @@
     "announcements": "Anuncios",
     "notificationSettings": "Ajustes de notificaciones",
     "supplyLinks": "Vínculos de suministro",
-    "menuBranding": "Imagen del menú"
+    "menuBranding": "Imagen del menú",
+    "approvalSettings": "Aprobaciones",
+    "approvalInbox": "Esperando mi firma",
+    "taxSetup": "Configuración de impuestos",
+    "taxBranchRates": "Tasas de mi sucursal",
+    "taxOverrides": "Sucursales con tasas propias",
+    "taxExemptions": "Facturas exentas",
+    "taxPreview": "Vista previa de impuestos",
+    "taxAudit": "Historial de cambios de impuestos",
+    "taxCalculationLog": "Registro de cálculos",
+    "exchangeRates": "Tipos de cambio",
+    "deliveryDrivers": "Repartidores",
+    "deliveryZones": "Zonas de reparto",
+    "deliveryProviders": "Empresas de reparto",
+    "deliveryProvider": "Empresa de reparto",
+    "deliveryPriceList": "Lista de precios"
   },
   "shell": {
     "online": "En línea",
@@ -163,7 +180,20 @@
     "announcements": "Envía un mensaje a todos, a algunas sucursales o a algunos roles.",
     "notificationSettings": "Horarios de recordatorios, hora diaria de ejecución y cuánto se guardan las notificaciones.",
     "supplyLinks": "Quién puede enviar a quién: almacenes y proveedores.",
-    "menuBranding": "Tu menú QR e impreso: diseño, colores, logo y contenido."
+    "menuBranding": "Tu menú QR e impreso: diseño, colores, logo y contenido.",
+    "approvalSettings": "Quién firma vales, transferencias e inventarios, y en qué orden.",
+    "approvalInbox": "Documentos que esperan tu firma.",
+    "taxSetup": "Grupos, tasas, precios, cargo por servicio y lo que aún falta.",
+    "taxBranchRates": "Las tasas que usa esta sucursal y su tasa propia.",
+    "taxOverrides": "Sucursales que no usan la tasa de la sede central y por qué.",
+    "taxExemptions": "Entidades exentas, sus certificados y aprobaciones.",
+    "taxPreview": "Prueba una factura y mira cómo se calcula el impuesto.",
+    "taxAudit": "Cada cambio en la configuración de impuestos.",
+    "taxCalculationLog": "Cada cálculo de impuestos, tal como se hizo.",
+    "exchangeRates": "Tipos de cambio para sucursales en otra moneda.",
+    "deliveryDrivers": "Repartidores, sus turnos y su estado.",
+    "deliveryZones": "Dónde reparte cada sucursal y a qué precio.",
+    "deliveryProviders": "Plataformas y flotas: condiciones, claves, comisiones y tarifas."
   },
   "home": {
     "greeting": {

@@ -12,7 +12,9 @@
     "branchName": "Nom de l'établissement",
     "contractType": "Type de propriété",
     "headOffice": "Siège",
-    "parentBranch": "Établissement parent"
+    "parentBranch": "Établissement parent",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
   },
   "form": {
     "save": "Enregistrer les modifications",
@@ -31,7 +33,13 @@
       "countryRequired": "Choisissez un pays.",
       "currencyRequired": "Choisissez une devise.",
       "timezoneRequired": "Choisissez un fuseau horaire.",
-      "headOfficeParent": "Le siège ne peut pas dépendre d'un autre établissement."
+      "headOfficeParent": "Le siège ne peut pas dépendre d'un autre établissement.",
+      "taxNumberRequired": "Saisissez le numéro fiscal de la succursale.",
+      "commercialNumberRequired": "Saisissez le numéro d'immatriculation commerciale de la succursale.",
+      "coordinateFormat": "Saisissez un nombre avec 6 décimales au plus (par exemple 31.953900).",
+      "latitudeRange": "La latitude est comprise entre -90 et 90.",
+      "longitudeRange": "La longitude est comprise entre -180 et 180.",
+      "coordinatesPair": "Saisissez la latitude et la longitude ensemble, ou laissez les deux vides."
     }
   },
   "restaurant": {
@@ -150,7 +158,11 @@
       "structureFixed": "La place de l'établissement dans la structure ne peut plus changer après sa création.",
       "localeFromRestaurant": "Le pays, la devise et le fuseau horaire viennent du profil du restaurant.",
       "created": "{{name}} ajouté.",
-      "saved": "{{name}} enregistré."
+      "saved": "{{name}} enregistré.",
+      "registrationTitle": "Immatriculation fiscale",
+      "registrationHint": "Chaque succursale est une entité fiscale à part : ces deux numéros sont obligatoires et ne peuvent pas être utilisés par une autre succursale. Vous pourrez les modifier dans les paramètres fiscaux de la succursale.",
+      "locationTitle": "Position sur la carte",
+      "locationHint": "Nécessaire pour les zones de livraison tracées en cercle autour de la succursale. Copiez-la depuis n'importe quelle application de cartes ({{decimals}} décimales au plus)."
     },
     "childCount_many": "{{count}} établissements rattachés",
     "remove": {

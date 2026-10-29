@@ -12,7 +12,9 @@
     "branchName": "Nome della filiale",
     "contractType": "Tipo di proprietà",
     "headOffice": "Sede centrale",
-    "parentBranch": "Filiale principale"
+    "parentBranch": "Filiale principale",
+    "latitude": "Latitudine",
+    "longitude": "Longitudine"
   },
   "form": {
     "save": "Salva modifiche",
@@ -31,7 +33,13 @@
       "countryRequired": "Scegli un paese.",
       "currencyRequired": "Scegli una valuta.",
       "timezoneRequired": "Scegli un fuso orario.",
-      "headOfficeParent": "La sede centrale non può dipendere da un'altra filiale."
+      "headOfficeParent": "La sede centrale non può dipendere da un'altra filiale.",
+      "taxNumberRequired": "Inserisci il numero fiscale della filiale.",
+      "commercialNumberRequired": "Inserisci il numero di registro delle imprese della filiale.",
+      "coordinateFormat": "Scrivi un numero con al massimo 6 decimali (ad esempio 31.953900).",
+      "latitudeRange": "La latitudine è compresa tra -90 e 90.",
+      "longitudeRange": "La longitudine è compresa tra -180 e 180.",
+      "coordinatesPair": "Inserisci latitudine e longitudine insieme, oppure lasciale vuote entrambe."
     }
   },
   "restaurant": {
@@ -150,7 +158,11 @@
       "structureFixed": "La posizione della filiale nella struttura non può cambiare dopo la creazione.",
       "localeFromRestaurant": "Paese, valuta e fuso orario vengono dal profilo del ristorante.",
       "created": "{{name}} aggiunta.",
-      "saved": "{{name}} salvata."
+      "saved": "{{name}} salvata.",
+      "registrationTitle": "Registrazione fiscale",
+      "registrationHint": "Ogni filiale è un soggetto fiscale a sé: i due numeri sono obbligatori e non possono essere usati da un'altra filiale. Potrai cambiarli dalle impostazioni fiscali della filiale.",
+      "locationTitle": "Posizione sulla mappa",
+      "locationHint": "Serve per le zone di consegna disegnate come cerchio attorno alla filiale. Copiala da qualsiasi app di mappe (fino a {{decimals}} decimali)."
     },
     "childCount_many": "{{count}} filiali collegate",
     "remove": {

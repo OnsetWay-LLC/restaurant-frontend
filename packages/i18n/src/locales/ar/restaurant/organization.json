@@ -12,7 +12,9 @@
     "branchName": "اسم الفرع",
     "contractType": "نوع الملكية",
     "headOffice": "المكتب الرئيسي",
-    "parentBranch": "الفرع الأب"
+    "parentBranch": "الفرع الأب",
+    "latitude": "خط العرض",
+    "longitude": "خط الطول"
   },
   "form": {
     "save": "حفظ التغييرات",
@@ -31,7 +33,13 @@
       "countryRequired": "اختر الدولة.",
       "currencyRequired": "اختر العملة.",
       "timezoneRequired": "اختر المنطقة الزمنية.",
-      "headOfficeParent": "المكتب الرئيسي لا يكون تابعًا لفرع آخر."
+      "headOfficeParent": "المكتب الرئيسي لا يكون تابعًا لفرع آخر.",
+      "taxNumberRequired": "أدخل الرقم الضريبي للفرع.",
+      "commercialNumberRequired": "أدخل رقم السجل التجاري للفرع.",
+      "coordinateFormat": "اكتب رقمًا بحدّ أقصى 6 خانات عشرية (مثل 31.953900).",
+      "latitudeRange": "خط العرض بين ‎-90 و90.",
+      "longitudeRange": "خط الطول بين ‎-180 و180.",
+      "coordinatesPair": "أدخل خط العرض وخط الطول معًا، أو اترك الاثنين فارغين."
     }
   },
   "restaurant": {
@@ -150,7 +158,11 @@
       "structureFixed": "لا يمكن تغيير مكان الفرع في الهيكل بعد إنشائه.",
       "localeFromRestaurant": "الدولة والعملة والمنطقة الزمنية مأخوذة من ملف المطعم.",
       "created": "تمت إضافة {{name}}.",
-      "saved": "تم حفظ {{name}}."
+      "saved": "تم حفظ {{name}}.",
+      "registrationTitle": "التسجيل الضريبي",
+      "registrationHint": "كل فرع منشأة ضريبية مستقلة: الرقمان مطلوبان، ولا يمكن أن يستخدمهما فرع آخر. يمكنك تعديلهما لاحقًا من إعدادات الضريبة للفرع.",
+      "locationTitle": "الموقع على الخريطة",
+      "locationHint": "مطلوب لمناطق التوصيل المرسومة كدائرة حول الفرع. انسخه من أي تطبيق خرائط (حتى {{decimals}} خانات عشرية)."
     },
     "childCount_zero": "لا توجد فروع تابعة",
     "childCount_two": "فرعان تابعان له",

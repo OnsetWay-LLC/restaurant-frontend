@@ -372,5 +372,48 @@
     "rateRange": "请输入 0 到 100 的百分比（最多 4 位小数）。",
     "periodRequired": "请选择月份。",
     "tooLong": "内容过长。"
+  },
+  "statement": {
+    "from": "从",
+    "fromHint": "留空 = 从最早开始。",
+    "to": "至",
+    "toHint": "留空 = 今天。",
+    "salaryOwed": "应付员工工资",
+    "advanceOwed": "员工未还预支",
+    "opening": "期初：应付工资 {{salary}} · 未还预支 {{advance}}",
+    "totals": {
+      "netSalary": "实发工资",
+      "salaryPaid": "已付工资",
+      "advancesGiven": "已发预支",
+      "advancesRecovered": "已收回预支"
+    },
+    "types": {
+      "payslip": "工资单",
+      "advance": "预支",
+      "voucher": "收付凭证"
+    },
+    "payslipOf": "工资单 — {{month}}",
+    "salary": "工资",
+    "advance": "预支",
+    "balanceShort": "余额",
+    "showBreakdown": "查看工资单明细",
+    "hideBreakdown": "收起明细",
+    "slip": {
+      "net": "实发",
+      "gross": "应发",
+      "attendanceDeduction": "考勤扣款",
+      "penalty": "罚款",
+      "socialSecurity": "社保（个人部分）",
+      "advanceInstallment": "预支分期"
+    },
+    "empty": "此期间没有记录",
+    "emptyHint": "已审批的工资单和已发放的预支会显示在这里。",
+    "linesLabel": "记录",
+    "error": "无法加载对账单",
+    "retry": "重试",
+    "mine": {
+      "salaryOwed": "应付给您的工资",
+      "advanceOwed": "您尚未归还的预支"
+    }
   }
 }

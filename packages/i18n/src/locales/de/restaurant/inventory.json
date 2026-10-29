@@ -9,7 +9,8 @@
     "unknownBranch": "Unbekannte Filiale",
     "wholeRestaurant": "Ganzes Restaurant",
     "unknownWarehouse": "Unbekanntes Lager",
-    "unknownItem": "Unbekannter Artikel"
+    "unknownItem": "Unbekannter Artikel",
+    "optional": "optional"
   },
   "warehouses": {
     "title": "Lager",
@@ -75,7 +76,8 @@
       "status": "Status",
       "createdAt": "Erstellt",
       "updatedAt": "Zuletzt aktualisiert",
-      "storageKind": "Lagerart"
+      "storageKind": "Lagerart",
+      "relocation": "Beim Archivieren den Bestand verlagern nach"
     },
     "form": {
       "createTitle": "Neues Lager",
@@ -94,7 +96,9 @@
         "tooLong": "Der Text ist zu lang.",
         "branchRequired": "Wähle die Filiale, zu der dieses Lager gehört.",
         "nameTaken": "Ein anderes Lager hat bereits diesen Namen."
-      }
+      },
+      "relocationHint": "Hat das Lager beim Archivieren noch Bestand, wird alles zuerst hierher verlagert (zum Einstandspreis, frühestes Ablaufdatum zuerst). Leer lassen, wenn das Lager leer sein muss.",
+      "noRelocation": "Nicht verlagern – Lager muss leer sein"
     },
     "freeze": {
       "title": "{{name}} sperren?",
@@ -163,8 +167,10 @@
         "stock": "Bestand ansehen",
         "stockQty": "Bestand ansehen",
         "openTransfers": "Umlagerungen öffnen",
-        "openCount": "Inventuren öffnen"
-      }
+        "openCount": "Inventuren öffnen",
+        "pickRelocation": "Ziellager für die Verlagerung wählen"
+      },
+      "relocates": "Restbestand wird zuerst nach «{{name}}» verlagert, dann wird das Lager archiviert. Seine Lagerplätze werden archiviert und Lieferverknüpfungen entfernt."
     },
     "restore": {
       "title": "„{{name}}“ wiederherstellen?",
@@ -993,7 +999,8 @@
       "draft": "Entwurf",
       "posted": "Gebucht",
       "cancelled": "Storniert",
-      "reversed": "Rückgebucht"
+      "reversed": "Rückgebucht",
+      "pending_approval": "Wartet auf Genehmigung"
     },
     "columns": {
       "number": "Nummer",
@@ -1167,6 +1174,18 @@
         "confirm": "Rückbuchen",
         "success": "{{number}} rückgebucht.",
         "inWarning": "Das scheitert, wenn ein Teil dieser Ware bereits verbraucht wurde."
+      },
+      "approve": "Genehmigen",
+      "reject": "Ablehnen",
+      "submit": {
+        "button": "Zur Genehmigung senden",
+        "title": "{{number}} zur Genehmigung senden?",
+        "description": {
+          "in": "Er geht an die erste Genehmigungsstufe. Bestand und Konten ändern sich erst nach der letzten Unterschrift.",
+          "out": "Er geht an die erste Genehmigungsstufe. Bestand und Konten ändern sich erst nach der letzten Unterschrift."
+        },
+        "confirm": "Senden",
+        "success": "{{number}} zur Genehmigung gesendet."
       }
     },
     "lineError": "Zeile {{line}}: {{message}}",
@@ -1183,7 +1202,12 @@
       "reversedTitle": "Rückgebucht {{date}}",
       "batch": "Charge",
       "newBatch": "neu",
-      "unitCost": "{{cost}} je Einheit"
+      "unitCost": "{{cost}} je Einheit",
+      "rejectedTitle": "Abgelehnt — wieder Entwurf",
+      "rejectedDescription": "Grund: {{reason}}. Korrigieren und erneut senden.",
+      "draftNeedsApproval": "Diese Belegart braucht eine Genehmigung: Senden Sie ihn, die letzte Unterschrift bucht ihn.",
+      "pendingTitle": "Wartet auf Genehmigung",
+      "pendingStep": "Stufe {{n}} von {{total}} — {{name}}. Während des Wartens nicht bearbeitbar."
     }
   },
   "voucherTypes": {
@@ -1211,7 +1235,8 @@
       "name": "Name",
       "direction": "Richtung",
       "effect": "Wirkung",
-      "order": "Reihenfolge"
+      "order": "Reihenfolge",
+      "prefix": "Nummernpräfix"
     },
     "directionHint": {
       "in": "Erhöht den Bestand.",
@@ -1232,8 +1257,11 @@
         "nameRequired": "Geben Sie den Namen ein.",
         "tooLong": "Das ist zu lang.",
         "effectRequired": "Wählen Sie die Wirkung.",
-        "sortInvalid": "Ganze Zahl ab 0 eingeben."
-      }
+        "sortInvalid": "Ganze Zahl ab 0 eingeben.",
+        "prefixInvalid": "Verwenden Sie 2–10 lateinische Buchstaben oder Ziffern, ohne Leer- oder Sonderzeichen."
+      },
+      "prefixHint": "2–10 Buchstaben oder Ziffern. Der erste Beleg wird {{example}}. Leer lassen, um wie bisher nach Richtung zu nummerieren; bestehende Belege behalten ihre Nummern.",
+      "prefixBranch": "FILIALE"
     }
   },
   "counts": {
@@ -1245,7 +1273,8 @@
     "status": {
       "open": "Zählung läuft",
       "posted": "Freigegeben",
-      "cancelled": "Storniert"
+      "cancelled": "Storniert",
+      "pending_approval": "Wartet auf Genehmigung"
     },
     "type": {
       "full": {
@@ -1341,7 +1370,11 @@
       "postedTitle": "Freigegeben {{date}}",
       "postedDescription": "Jede Differenz wurde als Korrektur mit Buchung gebucht.",
       "toMovements": "Korrekturen ansehen",
-      "cancelledTitle": "Storniert {{date}}"
+      "cancelledTitle": "Storniert {{date}}",
+      "rejectedTitle": "Abgelehnt — erneut zählen",
+      "rejectedDescription": "Grund: {{reason}}. Mengen korrigieren und erneut senden.",
+      "pendingTitle": "Wartet auf Genehmigung",
+      "pendingStep": "Stufe {{n}} von {{total}} — {{name}}. Die Mengen sind während des Wartens gesperrt."
     },
     "stats": {
       "counted": "Gezählt",
@@ -1377,6 +1410,15 @@
         "confirm": "Inventur stornieren",
         "success": "Inventur {{number}} storniert.",
         "description": "Nichts wird gebucht. Ein eingefrorenes Lager wird freigegeben."
+      },
+      "approveLevel": "Genehmigen",
+      "reject": "Ablehnen",
+      "submit": {
+        "button": "Zur Genehmigung senden",
+        "title": "Inventur {{number}} zur Genehmigung senden?",
+        "description": "Jede Zeile muss gezählt sein. Das Lager bleibt gesperrt, bis die letzte Unterschrift die Inventur bucht oder sie storniert wird.",
+        "confirm": "Senden",
+        "success": "Inventur {{number}} zur Genehmigung gesendet."
       }
     },
     "add": {
@@ -1814,7 +1856,8 @@
       "fully_received": "Vollständig empfangen",
       "closed": "Abgeschlossen",
       "recalled": "Sendung zurückgerufen",
-      "reversed": "Rückgängig gemacht"
+      "reversed": "Rückgängig gemacht",
+      "approval_signed": "Eine Genehmigungsstufe unterschrieben"
     },
     "templates": {
       "title": "Vorlagen",

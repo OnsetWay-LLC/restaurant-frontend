@@ -504,6 +504,12 @@
       },
       "warehouse_frozen": {
         "title": "Um depósito foi bloqueado"
+      },
+      "voucher_rejected": {
+        "title": "A sua guia foi devolvida"
+      },
+      "count_rejected": {
+        "title": "A sua contagem foi devolvida"
       }
     },
     "transfer": {
@@ -582,6 +588,12 @@
       },
       "mapping_missing": {
         "title": "Falta um mapeamento de contas"
+      },
+      "fx_fetch_failed": {
+        "title": "Não foi possível obter as taxas de câmbio"
+      },
+      "fx_rate_missing": {
+        "title": "Algumas moedas não têm taxa hoje"
       }
     },
     "security": {
@@ -616,6 +628,19 @@
     "announcement": {
       "published": {
         "title": "Novo comunicado da gestão"
+      }
+    },
+    "tax": {
+      "exemption_pending": {
+        "title": "Uma fatura isenta aguarda a sua aprovação",
+        "group_one": "Uma fatura isenta aguarda a sua aprovação",
+        "group_other": "{{count}} faturas isentas aguardam a sua aprovação"
+      },
+      "exemption_approved": {
+        "title": "A sua isenção fiscal foi aprovada"
+      },
+      "exemption_rejected": {
+        "title": "A sua isenção fiscal foi rejeitada"
       }
     }
   },

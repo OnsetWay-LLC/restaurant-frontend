@@ -132,6 +132,9 @@ export function EditRestaurantSheet({
       fieldCodes: {
         INVALID_PHONE:
           "phone",
+        // ACC-FX §4: fixed after the first posted entry
+        BASE_CURRENCY_LOCKED:
+          "currencyCode",
       },
     });
 

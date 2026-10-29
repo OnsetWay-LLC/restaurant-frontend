@@ -211,6 +211,10 @@
       "employee_advances": {
         "title": "Personel avansları",
         "description": "Çalışanlara verilen ve henüz geri ödenmemiş avanslar."
+      },
+      "fx_gain_loss": {
+        "title": "Kur farkları",
+        "description": "Para birimleri arasındaki gerçek farklar, ör. iki farklı para birimindeki şubeler arası transfer."
       }
     }
   },
@@ -474,5 +478,108 @@
       "credit": "Alacak"
     },
     "totals": "Toplamlar"
+  },
+  "fx": {
+    "title": "Döviz kurları",
+    "description": "Defterler {{base}} cinsinden tutulur. Başka para birimindeki şubelerin kayıtları kendi günlerinin kuruyla çevrilir.",
+    "autoOff": "Otomatik alma kapalı — kurlar elle girilir",
+    "staleLimit_one": "eski bir kur en fazla 1 gün kullanılır",
+    "staleLimit_other": "eski bir kur en fazla {{count}} gün kullanılır",
+    "lastFetch": "son alma {{at}}",
+    "staleEntries_one": "1 kayıt eski bir kurla çevrildi",
+    "staleEntries_other": "{{count}} kayıt eski bir kurla çevrildi",
+    "showStaleEntries": "Göster",
+    "noForeign": "Tüm şubeler {{base}} kullanıyor",
+    "noForeignHint": "Kurlar yalnızca bir şube başka bir para biriminde çalıştığında gerekir.",
+    "badges": {
+      "foreign": "Yabancı para",
+      "stale": "Eski kur"
+    },
+    "filter": {
+      "label": "Para birimi",
+      "all": "Tüm kayıtlar",
+      "foreign": "Yabancı para",
+      "stale": "Eski kurla"
+    },
+    "source": {
+      "api": "Alındı",
+      "manual": "Elle girildi"
+    },
+    "card": {
+      "upToDate": "Bugünün kuru",
+      "staleToday": "Bugün kur yok",
+      "blocked": "Kayıtlar durduruldu",
+      "noRate": "Henüz kur yok",
+      "blockedHint": "Güncel bir kur girilene kadar {{currency}} cinsinden kayıtlar reddedilir.",
+      "enterRate": "Kur gir"
+    },
+    "fetch": {
+      "now": "Şimdi al",
+      "running": "Alınıyor…",
+      "done_one": "1 kur kaydedildi.",
+      "done_other": "{{count}} kur kaydedildi.",
+      "keptManual": "Elle girilen kur korundu: {{list}}.",
+      "missing": "Bulunamadı: {{list}}.",
+      "failedTitle": "{{provider}} kaynağından son alma başarısız oldu"
+    },
+    "form": {
+      "open": "Kur gir",
+      "title": "Kur gir",
+      "description": "O gün için alınan kurun yerine geçer. Kayıtlarda zaten kullanılmış kurlar değişmez.",
+      "currency": "Para birimi",
+      "pickCurrency": "Para birimi seçin",
+      "direction": "Kotasyon yönü",
+      "directionHint": "Genellikle gördüğünüz şekilde yazın — ters yön hesaplanır.",
+      "rate": "Kur",
+      "date": "Geçerli gün",
+      "dateHint": "Bugün veya daha önceki bir gün.",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor…",
+      "cancel": "İptal",
+      "saved": "{{currency}} kuru kaydedildi.",
+      "errors": {
+        "currencyRequired": "Para birimini seçin.",
+        "rateRequired": "Kuru girin.",
+        "ratePositive": "0'dan büyük bir sayı, en fazla 8 ondalık.",
+        "dateRequired": "Günü seçin.",
+        "dateFuture": "Gün gelecekte olamaz."
+      }
+    },
+    "settings": {
+      "open": "Ayarlar",
+      "title": "Döviz kuru ayarları",
+      "description": "Kurların nasıl güncel tutulduğu ve bir kurun ne kadar eski olabileceği.",
+      "autoFetch": "Kurları otomatik al",
+      "autoFetchHint": "{{provider}} kaynağından, her günün başında ve sonra düzenli olarak.",
+      "interval": "Her (saat)",
+      "intervalHint": "1 ile 24 arası.",
+      "staleDays": "Eski kuru en fazla kullan (gün)",
+      "staleDaysHint": "O gün için kur yoksa sonuncusu kullanılır — en fazla bu kadar gün. Sonrasında kayıtlar durur.",
+      "saved": "Ayarlar kaydedildi.",
+      "errors": {
+        "interval": "1 ile 24 arasında bir tam sayı.",
+        "staleDays": "0 veya daha büyük bir tam sayı."
+      }
+    },
+    "history": {
+      "title": "Tüm kurlar",
+      "date": "Gün",
+      "rate": "Kur",
+      "source": "Kaynak",
+      "by": "Giren",
+      "automatic": "Otomatik",
+      "actions": "İşlemler",
+      "allCurrencies": "Tüm para birimleri",
+      "allSources": "Tüm kaynaklar",
+      "empty": "Kur yok",
+      "emptyHint": "Şimdi alın veya bir kur girin.",
+      "delete": "{{date}} tarihli kuru sil",
+      "deleteTitle": "{{date}} tarihli kur silinsin mi?",
+      "deleteDescription": "Yalnızca hiçbir kayıtta kullanılmamış bir kur silinebilir.",
+      "deleteConfirm": "Sil",
+      "deleted": "Kur silindi."
+    },
+    "autoOn_one": "{{provider}} kaynağından her {{count}} saatte bir otomatik alınır",
+    "autoOn_other": "{{provider}} kaynağından her {{count}} saatte bir otomatik alınır"
   }
 }

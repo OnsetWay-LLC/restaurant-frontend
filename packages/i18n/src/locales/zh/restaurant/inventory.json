@@ -9,7 +9,8 @@
     "unknownBranch": "未知门店",
     "wholeRestaurant": "整个餐厅",
     "unknownWarehouse": "未知仓库",
-    "unknownItem": "未知物品"
+    "unknownItem": "未知物品",
+    "optional": "可选"
   },
   "warehouses": {
     "title": "仓库",
@@ -75,7 +76,8 @@
       "status": "状态",
       "createdAt": "创建时间",
       "updatedAt": "最后更新",
-      "storageKind": "存储类型"
+      "storageKind": "存储类型",
+      "relocation": "归档时将库存转移到"
     },
     "form": {
       "createTitle": "新建仓库",
@@ -94,7 +96,9 @@
         "tooLong": "内容太长。",
         "branchRequired": "请选择该仓库所属的门店。",
         "nameTaken": "已有其他仓库使用这个名称。"
-      }
+      },
+      "relocationHint": "归档时如果仓库仍有库存，会先将全部库存转移到这里（按成本，先到期先转）。留空则要求仓库必须为空。",
+      "noRelocation": "不转移——仓库必须为空"
     },
     "freeze": {
       "title": "冻结 {{name}}？",
@@ -163,8 +167,10 @@
         "stock": "查看库存",
         "stockQty": "查看库存",
         "openTransfers": "打开调拨",
-        "openCount": "打开盘点"
-      }
+        "openCount": "打开盘点",
+        "pickRelocation": "选择转移目标仓库"
+      },
+      "relocates": "剩余库存会先转移到「{{name}}」，然后归档该仓库。其货位会被归档，供货关联会被移除。"
     },
     "restore": {
       "title": "恢复「{{name}}」？",
@@ -981,7 +987,8 @@
       "draft": "草稿",
       "posted": "已过账",
       "cancelled": "已取消",
-      "reversed": "已冲销"
+      "reversed": "已冲销",
+      "pending_approval": "待审批"
     },
     "columns": {
       "number": "单号",
@@ -1153,6 +1160,18 @@
         "confirm": "冲销",
         "success": "{{number}} 已冲销。",
         "inWarning": "如果这批货已部分使用，冲销会失败。"
+      },
+      "approve": "批准",
+      "reject": "驳回",
+      "submit": {
+        "button": "提交审批",
+        "title": "将 {{number}} 提交审批？",
+        "description": {
+          "in": "将进入第一个审批级别。只有在最后一个签字后，库存和账目才会变动。",
+          "out": "将进入第一个审批级别。只有在最后一个签字后，库存和账目才会变动。"
+        },
+        "confirm": "提交",
+        "success": "{{number}} 已提交审批。"
       }
     },
     "lineError": "第 {{line}} 行：{{message}}",
@@ -1169,7 +1188,12 @@
       "reversedTitle": "已于 {{date}} 冲销",
       "batch": "批次",
       "newBatch": "新",
-      "unitCost": "单价 {{cost}}"
+      "unitCost": "单价 {{cost}}",
+      "rejectedTitle": "已驳回，退回草稿",
+      "rejectedDescription": "原因：{{reason}}。修改后重新提交。",
+      "draftNeedsApproval": "此类单据需要审批：提交后，由最后一个签字过账。",
+      "pendingTitle": "待审批",
+      "pendingStep": "第 {{n}} 级，共 {{total}} 级 — {{name}}。等待期间不可编辑。"
     }
   },
   "voucherTypes": {
@@ -1196,7 +1220,8 @@
       "name": "名称",
       "direction": "方向",
       "effect": "作用",
-      "order": "列表顺序"
+      "order": "列表顺序",
+      "prefix": "编号前缀"
     },
     "directionHint": {
       "in": "增加库存。",
@@ -1217,8 +1242,11 @@
         "nameRequired": "请输入名称。",
         "tooLong": "内容太长。",
         "effectRequired": "请选择该类型的作用。",
-        "sortInvalid": "请输入 0 或以上的整数。"
-      }
+        "sortInvalid": "请输入 0 或以上的整数。",
+        "prefixInvalid": "请使用 2–10 个英文字母或数字，不含空格或符号。"
+      },
+      "prefixHint": "2–10 个字母或数字。第一张单据将是 {{example}}。留空则按方向编号（与之前相同）；已有单据保留原编号。",
+      "prefixBranch": "分店"
     }
   },
   "counts": {
@@ -1230,7 +1258,8 @@
     "status": {
       "open": "盘点中",
       "posted": "已审批",
-      "cancelled": "已取消"
+      "cancelled": "已取消",
+      "pending_approval": "待审批"
     },
     "type": {
       "full": {
@@ -1321,7 +1350,11 @@
       "postedTitle": "已于 {{date}} 审批",
       "postedDescription": "每项差异已作为调整过账，并生成会计分录。",
       "toMovements": "查看调整",
-      "cancelledTitle": "已于 {{date}} 取消"
+      "cancelledTitle": "已于 {{date}} 取消",
+      "rejectedTitle": "已驳回，重新盘点",
+      "rejectedDescription": "原因：{{reason}}。修正数量后重新提交。",
+      "pendingTitle": "待审批",
+      "pendingStep": "第 {{n}} 级，共 {{total}} 级 — {{name}}。等待期间不能修改数量。"
     },
     "stats": {
       "counted": "已盘",
@@ -1355,6 +1388,15 @@
         "confirm": "取消盘点",
         "success": "盘点 {{number}} 已取消。",
         "description": "不会过账任何内容，被冻结的仓库将解冻。"
+      },
+      "approveLevel": "批准",
+      "reject": "驳回",
+      "submit": {
+        "button": "提交审批",
+        "title": "将盘点 {{number}} 提交审批？",
+        "description": "所有行都必须已计数。在最后一个签字过账盘点或盘点被取消之前，仓库保持冻结。",
+        "confirm": "提交",
+        "success": "盘点 {{number}} 已提交审批。"
       }
     },
     "add": {
@@ -1788,7 +1830,8 @@
       "fully_received": "已全部收货",
       "closed": "已关闭",
       "recalled": "发运已召回",
-      "reversed": "已冲销"
+      "reversed": "已冲销",
+      "approval_signed": "已签署一个审批级别"
     },
     "templates": {
       "title": "模板",

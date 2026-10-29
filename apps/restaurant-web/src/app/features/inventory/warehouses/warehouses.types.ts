@@ -76,6 +76,13 @@ export interface WarehouseDto {
    * archived.
    */
   archived_at?: string | null;
+
+  /*
+   * Weekly edits v2 §1: where its stock goes
+   * when it's archived (not set = archiving
+   * a warehouse with stock is refused).
+   */
+  relocation_warehouse_id?: string | null;
 }
 
 export interface Warehouse {
@@ -112,6 +119,12 @@ export interface Warehouse {
    * "Restore" brings it back).
    */
   archivedAt: string | null;
+
+  /*
+   * Archiving moves the stock here first
+   * (at cost, earliest expiry first).
+   */
+  relocationWarehouseId: string | null;
 }
 
 /*
@@ -124,6 +137,7 @@ export type CreateWarehouseRequestDto = (
   | { code: string; name: string; warehouse_type: "child"; branch_id: string }
 ) & {
   storage_kind?: StorageKind;
+  relocation_warehouse_id?: string;
 };
 
 /*
@@ -134,4 +148,9 @@ export type CreateWarehouseRequestDto = (
 export interface UpdateWarehouseRequestDto {
   name?: string;
   storage_kind?: StorageKind;
+
+  /*
+   * null = no relocation warehouse.
+   */
+  relocation_warehouse_id?: string | null;
 }

@@ -35,6 +35,14 @@ export interface BranchDto {
   timezone_code: string;
   country_code: string;
   status: BranchStatus;
+
+  /*
+   * Map position (DLV §1), as text, or null
+   * when not set. Needed for delivery zones
+   * drawn as a radius around the branch.
+   */
+  latitude?: string | null;
+  longitude?: string | null;
   created_at?: string;
   updated_at?: string;
 }
@@ -60,6 +68,8 @@ export interface Branch {
   timezoneCode: string;
   countryCode: string;
   status: BranchStatus;
+  latitude: number | null;
+  longitude: number | null;
   createdAt: string | null;
   updatedAt: string | null;
 }
@@ -73,6 +83,20 @@ export interface CreateBranchRequestDto {
   currency_code: string;
   timezone_code: string;
   country_code: string;
+
+  /*
+   * Every branch is its own tax entity
+   * (weekly edits v2 §5): both numbers are
+   * required and unique across branches.
+   */
+  tax_registration_number: string;
+  commercial_registration_number: string;
+
+  /*
+   * Sent together or not at all (DLV §1).
+   */
+  latitude?: number;
+  longitude?: number;
 }
 
 /*
@@ -87,4 +111,11 @@ export type UpdateBranchRequestDto = Partial<{
   timezone_code: string;
   country_code: string;
   status: BranchStatus;
+
+  /*
+   * Always both; null + null clears the
+   * position (DLV §1).
+   */
+  latitude: number | null;
+  longitude: number | null;
 }>;

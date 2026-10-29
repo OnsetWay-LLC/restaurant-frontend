@@ -86,6 +86,11 @@ import {
   JournalEntryFormSheet,
 } from "./JournalEntryFormSheet";
 
+import {
+  FxEntryBadges,
+  FxLineNote,
+} from "../fx/fx-ui";
+
 /*
  * ==========================================
  * JOURNAL ENTRY — /accounting/journal-entries/:id
@@ -255,6 +260,10 @@ export function JournalEntryDetailPage() {
               />
               <EntryTypeBadge
                 type={entry.type}
+              />
+              <FxEntryBadges
+                hasFx={entry.hasFx}
+                isStale={entry.fxIsStale}
               />
             </>
           ) : undefined,
@@ -631,10 +640,18 @@ function LinesTable({
                   <Amount
                     value={line.debit}
                   />
+                  <FxLineNote
+                    fx={line.fx}
+                    side="debit"
+                  />
                 </td>
                 <td className="px-4 py-3 text-end">
                   <Amount
                     value={line.credit}
+                  />
+                  <FxLineNote
+                    fx={line.fx}
+                    side="credit"
                   />
                 </td>
               </tr>

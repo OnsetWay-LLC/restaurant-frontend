@@ -27,7 +27,9 @@
       "hr": "Personal",
       "accounting": "Buchhaltung",
       "purchasing": "Einkauf",
-      "attendance": "Anwesenheit"
+      "attendance": "Anwesenheit",
+      "tax": "Steuer",
+      "delivery": "Lieferung"
     },
     "roleDetail": "Rolle",
     "warehouseDetail": "Lager",
@@ -101,7 +103,22 @@
     "announcements": "Ankündigungen",
     "notificationSettings": "Benachrichtigungseinstellungen",
     "supplyLinks": "Lieferverbindungen",
-    "menuBranding": "Speisekarten-Design"
+    "menuBranding": "Speisekarten-Design",
+    "approvalSettings": "Genehmigungen",
+    "approvalInbox": "Wartet auf meine Unterschrift",
+    "taxSetup": "Steuereinstellungen",
+    "taxBranchRates": "Sätze meiner Filiale",
+    "taxOverrides": "Filialen mit eigenen Sätzen",
+    "taxExemptions": "Steuerfreie Rechnungen",
+    "taxPreview": "Steuervorschau",
+    "taxAudit": "Steueränderungsprotokoll",
+    "taxCalculationLog": "Berechnungsprotokoll",
+    "exchangeRates": "Wechselkurse",
+    "deliveryDrivers": "Fahrer",
+    "deliveryZones": "Liefergebiete",
+    "deliveryProviders": "Lieferdienste",
+    "deliveryProvider": "Lieferdienst",
+    "deliveryPriceList": "Preisliste"
   },
   "shell": {
     "online": "Online",
@@ -163,7 +180,20 @@
     "announcements": "Eine Nachricht an alle, an bestimmte Filialen oder Rollen senden.",
     "notificationSettings": "Erinnerungszeiten, tägliche Laufzeit und wie lange Benachrichtigungen bleiben.",
     "supplyLinks": "Wer an wen liefern darf: Lager und Lieferanten.",
-    "menuBranding": "Ihre QR- und gedruckte Karte: Vorlage, Farben, Logo und Inhalte."
+    "menuBranding": "Ihre QR- und gedruckte Karte: Vorlage, Farben, Logo und Inhalte.",
+    "approvalSettings": "Wer Belege, Umlagerungen und Inventuren unterschreibt, und in welcher Reihenfolge.",
+    "approvalInbox": "Dokumente, die auf Ihre Unterschrift warten.",
+    "taxSetup": "Gruppen, Sätze, Preise, Servicegebühr und was noch fehlt.",
+    "taxBranchRates": "Die Sätze dieser Filiale und ihr eigener Satz.",
+    "taxOverrides": "Filialen, die nicht den Satz des Hauptsitzes verwenden, und warum.",
+    "taxExemptions": "Befreite Stellen, ihre Bescheinigungen und Genehmigungen.",
+    "taxPreview": "Rechnung testen und sehen, wie die Steuer berechnet wird.",
+    "taxAudit": "Jede Änderung an der Steuereinrichtung.",
+    "taxCalculationLog": "Jede Steuerberechnung, so wie sie erfolgt ist.",
+    "exchangeRates": "Kurse für Filialen in einer anderen Währung.",
+    "deliveryDrivers": "Fahrer, ihre Schichten und ihr Status.",
+    "deliveryZones": "Wohin jede Filiale liefert und zu welchem Preis.",
+    "deliveryProviders": "Plattformen und Flotten: Konditionen, Schlüssel, Provisionen und Gebühren."
   },
   "home": {
     "greeting": {

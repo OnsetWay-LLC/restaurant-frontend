@@ -40,6 +40,10 @@ import type {
   VarianceType,
 } from "./transfers.types";
 
+import {
+  mapApproval,
+} from "../../approvals/approvals-logic";
+
 /*
  * ==========================================
  * TRANSFER LOGIC (Inventory Completion v1.5 §4)
@@ -103,6 +107,7 @@ export function mapTransfer(dto: TransferDto): Transfer {
     closedAt: dto.closed_at,
     reversedAt: dto.reversed_at,
     reverseReason: dto.reverse_reason,
+    approval: mapApproval(dto.approval),
     shipment: {
       carrierName: dto.carrier_name,
       vehicleNo: dto.vehicle_no,
@@ -251,11 +256,14 @@ export interface TransferPermissions {
 export type TransferActions = TransferPermissions;
 
 /*
- * Buttons per status (§4.12):
+ * Buttons per status (§4.12 + APR §5):
  *   draft             edit · submit · cancel
  *   pending_approval  approve (never the one
  *                     who made / submitted it)
- *                     · reject · cancel
+ *                     · reject · cancel; with
+ *                     approval levels, approve /
+ *                     reject only when it's my
+ *                     turn (the inbox says)
  *   approved          issue · shipment · cancel
  *   in_transit        receive (something left
  *                     to receive) · return /
@@ -267,11 +275,13 @@ export type TransferActions = TransferPermissions;
  *   cancelled / reversed   view only
  */
 export function transferActions(
-  transfer: Pick<Transfer, "status" | "createdBy" | "submittedBy" | "lines">,
+  transfer: Pick<Transfer, "status" | "createdBy" | "submittedBy" | "lines"> & { approval?: Transfer["approval"] },
   can: TransferPermissions,
   me: string | null,
+  myTurn = false,
 ): TransferActions {
   const status = transfer.status;
+  const levels = transfer.approval?.mode === "policy";
   const own = Boolean(me) && (transfer.createdBy === me || transfer.submittedBy === me);
   const awaiting = transfer.lines.some((line) => positive(line.awaitingReceiptQty));
   const inTransit = transfer.lines.some((line) => positive(line.inTransitQty));
@@ -280,8 +290,8 @@ export function transferActions(
   return {
     update: status === "draft" && can.update,
     submit: status === "draft" && can.submit,
-    approve: status === "pending_approval" && can.approve && !own,
-    reject: status === "pending_approval" && can.reject,
+    approve: status === "pending_approval" && (levels ? myTurn : can.approve && !own),
+    reject: status === "pending_approval" && (levels ? myTurn : can.reject),
     cancel: (status === "draft" || status === "pending_approval" || status === "approved") && can.cancel,
     issue: status === "approved" && can.issue,
     shipment: (status === "approved" || status === "in_transit") && can.shipment,

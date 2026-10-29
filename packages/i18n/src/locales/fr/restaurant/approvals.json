@@ -1,0 +1,159 @@
+{
+  "documents": {
+    "inv_voucher": "Bons (entrée et sortie)",
+    "trf_transfer": "Transferts",
+    "inv_stock_count": "Inventaires",
+    "one": {
+      "inv_voucher": "Bon",
+      "trf_transfer": "Transfert",
+      "inv_stock_count": "Inventaire"
+    }
+  },
+  "direction": {
+    "in": "Entrée",
+    "out": "Sortie"
+  },
+  "roleFallback": "Rôle",
+  "path": {
+    "title": "Signatures",
+    "description": "Chaque niveau signe dans l’ordre ; la dernière signature le rend effectif.",
+    "round": "Tour {{n}} : les signatures ont repris après un refus.",
+    "roundN": "Tour {{n}}",
+    "earlier": "Tours précédents",
+    "levelN": "Niveau {{n}}",
+    "levelOf": "Niveau {{n}} sur {{total}}",
+    "now": "En attente",
+    "whoSigns": "Signe : {{who}}",
+    "approved": "Approuvé par {{name}}",
+    "rejected": "Refusé par {{name}}",
+    "asRole": "en tant que {{role}}",
+    "byName": "nommément",
+    "byPermission": "par autorisation",
+    "mode": {
+      "none": {
+        "title": "Aucune approbation",
+        "description": "Il prend effet dès qu’il est terminé."
+      },
+      "permission": {
+        "title": "Approbation par autorisation",
+        "description": "Toute personne ayant l’autorisation d’approuver peut l’approuver ; pas de niveaux."
+      },
+      "policy": {
+        "title": "Approbation par niveaux",
+        "description": "Chaque niveau signe dans l’ordre."
+      }
+    }
+  },
+  "decide": {
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "note": "Note",
+    "noteHint": "Facultative — affichée avec votre signature.",
+    "reason": "Motif",
+    "reasonHint": "Obligatoire, 3 à 500 caractères. L’expéditeur le verra.",
+    "notApprover": "Vous ne signez pas pour « {{level}} ». Peuvent signer : {{who}}.",
+    "approve": {
+      "button": "Approuver",
+      "title": "Approuver {{number}} ?",
+      "confirm": "Approuver",
+      "success": "Votre signature sur {{number}} est enregistrée.",
+      "description": {
+        "inv_voucher": "Si votre niveau est le dernier, le bon est comptabilisé et le stock bouge tout de suite.",
+        "trf_transfer": "Si votre niveau est le dernier, le transfert est approuvé et peut être expédié.",
+        "inv_stock_count": "Si votre niveau est le dernier, l’inventaire est comptabilisé et ses écarts deviennent des ajustements."
+      }
+    },
+    "reject": {
+      "button": "Refuser",
+      "title": "Refuser {{number}} ?",
+      "confirm": "Refuser",
+      "success": "{{number}} refusé.",
+      "description": {
+        "inv_voucher": "Le bon redevient brouillon avec votre motif. À son prochain envoi, les signatures recommencent.",
+        "trf_transfer": "Le transfert est refusé et le demandeur voit votre motif.",
+        "inv_stock_count": "L’inventaire est rouvert au comptage avec votre motif. À son prochain envoi, les signatures recommencent."
+      }
+    },
+    "namedPeople_one": "{{count}} personne nommée",
+    "namedPeople_other": "{{count}} personnes nommées"
+  },
+  "settings": {
+    "title": "Approbations",
+    "description": "Choisissez qui doit signer les bons, transferts et inventaires avant qu’ils prennent effet.",
+    "error": "Impossible de charger les réglages d’approbation.",
+    "retry": "Réessayer",
+    "edit": "Modifier",
+    "set": "Configurer",
+    "remove": "Supprimer",
+    "removeTitle": "Supprimer le réglage de {{name}} ?",
+    "removeDescription": "Ces documents reviennent au fonctionnement habituel : quiconque a l’autorisation d’approuver les approuve. Les documents en attente gardent leurs signatures.",
+    "removed": "Réglage de {{name}} supprimé.",
+    "saved": "Réglage de {{name}} enregistré.",
+    "save": "Enregistrer le réglage",
+    "sheetDescription": "Qui signe, et dans quel ordre.",
+    "modeLabel": "Approbation",
+    "levelsTitle": "Approbation par niveaux",
+    "levelsHint": "De 1 à 5 niveaux dans l’ordre ; toute personne d’un niveau peut le signer.",
+    "noneTitle": "Sans approbation",
+    "levelN": "Niveau {{n}}",
+    "afterPrevious": "après le précédent",
+    "removeLevel": "Supprimer le niveau {{n}}",
+    "levelName": "Nom du niveau",
+    "levelNamePlaceholder": "ex. Responsable d’agence",
+    "whoSigns": "Qui signe",
+    "whoSignsHint": "Choisissez des rôles, des personnes ou les deux. Une seule signature suffit.",
+    "rolesOf": "Rôles du niveau {{n}}",
+    "people": "Personnes nommées",
+    "peopleHint": "Facultatif, en plus des rôles.",
+    "addPerson": "Ajouter une personne…",
+    "noPeople": "Aucune personne correspondante",
+    "removePerson": "Retirer {{name}}",
+    "addLevel": "Ajouter un niveau",
+    "maxLevels": "Jusqu’à {{max}} niveaux.",
+    "notes": "Notes",
+    "optional": "facultatif",
+    "appliesToWaiting": "Un changement s’applique aussi aux documents en attente : leur niveau actuel est lu dans le nouveau réglage.",
+    "forType": "Type de bon : {{type}}",
+    "addType": "Ajouter",
+    "addTypeTitle": "Réglage pour un type de bon",
+    "addTypeHint": "Remplace le réglage général des bons pour ce type seulement.",
+    "pickType": "Choisir un type de bon",
+    "voucherHint": "S’applique à tout type de bon sans réglage propre.",
+    "signingNote": "Signer, c’est un clic sur « Approuver » — sans code ni mot de passe. Personne ne signe un document qu’il a créé, ni deux niveaux du même tour.",
+    "noneHint": {
+      "inv_voucher": "Les bons sont comptabilisés aussitôt.",
+      "trf_transfer": "Les transferts sont approuvés dès leur envoi.",
+      "inv_stock_count": "Les inventaires sont approuvés directement."
+    },
+    "state": {
+      "levels_one": "{{count}} niveau",
+      "levels_other": "{{count}} niveaux",
+      "none": "Sans approbation",
+      "noneHint": "Prend effet aussitôt.",
+      "permission": "Par autorisation",
+      "permissionHint": "Non configuré : quiconque a l’autorisation d’approuver approuve."
+    },
+    "hint": {
+      "inv_voucher": "Bons d’entrée et de sortie.",
+      "trf_transfer": "Demandes de déplacement de stock entre entrepôts.",
+      "inv_stock_count": "Inventaires complets et tournants, avant la comptabilisation des écarts."
+    },
+    "errors": {
+      "levelNameRequired": "Donnez un nom au niveau.",
+      "tooLong": "Trop long.",
+      "tooManyLevels": "Jusqu’à 5 niveaux.",
+      "levelsRequired": "Ajoutez au moins un niveau.",
+      "levelEmpty": "Choisissez au moins un rôle ou une personne pour ce niveau."
+    }
+  },
+  "inbox": {
+    "title": "En attente de ma signature",
+    "description": "Bons, transferts et inventaires dont vous pouvez signer le niveau actuel.",
+    "error": "Impossible de charger les documents en attente.",
+    "empty": "Rien ne vous attend",
+    "emptyHint": "Quand un document atteint un niveau que vous signez, il apparaît ici.",
+    "step": "Niveau {{n}} sur {{total}}",
+    "madeBy": "Créé par {{name}}",
+    "sentBy": "envoyé par {{name}}"
+  }
+}

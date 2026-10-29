@@ -16,7 +16,9 @@
     "HRM": "Employés (RH)",
     "MNU": "Menu",
     "TEST": "Test du système",
-    "NTF": "Notifications"
+    "NTF": "Notifications",
+    "TAX": "Taxes",
+    "DLV": "Livraison"
   },
   "resources": {
     "org.restaurant": "Profil du restaurant",
@@ -116,7 +118,22 @@
     "test": "Permission de test",
     "ntf.settings": "Paramètres des notifications",
     "ntf.announcement": "Annonces",
-    "mnu.branding": "Identité du menu"
+    "mnu.branding": "Identité du menu",
+    "tax.config": "Paramètres fiscaux",
+    "tax.branch_rate": "Taux de taxe de la succursale",
+    "tax.compute": "Calcul des taxes",
+    "tax.calculation_log": "Journal des calculs de taxes",
+    "tax.exemption": "Exonérations fiscales",
+    "org.fx_rate": "Taux de change",
+    "delivery.zone": "Zones de livraison",
+    "delivery.driver": "Livreurs",
+    "delivery.driver.shift": "Services des livreurs",
+    "delivery.provider": "Sociétés de livraison",
+    "delivery.provider.credentials": "Clés des sociétés de livraison",
+    "delivery.commission": "Commissions de livraison",
+    "delivery.fee_policy": "Qui paie les frais de livraison",
+    "delivery.price_list": "Grilles tarifaires des plateformes",
+    "delivery.menu_mapping": "Correspondance des articles avec les plateformes"
   },
   "resourceHints": {
     "sec.scope": "Qui a quel rôle, et où",
@@ -178,7 +195,11 @@
     "configure_tax": "Taxe",
     "suspend": "Arrêter la vente (86)",
     "override_branch": "Par succursale",
-    "read": "Lire"
+    "read": "Lire",
+    "preview": "Aperçu",
+    "request": "Demander",
+    "override": "Forcer",
+    "publish": "Publier"
   },
   "apps": {
     "restaurant": {

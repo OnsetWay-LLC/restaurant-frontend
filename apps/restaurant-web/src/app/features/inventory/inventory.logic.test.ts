@@ -23,6 +23,7 @@ import {
   generateWarehouseCode,
   mapWarehouse,
   pickableStorageKind,
+  relocationCandidates,
   selectableWarehouses,
   sortWarehouses,
   toCreateWarehouseRequest,
@@ -48,6 +49,7 @@ const warehouse = (id: string, name: string, extra: Partial<Warehouse> = {}): Wa
   storageKind: "general",
   isSystem: false,
   archivedAt: null,
+  relocationWarehouseId: null,
   ...extra,
 });
 
@@ -88,13 +90,13 @@ describe("warehouses", () => {
     ).toBe(false);
     expect(
       toCreateWarehouseRequest(
-        { name: " Main ", type: "parent", branchId: "b1", storageKind: "general" },
+        { name: " Main ", type: "parent", branchId: "b1", storageKind: "general", relocationWarehouseId: "" },
         "MAIN",
       ),
     ).toEqual({ code: "MAIN", name: "Main", warehouse_type: "parent", storage_kind: "general" });
     expect(
       toCreateWarehouseRequest(
-        { name: "Abdoun", type: "child", branchId: "b1", storageKind: "freezer" },
+        { name: "Abdoun", type: "child", branchId: "b1", storageKind: "freezer", relocationWarehouseId: "" },
         "ABDOUN",
       ),
     ).toEqual({
@@ -306,5 +308,32 @@ describe("stock", () => {
         adjustment: "decrease",
       }),
     ).toMatchObject({ movement_type: "receive", qty: 2, uom_id: "carton" });
+  });
+});
+
+describe("relocation warehouse (weekly edits v2 §1)", () => {
+  const all = [
+    warehouse("main", "Main"),
+    warehouse("old", "Old", { archivedAt: "2026-10-01T00:00:00Z" }),
+    warehouse("transit", "In transit", { isSystem: true }),
+    warehouse("cold", "Cold room"),
+  ];
+
+  it("offers open warehouses other than itself (no system ones)", () => {
+    expect(relocationCandidates(all, "main").map((entry) => entry.id)).toEqual(["cold"]);
+    expect(relocationCandidates(all, null).map((entry) => entry.id)).toEqual(["main", "cold"]);
+  });
+
+  it("is patched only when it changes; empty sends null", () => {
+    const current = warehouse("main", "Main", { relocationWarehouseId: "cold" });
+
+    expect(buildWarehousePatch(current, { name: "Main", relocationWarehouseId: "cold" })).toEqual({});
+    expect(buildWarehousePatch(current, { name: "Main", relocationWarehouseId: "" })).toEqual({ relocation_warehouse_id: null });
+    expect(buildWarehousePatch(warehouse("main", "Main"), { name: "Main", relocationWarehouseId: "cold" })).toEqual({ relocation_warehouse_id: "cold" });
+  });
+
+  it("is sent on create only when chosen, and read back", () => {
+    expect(toCreateWarehouseRequest({ name: "New", type: "parent", branchId: "", storageKind: "general", relocationWarehouseId: "" }, "NEW")).not.toHaveProperty("relocation_warehouse_id");
+    expect(toCreateWarehouseRequest({ name: "New", type: "parent", branchId: "", storageKind: "general", relocationWarehouseId: "cold" }, "NEW")).toMatchObject({ relocation_warehouse_id: "cold" });
   });
 });

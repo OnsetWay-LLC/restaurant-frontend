@@ -70,6 +70,145 @@ export interface MappedServerError<TField extends string> {
  * errors.server (anything else → GENERIC).
  */
 export const KNOWN_SERVER_CODES = new Set([
+  // Delivery settings (DLV v1 §2–§3)
+  // Platform price lists and item matching (DLV v1 §6–§7)
+  "DLV_PROVIDER_BRANCH_NOT_LINKED",
+  "DLV_CURRENCY_MISMATCH",
+  "CURRENCY_NOT_USED",
+  "DLV_MARKUP_REQUIRED",
+  "DLV_DRAFT_EXISTS",
+  "DLV_PRICE_LIST_NOT_DRAFT",
+  "DLV_PRICE_LIST_IS_DRAFT",
+  "DLV_PRICE_LIST_EMPTY",
+  "DLV_PRICE_LIST_ORPHANED",
+  "DLV_PRICE_BELOW_BASE",
+  "DLV_NEGATIVE_PRICE",
+  "DLV_PRICE_LIST_NOT_FOUND",
+  "DLV_PRICE_LIST_ITEM_NOT_FOUND",
+  "DLV_CATALOG_DUPLICATE_CODE",
+  "DLV_INVALID_MAPPING",
+  "DLV_MAPPING_DUPLICATE",
+  "DLV_MAPPING_ALREADY_VOID",
+  "DLV_MAPPING_NOT_FOUND",
+  // Delivery companies (DLV v1 §4–§5)
+  "DLV_PROVIDER_CODE_DUPLICATE",
+  "DLV_INVALID_ACCOUNT",
+  "DLV_TERMS_BACKDATED",
+  "DLV_TERMS_DATE_CONFLICT",
+  "DLV_TERMS_STARTED",
+  "DLV_TERMS_NOT_FOUND",
+  "DUPLICATE_BRANCH",
+  "DLV_SECRETS_KEY_MISSING",
+  "DLV_PROVIDER_ARCHIVED",
+  "DLV_PROVIDER_NOT_ARCHIVED",
+  "DLV_PROVIDER_NOT_FOUND",
+  "DLV_INVALID_SCOPE",
+  "DLV_INVALID_COMMISSION",
+  "DLV_COMMISSION_RULE_CONFLICT",
+  "DLV_SHARE_REQUIRED",
+  "DLV_FEE_POLICY_CONFLICT",
+  "DLV_COMMISSION_RULE_NOT_FOUND",
+  "DLV_FEE_POLICY_NOT_FOUND",
+  "DLV_DRIVER_PHONE_DUPLICATE",
+  "DLV_DRIVER_EMPLOYEE_DUPLICATE",
+  "DLV_DRIVER_NAME_REQUIRED",
+  "DLV_DRIVER_NOT_ON_SHIFT",
+  "DLV_DRIVER_ON_SHIFT",
+  "DLV_REASON_REQUIRED",
+  "DLV_DRIVER_SUSPENDED",
+  "DLV_DRIVER_BRANCH_NOT_ALLOWED",
+  "DLV_SHIFT_ALREADY_OPEN",
+  "DLV_SHIFT_NOT_OPEN",
+  "DLV_SHIFT_NOT_FOUND",
+  "DLV_DRIVER_ARCHIVED",
+  "DLV_DRIVER_NOT_ARCHIVED",
+  "DLV_DRIVER_NOT_FOUND",
+  "DLV_BRANCH_LOCATION_REQUIRED",
+  "DLV_RADIUS_REQUIRED",
+  "DLV_AREAS_REQUIRED",
+  "DLV_INVALID_GEOMETRY",
+  "DLV_INVALID_FEE_TIERS",
+  "DLV_ZONE_OVERLAP",
+  "DLV_ADDRESS_REQUIRED",
+  "DLV_ADDRESS_OUT_OF_ZONE",
+  "DLV_ZONE_ARCHIVED",
+  "DLV_ZONE_NOT_FOUND",
+  // Currencies in accounting (ACC-FX v1.0)
+  "FX_PAIR_NOT_BASE",
+  "FX_RATE_FUTURE_DATE",
+  "FX_RATE_IN_USE",
+  "FX_RATE_NOT_FOUND",
+  "NO_RATE_AVAILABLE",
+  "FX_FETCH_FAILED",
+  "FX_FETCH_RUNNING",
+  "ACC_FX_RATE_MISSING",
+  "ACC_FX_RATE_STALE",
+  "BASE_CURRENCY_LOCKED",
+  "BRANCH_CURRENCY_LOCKED",
+  // Tax (TAX v2.1)
+  "PRICE_MODE_CONFIRMATION_REQUIRED",
+  "SERVICE_CHARGE_TAXABLE_UNDEFINED",
+  "SERVICE_CHARGE_INCOMPLETE",
+  "TAX_PERIOD_INCOMPLETE",
+  "MENU_ITEM_NOT_FOUND",
+  "TAX_GROUP_CODE_EXISTS",
+  "TAX_GROUP_NOT_FOUND",
+  "TAX_RATE_PERIOD_OVERLAP",
+  "EFFECTIVE_DATE_IN_PAST",
+  "RATES_NOT_ALLOWED_FOR_TREATMENT",
+  "TAX_GROUP_INACTIVE",
+  "TAX_RATE_ALREADY_EFFECTIVE",
+  "TAX_RATE_ALREADY_CANCELLED",
+  "TAX_RATE_NOT_FOUND",
+  "HEAD_OFFICE_MISSING",
+  "UNKNOWN_CHANNEL",
+  "INVALID_CHANNEL",
+  "HEAD_OFFICE_USES_BASE_RATES",
+  "BRANCH_RATE_NOT_FOUND",
+  "BRANCH_RATE_ALREADY_ENDED",
+  "BRANCH_RATE_ALREADY_CANCELLED",
+  "BRANCH_COUNTRY_UNDEFINED",
+  "TAX_CONFIG_MISSING",
+  "CHANNEL_NOT_ENABLED",
+  "DUPLICATE_LINE_NO",
+  "LINE_ITEM_AND_COMBO",
+  "COMBO_NOT_FOUND",
+  "LINE_TAX_GROUP_MISSING",
+  "UNKNOWN_TAX_CATEGORY",
+  "DISCOUNT_EXCEEDS_LINE",
+  "EXEMPTION_NOT_FOUND",
+  "EXEMPTION_BRANCH_MISMATCH",
+  "EXEMPTION_NOT_APPROVED",
+  "EXEMPTION_ALREADY_USED",
+  "EXEMPTION_ATTACHMENT_REQUIRED",
+  "EXEMPTION_AMOUNT_EXCEEDED",
+  "CALCULATION_LOG_NOT_FOUND",
+  "EXEMPTION_REASON_CODE_EXISTS",
+  "EXEMPTION_REASON_NOT_FOUND",
+  "EXEMPTION_CERTIFICATE_REQUIRED",
+  "CANNOT_APPROVE_OWN_EXEMPTION",
+  "INVALID_EXEMPTION_STATUS",
+  "TAX_GROUP_REQUIRED",
+  // Configurable approvals (APR v1.0)
+  "SELF_APPROVAL_FORBIDDEN",
+  "ALREADY_SIGNED",
+  "NOT_AN_APPROVER",
+  "APPROVAL_REQUIRED",
+  "APPROVAL_NOT_REQUIRED",
+  "APPROVAL_LEVELS_REQUIRED",
+  "APPROVAL_LEVEL_EMPTY",
+  "UNKNOWN_ROLE",
+  "UNKNOWN_USER",
+  "VOUCHER_TYPE_ONLY_FOR_VOUCHERS",
+  "UNKNOWN_DOCUMENT_TYPE",
+  "INVALID_COUNT_STATUS",
+  // Weekly edits v2 (2026-10-28) — branch registration + position, warehouse relocation
+  "TAX_REGISTRATION_ALREADY_USED",
+  "COMMERCIAL_REGISTRATION_ALREADY_USED",
+  "BRANCH_COORDINATES_PAIR",
+  "RELOCATION_WAREHOUSE_NOT_FOUND",
+  "RELOCATION_WAREHOUSE_ARCHIVED",
+  "RELOCATION_WAREHOUSE_IS_SELF",
   // HR v1.2 §2 — employee advances
   "ADVANCE_ALREADY_OPEN",
   "NOT_ALLOWED_FOR_OTHERS",
@@ -729,6 +868,36 @@ export function mapServerError<TField extends string>(
         messageKey: "server.JOURNAL_ENTRY_UNBALANCED",
         values: {
           difference: formatAmount(apiError.data.difference),
+        },
+      },
+    };
+  }
+
+  /*
+   * DLV §3: which zone of the branch it runs
+   * into.
+   */
+  if (code === "DLV_ZONE_OVERLAP") {
+    return {
+      alert: {
+        messageKey: "server.DLV_ZONE_OVERLAP",
+        values: { zone: typeof apiError.data.zone_name === "string" ? apiError.data.zone_name : "—" },
+      },
+    };
+  }
+
+  /*
+   * ACC-FX §3: which currency, from which day
+   * (any operation that makes an entry).
+   */
+  if (code === "ACC_FX_RATE_MISSING" || code === "ACC_FX_RATE_STALE") {
+    return {
+      alert: {
+        messageKey: `server.${code}`,
+        values: {
+          currency: typeof apiError.data.currency_code === "string" ? apiError.data.currency_code : "—",
+          date: typeof (apiError.data.rate_date ?? apiError.data.date) === "string" ? (apiError.data.rate_date ?? apiError.data.date) : "—",
+          days: apiError.data.max_stale_days ?? "—",
         },
       },
     };

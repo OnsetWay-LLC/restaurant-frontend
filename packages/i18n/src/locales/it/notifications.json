@@ -504,6 +504,12 @@
       },
       "warehouse_frozen": {
         "title": "Un magazzino è stato bloccato"
+      },
+      "voucher_rejected": {
+        "title": "Il tuo buono è stato rimandato indietro"
+      },
+      "count_rejected": {
+        "title": "Il tuo inventario è stato rimandato indietro"
       }
     },
     "transfer": {
@@ -582,6 +588,12 @@
       },
       "mapping_missing": {
         "title": "Manca un abbinamento dei conti"
+      },
+      "fx_fetch_failed": {
+        "title": "Impossibile recuperare i tassi di cambio"
+      },
+      "fx_rate_missing": {
+        "title": "Alcune valute non hanno un tasso oggi"
       }
     },
     "security": {
@@ -616,6 +628,19 @@
     "announcement": {
       "published": {
         "title": "Nuova comunicazione dalla direzione"
+      }
+    },
+    "tax": {
+      "exemption_pending": {
+        "title": "Una fattura esente richiede la tua approvazione",
+        "group_one": "Una fattura esente richiede la tua approvazione",
+        "group_other": "{{count}} fatture esenti richiedono la tua approvazione"
+      },
+      "exemption_approved": {
+        "title": "La tua esenzione fiscale è stata approvata"
+      },
+      "exemption_rejected": {
+        "title": "La tua esenzione fiscale è stata rifiutata"
       }
     }
   },

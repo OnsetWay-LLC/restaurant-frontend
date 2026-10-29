@@ -27,3 +27,14 @@ export const ACC = {
   ledgerView: "acc.general-ledger.view",
   trialBalanceView: "acc.trial-balance.view",
 } as const;
+
+/*
+ * ACC-FX §1: exchange rates (head office).
+ * View: general manager, finance manager,
+ * accountant, auditor. Manage: finance
+ * manager, accountant.
+ */
+export const FX = {
+  view: "org.fx_rate.view",
+  manage: "org.fx_rate.manage",
+} as const;

@@ -211,6 +211,10 @@
       "employee_advances": {
         "title": "Adiantamentos a funcionários",
         "description": "Valores adiantados a funcionários ainda não devolvidos."
+      },
+      "fx_gain_loss": {
+        "title": "Variações cambiais",
+        "description": "Diferenças reais entre moedas, p. ex. uma transferência entre filiais em duas moedas."
       }
     }
   },
@@ -474,5 +478,108 @@
       "credit": "Crédito"
     },
     "totals": "Totais"
+  },
+  "fx": {
+    "title": "Taxas de câmbio",
+    "description": "A contabilidade é mantida em {{base}}. Os lançamentos de filiais em outra moeda são convertidos à taxa do seu dia.",
+    "autoOff": "A obtenção automática está desativada — as taxas são inseridas manualmente",
+    "staleLimit_one": "uma taxa anterior é usada por até 1 dia",
+    "staleLimit_other": "uma taxa anterior é usada por até {{count}} dias",
+    "lastFetch": "última obtenção {{at}}",
+    "staleEntries_one": "1 lançamento foi convertido a uma taxa anterior",
+    "staleEntries_other": "{{count}} lançamentos foram convertidos a uma taxa anterior",
+    "showStaleEntries": "Mostrar",
+    "noForeign": "Todas as filiais usam {{base}}",
+    "noForeignHint": "As taxas só são necessárias quando uma filial trabalha em outra moeda.",
+    "badges": {
+      "foreign": "Moeda estrangeira",
+      "stale": "Taxa anterior"
+    },
+    "filter": {
+      "label": "Moeda",
+      "all": "Todos os lançamentos",
+      "foreign": "Moeda estrangeira",
+      "stale": "A uma taxa anterior"
+    },
+    "source": {
+      "api": "Obtida",
+      "manual": "Inserida manualmente"
+    },
+    "card": {
+      "upToDate": "Taxa de hoje",
+      "staleToday": "Sem taxa hoje",
+      "blocked": "Lançamentos bloqueados",
+      "noRate": "Ainda sem taxa",
+      "blockedHint": "Lançamentos em {{currency}} são recusados até que uma taxa recente seja inserida.",
+      "enterRate": "Inserir uma taxa"
+    },
+    "fetch": {
+      "now": "Obter agora",
+      "running": "Obtendo…",
+      "done_one": "1 taxa salva.",
+      "done_other": "{{count}} taxas salvas.",
+      "keptManual": "Taxa manual mantida para: {{list}}.",
+      "missing": "Não encontradas: {{list}}.",
+      "failedTitle": "A última obtenção de {{provider}} falhou"
+    },
+    "form": {
+      "open": "Inserir uma taxa",
+      "title": "Inserir uma taxa",
+      "description": "Substitui a taxa obtida para esse dia. Taxas já usadas em lançamentos não mudam.",
+      "currency": "Moeda",
+      "pickCurrency": "Escolha uma moeda",
+      "direction": "Como você a cota",
+      "directionHint": "Digite como você costuma vê-la — o sentido inverso é calculado.",
+      "rate": "Taxa",
+      "date": "Para o dia",
+      "dateHint": "Hoje ou um dia anterior.",
+      "save": "Salvar",
+      "saving": "Salvando…",
+      "cancel": "Cancelar",
+      "saved": "Taxa de {{currency}} salva.",
+      "errors": {
+        "currencyRequired": "Escolha a moeda.",
+        "rateRequired": "Insira a taxa.",
+        "ratePositive": "Um número maior que 0, com até 8 casas decimais.",
+        "dateRequired": "Escolha o dia.",
+        "dateFuture": "O dia não pode estar no futuro."
+      }
+    },
+    "settings": {
+      "open": "Configurações",
+      "title": "Configurações de taxas de câmbio",
+      "description": "Como as taxas são mantidas atualizadas e quão antiga uma taxa pode ser.",
+      "autoFetch": "Obter taxas automaticamente",
+      "autoFetchHint": "De {{provider}}, no início de cada dia e depois regularmente.",
+      "interval": "A cada (horas)",
+      "intervalHint": "De 1 a 24.",
+      "staleDays": "Usar uma taxa anterior por até (dias)",
+      "staleDaysHint": "Sem taxa para o dia, a última é usada — por até esse número de dias. Depois disso, os lançamentos são bloqueados.",
+      "saved": "Configurações salvas.",
+      "errors": {
+        "interval": "Um número inteiro de 1 a 24.",
+        "staleDays": "Um número inteiro, 0 ou mais."
+      }
+    },
+    "history": {
+      "title": "Todas as taxas",
+      "date": "Dia",
+      "rate": "Taxa",
+      "source": "Origem",
+      "by": "Inserida por",
+      "automatic": "Automática",
+      "actions": "Ações",
+      "allCurrencies": "Todas as moedas",
+      "allSources": "Todas as origens",
+      "empty": "Nenhuma taxa",
+      "emptyHint": "Obtenha agora ou insira uma taxa.",
+      "delete": "Excluir a taxa de {{date}}",
+      "deleteTitle": "Excluir a taxa de {{date}}?",
+      "deleteDescription": "Só é possível excluir uma taxa que nenhum lançamento usou.",
+      "deleteConfirm": "Excluir",
+      "deleted": "Taxa excluída."
+    },
+    "autoOn_one": "Obtidas automaticamente a cada {{count}} h de {{provider}}",
+    "autoOn_other": "Obtidas automaticamente a cada {{count}} h de {{provider}}"
   }
 }

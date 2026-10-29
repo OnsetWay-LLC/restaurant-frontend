@@ -64,6 +64,7 @@ import {
   buildWarehousePatch,
   pickableStorageKind,
   generateWarehouseCode,
+  relocationCandidates,
   isWarehouseNameTaken,
   NEW_WAREHOUSE,
   toCreateWarehouseRequest,
@@ -108,6 +109,10 @@ import {
  * - storage kind (v1.5 §1.1): general, cold
  *   room, freezer, kitchen prep — can change
  *   later
+ * - "When archived, move the stock to"
+ *   (weekly edits v2 §1): optional; without it
+ *   a warehouse that still has stock can't be
+ *   archived
  */
 export function WarehouseFormSheet({
   open,
@@ -180,6 +185,9 @@ export function WarehouseFormSheet({
               storageKind: pickableStorageKind(
                 warehouse.storageKind,
               ),
+              relocationWarehouseId:
+                warehouse.relocationWarehouseId ??
+                "",
             }
           : {
               ...NEW_WAREHOUSE,
@@ -205,6 +213,12 @@ export function WarehouseFormSheet({
       fieldCodes: {
         INVALID_WAREHOUSE_BRANCH_ASSIGNMENT:
           "branchId",
+        RELOCATION_WAREHOUSE_NOT_FOUND:
+          "relocationWarehouseId",
+        RELOCATION_WAREHOUSE_ARCHIVED:
+          "relocationWarehouseId",
+        RELOCATION_WAREHOUSE_IS_SELF:
+          "relocationWarehouseId",
       },
     });
 
@@ -240,9 +254,21 @@ export function WarehouseFormSheet({
             "",
           storageKind:
             watched.storageKind,
+          relocationWarehouseId:
+            watched.relocationWarehouseId,
         },
       ),
     ).length > 0;
+
+  const relocationOptions =
+    useMemo(
+      () =>
+        relocationCandidates(
+          warehouses,
+          warehouse?.id ?? null,
+        ),
+      [warehouses, warehouse?.id],
+    );
 
   const onSubmit =
     submit(
@@ -579,6 +605,61 @@ export function WarehouseFormSheet({
           </p>
         </>
       )}
+
+      <Controller
+        control={form.control}
+        name="relocationWarehouseId"
+        render={({ field }) => (
+          <FormField
+            id="warehouse-relocation"
+            label={`${t(
+              "warehouses.fields.relocation",
+            )} (${t(
+              "common.optional",
+            )})`}
+            description={t(
+              "warehouses.form.relocationHint",
+            )}
+            error={fieldErrorText(
+              errors.relocationWarehouseId,
+              t,
+            )}
+          >
+            <Combobox
+              id="warehouse-relocation"
+              options={[
+                {
+                  value: "",
+                  label: t(
+                    "warehouses.form.noRelocation",
+                  ),
+                },
+                ...relocationOptions.map(
+                  (option) => ({
+                    value:
+                      option.id,
+                    label:
+                      option.name,
+                  }),
+                ),
+              ]}
+              value={field.value}
+              onValueChange={
+                field.onChange
+              }
+              onBlur={
+                field.onBlur
+              }
+              placeholder={t(
+                "warehouses.form.noRelocation",
+              )}
+              emptyLabel={t(
+                "common.noMatches",
+              )}
+            />
+          </FormField>
+        )}
+      />
     </FormSheet>
   );
 }

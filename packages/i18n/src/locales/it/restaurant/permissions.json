@@ -16,7 +16,9 @@
     "HRM": "Dipendenti (HR)",
     "MNU": "Menu",
     "TEST": "Test di sistema",
-    "NTF": "Notifiche"
+    "NTF": "Notifiche",
+    "TAX": "Imposte",
+    "DLV": "Consegne"
   },
   "resources": {
     "org.restaurant": "Profilo del ristorante",
@@ -116,7 +118,22 @@
     "test": "Permesso di test",
     "ntf.settings": "Impostazioni notifiche",
     "ntf.announcement": "Annunci",
-    "mnu.branding": "Stile del menu"
+    "mnu.branding": "Stile del menu",
+    "tax.config": "Impostazioni fiscali",
+    "tax.branch_rate": "Aliquota fiscale della filiale",
+    "tax.compute": "Calcolo delle imposte",
+    "tax.calculation_log": "Registro dei calcoli fiscali",
+    "tax.exemption": "Esenzioni fiscali",
+    "org.fx_rate": "Tassi di cambio",
+    "delivery.zone": "Zone di consegna",
+    "delivery.driver": "Rider",
+    "delivery.driver.shift": "Turni dei rider",
+    "delivery.provider": "Società di consegna",
+    "delivery.provider.credentials": "Chiavi delle società di consegna",
+    "delivery.commission": "Commissioni di consegna",
+    "delivery.fee_policy": "Chi paga i costi di consegna",
+    "delivery.price_list": "Listini delle piattaforme",
+    "delivery.menu_mapping": "Abbinamento articoli con le piattaforme"
   },
   "resourceHints": {
     "sec.scope": "Chi ha quale ruolo, e dove",
@@ -178,7 +195,11 @@
     "configure_tax": "Imposta",
     "suspend": "Sospendi la vendita (86)",
     "override_branch": "Per filiale",
-    "read": "Leggi"
+    "read": "Leggi",
+    "preview": "Anteprima",
+    "request": "Richiedere",
+    "override": "Forza",
+    "publish": "Pubblica"
   },
   "apps": {
     "restaurant": {

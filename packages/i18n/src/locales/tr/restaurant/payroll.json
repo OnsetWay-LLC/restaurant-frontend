@@ -372,5 +372,48 @@
     "rateRange": "0 ile 100 arasında bir yüzde girin (en fazla 4 ondalık).",
     "periodRequired": "Ayı seçin.",
     "tooLong": "Çok uzun."
+  },
+  "statement": {
+    "from": "Başlangıç",
+    "fromHint": "Boş = başından beri.",
+    "to": "Bitiş",
+    "toHint": "Boş = bugün.",
+    "salaryOwed": "Çalışana borçlu maaş",
+    "advanceOwed": "Çalışanın avans borcu",
+    "opening": "Dönem başında: maaş {{salary}} · avans {{advance}}",
+    "totals": {
+      "netSalary": "Net maaş",
+      "salaryPaid": "Ödenen maaş",
+      "advancesGiven": "Verilen avanslar",
+      "advancesRecovered": "Geri alınan avanslar"
+    },
+    "types": {
+      "payslip": "Bordro",
+      "advance": "Avans",
+      "voucher": "Ödeme fişi"
+    },
+    "payslipOf": "Bordro — {{month}}",
+    "salary": "Maaş",
+    "advance": "Avans",
+    "balanceShort": "Bakiye",
+    "showBreakdown": "Bordroyu göster",
+    "hideBreakdown": "Bordroyu gizle",
+    "slip": {
+      "net": "Net ödeme",
+      "gross": "Brüt ödeme",
+      "attendanceDeduction": "Devam kesintisi",
+      "penalty": "Ceza",
+      "socialSecurity": "SGK (çalışan payı)",
+      "advanceInstallment": "Avans taksiti"
+    },
+    "empty": "Bu dönemde hareket yok",
+    "emptyHint": "Onaylanan bordrolar ve ödenen avanslar burada görünür.",
+    "linesLabel": "Hareketler",
+    "error": "Ekstre yüklenemedi",
+    "retry": "Tekrar dene",
+    "mine": {
+      "salaryOwed": "Size borçlu olunan maaş",
+      "advanceOwed": "Kalan avans borcunuz"
+    }
   }
 }

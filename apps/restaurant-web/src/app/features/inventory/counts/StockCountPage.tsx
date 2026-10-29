@@ -4,19 +4,23 @@ import {
 } from "react";
 
 import {
+  Check,
   CircleCheck,
   CircleX,
   ClipboardCheck,
   ClipboardList,
   Equal,
+  Hourglass,
   ListChecks,
   PackagePlus,
   Save,
   Search,
+  Send,
   Snowflake,
   TrendingDown,
   TrendingUp,
   Undo2,
+  X,
 } from "lucide-react";
 
 import {
@@ -40,6 +44,7 @@ import {
 import {
   Button,
   ChoiceChip,
+  ConfirmDialog,
   InfoBanner,
   Input,
   StatTile,
@@ -97,14 +102,15 @@ import {
   buildCountPatch,
   COUNT_LINE_FILTERS,
   countActions,
+  type CountEdits,
+  type CountLineFilter,
   countStats,
   effectiveCounted,
   filterCountLines,
   groupCountLines,
   lineVariance,
+  notCountedFromError,
   varianceTone,
-  type CountEdits,
-  type CountLineFilter,
 } from "./count-logic";
 
 import {
@@ -116,6 +122,27 @@ import type {
   Count,
   CountLine,
 } from "./counts.types";
+
+import {
+  useIsMyTurn,
+  useSubmitForApproval,
+} from "../../approvals/approvals.queries";
+
+import {
+  currentStep,
+} from "../../approvals/approvals-logic";
+
+import {
+  DecisionDialog,
+} from "../../approvals/components/DecisionDialog";
+
+import type {
+  Decision,
+} from "../../approvals/approvals.api";
+
+import {
+  ApprovalPath,
+} from "../../approvals/components/ApprovalPath";
 
 /*
  * ==========================================
@@ -196,11 +223,27 @@ export function StockCountPage() {
       useCan(INV.countCreate),
   };
 
+  const myTurn =
+    useIsMyTurn(
+      "inv_stock_count",
+      count?.status === "pending_approval" ? count.id : null,
+    );
+
+  const [
+    deciding,
+    setDeciding,
+  ] =
+    useState<Decision | "submit" | null>(null);
+
   const actions =
     count
       ? countActions(
           count.status,
           can,
+          {
+            mode: count.approval?.mode ?? null,
+            myTurn,
+          },
         )
       : null;
 
@@ -401,6 +444,52 @@ export function StockCountPage() {
           actions:
             count && actions ? (
               <div className="flex flex-wrap gap-2">
+                {actions.decide && (
+                  <>
+                    <Button
+                      onClick={() =>
+                        setDeciding("approve")
+                      }
+                    >
+                      <Check
+                        aria-hidden="true"
+                        className="size-4"
+                      />
+                      {t("counts.actions.approveLevel")}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() =>
+                        setDeciding("reject")
+                      }
+                    >
+                      <X
+                        aria-hidden="true"
+                        className="size-4"
+                      />
+                      {t("counts.actions.reject")}
+                    </Button>
+                  </>
+                )}
+                {actions.submit && (
+                  <Button
+                    disabled={dirty}
+                    title={
+                      dirty
+                        ? t("counts.sheet.saveFirst")
+                        : undefined
+                    }
+                    onClick={() =>
+                      setDeciding("submit")
+                    }
+                  >
+                    <Send
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("counts.actions.submit.button")}
+                  </Button>
+                )}
                 {actions.approve && (
                   <Button
                     disabled={dirty}
@@ -461,6 +550,10 @@ export function StockCountPage() {
                     lines.length,
                   content: (
                     <div className="space-y-5">
+                      {count.approval?.mode === "policy" && (
+                        <ApprovalPath approval={count.approval} />
+                      )}
+
                       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                         <StatTile
                           icon={<ClipboardList />}
@@ -759,6 +852,35 @@ export function StockCountPage() {
         )}
 
       {count &&
+        (deciding === "approve" ||
+          deciding === "reject") && (
+          <DecisionDialog
+            key={deciding}
+            documentType="inv_stock_count"
+            documentId={count.id}
+            documentNumber={count.number}
+            decision={deciding}
+            onOpenChange={(next) => {
+              if (!next) {
+                setDeciding(null);
+              }
+            }}
+          />
+        )}
+
+      {count &&
+        deciding === "submit" && (
+          <SubmitCountDialog
+            count={count}
+            onOpenChange={(next) => {
+              if (!next) {
+                setDeciding(null);
+              }
+            }}
+          />
+        )}
+
+      {count &&
         dialog === "add" && (
           <AddCountLineSheet
             count={count}
@@ -770,6 +892,82 @@ export function StockCountPage() {
           />
         )}
     </>
+  );
+}
+
+/*
+ * Send for approval (APR §4): every line must
+ * be counted (COUNT_LINES_NOT_COUNTED); the
+ * warehouse stays frozen until it's posted or
+ * cancelled.
+ */
+function SubmitCountDialog({
+  count,
+  onOpenChange,
+}: {
+  count: Count;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  const {
+    t: tErrors,
+  } =
+    useTranslation(
+      "errors",
+    );
+
+  const submit =
+    useSubmitForApproval(
+      "inv_stock_count",
+      count.id,
+    );
+
+  const missing =
+    count.linesTotal - count.linesCounted;
+
+  return (
+    <ConfirmDialog
+      open
+      onOpenChange={onOpenChange}
+      title={t("counts.actions.submit.title", { number: isolate(count.number) })}
+      description={t("counts.actions.submit.description")}
+      cancelLabel={t("common.cancel")}
+      confirmLabel={t("counts.actions.submit.confirm")}
+      confirmLoadingLabel={t("common.saving")}
+      confirmDisabled={missing > 0}
+      onConfirm={async () => {
+        await submit.mutateAsync();
+        toast.success(t("counts.actions.submit.success", { number: isolate(count.number) }));
+      }}
+      onConfirmError={(error) => {
+        const lines =
+          notCountedFromError(error);
+
+        if (lines) {
+          toast.error(t("counts.actions.approve.notCounted", { count: lines }));
+
+          return;
+        }
+
+        const mapped =
+          mapServerError(error);
+
+        toast.error(tErrors(mapped.alert?.messageKey ?? "server.GENERIC", mapped.alert?.values));
+      }}
+    >
+      {missing > 0 && (
+        <InfoBanner
+          tone="warning"
+          title={t("counts.actions.approve.notCounted", { count: missing })}
+        />
+      )}
+    </ConfirmDialog>
   );
 }
 
@@ -786,6 +984,41 @@ function StatusNotice({
     useTranslation(
       "restaurant/inventory",
     );
+
+  if (count.status === "open" && count.rejectionReason) {
+    return (
+      <InfoBanner
+        tone="danger"
+        icon={<Undo2 />}
+        title={t("counts.sheet.rejectedTitle")}
+        description={t("counts.sheet.rejectedDescription", {
+          reason: count.rejectionReason,
+        })}
+      />
+    );
+  }
+
+  if (count.status === "pending_approval") {
+    const step =
+      currentStep(count.approval);
+
+    return (
+      <InfoBanner
+        tone="warning"
+        icon={<Hourglass />}
+        title={t("counts.sheet.pendingTitle")}
+        description={
+          step
+            ? t("counts.sheet.pendingStep", {
+                n: step.levelNo,
+                total: step.totalLevels,
+                name: step.name ?? "—",
+              })
+            : undefined
+        }
+      />
+    );
+  }
 
   if (count.status === "open" && count.frozeWarehouse) {
     return (

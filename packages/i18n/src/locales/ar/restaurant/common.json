@@ -27,7 +27,9 @@
       "hr": "الموظفون",
       "accounting": "المحاسبة",
       "purchasing": "المشتريات",
-      "attendance": "الحضور"
+      "attendance": "الحضور",
+      "tax": "الضريبة",
+      "delivery": "التوصيل"
     },
     "roleDetail": "الدور",
     "warehouseDetail": "المستودع",
@@ -101,7 +103,22 @@
     "announcements": "الإعلانات",
     "notificationSettings": "إعدادات الإشعارات",
     "supplyLinks": "روابط التوريد",
-    "menuBranding": "هوية المينو"
+    "menuBranding": "هوية المينو",
+    "approvalSettings": "الموافقات",
+    "approvalInbox": "بانتظار توقيعي",
+    "taxSetup": "إعدادات الضريبة",
+    "taxBranchRates": "نسب فرعي",
+    "taxOverrides": "فروع بنسب خاصة",
+    "taxExemptions": "الفواتير المعفاة",
+    "taxPreview": "معاينة الضريبة",
+    "taxAudit": "سجل تغييرات الضريبة",
+    "taxCalculationLog": "سجل الحسابات",
+    "exchangeRates": "أسعار الصرف",
+    "deliveryDrivers": "السائقون",
+    "deliveryZones": "مناطق التوصيل",
+    "deliveryProviders": "شركات التوصيل",
+    "deliveryProvider": "شركة توصيل",
+    "deliveryPriceList": "قائمة أسعار"
   },
   "shell": {
     "online": "متصل",
@@ -163,7 +180,20 @@
     "announcements": "أرسل رسالة إلى الجميع، أو إلى فروع أو أدوار محددة.",
     "notificationSettings": "مواعيد التذكيرات، وساعة التشغيل اليومية، ومدة الاحتفاظ بالإشعارات.",
     "supplyLinks": "من يرسل لمن: بين المستودعات ومن الموردين.",
-    "menuBranding": "شكل المينو الإلكترونية والمطبوعة: التصميم والألوان والشعار وما تعرضه."
+    "menuBranding": "شكل المينو الإلكترونية والمطبوعة: التصميم والألوان والشعار وما تعرضه.",
+    "approvalSettings": "من يوقّع على السندات والتحويلات والجرد، وبأي ترتيب.",
+    "approvalInbox": "المستندات التي تنتظر توقيعك.",
+    "taxSetup": "المجموعات والنسب والأسعار وضريبة الخدمة وما زال ناقصاً.",
+    "taxBranchRates": "النسب التي يستعملها هذا الفرع ونسبته الخاصة.",
+    "taxOverrides": "الفروع التي لا تستعمل نسبة الفرع الرئيسي وسبب ذلك.",
+    "taxExemptions": "الجهات المعفاة وشهاداتها والموافقات.",
+    "taxPreview": "جرّب فاتورة وشاهد كيف تُحسب الضريبة.",
+    "taxAudit": "كل تغيير على إعداد الضريبة.",
+    "taxCalculationLog": "كل عملية حساب ضريبة كما جرت.",
+    "exchangeRates": "أسعار الفروع التي تعمل بعملة أخرى.",
+    "deliveryDrivers": "السائقون وشفتاتهم وحالتهم.",
+    "deliveryZones": "أين يوصّل كل فرع وبكم.",
+    "deliveryProviders": "المنصات والأساطيل: الشروط والمفاتيح والعمولات والرسوم."
   },
   "home": {
     "greeting": {

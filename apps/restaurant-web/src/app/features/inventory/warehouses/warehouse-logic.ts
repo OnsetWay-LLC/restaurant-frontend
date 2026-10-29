@@ -35,7 +35,26 @@ export function mapWarehouse(dto: WarehouseDto): Warehouse {
     storageKind: dto.storage_kind ?? "general",
     isSystem: Boolean(dto.is_system),
     archivedAt: dto.archived_at ?? null,
+    relocationWarehouseId: dto.relocation_warehouse_id ?? null,
   };
+}
+
+/*
+ * ==========================================
+ * RELOCATION WAREHOUSE (weekly edits v2 §1)
+ * ==========================================
+ *
+ * Where the stock may go when a warehouse is
+ * archived: an open (not archived) warehouse
+ * other than itself. System warehouses (in
+ * transit, scrap) aren't offered — stock
+ * isn't moved into them by hand.
+ */
+export function relocationCandidates(
+  warehouses: readonly Warehouse[],
+  selfId: string | null,
+): Warehouse[] {
+  return warehouses.filter((warehouse) => warehouse.id !== selfId && !warehouse.archivedAt && !warehouse.isSystem);
 }
 
 /*
@@ -121,6 +140,7 @@ export const warehouseFormSchema = z
     type: z.enum(WAREHOUSE_TYPES),
     branchId: z.string(),
     storageKind: z.enum(STORAGE_KINDS),
+    relocationWarehouseId: z.string(),
   })
   .refine((values) => values.type === "parent" || values.branchId !== "", {
     path: ["branchId"],
@@ -134,6 +154,7 @@ export const NEW_WAREHOUSE: WarehouseFormValues = {
   type: "child",
   branchId: "",
   storageKind: "general",
+  relocationWarehouseId: "",
 };
 
 export function toCreateWarehouseRequest(
@@ -142,18 +163,20 @@ export function toCreateWarehouseRequest(
 ): CreateWarehouseRequestDto {
   const name = values.name.trim();
   const storage_kind = values.storageKind;
+  const relocation = values.relocationWarehouseId ? { relocation_warehouse_id: values.relocationWarehouseId } : {};
 
   return values.type === "parent"
-    ? { code, name, warehouse_type: "parent", storage_kind }
-    : { code, name, warehouse_type: "child", branch_id: values.branchId, storage_kind };
+    ? { code, name, warehouse_type: "parent", storage_kind, ...relocation }
+    : { code, name, warehouse_type: "child", branch_id: values.branchId, storage_kind, ...relocation };
 }
 
 /*
- * Only what changed (name, storage kind).
+ * Only what changed (name, storage kind,
+ * relocation warehouse).
  */
 export function buildWarehousePatch(
-  warehouse: Pick<Warehouse, "name"> & Partial<Pick<Warehouse, "storageKind">>,
-  values: Pick<WarehouseFormValues, "name"> & Partial<Pick<WarehouseFormValues, "storageKind">>,
+  warehouse: Pick<Warehouse, "name"> & Partial<Pick<Warehouse, "storageKind" | "relocationWarehouseId">>,
+  values: Pick<WarehouseFormValues, "name"> & Partial<Pick<WarehouseFormValues, "storageKind" | "relocationWarehouseId">>,
 ): UpdateWarehouseRequestDto {
   const patch: UpdateWarehouseRequestDto = {};
   const name = values.name.trim();
@@ -167,6 +190,13 @@ export function buildWarehousePatch(
     values.storageKind !== pickableStorageKind(warehouse.storageKind)
   ) {
     patch.storage_kind = values.storageKind;
+  }
+
+  if (
+    values.relocationWarehouseId !== undefined &&
+    (values.relocationWarehouseId || null) !== (warehouse.relocationWarehouseId ?? null)
+  ) {
+    patch.relocation_warehouse_id = values.relocationWarehouseId || null;
   }
 
   return patch;

@@ -211,6 +211,10 @@
       "employee_advances": {
         "title": "Anticipos a empleados",
         "description": "Dinero adelantado a empleados que aún no se ha devuelto."
+      },
+      "fx_gain_loss": {
+        "title": "Diferencias de cambio",
+        "description": "Diferencias reales entre monedas, p. ej. un traspaso entre sucursales en dos monedas."
       }
     }
   },
@@ -474,5 +478,108 @@
       "credit": "Haber"
     },
     "totals": "Totales"
+  },
+  "fx": {
+    "title": "Tipos de cambio",
+    "description": "La contabilidad se lleva en {{base}}. Los asientos de sucursales en otra moneda se convierten al tipo de cambio de su día.",
+    "autoOff": "La obtención automática está desactivada: los tipos se introducen a mano",
+    "staleLimit_one": "se usa un tipo anterior hasta 1 día",
+    "staleLimit_other": "se usa un tipo anterior hasta {{count}} días",
+    "lastFetch": "última obtención {{at}}",
+    "staleEntries_one": "1 asiento se convirtió a un tipo anterior",
+    "staleEntries_other": "{{count}} asientos se convirtieron a un tipo anterior",
+    "showStaleEntries": "Mostrarlos",
+    "noForeign": "Todas las sucursales usan {{base}}",
+    "noForeignHint": "Los tipos de cambio solo son necesarios cuando una sucursal trabaja en otra moneda.",
+    "badges": {
+      "foreign": "Moneda extranjera",
+      "stale": "Tipo anterior"
+    },
+    "filter": {
+      "label": "Moneda",
+      "all": "Todos los asientos",
+      "foreign": "Moneda extranjera",
+      "stale": "A un tipo anterior"
+    },
+    "source": {
+      "api": "Obtenido",
+      "manual": "Introducido a mano"
+    },
+    "card": {
+      "upToDate": "Tipo de hoy",
+      "staleToday": "Sin tipo hoy",
+      "blocked": "Asientos detenidos",
+      "noRate": "Aún sin tipo",
+      "blockedHint": "Los asientos en {{currency}} se rechazan hasta que se introduzca un tipo reciente.",
+      "enterRate": "Introducir un tipo"
+    },
+    "fetch": {
+      "now": "Obtener ahora",
+      "running": "Obteniendo…",
+      "done_one": "1 tipo guardado.",
+      "done_other": "{{count}} tipos guardados.",
+      "keptManual": "Se mantuvo el tipo manual para: {{list}}.",
+      "missing": "No encontrado: {{list}}.",
+      "failedTitle": "La última obtención desde {{provider}} falló"
+    },
+    "form": {
+      "open": "Introducir un tipo",
+      "title": "Introducir un tipo",
+      "description": "Sustituye al tipo obtenido para ese día. Los tipos ya usados en asientos no cambian.",
+      "currency": "Moneda",
+      "pickCurrency": "Elija una moneda",
+      "direction": "Cómo lo cotiza",
+      "directionHint": "Escríbalo como suele verlo; el sentido inverso se calcula.",
+      "rate": "Tipo",
+      "date": "Para el día",
+      "dateHint": "Hoy o un día anterior.",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "cancel": "Cancelar",
+      "saved": "Tipo de {{currency}} guardado.",
+      "errors": {
+        "currencyRequired": "Elija la moneda.",
+        "rateRequired": "Introduzca el tipo.",
+        "ratePositive": "Un número mayor que 0, hasta 8 decimales.",
+        "dateRequired": "Elija el día.",
+        "dateFuture": "El día no puede ser futuro."
+      }
+    },
+    "settings": {
+      "open": "Configuración",
+      "title": "Configuración de tipos de cambio",
+      "description": "Cómo se mantienen actualizados los tipos y qué antigüedad puede tener un tipo.",
+      "autoFetch": "Obtener tipos automáticamente",
+      "autoFetchHint": "Desde {{provider}}, al inicio de cada día y luego periódicamente.",
+      "interval": "Cada (horas)",
+      "intervalHint": "De 1 a 24.",
+      "staleDays": "Usar un tipo anterior hasta (días)",
+      "staleDaysHint": "Si no hay tipo para el día, se usa el último, hasta este número de días. Después, los asientos se detienen.",
+      "saved": "Configuración guardada.",
+      "errors": {
+        "interval": "Un número entero de 1 a 24.",
+        "staleDays": "Un número entero, 0 o más."
+      }
+    },
+    "history": {
+      "title": "Todos los tipos",
+      "date": "Día",
+      "rate": "Tipo",
+      "source": "Origen",
+      "by": "Introducido por",
+      "automatic": "Automático",
+      "actions": "Acciones",
+      "allCurrencies": "Todas las monedas",
+      "allSources": "Todos los orígenes",
+      "empty": "Sin tipos",
+      "emptyHint": "Obtenga ahora o introduzca un tipo.",
+      "delete": "Eliminar el tipo del {{date}}",
+      "deleteTitle": "¿Eliminar el tipo del {{date}}?",
+      "deleteDescription": "Solo se puede eliminar un tipo que ningún asiento haya usado.",
+      "deleteConfirm": "Eliminar",
+      "deleted": "Tipo eliminado."
+    },
+    "autoOn_one": "Se obtienen automáticamente cada {{count}} h de {{provider}}",
+    "autoOn_other": "Se obtienen automáticamente cada {{count}} h de {{provider}}"
   }
 }

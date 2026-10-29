@@ -42,6 +42,10 @@ import {
 } from "../../../lib/use-list-url-state";
 
 import {
+  FxEntryBadges,
+} from "../fx/fx-ui";
+
+import {
   ListPageTemplate,
 } from "../../../templates/ListPageTemplate";
 
@@ -115,6 +119,7 @@ export function JournalEntriesPage() {
       "from",
       "to",
       "account",
+      "fx",
     ]);
 
   const canCreate =
@@ -145,6 +150,11 @@ export function JournalEntriesPage() {
       accountId:
         list.filters.account,
       search: list.search,
+      // ACC-FX §3: entries from another currency / at an older rate
+      hasFx:
+        list.filters.fx === "foreign" ? true : undefined,
+      fxStale:
+        list.filters.fx === "stale" ? true : undefined,
     });
 
   const waiting =
@@ -187,7 +197,13 @@ export function JournalEntriesPage() {
           id: "number",
           header: t("entries.columns.number"),
           cell: ({ row }) => (
-            <EntryLink entry={row.original} />
+            <span className="flex flex-wrap items-center gap-1.5">
+              <EntryLink entry={row.original} />
+              <FxEntryBadges
+                hasFx={row.original.hasFx}
+                isStale={row.original.fxIsStale}
+              />
+            </span>
           ),
         },
         {
@@ -272,7 +288,8 @@ export function JournalEntriesPage() {
     Boolean(list.search) ||
     Boolean(list.filters.from) ||
     Boolean(list.filters.to) ||
-    Boolean(list.filters.account);
+    Boolean(list.filters.account) ||
+    Boolean(list.filters.fx);
 
   return (
     <>
@@ -344,7 +361,31 @@ export function JournalEntriesPage() {
           </div>
         }
         summary={
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+            <FormField
+              id="entries-fx"
+              label={t("fx.filter.label")}
+              className="gap-1"
+            >
+              <Select
+                aria-label={t("fx.filter.label")}
+                dir={i18n.dir()}
+                value={list.filters.fx ?? "all"}
+                onValueChange={(value) =>
+                  list.setFilter(
+                    "fx",
+                    value === "all"
+                      ? null
+                      : value,
+                  )
+                }
+                options={[
+                  { value: "all", label: t("fx.filter.all") },
+                  { value: "foreign", label: t("fx.filter.foreign") },
+                  { value: "stale", label: t("fx.filter.stale") },
+                ]}
+              />
+            </FormField>
             <FormField
               id="entries-type"
               label={t("entries.filters.type")}
@@ -532,7 +573,13 @@ export function JournalEntriesPage() {
                   className="space-y-1.5 px-4 py-3"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <EntryLink entry={entry} />
+                    <span className="flex flex-wrap items-center gap-1.5">
+                      <EntryLink entry={entry} />
+                      <FxEntryBadges
+                        hasFx={entry.hasFx}
+                        isStale={entry.fxIsStale}
+                      />
+                    </span>
                     <EntryStatusBadge
                       status={entry.status}
                     />

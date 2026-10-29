@@ -16,7 +16,9 @@
     "HRM": "Funcionários (RH)",
     "MNU": "Menu",
     "TEST": "Teste do sistema",
-    "NTF": "Notificações"
+    "NTF": "Notificações",
+    "TAX": "Impostos",
+    "DLV": "Entregas"
   },
   "resources": {
     "org.restaurant": "Perfil do restaurante",
@@ -116,7 +118,22 @@
     "test": "Permissão de teste",
     "ntf.settings": "Configurações de notificações",
     "ntf.announcement": "Comunicados",
-    "mnu.branding": "Identidade do menu"
+    "mnu.branding": "Identidade do menu",
+    "tax.config": "Configurações de impostos",
+    "tax.branch_rate": "Alíquota fiscal da filial",
+    "tax.compute": "Cálculo de impostos",
+    "tax.calculation_log": "Registro de cálculos de impostos",
+    "tax.exemption": "Isenções fiscais",
+    "org.fx_rate": "Taxas de câmbio",
+    "delivery.zone": "Áreas de entrega",
+    "delivery.driver": "Entregadores",
+    "delivery.driver.shift": "Turnos dos entregadores",
+    "delivery.provider": "Empresas de entrega",
+    "delivery.provider.credentials": "Chaves das empresas de entrega",
+    "delivery.commission": "Comissões de entrega",
+    "delivery.fee_policy": "Quem paga as taxas de entrega",
+    "delivery.price_list": "Tabelas de preços das plataformas",
+    "delivery.menu_mapping": "Correspondência de itens com plataformas"
   },
   "resourceHints": {
     "sec.scope": "Quem tem que função, e onde",
@@ -178,7 +195,11 @@
     "configure_tax": "Imposto",
     "suspend": "Parar a venda (86)",
     "override_branch": "Por filial",
-    "read": "Ler"
+    "read": "Ler",
+    "preview": "Pré-visualizar",
+    "request": "Solicitar",
+    "override": "Substituir",
+    "publish": "Publicar"
   },
   "apps": {
     "restaurant": {

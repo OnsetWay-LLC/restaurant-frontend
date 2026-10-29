@@ -63,11 +63,16 @@ import type {
  * can't be deleted.
  */
 const BLOCKER_LINK: Readonly<Record<string, string>> = {
-  stock: "/inventory/balances",
-  stockQty: "/inventory/balances",
   openTransfers: "/inventory/transfers",
   openCount: "/inventory/counts",
 };
+
+/*
+ * Stock left inside: pick where it goes
+ * (weekly edits v2 §1) instead of emptying
+ * the warehouse by hand.
+ */
+const STOCK_BLOCKERS = new Set(["stock", "stockQty"]);
 
 /*
  * ==========================================
@@ -152,6 +157,30 @@ export function useWarehouseActions(
 
   const blockerLink =
     (blocker: DeleteBlockerInfo) => {
+      if (
+        STOCK_BLOCKERS.has(blocker.key) &&
+        deleting &&
+        canUpdate
+      ) {
+        const target =
+          deleting;
+
+        return (
+          <button
+            type="button"
+            className="type-caption font-semibold text-brand-primary hover:underline"
+            onClick={() => {
+              setDeleting(null);
+              setEditing(target);
+            }}
+          >
+            {t(
+              "warehouses.remove.fix.pickRelocation",
+            )}
+          </button>
+        );
+      }
+
       const to =
         BLOCKER_LINK[blocker.key];
 
@@ -289,7 +318,22 @@ export function useWarehouseActions(
             }
           }}
           name={deleting.name}
-          description={t("warehouses.remove.description")}
+          description={
+            deleting.relocationWarehouseId
+              ? t(
+                  "warehouses.remove.relocates",
+                  {
+                    name:
+                      warehouses.find(
+                        (item) =>
+                          item.id ===
+                          deleting.relocationWarehouseId,
+                      )?.name ??
+                      "—",
+                  },
+                )
+              : t("warehouses.remove.description")
+          }
           request={() =>
             removeWarehouse.mutateAsync(
               deleting.id,

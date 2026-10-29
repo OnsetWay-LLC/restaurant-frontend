@@ -60,6 +60,10 @@ import {
 
 const PAGE_SIZE = 50;
 
+import {
+  FxLineNote,
+} from "../fx/fx-ui";
+
 /*
  * ==========================================
  * GENERAL LEDGER — /accounting/general-ledger
@@ -490,10 +494,18 @@ export function GeneralLedgerPage() {
                           <Amount
                             value={row.debit}
                           />
+                          <FxLineNote
+                            fx={row.fx}
+                            side="debit"
+                          />
                         </td>
                         <td className="px-4 py-3 text-end">
                           <Amount
                             value={row.credit}
+                          />
+                          <FxLineNote
+                            fx={row.fx}
+                            side="credit"
                           />
                         </td>
                         <td className="px-4 py-3 text-end">

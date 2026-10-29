@@ -80,6 +80,8 @@ export const MAPPING_KEYS = [
   "social_security_payable",
   "salaries_payable",
   "employee_advances",
+  // ACC-FX §3: currency differences
+  "fx_gain_loss",
 ] as const;
 
 export type MappingKey = (typeof MAPPING_KEYS)[number];
@@ -245,6 +247,28 @@ export interface EntryLineDto {
   debit: string;
   credit: string;
   description: string | null;
+  /*
+   * ACC-FX §3: a line from a branch in
+   * another currency keeps what it was and
+   * at what rate (debit / credit are always
+   * in the restaurant's currency). null = in
+   * the restaurant's currency.
+   */
+  currency_code?: string | null;
+  original_debit?: string | null;
+  original_credit?: string | null;
+  fx_rate?: string | null;
+}
+
+/*
+ * "53.70 SAR × 0.18906665" under the amount.
+ */
+export interface LineFx {
+  currency: string;
+  originalDebit: string;
+  originalCredit: string;
+  rate: string;
+  isStale: boolean;
 }
 
 export interface EntryLine {
@@ -258,6 +282,11 @@ export interface EntryLine {
   debit: string;
   credit: string;
   description: string | null;
+  /*
+   * ACC-FX §3: null = in the restaurant's
+   * currency.
+   */
+  fx: LineFx | null;
 }
 
 export interface JournalEntryDto {
@@ -285,6 +314,10 @@ export interface JournalEntryDto {
   reversal_reason: string | null;
   reverses_entry_number?: string | null;
   reversed_by_entry_number?: string | null;
+  // ACC-FX §3
+  has_fx?: boolean;
+  fx_is_stale?: boolean;
+  currency_code?: string | null;
   lines?: EntryLineDto[];
 }
 
@@ -313,6 +346,14 @@ export interface JournalEntry {
   reversalReason: string | null;
 
   /*
+   * ACC-FX §3: some lines came from another
+   * currency; at an older rate (no rate for
+   * that day).
+   */
+  hasFx: boolean;
+  fxIsStale: boolean;
+
+  /*
    * Details only (not in the list).
    */
   lines: EntryLine[];
@@ -328,6 +369,8 @@ export interface EntryListParams {
   accountId?: string;
   branchId?: string;
   search?: string;
+  hasFx?: boolean;
+  fxStale?: boolean;
 }
 
 export interface EntryLineRequestDto {
@@ -373,6 +416,12 @@ export interface LedgerRowDto {
   debit: string;
   credit: string;
   running_balance: string;
+  // ACC-FX §3
+  currency_code?: string | null;
+  original_debit?: string | null;
+  original_credit?: string | null;
+  fx_rate?: string | null;
+  fx_is_stale?: boolean;
 }
 
 export interface LedgerDto {
@@ -403,6 +452,7 @@ export interface LedgerRow {
   debit: string;
   credit: string;
   runningBalance: string;
+  fx: LineFx | null;
 }
 
 export interface Ledger {

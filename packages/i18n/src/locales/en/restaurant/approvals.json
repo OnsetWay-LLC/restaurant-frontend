@@ -1,0 +1,159 @@
+{
+  "documents": {
+    "inv_voucher": "Vouchers (in & out)",
+    "trf_transfer": "Transfers",
+    "inv_stock_count": "Stock counts",
+    "one": {
+      "inv_voucher": "Voucher",
+      "trf_transfer": "Transfer",
+      "inv_stock_count": "Count"
+    }
+  },
+  "direction": {
+    "in": "In",
+    "out": "Out"
+  },
+  "roleFallback": "Role",
+  "path": {
+    "title": "Signatures",
+    "description": "Each level signs in order; the last signature puts it into effect.",
+    "round": "Round {{n}}: the signatures started again after a rejection.",
+    "roundN": "Round {{n}}",
+    "earlier": "Earlier rounds",
+    "levelN": "Level {{n}}",
+    "levelOf": "Level {{n}} of {{total}}",
+    "now": "Waiting now",
+    "whoSigns": "Signs: {{who}}",
+    "approved": "Approved by {{name}}",
+    "rejected": "Rejected by {{name}}",
+    "asRole": "as {{role}}",
+    "byName": "named on the level",
+    "byPermission": "by permission",
+    "mode": {
+      "none": {
+        "title": "No approval needed",
+        "description": "It takes effect as soon as it's done."
+      },
+      "permission": {
+        "title": "Approved by permission",
+        "description": "Anyone with the approve permission can approve it; there are no approval levels."
+      },
+      "policy": {
+        "title": "Approval in levels",
+        "description": "Each level signs in order."
+      }
+    }
+  },
+  "decide": {
+    "approve": {
+      "button": "Approve",
+      "title": "Approve {{number}}?",
+      "confirm": "Approve",
+      "success": "Your signature on {{number}} is saved.",
+      "description": {
+        "inv_voucher": "If yours is the last level, the voucher is posted and the stock moves now.",
+        "trf_transfer": "If yours is the last level, the transfer is approved and can be issued.",
+        "inv_stock_count": "If yours is the last level, the count is posted and its differences become adjustments."
+      }
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject {{number}}?",
+      "confirm": "Reject",
+      "success": "{{number}} rejected.",
+      "description": {
+        "inv_voucher": "The voucher goes back to draft with your reason. When it's sent again, the signatures start over.",
+        "trf_transfer": "The transfer is rejected and the requester sees your reason.",
+        "inv_stock_count": "The count opens again for counting with your reason. When it's sent again, the signatures start over."
+      }
+    },
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "note": "Note",
+    "noteHint": "Optional — shown with your signature.",
+    "reason": "Reason",
+    "reasonHint": "Required, 3–500 characters. Whoever sent it will see it.",
+    "namedPeople_one": "{{count}} named person",
+    "namedPeople_other": "{{count}} named people",
+    "notApprover": "You're not one of the signers of “{{level}}”. Who can sign: {{who}}."
+  },
+  "settings": {
+    "title": "Approval settings",
+    "description": "Choose who must sign vouchers, transfers and stock counts before they take effect.",
+    "error": "Couldn't load the approval settings.",
+    "retry": "Try again",
+    "edit": "Edit",
+    "set": "Set up",
+    "remove": "Remove",
+    "removeTitle": "Remove the setting for {{name}}?",
+    "removeDescription": "These documents go back to the usual way: anyone with the approve permission approves them. Documents already waiting keep their signatures.",
+    "removed": "Setting for {{name}} removed.",
+    "saved": "Setting for {{name}} saved.",
+    "save": "Save setting",
+    "sheetDescription": "Who signs, and in what order.",
+    "modeLabel": "Approval",
+    "levelsTitle": "Approval in levels",
+    "levelsHint": "1 to 5 levels in order; anyone listed on a level can sign it.",
+    "noneTitle": "No approval",
+    "noneHint": {
+      "inv_voucher": "Vouchers are posted at once.",
+      "trf_transfer": "Transfers are approved as soon as they're submitted.",
+      "inv_stock_count": "Counts are approved directly."
+    },
+    "levelN": "Level {{n}}",
+    "afterPrevious": "after the one before",
+    "removeLevel": "Remove level {{n}}",
+    "levelName": "Level name",
+    "levelNamePlaceholder": "e.g. Branch manager",
+    "whoSigns": "Who signs",
+    "whoSignsHint": "Pick roles, people, or both. Any one of them can sign.",
+    "rolesOf": "Roles for level {{n}}",
+    "people": "People by name",
+    "peopleHint": "Optional, on top of the roles.",
+    "addPerson": "Add a person…",
+    "noPeople": "No matching people",
+    "removePerson": "Remove {{name}}",
+    "addLevel": "Add level",
+    "maxLevels": "Up to {{max}} levels.",
+    "notes": "Notes",
+    "optional": "optional",
+    "appliesToWaiting": "A change applies to documents already waiting too: their current level is read from the new setting.",
+    "state": {
+      "levels_one": "{{count}} level",
+      "levels_other": "{{count}} levels",
+      "none": "No approval",
+      "noneHint": "Takes effect at once.",
+      "permission": "By permission",
+      "permissionHint": "Not set: anyone with the approve permission approves."
+    },
+    "forType": "Voucher type: {{type}}",
+    "addType": "Add",
+    "addTypeTitle": "A setting for one voucher type",
+    "addTypeHint": "Replaces the general voucher setting for that type only.",
+    "pickType": "Choose a voucher type",
+    "voucherHint": "Applies to every voucher type that has no setting of its own.",
+    "hint": {
+      "inv_voucher": "In and out vouchers.",
+      "trf_transfer": "Requests to move stock between warehouses.",
+      "inv_stock_count": "Full and spot counts, before their differences are posted."
+    },
+    "signingNote": "Signing is one click on “Approve” — no PIN or password. Nobody signs a document they made, or two levels of the same round.",
+    "errors": {
+      "levelNameRequired": "Give the level a name.",
+      "tooLong": "Too long.",
+      "tooManyLevels": "Up to 5 levels.",
+      "levelsRequired": "Add at least one level.",
+      "levelEmpty": "Pick at least one role or person for this level."
+    }
+  },
+  "inbox": {
+    "title": "Waiting for my signature",
+    "description": "Vouchers, transfers and counts whose current level you can sign.",
+    "error": "Couldn't load the documents waiting for you.",
+    "empty": "Nothing is waiting for you",
+    "emptyHint": "When a document reaches a level you sign, it shows up here.",
+    "step": "Level {{n}} of {{total}}",
+    "madeBy": "Made by {{name}}",
+    "sentBy": "sent by {{name}}"
+  }
+}

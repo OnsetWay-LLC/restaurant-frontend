@@ -6,9 +6,10 @@ import {
   CalendarDays,
   Fingerprint,
   HandCoins,
-  ReceiptText,
   House,
   Inbox,
+  ReceiptText,
+  ScrollText,
   ShieldCheck,
 } from "lucide-react";
 
@@ -28,5 +29,6 @@ export const SECTION_ICON: Record<AccountSectionKey, ReactNode> = {
   requests: <Inbox />,
   advances: <HandCoins />,
   payslips: <ReceiptText />,
+  statement: <ScrollText />,
   security: <ShieldCheck />,
 };

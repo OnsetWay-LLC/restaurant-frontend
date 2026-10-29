@@ -26,6 +26,7 @@ import type {
   JournalEntryDto,
   Ledger,
   LedgerDto,
+  LineFx,
   Mapping,
   MappingDto,
   Period,
@@ -144,6 +145,27 @@ export function mapPeriodYear(dto: PeriodYearDto): PeriodYear {
   };
 }
 
+/*
+ * ACC-FX §3: a line in another currency →
+ * what it was, in what, at what rate.
+ */
+export function mapLineFx(
+  dto: { currency_code?: string | null; original_debit?: string | null; original_credit?: string | null; fx_rate?: string | null },
+  isStale: boolean,
+): LineFx | null {
+  if (!dto.currency_code || !dto.fx_rate) {
+    return null;
+  }
+
+  return {
+    currency: dto.currency_code,
+    originalDebit: dto.original_debit ?? "0",
+    originalCredit: dto.original_credit ?? "0",
+    rate: dto.fx_rate,
+    isStale,
+  };
+}
+
 function mapLine(dto: NonNullable<JournalEntryDto["lines"]>[number]): EntryLine {
   return {
     id: dto.id,
@@ -156,6 +178,7 @@ function mapLine(dto: NonNullable<JournalEntryDto["lines"]>[number]): EntryLine 
     debit: dto.debit,
     credit: dto.credit,
     description: dto.description ?? null,
+    fx: mapLineFx(dto, false),
   };
 }
 
@@ -183,6 +206,8 @@ export function mapEntry(dto: JournalEntryDto): JournalEntry {
     postedAt: dto.posted_at ?? null,
     reversedAt: dto.reversed_at ?? null,
     reversalReason: dto.reversal_reason ?? null,
+    hasFx: Boolean(dto.has_fx),
+    fxIsStale: Boolean(dto.fx_is_stale),
     lines: (dto.lines ?? []).map(mapLine).sort((a, b) => a.lineNo - b.lineNo),
   };
 }
@@ -211,6 +236,7 @@ export function mapLedger(dto: LedgerDto): Ledger {
       debit: row.debit,
       credit: row.credit,
       runningBalance: row.running_balance,
+      fx: mapLineFx(row, Boolean(row.fx_is_stale)),
     })),
   };
 }

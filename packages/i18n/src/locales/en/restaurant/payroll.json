@@ -372,5 +372,48 @@
     "rateRange": "Enter a percentage from 0 to 100 (up to 4 decimals).",
     "periodRequired": "Choose the month.",
     "tooLong": "Too long."
+  },
+  "statement": {
+    "from": "From",
+    "fromHint": "Empty = since the start.",
+    "to": "To",
+    "toHint": "Empty = today.",
+    "salaryOwed": "Salary owed to the employee",
+    "advanceOwed": "Advance owed by the employee",
+    "opening": "At the start of the period: salary owed {{salary}} · advance owed {{advance}}",
+    "totals": {
+      "netSalary": "Net salary",
+      "salaryPaid": "Salary paid",
+      "advancesGiven": "Advances given",
+      "advancesRecovered": "Advances recovered"
+    },
+    "types": {
+      "payslip": "Payslip",
+      "advance": "Advance",
+      "voucher": "Payment voucher"
+    },
+    "payslipOf": "Payslip — {{month}}",
+    "salary": "Salary",
+    "advance": "Advance",
+    "balanceShort": "Balance",
+    "showBreakdown": "Show the payslip",
+    "hideBreakdown": "Hide the payslip",
+    "slip": {
+      "net": "Net pay",
+      "gross": "Gross pay",
+      "attendanceDeduction": "Attendance deduction",
+      "penalty": "Penalty",
+      "socialSecurity": "Social security (employee)",
+      "advanceInstallment": "Advance installment"
+    },
+    "empty": "No movements in this period",
+    "emptyHint": "Approved payslips and paid advances show here.",
+    "linesLabel": "Movements",
+    "error": "The statement couldn't load",
+    "retry": "Try again",
+    "mine": {
+      "salaryOwed": "Salary owed to you",
+      "advanceOwed": "Advance you still owe"
+    }
   }
 }

@@ -4,12 +4,15 @@ import {
 
 import {
   BookOpen,
+  Check,
   CircleX,
+  Hourglass,
   ListOrdered,
   Pencil,
   Send,
   TriangleAlert,
   Undo2,
+  X,
 } from "lucide-react";
 
 import {
@@ -94,6 +97,26 @@ import {
   useHeadOfficeCan,
 } from "../../../lib/use-head-office-can";
 
+import {
+  useIsMyTurn,
+} from "../../approvals/approvals.queries";
+
+import {
+  currentStep,
+} from "../../approvals/approvals-logic";
+
+import {
+  ApprovalPath,
+} from "../../approvals/components/ApprovalPath";
+
+import {
+  DecisionDialog,
+} from "../../approvals/components/DecisionDialog";
+
+import type {
+  Decision,
+} from "../../approvals/approvals.api";
+
 /*
  * ==========================================
  * VOUCHER — /inventory/vouchers/:id
@@ -177,11 +200,27 @@ export function VoucherDetailPage() {
       toApiError(query.error)
         .status === 404);
 
+  const myTurn =
+    useIsMyTurn(
+      "inv_voucher",
+      voucher?.status === "pending_approval" ? voucher.id : null,
+    );
+
+  const [
+    deciding,
+    setDeciding,
+  ] =
+    useState<Decision | null>(null);
+
   const actions =
     voucher
       ? voucherActions(
           voucher.status,
           who,
+          {
+            mode: voucher.approval?.mode ?? null,
+            myTurn,
+          },
         )
       : null;
 
@@ -237,6 +276,46 @@ export function VoucherDetailPage() {
           actions:
             voucher && actions ? (
               <div className="flex flex-wrap gap-2">
+                {actions.approve && (
+                  <Button
+                    onClick={() =>
+                      setDeciding("approve")
+                    }
+                  >
+                    <Check
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("vouchers.actions.approve")}
+                  </Button>
+                )}
+                {actions.reject && (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      setDeciding("reject")
+                    }
+                  >
+                    <X
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("vouchers.actions.reject")}
+                  </Button>
+                )}
+                {actions.submit && (
+                  <Button
+                    onClick={() =>
+                      setDialog("submit")
+                    }
+                  >
+                    <Send
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("vouchers.actions.submit.button")}
+                  </Button>
+                )}
                 {actions.post && (
                   <Button
                     onClick={() =>
@@ -321,6 +400,10 @@ export function VoucherDetailPage() {
                     voucher.lines.length,
                   content: (
                     <div className="space-y-5">
+                      {voucher.approval?.mode === "policy" && (
+                        <ApprovalPath approval={voucher.approval} />
+                      )}
+
                       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                         <StatTile
                           icon={<BookOpen />}
@@ -378,6 +461,22 @@ export function VoucherDetailPage() {
         }
       />
 
+      {deciding &&
+        voucher && (
+          <DecisionDialog
+            key={deciding}
+            documentType="inv_voucher"
+            documentId={voucher.id}
+            documentNumber={voucher.number}
+            decision={deciding}
+            onOpenChange={(open) => {
+              if (!open) {
+                setDeciding(null);
+              }
+            }}
+          />
+        )}
+
       {dialog &&
         voucher && (
           <VoucherActionDialog
@@ -419,6 +518,19 @@ function StatusNotice({
       "restaurant/inventory",
     );
 
+  if (voucher.status === "draft" && voucher.rejectionReason) {
+    return (
+      <InfoBanner
+        tone="danger"
+        icon={<Undo2 />}
+        title={t("vouchers.detail.rejectedTitle")}
+        description={t("vouchers.detail.rejectedDescription", {
+          reason: voucher.rejectionReason,
+        })}
+      />
+    );
+  }
+
   if (voucher.status === "draft") {
     return (
       <InfoBanner
@@ -426,8 +538,32 @@ function StatusNotice({
         icon={<TriangleAlert />}
         title={t("vouchers.detail.draftTitle")}
         description={t(
-          "vouchers.detail.draftDescription",
+          voucher.approval?.mode === "policy"
+            ? "vouchers.detail.draftNeedsApproval"
+            : "vouchers.detail.draftDescription",
         )}
+      />
+    );
+  }
+
+  if (voucher.status === "pending_approval") {
+    const step =
+      currentStep(voucher.approval);
+
+    return (
+      <InfoBanner
+        tone="warning"
+        icon={<Hourglass />}
+        title={t("vouchers.detail.pendingTitle")}
+        description={
+          step
+            ? t("vouchers.detail.pendingStep", {
+                n: step.levelNo,
+                total: step.totalLevels,
+                name: step.name ?? "—",
+              })
+            : undefined
+        }
       />
     );
   }

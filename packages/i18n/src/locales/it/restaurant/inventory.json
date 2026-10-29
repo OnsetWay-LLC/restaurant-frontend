@@ -9,7 +9,8 @@
     "unknownBranch": "Filiale sconosciuta",
     "wholeRestaurant": "Tutto il ristorante",
     "unknownWarehouse": "Magazzino sconosciuto",
-    "unknownItem": "Articolo sconosciuto"
+    "unknownItem": "Articolo sconosciuto",
+    "optional": "facoltativo"
   },
   "warehouses": {
     "title": "Magazzini",
@@ -75,7 +76,8 @@
       "status": "Stato",
       "createdAt": "Creato",
       "updatedAt": "Ultimo aggiornamento",
-      "storageKind": "Tipo di conservazione"
+      "storageKind": "Tipo di conservazione",
+      "relocation": "All'archiviazione, sposta la merce in"
     },
     "form": {
       "createTitle": "Nuovo magazzino",
@@ -94,7 +96,9 @@
         "tooLong": "Il testo è troppo lungo.",
         "branchRequired": "Scegli la filiale di questo magazzino.",
         "nameTaken": "Un altro magazzino ha già questo nome."
-      }
+      },
+      "relocationHint": "Se il magazzino ha ancora merce quando lo archivi, tutto viene prima spostato qui (al suo costo, prima ciò che scade prima). Lascia vuoto per richiedere un magazzino vuoto.",
+      "noRelocation": "Non spostare: il magazzino deve essere vuoto"
     },
     "freeze": {
       "title": "Bloccare {{name}}?",
@@ -163,8 +167,10 @@
         "stock": "Vedi giacenza",
         "stockQty": "Vedi giacenza",
         "openTransfers": "Apri trasferimenti",
-        "openCount": "Apri inventari"
-      }
+        "openCount": "Apri inventari",
+        "pickRelocation": "Scegli un magazzino di destinazione"
+      },
+      "relocates": "La merce rimasta viene prima spostata in «{{name}}», poi il magazzino viene archiviato. I suoi scaffali vengono archiviati e i collegamenti di fornitura rimossi."
     },
     "restore": {
       "title": "Ripristinare «{{name}}»?",
@@ -996,7 +1002,8 @@
       "draft": "Bozza",
       "posted": "Registrato",
       "cancelled": "Annullato",
-      "reversed": "Stornato"
+      "reversed": "Stornato",
+      "pending_approval": "In attesa di approvazione"
     },
     "columns": {
       "number": "Numero",
@@ -1170,6 +1177,18 @@
         "confirm": "Storna",
         "success": "{{number}} stornato.",
         "inWarning": "Fallisce se parte di questa merce è già stata usata."
+      },
+      "approve": "Approva",
+      "reject": "Rifiuta",
+      "submit": {
+        "button": "Invia per approvazione",
+        "title": "Inviare {{number}} per approvazione?",
+        "description": {
+          "in": "Passa al primo livello di approvazione. Magazzino e conti cambiano solo dopo l’ultima firma.",
+          "out": "Passa al primo livello di approvazione. Magazzino e conti cambiano solo dopo l’ultima firma."
+        },
+        "confirm": "Invia",
+        "success": "{{number}} inviato per approvazione."
       }
     },
     "lineError": "Riga {{line}}: {{message}}",
@@ -1186,7 +1205,12 @@
       "reversedTitle": "Stornato {{date}}",
       "batch": "Lotto",
       "newBatch": "nuovo",
-      "unitCost": "{{cost}} per unità"
+      "unitCost": "{{cost}} per unità",
+      "rejectedTitle": "Rifiutato — torna bozza",
+      "rejectedDescription": "Motivo: {{reason}}. Correggilo e invialo di nuovo.",
+      "draftNeedsApproval": "Questo tipo di buono richiede approvazione: invialo e l’ultima firma lo registra.",
+      "pendingTitle": "In attesa di approvazione",
+      "pendingStep": "Livello {{n}} di {{total}} — {{name}}. Non modificabile durante l’attesa."
     }
   },
   "voucherTypes": {
@@ -1214,7 +1238,8 @@
       "name": "Nome",
       "direction": "Direzione",
       "effect": "Effetto",
-      "order": "Ordine nell'elenco"
+      "order": "Ordine nell'elenco",
+      "prefix": "Prefisso di numerazione"
     },
     "directionHint": {
       "in": "Aggiunge giacenza.",
@@ -1235,8 +1260,11 @@
         "nameRequired": "Inserisci il nome.",
         "tooLong": "È troppo lungo.",
         "effectRequired": "Scegli cosa fa il tipo.",
-        "sortInvalid": "Inserisci un numero intero, 0 o più."
-      }
+        "sortInvalid": "Inserisci un numero intero, 0 o più.",
+        "prefixInvalid": "Usa da 2 a 10 lettere latine o cifre, senza spazi o simboli."
+      },
+      "prefixHint": "Da 2 a 10 lettere o cifre. Il primo buono sarà {{example}}. Lascia vuoto per numerare per direzione come prima; i buoni esistenti mantengono il numero.",
+      "prefixBranch": "FILIALE"
     }
   },
   "counts": {
@@ -1248,7 +1276,8 @@
     "status": {
       "open": "In conteggio",
       "posted": "Approvato",
-      "cancelled": "Annullato"
+      "cancelled": "Annullato",
+      "pending_approval": "In attesa di approvazione"
     },
     "type": {
       "full": {
@@ -1344,7 +1373,11 @@
       "postedTitle": "Approvato {{date}}",
       "postedDescription": "Ogni differenza è stata registrata come rettifica con la sua scrittura.",
       "toMovements": "Vedi le rettifiche",
-      "cancelledTitle": "Annullato {{date}}"
+      "cancelledTitle": "Annullato {{date}}",
+      "rejectedTitle": "Rifiutato — da ricontare",
+      "rejectedDescription": "Motivo: {{reason}}. Correggi le quantità e invialo di nuovo.",
+      "pendingTitle": "In attesa di approvazione",
+      "pendingStep": "Livello {{n}} di {{total}} — {{name}}. Le quantità non si possono cambiare durante l’attesa."
     },
     "stats": {
       "counted": "Contate",
@@ -1380,6 +1413,15 @@
         "confirm": "Annulla inventario",
         "success": "Inventario {{number}} annullato.",
         "description": "Non viene registrato nulla. Un magazzino congelato viene scongelato."
+      },
+      "approveLevel": "Approva",
+      "reject": "Rifiuta",
+      "submit": {
+        "button": "Invia per approvazione",
+        "title": "Inviare l’inventario {{number}} per approvazione?",
+        "description": "Ogni riga deve essere contata. Il magazzino resta bloccato finché l’ultima firma registra l’inventario o viene annullato.",
+        "confirm": "Invia",
+        "success": "Inventario {{number}} inviato per approvazione."
       }
     },
     "add": {
@@ -1817,7 +1859,8 @@
       "fully_received": "Ricevuto per intero",
       "closed": "Chiuso",
       "recalled": "Spedizione richiamata",
-      "reversed": "Stornato"
+      "reversed": "Stornato",
+      "approval_signed": "Firmato un livello di approvazione"
     },
     "templates": {
       "title": "Modelli",

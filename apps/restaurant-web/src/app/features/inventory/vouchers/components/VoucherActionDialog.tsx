@@ -103,7 +103,8 @@ export function VoucherActionDialog({
     useState("");
 
   const needsReason =
-    action !== "post";
+    action !== "post" &&
+    action !== "submit";
 
   const trimmed =
     reason.trim();
@@ -134,7 +135,8 @@ export function VoucherActionDialog({
         "common.saving",
       )}
       confirmVariant={
-        action === "post"
+        action === "post" ||
+        action === "submit"
           ? "primary"
           : "destructive"
       }

@@ -211,6 +211,10 @@
       "employee_advances": {
         "title": "Vorschüsse an Mitarbeitende",
         "description": "An Mitarbeitende ausgezahlte, noch nicht zurückgezahlte Vorschüsse."
+      },
+      "fx_gain_loss": {
+        "title": "Kursdifferenzen",
+        "description": "Tatsächliche Differenzen zwischen Währungen, z. B. eine Umbuchung zwischen Filialen in zwei Währungen."
       }
     }
   },
@@ -474,5 +478,108 @@
       "credit": "Haben"
     },
     "totals": "Summen"
+  },
+  "fx": {
+    "title": "Wechselkurse",
+    "description": "Die Bücher werden in {{base}} geführt. Buchungen von Filialen in einer anderen Währung werden zum Kurs ihres Tages umgerechnet.",
+    "autoOff": "Automatischer Abruf ist aus – Kurse werden manuell erfasst",
+    "staleLimit_one": "ein älterer Kurs wird bis zu 1 Tag verwendet",
+    "staleLimit_other": "ein älterer Kurs wird bis zu {{count}} Tage verwendet",
+    "lastFetch": "zuletzt abgerufen {{at}}",
+    "staleEntries_one": "1 Buchung wurde zu einem älteren Kurs umgerechnet",
+    "staleEntries_other": "{{count}} Buchungen wurden zu einem älteren Kurs umgerechnet",
+    "showStaleEntries": "Anzeigen",
+    "noForeign": "Alle Filialen verwenden {{base}}",
+    "noForeignHint": "Kurse werden nur benötigt, wenn eine Filiale in einer anderen Währung arbeitet.",
+    "badges": {
+      "foreign": "Fremdwährung",
+      "stale": "Älterer Kurs"
+    },
+    "filter": {
+      "label": "Währung",
+      "all": "Alle Buchungen",
+      "foreign": "Fremdwährung",
+      "stale": "Zu älterem Kurs"
+    },
+    "source": {
+      "api": "Abgerufen",
+      "manual": "Manuell erfasst"
+    },
+    "card": {
+      "upToDate": "Tageskurs",
+      "staleToday": "Kein Kurs für heute",
+      "blocked": "Buchungen gestoppt",
+      "noRate": "Noch kein Kurs",
+      "blockedHint": "Buchungen in {{currency}} werden abgelehnt, bis ein aktueller Kurs erfasst ist.",
+      "enterRate": "Kurs erfassen"
+    },
+    "fetch": {
+      "now": "Jetzt abrufen",
+      "running": "Wird abgerufen…",
+      "done_one": "1 Kurs gespeichert.",
+      "done_other": "{{count}} Kurse gespeichert.",
+      "keptManual": "Manueller Kurs beibehalten für: {{list}}.",
+      "missing": "Nicht gefunden: {{list}}.",
+      "failedTitle": "Der letzte Abruf von {{provider}} ist fehlgeschlagen"
+    },
+    "form": {
+      "open": "Kurs erfassen",
+      "title": "Kurs erfassen",
+      "description": "Er ersetzt den abgerufenen Kurs für diesen Tag. Bereits in Buchungen verwendete Kurse ändern sich nicht.",
+      "currency": "Währung",
+      "pickCurrency": "Währung wählen",
+      "direction": "Notierung",
+      "directionHint": "Geben Sie ihn so ein, wie Sie ihn gewohnt sind – die Gegenrichtung wird berechnet.",
+      "rate": "Kurs",
+      "date": "Für den Tag",
+      "dateHint": "Heute oder ein früherer Tag.",
+      "save": "Speichern",
+      "saving": "Wird gespeichert…",
+      "cancel": "Abbrechen",
+      "saved": "{{currency}}-Kurs gespeichert.",
+      "errors": {
+        "currencyRequired": "Wählen Sie die Währung.",
+        "rateRequired": "Geben Sie den Kurs ein.",
+        "ratePositive": "Eine Zahl größer als 0, bis zu 8 Nachkommastellen.",
+        "dateRequired": "Wählen Sie den Tag.",
+        "dateFuture": "Der Tag darf nicht in der Zukunft liegen."
+      }
+    },
+    "settings": {
+      "open": "Einstellungen",
+      "title": "Wechselkurs-Einstellungen",
+      "description": "Wie Kurse aktuell gehalten werden und wie alt ein Kurs sein darf.",
+      "autoFetch": "Kurse automatisch abrufen",
+      "autoFetchHint": "Von {{provider}}, zu Beginn jedes Tages und danach regelmäßig.",
+      "interval": "Alle (Stunden)",
+      "intervalHint": "Von 1 bis 24.",
+      "staleDays": "Älteren Kurs verwenden bis zu (Tage)",
+      "staleDaysHint": "Gibt es keinen Kurs für den Tag, wird der letzte verwendet – bis zu so vielen Tagen. Danach werden Buchungen gestoppt.",
+      "saved": "Einstellungen gespeichert.",
+      "errors": {
+        "interval": "Eine ganze Zahl von 1 bis 24.",
+        "staleDays": "Eine ganze Zahl, 0 oder mehr."
+      }
+    },
+    "history": {
+      "title": "Alle Kurse",
+      "date": "Tag",
+      "rate": "Kurs",
+      "source": "Quelle",
+      "by": "Erfasst von",
+      "automatic": "Automatisch",
+      "actions": "Aktionen",
+      "allCurrencies": "Alle Währungen",
+      "allSources": "Alle Quellen",
+      "empty": "Keine Kurse",
+      "emptyHint": "Jetzt abrufen oder einen Kurs erfassen.",
+      "delete": "Kurs vom {{date}} löschen",
+      "deleteTitle": "Kurs vom {{date}} löschen?",
+      "deleteDescription": "Nur ein Kurs, den keine Buchung verwendet hat, kann gelöscht werden.",
+      "deleteConfirm": "Löschen",
+      "deleted": "Kurs gelöscht."
+    },
+    "autoOn_one": "Automatischer Abruf alle {{count}} Std. von {{provider}}",
+    "autoOn_other": "Automatischer Abruf alle {{count}} Std. von {{provider}}"
   }
 }

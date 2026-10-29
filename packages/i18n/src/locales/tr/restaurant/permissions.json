@@ -16,7 +16,9 @@
     "HRM": "Çalışanlar (İK)",
     "MNU": "Menü",
     "TEST": "Sistem testi",
-    "NTF": "Bildirimler"
+    "NTF": "Bildirimler",
+    "TAX": "Vergi",
+    "DLV": "Teslimat"
   },
   "resources": {
     "org.restaurant": "Restoran profili",
@@ -116,7 +118,22 @@
     "test": "Test izni",
     "ntf.settings": "Bildirim ayarları",
     "ntf.announcement": "Duyurular",
-    "mnu.branding": "Menü kimliği"
+    "mnu.branding": "Menü kimliği",
+    "tax.config": "Vergi ayarları",
+    "tax.branch_rate": "Şube vergi oranı",
+    "tax.compute": "Vergi hesaplama",
+    "tax.calculation_log": "Vergi hesaplama kaydı",
+    "tax.exemption": "Vergi muafiyetleri",
+    "org.fx_rate": "Döviz kurları",
+    "delivery.zone": "Teslimat bölgeleri",
+    "delivery.driver": "Kuryeler",
+    "delivery.driver.shift": "Kurye vardiyaları",
+    "delivery.provider": "Teslimat şirketleri",
+    "delivery.provider.credentials": "Teslimat şirketi anahtarları",
+    "delivery.commission": "Teslimat komisyonları",
+    "delivery.fee_policy": "Teslimat ücretini kimin ödediği",
+    "delivery.price_list": "Platform fiyat listeleri",
+    "delivery.menu_mapping": "Platform ürün eşleştirme"
   },
   "resourceHints": {
     "sec.scope": "Kimde hangi rol var ve nerede",
@@ -178,7 +195,11 @@
     "configure_tax": "Vergi",
     "suspend": "Satışı durdur (86)",
     "override_branch": "Şubeye özel",
-    "read": "Oku"
+    "read": "Oku",
+    "preview": "Önizle",
+    "request": "Talep et",
+    "override": "Geçersiz kıl",
+    "publish": "Yayınla"
   },
   "apps": {
     "restaurant": {

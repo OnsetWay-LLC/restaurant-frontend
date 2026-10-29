@@ -27,7 +27,9 @@
       "hr": "Pessoas",
       "accounting": "Contabilidade",
       "purchasing": "Compras",
-      "attendance": "Assiduidade"
+      "attendance": "Assiduidade",
+      "tax": "Impostos",
+      "delivery": "Entregas"
     },
     "roleDetail": "Função",
     "warehouseDetail": "Armazém",
@@ -101,7 +103,22 @@
     "announcements": "Comunicados",
     "notificationSettings": "Configurações de notificações",
     "supplyLinks": "Vínculos de fornecimento",
-    "menuBranding": "Identidade do menu"
+    "menuBranding": "Identidade do menu",
+    "approvalSettings": "Aprovações",
+    "approvalInbox": "À espera da minha assinatura",
+    "taxSetup": "Configurações de impostos",
+    "taxBranchRates": "Alíquotas da minha filial",
+    "taxOverrides": "Filiais com alíquotas próprias",
+    "taxExemptions": "Faturas isentas",
+    "taxPreview": "Pré-visualização de impostos",
+    "taxAudit": "Histórico de alterações fiscais",
+    "taxCalculationLog": "Registro de cálculos",
+    "exchangeRates": "Taxas de câmbio",
+    "deliveryDrivers": "Entregadores",
+    "deliveryZones": "Áreas de entrega",
+    "deliveryProviders": "Empresas de entrega",
+    "deliveryProvider": "Empresa de entrega",
+    "deliveryPriceList": "Lista de preços"
   },
   "shell": {
     "online": "Online",
@@ -163,7 +180,20 @@
     "announcements": "Envie uma mensagem para todos, algumas filiais ou algumas funções.",
     "notificationSettings": "Horários dos lembretes, hora diária de execução e por quanto tempo as notificações ficam guardadas.",
     "supplyLinks": "Quem pode enviar para quem: armazéns e fornecedores.",
-    "menuBranding": "Os menus QR e impresso: modelo, cores, logótipo e conteúdo."
+    "menuBranding": "Os menus QR e impresso: modelo, cores, logótipo e conteúdo.",
+    "approvalSettings": "Quem assina vales, transferências e inventários, e por que ordem.",
+    "approvalInbox": "Documentos à espera da sua assinatura.",
+    "taxSetup": "Grupos, alíquotas, preços, taxa de serviço e o que ainda falta.",
+    "taxBranchRates": "As alíquotas que esta filial usa e a sua alíquota própria.",
+    "taxOverrides": "Filiais que não usam a alíquota da matriz, e o motivo.",
+    "taxExemptions": "Entidades isentas, seus certificados e aprovações.",
+    "taxPreview": "Teste uma fatura e veja como o imposto é calculado.",
+    "taxAudit": "Cada alteração na configuração de impostos.",
+    "taxCalculationLog": "Cada cálculo de imposto, tal como foi feito.",
+    "exchangeRates": "Taxas para filiais em outra moeda.",
+    "deliveryDrivers": "Entregadores, seus turnos e status.",
+    "deliveryZones": "Onde cada filial entrega e por quanto.",
+    "deliveryProviders": "Plataformas e frotas: condições, chaves, comissões e taxas."
   },
   "home": {
     "greeting": {

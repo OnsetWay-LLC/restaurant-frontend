@@ -504,6 +504,12 @@
       },
       "warehouse_frozen": {
         "title": "Se bloqueó un almacén"
+      },
+      "voucher_rejected": {
+        "title": "Tu comprobante fue devuelto"
+      },
+      "count_rejected": {
+        "title": "Tu recuento fue devuelto"
       }
     },
     "transfer": {
@@ -582,6 +588,12 @@
       },
       "mapping_missing": {
         "title": "Falta una asignación de cuentas"
+      },
+      "fx_fetch_failed": {
+        "title": "No se pudieron obtener los tipos de cambio"
+      },
+      "fx_rate_missing": {
+        "title": "Algunas monedas no tienen tipo hoy"
       }
     },
     "security": {
@@ -616,6 +628,19 @@
     "announcement": {
       "published": {
         "title": "Nuevo comunicado de la dirección"
+      }
+    },
+    "tax": {
+      "exemption_pending": {
+        "title": "Una factura exenta necesita tu aprobación",
+        "group_one": "Una factura exenta necesita tu aprobación",
+        "group_other": "{{count}} facturas exentas necesitan tu aprobación"
+      },
+      "exemption_approved": {
+        "title": "Tu exención de impuestos fue aprobada"
+      },
+      "exemption_rejected": {
+        "title": "Tu exención de impuestos fue rechazada"
       }
     }
   },

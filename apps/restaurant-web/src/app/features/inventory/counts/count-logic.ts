@@ -21,6 +21,14 @@ import type {
   CreateCountRequestDto,
 } from "./counts.types";
 
+import {
+  mapApproval,
+} from "../../approvals/approvals-logic";
+
+import type {
+  ApprovalMode,
+} from "../../approvals/approvals.types";
+
 /*
  * ==========================================
  * STOCK COUNT LOGIC (v1.5 §2)
@@ -68,6 +76,9 @@ export function mapCount(dto: CountDto): Count {
     postedAt: dto.posted_at,
     cancelledAt: dto.cancelled_at,
     cancelReason: dto.cancel_reason,
+    submittedAt: dto.submitted_at ?? null,
+    rejectionReason: dto.rejection_reason ?? null,
+    approval: mapApproval(dto.approval),
     lines: (dto.lines ?? []).map(mapCountLine),
   };
 }
@@ -367,12 +378,16 @@ export function groupCountLines(
 }
 
 /*
- * Buttons per status (§2.6):
- *   open       save counts · add found item
- *              (inv.count.update) · approve
- *              (inv.count.approve, every line
- *              counted) · cancel
- *              (inv.count.create)
+ * Buttons per status (§2.6 + APR §4):
+ *   open              save counts · add found
+ *                     item (inv.count.update) ·
+ *                     cancel (inv.count.create);
+ *                     no approval levels → approve
+ *                     (inv.count.approve, every
+ *                     line counted); levels → send
+ *                     for approval instead
+ *   pending_approval  approve / reject when it's
+ *                     my turn · cancel
  *   posted / cancelled   view only
  */
 export function countActions(
@@ -382,17 +397,23 @@ export function countActions(
     approve: boolean;
     create: boolean;
   },
+  approval: { mode: ApprovalMode | null; myTurn: boolean } = { mode: null, myTurn: false },
 ): {
   edit: boolean;
   approve: boolean;
+  submit: boolean;
+  decide: boolean;
   cancel: boolean;
 } {
   const open = status === "open";
+  const levels = approval.mode === "policy";
 
   return {
     edit: open && can.update,
-    approve: open && can.approve,
-    cancel: open && can.create,
+    approve: open && !levels && can.approve,
+    submit: open && levels && can.update,
+    decide: status === "pending_approval" && approval.myTurn,
+    cancel: (open || status === "pending_approval") && can.create,
   };
 }
 

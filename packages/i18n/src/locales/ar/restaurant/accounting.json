@@ -223,6 +223,10 @@
       "employee_advances": {
         "title": "سلف الموظفين",
         "description": "المبالغ المصروفة للموظفين كسلف ولم تُسدَّد بعد."
+      },
+      "fx_gain_loss": {
+        "title": "فروقات أسعار الصرف",
+        "description": "الفروقات الحقيقية بين العملات، مثل تحويل بين فرعين بعملتين مختلفتين."
       }
     }
   },
@@ -494,5 +498,124 @@
       "credit": "دائن"
     },
     "totals": "المجاميع"
+  },
+  "fx": {
+    "title": "أسعار الصرف",
+    "description": "تُمسك الدفاتر بعملة {{base}}. قيود الفروع التي تعمل بعملة أخرى تُحوَّل بسعر يومها.",
+    "autoOff": "الجلب التلقائي متوقف — تُدخَل الأسعار يدوياً",
+    "staleLimit_zero": "لا يُستعمل سعر قديم",
+    "staleLimit_one": "يُستعمل سعر قديم حتى يوم واحد",
+    "staleLimit_two": "يُستعمل سعر قديم حتى يومين",
+    "staleLimit_few": "يُستعمل سعر قديم حتى {{count}} أيام",
+    "staleLimit_many": "يُستعمل سعر قديم حتى {{count}} يوماً",
+    "staleLimit_other": "يُستعمل سعر قديم حتى {{count}} يوم",
+    "lastFetch": "آخر جلب {{at}}",
+    "staleEntries_zero": "لا قيود بسعر قديم",
+    "staleEntries_one": "قيد واحد حُوّل بسعر قديم",
+    "staleEntries_two": "قيدان حُوّلا بسعر قديم",
+    "staleEntries_few": "{{count}} قيود حُوّلت بسعر قديم",
+    "staleEntries_many": "{{count}} قيداً حُوّل بسعر قديم",
+    "staleEntries_other": "{{count}} قيد حُوّل بسعر قديم",
+    "showStaleEntries": "عرضها",
+    "noForeign": "كل الفروع تعمل بعملة {{base}}",
+    "noForeignHint": "تلزم الأسعار فقط عندما يعمل فرع بعملة أخرى.",
+    "badges": {
+      "foreign": "عملة أجنبية",
+      "stale": "سعر قديم"
+    },
+    "filter": {
+      "label": "العملة",
+      "all": "كل القيود",
+      "foreign": "بعملة أجنبية",
+      "stale": "بسعر قديم"
+    },
+    "source": {
+      "api": "مجلوب",
+      "manual": "مُدخل يدوياً"
+    },
+    "card": {
+      "upToDate": "سعر اليوم",
+      "staleToday": "لا سعر اليوم",
+      "blocked": "القيود موقوفة",
+      "noRate": "لا يوجد سعر بعد",
+      "blockedHint": "تُرفض القيود بعملة {{currency}} حتى يُدخل سعر حديث.",
+      "enterRate": "إدخال سعر"
+    },
+    "fetch": {
+      "now": "اجلب الآن",
+      "running": "جارٍ الجلب…",
+      "done_zero": "لم يُحفظ أي سعر.",
+      "done_one": "حُفظ سعر واحد.",
+      "done_two": "حُفظ سعران.",
+      "done_few": "حُفظت {{count}} أسعار.",
+      "done_many": "حُفظ {{count}} سعراً.",
+      "done_other": "حُفظ {{count}} سعر.",
+      "keptManual": "أُبقي السعر اليدوي لـ: {{list}}.",
+      "missing": "لم يُعثر على: {{list}}.",
+      "failedTitle": "فشل آخر جلب من {{provider}}"
+    },
+    "form": {
+      "open": "إدخال سعر",
+      "title": "إدخال سعر",
+      "description": "يحل محل السعر المجلوب لذلك اليوم. الأسعار التي استُعملت في قيود لا تتغير.",
+      "currency": "العملة",
+      "pickCurrency": "اختر العملة",
+      "direction": "طريقة كتابة السعر",
+      "directionHint": "اكتبه كما تراه عادة — ويُحسب الاتجاه الآخر تلقائياً.",
+      "rate": "السعر",
+      "date": "لليوم",
+      "dateHint": "اليوم أو يوم سابق.",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ…",
+      "cancel": "إلغاء",
+      "saved": "حُفظ سعر {{currency}}.",
+      "errors": {
+        "currencyRequired": "اختر العملة.",
+        "rateRequired": "أدخل السعر.",
+        "ratePositive": "رقم أكبر من 0، حتى 8 خانات عشرية.",
+        "dateRequired": "اختر اليوم.",
+        "dateFuture": "لا يمكن أن يكون اليوم في المستقبل."
+      }
+    },
+    "settings": {
+      "open": "الإعدادات",
+      "title": "إعدادات أسعار الصرف",
+      "description": "كيف تبقى الأسعار محدّثة، وإلى أي مدى يمكن استعمال سعر قديم.",
+      "autoFetch": "جلب الأسعار تلقائياً",
+      "autoFetchHint": "من {{provider}}، في بداية كل يوم ثم بانتظام.",
+      "interval": "كل (ساعات)",
+      "intervalHint": "من 1 إلى 24.",
+      "staleDays": "استعمال سعر قديم حتى (أيام)",
+      "staleDaysHint": "إذا لم يوجد سعر لليوم يُستعمل آخر سعر، حتى هذا العدد من الأيام. بعدها تتوقف القيود.",
+      "saved": "حُفظت الإعدادات.",
+      "errors": {
+        "interval": "عدد صحيح من 1 إلى 24.",
+        "staleDays": "عدد صحيح، 0 أو أكثر."
+      }
+    },
+    "history": {
+      "title": "كل الأسعار",
+      "date": "اليوم",
+      "rate": "السعر",
+      "source": "المصدر",
+      "by": "الإدخال",
+      "automatic": "تلقائي",
+      "actions": "إجراءات",
+      "allCurrencies": "كل العملات",
+      "allSources": "كل المصادر",
+      "empty": "لا توجد أسعار",
+      "emptyHint": "اجلب الأسعار الآن أو أدخل سعراً.",
+      "delete": "حذف سعر {{date}}",
+      "deleteTitle": "حذف سعر {{date}}؟",
+      "deleteDescription": "يمكن حذف السعر فقط إذا لم يُستعمل في أي قيد.",
+      "deleteConfirm": "حذف",
+      "deleted": "حُذف السعر."
+    },
+    "autoOn_zero": "تُجلب تلقائياً من {{provider}}",
+    "autoOn_one": "تُجلب تلقائياً كل ساعة من {{provider}}",
+    "autoOn_two": "تُجلب تلقائياً كل ساعتين من {{provider}}",
+    "autoOn_few": "تُجلب تلقائياً كل {{count}} ساعات من {{provider}}",
+    "autoOn_many": "تُجلب تلقائياً كل {{count}} ساعة من {{provider}}",
+    "autoOn_other": "تُجلب تلقائياً كل {{count}} ساعة من {{provider}}"
   }
 }

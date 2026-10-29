@@ -33,6 +33,14 @@ import {
   type VoucherTypeDto,
 } from "./vouchers.types";
 
+import {
+  mapApproval,
+} from "../../approvals/approvals-logic";
+
+import type {
+  ApprovalMode,
+} from "../../approvals/approvals.types";
+
 export function mapVoucherType(dto: VoucherTypeDto): VoucherType {
   return {
     id: dto.id,
@@ -43,7 +51,35 @@ export function mapVoucherType(dto: VoucherTypeDto): VoucherType {
     isSystem: Boolean(dto.is_system),
     isActive: Boolean(dto.is_active),
     sortOrder: dto.sort_order ?? 0,
+    numberPrefix: dto.number_prefix ?? null,
   };
+}
+
+/*
+ * ==========================================
+ * NUMBER PREFIX (weekly edits v2 §2)
+ * ==========================================
+ *
+ * 2–10 letters and digits, upper-cased (the
+ * server does too). Empty = numbered IN- /
+ * OUT- by direction as before; old vouchers
+ * keep their numbers.
+ */
+export const PREFIX_PATTERN = /^[A-Z0-9]{2,10}$/;
+
+export function cleanPrefix(text: string): string {
+  return text.trim().toUpperCase();
+}
+
+/*
+ * How the first voucher number will look;
+ * `branch` is the branch part as people
+ * should read it.
+ */
+export function voucherNumberExample(prefix: string, direction: VoucherDirection, branch: string): string {
+  const clean = cleanPrefix(prefix);
+
+  return PREFIX_PATTERN.test(clean) ? `${clean}-${branch}-000001` : `${direction === "in" ? "IN" : "OUT"}-000001`;
 }
 
 export function mapVoucher(dto: VoucherDto): Voucher {
@@ -71,6 +107,10 @@ export function mapVoucher(dto: VoucherDto): Voucher {
     cancelReason: dto.cancel_reason ?? null,
     reversedAt: dto.reversed_at ?? null,
     reverseReason: dto.reverse_reason ?? null,
+    submittedAt: dto.submitted_at ?? null,
+    rejectedAt: dto.rejected_at ?? null,
+    rejectionReason: dto.rejection_reason ?? null,
+    approval: mapApproval(dto.approval),
     lines: (dto.lines ?? []).map((line) => ({
       id: line.id,
       lineNo: line.line_no,
@@ -165,6 +205,9 @@ export const voucherTypeFormSchema = z
       .string()
       .trim()
       .refine((value) => value === "" || /^\d+$/.test(value), "voucherTypes.form.errors.sortInvalid"),
+    numberPrefix: z
+      .string()
+      .refine((value) => value.trim() === "" || PREFIX_PATTERN.test(cleanPrefix(value)), "voucherTypes.form.errors.prefixInvalid"),
   })
   .superRefine((values, context) => {
     if (
@@ -515,20 +558,42 @@ export function toUpdateVoucherRequest(values: VoucherFormValues): UpdateVoucher
 export interface VoucherActions {
   edit: boolean;
   post: boolean;
+  submit: boolean;
+  approve: boolean;
+  reject: boolean;
   cancel: boolean;
   reverse: boolean;
 }
 
+/*
+ * Buttons per status:
+ *   draft             edit · cancel, and
+ *                     post (no approval setting
+ *                     or "no approval") or send
+ *                     for approval (levels,
+ *                     APR §4 — posting directly
+ *                     is refused then)
+ *   pending_approval  approve / reject when it's
+ *                     my turn (the inbox says) ·
+ *                     cancel
+ *   posted            reverse
+ */
 export function voucherActions(
   status: VoucherStatus,
   who: { canCreate: boolean; canPost: boolean; canReverse: boolean },
+  approval: { mode: ApprovalMode | null; myTurn: boolean } = { mode: null, myTurn: false },
 ): VoucherActions {
   const draft = status === "draft";
+  const pending = status === "pending_approval";
+  const levels = approval.mode === "policy";
 
   return {
     edit: draft && who.canCreate,
-    post: draft && who.canPost,
-    cancel: draft && who.canCreate,
+    post: draft && !levels && who.canPost,
+    submit: draft && levels && who.canCreate,
+    approve: pending && approval.myTurn,
+    reject: pending && approval.myTurn,
+    cancel: (draft || pending) && who.canCreate,
     reverse: status === "posted" && who.canReverse,
   };
 }

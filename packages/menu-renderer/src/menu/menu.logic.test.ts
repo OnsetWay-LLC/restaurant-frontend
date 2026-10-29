@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  reasonText,
+} from "../digital/digital-logic";
+
+import {
   formatMenuPrice,
   formatPriceDelta,
   toUnits,
@@ -346,5 +350,16 @@ describe("QR", () => {
     expect(size).toBeGreaterThanOrEqual(21);
     expect(size % 4).toBe(1);
     expect(path.startsWith("M")).toBe(true);
+  });
+});
+
+describe("why something can't be ordered", () => {
+  const t = (key: string) => key;
+  const combo = (unavailableReason: string) => ({ kind: "combo", available: false, unavailableReason }) as unknown as Parameters<typeof reasonText>[0];
+
+  it("a combo missing a required part says so (weekly edits v2 §3)", () => {
+    expect(reasonText(combo("component_unavailable"), t)).toBe("reason.component_unavailable");
+    expect(reasonText(combo("outside_schedule"), t)).toBe("reason.outside_schedule");
+    expect(reasonText(combo("price_missing"), t)).toBe("reason.unavailable");
   });
 });

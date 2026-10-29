@@ -1,3 +1,8 @@
+import type {
+  DocumentApproval,
+  DocumentApprovalDto,
+} from "../../approvals/approvals.types";
+
 /*
  * ==========================================
  * STOCK-IN / STOCK-OUT VOUCHERS
@@ -34,8 +39,14 @@ export type InEffect = (typeof BASE_EFFECTS_BY_DIRECTION.in)[number];
 
 export type BaseEffect = OutEffect | InEffect;
 
+/*
+ * pending_approval (APR §4): sent for
+ * signatures; the last one posts it, a
+ * rejection sends it back to draft.
+ */
 export const VOUCHER_STATUSES = [
   "draft",
+  "pending_approval",
   "posted",
   "cancelled",
   "reversed",
@@ -56,6 +67,13 @@ export interface VoucherTypeDto {
   is_system: boolean;
   is_active: boolean;
   sort_order: number;
+
+  /*
+   * Weekly edits v2 §2: KIT → vouchers of this
+   * type are numbered KIT-<branch>-000001.
+   * null = IN- / OUT- by direction.
+   */
+  number_prefix?: string | null;
   created_at: string;
   created_by: string | null;
   updated_at: string | null;
@@ -71,6 +89,7 @@ export interface VoucherType {
   isSystem: boolean;
   isActive: boolean;
   sortOrder: number;
+  numberPrefix: string | null;
 }
 
 export interface CreateVoucherTypeRequestDto {
@@ -78,6 +97,7 @@ export interface CreateVoucherTypeRequestDto {
   direction: VoucherDirection;
   base_effect: BaseEffect;
   sort_order?: number;
+  number_prefix?: string;
 }
 
 export interface UpdateVoucherTypeRequestDto {
@@ -85,6 +105,11 @@ export interface UpdateVoucherTypeRequestDto {
   base_effect?: BaseEffect;
   is_active?: boolean;
   sort_order?: number;
+
+  /*
+   * null removes the prefix.
+   */
+  number_prefix?: string | null;
 }
 
 export interface VoucherLineDto {
@@ -186,6 +211,18 @@ export interface VoucherDto {
   reverse_reason: string | null;
 
   /*
+   * APR §4: who sent it for approval, the
+   * last rejection, and the approval path
+   * (details only).
+   */
+  submitted_at?: string | null;
+  submitted_by?: string | null;
+  rejected_at?: string | null;
+  rejected_by?: string | null;
+  rejection_reason?: string | null;
+  approval?: DocumentApprovalDto | null;
+
+  /*
    * Only on GET /:id and the action answers.
    */
   lines?: VoucherLineDto[];
@@ -215,6 +252,10 @@ export interface Voucher {
   cancelReason: string | null;
   reversedAt: string | null;
   reverseReason: string | null;
+  submittedAt: string | null;
+  rejectedAt: string | null;
+  rejectionReason: string | null;
+  approval: DocumentApproval | null;
   lines: VoucherLine[];
 }
 

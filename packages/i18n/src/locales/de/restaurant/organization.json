@@ -12,7 +12,9 @@
     "branchName": "Name der Filiale",
     "contractType": "Eigentumsform",
     "headOffice": "Hauptsitz",
-    "parentBranch": "Übergeordnete Filiale"
+    "parentBranch": "Übergeordnete Filiale",
+    "latitude": "Breitengrad",
+    "longitude": "Längengrad"
   },
   "form": {
     "save": "Änderungen speichern",
@@ -31,7 +33,13 @@
       "countryRequired": "Wähle ein Land.",
       "currencyRequired": "Wähle eine Währung.",
       "timezoneRequired": "Wähle eine Zeitzone.",
-      "headOfficeParent": "Der Hauptsitz kann keiner anderen Filiale untergeordnet sein."
+      "headOfficeParent": "Der Hauptsitz kann keiner anderen Filiale untergeordnet sein.",
+      "taxNumberRequired": "Geben Sie die Steuernummer der Filiale ein.",
+      "commercialNumberRequired": "Geben Sie die Handelsregisternummer der Filiale ein.",
+      "coordinateFormat": "Geben Sie eine Zahl mit bis zu 6 Nachkommastellen ein (z. B. 31.953900).",
+      "latitudeRange": "Der Breitengrad liegt zwischen -90 und 90.",
+      "longitudeRange": "Der Längengrad liegt zwischen -180 und 180.",
+      "coordinatesPair": "Geben Sie Breiten- und Längengrad zusammen ein oder lassen Sie beide leer."
     }
   },
   "restaurant": {
@@ -150,7 +158,11 @@
       "structureFixed": "Der Platz der Filiale in der Struktur kann nach dem Anlegen nicht mehr geändert werden.",
       "localeFromRestaurant": "Land, Währung und Zeitzone werden aus dem Restaurantprofil übernommen.",
       "created": "{{name}} hinzugefügt.",
-      "saved": "{{name}} gespeichert."
+      "saved": "{{name}} gespeichert.",
+      "registrationTitle": "Steuerliche Registrierung",
+      "registrationHint": "Jede Filiale ist ein eigenes Steuersubjekt: Beide Nummern sind Pflicht und dürfen von keiner anderen Filiale verwendet werden. Sie können sie später in den Steuereinstellungen der Filiale ändern.",
+      "locationTitle": "Position auf der Karte",
+      "locationHint": "Wird für Liefergebiete benötigt, die als Kreis um die Filiale gezeichnet werden. Aus jeder Karten-App kopieren (bis zu {{decimals}} Nachkommastellen)."
     },
     "remove": {
       "button": "Filiale löschen",

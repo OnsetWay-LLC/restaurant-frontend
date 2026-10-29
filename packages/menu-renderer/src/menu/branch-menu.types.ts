@@ -49,7 +49,13 @@ export type ItemUnavailableReason =
   | "price_missing"
   | "modifier_unavailable";
 
-export type ComboUnavailableReason = "outside_schedule" | "price_missing" | "slot_unavailable";
+/*
+ * component_unavailable (weekly edits v2 §3):
+ * a slot the guest must fill has nothing
+ * available in this branch (checked down
+ * through combos inside combos).
+ */
+export type ComboUnavailableReason = "outside_schedule" | "price_missing" | "slot_unavailable" | "component_unavailable";
 
 export interface BranchMenuOptionDto {
   id: string;

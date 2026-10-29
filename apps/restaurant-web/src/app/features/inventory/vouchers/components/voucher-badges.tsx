@@ -4,6 +4,7 @@ import {
   CircleCheck,
   CircleX,
   FilePen,
+  Hourglass,
   Undo2,
 } from "lucide-react";
 
@@ -35,6 +36,7 @@ const STATUS_STYLE: Record<
   { status: StatusBadgeStatus; icon: typeof FilePen }
 > = {
   draft: { status: "pending", icon: FilePen },
+  pending_approval: { status: "warning", icon: Hourglass },
   posted: { status: "success", icon: CircleCheck },
   cancelled: { status: "inactive", icon: CircleX },
   reversed: { status: "warning", icon: Undo2 },

@@ -504,6 +504,12 @@
       },
       "warehouse_frozen": {
         "title": "Bir depo donduruldu"
+      },
+      "voucher_rejected": {
+        "title": "Fişiniz geri gönderildi"
+      },
+      "count_rejected": {
+        "title": "Sayımınız geri gönderildi"
       }
     },
     "transfer": {
@@ -582,6 +588,12 @@
       },
       "mapping_missing": {
         "title": "Bir hesap eşleştirmesi eksik"
+      },
+      "fx_fetch_failed": {
+        "title": "Döviz kurları alınamadı"
+      },
+      "fx_rate_missing": {
+        "title": "Bazı para birimlerinin bugün kuru yok"
       }
     },
     "security": {
@@ -616,6 +628,19 @@
     "announcement": {
       "published": {
         "title": "Yönetimden yeni duyuru"
+      }
+    },
+    "tax": {
+      "exemption_pending": {
+        "title": "Vergisiz bir fatura onayınızı bekliyor",
+        "group_one": "Vergisiz bir fatura onayınızı bekliyor",
+        "group_other": "{{count}} vergisiz fatura onayınızı bekliyor"
+      },
+      "exemption_approved": {
+        "title": "Vergi muafiyetiniz onaylandı"
+      },
+      "exemption_rejected": {
+        "title": "Vergi muafiyetiniz reddedildi"
       }
     }
   },

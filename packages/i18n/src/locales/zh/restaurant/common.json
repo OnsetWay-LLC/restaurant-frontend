@@ -27,7 +27,9 @@
       "hr": "人员",
       "accounting": "会计",
       "purchasing": "采购",
-      "attendance": "考勤"
+      "attendance": "考勤",
+      "tax": "税务",
+      "delivery": "配送"
     },
     "roleDetail": "角色",
     "warehouseDetail": "仓库",
@@ -101,7 +103,22 @@
     "announcements": "公告",
     "notificationSettings": "通知设置",
     "supplyLinks": "供货关系",
-    "menuBranding": "菜单品牌"
+    "menuBranding": "菜单品牌",
+    "approvalSettings": "审批",
+    "approvalInbox": "待我签字",
+    "taxSetup": "税务设置",
+    "taxBranchRates": "本门店税率",
+    "taxOverrides": "自定税率的门店",
+    "taxExemptions": "免税发票",
+    "taxPreview": "税额预览",
+    "taxAudit": "税务变更记录",
+    "taxCalculationLog": "计算记录",
+    "exchangeRates": "汇率",
+    "deliveryDrivers": "骑手",
+    "deliveryZones": "配送区域",
+    "deliveryProviders": "配送平台",
+    "deliveryProvider": "配送平台",
+    "deliveryPriceList": "价目表"
   },
   "shell": {
     "online": "在线",
@@ -163,7 +180,20 @@
     "announcements": "向所有人、部分分店或部分角色发送消息。",
     "notificationSettings": "提醒时间、每日运行时间以及通知保留多久。",
     "supplyLinks": "谁可以发给谁：仓库与供应商。",
-    "menuBranding": "二维码菜单和打印菜单：设计、颜色、标志与显示内容。"
+    "menuBranding": "二维码菜单和打印菜单：设计、颜色、标志与显示内容。",
+    "approvalSettings": "单据、调拨和盘点由谁签字，以及签字顺序。",
+    "approvalInbox": "等待您签字的单据。",
+    "taxSetup": "税组、税率、价格、服务费及尚缺的设置。",
+    "taxBranchRates": "本门店使用的税率及其自定税率。",
+    "taxOverrides": "未使用总部税率的门店及原因。",
+    "taxExemptions": "免税单位、其证明及审批。",
+    "taxPreview": "试开一张发票，查看税额如何计算。",
+    "taxAudit": "税务设置的每一次变更。",
+    "taxCalculationLog": "每一次税额计算的原始记录。",
+    "exchangeRates": "适用于使用其他币种门店的汇率。",
+    "deliveryDrivers": "骑手及其班次和状态。",
+    "deliveryZones": "每个门店的配送范围和配送费。",
+    "deliveryProviders": "平台和车队：条款、密钥、佣金和费用。"
   },
   "home": {
     "greeting": {

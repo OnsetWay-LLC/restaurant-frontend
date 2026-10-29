@@ -27,7 +27,9 @@
       "hr": "Personale",
       "accounting": "Contabilità",
       "purchasing": "Acquisti",
-      "attendance": "Presenze"
+      "attendance": "Presenze",
+      "tax": "Imposte",
+      "delivery": "Consegne"
     },
     "roleDetail": "Ruolo",
     "warehouseDetail": "Magazzino",
@@ -101,7 +103,22 @@
     "announcements": "Annunci",
     "notificationSettings": "Impostazioni notifiche",
     "supplyLinks": "Collegamenti di fornitura",
-    "menuBranding": "Stile del menu"
+    "menuBranding": "Stile del menu",
+    "approvalSettings": "Approvazioni",
+    "approvalInbox": "In attesa della mia firma",
+    "taxSetup": "Impostazioni fiscali",
+    "taxBranchRates": "Aliquote della mia filiale",
+    "taxOverrides": "Filiali con aliquote proprie",
+    "taxExemptions": "Fatture esenti",
+    "taxPreview": "Anteprima imposte",
+    "taxAudit": "Registro modifiche fiscali",
+    "taxCalculationLog": "Registro dei calcoli",
+    "exchangeRates": "Tassi di cambio",
+    "deliveryDrivers": "Rider",
+    "deliveryZones": "Zone di consegna",
+    "deliveryProviders": "Società di consegna",
+    "deliveryProvider": "Società di consegna",
+    "deliveryPriceList": "Listino prezzi"
   },
   "shell": {
     "online": "Online",
@@ -163,7 +180,20 @@
     "announcements": "Invia un messaggio a tutti, ad alcune sedi o ad alcuni ruoli.",
     "notificationSettings": "Orari dei promemoria, ora di esecuzione giornaliera e per quanto si conservano le notifiche.",
     "supplyLinks": "Chi può inviare a chi: magazzini e fornitori.",
-    "menuBranding": "Il menu QR e stampato: modello, colori, logo e contenuti."
+    "menuBranding": "Il menu QR e stampato: modello, colori, logo e contenuti.",
+    "approvalSettings": "Chi firma buoni, trasferimenti e inventari, e in che ordine.",
+    "approvalInbox": "Documenti in attesa della tua firma.",
+    "taxSetup": "Gruppi, aliquote, prezzi, costo del servizio e cosa manca ancora.",
+    "taxBranchRates": "Le aliquote usate da questa filiale e la sua aliquota propria.",
+    "taxOverrides": "Filiali che non usano l'aliquota della sede centrale, e perché.",
+    "taxExemptions": "Enti esenti, i loro certificati e le approvazioni.",
+    "taxPreview": "Prova una fattura e guarda come viene calcolata l'imposta.",
+    "taxAudit": "Ogni modifica alla configurazione fiscale.",
+    "taxCalculationLog": "Ogni calcolo d'imposta, così come è stato eseguito.",
+    "exchangeRates": "Tassi per le filiali in un'altra valuta.",
+    "deliveryDrivers": "I rider, i loro turni e il loro stato.",
+    "deliveryZones": "Dove consegna ogni filiale e a quale costo.",
+    "deliveryProviders": "Piattaforme e flotte: condizioni, chiavi, commissioni e costi."
   },
   "home": {
     "greeting": {

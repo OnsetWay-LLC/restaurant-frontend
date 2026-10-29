@@ -113,6 +113,18 @@ import type {
   Transfer,
 } from "./transfers.types";
 
+import {
+  useIsMyTurn,
+} from "../../approvals/approvals.queries";
+
+import {
+  ApprovalPath,
+} from "../../approvals/components/ApprovalPath";
+
+import {
+  DecisionDialog,
+} from "../../approvals/components/DecisionDialog";
+
 type Panel =
   | TransferDialogAction
   | "issue"
@@ -234,14 +246,24 @@ export function TransferDetailPage() {
       toApiError(query.error)
         .status === 404);
 
+  const myTurn =
+    useIsMyTurn(
+      "trf_transfer",
+      transfer?.status === "pending_approval" ? transfer.id : null,
+    );
+
   const actions =
     transfer
       ? transferActions(
           transfer,
           can,
           profile?.user.id ?? null,
+          myTurn,
         )
       : null;
+
+  const levels =
+    transfer?.approval?.mode === "policy";
 
   const close =
     (open: boolean) => {
@@ -256,6 +278,7 @@ export function TransferDetailPage() {
    */
   const ownPending =
     transfer?.status === "pending_approval" &&
+    transfer.approval?.mode !== "policy" &&
     can.approve &&
     !actions?.approve;
 
@@ -519,6 +542,9 @@ export function TransferDetailPage() {
                   )}
                 />
               )}
+              {transfer.approval?.mode === "policy" && (
+                <ApprovalPath approval={transfer.approval} />
+              )}
             </div>
           ) : undefined
         }
@@ -596,11 +622,30 @@ export function TransferDetailPage() {
         }
       />
 
+      {/*
+        * With approval levels (APR §5) a signature
+        * takes an optional note and says what the
+        * last one does.
+        */}
+      {transfer &&
+        levels &&
+        (panel === "approve" ||
+          panel === "reject") && (
+          <DecisionDialog
+            key={panel}
+            documentType="trf_transfer"
+            documentId={transfer.id}
+            documentNumber={transfer.number}
+            decision={panel}
+            onOpenChange={close}
+          />
+        )}
+
       {transfer &&
         panel &&
         (panel === "submit" ||
-          panel === "approve" ||
-          panel === "reject" ||
+          (!levels && panel === "approve") ||
+          (!levels && panel === "reject") ||
           panel === "cancel" ||
           panel === "recall" ||
           panel === "reverse" ||

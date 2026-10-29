@@ -2,6 +2,7 @@ import {
   CircleCheck,
   CircleX,
   ClipboardList,
+  Hourglass,
   ScanSearch,
   Snowflake,
 } from "lucide-react";
@@ -43,6 +44,7 @@ const STATUS_STYLE: Record<
   { status: StatusBadgeStatus; icon: typeof ClipboardList }
 > = {
   open: { status: "pending", icon: ClipboardList },
+  pending_approval: { status: "warning", icon: Hourglass },
   posted: { status: "success", icon: CircleCheck },
   cancelled: { status: "inactive", icon: CircleX },
 };

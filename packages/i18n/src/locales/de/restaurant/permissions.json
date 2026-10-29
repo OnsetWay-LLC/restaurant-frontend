@@ -16,7 +16,9 @@
     "HRM": "Mitarbeiter (Personal)",
     "MNU": "Speisekarte",
     "TEST": "Systemtest",
-    "NTF": "Benachrichtigungen"
+    "NTF": "Benachrichtigungen",
+    "TAX": "Steuer",
+    "DLV": "Lieferung"
   },
   "resources": {
     "org.restaurant": "Restaurantprofil",
@@ -116,7 +118,22 @@
     "test": "Testberechtigung",
     "ntf.settings": "Benachrichtigungseinstellungen",
     "ntf.announcement": "Ankündigungen",
-    "mnu.branding": "Speisekarten-Design"
+    "mnu.branding": "Speisekarten-Design",
+    "tax.config": "Steuereinstellungen",
+    "tax.branch_rate": "Filialsteuersatz",
+    "tax.compute": "Steuerberechnung",
+    "tax.calculation_log": "Steuerberechnungsprotokoll",
+    "tax.exemption": "Steuerbefreiungen",
+    "org.fx_rate": "Wechselkurse",
+    "delivery.zone": "Liefergebiete",
+    "delivery.driver": "Fahrer",
+    "delivery.driver.shift": "Fahrerschichten",
+    "delivery.provider": "Lieferdienste",
+    "delivery.provider.credentials": "Schlüssel der Lieferdienste",
+    "delivery.commission": "Lieferprovisionen",
+    "delivery.fee_policy": "Wer die Liefergebühren zahlt",
+    "delivery.price_list": "Plattform-Preislisten",
+    "delivery.menu_mapping": "Plattform-Artikelzuordnung"
   },
   "resourceHints": {
     "sec.scope": "Wer welche Rolle hat, und wo",
@@ -178,7 +195,11 @@
     "configure_tax": "Steuer",
     "suspend": "Verkauf stoppen (86)",
     "override_branch": "Je Filiale",
-    "read": "Lesen"
+    "read": "Lesen",
+    "preview": "Vorschau",
+    "request": "Beantragen",
+    "override": "Überschreiben",
+    "publish": "Veröffentlichen"
   },
   "apps": {
     "restaurant": {

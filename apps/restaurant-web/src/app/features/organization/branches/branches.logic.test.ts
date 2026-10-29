@@ -4,6 +4,7 @@ import {
   branchFormSchema,
   branchFormValues,
   buildBranchPatch,
+  coordinatesOf,
   filterBranchRows,
   generateBranchCode,
   isBranchNameTaken,
@@ -30,6 +31,8 @@ const branch = (
   timezoneCode: "Asia/Amman",
   countryCode: "JO",
   status: "active",
+  latitude: null,
+  longitude: null,
   createdAt: null,
   updatedAt: null,
   ...extra,
@@ -101,14 +104,55 @@ describe("orderBranchTree", () => {
 
 describe("branch form", () => {
   it("head office can't have a parent", () => {
-    const result = branchFormSchema.safeParse({
+    const result = branchFormSchema(true).safeParse({
       ...newBranchValues({ countryCode: "JO", currencyCode: "JOD", timezone: "Asia/Amman" }),
       name: "HQ",
       isHeadOffice: true,
       parentBranchId: "abdoun",
+      taxRegistrationNumber: "123",
+      commercialRegistrationNumber: "CR-1",
     });
 
     expect(result.success).toBe(false);
+  });
+
+  const issuesOf = (isNew: boolean, values: Partial<ReturnType<typeof newBranchValues>>) => {
+    const result = branchFormSchema(isNew).safeParse({
+      ...newBranchValues({ countryCode: "JO", currencyCode: "JOD", timezone: "Asia/Amman" }),
+      name: "Khalda",
+      ...values,
+    });
+
+    return result.success ? [] : result.error.issues.map((issue) => `${issue.path.join(".")}:${issue.message}`);
+  };
+
+  it("a new branch needs its tax number and commercial registration (weekly edits v2 §5)", () => {
+    expect(issuesOf(true, {})).toEqual([
+      "taxRegistrationNumber:form.errors.taxNumberRequired",
+      "commercialRegistrationNumber:form.errors.commercialNumberRequired",
+    ]);
+    expect(issuesOf(true, { taxRegistrationNumber: " 123456789 ", commercialRegistrationNumber: "CR-1" })).toEqual([]);
+    // editing doesn't ask for them (they live in the tax settings)
+    expect(issuesOf(false, {})).toEqual([]);
+  });
+
+  it("the position is a pair, in range, up to 6 decimals (DLV §1)", () => {
+    const ok = { taxRegistrationNumber: "1", commercialRegistrationNumber: "2" };
+
+    expect(issuesOf(true, { ...ok, latitude: "31.9539" })).toEqual(["longitude:form.errors.coordinatesPair"]);
+    expect(issuesOf(true, { ...ok, latitude: "91", longitude: "35" })).toEqual(["latitude:form.errors.latitudeRange"]);
+    expect(issuesOf(true, { ...ok, latitude: "31.1234567", longitude: "35" })).toEqual(["latitude:form.errors.coordinateFormat"]);
+    expect(issuesOf(true, { ...ok, latitude: "31.953900", longitude: "-35.910600" })).toEqual([]);
+    expect(coordinatesOf({ latitude: "31.9539", longitude: "35.9106" })).toEqual({ latitude: 31.9539, longitude: 35.9106 });
+    expect(coordinatesOf({ latitude: "", longitude: "" })).toBeNull();
+  });
+
+  it("the position is patched as a pair, and cleared as null + null", () => {
+    const placed = branch("khalda", "Khalda", { latitude: 31.95, longitude: 35.91 });
+
+    expect(buildBranchPatch(placed, { ...branchFormValues(placed), longitude: "35.92" })).toEqual({ latitude: 31.95, longitude: 35.92 });
+    expect(buildBranchPatch(placed, { ...branchFormValues(placed), latitude: "", longitude: "" })).toEqual({ latitude: null, longitude: null });
+    expect(buildBranchPatch(placed, branchFormValues(placed))).toEqual({});
   });
 
   it("new branch takes the restaurant's country / currency / zone", () => {

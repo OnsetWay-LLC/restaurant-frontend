@@ -372,5 +372,48 @@
     "rateRange": "Gib einen Prozentsatz von 0 bis 100 ein (bis zu 4 Nachkommastellen).",
     "periodRequired": "Wähle den Monat.",
     "tooLong": "Zu lang."
+  },
+  "statement": {
+    "from": "Von",
+    "fromHint": "Leer = seit Beginn.",
+    "to": "Bis",
+    "toHint": "Leer = heute.",
+    "salaryOwed": "Ausstehendes Gehalt an den Mitarbeiter",
+    "advanceOwed": "Offener Vorschuss des Mitarbeiters",
+    "opening": "Zu Beginn des Zeitraums: Gehalt {{salary}} · Vorschuss {{advance}}",
+    "totals": {
+      "netSalary": "Nettogehalt",
+      "salaryPaid": "Gezahltes Gehalt",
+      "advancesGiven": "Gezahlte Vorschüsse",
+      "advancesRecovered": "Zurückgezahlte Vorschüsse"
+    },
+    "types": {
+      "payslip": "Gehaltsabrechnung",
+      "advance": "Vorschuss",
+      "voucher": "Zahlungsbeleg"
+    },
+    "payslipOf": "Gehaltsabrechnung — {{month}}",
+    "salary": "Gehalt",
+    "advance": "Vorschuss",
+    "balanceShort": "Saldo",
+    "showBreakdown": "Abrechnung anzeigen",
+    "hideBreakdown": "Abrechnung ausblenden",
+    "slip": {
+      "net": "Nettolohn",
+      "gross": "Bruttolohn",
+      "attendanceDeduction": "Abzug Anwesenheit",
+      "penalty": "Strafe",
+      "socialSecurity": "Sozialversicherung (Mitarbeiter)",
+      "advanceInstallment": "Vorschussrate"
+    },
+    "empty": "Keine Bewegungen in diesem Zeitraum",
+    "emptyHint": "Hier erscheinen freigegebene Abrechnungen und ausgezahlte Vorschüsse.",
+    "linesLabel": "Bewegungen",
+    "error": "Der Kontoauszug konnte nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "mine": {
+      "salaryOwed": "Ihr ausstehendes Gehalt",
+      "advanceOwed": "Ihr offener Vorschuss"
+    }
   }
 }

@@ -12,7 +12,9 @@
     "branchName": "Nome da filial",
     "contractType": "Tipo de propriedade",
     "headOffice": "Sede",
-    "parentBranch": "Filial principal"
+    "parentBranch": "Filial principal",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
   },
   "form": {
     "save": "Guardar alterações",
@@ -31,7 +33,13 @@
       "countryRequired": "Escolha um país.",
       "currencyRequired": "Escolha uma moeda.",
       "timezoneRequired": "Escolha um fuso horário.",
-      "headOfficeParent": "A sede não pode depender de outra filial."
+      "headOfficeParent": "A sede não pode depender de outra filial.",
+      "taxNumberRequired": "Introduza o número fiscal da filial.",
+      "commercialNumberRequired": "Introduza o número de registo comercial da filial.",
+      "coordinateFormat": "Escreva um número com até 6 casas decimais (por exemplo 31.953900).",
+      "latitudeRange": "A latitude está entre -90 e 90.",
+      "longitudeRange": "A longitude está entre -180 e 180.",
+      "coordinatesPair": "Introduza a latitude e a longitude juntas, ou deixe ambas vazias."
     }
   },
   "restaurant": {
@@ -150,7 +158,11 @@
       "structureFixed": "O lugar da filial na estrutura não pode mudar depois de criada.",
       "localeFromRestaurant": "País, moeda e fuso horário vêm do perfil do restaurante.",
       "created": "{{name}} adicionada.",
-      "saved": "{{name}} guardada."
+      "saved": "{{name}} guardada.",
+      "registrationTitle": "Registo fiscal",
+      "registrationHint": "Cada filial é uma entidade fiscal própria: os dois números são obrigatórios e não podem ser usados por outra filial. Pode alterá-los depois nas definições fiscais da filial.",
+      "locationTitle": "Localização no mapa",
+      "locationHint": "Necessária para as zonas de entrega desenhadas como um círculo à volta da filial. Copie-a de qualquer aplicação de mapas (até {{decimals}} casas decimais)."
     },
     "childCount_many": "{{count}} filiais dependentes",
     "remove": {

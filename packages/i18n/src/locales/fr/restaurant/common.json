@@ -27,7 +27,9 @@
       "hr": "Personnel",
       "accounting": "Comptabilité",
       "purchasing": "Achats",
-      "attendance": "Présence"
+      "attendance": "Présence",
+      "tax": "Taxes",
+      "delivery": "Livraison"
     },
     "roleDetail": "Rôle",
     "warehouseDetail": "Entrepôt",
@@ -101,7 +103,22 @@
     "announcements": "Annonces",
     "notificationSettings": "Paramètres des notifications",
     "supplyLinks": "Liens d'approvisionnement",
-    "menuBranding": "Identité du menu"
+    "menuBranding": "Identité du menu",
+    "approvalSettings": "Approbations",
+    "approvalInbox": "En attente de ma signature",
+    "taxSetup": "Paramètres fiscaux",
+    "taxBranchRates": "Taux de ma succursale",
+    "taxOverrides": "Succursales à taux propre",
+    "taxExemptions": "Factures exonérées",
+    "taxPreview": "Aperçu des taxes",
+    "taxAudit": "Historique des modifications fiscales",
+    "taxCalculationLog": "Journal des calculs",
+    "exchangeRates": "Taux de change",
+    "deliveryDrivers": "Livreurs",
+    "deliveryZones": "Zones de livraison",
+    "deliveryProviders": "Sociétés de livraison",
+    "deliveryProvider": "Société de livraison",
+    "deliveryPriceList": "Liste de prix"
   },
   "shell": {
     "online": "En ligne",
@@ -163,7 +180,20 @@
     "announcements": "Envoyez un message à tous, à certaines succursales ou à certains rôles.",
     "notificationSettings": "Horaires des rappels, heure d’exécution quotidienne et durée de conservation des notifications.",
     "supplyLinks": "Qui peut envoyer à qui : entrepôts et fournisseurs.",
-    "menuBranding": "Vos menus QR et imprimé : modèle, couleurs, logo et contenu."
+    "menuBranding": "Vos menus QR et imprimé : modèle, couleurs, logo et contenu.",
+    "approvalSettings": "Qui signe les bons, transferts et inventaires, et dans quel ordre.",
+    "approvalInbox": "Documents en attente de votre signature.",
+    "taxSetup": "Groupes, taux, prix, frais de service et ce qui manque encore.",
+    "taxBranchRates": "Les taux utilisés par cette succursale et son propre taux.",
+    "taxOverrides": "Les succursales qui n'appliquent pas le taux du siège, et pourquoi.",
+    "taxExemptions": "Organismes exonérés, leurs attestations et les approbations.",
+    "taxPreview": "Testez une facture et voyez comment la taxe est calculée.",
+    "taxAudit": "Chaque modification de la configuration fiscale.",
+    "taxCalculationLog": "Chaque calcul de taxe, tel qu'il a été effectué.",
+    "exchangeRates": "Taux pour les succursales dans une autre devise.",
+    "deliveryDrivers": "Les livreurs, leurs services et leur statut.",
+    "deliveryZones": "Où livre chaque succursale et à quel prix.",
+    "deliveryProviders": "Plateformes et flottes : conditions, clés, commissions et frais."
   },
   "home": {
     "greeting": {

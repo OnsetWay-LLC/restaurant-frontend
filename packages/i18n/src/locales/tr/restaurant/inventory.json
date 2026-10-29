@@ -9,7 +9,8 @@
     "unknownBranch": "Bilinmeyen şube",
     "wholeRestaurant": "Tüm restoran",
     "unknownWarehouse": "Bilinmeyen depo",
-    "unknownItem": "Bilinmeyen ürün"
+    "unknownItem": "Bilinmeyen ürün",
+    "optional": "isteğe bağlı"
   },
   "warehouses": {
     "title": "Depolar",
@@ -75,7 +76,8 @@
       "status": "Durum",
       "createdAt": "Oluşturulma",
       "updatedAt": "Son güncelleme",
-      "storageKind": "Depolama türü"
+      "storageKind": "Depolama türü",
+      "relocation": "Arşivlenince stoğu şuraya taşı"
     },
     "form": {
       "createTitle": "Yeni depo",
@@ -94,7 +96,9 @@
         "tooLong": "Metin çok uzun.",
         "branchRequired": "Bu deponun ait olduğu şubeyi seçin.",
         "nameTaken": "Başka bir depo bu adı kullanıyor."
-      }
+      },
+      "relocationHint": "Depo arşivlendiğinde içinde stok varsa önce tamamı buraya taşınır (maliyetiyle, son kullanma tarihi en yakın olan önce). Deponun boş olmasını şart koşmak için boş bırakın.",
+      "noRelocation": "Taşıma — depo boş olmalı"
     },
     "freeze": {
       "title": "{{name}} dondurulsun mu?",
@@ -163,8 +167,10 @@
         "stock": "Stoku gör",
         "stockQty": "Stoku gör",
         "openTransfers": "Transferleri aç",
-        "openCount": "Sayımları aç"
-      }
+        "openCount": "Sayımları aç",
+        "pickRelocation": "Taşınacak depoyu seçin"
+      },
+      "relocates": "İçinde kalan stok önce «{{name}}» deposuna taşınır, ardından depo arşivlenir. Rafları arşivlenir ve tedarik bağlantıları kaldırılır."
     },
     "restore": {
       "title": "«{{name}}» geri yüklensin mi?",
@@ -993,7 +999,8 @@
       "draft": "Taslak",
       "posted": "Kaydedildi",
       "cancelled": "İptal edildi",
-      "reversed": "Ters çevrildi"
+      "reversed": "Ters çevrildi",
+      "pending_approval": "Onay bekliyor"
     },
     "columns": {
       "number": "Numara",
@@ -1167,6 +1174,18 @@
         "confirm": "Ters çevir",
         "success": "{{number}} ters çevrildi.",
         "inWarning": "Bu malın bir kısmı kullanıldıysa başarısız olur."
+      },
+      "approve": "Onayla",
+      "reject": "Reddet",
+      "submit": {
+        "button": "Onaya gönder",
+        "title": "{{number}} onaya gönderilsin mi?",
+        "description": {
+          "in": "İlk onay seviyesine gider. Stok ve hesaplar yalnızca son imzadan sonra değişir.",
+          "out": "İlk onay seviyesine gider. Stok ve hesaplar yalnızca son imzadan sonra değişir."
+        },
+        "confirm": "Gönder",
+        "success": "{{number}} onaya gönderildi."
       }
     },
     "lineError": "Satır {{line}}: {{message}}",
@@ -1183,7 +1202,12 @@
       "reversedTitle": "Ters çevrildi {{date}}",
       "batch": "Parti",
       "newBatch": "yeni",
-      "unitCost": "Birim başına {{cost}}"
+      "unitCost": "Birim başına {{cost}}",
+      "rejectedTitle": "Reddedildi — taslağa döndü",
+      "rejectedDescription": "Neden: {{reason}}. Düzeltip yeniden gönderin.",
+      "draftNeedsApproval": "Bu fiş türü onay gerektirir: gönderin, son imza kaydeder.",
+      "pendingTitle": "Onay bekliyor",
+      "pendingStep": "Seviye {{n}} / {{total}} — {{name}}. Beklerken düzenlenemez."
     }
   },
   "voucherTypes": {
@@ -1211,7 +1235,8 @@
       "name": "Ad",
       "direction": "Yön",
       "effect": "Etki",
-      "order": "Listedeki sıra"
+      "order": "Listedeki sıra",
+      "prefix": "Numara öneki"
     },
     "directionHint": {
       "in": "Stoku artırır.",
@@ -1232,8 +1257,11 @@
         "nameRequired": "Adı girin.",
         "tooLong": "Bu çok uzun.",
         "effectRequired": "Türün ne yaptığını seçin.",
-        "sortInvalid": "0 veya daha büyük bir tam sayı girin."
-      }
+        "sortInvalid": "0 veya daha büyük bir tam sayı girin.",
+        "prefixInvalid": "Boşluk ve sembol olmadan 2–10 Latin harf veya rakam kullanın."
+      },
+      "prefixHint": "2–10 harf veya rakam. İlk fiş {{example}} olur. Eskisi gibi yöne göre numaralandırmak için boş bırakın; mevcut fişler numaralarını korur.",
+      "prefixBranch": "ŞUBE"
     }
   },
   "counts": {
@@ -1245,7 +1273,8 @@
     "status": {
       "open": "Sayılıyor",
       "posted": "Onaylandı",
-      "cancelled": "İptal edildi"
+      "cancelled": "İptal edildi",
+      "pending_approval": "Onay bekliyor"
     },
     "type": {
       "full": {
@@ -1341,7 +1370,11 @@
       "postedTitle": "Onaylandı {{date}}",
       "postedDescription": "Her fark, yevmiye kaydıyla birlikte düzeltme olarak işlendi.",
       "toMovements": "Düzeltmeleri gör",
-      "cancelledTitle": "İptal edildi {{date}}"
+      "cancelledTitle": "İptal edildi {{date}}",
+      "rejectedTitle": "Reddedildi — yeniden sayım",
+      "rejectedDescription": "Neden: {{reason}}. Miktarları düzeltip yeniden gönderin.",
+      "pendingTitle": "Onay bekliyor",
+      "pendingStep": "Seviye {{n}} / {{total}} — {{name}}. Beklerken miktarlar değiştirilemez."
     },
     "stats": {
       "counted": "Sayılan",
@@ -1377,6 +1410,15 @@
         "confirm": "Sayımı iptal et",
         "success": "{{number}} sayımı iptal edildi.",
         "description": "Hiçbir şey işlenmez. Dondurulmuş depo çözülür."
+      },
+      "approveLevel": "Onayla",
+      "reject": "Reddet",
+      "submit": {
+        "button": "Onaya gönder",
+        "title": "{{number}} sayımı onaya gönderilsin mi?",
+        "description": "Her satır sayılmış olmalı. Son imza sayımı kaydedene ya da iptal edilene kadar depo dondurulmuş kalır.",
+        "confirm": "Gönder",
+        "success": "{{number}} sayımı onaya gönderildi."
       }
     },
     "add": {
@@ -1814,7 +1856,8 @@
       "fully_received": "Tamamen teslim alındı",
       "closed": "Kapatıldı",
       "recalled": "Sevkiyat geri çağrıldı",
-      "reversed": "Ters çevrildi"
+      "reversed": "Ters çevrildi",
+      "approval_signed": "Bir onay seviyesi imzalandı"
     },
     "templates": {
       "title": "Şablonlar",

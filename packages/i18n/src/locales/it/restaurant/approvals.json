@@ -1,0 +1,159 @@
+{
+  "documents": {
+    "inv_voucher": "Buoni (carico e scarico)",
+    "trf_transfer": "Trasferimenti",
+    "inv_stock_count": "Inventari",
+    "one": {
+      "inv_voucher": "Buono",
+      "trf_transfer": "Trasferimento",
+      "inv_stock_count": "Inventario"
+    }
+  },
+  "direction": {
+    "in": "Carico",
+    "out": "Scarico"
+  },
+  "roleFallback": "Ruolo",
+  "path": {
+    "title": "Firme",
+    "description": "Ogni livello firma in ordine; l’ultima firma lo rende effettivo.",
+    "round": "Giro {{n}}: le firme sono ripartite dopo un rifiuto.",
+    "roundN": "Giro {{n}}",
+    "earlier": "Giri precedenti",
+    "levelN": "Livello {{n}}",
+    "levelOf": "Livello {{n}} di {{total}}",
+    "now": "In attesa ora",
+    "whoSigns": "Firma: {{who}}",
+    "approved": "Approvato da {{name}}",
+    "rejected": "Rifiutato da {{name}}",
+    "asRole": "come {{role}}",
+    "byName": "per nome",
+    "byPermission": "per permesso",
+    "mode": {
+      "none": {
+        "title": "Nessuna approvazione",
+        "description": "Ha effetto appena completato."
+      },
+      "permission": {
+        "title": "Approvazione per permesso",
+        "description": "Chiunque abbia il permesso di approvare può approvarlo; nessun livello."
+      },
+      "policy": {
+        "title": "Approvazione a livelli",
+        "description": "Ogni livello firma in ordine."
+      }
+    }
+  },
+  "decide": {
+    "cancel": "Annulla",
+    "saving": "Salvataggio…",
+    "note": "Nota",
+    "noteHint": "Facoltativa: mostrata con la tua firma.",
+    "reason": "Motivo",
+    "reasonHint": "Obbligatorio, 3–500 caratteri. Lo vedrà chi l’ha inviato.",
+    "notApprover": "Non sei tra i firmatari di «{{level}}». Possono firmare: {{who}}.",
+    "approve": {
+      "button": "Approva",
+      "title": "Approvare {{number}}?",
+      "confirm": "Approva",
+      "success": "La tua firma su {{number}} è salvata.",
+      "description": {
+        "inv_voucher": "Se il tuo è l’ultimo livello, il buono viene registrato e la merce si muove subito.",
+        "trf_transfer": "Se il tuo è l’ultimo livello, il trasferimento è approvato e può essere spedito.",
+        "inv_stock_count": "Se il tuo è l’ultimo livello, l’inventario viene registrato e le differenze diventano rettifiche."
+      }
+    },
+    "reject": {
+      "button": "Rifiuta",
+      "title": "Rifiutare {{number}}?",
+      "confirm": "Rifiuta",
+      "success": "{{number}} rifiutato.",
+      "description": {
+        "inv_voucher": "Il buono torna bozza con il tuo motivo. Al nuovo invio, le firme ricominciano.",
+        "trf_transfer": "Il trasferimento è rifiutato e il richiedente vede il tuo motivo.",
+        "inv_stock_count": "L’inventario si riapre per il conteggio con il tuo motivo. Al nuovo invio, le firme ricominciano."
+      }
+    },
+    "namedPeople_one": "{{count}} persona nominata",
+    "namedPeople_other": "{{count}} persone nominate"
+  },
+  "settings": {
+    "title": "Approvazioni",
+    "description": "Scegli chi deve firmare buoni, trasferimenti e inventari prima che abbiano effetto.",
+    "error": "Impossibile caricare le impostazioni di approvazione.",
+    "retry": "Riprova",
+    "edit": "Modifica",
+    "set": "Imposta",
+    "remove": "Rimuovi",
+    "removeTitle": "Rimuovere l’impostazione di {{name}}?",
+    "removeDescription": "Questi documenti tornano al solito: li approva chi ha il permesso di approvare. I documenti in attesa mantengono le firme.",
+    "removed": "Impostazione di {{name}} rimossa.",
+    "saved": "Impostazione di {{name}} salvata.",
+    "save": "Salva impostazione",
+    "sheetDescription": "Chi firma e in che ordine.",
+    "modeLabel": "Approvazione",
+    "levelsTitle": "Approvazione a livelli",
+    "levelsHint": "Da 1 a 5 livelli in ordine; chiunque sia indicato in un livello può firmarlo.",
+    "noneTitle": "Nessuna approvazione",
+    "levelN": "Livello {{n}}",
+    "afterPrevious": "dopo il precedente",
+    "removeLevel": "Rimuovi livello {{n}}",
+    "levelName": "Nome del livello",
+    "levelNamePlaceholder": "es. Responsabile di filiale",
+    "whoSigns": "Chi firma",
+    "whoSignsHint": "Scegli ruoli, persone o entrambi. Basta la firma di uno.",
+    "rolesOf": "Ruoli del livello {{n}}",
+    "people": "Persone per nome",
+    "peopleHint": "Facoltativo, oltre ai ruoli.",
+    "addPerson": "Aggiungi persona…",
+    "noPeople": "Nessuna persona corrispondente",
+    "removePerson": "Rimuovi {{name}}",
+    "addLevel": "Aggiungi livello",
+    "maxLevels": "Fino a {{max}} livelli.",
+    "notes": "Note",
+    "optional": "facoltativo",
+    "appliesToWaiting": "La modifica vale anche per i documenti in attesa: il loro livello attuale viene letto dalla nuova impostazione.",
+    "forType": "Tipo di buono: {{type}}",
+    "addType": "Aggiungi",
+    "addTypeTitle": "Impostazione per un tipo di buono",
+    "addTypeHint": "Sostituisce l’impostazione generale dei buoni solo per quel tipo.",
+    "pickType": "Scegli un tipo di buono",
+    "voucherHint": "Vale per ogni tipo di buono senza impostazione propria.",
+    "signingNote": "Firmare è un clic su «Approva», senza PIN né password. Nessuno firma un documento creato da sé, né due livelli dello stesso giro.",
+    "noneHint": {
+      "inv_voucher": "I buoni vengono registrati subito.",
+      "trf_transfer": "I trasferimenti si approvano da soli all’invio.",
+      "inv_stock_count": "Gli inventari vengono approvati direttamente."
+    },
+    "state": {
+      "levels_one": "{{count}} livello",
+      "levels_other": "{{count}} livelli",
+      "none": "Nessuna approvazione",
+      "noneHint": "Ha effetto subito.",
+      "permission": "Per permesso",
+      "permissionHint": "Non impostato: approva chi ha il permesso di approvare."
+    },
+    "hint": {
+      "inv_voucher": "Buoni di carico e scarico.",
+      "trf_transfer": "Richieste di spostare merce tra magazzini.",
+      "inv_stock_count": "Inventari completi e a campione, prima di registrare le differenze."
+    },
+    "errors": {
+      "levelNameRequired": "Dai un nome al livello.",
+      "tooLong": "Troppo lungo.",
+      "tooManyLevels": "Fino a 5 livelli.",
+      "levelsRequired": "Aggiungi almeno un livello.",
+      "levelEmpty": "Scegli almeno un ruolo o una persona per questo livello."
+    }
+  },
+  "inbox": {
+    "title": "In attesa della mia firma",
+    "description": "Buoni, trasferimenti e inventari di cui puoi firmare il livello attuale.",
+    "error": "Impossibile caricare i documenti in attesa.",
+    "empty": "Niente ti aspetta",
+    "emptyHint": "Quando un documento raggiunge un livello che firmi, compare qui.",
+    "step": "Livello {{n}} di {{total}}",
+    "madeBy": "Creato da {{name}}",
+    "sentBy": "inviato da {{name}}"
+  }
+}

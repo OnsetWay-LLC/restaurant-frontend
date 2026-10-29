@@ -1,0 +1,157 @@
+{
+  "documents": {
+    "inv_voucher": "单据（入库与出库）",
+    "trf_transfer": "调拨",
+    "inv_stock_count": "盘点",
+    "one": {
+      "inv_voucher": "单据",
+      "trf_transfer": "调拨",
+      "inv_stock_count": "盘点"
+    }
+  },
+  "direction": {
+    "in": "入库",
+    "out": "出库"
+  },
+  "roleFallback": "角色",
+  "path": {
+    "title": "签字",
+    "description": "各级按顺序签字，最后一个签字使其生效。",
+    "round": "第 {{n}} 轮：被驳回后签字已重新开始。",
+    "roundN": "第 {{n}} 轮",
+    "earlier": "以往轮次",
+    "levelN": "第 {{n}} 级",
+    "levelOf": "第 {{n}} 级，共 {{total}} 级",
+    "now": "当前等待",
+    "whoSigns": "签字人：{{who}}",
+    "approved": "{{name}} 已批准",
+    "rejected": "{{name}} 已驳回",
+    "asRole": "以 {{role}} 身份",
+    "byName": "按姓名",
+    "byPermission": "按权限",
+    "mode": {
+      "none": {
+        "title": "无需审批",
+        "description": "完成后立即生效。"
+      },
+      "permission": {
+        "title": "按权限审批",
+        "description": "拥有审批权限的任何人都可以批准，无审批级别。"
+      },
+      "policy": {
+        "title": "分级审批",
+        "description": "各级按顺序签字。"
+      }
+    }
+  },
+  "decide": {
+    "cancel": "取消",
+    "saving": "正在保存…",
+    "note": "备注",
+    "noteHint": "可选，会与您的签字一起显示。",
+    "reason": "原因",
+    "reasonHint": "必填，3–500 个字符。提交人会看到。",
+    "notApprover": "您不是“{{level}}”的签字人。可签字的有：{{who}}。",
+    "approve": {
+      "button": "批准",
+      "title": "批准 {{number}}？",
+      "confirm": "批准",
+      "success": "您在 {{number}} 上的签字已保存。",
+      "description": {
+        "inv_voucher": "如果您是最后一级，单据将立即过账，库存随即变动。",
+        "trf_transfer": "如果您是最后一级，调拨将获批并可以发货。",
+        "inv_stock_count": "如果您是最后一级，盘点将过账，差异转为调整。"
+      }
+    },
+    "reject": {
+      "button": "驳回",
+      "title": "驳回 {{number}}？",
+      "confirm": "驳回",
+      "success": "{{number}} 已驳回。",
+      "description": {
+        "inv_voucher": "单据将带着您的原因退回草稿。重新提交时签字将从头开始。",
+        "trf_transfer": "调拨被驳回，申请人会看到您的原因。",
+        "inv_stock_count": "盘点将带着您的原因重新开放计数。重新提交时签字将从头开始。"
+      }
+    },
+    "namedPeople_other": "{{count}} 位指定人员"
+  },
+  "settings": {
+    "title": "审批设置",
+    "description": "选择单据、调拨和盘点生效前必须由谁签字。",
+    "error": "无法加载审批设置。",
+    "retry": "重试",
+    "edit": "编辑",
+    "set": "设置",
+    "remove": "删除",
+    "removeTitle": "删除 {{name}} 的设置？",
+    "removeDescription": "这些单据将恢复常规方式：由拥有审批权限的人批准。正在等待的单据保留已有签字。",
+    "removed": "已删除 {{name}} 的设置。",
+    "saved": "已保存 {{name}} 的设置。",
+    "save": "保存设置",
+    "sheetDescription": "由谁签字，以及签字顺序。",
+    "modeLabel": "审批",
+    "levelsTitle": "分级审批",
+    "levelsHint": "按顺序设置 1 到 5 级；某一级中列出的任何人都可以签字。",
+    "noneTitle": "无需审批",
+    "levelN": "第 {{n}} 级",
+    "afterPrevious": "在上一级之后",
+    "removeLevel": "删除第 {{n}} 级",
+    "levelName": "级别名称",
+    "levelNamePlaceholder": "例如：门店经理",
+    "whoSigns": "由谁签字",
+    "whoSignsHint": "选择角色、人员或两者，任意一人签字即可。",
+    "rolesOf": "第 {{n}} 级的角色",
+    "people": "指定人员",
+    "peopleHint": "可选，在角色之外补充。",
+    "addPerson": "添加人员…",
+    "noPeople": "没有匹配的人员",
+    "removePerson": "移除 {{name}}",
+    "addLevel": "添加级别",
+    "maxLevels": "最多 {{max}} 级。",
+    "notes": "备注",
+    "optional": "可选",
+    "appliesToWaiting": "修改同样适用于正在等待的单据：其当前级别将按新设置读取。",
+    "forType": "单据类型：{{type}}",
+    "addType": "添加",
+    "addTypeTitle": "为某一单据类型单独设置",
+    "addTypeHint": "仅对该类型替代单据的通用设置。",
+    "pickType": "选择单据类型",
+    "voucherHint": "适用于所有没有单独设置的单据类型。",
+    "signingNote": "签字只需点击“批准”，无需 PIN 或密码。任何人都不能为自己创建的单据签字，也不能在同一轮签两级。",
+    "noneHint": {
+      "inv_voucher": "单据立即过账。",
+      "trf_transfer": "调拨提交后自动获批。",
+      "inv_stock_count": "盘点直接审批。"
+    },
+    "state": {
+      "levels_other": "{{count}} 级",
+      "none": "无需审批",
+      "noneHint": "立即生效。",
+      "permission": "按权限",
+      "permissionHint": "未设置：由拥有审批权限的人批准。"
+    },
+    "hint": {
+      "inv_voucher": "入库和出库单据。",
+      "trf_transfer": "在仓库之间移动库存的申请。",
+      "inv_stock_count": "全面盘点和抽盘，在差异过账之前。"
+    },
+    "errors": {
+      "levelNameRequired": "请为该级别命名。",
+      "tooLong": "内容过长。",
+      "tooManyLevels": "最多 5 级。",
+      "levelsRequired": "请至少添加一个级别。",
+      "levelEmpty": "请为该级别至少选择一个角色或人员。"
+    }
+  },
+  "inbox": {
+    "title": "待我签字",
+    "description": "当前级别可由您签字的单据、调拨和盘点。",
+    "error": "无法加载待签字的单据。",
+    "empty": "没有等待您签字的内容",
+    "emptyHint": "当某个单据到达您负责签字的级别时，会显示在这里。",
+    "step": "第 {{n}} 级，共 {{total}} 级",
+    "madeBy": "创建人：{{name}}",
+    "sentBy": "提交人：{{name}}"
+  }
+}

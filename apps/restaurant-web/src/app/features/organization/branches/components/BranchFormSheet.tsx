@@ -47,11 +47,14 @@ import {
   branchFormSchema,
   branchFormValues,
   buildBranchPatch,
+  COORDINATE_DECIMALS,
+  coordinatesOf,
   generateBranchCode,
   isBranchNameTaken,
   newBranchValues,
   orderBranchTree,
   parentCandidates,
+  REGISTRATION_MAX,
   type BranchFormValues,
 } from "../branch-logic";
 
@@ -95,6 +98,12 @@ const NO_PARENT = "__none__";
  *   shown read-only when editing
  * - edit sends only what changed; Save is off
  *   until something changes (BRANCH_UPDATE_EMPTY)
+ * - a new branch needs its tax number and
+ *   commercial registration (both unique —
+ *   weekly edits v2 §5); later changes live in
+ *   the branch's tax settings
+ * - map position: latitude + longitude
+ *   together, or neither (DLV §1)
  */
 export function BranchFormSheet({
   open,
@@ -153,6 +162,15 @@ export function BranchFormSheet({
       [branch, defaults],
     );
 
+  const schema =
+    useMemo(
+      () =>
+        branchFormSchema(
+          !isEdit,
+        ),
+      [isEdit],
+    );
+
   const {
     form,
     alert,
@@ -160,8 +178,7 @@ export function BranchFormSheet({
     submit,
   } =
     useServerForm<BranchFormValues>({
-      schema:
-        branchFormSchema,
+      schema,
       defaultValues:
         initial,
       fieldCodes: {
@@ -171,6 +188,15 @@ export function BranchFormSheet({
           "parentBranchId",
         INVALID_PARENT_BRANCH:
           "parentBranchId",
+        TAX_REGISTRATION_ALREADY_USED:
+          "taxRegistrationNumber",
+        COMMERCIAL_REGISTRATION_ALREADY_USED:
+          "commercialRegistrationNumber",
+        BRANCH_COORDINATES_PAIR:
+          "latitude",
+        // ACC-FX §4: fixed after the branch's first entry
+        BRANCH_CURRENCY_LOCKED:
+          "currencyCode",
       },
     });
 
@@ -339,6 +365,13 @@ export function BranchFormSheet({
             values.timezoneCode,
           country_code:
             values.countryCode,
+          tax_registration_number:
+            values.taxRegistrationNumber.trim(),
+          commercial_registration_number:
+            values.commercialRegistrationNumber.trim(),
+          ...(coordinatesOf(
+            values,
+          ) ?? {}),
         });
       } catch (error) {
         if (
@@ -634,6 +667,139 @@ export function BranchFormSheet({
           )}
         </p>
       )}
+
+      {!isEdit && (
+        <section className="grid gap-3 border-t border-border pt-4">
+          <div>
+            <h3 className="type-label font-semibold text-fg">
+              {t(
+                "branches.form.registrationTitle",
+              )}
+            </h3>
+            <p className="type-caption text-fg-secondary">
+              {t(
+                "branches.form.registrationHint",
+              )}
+            </p>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <FormField
+              id="branch-tax-number"
+              label={t(
+                "fields.taxNumber",
+              )}
+              required
+              error={fieldErrorText(
+                errors.taxRegistrationNumber,
+                t,
+              )}
+            >
+              <Input
+                id="branch-tax-number"
+                dir="ltr"
+                autoComplete="off"
+                maxLength={REGISTRATION_MAX}
+                {...form.register(
+                  "taxRegistrationNumber",
+                )}
+              />
+            </FormField>
+
+            <FormField
+              id="branch-commercial-number"
+              label={t(
+                "fields.commercialRegistrationNumber",
+              )}
+              required
+              error={fieldErrorText(
+                errors.commercialRegistrationNumber,
+                t,
+              )}
+            >
+              <Input
+                id="branch-commercial-number"
+                dir="ltr"
+                autoComplete="off"
+                maxLength={REGISTRATION_MAX}
+                {...form.register(
+                  "commercialRegistrationNumber",
+                )}
+              />
+            </FormField>
+          </div>
+        </section>
+      )}
+
+      <section className="grid gap-3 border-t border-border pt-4">
+        <div>
+          <h3 className="type-label font-semibold text-fg">
+            {t(
+              "branches.form.locationTitle",
+            )}{" "}
+            <span className="font-normal text-fg-muted">
+              ({t(
+                "form.optional",
+              )})
+            </span>
+          </h3>
+          <p className="type-caption text-fg-secondary">
+            {t(
+              "branches.form.locationHint",
+              {
+                decimals:
+                  COORDINATE_DECIMALS,
+              },
+            )}
+          </p>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <FormField
+            id="branch-latitude"
+            label={t(
+              "fields.latitude",
+            )}
+            error={fieldErrorText(
+              errors.latitude,
+              t,
+            )}
+          >
+            <Input
+              id="branch-latitude"
+              dir="ltr"
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder="31.953900"
+              {...form.register(
+                "latitude",
+              )}
+            />
+          </FormField>
+
+          <FormField
+            id="branch-longitude"
+            label={t(
+              "fields.longitude",
+            )}
+            error={fieldErrorText(
+              errors.longitude,
+              t,
+            )}
+          >
+            <Input
+              id="branch-longitude"
+              dir="ltr"
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder="35.910600"
+              {...form.register(
+                "longitude",
+              )}
+            />
+          </FormField>
+        </div>
+      </section>
     </FormSheet>
   );
 }

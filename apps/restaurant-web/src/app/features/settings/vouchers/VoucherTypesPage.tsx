@@ -435,6 +435,18 @@ function TypeRow({
               {t("voucherTypes.readyMade")}
             </Badge>
           )}
+          {type.numberPrefix && (
+            <Badge
+              variant="neutral"
+              title={t(
+                "voucherTypes.fields.prefix",
+              )}
+            >
+              <span dir="ltr">
+                {type.numberPrefix}-…
+              </span>
+            </Badge>
+          )}
         </p>
         <p className="type-caption text-fg-secondary">
           {t(

@@ -12,7 +12,9 @@
     "branchName": "Şube adı",
     "contractType": "Sahiplik türü",
     "headOffice": "Genel merkez",
-    "parentBranch": "Bağlı olduğu şube"
+    "parentBranch": "Bağlı olduğu şube",
+    "latitude": "Enlem",
+    "longitude": "Boylam"
   },
   "form": {
     "save": "Değişiklikleri kaydet",
@@ -31,7 +33,13 @@
       "countryRequired": "Bir ülke seçin.",
       "currencyRequired": "Bir para birimi seçin.",
       "timezoneRequired": "Bir saat dilimi seçin.",
-      "headOfficeParent": "Genel merkez başka bir şubeye bağlı olamaz."
+      "headOfficeParent": "Genel merkez başka bir şubeye bağlı olamaz.",
+      "taxNumberRequired": "Şubenin vergi numarasını girin.",
+      "commercialNumberRequired": "Şubenin ticaret sicil numarasını girin.",
+      "coordinateFormat": "En fazla 6 ondalıklı bir sayı yazın (ör. 31.953900).",
+      "latitudeRange": "Enlem -90 ile 90 arasındadır.",
+      "longitudeRange": "Boylam -180 ile 180 arasındadır.",
+      "coordinatesPair": "Enlem ve boylamı birlikte girin ya da ikisini de boş bırakın."
     }
   },
   "restaurant": {
@@ -150,7 +158,11 @@
       "structureFixed": "Şubenin yapıdaki yeri oluşturulduktan sonra değiştirilemez.",
       "localeFromRestaurant": "Ülke, para birimi ve saat dilimi restoran profilinden alınır.",
       "created": "{{name}} eklendi.",
-      "saved": "{{name}} kaydedildi."
+      "saved": "{{name}} kaydedildi.",
+      "registrationTitle": "Vergi kaydı",
+      "registrationHint": "Her şube ayrı bir vergi mükellefidir: iki numara da zorunludur ve başka bir şube tarafından kullanılamaz. Daha sonra şubenin vergi ayarlarından değiştirebilirsiniz.",
+      "locationTitle": "Haritadaki konum",
+      "locationHint": "Şubenin çevresine daire olarak çizilen teslimat bölgeleri için gerekir. Herhangi bir harita uygulamasından kopyalayın (en fazla {{decimals}} ondalık)."
     },
     "remove": {
       "button": "Şubeyi sil",

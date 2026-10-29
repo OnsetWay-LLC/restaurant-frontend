@@ -3,37 +3,38 @@ import {
 } from "react";
 
 import {
+  Award,
   Banknote,
   BriefcaseBusiness,
   Building2,
-  CalendarCheck2,
-  CalendarClock,
-  CalendarX2,
   Cake,
   CalendarCheck,
+  CalendarCheck2,
+  CalendarClock,
   CalendarHeart,
+  CalendarX2,
   FileSignature,
   FileSpreadsheet,
   FileText,
   Fingerprint,
   Flag,
   HandCoins,
-  Award,
   Hash,
   IdCard,
   Info,
   Landmark,
+  Network,
   Pause,
   Pencil,
-  Play,
   Plane,
+  Play,
   Scale,
+  ScrollText,
   ShieldCheck,
   TrendingUp,
   UserRound,
   UserX,
   Wallet,
-  Network,
 } from "lucide-react";
 
 import {
@@ -92,6 +93,7 @@ import {
   ADV,
   ATT,
   DISC,
+  EmployeeStatementPanel,
   PAY,
   PERF,
 } from "@onsetway/self-service";
@@ -648,6 +650,27 @@ export function EmployeeProfilePage() {
                           <EmployeeReviewsPanel
                             employeeId={employee.id}
                             employeeName={employee.fullName}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+                ...(canViewPayroll
+                  ? [
+                      {
+                        value: "statement",
+                        label: t(
+                          "employees.profile.tabs.statement",
+                        ),
+                        icon: (
+                          <ScrollText
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: (
+                          <EmployeeStatementPanel
+                            employeeId={employee.id}
                           />
                         ),
                       },

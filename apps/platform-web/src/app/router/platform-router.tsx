@@ -34,6 +34,7 @@ import {
   AttendanceSection,
   AdvancesSection,
   PayslipsSection,
+  StatementSection,
   RequestsSection,
   ScheduleSection,
   SecuritySection,
@@ -233,6 +234,10 @@ export const platformRouter =
             {
               path: "payslips",
               element: <PayslipsSection />,
+            },
+            {
+              path: "statement",
+              element: <StatementSection />,
             },
             {
               path: "security",

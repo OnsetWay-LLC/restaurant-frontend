@@ -16,7 +16,9 @@
     "HRM": "الموظفون والموارد البشرية",
     "MNU": "المنيو",
     "TEST": "اختبار النظام",
-    "NTF": "الإشعارات"
+    "NTF": "الإشعارات",
+    "TAX": "الضريبة",
+    "DLV": "التوصيل"
   },
   "resources": {
     "org.restaurant": "ملف المطعم",
@@ -116,7 +118,22 @@
     "test": "صلاحية اختبار",
     "ntf.settings": "إعدادات الإشعارات",
     "ntf.announcement": "الإعلانات",
-    "mnu.branding": "هوية المينو"
+    "mnu.branding": "هوية المينو",
+    "tax.config": "إعدادات الضريبة",
+    "tax.branch_rate": "نسبة ضريبة الفرع",
+    "tax.compute": "حساب الضريبة",
+    "tax.calculation_log": "سجل حسابات الضريبة",
+    "tax.exemption": "الإعفاءات الضريبية",
+    "org.fx_rate": "أسعار الصرف",
+    "delivery.zone": "مناطق التوصيل",
+    "delivery.driver": "السائقون",
+    "delivery.driver.shift": "شفتات السائقين",
+    "delivery.provider": "شركات التوصيل",
+    "delivery.provider.credentials": "مفاتيح شركات التوصيل",
+    "delivery.commission": "عمولات التوصيل",
+    "delivery.fee_policy": "تحمّل رسوم التوصيل",
+    "delivery.price_list": "قوائم أسعار المنصات",
+    "delivery.menu_mapping": "مطابقة أصناف المنصات"
   },
   "resourceHints": {
     "sec.scope": "من لديه أي دور، وأين",
@@ -178,7 +195,11 @@
     "configure_tax": "الضريبة",
     "suspend": "إيقاف البيع مؤقتًا",
     "override_branch": "تخصيص للفرع",
-    "read": "قراءة"
+    "read": "قراءة",
+    "preview": "معاينة",
+    "request": "طلب",
+    "override": "تجاوز",
+    "publish": "نشر"
   },
   "apps": {
     "restaurant": {

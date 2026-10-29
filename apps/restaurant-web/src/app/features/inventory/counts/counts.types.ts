@@ -1,3 +1,8 @@
+import type {
+  DocumentApproval,
+  DocumentApprovalDto,
+} from "../../approvals/approvals.types";
+
 /*
  * ==========================================
  * STOCK COUNTS
@@ -19,8 +24,14 @@
  * holds stock. Quantities are in the item's
  * BASE unit, as strings ("48.0000").
  */
+/*
+ * pending_approval (APR §4): sent for
+ * signatures; the last one posts it, a
+ * rejection opens it again for counting.
+ */
 export const COUNT_STATUSES = [
   "open",
+  "pending_approval",
   "posted",
   "cancelled",
 ] as const;
@@ -114,6 +125,14 @@ export interface CountDto {
   cancel_reason: string | null;
 
   /*
+   * APR §4 (details only).
+   */
+  submitted_at?: string | null;
+  rejected_at?: string | null;
+  rejection_reason?: string | null;
+  approval?: DocumentApprovalDto | null;
+
+  /*
    * Not in the list.
    */
   lines?: CountLineDto[];
@@ -138,6 +157,9 @@ export interface Count {
   postedAt: string | null;
   cancelledAt: string | null;
   cancelReason: string | null;
+  submittedAt: string | null;
+  rejectionReason: string | null;
+  approval: DocumentApproval | null;
   lines: CountLine[];
 }
 

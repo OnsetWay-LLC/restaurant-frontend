@@ -504,6 +504,12 @@
       },
       "warehouse_frozen": {
         "title": "有仓库已冻结"
+      },
+      "voucher_rejected": {
+        "title": "您的单据被退回"
+      },
+      "count_rejected": {
+        "title": "您的盘点被退回"
       }
     },
     "transfer": {
@@ -582,6 +588,12 @@
       },
       "mapping_missing": {
         "title": "缺少科目映射"
+      },
+      "fx_fetch_failed": {
+        "title": "无法获取汇率"
+      },
+      "fx_rate_missing": {
+        "title": "部分币种今日无汇率"
       }
     },
     "security": {
@@ -616,6 +628,19 @@
     "announcement": {
       "published": {
         "title": "管理层发布了新公告"
+      }
+    },
+    "tax": {
+      "exemption_pending": {
+        "title": "一张免税发票待您审批",
+        "group_one": "一张免税发票待您审批",
+        "group_other": "{{count}} 张免税发票待您审批"
+      },
+      "exemption_approved": {
+        "title": "您的免税申请已获批准"
+      },
+      "exemption_rejected": {
+        "title": "您的免税申请已被拒绝"
       }
     }
   },

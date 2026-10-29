@@ -372,5 +372,48 @@
     "rateRange": "Introduza uma percentagem de 0 a 100 (até 4 casas decimais).",
     "periodRequired": "Escolha o mês.",
     "tooLong": "Demasiado longo."
+  },
+  "statement": {
+    "from": "De",
+    "fromHint": "Vazio = desde o início.",
+    "to": "Até",
+    "toHint": "Vazio = hoje.",
+    "salaryOwed": "Salário devido ao funcionário",
+    "advanceOwed": "Adiantamento em dívida do funcionário",
+    "opening": "No início do período: salário {{salary}} · adiantamento {{advance}}",
+    "totals": {
+      "netSalary": "Salário líquido",
+      "salaryPaid": "Salário pago",
+      "advancesGiven": "Adiantamentos pagos",
+      "advancesRecovered": "Adiantamentos recuperados"
+    },
+    "types": {
+      "payslip": "Recibo de vencimento",
+      "advance": "Adiantamento",
+      "voucher": "Documento de pagamento"
+    },
+    "payslipOf": "Recibo — {{month}}",
+    "salary": "Salário",
+    "advance": "Adiantamento",
+    "balanceShort": "Saldo",
+    "showBreakdown": "Ver o recibo",
+    "hideBreakdown": "Ocultar o recibo",
+    "slip": {
+      "net": "Líquido",
+      "gross": "Bruto",
+      "attendanceDeduction": "Desconto de assiduidade",
+      "penalty": "Penalização",
+      "socialSecurity": "Segurança social (funcionário)",
+      "advanceInstallment": "Prestação do adiantamento"
+    },
+    "empty": "Sem movimentos neste período",
+    "emptyHint": "Aqui aparecem os recibos aprovados e os adiantamentos pagos.",
+    "linesLabel": "Movimentos",
+    "error": "Não foi possível carregar o extrato",
+    "retry": "Tentar novamente",
+    "mine": {
+      "salaryOwed": "Salário que lhe é devido",
+      "advanceOwed": "Adiantamento que ainda deve"
+    }
   }
 }

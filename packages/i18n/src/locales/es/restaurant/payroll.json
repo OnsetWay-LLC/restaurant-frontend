@@ -372,5 +372,48 @@
     "rateRange": "Introduce un porcentaje del 0 al 100 (hasta 4 decimales).",
     "periodRequired": "Elige el mes.",
     "tooLong": "Demasiado largo."
+  },
+  "statement": {
+    "from": "Desde",
+    "fromHint": "Vacío = desde el inicio.",
+    "to": "Hasta",
+    "toHint": "Vacío = hoy.",
+    "salaryOwed": "Salario debido al empleado",
+    "advanceOwed": "Anticipo que debe el empleado",
+    "opening": "Al inicio del periodo: salario {{salary}} · anticipo {{advance}}",
+    "totals": {
+      "netSalary": "Salario neto",
+      "salaryPaid": "Salario pagado",
+      "advancesGiven": "Anticipos entregados",
+      "advancesRecovered": "Anticipos recuperados"
+    },
+    "types": {
+      "payslip": "Nómina",
+      "advance": "Anticipo",
+      "voucher": "Comprobante de pago"
+    },
+    "payslipOf": "Nómina — {{month}}",
+    "salary": "Salario",
+    "advance": "Anticipo",
+    "balanceShort": "Saldo",
+    "showBreakdown": "Ver la nómina",
+    "hideBreakdown": "Ocultar la nómina",
+    "slip": {
+      "net": "Neto",
+      "gross": "Bruto",
+      "attendanceDeduction": "Descuento por asistencia",
+      "penalty": "Sanción",
+      "socialSecurity": "Seguridad social (empleado)",
+      "advanceInstallment": "Cuota de anticipo"
+    },
+    "empty": "Sin movimientos en este periodo",
+    "emptyHint": "Aquí aparecen las nóminas aprobadas y los anticipos pagados.",
+    "linesLabel": "Movimientos",
+    "error": "No se pudo cargar el estado de cuenta",
+    "retry": "Reintentar",
+    "mine": {
+      "salaryOwed": "Salario que se te debe",
+      "advanceOwed": "Anticipo que aún debes"
+    }
   }
 }

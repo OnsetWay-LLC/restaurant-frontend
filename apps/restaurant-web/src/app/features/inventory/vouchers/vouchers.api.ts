@@ -114,7 +114,11 @@ export async function updateVoucher(
   return mapVoucher(data);
 }
 
-export type VoucherAction = "post" | "cancel" | "reverse";
+/*
+ * submit (APR §4): send for approval —
+ * inv.voucher.create, no body.
+ */
+export type VoucherAction = "post" | "submit" | "cancel" | "reverse";
 
 export async function voucherAction(
   voucherId: string,
@@ -123,7 +127,7 @@ export async function voucherAction(
 ): Promise<Voucher> {
   const { data } = await getApiClient().post<VoucherDto>(
     `/inventory/vouchers/${voucherId}/actions/${action}`,
-    action === "post" ? undefined : { reason },
+    action === "post" || action === "submit" ? undefined : { reason },
   );
 
   return mapVoucher(data);

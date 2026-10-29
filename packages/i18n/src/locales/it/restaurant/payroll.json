@@ -372,5 +372,48 @@
     "rateRange": "Inserisci una percentuale da 0 a 100 (fino a 4 decimali).",
     "periodRequired": "Scegli il mese.",
     "tooLong": "Troppo lungo."
+  },
+  "statement": {
+    "from": "Dal",
+    "fromHint": "Vuoto = dall'inizio.",
+    "to": "Al",
+    "toHint": "Vuoto = oggi.",
+    "salaryOwed": "Stipendio dovuto al dipendente",
+    "advanceOwed": "Anticipo dovuto dal dipendente",
+    "opening": "All'inizio del periodo: stipendio {{salary}} · anticipo {{advance}}",
+    "totals": {
+      "netSalary": "Stipendio netto",
+      "salaryPaid": "Stipendio pagato",
+      "advancesGiven": "Anticipi erogati",
+      "advancesRecovered": "Anticipi recuperati"
+    },
+    "types": {
+      "payslip": "Busta paga",
+      "advance": "Anticipo",
+      "voucher": "Documento di pagamento"
+    },
+    "payslipOf": "Busta paga — {{month}}",
+    "salary": "Stipendio",
+    "advance": "Anticipo",
+    "balanceShort": "Saldo",
+    "showBreakdown": "Mostra la busta paga",
+    "hideBreakdown": "Nascondi la busta paga",
+    "slip": {
+      "net": "Netto",
+      "gross": "Lordo",
+      "attendanceDeduction": "Trattenuta presenze",
+      "penalty": "Penale",
+      "socialSecurity": "Previdenza (dipendente)",
+      "advanceInstallment": "Rata anticipo"
+    },
+    "empty": "Nessun movimento in questo periodo",
+    "emptyHint": "Qui compaiono le buste paga approvate e gli anticipi erogati.",
+    "linesLabel": "Movimenti",
+    "error": "Impossibile caricare l'estratto conto",
+    "retry": "Riprova",
+    "mine": {
+      "salaryOwed": "Stipendio che ti spetta",
+      "advanceOwed": "Anticipo che devi ancora restituire"
+    }
   }
 }

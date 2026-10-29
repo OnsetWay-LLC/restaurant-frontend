@@ -504,6 +504,12 @@
       },
       "warehouse_frozen": {
         "title": "Ein Lager wurde gesperrt"
+      },
+      "voucher_rejected": {
+        "title": "Ihr Beleg wurde zurückgesendet"
+      },
+      "count_rejected": {
+        "title": "Ihre Inventur wurde zurückgesendet"
       }
     },
     "transfer": {
@@ -582,6 +588,12 @@
       },
       "mapping_missing": {
         "title": "Eine Kontenzuordnung fehlt"
+      },
+      "fx_fetch_failed": {
+        "title": "Wechselkurse konnten nicht abgerufen werden"
+      },
+      "fx_rate_missing": {
+        "title": "Einige Währungen haben heute keinen Kurs"
       }
     },
     "security": {
@@ -616,6 +628,19 @@
     "announcement": {
       "published": {
         "title": "Neue Mitteilung der Geschäftsleitung"
+      }
+    },
+    "tax": {
+      "exemption_pending": {
+        "title": "Eine steuerfreie Rechnung wartet auf Ihre Genehmigung",
+        "group_one": "Eine steuerfreie Rechnung wartet auf Ihre Genehmigung",
+        "group_other": "{{count}} steuerfreie Rechnungen warten auf Ihre Genehmigung"
+      },
+      "exemption_approved": {
+        "title": "Ihre Steuerbefreiung wurde genehmigt"
+      },
+      "exemption_rejected": {
+        "title": "Ihre Steuerbefreiung wurde abgelehnt"
       }
     }
   },

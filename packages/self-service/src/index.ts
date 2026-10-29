@@ -95,6 +95,13 @@ export * from "./payroll/payroll.queries";
 export * from "./payroll/components/payroll-ui";
 export * from "./payroll/components/MyPayslipsPanel";
 
+// Weekly edits v2 §4 — employee account statement
+export * from "./statement/statement.types";
+export * from "./statement/statement-logic";
+export * from "./statement/statement.api";
+export * from "./statement/statement.queries";
+export * from "./statement/components/AccountStatementView";
+
 // HR v1.2 §5 — performance reviews
 export * from "./performance/performance.types";
 export * from "./performance/performance-logic";

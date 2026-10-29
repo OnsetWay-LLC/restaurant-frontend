@@ -16,7 +16,9 @@
     "HRM": "员工（人事）",
     "MNU": "菜单",
     "TEST": "系统测试",
-    "NTF": "通知"
+    "NTF": "通知",
+    "TAX": "税务",
+    "DLV": "配送"
   },
   "resources": {
     "org.restaurant": "餐厅资料",
@@ -116,7 +118,22 @@
     "test": "测试权限",
     "ntf.settings": "通知设置",
     "ntf.announcement": "公告",
-    "mnu.branding": "菜单品牌"
+    "mnu.branding": "菜单品牌",
+    "tax.config": "税务设置",
+    "tax.branch_rate": "门店税率",
+    "tax.compute": "税额计算",
+    "tax.calculation_log": "税额计算记录",
+    "tax.exemption": "免税",
+    "org.fx_rate": "汇率",
+    "delivery.zone": "配送区域",
+    "delivery.driver": "骑手",
+    "delivery.driver.shift": "骑手班次",
+    "delivery.provider": "配送公司",
+    "delivery.provider.credentials": "配送公司密钥",
+    "delivery.commission": "配送佣金",
+    "delivery.fee_policy": "配送费承担方",
+    "delivery.price_list": "平台价目表",
+    "delivery.menu_mapping": "平台商品匹配"
   },
   "resourceHints": {
     "sec.scope": "谁在哪里拥有哪个角色",
@@ -178,7 +195,11 @@
     "configure_tax": "税",
     "suspend": "暂停售卖",
     "override_branch": "按分店",
-    "read": "读取"
+    "read": "读取",
+    "preview": "预览",
+    "request": "申请",
+    "override": "覆盖",
+    "publish": "发布"
   },
   "apps": {
     "restaurant": {

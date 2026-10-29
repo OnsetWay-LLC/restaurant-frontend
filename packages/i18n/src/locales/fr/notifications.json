@@ -504,6 +504,12 @@
       },
       "warehouse_frozen": {
         "title": "Un entrepôt a été gelé"
+      },
+      "voucher_rejected": {
+        "title": "Votre bon a été renvoyé"
+      },
+      "count_rejected": {
+        "title": "Votre inventaire a été renvoyé"
       }
     },
     "transfer": {
@@ -582,6 +588,12 @@
       },
       "mapping_missing": {
         "title": "Une correspondance de comptes manque"
+      },
+      "fx_fetch_failed": {
+        "title": "Les taux de change n'ont pas pu être récupérés"
+      },
+      "fx_rate_missing": {
+        "title": "Certaines devises n'ont pas de taux aujourd'hui"
       }
     },
     "security": {
@@ -616,6 +628,19 @@
     "announcement": {
       "published": {
         "title": "Nouvelle annonce de la direction"
+      }
+    },
+    "tax": {
+      "exemption_pending": {
+        "title": "Une facture exonérée attend votre approbation",
+        "group_one": "Une facture exonérée attend votre approbation",
+        "group_other": "{{count}} factures exonérées attendent votre approbation"
+      },
+      "exemption_approved": {
+        "title": "Votre exonération fiscale a été approuvée"
+      },
+      "exemption_rejected": {
+        "title": "Votre exonération fiscale a été refusée"
       }
     }
   },

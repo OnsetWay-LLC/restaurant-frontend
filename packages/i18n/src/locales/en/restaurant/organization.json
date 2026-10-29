@@ -12,7 +12,9 @@
     "branchName": "Branch name",
     "contractType": "Ownership type",
     "headOffice": "Head office",
-    "parentBranch": "Parent branch"
+    "parentBranch": "Parent branch",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
   },
   "form": {
     "save": "Save changes",
@@ -31,7 +33,13 @@
       "countryRequired": "Choose a country.",
       "currencyRequired": "Choose a currency.",
       "timezoneRequired": "Choose a time zone.",
-      "headOfficeParent": "A head office can't be under another branch."
+      "headOfficeParent": "A head office can't be under another branch.",
+      "taxNumberRequired": "Enter the branch's tax number.",
+      "commercialNumberRequired": "Enter the branch's commercial registration number.",
+      "coordinateFormat": "Write a number, up to 6 decimals (for example 31.953900).",
+      "latitudeRange": "Latitude is between -90 and 90.",
+      "longitudeRange": "Longitude is between -180 and 180.",
+      "coordinatesPair": "Enter both latitude and longitude, or leave both empty."
     }
   },
   "restaurant": {
@@ -150,7 +158,11 @@
       "structureFixed": "The branch's place in the structure can't be changed after it's created.",
       "localeFromRestaurant": "Country, currency and time zone start from the restaurant profile.",
       "created": "{{name}} added.",
-      "saved": "{{name}} saved."
+      "saved": "{{name}} saved.",
+      "registrationTitle": "Tax registration",
+      "registrationHint": "Each branch is its own tax entity: these two numbers are required and can't be used by another branch. You can change them later in the branch's tax settings.",
+      "locationTitle": "Location on the map",
+      "locationHint": "Needed for delivery zones drawn as a circle around the branch. Copy it from any map app (up to {{decimals}} decimals)."
     },
     "remove": {
       "button": "Delete branch",

@@ -12,7 +12,9 @@
     "branchName": "Nombre de la sucursal",
     "contractType": "Tipo de propiedad",
     "headOffice": "Sede central",
-    "parentBranch": "Sucursal principal"
+    "parentBranch": "Sucursal principal",
+    "latitude": "Latitud",
+    "longitude": "Longitud"
   },
   "form": {
     "save": "Guardar cambios",
@@ -31,7 +33,13 @@
       "countryRequired": "Elige un país.",
       "currencyRequired": "Elige una moneda.",
       "timezoneRequired": "Elige una zona horaria.",
-      "headOfficeParent": "La sede central no puede depender de otra sucursal."
+      "headOfficeParent": "La sede central no puede depender de otra sucursal.",
+      "taxNumberRequired": "Introduce el número fiscal de la sucursal.",
+      "commercialNumberRequired": "Introduce el número de registro mercantil de la sucursal.",
+      "coordinateFormat": "Escribe un número con hasta 6 decimales (por ejemplo 31.953900).",
+      "latitudeRange": "La latitud está entre -90 y 90.",
+      "longitudeRange": "La longitud está entre -180 y 180.",
+      "coordinatesPair": "Introduce latitud y longitud juntas, o deja ambas vacías."
     }
   },
   "restaurant": {
@@ -150,7 +158,11 @@
       "structureFixed": "El lugar de la sucursal en la estructura no se puede cambiar después de crearla.",
       "localeFromRestaurant": "El país, la moneda y la zona horaria se toman del perfil del restaurante.",
       "created": "{{name}} añadida.",
-      "saved": "{{name}} guardada."
+      "saved": "{{name}} guardada.",
+      "registrationTitle": "Registro fiscal",
+      "registrationHint": "Cada sucursal es una entidad fiscal propia: ambos números son obligatorios y no puede usarlos otra sucursal. Puedes cambiarlos después en los ajustes fiscales de la sucursal.",
+      "locationTitle": "Ubicación en el mapa",
+      "locationHint": "Necesario para las zonas de reparto dibujadas como un círculo alrededor de la sucursal. Cópiala de cualquier app de mapas (hasta {{decimals}} decimales)."
     },
     "childCount_many": "{{count}} sucursales dependientes",
     "remove": {

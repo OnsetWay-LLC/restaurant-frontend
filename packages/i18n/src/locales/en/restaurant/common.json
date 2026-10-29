@@ -27,7 +27,9 @@
       "hr": "People",
       "accounting": "Accounting",
       "purchasing": "Purchasing",
-      "attendance": "Attendance"
+      "attendance": "Attendance",
+      "tax": "Tax",
+      "delivery": "Delivery"
     },
     "roleDetail": "Role",
     "warehouseDetail": "Warehouse",
@@ -101,7 +103,22 @@
     "announcements": "Announcements",
     "notificationSettings": "Notification settings",
     "supplyLinks": "Supply links",
-    "menuBranding": "Menu branding"
+    "menuBranding": "Menu branding",
+    "approvalSettings": "Approvals",
+    "approvalInbox": "Waiting for my signature",
+    "taxSetup": "Tax settings",
+    "taxBranchRates": "My branch's rates",
+    "taxOverrides": "Branches with own rates",
+    "taxExemptions": "Tax-free invoices",
+    "taxPreview": "Tax preview",
+    "taxAudit": "Tax change log",
+    "taxCalculationLog": "Calculation log",
+    "exchangeRates": "Exchange rates",
+    "deliveryDrivers": "Drivers",
+    "deliveryZones": "Delivery zones",
+    "deliveryProviders": "Delivery companies",
+    "deliveryProvider": "Delivery company",
+    "deliveryPriceList": "Price list"
   },
   "shell": {
     "online": "Online",
@@ -163,7 +180,20 @@
     "announcements": "Send a message to everyone, some branches or some roles.",
     "notificationSettings": "Reminder times, the daily run hour and how long notifications are kept.",
     "supplyLinks": "Who may send to whom: warehouses and suppliers.",
-    "menuBranding": "Your QR and printed menu: design, colors, logo and what they show."
+    "menuBranding": "Your QR and printed menu: design, colors, logo and what they show.",
+    "approvalSettings": "Who signs vouchers, transfers and counts, and in what order.",
+    "approvalInbox": "Documents waiting for your signature.",
+    "taxSetup": "Groups, rates, prices, service charge and what's still missing.",
+    "taxBranchRates": "The rates this branch uses, and its own rate.",
+    "taxOverrides": "Branches that don't use the head office rate, and why.",
+    "taxExemptions": "Exempt bodies, their certificates and approvals.",
+    "taxPreview": "Try an invoice and see how tax is worked out.",
+    "taxAudit": "Every change to the tax set-up.",
+    "taxCalculationLog": "Every tax calculation, as it was made.",
+    "exchangeRates": "Rates for branches in another currency.",
+    "deliveryDrivers": "Drivers, their shifts and status.",
+    "deliveryZones": "Where each branch delivers and for how much.",
+    "deliveryProviders": "Platforms and fleets: terms, keys, commissions and fees."
   },
   "home": {
     "greeting": {

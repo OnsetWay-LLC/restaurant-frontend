@@ -1,0 +1,159 @@
+{
+  "documents": {
+    "inv_voucher": "Belege (Ein- & Ausgang)",
+    "trf_transfer": "Umlagerungen",
+    "inv_stock_count": "Inventuren",
+    "one": {
+      "inv_voucher": "Beleg",
+      "trf_transfer": "Umlagerung",
+      "inv_stock_count": "Inventur"
+    }
+  },
+  "direction": {
+    "in": "Eingang",
+    "out": "Ausgang"
+  },
+  "roleFallback": "Rolle",
+  "path": {
+    "title": "Unterschriften",
+    "description": "Die Stufen unterschreiben der Reihe nach; die letzte Unterschrift setzt es in Kraft.",
+    "round": "Runde {{n}}: Nach einer Ablehnung beginnen die Unterschriften neu.",
+    "roundN": "Runde {{n}}",
+    "earlier": "Frühere Runden",
+    "levelN": "Stufe {{n}}",
+    "levelOf": "Stufe {{n}} von {{total}}",
+    "now": "Jetzt an der Reihe",
+    "whoSigns": "Unterschreibt: {{who}}",
+    "approved": "Genehmigt von {{name}}",
+    "rejected": "Abgelehnt von {{name}}",
+    "asRole": "als {{role}}",
+    "byName": "namentlich",
+    "byPermission": "per Berechtigung",
+    "mode": {
+      "none": {
+        "title": "Keine Genehmigung nötig",
+        "description": "Es wird sofort wirksam."
+      },
+      "permission": {
+        "title": "Genehmigung per Berechtigung",
+        "description": "Jeder mit der Genehmigungsberechtigung kann es genehmigen; keine Stufen."
+      },
+      "policy": {
+        "title": "Genehmigung in Stufen",
+        "description": "Die Stufen unterschreiben der Reihe nach."
+      }
+    }
+  },
+  "decide": {
+    "cancel": "Abbrechen",
+    "saving": "Wird gespeichert…",
+    "note": "Notiz",
+    "noteHint": "Optional — wird mit Ihrer Unterschrift angezeigt.",
+    "reason": "Grund",
+    "reasonHint": "Pflichtfeld, 3–500 Zeichen. Der Absender sieht ihn.",
+    "notApprover": "Sie unterschreiben nicht für „{{level}}“. Unterschreiben können: {{who}}.",
+    "approve": {
+      "button": "Genehmigen",
+      "title": "{{number}} genehmigen?",
+      "confirm": "Genehmigen",
+      "success": "Ihre Unterschrift auf {{number}} ist gespeichert.",
+      "description": {
+        "inv_voucher": "Ist Ihre Stufe die letzte, wird der Beleg gebucht und der Bestand bewegt sich sofort.",
+        "trf_transfer": "Ist Ihre Stufe die letzte, wird die Umlagerung genehmigt und kann ausgegeben werden.",
+        "inv_stock_count": "Ist Ihre Stufe die letzte, wird die Inventur gebucht und ihre Differenzen werden zu Korrekturen."
+      }
+    },
+    "reject": {
+      "button": "Ablehnen",
+      "title": "{{number}} ablehnen?",
+      "confirm": "Ablehnen",
+      "success": "{{number}} abgelehnt.",
+      "description": {
+        "inv_voucher": "Der Beleg wird mit Ihrem Grund wieder zum Entwurf. Beim erneuten Senden beginnen die Unterschriften neu.",
+        "trf_transfer": "Die Umlagerung wird abgelehnt; der Anforderer sieht Ihren Grund.",
+        "inv_stock_count": "Die Inventur wird mit Ihrem Grund wieder zum Zählen geöffnet. Beim erneuten Senden beginnen die Unterschriften neu."
+      }
+    },
+    "namedPeople_one": "{{count}} namentliche Person",
+    "namedPeople_other": "{{count}} namentliche Personen"
+  },
+  "settings": {
+    "title": "Genehmigungen",
+    "description": "Legen Sie fest, wer Belege, Umlagerungen und Inventuren unterschreiben muss, bevor sie wirksam werden.",
+    "error": "Die Genehmigungseinstellungen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "edit": "Bearbeiten",
+    "set": "Einrichten",
+    "remove": "Entfernen",
+    "removeTitle": "Einstellung für {{name}} entfernen?",
+    "removeDescription": "Diese Dokumente laufen wieder wie gewohnt: Wer die Genehmigungsberechtigung hat, genehmigt sie. Wartende Dokumente behalten ihre Unterschriften.",
+    "removed": "Einstellung für {{name}} entfernt.",
+    "saved": "Einstellung für {{name}} gespeichert.",
+    "save": "Einstellung speichern",
+    "sheetDescription": "Wer unterschreibt und in welcher Reihenfolge.",
+    "modeLabel": "Genehmigung",
+    "levelsTitle": "Genehmigung in Stufen",
+    "levelsHint": "1 bis 5 Stufen der Reihe nach; jede genannte Person einer Stufe kann sie unterschreiben.",
+    "noneTitle": "Keine Genehmigung",
+    "levelN": "Stufe {{n}}",
+    "afterPrevious": "nach der vorherigen",
+    "removeLevel": "Stufe {{n}} entfernen",
+    "levelName": "Name der Stufe",
+    "levelNamePlaceholder": "z. B. Filialleitung",
+    "whoSigns": "Wer unterschreibt",
+    "whoSignsHint": "Wählen Sie Rollen, Personen oder beides. Eine Unterschrift genügt.",
+    "rolesOf": "Rollen für Stufe {{n}}",
+    "people": "Personen namentlich",
+    "peopleHint": "Optional, zusätzlich zu den Rollen.",
+    "addPerson": "Person hinzufügen…",
+    "noPeople": "Keine passenden Personen",
+    "removePerson": "{{name}} entfernen",
+    "addLevel": "Stufe hinzufügen",
+    "maxLevels": "Bis zu {{max}} Stufen.",
+    "notes": "Notizen",
+    "optional": "optional",
+    "appliesToWaiting": "Eine Änderung gilt auch für wartende Dokumente: Ihre aktuelle Stufe wird aus der neuen Einstellung gelesen.",
+    "forType": "Belegart: {{type}}",
+    "addType": "Hinzufügen",
+    "addTypeTitle": "Einstellung für eine Belegart",
+    "addTypeHint": "Ersetzt die allgemeine Beleg-Einstellung nur für diese Art.",
+    "pickType": "Belegart wählen",
+    "voucherHint": "Gilt für jede Belegart ohne eigene Einstellung.",
+    "signingNote": "Unterschreiben ist ein Klick auf „Genehmigen“ — ohne PIN oder Passwort. Niemand unterschreibt ein eigenes Dokument oder zwei Stufen derselben Runde.",
+    "noneHint": {
+      "inv_voucher": "Belege werden sofort gebucht.",
+      "trf_transfer": "Umlagerungen werden beim Senden automatisch genehmigt.",
+      "inv_stock_count": "Inventuren werden direkt genehmigt."
+    },
+    "state": {
+      "levels_one": "{{count}} Stufe",
+      "levels_other": "{{count}} Stufen",
+      "none": "Keine Genehmigung",
+      "noneHint": "Wird sofort wirksam.",
+      "permission": "Per Berechtigung",
+      "permissionHint": "Nicht eingerichtet: Wer die Genehmigungsberechtigung hat, genehmigt."
+    },
+    "hint": {
+      "inv_voucher": "Eingangs- und Ausgangsbelege.",
+      "trf_transfer": "Anfragen, Bestand zwischen Lagern zu bewegen.",
+      "inv_stock_count": "Voll- und Stichprobeninventuren, bevor Differenzen gebucht werden."
+    },
+    "errors": {
+      "levelNameRequired": "Geben Sie der Stufe einen Namen.",
+      "tooLong": "Zu lang.",
+      "tooManyLevels": "Bis zu 5 Stufen.",
+      "levelsRequired": "Fügen Sie mindestens eine Stufe hinzu.",
+      "levelEmpty": "Wählen Sie mindestens eine Rolle oder Person für diese Stufe."
+    }
+  },
+  "inbox": {
+    "title": "Wartet auf meine Unterschrift",
+    "description": "Belege, Umlagerungen und Inventuren, deren aktuelle Stufe Sie unterschreiben können.",
+    "error": "Die wartenden Dokumente konnten nicht geladen werden.",
+    "empty": "Nichts wartet auf Sie",
+    "emptyHint": "Erreicht ein Dokument eine Stufe, die Sie unterschreiben, erscheint es hier.",
+    "step": "Stufe {{n}} von {{total}}",
+    "madeBy": "Erstellt von {{name}}",
+    "sentBy": "gesendet von {{name}}"
+  }
+}

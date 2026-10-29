@@ -372,5 +372,48 @@
     "rateRange": "أدخل نسبة من 0 إلى 100 (حتى أربع منازل عشرية).",
     "periodRequired": "اختر الشهر.",
     "tooLong": "النص طويل جدًا."
+  },
+  "statement": {
+    "from": "من",
+    "fromHint": "فارغ = منذ البداية.",
+    "to": "إلى",
+    "toHint": "فارغ = اليوم.",
+    "salaryOwed": "الراتب المستحق للموظف",
+    "advanceOwed": "السلفة على الموظف",
+    "opening": "في بداية الفترة: الراتب المستحق {{salary}} · السلفة {{advance}}",
+    "totals": {
+      "netSalary": "صافي الرواتب",
+      "salaryPaid": "الرواتب المدفوعة",
+      "advancesGiven": "السلف المصروفة",
+      "advancesRecovered": "السلف المستردة"
+    },
+    "types": {
+      "payslip": "كشف راتب",
+      "advance": "سلفة",
+      "voucher": "سند"
+    },
+    "payslipOf": "كشف راتب — {{month}}",
+    "salary": "الراتب",
+    "advance": "السلفة",
+    "balanceShort": "الرصيد",
+    "showBreakdown": "عرض تفاصيل الكشف",
+    "hideBreakdown": "إخفاء التفاصيل",
+    "slip": {
+      "net": "الصافي",
+      "gross": "الإجمالي",
+      "attendanceDeduction": "خصم الحضور",
+      "penalty": "الجزاء",
+      "socialSecurity": "الضمان الاجتماعي (حصة الموظف)",
+      "advanceInstallment": "قسط السلفة"
+    },
+    "empty": "لا حركات في هذه الفترة",
+    "emptyHint": "تظهر هنا كشوف الرواتب المعتمدة والسلف المصروفة.",
+    "linesLabel": "الحركات",
+    "error": "تعذّر تحميل كشف الحساب",
+    "retry": "أعد المحاولة",
+    "mine": {
+      "salaryOwed": "الراتب المستحق لك",
+      "advanceOwed": "السلفة المتبقية عليك"
+    }
   }
 }

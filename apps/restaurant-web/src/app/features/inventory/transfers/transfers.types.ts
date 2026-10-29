@@ -1,3 +1,8 @@
+import type {
+  DocumentApproval,
+  DocumentApprovalDto,
+} from "../../approvals/approvals.types";
+
 /*
  * ==========================================
  * TRANSFERS (TRF)
@@ -70,6 +75,10 @@ export const TRANSFER_EVENTS = [
   "created",
   "submitted",
   "approved",
+  /*
+   * APR §5: one level signed (more to go).
+   */
+  "approval_signed",
   "rejected",
   "cancelled",
   "goods_issued",
@@ -253,6 +262,10 @@ export interface TransferDto extends ShipmentDto {
   lines?: TransferLineDto[];
   vouchers?: TransferVoucherRefDto[];
   events?: TransferEventDto[];
+  /*
+   * APR §5: the approval path (details only).
+   */
+  approval?: DocumentApprovalDto | null;
 }
 
 export interface Transfer {
@@ -286,6 +299,7 @@ export interface Transfer {
   lines: TransferLine[];
   vouchers: TransferVoucherRef[];
   events: TransferEvent[];
+  approval: DocumentApproval | null;
 }
 
 export interface TransferPageDto {

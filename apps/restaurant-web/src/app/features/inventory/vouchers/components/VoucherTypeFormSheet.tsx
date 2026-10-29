@@ -54,6 +54,8 @@ import {
 
 import {
   canEditBaseEffect,
+  cleanPrefix,
+  voucherNumberExample,
   voucherTypeFormSchema,
   type VoucherTypeFormValues,
 } from "../voucher-logic";
@@ -157,12 +159,15 @@ export function VoucherTypeFormSheet({
               direction: type.direction,
               baseEffect: type.baseEffect,
               sortOrder: String(type.sortOrder),
+              numberPrefix:
+                type.numberPrefix ?? "",
             }
           : {
               name: "",
               direction: defaultDirection,
               baseEffect: "",
               sortOrder: "",
+              numberPrefix: "",
             },
       [type, defaultDirection, typeLabel],
     );
@@ -220,6 +225,11 @@ export function VoucherTypeFormSheet({
             ? undefined
             : Number(form_.sortOrder);
 
+        const prefix =
+          cleanPrefix(
+            form_.numberPrefix,
+          );
+
         if (type) {
           const patch: UpdateVoucherTypeRequestDto = {};
 
@@ -241,6 +251,14 @@ export function VoucherTypeFormSheet({
             sortOrder !== type.sortOrder
           ) {
             patch.sort_order = sortOrder;
+          }
+
+          if (
+            (prefix || null) !==
+            type.numberPrefix
+          ) {
+            patch.number_prefix =
+              prefix || null;
           }
 
           if (
@@ -279,6 +297,12 @@ export function VoucherTypeFormSheet({
               ? {
                   sort_order:
                     sortOrder,
+                }
+              : {}),
+            ...(prefix
+              ? {
+                  number_prefix:
+                    prefix,
                 }
               : {}),
           });
@@ -485,6 +509,49 @@ export function VoucherTypeFormSheet({
           )}
           {...form.register(
             "sortOrder",
+          )}
+        />
+      </FormField>
+
+      <FormField
+        id="voucher-type-prefix"
+        label={`${t(
+          "voucherTypes.fields.prefix",
+        )} (${t(
+          "common.optional",
+        )})`}
+        description={t(
+          "voucherTypes.form.prefixHint",
+          {
+            example:
+              voucherNumberExample(
+                values.numberPrefix ??
+                  "",
+                values.direction ??
+                  defaultDirection,
+                t(
+                  "voucherTypes.form.prefixBranch",
+                ),
+              ),
+          },
+        )}
+        error={fieldErrorText(
+          errors.numberPrefix,
+          t,
+        )}
+      >
+        <Input
+          id="voucher-type-prefix"
+          dir="ltr"
+          autoComplete="off"
+          maxLength={10}
+          placeholder="KIT"
+          className="max-w-40 uppercase"
+          isInvalid={Boolean(
+            errors.numberPrefix,
+          )}
+          {...form.register(
+            "numberPrefix",
           )}
         />
       </FormField>

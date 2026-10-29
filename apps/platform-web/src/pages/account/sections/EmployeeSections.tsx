@@ -9,6 +9,7 @@ import {
 import {
   MyAdvancesPanel,
   MyPayslipsPanel,
+  MyStatementPanel,
   MyAttendanceSection,
   MyDisciplinePanel,
   MyLeavesPanel,
@@ -186,6 +187,21 @@ export function PayslipsSection() {
     <Intro section="payslips">
       <EmployeeOnly>
         {() => <MyPayslipsPanel />}
+      </EmployeeOnly>
+    </Intro>
+  );
+}
+
+/*
+ * My account statement: salary owed to me and
+ * advance I owe, with every movement
+ * (GET /hr/me/account-statement).
+ */
+export function StatementSection() {
+  return (
+    <Intro section="statement">
+      <EmployeeOnly>
+        {() => <MyStatementPanel />}
       </EmployeeOnly>
     </Intro>
   );

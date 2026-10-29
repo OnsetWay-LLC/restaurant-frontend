@@ -23,7 +23,7 @@ import type {
  * mean "for another employee" now.
  */
 export const ACCOUNT_SECTIONS: readonly {
-  key: "home" | "schedule" | "attendance" | "requests" | "advances" | "payslips" | "security";
+  key: "home" | "schedule" | "attendance" | "requests" | "advances" | "payslips" | "statement" | "security";
   path: string;
   needsEmployee: boolean;
 }[] = [
@@ -33,6 +33,7 @@ export const ACCOUNT_SECTIONS: readonly {
   { key: "requests", path: "requests", needsEmployee: true },
   { key: "advances", path: "advances", needsEmployee: true },
   { key: "payslips", path: "payslips", needsEmployee: true },
+  { key: "statement", path: "statement", needsEmployee: true },
   { key: "security", path: "security", needsEmployee: false },
 ];
 

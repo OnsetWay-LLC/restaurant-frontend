@@ -16,7 +16,9 @@
     "HRM": "Employees (HR)",
     "MNU": "Menu",
     "TEST": "System test",
-    "NTF": "Notifications"
+    "NTF": "Notifications",
+    "TAX": "Tax",
+    "DLV": "Delivery"
   },
   "resources": {
     "org.restaurant": "Restaurant profile",
@@ -116,7 +118,22 @@
     "test": "Test permission",
     "ntf.settings": "Notification settings",
     "ntf.announcement": "Announcements",
-    "mnu.branding": "Menu branding"
+    "mnu.branding": "Menu branding",
+    "tax.config": "Tax settings",
+    "tax.branch_rate": "Branch tax rate",
+    "tax.compute": "Tax calculation",
+    "tax.calculation_log": "Tax calculation log",
+    "tax.exemption": "Tax exemptions",
+    "org.fx_rate": "Exchange rates",
+    "delivery.zone": "Delivery zones",
+    "delivery.driver": "Drivers",
+    "delivery.driver.shift": "Driver shifts",
+    "delivery.provider": "Delivery companies",
+    "delivery.provider.credentials": "Delivery company keys",
+    "delivery.commission": "Delivery commissions",
+    "delivery.fee_policy": "Who pays delivery fees",
+    "delivery.price_list": "Platform price lists",
+    "delivery.menu_mapping": "Platform item matching"
   },
   "resourceHints": {
     "sec.scope": "Who has which role, and where",
@@ -178,7 +195,11 @@
     "configure_tax": "Tax",
     "suspend": "Stop selling (86)",
     "override_branch": "Per branch",
-    "read": "Read"
+    "read": "Read",
+    "preview": "Preview",
+    "request": "Request",
+    "override": "Override",
+    "publish": "Publish"
   },
   "apps": {
     "restaurant": {

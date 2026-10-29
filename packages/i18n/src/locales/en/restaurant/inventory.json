@@ -9,7 +9,8 @@
     "unknownBranch": "Unknown branch",
     "wholeRestaurant": "Whole restaurant",
     "unknownWarehouse": "Unknown warehouse",
-    "unknownItem": "Unknown item"
+    "unknownItem": "Unknown item",
+    "optional": "optional"
   },
   "warehouses": {
     "title": "Warehouses",
@@ -75,7 +76,8 @@
       "status": "Status",
       "createdAt": "Created",
       "updatedAt": "Last updated",
-      "storageKind": "Storage type"
+      "storageKind": "Storage type",
+      "relocation": "When archived, move the stock to"
     },
     "form": {
       "createTitle": "New warehouse",
@@ -94,7 +96,9 @@
         "tooLong": "This is too long.",
         "branchRequired": "Choose the branch this warehouse belongs to.",
         "nameTaken": "Another warehouse already has this name."
-      }
+      },
+      "relocationHint": "If this warehouse still has stock when you archive it, everything moves here first (at its cost, earliest expiry first). Leave it empty to require an empty warehouse.",
+      "noRelocation": "Don't move — the warehouse must be empty"
     },
     "freeze": {
       "title": "Freeze {{name}}?",
@@ -163,8 +167,10 @@
         "stock": "See stock",
         "stockQty": "See stock",
         "openTransfers": "Open transfers",
-        "openCount": "Open counts"
-      }
+        "openCount": "Open counts",
+        "pickRelocation": "Choose a warehouse to move it to"
+      },
+      "relocates": "Any stock still in it moves to «{{name}}» first, then the warehouse is archived. Its shelves are archived and its supply links removed."
     },
     "restore": {
       "title": "Restore “{{name}}”?",
@@ -993,7 +999,8 @@
       "draft": "Draft",
       "posted": "Posted",
       "cancelled": "Cancelled",
-      "reversed": "Reversed"
+      "reversed": "Reversed",
+      "pending_approval": "Waiting for approval"
     },
     "columns": {
       "number": "Number",
@@ -1167,6 +1174,18 @@
         "confirm": "Reverse",
         "success": "{{number}} reversed.",
         "inWarning": "This fails if some of this stock was already used."
+      },
+      "approve": "Approve",
+      "reject": "Reject",
+      "submit": {
+        "button": "Send for approval",
+        "title": "Send {{number}} for approval?",
+        "description": {
+          "in": "It goes to the first approval level. Stock and accounts change only after the last signature.",
+          "out": "It goes to the first approval level. Stock and accounts change only after the last signature."
+        },
+        "confirm": "Send",
+        "success": "{{number}} sent for approval."
       }
     },
     "lineError": "Line {{line}}: {{message}}",
@@ -1183,7 +1202,12 @@
       "reversedTitle": "Reversed {{date}}",
       "batch": "Batch",
       "newBatch": "new",
-      "unitCost": "{{cost}} per unit"
+      "unitCost": "{{cost}} per unit",
+      "rejectedTitle": "Rejected — back to draft",
+      "rejectedDescription": "Reason: {{reason}}. Fix it and send it again.",
+      "draftNeedsApproval": "This kind of voucher needs approval: send it, and the last signature posts it.",
+      "pendingTitle": "Waiting for approval",
+      "pendingStep": "Level {{n}} of {{total}} — {{name}}. It can't be edited while it waits."
     }
   },
   "voucherTypes": {
@@ -1211,7 +1235,8 @@
       "name": "Name",
       "direction": "Direction",
       "effect": "Effect",
-      "order": "Order in the list"
+      "order": "Order in the list",
+      "prefix": "Number prefix"
     },
     "directionHint": {
       "in": "Adds stock.",
@@ -1232,8 +1257,11 @@
         "nameRequired": "Enter the name.",
         "tooLong": "That's too long.",
         "effectRequired": "Pick what the type does.",
-        "sortInvalid": "Enter a whole number, 0 or more."
-      }
+        "sortInvalid": "Enter a whole number, 0 or more.",
+        "prefixInvalid": "Use 2–10 English letters or digits, no spaces or symbols."
+      },
+      "prefixHint": "2–10 letters or digits. The first voucher will be {{example}}. Leave it empty to number by direction as before; existing vouchers keep their numbers.",
+      "prefixBranch": "BRANCH"
     }
   },
   "counts": {
@@ -1245,7 +1273,8 @@
     "status": {
       "open": "Counting",
       "posted": "Approved",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "pending_approval": "Waiting for approval"
     },
     "type": {
       "full": {
@@ -1341,7 +1370,11 @@
       "postedTitle": "Approved {{date}}",
       "postedDescription": "Each difference was posted as an adjustment with its journal entry.",
       "toMovements": "See the adjustments",
-      "cancelledTitle": "Cancelled {{date}}"
+      "cancelledTitle": "Cancelled {{date}}",
+      "rejectedTitle": "Rejected — counting again",
+      "rejectedDescription": "Reason: {{reason}}. Fix the counts and send it again.",
+      "pendingTitle": "Waiting for approval",
+      "pendingStep": "Level {{n}} of {{total}} — {{name}}. The counts can't be changed while it waits."
     },
     "stats": {
       "counted": "Counted",
@@ -1377,6 +1410,15 @@
         "confirm": "Cancel count",
         "success": "Count {{number}} cancelled.",
         "description": "Nothing is posted. A frozen warehouse is unfrozen."
+      },
+      "approveLevel": "Approve",
+      "reject": "Reject",
+      "submit": {
+        "button": "Send for approval",
+        "title": "Send count {{number}} for approval?",
+        "description": "Every line must be counted. The warehouse stays frozen until the last signature posts the count, or it's cancelled.",
+        "confirm": "Send",
+        "success": "Count {{number}} sent for approval."
       }
     },
     "add": {
@@ -1814,7 +1856,8 @@
       "fully_received": "Fully received",
       "closed": "Closed",
       "recalled": "Shipment recalled",
-      "reversed": "Reversed"
+      "reversed": "Reversed",
+      "approval_signed": "One approval level signed"
     },
     "templates": {
       "title": "Templates",

@@ -211,6 +211,10 @@
       "employee_advances": {
         "title": "Employee advances",
         "description": "Money advanced to employees and not yet paid back."
+      },
+      "fx_gain_loss": {
+        "title": "Exchange rate differences",
+        "description": "Real differences between currencies, e.g. a transfer between branches in two currencies."
       }
     }
   },
@@ -474,5 +478,108 @@
       "credit": "Credit"
     },
     "totals": "Totals"
+  },
+  "fx": {
+    "title": "Exchange rates",
+    "description": "The books are kept in {{base}}. Entries from branches in another currency are converted at the rate of their day.",
+    "autoOff": "Automatic fetching is off — rates are entered by hand",
+    "staleLimit_one": "an older rate is used for up to 1 day",
+    "staleLimit_other": "an older rate is used for up to {{count}} days",
+    "lastFetch": "last fetched {{at}}",
+    "staleEntries_one": "1 entry was converted at an older rate",
+    "staleEntries_other": "{{count}} entries were converted at an older rate",
+    "showStaleEntries": "Show them",
+    "noForeign": "Every branch uses {{base}}",
+    "noForeignHint": "Rates are needed only when a branch works in another currency.",
+    "badges": {
+      "foreign": "Foreign currency",
+      "stale": "Older rate"
+    },
+    "filter": {
+      "label": "Currency",
+      "all": "All entries",
+      "foreign": "Foreign currency",
+      "stale": "At an older rate"
+    },
+    "source": {
+      "api": "Fetched",
+      "manual": "Entered by hand"
+    },
+    "card": {
+      "upToDate": "Today's rate",
+      "staleToday": "No rate today",
+      "blocked": "Entries stopped",
+      "noRate": "No rate yet",
+      "blockedHint": "Entries in {{currency}} are refused until a recent rate is entered.",
+      "enterRate": "Enter a rate"
+    },
+    "fetch": {
+      "now": "Fetch now",
+      "running": "Fetching…",
+      "done_one": "1 rate saved.",
+      "done_other": "{{count}} rates saved.",
+      "keptManual": "Kept the manual rate for: {{list}}.",
+      "missing": "Not found: {{list}}.",
+      "failedTitle": "The last fetch from {{provider}} failed"
+    },
+    "form": {
+      "open": "Enter a rate",
+      "title": "Enter a rate",
+      "description": "It replaces the fetched rate for that day. Rates already used by entries don't change.",
+      "currency": "Currency",
+      "pickCurrency": "Choose a currency",
+      "direction": "How you quote it",
+      "directionHint": "Type it the way you usually see it — the other way is worked out.",
+      "rate": "Rate",
+      "date": "For the day",
+      "dateHint": "Today or an earlier day.",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "saved": "{{currency}} rate saved.",
+      "errors": {
+        "currencyRequired": "Choose the currency.",
+        "rateRequired": "Enter the rate.",
+        "ratePositive": "A number above 0, up to 8 decimals.",
+        "dateRequired": "Choose the day.",
+        "dateFuture": "The day can't be in the future."
+      }
+    },
+    "settings": {
+      "open": "Settings",
+      "title": "Exchange rate settings",
+      "description": "How rates are kept up to date and how old a rate may be.",
+      "autoFetch": "Fetch rates automatically",
+      "autoFetchHint": "From {{provider}}, at the start of each day and then regularly.",
+      "interval": "Every (hours)",
+      "intervalHint": "From 1 to 24.",
+      "staleDays": "Use an older rate for up to (days)",
+      "staleDaysHint": "With no rate for the day, the last one is used — up to this many days. After that, entries stop.",
+      "saved": "Settings saved.",
+      "errors": {
+        "interval": "A whole number from 1 to 24.",
+        "staleDays": "A whole number, 0 or more."
+      }
+    },
+    "history": {
+      "title": "All rates",
+      "date": "Day",
+      "rate": "Rate",
+      "source": "Source",
+      "by": "Entered",
+      "automatic": "Automatic",
+      "actions": "Actions",
+      "allCurrencies": "All currencies",
+      "allSources": "All sources",
+      "empty": "No rates",
+      "emptyHint": "Fetch now or enter a rate.",
+      "delete": "Delete the rate of {{date}}",
+      "deleteTitle": "Delete the rate of {{date}}?",
+      "deleteDescription": "Only a rate no entry used can be deleted.",
+      "deleteConfirm": "Delete",
+      "deleted": "Rate deleted."
+    },
+    "autoOn_one": "Fetched automatically every hour from {{provider}}",
+    "autoOn_other": "Fetched automatically every {{count}} h from {{provider}}"
   }
 }

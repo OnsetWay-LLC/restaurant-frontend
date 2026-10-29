@@ -14,6 +14,16 @@ import {
   type UpdateBranchRequestDto,
 } from "./branches.types";
 
+function toCoordinate(value: string | number | null | undefined): number | null {
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+
+  const number = Number(value);
+
+  return Number.isFinite(number) ? number : null;
+}
+
 export function mapBranch(dto: BranchDto): Branch {
   return {
     id: dto.id,
@@ -27,6 +37,8 @@ export function mapBranch(dto: BranchDto): Branch {
     timezoneCode: dto.timezone_code,
     countryCode: dto.country_code,
     status: dto.status,
+    latitude: toCoordinate(dto.latitude),
+    longitude: toCoordinate(dto.longitude),
     createdAt: dto.created_at ?? null,
     updatedAt: dto.updated_at ?? null,
   };
@@ -168,13 +180,45 @@ export function filterBranchRows(
 
 /*
  * ==========================================
+ * BRANCH POSITION (DLV §1)
+ * ==========================================
+ *
+ * Latitude −90…90 and longitude −180…180, up
+ * to 6 decimals, typed as text. Both or
+ * neither: one alone is refused by the
+ * server (BRANCH_COORDINATES_PAIR).
+ */
+export const COORDINATE_DECIMALS = 6;
+
+const DECIMALS = new RegExp(`^-?\\d+(\\.\\d{1,${COORDINATE_DECIMALS}})?$`);
+
+export function parseCoordinate(text: string): number | null {
+  const value = text.trim();
+
+  return value && DECIMALS.test(value) ? Number(value) : null;
+}
+
+export function coordinateText(value: number | null): string {
+  return value === null ? "" : String(value);
+}
+
+/*
+ * ==========================================
  * BRANCH FORM
  * ==========================================
  *
  * Limits from §21. Messages are keys in
  * restaurant/organization.
+ *
+ * A new branch also needs its tax number and
+ * commercial registration (weekly edits v2
+ * §5); changing them later belongs to the
+ * branch's tax settings, so the edit form
+ * doesn't show them.
  */
-export const branchFormSchema = z
+export const REGISTRATION_MAX = 50;
+
+const branchFields = z
   .object({
     name: z
       .string()
@@ -190,13 +234,67 @@ export const branchFormSchema = z
       .string()
       .min(1, "form.errors.timezoneRequired")
       .max(50, "form.errors.tooLong"),
-  })
-  .refine((values) => !(values.isHeadOffice && values.parentBranchId), {
-    path: ["parentBranchId"],
-    message: "form.errors.headOfficeParent",
+    taxRegistrationNumber: z
+      .string()
+      .trim()
+      .max(REGISTRATION_MAX, "form.errors.tooLong"),
+    commercialRegistrationNumber: z
+      .string()
+      .trim()
+      .max(REGISTRATION_MAX, "form.errors.tooLong"),
+    latitude: z.string(),
+    longitude: z.string(),
   });
 
-export type BranchFormValues = z.infer<typeof branchFormSchema>;
+export type BranchFormValues = z.infer<typeof branchFields>;
+
+function checkCoordinate(
+  context: z.RefinementCtx,
+  text: string,
+  path: "latitude" | "longitude",
+  limit: number,
+) {
+  const value = text.trim();
+
+  if (!value) {
+    return;
+  }
+
+  const number = parseCoordinate(value);
+
+  if (number === null) {
+    context.addIssue({ code: "custom", path: [path], message: "form.errors.coordinateFormat" });
+  } else if (Math.abs(number) > limit) {
+    context.addIssue({ code: "custom", path: [path], message: path === "latitude" ? "form.errors.latitudeRange" : "form.errors.longitudeRange" });
+  }
+}
+
+export function branchFormSchema(isNew: boolean) {
+  return branchFields.superRefine((values, context) => {
+    if (values.isHeadOffice && values.parentBranchId) {
+      context.addIssue({ code: "custom", path: ["parentBranchId"], message: "form.errors.headOfficeParent" });
+    }
+
+    if (isNew && !values.taxRegistrationNumber.trim()) {
+      context.addIssue({ code: "custom", path: ["taxRegistrationNumber"], message: "form.errors.taxNumberRequired" });
+    }
+
+    if (isNew && !values.commercialRegistrationNumber.trim()) {
+      context.addIssue({ code: "custom", path: ["commercialRegistrationNumber"], message: "form.errors.commercialNumberRequired" });
+    }
+
+    checkCoordinate(context, values.latitude, "latitude", 90);
+    checkCoordinate(context, values.longitude, "longitude", 180);
+
+    if (Boolean(values.latitude.trim()) !== Boolean(values.longitude.trim())) {
+      context.addIssue({
+        code: "custom",
+        path: [values.latitude.trim() ? "longitude" : "latitude"],
+        message: "form.errors.coordinatesPair",
+      });
+    }
+  });
+}
 
 export function newBranchValues(defaults: {
   countryCode?: string;
@@ -211,6 +309,10 @@ export function newBranchValues(defaults: {
     countryCode: defaults.countryCode ?? "",
     currencyCode: defaults.currencyCode ?? "",
     timezoneCode: defaults.timezone ?? "",
+    taxRegistrationNumber: "",
+    commercialRegistrationNumber: "",
+    latitude: "",
+    longitude: "",
   };
 }
 
@@ -223,7 +325,22 @@ export function branchFormValues(branch: Branch): BranchFormValues {
     countryCode: branch.countryCode,
     currencyCode: branch.currencyCode,
     timezoneCode: branch.timezoneCode,
+    taxRegistrationNumber: "",
+    commercialRegistrationNumber: "",
+    latitude: coordinateText(branch.latitude),
+    longitude: coordinateText(branch.longitude),
   };
+}
+
+/*
+ * The position to send: both numbers, or
+ * nothing (an empty pair).
+ */
+export function coordinatesOf(values: Pick<BranchFormValues, "latitude" | "longitude">): { latitude: number; longitude: number } | null {
+  const latitude = parseCoordinate(values.latitude);
+  const longitude = parseCoordinate(values.longitude);
+
+  return latitude === null || longitude === null ? null : { latitude, longitude };
 }
 
 /*
@@ -256,6 +373,14 @@ export function buildBranchPatch(
 
   if (values.timezoneCode !== branch.timezoneCode) {
     patch.timezone_code = values.timezoneCode;
+  }
+
+  // the position always goes as a pair; clearing both sends null + null
+  const position = coordinatesOf(values);
+
+  if ((position?.latitude ?? null) !== branch.latitude || (position?.longitude ?? null) !== branch.longitude) {
+    patch.latitude = position?.latitude ?? null;
+    patch.longitude = position?.longitude ?? null;
   }
 
   return patch;

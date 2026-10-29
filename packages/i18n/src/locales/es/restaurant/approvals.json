@@ -1,0 +1,159 @@
+{
+  "documents": {
+    "inv_voucher": "Vales (entrada y salida)",
+    "trf_transfer": "Transferencias",
+    "inv_stock_count": "Inventarios",
+    "one": {
+      "inv_voucher": "Vale",
+      "trf_transfer": "Transferencia",
+      "inv_stock_count": "Inventario"
+    }
+  },
+  "direction": {
+    "in": "Entrada",
+    "out": "Salida"
+  },
+  "roleFallback": "Rol",
+  "path": {
+    "title": "Firmas",
+    "description": "Cada nivel firma en orden; la última firma lo hace efectivo.",
+    "round": "Ronda {{n}}: las firmas empezaron de nuevo tras un rechazo.",
+    "roundN": "Ronda {{n}}",
+    "earlier": "Rondas anteriores",
+    "levelN": "Nivel {{n}}",
+    "levelOf": "Nivel {{n}} de {{total}}",
+    "now": "Esperando ahora",
+    "whoSigns": "Firma: {{who}}",
+    "approved": "Aprobado por {{name}}",
+    "rejected": "Rechazado por {{name}}",
+    "asRole": "como {{role}}",
+    "byName": "por nombre",
+    "byPermission": "por permiso",
+    "mode": {
+      "none": {
+        "title": "No necesita aprobación",
+        "description": "Se aplica en cuanto se completa."
+      },
+      "permission": {
+        "title": "Aprobación por permiso",
+        "description": "Cualquiera con el permiso de aprobar puede aprobarlo; sin niveles."
+      },
+      "policy": {
+        "title": "Aprobación por niveles",
+        "description": "Cada nivel firma en orden."
+      }
+    }
+  },
+  "decide": {
+    "cancel": "Cancelar",
+    "saving": "Guardando…",
+    "note": "Nota",
+    "noteHint": "Opcional: se muestra con tu firma.",
+    "reason": "Motivo",
+    "reasonHint": "Obligatorio, de 3 a 500 caracteres. Lo verá quien lo envió.",
+    "notApprover": "No eres firmante de «{{level}}». Pueden firmar: {{who}}.",
+    "approve": {
+      "button": "Aprobar",
+      "title": "¿Aprobar {{number}}?",
+      "confirm": "Aprobar",
+      "success": "Tu firma en {{number}} se guardó.",
+      "description": {
+        "inv_voucher": "Si el tuyo es el último nivel, el vale se contabiliza y el stock se mueve ya.",
+        "trf_transfer": "Si el tuyo es el último nivel, la transferencia queda aprobada y puede despacharse.",
+        "inv_stock_count": "Si el tuyo es el último nivel, el inventario se contabiliza y sus diferencias pasan a ajustes."
+      }
+    },
+    "reject": {
+      "button": "Rechazar",
+      "title": "¿Rechazar {{number}}?",
+      "confirm": "Rechazar",
+      "success": "{{number}} rechazado.",
+      "description": {
+        "inv_voucher": "El vale vuelve a borrador con tu motivo. Al enviarlo de nuevo, las firmas empiezan otra vez.",
+        "trf_transfer": "La transferencia se rechaza y el solicitante ve tu motivo.",
+        "inv_stock_count": "El inventario se abre de nuevo para contar, con tu motivo. Al enviarlo otra vez, las firmas empiezan de nuevo."
+      }
+    },
+    "namedPeople_one": "{{count}} persona nombrada",
+    "namedPeople_other": "{{count}} personas nombradas"
+  },
+  "settings": {
+    "title": "Aprobaciones",
+    "description": "Elige quién debe firmar vales, transferencias e inventarios antes de que se apliquen.",
+    "error": "No se pudieron cargar los ajustes de aprobación.",
+    "retry": "Reintentar",
+    "edit": "Editar",
+    "set": "Configurar",
+    "remove": "Quitar",
+    "removeTitle": "¿Quitar el ajuste de {{name}}?",
+    "removeDescription": "Estos documentos vuelven a lo habitual: los aprueba quien tenga el permiso de aprobar. Los que ya esperan conservan sus firmas.",
+    "removed": "Ajuste de {{name}} quitado.",
+    "saved": "Ajuste de {{name}} guardado.",
+    "save": "Guardar ajuste",
+    "sheetDescription": "Quién firma y en qué orden.",
+    "modeLabel": "Aprobación",
+    "levelsTitle": "Aprobación por niveles",
+    "levelsHint": "De 1 a 5 niveles en orden; cualquiera de un nivel puede firmarlo.",
+    "noneTitle": "Sin aprobación",
+    "levelN": "Nivel {{n}}",
+    "afterPrevious": "después del anterior",
+    "removeLevel": "Quitar nivel {{n}}",
+    "levelName": "Nombre del nivel",
+    "levelNamePlaceholder": "p. ej. Gerente de sucursal",
+    "whoSigns": "Quién firma",
+    "whoSignsHint": "Elige roles, personas o ambos. Basta con la firma de uno.",
+    "rolesOf": "Roles del nivel {{n}}",
+    "people": "Personas por nombre",
+    "peopleHint": "Opcional, además de los roles.",
+    "addPerson": "Añadir persona…",
+    "noPeople": "No hay personas que coincidan",
+    "removePerson": "Quitar a {{name}}",
+    "addLevel": "Añadir nivel",
+    "maxLevels": "Hasta {{max}} niveles.",
+    "notes": "Notas",
+    "optional": "opcional",
+    "appliesToWaiting": "El cambio también afecta a los documentos que ya esperan: su nivel actual se lee del nuevo ajuste.",
+    "forType": "Tipo de vale: {{type}}",
+    "addType": "Añadir",
+    "addTypeTitle": "Ajuste para un tipo de vale",
+    "addTypeHint": "Sustituye el ajuste general de vales solo para ese tipo.",
+    "pickType": "Elige un tipo de vale",
+    "voucherHint": "Se aplica a todo tipo de vale sin ajuste propio.",
+    "signingNote": "Firmar es un clic en «Aprobar», sin PIN ni contraseña. Nadie firma un documento que creó, ni dos niveles de la misma ronda.",
+    "noneHint": {
+      "inv_voucher": "Los vales se contabilizan al instante.",
+      "trf_transfer": "Las transferencias se aprueban solas al enviarse.",
+      "inv_stock_count": "Los inventarios se aprueban directamente."
+    },
+    "state": {
+      "levels_one": "{{count}} nivel",
+      "levels_other": "{{count}} niveles",
+      "none": "Sin aprobación",
+      "noneHint": "Se aplica al instante.",
+      "permission": "Por permiso",
+      "permissionHint": "Sin ajuste: aprueba quien tenga el permiso de aprobar."
+    },
+    "hint": {
+      "inv_voucher": "Vales de entrada y salida.",
+      "trf_transfer": "Solicitudes para mover stock entre almacenes.",
+      "inv_stock_count": "Inventarios completos y puntuales, antes de contabilizar diferencias."
+    },
+    "errors": {
+      "levelNameRequired": "Pon un nombre al nivel.",
+      "tooLong": "Demasiado largo.",
+      "tooManyLevels": "Hasta 5 niveles.",
+      "levelsRequired": "Añade al menos un nivel.",
+      "levelEmpty": "Elige al menos un rol o persona para este nivel."
+    }
+  },
+  "inbox": {
+    "title": "Esperando mi firma",
+    "description": "Vales, transferencias e inventarios cuyo nivel actual puedes firmar.",
+    "error": "No se pudieron cargar los documentos pendientes.",
+    "empty": "No hay nada esperándote",
+    "emptyHint": "Cuando un documento llegue a un nivel que firmas, aparecerá aquí.",
+    "step": "Nivel {{n}} de {{total}}",
+    "madeBy": "Creado por {{name}}",
+    "sentBy": "enviado por {{name}}"
+  }
+}

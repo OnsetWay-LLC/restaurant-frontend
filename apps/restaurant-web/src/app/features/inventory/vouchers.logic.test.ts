@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   canEditBaseEffect,
+  cleanPrefix,
   effectiveLineBatchMode,
   mapVoucher,
   newLine,
@@ -15,6 +16,7 @@ import {
   voucherFormSchema,
   voucherLineRules,
   voucherToForm,
+  voucherNumberExample,
   voucherTypeFormSchema,
   type VoucherFormValues,
 } from "./vouchers/voucher-logic";
@@ -179,10 +181,21 @@ describe("buttons per status (§5.8)", () => {
   const all = { canCreate: true, canPost: true, canReverse: true };
 
   it("draft: edit, post, cancel · posted: reverse · cancelled / reversed: none", () => {
-    expect(voucherActions("draft", all)).toEqual({ edit: true, post: true, cancel: true, reverse: false });
-    expect(voucherActions("posted", all)).toEqual({ edit: false, post: false, cancel: false, reverse: true });
+    const none = { submit: false, approve: false, reject: false };
+
+    expect(voucherActions("draft", all)).toEqual({ edit: true, post: true, cancel: true, reverse: false, ...none });
+    expect(voucherActions("posted", all)).toEqual({ edit: false, post: false, cancel: false, reverse: true, ...none });
     expect(Object.values(voucherActions("cancelled", all)).some(Boolean)).toBe(false);
     expect(Object.values(voucherActions("reversed", all)).some(Boolean)).toBe(false);
+  });
+
+  it("approval levels (APR §4): send instead of post; sign only on my turn", () => {
+    const levels = { mode: "policy" as const, myTurn: false };
+
+    expect(voucherActions("draft", all, levels)).toMatchObject({ post: false, submit: true, edit: true });
+    expect(voucherActions("draft", all, { mode: "none", myTurn: false })).toMatchObject({ post: true, submit: false });
+    expect(voucherActions("pending_approval", all, levels)).toMatchObject({ approve: false, reject: false, cancel: true, edit: false });
+    expect(voucherActions("pending_approval", all, { ...levels, myTurn: true })).toMatchObject({ approve: true, reject: true });
   });
 
   it("each button needs its code", () => {
@@ -206,7 +219,7 @@ describe("types", () => {
   });
 
   it("type form: effect must match the direction; order is a whole number", () => {
-    expect(voucherTypeFormSchema.safeParse({ name: "Staff meals", direction: "out", baseEffect: "issue", sortOrder: "100" }).success).toBe(true);
+    expect(voucherTypeFormSchema.safeParse({ name: "Staff meals", direction: "out", baseEffect: "issue", sortOrder: "100", numberPrefix: "" }).success).toBe(true);
     expect(voucherTypeFormSchema.safeParse({ name: "X", direction: "out", baseEffect: "purchase", sortOrder: "" }).success).toBe(false);
     expect(voucherTypeFormSchema.safeParse({ name: "X", direction: "in", baseEffect: "purchase", sortOrder: "-1" }).success).toBe(false);
   });
@@ -289,5 +302,25 @@ describe("server answers", () => {
 
     expect(mapped).toMatchObject({ number: "IN-HQ-000001", baseEffect: "adjustment", linesCount: 1 });
     expect(voucherToForm(mapped).lines[0]).toMatchObject({ qty: "10", batchMode: "existing", batchId: "b1", locationId: "a" });
+  });
+});
+
+describe("voucher number prefix (weekly edits v2 §2)", () => {
+  const parse = (numberPrefix: string) =>
+    voucherTypeFormSchema.safeParse({ name: "Kitchen", direction: "out", baseEffect: "issue", sortOrder: "", numberPrefix }).success;
+
+  it("takes 2–10 letters or digits, upper-cased; empty is allowed", () => {
+    expect(cleanPrefix(" kit ")).toBe("KIT");
+    expect(parse("")).toBe(true);
+    expect(parse("kit")).toBe(true);
+    expect(parse("K")).toBe(false);
+    expect(parse("KIT-1")).toBe(false);
+    expect(parse("ABCDEFGHIJK")).toBe(false);
+  });
+
+  it("shows how the first number will look", () => {
+    expect(voucherNumberExample("kit", "out", "BR01")).toBe("KIT-BR01-000001");
+    expect(voucherNumberExample("", "in", "BR01")).toBe("IN-000001");
+    expect(voucherNumberExample("", "out", "BR01")).toBe("OUT-000001");
   });
 });

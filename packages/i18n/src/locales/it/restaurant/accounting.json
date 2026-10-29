@@ -211,6 +211,10 @@
       "employee_advances": {
         "title": "Anticipi ai dipendenti",
         "description": "Somme anticipate ai dipendenti non ancora restituite."
+      },
+      "fx_gain_loss": {
+        "title": "Differenze di cambio",
+        "description": "Differenze reali tra valute, ad es. un trasferimento tra filiali in due valute."
       }
     }
   },
@@ -474,5 +478,108 @@
       "credit": "Avere"
     },
     "totals": "Totali"
+  },
+  "fx": {
+    "title": "Tassi di cambio",
+    "description": "La contabilità è tenuta in {{base}}. Le registrazioni delle filiali in un'altra valuta sono convertite al tasso del loro giorno.",
+    "autoOff": "Il recupero automatico è disattivato — i tassi si inseriscono manualmente",
+    "staleLimit_one": "un tasso precedente è usato fino a 1 giorno",
+    "staleLimit_other": "un tasso precedente è usato fino a {{count}} giorni",
+    "lastFetch": "ultimo recupero {{at}}",
+    "staleEntries_one": "1 registrazione è stata convertita a un tasso precedente",
+    "staleEntries_other": "{{count}} registrazioni sono state convertite a un tasso precedente",
+    "showStaleEntries": "Mostrale",
+    "noForeign": "Tutte le filiali usano {{base}}",
+    "noForeignHint": "I tassi servono solo quando una filiale lavora in un'altra valuta.",
+    "badges": {
+      "foreign": "Valuta estera",
+      "stale": "Tasso precedente"
+    },
+    "filter": {
+      "label": "Valuta",
+      "all": "Tutte le registrazioni",
+      "foreign": "Valuta estera",
+      "stale": "A un tasso precedente"
+    },
+    "source": {
+      "api": "Recuperato",
+      "manual": "Inserito manualmente"
+    },
+    "card": {
+      "upToDate": "Tasso di oggi",
+      "staleToday": "Nessun tasso oggi",
+      "blocked": "Registrazioni bloccate",
+      "noRate": "Ancora nessun tasso",
+      "blockedHint": "Le registrazioni in {{currency}} sono rifiutate finché non viene inserito un tasso recente.",
+      "enterRate": "Inserisci un tasso"
+    },
+    "fetch": {
+      "now": "Recupera ora",
+      "running": "Recupero in corso…",
+      "done_one": "1 tasso salvato.",
+      "done_other": "{{count}} tassi salvati.",
+      "keptManual": "Mantenuto il tasso manuale per: {{list}}.",
+      "missing": "Non trovati: {{list}}.",
+      "failedTitle": "L'ultimo recupero da {{provider}} non è riuscito"
+    },
+    "form": {
+      "open": "Inserisci un tasso",
+      "title": "Inserisci un tasso",
+      "description": "Sostituisce il tasso recuperato per quel giorno. I tassi già usati nelle registrazioni non cambiano.",
+      "currency": "Valuta",
+      "pickCurrency": "Scegli una valuta",
+      "direction": "Come lo quoti",
+      "directionHint": "Inseriscilo come lo vedi di solito — il verso opposto viene calcolato.",
+      "rate": "Tasso",
+      "date": "Per il giorno",
+      "dateHint": "Oggi o un giorno precedente.",
+      "save": "Salva",
+      "saving": "Salvataggio…",
+      "cancel": "Annulla",
+      "saved": "Tasso {{currency}} salvato.",
+      "errors": {
+        "currencyRequired": "Scegli la valuta.",
+        "rateRequired": "Inserisci il tasso.",
+        "ratePositive": "Un numero maggiore di 0, fino a 8 decimali.",
+        "dateRequired": "Scegli il giorno.",
+        "dateFuture": "Il giorno non può essere nel futuro."
+      }
+    },
+    "settings": {
+      "open": "Impostazioni",
+      "title": "Impostazioni dei tassi di cambio",
+      "description": "Come vengono aggiornati i tassi e quanto può essere vecchio un tasso.",
+      "autoFetch": "Recupera i tassi automaticamente",
+      "autoFetchHint": "Da {{provider}}, all'inizio di ogni giorno e poi regolarmente.",
+      "interval": "Ogni (ore)",
+      "intervalHint": "Da 1 a 24.",
+      "staleDays": "Usa un tasso precedente fino a (giorni)",
+      "staleDaysHint": "Senza un tasso per il giorno, si usa l'ultimo — fino a questo numero di giorni. Dopo, le registrazioni si bloccano.",
+      "saved": "Impostazioni salvate.",
+      "errors": {
+        "interval": "Un numero intero da 1 a 24.",
+        "staleDays": "Un numero intero, 0 o più."
+      }
+    },
+    "history": {
+      "title": "Tutti i tassi",
+      "date": "Giorno",
+      "rate": "Tasso",
+      "source": "Origine",
+      "by": "Inserito da",
+      "automatic": "Automatico",
+      "actions": "Azioni",
+      "allCurrencies": "Tutte le valute",
+      "allSources": "Tutte le origini",
+      "empty": "Nessun tasso",
+      "emptyHint": "Recupera ora o inserisci un tasso.",
+      "delete": "Elimina il tasso del {{date}}",
+      "deleteTitle": "Eliminare il tasso del {{date}}?",
+      "deleteDescription": "Si può eliminare solo un tasso non usato da alcuna registrazione.",
+      "deleteConfirm": "Elimina",
+      "deleted": "Tasso eliminato."
+    },
+    "autoOn_one": "Recuperati automaticamente ogni {{count}} h da {{provider}}",
+    "autoOn_other": "Recuperati automaticamente ogni {{count}} h da {{provider}}"
   }
 }

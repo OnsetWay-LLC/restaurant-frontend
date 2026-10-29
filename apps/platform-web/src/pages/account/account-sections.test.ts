@@ -17,9 +17,10 @@ describe("«My account» sections", () => {
   });
 
   it("a linked employee needs no role permission (HR Self-Service)", () => {
-    expect(visibleSections("linked")).toEqual(["home", "schedule", "attendance", "requests", "advances", "payslips", "security"]);
+    expect(visibleSections("linked")).toEqual(["home", "schedule", "attendance", "requests", "advances", "payslips", "statement", "security"]);
     expect(sectionFromPath("/account/advances")).toBe("advances");
     expect(sectionFromPath("/account/payslips")).toBe("payslips");
+    expect(sectionFromPath("/account/statement")).toBe("statement");
   });
 
   it("anyone else sees Home and Security only", () => {

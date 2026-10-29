@@ -372,5 +372,48 @@
     "rateRange": "Saisissez un pourcentage de 0 à 100 (4 décimales max.).",
     "periodRequired": "Choisissez le mois.",
     "tooLong": "Trop long."
+  },
+  "statement": {
+    "from": "Du",
+    "fromHint": "Vide = depuis le début.",
+    "to": "Au",
+    "toHint": "Vide = aujourd'hui.",
+    "salaryOwed": "Salaire dû à l'employé",
+    "advanceOwed": "Avance due par l'employé",
+    "opening": "En début de période : salaire {{salary}} · avance {{advance}}",
+    "totals": {
+      "netSalary": "Salaire net",
+      "salaryPaid": "Salaire versé",
+      "advancesGiven": "Avances versées",
+      "advancesRecovered": "Avances remboursées"
+    },
+    "types": {
+      "payslip": "Fiche de paie",
+      "advance": "Avance",
+      "voucher": "Pièce de paiement"
+    },
+    "payslipOf": "Fiche de paie — {{month}}",
+    "salary": "Salaire",
+    "advance": "Avance",
+    "balanceShort": "Solde",
+    "showBreakdown": "Voir la fiche",
+    "hideBreakdown": "Masquer la fiche",
+    "slip": {
+      "net": "Net à payer",
+      "gross": "Brut",
+      "attendanceDeduction": "Retenue d'assiduité",
+      "penalty": "Pénalité",
+      "socialSecurity": "Sécurité sociale (salarié)",
+      "advanceInstallment": "Échéance d'avance"
+    },
+    "empty": "Aucun mouvement sur cette période",
+    "emptyHint": "Les fiches de paie validées et les avances versées apparaissent ici.",
+    "linesLabel": "Mouvements",
+    "error": "Le relevé n'a pas pu être chargé",
+    "retry": "Réessayer",
+    "mine": {
+      "salaryOwed": "Salaire qui vous est dû",
+      "advanceOwed": "Avance qu'il vous reste à rembourser"
+    }
   }
 }

@@ -208,6 +208,10 @@
       "employee_advances": {
         "title": "员工借支",
         "description": "已借给员工且尚未归还的款项。"
+      },
+      "fx_gain_loss": {
+        "title": "汇兑差额",
+        "description": "币种之间的实际差额，例如两个不同币种门店之间的调拨。"
       }
     }
   },
@@ -469,5 +473,104 @@
       "credit": "贷方"
     },
     "totals": "合计"
+  },
+  "fx": {
+    "title": "汇率",
+    "description": "账簿以 {{base}} 记账。使用其他币种的门店凭证按当日汇率折算。",
+    "autoOff": "自动获取已关闭 — 汇率需手动录入",
+    "staleLimit_other": "旧汇率最多沿用 {{count}} 天",
+    "lastFetch": "最近获取于 {{at}}",
+    "staleEntries_other": "{{count}} 张凭证按旧汇率折算",
+    "showStaleEntries": "查看",
+    "noForeign": "所有门店均使用 {{base}}",
+    "noForeignHint": "仅当门店使用其他币种时才需要汇率。",
+    "badges": {
+      "foreign": "外币",
+      "stale": "旧汇率"
+    },
+    "filter": {
+      "label": "币种",
+      "all": "全部凭证",
+      "foreign": "外币",
+      "stale": "按旧汇率"
+    },
+    "source": {
+      "api": "自动获取",
+      "manual": "手动录入"
+    },
+    "card": {
+      "upToDate": "今日汇率",
+      "staleToday": "今日无汇率",
+      "blocked": "凭证已暂停",
+      "noRate": "暂无汇率",
+      "blockedHint": "在录入最新汇率之前，{{currency}} 凭证将被拒绝。",
+      "enterRate": "录入汇率"
+    },
+    "fetch": {
+      "now": "立即获取",
+      "running": "正在获取…",
+      "done_other": "已保存 {{count}} 个汇率。",
+      "keptManual": "已保留以下币种的手动汇率：{{list}}。",
+      "missing": "未找到：{{list}}。",
+      "failedTitle": "上次从 {{provider}} 获取失败"
+    },
+    "form": {
+      "open": "录入汇率",
+      "title": "录入汇率",
+      "description": "将替换当天自动获取的汇率。已被凭证使用的汇率不会改变。",
+      "currency": "币种",
+      "pickCurrency": "选择币种",
+      "direction": "报价方式",
+      "directionHint": "按您常见的方式输入 — 反向汇率将自动计算。",
+      "rate": "汇率",
+      "date": "适用日期",
+      "dateHint": "今天或更早的日期。",
+      "save": "保存",
+      "saving": "正在保存…",
+      "cancel": "取消",
+      "saved": "{{currency}} 汇率已保存。",
+      "errors": {
+        "currencyRequired": "请选择币种。",
+        "rateRequired": "请输入汇率。",
+        "ratePositive": "大于 0 的数字，最多 8 位小数。",
+        "dateRequired": "请选择日期。",
+        "dateFuture": "日期不能晚于今天。"
+      }
+    },
+    "settings": {
+      "open": "设置",
+      "title": "汇率设置",
+      "description": "汇率如何保持更新，以及汇率最多可以多旧。",
+      "autoFetch": "自动获取汇率",
+      "autoFetchHint": "从 {{provider}} 获取，每天开始时获取一次，之后定期获取。",
+      "interval": "间隔（小时）",
+      "intervalHint": "1 到 24。",
+      "staleDays": "旧汇率最多沿用（天）",
+      "staleDaysHint": "当天无汇率时使用最近一次汇率，最多沿用此天数。超过后凭证将暂停。",
+      "saved": "设置已保存。",
+      "errors": {
+        "interval": "1 到 24 之间的整数。",
+        "staleDays": "大于或等于 0 的整数。"
+      }
+    },
+    "history": {
+      "title": "全部汇率",
+      "date": "日期",
+      "rate": "汇率",
+      "source": "来源",
+      "by": "录入人",
+      "automatic": "自动",
+      "actions": "操作",
+      "allCurrencies": "全部币种",
+      "allSources": "全部来源",
+      "empty": "暂无汇率",
+      "emptyHint": "立即获取或录入汇率。",
+      "delete": "删除 {{date}} 的汇率",
+      "deleteTitle": "删除 {{date}} 的汇率？",
+      "deleteDescription": "只能删除未被任何凭证使用的汇率。",
+      "deleteConfirm": "删除",
+      "deleted": "汇率已删除。"
+    },
+    "autoOn_other": "每 {{count}} 小时从 {{provider}} 自动获取"
   }
 }
