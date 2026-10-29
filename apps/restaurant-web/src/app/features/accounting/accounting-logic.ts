@@ -17,8 +17,10 @@ import type {
   AccountDto,
   AccountingSettings,
   AccountingSettingsDto,
-  ChartStatus,
-  ChartStatusDto,
+  AccountNames,
+  Book,
+  BookMode,
+  BookViewDto,
   EntryLine,
   EntryStatus,
   EntryType,
@@ -27,14 +29,23 @@ import type {
   Ledger,
   LedgerDto,
   LineFx,
-  Mapping,
-  MappingDto,
+  Mappings,
+  MappingsDto,
   Period,
   PeriodDto,
   PeriodState,
   PeriodYear,
   PeriodYearDto,
+  RootType,
   SaveEntryRequestDto,
+} from "./accounting.types";
+
+import {
+  BOOK_MODES,
+  MAPPING_KEYS,
+  mappingKeyType,
+  ROOT_TYPES,
+  type MappingKey,
 } from "./accounting.types";
 
 /*
@@ -42,18 +53,38 @@ import type {
  * MAPPERS
  * ==========================================
  */
-export function mapAccount(dto: AccountDto): Account {
+/*
+ * §1: names[lang] ?? name.
+ */
+export function localName(name: string, names: AccountNames | null | undefined, lang: string | undefined): string {
+  const short = lang?.split("-")[0];
+  const local = short ? names?.[short] : undefined;
+
+  return local && local.trim() ? local : name;
+}
+
+export function mapAccount(dto: AccountDto, lang?: string): Account {
   return {
     id: dto.id,
+    bookId: dto.book_branch_id ?? null,
     code: dto.code,
-    name: dto.name,
+    name: localName(dto.name, dto.names, lang),
+    names: dto.names ?? {},
     type: dto.account_type,
     normalBalance: dto.normal_balance,
     parentId: dto.parent_account_id ?? null,
     level: dto.level,
     isPostable: Boolean(dto.is_postable),
     isSystem: Boolean(dto.is_system),
+    systemKey: dto.system_key ?? null,
+    statement: dto.statement ?? null,
+    counterpartBranchId: dto.counterpart_branch_id ?? null,
+    isOther: Boolean(dto.is_other),
+    fromMother: Boolean(dto.from_mother),
+    motherAccountCode: dto.mother_account_code ?? null,
+    cashFlowClass: dto.cash_flow_class ?? null,
     isActive: dto.is_active !== false,
+    balance: dto.balance ?? null,
   };
 }
 
@@ -62,12 +93,12 @@ export function mapAccount(dto: AccountDto): Account {
  * flat list in code order (the TreeList
  * draws the tree from parentId).
  */
-export function flattenAccounts(dtos: readonly AccountDto[]): Account[] {
+export function flattenAccounts(dtos: readonly AccountDto[], lang?: string): Account[] {
   const out: Account[] = [];
 
   const walk = (list: readonly AccountDto[]) => {
     for (const dto of [...list].sort((a, b) => a.code.localeCompare(b.code))) {
-      out.push(mapAccount(dto));
+      out.push(mapAccount(dto, lang));
       walk(dto.children ?? []);
     }
   };
@@ -77,26 +108,188 @@ export function flattenAccounts(dtos: readonly AccountDto[]): Account[] {
   return out;
 }
 
-export function mapChartStatus(dto: ChartStatusDto): ChartStatus {
+export function mapBook(dto: BookViewDto): Book {
   return {
+    branchId: dto.branch_id,
+    branchName: dto.branch_name,
+    isMother: Boolean(dto.is_mother),
     initialized: Boolean(dto.initialized),
+    mode: dto.mode ?? null,
+    linkedToMother: Boolean(dto.linked_to_mother),
+    cashAccountMode: dto.cash_account_mode ?? null,
+    defaultMode: dto.default_mode ?? "semi",
     accountsCount: dto.accounts_count ?? 0,
     unmappedKeys: dto.unmapped_keys ?? [],
+    readyToPost: Boolean(dto.ready_to_post),
   };
 }
 
-export function mapMapping(dto: MappingDto): Mapping {
+/*
+ * The mother first, then branches by name.
+ */
+export function sortBooks(books: readonly Book[]): Book[] {
+  return [...books].sort((a, b) => Number(b.isMother) - Number(a.isMother) || a.branchName.localeCompare(b.branchName));
+}
+
+/*
+ * The book a screen opens on: the one in
+ * the address if the user sees it and it's
+ * open, else the mother, else the first
+ * open one.
+ */
+export function pickBook(books: readonly Book[], wanted: string | null): Book | null {
+  const open = books.filter((book) => book.initialized);
+
+  return (
+    open.find((book) => book.branchId === wanted) ??
+    open.find((book) => book.isMother) ??
+    open[0] ??
+    null
+  );
+}
+
+/*
+ * What can be done to a book that isn't
+ * open (§3): the mother first; a branch may
+ * copy the mother only when hers is "semi"
+ * or "scratch".
+ */
+export function bookSetupOptions(book: Pick<Book, "isMother" | "initialized">, mother: Pick<Book, "initialized" | "mode"> | null) {
+  const motherOpen = Boolean(mother?.initialized);
+
   return {
-    key: dto.mapping_key,
-    label: dto.label,
-    default: dto.default
-      ? { accountId: dto.default.account_id, code: dto.default.account_code, name: dto.default.account_name }
-      : null,
-    branchOverrides: (dto.branch_overrides ?? []).map((row) => ({
-      branchId: row.branch_id,
-      accountId: row.account_id,
-      code: row.account_code,
-      name: row.account_name,
+    canOpen: !book.initialized && (book.isMother || motherOpen),
+    needsMotherFirst: !book.isMother && !motherOpen,
+    canCopy: !book.isMother && motherOpen && (mother?.mode === "semi" || mother?.mode === "scratch"),
+
+    /*
+     * A branch may leave the mode empty
+     * (takes the mother's).
+     */
+    modeRequired: book.isMother,
+  };
+}
+
+/*
+ * "From scratch" numbers (§3): 7 types, 1–6
+ * digits each, not starting with 0, all
+ * different. Returns the types in error.
+ */
+export const DEFAULT_ROOT_CODES: Record<RootType, string> = {
+  1: "1",
+  2: "2",
+  3: "3",
+  4: "4",
+  5: "5",
+  6: "6",
+  9: "9",
+};
+
+export function rootCodeProblems(codes: Record<RootType, string>): Partial<Record<RootType, "format" | "duplicate">> {
+  const problems: Partial<Record<RootType, "format" | "duplicate">> = {};
+
+  for (const type of ROOT_TYPES) {
+    const value = codes[type]?.trim() ?? "";
+
+    if (!/^[1-9]\d{0,5}$/.test(value)) {
+      problems[type] = "format";
+    } else if (ROOT_TYPES.some((other) => other !== type && codes[other]?.trim() === value)) {
+      problems[type] = "duplicate";
+    }
+  }
+
+  return problems;
+}
+
+export const initializeBookSchema = z
+  .object({
+    copy: z.boolean(),
+    mode: z.enum(["", ...BOOK_MODES]),
+    rootCodes: z.object(Object.fromEntries(ROOT_TYPES.map((type) => [type, z.string()])) as Record<RootType, z.ZodString>),
+  })
+  .superRefine((values, context) => {
+    if (values.copy) {
+      return;
+    }
+
+    if (!values.mode) {
+      context.addIssue({ code: "custom", path: ["mode"], message: "books.errors.modeRequired" });
+    }
+
+    if (values.mode === "scratch") {
+      for (const [type, problem] of Object.entries(rootCodeProblems(values.rootCodes))) {
+        context.addIssue({ code: "custom", path: ["rootCodes", type], message: `books.errors.root.${problem}` });
+      }
+    }
+  });
+
+export type InitializeBookValues = z.infer<typeof initializeBookSchema>;
+
+/*
+ * The mother picks; a branch starts on the
+ * mother's mode (it takes it anyway when
+ * nothing is sent).
+ */
+export function initializeBookValues(book: Pick<Book, "isMother" | "defaultMode">): InitializeBookValues {
+  return {
+    copy: false,
+    mode: book.isMother ? "" : book.defaultMode,
+    rootCodes: { ...DEFAULT_ROOT_CODES },
+  };
+}
+
+export function toInitializeBody(
+  book: Pick<Book, "isMother">,
+  choice: { mode: BookMode | ""; copy: boolean; rootCodes: Record<RootType, string> },
+) {
+  if (choice.copy && !book.isMother) {
+    return { copy_from_mother: true };
+  }
+
+  return {
+    ...(choice.mode ? { mode: choice.mode } : {}),
+    ...(choice.mode === "scratch"
+      ? { root_codes: Object.fromEntries(ROOT_TYPES.map((type) => [type, choice.rootCodes[type].trim()])) as Record<RootType, string> }
+      : {}),
+  };
+}
+
+/*
+ * Accounts a key can take (§5): level 4,
+ * active, of the key's type; "other" always
+ * fits; accounts payable may also be a
+ * parent liability (suppliers sit under it).
+ */
+export function mappingChoices(key: string, accounts: readonly Account[]): Account[] {
+  const type = (MAPPING_KEYS as readonly string[]).includes(key) ? mappingKeyType(key as MappingKey) : null;
+
+  return accounts.filter((account) => {
+    if (!account.isActive) {
+      return false;
+    }
+
+    const typeFits = account.type === "other" || !type || account.type === type;
+
+    if (key === "accounts_payable") {
+      return typeFits && account.level >= 3;
+    }
+
+    return typeFits && account.isPostable;
+  });
+}
+
+export function mapMappings(dto: MappingsDto): Mappings {
+  return {
+    bookId: dto.book_branch_id,
+    mode: dto.mode,
+    editable: Boolean(dto.editable),
+    unmappedKeys: dto.unmapped_keys ?? [],
+    items: (dto.items ?? []).map((item) => ({
+      key: item.mapping_key,
+      label: item.label,
+      account: item.account
+        ? { accountId: item.account.account_id, code: item.account.account_code, name: item.account.account_name }
+        : null,
     })),
   };
 }
@@ -107,6 +300,8 @@ export function mapAccountingSettings(dto: AccountingSettingsDto): AccountingSet
     startMonth: dto.fiscal_year_start_month ?? null,
     graceMonths: dto.posting_grace_months ?? 2,
     allowSelfApproval: Boolean(dto.allow_self_approval),
+    payrollPostingMode: dto.payroll_posting_mode ?? "branch",
+    protectCurrentAccounts: Boolean(dto.protect_current_accounts),
     currentFiscalYear: dto.current_fiscal_year ?? null,
     updatedAt: dto.updated_at ?? null,
   };
@@ -185,6 +380,7 @@ function mapLine(dto: NonNullable<JournalEntryDto["lines"]>[number]): EntryLine 
 export function mapEntry(dto: JournalEntryDto): JournalEntry {
   return {
     id: dto.id,
+    bookId: dto.book_branch_id ?? null,
     number: dto.entry_number,
     date: dto.entry_date,
     type: dto.entry_type,

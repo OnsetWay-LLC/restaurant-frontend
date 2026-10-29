@@ -80,6 +80,14 @@ import {
 
 const PAGE_SIZE = 20;
 
+import {
+  BookPicker,
+} from "../components/book-picker";
+
+import {
+  useBookParam,
+} from "../components/use-book-param";
+
 /*
  * ==========================================
  * JOURNAL ENTRIES — /accounting/journal-entries
@@ -139,8 +147,25 @@ export function JournalEntriesPage() {
       ? (list.filters.type as EntryType)
       : undefined;
 
+  const {
+    books,
+    book,
+    bookId,
+    openBooks,
+    setBook,
+  } =
+    useBookParam();
+
+  /*
+   * Wait for the books: the list then opens
+   * straight on the right one.
+   */
+  const booksReady =
+    !books.isPending;
+
   const query =
     useEntries({
+      bookId: bookId ?? undefined,
       page: list.page,
       limit: PAGE_SIZE,
       status,
@@ -155,15 +180,16 @@ export function JournalEntriesPage() {
         list.filters.fx === "foreign" ? true : undefined,
       fxStale:
         list.filters.fx === "stale" ? true : undefined,
-    });
+    }, booksReady);
 
   const waiting =
     useEntryCount({
+      bookId: bookId ?? undefined,
       status: "pending_approval",
-    });
+    }, booksReady);
 
   const accounts =
-    usePostableAccounts();
+    usePostableAccounts(Boolean(bookId), bookId);
 
   const [
     creating,
@@ -312,6 +338,13 @@ export function JournalEntriesPage() {
           ),
         }}
         filters={
+          <div className="flex flex-col gap-3">
+          <BookPicker
+            id="entries-book"
+            books={openBooks}
+            value={book}
+            onChange={setBook}
+          />
           <div
             role="group"
             aria-label={t(
@@ -358,6 +391,7 @@ export function JournalEntriesPage() {
                 </ChoiceChip>
               ),
             )}
+          </div>
           </div>
         }
         summary={
@@ -609,6 +643,7 @@ export function JournalEntriesPage() {
 
       {creating && (
         <JournalEntryFormSheet
+          bookId={bookId}
           onOpenChange={setCreating}
           onSaved={(entry) =>
             navigate(

@@ -331,8 +331,11 @@ describe("section names (owner_module)", () => {
 });
 
 describe("system roles (after-test contract §F)", () => {
-  it("the 21 fixed roles, each with a usual scope", () => {
-    expect(Object.keys(SYSTEM_ROLES)).toHaveLength(21);
+  it("the 23 fixed roles, each with a usual scope", () => {
+    expect(Object.keys(SYSTEM_ROLES)).toHaveLength(23);
+    // Accounting v4.0 §2
+    expect(suggestedScope({ code: "CFO", isSystemRole: true })).toBe("tenant");
+    expect(suggestedScope({ code: "ACCOUNTANT", isSystemRole: true })).toBe("branch");
     expect(suggestedScope({ code: "OWNER", isSystemRole: true })).toBe("tenant");
     expect(suggestedScope({ code: "STOREKEEPER", isSystemRole: true })).toBe("branch");
     expect(suggestedScope({ code: "HR_MANAGER" })).toBe("tenant");

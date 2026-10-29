@@ -162,8 +162,8 @@
       "description": "管理会计并审批凭证和期间。"
     },
     "ACCOUNTANT": {
-      "name": "会计",
-      "description": "录入凭证并跟进账户。"
+      "name": "分店会计",
+      "description": "负责一家分店的账簿。"
     },
     "AUDITOR": {
       "name": "审计员",
@@ -208,6 +208,14 @@
     "EMPLOYEE": {
       "name": "员工",
       "description": "仅限自助服务：打卡、申请和工资单。"
+    },
+    "CFO": {
+      "name": "财务总监 (CFO)",
+      "description": "所有账簿可读写，选择科目表模式，管理会计人员。"
+    },
+    "HQ_ACCOUNTANT": {
+      "name": "总部会计",
+      "description": "可写总部账簿，可读分店账簿。"
     }
   },
   "clone": {

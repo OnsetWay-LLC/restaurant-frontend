@@ -162,8 +162,8 @@
       "description": "Muhasebeyi yönetir; kayıtları ve dönemleri onaylar."
     },
     "ACCOUNTANT": {
-      "name": "Muhasebeci",
-      "description": "Yevmiye kayıtlarını girer ve hesapları takip eder."
+      "name": "Şube muhasebecisi",
+      "description": "Bir şubenin defterini tutar."
     },
     "AUDITOR": {
       "name": "Denetçi",
@@ -208,6 +208,14 @@
     "EMPLOYEE": {
       "name": "Çalışan",
       "description": "Yalnızca self servis: giriş-çıkış, talepler ve bordro pusulaları."
+    },
+    "CFO": {
+      "name": "Finans müdürü (CFO)",
+      "description": "Tüm defterleri okur ve yazar, hesap planı modlarını seçer, muhasebecileri yönetir."
+    },
+    "HQ_ACCOUNTANT": {
+      "name": "Merkez muhasebecisi",
+      "description": "Merkez defterine yazar, şube defterlerini okur."
     }
   },
   "clone": {

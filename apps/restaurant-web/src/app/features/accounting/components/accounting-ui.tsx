@@ -138,6 +138,7 @@ const TYPE_VARIANT = {
   equity: "primary",
   revenue: "success",
   expense: "neutral",
+  other: "neutral",
 } as const satisfies Record<AccountType, string>;
 
 export function AccountTypeBadge({

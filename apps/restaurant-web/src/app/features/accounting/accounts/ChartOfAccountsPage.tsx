@@ -5,9 +5,11 @@ import {
 
 import {
   CircleOff,
+  Copy,
   FolderPlus,
   FolderTree,
   Link2Off,
+  Lock,
   Pencil,
   Power,
   PowerOff,
@@ -54,7 +56,6 @@ import {
 import {
   useAccountingSettings,
   useAccountTree,
-  useChartStatus,
 } from "../accounting.queries";
 
 import type {
@@ -66,6 +67,14 @@ import {
 } from "../components/accounting-ui";
 
 import {
+  BookPicker,
+} from "../components/book-picker";
+
+import {
+  useBookParam,
+} from "../components/use-book-param";
+
+import {
   AccountFormSheet,
 } from "./AccountFormSheet";
 
@@ -73,17 +82,22 @@ import {
   AccountingSetup,
 } from "./AccountingSetup";
 
-const MAX_LEVEL = 5;
+/*
+ * New accounts go under a category (level 3)
+ * and take entries (level 4, §4).
+ */
+const CATEGORY_LEVEL = 3;
 
 /*
  * ==========================================
  * CHART OF ACCOUNTS — /accounting/accounts
  * ==========================================
  *
- * GET /accounting/accounts/status → not set
- * up yet: the setup (AccountingSetup).
- * GET /accounting/accounts?tree=true → the
- * tree (acc.chart-of-accounts.view):
+ * One book at a time (?book=, the mother by
+ * default). No open book or no fiscal year
+ * yet → the setup (AccountingSetup).
+ * GET /accounting/accounts?book_branch_id
+ * &tree=true (acc.chart-of-accounts.view):
  *
  *  › 1 Assets                     Asset
  *    › 11 Current assets
@@ -92,10 +106,12 @@ const MAX_LEVEL = 5;
  * - folds / unfolds (levels 1–2 open)
  * - search by code or name (keeps parents)
  * - "Show inactive"
- * - ⋯ (…configure): Add account under it
- *   (up to level 5, active parents),
- *   Rename / turn on-off (the 5 roots: rename
- *   only)
+ * - ⋯ (…configure): Add account under a
+ *   category (level 3), Rename / turn on-off
+ *   — not in an automatic chart, not on what
+ *   comes from the mother (a linked copy);
+ *   types, categories and system accounts:
+ *   rename only
  * - a warning when system accounts aren't
  *   mapped (automatic entries would fail) →
  *   link to Mappings
@@ -119,20 +135,26 @@ export function ChartOfAccountsPage() {
     useCan(ACC.chartConfigure);
 
   const canMap =
-    useCan(ACC.mappingConfigure);
+    useCan(ACC.chartView);
 
   const canViewSettings =
     useCan(ACC.periodView);
 
-  const status =
-    useChartStatus();
+  const {
+    books,
+    book,
+    bookId,
+    openBooks,
+    mother,
+    setBook,
+  } =
+    useBookParam();
 
   const initialized =
-    status.data?.initialized ??
-    false;
+    Boolean(book);
 
   const tree =
-    useAccountTree(initialized);
+    useAccountTree(bookId, initialized);
 
   const settings =
     useAccountingSettings(
@@ -177,7 +199,11 @@ export function ChartOfAccountsPage() {
 
   const menuFor =
     (account: Account): RowActionItem[] => {
-      if (!canConfigure) {
+      if (
+        !canConfigure ||
+        book?.mode === "auto" ||
+        account.fromMother
+      ) {
         return [];
       }
 
@@ -185,7 +211,7 @@ export function ChartOfAccountsPage() {
 
       if (
         account.isActive &&
-        account.level < MAX_LEVEL
+        account.level === CATEGORY_LEVEL
       ) {
         items.push({
           id: "add",
@@ -307,7 +333,10 @@ export function ChartOfAccountsPage() {
     });
 
   const unmapped =
-    status.data?.unmappedKeys ?? [];
+    book?.unmappedKeys ?? [];
+
+  const status =
+    books;
 
   return (
     <section className="space-y-5">
@@ -335,12 +364,37 @@ export function ChartOfAccountsPage() {
         </div>
       ) : (
         <>
-          {(!initialized ||
+          {(!mother?.initialized ||
             (settings.data &&
               !settings.data
                 .isConfigured)) && (
             <AccountingSetup
-              chartReady={initialized}
+              mother={mother}
+            />
+          )}
+
+          {book && (
+            <BookPicker
+              id="chart-book"
+              books={openBooks}
+              value={book}
+              onChange={setBook}
+            />
+          )}
+
+          {book?.mode === "auto" && (
+            <InfoBanner
+              tone="info"
+              icon={<Lock />}
+              title={t("accounts.autoLocked")}
+            />
+          )}
+
+          {book?.linkedToMother && (
+            <InfoBanner
+              tone="info"
+              icon={<Copy />}
+              title={t("accounts.linkedCopy")}
             />
           )}
 
@@ -358,7 +412,7 @@ export function ChartOfAccountsPage() {
                 action={
                   canMap ? (
                     <Link
-                      to="/accounting/mappings"
+                      to={`/accounting/mappings${book && !book.isMother ? `?book=${book.branchId}` : ""}`}
                       className={buttonVariants({
                         size: "sm",
                         variant: "outline",

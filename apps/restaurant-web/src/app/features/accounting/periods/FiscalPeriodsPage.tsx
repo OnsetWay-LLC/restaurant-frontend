@@ -40,8 +40,6 @@ import {
   InfoBanner,
   PageHeader,
   Skeleton,
-  Switch,
-  toast,
 } from "@onsetway/ui";
 
 import {
@@ -57,7 +55,6 @@ import {
 import {
   useAccountingSettings,
   usePeriods,
-  useUpdateAccountingSettings,
 } from "../accounting.queries";
 
 import type {
@@ -67,10 +64,6 @@ import type {
 import {
   PeriodStateBadge,
 } from "../components/accounting-ui";
-
-import {
-  useAccountingErrorToast,
-} from "../components/use-accounting-error-toast";
 
 import {
   ClosePeriodDialog,
@@ -85,8 +78,8 @@ import {
  * GET /accounting/settings (acc.period.view)
  * - start month: set once (locked after the
  *   periods exist — FISCAL_YEAR_START_LOCKED)
- * - self-approval switch (acc.settings
- *   .configure): saved on toggle
+ * - self-approval (changed on the
+ *   accounting settings page)
  * - grace: 2 months after a period ends
  *
  * GET /accounting/periods?fiscal_year=
@@ -119,9 +112,6 @@ export function FiscalPeriodsPage() {
     i18n.resolvedLanguage ??
     "en";
 
-  const canConfigure =
-    useCan(ACC.settingsConfigure);
-
   const canClose =
     useCan(ACC.periodUpdate);
 
@@ -130,12 +120,6 @@ export function FiscalPeriodsPage() {
 
   const settings =
     useAccountingSettings();
-
-  const saveSettings =
-    useUpdateAccountingSettings();
-
-  const showError =
-    useAccountingErrorToast();
 
   const [
     year,
@@ -210,6 +194,21 @@ export function FiscalPeriodsPage() {
         description={t(
           "periods.description",
         )}
+        actions={
+          <Link
+            to="/accounting/settings"
+            className={buttonVariants({
+              size: "sm",
+              variant: "outline",
+            })}
+          >
+            <Settings2
+              aria-hidden="true"
+              className="size-4"
+            />
+            {t("settings.title")}
+          </Link>
+        }
       />
 
       {settings.isPending ? (
@@ -251,55 +250,16 @@ export function FiscalPeriodsPage() {
             })}
             hint={t("settings.graceHint")}
           />
-          <div className="flex items-start justify-between gap-3 rounded-card border border-border bg-surface px-4 py-3.5 shadow-xs dark:bg-surface-muted/40 dark:shadow-none">
-            <div className="flex min-w-0 items-start gap-3">
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-primary">
-                <UserCheck
-                  aria-hidden="true"
-                  className="size-4"
-                />
-              </span>
-              <div className="min-w-0">
-                <p className="type-body-sm font-semibold text-fg">
-                  {t("settings.selfApproval.title")}
-                </p>
-                <p className="type-caption text-fg-secondary">
-                  {settings.data
-                    .allowSelfApproval
-                    ? t("settings.selfApproval.on")
-                    : t("settings.selfApproval.off")}
-                </p>
-              </div>
-            </div>
-            <Switch
-              aria-label={t(
-                "settings.selfApproval.title",
-              )}
-              checked={
-                settings.data
-                  .allowSelfApproval
-              }
-              disabled={
-                !canConfigure ||
-                saveSettings.isPending
-              }
-              onCheckedChange={(checked) =>
-                saveSettings.mutate(
-                  {
-                    allow_self_approval:
-                      checked,
-                  },
-                  {
-                    onSuccess: () =>
-                      toast.success(
-                        t("settings.saved"),
-                      ),
-                    onError: showError,
-                  },
-                )
-              }
-            />
-          </div>
+          <SettingTile
+            icon={<UserCheck />}
+            label={t("settings.selfApproval.title")}
+            value={settings.data.allowSelfApproval ? t("settings.yes") : t("settings.no")}
+            hint={
+              settings.data.allowSelfApproval
+                ? t("settings.selfApproval.on")
+                : t("settings.selfApproval.off")
+            }
+          />
         </div>
       )}
 
@@ -313,7 +273,7 @@ export function FiscalPeriodsPage() {
           )}
           action={
             <Link
-              to="/accounting/accounts"
+              to="/accounting/settings"
               className={buttonVariants({
                 size: "sm",
                 variant: "outline",

@@ -59,68 +59,25 @@
       "updated": "{{name}} kaydedildi.",
       "thisAccount": "Bu hesap",
       "under": "Altında",
-      "becomesGroup": "{{name}} bir gruba dönüşecek — kayıtlar altındaki hesaplara yapılacak.",
-      "codeHint": "Önerildi. Yalnızca rakam, {{prefix}} ile başlar. Boş = sıradaki boş kod.",
       "systemLocked": "Ana hesap: yalnızca yeniden adlandırılabilir.",
       "activeOn": "Yeni kayıtlarda kullanılabilir.",
       "activeOff": "Kapalı: raporlarda kalır, yeni kayıtlarda kullanılmaz.",
       "errors": {
         "nameRequired": "Bir ad girin.",
-        "tooLong": "Bu çok uzun.",
-        "codeDigits": "Yalnızca rakam."
-      }
-    }
+        "tooLong": "Bu çok uzun."
+      },
+      "codeAuto": "Kategori altında otomatik verilir."
+    },
+    "autoLocked": "Otomatik bir plan değiştirilemez.",
+    "linkedCopy": "Merkez ofis planının bağlı bir kopyası: hesapları merkez ofis defterinde değiştirin.",
+    "types_one": "Diğer",
+    "types_other": "Diğer"
   },
   "setup": {
     "title": "Muhasebeyi kur",
     "description": "Bir kereye mahsus iki hızlı adım.",
     "done": "Tamam:",
     "todo": "Yapılacak:",
-    "chart": {
-      "title": "Hesap planı",
-      "template": "Restoranlar için hazır",
-      "templateHint": "27 hesap ve tüm sistem hesapları bağlı. Sonradan değiştirebilirsin.",
-      "empty": "Boş başla",
-      "emptyHint": "Yalnızca 5 ana hesap. Kalanını ve sistem hesaplarının bağlantısını sen yaparsın.",
-      "create": "Planı oluştur",
-      "done": "Hesap planı oluşturuldu.",
-      "noPermission": "Hesap planını yapılandırabilen birinden iste.",
-      "pickFirst": "Devam etmek için iki seçenekten birini seçin.",
-      "confirm": {
-        "action": "Hesap planını oluştur",
-        "once": "Geri alınamaz: hesap planı bir kez oluşturulur.",
-        "template": {
-          "title": "Hazır hesap planı oluşturulsun mu?",
-          "description": "Restoranlar için 27 hesap eklenir, tüm sistem hesapları bağlanmış olarak."
-        },
-        "empty": {
-          "title": "Kendi hesap planınızı mı kuracaksınız?",
-          "description": "Yalnızca 5 ana hesap eklenir. Otomatik kayıtlar çalışmadan önce kalanları ekler ve sistem hesaplarını kendiniz bağlarsınız."
-        }
-      }
-    },
-    "preview": {
-      "assets": {
-        "title": "1 Varlıklar",
-        "accounts": "Kasa, banka, stok, yoldaki mallar"
-      },
-      "liabilities": {
-        "title": "2 Yükümlülükler",
-        "accounts": "Tedarikçiler, ödenecek satış vergisi"
-      },
-      "equity": {
-        "title": "3 Özkaynaklar",
-        "accounts": "Sermaye, geçmiş yıl kârları, açılış bakiyeleri"
-      },
-      "revenue": {
-        "title": "4 Gelirler",
-        "accounts": "Satışlar"
-      },
-      "expenses": {
-        "title": "5 Giderler",
-        "accounts": "Satışların maliyeti, fire, stok farkları, maaşlar, kira"
-      }
-    },
     "year": {
       "title": "Mali yıl",
       "startMonth": "Yılın başladığı ay",
@@ -128,7 +85,13 @@
       "lockDescription": "Kaydedince bu yılın 12 ayı oluşturulur.",
       "save": "Mali yılı kaydet",
       "done": "Mali yıl kaydedildi — artık kayıt girebilirsin.",
-      "noPermission": "Muhasebe ayarlarını yapılandırabilen birinden iste."
+      "noPermission": "Muhasebe ayarlarını yapılandırabilen birinden iste.",
+      "hint": "Mali yılın başladığı ayı seçin.",
+      "action": "Muhasebe ayarları"
+    },
+    "book": {
+      "title": "Merkez ofis defteri",
+      "hint": "Hesap planının nasıl başlayacağını seçin."
     }
   },
   "settings": {
@@ -144,78 +107,241 @@
     "graceValue_one": "{{count}} ay",
     "graceValue_other": "{{count}} ay",
     "graceHint": "Ay bittikten sonra; ardından kalıcı olarak kilitlenir.",
-    "saved": "Muhasebe ayarları kaydedildi."
+    "saved": "Muhasebe ayarları kaydedildi.",
+    "title": "Muhasebe ayarları",
+    "description": "Mali yıl, onaylar ve bazı kayıtların nereye gideceği.",
+    "readOnly": "Bunları yalnızca tüm restoranın muhasebe ayarlarını değiştirme yetkisi olan biri değiştirebilir.",
+    "startMonthHint": "Kaydedildikten sonra sabittir: yılın 12 dönemi oluşturulur.",
+    "pickMonth": "Ay seçin",
+    "yes": "Evet",
+    "no": "Hayır",
+    "payroll": {
+      "title": "Bordro gideri şuraya gider",
+      "branch": "Her çalışanın şube defteri",
+      "mother": "Merkez ofis defteri",
+      "hint": {
+        "branch": "Her şube kendi personelinin maaşlarını üstlenir.",
+        "mother": "Tüm maaşlar merkez ofiste kaydedilir."
+      }
+    },
+    "protect": {
+      "title": "Cari hesapları koru",
+      "on": "Manuel kayıtlar merkez ofis ve şube cari hesaplarını kullanamaz (açılış kayıtları kullanabilir).",
+      "off": "Manuel kayıtlar merkez ofis ve şube cari hesaplarını kullanabilir."
+    },
+    "save": "Ayarları kaydet",
+    "confirmStart": {
+      "title": "Mali yıl {{month}} ayında başlasın mı?",
+      "description": "Yılın 12 dönemi oluşturulacak.",
+      "action": "Kaydet"
+    }
   },
   "mappings": {
     "title": "Sistem hesapları",
-    "description": "Otomatik kayıtların (stok, satışların maliyeti, fire…) nereye işlendiği. Değişiklikler sonraki kayıtlara uygulanır.",
+    "description": "Her defterin otomatik kayıtlarının nereye gittiği (satış, stok, bordro…).",
     "unmappedCount_one": "{{count}} bağlı değil",
     "unmappedCount_other": "{{count}} bağlı değil",
-    "allMapped": "Hepsi bağlı",
     "notMapped": "Bağlı değil",
-    "defaultAccount": "Hesap",
     "pickAccount": "Hesap seç",
-    "branchOverrides": "Şube hesapları",
-    "unknownBranch": "Bilinmeyen şube",
-    "removeOverride": "{{branch}} hesabını kaldır",
-    "overrideRemoved": "{{branch}} yeniden ana hesabı kullanıyor.",
-    "pickBranch": "Şube",
-    "overrideSaved": "{{branch}} artık kendi hesabını kullanıyor.",
-    "addOverride": "Bir şube için başka hesap",
     "saved": "{{key}}: {{account}}.",
     "keys": {
-      "inventory": {
-        "title": "Stok",
-        "description": "Elindeki stokun değeri."
-      },
       "inventory_in_transit": {
         "title": "Yoldaki mallar",
-        "description": "Depolar arasında yoldaki stok."
+        "description": "Transfer sırasında şubeler arasındaki stok."
       },
       "accounts_payable": {
-        "title": "Tedarikçilere borçlar",
-        "description": "Teslimatlar için tedarikçilere borcun."
-      },
-      "cogs": {
-        "title": "Satışların maliyeti",
-        "description": "Kullanılan veya satılanın maliyeti."
+        "title": "Tedarikçiler",
+        "description": "Tedarikçilere borçlarımız. Her tedarikçinin hesabı bunun altındadır."
       },
       "waste_expense": {
         "title": "Fire",
-        "description": "Atılan stokun maliyeti."
+        "description": "Hasarlı olarak kayıttan düşülen stok."
       },
       "inventory_adjustment": {
         "title": "Stok farkları",
-        "description": "Sayım ve düzeltmelerdeki fazla ve eksikler."
+        "description": "Sayımda bulunan fazlalar ve eksikler."
       },
       "opening_balances": {
         "title": "Açılış bakiyeleri",
-        "description": "Başlangıç bakiyelerinin karşı tarafı."
+        "description": "Açılış stoku ve bakiyelerinin karşı tarafı."
       },
       "retained_earnings": {
-        "title": "Geçmiş yıl kârları",
-        "description": "Yeni yıla devreden kâr."
+        "title": "Geçmiş yıllar kârları",
+        "description": "Kapanmış yılların kârları."
       },
       "salaries_expense": {
         "title": "Maaşlar",
-        "description": "Aylık bordro maliyeti: brüt ücret artı işveren SGK payı."
+        "description": "Brüt maaşlar artı işverenin SGK payı."
       },
       "social_security_payable": {
-        "title": "Ödenecek SGK",
-        "description": "Çalışan ve işveren payından kuruma borçlu olunan tutar."
+        "title": "Ödenecek SGK primleri",
+        "description": "Borçlu olunan işçi ve işveren payları."
       },
       "salaries_payable": {
         "title": "Ödenecek maaşlar",
-        "description": "Onaydan sonra çalışanlara borçlu olunan net ücret."
+        "description": "Henüz ödenmemiş net maaşlar."
       },
       "employee_advances": {
         "title": "Personel avansları",
-        "description": "Çalışanlara verilen ve henüz geri ödenmemiş avanslar."
+        "description": "Ödenmiş ve henüz kapanmamış avanslar."
       },
       "fx_gain_loss": {
         "title": "Kur farkları",
-        "description": "Para birimleri arasındaki gerçek farklar, ör. iki farklı para birimindeki şubeler arası transfer."
+        "description": "Döviz çevriminden doğan kâr ve zararlar."
+      },
+      "cash_drawer": {
+        "title": "Kasa çekmecesi",
+        "description": "Kasada alınan nakit."
+      },
+      "cash_main": {
+        "title": "Ana kasa",
+        "description": "Çekmecelerin boşaltıldığı yer."
+      },
+      "card_clearing": {
+        "title": "Kart tahsilatları",
+        "description": "Banka ödeyene kadar kart ödemeleri."
+      },
+      "wallet_clearing": {
+        "title": "Cüzdan tahsilatları",
+        "description": "Ulaşana kadar e-cüzdan ödemeleri."
+      },
+      "delivery_app_clearing": {
+        "title": "Teslimat uygulaması tahsilatları",
+        "description": "Teslimat şirketlerinin bizim adımıza tahsil ettikleri."
+      },
+      "accounts_receivable": {
+        "title": "Müşteri alacakları",
+        "description": "Müşterilerin borçları."
+      },
+      "inventory_food": {
+        "title": "Gıda stoku",
+        "description": "Depolardaki gıdanın değeri."
+      },
+      "inventory_beverage": {
+        "title": "İçecek stoku",
+        "description": "Depolardaki içeceklerin değeri."
+      },
+      "inventory_packaging": {
+        "title": "Ambalaj stoku",
+        "description": "Depolardaki ambalajların değeri."
+      },
+      "input_vat": {
+        "title": "İndirilecek KDV",
+        "description": "Alışlarda ödenen vergi."
+      },
+      "vat_payable": {
+        "title": "Hesaplanan KDV",
+        "description": "Satışlarda tahsil edilen, vergi dairesine ödenecek vergi."
+      },
+      "tips_payable": {
+        "title": "Ödenecek bahşişler",
+        "description": "Personele borçlu olunan bahşişler."
+      },
+      "gift_cards": {
+        "title": "Hediye kartları",
+        "description": "Henüz kullanılmamış hediye kartlarının değeri."
+      },
+      "customer_deposits": {
+        "title": "Müşteri avansları",
+        "description": "Müşterilerin önceden ödediği para."
+      },
+      "head_office_current": {
+        "title": "Merkez ofis cari",
+        "description": "Bu şubenin merkez ofise borcu veya alacağı."
+      },
+      "current_year_profit": {
+        "title": "Dönem kârı",
+        "description": "Bu yılın sonucu."
+      },
+      "sales_food_dine_in": {
+        "title": "Yemek satışları — restoranda",
+        "description": ""
+      },
+      "sales_food_takeaway": {
+        "title": "Yemek satışları — paket al",
+        "description": ""
+      },
+      "sales_food_delivery": {
+        "title": "Yemek satışları — teslimat",
+        "description": ""
+      },
+      "sales_beverage_dine_in": {
+        "title": "İçecek satışları — restoranda",
+        "description": ""
+      },
+      "sales_beverage_takeaway_delivery": {
+        "title": "İçecek satışları — paket al ve teslimat",
+        "description": ""
+      },
+      "service_charge": {
+        "title": "Servis ücreti",
+        "description": ""
+      },
+      "delivery_fee_income": {
+        "title": "Teslimat ücreti geliri",
+        "description": "Müşterilerden alınan teslimat ücretleri."
+      },
+      "discount_promotions": {
+        "title": "Promosyon indirimleri",
+        "description": ""
+      },
+      "discount_staff": {
+        "title": "Personel indirimleri",
+        "description": ""
+      },
+      "discount_hospitality": {
+        "title": "İkramlar",
+        "description": "Misafirlere ücretsiz verilen yiyecekler."
+      },
+      "returns_after_shift": {
+        "title": "Vardiya sonrası iadeler",
+        "description": "Vardiya kapandıktan sonra iade edilen satışlar."
+      },
+      "cash_over": {
+        "title": "Kasa fazlası",
+        "description": "Çekmecede beklenenden fazla nakit."
+      },
+      "cash_short": {
+        "title": "Kasa açığı",
+        "description": "Çekmecede beklenenden az nakit."
+      },
+      "cogs_food": {
+        "title": "Gıda maliyeti",
+        "description": "Satılanlarda kullanılan gıda."
+      },
+      "cogs_beverage": {
+        "title": "İçecek maliyeti",
+        "description": "Satılanlarda kullanılan içecekler."
+      },
+      "cogs_packaging": {
+        "title": "Ambalaj maliyeti",
+        "description": "Satılanlarda kullanılan ambalaj."
+      },
+      "staff_meals": {
+        "title": "Personel yemekleri",
+        "description": ""
+      },
+      "delivery_commission": {
+        "title": "Teslimat komisyonu",
+        "description": "Teslimat şirketlerinin bizden aldığı ücret."
+      },
+      "card_commission": {
+        "title": "Kart komisyonu",
+        "description": "Bankanın kart ödemeleri için aldığı ücret."
       }
+    },
+    "locked": "Bu hesaplar bu defter için sabittir",
+    "lockedHint": "{{mode}} bir plan, sistem hesapları önceden eşlenmiş olarak gelir. Yalnızca \"sıfırdan\" bir plan bunları elle eşler.",
+    "noPermission": "Bunları yalnızca sistem hesaplarını yapılandırma yetkisi olan biri değiştirebilir.",
+    "groups": {
+      "cash": "Kasa ve tahsilatlar",
+      "assets": "Alacaklar, stok ve vergi",
+      "liabilities": "Yükümlülükler ve cari hesaplar",
+      "equity": "Özkaynaklar",
+      "sales": "Satışlar ve ücretler",
+      "discounts": "İndirimler ve iadeler",
+      "cashDifferences": "Kasa farkları",
+      "costs": "Maliyetler ve giderler"
     }
   },
   "periods": {
@@ -229,7 +355,7 @@
     "notConfigured": {
       "title": "Mali yıl kurulmadı",
       "description": "Kayıt girmeden önce yılın başladığı ayı seç.",
-      "action": "Kur"
+      "action": "Muhasebe ayarları"
     },
     "year": "{{year}} mali yılı",
     "previousYear": "Önceki yıl",
@@ -581,5 +707,82 @@
     },
     "autoOn_one": "{{provider}} kaynağından her {{count}} saatte bir otomatik alınır",
     "autoOn_other": "{{provider}} kaynağından her {{count}} saatte bir otomatik alınır"
+  },
+  "books": {
+    "title": "Muhasebe defterleri",
+    "description": "Merkez ofis için bir defter ve her şube için birer defter; her birinin kendi hesap planı ve kayıtları vardır.",
+    "empty": "Defter tutulacak şube yok",
+    "motherFirst": "Merkez ofis defteriyle başlayın",
+    "motherFirstHint": "Şube defterleri ondan sonra açılır. Onun modu şubeler için varsayılan olur.",
+    "mother": "Merkez ofis",
+    "motherName": "{{name}} (merkez ofis)",
+    "linked": "Merkez ofise bağlı",
+    "accountsCount_one": "1 hesap",
+    "accountsCount_other": "{{count}} hesap",
+    "ready": "Kayda hazır",
+    "notReady_one": "1 sistem hesabı eşlenmemiş",
+    "notReady_other": "{{count}} sistem hesabı eşlenmemiş",
+    "notReadyHint": "Tüm sistem hesapları eşlenene kadar bu defterin otomatik kayıtları durur.",
+    "cashMode": "Kasa hesapları",
+    "cashModeHint": "Şube için tek bir kasa hesabı veya her kasa çekmecesi için bir hesap.",
+    "cashModes": {
+      "per_branch": "Şube için bir tane",
+      "per_drawer": "Her çekmece için bir tane"
+    },
+    "cashModeSaved": "{{name}}: kasa hesapları kaydedildi.",
+    "openChart": "Hesap planı",
+    "openMappings": "Sistem hesapları",
+    "notOpenMother": "Henüz açılmadı. Hesaplara başlamak için açın.",
+    "waitsForMother": "Merkez ofis defterinden sonra açılır.",
+    "mustOpen": "Henüz açılmadı. Bu şubedeki herhangi bir işlemden önce açılmalıdır.",
+    "opensItself": "Henüz açılmadı. İlk otomatik kayıtla kendiliğinden açılır ({{mode}}) veya şimdi açın.",
+    "open": "Planı aç",
+    "noPermission": "Yalnızca plan modunu seçme yetkisi olan biri açabilir.",
+    "opened": "{{name}}: defter açıldı.",
+    "openTitle": "Planı aç — {{name}}",
+    "openMotherDescription": "Merkez ofisin hesap planı. Şube defterleri ondan sonra açılır.",
+    "openBranchDescription": "Bu şubenin planı ve kayıtları merkez ofisinkilerden ayrı tutulur.",
+    "source": "Başlangıç",
+    "copy": "Merkez ofisin bağlı bir kopyası",
+    "copyHint": "Merkez ofiste eklenen, yeniden adlandırılan veya silinen hesaplar burada da değişir.",
+    "own": "Kendi planı",
+    "ownHint": "Yalnızca bu şube için oluşturulur ve değiştirilir.",
+    "mode": "Plan modu",
+    "modes": {
+      "auto": "Otomatik",
+      "semi": "Yarı otomatik",
+      "scratch": "Sıfırdan"
+    },
+    "modeHint": {
+      "auto": "Hazır, eksiksiz bir plan. Hiçbir şey eklenemez veya değiştirilemez.",
+      "semi": "Hazır, eksiksiz bir plan. Hesap ekleyebilir, yeniden adlandırabilir ve silebilirsiniz (sistem hesapları hariç).",
+      "scratch": "Yalnızca ana türler, seçtiğiniz numaralarla. Hesapları siz oluşturur, sistem hesaplarını siz eşlersiniz."
+    },
+    "likeMother": "(merkez ofis gibi)",
+    "rootCodes": "Ana türlerin numaraları",
+    "rootCodesHint": "Her biri 1 ila 6 hane, 0 ile başlamayan, hepsi farklı.",
+    "rootTypes": {
+      "1": "Varlıklar",
+      "2": "Yükümlülükler",
+      "3": "Özkaynaklar",
+      "4": "Gelirler",
+      "5": "Satışların maliyeti",
+      "6": "Faaliyet giderleri",
+      "9": "Diğer"
+    },
+    "copyNote": "Merkez ofisin modunu alır: {{mode}}.",
+    "once": "Mod bir kez seçilir ve değiştirilemez.",
+    "errors": {
+      "modeRequired": "Plan modunu seçin.",
+      "root": {
+        "format": "1 ila 6 hane, 0 ile başlamayan.",
+        "duplicate": "Başka bir tür için kullanılıyor."
+      }
+    },
+    "current": "Defter:",
+    "picker": "Defter",
+    "noOpenBook": "Henüz açık defter yok",
+    "noOpenBookHint": "Önce merkez ofis defterini açın.",
+    "goToBooks": "Muhasebe defterleri"
   }
 }

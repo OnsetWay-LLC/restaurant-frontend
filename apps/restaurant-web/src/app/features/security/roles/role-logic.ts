@@ -315,7 +315,11 @@ export const SYSTEM_ROLES: Readonly<Record<string, { scope: SuggestedScope; mfa:
   HR_OFFICER: { scope: "branch", mfa: false },
   PAYROLL_OFFICER: { scope: "tenant", mfa: true },
   FINANCE_MANAGER: { scope: "tenant", mfa: true },
-  ACCOUNTANT: { scope: "tenant", mfa: false },
+  // Accounting v4.0 §2: the CFO and the head-office accountant work on the whole
+  // restaurant; a branch accountant on exactly one branch.
+  CFO: { scope: "tenant", mfa: true },
+  HQ_ACCOUNTANT: { scope: "tenant", mfa: true },
+  ACCOUNTANT: { scope: "branch", mfa: false },
   AUDITOR: { scope: "tenant", mfa: false },
   INVENTORY_MANAGER: { scope: "tenant", mfa: false },
   PURCHASING_OFFICER: { scope: "tenant", mfa: false },

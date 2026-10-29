@@ -162,8 +162,8 @@
       "description": "Gère la comptabilité et valide écritures et périodes."
     },
     "ACCOUNTANT": {
-      "name": "Comptable",
-      "description": "Saisit les écritures et suit les comptes."
+      "name": "Comptable de succursale",
+      "description": "Tient le livre d'une succursale."
     },
     "AUDITOR": {
       "name": "Auditeur",
@@ -208,6 +208,14 @@
     "EMPLOYEE": {
       "name": "Employé",
       "description": "Libre-service uniquement : pointage, demandes et fiches de paie."
+    },
+    "CFO": {
+      "name": "Directeur financier (CFO)",
+      "description": "Tous les livres : lecture et écriture, choix des modes de plan comptable, gestion des comptables."
+    },
+    "HQ_ACCOUNTANT": {
+      "name": "Comptable du siège",
+      "description": "Écrit dans le livre du siège, lit ceux des succursales."
     }
   },
   "clone": {

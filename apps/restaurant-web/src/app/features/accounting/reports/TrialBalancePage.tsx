@@ -67,6 +67,14 @@ import {
 
 const MAIN_LEVEL = 2;
 
+import {
+  BookPicker,
+} from "../components/book-picker";
+
+import {
+  useBookParam,
+} from "../components/use-book-param";
+
 /*
  * ==========================================
  * TRIAL BALANCE — /accounting/trial-balance
@@ -130,19 +138,29 @@ export function TrialBalancePage() {
   } =
     useBranchContext();
 
+  const {
+    books,
+    book,
+    bookId,
+    openBooks,
+    setBook,
+  } =
+    useBookParam();
+
   const to =
     list.filters.to ??
     todayDay();
 
   const query =
     useTrialBalance({
+      bookId: bookId ?? undefined,
       from: list.filters.from,
       to,
       branchId:
         list.filters.branch,
       hideZero:
         list.filters.zero === "1",
-    });
+    }, !books.isPending);
 
   const mainOnly =
     list.filters.main === "1";
@@ -169,6 +187,7 @@ export function TrialBalancePage() {
       if (list.filters.from) params.set("from", list.filters.from);
       params.set("to", to);
       if (list.filters.branch) params.set("branch", list.filters.branch);
+      if (book && !book.isMother) params.set("book", book.branchId);
 
       return `/accounting/general-ledger?${params.toString()}`;
     };
@@ -180,6 +199,13 @@ export function TrialBalancePage() {
         description={t(
           "trial.description",
         )}
+      />
+
+      <BookPicker
+        id="trial-book"
+        books={openBooks}
+        value={book}
+        onChange={setBook}
       />
 
       <div className="grid gap-3 rounded-card border border-border bg-surface p-4 shadow-xs sm:grid-cols-2 xl:grid-cols-5 dark:shadow-none">

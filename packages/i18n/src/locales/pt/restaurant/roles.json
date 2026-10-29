@@ -162,8 +162,8 @@
       "description": "Gerencia a contabilidade e aprova lançamentos e períodos."
     },
     "ACCOUNTANT": {
-      "name": "Contador",
-      "description": "Registra lançamentos e acompanha as contas."
+      "name": "Contador da filial",
+      "description": "Mantém o livro de uma filial."
     },
     "AUDITOR": {
       "name": "Auditor",
@@ -208,6 +208,14 @@
     "EMPLOYEE": {
       "name": "Funcionário",
       "description": "Somente autoatendimento: ponto, solicitações e holerites."
+    },
+    "CFO": {
+      "name": "Diretor financeiro (CFO)",
+      "description": "Todos os livros: lê e escreve, escolhe modos do plano de contas, gere contadores."
+    },
+    "HQ_ACCOUNTANT": {
+      "name": "Contador da sede",
+      "description": "Escreve no livro da sede e lê os das filiais."
     }
   },
   "clone": {

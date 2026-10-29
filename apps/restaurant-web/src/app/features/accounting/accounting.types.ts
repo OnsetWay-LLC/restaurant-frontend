@@ -1,14 +1,16 @@
 /*
  * ==========================================
- * ACCOUNTING (Accounting — Core v1.0,
- * Accounting — Reports v1.1)
+ * ACCOUNTING (Accounting — full frontend
+ * contract v4.0)
  * ==========================================
  *
- * Head office only: every endpoint is
- * restaurant-wide (a branch-scoped role gets
- * 403). Amounts travel as strings with 4
- * decimals ("500.0000") and are summed
- * exactly (lib/money.ts), never as floats.
+ * One book per entity: the mother (head
+ * office) + one per branch, each with its own
+ * chart and entries (`book_branch_id`, the
+ * mother by default). Amounts travel as
+ * strings with 4 decimals ("500.0000") and
+ * are summed exactly (lib/money.ts), never
+ * as floats.
  */
 export const ACCOUNT_TYPES = [
   "asset",
@@ -16,23 +18,51 @@ export const ACCOUNT_TYPES = [
   "equity",
   "revenue",
   "expense",
+  "other",
 ] as const;
 
 export type AccountType = (typeof ACCOUNT_TYPES)[number];
 
 export type NormalBalance = "debit" | "credit";
 
+export type Statement = "balance_sheet" | "income_statement";
+
+export const CASH_FLOW_CLASSES = [
+  "cash",
+  "operating",
+  "investing",
+  "financing",
+] as const;
+
+export type CashFlowClass = (typeof CASH_FLOW_CLASSES)[number];
+
+/*
+ * names[lang] ?? name (§1).
+ */
+export type AccountNames = Partial<Record<string, string>>;
+
 export interface AccountDto {
   id: string;
+  book_branch_id?: string;
   code: string;
   name: string;
+  names?: AccountNames | null;
   account_type: AccountType;
   normal_balance: NormalBalance;
+  statement?: Statement | null;
   parent_account_id: string | null;
   level: number;
   is_postable: boolean;
   is_system: boolean;
+  system_key?: string | null;
+  type_code?: string | null;
+  counterpart_branch_id?: string | null;
+  is_other?: boolean;
+  from_mother?: boolean;
+  mother_account_code?: string | null;
+  cash_flow_class?: CashFlowClass | null;
   is_active: boolean;
+  balance?: string;
   created_at?: string;
   updated_at?: string | null;
   children?: AccountDto[];
@@ -40,8 +70,14 @@ export interface AccountDto {
 
 export interface Account {
   id: string;
+  bookId: string | null;
   code: string;
+
+  /*
+   * Already in the reader's language.
+   */
   name: string;
+  names: AccountNames;
   type: AccountType;
   normalBalance: NormalBalance;
   parentId: string | null;
@@ -54,76 +90,185 @@ export interface Account {
   isPostable: boolean;
 
   /*
-   * The five roots: renamed only.
+   * Types and categories (levels 1–3) and
+   * system accounts: never deleted or
+   * turned off.
    */
   isSystem: boolean;
+  systemKey: string | null;
+  statement: Statement | null;
+
+  /*
+   * A mother's 1108 account: the branch it
+   * stands for.
+   */
+  counterpartBranchId: string | null;
+  isOther: boolean;
+
+  /*
+   * Comes from the mother (a linked copy):
+   * changed in the mother's book only.
+   */
+  fromMother: boolean;
+  motherAccountCode: string | null;
+  cashFlowClass: CashFlowClass | null;
   isActive: boolean;
+  balance: string | null;
 }
 
 export interface AccountListParams {
+  bookId?: string;
   search?: string;
   type?: AccountType;
   isActive?: boolean;
   isPostable?: boolean;
 }
 
-export const MAPPING_KEYS = [
-  "inventory",
-  "inventory_in_transit",
-  "accounts_payable",
-  "cogs",
-  "waste_expense",
-  "inventory_adjustment",
-  "opening_balances",
-  "retained_earnings",
-  "salaries_expense",
-  "social_security_payable",
-  "salaries_payable",
-  "employee_advances",
-  // ACC-FX §3: currency differences
-  "fx_gain_loss",
+/*
+ * ---------- books (§3) ----------
+ *
+ * auto    full ready-made chart, locked
+ * semi    full ready-made chart; add,
+ *         rename, delete (not system ones)
+ * scratch the types only, numbered by the
+ *         owner; they build and map the rest
+ * Picked once, never changed.
+ */
+export const BOOK_MODES = [
+  "auto",
+  "semi",
+  "scratch",
 ] as const;
 
-export type MappingKey = (typeof MAPPING_KEYS)[number];
+export type BookMode = (typeof BOOK_MODES)[number];
 
-export interface ChartStatusDto {
+export type CashAccountMode = "per_branch" | "per_drawer";
+
+/*
+ * The 7 types a "from scratch" chart numbers
+ * itself.
+ */
+export const ROOT_TYPES = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "9",
+] as const;
+
+export type RootType = (typeof ROOT_TYPES)[number];
+
+export interface BookViewDto {
+  branch_id: string;
+  branch_name: string;
+  is_mother: boolean;
   initialized: boolean;
+  mode: BookMode | null;
+  linked_to_mother: boolean;
+  cash_account_mode: CashAccountMode | null;
+  default_mode: BookMode;
   accounts_count: number;
   unmapped_keys: string[];
+  ready_to_post: boolean;
 }
 
-export interface ChartStatus {
+export interface Book {
+  branchId: string;
+  branchName: string;
+  isMother: boolean;
   initialized: boolean;
+  mode: BookMode | null;
+  linkedToMother: boolean;
+  cashAccountMode: CashAccountMode | null;
+
+  /*
+   * What a branch takes when nothing is
+   * picked (the mother's).
+   */
+  defaultMode: BookMode;
   accountsCount: number;
   unmappedKeys: string[];
+
+  /*
+   * Every system account mapped: automatic
+   * entries go through.
+   */
+  readyToPost: boolean;
+}
+
+export interface InitializeBookRequestDto {
+  mode?: BookMode;
+  root_codes?: Record<RootType, string>;
+  copy_from_mother?: boolean;
 }
 
 export interface CreateAccountRequestDto {
   parent_account_id: string;
   name: string;
-  code?: string;
-  account_type?: AccountType;
+  names?: AccountNames;
+  normal_balance?: NormalBalance;
+  statement?: Statement;
 }
 
 export interface UpdateAccountRequestDto {
   name?: string;
+  names?: AccountNames;
   is_active?: boolean;
+  cash_flow_class?: CashFlowClass | null;
+  mother_account_code?: string | null;
 }
 
 /*
- * ---------- mappings (§4) ----------
+ * ---------- system accounts (§5) ----------
  */
+export const MAPPING_GROUPS = {
+  cash: ["cash_drawer", "cash_main", "card_clearing", "wallet_clearing", "delivery_app_clearing"],
+  assets: ["accounts_receivable", "employee_advances", "inventory_food", "inventory_beverage", "inventory_packaging", "inventory_in_transit", "input_vat"],
+  liabilities: ["accounts_payable", "vat_payable", "salaries_payable", "tips_payable", "social_security_payable", "gift_cards", "customer_deposits", "head_office_current"],
+  equity: ["retained_earnings", "current_year_profit", "opening_balances"],
+  sales: ["sales_food_dine_in", "sales_food_takeaway", "sales_food_delivery", "sales_beverage_dine_in", "sales_beverage_takeaway_delivery", "service_charge", "delivery_fee_income"],
+  discounts: ["discount_promotions", "discount_staff", "discount_hospitality", "returns_after_shift"],
+  cashDifferences: ["cash_over", "cash_short"],
+  costs: ["cogs_food", "cogs_beverage", "cogs_packaging", "waste_expense", "inventory_adjustment", "staff_meals", "salaries_expense", "delivery_commission", "card_commission", "fx_gain_loss"],
+} as const;
+
+export type MappingGroup = keyof typeof MAPPING_GROUPS;
+
+export type MappingKey = (typeof MAPPING_GROUPS)[MappingGroup][number];
+
+export const MAPPING_KEYS: readonly MappingKey[] = Object.values(MAPPING_GROUPS).flat();
+
+/*
+ * The account type a key takes ("other"
+ * always fits).
+ */
+export function mappingKeyType(key: MappingKey): AccountType {
+  if (([...MAPPING_GROUPS.cash, ...MAPPING_GROUPS.assets] as string[]).includes(key)) return "asset";
+  if ((MAPPING_GROUPS.liabilities as readonly string[]).includes(key)) return "liability";
+  if ((MAPPING_GROUPS.equity as readonly string[]).includes(key)) return "equity";
+  if (key === "cash_short" || (MAPPING_GROUPS.costs as readonly string[]).includes(key)) return "expense";
+
+  return "revenue";
+}
+
 export interface MappedAccountDto {
   account_id: string;
   account_code: string;
   account_name: string;
 }
 
-export interface MappingDto {
-  mapping_key: string;
-  label: string;
-  default: MappedAccountDto | null;
-  branch_overrides: (MappedAccountDto & { branch_id: string })[];
+export interface MappingsDto {
+  book_branch_id: string;
+  mode: BookMode;
+  editable: boolean;
+  unmapped_keys: string[];
+  items: {
+    mapping_key: string;
+    label: string;
+    account: MappedAccountDto | null;
+  }[];
 }
 
 export interface MappedAccount {
@@ -134,9 +279,26 @@ export interface MappedAccount {
 
 export interface Mapping {
   key: string;
+
+  /*
+   * English from the server: shown only for
+   * a key we don't translate yet.
+   */
   label: string;
-  default: MappedAccount | null;
-  branchOverrides: (MappedAccount & { branchId: string })[];
+  account: MappedAccount | null;
+}
+
+export interface Mappings {
+  bookId: string;
+  mode: BookMode;
+
+  /*
+   * Only a "from scratch" book that isn't a
+   * copy; elsewhere read-only.
+   */
+  editable: boolean;
+  unmappedKeys: string[];
+  items: Mapping[];
 }
 
 /*
@@ -147,15 +309,31 @@ export interface AccountingSettingsDto {
   fiscal_year_start_month: number | null;
   posting_grace_months: number;
   allow_self_approval: boolean;
+  payroll_posting_mode?: PayrollPostingMode;
+  protect_current_accounts?: boolean;
   current_fiscal_year: number | null;
   updated_at: string | null;
 }
+
+/*
+ * Where payroll expense lands: each
+ * employee's branch book, or the mother.
+ */
+export type PayrollPostingMode = "branch" | "mother";
 
 export interface AccountingSettings {
   isConfigured: boolean;
   startMonth: number | null;
   graceMonths: number;
   allowSelfApproval: boolean;
+  payrollPostingMode: PayrollPostingMode;
+
+  /*
+   * Manual entries can't touch the current
+   * accounts (1108 / 2105), opening entries
+   * aside.
+   */
+  protectCurrentAccounts: boolean;
   currentFiscalYear: number | null;
   updatedAt: string | null;
 }
@@ -163,6 +341,8 @@ export interface AccountingSettings {
 export interface UpdateAccountingSettingsDto {
   fiscal_year_start_month?: number;
   allow_self_approval?: boolean;
+  payroll_posting_mode?: PayrollPostingMode;
+  protect_current_accounts?: boolean;
 }
 
 export interface PeriodDto {
@@ -291,6 +471,7 @@ export interface EntryLine {
 
 export interface JournalEntryDto {
   id: string;
+  book_branch_id?: string;
   entry_number: string;
   entry_date: string;
   period_id: string | null;
@@ -323,6 +504,7 @@ export interface JournalEntryDto {
 
 export interface JournalEntry {
   id: string;
+  bookId: string | null;
   number: string;
   date: string;
   type: EntryType;
@@ -360,6 +542,7 @@ export interface JournalEntry {
 }
 
 export interface EntryListParams {
+  bookId?: string;
   page: number;
   limit: number;
   status?: EntryStatus;
@@ -467,6 +650,7 @@ export interface Ledger {
 }
 
 export interface TrialBalanceParams {
+  bookId?: string;
   from?: string;
   to?: string;
   branchId?: string;

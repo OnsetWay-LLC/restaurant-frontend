@@ -6,34 +6,41 @@ import {
 } from "@tanstack/react-query";
 
 import {
+  useTranslation,
+} from "@onsetway/i18n";
+
+import {
   closePeriod,
   createAccount,
   createEntry,
+  deleteAccount,
   deleteEntry,
   getAccountingSettings,
   getAccountTree,
-  getChartStatus,
   getEntry,
   getLedger,
+  getMappings,
   getNextCode,
   getTrialBalance,
-  initializeChart,
+  initializeBook,
   listAccounts,
+  listBooks,
   listEntries,
-  listMappings,
   listPeriods,
-  removeBranchMapping,
   reopenPeriod,
   runEntryAction,
   saveMapping,
   updateAccount,
   updateAccountingSettings,
+  updateBook,
   updateEntry,
   type EntryAction,
 } from "./accounting.api";
 
 import type {
+  CashAccountMode,
   CreateAccountRequestDto,
+  InitializeBookRequestDto,
   EntryListParams,
   LedgerParams,
   SaveEntryRequestDto,
@@ -51,12 +58,16 @@ import type {
  */
 export const accountingKeys = {
   all: ["accounting"] as const,
-  status: ["accounting", "status"] as const,
-  tree: ["accounting", "accounts", "tree"] as const,
-  postable: ["accounting", "accounts", "postable"] as const,
-  liabilities: ["accounting", "accounts", "liabilities"] as const,
+  books: ["accounting", "books"] as const,
+
+  /*
+   * Account names come in the reader's
+   * language (names[lang] ?? name).
+   */
+  tree: (bookId: string, lang: string) => ["accounting", "accounts", "tree", bookId, lang] as const,
+  postable: (bookId: string, lang: string) => ["accounting", "accounts", "postable", bookId, lang] as const,
   nextCode: (parentId: string) => ["accounting", "accounts", "next-code", parentId] as const,
-  mappings: ["accounting", "mappings"] as const,
+  mappings: (bookId: string) => ["accounting", "mappings", bookId] as const,
   settings: ["accounting", "settings"] as const,
   periods: (year: number | undefined) => ["accounting", "periods", year ?? "current"] as const,
   entries: (params: EntryListParams) => ["accounting", "entries", "list", params] as const,
@@ -71,47 +82,64 @@ function useRefreshAccounting() {
   return () => queryClient.invalidateQueries({ queryKey: accountingKeys.all });
 }
 
-export function useChartStatus(enabled = true) {
-  return useQuery({ queryKey: accountingKeys.status, queryFn: getChartStatus, enabled });
+function useLang() {
+  const {
+    i18n,
+  } = useTranslation();
+
+  return i18n.resolvedLanguage ?? "ar";
 }
 
-export function useInitializeChart() {
+/*
+ * The books the user sees (§3): what the
+ * book pickers offer.
+ */
+export function useBooks(enabled = true) {
+  return useQuery({ queryKey: accountingKeys.books, queryFn: listBooks, enabled, staleTime: 30_000 });
+}
+
+export function useInitializeBook() {
   const refresh = useRefreshAccounting();
 
   return useMutation({
-    mutationFn: (mode: "template" | "empty") => initializeChart(mode),
+    mutationFn: ({ branchId, body }: { branchId: string; body: InitializeBookRequestDto }) => initializeBook(branchId, body),
     onSuccess: refresh,
   });
 }
 
-export function useAccountTree(enabled = true) {
-  return useQuery({ queryKey: accountingKeys.tree, queryFn: getAccountTree, enabled });
-}
+export function useUpdateBook() {
+  const refresh = useRefreshAccounting();
 
-/*
- * Accounts an entry line can use (§9):
- * leaves that are active.
- */
-export function usePostableAccounts(enabled = true) {
-  return useQuery({
-    queryKey: accountingKeys.postable,
-    queryFn: () => listAccounts({ isPostable: true, isActive: true }),
-    enabled,
-    staleTime: 30_000,
+  return useMutation({
+    mutationFn: ({ branchId, mode }: { branchId: string; mode: CashAccountMode }) => updateBook(branchId, mode),
+    onSuccess: refresh,
   });
 }
 
 /*
- * Active liability accounts, parents
- * included: "Accounts payable" may now be a
- * parent account — every supplier gets its
- * own account under it (Postings &
- * Suppliers v1.2 §4).
+ * No book = the mother's (the server's
+ * default).
  */
-export function useLiabilityAccounts(enabled = true) {
+export function useAccountTree(bookId: string | null | undefined, enabled = true) {
+  const lang = useLang();
+
   return useQuery({
-    queryKey: accountingKeys.liabilities,
-    queryFn: () => listAccounts({ type: "liability", isActive: true }),
+    queryKey: accountingKeys.tree(bookId ?? "", lang),
+    queryFn: () => getAccountTree(bookId || undefined),
+    enabled,
+  });
+}
+
+/*
+ * Accounts an entry line can use (§4):
+ * active level-4 accounts of one book.
+ */
+export function usePostableAccounts(enabled = true, bookId?: string | null) {
+  const lang = useLang();
+
+  return useQuery({
+    queryKey: accountingKeys.postable(bookId ?? "", lang),
+    queryFn: () => listAccounts({ bookId: bookId || undefined, isPostable: true, isActive: true }),
     enabled,
     staleTime: 30_000,
   });
@@ -144,25 +172,29 @@ export function useUpdateAccount(accountId: string) {
   });
 }
 
-export function useMappings(enabled = true) {
-  return useQuery({ queryKey: accountingKeys.mappings, queryFn: listMappings, enabled });
+export function useDeleteAccount() {
+  const refresh = useRefreshAccounting();
+
+  return useMutation({
+    mutationFn: (accountId: string) => deleteAccount(accountId),
+    onSuccess: refresh,
+  });
+}
+
+export function useMappings(bookId: string | null) {
+  return useQuery({
+    queryKey: accountingKeys.mappings(bookId ?? ""),
+    queryFn: () => getMappings(bookId!),
+    enabled: Boolean(bookId),
+  });
 }
 
 export function useSaveMapping() {
   const refresh = useRefreshAccounting();
 
   return useMutation({
-    mutationFn: ({ key, accountId, branchId }: { key: string; accountId: string; branchId?: string }) =>
-      saveMapping(key, accountId, branchId),
-    onSuccess: refresh,
-  });
-}
-
-export function useRemoveBranchMapping() {
-  const refresh = useRefreshAccounting();
-
-  return useMutation({
-    mutationFn: ({ key, branchId }: { key: string; branchId: string }) => removeBranchMapping(key, branchId),
+    mutationFn: ({ key, bookId, accountId }: { key: string; bookId: string; accountId: string }) =>
+      saveMapping(key, bookId, accountId),
     onSuccess: refresh,
   });
 }
@@ -278,10 +310,11 @@ export function useLedger(params: LedgerParams | null) {
   });
 }
 
-export function useTrialBalance(params: TrialBalanceParams) {
+export function useTrialBalance(params: TrialBalanceParams, enabled = true) {
   return useQuery({
     queryKey: accountingKeys.trialBalance(params),
     queryFn: () => getTrialBalance(params),
     placeholderData: keepPreviousData,
+    enabled,
   });
 }

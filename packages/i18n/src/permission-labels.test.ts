@@ -22,6 +22,14 @@ import en from "./locales/en/restaurant/permissions.json";
  */
 const CODES: [code: string, ownerModule: string][] = [
   ["acc.account-mapping.configure", "ACC"],
+  ["acc.chart-of-accounts.deactivate", "ACC"],
+  ["acc.coa-mode.choose", "ACC"],
+  ["acc.coa-consolidated.view", "ACC"],
+  ["acc.accountants.manage", "ACC"],
+  ["acc.branch-books.manage", "ACC"],
+  ["acc.cash-voucher.view", "ACC"],
+  ["acc.cash-voucher.create", "ACC"],
+  ["acc.cash-voucher.void", "ACC"],
   ["acc.chart-of-accounts.configure", "ACC"],
   ["acc.chart-of-accounts.view", "ACC"],
   ["acc.general-ledger.view", "ACC"],

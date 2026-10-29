@@ -59,68 +59,25 @@
       "updated": "{{name}} gespeichert.",
       "thisAccount": "Dieses Konto",
       "under": "Unter",
-      "becomesGroup": "{{name}} wird zur Gruppe – gebucht wird dann auf den Konten darunter.",
-      "codeHint": "Vorgeschlagen. Nur Ziffern, beginnend mit {{prefix}}. Leer = nächste freie Nummer.",
       "systemLocked": "Ein Hauptkonto: nur umbenennbar.",
       "activeOn": "Für neue Buchungen nutzbar.",
       "activeOff": "Deaktiviert: bleibt in Berichten, nicht für neue Buchungen.",
       "errors": {
         "nameRequired": "Gib einen Namen ein.",
-        "tooLong": "Das ist zu lang.",
-        "codeDigits": "Nur Ziffern."
-      }
-    }
+        "tooLong": "Das ist zu lang."
+      },
+      "codeAuto": "Wird automatisch unter der Kategorie vergeben."
+    },
+    "autoLocked": "Ein automatischer Kontenplan kann nicht geändert werden.",
+    "linkedCopy": "Eine verknüpfte Kopie des Kontenplans der Zentrale: Konten im Buch der Zentrale ändern.",
+    "types_one": "Sonstige",
+    "types_other": "Sonstige"
   },
   "setup": {
     "title": "Buchhaltung einrichten",
     "description": "Zwei kurze Schritte, einmalig.",
     "done": "Erledigt:",
     "todo": "Offen:",
-    "chart": {
-      "title": "Kontenplan",
-      "template": "Fertig für Restaurants",
-      "templateHint": "27 Konten, alle Systemkonten bereits verknüpft. Du kannst ihn weiter anpassen.",
-      "empty": "Leer beginnen",
-      "emptyHint": "Nur die 5 Hauptkonten. Den Rest legst du an und verknüpfst die Systemkonten selbst.",
-      "create": "Kontenplan anlegen",
-      "done": "Kontenplan angelegt.",
-      "noPermission": "Frag jemanden, der den Kontenplan einrichten darf.",
-      "pickFirst": "Wählen Sie eine der beiden Optionen.",
-      "confirm": {
-        "action": "Kontenplan erstellen",
-        "once": "Nicht rückgängig zu machen: Der Kontenplan wird einmal erstellt.",
-        "template": {
-          "title": "Fertigen Kontenplan erstellen?",
-          "description": "27 Restaurantkonten werden angelegt, alle Systemkonten sind bereits zugeordnet."
-        },
-        "empty": {
-          "title": "Eigenen Kontenplan aufbauen?",
-          "description": "Nur die 5 Hauptkonten werden angelegt. Den Rest und die Zuordnung der Systemkonten erledigen Sie selbst, bevor automatische Buchungen funktionieren."
-        }
-      }
-    },
-    "preview": {
-      "assets": {
-        "title": "1 Aktiva",
-        "accounts": "Kasse, Bank, Lager, Ware unterwegs"
-      },
-      "liabilities": {
-        "title": "2 Verbindlichkeiten",
-        "accounts": "Lieferanten, Umsatzsteuer"
-      },
-      "equity": {
-        "title": "3 Eigenkapital",
-        "accounts": "Kapital, Gewinnvortrag, Eröffnungssalden"
-      },
-      "revenue": {
-        "title": "4 Erträge",
-        "accounts": "Umsatz"
-      },
-      "expenses": {
-        "title": "5 Aufwendungen",
-        "accounts": "Wareneinsatz, Abfall, Bestandsdifferenzen, Löhne, Miete"
-      }
-    },
     "year": {
       "title": "Geschäftsjahr",
       "startMonth": "Das Jahr beginnt im",
@@ -128,7 +85,13 @@
       "lockDescription": "Beim Speichern werden die 12 Monate dieses Jahres angelegt.",
       "save": "Geschäftsjahr speichern",
       "done": "Geschäftsjahr gespeichert – du kannst jetzt buchen.",
-      "noPermission": "Frag jemanden, der die Buchhaltungseinstellungen ändern darf."
+      "noPermission": "Frag jemanden, der die Buchhaltungseinstellungen ändern darf.",
+      "hint": "Wählen Sie den Monat, in dem das Geschäftsjahr beginnt.",
+      "action": "Buchhaltungseinstellungen"
+    },
+    "book": {
+      "title": "Buch der Zentrale",
+      "hint": "Wählen Sie, wie sein Kontenplan beginnt."
     }
   },
   "settings": {
@@ -144,78 +107,241 @@
     "graceValue_one": "{{count}} Monat",
     "graceValue_other": "{{count}} Monate",
     "graceHint": "Nach Monatsende, danach endgültig gesperrt.",
-    "saved": "Buchhaltungseinstellungen gespeichert."
+    "saved": "Buchhaltungseinstellungen gespeichert.",
+    "title": "Buchhaltungseinstellungen",
+    "description": "Das Geschäftsjahr, Genehmigungen und wohin bestimmte Buchungen gehen.",
+    "readOnly": "Nur wer die Buchhaltungseinstellungen für das gesamte Restaurant ändern darf, kann diese ändern.",
+    "startMonthHint": "Nach dem Speichern fest: Die 12 Perioden des Jahres werden angelegt.",
+    "pickMonth": "Monat wählen",
+    "yes": "Ja",
+    "no": "Nein",
+    "payroll": {
+      "title": "Personalaufwand wird gebucht in",
+      "branch": "Das Buch der Filiale des Mitarbeiters",
+      "mother": "Das Buch der Zentrale",
+      "hint": {
+        "branch": "Jede Filiale trägt die Gehälter ihres eigenen Personals.",
+        "mother": "Alle Gehälter werden in der Zentrale erfasst."
+      }
+    },
+    "protect": {
+      "title": "Verrechnungskonten schützen",
+      "on": "Manuelle Buchungen können die Verrechnungskonten von Zentrale und Filialen nicht verwenden (Eröffnungsbuchungen schon).",
+      "off": "Manuelle Buchungen können die Verrechnungskonten von Zentrale und Filialen verwenden."
+    },
+    "save": "Einstellungen speichern",
+    "confirmStart": {
+      "title": "Geschäftsjahr im {{month}} beginnen?",
+      "description": "Die 12 Perioden des Jahres werden angelegt.",
+      "action": "Speichern"
+    }
   },
   "mappings": {
     "title": "Systemkonten",
-    "description": "Wohin automatische Buchungen (Lager, Wareneinsatz, Abfall…) gehen. Änderungen gelten für kommende Buchungen.",
+    "description": "Wohin die automatischen Buchungen jedes Buchs gehen (Umsatz, Bestand, Gehälter…).",
     "unmappedCount_one": "{{count}} nicht verknüpft",
     "unmappedCount_other": "{{count}} nicht verknüpft",
-    "allMapped": "Alle verknüpft",
     "notMapped": "Nicht verknüpft",
-    "defaultAccount": "Konto",
     "pickAccount": "Konto wählen",
-    "branchOverrides": "Filialkonten",
-    "unknownBranch": "Unbekannte Filiale",
-    "removeOverride": "Konto von {{branch}} entfernen",
-    "overrideRemoved": "{{branch}} nutzt wieder das Hauptkonto.",
-    "pickBranch": "Filiale",
-    "overrideSaved": "{{branch}} hat jetzt ein eigenes Konto.",
-    "addOverride": "Anderes Konto für eine Filiale",
     "saved": "{{key}}: {{account}}.",
     "keys": {
-      "inventory": {
-        "title": "Lager",
-        "description": "Der Wert deines Bestands."
-      },
       "inventory_in_transit": {
-        "title": "Ware unterwegs",
-        "description": "Bestand auf dem Weg zwischen Lagern."
+        "title": "Waren unterwegs",
+        "description": "Bestand zwischen Filialen während eines Transfers."
       },
       "accounts_payable": {
-        "title": "Verbindlichkeiten Lieferanten",
-        "description": "Was du Lieferanten für Lieferungen schuldest."
-      },
-      "cogs": {
-        "title": "Wareneinsatz",
-        "description": "Die Kosten des Verbrauchten oder Verkauften."
+        "title": "Lieferanten",
+        "description": "Was wir Lieferanten schulden. Das Konto jedes Lieferanten liegt darunter."
       },
       "waste_expense": {
-        "title": "Abfall",
-        "description": "Die Kosten weggeworfener Ware."
+        "title": "Schwund",
+        "description": "Als beschädigt ausgebuchter Bestand."
       },
       "inventory_adjustment": {
         "title": "Bestandsdifferenzen",
-        "description": "Mehr- und Fehlmengen aus Inventur und Korrekturen."
+        "description": "Bei der Inventur festgestellte Mehr- und Fehlmengen."
       },
       "opening_balances": {
         "title": "Eröffnungssalden",
-        "description": "Gegenseite der Anfangsbestände."
+        "description": "Die Gegenseite von Anfangsbestand und Anfangssalden."
       },
       "retained_earnings": {
         "title": "Gewinnvortrag",
-        "description": "Ins neue Jahr übertragener Gewinn."
+        "description": "Gewinne abgeschlossener Jahre."
       },
       "salaries_expense": {
         "title": "Gehälter",
-        "description": "Monatliche Lohnkosten: Bruttolohn plus Arbeitgeberanteil zur Sozialversicherung."
+        "description": "Bruttogehälter zuzüglich Arbeitgeberanteil zur Sozialversicherung."
       },
       "social_security_payable": {
-        "title": "Verbindlichkeiten Sozialversicherung",
-        "description": "Arbeitnehmer- und Arbeitgeberanteil, der an die Kasse geht."
+        "title": "Sozialversicherungsverbindlichkeiten",
+        "description": "Geschuldete Arbeitnehmer- und Arbeitgeberanteile."
       },
       "salaries_payable": {
-        "title": "Verbindlichkeiten Gehälter",
-        "description": "Nettolohn, der den Mitarbeitenden nach Freigabe zusteht."
+        "title": "Gehaltsverbindlichkeiten",
+        "description": "Noch nicht gezahlte Nettogehälter."
       },
       "employee_advances": {
-        "title": "Vorschüsse an Mitarbeitende",
-        "description": "An Mitarbeitende ausgezahlte, noch nicht zurückgezahlte Vorschüsse."
+        "title": "Mitarbeitervorschüsse",
+        "description": "Ausgezahlte und noch offene Vorschüsse."
       },
       "fx_gain_loss": {
         "title": "Kursdifferenzen",
-        "description": "Tatsächliche Differenzen zwischen Währungen, z. B. eine Umbuchung zwischen Filialen in zwei Währungen."
+        "description": "Gewinne und Verluste aus Währungsumrechnungen."
+      },
+      "cash_drawer": {
+        "title": "Kassenschublade",
+        "description": "An der Kasse eingenommenes Bargeld."
+      },
+      "cash_main": {
+        "title": "Hauptkasse",
+        "description": "Wohin die Schubladen geleert werden."
+      },
+      "card_clearing": {
+        "title": "Karteneingänge",
+        "description": "Kartenzahlungen, bis die Bank sie abrechnet."
+      },
+      "wallet_clearing": {
+        "title": "Wallet-Eingänge",
+        "description": "E-Wallet-Zahlungen, bis sie eingehen."
+      },
+      "delivery_app_clearing": {
+        "title": "Eingänge über Liefer-Apps",
+        "description": "Was Lieferdienste für uns eingenommen haben."
+      },
+      "accounts_receivable": {
+        "title": "Kundenforderungen",
+        "description": "Was Kunden schulden."
+      },
+      "inventory_food": {
+        "title": "Lebensmittelbestand",
+        "description": "Wert der Lebensmittel in den Lagern."
+      },
+      "inventory_beverage": {
+        "title": "Getränkebestand",
+        "description": "Wert der Getränke in den Lagern."
+      },
+      "inventory_packaging": {
+        "title": "Verpackungsbestand",
+        "description": "Wert der Verpackungen in den Lagern."
+      },
+      "input_vat": {
+        "title": "Vorsteuer",
+        "description": "Auf Einkäufe gezahlte Steuer."
+      },
+      "vat_payable": {
+        "title": "Umsatzsteuerverbindlichkeit",
+        "description": "Auf Verkäufe eingenommene Steuer, die dem Finanzamt geschuldet wird."
+      },
+      "tips_payable": {
+        "title": "Trinkgeldverbindlichkeiten",
+        "description": "Dem Personal geschuldete Trinkgelder."
+      },
+      "gift_cards": {
+        "title": "Geschenkkarten",
+        "description": "Wert der noch nicht eingelösten Geschenkkarten."
+      },
+      "customer_deposits": {
+        "title": "Kundenanzahlungen",
+        "description": "Von Kunden im Voraus gezahltes Geld."
+      },
+      "head_office_current": {
+        "title": "Verrechnungskonto Zentrale",
+        "description": "Was diese Filiale der Zentrale schuldet oder von ihr erhält."
+      },
+      "current_year_profit": {
+        "title": "Jahresergebnis",
+        "description": "Das Ergebnis dieses Jahres."
+      },
+      "sales_food_dine_in": {
+        "title": "Speisenumsatz — vor Ort",
+        "description": ""
+      },
+      "sales_food_takeaway": {
+        "title": "Speisenumsatz — zum Mitnehmen",
+        "description": ""
+      },
+      "sales_food_delivery": {
+        "title": "Speisenumsatz — Lieferung",
+        "description": ""
+      },
+      "sales_beverage_dine_in": {
+        "title": "Getränkeumsatz — vor Ort",
+        "description": ""
+      },
+      "sales_beverage_takeaway_delivery": {
+        "title": "Getränkeumsatz — zum Mitnehmen und Lieferung",
+        "description": ""
+      },
+      "service_charge": {
+        "title": "Servicezuschlag",
+        "description": ""
+      },
+      "delivery_fee_income": {
+        "title": "Erlöse aus Liefergebühren",
+        "description": "Den Kunden berechnete Liefergebühren."
+      },
+      "discount_promotions": {
+        "title": "Aktionsrabatte",
+        "description": ""
+      },
+      "discount_staff": {
+        "title": "Personalrabatte",
+        "description": ""
+      },
+      "discount_hospitality": {
+        "title": "Bewirtung",
+        "description": "Gästen kostenlos gegebene Speisen."
+      },
+      "returns_after_shift": {
+        "title": "Retouren nach Schichtende",
+        "description": "Nach Schichtabschluss zurückgegebene Verkäufe."
+      },
+      "cash_over": {
+        "title": "Kassenüberschuss",
+        "description": "Mehr Bargeld in der Schublade als erwartet."
+      },
+      "cash_short": {
+        "title": "Kassenfehlbetrag",
+        "description": "Weniger Bargeld in der Schublade als erwartet."
+      },
+      "cogs_food": {
+        "title": "Speisenkosten",
+        "description": "Für Verkauftes verbrauchte Lebensmittel."
+      },
+      "cogs_beverage": {
+        "title": "Getränkekosten",
+        "description": "Für Verkauftes verbrauchte Getränke."
+      },
+      "cogs_packaging": {
+        "title": "Verpackungskosten",
+        "description": "Für Verkauftes verbrauchte Verpackungen."
+      },
+      "staff_meals": {
+        "title": "Personalessen",
+        "description": ""
+      },
+      "delivery_commission": {
+        "title": "Lieferprovision",
+        "description": "Was Lieferdienste uns berechnen."
+      },
+      "card_commission": {
+        "title": "Kartenprovision",
+        "description": "Was die Bank für Kartenzahlungen berechnet."
       }
+    },
+    "locked": "Diese Konten sind für dieses Buch festgelegt",
+    "lockedHint": "Ein Kontenplan im Modus {{mode}} hat seine Systemkonten bereits zugeordnet. Nur ein Kontenplan „von Grund auf“ ordnet sie manuell zu.",
+    "noPermission": "Nur wer Systemkonten konfigurieren darf, kann diese ändern.",
+    "groups": {
+      "cash": "Kasse und Zahlungseingänge",
+      "assets": "Forderungen, Bestand und Steuern",
+      "liabilities": "Verbindlichkeiten und Verrechnungskonten",
+      "equity": "Eigenkapital",
+      "sales": "Umsatz und Gebühren",
+      "discounts": "Rabatte und Retouren",
+      "cashDifferences": "Kassendifferenzen",
+      "costs": "Kosten und Aufwendungen"
     }
   },
   "periods": {
@@ -229,7 +355,7 @@
     "notConfigured": {
       "title": "Das Geschäftsjahr ist nicht eingerichtet",
       "description": "Wähle den Startmonat, bevor du buchst.",
-      "action": "Einrichten"
+      "action": "Buchhaltungseinstellungen"
     },
     "year": "Geschäftsjahr {{year}}",
     "previousYear": "Vorjahr",
@@ -581,5 +707,82 @@
     },
     "autoOn_one": "Automatischer Abruf alle {{count}} Std. von {{provider}}",
     "autoOn_other": "Automatischer Abruf alle {{count}} Std. von {{provider}}"
+  },
+  "books": {
+    "title": "Buchhaltungsbücher",
+    "description": "Ein Buch für die Zentrale und eines für jede Filiale, jeweils mit eigenem Kontenplan und eigenen Buchungen.",
+    "empty": "Keine Filialen, für die Bücher geführt werden",
+    "motherFirst": "Beginnen Sie mit dem Buch der Zentrale",
+    "motherFirstHint": "Die Filialbücher werden danach eröffnet. Sein Modus wird zum Standard für die Filialen.",
+    "mother": "Zentrale",
+    "motherName": "{{name}} (Zentrale)",
+    "linked": "Mit der Zentrale verknüpft",
+    "accountsCount_one": "1 Konto",
+    "accountsCount_other": "{{count}} Konten",
+    "ready": "Bereit zum Buchen",
+    "notReady_one": "1 Systemkonto ist nicht zugeordnet",
+    "notReady_other": "{{count}} Systemkonten sind nicht zugeordnet",
+    "notReadyHint": "Automatische Buchungen für dieses Buch werden angehalten, bis alle Systemkonten zugeordnet sind.",
+    "cashMode": "Kassenkonten",
+    "cashModeHint": "Ein Kassenkonto für die Filiale oder eines für jede Kassenschublade.",
+    "cashModes": {
+      "per_branch": "Eines für die Filiale",
+      "per_drawer": "Eines pro Schublade"
+    },
+    "cashModeSaved": "{{name}}: Kassenkonten gespeichert.",
+    "openChart": "Kontenplan",
+    "openMappings": "Systemkonten",
+    "notOpenMother": "Noch nicht eröffnet. Eröffnen Sie es, um mit den Konten zu beginnen.",
+    "waitsForMother": "Wird nach dem Buch der Zentrale eröffnet.",
+    "mustOpen": "Noch nicht eröffnet. Es muss vor jedem Vorgang in dieser Filiale eröffnet werden.",
+    "opensItself": "Noch nicht eröffnet. Es wird mit der ersten automatischen Buchung selbst eröffnet ({{mode}}), oder eröffnen Sie es jetzt.",
+    "open": "Kontenplan eröffnen",
+    "noPermission": "Nur wer den Kontenplanmodus wählen darf, kann es eröffnen.",
+    "opened": "{{name}}: Buch eröffnet.",
+    "openTitle": "Kontenplan eröffnen — {{name}}",
+    "openMotherDescription": "Der Kontenplan der Zentrale. Die Filialbücher werden danach eröffnet.",
+    "openBranchDescription": "Kontenplan und Buchungen dieser Filiale werden getrennt von denen der Zentrale geführt.",
+    "source": "Ausgangsbasis",
+    "copy": "Eine verknüpfte Kopie der Zentrale",
+    "copyHint": "In der Zentrale hinzugefügte, umbenannte oder gelöschte Konten ändern sich auch hier.",
+    "own": "Eigener Kontenplan",
+    "ownHint": "Nur für diese Filiale erstellt und geändert.",
+    "mode": "Kontenplanmodus",
+    "modes": {
+      "auto": "Automatisch",
+      "semi": "Halbautomatisch",
+      "scratch": "Von Grund auf"
+    },
+    "modeHint": {
+      "auto": "Ein vollständiger, fertiger Kontenplan. Nichts kann hinzugefügt oder geändert werden.",
+      "semi": "Ein vollständiger, fertiger Kontenplan. Sie können Konten hinzufügen, umbenennen und löschen (keine Systemkonten).",
+      "scratch": "Nur die Hauptarten, mit selbst gewählten Nummern. Sie legen die Konten an und ordnen die Systemkonten selbst zu."
+    },
+    "likeMother": "(wie die Zentrale)",
+    "rootCodes": "Nummern der Hauptarten",
+    "rootCodesHint": "Jeweils 1 bis 6 Ziffern, nicht mit 0 beginnend, alle unterschiedlich.",
+    "rootTypes": {
+      "1": "Aktiva",
+      "2": "Verbindlichkeiten",
+      "3": "Eigenkapital",
+      "4": "Erlöse",
+      "5": "Wareneinsatz",
+      "6": "Betriebsaufwand",
+      "9": "Sonstige"
+    },
+    "copyNote": "Es übernimmt den Modus der Zentrale: {{mode}}.",
+    "once": "Der Modus wird einmal gewählt und kann nicht geändert werden.",
+    "errors": {
+      "modeRequired": "Wählen Sie den Kontenplanmodus.",
+      "root": {
+        "format": "1 bis 6 Ziffern, nicht mit 0 beginnend.",
+        "duplicate": "Bereits für eine andere Art verwendet."
+      }
+    },
+    "current": "Buch:",
+    "picker": "Buch",
+    "noOpenBook": "Noch kein eröffnetes Buch",
+    "noOpenBookHint": "Eröffnen Sie zuerst das Buch der Zentrale.",
+    "goToBooks": "Buchhaltungsbücher"
   }
 }

@@ -1,15 +1,21 @@
 import {
-  useState,
+  useMemo,
 } from "react";
 
 import {
-  Building2,
-  CircleCheck,
+  CheckCircle2,
   Link2,
   Link2Off,
-  Plus,
-  Trash2,
+  Lock,
 } from "lucide-react";
+
+import {
+  Link,
+} from "react-router-dom";
+
+import {
+  useCan,
+} from "@onsetway/access-control";
 
 import {
   useTranslation,
@@ -17,36 +23,34 @@ import {
 
 import {
   Badge,
-  Button,
-  Combobox,
+  buttonVariants,
+  EmptyState,
   ErrorState,
-  IconButton,
+  InfoBanner,
   PageHeader,
   Skeleton,
-  Spinner,
   toast,
 } from "@onsetway/ui";
 
 import {
-  useBranchContext,
-} from "../../../branch/branch-context";
-
-import {
-  accountLabel,
+  mappingChoices,
 } from "../accounting-logic";
 
 import {
+  ACC,
+} from "../accounting-permissions";
+
+import {
+  useAccountTree,
   useMappings,
-  useLiabilityAccounts,
-  usePostableAccounts,
-  useRemoveBranchMapping,
   useSaveMapping,
 } from "../accounting.queries";
 
 import {
-  MAPPING_KEYS,
+  MAPPING_GROUPS,
   type Account,
   type Mapping,
+  type MappingGroup,
 } from "../accounting.types";
 
 import {
@@ -54,43 +58,40 @@ import {
 } from "../components/accounting-ui";
 
 import {
+  BookPicker,
+} from "../components/book-picker";
+
+import {
+  useBookParam,
+} from "../components/use-book-param";
+
+import {
   useAccountingErrorToast,
 } from "../components/use-accounting-error-toast";
-
-
-/*
- * Suppliers' accounts live under it (v1.2
- * §4): a parent liability account is fine.
- */
-const PAYABLE_KEY = "accounts_payable";
 
 /*
  * ==========================================
  * SYSTEM ACCOUNTS — /accounting/mappings
  * ==========================================
  *
- * GET / PUT / DELETE /accounting/account-
- * mappings (acc.account-mapping.configure,
- * §4). Where automatic entries go:
+ * GET /accounting/account-mappings?book_branch_id
+ * (chart-of-accounts.view, §5): where each
+ * book's automatic entries go, by group
+ * (cash, receivables & stock, liabilities…).
  *
- *  Inventory           [1103 · Inventory ▾]  ✓
- *    Abdoun branch  →  1105 · Abdoun stock  🗑
- *    + For a branch
- *  Cost of sales       [— not mapped — ▾]   ⚠
+ *  Book [Head office ▾]          ✓ Ready to post
+ *  Cash and collections
+ *    Cashier drawer   1101001 · Cashier drawer
+ *    Main cash        ⚠ not mapped
  *
- * - picking an account saves it at once
- *   (PUT, for the coming entries only)
- * - a branch can use its own account (PUT
- *   with branch_id); removing it (DELETE)
- *   sends the branch back to the default
- * - only active leaf accounts can be picked
- *   (ACCOUNT_NOT_POSTABLE otherwise) — except
- *   "Accounts payable": any active liability,
- *   parents too (v1.2 §4; suppliers' own
- *   accounts sit under it,
- *   INVALID_PAYABLE_ACCOUNT otherwise)
- * - the English label from the server is
- *   replaced by the key's own text
+ * Only a "from scratch" book that isn't a
+ * copy can change them (editable): picking
+ * an account saves at once (PUT, account-
+ * mapping.configure). Everywhere else they
+ * are fixed and shown read-only. The
+ * account must be level 4, active, of this
+ * book and of the key's type ("other" always
+ * fits; accounts payable may be a parent).
  */
 export function AccountMappingsPage() {
   const {
@@ -107,132 +108,211 @@ export function AccountMappingsPage() {
       "common",
     );
 
+  const canConfigure =
+    useCan(ACC.mappingConfigure);
+
+  const {
+    books,
+    book,
+    bookId,
+    openBooks,
+    setBook,
+  } =
+    useBookParam();
+
   const mappings =
-    useMappings();
+    useMappings(bookId);
 
-  const accounts =
-    usePostableAccounts();
+  const editable =
+    Boolean(mappings.data?.editable) && canConfigure;
 
-  /*
-   * accounts_payable may use a parent
-   * (liability) account (v1.2 §4).
-   */
-  const liabilities =
-    useLiabilityAccounts();
+  const tree =
+    useAccountTree(bookId, editable);
+
+  const save =
+    useSaveMapping();
+
+  const showError =
+    useAccountingErrorToast();
 
   const byKey =
-    new Map(
-      (mappings.data ?? []).map(
-        (mapping) => [
-          mapping.key,
-          mapping,
-        ],
-      ),
+    useMemo(
+      () => new Map((mappings.data?.items ?? []).map((item) => [item.key, item])),
+      [mappings.data],
     );
 
-  /*
-   * Our known keys first (in contract order),
-   * then anything new the server adds.
-   */
-  const keys = [
-    ...MAPPING_KEYS.filter((key) =>
-      byKey.has(key),
-    ),
-    ...[...byKey.keys()].filter(
-      (key) =>
-        !(MAPPING_KEYS as readonly string[]).includes(key),
-    ),
-  ];
-
   const unmapped =
-    (mappings.data ?? []).filter(
-      (mapping) => !mapping.default,
-    ).length;
+    mappings.data?.unmappedKeys.length ?? 0;
+
+  const loading =
+    books.isPending || (Boolean(bookId) && mappings.isPending);
+
+  const failed =
+    books.isError || mappings.isError;
+
+  const onPick =
+    (mapping: Mapping, accountId: string) => {
+      if (!bookId || !accountId || accountId === mapping.account?.accountId) {
+        return;
+      }
+
+      save.mutate(
+        { key: mapping.key, bookId, accountId },
+        {
+          onSuccess: (result) => {
+            const saved = result.items.find((item) => item.key === mapping.key)?.account;
+
+            toast.success(t("mappings.saved", { key: t(`mappings.keys.${mapping.key}.title`), account: saved ? `${saved.code} · ${saved.name}` : "" }));
+          },
+          onError: showError,
+        },
+      );
+    };
 
   return (
     <section className="space-y-5">
       <PageHeader
         title={t("mappings.title")}
-        description={t(
-          "mappings.description",
-        )}
-        meta={
-          mappings.data ? (
-            unmapped > 0 ? (
-              <Badge variant="warning">
-                <Link2Off
-                  aria-hidden="true"
-                  className="size-3"
-                />
-                {t("mappings.unmappedCount", {
-                  count: unmapped,
-                })}
-              </Badge>
-            ) : (
-              <Badge variant="success">
-                <CircleCheck
-                  aria-hidden="true"
-                  className="size-3"
-                />
-                {t("mappings.allMapped")}
-              </Badge>
-            )
-          ) : undefined
-        }
+        description={t("mappings.description")}
       />
 
-      {mappings.isPending ||
-      accounts.isPending ? (
-        <div className="space-y-3">
-          {[0, 1, 2, 3].map((key) => (
-            <Skeleton
-              key={key}
-              className="h-28 rounded-card"
-            />
-          ))}
-        </div>
-      ) : mappings.isError ||
-        accounts.isError ? (
+      {loading ? (
+        <Skeleton className="h-80 rounded-card" />
+      ) : failed ? (
         <div className="rounded-card border border-border bg-surface py-10">
           <ErrorState
             title={tCommon("composite.errorTitle")}
-            description={tCommon(
-              "composite.errorDescription",
-            )}
+            description={tCommon("composite.errorDescription")}
             retryLabel={tCommon("composite.retry")}
             onRetry={() => {
+              void books.refetch();
               void mappings.refetch();
-              void accounts.refetch();
             }}
           />
         </div>
-      ) : (
-        <ul className="space-y-3">
-          {keys.map((key) => (
-            <li key={key}>
-              <MappingCard
-                mapping={byKey.get(key)!}
-                accounts={
-                  key === PAYABLE_KEY &&
-                  liabilities.data
-                    ? liabilities.data
-                    : accounts.data
-                }
+      ) : !book || !mappings.data ? (
+        <div className="rounded-card border border-border bg-surface py-10">
+          <EmptyState
+            icon={
+              <Link2Off
+                aria-hidden="true"
+                className="size-6"
               />
-            </li>
-          ))}
-        </ul>
+            }
+            title={t("books.noOpenBook")}
+            description={t("books.noOpenBookHint")}
+            action={
+              <Link
+                to="/accounting/books"
+                className={buttonVariants({ size: "sm", variant: "outline" })}
+              >
+                {t("books.goToBooks")}
+              </Link>
+            }
+          />
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <BookPicker
+              id="mappings-book"
+              books={openBooks}
+              value={book}
+              onChange={setBook}
+            />
+            {unmapped === 0 ? (
+              <Badge variant="success">
+                <CheckCircle2
+                  aria-hidden="true"
+                  className="size-3.5"
+                />
+                {t("books.ready")}
+              </Badge>
+            ) : (
+              <Badge variant="warning">{t("mappings.unmappedCount", { count: unmapped })}</Badge>
+            )}
+          </div>
+
+          {!mappings.data.editable && (
+            <InfoBanner
+              tone="info"
+              icon={<Lock />}
+              title={t("mappings.locked")}
+              description={t("mappings.lockedHint", { mode: t(`books.modes.${mappings.data.mode}`) })}
+            />
+          )}
+
+          {mappings.data.editable && !canConfigure && (
+            <InfoBanner
+              tone="info"
+              icon={<Lock />}
+              title={t("mappings.noPermission")}
+            />
+          )}
+
+          {(Object.keys(MAPPING_GROUPS) as MappingGroup[]).map((group) => {
+            const items = MAPPING_GROUPS[group].map((key) => byKey.get(key)).filter((item): item is Mapping => Boolean(item));
+
+            if (items.length === 0) {
+              return null;
+            }
+
+            return (
+              <section
+                key={group}
+                aria-labelledby={`mappings-${group}`}
+                className="rounded-card border border-border bg-surface"
+              >
+                <h2
+                  id={`mappings-${group}`}
+                  className="border-b border-border px-4 py-3 type-body-sm font-semibold text-fg"
+                >
+                  {t(`mappings.groups.${group}`)}
+                </h2>
+                <ul className="divide-y divide-border">
+                  {items.map((mapping) => (
+                    <MappingRow
+                      key={mapping.key}
+                      mapping={mapping}
+                      editable={editable}
+                      accounts={tree.data ?? []}
+                      busy={save.isPending}
+                      onPick={(accountId) => onPick(mapping, accountId)}
+                    />
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+
+          {mappings.data.items
+            .filter((item) => !(Object.values(MAPPING_GROUPS) as readonly (readonly string[])[]).some((keys) => keys.includes(item.key)))
+            .map((mapping) => (
+              <p
+                key={mapping.key}
+                className="type-caption text-fg-secondary"
+              >
+                {mapping.label}: {mapping.account ? `${mapping.account.code} · ${mapping.account.name}` : t("mappings.notMapped")}
+              </p>
+            ))}
+        </>
       )}
     </section>
   );
 }
 
-function MappingCard({
+function MappingRow({
   mapping,
+  editable,
   accounts,
+  busy,
+  onPick,
 }: {
   mapping: Mapping;
+  editable: boolean;
   accounts: readonly Account[];
+  busy: boolean;
+  onPick: (accountId: string) => void;
 }) {
   const {
     t,
@@ -241,346 +321,59 @@ function MappingCard({
       "restaurant/accounting",
     );
 
-  const {
-    branches,
-  } =
-    useBranchContext();
-
-  const save =
-    useSaveMapping();
-
-  const remove =
-    useRemoveBranchMapping();
-
-  const showError =
-    useAccountingErrorToast();
-
-  const [
-    adding,
-    setAdding,
-  ] =
-    useState(false);
-
-  const [
-    newBranch,
-    setNewBranch,
-  ] =
-    useState("");
-
-  const [
-    newAccount,
-    setNewAccount,
-  ] =
-    useState("");
-
-  const title =
-    t(`mappings.keys.${mapping.key}.title`, {
-      defaultValue: mapping.label,
-    });
-
-  const branchName =
-    (id: string) =>
-      branches.find(
-        (branch) =>
-          branch.id === id,
-      )?.name ??
-      t("mappings.unknownBranch");
-
-  const freeBranches =
-    branches.filter(
-      (branch) =>
-        !mapping.branchOverrides.some(
-          (row) =>
-            row.branchId ===
-            branch.id,
-        ),
+  const choices =
+    useMemo(
+      () => mappingChoices(mapping.key, accounts),
+      [mapping.key, accounts],
     );
 
-  const busy =
-    save.isPending ||
-    remove.isPending;
-
-  const saveDefault =
-    (accountId: string) => {
-      if (
-        !accountId ||
-        accountId ===
-          mapping.default?.accountId
-      ) {
-        return;
-      }
-
-      save.mutate(
-        {
-          key: mapping.key,
-          accountId,
-        },
-        {
-          onSuccess: (saved) =>
-            toast.success(
-              t("mappings.saved", {
-                key: title,
-                account: saved.default
-                  ? `${saved.default.code} · ${saved.default.name}`
-                  : "",
-              }),
-            ),
-          onError: showError,
-        },
-      );
-    };
+  const title =
+    t(`mappings.keys.${mapping.key}.title`, { defaultValue: mapping.label });
 
   return (
-    <article
-      className={`
-        rounded-card
-        border
-        bg-surface
-        p-4
-        shadow-xs
-        sm:p-5
-        dark:shadow-none
-        ${
-          mapping.default
-            ? "border-border"
-            : "border-warning/40"
-        }
-      `}
-    >
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
-        <div className="min-w-0">
-          <h2 className="flex flex-wrap items-center gap-2 type-body font-semibold text-fg">
-            {mapping.default ? (
-              <Link2
-                aria-hidden="true"
-                className="size-4 text-success"
-              />
-            ) : (
-              <Link2Off
-                aria-hidden="true"
-                className="size-4 text-warning"
-              />
-            )}
-            {title}
-            {!mapping.default && (
-              <Badge variant="warning">
-                {t("mappings.notMapped")}
-              </Badge>
-            )}
-            {busy && (
-              <Spinner
-                size="sm"
-                label={t("common.saving")}
-              />
-            )}
-          </h2>
-          <p className="mt-1 type-body-sm text-fg-secondary">
-            {t(
-              `mappings.keys.${mapping.key}.description`,
-              {
-                defaultValue: "",
-              },
-            )}
-          </p>
-        </div>
-
-        <div className="grid gap-1.5">
-          <p className="type-caption font-semibold uppercase tracking-wider text-fg-muted">
-            {t("mappings.defaultAccount")}
-          </p>
+    <li className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
+      <div className="min-w-0">
+        <p className="flex items-center gap-2 type-body-sm font-medium text-fg">
+          {mapping.account ? (
+            <Link2
+              aria-hidden="true"
+              className="size-4 text-success"
+            />
+          ) : (
+            <Link2Off
+              aria-hidden="true"
+              className="size-4 text-warning"
+            />
+          )}
+          {title}
+        </p>
+        <p className="type-caption text-fg-secondary">{t(`mappings.keys.${mapping.key}.description`, { defaultValue: "" })}</p>
+      </div>
+      <div className="w-full md:w-80">
+        {editable ? (
           <AccountPicker
             id={`mapping-${mapping.key}`}
-            accounts={accounts}
-            value={
-              mapping.default
-                ?.accountId ?? ""
-            }
-            onChange={saveDefault}
+            accounts={choices}
+            value={mapping.account?.accountId ?? ""}
+            onChange={onPick}
             disabled={busy}
-            placeholder={t(
-              "mappings.pickAccount",
-            )}
+            placeholder={t("mappings.pickAccount")}
+            isInvalid={!mapping.account}
           />
-        </div>
-      </div>
-
-      {(mapping.branchOverrides.length > 0 ||
-        adding) && (
-        <div className="mt-4 space-y-2 border-t border-border pt-4">
-          <p className="type-caption font-semibold uppercase tracking-wider text-fg-muted">
-            {t("mappings.branchOverrides")}
+        ) : mapping.account ? (
+          <p className="type-body-sm text-fg">
+            <bdi
+              dir="ltr"
+              className="font-mono text-fg-secondary"
+            >
+              {mapping.account.code}
+            </bdi>{" "}
+            · {mapping.account.name}
           </p>
-          <ul className="divide-y divide-border rounded-input border border-border">
-            {mapping.branchOverrides.map(
-              (row) => (
-                <li
-                  key={row.branchId}
-                  className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5"
-                >
-                  <span className="flex min-w-0 items-center gap-2 type-body-sm">
-                    <Building2
-                      aria-hidden="true"
-                      className="size-4 shrink-0 text-fg-muted"
-                    />
-                    <span className="truncate font-medium text-fg">
-                      {branchName(
-                        row.branchId,
-                      )}
-                    </span>
-                    <span className="text-fg-muted">
-                      →
-                    </span>
-                    <span className="truncate text-fg">
-                      {accountLabel(row)}
-                    </span>
-                  </span>
-                  <IconButton
-                    size="sm"
-                    variant="ghost"
-                    aria-label={t(
-                      "mappings.removeOverride",
-                      {
-                        branch: branchName(
-                          row.branchId,
-                        ),
-                      },
-                    )}
-                    disabled={busy}
-                    icon={<Trash2 aria-hidden="true" />}
-                    onClick={() =>
-                      remove.mutate(
-                        {
-                          key: mapping.key,
-                          branchId:
-                            row.branchId,
-                        },
-                        {
-                          onSuccess: () =>
-                            toast.success(
-                              t("mappings.overrideRemoved", {
-                                branch: branchName(
-                                  row.branchId,
-                                ),
-                              }),
-                            ),
-                          onError: showError,
-                        },
-                      )
-                    }
-                  />
-                </li>
-              ),
-            )}
-            {adding && (
-              <li className="grid gap-2 px-3 py-3 md:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] md:items-center">
-                <Combobox
-                  id={`mapping-${mapping.key}-branch`}
-                  value={newBranch}
-                  onValueChange={
-                    setNewBranch
-                  }
-                  options={freeBranches.map(
-                    (branch) => ({
-                      value: branch.id,
-                      label: branch.name,
-                    }),
-                  )}
-                  placeholder={t(
-                    "mappings.pickBranch",
-                  )}
-                  emptyLabel={t(
-                    "common.noMatches",
-                  )}
-                />
-                <AccountPicker
-                  id={`mapping-${mapping.key}-account`}
-                  accounts={accounts}
-                  value={newAccount}
-                  onChange={
-                    setNewAccount
-                  }
-                  placeholder={t(
-                    "mappings.pickAccount",
-                  )}
-                />
-                <div className="flex gap-2">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      setAdding(false);
-                      setNewBranch("");
-                      setNewAccount("");
-                    }}
-                  >
-                    {t("common.cancel")}
-                  </Button>
-                  <Button
-                    size="sm"
-                    disabled={
-                      !newBranch ||
-                      !newAccount
-                    }
-                    isLoading={
-                      save.isPending
-                    }
-                    loadingText={t(
-                      "common.saving",
-                    )}
-                    onClick={() =>
-                      save.mutate(
-                        {
-                          key: mapping.key,
-                          accountId:
-                            newAccount,
-                          branchId:
-                            newBranch,
-                        },
-                        {
-                          onSuccess: () => {
-                            toast.success(
-                              t("mappings.overrideSaved", {
-                                branch:
-                                  branchName(
-                                    newBranch,
-                                  ),
-                              }),
-                            );
-                            setAdding(false);
-                            setNewBranch("");
-                            setNewAccount("");
-                          },
-                          onError: showError,
-                        },
-                      )
-                    }
-                  >
-                    {t("common.save")}
-                  </Button>
-                </div>
-              </li>
-            )}
-          </ul>
-        </div>
-      )}
-
-      {!adding &&
-        freeBranches.length > 0 && (
-          <Button
-            size="sm"
-            variant="ghost"
-            className="mt-3"
-            onClick={() =>
-              setAdding(true)
-            }
-          >
-            <Plus
-              aria-hidden="true"
-              className="size-4"
-            />
-            {t("mappings.addOverride")}
-          </Button>
+        ) : (
+          <Badge variant="warning">{t("mappings.notMapped")}</Badge>
         )}
-    </article>
+      </div>
+    </li>
   );
 }

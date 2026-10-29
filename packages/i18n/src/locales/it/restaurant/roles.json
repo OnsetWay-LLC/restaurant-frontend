@@ -162,8 +162,8 @@
       "description": "Gestisce la contabilità e approva scritture e periodi."
     },
     "ACCOUNTANT": {
-      "name": "Contabile",
-      "description": "Registra le scritture e segue i conti."
+      "name": "Contabile di filiale",
+      "description": "Tiene il libro di una filiale."
     },
     "AUDITOR": {
       "name": "Revisore",
@@ -208,6 +208,14 @@
     "EMPLOYEE": {
       "name": "Dipendente",
       "description": "Solo self-service: timbrature, richieste e cedolini."
+    },
+    "CFO": {
+      "name": "Direttore finanziario (CFO)",
+      "description": "Tutti i libri: legge e scrive, sceglie le modalità del piano dei conti, gestisce i contabili."
+    },
+    "HQ_ACCOUNTANT": {
+      "name": "Contabile della sede",
+      "description": "Scrive nel libro della sede, legge quelli delle filiali."
     }
   },
   "clone": {

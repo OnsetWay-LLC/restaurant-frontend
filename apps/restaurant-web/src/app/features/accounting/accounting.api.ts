@@ -3,13 +3,17 @@ import {
 } from "@onsetway/api-client";
 
 import {
+  i18n,
+} from "@onsetway/i18n";
+
+import {
   flattenAccounts,
   mapAccount,
   mapAccountingSettings,
-  mapChartStatus,
+  mapBook,
   mapEntry,
   mapLedger,
-  mapMapping,
+  mapMappings,
   mapPeriod,
   mapPeriodYear,
 } from "./accounting-logic";
@@ -20,17 +24,19 @@ import type {
   AccountingSettings,
   AccountingSettingsDto,
   AccountListParams,
-  ChartStatus,
-  ChartStatusDto,
+  Book,
+  BookViewDto,
+  CashAccountMode,
   CreateAccountRequestDto,
   EntryListParams,
   JournalEntry,
   JournalEntryDto,
+  InitializeBookRequestDto,
   Ledger,
   LedgerDto,
   LedgerParams,
-  Mapping,
-  MappingDto,
+  Mappings,
+  MappingsDto,
   Period,
   PeriodDto,
   PeriodYear,
@@ -44,69 +50,79 @@ import type {
 
 /*
  * ==========================================
- * ACCOUNTING API
+ * ACCOUNTING API (full frontend contract
+ * v4.0)
  * ==========================================
  *
- * Accounting — Core v1.0:
- *   GET    /accounting/accounts/status                acc.chart-of-accounts.view       §3.2
- *   POST   /accounting/accounts/initialize            acc.chart-of-accounts.configure  §3.3
- *   GET    /accounting/accounts[?tree|filters]        acc.chart-of-accounts.view       §3.4
- *   GET    /accounting/accounts/next-code             acc.chart-of-accounts.configure  §3.5
- *   POST   /accounting/accounts                       acc.chart-of-accounts.configure  §3.5
- *   PATCH  /accounting/accounts/:id                   acc.chart-of-accounts.configure  §3.6
- *   GET    /accounting/account-mappings               acc.account-mapping.configure    §4
- *   PUT    /accounting/account-mappings/:key          acc.account-mapping.configure    §4
- *   DELETE /accounting/account-mappings/:key?branch_id acc.account-mapping.configure   §4
- *   GET    /accounting/settings                       acc.period.view                  §5
- *   PUT    /accounting/settings                       acc.settings.configure           §5
- *   GET    /accounting/periods?fiscal_year            acc.period.view                  §6.2
- *   POST   /accounting/periods/:id/actions/close      acc.period.update                §6.3
- *   POST   /accounting/periods/:id/actions/reopen     acc.period.approve               §6.4
- *   GET    /accounting/journal-entries                acc.journal-entry.view           §7.3
- *   GET    /accounting/journal-entries/:id            acc.journal-entry.view           §7.3
- *   POST   /accounting/journal-entries                acc.journal-entry.create         §7.4
- *   PATCH  /accounting/journal-entries/:id            acc.journal-entry.create         §7.5
- *   DELETE /accounting/journal-entries/:id            acc.journal-entry.create         §7.6
- *   POST   …/:id/actions/submit                       acc.journal-entry.create         §7.7
- *   POST   …/:id/actions/approve | reject             acc.journal-entry.approve        §7.7
- *   POST   …/:id/actions/reverse                      acc.journal-entry.void           §7.7
+ *   GET    /accounting/books                          chart-of-accounts.view        §3
+ *   POST   /accounting/books/:branchId/initialize     coa-mode.choose (tenant)      §3
+ *   PATCH  /accounting/books/:branchId                coa-mode.choose (tenant)      §3
+ *   GET    /accounting/accounts?book_branch_id&…      chart-of-accounts.view        §4
+ *   GET    /accounting/accounts/next-code             chart-of-accounts.configure   §4
+ *   POST   /accounting/accounts                       chart-of-accounts.configure   §4
+ *   PATCH  /accounting/accounts/:id                   by field                      §4
+ *   DELETE /accounting/accounts/:id                   chart-of-accounts.configure   §4
+ *   GET    /accounting/account-mappings?book_branch_id chart-of-accounts.view       §5
+ *   PUT    /accounting/account-mappings/:key          account-mapping.configure     §5
+ *   GET    /accounting/settings                       period.view                   §6
+ *   PUT    /accounting/settings                       settings.configure (tenant)   §6
+ *   GET    /accounting/periods?fiscal_year            period.view                   §15.1
+ *   POST   /accounting/periods/:id/actions/close      period.update                 §15.1
+ *   POST   /accounting/periods/:id/actions/reopen     period.approve                §15.1
+ *   GET    /accounting/journal-entries                journal-entry.view            §7.3
+ *   GET    /accounting/journal-entries/:id            journal-entry.view            §7.3
+ *   POST   /accounting/journal-entries                journal-entry.create          §7.4
+ *   PATCH  /accounting/journal-entries/:id            journal-entry.create          §7.4
+ *   DELETE /accounting/journal-entries/:id            journal-entry.create          §7.4
+ *   POST   …/:id/actions/submit                       journal-entry.create          §7.5
+ *   POST   …/:id/actions/approve | reject             journal-entry.approve         §7.5
+ *   POST   …/:id/actions/reverse                      journal-entry.void            §7.5
+ *   GET    /accounting/general-ledger/:accountId      general-ledger.view           §10.2
+ *   GET    /accounting/trial-balance                  trial-balance.view            §11
  *
- * Accounting — Reports v1.1:
- *   GET    /accounting/general-ledger/:accountId      acc.general-ledger.view          §3
- *   GET    /accounting/trial-balance                  acc.trial-balance.view           §4
- *
- * Not used: GET /accounting/accounts/:id (the
- * tree already carries every account).
+ * Without book_branch_id the server uses the
+ * mother's book.
  */
 const bool = (value: boolean | undefined) => (value === undefined ? undefined : String(value));
 
-export async function getChartStatus(): Promise<ChartStatus> {
-  const { data } = await getApiClient().get<ChartStatusDto>("/accounting/accounts/status");
+const lang = () => i18n.resolvedLanguage;
 
-  return mapChartStatus(data);
+export async function listBooks(): Promise<Book[]> {
+  const { data } = await getApiClient().get<BookViewDto[]>("/accounting/books");
+
+  return data.map(mapBook);
 }
 
-export async function initializeChart(mode: "template" | "empty"): Promise<ChartStatus> {
-  const { data } = await getApiClient().post<ChartStatusDto>("/accounting/accounts/initialize", { mode });
+export async function initializeBook(branchId: string, body: InitializeBookRequestDto): Promise<Book> {
+  const { data } = await getApiClient().post<BookViewDto>(`/accounting/books/${branchId}/initialize`, body);
 
-  return mapChartStatus(data);
+  return mapBook(data);
+}
+
+export async function updateBook(branchId: string, cashAccountMode: CashAccountMode): Promise<Book> {
+  const { data } = await getApiClient().patch<BookViewDto>(`/accounting/books/${branchId}`, {
+    cash_account_mode: cashAccountMode,
+  });
+
+  return mapBook(data);
 }
 
 /*
- * The whole tree (no filters with tree=true,
- * §3.4), flattened in code order.
+ * One book's whole tree (no filters with
+ * tree=true, §4), flattened in code order.
  */
-export async function getAccountTree(): Promise<Account[]> {
+export async function getAccountTree(bookId?: string): Promise<Account[]> {
   const { data } = await getApiClient().get<AccountDto[]>("/accounting/accounts", {
-    params: { tree: "true" },
+    params: { tree: "true", book_branch_id: bookId },
   });
 
-  return flattenAccounts(data);
+  return flattenAccounts(data, lang());
 }
 
 export async function listAccounts(params: AccountListParams = {}): Promise<Account[]> {
   const { data } = await getApiClient().get<AccountDto[]>("/accounting/accounts", {
     params: {
+      book_branch_id: params.bookId,
       search: params.search?.trim() || undefined,
       account_type: params.type,
       is_active: bool(params.isActive),
@@ -114,7 +130,7 @@ export async function listAccounts(params: AccountListParams = {}): Promise<Acco
     },
   });
 
-  return data.map(mapAccount);
+  return data.map((dto) => mapAccount(dto, lang()));
 }
 
 export async function getNextCode(parentId: string): Promise<string> {
@@ -128,40 +144,34 @@ export async function getNextCode(parentId: string): Promise<string> {
 export async function createAccount(body: CreateAccountRequestDto): Promise<Account> {
   const { data } = await getApiClient().post<AccountDto>("/accounting/accounts", body);
 
-  return mapAccount(data);
+  return mapAccount(data, lang());
 }
 
 export async function updateAccount(accountId: string, body: UpdateAccountRequestDto): Promise<Account> {
   const { data } = await getApiClient().patch<AccountDto>(`/accounting/accounts/${accountId}`, body);
 
-  return mapAccount(data);
+  return mapAccount(data, lang());
 }
 
-export async function listMappings(): Promise<Mapping[]> {
-  const { data } = await getApiClient().get<MappingDto[]>("/accounting/account-mappings");
-
-  return data.map(mapMapping);
+export async function deleteAccount(accountId: string): Promise<void> {
+  await getApiClient().delete(`/accounting/accounts/${accountId}`);
 }
 
-export async function saveMapping(
-  key: string,
-  accountId: string,
-  branchId?: string,
-): Promise<Mapping> {
-  const { data } = await getApiClient().put<MappingDto>(`/accounting/account-mappings/${key}`, {
+export async function getMappings(bookId: string): Promise<Mappings> {
+  const { data } = await getApiClient().get<MappingsDto>("/accounting/account-mappings", {
+    params: { book_branch_id: bookId },
+  });
+
+  return mapMappings(data);
+}
+
+export async function saveMapping(key: string, bookId: string, accountId: string): Promise<Mappings> {
+  const { data } = await getApiClient().put<MappingsDto>(`/accounting/account-mappings/${key}`, {
+    book_branch_id: bookId,
     account_id: accountId,
-    ...(branchId ? { branch_id: branchId } : {}),
   });
 
-  return mapMapping(data);
-}
-
-export async function removeBranchMapping(key: string, branchId: string): Promise<Mapping> {
-  const { data } = await getApiClient().delete<MappingDto>(`/accounting/account-mappings/${key}`, {
-    params: { branch_id: branchId },
-  });
-
-  return mapMapping(data);
+  return mapMappings(data);
 }
 
 export async function getAccountingSettings(): Promise<AccountingSettings> {
@@ -208,6 +218,7 @@ export async function listEntries(params: EntryListParams): Promise<{
     "/accounting/journal-entries",
     {
       params: {
+        book_branch_id: params.bookId,
         page: params.page,
         limit: params.limit,
         status: params.status,
@@ -284,6 +295,7 @@ export async function getLedger(params: LedgerParams): Promise<Ledger> {
 export async function getTrialBalance(params: TrialBalanceParams): Promise<TrialBalanceDto> {
   const { data } = await getApiClient().get<TrialBalanceDto>("/accounting/trial-balance", {
     params: {
+      book_branch_id: params.bookId,
       from: params.from || undefined,
       to: params.to || undefined,
       branch_id: params.branchId,

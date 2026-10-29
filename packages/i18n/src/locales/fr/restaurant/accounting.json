@@ -59,68 +59,25 @@
       "updated": "{{name}} enregistré.",
       "thisAccount": "Ce compte",
       "under": "Sous",
-      "becomesGroup": "{{name}} deviendra un groupe — les écritures iront sur les comptes dessous.",
-      "codeHint": "Suggéré. Chiffres uniquement, commençant par {{prefix}}. Vide = le prochain libre.",
       "systemLocked": "Compte principal : il ne peut qu'être renommé.",
       "activeOn": "Utilisable dans les nouvelles écritures.",
       "activeOff": "Désactivé : reste dans les rapports, pas pour de nouvelles écritures.",
       "errors": {
         "nameRequired": "Saisissez un nom.",
-        "tooLong": "C'est trop long.",
-        "codeDigits": "Chiffres uniquement."
-      }
-    }
+        "tooLong": "C'est trop long."
+      },
+      "codeAuto": "Attribué automatiquement dans la catégorie."
+    },
+    "autoLocked": "Un plan automatique ne peut pas être modifié.",
+    "linkedCopy": "Une copie liée du plan du siège : modifiez les comptes dans le livre du siège.",
+    "types_one": "Autres",
+    "types_other": "Autres"
   },
   "setup": {
     "title": "Configurer la comptabilité",
     "description": "Deux étapes rapides, une seule fois.",
     "done": "Fait :",
     "todo": "À faire :",
-    "chart": {
-      "title": "Plan comptable",
-      "template": "Prêt pour les restaurants",
-      "templateHint": "27 comptes, tous les comptes système déjà liés. Vous pourrez le modifier.",
-      "empty": "Partir de zéro",
-      "emptyHint": "Seulement les 5 comptes principaux. Vous ajoutez le reste et liez les comptes système.",
-      "create": "Créer le plan",
-      "done": "Plan comptable créé.",
-      "noPermission": "Demandez à une personne autorisée à configurer le plan comptable.",
-      "pickFirst": "Choisissez l'une des deux options pour continuer.",
-      "confirm": {
-        "action": "Créer le plan",
-        "once": "Irréversible : le plan n'est créé qu'une fois.",
-        "template": {
-          "title": "Créer le plan prêt à l'emploi ?",
-          "description": "27 comptes pour restaurants sont ajoutés, tous les comptes système déjà liés."
-        },
-        "empty": {
-          "title": "Construire votre propre plan ?",
-          "description": "Seuls les 5 comptes principaux sont ajoutés. Vous ajoutez le reste et liez les comptes système avant que les écritures automatiques fonctionnent."
-        }
-      }
-    },
-    "preview": {
-      "assets": {
-        "title": "1 Actifs",
-        "accounts": "Caisse, banque, stock, marchandises en transit"
-      },
-      "liabilities": {
-        "title": "2 Passifs",
-        "accounts": "Fournisseurs, TVA à payer"
-      },
-      "equity": {
-        "title": "3 Capitaux propres",
-        "accounts": "Capital, report à nouveau, soldes d'ouverture"
-      },
-      "revenue": {
-        "title": "4 Produits",
-        "accounts": "Ventes"
-      },
-      "expenses": {
-        "title": "5 Charges",
-        "accounts": "Coût des ventes, pertes, écarts de stock, salaires, loyer"
-      }
-    },
     "year": {
       "title": "Exercice",
       "startMonth": "L'exercice commence en",
@@ -128,7 +85,13 @@
       "lockDescription": "L'enregistrement crée les 12 mois de cet exercice.",
       "save": "Enregistrer l'exercice",
       "done": "Exercice enregistré — vous pouvez saisir des écritures.",
-      "noPermission": "Demandez à une personne autorisée à configurer la comptabilité."
+      "noPermission": "Demandez à une personne autorisée à configurer la comptabilité.",
+      "hint": "Choisissez le mois de début de l'exercice.",
+      "action": "Paramètres comptables"
+    },
+    "book": {
+      "title": "Livre du siège",
+      "hint": "Choisissez comment son plan comptable démarre."
     }
   },
   "settings": {
@@ -144,78 +107,241 @@
     "graceValue_one": "{{count}} mois",
     "graceValue_other": "{{count}} mois",
     "graceHint": "Après la fin du mois, puis verrouillé définitivement.",
-    "saved": "Réglages comptables enregistrés."
+    "saved": "Réglages comptables enregistrés.",
+    "title": "Paramètres comptables",
+    "description": "L'exercice, les approbations et la destination de certaines écritures.",
+    "readOnly": "Seule une personne autorisée à modifier les paramètres comptables de tout le restaurant peut les changer.",
+    "startMonthHint": "Définitif une fois enregistré : les 12 périodes de l'exercice sont créées.",
+    "pickMonth": "Choisir un mois",
+    "yes": "Oui",
+    "no": "Non",
+    "payroll": {
+      "title": "Les charges de personnel vont dans",
+      "branch": "Le livre de la succursale de chaque employé",
+      "mother": "Le livre du siège",
+      "hint": {
+        "branch": "Chaque succursale supporte les salaires de son propre personnel.",
+        "mother": "Tous les salaires sont enregistrés au siège."
+      }
+    },
+    "protect": {
+      "title": "Protéger les comptes courants",
+      "on": "Les écritures manuelles ne peuvent pas utiliser les comptes courants du siège et des succursales (les écritures d'ouverture le peuvent).",
+      "off": "Les écritures manuelles peuvent utiliser les comptes courants du siège et des succursales."
+    },
+    "save": "Enregistrer les paramètres",
+    "confirmStart": {
+      "title": "Commencer l'exercice en {{month}} ?",
+      "description": "Les 12 périodes de l'exercice seront créées.",
+      "action": "Enregistrer"
+    }
   },
   "mappings": {
     "title": "Comptes système",
-    "description": "Où sont passées les écritures automatiques (stock, coût des ventes, pertes…). Les changements valent pour les prochaines écritures.",
+    "description": "Où vont les écritures automatiques de chaque livre (ventes, stock, paie…).",
     "unmappedCount_one": "{{count}} non lié",
     "unmappedCount_other": "{{count}} non liés",
-    "allMapped": "Tous liés",
     "notMapped": "Non lié",
-    "defaultAccount": "Compte",
     "pickAccount": "Choisir un compte",
-    "branchOverrides": "Comptes par succursale",
-    "unknownBranch": "Succursale inconnue",
-    "removeOverride": "Retirer le compte de {{branch}}",
-    "overrideRemoved": "{{branch}} utilise de nouveau le compte principal.",
-    "pickBranch": "Succursale",
-    "overrideSaved": "{{branch}} a maintenant son propre compte.",
-    "addOverride": "Autre compte pour une succursale",
     "saved": "{{key}} : {{account}}.",
     "keys": {
-      "inventory": {
-        "title": "Stock",
-        "description": "La valeur du stock que vous détenez."
-      },
       "inventory_in_transit": {
         "title": "Marchandises en transit",
-        "description": "Stock en route entre entrepôts."
+        "description": "Stock entre succursales pendant un transfert."
       },
       "accounts_payable": {
         "title": "Fournisseurs",
-        "description": "Ce que vous devez aux fournisseurs pour les livraisons."
-      },
-      "cogs": {
-        "title": "Coût des ventes",
-        "description": "Le coût de ce qui a été utilisé ou vendu."
+        "description": "Ce que nous devons aux fournisseurs. Le compte de chaque fournisseur se trouve en dessous."
       },
       "waste_expense": {
         "title": "Pertes",
-        "description": "Le coût du stock jeté."
+        "description": "Stock sorti car endommagé."
       },
       "inventory_adjustment": {
         "title": "Écarts de stock",
-        "description": "Gains et pertes constatés aux inventaires et corrections."
+        "description": "Excédents et manquants constatés à l'inventaire."
       },
       "opening_balances": {
         "title": "Soldes d'ouverture",
-        "description": "La contrepartie des soldes de départ."
+        "description": "La contrepartie du stock et des soldes d'ouverture."
       },
       "retained_earnings": {
         "title": "Report à nouveau",
-        "description": "Le résultat reporté sur le nouvel exercice."
+        "description": "Bénéfices des exercices clôturés."
       },
       "salaries_expense": {
         "title": "Salaires",
-        "description": "Coût mensuel de la paie : brut plus la part patronale de sécurité sociale."
+        "description": "Salaires bruts plus la part patronale des charges sociales."
       },
       "social_security_payable": {
-        "title": "Sécurité sociale à payer",
-        "description": "Parts salariale et patronale dues à la caisse."
+        "title": "Charges sociales à payer",
+        "description": "Parts salariales et patronales dues."
       },
       "salaries_payable": {
         "title": "Salaires à payer",
-        "description": "Net dû aux employés après validation."
+        "description": "Salaires nets non encore versés."
       },
       "employee_advances": {
         "title": "Avances au personnel",
-        "description": "Sommes avancées aux employés et pas encore remboursées."
+        "description": "Avances versées et encore dues."
       },
       "fx_gain_loss": {
         "title": "Écarts de change",
-        "description": "Écarts réels entre devises, p. ex. un transfert entre succursales dans deux devises."
+        "description": "Gains et pertes liés au change de devises."
+      },
+      "cash_drawer": {
+        "title": "Tiroir-caisse",
+        "description": "Espèces encaissées à la caisse."
+      },
+      "cash_main": {
+        "title": "Caisse principale",
+        "description": "Où les tiroirs sont vidés."
+      },
+      "card_clearing": {
+        "title": "Encaissements par carte",
+        "description": "Paiements par carte jusqu'au règlement par la banque."
+      },
+      "wallet_clearing": {
+        "title": "Encaissements par portefeuille",
+        "description": "Paiements par portefeuille électronique jusqu'à leur réception."
+      },
+      "delivery_app_clearing": {
+        "title": "Encaissements des applis de livraison",
+        "description": "Ce que les sociétés de livraison ont encaissé pour nous."
+      },
+      "accounts_receivable": {
+        "title": "Créances clients",
+        "description": "Ce que doivent les clients."
+      },
+      "inventory_food": {
+        "title": "Stock alimentaire",
+        "description": "Valeur des denrées dans les entrepôts."
+      },
+      "inventory_beverage": {
+        "title": "Stock de boissons",
+        "description": "Valeur des boissons dans les entrepôts."
+      },
+      "inventory_packaging": {
+        "title": "Stock d'emballages",
+        "description": "Valeur des emballages dans les entrepôts."
+      },
+      "input_vat": {
+        "title": "TVA déductible",
+        "description": "Taxe payée sur les achats."
+      },
+      "vat_payable": {
+        "title": "TVA collectée à payer",
+        "description": "Taxe perçue sur les ventes, due à l'administration fiscale."
+      },
+      "tips_payable": {
+        "title": "Pourboires à payer",
+        "description": "Pourboires dus au personnel."
+      },
+      "gift_cards": {
+        "title": "Cartes cadeaux",
+        "description": "Valeur des cartes cadeaux non encore utilisées."
+      },
+      "customer_deposits": {
+        "title": "Acomptes clients",
+        "description": "Sommes versées d'avance par les clients."
+      },
+      "head_office_current": {
+        "title": "Compte courant siège",
+        "description": "Ce que cette succursale doit au siège, ou ce qu'il lui doit."
+      },
+      "current_year_profit": {
+        "title": "Résultat de l'exercice",
+        "description": "Le résultat de cette année."
+      },
+      "sales_food_dine_in": {
+        "title": "Ventes de nourriture — sur place",
+        "description": ""
+      },
+      "sales_food_takeaway": {
+        "title": "Ventes de nourriture — à emporter",
+        "description": ""
+      },
+      "sales_food_delivery": {
+        "title": "Ventes de nourriture — livraison",
+        "description": ""
+      },
+      "sales_beverage_dine_in": {
+        "title": "Ventes de boissons — sur place",
+        "description": ""
+      },
+      "sales_beverage_takeaway_delivery": {
+        "title": "Ventes de boissons — à emporter et livraison",
+        "description": ""
+      },
+      "service_charge": {
+        "title": "Frais de service",
+        "description": ""
+      },
+      "delivery_fee_income": {
+        "title": "Produits des frais de livraison",
+        "description": "Frais de livraison facturés aux clients."
+      },
+      "discount_promotions": {
+        "title": "Remises promotionnelles",
+        "description": ""
+      },
+      "discount_staff": {
+        "title": "Remises au personnel",
+        "description": ""
+      },
+      "discount_hospitality": {
+        "title": "Offerts",
+        "description": "Repas offerts aux clients."
+      },
+      "returns_after_shift": {
+        "title": "Retours après le service",
+        "description": "Ventes retournées après la clôture du service."
+      },
+      "cash_over": {
+        "title": "Excédent de caisse",
+        "description": "Plus d'espèces dans le tiroir que prévu."
+      },
+      "cash_short": {
+        "title": "Manque de caisse",
+        "description": "Moins d'espèces dans le tiroir que prévu."
+      },
+      "cogs_food": {
+        "title": "Coût des denrées",
+        "description": "Denrées utilisées dans ce qui a été vendu."
+      },
+      "cogs_beverage": {
+        "title": "Coût des boissons",
+        "description": "Boissons utilisées dans ce qui a été vendu."
+      },
+      "cogs_packaging": {
+        "title": "Coût des emballages",
+        "description": "Emballages utilisés dans ce qui a été vendu."
+      },
+      "staff_meals": {
+        "title": "Repas du personnel",
+        "description": ""
+      },
+      "delivery_commission": {
+        "title": "Commission de livraison",
+        "description": "Ce que les sociétés de livraison nous facturent."
+      },
+      "card_commission": {
+        "title": "Commission sur cartes",
+        "description": "Ce que la banque facture sur les paiements par carte."
       }
+    },
+    "locked": "Ces comptes sont fixes pour ce livre",
+    "lockedHint": "Un plan {{mode}} est fourni avec ses comptes système déjà affectés. Seul un plan « à partir de zéro » les affecte manuellement.",
+    "noPermission": "Seule une personne autorisée à configurer les comptes système peut les modifier.",
+    "groups": {
+      "cash": "Caisse et encaissements",
+      "assets": "Créances, stock et taxes",
+      "liabilities": "Dettes et comptes courants",
+      "equity": "Capitaux propres",
+      "sales": "Ventes et frais",
+      "discounts": "Remises et retours",
+      "cashDifferences": "Écarts de caisse",
+      "costs": "Coûts et charges"
     }
   },
   "periods": {
@@ -229,7 +355,7 @@
     "notConfigured": {
       "title": "L'exercice n'est pas configuré",
       "description": "Choisissez le mois de début avant de saisir des écritures.",
-      "action": "Configurer"
+      "action": "Paramètres comptables"
     },
     "year": "Exercice {{year}}",
     "previousYear": "Exercice précédent",
@@ -581,5 +707,82 @@
     },
     "autoOn_one": "Récupérés automatiquement toutes les {{count}} h depuis {{provider}}",
     "autoOn_other": "Récupérés automatiquement toutes les {{count}} h depuis {{provider}}"
+  },
+  "books": {
+    "title": "Livres comptables",
+    "description": "Un livre pour le siège et un pour chaque succursale, chacun avec son propre plan comptable et ses écritures.",
+    "empty": "Aucune succursale pour laquelle tenir des livres",
+    "motherFirst": "Commencez par le livre du siège",
+    "motherFirstHint": "Les livres des succursales s'ouvrent ensuite. Son mode devient le mode par défaut des succursales.",
+    "mother": "Siège",
+    "motherName": "{{name}} (siège)",
+    "linked": "Lié au siège",
+    "accountsCount_one": "1 compte",
+    "accountsCount_other": "{{count}} comptes",
+    "ready": "Prêt à comptabiliser",
+    "notReady_one": "1 compte système n'est pas affecté",
+    "notReady_other": "{{count}} comptes système ne sont pas affectés",
+    "notReadyHint": "Les écritures automatiques de ce livre sont suspendues jusqu'à ce que tous les comptes système soient affectés.",
+    "cashMode": "Comptes de caisse",
+    "cashModeHint": "Un compte de caisse pour la succursale, ou un par tiroir-caisse.",
+    "cashModes": {
+      "per_branch": "Un pour la succursale",
+      "per_drawer": "Un par tiroir"
+    },
+    "cashModeSaved": "{{name}} : comptes de caisse enregistrés.",
+    "openChart": "Plan comptable",
+    "openMappings": "Comptes système",
+    "notOpenMother": "Pas encore ouvert. Ouvrez-le pour commencer les comptes.",
+    "waitsForMother": "S'ouvre après le livre du siège.",
+    "mustOpen": "Pas encore ouvert. Il doit être ouvert avant toute opération dans cette succursale.",
+    "opensItself": "Pas encore ouvert. Il s'ouvre de lui-même avec la première écriture automatique ({{mode}}), ou ouvrez-le maintenant.",
+    "open": "Ouvrir le plan",
+    "noPermission": "Seule une personne autorisée à choisir le mode du plan peut l'ouvrir.",
+    "opened": "{{name}} : livre ouvert.",
+    "openTitle": "Ouvrir le plan — {{name}}",
+    "openMotherDescription": "Le plan comptable du siège. Les livres des succursales s'ouvrent ensuite.",
+    "openBranchDescription": "Le plan et les écritures de cette succursale sont tenus séparément de ceux du siège.",
+    "source": "Partir de",
+    "copy": "Une copie liée du siège",
+    "copyHint": "Les comptes ajoutés, renommés ou supprimés au siège changent aussi ici.",
+    "own": "Son propre plan",
+    "ownHint": "Créé et modifié pour cette succursale uniquement.",
+    "mode": "Mode du plan",
+    "modes": {
+      "auto": "Automatique",
+      "semi": "Semi-automatique",
+      "scratch": "À partir de zéro"
+    },
+    "modeHint": {
+      "auto": "Un plan complet prêt à l'emploi. Rien ne peut être ajouté ni modifié.",
+      "semi": "Un plan complet prêt à l'emploi. Vous pouvez ajouter, renommer et supprimer des comptes (sauf les comptes système).",
+      "scratch": "Seulement les classes principales, avec les numéros de votre choix. Vous créez les comptes et affectez vous-même les comptes système."
+    },
+    "likeMother": "(comme le siège)",
+    "rootCodes": "Numéros des classes principales",
+    "rootCodesHint": "De 1 à 6 chiffres chacun, ne commençant pas par 0, tous différents.",
+    "rootTypes": {
+      "1": "Actif",
+      "2": "Passif",
+      "3": "Capitaux propres",
+      "4": "Produits",
+      "5": "Coût des ventes",
+      "6": "Charges d'exploitation",
+      "9": "Autres"
+    },
+    "copyNote": "Il reprend le mode du siège : {{mode}}.",
+    "once": "Le mode est choisi une seule fois et ne peut pas être modifié.",
+    "errors": {
+      "modeRequired": "Choisissez le mode du plan.",
+      "root": {
+        "format": "De 1 à 6 chiffres, ne commençant pas par 0.",
+        "duplicate": "Déjà utilisé pour une autre classe."
+      }
+    },
+    "current": "Livre :",
+    "picker": "Livre",
+    "noOpenBook": "Aucun livre ouvert",
+    "noOpenBookHint": "Ouvrez d'abord le livre du siège.",
+    "goToBooks": "Livres comptables"
   }
 }

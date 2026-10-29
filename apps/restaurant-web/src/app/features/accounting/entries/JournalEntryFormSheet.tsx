@@ -113,10 +113,17 @@ import {
  */
 export function JournalEntryFormSheet({
   entry,
+  bookId,
   onOpenChange,
   onSaved,
 }: {
   entry?: JournalEntry;
+
+  /*
+   * A new entry goes to the book on screen;
+   * all its lines from that book (§7.4).
+   */
+  bookId?: string | null;
   onOpenChange: (open: boolean) => void;
   onSaved?: (entry: JournalEntry) => void;
 }) {
@@ -143,7 +150,7 @@ export function JournalEntryFormSheet({
     useBranchContext();
 
   const accounts =
-    usePostableAccounts();
+    usePostableAccounts(true, entry?.bookId ?? bookId);
 
   const save =
     useSaveEntry(entry?.id);

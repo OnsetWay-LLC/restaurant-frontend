@@ -162,8 +162,8 @@
       "description": "Gestiona la contabilidad y aprueba asientos y periodos."
     },
     "ACCOUNTANT": {
-      "name": "Contador",
-      "description": "Registra asientos y sigue las cuentas."
+      "name": "Contador de sucursal",
+      "description": "Lleva el libro de una sucursal."
     },
     "AUDITOR": {
       "name": "Auditor",
@@ -208,6 +208,14 @@
     "EMPLOYEE": {
       "name": "Empleado",
       "description": "Solo autoservicio: fichaje, solicitudes y recibos de nómina."
+    },
+    "CFO": {
+      "name": "Director financiero (CFO)",
+      "description": "Todos los libros: lee y escribe, elige modos del plan contable, gestiona contadores."
+    },
+    "HQ_ACCOUNTANT": {
+      "name": "Contador de la sede",
+      "description": "Escribe en el libro de la sede y lee los de las sucursales."
     }
   },
   "clone": {

@@ -162,8 +162,8 @@
       "description": "Verwaltet die Buchhaltung und gibt Buchungen und Perioden frei."
     },
     "ACCOUNTANT": {
-      "name": "Buchhalter",
-      "description": "Erfasst Buchungen und betreut die Konten."
+      "name": "Filialbuchhalter",
+      "description": "Führt das Buch einer Filiale."
     },
     "AUDITOR": {
       "name": "Prüfer",
@@ -208,6 +208,14 @@
     "EMPLOYEE": {
       "name": "Mitarbeiter",
       "description": "Nur Self-Service: Stempeln, Anträge und Lohnzettel."
+    },
+    "CFO": {
+      "name": "Finanzleiter (CFO)",
+      "description": "Alle Bücher lesen und schreiben, Kontenplan-Modi wählen, Buchhalter verwalten."
+    },
+    "HQ_ACCOUNTANT": {
+      "name": "Buchhalter der Zentrale",
+      "description": "Schreibt im Buch der Zentrale, liest die Filialbücher."
     }
   },
   "clone": {

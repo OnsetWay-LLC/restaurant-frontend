@@ -1,10 +1,5 @@
 import {
-  useEffect,
-} from "react";
-
-import {
   FolderTree,
-  Info,
 } from "lucide-react";
 
 import {
@@ -22,7 +17,6 @@ import {
 
 import {
   FormField,
-  InfoBanner,
   Input,
   Switch,
   toast,
@@ -60,7 +54,6 @@ import {
 
 const accountFormSchema = z.object({
   name: z.string().trim().min(1, "accounts.form.errors.nameRequired").max(200, "accounts.form.errors.tooLong"),
-  code: z.string().trim().regex(/^\d*$/, "accounts.form.errors.codeDigits"),
   isActive: z.boolean(),
 });
 
@@ -132,17 +125,12 @@ export function AccountFormSheet({
       defaultValues: {
         name:
           account?.name ?? "",
-        code: "",
         isActive:
           account?.isActive ?? true,
       },
       fieldCodes: {
-        ACCOUNT_CODE_DUPLICATE:
-          "code",
-        ACCOUNT_CODE_OUT_OF_RANGE:
-          "code",
         ACCOUNT_CODE_RANGE_EXHAUSTED:
-          "code",
+          "name",
         SYSTEM_ACCOUNT_LOCKED:
           "isActive",
         ACCOUNT_IS_MAPPED:
@@ -153,24 +141,6 @@ export function AccountFormSheet({
           "isActive",
       },
     });
-
-  /*
-   * The suggested code arrives after the
-   * form opens: fill it unless typed over.
-   */
-  useEffect(() => {
-    if (
-      nextCode.data &&
-      !form.getFieldState("code")
-        .isDirty
-    ) {
-      form.setValue(
-        "code",
-        nextCode.data,
-      );
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nextCode.data]);
 
   const {
     errors,
@@ -235,11 +205,6 @@ export function AccountFormSheet({
             parent_account_id:
               parent.id,
             name: form_.name.trim(),
-            code:
-              form_.code.trim() ||
-              undefined,
-            account_type:
-              parent.type,
           });
 
         toast.success(
@@ -303,17 +268,6 @@ export function AccountFormSheet({
         </div>
       )}
 
-      {!account &&
-        parent?.isPostable && (
-          <InfoBanner
-            tone="info"
-            icon={<Info />}
-            title={t("accounts.form.becomesGroup", {
-              name: parent.name,
-            })}
-          />
-        )}
-
       <FormField
         id="account-name"
         label={t("accounts.fields.name")}
@@ -339,33 +293,14 @@ export function AccountFormSheet({
         <FormField
           id="account-code"
           label={t("accounts.fields.code")}
-          description={t(
-            "accounts.form.codeHint",
-            {
-              prefix:
-                parent?.code ?? "",
-            },
-          )}
-          error={fieldErrorText(
-            errors.code,
-            t,
-          )}
+          description={t("accounts.form.codeAuto")}
         >
           <Input
             id="account-code"
-            inputMode="numeric"
             dir="ltr"
-            autoComplete="off"
+            readOnly
             className="font-mono"
-            placeholder={
-              nextCode.isPending
-                ? "…"
-                : undefined
-            }
-            isInvalid={Boolean(
-              errors.code,
-            )}
-            {...form.register("code")}
+            value={nextCode.data ?? "…"}
           />
         </FormField>
       )}

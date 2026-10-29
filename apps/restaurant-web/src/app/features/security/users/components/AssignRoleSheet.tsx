@@ -184,6 +184,13 @@ export function AssignRoleSheet({
           "roleId",
         ROLE_NOT_FOUND:
           "roleId",
+        // Accounting v4.0 §2
+        CFO_ASSIGNED_BY_OWNER:
+          "roleId",
+        ACCOUNTANTS_MANAGED_BY_CFO:
+          "roleId",
+        ACCOUNTING_ROLE_SCOPE_INVALID:
+          "branchIds",
       },
     });
 

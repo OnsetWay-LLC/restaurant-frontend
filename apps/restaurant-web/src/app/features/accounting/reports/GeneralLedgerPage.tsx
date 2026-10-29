@@ -64,6 +64,14 @@ import {
   FxLineNote,
 } from "../fx/fx-ui";
 
+import {
+  BookPicker,
+} from "../components/book-picker";
+
+import {
+  useBookParam,
+} from "../components/use-book-param";
+
 /*
  * ==========================================
  * GENERAL LEDGER — /accounting/general-ledger
@@ -121,8 +129,16 @@ export function GeneralLedgerPage() {
   } =
     useBranchContext();
 
+  const {
+    book,
+    bookId,
+    openBooks,
+    setBook,
+  } =
+    useBookParam();
+
   const tree =
-    useAccountTree();
+    useAccountTree(bookId, Boolean(bookId));
 
   const accountId =
     list.filters.account ?? "";
@@ -168,6 +184,13 @@ export function GeneralLedgerPage() {
         description={t(
           "ledger.description",
         )}
+      />
+
+      <BookPicker
+        id="ledger-book"
+        books={openBooks}
+        value={book}
+        onChange={setBook}
       />
 
       <div className="grid gap-3 rounded-card border border-border bg-surface p-4 shadow-xs sm:grid-cols-2 xl:grid-cols-4 dark:shadow-none">

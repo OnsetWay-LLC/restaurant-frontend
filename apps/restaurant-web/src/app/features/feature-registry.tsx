@@ -64,6 +64,8 @@ import {
   Bike,
   MapPinned,
   Store,
+  Library,
+  Settings2,
 } from "lucide-react";
 
 import {
@@ -329,6 +331,14 @@ import {
 import {
   ChartOfAccountsPage,
 } from "./accounting/accounts/ChartOfAccountsPage";
+
+import {
+  BooksPage,
+} from "./accounting/books/BooksPage";
+
+import {
+  AccountingSettingsPage,
+} from "./accounting/settings/AccountingSettingsPage";
 
 import {
   JournalEntriesPage,
@@ -1227,7 +1237,6 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "journal-entries",
     section: "accounting",
-    tenantOnly: true,
     path: "accounting/journal-entries",
     labelKey: "navigation.journalEntries",
     descriptionKey: "features.journalEntries",
@@ -1238,7 +1247,6 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "journal-entry",
     section: "accounting",
-    tenantOnly: true,
     path: "accounting/journal-entries/:entryId",
     labelKey: "navigation.journalEntry",
     icon: BookOpenText,
@@ -1248,9 +1256,18 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     element: <JournalEntryDetailPage />,
   },
   {
+    key: "accounting-books",
+    section: "accounting",
+    path: "accounting/books",
+    labelKey: "navigation.accountingBooks",
+    descriptionKey: "features.accountingBooks",
+    icon: Library,
+    permission: ACC.chartView,
+    element: <BooksPage />,
+  },
+  {
     key: "chart-of-accounts",
     section: "accounting",
-    tenantOnly: true,
     path: "accounting/accounts",
     labelKey: "navigation.chartOfAccounts",
     descriptionKey: "features.chartOfAccounts",
@@ -1261,7 +1278,6 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "general-ledger",
     section: "accounting",
-    tenantOnly: true,
     path: "accounting/general-ledger",
     labelKey: "navigation.generalLedger",
     descriptionKey: "features.generalLedger",
@@ -1272,7 +1288,6 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "trial-balance",
     section: "accounting",
-    tenantOnly: true,
     path: "accounting/trial-balance",
     labelKey: "navigation.trialBalance",
     descriptionKey: "features.trialBalance",
@@ -1443,7 +1458,6 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   {
     key: "fiscal-periods",
     section: "accounting",
-    tenantOnly: true,
     path: "accounting/periods",
     labelKey: "navigation.fiscalPeriods",
     descriptionKey: "features.fiscalPeriods",
@@ -1452,14 +1466,24 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     element: <FiscalPeriodsPage />,
   },
   {
-    key: "account-mappings",
+    key: "accounting-settings",
     section: "accounting",
     tenantOnly: true,
+    path: "accounting/settings",
+    labelKey: "navigation.accountingSettings",
+    descriptionKey: "features.accountingSettings",
+    icon: Settings2,
+    permission: ACC.periodView,
+    element: <AccountingSettingsPage />,
+  },
+  {
+    key: "account-mappings",
+    section: "accounting",
     path: "accounting/mappings",
     labelKey: "navigation.accountMappings",
     descriptionKey: "features.accountMappings",
     icon: Link2,
-    permission: ACC.mappingConfigure,
+    permission: ACC.chartView,
     element: <AccountMappingsPage />,
   },
 

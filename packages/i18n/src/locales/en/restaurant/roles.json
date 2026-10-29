@@ -162,8 +162,8 @@
       "description": "Manages accounting and approves entries and periods."
     },
     "ACCOUNTANT": {
-      "name": "Accountant",
-      "description": "Records journal entries and follows the accounts."
+      "name": "Branch accountant",
+      "description": "Keeps one branch's book."
     },
     "AUDITOR": {
       "name": "Auditor",
@@ -208,6 +208,14 @@
     "EMPLOYEE": {
       "name": "Employee",
       "description": "Self-service only: clock in, requests and payslips."
+    },
+    "CFO": {
+      "name": "Finance manager (CFO)",
+      "description": "Every book: reads and writes, chooses chart modes, manages accountants."
+    },
+    "HQ_ACCOUNTANT": {
+      "name": "Head office accountant",
+      "description": "Writes in the head office book, reads branch books."
     }
   },
   "clone": {
