@@ -344,7 +344,9 @@
       "received": "Recebido",
       "invoiced": "Faturado",
       "closed": "Encerrado",
-      "superseded": "Substituído"
+      "superseded": "Substituído",
+      "posted": "Lançado",
+      "reversed": "Estornado"
     },
     "events": {
       "created": "Criado",
@@ -437,7 +439,8 @@
       "tooManySuppliers": "Até 30 fornecedores.",
       "duplicateLine": "O mesmo item e unidade aparecem duas vezes. Una-os.",
       "tooLong": "Muito longo."
-    }
+    },
+    "reasonHintLong": "De 5 a 500 caracteres."
   },
   "requests": {
     "title": "Requisições de compra",
@@ -550,7 +553,8 @@
     "cancelTitle": "Cancelar {{number}}?",
     "cancelDescription": "Um pedido com recebimentos não pode ser cancelado; encerre-o.",
     "closeTitle": "Encerrar {{number}}?",
-    "closeDescription": "Aceita que o restante não chegará."
+    "closeDescription": "Aceita que o restante não chegará.",
+    "receive": "Receber mercadoria"
   },
   "public": {
     "title": "Solicitação de cotação {{number}}",
@@ -567,5 +571,81 @@
     "invalid": "Este link não é válido",
     "failed": "Esta página não pode ser aberta agora",
     "askRestaurant": "Peça um novo link ao restaurante."
+  },
+  "receipts": {
+    "title": "Recebimentos de mercadoria",
+    "description": "O que chegou, o que foi aceito e o que foi recusado. O estoque aceito entra no armazém ao lançar.",
+    "fromOrder": "Receber de um pedido",
+    "fromOrderHint": "Um rascunho é criado com o que resta do pedido. Confira antes de lançar.",
+    "withoutOrder": "Receber sem pedido",
+    "startReceipt": "Iniciar recebimento",
+    "pickOrder": "Escolha um pedido",
+    "noOrders": "Nenhum pedido aguardando recebimento",
+    "search": "Buscar por número, guia de remessa ou fornecedor",
+    "empty": "Nenhum recebimento",
+    "emptyHint": "Receba a mercadoria de um pedido quando ela chegar.",
+    "formDescription": "Salvo como rascunho. O estoque só se move após o lançamento.",
+    "editTitle": "Editar {{number}}",
+    "saved": "Recebimento {{number}} salvo.",
+    "order": "Pedido",
+    "date": "Data do recebimento",
+    "deliveryNote": "Guia de remessa",
+    "quality": "Qualidade",
+    "unitCost": "Custo unitário antes dos impostos",
+    "accepted": "Aceito",
+    "rejected": "Recusado",
+    "batch": "Lote",
+    "expiry": "Data de validade",
+    "location": "Prateleira",
+    "defaultLocation": "Prateleira padrão",
+    "rejectReason": "Motivo da recusa",
+    "pickReason": "Escolha um motivo",
+    "rejectNote": "Detalhes",
+    "arrived": "Chegou: {{qty}}",
+    "post": "Lançar recebimento",
+    "posted": "Recebimento {{number}} lançado. O estoque entrou no armazém.",
+    "reverse": "Estornar",
+    "reversed": "Recebimento {{number}} estornado.",
+    "reversedTitle": "Estornado",
+    "reverseTitle": "Estornar {{number}}?",
+    "reverseDescription": "O estoque e o lançamento contábil são desfeitos. Não é possível se já foi faturado ou devolvido.",
+    "cancelled": "Recebimento {{number}} cancelado.",
+    "cancelTitle": "Cancelar {{number}}?",
+    "cancelDescription": "O rascunho não será usado. Nenhum estoque foi movido.",
+    "inspect": "Controle de qualidade",
+    "inspectTitle": "Controle de qualidade de {{number}}",
+    "inspectDescription": "Mova a quantidade entre aceito e recusado. O que chegou em cada linha não muda.",
+    "saveInspection": "Salvar controle",
+    "inspected": "Controle de qualidade salvo.",
+    "qcNeeded": "Este recebimento precisa de controle de qualidade",
+    "qcNeededHint": "Não pode ser lançado até ser verificado (configurações de compras). Editar as linhas reinicia o controle.",
+    "overTitle": "Mais do que o pedido permite",
+    "overHint": "A quantidade está acima do limite de recebimento excedente. Aprovar permite lançar. Editar as linhas cancela a aprovação.",
+    "overAsk": "Peça a alguém autorizado que aprove recebimentos excedentes.",
+    "approveOver": "Aprovar excedente",
+    "overApproved": "Excedente aprovado. Você já pode lançar.",
+    "overReason": "Excedente aprovado porque",
+    "qc": {
+      "not_required": "Sem necessidade de controle",
+      "pending": "Controle necessário",
+      "passed": "Aprovado",
+      "partial": "Parcialmente aceito",
+      "rejected": "Recusado"
+    },
+    "rejectReasons": {
+      "damaged": "Danificado",
+      "expired": "Vencido ou validade curta",
+      "wrong_item": "Item errado",
+      "quality": "Fora da especificação de qualidade",
+      "temperature": "Violação de temperatura",
+      "packaging": "Defeito na embalagem",
+      "other": "Outro"
+    },
+    "errors": {
+      "cost": "Informe um custo unitário de 0 ou mais (até 4 casas decimais).",
+      "qty": "Informe quantidades de 0 ou mais (até 4 casas decimais).",
+      "qtyEmpty": "Uma linha precisa de quantidade aceita ou recusada.",
+      "reason": "Escolha o motivo da recusa."
+    }
   }
 }

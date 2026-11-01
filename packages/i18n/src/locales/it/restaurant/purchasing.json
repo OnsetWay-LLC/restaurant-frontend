@@ -344,7 +344,9 @@
       "received": "Ricevuto",
       "invoiced": "Fatturato",
       "closed": "Chiuso",
-      "superseded": "Sostituito"
+      "superseded": "Sostituito",
+      "posted": "Registrato",
+      "reversed": "Stornato"
     },
     "events": {
       "created": "Creato",
@@ -437,7 +439,8 @@
       "tooManySuppliers": "Fino a 30 fornitori.",
       "duplicateLine": "Lo stesso articolo e la stessa unità compaiono due volte. Uniscili.",
       "tooLong": "Troppo lungo."
-    }
+    },
+    "reasonHintLong": "Da 5 a 500 caratteri."
   },
   "requests": {
     "title": "Richieste d'acquisto",
@@ -550,7 +553,8 @@
     "cancelTitle": "Annullare {{number}}?",
     "cancelDescription": "Un ordine con ricezioni non può essere annullato; chiudilo.",
     "closeTitle": "Chiudere {{number}}?",
-    "closeDescription": "Si accetta che il resto non arriverà."
+    "closeDescription": "Si accetta che il resto non arriverà.",
+    "receive": "Ricevi merce"
   },
   "public": {
     "title": "Richiesta di preventivo {{number}}",
@@ -567,5 +571,81 @@
     "invalid": "Questo link non è valido",
     "failed": "Questa pagina non può essere aperta ora",
     "askRestaurant": "Chiedi al ristorante un nuovo link."
+  },
+  "receipts": {
+    "title": "Ricevimenti merce",
+    "description": "Cosa è arrivato, cosa è stato accettato e cosa rifiutato. La merce accettata entra in magazzino alla registrazione.",
+    "fromOrder": "Ricevi da un ordine",
+    "fromOrderHint": "Viene creata una bozza con il residuo dell'ordine. Controllala prima di registrare.",
+    "withoutOrder": "Ricevi senza ordine",
+    "startReceipt": "Avvia ricevimento",
+    "pickOrder": "Scegli un ordine",
+    "noOrders": "Nessun ordine in attesa di ricevimento",
+    "search": "Cerca per numero, bolla o fornitore",
+    "empty": "Nessun ricevimento merce",
+    "emptyHint": "Ricevi la merce da un ordine quando arriva.",
+    "formDescription": "Salvato come bozza. Le scorte non si muovono finché non registri.",
+    "editTitle": "Modifica {{number}}",
+    "saved": "Ricevimento {{number}} salvato.",
+    "order": "Ordine",
+    "date": "Data di ricevimento",
+    "deliveryNote": "Bolla di consegna",
+    "quality": "Qualità",
+    "unitCost": "Costo unitario al netto delle tasse",
+    "accepted": "Accettata",
+    "rejected": "Rifiutata",
+    "batch": "Lotto",
+    "expiry": "Data di scadenza",
+    "location": "Scaffale",
+    "defaultLocation": "Scaffale predefinito",
+    "rejectReason": "Motivo del rifiuto",
+    "pickReason": "Scegli un motivo",
+    "rejectNote": "Dettagli",
+    "arrived": "Arrivata: {{qty}}",
+    "post": "Registra ricevimento",
+    "posted": "Ricevimento {{number}} registrato. Le scorte sono entrate in magazzino.",
+    "reverse": "Storna",
+    "reversed": "Ricevimento {{number}} stornato.",
+    "reversedTitle": "Stornato",
+    "reverseTitle": "Stornare {{number}}?",
+    "reverseDescription": "Scorte e scrittura contabile vengono annullate. Non possibile se già fatturato o reso.",
+    "cancelled": "Ricevimento {{number}} annullato.",
+    "cancelTitle": "Annullare {{number}}?",
+    "cancelDescription": "La bozza non verrà usata. Nessuna scorta spostata.",
+    "inspect": "Controllo qualità",
+    "inspectTitle": "Controllo qualità di {{number}}",
+    "inspectDescription": "Sposta la quantità tra accettata e rifiutata. Quanto è arrivato su ogni riga resta invariato.",
+    "saveInspection": "Salva il controllo",
+    "inspected": "Controllo qualità salvato.",
+    "qcNeeded": "Questo ricevimento richiede un controllo qualità",
+    "qcNeededHint": "Non può essere registrato finché non è controllato (impostazioni acquisti). Modificare le righe riavvia il controllo.",
+    "overTitle": "Più di quanto consente l'ordine",
+    "overHint": "La quantità supera il limite di eccedenza. Con l'approvazione si può registrare. Modificare le righe annulla l'approvazione.",
+    "overAsk": "Chiedi a chi è autorizzato ad approvare le eccedenze.",
+    "approveOver": "Approva eccedenza",
+    "overApproved": "Eccedenza approvata. Ora puoi registrare.",
+    "overReason": "Eccedenza approvata perché",
+    "qc": {
+      "not_required": "Nessun controllo necessario",
+      "pending": "Controllo necessario",
+      "passed": "Superato",
+      "partial": "Accettato in parte",
+      "rejected": "Rifiutato"
+    },
+    "rejectReasons": {
+      "damaged": "Danneggiato",
+      "expired": "Scaduto o scadenza troppo vicina",
+      "wrong_item": "Articolo sbagliato",
+      "quality": "Non conforme alle specifiche di qualità",
+      "temperature": "Violazione della temperatura",
+      "packaging": "Difetto di imballaggio",
+      "other": "Altro"
+    },
+    "errors": {
+      "cost": "Inserisci un costo unitario di 0 o più (fino a 4 decimali).",
+      "qty": "Inserisci quantità di 0 o più (fino a 4 decimali).",
+      "qtyEmpty": "Una riga richiede una quantità accettata o rifiutata.",
+      "reason": "Scegli il motivo del rifiuto."
+    }
   }
 }

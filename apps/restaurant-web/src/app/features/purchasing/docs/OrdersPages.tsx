@@ -139,6 +139,10 @@ import {
 } from "./orders";
 
 import {
+  useReceiveOrder,
+} from "./receipts";
+
+import {
   Fact,
 } from "./RequestsPages";
 
@@ -550,6 +554,12 @@ export function PurchaseOrderDetailPage() {
   const groups =
     useTaxGroups();
 
+  const receive =
+    useReceiveOrder();
+
+  const canReceive =
+    useCan(PUR.receiptCreate);
+
   const order =
     query.data;
 
@@ -642,6 +652,24 @@ export function PurchaseOrderDetailPage() {
                   onClick={() => run("send", t("orders.sent", { number: order.po_number }))}
                 >
                   {t("orders.send")}
+                </Button>
+              )}
+              {canReceive && (order.status === "sent" || order.status === "partially_received") && (
+                <Button
+                  isLoading={receive.isPending}
+                  loadingText={t("common.saving")}
+                  onClick={() => {
+                    receive
+                      .mutateAsync(order.id)
+                      .then((saved) => navigate(`/purchasing/receipts/${saved.id}`))
+                      .catch(showError);
+                  }}
+                >
+                  <PackageCheck
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                  {t("orders.receive")}
                 </Button>
               )}
               {actions.includes("edit") && (

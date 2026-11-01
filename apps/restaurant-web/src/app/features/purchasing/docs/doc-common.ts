@@ -47,6 +47,8 @@ export const STATUS_TONE: Record<string, Tone> = {
   invoiced: "success",
   closed: "neutral",
   superseded: "neutral",
+  posted: "success",
+  reversed: "danger",
 };
 
 export interface DocEvent {
@@ -90,10 +92,10 @@ export function eventKey(event: string): string {
 export const REASON_MIN = 3;
 export const REASON_MAX = 500;
 
-export function reasonValid(reason: string): boolean {
+export function reasonValid(reason: string, min = REASON_MIN): boolean {
   const length = reason.trim().length;
 
-  return length >= REASON_MIN && length <= REASON_MAX;
+  return length >= min && length <= REASON_MAX;
 }
 
 /*

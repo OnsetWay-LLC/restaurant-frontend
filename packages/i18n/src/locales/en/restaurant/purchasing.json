@@ -344,7 +344,9 @@
       "received": "Received",
       "invoiced": "Invoiced",
       "closed": "Closed",
-      "superseded": "Replaced"
+      "superseded": "Replaced",
+      "posted": "Posted",
+      "reversed": "Reversed"
     },
     "events": {
       "created": "Created",
@@ -437,7 +439,8 @@
       "tooManySuppliers": "Up to 30 suppliers.",
       "duplicateLine": "The same item and unit appear twice. Merge them.",
       "tooLong": "Too long."
-    }
+    },
+    "reasonHintLong": "5 to 500 letters."
   },
   "requests": {
     "title": "Purchase requests",
@@ -550,7 +553,8 @@
     "cancelTitle": "Cancel {{number}}?",
     "cancelDescription": "An order with receipts can't be cancelled; close it instead.",
     "closeTitle": "Close {{number}}?",
-    "closeDescription": "Accepts that the rest won't arrive."
+    "closeDescription": "Accepts that the rest won't arrive.",
+    "receive": "Receive goods"
   },
   "public": {
     "title": "Quotation request {{number}}",
@@ -567,5 +571,81 @@
     "invalid": "This link isn't valid",
     "failed": "This page can't be opened now",
     "askRestaurant": "Ask the restaurant for a new link."
+  },
+  "receipts": {
+    "title": "Goods receipts",
+    "description": "What arrived, what was accepted, and what was refused. Accepted stock enters the warehouse when posted.",
+    "fromOrder": "Receive from an order",
+    "fromOrderHint": "A draft is made with what's left on the order. Check it before posting.",
+    "withoutOrder": "Receive without an order",
+    "startReceipt": "Start receiving",
+    "pickOrder": "Choose an order",
+    "noOrders": "No orders waiting to be received",
+    "search": "Search by number, delivery note or supplier",
+    "empty": "No goods receipts",
+    "emptyHint": "Receive goods from an order when they arrive.",
+    "formDescription": "Saved as a draft. Stock doesn't move until it is posted.",
+    "editTitle": "Edit {{number}}",
+    "saved": "Receipt {{number}} saved.",
+    "order": "Order",
+    "date": "Receipt date",
+    "deliveryNote": "Delivery note",
+    "quality": "Quality",
+    "unitCost": "Unit cost before tax",
+    "accepted": "Accepted",
+    "rejected": "Rejected",
+    "batch": "Batch",
+    "expiry": "Expiry date",
+    "location": "Shelf",
+    "defaultLocation": "Default shelf",
+    "rejectReason": "Why rejected",
+    "pickReason": "Choose a reason",
+    "rejectNote": "Details",
+    "arrived": "Arrived: {{qty}}",
+    "post": "Post receipt",
+    "posted": "Receipt {{number}} posted. Stock entered the warehouse.",
+    "reverse": "Reverse",
+    "reversed": "Receipt {{number}} reversed.",
+    "reversedTitle": "Reversed",
+    "reverseTitle": "Reverse {{number}}?",
+    "reverseDescription": "The stock and the accounting entry are undone. Not possible if it was invoiced or returned.",
+    "cancelled": "Receipt {{number}} cancelled.",
+    "cancelTitle": "Cancel {{number}}?",
+    "cancelDescription": "The draft won't be used. No stock moved.",
+    "inspect": "Quality check",
+    "inspectTitle": "Quality check for {{number}}",
+    "inspectDescription": "Move quantity between accepted and rejected. What arrived on each line stays the same.",
+    "saveInspection": "Save the check",
+    "inspected": "Quality check saved.",
+    "qcNeeded": "This receipt needs a quality check",
+    "qcNeededHint": "It can't be posted until it is checked (purchasing settings). Editing the lines starts the check again.",
+    "overTitle": "More than the order allows",
+    "overHint": "The quantity is above the over-receipt limit. Approving lets it be posted. Editing the lines cancels the approval.",
+    "overAsk": "Ask someone allowed to approve over-receipts.",
+    "approveOver": "Approve over-receipt",
+    "overApproved": "Over-receipt approved. You can post now.",
+    "overReason": "Over-receipt approved because",
+    "qc": {
+      "not_required": "No check needed",
+      "pending": "Check needed",
+      "passed": "Passed",
+      "partial": "Partly accepted",
+      "rejected": "Rejected"
+    },
+    "rejectReasons": {
+      "damaged": "Damaged",
+      "expired": "Expired or short shelf life",
+      "wrong_item": "Wrong item",
+      "quality": "Failed quality spec",
+      "temperature": "Temperature breach",
+      "packaging": "Packaging defect",
+      "other": "Other"
+    },
+    "errors": {
+      "cost": "Enter a unit cost of 0 or more (up to 4 decimals).",
+      "qty": "Enter quantities of 0 or more (up to 4 decimals).",
+      "qtyEmpty": "A line needs an accepted or rejected quantity.",
+      "reason": "Choose why the quantity was rejected."
+    }
   }
 }

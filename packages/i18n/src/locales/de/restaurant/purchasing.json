@@ -344,7 +344,9 @@
       "received": "Erhalten",
       "invoiced": "Abgerechnet",
       "closed": "Abgeschlossen",
-      "superseded": "Ersetzt"
+      "superseded": "Ersetzt",
+      "posted": "Gebucht",
+      "reversed": "Storniert"
     },
     "events": {
       "created": "Erstellt",
@@ -437,7 +439,8 @@
       "tooManySuppliers": "Bis zu 30 Lieferanten.",
       "duplicateLine": "Derselbe Artikel mit derselben Einheit kommt doppelt vor. Fassen Sie sie zusammen.",
       "tooLong": "Zu lang."
-    }
+    },
+    "reasonHintLong": "5 bis 500 Zeichen."
   },
   "requests": {
     "title": "Bedarfsanforderungen",
@@ -550,7 +553,8 @@
     "cancelTitle": "{{number}} stornieren?",
     "cancelDescription": "Eine Bestellung mit Wareneingängen kann nicht storniert werden; schließen Sie sie stattdessen ab.",
     "closeTitle": "{{number}} abschließen?",
-    "closeDescription": "Akzeptiert, dass der Rest nicht mehr geliefert wird."
+    "closeDescription": "Akzeptiert, dass der Rest nicht mehr geliefert wird.",
+    "receive": "Ware annehmen"
   },
   "public": {
     "title": "Angebotsanfrage {{number}}",
@@ -567,5 +571,81 @@
     "invalid": "Dieser Link ist ungültig",
     "failed": "Diese Seite kann derzeit nicht geöffnet werden",
     "askRestaurant": "Bitten Sie das Restaurant um einen neuen Link."
+  },
+  "receipts": {
+    "title": "Wareneingänge",
+    "description": "Was angekommen ist, was angenommen und was abgelehnt wurde. Angenommener Bestand kommt beim Buchen ins Lager.",
+    "fromOrder": "Aus Bestellung annehmen",
+    "fromOrderHint": "Aus dem Rest der Bestellung wird ein Entwurf erstellt. Vor dem Buchen prüfen.",
+    "withoutOrder": "Ohne Bestellung annehmen",
+    "startReceipt": "Annahme starten",
+    "pickOrder": "Bestellung wählen",
+    "noOrders": "Keine Bestellungen zur Annahme",
+    "search": "Suche nach Nummer, Lieferschein oder Lieferant",
+    "empty": "Keine Wareneingänge",
+    "emptyHint": "Nehmen Sie Ware aus einer Bestellung an, sobald sie ankommt.",
+    "formDescription": "Als Entwurf gespeichert. Der Bestand ändert sich erst beim Buchen.",
+    "editTitle": "{{number}} bearbeiten",
+    "saved": "Wareneingang {{number}} gespeichert.",
+    "order": "Bestellung",
+    "date": "Eingangsdatum",
+    "deliveryNote": "Lieferschein",
+    "quality": "Qualität",
+    "unitCost": "Stückpreis vor Steuer",
+    "accepted": "Angenommen",
+    "rejected": "Abgelehnt",
+    "batch": "Charge",
+    "expiry": "Ablaufdatum",
+    "location": "Regal",
+    "defaultLocation": "Standardregal",
+    "rejectReason": "Ablehnungsgrund",
+    "pickReason": "Grund wählen",
+    "rejectNote": "Details",
+    "arrived": "Angekommen: {{qty}}",
+    "post": "Wareneingang buchen",
+    "posted": "Wareneingang {{number}} gebucht. Bestand ist im Lager.",
+    "reverse": "Stornieren",
+    "reversed": "Wareneingang {{number}} storniert.",
+    "reversedTitle": "Storniert",
+    "reverseTitle": "{{number}} stornieren?",
+    "reverseDescription": "Bestand und Buchung werden rückgängig gemacht. Nicht möglich, wenn bereits fakturiert oder retourniert.",
+    "cancelled": "Wareneingang {{number}} verworfen.",
+    "cancelTitle": "{{number}} verwerfen?",
+    "cancelDescription": "Der Entwurf wird nicht verwendet. Es wurde kein Bestand bewegt.",
+    "inspect": "Qualitätsprüfung",
+    "inspectTitle": "Qualitätsprüfung für {{number}}",
+    "inspectDescription": "Menge zwischen angenommen und abgelehnt verschieben. Die angekommene Menge je Position bleibt gleich.",
+    "saveInspection": "Prüfung speichern",
+    "inspected": "Qualitätsprüfung gespeichert.",
+    "qcNeeded": "Dieser Wareneingang braucht eine Qualitätsprüfung",
+    "qcNeededHint": "Er kann erst nach der Prüfung gebucht werden (Einkaufseinstellungen). Beim Ändern der Positionen beginnt die Prüfung neu.",
+    "overTitle": "Mehr als die Bestellung erlaubt",
+    "overHint": "Die Menge liegt über dem Limit für Mehrlieferungen. Mit Genehmigung kann gebucht werden. Beim Ändern der Positionen entfällt die Genehmigung.",
+    "overAsk": "Bitten Sie jemanden mit Berechtigung zur Genehmigung von Mehrlieferungen.",
+    "approveOver": "Mehrlieferung genehmigen",
+    "overApproved": "Mehrlieferung genehmigt. Sie können jetzt buchen.",
+    "overReason": "Mehrlieferung genehmigt, weil",
+    "qc": {
+      "not_required": "Keine Prüfung nötig",
+      "pending": "Prüfung nötig",
+      "passed": "Bestanden",
+      "partial": "Teilweise angenommen",
+      "rejected": "Abgelehnt"
+    },
+    "rejectReasons": {
+      "damaged": "Beschädigt",
+      "expired": "Abgelaufen oder zu kurze Restlaufzeit",
+      "wrong_item": "Falscher Artikel",
+      "quality": "Qualitätsvorgabe nicht erfüllt",
+      "temperature": "Temperaturverstoß",
+      "packaging": "Verpackungsmangel",
+      "other": "Sonstiges"
+    },
+    "errors": {
+      "cost": "Geben Sie einen Stückpreis ab 0 ein (bis zu 4 Dezimalstellen).",
+      "qty": "Geben Sie Mengen ab 0 ein (bis zu 4 Dezimalstellen).",
+      "qtyEmpty": "Eine Position braucht eine angenommene oder abgelehnte Menge.",
+      "reason": "Wählen Sie, warum die Menge abgelehnt wurde."
+    }
   }
 }

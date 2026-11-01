@@ -175,6 +175,7 @@ export function ReasonDialog({
   description,
   confirmLabel,
   destructive = true,
+  minLength,
   onOpenChange,
   onConfirm,
   successMessage,
@@ -183,6 +184,7 @@ export function ReasonDialog({
   description: string;
   confirmLabel: string;
   destructive?: boolean;
+  minLength?: number;
   onOpenChange: (open: boolean) => void;
   onConfirm: (reason: string) => Promise<unknown>;
   successMessage: string;
@@ -213,7 +215,7 @@ export function ReasonDialog({
       confirmLabel={confirmLabel}
       confirmLoadingLabel={t("common.saving")}
       confirmVariant={destructive ? "destructive" : "primary"}
-      confirmDisabled={!reasonValid(reason)}
+      confirmDisabled={!reasonValid(reason, minLength)}
       onConfirm={async () => {
         await onConfirm(reason.trim());
         toast.success(successMessage);
@@ -223,7 +225,7 @@ export function ReasonDialog({
       <FormField
         id="doc-reason"
         label={t("docs.reason")}
-        description={t("docs.reasonHint")}
+        description={t(minLength === 5 ? "docs.reasonHintLong" : "docs.reasonHint")}
         required
       >
         <Textarea

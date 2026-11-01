@@ -344,7 +344,9 @@
       "received": "Teslim alındı",
       "invoiced": "Faturalandı",
       "closed": "Kapatıldı",
-      "superseded": "Değiştirildi"
+      "superseded": "Değiştirildi",
+      "posted": "Kaydedildi",
+      "reversed": "Geri alındı"
     },
     "events": {
       "created": "Oluşturuldu",
@@ -437,7 +439,8 @@
       "tooManySuppliers": "En fazla 30 tedarikçi.",
       "duplicateLine": "Aynı ürün ve birim iki kez var. Birleştirin.",
       "tooLong": "Çok uzun."
-    }
+    },
+    "reasonHintLong": "5 ile 500 karakter arası."
   },
   "requests": {
     "title": "Satın alma talepleri",
@@ -550,7 +553,8 @@
     "cancelTitle": "{{number}} iptal edilsin mi?",
     "cancelDescription": "Teslimat alınmış bir sipariş iptal edilemez; onun yerine kapatın.",
     "closeTitle": "{{number}} kapatılsın mı?",
-    "closeDescription": "Kalanın gelmeyeceğini kabul eder."
+    "closeDescription": "Kalanın gelmeyeceğini kabul eder.",
+    "receive": "Mal kabul et"
   },
   "public": {
     "title": "Teklif talebi {{number}}",
@@ -567,5 +571,81 @@
     "invalid": "Bu bağlantı geçerli değil",
     "failed": "Bu sayfa şu anda açılamıyor",
     "askRestaurant": "Restorandan yeni bir bağlantı isteyin."
+  },
+  "receipts": {
+    "title": "Mal kabulleri",
+    "description": "Neyin geldiği, neyin kabul edildiği ve neyin reddedildiği. Kabul edilen stok, kaydedildiğinde depoya girer.",
+    "fromOrder": "Siparişten kabul et",
+    "fromOrderHint": "Siparişte kalanla taslak oluşturulur. Kaydetmeden önce kontrol edin.",
+    "withoutOrder": "Siparişsiz kabul et",
+    "startReceipt": "Kabulü başlat",
+    "pickOrder": "Sipariş seçin",
+    "noOrders": "Kabul bekleyen sipariş yok",
+    "search": "Numara, irsaliye veya tedarikçiye göre ara",
+    "empty": "Mal kabulü yok",
+    "emptyHint": "Mal geldiğinde siparişten kabul edin.",
+    "formDescription": "Taslak olarak kaydedildi. Stok, kayıt yapılana kadar hareket etmez.",
+    "editTitle": "{{number}} düzenle",
+    "saved": "{{number}} numaralı kabul kaydedildi.",
+    "order": "Sipariş",
+    "date": "Kabul tarihi",
+    "deliveryNote": "İrsaliye",
+    "quality": "Kalite",
+    "unitCost": "Vergi öncesi birim maliyet",
+    "accepted": "Kabul edilen",
+    "rejected": "Reddedilen",
+    "batch": "Parti",
+    "expiry": "Son kullanma tarihi",
+    "location": "Raf",
+    "defaultLocation": "Varsayılan raf",
+    "rejectReason": "Ret nedeni",
+    "pickReason": "Neden seçin",
+    "rejectNote": "Ayrıntılar",
+    "arrived": "Gelen: {{qty}}",
+    "post": "Kabulü kaydet",
+    "posted": "{{number}} numaralı kabul kaydedildi. Stok depoya girdi.",
+    "reverse": "Geri al",
+    "reversed": "{{number}} numaralı kabul geri alındı.",
+    "reversedTitle": "Geri alındı",
+    "reverseTitle": "{{number}} geri alınsın mı?",
+    "reverseDescription": "Stok ve muhasebe kaydı geri alınır. Faturalandıysa veya iade edildiyse mümkün değildir.",
+    "cancelled": "{{number}} numaralı kabul iptal edildi.",
+    "cancelTitle": "{{number}} iptal edilsin mi?",
+    "cancelDescription": "Taslak kullanılmayacak. Stok hareket etmedi.",
+    "inspect": "Kalite kontrolü",
+    "inspectTitle": "{{number}} için kalite kontrolü",
+    "inspectDescription": "Miktarı kabul edilen ile reddedilen arasında taşıyın. Her satırda gelen miktar değişmez.",
+    "saveInspection": "Kontrolü kaydet",
+    "inspected": "Kalite kontrolü kaydedildi.",
+    "qcNeeded": "Bu kabul için kalite kontrolü gerekli",
+    "qcNeededHint": "Kontrol edilene kadar kaydedilemez (satın alma ayarları). Satırları düzenlemek kontrolü yeniden başlatır.",
+    "overTitle": "Siparişin izin verdiğinden fazla",
+    "overHint": "Miktar fazla teslim sınırını aşıyor. Onaylanırsa kaydedilebilir. Satırları düzenlemek onayı iptal eder.",
+    "overAsk": "Fazla teslimi onaylamaya yetkili birinden isteyin.",
+    "approveOver": "Fazla teslimi onayla",
+    "overApproved": "Fazla teslim onaylandı. Artık kaydedebilirsiniz.",
+    "overReason": "Fazla teslim şu nedenle onaylandı:",
+    "qc": {
+      "not_required": "Kontrol gerekmiyor",
+      "pending": "Kontrol gerekli",
+      "passed": "Geçti",
+      "partial": "Kısmen kabul edildi",
+      "rejected": "Reddedildi"
+    },
+    "rejectReasons": {
+      "damaged": "Hasarlı",
+      "expired": "Süresi dolmuş veya raf ömrü kısa",
+      "wrong_item": "Yanlış ürün",
+      "quality": "Kalite şartnamesine uymuyor",
+      "temperature": "Sıcaklık ihlali",
+      "packaging": "Ambalaj kusuru",
+      "other": "Diğer"
+    },
+    "errors": {
+      "cost": "0 veya daha büyük bir birim maliyet girin (en fazla 4 ondalık).",
+      "qty": "0 veya daha büyük miktarlar girin (en fazla 4 ondalık).",
+      "qtyEmpty": "Satırda kabul edilen veya reddedilen miktar olmalı.",
+      "reason": "Miktarın neden reddedildiğini seçin."
+    }
   }
 }

@@ -342,7 +342,9 @@
       "received": "已收货",
       "invoiced": "已开票",
       "closed": "已关闭",
-      "superseded": "已被替换"
+      "superseded": "已被替换",
+      "posted": "已过账",
+      "reversed": "已冲销"
     },
     "events": {
       "created": "已创建",
@@ -435,7 +437,8 @@
       "tooManySuppliers": "最多 30 家供应商。",
       "duplicateLine": "同一物品和单位出现了两次，请合并。",
       "tooLong": "内容过长。"
-    }
+    },
+    "reasonHintLong": "5 到 500 个字符。"
   },
   "requests": {
     "title": "采购申请",
@@ -547,7 +550,8 @@
     "cancelTitle": "取消 {{number}}？",
     "cancelDescription": "已有收货的订单无法取消，请改为关闭。",
     "closeTitle": "关闭 {{number}}？",
-    "closeDescription": "表示接受剩余部分不再到货。"
+    "closeDescription": "表示接受剩余部分不再到货。",
+    "receive": "收货"
   },
   "public": {
     "title": "询价单 {{number}}",
@@ -564,5 +568,81 @@
     "invalid": "此链接无效",
     "failed": "此页面暂时无法打开",
     "askRestaurant": "请向餐厅索取新链接。"
+  },
+  "receipts": {
+    "title": "收货单",
+    "description": "到货情况、验收和拒收明细。过账后，验收的库存才会入库。",
+    "fromOrder": "按订单收货",
+    "fromOrderHint": "按订单剩余数量生成草稿。过账前请先核对。",
+    "withoutOrder": "无订单收货",
+    "startReceipt": "开始收货",
+    "pickOrder": "选择订单",
+    "noOrders": "没有待收货的订单",
+    "search": "按编号、送货单或供应商搜索",
+    "empty": "暂无收货单",
+    "emptyHint": "货物到达时，请按订单收货。",
+    "formDescription": "已存为草稿。过账前库存不会变动。",
+    "editTitle": "编辑 {{number}}",
+    "saved": "收货单 {{number}} 已保存。",
+    "order": "订单",
+    "date": "收货日期",
+    "deliveryNote": "送货单",
+    "quality": "质量",
+    "unitCost": "税前单位成本",
+    "accepted": "验收",
+    "rejected": "拒收",
+    "batch": "批次",
+    "expiry": "到期日",
+    "location": "货架",
+    "defaultLocation": "默认货架",
+    "rejectReason": "拒收原因",
+    "pickReason": "选择原因",
+    "rejectNote": "详情",
+    "arrived": "到货：{{qty}}",
+    "post": "收货过账",
+    "posted": "收货单 {{number}} 已过账，库存已入库。",
+    "reverse": "冲销",
+    "reversed": "收货单 {{number}} 已冲销。",
+    "reversedTitle": "已冲销",
+    "reverseTitle": "冲销 {{number}}？",
+    "reverseDescription": "库存和会计分录将被撤销。已开票或已退货时无法冲销。",
+    "cancelled": "收货单 {{number}} 已取消。",
+    "cancelTitle": "取消 {{number}}？",
+    "cancelDescription": "草稿将不再使用，库存未变动。",
+    "inspect": "质检",
+    "inspectTitle": "{{number}} 的质检",
+    "inspectDescription": "在验收和拒收之间调整数量。每行的到货数量保持不变。",
+    "saveInspection": "保存质检",
+    "inspected": "质检已保存。",
+    "qcNeeded": "此收货单需要质检",
+    "qcNeededHint": "质检完成前无法过账（采购设置）。修改明细会重新开始质检。",
+    "overTitle": "超出订单允许数量",
+    "overHint": "数量超过超收上限。批准后即可过账。修改明细会取消批准。",
+    "overAsk": "请联系有权批准超收的人员。",
+    "approveOver": "批准超收",
+    "overApproved": "超收已批准，现在可以过账。",
+    "overReason": "批准超收的原因",
+    "qc": {
+      "not_required": "无需质检",
+      "pending": "待质检",
+      "passed": "合格",
+      "partial": "部分验收",
+      "rejected": "不合格"
+    },
+    "rejectReasons": {
+      "damaged": "损坏",
+      "expired": "过期或保质期过短",
+      "wrong_item": "货品错误",
+      "quality": "未达质量标准",
+      "temperature": "温度超标",
+      "packaging": "包装缺陷",
+      "other": "其他"
+    },
+    "errors": {
+      "cost": "请输入不小于 0 的单位成本（最多 4 位小数）。",
+      "qty": "请输入不小于 0 的数量（最多 4 位小数）。",
+      "qtyEmpty": "每行需要有验收或拒收数量。",
+      "reason": "请选择拒收原因。"
+    }
   }
 }

@@ -344,7 +344,9 @@
       "received": "Recibido",
       "invoiced": "Facturado",
       "closed": "Cerrado",
-      "superseded": "Reemplazado"
+      "superseded": "Reemplazado",
+      "posted": "Contabilizada",
+      "reversed": "Revertida"
     },
     "events": {
       "created": "Creado",
@@ -437,7 +439,8 @@
       "tooManySuppliers": "Hasta 30 proveedores.",
       "duplicateLine": "El mismo artículo y unidad aparecen dos veces. Únelos.",
       "tooLong": "Demasiado largo."
-    }
+    },
+    "reasonHintLong": "De 5 a 500 caracteres."
   },
   "requests": {
     "title": "Solicitudes de compra",
@@ -550,7 +553,8 @@
     "cancelTitle": "¿Cancelar {{number}}?",
     "cancelDescription": "Un pedido con recepciones no se puede cancelar; ciérralo.",
     "closeTitle": "¿Cerrar {{number}}?",
-    "closeDescription": "Se acepta que el resto no llegará."
+    "closeDescription": "Se acepta que el resto no llegará.",
+    "receive": "Recibir mercancía"
   },
   "public": {
     "title": "Solicitud de cotización {{number}}",
@@ -567,5 +571,81 @@
     "invalid": "Este enlace no es válido",
     "failed": "Esta página no se puede abrir ahora",
     "askRestaurant": "Pide un enlace nuevo al restaurante."
+  },
+  "receipts": {
+    "title": "Recepciones de mercancía",
+    "description": "Qué llegó, qué se aceptó y qué se rechazó. El stock aceptado entra al almacén al contabilizar.",
+    "fromOrder": "Recibir desde un pedido",
+    "fromOrderHint": "Se crea un borrador con lo que queda del pedido. Revíselo antes de contabilizar.",
+    "withoutOrder": "Recibir sin pedido",
+    "startReceipt": "Iniciar recepción",
+    "pickOrder": "Elija un pedido",
+    "noOrders": "No hay pedidos pendientes de recibir",
+    "search": "Buscar por número, albarán o proveedor",
+    "empty": "No hay recepciones",
+    "emptyHint": "Reciba la mercancía desde un pedido cuando llegue.",
+    "formDescription": "Guardada como borrador. El stock no se mueve hasta contabilizar.",
+    "editTitle": "Editar {{number}}",
+    "saved": "Recepción {{number}} guardada.",
+    "order": "Pedido",
+    "date": "Fecha de recepción",
+    "deliveryNote": "Albarán",
+    "quality": "Calidad",
+    "unitCost": "Costo unitario antes de impuestos",
+    "accepted": "Aceptado",
+    "rejected": "Rechazado",
+    "batch": "Lote",
+    "expiry": "Fecha de caducidad",
+    "location": "Estante",
+    "defaultLocation": "Estante predeterminado",
+    "rejectReason": "Motivo del rechazo",
+    "pickReason": "Elija un motivo",
+    "rejectNote": "Detalles",
+    "arrived": "Llegó: {{qty}}",
+    "post": "Contabilizar recepción",
+    "posted": "Recepción {{number}} contabilizada. El stock entró al almacén.",
+    "reverse": "Revertir",
+    "reversed": "Recepción {{number}} revertida.",
+    "reversedTitle": "Revertida",
+    "reverseTitle": "¿Revertir {{number}}?",
+    "reverseDescription": "Se deshacen el stock y el asiento contable. No es posible si ya se facturó o se devolvió.",
+    "cancelled": "Recepción {{number}} cancelada.",
+    "cancelTitle": "¿Cancelar {{number}}?",
+    "cancelDescription": "El borrador no se usará. No se movió stock.",
+    "inspect": "Control de calidad",
+    "inspectTitle": "Control de calidad de {{number}}",
+    "inspectDescription": "Mueva cantidad entre aceptado y rechazado. Lo que llegó en cada línea no cambia.",
+    "saveInspection": "Guardar control",
+    "inspected": "Control de calidad guardado.",
+    "qcNeeded": "Esta recepción necesita control de calidad",
+    "qcNeededHint": "No se puede contabilizar hasta que se revise (ajustes de compras). Editar las líneas reinicia el control.",
+    "overTitle": "Más de lo que permite el pedido",
+    "overHint": "La cantidad supera el límite de sobrerrecepción. Al aprobar, se podrá contabilizar. Editar las líneas cancela la aprobación.",
+    "overAsk": "Pida a alguien autorizado que apruebe sobrerrecepciones.",
+    "approveOver": "Aprobar sobrerrecepción",
+    "overApproved": "Sobrerrecepción aprobada. Ya puede contabilizar.",
+    "overReason": "Sobrerrecepción aprobada porque",
+    "qc": {
+      "not_required": "No requiere control",
+      "pending": "Requiere control",
+      "passed": "Aprobado",
+      "partial": "Aceptado parcialmente",
+      "rejected": "Rechazado"
+    },
+    "rejectReasons": {
+      "damaged": "Dañado",
+      "expired": "Caducado o poca vida útil",
+      "wrong_item": "Artículo equivocado",
+      "quality": "No cumple la especificación de calidad",
+      "temperature": "Temperatura fuera de rango",
+      "packaging": "Defecto de embalaje",
+      "other": "Otro"
+    },
+    "errors": {
+      "cost": "Ingrese un costo unitario de 0 o más (hasta 4 decimales).",
+      "qty": "Ingrese cantidades de 0 o más (hasta 4 decimales).",
+      "qtyEmpty": "Una línea necesita cantidad aceptada o rechazada.",
+      "reason": "Elija por qué se rechazó la cantidad."
+    }
   }
 }

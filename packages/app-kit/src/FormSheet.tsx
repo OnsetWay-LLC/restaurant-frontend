@@ -118,6 +118,7 @@ export function FormSheet({
         <form
           noValidate
           onSubmit={(event) => {
+            event.preventDefault();
             void onSubmit(event);
           }}
           className="

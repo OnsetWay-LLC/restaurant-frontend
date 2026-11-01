@@ -344,7 +344,9 @@
       "received": "Reçu",
       "invoiced": "Facturé",
       "closed": "Clôturé",
-      "superseded": "Remplacé"
+      "superseded": "Remplacé",
+      "posted": "Comptabilisé",
+      "reversed": "Annulé"
     },
     "events": {
       "created": "Créé",
@@ -437,7 +439,8 @@
       "tooManySuppliers": "30 fournisseurs maximum.",
       "duplicateLine": "Le même article et la même unité apparaissent deux fois. Fusionnez-les.",
       "tooLong": "Trop long."
-    }
+    },
+    "reasonHintLong": "De 5 à 500 caractères."
   },
   "requests": {
     "title": "Demandes d'achat",
@@ -550,7 +553,8 @@
     "cancelTitle": "Annuler {{number}} ?",
     "cancelDescription": "Une commande avec des réceptions ne peut pas être annulée ; clôturez-la plutôt.",
     "closeTitle": "Clôturer {{number}} ?",
-    "closeDescription": "Accepte que le reste n'arrivera pas."
+    "closeDescription": "Accepte que le reste n'arrivera pas.",
+    "receive": "Réceptionner"
   },
   "public": {
     "title": "Demande de devis {{number}}",
@@ -567,5 +571,81 @@
     "invalid": "Ce lien n'est pas valide",
     "failed": "Cette page ne peut pas être ouverte pour le moment",
     "askRestaurant": "Demandez un nouveau lien au restaurant."
+  },
+  "receipts": {
+    "title": "Réceptions de marchandises",
+    "description": "Ce qui est arrivé, accepté et refusé. Le stock accepté entre en entrepôt à la comptabilisation.",
+    "fromOrder": "Réceptionner depuis une commande",
+    "fromOrderHint": "Un brouillon est créé avec le reste de la commande. Vérifiez-le avant de comptabiliser.",
+    "withoutOrder": "Réceptionner sans commande",
+    "startReceipt": "Démarrer la réception",
+    "pickOrder": "Choisir une commande",
+    "noOrders": "Aucune commande à réceptionner",
+    "search": "Rechercher par numéro, bon de livraison ou fournisseur",
+    "empty": "Aucune réception",
+    "emptyHint": "Réceptionnez les marchandises depuis une commande à leur arrivée.",
+    "formDescription": "Enregistré en brouillon. Le stock ne bouge qu'après comptabilisation.",
+    "editTitle": "Modifier {{number}}",
+    "saved": "Réception {{number}} enregistrée.",
+    "order": "Commande",
+    "date": "Date de réception",
+    "deliveryNote": "Bon de livraison",
+    "quality": "Qualité",
+    "unitCost": "Coût unitaire HT",
+    "accepted": "Accepté",
+    "rejected": "Refusé",
+    "batch": "Lot",
+    "expiry": "Date de péremption",
+    "location": "Étagère",
+    "defaultLocation": "Étagère par défaut",
+    "rejectReason": "Motif du refus",
+    "pickReason": "Choisir un motif",
+    "rejectNote": "Détails",
+    "arrived": "Arrivé : {{qty}}",
+    "post": "Comptabiliser la réception",
+    "posted": "Réception {{number}} comptabilisée. Le stock est entré en entrepôt.",
+    "reverse": "Annuler la comptabilisation",
+    "reversed": "Réception {{number}} annulée.",
+    "reversedTitle": "Annulée",
+    "reverseTitle": "Annuler la comptabilisation de {{number}} ?",
+    "reverseDescription": "Le stock et l'écriture comptable sont annulés. Impossible si déjà facturée ou retournée.",
+    "cancelled": "Réception {{number}} abandonnée.",
+    "cancelTitle": "Abandonner {{number}} ?",
+    "cancelDescription": "Le brouillon ne sera pas utilisé. Aucun stock n'a bougé.",
+    "inspect": "Contrôle qualité",
+    "inspectTitle": "Contrôle qualité de {{number}}",
+    "inspectDescription": "Déplacez la quantité entre accepté et refusé. Ce qui est arrivé sur chaque ligne ne change pas.",
+    "saveInspection": "Enregistrer le contrôle",
+    "inspected": "Contrôle qualité enregistré.",
+    "qcNeeded": "Cette réception nécessite un contrôle qualité",
+    "qcNeededHint": "Elle ne peut pas être comptabilisée avant le contrôle (paramètres d'achats). Modifier les lignes relance le contrôle.",
+    "overTitle": "Plus que ce que la commande autorise",
+    "overHint": "La quantité dépasse la limite de sur-réception. L'approbation permet de comptabiliser. Modifier les lignes annule l'approbation.",
+    "overAsk": "Demandez à une personne autorisée d'approuver les sur-réceptions.",
+    "approveOver": "Approuver la sur-réception",
+    "overApproved": "Sur-réception approuvée. Vous pouvez comptabiliser.",
+    "overReason": "Sur-réception approuvée car",
+    "qc": {
+      "not_required": "Aucun contrôle requis",
+      "pending": "Contrôle requis",
+      "passed": "Conforme",
+      "partial": "Partiellement accepté",
+      "rejected": "Refusé"
+    },
+    "rejectReasons": {
+      "damaged": "Endommagé",
+      "expired": "Périmé ou durée de vie trop courte",
+      "wrong_item": "Mauvais article",
+      "quality": "Non conforme au cahier des charges",
+      "temperature": "Rupture de température",
+      "packaging": "Défaut d'emballage",
+      "other": "Autre"
+    },
+    "errors": {
+      "cost": "Saisissez un coût unitaire de 0 ou plus (jusqu'à 4 décimales).",
+      "qty": "Saisissez des quantités de 0 ou plus (jusqu'à 4 décimales).",
+      "qtyEmpty": "Une ligne doit avoir une quantité acceptée ou refusée.",
+      "reason": "Choisissez le motif du refus."
+    }
   }
 }

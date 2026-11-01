@@ -74,6 +74,7 @@ import {
   FileSignature,
   FileSearch,
   ShoppingCart,
+  PackageCheck,
 } from "lucide-react";
 
 import {
@@ -342,6 +343,11 @@ import {
   RfqDetailPage,
   RfqsPage,
 } from "./purchasing/docs/RfqsPages";
+
+import {
+  GoodsReceiptDetailPage,
+  GoodsReceiptsPage,
+} from "./purchasing/docs/ReceiptsPages";
 
 import {
   PurchaseOrderDetailPage,
@@ -1040,6 +1046,27 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     hidden: true,
     parentKey: "purchase-orders",
     element: <PurchaseOrderDetailPage />,
+  },
+  {
+    key: "goods-receipts",
+    section: "purchasing",
+    path: "purchasing/receipts",
+    labelKey: "navigation.goodsReceipts",
+    descriptionKey: "features.goodsReceipts",
+    icon: PackageCheck,
+    permission: PUR.receiptView,
+    element: <GoodsReceiptsPage />,
+  },
+  {
+    key: "goods-receipt-detail",
+    section: "purchasing",
+    path: "purchasing/receipts/:receiptId",
+    labelKey: "navigation.goodsReceiptDetail",
+    icon: PackageCheck,
+    permission: PUR.receiptView,
+    hidden: true,
+    parentKey: "goods-receipts",
+    element: <GoodsReceiptDetailPage />,
   },
   {
     key: "supplier-scores",
