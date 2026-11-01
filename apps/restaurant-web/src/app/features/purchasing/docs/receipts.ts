@@ -72,6 +72,7 @@ export interface ReceiptListItem {
   grn_number: string;
   order_id: string | null;
   supplier_id: string;
+  branch_id: string;
   warehouse_id: string;
   status: ReceiptStatus;
   receipt_date: string;
@@ -293,7 +294,7 @@ export function receiptActions(status: ReceiptStatus, can: Record<"create" | "po
 // ---------- hooks ----------
 const BASE = "/purchasing/goods-receipts";
 
-export function useReceipts(filters: { status?: string; search?: string; order_id?: string; page: number; limit: number }, enabled = true) {
+export function useReceipts(filters: { status?: string; search?: string; order_id?: string; supplier_id?: string; page: number; limit: number }, enabled = true) {
   return usePurQuery(["receipts", filters], () => apiGet<Page<ReceiptListItem>>(BASE, { ...filters }), enabled);
 }
 

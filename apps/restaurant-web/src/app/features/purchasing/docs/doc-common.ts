@@ -49,6 +49,9 @@ export const STATUS_TONE: Record<string, Tone> = {
   superseded: "neutral",
   posted: "success",
   reversed: "danger",
+  blocked: "danger",
+  imported: "info",
+  matched: "primary",
 };
 
 export interface DocEvent {

@@ -448,7 +448,7 @@ export function PurchaseRequestDetailPage() {
           badges: request ? <DocStatusBadge status={request.status} /> : undefined,
           actions: request ? (
             <div className="flex flex-wrap gap-2">
-              {request.status === "pending_approval" && approval?.currentLevel && (
+              {request.status === "pending_approval" && (
                 <>
                   <Button onClick={() => setDialog("approve")}>{t("docs.approve")}</Button>
                   <Button

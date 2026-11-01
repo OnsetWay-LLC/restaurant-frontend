@@ -29,7 +29,8 @@
       "purchasing": "采购",
       "attendance": "考勤",
       "tax": "税务",
-      "delivery": "配送"
+      "delivery": "配送",
+      "menu": "菜单管理"
     },
     "roleDetail": "角色",
     "warehouseDetail": "仓库",
@@ -137,7 +138,21 @@
     "purchaseOrders": "采购订单",
     "purchaseOrderDetail": "采购订单",
     "goodsReceipts": "收货单",
-    "goodsReceiptDetail": "收货单"
+    "goodsReceiptDetail": "收货单",
+    "invoices": "供应商发票",
+    "invoiceDetail": "供应商发票",
+    "supplierPayments": "供应商付款",
+    "purchaseReturns": "采购退货",
+    "purchaseReturnDetail": "采购退货",
+    "debitNotes": "借项通知单",
+    "debitNoteDetail": "借项通知单",
+    "landedCosts": "到岸成本",
+    "landedCostDetail": "到岸成本",
+    "supplierStatements": "供应商对账单",
+    "supplierStatementDetail": "供应商对账单",
+    "purchasingReports": "采购报表",
+    "menuCategories": "分类",
+    "menuModifiers": "加料组"
   },
   "shell": {
     "online": "在线",
@@ -226,7 +241,16 @@
     "purchaseRequests": "申请库存，获得批准，并转为订单。",
     "rfqs": "向供应商询价、比较并授标。",
     "purchaseOrders": "向供应商下的订单，从草稿到收货。",
-    "goodsReceipts": "收货、质检并过账入库。"
+    "goodsReceipts": "收货、质检并过账入库。",
+    "invoices": "录入供应商发票，并与订单和收货单匹配。",
+    "supplierPayments": "向供应商付款，并查看每笔付款对应的发票。",
+    "purchaseReturns": "将货物退回给供应商。",
+    "debitNotes": "供应商应退还给您的款项。",
+    "landedCosts": "将运费和关税分摊到已收货物上。",
+    "supplierStatements": "将供应商对账单与您的账目核对。",
+    "purchasingReports": "未结订单、应付账龄、采购和税务。",
+    "menuCategories": "将菜单整理为分类和子分类",
+    "menuModifiers": "创建加料组并关联到菜品"
   },
   "home": {
     "greeting": {

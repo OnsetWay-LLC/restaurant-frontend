@@ -29,7 +29,8 @@
       "purchasing": "المشتريات",
       "attendance": "الحضور",
       "tax": "الضريبة",
-      "delivery": "التوصيل"
+      "delivery": "التوصيل",
+      "menu": "إدارة المينو"
     },
     "roleDetail": "الدور",
     "warehouseDetail": "المستودع",
@@ -137,7 +138,21 @@
     "purchaseOrders": "أوامر الشراء",
     "purchaseOrderDetail": "أمر شراء",
     "goodsReceipts": "استلام البضاعة",
-    "goodsReceiptDetail": "استلام بضاعة"
+    "goodsReceiptDetail": "استلام بضاعة",
+    "invoices": "فواتير الموردين",
+    "invoiceDetail": "فاتورة مورد",
+    "supplierPayments": "دفعات الموردين",
+    "purchaseReturns": "مرتجعات المشتريات",
+    "purchaseReturnDetail": "مرتجع مشتريات",
+    "debitNotes": "إشعارات الخصم",
+    "debitNoteDetail": "إشعار خصم",
+    "landedCosts": "التكاليف الإضافية",
+    "landedCostDetail": "تكلفة إضافية",
+    "supplierStatements": "كشوف الموردين",
+    "supplierStatementDetail": "كشف مورد",
+    "purchasingReports": "تقارير المشتريات",
+    "menuCategories": "التصنيفات",
+    "menuModifiers": "مجموعات الإضافات"
   },
   "shell": {
     "online": "متصل",
@@ -226,7 +241,16 @@
     "purchaseRequests": "اطلب المخزون، اعتمده، وحوّله إلى أوامر.",
     "rfqs": "اطلب الأسعار من الموردين، قارن، ورسِّ.",
     "purchaseOrders": "أوامر الموردين من المسودة حتى الاستلام.",
-    "goodsReceipts": "استلم البضاعة، افحص جودتها، ورحّلها إلى المخزون."
+    "goodsReceipts": "استلم البضاعة، افحص جودتها، ورحّلها إلى المخزون.",
+    "invoices": "سجّل فواتير الموردين وطابقها مع الأوامر والاستلامات.",
+    "supplierPayments": "ادفع للموردين واعرف ما تغطيه كل دفعة.",
+    "purchaseReturns": "أعد البضاعة إلى الموردين.",
+    "debitNotes": "ما يدين به الموردون لك.",
+    "landedCosts": "وزّع الشحن والجمارك على البضاعة المستلمة.",
+    "supplierStatements": "قارن كشف المورد بسجلاتك.",
+    "purchasingReports": "الأوامر المفتوحة وأعمار الذمم والمشتريات والضريبة.",
+    "menuCategories": "نظّم المينو في تصنيفات وتصنيفات فرعية",
+    "menuModifiers": "أنشئ مجموعات الإضافات واربطها بالأصناف"
   },
   "home": {
     "greeting": {

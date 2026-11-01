@@ -29,7 +29,8 @@
       "purchasing": "Compras",
       "attendance": "Asistencia",
       "tax": "Impuestos",
-      "delivery": "Reparto"
+      "delivery": "Reparto",
+      "menu": "Gestión del menú"
     },
     "roleDetail": "Rol",
     "warehouseDetail": "Almacén",
@@ -137,7 +138,21 @@
     "purchaseOrders": "Pedidos de compra",
     "purchaseOrderDetail": "Pedido de compra",
     "goodsReceipts": "Recepciones de mercancía",
-    "goodsReceiptDetail": "Recepción de mercancía"
+    "goodsReceiptDetail": "Recepción de mercancía",
+    "invoices": "Facturas de proveedores",
+    "invoiceDetail": "Factura de proveedor",
+    "supplierPayments": "Pagos a proveedores",
+    "purchaseReturns": "Devoluciones de compra",
+    "purchaseReturnDetail": "Devolución de compra",
+    "debitNotes": "Notas de débito",
+    "debitNoteDetail": "Nota de débito",
+    "landedCosts": "Costes de importación",
+    "landedCostDetail": "Coste de importación",
+    "supplierStatements": "Extractos de proveedores",
+    "supplierStatementDetail": "Extracto de proveedor",
+    "purchasingReports": "Informes de compras",
+    "menuCategories": "Categorías",
+    "menuModifiers": "Grupos de extras"
   },
   "shell": {
     "online": "En línea",
@@ -226,7 +241,16 @@
     "purchaseRequests": "Pide stock, consigue su aprobación y conviértelo en pedidos.",
     "rfqs": "Pide precios a los proveedores, compáralos y adjudica.",
     "purchaseOrders": "Pedidos a proveedores, del borrador a la recepción.",
-    "goodsReceipts": "Reciba mercancía, revise su calidad y contabilícela en el stock."
+    "goodsReceipts": "Reciba mercancía, revise su calidad y contabilícela en el stock.",
+    "invoices": "Registre facturas de proveedores y cotéjelas con pedidos y recepciones.",
+    "supplierPayments": "Pague a proveedores y vea qué facturas cubre cada pago.",
+    "purchaseReturns": "Devuelva mercancía a proveedores.",
+    "debitNotes": "Lo que los proveedores le deben.",
+    "landedCosts": "Reparta flete y aduana sobre la mercancía recibida.",
+    "supplierStatements": "Compare el extracto de un proveedor con sus registros.",
+    "purchasingReports": "Pedidos abiertos, antigüedad de pagos, compras e impuestos.",
+    "menuCategories": "Organiza el menú en categorías y subcategorías",
+    "menuModifiers": "Crea grupos de extras y vincúlalos a los artículos"
   },
   "home": {
     "greeting": {
