@@ -18,6 +18,7 @@ export const NAVIGATION_SECTIONS = [
   "security",
   "inventory",
   "purchasing",
+  "menu",
   "hr",
   "attendance",
   "accounting",

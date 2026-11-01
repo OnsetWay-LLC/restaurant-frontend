@@ -79,6 +79,7 @@ import {
   FileMinus2,
   Ship,
   BarChart3,
+  ListPlus,
 } from "lucide-react";
 
 import {
@@ -317,6 +318,18 @@ import {
 import {
   VoucherTypesPage,
 } from "./settings/vouchers/VoucherTypesPage";
+
+import {
+  CategoriesPage,
+} from "./menu/categories/CategoriesPage";
+
+import {
+  MNU,
+} from "./menu/menu-common";
+
+import {
+  ModifierGroupsPage,
+} from "./menu/modifiers/ModifierGroupsPage";
 
 import {
   PUR,
@@ -1238,6 +1251,32 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: Settings2,
     permission: PUR.settingsView,
     element: <PurchasingSettingsPage />,
+  },
+
+  /*
+   * MENU
+   * MNU v1.1 + Menu v2.0 (codes:
+   * features/menu/menu-common.ts)
+   */
+  {
+    key: "menu-categories",
+    section: "menu",
+    path: "menu/categories",
+    labelKey: "navigation.menuCategories",
+    descriptionKey: "features.menuCategories",
+    icon: FolderTree,
+    permission: MNU.view,
+    element: <CategoriesPage />,
+  },
+  {
+    key: "menu-modifiers",
+    section: "menu",
+    path: "menu/modifiers",
+    labelKey: "navigation.menuModifiers",
+    descriptionKey: "features.menuModifiers",
+    icon: ListPlus,
+    permission: MNU.view,
+    element: <ModifierGroupsPage />,
   },
 
   /*
