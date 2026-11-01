@@ -9,10 +9,6 @@ import {
 } from "react-router-dom";
 
 import {
-  toApiError,
-} from "@onsetway/api-client";
-
-import {
   useCan,
 } from "@onsetway/access-control";
 
@@ -23,7 +19,6 @@ import {
 import {
   Combobox,
   EmptyState,
-  ErrorState,
   FormField,
   InfoBanner,
   Input,
@@ -58,6 +53,15 @@ import {
 } from "../accounting.queries";
 
 import {
+  closingModeOf,
+} from "../accounting-logic";
+
+import {
+  ClosingModeField,
+  ReportNotices,
+} from "../components/report-notices";
+
+import {
   TB_COLUMNS,
 } from "../accounting.types";
 
@@ -74,6 +78,10 @@ import {
 import {
   useBookParam,
 } from "../components/use-book-param";
+
+import {
+  AccountingLoadError,
+} from "../components/accounting-load-error";
 
 /*
  * ==========================================
@@ -107,7 +115,6 @@ export function TrialBalancePage() {
     );
 
   const {
-    t: tCommon,
     i18n,
   } =
     useTranslation(
@@ -131,7 +138,11 @@ export function TrialBalancePage() {
       "branch",
       "zero",
       "main",
+      "closing",
     ]);
+
+  const closingMode =
+    closingModeOf(list.filters.closing);
 
   const {
     branches,
@@ -160,6 +171,7 @@ export function TrialBalancePage() {
         list.filters.branch,
       hideZero:
         list.filters.zero === "1",
+      closingMode,
     }, !books.isPending);
 
   const mainOnly =
@@ -172,11 +184,6 @@ export function TrialBalancePage() {
         row.level <= MAIN_LEVEL,
     );
 
-  const error =
-    query.isError
-      ? toApiError(query.error)
-      : null;
-
   const ledgerLink =
     (accountId: string) => {
       const params =
@@ -187,6 +194,7 @@ export function TrialBalancePage() {
       if (list.filters.from) params.set("from", list.filters.from);
       params.set("to", to);
       if (list.filters.branch) params.set("branch", list.filters.branch);
+      if (list.filters.closing) params.set("closing", list.filters.closing);
       if (book && !book.isMother) params.set("book", book.branchId);
 
       return `/accounting/general-ledger?${params.toString()}`;
@@ -208,7 +216,7 @@ export function TrialBalancePage() {
         onChange={setBook}
       />
 
-      <div className="grid gap-3 rounded-card border border-border bg-surface p-4 shadow-xs sm:grid-cols-2 xl:grid-cols-5 dark:shadow-none">
+      <div className="grid gap-3 rounded-card border border-border bg-surface p-4 shadow-xs sm:grid-cols-2 xl:grid-cols-3 dark:shadow-none">
         <FormField
           id="trial-from"
           label={t("reports.from")}
@@ -292,6 +300,11 @@ export function TrialBalancePage() {
             )}
           />
         </FormField>
+        <ClosingModeField
+          id="trial-closing"
+          value={closingMode}
+          onChange={(value) => list.setFilter("closing", value === "after_closing" ? null : value)}
+        />
         <label className="flex items-center justify-between gap-3 self-end rounded-input border border-border px-3 py-2.5">
           <span className="type-body-sm text-fg">
             {t("trial.hideZero")}
@@ -331,25 +344,12 @@ export function TrialBalancePage() {
       {query.isPending ? (
         <Skeleton className="h-80 rounded-card" />
       ) : query.isError || !query.data ? (
-        <div className="rounded-card border border-border bg-surface py-10">
-          <ErrorState
-            title={
-              error?.code ===
-                "INVALID_DATE_RANGE" ||
-              error?.code ===
-                "INVALID_DATE"
-                ? t(`reports.errors.${error.code}`)
-                : tCommon("composite.errorTitle")
-            }
-            description={tCommon(
-              "composite.errorDescription",
-            )}
-            retryLabel={tCommon("composite.retry")}
-            onRetry={() => {
+        <AccountingLoadError
+  error={query.error}
+  onRetry={() => {
               void query.refetch();
             }}
-          />
-        </div>
+/>
       ) : (
         <div
           className={`
@@ -365,7 +365,9 @@ export function TrialBalancePage() {
             query.isFetching
           }
         >
-          {query.data.is_balanced ? (
+          <ReportNotices report={{ ...query.data, is_balanced: true }} />
+
+          {query.data.report_kind === "branch_analysis" ? null : query.data.is_balanced ? (
             <p className="flex items-center gap-2 type-body-sm font-medium text-success">
               <CheckCircle2
                 aria-hidden="true"

@@ -25,7 +25,6 @@ import {
   Badge,
   buttonVariants,
   EmptyState,
-  ErrorState,
   InfoBanner,
   PageHeader,
   Skeleton,
@@ -69,6 +68,10 @@ import {
   useAccountingErrorToast,
 } from "../components/use-accounting-error-toast";
 
+import {
+  AccountingLoadError,
+} from "../components/accounting-load-error";
+
 /*
  * ==========================================
  * SYSTEM ACCOUNTS — /accounting/mappings
@@ -99,13 +102,6 @@ export function AccountMappingsPage() {
   } =
     useTranslation(
       "restaurant/accounting",
-    );
-
-  const {
-    t: tCommon,
-  } =
-    useTranslation(
-      "common",
     );
 
   const canConfigure =
@@ -179,17 +175,13 @@ export function AccountMappingsPage() {
       {loading ? (
         <Skeleton className="h-80 rounded-card" />
       ) : failed ? (
-        <div className="rounded-card border border-border bg-surface py-10">
-          <ErrorState
-            title={tCommon("composite.errorTitle")}
-            description={tCommon("composite.errorDescription")}
-            retryLabel={tCommon("composite.retry")}
-            onRetry={() => {
+        <AccountingLoadError
+  error={books.error ?? mappings.error}
+  onRetry={() => {
               void books.refetch();
               void mappings.refetch();
             }}
-          />
-        </div>
+/>
       ) : !book || !mappings.data ? (
         <div className="rounded-card border border-border bg-surface py-10">
           <EmptyState

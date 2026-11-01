@@ -3,7 +3,8 @@
     "cancel": "取消",
     "save": "保存",
     "saving": "正在保存…",
-    "noMatches": "没有结果"
+    "noMatches": "没有结果",
+    "close": "关闭"
   },
   "accounts": {
     "title": "会计科目表",
@@ -445,7 +446,12 @@
       "inventory": "库存",
       "payroll": "工资",
       "advance": "借支",
-      "other": "其他凭证"
+      "other": "其他凭证",
+      "receipt": "收款",
+      "payment": "付款",
+      "purchase": "采购",
+      "opening": "期初余额",
+      "closing": "年度结账"
     },
     "filters": {
       "status": "分录状态",
@@ -503,6 +509,10 @@
         "amountRequired": "请输入大于零的借方或贷方金额。",
         "unbalanced": "借贷必须相等。",
         "tooLong": "内容太长。"
+      },
+      "opening": {
+        "title": "期初余额凭证",
+        "hint": "每个账簿一笔，仅限资产负债表科目。"
       }
     },
     "balance": {
@@ -582,7 +592,14 @@
           "title": "员工借支自动生成的分录",
           "description": "在借支发放或归还时生成，无法在此冲销。"
         }
-      }
+      },
+      "book": "账簿：{{name}}",
+      "groupTitle": "跨账簿业务的一部分",
+      "groupDescription": "同一业务在其他账簿中的凭证（冲销其中一笔将全部冲销）。",
+      "fromSourceTitle": "自动凭证（{{module}}）",
+      "fromSourceDescription": "需在其来源单据中更正或冲销，而非此处。",
+      "closingTitle": "年度结账凭证",
+      "closingDescription": "受保护：只能通过重新开启年度来撤销。"
     },
     "history": {
       "created": "已创建",
@@ -601,6 +618,21 @@
     "errors": {
       "INVALID_DATE_RANGE": "“从”必须早于“至”。",
       "INVALID_DATE": "其中一个日期无效。"
+    },
+    "branchAnalysis": {
+      "title": "分店分析",
+      "description": "仅包含标记为此分店的行，而非整本账簿：借贷双方不一定相等。"
+    },
+    "toClamped": "“至”不能晚于今天：已显示至今天，而非 {{date}}。",
+    "unbalanced": "借贷不平衡",
+    "difference": "差额",
+    "closingMode": {
+      "label": "年度结账",
+      "after_closing": "结账后",
+      "before_closing": "视同年度未结账"
+    },
+    "warnings": {
+      "generic": "来自服务器的提示"
     }
   },
   "ledger": {
@@ -625,6 +657,27 @@
       "account": "科目",
       "description": "摘要",
       "balance": "余额"
+    },
+    "allAccounts": "所有科目",
+    "export": "导出 CSV",
+    "exporting": "正在导出…",
+    "exported_other": "已导出 {{count}} 行。",
+    "hideZero": "隐藏零余额科目",
+    "counter": "对方科目：{{account}}",
+    "counterMany_other": "对方科目：{{count}} 个（复合分录）",
+    "side": {
+      "debit": "借",
+      "credit": "贷"
+    },
+    "overview": {
+      "counts": "显示 {{all}} 个科目中的 {{shown}} 个（{{zero}} 个无余额且无发生额）。",
+      "empty": "没有可显示的科目",
+      "account": "科目",
+      "opening": "期初",
+      "debit": "借方",
+      "credit": "贷方",
+      "closing": "期末",
+      "totals": "合计（仅科目）"
     }
   },
   "trial": {
@@ -820,5 +873,464 @@
     "noOpenBook": "尚无已开启的账簿",
     "noOpenBookHint": "请先开启总部账簿。",
     "goToBooks": "会计账簿"
+  },
+  "vouchers": {
+    "title": "收付款",
+    "description": "现金和银行账户的资金收支，每笔即时过账生成凭证。",
+    "search": "编号、往来单位或参考号",
+    "addReceipt": "收款单",
+    "addPayment": "付款单",
+    "all": "全部",
+    "kind": "类型",
+    "kinds": {
+      "receipt": "收款",
+      "payment": "付款"
+    },
+    "kindHint": {
+      "receipt": "资金流入：现金或银行增加，往来单位余额减少。",
+      "payment": "资金流出：往来单位余额减少，现金或银行减少。"
+    },
+    "newTitle": {
+      "receipt": "新建收款单",
+      "payment": "新建付款单"
+    },
+    "formDescription": "在 {{name}} 账簿中。保存时将过账生成凭证。",
+    "post": "保存并过账",
+    "created": "{{number}} 已过账。",
+    "empty": "暂无单据",
+    "emptyHint": "使用收款单或付款单记录收到或支付的款项。",
+    "pickParty": "选择",
+    "noParties": "无可选项",
+    "counterHint": "例如：业主投入、现金费用、银行手续费。",
+    "amountHint": "含税总金额。",
+    "referenceHint": "支票或转账编号，可选。",
+    "fields": {
+      "number": "编号",
+      "date": "日期",
+      "cash": "现金或银行账户",
+      "from": "收款来源",
+      "to": "付款对象",
+      "partyType": "往来单位",
+      "party": "往来单位",
+      "counter": "科目",
+      "purpose": "用途",
+      "amount": "金额",
+      "method": "支付方式",
+      "reference": "参考号",
+      "description": "摘要",
+      "status": "状态",
+      "entry": "凭证"
+    },
+    "partyTypes": {
+      "supplier": "供应商",
+      "delivery_provider": "配送公司",
+      "employee": "员工",
+      "account": "某个科目",
+      "customer": "客户"
+    },
+    "purposes": {
+      "advance": "预支",
+      "salary": "工资"
+    },
+    "methods": {
+      "cash": "现金",
+      "bank_transfer": "银行转账",
+      "cheque": "支票",
+      "card": "银行卡",
+      "wallet": "电子钱包"
+    },
+    "status": {
+      "posted": "已过账",
+      "voided": "已作废"
+    },
+    "detailTitle": "单据 {{number}}",
+    "voidedTitle": "此单据已作废",
+    "void": "作废单据",
+    "voidTitle": "作废 {{number}}？",
+    "voidDescription": "其凭证将被冲销。此操作无法撤销。",
+    "voidReason": "原因",
+    "voidReasonHint": "3 至 500 个字符。",
+    "voided": "{{number}} 已作废。",
+    "errors": {
+      "dateRequired": "请选择日期。",
+      "dateInvalid": "日期无效。",
+      "cashRequired": "请选择现金或银行账户。",
+      "amount": "金额须大于 0，最多 4 位小数。",
+      "counterRequired": "请选择科目。",
+      "sameAccount": "不能是现金账户本身。",
+      "partyRequired": "请选择往来单位。",
+      "tooLong": "内容过长。",
+      "reasonShort": "至少 3 个字符。"
+    }
+  },
+  "parties": {
+    "title": "往来余额",
+    "description": {
+      "supplier": "按账龄列示应付各供应商的款项。",
+      "delivery_provider": "按账龄列示各配送公司应付我们的款项。"
+    },
+    "search": "名称或代码",
+    "type": "往来单位",
+    "types": {
+      "supplier": "供应商",
+      "delivery_provider": "配送公司"
+    },
+    "asOf": "截至",
+    "showAll": "显示零余额",
+    "balance": "余额",
+    "aging": {
+      "d0_30": "0–30 天",
+      "d31_60": "31–60",
+      "d61_90": "61–90",
+      "d91_plus": "90 以上"
+    },
+    "unapplied": "未核销",
+    "totals": "合计",
+    "empty": "无未结余额",
+    "emptyHint": "开启“显示零余额”以查看全部。",
+    "back": "往来余额",
+    "statement": "对账单",
+    "statementTitle": "对账单 — {{name}}",
+    "statementAccount": "{{book}} 账簿中的科目 {{account}}",
+    "opening": "期初余额",
+    "totalDebit": "借方合计",
+    "totalCredit": "贷方合计",
+    "closing": "期末余额",
+    "natural": {
+      "supplier": "我方应付",
+      "delivery_provider": "应收我方"
+    },
+    "noMovements": "本期无发生额",
+    "date": "日期",
+    "entry": "凭证",
+    "descriptionCol": "摘要",
+    "debit": "借方",
+    "credit": "贷方"
+  },
+  "statements": {
+    "title": "财务报表",
+    "description": "根据总账生成的利润表、资产负债表、所有者权益变动表、现金流量表和销售税报表——针对单一账簿。",
+    "tabs": {
+      "income": "利润表",
+      "balance": "资产负债表",
+      "equity": "所有者权益变动表",
+      "cash": "现金流量表",
+      "tax": "销售税"
+    },
+    "asOf": "截至",
+    "branchTag": "分店",
+    "branchTagHint": "仅包含标记为此分店的行。",
+    "pickDates": "选择期间",
+    "pickDatesHint": "此报表需要两个日期，且第一个早于第二个。",
+    "noLines": "此部分无内容。",
+    "summary": "摘要",
+    "total": "合计",
+    "sections": {
+      "revenue": "收入",
+      "cost_of_sales": "销售成本",
+      "operating_expenses": "营业费用",
+      "other": "其他",
+      "assets": "资产",
+      "liabilities": "负债",
+      "equity": "所有者权益",
+      "operating": "经营活动",
+      "investing": "投资活动",
+      "financing": "筹资活动"
+    },
+    "income": {
+      "net_sales": "销售净额",
+      "cost_of_sales": "销售成本",
+      "gross_profit": "毛利",
+      "margin": "毛利率 {{pct}}%",
+      "operating_expenses": "营业费用",
+      "operating_profit": "营业利润",
+      "financial_expenses": "财务费用",
+      "other_income": "其他收入",
+      "other_expenses": "其他费用",
+      "net_income": "净利润"
+    },
+    "balance": {
+      "balanced": "截至 {{date}} 已平衡。",
+      "unbalanced": "资产不等于负债与所有者权益之和",
+      "current_result": "尚未结账期间的损益（计入所有者权益）",
+      "total_assets": "资产总计",
+      "total_liabilities": "负债合计",
+      "total_equity": "所有者权益合计",
+      "total_liabilities_and_equity": "负债和所有者权益总计"
+    },
+    "equity": {
+      "item": "项目",
+      "opening": "期初",
+      "additions": "本期增加",
+      "deductions": "本期减少",
+      "closing": "期末",
+      "rows": {
+        "period_result": "本期损益"
+      }
+    },
+    "cash": {
+      "unclassified_other": "{{count}} 个科目没有现金流量分类",
+      "classify": "在科目表中分类",
+      "notMatched": "现金流量与现金变动额不符",
+      "net_income": "净利润",
+      "opening_cash": "期初现金",
+      "net_change": "现金净增加额",
+      "closing_cash": "期末现金"
+    },
+    "tax": {
+      "hint": "来自总账，而非已申报的纳税申报表。",
+      "notMapped": "此账簿中尚未映射销售税科目",
+      "output": "销项税（销售）",
+      "input": "进项税（采购）",
+      "net_sales": "税前销售净额",
+      "collected": "已收取",
+      "claimed": "已抵扣",
+      "reductions": "减少额",
+      "net": "净额",
+      "net_vat_for_period": "本期应纳税净额（正数 = 应缴）",
+      "opening_balance": "期初余额",
+      "paid": "已缴税务机关",
+      "refunded": "已退税",
+      "closing_balance": "期末余额"
+    }
+  },
+  "consolidated": {
+    "title": "合并视图",
+    "description": "按总部科目表并列显示所有账簿，并附合计。",
+    "account": "科目",
+    "total": "合计",
+    "eliminated": "已抵销",
+    "eliminatedHint": "总部与分店之间的往来科目（1108 / 2105）以灰色显示且不计入合计：二者相互抵销。",
+    "branchOnly": "仅此分店",
+    "matched": "总部与分店的往来科目一致。",
+    "mismatch_other": "{{count}} 个分店的往来科目与总部不一致",
+    "mismatchLine": "{{name}}：差额 {{difference}}"
+  },
+  "yearClose": {
+    "title": "年度结账",
+    "description": "为一个账簿结束会计年度：检查清单、提交申请，然后经审批过账结账分录。已结账的年度将被冻结。",
+    "year": "会计年度",
+    "checklist": {
+      "title": "结账 {{year}} 之前"
+    },
+    "checks": {
+      "YEAR_ENDED": "该年度已结束",
+      "PRIOR_YEARS_CLOSED": "以前年度已结账",
+      "PENDING_ENTRIES": "该年度没有草稿或待处理的分录",
+      "OPEN_DOCUMENTS": "没有未完成的单据（盘点、凭证、调拨、收货、发票、退货、工资）",
+      "PERIODS_STILL_OPEN": "该年度所有期间均已关闭",
+      "CURRENT_ACCOUNTS_MATCHED": "总部与分店往来账户核对一致",
+      "ACCRUALS_AND_ADJUSTMENTS": "预提和折旧为手工分录：请确保已过账"
+    },
+    "severity": {
+      "blocking": "必需",
+      "warning": "警告",
+      "info": "提醒"
+    },
+    "passed": "通过",
+    "failed": "尚未完成",
+    "openEntries": "打开分录",
+    "request": "申请结账",
+    "cantClose": "请先处理必需项。",
+    "requestTitle": "申请结账 {{year}} — {{name}}？",
+    "requestDescription": "由有审批权限的人员执行结账。之后收入和费用将结转至留存收益，该年度将被冻结。",
+    "note": "备注（可选）",
+    "requested": "已申请结账 {{year}}。",
+    "requests": "申请",
+    "noRequests": "该年度尚未申请结账。",
+    "round": "第 {{n}} 轮",
+    "status": {
+      "requested": "待审批",
+      "closed": "已结账",
+      "rejected": "已驳回",
+      "cancelled": "已取消",
+      "reopen_requested": "已申请重新开账",
+      "reopened": "已重新开账"
+    },
+    "netResult": "年度损益",
+    "requestedAt": "申请于 {{date}}",
+    "rejectedWith": "已驳回",
+    "reopenReason": "重新开账原因",
+    "selfApproval": "该申请由您提交，且会计设置中已关闭审批本人申请。",
+    "actions": {
+      "approve": "批准并结账",
+      "reject": "驳回",
+      "cancel": "取消申请",
+      "requestReopen": "申请重新开账",
+      "approveReopen": "批准重新开账",
+      "rejectReopen": "驳回重新开账"
+    },
+    "history": "历史记录",
+    "historyHint": "本轮的每一步（永久保留，不会删除）。",
+    "closingEntry": "结账分录",
+    "reason": "原因",
+    "events": {
+      "requested": "已申请",
+      "approved": "已批准 — 年度已结账",
+      "rejected": "已驳回",
+      "cancelled": "已取消",
+      "reopen_requested": "已申请重新开账",
+      "reopened": "已重新开账 — 结账分录已冲销",
+      "reopen_rejected": "重新开账已驳回"
+    },
+    "confirm": {
+      "approve": {
+        "title": "结账 {{year}}？",
+        "description": "将过账结账分录，该年度所有分录将被冻结。",
+        "action": "结束年度",
+        "done": "{{year}} 已结账。"
+      },
+      "reject": {
+        "title": "驳回 {{year}} 的结账？",
+        "description": "该年度保持开放。",
+        "action": "驳回",
+        "done": "申请已驳回。"
+      },
+      "cancel": {
+        "title": "取消此申请？",
+        "description": "您可以稍后再次申请。",
+        "action": "取消申请",
+        "done": "申请已取消。"
+      },
+      "request-reopen": {
+        "title": "申请重新开账 {{year}}？",
+        "description": "由有审批权限的人员决定。必须先重新开账以后年度。",
+        "action": "申请重新开账",
+        "done": "已申请重新开账。"
+      },
+      "approve-reopen": {
+        "title": "重新开账 {{year}}？",
+        "description": "结账分录将被冲销，该年度可再次录入分录。",
+        "action": "重新开账",
+        "done": "{{year}} 已重新开账。"
+      },
+      "reject-reopen": {
+        "title": "驳回 {{year}} 的重新开账？",
+        "description": "该年度保持已结账状态。",
+        "action": "驳回",
+        "done": "重新开账已驳回。"
+      }
+    },
+    "opening": {
+      "title": "{{year}} 期初余额",
+      "hint": "截至 {{date}} 的资产负债表科目 — 仅供查看；下一年度从账簿延续。",
+      "notClosed": "该年度尚未结账：利润仍在损益类科目中。",
+      "none": "没有可显示的内容。",
+      "account": "科目"
+    },
+    "selfApprovalTitle": "此请求由您提交"
+  },
+  "taxReturn": {
+    "title": "纳税申报",
+    "description": "根据账簿生成的销售税申报表：审核采购发票、补充缺失内容、审批，然后记录税务门户的通知编号。",
+    "internalTitle": "内部申报表 — 不会提交至任何地方",
+    "internalDescription": "它不会发送给税务机关。请自行在门户上申报，然后在此记录通知编号。",
+    "form": "表单",
+    "forms": {
+      "JO_GST": "一般销售税 (JO_GST)",
+      "JO_SPECIAL": "特别销售税 (JO_SPECIAL)"
+    },
+    "saved_list": "已保存的申报表",
+    "preview": "新建（预览）",
+    "previewHint": "这是预览：请保存草稿以保留您输入的内容。",
+    "tabs": {
+      "boxes": "栏目",
+      "inputs": "进项审核"
+    },
+    "complete": "已完成",
+    "incomplete": "尚未完成",
+    "due": "约于 {{date}} 到期",
+    "filed": "已申报：通知 {{reference}}",
+    "status": {
+      "draft": "草稿",
+      "approved": "已批准",
+      "amended": "已更正",
+      "superseded": "已被更正申报替代"
+    },
+    "sections": {
+      "sales": "销售",
+      "purchases": "采购和进口",
+      "totals": "合计",
+      "adjustments": "余额和调整"
+    },
+    "box": "栏目",
+    "item": "项目",
+    "value": "金额",
+    "tax": "税额",
+    "inputFor": "栏目 {{box}} — {{field}}",
+    "sources": {
+      "ledger": "来自总账",
+      "documents": "来自采购发票",
+      "prior_return": "来自上期申报表",
+      "manual": "手工输入",
+      "defaulted": "默认为 0",
+      "formula": "计算得出",
+      "needs_input": "待填写"
+    },
+    "boxes": {
+      "1": "上期留抵余额",
+      "3_16": "海关：16% 进口",
+      "6_16": "16% 国内销售",
+      "6_10": "10% 国内销售",
+      "6_4": "4% 国内销售",
+      "7": "免税销售",
+      "12": "国内采购（进项税）",
+      "13": "调整",
+      "15": "销项税合计",
+      "18": "应纳税额净额（负数 = 结转）"
+    },
+    "warnings": {
+      "INPUT_REVIEW_PENDING": "部分采购发票正在等待抵扣资格决定（进项审核）。",
+      "SALES_RATE_IMPLIED": "销售额已根据总账归入单一税率：如有混合，请手动拆分。",
+      "generic": "来自服务器的提示"
+    },
+    "netPayable": "应纳税净额",
+    "saveDraft": "保存草稿",
+    "saved": "草稿已保存。",
+    "approve": "批准",
+    "recordFiling": "记录通知编号",
+    "amend": "更正",
+    "reference": "门户通知编号",
+    "selfApproval": "此申报表由您编制；需由他人批准（除非已开启自行审批）。",
+    "confirm": {
+      "approve": {
+        "title": "批准此申报表？",
+        "description": "其数据将被冻结。之后的更改需要更正申报。",
+        "action": "批准",
+        "done": "申报表已批准。"
+      },
+      "record-filing": {
+        "title": "记录通知编号",
+        "description": "申报时门户提供的编号。",
+        "action": "保存",
+        "done": "通知编号已记录。"
+      },
+      "amend": {
+        "title": "更正此申报表？",
+        "description": "将创建新的草稿副本；本申报表将标记为已替代。",
+        "action": "更正",
+        "done": "更正草稿已创建。"
+      }
+    },
+    "reviews": {
+      "hint": "进项税额仅在其发票标记为可抵扣（已通过 JoFotara）后才计入。",
+      "none": "没有待处理的采购发票。",
+      "allEligible": "全部标记为可抵扣",
+      "document": "单据",
+      "supplier": "供应商",
+      "taxable": "应税金额",
+      "decision": "决定",
+      "eligible": "可抵扣",
+      "notEligible": "不可抵扣",
+      "notEligibleTitle": "{{number}} 不可抵扣？",
+      "notEligibleDescription": "其税额将不予抵扣。",
+      "reason": "原因",
+      "saved_other": "已保存 {{count}} 项决定。",
+      "types": {
+        "invoice": "发票",
+        "supplier_return": "供应商退货"
+      }
+    },
+    "selfApprovalTitle": "此申报由您编制"
   }
 }

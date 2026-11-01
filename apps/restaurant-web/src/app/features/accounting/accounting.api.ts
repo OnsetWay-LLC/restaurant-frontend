@@ -35,6 +35,8 @@ import type {
   JournalEntryDto,
   InitializeBookRequestDto,
   Ledger,
+  LedgerOverviewDto,
+  LedgerOverviewParams,
   LedgerDto,
   LedgerParams,
   Mappings,
@@ -304,12 +306,59 @@ export async function getLedger(params: LedgerParams): Promise<Ledger> {
       from: params.from || undefined,
       to: params.to || undefined,
       branch_id: params.branchId,
+      closing_mode: params.closingMode,
       page: params.page,
       limit: params.limit,
     },
   });
 
   return mapLedger(data);
+}
+
+export async function getLedgerOverview(params: LedgerOverviewParams): Promise<LedgerOverviewDto> {
+  const { data } = await getApiClient().get<LedgerOverviewDto>("/accounting/general-ledger", {
+    params: {
+      book_branch_id: params.bookId,
+      from: params.from || undefined,
+      to: params.to || undefined,
+      branch_id: params.branchId,
+      hide_zero: params.hideZero ? "true" : undefined,
+      closing_mode: params.closingMode,
+    },
+  });
+
+  return data;
+}
+
+/*
+ * §10.3: a CSV file (every filtered account,
+ * or every line of one account) — saved
+ * with the server's file name.
+ */
+export async function exportLedger(params: LedgerOverviewParams, accountId?: string): Promise<{ rows: number }> {
+  const response = await getApiClient().get<Blob>(`/accounting/general-ledger${accountId ? `/${accountId}` : ""}/export`, {
+    params: {
+      book_branch_id: accountId ? undefined : params.bookId,
+      from: params.from || undefined,
+      to: params.to || undefined,
+      branch_id: params.branchId,
+      hide_zero: !accountId && params.hideZero ? "true" : undefined,
+      closing_mode: params.closingMode,
+    },
+    responseType: "blob",
+  });
+
+  const disposition = String(response.headers?.["content-disposition"] ?? "");
+  const name = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? "general-ledger.csv";
+  const url = URL.createObjectURL(response.data);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(url);
+
+  return { rows: Number(response.headers?.["x-export-rows"] ?? 0) };
 }
 
 export async function getTrialBalance(params: TrialBalanceParams): Promise<TrialBalanceDto> {
@@ -320,6 +369,7 @@ export async function getTrialBalance(params: TrialBalanceParams): Promise<Trial
       to: params.to || undefined,
       branch_id: params.branchId,
       hide_zero: params.hideZero ? "true" : undefined,
+      closing_mode: params.closingMode,
     },
   });
 

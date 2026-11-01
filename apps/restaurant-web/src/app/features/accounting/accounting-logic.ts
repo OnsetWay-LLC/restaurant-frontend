@@ -22,6 +22,7 @@ import type {
   BookMode,
   BookViewDto,
   CashFlowClass,
+  ClosingMode,
   CreateAccountRequestDto,
   EntryLine,
   EntryStatus,
@@ -387,6 +388,9 @@ export function mapEntry(dto: JournalEntryDto): JournalEntry {
   return {
     id: dto.id,
     bookId: dto.book_branch_id ?? null,
+    bookName: dto.book_branch_name ?? null,
+    groupEntries: (dto.group_entries ?? []).map((item) => ({ id: item.id, number: item.entry_number, bookName: item.book_branch_name ?? null })),
+    isOpening: Boolean(dto.is_opening) || dto.entry_type === "opening",
     number: dto.entry_number,
     date: dto.entry_date,
     type: dto.entry_type,
@@ -439,6 +443,11 @@ export function mapLedger(dto: LedgerDto): Ledger {
       credit: row.credit,
       runningBalance: row.running_balance,
       fx: mapLineFx(row, Boolean(row.fx_is_stale)),
+      documentNumber: row.document_number ?? row.source?.number ?? null,
+      sourcePath: row.source?.available && row.source.can_open ? row.source.path : null,
+      counter: row.counter
+        ? { kind: row.counter.kind, count: row.counter.count, account: row.counter.account ? { code: row.counter.account.code, name: row.counter.account.name } : null }
+        : null,
     })),
   };
 }
@@ -536,7 +545,7 @@ export function entryActions(
    * the entry itself (v1.2 §3,
    * SOURCE_ENTRY_CANNOT_BE_REVERSED).
    */
-  const reversible = entry.status === "posted" && entry.type === "manual";
+  const reversible = entry.status === "posted" && (entry.type === "manual" || entry.type === "opening");
   const selfBlocked = who.isMine && !who.allowSelfApproval;
 
   return {
@@ -579,6 +588,7 @@ export const entryFormSchema = z
   .object({
     date: z.string().min(1, "entries.form.errors.dateRequired"),
     description: z.string().trim().max(500, "entries.form.errors.tooLong"),
+    isOpening: z.boolean(),
     lines: z.array(lineSchema),
   })
   .superRefine((values, context) => {
@@ -690,6 +700,7 @@ const amount = (value: string) => Number(value.replace(",", "."));
 export function toSaveEntryRequest(values: EntryFormValues): SaveEntryRequestDto {
   const body: SaveEntryRequestDto = {
     entry_date: values.date,
+    ...(values.isOpening ? { is_opening: true } : {}),
     lines: values.lines.map((line) => {
       const out: SaveEntryRequestDto["lines"][number] = { account_id: line.accountId };
       const debit = toUnits(line.debit || "0") ?? 0n;
@@ -724,6 +735,7 @@ export function entryToForm(entry: JournalEntry): EntryFormValues {
   return {
     date: entry.date,
     description: entry.description ?? "",
+    isOpening: entry.isOpening,
     lines: entry.lines.map((line) => ({
       ...emptyLine(),
       accountId: line.accountId,
@@ -764,7 +776,15 @@ export const PERIOD_STATE_TONE = {
   locked: "locked",
 } as const satisfies Record<PeriodState, string>;
 
-export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["manual", "reversal", "inventory"];
+export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["manual", "opening", "reversal", "inventory", "purchase", "receipt", "payment", "payroll", "advance", "closing"];
+
+/*
+ * Made by another module: corrected at its
+ * source, never reversed here (§7.1).
+ */
+export function isAutomaticEntry(type: EntryType): boolean {
+  return !["manual", "opening", "reversal"].includes(type);
+}
 
 /*
  * A ledger balance in its account's normal
@@ -905,4 +925,12 @@ export function toUpdateAccountBody(values: AccountFormValues, account: Account,
  */
 export function motherLinkChoices(account: Pick<Account, "type">, motherAccounts: readonly Account[]): Account[] {
   return motherAccounts.filter((item) => item.level === 4 && item.type === account.type && item.isActive);
+}
+
+/*
+ * ?closing=before_closing in the address;
+ * anything else = after closing (§11).
+ */
+export function closingModeOf(value: string | undefined): ClosingMode {
+  return value === "before_closing" ? "before_closing" : "after_closing";
 }

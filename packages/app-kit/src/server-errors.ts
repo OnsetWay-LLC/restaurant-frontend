@@ -70,6 +70,75 @@ export interface MappedServerError<TField extends string> {
  * errors.server (anything else → GENERIC).
  */
 export const KNOWN_SERVER_CODES = new Set([
+  // Purchasing PUR v1.0
+  "BELOW_MIN_ORDER_QTY",
+  "SUPPLIER_ITEM_EXISTS",
+  "SUPPLIER_ITEM_NOT_FOUND",
+  "CONTACT_NOT_FOUND",
+  "QC_REQUIRED",
+  "QC_TOTAL_CHANGED",
+  "OVER_RECEIPT_APPROVAL_REQUIRED",
+  "OVER_RECEIPT",
+  "REJECT_REASON_REQUIRED",
+  "REJECT_REASON_INVALID",
+  "RECEIPT_NOT_POSTED",
+  "USE_UNLINKED_ENDPOINT",
+  "RETURN_STATE",
+  "DEBIT_NOTE_STATE",
+  "DEBIT_NOTE_OF_RETURN",
+  "DEBIT_NOTE_INCOMPLETE",
+  "DEBIT_NOTE_NOT_FOUND",
+  "LANDED_COST_STATE",
+  "LANDED_COST_NOT_FOUND",
+  "LANDED_COST_NOT_POSTED",
+  "AWARD_LINE_INVALID",
+  "AWARD_JUSTIFICATION_REQUIRED",
+  "LINE_ALREADY_DECIDED",
+  "NOTHING_TO_AWARD",
+  "RFQ_LINK_INVALID",
+  "RFQ_LINK_EXPIRED",
+  "CONVERT_QTY_EXCEEDS_OPEN",
+  "NOTHING_TO_CONVERT",
+  "REQUEST_LINE_INVALID",
+  "ORDER_HAS_RECEIPTS",
+  "ORDER_HAS_INVOICES",
+  "STATEMENT_NOT_FOUND",
+  "STATEMENT_LINE_NOT_FOUND",
+  "STATEMENT_HAS_OPEN_LINES",
+  "IDEMPOTENCY_KEY_INVALID",
+  "IDEMPOTENCY_KEY_REUSED",
+  "IDEMPOTENCY_IN_PROGRESS",
+  // Accounting v4.0
+  "YEAR_CLOSE_CHECKLIST_FAILED",
+  "CLOSE_REQUEST_EXISTS",
+  "FISCAL_YEAR_ALREADY_CLOSED",
+  "YEAR_CLOSE_INVALID_STATE",
+  "LATER_YEAR_CLOSED",
+  "CLOSING_ENTRY_NOT_AUTHORIZED",
+  "CLOSING_ENTRY_NOT_POSTED",
+  "INVALID_FISCAL_YEAR",
+  "YEAR_CLOSE_NOT_FOUND",
+  "TAX_RETURN_INCOMPLETE",
+  "TAX_RETURN_ALREADY_APPROVED",
+  "TAX_RETURN_NOT_DRAFT",
+  "TAX_RETURN_NOT_APPROVED",
+  "TAX_RETURN_ALREADY_RECORDED",
+  "AMENDMENT_EXISTS",
+  "UNKNOWN_BOX",
+  "INVALID_AMOUNT",
+  "DOCUMENT_NOT_POSTED",
+  "TAX_RETURN_NOT_FOUND",
+  // Accounting v4.0
+  "EXPORT_TOO_LARGE",
+  // Accounting v4.0
+  "INVALID_CASH_ACCOUNT",
+  "INVALID_COUNTER_ACCOUNT",
+  "PARTY_NOT_FOUND",
+  "PARTY_TYPE_NOT_SUPPORTED",
+  "VOUCHER_HAS_INVOICE_ALLOCATIONS",
+  "CASH_VOUCHER_NOT_FOUND",
+  "CASH_VOUCHER_ALREADY_VOIDED",
+  "FISCAL_YEAR_CLOSED",
   // Accounting v4.0 — books, accounts, system accounts, roles
   "ACC_BOOK_ALREADY_INITIALIZED",
   "ACC_MOTHER_BOOK_REQUIRED",
@@ -763,6 +832,82 @@ function stringList(value: unknown): string[] | undefined {
   return Array.isArray(value) && value.every((item) => typeof item === "string")
     ? value
     : undefined;
+}
+
+/*
+ * ==========================================
+ * WHY A SCREEN COULDN'T LOAD
+ * ==========================================
+ *
+ * A page that fails to load says what
+ * happened, never just "something went
+ * wrong":
+ *   forbidden   403 — and which permission
+ *   session     401 — sign in again
+ *   network     no answer from the server
+ *   missing     the server doesn't have this
+ *               endpoint yet ("Cannot GET …")
+ *   known       a business code with its own
+ *               message (e.g. fiscal year not
+ *               set, book not open)
+ *   invalid     400 — the request was refused
+ *   server      5xx
+ *   generic     anything else
+ * `detail` is the server's own sentence, for
+ * support (shown folded, never the code).
+ */
+export type LoadErrorKind = "forbidden" | "session" | "network" | "missing" | "known" | "invalid" | "server" | "generic";
+
+export interface LoadErrorInfo {
+  kind: LoadErrorKind;
+  code: string | null;
+  messageKey: string;
+  permission: string | null;
+  detail: string | null;
+}
+
+export function describeLoadError(error: unknown): LoadErrorInfo {
+  if (error instanceof BackendPendingError) {
+    return { kind: "missing", code: null, messageKey: "server.NOT_CONNECTED", permission: null, detail: error.endpoint };
+  }
+
+  const apiError = toApiError(error);
+  const raw = apiError.data.message ?? apiError.message;
+  const detail = Array.isArray(raw) ? raw.join(" · ") : typeof raw === "string" && raw ? raw : null;
+  const code = apiError.code ?? null;
+  const base = { code, permission: null, detail };
+
+  if (apiError.kind === "network") {
+    return { ...base, kind: "network", messageKey: "server.NETWORK", detail: null };
+  }
+
+  if (apiError.status === 403) {
+    const permission = missingPermissionOf(error);
+
+    return { ...base, kind: "forbidden", messageKey: "server.PERMISSION_DENIED", permission: permission ? describePermission(permission) : null };
+  }
+
+  if (apiError.status === 401) {
+    return { ...base, kind: "session", messageKey: "server.SESSION_EXPIRED" };
+  }
+
+  if (apiError.status === 404 && (!code || code === "NOT_FOUND") && /^Cannot (GET|POST|PUT|PATCH|DELETE) /.test(detail ?? "")) {
+    return { ...base, kind: "missing", messageKey: "server.ENDPOINT_MISSING" };
+  }
+
+  if (code && KNOWN_SERVER_CODES.has(code)) {
+    return { ...base, kind: "known", messageKey: `server.${code}` };
+  }
+
+  if (apiError.status === 400) {
+    return { ...base, kind: "invalid", messageKey: "server.REQUEST_INVALID" };
+  }
+
+  if ((apiError.status ?? 0) >= 500) {
+    return { ...base, kind: "server", messageKey: "server.SERVER_ERROR" };
+  }
+
+  return { ...base, kind: "generic", messageKey: "server.GENERIC" };
 }
 
 export function mapServerError<TField extends string>(

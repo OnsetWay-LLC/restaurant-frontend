@@ -3,7 +3,8 @@
     "cancel": "Cancelar",
     "save": "Guardar",
     "saving": "Guardando…",
-    "noMatches": "Sin resultados"
+    "noMatches": "Sin resultados",
+    "close": "Cerrar"
   },
   "accounts": {
     "title": "Plan de cuentas",
@@ -450,7 +451,12 @@
       "inventory": "Inventario",
       "payroll": "Nómina",
       "advance": "Anticipo",
-      "other": "Otro asiento"
+      "other": "Otro asiento",
+      "receipt": "Cobro",
+      "payment": "Pago",
+      "purchase": "Compra",
+      "opening": "Saldos de apertura",
+      "closing": "Cierre del ejercicio"
     },
     "filters": {
       "status": "Estado del asiento",
@@ -509,6 +515,10 @@
         "amountRequired": "Introduce un importe en el debe o en el haber mayor que cero.",
         "unbalanced": "El debe y el haber deben coincidir.",
         "tooLong": "Es demasiado largo."
+      },
+      "opening": {
+        "title": "Asiento de apertura",
+        "hint": "Uno por libro, solo cuentas de balance."
       }
     },
     "balance": {
@@ -588,7 +598,14 @@
           "title": "Asiento automático de un anticipo",
           "description": "Se creó al pagar o devolver un anticipo. No se puede revertir desde aquí."
         }
-      }
+      },
+      "book": "Libro: {{name}}",
+      "groupTitle": "Parte de una operación entre libros",
+      "groupDescription": "Los asientos de la misma operación en los otros libros (anular uno los anula todos).",
+      "fromSourceTitle": "Asiento automático ({{module}})",
+      "fromSourceDescription": "Se corrige o anula desde su documento de origen, no aquí.",
+      "closingTitle": "Asiento de cierre del ejercicio",
+      "closingDescription": "Protegido: solo se deshace reabriendo el ejercicio."
     },
     "history": {
       "created": "Creado",
@@ -607,6 +624,21 @@
     "errors": {
       "INVALID_DATE_RANGE": "«Desde» debe ser anterior a «Hasta».",
       "INVALID_DATE": "Una de las fechas no es real."
+    },
+    "branchAnalysis": {
+      "title": "Análisis por sucursal",
+      "description": "Solo las líneas etiquetadas con esta sucursal, no todo el libro: el debe y el haber no tienen por qué coincidir."
+    },
+    "toClamped": "«Hasta» no puede ser posterior a hoy: se muestra hasta hoy en lugar de {{date}}.",
+    "unbalanced": "El debe y el haber no coinciden",
+    "difference": "Diferencia",
+    "closingMode": {
+      "label": "Cierre del ejercicio",
+      "after_closing": "Después del cierre",
+      "before_closing": "Como si el ejercicio no estuviera cerrado"
+    },
+    "warnings": {
+      "generic": "Aviso del servidor"
     }
   },
   "ledger": {
@@ -631,6 +663,29 @@
       "account": "Cuenta",
       "description": "Descripción",
       "balance": "Saldo"
+    },
+    "allAccounts": "Todas las cuentas",
+    "export": "Exportar CSV",
+    "exporting": "Exportando…",
+    "exported_one": "1 fila exportada.",
+    "exported_other": "{{count}} filas exportadas.",
+    "hideZero": "Ocultar cuentas en cero",
+    "counter": "Contra {{account}}",
+    "counterMany_one": "Contra 1 cuenta",
+    "counterMany_other": "Contra {{count}} cuentas (asiento compuesto)",
+    "side": {
+      "debit": "D",
+      "credit": "H"
+    },
+    "overview": {
+      "counts": "Se muestran {{shown}} de {{all}} cuentas ({{zero}} sin saldo ni movimientos).",
+      "empty": "No hay cuentas para mostrar",
+      "account": "Cuenta",
+      "opening": "Saldo inicial",
+      "debit": "Debe",
+      "credit": "Haber",
+      "closing": "Saldo final",
+      "totals": "Totales (solo cuentas)"
     }
   },
   "trial": {
@@ -832,5 +887,467 @@
     "noOpenBook": "Aún no hay ningún libro abierto",
     "noOpenBookHint": "Abra primero el libro de la oficina central.",
     "goToBooks": "Libros contables"
+  },
+  "vouchers": {
+    "title": "Cobros y pagos",
+    "description": "Entradas y salidas de dinero de las cuentas de caja y banco, cada una contabilizada al instante como asiento.",
+    "search": "Número, tercero o referencia",
+    "addReceipt": "Recibo de cobro",
+    "addPayment": "Comprobante de pago",
+    "all": "Todos",
+    "kind": "Tipo",
+    "kinds": {
+      "receipt": "Cobro",
+      "payment": "Pago"
+    },
+    "kindHint": {
+      "receipt": "Entra dinero: aumenta la caja o el banco, baja el saldo del tercero.",
+      "payment": "Sale dinero: baja el saldo del tercero, baja la caja o el banco."
+    },
+    "newTitle": {
+      "receipt": "Nuevo recibo de cobro",
+      "payment": "Nuevo comprobante de pago"
+    },
+    "formDescription": "En el libro {{name}}. Al guardar se contabiliza un asiento.",
+    "post": "Guardar y contabilizar",
+    "created": "{{number}} contabilizado.",
+    "empty": "Aún no hay comprobantes",
+    "emptyHint": "Registre el dinero cobrado o pagado con un recibo de cobro o un comprobante de pago.",
+    "pickParty": "Elegir",
+    "noParties": "Nada que elegir",
+    "counterHint": "p. ej., aportación del propietario, un gasto en efectivo, comisiones bancarias.",
+    "amountHint": "El importe total, impuestos incluidos.",
+    "referenceHint": "Número de cheque o transferencia, opcional.",
+    "fields": {
+      "number": "Número",
+      "date": "Fecha",
+      "cash": "Cuenta de caja o banco",
+      "from": "Recibido de",
+      "to": "Pagado a",
+      "partyType": "Tercero",
+      "party": "Tercero",
+      "counter": "Cuenta",
+      "purpose": "Concepto",
+      "amount": "Importe",
+      "method": "Forma de pago",
+      "reference": "Referencia",
+      "description": "Descripción",
+      "status": "Estado",
+      "entry": "Asiento"
+    },
+    "partyTypes": {
+      "supplier": "Proveedor",
+      "delivery_provider": "Empresa de reparto",
+      "employee": "Empleado",
+      "account": "Una cuenta",
+      "customer": "Cliente"
+    },
+    "purposes": {
+      "advance": "Anticipo",
+      "salary": "Salario"
+    },
+    "methods": {
+      "cash": "Efectivo",
+      "bank_transfer": "Transferencia bancaria",
+      "cheque": "Cheque",
+      "card": "Tarjeta",
+      "wallet": "Billetera"
+    },
+    "status": {
+      "posted": "Contabilizado",
+      "voided": "Anulado"
+    },
+    "detailTitle": "Comprobante {{number}}",
+    "voidedTitle": "Este comprobante fue anulado",
+    "void": "Anular comprobante",
+    "voidTitle": "¿Anular {{number}}?",
+    "voidDescription": "Su asiento se revierte. No se puede deshacer.",
+    "voidReason": "Motivo",
+    "voidReasonHint": "De 3 a 500 caracteres.",
+    "voided": "{{number}} anulado.",
+    "errors": {
+      "dateRequired": "Elija la fecha.",
+      "dateInvalid": "No es una fecha válida.",
+      "cashRequired": "Elija la cuenta de caja o banco.",
+      "amount": "Un importe mayor que 0, hasta 4 decimales.",
+      "counterRequired": "Elija la cuenta.",
+      "sameAccount": "No puede ser la propia cuenta de caja.",
+      "partyRequired": "Elija el tercero.",
+      "tooLong": "Es demasiado largo.",
+      "reasonShort": "Al menos 3 caracteres."
+    }
+  },
+  "parties": {
+    "title": "Saldos de terceros",
+    "description": {
+      "supplier": "Lo que debemos a cada proveedor, por antigüedad.",
+      "delivery_provider": "Lo que nos debe cada empresa de reparto, por antigüedad."
+    },
+    "search": "Nombre o código",
+    "type": "Terceros",
+    "types": {
+      "supplier": "Proveedores",
+      "delivery_provider": "Empresas de reparto"
+    },
+    "asOf": "A fecha de",
+    "showAll": "Mostrar saldos en cero",
+    "balance": "Saldo",
+    "aging": {
+      "d0_30": "0–30 días",
+      "d31_60": "31–60",
+      "d61_90": "61–90",
+      "d91_plus": "Más de 90"
+    },
+    "unapplied": "Sin aplicar",
+    "totals": "Totales",
+    "empty": "No hay saldos pendientes",
+    "emptyHint": "Active «Mostrar saldos en cero» para ver a todos.",
+    "back": "Saldos de terceros",
+    "statement": "Extracto de cuenta",
+    "statementTitle": "Extracto — {{name}}",
+    "statementAccount": "Cuenta {{account}} en el libro {{book}}",
+    "opening": "Saldo inicial",
+    "totalDebit": "Total debe",
+    "totalCredit": "Total haber",
+    "closing": "Saldo final",
+    "natural": {
+      "supplier": "debemos",
+      "delivery_provider": "nos deben"
+    },
+    "noMovements": "Sin movimientos en este periodo",
+    "date": "Fecha",
+    "entry": "Asiento",
+    "descriptionCol": "Descripción",
+    "debit": "Debe",
+    "credit": "Haber"
+  },
+  "statements": {
+    "title": "Estados financieros",
+    "description": "Resultados, balance, cambios en el patrimonio, flujos de efectivo e impuesto sobre ventas a partir del mayor, para un libro.",
+    "tabs": {
+      "income": "Resultados",
+      "balance": "Balance",
+      "equity": "Cambios en el patrimonio",
+      "cash": "Flujos de efectivo",
+      "tax": "Impuesto sobre ventas"
+    },
+    "asOf": "A fecha de",
+    "branchTag": "Sucursal",
+    "branchTagHint": "Solo las líneas etiquetadas con esta sucursal.",
+    "pickDates": "Elige el período",
+    "pickDatesHint": "Este estado necesita ambas fechas, la primera anterior a la segunda.",
+    "noLines": "No hay nada en esta sección.",
+    "summary": "Resumen",
+    "total": "Total",
+    "sections": {
+      "revenue": "Ingresos",
+      "cost_of_sales": "Costo de ventas",
+      "operating_expenses": "Gastos operativos",
+      "other": "Otros",
+      "assets": "Activos",
+      "liabilities": "Pasivos",
+      "equity": "Patrimonio",
+      "operating": "Actividades de operación",
+      "investing": "Actividades de inversión",
+      "financing": "Actividades de financiación"
+    },
+    "income": {
+      "net_sales": "Ventas netas",
+      "cost_of_sales": "Costo de ventas",
+      "gross_profit": "Utilidad bruta",
+      "margin": "Margen del {{pct}} %",
+      "operating_expenses": "Gastos operativos",
+      "operating_profit": "Utilidad operativa",
+      "financial_expenses": "Gastos financieros",
+      "other_income": "Otros ingresos",
+      "other_expenses": "Otros gastos",
+      "net_income": "Resultado neto"
+    },
+    "balance": {
+      "balanced": "Cuadrado al {{date}}.",
+      "unbalanced": "Los activos no equivalen a los pasivos más el patrimonio",
+      "current_result": "Resultado de períodos aún no cerrados (en el patrimonio)",
+      "total_assets": "Total de activos",
+      "total_liabilities": "Total de pasivos",
+      "total_equity": "Total del patrimonio",
+      "total_liabilities_and_equity": "Total de pasivos y patrimonio"
+    },
+    "equity": {
+      "item": "Concepto",
+      "opening": "Saldo inicial",
+      "additions": "Aumentos",
+      "deductions": "Disminuciones",
+      "closing": "Saldo final",
+      "rows": {
+        "period_result": "Resultado del período"
+      }
+    },
+    "cash": {
+      "unclassified_one": "1 cuenta no tiene clase de flujo de efectivo",
+      "unclassified_other": "{{count}} cuentas no tienen clase de flujo de efectivo",
+      "classify": "Clasificar en el plan de cuentas",
+      "notMatched": "El flujo de efectivo no coincide con la variación del efectivo",
+      "net_income": "Resultado neto",
+      "opening_cash": "Efectivo al inicio",
+      "net_change": "Variación neta del efectivo",
+      "closing_cash": "Efectivo al final"
+    },
+    "tax": {
+      "hint": "Desde el mayor, no desde la declaración presentada.",
+      "notMapped": "Las cuentas del impuesto sobre ventas no están asignadas en este libro",
+      "output": "Impuesto repercutido (en ventas)",
+      "input": "Impuesto soportado (en compras)",
+      "net_sales": "Ventas netas antes de impuestos",
+      "collected": "Cobrado",
+      "claimed": "Deducido",
+      "reductions": "Reducciones",
+      "net": "Neto",
+      "net_vat_for_period": "Impuesto neto del período (positivo = a pagar)",
+      "opening_balance": "Saldo inicial",
+      "paid": "Pagado a Hacienda",
+      "refunded": "Devuelto",
+      "closing_balance": "Saldo final"
+    }
+  },
+  "consolidated": {
+    "title": "Vista consolidada",
+    "description": "Todos los libros lado a lado según el plan de cuentas de la oficina central, con el total.",
+    "account": "Cuenta",
+    "total": "Total",
+    "eliminated": "eliminada",
+    "eliminatedHint": "Las cuentas corrientes entre la oficina central y las sucursales (1108 / 2105) se muestran en gris y se excluyen del total: se compensan entre sí.",
+    "branchOnly": "solo esta sucursal",
+    "matched": "Las cuentas corrientes de la oficina central y las sucursales coinciden.",
+    "mismatch_one": "La cuenta corriente de 1 sucursal no coincide con la oficina central",
+    "mismatch_other": "Las cuentas corrientes de {{count}} sucursales no coinciden con la oficina central",
+    "mismatchLine": "{{name}}: diferencia {{difference}}"
+  },
+  "yearClose": {
+    "title": "Cierre del ejercicio",
+    "description": "Cierra un ejercicio fiscal de un libro: la lista de verificación, una solicitud y luego una aprobación que contabiliza el asiento de cierre. Un ejercicio cerrado queda bloqueado.",
+    "year": "Ejercicio fiscal",
+    "checklist": {
+      "title": "Antes de cerrar {{year}}"
+    },
+    "checks": {
+      "YEAR_ENDED": "El ejercicio ha terminado",
+      "PRIOR_YEARS_CLOSED": "Los ejercicios anteriores están cerrados",
+      "PENDING_ENTRIES": "No hay asientos en borrador ni pendientes en el ejercicio",
+      "OPEN_DOCUMENTS": "No hay documentos abiertos (recuentos, comprobantes, transferencias, recepciones, facturas, devoluciones, nómina)",
+      "PERIODS_STILL_OPEN": "Todos los periodos del ejercicio están cerrados",
+      "CURRENT_ACCOUNTS_MATCHED": "Las cuentas corrientes de la sede central y de la sucursal coinciden",
+      "ACCRUALS_AND_ADJUSTMENTS": "Las periodificaciones y amortizaciones son asientos manuales: asegúrate de que estén contabilizados"
+    },
+    "severity": {
+      "blocking": "Obligatorio",
+      "warning": "Advertencia",
+      "info": "Recordatorio"
+    },
+    "passed": "Correcto",
+    "failed": "Aún no",
+    "openEntries": "Abrir los asientos",
+    "request": "Solicitar cierre",
+    "cantClose": "Corrige primero los puntos obligatorios.",
+    "requestTitle": "¿Solicitar el cierre de {{year}} — {{name}}?",
+    "requestDescription": "Una persona autorizada para aprobar lo cierra. Los ingresos y gastos pasan entonces a resultados acumulados y el ejercicio queda bloqueado.",
+    "note": "Nota (opcional)",
+    "requested": "Cierre de {{year}} solicitado.",
+    "requests": "Solicitudes",
+    "noRequests": "Todavía no se ha solicitado el cierre de este ejercicio.",
+    "round": "Ronda {{n}}",
+    "status": {
+      "requested": "Pendiente de aprobación",
+      "closed": "Cerrado",
+      "rejected": "Rechazado",
+      "cancelled": "Cancelado",
+      "reopen_requested": "Reapertura solicitada",
+      "reopened": "Reabierto"
+    },
+    "netResult": "Resultado del ejercicio",
+    "requestedAt": "Solicitado el {{date}}",
+    "rejectedWith": "Rechazado",
+    "reopenReason": "Motivo de la reapertura",
+    "selfApproval": "Tú lo solicitaste, y la aprobación de tus propias solicitudes está desactivada en la configuración contable.",
+    "actions": {
+      "approve": "Aprobar y cerrar",
+      "reject": "Rechazar",
+      "cancel": "Cancelar solicitud",
+      "requestReopen": "Solicitar reapertura",
+      "approveReopen": "Aprobar reapertura",
+      "rejectReopen": "Rechazar reapertura"
+    },
+    "history": "Historial",
+    "historyHint": "Cada paso de esta ronda (se conserva, nunca se elimina).",
+    "closingEntry": "Asiento de cierre",
+    "reason": "Motivo",
+    "events": {
+      "requested": "Solicitado",
+      "approved": "Aprobado — ejercicio cerrado",
+      "rejected": "Rechazado",
+      "cancelled": "Cancelado",
+      "reopen_requested": "Reapertura solicitada",
+      "reopened": "Reabierto — asiento de cierre revertido",
+      "reopen_rejected": "Reapertura rechazada"
+    },
+    "confirm": {
+      "approve": {
+        "title": "¿Cerrar {{year}}?",
+        "description": "Se contabiliza el asiento de cierre y todos los asientos del ejercicio quedan bloqueados.",
+        "action": "Cerrar el ejercicio",
+        "done": "{{year}} cerrado."
+      },
+      "reject": {
+        "title": "¿Rechazar el cierre de {{year}}?",
+        "description": "El ejercicio sigue abierto.",
+        "action": "Rechazar",
+        "done": "Solicitud rechazada."
+      },
+      "cancel": {
+        "title": "¿Cancelar esta solicitud?",
+        "description": "Puedes volver a solicitarlo más adelante.",
+        "action": "Cancelar solicitud",
+        "done": "Solicitud cancelada."
+      },
+      "request-reopen": {
+        "title": "¿Solicitar la reapertura de {{year}}?",
+        "description": "Decide una persona autorizada para aprobar. Los ejercicios posteriores deben reabrirse primero.",
+        "action": "Solicitar reapertura",
+        "done": "Reapertura solicitada."
+      },
+      "approve-reopen": {
+        "title": "¿Reabrir {{year}}?",
+        "description": "Se revierte el asiento de cierre y el ejercicio vuelve a admitir asientos.",
+        "action": "Reabrir",
+        "done": "{{year}} reabierto."
+      },
+      "reject-reopen": {
+        "title": "¿Rechazar la reapertura de {{year}}?",
+        "description": "El ejercicio sigue cerrado.",
+        "action": "Rechazar",
+        "done": "Reapertura rechazada."
+      }
+    },
+    "opening": {
+      "title": "Saldos de apertura de {{year}}",
+      "hint": "Cuentas de balance al {{date}} — solo informativo; el ejercicio siguiente continúa desde el libro.",
+      "notClosed": "El ejercicio aún no está cerrado: los beneficios siguen en las cuentas de resultados.",
+      "none": "No hay nada que mostrar.",
+      "account": "Cuenta"
+    },
+    "selfApprovalTitle": "Usted hizo esta solicitud"
+  },
+  "taxReturn": {
+    "title": "Declaración de impuestos",
+    "description": "La declaración del impuesto sobre las ventas a partir de los libros: revisa las facturas de compra, completa lo que falte, aprueba y luego registra el número de notificación del portal.",
+    "internalTitle": "Declaración interna — no se presenta en ningún sitio",
+    "internalDescription": "No se envía a la oficina tributaria. Preséntala tú mismo en el portal y luego registra aquí el número de notificación.",
+    "form": "Formulario",
+    "forms": {
+      "JO_GST": "Impuesto general sobre las ventas (JO_GST)",
+      "JO_SPECIAL": "Impuesto especial sobre las ventas (JO_SPECIAL)"
+    },
+    "saved_list": "Declaraciones guardadas",
+    "preview": "Nueva (vista previa)",
+    "previewHint": "Esto es una vista previa: guarda el borrador para conservar lo que escribas.",
+    "tabs": {
+      "boxes": "Casillas",
+      "inputs": "Revisión de soportado"
+    },
+    "complete": "Completa",
+    "incomplete": "Aún incompleta",
+    "due": "Vence aproximadamente el {{date}}",
+    "filed": "Presentada: notificación {{reference}}",
+    "status": {
+      "draft": "Borrador",
+      "approved": "Aprobada",
+      "amended": "Rectificada",
+      "superseded": "Sustituida por una rectificación"
+    },
+    "sections": {
+      "sales": "Ventas",
+      "purchases": "Compras e importaciones",
+      "totals": "Totales",
+      "adjustments": "Saldos y ajustes"
+    },
+    "box": "Casilla",
+    "item": "Concepto",
+    "value": "Valor",
+    "tax": "Impuesto",
+    "inputFor": "Casilla {{box}} — {{field}}",
+    "sources": {
+      "ledger": "del libro mayor",
+      "documents": "de facturas de compra",
+      "prior_return": "de la última declaración",
+      "manual": "introducido",
+      "defaulted": "0 por defecto",
+      "formula": "calculado",
+      "needs_input": "por completar"
+    },
+    "boxes": {
+      "1": "Saldo a favor de la declaración anterior",
+      "3_16": "Aduana: importaciones al 16 %",
+      "6_16": "Ventas locales al 16 %",
+      "6_10": "Ventas locales al 10 %",
+      "6_4": "Ventas locales al 4 %",
+      "7": "Ventas exentas",
+      "12": "Compras locales (IVA soportado)",
+      "13": "Ajustes",
+      "15": "Total del IVA repercutido",
+      "18": "Cuota neta a pagar (negativa = a compensar)"
+    },
+    "warnings": {
+      "INPUT_REVIEW_PENDING": "Algunas facturas de compra esperan una decisión de deducibilidad (Revisión de soportado).",
+      "SALES_RATE_IMPLIED": "Las ventas se asignaron a un único tipo desde el libro mayor: desglósalas manualmente si están mezcladas.",
+      "generic": "Aviso del servidor"
+    },
+    "netPayable": "Cuota a ingresar",
+    "saveDraft": "Guardar borrador",
+    "saved": "Borrador guardado.",
+    "approve": "Aprobar",
+    "recordFiling": "Registrar número de notificación",
+    "amend": "Rectificar",
+    "reference": "Número de notificación del portal",
+    "selfApproval": "Tú preparaste esta declaración; la aprueba otra persona (salvo que la autoaprobación esté activada).",
+    "confirm": {
+      "approve": {
+        "title": "¿Aprobar esta declaración?",
+        "description": "Sus importes quedan bloqueados. Los cambios posteriores requieren una rectificación.",
+        "action": "Aprobar",
+        "done": "Declaración aprobada."
+      },
+      "record-filing": {
+        "title": "Registrar el número de notificación",
+        "description": "El número que dio el portal al presentarla.",
+        "action": "Guardar",
+        "done": "Número de notificación registrado."
+      },
+      "amend": {
+        "title": "¿Rectificar esta declaración?",
+        "description": "Se crea una nueva copia en borrador; esta se marca como sustituida.",
+        "action": "Rectificar",
+        "done": "Borrador de rectificación creado."
+      }
+    },
+    "reviews": {
+      "hint": "El IVA soportado solo cuenta cuando su factura se marca como deducible (pasó por JoFotara).",
+      "none": "No hay facturas de compra pendientes.",
+      "allEligible": "Marcar todas como deducibles",
+      "document": "Documento",
+      "supplier": "Proveedor",
+      "taxable": "Base imponible",
+      "decision": "Decisión",
+      "eligible": "Deducible",
+      "notEligible": "No deducible",
+      "notEligibleTitle": "¿{{number}} no deducible?",
+      "notEligibleDescription": "Su impuesto no se deducirá.",
+      "reason": "Motivo",
+      "saved_one": "1 decisión guardada.",
+      "saved_other": "{{count}} decisiones guardadas.",
+      "types": {
+        "invoice": "Factura",
+        "supplier_return": "Devolución a proveedor"
+      }
+    },
+    "selfApprovalTitle": "Usted preparó esta declaración"
   }
 }

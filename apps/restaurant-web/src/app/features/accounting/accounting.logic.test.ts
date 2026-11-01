@@ -148,6 +148,7 @@ describe("journal entry form", () => {
   const values = (lines: EntryFormValues["lines"]): EntryFormValues => ({
     date: "2026-10-01",
     description: "Cash to bank",
+    isOpening: false,
     lines,
   });
 

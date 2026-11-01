@@ -3,7 +3,8 @@
     "cancel": "İptal",
     "save": "Kaydet",
     "saving": "Kaydediliyor…",
-    "noMatches": "Sonuç yok"
+    "noMatches": "Sonuç yok",
+    "close": "Kapat"
   },
   "accounts": {
     "title": "Hesap planı",
@@ -450,7 +451,12 @@
       "inventory": "Stok",
       "payroll": "Bordro",
       "advance": "Avans",
-      "other": "Diğer kayıt"
+      "other": "Diğer kayıt",
+      "receipt": "Tahsilat",
+      "payment": "Tediye",
+      "purchase": "Satın alma",
+      "opening": "Açılış bakiyeleri",
+      "closing": "Yıl sonu kapanışı"
     },
     "filters": {
       "status": "Kayıt durumu",
@@ -509,6 +515,10 @@
         "amountRequired": "Sıfırdan büyük bir borç ya da alacak girin.",
         "unbalanced": "Borç ve alacak eşit olmalı.",
         "tooLong": "Bu çok uzun."
+      },
+      "opening": {
+        "title": "Açılış fişi",
+        "hint": "Defter başına bir tane, yalnızca bilanço hesapları."
       }
     },
     "balance": {
@@ -588,7 +598,14 @@
           "title": "Personel avansından otomatik kayıt",
           "description": "Bir avans ödendiğinde veya geri ödendiğinde oluşturuldu. Buradan ters çevrilemez."
         }
-      }
+      },
+      "book": "Defter: {{name}}",
+      "groupTitle": "Defterler arası bir işlemin parçası",
+      "groupDescription": "Aynı işlemin diğer defterlerdeki fişleri (birini ters kaydetmek hepsini ters kaydeder).",
+      "fromSourceTitle": "Otomatik fiş ({{module}})",
+      "fromSourceDescription": "Burada değil, kaynak belgesinden düzeltilir veya ters kaydedilir.",
+      "closingTitle": "Yıl sonu kapanış fişi",
+      "closingDescription": "Korumalı: yalnızca yıl yeniden açılarak geri alınır."
     },
     "history": {
       "created": "Oluşturuldu",
@@ -607,6 +624,21 @@
     "errors": {
       "INVALID_DATE_RANGE": "«Başlangıç», «Bitiş»ten önce olmalı.",
       "INVALID_DATE": "Tarihlerden biri geçerli değil."
+    },
+    "branchAnalysis": {
+      "title": "Şube analizi",
+      "description": "Defterin tamamı değil, yalnızca bu şubeyle etiketlenmiş satırlar: borç ve alacak eşit olmayabilir."
+    },
+    "toClamped": "\"Bitiş\" bugünden sonra olamaz: {{date}} yerine bugüne kadar gösteriliyor.",
+    "unbalanced": "Borç ve alacak eşit değil",
+    "difference": "Fark",
+    "closingMode": {
+      "label": "Yıl sonu kapanışı",
+      "after_closing": "Kapanıştan sonra",
+      "before_closing": "Yıl kapanmamış gibi"
+    },
+    "warnings": {
+      "generic": "Sunucudan not"
     }
   },
   "ledger": {
@@ -631,6 +663,29 @@
       "account": "Hesap",
       "description": "Açıklama",
       "balance": "Bakiye"
+    },
+    "allAccounts": "Tüm hesaplar",
+    "export": "CSV dışa aktar",
+    "exporting": "Dışa aktarılıyor…",
+    "exported_one": "1 satır dışa aktarıldı.",
+    "exported_other": "{{count}} satır dışa aktarıldı.",
+    "hideZero": "Sıfır bakiyeli hesapları gizle",
+    "counter": "Karşı hesap: {{account}}",
+    "counterMany_one": "Karşı hesap: 1 hesap",
+    "counterMany_other": "Karşı hesap: {{count}} hesap (birleşik kayıt)",
+    "side": {
+      "debit": "B",
+      "credit": "A"
+    },
+    "overview": {
+      "counts": "{{all}} hesaptan {{shown}} tanesi gösteriliyor ({{zero}} hesapta bakiye veya hareket yok).",
+      "empty": "Gösterilecek hesap yok",
+      "account": "Hesap",
+      "opening": "Açılış",
+      "debit": "Borç",
+      "credit": "Alacak",
+      "closing": "Kapanış",
+      "totals": "Toplamlar (yalnızca hesaplar)"
     }
   },
   "trial": {
@@ -832,5 +887,467 @@
     "noOpenBook": "Henüz açık defter yok",
     "noOpenBookHint": "Önce merkez ofis defterini açın.",
     "goToBooks": "Muhasebe defterleri"
+  },
+  "vouchers": {
+    "title": "Tahsilat ve tediyeler",
+    "description": "Kasa ve banka hesaplarına para giriş ve çıkışları; her biri anında fiş olarak kaydedilir.",
+    "search": "Numara, cari veya referans",
+    "addReceipt": "Tahsilat makbuzu",
+    "addPayment": "Tediye makbuzu",
+    "all": "Tümü",
+    "kind": "Tür",
+    "kinds": {
+      "receipt": "Tahsilat",
+      "payment": "Tediye"
+    },
+    "kindHint": {
+      "receipt": "Para girer: kasa veya banka artar, carinin bakiyesi azalır.",
+      "payment": "Para çıkar: carinin bakiyesi azalır, kasa veya banka azalır."
+    },
+    "newTitle": {
+      "receipt": "Yeni tahsilat makbuzu",
+      "payment": "Yeni tediye makbuzu"
+    },
+    "formDescription": "{{name}} defterinde. Kaydedildiğinde bir fiş oluşturur.",
+    "post": "Kaydet ve muhasebeleştir",
+    "created": "{{number}} muhasebeleştirildi.",
+    "empty": "Henüz makbuz yok",
+    "emptyHint": "Alınan veya ödenen parayı tahsilat ya da tediye makbuzuyla kaydedin.",
+    "pickParty": "Seçin",
+    "noParties": "Seçilecek bir şey yok",
+    "counterHint": "örn. işletme sahibinin parası, nakit bir gider, banka masrafları.",
+    "amountHint": "Vergi dahil toplam tutar.",
+    "referenceHint": "Çek veya havale numarası, isteğe bağlı.",
+    "fields": {
+      "number": "Numara",
+      "date": "Tarih",
+      "cash": "Kasa veya banka hesabı",
+      "from": "Kimden alındı",
+      "to": "Kime ödendi",
+      "partyType": "Cari",
+      "party": "Cari",
+      "counter": "Hesap",
+      "purpose": "Amaç",
+      "amount": "Tutar",
+      "method": "Ödeme yöntemi",
+      "reference": "Referans",
+      "description": "Açıklama",
+      "status": "Durum",
+      "entry": "Fiş"
+    },
+    "partyTypes": {
+      "supplier": "Tedarikçi",
+      "delivery_provider": "Teslimat şirketi",
+      "employee": "Çalışan",
+      "account": "Bir hesap",
+      "customer": "Müşteri"
+    },
+    "purposes": {
+      "advance": "Avans",
+      "salary": "Maaş"
+    },
+    "methods": {
+      "cash": "Nakit",
+      "bank_transfer": "Banka havalesi",
+      "cheque": "Çek",
+      "card": "Kart",
+      "wallet": "Cüzdan"
+    },
+    "status": {
+      "posted": "Muhasebeleştirildi",
+      "voided": "İptal edildi"
+    },
+    "detailTitle": "Makbuz {{number}}",
+    "voidedTitle": "Bu makbuz iptal edildi",
+    "void": "Makbuzu iptal et",
+    "voidTitle": "{{number}} iptal edilsin mi?",
+    "voidDescription": "Fişi ters kaydedilir. Bu işlem geri alınamaz.",
+    "voidReason": "Neden",
+    "voidReasonHint": "3 ile 500 karakter arası.",
+    "voided": "{{number}} iptal edildi.",
+    "errors": {
+      "dateRequired": "Tarihi seçin.",
+      "dateInvalid": "Geçerli bir tarih değil.",
+      "cashRequired": "Kasa veya banka hesabını seçin.",
+      "amount": "0'dan büyük, en fazla 4 ondalıklı bir tutar.",
+      "counterRequired": "Hesabı seçin.",
+      "sameAccount": "Kasa hesabının kendisi olamaz.",
+      "partyRequired": "Cariyi seçin.",
+      "tooLong": "Çok uzun.",
+      "reasonShort": "En az 3 karakter."
+    }
+  },
+  "parties": {
+    "title": "Cari bakiyeler",
+    "description": {
+      "supplier": "Her tedarikçiye borcumuz, yaşlandırmaya göre.",
+      "delivery_provider": "Her teslimat şirketinin bize borcu, yaşlandırmaya göre."
+    },
+    "search": "Ad veya kod",
+    "type": "Cariler",
+    "types": {
+      "supplier": "Tedarikçiler",
+      "delivery_provider": "Teslimat şirketleri"
+    },
+    "asOf": "Tarih itibarıyla",
+    "showAll": "Sıfır bakiyeleri göster",
+    "balance": "Bakiye",
+    "aging": {
+      "d0_30": "0–30 gün",
+      "d31_60": "31–60",
+      "d61_90": "61–90",
+      "d91_plus": "90 üzeri"
+    },
+    "unapplied": "Eşleştirilmemiş",
+    "totals": "Toplamlar",
+    "empty": "Açık bakiye yok",
+    "emptyHint": "Herkesi görmek için “Sıfır bakiyeleri göster”i açın.",
+    "back": "Cari bakiyeler",
+    "statement": "Hesap ekstresi",
+    "statementTitle": "Ekstre — {{name}}",
+    "statementAccount": "{{book}} defterindeki {{account}} hesabı",
+    "opening": "Açılış bakiyesi",
+    "totalDebit": "Toplam borç",
+    "totalCredit": "Toplam alacak",
+    "closing": "Kapanış bakiyesi",
+    "natural": {
+      "supplier": "borçluyuz",
+      "delivery_provider": "alacaklıyız"
+    },
+    "noMovements": "Bu dönemde hareket yok",
+    "date": "Tarih",
+    "entry": "Fiş",
+    "descriptionCol": "Açıklama",
+    "debit": "Borç",
+    "credit": "Alacak"
+  },
+  "statements": {
+    "title": "Finansal tablolar",
+    "description": "Defterden gelir tablosu, bilanço, özkaynak değişimleri, nakit akışı ve satış vergisi — tek bir defter için.",
+    "tabs": {
+      "income": "Gelir tablosu",
+      "balance": "Bilanço",
+      "equity": "Özkaynak değişim tablosu",
+      "cash": "Nakit akış tablosu",
+      "tax": "Satış vergisi"
+    },
+    "asOf": "Tarih itibarıyla",
+    "branchTag": "Şube",
+    "branchTagHint": "Yalnızca bu şubeyle etiketlenmiş satırlar.",
+    "pickDates": "Dönemi seçin",
+    "pickDatesHint": "Bu tablo için iki tarih de gereklidir; ilki ikincisinden önce olmalıdır.",
+    "noLines": "Bu bölümde bir şey yok.",
+    "summary": "Özet",
+    "total": "Toplam",
+    "sections": {
+      "revenue": "Hasılat",
+      "cost_of_sales": "Satışların maliyeti",
+      "operating_expenses": "Faaliyet giderleri",
+      "other": "Diğer",
+      "assets": "Varlıklar",
+      "liabilities": "Yükümlülükler",
+      "equity": "Özkaynaklar",
+      "operating": "İşletme faaliyetleri",
+      "investing": "Yatırım faaliyetleri",
+      "financing": "Finansman faaliyetleri"
+    },
+    "income": {
+      "net_sales": "Net satışlar",
+      "cost_of_sales": "Satışların maliyeti",
+      "gross_profit": "Brüt kâr",
+      "margin": "%{{pct}} marj",
+      "operating_expenses": "Faaliyet giderleri",
+      "operating_profit": "Faaliyet kârı",
+      "financial_expenses": "Finansman giderleri",
+      "other_income": "Diğer gelirler",
+      "other_expenses": "Diğer giderler",
+      "net_income": "Net dönem kârı"
+    },
+    "balance": {
+      "balanced": "{{date}} itibarıyla dengede.",
+      "unbalanced": "Varlıklar, yükümlülükler ve özkaynakların toplamına eşit değil",
+      "current_result": "Henüz kapanmamış dönemlerin sonucu (özkaynaklarda)",
+      "total_assets": "Toplam varlıklar",
+      "total_liabilities": "Toplam yükümlülükler",
+      "total_equity": "Toplam özkaynaklar",
+      "total_liabilities_and_equity": "Toplam yükümlülükler ve özkaynaklar"
+    },
+    "equity": {
+      "item": "Kalem",
+      "opening": "Açılış",
+      "additions": "Artışlar",
+      "deductions": "Azalışlar",
+      "closing": "Kapanış",
+      "rows": {
+        "period_result": "Dönem sonucu"
+      }
+    },
+    "cash": {
+      "unclassified_one": "1 hesabın nakit akışı sınıfı yok",
+      "unclassified_other": "{{count}} hesabın nakit akışı sınıfı yok",
+      "classify": "Hesap planında sınıflandır",
+      "notMatched": "Nakit akışı, nakitteki değişimle eşleşmiyor",
+      "net_income": "Net dönem kârı",
+      "opening_cash": "Dönem başı nakit",
+      "net_change": "Nakitteki net değişim",
+      "closing_cash": "Dönem sonu nakit"
+    },
+    "tax": {
+      "hint": "Defterden alınmıştır, verilen vergi beyannamesinden değil.",
+      "notMapped": "Bu defterde satış vergisi hesapları eşlenmemiş",
+      "output": "Hesaplanan vergi (satışlarda)",
+      "input": "İndirilecek vergi (alışlarda)",
+      "net_sales": "Vergi öncesi net satışlar",
+      "collected": "Tahsil edilen",
+      "claimed": "İndirilen",
+      "reductions": "İndirimler",
+      "net": "Net",
+      "net_vat_for_period": "Dönemin net vergisi (pozitif = ödenecek)",
+      "opening_balance": "Açılış bakiyesi",
+      "paid": "Vergi dairesine ödenen",
+      "refunded": "İade edilen",
+      "closing_balance": "Kapanış bakiyesi"
+    }
+  },
+  "consolidated": {
+    "title": "Konsolide görünüm",
+    "description": "Tüm defterler, merkez ofisin hesap planına göre yan yana, toplamla birlikte.",
+    "account": "Hesap",
+    "total": "Toplam",
+    "eliminated": "elimine edildi",
+    "eliminatedHint": "Merkez ofis ile şubeler arasındaki cari hesaplar (1108 / 2105) gri gösterilir ve toplama dahil edilmez: birbirlerini sıfırlarlar.",
+    "branchOnly": "yalnızca bu şube",
+    "matched": "Merkez ofis ve şube cari hesapları eşleşiyor.",
+    "mismatch_one": "1 şubenin cari hesabı merkez ofisle eşleşmiyor",
+    "mismatch_other": "{{count}} şubenin cari hesabı merkez ofisle eşleşmiyor",
+    "mismatchLine": "{{name}}: fark {{difference}}"
+  },
+  "yearClose": {
+    "title": "Yıl sonu kapanışı",
+    "description": "Bir defter için mali yılı kapatın: kontrol listesi, bir talep ve ardından kapanış kaydını işleyen bir onay. Kapatılan yıl dondurulur.",
+    "year": "Mali yıl",
+    "checklist": {
+      "title": "{{year}} kapatılmadan önce"
+    },
+    "checks": {
+      "YEAR_ENDED": "Yıl sona erdi",
+      "PRIOR_YEARS_CLOSED": "Önceki yıllar kapatıldı",
+      "PENDING_ENTRIES": "Yılda taslak veya bekleyen kayıt yok",
+      "OPEN_DOCUMENTS": "Açık belge yok (sayımlar, fişler, transferler, mal kabuller, faturalar, iadeler, bordro)",
+      "PERIODS_STILL_OPEN": "Yılın tüm dönemleri kapatıldı",
+      "CURRENT_ACCOUNTS_MATCHED": "Merkez ve şube cari hesapları birbirini tutuyor",
+      "ACCRUALS_AND_ADJUSTMENTS": "Tahakkuklar ve amortismanlar manuel kayıtlardır: işlendiklerinden emin olun"
+    },
+    "severity": {
+      "blocking": "Zorunlu",
+      "warning": "Uyarı",
+      "info": "Hatırlatma"
+    },
+    "passed": "Tamam",
+    "failed": "Henüz değil",
+    "openEntries": "Kayıtları aç",
+    "request": "Kapanış talep et",
+    "cantClose": "Önce zorunlu maddeleri düzeltin.",
+    "requestTitle": "{{year}} kapanışı talep edilsin mi — {{name}}?",
+    "requestDescription": "Onay yetkisi olan biri kapatır. Gelir ve giderler ardından geçmiş yıl kârlarına aktarılır ve yıl dondurulur.",
+    "note": "Not (isteğe bağlı)",
+    "requested": "{{year}} kapanışı talep edildi.",
+    "requests": "Talepler",
+    "noRequests": "Bu yıl için henüz kapanış talep edilmedi.",
+    "round": "Tur {{n}}",
+    "status": {
+      "requested": "Onay bekliyor",
+      "closed": "Kapatıldı",
+      "rejected": "Reddedildi",
+      "cancelled": "İptal edildi",
+      "reopen_requested": "Yeniden açma talep edildi",
+      "reopened": "Yeniden açıldı"
+    },
+    "netResult": "Yılın sonucu",
+    "requestedAt": "{{date}} tarihinde talep edildi",
+    "rejectedWith": "Reddedildi",
+    "reopenReason": "Yeniden açma nedeni",
+    "selfApproval": "Talebi siz yaptınız ve kendi taleplerinizi onaylama muhasebe ayarlarında kapalı.",
+    "actions": {
+      "approve": "Onayla ve kapat",
+      "reject": "Reddet",
+      "cancel": "Talebi iptal et",
+      "requestReopen": "Yeniden açma talep et",
+      "approveReopen": "Yeniden açmayı onayla",
+      "rejectReopen": "Yeniden açmayı reddet"
+    },
+    "history": "Geçmiş",
+    "historyHint": "Bu turun her adımı (saklanır, asla silinmez).",
+    "closingEntry": "Kapanış kaydı",
+    "reason": "Neden",
+    "events": {
+      "requested": "Talep edildi",
+      "approved": "Onaylandı — yıl kapatıldı",
+      "rejected": "Reddedildi",
+      "cancelled": "İptal edildi",
+      "reopen_requested": "Yeniden açma talep edildi",
+      "reopened": "Yeniden açıldı — kapanış kaydı ters çevrildi",
+      "reopen_rejected": "Yeniden açma reddedildi"
+    },
+    "confirm": {
+      "approve": {
+        "title": "{{year}} kapatılsın mı?",
+        "description": "Kapanış kaydı işlenir ve yıldaki tüm kayıtlar dondurulur.",
+        "action": "Yılı kapat",
+        "done": "{{year}} kapatıldı."
+      },
+      "reject": {
+        "title": "{{year}} kapanışı reddedilsin mi?",
+        "description": "Yıl açık kalır.",
+        "action": "Reddet",
+        "done": "Talep reddedildi."
+      },
+      "cancel": {
+        "title": "Bu talep iptal edilsin mi?",
+        "description": "Daha sonra yeniden talep edebilirsiniz.",
+        "action": "Talebi iptal et",
+        "done": "Talep iptal edildi."
+      },
+      "request-reopen": {
+        "title": "{{year}} yeniden açma talep edilsin mi?",
+        "description": "Onay yetkisi olan biri karar verir. Sonraki yıllar önce yeniden açılmalıdır.",
+        "action": "Yeniden açma talep et",
+        "done": "Yeniden açma talep edildi."
+      },
+      "approve-reopen": {
+        "title": "{{year}} yeniden açılsın mı?",
+        "description": "Kapanış kaydı ters çevrilir ve yıl yeniden kayıt kabul eder.",
+        "action": "Yeniden aç",
+        "done": "{{year}} yeniden açıldı."
+      },
+      "reject-reopen": {
+        "title": "{{year}} yeniden açma reddedilsin mi?",
+        "description": "Yıl kapalı kalır.",
+        "action": "Reddet",
+        "done": "Yeniden açma reddedildi."
+      }
+    },
+    "opening": {
+      "title": "{{year}} açılış bakiyeleri",
+      "hint": "{{date}} itibarıyla bilanço hesapları — yalnızca gösterim; sonraki yıl defterden devam eder.",
+      "notClosed": "Yıl henüz kapatılmadı: kârlar hâlâ gelir tablosu hesaplarında.",
+      "none": "Gösterilecek bir şey yok.",
+      "account": "Hesap"
+    },
+    "selfApprovalTitle": "Bu talebi siz yaptınız"
+  },
+  "taxReturn": {
+    "title": "Vergi beyannamesi",
+    "description": "Defterlerden satış vergisi beyannamesi: alış faturalarını inceleyin, eksikleri doldurun, onaylayın ve ardından portalın bildirim numarasını kaydedin.",
+    "internalTitle": "Dahili beyanname — hiçbir yere verilmez",
+    "internalDescription": "Vergi dairesine gönderilmez. Portalda kendiniz verin, ardından bildirim numarasını buraya kaydedin.",
+    "form": "Form",
+    "forms": {
+      "JO_GST": "Genel satış vergisi (JO_GST)",
+      "JO_SPECIAL": "Özel satış vergisi (JO_SPECIAL)"
+    },
+    "saved_list": "Kaydedilen beyannameler",
+    "preview": "Yeni (önizleme)",
+    "previewHint": "Bu bir önizlemedir: yazdıklarınızı korumak için taslağı kaydedin.",
+    "tabs": {
+      "boxes": "Kutular",
+      "inputs": "İndirilecek vergi incelemesi"
+    },
+    "complete": "Tamamlandı",
+    "incomplete": "Henüz tamamlanmadı",
+    "due": "Son tarih yaklaşık {{date}}",
+    "filed": "Verildi: bildirim {{reference}}",
+    "status": {
+      "draft": "Taslak",
+      "approved": "Onaylandı",
+      "amended": "Düzeltildi",
+      "superseded": "Düzeltme ile değiştirildi"
+    },
+    "sections": {
+      "sales": "Satışlar",
+      "purchases": "Alışlar ve ithalatlar",
+      "totals": "Toplamlar",
+      "adjustments": "Bakiyeler ve düzeltmeler"
+    },
+    "box": "Kutu",
+    "item": "Kalem",
+    "value": "Değer",
+    "tax": "Vergi",
+    "inputFor": "Kutu {{box}} — {{field}}",
+    "sources": {
+      "ledger": "defter-i kebirden",
+      "documents": "alış faturalarından",
+      "prior_return": "son beyannameden",
+      "manual": "girildi",
+      "defaulted": "varsayılan 0",
+      "formula": "hesaplandı",
+      "needs_input": "doldurulacak"
+    },
+    "boxes": {
+      "1": "Önceki beyandan devreden alacak",
+      "3_16": "Gümrük: %16 ithalat",
+      "6_16": "%16 yurt içi satışlar",
+      "6_10": "%10 yurt içi satışlar",
+      "6_4": "%4 yurt içi satışlar",
+      "7": "İstisna satışlar",
+      "12": "Yurt içi alışlar (indirilecek vergi)",
+      "13": "Düzeltmeler",
+      "15": "Toplam hesaplanan vergi",
+      "18": "Ödenecek net vergi (negatif = devreden)"
+    },
+    "warnings": {
+      "INPUT_REVIEW_PENDING": "Bazı alış faturaları indirilebilirlik kararı bekliyor (İndirilecek vergi incelemesi).",
+      "SALES_RATE_IMPLIED": "Satışlar defter-i kebirden tek bir orana atandı: karışıksa elle ayırın.",
+      "generic": "Sunucudan not"
+    },
+    "netPayable": "Ödenecek net vergi",
+    "saveDraft": "Taslağı kaydet",
+    "saved": "Taslak kaydedildi.",
+    "approve": "Onayla",
+    "recordFiling": "Bildirim numarasını kaydet",
+    "amend": "Düzelt",
+    "reference": "Portal bildirim numarası",
+    "selfApproval": "Bu beyannameyi siz hazırladınız; başka biri onaylar (kendi kendine onay açık değilse).",
+    "confirm": {
+      "approve": {
+        "title": "Bu beyanname onaylansın mı?",
+        "description": "Tutarları dondurulur. Sonraki değişiklikler düzeltme gerektirir.",
+        "action": "Onayla",
+        "done": "Beyanname onaylandı."
+      },
+      "record-filing": {
+        "title": "Bildirim numarasını kaydedin",
+        "description": "Beyanname verildiğinde portalın verdiği numara.",
+        "action": "Kaydet",
+        "done": "Bildirim numarası kaydedildi."
+      },
+      "amend": {
+        "title": "Bu beyanname düzeltilsin mi?",
+        "description": "Yeni bir taslak kopya oluşturulur; bu beyanname değiştirildi olarak işaretlenir.",
+        "action": "Düzelt",
+        "done": "Düzeltme taslağı oluşturuldu."
+      }
+    },
+    "reviews": {
+      "hint": "İndirilecek vergi, yalnızca faturası indirilebilir olarak işaretlendiğinde (JoFotara'dan geçtiğinde) dikkate alınır.",
+      "none": "Bekleyen alış faturası yok.",
+      "allEligible": "Tümünü indirilebilir işaretle",
+      "document": "Belge",
+      "supplier": "Tedarikçi",
+      "taxable": "Matrah",
+      "decision": "Karar",
+      "eligible": "İndirilebilir",
+      "notEligible": "İndirilemez",
+      "notEligibleTitle": "{{number}} indirilemez mi?",
+      "notEligibleDescription": "Vergisi indirilmeyecek.",
+      "reason": "Neden",
+      "saved_one": "1 karar kaydedildi.",
+      "saved_other": "{{count}} karar kaydedildi.",
+      "types": {
+        "invoice": "Fatura",
+        "supplier_return": "Tedarikçi iadesi"
+      }
+    },
+    "selfApprovalTitle": "Bu beyannameyi siz hazırladınız"
   }
 }

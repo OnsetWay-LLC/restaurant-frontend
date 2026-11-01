@@ -10,6 +10,10 @@ import {
   Undo2,
   Wallet,
   FileText,
+  ArrowDownToLine,
+  ArrowUpFromLine,
+  ShoppingCart,
+  Flag,
 } from "lucide-react";
 
 import {
@@ -73,6 +77,11 @@ const TYPE_ICON: Record<EntryType, typeof Boxes> = {
   inventory: Boxes,
   payroll: Wallet,
   advance: HandCoins,
+  receipt: ArrowDownToLine,
+  payment: ArrowUpFromLine,
+  purchase: ShoppingCart,
+  opening: Flag,
+  closing: Lock,
 };
 
 export function EntryTypeBadge({

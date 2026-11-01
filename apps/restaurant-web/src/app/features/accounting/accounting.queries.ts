@@ -20,6 +20,7 @@ import {
   getBookTrees,
   getEntry,
   getLedger,
+  getLedgerOverview,
   getMappings,
   getNextCode,
   getTrialBalance,
@@ -43,6 +44,7 @@ import type {
   CreateAccountRequestDto,
   InitializeBookRequestDto,
   EntryListParams,
+  LedgerOverviewParams,
   LedgerParams,
   SaveEntryRequestDto,
   TrialBalanceParams,
@@ -75,6 +77,7 @@ export const accountingKeys = {
   entries: (params: EntryListParams) => ["accounting", "entries", "list", params] as const,
   entry: (entryId: string) => ["accounting", "entries", "detail", entryId] as const,
   ledger: (params: LedgerParams) => ["accounting", "ledger", params] as const,
+  ledgerOverview: (params: LedgerOverviewParams) => ["accounting", "ledger-overview", params] as const,
   trialBalance: (params: TrialBalanceParams) => ["accounting", "trial-balance", params] as const,
 };
 
@@ -310,6 +313,15 @@ export function useEntryAction(entryId: string) {
     mutationFn: ({ action, body }: { action: EntryAction; body?: { reason?: string; reversal_date?: string } }) =>
       runEntryAction(entryId, action, body),
     onSuccess: refresh,
+  });
+}
+
+export function useLedgerOverview(params: LedgerOverviewParams, enabled = true) {
+  return useQuery({
+    queryKey: accountingKeys.ledgerOverview(params),
+    queryFn: () => getLedgerOverview(params),
+    placeholderData: keepPreviousData,
+    enabled,
   });
 }
 

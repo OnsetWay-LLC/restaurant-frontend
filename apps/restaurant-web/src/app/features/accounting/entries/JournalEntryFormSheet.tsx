@@ -27,6 +27,7 @@ import {
   IconButton,
   InfoBanner,
   Input,
+  Switch,
   Textarea,
   toast,
 } from "@onsetway/ui";
@@ -168,6 +169,7 @@ export function JournalEntryFormSheet({
         : {
             date: todayDay(),
             description: "",
+            isOpening: false,
             lines: [
               emptyLine(),
               emptyLine(),
@@ -176,6 +178,12 @@ export function JournalEntryFormSheet({
       fieldCodes: {
         INVALID_ENTRY_DATE:
           "date",
+        OPENING_ENTRY_EXISTS:
+          "isOpening",
+        OPENING_BALANCE_SHEET_ONLY:
+          "lines",
+        JOURNAL_ENTRY_MIXED_BOOKS:
+          "lines",
         PERIOD_CLOSED:
           "date",
         PERIOD_LOCKED:
@@ -371,6 +379,26 @@ export function JournalEntryFormSheet({
           />
         </FormField>
       </div>
+
+      {!entry && (
+        <Controller
+          control={form.control}
+          name="isOpening"
+          render={({ field }) => (
+            <label className="flex items-start justify-between gap-4 rounded-card border border-border p-3.5">
+              <span>
+                <span className="block type-body-sm font-medium text-fg">{t("entries.form.opening.title")}</span>
+                <span className="block type-caption text-fg-secondary">{t("entries.form.opening.hint")}</span>
+              </span>
+              <Switch
+                aria-label={t("entries.form.opening.title")}
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
+            </label>
+          )}
+        />
+      )}
 
       <section
         aria-labelledby="entry-lines"

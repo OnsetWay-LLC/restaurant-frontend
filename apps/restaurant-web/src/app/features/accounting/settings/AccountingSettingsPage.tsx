@@ -24,7 +24,6 @@ import {
 import {
   Button,
   ConfirmDialog,
-  ErrorState,
   InfoBanner,
   PageHeader,
   Select,
@@ -56,6 +55,10 @@ import {
   useAccountingErrorToast,
 } from "../components/use-accounting-error-toast";
 
+import {
+  AccountingLoadError,
+} from "../components/accounting-load-error";
+
 /*
  * ==========================================
  * ACCOUNTING SETTINGS — /accounting/settings
@@ -83,13 +86,6 @@ export function AccountingSettingsPage() {
       "restaurant/accounting",
     );
 
-  const {
-    t: tCommon,
-  } =
-    useTranslation(
-      "common",
-    );
-
   const canConfigure =
     useHeadOfficeCan(ACC.settingsConfigure);
 
@@ -109,16 +105,12 @@ export function AccountingSettingsPage() {
       {settings.isPending ? (
         <Skeleton className="h-80 rounded-card" />
       ) : settings.isError ? (
-        <div className="rounded-card border border-border bg-surface py-10">
-          <ErrorState
-            title={tCommon("composite.errorTitle")}
-            description={tCommon("composite.errorDescription")}
-            retryLabel={tCommon("composite.retry")}
-            onRetry={() => {
+        <AccountingLoadError
+  error={settings.error}
+  onRetry={() => {
               void settings.refetch();
             }}
-          />
-        </div>
+/>
       ) : (
         <SettingsForm
           key={settings.data.updatedAt ?? "new"}

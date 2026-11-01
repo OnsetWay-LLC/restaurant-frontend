@@ -36,7 +36,6 @@ import {
   Collapsible,
   DeleteDialog,
   EmptyState,
-  ErrorState,
   InfoBanner,
   PageHeader,
   RowActionsMenu,
@@ -98,6 +97,10 @@ import {
 } from "./AccountingSetup";
 
 type View = "book" | "all";
+
+import {
+  AccountingLoadError,
+} from "../components/accounting-load-error";
 
 /*
  * ==========================================
@@ -353,18 +356,14 @@ export function ChartOfAccountsPage() {
       {books.isPending ? (
         <Skeleton className="h-64 rounded-card" />
       ) : failed ? (
-        <div className="rounded-card border border-border bg-surface py-10">
-          <ErrorState
-            title={tCommon("composite.errorTitle")}
-            description={tCommon("composite.errorDescription")}
-            retryLabel={tCommon("composite.retry")}
-            onRetry={() => {
+        <AccountingLoadError
+  error={books.error ?? tree.error ?? groups.error}
+  onRetry={() => {
               void books.refetch();
               void tree.refetch();
               void groups.refetch();
             }}
-          />
-        </div>
+/>
       ) : (
         <>
           {(!mother?.initialized || (settings.data && !settings.data.isConfigured)) && <AccountingSetup mother={mother} />}

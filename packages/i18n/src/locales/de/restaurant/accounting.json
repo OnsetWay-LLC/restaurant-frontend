@@ -3,7 +3,8 @@
     "cancel": "Abbrechen",
     "save": "Speichern",
     "saving": "Wird gespeichert…",
-    "noMatches": "Keine Treffer"
+    "noMatches": "Keine Treffer",
+    "close": "Schließen"
   },
   "accounts": {
     "title": "Kontenplan",
@@ -450,7 +451,12 @@
       "inventory": "Lager",
       "payroll": "Lohnabrechnung",
       "advance": "Vorschuss",
-      "other": "Andere Buchung"
+      "other": "Andere Buchung",
+      "receipt": "Einzahlung",
+      "payment": "Auszahlung",
+      "purchase": "Einkauf",
+      "opening": "Eröffnungssalden",
+      "closing": "Jahresabschluss"
     },
     "filters": {
       "status": "Buchungsstatus",
@@ -509,6 +515,10 @@
         "amountRequired": "Gib einen Soll- oder Haben-Betrag über null ein.",
         "unbalanced": "Soll und Haben müssen gleich sein.",
         "tooLong": "Das ist zu lang."
+      },
+      "opening": {
+        "title": "Eröffnungsbuchung",
+        "hint": "Eine pro Buch, nur Bilanzkonten."
       }
     },
     "balance": {
@@ -588,7 +598,14 @@
           "title": "Automatisch aus einem Mitarbeitervorschuss",
           "description": "Beim Auszahlen oder Zurückzahlen eines Vorschusses erstellt. Kann hier nicht storniert werden."
         }
-      }
+      },
+      "book": "Buch: {{name}}",
+      "groupTitle": "Teil eines buchübergreifenden Vorgangs",
+      "groupDescription": "Die Buchungen desselben Vorgangs in den anderen Büchern (eine Stornierung storniert alle).",
+      "fromSourceTitle": "Automatische Buchung ({{module}})",
+      "fromSourceDescription": "Sie wird im Quellbeleg korrigiert oder storniert, nicht hier.",
+      "closingTitle": "Jahresabschlussbuchung",
+      "closingDescription": "Geschützt: Sie wird nur durch Wiedereröffnen des Jahres rückgängig gemacht."
     },
     "history": {
       "created": "Erfasst",
@@ -607,6 +624,21 @@
     "errors": {
       "INVALID_DATE_RANGE": "„Von“ muss vor „Bis“ liegen.",
       "INVALID_DATE": "Eines der Daten ist ungültig."
+    },
+    "branchAnalysis": {
+      "title": "Filialanalyse",
+      "description": "Nur Zeilen mit dieser Filiale, nicht das ganze Buch: Soll und Haben müssen nicht übereinstimmen."
+    },
+    "toClamped": "„Bis“ darf nicht nach heute liegen: Angezeigt bis heute statt bis {{date}}.",
+    "unbalanced": "Soll und Haben stimmen nicht überein",
+    "difference": "Differenz",
+    "closingMode": {
+      "label": "Jahresabschluss",
+      "after_closing": "Nach Abschluss",
+      "before_closing": "Als wäre das Jahr nicht abgeschlossen"
+    },
+    "warnings": {
+      "generic": "Hinweis vom Server"
     }
   },
   "ledger": {
@@ -631,6 +663,29 @@
       "account": "Konto",
       "description": "Text",
       "balance": "Saldo"
+    },
+    "allAccounts": "Alle Konten",
+    "export": "CSV exportieren",
+    "exporting": "Wird exportiert…",
+    "exported_one": "1 Zeile exportiert.",
+    "exported_other": "{{count}} Zeilen exportiert.",
+    "hideZero": "Konten ohne Saldo ausblenden",
+    "counter": "Gegenkonto {{account}}",
+    "counterMany_one": "Gegen 1 Konto",
+    "counterMany_other": "Gegen {{count}} Konten (Sammelbuchung)",
+    "side": {
+      "debit": "S",
+      "credit": "H"
+    },
+    "overview": {
+      "counts": "{{shown}} von {{all}} Konten angezeigt ({{zero}} ohne Saldo oder Bewegung).",
+      "empty": "Keine Konten anzuzeigen",
+      "account": "Konto",
+      "opening": "Anfangssaldo",
+      "debit": "Soll",
+      "credit": "Haben",
+      "closing": "Endsaldo",
+      "totals": "Summen (nur Konten)"
     }
   },
   "trial": {
@@ -832,5 +887,467 @@
     "noOpenBook": "Noch kein eröffnetes Buch",
     "noOpenBookHint": "Eröffnen Sie zuerst das Buch der Zentrale.",
     "goToBooks": "Buchhaltungsbücher"
+  },
+  "vouchers": {
+    "title": "Ein- und Auszahlungen",
+    "description": "Geldein- und -ausgänge auf Kassen- und Bankkonten, jeweils sofort als Buchung erfasst.",
+    "search": "Nummer, Partner oder Referenz",
+    "addReceipt": "Einzahlungsbeleg",
+    "addPayment": "Auszahlungsbeleg",
+    "all": "Alle",
+    "kind": "Art",
+    "kinds": {
+      "receipt": "Einzahlung",
+      "payment": "Auszahlung"
+    },
+    "kindHint": {
+      "receipt": "Geld geht ein: Kasse oder Bank steigt, der Saldo des Partners sinkt.",
+      "payment": "Geld geht aus: Der Saldo des Partners sinkt, Kasse oder Bank sinkt."
+    },
+    "newTitle": {
+      "receipt": "Neuer Einzahlungsbeleg",
+      "payment": "Neuer Auszahlungsbeleg"
+    },
+    "formDescription": "Im Buch {{name}}. Beim Speichern wird eine Buchung erstellt.",
+    "post": "Speichern und buchen",
+    "created": "{{number}} gebucht.",
+    "empty": "Noch keine Belege",
+    "emptyHint": "Erfassen Sie erhaltenes oder gezahltes Geld mit einem Ein- oder Auszahlungsbeleg.",
+    "pickParty": "Auswählen",
+    "noParties": "Keine Auswahl verfügbar",
+    "counterHint": "z. B. Einlage des Inhabers, eine Barausgabe, Bankgebühren.",
+    "amountHint": "Der volle Betrag inkl. Steuer.",
+    "referenceHint": "Scheck- oder Überweisungsnummer, optional.",
+    "fields": {
+      "number": "Nummer",
+      "date": "Datum",
+      "cash": "Kassen- oder Bankkonto",
+      "from": "Erhalten von",
+      "to": "Gezahlt an",
+      "partyType": "Partner",
+      "party": "Partner",
+      "counter": "Konto",
+      "purpose": "Zweck",
+      "amount": "Betrag",
+      "method": "Zahlungsart",
+      "reference": "Referenz",
+      "description": "Beschreibung",
+      "status": "Status",
+      "entry": "Buchung"
+    },
+    "partyTypes": {
+      "supplier": "Lieferant",
+      "delivery_provider": "Lieferdienst",
+      "employee": "Mitarbeiter",
+      "account": "Ein Konto",
+      "customer": "Kunde"
+    },
+    "purposes": {
+      "advance": "Vorschuss",
+      "salary": "Gehalt"
+    },
+    "methods": {
+      "cash": "Bar",
+      "bank_transfer": "Überweisung",
+      "cheque": "Scheck",
+      "card": "Karte",
+      "wallet": "Wallet"
+    },
+    "status": {
+      "posted": "Gebucht",
+      "voided": "Storniert"
+    },
+    "detailTitle": "Beleg {{number}}",
+    "voidedTitle": "Dieser Beleg wurde storniert",
+    "void": "Beleg stornieren",
+    "voidTitle": "{{number}} stornieren?",
+    "voidDescription": "Die zugehörige Buchung wird storniert. Dies kann nicht rückgängig gemacht werden.",
+    "voidReason": "Grund",
+    "voidReasonHint": "3 bis 500 Zeichen.",
+    "voided": "{{number}} storniert.",
+    "errors": {
+      "dateRequired": "Wählen Sie das Datum.",
+      "dateInvalid": "Das ist kein gültiges Datum.",
+      "cashRequired": "Wählen Sie das Kassen- oder Bankkonto.",
+      "amount": "Ein Betrag über 0, bis zu 4 Dezimalstellen.",
+      "counterRequired": "Wählen Sie das Konto.",
+      "sameAccount": "Es darf nicht das Kassenkonto selbst sein.",
+      "partyRequired": "Wählen Sie den Partner.",
+      "tooLong": "Das ist zu lang.",
+      "reasonShort": "Mindestens 3 Zeichen."
+    }
+  },
+  "parties": {
+    "title": "Partnersalden",
+    "description": {
+      "supplier": "Was wir jedem Lieferanten schulden, nach Alter.",
+      "delivery_provider": "Was jeder Lieferdienst uns schuldet, nach Alter."
+    },
+    "search": "Name oder Code",
+    "type": "Partner",
+    "types": {
+      "supplier": "Lieferanten",
+      "delivery_provider": "Lieferdienste"
+    },
+    "asOf": "Stand",
+    "showAll": "Nullsalden anzeigen",
+    "balance": "Saldo",
+    "aging": {
+      "d0_30": "0–30 Tage",
+      "d31_60": "31–60",
+      "d61_90": "61–90",
+      "d91_plus": "Über 90"
+    },
+    "unapplied": "Nicht zugeordnet",
+    "totals": "Summen",
+    "empty": "Keine offenen Salden",
+    "emptyHint": "Aktivieren Sie „Nullsalden anzeigen“, um alle zu sehen.",
+    "back": "Partnersalden",
+    "statement": "Kontoauszug",
+    "statementTitle": "Kontoauszug — {{name}}",
+    "statementAccount": "Konto {{account}} im Buch {{book}}",
+    "opening": "Anfangssaldo",
+    "totalDebit": "Summe Soll",
+    "totalCredit": "Summe Haben",
+    "closing": "Endsaldo",
+    "natural": {
+      "supplier": "wir schulden",
+      "delivery_provider": "uns geschuldet"
+    },
+    "noMovements": "Keine Bewegungen in diesem Zeitraum",
+    "date": "Datum",
+    "entry": "Buchung",
+    "descriptionCol": "Beschreibung",
+    "debit": "Soll",
+    "credit": "Haben"
+  },
+  "statements": {
+    "title": "Abschlüsse",
+    "description": "Gewinn- und Verlustrechnung, Bilanz, Eigenkapitalveränderungen, Kapitalfluss und Umsatzsteuer aus dem Hauptbuch – für ein Buch.",
+    "tabs": {
+      "income": "GuV",
+      "balance": "Bilanz",
+      "equity": "Eigenkapitalveränderungen",
+      "cash": "Kapitalflussrechnung",
+      "tax": "Umsatzsteuer"
+    },
+    "asOf": "Stichtag",
+    "branchTag": "Filiale",
+    "branchTagHint": "Nur Zeilen mit dieser Filiale.",
+    "pickDates": "Zeitraum wählen",
+    "pickDatesHint": "Diese Aufstellung benötigt beide Daten, das erste vor dem zweiten.",
+    "noLines": "Nichts in diesem Abschnitt.",
+    "summary": "Zusammenfassung",
+    "total": "Summe",
+    "sections": {
+      "revenue": "Umsatzerlöse",
+      "cost_of_sales": "Umsatzkosten",
+      "operating_expenses": "Betriebliche Aufwendungen",
+      "other": "Sonstiges",
+      "assets": "Vermögenswerte",
+      "liabilities": "Schulden",
+      "equity": "Eigenkapital",
+      "operating": "Betriebliche Tätigkeit",
+      "investing": "Investitionstätigkeit",
+      "financing": "Finanzierungstätigkeit"
+    },
+    "income": {
+      "net_sales": "Nettoumsatz",
+      "cost_of_sales": "Umsatzkosten",
+      "gross_profit": "Bruttogewinn",
+      "margin": "{{pct}} % Marge",
+      "operating_expenses": "Betriebliche Aufwendungen",
+      "operating_profit": "Betriebsergebnis",
+      "financial_expenses": "Finanzaufwendungen",
+      "other_income": "Sonstige Erträge",
+      "other_expenses": "Sonstige Aufwendungen",
+      "net_income": "Jahresergebnis"
+    },
+    "balance": {
+      "balanced": "Ausgeglichen am {{date}}.",
+      "unbalanced": "Vermögenswerte entsprechen nicht Schulden und Eigenkapital",
+      "current_result": "Ergebnis noch nicht abgeschlossener Perioden (im Eigenkapital)",
+      "total_assets": "Summe Vermögenswerte",
+      "total_liabilities": "Summe Schulden",
+      "total_equity": "Summe Eigenkapital",
+      "total_liabilities_and_equity": "Summe Schulden und Eigenkapital"
+    },
+    "equity": {
+      "item": "Posten",
+      "opening": "Anfangsbestand",
+      "additions": "Zugänge",
+      "deductions": "Abgänge",
+      "closing": "Endbestand",
+      "rows": {
+        "period_result": "Periodenergebnis"
+      }
+    },
+    "cash": {
+      "unclassified_one": "1 Konto hat keine Kapitalflussklasse",
+      "unclassified_other": "{{count}} Konten haben keine Kapitalflussklasse",
+      "classify": "Im Kontenplan zuordnen",
+      "notMatched": "Der Kapitalfluss entspricht nicht der Veränderung der Zahlungsmittel",
+      "net_income": "Jahresergebnis",
+      "opening_cash": "Zahlungsmittel am Anfang",
+      "net_change": "Nettoveränderung der Zahlungsmittel",
+      "closing_cash": "Zahlungsmittel am Ende"
+    },
+    "tax": {
+      "hint": "Aus dem Hauptbuch, nicht aus der eingereichten Steuererklärung.",
+      "notMapped": "Die Umsatzsteuerkonten sind in diesem Buch nicht zugeordnet",
+      "output": "Umsatzsteuer (auf Verkäufe)",
+      "input": "Vorsteuer (auf Einkäufe)",
+      "net_sales": "Nettoumsatz vor Steuern",
+      "collected": "Vereinnahmt",
+      "claimed": "Geltend gemacht",
+      "reductions": "Minderungen",
+      "net": "Netto",
+      "net_vat_for_period": "Nettosteuer der Periode (positiv = Zahllast)",
+      "opening_balance": "Anfangssaldo",
+      "paid": "An das Finanzamt gezahlt",
+      "refunded": "Erstattet",
+      "closing_balance": "Endsaldo"
+    }
+  },
+  "consolidated": {
+    "title": "Konsolidierte Ansicht",
+    "description": "Alle Bücher nebeneinander nach dem Kontenplan der Zentrale, mit Summe.",
+    "account": "Konto",
+    "total": "Summe",
+    "eliminated": "eliminiert",
+    "eliminatedHint": "Verrechnungskonten zwischen Zentrale und Filialen (1108 / 2105) werden grau angezeigt und nicht in die Summe einbezogen: Sie heben sich auf.",
+    "branchOnly": "nur diese Filiale",
+    "matched": "Die Verrechnungskonten von Zentrale und Filialen stimmen überein.",
+    "mismatch_one": "Das Verrechnungskonto von 1 Filiale stimmt nicht mit der Zentrale überein",
+    "mismatch_other": "Die Verrechnungskonten von {{count}} Filialen stimmen nicht mit der Zentrale überein",
+    "mismatchLine": "{{name}}: Differenz {{difference}}"
+  },
+  "yearClose": {
+    "title": "Jahresabschluss",
+    "description": "Ein Geschäftsjahr für ein Buch abschließen: Checkliste, Antrag und anschließend eine Genehmigung, die die Abschlussbuchung bucht. Ein abgeschlossenes Jahr ist gesperrt.",
+    "year": "Geschäftsjahr",
+    "checklist": {
+      "title": "Vor dem Abschluss von {{year}}"
+    },
+    "checks": {
+      "YEAR_ENDED": "Das Jahr ist beendet",
+      "PRIOR_YEARS_CLOSED": "Vorjahre sind abgeschlossen",
+      "PENDING_ENTRIES": "Keine Entwürfe oder wartenden Buchungen im Jahr",
+      "OPEN_DOCUMENTS": "Keine offenen Belege (Inventuren, Belege, Umlagerungen, Wareneingänge, Rechnungen, Retouren, Lohnabrechnung)",
+      "PERIODS_STILL_OPEN": "Alle Perioden des Jahres sind abgeschlossen",
+      "CURRENT_ACCOUNTS_MATCHED": "Verrechnungskonten von Zentrale und Filiale stimmen überein",
+      "ACCRUALS_AND_ADJUSTMENTS": "Abgrenzungen und Abschreibungen sind manuelle Buchungen: Stellen Sie sicher, dass sie gebucht sind"
+    },
+    "severity": {
+      "blocking": "Erforderlich",
+      "warning": "Warnung",
+      "info": "Hinweis"
+    },
+    "passed": "OK",
+    "failed": "Noch nicht",
+    "openEntries": "Buchungen öffnen",
+    "request": "Abschluss beantragen",
+    "cantClose": "Beheben Sie zuerst die erforderlichen Punkte.",
+    "requestTitle": "Abschluss von {{year}} beantragen — {{name}}?",
+    "requestDescription": "Eine genehmigungsberechtigte Person schließt es ab. Erlöse und Aufwendungen werden dann in die Gewinnrücklagen übertragen und das Jahr wird gesperrt.",
+    "note": "Notiz (optional)",
+    "requested": "Abschluss von {{year}} beantragt.",
+    "requests": "Anträge",
+    "noRequests": "Für dieses Jahr wurde noch kein Abschluss beantragt.",
+    "round": "Runde {{n}}",
+    "status": {
+      "requested": "Wartet auf Genehmigung",
+      "closed": "Abgeschlossen",
+      "rejected": "Abgelehnt",
+      "cancelled": "Storniert",
+      "reopen_requested": "Wiedereröffnung beantragt",
+      "reopened": "Wiedereröffnet"
+    },
+    "netResult": "Jahresergebnis",
+    "requestedAt": "Beantragt am {{date}}",
+    "rejectedWith": "Abgelehnt",
+    "reopenReason": "Grund für die Wiedereröffnung",
+    "selfApproval": "Sie haben den Antrag gestellt, und das Genehmigen eigener Anträge ist in den Buchhaltungseinstellungen deaktiviert.",
+    "actions": {
+      "approve": "Genehmigen und abschließen",
+      "reject": "Ablehnen",
+      "cancel": "Antrag stornieren",
+      "requestReopen": "Wiedereröffnung beantragen",
+      "approveReopen": "Wiedereröffnung genehmigen",
+      "rejectReopen": "Wiedereröffnung ablehnen"
+    },
+    "history": "Verlauf",
+    "historyHint": "Jeder Schritt dieser Runde (wird aufbewahrt, nie gelöscht).",
+    "closingEntry": "Abschlussbuchung",
+    "reason": "Grund",
+    "events": {
+      "requested": "Beantragt",
+      "approved": "Genehmigt — Jahr abgeschlossen",
+      "rejected": "Abgelehnt",
+      "cancelled": "Storniert",
+      "reopen_requested": "Wiedereröffnung beantragt",
+      "reopened": "Wiedereröffnet — Abschlussbuchung storniert",
+      "reopen_rejected": "Wiedereröffnung abgelehnt"
+    },
+    "confirm": {
+      "approve": {
+        "title": "{{year}} abschließen?",
+        "description": "Die Abschlussbuchung wird gebucht und alle Buchungen des Jahres werden gesperrt.",
+        "action": "Jahr abschließen",
+        "done": "{{year}} abgeschlossen."
+      },
+      "reject": {
+        "title": "Abschluss von {{year}} ablehnen?",
+        "description": "Das Jahr bleibt offen.",
+        "action": "Ablehnen",
+        "done": "Antrag abgelehnt."
+      },
+      "cancel": {
+        "title": "Diesen Antrag stornieren?",
+        "description": "Sie können später erneut einen Antrag stellen.",
+        "action": "Antrag stornieren",
+        "done": "Antrag storniert."
+      },
+      "request-reopen": {
+        "title": "Wiedereröffnung von {{year}} beantragen?",
+        "description": "Eine genehmigungsberechtigte Person entscheidet. Spätere Jahre müssen zuerst wiedereröffnet werden.",
+        "action": "Wiedereröffnung beantragen",
+        "done": "Wiedereröffnung beantragt."
+      },
+      "approve-reopen": {
+        "title": "{{year}} wiedereröffnen?",
+        "description": "Die Abschlussbuchung wird storniert und das Jahr nimmt wieder Buchungen an.",
+        "action": "Wiedereröffnen",
+        "done": "{{year}} wiedereröffnet."
+      },
+      "reject-reopen": {
+        "title": "Wiedereröffnung von {{year}} ablehnen?",
+        "description": "Das Jahr bleibt abgeschlossen.",
+        "action": "Ablehnen",
+        "done": "Wiedereröffnung abgelehnt."
+      }
+    },
+    "opening": {
+      "title": "Eröffnungssalden für {{year}}",
+      "hint": "Bilanzkonten zum {{date}} — nur zur Anzeige; das nächste Jahr setzt aus dem Buch fort.",
+      "notClosed": "Das Jahr ist noch nicht abgeschlossen: Gewinne befinden sich noch auf den Erfolgskonten.",
+      "none": "Nichts anzuzeigen.",
+      "account": "Konto"
+    },
+    "selfApprovalTitle": "Sie haben diesen Antrag gestellt"
+  },
+  "taxReturn": {
+    "title": "Steuererklärung",
+    "description": "Die Umsatzsteuererklärung aus den Büchern: Eingangsrechnungen prüfen, Fehlendes ergänzen, genehmigen und dann die Bescheidnummer des Portals erfassen.",
+    "internalTitle": "Interne Erklärung — wird nirgendwo eingereicht",
+    "internalDescription": "Sie wird nicht an das Finanzamt übermittelt. Reichen Sie sie selbst im Portal ein und erfassen Sie dann hier die Bescheidnummer.",
+    "form": "Formular",
+    "forms": {
+      "JO_GST": "Allgemeine Umsatzsteuer (JO_GST)",
+      "JO_SPECIAL": "Sonderumsatzsteuer (JO_SPECIAL)"
+    },
+    "saved_list": "Gespeicherte Erklärungen",
+    "preview": "Neu (Vorschau)",
+    "previewHint": "Dies ist eine Vorschau: Speichern Sie den Entwurf, um Ihre Eingaben zu behalten.",
+    "tabs": {
+      "boxes": "Kennzahlen",
+      "inputs": "Vorsteuerprüfung"
+    },
+    "complete": "Vollständig",
+    "incomplete": "Noch nicht vollständig",
+    "due": "Fällig etwa am {{date}}",
+    "filed": "Eingereicht: Bescheid {{reference}}",
+    "status": {
+      "draft": "Entwurf",
+      "approved": "Genehmigt",
+      "amended": "Berichtigt",
+      "superseded": "Durch Berichtigung ersetzt"
+    },
+    "sections": {
+      "sales": "Umsätze",
+      "purchases": "Einkäufe und Einfuhren",
+      "totals": "Summen",
+      "adjustments": "Salden und Korrekturen"
+    },
+    "box": "Kennzahl",
+    "item": "Position",
+    "value": "Wert",
+    "tax": "Steuer",
+    "inputFor": "Kennzahl {{box}} — {{field}}",
+    "sources": {
+      "ledger": "aus dem Hauptbuch",
+      "documents": "aus Eingangsrechnungen",
+      "prior_return": "aus der letzten Erklärung",
+      "manual": "eingegeben",
+      "defaulted": "standardmäßig 0",
+      "formula": "berechnet",
+      "needs_input": "auszufüllen"
+    },
+    "boxes": {
+      "1": "Guthaben aus der vorigen Erklärung",
+      "3_16": "Zoll: Einfuhren zu 16 %",
+      "6_16": "Inlandsumsätze zu 16 %",
+      "6_10": "Inlandsumsätze zu 10 %",
+      "6_4": "Inlandsumsätze zu 4 %",
+      "7": "Steuerfreie Umsätze",
+      "12": "Inländische Einkäufe (Vorsteuer)",
+      "13": "Berichtigungen",
+      "15": "Umsatzsteuer gesamt",
+      "18": "Zahllast (negativ = Vortrag)"
+    },
+    "warnings": {
+      "INPUT_REVIEW_PENDING": "Einige Eingangsrechnungen warten auf eine Entscheidung zur Abzugsfähigkeit (Vorsteuerprüfung).",
+      "SALES_RATE_IMPLIED": "Umsätze wurden aus dem Hauptbuch einem einzigen Steuersatz zugeordnet: Teilen Sie sie manuell auf, falls sie gemischt sind.",
+      "generic": "Hinweis vom Server"
+    },
+    "netPayable": "Zahllast",
+    "saveDraft": "Entwurf speichern",
+    "saved": "Entwurf gespeichert.",
+    "approve": "Genehmigen",
+    "recordFiling": "Bescheidnummer erfassen",
+    "amend": "Berichtigen",
+    "reference": "Bescheidnummer des Portals",
+    "selfApproval": "Sie haben diese Erklärung erstellt; eine andere Person genehmigt sie (sofern die Selbstgenehmigung nicht aktiviert ist).",
+    "confirm": {
+      "approve": {
+        "title": "Diese Erklärung genehmigen?",
+        "description": "Ihre Werte werden gesperrt. Spätere Änderungen erfordern eine Berichtigung.",
+        "action": "Genehmigen",
+        "done": "Erklärung genehmigt."
+      },
+      "record-filing": {
+        "title": "Bescheidnummer erfassen",
+        "description": "Die Nummer, die das Portal bei der Einreichung vergeben hat.",
+        "action": "Speichern",
+        "done": "Bescheidnummer erfasst."
+      },
+      "amend": {
+        "title": "Diese Erklärung berichtigen?",
+        "description": "Es wird eine neue Entwurfskopie erstellt; diese wird als ersetzt markiert.",
+        "action": "Berichtigen",
+        "done": "Berichtigungsentwurf erstellt."
+      }
+    },
+    "reviews": {
+      "hint": "Vorsteuer zählt erst, wenn die Rechnung als abzugsfähig markiert ist (sie lief über JoFotara).",
+      "none": "Keine wartenden Eingangsrechnungen.",
+      "allEligible": "Alle als abzugsfähig markieren",
+      "document": "Beleg",
+      "supplier": "Lieferant",
+      "taxable": "Steuerpflichtig",
+      "decision": "Entscheidung",
+      "eligible": "Abzugsfähig",
+      "notEligible": "Nicht abzugsfähig",
+      "notEligibleTitle": "{{number}} nicht abzugsfähig?",
+      "notEligibleDescription": "Die Steuer wird nicht abgezogen.",
+      "reason": "Grund",
+      "saved_one": "1 Entscheidung gespeichert.",
+      "saved_other": "{{count}} Entscheidungen gespeichert.",
+      "types": {
+        "invoice": "Rechnung",
+        "supplier_return": "Lieferantenretoure"
+      }
+    },
+    "selfApprovalTitle": "Sie haben diese Erklärung erstellt"
   }
 }

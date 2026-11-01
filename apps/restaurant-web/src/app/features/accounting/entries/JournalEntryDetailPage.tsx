@@ -18,6 +18,9 @@ import {
   Trash2,
   Undo2,
   Users,
+  Layers,
+  Lock,
+  Workflow,
 } from "lucide-react";
 
 import {
@@ -203,6 +206,7 @@ export function JournalEntryDetailPage() {
   return (
     <>
       <DetailPageTemplate
+        error={query.error}
         status={
           query.isPending
             ? "loading"
@@ -361,6 +365,9 @@ export function JournalEntryDetailPage() {
         notices={
           entry ? (
             <div className="space-y-3">
+              {entry.bookName && (
+                <p className="type-caption text-fg-secondary">{t("entries.detail.book", { name: entry.bookName })}</p>
+              )}
               {actions?.approveBlocked && (
                 <InfoBanner
                   tone="neutral"
@@ -439,6 +446,47 @@ export function JournalEntryDetailPage() {
                     }
                   />
                 )}
+              {entry.groupEntries.length > 0 && (
+                <InfoBanner
+                  tone="info"
+                  icon={<Layers />}
+                  title={t("entries.detail.groupTitle")}
+                  description={t("entries.detail.groupDescription")}
+                  action={
+                    <div className="flex flex-wrap gap-2">
+                      {entry.groupEntries.map((item) => (
+                        <span
+                          key={item.id}
+                          className="inline-flex items-center gap-1.5 type-caption text-fg-secondary"
+                        >
+                          {item.bookName}
+                          <EntryRef
+                            id={item.id}
+                            number={item.number}
+                          />
+                        </span>
+                      ))}
+                    </div>
+                  }
+                />
+              )}
+              {["purchase", "receipt", "payment"].includes(entry.type) &&
+                entry.status === "posted" && (
+                  <InfoBanner
+                    tone="info"
+                    icon={<Workflow />}
+                    title={t("entries.detail.fromSourceTitle", { module: t(`entries.type.${entry.type}`) })}
+                    description={t("entries.detail.fromSourceDescription")}
+                  />
+                )}
+              {entry.type === "closing" && (
+                <InfoBanner
+                  tone="info"
+                  icon={<Lock />}
+                  title={t("entries.detail.closingTitle")}
+                  description={t("entries.detail.closingDescription")}
+                />
+              )}
               {entry.reversesId && (
                 <InfoBanner
                   tone="info"

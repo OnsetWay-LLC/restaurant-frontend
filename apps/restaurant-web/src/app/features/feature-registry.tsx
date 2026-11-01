@@ -66,6 +66,11 @@ import {
   Store,
   Library,
   Settings2,
+  Contact,
+  FileBarChart,
+  Combine,
+  CalendarCheck,
+  FileSignature,
 } from "lucide-react";
 
 import {
@@ -335,6 +340,34 @@ import {
 import {
   BooksPage,
 } from "./accounting/books/BooksPage";
+
+import {
+  CashVouchersPage,
+} from "./accounting/vouchers/CashVouchersPage";
+
+import {
+  PartyBalancesPage,
+} from "./accounting/parties/PartyBalancesPage";
+
+import {
+  PartyStatementPage,
+} from "./accounting/parties/PartyStatementPage";
+
+import {
+  FinancialStatementsPage,
+} from "./accounting/reports/FinancialStatementsPage";
+
+import {
+  ConsolidatedPage,
+} from "./accounting/reports/ConsolidatedPage";
+
+import {
+  YearClosePage,
+} from "./accounting/periods/YearClosePage";
+
+import {
+  TaxReturnPage,
+} from "./accounting/tax-return/TaxReturnPage";
 
 import {
   AccountingSettingsPage,
@@ -1266,6 +1299,37 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     element: <BooksPage />,
   },
   {
+    key: "cash-vouchers",
+    section: "accounting",
+    path: "accounting/cash-vouchers",
+    labelKey: "navigation.cashVouchers",
+    descriptionKey: "features.cashVouchers",
+    icon: ReceiptText,
+    permission: ACC.voucherView,
+    element: <CashVouchersPage />,
+  },
+  {
+    key: "party-balances",
+    section: "accounting",
+    path: "accounting/parties",
+    labelKey: "navigation.partyBalances",
+    descriptionKey: "features.partyBalances",
+    icon: Contact,
+    permission: ACC.ledgerView,
+    element: <PartyBalancesPage />,
+  },
+  {
+    key: "party-statement",
+    section: "accounting",
+    path: "accounting/parties/:partyType/:partyId",
+    labelKey: "navigation.partyStatement",
+    icon: Contact,
+    permission: ACC.ledgerView,
+    hidden: true,
+    parentKey: "party-balances",
+    element: <PartyStatementPage />,
+  },
+  {
     key: "chart-of-accounts",
     section: "accounting",
     path: "accounting/accounts",
@@ -1284,6 +1348,27 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: BookMarked,
     permission: ACC.ledgerView,
     element: <GeneralLedgerPage />,
+  },
+  {
+    key: "financial-statements",
+    section: "accounting",
+    path: "accounting/statements",
+    labelKey: "navigation.financialStatements",
+    descriptionKey: "features.financialStatements",
+    icon: FileBarChart,
+    permission: ACC.trialBalanceView,
+    element: <FinancialStatementsPage />,
+  },
+  {
+    key: "consolidated",
+    section: "accounting",
+    tenantOnly: true,
+    path: "accounting/consolidated",
+    labelKey: "navigation.consolidated",
+    descriptionKey: "features.consolidated",
+    icon: Combine,
+    permission: ACC.consolidatedView,
+    element: <ConsolidatedPage />,
   },
   {
     key: "trial-balance",
@@ -1464,6 +1549,26 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: CalendarRange,
     permission: ACC.periodView,
     element: <FiscalPeriodsPage />,
+  },
+  {
+    key: "year-close",
+    section: "accounting",
+    path: "accounting/year-close",
+    labelKey: "navigation.yearClose",
+    descriptionKey: "features.yearClose",
+    icon: CalendarCheck,
+    permission: ACC.periodView,
+    element: <YearClosePage />,
+  },
+  {
+    key: "tax-return",
+    section: "accounting",
+    path: "accounting/tax-return",
+    labelKey: "navigation.taxReturn",
+    descriptionKey: "features.taxReturn",
+    icon: FileSignature,
+    permission: ACC.trialBalanceView,
+    element: <TaxReturnPage />,
   },
   {
     key: "accounting-settings",

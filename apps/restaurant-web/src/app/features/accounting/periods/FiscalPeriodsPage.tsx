@@ -4,6 +4,7 @@ import {
 } from "react";
 
 import {
+  CalendarCheck,
   CalendarCog,
   CalendarRange,
   ChevronLeft,
@@ -35,7 +36,6 @@ import {
   Button,
   buttonVariants,
   EmptyState,
-  ErrorState,
   IconButton,
   InfoBanner,
   PageHeader,
@@ -70,6 +70,10 @@ import {
   ReopenPeriodDialog,
 } from "./PeriodDialogs";
 
+import {
+  AccountingLoadError,
+} from "../components/accounting-load-error";
+
 /*
  * ==========================================
  * FISCAL YEAR & PERIODS — /accounting/periods
@@ -99,13 +103,6 @@ export function FiscalPeriodsPage() {
   } =
     useTranslation(
       "restaurant/accounting",
-    );
-
-  const {
-    t: tCommon,
-  } =
-    useTranslation(
-      "common",
     );
 
   const locale =
@@ -195,6 +192,20 @@ export function FiscalPeriodsPage() {
           "periods.description",
         )}
         actions={
+          <div className="flex flex-wrap gap-2">
+          <Link
+            to="/accounting/year-close"
+            className={buttonVariants({
+              size: "sm",
+              variant: "outline",
+            })}
+          >
+            <CalendarCheck
+              aria-hidden="true"
+              className="size-4"
+            />
+            {t("yearClose.title")}
+          </Link>
           <Link
             to="/accounting/settings"
             className={buttonVariants({
@@ -208,24 +219,19 @@ export function FiscalPeriodsPage() {
             />
             {t("settings.title")}
           </Link>
+          </div>
         }
       />
 
       {settings.isPending ? (
         <Skeleton className="h-32 rounded-card" />
       ) : settings.isError ? (
-        <div className="rounded-card border border-border bg-surface py-10">
-          <ErrorState
-            title={tCommon("composite.errorTitle")}
-            description={tCommon(
-              "composite.errorDescription",
-            )}
-            retryLabel={tCommon("composite.retry")}
-            onRetry={() => {
+        <AccountingLoadError
+  error={settings.error}
+  onRetry={() => {
               void settings.refetch();
             }}
-          />
-        </div>
+/>
       ) : (
         <div className="grid gap-3 md:grid-cols-3">
           <SettingTile
@@ -377,16 +383,12 @@ export function FiscalPeriodsPage() {
                 title={t("periods.notConfigured.title")}
               />
             ) : (
-              <ErrorState
-                title={tCommon("composite.errorTitle")}
-                description={tCommon(
-                  "composite.errorDescription",
-                )}
-                retryLabel={tCommon("composite.retry")}
-                onRetry={() => {
+              <AccountingLoadError
+  error={periods.error}
+  onRetry={() => {
                   void periods.refetch();
                 }}
-              />
+/>
             )
           ) : periods.data.periods.length === 0 ? (
             <div className="rounded-card border border-dashed border-border py-10">

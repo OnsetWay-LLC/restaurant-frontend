@@ -17,9 +17,12 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  QueryErrorState,
+} from "@onsetway/app-kit";
+
+import {
   DetailHeader,
   EmptyState,
-  ErrorState,
   Tabs,
   TabsContent,
   TabsList,
@@ -53,6 +56,13 @@ export interface DetailPageTemplateProps {
     | "ready";
 
   onRetry?: () => void;
+
+  /*
+   * What failed: the error screen says why
+   * (permission, not on the server yet, the
+   * server's message…).
+   */
+  error?: unknown;
 
   /*
    * Where "back" goes, e.g. the list.
@@ -89,19 +99,13 @@ export interface DetailPageTemplateProps {
 export function DetailPageTemplate({
   status,
   onRetry,
+  error,
   back,
   header,
   notices,
   tabs,
   tabsLabel,
 }: DetailPageTemplateProps) {
-  const {
-    t,
-  } =
-    useTranslation(
-      "common",
-    );
-
   const {
     t: tRestaurant,
   } =
@@ -173,14 +177,10 @@ export function DetailPageTemplate({
     "error"
   ) {
     return (
-      <div className="rounded-card border border-border bg-surface py-10">
-        <ErrorState
-          title={t("composite.errorTitle")}
-          description={t("composite.errorDescription")}
-          retryLabel={t("composite.retry")}
-          onRetry={onRetry}
-        />
-      </div>
+      <QueryErrorState
+        error={error}
+        onRetry={onRetry}
+      />
     );
   }
 

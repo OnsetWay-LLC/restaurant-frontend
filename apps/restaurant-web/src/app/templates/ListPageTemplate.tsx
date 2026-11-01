@@ -5,12 +5,11 @@ import {
 } from "react";
 
 import {
-  LockKeyhole,
   SearchX,
 } from "lucide-react";
 
 import {
-  loadErrorOf,
+  QueryErrorState,
 } from "@onsetway/app-kit";
 
 import {
@@ -20,7 +19,6 @@ import {
 import {
   Button,
   EmptyState,
-  ErrorState,
   PageHeader,
   Pagination,
   SearchBar,
@@ -233,26 +231,11 @@ export function ListPageTemplate({
         {status === "loading" ? (
           <ListSkeleton />
         ) : status === "error" ? (
-          <div className="py-8">
-            {loadErrorOf(error).forbidden ? (
-              <ErrorState
-                icon={<LockKeyhole aria-hidden="true" />}
-                title={t("composite.forbiddenTitle")}
-                description={
-                  loadErrorOf(error).permission
-                    ? t("composite.forbiddenNeeds", { permission: loadErrorOf(error).permission })
-                    : t("composite.forbiddenDescription")
-                }
-              />
-            ) : (
-              <ErrorState
-                title={t("composite.errorTitle")}
-                description={t("composite.errorDescription")}
-                retryLabel={t("composite.retry")}
-                onRetry={onRetry}
-              />
-            )}
-          </div>
+          <QueryErrorState
+            error={error}
+            onRetry={onRetry}
+            className="py-8"
+          />
         ) : isEmpty ? (
           <div className="py-8">
             {isFiltered ? (

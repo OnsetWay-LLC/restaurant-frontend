@@ -3,7 +3,8 @@
     "cancel": "Cancel",
     "save": "Save",
     "saving": "Saving…",
-    "noMatches": "No matches"
+    "noMatches": "No matches",
+    "close": "Close"
   },
   "accounts": {
     "title": "Chart of accounts",
@@ -450,7 +451,12 @@
       "inventory": "Inventory",
       "payroll": "Payroll",
       "advance": "Advance",
-      "other": "Other entry"
+      "other": "Other entry",
+      "receipt": "Receipt",
+      "payment": "Payment",
+      "purchase": "Purchase",
+      "opening": "Opening balances",
+      "closing": "Year closing"
     },
     "filters": {
       "status": "Entry status",
@@ -509,6 +515,10 @@
         "amountRequired": "Enter a debit or a credit above zero.",
         "unbalanced": "Debit and credit must be equal.",
         "tooLong": "That's too long."
+      },
+      "opening": {
+        "title": "Opening balances entry",
+        "hint": "One per book, balance sheet accounts only."
       }
     },
     "balance": {
@@ -588,7 +598,14 @@
           "title": "Automatic entry from an employee advance",
           "description": "Created when an advance was paid out or repaid. It can't be reversed from here."
         }
-      }
+      },
+      "book": "Book: {{name}}",
+      "groupTitle": "Part of an operation across books",
+      "groupDescription": "The same operation's entries in the other books (reversing one reverses them all).",
+      "fromSourceTitle": "Automatic entry ({{module}})",
+      "fromSourceDescription": "It's corrected or reversed from its source document, not here.",
+      "closingTitle": "Year-closing entry",
+      "closingDescription": "Protected: it's undone only by reopening the year."
     },
     "history": {
       "created": "Created",
@@ -607,6 +624,21 @@
     "errors": {
       "INVALID_DATE_RANGE": "\"From\" must be before \"To\".",
       "INVALID_DATE": "One of the dates isn't real."
+    },
+    "branchAnalysis": {
+      "title": "Branch analysis",
+      "description": "Only lines tagged with this branch, not the whole book: debit and credit need not match."
+    },
+    "toClamped": "\"To\" can't be after today: shown up to today instead of {{date}}.",
+    "unbalanced": "Debit and credit don't match",
+    "difference": "Difference",
+    "closingMode": {
+      "label": "Year closing",
+      "after_closing": "After closing",
+      "before_closing": "As if the year weren't closed"
+    },
+    "warnings": {
+      "generic": "A note from the server"
     }
   },
   "ledger": {
@@ -631,6 +663,29 @@
       "account": "Account",
       "description": "Description",
       "balance": "Balance"
+    },
+    "allAccounts": "All accounts",
+    "export": "Export CSV",
+    "exporting": "Exporting…",
+    "exported_one": "1 row exported.",
+    "exported_other": "{{count}} rows exported.",
+    "hideZero": "Hide zero accounts",
+    "counter": "Against {{account}}",
+    "counterMany_one": "Against 1 account",
+    "counterMany_other": "Against {{count}} accounts (compound entry)",
+    "side": {
+      "debit": "Dr",
+      "credit": "Cr"
+    },
+    "overview": {
+      "counts": "{{shown}} of {{all}} accounts shown ({{zero}} with no balance or movement).",
+      "empty": "No accounts to show",
+      "account": "Account",
+      "opening": "Opening",
+      "debit": "Debit",
+      "credit": "Credit",
+      "closing": "Closing",
+      "totals": "Totals (accounts only)"
     }
   },
   "trial": {
@@ -832,5 +887,467 @@
     "noOpenBook": "No open book yet",
     "noOpenBookHint": "Open the head office book first.",
     "goToBooks": "Accounting books"
+  },
+  "vouchers": {
+    "title": "Receipts and payments",
+    "description": "Money in and out of cash and bank accounts, each posted as an entry at once.",
+    "search": "Number, party or reference",
+    "addReceipt": "Receipt voucher",
+    "addPayment": "Payment voucher",
+    "all": "All",
+    "kind": "Kind",
+    "kinds": {
+      "receipt": "Receipt",
+      "payment": "Payment"
+    },
+    "kindHint": {
+      "receipt": "Money comes in: cash or bank goes up, the party's balance goes down.",
+      "payment": "Money goes out: the party's balance goes down, cash or bank goes down."
+    },
+    "newTitle": {
+      "receipt": "New receipt voucher",
+      "payment": "New payment voucher"
+    },
+    "formDescription": "In the {{name}} book. It posts an entry when saved.",
+    "post": "Save and post",
+    "created": "{{number}} posted.",
+    "empty": "No vouchers yet",
+    "emptyHint": "Record money received or paid with a receipt or payment voucher.",
+    "pickParty": "Choose",
+    "noParties": "Nothing to choose",
+    "counterHint": "e.g. owner's money, a cash expense, bank fees.",
+    "amountHint": "The full amount, tax included.",
+    "referenceHint": "Cheque or transfer number, optional.",
+    "fields": {
+      "number": "Number",
+      "date": "Date",
+      "cash": "Cash or bank account",
+      "from": "Received from",
+      "to": "Paid to",
+      "partyType": "Party",
+      "party": "Party",
+      "counter": "Account",
+      "purpose": "For",
+      "amount": "Amount",
+      "method": "Paid by",
+      "reference": "Reference",
+      "description": "Description",
+      "status": "Status",
+      "entry": "Entry"
+    },
+    "partyTypes": {
+      "supplier": "Supplier",
+      "delivery_provider": "Delivery company",
+      "employee": "Employee",
+      "account": "An account",
+      "customer": "Customer"
+    },
+    "purposes": {
+      "advance": "Advance",
+      "salary": "Salary"
+    },
+    "methods": {
+      "cash": "Cash",
+      "bank_transfer": "Bank transfer",
+      "cheque": "Cheque",
+      "card": "Card",
+      "wallet": "Wallet"
+    },
+    "status": {
+      "posted": "Posted",
+      "voided": "Voided"
+    },
+    "detailTitle": "Voucher {{number}}",
+    "voidedTitle": "This voucher was voided",
+    "void": "Void voucher",
+    "voidTitle": "Void {{number}}?",
+    "voidDescription": "Its entry is reversed. This can't be undone.",
+    "voidReason": "Reason",
+    "voidReasonHint": "3 to 500 characters.",
+    "voided": "{{number}} voided.",
+    "errors": {
+      "dateRequired": "Choose the date.",
+      "dateInvalid": "That isn't a valid date.",
+      "cashRequired": "Choose the cash or bank account.",
+      "amount": "An amount above 0, up to 4 decimals.",
+      "counterRequired": "Choose the account.",
+      "sameAccount": "It can't be the cash account itself.",
+      "partyRequired": "Choose who.",
+      "tooLong": "That's too long.",
+      "reasonShort": "At least 3 characters."
+    }
+  },
+  "parties": {
+    "title": "Party balances",
+    "description": {
+      "supplier": "What we owe each supplier, by age.",
+      "delivery_provider": "What each delivery company owes us, by age."
+    },
+    "search": "Name or code",
+    "type": "Parties",
+    "types": {
+      "supplier": "Suppliers",
+      "delivery_provider": "Delivery companies"
+    },
+    "asOf": "As of",
+    "showAll": "Show zero balances",
+    "balance": "Balance",
+    "aging": {
+      "d0_30": "0–30 days",
+      "d31_60": "31–60",
+      "d61_90": "61–90",
+      "d91_plus": "Over 90"
+    },
+    "unapplied": "Unapplied",
+    "totals": "Totals",
+    "empty": "No open balances",
+    "emptyHint": "Turn on \"Show zero balances\" to see everyone.",
+    "back": "Party balances",
+    "statement": "Account statement",
+    "statementTitle": "Statement — {{name}}",
+    "statementAccount": "Account {{account}} in the {{book}} book",
+    "opening": "Opening balance",
+    "totalDebit": "Total debit",
+    "totalCredit": "Total credit",
+    "closing": "Closing balance",
+    "natural": {
+      "supplier": "we owe",
+      "delivery_provider": "owed to us"
+    },
+    "noMovements": "No movements in this period",
+    "date": "Date",
+    "entry": "Entry",
+    "descriptionCol": "Description",
+    "debit": "Debit",
+    "credit": "Credit"
+  },
+  "statements": {
+    "title": "Financial statements",
+    "description": "Income, balance sheet, changes in equity, cash flow and the sales tax from the ledger — for one book.",
+    "tabs": {
+      "income": "Income",
+      "balance": "Balance sheet",
+      "equity": "Changes in equity",
+      "cash": "Cash flow",
+      "tax": "Sales tax"
+    },
+    "asOf": "As of",
+    "branchTag": "Branch",
+    "branchTagHint": "Only lines tagged with this branch.",
+    "pickDates": "Choose the period",
+    "pickDatesHint": "This statement needs both dates, the first before the second.",
+    "noLines": "Nothing in this section.",
+    "summary": "Summary",
+    "total": "Total",
+    "sections": {
+      "revenue": "Revenue",
+      "cost_of_sales": "Cost of sales",
+      "operating_expenses": "Operating expenses",
+      "other": "Other",
+      "assets": "Assets",
+      "liabilities": "Liabilities",
+      "equity": "Equity",
+      "operating": "Operating activities",
+      "investing": "Investing activities",
+      "financing": "Financing activities"
+    },
+    "income": {
+      "net_sales": "Net sales",
+      "cost_of_sales": "Cost of sales",
+      "gross_profit": "Gross profit",
+      "margin": "{{pct}}% margin",
+      "operating_expenses": "Operating expenses",
+      "operating_profit": "Operating profit",
+      "financial_expenses": "Financial expenses",
+      "other_income": "Other income",
+      "other_expenses": "Other expenses",
+      "net_income": "Net income"
+    },
+    "balance": {
+      "balanced": "Balanced on {{date}}.",
+      "unbalanced": "Assets don't equal liabilities and equity",
+      "current_result": "Result of periods not closed yet (in equity)",
+      "total_assets": "Total assets",
+      "total_liabilities": "Total liabilities",
+      "total_equity": "Total equity",
+      "total_liabilities_and_equity": "Total liabilities and equity"
+    },
+    "equity": {
+      "item": "Item",
+      "opening": "Opening",
+      "additions": "Additions",
+      "deductions": "Deductions",
+      "closing": "Closing",
+      "rows": {
+        "period_result": "Result of the period"
+      }
+    },
+    "cash": {
+      "unclassified_one": "1 account has no cash flow class",
+      "unclassified_other": "{{count}} accounts have no cash flow class",
+      "classify": "Classify in the chart",
+      "notMatched": "The cash flow doesn't match the change in cash",
+      "net_income": "Net income",
+      "opening_cash": "Cash at the start",
+      "net_change": "Net change in cash",
+      "closing_cash": "Cash at the end"
+    },
+    "tax": {
+      "hint": "From the ledger, not the filed tax return.",
+      "notMapped": "The sales tax accounts aren't mapped in this book",
+      "output": "Output tax (on sales)",
+      "input": "Input tax (on purchases)",
+      "net_sales": "Net sales before tax",
+      "collected": "Collected",
+      "claimed": "Claimed",
+      "reductions": "Reductions",
+      "net": "Net",
+      "net_vat_for_period": "Net tax for the period (positive = owed)",
+      "opening_balance": "Opening balance",
+      "paid": "Paid to the tax office",
+      "refunded": "Refunded",
+      "closing_balance": "Closing balance"
+    }
+  },
+  "consolidated": {
+    "title": "Consolidated view",
+    "description": "Every book side by side under the head office's chart, with the total.",
+    "account": "Account",
+    "total": "Total",
+    "eliminated": "eliminated",
+    "eliminatedHint": "Current accounts between the head office and branches (1108 / 2105) are shown grey and left out of the total: they cancel out.",
+    "branchOnly": "this branch only",
+    "matched": "Head office and branch current accounts match.",
+    "mismatch_one": "1 branch's current account doesn't match the head office",
+    "mismatch_other": "{{count}} branches' current accounts don't match the head office",
+    "mismatchLine": "{{name}}: difference {{difference}}"
+  },
+  "yearClose": {
+    "title": "Year close",
+    "description": "Close a fiscal year for one book: the checklist, a request, then an approval that posts the closing entry. A closed year is frozen.",
+    "year": "Fiscal year",
+    "checklist": {
+      "title": "Before closing {{year}}"
+    },
+    "checks": {
+      "YEAR_ENDED": "The year has ended",
+      "PRIOR_YEARS_CLOSED": "Earlier years are closed",
+      "PENDING_ENTRIES": "No draft or waiting entries in the year",
+      "OPEN_DOCUMENTS": "No open documents (counts, vouchers, transfers, receipts, invoices, returns, payroll)",
+      "PERIODS_STILL_OPEN": "All the year's periods are closed",
+      "CURRENT_ACCOUNTS_MATCHED": "Head office and branch current accounts match",
+      "ACCRUALS_AND_ADJUSTMENTS": "Accruals and depreciation are manual entries: make sure they're posted"
+    },
+    "severity": {
+      "blocking": "Required",
+      "warning": "Warning",
+      "info": "Reminder"
+    },
+    "passed": "OK",
+    "failed": "Not yet",
+    "openEntries": "Open the entries",
+    "request": "Request close",
+    "cantClose": "Fix the required items first.",
+    "requestTitle": "Request closing {{year}} — {{name}}?",
+    "requestDescription": "Someone allowed to approve closes it. Revenue and expenses then move to retained earnings, and the year is frozen.",
+    "note": "Note (optional)",
+    "requested": "Close of {{year}} requested.",
+    "requests": "Requests",
+    "noRequests": "No close requested for this year yet.",
+    "round": "Round {{n}}",
+    "status": {
+      "requested": "Waiting for approval",
+      "closed": "Closed",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "reopen_requested": "Reopening requested",
+      "reopened": "Reopened"
+    },
+    "netResult": "Year's result",
+    "requestedAt": "Requested {{date}}",
+    "rejectedWith": "Rejected",
+    "reopenReason": "Reason to reopen",
+    "selfApproval": "You asked for it, and approving your own requests is off in the accounting settings.",
+    "actions": {
+      "approve": "Approve and close",
+      "reject": "Reject",
+      "cancel": "Cancel request",
+      "requestReopen": "Request reopening",
+      "approveReopen": "Approve reopening",
+      "rejectReopen": "Reject reopening"
+    },
+    "history": "History",
+    "historyHint": "Every step of this round (kept, never deleted).",
+    "closingEntry": "Closing entry",
+    "reason": "Reason",
+    "events": {
+      "requested": "Requested",
+      "approved": "Approved — year closed",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "reopen_requested": "Reopening requested",
+      "reopened": "Reopened — closing entry reversed",
+      "reopen_rejected": "Reopening rejected"
+    },
+    "confirm": {
+      "approve": {
+        "title": "Close {{year}}?",
+        "description": "The closing entry is posted and every entry in the year is frozen.",
+        "action": "Close the year",
+        "done": "{{year}} closed."
+      },
+      "reject": {
+        "title": "Reject closing {{year}}?",
+        "description": "The year stays open.",
+        "action": "Reject",
+        "done": "Request rejected."
+      },
+      "cancel": {
+        "title": "Cancel this request?",
+        "description": "You can request again later.",
+        "action": "Cancel request",
+        "done": "Request cancelled."
+      },
+      "request-reopen": {
+        "title": "Request reopening {{year}}?",
+        "description": "Someone allowed to approve decides. Later years must be reopened first.",
+        "action": "Request reopening",
+        "done": "Reopening requested."
+      },
+      "approve-reopen": {
+        "title": "Reopen {{year}}?",
+        "description": "The closing entry is reversed and the year takes entries again.",
+        "action": "Reopen",
+        "done": "{{year}} reopened."
+      },
+      "reject-reopen": {
+        "title": "Reject reopening {{year}}?",
+        "description": "The year stays closed.",
+        "action": "Reject",
+        "done": "Reopening rejected."
+      }
+    },
+    "opening": {
+      "title": "Opening balances for {{year}}",
+      "hint": "Balance sheet accounts on {{date}} — shown only; the next year continues from the book.",
+      "notClosed": "The year isn't closed yet: profits are still in the income accounts.",
+      "none": "Nothing to show.",
+      "account": "Account"
+    },
+    "selfApprovalTitle": "You made this request"
+  },
+  "taxReturn": {
+    "title": "Tax return",
+    "description": "The sales tax return from the books: review purchase invoices, fill what's missing, approve, then record the portal's notice number.",
+    "internalTitle": "Internal return — not filed anywhere",
+    "internalDescription": "It isn't sent to the tax office. File it on the portal yourself, then record the notice number here.",
+    "form": "Form",
+    "forms": {
+      "JO_GST": "General sales tax (JO_GST)",
+      "JO_SPECIAL": "Special sales tax (JO_SPECIAL)"
+    },
+    "saved_list": "Saved returns",
+    "preview": "New (preview)",
+    "previewHint": "This is a preview: save the draft to keep what you type.",
+    "tabs": {
+      "boxes": "Boxes",
+      "inputs": "Input review"
+    },
+    "complete": "Complete",
+    "incomplete": "Not complete yet",
+    "due": "Due about {{date}}",
+    "filed": "Filed: notice {{reference}}",
+    "status": {
+      "draft": "Draft",
+      "approved": "Approved",
+      "amended": "Amended",
+      "superseded": "Replaced by an amendment"
+    },
+    "sections": {
+      "sales": "Sales",
+      "purchases": "Purchases and imports",
+      "totals": "Totals",
+      "adjustments": "Balances and adjustments"
+    },
+    "box": "Box",
+    "item": "Item",
+    "value": "Value",
+    "tax": "Tax",
+    "inputFor": "Box {{box}} — {{field}}",
+    "sources": {
+      "ledger": "from the ledger",
+      "documents": "from purchase invoices",
+      "prior_return": "from the last return",
+      "manual": "typed",
+      "defaulted": "0 by default",
+      "formula": "calculated",
+      "needs_input": "to fill"
+    },
+    "boxes": {
+      "1": "Credit balance carried from the previous return",
+      "3_16": "Customs: imports at 16%",
+      "6_16": "Local sales at 16%",
+      "6_10": "Local sales at 10%",
+      "6_4": "Local sales at 4%",
+      "7": "Exempt sales",
+      "12": "Local purchases (input tax)",
+      "13": "Adjustments",
+      "15": "Total output tax",
+      "18": "Net tax payable (negative = carried forward)"
+    },
+    "warnings": {
+      "INPUT_REVIEW_PENDING": "Some purchase invoices wait for an eligibility decision (Input review).",
+      "SALES_RATE_IMPLIED": "Sales were put under one rate from the ledger: split them by hand if they're mixed.",
+      "generic": "A note from the server"
+    },
+    "netPayable": "Net payable",
+    "saveDraft": "Save draft",
+    "saved": "Draft saved.",
+    "approve": "Approve",
+    "recordFiling": "Record notice number",
+    "amend": "Amend",
+    "reference": "Portal notice number",
+    "selfApproval": "You prepared this return; someone else approves it (unless self-approval is on).",
+    "confirm": {
+      "approve": {
+        "title": "Approve this return?",
+        "description": "Its figures are frozen. Changes later need an amendment.",
+        "action": "Approve",
+        "done": "Return approved."
+      },
+      "record-filing": {
+        "title": "Record the notice number",
+        "description": "The number the portal gave when you filed.",
+        "action": "Save",
+        "done": "Notice number recorded."
+      },
+      "amend": {
+        "title": "Amend this return?",
+        "description": "A new draft copy is made; this one is marked replaced.",
+        "action": "Amend",
+        "done": "Amendment draft created."
+      }
+    },
+    "reviews": {
+      "hint": "Input tax counts only once its invoice is marked eligible (it went through JoFotara).",
+      "none": "No purchase invoices waiting.",
+      "allEligible": "Mark all eligible",
+      "document": "Document",
+      "supplier": "Supplier",
+      "taxable": "Taxable",
+      "decision": "Decision",
+      "eligible": "Eligible",
+      "notEligible": "Not eligible",
+      "notEligibleTitle": "{{number}} not eligible?",
+      "notEligibleDescription": "Its tax won't be deducted.",
+      "reason": "Reason",
+      "saved_one": "1 decision saved.",
+      "saved_other": "{{count}} decisions saved.",
+      "types": {
+        "invoice": "Invoice",
+        "supplier_return": "Supplier return"
+      }
+    },
+    "selfApprovalTitle": "You prepared this return"
   }
 }

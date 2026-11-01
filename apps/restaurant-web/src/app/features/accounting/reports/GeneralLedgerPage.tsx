@@ -1,7 +1,11 @@
 import {
+  useState,
+} from "react";
+
+import {
   ArrowDownLeft,
+  Download,
   ArrowUpRight,
-  BookMarked,
   Flag,
   Landmark,
 } from "lucide-react";
@@ -11,24 +15,21 @@ import {
 } from "react-router-dom";
 
 import {
-  toApiError,
-} from "@onsetway/api-client";
-
-import {
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
   Badge,
+  Button,
   Combobox,
-  EmptyState,
-  ErrorState,
   FormField,
   Input,
   PageHeader,
   Pagination,
   Skeleton,
   StatTile,
+  Switch,
+  toast,
 } from "@onsetway/ui";
 
 import {
@@ -46,6 +47,26 @@ import {
 import {
   accountLabel,
 } from "../accounting-logic";
+
+import {
+  exportLedger,
+} from "../accounting.api";
+
+import {
+  closingModeOf,
+} from "../accounting-logic";
+
+import {
+  ClosingModeField,
+} from "../components/report-notices";
+
+import {
+  useAccountingErrorToast,
+} from "../components/use-accounting-error-toast";
+
+import {
+  LedgerOverview,
+} from "./LedgerOverview";
 
 import {
   useAccountTree,
@@ -71,6 +92,10 @@ import {
 import {
   useBookParam,
 } from "../components/use-book-param";
+
+import {
+  AccountingLoadError,
+} from "../components/accounting-load-error";
 
 /*
  * ==========================================
@@ -122,7 +147,10 @@ export function GeneralLedgerPage() {
       "from",
       "to",
       "branch",
+      "closing",
+      "zero",
     ]);
+
 
   const {
     branches,
@@ -143,6 +171,42 @@ export function GeneralLedgerPage() {
   const accountId =
     list.filters.account ?? "";
 
+  const closingMode =
+    closingModeOf(list.filters.closing);
+
+  const overviewParams = {
+    bookId: bookId ?? undefined,
+    from: list.filters.from,
+    to: list.filters.to,
+    branchId: list.filters.branch,
+    hideZero: list.filters.zero === "1",
+    closingMode,
+  };
+
+  const showError =
+    useAccountingErrorToast();
+
+  const [
+    exporting,
+    setExporting,
+  ] =
+    useState(false);
+
+  const runExport =
+    async () => {
+      setExporting(true);
+
+      try {
+        const result = await exportLedger(overviewParams, accountId || undefined);
+
+        toast.success(t("ledger.exported", { count: result.rows }));
+      } catch (error) {
+        showError(error);
+      } finally {
+        setExporting(false);
+      }
+    };
+
   const ledger =
     useLedger(
       accountId
@@ -152,6 +216,7 @@ export function GeneralLedgerPage() {
             to: list.filters.to,
             branchId:
               list.filters.branch,
+            closingMode,
             page: list.page,
             limit: PAGE_SIZE,
           }
@@ -172,11 +237,6 @@ export function GeneralLedgerPage() {
         )
       : 1;
 
-  const error =
-    ledger.isError
-      ? toApiError(ledger.error)
-      : null;
-
   return (
     <section className="space-y-5">
       <PageHeader
@@ -184,6 +244,35 @@ export function GeneralLedgerPage() {
         description={t(
           "ledger.description",
         )}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            {accountId && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => list.setFilter("account", null)}
+              >
+                {t("ledger.allAccounts")}
+              </Button>
+            )}
+            <Button
+              variant="outline"
+              size="sm"
+              isLoading={exporting}
+              loadingText={t("ledger.exporting")}
+              disabled={!bookId}
+              onClick={() => {
+                void runExport();
+              }}
+            >
+              <Download
+                aria-hidden="true"
+                className="size-4"
+              />
+              {t("ledger.export")}
+            </Button>
+          </div>
+        }
       />
 
       <BookPicker
@@ -303,46 +392,42 @@ export function GeneralLedgerPage() {
         </FormField>
       </div>
 
-      {!accountId ? (
-        <div className="rounded-card border border-dashed border-border bg-surface py-12">
-          <EmptyState
-            icon={
-              <BookMarked
-                aria-hidden="true"
-                className="size-6"
-              />
-            }
-            title={t("ledger.pickTitle")}
-            description={t(
-              "ledger.pickDescription",
-            )}
+      <div className="flex flex-wrap items-end gap-4">
+        <div className="w-full sm:w-64">
+          <ClosingModeField
+            id="ledger-closing"
+            value={closingMode}
+            onChange={(value) => list.setFilter("closing", value === "after_closing" ? null : value)}
           />
         </div>
+        {!accountId && (
+          <label className="flex items-center gap-3 pb-2">
+            <span className="type-body-sm text-fg">{t("ledger.hideZero")}</span>
+            <Switch
+              checked={list.filters.zero === "1"}
+              onCheckedChange={(checked) => list.setFilter("zero", checked ? "1" : null)}
+            />
+          </label>
+        )}
+      </div>
+
+      {!accountId ? (
+        <LedgerOverview
+          params={overviewParams}
+          onOpen={(id) => list.setFilter("account", id)}
+        />
       ) : ledger.isPending ? (
         <div className="space-y-3">
           <Skeleton className="h-20 rounded-card" />
           <Skeleton className="h-64 rounded-card" />
         </div>
       ) : ledger.isError || !data ? (
-        <div className="rounded-card border border-border bg-surface py-10">
-          <ErrorState
-            title={
-              error?.code ===
-                "INVALID_DATE_RANGE" ||
-              error?.code ===
-                "INVALID_DATE"
-                ? t(`reports.errors.${error.code}`)
-                : tCommon("composite.errorTitle")
-            }
-            description={tCommon(
-              "composite.errorDescription",
-            )}
-            retryLabel={tCommon("composite.retry")}
-            onRetry={() => {
+        <AccountingLoadError
+  error={ledger.error}
+  onRetry={() => {
               void ledger.refetch();
             }}
-          />
-        </div>
+/>
       ) : (
         <div
           className={`
@@ -510,6 +595,31 @@ export function GeneralLedgerPage() {
                           {row.branchName && (
                             <p className="type-caption text-fg-muted">
                               {row.branchName}
+                            </p>
+                          )}
+                          {(row.documentNumber || row.counter) && (
+                            <p className="flex flex-wrap gap-x-3 type-caption text-fg-muted">
+                              {row.documentNumber &&
+                                (row.sourcePath ? (
+                                  <Link
+                                    to={row.sourcePath}
+                                    className="font-mono text-brand-primary underline-offset-4 hover:underline"
+                                    dir="ltr"
+                                  >
+                                    {row.documentNumber}
+                                  </Link>
+                                ) : (
+                                  <span
+                                    className="font-mono"
+                                    dir="ltr"
+                                  >
+                                    {row.documentNumber}
+                                  </span>
+                                ))}
+                              {row.counter?.kind === "single" && row.counter.account && (
+                                <span>{t("ledger.counter", { account: `${row.counter.account.code} · ${row.counter.account.name}` })}</span>
+                              )}
+                              {row.counter?.kind === "multiple" && <span>{t("ledger.counterMany", { count: row.counter.count })}</span>}
                             </p>
                           )}
                         </td>

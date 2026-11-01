@@ -3,7 +3,8 @@
     "cancel": "Annuler",
     "save": "Enregistrer",
     "saving": "Enregistrement…",
-    "noMatches": "Aucun résultat"
+    "noMatches": "Aucun résultat",
+    "close": "Fermer"
   },
   "accounts": {
     "title": "Plan comptable",
@@ -450,7 +451,12 @@
       "inventory": "Stock",
       "payroll": "Paie",
       "advance": "Avance",
-      "other": "Autre écriture"
+      "other": "Autre écriture",
+      "receipt": "Encaissement",
+      "payment": "Décaissement",
+      "purchase": "Achat",
+      "opening": "Soldes d'ouverture",
+      "closing": "Clôture de l'exercice"
     },
     "filters": {
       "status": "Statut de l'écriture",
@@ -509,6 +515,10 @@
         "amountRequired": "Saisissez un débit ou un crédit supérieur à zéro.",
         "unbalanced": "Débit et crédit doivent être égaux.",
         "tooLong": "C'est trop long."
+      },
+      "opening": {
+        "title": "Écriture d'ouverture",
+        "hint": "Une par livre, comptes de bilan uniquement."
       }
     },
     "balance": {
@@ -588,7 +598,14 @@
           "title": "Écriture automatique d'une avance",
           "description": "Créée au versement ou au remboursement d'une avance. Elle ne peut pas être contrepassée ici."
         }
-      }
+      },
+      "book": "Livre : {{name}}",
+      "groupTitle": "Fait partie d'une opération entre livres",
+      "groupDescription": "Les écritures de la même opération dans les autres livres (en extourner une les extourne toutes).",
+      "fromSourceTitle": "Écriture automatique ({{module}})",
+      "fromSourceDescription": "Elle se corrige ou s'extourne depuis son document source, pas ici.",
+      "closingTitle": "Écriture de clôture de l'exercice",
+      "closingDescription": "Protégée : elle ne s'annule qu'en rouvrant l'exercice."
     },
     "history": {
       "created": "Créée",
@@ -607,6 +624,21 @@
     "errors": {
       "INVALID_DATE_RANGE": "« Du » doit précéder « Au ».",
       "INVALID_DATE": "L'une des dates n'est pas valide."
+    },
+    "branchAnalysis": {
+      "title": "Analyse par succursale",
+      "description": "Uniquement les lignes associées à cette succursale, pas tout le livre : le débit et le crédit peuvent différer."
+    },
+    "toClamped": "« Au » ne peut pas être postérieur à aujourd’hui : affiché jusqu’à aujourd’hui au lieu du {{date}}.",
+    "unbalanced": "Le débit et le crédit ne correspondent pas",
+    "difference": "Écart",
+    "closingMode": {
+      "label": "Clôture de l’exercice",
+      "after_closing": "Après clôture",
+      "before_closing": "Comme si l’exercice n’était pas clôturé"
+    },
+    "warnings": {
+      "generic": "Remarque du serveur"
     }
   },
   "ledger": {
@@ -631,6 +663,29 @@
       "account": "Compte",
       "description": "Libellé",
       "balance": "Solde"
+    },
+    "allAccounts": "Tous les comptes",
+    "export": "Exporter en CSV",
+    "exporting": "Exportation…",
+    "exported_one": "1 ligne exportée.",
+    "exported_other": "{{count}} lignes exportées.",
+    "hideZero": "Masquer les comptes à zéro",
+    "counter": "Contrepartie {{account}}",
+    "counterMany_one": "Contrepartie : 1 compte",
+    "counterMany_other": "Contrepartie : {{count}} comptes (écriture composée)",
+    "side": {
+      "debit": "D",
+      "credit": "C"
+    },
+    "overview": {
+      "counts": "{{shown}} comptes affichés sur {{all}} ({{zero}} sans solde ni mouvement).",
+      "empty": "Aucun compte à afficher",
+      "account": "Compte",
+      "opening": "Solde d’ouverture",
+      "debit": "Débit",
+      "credit": "Crédit",
+      "closing": "Solde de clôture",
+      "totals": "Totaux (comptes uniquement)"
     }
   },
   "trial": {
@@ -832,5 +887,467 @@
     "noOpenBook": "Aucun livre ouvert",
     "noOpenBookHint": "Ouvrez d'abord le livre du siège.",
     "goToBooks": "Livres comptables"
+  },
+  "vouchers": {
+    "title": "Encaissements et décaissements",
+    "description": "Entrées et sorties d'argent des comptes de caisse et de banque, chacune comptabilisée immédiatement en écriture.",
+    "search": "Numéro, tiers ou référence",
+    "addReceipt": "Bon d'encaissement",
+    "addPayment": "Bon de décaissement",
+    "all": "Tous",
+    "kind": "Type",
+    "kinds": {
+      "receipt": "Encaissement",
+      "payment": "Décaissement"
+    },
+    "kindHint": {
+      "receipt": "L'argent entre : la caisse ou la banque augmente, le solde du tiers diminue.",
+      "payment": "L'argent sort : le solde du tiers diminue, la caisse ou la banque diminue."
+    },
+    "newTitle": {
+      "receipt": "Nouveau bon d'encaissement",
+      "payment": "Nouveau bon de décaissement"
+    },
+    "formDescription": "Dans le livre {{name}}. Une écriture est comptabilisée à l'enregistrement.",
+    "post": "Enregistrer et comptabiliser",
+    "created": "{{number}} comptabilisé.",
+    "empty": "Aucun bon pour l'instant",
+    "emptyHint": "Enregistrez l'argent reçu ou payé avec un bon d'encaissement ou de décaissement.",
+    "pickParty": "Choisir",
+    "noParties": "Rien à choisir",
+    "counterHint": "p. ex. apport de l'exploitant, une dépense en espèces, frais bancaires.",
+    "amountHint": "Le montant total, taxes comprises.",
+    "referenceHint": "Numéro de chèque ou de virement, facultatif.",
+    "fields": {
+      "number": "Numéro",
+      "date": "Date",
+      "cash": "Compte de caisse ou de banque",
+      "from": "Reçu de",
+      "to": "Payé à",
+      "partyType": "Tiers",
+      "party": "Tiers",
+      "counter": "Compte",
+      "purpose": "Objet",
+      "amount": "Montant",
+      "method": "Mode de paiement",
+      "reference": "Référence",
+      "description": "Libellé",
+      "status": "Statut",
+      "entry": "Écriture"
+    },
+    "partyTypes": {
+      "supplier": "Fournisseur",
+      "delivery_provider": "Société de livraison",
+      "employee": "Employé",
+      "account": "Un compte",
+      "customer": "Client"
+    },
+    "purposes": {
+      "advance": "Avance",
+      "salary": "Salaire"
+    },
+    "methods": {
+      "cash": "Espèces",
+      "bank_transfer": "Virement bancaire",
+      "cheque": "Chèque",
+      "card": "Carte",
+      "wallet": "Portefeuille"
+    },
+    "status": {
+      "posted": "Comptabilisé",
+      "voided": "Annulé"
+    },
+    "detailTitle": "Bon {{number}}",
+    "voidedTitle": "Ce bon a été annulé",
+    "void": "Annuler le bon",
+    "voidTitle": "Annuler {{number}} ?",
+    "voidDescription": "Son écriture est extournée. Action irréversible.",
+    "voidReason": "Motif",
+    "voidReasonHint": "De 3 à 500 caractères.",
+    "voided": "{{number}} annulé.",
+    "errors": {
+      "dateRequired": "Choisissez la date.",
+      "dateInvalid": "Cette date n'est pas valide.",
+      "cashRequired": "Choisissez le compte de caisse ou de banque.",
+      "amount": "Un montant supérieur à 0, jusqu'à 4 décimales.",
+      "counterRequired": "Choisissez le compte.",
+      "sameAccount": "Ce ne peut pas être le compte de caisse lui-même.",
+      "partyRequired": "Choisissez le tiers.",
+      "tooLong": "C'est trop long.",
+      "reasonShort": "Au moins 3 caractères."
+    }
+  },
+  "parties": {
+    "title": "Soldes des tiers",
+    "description": {
+      "supplier": "Ce que nous devons à chaque fournisseur, par ancienneté.",
+      "delivery_provider": "Ce que chaque société de livraison nous doit, par ancienneté."
+    },
+    "search": "Nom ou code",
+    "type": "Tiers",
+    "types": {
+      "supplier": "Fournisseurs",
+      "delivery_provider": "Sociétés de livraison"
+    },
+    "asOf": "Au",
+    "showAll": "Afficher les soldes nuls",
+    "balance": "Solde",
+    "aging": {
+      "d0_30": "0–30 jours",
+      "d31_60": "31–60",
+      "d61_90": "61–90",
+      "d91_plus": "Plus de 90"
+    },
+    "unapplied": "Non imputé",
+    "totals": "Totaux",
+    "empty": "Aucun solde ouvert",
+    "emptyHint": "Activez « Afficher les soldes nuls » pour voir tout le monde.",
+    "back": "Soldes des tiers",
+    "statement": "Relevé de compte",
+    "statementTitle": "Relevé — {{name}}",
+    "statementAccount": "Compte {{account}} dans le livre {{book}}",
+    "opening": "Solde d'ouverture",
+    "totalDebit": "Total débit",
+    "totalCredit": "Total crédit",
+    "closing": "Solde de clôture",
+    "natural": {
+      "supplier": "nous devons",
+      "delivery_provider": "on nous doit"
+    },
+    "noMovements": "Aucun mouvement sur cette période",
+    "date": "Date",
+    "entry": "Écriture",
+    "descriptionCol": "Libellé",
+    "debit": "Débit",
+    "credit": "Crédit"
+  },
+  "statements": {
+    "title": "États financiers",
+    "description": "Résultat, bilan, variation des capitaux propres, flux de trésorerie et taxe sur les ventes issus du grand livre — pour un livre.",
+    "tabs": {
+      "income": "Compte de résultat",
+      "balance": "Bilan",
+      "equity": "Variation des capitaux propres",
+      "cash": "Flux de trésorerie",
+      "tax": "Taxe sur les ventes"
+    },
+    "asOf": "Au",
+    "branchTag": "Succursale",
+    "branchTagHint": "Uniquement les lignes associées à cette succursale.",
+    "pickDates": "Choisissez la période",
+    "pickDatesHint": "Cet état nécessite les deux dates, la première avant la seconde.",
+    "noLines": "Rien dans cette section.",
+    "summary": "Synthèse",
+    "total": "Total",
+    "sections": {
+      "revenue": "Produits des activités ordinaires",
+      "cost_of_sales": "Coût des ventes",
+      "operating_expenses": "Charges d’exploitation",
+      "other": "Autres",
+      "assets": "Actifs",
+      "liabilities": "Passifs",
+      "equity": "Capitaux propres",
+      "operating": "Activités opérationnelles",
+      "investing": "Activités d’investissement",
+      "financing": "Activités de financement"
+    },
+    "income": {
+      "net_sales": "Chiffre d’affaires net",
+      "cost_of_sales": "Coût des ventes",
+      "gross_profit": "Marge brute",
+      "margin": "Marge de {{pct}} %",
+      "operating_expenses": "Charges d’exploitation",
+      "operating_profit": "Résultat opérationnel",
+      "financial_expenses": "Charges financières",
+      "other_income": "Autres produits",
+      "other_expenses": "Autres charges",
+      "net_income": "Résultat net"
+    },
+    "balance": {
+      "balanced": "Équilibré au {{date}}.",
+      "unbalanced": "Les actifs ne sont pas égaux aux passifs et capitaux propres",
+      "current_result": "Résultat des périodes non encore clôturées (en capitaux propres)",
+      "total_assets": "Total des actifs",
+      "total_liabilities": "Total des passifs",
+      "total_equity": "Total des capitaux propres",
+      "total_liabilities_and_equity": "Total des passifs et capitaux propres"
+    },
+    "equity": {
+      "item": "Élément",
+      "opening": "Ouverture",
+      "additions": "Augmentations",
+      "deductions": "Diminutions",
+      "closing": "Clôture",
+      "rows": {
+        "period_result": "Résultat de la période"
+      }
+    },
+    "cash": {
+      "unclassified_one": "1 compte n’a pas de classe de flux de trésorerie",
+      "unclassified_other": "{{count}} comptes n’ont pas de classe de flux de trésorerie",
+      "classify": "Classer dans le plan comptable",
+      "notMatched": "Les flux de trésorerie ne correspondent pas à la variation de trésorerie",
+      "net_income": "Résultat net",
+      "opening_cash": "Trésorerie d’ouverture",
+      "net_change": "Variation nette de trésorerie",
+      "closing_cash": "Trésorerie de clôture"
+    },
+    "tax": {
+      "hint": "Issu du grand livre, pas de la déclaration fiscale déposée.",
+      "notMapped": "Les comptes de taxe sur les ventes ne sont pas paramétrés dans ce livre",
+      "output": "Taxe collectée (sur les ventes)",
+      "input": "Taxe déductible (sur les achats)",
+      "net_sales": "Ventes nettes hors taxe",
+      "collected": "Collectée",
+      "claimed": "Déduite",
+      "reductions": "Réductions",
+      "net": "Net",
+      "net_vat_for_period": "Taxe nette de la période (positif = à payer)",
+      "opening_balance": "Solde d’ouverture",
+      "paid": "Payé à l’administration fiscale",
+      "refunded": "Remboursé",
+      "closing_balance": "Solde de clôture"
+    }
+  },
+  "consolidated": {
+    "title": "Vue consolidée",
+    "description": "Tous les livres côte à côte selon le plan comptable du siège, avec le total.",
+    "account": "Compte",
+    "total": "Total",
+    "eliminated": "éliminé",
+    "eliminatedHint": "Les comptes courants entre le siège et les succursales (1108 / 2105) sont affichés en gris et exclus du total : ils s’annulent.",
+    "branchOnly": "cette succursale uniquement",
+    "matched": "Les comptes courants du siège et des succursales concordent.",
+    "mismatch_one": "Le compte courant d’1 succursale ne concorde pas avec le siège",
+    "mismatch_other": "Les comptes courants de {{count}} succursales ne concordent pas avec le siège",
+    "mismatchLine": "{{name}} : écart {{difference}}"
+  },
+  "yearClose": {
+    "title": "Clôture de l'exercice",
+    "description": "Clôturer un exercice pour un livre : la liste de contrôle, une demande, puis une approbation qui comptabilise l'écriture de clôture. Un exercice clôturé est figé.",
+    "year": "Exercice",
+    "checklist": {
+      "title": "Avant de clôturer {{year}}"
+    },
+    "checks": {
+      "YEAR_ENDED": "L'exercice est terminé",
+      "PRIOR_YEARS_CLOSED": "Les exercices antérieurs sont clôturés",
+      "PENDING_ENTRIES": "Aucune écriture en brouillon ou en attente dans l'exercice",
+      "OPEN_DOCUMENTS": "Aucun document ouvert (inventaires, pièces, transferts, réceptions, factures, retours, paie)",
+      "PERIODS_STILL_OPEN": "Toutes les périodes de l'exercice sont clôturées",
+      "CURRENT_ACCOUNTS_MATCHED": "Les comptes de liaison du siège et de la succursale concordent",
+      "ACCRUALS_AND_ADJUSTMENTS": "Les régularisations et les amortissements sont des écritures manuelles : vérifiez qu'ils sont comptabilisés"
+    },
+    "severity": {
+      "blocking": "Obligatoire",
+      "warning": "Avertissement",
+      "info": "Rappel"
+    },
+    "passed": "OK",
+    "failed": "Pas encore",
+    "openEntries": "Ouvrir les écritures",
+    "request": "Demander la clôture",
+    "cantClose": "Corrigez d'abord les points obligatoires.",
+    "requestTitle": "Demander la clôture de {{year}} — {{name}} ?",
+    "requestDescription": "Une personne habilitée à approuver la clôture. Les produits et les charges sont alors virés en report à nouveau et l'exercice est figé.",
+    "note": "Note (facultative)",
+    "requested": "Clôture de {{year}} demandée.",
+    "requests": "Demandes",
+    "noRequests": "Aucune clôture demandée pour cet exercice pour l'instant.",
+    "round": "Tour {{n}}",
+    "status": {
+      "requested": "En attente d'approbation",
+      "closed": "Clôturé",
+      "rejected": "Rejeté",
+      "cancelled": "Annulé",
+      "reopen_requested": "Réouverture demandée",
+      "reopened": "Rouvert"
+    },
+    "netResult": "Résultat de l'exercice",
+    "requestedAt": "Demandé le {{date}}",
+    "rejectedWith": "Rejeté",
+    "reopenReason": "Motif de la réouverture",
+    "selfApproval": "Vous avez fait la demande, et l'approbation de vos propres demandes est désactivée dans les paramètres comptables.",
+    "actions": {
+      "approve": "Approuver et clôturer",
+      "reject": "Rejeter",
+      "cancel": "Annuler la demande",
+      "requestReopen": "Demander la réouverture",
+      "approveReopen": "Approuver la réouverture",
+      "rejectReopen": "Rejeter la réouverture"
+    },
+    "history": "Historique",
+    "historyHint": "Chaque étape de ce tour (conservée, jamais supprimée).",
+    "closingEntry": "Écriture de clôture",
+    "reason": "Motif",
+    "events": {
+      "requested": "Demandé",
+      "approved": "Approuvé — exercice clôturé",
+      "rejected": "Rejeté",
+      "cancelled": "Annulé",
+      "reopen_requested": "Réouverture demandée",
+      "reopened": "Rouvert — écriture de clôture contrepassée",
+      "reopen_rejected": "Réouverture rejetée"
+    },
+    "confirm": {
+      "approve": {
+        "title": "Clôturer {{year}} ?",
+        "description": "L'écriture de clôture est comptabilisée et toutes les écritures de l'exercice sont figées.",
+        "action": "Clôturer l'exercice",
+        "done": "{{year}} clôturé."
+      },
+      "reject": {
+        "title": "Rejeter la clôture de {{year}} ?",
+        "description": "L'exercice reste ouvert.",
+        "action": "Rejeter",
+        "done": "Demande rejetée."
+      },
+      "cancel": {
+        "title": "Annuler cette demande ?",
+        "description": "Vous pourrez refaire une demande plus tard.",
+        "action": "Annuler la demande",
+        "done": "Demande annulée."
+      },
+      "request-reopen": {
+        "title": "Demander la réouverture de {{year}} ?",
+        "description": "Une personne habilitée à approuver décide. Les exercices ultérieurs doivent d'abord être rouverts.",
+        "action": "Demander la réouverture",
+        "done": "Réouverture demandée."
+      },
+      "approve-reopen": {
+        "title": "Rouvrir {{year}} ?",
+        "description": "L'écriture de clôture est contrepassée et l'exercice accepte de nouveau des écritures.",
+        "action": "Rouvrir",
+        "done": "{{year}} rouvert."
+      },
+      "reject-reopen": {
+        "title": "Rejeter la réouverture de {{year}} ?",
+        "description": "L'exercice reste clôturé.",
+        "action": "Rejeter",
+        "done": "Réouverture rejetée."
+      }
+    },
+    "opening": {
+      "title": "Soldes d'ouverture de {{year}}",
+      "hint": "Comptes de bilan au {{date}} — affichage uniquement ; l'exercice suivant se poursuit à partir du livre.",
+      "notClosed": "L'exercice n'est pas encore clôturé : les bénéfices sont encore dans les comptes de gestion.",
+      "none": "Rien à afficher.",
+      "account": "Compte"
+    },
+    "selfApprovalTitle": "Vous avez fait cette demande"
+  },
+  "taxReturn": {
+    "title": "Déclaration fiscale",
+    "description": "La déclaration de taxe sur les ventes à partir des livres : vérifiez les factures d'achat, complétez ce qui manque, approuvez, puis enregistrez le numéro d'avis du portail.",
+    "internalTitle": "Déclaration interne — déposée nulle part",
+    "internalDescription": "Elle n'est pas envoyée à l'administration fiscale. Déposez-la vous-même sur le portail, puis enregistrez ici le numéro d'avis.",
+    "form": "Formulaire",
+    "forms": {
+      "JO_GST": "Taxe générale sur les ventes (JO_GST)",
+      "JO_SPECIAL": "Taxe spéciale sur les ventes (JO_SPECIAL)"
+    },
+    "saved_list": "Déclarations enregistrées",
+    "preview": "Nouvelle (aperçu)",
+    "previewHint": "Ceci est un aperçu : enregistrez le brouillon pour conserver votre saisie.",
+    "tabs": {
+      "boxes": "Cases",
+      "inputs": "Revue de la taxe déductible"
+    },
+    "complete": "Complète",
+    "incomplete": "Pas encore complète",
+    "due": "Échéance vers le {{date}}",
+    "filed": "Déposée : avis {{reference}}",
+    "status": {
+      "draft": "Brouillon",
+      "approved": "Approuvée",
+      "amended": "Rectifiée",
+      "superseded": "Remplacée par une rectification"
+    },
+    "sections": {
+      "sales": "Ventes",
+      "purchases": "Achats et importations",
+      "totals": "Totaux",
+      "adjustments": "Soldes et régularisations"
+    },
+    "box": "Case",
+    "item": "Élément",
+    "value": "Valeur",
+    "tax": "Taxe",
+    "inputFor": "Case {{box}} — {{field}}",
+    "sources": {
+      "ledger": "du grand livre",
+      "documents": "des factures d'achat",
+      "prior_return": "de la dernière déclaration",
+      "manual": "saisi",
+      "defaulted": "0 par défaut",
+      "formula": "calculé",
+      "needs_input": "à compléter"
+    },
+    "boxes": {
+      "1": "Crédit reporté de la déclaration précédente",
+      "3_16": "Douane : importations à 16 %",
+      "6_16": "Ventes locales à 16 %",
+      "6_10": "Ventes locales à 10 %",
+      "6_4": "Ventes locales à 4 %",
+      "7": "Ventes exonérées",
+      "12": "Achats locaux (taxe déductible)",
+      "13": "Régularisations",
+      "15": "Total de la taxe collectée",
+      "18": "Taxe nette à payer (négative = reportée)"
+    },
+    "warnings": {
+      "INPUT_REVIEW_PENDING": "Certaines factures d'achat attendent une décision de déductibilité (Revue de la taxe déductible).",
+      "SALES_RATE_IMPLIED": "Les ventes ont été placées sous un seul taux à partir du grand livre : ventilez-les manuellement si elles sont mixtes.",
+      "generic": "Remarque du serveur"
+    },
+    "netPayable": "Net à payer",
+    "saveDraft": "Enregistrer le brouillon",
+    "saved": "Brouillon enregistré.",
+    "approve": "Approuver",
+    "recordFiling": "Enregistrer le numéro d'avis",
+    "amend": "Rectifier",
+    "reference": "Numéro d'avis du portail",
+    "selfApproval": "Vous avez préparé cette déclaration ; une autre personne l'approuve (sauf si l'auto-approbation est activée).",
+    "confirm": {
+      "approve": {
+        "title": "Approuver cette déclaration ?",
+        "description": "Ses montants sont figés. Toute modification ultérieure nécessite une rectification.",
+        "action": "Approuver",
+        "done": "Déclaration approuvée."
+      },
+      "record-filing": {
+        "title": "Enregistrer le numéro d'avis",
+        "description": "Le numéro attribué par le portail lors du dépôt.",
+        "action": "Enregistrer",
+        "done": "Numéro d'avis enregistré."
+      },
+      "amend": {
+        "title": "Rectifier cette déclaration ?",
+        "description": "Une nouvelle copie en brouillon est créée ; celle-ci est marquée comme remplacée.",
+        "action": "Rectifier",
+        "done": "Brouillon de rectification créé."
+      }
+    },
+    "reviews": {
+      "hint": "La taxe déductible n'est prise en compte qu'une fois la facture marquée comme déductible (elle est passée par JoFotara).",
+      "none": "Aucune facture d'achat en attente.",
+      "allEligible": "Tout marquer comme déductible",
+      "document": "Document",
+      "supplier": "Fournisseur",
+      "taxable": "Base imposable",
+      "decision": "Décision",
+      "eligible": "Déductible",
+      "notEligible": "Non déductible",
+      "notEligibleTitle": "{{number}} non déductible ?",
+      "notEligibleDescription": "Sa taxe ne sera pas déduite.",
+      "reason": "Motif",
+      "saved_one": "1 décision enregistrée.",
+      "saved_other": "{{count}} décisions enregistrées.",
+      "types": {
+        "invoice": "Facture",
+        "supplier_return": "Retour fournisseur"
+      }
+    },
+    "selfApprovalTitle": "Vous avez préparé cette déclaration"
   }
 }

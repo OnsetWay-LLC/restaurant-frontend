@@ -440,6 +440,11 @@ export const ENTRY_TYPES = [
   "inventory",
   "payroll",
   "advance",
+  "receipt",
+  "payment",
+  "purchase",
+  "opening",
+  "closing",
 ] as const;
 
 export type EntryType = (typeof ENTRY_TYPES)[number];
@@ -500,6 +505,11 @@ export interface EntryLine {
 export interface JournalEntryDto {
   id: string;
   book_branch_id?: string;
+  book_branch_name?: string | null;
+  posting_group_id?: string | null;
+  source_event_id?: string | null;
+  is_opening?: boolean;
+  group_entries?: { id: string; entry_number: string; book_branch_id: string; book_branch_name: string | null }[];
   entry_number: string;
   entry_date: string;
   period_id: string | null;
@@ -533,6 +543,14 @@ export interface JournalEntryDto {
 export interface JournalEntry {
   id: string;
   bookId: string | null;
+  bookName: string | null;
+
+  /*
+   * The same operation's entries in the
+   * other books (details only, §7.3).
+   */
+  groupEntries: { id: string; number: string; bookName: string | null }[];
+  isOpening: boolean;
   number: string;
   date: string;
   type: EntryType;
@@ -594,6 +612,7 @@ export interface EntryLineRequestDto {
 
 export interface SaveEntryRequestDto {
   entry_date: string;
+  is_opening?: boolean;
   description?: string;
   lines: EntryLineRequestDto[];
 }
@@ -601,8 +620,17 @@ export interface SaveEntryRequestDto {
 /*
  * ---------- reports (Reports v1.1) ----------
  */
+/*
+ * after_closing (default): the year-closing
+ * entry counts, so revenue / expenses are 0
+ * at the end of a closed year.
+ * before_closing: as if it weren't closed.
+ */
+export type ClosingMode = "after_closing" | "before_closing";
+
 export interface LedgerParams {
   accountId: string;
+  closingMode?: ClosingMode;
   from?: string;
   to?: string;
   branchId?: string;
@@ -633,6 +661,9 @@ export interface LedgerRowDto {
   original_credit?: string | null;
   fx_rate?: string | null;
   fx_is_stale?: boolean;
+  document_number?: string | null;
+  source?: { module: string; number: string | null; available: boolean; path: string | null; can_open: boolean } | null;
+  counter?: { kind: "none" | "single" | "multiple"; count: number; account: { id: string; code: string; name: string } | null } | null;
 }
 
 export interface LedgerDto {
@@ -664,6 +695,15 @@ export interface LedgerRow {
   credit: string;
   runningBalance: string;
   fx: LineFx | null;
+
+  /*
+   * The document behind it (GRN-…, PV-…) and
+   * the other side of the entry: one account,
+   * or "several" (a compound entry).
+   */
+  documentNumber: string | null;
+  sourcePath: string | null;
+  counter: { kind: "none" | "single" | "multiple"; count: number; account: { code: string; name: string } | null } | null;
 }
 
 export interface Ledger {
@@ -679,6 +719,7 @@ export interface Ledger {
 
 export interface TrialBalanceParams {
   bookId?: string;
+  closingMode?: ClosingMode;
   from?: string;
   to?: string;
   branchId?: string;
@@ -711,7 +752,7 @@ export interface TrialBalanceTotals {
   closing_credit: string;
 }
 
-export interface TrialBalanceDto {
+export interface TrialBalanceDto extends Partial<ReportNoticeDto> {
   from: string | null;
   to: string;
   branch_id: string | null;
@@ -729,3 +770,59 @@ export const TB_COLUMNS = [
   "closing_debit",
   "closing_credit",
 ] as const satisfies readonly (keyof TrialBalanceTotals)[];
+
+/*
+ * ---------- general ledger overview (§10.1) ----------
+ */
+export interface LedgerOverviewParams {
+  bookId?: string;
+  from?: string;
+  to?: string;
+  branchId?: string;
+  hideZero?: boolean;
+  closingMode?: ClosingMode;
+}
+
+export interface LedgerOverviewRowDto {
+  account_id: string;
+  code: string;
+  name: string;
+  names?: AccountNames | null;
+  account_type: AccountType;
+  normal_balance: NormalBalance;
+  level: number;
+  is_postable: boolean;
+  is_active: boolean;
+  parent_account_id: string | null;
+  opening_balance: string;
+  opening_side: "debit" | "credit" | "zero";
+  period_debit: string;
+  period_credit: string;
+  closing_balance: string;
+  closing_side: "debit" | "credit" | "zero";
+  is_reverse_balance: boolean;
+  has_movement: boolean;
+  has_children: boolean;
+  is_match: boolean;
+}
+
+export interface ReportNoticeDto {
+  report_kind: "book" | "branch_analysis";
+  closing_mode: ClosingMode;
+  requested_to: string | null;
+  to_clamped: boolean;
+  is_balanced: boolean;
+  balance_expected: boolean;
+  balance_note: string | null;
+  difference: string;
+  warnings: { code: string; message: string }[];
+}
+
+export interface LedgerOverviewDto extends ReportNoticeDto {
+  from: string | null;
+  to: string;
+  accounts: LedgerOverviewRowDto[];
+  total: number;
+  counts: { all_accounts: number; zero_accounts: number; shown: number; hidden_by_filters: number };
+  totals: Record<string, string>;
+}

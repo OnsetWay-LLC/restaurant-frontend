@@ -30,7 +30,6 @@ import {
   Button,
   buttonVariants,
   EmptyState,
-  ErrorState,
   FormField,
   InfoBanner,
   PageHeader,
@@ -69,6 +68,10 @@ import {
   InitializeBookSheet,
 } from "./InitializeBookSheet";
 
+import {
+  AccountingLoadError,
+} from "../components/accounting-load-error";
+
 /*
  * ==========================================
  * ACCOUNTING BOOKS — /accounting/books
@@ -99,13 +102,6 @@ export function BooksPage() {
   } =
     useTranslation(
       "restaurant/accounting",
-    );
-
-  const {
-    t: tCommon,
-  } =
-    useTranslation(
-      "common",
     );
 
   const canChoose =
@@ -156,16 +152,12 @@ export function BooksPage() {
       {books.isPending ? (
         <Skeleton className="h-64 rounded-card" />
       ) : books.isError ? (
-        <div className="rounded-card border border-border bg-surface py-10">
-          <ErrorState
-            title={tCommon("composite.errorTitle")}
-            description={tCommon("composite.errorDescription")}
-            retryLabel={tCommon("composite.retry")}
-            onRetry={() => {
+        <AccountingLoadError
+  error={books.error}
+  onRetry={() => {
               void books.refetch();
             }}
-          />
-        </div>
+/>
       ) : all.length === 0 ? (
         <div className="rounded-card border border-border bg-surface py-10">
           <EmptyState
