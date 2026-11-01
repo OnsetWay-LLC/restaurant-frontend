@@ -6,8 +6,14 @@
     "one": {
       "inv_voucher": "Vale",
       "trf_transfer": "Transferência",
-      "inv_stock_count": "Inventário"
-    }
+      "inv_stock_count": "Inventário",
+      "pur_request": "Requisição de compra",
+      "pur_order": "Pedido de compra",
+      "pur_invoice": "Fatura de fornecedor"
+    },
+    "pur_request": "Requisições de compra",
+    "pur_order": "Pedidos de compra",
+    "pur_invoice": "Faturas de fornecedor"
   },
   "direction": {
     "in": "Entrada",
@@ -136,7 +142,10 @@
     "hint": {
       "inv_voucher": "Vales de entrada e saída.",
       "trf_transfer": "Pedidos para mover stock entre armazéns.",
-      "inv_stock_count": "Inventários completos e pontuais, antes de lançar as diferenças."
+      "inv_stock_count": "Inventários completos e pontuais, antes de lançar as diferenças.",
+      "pur_request": "Quem aprova uma solicitação de compra antes de virar pedido.",
+      "pur_order": "Quem aprova um pedido de compra antes de ir ao fornecedor.",
+      "pur_invoice": "Quem aprova uma fatura de fornecedor antes do lançamento."
     },
     "errors": {
       "levelNameRequired": "Dê um nome ao nível.",

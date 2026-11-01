@@ -26,6 +26,9 @@ export const APPROVAL_DOCUMENT_TYPES = [
   "inv_voucher",
   "trf_transfer",
   "inv_stock_count",
+  "pur_request",
+  "pur_order",
+  "pur_invoice",
 ] as const;
 
 export type ApprovalDocumentType = (typeof APPROVAL_DOCUMENT_TYPES)[number];
@@ -100,6 +103,8 @@ export interface PutPolicyRequestDto {
 
 // ---------- on a document (§4) ----------
 export interface ApprovalSignatureDto {
+  actor_full_name?: string | null;
+  actor_username?: string | null;
   user_id?: string;
   username?: string | null;
   full_name?: string | null;

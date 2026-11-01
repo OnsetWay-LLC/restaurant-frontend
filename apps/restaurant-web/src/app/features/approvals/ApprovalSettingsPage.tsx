@@ -94,6 +94,9 @@ const DOCUMENT_ICON: Record<ApprovalDocumentType, ReactNode> = {
   inv_voucher: <FileStack />,
   trf_transfer: <ArrowLeftRight />,
   inv_stock_count: <ClipboardList />,
+  pur_request: <ClipboardList />,
+  pur_order: <FileStack />,
+  pur_invoice: <FileStack />,
 };
 
 type Editing = {
@@ -396,7 +399,7 @@ export function ApprovalSettingsPage() {
             )}
           </div>
 
-          {(["trf_transfer", "inv_stock_count"] as const).map((documentType) => (
+          {(["trf_transfer", "inv_stock_count", "pur_request", "pur_order", "pur_invoice"] as const).map((documentType) => (
             <div
               key={documentType}
               className="rounded-card border border-border bg-surface"

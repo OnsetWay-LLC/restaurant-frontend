@@ -6,8 +6,14 @@
     "one": {
       "inv_voucher": "Buono",
       "trf_transfer": "Trasferimento",
-      "inv_stock_count": "Inventario"
-    }
+      "inv_stock_count": "Inventario",
+      "pur_request": "Richiesta d'acquisto",
+      "pur_order": "Ordine d'acquisto",
+      "pur_invoice": "Fattura fornitore"
+    },
+    "pur_request": "Richieste d'acquisto",
+    "pur_order": "Ordini d'acquisto",
+    "pur_invoice": "Fatture fornitore"
   },
   "direction": {
     "in": "Carico",
@@ -136,7 +142,10 @@
     "hint": {
       "inv_voucher": "Buoni di carico e scarico.",
       "trf_transfer": "Richieste di spostare merce tra magazzini.",
-      "inv_stock_count": "Inventari completi e a campione, prima di registrare le differenze."
+      "inv_stock_count": "Inventari completi e a campione, prima di registrare le differenze.",
+      "pur_request": "Chi approva una richiesta di acquisto prima che diventi un ordine.",
+      "pur_order": "Chi approva un ordine di acquisto prima dell'invio al fornitore.",
+      "pur_invoice": "Chi approva una fattura fornitore prima della registrazione."
     },
     "errors": {
       "levelNameRequired": "Dai un nome al livello.",

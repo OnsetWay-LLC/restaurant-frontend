@@ -57,10 +57,17 @@ export async function listInbox(): Promise<InboxItem[]> {
   return (Array.isArray(data) ? data : data.items).map(mapInboxItem);
 }
 
-const ACTION_BASE: Record<ApprovalDocumentType, string> = {
-  inv_voucher: "/inventory/vouchers",
-  inv_stock_count: "/inventory/stock-counts",
-  trf_transfer: "/transfers/requests",
+/*
+ * Purchasing documents sign only through the
+ * shared route (PUR v1.1 §0.8).
+ */
+const ACTION_BASE: Record<ApprovalDocumentType, (id: string, decision: Decision) => string> = {
+  inv_voucher: (id, decision) => `/inventory/vouchers/${id}/actions/${decision}`,
+  inv_stock_count: (id, decision) => `/inventory/stock-counts/${id}/actions/${decision}`,
+  trf_transfer: (id, decision) => `/transfers/requests/${id}/actions/${decision}`,
+  pur_request: (id, decision) => `/approvals/documents/pur_request/${id}/${decision}`,
+  pur_order: (id, decision) => `/approvals/documents/pur_order/${id}/${decision}`,
+  pur_invoice: (id, decision) => `/approvals/documents/pur_invoice/${id}/${decision}`,
 };
 
 export type Decision = "approve" | "reject";
@@ -71,7 +78,7 @@ export type Decision = "approve" | "reject";
  */
 export async function decide(documentType: ApprovalDocumentType, documentId: string, decision: Decision, text: string): Promise<void> {
   await getApiClient().post(
-    `${ACTION_BASE[documentType]}/${documentId}/actions/${decision}`,
+    ACTION_BASE[documentType](documentId, decision),
     decision === "reject" ? { reason: text } : text ? { note: text } : {},
   );
 }

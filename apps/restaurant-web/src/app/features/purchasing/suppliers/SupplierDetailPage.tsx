@@ -9,15 +9,18 @@ import {
   BookOpen,
   CalendarClock,
   CirclePause,
+  Gauge,
   Hash,
   Info,
   Mail,
+  Package,
   Pencil,
   Phone,
   ReceiptText,
   Tag,
   Timer,
   Trash2,
+  Users,
 } from "lucide-react";
 
 import {
@@ -92,6 +95,22 @@ import {
   useHeadOfficeCan,
 } from "../../../lib/use-head-office-can";
 
+import {
+  PUR,
+} from "../purchasing-permissions";
+
+import {
+  SupplierContactsTab,
+} from "./extras/SupplierContactsTab";
+
+import {
+  SupplierItemsTab,
+} from "./extras/SupplierItemsTab";
+
+import {
+  SupplierScoreTab,
+} from "./extras/SupplierScoreTab";
+
 /*
  * ==========================================
  * SUPPLIER — /purchasing/suppliers/:id
@@ -150,6 +169,9 @@ export function SupplierDetailPage() {
 
   const canReceive =
     useCan(INV.movementCreate);
+
+  const canSeeScore =
+    useCan(PUR.reportView);
 
   const [
     receiving,
@@ -322,6 +344,54 @@ export function SupplierDetailPage() {
                   content: (
                     <Overview
                       supplier={supplier}
+                    />
+                  ),
+                },
+                {
+                  value: "items",
+                  label: t("detail.tabs.items"),
+                  icon: (
+                    <Package
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  content: (
+                    <SupplierItemsTab
+                      supplierId={supplier.id}
+                      canUpdate={actions.canUpdate}
+                    />
+                  ),
+                },
+                {
+                  value: "contacts",
+                  label: t("detail.tabs.contacts"),
+                  icon: (
+                    <Users
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  content: (
+                    <SupplierContactsTab
+                      supplierId={supplier.id}
+                      canUpdate={actions.canUpdate}
+                    />
+                  ),
+                },
+                {
+                  value: "score",
+                  label: t("detail.tabs.score"),
+                  hidden: !canSeeScore,
+                  icon: (
+                    <Gauge
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  content: (
+                    <SupplierScoreTab
+                      supplierId={supplier.id}
                     />
                   ),
                 },

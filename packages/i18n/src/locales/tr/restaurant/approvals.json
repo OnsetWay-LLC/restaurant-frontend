@@ -6,8 +6,14 @@
     "one": {
       "inv_voucher": "Fiş",
       "trf_transfer": "Transfer",
-      "inv_stock_count": "Sayım"
-    }
+      "inv_stock_count": "Sayım",
+      "pur_request": "Satın alma talebi",
+      "pur_order": "Satın alma siparişi",
+      "pur_invoice": "Tedarikçi faturası"
+    },
+    "pur_request": "Satın alma talepleri",
+    "pur_order": "Satın alma siparişleri",
+    "pur_invoice": "Tedarikçi faturaları"
   },
   "direction": {
     "in": "Giriş",
@@ -136,7 +142,10 @@
     "hint": {
       "inv_voucher": "Giriş ve çıkış fişleri.",
       "trf_transfer": "Depolar arası stok taşıma talepleri.",
-      "inv_stock_count": "Farklar kaydedilmeden önce tam ve anlık sayımlar."
+      "inv_stock_count": "Farklar kaydedilmeden önce tam ve anlık sayımlar.",
+      "pur_request": "Satın alma talebini siparişe dönüşmeden önce kim onaylar.",
+      "pur_order": "Satın alma siparişini tedarikçiye gitmeden önce kim onaylar.",
+      "pur_invoice": "Tedarikçi faturasını kayda alınmadan önce kim onaylar."
     },
     "errors": {
       "levelNameRequired": "Seviyeye bir ad verin.",

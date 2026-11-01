@@ -6,8 +6,14 @@
     "one": {
       "inv_voucher": "单据",
       "trf_transfer": "调拨",
-      "inv_stock_count": "盘点"
-    }
+      "inv_stock_count": "盘点",
+      "pur_request": "采购申请",
+      "pur_order": "采购订单",
+      "pur_invoice": "供应商发票"
+    },
+    "pur_request": "采购申请",
+    "pur_order": "采购订单",
+    "pur_invoice": "供应商发票"
   },
   "direction": {
     "in": "入库",
@@ -134,7 +140,10 @@
     "hint": {
       "inv_voucher": "入库和出库单据。",
       "trf_transfer": "在仓库之间移动库存的申请。",
-      "inv_stock_count": "全面盘点和抽盘，在差异过账之前。"
+      "inv_stock_count": "全面盘点和抽盘，在差异过账之前。",
+      "pur_request": "谁在采购申请转为订单前审批。",
+      "pur_order": "谁在采购订单发给供应商前审批。",
+      "pur_invoice": "谁在供应商发票过账前审批。"
     },
     "errors": {
       "levelNameRequired": "请为该级别命名。",

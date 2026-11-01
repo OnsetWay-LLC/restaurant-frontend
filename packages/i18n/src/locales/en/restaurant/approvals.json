@@ -6,8 +6,14 @@
     "one": {
       "inv_voucher": "Voucher",
       "trf_transfer": "Transfer",
-      "inv_stock_count": "Count"
-    }
+      "inv_stock_count": "Count",
+      "pur_request": "Purchase request",
+      "pur_order": "Purchase order",
+      "pur_invoice": "Supplier invoice"
+    },
+    "pur_request": "Purchase requests",
+    "pur_order": "Purchase orders",
+    "pur_invoice": "Supplier invoices"
   },
   "direction": {
     "in": "In",
@@ -135,7 +141,10 @@
     "hint": {
       "inv_voucher": "In and out vouchers.",
       "trf_transfer": "Requests to move stock between warehouses.",
-      "inv_stock_count": "Full and spot counts, before their differences are posted."
+      "inv_stock_count": "Full and spot counts, before their differences are posted.",
+      "pur_request": "Who approves a purchase request before it can become an order.",
+      "pur_order": "Who approves a purchase order before it goes to the supplier.",
+      "pur_invoice": "Who approves a supplier invoice before it is posted."
     },
     "signingNote": "Signing is one click on “Approve” — no PIN or password. Nobody signs a document they made, or two levels of the same round.",
     "errors": {

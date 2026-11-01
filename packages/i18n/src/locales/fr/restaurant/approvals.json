@@ -6,8 +6,14 @@
     "one": {
       "inv_voucher": "Bon",
       "trf_transfer": "Transfert",
-      "inv_stock_count": "Inventaire"
-    }
+      "inv_stock_count": "Inventaire",
+      "pur_request": "Demande d'achat",
+      "pur_order": "Bon de commande",
+      "pur_invoice": "Facture fournisseur"
+    },
+    "pur_request": "Demandes d'achat",
+    "pur_order": "Bons de commande",
+    "pur_invoice": "Factures fournisseur"
   },
   "direction": {
     "in": "Entrée",
@@ -136,7 +142,10 @@
     "hint": {
       "inv_voucher": "Bons d’entrée et de sortie.",
       "trf_transfer": "Demandes de déplacement de stock entre entrepôts.",
-      "inv_stock_count": "Inventaires complets et tournants, avant la comptabilisation des écarts."
+      "inv_stock_count": "Inventaires complets et tournants, avant la comptabilisation des écarts.",
+      "pur_request": "Qui approuve une demande d'achat avant qu'elle devienne une commande.",
+      "pur_order": "Qui approuve une commande avant son envoi au fournisseur.",
+      "pur_invoice": "Qui approuve une facture fournisseur avant sa comptabilisation."
     },
     "errors": {
       "levelNameRequired": "Donnez un nom au niveau.",

@@ -28,6 +28,7 @@ import {
   FileStack,
   SlidersHorizontal,
   Truck,
+  Gauge,
   UserRound,
   Users,
   Warehouse,
@@ -71,6 +72,8 @@ import {
   Combine,
   CalendarCheck,
   FileSignature,
+  FileSearch,
+  ShoppingCart,
 } from "lucide-react";
 
 import {
@@ -321,6 +324,29 @@ import {
 import {
   SuppliersListPage,
 } from "./purchasing/suppliers/SuppliersListPage";
+
+import {
+  PurchasingSettingsPage,
+} from "./purchasing/settings/PurchasingSettingsPage";
+
+import {
+  SupplierScoresPage,
+} from "./purchasing/scores/SupplierScoresPage";
+
+import {
+  PurchaseRequestDetailPage,
+  PurchaseRequestsPage,
+} from "./purchasing/docs/RequestsPages";
+
+import {
+  RfqDetailPage,
+  RfqsPage,
+} from "./purchasing/docs/RfqsPages";
+
+import {
+  PurchaseOrderDetailPage,
+  PurchaseOrdersPage,
+} from "./purchasing/docs/OrdersPages";
 
 import {
   INV,
@@ -951,6 +977,90 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     hidden: true,
     parentKey: "suppliers",
     element: <SupplierDetailPage />,
+  },
+  {
+    key: "purchase-requests",
+    section: "purchasing",
+    path: "purchasing/requests",
+    labelKey: "navigation.purchaseRequests",
+    descriptionKey: "features.purchaseRequests",
+    icon: ClipboardList,
+    permission: PUR.requestView,
+    element: <PurchaseRequestsPage />,
+  },
+  {
+    key: "purchase-request-detail",
+    section: "purchasing",
+    path: "purchasing/requests/:requestId",
+    labelKey: "navigation.purchaseRequestDetail",
+    icon: ClipboardList,
+    permission: PUR.requestView,
+    hidden: true,
+    parentKey: "purchase-requests",
+    element: <PurchaseRequestDetailPage />,
+  },
+  {
+    key: "rfqs",
+    section: "purchasing",
+    path: "purchasing/rfqs",
+    labelKey: "navigation.rfqs",
+    descriptionKey: "features.rfqs",
+    icon: FileSearch,
+    permission: PUR.rfqView,
+    element: <RfqsPage />,
+  },
+  {
+    key: "rfq-detail",
+    section: "purchasing",
+    path: "purchasing/rfqs/:rfqId",
+    labelKey: "navigation.rfqDetail",
+    icon: FileSearch,
+    permission: PUR.rfqView,
+    hidden: true,
+    parentKey: "rfqs",
+    element: <RfqDetailPage />,
+  },
+  {
+    key: "purchase-orders",
+    section: "purchasing",
+    path: "purchasing/orders",
+    labelKey: "navigation.purchaseOrders",
+    descriptionKey: "features.purchaseOrders",
+    icon: ShoppingCart,
+    permission: PUR.orderView,
+    element: <PurchaseOrdersPage />,
+  },
+  {
+    key: "purchase-order-detail",
+    section: "purchasing",
+    path: "purchasing/orders/:orderId",
+    labelKey: "navigation.purchaseOrderDetail",
+    icon: ShoppingCart,
+    permission: PUR.orderView,
+    hidden: true,
+    parentKey: "purchase-orders",
+    element: <PurchaseOrderDetailPage />,
+  },
+  {
+    key: "supplier-scores",
+    section: "purchasing",
+    path: "purchasing/supplier-scores",
+    labelKey: "navigation.supplierScores",
+    descriptionKey: "features.supplierScores",
+    icon: Gauge,
+    permission: PUR.reportView,
+    element: <SupplierScoresPage />,
+  },
+  {
+    key: "purchasing-settings",
+    section: "purchasing",
+    tenantOnly: true,
+    path: "purchasing/settings",
+    labelKey: "navigation.purchasingSettings",
+    descriptionKey: "features.purchasingSettings",
+    icon: Settings2,
+    permission: PUR.settingsView,
+    element: <PurchasingSettingsPage />,
   },
 
   /*

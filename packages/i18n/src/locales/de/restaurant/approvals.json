@@ -6,8 +6,14 @@
     "one": {
       "inv_voucher": "Beleg",
       "trf_transfer": "Umlagerung",
-      "inv_stock_count": "Inventur"
-    }
+      "inv_stock_count": "Inventur",
+      "pur_request": "Bedarfsanforderung",
+      "pur_order": "Bestellung",
+      "pur_invoice": "Lieferantenrechnung"
+    },
+    "pur_request": "Bedarfsanforderungen",
+    "pur_order": "Bestellungen",
+    "pur_invoice": "Lieferantenrechnungen"
   },
   "direction": {
     "in": "Eingang",
@@ -136,7 +142,10 @@
     "hint": {
       "inv_voucher": "Eingangs- und Ausgangsbelege.",
       "trf_transfer": "Anfragen, Bestand zwischen Lagern zu bewegen.",
-      "inv_stock_count": "Voll- und Stichprobeninventuren, bevor Differenzen gebucht werden."
+      "inv_stock_count": "Voll- und Stichprobeninventuren, bevor Differenzen gebucht werden.",
+      "pur_request": "Wer eine Bestellanforderung genehmigt, bevor daraus eine Bestellung wird.",
+      "pur_order": "Wer eine Bestellung genehmigt, bevor sie an den Lieferanten geht.",
+      "pur_invoice": "Wer eine Lieferantenrechnung genehmigt, bevor sie gebucht wird."
     },
     "errors": {
       "levelNameRequired": "Geben Sie der Stufe einen Namen.",

@@ -1,4 +1,8 @@
 import {
+  PublicRfqPage,
+} from "../features/purchasing/docs/PublicRfqPage";
+
+import {
   createBrowserRouter,
   type RouteObject,
 } from "react-router-dom";
@@ -116,6 +120,15 @@ const homeHandle: RestaurantRouteHandle = {
 export const restaurantRouter =
   createBrowserRouter(
     [
+      /*
+       * A supplier's reply to a quotation
+       * request: no sign-in, the token is the
+       * key (PUR v1.1 §5.12).
+       */
+      {
+        path: "/rfq-responses/:token",
+        element: <PublicRfqPage />,
+      },
       {
         /*
          * Anything thrown below renders the

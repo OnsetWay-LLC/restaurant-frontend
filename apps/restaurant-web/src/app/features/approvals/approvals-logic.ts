@@ -138,7 +138,7 @@ function mapSignature(dto: ApprovalSignatureDto): ApprovalSignature {
   const raw = String(dto.decision ?? dto.action ?? "approved");
 
   return {
-    userName: dto.full_name || dto.user?.full_name || dto.username || dto.user?.username || "—",
+    userName: dto.actor_full_name || dto.actor_username || dto.full_name || dto.user?.full_name || dto.username || dto.user?.username || "—",
     matchedBy: dto.matched_by ?? null,
     matchedRoleCode: dto.matched_role_code ?? null,
     roundNo: dto.round_no ?? 1,
@@ -232,6 +232,9 @@ export const DOCUMENT_PATH: Record<ApprovalDocumentType, string> = {
   inv_voucher: "/inventory/vouchers",
   trf_transfer: "/inventory/transfers",
   inv_stock_count: "/inventory/counts",
+  pur_request: "/purchasing/requests",
+  pur_order: "/purchasing/orders",
+  pur_invoice: "/purchasing/invoices",
 };
 
 /*

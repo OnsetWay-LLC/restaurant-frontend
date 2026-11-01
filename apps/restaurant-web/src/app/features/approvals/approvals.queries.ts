@@ -32,6 +32,9 @@ const DOCUMENT_KEYS: Record<ApprovalDocumentType, readonly string[]> = {
   inv_voucher: ["inventory", "vouchers"],
   inv_stock_count: ["inventory", "counts"],
   trf_transfer: ["transfers"],
+  pur_request: ["purchasing"],
+  pur_order: ["purchasing"],
+  pur_invoice: ["purchasing"],
 };
 
 export function usePolicies(enabled = true) {

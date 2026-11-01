@@ -73,6 +73,9 @@ const ICON: Record<ApprovalDocumentType, ReactNode> = {
   inv_voucher: <FileStack />,
   trf_transfer: <ArrowLeftRight />,
   inv_stock_count: <ClipboardList />,
+  pur_request: <ClipboardList />,
+  pur_order: <FileStack />,
+  pur_invoice: <FileStack />,
 };
 
 export function ApprovalInboxPage() {
