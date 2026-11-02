@@ -80,6 +80,7 @@ import {
   Ship,
   BarChart3,
   ListPlus,
+  UtensilsCrossed,
 } from "lucide-react";
 
 import {
@@ -322,6 +323,14 @@ import {
 import {
   CategoriesPage,
 } from "./menu/categories/CategoriesPage";
+
+import {
+  ItemsListPage as MenuItemsListPage,
+} from "./menu/items/ItemsListPage";
+
+import {
+  NewItemPage,
+} from "./menu/items/NewItemPage";
 
 import {
   MNU,
@@ -1258,6 +1267,27 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
    * MNU v1.1 + Menu v2.0 (codes:
    * features/menu/menu-common.ts)
    */
+  {
+    key: "menu-items",
+    section: "menu",
+    path: "menu/items",
+    labelKey: "navigation.menuItems",
+    descriptionKey: "features.menuItems",
+    icon: UtensilsCrossed,
+    permission: MNU.view,
+    element: <MenuItemsListPage />,
+  },
+  {
+    key: "menu-item-new",
+    section: "menu",
+    path: "menu/items/new",
+    labelKey: "navigation.menuItemNew",
+    icon: UtensilsCrossed,
+    permission: MNU.itemCreate,
+    hidden: true,
+    parentKey: "menu-items",
+    element: <NewItemPage />,
+  },
   {
     key: "menu-categories",
     section: "menu",

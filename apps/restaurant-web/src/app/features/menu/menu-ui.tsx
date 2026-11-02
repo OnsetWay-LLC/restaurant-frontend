@@ -18,6 +18,7 @@ import {
   FormField,
   IconButton,
   Input,
+  Textarea,
   WeekdayPicker,
 } from "@onsetway/ui";
 
@@ -72,13 +73,12 @@ export function NamesFields({
             error={index === 0 ? error : undefined}
           >
             {multiline ? (
-              <textarea
+              <Textarea
                 id={fieldId}
                 lang={code}
                 dir={language?.direction ?? "ltr"}
                 rows={3}
                 maxLength={max}
-                className="w-full rounded-control border border-border bg-surface px-3 py-2 type-body-sm text-fg"
                 value={value[code] ?? ""}
                 onChange={(event) => onChange({ ...value, [code]: event.target.value })}
               />

@@ -11,6 +11,19 @@ import {
 } from "./categories/categories";
 
 import {
+  canPublish,
+  checklist,
+  emptyItem,
+  itemBody,
+  itemProblems,
+  moveToCover,
+  pendingBody,
+  previewMenu,
+  type ItemValues,
+  type PendingImage,
+} from "./items/items";
+
+import {
   imageProblem,
   namesBody,
   namesError,
@@ -154,5 +167,64 @@ describe("add-on groups (§5)", () => {
     const plan = editPlan({ ...start, options: [{ ...start.options[1]!, isDefault: true }, { ...start.options[0]!, isDefault: false }] }, group, "ar");
 
     expect(plan.changed[0]?.body.is_default).toBe(false);
+  });
+});
+
+describe("items (§4)", () => {
+  const good: ItemValues = { ...emptyItem(), names: { ar: "برغر" }, categoryId: "c", price: "3.5" };
+
+  it("wants a name, a category and a real price", () => {
+    expect(itemProblems(good, ["ar"])).toEqual({});
+    expect(itemProblems(emptyItem(), ["ar"])).toMatchObject({ names: "shared.errors.primaryName", category: "items.errors.category", price: "items.errors.price" });
+    expect(itemProblems({ ...good, price: "0" }, ["ar"]).price).toBe("items.errors.price");
+    expect(itemProblems({ ...good, sku: "a b" }, ["ar"]).sku).toBe("items.errors.sku");
+    expect(itemProblems({ ...good, calories: "20001" }, ["ar"]).calories).toBe("items.errors.calories");
+  });
+
+  it("an open price replaces the base price and needs limits in order", () => {
+    const open = { ...good, isOpenPrice: true, price: "" };
+
+    expect(itemProblems(open, ["ar"]).range).toBe("items.errors.limits");
+    expect(itemProblems({ ...open, min: "5", max: "1" }, ["ar"]).range).toBe("items.errors.range");
+    expect(itemProblems({ ...open, min: "1", max: "5" }, ["ar"])).toEqual({});
+    expect(itemBody({ ...open, min: "1", max: "5" }, true)).toMatchObject({ is_open_price: true, min_amount: 1, max_amount: 5 });
+    expect(itemBody({ ...open, min: "1", max: "5" }, true)).not.toHaveProperty("base_price");
+  });
+
+  it("barcodes are valid and don't repeat", () => {
+    const row = { key: "a", barcode: "123", type: "other" as const, isPrimary: true, saved: false };
+
+    expect(itemProblems({ ...good, barcodes: [{ ...row, barcode: "1" }] }, ["ar"]).barcodes).toBe("items.errors.barcode");
+    expect(itemProblems({ ...good, barcodes: [row, { ...row, key: "b" }] }, ["ar"]).barcodes).toBe("items.errors.barcodeRepeated");
+  });
+
+  it("publishing needs only the required rows, and each extra currency", () => {
+    expect(canPublish(checklist(good, ["ar"], []))).toBe(true);
+    expect(canPublish(checklist(emptyItem(), ["ar"], []))).toBe(false);
+    expect(canPublish(checklist(good, ["ar"], ["SAR"]))).toBe(false);
+    expect(canPublish(checklist({ ...good, currencyPrices: { SAR: "17.5" } }, ["ar"], ["SAR"]))).toBe(true);
+    expect(checklist(good, ["ar"], [])).toHaveLength(8);
+  });
+
+  it("what isn't in the contract stays out of the item's body", () => {
+    const body = itemBody(good, true);
+
+    expect(body).not.toHaveProperty("channels");
+    expect(body).not.toHaveProperty("builder");
+    expect(pendingBody({ ...good, builder: "burger", channels: ["kiosk"] })).toEqual({ channels: ["kiosk"], builder: "burger" });
+    expect(pendingBody(good).builder).toBeNull();
+  });
+
+  it("the cover is the first picture", () => {
+    const image = (key: string) => ({ key }) as PendingImage;
+
+    expect(moveToCover([image("a"), image("b"), image("c")], "c").map((row) => row.key)).toEqual(["c", "a", "b"]);
+  });
+
+  it("the preview is the item as a guest gets it", () => {
+    const menu = previewMenu({ ...good, featured: true }, { languages: ["ar"], currency: "JOD", categoryName: "برغر", groups: [] });
+    const item = menu.categories[0]?.items[0];
+
+    expect(item).toMatchObject({ name: "برغر", price: "3.5", is_featured: true, is_open_price: false, available: true });
   });
 });
