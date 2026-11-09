@@ -8,6 +8,7 @@ import {
   ListPlus,
   Pencil,
   Plus,
+  Scale,
 } from "lucide-react";
 
 import {
@@ -81,6 +82,10 @@ import {
   type OptionValues,
 } from "./modifiers";
 
+import {
+  OptionIngredientsSheet,
+} from "../../recipes/OptionIngredientsSheet";
+
 /*
  * ==========================================
  * ADD-ON GROUPS — /menu/modifiers
@@ -105,6 +110,22 @@ export function ModifierGroupsPage() {
 
   const canUpdate =
     useCan(MNU.modifierUpdate);
+
+  const canRecipes =
+    useCan("rcp.recipe.view");
+
+  const {
+    t: tRecipes,
+  } =
+    useTranslation(
+      "restaurant/recipes",
+    );
+
+  const [
+    ingredients,
+    setIngredients,
+  ] =
+    useState<ModifierGroup | null>(null);
 
   const list =
     useListUrlState([]);
@@ -198,14 +219,24 @@ export function ModifierGroupsPage() {
                     </Button>
                   </TableCell>
                   <TableCell className="text-end">
-                    {canUpdate && (
-                      <IconButton
-                        variant="ghost"
-                        aria-label={t("modifiers.edit")}
-                        icon={<Pencil />}
-                        onClick={() => setEditing(group)}
-                      />
-                    )}
+                    <span className="inline-flex gap-1">
+                      {canRecipes && (
+                        <IconButton
+                          variant="ghost"
+                          aria-label={tRecipes("options.open", { name: pickName(group, language) })}
+                          icon={<Scale />}
+                          onClick={() => setIngredients(group)}
+                        />
+                      )}
+                      {canUpdate && (
+                        <IconButton
+                          variant="ghost"
+                          aria-label={t("modifiers.edit")}
+                          icon={<Pencil />}
+                          onClick={() => setEditing(group)}
+                        />
+                      )}
+                    </span>
                   </TableCell>
                 </TableRow>
               ))}
@@ -225,6 +256,13 @@ export function ModifierGroupsPage() {
         <ItemsSheet
           group={showingItems}
           onOpenChange={() => setShowingItems(null)}
+        />
+      )}
+
+      {ingredients && (
+        <OptionIngredientsSheet
+          group={ingredients}
+          onOpenChange={() => setIngredients(null)}
         />
       )}
     </>

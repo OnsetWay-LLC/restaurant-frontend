@@ -6,6 +6,7 @@ import {
   ChefHat,
   CircleDot,
   ClipboardCheck,
+  CookingPot,
   MapPin,
   Package,
   Refrigerator,
@@ -67,6 +68,7 @@ export const MOVEMENT_STYLE: Record<
   adjustment: { icon: SlidersHorizontal, status: "info" },
   transfer: { icon: ArrowLeftRight, status: "inactive" },
   count: { icon: ClipboardCheck, status: "inactive" },
+  production: { icon: CookingPot, status: "info" },
 };
 
 /*

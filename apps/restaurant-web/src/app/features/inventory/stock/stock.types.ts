@@ -15,6 +15,7 @@ export const MOVEMENT_TYPES = [
   "adjustment",
   "transfer",
   "count",
+  "production",
 ] as const;
 
 export type MovementType = (typeof MOVEMENT_TYPES)[number];
