@@ -19,9 +19,22 @@ import {
   moveToCover,
   pendingBody,
   previewMenu,
+  scheduleToEdit,
+  valuesFromItem,
   type ItemValues,
+  type MenuItemDetail,
   type PendingImage,
 } from "./items/items";
+
+import {
+  channelRows,
+  futureIso,
+  priceProblem,
+} from "./items/item-extras";
+
+import {
+  hasItems,
+} from "../settings/menu-branding/components/use-sample-menu";
 
 import {
   imageProblem,
@@ -226,5 +239,71 @@ describe("items (§4)", () => {
     const item = menu.categories[0]?.items[0];
 
     expect(item).toMatchObject({ name: "برغر", price: "3.5", is_featured: true, is_open_price: false, available: true });
+  });
+});
+
+describe("an item the server has (§4, §6–§8)", () => {
+  const detail = {
+    id: "i1", branch_id: null, category_id: "c", name: "برغر", names: { ar: "برغر", en: "Burger" }, descriptions: { ar: "لذيذ" }, sku: "B-1",
+    base_price: "3.5000", is_open_price: false, min_amount: null, max_amount: null, default_tax_group_code: "STD", status: "active", sort_order: 2,
+    is_featured: true, badge_label: "جديد", calories: 600, allergens: ["gluten"], has_image: true, image_url: "/a.jpg",
+    images: [{ id: "p2", image_url: "/b.jpg", sort_order: 1, is_primary: false }, { id: "p1", image_url: "/a.jpg", sort_order: 0, is_primary: true }],
+    barcodes: [{ id: "b1", barcode: "123456", barcode_type: "ean13", is_primary: true }],
+    modifier_groups: [], currency_prices: { SAR: "17.5000" },
+  } as unknown as MenuItemDetail;
+
+  it("fills the form, cover first and prices plain", () => {
+    const values = valuesFromItem(detail, [{ day_of_week: 1, start_time: "10:00", end_time: "12:00" }], (path) => `http://x${path}`);
+
+    expect(values).toMatchObject({ id: "i1", price: "3.5", taxCode: "STD", sortOrder: "2", badge: "جديد", calories: "600", currencyPrices: { SAR: "17.5" }, scheduleSaved: true });
+    expect(values.images.map((row) => row.id)).toEqual(["p1", "p2"]);
+    expect(values.images[0]?.url).toBe("http://x/a.jpg");
+    expect(values.barcodes[0]).toMatchObject({ saved: true, id: "b1" });
+    expect(values.schedule[0]?.days).toEqual([1]);
+  });
+
+  it("an edit sends only changed names and clears emptied ones", () => {
+    const values = valuesFromItem(detail, [], (path) => path);
+    const body = itemBody({ ...values, names: { ar: "برغر", en: "" }, currencyPrices: { SAR: "" } }, false);
+
+    expect(body.names).toEqual({ en: "" });
+    expect(body).not.toHaveProperty("descriptions");
+    expect(body.currency_prices).toEqual({ SAR: null });
+    expect(body).not.toHaveProperty("branch_id");
+    expect(itemBody(values, false)).not.toHaveProperty("names");
+  });
+
+  it("edits the item's own hours, not its category's", () => {
+    const window = { day_of_week: 0, start_time: "09:00", end_time: "10:00" };
+
+    expect(scheduleToEdit({ windows: [window], source: "category" })).toEqual([]);
+    expect(scheduleToEdit({ windows: [window], source: "general" })).toEqual([window]);
+    expect(scheduleToEdit({ windows: [window], general_windows: [] })).toEqual([]);
+  });
+
+  it("lists every channel and checks prices", () => {
+    const rows = channelRows({ item_id: "i1", is_open_price: false, base_price: "3.5000", channels: [{ channel: "delivery", price: "4.0000", effective_price: "4.0000" }], branch_overrides: [] });
+
+    expect(rows).toHaveLength(6);
+    expect(rows.find((row) => row.channel === "delivery")?.price).toBe("4.0000");
+    expect(rows.find((row) => row.channel === "kiosk")).toMatchObject({ price: null, effective_price: "3.5000" });
+    expect(priceProblem("0")).toBe("items.errors.price");
+    expect(priceProblem("2,5")).toBeNull();
+  });
+
+  it("a back-on-sale time must be in the future", () => {
+    const now = new Date("2026-11-02T10:00:00Z");
+
+    expect(futureIso("2026-11-01T10:00", now)).toBeNull();
+    expect(futureIso("2026-12-01T10:00", now)).not.toBeNull();
+    expect(futureIso("", now)).toBeNull();
+  });
+
+  it("the branding preview uses real items only when there are some", () => {
+    const category = { items: [], children: [] } as unknown as MenuItemDetail;
+
+    expect(hasItems({ categories: [category] } as never)).toBe(false);
+    expect(hasItems({ categories: [{ items: [], children: [{ items: [{}], children: [] }] }] } as never)).toBe(true);
+    expect(hasItems(null)).toBe(false);
   });
 });

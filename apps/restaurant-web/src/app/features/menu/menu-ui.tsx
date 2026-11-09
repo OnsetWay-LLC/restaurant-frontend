@@ -1,5 +1,6 @@
 import {
   useMemo,
+  type ReactNode,
 } from "react";
 
 import {
@@ -33,6 +34,34 @@ import {
  * MENU — SHARED PIECES
  * ==========================================
  */
+/*
+ * A titled card on the item pages.
+ */
+export function Section({
+  title,
+  description,
+  aside,
+  children,
+}: {
+  title: string;
+  description?: string;
+  aside?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className="space-y-4 rounded-card border border-border bg-surface p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="type-body font-semibold text-fg">{title}</h2>
+          {description && <p className="type-caption text-fg-secondary">{description}</p>}
+        </div>
+        {aside}
+      </div>
+      {children}
+    </section>
+  );
+}
+
 /*
  * One field per menu language; the first is
  * required.
@@ -118,10 +147,12 @@ function useDayNames(): string[] {
 export function ScheduleEditor({
   rows,
   disabled = false,
+  emptyText,
   onChange,
 }: {
   rows: readonly ScheduleRow[];
   disabled?: boolean;
+  emptyText?: string;
   onChange: (rows: ScheduleRow[]) => void;
 }) {
   const {
@@ -139,7 +170,7 @@ export function ScheduleEditor({
 
   return (
     <div className="space-y-3">
-      {rows.length === 0 && <p className="type-body-sm text-fg-secondary">{t("shared.alwaysOn")}</p>}
+      {rows.length === 0 && <p className="type-body-sm text-fg-secondary">{emptyText ?? t("shared.alwaysOn")}</p>}
       {rows.map((row) => (
         <div
           key={row.key}

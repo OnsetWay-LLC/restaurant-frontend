@@ -54,6 +54,7 @@ import type {
 } from "../menu-branding-logic";
 
 import {
+  useRealMenu,
   useSampleMenu,
 } from "./use-sample-menu";
 
@@ -92,6 +93,7 @@ export function BrandingPreview({ medium, onMediumChange, className }: BrandingP
   const [printChoice, setPrintChoice] = useState<PrintLanguageChoice>("both");
 
   const menu = useSampleMenu(languages, i18n.language, currency);
+  const real = useRealMenu();
   const menuLanguages = menu.menu_languages;
   const choices = printLanguageChoices(menuLanguages);
   const choice = choices.includes(printChoice) ? printChoice : choices[0];
@@ -243,7 +245,7 @@ export function BrandingPreview({ medium, onMediumChange, className }: BrandingP
         </div>
       </ZoomViewer>
 
-      <p className="mt-3 type-caption text-fg-muted">{t("preview.sampleNote")}</p>
+      <p className="mt-3 type-caption text-fg-muted">{real.menu ? t("preview.realNote", { branch: real.branchName }) : t("preview.sampleNote")}</p>
     </div>
   );
 }

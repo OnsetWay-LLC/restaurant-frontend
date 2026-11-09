@@ -14,12 +14,14 @@ import {
   NAME_MAX,
   namesBody,
   namesError,
+  rowsFromWindows,
   scheduleProblem,
   useMenuMutation,
   useMenuQuery,
   windowsFromRows,
   type Names,
   type ScheduleRow,
+  type ScheduleWindow,
 } from "../menu-common";
 
 /*
@@ -39,6 +41,13 @@ export const MAX_IMAGES = 10;
 export const DESCRIPTION_MAX = 500;
 
 export type ItemStatus = (typeof ITEM_STATUSES)[number] | "archived";
+
+export const STATUS_TONE: Record<ItemStatus, "success" | "neutral" | "warning"> = {
+  active: "success",
+  draft: "neutral",
+  inactive: "warning",
+  archived: "neutral",
+};
 export type BarcodeType = (typeof BARCODE_TYPES)[number];
 
 export { ALLERGENS, BUILDER_KINDS, SALES_CHANNELS };
@@ -50,13 +59,20 @@ export interface MenuItem {
   category_name?: string | null;
   name: string;
   names?: Names;
+  description?: string | null;
+  descriptions?: Names;
   sku: string | null;
   base_price: string;
   is_open_price: boolean;
   min_amount: string | null;
   max_amount: string | null;
+  default_tax_group_code?: string | null;
   status: ItemStatus;
+  sort_order?: number;
   is_featured: boolean;
+  badge_label?: string | null;
+  calories?: number | null;
+  allergens?: string[];
   has_image: boolean;
   image_url: string | null;
 
@@ -68,6 +84,58 @@ export interface MenuItem {
   builder?: string | null;
 }
 
+export interface ItemImage {
+  id: string;
+  image_url: string;
+  sort_order: number;
+  is_primary: boolean;
+}
+
+export interface ItemBarcode {
+  id: string;
+  barcode: string;
+  barcode_type: BarcodeType;
+  is_primary: boolean;
+}
+
+export interface OptionOverride {
+  id: string;
+  branch_id: string;
+  reason: string | null;
+  expires_at: string | null;
+}
+
+export interface LinkedGroup {
+  link_id: string;
+  display_order: number;
+  id: string;
+  name: string;
+  names?: Names;
+  min_select: number;
+  max_select: number;
+  is_required: boolean;
+  status: "active" | "inactive";
+  options: {
+    id: string;
+    name: string;
+    names?: Names;
+    price_delta: string;
+    sort_order: number;
+    status: "active" | "inactive";
+    is_default?: boolean;
+    branch_overrides?: OptionOverride[];
+  }[];
+}
+
+export interface MenuItemDetail extends MenuItem {
+  images?: ItemImage[];
+  barcodes: ItemBarcode[];
+  modifier_groups: LinkedGroup[];
+  base_currency?: string;
+  currency_prices?: Record<string, string | number>;
+  warnings?: string[];
+}
+
 export interface ItemPage {
   items: MenuItem[];
   total: number;
@@ -75,11 +143,16 @@ export interface ItemPage {
   limit: number;
 }
 
+/*
+ * A picture on the page: a new file waiting to
+ * upload, or one the server has (`id`).
+ */
 export interface PendingImage {
   key: string;
-  file: File;
+  file: File | null;
   url: string;
   uploaded: boolean;
+  id?: string;
 }
 
 export interface BarcodeValues {
@@ -88,10 +161,24 @@ export interface BarcodeValues {
   type: BarcodeType;
   isPrimary: boolean;
   saved: boolean;
+  id?: string;
+}
+
+/*
+ * What the item had when the page opened, so an
+ * edit sends only changes (and clears what was
+ * emptied).
+ */
+export interface ItemOriginal {
+  names: Names;
+  descriptions: Names;
+  currencyPrices: Record<string, string>;
+  keepsPending: boolean;
 }
 
 export interface ItemValues {
   id: string | null;
+  original: ItemOriginal | null;
   names: Names;
   descriptions: Names;
   categoryId: string;
@@ -111,7 +198,9 @@ export interface ItemValues {
   channels: string[];
   currencyPrices: Record<string, string>;
   images: PendingImage[];
+  removedImageIds: string[];
   barcodes: BarcodeValues[];
+  removedBarcodeIds: string[];
   groupIds: string[];
   linkedGroupIds: string[];
   schedule: ScheduleRow[];
@@ -121,6 +210,7 @@ export interface ItemValues {
 export function emptyItem(): ItemValues {
   return {
     id: null,
+    original: null,
     names: {},
     descriptions: {},
     categoryId: "",
@@ -140,11 +230,62 @@ export function emptyItem(): ItemValues {
     channels: [...SALES_CHANNELS],
     currencyPrices: {},
     images: [],
+    removedImageIds: [],
     barcodes: [],
+    removedBarcodeIds: [],
     groupIds: [],
     linkedGroupIds: [],
     schedule: [],
-    scheduleSaved: false,
+    scheduleSaved: true,
+  };
+}
+
+function plain(value: string | number | null | undefined): string {
+  if (value === null || value === undefined || value === "") return "";
+
+  return String(Number(value));
+}
+
+/*
+ * The page's values for an item the server has.
+ * Pictures come resolved for <img>; the cover is
+ * the server's main picture.
+ */
+export function valuesFromItem(item: MenuItemDetail, windows: readonly ScheduleWindow[], resolve: (path: string) => string): ItemValues {
+  const images = [...(item.images ?? [])].sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order);
+  const currencyPrices = Object.fromEntries(Object.entries(item.currency_prices ?? {}).map(([code, price]) => [code, plain(price)]));
+  const names = item.names ?? {};
+  const descriptions = item.descriptions ?? {};
+  const groups = [...item.modifier_groups].sort((a, b) => a.display_order - b.display_order).map((group) => group.id);
+
+  return {
+    ...emptyItem(),
+    id: item.id,
+    original: { names, descriptions, currencyPrices, keepsPending: serverKeepsPending(item) },
+    names: { ...names },
+    descriptions: { ...descriptions },
+    categoryId: item.category_id,
+    branchId: item.branch_id ?? "all",
+    sku: item.sku ?? "",
+    isOpenPrice: item.is_open_price,
+    price: item.is_open_price ? "" : plain(item.base_price),
+    min: plain(item.min_amount),
+    max: plain(item.max_amount),
+    taxCode: item.default_tax_group_code ?? "",
+    sortOrder: String(item.sort_order ?? 0),
+    featured: item.is_featured,
+    badge: item.badge_label ?? "",
+    calories: item.calories === null || item.calories === undefined ? "" : String(item.calories),
+    allergens: [...(item.allergens ?? [])],
+    builder: item.builder ?? "none",
+    channels: item.channels ? [...item.channels] : [...SALES_CHANNELS],
+    currencyPrices,
+    images: images.map((image) => ({ key: `image-${image.id}`, file: null, url: resolve(image.image_url), uploaded: true, id: image.id })),
+    barcodes: item.barcodes.map((row) => ({ key: `barcode-${row.id}`, barcode: row.barcode, type: row.barcode_type, isPrimary: row.is_primary, saved: true, id: row.id })),
+    groupIds: groups,
+    linkedGroupIds: groups,
+    schedule: rowsFromWindows(windows),
+    scheduleSaved: true,
   };
 }
 
@@ -195,7 +336,7 @@ export function itemProblems(values: ItemValues, languages: readonly string[]): 
 
   if (schedule) problems.schedule = schedule;
 
-  const image = values.images.map((row) => imageProblem(row.file)).find(Boolean);
+  const image = values.images.map((row) => (row.file ? imageProblem(row.file) : null)).find(Boolean);
 
   if (image) problems.images = image;
 
@@ -231,15 +372,34 @@ export function canPublish(rows: readonly CheckRow[]): boolean {
   return rows.every((row) => row.done || !row.required);
 }
 
+/*
+ * An edit sends names that changed, and `null`
+ * for a currency price that was emptied.
+ */
+function currencyBody(values: ItemValues): Record<string, number | null> {
+  const out: Record<string, number | null> = {};
+
+  for (const [code, price] of Object.entries(values.currencyPrices)) {
+    if (price.trim()) out[code] = amount(price);
+  }
+
+  for (const code of Object.keys(values.original?.currencyPrices ?? {})) {
+    if (!(values.currencyPrices[code] ?? "").trim()) out[code] = null;
+  }
+
+  return out;
+}
+
 export function itemBody(values: ItemValues, isNew: boolean): Record<string, unknown> {
-  const prices = Object.fromEntries(Object.entries(values.currencyPrices).filter(([, price]) => price.trim()).map(([code, price]) => [code, amount(price)]));
-  const descriptions = namesBody(values.descriptions);
+  const prices = currencyBody(values);
+  const names = namesBody(values.names, values.original?.names);
+  const descriptions = namesBody(values.descriptions, values.original?.descriptions);
   const sku = values.sku.trim();
   const badge = values.badge.trim();
   const calories = values.calories.trim();
 
   return {
-    names: namesBody(values.names),
+    ...(Object.keys(names).length || isNew ? { names } : {}),
     ...(Object.keys(descriptions).length ? { descriptions } : {}),
     category_id: values.categoryId,
     ...(isNew && values.branchId !== "all" ? { branch_id: values.branchId } : {}),
@@ -269,16 +429,33 @@ export function serverKeepsPending(item: MenuItem): boolean {
   return "channels" in item;
 }
 
+/*
+ * Anything other than the defaults (every
+ * channel, no build-your-order dish) would be
+ * lost on a server without them.
+ */
+export function pendingChosen(values: ItemValues): boolean {
+  return values.channels.length !== SALES_CHANNELS.length || values.builder !== "none";
+}
+
 export interface SaveResult {
   values: ItemValues;
   pendingDropped: boolean;
 }
 
 /*
+ * The one on the server that is the main picture.
+ */
+function primaryOf(images: readonly ItemImage[]): string | null {
+  return images.find((image) => image.is_primary)?.id ?? null;
+}
+
+/*
  * Every step reports what it finished, so a failed
  * save leaves the page knowing what is already done.
+ * `status` is set last, once everything else is in.
  */
-export async function saveItem(start: ItemValues, publish: boolean, onProgress: (values: ItemValues) => void): Promise<SaveResult> {
+export async function saveItem(start: ItemValues, status: "active" | "inactive" | "draft" | null, onProgress: (values: ItemValues) => void): Promise<SaveResult> {
   let values = start;
 
   const step = (patch: Partial<ItemValues>) => {
@@ -286,29 +463,72 @@ export async function saveItem(start: ItemValues, publish: boolean, onProgress: 
     onProgress(values);
   };
 
-  const item = values.id
-    ? await menuSend<MenuItem>("patch", `/menu/items/${values.id}`, itemBody(values, false))
-    : await menuSend<MenuItem>("post", "/menu/items", { ...itemBody(values, true), status: "draft" });
+  const isNew = !values.id;
+  const body = itemBody(values, isNew);
 
-  step({ id: item.id });
+  const item = values.id
+    ? Object.keys(body).length
+      ? await menuSend<MenuItemDetail>("patch", `/menu/items/${values.id}`, body)
+      : await menuGet<MenuItemDetail>(`/menu/items/${values.id}`)
+    : await menuSend<MenuItemDetail>("post", "/menu/items", { ...body, status: "draft" });
+
+  step({
+    id: item.id,
+    original: {
+      names: item.names ?? values.names,
+      descriptions: item.descriptions ?? values.descriptions,
+      currencyPrices: Object.fromEntries(Object.entries(values.currencyPrices).filter(([, price]) => price.trim())),
+      keepsPending: serverKeepsPending(item),
+    },
+  });
 
   const path = `/menu/items/${item.id}`;
-  const pendingDropped = !serverKeepsPending(item);
+  const keeps = serverKeepsPending(item);
+  const pendingDropped = !keeps && pendingChosen(values);
+  let pictures = item.images ?? [];
 
-  if (!pendingDropped) await menuSend("patch", path, pendingBody(values));
+  if (keeps) await menuSend("patch", path, pendingBody(values));
+
+  for (const id of values.removedImageIds) {
+    pictures = (await menuSend<MenuItemDetail>("delete", `${path}/images/${id}`)).images ?? [];
+    step({ removedImageIds: values.removedImageIds.filter((other) => other !== id) });
+  }
 
   for (const image of values.images) {
-    if (image.uploaded) continue;
+    if (image.uploaded || !image.file) continue;
 
-    await menuUpload(`${path}/images`, image.file);
-    step({ images: values.images.map((row) => (row.key === image.key ? { ...row, uploaded: true } : row)) });
+    const known = new Set(pictures.map((row) => row.id));
+
+    pictures = await menuUpload<ItemImage[]>(`${path}/images`, image.file);
+
+    const added = pictures.find((row) => !known.has(row.id));
+
+    step({ images: values.images.map((row) => (row.key === image.key ? { ...row, uploaded: true, id: added?.id } : row)) });
+  }
+
+  const cover = values.images[0]?.id;
+
+  if (cover && cover !== primaryOf(pictures)) await menuSend("patch", `${path}/images/${cover}`, { is_primary: true });
+
+  for (const id of values.removedBarcodeIds) {
+    await menuSend("delete", `${path}/barcodes/${id}`);
+    step({ removedBarcodeIds: values.removedBarcodeIds.filter((other) => other !== id) });
   }
 
   for (const row of values.barcodes) {
     if (row.saved) continue;
 
-    await menuSend("post", `${path}/barcodes`, { barcode: row.barcode.trim(), barcode_type: row.type, is_primary: row.isPrimary });
-    step({ barcodes: values.barcodes.map((other) => (other.key === row.key ? { ...other, saved: true } : other)) });
+    const saved = await menuSend<MenuItemDetail>("post", `${path}/barcodes`, { barcode: row.barcode.trim(), barcode_type: row.type, is_primary: row.isPrimary });
+    const id = saved.barcodes.find((other) => other.barcode === row.barcode.trim())?.id;
+
+    step({ barcodes: values.barcodes.map((other) => (other.key === row.key ? { ...other, saved: true, id } : other)) });
+  }
+
+  for (const id of values.linkedGroupIds) {
+    if (values.groupIds.includes(id)) continue;
+
+    await menuSend("delete", `${path}/modifier-groups/${id}`);
+    step({ linkedGroupIds: values.linkedGroupIds.filter((other) => other !== id) });
   }
 
   for (const [index, id] of values.groupIds.entries()) {
@@ -318,19 +538,19 @@ export async function saveItem(start: ItemValues, publish: boolean, onProgress: 
     step({ linkedGroupIds: [...values.linkedGroupIds, id] });
   }
 
-  if (values.schedule.length && !values.scheduleSaved) {
+  if (!values.scheduleSaved) {
     await menuSend("put", `${path}/availability-schedule`, { windows: windowsFromRows(values.schedule) });
     step({ scheduleSaved: true });
   }
 
-  if (publish) await menuSend("patch", path, { status: "active" });
+  if (status && status !== item.status) await menuSend("patch", path, { status });
 
   return { values, pendingDropped };
 }
 
 /*
- * The cover is the first picture: the server makes
- * the first upload the main one.
+ * The cover is the first picture: saving makes it
+ * the server's main one.
  */
 export function moveToCover(images: readonly PendingImage[], key: string): PendingImage[] {
   const row = images.find((image) => image.key === key);
@@ -406,6 +626,41 @@ export function useItems(params: Record<string, unknown>) {
   return useMenuQuery(["items", params], () => menuGet<ItemPage>("/menu/items", params));
 }
 
+export function useItem(id: string | undefined) {
+  return useMenuQuery(["item", id], () => menuGet<MenuItemDetail>(`/menu/items/${id}`), Boolean(id));
+}
+
+export interface ScheduleReply {
+  windows: ScheduleWindow[];
+  source?: "branch" | "general" | "category";
+  category_id?: string | null;
+  general_windows?: ScheduleWindow[];
+  branch_windows?: ScheduleWindow[];
+}
+
+/*
+ * The item's own times to edit: one taken from
+ * its category isn't the item's.
+ */
+export function scheduleToEdit(reply: ScheduleReply): ScheduleWindow[] {
+  return reply.general_windows ?? (reply.source === "category" ? [] : reply.windows);
+}
+
+/*
+ * No branch: the item's own (general) schedule.
+ */
+export function useItemSchedule(id: string | undefined, branchId?: string) {
+  return useMenuQuery(["item-schedule", id, branchId ?? null], () => menuGet<ScheduleReply>(`/menu/items/${id}/availability-schedule`, { branch_id: branchId }), Boolean(id));
+}
+
+export function useSaveSchedule() {
+  return useMenuMutation(({ id, branchId, rows }: { id: string; branchId?: string; rows: readonly ScheduleRow[] }) => menuSend<ScheduleReply>("put", `/menu/items/${id}/availability-schedule${branchId ? `?branch_id=${branchId}` : ""}`, { windows: windowsFromRows(rows) }));
+}
+
 export function useSaveItem() {
-  return useMenuMutation(({ values, publish, onProgress }: { values: ItemValues; publish: boolean; onProgress: (values: ItemValues) => void }) => saveItem(values, publish, onProgress));
+  return useMenuMutation(({ values, status, onProgress }: { values: ItemValues; status: "active" | "inactive" | "draft" | null; onProgress: (values: ItemValues) => void }) => saveItem(values, status, onProgress));
+}
+
+export function useItemStatus() {
+  return useMenuMutation(({ id, status }: { id: string; status: ItemStatus }) => menuSend<MenuItemDetail>("patch", `/menu/items/${id}`, { status }));
 }

@@ -347,7 +347,7 @@ GET /public/menu/:branch_code?channel=qr_order
 
 ## 9. خارج هذا الملف
 
-حقول تخص الأصناف وبتيجي بملف الأصناف، وهي مش مطلوبة هلّق: `builder` على الصنف، `layer_art` و`layer_image_url` و`layer_count` على الخيار، `badge_labels` بكل لغة، وقنوات البيع لكل صنف.
+حقول تخص الأصناف، مكتوبة بملف `menu-items-and-branding.md`: `builder` على الصنف، `layer_art` و`layer_image_url` و`layer_count` على الخيار، `badge_labels` بكل لغة، وقنوات البيع لكل صنف، و«مميز» والشارة بمنيو الفرع.
 
 ---
 

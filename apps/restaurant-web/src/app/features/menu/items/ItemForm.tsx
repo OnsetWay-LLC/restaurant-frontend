@@ -3,11 +3,9 @@ import {
   useMemo,
   useRef,
   useState,
-  type ReactNode,
 } from "react";
 
 import {
-  ArrowRight,
   Check,
   Circle,
   Eye,
@@ -16,10 +14,6 @@ import {
   Star,
   Trash2,
 } from "lucide-react";
-
-import {
-  useNavigate,
-} from "react-router-dom";
 
 import {
   useErrorToast,
@@ -44,7 +38,6 @@ import {
   FormField,
   IconButton,
   Input,
-  PageHeader,
   Select,
   Switch,
   toast,
@@ -90,6 +83,7 @@ import {
 import {
   NamesFields,
   ScheduleEditor,
+  Section,
 } from "../menu-ui";
 
 import {
@@ -107,7 +101,6 @@ import {
   canPublish,
   checklist,
   DESCRIPTION_MAX,
-  emptyItem,
   itemProblems,
   MAX_IMAGES,
   moveToCover,
@@ -115,6 +108,7 @@ import {
   SALES_CHANNELS,
   useSaveItem,
   type BarcodeType,
+  type ItemStatus,
   type ItemValues,
 } from "./items";
 
@@ -126,36 +120,27 @@ function nextKey(prefix: string): string {
   return `${prefix}-${keySeq}`;
 }
 
-function Section({
-  title,
-  aside,
-  children,
-}: {
-  title: string;
-  aside?: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <section className="space-y-4 rounded-card border border-border bg-surface p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="type-body font-semibold text-fg">{title}</h2>
-        {aside}
-      </div>
-      {children}
-    </section>
-  );
-}
-
 /*
  * ==========================================
- * ADD MENU ITEM — /menu/items/new
+ * ITEM FORM — add (/menu/items/new) and edit
  * ==========================================
  *
  * The form on one side, and on the other how much
  * is done and the real guest menu in the
- * restaurant's own design.
+ * restaurant's own design. `status` is the saved
+ * item's (none while adding).
  */
-export function NewItemPage() {
+export function ItemForm({
+  initial,
+  status = null,
+  readOnly = false,
+  onSaved,
+}: {
+  initial: ItemValues;
+  status?: ItemStatus | null;
+  readOnly?: boolean;
+  onSaved: (id: string) => void;
+}) {
   const {
     t,
   } =
@@ -172,9 +157,6 @@ export function NewItemPage() {
 
   const language =
     i18n.resolvedLanguage ?? "en";
-
-  const navigate =
-    useNavigate();
 
   const showError =
     useErrorToast();
@@ -212,7 +194,7 @@ export function NewItemPage() {
     values,
     setValues,
   ] =
-    useState<ItemValues>(emptyItem);
+    useState<ItemValues>(initial);
 
   const [
     dirty,
@@ -264,10 +246,10 @@ export function NewItemPage() {
     };
 
   const allCategories =
-    useMemo(() => flattenCategories(categories.data ?? []).filter((row) => row.status === "active"), [categories.data]);
+    useMemo(() => flattenCategories(categories.data ?? []).filter((row) => row.status === "active" || row.id === initial.categoryId), [categories.data, initial.categoryId]);
 
   const allGroups =
-    useMemo(() => (groups.data ?? []).filter((group) => group.status === "active"), [groups.data]);
+    useMemo(() => (groups.data ?? []).filter((group) => group.status === "active" || initial.linkedGroupIds.includes(group.id)), [groups.data, initial.linkedGroupIds]);
 
   const category =
     allCategories.find((row) => row.id === values.categoryId);
@@ -334,53 +316,63 @@ export function NewItemPage() {
       set({ images: [...values.images, ...added] });
     };
 
+  /*
+   * A published item stays complete: saving it
+   * needs what publishing needs.
+   */
   const submit =
-    async (publish: boolean) => {
+    async (next: "active" | null) => {
       setTried(true);
 
-      if (Object.keys(problems).length || (publish && !canPublish(rows))) {
+      if (Object.keys(problems).length || ((next === "active" || status === "active") && !canPublish(rows))) {
         toast.error(t("items.errors.fixFirst"));
 
         return;
       }
 
       try {
-        const result = await save.mutateAsync({ values, publish, onProgress: setValues });
+        const result = await save.mutateAsync({ values, status: next, onProgress: setValues });
 
         setDirty(false);
-        toast.success(t(publish ? "items.published" : "items.savedDraft"));
+        toast.success(t(next === "active" ? "items.published" : status ? "items.saved" : "items.savedDraft"));
 
         if (result.pendingDropped) toast.warning(t("items.pendingDropped"));
 
-        window.setTimeout(() => navigate("/menu/items"), 0);
+        const id = result.values.id;
+
+        if (id) window.setTimeout(() => onSaved(id), 0);
       } catch (error) {
         showError(error);
       }
+    };
+
+  /*
+   * A picture or barcode the server has goes when
+   * the item is saved.
+   */
+  const removeImage =
+    (key: string) => {
+      const row = values.images.find((image) => image.key === key);
+
+      set({ images: values.images.filter((image) => image.key !== key), ...(row?.id ? { removedImageIds: [...values.removedImageIds, row.id] } : {}) });
+    };
+
+  const removeBarcode =
+    (key: string) => {
+      const row = values.barcodes.find((barcode) => barcode.key === key);
+
+      set({ barcodes: values.barcodes.filter((barcode) => barcode.key !== key), ...(row?.id && row.saved ? { removedBarcodeIds: [...values.removedBarcodeIds, row.id] } : {}) });
     };
 
   return (
     <section className="space-y-5 pb-24">
       <LeavePageGuard when={dirty} />
 
-      <PageHeader
-        title={t("items.addTitle")}
-        description={t("items.addDescription")}
-        actions={
-          <Button
-            variant="ghost"
-            onClick={() => navigate("/menu/items")}
-          >
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 ltr:rotate-180"
-            />
-            {t("items.back")}
-          </Button>
-        }
-      />
-
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0 space-y-5">
+        <fieldset
+          disabled={readOnly}
+          className="min-w-0 space-y-5"
+        >
           <Section title={t("items.sections.basic")}>
             <NamesFields
               id="item-name"
@@ -430,7 +422,7 @@ export function NewItemPage() {
                   aria-label={t("shared.branch")}
                   dir={i18n.dir()}
                   value={values.branchId}
-                  disabled={Boolean(category?.branch_id)}
+                  disabled={Boolean(category?.branch_id || initial.id)}
                   onValueChange={(branchId) => set({ branchId })}
                   options={[{ value: "all", label: t("shared.allBranches") }, ...branches.map((branch) => ({ value: branch.id, label: branch.name }))]}
                 />
@@ -593,15 +585,13 @@ export function NewItemPage() {
                         onClick={() => set({ images: moveToCover(values.images, image.key) })}
                       />
                     )}
-                    {!image.uploaded && (
-                      <IconButton
-                        type="button"
-                        variant="ghost"
-                        aria-label={t("items.removeImage")}
-                        icon={<Trash2 />}
-                        onClick={() => set({ images: values.images.filter((row) => row.key !== image.key) })}
-                      />
-                    )}
+                    <IconButton
+                      type="button"
+                      variant="ghost"
+                      aria-label={t("items.removeImage")}
+                      icon={<Trash2 />}
+                      onClick={() => removeImage(image.key)}
+                    />
                   </span>
                 </div>
               ))}
@@ -772,15 +762,13 @@ export function NewItemPage() {
                     />
                     {t("items.primaryBarcode")}
                   </label>
-                  {!row.saved && (
-                    <IconButton
-                      type="button"
-                      variant="ghost"
-                      aria-label={t("items.removeBarcode")}
-                      icon={<Trash2 />}
-                      onClick={() => set({ barcodes: values.barcodes.filter((other) => other.key !== row.key) })}
-                    />
-                  )}
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    aria-label={t("items.removeBarcode")}
+                    icon={<Trash2 />}
+                    onClick={() => removeBarcode(row.key)}
+                  />
                 </div>
               );
             })}
@@ -793,8 +781,6 @@ export function NewItemPage() {
             ) : (
               <div className="grid gap-2 sm:grid-cols-2">
                 {allGroups.map((group) => {
-                  const linked = values.linkedGroupIds.includes(group.id);
-
                   return (
                     <label
                       key={group.id}
@@ -802,7 +788,6 @@ export function NewItemPage() {
                     >
                       <Checkbox
                         checked={values.groupIds.includes(group.id)}
-                        disabled={linked}
                         onCheckedChange={(checked) => set({ groupIds: checked === true ? [...values.groupIds, group.id] : values.groupIds.filter((id) => id !== group.id) })}
                       />
                       <span className="min-w-0">
@@ -819,12 +804,11 @@ export function NewItemPage() {
           <Section title={t("items.sections.availability")}>
             <ScheduleEditor
               rows={values.schedule}
-              disabled={values.scheduleSaved}
-              onChange={(schedule) => set({ schedule })}
+              onChange={(schedule) => set({ schedule, scheduleSaved: false })}
             />
             {shown("schedule") && <p className="type-caption text-danger">{shown("schedule")}</p>}
           </Section>
-        </div>
+        </fieldset>
 
         <aside className="min-w-0 space-y-5 lg:sticky lg:top-4">
           <section className="space-y-3 rounded-card border border-border bg-surface p-4">
@@ -873,7 +857,7 @@ export function NewItemPage() {
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-sticky border-t border-border bg-surface p-3">
+      <div className={`fixed inset-x-0 bottom-0 z-sticky border-t border-border bg-surface p-3 ${readOnly ? "lg:hidden" : ""}`}>
         <div className="mx-auto flex max-w-screen-xl flex-wrap items-center justify-end gap-2">
           <Button
             type="button"
@@ -887,25 +871,29 @@ export function NewItemPage() {
             />
             {t("items.preview")}
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={save.isPending}
-            onClick={() => {
-              void submit(false);
-            }}
-          >
-            {t("items.saveDraft")}
-          </Button>
-          <Button
-            type="button"
-            disabled={save.isPending}
-            onClick={() => {
-              void submit(true);
-            }}
-          >
-            {save.isPending ? t("shared.saving") : t("items.publish")}
-          </Button>
+          {!readOnly && (
+            <Button
+              type="button"
+              variant={status === "active" ? "primary" : "outline"}
+              disabled={save.isPending}
+              onClick={() => {
+                void submit(null);
+              }}
+            >
+              {save.isPending && status === "active" ? t("shared.saving") : t(status ? "items.saveChanges" : "items.saveDraft")}
+            </Button>
+          )}
+          {!readOnly && status !== "active" && (
+            <Button
+              type="button"
+              disabled={save.isPending}
+              onClick={() => {
+                void submit("active");
+              }}
+            >
+              {save.isPending ? t("shared.saving") : t("items.publish")}
+            </Button>
+          )}
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 
 import {
+  Link,
   useNavigate,
 } from "react-router-dom";
 
@@ -59,18 +60,11 @@ import {
 
 import {
   ITEM_STATUSES,
+  STATUS_TONE,
   useItems,
-  type ItemStatus,
 } from "./items";
 
 const PAGE_SIZE = 20;
-
-const STATUS_TONE: Record<ItemStatus, "success" | "neutral" | "warning"> = {
-  active: "success",
-  draft: "neutral",
-  inactive: "warning",
-  archived: "neutral",
-};
 
 /*
  * ==========================================
@@ -198,7 +192,12 @@ export function ItemsListPage() {
                         />
                       </span>
                     )}
-                    <bdi className="font-semibold text-fg">{pickName(item, language)}</bdi>
+                    <Link
+                      to={`/menu/items/${item.id}`}
+                      className="font-semibold text-fg underline-offset-4 hover:underline focus-visible:underline"
+                    >
+                      <bdi>{pickName(item, language)}</bdi>
+                    </Link>
                   </span>
                 </TableCell>
                 <TableCell><bdi>{item.category_name}</bdi></TableCell>
