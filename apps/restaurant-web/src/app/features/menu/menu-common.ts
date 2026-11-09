@@ -9,6 +9,11 @@ import {
 } from "@onsetway/api-client";
 
 import {
+  createIdempotencyKey,
+  IDEMPOTENCY_HEADER,
+} from "../../lib/idempotency";
+
+import {
   cleanParams,
 } from "../purchasing/pur-api";
 
@@ -93,9 +98,16 @@ export async function menuGet<T>(path: string, params: Record<string, unknown> =
   return data;
 }
 
-export async function menuSend<T>(method: "post" | "put" | "patch" | "delete", path: string, body?: unknown): Promise<T> {
+/*
+ * PATCH and DELETE carry an Idempotency-Key
+ * (MNU v1.1 and RCP rules); a caller may pass its
+ * own key to keep it across retries.
+ */
+export async function menuSend<T>(method: "post" | "put" | "patch" | "delete", path: string, body?: unknown, key?: string): Promise<T> {
   const client = getApiClient();
-  const { data } = method === "delete" ? await client.delete<T>(path) : await client[method]<T>(path, body ?? {});
+  const idempotent = key ?? (method === "patch" || method === "delete" ? createIdempotencyKey() : undefined);
+  const config = idempotent ? { headers: { [IDEMPOTENCY_HEADER]: idempotent } } : undefined;
+  const { data } = method === "delete" ? await client.delete<T>(path, config) : await client[method]<T>(path, body ?? {}, config);
 
   return data;
 }
