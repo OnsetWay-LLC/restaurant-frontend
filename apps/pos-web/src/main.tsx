@@ -13,16 +13,11 @@ import {
 } from "@onsetway/api-client";
 
 import {
-  AUTH_API_CLIENT_BRIDGE,
-  RequireAuth,
   getAuthSession,
-  signOut,
   subscribeAuthSession,
 } from "@onsetway/auth";
 
 import {
-  AccessProfileGate,
-  RequireAppAccess,
   clearAccessProfile,
 } from "@onsetway/access-control";
 
@@ -42,13 +37,20 @@ import {
 
 import App from "./App.tsx";
 
+import {
+  startQueryPersistence,
+} from "./pos/query-client";
+
+import {
+  createPosAuthBridge,
+} from "./pos/pin-session";
+
+import {
+  endPinSessionLocally,
+  isPinOperator,
+} from "./pos/terminal-store";
+
 import "./index.css";
-
-const HOME_HREF =
-  "/apps/pos/";
-
-const PRODUCT_LABEL =
-  "POS";
 
 async function bootstrap() {
   /*
@@ -63,25 +65,68 @@ async function bootstrap() {
     APP_API_CONFIG,
   );
 
+  /*
+   * The platform bridge + POS rules: the PIN
+   * endpoints never carry a Bearer, and a PIN
+   * session that can't be renewed returns to
+   * the PIN pad instead of the sign-in page.
+   */
   configureApiClientAuthBridge(
-    AUTH_API_CLIENT_BRIDGE,
+    createPosAuthBridge({
+      isPinSession:
+        isPinOperator,
+      onPinSessionLost:
+        endPinSessionLocally,
+    }),
   );
 
   /*
-   * Session gone → forget the previous
-   * user's access immediately.
+   * Session gone or replaced (manager → PIN
+   * cashier) → forget the previous user's
+   * access immediately.
    */
+  let sessionUserId =
+    getAuthSession()?.user.id ?? null;
+
   subscribeAuthSession(
     () => {
-      if (!getAuthSession()) {
+      const next =
+        getAuthSession()?.user.id ?? null;
+
+      if (next !== sessionUserId) {
         clearAccessProfile();
       }
+
+      sessionUserId =
+        next;
     },
   );
 
   applyTheme(
     getInitialTheme(),
   );
+
+  /*
+   * Offline: last replies back from this
+   * device; the app shell from the service
+   * worker (production builds only).
+   */
+  startQueryPersistence();
+
+  if (
+    import.meta.env.PROD &&
+    "serviceWorker" in navigator
+  ) {
+    void navigator.serviceWorker
+      .register(
+        `${import.meta.env.BASE_URL}sw.js`,
+        {
+          scope:
+            import.meta.env.BASE_URL,
+        },
+      )
+      .catch(() => undefined);
+  }
 
   await initializeI18n({
     initialLanguage:
@@ -94,6 +139,7 @@ async function bootstrap() {
       "errors",
       "platform/apps",
       "pos/qr",
+      "pos/pos",
     ],
   });
 
@@ -109,31 +155,13 @@ async function bootstrap() {
         }
       >
         {/*
-          * Signed in → access profile loaded →
-          * "pos" in applications[] → app.
+          * No platform sign-in here: a registered
+          * device opens on the PIN pad; the
+          * account is asked for only to set the
+          * device up or to work with it
+          * (TerminalGate).
           */}
-        <RequireAuth>
-          <AccessProfileGate
-            homeHref={
-              HOME_HREF
-            }
-            productLabel={
-              PRODUCT_LABEL
-            }
-          >
-            <RequireAppAccess
-              app="pos"
-              productLabel={
-                PRODUCT_LABEL
-              }
-              onSignOut={() => {
-                void signOut();
-              }}
-            >
-              <App />
-            </RequireAppAccess>
-          </AccessProfileGate>
-        </RequireAuth>
+        <App />
       </Suspense>
     </StrictMode>,
   );

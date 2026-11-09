@@ -3,7 +3,6 @@ import {
 } from "react";
 
 import {
-  Hammer,
   ChefHat,
 } from "lucide-react";
 
@@ -23,9 +22,12 @@ import {
 
 import {
   AppTopBar,
-  EmptyState,
   ThemeSwitcher,
 } from "@onsetway/ui";
+
+import {
+  KitchenScreen,
+} from "./kds/KitchenScreen";
 
 /*
  * Platform pages (full page load through the
@@ -38,14 +40,12 @@ const ACCOUNT_HREF = "/account";
 
 /*
  * ==========================================
- * KDS (placeholder)
+ * KDS
  * ==========================================
  *
- * The kitchen screens aren't built yet. Until
- * then: a small top bar (back to the apps
- * page, «My account» — where staff punch —
- * and sign out) and a calm "on its way"
- * message.
+ * A small top bar (back to the apps page,
+ * «My account» — where staff punch — and sign
+ * out) above the kitchen screen.
  */
 export default function App() {
   const {
@@ -109,21 +109,8 @@ export default function App() {
         />
       </AppTopBar>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <EmptyState
-          icon={
-            <Hammer
-              aria-hidden="true"
-              className="size-6"
-            />
-          }
-          title={tCommon("comingSoon.title", {
-            application: name,
-          })}
-          description={tCommon(
-            "comingSoon.description",
-          )}
-        />
+      <main className="flex flex-1 flex-col">
+        <KitchenScreen />
       </main>
     </div>
   );

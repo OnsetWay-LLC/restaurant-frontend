@@ -1,0 +1,132 @@
+{
+  "loading": "Chargement…",
+  "retry": "Réessayer",
+  "refresh": "Actualiser",
+  "dismiss": "Fermer",
+  "branch": "Restaurant",
+  "station": "Poste",
+  "allStations": "Tous les postes",
+  "noStation": "Aucun poste",
+  "noBranch": "Aucun restaurant n'est disponible pour vous",
+  "noBranchHint": "Demandez à votre responsable de donner à votre compte l'accès à un restaurant.",
+  "view": "Vue",
+  "views": {
+    "live": "En direct",
+    "archive": "Archives"
+  },
+  "filter": "Afficher",
+  "filters": {
+    "active": "Tout ce qui est ouvert",
+    "sent": "En cuisson",
+    "ready": "Prêt"
+  },
+  "turnOnSound": "Activer le son",
+  "soundOn": "Son activé",
+  "soundHint": "Touchez l'écran une fois pour que le signal sonore retentisse à l'arrivée d'un nouveau bon.",
+  "fullscreen": "Plein écran",
+  "exitFullscreen": "Quitter le plein écran",
+  "feed": {
+    "connecting": "Connexion…",
+    "live": "En direct",
+    "polling": "Mise à jour toutes les quelques secondes"
+  },
+  "staleHint": "Les bons ci-dessous peuvent ne pas être à jour tant que la connexion n'est pas rétablie.",
+  "summary_one": "{{count}} bon",
+  "summary_other": "{{count}} bons",
+  "lines_one": "{{count}} article",
+  "lines_other": "{{count}} articles",
+  "empty": {
+    "title": "Aucun bon pour le moment",
+    "active": "Les nouvelles commandes apparaissent ici dès qu'elles sont envoyées en cuisine.",
+    "sent": "Rien n'attend d'être cuisiné.",
+    "ready": "Aucun plat n'attend d'être servi."
+  },
+  "ticketLabel": "Commande {{number}}",
+  "ticketReady": "Tout est prêt",
+  "table": "Table {{code}}",
+  "orderTypes": {
+    "dine_in": "Sur place",
+    "takeaway": "À emporter",
+    "delivery": "Livraison",
+    "drive_thru": "Drive",
+    "kiosk": "Borne",
+    "qr_order": "QR de table",
+    "other": "Commande"
+  },
+  "pace": {
+    "warn": "En retard",
+    "late": "Trop tard"
+  },
+  "course": "Service {{course}}",
+  "voided": "Annulé",
+  "status": {
+    "ready": "Prêt"
+  },
+  "markReady": "Prêt",
+  "markServed": "Servi",
+  "allReady_one": "Marquer {{count}} prêt",
+  "allReady_other": "Marquer les {{count}} prêts",
+  "allServed_one": "Marquer {{count}} servi",
+  "allServed_other": "Marquer les {{count}} servis",
+  "archive": {
+    "from": "Du",
+    "to": "Au",
+    "badRange": "La date de début doit être antérieure ou égale à la date de fin.",
+    "empty": "Rien dans les archives pour ces dates",
+    "emptyHint": "Les lignes apparaissent ici une fois prêtes, servies ou annulées.",
+    "time": "Heure",
+    "order": "Commande",
+    "item": "Article",
+    "event": "Ce qui s'est passé",
+    "station": "Poste",
+    "unknownItem": "Article",
+    "events": {
+      "ready": "Prêt",
+      "served": "Servi",
+      "voided": "Annulé",
+      "void": "Annulé",
+      "auto_archived": "Archivé automatiquement",
+      "other": "Mis à jour"
+    }
+  },
+  "errors": {
+    "load": "Impossible de charger les données de la cuisine. Veuillez réessayer.",
+    "action": "Impossible de mettre à jour ce bon. Veuillez réessayer."
+  },
+  "acks": {
+    "title": "Modifications à confirmer",
+    "count_one": "{{count}} modification à confirmer",
+    "count_other": "{{count}} modifications à confirmer",
+    "hint": "Le caissier a modifié des articles que vous avez déjà. Vérifiez le ticket, puis confirmez.",
+    "all_one": "Confirmer {{count}}",
+    "all_other": "Tout confirmer ({{count}})",
+    "ack": "Compris",
+    "escalated_one": "Non confirmé depuis {{count}} seconde — un responsable a été prévenu.",
+    "escalated_other": "Non confirmé depuis {{count}} secondes — un responsable a été prévenu.",
+    "types": {
+      "void": "Annulé",
+      "modifiers": "Options modifiées",
+      "swap": "Échangé",
+      "other": "Modifié"
+    }
+  },
+  "held": {
+    "firesAt": "Part à {{time}}",
+    "firing": "Arrive maintenant",
+    "manual": "En attente",
+    "failed": "Échec du lancement",
+    "ticket": "Ne pas cuisiner encore"
+  },
+  "allergy": {
+    "title": "Allergie",
+    "severity": {
+      "mild": "légère",
+      "moderate": "modérée",
+      "severe": "sévère",
+      "low": "faible",
+      "medium": "moyenne",
+      "high": "élevée",
+      "critical": "critique"
+    }
+  }
+}

@@ -21,6 +21,7 @@ export const NAVIGATION_SECTIONS = [
   "menu",
   "kitchen",
   "dining",
+  "pos",
   "hr",
   "attendance",
   "accounting",

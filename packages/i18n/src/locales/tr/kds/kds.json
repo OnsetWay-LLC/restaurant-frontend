@@ -1,0 +1,132 @@
+{
+  "loading": "Yükleniyor…",
+  "retry": "Tekrar dene",
+  "refresh": "Yenile",
+  "dismiss": "Kapat",
+  "branch": "Şube",
+  "station": "İstasyon",
+  "allStations": "Tüm istasyonlar",
+  "noStation": "İstasyon yok",
+  "noBranch": "Size açık bir şube yok",
+  "noBranchHint": "Yöneticinizden hesabınıza bir şube erişimi vermesini isteyin.",
+  "view": "Görünüm",
+  "views": {
+    "live": "Canlı",
+    "archive": "Arşiv"
+  },
+  "filter": "Göster",
+  "filters": {
+    "active": "Tüm açıklar",
+    "sent": "Pişiyor",
+    "ready": "Hazır"
+  },
+  "turnOnSound": "Sesi aç",
+  "soundOn": "Ses açık",
+  "soundHint": "Yeni fiş geldiğinde uyarı sesinin çalması için ekrana bir kez dokunun.",
+  "fullscreen": "Tam ekran",
+  "exitFullscreen": "Tam ekrandan çık",
+  "feed": {
+    "connecting": "Bağlanıyor…",
+    "live": "Canlı",
+    "polling": "Birkaç saniyede bir güncellenir"
+  },
+  "staleHint": "Bağlantı gelene kadar aşağıdaki fişler güncel olmayabilir.",
+  "summary_one": "{{count}} fiş",
+  "summary_other": "{{count}} fiş",
+  "lines_one": "{{count}} ürün",
+  "lines_other": "{{count}} ürün",
+  "empty": {
+    "title": "Şu an fiş yok",
+    "active": "Yeni siparişler mutfağa gönderilir gönderilmez burada görünür.",
+    "sent": "Pişmeyi bekleyen bir şey yok.",
+    "ready": "Servis bekleyen yemek yok."
+  },
+  "ticketLabel": "Sipariş {{number}}",
+  "ticketReady": "Hepsi hazır",
+  "table": "Masa {{code}}",
+  "orderTypes": {
+    "dine_in": "Salonda",
+    "takeaway": "Paket",
+    "delivery": "Teslimat",
+    "drive_thru": "Arabalı servis",
+    "kiosk": "Kiosk",
+    "qr_order": "Masa QR",
+    "other": "Sipariş"
+  },
+  "pace": {
+    "warn": "Gecikiyor",
+    "late": "Geç"
+  },
+  "course": "Servis {{course}}",
+  "voided": "İptal edildi",
+  "status": {
+    "ready": "Hazır"
+  },
+  "markReady": "Hazır",
+  "markServed": "Servis edildi",
+  "allReady_one": "{{count}} hazır olarak işaretle",
+  "allReady_other": "{{count}} hepsini hazır olarak işaretle",
+  "allServed_one": "{{count}} servis edildi olarak işaretle",
+  "allServed_other": "{{count}} hepsini servis edildi olarak işaretle",
+  "archive": {
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "badRange": "Başlangıç tarihi bitiş tarihinden sonra olamaz.",
+    "empty": "Bu tarihler için arşivde bir şey yok",
+    "emptyHint": "Satırlar hazır, servis edilmiş veya iptal edilmiş olunca burada görünür.",
+    "time": "Saat",
+    "order": "Sipariş",
+    "item": "Ürün",
+    "event": "Ne oldu",
+    "station": "İstasyon",
+    "unknownItem": "Ürün",
+    "events": {
+      "ready": "Hazır",
+      "served": "Servis edildi",
+      "voided": "İptal edildi",
+      "void": "İptal edildi",
+      "auto_archived": "Otomatik arşivlendi",
+      "other": "Güncellendi"
+    }
+  },
+  "errors": {
+    "load": "Mutfak verileri yüklenemedi. Lütfen tekrar deneyin.",
+    "action": "Bu fiş güncellenemedi. Lütfen tekrar deneyin."
+  },
+  "acks": {
+    "title": "Onaylanacak değişiklikler",
+    "count_one": "Onaylanacak {{count}} değişiklik",
+    "count_other": "Onaylanacak {{count}} değişiklik",
+    "hint": "Kasiyer elinizdeki ürünleri değiştirdi. Fişi kontrol edin, sonra onaylayın.",
+    "all_one": "{{count}} değişikliği onayla",
+    "all_other": "{{count}} değişikliğin hepsini onayla",
+    "ack": "Anlaşıldı",
+    "escalated_one": "{{count}} saniyedir onaylanmadı — yöneticiye haber verildi.",
+    "escalated_other": "{{count}} saniyedir onaylanmadı — yöneticiye haber verildi.",
+    "types": {
+      "void": "İptal edildi",
+      "modifiers": "Seçenekler değişti",
+      "swap": "Değiştirildi",
+      "other": "Değişti"
+    }
+  },
+  "held": {
+    "firesAt": "Saat {{time}}'te gider",
+    "firing": "Şimdi geliyor",
+    "manual": "Bekletiliyor",
+    "failed": "Gönderilemedi",
+    "ticket": "Henüz pişirme"
+  },
+  "allergy": {
+    "title": "Alerji",
+    "severity": {
+      "mild": "hafif",
+      "moderate": "orta",
+      "severe": "şiddetli",
+      "low": "düşük",
+      "medium": "orta",
+      "high": "yüksek",
+      "critical": "kritik"
+    }
+  }
+}

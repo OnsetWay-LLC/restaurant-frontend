@@ -1,0 +1,132 @@
+{
+  "loading": "Loading…",
+  "retry": "Try again",
+  "refresh": "Refresh",
+  "dismiss": "Dismiss",
+  "branch": "Branch",
+  "station": "Station",
+  "allStations": "All stations",
+  "noStation": "No station",
+  "noBranch": "No branch is available to you",
+  "noBranchHint": "Ask your manager to give your account access to a branch.",
+  "view": "View",
+  "views": {
+    "live": "Live",
+    "archive": "Archive"
+  },
+  "filter": "Show",
+  "filters": {
+    "active": "All open",
+    "sent": "Cooking",
+    "ready": "Ready"
+  },
+  "turnOnSound": "Turn on sound",
+  "soundOn": "Sound on",
+  "soundHint": "Tap the screen once so the chime can play when a new ticket arrives.",
+  "fullscreen": "Full screen",
+  "exitFullscreen": "Exit full screen",
+  "feed": {
+    "connecting": "Connecting…",
+    "live": "Live",
+    "polling": "Updating every few seconds"
+  },
+  "staleHint": "The tickets below may be out of date until the connection is back.",
+  "summary_one": "{{count}} ticket",
+  "summary_other": "{{count}} tickets",
+  "lines_one": "{{count}} item",
+  "lines_other": "{{count}} items",
+  "empty": {
+    "title": "No tickets right now",
+    "active": "New orders appear here as soon as they're sent to the kitchen.",
+    "sent": "Nothing is waiting to be cooked.",
+    "ready": "No dishes are waiting to be served."
+  },
+  "ticketLabel": "Order {{number}}",
+  "ticketReady": "All ready",
+  "table": "Table {{code}}",
+  "orderTypes": {
+    "dine_in": "Dine in",
+    "takeaway": "Takeaway",
+    "delivery": "Delivery",
+    "drive_thru": "Drive-thru",
+    "kiosk": "Kiosk",
+    "qr_order": "Table QR",
+    "other": "Order"
+  },
+  "pace": {
+    "warn": "Running late",
+    "late": "Late"
+  },
+  "course": "Course {{course}}",
+  "voided": "Cancelled",
+  "status": {
+    "ready": "Ready"
+  },
+  "markReady": "Ready",
+  "markServed": "Served",
+  "allReady_one": "Mark {{count}} ready",
+  "allReady_other": "Mark all {{count}} ready",
+  "allServed_one": "Mark {{count}} served",
+  "allServed_other": "Mark all {{count}} served",
+  "archive": {
+    "from": "From",
+    "to": "To",
+    "badRange": "The start date must be on or before the end date.",
+    "empty": "Nothing in the archive for these dates",
+    "emptyHint": "Lines appear here once they're ready, served or cancelled.",
+    "time": "Time",
+    "order": "Order",
+    "item": "Item",
+    "event": "What happened",
+    "station": "Station",
+    "unknownItem": "Item",
+    "events": {
+      "ready": "Ready",
+      "served": "Served",
+      "voided": "Cancelled",
+      "void": "Cancelled",
+      "auto_archived": "Archived automatically",
+      "other": "Updated"
+    }
+  },
+  "errors": {
+    "load": "We couldn't load the kitchen data. Please try again.",
+    "action": "We couldn't update this ticket. Please try again."
+  },
+  "acks": {
+    "title": "Changes to confirm",
+    "count_one": "{{count}} change to confirm",
+    "count_other": "{{count}} changes to confirm",
+    "hint": "The cashier changed items you already have. Check the ticket, then confirm.",
+    "all_one": "Confirm {{count}}",
+    "all_other": "Confirm all {{count}}",
+    "ack": "Got it",
+    "escalated_one": "Not confirmed for {{count}} second — a manager was told.",
+    "escalated_other": "Not confirmed for {{count}} seconds — a manager was told.",
+    "types": {
+      "void": "Cancelled",
+      "modifiers": "Options changed",
+      "swap": "Swapped",
+      "other": "Changed"
+    }
+  },
+  "held": {
+    "firesAt": "Fires at {{time}}",
+    "firing": "Coming now",
+    "manual": "On hold",
+    "failed": "Couldn't fire",
+    "ticket": "Not to cook yet"
+  },
+  "allergy": {
+    "title": "Allergy",
+    "severity": {
+      "mild": "mild",
+      "moderate": "moderate",
+      "severe": "severe",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "critical": "critical"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "loading": "A carregar…",
+  "retry": "Tentar de novo",
+  "refresh": "Atualizar",
+  "dismiss": "Dispensar",
+  "branch": "Filial",
+  "station": "Estação",
+  "allStations": "Todas as estações",
+  "noStation": "Sem estação",
+  "noBranch": "Nenhuma filial disponível para si",
+  "noBranchHint": "Peça ao seu gerente para dar acesso a uma filial à sua conta.",
+  "view": "Vista",
+  "views": {
+    "live": "Ao vivo",
+    "archive": "Arquivo"
+  },
+  "filter": "Mostrar",
+  "filters": {
+    "active": "Todos os abertos",
+    "sent": "Em preparo",
+    "ready": "Pronto"
+  },
+  "turnOnSound": "Ativar som",
+  "soundOn": "Som ativado",
+  "soundHint": "Toque no ecrã uma vez para que o aviso possa tocar quando chegar um pedido novo.",
+  "fullscreen": "Ecrã inteiro",
+  "exitFullscreen": "Sair do ecrã inteiro",
+  "feed": {
+    "connecting": "A ligar…",
+    "live": "Ao vivo",
+    "polling": "Atualiza a cada poucos segundos"
+  },
+  "staleHint": "Os pedidos abaixo podem estar desatualizados até a ligação voltar.",
+  "summary_one": "{{count}} pedido",
+  "summary_other": "{{count}} pedidos",
+  "lines_one": "{{count}} item",
+  "lines_other": "{{count}} itens",
+  "empty": {
+    "title": "Sem pedidos neste momento",
+    "active": "Os novos pedidos aparecem aqui assim que são enviados para a cozinha.",
+    "sent": "Nada à espera de ser preparado.",
+    "ready": "Nenhum prato à espera de ser servido."
+  },
+  "ticketLabel": "Pedido {{number}}",
+  "ticketReady": "Tudo pronto",
+  "table": "Mesa {{code}}",
+  "orderTypes": {
+    "dine_in": "No local",
+    "takeaway": "Para levar",
+    "delivery": "Entrega",
+    "drive_thru": "Drive-thru",
+    "kiosk": "Quiosque",
+    "qr_order": "QR da mesa",
+    "other": "Pedido"
+  },
+  "pace": {
+    "warn": "Atrasando",
+    "late": "Atrasado"
+  },
+  "course": "Prato {{course}}",
+  "voided": "Cancelado",
+  "status": {
+    "ready": "Pronto"
+  },
+  "markReady": "Pronto",
+  "markServed": "Servido",
+  "allReady_one": "Marcar {{count}} como pronto",
+  "allReady_other": "Marcar todos os {{count}} como prontos",
+  "allServed_one": "Marcar {{count}} como servido",
+  "allServed_other": "Marcar todos os {{count}} como servidos",
+  "archive": {
+    "from": "De",
+    "to": "Até",
+    "badRange": "A data de início tem de ser igual ou anterior à data de fim.",
+    "empty": "Nada no arquivo para estas datas",
+    "emptyHint": "As linhas aparecem aqui quando estiverem prontas, servidas ou canceladas.",
+    "time": "Hora",
+    "order": "Pedido",
+    "item": "Item",
+    "event": "O que aconteceu",
+    "station": "Estação",
+    "unknownItem": "Item",
+    "events": {
+      "ready": "Pronto",
+      "served": "Servido",
+      "voided": "Cancelado",
+      "void": "Cancelado",
+      "auto_archived": "Arquivado automaticamente",
+      "other": "Atualizado"
+    }
+  },
+  "errors": {
+    "load": "Não foi possível carregar os dados da cozinha. Tente de novo.",
+    "action": "Não foi possível atualizar este pedido. Tente de novo."
+  },
+  "acks": {
+    "title": "Alterações a confirmar",
+    "count_one": "{{count}} alteração a confirmar",
+    "count_other": "{{count}} alterações a confirmar",
+    "hint": "O caixa alterou itens que já tem. Veja a comanda e confirme.",
+    "all_one": "Confirmar {{count}}",
+    "all_other": "Confirmar todas ({{count}})",
+    "ack": "Entendi",
+    "escalated_one": "Sem confirmação há {{count}} segundo — um gerente foi avisado.",
+    "escalated_other": "Sem confirmação há {{count}} segundos — um gerente foi avisado.",
+    "types": {
+      "void": "Anulado",
+      "modifiers": "Opções alteradas",
+      "swap": "Trocado",
+      "other": "Alterado"
+    }
+  },
+  "held": {
+    "firesAt": "Lança às {{time}}",
+    "firing": "A chegar já",
+    "manual": "Retido",
+    "failed": "Falhou o lançamento",
+    "ticket": "Ainda não cozinhar"
+  },
+  "allergy": {
+    "title": "Alergia",
+    "severity": {
+      "mild": "leve",
+      "moderate": "moderada",
+      "severe": "grave",
+      "low": "baixa",
+      "medium": "média",
+      "high": "alta",
+      "critical": "crítica"
+    }
+  }
+}

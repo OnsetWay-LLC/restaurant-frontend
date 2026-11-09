@@ -1,0 +1,132 @@
+{
+  "loading": "Cargando…",
+  "retry": "Reintentar",
+  "refresh": "Actualizar",
+  "dismiss": "Descartar",
+  "branch": "Sucursal",
+  "station": "Estación",
+  "allStations": "Todas las estaciones",
+  "noStation": "Sin estación",
+  "noBranch": "No tienes ninguna sucursal disponible",
+  "noBranchHint": "Pide a tu encargado que dé acceso a tu cuenta a una sucursal.",
+  "view": "Vista",
+  "views": {
+    "live": "En vivo",
+    "archive": "Archivo"
+  },
+  "filter": "Mostrar",
+  "filters": {
+    "active": "Todos los abiertos",
+    "sent": "Cocinando",
+    "ready": "Listo"
+  },
+  "turnOnSound": "Activar sonido",
+  "soundOn": "Sonido activado",
+  "soundHint": "Toca la pantalla una vez para que suene el aviso cuando llegue una comanda nueva.",
+  "fullscreen": "Pantalla completa",
+  "exitFullscreen": "Salir de pantalla completa",
+  "feed": {
+    "connecting": "Conectando…",
+    "live": "En vivo",
+    "polling": "Se actualiza cada pocos segundos"
+  },
+  "staleHint": "Las comandas de abajo pueden no estar al día hasta que vuelva la conexión.",
+  "summary_one": "{{count}} comanda",
+  "summary_other": "{{count}} comandas",
+  "lines_one": "{{count}} artículo",
+  "lines_other": "{{count}} artículos",
+  "empty": {
+    "title": "No hay comandas ahora",
+    "active": "Los pedidos nuevos aparecen aquí en cuanto se envían a la cocina.",
+    "sent": "No hay nada pendiente de cocinar.",
+    "ready": "No hay platos esperando para servir."
+  },
+  "ticketLabel": "Pedido {{number}}",
+  "ticketReady": "Todo listo",
+  "table": "Mesa {{code}}",
+  "orderTypes": {
+    "dine_in": "En el local",
+    "takeaway": "Para llevar",
+    "delivery": "A domicilio",
+    "drive_thru": "Autoservicio en coche",
+    "kiosk": "Quiosco",
+    "qr_order": "QR de mesa",
+    "other": "Pedido"
+  },
+  "pace": {
+    "warn": "Va con retraso",
+    "late": "Retrasado"
+  },
+  "course": "Tiempo {{course}}",
+  "voided": "Cancelado",
+  "status": {
+    "ready": "Listo"
+  },
+  "markReady": "Listo",
+  "markServed": "Servido",
+  "allReady_one": "Marcar {{count}} como listo",
+  "allReady_other": "Marcar los {{count}} como listos",
+  "allServed_one": "Marcar {{count}} como servido",
+  "allServed_other": "Marcar los {{count}} como servidos",
+  "archive": {
+    "from": "Desde",
+    "to": "Hasta",
+    "badRange": "La fecha de inicio no puede ser posterior a la fecha de fin.",
+    "empty": "No hay nada en el archivo para estas fechas",
+    "emptyHint": "Las líneas aparecen aquí cuando están listas, servidas o canceladas.",
+    "time": "Hora",
+    "order": "Pedido",
+    "item": "Artículo",
+    "event": "Qué pasó",
+    "station": "Estación",
+    "unknownItem": "Artículo",
+    "events": {
+      "ready": "Listo",
+      "served": "Servido",
+      "voided": "Cancelado",
+      "void": "Cancelado",
+      "auto_archived": "Archivado automáticamente",
+      "other": "Actualizado"
+    }
+  },
+  "errors": {
+    "load": "No pudimos cargar los datos de la cocina. Inténtalo de nuevo.",
+    "action": "No pudimos actualizar esta comanda. Inténtalo de nuevo."
+  },
+  "acks": {
+    "title": "Cambios por confirmar",
+    "count_one": "{{count}} cambio por confirmar",
+    "count_other": "{{count}} cambios por confirmar",
+    "hint": "El cajero cambió artículos que ya tiene. Revise la comanda y confirme.",
+    "all_one": "Confirmar {{count}}",
+    "all_other": "Confirmar los {{count}}",
+    "ack": "Entendido",
+    "escalated_one": "Sin confirmar desde hace {{count}} segundo — se avisó a un gerente.",
+    "escalated_other": "Sin confirmar desde hace {{count}} segundos — se avisó a un gerente.",
+    "types": {
+      "void": "Anulado",
+      "modifiers": "Opciones cambiadas",
+      "swap": "Cambiado por otro",
+      "other": "Modificado"
+    }
+  },
+  "held": {
+    "firesAt": "Se lanza a las {{time}}",
+    "firing": "Llega ya",
+    "manual": "Retenido",
+    "failed": "No se pudo lanzar",
+    "ticket": "Aún no cocinar"
+  },
+  "allergy": {
+    "title": "Alergia",
+    "severity": {
+      "mild": "leve",
+      "moderate": "moderada",
+      "severe": "grave",
+      "low": "baja",
+      "medium": "media",
+      "high": "alta",
+      "critical": "crítica"
+    }
+  }
+}

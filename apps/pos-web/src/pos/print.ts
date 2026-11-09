@@ -1,0 +1,153 @@
+import {
+  formatMoney,
+  formatQuantity,
+} from "./money";
+
+import type {
+  Invoice,
+  OrderDetail,
+  PaymentsReply,
+} from "./pos-types";
+
+/*
+ * ==========================================
+ * PRINTING (contract §14: the UI prints)
+ * ==========================================
+ *
+ * A hidden iframe gets the page and prints
+ * it; the cashier's screen stays as it is.
+ */
+export function printHtml(html: string) {
+  const frame = document.createElement("iframe");
+
+  frame.setAttribute("aria-hidden", "true");
+  frame.style.position = "fixed";
+  frame.style.width = "0";
+  frame.style.height = "0";
+  frame.style.border = "0";
+  frame.style.insetInlineStart = "-9999px";
+  document.body.appendChild(frame);
+
+  const done = () => window.setTimeout(() => frame.remove(), 1000);
+
+  frame.onload = () => {
+    try {
+      frame.contentWindow?.focus();
+      frame.contentWindow?.print();
+    } finally {
+      done();
+    }
+  };
+
+  frame.srcdoc = html;
+}
+
+const escape = (value: unknown) =>
+  String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+export interface InvoiceLabels {
+  title: string;
+  invoiceNo: string;
+  order: string;
+  date: string;
+  subtotal: string;
+  discount: string;
+  service: string;
+  tax: string;
+  tip: string;
+  total: string;
+  payments: string;
+  method: (method: string) => string;
+  thanks: string;
+}
+
+/*
+ * The receipt, from invoice.snapshot (§6.2)
+ * and the invoice totals as the server sent
+ * them. `stamp` = "COPY n" on a reprint.
+ */
+export function invoiceHtml(invoice: Invoice, labels: InvoiceLabels, language: string, dir: "rtl" | "ltr", stamp?: string): string {
+  const money = (value: string | null | undefined) => escape(formatMoney(value ?? null, invoice.currency_code, language));
+  const lines = invoice.snapshot.lines
+    .filter((line) => line.status === "active")
+    .map((line) => {
+      const modifiers = (line.modifiers ?? []).map((modifier) => `<div class="mod">+ ${escape(modifier.name)}</div>`).join("");
+      const total = line.tax?.line_total ?? null;
+
+      return `<tr><td><bdi>${escape(formatQuantity(line.quantity))} × ${escape(line.name)}</bdi>${modifiers}</td><td class="num">${total === null ? "" : money(total)}</td></tr>`;
+    })
+    .join("");
+  const payments = invoice.snapshot.payments.map((payment) => `<tr><td>${escape(labels.method(payment.method))}</td><td class="num">${money(payment.amount)}</td></tr>`).join("");
+  const row = (label: string, value: string | null | undefined, strong = false) =>
+    value && Number(value) !== 0 ? `<tr class="${strong ? "strong" : ""}"><td>${escape(label)}</td><td class="num">${money(value)}</td></tr>` : "";
+
+  return `<!doctype html><html lang="${escape(language)}" dir="${dir}"><head><meta charset="utf-8"><title>${escape(invoice.invoice_no)}</title>
+<style>
+body{font-family:system-ui,sans-serif;font-size:12px;margin:0;padding:12px;color:#000;max-width:80mm}
+h1{font-size:16px;text-align:center;margin:0 0 6px}
+.stamp{text-align:center;font-weight:700;border:2px solid #000;padding:2px;margin:6px 0}
+.meta{text-align:center;margin-bottom:8px}
+table{width:100%;border-collapse:collapse}td{padding:2px 0;vertical-align:top}
+.num{text-align:end;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.mod{color:#444;font-size:11px;padding-inline-start:8px}
+hr{border:0;border-top:1px dashed #000;margin:6px 0}
+.strong td{font-weight:700;font-size:14px}
+.thanks{text-align:center;margin-top:10px}
+@page{margin:4mm}
+</style></head><body>
+<h1>${escape(labels.title)}</h1>
+${stamp ? `<div class="stamp">${escape(stamp)}</div>` : ""}
+<div class="meta">${escape(labels.invoiceNo)}: <bdi>${escape(invoice.invoice_no)}</bdi><br>${escape(labels.order)}: #${escape(invoice.snapshot.order.daily_no)}<br>${escape(labels.date)}: <bdi>${escape(new Date(invoice.issued_at).toLocaleString(language))}</bdi></div>
+<hr><table>${lines}</table><hr>
+<table>${row(labels.subtotal, invoice.subtotal)}${row(labels.discount, invoice.discount_total)}${row(labels.service, invoice.service_charge)}${row(labels.tax, invoice.sales_tax)}${row(labels.total, invoice.grand_total, true)}${row(labels.tip, invoice.tip_total)}</table>
+${payments ? `<hr><div>${escape(labels.payments)}</div><table>${payments}</table>` : ""}
+<div class="thanks">${escape(labels.thanks)}</div>
+</body></html>`;
+}
+
+/*
+ * Offline: a receipt from what this device
+ * knows, clearly marked "not synced yet" —
+ * not an invoice (the server numbers those).
+ */
+export function provisionalReceiptHtml(order: OrderDetail, payments: PaymentsReply | null, labels: InvoiceLabels & { provisional: string; orderLabel: string }, language: string, dir: "rtl" | "ltr"): string {
+  const money = (value: string | null | undefined) => escape(formatMoney(value ?? null, order.currency_code, language));
+  const lines = order.lines
+    .filter((line) => line.status === "active")
+    .map((line) => {
+      const modifiers = line.modifiers.map((modifier) => `<div class="mod">+ ${escape(modifier.name)}</div>`).join("");
+      const total = order.totals?.lines.find((row) => row.line_no === line.line_no)?.line_total ?? null;
+
+      return `<tr><td><bdi>${escape(formatQuantity(line.quantity))} × ${escape(line.name)}</bdi>${modifiers}</td><td class="num">${total === null ? "" : money(total)}</td></tr>`;
+    })
+    .join("");
+  const paid = (payments?.items ?? [])
+    .filter((row) => row.status === "completed")
+    .map((row) => `<tr><td>${escape(labels.method(row.method))}</td><td class="num">${money(row.amount)}</td></tr>`)
+    .join("");
+
+  return `<!doctype html><html lang="${escape(language)}" dir="${dir}"><head><meta charset="utf-8"><title>${escape(labels.orderLabel)}</title>
+<style>
+body{font-family:system-ui,sans-serif;font-size:12px;margin:0;padding:12px;color:#000;max-width:80mm}
+h1{font-size:16px;text-align:center;margin:0 0 6px}
+.stamp{text-align:center;font-weight:700;border:2px dashed #000;padding:4px;margin:6px 0}
+table{width:100%;border-collapse:collapse}td{padding:2px 0;vertical-align:top}
+.num{text-align:end;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.mod{color:#444;font-size:11px;padding-inline-start:8px}
+hr{border:0;border-top:1px dashed #000;margin:6px 0}
+.strong td{font-weight:700;font-size:14px}
+@page{margin:4mm}
+</style></head><body>
+<h1>${escape(labels.title)}</h1>
+<div class="stamp">${escape(labels.provisional)}</div>
+<div style="text-align:center">${escape(labels.orderLabel)}<br><bdi>${escape(new Date().toLocaleString(language))}</bdi></div>
+<hr><table>${lines}</table><hr>
+<table><tr class="strong"><td>${escape(labels.total)}</td><td class="num">${money(order.payable_total ?? order.totals?.grand_total)}</td></tr></table>
+${paid ? `<hr><div>${escape(labels.payments)}</div><table>${paid}</table>` : ""}
+<div class="stamp">${escape(labels.provisional)}</div>
+</body></html>`;
+}

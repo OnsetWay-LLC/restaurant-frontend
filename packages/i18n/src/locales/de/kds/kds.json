@@ -1,0 +1,132 @@
+{
+  "loading": "Wird geladen…",
+  "retry": "Erneut versuchen",
+  "refresh": "Aktualisieren",
+  "dismiss": "Ausblenden",
+  "branch": "Filiale",
+  "station": "Station",
+  "allStations": "Alle Stationen",
+  "noStation": "Keine Station",
+  "noBranch": "Keine Filiale für dich verfügbar",
+  "noBranchHint": "Bitte deinen Vorgesetzten, deinem Konto Zugriff auf eine Filiale zu geben.",
+  "view": "Ansicht",
+  "views": {
+    "live": "Live",
+    "archive": "Archiv"
+  },
+  "filter": "Anzeigen",
+  "filters": {
+    "active": "Alle offenen",
+    "sent": "In Zubereitung",
+    "ready": "Fertig"
+  },
+  "turnOnSound": "Ton einschalten",
+  "soundOn": "Ton an",
+  "soundHint": "Tippe einmal auf den Bildschirm, damit der Signalton bei neuen Bons abgespielt werden kann.",
+  "fullscreen": "Vollbild",
+  "exitFullscreen": "Vollbild beenden",
+  "feed": {
+    "connecting": "Verbinde…",
+    "live": "Live",
+    "polling": "Aktualisierung alle paar Sekunden"
+  },
+  "staleHint": "Die Bons unten sind evtl. nicht aktuell, bis die Verbindung wieder steht.",
+  "summary_one": "{{count}} Bon",
+  "summary_other": "{{count}} Bons",
+  "lines_one": "{{count}} Artikel",
+  "lines_other": "{{count}} Artikel",
+  "empty": {
+    "title": "Keine Bons im Moment",
+    "active": "Neue Bestellungen erscheinen hier, sobald sie an die Küche gesendet werden.",
+    "sent": "Nichts wartet auf die Zubereitung.",
+    "ready": "Keine Gerichte warten auf das Servieren."
+  },
+  "ticketLabel": "Bestellung {{number}}",
+  "ticketReady": "Alles fertig",
+  "table": "Tisch {{code}}",
+  "orderTypes": {
+    "dine_in": "Im Haus",
+    "takeaway": "Zum Mitnehmen",
+    "delivery": "Lieferung",
+    "drive_thru": "Drive-in",
+    "kiosk": "Kiosk",
+    "qr_order": "Tisch-QR",
+    "other": "Bestellung"
+  },
+  "pace": {
+    "warn": "Verspätet sich",
+    "late": "Zu spät"
+  },
+  "course": "Gang {{course}}",
+  "voided": "Storniert",
+  "status": {
+    "ready": "Fertig"
+  },
+  "markReady": "Fertig",
+  "markServed": "Serviert",
+  "allReady_one": "{{count}} als fertig markieren",
+  "allReady_other": "Alle {{count}} als fertig markieren",
+  "allServed_one": "{{count}} als serviert markieren",
+  "allServed_other": "Alle {{count}} als serviert markieren",
+  "archive": {
+    "from": "Von",
+    "to": "Bis",
+    "badRange": "Das Startdatum darf nicht nach dem Enddatum liegen.",
+    "empty": "Für diesen Zeitraum ist nichts im Archiv",
+    "emptyHint": "Positionen erscheinen hier, sobald sie fertig, serviert oder storniert sind.",
+    "time": "Zeit",
+    "order": "Bestellung",
+    "item": "Artikel",
+    "event": "Was passiert ist",
+    "station": "Station",
+    "unknownItem": "Artikel",
+    "events": {
+      "ready": "Fertig",
+      "served": "Serviert",
+      "voided": "Storniert",
+      "void": "Storniert",
+      "auto_archived": "Automatisch archiviert",
+      "other": "Aktualisiert"
+    }
+  },
+  "errors": {
+    "load": "Die Küchendaten konnten nicht geladen werden. Bitte versuche es erneut.",
+    "action": "Dieser Bon konnte nicht aktualisiert werden. Bitte versuche es erneut."
+  },
+  "acks": {
+    "title": "Änderungen bestätigen",
+    "count_one": "{{count}} Änderung zu bestätigen",
+    "count_other": "{{count}} Änderungen zu bestätigen",
+    "hint": "Der Kassierer hat Artikel geändert, die Sie schon haben. Prüfen Sie den Bon und bestätigen Sie.",
+    "all_one": "{{count}} bestätigen",
+    "all_other": "Alle {{count}} bestätigen",
+    "ack": "Verstanden",
+    "escalated_one": "Seit {{count}} Sekunde nicht bestätigt — ein Manager wurde informiert.",
+    "escalated_other": "Seit {{count}} Sekunden nicht bestätigt — ein Manager wurde informiert.",
+    "types": {
+      "void": "Storniert",
+      "modifiers": "Optionen geändert",
+      "swap": "Getauscht",
+      "other": "Geändert"
+    }
+  },
+  "held": {
+    "firesAt": "Startet um {{time}}",
+    "firing": "Kommt jetzt",
+    "manual": "Zurückgehalten",
+    "failed": "Start fehlgeschlagen",
+    "ticket": "Noch nicht kochen"
+  },
+  "allergy": {
+    "title": "Allergie",
+    "severity": {
+      "mild": "leicht",
+      "moderate": "mittel",
+      "severe": "schwer",
+      "low": "niedrig",
+      "medium": "mittel",
+      "high": "hoch",
+      "critical": "kritisch"
+    }
+  }
+}

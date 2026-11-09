@@ -1,5 +1,10 @@
 import {
   Armchair,
+  Trash2,
+  MessageSquareText,
+  Hash,
+  HandHeart,
+  LockKeyhole,
   QrCode,
   ScanLine,
   ChefHat,
@@ -89,6 +94,13 @@ import {
   BarChart3,
   ListPlus,
   UtensilsCrossed,
+  Undo2,
+  Banknote,
+  CreditCard,
+  MonitorSmartphone,
+  MessageSquareLock,
+  Flame,
+  Tags,
 } from "lucide-react";
 
 import {
@@ -363,6 +375,138 @@ import {
 import {
   TablesPage,
 } from "./dining/TablesPage";
+
+import {
+  TerminalsPage as PosTerminalsPage,
+} from "./pos/TerminalsPage";
+
+import {
+  StaffPinsPage as PosStaffPinsPage,
+} from "./pos/StaffPinsPage";
+
+import {
+  RemoteCodesPage as PosRemoteCodesPage,
+} from "./pos/RemoteCodesPage";
+
+import {
+  PosSettingsPage,
+} from "./pos/PosSettingsPage";
+
+import {
+  DiscountPolicyPage as PosDiscountPolicyPage,
+} from "./pos/DiscountPolicyPage";
+
+import {
+  KitchenStationsPage as PosKitchenStationsPage,
+} from "./pos/KitchenStationsPage";
+
+import {
+  InvoicesPage as PosInvoicesPage,
+} from "./pos/InvoicesPage";
+
+import {
+  InvoiceDetailPage as PosInvoiceDetailPage,
+} from "./pos/InvoiceDetailPage";
+
+import {
+  RefundsPage as PosRefundsPage,
+} from "./pos/RefundsPage";
+
+import {
+  RefundDetailPage as PosRefundDetailPage,
+} from "./pos/RefundDetailPage";
+
+import {
+  ChequesPage as PosChequesPage,
+} from "./pos/ChequesPage";
+
+import {
+  ChequeDetailPage as PosChequeDetailPage,
+} from "./pos/ChequeDetailPage";
+
+import {
+  CreditLimitsPage as PosCreditLimitsPage,
+} from "./pos/CreditLimitsPage";
+
+import {
+  ShiftsPage as PosShiftsPage,
+} from "./pos/ShiftsPage";
+
+import {
+  ShiftDetailPage as PosShiftDetailPage,
+} from "./pos/ShiftDetailPage";
+
+import {
+  CashSessionsPage as PosCashSessionsPage,
+} from "./pos/CashSessionsPage";
+
+import {
+  CashSessionDetailPage as PosCashSessionDetailPage,
+} from "./pos/CashSessionDetailPage";
+
+import {
+  BusinessDaysPage as PosBusinessDaysPage,
+} from "./pos/BusinessDaysPage";
+
+import {
+  HandoversPage as PosHandoversPage,
+} from "./pos/HandoversPage";
+
+import {
+  TipsPage as PosTipsPage,
+} from "./pos/TipsPage";
+
+import {
+  EmployeeRiskPage as PosEmployeeRiskPage,
+} from "./pos/EmployeeRiskPage";
+
+import {
+  RevenueClassesPage as PosRevenueClassesPage,
+} from "./pos/RevenueClassesPage";
+
+import {
+  WasteLogPage as PosWasteLogPage,
+} from "./pos/WasteLogPage";
+
+import {
+  QuickNotesPage as PosQuickNotesPage,
+} from "./pos/QuickNotesPage";
+
+import {
+  PluCodesPage as PosPluCodesPage,
+} from "./pos/PluCodesPage";
+
+import {
+  TipDistributionsPage as PosTipDistributionsPage,
+} from "./pos/TipDistributionsPage";
+
+import {
+  TipDistributionDetailPage as PosTipDistributionDetailPage,
+} from "./pos/TipDistributionDetailPage";
+
+import {
+  OperatingPeriodsPage as PosOperatingPeriodsPage,
+} from "./pos/OperatingPeriodsPage";
+
+import {
+  PeriodDetailPage as PosPeriodDetailPage,
+} from "./pos/PeriodDetailPage";
+
+import {
+  SettlementsPage as PosSettlementsPage,
+} from "./pos/SettlementsPage";
+
+import {
+  SettlementDetailPage as PosSettlementDetailPage,
+} from "./pos/SettlementDetailPage";
+
+import {
+  MyPinPage as PosMyPinPage,
+} from "./pos/MyPinPage";
+
+import {
+  POS,
+} from "./pos/pos-common";
 
 import {
   KitchenSettingsPage,
@@ -1491,6 +1635,344 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: ScanLine,
     permission: DIN.qrManage,
     element: <QrSettingsPage />,
+  },
+
+  /*
+   * POS — management side: shifts and cash,
+   * sales documents, cheques and credit, tips,
+   * devices and PINs, kitchen routing, settings.
+   * POS parts 1–2 + gaps addendum v1.0, W2 POS
+   * (waste, quick notes, PLU), W3 §5/§7/§8 (tip
+   * distribution, operating periods, card
+   * settlements) (codes: features/pos/pos-common.ts)
+   */
+  {
+    key: "pos-shifts",
+    section: "pos",
+    path: "pos/shifts",
+    labelKey: "navigation.posShifts",
+    descriptionKey: "features.posShifts",
+    icon: Timer,
+    permission: POS.shiftView,
+    element: <PosShiftsPage />,
+  },
+  {
+    key: "pos-shift",
+    section: "pos",
+    path: "pos/shifts/:id",
+    labelKey: "navigation.posShift",
+    icon: Timer,
+    permission: POS.shiftView,
+    hidden: true,
+    parentKey: "pos-shifts",
+    element: <PosShiftDetailPage />,
+  },
+  {
+    key: "pos-cash-sessions",
+    section: "pos",
+    path: "pos/cash-sessions",
+    labelKey: "navigation.posCashSessions",
+    descriptionKey: "features.posCashSessions",
+    icon: Wallet,
+    permission: POS.sessionView,
+    element: <PosCashSessionsPage />,
+  },
+  {
+    key: "pos-cash-session",
+    section: "pos",
+    path: "pos/cash-sessions/:id",
+    labelKey: "navigation.posCashSession",
+    icon: Wallet,
+    permission: POS.sessionView,
+    hidden: true,
+    parentKey: "pos-cash-sessions",
+    element: <PosCashSessionDetailPage />,
+  },
+  {
+    key: "pos-business-days",
+    section: "pos",
+    path: "pos/business-days",
+    labelKey: "navigation.posBusinessDays",
+    descriptionKey: "features.posBusinessDays",
+    icon: CalendarCheck,
+    permission: POS.reportView,
+    element: <PosBusinessDaysPage />,
+  },
+  {
+    key: "pos-handovers",
+    section: "pos",
+    path: "pos/handovers",
+    labelKey: "navigation.posHandovers",
+    descriptionKey: "features.posHandovers",
+    icon: HandCoins,
+    permission: POS.handoverView,
+    element: <PosHandoversPage />,
+  },
+  {
+    key: "pos-periods",
+    section: "pos",
+    path: "pos/periods",
+    labelKey: "navigation.posPeriods",
+    descriptionKey: "features.posPeriods",
+    icon: CalendarRange,
+    permission: POS.periodView,
+    element: <PosOperatingPeriodsPage />,
+  },
+  {
+    key: "pos-period",
+    section: "pos",
+    path: "pos/periods/:id",
+    labelKey: "navigation.posPeriod",
+    icon: CalendarRange,
+    permission: POS.periodView,
+    hidden: true,
+    parentKey: "pos-periods",
+    element: <PosPeriodDetailPage />,
+  },
+  {
+    key: "pos-settlements",
+    section: "pos",
+    path: "pos/settlements",
+    labelKey: "navigation.posSettlements",
+    descriptionKey: "features.posSettlements",
+    icon: Landmark,
+    permission: POS.settlementView,
+    element: <PosSettlementsPage />,
+  },
+  {
+    key: "pos-settlement",
+    section: "pos",
+    path: "pos/settlements/:id",
+    labelKey: "navigation.posSettlement",
+    icon: Landmark,
+    permission: POS.settlementView,
+    hidden: true,
+    parentKey: "pos-settlements",
+    element: <PosSettlementDetailPage />,
+  },
+  {
+    key: "pos-invoices",
+    section: "pos",
+    path: "pos/invoices",
+    labelKey: "navigation.posInvoices",
+    descriptionKey: "features.posInvoices",
+    icon: ReceiptText,
+    permission: POS.invoiceView,
+    element: <PosInvoicesPage />,
+  },
+  {
+    key: "pos-invoice",
+    section: "pos",
+    path: "pos/invoices/:id",
+    labelKey: "navigation.posInvoice",
+    icon: ReceiptText,
+    permission: POS.invoiceView,
+    hidden: true,
+    parentKey: "pos-invoices",
+    element: <PosInvoiceDetailPage />,
+  },
+  {
+    key: "pos-refunds",
+    section: "pos",
+    path: "pos/refunds",
+    labelKey: "navigation.posRefunds",
+    descriptionKey: "features.posRefunds",
+    icon: Undo2,
+    permission: POS.invoiceView,
+    element: <PosRefundsPage />,
+  },
+  {
+    key: "pos-refund",
+    section: "pos",
+    path: "pos/refunds/:id",
+    labelKey: "navigation.posRefund",
+    icon: Undo2,
+    permission: POS.invoiceView,
+    hidden: true,
+    parentKey: "pos-refunds",
+    element: <PosRefundDetailPage />,
+  },
+  {
+    key: "pos-cheques",
+    section: "pos",
+    path: "pos/cheques",
+    labelKey: "navigation.posCheques",
+    descriptionKey: "features.posCheques",
+    icon: Banknote,
+    permission: POS.chequeView,
+    element: <PosChequesPage />,
+  },
+  {
+    key: "pos-cheque",
+    section: "pos",
+    path: "pos/cheques/:id",
+    labelKey: "navigation.posCheque",
+    icon: Banknote,
+    permission: POS.chequeView,
+    hidden: true,
+    parentKey: "pos-cheques",
+    element: <PosChequeDetailPage />,
+  },
+  {
+    key: "pos-credit-limits",
+    section: "pos",
+    path: "pos/credit-limits",
+    labelKey: "navigation.posCreditLimits",
+    descriptionKey: "features.posCreditLimits",
+    icon: CreditCard,
+    permission: POS.creditLimit,
+    element: <PosCreditLimitsPage />,
+  },
+  {
+    key: "pos-tips",
+    section: "pos",
+    path: "pos/tips",
+    labelKey: "navigation.posTips",
+    descriptionKey: "features.posTips",
+    icon: Coins,
+    permission: POS.tipsView,
+    element: <PosTipsPage />,
+  },
+  {
+    key: "pos-tip-distributions",
+    section: "pos",
+    path: "pos/tip-distributions",
+    labelKey: "navigation.posTipDistributions",
+    descriptionKey: "features.posTipDistributions",
+    icon: HandHeart,
+    permission: POS.tipView,
+    element: <PosTipDistributionsPage />,
+  },
+  {
+    key: "pos-tip-distribution",
+    section: "pos",
+    path: "pos/tip-distributions/:id",
+    labelKey: "navigation.posTipDistribution",
+    icon: HandHeart,
+    permission: POS.tipView,
+    hidden: true,
+    parentKey: "pos-tip-distributions",
+    element: <PosTipDistributionDetailPage />,
+  },
+  {
+    key: "pos-waste",
+    section: "pos",
+    path: "pos/waste",
+    labelKey: "navigation.posWaste",
+    descriptionKey: "features.posWaste",
+    icon: Trash2,
+    permission: POS.wasteView,
+    element: <PosWasteLogPage />,
+  },
+  {
+    key: "pos-risk",
+    section: "pos",
+    path: "pos/risk",
+    labelKey: "navigation.posRisk",
+    descriptionKey: "features.posRisk",
+    icon: Gauge,
+    permission: POS.riskView,
+    element: <PosEmployeeRiskPage />,
+  },
+  {
+    key: "pos-terminals",
+    section: "pos",
+    path: "pos/terminals",
+    labelKey: "navigation.posTerminals",
+    descriptionKey: "features.posTerminals",
+    icon: MonitorSmartphone,
+    permission: POS.terminalView,
+    element: <PosTerminalsPage />,
+  },
+  {
+    key: "pos-pins",
+    section: "pos",
+    path: "pos/pins",
+    labelKey: "navigation.posPins",
+    descriptionKey: "features.posPins",
+    icon: KeyRound,
+    permission: POS.pinManage,
+    element: <PosStaffPinsPage />,
+  },
+  {
+    key: "pos-my-pin",
+    section: "pos",
+    path: "pos/my-pin",
+    labelKey: "navigation.posMyPin",
+    descriptionKey: "features.posMyPin",
+    icon: LockKeyhole,
+    permission: POS.posAccess,
+    element: <PosMyPinPage />,
+  },
+  {
+    key: "pos-remote-approval",
+    section: "pos",
+    path: "pos/remote-approval",
+    labelKey: "navigation.posRemoteApproval",
+    descriptionKey: "features.posRemoteApproval",
+    icon: MessageSquareLock,
+    permission: POS.remoteIssue,
+    element: <PosRemoteCodesPage />,
+  },
+  {
+    key: "pos-kitchen",
+    section: "pos",
+    path: "pos/kitchen",
+    labelKey: "navigation.posKitchen",
+    descriptionKey: "features.posKitchen",
+    icon: Flame,
+    permission: POS.kitchenView,
+    element: <PosKitchenStationsPage />,
+  },
+  {
+    key: "pos-settings",
+    section: "pos",
+    path: "pos/settings",
+    labelKey: "navigation.posSettings",
+    descriptionKey: "features.posSettings",
+    icon: Settings2,
+    permission: POS.settingsManage,
+    element: <PosSettingsPage />,
+  },
+  {
+    key: "pos-discount-policy",
+    section: "pos",
+    path: "pos/discount-policy",
+    labelKey: "navigation.posDiscountPolicy",
+    descriptionKey: "features.posDiscountPolicy",
+    icon: BadgePercent,
+    permission: POS.discountPolicy,
+    element: <PosDiscountPolicyPage />,
+  },
+  {
+    key: "pos-revenue-classes",
+    section: "pos",
+    path: "pos/revenue-classes",
+    labelKey: "navigation.posRevenueClasses",
+    descriptionKey: "features.posRevenueClasses",
+    icon: Tags,
+    permission: POS.revenueClass,
+    element: <PosRevenueClassesPage />,
+  },
+  {
+    key: "pos-quick-notes",
+    section: "pos",
+    path: "pos/quick-notes",
+    labelKey: "navigation.posQuickNotes",
+    descriptionKey: "features.posQuickNotes",
+    icon: MessageSquareText,
+    permission: POS.quickNoteManage,
+    element: <PosQuickNotesPage />,
+  },
+  {
+    key: "pos-plu-codes",
+    section: "pos",
+    path: "pos/plu-codes",
+    labelKey: "navigation.posPluCodes",
+    descriptionKey: "features.posPluCodes",
+    icon: Hash,
+    permission: POS.pluManage,
+    element: <PosPluCodesPage />,
   },
 
   /*

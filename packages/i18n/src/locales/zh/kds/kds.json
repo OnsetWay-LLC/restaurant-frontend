@@ -1,0 +1,125 @@
+{
+  "loading": "加载中…",
+  "retry": "重试",
+  "refresh": "刷新",
+  "dismiss": "关闭",
+  "branch": "门店",
+  "station": "工位",
+  "allStations": "所有工位",
+  "noStation": "无工位",
+  "noBranch": "你没有可用的门店",
+  "noBranchHint": "请让经理为你的账号开通门店权限。",
+  "view": "视图",
+  "views": {
+    "live": "实时",
+    "archive": "历史"
+  },
+  "filter": "显示",
+  "filters": {
+    "active": "全部未完成",
+    "sent": "制作中",
+    "ready": "已出餐"
+  },
+  "turnOnSound": "开启声音",
+  "soundOn": "声音已开启",
+  "soundHint": "请点一下屏幕，这样来新单时才能播放提示音。",
+  "fullscreen": "全屏",
+  "exitFullscreen": "退出全屏",
+  "feed": {
+    "connecting": "连接中…",
+    "live": "实时",
+    "polling": "每隔几秒更新"
+  },
+  "staleHint": "连接恢复前，下方的单子可能不是最新的。",
+  "summary_other": "{{count}} 张单",
+  "lines_other": "{{count}} 个菜品",
+  "empty": {
+    "title": "暂时没有单子",
+    "active": "新订单一发送到厨房就会显示在这里。",
+    "sent": "没有等待制作的菜品。",
+    "ready": "没有等待上桌的菜品。"
+  },
+  "ticketLabel": "订单 {{number}}",
+  "ticketReady": "全部完成",
+  "table": "桌号 {{code}}",
+  "orderTypes": {
+    "dine_in": "堂食",
+    "takeaway": "外带",
+    "delivery": "外送",
+    "drive_thru": "汽车取餐",
+    "kiosk": "自助点餐机",
+    "qr_order": "桌面二维码",
+    "other": "订单"
+  },
+  "pace": {
+    "warn": "有点慢",
+    "late": "已超时"
+  },
+  "course": "第 {{course}} 道",
+  "voided": "已取消",
+  "status": {
+    "ready": "已出餐"
+  },
+  "markReady": "已出餐",
+  "markServed": "已上桌",
+  "allReady_other": "全部 {{count}} 个标记已出餐",
+  "allServed_other": "全部 {{count}} 个标记已上桌",
+  "archive": {
+    "from": "从",
+    "to": "到",
+    "badRange": "开始日期不能晚于结束日期。",
+    "empty": "这些日期内没有历史记录",
+    "emptyHint": "菜品出餐、上桌或取消后会显示在这里。",
+    "time": "时间",
+    "order": "订单",
+    "item": "菜品",
+    "event": "发生了什么",
+    "station": "工位",
+    "unknownItem": "菜品",
+    "events": {
+      "ready": "已出餐",
+      "served": "已上桌",
+      "voided": "已取消",
+      "void": "已取消",
+      "auto_archived": "已自动归档",
+      "other": "已更新"
+    }
+  },
+  "errors": {
+    "load": "无法加载厨房数据，请重试。",
+    "action": "无法更新这张单子，请重试。"
+  },
+  "acks": {
+    "title": "待确认的更改",
+    "count_other": "{{count}} 项更改待确认",
+    "hint": "收银员更改了你已有的菜品。请查看小票，然后确认。",
+    "all_other": "全部确认（{{count}} 项）",
+    "ack": "知道了",
+    "escalated_other": "已 {{count}} 秒未确认——已通知经理。",
+    "types": {
+      "void": "已取消",
+      "modifiers": "选项已更改",
+      "swap": "已换菜",
+      "other": "已更改"
+    }
+  },
+  "held": {
+    "firesAt": "{{time}} 出餐",
+    "firing": "马上来",
+    "manual": "暂缓中",
+    "failed": "出餐失败",
+    "ticket": "先不要做"
+  },
+  "allergy": {
+    "title": "过敏",
+    "severity": {
+      "mild": "轻微",
+      "moderate": "中度",
+      "severe": "严重",
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "危急"
+    }
+  }
+}
