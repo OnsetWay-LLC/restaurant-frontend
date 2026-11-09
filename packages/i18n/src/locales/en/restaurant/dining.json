@@ -1,0 +1,130 @@
+{
+  "common": {
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "actions": "Actions",
+    "branch": "Branch",
+    "notConnected": "Not connected yet"
+  },
+  "errors": {
+    "code": "Use up to 20 letters, numbers, spaces, dots or dashes.",
+    "seats": "Enter 1 to 100 seats.",
+    "section": "Choose a section.",
+    "directUser": "Choose who the orders go out under.",
+    "minutes": "Enter whole minutes from 1 to 120."
+  },
+  "tables": {
+    "title": "Tables and QR",
+    "description": "Sections and tables of the branch, with a QR on each table. Guests scan it to call the waiter or order from the menu.",
+    "empty": "No tables yet",
+    "emptyHint": "Add a section (like Hall or Terrace), then its tables.",
+    "add": "Add table",
+    "edit": "Edit table {{code}}",
+    "code": "Table",
+    "codeHint": "What's written on the table, like T1.",
+    "seats": "Seats",
+    "status": "Now",
+    "active": "In use",
+    "inactive": "Not in use",
+    "none": "No tables in this section yet.",
+    "order": "Order {{no}}",
+    "saved": "Table saved",
+    "statuses": {
+      "available": "Free",
+      "occupied": "Taken",
+      "cleaning": "Cleaning",
+      "blocked": "Closed"
+    }
+  },
+  "sections": {
+    "add": "Add section",
+    "edit": "Edit section",
+    "editNamed": "Edit {{name}}",
+    "name": "Section",
+    "active": "In use",
+    "inactiveName": "{{name}} (not in use)",
+    "saved": "Section saved"
+  },
+  "qr": {
+    "column": "QR",
+    "states": {
+      "none": "None yet",
+      "on": "Working",
+      "off": "Off"
+    },
+    "title": "QR of table {{code}}",
+    "hint": "Print it and stick it on the table. Guests don't need an account.",
+    "alt": "QR code of table {{code}}",
+    "open": "QR of table {{code}}",
+    "none": "This table has no QR yet.",
+    "create": "Make QR",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "off": "This printed QR is switched off. Scanning it does nothing.",
+    "turnOff": "Switch printed QR off",
+    "turnOn": "Switch printed QR on",
+    "regenerate": "Make a new QR",
+    "regenerateTitle": "Make a new QR for table {{code}}?",
+    "regenerateHint": "The printed one stops working at once. Print the new one and replace it.",
+    "generateAll_one": "Make QR for {{count}} table",
+    "generateAll_other": "Make QR for {{count}} tables",
+    "generated": "QR codes made",
+    "print": "Print table QR codes",
+    "done": {
+      "create": "QR made",
+      "regenerate": "New QR made. Print it and replace the old one.",
+      "unbind": "Printed QR switched off",
+      "bind": "Printed QR switched on"
+    }
+  },
+  "print": {
+    "scan": "Scan to order or call the waiter",
+    "scanMenu": "Scan to see our menu"
+  },
+  "public": {
+    "title": "Public QR and kiosk",
+    "description": "A QR for anywhere outside the tables, and the link for a touch-screen kiosk.",
+    "menuTitle": "Menu-only QR",
+    "menuHint": "For the door, the window, flyers or social media. It opens the menu to read; no ordering and no waiter calls.",
+    "printPoster": "Print poster",
+    "open": "Open",
+    "kioskTitle": "Kiosk screen",
+    "kioskHint": "A touch screen in the restaurant: guests see your logo, tap to start, order and pay.",
+    "kioskStep1": "Open this link on the kiosk's browser, full screen.",
+    "kioskStep2": "It shows your logo and \"Start your order\" in your menu's design.",
+    "kioskStep3": "It goes back to the start screen when nobody touches it for a minute."
+  },
+  "settings": {
+    "pageTitle": "QR ordering settings",
+    "pageDescription": "How table QR works in each branch, and who answers calls.",
+    "title": "Table QR",
+    "hint": "For this branch only.",
+    "enabled": "Table QR on",
+    "enabledHint": "Off: scanning a table QR shows that it's off.",
+    "hallOnly": "Hall screen only",
+    "hallOnlyHint": "Guests are served from the hall screen only, not from their phones.",
+    "phone": "Ask for a phone number",
+    "phoneHint": "Guests may leave a number with their order.",
+    "mode": "Orders from the table",
+    "modes": {
+      "assisted": "The waiter confirms first",
+      "assistedHint": "The order reaches the waiter, who checks it and sends it to the kitchen.",
+      "direct": "Straight to the kitchen",
+      "directHint": "The order goes to the kitchen at once, under the staff member you pick."
+    },
+    "directUser": "Send orders as",
+    "directUserHint": "A staff member allowed to change orders in this branch.",
+    "chooseUser": "Choose a staff member",
+    "escalation": "Turn red after (minutes)",
+    "escalationHint": "A call nobody takes in this time turns red and alerts the manager.",
+    "saved": "QR settings saved"
+  },
+  "waiters": {
+    "title": "Who answers each section",
+    "hint": "Calls from a section go to its waiters. Nobody picked: the table's own waiter.",
+    "noSections": "Add sections from Tables and QR first.",
+    "saved": "Waiters saved"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Appels des tables",
+  "description": "Appels et commandes depuis le QR des tables.",
+  "branch": "Établissement",
+  "turnOnSound": "Activer le son",
+  "soundOn": "Son activé",
+  "soundHint": "Touchez « Activer le son » une fois pour que l'écran sonne quand une table appelle.",
+  "callsTitle": "Appels",
+  "noCalls": "Aucun appel",
+  "noCallsHint": "Les appels des tables s'affichent ici et sonnent.",
+  "table": "Table n° {{code}}",
+  "since_one": "il y a {{count}} minute",
+  "since_other": "il y a {{count}} minutes",
+  "pressed_one": "appuyé {{count}} fois",
+  "pressed_other": "appuyé {{count}} fois",
+  "onMyWay": "J'arrive",
+  "done": "Fait",
+  "ordersTitle": "Commandes des tables",
+  "noOrders": "Aucune commande en attente.",
+  "sendKitchen": "Envoyer en cuisine",
+  "addToOrder": "Ajouter à la commande",
+  "reject": "Refuser",
+  "rejectReason": "Pourquoi ? (3 à 200 caractères)",
+  "cancel": "Annuler",
+  "status": {
+    "pending": "En attente",
+    "acknowledged": "En route",
+    "resolved": "Fait",
+    "cancelled": "Annulé"
+  },
+  "types": {
+    "call_waiter": "Venir à la table",
+    "order_more": "Veut commander encore",
+    "bill": "L'addition",
+    "need_service": "Apporter quelque chose",
+    "help_complaint": "Besoin d'aide",
+    "water": "Apporter de l'eau",
+    "napkins": "Apporter des serviettes",
+    "other": "Apporter quelque chose"
+  },
+  "errors": {
+    "load": "Impossible de charger les appels. Nouvel essai…",
+    "action": "Ça n'a pas marché. Réessayez."
+  },
+  "serverErrors": {
+    "QR_REQUEST_CLOSED": "Cet appel est déjà clos.",
+    "QR_REQUEST_NOT_FOUND": "Cet appel n'existe plus.",
+    "QR_DRAFT_NOT_PENDING": "Quelqu'un a déjà traité cette commande.",
+    "QR_DRAFT_NOT_FOUND": "Cette commande n'existe plus.",
+    "QR_NO_ORDER_ON_TABLE": "La table n'a pas de commande ouverte. Ouvrez-en une d'abord.",
+    "ORDER_LOCKED": "Quelqu'un d'autre modifie cette commande. Réessayez dans un instant.",
+    "PERMISSION_DENIED": "Vous n'avez pas le droit de faire cela."
+  }
+}

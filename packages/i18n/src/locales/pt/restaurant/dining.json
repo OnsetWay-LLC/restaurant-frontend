@@ -1,0 +1,130 @@
+{
+  "common": {
+    "save": "Guardar",
+    "saving": "A guardar…",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "actions": "Ações",
+    "branch": "Filial",
+    "notConnected": "Ainda não ligado"
+  },
+  "errors": {
+    "code": "Use até 20 letras, números, espaços, pontos ou hífenes.",
+    "seats": "Introduza de 1 a 100 lugares.",
+    "section": "Escolha uma secção.",
+    "directUser": "Escolha em nome de quem saem os pedidos.",
+    "minutes": "Introduza minutos inteiros de 1 a 120."
+  },
+  "tables": {
+    "title": "Mesas e QR",
+    "description": "Secções e mesas da filial, com um QR em cada mesa. Os clientes leem-no para chamar o empregado ou pedir pelo menu.",
+    "empty": "Ainda não há mesas",
+    "emptyHint": "Adicione uma secção (como Sala ou Esplanada) e depois as suas mesas.",
+    "add": "Adicionar mesa",
+    "edit": "Editar mesa {{code}}",
+    "code": "Mesa",
+    "codeHint": "O que está escrito na mesa, como T1.",
+    "seats": "Lugares",
+    "status": "Agora",
+    "active": "Em uso",
+    "inactive": "Fora de uso",
+    "none": "Ainda não há mesas nesta secção.",
+    "order": "Pedido {{no}}",
+    "saved": "Mesa guardada",
+    "statuses": {
+      "available": "Livre",
+      "occupied": "Ocupada",
+      "cleaning": "A limpar",
+      "blocked": "Fechada"
+    }
+  },
+  "sections": {
+    "add": "Adicionar secção",
+    "edit": "Editar secção",
+    "editNamed": "Editar {{name}}",
+    "name": "Secção",
+    "active": "Em uso",
+    "inactiveName": "{{name}} (fora de uso)",
+    "saved": "Secção guardada"
+  },
+  "qr": {
+    "column": "QR",
+    "states": {
+      "none": "Ainda não",
+      "on": "Ativo",
+      "off": "Desligado"
+    },
+    "title": "QR da mesa {{code}}",
+    "hint": "Imprima-o e cole-o na mesa. Os clientes não precisam de conta.",
+    "alt": "Código QR da mesa {{code}}",
+    "open": "QR da mesa {{code}}",
+    "none": "Esta mesa ainda não tem QR.",
+    "create": "Criar QR",
+    "copy": "Copiar ligação",
+    "copied": "Ligação copiada",
+    "off": "Este QR impresso está desligado. Lê-lo não faz nada.",
+    "turnOff": "Desligar QR impresso",
+    "turnOn": "Ligar QR impresso",
+    "regenerate": "Criar um novo QR",
+    "regenerateTitle": "Criar um novo QR para a mesa {{code}}?",
+    "regenerateHint": "O impresso deixa de funcionar de imediato. Imprima o novo e substitua-o.",
+    "generateAll_one": "Criar QR para {{count}} mesa",
+    "generateAll_other": "Criar QR para {{count}} mesas",
+    "generated": "Códigos QR criados",
+    "print": "Imprimir QR das mesas",
+    "done": {
+      "create": "QR criado",
+      "regenerate": "Novo QR criado. Imprima-o e substitua o antigo.",
+      "unbind": "QR impresso desligado",
+      "bind": "QR impresso ligado"
+    }
+  },
+  "print": {
+    "scan": "Leia para pedir ou chamar o empregado",
+    "scanMenu": "Leia para ver o nosso menu"
+  },
+  "public": {
+    "title": "QR público e quiosque",
+    "description": "Um QR para qualquer sítio fora das mesas e a ligação para um quiosque com ecrã tátil.",
+    "menuTitle": "QR só do menu",
+    "menuHint": "Para a porta, a montra, folhetos ou redes sociais. Abre o menu para ler; sem pedidos nem chamadas ao empregado.",
+    "printPoster": "Imprimir cartaz",
+    "open": "Abrir",
+    "kioskTitle": "Ecrã do quiosque",
+    "kioskHint": "Um ecrã tátil no restaurante: os clientes veem o seu logótipo, tocam para começar, pedem e pagam.",
+    "kioskStep1": "Abra esta ligação no navegador do quiosque, em ecrã inteiro.",
+    "kioskStep2": "Mostra o seu logótipo e «Comece o seu pedido» com o estilo do seu menu.",
+    "kioskStep3": "Volta ao ecrã inicial quando ninguém lhe toca durante um minuto."
+  },
+  "settings": {
+    "pageTitle": "Definições de pedidos por QR",
+    "pageDescription": "Como funciona o QR de mesa em cada filial e quem atende as chamadas.",
+    "title": "QR de mesa",
+    "hint": "Só para esta filial.",
+    "enabled": "QR de mesa ligado",
+    "enabledHint": "Desligado: ao ler um QR de mesa aparece que está desligado.",
+    "hallOnly": "Só ecrã da sala",
+    "hallOnlyHint": "Os clientes são servidos só pelo ecrã da sala, não pelo telemóvel.",
+    "phone": "Pedir número de telefone",
+    "phoneHint": "Os clientes podem deixar um número com o pedido.",
+    "mode": "Pedidos a partir da mesa",
+    "modes": {
+      "assisted": "O empregado confirma primeiro",
+      "assistedHint": "O pedido chega ao empregado, que o verifica e o envia para a cozinha.",
+      "direct": "Direto para a cozinha",
+      "directHint": "O pedido vai logo para a cozinha, em nome do funcionário que escolher."
+    },
+    "directUser": "Enviar pedidos como",
+    "directUserHint": "Um funcionário autorizado a alterar pedidos nesta filial.",
+    "chooseUser": "Escolha um funcionário",
+    "escalation": "Ficar vermelho após (minutos)",
+    "escalationHint": "Uma chamada que ninguém atende neste tempo fica vermelha e avisa o gerente.",
+    "saved": "Definições de QR guardadas"
+  },
+  "waiters": {
+    "title": "Quem atende cada secção",
+    "hint": "As chamadas de uma secção vão para os seus empregados. Ninguém escolhido: o empregado da própria mesa.",
+    "noSections": "Primeiro adicione secções em Mesas e QR.",
+    "saved": "Empregados guardados"
+  }
+}

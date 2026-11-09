@@ -84,13 +84,21 @@
     "payCard": "Carte",
     "place": "Commander · {{total}}",
     "total": "Total",
-    "tableRequired": "Indiquez votre numéro de table"
+    "tableRequired": "Indiquez votre numéro de table",
+    "atTable": "Table n° {{table}}",
+    "note": "Un mot pour la cuisine (facultatif)",
+    "payWaiter": "Vous payez le serveur à la fin.",
+    "sendTable": "Envoyer la commande · {{total}}",
+    "payingCard": "Suivez les instructions du terminal de paiement…",
+    "failed": "Nous n'avons pas pu envoyer votre commande. Réessayez."
   },
   "success": {
     "title": "Commande envoyée !",
     "body": "Nous la préparons.",
     "number": "Commande {{number}}",
-    "again": "Retour au menu"
+    "again": "Retour au menu",
+    "tableTitle": "Commande envoyée au serveur",
+    "tableBody": "Il la confirmera et l'enverra en cuisine."
   },
   "preview": {
     "banner": "Aperçu — les commandes ne sont pas envoyées"
@@ -126,5 +134,67 @@
     "stage": "{{name}} en préparation",
     "hint": "Choisissez les ingrédients et regardez-les s'ajouter",
     "oven": "Au four…"
+  },
+  "guest": {
+    "table": "Table n° {{code}}",
+    "welcome": "Comment pouvons-nous vous aider ?",
+    "callWaiter": "Appeler le serveur",
+    "callWaiterHint": "Nous le prévenons tout de suite",
+    "orderMenu": "Commander depuis le menu",
+    "orderMenuHint": "Choisissez vos plats et envoyez-les",
+    "browseMenu": "Voir le menu",
+    "browseMenuHint": "Vous pourrez commander dès que le serveur aura ouvert votre table",
+    "callTitle": "De quoi avez-vous besoin ?",
+    "justCome": "Venez simplement",
+    "justComeHint": "Le serveur vient à votre table",
+    "bring": "Apporter quelque chose",
+    "bringHint": "De l'eau, des serviettes ou autre chose",
+    "bill": "L'addition, s'il vous plaît",
+    "bringTitle": "Que faut-il apporter ?",
+    "whatToBring": "Que faut-il apporter ?",
+    "noteOptional": "Quelque chose à ajouter ? (facultatif)",
+    "send": "Envoyer",
+    "sentTitle": "Le serveur arrive",
+    "reminded": "Nous avons relancé le serveur",
+    "sentBody": "Vous verrez ici quand il l'aura vu.",
+    "done": "Terminé",
+    "waiting": "Envoyé, en attente du serveur",
+    "onTheWay": "Le serveur a vu votre demande et arrive",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "cantOpen": "Impossible d'ouvrir cette page",
+    "retry": "Réessayer",
+    "requests": {
+      "call_waiter": "Appel du serveur",
+      "order_more": "Commander encore",
+      "bill": "L'addition",
+      "need_service": "Quelque chose à apporter",
+      "help_complaint": "Aide",
+      "water": "Eau",
+      "napkins": "Serviettes",
+      "other": "Autre chose"
+    }
+  },
+  "guestErrors": {
+    "general": "Un problème est survenu. Réessayez ou demandez au personnel.",
+    "QR_TABLE_NOT_FOUND": "Ce code n'est lié à aucune table. Demandez au personnel.",
+    "QR_DISABLED": "La commande depuis la table est désactivée pour le moment. Demandez au serveur.",
+    "QR_TABLE_NOT_OCCUPIED": "Le serveur doit d'abord ouvrir votre table. Demandez-lui.",
+    "QR_RATE_LIMITED": "Trop de touches. Patientez un instant et réessayez.",
+    "QR_SESSION_EXPIRED": "Cette visite est terminée. Scannez de nouveau le code sur la table.",
+    "QR_DRAFT_EMPTY": "Votre commande est vide.",
+    "QR_DRAFT_FULL": "Votre commande est trop grande. Envoyez-en d'abord une partie.",
+    "QR_TOO_MANY_PENDING": "Vous avez des commandes en attente. Attendez d'abord le serveur.",
+    "QR_ITEM_OPEN_PRICE": "Ce plat ne peut être commandé qu'auprès du serveur.",
+    "QR_ITEM_NOT_FOUND": "Un plat n'est plus disponible. Retirez-le et réessayez.",
+    "POS_ITEM_UNAVAILABLE": "Un plat n'est pas disponible pour le moment. Retirez-le et réessayez.",
+    "POS_ITEM_NOT_SOLD": "Un plat n'est pas vendu ici. Retirez-le et réessayez.",
+    "POS_ITEM_NO_PRICE": "Un plat n'a pas encore de prix ici. Demandez au serveur."
+  },
+  "kiosk": {
+    "orderHere": "Commandez ici",
+    "start": "Commencer ma commande",
+    "payDeclined": "Le paiement par carte n'a pas abouti. Réessayez ou choisissez un autre moyen de paiement.",
+    "payTimeout": "Le terminal de paiement n'a pas répondu. Réessayez."
   }
 }

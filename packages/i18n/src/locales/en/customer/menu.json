@@ -84,13 +84,21 @@
     "payCard": "Card",
     "place": "Place order · {{total}}",
     "total": "Total",
-    "tableRequired": "Enter your table number"
+    "tableRequired": "Enter your table number",
+    "atTable": "Table {{table}}",
+    "note": "A note for the kitchen (optional)",
+    "payWaiter": "You pay the waiter at the end.",
+    "sendTable": "Send order · {{total}}",
+    "payingCard": "Follow the card reader…",
+    "failed": "We couldn't send your order. Try again."
   },
   "success": {
     "title": "Order sent!",
     "body": "We're preparing it now.",
     "number": "Order {{number}}",
-    "again": "Back to the menu"
+    "again": "Back to the menu",
+    "tableTitle": "Order sent to the waiter",
+    "tableBody": "They'll confirm it and send it to the kitchen."
   },
   "preview": {
     "banner": "Preview — orders aren't sent"
@@ -126,5 +134,67 @@
     "stage": "{{name}} being built",
     "hint": "Pick ingredients and watch them go on",
     "oven": "In the oven…"
+  },
+  "guest": {
+    "table": "Table {{code}}",
+    "welcome": "How can we help?",
+    "callWaiter": "Call the waiter",
+    "callWaiterHint": "We'll let them know right away",
+    "orderMenu": "Order from the menu",
+    "orderMenuHint": "Pick your dishes and send them",
+    "browseMenu": "See the menu",
+    "browseMenuHint": "You can order once the waiter opens your table",
+    "callTitle": "What do you need?",
+    "justCome": "Just come over",
+    "justComeHint": "The waiter comes to your table",
+    "bring": "Bring something",
+    "bringHint": "Water, napkins or anything else",
+    "bill": "The bill, please",
+    "bringTitle": "What should they bring?",
+    "whatToBring": "What should they bring?",
+    "noteOptional": "Anything to add? (optional)",
+    "send": "Send",
+    "sentTitle": "The waiter is on the way",
+    "reminded": "We reminded the waiter",
+    "sentBody": "You'll see here when they've seen it.",
+    "done": "Done",
+    "waiting": "Sent, waiting for the waiter",
+    "onTheWay": "The waiter saw it and is coming",
+    "cancel": "Cancel",
+    "back": "Back",
+    "cantOpen": "We can't open this",
+    "retry": "Try again",
+    "requests": {
+      "call_waiter": "Waiter call",
+      "order_more": "Order more",
+      "bill": "The bill",
+      "need_service": "Something to bring",
+      "help_complaint": "Help",
+      "water": "Water",
+      "napkins": "Napkins",
+      "other": "Something else"
+    }
+  },
+  "guestErrors": {
+    "general": "Something went wrong. Try again, or ask the staff.",
+    "QR_TABLE_NOT_FOUND": "This code isn't linked to a table. Ask the staff.",
+    "QR_DISABLED": "Ordering from the table is off right now. Ask the waiter.",
+    "QR_TABLE_NOT_OCCUPIED": "The waiter needs to open your table first. Ask the waiter.",
+    "QR_RATE_LIMITED": "Too many taps. Wait a moment and try again.",
+    "QR_SESSION_EXPIRED": "This visit has ended. Scan the code on the table again.",
+    "QR_DRAFT_EMPTY": "Your order is empty.",
+    "QR_DRAFT_FULL": "Your order is too big. Send part of it first.",
+    "QR_TOO_MANY_PENDING": "You have orders waiting. Wait for the waiter first.",
+    "QR_ITEM_OPEN_PRICE": "This dish can only be ordered from the waiter.",
+    "QR_ITEM_NOT_FOUND": "A dish isn't available any more. Remove it and try again.",
+    "POS_ITEM_UNAVAILABLE": "A dish isn't available right now. Remove it and try again.",
+    "POS_ITEM_NOT_SOLD": "A dish isn't sold here. Remove it and try again.",
+    "POS_ITEM_NO_PRICE": "A dish has no price here yet. Ask the waiter."
+  },
+  "kiosk": {
+    "orderHere": "Order here",
+    "start": "Start your order",
+    "payDeclined": "The card payment didn't go through. Try again or pick another way to pay.",
+    "payTimeout": "The card reader didn't answer. Try again."
   }
 }

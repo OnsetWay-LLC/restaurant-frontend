@@ -1,0 +1,54 @@
+{
+  "title": "Tischrufe",
+  "description": "Rufe und Bestellungen vom QR auf den Tischen.",
+  "branch": "Filiale",
+  "turnOnSound": "Ton einschalten",
+  "soundOn": "Ton an",
+  "soundHint": "Tippen Sie einmal auf „Ton einschalten“, damit der Bildschirm bei einem Tischruf klingelt.",
+  "callsTitle": "Rufe",
+  "noCalls": "Keine Rufe",
+  "noCallsHint": "Tischrufe erscheinen hier und klingeln.",
+  "table": "Tisch {{code}}",
+  "since_one": "vor {{count}} Minute",
+  "since_other": "vor {{count}} Minuten",
+  "pressed_one": "{{count}}-mal gedrückt",
+  "pressed_other": "{{count}}-mal gedrückt",
+  "onMyWay": "Bin unterwegs",
+  "done": "Erledigt",
+  "ordersTitle": "Bestellungen von Tischen",
+  "noOrders": "Keine Bestellungen offen.",
+  "sendKitchen": "An Küche senden",
+  "addToOrder": "Zur Bestellung hinzufügen",
+  "reject": "Ablehnen",
+  "rejectReason": "Warum? (3 bis 200 Zeichen)",
+  "cancel": "Abbrechen",
+  "status": {
+    "pending": "Wartet",
+    "acknowledged": "Unterwegs",
+    "resolved": "Erledigt",
+    "cancelled": "Storniert"
+  },
+  "types": {
+    "call_waiter": "An den Tisch kommen",
+    "order_more": "Möchte mehr bestellen",
+    "bill": "Die Rechnung",
+    "need_service": "Etwas bringen",
+    "help_complaint": "Braucht Hilfe",
+    "water": "Wasser bringen",
+    "napkins": "Servietten bringen",
+    "other": "Etwas bringen"
+  },
+  "errors": {
+    "load": "Rufe konnten nicht geladen werden. Neuer Versuch…",
+    "action": "Das hat nicht geklappt. Nochmal versuchen."
+  },
+  "serverErrors": {
+    "QR_REQUEST_CLOSED": "Dieser Ruf ist bereits geschlossen.",
+    "QR_REQUEST_NOT_FOUND": "Diesen Ruf gibt es nicht mehr.",
+    "QR_DRAFT_NOT_PENDING": "Jemand hat diese Bestellung schon bearbeitet.",
+    "QR_DRAFT_NOT_FOUND": "Diese Bestellung gibt es nicht mehr.",
+    "QR_NO_ORDER_ON_TABLE": "Der Tisch hat keine offene Bestellung. Öffnen Sie zuerst eine.",
+    "ORDER_LOCKED": "Jemand anderes ändert diese Bestellung. Gleich nochmal versuchen.",
+    "PERMISSION_DENIED": "Dazu haben Sie keine Berechtigung."
+  }
+}

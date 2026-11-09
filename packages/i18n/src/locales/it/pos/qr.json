@@ -1,0 +1,54 @@
+{
+  "title": "Chiamate dai tavoli",
+  "description": "Chiamate e ordini dal QR dei tavoli.",
+  "branch": "Sede",
+  "turnOnSound": "Attiva audio",
+  "soundOn": "Audio attivo",
+  "soundHint": "Tocca «Attiva audio» una volta così lo schermo suona quando chiama un tavolo.",
+  "callsTitle": "Chiamate",
+  "noCalls": "Nessuna chiamata",
+  "noCallsHint": "Le chiamate dei tavoli compaiono qui e suonano.",
+  "table": "Tavolo {{code}}",
+  "since_one": "{{count}} minuto fa",
+  "since_other": "{{count}} minuti fa",
+  "pressed_one": "premuto {{count}} volta",
+  "pressed_other": "premuto {{count}} volte",
+  "onMyWay": "Arrivo",
+  "done": "Fatto",
+  "ordersTitle": "Ordini dai tavoli",
+  "noOrders": "Nessun ordine in attesa.",
+  "sendKitchen": "Manda in cucina",
+  "addToOrder": "Aggiungi all'ordine",
+  "reject": "Rifiuta",
+  "rejectReason": "Perché? (da 3 a 200 caratteri)",
+  "cancel": "Annulla",
+  "status": {
+    "pending": "In attesa",
+    "acknowledged": "In arrivo",
+    "resolved": "Fatto",
+    "cancelled": "Annullata"
+  },
+  "types": {
+    "call_waiter": "Vai al tavolo",
+    "order_more": "Vuole ordinare ancora",
+    "bill": "Il conto",
+    "need_service": "Porta qualcosa",
+    "help_complaint": "Serve aiuto",
+    "water": "Porta acqua",
+    "napkins": "Porta tovaglioli",
+    "other": "Porta qualcosa"
+  },
+  "errors": {
+    "load": "Non siamo riusciti a caricare le chiamate. Riprovo…",
+    "action": "Non ha funzionato. Riprova."
+  },
+  "serverErrors": {
+    "QR_REQUEST_CLOSED": "Questa chiamata è già chiusa.",
+    "QR_REQUEST_NOT_FOUND": "Questa chiamata non esiste più.",
+    "QR_DRAFT_NOT_PENDING": "Qualcuno ha già gestito questo ordine.",
+    "QR_DRAFT_NOT_FOUND": "Questo ordine non esiste più.",
+    "QR_NO_ORDER_ON_TABLE": "Il tavolo non ha un ordine aperto. Aprine uno prima.",
+    "ORDER_LOCKED": "Qualcun altro sta modificando questo ordine. Riprova tra un attimo.",
+    "PERMISSION_DENIED": "Non puoi farlo."
+  }
+}

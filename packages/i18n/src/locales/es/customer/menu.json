@@ -84,13 +84,21 @@
     "payCard": "Tarjeta",
     "place": "Hacer pedido · {{total}}",
     "total": "Total",
-    "tableRequired": "Escribe el número de mesa"
+    "tableRequired": "Escribe el número de mesa",
+    "atTable": "Mesa {{table}}",
+    "note": "Una nota para la cocina (opcional)",
+    "payWaiter": "Pagas al camarero al final.",
+    "sendTable": "Enviar pedido · {{total}}",
+    "payingCard": "Sigue las instrucciones del datáfono…",
+    "failed": "No pudimos enviar tu pedido. Inténtalo de nuevo."
   },
   "success": {
     "title": "¡Pedido enviado!",
     "body": "Lo estamos preparando.",
     "number": "Pedido {{number}}",
-    "again": "Volver al menú"
+    "again": "Volver al menú",
+    "tableTitle": "Pedido enviado al camarero",
+    "tableBody": "Lo confirmará y lo enviará a la cocina."
   },
   "preview": {
     "banner": "Vista previa: los pedidos no se envían"
@@ -126,5 +134,67 @@
     "stage": "{{name}} en construcción",
     "hint": "Elige ingredientes y míralos añadirse",
     "oven": "En el horno…"
+  },
+  "guest": {
+    "table": "Mesa {{code}}",
+    "welcome": "¿En qué podemos ayudarte?",
+    "callWaiter": "Llamar al camarero",
+    "callWaiterHint": "Le avisamos enseguida",
+    "orderMenu": "Pedir desde el menú",
+    "orderMenuHint": "Elige tus platos y envíalos",
+    "browseMenu": "Ver el menú",
+    "browseMenuHint": "Podrás pedir cuando el camarero abra tu mesa",
+    "callTitle": "¿Qué necesitas?",
+    "justCome": "Que se acerque",
+    "justComeHint": "El camarero viene a tu mesa",
+    "bring": "Traer algo",
+    "bringHint": "Agua, servilletas o lo que necesites",
+    "bill": "La cuenta, por favor",
+    "bringTitle": "¿Qué debe traer?",
+    "whatToBring": "¿Qué debe traer?",
+    "noteOptional": "¿Algo más que añadir? (opcional)",
+    "send": "Enviar",
+    "sentTitle": "El camarero está en camino",
+    "reminded": "Hemos recordado al camarero",
+    "sentBody": "Aquí verás cuando lo haya visto.",
+    "done": "Listo",
+    "waiting": "Enviado, esperando al camarero",
+    "onTheWay": "El camarero lo vio y ya viene",
+    "cancel": "Cancelar",
+    "back": "Atrás",
+    "cantOpen": "No podemos abrir esto",
+    "retry": "Reintentar",
+    "requests": {
+      "call_waiter": "Llamada al camarero",
+      "order_more": "Pedir más",
+      "bill": "La cuenta",
+      "need_service": "Algo que traer",
+      "help_complaint": "Ayuda",
+      "water": "Agua",
+      "napkins": "Servilletas",
+      "other": "Otra cosa"
+    }
+  },
+  "guestErrors": {
+    "general": "Algo salió mal. Inténtalo de nuevo o pregunta al personal.",
+    "QR_TABLE_NOT_FOUND": "Este código no está vinculado a ninguna mesa. Pregunta al personal.",
+    "QR_DISABLED": "Pedir desde la mesa está desactivado ahora. Pregunta al camarero.",
+    "QR_TABLE_NOT_OCCUPIED": "El camarero debe abrir primero tu mesa. Pregúntale.",
+    "QR_RATE_LIMITED": "Demasiadas pulsaciones. Espera un momento e inténtalo de nuevo.",
+    "QR_SESSION_EXPIRED": "Esta visita ha terminado. Vuelve a escanear el código de la mesa.",
+    "QR_DRAFT_EMPTY": "Tu pedido está vacío.",
+    "QR_DRAFT_FULL": "Tu pedido es demasiado grande. Envía primero una parte.",
+    "QR_TOO_MANY_PENDING": "Tienes pedidos en espera. Espera primero al camarero.",
+    "QR_ITEM_OPEN_PRICE": "Este plato solo se puede pedir al camarero.",
+    "QR_ITEM_NOT_FOUND": "Un plato ya no está disponible. Quítalo e inténtalo de nuevo.",
+    "POS_ITEM_UNAVAILABLE": "Un plato no está disponible ahora. Quítalo e inténtalo de nuevo.",
+    "POS_ITEM_NOT_SOLD": "Un plato no se vende aquí. Quítalo e inténtalo de nuevo.",
+    "POS_ITEM_NO_PRICE": "Un plato aún no tiene precio aquí. Pregunta al camarero."
+  },
+  "kiosk": {
+    "orderHere": "Pide aquí",
+    "start": "Empieza tu pedido",
+    "payDeclined": "El pago con tarjeta no se completó. Inténtalo de nuevo o elige otra forma de pago.",
+    "payTimeout": "El datáfono no respondió. Inténtalo de nuevo."
   }
 }

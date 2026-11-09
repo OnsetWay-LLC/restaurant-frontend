@@ -30,7 +30,9 @@
       "attendance": "考勤",
       "tax": "税务",
       "delivery": "配送",
-      "menu": "菜单管理"
+      "menu": "菜单管理",
+      "kitchen": "厨房和配方",
+      "dining": "大厅与自助点餐"
     },
     "roleDetail": "角色",
     "warehouseDetail": "仓库",
@@ -154,7 +156,18 @@
     "menuCategories": "分类",
     "menuModifiers": "加料组",
     "menuItems": "菜品",
-    "menuItemNew": "添加菜品"
+    "menuItemNew": "添加菜品",
+    "menuItem": "菜品",
+    "menuSuspended": "已暂停的菜品",
+    "recipes": "配方",
+    "recipe": "配方",
+    "recipeApprovals": "配方批准",
+    "recipeProduction": "批次",
+    "recipeCostReport": "食材成本率",
+    "kitchenSettings": "厨房设置",
+    "diningTables": "餐桌与 QR",
+    "diningPublic": "公共 QR 与自助点餐机",
+    "diningQrSettings": "QR 点餐设置"
   },
   "shell": {
     "online": "在线",
@@ -253,7 +266,16 @@
     "purchasingReports": "未结订单、应付账龄、采购和税务。",
     "menuCategories": "将菜单整理为分类和子分类",
     "menuModifiers": "创建加料组并关联到菜品",
-    "menuItems": "添加并发布顾客可以点的菜品"
+    "menuItems": "添加并发布顾客可以点的菜品",
+    "menuSuspended": "查看并恢复在门店暂停的菜品",
+    "recipes": "每道菜和每种预制品里放什么，成本多少",
+    "recipeApprovals": "批准或退回配方修改",
+    "recipeProduction": "成批制作酱汁和预制品",
+    "recipeCostReport": "各渠道每个菜品的食材成本率",
+    "kitchenSettings": "批准人、成本上限和 Auto 86",
+    "diningTables": "区域、餐桌，以及每张桌上的 QR",
+    "diningPublic": "可放在任何地方的仅菜单 QR，以及自助点餐机链接",
+    "diningQrSettings": "餐桌 QR 如何运作，以及由谁处理呼叫"
   },
   "home": {
     "greeting": {

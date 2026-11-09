@@ -1,0 +1,130 @@
+{
+  "common": {
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "actions": "İşlemler",
+    "branch": "Şube",
+    "notConnected": "Henüz bağlı değil"
+  },
+  "errors": {
+    "code": "En fazla 20 harf, rakam, boşluk, nokta veya tire kullanın.",
+    "seats": "1 ile 100 arasında koltuk girin.",
+    "section": "Bir bölüm seçin.",
+    "directUser": "Siparişlerin kimin adına gideceğini seçin.",
+    "minutes": "1 ile 120 arasında tam dakika girin."
+  },
+  "tables": {
+    "title": "Masalar ve QR",
+    "description": "Şubenin bölümleri ve masaları; her masada bir QR var. Misafirler garsonu çağırmak veya menüden sipariş vermek için okutur.",
+    "empty": "Henüz masa yok",
+    "emptyHint": "Önce bir bölüm (Salon veya Teras gibi), sonra masalarını ekleyin.",
+    "add": "Masa ekle",
+    "edit": "{{code}} masasını düzenle",
+    "code": "Masa",
+    "codeHint": "Masanın üzerinde yazan, örneğin T1.",
+    "seats": "Koltuk",
+    "status": "Şimdi",
+    "active": "Kullanımda",
+    "inactive": "Kullanım dışı",
+    "none": "Bu bölümde henüz masa yok.",
+    "order": "Sipariş {{no}}",
+    "saved": "Masa kaydedildi",
+    "statuses": {
+      "available": "Boş",
+      "occupied": "Dolu",
+      "cleaning": "Temizleniyor",
+      "blocked": "Kapalı"
+    }
+  },
+  "sections": {
+    "add": "Bölüm ekle",
+    "edit": "Bölümü düzenle",
+    "editNamed": "{{name}} bölümünü düzenle",
+    "name": "Bölüm",
+    "active": "Kullanımda",
+    "inactiveName": "{{name}} (kullanım dışı)",
+    "saved": "Bölüm kaydedildi"
+  },
+  "qr": {
+    "column": "QR",
+    "states": {
+      "none": "Henüz yok",
+      "on": "Çalışıyor",
+      "off": "Kapalı"
+    },
+    "title": "{{code}} masasının QR'ı",
+    "hint": "Yazdırıp masaya yapıştırın. Misafirlerin hesap açmasına gerek yok.",
+    "alt": "{{code}} masasının QR kodu",
+    "open": "{{code}} masasının QR'ı",
+    "none": "Bu masanın henüz QR'ı yok.",
+    "create": "QR oluştur",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "off": "Basılı QR kapalı. Okutmak hiçbir şey yapmaz.",
+    "turnOff": "Basılı QR'ı kapat",
+    "turnOn": "Basılı QR'ı aç",
+    "regenerate": "Yeni QR oluştur",
+    "regenerateTitle": "{{code}} masası için yeni QR oluşturulsun mu?",
+    "regenerateHint": "Basılı olan hemen çalışmaz olur. Yenisini yazdırıp değiştirin.",
+    "generateAll_one": "{{count}} masa için QR oluştur",
+    "generateAll_other": "{{count}} masa için QR oluştur",
+    "generated": "QR kodları oluşturuldu",
+    "print": "Masa QR kodlarını yazdır",
+    "done": {
+      "create": "QR oluşturuldu",
+      "regenerate": "Yeni QR oluşturuldu. Yazdırıp eskisini değiştirin.",
+      "unbind": "Basılı QR kapatıldı",
+      "bind": "Basılı QR açıldı"
+    }
+  },
+  "print": {
+    "scan": "Sipariş vermek veya garsonu çağırmak için okutun",
+    "scanMenu": "Menümüzü görmek için okutun"
+  },
+  "public": {
+    "title": "Genel QR ve kiosk",
+    "description": "Masalar dışındaki her yer için bir QR ve dokunmatik ekranlı kiosk için bağlantı.",
+    "menuTitle": "Yalnızca menü QR'ı",
+    "menuHint": "Kapı, vitrin, broşür veya sosyal medya için. Menüyü okumak için açar; sipariş ve garson çağırma yok.",
+    "printPoster": "Afişi yazdır",
+    "open": "Aç",
+    "kioskTitle": "Kiosk ekranı",
+    "kioskHint": "Restorandaki dokunmatik ekran: misafirler logonuzu görür, başlamak için dokunur, sipariş verir ve öder.",
+    "kioskStep1": "Bu bağlantıyı kiosk tarayıcısında tam ekran açın.",
+    "kioskStep2": "Logonuzu ve menünüzün tasarımıyla \"Siparişinizi başlatın\" yazısını gösterir.",
+    "kioskStep3": "Bir dakika kimse dokunmazsa başlangıç ekranına döner."
+  },
+  "settings": {
+    "pageTitle": "QR ile sipariş ayarları",
+    "pageDescription": "Masa QR'ının her şubede nasıl çalıştığı ve çağrılara kimin baktığı.",
+    "title": "Masa QR'ı",
+    "hint": "Yalnızca bu şube için.",
+    "enabled": "Masa QR'ı açık",
+    "enabledHint": "Kapalı: masa QR'ı okutulunca kapalı olduğu görünür.",
+    "hallOnly": "Yalnızca salon ekranı",
+    "hallOnlyHint": "Misafirlere yalnızca salon ekranından hizmet verilir, telefonlarından değil.",
+    "phone": "Telefon numarası iste",
+    "phoneHint": "Misafirler siparişle birlikte numara bırakabilir.",
+    "mode": "Masadan siparişler",
+    "modes": {
+      "assisted": "Önce garson onaylar",
+      "assistedHint": "Sipariş garsona ulaşır, o kontrol edip mutfağa gönderir.",
+      "direct": "Doğrudan mutfağa",
+      "directHint": "Sipariş, seçtiğiniz personelin adıyla hemen mutfağa gider."
+    },
+    "directUser": "Siparişleri şu adla gönder",
+    "directUserHint": "Bu şubede siparişleri değiştirme yetkisi olan bir personel.",
+    "chooseUser": "Personel seçin",
+    "escalation": "Şu süre sonra kırmızı olsun (dakika)",
+    "escalationHint": "Bu sürede kimsenin almadığı çağrı kırmızı olur ve yöneticiyi uyarır.",
+    "saved": "QR ayarları kaydedildi"
+  },
+  "waiters": {
+    "title": "Her bölüme kim bakar",
+    "hint": "Bir bölümden gelen çağrılar o bölümün garsonlarına gider. Kimse seçilmediyse: masanın kendi garsonu.",
+    "noSections": "Önce Masalar ve QR'dan bölüm ekleyin.",
+    "saved": "Garsonlar kaydedildi"
+  }
+}

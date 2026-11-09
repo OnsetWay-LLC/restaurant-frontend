@@ -1,0 +1,130 @@
+{
+  "common": {
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "actions": "Aktionen",
+    "branch": "Filiale",
+    "notConnected": "Noch nicht verbunden"
+  },
+  "errors": {
+    "code": "Bis zu 20 Buchstaben, Zahlen, Leerzeichen, Punkte oder Bindestriche.",
+    "seats": "Geben Sie 1 bis 100 Plätze ein.",
+    "section": "Wählen Sie einen Bereich.",
+    "directUser": "Wählen Sie, unter wessen Namen die Bestellungen gesendet werden.",
+    "minutes": "Geben Sie ganze Minuten von 1 bis 120 ein."
+  },
+  "tables": {
+    "title": "Tische und QR",
+    "description": "Bereiche und Tische der Filiale, mit einem QR auf jedem Tisch. Gäste scannen ihn, um den Kellner zu rufen oder aus der Speisekarte zu bestellen.",
+    "empty": "Noch keine Tische",
+    "emptyHint": "Fügen Sie einen Bereich hinzu (z. B. Saal oder Terrasse), dann seine Tische.",
+    "add": "Tisch hinzufügen",
+    "edit": "Tisch {{code}} bearbeiten",
+    "code": "Tisch",
+    "codeHint": "Das, was auf dem Tisch steht, z. B. T1.",
+    "seats": "Plätze",
+    "status": "Jetzt",
+    "active": "In Betrieb",
+    "inactive": "Nicht in Betrieb",
+    "none": "In diesem Bereich gibt es noch keine Tische.",
+    "order": "Bestellung {{no}}",
+    "saved": "Tisch gespeichert",
+    "statuses": {
+      "available": "Frei",
+      "occupied": "Besetzt",
+      "cleaning": "Wird gereinigt",
+      "blocked": "Geschlossen"
+    }
+  },
+  "sections": {
+    "add": "Bereich hinzufügen",
+    "edit": "Bereich bearbeiten",
+    "editNamed": "{{name}} bearbeiten",
+    "name": "Bereich",
+    "active": "In Betrieb",
+    "inactiveName": "{{name}} (nicht in Betrieb)",
+    "saved": "Bereich gespeichert"
+  },
+  "qr": {
+    "column": "QR",
+    "states": {
+      "none": "Noch keiner",
+      "on": "Aktiv",
+      "off": "Aus"
+    },
+    "title": "QR von Tisch {{code}}",
+    "hint": "Drucken Sie ihn aus und kleben Sie ihn auf den Tisch. Gäste brauchen kein Konto.",
+    "alt": "QR-Code von Tisch {{code}}",
+    "open": "QR von Tisch {{code}}",
+    "none": "Dieser Tisch hat noch keinen QR.",
+    "create": "QR erstellen",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "off": "Dieser gedruckte QR ist ausgeschaltet. Beim Scannen passiert nichts.",
+    "turnOff": "Gedruckten QR ausschalten",
+    "turnOn": "Gedruckten QR einschalten",
+    "regenerate": "Neuen QR erstellen",
+    "regenerateTitle": "Neuen QR für Tisch {{code}} erstellen?",
+    "regenerateHint": "Der gedruckte funktioniert sofort nicht mehr. Drucken Sie den neuen aus und ersetzen Sie ihn.",
+    "generateAll_one": "QR für {{count}} Tisch erstellen",
+    "generateAll_other": "QR für {{count}} Tische erstellen",
+    "generated": "QR-Codes erstellt",
+    "print": "Tisch-QR-Codes drucken",
+    "done": {
+      "create": "QR erstellt",
+      "regenerate": "Neuer QR erstellt. Drucken Sie ihn aus und ersetzen Sie den alten.",
+      "unbind": "Gedruckter QR ausgeschaltet",
+      "bind": "Gedruckter QR eingeschaltet"
+    }
+  },
+  "print": {
+    "scan": "Scannen, um zu bestellen oder den Kellner zu rufen",
+    "scanMenu": "Scannen, um unsere Speisekarte zu sehen"
+  },
+  "public": {
+    "title": "Öffentlicher QR und Kiosk",
+    "description": "Ein QR für alle Orte außerhalb der Tische und der Link für einen Touchscreen-Kiosk.",
+    "menuTitle": "QR nur für die Speisekarte",
+    "menuHint": "Für Tür, Schaufenster, Flyer oder soziale Medien. Er öffnet die Speisekarte zum Lesen; ohne Bestellen und ohne Kellnerruf.",
+    "printPoster": "Plakat drucken",
+    "open": "Öffnen",
+    "kioskTitle": "Kiosk-Bildschirm",
+    "kioskHint": "Ein Touchscreen im Restaurant: Gäste sehen Ihr Logo, tippen zum Starten, bestellen und bezahlen.",
+    "kioskStep1": "Öffnen Sie diesen Link im Browser des Kiosks im Vollbildmodus.",
+    "kioskStep2": "Er zeigt Ihr Logo und „Bestellung starten“ im Design Ihrer Speisekarte.",
+    "kioskStep3": "Er kehrt zum Startbildschirm zurück, wenn eine Minute lang niemand tippt."
+  },
+  "settings": {
+    "pageTitle": "Einstellungen für QR-Bestellung",
+    "pageDescription": "Wie der Tisch-QR in jeder Filiale funktioniert und wer Rufe beantwortet.",
+    "title": "Tisch-QR",
+    "hint": "Nur für diese Filiale.",
+    "enabled": "Tisch-QR an",
+    "enabledHint": "Aus: Beim Scannen eines Tisch-QR wird angezeigt, dass er aus ist.",
+    "hallOnly": "Nur Saalbildschirm",
+    "hallOnlyHint": "Gäste werden nur über den Saalbildschirm bedient, nicht über ihr Handy.",
+    "phone": "Nach Telefonnummer fragen",
+    "phoneHint": "Gäste können mit ihrer Bestellung eine Nummer hinterlassen.",
+    "mode": "Bestellungen vom Tisch",
+    "modes": {
+      "assisted": "Der Kellner bestätigt zuerst",
+      "assistedHint": "Die Bestellung geht an den Kellner, der sie prüft und an die Küche sendet.",
+      "direct": "Direkt an die Küche",
+      "directHint": "Die Bestellung geht sofort an die Küche, unter dem Namen der ausgewählten Person."
+    },
+    "directUser": "Bestellungen senden als",
+    "directUserHint": "Ein Mitarbeiter, der in dieser Filiale Bestellungen ändern darf.",
+    "chooseUser": "Mitarbeiter wählen",
+    "escalation": "Rot nach (Minuten)",
+    "escalationHint": "Ein Ruf, den in dieser Zeit niemand annimmt, wird rot und alarmiert den Manager.",
+    "saved": "QR-Einstellungen gespeichert"
+  },
+  "waiters": {
+    "title": "Wer jeden Bereich bedient",
+    "hint": "Rufe aus einem Bereich gehen an dessen Kellner. Niemand gewählt: der Kellner des Tisches.",
+    "noSections": "Fügen Sie zuerst unter Tische und QR Bereiche hinzu.",
+    "saved": "Kellner gespeichert"
+  }
+}

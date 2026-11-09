@@ -214,12 +214,27 @@ export interface OrderRequest {
   table: string;
   name: string;
   payment: "counter" | "card";
+  note: string;
   cart: CartState;
 }
+
+/*
+ * Who is ordering decides what checkout asks:
+ * - full: the owner's preview (everything).
+ * - table: a guest at a known table (the QR on
+ *   it): only a note; the waiter takes payment.
+ * - kiosk: eat here or take away, a name, and
+ *   the payments the kiosk takes.
+ */
+export type CheckoutMode =
+  | { kind: "full" }
+  | { kind: "table"; table: string }
+  | { kind: "kiosk"; payments: readonly OrderRequest["payment"][] };
 
 export interface CheckoutSheetProps {
   open: boolean;
   cart: CartState;
+  mode?: CheckoutMode;
   onClose: () => void;
   onBack: () => void;
   onPlace: (order: OrderRequest) => Promise<PlacedOrder>;
@@ -240,28 +255,37 @@ function Choice({ on, icon, label, onClick }: { on: boolean; icon: React.ReactNo
   );
 }
 
-export function CheckoutSheet({ open, cart, onClose, onBack, onPlace, onDone }: CheckoutSheetProps) {
+export function CheckoutSheet({ open, cart, mode = { kind: "full" }, onClose, onBack, onPlace, onDone }: CheckoutSheetProps) {
   const { t, price } = useDigital();
+  const payments: readonly OrderRequest["payment"][] = mode.kind === "kiosk" ? mode.payments : ["counter", "card"];
   const [orderType, setOrderType] = useState<OrderRequest["orderType"]>("dine_in");
   const [table, setTable] = useState("");
   const [name, setName] = useState("");
-  const [payment, setPayment] = useState<OrderRequest["payment"]>("counter");
+  const [note, setNote] = useState("");
+  const [payment, setPayment] = useState<OrderRequest["payment"]>(payments[0] ?? "counter");
   const [busy, setBusy] = useState(false);
   const [placed, setPlaced] = useState<PlacedOrder | null>(null);
   const [tableError, setTableError] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
   const { subtotal } = cartTotals(cart);
+  const atTable = mode.kind === "table";
+  const asksTable = mode.kind === "full" && orderType === "dine_in";
 
   const place = async () => {
-    if (orderType === "dine_in" && !table.trim()) {
+    if (asksTable && !table.trim()) {
       setTableError(true);
 
       return;
     }
 
     setBusy(true);
+    setFailure(null);
 
     try {
-      setPlaced(await onPlace({ orderType, table: table.trim(), name: name.trim(), payment, cart }));
+      setPlaced(await onPlace({ orderType: atTable ? "dine_in" : orderType, table: mode.kind === "table" ? mode.table : table.trim(), name: name.trim(), payment, note: note.trim(), cart }));
+    } catch (error) {
+      // The caller may throw a message ready for the guest.
+      setFailure(error instanceof Error && error.message ? error.message : t("checkout.failed"));
     } finally {
       setBusy(false);
     }
@@ -271,6 +295,8 @@ export function CheckoutSheet({ open, cart, onClose, onBack, onPlace, onDone }: 
     setPlaced(null);
     setTable("");
     setName("");
+    setNote("");
+    setFailure(null);
     onDone();
   };
 
@@ -286,14 +312,16 @@ export function CheckoutSheet({ open, cart, onClose, onBack, onPlace, onDone }: 
             <path className="mr-draw" pathLength={1} d="M31 52l13 13 26-29" fill="none" stroke="var(--mr-primary)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: "650ms" }} />
           </svg>
           <h2 className="mr-rise mt-5 text-3xl font-bold" style={{ fontFamily: "var(--mr-font-heading)", animationDelay: "500ms" }}>
-            {t("success.title")}
+            {t(atTable ? "success.tableTitle" : "success.title")}
           </h2>
           <p className="mr-rise mt-1 text-(--mr-muted)" style={{ animationDelay: "650ms" }}>
-            {t("success.body")}
+            {t(atTable ? "success.tableBody" : "success.body")}
           </p>
-          <p className="mr-rise mt-4 rounded-full bg-(--mr-primary-soft) px-4 py-1.5 font-bold text-(--mr-primary-text)" style={{ animationDelay: "800ms" }}>
-            {t("success.number", { number: placed.number })}
-          </p>
+          {placed.number && (
+            <p className={`mr-rise mt-4 rounded-full bg-(--mr-primary-soft) px-4 py-1.5 font-bold text-(--mr-primary-text) ${mode.kind === "kiosk" ? "text-4xl" : ""}`} style={{ animationDelay: "800ms" }}>
+              {t("success.number", { number: placed.number })}
+            </p>
+          )}
           <button type="button" onClick={finish} className="mt-8 h-12 rounded-full bg-(--mr-primary) px-8 font-bold text-(--mr-on-primary) shadow-md">
             {t("success.again")}
           </button>
@@ -310,6 +338,14 @@ export function CheckoutSheet({ open, cart, onClose, onBack, onPlace, onDone }: 
           </div>
 
           <div className="flex-1 space-y-6 px-5 py-4">
+            {mode.kind === "table" && (
+              <p className="flex items-center gap-2 rounded-2xl bg-(--mr-primary-soft) p-4 font-bold text-(--mr-primary-text)">
+                <UtensilsCrossed className="size-5" aria-hidden="true" />
+                {t("checkout.atTable", { table: mode.table })}
+              </p>
+            )}
+
+            {!atTable && (
             <div className="space-y-2">
               <p className="font-bold">{t("checkout.orderType")}</p>
               <div className="flex gap-2">
@@ -317,8 +353,9 @@ export function CheckoutSheet({ open, cart, onClose, onBack, onPlace, onDone }: 
                 <Choice on={orderType === "takeaway"} icon={<ShoppingBag className="size-5" aria-hidden="true" />} label={t("checkout.takeaway")} onClick={() => setOrderType("takeaway")} />
               </div>
             </div>
+            )}
 
-            {orderType === "dine_in" && (
+            {asksTable && (
               <label className="block space-y-1.5">
                 <span className="font-bold">{t("checkout.table")}</span>
                 <input
@@ -335,18 +372,37 @@ export function CheckoutSheet({ open, cart, onClose, onBack, onPlace, onDone }: 
               </label>
             )}
 
-            <label className="block space-y-1.5">
-              <span className="font-bold">{t("checkout.name")}</span>
-              <input value={name} onChange={(event) => setName(event.target.value)} autoComplete="given-name" className={field} />
-            </label>
+            {!atTable && (
+              <label className="block space-y-1.5">
+                <span className="font-bold">{t("checkout.name")}</span>
+                <input value={name} onChange={(event) => setName(event.target.value)} autoComplete="given-name" className={field} />
+              </label>
+            )}
 
-            <div className="space-y-2">
-              <p className="font-bold">{t("checkout.payment")}</p>
-              <div className="flex gap-2">
-                <Choice on={payment === "counter"} icon={<Banknote className="size-5" aria-hidden="true" />} label={t("checkout.payCounter")} onClick={() => setPayment("counter")} />
-                <Choice on={payment === "card"} icon={<CreditCard className="size-5" aria-hidden="true" />} label={t("checkout.payCard")} onClick={() => setPayment("card")} />
+            {atTable && (
+              <label className="block space-y-1.5">
+                <span className="font-bold">{t("checkout.note")}</span>
+                <textarea value={note} maxLength={300} rows={3} onChange={(event) => setNote(event.target.value)} className={`${field} h-auto py-3`} />
+              </label>
+            )}
+
+            {atTable ? (
+              <p className="text-sm text-(--mr-muted)">{t("checkout.payWaiter")}</p>
+            ) : (
+              <div className="space-y-2">
+                <p className="font-bold">{t("checkout.payment")}</p>
+                <div className="flex gap-2">
+                  {payments.includes("counter") && <Choice on={payment === "counter"} icon={<Banknote className="size-5" aria-hidden="true" />} label={t("checkout.payCounter")} onClick={() => setPayment("counter")} />}
+                  {payments.includes("card") && <Choice on={payment === "card"} icon={<CreditCard className="size-5" aria-hidden="true" />} label={t("checkout.payCard")} onClick={() => setPayment("card")} />}
+                </div>
               </div>
-            </div>
+            )}
+
+            {failure && (
+              <p role="alert" className="rounded-2xl bg-(--mr-primary-soft) p-3 text-sm font-semibold text-(--mr-accent-text)">
+                {failure}
+              </p>
+            )}
           </div>
 
           <div className="sticky bottom-0 space-y-3 border-t border-(--mr-border) bg-(--mr-bg) p-4">
@@ -361,7 +417,7 @@ export function CheckoutSheet({ open, cart, onClose, onBack, onPlace, onDone }: 
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-(--mr-primary) font-bold text-(--mr-on-primary) shadow-md disabled:opacity-70"
             >
               {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-              {t("checkout.place", { total: price(subtotal) })}
+              {busy && mode.kind === "kiosk" && payment === "card" ? t("checkout.payingCard") : t(atTable ? "checkout.sendTable" : "checkout.place", { total: price(subtotal) })}
             </button>
           </div>
         </div>

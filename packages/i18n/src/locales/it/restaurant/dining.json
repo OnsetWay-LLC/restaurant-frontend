@@ -1,0 +1,130 @@
+{
+  "common": {
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "actions": "Azioni",
+    "branch": "Sede",
+    "notConnected": "Non ancora collegato"
+  },
+  "errors": {
+    "code": "Usa fino a 20 lettere, numeri, spazi, punti o trattini.",
+    "seats": "Inserisci da 1 a 100 posti.",
+    "section": "Scegli una sala.",
+    "directUser": "Scegli con quale utente partono gli ordini.",
+    "minutes": "Inserisci minuti interi da 1 a 120."
+  },
+  "tables": {
+    "title": "Tavoli e QR",
+    "description": "Sale e tavoli della sede, con un QR su ogni tavolo. Gli ospiti lo inquadrano per chiamare il cameriere o ordinare dal menu.",
+    "empty": "Ancora nessun tavolo",
+    "emptyHint": "Aggiungi una sala (come Salone o Terrazza), poi i suoi tavoli.",
+    "add": "Aggiungi tavolo",
+    "edit": "Modifica tavolo {{code}}",
+    "code": "Tavolo",
+    "codeHint": "Quello che è scritto sul tavolo, come T1.",
+    "seats": "Posti",
+    "status": "Ora",
+    "active": "In uso",
+    "inactive": "Non in uso",
+    "none": "Ancora nessun tavolo in questa sala.",
+    "order": "Ordine {{no}}",
+    "saved": "Tavolo salvato",
+    "statuses": {
+      "available": "Libero",
+      "occupied": "Occupato",
+      "cleaning": "In pulizia",
+      "blocked": "Chiuso"
+    }
+  },
+  "sections": {
+    "add": "Aggiungi sala",
+    "edit": "Modifica sala",
+    "editNamed": "Modifica {{name}}",
+    "name": "Sala",
+    "active": "In uso",
+    "inactiveName": "{{name}} (non in uso)",
+    "saved": "Sala salvata"
+  },
+  "qr": {
+    "column": "QR",
+    "states": {
+      "none": "Non ancora",
+      "on": "Attivo",
+      "off": "Spento"
+    },
+    "title": "QR del tavolo {{code}}",
+    "hint": "Stampalo e attaccalo sul tavolo. Gli ospiti non hanno bisogno di un account.",
+    "alt": "Codice QR del tavolo {{code}}",
+    "open": "QR del tavolo {{code}}",
+    "none": "Questo tavolo non ha ancora un QR.",
+    "create": "Crea QR",
+    "copy": "Copia link",
+    "copied": "Link copiato",
+    "off": "Questo QR stampato è disattivato. Inquadrarlo non fa nulla.",
+    "turnOff": "Disattiva QR stampato",
+    "turnOn": "Attiva QR stampato",
+    "regenerate": "Crea un nuovo QR",
+    "regenerateTitle": "Creare un nuovo QR per il tavolo {{code}}?",
+    "regenerateHint": "Quello stampato smette subito di funzionare. Stampa il nuovo e sostituiscilo.",
+    "generateAll_one": "Crea QR per {{count}} tavolo",
+    "generateAll_other": "Crea QR per {{count}} tavoli",
+    "generated": "Codici QR creati",
+    "print": "Stampa i QR dei tavoli",
+    "done": {
+      "create": "QR creato",
+      "regenerate": "Nuovo QR creato. Stampalo e sostituisci il vecchio.",
+      "unbind": "QR stampato disattivato",
+      "bind": "QR stampato attivato"
+    }
+  },
+  "print": {
+    "scan": "Inquadra per ordinare o chiamare il cameriere",
+    "scanMenu": "Inquadra per vedere il nostro menu"
+  },
+  "public": {
+    "title": "QR pubblico e chiosco",
+    "description": "Un QR per qualsiasi luogo fuori dai tavoli e il link per un chiosco con touch screen.",
+    "menuTitle": "QR solo menu",
+    "menuHint": "Per la porta, la vetrina, i volantini o i social. Apre il menu da leggere; niente ordini né chiamate al cameriere.",
+    "printPoster": "Stampa locandina",
+    "open": "Apri",
+    "kioskTitle": "Schermo del chiosco",
+    "kioskHint": "Un touch screen nel ristorante: gli ospiti vedono il tuo logo, toccano per iniziare, ordinano e pagano.",
+    "kioskStep1": "Apri questo link nel browser del chiosco, a schermo intero.",
+    "kioskStep2": "Mostra il tuo logo e «Inizia il tuo ordine» con lo stile del tuo menu.",
+    "kioskStep3": "Torna alla schermata iniziale quando nessuno lo tocca per un minuto."
+  },
+  "settings": {
+    "pageTitle": "Impostazioni ordini con QR",
+    "pageDescription": "Come funziona il QR del tavolo in ogni sede e chi risponde alle chiamate.",
+    "title": "QR del tavolo",
+    "hint": "Solo per questa sede.",
+    "enabled": "QR del tavolo attivo",
+    "enabledHint": "Spento: inquadrando un QR del tavolo appare che è spento.",
+    "hallOnly": "Solo schermo di sala",
+    "hallOnlyHint": "Gli ospiti sono serviti solo dallo schermo di sala, non dal telefono.",
+    "phone": "Chiedi un numero di telefono",
+    "phoneHint": "Gli ospiti possono lasciare un numero con l'ordine.",
+    "mode": "Ordini dal tavolo",
+    "modes": {
+      "assisted": "Prima conferma il cameriere",
+      "assistedHint": "L'ordine arriva al cameriere, che lo controlla e lo manda in cucina.",
+      "direct": "Dritto in cucina",
+      "directHint": "L'ordine va subito in cucina, a nome del dipendente che scegli."
+    },
+    "directUser": "Invia gli ordini come",
+    "directUserHint": "Un dipendente autorizzato a modificare gli ordini in questa sede.",
+    "chooseUser": "Scegli un dipendente",
+    "escalation": "Diventa rosso dopo (minuti)",
+    "escalationHint": "Una chiamata che nessuno prende in questo tempo diventa rossa e avvisa il responsabile.",
+    "saved": "Impostazioni QR salvate"
+  },
+  "waiters": {
+    "title": "Chi risponde per ogni sala",
+    "hint": "Le chiamate di una sala vanno ai suoi camerieri. Nessuno scelto: il cameriere del tavolo.",
+    "noSections": "Prima aggiungi le sale da Tavoli e QR.",
+    "saved": "Camerieri salvati"
+  }
+}

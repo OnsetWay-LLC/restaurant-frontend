@@ -1,0 +1,54 @@
+{
+  "title": "Table calls",
+  "description": "Calls and orders from the QR on the tables.",
+  "branch": "Branch",
+  "turnOnSound": "Turn on sound",
+  "soundOn": "Sound on",
+  "soundHint": "Tap \"Turn on sound\" once so the screen can ring when a table calls.",
+  "callsTitle": "Calls",
+  "noCalls": "No calls",
+  "noCallsHint": "Table calls appear here and ring.",
+  "table": "Table {{code}}",
+  "since_one": "{{count}} minute ago",
+  "since_other": "{{count}} minutes ago",
+  "pressed_one": "pressed {{count}} time",
+  "pressed_other": "pressed {{count}} times",
+  "onMyWay": "On my way",
+  "done": "Done",
+  "ordersTitle": "Orders from tables",
+  "noOrders": "No orders waiting.",
+  "sendKitchen": "Send to kitchen",
+  "addToOrder": "Add to the order",
+  "reject": "Reject",
+  "rejectReason": "Why? (3 to 200 letters)",
+  "cancel": "Cancel",
+  "status": {
+    "pending": "Waiting",
+    "acknowledged": "On the way",
+    "resolved": "Done",
+    "cancelled": "Cancelled"
+  },
+  "types": {
+    "call_waiter": "Come to the table",
+    "order_more": "Wants to order more",
+    "bill": "The bill",
+    "need_service": "Bring something",
+    "help_complaint": "Needs help",
+    "water": "Bring water",
+    "napkins": "Bring napkins",
+    "other": "Bring something"
+  },
+  "errors": {
+    "load": "We couldn't load the calls. Trying again…",
+    "action": "That didn't work. Try again."
+  },
+  "serverErrors": {
+    "QR_REQUEST_CLOSED": "This call is already closed.",
+    "QR_REQUEST_NOT_FOUND": "This call no longer exists.",
+    "QR_DRAFT_NOT_PENDING": "Someone already handled this order.",
+    "QR_DRAFT_NOT_FOUND": "This order no longer exists.",
+    "QR_NO_ORDER_ON_TABLE": "The table has no open order. Open one first.",
+    "ORDER_LOCKED": "Someone else is changing this order. Try again in a moment.",
+    "PERMISSION_DENIED": "You can't do this."
+  }
+}

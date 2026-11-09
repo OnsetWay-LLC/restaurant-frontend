@@ -84,13 +84,21 @@
     "payCard": "Cartão",
     "place": "Fazer pedido · {{total}}",
     "total": "Total",
-    "tableRequired": "Indique o número da mesa"
+    "tableRequired": "Indique o número da mesa",
+    "atTable": "Mesa {{table}}",
+    "note": "Uma nota para a cozinha (opcional)",
+    "payWaiter": "Paga ao empregado no final.",
+    "sendTable": "Enviar pedido · {{total}}",
+    "payingCard": "Siga as instruções do terminal de cartões…",
+    "failed": "Não conseguimos enviar o seu pedido. Tente novamente."
   },
   "success": {
     "title": "Pedido enviado!",
     "body": "Estamos a prepará-lo.",
     "number": "Pedido {{number}}",
-    "again": "Voltar ao menu"
+    "again": "Voltar ao menu",
+    "tableTitle": "Pedido enviado ao empregado",
+    "tableBody": "Ele vai confirmá-lo e enviá-lo para a cozinha."
   },
   "preview": {
     "banner": "Pré-visualização — os pedidos não são enviados"
@@ -126,5 +134,67 @@
     "stage": "{{name}} a ser montado",
     "hint": "Escolha os ingredientes e veja-os a juntar-se",
     "oven": "No forno…"
+  },
+  "guest": {
+    "table": "Mesa {{code}}",
+    "welcome": "Como podemos ajudar?",
+    "callWaiter": "Chamar o empregado",
+    "callWaiterHint": "Avisamo-lo já",
+    "orderMenu": "Pedir pelo menu",
+    "orderMenuHint": "Escolha os pratos e envie",
+    "browseMenu": "Ver o menu",
+    "browseMenuHint": "Poderá pedir quando o empregado abrir a sua mesa",
+    "callTitle": "Do que precisa?",
+    "justCome": "Que venha cá",
+    "justComeHint": "O empregado vai à sua mesa",
+    "bring": "Trazer algo",
+    "bringHint": "Água, guardanapos ou outra coisa",
+    "bill": "A conta, por favor",
+    "bringTitle": "O que deve trazer?",
+    "whatToBring": "O que deve trazer?",
+    "noteOptional": "Quer acrescentar algo? (opcional)",
+    "send": "Enviar",
+    "sentTitle": "O empregado está a caminho",
+    "reminded": "Lembrámos o empregado",
+    "sentBody": "Verá aqui quando ele tiver visto.",
+    "done": "Concluído",
+    "waiting": "Enviado, a aguardar o empregado",
+    "onTheWay": "O empregado viu e está a caminho",
+    "cancel": "Cancelar",
+    "back": "Voltar",
+    "cantOpen": "Não conseguimos abrir isto",
+    "retry": "Tentar novamente",
+    "requests": {
+      "call_waiter": "Chamada ao empregado",
+      "order_more": "Pedir mais",
+      "bill": "A conta",
+      "need_service": "Algo para trazer",
+      "help_complaint": "Ajuda",
+      "water": "Água",
+      "napkins": "Guardanapos",
+      "other": "Outra coisa"
+    }
+  },
+  "guestErrors": {
+    "general": "Algo correu mal. Tente novamente ou pergunte ao pessoal.",
+    "QR_TABLE_NOT_FOUND": "Este código não está ligado a nenhuma mesa. Pergunte ao pessoal.",
+    "QR_DISABLED": "Pedir a partir da mesa está desligado neste momento. Pergunte ao empregado.",
+    "QR_TABLE_NOT_OCCUPIED": "O empregado tem de abrir primeiro a sua mesa. Pergunte-lhe.",
+    "QR_RATE_LIMITED": "Demasiados toques. Aguarde um momento e tente novamente.",
+    "QR_SESSION_EXPIRED": "Esta visita terminou. Leia novamente o código na mesa.",
+    "QR_DRAFT_EMPTY": "O seu pedido está vazio.",
+    "QR_DRAFT_FULL": "O seu pedido é demasiado grande. Envie primeiro uma parte.",
+    "QR_TOO_MANY_PENDING": "Tem pedidos em espera. Aguarde primeiro o empregado.",
+    "QR_ITEM_OPEN_PRICE": "Este prato só pode ser pedido ao empregado.",
+    "QR_ITEM_NOT_FOUND": "Um prato já não está disponível. Remova-o e tente novamente.",
+    "POS_ITEM_UNAVAILABLE": "Um prato não está disponível neste momento. Remova-o e tente novamente.",
+    "POS_ITEM_NOT_SOLD": "Um prato não é vendido aqui. Remova-o e tente novamente.",
+    "POS_ITEM_NO_PRICE": "Um prato ainda não tem preço aqui. Pergunte ao empregado."
+  },
+  "kiosk": {
+    "orderHere": "Peça aqui",
+    "start": "Comece o seu pedido",
+    "payDeclined": "O pagamento com cartão não foi concluído. Tente novamente ou escolha outra forma de pagamento.",
+    "payTimeout": "O terminal de cartões não respondeu. Tente novamente."
   }
 }

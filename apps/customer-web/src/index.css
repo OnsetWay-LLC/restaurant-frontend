@@ -1,2 +1,11 @@
 @import "tailwindcss";
 @import "@onsetway/design-tokens/theme.css";
+
+@source "../../../packages/menu-renderer/src";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}

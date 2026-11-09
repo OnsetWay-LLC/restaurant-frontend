@@ -68,6 +68,7 @@ import {
 } from "./CartFlow";
 
 import type {
+  CheckoutMode,
   JustAdded,
   OrderRequest,
   PlacedOrder,
@@ -169,6 +170,12 @@ export interface DigitalMenuProps {
    */
   entranceKey?: number;
   onPlaceOrder?: (order: OrderRequest) => Promise<PlacedOrder>;
+
+  /*
+   * What checkout asks (table QR, kiosk, or
+   * everything for the owner's preview).
+   */
+  checkout?: CheckoutMode;
   className?: string;
 }
 
@@ -187,6 +194,7 @@ export function DigitalMenu({
   introKey = 0,
   entranceKey = 0,
   onPlaceOrder = pretendOrder,
+  checkout,
   className = "",
 }: DigitalMenuProps) {
   const branding = useMemo(() => ({ ...given, contact: contactFor(given.contact, "digital") }), [given]);
@@ -576,6 +584,7 @@ export function DigitalMenu({
           cart={cart}
           onClose={() => setPanel("none")}
           onBack={() => setPanel("cart")}
+          mode={checkout}
           onPlace={onPlaceOrder}
           onDone={() => {
             dispatch({ type: "clear" });

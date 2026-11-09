@@ -1,0 +1,54 @@
+{
+  "title": "Chamadas das mesas",
+  "description": "Chamadas e pedidos do QR das mesas.",
+  "branch": "Filial",
+  "turnOnSound": "Ligar som",
+  "soundOn": "Som ligado",
+  "soundHint": "Toque em «Ligar som» uma vez para o ecrã tocar quando uma mesa chamar.",
+  "callsTitle": "Chamadas",
+  "noCalls": "Sem chamadas",
+  "noCallsHint": "As chamadas das mesas aparecem aqui e tocam.",
+  "table": "Mesa {{code}}",
+  "since_one": "há {{count}} minuto",
+  "since_other": "há {{count}} minutos",
+  "pressed_one": "premido {{count}} vez",
+  "pressed_other": "premido {{count}} vezes",
+  "onMyWay": "A caminho",
+  "done": "Feito",
+  "ordersTitle": "Pedidos das mesas",
+  "noOrders": "Sem pedidos em espera.",
+  "sendKitchen": "Enviar para a cozinha",
+  "addToOrder": "Juntar ao pedido",
+  "reject": "Rejeitar",
+  "rejectReason": "Porquê? (3 a 200 letras)",
+  "cancel": "Cancelar",
+  "status": {
+    "pending": "Em espera",
+    "acknowledged": "A caminho",
+    "resolved": "Feito",
+    "cancelled": "Cancelada"
+  },
+  "types": {
+    "call_waiter": "Ir à mesa",
+    "order_more": "Quer pedir mais",
+    "bill": "A conta",
+    "need_service": "Trazer algo",
+    "help_complaint": "Precisa de ajuda",
+    "water": "Trazer água",
+    "napkins": "Trazer guardanapos",
+    "other": "Trazer algo"
+  },
+  "errors": {
+    "load": "Não conseguimos carregar as chamadas. A tentar novamente…",
+    "action": "Não funcionou. Tente novamente."
+  },
+  "serverErrors": {
+    "QR_REQUEST_CLOSED": "Esta chamada já está fechada.",
+    "QR_REQUEST_NOT_FOUND": "Esta chamada já não existe.",
+    "QR_DRAFT_NOT_PENDING": "Alguém já tratou deste pedido.",
+    "QR_DRAFT_NOT_FOUND": "Este pedido já não existe.",
+    "QR_NO_ORDER_ON_TABLE": "A mesa não tem pedido aberto. Abra um primeiro.",
+    "ORDER_LOCKED": "Outra pessoa está a alterar este pedido. Tente daqui a pouco.",
+    "PERMISSION_DENIED": "Não pode fazer isto."
+  }
+}

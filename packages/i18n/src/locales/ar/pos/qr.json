@@ -1,0 +1,62 @@
+{
+  "title": "نداءات الطاولات",
+  "description": "النداءات والطلبات من QR الطاولات.",
+  "branch": "الفرع",
+  "turnOnSound": "تشغيل الصوت",
+  "soundOn": "الصوت يعمل",
+  "soundHint": "اضغط «تشغيل الصوت» مرة واحدة لترنّ الشاشة عندما تنادي طاولة.",
+  "callsTitle": "النداءات",
+  "noCalls": "لا توجد نداءات",
+  "noCallsHint": "تظهر نداءات الطاولات هنا وترنّ.",
+  "table": "الطاولة {{code}}",
+  "since_zero": "الآن",
+  "since_one": "قبل دقيقة",
+  "since_two": "قبل دقيقتين",
+  "since_few": "قبل {{count}} دقائق",
+  "since_many": "قبل {{count}} دقيقة",
+  "since_other": "قبل {{count}} دقيقة",
+  "pressed_zero": "لم يُضغط",
+  "pressed_one": "ضُغط مرة واحدة",
+  "pressed_two": "ضُغط مرتين",
+  "pressed_few": "ضُغط {{count}} مرات",
+  "pressed_many": "ضُغط {{count}} مرة",
+  "pressed_other": "ضُغط {{count}} مرة",
+  "onMyWay": "أنا قادم",
+  "done": "تم",
+  "ordersTitle": "طلبات من الطاولات",
+  "noOrders": "لا توجد طلبات بالانتظار.",
+  "sendKitchen": "إرسال للمطبخ",
+  "addToOrder": "إضافة للطلب",
+  "reject": "رفض",
+  "rejectReason": "السبب؟ (من 3 إلى 200 حرف)",
+  "cancel": "إلغاء",
+  "status": {
+    "pending": "بالانتظار",
+    "acknowledged": "في الطريق",
+    "resolved": "تم",
+    "cancelled": "أُلغي"
+  },
+  "types": {
+    "call_waiter": "تعال إلى الطاولة",
+    "order_more": "يريد طلب المزيد",
+    "bill": "الفاتورة",
+    "need_service": "أحضر شيئًا",
+    "help_complaint": "يحتاج مساعدة",
+    "water": "أحضر ماء",
+    "napkins": "أحضر مناديل",
+    "other": "أحضر شيئًا"
+  },
+  "errors": {
+    "load": "لم نستطع تحميل النداءات. نحاول مرة أخرى…",
+    "action": "لم ينجح ذلك. حاول مرة أخرى."
+  },
+  "serverErrors": {
+    "QR_REQUEST_CLOSED": "هذا النداء مغلق مسبقًا.",
+    "QR_REQUEST_NOT_FOUND": "هذا النداء لم يعد موجودًا.",
+    "QR_DRAFT_NOT_PENDING": "تعامل أحد مع هذا الطلب مسبقًا.",
+    "QR_DRAFT_NOT_FOUND": "هذا الطلب لم يعد موجودًا.",
+    "QR_NO_ORDER_ON_TABLE": "لا يوجد طلب مفتوح على الطاولة. افتح طلبًا أولًا.",
+    "ORDER_LOCKED": "شخص آخر يعدّل هذا الطلب. حاول بعد لحظة.",
+    "PERMISSION_DENIED": "لا يمكنك فعل ذلك."
+  }
+}

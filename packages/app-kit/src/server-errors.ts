@@ -70,6 +70,18 @@ export interface MappedServerError<TField extends string> {
  * errors.server (anything else → GENERIC).
  */
 export const KNOWN_SERVER_CODES = new Set([
+  // Tables and QR
+  "TBL_SECTION_EXISTS",
+  "TBL_TABLE_EXISTS",
+  "TBL_SECTION_NOT_FOUND",
+  "TBL_TABLE_NOT_FOUND",
+  "TBL_SECTION_OTHER_BRANCH",
+  "TBL_TABLE_HAS_ORDER",
+  "QR_TOKEN_NOT_FOUND",
+  "QR_DIRECT_NOT_CONFIGURED",
+  "QR_DIRECT_USER_INVALID",
+  "QR_PAGER_DATES_INVALID",
+  "QR_WAITER_INVALID",
   // Menu items
   "OPEN_PRICE_LIMITS_REQUIRED",
   "INVALID_PRICE_RANGE",
@@ -101,6 +113,59 @@ export const KNOWN_SERVER_CODES = new Set([
   "PRIMARY_NAME_REQUIRED",
   "INVALID_TRANSLATION",
   "IMAGE_REQUIRED",
+  "PRICE_NOT_FOUND",
+  "OPEN_PRICE_ITEM",
+  "ITEM_NOT_IN_BRANCH",
+  "UNKNOWN_TAX_GROUP",
+  "INVALID_AUTO_RESET",
+  "RECORD_NOT_FOUND",
+  "ITEM_ALREADY_86D",
+  "ALREADY_ENDED",
+  "OVERRIDE_NOT_FOUND",
+  // Recipes RCP v1.4 + v1.5
+  "SETTINGS_FIELD_NOT_ALLOWED",
+  "INVALID_THRESHOLD_ORDER",
+  "RECIPE_IN_USE",
+  "RECIPE_NOT_FOUND",
+  "VERSION_NOT_FOUND",
+  "INGREDIENT_LINE_NOT_FOUND",
+  "DUPLICATE_ACTIVE_RECIPE",
+  "MENU_ITEM_REQUIRED",
+  "OUTPUT_ITEM_REQUIRED",
+  "OUTPUT_ITEM_NOT_FOUND",
+  "INGREDIENT_NOT_FOUND",
+  "YIELD_IO_INCOMPLETE",
+  "PORTION_INCOMPLETE",
+  "SUB_RECIPE_NOT_ACTIVE",
+  "CIRCULAR_RECIPE_REFERENCE",
+  "MAX_SUB_RECIPE_DEPTH_EXCEEDED",
+  "VERSION_IMMUTABLE",
+  "OPEN_VERSION_EXISTS",
+  "NO_APPROVED_VERSION",
+  "ONLY_VERSION",
+  "RECIPE_ARCHIVED",
+  "RECIPE_SCOPE_DENIED",
+  "RECIPE_EMPTY",
+  "YIELD_DATA_REQUIRED",
+  "NOT_RECIPE_APPROVER",
+  "VERSION_NOT_PENDING",
+  "NOT_HEAD_OFFICE_RECIPE",
+  "DUPLICATE_INGREDIENT_LINE",
+  "SUBSTITUTE_NOT_FOUND",
+  "INVALID_SUBSTITUTE_SELF_REFERENCE",
+  "NOT_A_RECIPE_INGREDIENT",
+  "DUPLICATE_SUBSTITUTE",
+  "SUBSTITUTE_NOT_PENDING",
+  "PRODUCTION_NOT_FOUND",
+  "NOT_PREP_RECIPE",
+  "RECIPE_NOT_ACTIVE",
+  "RECIPE_BRANCH_MISMATCH",
+  "OUTPUT_QTY_TOO_SMALL",
+  "VERSION_SUPERSEDED",
+  "NOT_MENU_RECIPE",
+  "NOT_BRANCH_COPY",
+  "OUTPUT_ALREADY_CONSUMED",
+  "PRODUCTION_ALREADY_REVERSED",
   // Purchasing PUR v1.1
   "ALERT_ALREADY_REQUESTED",
   "BRANCH_MISMATCH",
@@ -1078,6 +1143,25 @@ export function mapServerError<TField extends string>(
    * Stock contract §4.5: how much there is,
    * in the item's base unit.
    */
+  /*
+   * Recipes (RCP §3–§4): name the recipes in a
+   * loop, the depth limit, and who uses a prep
+   * recipe.
+   */
+  if (code === "CIRCULAR_RECIPE_REFERENCE") {
+    return { alert: { messageKey: "server.CIRCULAR_RECIPE_REFERENCE", values: { path: (stringList(apiError.data.path) ?? []).join(" › ") } } };
+  }
+
+  if (code === "MAX_SUB_RECIPE_DEPTH_EXCEEDED") {
+    return { alert: { messageKey: "server.MAX_SUB_RECIPE_DEPTH_EXCEEDED", values: { max: String(apiError.data.max_levels ?? 5) } } };
+  }
+
+  if (code === "RECIPE_IN_USE") {
+    const usedBy = Array.isArray(apiError.data.used_by) ? (apiError.data.used_by as { name?: unknown }[]).map((row) => String(row.name ?? "")).filter(Boolean) : [];
+
+    return { alert: { messageKey: "server.RECIPE_IN_USE", values: { names: usedBy.join("، ") } } };
+  }
+
   /*
    * Transfers (§4.5) send `shortages` instead
    * of one quantity: a plain message then.

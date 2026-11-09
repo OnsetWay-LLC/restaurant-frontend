@@ -84,13 +84,21 @@
     "payCard": "Carta",
     "place": "Ordina · {{total}}",
     "total": "Totale",
-    "tableRequired": "Inserisci il numero del tavolo"
+    "tableRequired": "Inserisci il numero del tavolo",
+    "atTable": "Tavolo {{table}}",
+    "note": "Una nota per la cucina (facoltativa)",
+    "payWaiter": "Paghi il cameriere alla fine.",
+    "sendTable": "Invia ordine · {{total}}",
+    "payingCard": "Segui le istruzioni sul lettore di carte…",
+    "failed": "Non siamo riusciti a inviare l'ordine. Riprova."
   },
   "success": {
     "title": "Ordine inviato!",
     "body": "Lo stiamo preparando.",
     "number": "Ordine {{number}}",
-    "again": "Torna al menu"
+    "again": "Torna al menu",
+    "tableTitle": "Ordine inviato al cameriere",
+    "tableBody": "Lo confermerà e lo manderà in cucina."
   },
   "preview": {
     "banner": "Anteprima: gli ordini non vengono inviati"
@@ -126,5 +134,67 @@
     "stage": "{{name}} in preparazione",
     "hint": "Scegli gli ingredienti e guardali aggiungersi",
     "oven": "In forno…"
+  },
+  "guest": {
+    "table": "Tavolo {{code}}",
+    "welcome": "Come possiamo aiutarti?",
+    "callWaiter": "Chiama il cameriere",
+    "callWaiterHint": "Lo avvisiamo subito",
+    "orderMenu": "Ordina dal menu",
+    "orderMenuHint": "Scegli i piatti e inviali",
+    "browseMenu": "Vedi il menu",
+    "browseMenuHint": "Potrai ordinare quando il cameriere aprirà il tuo tavolo",
+    "callTitle": "Di cosa hai bisogno?",
+    "justCome": "Basta che passi",
+    "justComeHint": "Il cameriere viene al tuo tavolo",
+    "bring": "Porta qualcosa",
+    "bringHint": "Acqua, tovaglioli o altro",
+    "bill": "Il conto, per favore",
+    "bringTitle": "Cosa deve portare?",
+    "whatToBring": "Cosa deve portare?",
+    "noteOptional": "Vuoi aggiungere qualcosa? (facoltativo)",
+    "send": "Invia",
+    "sentTitle": "Il cameriere sta arrivando",
+    "reminded": "Abbiamo sollecitato il cameriere",
+    "sentBody": "Qui vedrai quando l'avrà visto.",
+    "done": "Fatto",
+    "waiting": "Inviato, in attesa del cameriere",
+    "onTheWay": "Il cameriere ha visto e sta arrivando",
+    "cancel": "Annulla",
+    "back": "Indietro",
+    "cantOpen": "Non riusciamo ad aprirlo",
+    "retry": "Riprova",
+    "requests": {
+      "call_waiter": "Chiamata al cameriere",
+      "order_more": "Ordina ancora",
+      "bill": "Il conto",
+      "need_service": "Qualcosa da portare",
+      "help_complaint": "Aiuto",
+      "water": "Acqua",
+      "napkins": "Tovaglioli",
+      "other": "Altro"
+    }
+  },
+  "guestErrors": {
+    "general": "Qualcosa è andato storto. Riprova o chiedi al personale.",
+    "QR_TABLE_NOT_FOUND": "Questo codice non è collegato a un tavolo. Chiedi al personale.",
+    "QR_DISABLED": "L'ordine dal tavolo al momento è spento. Chiedi al cameriere.",
+    "QR_TABLE_NOT_OCCUPIED": "Il cameriere deve prima aprire il tuo tavolo. Chiedi a lui.",
+    "QR_RATE_LIMITED": "Troppi tocchi. Aspetta un attimo e riprova.",
+    "QR_SESSION_EXPIRED": "Questa visita è finita. Inquadra di nuovo il codice sul tavolo.",
+    "QR_DRAFT_EMPTY": "Il tuo ordine è vuoto.",
+    "QR_DRAFT_FULL": "Il tuo ordine è troppo grande. Invia prima una parte.",
+    "QR_TOO_MANY_PENDING": "Hai ordini in attesa. Aspetta prima il cameriere.",
+    "QR_ITEM_OPEN_PRICE": "Questo piatto si può ordinare solo dal cameriere.",
+    "QR_ITEM_NOT_FOUND": "Un piatto non è più disponibile. Toglilo e riprova.",
+    "POS_ITEM_UNAVAILABLE": "Un piatto al momento non è disponibile. Toglilo e riprova.",
+    "POS_ITEM_NOT_SOLD": "Un piatto non è in vendita qui. Toglilo e riprova.",
+    "POS_ITEM_NO_PRICE": "Un piatto qui non ha ancora un prezzo. Chiedi al cameriere."
+  },
+  "kiosk": {
+    "orderHere": "Ordina qui",
+    "start": "Inizia il tuo ordine",
+    "payDeclined": "Il pagamento con carta non è andato a buon fine. Riprova o scegli un altro metodo di pagamento.",
+    "payTimeout": "Il lettore di carte non ha risposto. Riprova."
   }
 }

@@ -30,7 +30,9 @@
       "attendance": "الحضور",
       "tax": "الضريبة",
       "delivery": "التوصيل",
-      "menu": "إدارة المينو"
+      "menu": "إدارة المينو",
+      "kitchen": "المطبخ والوصفات",
+      "dining": "الصالة والطلب الذاتي"
     },
     "roleDetail": "الدور",
     "warehouseDetail": "المستودع",
@@ -154,7 +156,18 @@
     "menuCategories": "التصنيفات",
     "menuModifiers": "مجموعات الإضافات",
     "menuItems": "الأصناف",
-    "menuItemNew": "إضافة صنف"
+    "menuItemNew": "إضافة صنف",
+    "menuItem": "الصنف",
+    "menuSuspended": "الأصناف الموقوفة",
+    "recipes": "الوصفات",
+    "recipe": "الوصفة",
+    "recipeApprovals": "اعتمادات الوصفات",
+    "recipeProduction": "الدفعات",
+    "recipeCostReport": "تكلفة الطعام",
+    "kitchenSettings": "إعدادات المطبخ",
+    "diningTables": "الطاولات والـQR",
+    "diningPublic": "QR العام والكشك",
+    "diningQrSettings": "إعدادات الطلب بالـQR"
   },
   "shell": {
     "online": "متصل",
@@ -253,7 +266,16 @@
     "purchasingReports": "الأوامر المفتوحة وأعمار الذمم والمشتريات والضريبة.",
     "menuCategories": "نظّم المينو في تصنيفات وتصنيفات فرعية",
     "menuModifiers": "أنشئ مجموعات الإضافات واربطها بالأصناف",
-    "menuItems": "أضف وانشر الأصناف التي يمكن للضيوف طلبها"
+    "menuItems": "أضف وانشر الأصناف التي يمكن للضيوف طلبها",
+    "menuSuspended": "اعرض الأصناف الموقوفة في الفروع وأعدها للبيع",
+    "recipes": "ما يدخل في كل طبق وتحضير، وكم يكلّف",
+    "recipeApprovals": "اعتمد تغييرات الوصفات أو أعدها",
+    "recipeProduction": "حضّر دفعات الصلصات والتحضيرات",
+    "recipeCostReport": "تكلفة الطعام لكل صنف حسب القناة",
+    "kitchenSettings": "المعتمدون وحدود التكلفة والإيقاف التلقائي",
+    "diningTables": "الأقسام والطاولات وQR لكل طاولة",
+    "diningPublic": "QR للمينو فقط لأي مكان، ورابط الكشك",
+    "diningQrSettings": "كيف يعمل QR الطاولات، ومن يرد على النداءات"
   },
   "home": {
     "greeting": {

@@ -1,0 +1,54 @@
+{
+  "title": "Llamadas de mesas",
+  "description": "Llamadas y pedidos del QR de las mesas.",
+  "branch": "Sucursal",
+  "turnOnSound": "Activar sonido",
+  "soundOn": "Sonido activado",
+  "soundHint": "Toca «Activar sonido» una vez para que la pantalla suene cuando llame una mesa.",
+  "callsTitle": "Llamadas",
+  "noCalls": "Sin llamadas",
+  "noCallsHint": "Las llamadas de mesa aparecen aquí y suenan.",
+  "table": "Mesa {{code}}",
+  "since_one": "hace {{count}} minuto",
+  "since_other": "hace {{count}} minutos",
+  "pressed_one": "pulsado {{count}} vez",
+  "pressed_other": "pulsado {{count}} veces",
+  "onMyWay": "Voy",
+  "done": "Hecho",
+  "ordersTitle": "Pedidos de mesas",
+  "noOrders": "No hay pedidos en espera.",
+  "sendKitchen": "Enviar a cocina",
+  "addToOrder": "Añadir al pedido",
+  "reject": "Rechazar",
+  "rejectReason": "¿Por qué? (de 3 a 200 letras)",
+  "cancel": "Cancelar",
+  "status": {
+    "pending": "En espera",
+    "acknowledged": "En camino",
+    "resolved": "Hecho",
+    "cancelled": "Cancelada"
+  },
+  "types": {
+    "call_waiter": "Ir a la mesa",
+    "order_more": "Quiere pedir más",
+    "bill": "La cuenta",
+    "need_service": "Traer algo",
+    "help_complaint": "Necesita ayuda",
+    "water": "Traer agua",
+    "napkins": "Traer servilletas",
+    "other": "Traer algo"
+  },
+  "errors": {
+    "load": "No pudimos cargar las llamadas. Reintentando…",
+    "action": "No funcionó. Inténtalo de nuevo."
+  },
+  "serverErrors": {
+    "QR_REQUEST_CLOSED": "Esta llamada ya está cerrada.",
+    "QR_REQUEST_NOT_FOUND": "Esta llamada ya no existe.",
+    "QR_DRAFT_NOT_PENDING": "Alguien ya atendió este pedido.",
+    "QR_DRAFT_NOT_FOUND": "Este pedido ya no existe.",
+    "QR_NO_ORDER_ON_TABLE": "La mesa no tiene pedido abierto. Abre uno primero.",
+    "ORDER_LOCKED": "Otra persona está modificando este pedido. Inténtalo en un momento.",
+    "PERMISSION_DENIED": "No tienes permiso para esto."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "common": {
+    "save": "保存",
+    "saving": "正在保存…",
+    "cancel": "取消",
+    "close": "关闭",
+    "actions": "操作",
+    "branch": "分店",
+    "notConnected": "尚未连接"
+  },
+  "errors": {
+    "code": "最多 20 个字母、数字、空格、点或短横线。",
+    "seats": "请输入 1 到 100 个座位。",
+    "section": "请选择一个区域。",
+    "directUser": "请选择以谁的名义下单。",
+    "minutes": "请输入 1 到 120 的整数分钟。"
+  },
+  "tables": {
+    "title": "餐桌与 QR",
+    "description": "分店的区域和餐桌，每张桌上都有一个 QR。客人扫码即可呼叫服务员或从菜单点餐。",
+    "empty": "还没有餐桌",
+    "emptyHint": "先添加区域（如大厅或露台），再添加其餐桌。",
+    "add": "添加餐桌",
+    "edit": "编辑餐桌 {{code}}",
+    "code": "桌号",
+    "codeHint": "桌上写的编号，如 T1。",
+    "seats": "座位",
+    "status": "当前",
+    "active": "使用中",
+    "inactive": "未使用",
+    "none": "此区域还没有餐桌。",
+    "order": "订单 {{no}}",
+    "saved": "餐桌已保存",
+    "statuses": {
+      "available": "空闲",
+      "occupied": "有客",
+      "cleaning": "清洁中",
+      "blocked": "已关闭"
+    }
+  },
+  "sections": {
+    "add": "添加区域",
+    "edit": "编辑区域",
+    "editNamed": "编辑 {{name}}",
+    "name": "区域",
+    "active": "使用中",
+    "inactiveName": "{{name}}（未使用）",
+    "saved": "区域已保存"
+  },
+  "qr": {
+    "column": "QR",
+    "states": {
+      "none": "暂无",
+      "on": "正常",
+      "off": "已关闭"
+    },
+    "title": "{{code}} 号桌的 QR",
+    "hint": "打印后贴在桌上。客人无需账号。",
+    "alt": "{{code}} 号桌的 QR 码",
+    "open": "{{code}} 号桌的 QR",
+    "none": "这张桌子还没有 QR。",
+    "create": "生成 QR",
+    "copy": "复制链接",
+    "copied": "链接已复制",
+    "off": "这个已打印的 QR 已关闭，扫描没有任何反应。",
+    "turnOff": "关闭已打印的 QR",
+    "turnOn": "开启已打印的 QR",
+    "regenerate": "生成新的 QR",
+    "regenerateTitle": "为 {{code}} 号桌生成新的 QR？",
+    "regenerateHint": "已打印的 QR 会立即失效。请打印新的并替换。",
+    "generateAll_other": "为 {{count}} 张桌子生成 QR",
+    "generated": "QR 码已生成",
+    "print": "打印餐桌 QR 码",
+    "done": {
+      "create": "QR 已生成",
+      "regenerate": "新 QR 已生成。请打印并替换旧的。",
+      "unbind": "已打印的 QR 已关闭",
+      "bind": "已打印的 QR 已开启"
+    }
+  },
+  "print": {
+    "scan": "扫码点餐或呼叫服务员",
+    "scanMenu": "扫码查看菜单"
+  },
+  "public": {
+    "title": "公共 QR 与自助点餐机",
+    "description": "可放在餐桌以外任何地方的 QR，以及触摸屏自助点餐机的链接。",
+    "menuTitle": "仅菜单 QR",
+    "menuHint": "适用于门口、橱窗、传单或社交媒体。打开后只能浏览菜单，不能点餐，也不能呼叫服务员。",
+    "printPoster": "打印海报",
+    "open": "打开",
+    "kioskTitle": "自助点餐机屏幕",
+    "kioskHint": "餐厅里的触摸屏：客人看到您的标志，点击开始，点餐并付款。",
+    "kioskStep1": "在自助点餐机的浏览器中全屏打开此链接。",
+    "kioskStep2": "它会以您菜单的设计显示您的标志和“开始点餐”。",
+    "kioskStep3": "一分钟无人触摸，会返回起始画面。"
+  },
+  "settings": {
+    "pageTitle": "QR 点餐设置",
+    "pageDescription": "各分店的餐桌 QR 如何运作，以及由谁处理呼叫。",
+    "title": "餐桌 QR",
+    "hint": "仅适用于此分店。",
+    "enabled": "开启餐桌 QR",
+    "enabledHint": "关闭后：扫描餐桌 QR 会提示已关闭。",
+    "hallOnly": "仅大厅屏幕",
+    "hallOnlyHint": "客人只通过大厅屏幕获得服务，不能用手机。",
+    "phone": "询问手机号码",
+    "phoneHint": "客人可以在点餐时留下号码。",
+    "mode": "餐桌点餐方式",
+    "modes": {
+      "assisted": "先由服务员确认",
+      "assistedHint": "订单先到服务员处，核对后送往厨房。",
+      "direct": "直接送往厨房",
+      "directHint": "订单立即送往厨房，以您选定的员工名义下单。"
+    },
+    "directUser": "下单身份",
+    "directUserHint": "在此分店有权修改订单的员工。",
+    "chooseUser": "选择员工",
+    "escalation": "多少分钟后变红",
+    "escalationHint": "在此时间内无人处理的呼叫会变红并提醒经理。",
+    "saved": "QR 设置已保存"
+  },
+  "waiters": {
+    "title": "各区域由谁负责",
+    "hint": "某区域的呼叫会发给该区域的服务员。未选择时：由该桌自己的服务员处理。",
+    "noSections": "请先在“餐桌与 QR”中添加区域。",
+    "saved": "服务员已保存"
+  }
+}

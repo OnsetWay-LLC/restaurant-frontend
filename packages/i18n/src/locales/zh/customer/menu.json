@@ -82,13 +82,21 @@
     "payCard": "银行卡",
     "place": "提交订单 · {{total}}",
     "total": "合计",
-    "tableRequired": "请输入桌号"
+    "tableRequired": "请输入桌号",
+    "atTable": "{{table}} 号桌",
+    "note": "给厨房的备注（选填）",
+    "payWaiter": "用餐结束后向服务员付款。",
+    "sendTable": "提交订单 · {{total}}",
+    "payingCard": "请按刷卡机提示操作…",
+    "failed": "订单没能提交成功，请重试。"
   },
   "success": {
     "title": "订单已发送！",
     "body": "我们正在准备。",
     "number": "订单 {{number}}",
-    "again": "返回菜单"
+    "again": "返回菜单",
+    "tableTitle": "订单已发给服务员",
+    "tableBody": "服务员确认后会送往厨房。"
   },
   "preview": {
     "banner": "预览 — 订单不会发送"
@@ -124,5 +132,67 @@
     "stage": "正在制作{{name}}",
     "hint": "选择配料，看着它们加上去",
     "oven": "正在烘烤…"
+  },
+  "guest": {
+    "table": "{{code}} 号桌",
+    "welcome": "请问需要什么帮助？",
+    "callWaiter": "呼叫服务员",
+    "callWaiterHint": "我们马上通知他",
+    "orderMenu": "从菜单点餐",
+    "orderMenuHint": "选好菜品后提交",
+    "browseMenu": "查看菜单",
+    "browseMenuHint": "服务员开台后即可点餐",
+    "callTitle": "您需要什么？",
+    "justCome": "请过来一下",
+    "justComeHint": "服务员会来到您的餐桌",
+    "bring": "送点东西",
+    "bringHint": "水、餐巾纸或其他",
+    "bill": "请买单",
+    "bringTitle": "需要送什么？",
+    "whatToBring": "需要送什么？",
+    "noteOptional": "还有什么要补充的吗？（选填）",
+    "send": "发送",
+    "sentTitle": "服务员马上过来",
+    "reminded": "已再次提醒服务员",
+    "sentBody": "他看到后，这里会显示。",
+    "done": "完成",
+    "waiting": "已发送，等待服务员",
+    "onTheWay": "服务员已看到，正在过来",
+    "cancel": "取消",
+    "back": "返回",
+    "cantOpen": "无法打开",
+    "retry": "重试",
+    "requests": {
+      "call_waiter": "呼叫服务员",
+      "order_more": "加点餐",
+      "bill": "买单",
+      "need_service": "需要送东西",
+      "help_complaint": "求助",
+      "water": "水",
+      "napkins": "餐巾纸",
+      "other": "其他"
+    }
+  },
+  "guestErrors": {
+    "general": "出了点问题。请重试，或询问工作人员。",
+    "QR_TABLE_NOT_FOUND": "此二维码没有绑定餐桌，请询问工作人员。",
+    "QR_DISABLED": "目前暂不支持在桌上点餐，请询问服务员。",
+    "QR_TABLE_NOT_OCCUPIED": "需要服务员先为您开台，请询问服务员。",
+    "QR_RATE_LIMITED": "点击太频繁了，请稍等片刻再试。",
+    "QR_SESSION_EXPIRED": "本次用餐已结束，请重新扫描桌上的二维码。",
+    "QR_DRAFT_EMPTY": "您的订单是空的。",
+    "QR_DRAFT_FULL": "订单太大了，请先提交一部分。",
+    "QR_TOO_MANY_PENDING": "您有订单在等待处理，请先等服务员处理。",
+    "QR_ITEM_OPEN_PRICE": "这道菜只能向服务员点。",
+    "QR_ITEM_NOT_FOUND": "有一道菜已无法供应，请移除后重试。",
+    "POS_ITEM_UNAVAILABLE": "有一道菜暂时无法供应，请移除后重试。",
+    "POS_ITEM_NOT_SOLD": "有一道菜此处不售，请移除后重试。",
+    "POS_ITEM_NO_PRICE": "有一道菜在此处还没有价格，请询问服务员。"
+  },
+  "kiosk": {
+    "orderHere": "在此点餐",
+    "start": "开始点餐",
+    "payDeclined": "刷卡付款未成功。请重试，或选择其他付款方式。",
+    "payTimeout": "刷卡机没有响应，请重试。"
   }
 }

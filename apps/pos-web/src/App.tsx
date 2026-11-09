@@ -3,7 +3,6 @@ import {
 } from "react";
 
 import {
-  Hammer,
   ShoppingCart,
 } from "lucide-react";
 
@@ -23,9 +22,12 @@ import {
 
 import {
   AppTopBar,
-  EmptyState,
   ThemeSwitcher,
 } from "@onsetway/ui";
+
+import {
+  WaiterCalls,
+} from "./qr/WaiterCalls";
 
 /*
  * Platform pages (full page load through the
@@ -38,14 +40,13 @@ const ACCOUNT_HREF = "/account";
 
 /*
  * ==========================================
- * POS (placeholder)
+ * POS
  * ==========================================
  *
- * The POS screens aren't built yet. Until
- * then: a small top bar (back to the apps
- * page, «My account» — where staff punch —
- * and sign out) and a calm "on its way"
- * message.
+ * The full POS isn't built yet. For now: the
+ * top bar (apps page, «My account» — where
+ * staff punch — and sign out) and the waiters'
+ * table calls from the table QR.
  */
 export default function App() {
   const {
@@ -109,21 +110,8 @@ export default function App() {
         />
       </AppTopBar>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <EmptyState
-          icon={
-            <Hammer
-              aria-hidden="true"
-              className="size-6"
-            />
-          }
-          title={tCommon("comingSoon.title", {
-            application: name,
-          })}
-          description={tCommon(
-            "comingSoon.description",
-          )}
-        />
+      <main className="flex-1">
+        <WaiterCalls />
       </main>
     </div>
   );

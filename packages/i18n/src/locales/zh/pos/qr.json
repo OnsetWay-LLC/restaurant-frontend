@@ -1,0 +1,52 @@
+{
+  "title": "桌台呼叫",
+  "description": "来自桌上 QR 的呼叫和订单。",
+  "branch": "分店",
+  "turnOnSound": "开启声音",
+  "soundOn": "声音已开",
+  "soundHint": "点一次“开启声音”，这样有桌台呼叫时屏幕会响铃。",
+  "callsTitle": "呼叫",
+  "noCalls": "没有呼叫",
+  "noCallsHint": "桌台呼叫会显示在这里并响铃。",
+  "table": "{{code}} 号桌",
+  "since_other": "{{count}} 分钟前",
+  "pressed_other": "按了 {{count}} 次",
+  "onMyWay": "马上到",
+  "done": "完成",
+  "ordersTitle": "桌台订单",
+  "noOrders": "没有待处理订单。",
+  "sendKitchen": "送往厨房",
+  "addToOrder": "加入订单",
+  "reject": "拒绝",
+  "rejectReason": "原因？（3 到 200 个字）",
+  "cancel": "取消",
+  "status": {
+    "pending": "待处理",
+    "acknowledged": "在路上",
+    "resolved": "完成",
+    "cancelled": "已取消"
+  },
+  "types": {
+    "call_waiter": "请到桌边",
+    "order_more": "想加点餐",
+    "bill": "买单",
+    "need_service": "送点东西",
+    "help_complaint": "需要帮助",
+    "water": "送水",
+    "napkins": "送餐巾纸",
+    "other": "送点东西"
+  },
+  "errors": {
+    "load": "无法加载呼叫，正在重试…",
+    "action": "操作没成功，请重试。"
+  },
+  "serverErrors": {
+    "QR_REQUEST_CLOSED": "此呼叫已关闭。",
+    "QR_REQUEST_NOT_FOUND": "此呼叫已不存在。",
+    "QR_DRAFT_NOT_PENDING": "此订单已有人处理。",
+    "QR_DRAFT_NOT_FOUND": "此订单已不存在。",
+    "QR_NO_ORDER_ON_TABLE": "该桌没有未结订单，请先开一个。",
+    "ORDER_LOCKED": "有人正在修改此订单，请稍后再试。",
+    "PERMISSION_DENIED": "您无权执行此操作。"
+  }
+}

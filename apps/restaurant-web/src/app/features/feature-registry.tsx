@@ -1,4 +1,12 @@
 import {
+  Armchair,
+  QrCode,
+  ScanLine,
+  ChefHat,
+  ClipboardCheck,
+  CookingPot,
+  PieChart,
+  CirclePause,
   BellDot,
   Megaphone,
   BookMarked,
@@ -329,8 +337,60 @@ import {
 } from "./menu/items/ItemsListPage";
 
 import {
+  ItemDetailPage as MenuItemDetailPage,
+} from "./menu/items/ItemDetailPage";
+
+import {
   NewItemPage,
 } from "./menu/items/NewItemPage";
+
+import {
+  CostReportPage,
+} from "./recipes/CostReportPage";
+
+import {
+  DIN,
+} from "./dining/dining-common";
+
+import {
+  PublicQrPage,
+} from "./dining/PublicQrPage";
+
+import {
+  QrSettingsPage,
+} from "./dining/QrSettingsPage";
+
+import {
+  TablesPage,
+} from "./dining/TablesPage";
+
+import {
+  KitchenSettingsPage,
+} from "./recipes/KitchenSettingsPage";
+
+import {
+  ProductionPage,
+} from "./recipes/ProductionPage";
+
+import {
+  RecipeApprovalsPage,
+} from "./recipes/RecipeApprovalsPage";
+
+import {
+  RecipeDetailPage,
+} from "./recipes/RecipeDetailPage";
+
+import {
+  RecipesListPage,
+} from "./recipes/RecipesListPage";
+
+import {
+  RCP,
+} from "./recipes/recipes-common";
+
+import {
+  SuspendedItemsPage,
+} from "./menu/items/SuspendedItemsPage";
 
 import {
   MNU,
@@ -1289,6 +1349,27 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     element: <NewItemPage />,
   },
   {
+    key: "menu-item",
+    section: "menu",
+    path: "menu/items/:id",
+    labelKey: "navigation.menuItem",
+    icon: UtensilsCrossed,
+    permission: MNU.view,
+    hidden: true,
+    parentKey: "menu-items",
+    element: <MenuItemDetailPage />,
+  },
+  {
+    key: "menu-suspended",
+    section: "menu",
+    path: "menu/86",
+    labelKey: "navigation.menuSuspended",
+    descriptionKey: "features.menuSuspended",
+    icon: CirclePause,
+    permission: MNU.view,
+    element: <SuspendedItemsPage />,
+  },
+  {
     key: "menu-categories",
     section: "menu",
     path: "menu/categories",
@@ -1307,6 +1388,109 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: ListPlus,
     permission: MNU.view,
     element: <ModifierGroupsPage />,
+  },
+
+  /*
+   * KITCHEN — recipes
+   * RCP v1.4 + v1.5 (codes:
+   * features/recipes/recipes-common.ts)
+   */
+  {
+    key: "recipes",
+    section: "kitchen",
+    path: "recipes",
+    labelKey: "navigation.recipes",
+    descriptionKey: "features.recipes",
+    icon: ChefHat,
+    permission: RCP.view,
+    element: <RecipesListPage />,
+  },
+  {
+    key: "recipe",
+    section: "kitchen",
+    path: "recipes/:id",
+    labelKey: "navigation.recipe",
+    icon: ChefHat,
+    permission: RCP.view,
+    hidden: true,
+    parentKey: "recipes",
+    element: <RecipeDetailPage />,
+  },
+  {
+    key: "recipe-approvals",
+    section: "kitchen",
+    path: "recipes/approvals",
+    labelKey: "navigation.recipeApprovals",
+    descriptionKey: "features.recipeApprovals",
+    icon: ClipboardCheck,
+    permission: RCP.view,
+    element: <RecipeApprovalsPage />,
+  },
+  {
+    key: "recipe-production",
+    section: "kitchen",
+    path: "recipes/production",
+    labelKey: "navigation.recipeProduction",
+    descriptionKey: "features.recipeProduction",
+    icon: CookingPot,
+    permission: RCP.productionView,
+    element: <ProductionPage />,
+  },
+  {
+    key: "recipe-cost-report",
+    section: "kitchen",
+    path: "recipes/cost-report",
+    labelKey: "navigation.recipeCostReport",
+    descriptionKey: "features.recipeCostReport",
+    icon: PieChart,
+    permission: RCP.view,
+    element: <CostReportPage />,
+  },
+  {
+    key: "kitchen-settings",
+    section: "kitchen",
+    path: "recipes/settings",
+    labelKey: "navigation.kitchenSettings",
+    descriptionKey: "features.kitchenSettings",
+    icon: SlidersHorizontal,
+    permission: RCP.settingsView,
+    element: <KitchenSettingsPage />,
+  },
+
+  /*
+   * DINING — tables, table QR, public QR, kiosk
+   * POS §3 + QR v1.0 (codes:
+   * features/dining/dining-common.ts)
+   */
+  {
+    key: "dining-tables",
+    section: "dining",
+    path: "dining/tables",
+    labelKey: "navigation.diningTables",
+    descriptionKey: "features.diningTables",
+    icon: Armchair,
+    permission: DIN.tableView,
+    element: <TablesPage />,
+  },
+  {
+    key: "dining-public",
+    section: "dining",
+    path: "dining/public",
+    labelKey: "navigation.diningPublic",
+    descriptionKey: "features.diningPublic",
+    icon: QrCode,
+    permission: DIN.qrManage,
+    element: <PublicQrPage />,
+  },
+  {
+    key: "dining-qr-settings",
+    section: "dining",
+    path: "dining/qr-settings",
+    labelKey: "navigation.diningQrSettings",
+    descriptionKey: "features.diningQrSettings",
+    icon: ScanLine,
+    permission: DIN.qrManage,
+    element: <QrSettingsPage />,
   },
 
   /*

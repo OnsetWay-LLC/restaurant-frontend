@@ -56,7 +56,7 @@ export * from "./shared/contact";
 // the QR menu (T2)
 export { DigitalMenu } from "./digital/DigitalMenu";
 export type { DigitalMenuProps } from "./digital/DigitalMenu";
-export type { OrderRequest, PlacedOrder } from "./digital/CartFlow";
+export type { CheckoutMode, OrderRequest, PlacedOrder } from "./digital/CartFlow";
 export * from "./digital/digital-logic";
 
 // the printed menu (T3)

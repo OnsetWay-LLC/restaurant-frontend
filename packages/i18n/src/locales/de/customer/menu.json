@@ -84,13 +84,21 @@
     "payCard": "Karte",
     "place": "Bestellen · {{total}}",
     "total": "Gesamt",
-    "tableRequired": "Tischnummer eingeben"
+    "tableRequired": "Tischnummer eingeben",
+    "atTable": "Tisch {{table}}",
+    "note": "Eine Notiz für die Küche (optional)",
+    "payWaiter": "Sie bezahlen am Ende beim Kellner.",
+    "sendTable": "Bestellung senden · {{total}}",
+    "payingCard": "Folgen Sie dem Kartenterminal…",
+    "failed": "Wir konnten Ihre Bestellung nicht senden. Bitte versuchen Sie es erneut."
   },
   "success": {
     "title": "Bestellung gesendet!",
     "body": "Wir bereiten sie jetzt zu.",
     "number": "Bestellung {{number}}",
-    "again": "Zurück zur Karte"
+    "again": "Zurück zur Karte",
+    "tableTitle": "Bestellung an den Kellner gesendet",
+    "tableBody": "Er bestätigt sie und gibt sie an die Küche weiter."
   },
   "preview": {
     "banner": "Vorschau – Bestellungen werden nicht gesendet"
@@ -126,5 +134,67 @@
     "stage": "{{name}} wird gebaut",
     "hint": "Zutaten wählen und zusehen, wie sie dazukommen",
     "oven": "Im Ofen…"
+  },
+  "guest": {
+    "table": "Tisch {{code}}",
+    "welcome": "Wie können wir helfen?",
+    "callWaiter": "Kellner rufen",
+    "callWaiterHint": "Wir geben sofort Bescheid",
+    "orderMenu": "Aus der Speisekarte bestellen",
+    "orderMenuHint": "Wählen Sie Ihre Gerichte und senden Sie sie ab",
+    "browseMenu": "Speisekarte ansehen",
+    "browseMenuHint": "Sie können bestellen, sobald der Kellner Ihren Tisch geöffnet hat",
+    "callTitle": "Was brauchen Sie?",
+    "justCome": "Bitte kommen",
+    "justComeHint": "Der Kellner kommt an Ihren Tisch",
+    "bring": "Etwas bringen",
+    "bringHint": "Wasser, Servietten oder etwas anderes",
+    "bill": "Die Rechnung, bitte",
+    "bringTitle": "Was soll er bringen?",
+    "whatToBring": "Was soll er bringen?",
+    "noteOptional": "Möchten Sie noch etwas hinzufügen? (optional)",
+    "send": "Senden",
+    "sentTitle": "Der Kellner ist unterwegs",
+    "reminded": "Wir haben den Kellner erinnert",
+    "sentBody": "Hier sehen Sie, sobald er es gesehen hat.",
+    "done": "Fertig",
+    "waiting": "Gesendet, wir warten auf den Kellner",
+    "onTheWay": "Der Kellner hat es gesehen und kommt",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "cantOpen": "Wir können das nicht öffnen",
+    "retry": "Erneut versuchen",
+    "requests": {
+      "call_waiter": "Kellnerruf",
+      "order_more": "Mehr bestellen",
+      "bill": "Die Rechnung",
+      "need_service": "Etwas bringen",
+      "help_complaint": "Hilfe",
+      "water": "Wasser",
+      "napkins": "Servietten",
+      "other": "Etwas anderes"
+    }
+  },
+  "guestErrors": {
+    "general": "Etwas ist schiefgelaufen. Versuchen Sie es erneut oder fragen Sie das Personal.",
+    "QR_TABLE_NOT_FOUND": "Dieser Code ist mit keinem Tisch verknüpft. Fragen Sie das Personal.",
+    "QR_DISABLED": "Das Bestellen am Tisch ist gerade aus. Fragen Sie den Kellner.",
+    "QR_TABLE_NOT_OCCUPIED": "Der Kellner muss zuerst Ihren Tisch öffnen. Fragen Sie den Kellner.",
+    "QR_RATE_LIMITED": "Zu viele Eingaben. Warten Sie einen Moment und versuchen Sie es erneut.",
+    "QR_SESSION_EXPIRED": "Dieser Besuch ist beendet. Scannen Sie den Code auf dem Tisch erneut.",
+    "QR_DRAFT_EMPTY": "Ihre Bestellung ist leer.",
+    "QR_DRAFT_FULL": "Ihre Bestellung ist zu groß. Senden Sie zuerst einen Teil davon.",
+    "QR_TOO_MANY_PENDING": "Sie haben wartende Bestellungen. Warten Sie zuerst auf den Kellner.",
+    "QR_ITEM_OPEN_PRICE": "Dieses Gericht kann nur beim Kellner bestellt werden.",
+    "QR_ITEM_NOT_FOUND": "Ein Gericht ist nicht mehr verfügbar. Entfernen Sie es und versuchen Sie es erneut.",
+    "POS_ITEM_UNAVAILABLE": "Ein Gericht ist gerade nicht verfügbar. Entfernen Sie es und versuchen Sie es erneut.",
+    "POS_ITEM_NOT_SOLD": "Ein Gericht wird hier nicht verkauft. Entfernen Sie es und versuchen Sie es erneut.",
+    "POS_ITEM_NO_PRICE": "Ein Gericht hat hier noch keinen Preis. Fragen Sie den Kellner."
+  },
+  "kiosk": {
+    "orderHere": "Hier bestellen",
+    "start": "Bestellung starten",
+    "payDeclined": "Die Kartenzahlung hat nicht geklappt. Versuchen Sie es erneut oder wählen Sie eine andere Zahlungsart.",
+    "payTimeout": "Das Kartenterminal hat nicht geantwortet. Bitte versuchen Sie es erneut."
   }
 }

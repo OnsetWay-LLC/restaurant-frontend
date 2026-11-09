@@ -1,0 +1,130 @@
+{
+  "common": {
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "actions": "Options",
+    "branch": "Établissement",
+    "notConnected": "Pas encore connecté"
+  },
+  "errors": {
+    "code": "Jusqu'à 20 lettres, chiffres, espaces, points ou tirets.",
+    "seats": "Saisissez de 1 à 100 places.",
+    "section": "Choisissez une zone.",
+    "directUser": "Choisissez sous quel nom partent les commandes.",
+    "minutes": "Saisissez des minutes entières de 1 à 120."
+  },
+  "tables": {
+    "title": "Tables et QR",
+    "description": "Zones et tables de l'établissement, avec un QR sur chaque table. Les clients le scannent pour appeler le serveur ou commander depuis le menu.",
+    "empty": "Aucune table pour l'instant",
+    "emptyHint": "Ajoutez une zone (comme Salle ou Terrasse), puis ses tables.",
+    "add": "Ajouter une table",
+    "edit": "Modifier la table {{code}}",
+    "code": "Numéro de table",
+    "codeHint": "Ce qui est écrit sur la table, comme T1.",
+    "seats": "Places",
+    "status": "Maintenant",
+    "active": "Utilisée",
+    "inactive": "Non utilisée",
+    "none": "Aucune table dans cette zone pour l'instant.",
+    "order": "Commande {{no}}",
+    "saved": "Table enregistrée",
+    "statuses": {
+      "available": "Libre",
+      "occupied": "Occupée",
+      "cleaning": "Nettoyage",
+      "blocked": "Fermée"
+    }
+  },
+  "sections": {
+    "add": "Ajouter une zone",
+    "edit": "Modifier la zone",
+    "editNamed": "Modifier {{name}}",
+    "name": "Zone",
+    "active": "Utilisée",
+    "inactiveName": "{{name}} (non utilisée)",
+    "saved": "Zone enregistrée"
+  },
+  "qr": {
+    "column": "QR",
+    "states": {
+      "none": "Pas encore",
+      "on": "Actif",
+      "off": "Désactivé"
+    },
+    "title": "QR de la table {{code}}",
+    "hint": "Imprimez-le et collez-le sur la table. Les clients n'ont pas besoin de compte.",
+    "alt": "Code QR de la table {{code}}",
+    "open": "QR de la table {{code}}",
+    "none": "Cette table n'a pas encore de QR.",
+    "create": "Créer le QR",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "off": "Ce QR imprimé est désactivé. Le scanner ne fait rien.",
+    "turnOff": "Désactiver le QR imprimé",
+    "turnOn": "Activer le QR imprimé",
+    "regenerate": "Créer un nouveau QR",
+    "regenerateTitle": "Créer un nouveau QR pour la table {{code}} ?",
+    "regenerateHint": "Le QR imprimé cesse de fonctionner immédiatement. Imprimez le nouveau et remplacez-le.",
+    "generateAll_one": "Créer le QR de {{count}} table",
+    "generateAll_other": "Créer le QR de {{count}} tables",
+    "generated": "Codes QR créés",
+    "print": "Imprimer les QR des tables",
+    "done": {
+      "create": "QR créé",
+      "regenerate": "Nouveau QR créé. Imprimez-le et remplacez l'ancien.",
+      "unbind": "QR imprimé désactivé",
+      "bind": "QR imprimé activé"
+    }
+  },
+  "print": {
+    "scan": "Scannez pour commander ou appeler le serveur",
+    "scanMenu": "Scannez pour voir notre menu"
+  },
+  "public": {
+    "title": "QR public et borne",
+    "description": "Un QR pour n'importe quel endroit hors des tables, et le lien d'une borne tactile.",
+    "menuTitle": "QR menu seul",
+    "menuHint": "Pour la porte, la vitrine, les flyers ou les réseaux sociaux. Il ouvre le menu à lire ; pas de commande ni d'appel du serveur.",
+    "printPoster": "Imprimer l'affiche",
+    "open": "Ouvrir",
+    "kioskTitle": "Écran de la borne",
+    "kioskHint": "Un écran tactile dans le restaurant : les clients voient votre logo, touchent pour commencer, commandent et paient.",
+    "kioskStep1": "Ouvrez ce lien dans le navigateur de la borne, en plein écran.",
+    "kioskStep2": "Il affiche votre logo et « Commencer ma commande » dans le style de votre menu.",
+    "kioskStep3": "Il revient à l'écran d'accueil quand personne n'y touche pendant une minute."
+  },
+  "settings": {
+    "pageTitle": "Réglages de la commande par QR",
+    "pageDescription": "Comment fonctionne le QR de table dans chaque établissement, et qui répond aux appels.",
+    "title": "QR de table",
+    "hint": "Pour cet établissement uniquement.",
+    "enabled": "QR de table activé",
+    "enabledHint": "Désactivé : scanner un QR de table indique qu'il est désactivé.",
+    "hallOnly": "Écran de salle uniquement",
+    "hallOnlyHint": "Les clients sont servis depuis l'écran de salle uniquement, pas depuis leur téléphone.",
+    "phone": "Demander un numéro de téléphone",
+    "phoneHint": "Les clients peuvent laisser un numéro avec leur commande.",
+    "mode": "Commandes depuis la table",
+    "modes": {
+      "assisted": "Le serveur confirme d'abord",
+      "assistedHint": "La commande arrive au serveur, qui la vérifie et l'envoie en cuisine.",
+      "direct": "Directement en cuisine",
+      "directHint": "La commande part tout de suite en cuisine, sous le nom du membre du personnel choisi."
+    },
+    "directUser": "Envoyer les commandes en tant que",
+    "directUserHint": "Un membre du personnel autorisé à modifier les commandes dans cet établissement.",
+    "chooseUser": "Choisir un membre du personnel",
+    "escalation": "Passer au rouge après (minutes)",
+    "escalationHint": "Un appel que personne ne prend dans ce délai passe au rouge et alerte le gérant.",
+    "saved": "Réglages QR enregistrés"
+  },
+  "waiters": {
+    "title": "Qui répond pour chaque zone",
+    "hint": "Les appels d'une zone vont à ses serveurs. Personne de choisi : le serveur de la table.",
+    "noSections": "Ajoutez d'abord des zones dans Tables et QR.",
+    "saved": "Serveurs enregistrés"
+  }
+}

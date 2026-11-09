@@ -1,0 +1,54 @@
+{
+  "title": "Masa çağrıları",
+  "description": "Masalardaki QR'dan gelen çağrılar ve siparişler.",
+  "branch": "Şube",
+  "turnOnSound": "Sesi aç",
+  "soundOn": "Ses açık",
+  "soundHint": "Masa çağırınca ekranın çalması için \"Sesi aç\"a bir kez dokunun.",
+  "callsTitle": "Çağrılar",
+  "noCalls": "Çağrı yok",
+  "noCallsHint": "Masa çağrıları burada görünür ve çalar.",
+  "table": "Masa {{code}}",
+  "since_one": "{{count}} dakika önce",
+  "since_other": "{{count}} dakika önce",
+  "pressed_one": "{{count}} kez basıldı",
+  "pressed_other": "{{count}} kez basıldı",
+  "onMyWay": "Geliyorum",
+  "done": "Bitti",
+  "ordersTitle": "Masalardan siparişler",
+  "noOrders": "Bekleyen sipariş yok.",
+  "sendKitchen": "Mutfağa gönder",
+  "addToOrder": "Siparişe ekle",
+  "reject": "Reddet",
+  "rejectReason": "Neden? (3 ile 200 harf)",
+  "cancel": "İptal",
+  "status": {
+    "pending": "Bekliyor",
+    "acknowledged": "Yolda",
+    "resolved": "Bitti",
+    "cancelled": "İptal edildi"
+  },
+  "types": {
+    "call_waiter": "Masaya gel",
+    "order_more": "Daha fazla sipariş istiyor",
+    "bill": "Hesap",
+    "need_service": "Bir şey getir",
+    "help_complaint": "Yardım lazım",
+    "water": "Su getir",
+    "napkins": "Peçete getir",
+    "other": "Bir şey getir"
+  },
+  "errors": {
+    "load": "Çağrılar yüklenemedi. Tekrar deneniyor…",
+    "action": "Olmadı. Tekrar deneyin."
+  },
+  "serverErrors": {
+    "QR_REQUEST_CLOSED": "Bu çağrı zaten kapatıldı.",
+    "QR_REQUEST_NOT_FOUND": "Bu çağrı artık yok.",
+    "QR_DRAFT_NOT_PENDING": "Bu siparişle biri zaten ilgilendi.",
+    "QR_DRAFT_NOT_FOUND": "Bu sipariş artık yok.",
+    "QR_NO_ORDER_ON_TABLE": "Masada açık sipariş yok. Önce bir tane açın.",
+    "ORDER_LOCKED": "Bu siparişi başka biri değiştiriyor. Birazdan tekrar deneyin.",
+    "PERMISSION_DENIED": "Bunu yapamazsınız."
+  }
+}
