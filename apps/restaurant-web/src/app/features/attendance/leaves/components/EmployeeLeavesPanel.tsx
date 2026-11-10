@@ -38,6 +38,10 @@ import {
   AllocateSheet,
 } from "./EntitlementSheets";
 
+import {
+  CarryOversList,
+} from "./CarryOverSheets";
+
 const RECENT = 6;
 
 /*
@@ -53,7 +57,9 @@ const RECENT = 6;
  * balance, change one (with a reason).
  *
  * Used by the Leave balances screen and the
- * employee profile's Leave tab.
+ * employee profile's Leave tab. W3 §6: what
+ * was carried over from last year (used
+ * first, expires after the type's months).
  */
 export function EmployeeLeavesPanel({
   employeeId,
@@ -148,6 +154,12 @@ export function EmployeeLeavesPanel({
               : undefined
           }
         />
+        <div className="mt-4">
+          <CarryOversList
+            employeeId={employeeId}
+            year={year}
+          />
+        </div>
       </SectionCard>
 
       <div className="grid gap-5 xl:grid-cols-2">

@@ -3,6 +3,7 @@ import {
 } from "react";
 
 import {
+  CalendarSync,
   UsersRound,
   WalletCards,
 } from "lucide-react";
@@ -48,6 +49,10 @@ import {
   EmployeeLeavesPanel,
 } from "./components/EmployeeLeavesPanel";
 
+import {
+  RolloverSheet,
+} from "./components/CarryOverSheets";
+
 /*
  * ==========================================
  * LEAVE BALANCES — /attendance/leave-balances
@@ -60,6 +65,8 @@ import {
  * With att.leave_entitlement.configure:
  * "Give everyone a balance" (start of year),
  * give / change one employee's balance.
+ * W3 §6: run the year-end carry-over now (it
+ * also runs by itself every 6 hours).
  */
 export function LeaveBalancesPage() {
   const {
@@ -91,6 +98,12 @@ export function LeaveBalancesPage() {
   ] =
     useState(false);
 
+  const [
+    rollover,
+    setRollover,
+  ] =
+    useState(false);
+
   return (
     <section className="space-y-5">
       <PageHeader
@@ -98,13 +111,25 @@ export function LeaveBalancesPage() {
         description={t("balances.pageDescription")}
         actions={
           canConfigure ? (
-            <Button onClick={() => setBulk(true)}>
-              <UsersRound
-                aria-hidden="true"
-                className="size-4"
-              />
-              {t("entitlement.bulkOpen")}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                onClick={() => setRollover(true)}
+              >
+                <CalendarSync
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                {t("rollover.open")}
+              </Button>
+              <Button onClick={() => setBulk(true)}>
+                <UsersRound
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                {t("entitlement.bulkOpen")}
+              </Button>
+            </div>
           ) : undefined
         }
       />
@@ -168,6 +193,13 @@ export function LeaveBalancesPage() {
         <BulkAllocateSheet
           year={year}
           onOpenChange={setBulk}
+        />
+      )}
+
+      {rollover && (
+        <RolloverSheet
+          year={year}
+          onOpenChange={setRollover}
         />
       )}
     </section>

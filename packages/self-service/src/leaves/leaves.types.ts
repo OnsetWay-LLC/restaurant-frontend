@@ -23,6 +23,10 @@ export interface LeaveTypeDto {
   is_system: boolean;
   is_active: boolean;
   sort_order: number;
+  // W3 §6 — carry-over to next year
+  carry_over_enabled?: boolean;
+  carry_over_max_days?: string | number | null;
+  carry_over_expiry_months?: number | null;
 }
 
 export interface LeaveType {
@@ -38,6 +42,14 @@ export interface LeaveType {
   system: boolean;
   active: boolean;
   sortOrder: number;
+  carryOver: {
+    enabled: boolean;
+    /*
+     * null = no cap
+     */
+    maxDays: number | null;
+    expiryMonths: number;
+  };
 }
 
 export interface LeaveTypeRequestDto {
@@ -94,6 +106,9 @@ export const LEDGER_KINDS = [
   "conversion_consumption",
   "conversion_to_salary_deduction",
   "reversal",
+  // W3 §6
+  "carry_over",
+  "carry_over_expiry",
 ] as const;
 
 export type LedgerKind = (typeof LEDGER_KINDS)[number];

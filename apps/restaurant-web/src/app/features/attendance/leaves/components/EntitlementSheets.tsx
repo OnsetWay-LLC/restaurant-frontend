@@ -1,5 +1,6 @@
 import {
   Controller,
+  useWatch,
 } from "react-hook-form";
 
 import {
@@ -32,6 +33,10 @@ import {
 } from "@onsetway/self-service";
 
 import {
+  formatDay,
+} from "../../../../lib/calendar-day";
+
+import {
   useServerForm,
 } from "../../../../lib/use-server-form";
 
@@ -46,6 +51,14 @@ import {
 import {
   fieldErrorText,
 } from "../../../security/users/components/field-error";
+
+import {
+  useEmployee,
+} from "../../../hr/employees/employees.queries";
+
+import {
+  proratedDays,
+} from "../carry-over-logic";
 
 const ALL = "all";
 
@@ -95,13 +108,64 @@ function TypeSelect({
 }
 
 /*
+ * W3 §6 (FR-ATT-018): hired this year → what
+ * the empty days will give (before any
+ * carry-over). Nothing when days are written
+ * by hand or the whole balance applies.
+ */
+function ProrataNote({
+  annualDays,
+  hireDate,
+  year,
+  locale,
+  written,
+}: {
+  annualDays: number | undefined;
+  hireDate: string | null | undefined;
+  year: number;
+  locale: string;
+  written: boolean;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/leaves",
+    );
+
+  if (written || !annualDays || !hireDate || !Number.isInteger(year)) return null;
+
+  const days =
+    proratedDays(annualDays, hireDate, year);
+
+  if (days === annualDays) return null;
+
+  return (
+    <InfoBanner
+      tone="info"
+      title={t("entitlement.prorated", {
+        days: formatDays(days, locale),
+        annual: formatDays(annualDays, locale),
+      })}
+      description={t("entitlement.proratedHint", {
+        date: formatDay(hireDate.slice(0, 10), locale, { day: "numeric", month: "long", year: "numeric" }),
+      })}
+    />
+  );
+}
+
+/*
  * ==========================================
  * GIVE ONE EMPLOYEE A BALANCE
  * ==========================================
  *
  * POST /attendance/leave-entitlements
  * (att.leave_entitlement.configure). Empty
- * days = the type's yearly days.
+ * days = the type's yearly days — cut to the
+ * part of the year left for someone hired
+ * this year, plus what was carried over from
+ * last year (W3 §6). Days written by hand are
+ * given as they are.
  */
 export function AllocateSheet({
   employeeId,
@@ -125,6 +189,16 @@ export function AllocateSheet({
 
   const allocate =
     useAllocate();
+
+  const employee =
+    useEmployee(employeeId);
+
+  const types =
+    useLeaveTypes(false);
+
+  const locale =
+    i18n.resolvedLanguage ??
+    "en";
 
   const {
     form,
@@ -153,6 +227,11 @@ export function AllocateSheet({
   } =
     form.formState;
 
+  const values =
+    useWatch({
+      control: form.control,
+    });
+
   return (
     <FormSheet
       open
@@ -175,6 +254,13 @@ export function AllocateSheet({
       })}
       size="sm"
     >
+      <ProrataNote
+        annualDays={types.data?.find((type) => type.id === values.typeId)?.annualDays}
+        hireDate={employee.data?.hireDate}
+        year={Number(values.year)}
+        locale={locale}
+        written={Boolean(values.days?.trim())}
+      />
       <Controller
         control={form.control}
         name="typeId"
@@ -204,7 +290,7 @@ export function AllocateSheet({
         <FormField
           id="entitlement-days"
           label={t("entitlement.days")}
-          description={t("entitlement.daysHint")}
+          description={t("entitlement.daysProrataHint")}
           error={fieldErrorText(errors.days, t)}
         >
           <Input
@@ -353,7 +439,7 @@ export function BulkAllocateSheet({
         <FormField
           id="bulk-days"
           label={t("entitlement.days")}
-          description={t("entitlement.daysHint")}
+          description={t("entitlement.daysProrataHint")}
           error={fieldErrorText(errors.days, t)}
         >
           <Input
@@ -367,6 +453,7 @@ export function BulkAllocateSheet({
       <InfoBanner
         tone="neutral"
         title={t("entitlement.bulkNote")}
+        description={t("entitlement.prorataNote")}
       />
     </FormSheet>
   );

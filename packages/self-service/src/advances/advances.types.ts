@@ -25,9 +25,41 @@ export const ADVANCE_STATUSES = [
 
 export type AdvanceStatus = (typeof ADVANCE_STATUSES)[number];
 
-export const PLAN_TYPES = ["installments", "single_payment", "manual_cash"] as const;
+/*
+ * W3 §2: percent_salary — a share of each
+ * month's salary until the balance is paid.
+ */
+export const PLAN_TYPES = ["installments", "single_payment", "percent_salary", "manual_cash"] as const;
 
 export type PlanType = (typeof PLAN_TYPES)[number];
+
+export type PercentageBase = "gross" | "net";
+
+/*
+ * W3 §1: the eligibility check made when the
+ * request was sent (policy of the branch, or
+ * the restaurant's default one).
+ */
+export type EligibilityStatus = "eligible" | "not_eligible" | "overridden" | "not_checked";
+
+export type EligibilityReasonDto =
+  | string
+  | {
+      code: string;
+      suggested_installments?: number | null;
+    };
+
+export interface EligibilityReason {
+  code: string;
+  suggestedInstallments: number | null;
+}
+
+export interface AdvanceEligibility {
+  status: EligibilityStatus;
+  reasons: EligibilityReason[];
+  overrideReason: string | null;
+  overrideAt: string | null;
+}
 
 export type InstallmentStatus = "upcoming" | "paid" | "cancelled";
 
@@ -70,6 +102,13 @@ export interface AdvanceDto {
   plan_type: PlanType | null;
   installments_count: number | null;
   first_due_month: string | null;
+  percent_of_salary?: string | number | null;
+  percentage_base?: PercentageBase | null;
+  eligibility_status?: EligibilityStatus | null;
+  eligibility_reasons?: EligibilityReasonDto[] | null;
+  eligibility_override_reason?: string | null;
+  eligibility_override_by?: string | null;
+  eligibility_override_at?: string | null;
   remaining_balance: string;
   manager_decided_by: string | null;
   manager_decided_at: string | null;
@@ -134,6 +173,9 @@ export interface Advance {
    * "YYYY-MM"
    */
   firstDueMonth: string | null;
+  percentOfSalary: number | null;
+  percentageBase: PercentageBase | null;
+  eligibility: AdvanceEligibility;
   remaining: number;
   managerDecidedAt: string | null;
   managerNote: string | null;
@@ -155,11 +197,20 @@ export interface CreateAdvanceDto {
   reason: string;
   needed_by?: string;
   employee_id?: string;
+  /*
+   * W3 §1: send again past a "block" policy
+   * (10–500 chars, hr.advance.override_eligibility).
+   */
+  override_reason?: string;
 }
 
 export interface HrApproveDto {
   plan_type: PlanType;
   installments_count?: number;
+  /*
+   * W3 §2: 0.01–100, with percent_salary
+   */
+  percent_of_salary?: number;
   /*
    * "YYYY-MM"
    */
@@ -176,4 +227,48 @@ export interface RepaymentDto {
   amount: number;
   account_id: string;
   reference?: string;
+}
+
+// ---------- W3 §1 eligibility check ----------
+export interface EligibilityCheckDto {
+  status: "eligible" | "not_eligible" | "not_checked" | string;
+  enforcement: "block" | "warn" | null;
+  reasons: EligibilityReasonDto[];
+  max_allowed_amount: string | number | null;
+  policy_id: string | null;
+}
+
+export interface EligibilityCheck {
+  eligible: boolean;
+  /*
+   * No policy applies (nothing was checked).
+   */
+  checked: boolean;
+  enforcement: "block" | "warn" | null;
+  reasons: EligibilityReason[];
+  maxAllowed: number | null;
+}
+
+// ---------- W3 §3 my summary ----------
+export interface MyAdvanceSummaryDto {
+  open_advances: number;
+  remaining_balance: string | number;
+  next_installment: {
+    due_month?: string | null;
+    expected_amount?: string | number | null;
+    amount?: string | number | null;
+    request_number?: string | null;
+  } | null;
+}
+
+export interface MyAdvanceSummary {
+  openAdvances: number;
+  remaining: number;
+  next: {
+    /*
+     * "YYYY-MM"
+     */
+    month: string | null;
+    amount: number;
+  } | null;
 }

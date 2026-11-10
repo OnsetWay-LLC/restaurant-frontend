@@ -11,4 +11,10 @@ export const ADV = {
   hrApprove: "hr.advance.hr_approve",
   disburse: "hr.advance.disburse",
   repay: "hr.advance.repayment.record",
+  // W3 §1 — policy and eligibility override
+  policyConfigure: "hr.advance_policy.configure",
+  overrideEligibility: "hr.advance.override_eligibility",
+  // W3 §4 — change the plan, defer one installment
+  planAmend: "hr.advance.repayment_plan.amend",
+  installmentDefer: "hr.advance.installment.defer",
 } as const;

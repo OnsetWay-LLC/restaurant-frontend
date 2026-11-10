@@ -54,6 +54,11 @@ export function mapLeaveType(dto: LeaveTypeDto): LeaveType {
     system: dto.is_system,
     active: dto.is_active,
     sortOrder: dto.sort_order,
+    carryOver: {
+      enabled: dto.carry_over_enabled ?? false,
+      maxDays: dto.carry_over_max_days === null || dto.carry_over_max_days === undefined || dto.carry_over_max_days === "" ? null : num(dto.carry_over_max_days),
+      expiryMonths: dto.carry_over_expiry_months ?? 3,
+    },
   };
 }
 

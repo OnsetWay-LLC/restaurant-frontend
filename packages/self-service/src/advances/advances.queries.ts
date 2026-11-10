@@ -7,6 +7,8 @@ import {
 
 import {
   cancelAdvance,
+  checkEligibility,
+  getMyAdvanceSummary,
   createAdvance,
   disburseAdvance,
   getAdvance,
@@ -32,7 +34,32 @@ export const advanceKeys = {
   list: (params: AdvanceParams) => ["advances", "list", params] as const,
   mine: (params: { status?: AdvanceStatus; page: number; limit: number }) => ["advances", "me", params] as const,
   detail: (id: string) => ["advances", "detail", id] as const,
+  eligibility: (employeeId: string, amount: number) => ["advances", "eligibility", employeeId, amount] as const,
+  mySummary: ["advances", "me", "summary"] as const,
 };
+
+/*
+ * W3 §1: checked as the amount is typed (the
+ * caller debounces); never retried.
+ */
+export function useEligibilityCheck(params: { employeeId?: string; amount: number }, enabled = true) {
+  return useQuery({
+    queryKey: advanceKeys.eligibility(params.employeeId ?? "", params.amount),
+    queryFn: () => checkEligibility(params.employeeId ? { employee_id: params.employeeId, amount: params.amount } : { amount: params.amount }),
+    enabled: enabled && params.amount > 0,
+    retry: false,
+    staleTime: 30_000,
+  });
+}
+
+export function useMyAdvanceSummary(enabled = true) {
+  return useQuery({
+    queryKey: advanceKeys.mySummary,
+    queryFn: getMyAdvanceSummary,
+    enabled,
+    retry: false,
+  });
+}
 
 export function useAdvances(params: AdvanceParams, enabled = true) {
   return useQuery({

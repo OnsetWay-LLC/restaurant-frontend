@@ -111,6 +111,7 @@ describe("leave types", () => {
   const type: LeaveType = {
     id: "t1", code: "ANNUAL", name: "Annual", paid: true, annualDays: 14, maxConsecutiveDays: null,
     allowExcess: true, conversionTarget: true, countsWeeklyOff: false, system: true, active: true, sortOrder: 10,
+    carryOver: { enabled: false, maxDays: null, expiryMonths: 3 },
   };
 
   it("new type: everything, never the code", () => {

@@ -4,6 +4,7 @@ import {
 
 import {
   CalendarCog,
+  CalendarSync,
   Plus,
   Star,
 } from "lucide-react";
@@ -41,6 +42,10 @@ import {
   LeaveTypeSheet,
 } from "./components/LeaveTypeSheet";
 
+import {
+  CarryOverSheet,
+} from "./components/CarryOverSheets";
+
 /*
  * ==========================================
  * LEAVE TYPES — /settings/leave-types
@@ -53,6 +58,10 @@ import {
  * your own; yearly days, paid or not, above
  * the balance allowed, and which one short
  * leaves and absences come from (★).
+ *
+ * W3 §6: whether what's left at year end
+ * moves to the next year (cap, expiry), set
+ * per type.
  */
 export function LeaveTypesPage() {
   const {
@@ -85,6 +94,12 @@ export function LeaveTypesPage() {
     setEditing,
   ] =
     useState<LeaveType | "new" | null>(null);
+
+  const [
+    carrying,
+    setCarrying,
+  ] =
+    useState<LeaveType | null>(null);
 
   const rows =
     query.data ?? [];
@@ -167,16 +182,40 @@ export function LeaveTypesPage() {
                   {type.allowExcess && <span>{t("types.excessShort")}</span>}
                   {type.maxConsecutiveDays && <span>{t("types.maxShort", { count: type.maxConsecutiveDays })}</span>}
                   {type.countsWeeklyOff && <span>{t("types.weeklyOffShort")}</span>}
+                  {type.carryOver.enabled && (
+                    <span className="inline-flex items-center gap-1 text-brand-primary">
+                      <CalendarSync
+                        aria-hidden="true"
+                        className="size-3"
+                      />
+                      {type.carryOver.maxDays === null
+                        ? t("carryOver.short", { count: type.carryOver.expiryMonths })
+                        : t("carryOver.shortCapped", { count: type.carryOver.expiryMonths, days: formatDays(type.carryOver.maxDays, locale) })}
+                    </span>
+                  )}
                 </p>
               </div>
               {canConfigure && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setEditing(type)}
-                >
-                  {t("types.edit")}
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setCarrying(type)}
+                  >
+                    <CalendarSync
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("carryOver.open")}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setEditing(type)}
+                  >
+                    {t("types.edit")}
+                  </Button>
+                </div>
               )}
             </li>
           ))}
@@ -188,6 +227,15 @@ export function LeaveTypesPage() {
           type={editing === "new" ? null : editing}
           onOpenChange={(open) => {
             if (!open) setEditing(null);
+          }}
+        />
+      )}
+
+      {carrying && (
+        <CarryOverSheet
+          type={carrying}
+          onOpenChange={(open) => {
+            if (!open) setCarrying(null);
           }}
         />
       )}

@@ -6,6 +6,7 @@ import {
   CalendarClock,
   CalendarRange,
   HandCoins,
+  ShieldAlert,
 } from "lucide-react";
 
 import {
@@ -25,12 +26,14 @@ import {
 
 import {
   ADVANCE_TONE,
+  eligibilityReasonKey,
   repaidPercent,
 } from "../advance-logic";
 
 import type {
   Advance,
   AdvanceStatus,
+  EligibilityReason,
   Installment,
 } from "../advances.types";
 
@@ -129,7 +132,7 @@ export function RepaymentProgress({
  * cash".
  */
 export function planText(
-  advance: Pick<Advance, "planType" | "installmentsCount" | "firstDueMonth">,
+  advance: Pick<Advance, "planType" | "installmentsCount" | "firstDueMonth"> & Partial<Pick<Advance, "percentOfSalary" | "percentageBase">>,
   t: (key: string, values?: Record<string, unknown>) => string,
   locale: string,
 ): string | null {
@@ -142,6 +145,13 @@ export function planText(
   }
 
   if (advance.planType === "single_payment") return t("plan.singleText", { month });
+
+  if (advance.planType === "percent_salary") {
+    return t(advance.percentageBase === "net" ? "plan.percentNetText" : "plan.percentText", {
+      percent: new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(advance.percentOfSalary ?? 0),
+      month,
+    });
+  }
 
   return t("plan.cashText");
 }
@@ -160,8 +170,20 @@ const LINE_TONE: Record<Installment["status"], "success" | "pending" | "inactive
 export function InstallmentsTable({
   lines,
   renderRun,
+  renderAction,
+  isOverdue,
 }: {
   lines: readonly Installment[];
+  /*
+   * W3 §4: a per-line button (defer) on
+   * manager screens.
+   */
+  renderAction?: (line: Installment) => ReactNode;
+  /*
+   * W3 §3: highlight a line whose month passed
+   * without a full deduction.
+   */
+  isOverdue?: (line: Installment) => boolean;
   /*
    * A link to the payroll run that deducted
    * the installment (manager screens).
@@ -197,13 +219,14 @@ export function InstallmentsTable({
             <th className="px-3 py-2 text-end font-semibold">{t("installments.paid")}</th>
             <th className="px-3 py-2 text-end font-semibold">{t("installments.left")}</th>
             <th className="px-3 py-2 text-start font-semibold">{t("installments.status")}</th>
+            {renderAction && <th className="px-3 py-2"><span className="sr-only">{t("installments.status")}</span></th>}
           </tr>
         </thead>
         <tbody className="divide-y divide-table-divider">
           {lines.map((line) => (
             <tr
               key={line.id}
-              className={line.status === "cancelled" ? "opacity-60" : undefined}
+              className={line.status === "cancelled" ? "opacity-60" : isOverdue?.(line) ? "bg-danger/5" : undefined}
             >
               <td className="px-3 py-2.5 tabular-nums text-fg-muted">{line.number}</td>
               <td className="px-3 py-2.5 font-medium text-fg">{monthText(line.month, locale)}</td>
@@ -216,6 +239,7 @@ export function InstallmentsTable({
                 </StatusBadge>
                 {line.payrollRunId && renderRun ? <span className="ms-2">{renderRun(line.payrollRunId)}</span> : null}
               </td>
+              {renderAction && <td className="px-3 py-2.5 text-end">{renderAction(line)}</td>}
             </tr>
           ))}
         </tbody>
@@ -354,5 +378,96 @@ export function AdvanceCard({
         </div>
       )}
     </li>
+  );
+}
+
+/*
+ * W3 §1: why a request is outside the advance
+ * policy, one line per reason (with the
+ * suggested number of installments when the
+ * salary left would be too low) and the most
+ * allowed.
+ */
+export function EligibilityReasonsList({
+  reasons,
+  maxAllowed,
+}: {
+  reasons: readonly EligibilityReason[];
+  maxAllowed?: number | null;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/advances",
+    );
+
+  const locale =
+    useAdvanceLocale();
+
+  return (
+    <ul className="list-disc space-y-0.5 ps-5 type-body-sm">
+      {reasons.map((reason) => (
+        <li key={reason.code}>
+          {t(eligibilityReasonKey(reason.code))}
+          {reason.suggestedInstallments ? ` — ${t("eligibility.suggested", { count: reason.suggestedInstallments })}` : null}
+        </li>
+      ))}
+      {maxAllowed !== null && maxAllowed !== undefined && (
+        <li className="font-semibold">{t("eligibility.maxAllowed", { amount: formatAdvanceAmount(maxAllowed, locale) })}</li>
+      )}
+    </ul>
+  );
+}
+
+/*
+ * The reasons in a banner: red when the
+ * policy blocks, amber when it only warns.
+ */
+export function EligibilityNotice({
+  tone,
+  title,
+  hint,
+  reasons,
+  maxAllowed,
+}: {
+  tone: "danger" | "warning" | "info";
+  title: ReactNode;
+  hint?: ReactNode;
+  reasons: readonly EligibilityReason[];
+  maxAllowed?: number | null;
+}) {
+  const box = {
+    danger: "border-danger/25 bg-danger/10",
+    warning: "border-warning/25 bg-warning/10",
+    info: "border-info/25 bg-info/10",
+  }[tone];
+
+  const icon = {
+    danger: "text-danger",
+    warning: "text-warning",
+    info: "text-info",
+  }[tone];
+
+  return (
+    <div
+      role={tone === "danger" ? "alert" : "status"}
+      className={`flex items-start gap-3 rounded-input border px-4 py-3 type-body-sm ${box}`}
+    >
+      <ShieldAlert
+        aria-hidden="true"
+        className={`mt-0.5 size-4 shrink-0 ${icon}`}
+      />
+      <div className="min-w-0 flex-1 space-y-1 text-fg-secondary">
+        <p className="font-medium text-fg">{title}</p>
+        {reasons.length > 0 && (
+          <EligibilityReasonsList
+            reasons={reasons}
+            maxAllowed={maxAllowed}
+          />
+        )}
+        {hint && <p className="type-caption">{hint}</p>}
+      </div>
+    </div>
   );
 }

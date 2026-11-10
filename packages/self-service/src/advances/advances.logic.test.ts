@@ -6,7 +6,13 @@ import {
   advanceRequestSchema,
   canCancelMyAdvance,
   defaultAdvanceTab,
+  eligibilityFromError,
+  eligibilityReasonKey,
   hrApproveSchema,
+  isValidSalaryPercent,
+  mapEligibilityCheck,
+  mapMyAdvanceSummary,
+  overrideReasonProblem,
   isOpenAdvance,
   mapAdvance,
   planPreview,
@@ -249,5 +255,69 @@ describe("paying out and repaying", () => {
     expect(fieldErrors(schema.safeParse({ amount: "20", accountId: "", reference: "" })).accountId).toBe("form.accountRequired");
     expect(schema.safeParse({ amount: "60", accountId: "acc1", reference: "" }).success).toBe(true);
     expect(toRepaymentRequest({ amount: "20.5", accountId: "acc1", reference: "" })).toEqual({ amount: 20.5, account_id: "acc1" });
+  });
+});
+
+describe("W3 — policy, percent plan, my summary", () => {
+  it("maps eligibility on the request (default: not checked)", () => {
+    expect(mapAdvance(dto).eligibility).toEqual({ status: "not_checked", reasons: [], overrideReason: null, overrideAt: null });
+    expect(
+      mapAdvance({ ...dto, eligibility_status: "overridden", eligibility_reasons: ["service_too_short", { code: "net_salary_below_minimum", suggested_installments: 6 }], eligibility_override_reason: "long-serving" }).eligibility,
+    ).toMatchObject({
+      status: "overridden",
+      reasons: [
+        { code: "service_too_short", suggestedInstallments: null },
+        { code: "net_salary_below_minimum", suggestedInstallments: 6 },
+      ],
+      overrideReason: "long-serving",
+    });
+    expect(mapAdvance({ ...dto, plan_type: "percent_salary", percent_of_salary: "12.50", percentage_base: "net" })).toMatchObject({ percentOfSalary: 12.5, percentageBase: "net" });
+  });
+
+  it("eligibility check and the 422 body", () => {
+    expect(mapEligibilityCheck({ status: "not_eligible", enforcement: "block", reasons: ["max_amount_exceeded"], max_allowed_amount: "150.0000", policy_id: "p1" })).toEqual({
+      eligible: false,
+      checked: true,
+      enforcement: "block",
+      reasons: [{ code: "max_amount_exceeded", suggestedInstallments: null }],
+      maxAllowed: 150,
+    });
+    expect(mapEligibilityCheck({ status: "not_checked", enforcement: null, reasons: [], max_allowed_amount: null, policy_id: null })).toMatchObject({ eligible: true, checked: false });
+    expect(eligibilityFromError({ reasons: ["max_concurrent_exceeded"], max_allowed_amount: 90 })).toEqual({ reasons: [{ code: "max_concurrent_exceeded", suggestedInstallments: null }], maxAllowed: 90 });
+    expect(eligibilityFromError(undefined)).toEqual({ reasons: [], maxAllowed: null });
+    expect(eligibilityReasonKey("service_too_short")).toBe("eligibility.reasons.service_too_short");
+    expect(eligibilityReasonKey("whatever")).toBe("eligibility.reasons.other");
+  });
+
+  it("override reason: 10–500 characters", () => {
+    expect(overrideReasonProblem(" ")).toBe("form.overrideRequired");
+    expect(overrideReasonProblem("too short")).toBe("form.overrideTooShort");
+    expect(overrideReasonProblem("a long enough reason")).toBeNull();
+    expect(overrideReasonProblem("x".repeat(501))).toBe("form.tooLong");
+  });
+
+  it("percent of salary: 0.01–100, two decimals", () => {
+    expect(isValidSalaryPercent("0.01")).toBe(true);
+    expect(isValidSalaryPercent("100")).toBe(true);
+    expect(isValidSalaryPercent("0")).toBe(false);
+    expect(isValidSalaryPercent("100.5")).toBe(false);
+    expect(isValidSalaryPercent("12.345")).toBe(false);
+
+    const schema = hrApproveSchema("2026-10-11");
+    const v = { planType: "percent_salary" as const, count: "", percent: "15", firstMonth: "2026-11", note: "" };
+
+    expect(schema.safeParse(v).success).toBe(true);
+    expect(schema.safeParse({ ...v, percent: "" }).success).toBe(false);
+    expect(toHrApproveRequest(v)).toEqual({ plan_type: "percent_salary", percent_of_salary: 15, first_due_month: "2026-11" });
+    expect(planPreview(80, { planType: "percent_salary", count: "", firstMonth: "2026-11" })).toEqual([]);
+  });
+
+  it("my summary", () => {
+    expect(mapMyAdvanceSummary({ open_advances: 1, remaining_balance: "60.0000", next_installment: { due_month: "2026-12-01", expected_amount: "20.0000" } })).toEqual({
+      openAdvances: 1,
+      remaining: 60,
+      next: { month: "2026-12", amount: 20 },
+    });
+    expect(mapMyAdvanceSummary({ open_advances: 0, remaining_balance: "0", next_installment: null }).next).toBeNull();
   });
 });

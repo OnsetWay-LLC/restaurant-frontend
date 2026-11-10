@@ -1,5 +1,7 @@
-import type {
-  ReactElement,
+import {
+  useEffect,
+  useState,
+  type ReactElement,
 } from "react";
 
 import {
@@ -8,7 +10,16 @@ import {
 
 import {
   Controller,
+  useWatch,
 } from "react-hook-form";
+
+import {
+  useCan,
+} from "@onsetway/access-control";
+
+import {
+  toApiError,
+} from "@onsetway/api-client";
 
 import {
   fieldErrorText,
@@ -31,18 +42,53 @@ import {
 
 import {
   advanceRequestSchema,
+  eligibilityFromError,
+  overrideReasonProblem,
   toAdvanceRequest,
   type AdvanceRequestFormValues,
 } from "../advance-logic";
 
 import {
-  useCreateAdvance,
-} from "../advances.queries";
+  ADV,
+} from "../advance-permissions";
 
 import {
+  useCreateAdvance,
+  useEligibilityCheck,
+} from "../advances.queries";
+
+import type {
+  EligibilityReason,
+} from "../advances.types";
+
+import {
+  EligibilityNotice,
   formatAdvanceAmount,
   useAdvanceLocale,
 } from "./advance-ui";
+
+const MONEY = /^\d+(\.\d{1,4})?$/;
+
+/*
+ * The amount (and employee) the policy is
+ * checked for, once typing pauses.
+ */
+function useDebounced<T>(value: T, delay = 500): T {
+  const [
+    current,
+    setCurrent,
+  ] =
+    useState(value);
+
+  useEffect(() => {
+    const timer =
+      setTimeout(() => setCurrent(value), delay);
+
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+
+  return current;
+}
 
 export interface AdvanceEmployeeFieldProps {
   value: string;
@@ -65,6 +111,15 @@ export interface AdvanceEmployeeFieldProps {
  * 403 NOT_ALLOWED_FOR_OTHERS). One open
  * request per employee (409
  * ADVANCE_ALREADY_OPEN).
+ *
+ * W3 §1: the advance policy is checked as the
+ * amount is typed (POST …/eligibility-check).
+ * A "block" policy answers 422
+ * ADVANCE_NOT_ELIGIBLE: whoever has
+ * hr.advance.override_eligibility may send it
+ * again with a reason (override_reason, 10–500
+ * characters); a "warn" policy lets it through
+ * for the approver to see.
  */
 export function RequestAdvanceSheet({
   onOpenChange,
@@ -93,6 +148,27 @@ export function RequestAdvanceSheet({
 
   const create =
     useCreateAdvance();
+
+  const canOverride =
+    useCan(ADV.overrideEligibility);
+
+  const [
+    blocked,
+    setBlocked,
+  ] =
+    useState<{ amount: string; employeeId: string; reasons: EligibilityReason[]; maxAllowed: number | null } | null>(null);
+
+  const [
+    overrideReason,
+    setOverrideReason,
+  ] =
+    useState("");
+
+  const [
+    overrideError,
+    setOverrideError,
+  ] =
+    useState<string | null>(null);
 
   const {
     form,
@@ -126,6 +202,42 @@ export function RequestAdvanceSheet({
   } =
     form.formState;
 
+  const watched =
+    useWatch({
+      control: form.control,
+    });
+
+  const amountText =
+    (watched.amount ?? "").trim();
+
+  const employeeId =
+    watched.employeeId ?? "";
+
+  const checkFor =
+    useDebounced({ amount: amountText, employeeId });
+
+  const checkReady =
+    MONEY.test(checkFor.amount) && Number(checkFor.amount) > 0 && (!behalf || Boolean(checkFor.employeeId));
+
+  const check =
+    useEligibilityCheck(
+      { employeeId: behalf ? checkFor.employeeId : undefined, amount: Number(checkFor.amount) },
+      checkReady,
+    );
+
+  /*
+   * The server's refusal counts only for the
+   * amount and employee it was given for.
+   */
+  const activeBlock =
+    blocked && blocked.amount === amountText && blocked.employeeId === employeeId ? blocked : null;
+
+  const warning =
+    activeBlock ?? (checkReady && check.data && check.data.checked && !check.data.eligible ? { reasons: check.data.reasons, maxAllowed: check.data.maxAllowed } : null);
+
+  const blocking =
+    Boolean(activeBlock) || check.data?.enforcement === "block";
+
   return (
     <FormSheet
       open
@@ -137,8 +249,37 @@ export function RequestAdvanceSheet({
       isDirty={isDirty}
       alert={alert}
       onSubmit={submit(async (v) => {
-        const created =
-          await create.mutateAsync(toAdvanceRequest(v));
+        const body =
+          toAdvanceRequest(v);
+
+        if (activeBlock) {
+          const problem =
+            canOverride ? overrideReasonProblem(overrideReason) : null;
+
+          if (problem) {
+            setOverrideError(problem);
+
+            return;
+          }
+
+          if (canOverride) body.override_reason = overrideReason.trim();
+        }
+
+        let created;
+
+        try {
+          created =
+            await create.mutateAsync(body);
+        } catch (error) {
+          const apiError =
+            toApiError(error);
+
+          if (apiError.code === "ADVANCE_NOT_ELIGIBLE") {
+            setBlocked({ amount: v.amount.trim(), employeeId: v.employeeId, ...eligibilityFromError(apiError.data) });
+          }
+
+          throw error;
+        }
 
         toast.success(
           t("request.sent", {
@@ -186,6 +327,38 @@ export function RequestAdvanceSheet({
           {...form.register("amount")}
         />
       </FormField>
+
+      {warning && warning.reasons.length > 0 && (
+        <EligibilityNotice
+          tone={blocking ? "danger" : "warning"}
+          title={t(blocking ? "eligibility.blockedTitle" : "eligibility.warnTitle")}
+          hint={t(blocking ? (canOverride ? "eligibility.blockedOverrideHint" : "eligibility.blockedHint") : "eligibility.warnHint")}
+          reasons={warning.reasons}
+          maxAllowed={warning.maxAllowed}
+        />
+      )}
+
+      {activeBlock && canOverride && (
+        <FormField
+          id="advance-override"
+          label={t("eligibility.overrideReason")}
+          description={t("eligibility.overrideReasonHint")}
+          required
+          error={overrideError ? t(overrideError) : undefined}
+        >
+          <Textarea
+            id="advance-override"
+            rows={2}
+            maxLength={500}
+            value={overrideReason}
+            isInvalid={Boolean(overrideError)}
+            onChange={(event) => {
+              setOverrideReason(event.target.value);
+              setOverrideError(null);
+            }}
+          />
+        </FormField>
+      )}
 
       <FormField
         id="advance-reason"

@@ -6,6 +6,7 @@ import {
   Banknote,
   CalendarRange,
   Coins,
+  Percent,
 } from "lucide-react";
 
 import {
@@ -55,9 +56,14 @@ import {
   fieldErrorText,
 } from "../../../security/users/components/field-error";
 
+import {
+  AdvanceEligibilityNotice,
+} from "./AdvanceEligibilityNotice";
+
 const PLAN_ICON: Record<PlanType, ReactNode> = {
   installments: <CalendarRange className="size-4" />,
   single_payment: <Coins className="size-4" />,
+  percent_salary: <Percent className="size-4" />,
   manual_cash: <Banknote className="size-4" />,
 };
 
@@ -72,13 +78,19 @@ const PLAN_ICON: Record<PlanType, ReactNode> = {
  * - Monthly installments: how many (1–60) and
  *   the first month
  * - One payment: which month
+ * - Share of the salary (W3 §2): a percent
+ *   (0.01–100) of each month's salary from the
+ *   first month, until the balance is paid —
+ *   the schedule is an estimate on the basic
+ *   salary, worked out by the server
  * - Cash only: no installments, repaid at the
  *   till
  *
  * The schedule is shown as you choose (the
  * rounding left-over on the last installment,
  * as the server does). The first month can't
- * be in the past.
+ * be in the past. A request outside the
+ * advance policy shows why first (W3 §1).
  */
 export function HrApproveSheet({
   advance,
@@ -114,11 +126,14 @@ export function HrApproveSheet({
       defaultValues: {
         planType: "installments",
         count: "3",
+        percent: "",
         firstMonth: today.slice(0, 7),
         note: "",
       },
       fieldCodes: {
         INVALID_FIRST_DUE_MONTH: "firstMonth",
+        PERCENT_EXCEEDS_POLICY: "percent",
+        INSTALLMENTS_EXCEED_POLICY: "count",
       },
     });
 
@@ -161,6 +176,8 @@ export function HrApproveSheet({
       })}
       size="md"
     >
+      <AdvanceEligibilityNotice advance={advance} />
+
       <Controller
         control={form.control}
         name="planType"
@@ -177,7 +194,7 @@ export function HrApproveSheet({
               value={field.value || undefined}
               onValueChange={(next) => {
                 field.onChange(next);
-                form.clearErrors(["count", "firstMonth"]);
+                form.clearErrors(["count", "percent", "firstMonth"]);
               }}
               isInvalid={Boolean(errors.planType)}
               options={PLAN_TYPES.map((plan) => ({
@@ -219,9 +236,26 @@ export function HrApproveSheet({
               />
             </FormField>
           )}
+          {values.planType === "percent_salary" && (
+            <FormField
+              id="advance-percent"
+              label={t("hr.percent")}
+              description={t("hr.percentHint")}
+              required
+              error={fieldErrorText(errors.percent, t)}
+            >
+              <Input
+                id="advance-percent"
+                inputMode="decimal"
+                dir="ltr"
+                isInvalid={Boolean(errors.percent)}
+                {...form.register("percent")}
+              />
+            </FormField>
+          )}
           <FormField
             id="advance-first-month"
-            label={t(values.planType === "installments" ? "hr.firstMonth" : "hr.paymentMonth")}
+            label={t(values.planType === "single_payment" ? "hr.paymentMonth" : "hr.firstMonth")}
             required
             error={fieldErrorText(errors.firstMonth, t)}
           >
@@ -239,6 +273,10 @@ export function HrApproveSheet({
       {values.planType === "manual_cash" ? (
         <p className="rounded-2xl bg-surface-muted px-4 py-3 type-body-sm text-fg-secondary">
           {t("hr.cashNote")}
+        </p>
+      ) : values.planType === "percent_salary" ? (
+        <p className="rounded-2xl bg-surface-muted px-4 py-3 type-body-sm text-fg-secondary">
+          {t("hr.percentNote")}
         </p>
       ) : (
         preview.length > 0 && (

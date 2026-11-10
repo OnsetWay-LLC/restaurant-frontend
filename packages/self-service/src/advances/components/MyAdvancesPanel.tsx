@@ -3,10 +3,12 @@ import {
 } from "react";
 
 import {
+  CalendarClock,
   ChevronDown,
   HandCoins,
   Lock,
   Plus,
+  Wallet,
 } from "lucide-react";
 
 import {
@@ -24,6 +26,7 @@ import {
   ErrorState,
   InfoBanner,
   Skeleton,
+  StatTile,
   toast,
 } from "@onsetway/ui";
 
@@ -34,6 +37,7 @@ import {
 
 import {
   useDecideAdvance,
+  useMyAdvanceSummary,
   useMyAdvances,
 } from "../advances.queries";
 
@@ -43,7 +47,10 @@ import type {
 
 import {
   AdvanceCard,
+  formatAdvanceAmount,
   InstallmentsTable,
+  monthText,
+  useAdvanceLocale,
 } from "./advance-ui";
 
 import {
@@ -65,6 +72,9 @@ const MY_LIMIT = 50;
  * - Each advance: status, how it's paid back,
  *   repaid so far, the installments (open /
  *   close), Cancel while it waits
+ * - W3 §3: what's still owed and the next
+ *   installment (GET …/me/summary), when
+ *   something is owed
  */
 export function MyAdvancesPanel() {
   const {
@@ -86,6 +96,15 @@ export function MyAdvancesPanel() {
 
   const decide =
     useDecideAdvance();
+
+  const summary =
+    useMyAdvanceSummary();
+
+  const locale =
+    useAdvanceLocale();
+
+  const owed =
+    summary.data && (summary.data.openAdvances > 0 || summary.data.remaining > 0) ? summary.data : null;
 
   const [
     asking,
@@ -139,6 +158,36 @@ export function MyAdvancesPanel() {
           {t("mine.ask")}
         </Button>
       </div>
+
+      {owed && (
+        <div className="grid gap-3 sm:grid-cols-3">
+          <StatTile
+            icon={<HandCoins />}
+            label={t("mine.summary.open")}
+            value={owed.openAdvances}
+          />
+          <StatTile
+            tone={owed.remaining > 0 ? "warning" : "neutral"}
+            icon={<Wallet />}
+            label={t("mine.summary.remaining")}
+            value={formatAdvanceAmount(owed.remaining, locale)}
+          />
+          <StatTile
+            icon={<CalendarClock />}
+            label={t("mine.summary.next")}
+            value={
+              owed.next ? (
+                <span className="inline-flex flex-wrap items-baseline gap-x-1.5">
+                  <span className="tabular-nums">{formatAdvanceAmount(owed.next.amount, locale)}</span>
+                  {owed.next.month && <span className="type-caption font-medium text-fg-muted">{monthText(owed.next.month, locale)}</span>}
+                </span>
+              ) : (
+                "—"
+              )
+            }
+          />
+        </div>
+      )}
 
       {open && (
         <InfoBanner

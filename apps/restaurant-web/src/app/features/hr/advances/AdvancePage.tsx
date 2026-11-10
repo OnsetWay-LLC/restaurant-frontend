@@ -1,10 +1,13 @@
-import type {
-  ReactNode,
+import {
+  useState,
+  type ReactNode,
 } from "react";
 
 import {
   ArrowUpRight,
   Banknote,
+  CalendarClock,
+  CalendarCog,
   CalendarRange,
   CircleDollarSign,
   HandCoins,
@@ -33,6 +36,7 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  Button,
   EmptyState,
   InfoBanner,
   SectionCard,
@@ -42,19 +46,24 @@ import {
 } from "@onsetway/ui";
 
 import {
+  ADV,
   AdvanceStatusBadge,
   formatAdvanceAmount,
   InstallmentsTable,
   monthText,
   PAY,
+  PLAN_TYPES,
   planText,
   RepaymentProgress,
   useAdvance,
   type Advance,
+  type Installment,
+  type PlanType,
 } from "@onsetway/self-service";
 
 import {
   formatDay,
+  todayDay,
 } from "../../../lib/calendar-day";
 
 import {
@@ -72,6 +81,116 @@ import {
 import {
   useHeadOfficeCan,
 } from "../../../lib/use-head-office-can";
+
+import {
+  canDeferLine,
+  canReschedule,
+  isOverdueLine,
+} from "./advance-admin-logic";
+
+import {
+  usePlanChanges,
+} from "./advance-admin.queries";
+
+import type {
+  PlanChange,
+  PlanSnapshot,
+} from "./advance-admin.types";
+
+import {
+  AdvanceEligibilityNotice,
+} from "./components/AdvanceEligibilityNotice";
+
+import {
+  DeferSheet,
+} from "./components/PlanChangeSheets";
+
+/*
+ * A plan before / after a change, in words
+ * (W3 §4 history).
+ */
+function snapshotText(snapshot: PlanSnapshot | null, t: (key: string, values?: Record<string, unknown>) => string, locale: string): string | null {
+  if (!snapshot?.planType || !(PLAN_TYPES as readonly string[]).includes(snapshot.planType)) return null;
+
+  return planText(
+    {
+      planType: snapshot.planType as PlanType,
+      installmentsCount: snapshot.installmentsCount,
+      firstDueMonth: snapshot.firstMonth,
+      percentOfSalary: snapshot.percentOfSalary,
+    },
+    t,
+    locale,
+  );
+}
+
+function PlanChangesList({
+  changes,
+  when,
+}: {
+  changes: readonly PlanChange[];
+  when: (iso: string | null) => string;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/advances",
+    );
+
+  const locale =
+    i18n.resolvedLanguage ??
+    "en";
+
+  return (
+    <ul className="divide-y divide-table-divider overflow-hidden rounded-card border border-border bg-surface">
+      {changes.map((change) => {
+        const before =
+          snapshotText(change.before, t, locale);
+
+        const after =
+          snapshotText(change.after, t, locale);
+
+        return (
+          <li
+            key={change.id}
+            className="space-y-1 px-4 py-3"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-semibold text-fg">{t(`changes.kinds.${change.kind}`)}</p>
+              <p className="type-caption text-fg-muted">
+                {when(change.at)}
+                {change.by && (
+                  <>
+                    {" · "}
+                    <bdi>{change.by}</bdi>
+                  </>
+                )}
+              </p>
+            </div>
+            {before && (
+              <p className="type-body-sm text-fg-secondary">{t("changes.before", { plan: before })}</p>
+            )}
+            {after && (
+              <p className="type-body-sm font-medium text-fg">{t("changes.after", { plan: after })}</p>
+            )}
+            {change.kind === "defer" && change.after?.months ? (
+              <p className="type-body-sm text-fg-secondary">{t("changes.deferredBy", { count: change.after.months })}</p>
+            ) : null}
+            {change.reason && (
+              <p
+                dir="auto"
+                className="rounded-xl bg-surface-muted px-3 py-2 type-body-sm text-fg-secondary"
+              >
+                {change.reason}
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /*
  * A journal entry the advance made (payout,
@@ -217,6 +336,10 @@ function pathItems(advance: Advance, t: (key: string, values?: Record<string, un
  *   left, status
  * - Repayments: salary deduction or cash,
  *   with their journal entry
+ * - W3: outside-the-policy notice (§1), late
+ *   installments highlighted (§3), change the
+ *   plan / defer one installment and their
+ *   history (§4)
  */
 export function AdvancePage() {
   const {
@@ -243,6 +366,23 @@ export function AdvancePage() {
 
   const decisions =
     useAdvanceDecisions();
+
+  const planPerms = {
+    planAmend: useCan(ADV.planAmend),
+    installmentDefer: useCan(ADV.installmentDefer),
+  };
+
+  const changes =
+    usePlanChanges(advanceId, advance?.status === "disbursed" || advance?.status === "settled");
+
+  const [
+    deferring,
+    setDeferring,
+  ] =
+    useState<Installment | null>(null);
+
+  const currentMonth =
+    todayDay().slice(0, 7);
 
   const notFound =
     query.isError &&
@@ -303,7 +443,9 @@ export function AdvancePage() {
           actions: actions ? <div className="flex flex-wrap gap-2">{actions}</div> : undefined,
         }}
         notices={
-          advance?.status === "rejected" && advance.rejectionReason ? (
+          advance && (advance.status === "pending_manager" || advance.status === "pending_hr") && (advance.eligibility.status === "not_eligible" || advance.eligibility.status === "overridden") ? (
+            <AdvanceEligibilityNotice advance={advance} />
+          ) : advance?.status === "rejected" && advance.rejectionReason ? (
             <InfoBanner
               tone="danger"
               icon={<HandCoins />}
@@ -425,11 +567,68 @@ export function AdvancePage() {
                       <InstallmentsTable
                         lines={advance.lines}
                         renderRun={(id) => <RunLink id={id} />}
+                        isOverdue={advance.status === "disbursed" ? (line) => isOverdueLine(line, currentMonth) : undefined}
+                        renderAction={
+                          planPerms.installmentDefer && advance.status === "disbursed"
+                            ? (line) =>
+                                canDeferLine(advance, line, planPerms, decisions.isOwn(advance)) ? (
+                                  <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    onClick={() => setDeferring(line)}
+                                  >
+                                    <CalendarClock
+                                      aria-hidden="true"
+                                      className="size-4"
+                                    />
+                                    {t("defer.open")}
+                                  </Button>
+                                ) : null
+                            : undefined
+                        }
                       />
                       <p className="type-caption text-fg-muted">{t("detail.payrollNote")}</p>
                     </div>
                   ),
                 },
+                ...(paidOut
+                  ? [
+                      {
+                        value: "changes",
+                        label: t("changes.tab"),
+                        count: changes.data?.length,
+                        icon: (
+                          <CalendarCog
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ),
+                        content: changes.isError ? (
+                          <InfoBanner
+                            tone="danger"
+                            icon={<CalendarCog />}
+                            title={t("changes.error")}
+                          />
+                        ) : (changes.data?.length ?? 0) === 0 ? (
+                          <EmptyState
+                            icon={
+                              <CalendarCog
+                                aria-hidden="true"
+                                className="size-6"
+                              />
+                            }
+                            title={t("changes.empty")}
+                            description={t("changes.emptyHint")}
+                          />
+                        ) : (
+                          <PlanChangesList
+                            changes={changes.data ?? []}
+                            when={when}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
                 {
                   value: "repayments",
                   label: t("detail.tabs.repayments"),
@@ -481,6 +680,24 @@ export function AdvancePage() {
       />
 
       {decisions.dialogs}
+
+      {advance && deferring && (
+        <DeferSheet
+          advance={advance}
+          line={deferring}
+          onOpenChange={(open) => {
+            if (!open) setDeferring(null);
+          }}
+          onReschedule={
+            canReschedule(advance, planPerms, decisions.isOwn(advance))
+              ? () => {
+                  setDeferring(null);
+                  decisions.openReschedule(advance);
+                }
+              : undefined
+          }
+        />
+      )}
     </>
   );
 }

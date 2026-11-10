@@ -5,6 +5,7 @@ import {
 
 import {
   Banknote,
+  CalendarCog,
   Check,
   HandCoins,
   X,
@@ -56,13 +57,22 @@ import {
   RepaymentSheet,
 } from "./PaymentSheets";
 
+import {
+  RescheduleSheet,
+} from "./PlanChangeSheets";
+
+import {
+  canReschedule,
+} from "../advance-admin-logic";
+
 type Open =
   | { kind: "manager"; advance: Advance }
   | { kind: "hr"; advance: Advance }
   | { kind: "reject"; advance: Advance }
   | { kind: "cancel"; advance: Advance }
   | { kind: "disburse"; advance: Advance }
-  | { kind: "repay"; advance: Advance };
+  | { kind: "repay"; advance: Advance }
+  | { kind: "reschedule"; advance: Advance };
 
 /*
  * ==========================================
@@ -80,13 +90,16 @@ type Open =
  *   repayment plan / reject
  * - Approved → pay out (accountant) / cancel
  *   (HR)
- * - Paid out → record a cash repayment
+ * - Paid out → record a cash repayment;
+ *   change the plan for what's left (W3 §4)
  *
  * Not on your own advance.
  */
 export function useAdvanceDecisions(): {
   actionsFor: (advance: Advance, size?: "sm" | "md") => ReactNode;
   dialogs: ReactNode;
+  openReschedule: (advance: Advance) => void;
+  isOwn: (advance: Advance) => boolean;
 } {
   const {
     t,
@@ -106,8 +119,16 @@ export function useAdvanceDecisions(): {
     repay: useCan(ADV.repay),
   };
 
+  const planPerms = {
+    planAmend: useCan(ADV.planAmend),
+    installmentDefer: useCan(ADV.installmentDefer),
+  };
+
   const me =
     useMe();
+
+  const isOwn = (advance: Advance) =>
+    Boolean(me.employeeId) && me.employeeId === advance.employeeId;
 
   const showError =
     useHrErrorToast();
@@ -135,8 +156,10 @@ export function useAdvanceDecisions(): {
   };
 
   const actionsFor = (advance: Advance, size: "sm" | "md" = "sm") => {
-    const can =
-      advanceActions(advance, perms, Boolean(me.employeeId) && me.employeeId === advance.employeeId);
+    const can = {
+      ...advanceActions(advance, perms, isOwn(advance)),
+      reschedule: canReschedule(advance, planPerms, isOwn(advance)),
+    };
 
     if (!Object.values(can).some(Boolean)) return null;
 
@@ -198,6 +221,19 @@ export function useAdvanceDecisions(): {
               className="size-4"
             />
             {t("decide.disburse")}
+          </Button>
+        )}
+        {can.reschedule && (
+          <Button
+            size={size}
+            variant="outline"
+            onClick={() => setOpen({ kind: "reschedule", advance })}
+          >
+            <CalendarCog
+              aria-hidden="true"
+              className="size-4"
+            />
+            {t("reschedule.open")}
           </Button>
         )}
         {can.repay && (
@@ -324,8 +360,19 @@ export function useAdvanceDecisions(): {
     );
   }
 
+  if (open?.kind === "reschedule") {
+    dialogs = (
+      <RescheduleSheet
+        advance={open.advance}
+        onOpenChange={close}
+      />
+    );
+  }
+
   return {
     actionsFor,
     dialogs,
+    openReschedule: (advance: Advance) => setOpen({ kind: "reschedule", advance }),
+    isOwn,
   };
 }

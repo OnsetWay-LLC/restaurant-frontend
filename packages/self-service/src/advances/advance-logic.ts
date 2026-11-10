@@ -9,6 +9,12 @@ import {
   type AdvanceStatus,
   type CreateAdvanceDto,
   type DisburseDto,
+  type EligibilityCheck,
+  type EligibilityCheckDto,
+  type EligibilityReason,
+  type EligibilityReasonDto,
+  type MyAdvanceSummary,
+  type MyAdvanceSummaryDto,
   type HrApproveDto,
   type PlanType,
   type RepaymentDto,
@@ -33,6 +39,28 @@ export function fromUnits(units: number): number {
 
 const month = (day: string | null | undefined) => (day ? day.slice(0, 7) : null);
 
+/*
+ * W3 §1: reasons come as codes, or as
+ * { code, suggested_installments }.
+ */
+export function mapEligibilityReasons(list: readonly EligibilityReasonDto[] | null | undefined): EligibilityReason[] {
+  return (list ?? [])
+    .map((entry) =>
+      typeof entry === "string"
+        ? { code: entry, suggestedInstallments: null }
+        : { code: String(entry?.code ?? ""), suggestedInstallments: typeof entry?.suggested_installments === "number" ? entry.suggested_installments : null },
+    )
+    .filter((entry) => entry.code !== "");
+}
+
+const optionalNumber = (value: string | number | null | undefined): number | null => {
+  if (value === null || value === undefined || value === "") return null;
+
+  const parsed = Number(value);
+
+  return Number.isFinite(parsed) ? parsed : null;
+};
+
 export function mapAdvance(dto: AdvanceDto): Advance {
   return {
     id: dto.id,
@@ -48,6 +76,14 @@ export function mapAdvance(dto: AdvanceDto): Advance {
     planType: dto.plan_type,
     installmentsCount: dto.installments_count,
     firstDueMonth: month(dto.first_due_month),
+    percentOfSalary: optionalNumber(dto.percent_of_salary),
+    percentageBase: dto.percentage_base ?? null,
+    eligibility: {
+      status: dto.eligibility_status ?? "not_checked",
+      reasons: mapEligibilityReasons(dto.eligibility_reasons),
+      overrideReason: dto.eligibility_override_reason ?? null,
+      overrideAt: dto.eligibility_override_at ?? null,
+    },
     remaining: Number(dto.remaining_balance),
     managerDecidedAt: dto.manager_decided_at,
     managerNote: dto.manager_note,
@@ -271,6 +307,18 @@ export function toAdvanceRequest(v: AdvanceRequestFormValues): CreateAdvanceDto 
 export const MAX_INSTALLMENTS = 60;
 
 /*
+ * W3 §2: a share of the salary, 0.01–100 (two
+ * decimals at most).
+ */
+const PERCENT = /^\d{1,3}(\.\d{1,2})?$/;
+
+export function isValidSalaryPercent(value: string): boolean {
+  const text = value.trim();
+
+  return PERCENT.test(text) && Number(text) >= 0.01 && Number(text) <= 100;
+}
+
+/*
  * HR's approval: the plan decides which
  * fields count. The first due month can't be
  * in the past (422 INVALID_FIRST_DUE_MONTH).
@@ -280,8 +328,9 @@ export function hrApproveSchema(today: string) {
 
   return z
     .object({
-      planType: z.union([z.enum(["installments", "single_payment", "manual_cash"]), z.literal("")]),
+      planType: z.union([z.enum(["installments", "single_payment", "percent_salary", "manual_cash"]), z.literal("")]),
       count: z.string().trim(),
+      percent: z.string().trim().optional(),
       firstMonth: z.string(),
       note: reasonText,
     })
@@ -301,6 +350,11 @@ export function hrApproveSchema(today: string) {
         else if (!/^\d+$/.test(v.count) || count < 1 || count > MAX_INSTALLMENTS) issue("count", "form.countRange");
       }
 
+      if (v.planType === "percent_salary") {
+        if (!v.percent) issue("percent", "form.percentRequired");
+        else if (!isValidSalaryPercent(v.percent)) issue("percent", "form.percentRange");
+      }
+
       if (v.planType !== "manual_cash") {
         if (!PERIOD.test(v.firstMonth)) issue("firstMonth", "form.firstMonthRequired");
         else if (v.firstMonth < current) issue("firstMonth", "form.firstMonthPast");
@@ -316,6 +370,7 @@ export function toHrApproveRequest(v: HrApproveFormValues): HrApproveDto {
   };
 
   if (v.planType === "installments") body.installments_count = Number(v.count);
+  if (v.planType === "percent_salary") body.percent_of_salary = Number(v.percent ?? "");
   if (v.planType !== "manual_cash") body.first_due_month = v.firstMonth;
   if (v.note.trim()) body.note = v.note.trim();
 
@@ -361,4 +416,72 @@ export function toRepaymentRequest(v: RepaymentFormValues): RepaymentDto {
   if (v.reference.trim()) body.reference = v.reference.trim();
 
   return body;
+}
+
+// ---------- W3 §1 eligibility ----------
+/*
+ * Reasons the policy gives; anything else is
+ * shown as a general "outside the policy".
+ */
+export const ELIGIBILITY_REASONS = [
+  "service_too_short",
+  "max_amount_exceeded",
+  "max_concurrent_exceeded",
+  "net_salary_below_minimum",
+] as const;
+
+export function eligibilityReasonKey(code: string): string {
+  return (ELIGIBILITY_REASONS as readonly string[]).includes(code) ? `eligibility.reasons.${code}` : "eligibility.reasons.other";
+}
+
+export function mapEligibilityCheck(dto: EligibilityCheckDto): EligibilityCheck {
+  const reasons = mapEligibilityReasons(dto.reasons);
+
+  return {
+    eligible: dto.status !== "not_eligible" && reasons.length === 0,
+    checked: dto.status !== "not_checked",
+    enforcement: dto.enforcement ?? null,
+    reasons,
+    maxAllowed: optionalNumber(dto.max_allowed_amount),
+  };
+}
+
+/*
+ * 422 ADVANCE_NOT_ELIGIBLE carries reasons[]
+ * and max_allowed_amount.
+ */
+export function eligibilityFromError(data: Record<string, unknown> | null | undefined): { reasons: EligibilityReason[]; maxAllowed: number | null } {
+  const reasons = Array.isArray(data?.reasons) ? mapEligibilityReasons(data.reasons as EligibilityReasonDto[]) : [];
+  const max = data?.max_allowed_amount;
+
+  return { reasons, maxAllowed: typeof max === "string" || typeof max === "number" ? optionalNumber(max) : null };
+}
+
+/*
+ * The override reason: 10–500 characters.
+ */
+export function overrideReasonProblem(text: string): string | null {
+  const value = text.trim();
+
+  if (!value) return "form.overrideRequired";
+  if (value.length < 10) return "form.overrideTooShort";
+  if (value.length > 500) return "form.tooLong";
+
+  return null;
+}
+
+// ---------- W3 §3 my summary ----------
+export function mapMyAdvanceSummary(dto: MyAdvanceSummaryDto): MyAdvanceSummary {
+  const next = dto.next_installment;
+
+  return {
+    openAdvances: Number(dto.open_advances ?? 0),
+    remaining: Number(dto.remaining_balance ?? 0),
+    next: next
+      ? {
+          month: month(next.due_month ?? null),
+          amount: Number(next.expected_amount ?? next.amount ?? 0),
+        }
+      : null,
+  };
 }

@@ -9,6 +9,8 @@ import type {
 
 import {
   mapAdvance,
+  mapEligibilityCheck,
+  mapMyAdvanceSummary,
 } from "./advance-logic";
 
 import type {
@@ -17,7 +19,11 @@ import type {
   AdvanceStatus,
   CreateAdvanceDto,
   DisburseDto,
+  EligibilityCheck,
+  EligibilityCheckDto,
   HrApproveDto,
+  MyAdvanceSummary,
+  MyAdvanceSummaryDto,
   RepaymentDto,
 } from "./advances.types";
 
@@ -111,4 +117,23 @@ export async function recordRepayment(id: string, body: RepaymentDto, idempotenc
   });
 
   return mapAdvance(data);
+}
+
+/*
+ * W3 §1: POST /employee-advances/eligibility-check
+ * — yourself, or anyone with hr.advance.*.
+ */
+export async function checkEligibility(body: { employee_id?: string; amount: number }): Promise<EligibilityCheck> {
+  const { data } = await client().post<EligibilityCheckDto>("/employee-advances/eligibility-check", body);
+
+  return mapEligibilityCheck(data);
+}
+
+/*
+ * W3 §3: GET /employee-advances/me/summary
+ */
+export async function getMyAdvanceSummary(): Promise<MyAdvanceSummary> {
+  const { data } = await client().get<MyAdvanceSummaryDto>("/employee-advances/me/summary");
+
+  return mapMyAdvanceSummary(data);
 }
