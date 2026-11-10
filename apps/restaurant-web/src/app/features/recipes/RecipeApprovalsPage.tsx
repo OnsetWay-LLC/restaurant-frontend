@@ -74,6 +74,7 @@ import {
   useVersionStep,
   type PendingApproval,
   type RecipeCost,
+  useRecipeName,
 } from "./recipes-common";
 
 import {
@@ -146,6 +147,9 @@ function ReviewSheet({
       "restaurant/recipes",
     );
 
+  const nameOf =
+    useRecipeName();
+
   const language =
     i18n.resolvedLanguage ?? "en";
 
@@ -184,7 +188,7 @@ function ReviewSheet({
       <FormSheet
         open
         onOpenChange={onOpenChange}
-        title={t("approvals.reviewTitle", { name: row.recipe_name, no: row.version_no })}
+        title={t("approvals.reviewTitle", { name: nameOf(row), no: row.version_no })}
         description={t("approvals.submittedBy", { name: row.submitted_by_name, time: formatDateTime(row.submitted_at, language) })}
         submitLabel={t("approvals.approve")}
         submitDisabled={!row.can_approve}
@@ -269,7 +273,7 @@ function ReviewSheet({
 
       {rejecting && (
         <TextSheet
-          title={t("approvals.rejectTitle", { name: row.recipe_name })}
+          title={t("approvals.rejectTitle", { name: nameOf(row) })}
           label={t("approvals.reason")}
           submitLabel={t("approvals.reject")}
           destructive
@@ -306,6 +310,9 @@ export function RecipeApprovalsPage() {
     useTranslation(
       "restaurant/recipes",
     );
+
+  const nameOf =
+    useRecipeName();
 
   const language =
     i18n.resolvedLanguage ?? "en";
@@ -361,7 +368,7 @@ export function RecipeApprovalsPage() {
               {rows.map((row) => (
                 <TableRow key={row.version_id}>
                   <TableCell>
-                    <bdi className="font-semibold text-fg">{row.recipe_name}</bdi>
+                    <bdi className="font-semibold text-fg">{nameOf(row)}</bdi>
                     <span className="block type-caption text-fg-secondary">{row.is_new_recipe ? t("approvals.isNew") : t("versions.number", { no: row.version_no })}</span>
                   </TableCell>
                   <TableCell>{t(`types.${row.recipe_type}`)}</TableCell>

@@ -12,6 +12,7 @@ import type {
 
 import {
   branchState,
+  recipeName,
   cardBody,
   emptyLine,
   instructionsOf,
@@ -140,5 +141,14 @@ describe("cost, spec card and Auto 86 (§8, §12, §13)", () => {
     expect(branchState({ suspended: true, suspended_by_auto: false, can_make: true })).toBe("manual");
     expect(branchState({ suspended: false, suspended_by_auto: false, can_make: false })).toBe("short");
     expect(branchState({ suspended: false, suspended_by_auto: false, can_make: true })).toBe("available");
+  });
+});
+
+describe("recipeName (Q2 §1)", () => {
+  it("prefers the reader's language, then the main one, then the old name", () => {
+    expect(recipeName({ name: "صلصة", names: { ar: "صلصة", en: "Sauce" } }, "en", "ar")).toBe("Sauce");
+    expect(recipeName({ name: "صلصة", names: { ar: "صلصة" } }, "en", "ar")).toBe("صلصة");
+    expect(recipeName({ recipe_name: "Old", recipe_names: null }, "en", "ar")).toBe("Old");
+    expect(recipeName({ recipe_name: "Old", recipe_names: { en: "New" } }, "en")).toBe("New");
   });
 });

@@ -399,7 +399,7 @@ export function RecipeSubstitutesTab({
                   </TableCell>
                   <TableCell>
                     <span className="flex flex-wrap gap-1">
-                      {row.status === "pending_approval" && (
+                      {row.status === "pending_approval" && row.can_approve !== false && (
                         <>
                           <Button
                             size="sm"

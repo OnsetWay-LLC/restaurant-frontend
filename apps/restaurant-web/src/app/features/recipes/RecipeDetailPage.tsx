@@ -59,6 +59,21 @@ import {
 } from "../../templates/FormSheet";
 
 import {
+  NAME_MAX,
+  namesBody,
+  namesError,
+  type Names,
+} from "../menu/menu-common";
+
+import {
+  NamesFields,
+} from "../menu/menu-ui";
+
+import {
+  useMenuLanguages,
+} from "../menu/use-menu-languages";
+
+import {
   RecipeAuto86Tab,
 } from "./RecipeAuto86Tab";
 
@@ -90,6 +105,7 @@ import {
   useNewVersion,
   usePendingApprovals,
   useRecipe,
+  useRecipeName,
   useRenameRecipe,
   useRevertToHeadOffice,
   useVersionStep,
@@ -161,6 +177,83 @@ export function TextSheet({
           onChange={(event) => setText(event.target.value)}
         />
       </FormField>
+    </FormSheet>
+  );
+}
+
+/*
+ * Q2 §1: the recipe's name in each menu
+ * language; only what changed goes out.
+ */
+function RenameSheet({
+  recipe,
+  isSubmitting,
+  onSubmit,
+  onOpenChange,
+}: {
+  recipe: RecipeDetail;
+  isSubmitting: boolean;
+  onSubmit: (names: Names) => Promise<void>;
+  onOpenChange: () => void;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/recipes",
+    );
+
+  const languages =
+    useMenuLanguages();
+
+  const before =
+    recipe.names && Object.keys(recipe.names).length ? recipe.names : { [languages[0] ?? "ar"]: recipe.name };
+
+  const [
+    names,
+    setNames,
+  ] =
+    useState<Names>(before);
+
+  const [
+    tried,
+    setTried,
+  ] =
+    useState(false);
+
+  const body =
+    namesBody(names, before);
+
+  const problem =
+    namesError(names, languages, NAME_MAX);
+
+  return (
+    <FormSheet
+      open
+      onOpenChange={onOpenChange}
+      title={t("detail.renameTitle")}
+      submitLabel={t("common.save")}
+      submitDisabled={!Object.keys(body).length}
+      isSubmitting={isSubmitting}
+      isDirty={Object.keys(body).length > 0}
+      size="md"
+      onSubmit={async () => {
+        setTried(true);
+
+        if (problem) return;
+
+        await onSubmit(body);
+      }}
+    >
+      <NamesFields
+        id="recipe-rename"
+        label={t("list.name")}
+        value={names}
+        languages={languages}
+        max={NAME_MAX}
+        error={tried && problem ? t("errors.name") : undefined}
+        onChange={setNames}
+      />
     </FormSheet>
   );
 }
@@ -276,8 +369,16 @@ export function RecipeDetailPage() {
   const query =
     useRecipe(id);
 
+  const nameOf =
+    useRecipeName();
+
+  /*
+   * Q2 §2: the server says can_approve on the
+   * open version; the pending list is only
+   * asked when an older server leaves it out.
+   */
   const pending =
-    usePendingApprovals();
+    usePendingApprovals(Boolean(query.data?.open_version && query.data.open_version.can_approve === undefined));
 
   const canUpdate =
     useCan(RCP.update);
@@ -313,7 +414,7 @@ export function RecipeDetailPage() {
     recipe ? shownVersion(recipe) : null;
 
   const canApprove =
-    Boolean(recipe?.open_version && (pending.data ?? []).some((row) => row.version_id === recipe.open_version?.id && row.can_approve));
+    recipe?.open_version?.can_approve ?? Boolean(recipe?.open_version && (pending.data ?? []).some((row) => row.version_id === recipe.open_version?.id && row.can_approve));
 
   const actions =
     recipe ? versionActions(recipe, { canUpdate, canApprove }) : [];
@@ -437,7 +538,7 @@ export function RecipeDetailPage() {
         }}
         back={{ to: "/recipes", label: t("detail.back") }}
         header={{
-          title: recipe ? <bdi>{recipe.name}</bdi> : "",
+          title: recipe ? <bdi>{nameOf(recipe)}</bdi> : "",
           subtitle: recipe ? (
             <span className="flex flex-wrap items-center gap-2">
               <span>{t(`types.${recipe.recipe_type}`)}</span>
@@ -574,16 +675,13 @@ export function RecipeDetailPage() {
       />
 
       {recipe && sheet === "rename" && (
-        <TextSheet
-          title={t("detail.renameTitle")}
-          label={t("list.name")}
-          initial={recipe.name}
-          submitLabel={t("common.save")}
+        <RenameSheet
+          recipe={recipe}
           isSubmitting={rename.isPending}
           onOpenChange={() => setSheet(null)}
-          onSubmit={async (name) => {
+          onSubmit={async (names) => {
             try {
-              await rename.mutateAsync({ id: recipe.id, name });
+              await rename.mutateAsync({ id: recipe.id, names });
               toast.success(t("detail.renamed"));
               setSheet(null);
             } catch (error) {
@@ -594,7 +692,7 @@ export function RecipeDetailPage() {
       )}
       {recipe?.open_version && sheet === "reject" && (
         <TextSheet
-          title={t("approvals.rejectTitle", { name: recipe.name })}
+          title={t("approvals.rejectTitle", { name: nameOf(recipe) })}
           label={t("approvals.reason")}
           submitLabel={t("approvals.reject")}
           destructive

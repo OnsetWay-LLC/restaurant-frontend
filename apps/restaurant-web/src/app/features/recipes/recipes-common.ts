@@ -6,8 +6,20 @@ import {
 } from "@tanstack/react-query";
 
 import {
+  i18n,
+} from "@onsetway/i18n";
+
+import {
   useAllUnits,
 } from "../inventory/uom/uom.queries";
+
+import {
+  useMenuLanguages,
+} from "../menu/use-menu-languages";
+
+import {
+  recipeName,
+} from "./recipes-logic";
 
 import {
   menuGet,
@@ -62,6 +74,8 @@ export interface RecipeRow {
   id: string;
   recipe_type: RecipeType;
   name: string;
+  /* Q2 §1: the name in each menu language. */
+  names?: Names | null;
   menu_item_id: string | null;
   menu_item_name: string | null;
   output_item_id: string | null;
@@ -115,6 +129,8 @@ export interface VersionDetail {
   actual_yield_pct: string | null;
   portion_size: string | null;
   portion_uom_id: string | null;
+  /* Q2 §4 */
+  portion_uom_code?: string | null;
   portion_tolerance_pct: string | null;
   portion_min: string | null;
   portion_max: string | null;
@@ -129,6 +145,8 @@ export interface VersionDetail {
   levels: number;
   warnings: string[];
   ingredients: IngredientLine[];
+  /* Q2 §2: on the open version only. */
+  can_approve?: boolean;
 }
 
 export interface RecipeDetail extends RecipeRow {
@@ -150,6 +168,7 @@ export interface IngredientOption {
 export interface PendingApproval {
   recipe_id: string;
   recipe_name: string;
+  recipe_names?: Names | null;
   recipe_type: RecipeType;
   branch_id: string | null;
   branch_name: string | null;
@@ -186,6 +205,7 @@ export interface FoodCost {
 export interface RecipeCost {
   recipe_id: string;
   recipe_name: string;
+  recipe_names?: Names | null;
   recipe_type: RecipeType;
   version_id: string;
   version_no: number;
@@ -227,6 +247,7 @@ export interface CostReport {
   rows: {
     recipe_id: string;
     recipe_name: string;
+    recipe_names?: Names | null;
     is_branch_copy: boolean;
     menu_item_id: string;
     menu_item_name: string;
@@ -286,12 +307,15 @@ export interface Substitute {
   cost_delta: string | null;
   cost_delta_pct: string | null;
   usable: boolean;
+  /* Q2 §3 */
+  can_approve?: boolean;
 }
 
 // ---------- batches (§11, v1.5 §3.6) ----------
 export interface ProductionPreview {
   recipe_id: string;
   recipe_name: string;
+  recipe_names?: Names | null;
   is_branch_copy: boolean;
   version_no: number;
   output_item_name: string;
@@ -321,6 +345,7 @@ export interface Production {
   production_no: string;
   recipe_id: string;
   recipe_name: string;
+  recipe_names?: Names | null;
   version_no: number;
   branch_name: string | null;
   warehouse_id: string;
@@ -468,7 +493,7 @@ export const useRecipes = (params: Record<string, unknown>, enabled = true) => u
 export const useRecipe = (id: string) => useRcpQuery(["detail", id], () => menuGet<RecipeDetail>(r(id)), Boolean(id));
 export const useIngredientOptions = (search: string, enabled = true) => useRcpQuery(["ingredients", search], () => menuGet<IngredientOption[]>("/recipes/ingredient-options", { search }), enabled);
 export const useCreateRecipe = () => useRcpMutation((body: Record<string, unknown>) => menuSend<RecipeDetail>("post", "/recipes", body));
-export const useRenameRecipe = () => useRcpMutation(({ id, name }: { id: string; name: string }) => menuSend<RecipeDetail>("patch", r(id), { name }));
+export const useRenameRecipe = () => useRcpMutation(({ id, names }: { id: string; names: Names }) => menuSend<RecipeDetail>("patch", r(id), { names }));
 export const useArchiveRecipe = () => useRcpMutation((id: string) => menuSend<RecipeDetail>("post", `${r(id)}/archive`));
 export const useBranchCopy = () => useRcpMutation(({ id, branchId }: { id: string; branchId: string }) => menuSend<RecipeDetail>("post", `${r(id)}/branch-copies`, { branch_id: branchId }));
 export const useRevertToHeadOffice = () => useRcpMutation((id: string) => menuSend<RecipeDetail>("post", `${r(id)}/revert-to-head-office`));
@@ -483,7 +508,7 @@ export const usePatchIngredient = () => useRcpMutation(({ id, versionId, lineId,
 export const useDeleteIngredient = () => useRcpMutation(({ id, versionId, lineId }: { id: string; versionId: string; lineId: string }) => menuSend<VersionDetail>("delete", `${v(id, versionId)}/ingredients/${lineId}`));
 export type VersionStep = "submit" | "withdraw" | "approve" | "reject";
 export const useVersionStep = () => useRcpMutation(({ id, versionId, step, reason }: { id: string; versionId: string; step: VersionStep; reason?: string }) => menuSend<unknown>("post", `${v(id, versionId)}/${step}`, step === "reject" ? { reason } : undefined));
-export const usePendingApprovals = () => useRcpQuery(["pending"], () => menuGet<PendingApproval[]>("/recipes/pending-approvals"));
+export const usePendingApprovals = (enabled = true) => useRcpQuery(["pending"], () => menuGet<PendingApproval[]>("/recipes/pending-approvals"), enabled);
 export const useCompareVersions = (id: string, fromId: string, toId: string) => useRcpQuery(["compare", id, fromId, toId], () => menuGet<VersionCompare>(`${r(id)}/versions/compare`, { from_version_id: fromId, to_version_id: toId }), Boolean(id && fromId && toId && fromId !== toId));
 
 // cost (§8, v1.5 §3.4)
@@ -545,4 +570,19 @@ export function useUnitLabel(): (code: string | null | undefined) => string {
 
     return unit?.symbol ?? unit?.name ?? code.toLowerCase();
   };
+}
+
+/*
+ * Q2 §1: shows a recipe's name in the reader's
+ * language (rows with name/names or
+ * recipe_name/recipe_names).
+ */
+export function useRecipeName(): (row: Parameters<typeof recipeName>[0]) => string {
+  const languages =
+    useMenuLanguages();
+
+  const language =
+    i18n.resolvedLanguage ?? "en";
+
+  return (row) => recipeName(row, language, languages[0]);
 }

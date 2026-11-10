@@ -334,3 +334,20 @@ export const EVENT_TYPES = [
   "auto_86_item",
   "batch_produced",
 ] as const;
+
+/*
+ * Q2 §1: a recipe's name in the reader's
+ * language, then the main one, then the old
+ * single name. Works for a recipe (name/names)
+ * and for rows that carry recipe_name/recipe_names.
+ */
+export function recipeName(
+  row: { name?: string | null; names?: Names | null; recipe_name?: string | null; recipe_names?: Names | null },
+  language: string,
+  primary?: string,
+): string {
+  const names = row.names ?? row.recipe_names ?? {};
+  const fallback = row.name ?? row.recipe_name ?? "";
+
+  return names[language] || (primary ? names[primary] : "") || fallback || Object.values(names).find(Boolean) || "";
+}

@@ -90,6 +90,7 @@ import {
   useReverseProduction,
   type Production,
   useUnitLabel,
+  useRecipeName,
 } from "./recipes-common";
 
 import {
@@ -124,6 +125,9 @@ function ProduceSheet({
     useTranslation(
       "restaurant/recipes",
     );
+
+  const nameOf =
+    useRecipeName();
 
   const language =
     i18n.resolvedLanguage ?? "en";
@@ -278,7 +282,7 @@ function ProduceSheet({
             value={recipeId}
             placeholder={t("production.chooseRecipe")}
             onValueChange={setRecipeId}
-            options={(recipes.data ?? []).map((row) => ({ value: row.id, label: row.name }))}
+            options={(recipes.data ?? []).map((row) => ({ value: row.id, label: nameOf(row) }))}
           />
         </FormField>
         <FormField
@@ -449,6 +453,9 @@ function ProductionSheet({
       "restaurant/recipes",
     );
 
+  const nameOf =
+    useRecipeName();
+
   const language =
     i18n.resolvedLanguage ?? "en";
 
@@ -520,7 +527,7 @@ function ProductionSheet({
             ))}
             <dl className="grid gap-3 type-body-sm sm:grid-cols-3">
               {[
-                [t("production.recipe"), row.recipe_name],
+                [t("production.recipe"), nameOf(row)],
                 [t("production.warehouse"), row.warehouse_name],
                 [t("production.when"), formatDateTime(row.produced_at, language)],
                 [t("production.planned"), `${plainQty(row.planned_qty)} ${unit(row.qty_uom_code)}`],
@@ -596,6 +603,9 @@ export function ProductionPage() {
       "restaurant/recipes",
     );
 
+  const nameOf =
+    useRecipeName();
+
   const language =
     i18n.resolvedLanguage ?? "en";
 
@@ -658,7 +668,7 @@ export function ProductionPage() {
               dir={i18n.dir()}
               value={list.filters.recipe ?? "all"}
               onValueChange={(value) => list.setFilter("recipe", value === "all" ? null : value)}
-              options={[{ value: "all", label: t("production.allRecipes") }, ...(recipes.data ?? []).filter((row) => !row.branch_id).map((row) => ({ value: row.id, label: row.name }))]}
+              options={[{ value: "all", label: t("production.allRecipes") }, ...(recipes.data ?? []).filter((row) => !row.branch_id).map((row) => ({ value: row.id, label: nameOf(row) }))]}
             />
             <Select
               aria-label={t("production.warehouse")}
@@ -727,7 +737,7 @@ export function ProductionPage() {
                     </button>
                     {row.reversed_at && <Badge variant="neutral" className="ms-2">{t("production.reversedShort")}</Badge>}
                   </TableCell>
-                  <TableCell><bdi>{row.recipe_name}</bdi></TableCell>
+                  <TableCell><bdi>{nameOf(row)}</bdi></TableCell>
                   <TableCell><bdi>{row.warehouse_name}</bdi></TableCell>
                   <TableCell dir="ltr" className="text-end">{`${plainQty(row.actual_qty)} ${unit(row.qty_uom_code)}`}</TableCell>
                   <TableCell>{formatDateTime(row.produced_at, language)}</TableCell>

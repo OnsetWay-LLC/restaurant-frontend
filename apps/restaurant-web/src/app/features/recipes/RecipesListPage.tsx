@@ -63,8 +63,20 @@ import {
 } from "../../templates/ListPageTemplate";
 
 import {
+  NAME_MAX,
+  namesBody,
+  namesError,
   pickName,
+  type Names,
 } from "../menu/menu-common";
+
+import {
+  NamesFields,
+} from "../menu/menu-ui";
+
+import {
+  useMenuLanguages,
+} from "../menu/use-menu-languages";
 
 import {
   useItems,
@@ -73,6 +85,7 @@ import {
 import {
   RCP,
   useCreateRecipe,
+  useRecipeName,
   useRecipes,
   type RecipeRow,
   type RecipeType,
@@ -128,11 +141,26 @@ function NewRecipeSheet({
   ] =
     useState<RecipeType>("menu");
 
+  const languages =
+    useMenuLanguages();
+
+  /*
+   * Q2 §1: the name in each menu language; the
+   * first is required.
+   */
   const [
-    name,
-    setName,
+    names,
+    setNames,
   ] =
-    useState(initialItem?.name ?? "");
+    useState<Names>(() => (initialItem?.name ? { [languages[0] ?? language]: initialItem.name } : {}));
+
+  const hasName =
+    Object.values(names).some((value) => value.trim());
+
+  const fillNames =
+    (from: Names) => {
+      if (!hasName) setNames(Object.fromEntries(languages.flatMap((code) => (from[code] ? [[code, from[code]]] : []))));
+    };
 
   const [
     itemId,
@@ -177,7 +205,7 @@ function NewRecipeSheet({
     useState(false);
 
   const problems = {
-    name: !name.trim() ? "errors.name" : undefined,
+    name: namesError(names, languages, NAME_MAX) ? "errors.name" : undefined,
     target: type === "menu" ? (!itemId ? "errors.menuItem" : undefined) : !output ? "errors.outputItem" : undefined,
     yieldQty: !isPositive(yieldQty) ? "errors.positive" : undefined,
     yieldUom: !yieldUom ? "errors.unit" : undefined,
@@ -194,7 +222,7 @@ function NewRecipeSheet({
       description={t("list.newDescription")}
       submitLabel={t("list.create")}
       isSubmitting={create.isPending}
-      isDirty={Boolean(name || itemId || output)}
+      isDirty={Boolean(hasName || itemId || output)}
       size="md"
       onSubmit={async () => {
         setTried(true);
@@ -204,7 +232,7 @@ function NewRecipeSheet({
         try {
           const recipe = await create.mutateAsync({
             recipe_type: type,
-            name: name.trim(),
+            names: namesBody(names),
             ...(type === "menu" ? { menu_item_id: itemId } : { output_item_id: output?.id }),
             yield_qty: toNum(yieldQty),
             yield_uom_id: yieldUom,
@@ -232,19 +260,15 @@ function NewRecipeSheet({
         />
       </FormField>
       <p className="type-caption text-fg-secondary">{t(`types.${type}Hint`)}</p>
-      <FormField
+      <NamesFields
         id="recipe-name"
         label={t("list.name")}
-        required
+        value={names}
+        languages={languages}
+        max={NAME_MAX}
         error={shown("name")}
-      >
-        <Input
-          id="recipe-name"
-          maxLength={150}
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
-      </FormField>
+        onChange={setNames}
+      />
       {type === "menu" ? (
         <FormField
           id="recipe-item"
@@ -265,7 +289,7 @@ function NewRecipeSheet({
               const row = items.data?.items.find((item) => item.id === id);
 
               setItemId(id);
-              if (row && !name.trim()) setName(pickName(row, language));
+              if (row) fillNames(row.names ?? { [languages[0] ?? language]: pickName(row, language) });
             }}
             options={(items.data?.items ?? []).map((item) => ({ value: item.id, label: pickName(item, language), description: item.category_name ?? undefined }))}
           />
@@ -285,7 +309,7 @@ function NewRecipeSheet({
             onPick={(row) => {
               setOutput({ id: row.id, name: row.name, uomId: row.base_uom_id });
               setYieldUom(row.base_uom_id);
-              if (!name.trim()) setName(row.name);
+              fillNames({ [languages[0] ?? language]: row.name });
             }}
           />
         </FormField>
@@ -358,6 +382,9 @@ export function RecipesListPage() {
 
   const canCreate =
     useCan(RCP.create);
+
+  const nameOf =
+    useRecipeName();
 
   const {
     branches,
@@ -472,7 +499,7 @@ export function RecipesListPage() {
                       to={`/recipes/${row.id}`}
                       className="font-semibold text-fg underline-offset-4 hover:underline focus-visible:underline"
                     >
-                      <bdi>{row.name}</bdi>
+                      <bdi>{nameOf(row)}</bdi>
                     </Link>
                     {row.source_outdated && <Badge variant="warning" className="ms-2">{t("branch.outdatedShort")}</Badge>}
                   </TableCell>
