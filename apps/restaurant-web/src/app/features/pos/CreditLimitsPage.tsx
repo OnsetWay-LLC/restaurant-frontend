@@ -13,7 +13,6 @@ import {
 import {
   Badge,
   Button,
-  Combobox,
   FormField,
   Input,
   PageHeader,
@@ -30,10 +29,6 @@ import {
 } from "lucide-react";
 
 import {
-  useDebouncedValue,
-} from "../../lib/use-debounced-value";
-
-import {
   useMoney,
 } from "../../lib/money";
 
@@ -46,8 +41,11 @@ import {
 } from "../menu/menu-ui";
 
 import {
+  CustomerPicker,
+} from "../crm/crm-ui";
+
+import {
   useCreditLimit,
-  useCustomers,
   useSaveCreditLimit,
 } from "./pos-common";
 
@@ -134,9 +132,6 @@ function LimitCard({
  */
 export function CreditLimitsPage() {
   const { t } = useTranslation("restaurant/pos");
-  const [search, setSearch] = useState("");
-  const term = useDebouncedValue(search);
-  const customers = useCustomers(term);
   const [customer, setCustomer] = useState<CustomerOption | null>(null);
   const limit = useCreditLimit(customer?.id ?? "");
 
@@ -145,18 +140,7 @@ export function CreditLimitsPage() {
       <PageHeader title={t("credit.title")} description={t("credit.description")} />
       <div className="w-full sm:max-w-md">
         <FormField id="credit-customer" label={t("credit.customer")}>
-          <Combobox
-            id="credit-customer"
-            aria-label={t("credit.customer")}
-            value={customer?.id ?? ""}
-            selectedLabel={customer?.name}
-            placeholder={t("credit.chooseCustomer")}
-            emptyLabel={t("credit.noCustomers")}
-            isLoading={customers.isFetching}
-            onQueryChange={setSearch}
-            onValueChange={(id) => setCustomer((customers.data ?? []).find((row) => row.id === id) ?? null)}
-            options={(customers.data ?? []).map((row) => ({ value: row.id, label: row.name, description: row.phone ?? undefined }))}
-          />
+          <CustomerPicker id="credit-customer" label={t("credit.customer")} value={customer?.id ?? ""} selectedLabel={customer?.name} onPick={setCustomer} />
         </FormField>
       </div>
       {!customer ? (

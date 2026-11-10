@@ -579,7 +579,7 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
         </p>
       )}
       {customer.isBlacklisted && <InfoBanner tone="danger" icon={<AlertTriangle className="size-4" />} title={t("customer.blacklistedTitle")} description={customer.blacklistReason ?? t("customer.blacklistedHint")} />}
-      {customer.allergies.length > 0 && <InfoBanner tone="warning" icon={<AlertTriangle className="size-4" />} title={t("customer.allergyTitle")} description={customer.allergies.join("، ")} />}
+      {customer.allergies.length > 0 && <InfoBanner tone={customer.allergyAlert ? "danger" : "warning"} icon={<AlertTriangle className="size-4" />} title={t("customer.allergyTitle")} description={customer.allergies.join("، ")} />}
     </div>
   );
 }

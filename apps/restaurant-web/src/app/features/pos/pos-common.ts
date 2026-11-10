@@ -23,7 +23,6 @@ import {
 } from "../menu/menu-common";
 
 import {
-  customerRows,
   listOf,
   pageOf,
 } from "./pos-logic";
@@ -256,9 +255,10 @@ export const useChequeAction = () =>
   usePosMutation(({ id, action, body }: { id: string; action: ChequeAction; body: Record<string, unknown> }) => posSend<ChequeDetail>("post", `/pos/cheques/${id}/actions/${action}`, body));
 
 // ---------- credit limits (§6.4) ----------
-export const useCustomers = (search: string) =>
-  usePosQuery(["customers", search], async () => customerRows(await posGet<unknown>("/customers", { search: search || undefined, limit: 20 })));
-
+/*
+ * Customers are picked with the CRM picker
+ * (features/crm/crm-ui.tsx, GET /customers?q=).
+ */
 export const useCreditLimit = (customerId: string) =>
   usePosQuery(["credit-limit", customerId], () => posGet<CreditLimit>(`/pos/credit-limits/${customerId}`), Boolean(customerId));
 

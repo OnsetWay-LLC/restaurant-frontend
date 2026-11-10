@@ -426,7 +426,7 @@ function allergyNames(value: unknown): string[] {
     }
 
     const box = (entry ?? {}) as Record<string, unknown>;
-    const name = text(box.name) ?? text(box.allergen) ?? text(box.label) ?? text(box.code);
+    const name = text(box.value) ?? text(box.name) ?? text(box.allergen) ?? text(box.label) ?? text(box.code);
 
     return name ? [name] : [];
   });
@@ -451,7 +451,9 @@ export function toCustomer(raw: unknown): CustomerSummary | null {
     isBlacklisted: box.is_blacklisted === true,
     blacklistReason: text(box.blacklist_reason),
     allergies: allergyNames(box.allergies ?? box.allergens),
-    vipTier: typeof vip === "string" ? text(vip) : (text(vip?.name) ?? text(box.vip_tier_name)),
+    // CRM C2 §3: severe or life-threatening allergy → red banner
+    allergyAlert: box.allergy_alert === true,
+    vipTier: typeof vip === "string" ? text(vip) : (text(vip?.tier_name) ?? text(vip?.name) ?? text(box.vip_tier_name)),
   };
 }
 
@@ -475,9 +477,15 @@ export async function searchCustomers(query: string): Promise<CustomerSummary[]>
   }
 
   if (!found.length) {
-    const data = await get<unknown>("/customers", { search: term, limit: 20 });
+    /*
+     * CRM C2 §3: the search param is `q`; the list
+     * still returns anonymized / merged profiles
+     * (gap 10), which can't be attached.
+     */
+    const data = await get<unknown>("/customers", { q: term, limit: 20 });
+    const active = asList<Record<string, unknown>>(data).filter((row) => !row?.anonymized_at && !row?.merged_into);
 
-    found.push(...asList<unknown>(data).map(toCustomer).filter((row): row is CustomerSummary => row !== null));
+    found.push(...active.map(toCustomer).filter((row): row is CustomerSummary => row !== null));
   }
 
   return found;

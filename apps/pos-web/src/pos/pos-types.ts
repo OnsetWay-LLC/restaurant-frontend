@@ -455,6 +455,7 @@ export interface CustomerSummary {
   isBlacklisted: boolean;
   blacklistReason: string | null;
   allergies: string[];
+  allergyAlert: boolean;
   vipTier: string | null;
 }
 
