@@ -1,0 +1,126 @@
+import {
+  toApiError,
+} from "@onsetway/api-client";
+
+import {
+  useErrorToast,
+} from "@onsetway/app-kit";
+
+import {
+  useTranslation,
+} from "@onsetway/i18n";
+
+import {
+  toast,
+} from "@onsetway/ui";
+
+/*
+ * ==========================================
+ * PROMOTIONS — SERVER ERRORS (PRM §9)
+ * ==========================================
+ *
+ * Codes the shared list may not know yet: their
+ * message comes from errors → server.<CODE>.
+ * Anything else goes through the app's toast.
+ */
+export const PRM_ERROR_CODES = new Set([
+  "PRM_CART_EMPTY",
+  "PRM_BRANCH_REQUIRED",
+  "PRM_NO_RULES",
+  "PRM_INCOMPLETE_DEFINITION",
+  "PRM_CONDITION_INVALID",
+  "PRM_CONDITION_LIMIT",
+  "PRM_CONTRADICTORY_CONDITION",
+  "PRM_BENEFIT_NOT_ALLOWED",
+  "PRM_TYPE_MISMATCH",
+  "PRM_VALUE_INVALID",
+  "PRM_PERCENT_OUT_OF_RANGE",
+  "PRM_BOGO_INVALID",
+  "PRM_BUNDLE_SLOT_INVALID",
+  "PRM_SLOT_DUPLICATE",
+  "PRM_TIER_OVERLAP",
+  "PRM_LIMITS_REQUIRED",
+  "PRM_LIMIT_DUPLICATE",
+  "PRM_RULE_LIMIT",
+  "PRM_STACKING_INVALID",
+  "PRM_CONFLICT_INVALID",
+  "PRM_SCOPE_INVALID",
+  "PRM_SCOPE_REQUIRED",
+  "PRM_BRANCH_OUT_OF_SCOPE",
+  "PRM_TARGET_REQUIRED",
+  "PRM_REFERENCE_NOT_FOUND",
+  "PRM_INVALID_PERIOD",
+  "PRM_WINDOW_ALREADY_PASSED",
+  "PRM_SIMULATION_REQUIRED",
+  "PRM_SIMULATION_WINDOW_INVALID",
+  "PRM_MARGIN_BREACH",
+  "PRM_MARGIN_CONFIRM_REQUIRED",
+  "PRM_MARGIN_OVERRIDE_REQUIRED",
+  "PRM_MARGIN_POLICY_INVALID",
+  "PRM_MARGIN_POLICY_DUPLICATE",
+  "PRM_FINANCE_JUSTIFICATION_REQUIRED",
+  "PRM_APPROVAL_NOT_REQUIRED",
+  "PRM_MANUAL_DISCOUNT_BLOCKED",
+  "PRM_DISCOUNT_CAP_EXCEEDED",
+  "PRM_EXCEPTION_INVALID",
+  "PRM_SETTINGS_MISSING",
+  "PRM_INVALID_STATE_TRANSITION",
+  "PRM_ACTIVE_IMMUTABLE",
+  "PRM_NOT_EDITABLE",
+  "PRM_CODE_DUPLICATE",
+  "PRM_VERSION_IN_PROGRESS",
+  "PRM_ALREADY_APPROVED",
+  "PRM_SAME_APPROVER",
+  "PRM_LIMIT_REACHED",
+  "PRM_BUDGET_EXHAUSTED",
+  "PRM_ORDER_ALREADY_COMMITTED",
+  "PRM_EXCEPTION_DUPLICATE",
+  "PRM_EXCEPTION_DECIDED",
+  "PRM_SELF_APPROVAL",
+  "PRM_SELF_APPROVAL_FORBIDDEN",
+  "PRM_NOT_FOUND",
+  "PRM_PROMOTION_NOT_FOUND",
+  "PRM_ORDER_NOT_FOUND",
+  "PRM_BRANCH_NOT_FOUND",
+  "PRM_RULE_NOT_FOUND",
+  "PRM_VERSION_NOT_FOUND",
+  "PRM_SIMULATION_NOT_FOUND",
+  "PRM_APPLICATION_NOT_FOUND",
+  "PRM_ALERT_NOT_FOUND",
+  "PRM_VARIANCE_NOT_FOUND",
+  "PRM_EXCEPTION_NOT_FOUND",
+  "COUPON_NOT_FOUND",
+  "COUPON_DISABLED",
+  "COUPON_EXPIRED",
+  "COUPON_NOT_YET_VALID",
+  "COUPON_CUSTOMER_MISMATCH",
+  "COUPON_CUSTOMER_LIMIT",
+  "COUPON_ALREADY_REDEEMED",
+  "COUPON_EXHAUSTED",
+  "COUPON_RESERVED",
+  "COUPON_PROMOTION_INACTIVE",
+  "COUPON_REQUIRED",
+  "COUPON_CODE_DUPLICATE",
+  "COUPON_CUSTOMER_REQUIRED",
+  "COUPON_MAX_TOO_LOW",
+  "COUPON_BATCH_COLLISION",
+  "COUPON_BATCH_NOT_FOUND",
+]);
+
+export function prmErrorCode(error: unknown): string | null {
+  const code = toApiError(error).code;
+
+  return code && PRM_ERROR_CODES.has(code) ? code : null;
+}
+
+export function usePrmErrorToast() {
+  const { t } = useTranslation("errors");
+  const fallback = useErrorToast();
+
+  return (error: unknown) => {
+    const code = prmErrorCode(error);
+
+    if (code) toast.error(t(`server.${code}`));
+    else fallback(error);
+  };
+}
