@@ -38,7 +38,7 @@ import {
  * order. A dearer choice above the setting
  * needs a justification.
  */
-export type EmailStatus = "not_sent" | "sent" | "failed" | "viewed" | "responded";
+export type EmailStatus = "not_sent" | "sent" | "failed" | "viewed" | "responded" | "no_response";
 
 export interface RfqSupplier {
   supplier_id: string;

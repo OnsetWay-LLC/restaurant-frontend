@@ -153,6 +153,7 @@ const EMAIL_TONE: Record<EmailStatus, "neutral" | "info" | "danger" | "primary" 
   failed: "danger",
   viewed: "primary",
   responded: "success",
+  no_response: "danger",
 };
 
 /*

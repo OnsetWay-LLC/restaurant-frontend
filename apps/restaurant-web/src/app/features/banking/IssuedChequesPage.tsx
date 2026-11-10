@@ -76,7 +76,8 @@ import {
 
 import {
   ISSUED_STATUSES,
-  ISSUED_TONE,
+  issuedStatusKey,
+  issuedTone,
   chequePayments,
   isPostDated,
   issueBody,
@@ -297,7 +298,7 @@ export function IssuedChequesPage() {
                     {(row.is_post_dated ?? isPostDated(row.issue_date, row.due_date)) && <p className="type-caption text-info">{t("cheques.postDated")}</p>}
                   </TableCell>
                   <TableCell className="tabular-nums">{format(row.amount)}</TableCell>
-                  <TableCell><ToneBadge tone={ISSUED_TONE[row.status]}>{t(`cheques.statuses.${row.status}`, { defaultValue: "—" })}</ToneBadge></TableCell>
+                  <TableCell><ToneBadge tone={issuedTone(row.status)}>{t(`cheques.statuses.${issuedStatusKey(row.status)}`)}</ToneBadge></TableCell>
                 </TableRow>
               ))}
             </TableBody>

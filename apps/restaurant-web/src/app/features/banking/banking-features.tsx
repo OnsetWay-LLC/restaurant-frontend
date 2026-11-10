@@ -1,5 +1,6 @@
 import {
   Banknote,
+  BellRing,
   Combine,
   CreditCard,
   FileSignature,
@@ -34,6 +35,10 @@ import {
 import {
   CashDepositsPage,
 } from "./CashDepositsPage";
+
+import {
+  ChequeAlertsPage,
+} from "./ChequeAlertsPage";
 
 import {
   ChequeBooksPage,
@@ -230,5 +235,19 @@ export const BANKING_FEATURES: FeatureDefinition[] = [
     hidden: true,
     parentKey: "banking-cheques",
     element: <IssuedChequeDetailPage />,
+  },
+  /*
+   * Z2 §3 — cheque alert log with the real
+   * e-mail outcome.
+   */
+  {
+    key: "banking-cheque-alerts",
+    section: "banking",
+    path: "banking/cheque-alerts",
+    labelKey: "navigation.bankingChequeAlerts",
+    descriptionKey: "features.bankingChequeAlerts",
+    icon: BellRing,
+    permission: CHQ.view,
+    element: <ChequeAlertsPage />,
   },
 ];

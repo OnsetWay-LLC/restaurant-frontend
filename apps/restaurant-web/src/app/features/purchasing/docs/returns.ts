@@ -253,7 +253,7 @@ export function useDebitNoteAction() {
 // ---------- landed costs (§12) ----------
 export const LANDED_STATUSES = ["draft", "posted", "reversed"] as const;
 export const COST_TYPES = ["freight", "customs", "insurance", "handling", "other"] as const;
-export const ALLOCATION_METHODS = ["value", "qty"] as const;
+export const ALLOCATION_METHODS = ["value", "qty", "weight"] as const;
 
 export interface LandedCost {
   id: string;

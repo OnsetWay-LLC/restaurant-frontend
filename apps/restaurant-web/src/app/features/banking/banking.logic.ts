@@ -809,8 +809,16 @@ export function bookSize(book: Pick<ChequeBook, "series_start_no" | "series_end_
 }
 
 // ---------- §9 issued cheques ----------
-export const ISSUED_STATUSES: readonly IssuedChequeStatus[] = ["pending", "cleared", "cancelled"];
-export const ISSUED_TONE: Record<IssuedChequeStatus, Tone> = { pending: "warning", cleared: "success", cancelled: "danger" };
+export const ISSUED_STATUSES: readonly IssuedChequeStatus[] = ["pending", "deposited", "cleared", "bounced", "replaced", "cancelled"];
+export const ISSUED_TONE: Record<IssuedChequeStatus, Tone> = { pending: "warning", deposited: "info", cleared: "success", bounced: "danger", replaced: "neutral", cancelled: "danger" };
+
+/*
+ * The label key for any status the server
+ * sends — never the raw code.
+ */
+export const issuedStatusKey = (status: string | null | undefined) => (ISSUED_STATUSES as readonly string[]).includes(status ?? "") ? (status as string) : "other";
+
+export const issuedTone = (status: string | null | undefined): Tone => ISSUED_TONE[status as IssuedChequeStatus] ?? "neutral";
 
 export const isPostDated = (issue: string, due: string) => isDay(issue) && isDay(due) && due > issue;
 
@@ -866,9 +874,12 @@ export function dueChangeProblem(cheque: Pick<IssuedCheque, "issue_date" | "due_
   return isPostDated(cheque.issue_date, due) === Boolean(cheque.is_post_dated ?? isPostDated(cheque.issue_date, cheque.due_date)) ? null : "errors.postDatedChange";
 }
 
-export type IssuedAction = "due-date" | "clear" | "cancel" | "stop-payment";
+export type IssuedAction = "due-date" | "clear" | "cancel" | "stop-payment" | "bounce";
 
-export function issuedActions(cheque: Pick<IssuedCheque, "status" | "issue_date" | "due_date" | "is_post_dated">, can: { create: boolean; clear: boolean; cancel: boolean; stop: boolean }): IssuedAction[] {
+export function issuedActions(cheque: Pick<IssuedCheque, "status" | "issue_date" | "due_date" | "is_post_dated">, can: { create: boolean; clear: boolean; cancel: boolean; stop: boolean; bounce?: boolean }): IssuedAction[] {
+  // Z2 §2 / FR-CHQ-007: a cheque the bank returned.
+  if (cheque.status === "deposited") return [...(can.clear ? ["clear" as const] : []), ...(can.bounce ? ["bounce" as const] : [])];
+
   if (cheque.status !== "pending") return [];
 
   const postDated = cheque.is_post_dated ?? isPostDated(cheque.issue_date, cheque.due_date);
@@ -876,10 +887,54 @@ export function issuedActions(cheque: Pick<IssuedCheque, "status" | "issue_date"
 
   if (postDated && can.create) out.push("due-date");
   if (can.clear) out.push("clear");
+  if (can.bounce) out.push("bounce");
   if (can.cancel) out.push("cancel");
   if (can.stop) out.push("stop-payment");
 
   return out;
+}
+
+// ---------- Z2 §2 bounce ----------
+export const BOUNCE_REASONS = ["insufficient_funds", "signature_mismatch", "account_closed", "stopped_by_drawer", "other"] as const;
+
+export type BounceReason = (typeof BOUNCE_REASONS)[number];
+
+export interface BounceValues {
+  reason_code: BounceReason | "";
+  note: string;
+  reopen_invoices: boolean;
+}
+
+/*
+ * "other" needs a note (FR-CHQ-007 step 3).
+ */
+export function bounceProblem(values: BounceValues): "reason" | "note" | null {
+  if (!values.reason_code) return "reason";
+  if (values.reason_code === "other" && values.note.trim().length < 3) return "note";
+
+  return null;
+}
+
+export function bounceBody(values: BounceValues): Record<string, unknown> {
+  return {
+    reason_code: values.reason_code,
+    ...(values.note.trim() ? { note: values.note.trim() } : {}),
+    reopen_invoices: values.reopen_invoices,
+  };
+}
+
+/*
+ * Z2 §3: never claim an e-mail went out unless
+ * it was queued.
+ */
+export type AlertEmailState = "none" | "queued" | "not_configured" | "no_recipients" | "failed";
+
+export function alertEmailState(alert: { channels?: string | null; email_status?: string | null }): AlertEmailState {
+  const status = alert.email_status ?? null;
+
+  if (status === "queued" || status === "not_configured" || status === "no_recipients" || status === "failed") return status;
+
+  return "none";
 }
 
 export const needsPaymentVoid = (cheque: Pick<IssuedCheque, "status" | "next_step"> | null | undefined) => Boolean(cheque && cheque.status === "cancelled" && cheque.next_step === "void_supplier_payment");

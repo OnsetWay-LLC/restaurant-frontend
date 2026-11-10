@@ -20,6 +20,13 @@ import type {
   DocEvent,
 } from "./doc-common";
 
+import {
+  CURRENCY,
+  currencyKey,
+  isForeign,
+  rateValue,
+} from "../pur-gaps";
+
 /*
  * ==========================================
  * SUPPLIER INVOICES & PAYMENTS (PUR v1.1 §8, §9)
@@ -129,6 +136,16 @@ export interface InvoiceListItem {
   supplier_name: string | null;
   balance: string;
   payment_status: PaymentStatus;
+  /*
+   * PUR Gaps §6 (BR-PUR-13): the invoice's own
+   * currency; every amount above is in the
+   * book's currency.
+   */
+  currency_code?: string | null;
+  exchange_rate?: string | null;
+  exchange_rate_date?: string | null;
+  exchange_rate_stale?: boolean | null;
+  original_declared_total?: string | null;
 }
 
 export interface PurchaseInvoice extends InvoiceListItem {
@@ -152,7 +169,28 @@ export interface SupplierPayment {
   payment_method: string | null;
   reference: string | null;
   status: "posted" | "voided";
-  allocations: { id: string; invoice_id: string; invoice_number: string; supplier_invoice_no: string | null; amount: string; voided: boolean }[];
+  /*
+   * Z2 §2: what came back with a bounced cheque
+   * (not in unallocated — it can't be reused).
+   */
+  bounced_amount?: string | null;
+  allocations: PaymentAllocation[];
+}
+
+export interface PaymentAllocation {
+  id: string;
+  invoice_id: string;
+  invoice_number: string;
+  supplier_invoice_no: string | null;
+  amount: string;
+  voided: boolean;
+  bounced?: boolean | null;
+  /*
+   * PUR Gaps §6: foreign invoices only.
+   */
+  settlement_rate?: string | null;
+  cash_paid?: string | null;
+  fx_diff?: string | null;
 }
 
 // ---------- the invoice form ----------
@@ -176,6 +214,12 @@ export interface InvoiceValues {
   declared_total: string;
   notes: string;
   lines: InvoiceLineValues[];
+  /*
+   * Empty = the book's currency. Without a rate
+   * the server takes the day's FX rate.
+   */
+  currency_code?: string;
+  exchange_rate?: string;
 }
 
 /*
@@ -189,6 +233,8 @@ export function invoiceProblem(values: InvoiceValues): string | null {
   if (!values.invoice_date || !isCalendarDay(values.invoice_date)) return "docs.errors.date";
   if (values.due_date && !isCalendarDay(values.due_date)) return "docs.errors.date";
   if (values.declared_total.trim() && !DECIMAL.test(values.declared_total.trim())) return "invoices.errors.amount";
+  if (values.currency_code?.trim() && !CURRENCY.test(values.currency_code.trim())) return "gaps.fx.badCurrency";
+  if (values.exchange_rate?.trim() && (!values.currency_code?.trim() || !rateValue(values.exchange_rate))) return "gaps.fx.badRate";
   if (!values.lines.length) return "docs.errors.noLines";
 
   for (const line of values.lines) {
@@ -210,6 +256,8 @@ export function invoiceBody(values: InvoiceValues, editing = false) {
     ...(values.due_date ? { due_date: values.due_date } : {}),
     ...(values.declared_total.trim() ? { declared_total: toNumber(values.declared_total) } : {}),
     ...(values.notes.trim() ? { notes: values.notes.trim() } : {}),
+    ...(values.currency_code?.trim() ? { currency_code: values.currency_code.trim().toUpperCase() } : {}),
+    ...(values.currency_code?.trim() && values.exchange_rate?.trim() ? { exchange_rate: rateValue(values.exchange_rate) } : {}),
     lines: values.lines.map((line) => ({
       ...(line.receipt_line_id ? { receipt_line_id: line.receipt_line_id } : { expense_account_id: line.expense_account_id }),
       ...(line.description.trim() ? { description: line.description.trim() } : {}),
@@ -228,8 +276,10 @@ export function invoiceValues(invoice: PurchaseInvoice): InvoiceValues {
     supplier_invoice_no: invoice.supplier_invoice_no,
     invoice_date: invoice.invoice_date,
     due_date: invoice.due_date ?? "",
-    declared_total: plain(invoice.declared_total),
+    declared_total: plain(isForeign(invoice) ? (invoice.original_declared_total ?? invoice.declared_total) : invoice.declared_total),
     notes: invoice.notes ?? "",
+    currency_code: isForeign(invoice) ? (invoice.currency_code ?? "") : "",
+    exchange_rate: isForeign(invoice) && invoice.exchange_rate ? String(Number(invoice.exchange_rate)) : "",
     lines: invoice.lines.map((line) => ({
       key: line.id,
       receipt_line_id: line.receipt_line_id ?? "",
@@ -294,12 +344,12 @@ export function moneyString(value: string): string | null {
 }
 
 export function paymentBody(
-  values: { supplier_id: string; cash_account_id: string; voucher_date: string; payment_method: string; reference: string; amounts: Record<string, string> },
-  open: readonly { id: string; balance: string }[],
+  values: { supplier_id: string; cash_account_id: string; voucher_date: string; payment_method: string; reference: string; amounts: Record<string, string>; settlement_rate?: string },
+  open: readonly { id: string; balance: string; currency_code?: string | null; exchange_rate?: string | null }[],
 ): Record<string, unknown> | null {
   if (!values.supplier_id || !values.cash_account_id || !isCalendarDay(values.voucher_date)) return null;
 
-  const allocations = [];
+  const allocations: { invoice_id: string; amount: string }[] = [];
 
   for (const invoice of open) {
     const raw = (values.amounts[invoice.id] ?? "").trim();
@@ -315,7 +365,22 @@ export function paymentBody(
 
   if (!allocations.length) return null;
 
+  /*
+   * One currency per payment (MIXED_CURRENCIES);
+   * a settlement rate only for a foreign one.
+   */
+  const picked = open.filter((invoice) => allocations.some((allocation) => allocation.invoice_id === invoice.id));
+  const currencies = new Set(picked.map(currencyKey));
+
+  if (currencies.size > 1) return null;
+
+  const foreign = [...currencies][0] !== "";
+  const rate = values.settlement_rate?.trim() ? rateValue(values.settlement_rate) : null;
+
+  if (values.settlement_rate?.trim() && (!foreign || !rate)) return null;
+
   return {
+    ...(rate ? { settlement_rate: rate } : {}),
     supplier_id: values.supplier_id,
     cash_account_id: values.cash_account_id,
     voucher_date: values.voucher_date,
@@ -365,10 +430,18 @@ export function usePay() {
   );
 }
 
+/*
+ * Z2 §5: allocate and void take an optional
+ * Idempotency-Key too.
+ */
 export function useAllocate() {
-  return usePurMutation(({ invoiceId, body }: { invoiceId: string; body: { cash_voucher_id: string; amount: string } }) => apiSend<SupplierPayment>("post", `${BASE}/${invoiceId}/allocate`, body));
+  return usePurMutation(({ invoiceId, body, key }: { invoiceId: string; body: { cash_voucher_id: string; amount: string }; key?: string }) =>
+    apiSend<SupplierPayment>("post", `${BASE}/${invoiceId}/allocate`, body, key ? { "Idempotency-Key": key } : undefined),
+  );
 }
 
 export function useVoidPayment() {
-  return usePurMutation(({ voucherId, reason }: { voucherId: string; reason: string }) => apiSend<SupplierPayment>("post", `/purchasing/payments/${voucherId}/void`, { reason }));
+  return usePurMutation(({ voucherId, reason, key }: { voucherId: string; reason: string; key?: string }) =>
+    apiSend<SupplierPayment>("post", `/purchasing/payments/${voucherId}/void`, { reason }, key ? { "Idempotency-Key": key } : undefined),
+  );
 }

@@ -85,6 +85,10 @@ import {
   type SupplierItem,
 } from "./supplier-extras";
 
+import {
+  overlapConflict,
+} from "../../pur-gaps";
+
 const PRICE_TONE = {
   none: "neutral",
   upcoming: "info",
@@ -335,6 +339,9 @@ function SupplierItemSheet({
       "restaurant/purchasing",
     );
 
+  const locale =
+    i18n.resolvedLanguage ?? "en";
+
   const save =
     useSaveSupplierItem(supplierId);
 
@@ -356,7 +363,6 @@ function SupplierItemSheet({
       schema: itemSchema,
       defaultValues: itemValues(row),
       fieldCodes: {
-        SUPPLIER_ITEM_EXISTS: "uom_id",
         ITEM_NOT_FOUND: "item_id",
         INVALID_VALIDITY_PERIOD: "valid_to",
         TAX_GROUP_NOT_FOUND: "tax_group_code",
@@ -383,7 +389,28 @@ function SupplierItemSheet({
         return;
       }
 
-      const saved = await save.mutateAsync({ id: row?.id, body });
+      let saved;
+
+      try {
+        saved = await save.mutateAsync({ id: row?.id, body });
+      } catch (error) {
+        /*
+         * PUR Gaps §2: several periods per item and
+         * unit are fine as long as they don't
+         * overlap — name the one it clashes with.
+         */
+        const clash = overlapConflict(error);
+
+        if (!clash) throw error;
+
+        form.setError(
+          "valid_from",
+          { type: "server", message: t("gaps.items.overlap", { from: clash.from ? formatDate(clash.from, locale) : t("gaps.items.open"), to: clash.to ? formatDate(clash.to, locale) : t("gaps.items.open") }) },
+          { shouldFocus: true },
+        );
+
+        return;
+      }
 
       toast.success(t(row ? "items.saved" : "items.added", { name: picked?.name ?? row?.item_name ?? saved.item_name ?? "" }));
       onOpenChange(false);
@@ -399,7 +426,7 @@ function SupplierItemSheet({
       open
       onOpenChange={onOpenChange}
       title={row ? t("items.editTitle", { name: row.item_name ?? "" }) : t("items.addTitle")}
-      description={t("items.formDescription")}
+      description={t("gaps.items.formDescription")}
       submitLabel={row ? t("common.save") : t("items.add")}
       isSubmitting={isSubmitting}
       isDirty={isDirty}

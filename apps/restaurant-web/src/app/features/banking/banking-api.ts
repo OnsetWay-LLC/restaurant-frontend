@@ -28,6 +28,8 @@ import type {
   AutoMatchResult,
   BankAccount,
   CashDeposit,
+  ChequeAlert,
+  ChequeAlertRun,
   ChequeBook,
   GatewayAccount,
   IssuedCheque,
@@ -79,6 +81,7 @@ export const CHQ = {
   clear: "chq.check.clear",
   cancel: "chq.check.cancel",
   stop: "chq.check.stop-payment",
+  bounce: "chq.check.bounce",
 } as const;
 
 type Params = Record<string, string | number | boolean | undefined>;
@@ -259,4 +262,10 @@ export const useIssueCheque = () => useBankMutation(({ body, key }: { body: Reco
 export const useChangeDueDate = () => useBankMutation(({ id, due }: { id: string; due: string }) => send<IssuedCheque>("patch", `/cheques/${id}/due-date`, { due_date: due }));
 
 export const useIssuedChequeAction = () =>
-  useBankMutation(({ id, action, body }: { id: string; action: "clear" | "cancel" | "stop-payment"; body: Record<string, unknown> }) => send<IssuedCheque>("post", `/cheques/${id}/actions/${action}`, body));
+  useBankMutation(({ id, action, body }: { id: string; action: "clear" | "cancel" | "stop-payment" | "bounce"; body: Record<string, unknown> }) => send<IssuedCheque>("post", `/cheques/${id}/actions/${action}`, body));
+
+// ---------- Z2 §3 cheque alerts ----------
+export const useChequeAlerts = (params: Params = {}, enabled = true) =>
+  useBankQuery(["cheque-alerts", params], async () => pageOf<ChequeAlert>(await get<unknown>("/cheques/alerts", { limit: 50, ...params }), Number(params.page ?? 1), Number(params.limit ?? 50)), enabled);
+
+export const useRunChequeAlerts = () => useBankMutation(() => send<ChequeAlertRun>("post", "/cheques/alerts/actions/run", {}));

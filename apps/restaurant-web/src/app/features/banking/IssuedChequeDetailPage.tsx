@@ -28,9 +28,12 @@ import {
 
 import {
   Button,
+  Checkbox,
   FormField,
   InfoBanner,
   Input,
+  Select,
+  Textarea,
   toast,
 } from "@onsetway/ui";
 
@@ -75,7 +78,12 @@ import {
 } from "./banking-errors";
 
 import {
-  ISSUED_TONE,
+  BOUNCE_REASONS,
+  bounceBody,
+  bounceProblem,
+  issuedStatusKey,
+  issuedTone,
+  type BounceValues,
   dueChangeProblem,
   historyOf,
   isDay,
@@ -87,6 +95,7 @@ import {
 
 import type {
   IssuedCheque,
+  ReopenedInvoice,
 } from "./banking-types";
 
 import {
@@ -189,6 +198,79 @@ function ClearSheet({
 }
 
 /*
+ * Z2 §2: the bank returned the cheque. By
+ * default the settled invoices open again
+ * (reopen_invoices) and the payment entry is
+ * reversed; off = keep the debt parked.
+ */
+function BounceSheet({
+  cheque,
+  onDone,
+  onClose,
+}: {
+  cheque: IssuedCheque;
+  onDone: (invoices: ReopenedInvoice[]) => void;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation("restaurant/banking");
+  const showError = useBankingErrorToast();
+  const run = useIssuedChequeAction();
+  const [values, setValues] = useState<BounceValues>({ reason_code: "", note: "", reopen_invoices: true });
+  const [tried, setTried] = useState(false);
+  const problem = bounceProblem(values);
+
+  return (
+    <FormSheet
+      open
+      onOpenChange={onClose}
+      title={t("cheques.actions.bounce")}
+      description={t("cheques.bounce.hint")}
+      submitLabel={t("cheques.actions.bounce")}
+      submitVariant="destructive"
+      isSubmitting={run.isPending}
+      isDirty={Boolean(values.reason_code || values.note)}
+      size="sm"
+      onSubmit={async () => {
+        setTried(true);
+
+        if (problem) return;
+
+        try {
+          const result = await run.mutateAsync({ id: cheque.id, action: "bounce", body: bounceBody(values) });
+
+          toast.success(t("cheques.bounce.done"));
+          onDone(result?.reopened_invoices ?? []);
+          onClose();
+        } catch (error) {
+          showError(error);
+        }
+      }}
+    >
+      <FormField id="chq-bounce-reason" label={t("cheques.bounce.reason")} required error={tried && problem === "reason" ? t("cheques.bounce.reasonRequired") : undefined}>
+        <Select
+          aria-label={t("cheques.bounce.reason")}
+          dir={i18n.dir()}
+          value={values.reason_code}
+          placeholder={t("cheques.bounce.chooseReason")}
+          onValueChange={(next) => setValues({ ...values, reason_code: next as BounceValues["reason_code"] })}
+          options={BOUNCE_REASONS.map((value) => ({ value, label: t(`cheques.bounce.reasons.${value}`) }))}
+        />
+      </FormField>
+      <FormField id="chq-bounce-note" label={t("cheques.bounce.note")} required={values.reason_code === "other"} error={tried && problem === "note" ? t("cheques.bounce.noteRequired") : undefined}>
+        <Textarea id="chq-bounce-note" rows={3} maxLength={500} value={values.note} onChange={(event) => setValues({ ...values, note: event.target.value })} />
+      </FormField>
+      <label className="flex items-start gap-2 type-body-sm text-fg">
+        <Checkbox checked={values.reopen_invoices} onCheckedChange={(checked) => setValues({ ...values, reopen_invoices: checked === true })} />
+        <span>
+          <span className="font-medium">{t("cheques.bounce.reopen")}</span>
+          <span className="block type-caption text-fg-secondary">{t(values.reopen_invoices ? "cheques.bounce.reopenHint" : "cheques.bounce.parkHint")}</span>
+        </span>
+      </label>
+    </FormSheet>
+  );
+}
+
+/*
  * ==========================================
  * ISSUED CHEQUE — /banking/cheques/:id (W1 §9)
  * ==========================================
@@ -210,6 +292,8 @@ export function IssuedChequeDetailPage() {
   const canClear = useCan(CHQ.clear);
   const canCancel = useCan(CHQ.cancel);
   const canStop = useCan(CHQ.stop);
+  const canBounce = useCan(CHQ.bounce);
+  const [reopened, setReopened] = useState<ReopenedInvoice[] | null>(null);
   const canVoidPayment = useCan(PUR.paymentVoid);
   const run = useIssuedChequeAction();
   const voidPayment = useVoidPayment();
@@ -218,11 +302,12 @@ export function IssuedChequeDetailPage() {
   const [bankRef, setBankRef] = useState("");
   const [paymentVoided, setPaymentVoided] = useState(false);
   const cheque = query.data;
-  const actions = cheque ? issuedActions(cheque, { create: canCreate, clear: canClear, cancel: canCancel, stop: canStop }) : [];
+  const actions = cheque ? issuedActions(cheque, { create: canCreate, clear: canClear, cancel: canCancel, stop: canStop, bounce: canBounce }) : [];
   const postDated = cheque ? (cheque.is_post_dated ?? isPostDated(cheque.issue_date, cheque.due_date)) : false;
   const history = historyOf(cheque?.history);
   const notFound = query.isError && toApiError(query.error).status === 404;
-  const statusLabel = (value: string) => t(`cheques.statuses.${value}`, { defaultValue: value });
+  const statusLabel = (value: string) => t(`cheques.statuses.${issuedStatusKey(value)}`);
+  const invoices = reopened ?? cheque?.reopened_invoices ?? [];
 
   return (
     <>
@@ -235,11 +320,11 @@ export function IssuedChequeDetailPage() {
         header={{
           title: cheque ? t("cheques.titleNo", { no: String(cheque.cheque_no) }) : "",
           subtitle: cheque ? <bdi>{cheque.supplier_name || "—"}</bdi> : undefined,
-          status: cheque ? <ToneBadge tone={ISSUED_TONE[cheque.status]}>{statusLabel(cheque.status)}</ToneBadge> : undefined,
+          status: cheque ? <ToneBadge tone={issuedTone(cheque.status)}>{statusLabel(cheque.status)}</ToneBadge> : undefined,
           actions: actions.length ? (
             <div className="flex flex-wrap gap-2">
               {actions.map((value) => (
-                <Button key={value} variant={value === "cancel" || value === "stop-payment" ? "destructive-outline" : value === "clear" ? "primary" : "outline"} onClick={() => setAction(value)}>
+                <Button key={value} variant={value === "cancel" || value === "stop-payment" || value === "bounce" ? "destructive-outline" : value === "clear" ? "primary" : "outline"} onClick={() => setAction(value)}>
                   {t(`cheques.actions.${actionKey(value)}`)}
                 </Button>
               ))}
@@ -247,7 +332,31 @@ export function IssuedChequeDetailPage() {
           ) : undefined,
         }}
         notices={
-          needsPaymentVoid(cheque) && !paymentVoided ? (
+          cheque?.status === "bounced" ? (
+            <InfoBanner
+              tone="danger"
+              title={t("cheques.bounce.bannerTitle")}
+              description={
+                <span className="mt-1 block space-y-1">
+                  {invoices.length > 0 ? (
+                    <>
+                      <span className="block">{t("cheques.bounce.reopenedList")}</span>
+                      <span className="block">
+                        {invoices.map((row) => (
+                          <Link key={row.invoice_id} to={`/purchasing/invoices/${row.invoice_id}`} className="me-3 font-medium text-primary underline-offset-4 hover:underline">
+                            <bdi dir="ltr">{row.invoice_number ?? t("cheques.invoice")}</bdi> · <span className="tabular-nums">{format(row.amount)}</span>
+                          </Link>
+                        ))}
+                      </span>
+                    </>
+                  ) : cheque.reopen_mode === "park" ? (
+                    <span className="block">{t("cheques.bounce.parked")}</span>
+                  ) : null}
+                  {cheque.lifecycle_next_step === "replace_cheque" ? <span className="block">{t("cheques.bounce.replaceNext")}</span> : null}
+                </span>
+              }
+            />
+          ) : needsPaymentVoid(cheque) && !paymentVoided ? (
             <InfoBanner
               tone="warning"
               title={t("cheques.voidPaymentTitle")}
@@ -296,7 +405,7 @@ export function IssuedChequeDetailPage() {
                             {row.label && <span className="font-medium">{t(`cheques.events.${row.label}`, { defaultValue: t("cheques.events.other") })}</span>}
                             {row.from && <ToneBadge tone="neutral">{statusLabel(row.from)}</ToneBadge>}
                             {row.from && row.to && <span aria-hidden="true" className="rtl:rotate-180">→</span>}
-                            {row.to && <ToneBadge tone={ISSUED_TONE[row.to as keyof typeof ISSUED_TONE] ?? "neutral"}>{statusLabel(row.to)}</ToneBadge>}
+                            {row.to && <ToneBadge tone={issuedTone(row.to)}>{statusLabel(row.to)}</ToneBadge>}
                           </div>
                           <p className="mt-1 type-caption text-fg-secondary">
                             {row.at ? formatDateTime(row.at, language) : "—"}{row.actor ? <> · <bdi>{staff.nameOf(row.actor)}</bdi></> : null}
@@ -313,6 +422,7 @@ export function IssuedChequeDetailPage() {
         ]}
       />
       {cheque && action === "due-date" && <DueDateSheet cheque={cheque} onClose={() => setAction(null)} />}
+      {cheque && action === "bounce" && <BounceSheet cheque={cheque} onDone={setReopened} onClose={() => setAction(null)} />}
       {cheque && action === "clear" && <ClearSheet cheque={cheque} onClose={() => setAction(null)} />}
       {cheque && action === "cancel" && (
         <ReasonSheet

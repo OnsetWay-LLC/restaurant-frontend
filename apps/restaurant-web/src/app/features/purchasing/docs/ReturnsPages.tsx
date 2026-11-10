@@ -142,6 +142,10 @@ import {
 } from "./RequestsPages";
 
 import {
+  usePurErrorToast,
+} from "../gaps/gaps-ui";
+
+import {
   ALLOCATION_METHODS,
   COST_TYPES,
   DEBIT_NOTE_STATUSES,
@@ -1561,7 +1565,7 @@ function LandedSheet({
     useCreateLanded();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const receipts =
     useReceipts({ status: "posted", page: 1, limit: 100 });
@@ -1654,6 +1658,7 @@ function LandedSheet({
         <FormField
           id="landed-method"
           label={t("landed.method")}
+          description={values.allocation_method === "weight" ? t("gaps.weights.methodHint") : undefined}
           required
         >
           <Select
@@ -1763,7 +1768,7 @@ export function LandedCostDetailPage() {
     useDeleteLanded();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const canPost =
     useCan(PUR.landedCostPost);

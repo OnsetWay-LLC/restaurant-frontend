@@ -8,6 +8,8 @@ import {
   FilePlus2,
   FileSignature,
   Landmark,
+  Lock,
+  RefreshCw,
   ShieldAlert,
   TriangleAlert,
 } from "lucide-react";
@@ -81,6 +83,27 @@ import {
 import {
   useBookParam,
 } from "../components/use-book-param";
+
+import {
+  useAvailableTemplates,
+  useLockCheck,
+} from "../tax-engine/tax-engine.api";
+
+import {
+  isBlockingWarning,
+  pickLabel,
+  VERIFICATION_TONE,
+  type Verification,
+} from "../tax-engine/tax-engine-logic";
+
+import {
+  CalendarPanel,
+  HistoryPanel,
+  OutputButton,
+  OutputLedgerPanel,
+  PaymentPanel,
+  ReconciliationPanel,
+} from "./TaxReturnPanels";
 
 import {
   BOX_SECTIONS,
@@ -165,9 +188,6 @@ export function TaxReturnPage() {
   const list =
     useListUrlState(["form", "from", "to", "return", "tab"]);
 
-  const form: TaxForm =
-    list.filters.form === "JO_SPECIAL" ? "JO_SPECIAL" : "JO_GST";
-
   const {
     books,
     book,
@@ -177,6 +197,32 @@ export function TaxReturnPage() {
     setBook,
   } =
     useBookParam();
+
+  /*
+   * T2 §5: the forms offered are the templates
+   * available to the book's branch (branch
+   * assignment → country assignment → every
+   * active template of its country). The two
+   * Jordan forms stay when none is listed.
+   */
+  const available =
+    useAvailableTemplates({ branch_id: book?.branchId }, Boolean(book?.branchId));
+
+  const formOptions =
+    useMemo(
+      () => {
+        const language = i18n.resolvedLanguage ?? "en";
+        const rows = available.data ?? [];
+
+        return rows.length
+          ? rows.map((row) => ({ value: row.code, label: pickLabel(row.name_ar, row.name_en, language, t(`taxReturn.forms.${row.code}`, { defaultValue: t("taxReturn.formUnnamed") })) }))
+          : TAX_FORMS.map((value) => ({ value, label: t(`taxReturn.forms.${value}`) }));
+      },
+      [available.data, t],
+    );
+
+  const form: TaxForm =
+    list.filters.form ?? formOptions[0]?.value ?? "JO_GST";
 
   const returns =
     useTaxReturns({ form, bookId, motherId: mother?.branchId ?? null });
@@ -253,8 +299,20 @@ export function TaxReturnPage() {
   ] =
     useState("");
 
+  const TABS = ["boxes", "inputs", "reconciliation", "history", "calendar"] as const;
+
   const tab =
-    list.filters.tab === "inputs" ? "inputs" : "boxes";
+    (TABS as readonly string[]).includes(list.filters.tab ?? "") ? (list.filters.tab as (typeof TABS)[number]) : "boxes";
+
+  /*
+   * T2 §8: an approved return locks its days;
+   * the check warns before saving a new one.
+   */
+  const lock =
+    useLockCheck({ date: from, book_branch_id: bookId ?? undefined }, !selectedId && Boolean(from));
+
+  const formOption =
+    formOptions.find((option) => option.value === form);
 
   const actions =
     view?.computed ? returnActions(record, view.computed, who) : null;
@@ -319,8 +377,8 @@ export function TaxReturnPage() {
             dir={i18n.dir()}
             value={form}
             disabled={Boolean(selectedId)}
-            onValueChange={(value) => list.setFilter("form", value === "JO_GST" ? null : value)}
-            options={TAX_FORMS.map((value) => ({ value, label: t(`taxReturn.forms.${value}`) }))}
+            onValueChange={(value) => list.setFilters({ form: value === formOptions[0]?.value ? null : value, return: null })}
+            options={formOption ? formOptions : [...formOptions, { value: form, label: t(`taxReturn.forms.${form}`, { defaultValue: t("taxReturn.formUnnamed") }) }]}
           />
         </FormField>
         <FormField
@@ -391,14 +449,45 @@ export function TaxReturnPage() {
             {t("taxReturn.tabs.inputs")}
             {(pending.data ?? []).length > 0 && <Badge variant="warning">{(pending.data ?? []).length}</Badge>}
           </TabsTrigger>
+          <TabsTrigger value="reconciliation">{t("taxReturn.tabs.reconciliation")}</TabsTrigger>
+          <TabsTrigger value="history">{t("taxReturn.tabs.history")}</TabsTrigger>
+          <TabsTrigger value="calendar">{t("taxReturn.tabs.calendar")}</TabsTrigger>
         </TabsList>
       </Tabs>
+
+      {lock.data?.locked && !selectedId && (
+        <InfoBanner
+          tone="warning"
+          icon={<Lock />}
+          title={t("taxReturn.lock.title")}
+          description={t("taxReturn.lock.description")}
+        />
+      )}
 
       {tab === "inputs" ? (
         <InputReviews
           from={from}
           to={to}
           canDecide={who.canUpdate && editableNow}
+        />
+      ) : tab === "reconciliation" ? (
+        <ReconciliationPanel
+          form={form}
+          from={from}
+          to={to}
+          bookId={bookId}
+        />
+      ) : tab === "history" ? (
+        <HistoryPanel
+          returnId={record?.id ?? null}
+          amends={Boolean(record?.amends_id)}
+          onOpen={(id) => list.setFilters({ return: id, tab: null })}
+        />
+      ) : tab === "calendar" ? (
+        <CalendarPanel
+          form={form}
+          bookId={bookId}
+          onOpen={(id) => list.setFilters({ return: id, tab: null })}
         />
       ) : loading ? (
         <Skeleton className="h-80 rounded-card" />
@@ -412,7 +501,10 @@ export function TaxReturnPage() {
       ) : (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <Badge variant="info">{view.computed.form_code}</Badge>
+            <Badge variant="info">
+              {view.template ? pickLabel(view.template.name_ar, view.template.name_en, locale, formOption?.label ?? "") : (formOption?.label ?? t("taxReturn.formUnnamed"))}
+            </Badge>
+            {view.template?.version !== undefined && <span className="type-caption text-fg-secondary">{t("taxReturn.templateVersion", { version: view.template.version })}</span>}
             {record && <Badge variant={record.status === "approved" ? "success" : "neutral"}>{t(`taxReturn.status.${record.status}`)}</Badge>}
             {view.computed.complete ? (
               <span className="inline-flex items-center gap-1.5 type-body-sm text-success">
@@ -431,23 +523,55 @@ export function TaxReturnPage() {
                 {t("taxReturn.incomplete")}
               </span>
             )}
-            <span className="type-caption text-fg-secondary">{t("taxReturn.due", { date: formatDay(view.due_date_estimate, locale) })}</span>
+            <span className="type-caption text-fg-secondary">
+              {view.due_date ? t("taxReturn.dueOn", { date: formatDay(view.due_date, locale) }) : t("taxReturn.due", { date: formatDay(view.due_date_estimate, locale) })}
+            </span>
             {record?.filing_reference && <span className="type-caption text-fg-secondary">{t("taxReturn.filed", { reference: record.filing_reference })}</span>}
           </div>
 
           {(view.computed.warnings ?? []).map((warning) => {
             const known = t(`taxReturn.warnings.${warning.code}`, { defaultValue: "" });
+            const blocking = isBlockingWarning(warning.code, warning.blocking);
 
             return (
               <InfoBanner
                 key={warning.code}
-                tone="warning"
+                tone={blocking ? "danger" : "warning"}
                 icon={<TriangleAlert />}
                 title={known || t("taxReturn.warnings.generic")}
-                description={known ? undefined : warning.message}
+                description={[blocking ? t("taxReturn.blocking") : "", known ? "" : warning.message].filter(Boolean).join(" ") || undefined}
+                action={
+                  warning.code === "TEMPLATE_NEWER_AVAILABLE" && record && record.status === "draft" && who.canUpdate ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      isLoading={act.isPending}
+                      onClick={() => {
+                        act.mutate(
+                          { id: record.id, action: "refresh-template" },
+                          { onSuccess: () => toast.success(t("taxReturn.templateRefreshed")), onError: showError },
+                        );
+                      }}
+                    >
+                      <RefreshCw aria-hidden="true" className="size-4" />
+                      {t("taxReturn.refreshTemplate")}
+                    </Button>
+                  ) : undefined
+                }
               />
             );
           })}
+
+          {(view.computed.missing ?? []).length > 0 && (
+            <InfoBanner
+              tone="danger"
+              icon={<TriangleAlert />}
+              title={t("taxReturn.missingTitle")}
+              description={t("taxReturn.missing", { boxes: (view.computed.missing ?? []).join("، ") })}
+            />
+          )}
+
+          <OutputLedgerPanel ledger={view.computed.output_ledger} />
 
           {sections.map(({ section, boxes }) => (
             <section
@@ -484,6 +608,7 @@ export function TaxReturnPage() {
               {t("taxReturn.netPayable")}: <Amount value={view.computed.net_payable} strong />
             </span>
             <div className="flex flex-wrap gap-2">
+              {record && <OutputButton returnId={record.id} />}
               {actions?.save && (
                 <Button
                   variant="outline"
@@ -531,6 +656,15 @@ export function TaxReturnPage() {
             />
           )}
           {!record && actions?.save && <p className="type-caption text-fg-secondary">{t("taxReturn.previewHint")}</p>}
+
+          {record && record.status !== "draft" && (
+            <PaymentPanel
+              returnId={record.id}
+              payment={view.payment}
+              penalty={view.late_penalty}
+              canPay={who.canUpdate}
+            />
+          )}
         </div>
       )}
 
@@ -591,7 +725,7 @@ function SourceBadge({
       "restaurant/accounting",
     );
 
-  return <span className={`type-caption ${amount.source === "needs_input" ? "text-warning" : "text-fg-muted"}`}>{t(`taxReturn.sources.${amount.source}`)}</span>;
+  return <span className={`type-caption ${amount.source === "needs_input" ? "text-warning" : "text-fg-muted"}`}>{t(`taxReturn.sourceTags.${amount.source}`, { defaultValue: t("taxReturn.sourceTags.other") })}</span>;
 }
 
 function BoxRow({
@@ -639,9 +773,27 @@ function BoxRow({
         <div className="flex flex-col items-end">
           <Amount value={amount.amount} />
           <SourceBadge amount={amount} />
+          {field === "value" && (box.rates ?? []).length > 0 && (
+            <ul className="mt-1 space-y-0.5 text-end">
+              {(box.rates ?? []).map((row) => (
+                <li key={row.rate} className="type-caption text-fg-muted">
+                  {t("taxReturn.rateLine", { rate: row.rate })} · <Amount value={row.value} muted /> · <Amount value={row.tax} muted />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       );
     };
+
+  const language =
+    i18n.resolvedLanguage ?? "en";
+
+  const label =
+    box.label_ar || box.label_en ? pickLabel(box.label_ar, box.label_en, language, box.label) : t(`taxReturn.boxes.${box.key.replace(".", "_")}`, { defaultValue: box.label });
+
+  const verification =
+    box.verification as Verification | null | undefined;
 
   return (
     <TableRow className={box.value?.source === "needs_input" || box.tax?.source === "needs_input" ? "bg-warning-soft/30" : ""}>
@@ -650,11 +802,14 @@ function BoxRow({
           dir="ltr"
           className="font-mono"
         >
-          {box.key}
+          {box.official_no ?? box.key}
         </bdi>
       </TableCell>
       <TableCell>
-        <p className="type-body-sm text-fg">{t(`taxReturn.boxes.${box.key.replace(".", "_")}`, { defaultValue: box.label })}</p>
+        <p className="flex flex-wrap items-center gap-2 type-body-sm text-fg">
+          {label}
+          {verification && VERIFICATION_TONE[verification] && <Badge variant={VERIFICATION_TONE[verification]}>{t(`taxReturn.verification.${verification}`)}</Badge>}
+        </p>
         {box.memo && <p className="type-caption text-fg-muted">{box.memo}</p>}
         {box.required_source && (box.value?.source === "needs_input" || box.tax?.source === "needs_input") && <p className="type-caption text-warning">{box.required_source}</p>}
       </TableCell>

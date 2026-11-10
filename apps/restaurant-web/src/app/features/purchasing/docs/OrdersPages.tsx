@@ -46,8 +46,10 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  Badge,
   Button,
   Combobox,
+  ConfirmDialog,
   FormField,
   InfoBanner,
   Input,
@@ -129,6 +131,7 @@ import {
   orderBody,
   orderSchema,
   orderValues,
+  PRICE_SOURCE_TONE,
   useOrder,
   useOrderAction,
   useOrderProgress,
@@ -141,6 +144,12 @@ import {
 import {
   useReceiveOrder,
 } from "./receipts";
+
+import {
+  confirmExpiredPrices,
+  expiredPrice,
+  isBelowMinimum,
+} from "../pur-gaps";
 
 import {
   Fact,
@@ -302,6 +311,9 @@ function OrderSheet({
   const save =
     useSaveOrder();
 
+  const showError =
+    useErrorToast();
+
   const suppliers =
     useSuppliers({ page: 1, limit: 100, status: "active" });
 
@@ -310,6 +322,21 @@ function OrderSheet({
     setBelowMinimum,
   ] =
     useState<Record<number, string>>({});
+
+  const [
+    expiredLines,
+    setExpiredLines,
+  ] =
+    useState<Record<number, { name: string; price: string; validTo: string | null }>>({});
+
+  const [
+    confirmExpired,
+    setConfirmExpired,
+  ] =
+    useState<{ values: OrderValues; price: string | null; validTo: string | null } | null>(null);
+
+  const locale =
+    i18n.resolvedLanguage ?? "en";
 
   const {
     form,
@@ -358,7 +385,21 @@ function OrderSheet({
       const qty = Number(line.qty.replace(",", "."));
       const found = await lookupAgreedPrice({ supplier_id: supplier, item_id: line.item_id, uom_id: line.uom_id, ...(qty > 0 ? { qty } : {}) }).catch(() => null);
 
-      if (found?.agreed_price && !form.getValues(`lines.${index}.unit_price`)) form.setValue(`lines.${index}.unit_price`, String(Number(found.agreed_price)), { shouldDirty: true });
+      /*
+       * An ended agreement (PUR Gaps §2): its price
+       * isn't filled in — the server asks to
+       * confirm it on save (AGREED_PRICE_EXPIRED).
+       */
+      setExpiredLines((current) => {
+        const next = { ...current };
+
+        if (found?.expired && found.agreed_price) next[index] = { name: line.item_name ?? "", price: String(Number(found.agreed_price)), validTo: found.valid_to ?? null };
+        else delete next[index];
+
+        return next;
+      });
+
+      if (found?.agreed_price && !found.expired && !form.getValues(`lines.${index}.unit_price`)) form.setValue(`lines.${index}.unit_price`, String(Number(found.agreed_price)), { shouldDirty: true });
       if (found?.tax_group_code && !form.getValues(`lines.${index}.tax_group_code`)) form.setValue(`lines.${index}.tax_group_code`, found.tax_group_code, { shouldDirty: true });
 
       setBelowMinimum((current) => {
@@ -371,14 +412,31 @@ function OrderSheet({
       });
     };
 
-  const onSubmit =
-    submit(async (values) => {
-      const saved = await save.mutateAsync({ id: order?.id, body: orderBody(values, Boolean(order)) });
-
+  const finish =
+    (saved: PurchaseOrder) => {
       toast.success(t(order ? "orders.saved" : "orders.created", { number: saved.po_number }));
       onOpenChange(false);
 
       if (!order) navigate(`/purchasing/orders/${saved.id}`);
+    };
+
+  const onSubmit =
+    submit(async (values) => {
+      let saved: PurchaseOrder;
+
+      try {
+        saved = await save.mutateAsync({ id: order?.id, body: orderBody(values, Boolean(order)) });
+      } catch (error) {
+        const expired = expiredPrice(error);
+
+        if (!expired) throw error;
+
+        setConfirmExpired({ values, price: expired.price, validTo: expired.validTo });
+
+        return;
+      }
+
+      finish(saved);
     });
 
   const minimums =
@@ -489,6 +547,37 @@ function OrderSheet({
         />
       )}
 
+      {Object.values(expiredLines).length > 0 && (
+        <InfoBanner
+          tone="warning"
+          icon={<TriangleAlert />}
+          title={t("gaps.orders.expiredTitle")}
+          description={Object.values(expiredLines)
+            .map((line) => t("gaps.orders.expiredLine", { name: line.name, price: line.price, date: line.validTo ? formatDate(line.validTo, locale) : "—" }))
+            .join(" · ")}
+        />
+      )}
+
+      {confirmExpired && (
+        <ConfirmDialog
+          open
+          onOpenChange={() => setConfirmExpired(null)}
+          title={t("gaps.orders.confirmExpiredTitle")}
+          description={t("gaps.orders.confirmExpiredDescription", { price: confirmExpired.price ? String(Number(confirmExpired.price)) : "—", date: confirmExpired.validTo ? formatDate(confirmExpired.validTo, locale) : "—" })}
+          cancelLabel={t("common.cancel")}
+          confirmLabel={t("gaps.orders.useExpired")}
+          confirmLoadingLabel={t("common.saving")}
+          confirmVariant="primary"
+          onConfirm={async () => {
+            const saved = await save.mutateAsync({ id: order?.id, body: confirmExpiredPrices(orderBody(confirmExpired.values, Boolean(order))) });
+
+            setConfirmExpired(null);
+            finish(saved);
+          }}
+          onConfirmError={showError}
+        />
+      )}
+
       {minimums.length > 0 && (
         <InfoBanner
           tone="warning"
@@ -592,6 +681,17 @@ export function PurchaseOrderDetailPage() {
   const actions =
     order ? orderActions(order.status, can) : [];
 
+  const [
+    belowMoq,
+    setBelowMoq,
+  ] =
+    useState<string | null>(null);
+
+  /*
+   * PUR Gaps §3: a quantity under the supplier's
+   * minimum is a warning — confirm and resend
+   * with confirm_below_moq.
+   */
   const run =
     (kind: "submit" | "send", message: string) => {
       if (!order) return;
@@ -599,8 +699,19 @@ export function PurchaseOrderDetailPage() {
       action
         .mutateAsync({ id: order.id, action: kind })
         .then(() => toast.success(message))
-        .catch(showError);
+        .catch((error: unknown) => {
+          if (kind === "submit" && isBelowMinimum(error)) {
+            setBelowMoq(message);
+
+            return;
+          }
+
+          showError(error);
+        });
     };
+
+  const hasAgreements =
+    Boolean(order?.lines.some((line) => line.agreed_price !== null && line.agreed_price !== undefined));
 
   const groupName =
     (code: string | null) => (code ? (groups.data?.find((group) => group.code === code)?.name ?? code) : "—");
@@ -775,6 +886,8 @@ export function PurchaseOrderDetailPage() {
                               <TableHead>{t("docs.fields.unit")}</TableHead>
                               <TableHead className="text-end">{t("docs.fields.qty")}</TableHead>
                               <TableHead className="text-end">{t("docs.fields.unitPrice")}</TableHead>
+                              {hasAgreements && <TableHead className="text-end">{t("gaps.orders.agreedPrice")}</TableHead>}
+                              {hasAgreements && <TableHead className="text-end">{t("gaps.orders.priceDiff")}</TableHead>}
                               <TableHead>{t("docs.fields.taxGroup")}</TableHead>
                               <TableHead className="text-end">{t("docs.fields.total")}</TableHead>
                             </TableRow>
@@ -785,7 +898,14 @@ export function PurchaseOrderDetailPage() {
                                 <TableCell><bdi>{line.item_name ?? "—"}</bdi></TableCell>
                                 <TableCell dir="ltr">{line.uom_symbol ?? line.uom_code ?? "—"}</TableCell>
                                 <TableCell className="text-end tabular-nums">{fmtQty(line.qty_ordered)}</TableCell>
-                                <TableCell className="text-end">{line.unit_price === null ? t("orders.noPrice") : <Amount value={line.unit_price} />}</TableCell>
+                                <TableCell className="text-end">
+                                  <span className="inline-flex flex-col items-end gap-1">
+                                    {line.unit_price === null ? t("orders.noPrice") : <Amount value={line.unit_price} />}
+                                    {line.price_source && <Badge variant={PRICE_SOURCE_TONE[line.price_source] ?? "neutral"}>{t(`gaps.orders.source.${line.price_source}`)}</Badge>}
+                                  </span>
+                                </TableCell>
+                                {hasAgreements && <TableCell className="text-end">{line.agreed_price ? <Amount value={line.agreed_price} /> : "—"}</TableCell>}
+                                {hasAgreements && <TableCell className="text-end">{line.price_diff && Number(line.price_diff) !== 0 ? <Amount value={line.price_diff} /> : "—"}</TableCell>}
                                 <TableCell>{groupName(line.tax_group_code)}</TableCell>
                                 <TableCell className="text-end"><Amount value={line.line_total} /></TableCell>
                               </TableRow>
@@ -882,6 +1002,24 @@ export function PurchaseOrderDetailPage() {
           successMessage={t("orders.cancelled", { number: order.po_number })}
           onOpenChange={() => setDialog(null)}
           onConfirm={(reason) => action.mutateAsync({ id: order.id, action: "cancel", reason })}
+        />
+      )}
+
+      {order && belowMoq !== null && (
+        <ConfirmDialog
+          open
+          onOpenChange={() => setBelowMoq(null)}
+          title={t("gaps.orders.belowMoqTitle")}
+          description={t("gaps.orders.belowMoqDescription")}
+          cancelLabel={t("common.cancel")}
+          confirmLabel={t("gaps.orders.submitAnyway")}
+          confirmLoadingLabel={t("common.saving")}
+          confirmVariant="primary"
+          onConfirm={async () => {
+            await action.mutateAsync({ id: order.id, action: "submit", confirmBelowMoq: true });
+            toast.success(belowMoq);
+          }}
+          onConfirmError={showError}
         />
       )}
 

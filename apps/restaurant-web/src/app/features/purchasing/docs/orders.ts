@@ -55,7 +55,23 @@ export interface OrderLine {
   item_name: string | null;
   uom_code: string | null;
   uom_symbol: string | null;
+  /*
+   * PUR Gaps §3: the agreement behind the
+   * price (null without one).
+   */
+  supplier_item_id?: string | null;
+  agreed_price?: string | null;
+  price_diff?: string | null;
+  price_source?: PriceSource | null;
 }
+
+export type PriceSource = "agreed" | "agreed_expired" | "manual";
+
+export const PRICE_SOURCE_TONE: Record<PriceSource, "success" | "warning" | "neutral"> = {
+  agreed: "success",
+  agreed_expired: "warning",
+  manual: "neutral",
+};
 
 export interface OrderListItem {
   id: string;
@@ -112,6 +128,13 @@ export interface SupplierLookup {
   min_order_qty: string | null;
   lead_time_days: number | null;
   below_min_order_qty: boolean;
+  /*
+   * PUR Gaps §2: no agreement in force but an
+   * ended one → that one, expired.
+   */
+  expired?: boolean;
+  valid_from?: string | null;
+  valid_to?: string | null;
 }
 
 export const orderSchema = z
@@ -223,8 +246,8 @@ export function useSaveOrder() {
 }
 
 export function useOrderAction() {
-  return usePurMutation(({ id, action, reason }: { id: string; action: "submit" | "send" | "revise" | "cancel" | "close"; reason?: string }) =>
-    apiSend<PurchaseOrder>("post", `${BASE}/${id}/actions/${action}`, reason ? { reason } : undefined),
+  return usePurMutation(({ id, action, reason, confirmBelowMoq }: { id: string; action: "submit" | "send" | "revise" | "cancel" | "close"; reason?: string; confirmBelowMoq?: boolean }) =>
+    apiSend<PurchaseOrder>("post", `${BASE}/${id}/actions/${action}`, reason ? { reason } : confirmBelowMoq ? { confirm_below_moq: true } : undefined),
   );
 }
 

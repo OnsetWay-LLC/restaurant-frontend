@@ -7,6 +7,10 @@ import {
 } from "react-router-dom";
 
 import {
+  useCan,
+} from "@onsetway/access-control";
+
+import {
   useTranslation,
 } from "@onsetway/i18n";
 
@@ -41,6 +45,10 @@ import {
 } from "../suppliers/extras/supplier-extras";
 
 import {
+  PUR_GAPS,
+} from "../pur-gaps";
+
+import {
   GradeBadge,
   ScoreRange,
 } from "./score-ui";
@@ -65,6 +73,9 @@ export function SupplierScoresPage() {
       "restaurant/purchasing",
     );
 
+  const canMonthly =
+    useCan(PUR_GAPS.scoreView);
+
   const list =
     useListUrlState(["from", "to"]);
 
@@ -84,6 +95,20 @@ export function SupplierScoresPage() {
     <ListPageTemplate
       title={t("scores.title")}
       description={t("scores.description")}
+      primaryAction={
+        canMonthly ? (
+          <Link
+            to="/purchasing/supplier-scores/monthly"
+            className="inline-flex items-center gap-1 type-body-sm text-brand-primary hover:underline"
+          >
+            <Gauge
+              aria-hidden="true"
+              className="size-4"
+            />
+            {t("gaps.scores.monthly")}
+          </Link>
+        ) : undefined
+      }
       search={{ value: list.search, onChange: list.setSearch, placeholder: t("scores.search") }}
       filters={
         <ScoreRange

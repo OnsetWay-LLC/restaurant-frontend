@@ -201,7 +201,11 @@ export interface ChequeBook {
 }
 
 // ---------- §9 issued cheques ----------
-export type IssuedChequeStatus = "pending" | "cleared" | "cancelled";
+/*
+ * Z2 §2: statuses grew (deposited / bounced /
+ * replaced); an unknown one shows as "other".
+ */
+export type IssuedChequeStatus = "pending" | "deposited" | "cleared" | "bounced" | "replaced" | "cancelled";
 
 export interface ChequeHistoryRow {
   action?: string | null;
@@ -237,4 +241,39 @@ export interface IssuedCheque {
   clear_entry_id?: string | null;
   next_step?: string | null;
   history?: ChequeHistoryRow[];
+  bounce_reason_code?: string | null;
+  bounced_on?: string | null;
+  reopen_mode?: "reopen" | "park" | null;
+  lifecycle_next_step?: string | null;
+  reopened_invoices?: ReopenedInvoice[];
+}
+
+export interface ReopenedInvoice {
+  allocation_id?: string;
+  invoice_id: string;
+  invoice_number?: string | null;
+  amount: string;
+}
+
+// ---------- Z2 §3 cheque alerts ----------
+export interface ChequeAlert {
+  id: string;
+  cheque_id?: string | null;
+  cheque_no?: number | string | null;
+  alert_type?: string | null;
+  due_date?: string | null;
+  created_at?: string | null;
+  channels?: string | null;
+  email_status?: "queued" | "not_configured" | "no_recipients" | "failed" | null;
+  email_error?: string | null;
+  email_delivery?: { sent?: number; failed?: number } | null;
+}
+
+export interface ChequeAlertRun {
+  processed?: number;
+  created?: number;
+  failed?: number;
+  email_queued?: number;
+  email_not_configured?: number;
+  email_no_recipients?: number;
 }

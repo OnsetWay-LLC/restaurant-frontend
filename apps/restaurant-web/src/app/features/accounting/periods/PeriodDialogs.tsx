@@ -43,6 +43,13 @@ import {
   useAccountingErrorToast,
 } from "../components/use-accounting-error-toast";
 
+interface OpenBranch {
+  branch_id?: string;
+  branch_name?: string | null;
+  name?: string | null;
+  status?: string | null;
+}
+
 interface PendingEntry {
   id: string;
   entry_number: string;
@@ -91,6 +98,17 @@ export function ClosePeriodDialog({
   ] =
     useState<PendingEntry[]>([]);
 
+  /*
+   * Z2 §4 (BREAKING): the company period only
+   * closes after every branch is closed —
+   * 409 PERIOD_BRANCHES_NOT_CLOSED lists them.
+   */
+  const [
+    openBranches,
+    setOpenBranches,
+  ] =
+    useState<OpenBranch[]>([]);
+
   const month =
     formatMonth(
       period.startDate,
@@ -123,6 +141,7 @@ export function ClosePeriodDialog({
       confirmVariant="primary"
       onConfirm={async () => {
         setPending([]);
+        setOpenBranches([]);
         await close.mutateAsync(
           period.id,
         );
@@ -152,9 +171,50 @@ export function ClosePeriodDialog({
           return;
         }
 
+        if (
+          apiError.code ===
+            "PERIOD_BRANCHES_NOT_CLOSED"
+        ) {
+          const rows =
+            apiError.data.branches;
+
+          setOpenBranches(
+            Array.isArray(rows)
+              ? (rows as OpenBranch[])
+              : [{}],
+          );
+
+          return;
+        }
+
         showError(error);
       }}
     >
+      {openBranches.length > 0 && (
+        <div className="space-y-2 rounded-input border border-warning/30 bg-warning/10 p-3">
+          <p className="flex items-center gap-2 type-body-sm font-semibold text-fg">
+            <TriangleAlert
+              aria-hidden="true"
+              className="size-4 text-warning"
+            />
+            {t("branchClose.openBranches")}
+          </p>
+          <ul className="list-disc space-y-1 ps-5 type-body-sm text-fg">
+            {openBranches
+              .map((row) => row.branch_name ?? row.name)
+              .filter((name): name is string => Boolean(name))
+              .map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+          </ul>
+          <Link
+            to="/accounting/branch-close"
+            className="type-body-sm text-brand-primary underline-offset-4 hover:underline"
+          >
+            {t("branchClose.goTo")}
+          </Link>
+        </div>
+      )}
       {pending.length > 0 && (
         <div className="space-y-2 rounded-input border border-warning/30 bg-warning/10 p-3">
           <p className="flex items-center gap-2 type-body-sm font-semibold text-fg">

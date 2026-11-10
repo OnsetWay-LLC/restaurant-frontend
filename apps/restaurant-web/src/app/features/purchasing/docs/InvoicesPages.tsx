@@ -1,5 +1,6 @@
 import {
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -99,6 +100,17 @@ import {
 import {
   ApprovalPath,
 } from "../../approvals/components/ApprovalPath";
+
+import {
+  usePurErrorToast,
+} from "../gaps/gaps-ui";
+
+import {
+  currencyKey,
+  intentKey,
+  isForeign,
+  rateValue,
+} from "../pur-gaps";
 
 import {
   DecisionDialog,
@@ -379,7 +391,7 @@ function InvoiceSheet({
     useSaveInvoice();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const groups =
     useTaxGroups();
@@ -391,7 +403,7 @@ function InvoiceSheet({
     values,
     setValues,
   ] =
-    useState<InvoiceValues>(() => (invoice ? invoiceValues(invoice) : { supplier_id: "", supplier_invoice_no: "", invoice_date: todayDay(), due_date: "", declared_total: "", notes: "", lines: [] }));
+    useState<InvoiceValues>(() => (invoice ? invoiceValues(invoice) : { supplier_id: "", supplier_invoice_no: "", invoice_date: todayDay(), due_date: "", declared_total: "", notes: "", lines: [], currency_code: "", exchange_rate: "" }));
 
   const [
     branchId,
@@ -516,6 +528,34 @@ function InvoiceSheet({
             dir="ltr"
             value={values.declared_total}
             onChange={(event) => set({ declared_total: event.target.value })}
+          />
+        </FormField>
+        <FormField
+          id="invoice-currency"
+          label={t("gaps.fx.currency")}
+          description={t("gaps.fx.currencyHint")}
+        >
+          <Input
+            id="invoice-currency"
+            dir="ltr"
+            maxLength={3}
+            autoCapitalize="characters"
+            value={values.currency_code ?? ""}
+            onChange={(event) => set({ currency_code: event.target.value.toUpperCase(), ...(event.target.value ? {} : { exchange_rate: "" }) })}
+          />
+        </FormField>
+        <FormField
+          id="invoice-rate"
+          label={t("gaps.fx.rate")}
+          description={values.currency_code ? t("gaps.fx.rateHint", { currency: values.currency_code }) : t("gaps.fx.rateNeedsCurrency")}
+        >
+          <Input
+            id="invoice-rate"
+            inputMode="decimal"
+            dir="ltr"
+            disabled={!values.currency_code}
+            value={values.exchange_rate ?? ""}
+            onChange={(event) => set({ exchange_rate: event.target.value })}
           />
         </FormField>
         <FormField
@@ -705,10 +745,13 @@ function PayInvoiceSheet({
     usePay();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const cash =
     useCashAccounts(invoice.branch_id);
+
+  const foreign =
+    isForeign(invoice);
 
   const [
     key,
@@ -719,13 +762,16 @@ function PayInvoiceSheet({
     values,
     setValues,
   ] =
-    useState({ cash_account_id: "", voucher_date: todayDay(), amount: String(Number(invoice.balance)), payment_method: "", reference: "" });
+    useState({ cash_account_id: "", voucher_date: todayDay(), amount: String(Number(invoice.balance)), payment_method: "", reference: "", settlement_rate: "" });
 
   const amount =
     moneyString(values.amount);
 
+  const settlement =
+    values.settlement_rate.trim() ? rateValue(values.settlement_rate) : null;
+
   const valid =
-    Boolean(values.cash_account_id && amount && Number(amount) <= Number(invoice.balance));
+    Boolean(values.cash_account_id && amount && Number(amount) <= Number(invoice.balance) && (!values.settlement_rate.trim() || settlement));
 
   return (
     <FormSheet
@@ -750,6 +796,7 @@ function PayInvoiceSheet({
               amount,
               ...(values.payment_method ? { payment_method: values.payment_method } : {}),
               ...(values.reference.trim() ? { reference: values.reference.trim() } : {}),
+              ...(foreign && settlement ? { settlement_rate: settlement } : {}),
             },
           });
           toast.success(t("payments.paid"));
@@ -779,7 +826,61 @@ function PayInvoiceSheet({
           onChange={(event) => setValues((current) => ({ ...current, amount: event.target.value }))}
         />
       </FormField>
+      {foreign && (
+        <SettlementRateField
+          currency={invoice.currency_code ?? ""}
+          invoiceRate={invoice.exchange_rate ?? null}
+          value={values.settlement_rate}
+          onChange={(settlement_rate) => setValues((current) => ({ ...current, settlement_rate }))}
+        />
+      )}
     </FormSheet>
+  );
+}
+
+/*
+ * PUR Gaps §6: paying a foreign invoice — the
+ * rate of the day of payment (empty = the FX
+ * table's). The gain or loss goes to its own
+ * entry.
+ */
+function SettlementRateField({
+  currency,
+  invoiceRate,
+  value,
+  onChange,
+}: {
+  currency: string;
+  invoiceRate: string | null;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/purchasing",
+    );
+
+  const invalid =
+    Boolean(value.trim() && !rateValue(value));
+
+  return (
+    <FormField
+      id="pay-settlement"
+      label={t("gaps.fx.settlementRate", { currency })}
+      description={invoiceRate ? t("gaps.fx.settlementHint", { rate: Number(invoiceRate) }) : t("gaps.fx.settlementHintNoRate")}
+      error={invalid ? t("gaps.fx.badRate") : undefined}
+    >
+      <Input
+        id="pay-settlement"
+        inputMode="decimal"
+        dir="ltr"
+        isInvalid={invalid}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </FormField>
   );
 }
 
@@ -886,7 +987,12 @@ function AllocateSheet({
     useAllocate();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
+
+  const [
+    allocateKey,
+  ] =
+    useState(newIdempotencyKey);
 
   const payments =
     usePayments({ supplier_id: invoice.supplier_id, page: 1, limit: 200 });
@@ -929,7 +1035,7 @@ function AllocateSheet({
         if (!money) return;
 
         try {
-          await allocate.mutateAsync({ invoiceId: invoice.id, body: { cash_voucher_id: voucherId, amount: money } });
+          await allocate.mutateAsync({ invoiceId: invoice.id, body: { cash_voucher_id: voucherId, amount: money }, key: allocateKey });
           toast.success(t("payments.allocated"));
           onOpenChange();
         } catch (error) {
@@ -1027,8 +1133,15 @@ export function InvoiceDetailPage() {
   const approval =
     mapApproval(invoice?.approval);
 
+  /*
+   * A foreign invoice can't take an earlier
+   * payment (FX_ALLOCATE_UNSUPPORTED).
+   */
   const actions =
-    invoice ? invoiceActions(invoice, Boolean(approval?.requiresApproval), can) : [];
+    invoice ? invoiceActions(invoice, Boolean(approval?.requiresApproval), can).filter((name) => !(name === "allocate" && isForeign(invoice))) : [];
+
+  const voidKeys =
+    useRef(new Map<string, string>());
 
   const notFound =
     query.isError && toApiError(query.error).code === "PURCHASE_INVOICE_NOT_FOUND";
@@ -1261,6 +1374,18 @@ export function InvoiceDetailPage() {
                           </TableBody>
                         </Table>
                       </div>
+                      {isForeign(invoice) && (
+                        <InfoBanner
+                          tone={invoice.exchange_rate_stale ? "warning" : "info"}
+                          icon={<Wallet />}
+                          title={t("gaps.fx.invoiceIn", { currency: invoice.currency_code ?? "", rate: Number(invoice.exchange_rate), date: invoice.exchange_rate_date ? formatDate(invoice.exchange_rate_date, locale) : "—" })}
+                          description={[
+                            t("gaps.fx.amountsInBook"),
+                            invoice.original_declared_total ? t("gaps.fx.originalDeclared", { amount: Number(invoice.original_declared_total), currency: invoice.currency_code ?? "" }) : "",
+                            invoice.exchange_rate_stale ? t("gaps.fx.stale") : "",
+                          ].filter(Boolean).join(" ")}
+                        />
+                      )}
                       <dl className="ms-auto max-w-xs space-y-1 type-body-sm">
                         <Money label={t("docs.fields.subtotal")} value={invoice.subtotal} />
                         <Money label={t("docs.fields.tax")} value={invoice.tax_total} />
@@ -1438,7 +1563,7 @@ export function InvoiceDetailPage() {
           confirmLabel={t("payments.void")}
           successMessage={t("payments.voidedDone")}
           onOpenChange={() => setVoiding(null)}
-          onConfirm={(reason) => voidPayment.mutateAsync({ voucherId: voiding, reason })}
+          onConfirm={(reason) => voidPayment.mutateAsync({ voucherId: voiding, reason, key: intentKey(voidKeys.current, voiding) })}
         />
       )}
     </>
@@ -1486,6 +1611,9 @@ export function PaymentsPage() {
 
   const voidPayment =
     useVoidPayment();
+
+  const voidKeys =
+    useRef(new Map<string, string>());
 
   const list =
     useListUrlState([]);
@@ -1562,18 +1690,38 @@ export function PaymentsPage() {
                   <TableCell><bdi>{row.supplier_name ?? "—"}</bdi></TableCell>
                   <TableCell>{formatDate(row.voucher_date, locale)}</TableCell>
                   <TableCell className="text-end"><Amount value={row.amount} /></TableCell>
-                  <TableCell className="text-end"><Amount value={row.unallocated_amount} /></TableCell>
+                  <TableCell className="text-end">
+                    <Amount value={row.unallocated_amount} />
+                    {row.bounced_amount && Number(row.bounced_amount) > 0 && (
+                      <Badge
+                        variant="danger"
+                        className="mt-1"
+                      >
+                        {t("gaps.payments.bounced", { amount: Number(row.bounced_amount) })}
+                      </Badge>
+                    )}
+                  </TableCell>
                   <TableCell>
                     <span className="flex flex-wrap gap-2">
-                      {row.allocations.filter((allocation) => !allocation.voided).map((allocation) => (
-                        <Link
+                      {row.allocations.filter((allocation) => !allocation.voided || allocation.bounced).map((allocation) => (
+                        <span
                           key={allocation.id}
-                          dir="ltr"
-                          to={`/purchasing/invoices/${allocation.invoice_id}`}
-                          className="text-brand-primary hover:underline"
+                          className="inline-flex flex-wrap items-center gap-1"
                         >
-                          {allocation.invoice_number}
-                        </Link>
+                          <Link
+                            dir="ltr"
+                            to={`/purchasing/invoices/${allocation.invoice_id}`}
+                            className={allocation.bounced ? "text-fg-muted line-through hover:underline" : "text-brand-primary hover:underline"}
+                          >
+                            {allocation.invoice_number}
+                          </Link>
+                          {allocation.bounced && <Badge variant="danger">{t("gaps.payments.bouncedTag")}</Badge>}
+                          {allocation.fx_diff && Number(allocation.fx_diff) !== 0 && (
+                            <span className="type-caption text-fg-muted">
+                              {t("gaps.payments.fxDiff", { amount: Number(allocation.fx_diff), rate: allocation.settlement_rate ? Number(allocation.settlement_rate) : "—" })}
+                            </span>
+                          )}
+                        </span>
                       ))}
                     </span>
                   </TableCell>
@@ -1608,7 +1756,7 @@ export function PaymentsPage() {
           confirmLabel={t("payments.void")}
           successMessage={t("payments.voidedDone")}
           onOpenChange={() => setVoiding(null)}
-          onConfirm={(reason) => voidPayment.mutateAsync({ voucherId: voiding.voucher_id, reason })}
+          onConfirm={(reason) => voidPayment.mutateAsync({ voucherId: voiding.voucher_id, reason, key: intentKey(voidKeys.current, voiding.voucher_id) })}
         />
       )}
     </>
@@ -1636,7 +1784,7 @@ function NewPaymentSheet({
     usePay();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const suppliers =
     useSuppliers({ page: 1, limit: 100 });
@@ -1651,7 +1799,7 @@ function NewPaymentSheet({
     values,
     setValues,
   ] =
-    useState({ supplier_id: "", cash_account_id: "", voucher_date: todayDay(), payment_method: "", reference: "", amounts: {} as Record<string, string> });
+    useState({ supplier_id: "", cash_account_id: "", voucher_date: todayDay(), payment_method: "", reference: "", amounts: {} as Record<string, string>, settlement_rate: "" });
 
   const invoices =
     useInvoices({ status: "posted", supplier_id: values.supplier_id || undefined, page: 1, limit: 200 }, Boolean(values.supplier_id));
@@ -1659,14 +1807,24 @@ function NewPaymentSheet({
   const open =
     (invoices.data?.items ?? []).filter((invoice) => Number(invoice.balance) > 0);
 
+  const firstPicked =
+    open.find((invoice) => (values.amounts[invoice.id] ?? "").trim());
+
   const firstBranch =
-    open.find((invoice) => (values.amounts[invoice.id] ?? "").trim())?.branch_id ?? open[0]?.branch_id ?? null;
+    firstPicked?.branch_id ?? open[0]?.branch_id ?? null;
+
+  /*
+   * One currency per payment (MIXED_CURRENCIES):
+   * the first invoice with an amount fixes it.
+   */
+  const pickedCurrency =
+    firstPicked ? currencyKey(firstPicked) : null;
 
   const cash =
     useCashAccounts(firstBranch, Boolean(firstBranch));
 
   const body =
-    paymentBody(values, open);
+    paymentBody(firstPicked && isForeign(firstPicked) ? values : { ...values, settlement_rate: "" }, open);
 
   return (
     <FormSheet
@@ -1731,19 +1889,28 @@ function NewPaymentSheet({
                       {invoice.invoice_number}
                     </span>
                     <span className="block type-caption text-fg-muted">{t("payments.due", { amount: Number(invoice.balance) })}</span>
+                    {isForeign(invoice) && <span className="block type-caption text-fg-muted">{t("gaps.fx.inCurrency", { currency: invoice.currency_code ?? "" })}</span>}
                   </span>
                   <Input
                     aria-label={t("payments.amount")}
                     inputMode="decimal"
                     dir="ltr"
                     className="w-28"
-                    disabled={Boolean(firstBranch && invoice.branch_id !== firstBranch)}
+                    disabled={Boolean((firstBranch && invoice.branch_id !== firstBranch) || (pickedCurrency !== null && currencyKey(invoice) !== pickedCurrency))}
                     value={values.amounts[invoice.id] ?? ""}
                     onChange={(event) => setValues((current) => ({ ...current, amounts: { ...current.amounts, [invoice.id]: event.target.value } }))}
                   />
                 </li>
               ))}
             </ul>
+          )}
+          {firstPicked && isForeign(firstPicked) && (
+            <SettlementRateField
+              currency={firstPicked.currency_code ?? ""}
+              invoiceRate={firstPicked.exchange_rate ?? null}
+              value={values.settlement_rate}
+              onChange={(settlement_rate) => setValues((current) => ({ ...current, settlement_rate }))}
+            />
           )}
         </>
       )}

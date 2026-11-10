@@ -9,6 +9,10 @@ import {
   getApiClient,
 } from "@onsetway/api-client";
 
+import {
+  downloadFile,
+} from "../../../lib/file-download";
+
 /*
  * ==========================================
  * INTERNAL TAX RETURN (Accounting v4.0 §14)
@@ -34,9 +38,15 @@ import {
  * marked eligible; until then the return
  * can't be complete.
  */
+/*
+ * T2 §0: `form` is now a template code (any
+ * country). These two are the shipped Jordan
+ * forms, offered when the server lists no
+ * available template for the branch.
+ */
 export const TAX_FORMS = ["JO_GST", "JO_SPECIAL"] as const;
 
-export type TaxForm = (typeof TAX_FORMS)[number];
+export type TaxForm = string;
 
 export type BoxSource = "ledger" | "documents" | "prior_return" | "manual" | "defaulted" | "formula" | "needs_input";
 
@@ -47,14 +57,25 @@ export interface BoxAmount {
   source: BoxSource;
 }
 
+export interface BoxRate {
+  rate: string;
+  value: string;
+  tax: string;
+}
+
 export interface TaxBox {
   key: string;
   label: string;
+  label_ar?: string | null;
+  label_en?: string | null;
+  official_no?: string | null;
+  verification?: "official_text" | "sample_return" | "user" | null;
   section: BoxSection;
   memo: string | null;
   value: BoxAmount | null;
   tax: BoxAmount | null;
   required_source: string | null;
+  rates?: BoxRate[] | null;
 }
 
 export type ReturnStatus = "draft" | "approved" | "amended" | "superseded";
@@ -79,24 +100,77 @@ export interface TaxReturnRecord {
 
 export type ManualInputs = Record<string, { value?: string; tax?: string }>;
 
+export interface OutputLedgerSummary {
+  documents?: number | null;
+  by_rate?: BoxRate[];
+  zero_rated?: string | null;
+  exempt?: string | null;
+  unknown?: { value: string; tax: string; lines: number } | null;
+  tax_on_non_taxable?: string | null;
+  report_tax?: string | null;
+  gl_output_vat?: string | null;
+  difference?: string | null;
+  documents_rounding?: string | null;
+  other_gl_movements?: string | null;
+  reconciliation_status?: string | null;
+}
+
+export interface TaxWarning {
+  code: string;
+  message: string;
+  blocking?: boolean | null;
+}
+
 export interface TaxComputed {
   form_code: string;
   boxes: TaxBox[];
   net_payable: string;
   complete: boolean;
-  warnings: { code: string; message: string }[];
+  warnings: TaxWarning[];
+  missing?: string[];
+  output_ledger?: OutputLedgerSummary | null;
+}
+
+export interface TemplateRef {
+  code: string;
+  version: number;
+  name_ar: string;
+  name_en: string;
+  official_form_code: string | null;
+  country_code: string | null;
+}
+
+export interface ReturnPayment {
+  state: "unpaid" | "partial" | "paid" | "refund_due" | "nothing_due";
+  net_payable: string;
+  paid_amount: string;
+  remaining: string;
+  paid_on: string | null;
+  payment_reference: string | null;
+}
+
+export interface LatePenalty {
+  days_late: number;
+  weeks_late: number;
+  amount: string;
+  rate_per_week: string;
+  source?: string | null;
 }
 
 export interface TaxReturnView {
   return?: TaxReturnRecord;
   computed: TaxComputed;
   due_date_estimate: string;
+  due_date?: string | null;
+  template?: TemplateRef | null;
+  payment?: ReturnPayment | null;
+  late_penalty?: LatePenalty | null;
   official_filing: false;
   notice: string;
 }
 
 export interface PendingReview {
-  document_type: "invoice" | "supplier_return";
+  document_type: "invoice" | "supplier_return" | "customs_declaration";
   document_id: string;
   document_number: string;
   document_date: string;
@@ -176,13 +250,14 @@ export interface ReturnParams {
   from: string;
   to: string;
   bookId: string | null;
+  branchId?: string | null;
 }
 
 export function useTaxPreview(params: ReturnParams, enabled: boolean) {
   return useQuery({
     queryKey: keys.preview(params),
     queryFn: async () =>
-      (await getApiClient().get<TaxReturnView>("/accounting/tax-returns/preview", { params: { form: params.form, from: params.from, to: params.to, book_branch_id: params.bookId ?? undefined } })).data,
+      (await getApiClient().get<TaxReturnView>("/accounting/tax-returns/preview", { params: { form: params.form, from: params.from, to: params.to, book_branch_id: params.bookId ?? undefined, branch_id: params.branchId ?? undefined } })).data,
     enabled: enabled && Boolean(params.from && params.to),
     placeholderData: keepPreviousData,
     retry: false,
@@ -250,12 +325,14 @@ export function useSaveDraft() {
   });
 }
 
+export type ReturnAction = "approve" | "amend" | "record-filing" | "record-payment" | "refresh-template";
+
 export function useReturnAction() {
   const refresh = useRefresh();
 
   return useMutation({
-    mutationFn: async ({ id, action, reference }: { id: string; action: "approve" | "amend" | "record-filing"; reference?: string }) =>
-      (await getApiClient().post<TaxReturnView>(`/accounting/tax-returns/${id}/actions/${action}`, action === "record-filing" ? { reference } : undefined)).data,
+    mutationFn: async ({ id, action, reference, payment }: { id: string; action: ReturnAction; reference?: string; payment?: { amount: string; paid_on: string; reference?: string } }) =>
+      (await getApiClient().post<TaxReturnView>(`/accounting/tax-returns/${id}/actions/${action}`, action === "record-filing" ? { reference } : action === "record-payment" ? payment : undefined)).data,
     onSuccess: refresh,
   });
 }
@@ -268,4 +345,127 @@ export function useReviewInputs() {
       (await getApiClient().put("/accounting/tax-input-reviews", { items })).data,
     onSuccess: refresh,
   });
+}
+
+/*
+ * ==========================================
+ * T2 §3–§4 — OUTPUT, EVENTS, CHAIN, DIFF,
+ * RECONCILIATION, CALENDAR
+ * ==========================================
+ */
+export interface ReturnEvent {
+  event: string;
+  actor: string | null;
+  occurred_at: string;
+  details?: Record<string, unknown> | null;
+}
+
+export interface ChainItem {
+  id: string;
+  return_type: string;
+  status: ReturnStatus;
+  amends_id: string | null;
+  net_payable: string;
+  snapshot_hash: string | null;
+  filing_reference: string | null;
+}
+
+export interface ReturnDiff {
+  changes: { box: string; label_en: string; label_ar: string; column: "value" | "tax"; before: string | null; after: string | null; delta: string }[];
+  net_payable: { before: string; after: string; delta: string };
+}
+
+export interface ReconRow {
+  key: "output_tax" | "input_tax" | "net_sales" | "net_for_period";
+  label_ar: string;
+  label_en: string;
+  ledger: string | null;
+  return: string | null;
+  difference: string | null;
+  status: "matched" | "differs";
+  note_en?: string | null;
+}
+
+export interface FilingReconciliation {
+  rows: ReconRow[];
+  basis: "snapshot" | "live";
+  complete: boolean;
+  warnings: TaxWarning[];
+}
+
+export interface CalendarPeriod {
+  from: string;
+  to: string;
+  due_date: string;
+  state: string;
+  return_id: string | null;
+  net_payable: string | null;
+  days_to_due: number | null;
+  overdue: boolean;
+  late_penalty?: LatePenalty | null;
+}
+
+export interface FilingCalendar {
+  year: number;
+  period_months: number;
+  periods: CalendarPeriod[];
+}
+
+function listItems<T>(data: unknown): T[] {
+  if (Array.isArray(data)) return data as T[];
+
+  return (data as { items?: T[] } | null)?.items ?? [];
+}
+
+export function useReturnEvents(id: string | null) {
+  return useQuery({
+    queryKey: ["accounting", "tax-return", "events", id],
+    queryFn: async () => listItems<ReturnEvent>((await getApiClient().get(`/accounting/tax-returns/${id}/events`)).data),
+    enabled: Boolean(id),
+  });
+}
+
+export function useReturnChain(id: string | null) {
+  return useQuery({
+    queryKey: ["accounting", "tax-return", "chain", id],
+    queryFn: async () => listItems<ChainItem>((await getApiClient().get(`/accounting/tax-returns/${id}/chain`)).data),
+    enabled: Boolean(id),
+  });
+}
+
+export function useReturnDiff(id: string | null, enabled: boolean) {
+  return useQuery({
+    queryKey: ["accounting", "tax-return", "diff", id],
+    queryFn: async () => (await getApiClient().get<ReturnDiff>(`/accounting/tax-returns/${id}/diff`)).data,
+    enabled: enabled && Boolean(id),
+    retry: false,
+  });
+}
+
+export function useFilingReconciliation(params: { form: string; from: string; to: string; bookId: string | null; branchId?: string | null }, enabled: boolean) {
+  return useQuery({
+    queryKey: ["accounting", "tax-return", "reconciliation", params],
+    queryFn: async () =>
+      (
+        await getApiClient().get<FilingReconciliation>("/accounting/tax-filing/reconciliation", {
+          params: { form: params.form, from: params.from, to: params.to, book_branch_id: params.bookId ?? undefined, branch_id: params.branchId ?? undefined },
+        })
+      ).data,
+    enabled: enabled && Boolean(params.from && params.to && params.form),
+    retry: false,
+  });
+}
+
+export function useFilingCalendar(params: { year: number; templateCode: string; bookId: string | null }, enabled: boolean) {
+  return useQuery({
+    queryKey: ["accounting", "tax-return", "calendar", params],
+    queryFn: async () =>
+      (await getApiClient().get<FilingCalendar>("/accounting/tax-filing/calendar", { params: { year: params.year, template_code: params.templateCode, book_branch_id: params.bookId ?? undefined } })).data,
+    enabled: enabled && Boolean(params.templateCode),
+    retry: false,
+  });
+}
+
+export function downloadReturnOutput(id: string, options: { format: string; lang: string; detail: "form" | "full" }) {
+  return downloadFile(`/accounting/tax-returns/${id}/output`, { format: options.format, lang: options.lang, detail: options.detail, allow_html_fallback: true }, `tax-return.${options.format}`);
 }
