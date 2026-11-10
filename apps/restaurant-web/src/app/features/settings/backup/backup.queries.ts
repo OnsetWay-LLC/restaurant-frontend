@@ -9,6 +9,10 @@ import {
 } from "@onsetway/api-client";
 
 import {
+  downloadFile,
+} from "../../../lib/file-download";
+
+import {
   createIdempotencyKey,
   IDEMPOTENCY_HEADER,
 } from "../../../lib/idempotency";
@@ -53,6 +57,36 @@ function useBackupMutation<TVars, TResult>(fn: (vars: TVars) => Promise<TResult>
   });
 }
 
+/*
+ * SYS §3.6 nightly backup + R1 §9 schedule.
+ */
+export interface BackupSchedule {
+  backup_enabled?: boolean;
+  interval_hours?: number | null;
+  backup_hour?: number | null;
+}
+
+export function useBackupSchedule(enabled: boolean) {
+  return useQuery({
+    queryKey: [...KEY, "schedule"],
+    queryFn: async () => ((await api().get<BackupSchedule>("/system/backup-schedule")).data ?? {}) as BackupSchedule,
+    enabled,
+    retry: false,
+  });
+}
+
+export function useSaveBackupSchedule() {
+  return useBackupMutation(async (body: BackupSchedule) => (await api().put<BackupSchedule>("/system/backup-schedule", body)).data);
+}
+
+export function useDeleteBackup() {
+  return useBackupMutation(async (id: string) => (await api().delete(`/system/backups/${id}`, idem())).data);
+}
+
+export function downloadBackup(backup: Backup) {
+  return downloadFile(`/system/backups/${backup.id}/download`, {}, backup.file_name ?? "backup.dump");
+}
+
 export function useBackupSettings(enabled: boolean) {
   return useQuery({
     queryKey: [...KEY, "settings"],
@@ -62,13 +96,13 @@ export function useBackupSettings(enabled: boolean) {
 }
 
 export function useSaveBackupSettings() {
-  return useBackupMutation(async (body: { backup_encrypt?: boolean; restore_requires_approval?: boolean }) => (await api().put<BackupSettings>("/system/backup-settings", body)).data);
+  return useBackupMutation(async (body: { backup_encrypt?: boolean; restore_requires_approval?: boolean; backup_enabled?: boolean; backup_hour?: number; retention_days?: number }) => (await api().put<BackupSettings>("/system/backup-settings", body)).data);
 }
 
-export function useBackups(enabled: boolean) {
+export function useBackups(enabled: boolean, kind?: string) {
   return useQuery({
-    queryKey: [...KEY, "list"],
-    queryFn: async () => listOf<Backup>((await api().get("/system/backups")).data),
+    queryKey: [...KEY, "list", kind ?? ""],
+    queryFn: async () => listOf<Backup>((await api().get("/system/backups", { params: { limit: 100, ...(kind ? { kind } : {}) } })).data),
     enabled,
   });
 }

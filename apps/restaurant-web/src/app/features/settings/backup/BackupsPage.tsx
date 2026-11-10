@@ -3,11 +3,14 @@ import {
 } from "react";
 
 import {
+  CalendarClock,
   DatabaseBackup,
+  Download,
   Hourglass,
   Lock,
   Plus,
   RotateCcw,
+  Trash2,
 } from "lucide-react";
 
 import {
@@ -34,6 +37,7 @@ import {
   PageHeader,
   PasswordInput,
   SectionCard,
+  Select,
   Skeleton,
   StatusBadge,
   Switch,
@@ -56,8 +60,12 @@ import {
 
 import {
   BACKUP,
+  BACKUP_KINDS,
+  INTERVAL_HOURS,
   RESTORE_PHRASE,
+  backupActions,
   formatBytes,
+  scheduleProblems,
   isEncrypted,
   restoreProblems,
   restoreStep,
@@ -66,8 +74,12 @@ import {
 } from "./backup-logic";
 
 import {
+  downloadBackup,
+  useBackupSchedule,
   useBackupSettings,
   useBackups,
+  useDeleteBackup,
+  useSaveBackupSchedule,
   useCreateBackup,
   useDecideRestore,
   useRequestRestore,
@@ -120,6 +132,95 @@ function SettingsCard() {
           </span>
           <Switch checked={Boolean(settings.data.restore_requires_approval)} disabled={save.isPending} onCheckedChange={(checked) => toggle("restore_requires_approval", checked)} />
         </label>
+      </div>
+    </SectionCard>
+  );
+}
+
+/*
+ * SYS §3.6 nightly backup (hour, keeping) +
+ * R1 §9 schedule (every 6/12/24 h) when the
+ * server offers it.
+ */
+function NightlyCard() {
+  const { t } = useTranslation("restaurant/security");
+  const locale = i18n.resolvedLanguage ?? "en";
+  const settings = useBackupSettings(true);
+  const schedule = useBackupSchedule(true);
+  const save = useSaveBackupSettings();
+  const saveSchedule = useSaveBackupSchedule();
+  const showError = useErrorToast();
+  const [hour, setHour] = useState<string | null>(null);
+  const [retention, setRetention] = useState<string | null>(null);
+
+  if (settings.isPending || !settings.data) return null;
+
+  const data = settings.data;
+  const hourValue = hour ?? String(data.backup_hour ?? 3);
+  const retentionValue = retention ?? String(data.retention_days ?? 30);
+  const problems = scheduleProblems(hourValue, retentionValue);
+  const dirty = Number(hourValue) !== (data.backup_hour ?? 3) || Number(retentionValue) !== (data.retention_days ?? 30);
+  const done = () => toast.success(t("backup.settings.saved"));
+
+  return (
+    <SectionCard title={t("backup.nightly.title")} icon={<CalendarClock />}>
+      <div className="space-y-4">
+        <label className="flex items-center justify-between gap-4 rounded-card border border-border p-3 type-body-sm text-fg">
+          <span>
+            {t("backup.nightly.enabled")}
+            <span className="block type-caption text-fg-secondary">
+              {data.last_auto_backup_at ? t("backup.nightly.last", { date: formatDateTime(data.last_auto_backup_at, locale) }) : t("backup.nightly.hint")}
+            </span>
+          </span>
+          <Switch
+            checked={Boolean(data.backup_enabled)}
+            disabled={save.isPending}
+            onCheckedChange={(checked) => {
+              void save.mutateAsync({ backup_enabled: checked }).then(done).catch(showError);
+            }}
+          />
+        </label>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <FormField id="backup-hour" label={t("backup.nightly.hour")} error={problems.hour ? t("backup.nightly.hourError") : undefined}>
+            <Input id="backup-hour" type="number" dir="ltr" min={0} max={23} value={hourValue} onChange={(event) => setHour(event.target.value)} />
+          </FormField>
+          <FormField id="backup-retention" label={t("backup.nightly.retention")} description={t("backup.nightly.retentionHint")} error={problems.retention ? t("backup.nightly.retentionError") : undefined}>
+            <Input id="backup-retention" type="number" dir="ltr" min={1} max={3650} value={retentionValue} onChange={(event) => setRetention(event.target.value)} />
+          </FormField>
+          {schedule.isSuccess && (
+            <FormField id="backup-interval" label={t("backup.nightly.interval")}>
+              <Select
+                aria-label={t("backup.nightly.interval")}
+                dir={i18n.dir()}
+                disabled={saveSchedule.isPending}
+                value={String(schedule.data.interval_hours ?? 24)}
+                onValueChange={(value) => {
+                  void saveSchedule.mutateAsync({ interval_hours: Number(value) }).then(done).catch(showError);
+                }}
+                options={INTERVAL_HOURS.map((value) => ({ value: String(value), label: t("backup.nightly.every", { count: value }) }))}
+              />
+            </FormField>
+          )}
+        </div>
+        {dirty && (
+          <div className="flex justify-end">
+            <Button
+              disabled={save.isPending || Boolean(problems.hour || problems.retention)}
+              onClick={() => {
+                void save
+                  .mutateAsync({ backup_hour: Number(hourValue), retention_days: Number(retentionValue) })
+                  .then(() => {
+                    setHour(null);
+                    setRetention(null);
+                    done();
+                  })
+                  .catch(showError);
+              }}
+            >
+              {t("backup.nightly.save")}
+            </Button>
+          </div>
+        )}
       </div>
     </SectionCard>
   );
@@ -202,6 +303,9 @@ function RestoreSheet({ backup, approvalRequestId, onClose }: { backup: Backup; 
           await restore.mutateAsync({ backupId: backup.id, password, approvalRequestId, key: idem.key });
           toast.success(t("backup.restore.done"));
           onClose();
+          // SYS §3.5: after a restore, sign in again and reload the app
+          toast.info(t("backup.restore.signInAgain"));
+          setTimeout(() => window.location.reload(), 2_500);
         } catch (error) {
           if (!shouldKeepIdempotencyKey(error)) idem.renew();
 
@@ -222,10 +326,12 @@ function RestoreSheet({ backup, approvalRequestId, onClose }: { backup: Backup; 
   );
 }
 
-function BackupRow({ backup, step, onRestore, onRequest, onCancel, busy }: { backup: Backup; step: RestoreStep; onRestore: () => void; onRequest: () => void; onCancel: () => void; busy: boolean }) {
+function BackupRow({ backup, step, onRestore, onRequest, onCancel, onDelete, busy }: { backup: Backup; step: RestoreStep; onRestore: () => void; onRequest: () => void; onCancel: () => void; onDelete: () => void; busy: boolean }) {
   const { t } = useTranslation("restaurant/security");
   const locale = i18n.resolvedLanguage ?? "en";
   const size = formatBytes(backup.size_bytes, locale);
+  const showError = useErrorToast();
+  const actions = backupActions(backup);
 
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -238,13 +344,35 @@ function BackupRow({ backup, step, onRestore, onRequest, onCancel, busy }: { bac
               {t("backup.encrypted")}
             </span>
           )}
+          {backup.kind && <span className="rounded-full bg-surface-muted px-2 py-0.5">{t(`backup.kinds.${backup.kind}`, { defaultValue: backup.kind })}</span>}
           {backup.status && <span>{t(`backup.statuses.${backup.status}`, { defaultValue: backup.status })}</span>}
+          {backup.file_exists === false && <span className="text-danger">{t("backup.fileMissing")}</span>}
           {size && <bdi dir="ltr">{size}</bdi>}
           {backup.note && <bdi>{backup.note}</bdi>}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        {step.step === "pending" ? (
+        {actions.download && (
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              void downloadBackup(backup)
+                .then(() => toast.info(t("backup.downloadWarning")))
+                .catch(showError);
+            }}
+          >
+            <Download aria-hidden="true" className="size-4" />
+            {t("backup.download")}
+          </Button>
+        )}
+        {actions.remove && (
+          <Button size="sm" variant="ghost" disabled={busy} onClick={onDelete}>
+            <Trash2 aria-hidden="true" className="size-4" />
+            {t("backup.delete")}
+          </Button>
+        )}
+        {!actions.restore ? null : step.step === "pending" ? (
           <>
             <StatusBadge status="pending" icon={<Hourglass aria-hidden="true" className="size-3" />}>{t("backup.waitingApproval")}</StatusBadge>
             <Button size="sm" variant="ghost" disabled={busy} onClick={onCancel}>{t("backup.cancelRequest")}</Button>
@@ -269,7 +397,10 @@ export function BackupsPage() {
   const { t } = useTranslation("restaurant/security");
   const canApprove = useCan(BACKUP.approve);
   const settings = useBackupSettings(true);
-  const backups = useBackups(true);
+  const [kind, setKind] = useState("");
+  const backups = useBackups(true, kind || undefined);
+  const remove = useDeleteBackup();
+  const [deleting, setDeleting] = useState<Backup | null>(null);
   const requests = useRestoreRequests(undefined, canApprove);
   const ask = useRequestRestore();
   const decide = useDecideRestore();
@@ -293,8 +424,18 @@ export function BackupsPage() {
         }
       />
       <SettingsCard />
+      <NightlyCard />
       {requiresApproval && <InfoBanner tone="info" title={t("backup.approvalOn")} description={t("backup.approvalOnHint")} />}
       <SectionCard title={t("backup.list")} icon={<DatabaseBackup />} bodyClassName="px-0 pb-2">
+        <div className="px-5 pb-3 sm:max-w-xs">
+          <Select
+            aria-label={t("backup.kindFilter")}
+            dir={i18n.dir()}
+            value={kind || "all"}
+            onValueChange={(value) => setKind(value === "all" ? "" : value)}
+            options={[{ value: "all", label: t("backup.allKinds") }, ...BACKUP_KINDS.map((value) => ({ value, label: t(`backup.kinds.${value}`) }))]}
+          />
+        </div>
         {backups.isPending ? (
           <Skeleton className="mx-5 h-32" />
         ) : backups.isError ? (
@@ -311,7 +452,8 @@ export function BackupsPage() {
                   key={backup.id}
                   backup={backup}
                   step={step}
-                  busy={decide.isPending}
+                  busy={decide.isPending || remove.isPending}
+                  onDelete={() => setDeleting(backup)}
                   onRestore={() => setRestoring({ backup, approvalRequestId: step.step === "approved" ? step.request.id : undefined })}
                   onRequest={() => setRequesting(backup)}
                   onCancel={() => {
@@ -328,6 +470,30 @@ export function BackupsPage() {
           </ul>
         )}
       </SectionCard>
+      {deleting && (
+        <FormSheet
+          open
+          onOpenChange={() => setDeleting(null)}
+          title={t("backup.deleteTitle")}
+          description={t("backup.deleteHint", { date: deleting.created_at ? formatDateTime(deleting.created_at, i18n.resolvedLanguage ?? "en") : "—" })}
+          submitLabel={t("backup.delete")}
+          submitVariant="destructive"
+          isSubmitting={remove.isPending}
+          isDirty={false}
+          size="sm"
+          onSubmit={async () => {
+            try {
+              await remove.mutateAsync(deleting.id);
+              toast.success(t("backup.deleted"));
+              setDeleting(null);
+            } catch (error) {
+              showError(error);
+            }
+          }}
+        >
+          <InfoBanner tone="danger" title={t("backup.deleteWarning")} />
+        </FormSheet>
+      )}
       {creating && <CreateSheet encryptByDefault={Boolean(settings.data?.backup_encrypt)} onClose={() => setCreating(false)} />}
       {restoring && <RestoreSheet backup={restoring.backup} approvalRequestId={restoring.approvalRequestId} onClose={() => setRestoring(null)} />}
       {requesting && (

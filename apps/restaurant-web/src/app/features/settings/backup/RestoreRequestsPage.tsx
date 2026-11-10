@@ -156,7 +156,7 @@ export function RestoreRequestsPage() {
                   </p>
                   {(request.decision_note || request.note) && <p className="type-caption text-fg-secondary">{request.decision_note ?? request.note}</p>}
                 </div>
-                {request.status === "pending" && (
+                {(request.status === "pending" || (mine && request.status === "approved")) && (
                   <div className="flex flex-wrap gap-2">
                     {mine ? (
                       <Button

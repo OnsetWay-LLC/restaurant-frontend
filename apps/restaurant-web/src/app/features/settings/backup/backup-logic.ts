@@ -18,6 +18,11 @@ export type RequestStatus = (typeof REQUEST_STATUSES)[number];
 export interface BackupSettings {
   backup_encrypt?: boolean;
   restore_requires_approval?: boolean;
+  // SYS §3.6 nightly backup
+  backup_enabled?: boolean;
+  backup_hour?: number | null;
+  retention_days?: number | null;
+  last_auto_backup_at?: string | null;
   [key: string]: unknown;
 }
 
@@ -32,6 +37,38 @@ export interface Backup {
   encrypted?: boolean;
   key_id?: string | null;
   created_by_name?: string | null;
+  kind?: "manual" | "scheduled" | "pre_restore" | string | null;
+  file_exists?: boolean;
+}
+
+export const BACKUP_KINDS = ["manual", "scheduled", "pre_restore"] as const;
+
+export const INTERVAL_HOURS = [6, 12, 24] as const;
+
+/*
+ * SYS §3.6: backup_hour 0–23, retention 1–3650 days.
+ */
+export function scheduleProblems(hour: string, retention: string): { hour?: true; retention?: true } {
+  const problems: { hour?: true; retention?: true } = {};
+  const h = Number(hour);
+  const r = Number(retention);
+
+  if (!Number.isInteger(h) || h < 0 || h > 23) problems.hour = true;
+  if (!Number.isInteger(r) || r < 1 || r > 3650) problems.retention = true;
+
+  return problems;
+}
+
+/*
+ * A running backup can't be deleted (409
+ * BACKUP_RUNNING); a removed file can't be
+ * downloaded or restored.
+ */
+export function backupActions(backup: Backup): { download: boolean; restore: boolean; remove: boolean } {
+  const done = !backup.status || backup.status === "completed";
+  const hasFile = backup.file_exists !== false;
+
+  return { download: done && hasFile, restore: done && hasFile, remove: backup.status !== "running" };
 }
 
 export interface RestoreRequest {

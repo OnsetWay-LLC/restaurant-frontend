@@ -1,0 +1,52 @@
+import {
+  Cable,
+  Hash,
+} from "lucide-react";
+
+import type {
+  FeatureDefinition,
+} from "../feature.types";
+
+import {
+  DOC_NUMBERING,
+  GLUE,
+} from "../reports/centre/numbering-glue-logic";
+
+import {
+  GlueSettingsPage,
+} from "./glue/GlueSettingsPage";
+
+import {
+  DocumentNumberingPage,
+} from "./numbering/DocumentNumberingPage";
+
+/*
+ * ==========================================
+ * SETTINGS — DOCUMENT NUMBERING (R2 §5) AND
+ * MODULE LINKS (Z1 §1–3, X1 §6)
+ * ==========================================
+ */
+export const PLATFORM_SETTINGS_FEATURES: FeatureDefinition[] = [
+  {
+    key: "document-numbering",
+    section: "settings",
+    tenantOnly: true,
+    path: "settings/document-numbering",
+    labelKey: "navigation.documentNumbering",
+    descriptionKey: "features.documentNumbering",
+    icon: Hash,
+    permission: DOC_NUMBERING.view,
+    element: <DocumentNumberingPage />,
+  },
+  {
+    key: "module-links",
+    section: "settings",
+    tenantOnly: true,
+    path: "settings/integration",
+    labelKey: "navigation.moduleLinks",
+    descriptionKey: "features.moduleLinks",
+    icon: Cable,
+    permission: GLUE.view,
+    element: <GlueSettingsPage />,
+  },
+];

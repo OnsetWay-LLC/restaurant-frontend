@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatBytes, isEncrypted, requestTone, restoreProblems, restoreStep, type RestoreRequest } from "./backup-logic";
+import { backupActions, formatBytes, isEncrypted, requestTone, restoreProblems, restoreStep, scheduleProblems, type RestoreRequest } from "./backup-logic";
 
 const now = new Date("2026-11-09T10:00:00Z");
 
@@ -33,5 +33,18 @@ describe("helpers", () => {
     expect(isEncrypted({ id: "1", encrypted: false, file_name: "a.dump" })).toBe(false);
     expect(requestTone("rejected")).toBe("error");
     expect(requestTone("cancelled")).toBe("inactive");
+  });
+});
+
+describe("nightly backup and row actions (SYS §3)", () => {
+  it("checks hour and keeping days", () => {
+    expect(scheduleProblems("3", "30")).toEqual({});
+    expect(scheduleProblems("24", "0")).toEqual({ hour: true, retention: true });
+  });
+
+  it("offers download/restore only for a finished backup with its file", () => {
+    expect(backupActions({ id: "1", status: "completed" })).toEqual({ download: true, restore: true, remove: true });
+    expect(backupActions({ id: "1", status: "running" })).toEqual({ download: false, restore: false, remove: false });
+    expect(backupActions({ id: "1", status: "completed", file_exists: false }).download).toBe(false);
   });
 });
