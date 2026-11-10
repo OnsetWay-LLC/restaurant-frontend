@@ -58,6 +58,16 @@ export const INV = {
   countApprove: "inv.count.approve",
   reorderPolicyConfigure: "inv.reorder_policy.configure",
   reorderAlertView: "inv.reorder_alert.view",
+  /*
+   * W4 TRF/WHS §7–§9 (seed 072): reservations
+   * and warehouse rules / access.
+   */
+  reservationView: "inv.reservation.view",
+  reservationCreate: "inv.reservation.create",
+  reservationManage: "inv.reservation.manage",
+  warehouseRulesManage: "inv.warehouse.rules.manage",
+  warehouseAccessView: "inv.warehouse.access.view",
+  warehouseAccessManage: "inv.warehouse.access.manage",
 } as const;
 
 /*
@@ -95,6 +105,22 @@ export const TRF = {
   templateDelete: "trf.transfer_template.delete_soft",
   controlTower: "trf.control_tower.view",
   performance: "trf.performance_report.view",
+  /*
+   * W4 TRF/WHS §2–§6, §9 (seed 072).
+   * settings.* are head office (tenant).
+   */
+  settingsView: "trf.settings.view",
+  settingsConfigure: "trf.settings.configure",
+  pendingVarianceView: "trf.pending_variance.view",
+  escalationReceive: "trf.escalation.receive",
+  pricingView: "trf.pricing_policy.view",
+  pricingConfigure: "trf.pricing_policy.configure",
+  intercompanyView: "trf.intercompany.view",
+  intercompanySettle: "trf.intercompany.settle",
+  recurringView: "trf.recurring.view",
+  recurringManage: "trf.recurring.manage",
+  suggestionView: "trf.suggestion.view",
+  suggestionManage: "trf.suggestion.manage",
 } as const;
 
 /*

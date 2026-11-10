@@ -145,6 +145,8 @@ export function PolicySheet({
       fieldCodes: {
         APPROVAL_LEVELS_REQUIRED:
           "levels",
+        APPROVAL_LEVEL_RANGE_INVALID:
+          "levels",
       },
     });
 
@@ -242,7 +244,7 @@ export function PolicySheet({
               field.onChange(value === "levels");
 
               if (value === "levels" && form.getValues("levels").length === 0) {
-                levels.append({ name: "", roleCodes: [], userIds: [] });
+                levels.append({ name: "", roleCodes: [], userIds: [], minAmount: "", maxAmount: "" });
               }
             }}
             className="grid gap-2 sm:grid-cols-2"
@@ -330,6 +332,44 @@ export function PolicySheet({
                     />
                   </FormField>
 
+                  {/* W4 §1: the level applies only to documents in this value range */}
+                  <div className="space-y-1.5">
+                    <p className="type-label font-medium text-fg">{t("settings.amountRange")}</p>
+                    <p className="type-caption text-fg-muted">{t("settings.amountRangeHint")}</p>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <FormField
+                        id={`level-${index}-min`}
+                        label={t("settings.amountFrom")}
+                        error={fieldErrorText(levelErrors?.minAmount, t)}
+                      >
+                        <Input
+                          id={`level-${index}-min`}
+                          inputMode="decimal"
+                          dir="ltr"
+                          autoComplete="off"
+                          className="tabular-nums"
+                          placeholder={t("settings.amountNoLimit")}
+                          {...form.register(`levels.${index}.minAmount`)}
+                        />
+                      </FormField>
+                      <FormField
+                        id={`level-${index}-max`}
+                        label={t("settings.amountTo")}
+                        error={fieldErrorText(levelErrors?.maxAmount, t)}
+                      >
+                        <Input
+                          id={`level-${index}-max`}
+                          inputMode="decimal"
+                          dir="ltr"
+                          autoComplete="off"
+                          className="tabular-nums"
+                          placeholder={t("settings.amountNoLimit")}
+                          {...form.register(`levels.${index}.maxAmount`)}
+                        />
+                      </FormField>
+                    </div>
+                  </div>
+
                   <div className="space-y-1.5">
                     <p className="type-label font-medium text-fg">{t("settings.whoSigns")}</p>
                     <p className="type-caption text-fg-muted">{t("settings.whoSignsHint")}</p>
@@ -415,7 +455,7 @@ export function PolicySheet({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => levels.append({ name: "", roleCodes: [], userIds: [] })}
+              onClick={() => levels.append({ name: "", roleCodes: [], userIds: [], minAmount: "", maxAmount: "" })}
             >
               <Plus
                 aria-hidden="true"

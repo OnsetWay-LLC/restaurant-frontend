@@ -108,6 +108,8 @@ export function mapTransfer(dto: TransferDto): Transfer {
     reversedAt: dto.reversed_at,
     reverseReason: dto.reverse_reason,
     approval: mapApproval(dto.approval),
+    estimatedValue: dto.estimated_value ?? null,
+    parentApprovalRoles: dto.parent_approval_roles ?? [],
     shipment: {
       carrierName: dto.carrier_name,
       vehicleNo: dto.vehicle_no,

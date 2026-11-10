@@ -122,6 +122,10 @@ import {
 } from "../../approvals/components/ApprovalPath";
 
 import {
+  TransferValueNote,
+} from "./components/TransferValueNote";
+
+import {
   DecisionDialog,
 } from "../../approvals/components/DecisionDialog";
 
@@ -542,6 +546,9 @@ export function TransferDetailPage() {
                   )}
                 />
               )}
+              <TransferValueNote
+                transfer={transfer}
+              />
               {transfer.approval?.mode === "policy" && (
                 <ApprovalPath approval={transfer.approval} />
               )}

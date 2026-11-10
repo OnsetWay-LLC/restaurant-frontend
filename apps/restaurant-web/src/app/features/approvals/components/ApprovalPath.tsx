@@ -19,6 +19,7 @@ import {
 } from "@onsetway/ui";
 
 import {
+  isParentBranchLevel,
   pastRounds,
 } from "../approvals-logic";
 
@@ -122,7 +123,7 @@ function LevelRow({
       </span>
       <div className="min-w-0 flex-1 pt-1">
         <p className="flex flex-wrap items-center gap-2">
-          <span className="font-semibold text-fg">{level.name || t("path.levelN", { n: level.levelNo })}</span>
+          <span className="font-semibold text-fg">{isParentBranchLevel(level.name) ? t("path.parentBranch") : level.name || t("path.levelN", { n: level.levelNo })}</span>
           <span className="type-caption text-fg-muted">{t("path.levelOf", { n: level.levelNo, total })}</span>
           {level.state === "current" && <Badge variant="warning">{t("path.now")}</Badge>}
         </p>

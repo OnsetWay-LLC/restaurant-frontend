@@ -266,6 +266,14 @@ export interface TransferDto extends ShipmentDto {
    * APR §5: the approval path (details only).
    */
   approval?: DocumentApprovalDto | null;
+
+  /*
+   * W4 §1: value estimated when submitted
+   * (null before) and the parent-branch roles
+   * added to the approval path (or null).
+   */
+  estimated_value?: string | null;
+  parent_approval_roles?: string[] | null;
 }
 
 export interface Transfer {
@@ -300,6 +308,8 @@ export interface Transfer {
   vouchers: TransferVoucherRef[];
   events: TransferEvent[];
   approval: DocumentApproval | null;
+  estimatedValue: string | null;
+  parentApprovalRoles: string[];
 }
 
 export interface TransferPageDto {

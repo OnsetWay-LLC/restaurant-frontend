@@ -10,6 +10,7 @@ import {
   Calculator,
   ClipboardList,
   Info,
+  KeyRound,
   LayoutGrid,
   Link2,
   Lock,
@@ -18,6 +19,7 @@ import {
   Pencil,
   Plus,
   RotateCcw,
+  ShieldCheck,
   Snowflake,
   Sun,
   Trash2,
@@ -118,6 +120,14 @@ import {
 } from "./components/SupplyLinksTab";
 
 import {
+  WarehouseAccessTab,
+} from "./components/WarehouseAccessTab";
+
+import {
+  WarehouseRulesTab,
+} from "./components/WarehouseRulesTab";
+
+import {
   useWarehouseActions,
 } from "./use-warehouse-actions";
 
@@ -147,6 +157,10 @@ import {
  * - Stock by shelf (inv.balance.view, §1.4):
  *   what's on each shelf + move between them
  * - Supply links (inv.warehouse_supply_link.view)
+ * - Rules (W4 §8): occupancy, temperature,
+ *   capacity, allowed items, negative stock
+ * - Access (inv.warehouse.access.view): who
+ *   may operate a restricted warehouse
  *
  * Archived (archive contract): a banner with
  * "Restore" and no other actions.
@@ -208,6 +222,13 @@ export function WarehouseDetailPage() {
 
   const canViewLinks =
     useCan(INV.supplyLinkView);
+
+  /*
+   * W4 §8: rules use the warehouse view code;
+   * access grants their own.
+   */
+  const canViewAccess =
+    useCan(INV.warehouseAccessView);
 
   const canMove =
     useCan(INV.movementCreate);
@@ -617,6 +638,41 @@ export function WarehouseDetailPage() {
                     isSystem,
                   content: (
                     <SupplyLinksTab
+                      warehouse={warehouse}
+                    />
+                  ),
+                },
+                {
+                  value: "rules",
+                  label: t("warehouseRules.tab"),
+                  icon: (
+                    <ShieldCheck
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  hidden:
+                    isSystem,
+                  content: (
+                    <WarehouseRulesTab
+                      warehouse={warehouse}
+                    />
+                  ),
+                },
+                {
+                  value: "access",
+                  label: t("warehouseAccess.tab"),
+                  icon: (
+                    <KeyRound
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  hidden:
+                    !canViewAccess ||
+                    isSystem,
+                  content: (
+                    <WarehouseAccessTab
                       warehouse={warehouse}
                     />
                   ),

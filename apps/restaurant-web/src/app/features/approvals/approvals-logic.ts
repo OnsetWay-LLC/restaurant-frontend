@@ -8,6 +8,7 @@ import {
 
 import {
   MAX_APPROVAL_LEVELS,
+  PARENT_BRANCH_LEVEL_NAME,
   type ApprovalDocumentType,
   type ApprovalLevel,
   type ApprovalPolicy,
@@ -24,6 +25,52 @@ import {
 
 const userName = (user: PolicyUserDto | null | undefined): string =>
   user?.full_name || user?.username || "—";
+
+const amountOrNull = (value: string | number | null | undefined): string | null =>
+  value === null || value === undefined || value === "" ? null : String(Number(value));
+
+/*
+ * W4 §1: an amount limit — up to 3 decimals
+ * (dinars), never negative.
+ */
+const AMOUNT_INPUT = /^\d+([.,]\d{1,3})?$/;
+
+export const readAmount = (text: string): number | null => {
+  const trimmed = text.trim();
+
+  return AMOUNT_INPUT.test(trimmed) ? Number(trimmed.replace(",", ".")) : null;
+};
+
+/*
+ * "From" must be below "To" when both are
+ * set (APPROVAL_LEVEL_RANGE_INVALID).
+ */
+export function levelRangeError(minAmount: string, maxAmount: string): { field: "minAmount" | "maxAmount"; message: string } | null {
+  const min = minAmount.trim() ? readAmount(minAmount) : null;
+  const max = maxAmount.trim() ? readAmount(maxAmount) : null;
+
+  if (minAmount.trim() && min === null) {
+    return { field: "minAmount", message: "settings.errors.amountInvalid" };
+  }
+
+  if (maxAmount.trim() && max === null) {
+    return { field: "maxAmount", message: "settings.errors.amountInvalid" };
+  }
+
+  if (min !== null && max !== null && min >= max) {
+    return { field: "maxAmount", message: "settings.errors.rangeInvalid" };
+  }
+
+  return null;
+}
+
+/*
+ * The server's English name of the
+ * parent-branch level → a flag for the UI.
+ */
+export function isParentBranchLevel(name: string | null | undefined): boolean {
+  return name === PARENT_BRANCH_LEVEL_NAME;
+}
 
 // ---------- policies ----------
 export function mapPolicy(dto: ApprovalPolicyDto): ApprovalPolicy {
@@ -43,6 +90,8 @@ export function mapPolicy(dto: ApprovalPolicyDto): ApprovalPolicy {
         users: level.users?.length
           ? level.users.map((user) => ({ id: user.id, name: userName(user) }))
           : (level.user_ids ?? []).map((id) => ({ id, name: "—" })),
+        minAmount: amountOrNull(level.min_amount),
+        maxAmount: amountOrNull(level.max_amount),
       })),
   };
 }
@@ -79,6 +128,9 @@ export const policyFormSchema = z
           name: z.string().trim().min(1, "settings.errors.levelNameRequired").max(100, "settings.errors.tooLong"),
           roleCodes: z.array(z.string()),
           userIds: z.array(z.string()),
+          // W4 §1 (optional: older callers send no range)
+          minAmount: z.string().optional(),
+          maxAmount: z.string().optional(),
         }),
       )
       .max(MAX_APPROVAL_LEVELS, "settings.errors.tooManyLevels"),
@@ -96,6 +148,12 @@ export const policyFormSchema = z
       if (level.roleCodes.length === 0 && level.userIds.length === 0) {
         context.addIssue({ code: "custom", path: ["levels", index, "roleCodes"], message: "settings.errors.levelEmpty" });
       }
+
+      const range = levelRangeError(level.minAmount ?? "", level.maxAmount ?? "");
+
+      if (range) {
+        context.addIssue({ code: "custom", path: ["levels", index, range.field], message: range.message });
+      }
     });
   });
 
@@ -106,8 +164,14 @@ export function policyFormValues(policy: ApprovalPolicy | null): PolicyFormValue
     requiresApproval: policy?.requiresApproval ?? true,
     notes: policy?.notes ?? "",
     levels: policy?.levels.length
-      ? policy.levels.map((level) => ({ name: level.name, roleCodes: [...level.roleCodes], userIds: level.users.map((user) => user.id) }))
-      : [{ name: "", roleCodes: [], userIds: [] }],
+      ? policy.levels.map((level) => ({
+          name: level.name,
+          roleCodes: [...level.roleCodes],
+          userIds: level.users.map((user) => user.id),
+          minAmount: level.minAmount ?? "",
+          maxAmount: level.maxAmount ?? "",
+        }))
+      : [{ name: "", roleCodes: [], userIds: [], minAmount: "", maxAmount: "" }],
   };
 }
 
@@ -128,7 +192,18 @@ export function toPutPolicy(
     requires_approval: values.requiresApproval,
     ...(notes ? { notes } : {}),
     levels: values.requiresApproval
-      ? values.levels.map((level) => ({ name: level.name.trim(), role_codes: level.roleCodes, user_ids: level.userIds }))
+      ? values.levels.map((level) => {
+          const min = level.minAmount?.trim() ? readAmount(level.minAmount) : null;
+          const max = level.maxAmount?.trim() ? readAmount(level.maxAmount) : null;
+
+          return {
+            name: level.name.trim(),
+            role_codes: level.roleCodes,
+            user_ids: level.userIds,
+            ...(min !== null ? { min_amount: min } : {}),
+            ...(max !== null ? { max_amount: max } : {}),
+          };
+        })
       : [],
   };
 }

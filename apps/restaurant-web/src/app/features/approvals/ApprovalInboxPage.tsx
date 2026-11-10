@@ -35,6 +35,7 @@ import {
 
 import {
   DOCUMENT_PATH,
+  isParentBranchLevel,
 } from "./approvals-logic";
 
 import type {
@@ -159,7 +160,7 @@ export function ApprovalInboxPage() {
                   </Link>
                   <Badge variant="warning">
                     {t("inbox.step", { n: item.levelNo, total: item.totalLevels })}
-                    {item.levelName ? ` — ${item.levelName}` : ""}
+                    {item.levelName ? ` — ${isParentBranchLevel(item.levelName) ? t("path.parentBranch") : item.levelName}` : ""}
                   </Badge>
                 </p>
                 {/* each part isolated: Latin names next to dates would otherwise mix in RTL */}

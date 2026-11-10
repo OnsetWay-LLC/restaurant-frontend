@@ -60,6 +60,10 @@ import {
 } from "./components/transfer-badges";
 
 import {
+  TransferToolsMenu,
+} from "./components/TransferToolsMenu";
+
+import {
   isOverdue,
 } from "./transfer-logic";
 
@@ -333,6 +337,7 @@ export function TransfersListPage() {
           {t("transfers.performance.title")}
         </Link>
       )}
+      <TransferToolsMenu />
       {can.create && (
         <Link
           to="/inventory/transfers/new"

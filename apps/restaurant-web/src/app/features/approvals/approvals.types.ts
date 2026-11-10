@@ -56,6 +56,14 @@ export interface PolicyLevelDto {
   role_codes: string[];
   user_ids?: string[];
   users?: PolicyUserDto[];
+
+  /*
+   * W4 §1: the level applies when
+   * min_amount <= value < max_amount (none =
+   * always). Strings or null in answers.
+   */
+  min_amount?: string | number | null;
+  max_amount?: string | number | null;
 }
 
 export interface ApprovalPolicyDto {
@@ -78,7 +86,16 @@ export interface PolicyLevel {
   name: string;
   roleCodes: string[];
   users: PolicyUser[];
+  minAmount: string | null;
+  maxAmount: string | null;
 }
+
+/*
+ * The level the server adds for a transfer
+ * between two branches (W4 §1) — named in
+ * English by the server, shown translated.
+ */
+export const PARENT_BRANCH_LEVEL_NAME = "Parent branch approval";
 
 export interface ApprovalPolicy {
   id: string;
@@ -98,6 +115,8 @@ export interface PutPolicyRequestDto {
     name: string;
     role_codes: string[];
     user_ids: string[];
+    min_amount?: number;
+    max_amount?: number;
   }[];
 }
 

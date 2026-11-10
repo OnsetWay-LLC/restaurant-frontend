@@ -163,6 +163,16 @@ function Summary({
                 <span className="font-semibold text-fg">
                   {index + 1}. {level.name}
                 </span>
+                {(level.minAmount || level.maxAmount) && (
+                  <span className="text-fg-muted">
+                    {" · "}
+                    {level.minAmount && level.maxAmount
+                      ? t("settings.rangeBetween", { from: level.minAmount, to: level.maxAmount })
+                      : level.minAmount
+                        ? t("settings.rangeFrom", { from: level.minAmount })
+                        : t("settings.rangeBelow", { to: level.maxAmount })}
+                  </span>
+                )}
                 {who.length > 0 && <span className="text-fg-muted"> · {who.join("، ")}</span>}
               </span>
             </li>
