@@ -52,6 +52,10 @@ import {
   INV,
 } from "../inventory/inventory-permissions";
 
+import {
+  KpiDashboard,
+} from "./dashboard/KpiDashboard";
+
 /*
  * Morning / afternoon / evening by the
  * device's local time.
@@ -240,6 +244,9 @@ export function HomePage() {
             : t("home.subtitle")}
         </p>
       </header>
+
+      {/* KPI dashboard (W5 §2: dashboard.view / dashboard.operations.view) */}
+      <KpiDashboard />
 
       {/* Expiring soon (inv.batch.view) */}
       {permissions.has(

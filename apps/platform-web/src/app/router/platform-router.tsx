@@ -52,6 +52,10 @@ import {
   NoAccessPage,
 } from "../../pages/NoAccessPage";
 
+import {
+  VerifyReportPage,
+} from "../../pages/verify/VerifyReportPage";
+
 /*
  * ==========================================
  * PLATFORM ROUTES
@@ -61,7 +65,8 @@ import {
  *   /forgot-password, /reset-password,
  *   /verify-email (always reachable — an
  *   email link may be opened on a shared,
- *   signed-in device)
+ *   signed-in device), /reports/verify/:code
+ *   (certified report check)
  *
  * Guest only (signed in → /apps):
  *   /login, /mfa
@@ -146,6 +151,20 @@ export const platformRouter =
 
           element: (
             <VerifyEmailPage />
+          ),
+        },
+
+        /*
+         * QR / link printed on a certified
+         * report (W5 §4.3): anyone may check
+         * it, signed in or not.
+         */
+        {
+          path:
+            "/reports/verify/:code",
+
+          element: (
+            <VerifyReportPage />
           ),
         },
 
