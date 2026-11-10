@@ -18,6 +18,7 @@ import {
   ListOrdered,
   Pencil,
   Percent,
+  PlugZap,
   RotateCcw,
 } from "lucide-react";
 
@@ -110,6 +111,14 @@ import {
   TermsTab,
 } from "./tabs/TermsTab";
 
+import {
+  DLV_PLAT,
+} from "../delivery-permissions";
+
+import {
+  IntegrationTab,
+} from "../platform/IntegrationTab";
+
 /*
  * ==========================================
  * ONE DELIVERY COMPANY — /delivery/providers/:id
@@ -121,7 +130,7 @@ import {
  * simulator. Writing needs the permissions
  * for the whole restaurant.
  */
-const TABS = ["details", "branches", "terms", "credentials", "commissions", "fees", "simulator", "priceLists", "matching"] as const;
+const TABS = ["details", "branches", "terms", "credentials", "commissions", "fees", "simulator", "priceLists", "matching", "integration"] as const;
 
 type Tab = (typeof TABS)[number];
 
@@ -135,6 +144,7 @@ const TAB_ICON: Record<Tab, ReactNode> = {
   simulator: <Calculator />,
   priceLists: <ListOrdered />,
   matching: <Link2 />,
+  integration: <PlugZap />,
 };
 
 export function ProviderDetailPage() {
@@ -195,6 +205,9 @@ export function ProviderDetailPage() {
   const canMatching =
     useHeadOfficeCan(DLV.menuMappingManage);
 
+  const canPlatformView =
+    useCan(DLV_PLAT.view);
+
   const remove =
     useRemoveProvider();
 
@@ -226,7 +239,9 @@ export function ProviderDetailPage() {
             ? canPriceListsView
             : tab === "matching"
               ? canMatchingView
-              : true,
+              : tab === "integration"
+                ? canPlatformView
+                : true,
     );
 
   const asked =
@@ -343,7 +358,7 @@ export function ProviderDetailPage() {
               value={key}
               icon={TAB_ICON[key]}
             >
-              {t(`providers.tabs.${key}`)}
+              {key === "integration" ? t("platform.tab") : t(`providers.tabs.${key}`)}
             </TabsTrigger>
           ))}
         </TabsList>
@@ -469,6 +484,15 @@ export function ProviderDetailPage() {
           <MatchingTab
             provider={provider}
             canManage={canMatching && live}
+          />
+        </TabsContent>
+        <TabsContent
+          value="integration"
+          className="pt-5"
+        >
+          <IntegrationTab
+            provider={provider}
+            live={live}
           />
         </TabsContent>
       </Tabs>
