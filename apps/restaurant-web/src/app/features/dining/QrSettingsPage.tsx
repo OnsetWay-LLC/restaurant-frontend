@@ -41,12 +41,18 @@ import {
 } from "../security/users/users.queries";
 
 import {
+  useTerminals,
+} from "../pos/pos-common";
+
+import {
+  kioskProblems,
   useFloor,
   usePageBranch,
   useQrSettings,
   useSaveQrSettings,
   useSaveSectionWaiters,
   useSectionWaiters,
+  type KioskCardProvider,
   type QrSettings,
   type Section,
 } from "./dining-common";
@@ -158,6 +164,124 @@ function SettingsForm({
 }
 
 /*
+ * The kiosk in this branch (Q1 §4.4): how guests
+ * pay, when it goes back to the start screen,
+ * who the orders go under, the POS device that
+ * takes them, and the card reader's provider.
+ */
+function KioskSettings({
+  branchId,
+  data,
+  staff,
+}: {
+  branchId: string;
+  data: QrSettings;
+  staff: { id: string; name: string }[];
+}) {
+  const { t } = useTranslation("restaurant/dining");
+  const showError = useErrorToast();
+  const save = useSaveQrSettings();
+  const terminals = useTerminals({ branch_id: branchId, status: "active", limit: 100 });
+  const [payments, setPayments] = useState<("card" | "counter")[]>(data.kiosk_payments?.length ? data.kiosk_payments : ["card"]);
+  const [idle, setIdle] = useState(String(data.kiosk_idle_seconds ?? 60));
+  const [user, setUser] = useState(data.kiosk_user_id ?? "");
+  const [terminal, setTerminal] = useState(data.kiosk_pos_terminal_id ?? "");
+  const [provider, setProvider] = useState<KioskCardProvider>(data.kiosk_card_provider ?? "disabled");
+  const [connector, setConnector] = useState(data.kiosk_card_connector_code ?? "");
+  const [dirty, setDirty] = useState(false);
+  const problems = kioskProblems({ payments, idle, provider, connector });
+  const posTerminals = (terminals.data?.items ?? []).filter((row) => (row as { kind?: string }).kind !== "kiosk");
+  const touch = () => setDirty(true);
+
+  return (
+    <Card title={t("kiosk.settingsTitle")} description={t("kiosk.settingsHint")}>
+      <LeavePageGuard when={dirty} />
+      <div className="space-y-2">
+        <p className="type-body-sm font-semibold text-fg">{t("kiosk.payments")}</p>
+        <div className="flex flex-wrap gap-4">
+          {(["card", "counter"] as const).map((value) => (
+            <label key={value} className="flex items-center gap-2 type-body-sm text-fg">
+              <Checkbox
+                checked={payments.includes(value)}
+                onCheckedChange={(checked) => {
+                  touch();
+                  setPayments((current) => (checked === true ? [...current.filter((other) => other !== value), value] : current.filter((other) => other !== value)));
+                }}
+              />
+              {t(`kiosk.pay.${value}`)}
+            </label>
+          ))}
+        </div>
+        {problems.payments && <p className="type-caption text-danger">{t(problems.payments)}</p>}
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField id="kiosk-idle" label={t("kiosk.idle")} description={t("kiosk.idleHint")} error={problems.idle ? t(problems.idle) : undefined}>
+          <Input id="kiosk-idle" inputMode="numeric" dir="ltr" value={idle} onChange={(event) => { touch(); setIdle(event.target.value.replace(/\D/g, "")); }} />
+        </FormField>
+        <FormField id="kiosk-user" label={t("kiosk.user")} description={t("kiosk.userHint")}>
+          <Select
+            aria-label={t("kiosk.user")}
+            dir={i18n.dir()}
+            value={user || "auto"}
+            onValueChange={(value) => { touch(); setUser(value === "auto" ? "" : value); }}
+            options={[{ value: "auto", label: t("kiosk.auto") }, ...staff.map((row) => ({ value: row.id, label: row.name }))]}
+          />
+        </FormField>
+        <FormField id="kiosk-terminal" label={t("kiosk.terminal")} description={t("kiosk.terminalHint")}>
+          <Select
+            aria-label={t("kiosk.terminal")}
+            dir={i18n.dir()}
+            value={terminal || "auto"}
+            onValueChange={(value) => { touch(); setTerminal(value === "auto" ? "" : value); }}
+            options={[{ value: "auto", label: t("kiosk.auto") }, ...posTerminals.map((row) => ({ value: row.id, label: row.name }))]}
+          />
+        </FormField>
+        <FormField id="kiosk-provider" label={t("kiosk.provider")} description={t(`kiosk.providers.${provider}Hint`)}>
+          <Select
+            aria-label={t("kiosk.provider")}
+            dir={i18n.dir()}
+            value={provider}
+            onValueChange={(value) => { touch(); setProvider(value as KioskCardProvider); }}
+            options={(["disabled", "mock", "connector"] as const).map((value) => ({ value, label: t(`kiosk.providers.${value}`) }))}
+          />
+        </FormField>
+        {provider === "connector" && (
+          <FormField id="kiosk-connector" label={t("kiosk.connector")} description={t("kiosk.connectorHint")} error={problems.connector ? t(problems.connector) : undefined}>
+            <Input id="kiosk-connector" dir="ltr" maxLength={100} value={connector} onChange={(event) => { touch(); setConnector(event.target.value); }} />
+          </FormField>
+        )}
+      </div>
+      <div className="flex justify-end">
+        <Button
+          disabled={!dirty || Object.keys(problems).length > 0 || save.isPending}
+          onClick={() => {
+            void save
+              .mutateAsync({
+                branchId,
+                body: {
+                  kiosk_payments: payments,
+                  kiosk_idle_seconds: Number(idle),
+                  kiosk_user_id: user || null,
+                  kiosk_pos_terminal_id: terminal || null,
+                  kiosk_card_provider: provider,
+                  ...(provider === "connector" ? { kiosk_card_connector_code: connector.trim() } : {}),
+                },
+              })
+              .then(() => {
+                setDirty(false);
+                toast.success(t("kiosk.settingsSaved"));
+              })
+              .catch(showError);
+          }}
+        >
+          {save.isPending ? t("common.saving") : t("common.save")}
+        </Button>
+      </div>
+    </Card>
+  );
+}
+
+/*
  * Who answers calls from a section's tables.
  * Nobody picked: the table's waiter.
  */
@@ -241,7 +365,10 @@ export function QrSettingsPage() {
           }}
         />
       ) : (
-        <SettingsForm key={branchId} branchId={branchId} data={settings.data} staff={staff} />
+        <>
+          <SettingsForm key={branchId} branchId={branchId} data={settings.data} staff={staff} />
+          <KioskSettings key={`kiosk-${branchId}`} branchId={branchId} data={settings.data} staff={staff} />
+        </>
       )}
       <Card title={t("waiters.title")} description={t("waiters.hint")}>
         {(floor.data?.sections ?? []).length === 0 ? (

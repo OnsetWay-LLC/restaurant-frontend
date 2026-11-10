@@ -22,6 +22,7 @@ import {
 } from "@onsetway/app-kit";
 
 import {
+  formatDateTime,
   i18n,
   useTranslation,
 } from "@onsetway/i18n";
@@ -83,6 +84,7 @@ import {
 
 import {
   DIN,
+  holdStart,
   tableProblems,
   tableQrUrl,
   useFloor,
@@ -501,6 +503,11 @@ export function TablesPage() {
                         <TableCell>
                           <Badge variant={STATUS_TONE[table.status]}>{t(`tables.statuses.${table.status}`)}</Badge>
                           {table.order && <span className="ms-2 type-caption text-fg-secondary">{t("tables.order", { no: table.order.daily_no })}</span>}
+                          {!table.order && holdStart(table.reservation_hold) !== null && (
+                            <span className="ms-2 type-caption text-warning">
+                              {holdStart(table.reservation_hold) ? t("tables.bookedFrom", { time: formatDateTime(holdStart(table.reservation_hold) ?? "", i18n.resolvedLanguage ?? "en", { timeStyle: "short" }) }) : t("tables.booked")}
+                            </span>
+                          )}
                         </TableCell>
                         <TableCell>{canQr ? qrState(table) : "—"}</TableCell>
                         <TableCell>

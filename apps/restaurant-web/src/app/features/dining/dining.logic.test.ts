@@ -5,14 +5,34 @@ import {
 } from "vitest";
 
 import {
+  bookingUrl,
   floorOf,
   guestUrl,
+  kioskProblems,
+  publicMenuSourceUrl,
   sheetRows,
-  kioskUrl,
   publicMenuUrl,
   tableProblems,
   tableQrUrl,
+  visitsOf,
 } from "./dining-common";
+
+import {
+  canCancelKioskOrder,
+  canResolveRefund,
+  canRetryRefund,
+  kioskPairUrl,
+  listOf,
+  needsAttention,
+} from "./kiosk-common";
+
+import {
+  reportOf,
+  serviceCode,
+  serviceItemProblems,
+  serviceSettingsProblems,
+  splitSeconds,
+} from "./service-common";
 
 describe("tables (POS §3)", () => {
   it("a table has a short name, 1–100 seats and a section", () => {
@@ -23,11 +43,13 @@ describe("tables (POS §3)", () => {
   });
 });
 
-describe("guest links (QR v1.0 §0, proposed public menu and kiosk)", () => {
+describe("guest links (QR v1.0 §0, Q1 §3–§4, C1 §9)", () => {
   it("guests land in the customer app", () => {
     expect(guestUrl("/qr/t/abc", "https://shop.test")).toBe("https://shop.test/apps/customer/qr/t/abc");
     expect(publicMenuUrl("AB01")).toBe(`/apps/customer/m/AB01`);
-    expect(kioskUrl("AB 01")).toBe(`/apps/customer/kiosk/AB%2001`);
+    expect(publicMenuSourceUrl("AB01", "door")).toBe(`/apps/customer/m/AB01?src=door`);
+    expect(bookingUrl("AB 01")).toBe(`/apps/customer/r/AB%2001`);
+    expect(kioskPairUrl("tok/1", "https://shop.test")).toBe("https://shop.test/apps/customer/kiosk#device=tok%2F1");
   });
 
   it("the server's full link wins; else the path is put on this site", () => {
@@ -40,7 +62,9 @@ describe("guest links (QR v1.0 §0, proposed public menu and kiosk)", () => {
 describe("server replies of any shape (QR v1.0 §2, POS §3)", () => {
   const row = { table_id: "t1", code: "T1", section_name: "Hall", token: "abc", qr_path: "/qr/t/abc", qr_url: null };
 
-  it("the print sheet reads as one list, whatever wraps it", () => {
+  it("the print sheet is a plain list (Q1 §2, BREAKING), older wrappers still read", () => {
+    expect(sheetRows([{ ...row, seats: 4, bound: true }])[0]).toMatchObject({ code: "T1", seats: 4, bound: true });
+    expect(sheetRows([{ table_id: "t9", code: "T9", token: null, qr_path: null, qr_url: null, bound: false }])[0]).toMatchObject({ token: null, bound: false });
     expect(sheetRows([row])).toHaveLength(1);
     expect(sheetRows({ items: [row] })[0]?.code).toBe("T1");
     expect(sheetRows({ branch_id: "b", tables: [{ id: "t2", table_code: "T2", qr_token: "x" }] })[0]).toMatchObject({ table_id: "t2", code: "T2", token: "x" });
@@ -52,5 +76,64 @@ describe("server replies of any shape (QR v1.0 §2, POS §3)", () => {
   it("the floor always has lists", () => {
     expect(floorOf(null, "b")).toEqual({ branch_id: "b", sections: [] });
     expect(floorOf({ sections: [{ id: "s", name: "Hall" }] }, "b").sections[0]?.tables).toEqual([]);
+  });
+});
+
+describe("kiosk (Q1 §4.4–§4.5, X1 §14–§16)", () => {
+  it("settings need a payment, 30–600 s idle and a connector code", () => {
+    expect(kioskProblems({ payments: ["card"], idle: "60", provider: "disabled", connector: "" })).toEqual({});
+    expect(kioskProblems({ payments: [], idle: "20", provider: "connector", connector: " " })).toEqual({ payments: "kiosk.errors.payments", idle: "kiosk.errors.idle", connector: "kiosk.errors.connector" });
+    expect(kioskProblems({ payments: ["counter"], idle: "601", provider: "mock", connector: "" })).toEqual({ idle: "kiosk.errors.idle" });
+  });
+
+  it("flags what the manager must act on", () => {
+    expect(needsAttention({ status: "confirmed", pos_error: "kitchen down", refund_status: null })).toBe("pos_error");
+    expect(needsAttention({ status: "cancelled", pos_error: null, refund_status: "manual_required" })).toBe("refund");
+    expect(needsAttention({ status: "cancelled", pos_error: null, refund_status: "refunded" })).toBeNull();
+    expect(needsAttention({ status: "awaiting_payment", pos_error: null, refund_status: null })).toBeNull();
+  });
+
+  it("offers only the actions the server allows", () => {
+    expect(canCancelKioskOrder({ status: "payment_declined" })).toBe(true);
+    expect(canCancelKioskOrder({ status: "confirmed" })).toBe(false);
+    expect(canRetryRefund({ refund_status: "failed" })).toBe(true);
+    expect(canRetryRefund({ refund_status: "resolved" })).toBe(false);
+    expect(canResolveRefund({ refund_status: null })).toBe(false);
+    expect(canResolveRefund({ refund_status: "pending" })).toBe(true);
+  });
+
+  it("lists read plain or wrapped", () => {
+    expect(listOf([{ id: 1 }])).toHaveLength(1);
+    expect(listOf({ items: [{ id: 1 }, { id: 2 }] })).toHaveLength(2);
+    expect(listOf("nope")).toEqual([]);
+  });
+
+  it("menu visits sort by most scans", () => {
+    expect(visitsOf({ by_source: [{ src: "door", visits: 2 }, { src: "table", visits: 9 }] }).by_source[0]?.src).toBe("table");
+    expect(visitsOf(null).by_source).toEqual([]);
+  });
+});
+
+describe("table service panel (C1 §8)", () => {
+  it("makes the hidden code from the English name", () => {
+    expect(serviceCode({ en: "Arabic Coffee Pot" })).toBe("arabic_coffee_pot");
+    expect(serviceCode({ en: "" }, 36 ** 3)).toBe("item_1000");
+  });
+
+  it("checks names and quantities", () => {
+    expect(serviceItemProblems({ ar: "مناديل", en: "Napkins", defaultQty: "1", maxQty: "5" })).toEqual({});
+    expect(serviceItemProblems({ ar: "", en: "", defaultQty: "0", maxQty: "100" })).toEqual({ ar: "service.errors.name", en: "service.errors.name", defaultQty: "service.errors.qty", maxQty: "service.errors.qty" });
+    expect(serviceItemProblems({ ar: "a", en: "b", defaultQty: "6", maxQty: "5" })).toEqual({ defaultQty: "service.errors.defaultAboveMax" });
+  });
+
+  it("keeps ring settings in range", () => {
+    expect(serviceSettingsProblems({ ring: "15", escalate: "60", maxRings: "40" })).toEqual({});
+    expect(serviceSettingsProblems({ ring: "4", escalate: "3601", maxRings: "0" })).toEqual({ ring: "service.errors.ring", escalate: "service.errors.escalate", maxRings: "service.errors.maxRings" });
+  });
+
+  it("reads the report safely", () => {
+    expect(splitSeconds(125)).toEqual({ minutes: 2, seconds: 5 });
+    expect(splitSeconds(null)).toBeNull();
+    expect(reportOf({}).overall.total).toBe(0);
   });
 });

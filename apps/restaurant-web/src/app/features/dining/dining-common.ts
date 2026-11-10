@@ -51,6 +51,29 @@ export interface DiningTable {
   is_active: boolean;
   merged_into: string | null;
   order: { id: string; daily_no: number; status: string } | null;
+
+  /*
+   * X1 §4: a booking soon on this table.
+   */
+  reservation_hold?: unknown;
+}
+
+/*
+ * When a table's upcoming booking starts (X1
+ * §4); the shape isn't fixed, so a few names are
+ * tried. Booked with no time → "".
+ */
+export function holdStart(raw: unknown): string | null {
+  if (raw === null || raw === undefined || raw === false) return null;
+  if (raw === true) return "";
+  if (typeof raw === "string") return raw;
+  if (typeof raw !== "object") return null;
+
+  const box = raw as Record<string, unknown>;
+  const nested = (box.reservation && typeof box.reservation === "object" ? box.reservation : {}) as Record<string, unknown>;
+  const found = ["reserved_from", "starts_at", "from"].map((key) => box[key] ?? nested[key]).find((value) => typeof value === "string" && value);
+
+  return typeof found === "string" ? found : "";
 }
 
 export interface Section {
@@ -68,14 +91,15 @@ export interface Floor {
 }
 
 /*
- * One table's QR on the print sheet. `bound`
- * (printed QR on or off) is asked of the
- * backend; until then it reads as on.
+ * One table's QR on the print sheet (Q1 §2).
+ * `bound` = the printed QR works; a table with
+ * no token is not bound.
  */
 export interface SheetRow {
   table_id: string;
   code: string;
   section_name: string | null;
+  seats?: number;
   token: string | null;
   qr_path: string | null;
   qr_url: string | null;
@@ -95,6 +119,58 @@ export interface QrSettings {
   qr_same_price?: boolean;
   connectivity_checked?: boolean;
   connectivity_note?: string | null;
+
+  /*
+   * Kiosk (Q1 §4.4).
+   */
+  kiosk_payments?: ("card" | "counter")[];
+  kiosk_idle_seconds?: number;
+  kiosk_user_id?: string | null;
+  kiosk_pos_terminal_id?: string | null;
+  kiosk_card_provider?: KioskCardProvider;
+  kiosk_card_connector_code?: string | null;
+}
+
+export type KioskCardProvider = "disabled" | "mock" | "connector";
+
+/*
+ * What a kiosk settings form may send: idle
+ * time 30–600 s, at least one payment, and a
+ * connector code when the card goes through a
+ * connector.
+ */
+export function kioskProblems(values: { payments: readonly string[]; idle: string; provider: KioskCardProvider; connector: string }): Partial<Record<"payments" | "idle" | "connector", string>> {
+  const out: Partial<Record<"payments" | "idle" | "connector", string>> = {};
+  const idle = Number(values.idle);
+
+  if (values.payments.length === 0) out.payments = "kiosk.errors.payments";
+  if (!/^\d+$/.test(values.idle) || idle < 30 || idle > 600) out.idle = "kiosk.errors.idle";
+  if (values.provider === "connector" && !values.connector.trim()) out.connector = "kiosk.errors.connector";
+
+  return out;
+}
+
+/*
+ * Visits to the printed menu QRs (Q1 §3).
+ */
+export interface MenuVisits {
+  branch_id: string;
+  from: string;
+  to: string;
+  by_source: { src: string; visits: number }[];
+  by_day: { day: string; src: string; visits: number }[];
+}
+
+export function visitsOf(data: unknown): MenuVisits {
+  const box = (data && typeof data === "object" ? data : {}) as Partial<MenuVisits>;
+
+  return {
+    branch_id: String(box.branch_id ?? ""),
+    from: String(box.from ?? ""),
+    to: String(box.to ?? ""),
+    by_source: (Array.isArray(box.by_source) ? box.by_source : []).map((row) => ({ src: String(row.src), visits: Number(row.visits) || 0 })).sort((a, b) => b.visits - a.visits),
+    by_day: Array.isArray(box.by_day) ? box.by_day : [],
+  };
 }
 
 /*
@@ -111,7 +187,20 @@ export function tableQrUrl(row: Pick<SheetRow, "qr_url" | "qr_path">): string | 
 
 export const publicMenuUrl = (branchCode: string) => guestUrl(`/m/${encodeURIComponent(branchCode)}`);
 
-export const kioskUrl = (branchCode: string) => guestUrl(`/kiosk/${encodeURIComponent(branchCode)}`);
+/*
+ * Printed menu QR with where it hangs (Q1 §3
+ * `src`), for the visits report.
+ */
+export const MENU_QR_SOURCES = ["door", "window", "social", "flyer", "other"] as const;
+
+export type MenuQrSource = (typeof MENU_QR_SOURCES)[number];
+
+export const publicMenuSourceUrl = (branchCode: string, src: MenuQrSource) => `${publicMenuUrl(branchCode)}?src=${src}`;
+
+/*
+ * The guest's table booking page (C1 §9).
+ */
+export const bookingUrl = (branchCode: string) => guestUrl(`/r/${encodeURIComponent(branchCode)}`);
 
 export const TABLE_CODE = /^[\p{L}\p{N} _.-]{1,20}$/u;
 
@@ -154,11 +243,10 @@ export function floorOf(data: unknown, branchId: string): Floor {
 
 export const useFloor = (branchId: string) => useDiningQuery(["floor", branchId], async () => floorOf(await menuGet<unknown>("/pos/tables/floor", { branch_id: branchId, include_inactive: true }), branchId), Boolean(branchId));
 /*
- * The contract names the print sheet's fields but
- * not its outer shape: a plain list, or a list
- * inside an object ({ items }, { tables }…), or
- * grouped by section. Every shape becomes one
- * list of tables here, so the page never breaks.
+ * Q1 §2 (BREAKING): the print sheet is a plain
+ * list. Older shapes (a list inside { tables },
+ * { items }…, or grouped by section) still read
+ * the same, so the page never breaks.
  */
 export function sheetRows(data: unknown): SheetRow[] {
   const list = (value: unknown): unknown[] => {
@@ -190,6 +278,7 @@ export function sheetRows(data: unknown): SheetRow[] {
       token: text(row.token) ?? text(row.qr_token),
       qr_path: text(row.qr_path),
       qr_url: text(row.qr_url),
+      ...(typeof row.seats === "number" ? { seats: row.seats } : {}),
       ...(typeof row.bound === "boolean" ? { bound: row.bound } : {}),
     }];
   });
@@ -209,6 +298,9 @@ export const useTableToken = () =>
   useDiningMutation(({ tableId, action }: { tableId: string; action: TokenAction }) => menuSend<SheetRow>("post", `/pos/qr/tables/${tableId}/token${action === "create" ? "" : `/${action}`}`));
 
 export const useGenerateAll = () => useDiningMutation((branchId: string) => menuSend<{ created?: number }>("post", "/pos/qr/tokens/generate-all", { branch_id: branchId }));
+
+export const useMenuVisits = (branchId: string, from: string, to: string, enabled = true) =>
+  useDiningQuery(["visits", branchId, from, to], async () => visitsOf(await menuGet<unknown>("/pos/qr/reports/menu-visits", { branch_id: branchId, from, to })), Boolean(branchId) && enabled);
 
 export const useQrSettings = (branchId: string, enabled = true) => useDiningQuery(["settings", branchId], () => menuGet<QrSettings>("/pos/qr/settings", { branch_id: branchId }), Boolean(branchId) && enabled);
 

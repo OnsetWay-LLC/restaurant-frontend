@@ -8,6 +8,9 @@ import {
 import {
   ArrowLeft,
   BellRing,
+  CalendarClock,
+  Minus,
+  Plus,
   Droplets,
   Footprints,
   HandPlatter,
@@ -18,6 +21,7 @@ import {
 } from "lucide-react";
 
 import {
+  Link,
   useParams,
 } from "react-router-dom";
 
@@ -29,18 +33,30 @@ import {
 import {
   brandingOf,
   cancelRequest,
+  cancelServiceCall,
   errorCode,
   guestError,
   myRequests,
   openTable,
   sendRequest,
+  sendServiceCall,
   sendTableOrder,
+  serviceCalls,
+  serviceCatalog,
   tableMenu,
+  tableState,
   type RequestType,
+  type ServiceCall,
   type ServiceKind,
   type ServiceRequest,
   type TableSession,
 } from "./guest-api";
+
+import {
+  pickNames,
+  serviceLines,
+  type ServiceCatalog,
+} from "./guest-logic";
 
 import {
   MEDIA_BASE,
@@ -53,6 +69,10 @@ import {
   Loading,
   Message,
 } from "./guest-ui";
+
+import {
+  TableGeoOffers,
+} from "./GeoSignup";
 
 type Screen = "home" | "call" | "bring" | "sent" | "menu";
 
@@ -95,6 +115,9 @@ export function TableGuest() {
   const [sent, setSent] = useState<ServiceRequest | null>(null);
   const [kind, setKind] = useState<ServiceKind>("water");
   const [note, setNote] = useState("");
+  const [catalog, setCatalog] = useState<ServiceCatalog | null>(null);
+  const [picked, setPicked] = useState<Record<string, number>>({});
+  const [calls, setCalls] = useState<ServiceCall[]>([]);
 
   const open = useCallback(async () => {
     try {
@@ -118,6 +141,7 @@ export function TableGuest() {
   }, [token, t]);
 
   const sessionToken = session?.session_token ?? "";
+  const waitsForOrder = session?.can_order === false;
 
   /*
    * The table's calls, kept fresh while the
@@ -128,19 +152,30 @@ export function TableGuest() {
 
     let stop = false;
 
-    const load = () =>
-      myRequests(sessionToken)
+    const load = () => {
+      void myRequests(sessionToken)
         .then((rows) => !stop && setRequests(rows))
         .catch(() => undefined);
+      // C1 §8: what each call asked for (an older server has no such list).
+      void serviceCalls(sessionToken)
+        .then((rows) => !stop && setCalls(rows))
+        .catch(() => undefined);
+      // Q1 §1: the same session can order once the waiter opens the table.
+      if (waitsForOrder) {
+        void tableState(sessionToken)
+          .then((state) => !stop && state.can_order !== undefined && setSession((current) => (current ? { ...current, can_order: state.can_order } : current)))
+          .catch(() => undefined);
+      }
+    };
 
-    void load();
+    load();
     const timer = window.setInterval(load, 10_000);
 
     return () => {
       stop = true;
       window.clearInterval(timer);
     };
-  }, [sessionToken]);
+  }, [sessionToken, waitsForOrder]);
 
   const branding = useMemo(() => brandingOf(session?.branding ?? menuBranding), [session?.branding, menuBranding]);
   const name = session?.restaurant_name ?? "";
@@ -174,6 +209,47 @@ export function TableGuest() {
       setSent(row);
       setRequests((current) => [row, ...current.filter((other) => other.id !== row.id)]);
       setScreen("sent");
+    } catch (error) {
+      setNotice(guestError(t, error));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  /*
+   * The "bring something" panel (C1 §8): the
+   * branch's own list when it has one, else
+   * water / napkins / something else.
+   */
+  const showBring = async () => {
+    setScreen("bring");
+
+    if (catalog) return;
+
+    try {
+      setCatalog(await withSession(serviceCatalog));
+    } catch {
+      setCatalog({ allow_note: true, items: [] });
+    }
+  };
+
+  const sendBring = async () => {
+    const items = serviceLines(picked, catalog?.items ?? []);
+
+    if (items.length === 0) return;
+
+    setBusy(true);
+    setNotice(null);
+
+    try {
+      const reply = await withSession((current) => sendServiceCall(current, { items, ...(note.trim() && catalog?.allow_note ? { note: note.trim() } : {}) }));
+      const first = reply.created?.[0];
+
+      setSent({ id: first?.request_id ?? "", type: "need_service", sub_type: null, note: null, status: "pending", press_count: 1, repeated: Boolean(first?.repeated) });
+      setPicked({});
+      setScreen("sent");
+      void withSession(myRequests).then(setRequests).catch(() => undefined);
+      void withSession(serviceCalls).then(setCalls).catch(() => undefined);
     } catch (error) {
       setNotice(guestError(t, error));
     } finally {
@@ -241,9 +317,27 @@ export function TableGuest() {
 
   const open_ = requests.filter((row) => row.status === "pending" || row.status === "acknowledged");
 
+  /*
+   * A call from the service panel says what it
+   * asked for ("2 × Napkins, Water").
+   */
+  const callLabel = (row: ServiceRequest) => {
+    const lines = calls.find((call) => call.id === row.id)?.lines ?? [];
+
+    return lines.length ? lines.map((line) => `${line.quantity > 1 ? `${line.quantity} × ` : ""}${pickNames(line.names, language)}`).join(language === "ar" ? "، " : ", ") : t(`guest.requests.${row.sub_type ?? row.type}`);
+  };
+  const catalogItems = catalog?.items ?? [];
+
   return (
     <GuestFrame branding={branding} name={name}>
       <p className="rounded-full bg-(--mr-primary-soft) px-5 py-2 text-lg font-bold text-(--mr-primary-text)">{t("guest.table", { code: session.table.code })}</p>
+
+      {session.reserved_soon && (
+        <p className="flex w-full items-center gap-2 rounded-2xl bg-(--mr-surface) p-3 text-sm font-semibold ring-1 ring-(--mr-border)">
+          <CalendarClock aria-hidden="true" className="size-5 shrink-0 text-(--mr-primary)" />
+          {session.reserved_from ? t("guest.reservedFrom", { time: new Date(session.reserved_from).toLocaleTimeString(language, { hour: "2-digit", minute: "2-digit" }) }) : t("guest.reservedSoon")}
+        </p>
+      )}
 
       {notice && <p role="alert" className="w-full rounded-2xl bg-(--mr-surface) p-3 text-center font-semibold ring-1 ring-(--mr-border)">{notice}</p>}
 
@@ -263,7 +357,7 @@ export function TableGuest() {
               {open_.map((row) => (
                 <li key={row.id} className="flex items-center justify-between gap-3 rounded-2xl bg-(--mr-surface) p-3 ring-1 ring-(--mr-border)">
                   <span>
-                    <span className="block font-bold">{t(`guest.requests.${row.sub_type ?? row.type}`)}</span>
+                    <span className="block font-bold">{callLabel(row)}</span>
                     <span className="text-sm text-(--mr-muted)">{t(row.status === "acknowledged" ? "guest.onTheWay" : "guest.waiting")}</span>
                   </span>
                   {row.status === "pending" && (
@@ -271,7 +365,7 @@ export function TableGuest() {
                       type="button"
                       className="rounded-full px-3 py-1.5 text-sm font-bold ring-1 ring-(--mr-border)"
                       onClick={() => {
-                        void withSession((current) => cancelRequest(current, row.id))
+                        void withSession((current) => (calls.some((call) => call.id === row.id && call.lines.length > 0) ? cancelServiceCall(current, row.id) : cancelRequest(current, row.id)))
                           .then(() => setRequests((current) => current.filter((other) => other.id !== row.id)))
                           .catch((error) => setNotice(guestError(t, error)));
                       }}
@@ -283,6 +377,15 @@ export function TableGuest() {
               ))}
             </ul>
           )}
+          <TableGeoOffers session={sessionToken} />
+          {sessionToken && (
+            <Link
+              to={`/rate/qr/${encodeURIComponent(sessionToken)}`}
+              className="w-full rounded-full py-3 text-center text-sm font-bold text-(--mr-primary) ring-1 ring-(--mr-border)"
+            >
+              {t("rating.rateVisit")}
+            </Link>
+          )}
         </>
       )}
 
@@ -291,13 +394,59 @@ export function TableGuest() {
           <Back label={t("guest.back")} onClick={() => setScreen("home")} />
           <h1 className="text-center text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("guest.callTitle")}</h1>
           <BigButton icon={<Footprints aria-hidden="true" className="size-7" />} label={t("guest.justCome")} hint={t("guest.justComeHint")} onClick={() => void call("call_waiter")} />
-          <BigButton tone="soft" icon={<HandPlatter aria-hidden="true" className="size-7" />} label={t("guest.bring")} hint={t("guest.bringHint")} onClick={() => setScreen("bring")} />
+          <BigButton tone="soft" icon={<HandPlatter aria-hidden="true" className="size-7" />} label={t("guest.bring")} hint={t("guest.bringHint")} onClick={() => void showBring()} />
           <BigButton tone="soft" icon={<Receipt aria-hidden="true" className="size-7" />} label={t("guest.bill")} onClick={() => void call("bill")} />
           {busy && <Loading />}
         </>
       )}
 
-      {screen === "bring" && (
+      {screen === "bring" && !catalog && <Loading />}
+
+      {screen === "bring" && catalog && catalogItems.length > 0 && (
+        <>
+          <Back label={t("guest.back")} onClick={() => setScreen("call")} />
+          <h1 className="text-center text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("guest.bringTitle")}</h1>
+          <ul className="w-full space-y-2">
+            {catalogItems.map((item) => {
+              const count = picked[item.id] ?? 0;
+              const label = pickNames(item.names, language);
+
+              return (
+                <li key={item.id} className={`flex items-center justify-between gap-3 rounded-2xl p-3 ${count > 0 ? "bg-(--mr-primary-soft) ring-2 ring-(--mr-primary)" : "bg-(--mr-surface) ring-1 ring-(--mr-border)"}`}>
+                  <button type="button" className="min-w-0 flex-1 text-start text-lg font-bold" onClick={() => setPicked((current) => ({ ...current, [item.id]: count > 0 ? count : item.default_qty }))}>
+                    {label}
+                  </button>
+                  <span className="flex items-center gap-2">
+                    <button type="button" aria-label={t("guest.less", { name: label })} disabled={count === 0} onClick={() => setPicked((current) => ({ ...current, [item.id]: Math.max(0, count - 1) }))} className="flex size-10 items-center justify-center rounded-full ring-1 ring-(--mr-border) disabled:opacity-40">
+                      <Minus aria-hidden="true" className="size-4" />
+                    </button>
+                    <span className="w-6 text-center text-lg font-bold" aria-live="polite">{count}</span>
+                    <button type="button" aria-label={t("guest.more", { name: label })} disabled={count >= item.max_qty} onClick={() => setPicked((current) => ({ ...current, [item.id]: Math.min(item.max_qty, count + 1) }))} className="flex size-10 items-center justify-center rounded-full bg-(--mr-primary) text-(--mr-on-primary) disabled:opacity-40">
+                      <Plus aria-hidden="true" className="size-4" />
+                    </button>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          {catalog.allow_note && (
+            <label className="block w-full space-y-1.5">
+              <span className="font-bold">{t("guest.noteOptional")}</span>
+              <textarea value={note} maxLength={200} rows={2} onChange={(event) => setNote(event.target.value)} className="w-full rounded-2xl bg-(--mr-surface) p-3 ring-1 ring-(--mr-border) outline-none focus:ring-2 focus:ring-(--mr-primary)" />
+            </label>
+          )}
+          <button
+            type="button"
+            disabled={busy || serviceLines(picked, catalogItems).length === 0}
+            onClick={() => void sendBring()}
+            className="h-14 w-full rounded-full bg-(--mr-primary) text-lg font-bold text-(--mr-on-primary) shadow-md disabled:opacity-60"
+          >
+            {t("guest.send")}
+          </button>
+        </>
+      )}
+
+      {screen === "bring" && catalog && catalogItems.length === 0 && (
         <>
           <Back label={t("guest.back")} onClick={() => setScreen("call")} />
           <h1 className="text-center text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("guest.bringTitle")}</h1>

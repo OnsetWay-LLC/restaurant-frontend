@@ -6,22 +6,50 @@ import {
 import {
   createDefaultBranding,
   mapBranding,
-  type BranchMenuDto,
   type CartState,
   type MenuBranding,
   type MenuBrandingVersionDto,
   type MenuT,
 } from "@onsetway/menu-renderer";
 
+import {
+  brandingDto,
+  draftLines,
+  KIOSK_TOKEN_KEY,
+  readCatalog,
+  readPublicMenu,
+  readSlots,
+  type KioskOrder,
+  type KioskPayment,
+  type MenuSource,
+  type PublicMenu,
+  type ServiceCatalog,
+  type Slot,
+} from "./guest-logic";
+
+export {
+  brandingDto,
+  draftLines,
+  readPublicMenu,
+};
+
+export type {
+  KioskOrder,
+  PublicMenu,
+};
+
 /*
  * ==========================================
- * GUEST CALLS (QR v1.0 §1 + proposed public
- * menu and kiosk endpoints)
+ * GUEST CALLS — QR v1.0 §1, Q1 v1.0 (empty
+ * table, public menu, kiosk), C1 DRC §8–§9,
+ * X1 §5 (table reserved soon)
  * ==========================================
  *
- * Public, no token. The guest is known by the
- * session token in the path and a device id
- * kept in this browser.
+ * Table QR and menu: public, no token; the guest
+ * is known by the session token in the path and
+ * a device id kept in this browser. Kiosk: the
+ * device token header. Booking: a guest session
+ * (Bearer drc_…).
  */
 export interface TableSession {
   session_token: string;
@@ -31,13 +59,18 @@ export interface TableSession {
   allow_phone_entry: boolean;
 
   /*
-   * Asked of the backend: a table without an
-   * open order still gets calls and the menu;
-   * ordering waits. Missing = can order.
+   * Q1 §1: a table without an open order still
+   * gets calls and the menu; ordering waits.
    */
   can_order?: boolean;
-  restaurant_name?: string;
+  restaurant_name?: string | null;
   branding?: MenuBrandingVersionDto | null;
+
+  /*
+   * X1 §5: an empty table booked soon.
+   */
+  reserved_soon?: boolean;
+  reserved_from?: string | null;
 }
 
 export type RequestType = "call_waiter" | "order_more" | "bill" | "need_service" | "help_complaint";
@@ -53,23 +86,26 @@ export interface ServiceRequest {
   repeated?: boolean;
 }
 
-export interface PublicMenu {
-  branch_code: string;
-  branch_name: string;
-  restaurant_name: string;
-  branding: MenuBrandingVersionDto | null;
-  menu: BranchMenuDto;
+/*
+ * An open call from the service panel (C1 §8),
+ * with what was asked for.
+ */
+export interface ServiceCall {
+  id: string;
+  type: string;
+  status: ServiceRequest["status"];
+  note: string | null;
+  lines: { code: string; names: Record<string, string>; icon_key: string | null; quantity: number }[];
+  created_at: string;
+  acknowledged_at: string | null;
+  answered_by: string | null;
 }
 
 export interface KioskSetup extends PublicMenu {
-  payments: ("card" | "counter")[];
+  currency_code: string;
+  payments: KioskPayment[];
+  card_available: boolean;
   idle_seconds: number;
-}
-
-export interface KioskOrder {
-  id: string;
-  order_no: string;
-  status: "awaiting_payment" | "confirmed" | "payment_declined" | "cancelled";
 }
 
 const DEVICE_KEY = "onsetway:guest:device";
@@ -103,32 +139,60 @@ export function errorCode(error: unknown): string | null {
   return toApiError(error).code ?? null;
 }
 
+const GUEST_CODES = [
+  "QR_TABLE_NOT_FOUND",
+  "QR_DISABLED",
+  "QR_TABLE_NOT_OCCUPIED",
+  "QR_RATE_LIMITED",
+  "QR_SESSION_EXPIRED",
+  "QR_DRAFT_EMPTY",
+  "QR_DRAFT_FULL",
+  "QR_TOO_MANY_PENDING",
+  "QR_ITEM_OPEN_PRICE",
+  "QR_ITEM_NOT_FOUND",
+  "POS_ITEM_UNAVAILABLE",
+  "POS_ITEM_NOT_SOLD",
+  "POS_ITEM_NO_PRICE",
+  "POS_MODIFIER_INVALID",
+  "POS_MODIFIER_DUPLICATE",
+  "POS_MODIFIER_COUNT",
+  "BRANCH_NOT_FOUND",
+  "DRC_ONLINE_DISABLED",
+  "KIOSK_DEVICE_INVALID",
+  "KIOSK_CART_EMPTY",
+  "KIOSK_PAYMENT_METHOD_NOT_ALLOWED",
+  "KIOSK_PAYMENT_UNAVAILABLE",
+  "KIOSK_NOT_CONFIGURED",
+  "KIOSK_ORDER_NOT_FOUND",
+  "KIOSK_ORDER_NOT_CANCELLABLE",
+  "KIOSK_ORDER_NOT_RETRYABLE",
+  "KIOSK_RETRY_LIMIT",
+  "KIOSK_ORDER_NO_TOTAL",
+  "POS_NO_OPEN_SHIFT",
+  "POS_NO_OPEN_CASH_SESSION",
+  "DRC_SERVICE_EMPTY",
+  "DRC_SERVICE_ITEM_NOT_FOUND",
+  "DRC_RESERVATIONS_DISABLED",
+  "DRC_PARTY_TOO_LARGE",
+  "DRC_SLOT_INVALID",
+  "DRC_SLOT_FULL",
+  "DRC_RESERVATION_NOT_FOUND",
+  "DRC_RESERVATION_NOT_CANCELLABLE",
+  "DRC_RATE_LIMITED",
+  "DRC_SESSION_EXPIRED",
+  "DRC_UNAUTHENTICATED",
+  "DRC_CUSTOMER_BLOCKED",
+  "CRM_INVALID_PHONE",
+];
+
 /*
  * A failed call, said for a guest. Unknown
  * codes get the general line.
  */
 export function guestError(t: MenuT, error: unknown): string {
   const code = errorCode(error);
-  const known = ["QR_TABLE_NOT_FOUND", "QR_DISABLED", "QR_TABLE_NOT_OCCUPIED", "QR_RATE_LIMITED", "QR_SESSION_EXPIRED", "QR_DRAFT_EMPTY", "QR_DRAFT_FULL", "QR_TOO_MANY_PENDING", "QR_ITEM_OPEN_PRICE", "QR_ITEM_NOT_FOUND", "POS_ITEM_UNAVAILABLE", "POS_ITEM_NOT_SOLD", "POS_ITEM_NO_PRICE"];
 
-  return t(code && known.includes(code) ? `guestErrors.${code}` : "guestErrors.general");
-}
-
-/*
- * The restaurant's published design, wherever
- * the reply puts it: a version itself, or
- * { published }, or { branding }. Nothing (or
- * something unreadable) → the default look.
- */
-export function brandingDto(value: unknown): MenuBrandingVersionDto | null {
-  if (!value || typeof value !== "object") return null;
-
-  const box = value as Record<string, unknown>;
-
-  if (box.published !== undefined) return brandingDto(box.published);
-  if (box.branding !== undefined && !("template" in box)) return brandingDto(box.branding);
-
-  return "template" in box || "colors" in box ? (box as unknown as MenuBrandingVersionDto) : null;
+  return t(code && GUEST_CODES.includes(code) ? `guestErrors.${code}` : "guestErrors.general");
 }
 
 export function brandingOf(value: unknown): MenuBranding {
@@ -141,35 +205,22 @@ export function brandingOf(value: unknown): MenuBranding {
   }
 }
 
-/*
- * A public menu reply: { menu, branding, … } as
- * proposed, or the branch menu itself with the
- * branding and the name beside its categories.
- */
-export function readPublicMenu(data: unknown): PublicMenu {
-  const box = (data && typeof data === "object" ? data : {}) as Record<string, unknown>;
-  const inner = box.menu && typeof box.menu === "object" ? (box.menu as Record<string, unknown>) : null;
-  const menu = (inner ?? box) as unknown as BranchMenuDto;
-  const restaurant = box.restaurant && typeof box.restaurant === "object" ? (box.restaurant as Record<string, unknown>) : null;
+type Headers = Record<string, string>;
 
-  return {
-    branch_code: String(box.branch_code ?? ""),
-    branch_name: String(box.branch_name ?? ""),
-    restaurant_name: String(box.restaurant_name ?? restaurant?.name ?? inner?.restaurant_name ?? ""),
-    branding: brandingDto(box.branding ?? inner?.branding ?? null),
-    menu: { ...menu, categories: Array.isArray(menu.categories) ? menu.categories : [], combos: Array.isArray(menu.combos) ? menu.combos : [], menu_languages: Array.isArray(menu.menu_languages) && menu.menu_languages.length ? menu.menu_languages : ["ar"] },
-  };
-}
+const get = async <T>(path: string, params?: Record<string, unknown>, headers?: Headers) => (await getApiClient().get<T>(path, { params, headers })).data;
+const post = async <T>(path: string, body: unknown = {}, headers?: Headers) => (await getApiClient().post<T>(path, body, { headers })).data;
 
-const get = async <T>(path: string) => (await getApiClient().get<T>(path)).data;
-const post = async <T>(path: string, body: unknown = {}) => (await getApiClient().post<T>(path, body)).data;
-
-// ---------- table QR (§1) ----------
+// ---------- table QR (QR §1, Q1 §1) ----------
 export const openTable = (token: string) => get<TableSession>(`/public/qr/t/${encodeURIComponent(token)}/session`);
 const s = (session: string) => `/public/qr/s/${encodeURIComponent(session)}`;
 /*
- * The table's menu; it may carry the branding
- * too (used when the session has none).
+ * The session's state (QR §1.1 + Q1 §1): only
+ * `can_order` is read here.
+ */
+export const tableState = (session: string) => get<{ can_order?: boolean }>(s(session));
+/*
+ * The table's menu; it carries the branding too
+ * (used when the session has none).
  */
 export const tableMenu = async (session: string) => readPublicMenu(await get<unknown>(`${s(session)}/menu`));
 export const myRequests = async (session: string): Promise<ServiceRequest[]> => {
@@ -181,17 +232,6 @@ export const myRequests = async (session: string): Promise<ServiceRequest[]> => 
 export const sendRequest = (session: string, body: { type: RequestType; sub_type?: ServiceKind; note?: string }) => post<ServiceRequest>(`${s(session)}/requests`, { ...body, device_id: deviceId() });
 export const cancelRequest = async (session: string, id: string) => (await getApiClient().delete<ServiceRequest>(`${s(session)}/requests/${id}`)).data;
 
-/*
- * The cart goes into the shared draft line by
- * line, then the draft is sent. Combos can't be
- * ordered from QR (contract §1.3).
- */
-export function draftLines(cart: CartState): { item_id: string; quantity: number; modifiers: { group_id: string; option_id: string }[] }[] {
-  return cart.lines
-    .filter((line) => line.kind !== "combo")
-    .map((line) => ({ item_id: line.itemId, quantity: line.qty, modifiers: line.options.filter((option) => !option.groupId.includes("::")).map((option) => ({ group_id: option.groupId, option_id: option.optionId })) }));
-}
-
 export async function sendTableOrder(session: string, cart: CartState, note: string): Promise<void> {
   const device = deviceId();
 
@@ -200,12 +240,120 @@ export async function sendTableOrder(session: string, cart: CartState, note: str
   await post(`${s(session)}/draft/submit`, { device_id: device, ...(note ? { note } : {}) });
 }
 
-// ---------- proposed: public menu and kiosk ----------
-export const publicMenu = async (branchCode: string) => readPublicMenu(await get<unknown>(`/public/menu/${encodeURIComponent(branchCode)}`));
-export const kioskSetup = async (branchCode: string): Promise<KioskSetup> => {
-  const data = await get<Record<string, unknown>>(`/public/kiosk/${encodeURIComponent(branchCode)}`);
+// ---------- service panel (C1 §8) ----------
+export const serviceCatalog = async (session: string): Promise<ServiceCatalog> => readCatalog(await get<unknown>(`${s(session)}/service-catalog`));
+export const serviceCalls = async (session: string): Promise<ServiceCall[]> => {
+  const data = await get<unknown>(`${s(session)}/service-calls`);
+  const list = Array.isArray(data) ? data : Array.isArray((data as { calls?: unknown })?.calls) ? (data as { calls: unknown[] }).calls : [];
 
-  return { ...readPublicMenu(data), payments: Array.isArray(data.payments) && data.payments.length ? (data.payments as KioskSetup["payments"]) : ["card"], idle_seconds: Number(data.idle_seconds) || 60 };
+  return (list as ServiceCall[]).map((call) => ({ ...call, lines: Array.isArray(call.lines) ? call.lines : [] }));
 };
-export const kioskOrder = (branchCode: string, body: Record<string, unknown>) => post<KioskOrder>(`/public/kiosk/${encodeURIComponent(branchCode)}/orders`, body);
-export const kioskOrderStatus = (branchCode: string, id: string) => get<KioskOrder>(`/public/kiosk/${encodeURIComponent(branchCode)}/orders/${id}`);
+export const sendServiceCall = (session: string, body: { items?: { catalog_id: string; quantity: number }[]; call_waiter?: boolean; note?: string }) =>
+  post<{ created: { request_id: string; type: string; repeated: boolean }[] }>(`${s(session)}/service-calls`, { ...body, device_id: deviceId() });
+export const cancelServiceCall = async (session: string, id: string) => (await getApiClient().delete(`${s(session)}/service-calls/${id}`)).data;
+
+// ---------- menu only (Q1 §3) ----------
+export const publicMenu = async (branchCode: string, src: MenuSource | null) =>
+  readPublicMenu(await get<unknown>(`/public/menu/${encodeURIComponent(branchCode)}`, { channel: "qr_order", ...(src ? { src } : {}) }));
+
+// ---------- kiosk (Q1 §4, device token) ----------
+export function keptKioskToken(): string | null {
+  try {
+    return localStorage.getItem(KIOSK_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function keepKioskToken(token: string | null): void {
+  try {
+    if (token) localStorage.setItem(KIOSK_TOKEN_KEY, token);
+    else localStorage.removeItem(KIOSK_TOKEN_KEY);
+  } catch {
+    // a kiosk without storage asks for the code on each start
+  }
+}
+
+const device = (token: string): Headers => ({ "X-Device-Token": token });
+
+export const kioskSetup = async (token: string): Promise<KioskSetup> => {
+  const data = await get<Record<string, unknown>>("/public/kiosk/setup", undefined, device(token));
+  const base = readPublicMenu(data);
+  const cardAvailable = data.card_available !== false;
+
+  return {
+    ...base,
+    currency_code: String(data.currency_code ?? base.menu.currency_code ?? "JOD"),
+    payments: (Array.isArray(data.payments) ? data.payments : ["card"]).filter((value): value is KioskPayment => value === "card" || value === "counter"),
+    card_available: cardAvailable,
+    idle_seconds: Math.min(600, Math.max(30, Number(data.idle_seconds) || 60)),
+  };
+};
+export const kioskOrder = (token: string, body: Record<string, unknown>, key: string) => post<KioskOrder>("/public/kiosk/orders", body, { ...device(token), "Idempotency-Key": key });
+export const kioskOrderStatus = (token: string, id: string) => get<KioskOrder>(`/public/kiosk/orders/${id}`, undefined, device(token));
+export const kioskCancel = (token: string, id: string) => post<KioskOrder>(`/public/kiosk/orders/${id}/cancel`, {}, device(token));
+export const kioskRetry = (token: string, id: string, payment: KioskPayment) => post<KioskOrder>(`/public/kiosk/orders/${id}/retry-payment`, { payment }, device(token));
+
+// ---------- order tracker (QR §1.4) ----------
+export interface Tracker {
+  order_no: string;
+  status: "confirmed" | "in_kitchen" | "ready" | "completed" | "cancelled";
+  ready_at: string | null;
+  vibrate: boolean;
+  poll_after_seconds: number;
+}
+
+export const trackOrder = (token: string) => get<Tracker>(`/public/qr/o/${encodeURIComponent(token)}`);
+
+// ---------- table booking (C1 §9, guest session) ----------
+const SESSION_KEY = "onsetway:guest:drc";
+
+/*
+ * A guest session for booking: opened once and
+ * kept until it runs out (12 h).
+ */
+async function guestToken(): Promise<string> {
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "null") as { token: string; until: string } | null;
+
+    if (kept && new Date(kept.until).getTime() - Date.now() > 60_000) return kept.token;
+  } catch {
+    // open a new one
+  }
+
+  const made = await post<{ access_token: string; access_expires_at: string }>("/public/direct/auth/guest", { channel: "web", device_id: deviceId() });
+
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ token: made.access_token, until: made.access_expires_at }));
+  } catch {
+    // one booking per page load is still fine
+  }
+
+  return made.access_token;
+}
+
+export function forgetGuestSession(): void {
+  try {
+    sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    // nothing kept
+  }
+}
+
+export interface Reservation {
+  id: string;
+  code: string;
+  status: string;
+  party_size: number;
+  starts_at: string;
+  ends_at: string;
+}
+
+export const availability = async (branchCode: string, date: string, partySize: number): Promise<Slot[]> =>
+  readSlots(await get<unknown>("/public/direct/reservations/availability", { branch_code: branchCode, date, party_size: partySize }));
+
+export const book = async (body: { branch_code: string; starts_at: string; party_size: number; name: string; phone: string; notes?: string }) =>
+  post<Reservation>("/public/direct/reservations", body, { Authorization: `Bearer ${await guestToken()}` });
+
+export const cancelBooking = async (code: string, phone: string) =>
+  post<Reservation>(`/public/direct/reservations/${encodeURIComponent(code)}/cancel`, { phone }, { Authorization: `Bearer ${await guestToken()}` });
