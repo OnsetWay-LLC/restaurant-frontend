@@ -26,6 +26,23 @@ export interface WaiterRequest {
   is_red?: boolean;
   created_at: string;
   since?: string;
+  assigned_name?: string | null;
+
+  /*
+   * C1 §8 service calls: what the table asked
+   * for, and the server's ring counter.
+   */
+  lines?: ServiceLine[];
+  ringing?: boolean;
+  ring_count?: number;
+  answered_by?: string | null;
+}
+
+export interface ServiceLine {
+  code: string;
+  names: Record<string, string>;
+  icon_key: string | null;
+  quantity: number;
 }
 
 export interface QrDraft {
@@ -35,7 +52,7 @@ export interface QrDraft {
   status: string;
   note: string | null;
   submitted_at?: string;
-  items: { id: string; item_name?: string; item_id: string; quantity: number | string; notes: string | null; modifiers?: unknown[] }[];
+  items: { id: string; item_name?: string; item_names?: Record<string, string>; item_id: string; quantity: number | string; notes: string | null; modifiers?: { option_name?: string; group_name?: string }[] }[];
 }
 
 const client = () => getApiClient();
@@ -57,6 +74,48 @@ export const listBranches = async () => asList<Branch>((await client().get<unkno
 export const listRequests = async (branchId: string) => asList<WaiterRequest>((await client().get<unknown>("/pos/qr/requests", { params: { branch_id: branchId } })).data);
 export const listDrafts = async (branchId: string) => asList<QrDraft>((await client().get<unknown>("/pos/qr/drafts", { params: { branch_id: branchId } })).data).map((draft) => ({ ...draft, items: Array.isArray(draft.items) ? draft.items : [] }));
 export const requestStep = async (id: string, step: "acknowledge" | "resolve") => (await client().post<WaiterRequest>(`/pos/qr/requests/${id}/${step}`, {})).data;
+
+/*
+ * C1 §8: the same calls with what was asked for
+ * and the ring counter. An older server without
+ * it → null, and the screen uses the requests.
+ */
+export async function listServiceCalls(branchId: string): Promise<WaiterRequest[] | null> {
+  try {
+    const data = (await client().get<unknown>("/pos/service-calls", { params: { branch_id: branchId } })).data;
+    const calls = data && typeof data === "object" && !Array.isArray(data) && Array.isArray((data as { calls?: unknown }).calls) ? (data as { calls: unknown[] }).calls : asList<WaiterRequest>(data);
+
+    return (calls as WaiterRequest[]).map((call) => ({ ...call, lines: Array.isArray(call.lines) ? call.lines : [] }));
+  } catch (error) {
+    const status = (error as { response?: { status?: number } })?.response?.status;
+
+    if (status === 404) return null;
+
+    throw error;
+  }
+}
+
+export const serviceStep = async (id: string, step: "acknowledge" | "resolve") => (await client().post<WaiterRequest>(`/pos/service-calls/${id}/${step}`, {})).data;
+
+/*
+ * Ring again? A new waiting call, or the server
+ * raised a waiting call's ring counter (it does
+ * so every ring interval until someone takes
+ * it, up to its limit).
+ */
+export function ringDue(before: ReadonlyMap<string, number>, rows: readonly WaiterRequest[]): boolean {
+  return rows.some((row) => row.status === "pending" && (row.ringing ?? true) && (!before.has(row.id) || (row.ring_count ?? 0) > (before.get(row.id) ?? 0)));
+}
+
+export const ringCounts = (rows: readonly WaiterRequest[]) => new Map(rows.map((row) => [row.id, row.ring_count ?? 0]));
+
+/*
+ * A service call's lines as one line of text:
+ * "2 × Napkins, Water".
+ */
+export function linesText(lines: readonly ServiceLine[] | undefined, language: string, separator = ", "): string {
+  return (lines ?? []).map((line) => `${line.quantity > 1 ? `${line.quantity} × ` : ""}${line.names?.[language] || line.names?.ar || line.names?.en || ""}`).join(separator);
+}
 export const convertDraft = async (id: string, sendToKitchen: boolean) => (await client().post(`/pos/qr/drafts/${id}/convert`, { send_to_kitchen: sendToKitchen })).data;
 export const rejectDraft = async (id: string, reason: string) => (await client().post(`/pos/qr/drafts/${id}/reject`, { reason })).data;
 

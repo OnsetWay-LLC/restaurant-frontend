@@ -428,6 +428,12 @@ export interface FloorTable {
   is_active: boolean;
   merged_into: string | null;
   order: { id: string; daily_no: number; status: OrderStatus; guests: number | null; responsible_user_id: string; created_at: string } | null;
+
+  /*
+   * X1 §4: a reservation coming up on this
+   * table (shape read in table-hold.ts).
+   */
+  reservation_hold?: unknown;
 }
 
 export interface FloorSection {

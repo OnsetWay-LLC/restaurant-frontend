@@ -1,124 +1,161 @@
 import {
-  AlarmClock,
   AlertTriangle,
+  ArrowRightLeft,
   Ban,
   Check,
   CheckCheck,
   Clock,
   Flame,
-  HandPlatter,
-  PauseCircle,
+  History,
+  Layers,
+  MoreHorizontal,
+  Play,
+  Printer,
+  RotateCcw,
   StickyNote,
+  X,
+  Zap,
 } from "lucide-react";
 
 import {
-  i18n,
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
   Badge,
   Button,
+  IconButton,
 } from "@onsetway/ui";
 
 import {
   clock,
-  holdView,
-  isHeldLine,
-  workLines,
-  paceOf,
   quantityText,
-  secondsSince,
-  waitingSince,
-  allReady,
-  type OrderTicket,
-  type Ticket,
 } from "./kds-api";
 
-const PACE_BORDER = {
-  ok: "border-border",
-  warn: "border-warning",
-  late: "border-danger",
-} as const;
+import {
+  elapsedOf,
+  itemActions,
+  levelOf,
+  type ItemAction,
+  type KdsItem,
+  type KdsTicket,
+  type Thresholds,
+  type TimerLevel,
+} from "./kds-tickets";
 
-const PACE_CLOCK = {
-  ok: "bg-surface-muted text-fg",
-  warn: "bg-warning/15 text-warning",
-  late: "bg-danger text-action-danger-fg animate-pulse",
-} as const;
+const LEVEL_BORDER: Record<TimerLevel, string> = {
+  green: "border-border",
+  yellow: "border-warning",
+  red: "border-danger",
+};
+
+const LEVEL_CLOCK: Record<TimerLevel, string> = {
+  green: "bg-surface-muted text-fg",
+  yellow: "bg-warning/15 text-warning",
+  red: "bg-danger text-action-danger-fg animate-pulse",
+};
+
+const ACTION_ICON: Record<ItemAction, typeof Check> = {
+  start: Play,
+  ready: Check,
+  bump: CheckCheck,
+  recall: RotateCcw,
+  "void-request": Ban,
+  "void-confirm": Check,
+  "void-reject": X,
+};
+
+export type TicketCommand =
+  | { kind: "item"; item: KdsItem; action: ItemAction }
+  | { kind: "item-more"; item: KdsItem }
+  | { kind: "priority" }
+  | { kind: "move" }
+  | { kind: "reprint" }
+  | { kind: "courses" }
+  | { kind: "history" };
 
 /*
  * ==========================================
- * ONE ORDER ON THE KITCHEN SCREEN
+ * ONE TICKET (K1)
  * ==========================================
  *
- * Big order number and table, a running clock
- * that turns amber then red, each line with its
- * extras and notes, and buttons for one line or
- * the whole ticket.
+ * One order at one station. The clock runs
+ * from fired_at and turns amber then red at
+ * the station's thresholds. Each item has its
+ * own button (no "bump all" — decision B20).
  */
 export function TicketCard({
   ticket,
   now,
-  stationName,
+  offsetMs,
+  thresholds,
+  showStation,
   busy,
-  onMark,
+  can,
+  onCommand,
 }: {
-  ticket: OrderTicket;
+  ticket: KdsTicket;
   now: number;
-  /* set when the screen shows every station */
-  stationName?: (stationId: string | null) => string | null;
+  offsetMs: number;
+  thresholds: Thresholds;
+  showStation: boolean;
   busy: ReadonlySet<string>;
-  onMark: (lines: Ticket[], step: "ready" | "served") => void;
+  can: { prioritize: boolean; reprint: boolean; recallLate: boolean; voidConfirm: boolean; fireCourse: boolean; report: boolean };
+  onCommand: (ticket: KdsTicket, command: TicketCommand) => void;
 }) {
   const { t } = useTranslation("kds/kds");
-  const age = secondsSince(waitingSince(ticket), now);
-  const done = allReady(ticket);
-  const pace = done ? "ok" : paceOf(age);
-  const live = workLines(ticket.lines);
-  const cooking = live.filter((line) => line.kitchen_status === "sent");
-  const onlyHeld = live.length === 0 && ticket.lines.some(isHeldLine);
-  const ticketBusy = ticket.lines.some((line) => busy.has(line.line_id));
-  const type = ticket.orderType ?? "";
-  const place = ticket.tableCode ? t("table", { code: ticket.tableCode }) : t(`orderTypes.${type}`, { defaultValue: t("orderTypes.other") });
+  const elapsed = elapsedOf(ticket, now, offsetMs);
+  const { level } = levelOf(elapsed, ticket.target_prep_seconds, thresholds);
+  const rush = ticket.priority === 2;
+  const compact = ticket.station_rush_mode;
+  const type = ticket.order_type ?? "";
+  const place = ticket.table_code ? t("table", { code: ticket.table_code }) : t(`orderTypes.${type}`, { defaultValue: t("orderTypes.other") });
+  const command = (next: TicketCommand) => onCommand(ticket, next);
+  const items = ticket.items.filter((item) => item.status !== "bumped" || itemActions(item, now, can).length > 0);
 
   return (
-    <article
-      className={`flex flex-col overflow-hidden rounded-card border-4 bg-surface shadow-sm ${onlyHeld ? "border-dashed border-border-strong opacity-80" : done ? "border-success" : PACE_BORDER[pace]}`}
-      aria-label={t("ticketLabel", { number: ticket.dailyNo ?? "—" })}
-    >
-      <header className={`flex items-start justify-between gap-3 border-b border-border p-4 ${done ? "bg-success/10" : ""}`}>
+    <article className={`flex flex-col overflow-hidden rounded-card border-4 bg-surface shadow-sm ${rush ? "border-danger" : LEVEL_BORDER[level]}`} aria-label={t("ticketLabel", { number: ticket.daily_no ?? "—" })}>
+      <header className={`flex items-start justify-between gap-3 border-b border-border ${compact ? "p-3" : "p-4"} ${rush ? "bg-danger/10" : ""}`}>
         <div className="min-w-0">
-          <p className="type-display font-bold leading-none text-fg">
-            <bdi>#{ticket.dailyNo ?? "—"}</bdi>
+          <p className={`${compact ? "type-page-title" : "type-display"} font-bold leading-none text-fg`}>
+            <bdi>#{ticket.daily_no ?? "—"}</bdi>
           </p>
           <p className="mt-1 truncate type-section-title text-fg-secondary">
             <bdi>{place}</bdi>
           </p>
+          <div className="mt-2 flex flex-wrap gap-1">
+            {rush && (
+              <Badge variant="danger">
+                <Zap aria-hidden="true" className="size-3.5" />
+                {t("kds.priority.2")}
+              </Badge>
+            )}
+            {ticket.priority === 1 && <Badge variant="warning">{t("kds.priority.1")}</Badge>}
+            {showStation && ticket.station_name && <Badge variant="neutral">{ticket.station_name}</Badge>}
+            {ticket.order_type && ticket.table_code && <Badge variant="neutral">{t(`orderTypes.${type}`, { defaultValue: t("orderTypes.other") })}</Badge>}
+          </div>
         </div>
         <div className="flex flex-col items-end gap-1">
-          <span className={`inline-flex items-center gap-1.5 rounded-control px-3 py-1.5 type-section-title font-bold tabular-nums ${done ? "bg-success/15 text-success" : PACE_CLOCK[pace]}`}>
-            {done ? <Check aria-hidden="true" className="size-5" /> : <Clock aria-hidden="true" className="size-5" />}
-            <bdi dir="ltr">{clock(age)}</bdi>
+          <span className={`inline-flex items-center gap-1.5 rounded-control px-3 py-1.5 type-section-title font-bold tabular-nums ${LEVEL_CLOCK[level]}`}>
+            <Clock aria-hidden="true" className="size-5" />
+            <bdi dir="ltr">{clock(elapsed)}</bdi>
           </span>
-          {done ? (
-            <span className="type-label text-success">{t("ticketReady")}</span>
-          ) : (
-            pace !== "ok" && <span className={`type-label ${pace === "late" ? "text-danger" : "text-warning"}`}>{t(`pace.${pace}`)}</span>
+          {level !== "green" && <span className={`type-label ${level === "red" ? "text-danger" : "text-warning"}`}>{t(level === "red" ? "pace.late" : "pace.warn")}</span>}
+          {ticket.target_prep_seconds > 0 && (
+            <span className="type-caption text-fg-secondary">
+              {t("kds.target")} <bdi dir="ltr">{clock(ticket.target_prep_seconds)}</bdi>
+            </span>
           )}
-          {onlyHeld && <span className="type-label text-fg-secondary">{t("held.ticket")}</span>}
-          {ticket.orderType && ticket.tableCode && <Badge variant="neutral">{t(`orderTypes.${type}`, { defaultValue: t("orderTypes.other") })}</Badge>}
         </div>
       </header>
 
-      {/* W6 §4: the customer's allergies */}
-      {ticket.allergyWarnings.length > 0 && (
+      {ticket.allergy_warnings.length > 0 && (
         <div role="alert" className="flex items-start gap-2 bg-danger p-3 text-action-danger-fg">
           <AlertTriangle aria-hidden="true" className="mt-0.5 size-6 shrink-0" />
           <div className="min-w-0">
             <p className="type-section-title font-bold">{t("allergy.title")}</p>
             <p className="type-body font-semibold">
-              {ticket.allergyWarnings.map((row, index) => (
+              {ticket.allergy_warnings.map((row, index) => (
                 <span key={`${row.value}-${index}`} className="me-3 inline-block">
                   <bdi>{row.value}</bdi>
                   {row.severity && <span className="ms-1 opacity-90">({t(`allergy.severity.${row.severity}`, { defaultValue: row.severity })})</span>}
@@ -130,141 +167,117 @@ export function TicketCard({
       )}
 
       <ul className="flex-1 divide-y divide-border">
-        {ticket.lines.map((line) => {
-          const voided = line.status === "voided";
-          const held = !voided && isHeldLine(line);
-          const ready = line.kitchen_status === "ready";
-          const lineBusy = busy.has(line.line_id);
-          const station = stationName?.(line.station_id);
-
-          return (
-            <li key={line.line_id} className={`space-y-2 p-4 ${ready ? "bg-success/5" : ""} ${voided ? "bg-danger/5" : ""} ${held ? "bg-surface-muted" : ""}`}>
-              <div className="flex items-start justify-between gap-3">
-                <p className={`min-w-0 type-section-title ${voided ? "text-fg-muted line-through decoration-2" : held ? "text-fg-secondary" : "text-fg"}`}>
-                  <span className="me-2 inline-block min-w-8 rounded-control bg-surface-muted px-2 text-center font-bold tabular-nums">
-                    <bdi>{quantityText(line.quantity)}</bdi>
-                  </span>
-                  <bdi>{line.name}</bdi>
-                </p>
-                <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
-                  {voided && (
-                    <Badge variant="danger">
-                      <Ban aria-hidden="true" className="size-3.5" />
-                      {t("voided")}
-                    </Badge>
-                  )}
-                  {held && <HeldBadge line={line} now={now} />}
-                  {!voided && ready && (
-                    <Badge variant="success">
-                      <Check aria-hidden="true" className="size-3.5" />
-                      {t("status.ready")}
-                    </Badge>
-                  )}
-                  {line.course !== null && line.course !== "" && <Badge variant="info">{t("course", { course: line.course })}</Badge>}
-                  {station && <Badge variant="neutral">{station}</Badge>}
-                </div>
-              </div>
-
-              {line.modifiers.length > 0 && (
-                <ul className={`space-y-0.5 ps-12 type-body ${voided ? "text-fg-muted line-through" : "text-fg-secondary"}`}>
-                  {line.modifiers.map((modifier, index) => (
-                    <li key={`${modifier}-${index}`}>
-                      <bdi>+ {modifier}</bdi>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {line.notes && (
-                <p className={`ms-12 flex items-start gap-2 rounded-control border border-warning/40 bg-warning/10 p-2 type-body font-semibold text-fg ${voided ? "line-through opacity-60" : ""}`}>
-                  <StickyNote aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
-                  <bdi>{line.notes}</bdi>
-                </p>
-              )}
-
-              {held && line.fire_error && (
-                <p className="ms-12 rounded-control border border-danger/40 bg-danger/10 p-2 type-body-sm font-semibold text-danger">
-                  <bdi>{line.fire_error}</bdi>
-                </p>
-              )}
-
-              {!voided && !held && (
-                <div className="flex flex-wrap gap-2 ps-12">
-                  {line.kitchen_status === "sent" && (
-                    <Button size="lg" disabled={lineBusy} onClick={() => onMark([line], "ready")}>
-                      <Check aria-hidden="true" className="size-5" />
-                      {t("markReady")}
-                    </Button>
-                  )}
-                  <Button size="lg" variant="outline" disabled={lineBusy} onClick={() => onMark([line], "served")}>
-                    <HandPlatter aria-hidden="true" className="size-5" />
-                    {t("markServed")}
-                  </Button>
-                </div>
-              )}
-            </li>
-          );
-        })}
+        {items.map((item) => (
+          <ItemRow key={item.id} item={item} now={now} compact={compact} busy={busy.has(item.id)} can={can} onAction={(action) => command({ kind: "item", item, action })} onMore={() => command({ kind: "item-more", item })} />
+        ))}
       </ul>
 
-      {live.length > 1 && (
-        <footer className="flex flex-wrap gap-2 border-t border-border bg-surface-muted p-3">
-          {cooking.length > 0 && (
-            <Button size="lg" variant="secondary" className="flex-1" disabled={ticketBusy} onClick={() => onMark(cooking, "ready")}>
-              <CheckCheck aria-hidden="true" className="size-5" />
-              {t("allReady", { count: cooking.length })}
-            </Button>
-          )}
-          <Button size="lg" variant="outline" className="flex-1" disabled={ticketBusy} onClick={() => onMark(live, "served")}>
-            <HandPlatter aria-hidden="true" className="size-5" />
-            {t("allServed", { count: live.length })}
-          </Button>
-        </footer>
+      {ticket.held_items > 0 && (
+        <p className="flex items-center gap-2 border-t border-dashed border-border-strong bg-surface-muted px-4 py-2 type-body-sm text-fg-secondary">
+          <Layers aria-hidden="true" className="size-4" />
+          {t("kds.heldItems", { count: ticket.held_items })}
+        </p>
       )}
+
+      <footer className="flex flex-wrap items-center gap-2 border-t border-border bg-surface-muted p-2">
+        {can.prioritize && (
+          <Button size="sm" variant={rush ? "destructive" : "outline"} onClick={() => command({ kind: "priority" })}>
+            <Zap aria-hidden="true" className="size-4" />
+            {t("kds.actions.priority")}
+          </Button>
+        )}
+        {(can.fireCourse || ticket.held_items > 0) && (
+          <Button size="sm" variant="outline" onClick={() => command({ kind: "courses" })}>
+            <Flame aria-hidden="true" className="size-4" />
+            {t("kds.actions.courses")}
+          </Button>
+        )}
+        <div className="ms-auto flex items-center gap-1">
+          {can.prioritize && <IconButton size="sm" variant="ghost" aria-label={t("kds.actions.move")} icon={<ArrowRightLeft />} onClick={() => command({ kind: "move" })} />}
+          {can.reprint && <IconButton size="sm" variant="ghost" aria-label={t("kds.actions.reprint")} icon={<Printer />} onClick={() => command({ kind: "reprint" })} />}
+          <IconButton size="sm" variant="ghost" aria-label={t("kds.actions.history")} icon={<History />} onClick={() => command({ kind: "history" })} />
+        </div>
+      </footer>
     </article>
   );
 }
 
-/*
- * W2 §6: a line held back — not to cook yet.
- * "Fires at 19:30 · 4:12", "Fire by hand",
- * "Coming now", or "Couldn't fire".
- */
-function HeldBadge({ line, now }: { line: Ticket; now: number }) {
+function ItemRow({
+  item,
+  now,
+  compact,
+  busy,
+  can,
+  onAction,
+  onMore,
+}: {
+  item: KdsItem;
+  now: number;
+  compact: boolean;
+  busy: boolean;
+  can: { recallLate: boolean; voidConfirm: boolean; report: boolean };
+  onAction: (action: ItemAction) => void;
+  onMore: () => void;
+}) {
   const { t } = useTranslation("kds/kds");
-  const view = holdView(line, now);
+  const voided = item.status === "voided";
+  const actions = itemActions(item, now, can);
 
-  switch (view.kind) {
-    case "timed":
-      return (
-        <Badge variant="warning">
-          <AlarmClock aria-hidden="true" className="size-3.5" />
-          {t("held.firesAt", { time: new Date(view.at).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" }) })}
-          <bdi dir="ltr" className="tabular-nums">
-            {clock(view.secondsLeft)}
-          </bdi>
-        </Badge>
-      );
-    case "due":
-      return (
-        <Badge variant="info">
-          <Flame aria-hidden="true" className="size-3.5" />
-          {t("held.firing")}
-        </Badge>
-      );
-    case "error":
-      return (
-        <Badge variant="danger">
-          <PauseCircle aria-hidden="true" className="size-3.5" />
-          {t("held.failed")}
-        </Badge>
-      );
-    default:
-      return (
-        <Badge variant="neutral">
-          <PauseCircle aria-hidden="true" className="size-3.5" />
-          {t("held.manual")}
-        </Badge>
-      );
-  }
+  return (
+    <li className={`space-y-2 ${compact ? "p-3" : "p-4"} ${item.status === "ready" ? "bg-success/5" : ""} ${voided || item.status === "void_requested" ? "bg-danger/5" : ""} ${item.status === "bumped" ? "opacity-60" : ""}`}>
+      <div className="flex items-start justify-between gap-3">
+        <p className={`min-w-0 type-section-title ${voided ? "text-fg-muted line-through decoration-2" : "text-fg"}`}>
+          <span className="me-2 inline-block min-w-8 rounded-control bg-surface-muted px-2 text-center font-bold tabular-nums">
+            <bdi>{quantityText(item.quantity)}</bdi>
+          </span>
+          <bdi>{item.name}</bdi>
+        </p>
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
+          <Badge variant={item.status === "ready" ? "success" : item.status === "cooking" ? "info" : item.status === "voided" || item.status === "void_requested" ? "danger" : "neutral"}>{t(`kds.itemStatus.${item.status}`)}</Badge>
+          {item.course !== null && <Badge variant="info">{t("course", { course: item.course })}</Badge>}
+          {item.recall_count > 0 && <Badge variant="warning">{t("kds.recalled", { count: item.recall_count })}</Badge>}
+          {can.report && !voided && <IconButton size="sm" variant="ghost" aria-label={t("kds.actions.more", { name: item.name })} icon={<MoreHorizontal />} onClick={onMore} />}
+        </div>
+      </div>
+
+      {item.modifiers.length > 0 && (
+        <ul className={`space-y-0.5 ps-12 type-body ${voided ? "text-fg-muted line-through" : "text-fg-secondary"}`}>
+          {item.modifiers.map((modifier, index) => (
+            <li key={`${modifier}-${index}`}>
+              <bdi>+ {modifier}</bdi>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {item.notes && (
+        <p className={`ms-12 flex items-start gap-2 rounded-control border border-warning/40 bg-warning/10 p-2 type-body font-semibold text-fg ${voided ? "line-through opacity-60" : ""}`}>
+          <StickyNote aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
+          <bdi>{item.notes}</bdi>
+        </p>
+      )}
+
+      {item.void_reason && (item.status === "void_requested" || voided) && (
+        <p className="ms-12 rounded-control border border-danger/40 bg-danger/10 p-2 type-body-sm font-semibold text-danger">
+          <bdi>{item.void_reason}</bdi>
+        </p>
+      )}
+
+      {actions.length > 0 && (
+        <div className="flex flex-wrap gap-2 ps-12">
+          {actions.map((action) => {
+            const Icon = ACTION_ICON[action];
+            const danger = action === "void-request" || action === "void-confirm";
+
+            return (
+              <Button key={action} size={compact ? "md" : "lg"} variant={danger ? "outline" : action === "recall" || action === "void-reject" ? "ghost" : "primary"} disabled={busy} onClick={() => onAction(action)}>
+                <Icon aria-hidden="true" className="size-5" />
+                {t(`kds.itemActions.${action}`)}
+              </Button>
+            );
+          })}
+        </div>
+      )}
+    </li>
+  );
 }

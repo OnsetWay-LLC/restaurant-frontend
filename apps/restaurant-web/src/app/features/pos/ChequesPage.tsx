@@ -59,6 +59,7 @@ import {
 import {
   CHEQUE_STATUSES,
   CHEQUE_TONE,
+  chequeStatusKey,
   reportRows,
   wholeProblem,
 } from "./pos-logic";
@@ -122,7 +123,7 @@ function ChequeTable({
               <TableCell><bdi>{row.customer_name || row.drawer_name || "—"}</bdi></TableCell>
               <TableCell>{formatDay(row.due_date, language)}</TableCell>
               <TableCell className="tabular-nums">{format(row.amount)}</TableCell>
-              <TableCell><Badge variant={CHEQUE_TONE[row.status] ?? "neutral"}>{t(`cheques.statuses.${row.status}`)}</Badge></TableCell>
+              <TableCell><Badge variant={CHEQUE_TONE[row.status] ?? "neutral"}>{t(`cheques.statuses.${chequeStatusKey(row.status)}`)}</Badge></TableCell>
               {extra === "bucket" && <TableCell>{row.bucket ? <Badge variant={row.bucket === "overdue" ? "danger" : "warning"}>{t(`cheques.buckets.${row.bucket}`)}</Badge> : "—"}</TableCell>}
               {extra === "debt" && <TableCell>{row.debt_status ? t(`cheques.debts.${row.debt_status}`, { defaultValue: "—" }) : "—"}</TableCell>}
             </TableRow>
@@ -189,7 +190,7 @@ function ReportsTab({ branchId }: { branchId: string }) {
   const rows = reportRows(query.data);
   const label = (value: string) => {
     if (!value) return "—";
-    if (group === "status") return t(`cheques.statuses.${value}`, { defaultValue: value });
+    if (group === "status") return t(`cheques.statuses.${chequeStatusKey(value)}`);
 
     return group === "due_date" ? formatDay(value, language) : value;
   };

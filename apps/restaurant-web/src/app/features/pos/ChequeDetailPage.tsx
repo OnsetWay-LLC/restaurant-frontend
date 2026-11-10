@@ -59,6 +59,7 @@ import {
 
 import {
   CHEQUE_TONE,
+  chequeStatusKey,
   chequeActionBody,
   chequeActionProblem,
   chequeActions,
@@ -165,7 +166,7 @@ export function ChequeDetailPage() {
         header={{
           title: cheque ? t("cheques.titleNo", { no: cheque.cheque_no }) : "",
           subtitle: cheque ? <bdi>{cheque.bank_name}</bdi> : undefined,
-          status: cheque ? <Badge variant={CHEQUE_TONE[cheque.status] ?? "neutral"}>{t(`cheques.statuses.${cheque.status}`)}</Badge> : undefined,
+          status: cheque ? <Badge variant={CHEQUE_TONE[cheque.status] ?? "neutral"}>{t(`cheques.statuses.${chequeStatusKey(cheque.status)}`)}</Badge> : undefined,
           actions: actions.length ? (
             <div className="flex flex-wrap gap-2">
               {actions.map((value) => (
@@ -200,9 +201,9 @@ export function ChequeDetailPage() {
                       {(cheque.events ?? []).map((event, index) => (
                         <li key={`${event.created_at}-${index}`} className="rounded-control border border-border p-3">
                           <div className="flex flex-wrap items-center gap-2 type-body-sm text-fg">
-                            {event.from_status && <Badge variant="neutral">{t(`cheques.statuses.${event.from_status}`)}</Badge>}
+                            {event.from_status && <Badge variant="neutral">{t(`cheques.statuses.${chequeStatusKey(event.from_status)}`)}</Badge>}
                             {event.from_status && <span aria-hidden="true" className="rtl:rotate-180">→</span>}
-                            <Badge variant={CHEQUE_TONE[event.to_status] ?? "neutral"}>{t(`cheques.statuses.${event.to_status}`)}</Badge>
+                            <Badge variant={CHEQUE_TONE[event.to_status] ?? "neutral"}>{t(`cheques.statuses.${chequeStatusKey(event.to_status)}`)}</Badge>
                           </div>
                           <p className="mt-1 type-caption text-fg-secondary">
                             {formatDateTime(event.created_at, language)} · <bdi>{staff.nameOf(event.actor_user_id)}</bdi>

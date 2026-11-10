@@ -83,6 +83,14 @@ import {
   BranchSelect,
 } from "./pos-ui";
 
+import {
+  RET,
+} from "./returns-common";
+
+import {
+  ReturnSettingsCard,
+} from "./ReturnSettingsCard";
+
 function BranchSettingsCard({
   branchId,
   data,
@@ -316,8 +324,8 @@ function KitchenAckCard({
  * Per branch: the stock the POS sells from,
  * cheque approval, tips, QR prices (§5.4 +
  * addendum §7), the kitchen's time to confirm
- * a change (W2 §5), and the cash drawer limits
- * (§2.2).
+ * a change (W2 §5), the cash drawer limits
+ * (§2.2) and the return rules (N4 RET).
  */
 export function PosSettingsPage() {
   const { t } = useTranslation("restaurant/pos");
@@ -325,6 +333,7 @@ export function PosSettingsPage() {
   const canSettings = useCan(POS.settingsManage);
   const canViewPolicy = useCan(POS.shiftView);
   const canEditPolicy = useCan(POS.policyManage);
+  const canReturns = useCan(["pos.invoice.view", RET.settingsManage]);
   const settings = useBranchSettings(branchId, canSettings);
   const ack = useAckSettings(branchId, canSettings);
   const policy = useWorkPolicy(branchId, canViewPolicy || canEditPolicy);
@@ -347,6 +356,7 @@ export function PosSettingsPage() {
       />
       {canSettings && block(settings, () => settings.data && !settings.isPlaceholderData && <BranchSettingsCard key={branchId} branchId={branchId} data={settings.data} onDirty={(value) => setDirty((current) => ({ ...current, branch: value }))} />)}
       {canSettings && block(ack, () => ack.data && !ack.isPlaceholderData && <KitchenAckCard key={branchId} branchId={branchId} data={ack.data} onDirty={(value) => setDirty((current) => ({ ...current, ack: value }))} />)}
+      {canReturns && <ReturnSettingsCard key={`ret-${branchId}`} branchId={branchId} onDirty={(value) => setDirty((current) => ({ ...current, returns: value }))} />}
       {(canViewPolicy || canEditPolicy) && block(policy, () => policy.data && !policy.isPlaceholderData && <CashPolicyCard key={branchId} branchId={branchId} data={policy.data} canEdit={canEditPolicy} onDirty={(value) => setDirty((current) => ({ ...current, policy: value }))} />)}
     </section>
   );

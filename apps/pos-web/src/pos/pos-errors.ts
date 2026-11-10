@@ -30,6 +30,17 @@ export function errorMessage(error: unknown): string {
     return i18n.t("pos/pos:offline.needsServer");
   }
 
+  /*
+   * 423 SES_PERIOD_LOCKED names the closed
+   * period ({{name}}).
+   */
+  if (api.code === "SES_PERIOD_LOCKED") {
+    const period = api.data.period;
+    const name = period && typeof period === "object" ? (period as Record<string, unknown>).name : null;
+
+    return i18n.t("errors:server.SES_PERIOD_LOCKED", { name: typeof name === "string" && name.trim() ? name : "—" });
+  }
+
   if (api.code && i18n.exists(`errors:server.${api.code}`)) {
     return i18n.t(`errors:server.${api.code}`);
   }

@@ -26,6 +26,10 @@ import {
 } from "@onsetway/ui";
 
 import {
+  AppLanguageSwitcher,
+} from "../AppLanguageSwitcher";
+
+import {
   ApprovalProvider,
 } from "./ApprovalProvider";
 
@@ -100,6 +104,7 @@ function PosWorkspace({ operator }: { operator: PosOperator }) {
           void signOut();
         }}
       >
+        <AppLanguageSwitcher app="pos" />
         <ThemeSwitcher
           theme={theme}
           onThemeChange={(next) => {

@@ -4,6 +4,7 @@ import {
 } from "react";
 
 import {
+  CalendarClock,
   Car,
   Combine,
   Radio,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 
 import {
+  i18n,
   useTranslation,
 } from "@onsetway/i18n";
 
@@ -19,7 +21,9 @@ import {
   Badge,
   Button,
   ChoiceChip,
+  ConfirmDialog,
   EmptyState,
+  InfoBanner,
   Sheet,
   SheetBody,
   SheetContent,
@@ -46,8 +50,17 @@ import {
 } from "./use-floor";
 
 import {
+  errorCode,
+  errorData,
   showError,
 } from "./pos-errors";
+
+import {
+  holdFromError,
+  holdTime,
+  readHold,
+  type TableHold,
+} from "./table-hold";
 
 import {
   canMerge,
@@ -198,6 +211,8 @@ export function FloorView() {
                 .map((table) => {
                   const selected = merging?.includes(table.id);
                   const tone = tableTone(table);
+                  const hold = table.order ? null : readHold(table.reservation_hold);
+                  const holdAt = hold ? holdTime(hold, i18n.language) : null;
 
                   return (
                     <li key={table.id}>
@@ -222,6 +237,12 @@ export function FloorView() {
                           </span>
                           {table.order && <span className="font-semibold text-fg">#{table.order.daily_no}</span>}
                         </div>
+                        {hold && (
+                          <span className="inline-flex items-center gap-1 rounded-control bg-info/10 px-2 py-0.5 type-caption font-semibold text-info">
+                            <CalendarClock aria-hidden="true" className="size-3.5" />
+                            {holdAt ? t("tableHold.badgeAt", { time: holdAt }) : t("tableHold.badge")}
+                          </span>
+                        )}
                       </button>
                     </li>
                   );
@@ -256,22 +277,58 @@ function TableSheet({ table, members, onClose, onChanged }: { table: FloorTable 
     }
   };
 
-  const open = async () => {
+  const [confirm, setConfirm] = useState<{ hold: TableHold; reservationId?: string } | null>(null);
+  const hold = table ? readHold(table.reservation_hold) : null;
+  const holdAt = hold ? holdTime(hold, i18n.language) : null;
+
+  /*
+   * X1: a reservation soon on this table may
+   * stop the order (confirm / block mode) —
+   * ask, then send again with
+   * acknowledge_table_hold. In warn mode the
+   * order opens with a notice.
+   */
+  const open = async (options: { acknowledge?: boolean; reservationId?: string } = {}) => {
     if (!table) return;
 
     setBusy(true);
 
     try {
-      const order = await createOrder({ terminal_id: pos.terminal.id, order_type: "dine_in", table_id: table.id, guests }, createIdempotencyKey());
+      const order = await createOrder(
+        {
+          terminal_id: pos.terminal.id,
+          order_type: "dine_in",
+          table_id: table.id,
+          guests,
+          ...(options.acknowledge ? { acknowledge_table_hold: true } : {}),
+          ...(options.reservationId ? { reservation_id: options.reservationId } : {}),
+        },
+        createIdempotencyKey(),
+      );
+      const soon = !options.acknowledge && !options.reservationId ? readHold(order.table_hold) : null;
 
+      if (soon) {
+        const at = holdTime(soon, i18n.language);
+
+        toast.warning(at ? t("tableHold.openedAt", { time: at }) : t("tableHold.opened"));
+      }
+
+      setConfirm(null);
       onClose();
       pos.openOrder(order.id);
     } catch (error) {
-      showError(error);
+      if (errorCode(error) === "POS_TABLE_RESERVED" && !options.acknowledge) {
+        setConfirm({ hold: holdFromError(errorData(error)), reservationId: options.reservationId });
+      } else {
+        setConfirm(null);
+        showError(error);
+      }
     } finally {
       setBusy(false);
     }
   };
+
+  const confirmAt = confirm ? holdTime(confirm.hold, i18n.language) : null;
 
   return (
     <Sheet open={table !== null} onOpenChange={(value) => !value && onClose()}>
@@ -280,6 +337,14 @@ function TableSheet({ table, members, onClose, onChanged }: { table: FloorTable 
           <SheetBody className="space-y-5">
             <Badge variant={tableTone(table)}>{t(`tableStatus.${table.status}`)}</Badge>
             {members.length > 0 && <p className="type-body-sm text-fg-secondary">{t("floor.mergedWith", { codes: members.map((row) => row.code).join("، ") })}</p>}
+            {hold && !table.order && (
+              <InfoBanner
+                tone="info"
+                icon={<CalendarClock />}
+                title={holdAt ? t("tableHold.titleAt", { time: holdAt }) : t("tableHold.title")}
+                description={[hold.guestName, hold.guests ? t("tableHold.guests", { count: hold.guests }) : null].filter(Boolean).join(" · ") || t("tableHold.hint")}
+              />
+            )}
             {table.status === "available" && !table.merged_into && (
               <div className="space-y-2">
                 <p className="type-label text-fg">{t("floor.guests")}</p>
@@ -293,6 +358,12 @@ function TableSheet({ table, members, onClose, onChanged }: { table: FloorTable 
                 <Button variant="outline" disabled={busy} onClick={() => void act(() => setTableStatus(table.id, "blocked"))}>
                   {t("floor.block")}
                 </Button>
+                {hold?.reservationId && (
+                  <Button size="lg" variant="secondary" className="rounded-xl" disabled={busy || !pos.canSell} onClick={() => void open({ reservationId: hold.reservationId! })}>
+                    <CalendarClock aria-hidden="true" className="size-4" />
+                    {t("tableHold.seat")}
+                  </Button>
+                )}
                 <Button size="lg" className="rounded-xl" isLoading={busy} disabled={!pos.canSell} onClick={() => void open()}>
                   {t("floor.openOrder")}
                 </Button>
@@ -311,6 +382,16 @@ function TableSheet({ table, members, onClose, onChanged }: { table: FloorTable 
           </SheetFooter>
         </SheetContent>
       )}
+      <ConfirmDialog
+        open={confirm !== null}
+        onOpenChange={(value) => !value && setConfirm(null)}
+        title={t("tableHold.confirmTitle")}
+        description={confirmAt ? t("tableHold.confirmAt", { time: confirmAt }) : t("tableHold.confirm")}
+        cancelLabel={t("common.cancel")}
+        confirmLabel={t("tableHold.confirmButton")}
+        confirmVariant="primary"
+        onConfirm={() => open({ acknowledge: true, reservationId: confirm?.reservationId })}
+      />
     </Sheet>
   );
 }

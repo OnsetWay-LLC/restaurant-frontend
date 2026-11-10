@@ -86,6 +86,20 @@ import {
   usePrintInvoice,
 } from "./use-print-invoice";
 
+import {
+  LoyaltyPaySheet,
+  LoyaltyPayTiles,
+  type LoyaltyPayKind,
+} from "./loyalty/LoyaltyPaySheet";
+
+import {
+  HouseAccountNotice,
+} from "./sales/HouseAccountNotice";
+
+import {
+  BlacklistPayNotice,
+} from "./BlacklistPayNotice";
+
 /*
  * ==========================================
  * PAYMENT (§6.1, addendum §3–§4, CRM §5)
@@ -142,6 +156,7 @@ export function PaymentSheet({ order, ctl, method: initial, shareId, shareAmount
   const [tip, setTip] = useState("");
   const [key, setKey] = useState(createIdempotencyKey);
   const [done, setDone] = useState<PayResult | null>(null);
+  const [loyaltyPay, setLoyaltyPay] = useState<LoyaltyPayKind | null>(null);
 
   const amountMilli = parseAmount(amount);
   const tipMilli = withTip && allowsTip(method) ? parseAmount(tip) : null;
@@ -176,6 +191,10 @@ export function PaymentSheet({ order, ctl, method: initial, shareId, shareAmount
 
     setKey(createIdempotencyKey());
   };
+
+  if (loyaltyPay && !done) {
+    return <LoyaltyPaySheet order={order} ctl={ctl} kind={loyaltyPay} shareId={shareId} shareAmount={shareAmount} onBack={() => setLoyaltyPay(null)} onClose={onClose} />;
+  }
 
   if (done) {
     const paid = done.order.status === "paid";
@@ -268,6 +287,8 @@ export function PaymentSheet({ order, ctl, method: initial, shareId, shareAmount
         })}
       </div>
 
+      <LoyaltyPayTiles disabled={offline} onPick={setLoyaltyPay} />
+
       {needsCustomerFirst && (
         <InfoBanner
           tone="warning"
@@ -279,6 +300,9 @@ export function PaymentSheet({ order, ctl, method: initial, shareId, shareAmount
           }
         />
       )}
+
+      <HouseAccountNotice method={method} offline={offline} hasCustomer={Boolean(order.customer_id)} />
+      <BlacklistPayNotice customerId={order.customer_id} method={method} />
 
       <FormField id="pay-amount" label={method === "cash" ? t("pay.tendered") : t("pay.amount")} description={shareId ? t("pay.shareFixed") : undefined}>
         <Input inputMode="decimal" dir="ltr" readOnly={Boolean(shareId)} value={amount} onChange={(event) => setAmount(event.target.value)} className="h-14 text-2xl font-bold" />

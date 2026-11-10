@@ -8,7 +8,12 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  qrPath,
+} from "@onsetway/menu-renderer";
+
+import {
   getOrderInvoice,
+  getRatingLink,
   reprintInvoice,
 } from "./pos-api";
 
@@ -26,6 +31,7 @@ import {
   invoiceHtml,
   printHtml,
   provisionalReceiptHtml,
+  type ReceiptRating,
 } from "./print";
 
 /*
@@ -60,8 +66,27 @@ export function usePrintInvoice() {
     [t],
   );
 
+  /*
+   * N4 RTG: the rating QR when the order has a
+   * link (quietly left out when it hasn't or
+   * the cashier can't see it).
+   */
+  const ratingFor = useCallback(
+    async (orderId: string): Promise<ReceiptRating | undefined> => {
+      try {
+        const link = await getRatingLink(orderId);
+        const url = link.qr_payload_url || link.url;
+
+        return url && !link.expired && !link.used ? { url, label: t("rating.receipt"), qr: qrPath(url) } : undefined;
+      } catch {
+        return undefined;
+      }
+    },
+    [t],
+  );
+
   const render = useCallback(
-    (invoice: Invoice, stamp?: string) => {
+    (invoice: Invoice, stamp?: string, rating?: ReceiptRating) => {
       const language = i18n.language;
 
       printHtml(
@@ -71,6 +96,7 @@ export function usePrintInvoice() {
           language,
           i18n.dir(language) === "rtl" ? "rtl" : "ltr",
           stamp ? t("invoice.copy", { stamp }) : undefined,
+          rating,
         ),
       );
     },
@@ -90,26 +116,28 @@ export function usePrintInvoice() {
   const print = useCallback(
     async (orderId: string) => {
       try {
-        render(await getOrderInvoice(orderId));
+        const [invoice, rating] = await Promise.all([getOrderInvoice(orderId), ratingFor(orderId)]);
+
+        render(invoice, undefined, rating);
       } catch (error) {
         showError(error);
       }
     },
-    [render],
+    [render, ratingFor],
   );
 
   const reprint = useCallback(
     async (orderId: string, terminalId: string) => {
       try {
         const invoice = await getOrderInvoice(orderId);
-        const copy = await reprintInvoice(invoice.id, terminalId);
+        const [copy, rating] = await Promise.all([reprintInvoice(invoice.id, terminalId), ratingFor(orderId)]);
 
-        render(copy.invoice, String(copy.copy_no));
+        render(copy.invoice, String(copy.copy_no), rating);
       } catch (error) {
         showError(error);
       }
     },
-    [render],
+    [render, ratingFor],
   );
 
   return { print, reprint, printProvisional };

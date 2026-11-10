@@ -86,6 +86,10 @@ import type {
 } from "./pos-types";
 
 import {
+  DrawerReturnsCard,
+} from "./DrawerReturnsCard";
+
+import {
   Fact,
   ReasonSheet,
 } from "./pos-ui";
@@ -191,6 +195,7 @@ export function CashSessionDetailPage() {
                     <Fact label={t("sessions.closedAt")} value={session.closed_at ? formatDateTime(session.closed_at, language) : "—"} />
                   </dl>
                 </Card>
+                <DrawerReturnsCard cashSessionId={session.id} />
               </div>
             ),
           },

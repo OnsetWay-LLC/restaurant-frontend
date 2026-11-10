@@ -4,13 +4,20 @@ import {
 } from "react";
 
 import {
+  Gauge,
   History,
   LayoutGrid,
   Maximize,
   Minimize,
+  Printer,
+  Settings2,
   Volume2,
   VolumeX,
 } from "lucide-react";
+
+import {
+  AccessScopeProvider,
+} from "@onsetway/access-control";
 
 import {
   i18n,
@@ -44,8 +51,11 @@ import {
   save,
   type Branch,
   type Station,
-  type StatusFilter,
 } from "./kds-api";
+
+import type {
+  BoardFilter,
+} from "./kds-tickets";
 
 import {
   KitchenArchive,
@@ -55,14 +65,26 @@ import {
   KitchenBoard,
 } from "./KitchenBoard";
 
+import {
+  KitchenOverview,
+} from "./KitchenOverview";
+
+import {
+  KitchenPrinting,
+} from "./KitchenPrinting";
+
+import {
+  KitchenSettings,
+} from "./KitchenSettings";
+
 const ALL_STATIONS = "__all__";
 
-const FILTERS: StatusFilter[] = ["active", "sent", "ready"];
+const FILTERS: BoardFilter[] = ["active", "sent", "ready"];
 
-function readFilter(): StatusFilter {
+function readFilter(): BoardFilter {
   const saved = readSaved(FILTER_KEY);
 
-  return (FILTERS as string[]).includes(saved) ? (saved as StatusFilter) : "active";
+  return (FILTERS as string[]).includes(saved) ? (saved as BoardFilter) : "active";
 }
 
 /*
@@ -75,14 +97,18 @@ function readFilter(): StatusFilter {
  * archive. Sound needs one tap on the screen
  * before the browser lets it play.
  */
+type View = "live" | "overview" | "printing" | "settings" | "archive";
+
+const VIEWS: View[] = ["live", "overview", "printing", "settings", "archive"];
+
 export function KitchenScreen() {
   const { t } = useTranslation("kds/kds");
   const [branches, setBranches] = useState<Branch[] | null>(null);
   const [branchId, setBranchId] = useState(() => readSaved(BRANCH_KEY));
   const [stationState, setStationState] = useState<{ branchId: string; rows: Station[] } | null>(null);
   const [stationId, setStationId] = useState(() => readSaved(STATION_KEY));
-  const [filter, setFilter] = useState<StatusFilter>(readFilter);
-  const [view, setView] = useState<"live" | "archive">("live");
+  const [filter, setFilter] = useState<BoardFilter>(readFilter);
+  const [view, setView] = useState<View>("live");
   const [sound, setSound] = useState(false);
   const [fullscreen, setFullscreen] = useState(() => typeof document !== "undefined" && Boolean(document.fullscreenElement));
   const [failure, setFailure] = useState<string | null>(null);
@@ -176,95 +202,106 @@ export function KitchenScreen() {
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-4 px-3 py-4 sm:px-5">
-      <div className="flex flex-wrap items-center gap-3">
-        {branches.length > 1 && (
+    <AccessScopeProvider scope={{ type: "branch", branchId }}>
+      <div className="flex flex-1 flex-col gap-4 px-3 py-4 sm:px-5">
+        <div className="flex flex-wrap items-center gap-3">
+          {branches.length > 1 && (
+            <div className="w-56">
+              <Select
+                aria-label={t("branch")}
+                dir={dir}
+                value={branchId}
+                onValueChange={(next) => {
+                  setBranchId(next);
+                  setStationId("");
+                  save(STATION_KEY, "");
+                }}
+                options={branches.map((row) => ({ value: row.id, label: row.name }))}
+              />
+            </div>
+          )}
           <div className="w-56">
             <Select
-              aria-label={t("branch")}
+              aria-label={t("station")}
               dir={dir}
-              value={branchId}
+              disabled={!stations}
+              value={activeStation || ALL_STATIONS}
               onValueChange={(next) => {
-                setBranchId(next);
-                setStationId("");
-                save(STATION_KEY, "");
+                const value = next === ALL_STATIONS ? "" : next;
+
+                setStationId(value);
+                save(STATION_KEY, value);
               }}
-              options={branches.map((row) => ({ value: row.id, label: row.name }))}
+              options={[{ value: ALL_STATIONS, label: t("allStations") }, ...(stations ?? []).map((row) => ({ value: row.id, label: row.name }))]}
             />
           </div>
-        )}
-        <div className="w-56">
-          <Select
-            aria-label={t("station")}
-            dir={dir}
-            disabled={!stations}
-            value={activeStation || ALL_STATIONS}
-            onValueChange={(next) => {
-              const value = next === ALL_STATIONS ? "" : next;
 
-              setStationId(value);
-              save(STATION_KEY, value);
-            }}
-            options={[{ value: ALL_STATIONS, label: t("allStations") }, ...(stations ?? []).map((row) => ({ value: row.id, label: row.name }))]}
-          />
-        </div>
-
-        <SegmentedControl
-          aria-label={t("view")}
-          dir={dir}
-          tone="primary"
-          value={view}
-          onValueChange={(next) => setView(next === "archive" ? "archive" : "live")}
-          options={[
-            { value: "live", label: t("views.live"), icon: <LayoutGrid /> },
-            { value: "archive", label: t("views.archive"), icon: <History /> },
-          ]}
-        />
-
-        {view === "live" && (
           <SegmentedControl
-            aria-label={t("filter")}
+            aria-label={t("view")}
             dir={dir}
-            value={filter}
-            onValueChange={(next) => {
-              const value = (FILTERS as string[]).includes(next) ? (next as StatusFilter) : "active";
-
-              setFilter(value);
-              save(FILTER_KEY, value);
-            }}
-            options={FILTERS.map((value) => ({ value, label: t(`filters.${value}`) }))}
+            tone="primary"
+            value={view}
+            onValueChange={(next) => setView((VIEWS as string[]).includes(next) ? (next as View) : "live")}
+            options={[
+              { value: "live", label: t("views.live"), icon: <LayoutGrid /> },
+              { value: "overview", label: t("kds.views.overview"), icon: <Gauge /> },
+              { value: "printing", label: t("kds.views.printing"), icon: <Printer /> },
+              { value: "settings", label: t("kds.views.settings"), icon: <Settings2 /> },
+              { value: "archive", label: t("views.archive"), icon: <History /> },
+            ]}
           />
+
+          {view === "live" && (
+            <SegmentedControl
+              aria-label={t("filter")}
+              dir={dir}
+              value={filter}
+              onValueChange={(next) => {
+                const value = (FILTERS as string[]).includes(next) ? (next as BoardFilter) : "active";
+
+                setFilter(value);
+                save(FILTER_KEY, value);
+              }}
+              options={FILTERS.map((value) => ({ value, label: t(`filters.${value}`) }))}
+            />
+          )}
+
+          <div className="ms-auto flex flex-wrap items-center gap-2">
+            <Button
+              variant={sound ? "outline" : "primary"}
+              onClick={() => {
+                setSound(unlockChime());
+                playChime();
+              }}
+            >
+              {sound ? <Volume2 aria-hidden="true" className="size-4" /> : <VolumeX aria-hidden="true" className="size-4" />}
+              {sound ? t("soundOn") : t("turnOnSound")}
+            </Button>
+            <Button variant="outline" onClick={toggleFullscreen}>
+              {fullscreen ? <Minimize aria-hidden="true" className="size-4" /> : <Maximize aria-hidden="true" className="size-4" />}
+              {fullscreen ? t("exitFullscreen") : t("fullscreen")}
+            </Button>
+          </div>
+        </div>
+
+        {!sound && view === "live" && <InfoBanner tone="warning" icon={<VolumeX />} title={t("soundHint")} />}
+
+        {stations === null ? (
+          <div className="flex flex-1 items-center justify-center py-16">
+            <Spinner label={t("loading")} />
+          </div>
+        ) : view === "live" ? (
+          <KitchenBoard query={{ branchId, stationId: activeStation }} filter={filter} stations={stations} sound={sound} />
+        ) : view === "overview" ? (
+          <KitchenOverview branchId={branchId} />
+        ) : view === "printing" ? (
+          <KitchenPrinting branchId={branchId} />
+        ) : view === "settings" ? (
+          <KitchenSettings branchId={branchId} />
+        ) : (
+          <KitchenArchive branchId={branchId} stationId={activeStation} stations={stations} />
         )}
-
-        <div className="ms-auto flex flex-wrap items-center gap-2">
-          <Button
-            variant={sound ? "outline" : "primary"}
-            onClick={() => {
-              setSound(unlockChime());
-              playChime();
-            }}
-          >
-            {sound ? <Volume2 aria-hidden="true" className="size-4" /> : <VolumeX aria-hidden="true" className="size-4" />}
-            {sound ? t("soundOn") : t("turnOnSound")}
-          </Button>
-          <Button variant="outline" onClick={toggleFullscreen}>
-            {fullscreen ? <Minimize aria-hidden="true" className="size-4" /> : <Maximize aria-hidden="true" className="size-4" />}
-            {fullscreen ? t("exitFullscreen") : t("fullscreen")}
-          </Button>
-        </div>
       </div>
-
-      {!sound && view === "live" && <InfoBanner tone="warning" icon={<VolumeX />} title={t("soundHint")} />}
-
-      {stations === null ? (
-        <div className="flex flex-1 items-center justify-center py-16">
-          <Spinner label={t("loading")} />
-        </div>
-      ) : view === "live" ? (
-        <KitchenBoard query={{ branchId, stationId: activeStation, status: filter }} stations={stations} sound={sound} />
-      ) : (
-        <KitchenArchive branchId={branchId} stationId={activeStation} stations={stations} />
-      )}
-    </div>
+    </AccessScopeProvider>
   );
 }

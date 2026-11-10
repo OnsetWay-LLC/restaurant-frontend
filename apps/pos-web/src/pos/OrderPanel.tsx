@@ -99,6 +99,14 @@ import {
 } from "./use-print-invoice";
 
 import {
+  OrderPromotions,
+} from "./promotions/OrderPromotions";
+
+import {
+  LoyaltyChip,
+} from "./loyalty/LoyaltyChip";
+
+import {
   toast,
 } from "@onsetway/ui";
 
@@ -210,6 +218,7 @@ export function OrderPanel({ ctl, images, undoLeftMs, onUndo, customerName }: { 
               <UserRound aria-hidden="true" className="size-3.5" />
               {customerName ?? t("panel.addCustomer")}
             </button>
+            <LoyaltyChip customerId={order.customer_id} />
             {order.guests ? (
               <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-surface-muted px-3 type-caption text-fg">
                 <Users aria-hidden="true" className="size-3.5" />
@@ -322,6 +331,8 @@ export function OrderPanel({ ctl, images, undoLeftMs, onUndo, customerName }: { 
             {order.notes ? order.notes : t("panel.addNote")}
           </Button>
         )}
+
+        {order && <OrderPromotions order={order} editable={editable && !frozen} currency={currency} />}
       </div>
 
       {/* Summary + pay */}

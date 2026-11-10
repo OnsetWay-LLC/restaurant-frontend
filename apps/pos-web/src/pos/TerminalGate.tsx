@@ -32,6 +32,10 @@ import {
 } from "@onsetway/brand";
 
 import {
+  AppLanguageSwitcher,
+} from "../AppLanguageSwitcher";
+
+import {
   i18n,
   useTranslation,
 } from "@onsetway/i18n";
@@ -229,7 +233,10 @@ function AccountAccess({ children }: { children: ReactNode }) {
  */
 function GateCard({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-app-bg px-4 py-8">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center gap-6 bg-app-bg px-4 py-8">
+      <div className="absolute end-4 top-4">
+        <AppLanguageSwitcher app="pos" />
+      </div>
       <OnsetwayBrand size="3.5rem" />
       <div className="w-full max-w-md rounded-card border border-border bg-surface p-6 shadow-sm">{children}</div>
     </div>
@@ -483,7 +490,10 @@ function PinScreen({ terminal, deviceToken, notice, onAccount }: { terminal: Ter
   const disabled = busy || locked;
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-app-bg px-4 py-8">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center gap-6 bg-app-bg px-4 py-8">
+      <div className="absolute end-4 top-4">
+        <AppLanguageSwitcher app="pos" />
+      </div>
       <OnsetwayBrand size="3.5rem" />
 
       <div className="w-full max-w-sm space-y-5">

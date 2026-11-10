@@ -39,6 +39,8 @@ export type OrderSheet =
   | { kind: "payments" }
   | { kind: "trail" }
   | { kind: "refund" }
+  /* N4 RTG */
+  | { kind: "rating" }
   | { kind: "more" }
   /* W2 */
   | { kind: "modifiers"; lineId: string }

@@ -10,6 +10,7 @@ import {
   BadgePercent,
   CheckCircle2,
   Copy,
+  CreditCard,
   Gift,
   History,
   Layers,
@@ -21,6 +22,7 @@ import {
   RotateCcw,
   Search,
   Split,
+  Star,
   UserRound,
   Wallet,
 } from "lucide-react";
@@ -124,6 +126,14 @@ import {
 } from "./SheetFrame";
 
 import {
+  RatingSheet,
+} from "./RatingSheet";
+
+import {
+  readCustomerWarning,
+} from "./table-hold";
+
+import {
   CopySheet,
   CoursesSheet,
   HoldSheet,
@@ -147,6 +157,10 @@ import {
 import {
   usePrintInvoice,
 } from "./use-print-invoice";
+
+import {
+  GiftCardDesk,
+} from "./loyalty/GiftCardDesk";
 
 /*
  * ==========================================
@@ -201,6 +215,8 @@ export function OrderSheets({ sheet, ctl, onRefresh }: { sheet: OrderSheet | nul
       return <CoursesSheet order={order} ctl={ctl} onClose={close} />;
     case "copy":
       return <CopySheet order={order} ctl={ctl} onClose={close} />;
+    case "rating":
+      return <RatingSheet order={order} onClose={close} />;
     case "refund":
       return (
         <RefundSheet
@@ -226,6 +242,9 @@ function MoreSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: OrderCont
   const hasLines = activeLines(order).length > 0;
   const go = (sheet: OrderSheet, server = true) => (server && needsServer() ? undefined : ctl.open(sheet));
   const icon = (node: ReactNode) => <span className="text-brand-primary">{node}</span>;
+  const [giftDesk, setGiftDesk] = useState(false);
+
+  if (giftDesk) return <GiftCardDesk currency={order.currency_code} onClose={onClose} />;
 
   return (
     <SheetFrame title={t("more.title")} onClose={onClose}>
@@ -252,6 +271,8 @@ function MoreSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: OrderCont
           </>
         )}
         {isRefundable(order.status) && <ActionTile icon={icon(<RotateCcw className="size-6" />)} label={t("more.refund")} onClick={() => go({ kind: "refund" })} />}
+        {order.invoice_id && <ActionTile icon={icon(<Star className="size-6" />)} label={t("rating.action")} onClick={() => go({ kind: "rating" })} />}
+        <ActionTile icon={icon(<CreditCard className="size-6" />)} label={t("giftDesk.title")} onClick={() => !needsServer() && setGiftDesk(true)} />
       </div>
     </SheetFrame>
   );
@@ -492,12 +513,18 @@ function CustomerSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: Order
     if (needsServer()) return;
 
     void ctl.run("customer", () => updateOrder(order.id, { customer_id: customer.id }), {
-      onResult: () => {
+      onResult: (result) => {
         queryClient.setQueryData(["pos", "customers", "one", customer.id], customer);
         remember([customer]);
 
-        if (customer.isBlacklisted) {
-          toast.warning(t("customer.blacklistedToast", { name: customer.name }));
+        /*
+         * X1 §3: in warn mode the server attaches
+         * the blocked customer and says so.
+         */
+        const warning = readCustomerWarning(result.customer_warning);
+
+        if (customer.isBlacklisted || warning) {
+          toast.warning(t("customer.blacklistedToast", { name: customer.name }), warning?.message ? { description: warning.message } : undefined);
         }
       },
     });

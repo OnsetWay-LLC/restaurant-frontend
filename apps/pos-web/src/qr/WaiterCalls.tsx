@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -35,13 +36,18 @@ import {
 
 import {
   convertDraft,
+  linesText,
   listBranches,
   listDrafts,
   listRequests,
+  listServiceCalls,
   minutesSince,
   rejectDraft,
   requestStep,
+  ringCounts,
+  ringDue,
   ringing,
+  serviceStep,
   type Branch,
   type QrDraft,
   type WaiterRequest,
@@ -50,6 +56,16 @@ import {
 const POLL_MS = 3000;
 const RING_MS = 4000;
 const BRANCH_KEY = "onsetway:pos:qr-branch";
+
+/*
+ * Calls from the service list (C1 §8) when the
+ * server has it, else the QR requests.
+ */
+async function loadCalls(branch: string): Promise<{ rows: WaiterRequest[]; service: boolean }> {
+  const calls = await listServiceCalls(branch);
+
+  return calls ? { rows: calls, service: true } : { rows: await listRequests(branch), service: false };
+}
 
 function readBranch(): string {
   try {
@@ -68,6 +84,9 @@ function readBranch(): string {
  * every few seconds. While a call is waiting
  * nobody has taken, the screen chimes again and
  * again; "on my way" stops it, "done" clears it.
+ * C1 §8: with the service-call list, each call
+ * shows what was asked for, and the chime
+ * follows the server's ring counter.
  */
 export function WaiterCalls() {
   const { t } = useTranslation("pos/qr");
@@ -80,6 +99,9 @@ export function WaiterCalls() {
   const [busy, setBusy] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState<{ id: string; reason: string } | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [serviceMode, setServiceMode] = useState(false);
+  const counts = useRef<Map<string, number>>(new Map());
+  const language = i18n.resolvedLanguage ?? "ar";
 
   useEffect(() => {
     listBranches()
@@ -101,12 +123,15 @@ export function WaiterCalls() {
 
     let stop = false;
 
+    counts.current = new Map();
+
     const load = () =>
-      Promise.all([listRequests(branchId), listDrafts(branchId)])
-        .then(([nextRequests, nextDrafts]) => {
+      Promise.all([loadCalls(branchId), listDrafts(branchId)])
+        .then(([nextCalls, nextDrafts]) => {
           if (stop) return;
 
-          setRequests(nextRequests);
+          setServiceMode(nextCalls.service);
+          setRequests(nextCalls.rows);
           setDrafts(nextDrafts);
           setFailure(null);
           setNow(Date.now());
@@ -128,23 +153,35 @@ export function WaiterCalls() {
    */
   const waiting = ringing(requests);
 
+  /*
+   * Service calls: a chime for each new call
+   * or each raise of its ring counter.
+   */
   useEffect(() => {
-    if (!sound || !waiting) return;
+    if (!serviceMode) return;
+
+    if (sound && ringDue(counts.current, requests)) playChime();
+    counts.current = ringCounts(requests);
+  }, [serviceMode, sound, requests]);
+
+  useEffect(() => {
+    if (serviceMode || !sound || !waiting) return;
 
     playChime();
     const timer = window.setInterval(playChime, RING_MS);
 
     return () => window.clearInterval(timer);
-  }, [sound, waiting]);
+  }, [serviceMode, sound, waiting]);
 
   const act = async (key: string, run: () => Promise<unknown>) => {
     setBusy(key);
 
     try {
       await run();
-      const [nextRequests, nextDrafts] = await Promise.all([listRequests(branchId), listDrafts(branchId)]);
+      const [nextCalls, nextDrafts] = await Promise.all([loadCalls(branchId), listDrafts(branchId)]);
 
-      setRequests(nextRequests);
+      setServiceMode(nextCalls.service);
+      setRequests(nextCalls.rows);
       setDrafts(nextDrafts);
     } catch (error) {
       const code = toApiError(error).code;
@@ -211,20 +248,21 @@ export function WaiterCalls() {
                     </div>
                     <Badge variant={late ? "danger" : row.status === "pending" ? "warning" : "info"}>{t(`status.${row.status}`)}</Badge>
                   </div>
-                  <p className="type-body font-semibold text-fg">{t(`types.${row.sub_type ?? row.type}`)}</p>
+                  <p className="type-body font-semibold text-fg">{row.lines?.length ? linesText(row.lines, language, language === "ar" ? "، " : ", ") : t(`types.${row.sub_type ?? row.type}`)}</p>
                   {row.note && <p className="rounded-control bg-surface-muted p-2 type-body-sm text-fg">“{row.note}”</p>}
                   <p className="type-caption text-fg-secondary">
                     {t("since", { count: minutesSince(row.created_at, now) })}
                     {row.press_count > 1 && ` · ${t("pressed", { count: row.press_count })}`}
                   </p>
+                  {(row.answered_by || row.assigned_name) && <p className="type-caption text-fg-secondary">{row.answered_by ? t("answeredBy", { name: row.answered_by }) : t("assignedTo", { name: row.assigned_name })}</p>}
                   <div className="flex gap-2">
                     {row.status === "pending" && (
-                      <Button size="sm" disabled={busy === row.id} onClick={() => void act(row.id, () => requestStep(row.id, "acknowledge"))}>
+                      <Button size="sm" disabled={busy === row.id} onClick={() => void act(row.id, () => (serviceMode ? serviceStep(row.id, "acknowledge") : requestStep(row.id, "acknowledge")))}>
                         <Footprints aria-hidden="true" className="size-4" />
                         {t("onMyWay")}
                       </Button>
                     )}
-                    <Button size="sm" variant="outline" disabled={busy === row.id} onClick={() => void act(row.id, () => requestStep(row.id, "resolve"))}>
+                    <Button size="sm" variant="outline" disabled={busy === row.id} onClick={() => void act(row.id, () => (serviceMode ? serviceStep(row.id, "resolve") : requestStep(row.id, "resolve")))}>
                       {t("done")}
                     </Button>
                   </div>
@@ -250,7 +288,8 @@ export function WaiterCalls() {
                 <ul className="space-y-1 type-body-sm text-fg">
                   {draft.items.map((item) => (
                     <li key={item.id}>
-                      <bdi>{`${Number(item.quantity)} × ${item.item_name ?? item.item_id}`}</bdi>
+                      <bdi>{`${Number(item.quantity)} × ${item.item_names?.[language] || item.item_name || "—"}`}</bdi>
+                      {(item.modifiers ?? []).some((modifier) => modifier.option_name) && <span className="text-fg-secondary"> ({(item.modifiers ?? []).map((modifier) => modifier.option_name).filter(Boolean).join("، ")})</span>}
                       {item.notes && <span className="text-fg-secondary"> — {item.notes}</span>}
                     </li>
                   ))}

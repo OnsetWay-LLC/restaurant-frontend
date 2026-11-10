@@ -292,6 +292,13 @@ export const CHEQUE_STATUSES = Object.keys(CHEQUE_FLOW) as ChequeStatus[];
 
 export const chequeActions = (status: ChequeStatus): ChequeAction[] => CHEQUE_FLOW[status] ?? [];
 
+/*
+ * Cheque statuses grew (Batch 10 BREAKING): a
+ * status this screen doesn't know yet shows as
+ * "other", never as its raw code.
+ */
+export const chequeStatusKey = (status: string | null | undefined): string => (status && status in CHEQUE_FLOW ? status : "other");
+
 export function chequeNeeds(action: ChequeAction): "replacement" | "note" | null {
   if (action === "replace") return "replacement";
 

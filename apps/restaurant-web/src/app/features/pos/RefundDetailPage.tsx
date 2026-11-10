@@ -49,6 +49,10 @@ import {
   Fact,
 } from "./pos-ui";
 
+import {
+  RefundEffectsCard,
+} from "./RefundEffectsCard";
+
 /*
  * ==========================================
  * REFUND — /pos/refunds/:id (POS §7)
@@ -140,6 +144,7 @@ export function RefundDetailPage() {
               ) : (
                 <p className="type-body-sm text-fg-secondary">{t("refunds.byAmount")}</p>
               )}
+              <RefundEffectsCard refundId={refund.id} />
             </div>
           ),
         },

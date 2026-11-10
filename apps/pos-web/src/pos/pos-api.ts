@@ -44,6 +44,12 @@ import type {
 } from "./pos-types";
 
 import {
+  returnableFrom,
+  type RefundTo,
+  type ReturnDisposition,
+} from "./returns";
+
+import {
   isNetworkFailure,
   markNetworkDown,
   markNetworkUp,
@@ -258,11 +264,27 @@ export interface NewOrder {
   table_id?: string;
   guests?: number;
   customer_id?: string;
+
+  /*
+   * X1: confirm a reservation coming up on the
+   * table (after POS_TABLE_RESERVED), or seat
+   * that reservation (needs table_id).
+   */
+  acknowledge_table_hold?: boolean;
+  reservation_id?: string;
 }
 
-export const createOrder = (body: NewOrder, key: string) => send<OrderDetail>("post", "/pos/orders", { ...body, client_generated_id: key }, { key });
+/*
+ * X1: the answer may carry `table_hold` (a
+ * reservation soon on this table) and
+ * `customer_warning` (blocked customer, warn
+ * mode).
+ */
+export type OrderWithWarnings = OrderDetail & { table_hold?: unknown; customer_warning?: unknown };
 
-export const updateOrder = (orderId: string, body: { customer_id?: string; guests?: number; notes?: string }) => send<OrderDetail>("patch", `/pos/orders/${orderId}`, body);
+export const createOrder = (body: NewOrder, key: string) => send<OrderWithWarnings>("post", "/pos/orders", { ...body, client_generated_id: key }, { key });
+
+export const updateOrder = (orderId: string, body: { customer_id?: string; guests?: number; notes?: string }) => send<OrderWithWarnings>("patch", `/pos/orders/${orderId}`, body);
 
 export interface NewLine {
   item_id: string;
@@ -404,6 +426,58 @@ export const refundOrder = (orderId: string, body: NewRefund, key: string, appro
   send<Refund>("post", `/pos/orders/${orderId}/refunds`, { ...body, client_generated_id: key, ...(approval ? { approver_pin: approval.approver_pin } : {}) }, { key });
 
 export const listRefunds = (orderId: string) => get<{ items: Refund[]; refunded_total: string }>(`/pos/orders/${orderId}/refunds`);
+
+/*
+ * N4 RET: returns — what can still go back,
+ * then the return itself (money out of the
+ * drawer, stock back or booked as waste).
+ */
+export const getReturnable = async (orderId: string) => returnableFrom(await get<unknown>(`/pos/orders/${orderId}/returnable`));
+
+export interface NewReturn {
+  terminal_id: string;
+  refund_to: RefundTo;
+  lines?: { line_id: string; quantity: number; disposition?: ReturnDisposition }[];
+  amount?: number;
+  default_disposition?: ReturnDisposition;
+  reason_code: string;
+  reason?: string;
+  reference?: string;
+}
+
+export const returnOrder = (orderId: string, body: NewReturn, key: string, approval?: Approval) =>
+  send<Refund & { return_effects?: unknown; refund_method?: string }>("post", `/pos/orders/${orderId}/returns`, { ...body, client_generated_id: key, ...(approval ? { approver_pin: approval.approver_pin } : {}) }, { key });
+
+/*
+ * N4 RTG §2.2: the order's rating link (made
+ * by the server within a minute of payment).
+ */
+export interface RatingLink {
+  order_id: string;
+  token: string;
+  url: string;
+  qr_payload_url: string;
+  expires_at: string | null;
+  expired: boolean;
+  used: boolean;
+}
+
+export const getRatingLink = (orderId: string) => get<RatingLink>(`/ratings/orders/${orderId}/link`);
+
+export const createRatingLink = (orderId: string, renew = false) => send<RatingLink>("post", "/ratings/links", { order_id: orderId, ...(renew ? { renew: true } : {}) }, { idempotent: true });
+
+export interface StaffRating {
+  order_id: string;
+  overall: number;
+  food?: number;
+  service?: number;
+  ambiance?: number;
+  waiter?: number;
+  comment?: string;
+  customer_id?: string;
+}
+
+export const recordRating = (body: StaffRating, key: string) => send<{ rating_id?: string; id?: string }>("post", "/ratings", body, { key });
 
 /*
  * ------------------------------------------

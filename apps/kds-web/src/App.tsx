@@ -26,6 +26,10 @@ import {
 } from "@onsetway/ui";
 
 import {
+  AppLanguageSwitcher,
+} from "./AppLanguageSwitcher";
+
+import {
   KitchenScreen,
 } from "./kds/KitchenScreen";
 
@@ -98,6 +102,7 @@ export default function App() {
           void signOut();
         }}
       >
+        <AppLanguageSwitcher app="kds" />
         <ThemeSwitcher
           theme={theme}
           onThemeChange={(next) => {

@@ -10,21 +10,24 @@ import {
   ackParams,
   acksFrom,
   listAcks,
-  listTickets,
-  ticketParams,
-  ticketsFrom,
   type AckSnapshot,
-  type Ticket,
-  type TicketQuery,
 } from "./kds-api";
+
+import {
+  kdsParams,
+  listKdsTickets,
+  snapshotFrom,
+  type KdsQuery,
+  type TicketSnapshot,
+} from "./kds-tickets";
 
 /*
  * ==========================================
- * LIVE KITCHEN FEED (POS contract §9)
+ * LIVE KITCHEN FEED (K1 + POS contract §9)
  * ==========================================
  *
- * `GET /pos/stream/kitchen` sends a full
- * snapshot (same JSON as GET tickets) when
+ * The kitchen streams send a full snapshot
+ * (same JSON as the matching GET) when
  * anything changes. The browser EventSource
  * can't carry the Bearer token, so this reads
  * the stream with fetch + ReadableStream.
@@ -236,20 +239,25 @@ function watchFeed<T>(options: {
   };
 }
 
-export function watchKitchen(options: {
-  query: TicketQuery;
-  onSnapshot: (rows: Ticket[]) => void;
+/*
+ * K1: `GET /kds/stream` sends the event `kds`
+ * (same JSON as GET /kds/tickets) only when the
+ * tickets change.
+ */
+export function watchKds(options: {
+  query: KdsQuery;
+  onSnapshot: (snapshot: TicketSnapshot) => void;
   onMode: (mode: FeedMode) => void;
   onError: (error: unknown | null) => void;
 }): KitchenFeed {
   const { query, ...rest } = options;
 
-  return watchFeed<Ticket[]>({
-    path: "/pos/stream/kitchen",
-    params: ticketParams(query),
-    events: ["kitchen"],
-    parse: ticketsFrom,
-    poll: () => listTickets(query),
+  return watchFeed<TicketSnapshot>({
+    path: "/kds/stream",
+    params: kdsParams(query),
+    events: ["kds"],
+    parse: (data) => snapshotFrom(data),
+    poll: () => listKdsTickets(query),
     ...rest,
   });
 }

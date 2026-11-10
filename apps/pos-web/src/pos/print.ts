@@ -70,7 +70,27 @@ export interface InvoiceLabels {
  * and the invoice totals as the server sent
  * them. `stamp` = "COPY n" on a reprint.
  */
-export function invoiceHtml(invoice: Invoice, labels: InvoiceLabels, language: string, dir: "rtl" | "ltr", stamp?: string): string {
+/*
+ * N4 RTG: "rate your visit" QR under the
+ * receipt (the link's qr_payload_url, also as
+ * text for those who can't scan).
+ */
+export interface ReceiptRating {
+  url: string;
+  label: string;
+  qr: { size: number; path: string };
+}
+
+function ratingBlock(rating: ReceiptRating | undefined): string {
+  if (!rating) return "";
+
+  const quiet = 2;
+  const box = rating.qr.size + quiet * 2;
+
+  return `<div class="rate"><div>${escape(rating.label)}</div><svg viewBox="${-quiet} ${-quiet} ${box} ${box}" width="120" height="120" shape-rendering="crispEdges"><rect x="${-quiet}" y="${-quiet}" width="${box}" height="${box}" fill="#fff"/><path d="${escape(rating.qr.path)}" fill="#000"/></svg><div class="url">${escape(rating.url)}</div></div>`;
+}
+
+export function invoiceHtml(invoice: Invoice, labels: InvoiceLabels, language: string, dir: "rtl" | "ltr", stamp?: string, rating?: ReceiptRating): string {
   const money = (value: string | null | undefined) => escape(formatMoney(value ?? null, invoice.currency_code, language));
   const lines = invoice.snapshot.lines
     .filter((line) => line.status === "active")
@@ -97,6 +117,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 0;vertical-align:top}
 hr{border:0;border-top:1px dashed #000;margin:6px 0}
 .strong td{font-weight:700;font-size:14px}
 .thanks{text-align:center;margin-top:10px}
+.rate{text-align:center;margin-top:10px}.rate .url{font-size:9px;word-break:break-all;direction:ltr}
 @page{margin:4mm}
 </style></head><body>
 <h1>${escape(labels.title)}</h1>
@@ -106,6 +127,7 @@ ${stamp ? `<div class="stamp">${escape(stamp)}</div>` : ""}
 <table>${row(labels.subtotal, invoice.subtotal)}${row(labels.discount, invoice.discount_total)}${row(labels.service, invoice.service_charge)}${row(labels.tax, invoice.sales_tax)}${row(labels.total, invoice.grand_total, true)}${row(labels.tip, invoice.tip_total)}</table>
 ${payments ? `<hr><div>${escape(labels.payments)}</div><table>${payments}</table>` : ""}
 <div class="thanks">${escape(labels.thanks)}</div>
+${ratingBlock(rating)}
 </body></html>`;
 }
 
