@@ -352,7 +352,24 @@ export function rolesInUse(count: ColorCount): PaletteRole[] {
   }
 }
 
-export function toBrandingBody(branding: MenuBranding): MenuBrandingBodyDto {
+/*
+ * `languages` (the restaurant's menu
+ * languages, M1 v2.1 §2): texts in any other
+ * language are left out, since the server
+ * refuses them (422 LANGUAGE_NOT_ENABLED),
+ * e.g. after a language was turned off.
+ */
+function onlyLanguages(value: LocalizedText, languages?: readonly string[]): LocalizedText {
+  const clean = cleanLocalized(value);
+
+  if (!languages?.length) {
+    return clean;
+  }
+
+  return Object.fromEntries(Object.entries(clean).filter(([language]) => languages.includes(language)));
+}
+
+export function toBrandingBody(branding: MenuBranding, languages?: readonly string[]): MenuBrandingBodyDto {
   const colors: Partial<Record<PaletteRole, string>> = {};
 
   for (const role of rolesInUse(branding.colorCount)) {
@@ -404,14 +421,14 @@ export function toBrandingBody(branding: MenuBranding): MenuBrandingBodyDto {
       whatsapp: blankToNull(branding.contact.whatsapp),
       email: blankToNull(branding.contact.email),
       website: blankToNull(branding.contact.website),
-      address: cleanLocalized(branding.contact.address),
+      address: onlyLanguages(branding.contact.address, languages),
       social,
       show: structuredClone(branding.contact.show),
     },
     texts: {
-      name: cleanLocalized(branding.texts.name),
-      tagline: cleanLocalized(branding.texts.tagline),
-      footer: cleanLocalized(branding.texts.footer),
+      name: onlyLanguages(branding.texts.name, languages),
+      tagline: onlyLanguages(branding.texts.tagline, languages),
+      footer: onlyLanguages(branding.texts.footer, languages),
     },
     images: { ...branding.images },
     look: { ...branding.look },

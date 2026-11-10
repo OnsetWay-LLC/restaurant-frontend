@@ -96,6 +96,7 @@ import {
 
 import {
   ALLERGENS,
+  BADGE_MAX,
   BARCODE_TYPES,
   BUILDER_KINDS,
   canPublish,
@@ -285,7 +286,17 @@ export function ItemForm({
                   display_order: index,
                   options: group.options
                     .filter((option) => option.status === "active")
-                    .map((option) => ({ id: option.id, name: option.name, names: option.names ?? {}, price_delta: option.price_delta, is_default: Boolean(option.is_default), sort_order: option.sort_order })),
+                    .map((option) => ({
+                      id: option.id,
+                      name: option.name,
+                      names: option.names ?? {},
+                      price_delta: option.price_delta,
+                      is_default: Boolean(option.is_default),
+                      sort_order: option.sort_order,
+                      layer_art: option.layer_art ?? null,
+                      layer_count: option.layer_count ?? null,
+                      layer_image_url: option.layer_image_url ?? null,
+                    })),
                 }]
               : [];
           }),
@@ -335,8 +346,6 @@ export function ItemForm({
 
         setDirty(false);
         toast.success(t(next === "active" ? "items.published" : status ? "items.saved" : "items.savedDraft"));
-
-        if (result.pendingDropped) toast.warning(t("items.pendingDropped"));
 
         const id = result.values.id;
 
@@ -620,19 +629,20 @@ export function ItemForm({
           </Section>
 
           <Section title={t("items.sections.details")}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <FormField
+            <div className="space-y-1">
+              <NamesFields
                 id="item-badge"
                 label={t("items.badge")}
-                description={t("items.badgeHint")}
-              >
-                <Input
-                  id="item-badge"
-                  maxLength={40}
-                  value={values.badge}
-                  onChange={(event) => set({ badge: event.target.value })}
-                />
-              </FormField>
+                value={values.badges}
+                languages={languages}
+                max={BADGE_MAX}
+                optional
+                error={shown("badges")}
+                onChange={(badges) => set({ badges })}
+              />
+              <p className="type-caption text-fg-secondary">{t("items.badgeLabelsHint", { count: BADGE_MAX })}</p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
               <FormField
                 id="item-calories"
                 label={t("items.calories")}
@@ -665,10 +675,8 @@ export function ItemForm({
               </div>
             </fieldset>
             <fieldset className="space-y-2">
-              <legend className="flex flex-wrap items-center gap-2 type-body-sm font-semibold text-fg">
-                {t("items.channelsTitle")}
-                <Badge variant="neutral">{t("items.notConnected")}</Badge>
-              </legend>
+              <legend className="type-body-sm font-semibold text-fg">{t("items.channelsTitle")}</legend>
+              <p className="type-caption text-fg-secondary">{t("items.channelsHint")}</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {SALES_CHANNELS.map((code) => (
                   <label
@@ -688,7 +696,7 @@ export function ItemForm({
             <FormField
               id="item-builder"
               label={t("items.builder")}
-              description={t("items.builderHint")}
+              description={t("items.builderDishHint")}
             >
               <Select
                 aria-label={t("items.builder")}

@@ -77,7 +77,9 @@ export function useBrandingEditor() {
       setSaveError(null);
 
       try {
-        const state = await save.mutateAsync(toBrandingBody(next));
+        // connected: keep texts to the restaurant's menu languages (M1 v2.1 §2)
+        const languages = query.data?.connected ? query.data.menuLanguages : undefined;
+        const state = await save.mutateAsync(toBrandingBody(next, languages));
 
         savedRef.current = state.draft?.branding ?? next;
         setSaveState("saved");
@@ -90,7 +92,7 @@ export function useBrandingEditor() {
         return null;
       }
     },
-    [save],
+    [save, query.data],
   );
 
   /*

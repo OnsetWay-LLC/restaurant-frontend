@@ -40,6 +40,12 @@ export const BARCODE_TYPES = ["ean13", "ean8", "upc", "code128", "qr", "other"] 
 export const MAX_IMAGES = 10;
 export const DESCRIPTION_MAX = 500;
 
+/*
+ * M1 v2.1 §3.2: a badge per menu language, up
+ * to 40 characters each.
+ */
+export const BADGE_MAX = 40;
+
 export type ItemStatus = (typeof ITEM_STATUSES)[number] | "archived";
 
 export const STATUS_TONE: Record<ItemStatus, "success" | "neutral" | "warning"> = {
@@ -70,15 +76,22 @@ export interface MenuItem {
   status: ItemStatus;
   sort_order?: number;
   is_featured: boolean;
+
+  /*
+   * M1 v2.1 §3.2: `badge_label` is the first
+   * language of `badge_labels`.
+   */
   badge_label?: string | null;
+  badge_labels?: Names | null;
   calories?: number | null;
   allergens?: string[];
   has_image: boolean;
   image_url: string | null;
 
   /*
-   * Not in the contract yet: a reply that has
-   * them means the server keeps them.
+   * M1 v2.1 §3.1 / §3.4: where it is sold
+   * (all six by default) and its
+   * build-your-order dish (null = a plain item).
    */
   channels?: string[];
   builder?: string | null;
@@ -124,6 +137,9 @@ export interface LinkedGroup {
     status: "active" | "inactive";
     is_default?: boolean;
     branch_overrides?: OptionOverride[];
+    layer_art?: string | null;
+    layer_count?: number | null;
+    layer_image_url?: string | null;
   }[];
 }
 
@@ -172,8 +188,10 @@ export interface BarcodeValues {
 export interface ItemOriginal {
   names: Names;
   descriptions: Names;
+  badges: Names;
+  channels: string[];
+  builder: string;
   currencyPrices: Record<string, string>;
-  keepsPending: boolean;
 }
 
 export interface ItemValues {
@@ -191,7 +209,7 @@ export interface ItemValues {
   taxCode: string;
   sortOrder: string;
   featured: boolean;
-  badge: string;
+  badges: Names;
   calories: string;
   allergens: string[];
   builder: string;
@@ -223,7 +241,7 @@ export function emptyItem(): ItemValues {
     taxCode: "",
     sortOrder: "0",
     featured: false,
-    badge: "",
+    badges: {},
     calories: "",
     allergens: [],
     builder: "none",
@@ -237,6 +255,37 @@ export function emptyItem(): ItemValues {
     linkedGroupIds: [],
     schedule: [],
     scheduleSaved: true,
+  };
+}
+
+/*
+ * Channels the way the server answers them:
+ * the contract's order, no repeats.
+ */
+export function orderedChannels(channels: readonly string[]): string[] {
+  return SALES_CHANNELS.filter((channel) => channels.includes(channel));
+}
+
+/*
+ * An item from before M1 may answer the single
+ * `badge_label` only: it is the main language.
+ */
+export function badgesOf(item: Pick<MenuItem, "badge_labels" | "badge_label" | "names">, primary?: string): Names {
+  if (item.badge_labels && Object.keys(item.badge_labels).length) return { ...item.badge_labels };
+
+  const main = primary ?? Object.keys(item.names ?? {})[0];
+
+  return item.badge_label && main ? { [main]: item.badge_label } : {};
+}
+
+function originalOf(item: MenuItem, fallback: ItemValues, currencyPrices: Record<string, string>): ItemOriginal {
+  return {
+    names: item.names ?? fallback.names,
+    descriptions: item.descriptions ?? fallback.descriptions,
+    badges: badgesOf(item),
+    channels: item.channels ? orderedChannels(item.channels) : [...SALES_CHANNELS],
+    builder: item.builder ?? "none",
+    currencyPrices,
   };
 }
 
@@ -257,11 +306,12 @@ export function valuesFromItem(item: MenuItemDetail, windows: readonly ScheduleW
   const names = item.names ?? {};
   const descriptions = item.descriptions ?? {};
   const groups = [...item.modifier_groups].sort((a, b) => a.display_order - b.display_order).map((group) => group.id);
+  const original = originalOf(item, emptyItem(), currencyPrices);
 
   return {
     ...emptyItem(),
     id: item.id,
-    original: { names, descriptions, currencyPrices, keepsPending: serverKeepsPending(item) },
+    original,
     names: { ...names },
     descriptions: { ...descriptions },
     categoryId: item.category_id,
@@ -274,11 +324,11 @@ export function valuesFromItem(item: MenuItemDetail, windows: readonly ScheduleW
     taxCode: item.default_tax_group_code ?? "",
     sortOrder: String(item.sort_order ?? 0),
     featured: item.is_featured,
-    badge: item.badge_label ?? "",
+    badges: { ...original.badges },
     calories: item.calories === null || item.calories === undefined ? "" : String(item.calories),
     allergens: [...(item.allergens ?? [])],
-    builder: item.builder ?? "none",
-    channels: item.channels ? [...item.channels] : [...SALES_CHANNELS],
+    builder: original.builder,
+    channels: [...original.channels],
     currencyPrices,
     images: images.map((image) => ({ key: `image-${image.id}`, file: null, url: resolve(image.image_url), uploaded: true, id: image.id })),
     barcodes: item.barcodes.map((row) => ({ key: `barcode-${row.id}`, barcode: row.barcode, type: row.barcode_type, isPrimary: row.is_primary, saved: true, id: row.id })),
@@ -301,7 +351,7 @@ function positive(value: string): boolean {
   return AMOUNT.test(value.trim()) && amount(value) > 0;
 }
 
-export type ItemField = "names" | "descriptions" | "category" | "sku" | "price" | "range" | "calories" | "currency" | "channels" | "barcodes" | "schedule" | "images";
+export type ItemField = "names" | "descriptions" | "badges" | "category" | "sku" | "price" | "range" | "calories" | "currency" | "channels" | "barcodes" | "schedule" | "images";
 
 /*
  * The problems that stop any save, by field. What
@@ -313,6 +363,7 @@ export function itemProblems(values: ItemValues, languages: readonly string[]): 
 
   if (names) problems.names = names;
   if (Object.values(values.descriptions).some((text) => text.trim().length > DESCRIPTION_MAX)) problems.descriptions = "items.errors.description";
+  if (Object.values(values.badges).some((text) => text.trim().length > BADGE_MAX)) problems.badges = "items.errors.badge";
   if (!values.categoryId) problems.category = "items.errors.category";
   if (values.sku.trim() && !SKU.test(values.sku.trim())) problems.sku = "items.errors.sku";
 
@@ -394,8 +445,13 @@ export function itemBody(values: ItemValues, isNew: boolean): Record<string, unk
   const prices = currencyBody(values);
   const names = namesBody(values.names, values.original?.names);
   const descriptions = namesBody(values.descriptions, values.original?.descriptions);
+  const badges = namesBody(values.badges, isNew ? null : (values.original?.badges ?? {}));
+  const channels = orderedChannels(values.channels);
+  const builder = values.builder === "none" ? null : values.builder;
+  const before = values.original;
+  const channelsChanged = isNew || !before || channels.join() !== orderedChannels(before.channels).join();
+  const builderChanged = isNew ? builder !== null : !before || values.builder !== before.builder;
   const sku = values.sku.trim();
-  const badge = values.badge.trim();
   const calories = values.calories.trim();
 
   return {
@@ -410,37 +466,17 @@ export function itemBody(values: ItemValues, isNew: boolean): Record<string, unk
     ...(values.taxCode || !isNew ? { default_tax_group_code: values.taxCode || null } : {}),
     sort_order: Number(values.sortOrder) || 0,
     is_featured: values.featured,
-    ...(badge || !isNew ? { badge_label: badge || null } : {}),
+    ...(Object.keys(badges).length ? { badge_labels: badges } : {}),
+    ...(channelsChanged ? { channels } : {}),
+    ...(builderChanged ? { builder } : {}),
     calories: calories ? Number(calories) : null,
     allergens: values.allergens,
     ...(Object.keys(prices).length ? { currency_prices: prices } : {}),
   };
 }
 
-/*
- * Asked of the backend, not in the contract yet
- * (a strict server refuses unknown fields).
- */
-export function pendingBody(values: ItemValues): Record<string, unknown> {
-  return { channels: values.channels, builder: values.builder === "none" ? null : values.builder };
-}
-
-export function serverKeepsPending(item: MenuItem): boolean {
-  return "channels" in item;
-}
-
-/*
- * Anything other than the defaults (every
- * channel, no build-your-order dish) would be
- * lost on a server without them.
- */
-export function pendingChosen(values: ItemValues): boolean {
-  return values.channels.length !== SALES_CHANNELS.length || values.builder !== "none";
-}
-
 export interface SaveResult {
   values: ItemValues;
-  pendingDropped: boolean;
 }
 
 /*
@@ -474,20 +510,11 @@ export async function saveItem(start: ItemValues, status: "active" | "inactive" 
 
   step({
     id: item.id,
-    original: {
-      names: item.names ?? values.names,
-      descriptions: item.descriptions ?? values.descriptions,
-      currencyPrices: Object.fromEntries(Object.entries(values.currencyPrices).filter(([, price]) => price.trim())),
-      keepsPending: serverKeepsPending(item),
-    },
+    original: originalOf(item, values, Object.fromEntries(Object.entries(values.currencyPrices).filter(([, price]) => price.trim()))),
   });
 
   const path = `/menu/items/${item.id}`;
-  const keeps = serverKeepsPending(item);
-  const pendingDropped = !keeps && pendingChosen(values);
   let pictures = item.images ?? [];
-
-  if (keeps) await menuSend("patch", path, pendingBody(values));
 
   for (const id of values.removedImageIds) {
     pictures = (await menuSend<MenuItemDetail>("delete", `${path}/images/${id}`)).images ?? [];
@@ -545,7 +572,7 @@ export async function saveItem(start: ItemValues, status: "active" | "inactive" 
 
   if (status && status !== item.status) await menuSend("patch", path, { status });
 
-  return { values, pendingDropped };
+  return { values };
 }
 
 /*
@@ -612,7 +639,8 @@ export function previewMenu(values: ItemValues, context: PreviewContext): Branch
             available: true,
             unavailable_reason: null,
             is_featured: values.featured,
-            badge_label: values.badge.trim() || null,
+            badge_label: (values.badges[primary] ?? "").trim() || null,
+            badge_labels: values.badges,
             modifier_groups: context.groups,
             builder: values.builder === "none" ? null : (values.builder as BuilderKind),
           },

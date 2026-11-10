@@ -5,6 +5,12 @@
  *
  * GET /menu/branch-menu?branch_id=&channel=&include_unavailable=
  *
+ * M1 v2.1 §3.3: items carry is_featured,
+ * badge_label(s), sort_order and builder;
+ * combos carry badge_labels. An item or combo
+ * not sold on the channel is left out by the
+ * server (not `available: false`).
+ *
  * What a guest can order in one branch and
  * channel. Both menus (digital and print)
  * render from this shape, so the preview with
@@ -66,9 +72,12 @@ export interface BranchMenuOptionDto {
   sort_order: number;
 
   /*
-   * "Build your order" (front proposal, see
-   * builder/layer-art.ts): the layer this
-   * option adds to the dish on screen.
+   * "Build your order" (M1 v2.1 §3.5): the
+   * layer this option adds to the dish on
+   * screen. layer_art is a front key (not
+   * checked by the server: unknown = ignored),
+   * layer_count 1–5, layer_image_url read-only
+   * (/uploads/menu/modifier-layers/…).
    */
   layer_art?: string | null;
   layer_image_url?: string | null;
@@ -107,16 +116,19 @@ export interface BranchMenuItemDto {
   unavailable_reason: ItemUnavailableReason | null;
 
   /*
-   * Menu v1.1 list fields, kept on the item:
-   * the menu shows them as a ribbon.
+   * The menu shows them as a ribbon (M1 v2.1
+   * §3.3). badge_label = the first language
+   * of badge_labels.
    */
   is_featured?: boolean;
   badge_label?: string | null;
+  badge_labels?: LocalizedText | null;
+  sort_order?: number;
   modifier_groups: BranchMenuModifierGroupDto[];
 
   /*
    * Shown being built while options are
-   * picked (front proposal).
+   * picked (M1 v2.1 §3.4; null = plain item).
    */
   builder?: BuilderKind | null;
 }
@@ -170,6 +182,7 @@ export interface BranchMenuComboDto {
   sort_order: number;
   is_featured: boolean;
   badge_label: string | null;
+  badge_labels?: LocalizedText | null;
   available: boolean;
   unavailable_reason: ComboUnavailableReason | null;
   slots: BranchMenuSlotDto[];

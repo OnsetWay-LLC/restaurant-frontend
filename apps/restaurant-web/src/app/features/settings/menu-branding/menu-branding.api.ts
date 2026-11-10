@@ -32,16 +32,12 @@ import {
 
 /*
  * ==========================================
- * MENU BRANDING API (front proposal — MOCK)
+ * MENU BRANDING API (M1 v2.1 §2)
  * ==========================================
- *
- * Not in the contract yet. Built on the mock;
- * the request goes to the Backend in one file
- * once the branding phases are done.
  *
  *   GET    /menu/branding                       mnu.branding.view
  *   PUT    /menu/branding/draft                 mnu.branding.configure (tenant)
- *   POST   /menu/branding/draft/logo?variant=   multipart "file" (png/jpeg/webp ≤ 5 MB)
+ *   POST   /menu/branding/draft/logo?variant=   multipart "file" (png/jpeg/webp ≤ 5 MB, bytes checked)
  *   DELETE /menu/branding/draft/logo?variant=   (Idempotency-Key)
  *   POST   /menu/branding/draft/cover           multipart "file" (png/jpeg/webp ≤ 5 MB)
  *   DELETE /menu/branding/draft/cover           (Idempotency-Key)
@@ -55,13 +51,22 @@ import {
  * / INVALID_FONT / LANGUAGE_NOT_ENABLED /
  * TEXT_TOO_LONG / INVALID_URL / INVALID_EMAIL
  * / INVALID_PHONE / IMAGE_TOO_LARGE /
- * IMAGE_TYPE_NOT_ALLOWED, 409 BRANDING_NO_DRAFT.
+ * IMAGE_TYPE_NOT_ALLOWED / IMAGE_REQUIRED,
+ * 409 BRANDING_NO_DRAFT (publish / discard
+ * without a draft; an upload with neither a
+ * draft nor a live version). Unknown keys or
+ * a missing section answer 400; empty contact
+ * texts must go as null (toBrandingBody).
+ * Image links are relative /uploads/… (the
+ * renderer adds the host).
  */
 /*
- * The server may not have these endpoints yet
- * (404 / 405 / 501). Then the page works "not
- * connected": the draft stays in this browser
- * and publishing waits (branding-local-store).
+ * Built per M1 v2.1, but not yet tried on a
+ * live database: a server still without these
+ * endpoints (404 / 405 / 501) keeps the page
+ * working "not connected" — the draft stays in
+ * this browser and publishing waits
+ * (branding-local-store).
  */
 export type BrandingState = MenuBrandingState & {
   connected: boolean;

@@ -315,6 +315,7 @@ function toItem(item: SampleItem, languages: readonly string[]): BranchMenuItemD
     unavailable_reason: null,
     is_featured: item.featured ?? false,
     badge_label: item.badge ? primaryOf(item.badge, languages) : null,
+    badge_labels: item.badge ? toLocalized(item.badge, languages) : {},
     modifier_groups: item.modifiers ?? [],
     builder: item.builder ?? null,
   };
@@ -357,6 +358,7 @@ function toCombo(languages: readonly string[]): BranchMenuComboDto {
     sort_order: 0,
     is_featured: true,
     badge_label: primaryOf({ ar: "وفّر 1.5", en: "Save 1.5" }, languages),
+    badge_labels: toLocalized({ ar: "وفّر 1.5", en: "Save 1.5" }, languages),
     available: true,
     unavailable_reason: null,
     slots: [

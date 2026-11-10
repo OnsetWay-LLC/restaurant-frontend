@@ -166,6 +166,24 @@ export function directionOf(language: string): "rtl" | "ltr" {
   return RTL.has(language.split("-")[0]) ? "rtl" : "ltr";
 }
 
+/*
+ * M1 v2.1 §3.5: 1 to 5 copies (missing = 1).
+ */
+export const LAYER_COUNT_MAX = 5;
+
+export function layerCount(value: number | null | undefined): number {
+  return Number.isInteger(value) ? Math.min(Math.max(value as number, 1), LAYER_COUNT_MAX) : 1;
+}
+
+/*
+ * The badge in the reader's language (M1 v2.1
+ * §3.2), else the menu's first, else the old
+ * single label.
+ */
+export function badgeText(row: { badge_labels?: Record<string, string> | null; badge_label?: string | null }, language: string, languages: readonly string[]): string | null {
+  return pickText(row.badge_labels, language, languages, row.badge_label ?? "") || null;
+}
+
 const bySort = <T extends { sort_order: number }>(list: readonly T[]) => [...list].sort((a, b) => a.sort_order - b.sort_order);
 
 function groupView(group: BranchMenuModifierGroupDto, language: string, languages: string[]): GroupView {
@@ -183,7 +201,7 @@ function groupView(group: BranchMenuModifierGroupDto, language: string, language
       available: true,
       layer:
         isLayerArt(option.layer_art) || option.layer_image_url
-          ? { art: isLayerArt(option.layer_art) ? option.layer_art : null, imageUrl: option.layer_image_url ?? null, count: Math.min(Math.max(option.layer_count ?? 1, 1), 4) }
+          ? { art: isLayerArt(option.layer_art) ? option.layer_art : null, imageUrl: option.layer_image_url ?? null, count: layerCount(option.layer_count) }
           : null,
     })),
   };
@@ -199,7 +217,7 @@ function itemView(item: BranchMenuItemDto, categoryId: string, language: string,
     imageUrl: item.image_url,
     available: item.available,
     unavailableReason: item.unavailable_reason,
-    badge: item.badge_label ?? null,
+    badge: badgeText(item, language, languages),
     featured: item.is_featured ?? false,
     calories: item.calories,
     allergens: item.allergens ?? [],
@@ -222,7 +240,7 @@ function comboView(combo: BranchMenuComboDto, language: string, languages: strin
     imageUrl: combo.image_url,
     available: combo.available,
     unavailableReason: combo.unavailable_reason,
-    badge: combo.badge_label,
+    badge: badgeText(combo, language, languages),
     featured: combo.is_featured,
     calories: combo.calories,
     allergens: combo.allergens ?? [],

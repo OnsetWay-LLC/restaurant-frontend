@@ -25,12 +25,18 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  BUILDER_KINDS,
+  type BuilderKind,
+} from "@onsetway/menu-renderer";
+
+import {
   Badge,
   Button,
   Checkbox,
   FormField,
   IconButton,
   Input,
+  Select,
   Switch,
   Table,
   TableBody,
@@ -72,6 +78,8 @@ import {
   editPlan,
   groupProblem,
   groupValues,
+  guessLayerKind,
+  hasLayers,
   newOption,
   useCreateGroup,
   useEditGroup,
@@ -85,6 +93,10 @@ import {
 import {
   OptionIngredientsSheet,
 } from "../../recipes/OptionIngredientsSheet";
+
+import {
+  OptionLayerFields,
+} from "./OptionLayerFields";
 
 /*
  * ==========================================
@@ -304,6 +316,30 @@ function GroupSheet({
   ] =
     useState<GroupValues>(() => (group ? groupValues(group, primary) : { names: {}, min: "0", max: "1", required: false, active: true, options: [newOption()] }));
 
+  const {
+    t: tBranding,
+  } =
+    useTranslation(
+      "restaurant/menu-branding",
+    );
+
+  /*
+   * Layers (M1 v2.1 §3.5) are shown when the
+   * group has some or the owner turns them on;
+   * the dish kind only narrows the picker.
+   */
+  const [
+    layersOn,
+    setLayersOn,
+  ] =
+    useState(() => hasLayers(values));
+
+  const [
+    layerKind,
+    setLayerKind,
+  ] =
+    useState<BuilderKind>(() => guessLayerKind(values.options) ?? "burger");
+
   const problem =
     groupProblem(values, languages);
 
@@ -311,7 +347,7 @@ function GroupSheet({
     (patch: Partial<GroupValues>) => setValues((current) => ({ ...current, ...patch }));
 
   const setOption =
-    (key: string, patch: Partial<OptionValues>) => set({ options: values.options.map((option) => (option.key === key ? { ...option, ...patch } : option)) });
+    (key: string, patch: Partial<OptionValues>) => setValues((current) => ({ ...current, options: current.options.map((option) => (option.key === key ? { ...option, ...patch } : option)) }));
 
   const swap =
     (index: number, to: number) => {
@@ -401,6 +437,40 @@ function GroupSheet({
           />
         </label>
       )}
+
+      <section className="space-y-3 rounded-card border border-border p-3">
+        <label className="flex items-center justify-between gap-3">
+          <span>
+            <span className="block type-body-sm font-semibold text-fg">{t("modifiers.layer.title")}</span>
+            <span className="type-caption text-fg-secondary">{t("modifiers.layer.hint")}</span>
+          </span>
+          <Switch
+            checked={layersOn}
+            onCheckedChange={(on) => {
+              setLayersOn(on);
+
+              // off: the options stop drawing (pictures stay until removed)
+              if (!on) set({ options: values.options.map((option) => ({ ...option, layerArt: "", layerCount: "" })) });
+            }}
+          />
+        </label>
+        {layersOn && (
+          <FormField
+            id="layer-kind"
+            label={t("modifiers.layer.kind")}
+            description={t("modifiers.layer.kindHint")}
+            className="gap-1 sm:w-64"
+          >
+            <Select
+              aria-label={t("modifiers.layer.kind")}
+              dir={i18n.dir()}
+              value={layerKind}
+              onValueChange={(kind) => setLayerKind(kind as BuilderKind)}
+              options={BUILDER_KINDS.map((kind) => ({ value: kind, label: tBranding(`builder.kinds.${kind}`) }))}
+            />
+          </FormField>
+        )}
+      </section>
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-2">
@@ -492,6 +562,13 @@ function GroupSheet({
                 />
               </span>
             </div>
+            {layersOn && (
+              <OptionLayerFields
+                option={option}
+                kind={layerKind}
+                onChange={(patch) => setOption(option.key, patch)}
+              />
+            )}
           </div>
         ))}
       </section>

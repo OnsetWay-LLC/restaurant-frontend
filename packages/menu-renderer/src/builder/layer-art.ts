@@ -15,12 +15,11 @@
  * (option.layer): a drawn one from this list,
  * or the owner's own cut-out picture of it.
  *
- * Front proposal (mock), sent to the Backend
- * with the menu-items requests:
+ * In the contract (M1 v2.1 §3.4–§3.5):
  *   item.builder              one of BUILDER_KINDS
  *   option.layer_art          one of LAYER_ARTS
  *   option.layer_image_url    owner's cut-out picture
- *   option.layer_count        how many (double patty = 2)
+ *   option.layer_count        how many, 1–5 (double patty = 2)
  */
 export const BUILDER_KINDS = [
   "burger",

@@ -11,8 +11,10 @@ import {
 } from "./money";
 
 import {
+  badgeText,
   buildMenuView,
   directionOf,
+  layerCount,
 } from "./menu-model";
 
 import type {
@@ -116,6 +118,27 @@ describe("menu view", () => {
 
     expect(view.featured[0].kind).toBe("combo");
     expect(view.featured.map((entry) => entry.name)).toContain("Classic beef burger");
+  });
+  it("shows the badge in the reader's language (M1 v2.1 §3.2)", () => {
+    const en = buildMenuView(menu, "en");
+    const ar = buildMenuView(menu, "ar");
+
+    const badgeOf = (view: typeof en) => view.sections.flatMap((section) => section.items).find((item) => item.id === "sample-cappuccino")?.badge;
+
+    expect(badgeOf(en)).toBe("Bestseller");
+    expect(badgeOf(ar)).toBe("الأكثر مبيعًا");
+    expect(en.combos[0].badge).toBe("Save 1.5");
+    expect(badgeText({ badge_labels: { ar: "جديد" }, badge_label: "جديد" }, "en", ["ar", "en"])).toBe("جديد");
+    expect(badgeText({ badge_labels: null, badge_label: "قديم" }, "en", ["ar"])).toBe("قديم");
+    expect(badgeText({ badge_labels: {}, badge_label: null }, "en", ["ar"])).toBeNull();
+  });
+
+  it("repeats a layer 1 to 5 times (M1 v2.1 §3.5)", () => {
+    expect(layerCount(null)).toBe(1);
+    expect(layerCount(5)).toBe(5);
+    expect(layerCount(9)).toBe(5);
+    expect(layerCount(0)).toBe(1);
+    expect(layerCount(2.5)).toBe(1);
   });
 });
 

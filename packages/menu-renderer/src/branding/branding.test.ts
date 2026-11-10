@@ -82,6 +82,31 @@ describe("branding wire ↔ model", () => {
     expect(back.logoUrl).toBe("/uploads/menu-branding/logo.png");
   });
 
+  it("leaves out texts in languages the menu doesn't have (M1 v2.1 §2)", () => {
+    const branding = createDefaultBranding();
+
+    branding.texts.name = { ar: "الدار", en: "Dar", fr: "Maison" };
+    branding.contact.address = { fr: "Paris", ar: "عمّان" };
+
+    const body = toBrandingBody(branding, ["ar", "en"]);
+
+    expect(body.texts.name).toEqual({ ar: "الدار", en: "Dar" });
+    expect(body.contact.address).toEqual({ ar: "عمّان" });
+    expect(toBrandingBody(branding).texts.name).toHaveProperty("fr");
+  });
+
+  it("sends empty contact fields as null, never \"\"", () => {
+    const branding = createDefaultBranding();
+
+    branding.contact.website = "  ";
+    branding.contact.social = { instagram: " " };
+
+    const body = toBrandingBody(branding);
+
+    expect(body.contact.website).toBeNull();
+    expect(body.contact.social).toEqual({});
+  });
+
   it("sends only the colors inside the count", () => {
     expect(rolesInUse(2)).toEqual(["primary", "background"]);
     expect(rolesInUse(4)).toEqual(["primary", "accent", "background", "text"]);

@@ -1,6 +1,13 @@
 import {
+  INGREDIENTS,
+  type BuilderKind,
+  type Ingredient,
+} from "@onsetway/menu-renderer";
+
+import {
   menuGet,
   menuSend,
+  menuUpload,
   namesBody,
   namesError,
   SHORT_NAME_MAX,
@@ -26,6 +33,17 @@ export interface ModifierOption {
   is_default?: boolean;
   sort_order: number;
   status: "active" | "inactive";
+
+  /*
+   * M1 v2.1 §3.5: the layer this option adds
+   * to a build-your-order dish. layer_art is a
+   * key of the renderer's drawings (the server
+   * doesn't check it), layer_count 1–5, and the
+   * picture changes only by upload / delete.
+   */
+  layer_art?: string | null;
+  layer_count?: number | null;
+  layer_image_url?: string | null;
 }
 
 export interface ModifierGroup {
@@ -47,6 +65,16 @@ export interface OptionValues {
   price: string;
   isDefault: boolean;
   active: boolean;
+
+  /*
+   * The layer on a build-your-order dish:
+   * the drawing's key ("" = none), how many
+   * ("" = none) and the uploaded picture
+   * (read-only here).
+   */
+  layerArt: string;
+  layerCount: string;
+  layerImageUrl: string | null;
 }
 
 export interface GroupValues {
@@ -69,7 +97,78 @@ let optionSeq = 0;
 export function newOption(): OptionValues {
   optionSeq += 1;
 
-  return { key: `option-${optionSeq}`, names: {}, price: "0", isDefault: false, active: true };
+  return { key: `option-${optionSeq}`, names: {}, price: "0", isDefault: false, active: true, layerArt: "", layerCount: "", layerImageUrl: null };
+}
+
+export const LAYER_ART_MAX = 40;
+export const LAYER_COUNTS = ["1", "2", "3", "4", "5"] as const;
+export const LAYER_IMAGE_TYPES = ["image/png", "image/webp"];
+export const LAYER_IMAGE_MAX_BYTES = 2 * 1024 * 1024;
+
+/*
+ * A cut-out layer picture: PNG or WebP up to
+ * 2 MB (§3.5).
+ */
+export function layerImageProblem(file: Pick<File, "type" | "size">): string | null {
+  if (!LAYER_IMAGE_TYPES.includes(file.type)) return "modifiers.layer.errors.imageType";
+
+  return file.size > LAYER_IMAGE_MAX_BYTES ? "modifiers.layer.errors.imageSize" : null;
+}
+
+/*
+ * The library ingredients of a dish kind that
+ * draw a layer; what an option picks from.
+ */
+export function layerChoices(kind: BuilderKind): Ingredient[] {
+  return INGREDIENTS.filter((ingredient) => ingredient.kind === kind);
+}
+
+/*
+ * The ingredient showing an option's drawing:
+ * the one in the dish kind first, else any.
+ */
+export function ingredientForArt(art: string, kind: BuilderKind | null): Ingredient | null {
+  if (!art) return null;
+
+  return INGREDIENTS.find((ingredient) => ingredient.art === art && ingredient.kind === kind) ?? INGREDIENTS.find((ingredient) => ingredient.art === art) ?? null;
+}
+
+/*
+ * The dish kind a group's drawings belong to
+ * most (to open its picker on), or null.
+ */
+export function guessLayerKind(options: readonly Pick<OptionValues, "layerArt">[]): BuilderKind | null {
+  const votes = new Map<BuilderKind, number>();
+
+  for (const option of options) {
+    if (!option.layerArt) continue;
+
+    for (const kind of new Set(INGREDIENTS.filter((ingredient) => ingredient.art === option.layerArt).map((ingredient) => ingredient.kind))) {
+      votes.set(kind, (votes.get(kind) ?? 0) + 1);
+    }
+  }
+
+  let best: BuilderKind | null = null;
+
+  for (const [kind, count] of votes) {
+    if (!best || count > (votes.get(best) ?? 0)) best = kind;
+  }
+
+  return best;
+}
+
+export function hasLayers(values: Pick<GroupValues, "options">): boolean {
+  return values.options.some((option) => option.layerArt || option.layerCount || option.layerImageUrl);
+}
+
+/*
+ * Layer fields for the server: null clears.
+ */
+function layerBody(option: OptionValues) {
+  return {
+    layer_art: option.layerArt.trim() || null,
+    layer_count: option.layerCount ? Number(option.layerCount) : null,
+  };
 }
 
 export function groupValues(group: ModifierGroup, primary: string): GroupValues {
@@ -81,7 +180,17 @@ export function groupValues(group: ModifierGroup, primary: string): GroupValues 
     active: group.status === "active",
     options: [...group.options]
       .sort((a, b) => a.sort_order - b.sort_order)
-      .map((option) => ({ key: option.id, id: option.id, names: option.names ?? { [primary]: option.name }, price: String(Number(option.price_delta)), isDefault: Boolean(option.is_default), active: option.status === "active" })),
+      .map((option) => ({
+        key: option.id,
+        id: option.id,
+        names: option.names ?? { [primary]: option.name },
+        price: String(Number(option.price_delta)),
+        isDefault: Boolean(option.is_default),
+        active: option.status === "active",
+        layerArt: option.layer_art ?? "",
+        layerCount: option.layer_count ? String(option.layer_count) : "",
+        layerImageUrl: option.layer_image_url ?? null,
+      })),
   };
 }
 
@@ -108,6 +217,8 @@ export function groupProblem(values: GroupValues, languages: readonly string[]):
 
     if (problem) return problem;
     if (!PRICE.test(option.price.trim())) return "modifiers.errors.price";
+    if (option.layerArt.trim().length > LAYER_ART_MAX) return "modifiers.layer.errors.art";
+    if (option.layerCount && !(LAYER_COUNTS as readonly string[]).includes(option.layerCount)) return "modifiers.layer.errors.count";
   }
 
   return null;
@@ -119,7 +230,7 @@ export function createBody(values: GroupValues) {
     min_select: Number(values.min),
     max_select: Number(values.max),
     is_required: values.required,
-    options: values.options.map((option, index) => ({ names: namesBody(option.names), price_delta: priceOf(option.price), is_default: option.isDefault, sort_order: index })),
+    options: values.options.map((option, index) => ({ names: namesBody(option.names), price_delta: priceOf(option.price), is_default: option.isDefault, sort_order: index, ...layerBody(option) })),
   };
 }
 
@@ -149,7 +260,7 @@ export function editPlan(values: GroupValues, group: ModifierGroup, primary: str
 
   values.options.forEach((option, index) => {
     if (!option.id) {
-      added.push({ names: namesBody(option.names), price_delta: priceOf(option.price), is_default: option.isDefault, sort_order: index });
+      added.push({ names: namesBody(option.names), price_delta: priceOf(option.price), is_default: option.isDefault, sort_order: index, ...layerBody(option) });
 
       return;
     }
@@ -159,12 +270,16 @@ export function editPlan(values: GroupValues, group: ModifierGroup, primary: str
     if (!old) return;
 
     const optionNames = namesBody(option.names, old.names);
+    const layer = layerBody(option);
+    const oldLayer = layerBody(old);
     const body: Record<string, unknown> = {
       ...(Object.keys(optionNames).length ? { names: optionNames } : {}),
       ...(priceOf(option.price) !== priceOf(old.price) ? { price_delta: priceOf(option.price) } : {}),
       ...(option.isDefault !== old.isDefault ? { is_default: option.isDefault } : {}),
       ...(option.active !== old.active ? { status: option.active ? "active" : "inactive" } : {}),
       ...(before.options.indexOf(old) !== index ? { sort_order: index } : {}),
+      ...(layer.layer_art !== oldLayer.layer_art ? { layer_art: layer.layer_art } : {}),
+      ...(layer.layer_count !== oldLayer.layer_count ? { layer_count: layer.layer_count } : {}),
     };
 
     if (Object.keys(body).length) changed.push({ id: option.id, body });
@@ -197,4 +312,14 @@ export function useEditGroup() {
     for (const body of plan.added) await menuSend("post", `/menu/modifier-groups/${id}/options`, body);
     if (plan.group) await menuSend("patch", `/menu/modifier-groups/${id}`, plan.group);
   });
+}
+
+/*
+ * The option's cut-out layer picture (§3.5):
+ * both answer the whole group.
+ */
+export function useLayerImage() {
+  return useMenuMutation(({ optionId, file }: { optionId: string; file: File | null }) =>
+    file ? menuUpload<ModifierGroup>(`/menu/modifier-options/${optionId}/layer-image`, file) : menuSend<ModifierGroup>("delete", `/menu/modifier-options/${optionId}/layer-image`),
+  );
 }
