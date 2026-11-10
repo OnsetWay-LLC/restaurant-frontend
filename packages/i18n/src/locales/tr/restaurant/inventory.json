@@ -2099,5 +2099,459 @@
       "noSources": "«{{name}}» deposuna göndermek için henüz bağlı depo yok"
     },
     "routeName": "{{source}} → {{target}}"
+  },
+  "transferAdmin": {
+    "moreTools": "Daha fazla transfer aracı",
+    "estimatedValue": "Tahmini değer: {{amount}}",
+    "parentApproval": "Ayrıca ana şube onayı gerekir: {{roles}}"
+  },
+  "transferSettings": {
+    "title": "Transfer ayarları",
+    "description": "Ana şube onayı, yükseltme süreleri ve farkları kimin üstleneceği.",
+    "saved": "Transfer ayarları kaydedildi.",
+    "discard": "Değişiklikleri at",
+    "readOnly": "Bu ayarları görüntüleyebilirsiniz. Yalnızca merkez değiştirebilir.",
+    "parent": {
+      "title": "Ana şube onayı",
+      "description": "İki şube arasındaki transfer, ilerlemeden önce bu rollerden birini de bekler.",
+      "roles": "Ana şube adına kim imzalar",
+      "rolesHint": "Bu rollerden birine sahip herkes imzalayabilir."
+    },
+    "escalation": {
+      "title": "Yükseltme",
+      "description": "İmza bekleyen talepleri ve sınıflandırılmamış farkları hatırlatır ve üst düzeye taşır.",
+      "auto": "Kontrol her 15 dakikada bir kendiliğinden çalışır.",
+      "runNow": "Kontrolü şimdi çalıştır",
+      "ran_one": "Kontrol tamamlandı: {{count}} hatırlatma veya yükseltme gönderildi.",
+      "ran_other": "Kontrol tamamlandı: {{count}} hatırlatma veya yükseltme gönderildi."
+    },
+    "hours": {
+      "unit": "saat",
+      "approvalRemindAfterHours": {
+        "label": "İmzalanmamış talebi şu süre sonra hatırlat",
+        "hint": "Hatırlatma, imzalaması gereken kişiye gider."
+      },
+      "approvalEscalateAfterHours": {
+        "label": "İmzalanmamış talebi şu süre sonra yükselt",
+        "hint": "Hatırlatmadan uzun olmalıdır."
+      },
+      "varianceEscalateAfterHours": {
+        "label": "Sınıflandırılmamış farkı şu süre sonra yükselt",
+        "hint": "Birinci seviye: şube müdürleri."
+      },
+      "varianceEscalate2AfterHours": {
+        "label": "Bir farkı çok gecikmiş say, süre",
+        "hint": "İkinci seviye: genel müdüre gider."
+      }
+    },
+    "bearer": {
+      "title": "Farkı kim üstlenir",
+      "description": "Gönderim ile teslim arasında kaybolan miktar kimin stokuna yazılır.",
+      "source": {
+        "title": "Gönderen şube",
+        "description": "Malı gönderen şube."
+      },
+      "destination": {
+        "title": "Alan şube",
+        "description": "Malı teslim alan şube."
+      },
+      "split": {
+        "title": "Paylaştır",
+        "description": "İki şube arasında paylaşılır."
+      }
+    },
+    "recurring": {
+      "title": "Yinelenen transferler",
+      "description": "Bir şablondan programa göre oluşturulan transferlere izin ver."
+    },
+    "suggestions": {
+      "title": "Transfer önerileri",
+      "description": "Bir depo yeniden sipariş seviyesinin altına düşünce transfer öner."
+    },
+    "errors": {
+      "hours": "1 ile 8760 arasında tam saat girin.",
+      "escalateAfterRemind": "Yükseltme, hatırlatmadan sonra gelmelidir.",
+      "secondAfterFirst": "İlk yükseltmeden uzun olmalıdır.",
+      "rolesRequired": "En az bir rol seçin."
+    }
+  },
+  "pendingVariances": {
+    "title": "Takılan transferler",
+    "description": "İmza veya farklarının sınıflandırılması için çok uzun süredir bekleyen transferler.",
+    "total": "Bekleyen",
+    "critical": "Çok gecikmiş",
+    "kind": "Beklenen",
+    "kinds": {
+      "variance": "Sınıflandırılacak fark",
+      "approval": "İmza"
+    },
+    "branches": "Şubeler",
+    "qty": "Miktar",
+    "waiting": "Bekleme süresi",
+    "level": "Yükseltme",
+    "levelN": "Seviye {{n}}",
+    "veryLate": "Çok gecikmiş",
+    "ageDays": "{{days}} g {{hours}} sa",
+    "ageHours_one": "{{count}} saat",
+    "ageHours_other": "{{count}} saat",
+    "empty": {
+      "title": "Takılan bir şey yok",
+      "description": "Transferler, yükseltme sürelerinden uzun beklediklerinde burada görünür."
+    }
+  },
+  "transferPricing": {
+    "title": "Transfer fiyatı",
+    "description": "Şubelerin gönderilen mal için birbirinden aldığı fiyat.",
+    "general": "Genel politika",
+    "noGeneral": "Ayarlanmadı: transferler gerçek maliyetle fiyatlanır.",
+    "set": "Ayarla",
+    "edit": "Düzenle",
+    "removeGeneral": "Genel politikayı kaldır",
+    "pairs": "Şube çiftleri için istisnalar",
+    "pairsHint": "İki şube için bir istisna, genel politikanın önüne geçer.",
+    "addPair": "İstisna ekle",
+    "removePair": "Bu istisnayı kaldır",
+    "emptyPairs": {
+      "title": "İstisna yok",
+      "description": "Her şube çifti genel politikayı izler."
+    },
+    "generalTitle": "Genel transfer fiyatı",
+    "pairTitle": "İki şube için istisna",
+    "sheetDescription": "Gerçek maliyeti veya maliyet artı kâr payını seçin.",
+    "sourceBranch": "Gönderen şube",
+    "destinationBranch": "Alan şube",
+    "pickBranch": "Şube seçin",
+    "method": "Fiyatlandırma",
+    "methods": {
+      "actual_cost": {
+        "title": "Gerçek maliyet",
+        "description": "Malın maliyeti üzerinden hesaplanır."
+      },
+      "markup_percent": {
+        "title": "Maliyet + kâr payı",
+        "description": "Maliyet artı bir yüzde."
+      }
+    },
+    "markup": "Kâr payı",
+    "markupHint": "0 ile 1000 arasında, en fazla 2 ondalık.",
+    "markupValue": "Maliyet + %{{percent}}",
+    "newOnly": "Değişiklikler yalnızca yeni transferlere uygulanır.",
+    "ledgerNote": "Bu bir yardımcı defterdir. Yevmiye transferleri yine maliyetle kaydeder.",
+    "saved": "Fiyat politikası kaydedildi.",
+    "removeTitle": "Bu politika kaldırılsın mı?",
+    "removeDescription": "Kapsadığı transferler genel politikaya veya gerçek maliyete döner.",
+    "removeConfirm": "Kaldır",
+    "removed": "Politika kaldırıldı.",
+    "errors": {
+      "markupRequired": "Kâr payını girin.",
+      "markupInvalid": "0 ile 1000 arasında en fazla 2 ondalıklı bir sayı girin.",
+      "branchRequired": "Bir şube seçin.",
+      "sameBranch": "İki farklı şube seçin."
+    }
+  },
+  "intercompany": {
+    "title": "Borç / alacak (şubeler arası)",
+    "description": "Her şubenin gönderilen mal için diğerine borcu. Gönderen şube alacaklı, alan şube borçludur.",
+    "status": "Durum",
+    "statuses": {
+      "open": "Açık",
+      "settled": "Kapatıldı"
+    },
+    "route": "Alacaklı → borçlu",
+    "transferValue": "Transfer değeri",
+    "deductions": "Kesintiler",
+    "returned": "İade edilen: {{amount}}",
+    "writtenOff": "Silinen: {{amount}}",
+    "netDue": "Net borç",
+    "totalOpen": "Toplam açık",
+    "settle": "Kapat",
+    "settleTitle": "{{number}} kapatılsın mı?",
+    "settleDescription": "{{amount}} tutarını iki şube arasında kapatılmış olarak işaretler.",
+    "settleConfirm": "Kapat",
+    "settled": "Kapatıldı olarak işaretlendi.",
+    "note": "Not",
+    "empty": {
+      "title": "Burada hiçbir şey yok",
+      "description": "Mal şubeler arasında hareket edince kayıtlar burada görünür."
+    }
+  },
+  "recurring": {
+    "title": "Yinelenen transferler",
+    "description": "Bir şablondan programa göre oluşturulan transferler. Her çalıştırma sıradan bir taslak oluşturur.",
+    "new": "Yeni yinelenen transfer",
+    "newTitle": "Yeni yinelenen transfer",
+    "editTitle": "Yinelenen transferi düzenle",
+    "sheetDescription": "Her çalıştırma, olağan stok kontrolünden ve onaydan geçen bir taslak oluşturur.",
+    "name": "Ad",
+    "namePlaceholder": "ör. Abdoun haftalık tedarik",
+    "template": "Şablon",
+    "pickTemplate": "Şablon seçin",
+    "noTemplates": "Önce bir transfer şablonu kaydedin.",
+    "frequency": "Sıklık",
+    "frequencies": {
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "monthly": "Aylık"
+    },
+    "weekday": "Haftanın günü",
+    "dayOfMonth": "Ayın günü",
+    "dayOfMonthHint": "1 ile {{max}} arası.",
+    "startOn": "Başlangıç tarihi",
+    "nextRun": "Sonraki çalıştırma tarihi",
+    "endOn": "Bitiş tarihi",
+    "autoSubmit": "Otomatik gönder",
+    "autoSubmitHint": "Taslak hemen onaya gönderilir.",
+    "saved": "“{{name}}” kaydedildi.",
+    "active": "Etkin",
+    "paused": "Duraklatıldı",
+    "activeLabel": "“{{name}}” açık/kapalı",
+    "scheduleDaily": "Her gün",
+    "scheduleWeekly": "Her {{day}}",
+    "scheduleMonthly": "Her ayın {{day}}. günü",
+    "nextRunOn": "Sonraki: {{date}}",
+    "until": "{{date}} tarihine kadar",
+    "lastRun": "Son çalıştırma {{when}}",
+    "openLast": "Transferini aç",
+    "lastError": "Son çalıştırma başarısız: {{reason}}",
+    "runNow": "Şimdi çalıştır",
+    "runFailed": "Çalıştırma başarısız: {{reason}}",
+    "ranDraft": "{{number}} numaralı taslak oluşturuldu.",
+    "ranSubmitted": "{{number}} numaralı transfer oluşturuldu ve gönderildi.",
+    "edit": "“{{name}}” düzenle",
+    "delete": "“{{name}}” sil",
+    "deleteTitle": "“{{name}}” silinsin mi?",
+    "deleteDescription": "Bundan sonra yeni transfer oluşturulmaz. Daha önce oluşturulanlar kalır.",
+    "deleteConfirm": "Sil",
+    "deleted": "“{{name}}” silindi.",
+    "empty": {
+      "title": "Yinelenen transfer yok",
+      "description": "Aynı malı programa göre göndermek için bir tane oluşturun."
+    },
+    "errors": {
+      "nameRequired": "Bir ad girin.",
+      "templateRequired": "Bir şablon seçin.",
+      "weekdayRequired": "Haftanın bir gününü seçin.",
+      "dayOfMonth": "1 ile 28 arasında bir gün girin.",
+      "startRequired": "Bir tarih seçin.",
+      "startInPast": "Tarih geçmişte olamaz.",
+      "endBeforeStart": "Bitiş, başlangıçtan önce olamaz."
+    }
+  },
+  "suggestions": {
+    "title": "Transfer önerileri",
+    "description": "Yeniden sipariş seviyelerine göre önerilir: stoğu azalan bir depo ve gönderebilecek bir depo.",
+    "generate": "Önerileri yenile",
+    "generated_one": "{{count}} yeni öneri, {{expired}} süresi doldu.",
+    "generated_other": "{{count}} yeni öneri, {{expired}} süresi doldu.",
+    "statusLabel": "Öneri durumu",
+    "statuses": {
+      "open": "Açık",
+      "converted": "Dönüştürüldü",
+      "dismissed": "Reddedildi",
+      "expired": "Süresi doldu"
+    },
+    "selected_one": "{{count}} seçildi",
+    "selected_other": "{{count}} seçildi",
+    "draftsHint_one": "{{count}} taslak talep oluşturur",
+    "draftsHint_other": "{{count}} taslak talep oluşturur",
+    "convert": "Taslak oluştur",
+    "converted_one": "{{count}} taslak talep oluşturuldu.",
+    "converted_other": "{{count}} taslak talep oluşturuldu.",
+    "pick": "{{name}} seç",
+    "qtyLine": "Önerilen {{qty}} · kaynakta mevcut {{available}}",
+    "short": "Kaynakta önerilenden az var.",
+    "openTransfer": "Transferi aç",
+    "dismiss": "{{name}} öğesini reddet",
+    "dismissed": "Öneri reddedildi.",
+    "empty": {
+      "title": "Öneri yok",
+      "description": "Bir depo yeniden sipariş seviyesinin altına düşünce öneriler burada görünür."
+    }
+  },
+  "reservations": {
+    "title": "Stok rezervasyonları",
+    "description": "Bir amaç için ayrılan stok. Rezervasyon stoku asla hareket ettirmez; yalnızca ayırır.",
+    "new": "Stok ayır",
+    "newTitle": "Stok ayır",
+    "sheetDescription": "Bir miktarı başka yere söz verilmesin diye ayırın. Hiçbir şey hareket etmez.",
+    "hold": "Ayır",
+    "created": "Stok ayrıldı.",
+    "item": "Ürün",
+    "anyItem": "Herhangi bir ürün",
+    "warehouse": "Depo",
+    "pickWarehouse": "Depo seçin",
+    "allWarehouses": "Tüm depolar",
+    "qty": "Miktar",
+    "qtyHint": "Ürünün temel biriminde.",
+    "source": "Amaç",
+    "sources": {
+      "manual": "Elle ayırma",
+      "production": "Üretim",
+      "event": "Etkinlik veya catering",
+      "other": "Diğer"
+    },
+    "expiresAt": "Sona erer",
+    "expiresHint": "Bu zamanda otomatik serbest bırakılır.",
+    "noExpiry": "Süresiz",
+    "notes": "Not",
+    "status": "Durum",
+    "allStatuses": "Tüm durumlar",
+    "statuses": {
+      "active": "Etkin",
+      "consumed": "Kullanıldı",
+      "released": "Serbest bırakıldı",
+      "expired": "Süresi doldu"
+    },
+    "held": "Ayrılan",
+    "ofTotal": "/ {{qty}}",
+    "availableNow": "Burada söz verilebilir: {{qty}}",
+    "actionQtyHint": "Hâlâ ayrılmış olan her şey için boş bırakın.",
+    "actions": {
+      "release": {
+        "button": "Serbest bırak",
+        "title": "Bu rezervasyon serbest bırakılsın mı?",
+        "description": "{{qty}} hâlâ ayrılmış durumda. Yeniden kullanılabilir olur.",
+        "confirm": "Serbest bırak",
+        "done": "Rezervasyon serbest bırakıldı."
+      },
+      "consume": {
+        "button": "Kullanıldı olarak işaretle",
+        "title": "Bu rezervasyon kullanıldı olarak işaretlensin mi?",
+        "description": "{{qty}} hâlâ ayrılmış durumda. Stokun kendisi kendi belgesiyle hareket eder.",
+        "confirm": "Kullanıldı olarak işaretle",
+        "done": "Rezervasyon kullanıldı olarak işaretlendi."
+      }
+    },
+    "atp": {
+      "title": "Söz verilebilir — {{name}}",
+      "totalAvailable": "Kullanılabilir: {{qty}}",
+      "onHand": "Eldeki",
+      "reserved": "Ayrılan",
+      "forTransfers": "Transferler için tutulan",
+      "available": "Kullanılabilir"
+    },
+    "empty": {
+      "title": "Rezervasyon yok",
+      "description": "Bir sipariş, etkinlik veya üretim için stok ayırın."
+    },
+    "errors": {
+      "itemRequired": "Bir ürün seçin.",
+      "warehouseRequired": "Bir depo seçin.",
+      "qtyInvalid": "Sıfırdan büyük, en fazla 4 ondalıklı bir miktar girin.",
+      "qtyExceeds": "Hâlâ ayrılmış olandan fazla.",
+      "expiryInvalid": "Geçerli bir tarih ve saat girin.",
+      "expiryPast": "Bitiş zamanı gelecekte olmalıdır."
+    }
+  },
+  "warehouseRules": {
+    "tab": "Kurallar",
+    "footnote": "Doluluk yalnızca gösterim içindir ve hiçbir zaman mal kabulünü engellemez.",
+    "saved": "Depo kuralları kaydedildi.",
+    "notSet": "Ayarlanmadı",
+    "occupancy": {
+      "title": "Doluluk",
+      "notConfigured": "Bu deponun ne kadar dolu olduğunu görmek için aşağıda bir kapasite belirleyin.",
+      "value": "{{occupied}} / {{max}}",
+      "status": {
+        "ok": "Yer var",
+        "warning": "Neredeyse dolu",
+        "full": "Dolu"
+      },
+      "notConvertible_one": "{{count}} ürün bu birimle sayılamadı.",
+      "notConvertible_other": "{{count}} ürün bu birimle sayılamadı."
+    },
+    "temperature": {
+      "title": "Sıcaklık aralığı",
+      "description": "İkisini de belirleyin veya ikisini de boş bırakın.",
+      "min": "En düşük",
+      "max": "En yüksek"
+    },
+    "capacity": {
+      "title": "Kapasite",
+      "description": "Deponun aldığı miktar, seçtiğiniz bir birimle.",
+      "max": "En yüksek kapasite",
+      "unit": "Birim",
+      "pickUnit": "Birim seçin"
+    },
+    "mode": {
+      "title": "İzin verilen ürünler",
+      "description": "Bu depoya hangi ürünlerin kabul edilebileceğini sınırlayın.",
+      "off": {
+        "title": "Kapalı",
+        "description": "Her ürün girebilir."
+      },
+      "warn": {
+        "title": "Uyar",
+        "description": "Listede olmayan ürünler yalnızca sunucuda kaydedilir."
+      },
+      "strict": {
+        "title": "Katı",
+        "description": "Listede olmayan ürünler girişte reddedilir."
+      }
+    },
+    "negative": {
+      "title": "Eksi stoka izin ver",
+      "on": "Ürün ve genel ayarları izler.",
+      "off": "Buradaki stok hiçbir zaman sıfırın altına düşemez."
+    },
+    "allowed": {
+      "title_one": "İzin verilen ürünler ({{count}})",
+      "title_other": "İzin verilen ürünler ({{count}})",
+      "offHint": "Liste korunur, ancak mod kapalıyken kontrol edilmez.",
+      "hint": {
+        "warn": "Bu listede olmayan ürünler kaydedilir.",
+        "strict": "Buraya yalnızca bu ürünler kabul edilebilir. İptaller yine de yapılabilir."
+      },
+      "add": "Ürün ekle",
+      "added": "Ürün listeye eklendi.",
+      "remove": "{{name}} öğesini kaldır",
+      "empty": "Listede henüz ürün yok."
+    },
+    "errors": {
+      "number": "En fazla 2 ondalıklı bir sayı girin.",
+      "tempIncomplete": "İki sıcaklığı da belirleyin veya hiçbirini belirlemeyin.",
+      "tempRange": "En yüksek değer, en düşük değerden büyük olmalıdır.",
+      "capacity": "Sıfırdan büyük bir kapasite girin.",
+      "unitRequired": "Kapasite birimini seçin.",
+      "strictEmpty": "Katı modu açmadan önce listeye ürün ekleyin."
+    }
+  },
+  "warehouseAccess": {
+    "tab": "Erişim",
+    "restricted": {
+      "title": "Kısıtlı depo",
+      "description": "Burada elle, transfer ve sayım hareketlerini yalnızca “İşlem yap” yetkisi olanlar kaydedebilir. Satış, satın alma ve üretim etkilenmez."
+    },
+    "open": {
+      "title": "Doğru role sahip herkese açık",
+      "description": "İlk erişimi vermek bu depoyu kısıtlı yapar. Sahibi için istisna yoktur."
+    },
+    "addTitle": "Erişim ver",
+    "addHint": "Bu depoda da çalışıyorsanız önce kendinize erişim verin.",
+    "user": "Kişi",
+    "pickUser": "Kişi seçin",
+    "expiresOn": "Bitiş",
+    "level": "Erişim seviyesi",
+    "levels": {
+      "view": "Görüntüle",
+      "operate": "İşlem yap"
+    },
+    "add": "Erişim ver",
+    "added": "Erişim verildi.",
+    "empty": "Hiç kimseye erişim verilmedi.",
+    "unknownUser": "Bilinmeyen kişi",
+    "until": "{{date}} tarihine kadar",
+    "expired": "Süresi doldu",
+    "noEnd": "Bitiş tarihi yok",
+    "remove": "{{name}} erişimini kaldır",
+    "removeTitle": "{{name}} erişimi kaldırılsın mı?",
+    "removeDescription": "Artık bu erişime sahip olmayacak.",
+    "removeLastDescription": "Bu son geçerli erişim: depo artık kısıtlı olmayacak.",
+    "removeConfirm": "Kaldır",
+    "removed": "Erişim kaldırıldı.",
+    "errors": {
+      "userRequired": "Bir kişi seçin.",
+      "expiryFuture": "Bugünden sonraki bir tarih seçin."
+    }
   }
 }

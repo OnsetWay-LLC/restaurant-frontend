@@ -633,5 +633,164 @@
       "sale": "Satış",
       "delivery": "Paket servis"
     }
+  },
+  "einvoicing": {
+    "save": "Kaydet",
+    "units": {
+      "seconds_one": "1 saniye",
+      "seconds_other": "{{count}} saniye",
+      "minutes_one": "1 dakika",
+      "minutes_other": "{{count}} dakika",
+      "hours_one": "1 saat",
+      "hours_other": "{{count}} saat"
+    },
+    "categories": {
+      "data_error": "Veri hatası",
+      "credential_error": "Kayıt veya kimlik bilgileri",
+      "sequence_error": "Numaralandırma",
+      "schema_error": "Dosya biçimi",
+      "duplicate": "İki kez gönderildi",
+      "rate_limit": "Çok fazla istek",
+      "provider_outage": "Kurum ulaşılamıyor",
+      "unknown": "Sınıflandırılmamış"
+    },
+    "policy": {
+      "title": "E-fatura politikası",
+      "description": "Vergi dairesi yanıt vermediğinde denemeler arasında ne kadar beklenecek ve kabul edilen e-faturaların ne kadar saklanacağı.",
+      "readOnly": "Bu politikayı görebilirsiniz ama değiştiremezsiniz.",
+      "retryTitle": "Yeniden denemeler",
+      "retryHint": "Başarısız bir gönderimden sonra bekleme her seferinde iki katına çıkar; ilk beklemeden en uzuna kadar.",
+      "base": "İlk bekleme (saniye)",
+      "baseHint": "5 ile 3600 arası.",
+      "max": "En uzun bekleme (saniye)",
+      "maxHint": "5 ile 86400 arası, ilk beklemeden az olamaz.",
+      "schedule": "Beklemeler",
+      "retentionTitle": "Saklama",
+      "years": "Saklama süresi (yıl)",
+      "yearsHint": "1 ile 50 yıl arası; aşağıdaki bir ülke aksini belirtmedikçe.",
+      "yearsUnit": "yıl",
+      "byCountry": "Ülkeye göre",
+      "byCountryHint": "Belirli bir ülkenin faturaları için farklı bir yıl sayısı.",
+      "noCountries": "Her ülke için aynı.",
+      "country": "Ülke kodu",
+      "countryYears": "Yıl",
+      "addCountry": "Ülke ekle",
+      "removeCountry": "Bu ülkeyi kaldır",
+      "updatedAt": "Son değişiklik {{time}}",
+      "defaults": "Varsayılan politika kullanılıyor.",
+      "saved": "Politika kaydedildi.",
+      "errors": {
+        "base": "5 ile 3600 saniye arası girin.",
+        "max": "5 ile 86400 saniye arası girin.",
+        "maxBelowBase": "En uzun bekleme ilkinden az olamaz.",
+        "years": "1 ile 50 yıl arası girin.",
+        "country": "İki harfli bir ülke kodu girin, ör. JO.",
+        "countryTwice": "Bu ülke zaten listede."
+      }
+    },
+    "reasons": {
+      "title": "Ret nedenleri",
+      "description": "Vergi dairesinin döndürdüğü her kodun anlamı ve ne yapılacağı.",
+      "tabs": {
+        "catalog": "Katalog",
+        "unmapped": "Sınıflandırılmamış"
+      },
+      "search": "Neden ara",
+      "clearSearch": "Aramayı temizle",
+      "country": "Ülke kodu",
+      "countryShort": "Ülke",
+      "category": "Kategori",
+      "allCategories": "Tüm kategoriler",
+      "code": "Kurum kodu",
+      "codeHint": "Vergi dairesinin gönderdiği haliyle.",
+      "messageAr": "Anlamı (Arapça)",
+      "messageEn": "Anlamı (İngilizce)",
+      "actionAr": "Ne yapılmalı (Arapça)",
+      "actionEn": "Ne yapılmalı (İngilizce)",
+      "retryable": "Yeniden gönderilebilir",
+      "retryableHint": "Fatura olduğu gibi yeniden gönderilebilir (ör. kurum çalışmıyordu).",
+      "retryBadge": "Yeniden gönderilebilir",
+      "active": "Kullanımda",
+      "inactive": "Kullanılmıyor",
+      "whatToDo": "Ne yapılmalı",
+      "add": "Neden ekle",
+      "addTitle": "Yeni ret nedeni",
+      "editTitle": "Ret nedenini düzenle",
+      "editNamed": "{{code}} düzenle",
+      "sheetHint": "Anlamı ve çözümü kasiyer ve muhasebeci için sade sözcüklerle yazın.",
+      "saved": "Neden kaydedildi.",
+      "empty": "Eşleşen neden yok",
+      "noUnmapped": "Her kod sınıflandırılmış",
+      "noUnmappedHint": "Kurumdan gelen yeni kodlar burada görünür.",
+      "unclassified": "Sınıflandırılmamış",
+      "documents_one": "1 fatura",
+      "documents_other": "{{count}} fatura",
+      "lastSeen": "son görülme {{time}}",
+      "classify": "Sınıflandır",
+      "errors": {
+        "country": "İki harfli bir ülke kodu girin, ör. JO.",
+        "code": "Kodu girin.",
+        "required": "Bunu doldurun."
+      }
+    },
+    "archive": {
+      "title": "E-fatura arşivi",
+      "description": "Kabul edilen e-faturalar, kabulden yaklaşık bir dakika sonra arşivlenir ve saklama süresi boyunca tutulur.",
+      "neverDeleted": "Arşivdeki hiçbir şey, saklama süresi bittikten sonra bile silinmez.",
+      "tabs": {
+        "documents": "Faturalar",
+        "exports": "Dışa aktarımlar"
+      },
+      "branch": "Şube",
+      "country": "Ülke kodu",
+      "acceptedFrom": "Kabul başlangıcı",
+      "acceptedTo": "Kabul bitişi",
+      "number": "Fatura",
+      "amount": "Toplam",
+      "accepted": "Kabul edildi",
+      "keptUntil": "Saklama bitişi",
+      "retentionElapsed": "Dönem bitti",
+      "authorityRef": "Kurum ref.",
+      "kinds": {
+        "invoice": "Fatura",
+        "credit_note": "Alacak dekontu",
+        "debit_note": "Borç dekontu"
+      },
+      "empty": "Arşivlenen bir şey yok",
+      "emptyHint": "Kabul edilen e-faturalar kabulden kısa süre sonra burada görünür.",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "runNow": "Şimdi arşivle",
+      "ran": "Arşivleme çalıştı.",
+      "export": "Dışa aktar",
+      "exportTitle": "Arşivi dışa aktar",
+      "exportHint": "Kabul dönemini seçin. Her dışa aktarım kaydedilir.",
+      "download": "İndir",
+      "downloaded": "Arşiv indirildi.",
+      "downloadedCount_one": "Arşiv indirildi (1 fatura).",
+      "downloadedCount_other": "Arşiv indirildi ({{count}} fatura).",
+      "format": "Dosya",
+      "formats": {
+        "csv": "CSV dizini",
+        "json": "JSON"
+      },
+      "formatHint": {
+        "csv": "Fatura başına bir satır.",
+        "json": "Tam kayıtlar; imzalı dosyalar eklenebilir."
+      },
+      "payloads": "İmzalı dosyaları ekle",
+      "payloadsHint": "İmzalı XML'i, kurumun yanıtını ve QR içeriğini ekler.",
+      "limitHint": "Dışa aktarım başına en fazla 20.000 fatura; daha uzun bir dönemi bölün.",
+      "noExports": "Henüz dışa aktarım yok",
+      "exportPeriod": "{{from}} – {{to}}",
+      "exportLine": "Dışa aktarım",
+      "documents_one": "1 fatura",
+      "documents_other": "{{count}} fatura",
+      "errors": {
+        "range": "İki tarihi de seçin.",
+        "order": "Başlangıç tarihi bitiş tarihinden önce veya aynı gün olmalıdır.",
+        "country": "İki harfli bir ülke kodu girin."
+      }
+    }
   }
 }

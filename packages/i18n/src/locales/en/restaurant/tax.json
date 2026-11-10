@@ -633,5 +633,164 @@
       "sale": "Sale",
       "delivery": "Delivery"
     }
+  },
+  "einvoicing": {
+    "save": "Save",
+    "units": {
+      "seconds_one": "1 second",
+      "seconds_other": "{{count}} seconds",
+      "minutes_one": "1 minute",
+      "minutes_other": "{{count}} minutes",
+      "hours_one": "1 hour",
+      "hours_other": "{{count}} hours"
+    },
+    "categories": {
+      "data_error": "Data error",
+      "credential_error": "Registration or credentials",
+      "sequence_error": "Numbering",
+      "schema_error": "File format",
+      "duplicate": "Sent twice",
+      "rate_limit": "Too many requests",
+      "provider_outage": "Authority unavailable",
+      "unknown": "Unclassified"
+    },
+    "policy": {
+      "title": "E-invoicing policy",
+      "description": "How long to wait between tries when the tax authority doesn't answer, and how long accepted e-invoices are kept.",
+      "readOnly": "You can see this policy but not change it.",
+      "retryTitle": "Retries",
+      "retryHint": "After a failed send the wait doubles each time, from the first wait up to the longest.",
+      "base": "First wait (seconds)",
+      "baseHint": "5 to 3600.",
+      "max": "Longest wait (seconds)",
+      "maxHint": "5 to 86400, not less than the first wait.",
+      "schedule": "Waits",
+      "retentionTitle": "Keeping",
+      "years": "Keep for (years)",
+      "yearsHint": "1 to 50 years, unless a country below says otherwise.",
+      "yearsUnit": "years",
+      "byCountry": "By country",
+      "byCountryHint": "A different number of years for invoices of a given country.",
+      "noCountries": "Same for every country.",
+      "country": "Country code",
+      "countryYears": "Years",
+      "addCountry": "Add a country",
+      "removeCountry": "Remove this country",
+      "updatedAt": "Last changed {{time}}",
+      "defaults": "Using the default policy.",
+      "saved": "Policy saved.",
+      "errors": {
+        "base": "Enter 5 to 3600 seconds.",
+        "max": "Enter 5 to 86400 seconds.",
+        "maxBelowBase": "The longest wait can't be less than the first.",
+        "years": "Enter 1 to 50 years.",
+        "country": "Enter a two-letter country code, e.g. JO.",
+        "countryTwice": "This country is already listed."
+      }
+    },
+    "reasons": {
+      "title": "Rejection reasons",
+      "description": "What each code returned by the tax authority means, and what to do about it.",
+      "tabs": {
+        "catalog": "Catalogue",
+        "unmapped": "Not classified"
+      },
+      "search": "Search reasons",
+      "clearSearch": "Clear search",
+      "country": "Country code",
+      "countryShort": "Country",
+      "category": "Category",
+      "allCategories": "All categories",
+      "code": "Authority code",
+      "codeHint": "Exactly as the tax authority sends it.",
+      "messageAr": "Meaning (Arabic)",
+      "messageEn": "Meaning (English)",
+      "actionAr": "What to do (Arabic)",
+      "actionEn": "What to do (English)",
+      "retryable": "Can be sent again",
+      "retryableHint": "The invoice can be resent as it is (e.g. the authority was down).",
+      "retryBadge": "Resendable",
+      "active": "In use",
+      "inactive": "Not in use",
+      "whatToDo": "What to do",
+      "add": "Add reason",
+      "addTitle": "New rejection reason",
+      "editTitle": "Edit rejection reason",
+      "editNamed": "Edit {{code}}",
+      "sheetHint": "Write the meaning and the fix in plain words for the cashier and accountant.",
+      "saved": "Reason saved.",
+      "empty": "No reasons match",
+      "noUnmapped": "Every code is classified",
+      "noUnmappedHint": "New codes from the authority appear here.",
+      "unclassified": "Not classified",
+      "documents_one": "1 invoice",
+      "documents_other": "{{count}} invoices",
+      "lastSeen": "last seen {{time}}",
+      "classify": "Classify",
+      "errors": {
+        "country": "Enter a two-letter country code, e.g. JO.",
+        "code": "Enter the code.",
+        "required": "Fill this in."
+      }
+    },
+    "archive": {
+      "title": "E-invoice archive",
+      "description": "Accepted e-invoices are archived about a minute after acceptance and kept for the retention period.",
+      "neverDeleted": "Nothing in the archive is ever deleted, even after its keeping period ends.",
+      "tabs": {
+        "documents": "Invoices",
+        "exports": "Exports"
+      },
+      "branch": "Branch",
+      "country": "Country code",
+      "acceptedFrom": "Accepted from",
+      "acceptedTo": "Accepted to",
+      "number": "Invoice",
+      "amount": "Total",
+      "accepted": "Accepted",
+      "keptUntil": "Kept until",
+      "retentionElapsed": "Period ended",
+      "authorityRef": "Authority ref.",
+      "kinds": {
+        "invoice": "Invoice",
+        "credit_note": "Credit note",
+        "debit_note": "Debit note"
+      },
+      "empty": "Nothing archived",
+      "emptyHint": "Accepted e-invoices show here shortly after acceptance.",
+      "previous": "Previous",
+      "next": "Next",
+      "runNow": "Archive now",
+      "ran": "Archiving ran.",
+      "export": "Export",
+      "exportTitle": "Export the archive",
+      "exportHint": "Choose the acceptance period. Every export is recorded.",
+      "download": "Download",
+      "downloaded": "Archive downloaded.",
+      "downloadedCount_one": "Archive downloaded (1 invoice).",
+      "downloadedCount_other": "Archive downloaded ({{count}} invoices).",
+      "format": "File",
+      "formats": {
+        "csv": "CSV index",
+        "json": "JSON"
+      },
+      "formatHint": {
+        "csv": "One line per invoice.",
+        "json": "Full records; can include the signed files."
+      },
+      "payloads": "Include the signed files",
+      "payloadsHint": "Adds the signed XML, the authority's answer and the QR content.",
+      "limitHint": "Up to 20,000 invoices per export; split a longer period.",
+      "noExports": "No exports yet",
+      "exportPeriod": "{{from}} – {{to}}",
+      "exportLine": "Export",
+      "documents_one": "1 invoice",
+      "documents_other": "{{count}} invoices",
+      "errors": {
+        "range": "Choose both dates.",
+        "order": "The start date must be on or before the end date.",
+        "country": "Enter a two-letter country code."
+      }
+    }
   }
 }

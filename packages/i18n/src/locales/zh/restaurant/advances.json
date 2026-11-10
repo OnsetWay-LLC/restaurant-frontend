@@ -26,7 +26,11 @@
     "manual_cashHint": "不从工资扣除，以现金归还。",
     "installmentsText_other": "自 {{month}} 起分 {{count}} 期按月扣还",
     "singleText": "{{month}} 一次性扣还",
-    "cashText": "以现金归还"
+    "cashText": "以现金归还",
+    "percent_salary": "占工资的比例",
+    "percent_salaryHint": "每月工资的一定百分比，直到还清余额。",
+    "percentText": "自 {{month}} 起按税前工资的 {{percent}}%",
+    "percentNetText": "自 {{month}} 起按税后工资的 {{percent}}%"
   },
   "installments": {
     "month": "月份",
@@ -71,7 +75,12 @@
     "empty": "暂无预支",
     "emptyHint": "你的申请及还款情况会显示在这里。",
     "error": "无法加载你的预支。",
-    "retry": "重试"
+    "retry": "重试",
+    "summary": {
+      "open": "未结预支",
+      "remaining": "仍欠金额",
+      "next": "下一期"
+    }
   },
   "list": {
     "title": "员工预支",
@@ -123,7 +132,10 @@
     "previewNote": "四舍五入的差额计入最后一期。",
     "note": "备注（可选）",
     "submit": "批准",
-    "done": "{{number}} 已批准，可以发放。"
+    "done": "{{number}} 已批准，可以发放。",
+    "percent": "占工资的百分比",
+    "percentHint": "从 0.01 到 100。",
+    "percentNote": "显示的计划是按基本工资估算的。每月工资核算会按当月工资（税前或税后，依政策）扣除此百分比，不会超过剩余金额；之后的分期会在每次工资核算后重新计算。"
   },
   "pay": {
     "disburseTitle": "发放 {{number}}",
@@ -214,6 +226,181 @@
     "firstMonthRequired": "请选择月份。",
     "firstMonthPast": "该月份已过。",
     "accountRequired": "请选择账户。",
-    "tooLong": "内容过长。"
+    "tooLong": "内容过长。",
+    "percentRequired": "请输入百分比。",
+    "percentRange": "介于 0.01 和 100 之间（最多 2 位小数）。",
+    "overrideRequired": "请写明为何仍然允许。",
+    "overrideTooShort": "至少 10 个字符。",
+    "wholeNumber": "请输入整数。",
+    "atLeastOne": "请输入 1 或更大的数。",
+    "branchRequired": "请选择门店。",
+    "deferRange": "介于 1 到 6 个月之间。"
+  },
+  "eligibility": {
+    "reasons": {
+      "service_too_short": "工龄尚不够",
+      "max_amount_exceeded": "超过单笔预支允许的上限",
+      "max_concurrent_exceeded": "仍在偿还的预支过多",
+      "net_salary_below_minimum": "扣除分期后剩余工资将低于最低额",
+      "other": "不符合预支政策"
+    },
+    "suggested_one": "试试 {{count}} 期",
+    "suggested_other": "试试 {{count}} 期",
+    "maxAllowed": "最高允许：{{amount}}",
+    "blockedTitle": "此金额不符合预支政策",
+    "blockedHint": "请修改金额，或请有权限的人仍然批准。",
+    "blockedOverrideHint": "您仍可提交：请在下方写明原因。原因会保存在申请中。",
+    "warnTitle": "不符合预支政策",
+    "warnHint": "仍可提交；审批人会看到原因。",
+    "overrideReason": "仍然允许的原因",
+    "overrideReasonHint": "10 到 500 个字符。保存在申请中。",
+    "notEligibleTitle": "此申请不符合预支政策",
+    "notEligibleHint": "该政策仅作提醒，因此已提交。批准前请查看原因。",
+    "overriddenTitle": "已允许超出预支政策",
+    "overriddenBecause": "原因：{{reason}}"
+  },
+  "reschedule": {
+    "open": "更改计划",
+    "title": "更改 {{number}} 的计划",
+    "description": "{{name}} 仍欠 {{left}}。新计划仅适用于剩余部分；已扣除的分期保持不变。",
+    "submit": "保存新计划",
+    "done": "{{number}}：新的还款计划已保存。",
+    "preview": "新计划",
+    "previewNote": "四舍五入的余数计入最后一期。",
+    "reason": "原因"
+  },
+  "defer": {
+    "open": "延期",
+    "title": "延期第 {{number}} 期",
+    "description": "{{month}} 到期 {{amount}} — {{name}}。这一期及之后的每一期会一起顺延。",
+    "submit": "延期",
+    "done_one": "分期已延期 {{count}} 个月。",
+    "done_other": "分期已延期 {{count}} 个月。",
+    "limitTitle": "此预支不能再延期",
+    "limitHint": "请改为更改整个还款计划。",
+    "months": "顺延",
+    "monthsOption_one": "{{count}} 个月",
+    "monthsOption_other": "{{count}} 个月",
+    "preview": "新的月份",
+    "reason": "原因"
+  },
+  "changes": {
+    "tab": "计划变更",
+    "error": "无法加载计划历史。",
+    "empty": "没有计划变更",
+    "emptyHint": "新计划和延期的分期会连同原因显示在这里。",
+    "kinds": {
+      "reschedule": "计划已更改",
+      "defer": "分期已延期",
+      "other": "变更"
+    },
+    "before": "之前：{{plan}}",
+    "after": "之后：{{plan}}",
+    "deferredBy_one": "顺延 {{count}} 个月",
+    "deferredBy_other": "顺延 {{count}} 个月"
+  },
+  "policy": {
+    "title": "预支政策",
+    "description": "申请预支时检查的限额：餐厅的默认政策，以及需要时门店自己的政策。",
+    "addDefault": "添加默认政策",
+    "addBranch": "添加门店政策",
+    "empty": "没有预支政策",
+    "emptyHint": "没有政策时，申请不会按任何限额检查。",
+    "default": "餐厅默认",
+    "defaultHint": "适用于没有自己政策的每家门店。",
+    "branchHint": "在此门店适用，取代默认政策。",
+    "otherBranch": "门店",
+    "inactive": "已关闭",
+    "inactiveHint": "已关闭：此门店的申请不检查。",
+    "edit": "编辑",
+    "enforcement": {
+      "block": "拦截",
+      "blockHint": "不符合政策的申请不会提交，除非有权限的人写明原因后放行。",
+      "warn": "提醒",
+      "warnHint": "申请会提交；审批人会看到它不符合政策。"
+    },
+    "rules": {
+      "maxFixed": "最高 {{amount}}",
+      "maxPercent": "最高为工资的 {{percent}}%",
+      "minService_one": "工作满 {{count}} 个月后",
+      "minService_other": "工作满 {{count}} 个月后",
+      "maxConcurrent_one": "同时最多 {{count}} 笔未结预支",
+      "maxConcurrent_other": "同时最多 {{count}} 笔未结预支",
+      "maxInstallments_one": "最多 {{count}} 期",
+      "maxInstallments_other": "最多 {{count}} 期",
+      "maxInstallmentPercentGross": "每期最高为税前工资的 {{percent}}%",
+      "maxInstallmentPercentNet": "每期最高为税后工资的 {{percent}}%",
+      "minNet": "剩余工资至少 {{amount}}",
+      "maxDeferrals_one": "允许延期 {{count}} 次",
+      "maxDeferrals_other": "允许延期 {{count}} 次"
+    },
+    "editTitle": "编辑预支政策",
+    "newDefaultTitle": "默认预支政策",
+    "newBranchTitle": "门店预支政策",
+    "formDescription": "留空表示不限。已发放的预支不会更改。",
+    "save": "保存政策",
+    "saved": "预支政策已保存。",
+    "overLimit_one": "{{count}} 笔未结预支超出新的限额。保持原样。",
+    "overLimit_other": "{{count}} 笔未结预支超出新的限额。保持原样。",
+    "branch": "门店",
+    "branchPlaceholder": "请选择门店",
+    "fields": {
+      "active": "启用政策",
+      "enforcement": "申请不符合政策时",
+      "maxAmountType": "单笔预支上限",
+      "maxAmountFixed": "单笔预支上限（金额）",
+      "maxAmountPercent": "单笔预支上限（占工资 %）",
+      "minServiceMonths": "所需工作月数",
+      "maxConcurrent": "同时未结预支",
+      "maxInstallments": "最多分期数",
+      "maxPercentOfSalary": "每期最高（占工资 %）",
+      "minNetSalary": "剩余工资至少",
+      "maxDeferrals": "每笔预支允许延期次数",
+      "percentageBase": "百分比基数"
+    },
+    "activeHint": "关闭：除非门店有自己的政策，否则不检查。",
+    "activeBranchHint": "关闭：此门店的申请完全不检查。",
+    "amountSection": "金额",
+    "maxAmountTypes": {
+      "none": "不限",
+      "fixed": "固定金额",
+      "percent_of_salary": "占工资 %"
+    },
+    "emptyNoLimit": "留空 = 不限。",
+    "maxInstallmentsHint": "最多 60。留空 = 不限。",
+    "maxDeferralsHint": "默认 2。",
+    "salarySection": "工资",
+    "minNetSalaryHint": "扣除分期后必须剩余的金额。留空 = 不限。",
+    "percentageBaseHint": "按工资比例的计划也使用它。",
+    "bases": {
+      "gross": "税前工资",
+      "net": "税后工资"
+    }
+  },
+  "overview": {
+    "title": "预支跟进",
+    "description": "员工仍欠的金额、逾期分期以及本月到期的款项。",
+    "outstanding": "偿还中",
+    "advancesCount_one": "{{count}} 笔预支",
+    "advancesCount_other": "{{count}} 笔预支",
+    "debtors": "欠款员工",
+    "balance": "欠款总额",
+    "dueThisMonth": "本月到期",
+    "installmentsCount_one": "{{count}} 期",
+    "installmentsCount_other": "{{count}} 期",
+    "overdueInstallments": "逾期分期",
+    "overdueEmployees": "逾期员工",
+    "overdueAmount": "逾期金额",
+    "byStatus": "按状态",
+    "overdueTitle": "逾期分期",
+    "noOverdue": "没有逾期分期",
+    "noOverdueHint": "分期所属月份过去后仍未全额扣除，即为逾期。",
+    "columns": {
+      "advance": "员工 — 预支",
+      "installment": "分期",
+      "late": "逾期"
+    },
+    "monthsLate_one": "{{count}} 个月",
+    "monthsLate_other": "{{count}} 个月"
   }
 }

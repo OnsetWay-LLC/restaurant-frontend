@@ -1,0 +1,62 @@
+{
+  "eyebrow": "Rapor kontrolü",
+  "checking": "Rapor kontrol ediliyor…",
+  "tryAgain": "Tekrar dene",
+  "privacy": "Burada yalnızca raporun kimliği gösterilir; rakam veya kişisel bilgi yok.",
+  "noHash": "Bu bağlantı dosyanın parmak izini içermiyordu, bu nedenle dosya içeriği karşılaştırılmadı.",
+  "verdict": {
+    "authentic": {
+      "title": "Gerçek rapor",
+      "description": "Bu rapor düzenlendi ve onaylandı; dosya orijinaliyle eşleşiyor."
+    },
+    "unchecked": {
+      "title": "Rapor bulundu",
+      "description": "Bu rapor düzenlendi ve onaylandı."
+    },
+    "mismatch": {
+      "title": "Dosya değiştirilmiş",
+      "description": "Rapor mevcut ancak bu dosyanın içeriği orijinalinden farklı. Düzenleyenden yeni bir kopya isteyin."
+    },
+    "revoked": {
+      "title": "Rapor iptal edildi",
+      "description": "Düzenleyen bu raporu geri çekti. Güvenmeyin."
+    },
+    "notFound": {
+      "title": "Rapor bulunamadı",
+      "description": "Bu koda sahip onaylı bir rapor yok. Bağlantıyı kontrol edin veya QR'ı yeniden tarayın."
+    }
+  },
+  "errors": {
+    "rateLimited": {
+      "title": "Çok fazla kontrol",
+      "description": "Bir dakika bekleyin, sonra tekrar deneyin."
+    },
+    "network": {
+      "title": "Bağlantı yok",
+      "description": "İnternet bağlantınızı kontrol edin ve tekrar deneyin."
+    },
+    "failed": {
+      "title": "Raporu kontrol edemedik",
+      "description": "Bizim tarafımızda bir sorun oluştu. Birazdan tekrar deneyin."
+    }
+  },
+  "fields": {
+    "organization": "Düzenleyen",
+    "report": "Rapor",
+    "serial": "Seri numarası",
+    "issuedAt": "Düzenlendi",
+    "asOf": "Tarih itibarıyla",
+    "period": "Dönem",
+    "periodValue": "{{from}} – {{to}}",
+    "rows": "Satırlar",
+    "format": "Dosya",
+    "revokedAt": "İptal edildi"
+  },
+  "reports": {
+    "trial_balance": "Mizan",
+    "income_statement": "Gelir tablosu",
+    "balance_sheet": "Bilanço",
+    "cash_flow": "Nakit akışı",
+    "equity_changes": "Özkaynak değişimi"
+  }
+}

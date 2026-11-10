@@ -1,0 +1,109 @@
+{
+  "title": "Rapports certifiés",
+  "description": "Émettez un état financier avec un numéro de série, un code de vérification et un QR que chacun peut contrôler, et gardez la trace de chaque rapport émis.",
+  "common": {
+    "from": "Du",
+    "to": "Au",
+    "branch": "Succursale",
+    "allBranches": "Toutes les succursales",
+    "save": "Enregistrer"
+  },
+  "tabs": {
+    "log": "Émis",
+    "issue": "Émettre un rapport",
+    "template": "En-tête"
+  },
+  "reports": {
+    "keys": {
+      "trial_balance": "Balance de vérification",
+      "income_statement": "Compte de résultat",
+      "balance_sheet": "Bilan",
+      "cash_flow": "Flux de trésorerie",
+      "equity_changes": "Variation des capitaux propres"
+    }
+  },
+  "stamp": {
+    "issued": "Rapport certifié",
+    "serial": "Numéro de série",
+    "verifyCode": "Code de vérification",
+    "verifyUrl": "À vérifier sur",
+    "fingerprint": "Empreinte du fichier",
+    "qr": "QR code pour vérifier ce rapport"
+  },
+  "log": {
+    "report": "Rapport",
+    "allReports": "Tous les rapports",
+    "status": "Statut",
+    "allStatuses": "Tout statut",
+    "statuses": {
+      "valid": "Valide",
+      "revoked": "Révoqué"
+    },
+    "empty": "Aucun rapport certifié pour l'instant",
+    "emptyHint": "Les rapports que vous émettez apparaissent ici.",
+    "details": "Détails",
+    "hide": "Masquer",
+    "revoke": "Révoquer",
+    "revokeTitle": "Révoquer le rapport {{serial}}",
+    "revokeHint": "Quiconque le vérifie verra qu'il a été révoqué. Cette action est irréversible.",
+    "revokeReason": "Motif",
+    "revoked": "Rapport révoqué.",
+    "revokedOn": "Révoqué le {{date}}",
+    "params": {
+      "from": "Du",
+      "to": "Au",
+      "as_of": "Au",
+      "lang": "Langue",
+      "format": "Fichier"
+    }
+  },
+  "issue": {
+    "report": "Rapport",
+    "chooseReport": "Choisissez un rapport",
+    "asOf": "Au",
+    "asOfHint": "Laissez vide pour aujourd'hui.",
+    "format": "Fichier",
+    "formats": {
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "language": "Langue",
+    "languages": {
+      "ar": "Arabe",
+      "en": "Anglais"
+    },
+    "submit": "Émettre et télécharger",
+    "issuing": "Émission…",
+    "done": "Rapport certifié émis.",
+    "savedAs": "Enregistré sous {{name}}",
+    "howTitle": "Comment ça marche",
+    "howHint": "Le fichier porte l'en-tête, la phrase de certification, le numéro de série, le code et le lien de vérification, et une empreinte de son contenu. Chacun peut scanner le QR pour le vérifier.",
+    "errors": {
+      "report": "Choisissez un rapport.",
+      "range": "Ce rapport nécessite les deux dates.",
+      "order": "La date de début doit être égale ou antérieure à la date de fin."
+    }
+  },
+  "template": {
+    "setUrlFirst": "Définissez l'adresse de vérification avant d'émettre des rapports, pour que le QR ouvre la bonne page.",
+    "readOnly": "Seul le propriétaire ou le directeur général peut modifier l'en-tête.",
+    "urlHint": "L'adresse à ouvrir pour vérifier un rapport, p. ex. https://app.example.com",
+    "saved": "En-tête enregistré.",
+    "fields": {
+      "org_name": "Nom de l'organisation (anglais)",
+      "org_name_ar": "Nom de l'organisation (arabe)",
+      "legal_name": "Raison sociale",
+      "tax_number": "Numéro fiscal",
+      "address": "Adresse",
+      "phone": "Téléphone",
+      "header_note": "Note d'en-tête",
+      "footer_text": "Pied de page",
+      "certification_phrase": "Phrase de certification (anglais)",
+      "certification_phrase_ar": "Phrase de certification (arabe)",
+      "verify_base_url": "Adresse de vérification"
+    },
+    "errors": {
+      "url": "Saisissez une adresse web complète commençant par https://"
+    }
+  }
+}

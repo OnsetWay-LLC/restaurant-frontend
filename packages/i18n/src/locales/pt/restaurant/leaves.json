@@ -47,7 +47,9 @@
       "unpaid_to_salary_deduction": "Sem vencimento → salário",
       "conversion_consumption": "Saídas curtas em dias",
       "conversion_to_salary_deduction": "Saídas curtas → salário",
-      "reversal": "Devolvido"
+      "reversal": "Devolvido",
+      "carry_over": "Transferidos do ano passado",
+      "carry_over_expiry": "Dias transferidos expiraram"
     }
   },
   "mine": {
@@ -125,7 +127,9 @@
     "tiersMax": "Até 10 níveis.",
     "timesRange": "Entre 1 e 31.",
     "tierDuplicate": "Outro nível tem este número.",
-    "penaltyDaysRequired": "Dias a descontar (0,5 – 31)."
+    "penaltyDaysRequired": "Dias a descontar (0,5 – 31).",
+    "carryMaxRange": "Acima de 0 e até 365 (dias inteiros ou meios dias).",
+    "carryExpiryRange": "Entre 1 e 24 meses."
   },
   "requests": {
     "title": "Pedidos de férias",
@@ -216,7 +220,11 @@
     "bulkNote": "Quem já tem este tipo neste ano mantém o saldo.",
     "bulkDone_one": "Saldo atribuído a {{count}} funcionário.",
     "bulkDone_other": "Saldo atribuído a {{count}} funcionários.",
-    "bulkNone": "Todos já tinham este saldo."
+    "bulkNone": "Todos já tinham este saldo.",
+    "daysProrataHint": "Vazio = os dias anuais do tipo (reduzidos para quem foi contratado neste ano), mais o que foi transferido.",
+    "prorataNote": "Dias vazios: quem foi contratado neste ano recebe a parte restante do ano, arredondada para meio dia, mais os dias transferidos do ano passado.",
+    "prorated": "Dias vazios darão {{days}} de {{annual}} dias",
+    "proratedHint": "Contratado em {{date}}: a parte restante do ano, arredondada para meio dia — mais os dias transferidos."
   },
   "adjust": {
     "open": "Alterar",
@@ -324,5 +332,47 @@
     "evaluated_other": "{{count}} sanções criadas",
     "evaluatedHint": "{{employees}} funcionários atrasaram; {{cancelled}} antigas substituídas. Aguardam os RH.",
     "review": "Ver penalidades"
+  },
+  "carryOver": {
+    "open": "Transferência",
+    "short_one": "Transfere · expira após {{count}} mês",
+    "short_other": "Transfere · expira após {{count}} meses",
+    "shortCapped_one": "Transfere até {{days}} dias · expira após {{count}} mês",
+    "shortCapped_other": "Transfere até {{days}} dias · expira após {{count}} meses",
+    "title": "Transferência — {{name}}",
+    "description": "O que sobrar deste saldo no fim do ano pode passar para o ano seguinte.",
+    "save": "Salvar",
+    "saved": "Transferência salva para {{name}}.",
+    "enabled": "Transferir para o ano seguinte",
+    "enabledHint": "Desativado por padrão.",
+    "maxDays": "Máximo de dias transferidos",
+    "maxDaysHint": "Vazio = tudo o que sobrar.",
+    "expiryMonths": "Expira após (meses)",
+    "expiryMonthsHint": "De 1 a {{max}}. 3 por padrão.",
+    "rulesTitle": "Como funciona",
+    "rules": "Os dias transferidos são somados ao saldo do ano seguinte e usados primeiro. O que não for usado antes de expirar é retirado."
+  },
+  "rollover": {
+    "open": "Executar transferência",
+    "title": "Executar a transferência de fim de ano",
+    "description": "Passa o que sobrou para o ano seguinte nos tipos de licença que transferem e retira os dias transferidos que expiraram.",
+    "submit": "Executar agora",
+    "done": "{{year}}: {{employees}}, {{days}} dias transferidos.",
+    "employees_one": "{{count}} funcionário",
+    "employees_other": "{{count}} funcionários",
+    "expired_one": "{{count}} saldo transferido expirou ({{days}} dias).",
+    "expired_other": "{{count}} saldos transferidos expiraram ({{days}} dias).",
+    "year": "Ano",
+    "yearHint": "Vazio = o ano atual.",
+    "autoNote": "Também é executada sozinha a cada 6 horas."
+  },
+  "carried": {
+    "title": "Transferidos para {{year}}",
+    "type": "Licença",
+    "days_one": "{{days}} dia",
+    "days_other": "{{days}} dias",
+    "used": "Usados: {{days}}",
+    "expired": "Expirados: {{days}}",
+    "expiresOn": "{{days}} restantes até {{date}}"
   }
 }

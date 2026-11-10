@@ -45,7 +45,9 @@
       "unpaid_to_salary_deduction": "无薪假 → 扣工资",
       "conversion_consumption": "短时请假折算",
       "conversion_to_salary_deduction": "短时请假 → 扣工资",
-      "reversal": "退回"
+      "reversal": "退回",
+      "carry_over": "从去年结转",
+      "carry_over_expiry": "结转天数已过期"
     }
   },
   "mine": {
@@ -120,7 +122,9 @@
     "tiersMax": "最多 10 个等级。",
     "timesRange": "1 到 31 之间。",
     "tierDuplicate": "其他等级已使用此数字。",
-    "penaltyDaysRequired": "扣除天数（0.5–31）。"
+    "penaltyDaysRequired": "扣除天数（0.5–31）。",
+    "carryMaxRange": "大于 0 且最多 365（整天或半天）。",
+    "carryExpiryRange": "介于 1 到 24 个月之间。"
   },
   "requests": {
     "title": "休假申请",
@@ -206,7 +210,11 @@
     "allBranches": "所有分店",
     "bulkNote": "今年已有该类型余额的员工保持不变。",
     "bulkDone_other": "已为 {{count}} 名员工分配余额。",
-    "bulkNone": "所有人都已有此余额。"
+    "bulkNone": "所有人都已有此余额。",
+    "daysProrataHint": "留空 = 该类型的年度天数（今年入职者按比例减少），加上已结转的天数。",
+    "prorataNote": "留空天数：今年入职者获得当年剩余部分，四舍五入到半天，再加上去年结转的天数。",
+    "prorated": "留空天数将给出 {{annual}} 天中的 {{days}} 天",
+    "proratedHint": "{{date}} 入职：当年剩余部分，四舍五入到半天 — 再加上已结转的天数。"
   },
   "adjust": {
     "open": "调整",
@@ -306,5 +314,47 @@
     "evaluated_other": "已生成 {{count}} 条处分",
     "evaluatedHint": "{{employees}} 名员工迟到；替换 {{cancelled}} 条旧处分，待人事审批。",
     "review": "查看处罚"
+  },
+  "carryOver": {
+    "open": "结转",
+    "short_one": "可结转 · {{count}} 个月后过期",
+    "short_other": "可结转 · {{count}} 个月后过期",
+    "shortCapped_one": "最多结转 {{days}} 天 · {{count}} 个月后过期",
+    "shortCapped_other": "最多结转 {{days}} 天 · {{count}} 个月后过期",
+    "title": "结转 — {{name}}",
+    "description": "年底此余额剩下的部分可转入下一年。",
+    "save": "保存",
+    "saved": "已保存 {{name}} 的结转设置。",
+    "enabled": "结转到下一年",
+    "enabledHint": "默认关闭。",
+    "maxDays": "最多结转天数",
+    "maxDaysHint": "留空 = 全部剩余。",
+    "expiryMonths": "过期时间（月）",
+    "expiryMonthsHint": "从 1 到 {{max}}。默认 3。",
+    "rulesTitle": "运作方式",
+    "rules": "结转的天数会加到下一年的余额中并优先使用。过期前未使用的部分会被收回。"
+  },
+  "rollover": {
+    "open": "执行结转",
+    "title": "执行年终结转",
+    "description": "为可结转的假期类型把剩余天数转入下一年，并收回已过期的结转天数。",
+    "submit": "立即执行",
+    "done": "{{year}}：{{employees}}，结转 {{days}} 天。",
+    "employees_one": "{{count}} 名员工",
+    "employees_other": "{{count}} 名员工",
+    "expired_one": "{{count}} 笔结转余额已过期（{{days}} 天）。",
+    "expired_other": "{{count}} 笔结转余额已过期（{{days}} 天）。",
+    "year": "年份",
+    "yearHint": "留空 = 当前年份。",
+    "autoNote": "也会每 6 小时自动执行一次。"
+  },
+  "carried": {
+    "title": "结转到 {{year}} 年",
+    "type": "假期",
+    "days_one": "{{days}} 天",
+    "days_other": "{{days}} 天",
+    "used": "已使用：{{days}}",
+    "expired": "已过期：{{days}}",
+    "expiresOn": "至 {{date}} 剩余 {{days}}"
   }
 }

@@ -47,7 +47,9 @@
       "unpaid_to_salary_deduction": "Non retribuito → stipendio",
       "conversion_consumption": "Permessi brevi in giorni",
       "conversion_to_salary_deduction": "Permessi brevi → stipendio",
-      "reversal": "Restituito"
+      "reversal": "Restituito",
+      "carry_over": "Riportati dall’anno scorso",
+      "carry_over_expiry": "Giorni riportati scaduti"
     }
   },
   "mine": {
@@ -125,7 +127,9 @@
     "tiersMax": "Fino a 10 livelli.",
     "timesRange": "Tra 1 e 31.",
     "tierDuplicate": "Un altro livello ha questo numero.",
-    "penaltyDaysRequired": "Giorni da trattenere (0,5 – 31)."
+    "penaltyDaysRequired": "Giorni da trattenere (0,5 – 31).",
+    "carryMaxRange": "Sopra 0 e fino a 365 (giorni interi o mezze giornate).",
+    "carryExpiryRange": "Tra 1 e 24 mesi."
   },
   "requests": {
     "title": "Richieste di ferie",
@@ -216,7 +220,11 @@
     "bulkNote": "Chi ha già questo tipo per l’anno mantiene il saldo.",
     "bulkDone_one": "Saldo assegnato a {{count}} dipendente.",
     "bulkDone_other": "Saldo assegnato a {{count}} dipendenti.",
-    "bulkNone": "Tutti avevano già questo saldo."
+    "bulkNone": "Tutti avevano già questo saldo.",
+    "daysProrataHint": "Vuoto = i giorni annuali del tipo (ridotti per chi è assunto quest’anno), più quelli riportati.",
+    "prorataNote": "Giorni vuoti: chi è assunto quest’anno riceve la parte di anno rimasta, arrotondata alla mezza giornata, più gli eventuali giorni riportati dall’anno scorso.",
+    "prorated": "I giorni vuoti daranno {{days}} di {{annual}} giorni",
+    "proratedHint": "Assunto il {{date}}: la parte di anno rimasta, arrotondata alla mezza giornata — più gli eventuali giorni riportati."
   },
   "adjust": {
     "open": "Modifica",
@@ -324,5 +332,47 @@
     "evaluated_other": "{{count}} sanzioni create",
     "evaluatedHint": "{{employees}} dipendenti in ritardo; {{cancelled}} vecchie sostituite. In attesa di HR.",
     "review": "Vedi le sanzioni"
+  },
+  "carryOver": {
+    "open": "Riporto",
+    "short_one": "Si riporta · scade dopo {{count}} mese",
+    "short_other": "Si riporta · scade dopo {{count}} mesi",
+    "shortCapped_one": "Riporta fino a {{days}} giorni · scade dopo {{count}} mese",
+    "shortCapped_other": "Riporta fino a {{days}} giorni · scade dopo {{count}} mesi",
+    "title": "Riporto — {{name}}",
+    "description": "Ciò che resta di questo saldo a fine anno può passare all’anno successivo.",
+    "save": "Salva",
+    "saved": "Riporto salvato per {{name}}.",
+    "enabled": "Riporta all’anno successivo",
+    "enabledHint": "Disattivato per impostazione predefinita.",
+    "maxDays": "Massimo di giorni riportati",
+    "maxDaysHint": "Vuoto = tutto ciò che resta.",
+    "expiryMonths": "Scade dopo (mesi)",
+    "expiryMonthsHint": "Da 1 a {{max}}. 3 per impostazione predefinita.",
+    "rulesTitle": "Come funziona",
+    "rules": "I giorni riportati si sommano al saldo dell’anno successivo e vengono usati per primi. Ciò che non viene usato prima della scadenza viene ritirato."
+  },
+  "rollover": {
+    "open": "Esegui riporto",
+    "title": "Esegui il riporto di fine anno",
+    "description": "Sposta ciò che resta all’anno successivo per i tipi di permesso riportabili e ritira i giorni riportati scaduti.",
+    "submit": "Esegui ora",
+    "done": "{{year}}: {{employees}}, {{days}} giorni riportati.",
+    "employees_one": "{{count}} dipendente",
+    "employees_other": "{{count}} dipendenti",
+    "expired_one": "{{count}} saldo riportato è scaduto ({{days}} giorni).",
+    "expired_other": "{{count}} saldi riportati sono scaduti ({{days}} giorni).",
+    "year": "Anno",
+    "yearHint": "Vuoto = l’anno in corso.",
+    "autoNote": "Viene eseguito anche da solo ogni 6 ore."
+  },
+  "carried": {
+    "title": "Riportati nel {{year}}",
+    "type": "Permesso",
+    "days_one": "{{days}} giorno",
+    "days_other": "{{days}} giorni",
+    "used": "Usati: {{days}}",
+    "expired": "Scaduti: {{days}}",
+    "expiresOn": "{{days}} fino al {{date}}"
   }
 }

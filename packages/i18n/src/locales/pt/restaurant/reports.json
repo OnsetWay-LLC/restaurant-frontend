@@ -1,0 +1,109 @@
+{
+  "title": "Relatórios certificados",
+  "description": "Emita uma demonstração financeira com número de série, código de verificação e um QR que qualquer pessoa pode conferir, e mantenha o registro de cada relatório emitido.",
+  "common": {
+    "from": "De",
+    "to": "Até",
+    "branch": "Filial",
+    "allBranches": "Todas as filiais",
+    "save": "Salvar"
+  },
+  "tabs": {
+    "log": "Emitido",
+    "issue": "Emitir um relatório",
+    "template": "Papel timbrado"
+  },
+  "reports": {
+    "keys": {
+      "trial_balance": "Balancete",
+      "income_statement": "Demonstração do resultado",
+      "balance_sheet": "Balanço patrimonial",
+      "cash_flow": "Fluxo de caixa",
+      "equity_changes": "Mutações do patrimônio líquido"
+    }
+  },
+  "stamp": {
+    "issued": "Relatório certificado",
+    "serial": "Número de série",
+    "verifyCode": "Código de verificação",
+    "verifyUrl": "Confira em",
+    "fingerprint": "Impressão digital do arquivo",
+    "qr": "QR code para conferir este relatório"
+  },
+  "log": {
+    "report": "Relatório",
+    "allReports": "Todos os relatórios",
+    "status": "Status",
+    "allStatuses": "Qualquer status",
+    "statuses": {
+      "valid": "Válido",
+      "revoked": "Revogado"
+    },
+    "empty": "Ainda sem relatórios certificados",
+    "emptyHint": "Os relatórios que você emitir aparecem aqui.",
+    "details": "Detalhes",
+    "hide": "Ocultar",
+    "revoke": "Revogar",
+    "revokeTitle": "Revogar o relatório {{serial}}",
+    "revokeHint": "Quem conferir verá que foi revogado. Isso não pode ser desfeito.",
+    "revokeReason": "Motivo",
+    "revoked": "Relatório revogado.",
+    "revokedOn": "Revogado em {{date}}",
+    "params": {
+      "from": "De",
+      "to": "Até",
+      "as_of": "Em",
+      "lang": "Idioma",
+      "format": "Arquivo"
+    }
+  },
+  "issue": {
+    "report": "Relatório",
+    "chooseReport": "Escolha um relatório",
+    "asOf": "Em",
+    "asOfHint": "Deixe vazio para hoje.",
+    "format": "Arquivo",
+    "formats": {
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "language": "Idioma",
+    "languages": {
+      "ar": "Árabe",
+      "en": "Inglês"
+    },
+    "submit": "Emitir e baixar",
+    "issuing": "Emitindo…",
+    "done": "Relatório certificado emitido.",
+    "savedAs": "Salvo como {{name}}",
+    "howTitle": "Como funciona",
+    "howHint": "O arquivo traz o papel timbrado, a frase de certificação, o número de série, o código e o link de verificação e uma impressão digital do conteúdo. Qualquer pessoa pode escanear o QR para conferir.",
+    "errors": {
+      "report": "Escolha um relatório.",
+      "range": "Este relatório precisa das duas datas.",
+      "order": "A data inicial deve ser igual ou anterior à data final."
+    }
+  },
+  "template": {
+    "setUrlFirst": "Defina o endereço de verificação antes de emitir relatórios, para o QR abrir a página certa.",
+    "readOnly": "Só o proprietário ou o gerente geral pode alterar o papel timbrado.",
+    "urlHint": "O endereço que as pessoas abrem para conferir um relatório, ex.: https://app.example.com",
+    "saved": "Papel timbrado salvo.",
+    "fields": {
+      "org_name": "Nome da organização (inglês)",
+      "org_name_ar": "Nome da organização (árabe)",
+      "legal_name": "Razão social",
+      "tax_number": "Número fiscal",
+      "address": "Endereço",
+      "phone": "Telefone",
+      "header_note": "Nota de cabeçalho",
+      "footer_text": "Rodapé",
+      "certification_phrase": "Frase de certificação (inglês)",
+      "certification_phrase_ar": "Frase de certificação (árabe)",
+      "verify_base_url": "Endereço de verificação"
+    },
+    "errors": {
+      "url": "Digite um endereço web completo começando com https://"
+    }
+  }
+}

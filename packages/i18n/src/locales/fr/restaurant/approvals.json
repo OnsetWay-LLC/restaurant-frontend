@@ -48,7 +48,8 @@
         "title": "Approbation par niveaux",
         "description": "Chaque niveau signe dans l’ordre."
       }
-    }
+    },
+    "parentBranch": "Approbation de la succursale mère"
   },
   "decide": {
     "cancel": "Annuler",
@@ -152,8 +153,18 @@
       "tooLong": "Trop long.",
       "tooManyLevels": "Jusqu’à 5 niveaux.",
       "levelsRequired": "Ajoutez au moins un niveau.",
-      "levelEmpty": "Choisissez au moins un rôle ou une personne pour ce niveau."
-    }
+      "levelEmpty": "Choisissez au moins un rôle ou une personne pour ce niveau.",
+      "amountInvalid": "Saisissez un montant avec 3 décimales au plus.",
+      "rangeInvalid": "La limite supérieure doit être supérieure à la limite inférieure."
+    },
+    "amountRange": "S'applique aux valeurs",
+    "amountRangeHint": "Facultatif. Le niveau ne signe que les documents à partir de cette valeur jusqu'à la limite supérieure (exclue).",
+    "amountFrom": "De",
+    "amountTo": "Jusqu'à",
+    "amountNoLimit": "Sans limite",
+    "rangeBetween": "{{from}} – {{to}}",
+    "rangeFrom": "à partir de {{from}}",
+    "rangeBelow": "moins de {{to}}"
   },
   "inbox": {
     "title": "En attente de ma signature",

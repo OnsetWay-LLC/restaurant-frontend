@@ -1,0 +1,109 @@
+{
+  "title": "Onaylı raporlar",
+  "description": "Seri numarası, doğrulama kodu ve herkesin kontrol edebileceği bir QR ile mali tablo düzenleyin; düzenlenen her raporun kaydını tutun.",
+  "common": {
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "branch": "Şube",
+    "allBranches": "Tüm şubeler",
+    "save": "Kaydet"
+  },
+  "tabs": {
+    "log": "Düzenlendi",
+    "issue": "Rapor düzenle",
+    "template": "Antetli kâğıt"
+  },
+  "reports": {
+    "keys": {
+      "trial_balance": "Mizan",
+      "income_statement": "Gelir tablosu",
+      "balance_sheet": "Bilanço",
+      "cash_flow": "Nakit akışı",
+      "equity_changes": "Özkaynak değişimi"
+    }
+  },
+  "stamp": {
+    "issued": "Onaylı rapor",
+    "serial": "Seri numarası",
+    "verifyCode": "Doğrulama kodu",
+    "verifyUrl": "Şuradan kontrol edin",
+    "fingerprint": "Dosya parmak izi",
+    "qr": "Bu raporu kontrol etmek için QR kodu"
+  },
+  "log": {
+    "report": "Rapor",
+    "allReports": "Tüm raporlar",
+    "status": "Durum",
+    "allStatuses": "Herhangi bir durum",
+    "statuses": {
+      "valid": "Geçerli",
+      "revoked": "İptal edildi"
+    },
+    "empty": "Henüz onaylı rapor yok",
+    "emptyHint": "Düzenlediğiniz raporlar burada görünür.",
+    "details": "Ayrıntılar",
+    "hide": "Gizle",
+    "revoke": "İptal et",
+    "revokeTitle": "{{serial}} raporunu iptal et",
+    "revokeHint": "Kontrol eden herkes iptal edildiğini görür. Bu geri alınamaz.",
+    "revokeReason": "Neden",
+    "revoked": "Rapor iptal edildi.",
+    "revokedOn": "{{date}} tarihinde iptal edildi",
+    "params": {
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "as_of": "Tarih itibarıyla",
+      "lang": "Dil",
+      "format": "Dosya"
+    }
+  },
+  "issue": {
+    "report": "Rapor",
+    "chooseReport": "Rapor seçin",
+    "asOf": "Tarih itibarıyla",
+    "asOfHint": "Bugün için boş bırakın.",
+    "format": "Dosya",
+    "formats": {
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "language": "Dil",
+    "languages": {
+      "ar": "Arapça",
+      "en": "İngilizce"
+    },
+    "submit": "Düzenle ve indir",
+    "issuing": "Düzenleniyor…",
+    "done": "Onaylı rapor düzenlendi.",
+    "savedAs": "{{name}} olarak kaydedildi",
+    "howTitle": "Nasıl çalışır",
+    "howHint": "Dosyada antetli kâğıt, onay cümlesi, seri numarası, doğrulama kodu ve bağlantısı ile içeriğinin parmak izi bulunur. Herkes kontrol etmek için QR'ı tarayabilir.",
+    "errors": {
+      "report": "Bir rapor seçin.",
+      "range": "Bu rapor için iki tarih de gerekir.",
+      "order": "Başlangıç tarihi bitiş tarihinden önce veya aynı gün olmalıdır."
+    }
+  },
+  "template": {
+    "setUrlFirst": "QR doğru sayfayı açsın diye rapor düzenlemeden önce doğrulama adresini ayarlayın.",
+    "readOnly": "Antetli kâğıdı yalnızca sahip veya genel müdür değiştirebilir.",
+    "urlHint": "Bir raporu kontrol etmek için açılan adres, ör. https://app.example.com",
+    "saved": "Antetli kâğıt kaydedildi.",
+    "fields": {
+      "org_name": "Kuruluş adı (İngilizce)",
+      "org_name_ar": "Kuruluş adı (Arapça)",
+      "legal_name": "Ticari unvan",
+      "tax_number": "Vergi numarası",
+      "address": "Adres",
+      "phone": "Telefon",
+      "header_note": "Üst bilgi notu",
+      "footer_text": "Alt bilgi",
+      "certification_phrase": "Onay cümlesi (İngilizce)",
+      "certification_phrase_ar": "Onay cümlesi (Arapça)",
+      "verify_base_url": "Doğrulama adresi"
+    },
+    "errors": {
+      "url": "https:// ile başlayan tam bir web adresi girin"
+    }
+  }
+}

@@ -101,6 +101,33 @@
       "maxOptions": "Le maximum ne peut pas dépasser le nombre d'options disponibles.",
       "defaults": "Il y a plus d'options par défaut que le maximum ne l'autorise.",
       "price": "Saisissez la variation de prix sous forme de nombre."
+    },
+    "layer": {
+      "title": "Couches « Composez votre commande »",
+      "hint": "Ce que chaque option ajoute au plat que les clients voient se composer.",
+      "kind": "Plat",
+      "kindHint": "Liste les ingrédients de ce plat à choisir.",
+      "drawing": "Dessiné comme",
+      "noMatch": "Aucun ingrédient correspondant",
+      "none": "Rien de dessiné",
+      "unknown": "Un dessin que cet écran ne connaît pas",
+      "count": "Combien",
+      "countNone": "Non défini",
+      "times_one": "{{count}} fois",
+      "times_other": "{{count}} fois",
+      "addImage": "Ajouter une image",
+      "replaceImage": "Remplacer l’image",
+      "removeImage": "Supprimer l’image",
+      "imageHint": "Un PNG ou WebP détouré, jusqu’à 2 Mo. Affiché à la place du dessin.",
+      "saveFirst": "Enregistrez d’abord le groupe pour ajouter une image à cette option.",
+      "imageSaved": "Image enregistrée",
+      "imageRemoved": "Image supprimée",
+      "errors": {
+        "art": "Le nom de ce dessin est trop long.",
+        "count": "Choisissez de 1 à 5 fois.",
+        "imageType": "Utilisez une image PNG ou WebP.",
+        "imageSize": "L’image doit faire 2 Mo ou moins."
+      }
     }
   },
   "items": {
@@ -239,7 +266,8 @@
       "barcodeRepeated": "Ce code-barres apparaît deux fois.",
       "tooManyImages_one": "Vous pouvez ajouter jusqu'à {{count}} photo.",
       "tooManyImages_other": "Vous pouvez ajouter jusqu'à {{count}} photos.",
-      "fixFirst": "Complétez d'abord les champs en surbrillance."
+      "fixFirst": "Complétez d'abord les champs en surbrillance.",
+      "badge": "Une étiquette peut compter jusqu’à 40 caractères."
     },
     "saveChanges": "Enregistrer les modifications",
     "saved": "Modifications enregistrées",
@@ -264,7 +292,11 @@
       "inactive": "Plat en pause",
       "draft": "Plat restauré en brouillon",
       "archived": "Plat archivé"
-    }
+    },
+    "badgeLabelsHint_one": "Une courte étiquette sur l’article, comme « Nouveau », dans chaque langue du menu. Jusqu’à {{count}} caractère chacune.",
+    "badgeLabelsHint_other": "Une courte étiquette sur l’article, comme « Nouveau », dans chaque langue du menu. Jusqu’à {{count}} caractères chacune.",
+    "channelsHint": "L’article n’apparaît que sur les menus des canaux que vous cochez.",
+    "builderDishHint": "Les clients voient ce plat se composer pendant qu’ils choisissent des suppléments. Définissez ce que dessine chaque supplément dans Groupes de suppléments."
   },
   "prices": {
     "saved": "Prix enregistré",

@@ -104,6 +104,84 @@ import {
 } from "lucide-react";
 
 import {
+  Archive as EinArchiveIcon,
+  DatabaseBackup as BackupIcon,
+  EyeOff as FieldAccessIcon,
+  FileBadge as CertifiedReportIcon,
+  FileWarning as RejectionReasonIcon,
+  Grid3x3 as RoleMatrixIcon,
+  RefreshCcw as EinPolicyIcon,
+  Scale as SodIcon,
+  ScrollText as AuditLogIcon,
+  ShieldQuestion as RestoreApprovalIcon,
+  UserRoundSearch as MyActivityIcon,
+} from "lucide-react";
+
+import {
+  AuditLogPage,
+} from "./security/audit/AuditLogPage";
+
+import {
+  MyActivityPage,
+} from "./security/audit/MyActivityPage";
+
+import {
+  SEC_AUDIT,
+} from "./security/audit/audit-logic";
+
+import {
+  FieldPermissionsPage,
+} from "./security/governance/FieldPermissionsPage";
+
+import {
+  RoleMatrixPage,
+} from "./security/governance/RoleMatrixPage";
+
+import {
+  SodRulesPage,
+} from "./security/governance/SodRulesPage";
+
+import {
+  GOV,
+} from "./security/governance/governance-logic";
+
+import {
+  CertifiedReportsPage,
+} from "./reports/CertifiedReportsPage";
+
+import {
+  RPT,
+} from "./reports/reports-logic";
+
+import {
+  BackupsPage,
+} from "./settings/backup/BackupsPage";
+
+import {
+  RestoreRequestsPage,
+} from "./settings/backup/RestoreRequestsPage";
+
+import {
+  BACKUP,
+} from "./settings/backup/backup-logic";
+
+import {
+  EinvoiceArchivePage,
+} from "./tax/einvoicing/EinvoiceArchivePage";
+
+import {
+  EinvoicingPolicyPage,
+} from "./tax/einvoicing/EinvoicingPolicyPage";
+
+import {
+  RejectionReasonsPage,
+} from "./tax/einvoicing/RejectionReasonsPage";
+
+import {
+  EIN,
+} from "./tax/einvoicing/einvoicing-logic";
+
+import {
   ApprovalInboxPage,
 } from "./approvals/ApprovalInboxPage";
 
@@ -210,6 +288,14 @@ import {
 import {
   AdvancesPage,
 } from "./hr/advances/AdvancesPage";
+
+import {
+  AdvancePolicyPage,
+} from "./hr/advances/AdvancePolicyPage";
+
+import {
+  AdvancesOverviewPage,
+} from "./hr/advances/AdvancesOverviewPage";
 
 import {
   MonthlySheetPage,
@@ -323,6 +409,34 @@ import {
 import {
   TransferTemplatesPage,
 } from "./inventory/transfers/TransferTemplatesPage";
+
+import {
+  IntercompanyPage,
+} from "./inventory/transfers/IntercompanyPage";
+
+import {
+  PendingVariancesPage,
+} from "./inventory/transfers/PendingVariancesPage";
+
+import {
+  RecurringTransfersPage,
+} from "./inventory/transfers/RecurringTransfersPage";
+
+import {
+  TransferPricingPage,
+} from "./inventory/transfers/TransferPricingPage";
+
+import {
+  TransferSettingsPage,
+} from "./inventory/transfers/TransferSettingsPage";
+
+import {
+  TransferSuggestionsPage,
+} from "./inventory/transfers/TransferSuggestionsPage";
+
+import {
+  ReservationsPage,
+} from "./inventory/reservations/ReservationsPage";
 
 import {
   VoucherDetailPage,
@@ -793,6 +907,14 @@ import {
   UsersListPage,
 } from "./security/users/UsersListPage";
 
+import {
+  BANKING_FEATURES,
+} from "./banking/banking-features";
+
+import {
+  CRM_FEATURES,
+} from "./crm/crm-features";
+
 import type {
   FeatureDefinition,
 } from "./feature.types";
@@ -920,6 +1042,59 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     hidden: true,
     parentKey: "roles",
     element: <RoleDetailPage />,
+  },
+  /*
+   * W5 §1 + §3 — unified audit log (and my own
+   * activity, any user), field access,
+   * separation of duties, role × permission.
+   */
+  {
+    key: "audit-log",
+    section: "security",
+    path: "security/audit",
+    labelKey: "navigation.auditLog",
+    descriptionKey: "features.auditLog",
+    icon: AuditLogIcon,
+    permission: SEC_AUDIT.view,
+    element: <AuditLogPage />,
+  },
+  {
+    key: "my-activity",
+    section: "security",
+    path: "security/my-activity",
+    labelKey: "navigation.myActivity",
+    icon: MyActivityIcon,
+    element: <MyActivityPage />,
+  },
+  {
+    key: "field-permissions",
+    section: "security",
+    path: "security/field-permissions",
+    labelKey: "navigation.fieldPermissions",
+    descriptionKey: "features.fieldPermissions",
+    icon: FieldAccessIcon,
+    permission: GOV.permissionView,
+    element: <FieldPermissionsPage />,
+  },
+  {
+    key: "sod-rules",
+    section: "security",
+    path: "security/sod",
+    labelKey: "navigation.sodRules",
+    descriptionKey: "features.sodRules",
+    icon: SodIcon,
+    permission: GOV.permissionView,
+    element: <SodRulesPage />,
+  },
+  {
+    key: "role-matrix",
+    section: "security",
+    path: "security/role-matrix",
+    labelKey: "navigation.roleMatrix",
+    descriptionKey: "features.roleMatrix",
+    icon: RoleMatrixIcon,
+    permission: GOV.permissionView,
+    element: <RoleMatrixPage />,
   },
 
   /*
@@ -1184,6 +1359,91 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     hidden: true,
     parentKey: "transfers",
     element: <TransferPerformancePage />,
+  },
+  /*
+   * W4 TRF/WHS §2–§6: transfer tools (from
+   * the ⋯ menu on the transfers list).
+   */
+  {
+    key: "transfer-settings",
+    section: "inventory",
+    path: "inventory/transfers/settings",
+    labelKey: "navigation.transferSettings",
+    icon: ArrowLeftRight,
+    permission: TRF.settingsView,
+    tenantOnly: true,
+    hidden: true,
+    parentKey: "transfers",
+    element: <TransferSettingsPage />,
+  },
+  {
+    key: "transfer-pending-variances",
+    section: "inventory",
+    path: "inventory/transfers/pending-variances",
+    labelKey: "navigation.transferPendingVariances",
+    icon: ArrowLeftRight,
+    permission: TRF.pendingVarianceView,
+    hidden: true,
+    parentKey: "transfers",
+    element: <PendingVariancesPage />,
+  },
+  {
+    key: "transfer-pricing",
+    section: "inventory",
+    path: "inventory/transfers/pricing",
+    labelKey: "navigation.transferPricing",
+    icon: ArrowLeftRight,
+    permission: TRF.pricingView,
+    hidden: true,
+    parentKey: "transfers",
+    element: <TransferPricingPage />,
+  },
+  {
+    key: "transfer-intercompany",
+    section: "inventory",
+    path: "inventory/transfers/intercompany",
+    labelKey: "navigation.transferIntercompany",
+    icon: ArrowLeftRight,
+    permission: TRF.intercompanyView,
+    hidden: true,
+    parentKey: "transfers",
+    element: <IntercompanyPage />,
+  },
+  {
+    key: "transfer-recurring",
+    section: "inventory",
+    path: "inventory/transfers/recurring",
+    labelKey: "navigation.transferRecurring",
+    icon: ArrowLeftRight,
+    permission: TRF.recurringView,
+    hidden: true,
+    parentKey: "transfers",
+    element: <RecurringTransfersPage />,
+  },
+  {
+    key: "transfer-suggestions",
+    section: "inventory",
+    path: "inventory/transfers/suggestions",
+    labelKey: "navigation.transferSuggestions",
+    icon: ArrowLeftRight,
+    permission: TRF.suggestionView,
+    hidden: true,
+    parentKey: "transfers",
+    element: <TransferSuggestionsPage />,
+  },
+  /*
+   * W4 TRF/WHS §7: stock reservations and
+   * available to promise.
+   */
+  {
+    key: "reservations",
+    section: "inventory",
+    path: "inventory/reservations",
+    labelKey: "navigation.reservations",
+    descriptionKey: "features.reservations",
+    icon: LockKeyhole,
+    permission: INV.reservationView,
+    element: <ReservationsPage />,
   },
   {
     key: "transfer-detail",
@@ -1976,6 +2236,13 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   },
 
   /*
+   * CRM C2 — customers, segments, VIP tiers,
+   * privacy requests, retention and settings
+   * (screens: features/crm/crm-features.tsx)
+   */
+  ...CRM_FEATURES,
+
+  /*
    * HR
    * # HR — Employees.md (codes:
    * features/hr/hr-permissions.ts)
@@ -2074,6 +2341,29 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     hidden: true,
     parentKey: "hr-advances",
     element: <AdvancePage />,
+  },
+  /*
+   * W3 HR §3 — advances follow-up, §1 — advance policy
+   */
+  {
+    key: "hr-advances-overview",
+    section: "hr",
+    path: "hr/advances-overview",
+    labelKey: "navigation.advancesOverview",
+    descriptionKey: "features.advancesOverview",
+    icon: PieChart,
+    permission: ADV.view,
+    element: <AdvancesOverviewPage />,
+  },
+  {
+    key: "hr-advance-policy",
+    section: "hr",
+    path: "hr/advance-policy",
+    labelKey: "navigation.advancePolicy",
+    descriptionKey: "features.advancePolicy",
+    icon: ShieldCheck,
+    permission: ADV.view,
+    element: <AdvancePolicyPage />,
   },
   /*
    * HR v1.1 §10 + v1.2 §0 — payroll: one run a
@@ -2562,6 +2852,41 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: TAX.calcLogView,
     element: <CalculationLogPage />,
   },
+  /*
+   * W6 §1 — e-invoicing: retry / keeping
+   * policy, rejection reasons, archive.
+   */
+  {
+    key: "einvoicing-policy",
+    section: "tax",
+    tenantOnly: true,
+    path: "tax/einvoicing/policy",
+    labelKey: "navigation.einvoicingPolicy",
+    descriptionKey: "features.einvoicingPolicy",
+    icon: EinPolicyIcon,
+    permission: EIN.settingsView,
+    element: <EinvoicingPolicyPage />,
+  },
+  {
+    key: "einvoicing-rejection-reasons",
+    section: "tax",
+    path: "tax/einvoicing/rejection-reasons",
+    labelKey: "navigation.einvoicingRejectionReasons",
+    descriptionKey: "features.einvoicingRejectionReasons",
+    icon: RejectionReasonIcon,
+    permission: EIN.documentView,
+    element: <RejectionReasonsPage />,
+  },
+  {
+    key: "einvoicing-archive",
+    section: "tax",
+    path: "tax/einvoicing/archive",
+    labelKey: "navigation.einvoicingArchive",
+    descriptionKey: "features.einvoicingArchive",
+    icon: EinArchiveIcon,
+    permission: EIN.archiveView,
+    element: <EinvoiceArchivePage />,
+  },
   {
     key: "fiscal-periods",
     section: "accounting",
@@ -2612,6 +2937,20 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: Link2,
     permission: ACC.chartView,
     element: <AccountMappingsPage />,
+  },
+  /*
+   * W5 §4 — certified reports: issue, log,
+   * revoke, letterhead.
+   */
+  {
+    key: "certified-reports",
+    section: "accounting",
+    path: "reports/certified",
+    labelKey: "navigation.certifiedReports",
+    descriptionKey: "features.certifiedReports",
+    icon: CertifiedReportIcon,
+    permission: RPT.view,
+    element: <CertifiedReportsPage />,
   },
 
   /*
@@ -2786,4 +3125,35 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: APR.policyView,
     element: <ApprovalSettingsPage />,
   },
+  /*
+   * W5 §5 — backups (encryption) and restore
+   * approval by a second person.
+   */
+  {
+    key: "backups",
+    section: "settings",
+    tenantOnly: true,
+    path: "settings/backups",
+    labelKey: "navigation.backups",
+    descriptionKey: "features.backups",
+    icon: BackupIcon,
+    permission: BACKUP.manage,
+    element: <BackupsPage />,
+  },
+  {
+    key: "restore-requests",
+    section: "settings",
+    tenantOnly: true,
+    path: "settings/restore-requests",
+    labelKey: "navigation.restoreRequests",
+    descriptionKey: "features.restoreRequests",
+    icon: RestoreApprovalIcon,
+    permission: BACKUP.approve,
+    element: <RestoreRequestsPage />,
+  },
+  /*
+   * W1 BNK + CHQ — banking and issued cheques
+   * (screens: features/banking/banking-features.tsx)
+   */
+  ...BANKING_FEATURES,
 ];

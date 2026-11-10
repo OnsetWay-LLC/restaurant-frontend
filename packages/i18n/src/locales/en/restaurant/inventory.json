@@ -2099,5 +2099,459 @@
       "noSources": "No warehouse is linked to send to «{{name}}» yet"
     },
     "routeName": "{{source}} to {{target}}"
+  },
+  "transferAdmin": {
+    "moreTools": "More transfer tools",
+    "estimatedValue": "Estimated value: {{amount}}",
+    "parentApproval": "Also needs parent-branch approval: {{roles}}"
+  },
+  "transferSettings": {
+    "title": "Transfer settings",
+    "description": "Parent-branch approval, escalation timers and who bears differences.",
+    "saved": "Transfer settings saved.",
+    "discard": "Discard changes",
+    "readOnly": "You can view these settings. Only the head office can change them.",
+    "parent": {
+      "title": "Parent-branch approval",
+      "description": "A transfer between two branches also waits for one of these roles before it moves.",
+      "roles": "Who signs for the parent branch",
+      "rolesHint": "Anyone holding one of these roles can sign."
+    },
+    "escalation": {
+      "title": "Escalation",
+      "description": "Remind and escalate requests waiting for a signature and differences left unclassified.",
+      "auto": "The check runs by itself every 15 minutes.",
+      "runNow": "Run the check now",
+      "ran_one": "Check done: {{count}} reminder or escalation sent.",
+      "ran_other": "Check done: {{count}} reminders or escalations sent."
+    },
+    "hours": {
+      "unit": "hours",
+      "approvalRemindAfterHours": {
+        "label": "Remind about an unsigned request after",
+        "hint": "A reminder goes to whoever must sign."
+      },
+      "approvalEscalateAfterHours": {
+        "label": "Escalate an unsigned request after",
+        "hint": "Must be longer than the reminder."
+      },
+      "varianceEscalateAfterHours": {
+        "label": "Escalate an unclassified difference after",
+        "hint": "First level: the branch managers."
+      },
+      "varianceEscalate2AfterHours": {
+        "label": "Mark a difference very late after",
+        "hint": "Second level: goes to the general manager."
+      }
+    },
+    "bearer": {
+      "title": "Who bears a difference",
+      "description": "Whose stock carries a quantity lost between sending and receiving.",
+      "source": {
+        "title": "Sending branch",
+        "description": "The branch that sent the goods."
+      },
+      "destination": {
+        "title": "Receiving branch",
+        "description": "The branch that received the goods."
+      },
+      "split": {
+        "title": "Split",
+        "description": "Shared between the two branches."
+      }
+    },
+    "recurring": {
+      "title": "Recurring transfers",
+      "description": "Allow transfers that are created on a schedule from a template."
+    },
+    "suggestions": {
+      "title": "Transfer suggestions",
+      "description": "Suggest transfers when a warehouse falls below its reorder level."
+    },
+    "errors": {
+      "hours": "Enter whole hours between 1 and 8760.",
+      "escalateAfterRemind": "Escalation must come after the reminder.",
+      "secondAfterFirst": "Must be longer than the first escalation.",
+      "rolesRequired": "Choose at least one role."
+    }
+  },
+  "pendingVariances": {
+    "title": "Stuck transfers",
+    "description": "Transfers waiting too long for a signature or for their differences to be classified.",
+    "total": "Waiting",
+    "critical": "Very late",
+    "kind": "Waiting for",
+    "kinds": {
+      "variance": "Difference to classify",
+      "approval": "Signature"
+    },
+    "branches": "Branches",
+    "qty": "Quantity",
+    "waiting": "Waiting time",
+    "level": "Escalation",
+    "levelN": "Level {{n}}",
+    "veryLate": "Very late",
+    "ageDays": "{{days}} d {{hours}} h",
+    "ageHours_one": "{{count}} hour",
+    "ageHours_other": "{{count}} hours",
+    "empty": {
+      "title": "Nothing is stuck",
+      "description": "Transfers appear here once they wait longer than the escalation timers."
+    }
+  },
+  "transferPricing": {
+    "title": "Transfer pricing",
+    "description": "The price at which branches charge each other for goods sent.",
+    "general": "General policy",
+    "noGeneral": "Not set: transfers are priced at actual cost.",
+    "set": "Set",
+    "edit": "Edit",
+    "removeGeneral": "Remove the general policy",
+    "pairs": "Exceptions for branch pairs",
+    "pairsHint": "An exception for two branches overrides the general policy.",
+    "addPair": "Add exception",
+    "removePair": "Remove this exception",
+    "emptyPairs": {
+      "title": "No exceptions",
+      "description": "Every pair of branches follows the general policy."
+    },
+    "generalTitle": "General transfer price",
+    "pairTitle": "Exception for two branches",
+    "sheetDescription": "Choose actual cost or cost plus a markup.",
+    "sourceBranch": "Sending branch",
+    "destinationBranch": "Receiving branch",
+    "pickBranch": "Choose a branch",
+    "method": "Pricing",
+    "methods": {
+      "actual_cost": {
+        "title": "Actual cost",
+        "description": "Charged at what the goods cost."
+      },
+      "markup_percent": {
+        "title": "Cost + markup",
+        "description": "Cost plus a percentage."
+      }
+    },
+    "markup": "Markup",
+    "markupHint": "Between 0 and 1000, up to 2 decimals.",
+    "markupValue": "Cost + {{percent}}%",
+    "newOnly": "Changes apply to new transfers only.",
+    "ledgerNote": "This is a subsidiary ledger. The journal still posts transfers at cost.",
+    "saved": "Pricing policy saved.",
+    "removeTitle": "Remove this policy?",
+    "removeDescription": "Transfers it covered go back to the general policy, or to actual cost.",
+    "removeConfirm": "Remove",
+    "removed": "Policy removed.",
+    "errors": {
+      "markupRequired": "Enter the markup.",
+      "markupInvalid": "Enter a number between 0 and 1000 with up to 2 decimals.",
+      "branchRequired": "Choose a branch.",
+      "sameBranch": "Choose two different branches."
+    }
+  },
+  "intercompany": {
+    "title": "Due to / due from",
+    "description": "What each branch owes another for goods sent. The sending branch is owed; the receiving branch owes.",
+    "status": "Status",
+    "statuses": {
+      "open": "Open",
+      "settled": "Settled"
+    },
+    "route": "Owed to → owed by",
+    "transferValue": "Transfer value",
+    "deductions": "Deductions",
+    "returned": "Returned: {{amount}}",
+    "writtenOff": "Written off: {{amount}}",
+    "netDue": "Net due",
+    "totalOpen": "Total open",
+    "settle": "Settle",
+    "settleTitle": "Settle {{number}}?",
+    "settleDescription": "Marks {{amount}} as settled between the two branches.",
+    "settleConfirm": "Settle",
+    "settled": "Marked as settled.",
+    "note": "Note",
+    "empty": {
+      "title": "Nothing here",
+      "description": "Entries appear when goods move between branches."
+    }
+  },
+  "recurring": {
+    "title": "Recurring transfers",
+    "description": "Transfers created on a schedule from a template. Each run makes an ordinary draft.",
+    "new": "New recurring transfer",
+    "newTitle": "New recurring transfer",
+    "editTitle": "Edit recurring transfer",
+    "sheetDescription": "Each run creates a draft that goes through the usual stock check and approval.",
+    "name": "Name",
+    "namePlaceholder": "e.g. Abdoun weekly supply",
+    "template": "Template",
+    "pickTemplate": "Choose a template",
+    "noTemplates": "Save a transfer template first.",
+    "frequency": "How often",
+    "frequencies": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly"
+    },
+    "weekday": "Day of the week",
+    "dayOfMonth": "Day of the month",
+    "dayOfMonthHint": "From 1 to {{max}}.",
+    "startOn": "Starts on",
+    "nextRun": "Next run on",
+    "endOn": "Ends on",
+    "autoSubmit": "Submit automatically",
+    "autoSubmitHint": "The draft is sent for approval right away.",
+    "saved": "“{{name}}” saved.",
+    "active": "Active",
+    "paused": "Paused",
+    "activeLabel": "Turn “{{name}}” on or off",
+    "scheduleDaily": "Every day",
+    "scheduleWeekly": "Every {{day}}",
+    "scheduleMonthly": "Monthly on day {{day}}",
+    "nextRunOn": "Next: {{date}}",
+    "until": "Until {{date}}",
+    "lastRun": "Last run {{when}}",
+    "openLast": "Open its transfer",
+    "lastError": "Last run failed: {{reason}}",
+    "runNow": "Run now",
+    "runFailed": "The run failed: {{reason}}",
+    "ranDraft": "Draft {{number}} created.",
+    "ranSubmitted": "Transfer {{number}} created and submitted.",
+    "edit": "Edit “{{name}}”",
+    "delete": "Delete “{{name}}”",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteDescription": "No more transfers will be created from it. Transfers already made stay.",
+    "deleteConfirm": "Delete",
+    "deleted": "“{{name}}” deleted.",
+    "empty": {
+      "title": "No recurring transfers",
+      "description": "Set one up to send the same goods on a schedule."
+    },
+    "errors": {
+      "nameRequired": "Enter a name.",
+      "templateRequired": "Choose a template.",
+      "weekdayRequired": "Choose a day of the week.",
+      "dayOfMonth": "Enter a day from 1 to 28.",
+      "startRequired": "Choose a date.",
+      "startInPast": "The date can't be in the past.",
+      "endBeforeStart": "The end can't be before the start."
+    }
+  },
+  "suggestions": {
+    "title": "Transfer suggestions",
+    "description": "Suggested from reorder levels: a warehouse running low and one that can send.",
+    "generate": "Refresh suggestions",
+    "generated_one": "{{count}} new suggestion, {{expired}} expired.",
+    "generated_other": "{{count}} new suggestions, {{expired}} expired.",
+    "statusLabel": "Suggestion status",
+    "statuses": {
+      "open": "Open",
+      "converted": "Converted",
+      "dismissed": "Dismissed",
+      "expired": "Expired"
+    },
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "draftsHint_one": "makes {{count}} draft request",
+    "draftsHint_other": "makes {{count}} draft requests",
+    "convert": "Make drafts",
+    "converted_one": "{{count}} draft request created.",
+    "converted_other": "{{count}} draft requests created.",
+    "pick": "Select {{name}}",
+    "qtyLine": "Suggested {{qty}} · available at source {{available}}",
+    "short": "The source has less than suggested.",
+    "openTransfer": "Open transfer",
+    "dismiss": "Dismiss {{name}}",
+    "dismissed": "Suggestion dismissed.",
+    "empty": {
+      "title": "No suggestions",
+      "description": "Suggestions appear when a warehouse falls below its reorder level."
+    }
+  },
+  "reservations": {
+    "title": "Stock reservations",
+    "description": "Stock held for a purpose. A reservation never moves stock; it only holds it.",
+    "new": "Hold stock",
+    "newTitle": "Hold stock",
+    "sheetDescription": "Hold a quantity so it isn't promised elsewhere. Nothing moves.",
+    "hold": "Hold",
+    "created": "Stock held.",
+    "item": "Item",
+    "anyItem": "Any item",
+    "warehouse": "Warehouse",
+    "pickWarehouse": "Choose a warehouse",
+    "allWarehouses": "All warehouses",
+    "qty": "Quantity",
+    "qtyHint": "In the item's base unit.",
+    "source": "For",
+    "sources": {
+      "manual": "Manual hold",
+      "production": "Production",
+      "event": "Event or catering",
+      "other": "Other"
+    },
+    "expiresAt": "Expires",
+    "expiresHint": "Released automatically at this time.",
+    "noExpiry": "No expiry",
+    "notes": "Note",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "statuses": {
+      "active": "Active",
+      "consumed": "Used",
+      "released": "Released",
+      "expired": "Expired"
+    },
+    "held": "Held",
+    "ofTotal": "of {{qty}}",
+    "availableNow": "Available to promise here: {{qty}}",
+    "actionQtyHint": "Leave empty for everything still held.",
+    "actions": {
+      "release": {
+        "button": "Release",
+        "title": "Release this reservation?",
+        "description": "{{qty}} is still held. It becomes available again.",
+        "confirm": "Release",
+        "done": "Reservation released."
+      },
+      "consume": {
+        "button": "Mark as used",
+        "title": "Mark this reservation as used?",
+        "description": "{{qty}} is still held. The stock itself moves through its own document.",
+        "confirm": "Mark as used",
+        "done": "Reservation marked as used."
+      }
+    },
+    "atp": {
+      "title": "Available to promise — {{name}}",
+      "totalAvailable": "Available: {{qty}}",
+      "onHand": "On hand",
+      "reserved": "Reserved",
+      "forTransfers": "Held for transfers",
+      "available": "Available"
+    },
+    "empty": {
+      "title": "No reservations",
+      "description": "Hold stock to keep it for an order, an event or production."
+    },
+    "errors": {
+      "itemRequired": "Choose an item.",
+      "warehouseRequired": "Choose a warehouse.",
+      "qtyInvalid": "Enter a quantity above zero with up to 4 decimals.",
+      "qtyExceeds": "More than what is still held.",
+      "expiryInvalid": "Enter a valid date and time.",
+      "expiryPast": "The expiry must be in the future."
+    }
+  },
+  "warehouseRules": {
+    "tab": "Rules",
+    "footnote": "Occupancy is for display only and never blocks a receipt.",
+    "saved": "Warehouse rules saved.",
+    "notSet": "Not set",
+    "occupancy": {
+      "title": "Occupancy",
+      "notConfigured": "Set a capacity below to see how full this warehouse is.",
+      "value": "{{occupied}} of {{max}}",
+      "status": {
+        "ok": "Room available",
+        "warning": "Almost full",
+        "full": "Full"
+      },
+      "notConvertible_one": "{{count}} item couldn't be counted in this unit.",
+      "notConvertible_other": "{{count}} items couldn't be counted in this unit."
+    },
+    "temperature": {
+      "title": "Temperature range",
+      "description": "Set both or leave both empty.",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "capacity": {
+      "title": "Capacity",
+      "description": "How much the warehouse holds, in a unit you choose.",
+      "max": "Maximum capacity",
+      "unit": "Unit",
+      "pickUnit": "Choose a unit"
+    },
+    "mode": {
+      "title": "Allowed items",
+      "description": "Limit which items may be received into this warehouse.",
+      "off": {
+        "title": "Off",
+        "description": "Any item can come in."
+      },
+      "warn": {
+        "title": "Warn",
+        "description": "Items outside the list are recorded on the server only."
+      },
+      "strict": {
+        "title": "Strict",
+        "description": "Items outside the list are refused on the way in."
+      }
+    },
+    "negative": {
+      "title": "Allow negative stock",
+      "on": "Follows the item and general settings.",
+      "off": "Stock here can never go below zero."
+    },
+    "allowed": {
+      "title_one": "Allowed items ({{count}})",
+      "title_other": "Allowed items ({{count}})",
+      "offHint": "The list is kept, but not checked while the mode is off.",
+      "hint": {
+        "warn": "Items outside this list are recorded.",
+        "strict": "Only these items can be received here. Reversals are still allowed."
+      },
+      "add": "Add an item",
+      "added": "Item added to the list.",
+      "remove": "Remove {{name}}",
+      "empty": "No items in the list yet."
+    },
+    "errors": {
+      "number": "Enter a number with up to 2 decimals.",
+      "tempIncomplete": "Set both temperatures or neither.",
+      "tempRange": "The maximum must be above the minimum.",
+      "capacity": "Enter a capacity above zero.",
+      "unitRequired": "Choose the capacity unit.",
+      "strictEmpty": "Add items to the list before turning on strict mode."
+    }
+  },
+  "warehouseAccess": {
+    "tab": "Access",
+    "restricted": {
+      "title": "Restricted warehouse",
+      "description": "Only people with “Operate” can post manual, transfer and count movements here. Sales, purchasing and production are not affected."
+    },
+    "open": {
+      "title": "Open to everyone with the right role",
+      "description": "Giving the first access makes this warehouse restricted. There is no exception for the owner."
+    },
+    "addTitle": "Give access",
+    "addHint": "Grant yourself first if you also work in this warehouse.",
+    "user": "Person",
+    "pickUser": "Choose a person",
+    "expiresOn": "Until",
+    "level": "Access level",
+    "levels": {
+      "view": "View",
+      "operate": "Operate"
+    },
+    "add": "Give access",
+    "added": "Access given.",
+    "empty": "No one has been given access.",
+    "unknownUser": "Unknown person",
+    "until": "Until {{date}}",
+    "expired": "Expired",
+    "noEnd": "No end date",
+    "remove": "Remove access for {{name}}",
+    "removeTitle": "Remove access for {{name}}?",
+    "removeDescription": "They will no longer have this access.",
+    "removeLastDescription": "This is the last valid access: the warehouse will no longer be restricted.",
+    "removeConfirm": "Remove",
+    "removed": "Access removed.",
+    "errors": {
+      "userRequired": "Choose a person.",
+      "expiryFuture": "Choose a date after today."
+    }
   }
 }

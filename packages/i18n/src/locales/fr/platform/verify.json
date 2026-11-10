@@ -1,0 +1,62 @@
+{
+  "eyebrow": "Vérification de rapport",
+  "checking": "Vérification du rapport…",
+  "tryAgain": "Réessayer",
+  "privacy": "Seule l'identité du rapport est affichée ici : aucun chiffre et aucune donnée personnelle.",
+  "noHash": "Ce lien ne contenait pas l'empreinte du fichier ; le contenu du fichier n'a donc pas été comparé.",
+  "verdict": {
+    "authentic": {
+      "title": "Rapport authentique",
+      "description": "Ce rapport a été émis et certifié, et le fichier correspond à l'original."
+    },
+    "unchecked": {
+      "title": "Rapport trouvé",
+      "description": "Ce rapport a été émis et certifié."
+    },
+    "mismatch": {
+      "title": "Le fichier a été modifié",
+      "description": "Le rapport existe, mais le contenu de ce fichier diffère de l'original. Demandez une nouvelle copie à l'émetteur."
+    },
+    "revoked": {
+      "title": "Rapport révoqué",
+      "description": "L'émetteur a retiré ce rapport. Ne vous y fiez pas."
+    },
+    "notFound": {
+      "title": "Rapport introuvable",
+      "description": "Aucun rapport certifié n'a ce code. Vérifiez le lien ou scannez de nouveau le QR."
+    }
+  },
+  "errors": {
+    "rateLimited": {
+      "title": "Trop de vérifications",
+      "description": "Patientez une minute, puis réessayez."
+    },
+    "network": {
+      "title": "Pas de connexion",
+      "description": "Vérifiez votre connexion internet et réessayez."
+    },
+    "failed": {
+      "title": "Nous n'avons pas pu vérifier le rapport",
+      "description": "Un problème est survenu de notre côté. Réessayez dans un instant."
+    }
+  },
+  "fields": {
+    "organization": "Émis par",
+    "report": "Rapport",
+    "serial": "Numéro de série",
+    "issuedAt": "Émis",
+    "asOf": "Au",
+    "period": "Période",
+    "periodValue": "{{from}} – {{to}}",
+    "rows": "Lignes",
+    "format": "Fichier",
+    "revokedAt": "Révoqué"
+  },
+  "reports": {
+    "trial_balance": "Balance de vérification",
+    "income_statement": "Compte de résultat",
+    "balance_sheet": "Bilan",
+    "cash_flow": "Flux de trésorerie",
+    "equity_changes": "Variation des capitaux propres"
+  }
+}

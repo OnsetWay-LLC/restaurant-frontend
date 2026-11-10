@@ -48,7 +48,8 @@
         "title": "Aprovação por níveis",
         "description": "Cada nível assina por ordem."
       }
-    }
+    },
+    "parentBranch": "Aprovação da filial principal"
   },
   "decide": {
     "cancel": "Cancelar",
@@ -152,8 +153,18 @@
       "tooLong": "Demasiado longo.",
       "tooManyLevels": "Até 5 níveis.",
       "levelsRequired": "Adicione pelo menos um nível.",
-      "levelEmpty": "Escolha pelo menos uma função ou pessoa para este nível."
-    }
+      "levelEmpty": "Escolha pelo menos uma função ou pessoa para este nível.",
+      "amountInvalid": "Digite um valor com até 3 casas decimais.",
+      "rangeInvalid": "O limite superior deve ser maior que o inferior."
+    },
+    "amountRange": "Vale para valores",
+    "amountRangeHint": "Opcional. O nível assina apenas documentos a partir deste valor até o limite superior (exclusive).",
+    "amountFrom": "De",
+    "amountTo": "Até (exclusive)",
+    "amountNoLimit": "Sem limite",
+    "rangeBetween": "{{from}} – {{to}}",
+    "rangeFrom": "a partir de {{from}}",
+    "rangeBelow": "abaixo de {{to}}"
   },
   "inbox": {
     "title": "À espera da minha assinatura",

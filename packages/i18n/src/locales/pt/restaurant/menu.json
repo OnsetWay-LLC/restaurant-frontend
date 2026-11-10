@@ -101,6 +101,33 @@
       "maxOptions": "O máximo não pode ser maior que o número de opções disponíveis.",
       "defaults": "Há mais opções padrão do que o máximo permite.",
       "price": "Digite a alteração de preço como um número."
+    },
+    "layer": {
+      "title": "Camadas de “Monte seu pedido”",
+      "hint": "O que cada opção acrescenta ao prato que os clientes veem sendo montado.",
+      "kind": "Prato",
+      "kindHint": "Lista os ingredientes deste prato para escolher.",
+      "drawing": "Desenhado como",
+      "noMatch": "Nenhum ingrediente correspondente",
+      "none": "Nada desenhado",
+      "unknown": "Um desenho que esta tela não conhece",
+      "count": "Quantas",
+      "countNone": "Não definido",
+      "times_one": "{{count}} vez",
+      "times_other": "{{count}} vezes",
+      "addImage": "Adicionar uma imagem",
+      "replaceImage": "Substituir imagem",
+      "removeImage": "Remover imagem",
+      "imageHint": "Um PNG ou WebP recortado, de até 2 MB. Mostrado no lugar do desenho.",
+      "saveFirst": "Salve primeiro o grupo para adicionar uma imagem a esta opção.",
+      "imageSaved": "Imagem salva",
+      "imageRemoved": "Imagem removida",
+      "errors": {
+        "art": "O nome deste desenho é muito longo.",
+        "count": "Escolha de 1 a 5 vezes.",
+        "imageType": "Use uma imagem PNG ou WebP.",
+        "imageSize": "A imagem deve ter 2 MB ou menos."
+      }
     }
   },
   "items": {
@@ -239,7 +266,8 @@
       "barcodeRepeated": "Este código de barras está listado duas vezes.",
       "tooManyImages_one": "Você pode adicionar até {{count}} imagem.",
       "tooManyImages_other": "Você pode adicionar até {{count}} imagens.",
-      "fixFirst": "Preencha primeiro os campos destacados."
+      "fixFirst": "Preencha primeiro os campos destacados.",
+      "badge": "Uma etiqueta pode ter até 40 caracteres."
     },
     "saveChanges": "Guardar alterações",
     "saved": "Alterações guardadas",
@@ -264,7 +292,11 @@
       "inactive": "Prato em pausa",
       "draft": "Prato restaurado como rascunho",
       "archived": "Prato arquivado"
-    }
+    },
+    "badgeLabelsHint_one": "Uma etiqueta curta no item, como “Novo”, em cada idioma do menu. Até {{count}} caractere por idioma.",
+    "badgeLabelsHint_other": "Uma etiqueta curta no item, como “Novo”, em cada idioma do menu. Até {{count}} caracteres por idioma.",
+    "channelsHint": "O item aparece apenas nos menus dos canais que você marcar.",
+    "builderDishHint": "Os clientes veem este prato ser montado enquanto escolhem extras. Defina o que cada extra desenha em Grupos de extras."
   },
   "prices": {
     "saved": "Preço guardado",

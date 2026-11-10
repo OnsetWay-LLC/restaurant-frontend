@@ -101,6 +101,33 @@
       "maxOptions": "Il massimo non può essere maggiore del numero di opzioni disponibili.",
       "defaults": "Ci sono più opzioni predefinite di quante ne consenta il massimo.",
       "price": "Inserisci la variazione di prezzo come numero."
+    },
+    "layer": {
+      "title": "Livelli di «Crea il tuo ordine»",
+      "hint": "Cosa aggiunge ogni opzione al piatto che gli ospiti vedono comporsi.",
+      "kind": "Piatto",
+      "kindHint": "Elenca gli ingredienti di questo piatto tra cui scegliere.",
+      "drawing": "Disegnato come",
+      "noMatch": "Nessun ingrediente corrispondente",
+      "none": "Niente disegnato",
+      "unknown": "Un disegno che questa schermata non conosce",
+      "count": "Quante",
+      "countNone": "Non impostato",
+      "times_one": "{{count}} volta",
+      "times_other": "{{count}} volte",
+      "addImage": "Aggiungi un’immagine",
+      "replaceImage": "Sostituisci immagine",
+      "removeImage": "Rimuovi immagine",
+      "imageHint": "Un PNG o WebP ritagliato, fino a 2 MB. Mostrato al posto del disegno.",
+      "saveFirst": "Salva prima il gruppo per aggiungere un’immagine a questa opzione.",
+      "imageSaved": "Immagine salvata",
+      "imageRemoved": "Immagine rimossa",
+      "errors": {
+        "art": "Il nome di questo disegno è troppo lungo.",
+        "count": "Scegli da 1 a 5 volte.",
+        "imageType": "Usa un’immagine PNG o WebP.",
+        "imageSize": "L’immagine deve essere di 2 MB o meno."
+      }
     }
   },
   "items": {
@@ -239,7 +266,8 @@
       "barcodeRepeated": "Questo codice a barre è presente due volte.",
       "tooManyImages_one": "Puoi aggiungere fino a {{count}} immagine.",
       "tooManyImages_other": "Puoi aggiungere fino a {{count}} immagini.",
-      "fixFirst": "Completa prima i campi evidenziati."
+      "fixFirst": "Completa prima i campi evidenziati.",
+      "badge": "Un’etichetta può avere fino a 40 caratteri."
     },
     "saveChanges": "Salva modifiche",
     "saved": "Modifiche salvate",
@@ -264,7 +292,11 @@
       "inactive": "Piatto in pausa",
       "draft": "Piatto ripristinato come bozza",
       "archived": "Piatto archiviato"
-    }
+    },
+    "badgeLabelsHint_one": "Una breve etichetta sull’articolo, come «Novità», in ogni lingua del menu. Fino a {{count}} carattere per lingua.",
+    "badgeLabelsHint_other": "Una breve etichetta sull’articolo, come «Novità», in ogni lingua del menu. Fino a {{count}} caratteri per lingua.",
+    "channelsHint": "L’articolo compare solo nei menu dei canali che selezioni.",
+    "builderDishHint": "Gli ospiti vedono il piatto prendere forma mentre scelgono le aggiunte. Imposta cosa disegna ogni aggiunta in Gruppi di aggiunte."
   },
   "prices": {
     "saved": "Prezzo salvato",

@@ -98,6 +98,33 @@
       "maxOptions": "最大值不能超过可选选项的数量。",
       "defaults": "默认选项数量超过了最大值允许的范围。",
       "price": "请以数字形式输入价格变动。"
+    },
+    "layer": {
+      "title": "“自选点餐”图层",
+      "hint": "每个选项为顾客看到的组合菜品添加什么。",
+      "kind": "菜品",
+      "kindHint": "列出这道菜可供选择的食材。",
+      "drawing": "绘制为",
+      "noMatch": "没有匹配的食材",
+      "none": "未绘制任何内容",
+      "unknown": "此页面不认识的图案",
+      "count": "数量",
+      "countNone": "未设置",
+      "times_one": "{{count}} 次",
+      "times_other": "{{count}} 次",
+      "addImage": "添加图片",
+      "replaceImage": "更换图片",
+      "removeImage": "移除图片",
+      "imageHint": "抠图后的 PNG 或 WebP，最大 2 MB。将代替图案显示。",
+      "saveFirst": "请先保存该组，再为此选项添加图片。",
+      "imageSaved": "图片已保存",
+      "imageRemoved": "图片已移除",
+      "errors": {
+        "art": "此图案的名称太长。",
+        "count": "请选择 1 到 5 次。",
+        "imageType": "请使用 PNG 或 WebP 图片。",
+        "imageSize": "图片不能超过 2 MB。"
+      }
     }
   },
   "items": {
@@ -235,7 +262,8 @@
       "barcode": "条形码由 3 至 60 个字母、数字、点或连字符组成。",
       "barcodeRepeated": "此条形码重复出现。",
       "tooManyImages_other": "最多可添加 {{count}} 张图片。",
-      "fixFirst": "请先完成高亮显示的字段。"
+      "fixFirst": "请先完成高亮显示的字段。",
+      "badge": "标签最多 40 个字符。"
     },
     "saveChanges": "保存更改",
     "saved": "更改已保存",
@@ -260,7 +288,11 @@
       "inactive": "菜品已暂停",
       "draft": "菜品已恢复为草稿",
       "archived": "菜品已归档"
-    }
+    },
+    "badgeLabelsHint_one": "商品上的简短标签，如“新品”，每种菜单语言各一个。每个最多 {{count}} 个字符。",
+    "badgeLabelsHint_other": "商品上的简短标签，如“新品”，每种菜单语言各一个。每个最多 {{count}} 个字符。",
+    "channelsHint": "商品只会显示在您勾选的渠道菜单中。",
+    "builderDishHint": "顾客在选择加料时会看到这道菜逐步组合。请在加料组中设置每种加料绘制的内容。"
   },
   "prices": {
     "saved": "价格已保存",

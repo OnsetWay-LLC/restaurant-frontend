@@ -1,0 +1,62 @@
+{
+  "eyebrow": "报表核验",
+  "checking": "正在核验报表…",
+  "tryAgain": "重试",
+  "privacy": "此处只显示报表的身份信息，不含数字，也不含个人信息。",
+  "noHash": "此链接未包含文件指纹，因此未比对文件内容。",
+  "verdict": {
+    "authentic": {
+      "title": "真实报表",
+      "description": "此报表已签发并认证，且文件与原件一致。"
+    },
+    "unchecked": {
+      "title": "找到报表",
+      "description": "此报表已签发并认证。"
+    },
+    "mismatch": {
+      "title": "文件已被更改",
+      "description": "该报表存在，但此文件的内容与原件不同。请向签发方索取新副本。"
+    },
+    "revoked": {
+      "title": "报表已撤销",
+      "description": "签发方已撤回此报表。请勿依赖它。"
+    },
+    "notFound": {
+      "title": "未找到报表",
+      "description": "没有认证报表使用此代码。请检查链接或重新扫描二维码。"
+    }
+  },
+  "errors": {
+    "rateLimited": {
+      "title": "核验次数过多",
+      "description": "请等待一分钟后再试。"
+    },
+    "network": {
+      "title": "无网络连接",
+      "description": "请检查网络连接后重试。"
+    },
+    "failed": {
+      "title": "我们无法核验该报表",
+      "description": "我们这边出了点问题。请稍后重试。"
+    }
+  },
+  "fields": {
+    "organization": "签发方",
+    "report": "报表",
+    "serial": "序列号",
+    "issuedAt": "签发于",
+    "asOf": "截至",
+    "period": "时间段",
+    "periodValue": "{{from}} – {{to}}",
+    "rows": "行数",
+    "format": "文件",
+    "revokedAt": "已撤销"
+  },
+  "reports": {
+    "trial_balance": "试算平衡表",
+    "income_statement": "利润表",
+    "balance_sheet": "资产负债表",
+    "cash_flow": "现金流量表",
+    "equity_changes": "所有者权益变动表"
+  }
+}

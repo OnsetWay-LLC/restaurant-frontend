@@ -2102,5 +2102,459 @@
       "noSources": "Aucun entrepôt n'est encore relié pour envoyer à « {{name}} »"
     },
     "routeName": "{{source}} vers {{target}}"
+  },
+  "transferAdmin": {
+    "moreTools": "Plus d'outils de transfert",
+    "estimatedValue": "Valeur estimée : {{amount}}",
+    "parentApproval": "Nécessite aussi l'approbation de la succursale mère : {{roles}}"
+  },
+  "transferSettings": {
+    "title": "Paramètres des transferts",
+    "description": "Approbation de la succursale mère, délais d'escalade et qui supporte les écarts.",
+    "saved": "Paramètres des transferts enregistrés.",
+    "discard": "Annuler les modifications",
+    "readOnly": "Vous pouvez consulter ces paramètres. Seul le siège peut les modifier.",
+    "parent": {
+      "title": "Approbation de la succursale mère",
+      "description": "Un transfert entre deux succursales attend aussi l'un de ces rôles avant de continuer.",
+      "roles": "Qui signe pour la succursale mère",
+      "rolesHint": "Toute personne ayant l'un de ces rôles peut signer."
+    },
+    "escalation": {
+      "title": "Escalade",
+      "description": "Relance et escalade les demandes en attente de signature et les écarts non classés.",
+      "auto": "La vérification s'exécute seule toutes les 15 minutes.",
+      "runNow": "Lancer la vérification maintenant",
+      "ran_one": "Vérification terminée : {{count}} relance ou escalade envoyée.",
+      "ran_other": "Vérification terminée : {{count}} relances ou escalades envoyées."
+    },
+    "hours": {
+      "unit": "heures",
+      "approvalRemindAfterHours": {
+        "label": "Relancer une demande non signée après",
+        "hint": "Une relance part à la personne qui doit signer."
+      },
+      "approvalEscalateAfterHours": {
+        "label": "Escalader une demande non signée après",
+        "hint": "Doit être plus long que la relance."
+      },
+      "varianceEscalateAfterHours": {
+        "label": "Escalader un écart non classé après",
+        "hint": "Premier niveau : les responsables de succursale."
+      },
+      "varianceEscalate2AfterHours": {
+        "label": "Marquer un écart comme très en retard après",
+        "hint": "Deuxième niveau : va au directeur général."
+      }
+    },
+    "bearer": {
+      "title": "Qui supporte un écart",
+      "description": "Le stock qui porte une quantité perdue entre l'envoi et la réception.",
+      "source": {
+        "title": "Succursale expéditrice",
+        "description": "La succursale qui a envoyé la marchandise."
+      },
+      "destination": {
+        "title": "Succursale destinataire",
+        "description": "La succursale qui a reçu la marchandise."
+      },
+      "split": {
+        "title": "Partagé",
+        "description": "Réparti entre les deux succursales."
+      }
+    },
+    "recurring": {
+      "title": "Transferts récurrents",
+      "description": "Autoriser les transferts créés selon un calendrier à partir d'un modèle."
+    },
+    "suggestions": {
+      "title": "Suggestions de transfert",
+      "description": "Suggérer des transferts quand un entrepôt passe sous son seuil de réapprovisionnement."
+    },
+    "errors": {
+      "hours": "Saisissez des heures entières entre 1 et 8760.",
+      "escalateAfterRemind": "L'escalade doit venir après la relance.",
+      "secondAfterFirst": "Doit être plus long que la première escalade.",
+      "rolesRequired": "Choisissez au moins un rôle."
+    }
+  },
+  "pendingVariances": {
+    "title": "Transferts bloqués",
+    "description": "Transferts qui attendent trop longtemps une signature ou le classement de leurs écarts.",
+    "total": "En attente",
+    "critical": "Très en retard",
+    "kind": "En attente de",
+    "kinds": {
+      "variance": "Écart à classer",
+      "approval": "Signature"
+    },
+    "branches": "Succursales",
+    "qty": "Quantité",
+    "waiting": "Temps d'attente",
+    "level": "Escalade",
+    "levelN": "Niveau {{n}}",
+    "veryLate": "Très en retard",
+    "ageDays": "{{days}} j {{hours}} h",
+    "ageHours_one": "{{count}} heure",
+    "ageHours_other": "{{count}} heures",
+    "empty": {
+      "title": "Rien n'est bloqué",
+      "description": "Les transferts apparaissent ici dès qu'ils attendent plus que les délais d'escalade."
+    }
+  },
+  "transferPricing": {
+    "title": "Prix de transfert",
+    "description": "Le prix auquel les succursales se facturent la marchandise envoyée.",
+    "general": "Politique générale",
+    "noGeneral": "Non définie : les transferts sont valorisés au coût réel.",
+    "set": "Définir",
+    "edit": "Modifier",
+    "removeGeneral": "Supprimer la politique générale",
+    "pairs": "Exceptions par paire de succursales",
+    "pairsHint": "Une exception pour deux succursales l'emporte sur la politique générale.",
+    "addPair": "Ajouter une exception",
+    "removePair": "Supprimer cette exception",
+    "emptyPairs": {
+      "title": "Aucune exception",
+      "description": "Chaque paire de succursales suit la politique générale."
+    },
+    "generalTitle": "Prix de transfert général",
+    "pairTitle": "Exception pour deux succursales",
+    "sheetDescription": "Choisissez le coût réel ou le coût plus une marge.",
+    "sourceBranch": "Succursale expéditrice",
+    "destinationBranch": "Succursale destinataire",
+    "pickBranch": "Choisissez une succursale",
+    "method": "Tarification",
+    "methods": {
+      "actual_cost": {
+        "title": "Coût réel",
+        "description": "Facturé au prix de revient de la marchandise."
+      },
+      "markup_percent": {
+        "title": "Coût + marge",
+        "description": "Coût plus un pourcentage."
+      }
+    },
+    "markup": "Marge",
+    "markupHint": "Entre 0 et 1000, jusqu'à 2 décimales.",
+    "markupValue": "Coût + {{percent}} %",
+    "newOnly": "Les changements s'appliquent aux nouveaux transferts uniquement.",
+    "ledgerNote": "Ceci est un grand livre auxiliaire. Le journal comptabilise toujours les transferts au coût.",
+    "saved": "Politique de prix enregistrée.",
+    "removeTitle": "Supprimer cette politique ?",
+    "removeDescription": "Les transferts qu'elle couvrait reviennent à la politique générale ou au coût réel.",
+    "removeConfirm": "Supprimer",
+    "removed": "Politique supprimée.",
+    "errors": {
+      "markupRequired": "Saisissez la marge.",
+      "markupInvalid": "Saisissez un nombre entre 0 et 1000 avec 2 décimales au plus.",
+      "branchRequired": "Choisissez une succursale.",
+      "sameBranch": "Choisissez deux succursales différentes."
+    }
+  },
+  "intercompany": {
+    "title": "Dettes / créances entre succursales",
+    "description": "Ce que chaque succursale doit à une autre pour la marchandise envoyée. La succursale expéditrice a la créance ; la destinataire a la dette.",
+    "status": "Statut",
+    "statuses": {
+      "open": "Ouvert",
+      "settled": "Réglé"
+    },
+    "route": "Créancier → débiteur",
+    "transferValue": "Valeur du transfert",
+    "deductions": "Déductions",
+    "returned": "Retourné : {{amount}}",
+    "writtenOff": "Passé en perte : {{amount}}",
+    "netDue": "Net dû",
+    "totalOpen": "Total ouvert",
+    "settle": "Régler",
+    "settleTitle": "Régler {{number}} ?",
+    "settleDescription": "Marque {{amount}} comme réglé entre les deux succursales.",
+    "settleConfirm": "Régler",
+    "settled": "Marqué comme réglé.",
+    "note": "Note",
+    "empty": {
+      "title": "Rien ici",
+      "description": "Les écritures apparaissent quand la marchandise circule entre succursales."
+    }
+  },
+  "recurring": {
+    "title": "Transferts récurrents",
+    "description": "Transferts créés selon un calendrier à partir d'un modèle. Chaque exécution crée un brouillon ordinaire.",
+    "new": "Nouveau transfert récurrent",
+    "newTitle": "Nouveau transfert récurrent",
+    "editTitle": "Modifier le transfert récurrent",
+    "sheetDescription": "Chaque exécution crée un brouillon qui passe par le contrôle de stock et l'approbation habituels.",
+    "name": "Nom",
+    "namePlaceholder": "p. ex. Approvisionnement hebdomadaire Abdoun",
+    "template": "Modèle",
+    "pickTemplate": "Choisissez un modèle",
+    "noTemplates": "Enregistrez d'abord un modèle de transfert.",
+    "frequency": "Fréquence",
+    "frequencies": {
+      "daily": "Quotidien",
+      "weekly": "Hebdomadaire",
+      "monthly": "Mensuel"
+    },
+    "weekday": "Jour de la semaine",
+    "dayOfMonth": "Jour du mois",
+    "dayOfMonthHint": "De 1 à {{max}}.",
+    "startOn": "Commence le",
+    "nextRun": "Prochaine exécution le",
+    "endOn": "Se termine le",
+    "autoSubmit": "Soumettre automatiquement",
+    "autoSubmitHint": "Le brouillon est envoyé en approbation tout de suite.",
+    "saved": "« {{name}} » enregistré.",
+    "active": "Actif",
+    "paused": "En pause",
+    "activeLabel": "Activer ou désactiver « {{name}} »",
+    "scheduleDaily": "Tous les jours",
+    "scheduleWeekly": "Chaque {{day}}",
+    "scheduleMonthly": "Mensuel, le jour {{day}}",
+    "nextRunOn": "Prochain : {{date}}",
+    "until": "Jusqu'au {{date}}",
+    "lastRun": "Dernière exécution {{when}}",
+    "openLast": "Ouvrir son transfert",
+    "lastError": "La dernière exécution a échoué : {{reason}}",
+    "runNow": "Exécuter maintenant",
+    "runFailed": "L'exécution a échoué : {{reason}}",
+    "ranDraft": "Brouillon {{number}} créé.",
+    "ranSubmitted": "Transfert {{number}} créé et soumis.",
+    "edit": "Modifier « {{name}} »",
+    "delete": "Supprimer « {{name}} »",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteDescription": "Plus aucun transfert ne sera créé à partir de lui. Les transferts déjà créés restent.",
+    "deleteConfirm": "Supprimer",
+    "deleted": "« {{name}} » supprimé.",
+    "empty": {
+      "title": "Aucun transfert récurrent",
+      "description": "Créez-en un pour envoyer la même marchandise selon un calendrier."
+    },
+    "errors": {
+      "nameRequired": "Saisissez un nom.",
+      "templateRequired": "Choisissez un modèle.",
+      "weekdayRequired": "Choisissez un jour de la semaine.",
+      "dayOfMonth": "Saisissez un jour de 1 à 28.",
+      "startRequired": "Choisissez une date.",
+      "startInPast": "La date ne peut pas être dans le passé.",
+      "endBeforeStart": "La fin ne peut pas précéder le début."
+    }
+  },
+  "suggestions": {
+    "title": "Suggestions de transfert",
+    "description": "Suggérés à partir des seuils de réapprovisionnement : un entrepôt qui manque de stock et un qui peut envoyer.",
+    "generate": "Actualiser les suggestions",
+    "generated_one": "{{count}} nouvelle suggestion, {{expired}} expirées.",
+    "generated_other": "{{count}} nouvelles suggestions, {{expired}} expirées.",
+    "statusLabel": "Statut de la suggestion",
+    "statuses": {
+      "open": "Ouverte",
+      "converted": "Convertie",
+      "dismissed": "Ignorée",
+      "expired": "Expirée"
+    },
+    "selected_one": "{{count}} sélectionnée",
+    "selected_other": "{{count}} sélectionnées",
+    "draftsHint_one": "crée {{count}} demande brouillon",
+    "draftsHint_other": "crée {{count}} demandes brouillons",
+    "convert": "Créer les brouillons",
+    "converted_one": "{{count}} demande brouillon créée.",
+    "converted_other": "{{count}} demandes brouillons créées.",
+    "pick": "Sélectionner {{name}}",
+    "qtyLine": "Suggéré {{qty}} · disponible à la source {{available}}",
+    "short": "La source a moins que la quantité suggérée.",
+    "openTransfer": "Ouvrir le transfert",
+    "dismiss": "Ignorer {{name}}",
+    "dismissed": "Suggestion ignorée.",
+    "empty": {
+      "title": "Aucune suggestion",
+      "description": "Les suggestions apparaissent quand un entrepôt passe sous son seuil de réapprovisionnement."
+    }
+  },
+  "reservations": {
+    "title": "Réservations de stock",
+    "description": "Stock mis de côté pour un usage. Une réservation ne déplace jamais de stock ; elle le met seulement de côté.",
+    "new": "Réserver du stock",
+    "newTitle": "Réserver du stock",
+    "sheetDescription": "Réservez une quantité pour qu'elle ne soit pas promise ailleurs. Rien ne bouge.",
+    "hold": "Réserver",
+    "created": "Stock réservé.",
+    "item": "Article",
+    "anyItem": "N'importe quel article",
+    "warehouse": "Entrepôt",
+    "pickWarehouse": "Choisissez un entrepôt",
+    "allWarehouses": "Tous les entrepôts",
+    "qty": "Quantité",
+    "qtyHint": "Dans l'unité de base de l'article.",
+    "source": "Pour",
+    "sources": {
+      "manual": "Réservation manuelle",
+      "production": "Production",
+      "event": "Événement ou traiteur",
+      "other": "Autre"
+    },
+    "expiresAt": "Expire",
+    "expiresHint": "Libérée automatiquement à ce moment.",
+    "noExpiry": "Sans expiration",
+    "notes": "Note",
+    "status": "Statut",
+    "allStatuses": "Tous les statuts",
+    "statuses": {
+      "active": "Active",
+      "consumed": "Utilisée",
+      "released": "Libérée",
+      "expired": "Expirée"
+    },
+    "held": "Réservé",
+    "ofTotal": "sur {{qty}}",
+    "availableNow": "Disponible à promettre ici : {{qty}}",
+    "actionQtyHint": "Laissez vide pour tout ce qui est encore réservé.",
+    "actions": {
+      "release": {
+        "button": "Libérer",
+        "title": "Libérer cette réservation ?",
+        "description": "{{qty}} est encore réservé. Cela redevient disponible.",
+        "confirm": "Libérer",
+        "done": "Réservation libérée."
+      },
+      "consume": {
+        "button": "Marquer comme utilisée",
+        "title": "Marquer cette réservation comme utilisée ?",
+        "description": "{{qty}} est encore réservé. Le stock lui-même bouge via son propre document.",
+        "confirm": "Marquer comme utilisée",
+        "done": "Réservation marquée comme utilisée."
+      }
+    },
+    "atp": {
+      "title": "Disponible à promettre — {{name}}",
+      "totalAvailable": "Disponible : {{qty}}",
+      "onHand": "En stock",
+      "reserved": "Réservé",
+      "forTransfers": "Retenu pour des transferts",
+      "available": "Disponible"
+    },
+    "empty": {
+      "title": "Aucune réservation",
+      "description": "Réservez du stock pour une commande, un événement ou la production."
+    },
+    "errors": {
+      "itemRequired": "Choisissez un article.",
+      "warehouseRequired": "Choisissez un entrepôt.",
+      "qtyInvalid": "Saisissez une quantité supérieure à zéro avec 4 décimales au plus.",
+      "qtyExceeds": "Plus que ce qui est encore réservé.",
+      "expiryInvalid": "Saisissez une date et une heure valides.",
+      "expiryPast": "L'expiration doit être dans le futur."
+    }
+  },
+  "warehouseRules": {
+    "tab": "Règles",
+    "footnote": "Le taux d'occupation est indicatif et ne bloque jamais une réception.",
+    "saved": "Règles de l'entrepôt enregistrées.",
+    "notSet": "Non défini",
+    "occupancy": {
+      "title": "Occupation",
+      "notConfigured": "Définissez une capacité ci-dessous pour voir à quel point cet entrepôt est rempli.",
+      "value": "{{occupied}} sur {{max}}",
+      "status": {
+        "ok": "De la place",
+        "warning": "Presque plein",
+        "full": "Plein"
+      },
+      "notConvertible_one": "{{count}} article n'a pas pu être compté dans cette unité.",
+      "notConvertible_other": "{{count}} articles n'ont pas pu être comptés dans cette unité."
+    },
+    "temperature": {
+      "title": "Plage de température",
+      "description": "Définissez les deux ou laissez les deux vides.",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "capacity": {
+      "title": "Capacité",
+      "description": "Ce que l'entrepôt peut contenir, dans l'unité de votre choix.",
+      "max": "Capacité maximale",
+      "unit": "Unité",
+      "pickUnit": "Choisissez une unité"
+    },
+    "mode": {
+      "title": "Articles autorisés",
+      "description": "Limitez les articles pouvant être reçus dans cet entrepôt.",
+      "off": {
+        "title": "Désactivé",
+        "description": "N'importe quel article peut entrer."
+      },
+      "warn": {
+        "title": "Avertir",
+        "description": "Les articles hors liste sont enregistrés sur le serveur uniquement."
+      },
+      "strict": {
+        "title": "Strict",
+        "description": "Les articles hors liste sont refusés à l'entrée."
+      }
+    },
+    "negative": {
+      "title": "Autoriser le stock négatif",
+      "on": "Suit les paramètres de l'article et les paramètres généraux.",
+      "off": "Le stock ici ne peut jamais descendre sous zéro."
+    },
+    "allowed": {
+      "title_one": "Articles autorisés ({{count}})",
+      "title_other": "Articles autorisés ({{count}})",
+      "offHint": "La liste est conservée, mais n'est pas vérifiée tant que le mode est désactivé.",
+      "hint": {
+        "warn": "Les articles hors de cette liste sont enregistrés.",
+        "strict": "Seuls ces articles peuvent être reçus ici. Les annulations restent permises."
+      },
+      "add": "Ajouter un article",
+      "added": "Article ajouté à la liste.",
+      "remove": "Retirer {{name}}",
+      "empty": "Aucun article dans la liste pour l'instant."
+    },
+    "errors": {
+      "number": "Saisissez un nombre avec 2 décimales au plus.",
+      "tempIncomplete": "Définissez les deux températures ou aucune.",
+      "tempRange": "Le maximum doit être supérieur au minimum.",
+      "capacity": "Saisissez une capacité supérieure à zéro.",
+      "unitRequired": "Choisissez l'unité de capacité.",
+      "strictEmpty": "Ajoutez des articles à la liste avant d'activer le mode strict."
+    }
+  },
+  "warehouseAccess": {
+    "tab": "Accès",
+    "restricted": {
+      "title": "Entrepôt restreint",
+      "description": "Seules les personnes ayant « Exploiter » peuvent enregistrer ici des mouvements manuels, des transferts et des comptages. Les ventes, achats et la production ne sont pas concernés."
+    },
+    "open": {
+      "title": "Ouvert à tous ceux qui ont le bon rôle",
+      "description": "Donner le premier accès restreint cet entrepôt. Il n'y a pas d'exception pour le propriétaire."
+    },
+    "addTitle": "Donner un accès",
+    "addHint": "Donnez-vous d'abord l'accès si vous travaillez aussi dans cet entrepôt.",
+    "user": "Personne",
+    "pickUser": "Choisissez une personne",
+    "expiresOn": "Jusqu'au",
+    "level": "Niveau d'accès",
+    "levels": {
+      "view": "Consulter",
+      "operate": "Exploiter"
+    },
+    "add": "Donner un accès",
+    "added": "Accès donné.",
+    "empty": "Aucun accès n'a été donné.",
+    "unknownUser": "Personne inconnue",
+    "until": "Jusqu'au {{date}}",
+    "expired": "Expiré",
+    "noEnd": "Sans date de fin",
+    "remove": "Retirer l'accès de {{name}}",
+    "removeTitle": "Retirer l'accès de {{name}} ?",
+    "removeDescription": "Cette personne n'aura plus cet accès.",
+    "removeLastDescription": "C'est le dernier accès valide : l'entrepôt ne sera plus restreint.",
+    "removeConfirm": "Retirer",
+    "removed": "Accès retiré.",
+    "errors": {
+      "userRequired": "Choisissez une personne.",
+      "expiryFuture": "Choisissez une date après aujourd'hui."
+    }
   }
 }

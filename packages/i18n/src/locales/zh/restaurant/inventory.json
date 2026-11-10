@@ -2068,5 +2068,459 @@
       "noSources": "还没有仓库关联可向「{{name}}」发货"
     },
     "routeName": "{{source}} 到 {{target}}"
+  },
+  "transferAdmin": {
+    "moreTools": "更多调拨工具",
+    "estimatedValue": "预估价值：{{amount}}",
+    "parentApproval": "还需要上级分店审批：{{roles}}"
+  },
+  "transferSettings": {
+    "title": "调拨设置",
+    "description": "上级分店审批、升级时限，以及差异由谁承担。",
+    "saved": "调拨设置已保存。",
+    "discard": "放弃更改",
+    "readOnly": "您可以查看这些设置。只有总部可以修改。",
+    "parent": {
+      "title": "上级分店审批",
+      "description": "两家分店之间的调拨在继续前，还需等待以下角色之一审批。",
+      "roles": "由谁代表上级分店签字",
+      "rolesHint": "拥有其中任一角色的人都可以签字。"
+    },
+    "escalation": {
+      "title": "升级",
+      "description": "对等待签字的申请和未归类的差异进行提醒并升级。",
+      "auto": "系统每 15 分钟自动检查一次。",
+      "runNow": "立即运行检查",
+      "ran_one": "检查完成：已发送 {{count}} 条提醒或升级。",
+      "ran_other": "检查完成：已发送 {{count}} 条提醒或升级。"
+    },
+    "hours": {
+      "unit": "小时",
+      "approvalRemindAfterHours": {
+        "label": "未签字的申请在多久后提醒",
+        "hint": "提醒会发给需要签字的人。"
+      },
+      "approvalEscalateAfterHours": {
+        "label": "未签字的申请在多久后升级",
+        "hint": "必须比提醒时间长。"
+      },
+      "varianceEscalateAfterHours": {
+        "label": "未归类的差异在多久后升级",
+        "hint": "第一级：分店经理。"
+      },
+      "varianceEscalate2AfterHours": {
+        "label": "差异在多久后标记为严重逾期",
+        "hint": "第二级：交给总经理。"
+      }
+    },
+    "bearer": {
+      "title": "差异由谁承担",
+      "description": "发出到收到之间损失的数量计入哪一方的库存。",
+      "source": {
+        "title": "发货分店",
+        "description": "发出货物的分店。"
+      },
+      "destination": {
+        "title": "收货分店",
+        "description": "收到货物的分店。"
+      },
+      "split": {
+        "title": "分摊",
+        "description": "由两家分店共同承担。"
+      }
+    },
+    "recurring": {
+      "title": "定期调拨",
+      "description": "允许按计划根据模板创建调拨。"
+    },
+    "suggestions": {
+      "title": "调拨建议",
+      "description": "当仓库低于补货线时建议调拨。"
+    },
+    "errors": {
+      "hours": "请输入 1 到 8760 之间的整数小时。",
+      "escalateAfterRemind": "升级时间必须晚于提醒时间。",
+      "secondAfterFirst": "必须比第一次升级的时间长。",
+      "rolesRequired": "请至少选择一个角色。"
+    }
+  },
+  "pendingVariances": {
+    "title": "滞留的调拨",
+    "description": "等待签字或差异归类时间过长的调拨。",
+    "total": "等待中",
+    "critical": "严重逾期",
+    "kind": "等待",
+    "kinds": {
+      "variance": "待归类的差异",
+      "approval": "签字"
+    },
+    "branches": "分店",
+    "qty": "数量",
+    "waiting": "等待时间",
+    "level": "升级",
+    "levelN": "第 {{n}} 级",
+    "veryLate": "严重逾期",
+    "ageDays": "{{days}} 天 {{hours}} 小时",
+    "ageHours_one": "{{count}} 小时",
+    "ageHours_other": "{{count}} 小时",
+    "empty": {
+      "title": "没有滞留的调拨",
+      "description": "调拨等待时间超过升级时限后会显示在这里。"
+    }
+  },
+  "transferPricing": {
+    "title": "调拨价格",
+    "description": "分店之间对所发货物相互结算的价格。",
+    "general": "通用政策",
+    "noGeneral": "未设置：调拨按实际成本计价。",
+    "set": "设置",
+    "edit": "编辑",
+    "removeGeneral": "移除通用政策",
+    "pairs": "分店组合的例外",
+    "pairsHint": "两家分店的例外优先于通用政策。",
+    "addPair": "添加例外",
+    "removePair": "移除此例外",
+    "emptyPairs": {
+      "title": "没有例外",
+      "description": "每对分店都遵循通用政策。"
+    },
+    "generalTitle": "通用调拨价格",
+    "pairTitle": "两家分店的例外",
+    "sheetDescription": "选择实际成本，或成本加加成。",
+    "sourceBranch": "发货分店",
+    "destinationBranch": "收货分店",
+    "pickBranch": "选择分店",
+    "method": "定价",
+    "methods": {
+      "actual_cost": {
+        "title": "实际成本",
+        "description": "按货物的成本计价。"
+      },
+      "markup_percent": {
+        "title": "成本 + 加成",
+        "description": "成本加一定百分比。"
+      }
+    },
+    "markup": "加成",
+    "markupHint": "0 到 1000 之间，最多 2 位小数。",
+    "markupValue": "成本 + {{percent}}%",
+    "newOnly": "更改仅适用于新的调拨。",
+    "ledgerNote": "这是辅助账。日记账仍按成本记录调拨。",
+    "saved": "价格政策已保存。",
+    "removeTitle": "移除此政策？",
+    "removeDescription": "它涵盖的调拨将回到通用政策或实际成本。",
+    "removeConfirm": "移除",
+    "removed": "政策已移除。",
+    "errors": {
+      "markupRequired": "请输入加成。",
+      "markupInvalid": "请输入 0 到 1000 之间的数字，最多 2 位小数。",
+      "branchRequired": "请选择分店。",
+      "sameBranch": "请选择两家不同的分店。"
+    }
+  },
+  "intercompany": {
+    "title": "应付 / 应收",
+    "description": "每家分店因发出的货物欠另一家的款项。发货分店为应收方，收货分店为应付方。",
+    "status": "状态",
+    "statuses": {
+      "open": "未结",
+      "settled": "已结清"
+    },
+    "route": "应收方 → 应付方",
+    "transferValue": "调拨价值",
+    "deductions": "扣减",
+    "returned": "已退回：{{amount}}",
+    "writtenOff": "已核销：{{amount}}",
+    "netDue": "净应付",
+    "totalOpen": "未结总额",
+    "settle": "结清",
+    "settleTitle": "结清 {{number}}？",
+    "settleDescription": "将 {{amount}} 标记为两家分店之间已结清。",
+    "settleConfirm": "结清",
+    "settled": "已标记为结清。",
+    "note": "备注",
+    "empty": {
+      "title": "这里没有内容",
+      "description": "货物在分店之间流转时，条目会显示在这里。"
+    }
+  },
+  "recurring": {
+    "title": "定期调拨",
+    "description": "按计划根据模板创建的调拨。每次运行都会生成一份普通草稿。",
+    "new": "新建定期调拨",
+    "newTitle": "新建定期调拨",
+    "editTitle": "编辑定期调拨",
+    "sheetDescription": "每次运行都会生成一份草稿，并走通常的库存检查和审批。",
+    "name": "名称",
+    "namePlaceholder": "例如：阿卜杜恩每周供货",
+    "template": "模板",
+    "pickTemplate": "选择模板",
+    "noTemplates": "请先保存一个调拨模板。",
+    "frequency": "频率",
+    "frequencies": {
+      "daily": "每天",
+      "weekly": "每周",
+      "monthly": "每月"
+    },
+    "weekday": "星期几",
+    "dayOfMonth": "每月几号",
+    "dayOfMonthHint": "从 1 到 {{max}}。",
+    "startOn": "开始于",
+    "nextRun": "下次运行于",
+    "endOn": "结束于",
+    "autoSubmit": "自动提交",
+    "autoSubmitHint": "草稿会立即提交审批。",
+    "saved": "“{{name}}”已保存。",
+    "active": "启用",
+    "paused": "已暂停",
+    "activeLabel": "开启或关闭“{{name}}”",
+    "scheduleDaily": "每天",
+    "scheduleWeekly": "每{{day}}",
+    "scheduleMonthly": "每月 {{day}} 日",
+    "nextRunOn": "下次：{{date}}",
+    "until": "截至 {{date}}",
+    "lastRun": "上次运行 {{when}}",
+    "openLast": "打开其调拨",
+    "lastError": "上次运行失败：{{reason}}",
+    "runNow": "立即运行",
+    "runFailed": "运行失败：{{reason}}",
+    "ranDraft": "草稿 {{number}} 已创建。",
+    "ranSubmitted": "调拨 {{number}} 已创建并提交。",
+    "edit": "编辑“{{name}}”",
+    "delete": "删除“{{name}}”",
+    "deleteTitle": "删除“{{name}}”？",
+    "deleteDescription": "之后不会再根据它创建调拨。已创建的调拨会保留。",
+    "deleteConfirm": "删除",
+    "deleted": "“{{name}}”已删除。",
+    "empty": {
+      "title": "没有定期调拨",
+      "description": "创建一个，按计划发送相同的货物。"
+    },
+    "errors": {
+      "nameRequired": "请输入名称。",
+      "templateRequired": "请选择模板。",
+      "weekdayRequired": "请选择星期几。",
+      "dayOfMonth": "请输入 1 到 28 之间的日期。",
+      "startRequired": "请选择日期。",
+      "startInPast": "日期不能是过去。",
+      "endBeforeStart": "结束不能早于开始。"
+    }
+  },
+  "suggestions": {
+    "title": "调拨建议",
+    "description": "根据补货线给出的建议：一个库存偏低的仓库和一个可以发货的仓库。",
+    "generate": "刷新建议",
+    "generated_one": "{{count}} 条新建议，{{expired}} 条已过期。",
+    "generated_other": "{{count}} 条新建议，{{expired}} 条已过期。",
+    "statusLabel": "建议状态",
+    "statuses": {
+      "open": "待处理",
+      "converted": "已转换",
+      "dismissed": "已忽略",
+      "expired": "已过期"
+    },
+    "selected_one": "已选 {{count}} 项",
+    "selected_other": "已选 {{count}} 项",
+    "draftsHint_one": "将生成 {{count}} 份草稿申请",
+    "draftsHint_other": "将生成 {{count}} 份草稿申请",
+    "convert": "生成草稿",
+    "converted_one": "已创建 {{count}} 份草稿申请。",
+    "converted_other": "已创建 {{count}} 份草稿申请。",
+    "pick": "选择 {{name}}",
+    "qtyLine": "建议 {{qty}} · 来源可用 {{available}}",
+    "short": "来源库存少于建议数量。",
+    "openTransfer": "打开调拨",
+    "dismiss": "忽略 {{name}}",
+    "dismissed": "建议已忽略。",
+    "empty": {
+      "title": "没有建议",
+      "description": "当仓库低于补货线时，建议会显示在这里。"
+    }
+  },
+  "reservations": {
+    "title": "库存预留",
+    "description": "为某个用途保留的库存。预留不会移动库存，只是保留。",
+    "new": "预留库存",
+    "newTitle": "预留库存",
+    "sheetDescription": "预留一定数量，避免被承诺给别处。不会移动任何东西。",
+    "hold": "预留",
+    "created": "库存已预留。",
+    "item": "物品",
+    "anyItem": "任意物品",
+    "warehouse": "仓库",
+    "pickWarehouse": "选择仓库",
+    "allWarehouses": "所有仓库",
+    "qty": "数量",
+    "qtyHint": "以物品的基本单位计。",
+    "source": "用途",
+    "sources": {
+      "manual": "手动预留",
+      "production": "生产",
+      "event": "活动或宴会",
+      "other": "其他"
+    },
+    "expiresAt": "到期",
+    "expiresHint": "到此时间自动释放。",
+    "noExpiry": "不过期",
+    "notes": "备注",
+    "status": "状态",
+    "allStatuses": "所有状态",
+    "statuses": {
+      "active": "有效",
+      "consumed": "已使用",
+      "released": "已释放",
+      "expired": "已过期"
+    },
+    "held": "已预留",
+    "ofTotal": "共 {{qty}}",
+    "availableNow": "此处可承诺：{{qty}}",
+    "actionQtyHint": "留空表示全部仍在预留的数量。",
+    "actions": {
+      "release": {
+        "button": "释放",
+        "title": "释放此预留？",
+        "description": "仍有 {{qty}} 被预留。它将重新变为可用。",
+        "confirm": "释放",
+        "done": "预留已释放。"
+      },
+      "consume": {
+        "button": "标记为已使用",
+        "title": "将此预留标记为已使用？",
+        "description": "仍有 {{qty}} 被预留。库存本身通过其自己的单据移动。",
+        "confirm": "标记为已使用",
+        "done": "预留已标记为已使用。"
+      }
+    },
+    "atp": {
+      "title": "可承诺 — {{name}}",
+      "totalAvailable": "可用：{{qty}}",
+      "onHand": "现有库存",
+      "reserved": "已预留",
+      "forTransfers": "为调拨保留",
+      "available": "可用"
+    },
+    "empty": {
+      "title": "没有预留",
+      "description": "为订单、活动或生产预留库存。"
+    },
+    "errors": {
+      "itemRequired": "请选择物品。",
+      "warehouseRequired": "请选择仓库。",
+      "qtyInvalid": "请输入大于零的数量，最多 4 位小数。",
+      "qtyExceeds": "超过仍在预留的数量。",
+      "expiryInvalid": "请输入有效的日期和时间。",
+      "expiryPast": "到期时间必须在未来。"
+    }
+  },
+  "warehouseRules": {
+    "tab": "规则",
+    "footnote": "占用率仅用于显示，绝不会阻止收货。",
+    "saved": "仓库规则已保存。",
+    "notSet": "未设置",
+    "occupancy": {
+      "title": "占用率",
+      "notConfigured": "在下方设置容量，即可查看此仓库有多满。",
+      "value": "{{occupied}} / {{max}}",
+      "status": {
+        "ok": "有空位",
+        "warning": "快满了",
+        "full": "已满"
+      },
+      "notConvertible_one": "有 {{count}} 个物品无法按此单位计数。",
+      "notConvertible_other": "有 {{count}} 个物品无法按此单位计数。"
+    },
+    "temperature": {
+      "title": "温度范围",
+      "description": "两项都设置，或两项都留空。",
+      "min": "最低",
+      "max": "最高"
+    },
+    "capacity": {
+      "title": "容量",
+      "description": "仓库的容纳量，以您选择的单位计。",
+      "max": "最大容量",
+      "unit": "单位",
+      "pickUnit": "选择单位"
+    },
+    "mode": {
+      "title": "允许的物品",
+      "description": "限制哪些物品可以入库到此仓库。",
+      "off": {
+        "title": "关闭",
+        "description": "任何物品都可以入库。"
+      },
+      "warn": {
+        "title": "警告",
+        "description": "名单之外的物品只在服务器上记录。"
+      },
+      "strict": {
+        "title": "严格",
+        "description": "名单之外的物品在入库时会被拒绝。"
+      }
+    },
+    "negative": {
+      "title": "允许负库存",
+      "on": "遵循物品设置和通用设置。",
+      "off": "此处的库存永远不能低于零。"
+    },
+    "allowed": {
+      "title_one": "允许的物品（{{count}}）",
+      "title_other": "允许的物品（{{count}}）",
+      "offHint": "名单会保留，但在该模式关闭时不会检查。",
+      "hint": {
+        "warn": "名单之外的物品会被记录。",
+        "strict": "只有这些物品可以在此入库。仍允许冲销。"
+      },
+      "add": "添加物品",
+      "added": "物品已添加到名单。",
+      "remove": "移除 {{name}}",
+      "empty": "名单中还没有物品。"
+    },
+    "errors": {
+      "number": "请输入数字，最多 2 位小数。",
+      "tempIncomplete": "两个温度都设置，或都不设置。",
+      "tempRange": "最高值必须大于最低值。",
+      "capacity": "请输入大于零的容量。",
+      "unitRequired": "请选择容量单位。",
+      "strictEmpty": "开启严格模式前，请先向名单添加物品。"
+    }
+  },
+  "warehouseAccess": {
+    "tab": "访问权限",
+    "restricted": {
+      "title": "受限仓库",
+      "description": "只有拥有“操作”权限的人才能在此记录手动、调拨和盘点变动。销售、采购和生产不受影响。"
+    },
+    "open": {
+      "title": "对所有拥有相应角色的人开放",
+      "description": "授予第一个访问权限后，此仓库即变为受限。所有者也没有例外。"
+    },
+    "addTitle": "授予访问权限",
+    "addHint": "如果您也在此仓库工作，请先授权给自己。",
+    "user": "人员",
+    "pickUser": "选择人员",
+    "expiresOn": "截止",
+    "level": "访问级别",
+    "levels": {
+      "view": "查看",
+      "operate": "操作"
+    },
+    "add": "授予访问权限",
+    "added": "已授予访问权限。",
+    "empty": "尚未授予任何人访问权限。",
+    "unknownUser": "未知人员",
+    "until": "截至 {{date}}",
+    "expired": "已过期",
+    "noEnd": "无截止日期",
+    "remove": "移除 {{name}} 的访问权限",
+    "removeTitle": "移除 {{name}} 的访问权限？",
+    "removeDescription": "此人将不再拥有该访问权限。",
+    "removeLastDescription": "这是最后一个有效的访问权限：仓库将不再受限。",
+    "removeConfirm": "移除",
+    "removed": "访问权限已移除。",
+    "errors": {
+      "userRequired": "请选择人员。",
+      "expiryFuture": "请选择今天之后的日期。"
+    }
   }
 }

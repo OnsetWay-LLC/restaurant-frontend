@@ -1,0 +1,62 @@
+{
+  "eyebrow": "Verifica report",
+  "checking": "Verifica del report…",
+  "tryAgain": "Riprova",
+  "privacy": "Qui viene mostrata solo l'identità del report: nessuna cifra e nessun dato personale.",
+  "noHash": "Questo link non includeva l'impronta del file, quindi il contenuto del file non è stato confrontato.",
+  "verdict": {
+    "authentic": {
+      "title": "Report autentico",
+      "description": "Questo report è stato emesso e certificato, e il file corrisponde all'originale."
+    },
+    "unchecked": {
+      "title": "Report trovato",
+      "description": "Questo report è stato emesso e certificato."
+    },
+    "mismatch": {
+      "title": "Il file è stato modificato",
+      "description": "Il report esiste, ma il contenuto di questo file è diverso dall'originale. Chiedi una copia nuova a chi l'ha emesso."
+    },
+    "revoked": {
+      "title": "Report revocato",
+      "description": "Chi lo ha emesso ha ritirato questo report. Non farci affidamento."
+    },
+    "notFound": {
+      "title": "Report non trovato",
+      "description": "Nessun report certificato ha questo codice. Controlla il link o scansiona di nuovo il QR."
+    }
+  },
+  "errors": {
+    "rateLimited": {
+      "title": "Troppe verifiche",
+      "description": "Attendi un minuto, poi riprova."
+    },
+    "network": {
+      "title": "Nessuna connessione",
+      "description": "Controlla la connessione a internet e riprova."
+    },
+    "failed": {
+      "title": "Non siamo riusciti a verificare il report",
+      "description": "Qualcosa è andato storto da parte nostra. Riprova tra un momento."
+    }
+  },
+  "fields": {
+    "organization": "Emesso da",
+    "report": "Report",
+    "serial": "Numero di serie",
+    "issuedAt": "Emesso",
+    "asOf": "Al",
+    "period": "Periodo",
+    "periodValue": "{{from}} – {{to}}",
+    "rows": "Righe",
+    "format": "File",
+    "revokedAt": "Revocato"
+  },
+  "reports": {
+    "trial_balance": "Bilancio di verifica",
+    "income_statement": "Conto economico",
+    "balance_sheet": "Stato patrimoniale",
+    "cash_flow": "Flusso di cassa",
+    "equity_changes": "Variazioni del patrimonio netto"
+  }
+}

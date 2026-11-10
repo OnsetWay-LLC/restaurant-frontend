@@ -101,6 +101,33 @@
       "maxOptions": "En çok değeri mevcut seçenek sayısından büyük olamaz.",
       "defaults": "Varsayılan seçenek sayısı izin verilen en çok değerini aşıyor.",
       "price": "Fiyat farkını sayı olarak girin."
+    },
+    "layer": {
+      "title": "“Siparişini oluştur” katmanları",
+      "hint": "Her seçeneğin, misafirlerin oluşumunu izlediği yemeğe ne eklediği.",
+      "kind": "Yemek",
+      "kindHint": "Seçilebilecek bu yemeğin malzemelerini listeler.",
+      "drawing": "Şöyle çizilir",
+      "noMatch": "Eşleşen malzeme yok",
+      "none": "Çizilen bir şey yok",
+      "unknown": "Bu ekranın tanımadığı bir çizim",
+      "count": "Kaç tane",
+      "countNone": "Ayarlanmadı",
+      "times_one": "{{count}} kez",
+      "times_other": "{{count}} kez",
+      "addImage": "Resim ekle",
+      "replaceImage": "Resmi değiştir",
+      "removeImage": "Resmi kaldır",
+      "imageHint": "Arka planı kesilmiş bir PNG veya WebP, en fazla 2 MB. Çizimin yerine gösterilir.",
+      "saveFirst": "Bu seçeneğe resim eklemek için önce grubu kaydedin.",
+      "imageSaved": "Resim kaydedildi",
+      "imageRemoved": "Resim kaldırıldı",
+      "errors": {
+        "art": "Bu çizimin adı çok uzun.",
+        "count": "1 ile 5 kez arasında seçin.",
+        "imageType": "PNG veya WebP resim kullanın.",
+        "imageSize": "Resim en fazla 2 MB olmalı."
+      }
     }
   },
   "items": {
@@ -239,7 +266,8 @@
       "barcodeRepeated": "Bu barkod iki kez listelenmiş.",
       "tooManyImages_one": "En fazla {{count}} görsel ekleyebilirsiniz.",
       "tooManyImages_other": "En fazla {{count}} görsel ekleyebilirsiniz.",
-      "fixFirst": "Önce vurgulanan alanları tamamlayın."
+      "fixFirst": "Önce vurgulanan alanları tamamlayın.",
+      "badge": "Bir etiket en fazla 40 karakter olabilir."
     },
     "saveChanges": "Değişiklikleri kaydet",
     "saved": "Değişiklikler kaydedildi",
@@ -264,7 +292,11 @@
       "inactive": "Ürün duraklatıldı",
       "draft": "Ürün taslak olarak geri yüklendi",
       "archived": "Ürün arşivlendi"
-    }
+    },
+    "badgeLabelsHint_one": "Ürün üzerinde, her menü dilinde kısa bir etiket, örneğin “Yeni”. Her biri en fazla {{count}} karakter.",
+    "badgeLabelsHint_other": "Ürün üzerinde, her menü dilinde kısa bir etiket, örneğin “Yeni”. Her biri en fazla {{count}} karakter.",
+    "channelsHint": "Ürün yalnızca işaretlediğiniz kanalların menülerinde görünür.",
+    "builderDishHint": "Misafirler ekstra seçerken bu yemeğin oluşumunu izler. Her ekstranın neyi çizdiğini Ekstra grupları bölümünde belirleyin."
   },
   "prices": {
     "saved": "Fiyat kaydedildi",

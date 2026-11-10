@@ -48,7 +48,8 @@
         "title": "Seviyeli onay",
         "description": "Her seviye sırayla imzalar."
       }
-    }
+    },
+    "parentBranch": "Ana şube onayı"
   },
   "decide": {
     "cancel": "İptal",
@@ -152,8 +153,18 @@
       "tooLong": "Çok uzun.",
       "tooManyLevels": "En fazla 5 seviye.",
       "levelsRequired": "En az bir seviye ekleyin.",
-      "levelEmpty": "Bu seviye için en az bir rol veya kişi seçin."
-    }
+      "levelEmpty": "Bu seviye için en az bir rol veya kişi seçin.",
+      "amountInvalid": "En fazla 3 ondalıklı bir tutar girin.",
+      "rangeInvalid": "Üst sınır, alt sınırdan büyük olmalıdır."
+    },
+    "amountRange": "Geçerli olduğu değerler",
+    "amountRangeHint": "İsteğe bağlı. Seviye yalnızca bu değerden üst sınıra kadar (üst sınır dahil değil) olan belgeleri imzalar.",
+    "amountFrom": "Başlangıç",
+    "amountTo": "Üst sınır",
+    "amountNoLimit": "Sınır yok",
+    "rangeBetween": "{{from}} – {{to}}",
+    "rangeFrom": "{{from}} ve üzeri",
+    "rangeBelow": "{{to}} altı"
   },
   "inbox": {
     "title": "İmzamı bekleyenler",

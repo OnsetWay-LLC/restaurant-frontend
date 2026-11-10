@@ -55,7 +55,9 @@
       "unpaid_to_salary_deduction": "إجازة بدون راتب ← خصم راتب",
       "conversion_consumption": "تحويل مغادرات لأيام",
       "conversion_to_salary_deduction": "مغادرات ← خصم راتب",
-      "reversal": "إرجاع للرصيد"
+      "reversal": "إرجاع للرصيد",
+      "carry_over": "مرحَّل من السنة السابقة",
+      "carry_over_expiry": "انتهاء أيام مرحَّلة"
     }
   },
   "mine": {
@@ -145,7 +147,9 @@
     "tiersMax": "حتى 10 درجات.",
     "timesRange": "بين 1 و31.",
     "tierDuplicate": "هذا الرقم مستخدم في درجة أخرى.",
-    "penaltyDaysRequired": "أيام الخصم (0.5 – 31)."
+    "penaltyDaysRequired": "أيام الخصم (0.5 – 31).",
+    "carryMaxRange": "أكبر من 0 وحتى 365 (أيام كاملة أو أنصاف أيام).",
+    "carryExpiryRange": "بين شهر و24 شهرًا."
   },
   "requests": {
     "title": "طلبات الإجازة",
@@ -256,7 +260,11 @@
     "bulkDone_few": "تم التخصيص لـ{{count}} موظفين.",
     "bulkDone_many": "تم التخصيص لـ{{count}} موظفًا.",
     "bulkDone_other": "تم التخصيص لـ{{count}} موظف.",
-    "bulkNone": "الجميع لديهم هذا الرصيد مسبقًا."
+    "bulkNone": "الجميع لديهم هذا الرصيد مسبقًا.",
+    "daysProrataHint": "فارغ = أيام النوع السنوية (تُقسَّط لمن عُيّن هذه السنة)، مضافًا إليها المرحَّل.",
+    "prorataNote": "عند ترك الأيام فارغة: من عُيّن هذه السنة يحصل على ما تبقى من السنة مقرَّبًا لنصف يوم، مضافًا إليه أي أيام مرحَّلة من السنة السابقة.",
+    "prorated": "ترك الأيام فارغة يعطي {{days}} من {{annual}} يومًا",
+    "proratedHint": "تاريخ التعيين {{date}}: الجزء المتبقي من السنة مقرَّبًا لنصف يوم، مضافًا إليه أي أيام مرحَّلة."
   },
   "adjust": {
     "open": "تعديل",
@@ -396,5 +404,67 @@
     "evaluated_other": "أُنشئ {{count}} جزاء",
     "evaluatedHint": "{{employees}} موظفين تأخروا؛ واستُبدل {{cancelled}} جزاء قديم. تنتظر اعتماد الموارد البشرية (الجزاءات والحوافز).",
     "review": "راجع الجزاءات"
+  },
+  "carryOver": {
+    "open": "الترحيل",
+    "short_zero": "يُرحَّل · ينتهي بعد {{count}} شهر",
+    "short_one": "يُرحَّل · ينتهي بعد شهر واحد",
+    "short_two": "يُرحَّل · ينتهي بعد شهرين",
+    "short_few": "يُرحَّل · ينتهي بعد {{count}} أشهر",
+    "short_many": "يُرحَّل · ينتهي بعد {{count}} شهرًا",
+    "short_other": "يُرحَّل · ينتهي بعد {{count}} شهر",
+    "shortCapped_zero": "يُرحَّل حتى {{days}} يوم · ينتهي بعد {{count}} شهر",
+    "shortCapped_one": "يُرحَّل حتى {{days}} يوم · ينتهي بعد شهر واحد",
+    "shortCapped_two": "يُرحَّل حتى {{days}} يوم · ينتهي بعد شهرين",
+    "shortCapped_few": "يُرحَّل حتى {{days}} يوم · ينتهي بعد {{count}} أشهر",
+    "shortCapped_many": "يُرحَّل حتى {{days}} يوم · ينتهي بعد {{count}} شهرًا",
+    "shortCapped_other": "يُرحَّل حتى {{days}} يوم · ينتهي بعد {{count}} شهر",
+    "title": "الترحيل — {{name}}",
+    "description": "ما يتبقى من هذا الرصيد في نهاية السنة يمكن نقله إلى السنة التالية.",
+    "save": "حفظ",
+    "saved": "حُفظ إعداد الترحيل لـ{{name}}.",
+    "enabled": "الترحيل إلى السنة التالية",
+    "enabledHint": "معطَّل افتراضيًا.",
+    "maxDays": "الحد الأقصى للأيام المرحَّلة",
+    "maxDaysHint": "فارغ = كل المتبقي.",
+    "expiryMonths": "ينتهي بعد (أشهر)",
+    "expiryMonthsHint": "من 1 إلى {{max}}، و3 افتراضيًا.",
+    "rulesTitle": "آلية العمل",
+    "rules": "تُضاف الأيام المرحَّلة إلى رصيد السنة التالية وتُستهلك أولًا، وما لا يُستهلك قبل انتهاء المهلة يُسترد."
+  },
+  "rollover": {
+    "open": "تشغيل الترحيل",
+    "title": "تشغيل ترحيل نهاية السنة",
+    "description": "ينقل المتبقي إلى السنة التالية لأنواع الإجازات التي تُرحَّل، ويسترد الأيام المرحَّلة المنتهية.",
+    "submit": "تشغيل الآن",
+    "done": "{{year}}: {{employees}}، ورُحِّل {{days}} يوم.",
+    "employees_zero": "لا موظفين",
+    "employees_one": "موظف واحد",
+    "employees_two": "موظفان",
+    "employees_few": "{{count}} موظفين",
+    "employees_many": "{{count}} موظفًا",
+    "employees_other": "{{count}} موظف",
+    "expired_zero": "لم ينتهِ أي رصيد مرحَّل.",
+    "expired_one": "انتهى رصيد مرحَّل واحد ({{days}} يوم).",
+    "expired_two": "انتهى رصيدان مرحَّلان ({{days}} يوم).",
+    "expired_few": "انتهت {{count}} أرصدة مرحَّلة ({{days}} يوم).",
+    "expired_many": "انتهى {{count}} رصيدًا مرحَّلًا ({{days}} يوم).",
+    "expired_other": "انتهى {{count}} رصيد مرحَّل ({{days}} يوم).",
+    "year": "السنة",
+    "yearHint": "فارغ = السنة الحالية.",
+    "autoNote": "يعمل تلقائيًا أيضًا كل 6 ساعات."
+  },
+  "carried": {
+    "title": "المرحَّل إلى {{year}}",
+    "type": "إجازة",
+    "days_zero": "{{days}} يوم",
+    "days_one": "{{days}} يوم",
+    "days_two": "{{days}} يوم",
+    "days_few": "{{days}} أيام",
+    "days_many": "{{days}} يومًا",
+    "days_other": "{{days}} يوم",
+    "used": "المستهلك: {{days}}",
+    "expired": "المنتهي: {{days}}",
+    "expiresOn": "يتبقى {{days}} حتى {{date}}"
   }
 }

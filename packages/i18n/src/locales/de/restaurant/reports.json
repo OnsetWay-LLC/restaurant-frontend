@@ -1,0 +1,109 @@
+{
+  "title": "Beglaubigte Berichte",
+  "description": "Stellen Sie einen Finanzbericht mit Seriennummer, Prüfcode und einem QR-Code aus, den jeder prüfen kann, und behalten Sie alle ausgestellten Berichte im Blick.",
+  "common": {
+    "from": "Von",
+    "to": "Bis",
+    "branch": "Filiale",
+    "allBranches": "Alle Filialen",
+    "save": "Speichern"
+  },
+  "tabs": {
+    "log": "Ausgestellt",
+    "issue": "Bericht ausstellen",
+    "template": "Briefkopf"
+  },
+  "reports": {
+    "keys": {
+      "trial_balance": "Saldenliste",
+      "income_statement": "Gewinn- und Verlustrechnung",
+      "balance_sheet": "Bilanz",
+      "cash_flow": "Kapitalflussrechnung",
+      "equity_changes": "Eigenkapitalveränderung"
+    }
+  },
+  "stamp": {
+    "issued": "Beglaubigter Bericht",
+    "serial": "Seriennummer",
+    "verifyCode": "Prüfcode",
+    "verifyUrl": "Prüfen unter",
+    "fingerprint": "Datei-Fingerabdruck",
+    "qr": "QR-Code zur Prüfung dieses Berichts"
+  },
+  "log": {
+    "report": "Bericht",
+    "allReports": "Alle Berichte",
+    "status": "Status",
+    "allStatuses": "Jeder Status",
+    "statuses": {
+      "valid": "Gültig",
+      "revoked": "Widerrufen"
+    },
+    "empty": "Noch keine beglaubigten Berichte",
+    "emptyHint": "Von Ihnen ausgestellte Berichte erscheinen hier.",
+    "details": "Details",
+    "hide": "Ausblenden",
+    "revoke": "Widerrufen",
+    "revokeTitle": "Bericht {{serial}} widerrufen",
+    "revokeHint": "Jeder, der ihn prüft, sieht, dass er widerrufen wurde. Das kann nicht rückgängig gemacht werden.",
+    "revokeReason": "Grund",
+    "revoked": "Bericht widerrufen.",
+    "revokedOn": "Widerrufen am {{date}}",
+    "params": {
+      "from": "Von",
+      "to": "Bis",
+      "as_of": "Stand",
+      "lang": "Sprache",
+      "format": "Datei"
+    }
+  },
+  "issue": {
+    "report": "Bericht",
+    "chooseReport": "Bericht wählen",
+    "asOf": "Stand",
+    "asOfHint": "Leer lassen für heute.",
+    "format": "Datei",
+    "formats": {
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "language": "Sprache",
+    "languages": {
+      "ar": "Arabisch",
+      "en": "Englisch"
+    },
+    "submit": "Ausstellen und herunterladen",
+    "issuing": "Wird ausgestellt …",
+    "done": "Beglaubigter Bericht ausgestellt.",
+    "savedAs": "Gespeichert als {{name}}",
+    "howTitle": "So funktioniert es",
+    "howHint": "Die Datei enthält den Briefkopf, den Beglaubigungssatz, die Seriennummer, den Prüfcode samt Link und einen Fingerabdruck ihres Inhalts. Jeder kann den QR-Code scannen, um sie zu prüfen.",
+    "errors": {
+      "report": "Wählen Sie einen Bericht.",
+      "range": "Dieser Bericht braucht beide Daten.",
+      "order": "Das Startdatum muss am oder vor dem Enddatum liegen."
+    }
+  },
+  "template": {
+    "setUrlFirst": "Legen Sie die Prüfadresse fest, bevor Sie Berichte ausstellen, damit der QR-Code die richtige Seite öffnet.",
+    "readOnly": "Nur der Inhaber oder die Geschäftsführung kann den Briefkopf ändern.",
+    "urlHint": "Die Adresse, die man zum Prüfen eines Berichts öffnet, z. B. https://app.example.com",
+    "saved": "Briefkopf gespeichert.",
+    "fields": {
+      "org_name": "Name der Organisation (Englisch)",
+      "org_name_ar": "Name der Organisation (Arabisch)",
+      "legal_name": "Rechtlicher Name",
+      "tax_number": "Steuernummer",
+      "address": "Adresse",
+      "phone": "Telefon",
+      "header_note": "Kopfnotiz",
+      "footer_text": "Fußzeile",
+      "certification_phrase": "Beglaubigungssatz (Englisch)",
+      "certification_phrase_ar": "Beglaubigungssatz (Arabisch)",
+      "verify_base_url": "Prüfadresse"
+    },
+    "errors": {
+      "url": "Geben Sie eine vollständige Webadresse ein, die mit https:// beginnt"
+    }
+  }
+}

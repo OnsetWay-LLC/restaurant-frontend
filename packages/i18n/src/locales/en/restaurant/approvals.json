@@ -48,7 +48,8 @@
         "title": "Approval in levels",
         "description": "Each level signs in order."
       }
-    }
+    },
+    "parentBranch": "Parent-branch approval"
   },
   "decide": {
     "approve": {
@@ -152,8 +153,18 @@
       "tooLong": "Too long.",
       "tooManyLevels": "Up to 5 levels.",
       "levelsRequired": "Add at least one level.",
-      "levelEmpty": "Pick at least one role or person for this level."
-    }
+      "levelEmpty": "Pick at least one role or person for this level.",
+      "amountInvalid": "Enter an amount with up to 3 decimals.",
+      "rangeInvalid": "The upper limit must be above the lower one."
+    },
+    "amountRange": "Applies to values",
+    "amountRangeHint": "Optional. The level signs only documents from this value up to (not including) the upper limit.",
+    "amountFrom": "From",
+    "amountTo": "Up to",
+    "amountNoLimit": "No limit",
+    "rangeBetween": "{{from}} – {{to}}",
+    "rangeFrom": "from {{from}}",
+    "rangeBelow": "below {{to}}"
   },
   "inbox": {
     "title": "Waiting for my signature",

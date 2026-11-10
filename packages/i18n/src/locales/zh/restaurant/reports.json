@@ -1,0 +1,109 @@
+{
+  "title": "认证报表",
+  "description": "签发带序列号、验证码和任何人都可核验的二维码的财务报表，并保留每份已签发报表的记录。",
+  "common": {
+    "from": "从",
+    "to": "至",
+    "branch": "分店",
+    "allBranches": "所有分店",
+    "save": "保存"
+  },
+  "tabs": {
+    "log": "已签发",
+    "issue": "签发报表",
+    "template": "信笺抬头"
+  },
+  "reports": {
+    "keys": {
+      "trial_balance": "试算平衡表",
+      "income_statement": "利润表",
+      "balance_sheet": "资产负债表",
+      "cash_flow": "现金流量表",
+      "equity_changes": "所有者权益变动表"
+    }
+  },
+  "stamp": {
+    "issued": "认证报表",
+    "serial": "序列号",
+    "verifyCode": "验证码",
+    "verifyUrl": "在此核验",
+    "fingerprint": "文件指纹",
+    "qr": "用于核验此报表的二维码"
+  },
+  "log": {
+    "report": "报表",
+    "allReports": "所有报表",
+    "status": "状态",
+    "allStatuses": "任意状态",
+    "statuses": {
+      "valid": "有效",
+      "revoked": "已撤销"
+    },
+    "empty": "还没有认证报表",
+    "emptyHint": "您签发的报表会显示在这里。",
+    "details": "详情",
+    "hide": "隐藏",
+    "revoke": "撤销",
+    "revokeTitle": "撤销报表 {{serial}}",
+    "revokeHint": "任何人核验时都会看到它已被撤销。此操作无法撤销。",
+    "revokeReason": "原因",
+    "revoked": "报表已撤销。",
+    "revokedOn": "撤销于 {{date}}",
+    "params": {
+      "from": "从",
+      "to": "至",
+      "as_of": "截至",
+      "lang": "语言",
+      "format": "文件"
+    }
+  },
+  "issue": {
+    "report": "报表",
+    "chooseReport": "选择报表",
+    "asOf": "截至",
+    "asOfHint": "留空表示今天。",
+    "format": "文件",
+    "formats": {
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "language": "语言",
+    "languages": {
+      "ar": "阿拉伯语",
+      "en": "英语"
+    },
+    "submit": "签发并下载",
+    "issuing": "正在签发…",
+    "done": "认证报表已签发。",
+    "savedAs": "已保存为 {{name}}",
+    "howTitle": "工作原理",
+    "howHint": "文件包含信笺抬头、认证声明、序列号、验证码和链接，以及其内容的指纹。任何人都可以扫描二维码进行核验。",
+    "errors": {
+      "report": "请选择报表。",
+      "range": "此报表需要两个日期。",
+      "order": "开始日期必须不晚于结束日期。"
+    }
+  },
+  "template": {
+    "setUrlFirst": "签发报表之前请先设置验证地址，这样二维码才会打开正确的页面。",
+    "readOnly": "只有所有者或总经理可以更改信笺抬头。",
+    "urlHint": "人们用来核验报表的地址，例如 https://app.example.com",
+    "saved": "信笺抬头已保存。",
+    "fields": {
+      "org_name": "机构名称（英文）",
+      "org_name_ar": "机构名称（阿拉伯文）",
+      "legal_name": "法定名称",
+      "tax_number": "税号",
+      "address": "地址",
+      "phone": "电话",
+      "header_note": "页眉备注",
+      "footer_text": "页脚",
+      "certification_phrase": "认证声明（英文）",
+      "certification_phrase_ar": "认证声明（阿拉伯文）",
+      "verify_base_url": "验证地址"
+    },
+    "errors": {
+      "url": "请输入以 https:// 开头的完整网址"
+    }
+  }
+}

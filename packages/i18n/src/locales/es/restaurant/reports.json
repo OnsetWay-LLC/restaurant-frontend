@@ -1,0 +1,109 @@
+{
+  "title": "Informes certificados",
+  "description": "Emita un estado financiero con número de serie, código de verificación y un QR que cualquiera puede comprobar, y conserve el registro de cada informe emitido.",
+  "common": {
+    "from": "Desde",
+    "to": "Hasta",
+    "branch": "Sucursal",
+    "allBranches": "Todas las sucursales",
+    "save": "Guardar"
+  },
+  "tabs": {
+    "log": "Emitido",
+    "issue": "Emitir un informe",
+    "template": "Membrete"
+  },
+  "reports": {
+    "keys": {
+      "trial_balance": "Balance de comprobación",
+      "income_statement": "Estado de resultados",
+      "balance_sheet": "Balance general",
+      "cash_flow": "Flujo de efectivo",
+      "equity_changes": "Cambios en el patrimonio"
+    }
+  },
+  "stamp": {
+    "issued": "Informe certificado",
+    "serial": "Número de serie",
+    "verifyCode": "Código de verificación",
+    "verifyUrl": "Compruébelo en",
+    "fingerprint": "Huella del archivo",
+    "qr": "Código QR para comprobar este informe"
+  },
+  "log": {
+    "report": "Informe",
+    "allReports": "Todos los informes",
+    "status": "Estado",
+    "allStatuses": "Cualquier estado",
+    "statuses": {
+      "valid": "Válido",
+      "revoked": "Revocado"
+    },
+    "empty": "Aún no hay informes certificados",
+    "emptyHint": "Los informes que emita aparecerán aquí.",
+    "details": "Detalles",
+    "hide": "Ocultar",
+    "revoke": "Revocar",
+    "revokeTitle": "Revocar el informe {{serial}}",
+    "revokeHint": "Quien lo compruebe verá que fue revocado. No se puede deshacer.",
+    "revokeReason": "Motivo",
+    "revoked": "Informe revocado.",
+    "revokedOn": "Revocado el {{date}}",
+    "params": {
+      "from": "Desde",
+      "to": "Hasta",
+      "as_of": "Al",
+      "lang": "Idioma",
+      "format": "Archivo"
+    }
+  },
+  "issue": {
+    "report": "Informe",
+    "chooseReport": "Elija un informe",
+    "asOf": "Al",
+    "asOfHint": "Déjelo vacío para hoy.",
+    "format": "Archivo",
+    "formats": {
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "language": "Idioma",
+    "languages": {
+      "ar": "Árabe",
+      "en": "Inglés"
+    },
+    "submit": "Emitir y descargar",
+    "issuing": "Emitiendo…",
+    "done": "Informe certificado emitido.",
+    "savedAs": "Guardado como {{name}}",
+    "howTitle": "Cómo funciona",
+    "howHint": "El archivo lleva el membrete, la frase de certificación, el número de serie, el código y el enlace de verificación, y una huella de su contenido. Cualquiera puede escanear el QR para comprobarlo.",
+    "errors": {
+      "report": "Elija un informe.",
+      "range": "Este informe necesita ambas fechas.",
+      "order": "La fecha de inicio debe ser igual o anterior a la de fin."
+    }
+  },
+  "template": {
+    "setUrlFirst": "Defina la dirección de verificación antes de emitir informes, para que el QR abra la página correcta.",
+    "readOnly": "Solo el propietario o el gerente general puede cambiar el membrete.",
+    "urlHint": "La dirección que se abre para comprobar un informe, p. ej. https://app.example.com",
+    "saved": "Membrete guardado.",
+    "fields": {
+      "org_name": "Nombre de la organización (inglés)",
+      "org_name_ar": "Nombre de la organización (árabe)",
+      "legal_name": "Razón social",
+      "tax_number": "Número de identificación fiscal",
+      "address": "Dirección",
+      "phone": "Teléfono",
+      "header_note": "Nota de encabezado",
+      "footer_text": "Pie de página",
+      "certification_phrase": "Frase de certificación (inglés)",
+      "certification_phrase_ar": "Frase de certificación (árabe)",
+      "verify_base_url": "Dirección de verificación"
+    },
+    "errors": {
+      "url": "Introduzca una dirección web completa que empiece por https://"
+    }
+  }
+}

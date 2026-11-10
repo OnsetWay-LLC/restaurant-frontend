@@ -2099,5 +2099,459 @@
       "noSources": "Noch kein Lager ist verbunden, um an «{{name}}» zu senden"
     },
     "routeName": "{{source}} an {{target}}"
+  },
+  "transferAdmin": {
+    "moreTools": "Weitere Umlagerungs-Werkzeuge",
+    "estimatedValue": "Geschätzter Wert: {{amount}}",
+    "parentApproval": "Benötigt zusätzlich die Freigabe der übergeordneten Filiale: {{roles}}"
+  },
+  "transferSettings": {
+    "title": "Umlagerungs-Einstellungen",
+    "description": "Freigabe der übergeordneten Filiale, Eskalationsfristen und wer Differenzen trägt.",
+    "saved": "Umlagerungs-Einstellungen gespeichert.",
+    "discard": "Änderungen verwerfen",
+    "readOnly": "Sie können diese Einstellungen einsehen. Nur die Zentrale kann sie ändern.",
+    "parent": {
+      "title": "Freigabe der übergeordneten Filiale",
+      "description": "Eine Umlagerung zwischen zwei Filialen wartet zusätzlich auf eine dieser Rollen, bevor sie weitergeht.",
+      "roles": "Wer für die übergeordnete Filiale unterschreibt",
+      "rolesHint": "Jeder mit einer dieser Rollen kann unterschreiben."
+    },
+    "escalation": {
+      "title": "Eskalation",
+      "description": "Erinnert und eskaliert bei Anfragen, die auf eine Unterschrift warten, und bei nicht eingeordneten Differenzen.",
+      "auto": "Die Prüfung läuft automatisch alle 15 Minuten.",
+      "runNow": "Prüfung jetzt ausführen",
+      "ran_one": "Prüfung abgeschlossen: {{count}} Erinnerung oder Eskalation gesendet.",
+      "ran_other": "Prüfung abgeschlossen: {{count}} Erinnerungen oder Eskalationen gesendet."
+    },
+    "hours": {
+      "unit": "Stunden",
+      "approvalRemindAfterHours": {
+        "label": "An eine nicht unterschriebene Anfrage erinnern nach",
+        "hint": "Die Erinnerung geht an die Person, die unterschreiben muss."
+      },
+      "approvalEscalateAfterHours": {
+        "label": "Eine nicht unterschriebene Anfrage eskalieren nach",
+        "hint": "Muss länger sein als die Erinnerung."
+      },
+      "varianceEscalateAfterHours": {
+        "label": "Eine nicht eingeordnete Differenz eskalieren nach",
+        "hint": "Erste Stufe: die Filialleiter."
+      },
+      "varianceEscalate2AfterHours": {
+        "label": "Eine Differenz als stark überfällig markieren nach",
+        "hint": "Zweite Stufe: geht an die Geschäftsführung."
+      }
+    },
+    "bearer": {
+      "title": "Wer eine Differenz trägt",
+      "description": "Wessen Bestand eine Menge trägt, die zwischen Versand und Empfang verloren geht.",
+      "source": {
+        "title": "Versendende Filiale",
+        "description": "Die Filiale, die die Ware gesendet hat."
+      },
+      "destination": {
+        "title": "Empfangende Filiale",
+        "description": "Die Filiale, die die Ware erhalten hat."
+      },
+      "split": {
+        "title": "Aufteilen",
+        "description": "Auf beide Filialen verteilt."
+      }
+    },
+    "recurring": {
+      "title": "Wiederkehrende Umlagerungen",
+      "description": "Umlagerungen erlauben, die nach Zeitplan aus einer Vorlage erstellt werden."
+    },
+    "suggestions": {
+      "title": "Umlagerungsvorschläge",
+      "description": "Umlagerungen vorschlagen, wenn ein Lager unter seinen Meldebestand fällt."
+    },
+    "errors": {
+      "hours": "Geben Sie ganze Stunden zwischen 1 und 8760 ein.",
+      "escalateAfterRemind": "Die Eskalation muss nach der Erinnerung kommen.",
+      "secondAfterFirst": "Muss länger sein als die erste Eskalation.",
+      "rolesRequired": "Wählen Sie mindestens eine Rolle."
+    }
+  },
+  "pendingVariances": {
+    "title": "Festhängende Umlagerungen",
+    "description": "Umlagerungen, die zu lange auf eine Unterschrift oder auf die Einordnung ihrer Differenzen warten.",
+    "total": "Wartend",
+    "critical": "Stark überfällig",
+    "kind": "Wartet auf",
+    "kinds": {
+      "variance": "Differenz einzuordnen",
+      "approval": "Unterschrift"
+    },
+    "branches": "Filialen",
+    "qty": "Menge",
+    "waiting": "Wartezeit",
+    "level": "Eskalation",
+    "levelN": "Stufe {{n}}",
+    "veryLate": "Stark überfällig",
+    "ageDays": "{{days}} T {{hours}} Std.",
+    "ageHours_one": "{{count}} Stunde",
+    "ageHours_other": "{{count}} Stunden",
+    "empty": {
+      "title": "Nichts hängt fest",
+      "description": "Umlagerungen erscheinen hier, sobald sie länger als die Eskalationsfristen warten."
+    }
+  },
+  "transferPricing": {
+    "title": "Umlagerungspreise",
+    "description": "Der Preis, zu dem sich Filialen gesendete Ware gegenseitig berechnen.",
+    "general": "Allgemeine Regel",
+    "noGeneral": "Nicht festgelegt: Umlagerungen werden zu Istkosten bewertet.",
+    "set": "Festlegen",
+    "edit": "Bearbeiten",
+    "removeGeneral": "Allgemeine Regel entfernen",
+    "pairs": "Ausnahmen für Filialpaare",
+    "pairsHint": "Eine Ausnahme für zwei Filialen hat Vorrang vor der allgemeinen Regel.",
+    "addPair": "Ausnahme hinzufügen",
+    "removePair": "Diese Ausnahme entfernen",
+    "emptyPairs": {
+      "title": "Keine Ausnahmen",
+      "description": "Jedes Filialpaar folgt der allgemeinen Regel."
+    },
+    "generalTitle": "Allgemeiner Umlagerungspreis",
+    "pairTitle": "Ausnahme für zwei Filialen",
+    "sheetDescription": "Wählen Sie Istkosten oder Kosten plus Aufschlag.",
+    "sourceBranch": "Versendende Filiale",
+    "destinationBranch": "Empfangende Filiale",
+    "pickBranch": "Filiale wählen",
+    "method": "Preisgestaltung",
+    "methods": {
+      "actual_cost": {
+        "title": "Istkosten",
+        "description": "Berechnet zu den Kosten der Ware."
+      },
+      "markup_percent": {
+        "title": "Kosten + Aufschlag",
+        "description": "Kosten plus ein Prozentsatz."
+      }
+    },
+    "markup": "Aufschlag",
+    "markupHint": "Zwischen 0 und 1000, bis zu 2 Dezimalstellen.",
+    "markupValue": "Kosten + {{percent}} %",
+    "newOnly": "Änderungen gelten nur für neue Umlagerungen.",
+    "ledgerNote": "Dies ist ein Nebenbuch. Die Buchführung bucht Umlagerungen weiterhin zu Kosten.",
+    "saved": "Preisregel gespeichert.",
+    "removeTitle": "Diese Regel entfernen?",
+    "removeDescription": "Davon erfasste Umlagerungen gehen zurück auf die allgemeine Regel oder auf Istkosten.",
+    "removeConfirm": "Entfernen",
+    "removed": "Regel entfernt.",
+    "errors": {
+      "markupRequired": "Geben Sie den Aufschlag ein.",
+      "markupInvalid": "Geben Sie eine Zahl zwischen 0 und 1000 mit bis zu 2 Dezimalstellen ein.",
+      "branchRequired": "Wählen Sie eine Filiale.",
+      "sameBranch": "Wählen Sie zwei verschiedene Filialen."
+    }
+  },
+  "intercompany": {
+    "title": "Verbindlichkeiten / Forderungen zwischen Filialen",
+    "description": "Was eine Filiale einer anderen für gesendete Ware schuldet. Die versendende Filiale hat die Forderung, die empfangende schuldet.",
+    "status": "Status",
+    "statuses": {
+      "open": "Offen",
+      "settled": "Beglichen"
+    },
+    "route": "Forderung von → Schuld an",
+    "transferValue": "Umlagerungswert",
+    "deductions": "Abzüge",
+    "returned": "Zurückgegeben: {{amount}}",
+    "writtenOff": "Abgeschrieben: {{amount}}",
+    "netDue": "Nettobetrag",
+    "totalOpen": "Gesamt offen",
+    "settle": "Begleichen",
+    "settleTitle": "{{number}} begleichen?",
+    "settleDescription": "Markiert {{amount}} zwischen den beiden Filialen als beglichen.",
+    "settleConfirm": "Begleichen",
+    "settled": "Als beglichen markiert.",
+    "note": "Notiz",
+    "empty": {
+      "title": "Hier ist nichts",
+      "description": "Einträge erscheinen, wenn Ware zwischen Filialen bewegt wird."
+    }
+  },
+  "recurring": {
+    "title": "Wiederkehrende Umlagerungen",
+    "description": "Umlagerungen, die nach Zeitplan aus einer Vorlage erstellt werden. Jeder Lauf erzeugt einen normalen Entwurf.",
+    "new": "Neue wiederkehrende Umlagerung",
+    "newTitle": "Neue wiederkehrende Umlagerung",
+    "editTitle": "Wiederkehrende Umlagerung bearbeiten",
+    "sheetDescription": "Jeder Lauf erzeugt einen Entwurf, der die übliche Bestandsprüfung und Freigabe durchläuft.",
+    "name": "Name",
+    "namePlaceholder": "z. B. Wöchentliche Lieferung Abdoun",
+    "template": "Vorlage",
+    "pickTemplate": "Vorlage wählen",
+    "noTemplates": "Speichern Sie zuerst eine Umlagerungsvorlage.",
+    "frequency": "Wie oft",
+    "frequencies": {
+      "daily": "Täglich",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich"
+    },
+    "weekday": "Wochentag",
+    "dayOfMonth": "Tag des Monats",
+    "dayOfMonthHint": "Von 1 bis {{max}}.",
+    "startOn": "Beginnt am",
+    "nextRun": "Nächster Lauf am",
+    "endOn": "Endet am",
+    "autoSubmit": "Automatisch einreichen",
+    "autoSubmitHint": "Der Entwurf wird sofort zur Freigabe gesendet.",
+    "saved": "„{{name}}“ gespeichert.",
+    "active": "Aktiv",
+    "paused": "Pausiert",
+    "activeLabel": "„{{name}}“ ein- oder ausschalten",
+    "scheduleDaily": "Jeden Tag",
+    "scheduleWeekly": "Jeden {{day}}",
+    "scheduleMonthly": "Monatlich am {{day}}. Tag",
+    "nextRunOn": "Nächster Lauf: {{date}}",
+    "until": "Bis {{date}}",
+    "lastRun": "Letzter Lauf {{when}}",
+    "openLast": "Zugehörige Umlagerung öffnen",
+    "lastError": "Letzter Lauf fehlgeschlagen: {{reason}}",
+    "runNow": "Jetzt ausführen",
+    "runFailed": "Der Lauf ist fehlgeschlagen: {{reason}}",
+    "ranDraft": "Entwurf {{number}} erstellt.",
+    "ranSubmitted": "Umlagerung {{number}} erstellt und eingereicht.",
+    "edit": "„{{name}}“ bearbeiten",
+    "delete": "„{{name}}“ löschen",
+    "deleteTitle": "„{{name}}“ löschen?",
+    "deleteDescription": "Daraus werden keine weiteren Umlagerungen mehr erstellt. Bereits erstellte Umlagerungen bleiben bestehen.",
+    "deleteConfirm": "Löschen",
+    "deleted": "„{{name}}“ gelöscht.",
+    "empty": {
+      "title": "Keine wiederkehrenden Umlagerungen",
+      "description": "Richten Sie eine ein, um dieselbe Ware nach Zeitplan zu senden."
+    },
+    "errors": {
+      "nameRequired": "Geben Sie einen Namen ein.",
+      "templateRequired": "Wählen Sie eine Vorlage.",
+      "weekdayRequired": "Wählen Sie einen Wochentag.",
+      "dayOfMonth": "Geben Sie einen Tag von 1 bis 28 ein.",
+      "startRequired": "Wählen Sie ein Datum.",
+      "startInPast": "Das Datum darf nicht in der Vergangenheit liegen.",
+      "endBeforeStart": "Das Ende darf nicht vor dem Beginn liegen."
+    }
+  },
+  "suggestions": {
+    "title": "Umlagerungsvorschläge",
+    "description": "Vorgeschlagen anhand der Meldebestände: ein Lager mit knappem Bestand und eines, das liefern kann.",
+    "generate": "Vorschläge aktualisieren",
+    "generated_one": "{{count}} neuer Vorschlag, {{expired}} abgelaufen.",
+    "generated_other": "{{count}} neue Vorschläge, {{expired}} abgelaufen.",
+    "statusLabel": "Vorschlagsstatus",
+    "statuses": {
+      "open": "Offen",
+      "converted": "Umgewandelt",
+      "dismissed": "Verworfen",
+      "expired": "Abgelaufen"
+    },
+    "selected_one": "{{count}} ausgewählt",
+    "selected_other": "{{count}} ausgewählt",
+    "draftsHint_one": "erstellt {{count}} Entwurfsanfrage",
+    "draftsHint_other": "erstellt {{count}} Entwurfsanfragen",
+    "convert": "Entwürfe erstellen",
+    "converted_one": "{{count}} Entwurfsanfrage erstellt.",
+    "converted_other": "{{count}} Entwurfsanfragen erstellt.",
+    "pick": "{{name}} auswählen",
+    "qtyLine": "Vorgeschlagen {{qty}} · am Ursprung verfügbar {{available}}",
+    "short": "Der Ursprung hat weniger als vorgeschlagen.",
+    "openTransfer": "Umlagerung öffnen",
+    "dismiss": "{{name}} verwerfen",
+    "dismissed": "Vorschlag verworfen.",
+    "empty": {
+      "title": "Keine Vorschläge",
+      "description": "Vorschläge erscheinen, wenn ein Lager unter seinen Meldebestand fällt."
+    }
+  },
+  "reservations": {
+    "title": "Bestandsreservierungen",
+    "description": "Für einen Zweck zurückgehaltener Bestand. Eine Reservierung bewegt nie Bestand, sie hält ihn nur zurück.",
+    "new": "Bestand reservieren",
+    "newTitle": "Bestand reservieren",
+    "sheetDescription": "Reservieren Sie eine Menge, damit sie nicht anderweitig zugesagt wird. Nichts wird bewegt.",
+    "hold": "Reservieren",
+    "created": "Bestand reserviert.",
+    "item": "Artikel",
+    "anyItem": "Beliebiger Artikel",
+    "warehouse": "Lager",
+    "pickWarehouse": "Lager wählen",
+    "allWarehouses": "Alle Lager",
+    "qty": "Menge",
+    "qtyHint": "In der Basiseinheit des Artikels.",
+    "source": "Für",
+    "sources": {
+      "manual": "Manuelle Reservierung",
+      "production": "Produktion",
+      "event": "Veranstaltung oder Catering",
+      "other": "Sonstiges"
+    },
+    "expiresAt": "Läuft ab",
+    "expiresHint": "Wird zu diesem Zeitpunkt automatisch freigegeben.",
+    "noExpiry": "Kein Ablauf",
+    "notes": "Notiz",
+    "status": "Status",
+    "allStatuses": "Alle Status",
+    "statuses": {
+      "active": "Aktiv",
+      "consumed": "Verbraucht",
+      "released": "Freigegeben",
+      "expired": "Abgelaufen"
+    },
+    "held": "Reserviert",
+    "ofTotal": "von {{qty}}",
+    "availableNow": "Hier zusagbar: {{qty}}",
+    "actionQtyHint": "Leer lassen für alles, was noch reserviert ist.",
+    "actions": {
+      "release": {
+        "button": "Freigeben",
+        "title": "Diese Reservierung freigeben?",
+        "description": "{{qty}} ist noch reserviert. Sie wird wieder verfügbar.",
+        "confirm": "Freigeben",
+        "done": "Reservierung freigegeben."
+      },
+      "consume": {
+        "button": "Als verbraucht markieren",
+        "title": "Diese Reservierung als verbraucht markieren?",
+        "description": "{{qty}} ist noch reserviert. Der Bestand selbst wird über einen eigenen Beleg bewegt.",
+        "confirm": "Als verbraucht markieren",
+        "done": "Reservierung als verbraucht markiert."
+      }
+    },
+    "atp": {
+      "title": "Zusagbar – {{name}}",
+      "totalAvailable": "Verfügbar: {{qty}}",
+      "onHand": "Bestand",
+      "reserved": "Reserviert",
+      "forTransfers": "Für Umlagerungen zurückgehalten",
+      "available": "Verfügbar"
+    },
+    "empty": {
+      "title": "Keine Reservierungen",
+      "description": "Reservieren Sie Bestand für eine Bestellung, eine Veranstaltung oder die Produktion."
+    },
+    "errors": {
+      "itemRequired": "Wählen Sie einen Artikel.",
+      "warehouseRequired": "Wählen Sie ein Lager.",
+      "qtyInvalid": "Geben Sie eine Menge über null mit bis zu 4 Dezimalstellen ein.",
+      "qtyExceeds": "Mehr als noch reserviert ist.",
+      "expiryInvalid": "Geben Sie ein gültiges Datum und eine gültige Uhrzeit ein.",
+      "expiryPast": "Der Ablauf muss in der Zukunft liegen."
+    }
+  },
+  "warehouseRules": {
+    "tab": "Regeln",
+    "footnote": "Die Auslastung dient nur der Anzeige und blockiert nie einen Wareneingang.",
+    "saved": "Lagerregeln gespeichert.",
+    "notSet": "Nicht festgelegt",
+    "occupancy": {
+      "title": "Auslastung",
+      "notConfigured": "Legen Sie unten eine Kapazität fest, um zu sehen, wie voll dieses Lager ist.",
+      "value": "{{occupied}} von {{max}}",
+      "status": {
+        "ok": "Platz vorhanden",
+        "warning": "Fast voll",
+        "full": "Voll"
+      },
+      "notConvertible_one": "{{count}} Artikel konnte in dieser Einheit nicht gezählt werden.",
+      "notConvertible_other": "{{count}} Artikel konnten in dieser Einheit nicht gezählt werden."
+    },
+    "temperature": {
+      "title": "Temperaturbereich",
+      "description": "Beide festlegen oder beide leer lassen.",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "capacity": {
+      "title": "Kapazität",
+      "description": "Wie viel das Lager fasst, in einer Einheit Ihrer Wahl.",
+      "max": "Maximale Kapazität",
+      "unit": "Einheit",
+      "pickUnit": "Einheit wählen"
+    },
+    "mode": {
+      "title": "Zulässige Artikel",
+      "description": "Begrenzen Sie, welche Artikel in dieses Lager eingehen dürfen.",
+      "off": {
+        "title": "Aus",
+        "description": "Jeder Artikel darf eingehen."
+      },
+      "warn": {
+        "title": "Warnen",
+        "description": "Artikel außerhalb der Liste werden nur auf dem Server vermerkt."
+      },
+      "strict": {
+        "title": "Streng",
+        "description": "Artikel außerhalb der Liste werden beim Eingang abgelehnt."
+      }
+    },
+    "negative": {
+      "title": "Negativen Bestand erlauben",
+      "on": "Folgt den Einstellungen des Artikels und den allgemeinen Einstellungen.",
+      "off": "Der Bestand hier kann nie unter null fallen."
+    },
+    "allowed": {
+      "title_one": "Zulässige Artikel ({{count}})",
+      "title_other": "Zulässige Artikel ({{count}})",
+      "offHint": "Die Liste bleibt erhalten, wird aber nicht geprüft, solange der Modus aus ist.",
+      "hint": {
+        "warn": "Artikel außerhalb dieser Liste werden vermerkt.",
+        "strict": "Nur diese Artikel können hier eingehen. Stornierungen sind weiterhin erlaubt."
+      },
+      "add": "Artikel hinzufügen",
+      "added": "Artikel zur Liste hinzugefügt.",
+      "remove": "{{name}} entfernen",
+      "empty": "Noch keine Artikel in der Liste."
+    },
+    "errors": {
+      "number": "Geben Sie eine Zahl mit bis zu 2 Dezimalstellen ein.",
+      "tempIncomplete": "Legen Sie beide Temperaturen fest oder keine.",
+      "tempRange": "Das Maximum muss über dem Minimum liegen.",
+      "capacity": "Geben Sie eine Kapazität über null ein.",
+      "unitRequired": "Wählen Sie die Kapazitätseinheit.",
+      "strictEmpty": "Fügen Sie der Liste Artikel hinzu, bevor Sie den strengen Modus einschalten."
+    }
+  },
+  "warehouseAccess": {
+    "tab": "Zugriff",
+    "restricted": {
+      "title": "Eingeschränktes Lager",
+      "description": "Nur Personen mit „Bedienen“ dürfen hier manuelle Buchungen, Umlagerungen und Zählungen vornehmen. Verkauf, Einkauf und Produktion sind nicht betroffen."
+    },
+    "open": {
+      "title": "Offen für alle mit der passenden Rolle",
+      "description": "Mit dem ersten Zugriff wird dieses Lager eingeschränkt. Es gibt keine Ausnahme für den Inhaber."
+    },
+    "addTitle": "Zugriff erteilen",
+    "addHint": "Erteilen Sie sich zuerst selbst Zugriff, wenn Sie auch in diesem Lager arbeiten.",
+    "user": "Person",
+    "pickUser": "Person wählen",
+    "expiresOn": "Bis",
+    "level": "Zugriffsstufe",
+    "levels": {
+      "view": "Ansehen",
+      "operate": "Bedienen"
+    },
+    "add": "Zugriff erteilen",
+    "added": "Zugriff erteilt.",
+    "empty": "Niemandem wurde Zugriff erteilt.",
+    "unknownUser": "Unbekannte Person",
+    "until": "Bis {{date}}",
+    "expired": "Abgelaufen",
+    "noEnd": "Kein Enddatum",
+    "remove": "Zugriff für {{name}} entfernen",
+    "removeTitle": "Zugriff für {{name}} entfernen?",
+    "removeDescription": "Die Person hat diesen Zugriff dann nicht mehr.",
+    "removeLastDescription": "Dies ist der letzte gültige Zugriff: Das Lager ist dann nicht mehr eingeschränkt.",
+    "removeConfirm": "Entfernen",
+    "removed": "Zugriff entfernt.",
+    "errors": {
+      "userRequired": "Wählen Sie eine Person.",
+      "expiryFuture": "Wählen Sie ein Datum nach heute."
+    }
   }
 }

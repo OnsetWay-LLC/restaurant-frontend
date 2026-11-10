@@ -47,7 +47,9 @@
       "unpaid_to_salary_deduction": "Ücretsiz izin → maaş",
       "conversion_consumption": "Kısa izinler güne",
       "conversion_to_salary_deduction": "Kısa izinler → maaş",
-      "reversal": "İade"
+      "reversal": "İade",
+      "carry_over": "Geçen yıldan devredilen",
+      "carry_over_expiry": "Devredilen günler sona erdi"
     }
   },
   "mine": {
@@ -125,7 +127,9 @@
     "tiersMax": "En fazla 10 kademe.",
     "timesRange": "1 ile 31 arasında.",
     "tierDuplicate": "Başka bir kademe bu sayıyı kullanıyor.",
-    "penaltyDaysRequired": "Kesilecek gün (0,5 – 31)."
+    "penaltyDaysRequired": "Kesilecek gün (0,5 – 31).",
+    "carryMaxRange": "0'dan büyük ve en çok 365 (tam veya yarım gün).",
+    "carryExpiryRange": "1 ile 24 ay arasında."
   },
   "requests": {
     "title": "İzin talepleri",
@@ -216,7 +220,11 @@
     "bulkNote": "Bu yıl bu türe sahip olanların bakiyesi değişmez.",
     "bulkDone_one": "{{count}} çalışana bakiye verildi.",
     "bulkDone_other": "{{count}} çalışana bakiye verildi.",
-    "bulkNone": "Herkeste bu bakiye zaten vardı."
+    "bulkNone": "Herkeste bu bakiye zaten vardı.",
+    "daysProrataHint": "Boş = türün yıllık günleri (bu yıl işe alınan için azaltılır) artı devredilenler.",
+    "prorataNote": "Boş günler: bu yıl işe alınan kişi, yılın kalan kısmını yarım güne yuvarlanmış olarak alır, artı geçen yıldan devredilen günler.",
+    "prorated": "Boş günler {{annual}} günün {{days}} gününü verir",
+    "proratedHint": "{{date}} tarihinde işe alındı: yılın kalan kısmı, yarım güne yuvarlanmış — artı devredilen günler."
   },
   "adjust": {
     "open": "Değiştir",
@@ -324,5 +332,47 @@
     "evaluated_other": "{{count}} ceza oluşturuldu",
     "evaluatedHint": "{{employees}} çalışan geç kaldı; {{cancelled}} eski ceza değiştirildi. İK onayını bekliyor.",
     "review": "Cezaları incele"
+  },
+  "carryOver": {
+    "open": "Devir",
+    "short_one": "Devredilir · {{count}} ay sonra sona erer",
+    "short_other": "Devredilir · {{count}} ay sonra sona erer",
+    "shortCapped_one": "En çok {{days}} gün devredilir · {{count}} ay sonra sona erer",
+    "shortCapped_other": "En çok {{days}} gün devredilir · {{count}} ay sonra sona erer",
+    "title": "Devir — {{name}}",
+    "description": "Yıl sonunda bu bakiyeden kalan, ertesi yıla geçebilir.",
+    "save": "Kaydet",
+    "saved": "{{name}} için devir kaydedildi.",
+    "enabled": "Ertesi yıla devret",
+    "enabledHint": "Varsayılan olarak kapalı.",
+    "maxDays": "Devredilecek en çok gün",
+    "maxDaysHint": "Boş = kalanların tümü.",
+    "expiryMonths": "Sona erme süresi (ay)",
+    "expiryMonthsHint": "1 ile {{max}} arası. Varsayılan 3.",
+    "rulesTitle": "Nasıl çalışır",
+    "rules": "Devredilen günler ertesi yılın bakiyesine eklenir ve önce kullanılır. Süresi dolmadan kullanılmayanlar geri alınır."
+  },
+  "rollover": {
+    "open": "Devri çalıştır",
+    "title": "Yıl sonu devrini çalıştır",
+    "description": "Devredilen izin türleri için kalanı ertesi yıla taşır ve süresi dolan devredilmiş günleri geri alır.",
+    "submit": "Şimdi çalıştır",
+    "done": "{{year}}: {{employees}}, {{days}} gün devredildi.",
+    "employees_one": "{{count}} çalışan",
+    "employees_other": "{{count}} çalışan",
+    "expired_one": "Devredilen {{count}} bakiyenin süresi doldu ({{days}} gün).",
+    "expired_other": "Devredilen {{count}} bakiyenin süresi doldu ({{days}} gün).",
+    "year": "Yıl",
+    "yearHint": "Boş = geçerli yıl.",
+    "autoNote": "Ayrıca her 6 saatte bir kendiliğinden çalışır."
+  },
+  "carried": {
+    "title": "{{year}} yılına devredilen",
+    "type": "İzin",
+    "days_one": "{{days}} gün",
+    "days_other": "{{days}} gün",
+    "used": "Kullanılan: {{days}}",
+    "expired": "Süresi dolan: {{days}}",
+    "expiresOn": "{{date}} tarihine kadar {{days}} kaldı"
   }
 }

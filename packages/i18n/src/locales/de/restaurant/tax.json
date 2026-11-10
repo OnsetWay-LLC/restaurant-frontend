@@ -633,5 +633,164 @@
       "sale": "Verkauf",
       "delivery": "Lieferung"
     }
+  },
+  "einvoicing": {
+    "save": "Speichern",
+    "units": {
+      "seconds_one": "1 Sekunde",
+      "seconds_other": "{{count}} Sekunden",
+      "minutes_one": "1 Minute",
+      "minutes_other": "{{count}} Minuten",
+      "hours_one": "1 Stunde",
+      "hours_other": "{{count}} Stunden"
+    },
+    "categories": {
+      "data_error": "Datenfehler",
+      "credential_error": "Registrierung oder Zugangsdaten",
+      "sequence_error": "Nummerierung",
+      "schema_error": "Dateiformat",
+      "duplicate": "Doppelt gesendet",
+      "rate_limit": "Zu viele Anfragen",
+      "provider_outage": "Behörde nicht erreichbar",
+      "unknown": "Nicht eingeordnet"
+    },
+    "policy": {
+      "title": "E-Rechnungs-Richtlinie",
+      "description": "Wie lange zwischen den Versuchen gewartet wird, wenn die Steuerbehörde nicht antwortet, und wie lange akzeptierte E-Rechnungen aufbewahrt werden.",
+      "readOnly": "Sie können diese Richtlinie sehen, aber nicht ändern.",
+      "retryTitle": "Wiederholungen",
+      "retryHint": "Nach einem fehlgeschlagenen Versand verdoppelt sich die Wartezeit jedes Mal, von der ersten Wartezeit bis zur längsten.",
+      "base": "Erste Wartezeit (Sekunden)",
+      "baseHint": "5 bis 3600.",
+      "max": "Längste Wartezeit (Sekunden)",
+      "maxHint": "5 bis 86400, nicht weniger als die erste Wartezeit.",
+      "schedule": "Wartezeiten",
+      "retentionTitle": "Aufbewahrung",
+      "years": "Aufbewahren für (Jahre)",
+      "yearsHint": "1 bis 50 Jahre, sofern ein unten genanntes Land nichts anderes vorgibt.",
+      "yearsUnit": "Jahre",
+      "byCountry": "Nach Land",
+      "byCountryHint": "Eine andere Anzahl Jahre für Rechnungen eines bestimmten Landes.",
+      "noCountries": "Für jedes Land gleich.",
+      "country": "Ländercode",
+      "countryYears": "Jahre",
+      "addCountry": "Land hinzufügen",
+      "removeCountry": "Dieses Land entfernen",
+      "updatedAt": "Zuletzt geändert {{time}}",
+      "defaults": "Es gilt die Standardrichtlinie.",
+      "saved": "Richtlinie gespeichert.",
+      "errors": {
+        "base": "Geben Sie 5 bis 3600 Sekunden ein.",
+        "max": "Geben Sie 5 bis 86400 Sekunden ein.",
+        "maxBelowBase": "Die längste Wartezeit darf nicht kürzer als die erste sein.",
+        "years": "Geben Sie 1 bis 50 Jahre ein.",
+        "country": "Geben Sie einen zweistelligen Ländercode ein, z. B. JO.",
+        "countryTwice": "Dieses Land ist bereits aufgeführt."
+      }
+    },
+    "reasons": {
+      "title": "Ablehnungsgründe",
+      "description": "Was jeder von der Steuerbehörde zurückgegebene Code bedeutet und was zu tun ist.",
+      "tabs": {
+        "catalog": "Katalog",
+        "unmapped": "Nicht eingeordnet"
+      },
+      "search": "Gründe suchen",
+      "clearSearch": "Suche löschen",
+      "country": "Ländercode",
+      "countryShort": "Land",
+      "category": "Kategorie",
+      "allCategories": "Alle Kategorien",
+      "code": "Behördencode",
+      "codeHint": "Genau so, wie ihn die Steuerbehörde sendet.",
+      "messageAr": "Bedeutung (Arabisch)",
+      "messageEn": "Bedeutung (Englisch)",
+      "actionAr": "Was zu tun ist (Arabisch)",
+      "actionEn": "Was zu tun ist (Englisch)",
+      "retryable": "Kann erneut gesendet werden",
+      "retryableHint": "Die Rechnung kann unverändert erneut gesendet werden (z. B. wenn die Behörde nicht erreichbar war).",
+      "retryBadge": "Erneut sendbar",
+      "active": "In Verwendung",
+      "inactive": "Nicht in Verwendung",
+      "whatToDo": "Was zu tun ist",
+      "add": "Grund hinzufügen",
+      "addTitle": "Neuer Ablehnungsgrund",
+      "editTitle": "Ablehnungsgrund bearbeiten",
+      "editNamed": "{{code}} bearbeiten",
+      "sheetHint": "Schreiben Sie Bedeutung und Lösung in einfachen Worten für Kasse und Buchhaltung.",
+      "saved": "Grund gespeichert.",
+      "empty": "Keine Gründe passen",
+      "noUnmapped": "Jeder Code ist eingeordnet",
+      "noUnmappedHint": "Neue Codes der Behörde erscheinen hier.",
+      "unclassified": "Nicht eingeordnet",
+      "documents_one": "1 Rechnung",
+      "documents_other": "{{count}} Rechnungen",
+      "lastSeen": "zuletzt gesehen {{time}}",
+      "classify": "Einordnen",
+      "errors": {
+        "country": "Geben Sie einen zweistelligen Ländercode ein, z. B. JO.",
+        "code": "Geben Sie den Code ein.",
+        "required": "Bitte ausfüllen."
+      }
+    },
+    "archive": {
+      "title": "E-Rechnungs-Archiv",
+      "description": "Akzeptierte E-Rechnungen werden etwa eine Minute nach der Annahme archiviert und für die Aufbewahrungsfrist behalten.",
+      "neverDeleted": "Nichts im Archiv wird je gelöscht, auch nicht nach Ablauf der Aufbewahrungsfrist.",
+      "tabs": {
+        "documents": "Rechnungen",
+        "exports": "Exporte"
+      },
+      "branch": "Filiale",
+      "country": "Ländercode",
+      "acceptedFrom": "Akzeptiert ab",
+      "acceptedTo": "Akzeptiert bis",
+      "number": "Rechnung",
+      "amount": "Gesamt",
+      "accepted": "Akzeptiert",
+      "keptUntil": "Aufbewahrt bis",
+      "retentionElapsed": "Periode beendet",
+      "authorityRef": "Behördenref.",
+      "kinds": {
+        "invoice": "Rechnung",
+        "credit_note": "Gutschrift",
+        "debit_note": "Lastschrift"
+      },
+      "empty": "Nichts archiviert",
+      "emptyHint": "Akzeptierte E-Rechnungen erscheinen hier kurz nach der Annahme.",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "runNow": "Jetzt archivieren",
+      "ran": "Archivierung ausgeführt.",
+      "export": "Exportieren",
+      "exportTitle": "Archiv exportieren",
+      "exportHint": "Wählen Sie den Annahmezeitraum. Jeder Export wird protokolliert.",
+      "download": "Herunterladen",
+      "downloaded": "Archiv heruntergeladen.",
+      "downloadedCount_one": "Archiv heruntergeladen (1 Rechnung).",
+      "downloadedCount_other": "Archiv heruntergeladen ({{count}} Rechnungen).",
+      "format": "Datei",
+      "formats": {
+        "csv": "CSV-Index",
+        "json": "JSON"
+      },
+      "formatHint": {
+        "csv": "Eine Zeile pro Rechnung.",
+        "json": "Vollständige Datensätze; können die signierten Dateien enthalten."
+      },
+      "payloads": "Signierte Dateien einschließen",
+      "payloadsHint": "Fügt das signierte XML, die Antwort der Behörde und den QR-Inhalt hinzu.",
+      "limitHint": "Bis zu 20.000 Rechnungen pro Export; teilen Sie einen längeren Zeitraum auf.",
+      "noExports": "Noch keine Exporte",
+      "exportPeriod": "{{from}} – {{to}}",
+      "exportLine": "Export",
+      "documents_one": "1 Rechnung",
+      "documents_other": "{{count}} Rechnungen",
+      "errors": {
+        "range": "Wählen Sie beide Daten.",
+        "order": "Das Startdatum muss am oder vor dem Enddatum liegen.",
+        "country": "Geben Sie einen zweistelligen Ländercode ein."
+      }
+    }
   }
 }

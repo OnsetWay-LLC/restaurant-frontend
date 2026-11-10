@@ -27,7 +27,11 @@
     "installmentsText_one": "{{count}} cuota mensual desde {{month}}",
     "installmentsText_other": "{{count}} cuotas mensuales desde {{month}}",
     "singleText": "Pago único en {{month}}",
-    "cashText": "Se devuelve en efectivo"
+    "cashText": "Se devuelve en efectivo",
+    "percent_salary": "Porcentaje del salario",
+    "percent_salaryHint": "Un porcentaje del salario de cada mes hasta pagar el saldo.",
+    "percentText": "{{percent}} % del salario bruto desde {{month}}",
+    "percentNetText": "{{percent}} % del salario neto desde {{month}}"
   },
   "installments": {
     "month": "Mes",
@@ -73,7 +77,12 @@
     "empty": "Aún no hay anticipos",
     "emptyHint": "Aquí verás tus solicitudes y su devolución.",
     "error": "No se pudieron cargar tus anticipos.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "summary": {
+      "open": "Anticipos abiertos",
+      "remaining": "Aún se debe",
+      "next": "Próxima cuota"
+    }
   },
   "list": {
     "title": "Anticipos",
@@ -125,7 +134,10 @@
     "previewNote": "El sobrante del redondeo va en la última cuota.",
     "note": "Nota (opcional)",
     "submit": "Aprobar",
-    "done": "{{number}} aprobado y listo para pagar."
+    "done": "{{number}} aprobado y listo para pagar.",
+    "percent": "Porcentaje del salario",
+    "percentHint": "De 0,01 a 100.",
+    "percentNote": "El calendario mostrado es una estimación sobre el salario base. Cada mes la nómina descuenta este porcentaje del salario de ese mes (bruto o neto, según la política), nunca más de lo que queda; las cuotas posteriores se recalculan tras cada nómina."
   },
   "pay": {
     "disburseTitle": "Pagar {{number}}",
@@ -216,6 +228,181 @@
     "firstMonthRequired": "Elige el mes.",
     "firstMonthPast": "Ese mes ya pasó.",
     "accountRequired": "Elige la cuenta.",
-    "tooLong": "Demasiado largo."
+    "tooLong": "Demasiado largo.",
+    "percentRequired": "Introduzca el porcentaje.",
+    "percentRange": "Entre 0,01 y 100 (hasta 2 decimales).",
+    "overrideRequired": "Escriba por qué se permite de todos modos.",
+    "overrideTooShort": "Al menos 10 caracteres.",
+    "wholeNumber": "Introduzca un número entero.",
+    "atLeastOne": "Introduzca 1 o más.",
+    "branchRequired": "Elija una sucursal.",
+    "deferRange": "Entre 1 y 6 meses."
+  },
+  "eligibility": {
+    "reasons": {
+      "service_too_short": "Aún no lleva suficiente tiempo en la empresa",
+      "max_amount_exceeded": "Supera el máximo permitido por anticipo",
+      "max_concurrent_exceeded": "Demasiados anticipos aún en devolución",
+      "net_salary_below_minimum": "El salario restante tras la cuota quedaría por debajo del mínimo",
+      "other": "Fuera de la política de anticipos"
+    },
+    "suggested_one": "pruebe con {{count}} cuota",
+    "suggested_other": "pruebe con {{count}} cuotas",
+    "maxAllowed": "Máximo permitido: {{amount}}",
+    "blockedTitle": "Este importe está fuera de la política de anticipos",
+    "blockedHint": "Cambie el importe o pida a alguien autorizado que lo apruebe de todos modos.",
+    "blockedOverrideHint": "Aún puede enviarlo: escriba el motivo abajo. Queda guardado en la solicitud.",
+    "warnTitle": "Fuera de la política de anticipos",
+    "warnHint": "Aún puede enviarse; los aprobadores verán el motivo.",
+    "overrideReason": "Por qué se permite de todos modos",
+    "overrideReasonHint": "De 10 a 500 caracteres. Queda guardado en la solicitud.",
+    "notEligibleTitle": "Esta solicitud está fuera de la política de anticipos",
+    "notEligibleHint": "La política solo avisa, así que se envió. Revise los motivos antes de aprobar.",
+    "overriddenTitle": "Permitido fuera de la política de anticipos",
+    "overriddenBecause": "Motivo: {{reason}}"
+  },
+  "reschedule": {
+    "open": "Cambiar plan",
+    "title": "Cambiar el plan de {{number}}",
+    "description": "{{name}} aún debe {{left}}. El nuevo plan se aplica solo a lo que queda; las cuotas ya descontadas no cambian.",
+    "submit": "Guardar el nuevo plan",
+    "done": "{{number}}: nuevo plan de devolución guardado.",
+    "preview": "Nuevo calendario",
+    "previewNote": "El redondeo sobrante se suma a la última cuota.",
+    "reason": "Motivo"
+  },
+  "defer": {
+    "open": "Aplazar",
+    "title": "Aplazar la cuota {{number}}",
+    "description": "{{amount}} con vencimiento en {{month}} — {{name}}. Esta cuota y todas las siguientes se mueven juntas.",
+    "submit": "Aplazar",
+    "done_one": "Cuota aplazada {{count}} mes.",
+    "done_other": "Cuotas aplazadas {{count}} meses.",
+    "limitTitle": "No se permiten más aplazamientos en este anticipo",
+    "limitHint": "Cambie mejor todo el plan de devolución.",
+    "months": "Mover",
+    "monthsOption_one": "{{count}} mes",
+    "monthsOption_other": "{{count}} meses",
+    "preview": "Nuevos meses",
+    "reason": "Motivo"
+  },
+  "changes": {
+    "tab": "Cambios de plan",
+    "error": "No se pudo cargar el historial del plan.",
+    "empty": "Sin cambios de plan",
+    "emptyHint": "Los planes nuevos y las cuotas aplazadas aparecerán aquí con su motivo.",
+    "kinds": {
+      "reschedule": "Plan cambiado",
+      "defer": "Cuota aplazada",
+      "other": "Cambio"
+    },
+    "before": "Antes: {{plan}}",
+    "after": "Después: {{plan}}",
+    "deferredBy_one": "Movida {{count}} mes",
+    "deferredBy_other": "Movida {{count}} meses"
+  },
+  "policy": {
+    "title": "Política de anticipos",
+    "description": "Los límites que se comprueban al solicitar un anticipo: el predeterminado del restaurante y, si hace falta, la política propia de una sucursal.",
+    "addDefault": "Añadir política predeterminada",
+    "addBranch": "Añadir política de sucursal",
+    "empty": "Sin política de anticipos",
+    "emptyHint": "Sin política, las solicitudes no se comprueban con ningún límite.",
+    "default": "Predeterminada del restaurante",
+    "defaultHint": "Se aplica en toda sucursal sin política propia.",
+    "branchHint": "Se aplica en esta sucursal en lugar de la predeterminada.",
+    "otherBranch": "Sucursal",
+    "inactive": "Desactivada",
+    "inactiveHint": "Desactivada: las solicitudes de esta sucursal no se comprueban.",
+    "edit": "Editar",
+    "enforcement": {
+      "block": "Bloquea",
+      "blockHint": "Una solicitud fuera de la política no se envía, salvo que alguien autorizado la anule con un motivo.",
+      "warn": "Avisa",
+      "warnHint": "La solicitud se envía; los aprobadores ven que está fuera de la política."
+    },
+    "rules": {
+      "maxFixed": "Hasta {{amount}}",
+      "maxPercent": "Hasta el {{percent}} % del salario",
+      "minService_one": "Tras {{count}} mes de antigüedad",
+      "minService_other": "Tras {{count}} meses de antigüedad",
+      "maxConcurrent_one": "{{count}} anticipo abierto a la vez",
+      "maxConcurrent_other": "{{count}} anticipos abiertos a la vez",
+      "maxInstallments_one": "Hasta {{count}} cuota",
+      "maxInstallments_other": "Hasta {{count}} cuotas",
+      "maxInstallmentPercentGross": "Cuota de hasta el {{percent}} % del salario bruto",
+      "maxInstallmentPercentNet": "Cuota de hasta el {{percent}} % del salario neto",
+      "minNet": "Salario restante de al menos {{amount}}",
+      "maxDeferrals_one": "{{count}} aplazamiento permitido",
+      "maxDeferrals_other": "{{count}} aplazamientos permitidos"
+    },
+    "editTitle": "Editar la política de anticipos",
+    "newDefaultTitle": "Política de anticipos predeterminada",
+    "newBranchTitle": "Política de anticipos de sucursal",
+    "formDescription": "Los límites vacíos significan sin límite. Los anticipos ya concedidos no cambian.",
+    "save": "Guardar política",
+    "saved": "Política de anticipos guardada.",
+    "overLimit_one": "{{count}} anticipo abierto supera los nuevos límites. Se queda como está.",
+    "overLimit_other": "{{count}} anticipos abiertos superan los nuevos límites. Se quedan como están.",
+    "branch": "Sucursal",
+    "branchPlaceholder": "Elija una sucursal",
+    "fields": {
+      "active": "Política activada",
+      "enforcement": "Cuando una solicitud está fuera de la política",
+      "maxAmountType": "Máximo por anticipo",
+      "maxAmountFixed": "Máximo por anticipo (importe)",
+      "maxAmountPercent": "Máximo por anticipo (% del salario)",
+      "minServiceMonths": "Meses de antigüedad necesarios",
+      "maxConcurrent": "Anticipos abiertos a la vez",
+      "maxInstallments": "Máximo de cuotas",
+      "maxPercentOfSalary": "Cuota de hasta (% del salario)",
+      "minNetSalary": "Salario restante de al menos",
+      "maxDeferrals": "Aplazamientos permitidos por anticipo",
+      "percentageBase": "Porcentaje de"
+    },
+    "activeHint": "Desactivada: sin comprobaciones, salvo que una sucursal tenga política propia.",
+    "activeBranchHint": "Desactivada: las solicitudes de esta sucursal no se comprueban en absoluto.",
+    "amountSection": "Importe",
+    "maxAmountTypes": {
+      "none": "Sin límite",
+      "fixed": "Importe fijo",
+      "percent_of_salary": "% del salario"
+    },
+    "emptyNoLimit": "Vacío = sin límite.",
+    "maxInstallmentsHint": "Hasta 60. Vacío = sin límite.",
+    "maxDeferralsHint": "2 por defecto.",
+    "salarySection": "Salario",
+    "minNetSalaryHint": "Lo que debe quedar tras la cuota. Vacío = sin límite.",
+    "percentageBaseHint": "También lo usa el plan de porcentaje del salario.",
+    "bases": {
+      "gross": "Salario bruto",
+      "net": "Salario neto"
+    }
+  },
+  "overview": {
+    "title": "Seguimiento de anticipos",
+    "description": "Lo que los empleados aún deben, las cuotas atrasadas y lo que vence este mes.",
+    "outstanding": "En devolución",
+    "advancesCount_one": "{{count}} anticipo",
+    "advancesCount_other": "{{count}} anticipos",
+    "debtors": "Empleados con deuda",
+    "balance": "Total adeudado",
+    "dueThisMonth": "Vence este mes",
+    "installmentsCount_one": "{{count}} cuota",
+    "installmentsCount_other": "{{count}} cuotas",
+    "overdueInstallments": "Cuotas atrasadas",
+    "overdueEmployees": "Empleados atrasados",
+    "overdueAmount": "Importe atrasado",
+    "byStatus": "Por estado",
+    "overdueTitle": "Cuotas atrasadas",
+    "noOverdue": "Sin cuotas atrasadas",
+    "noOverdueHint": "Una cuota está atrasada cuando pasa su mes sin haberse descontado por completo.",
+    "columns": {
+      "advance": "Empleado — anticipo",
+      "installment": "Cuota",
+      "late": "Atraso"
+    },
+    "monthsLate_one": "{{count}} mes",
+    "monthsLate_other": "{{count}} meses"
   }
 }

@@ -101,6 +101,33 @@
       "maxOptions": "The maximum can't be more than the number of available options.",
       "defaults": "There are more default options than the maximum allows.",
       "price": "Enter the price change as a number."
+    },
+    "layer": {
+      "title": "Build-your-order layers",
+      "hint": "What each option adds to the dish guests watch being built.",
+      "kind": "Dish",
+      "kindHint": "Lists the ingredients of this dish to choose from.",
+      "drawing": "Drawn as",
+      "noMatch": "No matching ingredient",
+      "none": "Nothing drawn",
+      "unknown": "A drawing this screen doesn't know",
+      "count": "How many",
+      "countNone": "Not set",
+      "times_one": "{{count}} time",
+      "times_other": "{{count}} times",
+      "addImage": "Add a picture",
+      "replaceImage": "Replace picture",
+      "removeImage": "Remove picture",
+      "imageHint": "A cut-out PNG or WebP, up to 2 MB. Shown instead of the drawing.",
+      "saveFirst": "Save the group first to add a picture for this option.",
+      "imageSaved": "Picture saved",
+      "imageRemoved": "Picture removed",
+      "errors": {
+        "art": "This drawing's name is too long.",
+        "count": "Choose 1 to 5 times.",
+        "imageType": "Use a PNG or WebP image.",
+        "imageSize": "The picture must be 2 MB or smaller."
+      }
     }
   },
   "items": {
@@ -239,7 +266,8 @@
       "barcodeRepeated": "This barcode is listed twice.",
       "tooManyImages_one": "You can add up to {{count}} picture.",
       "tooManyImages_other": "You can add up to {{count}} pictures.",
-      "fixFirst": "Complete the highlighted fields first."
+      "fixFirst": "Complete the highlighted fields first.",
+      "badge": "A badge can be up to 40 characters."
     },
     "saveChanges": "Save changes",
     "saved": "Changes saved",
@@ -264,7 +292,11 @@
       "inactive": "Item paused",
       "draft": "Item restored as a draft",
       "archived": "Item archived"
-    }
+    },
+    "badgeLabelsHint_one": "A short label on the item, such as \"New\", in each menu language. Up to {{count}} character each.",
+    "badgeLabelsHint_other": "A short label on the item, such as \"New\", in each menu language. Up to {{count}} characters each.",
+    "channelsHint": "The item shows only on the menus of the channels you tick.",
+    "builderDishHint": "Guests watch this dish come together as they choose add-ons. Set what each add-on draws in Add-on groups."
   },
   "prices": {
     "saved": "Price saved",

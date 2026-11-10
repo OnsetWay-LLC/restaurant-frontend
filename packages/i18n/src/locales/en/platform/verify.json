@@ -1,0 +1,62 @@
+{
+  "eyebrow": "Report check",
+  "checking": "Checking the report…",
+  "tryAgain": "Try again",
+  "privacy": "Only the report's identity is shown here — no figures and no personal details.",
+  "noHash": "This link didn't include the file's fingerprint, so the file's content wasn't compared.",
+  "verdict": {
+    "authentic": {
+      "title": "Genuine report",
+      "description": "This report was issued and certified, and the file matches the original."
+    },
+    "unchecked": {
+      "title": "Report found",
+      "description": "This report was issued and certified."
+    },
+    "mismatch": {
+      "title": "The file was changed",
+      "description": "The report exists, but this file's content differs from the original. Ask the issuer for a fresh copy."
+    },
+    "revoked": {
+      "title": "Report revoked",
+      "description": "The issuer withdrew this report. Don't rely on it."
+    },
+    "notFound": {
+      "title": "Report not found",
+      "description": "No certified report has this code. Check the link or scan the QR again."
+    }
+  },
+  "errors": {
+    "rateLimited": {
+      "title": "Too many checks",
+      "description": "Wait a minute, then try again."
+    },
+    "network": {
+      "title": "No connection",
+      "description": "Check your internet connection and try again."
+    },
+    "failed": {
+      "title": "We couldn't check the report",
+      "description": "Something went wrong on our side. Try again in a moment."
+    }
+  },
+  "fields": {
+    "organization": "Issued by",
+    "report": "Report",
+    "serial": "Serial number",
+    "issuedAt": "Issued",
+    "asOf": "As of",
+    "period": "Period",
+    "periodValue": "{{from}} – {{to}}",
+    "rows": "Lines",
+    "format": "File",
+    "revokedAt": "Revoked"
+  },
+  "reports": {
+    "trial_balance": "Trial balance",
+    "income_statement": "Income statement",
+    "balance_sheet": "Balance sheet",
+    "cash_flow": "Cash flow",
+    "equity_changes": "Changes in equity"
+  }
+}

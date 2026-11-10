@@ -1,0 +1,62 @@
+{
+  "eyebrow": "Comprobación de informe",
+  "checking": "Comprobando el informe…",
+  "tryAgain": "Intentar de nuevo",
+  "privacy": "Aquí solo se muestra la identidad del informe: sin cifras ni datos personales.",
+  "noHash": "Este enlace no incluía la huella del archivo, por lo que no se comparó el contenido del archivo.",
+  "verdict": {
+    "authentic": {
+      "title": "Informe auténtico",
+      "description": "Este informe fue emitido y certificado, y el archivo coincide con el original."
+    },
+    "unchecked": {
+      "title": "Informe encontrado",
+      "description": "Este informe fue emitido y certificado."
+    },
+    "mismatch": {
+      "title": "El archivo fue modificado",
+      "description": "El informe existe, pero el contenido de este archivo difiere del original. Pida una copia nueva al emisor."
+    },
+    "revoked": {
+      "title": "Informe revocado",
+      "description": "El emisor retiró este informe. No confíe en él."
+    },
+    "notFound": {
+      "title": "Informe no encontrado",
+      "description": "Ningún informe certificado tiene este código. Revise el enlace o escanee el QR de nuevo."
+    }
+  },
+  "errors": {
+    "rateLimited": {
+      "title": "Demasiadas comprobaciones",
+      "description": "Espere un minuto y vuelva a intentarlo."
+    },
+    "network": {
+      "title": "Sin conexión",
+      "description": "Revise su conexión a internet e inténtelo de nuevo."
+    },
+    "failed": {
+      "title": "No pudimos comprobar el informe",
+      "description": "Algo falló por nuestra parte. Inténtelo de nuevo en un momento."
+    }
+  },
+  "fields": {
+    "organization": "Emitido por",
+    "report": "Informe",
+    "serial": "Número de serie",
+    "issuedAt": "Emitido",
+    "asOf": "Al",
+    "period": "Período",
+    "periodValue": "{{from}} – {{to}}",
+    "rows": "Líneas",
+    "format": "Archivo",
+    "revokedAt": "Revocado"
+  },
+  "reports": {
+    "trial_balance": "Balance de comprobación",
+    "income_statement": "Estado de resultados",
+    "balance_sheet": "Balance general",
+    "cash_flow": "Flujo de efectivo",
+    "equity_changes": "Cambios en el patrimonio"
+  }
+}

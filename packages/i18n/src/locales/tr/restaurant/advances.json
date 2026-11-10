@@ -27,7 +27,11 @@
     "installmentsText_one": "{{month}} itibarıyla {{count}} aylık taksit",
     "installmentsText_other": "{{month}} itibarıyla {{count}} aylık taksit",
     "singleText": "{{month}} ayında tek ödeme",
-    "cashText": "Nakit olarak geri ödenir"
+    "cashText": "Nakit olarak geri ödenir",
+    "percent_salary": "Maaşın payı",
+    "percent_salaryHint": "Bakiye ödenene kadar her ayın maaşından belirli bir yüzde.",
+    "percentText": "{{month}} ayından itibaren brüt maaşın %{{percent}}'i",
+    "percentNetText": "{{month}} ayından itibaren net maaşın %{{percent}}'i"
   },
   "installments": {
     "month": "Ay",
@@ -73,7 +77,12 @@
     "empty": "Henüz avans yok",
     "emptyHint": "Taleplerin ve geri ödemeleri burada görünür.",
     "error": "Avansların yüklenemedi.",
-    "retry": "Tekrar dene"
+    "retry": "Tekrar dene",
+    "summary": {
+      "open": "Açık avanslar",
+      "remaining": "Hâlâ borçlu",
+      "next": "Sonraki taksit"
+    }
   },
   "list": {
     "title": "Avanslar",
@@ -125,7 +134,10 @@
     "previewNote": "Yuvarlamadan kalan fark son taksite eklenir.",
     "note": "Not (isteğe bağlı)",
     "submit": "Onayla",
-    "done": "{{number}} onaylandı, ödemeye hazır."
+    "done": "{{number}} onaylandı, ödemeye hazır.",
+    "percent": "Maaşın yüzdesi",
+    "percentHint": "0,01 ile 100 arası.",
+    "percentNote": "Gösterilen plan, temel maaş üzerinden bir tahmindir. Bordro her ay o ayın maaşından bu yüzdeyi keser (politikaya göre brüt veya net), kalandan fazlasını asla; sonraki taksitler her bordrodan sonra yeniden hesaplanır."
   },
   "pay": {
     "disburseTitle": "{{number}} öde",
@@ -216,6 +228,181 @@
     "firstMonthRequired": "Ayı seçin.",
     "firstMonthPast": "Bu ay geçti.",
     "accountRequired": "Hesabı seçin.",
-    "tooLong": "Çok uzun."
+    "tooLong": "Çok uzun.",
+    "percentRequired": "Yüzdeyi girin.",
+    "percentRange": "0,01 ile 100 arasında (en fazla 2 ondalık).",
+    "overrideRequired": "Yine de neden izin verildiğini yazın.",
+    "overrideTooShort": "En az 10 karakter.",
+    "wholeNumber": "Tam sayı girin.",
+    "atLeastOne": "1 veya daha büyük bir değer girin.",
+    "branchRequired": "Bir şube seçin.",
+    "deferRange": "1 ile 6 ay arasında."
+  },
+  "eligibility": {
+    "reasons": {
+      "service_too_short": "Henüz yeterli süredir çalışmıyor",
+      "max_amount_exceeded": "Tek avans için izin verilen üst sınırın üzerinde",
+      "max_concurrent_exceeded": "Hâlâ geri ödenen çok fazla avans var",
+      "net_salary_below_minimum": "Taksitten sonra kalan maaş asgari tutarın altında kalır",
+      "other": "Avans politikasının dışında"
+    },
+    "suggested_one": "{{count}} taksit deneyin",
+    "suggested_other": "{{count}} taksit deneyin",
+    "maxAllowed": "İzin verilen en çok: {{amount}}",
+    "blockedTitle": "Bu tutar avans politikasının dışında",
+    "blockedHint": "Tutarı değiştirin veya yetkili birinden yine de onaylamasını isteyin.",
+    "blockedOverrideHint": "Yine de gönderebilirsiniz: aşağıya nedenini yazın. Nedeniniz talepte saklanır.",
+    "warnTitle": "Avans politikasının dışında",
+    "warnHint": "Yine de gönderilebilir; onaylayanlar nedenini görür.",
+    "overrideReason": "Yine de neden izin verildi",
+    "overrideReasonHint": "10 ile 500 karakter arası. Talepte saklanır.",
+    "notEligibleTitle": "Bu talep avans politikasının dışında",
+    "notEligibleHint": "Politika yalnızca uyarır, bu yüzden talep gönderildi. Onaylamadan önce nedenleri kontrol edin.",
+    "overriddenTitle": "Avans politikasının dışında izin verildi",
+    "overriddenBecause": "Neden: {{reason}}"
+  },
+  "reschedule": {
+    "open": "Planı değiştir",
+    "title": "{{number}} planını değiştir",
+    "description": "{{name}} hâlâ {{left}} borçlu. Yeni plan yalnızca kalan tutara uygulanır; kesilmiş taksitler olduğu gibi kalır.",
+    "submit": "Yeni planı kaydet",
+    "done": "{{number}}: yeni geri ödeme planı kaydedildi.",
+    "preview": "Yeni plan",
+    "previewNote": "Artan yuvarlama farkı son taksite eklenir.",
+    "reason": "Neden"
+  },
+  "defer": {
+    "open": "Ertele",
+    "title": "{{number}}. taksiti ertele",
+    "description": "{{month}} ayında vadesi gelen {{amount}} — {{name}}. Bu taksit ve sonraki tüm taksitler birlikte kayar.",
+    "submit": "Ertele",
+    "done_one": "Taksit {{count}} ay ertelendi.",
+    "done_other": "Taksitler {{count}} ay ertelendi.",
+    "limitTitle": "Bu avans için başka erteleme yapılamaz",
+    "limitHint": "Bunun yerine tüm geri ödeme planını değiştirin.",
+    "months": "Kaydır",
+    "monthsOption_one": "{{count}} ay",
+    "monthsOption_other": "{{count}} ay",
+    "preview": "Yeni aylar",
+    "reason": "Neden"
+  },
+  "changes": {
+    "tab": "Plan değişiklikleri",
+    "error": "Plan geçmişi yüklenemedi.",
+    "empty": "Plan değişikliği yok",
+    "emptyHint": "Yeni planlar ve ertelenen taksitler nedenleriyle burada görünür.",
+    "kinds": {
+      "reschedule": "Plan değişti",
+      "defer": "Taksit ertelendi",
+      "other": "Değişiklik"
+    },
+    "before": "Önce: {{plan}}",
+    "after": "Sonra: {{plan}}",
+    "deferredBy_one": "{{count}} ay kaydırıldı",
+    "deferredBy_other": "{{count}} ay kaydırıldı"
+  },
+  "policy": {
+    "title": "Avans politikası",
+    "description": "Avans talep edildiğinde kontrol edilen sınırlar: restoranın varsayılanı ve gerektiğinde bir şubenin kendi politikası.",
+    "addDefault": "Varsayılan politika ekle",
+    "addBranch": "Şube politikası ekle",
+    "empty": "Avans politikası yok",
+    "emptyHint": "Politika olmadan talepler hiçbir sınıra göre kontrol edilmez.",
+    "default": "Restoran varsayılanı",
+    "defaultHint": "Kendi politikası olmayan her şubede geçerlidir.",
+    "branchHint": "Bu şubede varsayılanın yerine geçerlidir.",
+    "otherBranch": "Şube",
+    "inactive": "Kapalı",
+    "inactiveHint": "Kapalı: bu şubedeki talepler kontrol edilmez.",
+    "edit": "Düzenle",
+    "enforcement": {
+      "block": "Engeller",
+      "blockHint": "Politika dışı bir talep gönderilmez; yetkili biri bir nedenle izin vermedikçe.",
+      "warn": "Uyarır",
+      "warnHint": "Talep gönderilir; onaylayanlar politika dışı olduğunu görür."
+    },
+    "rules": {
+      "maxFixed": "En çok {{amount}}",
+      "maxPercent": "Maaşın en çok %{{percent}}'i",
+      "minService_one": "{{count}} ay hizmetten sonra",
+      "minService_other": "{{count}} ay hizmetten sonra",
+      "maxConcurrent_one": "Aynı anda {{count}} açık avans",
+      "maxConcurrent_other": "Aynı anda {{count}} açık avans",
+      "maxInstallments_one": "En çok {{count}} taksit",
+      "maxInstallments_other": "En çok {{count}} taksit",
+      "maxInstallmentPercentGross": "Taksit brüt maaşın en çok %{{percent}}'i",
+      "maxInstallmentPercentNet": "Taksit net maaşın en çok %{{percent}}'i",
+      "minNet": "Kalan maaş en az {{amount}}",
+      "maxDeferrals_one": "{{count}} erteleme hakkı",
+      "maxDeferrals_other": "{{count}} erteleme hakkı"
+    },
+    "editTitle": "Avans politikasını düzenle",
+    "newDefaultTitle": "Varsayılan avans politikası",
+    "newBranchTitle": "Şube avans politikası",
+    "formDescription": "Boş sınır, sınır yok demektir. Verilmiş avanslar değişmez.",
+    "save": "Politikayı kaydet",
+    "saved": "Avans politikası kaydedildi.",
+    "overLimit_one": "{{count}} açık avans yeni sınırların üzerinde. Olduğu gibi kalır.",
+    "overLimit_other": "{{count}} açık avans yeni sınırların üzerinde. Olduğu gibi kalır.",
+    "branch": "Şube",
+    "branchPlaceholder": "Bir şube seçin",
+    "fields": {
+      "active": "Politika açık",
+      "enforcement": "Talep politika dışı olduğunda",
+      "maxAmountType": "Avans başına en çok",
+      "maxAmountFixed": "Avans başına en çok (tutar)",
+      "maxAmountPercent": "Avans başına en çok (maaşın %'si)",
+      "minServiceMonths": "Gereken hizmet ayı",
+      "maxConcurrent": "Aynı anda açık avanslar",
+      "maxInstallments": "En çok taksit",
+      "maxPercentOfSalary": "Taksit en çok (maaşın %'si)",
+      "minNetSalary": "Kalan maaş en az",
+      "maxDeferrals": "Avans başına izin verilen erteleme",
+      "percentageBase": "Yüzdenin tabanı"
+    },
+    "activeHint": "Kapalı: bir şubenin kendi politikası yoksa kontrol yapılmaz.",
+    "activeBranchHint": "Kapalı: bu şubedeki talepler hiç kontrol edilmez.",
+    "amountSection": "Tutar",
+    "maxAmountTypes": {
+      "none": "Sınır yok",
+      "fixed": "Sabit tutar",
+      "percent_of_salary": "Maaşın %'si"
+    },
+    "emptyNoLimit": "Boş = sınır yok.",
+    "maxInstallmentsHint": "En çok 60. Boş = sınır yok.",
+    "maxDeferralsHint": "Varsayılan 2.",
+    "salarySection": "Maaş",
+    "minNetSalaryHint": "Taksitten sonra kalması gereken tutar. Boş = sınır yok.",
+    "percentageBaseHint": "Maaş payı planında da kullanılır.",
+    "bases": {
+      "gross": "Brüt maaş",
+      "net": "Net maaş"
+    }
+  },
+  "overview": {
+    "title": "Avans takibi",
+    "description": "Çalışanların hâlâ borçlu olduğu tutar, geciken taksitler ve bu ay vadesi gelenler.",
+    "outstanding": "Geri ödenen",
+    "advancesCount_one": "{{count}} avans",
+    "advancesCount_other": "{{count}} avans",
+    "debtors": "Borçlu çalışanlar",
+    "balance": "Toplam borç",
+    "dueThisMonth": "Bu ay vadesi gelen",
+    "installmentsCount_one": "{{count}} taksit",
+    "installmentsCount_other": "{{count}} taksit",
+    "overdueInstallments": "Geciken taksitler",
+    "overdueEmployees": "Geciken çalışanlar",
+    "overdueAmount": "Geciken tutar",
+    "byStatus": "Duruma göre",
+    "overdueTitle": "Geciken taksitler",
+    "noOverdue": "Geciken taksit yok",
+    "noOverdueHint": "Bir taksit, ayı tamamen kesilmeden geçtiğinde gecikmiş sayılır.",
+    "columns": {
+      "advance": "Çalışan — avans",
+      "installment": "Taksit",
+      "late": "Gecikme"
+    },
+    "monthsLate_one": "{{count}} ay",
+    "monthsLate_other": "{{count}} ay"
   }
 }

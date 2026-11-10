@@ -27,7 +27,11 @@
     "installmentsText_one": "{{count}} mensualité à partir de {{month}}",
     "installmentsText_other": "{{count}} mensualités à partir de {{month}}",
     "singleText": "Paiement unique en {{month}}",
-    "cashText": "Remboursée en espèces"
+    "cashText": "Remboursée en espèces",
+    "percent_salary": "Part du salaire",
+    "percent_salaryHint": "Un pourcentage du salaire de chaque mois jusqu’au remboursement du solde.",
+    "percentText": "{{percent}} % du salaire brut à partir de {{month}}",
+    "percentNetText": "{{percent}} % du salaire net à partir de {{month}}"
   },
   "installments": {
     "month": "Mois",
@@ -73,7 +77,12 @@
     "empty": "Aucune avance pour l’instant",
     "emptyHint": "Vos demandes et leur remboursement s’afficheront ici.",
     "error": "Impossible de charger vos avances.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "summary": {
+      "open": "Avances en cours",
+      "remaining": "Reste dû",
+      "next": "Prochaine échéance"
+    }
   },
   "list": {
     "title": "Avances",
@@ -125,7 +134,10 @@
     "previewNote": "Le reliquat d’arrondi est reporté sur la dernière mensualité.",
     "note": "Note (facultative)",
     "submit": "Approuver",
-    "done": "{{number}} approuvée et prête à être versée."
+    "done": "{{number}} approuvée et prête à être versée.",
+    "percent": "Pourcentage du salaire",
+    "percentHint": "De 0,01 à 100.",
+    "percentNote": "L’échéancier affiché est une estimation sur le salaire de base. Chaque mois, la paie prélève ce pourcentage du salaire du mois (brut ou net, selon la politique), jamais plus que le solde ; les échéances suivantes sont recalculées après chaque paie."
   },
   "pay": {
     "disburseTitle": "Verser {{number}}",
@@ -216,6 +228,181 @@
     "firstMonthRequired": "Choisissez le mois.",
     "firstMonthPast": "Ce mois est déjà passé.",
     "accountRequired": "Choisissez le compte.",
-    "tooLong": "Trop long."
+    "tooLong": "Trop long.",
+    "percentRequired": "Saisissez le pourcentage.",
+    "percentRange": "Entre 0,01 et 100 (jusqu’à 2 décimales).",
+    "overrideRequired": "Indiquez pourquoi c’est autorisé malgré tout.",
+    "overrideTooShort": "Au moins 10 caractères.",
+    "wholeNumber": "Saisissez un nombre entier.",
+    "atLeastOne": "Saisissez 1 ou plus.",
+    "branchRequired": "Choisissez un établissement.",
+    "deferRange": "Entre 1 et 6 mois."
+  },
+  "eligibility": {
+    "reasons": {
+      "service_too_short": "Pas encore assez d’ancienneté",
+      "max_amount_exceeded": "Au-dessus du maximum autorisé pour une avance",
+      "max_concurrent_exceeded": "Trop d’avances encore en cours de remboursement",
+      "net_salary_below_minimum": "Le salaire restant après l’échéance serait sous le minimum",
+      "other": "Hors de la politique d’avances"
+    },
+    "suggested_one": "essayez {{count}} échéance",
+    "suggested_other": "essayez {{count}} échéances",
+    "maxAllowed": "Maximum autorisé : {{amount}}",
+    "blockedTitle": "Ce montant est hors de la politique d’avances",
+    "blockedHint": "Changez le montant ou demandez à une personne autorisée de l’approuver malgré tout.",
+    "blockedOverrideHint": "Vous pouvez quand même l’envoyer : indiquez le motif ci-dessous. Il est conservé avec la demande.",
+    "warnTitle": "Hors de la politique d’avances",
+    "warnHint": "Elle peut quand même être envoyée ; les approbateurs verront le motif.",
+    "overrideReason": "Pourquoi c’est autorisé malgré tout",
+    "overrideReasonHint": "De 10 à 500 caractères. Conservé avec la demande.",
+    "notEligibleTitle": "Cette demande est hors de la politique d’avances",
+    "notEligibleHint": "La politique ne fait qu’avertir, elle a donc été envoyée. Vérifiez les motifs avant d’approuver.",
+    "overriddenTitle": "Autorisée hors de la politique d’avances",
+    "overriddenBecause": "Motif : {{reason}}"
+  },
+  "reschedule": {
+    "open": "Modifier le plan",
+    "title": "Modifier le plan de {{number}}",
+    "description": "{{name}} doit encore {{left}}. Le nouveau plan ne s’applique qu’au solde ; les échéances déjà prélevées ne changent pas.",
+    "submit": "Enregistrer le nouveau plan",
+    "done": "{{number}} : nouveau plan de remboursement enregistré.",
+    "preview": "Nouvel échéancier",
+    "previewNote": "L’arrondi restant est ajouté à la dernière échéance.",
+    "reason": "Motif"
+  },
+  "defer": {
+    "open": "Reporter",
+    "title": "Reporter l’échéance {{number}}",
+    "description": "{{amount}} dus en {{month}} — {{name}}. Cette échéance et toutes les suivantes sont décalées ensemble.",
+    "submit": "Reporter",
+    "done_one": "Échéance reportée de {{count}} mois.",
+    "done_other": "Échéances reportées de {{count}} mois.",
+    "limitTitle": "Plus aucun report autorisé sur cette avance",
+    "limitHint": "Modifiez plutôt tout le plan de remboursement.",
+    "months": "Décaler de",
+    "monthsOption_one": "{{count}} mois",
+    "monthsOption_other": "{{count}} mois",
+    "preview": "Nouveaux mois",
+    "reason": "Motif"
+  },
+  "changes": {
+    "tab": "Modifications du plan",
+    "error": "L’historique du plan n’a pas pu être chargé.",
+    "empty": "Aucune modification du plan",
+    "emptyHint": "Les nouveaux plans et les échéances reportées s’afficheront ici avec leur motif.",
+    "kinds": {
+      "reschedule": "Plan modifié",
+      "defer": "Échéance reportée",
+      "other": "Modification"
+    },
+    "before": "Avant : {{plan}}",
+    "after": "Après : {{plan}}",
+    "deferredBy_one": "Décalée de {{count}} mois",
+    "deferredBy_other": "Décalées de {{count}} mois"
+  },
+  "policy": {
+    "title": "Politique d’avances",
+    "description": "Les limites vérifiées lors d’une demande d’avance : celle par défaut du restaurant et, si besoin, la politique propre à un établissement.",
+    "addDefault": "Ajouter la politique par défaut",
+    "addBranch": "Ajouter une politique d’établissement",
+    "empty": "Aucune politique d’avances",
+    "emptyHint": "Sans politique, les demandes ne sont vérifiées par aucune limite.",
+    "default": "Par défaut du restaurant",
+    "defaultHint": "S’applique dans chaque établissement sans politique propre.",
+    "branchHint": "S’applique dans cet établissement à la place de la politique par défaut.",
+    "otherBranch": "Établissement",
+    "inactive": "Désactivée",
+    "inactiveHint": "Désactivée : les demandes de cet établissement ne sont pas vérifiées.",
+    "edit": "Modifier",
+    "enforcement": {
+      "block": "Bloque",
+      "blockHint": "Une demande hors politique n’est pas envoyée, sauf si une personne autorisée la force avec un motif.",
+      "warn": "Avertit",
+      "warnHint": "La demande est envoyée ; les approbateurs voient qu’elle est hors politique."
+    },
+    "rules": {
+      "maxFixed": "Jusqu’à {{amount}}",
+      "maxPercent": "Jusqu’à {{percent}} % du salaire",
+      "minService_one": "Après {{count}} mois d’ancienneté",
+      "minService_other": "Après {{count}} mois d’ancienneté",
+      "maxConcurrent_one": "{{count}} avance en cours à la fois",
+      "maxConcurrent_other": "{{count}} avances en cours à la fois",
+      "maxInstallments_one": "Jusqu’à {{count}} échéance",
+      "maxInstallments_other": "Jusqu’à {{count}} échéances",
+      "maxInstallmentPercentGross": "Échéance jusqu’à {{percent}} % du salaire brut",
+      "maxInstallmentPercentNet": "Échéance jusqu’à {{percent}} % du salaire net",
+      "minNet": "Salaire restant d’au moins {{amount}}",
+      "maxDeferrals_one": "{{count}} report autorisé",
+      "maxDeferrals_other": "{{count}} reports autorisés"
+    },
+    "editTitle": "Modifier la politique d’avances",
+    "newDefaultTitle": "Politique d’avances par défaut",
+    "newBranchTitle": "Politique d’avances d’établissement",
+    "formDescription": "Une limite vide signifie aucune limite. Les avances déjà accordées ne changent pas.",
+    "save": "Enregistrer la politique",
+    "saved": "Politique d’avances enregistrée.",
+    "overLimit_one": "{{count}} avance en cours dépasse les nouvelles limites. Elle reste telle quelle.",
+    "overLimit_other": "{{count}} avances en cours dépassent les nouvelles limites. Elles restent telles quelles.",
+    "branch": "Établissement",
+    "branchPlaceholder": "Choisissez un établissement",
+    "fields": {
+      "active": "Politique activée",
+      "enforcement": "Quand une demande est hors politique",
+      "maxAmountType": "Maximum par avance",
+      "maxAmountFixed": "Maximum par avance (montant)",
+      "maxAmountPercent": "Maximum par avance (% du salaire)",
+      "minServiceMonths": "Mois d’ancienneté requis",
+      "maxConcurrent": "Avances en cours à la fois",
+      "maxInstallments": "Nombre maximum d’échéances",
+      "maxPercentOfSalary": "Échéance jusqu’à (% du salaire)",
+      "minNetSalary": "Salaire restant d’au moins",
+      "maxDeferrals": "Reports autorisés par avance",
+      "percentageBase": "Pourcentage de"
+    },
+    "activeHint": "Désactivée : aucune vérification, sauf si un établissement a sa propre politique.",
+    "activeBranchHint": "Désactivée : les demandes de cet établissement ne sont pas du tout vérifiées.",
+    "amountSection": "Montant",
+    "maxAmountTypes": {
+      "none": "Aucune limite",
+      "fixed": "Montant fixe",
+      "percent_of_salary": "% du salaire"
+    },
+    "emptyNoLimit": "Vide = aucune limite.",
+    "maxInstallmentsHint": "Jusqu’à 60. Vide = aucune limite.",
+    "maxDeferralsHint": "2 par défaut.",
+    "salarySection": "Salaire",
+    "minNetSalaryHint": "Ce qui doit rester après l’échéance. Vide = aucune limite.",
+    "percentageBaseHint": "Aussi utilisé par le plan en part du salaire.",
+    "bases": {
+      "gross": "Salaire brut",
+      "net": "Salaire net"
+    }
+  },
+  "overview": {
+    "title": "Suivi des avances",
+    "description": "Ce que les employés doivent encore, les échéances en retard et ce qui est dû ce mois-ci.",
+    "outstanding": "En cours de remboursement",
+    "advancesCount_one": "{{count}} avance",
+    "advancesCount_other": "{{count}} avances",
+    "debtors": "Employés débiteurs",
+    "balance": "Total dû",
+    "dueThisMonth": "Dû ce mois-ci",
+    "installmentsCount_one": "{{count}} échéance",
+    "installmentsCount_other": "{{count}} échéances",
+    "overdueInstallments": "Échéances en retard",
+    "overdueEmployees": "Employés en retard",
+    "overdueAmount": "Montant en retard",
+    "byStatus": "Par statut",
+    "overdueTitle": "Échéances en retard",
+    "noOverdue": "Aucune échéance en retard",
+    "noOverdueHint": "Une échéance est en retard quand son mois passe sans avoir été entièrement prélevée.",
+    "columns": {
+      "advance": "Employé — avance",
+      "installment": "Échéance",
+      "late": "Retard"
+    },
+    "monthsLate_one": "{{count}} mois",
+    "monthsLate_other": "{{count}} mois"
   }
 }

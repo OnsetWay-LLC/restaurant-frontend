@@ -633,5 +633,164 @@
       "sale": "Venda",
       "delivery": "Delivery"
     }
+  },
+  "einvoicing": {
+    "save": "Salvar",
+    "units": {
+      "seconds_one": "1 segundo",
+      "seconds_other": "{{count}} segundos",
+      "minutes_one": "1 minuto",
+      "minutes_other": "{{count}} minutos",
+      "hours_one": "1 hora",
+      "hours_other": "{{count}} horas"
+    },
+    "categories": {
+      "data_error": "Erro nos dados",
+      "credential_error": "Cadastro ou credenciais",
+      "sequence_error": "Numeração",
+      "schema_error": "Formato do arquivo",
+      "duplicate": "Enviada duas vezes",
+      "rate_limit": "Requisições demais",
+      "provider_outage": "Autoridade indisponível",
+      "unknown": "Não classificado"
+    },
+    "policy": {
+      "title": "Política de nota fiscal eletrônica",
+      "description": "Quanto esperar entre tentativas quando a autoridade fiscal não responde e por quanto tempo as notas fiscais eletrônicas aceitas são guardadas.",
+      "readOnly": "Você pode ver esta política, mas não alterá-la.",
+      "retryTitle": "Novas tentativas",
+      "retryHint": "Depois de um envio que falhou, a espera dobra a cada vez, da primeira espera até a mais longa.",
+      "base": "Primeira espera (segundos)",
+      "baseHint": "De 5 a 3600.",
+      "max": "Espera mais longa (segundos)",
+      "maxHint": "De 5 a 86400, não menos que a primeira espera.",
+      "schedule": "Esperas",
+      "retentionTitle": "Retenção",
+      "years": "Guardar por (anos)",
+      "yearsHint": "De 1 a 50 anos, a menos que um país abaixo diga outra coisa.",
+      "yearsUnit": "anos",
+      "byCountry": "Por país",
+      "byCountryHint": "Uma quantidade de anos diferente para notas de um país específico.",
+      "noCountries": "Igual para todos os países.",
+      "country": "Código do país",
+      "countryYears": "Anos",
+      "addCountry": "Adicionar um país",
+      "removeCountry": "Remover este país",
+      "updatedAt": "Última alteração {{time}}",
+      "defaults": "Usando a política padrão.",
+      "saved": "Política salva.",
+      "errors": {
+        "base": "Digite de 5 a 3600 segundos.",
+        "max": "Digite de 5 a 86400 segundos.",
+        "maxBelowBase": "A espera mais longa não pode ser menor que a primeira.",
+        "years": "Digite de 1 a 50 anos.",
+        "country": "Digite um código de país de duas letras, ex.: JO.",
+        "countryTwice": "Este país já está na lista."
+      }
+    },
+    "reasons": {
+      "title": "Motivos de rejeição",
+      "description": "O que cada código devolvido pela autoridade fiscal significa e o que fazer.",
+      "tabs": {
+        "catalog": "Catálogo",
+        "unmapped": "Não classificado"
+      },
+      "search": "Pesquisar motivos",
+      "clearSearch": "Limpar pesquisa",
+      "country": "Código do país",
+      "countryShort": "País",
+      "category": "Categoria",
+      "allCategories": "Todas as categorias",
+      "code": "Código da autoridade",
+      "codeHint": "Exatamente como a autoridade fiscal envia.",
+      "messageAr": "Significado (árabe)",
+      "messageEn": "Significado (inglês)",
+      "actionAr": "O que fazer (árabe)",
+      "actionEn": "O que fazer (inglês)",
+      "retryable": "Pode ser reenviada",
+      "retryableHint": "A nota pode ser reenviada como está (ex.: a autoridade estava fora do ar).",
+      "retryBadge": "Reenviável",
+      "active": "Em uso",
+      "inactive": "Fora de uso",
+      "whatToDo": "O que fazer",
+      "add": "Adicionar motivo",
+      "addTitle": "Novo motivo de rejeição",
+      "editTitle": "Editar motivo de rejeição",
+      "editNamed": "Editar {{code}}",
+      "sheetHint": "Escreva o significado e a solução em palavras simples para o caixa e o contador.",
+      "saved": "Motivo salvo.",
+      "empty": "Nenhum motivo corresponde",
+      "noUnmapped": "Todos os códigos estão classificados",
+      "noUnmappedHint": "Códigos novos da autoridade aparecem aqui.",
+      "unclassified": "Não classificado",
+      "documents_one": "1 nota",
+      "documents_other": "{{count}} notas",
+      "lastSeen": "visto pela última vez {{time}}",
+      "classify": "Classificar",
+      "errors": {
+        "country": "Digite um código de país de duas letras, ex.: JO.",
+        "code": "Digite o código.",
+        "required": "Preencha este campo."
+      }
+    },
+    "archive": {
+      "title": "Arquivo de notas fiscais eletrônicas",
+      "description": "As notas fiscais eletrônicas aceitas são arquivadas cerca de um minuto após a aceitação e guardadas durante o período de retenção.",
+      "neverDeleted": "Nada no arquivo é jamais excluído, mesmo depois de acabar o período de retenção.",
+      "tabs": {
+        "documents": "Notas",
+        "exports": "Exportações"
+      },
+      "branch": "Filial",
+      "country": "Código do país",
+      "acceptedFrom": "Aceitas desde",
+      "acceptedTo": "Aceitas até",
+      "number": "Nota",
+      "amount": "Total",
+      "accepted": "Aceita",
+      "keptUntil": "Guardada até",
+      "retentionElapsed": "Período encerrado",
+      "authorityRef": "Ref. da autoridade",
+      "kinds": {
+        "invoice": "Nota",
+        "credit_note": "Nota de crédito",
+        "debit_note": "Nota de débito"
+      },
+      "empty": "Nada arquivado",
+      "emptyHint": "As notas fiscais eletrônicas aceitas aparecem aqui logo após a aceitação.",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "runNow": "Arquivar agora",
+      "ran": "Arquivamento executado.",
+      "export": "Exportar",
+      "exportTitle": "Exportar o arquivo",
+      "exportHint": "Escolha o período de aceitação. Toda exportação é registrada.",
+      "download": "Baixar",
+      "downloaded": "Arquivo baixado.",
+      "downloadedCount_one": "Arquivo baixado (1 nota).",
+      "downloadedCount_other": "Arquivo baixado ({{count}} notas).",
+      "format": "Arquivo",
+      "formats": {
+        "csv": "Índice CSV",
+        "json": "JSON"
+      },
+      "formatHint": {
+        "csv": "Uma linha por nota.",
+        "json": "Registros completos; podem incluir os arquivos assinados."
+      },
+      "payloads": "Incluir os arquivos assinados",
+      "payloadsHint": "Adiciona o XML assinado, a resposta da autoridade e o conteúdo do QR.",
+      "limitHint": "Até 20.000 notas por exportação; divida um período mais longo.",
+      "noExports": "Ainda sem exportações",
+      "exportPeriod": "{{from}} – {{to}}",
+      "exportLine": "Exportação",
+      "documents_one": "1 nota",
+      "documents_other": "{{count}} notas",
+      "errors": {
+        "range": "Escolha as duas datas.",
+        "order": "A data inicial deve ser igual ou anterior à data final.",
+        "country": "Digite um código de país de duas letras."
+      }
+    }
   }
 }

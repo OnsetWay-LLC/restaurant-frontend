@@ -27,7 +27,11 @@
     "installmentsText_one": "{{count}} monthly installment from {{month}}",
     "installmentsText_other": "{{count}} monthly installments from {{month}}",
     "singleText": "One payment in {{month}}",
-    "cashText": "Repaid in cash"
+    "cashText": "Repaid in cash",
+    "percent_salary": "Share of the salary",
+    "percent_salaryHint": "A percent of each month's salary until the balance is paid.",
+    "percentText": "{{percent}}% of the gross salary from {{month}}",
+    "percentNetText": "{{percent}}% of the net salary from {{month}}"
   },
   "installments": {
     "month": "Month",
@@ -73,7 +77,12 @@
     "empty": "No advances yet",
     "emptyHint": "Your requests and their repayment will show here.",
     "error": "Your advances couldn't be loaded.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "summary": {
+      "open": "Open advances",
+      "remaining": "Still owed",
+      "next": "Next installment"
+    }
   },
   "list": {
     "title": "Advances",
@@ -125,7 +134,10 @@
     "previewNote": "Any rounding left over goes on the last installment.",
     "note": "Note (optional)",
     "submit": "Approve",
-    "done": "{{number}} approved. It's ready to be paid out."
+    "done": "{{number}} approved. It's ready to be paid out.",
+    "percent": "Percent of the salary",
+    "percentHint": "From 0.01 to 100.",
+    "percentNote": "The schedule shown is an estimate on the basic salary. Each month the payroll takes this percent of that month's salary (gross or net, as the policy says), never more than what's left; later installments are rebuilt after each payroll."
   },
   "pay": {
     "disburseTitle": "Pay out {{number}}",
@@ -216,6 +228,181 @@
     "firstMonthRequired": "Choose the month.",
     "firstMonthPast": "This month has already passed.",
     "accountRequired": "Choose the account.",
-    "tooLong": "Too long."
+    "tooLong": "Too long.",
+    "percentRequired": "Enter the percent.",
+    "percentRange": "Between 0.01 and 100 (up to 2 decimals).",
+    "overrideRequired": "Write why it's allowed anyway.",
+    "overrideTooShort": "At least 10 characters.",
+    "wholeNumber": "Enter a whole number.",
+    "atLeastOne": "Enter 1 or more.",
+    "branchRequired": "Choose a branch.",
+    "deferRange": "Between 1 and 6 months."
+  },
+  "eligibility": {
+    "reasons": {
+      "service_too_short": "Not long enough in service yet",
+      "max_amount_exceeded": "Above the most allowed for one advance",
+      "max_concurrent_exceeded": "Too many advances still being repaid",
+      "net_salary_below_minimum": "The salary left after the installment would be below the minimum",
+      "other": "Outside the advance policy"
+    },
+    "suggested_one": "try {{count}} installment",
+    "suggested_other": "try {{count}} installments",
+    "maxAllowed": "Most allowed: {{amount}}",
+    "blockedTitle": "This amount is outside the advance policy",
+    "blockedHint": "Change the amount, or ask someone allowed to approve it anyway.",
+    "blockedOverrideHint": "You may still send it: write why below. Your reason is kept on the request.",
+    "warnTitle": "Outside the advance policy",
+    "warnHint": "It can still be sent; the approvers will see why.",
+    "overrideReason": "Why it's allowed anyway",
+    "overrideReasonHint": "10 to 500 characters. Kept on the request.",
+    "notEligibleTitle": "This request is outside the advance policy",
+    "notEligibleHint": "The policy only warns, so it was sent. Check the reasons before approving.",
+    "overriddenTitle": "Allowed outside the advance policy",
+    "overriddenBecause": "Reason: {{reason}}"
+  },
+  "reschedule": {
+    "open": "Change plan",
+    "title": "Change the plan of {{number}}",
+    "description": "{{name}} still owes {{left}}. The new plan applies to what's left only; installments already deducted stay as they are.",
+    "submit": "Save the new plan",
+    "done": "{{number}}: new repayment plan saved.",
+    "preview": "New schedule",
+    "previewNote": "Any rounding left over goes on the last installment.",
+    "reason": "Reason"
+  },
+  "defer": {
+    "open": "Defer",
+    "title": "Defer installment {{number}}",
+    "description": "{{amount}} due in {{month}} — {{name}}. This installment and every one after it move together.",
+    "submit": "Defer",
+    "done_one": "Installment deferred by {{count}} month.",
+    "done_other": "Installments deferred by {{count}} months.",
+    "limitTitle": "No more deferrals allowed on this advance",
+    "limitHint": "Change the whole repayment plan instead.",
+    "months": "Move by",
+    "monthsOption_one": "{{count}} month",
+    "monthsOption_other": "{{count}} months",
+    "preview": "New months",
+    "reason": "Reason"
+  },
+  "changes": {
+    "tab": "Plan changes",
+    "error": "The plan history couldn't be loaded.",
+    "empty": "No plan changes",
+    "emptyHint": "New plans and deferred installments will show here with their reason.",
+    "kinds": {
+      "reschedule": "Plan changed",
+      "defer": "Installment deferred",
+      "other": "Change"
+    },
+    "before": "Before: {{plan}}",
+    "after": "After: {{plan}}",
+    "deferredBy_one": "Moved by {{count}} month",
+    "deferredBy_other": "Moved by {{count}} months"
+  },
+  "policy": {
+    "title": "Advance policy",
+    "description": "The limits checked when an advance is requested: the restaurant's default, and a branch's own policy where needed.",
+    "addDefault": "Add default policy",
+    "addBranch": "Add branch policy",
+    "empty": "No advance policy",
+    "emptyHint": "Without a policy, requests aren't checked against any limit.",
+    "default": "Restaurant default",
+    "defaultHint": "Applies in every branch without its own policy.",
+    "branchHint": "Applies in this branch instead of the default.",
+    "otherBranch": "Branch",
+    "inactive": "Off",
+    "inactiveHint": "Off: requests in this branch aren't checked.",
+    "edit": "Edit",
+    "enforcement": {
+      "block": "Blocks",
+      "blockHint": "A request outside the policy isn't sent, unless someone allowed overrides it with a reason.",
+      "warn": "Warns",
+      "warnHint": "The request is sent; the approvers see that it's outside the policy."
+    },
+    "rules": {
+      "maxFixed": "Up to {{amount}}",
+      "maxPercent": "Up to {{percent}}% of the salary",
+      "minService_one": "After {{count}} month of service",
+      "minService_other": "After {{count}} months of service",
+      "maxConcurrent_one": "{{count}} open advance at a time",
+      "maxConcurrent_other": "{{count}} open advances at a time",
+      "maxInstallments_one": "Up to {{count}} installment",
+      "maxInstallments_other": "Up to {{count}} installments",
+      "maxInstallmentPercentGross": "Installment up to {{percent}}% of the gross salary",
+      "maxInstallmentPercentNet": "Installment up to {{percent}}% of the net salary",
+      "minNet": "Salary left at least {{amount}}",
+      "maxDeferrals_one": "{{count}} deferral allowed",
+      "maxDeferrals_other": "{{count}} deferrals allowed"
+    },
+    "editTitle": "Edit the advance policy",
+    "newDefaultTitle": "Default advance policy",
+    "newBranchTitle": "Branch advance policy",
+    "formDescription": "Empty limits mean no limit. Advances already given aren't changed.",
+    "save": "Save policy",
+    "saved": "Advance policy saved.",
+    "overLimit_one": "{{count}} open advance is above the new limits. It stays as it is.",
+    "overLimit_other": "{{count}} open advances are above the new limits. They stay as they are.",
+    "branch": "Branch",
+    "branchPlaceholder": "Choose a branch",
+    "fields": {
+      "active": "Policy on",
+      "enforcement": "When a request is outside the policy",
+      "maxAmountType": "Most per advance",
+      "maxAmountFixed": "Most per advance (amount)",
+      "maxAmountPercent": "Most per advance (% of salary)",
+      "minServiceMonths": "Months of service needed",
+      "maxConcurrent": "Open advances at a time",
+      "maxInstallments": "Most installments",
+      "maxPercentOfSalary": "Installment up to (% of salary)",
+      "minNetSalary": "Salary left at least",
+      "maxDeferrals": "Deferrals allowed per advance",
+      "percentageBase": "Percent of"
+    },
+    "activeHint": "Off: no checks unless a branch has its own policy.",
+    "activeBranchHint": "Off: requests in this branch aren't checked at all.",
+    "amountSection": "Amount",
+    "maxAmountTypes": {
+      "none": "No limit",
+      "fixed": "Fixed amount",
+      "percent_of_salary": "% of salary"
+    },
+    "emptyNoLimit": "Empty = no limit.",
+    "maxInstallmentsHint": "Up to 60. Empty = no limit.",
+    "maxDeferralsHint": "2 by default.",
+    "salarySection": "Salary",
+    "minNetSalaryHint": "What must remain after the installment. Empty = no limit.",
+    "percentageBaseHint": "Also used by the share-of-salary plan.",
+    "bases": {
+      "gross": "Gross salary",
+      "net": "Net salary"
+    }
+  },
+  "overview": {
+    "title": "Advances follow-up",
+    "description": "What employees still owe, late installments and what's due this month.",
+    "outstanding": "Being repaid",
+    "advancesCount_one": "{{count}} advance",
+    "advancesCount_other": "{{count}} advances",
+    "debtors": "Employees who owe",
+    "balance": "Total owed",
+    "dueThisMonth": "Due this month",
+    "installmentsCount_one": "{{count}} installment",
+    "installmentsCount_other": "{{count}} installments",
+    "overdueInstallments": "Late installments",
+    "overdueEmployees": "Employees late",
+    "overdueAmount": "Late amount",
+    "byStatus": "By status",
+    "overdueTitle": "Late installments",
+    "noOverdue": "No late installments",
+    "noOverdueHint": "An installment is late when its month passes without being fully deducted.",
+    "columns": {
+      "advance": "Employee · advance",
+      "installment": "Installment",
+      "late": "Late by"
+    },
+    "monthsLate_one": "{{count}} month",
+    "monthsLate_other": "{{count}} months"
   }
 }

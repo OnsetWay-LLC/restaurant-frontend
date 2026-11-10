@@ -2102,5 +2102,459 @@
       "noSources": "Nessun magazzino è ancora collegato per inviare a «{{name}}»"
     },
     "routeName": "{{source}} a {{target}}"
+  },
+  "transferAdmin": {
+    "moreTools": "Altri strumenti di trasferimento",
+    "estimatedValue": "Valore stimato: {{amount}}",
+    "parentApproval": "Richiede anche l'approvazione della filiale principale: {{roles}}"
+  },
+  "transferSettings": {
+    "title": "Impostazioni dei trasferimenti",
+    "description": "Approvazione della filiale principale, tempi di escalation e chi sostiene le differenze.",
+    "saved": "Impostazioni dei trasferimenti salvate.",
+    "discard": "Annulla le modifiche",
+    "readOnly": "Puoi vedere queste impostazioni. Solo la sede centrale può modificarle.",
+    "parent": {
+      "title": "Approvazione della filiale principale",
+      "description": "Un trasferimento tra due filiali attende anche uno di questi ruoli prima di procedere.",
+      "roles": "Chi firma per la filiale principale",
+      "rolesHint": "Chiunque abbia uno di questi ruoli può firmare."
+    },
+    "escalation": {
+      "title": "Escalation",
+      "description": "Sollecita e inoltra le richieste in attesa di firma e le differenze non classificate.",
+      "auto": "Il controllo si esegue da solo ogni 15 minuti.",
+      "runNow": "Esegui il controllo ora",
+      "ran_one": "Controllo completato: {{count}} sollecito o escalation inviato.",
+      "ran_other": "Controllo completato: {{count}} solleciti o escalation inviati."
+    },
+    "hours": {
+      "unit": "ore",
+      "approvalRemindAfterHours": {
+        "label": "Sollecita una richiesta non firmata dopo",
+        "hint": "Il sollecito va a chi deve firmare."
+      },
+      "approvalEscalateAfterHours": {
+        "label": "Inoltra una richiesta non firmata dopo",
+        "hint": "Deve essere più lungo del sollecito."
+      },
+      "varianceEscalateAfterHours": {
+        "label": "Inoltra una differenza non classificata dopo",
+        "hint": "Primo livello: i responsabili di filiale."
+      },
+      "varianceEscalate2AfterHours": {
+        "label": "Segna una differenza come molto in ritardo dopo",
+        "hint": "Secondo livello: va al direttore generale."
+      }
+    },
+    "bearer": {
+      "title": "Chi sostiene una differenza",
+      "description": "Su quale magazzino ricade una quantità persa tra invio e ricezione.",
+      "source": {
+        "title": "Filiale mittente",
+        "description": "La filiale che ha inviato la merce."
+      },
+      "destination": {
+        "title": "Filiale destinataria",
+        "description": "La filiale che ha ricevuto la merce."
+      },
+      "split": {
+        "title": "Dividi",
+        "description": "Condivisa tra le due filiali."
+      }
+    },
+    "recurring": {
+      "title": "Trasferimenti ricorrenti",
+      "description": "Consenti trasferimenti creati a intervalli regolari da un modello."
+    },
+    "suggestions": {
+      "title": "Suggerimenti di trasferimento",
+      "description": "Suggerisci trasferimenti quando un magazzino scende sotto la soglia di riordino."
+    },
+    "errors": {
+      "hours": "Inserisci ore intere tra 1 e 8760.",
+      "escalateAfterRemind": "L'escalation deve venire dopo il sollecito.",
+      "secondAfterFirst": "Deve essere più lungo della prima escalation.",
+      "rolesRequired": "Scegli almeno un ruolo."
+    }
+  },
+  "pendingVariances": {
+    "title": "Trasferimenti bloccati",
+    "description": "Trasferimenti che attendono troppo una firma o la classificazione delle loro differenze.",
+    "total": "In attesa",
+    "critical": "Molto in ritardo",
+    "kind": "In attesa di",
+    "kinds": {
+      "variance": "Differenza da classificare",
+      "approval": "Firma"
+    },
+    "branches": "Filiali",
+    "qty": "Quantità",
+    "waiting": "Tempo di attesa",
+    "level": "Escalation",
+    "levelN": "Livello {{n}}",
+    "veryLate": "Molto in ritardo",
+    "ageDays": "{{days}} g {{hours}} h",
+    "ageHours_one": "{{count}} ora",
+    "ageHours_other": "{{count}} ore",
+    "empty": {
+      "title": "Niente è bloccato",
+      "description": "I trasferimenti compaiono qui quando attendono più dei tempi di escalation."
+    }
+  },
+  "transferPricing": {
+    "title": "Prezzo di trasferimento",
+    "description": "Il prezzo con cui le filiali si addebitano a vicenda la merce inviata.",
+    "general": "Politica generale",
+    "noGeneral": "Non impostata: i trasferimenti sono valorizzati al costo effettivo.",
+    "set": "Imposta",
+    "edit": "Modifica",
+    "removeGeneral": "Rimuovi la politica generale",
+    "pairs": "Eccezioni per coppie di filiali",
+    "pairsHint": "Un'eccezione per due filiali prevale sulla politica generale.",
+    "addPair": "Aggiungi eccezione",
+    "removePair": "Rimuovi questa eccezione",
+    "emptyPairs": {
+      "title": "Nessuna eccezione",
+      "description": "Ogni coppia di filiali segue la politica generale."
+    },
+    "generalTitle": "Prezzo di trasferimento generale",
+    "pairTitle": "Eccezione per due filiali",
+    "sheetDescription": "Scegli costo effettivo o costo più ricarico.",
+    "sourceBranch": "Filiale mittente",
+    "destinationBranch": "Filiale destinataria",
+    "pickBranch": "Scegli una filiale",
+    "method": "Prezzo",
+    "methods": {
+      "actual_cost": {
+        "title": "Costo effettivo",
+        "description": "Addebitato al costo della merce."
+      },
+      "markup_percent": {
+        "title": "Costo + ricarico",
+        "description": "Costo più una percentuale."
+      }
+    },
+    "markup": "Ricarico",
+    "markupHint": "Tra 0 e 1000, fino a 2 decimali.",
+    "markupValue": "Costo + {{percent}}%",
+    "newOnly": "Le modifiche valgono solo per i nuovi trasferimenti.",
+    "ledgerNote": "Questo è un libro ausiliario. Il giornale continua a registrare i trasferimenti al costo.",
+    "saved": "Politica di prezzo salvata.",
+    "removeTitle": "Rimuovere questa politica?",
+    "removeDescription": "I trasferimenti che copriva tornano alla politica generale o al costo effettivo.",
+    "removeConfirm": "Rimuovi",
+    "removed": "Politica rimossa.",
+    "errors": {
+      "markupRequired": "Inserisci il ricarico.",
+      "markupInvalid": "Inserisci un numero tra 0 e 1000 con al massimo 2 decimali.",
+      "branchRequired": "Scegli una filiale.",
+      "sameBranch": "Scegli due filiali diverse."
+    }
+  },
+  "intercompany": {
+    "title": "Debiti / crediti tra filiali",
+    "description": "Quanto una filiale deve a un'altra per la merce inviata. La filiale mittente ha il credito; la destinataria ha il debito.",
+    "status": "Stato",
+    "statuses": {
+      "open": "Aperto",
+      "settled": "Saldato"
+    },
+    "route": "Credito verso → debito verso",
+    "transferValue": "Valore del trasferimento",
+    "deductions": "Deduzioni",
+    "returned": "Reso: {{amount}}",
+    "writtenOff": "Stornato: {{amount}}",
+    "netDue": "Netto dovuto",
+    "totalOpen": "Totale aperto",
+    "settle": "Salda",
+    "settleTitle": "Saldare {{number}}?",
+    "settleDescription": "Segna {{amount}} come saldato tra le due filiali.",
+    "settleConfirm": "Salda",
+    "settled": "Segnato come saldato.",
+    "note": "Nota",
+    "empty": {
+      "title": "Niente qui",
+      "description": "Le voci compaiono quando la merce si sposta tra filiali."
+    }
+  },
+  "recurring": {
+    "title": "Trasferimenti ricorrenti",
+    "description": "Trasferimenti creati a intervalli regolari da un modello. Ogni esecuzione crea una normale bozza.",
+    "new": "Nuovo trasferimento ricorrente",
+    "newTitle": "Nuovo trasferimento ricorrente",
+    "editTitle": "Modifica trasferimento ricorrente",
+    "sheetDescription": "Ogni esecuzione crea una bozza che passa il consueto controllo delle scorte e l'approvazione.",
+    "name": "Nome",
+    "namePlaceholder": "es. Fornitura settimanale Abdoun",
+    "template": "Modello",
+    "pickTemplate": "Scegli un modello",
+    "noTemplates": "Salva prima un modello di trasferimento.",
+    "frequency": "Frequenza",
+    "frequencies": {
+      "daily": "Giornaliero",
+      "weekly": "Settimanale",
+      "monthly": "Mensile"
+    },
+    "weekday": "Giorno della settimana",
+    "dayOfMonth": "Giorno del mese",
+    "dayOfMonthHint": "Da 1 a {{max}}.",
+    "startOn": "Inizia il",
+    "nextRun": "Prossima esecuzione il",
+    "endOn": "Termina il",
+    "autoSubmit": "Invia automaticamente",
+    "autoSubmitHint": "La bozza viene inviata subito in approvazione.",
+    "saved": "«{{name}}» salvato.",
+    "active": "Attivo",
+    "paused": "In pausa",
+    "activeLabel": "Attiva o disattiva «{{name}}»",
+    "scheduleDaily": "Ogni giorno",
+    "scheduleWeekly": "Ogni {{day}}",
+    "scheduleMonthly": "Mensile il giorno {{day}}",
+    "nextRunOn": "Prossima: {{date}}",
+    "until": "Fino al {{date}}",
+    "lastRun": "Ultima esecuzione {{when}}",
+    "openLast": "Apri il suo trasferimento",
+    "lastError": "L'ultima esecuzione non è riuscita: {{reason}}",
+    "runNow": "Esegui ora",
+    "runFailed": "L'esecuzione non è riuscita: {{reason}}",
+    "ranDraft": "Bozza {{number}} creata.",
+    "ranSubmitted": "Trasferimento {{number}} creato e inviato.",
+    "edit": "Modifica «{{name}}»",
+    "delete": "Elimina «{{name}}»",
+    "deleteTitle": "Eliminare «{{name}}»?",
+    "deleteDescription": "Non verranno creati altri trasferimenti da esso. Quelli già creati restano.",
+    "deleteConfirm": "Elimina",
+    "deleted": "«{{name}}» eliminato.",
+    "empty": {
+      "title": "Nessun trasferimento ricorrente",
+      "description": "Creane uno per inviare la stessa merce a intervalli regolari."
+    },
+    "errors": {
+      "nameRequired": "Inserisci un nome.",
+      "templateRequired": "Scegli un modello.",
+      "weekdayRequired": "Scegli un giorno della settimana.",
+      "dayOfMonth": "Inserisci un giorno da 1 a 28.",
+      "startRequired": "Scegli una data.",
+      "startInPast": "La data non può essere nel passato.",
+      "endBeforeStart": "La fine non può essere prima dell'inizio."
+    }
+  },
+  "suggestions": {
+    "title": "Suggerimenti di trasferimento",
+    "description": "Suggeriti in base alle soglie di riordino: un magazzino in esaurimento e uno che può inviare.",
+    "generate": "Aggiorna i suggerimenti",
+    "generated_one": "{{count}} nuovo suggerimento, {{expired}} scaduti.",
+    "generated_other": "{{count}} nuovi suggerimenti, {{expired}} scaduti.",
+    "statusLabel": "Stato del suggerimento",
+    "statuses": {
+      "open": "Aperto",
+      "converted": "Convertito",
+      "dismissed": "Scartato",
+      "expired": "Scaduto"
+    },
+    "selected_one": "{{count}} selezionato",
+    "selected_other": "{{count}} selezionati",
+    "draftsHint_one": "crea {{count}} richiesta in bozza",
+    "draftsHint_other": "crea {{count}} richieste in bozza",
+    "convert": "Crea bozze",
+    "converted_one": "{{count}} richiesta in bozza creata.",
+    "converted_other": "{{count}} richieste in bozza create.",
+    "pick": "Seleziona {{name}}",
+    "qtyLine": "Suggerito {{qty}} · disponibile all'origine {{available}}",
+    "short": "L'origine ha meno di quanto suggerito.",
+    "openTransfer": "Apri trasferimento",
+    "dismiss": "Scarta {{name}}",
+    "dismissed": "Suggerimento scartato.",
+    "empty": {
+      "title": "Nessun suggerimento",
+      "description": "I suggerimenti compaiono quando un magazzino scende sotto la soglia di riordino."
+    }
+  },
+  "reservations": {
+    "title": "Prenotazioni di scorte",
+    "description": "Scorte trattenute per uno scopo. Una prenotazione non sposta mai scorte; le trattiene soltanto.",
+    "new": "Trattieni scorte",
+    "newTitle": "Trattieni scorte",
+    "sheetDescription": "Trattieni una quantità perché non venga promessa altrove. Non si sposta nulla.",
+    "hold": "Trattieni",
+    "created": "Scorte trattenute.",
+    "item": "Articolo",
+    "anyItem": "Qualsiasi articolo",
+    "warehouse": "Magazzino",
+    "pickWarehouse": "Scegli un magazzino",
+    "allWarehouses": "Tutti i magazzini",
+    "qty": "Quantità",
+    "qtyHint": "Nell'unità base dell'articolo.",
+    "source": "Per",
+    "sources": {
+      "manual": "Prenotazione manuale",
+      "production": "Produzione",
+      "event": "Evento o catering",
+      "other": "Altro"
+    },
+    "expiresAt": "Scade",
+    "expiresHint": "Rilasciata automaticamente a quell'ora.",
+    "noExpiry": "Senza scadenza",
+    "notes": "Nota",
+    "status": "Stato",
+    "allStatuses": "Tutti gli stati",
+    "statuses": {
+      "active": "Attiva",
+      "consumed": "Utilizzata",
+      "released": "Rilasciata",
+      "expired": "Scaduta"
+    },
+    "held": "Trattenuto",
+    "ofTotal": "di {{qty}}",
+    "availableNow": "Promettibile qui: {{qty}}",
+    "actionQtyHint": "Lascia vuoto per tutto ciò che è ancora trattenuto.",
+    "actions": {
+      "release": {
+        "button": "Rilascia",
+        "title": "Rilasciare questa prenotazione?",
+        "description": "{{qty}} è ancora trattenuto. Torna disponibile.",
+        "confirm": "Rilascia",
+        "done": "Prenotazione rilasciata."
+      },
+      "consume": {
+        "button": "Segna come utilizzata",
+        "title": "Segnare questa prenotazione come utilizzata?",
+        "description": "{{qty}} è ancora trattenuto. Le scorte si spostano con il loro documento.",
+        "confirm": "Segna come utilizzata",
+        "done": "Prenotazione segnata come utilizzata."
+      }
+    },
+    "atp": {
+      "title": "Promettibile — {{name}}",
+      "totalAvailable": "Disponibile: {{qty}}",
+      "onHand": "Giacenza",
+      "reserved": "Prenotato",
+      "forTransfers": "Trattenuto per trasferimenti",
+      "available": "Disponibile"
+    },
+    "empty": {
+      "title": "Nessuna prenotazione",
+      "description": "Trattieni scorte per un ordine, un evento o la produzione."
+    },
+    "errors": {
+      "itemRequired": "Scegli un articolo.",
+      "warehouseRequired": "Scegli un magazzino.",
+      "qtyInvalid": "Inserisci una quantità maggiore di zero con al massimo 4 decimali.",
+      "qtyExceeds": "Più di quanto è ancora trattenuto.",
+      "expiryInvalid": "Inserisci una data e un'ora valide.",
+      "expiryPast": "La scadenza deve essere nel futuro."
+    }
+  },
+  "warehouseRules": {
+    "tab": "Regole",
+    "footnote": "L'occupazione è solo indicativa e non blocca mai un ricevimento.",
+    "saved": "Regole del magazzino salvate.",
+    "notSet": "Non impostato",
+    "occupancy": {
+      "title": "Occupazione",
+      "notConfigured": "Imposta una capacità qui sotto per vedere quanto è pieno questo magazzino.",
+      "value": "{{occupied}} di {{max}}",
+      "status": {
+        "ok": "Spazio disponibile",
+        "warning": "Quasi pieno",
+        "full": "Pieno"
+      },
+      "notConvertible_one": "{{count}} articolo non è stato possibile contarlo in questa unità.",
+      "notConvertible_other": "{{count}} articoli non è stato possibile contarli in questa unità."
+    },
+    "temperature": {
+      "title": "Intervallo di temperatura",
+      "description": "Imposta entrambe o lascia entrambe vuote.",
+      "min": "Minima",
+      "max": "Massima"
+    },
+    "capacity": {
+      "title": "Capacità",
+      "description": "Quanto contiene il magazzino, in un'unità a tua scelta.",
+      "max": "Capacità massima",
+      "unit": "Unità",
+      "pickUnit": "Scegli un'unità"
+    },
+    "mode": {
+      "title": "Articoli consentiti",
+      "description": "Limita quali articoli possono essere ricevuti in questo magazzino.",
+      "off": {
+        "title": "Disattivato",
+        "description": "Può entrare qualsiasi articolo."
+      },
+      "warn": {
+        "title": "Avvisa",
+        "description": "Gli articoli fuori elenco vengono registrati solo sul server."
+      },
+      "strict": {
+        "title": "Rigoroso",
+        "description": "Gli articoli fuori elenco vengono rifiutati all'ingresso."
+      }
+    },
+    "negative": {
+      "title": "Consenti scorte negative",
+      "on": "Segue le impostazioni dell'articolo e quelle generali.",
+      "off": "Le scorte qui non possono mai scendere sotto zero."
+    },
+    "allowed": {
+      "title_one": "Articoli consentiti ({{count}})",
+      "title_other": "Articoli consentiti ({{count}})",
+      "offHint": "L'elenco viene conservato, ma non controllato finché la modalità è disattivata.",
+      "hint": {
+        "warn": "Gli articoli fuori da questo elenco vengono registrati.",
+        "strict": "Solo questi articoli possono essere ricevuti qui. Le storni sono comunque consentiti."
+      },
+      "add": "Aggiungi un articolo",
+      "added": "Articolo aggiunto all'elenco.",
+      "remove": "Rimuovi {{name}}",
+      "empty": "Ancora nessun articolo nell'elenco."
+    },
+    "errors": {
+      "number": "Inserisci un numero con al massimo 2 decimali.",
+      "tempIncomplete": "Imposta entrambe le temperature o nessuna.",
+      "tempRange": "La massima deve essere maggiore della minima.",
+      "capacity": "Inserisci una capacità maggiore di zero.",
+      "unitRequired": "Scegli l'unità di capacità.",
+      "strictEmpty": "Aggiungi articoli all'elenco prima di attivare la modalità rigorosa."
+    }
+  },
+  "warehouseAccess": {
+    "tab": "Accesso",
+    "restricted": {
+      "title": "Magazzino riservato",
+      "description": "Solo chi ha «Gestire» può registrare qui movimenti manuali, trasferimenti e conteggi. Vendite, acquisti e produzione non sono interessati."
+    },
+    "open": {
+      "title": "Aperto a chiunque abbia il ruolo giusto",
+      "description": "Concedere il primo accesso rende riservato questo magazzino. Non c'è eccezione per il proprietario."
+    },
+    "addTitle": "Concedi accesso",
+    "addHint": "Concedi prima l'accesso a te stesso se lavori anche in questo magazzino.",
+    "user": "Persona",
+    "pickUser": "Scegli una persona",
+    "expiresOn": "Fino a",
+    "level": "Livello di accesso",
+    "levels": {
+      "view": "Vedere",
+      "operate": "Gestire"
+    },
+    "add": "Concedi accesso",
+    "added": "Accesso concesso.",
+    "empty": "Nessuno ha ricevuto l'accesso.",
+    "unknownUser": "Persona sconosciuta",
+    "until": "Fino al {{date}}",
+    "expired": "Scaduto",
+    "noEnd": "Senza data di fine",
+    "remove": "Rimuovi l'accesso di {{name}}",
+    "removeTitle": "Rimuovere l'accesso di {{name}}?",
+    "removeDescription": "Non avrà più questo accesso.",
+    "removeLastDescription": "È l'ultimo accesso valido: il magazzino non sarà più riservato.",
+    "removeConfirm": "Rimuovi",
+    "removed": "Accesso rimosso.",
+    "errors": {
+      "userRequired": "Scegli una persona.",
+      "expiryFuture": "Scegli una data dopo oggi."
+    }
   }
 }

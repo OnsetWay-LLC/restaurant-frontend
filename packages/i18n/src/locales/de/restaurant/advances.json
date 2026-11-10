@@ -27,7 +27,11 @@
     "installmentsText_one": "{{count}} Monatsrate ab {{month}}",
     "installmentsText_other": "{{count}} Monatsraten ab {{month}}",
     "singleText": "Einmalzahlung im {{month}}",
-    "cashText": "Rückzahlung in bar"
+    "cashText": "Rückzahlung in bar",
+    "percent_salary": "Anteil am Gehalt",
+    "percent_salaryHint": "Ein Prozentsatz des Monatsgehalts, bis der Restbetrag beglichen ist.",
+    "percentText": "{{percent}} % des Bruttogehalts ab {{month}}",
+    "percentNetText": "{{percent}} % des Nettogehalts ab {{month}}"
   },
   "installments": {
     "month": "Monat",
@@ -73,7 +77,12 @@
     "empty": "Noch keine Vorschüsse",
     "emptyHint": "Hier erscheinen deine Anträge und ihre Rückzahlung.",
     "error": "Deine Vorschüsse konnten nicht geladen werden.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "summary": {
+      "open": "Offene Vorschüsse",
+      "remaining": "Noch geschuldet",
+      "next": "Nächste Rate"
+    }
   },
   "list": {
     "title": "Vorschüsse",
@@ -125,7 +134,10 @@
     "previewNote": "Ein Rundungsrest kommt auf die letzte Rate.",
     "note": "Notiz (optional)",
     "submit": "Genehmigen",
-    "done": "{{number}} genehmigt und bereit zur Auszahlung."
+    "done": "{{number}} genehmigt und bereit zur Auszahlung.",
+    "percent": "Prozentsatz des Gehalts",
+    "percentHint": "Von 0,01 bis 100.",
+    "percentNote": "Der angezeigte Plan ist eine Schätzung auf Basis des Grundgehalts. Jeden Monat zieht die Lohnabrechnung diesen Prozentsatz vom Gehalt des Monats ab (brutto oder netto, laut Richtlinie), nie mehr als den Restbetrag; spätere Raten werden nach jeder Lohnabrechnung neu berechnet."
   },
   "pay": {
     "disburseTitle": "{{number}} auszahlen",
@@ -216,6 +228,181 @@
     "firstMonthRequired": "Wähle den Monat.",
     "firstMonthPast": "Dieser Monat ist bereits vorbei.",
     "accountRequired": "Wähle das Konto.",
-    "tooLong": "Zu lang."
+    "tooLong": "Zu lang.",
+    "percentRequired": "Geben Sie den Prozentsatz ein.",
+    "percentRange": "Zwischen 0,01 und 100 (bis zu 2 Dezimalstellen).",
+    "overrideRequired": "Schreiben Sie, warum es trotzdem erlaubt ist.",
+    "overrideTooShort": "Mindestens 10 Zeichen.",
+    "wholeNumber": "Geben Sie eine ganze Zahl ein.",
+    "atLeastOne": "Geben Sie 1 oder mehr ein.",
+    "branchRequired": "Wählen Sie eine Filiale.",
+    "deferRange": "Zwischen 1 und 6 Monaten."
+  },
+  "eligibility": {
+    "reasons": {
+      "service_too_short": "Noch nicht lange genug beschäftigt",
+      "max_amount_exceeded": "Über dem Höchstbetrag für einen Vorschuss",
+      "max_concurrent_exceeded": "Zu viele Vorschüsse werden noch zurückgezahlt",
+      "net_salary_below_minimum": "Das Gehalt nach der Rate läge unter dem Mindestbetrag",
+      "other": "Außerhalb der Vorschussrichtlinie"
+    },
+    "suggested_one": "Versuchen Sie {{count}} Rate",
+    "suggested_other": "Versuchen Sie {{count}} Raten",
+    "maxAllowed": "Höchstens erlaubt: {{amount}}",
+    "blockedTitle": "Dieser Betrag liegt außerhalb der Vorschussrichtlinie",
+    "blockedHint": "Ändern Sie den Betrag oder bitten Sie eine berechtigte Person, ihn trotzdem zu genehmigen.",
+    "blockedOverrideHint": "Sie können ihn dennoch senden: Schreiben Sie unten den Grund. Er wird beim Antrag gespeichert.",
+    "warnTitle": "Außerhalb der Vorschussrichtlinie",
+    "warnHint": "Er kann trotzdem gesendet werden; die Genehmiger sehen den Grund.",
+    "overrideReason": "Warum es trotzdem erlaubt ist",
+    "overrideReasonHint": "10 bis 500 Zeichen. Wird beim Antrag gespeichert.",
+    "notEligibleTitle": "Dieser Antrag liegt außerhalb der Vorschussrichtlinie",
+    "notEligibleHint": "Die Richtlinie warnt nur, daher wurde er gesendet. Prüfen Sie die Gründe vor der Genehmigung.",
+    "overriddenTitle": "Außerhalb der Vorschussrichtlinie erlaubt",
+    "overriddenBecause": "Grund: {{reason}}"
+  },
+  "reschedule": {
+    "open": "Plan ändern",
+    "title": "Plan von {{number}} ändern",
+    "description": "{{name}} schuldet noch {{left}}. Der neue Plan gilt nur für den Restbetrag; bereits abgezogene Raten bleiben unverändert.",
+    "submit": "Neuen Plan speichern",
+    "done": "{{number}}: neuer Rückzahlungsplan gespeichert.",
+    "preview": "Neuer Plan",
+    "previewNote": "Ein Rundungsrest wird der letzten Rate zugeschlagen.",
+    "reason": "Grund"
+  },
+  "defer": {
+    "open": "Aufschieben",
+    "title": "Rate {{number}} aufschieben",
+    "description": "{{amount}} fällig im {{month}} — {{name}}. Diese Rate und alle folgenden verschieben sich gemeinsam.",
+    "submit": "Aufschieben",
+    "done_one": "Rate um {{count}} Monat aufgeschoben.",
+    "done_other": "Raten um {{count}} Monate aufgeschoben.",
+    "limitTitle": "Keine weiteren Aufschübe für diesen Vorschuss erlaubt",
+    "limitHint": "Ändern Sie stattdessen den gesamten Rückzahlungsplan.",
+    "months": "Verschieben um",
+    "monthsOption_one": "{{count}} Monat",
+    "monthsOption_other": "{{count}} Monate",
+    "preview": "Neue Monate",
+    "reason": "Grund"
+  },
+  "changes": {
+    "tab": "Planänderungen",
+    "error": "Der Planverlauf konnte nicht geladen werden.",
+    "empty": "Keine Planänderungen",
+    "emptyHint": "Neue Pläne und aufgeschobene Raten erscheinen hier mit ihrem Grund.",
+    "kinds": {
+      "reschedule": "Plan geändert",
+      "defer": "Rate aufgeschoben",
+      "other": "Änderung"
+    },
+    "before": "Vorher: {{plan}}",
+    "after": "Nachher: {{plan}}",
+    "deferredBy_one": "Um {{count}} Monat verschoben",
+    "deferredBy_other": "Um {{count}} Monate verschoben"
+  },
+  "policy": {
+    "title": "Vorschussrichtlinie",
+    "description": "Die Grenzen, die bei einem Vorschussantrag geprüft werden: der Standard des Restaurants und bei Bedarf die eigene Richtlinie einer Filiale.",
+    "addDefault": "Standardrichtlinie hinzufügen",
+    "addBranch": "Filialrichtlinie hinzufügen",
+    "empty": "Keine Vorschussrichtlinie",
+    "emptyHint": "Ohne Richtlinie werden Anträge gegen keine Grenze geprüft.",
+    "default": "Standard des Restaurants",
+    "defaultHint": "Gilt in jeder Filiale ohne eigene Richtlinie.",
+    "branchHint": "Gilt in dieser Filiale anstelle des Standards.",
+    "otherBranch": "Filiale",
+    "inactive": "Aus",
+    "inactiveHint": "Aus: Anträge in dieser Filiale werden nicht geprüft.",
+    "edit": "Bearbeiten",
+    "enforcement": {
+      "block": "Blockiert",
+      "blockHint": "Ein Antrag außerhalb der Richtlinie wird nicht gesendet, es sei denn, eine berechtigte Person hebt dies mit einem Grund auf.",
+      "warn": "Warnt",
+      "warnHint": "Der Antrag wird gesendet; die Genehmiger sehen, dass er außerhalb der Richtlinie liegt."
+    },
+    "rules": {
+      "maxFixed": "Bis zu {{amount}}",
+      "maxPercent": "Bis zu {{percent}} % des Gehalts",
+      "minService_one": "Nach {{count}} Monat Betriebszugehörigkeit",
+      "minService_other": "Nach {{count}} Monaten Betriebszugehörigkeit",
+      "maxConcurrent_one": "{{count}} offener Vorschuss gleichzeitig",
+      "maxConcurrent_other": "{{count}} offene Vorschüsse gleichzeitig",
+      "maxInstallments_one": "Bis zu {{count}} Rate",
+      "maxInstallments_other": "Bis zu {{count}} Raten",
+      "maxInstallmentPercentGross": "Rate bis zu {{percent}} % des Bruttogehalts",
+      "maxInstallmentPercentNet": "Rate bis zu {{percent}} % des Nettogehalts",
+      "minNet": "Restgehalt mindestens {{amount}}",
+      "maxDeferrals_one": "{{count}} Aufschub erlaubt",
+      "maxDeferrals_other": "{{count}} Aufschübe erlaubt"
+    },
+    "editTitle": "Vorschussrichtlinie bearbeiten",
+    "newDefaultTitle": "Standard-Vorschussrichtlinie",
+    "newBranchTitle": "Filial-Vorschussrichtlinie",
+    "formDescription": "Leere Grenzen bedeuten keine Grenze. Bereits gewährte Vorschüsse werden nicht geändert.",
+    "save": "Richtlinie speichern",
+    "saved": "Vorschussrichtlinie gespeichert.",
+    "overLimit_one": "{{count}} offener Vorschuss liegt über den neuen Grenzen. Er bleibt unverändert.",
+    "overLimit_other": "{{count}} offene Vorschüsse liegen über den neuen Grenzen. Sie bleiben unverändert.",
+    "branch": "Filiale",
+    "branchPlaceholder": "Wählen Sie eine Filiale",
+    "fields": {
+      "active": "Richtlinie aktiv",
+      "enforcement": "Wenn ein Antrag außerhalb der Richtlinie liegt",
+      "maxAmountType": "Höchstbetrag pro Vorschuss",
+      "maxAmountFixed": "Höchstbetrag pro Vorschuss (Betrag)",
+      "maxAmountPercent": "Höchstbetrag pro Vorschuss (% des Gehalts)",
+      "minServiceMonths": "Erforderliche Beschäftigungsmonate",
+      "maxConcurrent": "Offene Vorschüsse gleichzeitig",
+      "maxInstallments": "Höchstzahl an Raten",
+      "maxPercentOfSalary": "Rate bis zu (% des Gehalts)",
+      "minNetSalary": "Restgehalt mindestens",
+      "maxDeferrals": "Erlaubte Aufschübe pro Vorschuss",
+      "percentageBase": "Prozent von"
+    },
+    "activeHint": "Aus: keine Prüfungen, es sei denn, eine Filiale hat eine eigene Richtlinie.",
+    "activeBranchHint": "Aus: Anträge in dieser Filiale werden gar nicht geprüft.",
+    "amountSection": "Betrag",
+    "maxAmountTypes": {
+      "none": "Keine Grenze",
+      "fixed": "Fester Betrag",
+      "percent_of_salary": "% des Gehalts"
+    },
+    "emptyNoLimit": "Leer = keine Grenze.",
+    "maxInstallmentsHint": "Bis zu 60. Leer = keine Grenze.",
+    "maxDeferralsHint": "Standardmäßig 2.",
+    "salarySection": "Gehalt",
+    "minNetSalaryHint": "Was nach der Rate übrig bleiben muss. Leer = keine Grenze.",
+    "percentageBaseHint": "Wird auch vom Plan „Anteil am Gehalt“ verwendet.",
+    "bases": {
+      "gross": "Bruttogehalt",
+      "net": "Nettogehalt"
+    }
+  },
+  "overview": {
+    "title": "Vorschüsse im Überblick",
+    "description": "Was Mitarbeiter noch schulden, überfällige Raten und was diesen Monat fällig ist.",
+    "outstanding": "In Rückzahlung",
+    "advancesCount_one": "{{count}} Vorschuss",
+    "advancesCount_other": "{{count}} Vorschüsse",
+    "debtors": "Mitarbeiter mit Schulden",
+    "balance": "Gesamt geschuldet",
+    "dueThisMonth": "Diesen Monat fällig",
+    "installmentsCount_one": "{{count}} Rate",
+    "installmentsCount_other": "{{count}} Raten",
+    "overdueInstallments": "Überfällige Raten",
+    "overdueEmployees": "Mitarbeiter im Rückstand",
+    "overdueAmount": "Überfälliger Betrag",
+    "byStatus": "Nach Status",
+    "overdueTitle": "Überfällige Raten",
+    "noOverdue": "Keine überfälligen Raten",
+    "noOverdueHint": "Eine Rate ist überfällig, wenn ihr Monat vergeht, ohne dass sie vollständig abgezogen wurde.",
+    "columns": {
+      "advance": "Mitarbeiter — Vorschuss",
+      "installment": "Rate",
+      "late": "Überfällig seit"
+    },
+    "monthsLate_one": "{{count}} Monat",
+    "monthsLate_other": "{{count}} Monate"
   }
 }

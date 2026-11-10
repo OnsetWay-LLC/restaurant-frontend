@@ -48,7 +48,8 @@
         "title": "Genehmigung in Stufen",
         "description": "Die Stufen unterschreiben der Reihe nach."
       }
-    }
+    },
+    "parentBranch": "Freigabe der übergeordneten Filiale"
   },
   "decide": {
     "cancel": "Abbrechen",
@@ -152,8 +153,18 @@
       "tooLong": "Zu lang.",
       "tooManyLevels": "Bis zu 5 Stufen.",
       "levelsRequired": "Fügen Sie mindestens eine Stufe hinzu.",
-      "levelEmpty": "Wählen Sie mindestens eine Rolle oder Person für diese Stufe."
-    }
+      "levelEmpty": "Wählen Sie mindestens eine Rolle oder Person für diese Stufe.",
+      "amountInvalid": "Geben Sie einen Betrag mit bis zu 3 Dezimalstellen ein.",
+      "rangeInvalid": "Die Obergrenze muss über der Untergrenze liegen."
+    },
+    "amountRange": "Gilt für Werte",
+    "amountRangeHint": "Optional. Die Stufe unterschreibt nur Belege ab diesem Wert bis unter die Obergrenze.",
+    "amountFrom": "Ab",
+    "amountTo": "Bis unter",
+    "amountNoLimit": "Keine Grenze",
+    "rangeBetween": "{{from}} – {{to}}",
+    "rangeFrom": "ab {{from}}",
+    "rangeBelow": "unter {{to}}"
   },
   "inbox": {
     "title": "Wartet auf meine Unterschrift",

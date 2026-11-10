@@ -27,7 +27,11 @@
     "installmentsText_one": "{{count}} parcela mensal a partir de {{month}}",
     "installmentsText_other": "{{count}} parcelas mensais a partir de {{month}}",
     "singleText": "Pagamento único em {{month}}",
-    "cashText": "Devolvido em dinheiro"
+    "cashText": "Devolvido em dinheiro",
+    "percent_salary": "Parte do salário",
+    "percent_salaryHint": "Uma porcentagem do salário de cada mês até o saldo ser quitado.",
+    "percentText": "{{percent}}% do salário bruto a partir de {{month}}",
+    "percentNetText": "{{percent}}% do salário líquido a partir de {{month}}"
   },
   "installments": {
     "month": "Mês",
@@ -73,7 +77,12 @@
     "empty": "Ainda sem adiantamentos",
     "emptyHint": "Seus pedidos e a devolução aparecerão aqui.",
     "error": "Não foi possível carregar seus adiantamentos.",
-    "retry": "Tentar de novo"
+    "retry": "Tentar de novo",
+    "summary": {
+      "open": "Adiantamentos em aberto",
+      "remaining": "Ainda devido",
+      "next": "Próxima parcela"
+    }
   },
   "list": {
     "title": "Adiantamentos",
@@ -125,7 +134,10 @@
     "previewNote": "A sobra do arredondamento vai para a última parcela.",
     "note": "Observação (opcional)",
     "submit": "Aprovar",
-    "done": "{{number}} aprovado e pronto para pagar."
+    "done": "{{number}} aprovado e pronto para pagar.",
+    "percent": "Porcentagem do salário",
+    "percentHint": "De 0,01 a 100.",
+    "percentNote": "O cronograma exibido é uma estimativa sobre o salário-base. Todo mês a folha desconta essa porcentagem do salário do mês (bruto ou líquido, conforme a política), nunca mais do que resta; as parcelas seguintes são recalculadas após cada folha."
   },
   "pay": {
     "disburseTitle": "Pagar {{number}}",
@@ -216,6 +228,181 @@
     "firstMonthRequired": "Escolha o mês.",
     "firstMonthPast": "Esse mês já passou.",
     "accountRequired": "Escolha a conta.",
-    "tooLong": "Muito longo."
+    "tooLong": "Muito longo.",
+    "percentRequired": "Informe a porcentagem.",
+    "percentRange": "Entre 0,01 e 100 (até 2 casas decimais).",
+    "overrideRequired": "Escreva por que é permitido mesmo assim.",
+    "overrideTooShort": "Pelo menos 10 caracteres.",
+    "wholeNumber": "Informe um número inteiro.",
+    "atLeastOne": "Informe 1 ou mais.",
+    "branchRequired": "Escolha uma filial.",
+    "deferRange": "Entre 1 e 6 meses."
+  },
+  "eligibility": {
+    "reasons": {
+      "service_too_short": "Ainda não tem tempo de casa suficiente",
+      "max_amount_exceeded": "Acima do máximo permitido por adiantamento",
+      "max_concurrent_exceeded": "Há adiantamentos demais ainda sendo pagos",
+      "net_salary_below_minimum": "O salário restante após a parcela ficaria abaixo do mínimo",
+      "other": "Fora da política de adiantamentos"
+    },
+    "suggested_one": "tente {{count}} parcela",
+    "suggested_other": "tente {{count}} parcelas",
+    "maxAllowed": "Máximo permitido: {{amount}}",
+    "blockedTitle": "Este valor está fora da política de adiantamentos",
+    "blockedHint": "Altere o valor ou peça a alguém autorizado que aprove mesmo assim.",
+    "blockedOverrideHint": "Você ainda pode enviá-lo: escreva o motivo abaixo. Ele fica guardado na solicitação.",
+    "warnTitle": "Fora da política de adiantamentos",
+    "warnHint": "Ainda pode ser enviada; os aprovadores verão o motivo.",
+    "overrideReason": "Por que é permitido mesmo assim",
+    "overrideReasonHint": "De 10 a 500 caracteres. Fica guardado na solicitação.",
+    "notEligibleTitle": "Esta solicitação está fora da política de adiantamentos",
+    "notEligibleHint": "A política apenas avisa, por isso foi enviada. Confira os motivos antes de aprovar.",
+    "overriddenTitle": "Permitido fora da política de adiantamentos",
+    "overriddenBecause": "Motivo: {{reason}}"
+  },
+  "reschedule": {
+    "open": "Alterar plano",
+    "title": "Alterar o plano de {{number}}",
+    "description": "{{name}} ainda deve {{left}}. O novo plano vale só para o que resta; as parcelas já descontadas não mudam.",
+    "submit": "Salvar o novo plano",
+    "done": "{{number}}: novo plano de pagamento salvo.",
+    "preview": "Novo cronograma",
+    "previewNote": "Qualquer sobra de arredondamento vai para a última parcela.",
+    "reason": "Motivo"
+  },
+  "defer": {
+    "open": "Adiar",
+    "title": "Adiar a parcela {{number}}",
+    "description": "{{amount}} com vencimento em {{month}} — {{name}}. Esta parcela e todas as seguintes se movem juntas.",
+    "submit": "Adiar",
+    "done_one": "Parcela adiada em {{count}} mês.",
+    "done_other": "Parcelas adiadas em {{count}} meses.",
+    "limitTitle": "Não são permitidos mais adiamentos neste adiantamento",
+    "limitHint": "Altere o plano de pagamento inteiro.",
+    "months": "Mover em",
+    "monthsOption_one": "{{count}} mês",
+    "monthsOption_other": "{{count}} meses",
+    "preview": "Novos meses",
+    "reason": "Motivo"
+  },
+  "changes": {
+    "tab": "Alterações do plano",
+    "error": "Não foi possível carregar o histórico do plano.",
+    "empty": "Nenhuma alteração do plano",
+    "emptyHint": "Novos planos e parcelas adiadas aparecerão aqui com o motivo.",
+    "kinds": {
+      "reschedule": "Plano alterado",
+      "defer": "Parcela adiada",
+      "other": "Alteração"
+    },
+    "before": "Antes: {{plan}}",
+    "after": "Depois: {{plan}}",
+    "deferredBy_one": "Movida em {{count}} mês",
+    "deferredBy_other": "Movida em {{count}} meses"
+  },
+  "policy": {
+    "title": "Política de adiantamentos",
+    "description": "Os limites verificados quando um adiantamento é solicitado: o padrão do restaurante e, se necessário, a política própria de uma filial.",
+    "addDefault": "Adicionar política padrão",
+    "addBranch": "Adicionar política de filial",
+    "empty": "Nenhuma política de adiantamentos",
+    "emptyHint": "Sem política, as solicitações não são verificadas por nenhum limite.",
+    "default": "Padrão do restaurante",
+    "defaultHint": "Vale em toda filial sem política própria.",
+    "branchHint": "Vale nesta filial no lugar do padrão.",
+    "otherBranch": "Filial",
+    "inactive": "Desativada",
+    "inactiveHint": "Desativada: as solicitações desta filial não são verificadas.",
+    "edit": "Editar",
+    "enforcement": {
+      "block": "Bloqueia",
+      "blockHint": "Uma solicitação fora da política não é enviada, a menos que alguém autorizado a libere com um motivo.",
+      "warn": "Avisa",
+      "warnHint": "A solicitação é enviada; os aprovadores veem que está fora da política."
+    },
+    "rules": {
+      "maxFixed": "Até {{amount}}",
+      "maxPercent": "Até {{percent}}% do salário",
+      "minService_one": "Após {{count}} mês de serviço",
+      "minService_other": "Após {{count}} meses de serviço",
+      "maxConcurrent_one": "{{count}} adiantamento em aberto por vez",
+      "maxConcurrent_other": "{{count}} adiantamentos em aberto por vez",
+      "maxInstallments_one": "Até {{count}} parcela",
+      "maxInstallments_other": "Até {{count}} parcelas",
+      "maxInstallmentPercentGross": "Parcela de até {{percent}}% do salário bruto",
+      "maxInstallmentPercentNet": "Parcela de até {{percent}}% do salário líquido",
+      "minNet": "Salário restante de pelo menos {{amount}}",
+      "maxDeferrals_one": "{{count}} adiamento permitido",
+      "maxDeferrals_other": "{{count}} adiamentos permitidos"
+    },
+    "editTitle": "Editar a política de adiantamentos",
+    "newDefaultTitle": "Política de adiantamentos padrão",
+    "newBranchTitle": "Política de adiantamentos da filial",
+    "formDescription": "Limites vazios significam sem limite. Adiantamentos já concedidos não mudam.",
+    "save": "Salvar política",
+    "saved": "Política de adiantamentos salva.",
+    "overLimit_one": "{{count}} adiantamento em aberto está acima dos novos limites. Ele continua como está.",
+    "overLimit_other": "{{count}} adiantamentos em aberto estão acima dos novos limites. Eles continuam como estão.",
+    "branch": "Filial",
+    "branchPlaceholder": "Escolha uma filial",
+    "fields": {
+      "active": "Política ativada",
+      "enforcement": "Quando uma solicitação está fora da política",
+      "maxAmountType": "Máximo por adiantamento",
+      "maxAmountFixed": "Máximo por adiantamento (valor)",
+      "maxAmountPercent": "Máximo por adiantamento (% do salário)",
+      "minServiceMonths": "Meses de serviço necessários",
+      "maxConcurrent": "Adiantamentos em aberto por vez",
+      "maxInstallments": "Máximo de parcelas",
+      "maxPercentOfSalary": "Parcela de até (% do salário)",
+      "minNetSalary": "Salário restante de pelo menos",
+      "maxDeferrals": "Adiamentos permitidos por adiantamento",
+      "percentageBase": "Porcentagem de"
+    },
+    "activeHint": "Desativada: sem verificações, a menos que uma filial tenha política própria.",
+    "activeBranchHint": "Desativada: as solicitações desta filial não são verificadas de forma alguma.",
+    "amountSection": "Valor",
+    "maxAmountTypes": {
+      "none": "Sem limite",
+      "fixed": "Valor fixo",
+      "percent_of_salary": "% do salário"
+    },
+    "emptyNoLimit": "Vazio = sem limite.",
+    "maxInstallmentsHint": "Até 60. Vazio = sem limite.",
+    "maxDeferralsHint": "2 por padrão.",
+    "salarySection": "Salário",
+    "minNetSalaryHint": "O que deve sobrar após a parcela. Vazio = sem limite.",
+    "percentageBaseHint": "Também usada pelo plano de parte do salário.",
+    "bases": {
+      "gross": "Salário bruto",
+      "net": "Salário líquido"
+    }
+  },
+  "overview": {
+    "title": "Acompanhamento de adiantamentos",
+    "description": "O que os funcionários ainda devem, parcelas em atraso e o que vence neste mês.",
+    "outstanding": "Em pagamento",
+    "advancesCount_one": "{{count}} adiantamento",
+    "advancesCount_other": "{{count}} adiantamentos",
+    "debtors": "Funcionários devedores",
+    "balance": "Total devido",
+    "dueThisMonth": "Vence neste mês",
+    "installmentsCount_one": "{{count}} parcela",
+    "installmentsCount_other": "{{count}} parcelas",
+    "overdueInstallments": "Parcelas em atraso",
+    "overdueEmployees": "Funcionários em atraso",
+    "overdueAmount": "Valor em atraso",
+    "byStatus": "Por situação",
+    "overdueTitle": "Parcelas em atraso",
+    "noOverdue": "Nenhuma parcela em atraso",
+    "noOverdueHint": "Uma parcela está em atraso quando o mês dela passa sem ter sido totalmente descontada.",
+    "columns": {
+      "advance": "Funcionário — adiantamento",
+      "installment": "Parcela",
+      "late": "Atraso de"
+    },
+    "monthsLate_one": "{{count}} mês",
+    "monthsLate_other": "{{count}} meses"
   }
 }

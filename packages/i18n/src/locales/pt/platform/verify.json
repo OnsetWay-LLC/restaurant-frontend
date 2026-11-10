@@ -1,0 +1,62 @@
+{
+  "eyebrow": "Conferência de relatório",
+  "checking": "Conferindo o relatório…",
+  "tryAgain": "Tentar novamente",
+  "privacy": "Aqui aparece só a identidade do relatório: sem números e sem dados pessoais.",
+  "noHash": "Este link não trazia a impressão digital do arquivo, então o conteúdo do arquivo não foi comparado.",
+  "verdict": {
+    "authentic": {
+      "title": "Relatório autêntico",
+      "description": "Este relatório foi emitido e certificado, e o arquivo confere com o original."
+    },
+    "unchecked": {
+      "title": "Relatório encontrado",
+      "description": "Este relatório foi emitido e certificado."
+    },
+    "mismatch": {
+      "title": "O arquivo foi alterado",
+      "description": "O relatório existe, mas o conteúdo deste arquivo difere do original. Peça uma cópia nova a quem emitiu."
+    },
+    "revoked": {
+      "title": "Relatório revogado",
+      "description": "Quem emitiu retirou este relatório. Não confie nele."
+    },
+    "notFound": {
+      "title": "Relatório não encontrado",
+      "description": "Nenhum relatório certificado tem este código. Confira o link ou escaneie o QR de novo."
+    }
+  },
+  "errors": {
+    "rateLimited": {
+      "title": "Conferências demais",
+      "description": "Espere um minuto e tente de novo."
+    },
+    "network": {
+      "title": "Sem conexão",
+      "description": "Verifique sua conexão com a internet e tente novamente."
+    },
+    "failed": {
+      "title": "Não foi possível conferir o relatório",
+      "description": "Algo deu errado do nosso lado. Tente de novo em instantes."
+    }
+  },
+  "fields": {
+    "organization": "Emitido por",
+    "report": "Relatório",
+    "serial": "Número de série",
+    "issuedAt": "Emitido",
+    "asOf": "Em",
+    "period": "Período",
+    "periodValue": "{{from}} – {{to}}",
+    "rows": "Linhas",
+    "format": "Arquivo",
+    "revokedAt": "Revogado"
+  },
+  "reports": {
+    "trial_balance": "Balancete",
+    "income_statement": "Demonstração do resultado",
+    "balance_sheet": "Balanço patrimonial",
+    "cash_flow": "Fluxo de caixa",
+    "equity_changes": "Mutações do patrimônio líquido"
+  }
+}

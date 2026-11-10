@@ -626,5 +626,164 @@
       "sale": "销售",
       "delivery": "外卖"
     }
+  },
+  "einvoicing": {
+    "save": "保存",
+    "units": {
+      "seconds_one": "1 秒",
+      "seconds_other": "{{count}} 秒",
+      "minutes_one": "1 分钟",
+      "minutes_other": "{{count}} 分钟",
+      "hours_one": "1 小时",
+      "hours_other": "{{count}} 小时"
+    },
+    "categories": {
+      "data_error": "数据错误",
+      "credential_error": "注册或凭据",
+      "sequence_error": "编号",
+      "schema_error": "文件格式",
+      "duplicate": "重复发送",
+      "rate_limit": "请求过多",
+      "provider_outage": "税务机关不可用",
+      "unknown": "未分类"
+    },
+    "policy": {
+      "title": "电子发票政策",
+      "description": "税务机关无响应时每次重试之间等待多久，以及已接受的电子发票保存多久。",
+      "readOnly": "您可以查看此政策，但不能更改。",
+      "retryTitle": "重试",
+      "retryHint": "发送失败后，每次等待时间翻倍，从第一次等待直到最长等待。",
+      "base": "第一次等待（秒）",
+      "baseHint": "5 到 3600。",
+      "max": "最长等待（秒）",
+      "maxHint": "5 到 86400，不得少于第一次等待。",
+      "schedule": "等待时间",
+      "retentionTitle": "保存期限",
+      "years": "保存年数",
+      "yearsHint": "1 到 50 年，除非下方某个国家另有规定。",
+      "yearsUnit": "年",
+      "byCountry": "按国家",
+      "byCountryHint": "为某个国家的发票设置不同的年数。",
+      "noCountries": "所有国家相同。",
+      "country": "国家代码",
+      "countryYears": "年数",
+      "addCountry": "添加国家",
+      "removeCountry": "移除此国家",
+      "updatedAt": "上次更改 {{time}}",
+      "defaults": "正在使用默认政策。",
+      "saved": "政策已保存。",
+      "errors": {
+        "base": "请输入 5 到 3600 秒。",
+        "max": "请输入 5 到 86400 秒。",
+        "maxBelowBase": "最长等待不能少于第一次等待。",
+        "years": "请输入 1 到 50 年。",
+        "country": "请输入两位字母的国家代码，例如 JO。",
+        "countryTwice": "此国家已在列表中。"
+      }
+    },
+    "reasons": {
+      "title": "拒绝原因",
+      "description": "税务机关返回的每个代码的含义以及该怎么做。",
+      "tabs": {
+        "catalog": "目录",
+        "unmapped": "未分类"
+      },
+      "search": "搜索原因",
+      "clearSearch": "清除搜索",
+      "country": "国家代码",
+      "countryShort": "国家",
+      "category": "类别",
+      "allCategories": "所有类别",
+      "code": "税务机关代码",
+      "codeHint": "与税务机关发送的完全一致。",
+      "messageAr": "含义（阿拉伯文）",
+      "messageEn": "含义（英文）",
+      "actionAr": "处理办法（阿拉伯文）",
+      "actionEn": "处理办法（英文）",
+      "retryable": "可重新发送",
+      "retryableHint": "发票可以原样重新发送（例如税务机关当时不可用）。",
+      "retryBadge": "可重发",
+      "active": "使用中",
+      "inactive": "未使用",
+      "whatToDo": "处理办法",
+      "add": "添加原因",
+      "addTitle": "新建拒绝原因",
+      "editTitle": "编辑拒绝原因",
+      "editNamed": "编辑 {{code}}",
+      "sheetHint": "用通俗的话为收银员和会计写出含义和解决办法。",
+      "saved": "原因已保存。",
+      "empty": "没有匹配的原因",
+      "noUnmapped": "所有代码都已分类",
+      "noUnmappedHint": "税务机关发来的新代码会显示在这里。",
+      "unclassified": "未分类",
+      "documents_one": "1 张发票",
+      "documents_other": "{{count}} 张发票",
+      "lastSeen": "最近出现 {{time}}",
+      "classify": "分类",
+      "errors": {
+        "country": "请输入两位字母的国家代码，例如 JO。",
+        "code": "请输入代码。",
+        "required": "请填写此项。"
+      }
+    },
+    "archive": {
+      "title": "电子发票归档",
+      "description": "已接受的电子发票在接受后约一分钟归档，并在保存期限内保留。",
+      "neverDeleted": "归档中的任何内容都不会被删除，即使保存期限已结束。",
+      "tabs": {
+        "documents": "发票",
+        "exports": "导出"
+      },
+      "branch": "分店",
+      "country": "国家代码",
+      "acceptedFrom": "接受起始",
+      "acceptedTo": "接受截止",
+      "number": "发票",
+      "amount": "合计",
+      "accepted": "已接受",
+      "keptUntil": "保存至",
+      "retentionElapsed": "期间结束",
+      "authorityRef": "税务机关参考号",
+      "kinds": {
+        "invoice": "发票",
+        "credit_note": "贷项通知单",
+        "debit_note": "借项通知单"
+      },
+      "empty": "没有归档内容",
+      "emptyHint": "已接受的电子发票会在接受后不久显示在这里。",
+      "previous": "上一页",
+      "next": "下一页",
+      "runNow": "立即归档",
+      "ran": "归档已执行。",
+      "export": "导出",
+      "exportTitle": "导出归档",
+      "exportHint": "选择接受时间段。每次导出都会被记录。",
+      "download": "下载",
+      "downloaded": "归档已下载。",
+      "downloadedCount_one": "归档已下载（1 张发票）。",
+      "downloadedCount_other": "归档已下载（{{count}} 张发票）。",
+      "format": "文件",
+      "formats": {
+        "csv": "CSV 索引",
+        "json": "JSON"
+      },
+      "formatHint": {
+        "csv": "每张发票一行。",
+        "json": "完整记录；可包含已签名的文件。"
+      },
+      "payloads": "包含已签名的文件",
+      "payloadsHint": "添加已签名的 XML、税务机关的答复和二维码内容。",
+      "limitHint": "每次导出最多 20,000 张发票；较长的时间段请拆分。",
+      "noExports": "还没有导出",
+      "exportPeriod": "{{from}} – {{to}}",
+      "exportLine": "导出",
+      "documents_one": "1 张发票",
+      "documents_other": "{{count}} 张发票",
+      "errors": {
+        "range": "请选择两个日期。",
+        "order": "开始日期必须不晚于结束日期。",
+        "country": "请输入两位字母的国家代码。"
+      }
+    }
   }
 }

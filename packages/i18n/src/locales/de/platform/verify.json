@@ -1,0 +1,62 @@
+{
+  "eyebrow": "Berichtsprüfung",
+  "checking": "Bericht wird geprüft …",
+  "tryAgain": "Erneut versuchen",
+  "privacy": "Hier wird nur die Identität des Berichts angezeigt – keine Zahlen und keine persönlichen Daten.",
+  "noHash": "Dieser Link enthielt nicht den Fingerabdruck der Datei, daher wurde der Inhalt der Datei nicht verglichen.",
+  "verdict": {
+    "authentic": {
+      "title": "Echter Bericht",
+      "description": "Dieser Bericht wurde ausgestellt und beglaubigt, und die Datei stimmt mit dem Original überein."
+    },
+    "unchecked": {
+      "title": "Bericht gefunden",
+      "description": "Dieser Bericht wurde ausgestellt und beglaubigt."
+    },
+    "mismatch": {
+      "title": "Die Datei wurde verändert",
+      "description": "Der Bericht existiert, aber der Inhalt dieser Datei weicht vom Original ab. Bitten Sie den Aussteller um eine neue Kopie."
+    },
+    "revoked": {
+      "title": "Bericht widerrufen",
+      "description": "Der Aussteller hat diesen Bericht zurückgezogen. Verlassen Sie sich nicht darauf."
+    },
+    "notFound": {
+      "title": "Bericht nicht gefunden",
+      "description": "Kein beglaubigter Bericht hat diesen Code. Prüfen Sie den Link oder scannen Sie den QR-Code erneut."
+    }
+  },
+  "errors": {
+    "rateLimited": {
+      "title": "Zu viele Prüfungen",
+      "description": "Warten Sie eine Minute und versuchen Sie es dann erneut."
+    },
+    "network": {
+      "title": "Keine Verbindung",
+      "description": "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+    },
+    "failed": {
+      "title": "Wir konnten den Bericht nicht prüfen",
+      "description": "Bei uns ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal."
+    }
+  },
+  "fields": {
+    "organization": "Ausgestellt von",
+    "report": "Bericht",
+    "serial": "Seriennummer",
+    "issuedAt": "Ausgestellt",
+    "asOf": "Stand",
+    "period": "Zeitraum",
+    "periodValue": "{{from}} – {{to}}",
+    "rows": "Positionen",
+    "format": "Datei",
+    "revokedAt": "Widerrufen"
+  },
+  "reports": {
+    "trial_balance": "Saldenliste",
+    "income_statement": "Gewinn- und Verlustrechnung",
+    "balance_sheet": "Bilanz",
+    "cash_flow": "Kapitalflussrechnung",
+    "equity_changes": "Eigenkapitalveränderung"
+  }
+}

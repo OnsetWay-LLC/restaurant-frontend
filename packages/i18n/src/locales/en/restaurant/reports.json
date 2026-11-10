@@ -1,0 +1,109 @@
+{
+  "title": "Certified reports",
+  "description": "Issue a financial statement with a serial number, a verification code and a QR anyone can check, and keep a record of every report issued.",
+  "common": {
+    "from": "From",
+    "to": "To",
+    "branch": "Branch",
+    "allBranches": "All branches",
+    "save": "Save"
+  },
+  "tabs": {
+    "log": "Issued",
+    "issue": "Issue a report",
+    "template": "Letterhead"
+  },
+  "reports": {
+    "keys": {
+      "trial_balance": "Trial balance",
+      "income_statement": "Income statement",
+      "balance_sheet": "Balance sheet",
+      "cash_flow": "Cash flow",
+      "equity_changes": "Changes in equity"
+    }
+  },
+  "stamp": {
+    "issued": "Certified report",
+    "serial": "Serial number",
+    "verifyCode": "Verification code",
+    "verifyUrl": "Check it at",
+    "fingerprint": "File fingerprint",
+    "qr": "QR code to check this report"
+  },
+  "log": {
+    "report": "Report",
+    "allReports": "All reports",
+    "status": "Status",
+    "allStatuses": "Any status",
+    "statuses": {
+      "valid": "Valid",
+      "revoked": "Revoked"
+    },
+    "empty": "No certified reports yet",
+    "emptyHint": "Reports you issue appear here.",
+    "details": "Details",
+    "hide": "Hide",
+    "revoke": "Revoke",
+    "revokeTitle": "Revoke report {{serial}}",
+    "revokeHint": "Anyone who checks it will see it was revoked. This can't be undone.",
+    "revokeReason": "Reason",
+    "revoked": "Report revoked.",
+    "revokedOn": "Revoked on {{date}}",
+    "params": {
+      "from": "From",
+      "to": "To",
+      "as_of": "As of",
+      "lang": "Language",
+      "format": "File"
+    }
+  },
+  "issue": {
+    "report": "Report",
+    "chooseReport": "Choose a report",
+    "asOf": "As of",
+    "asOfHint": "Leave empty for today.",
+    "format": "File",
+    "formats": {
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "language": "Language",
+    "languages": {
+      "ar": "Arabic",
+      "en": "English"
+    },
+    "submit": "Issue and download",
+    "issuing": "Issuing…",
+    "done": "Certified report issued.",
+    "savedAs": "Saved as {{name}}",
+    "howTitle": "How it works",
+    "howHint": "The file carries the letterhead, the certification sentence, the serial number, the verification code and link, and a fingerprint of its content. Anyone can scan the QR to check it.",
+    "errors": {
+      "report": "Choose a report.",
+      "range": "This report needs both dates.",
+      "order": "The start date must be on or before the end date."
+    }
+  },
+  "template": {
+    "setUrlFirst": "Set the verification address before issuing reports, so the QR opens the right page.",
+    "readOnly": "Only the owner or general manager can change the letterhead.",
+    "urlHint": "The address people open to check a report, e.g. https://app.example.com",
+    "saved": "Letterhead saved.",
+    "fields": {
+      "org_name": "Organization name (English)",
+      "org_name_ar": "Organization name (Arabic)",
+      "legal_name": "Legal name",
+      "tax_number": "Tax number",
+      "address": "Address",
+      "phone": "Phone",
+      "header_note": "Header note",
+      "footer_text": "Footer",
+      "certification_phrase": "Certification sentence (English)",
+      "certification_phrase_ar": "Certification sentence (Arabic)",
+      "verify_base_url": "Verification address"
+    },
+    "errors": {
+      "url": "Enter a full web address starting with https://"
+    }
+  }
+}

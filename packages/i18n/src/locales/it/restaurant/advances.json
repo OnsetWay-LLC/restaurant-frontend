@@ -27,7 +27,11 @@
     "installmentsText_one": "{{count}} rata mensile da {{month}}",
     "installmentsText_other": "{{count}} rate mensili da {{month}}",
     "singleText": "Pagamento unico a {{month}}",
-    "cashText": "Restituito in contanti"
+    "cashText": "Restituito in contanti",
+    "percent_salary": "Quota dello stipendio",
+    "percent_salaryHint": "Una percentuale dello stipendio di ogni mese fino al saldo.",
+    "percentText": "{{percent}}% dello stipendio lordo da {{month}}",
+    "percentNetText": "{{percent}}% dello stipendio netto da {{month}}"
   },
   "installments": {
     "month": "Mese",
@@ -73,7 +77,12 @@
     "empty": "Ancora nessun anticipo",
     "emptyHint": "Qui vedrai le tue richieste e la loro restituzione.",
     "error": "Impossibile caricare i tuoi anticipi.",
-    "retry": "Riprova"
+    "retry": "Riprova",
+    "summary": {
+      "open": "Anticipi aperti",
+      "remaining": "Ancora dovuto",
+      "next": "Prossima rata"
+    }
   },
   "list": {
     "title": "Anticipi",
@@ -125,7 +134,10 @@
     "previewNote": "L’eventuale resto dell’arrotondamento va sull’ultima rata.",
     "note": "Nota (facoltativa)",
     "submit": "Approva",
-    "done": "{{number}} approvato e pronto da erogare."
+    "done": "{{number}} approvato e pronto da erogare.",
+    "percent": "Percentuale dello stipendio",
+    "percentHint": "Da 0,01 a 100.",
+    "percentNote": "Il piano mostrato è una stima sullo stipendio base. Ogni mese la busta paga trattiene questa percentuale dello stipendio del mese (lordo o netto, secondo la politica), mai più di quanto resta; le rate successive vengono ricalcolate dopo ogni busta paga."
   },
   "pay": {
     "disburseTitle": "Eroga {{number}}",
@@ -216,6 +228,181 @@
     "firstMonthRequired": "Scegli il mese.",
     "firstMonthPast": "Questo mese è già passato.",
     "accountRequired": "Scegli il conto.",
-    "tooLong": "Troppo lungo."
+    "tooLong": "Troppo lungo.",
+    "percentRequired": "Inserisci la percentuale.",
+    "percentRange": "Tra 0,01 e 100 (fino a 2 decimali).",
+    "overrideRequired": "Scrivi perché è comunque consentito.",
+    "overrideTooShort": "Almeno 10 caratteri.",
+    "wholeNumber": "Inserisci un numero intero.",
+    "atLeastOne": "Inserisci 1 o più.",
+    "branchRequired": "Scegli una filiale.",
+    "deferRange": "Tra 1 e 6 mesi."
+  },
+  "eligibility": {
+    "reasons": {
+      "service_too_short": "Anzianità ancora insufficiente",
+      "max_amount_exceeded": "Sopra il massimo consentito per un anticipo",
+      "max_concurrent_exceeded": "Troppi anticipi ancora in rimborso",
+      "net_salary_below_minimum": "Lo stipendio residuo dopo la rata sarebbe sotto il minimo",
+      "other": "Fuori dalla politica sugli anticipi"
+    },
+    "suggested_one": "prova con {{count}} rata",
+    "suggested_other": "prova con {{count}} rate",
+    "maxAllowed": "Massimo consentito: {{amount}}",
+    "blockedTitle": "Questo importo è fuori dalla politica sugli anticipi",
+    "blockedHint": "Cambia l’importo o chiedi a una persona autorizzata di approvarlo comunque.",
+    "blockedOverrideHint": "Puoi comunque inviarlo: scrivi il motivo qui sotto. Viene conservato nella richiesta.",
+    "warnTitle": "Fuori dalla politica sugli anticipi",
+    "warnHint": "Può comunque essere inviata; gli approvatori vedranno il motivo.",
+    "overrideReason": "Perché è comunque consentito",
+    "overrideReasonHint": "Da 10 a 500 caratteri. Conservato nella richiesta.",
+    "notEligibleTitle": "Questa richiesta è fuori dalla politica sugli anticipi",
+    "notEligibleHint": "La politica si limita ad avvisare, quindi è stata inviata. Controlla i motivi prima di approvare.",
+    "overriddenTitle": "Consentito fuori dalla politica sugli anticipi",
+    "overriddenBecause": "Motivo: {{reason}}"
+  },
+  "reschedule": {
+    "open": "Cambia piano",
+    "title": "Cambia il piano di {{number}}",
+    "description": "{{name}} deve ancora {{left}}. Il nuovo piano vale solo per il residuo; le rate già trattenute restano invariate.",
+    "submit": "Salva il nuovo piano",
+    "done": "{{number}}: nuovo piano di rimborso salvato.",
+    "preview": "Nuovo piano rate",
+    "previewNote": "L’eventuale arrotondamento va sull’ultima rata.",
+    "reason": "Motivo"
+  },
+  "defer": {
+    "open": "Rinvia",
+    "title": "Rinvia la rata {{number}}",
+    "description": "{{amount}} in scadenza a {{month}} — {{name}}. Questa rata e tutte le successive si spostano insieme.",
+    "submit": "Rinvia",
+    "done_one": "Rata rinviata di {{count}} mese.",
+    "done_other": "Rate rinviate di {{count}} mesi.",
+    "limitTitle": "Nessun altro rinvio consentito su questo anticipo",
+    "limitHint": "Cambia invece l’intero piano di rimborso.",
+    "months": "Sposta di",
+    "monthsOption_one": "{{count}} mese",
+    "monthsOption_other": "{{count}} mesi",
+    "preview": "Nuovi mesi",
+    "reason": "Motivo"
+  },
+  "changes": {
+    "tab": "Modifiche al piano",
+    "error": "Non è stato possibile caricare la cronologia del piano.",
+    "empty": "Nessuna modifica al piano",
+    "emptyHint": "I nuovi piani e le rate rinviate compariranno qui con il loro motivo.",
+    "kinds": {
+      "reschedule": "Piano modificato",
+      "defer": "Rata rinviata",
+      "other": "Modifica"
+    },
+    "before": "Prima: {{plan}}",
+    "after": "Dopo: {{plan}}",
+    "deferredBy_one": "Spostata di {{count}} mese",
+    "deferredBy_other": "Spostata di {{count}} mesi"
+  },
+  "policy": {
+    "title": "Politica sugli anticipi",
+    "description": "I limiti controllati quando si richiede un anticipo: quello predefinito del ristorante e, se serve, la politica propria di una filiale.",
+    "addDefault": "Aggiungi politica predefinita",
+    "addBranch": "Aggiungi politica di filiale",
+    "empty": "Nessuna politica sugli anticipi",
+    "emptyHint": "Senza politica, le richieste non vengono controllate su alcun limite.",
+    "default": "Predefinita del ristorante",
+    "defaultHint": "Vale in ogni filiale senza politica propria.",
+    "branchHint": "Vale in questa filiale al posto di quella predefinita.",
+    "otherBranch": "Filiale",
+    "inactive": "Disattivata",
+    "inactiveHint": "Disattivata: le richieste di questa filiale non vengono controllate.",
+    "edit": "Modifica",
+    "enforcement": {
+      "block": "Blocca",
+      "blockHint": "Una richiesta fuori politica non viene inviata, salvo che una persona autorizzata la forzi con un motivo.",
+      "warn": "Avvisa",
+      "warnHint": "La richiesta viene inviata; gli approvatori vedono che è fuori politica."
+    },
+    "rules": {
+      "maxFixed": "Fino a {{amount}}",
+      "maxPercent": "Fino al {{percent}}% dello stipendio",
+      "minService_one": "Dopo {{count}} mese di servizio",
+      "minService_other": "Dopo {{count}} mesi di servizio",
+      "maxConcurrent_one": "{{count}} anticipo aperto alla volta",
+      "maxConcurrent_other": "{{count}} anticipi aperti alla volta",
+      "maxInstallments_one": "Fino a {{count}} rata",
+      "maxInstallments_other": "Fino a {{count}} rate",
+      "maxInstallmentPercentGross": "Rata fino al {{percent}}% dello stipendio lordo",
+      "maxInstallmentPercentNet": "Rata fino al {{percent}}% dello stipendio netto",
+      "minNet": "Stipendio residuo di almeno {{amount}}",
+      "maxDeferrals_one": "{{count}} rinvio consentito",
+      "maxDeferrals_other": "{{count}} rinvii consentiti"
+    },
+    "editTitle": "Modifica la politica sugli anticipi",
+    "newDefaultTitle": "Politica predefinita sugli anticipi",
+    "newBranchTitle": "Politica sugli anticipi di filiale",
+    "formDescription": "I limiti vuoti significano nessun limite. Gli anticipi già concessi non cambiano.",
+    "save": "Salva politica",
+    "saved": "Politica sugli anticipi salvata.",
+    "overLimit_one": "{{count}} anticipo aperto supera i nuovi limiti. Resta com’è.",
+    "overLimit_other": "{{count}} anticipi aperti superano i nuovi limiti. Restano come sono.",
+    "branch": "Filiale",
+    "branchPlaceholder": "Scegli una filiale",
+    "fields": {
+      "active": "Politica attiva",
+      "enforcement": "Quando una richiesta è fuori politica",
+      "maxAmountType": "Massimo per anticipo",
+      "maxAmountFixed": "Massimo per anticipo (importo)",
+      "maxAmountPercent": "Massimo per anticipo (% dello stipendio)",
+      "minServiceMonths": "Mesi di servizio richiesti",
+      "maxConcurrent": "Anticipi aperti alla volta",
+      "maxInstallments": "Massimo di rate",
+      "maxPercentOfSalary": "Rata fino a (% dello stipendio)",
+      "minNetSalary": "Stipendio residuo di almeno",
+      "maxDeferrals": "Rinvii consentiti per anticipo",
+      "percentageBase": "Percentuale di"
+    },
+    "activeHint": "Disattivata: nessun controllo, a meno che una filiale abbia una politica propria.",
+    "activeBranchHint": "Disattivata: le richieste di questa filiale non vengono controllate affatto.",
+    "amountSection": "Importo",
+    "maxAmountTypes": {
+      "none": "Nessun limite",
+      "fixed": "Importo fisso",
+      "percent_of_salary": "% dello stipendio"
+    },
+    "emptyNoLimit": "Vuoto = nessun limite.",
+    "maxInstallmentsHint": "Fino a 60. Vuoto = nessun limite.",
+    "maxDeferralsHint": "2 per impostazione predefinita.",
+    "salarySection": "Stipendio",
+    "minNetSalaryHint": "Quanto deve restare dopo la rata. Vuoto = nessun limite.",
+    "percentageBaseHint": "Usata anche dal piano a quota di stipendio.",
+    "bases": {
+      "gross": "Stipendio lordo",
+      "net": "Stipendio netto"
+    }
+  },
+  "overview": {
+    "title": "Monitoraggio anticipi",
+    "description": "Quanto i dipendenti devono ancora, le rate in ritardo e cosa scade questo mese.",
+    "outstanding": "In rimborso",
+    "advancesCount_one": "{{count}} anticipo",
+    "advancesCount_other": "{{count}} anticipi",
+    "debtors": "Dipendenti debitori",
+    "balance": "Totale dovuto",
+    "dueThisMonth": "Dovuto questo mese",
+    "installmentsCount_one": "{{count}} rata",
+    "installmentsCount_other": "{{count}} rate",
+    "overdueInstallments": "Rate in ritardo",
+    "overdueEmployees": "Dipendenti in ritardo",
+    "overdueAmount": "Importo in ritardo",
+    "byStatus": "Per stato",
+    "overdueTitle": "Rate in ritardo",
+    "noOverdue": "Nessuna rata in ritardo",
+    "noOverdueHint": "Una rata è in ritardo quando il suo mese passa senza essere stata trattenuta per intero.",
+    "columns": {
+      "advance": "Dipendente — anticipo",
+      "installment": "Rata",
+      "late": "In ritardo di"
+    },
+    "monthsLate_one": "{{count}} mese",
+    "monthsLate_other": "{{count}} mesi"
   }
 }

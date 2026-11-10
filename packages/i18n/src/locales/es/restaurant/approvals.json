@@ -48,7 +48,8 @@
         "title": "Aprobación por niveles",
         "description": "Cada nivel firma en orden."
       }
-    }
+    },
+    "parentBranch": "Aprobación de la sucursal principal"
   },
   "decide": {
     "cancel": "Cancelar",
@@ -152,8 +153,18 @@
       "tooLong": "Demasiado largo.",
       "tooManyLevels": "Hasta 5 niveles.",
       "levelsRequired": "Añade al menos un nivel.",
-      "levelEmpty": "Elige al menos un rol o persona para este nivel."
-    }
+      "levelEmpty": "Elige al menos un rol o persona para este nivel.",
+      "amountInvalid": "Introduzca un importe con hasta 3 decimales.",
+      "rangeInvalid": "El límite superior debe ser mayor que el inferior."
+    },
+    "amountRange": "Se aplica a valores",
+    "amountRangeHint": "Opcional. El nivel firma solo los documentos desde este valor hasta el límite superior (sin incluirlo).",
+    "amountFrom": "Desde",
+    "amountTo": "Hasta (sin incluir)",
+    "amountNoLimit": "Sin límite",
+    "rangeBetween": "{{from}} – {{to}}",
+    "rangeFrom": "desde {{from}}",
+    "rangeBelow": "menos de {{to}}"
   },
   "inbox": {
     "title": "Esperando mi firma",

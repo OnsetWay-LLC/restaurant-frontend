@@ -48,7 +48,8 @@
         "title": "分级审批",
         "description": "各级按顺序签字。"
       }
-    }
+    },
+    "parentBranch": "上级分店审批"
   },
   "decide": {
     "cancel": "取消",
@@ -150,8 +151,18 @@
       "tooLong": "内容过长。",
       "tooManyLevels": "最多 5 级。",
       "levelsRequired": "请至少添加一个级别。",
-      "levelEmpty": "请为该级别至少选择一个角色或人员。"
-    }
+      "levelEmpty": "请为该级别至少选择一个角色或人员。",
+      "amountInvalid": "请输入金额，最多 3 位小数。",
+      "rangeInvalid": "上限必须大于下限。"
+    },
+    "amountRange": "适用金额",
+    "amountRangeHint": "可选。该级别只签署从此值起到上限（不含上限）的单据。",
+    "amountFrom": "从",
+    "amountTo": "至（不含）",
+    "amountNoLimit": "无上限",
+    "rangeBetween": "{{from}} – {{to}}",
+    "rangeFrom": "{{from}} 起",
+    "rangeBelow": "低于 {{to}}"
   },
   "inbox": {
     "title": "待我签字",

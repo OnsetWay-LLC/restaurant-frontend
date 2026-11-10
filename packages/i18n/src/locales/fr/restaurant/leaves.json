@@ -47,7 +47,9 @@
       "unpaid_to_salary_deduction": "Sans solde → salaire",
       "conversion_consumption": "Absences courtes en jours",
       "conversion_to_salary_deduction": "Absences courtes → salaire",
-      "reversal": "Restitué"
+      "reversal": "Restitué",
+      "carry_over": "Reportés de l’an dernier",
+      "carry_over_expiry": "Jours reportés expirés"
     }
   },
   "mine": {
@@ -125,7 +127,9 @@
     "tiersMax": "Jusqu’à 10 paliers.",
     "timesRange": "Entre 1 et 31.",
     "tierDuplicate": "Un autre palier a ce nombre.",
-    "penaltyDaysRequired": "Jours à retenir (0,5 – 31)."
+    "penaltyDaysRequired": "Jours à retenir (0,5 – 31).",
+    "carryMaxRange": "Supérieur à 0 et jusqu’à 365 (jours entiers ou demi-journées).",
+    "carryExpiryRange": "Entre 1 et 24 mois."
   },
   "requests": {
     "title": "Demandes de congé",
@@ -216,7 +220,11 @@
     "bulkNote": "Ceux qui ont déjà ce type cette année gardent leur solde.",
     "bulkDone_one": "Solde attribué à {{count}} employé.",
     "bulkDone_other": "Solde attribué à {{count}} employés.",
-    "bulkNone": "Tout le monde avait déjà ce solde."
+    "bulkNone": "Tout le monde avait déjà ce solde.",
+    "daysProrataHint": "Vide = les jours annuels du type (réduits pour une embauche de cette année), plus les jours reportés.",
+    "prorataNote": "Jours vides : une personne embauchée cette année reçoit la part restante de l’année, arrondie à la demi-journée, plus les éventuels jours reportés de l’an dernier.",
+    "prorated": "Les jours vides donneront {{days}} sur {{annual}} jours",
+    "proratedHint": "Embauché le {{date}} : la part restante de l’année, arrondie à la demi-journée — plus les éventuels jours reportés."
   },
   "adjust": {
     "open": "Modifier",
@@ -324,5 +332,47 @@
     "evaluated_other": "{{count}} sanctions créées",
     "evaluatedHint": "{{employees}} employés en retard ; {{cancelled}} anciennes remplacées. En attente des RH.",
     "review": "Voir les sanctions"
+  },
+  "carryOver": {
+    "open": "Report",
+    "short_one": "Reporté · expire après {{count}} mois",
+    "short_other": "Reporté · expire après {{count}} mois",
+    "shortCapped_one": "Report jusqu’à {{days}} jours · expire après {{count}} mois",
+    "shortCapped_other": "Report jusqu’à {{days}} jours · expire après {{count}} mois",
+    "title": "Report — {{name}}",
+    "description": "Ce qui reste de ce solde en fin d’année peut passer à l’année suivante.",
+    "save": "Enregistrer",
+    "saved": "Report enregistré pour {{name}}.",
+    "enabled": "Reporter à l’année suivante",
+    "enabledHint": "Désactivé par défaut.",
+    "maxDays": "Maximum de jours reportés",
+    "maxDaysHint": "Vide = tout ce qui reste.",
+    "expiryMonths": "Expire après (mois)",
+    "expiryMonthsHint": "De 1 à {{max}}. 3 par défaut.",
+    "rulesTitle": "Comment ça marche",
+    "rules": "Les jours reportés s’ajoutent au solde de l’année suivante et sont utilisés en premier. Ce qui n’est pas utilisé avant leur expiration est repris."
+  },
+  "rollover": {
+    "open": "Lancer le report",
+    "title": "Lancer le report de fin d’année",
+    "description": "Reporte ce qui reste à l’année suivante pour les types de congé reportables et reprend les jours reportés expirés.",
+    "submit": "Lancer maintenant",
+    "done": "{{year}} : {{employees}}, {{days}} jours reportés.",
+    "employees_one": "{{count}} employé",
+    "employees_other": "{{count}} employés",
+    "expired_one": "{{count}} solde reporté a expiré ({{days}} jours).",
+    "expired_other": "{{count}} soldes reportés ont expiré ({{days}} jours).",
+    "year": "Année",
+    "yearHint": "Vide = l’année en cours.",
+    "autoNote": "Il s’exécute aussi tout seul toutes les 6 heures."
+  },
+  "carried": {
+    "title": "Reportés sur {{year}}",
+    "type": "Congé",
+    "days_one": "{{days}} jour",
+    "days_other": "{{days}} jours",
+    "used": "Utilisés : {{days}}",
+    "expired": "Expirés : {{days}}",
+    "expiresOn": "{{days}} restants jusqu’au {{date}}"
   }
 }

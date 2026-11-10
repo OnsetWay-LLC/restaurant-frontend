@@ -47,7 +47,9 @@
       "unpaid_to_salary_deduction": "Unbezahlt → Gehalt",
       "conversion_consumption": "Kurzabwesenheiten in Tage",
       "conversion_to_salary_deduction": "Kurzabwesenheiten → Gehalt",
-      "reversal": "Zurückgebucht"
+      "reversal": "Zurückgebucht",
+      "carry_over": "Aus dem Vorjahr übertragen",
+      "carry_over_expiry": "Übertragene Tage verfallen"
     }
   },
   "mine": {
@@ -125,7 +127,9 @@
     "tiersMax": "Bis zu 10 Stufen.",
     "timesRange": "Zwischen 1 und 31.",
     "tierDuplicate": "Eine andere Stufe hat diese Zahl.",
-    "penaltyDaysRequired": "Abzugstage (0,5 – 31)."
+    "penaltyDaysRequired": "Abzugstage (0,5 – 31).",
+    "carryMaxRange": "Mehr als 0 und bis zu 365 (ganze oder halbe Tage).",
+    "carryExpiryRange": "Zwischen 1 und 24 Monaten."
   },
   "requests": {
     "title": "Urlaubsanträge",
@@ -216,7 +220,11 @@
     "bulkNote": "Wer diese Art für das Jahr schon hat, behält sein Konto.",
     "bulkDone_one": "Konto für {{count}} Mitarbeiter zugeteilt.",
     "bulkDone_other": "Konto für {{count}} Mitarbeiter zugeteilt.",
-    "bulkNone": "Alle hatten dieses Konto bereits."
+    "bulkNone": "Alle hatten dieses Konto bereits.",
+    "daysProrataHint": "Leer = die Jahrestage des Typs (gekürzt bei Einstellung in diesem Jahr), plus die übertragenen Tage.",
+    "prorataNote": "Leere Tage: Wer in diesem Jahr eingestellt wurde, erhält den verbleibenden Teil des Jahres, auf einen halben Tag gerundet, plus eventuell aus dem Vorjahr übertragene Tage.",
+    "prorated": "Leere Tage ergeben {{days}} von {{annual}} Tagen",
+    "proratedHint": "Eingestellt am {{date}}: der verbleibende Teil des Jahres, auf einen halben Tag gerundet — plus eventuell übertragene Tage."
   },
   "adjust": {
     "open": "Ändern",
@@ -324,5 +332,47 @@
     "evaluated_other": "{{count}} Maßnahmen erstellt",
     "evaluatedHint": "{{employees}} Mitarbeiter waren zu spät; {{cancelled}} alte ersetzt. Sie warten auf Personal.",
     "review": "Sanktionen prüfen"
+  },
+  "carryOver": {
+    "open": "Übertrag",
+    "short_one": "Wird übertragen · verfällt nach {{count}} Monat",
+    "short_other": "Wird übertragen · verfällt nach {{count}} Monaten",
+    "shortCapped_one": "Überträgt bis zu {{days}} Tage · verfällt nach {{count}} Monat",
+    "shortCapped_other": "Überträgt bis zu {{days}} Tage · verfällt nach {{count}} Monaten",
+    "title": "Übertrag — {{name}}",
+    "description": "Was am Jahresende von diesem Guthaben übrig ist, kann ins nächste Jahr übergehen.",
+    "save": "Speichern",
+    "saved": "Übertrag für {{name}} gespeichert.",
+    "enabled": "Ins nächste Jahr übertragen",
+    "enabledHint": "Standardmäßig aus.",
+    "maxDays": "Höchstzahl übertragener Tage",
+    "maxDaysHint": "Leer = alles, was übrig ist.",
+    "expiryMonths": "Verfällt nach (Monaten)",
+    "expiryMonthsHint": "Von 1 bis {{max}}. Standardmäßig 3.",
+    "rulesTitle": "So funktioniert es",
+    "rules": "Übertragene Tage werden zum Guthaben des nächsten Jahres addiert und zuerst verbraucht. Was bis zum Verfall nicht genutzt wurde, wird zurückgenommen."
+  },
+  "rollover": {
+    "open": "Übertrag ausführen",
+    "title": "Jahresübertrag ausführen",
+    "description": "Überträgt den Rest ins nächste Jahr für die Urlaubsarten mit Übertrag und nimmt verfallene übertragene Tage zurück.",
+    "submit": "Jetzt ausführen",
+    "done": "{{year}}: {{employees}}, {{days}} Tage übertragen.",
+    "employees_one": "{{count}} Mitarbeiter",
+    "employees_other": "{{count}} Mitarbeiter",
+    "expired_one": "{{count}} übertragenes Guthaben verfallen ({{days}} Tage).",
+    "expired_other": "{{count}} übertragene Guthaben verfallen ({{days}} Tage).",
+    "year": "Jahr",
+    "yearHint": "Leer = das laufende Jahr.",
+    "autoNote": "Es läuft auch automatisch alle 6 Stunden."
+  },
+  "carried": {
+    "title": "Übertragen ins Jahr {{year}}",
+    "type": "Urlaub",
+    "days_one": "{{days}} Tag",
+    "days_other": "{{days}} Tage",
+    "used": "Genutzt: {{days}}",
+    "expired": "Verfallen: {{days}}",
+    "expiresOn": "Noch {{days}} bis {{date}}"
   }
 }

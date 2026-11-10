@@ -101,6 +101,33 @@
       "maxOptions": "Das Maximum darf nicht größer sein als die Anzahl der verfügbaren Optionen.",
       "defaults": "Es gibt mehr Standardoptionen, als das Maximum erlaubt.",
       "price": "Geben Sie die Preisänderung als Zahl ein."
+    },
+    "layer": {
+      "title": "Ebenen für „Bestellung zusammenstellen“",
+      "hint": "Was jede Option zu dem Gericht hinzufügt, das die Gäste entstehen sehen.",
+      "kind": "Gericht",
+      "kindHint": "Listet die Zutaten dieses Gerichts zur Auswahl auf.",
+      "drawing": "Dargestellt als",
+      "noMatch": "Keine passende Zutat",
+      "none": "Nichts dargestellt",
+      "unknown": "Eine Darstellung, die dieser Bildschirm nicht kennt",
+      "count": "Wie viele",
+      "countNone": "Nicht festgelegt",
+      "times_one": "{{count}} Mal",
+      "times_other": "{{count}} Mal",
+      "addImage": "Bild hinzufügen",
+      "replaceImage": "Bild ersetzen",
+      "removeImage": "Bild entfernen",
+      "imageHint": "Ein freigestelltes PNG oder WebP, bis 2 MB. Wird statt der Zeichnung angezeigt.",
+      "saveFirst": "Speichern Sie zuerst die Gruppe, um ein Bild für diese Option hinzuzufügen.",
+      "imageSaved": "Bild gespeichert",
+      "imageRemoved": "Bild entfernt",
+      "errors": {
+        "art": "Der Name dieser Darstellung ist zu lang.",
+        "count": "Wählen Sie 1 bis 5 Mal.",
+        "imageType": "Verwenden Sie ein PNG- oder WebP-Bild.",
+        "imageSize": "Das Bild darf höchstens 2 MB groß sein."
+      }
     }
   },
   "items": {
@@ -239,7 +266,8 @@
       "barcodeRepeated": "Dieser Barcode ist doppelt aufgeführt.",
       "tooManyImages_one": "Sie können bis zu {{count}} Bild hinzufügen.",
       "tooManyImages_other": "Sie können bis zu {{count}} Bilder hinzufügen.",
-      "fixFirst": "Füllen Sie zuerst die markierten Felder aus."
+      "fixFirst": "Füllen Sie zuerst die markierten Felder aus.",
+      "badge": "Ein Label darf bis zu 40 Zeichen lang sein."
     },
     "saveChanges": "Änderungen speichern",
     "saved": "Änderungen gespeichert",
@@ -264,7 +292,11 @@
       "inactive": "Artikel pausiert",
       "draft": "Artikel als Entwurf wiederhergestellt",
       "archived": "Artikel archiviert"
-    }
+    },
+    "badgeLabelsHint_one": "Ein kurzes Label am Artikel, z. B. „Neu“, in jeder Menüsprache. Bis zu {{count}} Zeichen je Sprache.",
+    "badgeLabelsHint_other": "Ein kurzes Label am Artikel, z. B. „Neu“, in jeder Menüsprache. Bis zu {{count}} Zeichen je Sprache.",
+    "channelsHint": "Der Artikel erscheint nur in den Menüs der Kanäle, die Sie ankreuzen.",
+    "builderDishHint": "Gäste sehen zu, wie dieses Gericht entsteht, während sie Extras wählen. Legen Sie in den Extra-Gruppen fest, was jedes Extra zeichnet."
   },
   "prices": {
     "saved": "Preis gespeichert",

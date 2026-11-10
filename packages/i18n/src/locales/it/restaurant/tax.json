@@ -633,5 +633,164 @@
       "sale": "Vendita",
       "delivery": "Consegna a domicilio"
     }
+  },
+  "einvoicing": {
+    "save": "Salva",
+    "units": {
+      "seconds_one": "1 secondo",
+      "seconds_other": "{{count}} secondi",
+      "minutes_one": "1 minuto",
+      "minutes_other": "{{count}} minuti",
+      "hours_one": "1 ora",
+      "hours_other": "{{count}} ore"
+    },
+    "categories": {
+      "data_error": "Errore nei dati",
+      "credential_error": "Registrazione o credenziali",
+      "sequence_error": "Numerazione",
+      "schema_error": "Formato del file",
+      "duplicate": "Inviata due volte",
+      "rate_limit": "Troppe richieste",
+      "provider_outage": "Autorità non disponibile",
+      "unknown": "Non classificato"
+    },
+    "policy": {
+      "title": "Politica di fatturazione elettronica",
+      "description": "Quanto attendere tra i tentativi quando l'autorità fiscale non risponde e per quanto tempo si conservano le fatture elettroniche accettate.",
+      "readOnly": "Puoi vedere questa politica ma non modificarla.",
+      "retryTitle": "Nuovi tentativi",
+      "retryHint": "Dopo un invio non riuscito l'attesa raddoppia ogni volta, dalla prima attesa fino alla più lunga.",
+      "base": "Prima attesa (secondi)",
+      "baseHint": "Da 5 a 3600.",
+      "max": "Attesa più lunga (secondi)",
+      "maxHint": "Da 5 a 86400, non meno della prima attesa.",
+      "schedule": "Attese",
+      "retentionTitle": "Conservazione",
+      "years": "Conserva per (anni)",
+      "yearsHint": "Da 1 a 50 anni, salvo diversa indicazione di un paese qui sotto.",
+      "yearsUnit": "anni",
+      "byCountry": "Per paese",
+      "byCountryHint": "Un numero di anni diverso per le fatture di un dato paese.",
+      "noCountries": "Uguale per ogni paese.",
+      "country": "Codice paese",
+      "countryYears": "Anni",
+      "addCountry": "Aggiungi un paese",
+      "removeCountry": "Rimuovi questo paese",
+      "updatedAt": "Ultima modifica {{time}}",
+      "defaults": "Si usa la politica predefinita.",
+      "saved": "Politica salvata.",
+      "errors": {
+        "base": "Inserisci da 5 a 3600 secondi.",
+        "max": "Inserisci da 5 a 86400 secondi.",
+        "maxBelowBase": "L'attesa più lunga non può essere inferiore alla prima.",
+        "years": "Inserisci da 1 a 50 anni.",
+        "country": "Inserisci un codice paese di due lettere, es. JO.",
+        "countryTwice": "Questo paese è già nell'elenco."
+      }
+    },
+    "reasons": {
+      "title": "Motivi di rifiuto",
+      "description": "Cosa significa ogni codice restituito dall'autorità fiscale e cosa fare.",
+      "tabs": {
+        "catalog": "Catalogo",
+        "unmapped": "Non classificato"
+      },
+      "search": "Cerca motivi",
+      "clearSearch": "Cancella ricerca",
+      "country": "Codice paese",
+      "countryShort": "Paese",
+      "category": "Categoria",
+      "allCategories": "Tutte le categorie",
+      "code": "Codice dell'autorità",
+      "codeHint": "Esattamente come lo invia l'autorità fiscale.",
+      "messageAr": "Significato (arabo)",
+      "messageEn": "Significato (inglese)",
+      "actionAr": "Cosa fare (arabo)",
+      "actionEn": "Cosa fare (inglese)",
+      "retryable": "Può essere rinviata",
+      "retryableHint": "La fattura può essere rinviata così com'è (es. l'autorità non era disponibile).",
+      "retryBadge": "Rinviabile",
+      "active": "In uso",
+      "inactive": "Non in uso",
+      "whatToDo": "Cosa fare",
+      "add": "Aggiungi motivo",
+      "addTitle": "Nuovo motivo di rifiuto",
+      "editTitle": "Modifica motivo di rifiuto",
+      "editNamed": "Modifica {{code}}",
+      "sheetHint": "Scrivi il significato e la soluzione con parole semplici per il cassiere e il contabile.",
+      "saved": "Motivo salvato.",
+      "empty": "Nessun motivo corrisponde",
+      "noUnmapped": "Ogni codice è classificato",
+      "noUnmappedHint": "I nuovi codici dell'autorità compaiono qui.",
+      "unclassified": "Non classificato",
+      "documents_one": "1 fattura",
+      "documents_other": "{{count}} fatture",
+      "lastSeen": "visto l'ultima volta {{time}}",
+      "classify": "Classifica",
+      "errors": {
+        "country": "Inserisci un codice paese di due lettere, es. JO.",
+        "code": "Inserisci il codice.",
+        "required": "Compila questo campo."
+      }
+    },
+    "archive": {
+      "title": "Archivio fatture elettroniche",
+      "description": "Le fatture elettroniche accettate vengono archiviate circa un minuto dopo l'accettazione e conservate per il periodo di conservazione.",
+      "neverDeleted": "Nulla nell'archivio viene mai eliminato, nemmeno dopo la fine del periodo di conservazione.",
+      "tabs": {
+        "documents": "Fatture",
+        "exports": "Esportazioni"
+      },
+      "branch": "Filiale",
+      "country": "Codice paese",
+      "acceptedFrom": "Accettate dal",
+      "acceptedTo": "Accettate fino al",
+      "number": "Fattura",
+      "amount": "Totale",
+      "accepted": "Accettata",
+      "keptUntil": "Conservata fino al",
+      "retentionElapsed": "Periodo concluso",
+      "authorityRef": "Rif. autorità",
+      "kinds": {
+        "invoice": "Fattura",
+        "credit_note": "Nota di credito",
+        "debit_note": "Nota di debito"
+      },
+      "empty": "Niente archiviato",
+      "emptyHint": "Le fatture elettroniche accettate compaiono qui poco dopo l'accettazione.",
+      "previous": "Precedente",
+      "next": "Successivo",
+      "runNow": "Archivia ora",
+      "ran": "Archiviazione eseguita.",
+      "export": "Esporta",
+      "exportTitle": "Esporta l'archivio",
+      "exportHint": "Scegli il periodo di accettazione. Ogni esportazione viene registrata.",
+      "download": "Scarica",
+      "downloaded": "Archivio scaricato.",
+      "downloadedCount_one": "Archivio scaricato (1 fattura).",
+      "downloadedCount_other": "Archivio scaricato ({{count}} fatture).",
+      "format": "File",
+      "formats": {
+        "csv": "Indice CSV",
+        "json": "JSON"
+      },
+      "formatHint": {
+        "csv": "Una riga per fattura.",
+        "json": "Record completi; possono includere i file firmati."
+      },
+      "payloads": "Includi i file firmati",
+      "payloadsHint": "Aggiunge l'XML firmato, la risposta dell'autorità e il contenuto del QR.",
+      "limitHint": "Fino a 20.000 fatture per esportazione; dividi un periodo più lungo.",
+      "noExports": "Ancora nessuna esportazione",
+      "exportPeriod": "{{from}} – {{to}}",
+      "exportLine": "Esportazione",
+      "documents_one": "1 fattura",
+      "documents_other": "{{count}} fatture",
+      "errors": {
+        "range": "Scegli entrambe le date.",
+        "order": "La data di inizio deve essere uguale o precedente a quella di fine.",
+        "country": "Inserisci un codice paese di due lettere."
+      }
+    }
   }
 }

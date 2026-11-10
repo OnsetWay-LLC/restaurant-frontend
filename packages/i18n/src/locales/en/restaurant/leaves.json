@@ -47,7 +47,9 @@
       "unpaid_to_salary_deduction": "Unpaid leave → salary",
       "conversion_consumption": "Short leaves turned into days",
       "conversion_to_salary_deduction": "Short leaves → salary",
-      "reversal": "Given back"
+      "reversal": "Given back",
+      "carry_over": "Carried from last year",
+      "carry_over_expiry": "Carried days expired"
     }
   },
   "mine": {
@@ -125,7 +127,9 @@
     "tiersMax": "Up to 10 steps.",
     "timesRange": "Between 1 and 31.",
     "tierDuplicate": "Another step has this number.",
-    "penaltyDaysRequired": "Days to deduct (0.5 – 31)."
+    "penaltyDaysRequired": "Days to deduct (0.5 – 31).",
+    "carryMaxRange": "Above 0 and up to 365 (whole or half days).",
+    "carryExpiryRange": "Between 1 and 24 months."
   },
   "requests": {
     "title": "Leave requests",
@@ -216,7 +220,11 @@
     "bulkNote": "Employees who already have this type for this year keep their balance.",
     "bulkDone_one": "Balance given to {{count}} employee.",
     "bulkDone_other": "Balance given to {{count}} employees.",
-    "bulkNone": "Everyone already had this balance."
+    "bulkNone": "Everyone already had this balance.",
+    "daysProrataHint": "Empty = the type's yearly days (cut for someone hired this year), plus what was carried over.",
+    "prorataNote": "Empty days: someone hired this year gets the part of the year left, rounded to half a day, plus any days carried over from last year.",
+    "prorated": "Empty days will give {{days}} of {{annual}} days",
+    "proratedHint": "Hired on {{date}}: the part of the year left, rounded to half a day — plus any days carried over."
   },
   "adjust": {
     "open": "Change",
@@ -324,5 +332,47 @@
     "evaluated_other": "{{count}} penalties created",
     "evaluatedHint": "{{employees}} employees were late; {{cancelled}} old penalties replaced. They wait for HR approval (penalties & incentives).",
     "review": "Review penalties"
+  },
+  "carryOver": {
+    "open": "Carry-over",
+    "short_one": "Carries over · expires after {{count}} month",
+    "short_other": "Carries over · expires after {{count}} months",
+    "shortCapped_one": "Carries up to {{days}} days · expires after {{count}} month",
+    "shortCapped_other": "Carries up to {{days}} days · expires after {{count}} months",
+    "title": "Carry-over — {{name}}",
+    "description": "What's left of this balance at year end can move to the next year.",
+    "save": "Save",
+    "saved": "Carry-over saved for {{name}}.",
+    "enabled": "Carry over to next year",
+    "enabledHint": "Off by default.",
+    "maxDays": "Most days carried",
+    "maxDaysHint": "Empty = all that's left.",
+    "expiryMonths": "Expires after (months)",
+    "expiryMonthsHint": "From 1 to {{max}}. 3 by default.",
+    "rulesTitle": "How it works",
+    "rules": "Carried days are added to the next year's balance and used first. What isn't used before they expire is taken back."
+  },
+  "rollover": {
+    "open": "Run carry-over",
+    "title": "Run the year-end carry-over",
+    "description": "Moves what's left to the next year for the leave types that carry over, and takes back carried days that expired.",
+    "submit": "Run now",
+    "done": "{{year}}: {{employees}}, {{days}} days carried over.",
+    "employees_one": "{{count}} employee",
+    "employees_other": "{{count}} employees",
+    "expired_one": "{{count}} carried balance expired ({{days}} days).",
+    "expired_other": "{{count}} carried balances expired ({{days}} days).",
+    "year": "Year",
+    "yearHint": "Empty = the current year.",
+    "autoNote": "It also runs by itself every 6 hours."
+  },
+  "carried": {
+    "title": "Carried over into {{year}}",
+    "type": "Leave",
+    "days_one": "{{days}} day",
+    "days_other": "{{days}} days",
+    "used": "Used: {{days}}",
+    "expired": "Expired: {{days}}",
+    "expiresOn": "{{days}} left until {{date}}"
   }
 }

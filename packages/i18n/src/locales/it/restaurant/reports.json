@@ -1,0 +1,109 @@
+{
+  "title": "Report certificati",
+  "description": "Emetti un bilancio con numero di serie, codice di verifica e un QR che chiunque può controllare, e tieni traccia di ogni report emesso.",
+  "common": {
+    "from": "Da",
+    "to": "A",
+    "branch": "Filiale",
+    "allBranches": "Tutte le filiali",
+    "save": "Salva"
+  },
+  "tabs": {
+    "log": "Emesso",
+    "issue": "Emetti un report",
+    "template": "Carta intestata"
+  },
+  "reports": {
+    "keys": {
+      "trial_balance": "Bilancio di verifica",
+      "income_statement": "Conto economico",
+      "balance_sheet": "Stato patrimoniale",
+      "cash_flow": "Flusso di cassa",
+      "equity_changes": "Variazioni del patrimonio netto"
+    }
+  },
+  "stamp": {
+    "issued": "Report certificato",
+    "serial": "Numero di serie",
+    "verifyCode": "Codice di verifica",
+    "verifyUrl": "Verificalo su",
+    "fingerprint": "Impronta del file",
+    "qr": "Codice QR per verificare questo report"
+  },
+  "log": {
+    "report": "Report",
+    "allReports": "Tutti i report",
+    "status": "Stato",
+    "allStatuses": "Qualsiasi stato",
+    "statuses": {
+      "valid": "Valido",
+      "revoked": "Revocato"
+    },
+    "empty": "Ancora nessun report certificato",
+    "emptyHint": "I report che emetti compaiono qui.",
+    "details": "Dettagli",
+    "hide": "Nascondi",
+    "revoke": "Revoca",
+    "revokeTitle": "Revoca il report {{serial}}",
+    "revokeHint": "Chiunque lo verifichi vedrà che è stato revocato. Non si può annullare.",
+    "revokeReason": "Motivo",
+    "revoked": "Report revocato.",
+    "revokedOn": "Revocato il {{date}}",
+    "params": {
+      "from": "Da",
+      "to": "A",
+      "as_of": "Al",
+      "lang": "Lingua",
+      "format": "File"
+    }
+  },
+  "issue": {
+    "report": "Report",
+    "chooseReport": "Scegli un report",
+    "asOf": "Al",
+    "asOfHint": "Lascia vuoto per oggi.",
+    "format": "File",
+    "formats": {
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "language": "Lingua",
+    "languages": {
+      "ar": "Arabo",
+      "en": "Inglese"
+    },
+    "submit": "Emetti e scarica",
+    "issuing": "Emissione…",
+    "done": "Report certificato emesso.",
+    "savedAs": "Salvato come {{name}}",
+    "howTitle": "Come funziona",
+    "howHint": "Il file riporta la carta intestata, la frase di certificazione, il numero di serie, il codice e il link di verifica e un'impronta del suo contenuto. Chiunque può scansionare il QR per verificarlo.",
+    "errors": {
+      "report": "Scegli un report.",
+      "range": "Questo report richiede entrambe le date.",
+      "order": "La data di inizio deve essere uguale o precedente a quella di fine."
+    }
+  },
+  "template": {
+    "setUrlFirst": "Imposta l'indirizzo di verifica prima di emettere report, così il QR apre la pagina giusta.",
+    "readOnly": "Solo il proprietario o il direttore generale può modificare la carta intestata.",
+    "urlHint": "L'indirizzo da aprire per verificare un report, es. https://app.example.com",
+    "saved": "Carta intestata salvata.",
+    "fields": {
+      "org_name": "Nome dell'organizzazione (inglese)",
+      "org_name_ar": "Nome dell'organizzazione (arabo)",
+      "legal_name": "Ragione sociale",
+      "tax_number": "Partita IVA",
+      "address": "Indirizzo",
+      "phone": "Telefono",
+      "header_note": "Nota d'intestazione",
+      "footer_text": "Piè di pagina",
+      "certification_phrase": "Frase di certificazione (inglese)",
+      "certification_phrase_ar": "Frase di certificazione (arabo)",
+      "verify_base_url": "Indirizzo di verifica"
+    },
+    "errors": {
+      "url": "Inserisci un indirizzo web completo che inizi con https://"
+    }
+  }
+}

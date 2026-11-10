@@ -47,7 +47,9 @@
       "unpaid_to_salary_deduction": "Sin sueldo → salario",
       "conversion_consumption": "Salidas breves a días",
       "conversion_to_salary_deduction": "Salidas breves → salario",
-      "reversal": "Devuelto"
+      "reversal": "Devuelto",
+      "carry_over": "Traspasados del año anterior",
+      "carry_over_expiry": "Días traspasados caducados"
     }
   },
   "mine": {
@@ -125,7 +127,9 @@
     "tiersMax": "Hasta 10 niveles.",
     "timesRange": "Entre 1 y 31.",
     "tierDuplicate": "Otro nivel tiene este número.",
-    "penaltyDaysRequired": "Días a descontar (0,5 – 31)."
+    "penaltyDaysRequired": "Días a descontar (0,5 – 31).",
+    "carryMaxRange": "Más de 0 y hasta 365 (días enteros o medios).",
+    "carryExpiryRange": "Entre 1 y 24 meses."
   },
   "requests": {
     "title": "Solicitudes de vacaciones",
@@ -216,7 +220,11 @@
     "bulkNote": "Quien ya tiene este tipo este año conserva su saldo.",
     "bulkDone_one": "Saldo asignado a {{count}} empleado.",
     "bulkDone_other": "Saldo asignado a {{count}} empleados.",
-    "bulkNone": "Todos ya tenían este saldo."
+    "bulkNone": "Todos ya tenían este saldo.",
+    "daysProrataHint": "Vacío = los días anuales del tipo (reducidos si se contrató este año), más lo traspasado.",
+    "prorataNote": "Días vacíos: quien se contrató este año recibe la parte restante del año, redondeada a medio día, más los días traspasados del año anterior.",
+    "prorated": "Los días vacíos darán {{days}} de {{annual}} días",
+    "proratedHint": "Contratado el {{date}}: la parte restante del año, redondeada a medio día — más los días traspasados."
   },
   "adjust": {
     "open": "Cambiar",
@@ -324,5 +332,47 @@
     "evaluated_other": "{{count}} sanciones creadas",
     "evaluatedHint": "{{employees}} empleados llegaron tarde; {{cancelled}} sanciones reemplazadas. Esperan a RR. HH.",
     "review": "Revisar sanciones"
+  },
+  "carryOver": {
+    "open": "Traspaso",
+    "short_one": "Se traspasa · caduca tras {{count}} mes",
+    "short_other": "Se traspasa · caduca tras {{count}} meses",
+    "shortCapped_one": "Traspasa hasta {{days}} días · caduca tras {{count}} mes",
+    "shortCapped_other": "Traspasa hasta {{days}} días · caduca tras {{count}} meses",
+    "title": "Traspaso — {{name}}",
+    "description": "Lo que quede de este saldo al final del año puede pasar al año siguiente.",
+    "save": "Guardar",
+    "saved": "Traspaso guardado para {{name}}.",
+    "enabled": "Traspasar al año siguiente",
+    "enabledHint": "Desactivado por defecto.",
+    "maxDays": "Máximo de días traspasados",
+    "maxDaysHint": "Vacío = todo lo que quede.",
+    "expiryMonths": "Caduca tras (meses)",
+    "expiryMonthsHint": "De 1 a {{max}}. 3 por defecto.",
+    "rulesTitle": "Cómo funciona",
+    "rules": "Los días traspasados se suman al saldo del año siguiente y se usan primero. Lo que no se use antes de que caduquen se retira."
+  },
+  "rollover": {
+    "open": "Ejecutar traspaso",
+    "title": "Ejecutar el traspaso de fin de año",
+    "description": "Pasa lo que queda al año siguiente en los tipos de permiso que se traspasan y retira los días traspasados caducados.",
+    "submit": "Ejecutar ahora",
+    "done": "{{year}}: {{employees}}, {{days}} días traspasados.",
+    "employees_one": "{{count}} empleado",
+    "employees_other": "{{count}} empleados",
+    "expired_one": "{{count}} saldo traspasado caducó ({{days}} días).",
+    "expired_other": "{{count}} saldos traspasados caducaron ({{days}} días).",
+    "year": "Año",
+    "yearHint": "Vacío = el año actual.",
+    "autoNote": "También se ejecuta solo cada 6 horas."
+  },
+  "carried": {
+    "title": "Traspasados a {{year}}",
+    "type": "Permiso",
+    "days_one": "{{days}} día",
+    "days_other": "{{days}} días",
+    "used": "Usados: {{days}}",
+    "expired": "Caducados: {{days}}",
+    "expiresOn": "Quedan {{days}} hasta el {{date}}"
   }
 }
