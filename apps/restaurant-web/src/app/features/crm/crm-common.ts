@@ -23,6 +23,11 @@ import {
   pageOf,
 } from "../pos/pos-logic";
 
+import {
+  readAuditRow,
+  readConsentInfo,
+} from "./crm-logic";
+
 import type {
   CustomerValues,
   DsarStatus,
@@ -73,6 +78,8 @@ export const CRM = {
   privacyManage: "crm.privacy.manage",
   settingsView: "crm.settings.view",
   settingsConfigure: "crm.settings.configure",
+  consentView: "crm.consent.view",
+  auditView: "crm.audit.view",
 } as const;
 
 // ---------- shapes (§3–§14) ----------
@@ -243,6 +250,7 @@ export interface VipHistoryRow {
 export interface Wallet {
   customer_id: string;
   balance: string;
+  currency_decimals?: number;
   funding_by_branch: { branch_id: string; branch_name: string; balance: string }[];
   updated_at: string | null;
 }
@@ -401,6 +409,9 @@ export const usePreferences = (id: string, enabled = true) => useCrmQuery(["pref
 
 export const useAddPreference = () => useCrmMutation(({ id, body }: { id: string; body: Record<string, unknown> }) => crmSend<Preference>("post", `${c(id)}/preferences`, body));
 
+export const useUpdatePreference = () =>
+  useCrmMutation(({ id, prefId, body }: { id: string; prefId: string; body: Record<string, unknown> }) => crmSend<Preference>("patch", `${c(id)}/preferences/${prefId}`, body));
+
 export const useDeletePreference = () => useCrmMutation(({ id, prefId }: { id: string; prefId: string }) => crmSend<void>("delete", `${c(id)}/preferences/${prefId}`));
 
 // ---------- addresses (§5) ----------
@@ -534,3 +545,25 @@ export const useAnonymize = () =>
 export const useCrmSettings = (enabled = true) => useCrmQuery(["settings"], () => crmGet<CrmSettings>("/crm/settings"), enabled);
 
 export const useSaveCrmSettings = () => useCrmMutation((body: Record<string, unknown>) => crmSend<CrmSettings>("put", "/crm/settings", body));
+
+// ---------- consent text for the cashier (X1 §7) ----------
+export const useCrmConsent = (enabled = true) => useCrmQuery(["consent"], async () => readConsentInfo(await crmGet<unknown>("/crm/consent")), enabled);
+
+// ---------- audit log (X1 §8) ----------
+export interface AuditFilters {
+  action?: string;
+  from?: string;
+  to?: string;
+  page: number;
+  limit: number;
+}
+
+async function auditPage(path: string, params: Record<string, unknown> & { page: number; limit: number }) {
+  const data = pageOf<unknown>(await crmGet<unknown>(path, params), params.page, params.limit);
+
+  return { ...data, items: data.items.map(readAuditRow) };
+}
+
+export const useCustomerAudit = (id: string, params: AuditFilters, enabled = true) => useCrmQuery(["audit", id, params], () => auditPage(`${c(id)}/audit`, { ...params }), enabled && Boolean(id));
+
+export const useCrmAudit = (params: AuditFilters & { customer_id?: string }, enabled = true) => useCrmQuery(["audit-all", params], () => auditPage("/crm/audit", { ...params }), enabled);

@@ -238,13 +238,29 @@ export function preferenceBody(values: PreferenceValues) {
 }
 
 /*
+ * Edit (X1 §9, PATCH): only what changed; the
+ * type stays (severity is for allergies only —
+ * CRM_SEVERITY_ONLY_ALLERGY). A cleared note
+ * goes as null.
+ */
+export function preferencePatch(values: PreferenceValues, before: PreferenceValues): Record<string, unknown> {
+  const body: Record<string, unknown> = {};
+
+  if (text(values.value) !== text(before.value)) body.value = text(values.value);
+  if (values.preference_type === "allergy" && values.severity && values.severity !== before.severity) body.severity = values.severity;
+  if (text(values.notes) !== text(before.notes)) body.notes = text(values.notes) || null;
+
+  return body;
+}
+
+/*
  * Same type + value, any letter case = a
  * duplicate (409 CRM_PREFERENCE_DUPLICATE).
  */
-export function isDuplicatePreference(rows: readonly { preference_type: string; value: string }[], values: Pick<PreferenceValues, "preference_type" | "value">): boolean {
+export function isDuplicatePreference(rows: readonly { id?: string; preference_type: string; value: string }[], values: Pick<PreferenceValues, "preference_type" | "value">, exceptId?: string): boolean {
   const value = text(values.value).toLocaleLowerCase();
 
-  return rows.some((row) => row.preference_type === values.preference_type && row.value.trim().toLocaleLowerCase() === value);
+  return rows.some((row) => (!exceptId || row.id !== exceptId) && row.preference_type === values.preference_type && row.value.trim().toLocaleLowerCase() === value);
 }
 
 // ---------- addresses (§5) ----------
@@ -393,13 +409,27 @@ export function visitProblems(values: { branch_id: string; party_size: string; c
 
 // ---------- money (§0, §10) ----------
 const WALLET_AMOUNT = /^\d{1,14}(\.\d{1,4})?$/;
+const ANY_AMOUNT = /^\d{1,14}(\.\d+)?$/;
 
-export function walletAmountProblem(value: string): "errors.required" | "errors.amount" | null {
+/*
+ * The wallet takes as many decimals as the
+ * restaurant's currency (X1 §10: 3 for JOD,
+ * `currency_decimals` on the wallet); more →
+ * 422 CRM_WALLET_AMOUNT_PRECISION.
+ */
+export function walletDecimals(value: unknown): number {
+  const decimals = typeof value === "number" || (typeof value === "string" && value.trim()) ? Number(value) : Number.NaN;
+
+  return Number.isInteger(decimals) && decimals >= 0 && decimals <= 4 ? decimals : 4;
+}
+
+export function walletAmountProblem(value: string, decimals = 4): "errors.required" | "errors.amount" | "errors.precision" | null {
   const raw = toLatinDigits(text(value)).replace(",", ".");
 
   if (!raw) return "errors.required";
+  if (!ANY_AMOUNT.test(raw) || !(Number(raw) > 0)) return "errors.amount";
 
-  return WALLET_AMOUNT.test(raw) && Number(raw) > 0 ? null : "errors.amount";
+  return (raw.split(".")[1] ?? "").length > decimals ? "errors.precision" : null;
 }
 
 export const cleanAmount = (value: string) => toLatinDigits(text(value)).replace(",", ".");
@@ -428,9 +458,9 @@ export interface TopupValues {
   reference: string;
 }
 
-export function topupProblems(values: TopupValues): Partial<Record<keyof TopupValues, string>> {
+export function topupProblems(values: TopupValues, decimals = 4): Partial<Record<keyof TopupValues, string>> {
   const problems: Partial<Record<keyof TopupValues, string>> = {};
-  const amount = walletAmountProblem(values.amount);
+  const amount = walletAmountProblem(values.amount, decimals);
 
   if (amount) problems.amount = amount;
   if (!values.branch_id) problems.branch_id = "errors.branch";
@@ -461,9 +491,9 @@ export interface AdjustValues {
  * Taking money out can't go past the balance,
  * nor past what that branch funded (§10).
  */
-export function adjustProblems(values: AdjustValues, balance: string, branchShare: string | null): Partial<Record<keyof AdjustValues, string>> {
+export function adjustProblems(values: AdjustValues, balance: string, branchShare: string | null, decimals = 4): Partial<Record<keyof AdjustValues, string>> {
   const problems: Partial<Record<keyof AdjustValues, string>> = {};
-  const amount = walletAmountProblem(values.amount);
+  const amount = walletAmountProblem(values.amount, decimals);
 
   if (amount) problems.amount = amount;
   else if (values.direction === "out") {
@@ -968,3 +998,87 @@ export function localToIso(value: string): string | undefined {
 
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 }
+
+// ---------- consent text for the cashier (X1 §7) ----------
+/*
+ * GET /crm/consent — the reply isn't spelled
+ * out: read it like the settings' consent
+ * fields, or a plain { text, version }.
+ */
+export function readConsentInfo(data: unknown): { text: string | null; version: string | null } {
+  const box = (data && typeof data === "object" ? data : {}) as Record<string, unknown>;
+  const pick = (...keys: string[]) => {
+    for (const key of keys) {
+      const value = box[key];
+
+      if ((typeof value === "string" && value.trim()) || typeof value === "number") return String(value).trim();
+    }
+
+    return null;
+  };
+
+  return { text: pick("consent_text", "text", "body"), version: pick("consent_version", "version") };
+}
+
+// ---------- audit log (X1 §8) ----------
+export interface AuditEntry {
+  id: string;
+  action: string;
+  actor: string | null;
+  at: string | null;
+  customerId: string | null;
+  customerName: string | null;
+  fields: string[];
+}
+
+const SKIPPED_FIELDS = new Set(["id", "tenant_id", "customer_id", "created_at", "updated_at", "updated_by", "created_by"]);
+
+function keysOf(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value.map((row) => (row && typeof row === "object" ? String((row as Record<string, unknown>).field ?? (row as Record<string, unknown>).name ?? "") : String(row ?? ""))).filter(Boolean);
+  }
+
+  return value && typeof value === "object" ? Object.keys(value) : [];
+}
+
+/*
+ * One audit row, whatever the field names (the
+ * shape isn't spelled out): who, when, what and
+ * which fields changed — never the raw values.
+ */
+export function readAuditRow(row: unknown, index: number): AuditEntry {
+  const box = (row && typeof row === "object" ? row : {}) as Record<string, unknown>;
+  const str = (...keys: string[]) => {
+    for (const key of keys) {
+      const value = box[key];
+
+      if (typeof value === "string" && value.trim()) return value.trim();
+    }
+
+    return null;
+  };
+  const actor = box.actor && typeof box.actor === "object" ? (box.actor as Record<string, unknown>) : null;
+  const fields = [...keysOf(box.changes ?? box.diff ?? box.changed_fields), ...keysOf(box.after ?? box.new_values), ...keysOf(box.before ?? box.old_values)];
+
+  return {
+    id: str("id") ?? `row-${index}`,
+    action: str("action", "event", "operation", "type") ?? "",
+    actor: str("actor_name", "user_name", "performed_by_name", "created_by_name") ?? (typeof actor?.name === "string" ? actor.name : null),
+    at: str("created_at", "at", "occurred_at", "performed_at"),
+    customerId: str("customer_id", "entity_id"),
+    customerName: str("customer_name"),
+    fields: [...new Set(fields)].filter((field) => !SKIPPED_FIELDS.has(field)),
+  };
+}
+
+/*
+ * "customer.phone_changed" → "Customer phone changed"
+ * (the fallback label when no text exists).
+ */
+export function humanizeCode(code: string): string {
+  const words = code.replace(/[._:-]+/g, " ").trim();
+
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : "";
+}
+
+export const auditKey = (code: string) => code.replace(/[^a-zA-Z0-9]+/g, "_");

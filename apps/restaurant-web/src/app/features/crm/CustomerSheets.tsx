@@ -44,6 +44,7 @@ import {
   CRM,
   customerValues,
   useCreateCustomer,
+  useCrmConsent,
   useCrmSettings,
   useCustomerLookup,
   useMergeCustomer,
@@ -140,7 +141,11 @@ export function NewCustomerSheet({
   const navigate = useNavigate();
   const showError = useCrmErrorToast();
   const canSettings = useCan(CRM.settingsView);
+  const canConsent = useCan(CRM.consentView);
   const settings = useCrmSettings(canSettings);
+
+  // The cashier reads the text from the light endpoint (X1 §7).
+  const light = useCrmConsent(!canSettings && canConsent);
   const create = useCreateCustomer();
   const [values, setValues] = useState<CustomerValues>(EMPTY_CUSTOMER);
   const [consent, setConsent] = useState(false);
@@ -148,7 +153,9 @@ export function NewCustomerSheet({
   const problems = customerProblems(values, todayIso());
   const phone = useDebouncedValue(phoneProblem(values.phone) ? "" : normalizePhone(values.phone), 400);
   const existing = useCustomerLookup(phone);
-  const consentText = settings.data?.consent_text?.trim();
+  const consentText = canSettings ? settings.data?.consent_text?.trim() : light.data?.text;
+  const consentVersion = canSettings ? settings.data?.consent_version : light.data?.version;
+  const canReadConsent = canSettings || canConsent;
 
   return (
     <FormSheet
@@ -166,7 +173,7 @@ export function NewCustomerSheet({
         if (Object.keys(problems).length || !consent) return;
 
         try {
-          const row = await create.mutateAsync(createCustomerBody(values, { version: settings.data?.consent_version, source: "staff" }));
+          const row = await create.mutateAsync(createCustomerBody(values, { version: consentVersion, source: "staff" }));
 
           toast.success(t("customers.created"));
           onClose();
@@ -191,13 +198,12 @@ export function NewCustomerSheet({
       <section className="space-y-3 rounded-card border border-border p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="type-label text-fg">{t("consent.title")}</h3>
-          {consentText && settings.data?.consent_version ? <Badge variant="neutral">{t("consent.version", { version: settings.data.consent_version })}</Badge> : null}
-          {!canSettings && <Badge variant="neutral">{t("common.notConnected")}</Badge>}
+          {consentText && consentVersion ? <Badge variant="neutral">{t("consent.version", { version: consentVersion })}</Badge> : null}
         </div>
         {consentText ? (
           <p className="max-h-40 overflow-y-auto whitespace-pre-line rounded-control bg-surface-muted p-3 type-body-sm text-fg">{consentText}</p>
         ) : (
-          <p className="type-caption text-fg-secondary">{t(canSettings ? "consent.noText" : "consent.notConnected")}</p>
+          <p className="type-caption text-fg-secondary">{t(canSettings ? "consent.noText" : canReadConsent ? "consent.noTextCashier" : "consent.noPermission")}</p>
         )}
         <label className="flex items-start gap-3 type-body-sm text-fg">
           <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} aria-invalid={tried && !consent} />

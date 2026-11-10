@@ -59,6 +59,10 @@ import {
 } from "../menu/menu-ui";
 
 import {
+  AddressGeoTag,
+} from "../delivery/maps/AddressGeoTag";
+
+import {
   BranchSelect,
   Fact,
 } from "../pos/pos-ui";
@@ -75,6 +79,7 @@ import {
   useDeleteOccasion,
   useDeletePreference,
   useNotes,
+  useUpdatePreference,
   useOccasions,
   usePreferences,
   useSaveAddress,
@@ -83,6 +88,7 @@ import {
   type Address,
   type Customer,
   type Note,
+  type Preference,
 } from "./crm-common";
 
 import {
@@ -101,6 +107,7 @@ import {
   occasionProblems,
   OCCASION_TYPES,
   preferenceBody,
+  preferencePatch,
   preferenceProblems,
   PREFERENCE_TYPES,
   SEVERITIES,
@@ -189,37 +196,48 @@ export function ProfileTab({
 
 /*
  * ------------------------------------------
- * Preferences and allergies (§4). No edit (gap
- * 4): delete, then add again.
+ * Preferences and allergies (§4). Edit = PATCH
+ * (X1 §9); the type itself stays.
  * ------------------------------------------
  */
+function preferenceValuesOf(row: Preference): PreferenceValues {
+  return { preference_type: row.preference_type, value: row.value ?? "", severity: row.severity ?? "", notes: row.notes ?? "" };
+}
+
 function PreferenceSheet({
   customer,
   existing,
+  editing,
   onClose,
 }: {
   customer: Customer;
-  existing: { preference_type: string; value: string }[];
+  existing: { id?: string; preference_type: string; value: string }[];
+  editing?: Preference | null;
   onClose: () => void;
 }) {
   const { t } = useTranslation("restaurant/crm");
   const showError = useCrmErrorToast();
   const add = useAddPreference();
-  const [values, setValues] = useState<PreferenceValues>({ preference_type: "allergy", value: "", severity: "", notes: "" });
+  const update = useUpdatePreference();
+  const before = editing ? preferenceValuesOf(editing) : null;
+  const [values, setValues] = useState<PreferenceValues>(before ?? { preference_type: "allergy", value: "", severity: "", notes: "" });
   const [tried, setTried] = useState(false);
   const problems = preferenceProblems(values);
-  const duplicate = isDuplicatePreference(existing, values);
+  const duplicate = isDuplicatePreference(existing, values, editing?.id);
+  const patch = before ? preferencePatch(values, before) : null;
+  const dirty = patch ? Object.keys(patch).length > 0 : Boolean(values.value || values.notes);
   const shown = (key: keyof PreferenceValues) => (tried && problems[key] ? t(problems[key] ?? "") : undefined);
 
   return (
     <FormSheet
       open
       onOpenChange={onClose}
-      title={t("preferences.addTitle")}
+      title={t(editing ? "preferences.editTitle" : "preferences.addTitle")}
       description={t("preferences.addHint")}
-      submitLabel={t("common.add")}
-      isSubmitting={add.isPending}
-      isDirty={Boolean(values.value || values.notes)}
+      submitLabel={t(editing ? "common.save" : "common.add")}
+      submitDisabled={Boolean(editing) && !dirty}
+      isSubmitting={add.isPending || update.isPending}
+      isDirty={dirty}
       size="md"
       onSubmit={async () => {
         setTried(true);
@@ -227,16 +245,23 @@ function PreferenceSheet({
         if (Object.keys(problems).length || duplicate) return;
 
         try {
-          await add.mutateAsync({ id: customer.id, body: preferenceBody(values) });
-          toast.success(t("preferences.added"));
+          if (editing && patch) {
+            await update.mutateAsync({ id: customer.id, prefId: editing.id, body: patch });
+            toast.success(t("preferences.saved"));
+          } else {
+            await add.mutateAsync({ id: customer.id, body: preferenceBody(values) });
+            toast.success(t("preferences.added"));
+          }
+
           onClose();
         } catch (error) {
           showError(error);
         }
       }}
     >
-      <FormField id="crm-pref-type" label={t("preferences.type")}>
+      <FormField id="crm-pref-type" label={t("preferences.type")} description={editing ? t("preferences.typeLocked") : undefined}>
         <SegmentedControl
+          disabled={Boolean(editing)}
           aria-label={t("preferences.type")}
           dir={i18n.dir()}
           value={values.preference_type}
@@ -277,6 +302,7 @@ export function PreferencesTab({
   const query = usePreferences(customer.id);
   const remove = useDeletePreference();
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<Preference | null>(null);
   const [deleting, setDeleting] = useState<{ id: string; value: string } | null>(null);
   const rows = query.data ?? [];
 
@@ -285,7 +311,7 @@ export function PreferencesTab({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="type-caption text-fg-secondary">{t("preferences.hint")}</p>
+        <p className="type-caption text-fg-secondary">{t("preferences.hintEdit")}</p>
         {canManage && (
           <Button onClick={() => setAdding(true)}>
             <Plus aria-hidden="true" className="size-4" />
@@ -312,9 +338,14 @@ export function PreferencesTab({
                       {row.notes && <p className="type-caption text-fg-secondary">{row.notes}</p>}
                     </div>
                     {canManage && (
-                      <Button size="sm" variant="ghost" onClick={() => setDeleting({ id: row.id, value: row.value })}>
-                        {t("common.delete")}
-                      </Button>
+                      <div className="flex shrink-0 gap-1">
+                        <Button size="sm" variant="ghost" onClick={() => setEditing(row)}>
+                          {t("common.edit")}
+                        </Button>
+                        <Button size="sm" variant="ghost" onClick={() => setDeleting({ id: row.id, value: row.value })}>
+                          {t("common.delete")}
+                        </Button>
+                      </div>
                     )}
                   </li>
                 ))}
@@ -325,6 +356,7 @@ export function PreferencesTab({
       })}
 
       {adding && <PreferenceSheet customer={customer} existing={rows} onClose={() => setAdding(false)} />}
+      {editing && <PreferenceSheet key={editing.id} customer={customer} existing={rows} editing={editing} onClose={() => setEditing(null)} />}
       {deleting && (
         <ConfirmDialog
           open
@@ -486,6 +518,7 @@ export function AddressesTab({
                   <p className="type-body-sm text-fg"><bdi>{[row.line1, row.line2].filter(Boolean).join("، ")}</bdi></p>
                   <p className="type-caption text-fg-secondary"><bdi>{[row.building, row.area, row.city].filter(Boolean).join("، ")}</bdi></p>
                   {row.notes && <p className="type-caption text-fg-secondary">{row.notes}</p>}
+                  <AddressGeoTag addressId={row.id} latitude={row.latitude} longitude={row.longitude} />
                 </div>
               </div>
               {canManage && (

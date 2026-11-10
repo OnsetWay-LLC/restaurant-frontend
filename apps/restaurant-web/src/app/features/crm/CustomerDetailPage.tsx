@@ -4,10 +4,13 @@ import {
 
 import {
   CalendarHeart,
+  Coins,
   Crown,
   Footprints,
   HeartPulse,
+  History,
   MapPin,
+  Megaphone,
   NotebookPen,
   Pencil,
   UserRound,
@@ -78,6 +81,26 @@ import {
   WalletTab,
 } from "./CustomerMoneyTabs";
 
+import {
+  CustomerAuditTab,
+} from "./CustomerAudit";
+
+import {
+  LOY,
+} from "../loyalty/loyalty-common";
+
+import {
+  CustomerLoyaltyTab,
+} from "../loyalty/CustomerLoyaltyTab";
+
+import {
+  MKT,
+} from "../marketing/marketing-common";
+
+import {
+  ConsentPanel,
+} from "../marketing/ConsentPanel";
+
 type Sheet = "edit" | "phone" | "blacklist" | "merge" | null;
 
 /*
@@ -107,6 +130,9 @@ export function CustomerDetailPage() {
   const canVisits = useCan(CRM.visitView);
   const canVip = useCan(CRM.vipView);
   const canWallet = useCan(CRM.walletView);
+  const canLoyalty = useCan(LOY.view);
+  const canMarketing = useCan(MKT.consentView);
+  const canAudit = useCan(CRM.auditView);
   const locked = Boolean(customer?.anonymized_at || customer?.merged_into);
   const severe = (customer?.allergies ?? []).filter((row) => row.severity === "severe" || row.severity === "life_threatening");
 
@@ -189,6 +215,9 @@ export function CustomerDetailPage() {
           { value: "visits", label: t("tabs.visits"), icon: <Footprints />, hidden: !canVisits, content: customer ? <VisitsTab customer={customer} locked={locked} /> : null },
           { value: "vip", label: t("tabs.vip"), icon: <Crown />, hidden: !canVip, content: customer ? <VipTab customer={customer} locked={locked} /> : null },
           { value: "wallet", label: t("tabs.wallet"), icon: <Wallet />, hidden: !canWallet, content: customer ? <WalletTab customer={customer} locked={locked} /> : null },
+          { value: "loyalty", label: t("tabs.loyalty"), icon: <Coins />, hidden: !canLoyalty, content: customer ? <CustomerLoyaltyTab customerId={customer.id} locked={locked} /> : null },
+          { value: "marketing", label: t("tabs.marketing"), icon: <Megaphone />, hidden: !canMarketing, content: customer ? <ConsentPanel customerId={customer.id} locked={locked} /> : null },
+          { value: "audit", label: t("tabs.audit"), icon: <History />, hidden: !canAudit, content: customer ? <CustomerAuditTab customer={customer} /> : null },
         ]}
       />
 

@@ -65,6 +65,9 @@ export const CRM_ERROR_CODES = new Set([
   "CRM_DSAR_STATE",
   "CRM_ERASE_BLOCKED",
   "CRM_HEALTH_THRESHOLDS_INVALID",
+  // X1 §9–10
+  "CRM_WALLET_AMOUNT_PRECISION",
+  "CRM_SEVERITY_ONLY_ALLERGY",
 ]);
 
 export function crmErrorCode(error: unknown): string | null {

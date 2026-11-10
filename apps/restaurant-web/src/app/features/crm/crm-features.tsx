@@ -2,6 +2,7 @@ import {
   CalendarHeart,
   Crown,
   EyeOff,
+  History,
   Layers,
   ShieldCheck,
   SlidersHorizontal,
@@ -16,6 +17,10 @@ import type {
 import {
   CRM,
 } from "./crm-common";
+
+import {
+  CrmAuditPage,
+} from "./CustomerAudit";
 
 import {
   CrmSettingsPage,
@@ -159,6 +164,16 @@ export const CRM_FEATURES: readonly FeatureDefinition[] = [
     icon: EyeOff,
     permission: CRM.privacyManage,
     element: <RetentionPage />,
+  },
+  {
+    key: "crm-audit",
+    section: "crm",
+    path: "crm/audit",
+    labelKey: "navigation.crmAudit",
+    descriptionKey: "features.crmAudit",
+    icon: History,
+    permission: CRM.auditView,
+    element: <CrmAuditPage />,
   },
   {
     key: "crm-settings",

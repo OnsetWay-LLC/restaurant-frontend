@@ -105,6 +105,7 @@ import {
   lengthProblem,
   topupBody,
   topupProblems,
+  walletDecimals,
   TOPUP_METHODS,
   txDirection,
   type AdjustValues,
@@ -302,12 +303,13 @@ function TopupSheet({
   const showError = useCrmErrorToast();
   const { selectedBranchId } = useBranchContext();
   const topup = useTopup();
+  const decimals = walletDecimals(useWallet(customer.id).data?.currency_decimals);
   const keyed = useKeyedSubmit();
   const [values, setValues] = useState<TopupValues>({ amount: "", method: "cash", branch_id: selectedBranchId && selectedBranchId !== ALL_BRANCHES ? selectedBranchId : "", terminal_id: "", reference: "" });
   const [tried, setTried] = useState(false);
   const terminals = useTerminals({ branch_id: values.branch_id || undefined, status: "active", limit: 100 });
-  const problems = topupProblems(values);
-  const shown = (key: keyof TopupValues) => (tried && problems[key] ? t(problems[key] ?? "") : undefined);
+  const problems = topupProblems(values, decimals);
+  const shown = (key: keyof TopupValues, options?: Record<string, unknown>) => (tried && problems[key] ? t(problems[key] ?? "", options) : undefined);
   const terminalRows = values.branch_id ? (terminals.data?.items ?? []).filter((row) => row.branch_id === values.branch_id && row.status === "active") : [];
 
   return (
@@ -336,7 +338,7 @@ function TopupSheet({
         }
       }}
     >
-      <FormField id="crm-topup-amount" label={t("wallet.amount")} required error={shown("amount")}>
+      <FormField id="crm-topup-amount" label={t("wallet.amount")} description={t("wallet.decimalsHint", { count: decimals })} required error={shown("amount", { count: decimals })}>
         <Input id="crm-topup-amount" inputMode="decimal" dir="ltr" value={values.amount} onChange={(event) => setValues({ ...values, amount: event.target.value })} />
       </FormField>
       <FormField id="crm-topup-method" label={t("wallet.method")}>
@@ -391,8 +393,9 @@ function AdjustSheet({
   const [values, setValues] = useState<AdjustValues>({ amount: "", direction: "in", branch_id: "", reason: "" });
   const [tried, setTried] = useState(false);
   const share = wallet.funding_by_branch.find((row) => row.branch_id === values.branch_id)?.balance ?? null;
-  const problems = adjustProblems(values, wallet.balance, share);
-  const shown = (key: keyof AdjustValues) => (tried && problems[key] ? t(problems[key] ?? "") : undefined);
+  const decimals = walletDecimals(wallet.currency_decimals);
+  const problems = adjustProblems(values, wallet.balance, share, decimals);
+  const shown = (key: keyof AdjustValues, options?: Record<string, unknown>) => (tried && problems[key] ? t(problems[key] ?? "", options) : undefined);
 
   return (
     <FormSheet
@@ -435,7 +438,7 @@ function AdjustSheet({
       {values.direction === "out" && values.branch_id && (
         <p className="type-caption text-fg-secondary">{t("wallet.branchShare", { branch: branchName(values.branch_id), amount: format(share ?? "0") })}</p>
       )}
-      <FormField id="crm-adjust-amount" label={t("wallet.amount")} required error={shown("amount")}>
+      <FormField id="crm-adjust-amount" label={t("wallet.amount")} description={t("wallet.decimalsHint", { count: decimals })} required error={shown("amount", { count: decimals })}>
         <Input id="crm-adjust-amount" inputMode="decimal" dir="ltr" value={values.amount} onChange={(event) => setValues({ ...values, amount: event.target.value })} />
       </FormField>
       <FormField id="crm-adjust-reason" label={t("wallet.reason")} required error={shown("reason")}>

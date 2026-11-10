@@ -8,6 +8,12 @@ import {
   addressBody,
   addressProblems,
   adjustProblems,
+  auditKey,
+  humanizeCode,
+  preferencePatch,
+  readAuditRow,
+  readConsentInfo,
+  walletDecimals,
   createCustomerBody,
   customerProblems,
   dsarActions,
@@ -158,7 +164,10 @@ describe("wallet", () => {
   it("accepts up to 4 decimals above zero", () => {
     expect(walletAmountProblem("")).toBe("errors.required");
     expect(walletAmountProblem("0")).toBe("errors.amount");
-    expect(walletAmountProblem("1.12345")).toBe("errors.amount");
+    expect(walletAmountProblem("1.12345")).toBe("errors.precision");
+    expect(walletAmountProblem("1.1234", 3)).toBe("errors.precision");
+    expect(walletAmountProblem("1.123", 3)).toBeNull();
+    expect(walletAmountProblem("abc", 3)).toBe("errors.amount");
     expect(walletAmountProblem("12.5")).toBeNull();
     expect(walletAmountProblem("١٠")).toBeNull();
   });
@@ -311,4 +320,44 @@ describe("settings", () => {
 it("toggles selected ids", () => {
   expect(toggleId(["a"], "b")).toEqual(["a", "b"]);
   expect(toggleId(["a", "b"], "a")).toEqual(["b"]);
+});
+
+describe("X1 CRM additions", () => {
+  it("reads the cashier's consent text", () => {
+    expect(readConsentInfo({ consent_text: " Hi ", consent_version: "v2" })).toEqual({ text: "Hi", version: "v2" });
+    expect(readConsentInfo({ text: "T", version: 3 })).toEqual({ text: "T", version: "3" });
+    expect(readConsentInfo(null)).toEqual({ text: null, version: null });
+  });
+
+  it("reads an audit row without values", () => {
+    const row = readAuditRow({ id: "a1", action: "customer.update", actor_name: "Sara", created_at: "2026-11-10T10:00:00Z", changes: { name: ["a", "b"], updated_at: 1 }, after: { email: "x" } }, 0);
+
+    expect(row).toMatchObject({ id: "a1", action: "customer.update", actor: "Sara", fields: ["name", "email"] });
+    expect(readAuditRow({ event: "x", actor: { name: "Ali" }, changed_fields: [{ field: "phone" }] }, 4)).toMatchObject({ id: "row-4", action: "x", actor: "Ali", fields: ["phone"] });
+    expect(humanizeCode("customer.phone_changed")).toBe("Customer phone changed");
+    expect(auditKey("customer.update")).toBe("customer_update");
+  });
+
+  it("patches only what changed on a preference", () => {
+    const before = { preference_type: "allergy" as const, value: "Nuts", severity: "mild" as const, notes: "x" };
+
+    expect(preferencePatch(before, before)).toEqual({});
+    expect(preferencePatch({ ...before, value: " Peanuts ", severity: "severe", notes: "" }, before)).toEqual({ value: "Peanuts", severity: "severe", notes: null });
+    expect(preferencePatch({ ...before, preference_type: "dietary", severity: "severe" }, { ...before, preference_type: "dietary" })).toEqual({});
+  });
+
+  it("ignores the edited row when checking duplicates", () => {
+    const rows = [{ id: "1", preference_type: "allergy", value: "Nuts" }];
+
+    expect(isDuplicatePreference(rows, { preference_type: "allergy", value: "nuts" })).toBe(true);
+    expect(isDuplicatePreference(rows, { preference_type: "allergy", value: "nuts" }, "1")).toBe(false);
+  });
+
+  it("follows the currency's decimals in the wallet", () => {
+    expect(walletDecimals(3)).toBe(3);
+    expect(walletDecimals(null)).toBe(4);
+    expect(walletDecimals("2")).toBe(2);
+    expect(topupProblems({ amount: "1.2345", method: "card", branch_id: "b", terminal_id: "", reference: "" }, 3).amount).toBe("errors.precision");
+    expect(adjustProblems({ amount: "1.25", direction: "in", branch_id: "b", reason: "fixing it" }, "10", "10", 2).amount).toBeUndefined();
+  });
 });
