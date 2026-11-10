@@ -128,5 +128,216 @@
       "high": "alta",
       "critical": "crítica"
     }
+  },
+  "kds": {
+    "close": "Cerrar",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "target": "Objetivo",
+    "reason": "Motivo",
+    "note": "Nota",
+    "printer": "Impresora",
+    "stationPrinter": "La impresora de la estación",
+    "reprinted": "Enviado de nuevo a la impresora",
+    "priorityHint": "Las comandas urgentes suben al principio de todas las pantallas.",
+    "noOtherStation": "No hay otra estación en esta sucursal.",
+    "noCourses": "Este pedido no tiene tiempos.",
+    "noEvents": "Todavía no ha pasado nada en esta comanda.",
+    "fire": "Lanzar ya",
+    "hold": "Retener",
+    "fired": "El tiempo se envió a la cocina",
+    "firedEarly": "El tiempo se envió antes de que terminara el anterior",
+    "voidHint": "El plato se está cocinando. Un supervisor confirma la cancelación.",
+    "posActionRequired": "Cancelado. Caja debe actualizar la cuenta.",
+    "rushOn": "Hora punta en {{stations}}",
+    "rushHint": "Demasiadas comandas a la vez: la pantalla muestra solo lo importante.",
+    "heldItems_one": "{{count}} plato espera al siguiente tiempo",
+    "heldItems_other": "{{count}} platos esperan al siguiente tiempo",
+    "recalled_one": "Recuperado una vez",
+    "recalled_other": "Recuperado {{count}} veces",
+    "priority": {
+      "0": "Normal",
+      "1": "Alta",
+      "2": "Urgente"
+    },
+    "views": {
+      "overview": "Estaciones",
+      "printing": "Impresión",
+      "settings": "Ajustes"
+    },
+    "actions": {
+      "priority": "Prioridad",
+      "courses": "Tiempos",
+      "move": "Pasar a otra estación",
+      "reprint": "Imprimir otra vez",
+      "history": "Historial de la comanda",
+      "more": "Más sobre {{name}}"
+    },
+    "itemStatus": {
+      "queued": "En espera",
+      "cooking": "Cocinando",
+      "ready": "Listo",
+      "bumped": "Servido",
+      "void_requested": "Cancelación pedida",
+      "voided": "Cancelado"
+    },
+    "itemActions": {
+      "start": "Empezar",
+      "ready": "Listo",
+      "bump": "Hecho",
+      "recall": "Recuperar",
+      "void-request": "Pedir cancelar",
+      "void-confirm": "Confirmar cancelación",
+      "void-reject": "Mantener"
+    },
+    "sheets": {
+      "priority": "Prioridad del pedido {{number}}",
+      "move": "Mover el pedido {{number}}",
+      "reprint": "Imprimir otra vez el pedido {{number}}",
+      "courses": "Tiempos del pedido {{number}}",
+      "history": "Historial del pedido {{number}}",
+      "void": "Cancelar {{name}}",
+      "item-more": "Avisar de un problema con {{name}}"
+    },
+    "courseStatus": {
+      "held": "Retenido",
+      "fired": "Enviado",
+      "in_progress": "Cocinando",
+      "completed": "Hecho",
+      "bumped": "Hecho"
+    },
+    "events": {
+      "start": "Empezado",
+      "ready": "Listo",
+      "bump": "Hecho",
+      "recall": "Recuperado",
+      "void_request": "Cancelación pedida",
+      "void_confirm": "Cancelación confirmada",
+      "void_reject": "Cancelación rechazada",
+      "priority": "Prioridad cambiada",
+      "move": "Pasado a otra estación",
+      "reprint": "Impreso otra vez",
+      "other": "Actualizado"
+    },
+    "report86": {
+      "tab": "Agotado",
+      "hint": "El plato deja de venderse hasta que vuelva.",
+      "submit": "Avisar de agotado",
+      "done": "Avisado como agotado",
+      "already": "Ya avisado como agotado",
+      "reasons": {
+        "out_of_stock": "Sin existencias",
+        "ingredient_missing": "Falta un ingrediente",
+        "equipment_failure": "Avería de un equipo",
+        "quality_issue": "Problema de calidad",
+        "other": "Otro"
+      }
+    },
+    "waste": {
+      "tab": "Merma",
+      "hint": "Anota la comida tirada. Control de calidad la revisa.",
+      "submit": "Anotar merma",
+      "done": "Merma anotada para revisión",
+      "qty": "Cantidad",
+      "qtyHint": "Déjalo vacío para todo el plato.",
+      "qtyBad": "Escribe una cantidad mayor que cero y no superior a la del plato.",
+      "reasons": {
+        "spoiled": "Estropeado",
+        "burnt": "Quemado",
+        "dropped": "Se cayó",
+        "wrong_prep": "Mal preparado",
+        "customer_return": "Devuelto por el cliente",
+        "other": "Otro"
+      }
+    },
+    "overview": {
+      "title": "Carga de las estaciones",
+      "empty": "Aún no hay estaciones en esta sucursal",
+      "rush": "Hora punta",
+      "load": "Carga",
+      "rushOn": "Iniciar hora punta",
+      "rushOff": "Terminar hora punta",
+      "suggestions": "Sugerencias para repartir el trabajo",
+      "active_one": "{{count}} comanda",
+      "active_other": "{{count}} comandas",
+      "overdue_one": "{{count}} con retraso",
+      "overdue_other": "{{count}} con retraso",
+      "suggestMove_one": "Pasar {{count}} comanda de {{from}} a {{to}}",
+      "suggestMove_other": "Pasar {{count}} comandas de {{from}} a {{to}}"
+    },
+    "printing": {
+      "noAccess": "No tienes acceso a la impresión de cocina.",
+      "jobs": "Trabajos de impresión",
+      "job": "Trabajo de impresión",
+      "noJobs": "No hay trabajos de impresión",
+      "process": "Imprimir ahora los trabajos en espera",
+      "processed": "Trabajos en espera enviados a las impresoras",
+      "reprint": "Reimprimir",
+      "attempts_one": "{{count}} intento",
+      "attempts_other": "{{count}} intentos",
+      "status": {
+        "all": "Todos",
+        "queued": "En espera",
+        "printed": "Impreso",
+        "failed": "Fallido",
+        "rerouted": "Enviado a la de reserva"
+      },
+      "printers": "Impresoras de cocina",
+      "add": "Añadir impresora",
+      "edit": "Editar {{name}}",
+      "noPrinters": "Aún no hay impresoras de cocina",
+      "noPrintersHint": "Sin impresora, las comandas solo se ven en pantalla.",
+      "mock": "Impresora de prueba (solo escribe en el registro)",
+      "network": "Impresora de red",
+      "inactive": "Apagada",
+      "test": "Probar",
+      "tested": "Página de prueba enviada",
+      "name": "Nombre",
+      "nameBad": "Escribe al menos 2 caracteres.",
+      "address": "Dirección",
+      "addressHint": "La dirección de red de la impresora, si la tiene.",
+      "active": "En uso"
+    },
+    "settings": {
+      "readOnly": "Puedes ver estos ajustes, pero no cambiarlos.",
+      "branch": "Valores predeterminados de la sucursal",
+      "stations": "Estaciones",
+      "noStations": "Aún no hay estaciones en esta sucursal",
+      "editStation": "Ajustes de {{name}}",
+      "stationHint": "Deja un campo vacío para usar el valor de la sucursal.",
+      "default": "Predeterminado",
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minutos",
+      "printer": "Impresora",
+      "fallbackPrinter": "Impresora de reserva",
+      "fallbackHint": "Se usa tras 3 intentos fallidos con la impresora principal.",
+      "samePrinter": "Elige otra impresora de reserva.",
+      "noPrinter": "Ninguna",
+      "fields": {
+        "target": "Tiempo objetivo",
+        "default_target_prep_seconds": "Tiempo objetivo (minutos)",
+        "warn_pct": "Ámbar a partir de (% del objetivo)",
+        "critical_pct": "Rojo a partir de (% del objetivo)",
+        "rush_threshold": "Hora punta desde (comandas abiertas)",
+        "rush_exit_pct": "Fin de hora punta por debajo de (% del nivel de hora punta)",
+        "recall_window_seconds": "Recuperar permitido durante (segundos)",
+        "auto_fire_delay_seconds": "Siguiente tiempo tras (segundos)",
+        "course_auto_hold": "Retener los tiempos siguientes"
+      },
+      "hints": {
+        "default_target_prep_seconds": "Lo que debería tardar una comanda.",
+        "warn_pct": "El temporizador se pone ámbar.",
+        "critical_pct": "El temporizador se pone rojo.",
+        "rush_threshold": "Una estación entra en hora punta con tantas comandas.",
+        "rush_exit_pct": "La hora punta termina cuando las comandas bajan de esta proporción.",
+        "recall_window_seconds": "Pasado este tiempo, solo el jefe de cocina puede recuperar un plato.",
+        "auto_fire_delay_seconds": "Espera después de terminar el tiempo anterior.",
+        "course_auto_hold": "Solo se envía el primer tiempo; los demás esperan."
+      },
+      "problems": {
+        "range": "Escribe un número entero dentro del rango permitido.",
+        "order": "El rojo debe ser mayor que el ámbar."
+      }
+    }
   }
 }

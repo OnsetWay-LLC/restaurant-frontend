@@ -105,5 +105,403 @@
     "errors": {
       "url": "Geben Sie eine vollständige Webadresse ein, die mit https:// beginnt"
     }
+  },
+  "centre": {
+    "title": "Berichtszentrale",
+    "description": "Alle Berichte, die Sie ausführen dürfen, gruppiert. Öffnen Sie einen Bericht, um Filter zu setzen, ihn am Bildschirm anzusehen oder herunterzuladen.",
+    "search": "Berichte suchen",
+    "group": "Gruppe",
+    "allGroups": "Alle Gruppen",
+    "empty": "Keine passenden Berichte",
+    "close": "Schließen",
+    "groups": {
+      "sales": "Verkauf",
+      "inventory": "Lager",
+      "hr": "Personal",
+      "finance": "Finanzen",
+      "accounting": "Buchhaltung",
+      "purchasing": "Einkauf",
+      "crm": "Kunden",
+      "pos": "Kasse",
+      "delivery": "Lieferung",
+      "loyalty": "Treue",
+      "marketing": "Marketing",
+      "tax": "Steuer",
+      "recipes": "Rezepte",
+      "dashboard": "Dashboard"
+    },
+    "modules": {
+      "inventory": "Lager",
+      "purchasing": "Einkauf",
+      "crm": "Kunden",
+      "pos": "Kasse",
+      "sales": "Firmenverkauf",
+      "hr": "Personal",
+      "accounting": "Buchhaltung"
+    },
+    "params": {
+      "any": "Beliebig",
+      "required": "Erforderlich",
+      "range": {
+        "order": "Das Startdatum muss vor dem Enddatum liegen.",
+        "tooLong": "Wählen Sie einen Zeitraum von höchstens 366 Tagen."
+      },
+      "date_from": "Von",
+      "date_to": "Bis",
+      "from": "Von",
+      "to": "Bis",
+      "as_of": "Stichtag",
+      "branch_id": "Filiale",
+      "channel": "Kanal",
+      "payment_method": "Zahlungsart",
+      "search": "Suche",
+      "q": "Suche",
+      "status": "Status",
+      "hide_zero": "Nullsalden ausblenden",
+      "closing_mode": "Abschlussbuchungen",
+      "year": "Jahr",
+      "segment": "Segment",
+      "blacklisted": "Gesperrte Kunden",
+      "business_date": "Geschäftstag",
+      "employment_status": "Beschäftigungsstatus",
+      "overdue": "Nur überfällige",
+      "due_from": "Fällig ab",
+      "due_to": "Fällig bis",
+      "match_status": "Abgleichstatus",
+      "payment_status": "Zahlungsstatus",
+      "collection_status": "Inkassostatus",
+      "entry_type": "Buchungsart"
+    },
+    "values": {
+      "true": "Ja",
+      "false": "Nein",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "archived": "Archiviert",
+      "blacklisted": "Gesperrt"
+    },
+    "run": {
+      "show": "Anzeigen",
+      "cancel": "Stopp",
+      "fileOnly": "Dieser Bericht ist nur als Datei verfügbar.",
+      "statuses": {
+        "queued": "Wartet auf den Start…",
+        "running": "Bericht wird erstellt…",
+        "completed": "Bereit",
+        "failed": "Fehlgeschlagen",
+        "cancelled": "Gestoppt"
+      }
+    },
+    "orientation": {
+      "portrait": "Hochformat",
+      "landscape": "Querformat"
+    },
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "docx": "Word",
+      "csv": "CSV",
+      "html": "Druckseite"
+    },
+    "download": {
+      "action": "Herunterladen",
+      "format": "Dateityp",
+      "orientation": "Seitenausrichtung",
+      "done": "Datei heruntergeladen.",
+      "htmlFallback": "PDF ist auf dem Server derzeit nicht verfügbar, daher wurde stattdessen die Druckseite heruntergeladen. Öffnen Sie sie und drucken Sie als PDF.",
+      "truncated": "Die Datei ist unvollständig, weil das Zeilenlimit erreicht wurde. Grenzen Sie die Filter ein und laden Sie erneut herunter."
+    },
+    "table": {
+      "empty": "Für diese Filter gibt es nichts anzuzeigen.",
+      "total": "Gesamt",
+      "truncated": "Es wird nur ein Teil der Zeilen angezeigt. Laden Sie die Datei für alles herunter."
+    }
+  },
+  "financial": {
+    "title": "Finanzberichte",
+    "description": "Saldenliste nach Ebene, Jahresvergleich, Saldenliste nach Abschluss und die Steuerberichte, jeweils in allen aktivierten Formaten herunterladbar.",
+    "tabs": {
+      "levels": "Saldenliste nach Ebene",
+      "yoy": "Jahresvergleich",
+      "postClosing": "Saldenliste nach Abschluss",
+      "salesTax": "Umsatzsteuer",
+      "declaration": "Erklärungsübersicht"
+    },
+    "asOf": "Stichtag",
+    "depth": "Kontoebenen",
+    "level": "Bis Ebene {{level}}",
+    "form": "Steuerformular",
+    "forms": {
+      "JO_GST": "Allgemeine Umsatzsteuer",
+      "JO_SPECIAL": "Besondere Umsatzsteuer"
+    },
+    "hideZero": "Nullsalden ausblenden",
+    "pickPeriod": "Wählen Sie Start- und Enddatum, um diesen Bericht zu sehen.",
+    "account": "Konto",
+    "basis": "Basierend auf",
+    "bases": {
+      "period": "Periodenbewegung",
+      "closing": "Schlusssaldo"
+    },
+    "expand": "Unterkonten anzeigen",
+    "notBalanced": "Die Saldenliste ist nicht ausgeglichen",
+    "difference": "Differenz: {{value}}",
+    "cols": {
+      "opening_debit": "Eröffnung Soll",
+      "opening_credit": "Eröffnung Haben",
+      "period_debit": "Periode Soll",
+      "period_credit": "Periode Haben",
+      "closing_debit": "Abschluss Soll",
+      "closing_credit": "Abschluss Haben",
+      "current": "Dieses Jahr",
+      "prior": "Letztes Jahr",
+      "change": "Veränderung",
+      "change_pct": "Veränderung %",
+      "debit": "Soll",
+      "credit": "Haben"
+    },
+    "net": {
+      "current": "Ergebnis dieses Jahres",
+      "prior": "Ergebnis des letzten Jahres",
+      "change": "Veränderung",
+      "change_pct": "Veränderung %"
+    },
+    "warnings": {
+      "YEAR_NOT_CLOSED": "Das Geschäftsjahr ist noch nicht abgeschlossen",
+      "NO_CLOSE_RECORD": "Ausgeglichen, aber es gibt keinen genehmigten Jahresabschluss"
+    },
+    "pnlRemaining": "Erträge und Aufwendungen noch offen: {{value}}",
+    "reconciliation": {
+      "differences": "Steuerbuch und Steuerkonten stimmen nicht überein",
+      "accounts_not_mapped": "Steuerkonten sind noch nicht verknüpft, daher kann der Abgleich nicht laufen"
+    },
+    "tax": {
+      "document_type": "Beleg",
+      "document_number": "Nummer",
+      "document_date": "Datum",
+      "party_name": "Kunde",
+      "treatment": "Behandlung",
+      "tax_rate": "Satz",
+      "taxable_base": "Steuerbemessungsgrundlage",
+      "tax_amount": "Steuer",
+      "net_amount": "Gesamt"
+    },
+    "notOfficial": "Interne Zusammenfassung – keine offizielle Meldung",
+    "netPayable": "Zu zahlende Nettosteuer"
+  },
+  "operations": {
+    "title": "Verkaufs- und Lagerberichte",
+    "description": "Forderungsberichte und Lagerberichte: am Bildschirm ansehen oder herunterladen.",
+    "tabs": {
+      "sales": "Forderungen",
+      "inventory": "Lager"
+    },
+    "report": "Bericht",
+    "result": "Ergebnis",
+    "asOf": "Stichtag",
+    "days": "Tage",
+    "search": "Suche",
+    "status": "Status",
+    "minDays": "Inaktiv seit mindestens (Tage)",
+    "minDaysOverdue": "Überfällig seit mindestens (Tage)",
+    "fillRequired": "Füllen Sie die erforderlichen Filter aus, um diesen Bericht zu sehen.",
+    "batchStatuses": {
+      "blocked": "Gesperrt",
+      "expired": "Abgelaufen"
+    },
+    "sales": {
+      "customer-balances": "Kundensalden",
+      "aging": "Forderungsalterung",
+      "open-invoices": "Offene Rechnungen",
+      "receipt-vouchers": "Einzahlungsbelege",
+      "customer-cards": "Kundenverzeichnis",
+      "cheque-portfolio": "Scheckbestand",
+      "dormant-customers": "Inaktive Kunden"
+    },
+    "inventory": {
+      "stock-balances": "Lagerbestände",
+      "movement-summary": "Artikelbewegungsübersicht",
+      "expiry": "Verfallsbericht",
+      "batches": "Chargen",
+      "dead-stock": "Langsamdreher",
+      "shortages": "Lagerfehlmengen",
+      "manual-adjustments": "Manuelle Korrekturen",
+      "count-variances": "Inventurdifferenzen"
+    }
+  },
+  "exports": {
+    "title": "Excel- und CSV-Exporte",
+    "description": "Laden Sie jede Hauptliste mit den gewählten Filtern als Excel oder CSV herunter.",
+    "empty": "Keine Exporte für Sie verfügbar",
+    "sheetHint": "Filter setzen, dann herunterladen.",
+    "requiredHint": "Füllen Sie zuerst die erforderlichen Filter aus."
+  },
+  "data": {
+    "title": "Daten importieren und exportieren",
+    "description": "Laden Sie eine Vorlage herunter, prüfen Sie Ihre Datei ohne Speichern und importieren Sie sie dann. Fordern Sie Exporte mehrerer Listen gleichzeitig an.",
+    "tabs": {
+      "entities": "Listen",
+      "imports": "Importverlauf",
+      "jobs": "Exportanfragen"
+    },
+    "entity": "Liste",
+    "kind": "Typ",
+    "kinds": {
+      "master": "Stammdaten",
+      "transaction": "Bewegungsdaten"
+    },
+    "importStatus": "Import",
+    "importable": "Import möglich",
+    "exportOnly": "Nur Export",
+    "active": "Aktiviert",
+    "actions": "Aktionen",
+    "sensitive": "Sensibel",
+    "template": "Vorlage herunterladen",
+    "when": "Wann",
+    "by": "Von",
+    "importsEmpty": "Noch keine Importe.",
+    "entities": {
+      "opening-stock": "Anfangsbestand",
+      "journal-opening-balances": "Eröffnungsbilanzbuchung"
+    },
+    "import": {
+      "open": "Datei importieren",
+      "title": "{{entity}} importieren",
+      "hint": "Prüfen Sie zuerst die Datei – es wird nichts gespeichert, bis Sie importieren.",
+      "file": "Excel- oder CSV-Datei",
+      "fileHint": "Verwenden Sie die Vorlage; das erste Blatt wird gelesen.",
+      "remove": "Datei entfernen",
+      "onDuplicate": "Wenn eine Zeile bereits existiert",
+      "modes": {
+        "insert_only": "Mit Fehler abbrechen",
+        "skip": "Überspringen",
+        "upsert": "Aktualisieren"
+      },
+      "allOrNothing": "Alles oder nichts",
+      "allOrNothingHint": "Jeder Fehler bricht den gesamten Import ab.",
+      "validate": "Datei prüfen",
+      "commit": "Importieren",
+      "clean": "Die Datei enthält keine Fehler. Sie können jetzt importieren.",
+      "notAtomic": "Diese Liste wird zeilenweise importiert: Vom System abgelehnte Zeilen werden gemeldet, die übrigen werden gespeichert.",
+      "ignored": "Ignorierte Spalten: {{columns}}",
+      "row": "Zeile",
+      "column": "Spalte",
+      "message": "Problem",
+      "done_one": "{{count}} Zeile importiert.",
+      "done_other": "{{count}} Zeilen importiert.",
+      "counts": {
+        "total_rows": "Zeilen",
+        "valid_rows": "Gültig",
+        "invalid_rows": "Mit Fehlern",
+        "failed": "Fehlgeschlagen",
+        "inserted": "Importiert"
+      }
+    },
+    "jobs": {
+      "title": "Exportanfragen",
+      "description": "Exporte mehrerer Listen. Ein vollständiger Export erfordert einen Grund, Ihr Passwort und die Genehmigung einer anderen Person; die Datei kann einmal innerhalb von zwei Stunden heruntergeladen werden.",
+      "new": "Neuer Export",
+      "newTitle": "Neuer Export",
+      "newHint": "Wählen Sie die Listen, die zusammen exportiert werden sollen.",
+      "entities": "Listen",
+      "pickOne": "Wählen Sie mindestens eine Liste.",
+      "format": "Dateityp",
+      "full": "Vollständiger Export",
+      "fullBadge": "Vollständiger Export",
+      "fullNotice": "Dies ist ein vollständiger Export",
+      "fullNoticeHint": "Er erfordert einen Grund, Ihr Passwort und die Genehmigung einer anderen Person.",
+      "reason": "Grund",
+      "reasonError": "Schreiben Sie mindestens {{min}} Zeichen.",
+      "password": "Ihr Passwort",
+      "passwordError": "Geben Sie Ihr Passwort ein.",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen",
+      "create": "Export erstellen",
+      "requestApproval": "Genehmigung anfordern",
+      "waiting": "Anfrage gesendet. Sie wartet auf Genehmigung.",
+      "ready": "Der Export kann heruntergeladen werden.",
+      "empty": "Noch keine Exportanfragen.",
+      "download": "Herunterladen",
+      "downloaded": "Datei heruntergeladen. Sie kann nicht erneut heruntergeladen werden.",
+      "approve": "Genehmigen",
+      "approved": "Export genehmigt.",
+      "reject": "Ablehnen",
+      "rejectTitle": "Export ablehnen",
+      "rejectHint": "Der Anfragende sieht Ihre Notiz.",
+      "note": "Notiz",
+      "rejected": "Export abgelehnt.",
+      "cancel": "Anfrage abbrechen",
+      "cancelled": "Anfrage abgebrochen.",
+      "statuses": {
+        "pending_approval": "Wartet auf Genehmigung",
+        "ready": "Bereit",
+        "rejected": "Abgelehnt",
+        "cancelled": "Abgebrochen",
+        "downloaded": "Heruntergeladen",
+        "expired": "Abgelaufen",
+        "failed": "Fehlgeschlagen",
+        "other": "Unbekannt"
+      }
+    }
+  },
+  "letterhead": {
+    "pageTitle": "Briefkopf und Dateien",
+    "pageDescription": "Der Kopf, den jeder gedruckte Bericht trägt, die herunterladbaren Dateitypen und das Druckprotokoll.",
+    "title": "Briefkopf",
+    "description": "Logo, Name, Adresse und Fußzeile auf Berichten. Der Briefkopf einer Filiale überschreibt den des Restaurants.",
+    "scope": "Briefkopf von",
+    "company": "Gesamtes Restaurant",
+    "branchHint": "Leere Felder verwenden den Briefkopf des Restaurants.",
+    "fields": {
+      "org_name": "Name (Englisch)",
+      "org_name_ar": "Name (Arabisch)",
+      "address": "Adresse (Englisch)",
+      "address_ar": "Adresse (Arabisch)",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "tax_number": "Steuernummer",
+      "footer_note": "Fußzeilentext",
+      "copyright_text": "Copyright-Zeile",
+      "accent_color": "Akzentfarbe",
+      "paper_size": "Papierformat",
+      "show_printed_by": "Anzeigen, wer wann gedruckt hat"
+    },
+    "pickColor": "Farbe wählen",
+    "colorError": "Verwenden Sie eine Farbe wie #1F4E79.",
+    "uploadLogo": "Logo hochladen",
+    "replaceLogo": "Logo ersetzen",
+    "clearLogo": "Logo entfernen",
+    "logoSaved": "Logo gespeichert.",
+    "logoCleared": "Logo entfernt.",
+    "logoErrors": {
+      "type": "Verwenden Sie ein PNG-, JPG- oder WebP-Bild.",
+      "size": "Das Logo darf höchstens 1 MB groß sein."
+    },
+    "saved": "Briefkopf gespeichert."
+  },
+  "output": {
+    "title": "Dateitypen",
+    "description": "Wählen Sie, welche Dateitypen heruntergeladen werden dürfen.",
+    "engine": "PDF-Engine:",
+    "engines": {
+      "playwright": "Browser-Engine",
+      "puppeteer": "Browser-Engine",
+      "chromium": "Browser-Engine",
+      "pure-js": "Integrierte Engine",
+      "html": "Nur Druckseite",
+      "none": "Nicht verfügbar"
+    },
+    "htmlFallback": "Druckseite verwenden, wenn PDF nicht verfügbar ist",
+    "htmlFallbackHint": "Es wird eine druckfertige Seite angeboten, die als PDF gespeichert werden kann.",
+    "saved": "Dateieinstellungen gespeichert."
+  },
+  "printLog": {
+    "title": "Druckprotokoll",
+    "description": "Mit Briefkopf gedruckte oder heruntergeladene Berichte.",
+    "empty": "Noch nichts gedruckt.",
+    "when": "Wann",
+    "report": "Bericht",
+    "format": "Dateityp",
+    "by": "Von"
   }
 }

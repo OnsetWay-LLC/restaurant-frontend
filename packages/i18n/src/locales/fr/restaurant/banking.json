@@ -519,7 +519,11 @@
     "statuses": {
       "pending": "En attente",
       "cleared": "Encaissé",
-      "cancelled": "Annulé"
+      "cancelled": "Annulé",
+      "deposited": "Remis en banque",
+      "bounced": "Impayé",
+      "replaced": "Remplacé",
+      "other": "Autre"
     },
     "empty": "Aucun chèque émis pour l’instant",
     "emptyHint": "Émettez un chèque pour un paiement fournisseur fait par chèque.",
@@ -527,7 +531,8 @@
       "due_date": "Modifier la date d’échéance",
       "clear": "Marquer comme encaissé",
       "cancel": "Annuler le chèque",
-      "stop_payment": "Faire opposition"
+      "stop_payment": "Faire opposition",
+      "bounce": "Enregistrer l'impayé"
     },
     "done": {
       "clear": "Chèque encaissé.",
@@ -558,13 +563,62 @@
       "cancelled": "Annulé",
       "stop_payment": "Opposition faite",
       "stopped": "Opposition faite",
-      "other": "Modification"
+      "other": "Modification",
+      "bounced": "Impayé",
+      "replaced": "Remplacé"
     },
     "voidPaymentTitle": "Annuler le paiement fournisseur",
     "voidPaymentHint": "Pour que la facture apparaisse de nouveau comme impayée.",
     "voidPayment": "Annuler le paiement fournisseur",
     "voidPaymentSheetHint": "Le paiement est annulé dans les Achats et ses factures redeviennent impayées.",
     "paymentVoided": "Paiement fournisseur annulé.",
-    "openPayments": "Ouvrir les paiements fournisseurs"
+    "openPayments": "Ouvrir les paiements fournisseurs",
+    "bounce": {
+      "hint": "La banque a retourné le chèque. L'écriture de paiement est contrepassée.",
+      "reason": "Motif de l'impayé",
+      "chooseReason": "Choisir un motif",
+      "reasonRequired": "Choisissez un motif.",
+      "note": "Note",
+      "noteRequired": "Rédigez une note pour « Autre ».",
+      "reasons": {
+        "insufficient_funds": "Provision insuffisante",
+        "signature_mismatch": "Signature non conforme",
+        "account_closed": "Compte clôturé",
+        "stopped_by_drawer": "Opposition du tireur",
+        "other": "Autre"
+      },
+      "reopen": "Rouvrir les factures payées",
+      "reopenHint": "Les factures redeviennent impayées et un chèque de remplacement peut les régler.",
+      "parkHint": "Les factures restent payées ; le montant est mis de côté pour être réglé manuellement.",
+      "done": "Impayé enregistré.",
+      "bannerTitle": "Ce chèque est revenu impayé",
+      "reopenedList": "Ces factures sont de nouveau ouvertes :",
+      "parked": "Les factures ont été conservées comme payées ; réglez le montant manuellement.",
+      "replaceNext": "Étape suivante : émettre un chèque de remplacement pour le fournisseur."
+    }
+  },
+  "alerts": {
+    "title": "Alertes chèques",
+    "description": "Alertes d'échéance des chèques émis, avec ce qui est réellement arrivé à chaque e-mail.",
+    "run": "Lancer maintenant",
+    "ran_one": "1 alerte vérifiée.",
+    "ran_other": "{{count}} alertes vérifiées.",
+    "ranEmail": "E-mails en file : {{queued}} · messagerie non configurée : {{notConfigured}} · sans destinataires : {{noRecipients}} · échecs : {{failed}}",
+    "empty": "Aucune alerte chèque pour l'instant",
+    "when": "Quand",
+    "channels": "Canaux",
+    "email": "E-mail",
+    "channel": {
+      "email": "E-mail",
+      "in_app": "Dans l'application"
+    },
+    "emailStatus": {
+      "none": "Aucun e-mail",
+      "queued": "En file",
+      "not_configured": "Messagerie non configurée",
+      "no_recipients": "Sans destinataires",
+      "failed": "Échec"
+    },
+    "delivery": "Envoyés {{sent}} · échecs {{failed}}"
   }
 }

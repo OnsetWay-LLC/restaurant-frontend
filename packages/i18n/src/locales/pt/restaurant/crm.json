@@ -135,7 +135,9 @@
     "notConnected": "O texto de consentimento ainda não pode ser exibido com as suas permissões (um acesso simples foi proposto). Explique ao cliente como os dados dele são usados antes de marcar.",
     "agree": "O cliente concordou em manter seus dados",
     "recordedAt": "Concordou em",
-    "source": "Concordou por"
+    "source": "Concordou por",
+    "noTextCashier": "Ainda não há um texto de consentimento. Peça a um gerente que o adicione nas configurações do CRM e explique ao cliente como os dados dele serão usados antes de marcar a caixa.",
+    "noPermission": "Com as suas permissões, você não pode ver o texto de consentimento. Explique ao cliente como os dados dele serão usados antes de marcar a caixa."
   },
   "blacklist": {
     "title": "Bloquear cliente",
@@ -182,7 +184,10 @@
     "occasions": "Ocasiões",
     "visits": "Visitas",
     "vip": "VIP",
-    "wallet": "Carteira"
+    "wallet": "Carteira",
+    "marketing": "Marketing",
+    "loyalty": "Fidelidade",
+    "audit": "Registro de alterações"
   },
   "profile": {
     "contact": "Contato",
@@ -208,7 +213,11 @@
     "none": "Nada ainda",
     "deleteTitle": "Excluir “{{value}}”?",
     "deleteHint": "É removida do perfil do cliente e o caixa não a verá mais.",
-    "deleted": "Excluído"
+    "deleted": "Excluído",
+    "editTitle": "Editar a preferência",
+    "saved": "Salvo",
+    "typeLocked": "O tipo não pode ser alterado. Para mudá-lo, exclua esta preferência e adicione uma nova.",
+    "hintEdit": "As alergias aparecem para o caixa e para a cozinha. Cada alteração fica registrada."
   },
   "addresses": {
     "add": "Adicionar endereço",
@@ -359,7 +368,9 @@
     "type": "Tipo",
     "balanceAfter": "Saldo depois",
     "details": "Detalhes",
-    "locked": "Este perfil está encerrado: a carteira só pode ser consultada."
+    "locked": "Este perfil está encerrado: a carteira só pode ser consultada.",
+    "decimalsHint_one": "Até {{count}} casa decimal",
+    "decimalsHint_other": "Até {{count}} casas decimais"
   },
   "segments": {
     "title": "Segmentos",
@@ -698,6 +709,62 @@
     "consent": "O cliente precisa concordar primeiro",
     "preferenceDuplicate": "Já está no perfil",
     "customer": "Escolha um cliente",
-    "rectifyEmpty": "Preencha pelo menos um campo corrigido"
+    "rectifyEmpty": "Preencha pelo menos um campo corrigido",
+    "precision_one": "Use no máximo {{count}} casa decimal",
+    "precision_other": "Use no máximo {{count}} casas decimais"
+  },
+  "audit": {
+    "title": "Registro de alterações de clientes",
+    "description": "Cada alteração nas fichas de clientes: quem fez, quando e quais campos mudaram.",
+    "hint": "Cada alteração nesta ficha, da mais recente para a mais antiga. Só os campos alterados são listados, não os valores.",
+    "empty": "Nenhuma alteração registrada",
+    "emptyHint": "As alterações nas fichas de clientes aparecerão aqui.",
+    "from": "De",
+    "to": "Até",
+    "by": "Por {{name}}",
+    "bySystem": "Pelo sistema",
+    "fieldsLine": "Alterado: {{fields}}",
+    "change": "Alteração",
+    "openCustomer": "Abrir o cliente",
+    "otherField": "Outro campo",
+    "actions": {
+      "created": "Criado",
+      "updated": "Alterado",
+      "phone_changed": "Telefone alterado",
+      "blocked": "Bloqueado",
+      "unblocked": "Desbloqueado",
+      "merged": "Mesclado",
+      "anonymized": "Anonimizado",
+      "deleted": "Excluído",
+      "preference_added": "Preferência adicionada",
+      "preference_updated": "Preferência alterada",
+      "preference_removed": "Preferência removida",
+      "address_added": "Endereço adicionado",
+      "address_updated": "Endereço alterado",
+      "address_removed": "Endereço removido",
+      "note_added": "Nota adicionada",
+      "note_removed": "Nota removida",
+      "occasion_added": "Ocasião adicionada",
+      "occasion_removed": "Ocasião removida",
+      "wallet_topup": "Recarga da carteira",
+      "wallet_adjust": "Ajuste da carteira",
+      "vip_override": "VIP alterado manualmente",
+      "consent_recorded": "Consentimento registrado"
+    },
+    "fields": {
+      "full_name": "Nome",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "birth_date": "Data de nascimento",
+      "gender": "Gênero",
+      "preferred_language": "Idioma",
+      "notes": "Notas",
+      "is_blacklisted": "Bloqueado",
+      "blacklist_reason": "Motivo do bloqueio",
+      "consent": "Consentimento",
+      "address": "Endereço",
+      "vip_tier": "Nível VIP",
+      "tags": "Etiquetas"
+    }
   }
 }

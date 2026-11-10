@@ -128,5 +128,216 @@
       "high": "alta",
       "critical": "crítica"
     }
+  },
+  "kds": {
+    "close": "Fechar",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "target": "Meta",
+    "reason": "Motivo",
+    "note": "Nota",
+    "printer": "Impressora",
+    "stationPrinter": "A impressora da estação",
+    "reprinted": "Enviado de novo para a impressora",
+    "priorityHint": "Os pedidos urgentes sobem para o topo de todos os ecrãs.",
+    "noOtherStation": "Não há outra estação nesta filial.",
+    "noCourses": "Este pedido não tem pratos por tempo.",
+    "noEvents": "Ainda não aconteceu nada neste talão.",
+    "fire": "Lançar já",
+    "hold": "Reter",
+    "fired": "O tempo foi enviado para a cozinha",
+    "firedEarly": "O tempo foi enviado antes de o anterior terminar",
+    "voidHint": "O prato está a ser cozinhado. Um supervisor confirma o cancelamento.",
+    "posActionRequired": "Cancelado. A caixa deve atualizar a conta.",
+    "rushOn": "Hora de pico em {{stations}}",
+    "rushHint": "Demasiados talões ao mesmo tempo: o ecrã mostra só o essencial.",
+    "heldItems_one": "{{count}} prato espera pelo próximo tempo",
+    "heldItems_other": "{{count}} pratos esperam pelo próximo tempo",
+    "recalled_one": "Recuperado uma vez",
+    "recalled_other": "Recuperado {{count}} vezes",
+    "priority": {
+      "0": "Normal",
+      "1": "Alta",
+      "2": "Urgente"
+    },
+    "views": {
+      "overview": "Estações",
+      "printing": "Impressão",
+      "settings": "Definições"
+    },
+    "actions": {
+      "priority": "Prioridade",
+      "courses": "Tempos",
+      "move": "Passar para outra estação",
+      "reprint": "Imprimir de novo",
+      "history": "Histórico do talão",
+      "more": "Mais sobre {{name}}"
+    },
+    "itemStatus": {
+      "queued": "Em espera",
+      "cooking": "A cozinhar",
+      "ready": "Pronto",
+      "bumped": "Servido",
+      "void_requested": "Cancelamento pedido",
+      "voided": "Cancelado"
+    },
+    "itemActions": {
+      "start": "Iniciar",
+      "ready": "Pronto",
+      "bump": "Feito",
+      "recall": "Recuperar",
+      "void-request": "Pedir cancelamento",
+      "void-confirm": "Confirmar cancelamento",
+      "void-reject": "Manter"
+    },
+    "sheets": {
+      "priority": "Prioridade do pedido {{number}}",
+      "move": "Mover o pedido {{number}}",
+      "reprint": "Imprimir de novo o pedido {{number}}",
+      "courses": "Tempos do pedido {{number}}",
+      "history": "Histórico do pedido {{number}}",
+      "void": "Cancelar {{name}}",
+      "item-more": "Comunicar um problema com {{name}}"
+    },
+    "courseStatus": {
+      "held": "Retido",
+      "fired": "Enviado",
+      "in_progress": "A cozinhar",
+      "completed": "Feito",
+      "bumped": "Feito"
+    },
+    "events": {
+      "start": "Iniciado",
+      "ready": "Pronto",
+      "bump": "Feito",
+      "recall": "Recuperado",
+      "void_request": "Cancelamento pedido",
+      "void_confirm": "Cancelamento confirmado",
+      "void_reject": "Cancelamento recusado",
+      "priority": "Prioridade alterada",
+      "move": "Passado para outra estação",
+      "reprint": "Impresso de novo",
+      "other": "Atualizado"
+    },
+    "report86": {
+      "tab": "Esgotado",
+      "hint": "O prato deixa de ser vendido até voltar.",
+      "submit": "Comunicar esgotado",
+      "done": "Comunicado como esgotado",
+      "already": "Já comunicado como esgotado",
+      "reasons": {
+        "out_of_stock": "Sem stock",
+        "ingredient_missing": "Falta um ingrediente",
+        "equipment_failure": "Avaria de equipamento",
+        "quality_issue": "Problema de qualidade",
+        "other": "Outro"
+      }
+    },
+    "waste": {
+      "tab": "Desperdício",
+      "hint": "Registe a comida deitada fora. O controlo de qualidade revê.",
+      "submit": "Registar desperdício",
+      "done": "Desperdício registado para revisão",
+      "qty": "Quantidade",
+      "qtyHint": "Deixe vazio para o prato todo.",
+      "qtyBad": "Indique uma quantidade acima de zero e não superior à do prato.",
+      "reasons": {
+        "spoiled": "Estragado",
+        "burnt": "Queimado",
+        "dropped": "Caiu",
+        "wrong_prep": "Mal feito",
+        "customer_return": "Devolvido pelo cliente",
+        "other": "Outro"
+      }
+    },
+    "overview": {
+      "title": "Carga das estações",
+      "empty": "Ainda não há estações nesta filial",
+      "rush": "Hora de pico",
+      "load": "Carga",
+      "rushOn": "Iniciar hora de pico",
+      "rushOff": "Terminar hora de pico",
+      "suggestions": "Sugestões para repartir o trabalho",
+      "active_one": "{{count}} talão",
+      "active_other": "{{count}} talões",
+      "overdue_one": "{{count}} atrasado",
+      "overdue_other": "{{count}} atrasados",
+      "suggestMove_one": "Passar {{count}} talão de {{from}} para {{to}}",
+      "suggestMove_other": "Passar {{count}} talões de {{from}} para {{to}}"
+    },
+    "printing": {
+      "noAccess": "Não tem acesso à impressão da cozinha.",
+      "jobs": "Trabalhos de impressão",
+      "job": "Trabalho de impressão",
+      "noJobs": "Sem trabalhos de impressão",
+      "process": "Imprimir agora os trabalhos em espera",
+      "processed": "Trabalhos em espera enviados para as impressoras",
+      "reprint": "Reimprimir",
+      "attempts_one": "{{count}} tentativa",
+      "attempts_other": "{{count}} tentativas",
+      "status": {
+        "all": "Todos",
+        "queued": "Em espera",
+        "printed": "Impresso",
+        "failed": "Falhou",
+        "rerouted": "Enviado para a reserva"
+      },
+      "printers": "Impressoras da cozinha",
+      "add": "Adicionar impressora",
+      "edit": "Editar {{name}}",
+      "noPrinters": "Ainda não há impressoras da cozinha",
+      "noPrintersHint": "Sem impressora, os talões aparecem só no ecrã.",
+      "mock": "Impressora de teste (só escreve no registo)",
+      "network": "Impressora de rede",
+      "inactive": "Desligada",
+      "test": "Testar",
+      "tested": "Página de teste enviada",
+      "name": "Nome",
+      "nameBad": "Escreva pelo menos 2 caracteres.",
+      "address": "Endereço",
+      "addressHint": "O endereço de rede da impressora, se tiver.",
+      "active": "Em uso"
+    },
+    "settings": {
+      "readOnly": "Pode ver estas definições, mas não as alterar.",
+      "branch": "Valores predefinidos da filial",
+      "stations": "Estações",
+      "noStations": "Ainda não há estações nesta filial",
+      "editStation": "Definições de {{name}}",
+      "stationHint": "Deixe um campo vazio para usar o valor da filial.",
+      "default": "Predefinido",
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minutos",
+      "printer": "Impressora",
+      "fallbackPrinter": "Impressora de reserva",
+      "fallbackHint": "Usada após 3 tentativas falhadas na impressora principal.",
+      "samePrinter": "Escolha outra impressora de reserva.",
+      "noPrinter": "Nenhuma",
+      "fields": {
+        "target": "Tempo-meta",
+        "default_target_prep_seconds": "Tempo-meta (minutos)",
+        "warn_pct": "Amarelo a (% da meta)",
+        "critical_pct": "Vermelho a (% da meta)",
+        "rush_threshold": "Hora de pico a partir de (talões abertos)",
+        "rush_exit_pct": "Fim da hora de pico abaixo de (% do nível de pico)",
+        "recall_window_seconds": "Recuperar permitido durante (segundos)",
+        "auto_fire_delay_seconds": "Próximo tempo após (segundos)",
+        "course_auto_hold": "Reter os tempos seguintes"
+      },
+      "hints": {
+        "default_target_prep_seconds": "Quanto tempo um talão deve demorar.",
+        "warn_pct": "O temporizador fica amarelo.",
+        "critical_pct": "O temporizador fica vermelho.",
+        "rush_threshold": "Uma estação entra em hora de pico com este número de talões.",
+        "rush_exit_pct": "A hora de pico termina quando os talões descem abaixo desta parte.",
+        "recall_window_seconds": "Depois disto, só o chefe pode recuperar um prato.",
+        "auto_fire_delay_seconds": "Espera depois de o tempo anterior terminar.",
+        "course_auto_hold": "Só o primeiro tempo segue de imediato; os outros esperam."
+      },
+      "problems": {
+        "range": "Indique um número inteiro dentro do intervalo permitido.",
+        "order": "O vermelho tem de ser superior ao amarelo."
+      }
+    }
   }
 }

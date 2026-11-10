@@ -792,5 +792,303 @@
         "country": "Introduzca un código de país de dos letras."
       }
     }
+  },
+  "einDocs": {
+    "title": "Facturas electrónicas",
+    "description": "Facturas, reembolsos y notas de crédito enviados a la administración tributaria. Las ventas nunca esperan esto: se imprimen de inmediato y se envían en segundo plano.",
+    "runQueue": "Enviar pendientes ahora",
+    "queueRan_one": "Listo — 1 documento procesado.",
+    "queueRan_other": "Listo — {{count}} documentos procesados.",
+    "searchNumber": "Buscar por número de factura",
+    "allCountries": "Todos los países",
+    "allSources": "Todos los tipos de venta",
+    "allKinds": "Todos los tipos",
+    "createdFrom": "Creado desde",
+    "createdTo": "Creado hasta",
+    "empty": "Aún no hay facturas electrónicas",
+    "emptyHint": "Cuando se active la facturación electrónica para un país, sus ventas aparecerán aquí en pocos minutos.",
+    "emptyFiltered": "Ninguna factura electrónica coincide con estos filtros",
+    "clearFilters": "Borrar filtros",
+    "noNumber": "Sin número",
+    "nextAttempt": "Próximo intento {{time}}",
+    "back": "Facturas electrónicas",
+    "openSale": "Abrir la venta",
+    "openOriginal": "Abrir la factura original",
+    "problem": "Qué salió mal",
+    "fixThenResubmit": "Corrija los datos y luego use «Reconstruir y enviar».",
+    "noAttempts": "Aún no hay intentos.",
+    "attemptNo": "Intento {{no}}",
+    "copy": "Copiar",
+    "copied": "Copiado.",
+    "request": "Lo enviado",
+    "response": "Respuesta de la administración",
+    "payloadsHint": "El texto sin procesar intercambiado con la administración tributaria, para soporte.",
+    "noPayloads": "No hay nada registrado.",
+    "tabs": {
+      "details": "Detalles",
+      "attempts": "Intentos",
+      "payloads": "Enviado y recibido"
+    },
+    "fields": {
+      "number": "Número de factura",
+      "status": "Estado",
+      "branch": "Sucursal",
+      "country": "País",
+      "source": "Tipo de venta",
+      "kind": "Tipo",
+      "net": "Antes de impuestos",
+      "tax": "Impuesto",
+      "total": "Total",
+      "attempts": "Veces enviado",
+      "created": "Creado",
+      "submitted": "Enviado",
+      "accepted": "Aceptado",
+      "nextAttempt": "Próximo intento",
+      "deadline": "Informar antes de",
+      "authorityRef": "Referencia de la administración"
+    },
+    "status": {
+      "draft": "Borrador",
+      "pending": "En espera",
+      "submitted": "Enviado, esperando respuesta",
+      "accepted": "Aceptado",
+      "rejected": "Rechazado",
+      "failed": "Fallido",
+      "cancelled": "Cancelado",
+      "unknown": "Otro"
+    },
+    "source": {
+      "pos_invoice": "Factura de POS",
+      "pos_refund": "Reembolso de POS",
+      "sal_invoice": "Factura de venta",
+      "sal_credit_note": "Nota de crédito",
+      "sal_invoice_void": "Factura de venta anulada",
+      "other": "Venta"
+    },
+    "deadline": {
+      "past": "Plazo vencido",
+      "near": "Plazo próximo",
+      "pastLong": "El plazo de informe ({{time}}) ha pasado.",
+      "nearLong": "Debe ser aceptada antes de {{time}}."
+    },
+    "summary": {
+      "accepted": "Aceptados",
+      "waiting": "En espera o enviados",
+      "needsAttention": "Requieren atención",
+      "deadlines": "Plazos (vencidos · próximos)",
+      "deadlineValue": "{{past}} · {{near}}"
+    },
+    "notices": {
+      "attention": "Este documento necesita atención",
+      "attentionHint": "Los documentos rechazados y fallidos nunca se reenvían solos. Corrija la causa y luego reconstruya y envíe, o cancele.",
+      "waitingOriginal": "Esperando que se acepte la factura original — se enviará por sí sola."
+    },
+    "actions": {
+      "retry": "Reintentar",
+      "checkStatus": "Verificar estado",
+      "resubmit": "Reconstruir y enviar",
+      "cancel": "Cancelar documento",
+      "reportOriginal": "Informar la factura original"
+    },
+    "done": {
+      "retry": "Enviado de nuevo.",
+      "resubmit": "Reconstruido y enviado.",
+      "cancel": "Documento cancelado.",
+      "report-original": "La factura original se puso en cola; esta nota de crédito la espera."
+    },
+    "cancel": {
+      "title": "Cancelar este documento",
+      "hint": "No se enviará. Un documento aceptado no se puede cancelar — emita una nota de crédito en su lugar.",
+      "hintSubmitted": "La administración ya lo tiene: la cancelación se solicita a la administración donde sea posible; de lo contrario, se cancela solo aquí.",
+      "reason": "Motivo",
+      "errors": {
+        "short": "Escriba al menos 3 caracteres.",
+        "long": "Use como máximo 500 caracteres."
+      }
+    },
+    "outcome": {
+      "accepted": "Aceptado",
+      "rejected": "Rechazado",
+      "pending": "Esperando respuesta",
+      "transient_error": "Error temporal",
+      "other": "Otro"
+    },
+    "qr": {
+      "title": "QR de la factura",
+      "final": "QR fiscal final",
+      "placeholder": "Temporal — no es un QR fiscal válido",
+      "placeholderHint": "Se imprime hasta que responda la administración. Reimprima la factura cuando el QR final esté listo.",
+      "none": "Aún no hay QR.",
+      "noneAccepted": "La administración lo aceptó sin QR — no se imprime nada.",
+      "copy": "Copiar texto del QR"
+    },
+    "lastError": {
+      "EIN_VALIDATION_FAILED": "El documento tiene errores de datos.",
+      "EIN_ORIGINAL_NOT_FOUND": "La factura original se emitió antes de activar la facturación electrónica.",
+      "EIN_ORIGINAL_NOT_ACCEPTED": "Esperando que se acepte la factura original.",
+      "EIN_ORIGINAL_NOT_QUEUED": "La factura original no está en la cola.",
+      "EIN_ORIGINAL_FAILED": "La factura original falló; este documento espera a que se corrija.",
+      "EIN_CREDIT_EXCEEDS_ORIGINAL": "Las notas de crédito superan la factura original.",
+      "EIN_MAX_ATTEMPTS_REACHED": "Demasiados intentos — se dejó de intentar.",
+      "EIN_NETWORK_ERROR": "No se pudo contactar a la administración; se intentará de nuevo.",
+      "EIN_AUTH_FAILED": "La administración rechazó las credenciales. Revise la configuración del país.",
+      "EIN_AUTHORITY_UNAVAILABLE": "La administración no responde en este momento.",
+      "EIN_REJECTED": "La administración rechazó el documento.",
+      "EIN_QR_MISSING": "Aceptado sin QR.",
+      "EIN_CANCELLED": "El documento fue cancelado.",
+      "EIN_INTERNAL_ERROR": "Algo salió mal de nuestro lado.",
+      "EG_SIGNER_MISSING": "No hay un certificado de firma configurado.",
+      "EG_SIGNER_UNAVAILABLE": "El servicio de firma no está disponible; se intentará de nuevo.",
+      "EG_DUPLICATE_SUBMISSION": "La administración ya recibió este documento.",
+      "other": "La administración devolvió un error."
+    },
+    "validation": {
+      "EG_SELLER_RIN": "Falta el número de registro fiscal del vendedor o es incorrecto.",
+      "EG_SELLER_NAME": "Falta el nombre del vendedor.",
+      "EG_CONFIG_MISSING": "Faltan ajustes obligatorios del país.",
+      "EG_CURRENCY": "Solo se admiten libras egipcias.",
+      "EG_DATE": "La fecha del documento no es válida.",
+      "EG_NO_LINES": "El documento no tiene líneas.",
+      "EG_LINE": "Una línea tiene datos no válidos.",
+      "EG_TAX_RATE": "No se acepta una tasa de impuesto.",
+      "EG_SPECIAL_TAX": "No se admite el impuesto especial.",
+      "EG_REFERENCE_UUID": "La factura original no tiene identificador de la administración.",
+      "EG_REFERENCE_KIND": "El documento original es de un tipo incorrecto.",
+      "EG_CREDIT_REASON": "Se requiere un motivo para la nota de crédito.",
+      "EG_POS_SERIAL": "Falta el número de serie del punto de venta.",
+      "EG_RECEIVER": "Faltan los datos del comprador o son incorrectos.",
+      "EG_BUYER_REQUIRED": "Los totales de 150 000 EGP o más requieren la identificación y el nombre del comprador.",
+      "other": "Falló una verificación de datos."
+    }
+  },
+  "einSettings": {
+    "title": "Países de facturación electrónica",
+    "description": "El país de cada sucursal decide adónde van sus facturas. La configuración es por país.",
+    "empty": "No hay países",
+    "back": "Países",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "saved": "Configuración guardada.",
+    "nothingChanged": "No cambió nada.",
+    "required": "Necesario para activar.",
+    "readOnly": "Puede ver esta configuración pero no cambiarla.",
+    "fixErrors": "Corrija esto antes de activar",
+    "cannotEnable": "Aún no se puede activar",
+    "cannotTest": "Aún no se puede probar",
+    "notChosen": "No elegido",
+    "notImplemented": "Listo para configurar — aún no activo",
+    "notImplementedHint": "Puede guardar la configuración ahora; la activación llegará cuando la integración esté disponible.",
+    "mock": "Modo de prueba",
+    "mockHint": "Modo de prueba: nada llega a la administración tributaria. Solo para probar.",
+    "tabs": {
+      "settings": "Configuración"
+    },
+    "state": {
+      "enabled": "Activado",
+      "implemented": "Disponible",
+      "interfaceReady": "Configurado por adelantado",
+      "configured": "Configurado"
+    },
+    "environment": {
+      "sandbox": "Entorno de pruebas",
+      "production": "Producción"
+    },
+    "environmentHint": {
+      "sandbox": "El entorno de pruebas de la administración.",
+      "production": "Envíos reales a la administración."
+    },
+    "model": {
+      "direct_api": "El restaurante se conecta directamente con la administración.",
+      "accredited_intermediary": "Requiere un intermediario acreditado.",
+      "certified_hardware_or_software": "Requiere hardware o software certificado.",
+      "no_open_api": "La administración no tiene una interfaz abierta.",
+      "other": "Tipo de conexión no especificado."
+    },
+    "tags": {
+      "OFF": "Oficial",
+      "SEC": "Fuente secundaria",
+      "MEM": "No verificado",
+      "CONFLICT": "Las fuentes no coinciden"
+    },
+    "about": {
+      "title": "Sobre este país",
+      "prepare": "Preparar fuera del sistema",
+      "dates": "Fechas legales",
+      "notes": "Notas",
+      "docs": "Referencias"
+    },
+    "form": {
+      "title": "Configuración",
+      "enabled": "Enviar facturas a la administración tributaria",
+      "enabledHint": "Las ventas realizadas antes de activarlo nunca se envían.",
+      "enabledSince": "Activo desde {{time}}. Las ventas anteriores nunca se envían.",
+      "environment": "Entorno",
+      "config": "Detalles",
+      "credentials": "Claves y certificados",
+      "credentialsHint": "Se guardan cifrados y nunca se vuelven a mostrar. Deje un campo vacío para conservar lo guardado."
+    },
+    "secret": {
+      "saved": "Guardado ({{mask}})",
+      "notSet": "Sin definir",
+      "willRemove": "Se eliminará al guardar",
+      "keepPlaceholder": "Conservar el valor guardado",
+      "remove": "Quitar",
+      "undoRemove": "Conservarlo",
+      "show": "Mostrar",
+      "hide": "Ocultar"
+    },
+    "test": {
+      "title": "Probar la conexión",
+      "hint": "Verifica los ajustes guardados con la administración sin enviar ninguna factura.",
+      "run": "Probar ahora",
+      "ok": "La conexión funciona",
+      "failed": "La conexión falló"
+    },
+    "eg": {
+      "signerTitle": "Cómo se firman las facturas",
+      "signerHint": "Las facturas y recibos se firman con el certificado de sello electrónico de la empresa. Con un servicio de firma externo (recomendado para tokens USB), la clave nunca sale del dispositivo del propietario: el servicio recibe el texto y devuelve solo la firma."
+    },
+    "sa": {
+      "title": "Conectar con Fatoora",
+      "hint": "Haga estos pasos en orden y luego active la facturación electrónica arriba.",
+      "readOnly": "Solo los usuarios que pueden cambiar la configuración de facturación electrónica pueden ejecutar estos pasos.",
+      "steps": {
+        "csr": "Crear la clave del dispositivo y la solicitud de certificado",
+        "compliance": "Obtener el certificado de cumplimiento",
+        "checks": "Ejecutar las verificaciones de cumplimiento",
+        "production": "Obtener el certificado de producción",
+        "enable": "Activar la facturación electrónica"
+      },
+      "csrHint": "La clave se crea y se guarda cifrada en el servidor.",
+      "generate": "Crear solicitud",
+      "csrDone": "Solicitud de certificado creada.",
+      "csr": "Solicitud de certificado",
+      "keyStored": "Clave guardada de forma segura",
+      "keyNotStored": "Clave no guardada",
+      "forceTitle": "¿Reemplazar la clave del dispositivo?",
+      "forceHint": "Ya existe una clave. Reemplazarla cancela los certificados emitidos para ella y hay que repetir los pasos.",
+      "forceConfirm": "Reemplazar clave",
+      "otpHint": "Ingrese el código de un solo uso del portal Fatoora (válido por aproximadamente una hora).",
+      "otp": "Código de un solo uso",
+      "sendOtp": "Obtener certificado",
+      "csidDone": "Certificado de cumplimiento recibido.",
+      "validTo": "Válido hasta {{date}}",
+      "checksHint": "Envía facturas de muestra firmadas para asegurar que todo se acepte.",
+      "runChecks": "Ejecutar verificaciones",
+      "checksPassed": "Todas las verificaciones aprobadas",
+      "checksFailed": "Algunas verificaciones fallaron",
+      "productionHint": "Cambia el certificado de prueba por el de producción. Requiere que las verificaciones se aprueben.",
+      "getProduction": "Obtener certificado de producción",
+      "productionDone": "Certificado de producción recibido.",
+      "enableHint": "Active «Enviar facturas a la administración tributaria» arriba y guarde.",
+      "outcome": {
+        "success": "Aprobado",
+        "error": "Fallido",
+        "warning": "Advertencia"
+      },
+      "errors": {
+        "otp": "Ingrese el código de 6 dígitos."
+      }
+    }
   }
 }

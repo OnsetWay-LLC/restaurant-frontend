@@ -105,5 +105,403 @@
     "errors": {
       "url": "Digite um endereço web completo começando com https://"
     }
+  },
+  "centre": {
+    "title": "Central de relatórios",
+    "description": "Todos os relatórios que você pode executar, agrupados. Abra um para definir os filtros, ver na tela ou baixar.",
+    "search": "Pesquisar relatórios",
+    "group": "Grupo",
+    "allGroups": "Todos os grupos",
+    "empty": "Nenhum relatório encontrado",
+    "close": "Fechar",
+    "groups": {
+      "sales": "Vendas",
+      "inventory": "Estoque",
+      "hr": "Pessoas",
+      "finance": "Finanças",
+      "accounting": "Contabilidade",
+      "purchasing": "Compras",
+      "crm": "Clientes",
+      "pos": "Ponto de venda",
+      "delivery": "Entrega",
+      "loyalty": "Fidelidade",
+      "marketing": "Marketing",
+      "tax": "Impostos",
+      "recipes": "Receitas",
+      "dashboard": "Painel"
+    },
+    "modules": {
+      "inventory": "Estoque",
+      "purchasing": "Compras",
+      "crm": "Clientes",
+      "pos": "Ponto de venda",
+      "sales": "Vendas corporativas",
+      "hr": "Pessoas",
+      "accounting": "Contabilidade"
+    },
+    "params": {
+      "any": "Qualquer",
+      "required": "Obrigatório",
+      "range": {
+        "order": "A data inicial deve ser anterior à data final.",
+        "tooLong": "Escolha um período de até 366 dias."
+      },
+      "date_from": "De",
+      "date_to": "Até",
+      "from": "De",
+      "to": "Até",
+      "as_of": "Em",
+      "branch_id": "Filial",
+      "channel": "Canal",
+      "payment_method": "Forma de pagamento",
+      "search": "Pesquisar",
+      "q": "Pesquisar",
+      "status": "Status",
+      "hide_zero": "Ocultar saldos zerados",
+      "closing_mode": "Lançamentos de encerramento",
+      "year": "Ano",
+      "segment": "Segmento",
+      "blacklisted": "Clientes bloqueados",
+      "business_date": "Dia útil",
+      "employment_status": "Situação de emprego",
+      "overdue": "Somente vencidos",
+      "due_from": "Vencimento de",
+      "due_to": "Vencimento até",
+      "match_status": "Status da conciliação",
+      "payment_status": "Status do pagamento",
+      "collection_status": "Status da cobrança",
+      "entry_type": "Tipo de lançamento"
+    },
+    "values": {
+      "true": "Sim",
+      "false": "Não",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "archived": "Arquivado",
+      "blacklisted": "Bloqueado"
+    },
+    "run": {
+      "show": "Exibir",
+      "cancel": "Parar",
+      "fileOnly": "Este relatório está disponível apenas como arquivo.",
+      "statuses": {
+        "queued": "Aguardando início…",
+        "running": "Preparando o relatório…",
+        "completed": "Pronto",
+        "failed": "Falhou",
+        "cancelled": "Interrompido"
+      }
+    },
+    "orientation": {
+      "portrait": "Retrato",
+      "landscape": "Paisagem"
+    },
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "docx": "Word",
+      "csv": "CSV",
+      "html": "Página de impressão"
+    },
+    "download": {
+      "action": "Baixar",
+      "format": "Tipo de arquivo",
+      "orientation": "Orientação da página",
+      "done": "Arquivo baixado.",
+      "htmlFallback": "O PDF não está disponível no servidor no momento, então a página de impressão foi baixada. Abra-a e imprima em PDF.",
+      "truncated": "O arquivo está incompleto porque atingiu o limite de linhas. Restrinja os filtros e baixe novamente."
+    },
+    "table": {
+      "empty": "Nada a exibir para estes filtros.",
+      "total": "Total",
+      "truncated": "Apenas parte das linhas é exibida. Baixe o arquivo para ver tudo."
+    }
+  },
+  "financial": {
+    "title": "Relatórios financeiros",
+    "description": "Balancete por nível, comparativo anual, balancete pós-encerramento e relatórios de impostos, todos disponíveis em cada formato ativado.",
+    "tabs": {
+      "levels": "Balancete por nível",
+      "yoy": "Ano a ano",
+      "postClosing": "Balancete pós-encerramento",
+      "salesTax": "Imposto sobre vendas",
+      "declaration": "Resumo da declaração"
+    },
+    "asOf": "Em",
+    "depth": "Níveis de contas",
+    "level": "Até o nível {{level}}",
+    "form": "Formulário da declaração",
+    "forms": {
+      "JO_GST": "Imposto geral sobre vendas",
+      "JO_SPECIAL": "Imposto especial sobre vendas"
+    },
+    "hideZero": "Ocultar saldos zerados",
+    "pickPeriod": "Escolha as datas inicial e final para ver este relatório.",
+    "account": "Conta",
+    "basis": "Baseado em",
+    "bases": {
+      "period": "Movimento do período",
+      "closing": "Saldo final"
+    },
+    "expand": "Mostrar subcontas",
+    "notBalanced": "O balancete não está equilibrado",
+    "difference": "Diferença: {{value}}",
+    "cols": {
+      "opening_debit": "Débito inicial",
+      "opening_credit": "Crédito inicial",
+      "period_debit": "Débito do período",
+      "period_credit": "Crédito do período",
+      "closing_debit": "Débito final",
+      "closing_credit": "Crédito final",
+      "current": "Este ano",
+      "prior": "Ano passado",
+      "change": "Variação",
+      "change_pct": "Variação %",
+      "debit": "Débito",
+      "credit": "Crédito"
+    },
+    "net": {
+      "current": "Resultado líquido deste ano",
+      "prior": "Resultado líquido do ano passado",
+      "change": "Variação",
+      "change_pct": "Variação %"
+    },
+    "warnings": {
+      "YEAR_NOT_CLOSED": "O exercício financeiro ainda não foi encerrado",
+      "NO_CLOSE_RECORD": "Equilibrado, mas não há encerramento do ano aprovado"
+    },
+    "pnlRemaining": "Receitas e despesas ainda em aberto: {{value}}",
+    "reconciliation": {
+      "differences": "O livro de impostos e as contas de impostos não conferem",
+      "accounts_not_mapped": "As contas de impostos ainda não estão vinculadas, então a conciliação não pode ser executada"
+    },
+    "tax": {
+      "document_type": "Documento",
+      "document_number": "Número",
+      "document_date": "Data",
+      "party_name": "Cliente",
+      "treatment": "Tratamento",
+      "tax_rate": "Alíquota",
+      "taxable_base": "Base de cálculo",
+      "tax_amount": "Imposto",
+      "net_amount": "Total"
+    },
+    "notOfficial": "Resumo interno — não é uma declaração oficial",
+    "netPayable": "Imposto líquido a pagar"
+  },
+  "operations": {
+    "title": "Relatórios de vendas e estoque",
+    "description": "Relatórios de contas a receber e de estoque: veja na tela ou baixe.",
+    "tabs": {
+      "sales": "Contas a receber",
+      "inventory": "Estoque"
+    },
+    "report": "Relatório",
+    "result": "Resultado",
+    "asOf": "Em",
+    "days": "Dias",
+    "search": "Pesquisar",
+    "status": "Status",
+    "minDays": "Inativo há pelo menos (dias)",
+    "minDaysOverdue": "Vencido há pelo menos (dias)",
+    "fillRequired": "Preencha os filtros obrigatórios para ver este relatório.",
+    "batchStatuses": {
+      "blocked": "Bloqueado",
+      "expired": "Vencido"
+    },
+    "sales": {
+      "customer-balances": "Saldos de clientes",
+      "aging": "Aging de contas a receber",
+      "open-invoices": "Faturas em aberto",
+      "receipt-vouchers": "Recibos",
+      "customer-cards": "Cadastro de clientes",
+      "cheque-portfolio": "Carteira de cheques",
+      "dormant-customers": "Clientes inativos"
+    },
+    "inventory": {
+      "stock-balances": "Saldos de estoque",
+      "movement-summary": "Resumo de movimentação de itens",
+      "expiry": "Relatório de validade",
+      "batches": "Lotes",
+      "dead-stock": "Estoque de baixo giro",
+      "shortages": "Faltas de estoque",
+      "manual-adjustments": "Ajustes manuais",
+      "count-variances": "Diferenças de inventário"
+    }
+  },
+  "exports": {
+    "title": "Exportações em Excel e CSV",
+    "description": "Baixe qualquer lista principal em Excel ou CSV com os filtros que escolher.",
+    "empty": "Nenhuma exportação disponível para você",
+    "sheetHint": "Defina os filtros e depois baixe.",
+    "requiredHint": "Preencha primeiro os filtros obrigatórios."
+  },
+  "data": {
+    "title": "Importar e exportar dados",
+    "description": "Baixe um modelo, verifique seu arquivo sem salvar e depois importe. Solicite exportações de várias listas de uma vez.",
+    "tabs": {
+      "entities": "Listas",
+      "imports": "Histórico de importações",
+      "jobs": "Solicitações de exportação"
+    },
+    "entity": "Lista",
+    "kind": "Tipo",
+    "kinds": {
+      "master": "Dados mestres",
+      "transaction": "Transações"
+    },
+    "importStatus": "Importação",
+    "importable": "Pode importar",
+    "exportOnly": "Somente exportação",
+    "active": "Ativado",
+    "actions": "Ações",
+    "sensitive": "Sensível",
+    "template": "Baixar modelo",
+    "when": "Quando",
+    "by": "Por",
+    "importsEmpty": "Nenhuma importação ainda.",
+    "entities": {
+      "opening-stock": "Estoque inicial",
+      "journal-opening-balances": "Lançamento de saldos iniciais"
+    },
+    "import": {
+      "open": "Importar um arquivo",
+      "title": "Importar {{entity}}",
+      "hint": "Verifique o arquivo primeiro — nada é salvo até você importar.",
+      "file": "Arquivo Excel ou CSV",
+      "fileHint": "Use o modelo; a primeira planilha é lida.",
+      "remove": "Remover arquivo",
+      "onDuplicate": "Quando uma linha já existe",
+      "modes": {
+        "insert_only": "Parar com erro",
+        "skip": "Ignorar",
+        "upsert": "Atualizar"
+      },
+      "allOrNothing": "Tudo ou nada",
+      "allOrNothingHint": "Qualquer erro cancela toda a importação.",
+      "validate": "Verificar arquivo",
+      "commit": "Importar",
+      "clean": "O arquivo não tem erros. Você já pode importar.",
+      "notAtomic": "Esta lista é importada linha a linha: as linhas recusadas pelo sistema são informadas e as demais são salvas.",
+      "ignored": "Colunas ignoradas: {{columns}}",
+      "row": "Linha",
+      "column": "Coluna",
+      "message": "Problema",
+      "done_one": "{{count}} linha importada.",
+      "done_other": "{{count}} linhas importadas.",
+      "counts": {
+        "total_rows": "Linhas",
+        "valid_rows": "Válidas",
+        "invalid_rows": "Com erros",
+        "failed": "Com falha",
+        "inserted": "Importadas"
+      }
+    },
+    "jobs": {
+      "title": "Solicitações de exportação",
+      "description": "Exportações de várias listas. Uma exportação completa exige um motivo, sua senha e a aprovação de outra pessoa; o arquivo é baixado uma única vez, em até duas horas.",
+      "new": "Nova exportação",
+      "newTitle": "Nova exportação",
+      "newHint": "Escolha as listas a exportar juntas.",
+      "entities": "Listas",
+      "pickOne": "Escolha pelo menos uma lista.",
+      "format": "Tipo de arquivo",
+      "full": "Exportação completa",
+      "fullBadge": "Exportação completa",
+      "fullNotice": "Esta é uma exportação completa",
+      "fullNoticeHint": "Exige um motivo, sua senha e a aprovação de outra pessoa.",
+      "reason": "Motivo",
+      "reasonError": "Escreva pelo menos {{min}} caracteres.",
+      "password": "Sua senha",
+      "passwordError": "Digite sua senha.",
+      "showPassword": "Mostrar senha",
+      "hidePassword": "Ocultar senha",
+      "create": "Criar exportação",
+      "requestApproval": "Solicitar aprovação",
+      "waiting": "Solicitação enviada. Aguarda aprovação.",
+      "ready": "A exportação está pronta para baixar.",
+      "empty": "Nenhuma solicitação de exportação ainda.",
+      "download": "Baixar",
+      "downloaded": "Arquivo baixado. Não é possível baixá-lo novamente.",
+      "approve": "Aprovar",
+      "approved": "Exportação aprovada.",
+      "reject": "Rejeitar",
+      "rejectTitle": "Rejeitar exportação",
+      "rejectHint": "O solicitante verá sua observação.",
+      "note": "Observação",
+      "rejected": "Exportação rejeitada.",
+      "cancel": "Cancelar solicitação",
+      "cancelled": "Solicitação cancelada.",
+      "statuses": {
+        "pending_approval": "Aguardando aprovação",
+        "ready": "Pronta",
+        "rejected": "Rejeitada",
+        "cancelled": "Cancelada",
+        "downloaded": "Baixada",
+        "expired": "Expirada",
+        "failed": "Com falha",
+        "other": "Desconhecido"
+      }
+    }
+  },
+  "letterhead": {
+    "pageTitle": "Papel timbrado e arquivos",
+    "pageDescription": "O cabeçalho de todo relatório impresso, os tipos de arquivo que podem ser baixados e o registro de impressões.",
+    "title": "Papel timbrado",
+    "description": "Logotipo, nome, endereço e rodapé impressos nos relatórios. O papel timbrado de uma filial substitui o do restaurante.",
+    "scope": "Papel timbrado de",
+    "company": "Restaurante inteiro",
+    "branchHint": "Os campos vazios usam o papel timbrado do restaurante.",
+    "fields": {
+      "org_name": "Nome (inglês)",
+      "org_name_ar": "Nome (árabe)",
+      "address": "Endereço (inglês)",
+      "address_ar": "Endereço (árabe)",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "tax_number": "Número fiscal",
+      "footer_note": "Nota de rodapé",
+      "copyright_text": "Linha de direitos autorais",
+      "accent_color": "Cor de destaque",
+      "paper_size": "Tamanho do papel",
+      "show_printed_by": "Mostrar quem imprimiu e quando"
+    },
+    "pickColor": "Escolher cor",
+    "colorError": "Use uma cor como #1F4E79.",
+    "uploadLogo": "Enviar logotipo",
+    "replaceLogo": "Substituir logotipo",
+    "clearLogo": "Remover logotipo",
+    "logoSaved": "Logotipo salvo.",
+    "logoCleared": "Logotipo removido.",
+    "logoErrors": {
+      "type": "Use uma imagem PNG, JPG ou WebP.",
+      "size": "O logotipo deve ter no máximo 1 MB."
+    },
+    "saved": "Papel timbrado salvo."
+  },
+  "output": {
+    "title": "Tipos de arquivo",
+    "description": "Escolha quais tipos de arquivo as pessoas podem baixar.",
+    "engine": "Mecanismo de PDF:",
+    "engines": {
+      "playwright": "Mecanismo do navegador",
+      "puppeteer": "Mecanismo do navegador",
+      "chromium": "Mecanismo do navegador",
+      "pure-js": "Mecanismo integrado",
+      "html": "Somente página de impressão",
+      "none": "Indisponível"
+    },
+    "htmlFallback": "Usar a página de impressão quando o PDF não estiver disponível",
+    "htmlFallbackHint": "As pessoas recebem uma página pronta para impressão que podem salvar como PDF.",
+    "saved": "Configurações de arquivo salvas."
+  },
+  "printLog": {
+    "title": "Registro de impressões",
+    "description": "Relatórios impressos ou baixados com o papel timbrado.",
+    "empty": "Nada impresso ainda.",
+    "when": "Quando",
+    "report": "Relatório",
+    "format": "Tipo de arquivo",
+    "by": "Por"
   }
 }

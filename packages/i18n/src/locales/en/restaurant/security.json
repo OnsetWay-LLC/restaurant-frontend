@@ -339,8 +339,39 @@
       "errors": {
         "phrase": "Type {{phrase}} exactly.",
         "password": "Enter your password."
-      }
-    }
+      },
+      "signInAgain": "Sign in again — the app will reload."
+    },
+    "nightly": {
+      "title": "Automatic backup",
+      "enabled": "Take a backup automatically",
+      "hint": "No automatic backup has run yet.",
+      "last": "Last automatic backup: {{date}}",
+      "hour": "Hour (server time, 0–23)",
+      "hourError": "Enter an hour from 0 to 23.",
+      "retention": "Keep backups for (days)",
+      "retentionHint": "Automatic backups older than this are deleted. Manual backups and the last good backup are kept.",
+      "retentionError": "Enter from 1 to 3650 days.",
+      "interval": "How often",
+      "every_one": "Every hour",
+      "every_other": "Every {{count}} hours",
+      "save": "Save"
+    },
+    "kinds": {
+      "manual": "Manual",
+      "scheduled": "Automatic",
+      "pre_restore": "Before restore"
+    },
+    "kindFilter": "Backup type",
+    "allKinds": "All types",
+    "fileMissing": "File removed from the server",
+    "download": "Download",
+    "downloadWarning": "This file holds all customer and staff data. Keep it somewhere safe.",
+    "delete": "Delete",
+    "deleteTitle": "Delete backup",
+    "deleteHint": "Backup of {{date}}.",
+    "deleteWarning": "The backup file will be removed from the server and can't be restored.",
+    "deleted": "Backup deleted."
   },
   "restoreRequests": {
     "title": "Restore approvals",

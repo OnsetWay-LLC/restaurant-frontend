@@ -649,6 +649,65 @@
         "group_one": "A cozinha não confirmou uma alteração do pedido",
         "group_other": "A cozinha não confirmou {{count}} alterações do pedido"
       }
+    },
+    "rtg": {
+      "low_rating": {
+        "title": "Avaliação baixa no pedido {{order_no}}",
+        "group_one": "Uma avaliação baixa de um cliente",
+        "group_other": "{{count}} avaliações baixas de clientes"
+      },
+      "low_item_rating": {
+        "title": "Um prato recebeu uma avaliação baixa no pedido {{order_no}}",
+        "group_one": "Uma avaliação baixa de um prato",
+        "group_other": "{{count}} avaliações baixas de pratos"
+      }
+    },
+    "qlt": {
+      "alert_critical": {
+        "title": "Alerta de qualidade crítico",
+        "group_one": "Alerta de qualidade crítico",
+        "group_other": "{{count}} alertas de qualidade críticos"
+      },
+      "alert_warning": {
+        "title": "Alerta de qualidade",
+        "group_one": "Alerta de qualidade",
+        "group_other": "{{count}} alertas de qualidade"
+      },
+      "alert_info": {
+        "title": "Aviso de qualidade"
+      },
+      "approval_pending": {
+        "title": "Um registro de qualidade aguarda sua aprovação",
+        "group_one": "Um registro de qualidade aguarda sua aprovação",
+        "group_other": "{{count}} registros de qualidade aguardam sua aprovação"
+      },
+      "approval_result": {
+        "title": "Sua solicitação de qualidade foi decidida"
+      }
+    },
+    "recipe": {
+      "approval_pending": {
+        "title": "Uma versão de receita aguarda sua aprovação",
+        "group_one": "Uma versão de receita aguarda sua aprovação",
+        "group_other": "{{count}} versões de receita aguardam sua aprovação"
+      },
+      "approved": {
+        "title": "Sua receita foi aprovada"
+      },
+      "rejected": {
+        "title": "Sua receita foi devolvida"
+      },
+      "substitute_pending": {
+        "title": "Um ingrediente substituto aguarda sua aprovação",
+        "group_one": "Um ingrediente substituto aguarda sua aprovação",
+        "group_other": "{{count}} ingredientes substitutos aguardam sua aprovação"
+      },
+      "substitute_approved": {
+        "title": "Seu substituto foi aprovado"
+      },
+      "substitute_rejected": {
+        "title": "Seu substituto foi recusado"
+      }
     }
   },
   "announcement": {

@@ -355,7 +355,8 @@
       "cleared": "Eingelöst",
       "bounced": "Geplatzt",
       "replaced": "Ersetzt",
-      "written_off": "Abgeschrieben"
+      "written_off": "Abgeschrieben",
+      "other": "Sonstige"
     },
     "buckets": {
       "overdue": "Überfällig",
@@ -960,5 +961,268 @@
     "bankLineHint": "Wie in der Auszugszeile angegeben.",
     "matched": "Zahlung abgeglichen",
     "matchedAt": "Abgeglichen am"
+  },
+  "returns": {
+    "dispositions": {
+      "restock": "Zurück ins Lager",
+      "waste": "Verlust",
+      "none": "Keine Bestandsänderung"
+    },
+    "sources": {
+      "explicit": "Für den Artikel gewählt",
+      "request": "Für die ganze Rückgabe gewählt",
+      "reason": "Aus dem Rückgabegrund",
+      "default": "Standard der Filiale",
+      "amount": "Nur Betrag"
+    },
+    "stockStatus": {
+      "processing": "Wird aktualisiert",
+      "done": "Aktualisiert",
+      "partial": "Teilweise aktualisiert",
+      "none": "Keine Änderung",
+      "failed": "Nicht aktualisiert"
+    },
+    "methods": {
+      "original": "Wie bezahlt",
+      "store_credit": "Guthaben des Kunden",
+      "other": "Sonstiges"
+    },
+    "reasons": {
+      "customer_complaint": "Kundenbeschwerde",
+      "wrong_order": "Falsche Bestellung",
+      "quality_issue": "Qualitätsproblem",
+      "overcharge": "Zu viel berechnet",
+      "other": "Sonstiges"
+    },
+    "effects": {
+      "title": "Bestand und Kasse",
+      "stock": "Bestand",
+      "restocked": "Zurück im Lager (Kosten)",
+      "waste": "Verlust (Kosten)",
+      "cashOut": "Aus der Kasse entnommen",
+      "drawerAfter": "Erwarteter Kassenstand danach",
+      "disposition": "Was passiert ist",
+      "cost": "Kosten",
+      "shortfall": "In der Kasse war nicht genug Bargeld für diese Rückgabe.",
+      "failed": "Das Geld ist raus, aber der Bestand ist nicht zurückgekommen. Das System versucht es von selbst erneut; du kannst es jetzt wiederholen.",
+      "retry": "Bestand erneut versuchen",
+      "retrying": "Neuer Versuch…",
+      "retried": "Bestand erneut versucht"
+    },
+    "drawer": {
+      "title": "Aus dieser Kasse bezahlte Rückgaben",
+      "hint": "Bar-Rückgaben {{amount}} – bereits vom erwarteten Bargeld abgezogen."
+    },
+    "report": {
+      "title": "Rückgabebericht",
+      "description": "Was zurückging, wie es bezahlt wurde und was mit dem Bestand geschah.",
+      "empty": "Keine Rückgaben in diesem Zeitraum",
+      "emptyHint": "Rückgaben an der Kasse erscheinen hier.",
+      "refunds": "Rückgaben",
+      "cashOut": "Bargeld aus Kassen",
+      "restocked": "Zurück im Lager (Kosten)",
+      "waste": "Verlust (Kosten)",
+      "shortfalls": "Kassen mit zu wenig Bargeld",
+      "byMethod": "Nach Zahlungsart",
+      "byReason": "Nach Grund",
+      "byDisposition": "Nach Verbleib im Bestand",
+      "stockStatus": "Bestandsaktualisierungen",
+      "topItems": "Am häufigsten zurückgegebene Artikel",
+      "count": "Anzahl",
+      "amount": "Betrag"
+    },
+    "settings": {
+      "title": "Rückgaben",
+      "hint": "Was mit Bestand und Bargeld passiert, wenn die Kasse eine Bestellung zurücknimmt.",
+      "isDefault": "Standardregeln",
+      "autoRestock": "Zurückgegebene Artikel ins Lager buchen",
+      "autoRestockHint": "Wenn aus, ändern Rückgaben den Bestand nur auf Auswahl.",
+      "default": "Standardmäßig",
+      "defaultHint": "Gilt, wenn die Kasse nichts wählt und der Grund nicht entscheidet.",
+      "wasteReasons": "Gründe, die Verlust bedeuten",
+      "wasteReasonsHint": "Artikel, die aus diesen Gründen zurückkommen, werden als Verlust gebucht.",
+      "noneReasons": "Gründe ohne Bestandsänderung",
+      "noneReasonsHint": "Artikel, die aus diesen Gründen zurückkommen, ändern den Bestand nicht.",
+      "overlap": "Ein Grund kann nicht in beiden Listen stehen.",
+      "blockCash": "Bar-Rückgaben über dem Kassenstand sperren",
+      "blockCashHint": "Die Rückgabe wird abgelehnt, wenn die Kasse nicht genug Bargeld enthält."
+    }
+  },
+  "ratings": {
+    "title": "Gästebewertungen",
+    "description": "Was Gäste über ihren Besuch gesagt haben, mit Antworten und Prüfung.",
+    "view": "Anzeigen",
+    "views": {
+      "all": "Alle Bewertungen",
+      "queue": "Zu prüfen",
+      "alerts": "Warnungen"
+    },
+    "status": "Status",
+    "statuses": {
+      "published": "Veröffentlicht",
+      "flagged": "Zu prüfen",
+      "hidden": "Ausgeblendet",
+      "removed_soft": "Entfernt"
+    },
+    "anyStatus": "Jeder Status",
+    "anyStars": "Beliebige Sterne",
+    "minStars": "Mindestens",
+    "maxStars": "Höchstens",
+    "stars_one": "{{count}} Stern",
+    "stars_other": "{{count}} Sterne",
+    "channel": "Quelle",
+    "anyChannel": "Jede Quelle",
+    "channels": {
+      "invoice_qr": "QR auf dem Beleg",
+      "sms": "SMS",
+      "table_qr": "QR am Tisch",
+      "direct_app": "Website / App",
+      "staff": "Vom Personal eingegeben",
+      "kiosk_survey": "Kiosk",
+      "platform": "Lieferplattform"
+    },
+    "unanswered": "Noch nicht beantwortet",
+    "empty": "Noch keine Bewertungen",
+    "emptyHint": "Bewertungen erscheinen hier, sobald Gäste ihren Besuch bewerten.",
+    "queueEmpty": "Nichts zu prüfen",
+    "queueHint": "Verdächtige Bewertungen warten hier, bevor sie zählen.",
+    "alertsEmpty": "Keine Warnungen",
+    "alertsHint": "Niedrige Bewertungen lösen hier eine Warnung aus.",
+    "alertLow": "Niedrige Bewertung ({{stars}}★) bei Bestellung {{no}}",
+    "alertItem": "Niedrige Gerichtbewertung bei Bestellung {{no}}",
+    "overallOf": "{{count}} von 5",
+    "verified": "Bestätigter Besuch",
+    "verifiedLabel": "Bestätigter Besuch",
+    "replied": "Beantwortet",
+    "order": "Bestellung {{no}}",
+    "one": "Bewertung",
+    "back": "Zurück zu den Bewertungen",
+    "tabs": "Bereiche der Bewertungen",
+    "summary": "Bewertung",
+    "axes": {
+      "food": "Essen",
+      "service": "Service",
+      "ambiance": "Ambiente",
+      "waiter": "Kellner"
+    },
+    "branch": "Filiale",
+    "waiter": "Kellner",
+    "customer": "Gast",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "yes": "Ja",
+    "no": "Nein",
+    "dishes": "Gerichte",
+    "signals": "Hinweise zur Prüfung",
+    "fraudScore": "Verdachtswert: {{score}} / 100",
+    "flags": {
+      "other": "Ungewöhnliches Muster"
+    },
+    "reply": "Dem Gast antworten",
+    "replyNew": "Deine Antwort",
+    "replyReplace": "Antwort ersetzen",
+    "sendReply": "Antwort senden",
+    "replySaved": "Antwort gespeichert",
+    "replyClosed": "Auf ausgeblendete oder entfernte Bewertungen kann nicht geantwortet werden.",
+    "moderate": "Prüfen",
+    "moderateHint": "Ausblenden oder Entfernen braucht einen Grund.",
+    "actions": {
+      "publish": "Veröffentlichen",
+      "hide": "Ausblenden",
+      "flag": "Zur Prüfung senden",
+      "remove": "Entfernen"
+    },
+    "reason": "Grund",
+    "reasonShort": "Schreibe mindestens 3 Zeichen.",
+    "moderated": "Bewertung aktualisiert",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "page": "Seite {{page}} von {{count}}",
+    "goToPage": "Zu Seite {{page}}",
+    "pages": "Seiten",
+    "analytics": {
+      "title": "Bewertungs-Dashboard",
+      "description": "Nur veröffentlichte Bewertungen.",
+      "rangeHint": "Ohne Datum: die letzten 30 Tage.",
+      "export": "CSV exportieren",
+      "exporting": "Wird exportiert…",
+      "empty": "Keine Bewertungen in diesem Zeitraum",
+      "avg_one": "Durchschnitt aus {{count}} Bewertung",
+      "avg_other": "Durchschnitt aus {{count}} Bewertungen",
+      "low": "Niedrige Bewertungen",
+      "responded": "Beantwortet",
+      "flagged": "Wartet auf Prüfung",
+      "axes": "Durchschnitte",
+      "distribution": "Sterne",
+      "trend": "Im Zeitverlauf",
+      "bucket": "Gruppieren nach",
+      "buckets": {
+        "day": "Tag",
+        "week": "Woche",
+        "month": "Monat"
+      },
+      "byChannel": "Nach Quelle",
+      "branches": "Nach Filiale",
+      "items": "Nach Gericht",
+      "sort": "Sortieren",
+      "sorts": {
+        "worst": "Niedrigste zuerst",
+        "best": "Höchste zuerst",
+        "count": "Meistbewertet"
+      },
+      "item": "Gericht",
+      "count": "Bewertungen",
+      "average": "Durchschnitt",
+      "last": "Zuletzt bewertet",
+      "noItems": "Noch keine Gerichtbewertungen",
+      "waiters": "Nach Kellner",
+      "minCount_one": "Angezeigt ab {{count}} Bewertung",
+      "minCount_other": "Angezeigt ab {{count}} Bewertungen",
+      "noWaiters": "Noch keine Kellnerbewertungen",
+      "notEnough": "Nicht genug Daten"
+    },
+    "settings": {
+      "title": "Bewertungseinstellungen",
+      "description": "Pro Filiale: Links, Warnungen, Missbrauchsgrenzen und Versand.",
+      "readOnly": "Du kannst diese Einstellungen ansehen, aber nicht ändern.",
+      "general": "Allgemein",
+      "alerts": "Warnungen",
+      "abuse": "Missbrauchsschutz",
+      "dispatch": "Link nach dem Besuch senden",
+      "dispatchHint": "SMS sind aus, bis ein Anbieter eingerichtet ist.",
+      "saved": "Bewertungseinstellungen gespeichert",
+      "fields": {
+        "enabled": "Bewertungen an",
+        "autoLinkEnabled": "Für jede bezahlte Bestellung einen Link erstellen",
+        "tokenValidDays": "Link gültig für (Tage)",
+        "alertEnabled": "Warnung bei niedrigen Bewertungen",
+        "lowThreshold": "Niedrige Bewertung bei höchstens (Sterne)",
+        "itemLowThreshold": "Niedrige Gerichtbewertung bei höchstens (Sterne)",
+        "fraudMaxAttempts": "Meiste Versuche von einem Gerät",
+        "fraudWindowMinutes": "Innerhalb von (Minuten)",
+        "dispatchEnabled": "Link per Nachricht senden",
+        "dispatchDelayMinutes": "Senden nach (Minuten)"
+      },
+      "hints": {
+        "enabled": "Wenn aus, können Gäste diese Filiale nicht bewerten.",
+        "autoLinkEnabled": "Der Link wird als QR auf den Beleg gedruckt.",
+        "tokenValidDays": "1 bis 90 Tage.",
+        "alertEnabled": "Die Leitung wird sofort informiert.",
+        "lowThreshold": "1 bis 4 Sterne.",
+        "itemLowThreshold": "1 bis 4 Sterne.",
+        "fraudMaxAttempts": "Weitere Versuche werden zur Prüfung zurückgehalten.",
+        "fraudWindowMinutes": "Das Zeitfenster für die Versuche.",
+        "dispatchEnabled": "An Gäste, die eine Telefonnummer angegeben haben.",
+        "dispatchDelayMinutes": "Nachdem die Rechnung bezahlt ist."
+      },
+      "problems": {
+        "tokenValidDays": "Gib 1 bis 90 ein.",
+        "lowThreshold": "Gib 1 bis 4 ein.",
+        "itemLowThreshold": "Gib 1 bis 4 ein.",
+        "fraudMaxAttempts": "Gib eine ganze Zahl über null ein.",
+        "fraudWindowMinutes": "Gib eine ganze Zahl über null ein.",
+        "dispatchDelayMinutes": "Gib eine ganze Zahl ein."
+      }
+    }
   }
 }

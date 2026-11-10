@@ -339,8 +339,39 @@
       "errors": {
         "phrase": "Geben Sie {{phrase}} genau so ein.",
         "password": "Geben Sie Ihr Passwort ein."
-      }
-    }
+      },
+      "signInAgain": "Melden Sie sich erneut an – die App wird neu geladen."
+    },
+    "nightly": {
+      "title": "Automatische Sicherung",
+      "enabled": "Automatisch sichern",
+      "hint": "Es lief noch keine automatische Sicherung.",
+      "last": "Letzte automatische Sicherung: {{date}}",
+      "hour": "Stunde (Serverzeit, 0–23)",
+      "hourError": "Geben Sie eine Stunde von 0 bis 23 ein.",
+      "retention": "Sicherungen aufbewahren (Tage)",
+      "retentionHint": "Ältere automatische Sicherungen werden gelöscht. Manuelle Sicherungen und die letzte gute Sicherung bleiben erhalten.",
+      "retentionError": "Geben Sie 1 bis 3650 Tage ein.",
+      "interval": "Wie oft",
+      "every_one": "Jede Stunde",
+      "every_other": "Alle {{count}} Stunden",
+      "save": "Speichern"
+    },
+    "kinds": {
+      "manual": "Manuell",
+      "scheduled": "Automatisch",
+      "pre_restore": "Vor Wiederherstellung"
+    },
+    "kindFilter": "Sicherungstyp",
+    "allKinds": "Alle Typen",
+    "fileMissing": "Datei vom Server entfernt",
+    "download": "Herunterladen",
+    "downloadWarning": "Diese Datei enthält alle Kunden- und Mitarbeiterdaten. Bewahren Sie sie sicher auf.",
+    "delete": "Löschen",
+    "deleteTitle": "Sicherung löschen",
+    "deleteHint": "Sicherung vom {{date}}.",
+    "deleteWarning": "Die Sicherungsdatei wird vom Server entfernt und kann nicht wiederhergestellt werden.",
+    "deleted": "Sicherung gelöscht."
   },
   "restoreRequests": {
     "title": "Wiederherstellungsfreigaben",

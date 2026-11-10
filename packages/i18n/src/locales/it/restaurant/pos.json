@@ -355,7 +355,8 @@
       "cleared": "Incassato",
       "bounced": "Insoluto",
       "replaced": "Sostituito",
-      "written_off": "Stornato"
+      "written_off": "Stornato",
+      "other": "Altro"
     },
     "buckets": {
       "overdue": "In ritardo",
@@ -960,5 +961,268 @@
     "bankLineHint": "Come scritto sulla riga dell'estratto.",
     "matched": "Pagamento riconciliato",
     "matchedAt": "Riconciliato il"
+  },
+  "returns": {
+    "dispositions": {
+      "restock": "Torna in magazzino",
+      "waste": "Scarto",
+      "none": "Nessuna modifica di magazzino"
+    },
+    "sources": {
+      "explicit": "Scelto per l'articolo",
+      "request": "Scelto per tutto il reso",
+      "reason": "Dal motivo del reso",
+      "default": "Predefinito della sede",
+      "amount": "Solo importo"
+    },
+    "stockStatus": {
+      "processing": "In aggiornamento",
+      "done": "Aggiornato",
+      "partial": "Aggiornato in parte",
+      "none": "Nessuna modifica",
+      "failed": "Non aggiornato"
+    },
+    "methods": {
+      "original": "Come pagato",
+      "store_credit": "Saldo del portafoglio cliente",
+      "other": "Altro"
+    },
+    "reasons": {
+      "customer_complaint": "Reclamo del cliente",
+      "wrong_order": "Ordine sbagliato",
+      "quality_issue": "Problema di qualità",
+      "overcharge": "Addebito eccessivo",
+      "other": "Altro"
+    },
+    "effects": {
+      "title": "Magazzino e cassetto",
+      "stock": "Magazzino",
+      "restocked": "Tornato in magazzino (costo)",
+      "waste": "Scartato (costo)",
+      "cashOut": "Prelevato dal cassetto",
+      "drawerAfter": "Cassetto atteso dopo",
+      "disposition": "Cosa è successo",
+      "cost": "Costo",
+      "shortfall": "Nel cassetto non c'erano abbastanza contanti per questo reso.",
+      "failed": "I soldi sono usciti ma il magazzino non è tornato a posto. Il sistema riprova da solo; puoi riprovare ora.",
+      "retry": "Riprova il magazzino",
+      "retrying": "Nuovo tentativo…",
+      "retried": "Magazzino riprovato"
+    },
+    "drawer": {
+      "title": "Resi pagati da questo cassetto",
+      "hint": "Resi in contanti {{amount}} — già tolti dai contanti attesi."
+    },
+    "report": {
+      "title": "Rapporto resi",
+      "description": "Cosa è stato reso, come è stato pagato e cosa è successo al magazzino.",
+      "empty": "Nessun reso in questo periodo",
+      "emptyHint": "I resi fatti in cassa compaiono qui.",
+      "refunds": "Resi",
+      "cashOut": "Contanti usciti dai cassetti",
+      "restocked": "Tornato in magazzino (costo)",
+      "waste": "Scartato (costo)",
+      "shortfalls": "Cassetti rimasti a corto",
+      "byMethod": "Per metodo",
+      "byReason": "Per motivo",
+      "byDisposition": "Per destino del magazzino",
+      "stockStatus": "Aggiornamenti di magazzino",
+      "topItems": "Articoli più resi",
+      "count": "Numero",
+      "amount": "Importo"
+    },
+    "settings": {
+      "title": "Resi",
+      "hint": "Cosa succede a magazzino e contanti quando la cassa rende un ordine.",
+      "isDefault": "Regole predefinite",
+      "autoRestock": "Rimetti in magazzino gli articoli resi",
+      "autoRestockHint": "Se spento, i resi non muovono il magazzino salvo scelta.",
+      "default": "Per impostazione predefinita",
+      "defaultHint": "Usato quando il cassiere non sceglie e il motivo non decide.",
+      "wasteReasons": "Motivi che significano scarto",
+      "wasteReasonsHint": "Gli articoli resi per questi motivi vengono registrati come scarto.",
+      "noneReasons": "Motivi senza modifica di magazzino",
+      "noneReasonsHint": "Gli articoli resi per questi motivi non muovono il magazzino.",
+      "overlap": "Un motivo non può stare in entrambi gli elenchi.",
+      "blockCash": "Blocca i resi in contanti oltre il cassetto",
+      "blockCashHint": "Il reso viene rifiutato se nel cassetto non ci sono abbastanza contanti."
+    }
+  },
+  "ratings": {
+    "title": "Valutazioni degli ospiti",
+    "description": "Cosa hanno detto gli ospiti della loro visita, con risposte e verifica.",
+    "view": "Mostra",
+    "views": {
+      "all": "Tutte le valutazioni",
+      "queue": "Da verificare",
+      "alerts": "Avvisi"
+    },
+    "status": "Stato",
+    "statuses": {
+      "published": "Pubblicata",
+      "flagged": "Da verificare",
+      "hidden": "Nascosta",
+      "removed_soft": "Rimossa"
+    },
+    "anyStatus": "Qualsiasi stato",
+    "anyStars": "Qualsiasi numero di stelle",
+    "minStars": "Almeno",
+    "maxStars": "Al massimo",
+    "stars_one": "{{count}} stella",
+    "stars_other": "{{count}} stelle",
+    "channel": "Origine",
+    "anyChannel": "Qualsiasi origine",
+    "channels": {
+      "invoice_qr": "QR dello scontrino",
+      "sms": "SMS",
+      "table_qr": "QR del tavolo",
+      "direct_app": "Sito web / app",
+      "staff": "Inserita dal personale",
+      "kiosk_survey": "Chiosco",
+      "platform": "Piattaforma di consegna"
+    },
+    "unanswered": "Senza risposta",
+    "empty": "Ancora nessuna valutazione",
+    "emptyHint": "Le valutazioni compaiono qui quando gli ospiti valutano la visita.",
+    "queueEmpty": "Niente da verificare",
+    "queueHint": "Le valutazioni sospette aspettano qui prima di contare.",
+    "alertsEmpty": "Nessun avviso",
+    "alertsHint": "Le valutazioni basse generano un avviso qui.",
+    "alertLow": "Valutazione bassa ({{stars}}★) sull'ordine {{no}}",
+    "alertItem": "Valutazione bassa di un piatto sull'ordine {{no}}",
+    "overallOf": "{{count}} su 5",
+    "verified": "Visita verificata",
+    "verifiedLabel": "Visita verificata",
+    "replied": "Risposto",
+    "order": "Ordine {{no}}",
+    "one": "Valutazione",
+    "back": "Torna alle valutazioni",
+    "tabs": "Sezioni delle valutazioni",
+    "summary": "Valutazione",
+    "axes": {
+      "food": "Cibo",
+      "service": "Servizio",
+      "ambiance": "Atmosfera",
+      "waiter": "Cameriere"
+    },
+    "branch": "Sede",
+    "waiter": "Cameriere",
+    "customer": "Ospite",
+    "phone": "Telefono",
+    "email": "Email",
+    "yes": "Sì",
+    "no": "No",
+    "dishes": "Piatti",
+    "signals": "Segnali di verifica",
+    "fraudScore": "Punteggio di sospetto: {{score}} / 100",
+    "flags": {
+      "other": "Schema insolito"
+    },
+    "reply": "Rispondi all'ospite",
+    "replyNew": "La tua risposta",
+    "replyReplace": "Sostituisci la risposta",
+    "sendReply": "Invia risposta",
+    "replySaved": "Risposta salvata",
+    "replyClosed": "Non si può rispondere a valutazioni nascoste o rimosse.",
+    "moderate": "Verifica",
+    "moderateHint": "Nascondere o rimuovere richiede un motivo.",
+    "actions": {
+      "publish": "Pubblica",
+      "hide": "Nascondi",
+      "flag": "Manda in verifica",
+      "remove": "Rimuovi"
+    },
+    "reason": "Motivo",
+    "reasonShort": "Scrivi almeno 3 caratteri.",
+    "moderated": "Valutazione aggiornata",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "page": "Pagina {{page}} di {{count}}",
+    "goToPage": "Vai alla pagina {{page}}",
+    "pages": "Pagine",
+    "analytics": {
+      "title": "Dashboard delle valutazioni",
+      "description": "Solo valutazioni pubblicate.",
+      "rangeHint": "Senza date: gli ultimi 30 giorni.",
+      "export": "Esporta CSV",
+      "exporting": "Esportazione…",
+      "empty": "Nessuna valutazione in questo periodo",
+      "avg_one": "Media di {{count}} valutazione",
+      "avg_other": "Media di {{count}} valutazioni",
+      "low": "Valutazioni basse",
+      "responded": "Con risposta",
+      "flagged": "In attesa di verifica",
+      "axes": "Medie",
+      "distribution": "Stelle",
+      "trend": "Nel tempo",
+      "bucket": "Raggruppa per",
+      "buckets": {
+        "day": "Giorno",
+        "week": "Settimana",
+        "month": "Mese"
+      },
+      "byChannel": "Per origine",
+      "branches": "Per sede",
+      "items": "Per piatto",
+      "sort": "Ordina",
+      "sorts": {
+        "worst": "Prima le più basse",
+        "best": "Prima le più alte",
+        "count": "Più valutati"
+      },
+      "item": "Piatto",
+      "count": "Valutazioni",
+      "average": "Media",
+      "last": "Ultima valutazione",
+      "noItems": "Ancora nessuna valutazione dei piatti",
+      "waiters": "Per cameriere",
+      "minCount_one": "Mostrato da {{count}} valutazione",
+      "minCount_other": "Mostrato da {{count}} valutazioni",
+      "noWaiters": "Ancora nessuna valutazione dei camerieri",
+      "notEnough": "Dati insufficienti"
+    },
+    "settings": {
+      "title": "Impostazioni delle valutazioni",
+      "description": "Per sede: link, avvisi, limiti anti-abuso e invio.",
+      "readOnly": "Puoi vedere queste impostazioni ma non modificarle.",
+      "general": "Generali",
+      "alerts": "Avvisi",
+      "abuse": "Protezione dagli abusi",
+      "dispatch": "Invia il link dopo la visita",
+      "dispatchHint": "Gli SMS sono spenti finché non si configura un fornitore.",
+      "saved": "Impostazioni delle valutazioni salvate",
+      "fields": {
+        "enabled": "Valutazioni attive",
+        "autoLinkEnabled": "Crea un link per ogni ordine pagato",
+        "tokenValidDays": "Link valido per (giorni)",
+        "alertEnabled": "Avvisa per le valutazioni basse",
+        "lowThreshold": "Valutazione bassa fino a (stelle)",
+        "itemLowThreshold": "Valutazione bassa del piatto fino a (stelle)",
+        "fraudMaxAttempts": "Massimo di tentativi da un dispositivo",
+        "fraudWindowMinutes": "Entro (minuti)",
+        "dispatchEnabled": "Invia il link con un messaggio",
+        "dispatchDelayMinutes": "Invia dopo (minuti)"
+      },
+      "hints": {
+        "enabled": "Se spento, gli ospiti non possono valutare questa sede.",
+        "autoLinkEnabled": "Il link viene stampato sullo scontrino come QR.",
+        "tokenValidDays": "Da 1 a 90 giorni.",
+        "alertEnabled": "I responsabili vengono avvisati subito.",
+        "lowThreshold": "Da 1 a 4 stelle.",
+        "itemLowThreshold": "Da 1 a 4 stelle.",
+        "fraudMaxAttempts": "I tentativi in più vengono trattenuti per la verifica.",
+        "fraudWindowMinutes": "L'intervallo di tempo per i tentativi.",
+        "dispatchEnabled": "Agli ospiti che hanno lasciato un numero di telefono.",
+        "dispatchDelayMinutes": "Dopo il pagamento del conto."
+      },
+      "problems": {
+        "tokenValidDays": "Inserisci da 1 a 90.",
+        "lowThreshold": "Inserisci da 1 a 4.",
+        "itemLowThreshold": "Inserisci da 1 a 4.",
+        "fraudMaxAttempts": "Inserisci un numero intero maggiore di zero.",
+        "fraudWindowMinutes": "Inserisci un numero intero maggiore di zero.",
+        "dispatchDelayMinutes": "Inserisci un numero intero."
+      }
+    }
   }
 }

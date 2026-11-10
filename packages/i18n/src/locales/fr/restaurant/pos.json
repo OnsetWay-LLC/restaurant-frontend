@@ -355,7 +355,8 @@
       "cleared": "Encaissé",
       "bounced": "Impayé",
       "replaced": "Remplacé",
-      "written_off": "Passé en perte"
+      "written_off": "Passé en perte",
+      "other": "Autre"
     },
     "buckets": {
       "overdue": "En retard",
@@ -960,5 +961,268 @@
     "bankLineHint": "Telle qu'écrite sur la ligne du relevé.",
     "matched": "Paiement rapproché",
     "matchedAt": "Rapproché le"
+  },
+  "returns": {
+    "dispositions": {
+      "restock": "Retour en stock",
+      "waste": "Perte",
+      "none": "Aucun changement de stock"
+    },
+    "sources": {
+      "explicit": "Choisi pour l'article",
+      "request": "Choisi pour tout le retour",
+      "reason": "D'après le motif du retour",
+      "default": "Défaut du site",
+      "amount": "Montant seulement"
+    },
+    "stockStatus": {
+      "processing": "Mise à jour",
+      "done": "Mis à jour",
+      "partial": "Mis à jour en partie",
+      "none": "Aucun changement",
+      "failed": "Non mis à jour"
+    },
+    "methods": {
+      "original": "Comme le paiement",
+      "store_credit": "Solde du portefeuille client",
+      "other": "Autre"
+    },
+    "reasons": {
+      "customer_complaint": "Plainte du client",
+      "wrong_order": "Mauvaise commande",
+      "quality_issue": "Problème de qualité",
+      "overcharge": "Trop facturé",
+      "other": "Autre"
+    },
+    "effects": {
+      "title": "Stock et tiroir",
+      "stock": "Stock",
+      "restocked": "Remis en stock (coût)",
+      "waste": "Perdu (coût)",
+      "cashOut": "Pris dans le tiroir",
+      "drawerAfter": "Tiroir attendu après",
+      "disposition": "Ce qui s'est passé",
+      "cost": "Coût",
+      "shortfall": "Le tiroir n'avait pas assez d'espèces pour ce retour.",
+      "failed": "L'argent est sorti mais le stock n'est pas revenu. Le système réessaie tout seul ; vous pouvez réessayer maintenant.",
+      "retry": "Réessayer le stock",
+      "retrying": "Nouvel essai…",
+      "retried": "Stock réessayé"
+    },
+    "drawer": {
+      "title": "Retours payés depuis ce tiroir",
+      "hint": "Retours en espèces {{amount}} — déjà déduits des espèces attendues."
+    },
+    "report": {
+      "title": "Rapport des retours",
+      "description": "Ce qui est revenu, comment c'était payé et ce qu'est devenu le stock.",
+      "empty": "Aucun retour sur cette période",
+      "emptyHint": "Les retours faits en caisse apparaissent ici.",
+      "refunds": "Retours",
+      "cashOut": "Espèces sorties des tiroirs",
+      "restocked": "Remis en stock (coût)",
+      "waste": "Perdu (coût)",
+      "shortfalls": "Tiroirs en manque",
+      "byMethod": "Par mode",
+      "byReason": "Par motif",
+      "byDisposition": "Par devenir du stock",
+      "stockStatus": "Mises à jour du stock",
+      "topItems": "Articles les plus retournés",
+      "count": "Nombre",
+      "amount": "Montant"
+    },
+    "settings": {
+      "title": "Retours",
+      "hint": "Ce qui arrive au stock et aux espèces quand la caisse retourne une commande.",
+      "isDefault": "Règles par défaut",
+      "autoRestock": "Remettre les articles retournés en stock",
+      "autoRestockHint": "Désactivé, les retours ne touchent pas le stock sauf choix contraire.",
+      "default": "Par défaut",
+      "defaultHint": "Utilisé quand le caissier ne choisit pas et que le motif ne décide pas.",
+      "wasteReasons": "Motifs qui signifient perte",
+      "wasteReasonsHint": "Les articles retournés pour ces motifs sont comptés en perte.",
+      "noneReasons": "Motifs sans changement de stock",
+      "noneReasonsHint": "Les articles retournés pour ces motifs ne bougent pas le stock.",
+      "overlap": "Un motif ne peut pas figurer dans les deux listes.",
+      "blockCash": "Bloquer les retours en espèces supérieurs au tiroir",
+      "blockCashHint": "Le retour est refusé si le tiroir n'a pas assez d'espèces."
+    }
+  },
+  "ratings": {
+    "title": "Avis des clients",
+    "description": "Ce que les clients ont dit de leur visite, avec réponses et vérification.",
+    "view": "Afficher",
+    "views": {
+      "all": "Tous les avis",
+      "queue": "À vérifier",
+      "alerts": "Alertes"
+    },
+    "status": "Statut",
+    "statuses": {
+      "published": "Publié",
+      "flagged": "À vérifier",
+      "hidden": "Masqué",
+      "removed_soft": "Supprimé"
+    },
+    "anyStatus": "Tous les statuts",
+    "anyStars": "Toutes les étoiles",
+    "minStars": "Au moins",
+    "maxStars": "Au plus",
+    "stars_one": "{{count}} étoile",
+    "stars_other": "{{count}} étoiles",
+    "channel": "Source",
+    "anyChannel": "Toutes les sources",
+    "channels": {
+      "invoice_qr": "QR du ticket",
+      "sms": "SMS",
+      "table_qr": "QR de la table",
+      "direct_app": "Site web / appli",
+      "staff": "Saisi par le personnel",
+      "kiosk_survey": "Borne",
+      "platform": "Plateforme de livraison"
+    },
+    "unanswered": "Pas encore de réponse",
+    "empty": "Pas encore d'avis",
+    "emptyHint": "Les avis apparaissent ici dès que les clients évaluent leur visite.",
+    "queueEmpty": "Rien à vérifier",
+    "queueHint": "Les avis suspects attendent ici avant d'être comptés.",
+    "alertsEmpty": "Aucune alerte",
+    "alertsHint": "Les notes basses déclenchent une alerte ici.",
+    "alertLow": "Note basse ({{stars}}★) sur la commande {{no}}",
+    "alertItem": "Note basse sur un plat de la commande {{no}}",
+    "overallOf": "{{count}} sur 5",
+    "verified": "Visite vérifiée",
+    "verifiedLabel": "Visite vérifiée",
+    "replied": "Répondu",
+    "order": "Commande {{no}}",
+    "one": "Avis",
+    "back": "Retour aux avis",
+    "tabs": "Sections des avis",
+    "summary": "Avis",
+    "axes": {
+      "food": "Cuisine",
+      "service": "Service",
+      "ambiance": "Ambiance",
+      "waiter": "Serveur"
+    },
+    "branch": "Site",
+    "waiter": "Serveur",
+    "customer": "Client",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "yes": "Oui",
+    "no": "Non",
+    "dishes": "Plats",
+    "signals": "Signaux de vérification",
+    "fraudScore": "Score de suspicion : {{score}} / 100",
+    "flags": {
+      "other": "Schéma inhabituel"
+    },
+    "reply": "Répondre au client",
+    "replyNew": "Votre réponse",
+    "replyReplace": "Remplacer la réponse",
+    "sendReply": "Envoyer la réponse",
+    "replySaved": "Réponse enregistrée",
+    "replyClosed": "On ne peut pas répondre à un avis masqué ou supprimé.",
+    "moderate": "Vérifier",
+    "moderateHint": "Masquer ou supprimer demande un motif.",
+    "actions": {
+      "publish": "Publier",
+      "hide": "Masquer",
+      "flag": "Envoyer à vérifier",
+      "remove": "Supprimer"
+    },
+    "reason": "Motif",
+    "reasonShort": "Écrivez au moins 3 caractères.",
+    "moderated": "Avis mis à jour",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} sur {{count}}",
+    "goToPage": "Aller à la page {{page}}",
+    "pages": "Pages",
+    "analytics": {
+      "title": "Tableau de bord des avis",
+      "description": "Avis publiés uniquement.",
+      "rangeHint": "Sans dates : les 30 derniers jours.",
+      "export": "Exporter en CSV",
+      "exporting": "Export en cours…",
+      "empty": "Aucun avis sur cette période",
+      "avg_one": "Moyenne de {{count}} avis",
+      "avg_other": "Moyenne de {{count}} avis",
+      "low": "Notes basses",
+      "responded": "Répondus",
+      "flagged": "En attente de vérification",
+      "axes": "Moyennes",
+      "distribution": "Étoiles",
+      "trend": "Dans le temps",
+      "bucket": "Regrouper par",
+      "buckets": {
+        "day": "Jour",
+        "week": "Semaine",
+        "month": "Mois"
+      },
+      "byChannel": "Par source",
+      "branches": "Par site",
+      "items": "Par plat",
+      "sort": "Trier",
+      "sorts": {
+        "worst": "Les plus basses d'abord",
+        "best": "Les plus hautes d'abord",
+        "count": "Les plus notés"
+      },
+      "item": "Plat",
+      "count": "Avis",
+      "average": "Moyenne",
+      "last": "Dernier avis",
+      "noItems": "Pas encore d'avis sur les plats",
+      "waiters": "Par serveur",
+      "minCount_one": "Affiché à partir de {{count}} avis",
+      "minCount_other": "Affiché à partir de {{count}} avis",
+      "noWaiters": "Pas encore d'avis sur les serveurs",
+      "notEnough": "Pas assez de données"
+    },
+    "settings": {
+      "title": "Réglages des avis",
+      "description": "Par site : liens, alertes, limites anti-abus et envoi.",
+      "readOnly": "Vous pouvez voir ces réglages mais pas les modifier.",
+      "general": "Général",
+      "alerts": "Alertes",
+      "abuse": "Protection contre les abus",
+      "dispatch": "Envoyer le lien après la visite",
+      "dispatchHint": "Les SMS sont désactivés tant qu'un fournisseur n'est pas configuré.",
+      "saved": "Réglages des avis enregistrés",
+      "fields": {
+        "enabled": "Avis activés",
+        "autoLinkEnabled": "Créer un lien pour chaque commande payée",
+        "tokenValidDays": "Lien valable (jours)",
+        "alertEnabled": "Alerter en cas de note basse",
+        "lowThreshold": "Note basse à (étoiles) ou moins",
+        "itemLowThreshold": "Note basse d'un plat à (étoiles) ou moins",
+        "fraudMaxAttempts": "Maximum d'essais depuis un appareil",
+        "fraudWindowMinutes": "En (minutes)",
+        "dispatchEnabled": "Envoyer le lien par message",
+        "dispatchDelayMinutes": "Envoyer après (minutes)"
+      },
+      "hints": {
+        "enabled": "Désactivé, les clients ne peuvent pas évaluer ce site.",
+        "autoLinkEnabled": "Le lien s'imprime sur le ticket sous forme de QR.",
+        "tokenValidDays": "De 1 à 90 jours.",
+        "alertEnabled": "Les responsables sont prévenus tout de suite.",
+        "lowThreshold": "De 1 à 4 étoiles.",
+        "itemLowThreshold": "De 1 à 4 étoiles.",
+        "fraudMaxAttempts": "Les essais en trop sont retenus pour vérification.",
+        "fraudWindowMinutes": "La fenêtre de temps pour les essais.",
+        "dispatchEnabled": "Aux clients qui ont laissé un numéro de téléphone.",
+        "dispatchDelayMinutes": "Après le paiement de l'addition."
+      },
+      "problems": {
+        "tokenValidDays": "Saisissez de 1 à 90.",
+        "lowThreshold": "Saisissez de 1 à 4.",
+        "itemLowThreshold": "Saisissez de 1 à 4.",
+        "fraudMaxAttempts": "Saisissez un nombre entier supérieur à zéro.",
+        "fraudWindowMinutes": "Saisissez un nombre entier supérieur à zéro.",
+        "dispatchDelayMinutes": "Saisissez un nombre entier."
+      }
+    }
   }
 }

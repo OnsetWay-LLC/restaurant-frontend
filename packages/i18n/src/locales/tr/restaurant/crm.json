@@ -135,7 +135,9 @@
     "notConnected": "Onay metni yetkilerinizle henüz gösterilemiyor (hafif bir erişim önerildi). İşaretlemeden önce müşteriye verilerinin nasıl kullanıldığını anlatın.",
     "agree": "Müşteri verilerinin saklanmasını kabul etti",
     "recordedAt": "Onay tarihi",
-    "source": "Onay kanalı"
+    "source": "Onay kanalı",
+    "noTextCashier": "Henüz bir onay metni tanımlanmamış. Bir yöneticiden CRM ayarlarına eklemesini isteyin ve kutuyu işaretlemeden önce müşteriye verilerinin nasıl kullanılacağını açıklayın.",
+    "noPermission": "Yetkilerinizle onay metnini göremezsiniz. Kutuyu işaretlemeden önce müşteriye verilerinin nasıl kullanılacağını açıklayın."
   },
   "blacklist": {
     "title": "Müşteriyi engelle",
@@ -182,7 +184,10 @@
     "occasions": "Özel günler",
     "visits": "Ziyaretler",
     "vip": "VIP",
-    "wallet": "Cüzdan"
+    "wallet": "Cüzdan",
+    "marketing": "Pazarlama",
+    "loyalty": "Sadakat",
+    "audit": "Değişiklik günlüğü"
   },
   "profile": {
     "contact": "İletişim",
@@ -208,7 +213,11 @@
     "none": "Henüz bir şey yok",
     "deleteTitle": "“{{value}}” silinsin mi?",
     "deleteHint": "Müşteri profilinden kaldırılır ve kasa artık görmez.",
-    "deleted": "Silindi"
+    "deleted": "Silindi",
+    "editTitle": "Tercihi düzenle",
+    "saved": "Kaydedildi",
+    "typeLocked": "Tür değiştirilemez. Değiştirmek için bu tercihi silip yenisini ekleyin.",
+    "hintEdit": "Alerjiler kasiyere ve mutfağa gösterilir. Her değişiklik kaydedilir."
   },
   "addresses": {
     "add": "Adres ekle",
@@ -359,7 +368,9 @@
     "type": "Tür",
     "balanceAfter": "Sonraki bakiye",
     "details": "Ayrıntılar",
-    "locked": "Bu profil kapalı: cüzdan yalnızca görüntülenebilir."
+    "locked": "Bu profil kapalı: cüzdan yalnızca görüntülenebilir.",
+    "decimalsHint_one": "En fazla {{count}} ondalık basamak",
+    "decimalsHint_other": "En fazla {{count}} ondalık basamak"
   },
   "segments": {
     "title": "Segmentler",
@@ -698,6 +709,62 @@
     "consent": "Önce müşteri kabul etmeli",
     "preferenceDuplicate": "Zaten profilde var",
     "customer": "Bir müşteri seçin",
-    "rectifyEmpty": "En az bir düzeltilmiş alanı doldurun"
+    "rectifyEmpty": "En az bir düzeltilmiş alanı doldurun",
+    "precision_one": "En fazla {{count}} ondalık basamak kullanın",
+    "precision_other": "En fazla {{count}} ondalık basamak kullanın"
+  },
+  "audit": {
+    "title": "Müşteri değişiklik günlüğü",
+    "description": "Müşteri dosyalarındaki her değişiklik: kimin yaptığı, ne zaman yapıldığı ve hangi alanların değiştiği.",
+    "hint": "Bu dosyadaki her değişiklik, en yenisi başta. Yalnızca değişen alanlar listelenir, değerleri değil.",
+    "empty": "Kayıtlı değişiklik yok",
+    "emptyHint": "Müşteri dosyalarındaki değişiklikler burada görünür.",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "by": "Yapan: {{name}}",
+    "bySystem": "Sistem tarafından",
+    "fieldsLine": "Değişenler: {{fields}}",
+    "change": "Değişiklik",
+    "openCustomer": "Müşteriyi aç",
+    "otherField": "Diğer alan",
+    "actions": {
+      "created": "Oluşturuldu",
+      "updated": "Güncellendi",
+      "phone_changed": "Telefon değiştirildi",
+      "blocked": "Engellendi",
+      "unblocked": "Engel kaldırıldı",
+      "merged": "Birleştirildi",
+      "anonymized": "Anonimleştirildi",
+      "deleted": "Silindi",
+      "preference_added": "Tercih eklendi",
+      "preference_updated": "Tercih güncellendi",
+      "preference_removed": "Tercih kaldırıldı",
+      "address_added": "Adres eklendi",
+      "address_updated": "Adres güncellendi",
+      "address_removed": "Adres kaldırıldı",
+      "note_added": "Not eklendi",
+      "note_removed": "Not kaldırıldı",
+      "occasion_added": "Özel gün eklendi",
+      "occasion_removed": "Özel gün kaldırıldı",
+      "wallet_topup": "Cüzdan yüklemesi",
+      "wallet_adjust": "Cüzdan düzeltmesi",
+      "vip_override": "VIP elle değiştirildi",
+      "consent_recorded": "Onay kaydedildi"
+    },
+    "fields": {
+      "full_name": "Ad",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "birth_date": "Doğum tarihi",
+      "gender": "Cinsiyet",
+      "preferred_language": "Dil",
+      "notes": "Notlar",
+      "is_blacklisted": "Engelli",
+      "blacklist_reason": "Engel nedeni",
+      "consent": "Onay",
+      "address": "Adres",
+      "vip_tier": "VIP seviyesi",
+      "tags": "Etiketler"
+    }
   }
 }

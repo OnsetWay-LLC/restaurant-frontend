@@ -339,8 +339,39 @@
       "errors": {
         "phrase": "Digite {{phrase}} exatamente.",
         "password": "Digite sua senha."
-      }
-    }
+      },
+      "signInAgain": "Entre novamente — o aplicativo será recarregado."
+    },
+    "nightly": {
+      "title": "Backup automático",
+      "enabled": "Fazer backup automaticamente",
+      "hint": "Nenhum backup automático foi executado ainda.",
+      "last": "Último backup automático: {{date}}",
+      "hour": "Hora (horário do servidor, 0–23)",
+      "hourError": "Digite uma hora de 0 a 23.",
+      "retention": "Manter backups por (dias)",
+      "retentionHint": "Backups automáticos mais antigos que isso são excluídos. Os backups manuais e o último backup válido são mantidos.",
+      "retentionError": "Digite de 1 a 3650 dias.",
+      "interval": "Frequência",
+      "every_one": "A cada hora",
+      "every_other": "A cada {{count}} horas",
+      "save": "Salvar"
+    },
+    "kinds": {
+      "manual": "Manual",
+      "scheduled": "Automático",
+      "pre_restore": "Antes da restauração"
+    },
+    "kindFilter": "Tipo de backup",
+    "allKinds": "Todos os tipos",
+    "fileMissing": "Arquivo removido do servidor",
+    "download": "Baixar",
+    "downloadWarning": "Este arquivo contém todos os dados de clientes e funcionários. Guarde-o em local seguro.",
+    "delete": "Excluir",
+    "deleteTitle": "Excluir backup",
+    "deleteHint": "Backup de {{date}}.",
+    "deleteWarning": "O arquivo de backup será removido do servidor e não poderá ser restaurado.",
+    "deleted": "Backup excluído."
   },
   "restoreRequests": {
     "title": "Aprovações de restauração",

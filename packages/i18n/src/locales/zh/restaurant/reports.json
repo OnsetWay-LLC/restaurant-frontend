@@ -105,5 +105,402 @@
     "errors": {
       "url": "请输入以 https:// 开头的完整网址"
     }
+  },
+  "centre": {
+    "title": "报表中心",
+    "description": "您有权运行的所有报表，按分组显示。打开后可设置筛选条件、在屏幕上查看或下载。",
+    "search": "搜索报表",
+    "group": "分组",
+    "allGroups": "所有分组",
+    "empty": "没有匹配的报表",
+    "close": "关闭",
+    "groups": {
+      "sales": "销售",
+      "inventory": "库存",
+      "hr": "人员",
+      "finance": "财务",
+      "accounting": "会计",
+      "purchasing": "采购",
+      "crm": "客户",
+      "pos": "销售点",
+      "delivery": "配送",
+      "loyalty": "会员积分",
+      "marketing": "营销",
+      "tax": "税务",
+      "recipes": "配方",
+      "dashboard": "仪表盘"
+    },
+    "modules": {
+      "inventory": "库存",
+      "purchasing": "采购",
+      "crm": "客户",
+      "pos": "销售点",
+      "sales": "企业销售",
+      "hr": "人员",
+      "accounting": "会计"
+    },
+    "params": {
+      "any": "任意",
+      "required": "必填",
+      "range": {
+        "order": "开始日期必须早于结束日期。",
+        "tooLong": "请选择不超过 366 天的期间。"
+      },
+      "date_from": "从",
+      "date_to": "至",
+      "from": "从",
+      "to": "至",
+      "as_of": "截至",
+      "branch_id": "分店",
+      "channel": "渠道",
+      "payment_method": "付款方式",
+      "search": "搜索",
+      "q": "搜索",
+      "status": "状态",
+      "hide_zero": "隐藏零余额",
+      "closing_mode": "结账分录",
+      "year": "年度",
+      "segment": "客群",
+      "blacklisted": "已冻结客户",
+      "business_date": "营业日",
+      "employment_status": "在职状态",
+      "overdue": "仅逾期",
+      "due_from": "到期起始",
+      "due_to": "到期截止",
+      "match_status": "匹配状态",
+      "payment_status": "付款状态",
+      "collection_status": "收款状态",
+      "entry_type": "分录类型"
+    },
+    "values": {
+      "true": "是",
+      "false": "否",
+      "active": "启用",
+      "inactive": "停用",
+      "archived": "已归档",
+      "blacklisted": "已冻结"
+    },
+    "run": {
+      "show": "显示",
+      "cancel": "停止",
+      "fileOnly": "此报表仅提供文件形式。",
+      "statuses": {
+        "queued": "等待开始…",
+        "running": "正在准备报表…",
+        "completed": "已就绪",
+        "failed": "失败",
+        "cancelled": "已停止"
+      }
+    },
+    "orientation": {
+      "portrait": "纵向",
+      "landscape": "横向"
+    },
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "docx": "Word",
+      "csv": "CSV",
+      "html": "打印页面"
+    },
+    "download": {
+      "action": "下载",
+      "format": "文件类型",
+      "orientation": "页面方向",
+      "done": "文件已下载。",
+      "htmlFallback": "服务器目前无法生成 PDF，已改为下载打印页面。请打开后打印为 PDF。",
+      "truncated": "文件因达到行数上限而不完整。请缩小筛选范围后重新下载。"
+    },
+    "table": {
+      "empty": "这些筛选条件下没有可显示的内容。",
+      "total": "合计",
+      "truncated": "仅显示部分行。请下载文件查看全部。"
+    }
+  },
+  "financial": {
+    "title": "财务报表",
+    "description": "分级试算平衡表、同比对比、结账后试算平衡表和税务报表，均可按所有已启用的格式下载。",
+    "tabs": {
+      "levels": "分级试算平衡表",
+      "yoy": "同比",
+      "postClosing": "结账后试算平衡表",
+      "salesTax": "销售税",
+      "declaration": "申报汇总"
+    },
+    "asOf": "截至",
+    "depth": "科目级别",
+    "level": "至第 {{level}} 级",
+    "form": "申报表",
+    "forms": {
+      "JO_GST": "一般销售税",
+      "JO_SPECIAL": "特别销售税"
+    },
+    "hideZero": "隐藏零余额",
+    "pickPeriod": "请选择开始和结束日期以查看此报表。",
+    "account": "科目",
+    "basis": "依据",
+    "bases": {
+      "period": "期间发生额",
+      "closing": "期末余额"
+    },
+    "expand": "显示明细科目",
+    "notBalanced": "试算平衡表不平衡",
+    "difference": "差额：{{value}}",
+    "cols": {
+      "opening_debit": "期初借方",
+      "opening_credit": "期初贷方",
+      "period_debit": "本期借方",
+      "period_credit": "本期贷方",
+      "closing_debit": "期末借方",
+      "closing_credit": "期末贷方",
+      "current": "本年",
+      "prior": "上年",
+      "change": "变动",
+      "change_pct": "变动 %",
+      "debit": "借方",
+      "credit": "贷方"
+    },
+    "net": {
+      "current": "本年净结果",
+      "prior": "上年净结果",
+      "change": "变动",
+      "change_pct": "变动 %"
+    },
+    "warnings": {
+      "YEAR_NOT_CLOSED": "财政年度尚未结账",
+      "NO_CLOSE_RECORD": "已平衡，但没有已批准的年度结账"
+    },
+    "pnlRemaining": "仍未结转的收入和费用：{{value}}",
+    "reconciliation": {
+      "differences": "税务分类账与税务科目不一致",
+      "accounts_not_mapped": "税务科目尚未关联，无法进行对账"
+    },
+    "tax": {
+      "document_type": "单据",
+      "document_number": "编号",
+      "document_date": "日期",
+      "party_name": "客户",
+      "treatment": "处理方式",
+      "tax_rate": "税率",
+      "taxable_base": "应税金额",
+      "tax_amount": "税额",
+      "net_amount": "合计"
+    },
+    "notOfficial": "内部汇总 — 非正式申报",
+    "netPayable": "应缴净税额"
+  },
+  "operations": {
+    "title": "销售与库存报表",
+    "description": "应收账款报表和库存报表：可在屏幕上查看或下载。",
+    "tabs": {
+      "sales": "应收账款",
+      "inventory": "库存"
+    },
+    "report": "报表",
+    "result": "结果",
+    "asOf": "截至",
+    "days": "天数",
+    "search": "搜索",
+    "status": "状态",
+    "minDays": "至少未活动（天）",
+    "minDaysOverdue": "至少逾期（天）",
+    "fillRequired": "请填写必填的筛选条件以查看此报表。",
+    "batchStatuses": {
+      "blocked": "已冻结",
+      "expired": "已过期"
+    },
+    "sales": {
+      "customer-balances": "客户余额",
+      "aging": "应收账款账龄",
+      "open-invoices": "未结发票",
+      "receipt-vouchers": "收款凭证",
+      "customer-cards": "客户名录",
+      "cheque-portfolio": "支票组合",
+      "dormant-customers": "休眠客户"
+    },
+    "inventory": {
+      "stock-balances": "库存余额",
+      "movement-summary": "物料变动汇总",
+      "expiry": "到期报表",
+      "batches": "批次",
+      "dead-stock": "滞销库存",
+      "shortages": "库存短缺",
+      "manual-adjustments": "手工调整",
+      "count-variances": "盘点差异"
+    }
+  },
+  "exports": {
+    "title": "Excel 和 CSV 导出",
+    "description": "按所选筛选条件将任一主列表下载为 Excel 或 CSV。",
+    "empty": "没有您可用的导出",
+    "sheetHint": "设置筛选条件，然后下载。",
+    "requiredHint": "请先填写必填的筛选条件。"
+  },
+  "data": {
+    "title": "数据导入与导出",
+    "description": "下载模板，在保存前检查文件，然后导入。可一次请求导出多个列表。",
+    "tabs": {
+      "entities": "列表",
+      "imports": "导入历史",
+      "jobs": "导出请求"
+    },
+    "entity": "列表",
+    "kind": "类型",
+    "kinds": {
+      "master": "主数据",
+      "transaction": "交易"
+    },
+    "importStatus": "导入",
+    "importable": "可导入",
+    "exportOnly": "仅导出",
+    "active": "已启用",
+    "actions": "操作",
+    "sensitive": "敏感",
+    "template": "下载模板",
+    "when": "时间",
+    "by": "操作人",
+    "importsEmpty": "尚无导入记录。",
+    "entities": {
+      "opening-stock": "期初库存",
+      "journal-opening-balances": "期初余额分录"
+    },
+    "import": {
+      "open": "导入文件",
+      "title": "导入{{entity}}",
+      "hint": "请先检查文件 — 导入前不会保存任何内容。",
+      "file": "Excel 或 CSV 文件",
+      "fileHint": "请使用模板；读取第一个工作表。",
+      "remove": "移除文件",
+      "onDuplicate": "当行已存在时",
+      "modes": {
+        "insert_only": "报错并停止",
+        "skip": "跳过",
+        "upsert": "更新"
+      },
+      "allOrNothing": "全部成功或全部取消",
+      "allOrNothingHint": "任何错误都会取消整个导入。",
+      "validate": "检查文件",
+      "commit": "导入",
+      "clean": "文件没有错误，现在可以导入。",
+      "notAtomic": "此列表逐行导入：系统拒绝的行会被报告，其余行将被保存。",
+      "ignored": "已忽略的列：{{columns}}",
+      "row": "行",
+      "column": "列",
+      "message": "问题",
+      "done_other": "已导入 {{count}} 行。",
+      "counts": {
+        "total_rows": "行数",
+        "valid_rows": "有效",
+        "invalid_rows": "有错误",
+        "failed": "失败",
+        "inserted": "已导入"
+      }
+    },
+    "jobs": {
+      "title": "导出请求",
+      "description": "多个列表的导出。完整导出需要填写原因、输入您的密码并经他人批准；文件仅可在两小时内下载一次。",
+      "new": "新建导出",
+      "newTitle": "新建导出",
+      "newHint": "请选择要一起导出的列表。",
+      "entities": "列表",
+      "pickOne": "请至少选择一个列表。",
+      "format": "文件类型",
+      "full": "完整导出",
+      "fullBadge": "完整导出",
+      "fullNotice": "这是一次完整导出",
+      "fullNoticeHint": "需要填写原因、输入您的密码并经他人批准。",
+      "reason": "原因",
+      "reasonError": "请至少填写 {{min}} 个字符。",
+      "password": "您的密码",
+      "passwordError": "请输入您的密码。",
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码",
+      "create": "创建导出",
+      "requestApproval": "请求批准",
+      "waiting": "请求已发送，等待批准。",
+      "ready": "导出已可下载。",
+      "empty": "尚无导出请求。",
+      "download": "下载",
+      "downloaded": "文件已下载，无法再次下载。",
+      "approve": "批准",
+      "approved": "导出已批准。",
+      "reject": "拒绝",
+      "rejectTitle": "拒绝导出",
+      "rejectHint": "请求人将看到您的备注。",
+      "note": "备注",
+      "rejected": "导出已被拒绝。",
+      "cancel": "取消请求",
+      "cancelled": "请求已取消。",
+      "statuses": {
+        "pending_approval": "等待批准",
+        "ready": "已就绪",
+        "rejected": "已拒绝",
+        "cancelled": "已取消",
+        "downloaded": "已下载",
+        "expired": "已过期",
+        "failed": "失败",
+        "other": "未知"
+      }
+    }
+  },
+  "letterhead": {
+    "pageTitle": "信笺抬头与文件",
+    "pageDescription": "每份打印报表附带的抬头、可供下载的文件类型以及打印日志。",
+    "title": "信笺抬头",
+    "description": "报表上打印的徽标、名称、地址和页脚。分店的信笺抬头优先于餐厅的。",
+    "scope": "信笺抬头所属",
+    "company": "整个餐厅",
+    "branchHint": "留空的字段将使用餐厅的信笺抬头。",
+    "fields": {
+      "org_name": "名称（英文）",
+      "org_name_ar": "名称（阿拉伯文）",
+      "address": "地址（英文）",
+      "address_ar": "地址（阿拉伯文）",
+      "phone": "电话",
+      "email": "电子邮箱",
+      "tax_number": "税号",
+      "footer_note": "页脚备注",
+      "copyright_text": "版权声明",
+      "accent_color": "强调色",
+      "paper_size": "纸张大小",
+      "show_printed_by": "显示打印人和打印时间"
+    },
+    "pickColor": "选择颜色",
+    "colorError": "请使用类似 #1F4E79 的颜色。",
+    "uploadLogo": "上传徽标",
+    "replaceLogo": "更换徽标",
+    "clearLogo": "移除徽标",
+    "logoSaved": "徽标已保存。",
+    "logoCleared": "徽标已移除。",
+    "logoErrors": {
+      "type": "请使用 PNG、JPG 或 WebP 图片。",
+      "size": "徽标不得超过 1 MB。"
+    },
+    "saved": "信笺抬头已保存。"
+  },
+  "output": {
+    "title": "文件类型",
+    "description": "选择用户可以下载的文件类型。",
+    "engine": "PDF 引擎：",
+    "engines": {
+      "playwright": "浏览器引擎",
+      "puppeteer": "浏览器引擎",
+      "chromium": "浏览器引擎",
+      "pure-js": "内置引擎",
+      "html": "仅打印页面",
+      "none": "不可用"
+    },
+    "htmlFallback": "PDF 不可用时使用打印页面",
+    "htmlFallbackHint": "用户将获得可保存为 PDF 的打印页面。",
+    "saved": "文件设置已保存。"
+  },
+  "printLog": {
+    "title": "打印日志",
+    "description": "带信笺抬头打印或下载的报表。",
+    "empty": "尚无打印记录。",
+    "when": "时间",
+    "report": "报表",
+    "format": "文件类型",
+    "by": "操作人"
   }
 }

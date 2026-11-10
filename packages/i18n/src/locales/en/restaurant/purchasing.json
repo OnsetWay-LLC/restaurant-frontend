@@ -498,7 +498,8 @@
       "sent": "Email sent",
       "failed": "Email failed",
       "viewed": "Opened",
-      "responded": "Replied"
+      "responded": "Replied",
+      "no_response": "No reply"
     },
     "comparison": "Compare and award",
     "recommended": "Recommended",
@@ -867,7 +868,8 @@
     },
     "methods": {
       "value": "Value",
-      "qty": "Quantity"
+      "qty": "Quantity",
+      "weight": "Weight"
     }
   },
   "statements": {
@@ -992,6 +994,149 @@
       "tax_rate": "Rate",
       "net_amount": "Before tax",
       "tax_amount": "Tax"
+    }
+  },
+  "gaps": {
+    "items": {
+      "formDescription": "An item and unit can have several price periods, as long as their dates don't overlap.",
+      "overlap": "These dates overlap another agreed price for this item and unit ({{from}} – {{to}}).",
+      "open": "open"
+    },
+    "orders": {
+      "expiredTitle": "The agreed price has ended",
+      "expiredLine": "{{name}}: {{price}}, ended {{date}}",
+      "confirmExpiredTitle": "Use the expired agreed price?",
+      "confirmExpiredDescription": "The supplier's agreed price {{price}} ended on {{date}}. Use it anyway, or cancel and type the price on the line.",
+      "useExpired": "Use the old price",
+      "agreedPrice": "Agreed price",
+      "priceDiff": "Difference",
+      "source": {
+        "agreed": "Agreed price",
+        "agreed_expired": "Expired agreed price",
+        "manual": "Typed price"
+      },
+      "belowMoqTitle": "Below the supplier's minimum order",
+      "belowMoqDescription": "Some quantities are below the minimum this supplier takes. Send the order for approval anyway?",
+      "submitAnyway": "Submit anyway"
+    },
+    "suggestions": {
+      "title": "Return suggestions",
+      "description": "Quantities rejected at receiving, to settle with the supplier.",
+      "empty": "No return suggestions",
+      "emptyHint": "A suggestion opens when a receipt with rejected quantities is posted.",
+      "receipt": "Receipt",
+      "created": "Opened on",
+      "qty": "Rejected quantity",
+      "decidedAt": "Decided on",
+      "note": "Note",
+      "notReturn": "This isn't a return document: the rejected quantity never entered stock, so no stock or accounting entry moves.",
+      "otherReason": "Other",
+      "confirm": "Confirm",
+      "dismiss": "Dismiss",
+      "confirmed": "Suggestion confirmed.",
+      "dismissed": "Suggestion dismissed.",
+      "confirmTitle": "Confirm the return for {{number}}?",
+      "confirmDescription": "Records that the rejected quantities go back to the supplier.",
+      "dismissTitle": "Dismiss the suggestion for {{number}}?",
+      "dismissDescription": "Nothing goes back to the supplier for this receipt.",
+      "status": {
+        "draft": "Awaiting decision",
+        "confirmed": "Confirmed",
+        "dismissed": "Dismissed"
+      }
+    },
+    "expiring": {
+      "title": "Agreements ending soon",
+      "description": "Supplier agreed prices that end within the chosen days.",
+      "search": "Search by supplier or item",
+      "window": "Ending within",
+      "within_one": "Within {{count}} day",
+      "within_other": "Within {{count}} days",
+      "left": "Time left",
+      "daysLeft_one": "{{count}} day left",
+      "daysLeft_other": "{{count}} days left",
+      "empty": "No agreements ending soon",
+      "emptyHint": "Try a longer window."
+    },
+    "weights": {
+      "title": "Item weights",
+      "description": "Weight per base unit, used to spread landed costs by weight.",
+      "search": "Search by item",
+      "add": "Add weight",
+      "edit": "Edit weight of {{name}}",
+      "remove": "Remove weight of {{name}}",
+      "removeTitle": "Remove the weight of {{name}}?",
+      "removeDescription": "Landed costs spread by weight will need it again.",
+      "removed": "Weight of {{name}} removed.",
+      "saved": "Weight of {{name}} saved.",
+      "formDescription": "Kilograms for one base unit of the item.",
+      "weight": "Weight (kg per base unit)",
+      "weightHint": "Above 0, up to 6 decimals.",
+      "invalid": "Enter a weight above 0 with up to 6 decimals.",
+      "perUnit": "{{weight}} kg",
+      "unnamed": "Item",
+      "empty": "No item weights",
+      "emptyHint": "Add the weights of the items you spread costs on by weight.",
+      "methodHint": "Every item on the chosen receipts needs a weight.",
+      "missing_one": "{{count}} item has no weight, so the cost can't be spread by weight.",
+      "missing_other": "{{count}} items have no weight, so the cost can't be spread by weight.",
+      "open": "Set item weights"
+    },
+    "fx": {
+      "currency": "Invoice currency",
+      "currencyHint": "Leave empty for the branch's currency. Three letters, e.g. USD.",
+      "rate": "Exchange rate",
+      "rateHint": "1 {{currency}} = how much in the branch's currency. Empty = the day's rate.",
+      "rateNeedsCurrency": "Choose a currency first.",
+      "badCurrency": "Enter a three-letter currency code.",
+      "badRate": "Enter a rate above 0 with up to 8 decimals.",
+      "invoiceIn": "In {{currency}} at {{rate}} (rate of {{date}})",
+      "amountsInBook": "The amounts below are in the branch's currency.",
+      "originalDeclared": "Declared total on the invoice: {{amount}} {{currency}}.",
+      "stale": "The rate used is old; check it before posting.",
+      "inCurrency": "In {{currency}}",
+      "settlementRate": "Rate on the payment day ({{currency}})",
+      "settlementHint": "Invoice rate: {{rate}}. Empty = the day's rate. The difference is posted as an exchange gain or loss.",
+      "settlementHintNoRate": "Empty = the day's rate. The difference is posted as an exchange gain or loss.",
+      "rateMissing": "No exchange rate from {{from}} to {{to}} for {{date}}.",
+      "rateMissingHint": "Add the rate in Accounting › Exchange rates, or type one."
+    },
+    "payments": {
+      "inProgress": "This payment is still being processed.",
+      "inProgressHint": "Wait two seconds and press Pay again — it won't be paid twice.",
+      "reused": "This payment was already sent with other details.",
+      "checkList": "Check the payments list before trying again",
+      "bounced": "Bounced: {{amount}}",
+      "bouncedTag": "Bounced cheque",
+      "fxDiff": "Exchange difference {{amount}} (rate {{rate}})"
+    },
+    "scores": {
+      "title": "Monthly supplier scores",
+      "description": "The stored score of each supplier per period, worked out monthly.",
+      "monthly": "Monthly scores",
+      "live": "Score for any period",
+      "periodTo": "Period ending",
+      "period": "Period",
+      "final": "Score",
+      "overridden": "Changed by hand (worked out: {{computed}})",
+      "empty": "No stored scores",
+      "emptyHint": "Scores are stored every month, or recalculate them now.",
+      "recalculate": "Recalculate",
+      "recalculateTitle": "Recalculate supplier scores",
+      "recalculateDescription": "Pick a period, or leave both dates empty for last month.",
+      "recalculated": "Scores recalculated.",
+      "override": "Change the score of {{name}}",
+      "overrideTitle": "Change the score of {{name}}",
+      "overrideDescription": "Worked-out score: {{computed}}. Your score replaces it until removed.",
+      "overrideScore": "Score",
+      "overrideScoreHint": "From 0 to 100.",
+      "badScore": "Enter a score from 0 to 100.",
+      "overrideSaved": "Score changed.",
+      "clearOverride": "Remove the changed score of {{name}}",
+      "clearTitle": "Remove the changed score of {{name}}?",
+      "clearDescription": "The worked-out score is used again.",
+      "clear": "Remove",
+      "cleared": "Changed score removed."
     }
   }
 }

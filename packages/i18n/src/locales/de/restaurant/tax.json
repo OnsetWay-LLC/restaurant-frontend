@@ -792,5 +792,303 @@
         "country": "Geben Sie einen zweistelligen Ländercode ein."
       }
     }
+  },
+  "einDocs": {
+    "title": "E-Rechnungen",
+    "description": "Rechnungen, Erstattungen und Gutschriften, die an die Steuerbehörde gesendet wurden. Verkäufe warten nie darauf: Sie werden sofort gedruckt und im Hintergrund gesendet.",
+    "runQueue": "Wartende jetzt senden",
+    "queueRan_one": "Fertig — 1 Beleg bearbeitet.",
+    "queueRan_other": "Fertig — {{count}} Belege bearbeitet.",
+    "searchNumber": "Nach Rechnungsnummer suchen",
+    "allCountries": "Alle Länder",
+    "allSources": "Alle Verkaufsarten",
+    "allKinds": "Alle Arten",
+    "createdFrom": "Erstellt von",
+    "createdTo": "Erstellt bis",
+    "empty": "Noch keine E-Rechnungen",
+    "emptyHint": "Sobald die E-Rechnung für ein Land aktiviert ist, erscheinen seine Verkäufe innerhalb weniger Minuten hier.",
+    "emptyFiltered": "Keine E-Rechnungen entsprechen diesen Filtern",
+    "clearFilters": "Filter zurücksetzen",
+    "noNumber": "Keine Nummer",
+    "nextAttempt": "Nächster Versuch {{time}}",
+    "back": "E-Rechnungen",
+    "openSale": "Verkauf öffnen",
+    "openOriginal": "Originalrechnung öffnen",
+    "problem": "Was schiefgelaufen ist",
+    "fixThenResubmit": "Korrigieren Sie die Daten und verwenden Sie dann „Neu erstellen und senden“.",
+    "noAttempts": "Noch keine Versuche.",
+    "attemptNo": "Versuch {{no}}",
+    "copy": "Kopieren",
+    "copied": "Kopiert.",
+    "request": "Was gesendet wurde",
+    "response": "Antwort der Behörde",
+    "payloadsHint": "Der Rohtext des Austauschs mit der Steuerbehörde, für den Support.",
+    "noPayloads": "Nichts aufgezeichnet.",
+    "tabs": {
+      "details": "Details",
+      "attempts": "Versuche",
+      "payloads": "Gesendet und empfangen"
+    },
+    "fields": {
+      "number": "Rechnungsnummer",
+      "status": "Status",
+      "branch": "Filiale",
+      "country": "Land",
+      "source": "Verkaufsart",
+      "kind": "Art",
+      "net": "Vor Steuern",
+      "tax": "Steuer",
+      "total": "Summe",
+      "attempts": "Anzahl Sendungen",
+      "created": "Erstellt",
+      "submitted": "Gesendet",
+      "accepted": "Akzeptiert",
+      "nextAttempt": "Nächster Versuch",
+      "deadline": "Melden bis",
+      "authorityRef": "Referenz der Behörde"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "pending": "Wartend",
+      "submitted": "Gesendet, Antwort ausstehend",
+      "accepted": "Akzeptiert",
+      "rejected": "Abgelehnt",
+      "failed": "Fehlgeschlagen",
+      "cancelled": "Storniert",
+      "unknown": "Sonstige"
+    },
+    "source": {
+      "pos_invoice": "Kassenrechnung",
+      "pos_refund": "Kassenerstattung",
+      "sal_invoice": "Verkaufsrechnung",
+      "sal_credit_note": "Gutschrift",
+      "sal_invoice_void": "Stornierte Verkaufsrechnung",
+      "other": "Verkauf"
+    },
+    "deadline": {
+      "past": "Frist überschritten",
+      "near": "Frist bald",
+      "pastLong": "Die Meldefrist ({{time}}) ist abgelaufen.",
+      "nearLong": "Muss vor {{time}} akzeptiert werden."
+    },
+    "summary": {
+      "accepted": "Akzeptiert",
+      "waiting": "Wartend oder gesendet",
+      "needsAttention": "Benötigen Aufmerksamkeit",
+      "deadlines": "Fristen (überschritten · bald)",
+      "deadlineValue": "{{past}} · {{near}}"
+    },
+    "notices": {
+      "attention": "Dieser Beleg braucht jemanden",
+      "attentionHint": "Abgelehnte und fehlgeschlagene Belege werden nie von selbst erneut gesendet. Beheben Sie die Ursache und erstellen Sie sie dann neu und senden Sie sie, oder stornieren Sie.",
+      "waitingOriginal": "Wartet auf die Akzeptanz der Originalrechnung — sie wird dann automatisch gesendet."
+    },
+    "actions": {
+      "retry": "Erneut versuchen",
+      "checkStatus": "Status prüfen",
+      "resubmit": "Neu erstellen und senden",
+      "cancel": "Beleg stornieren",
+      "reportOriginal": "Originalrechnung melden"
+    },
+    "done": {
+      "retry": "Erneut gesendet.",
+      "resubmit": "Neu erstellt und gesendet.",
+      "cancel": "Beleg storniert.",
+      "report-original": "Die Originalrechnung wurde in die Warteschlange gestellt; diese Gutschrift wartet darauf."
+    },
+    "cancel": {
+      "title": "Diesen Beleg stornieren",
+      "hint": "Er wird nicht gesendet. Ein akzeptierter Beleg kann nicht storniert werden — stellen Sie stattdessen eine Gutschrift aus.",
+      "hintSubmitted": "Die Behörde hat ihn bereits: Die Stornierung wird bei der Behörde beantragt, sofern unterstützt, andernfalls nur hier storniert.",
+      "reason": "Grund",
+      "errors": {
+        "short": "Geben Sie mindestens 3 Zeichen ein.",
+        "long": "Verwenden Sie höchstens 500 Zeichen."
+      }
+    },
+    "outcome": {
+      "accepted": "Akzeptiert",
+      "rejected": "Abgelehnt",
+      "pending": "Antwort ausstehend",
+      "transient_error": "Vorübergehender Fehler",
+      "other": "Sonstige"
+    },
+    "qr": {
+      "title": "QR-Code der Rechnung",
+      "final": "Endgültiger Steuer-QR",
+      "placeholder": "Vorläufig — kein gültiger Steuer-QR",
+      "placeholderHint": "Wird gedruckt, bis die Behörde antwortet. Drucken Sie die Rechnung erneut, sobald der endgültige QR bereit ist.",
+      "none": "Noch kein QR.",
+      "noneAccepted": "Die Behörde hat ohne QR akzeptiert — es wird nichts gedruckt.",
+      "copy": "QR-Text kopieren"
+    },
+    "lastError": {
+      "EIN_VALIDATION_FAILED": "Der Beleg enthält Datenfehler.",
+      "EIN_ORIGINAL_NOT_FOUND": "Die Originalrechnung wurde vor der Aktivierung der E-Rechnung ausgestellt.",
+      "EIN_ORIGINAL_NOT_ACCEPTED": "Wartet auf die Akzeptanz der Originalrechnung.",
+      "EIN_ORIGINAL_NOT_QUEUED": "Die Originalrechnung befindet sich nicht in der Warteschlange.",
+      "EIN_ORIGINAL_FAILED": "Die Originalrechnung ist fehlgeschlagen; dies wartet auf ihre Korrektur.",
+      "EIN_CREDIT_EXCEEDS_ORIGINAL": "Die Gutschriften übersteigen die Originalrechnung.",
+      "EIN_MAX_ATTEMPTS_REACHED": "Zu viele Versuche — weitere Versuche eingestellt.",
+      "EIN_NETWORK_ERROR": "Die Behörde war nicht erreichbar; es wird erneut versucht.",
+      "EIN_AUTH_FAILED": "Die Behörde hat die Zugangsdaten abgelehnt. Prüfen Sie die Ländereinstellungen.",
+      "EIN_AUTHORITY_UNAVAILABLE": "Die Behörde antwortet derzeit nicht.",
+      "EIN_REJECTED": "Die Behörde hat den Beleg abgelehnt.",
+      "EIN_QR_MISSING": "Ohne QR akzeptiert.",
+      "EIN_CANCELLED": "Der Beleg wurde storniert.",
+      "EIN_INTERNAL_ERROR": "Auf unserer Seite ist etwas schiefgelaufen.",
+      "EG_SIGNER_MISSING": "Es ist kein Signaturzertifikat eingerichtet.",
+      "EG_SIGNER_UNAVAILABLE": "Der Signaturdienst ist nicht verfügbar; es wird erneut versucht.",
+      "EG_DUPLICATE_SUBMISSION": "Die Behörde hat diesen Beleg bereits erhalten.",
+      "other": "Die Behörde hat einen Fehler zurückgegeben."
+    },
+    "validation": {
+      "EG_SELLER_RIN": "Die Steuernummer des Verkäufers fehlt oder ist falsch.",
+      "EG_SELLER_NAME": "Der Name des Verkäufers fehlt.",
+      "EG_CONFIG_MISSING": "Erforderliche Ländereinstellungen fehlen.",
+      "EG_CURRENCY": "Nur ägyptische Pfund werden unterstützt.",
+      "EG_DATE": "Das Belegdatum ist ungültig.",
+      "EG_NO_LINES": "Der Beleg hat keine Zeilen.",
+      "EG_LINE": "Eine Zeile enthält ungültige Daten.",
+      "EG_TAX_RATE": "Ein Steuersatz wird nicht akzeptiert.",
+      "EG_SPECIAL_TAX": "Sondersteuer wird nicht unterstützt.",
+      "EG_REFERENCE_UUID": "Die Originalrechnung hat keine Kennung der Behörde.",
+      "EG_REFERENCE_KIND": "Der Originalbeleg hat die falsche Art.",
+      "EG_CREDIT_REASON": "Ein Grund für die Gutschrift ist erforderlich.",
+      "EG_POS_SERIAL": "Die Seriennummer der Kasse fehlt.",
+      "EG_RECEIVER": "Die Angaben zum Käufer fehlen oder sind falsch.",
+      "EG_BUYER_REQUIRED": "Summen ab 150.000 EGP erfordern Ausweisnummer und Namen des Käufers.",
+      "other": "Eine Datenprüfung ist fehlgeschlagen."
+    }
+  },
+  "einSettings": {
+    "title": "Länder für E-Rechnung",
+    "description": "Das Land jeder Filiale bestimmt, wohin ihre Rechnungen gehen. Einstellungen gelten je Land.",
+    "empty": "Keine Länder",
+    "back": "Länder",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "saved": "Einstellungen gespeichert.",
+    "nothingChanged": "Nichts geändert.",
+    "required": "Zum Aktivieren erforderlich.",
+    "readOnly": "Sie können diese Einstellungen sehen, aber nicht ändern.",
+    "fixErrors": "Beheben Sie dies vor dem Aktivieren",
+    "cannotEnable": "Kann noch nicht aktiviert werden",
+    "cannotTest": "Kann noch nicht getestet werden",
+    "notChosen": "Nicht gewählt",
+    "notImplemented": "Bereit zur Einrichtung — noch nicht aktiv",
+    "notImplementedHint": "Sie können die Einstellungen jetzt speichern; die Aktivierung folgt, sobald die Integration verfügbar ist.",
+    "mock": "Testmodus",
+    "mockHint": "Testmodus: Nichts erreicht die Steuerbehörde. Nur zum Ausprobieren.",
+    "tabs": {
+      "settings": "Einstellungen"
+    },
+    "state": {
+      "enabled": "An",
+      "implemented": "Verfügbar",
+      "interfaceReady": "Vorab eingerichtet",
+      "configured": "Eingerichtet"
+    },
+    "environment": {
+      "sandbox": "Sandbox",
+      "production": "Produktion"
+    },
+    "environmentHint": {
+      "sandbox": "Die Testumgebung der Behörde.",
+      "production": "Echte Übermittlungen an die Behörde."
+    },
+    "model": {
+      "direct_api": "Das Restaurant verbindet sich direkt mit der Behörde.",
+      "accredited_intermediary": "Erfordert einen akkreditierten Vermittler.",
+      "certified_hardware_or_software": "Erfordert zertifizierte Hardware oder Software.",
+      "no_open_api": "Die Behörde hat keine offene Schnittstelle.",
+      "other": "Verbindungsart nicht angegeben."
+    },
+    "tags": {
+      "OFF": "Offiziell",
+      "SEC": "Sekundärquelle",
+      "MEM": "Nicht geprüft",
+      "CONFLICT": "Quellen widersprechen sich"
+    },
+    "about": {
+      "title": "Über dieses Land",
+      "prepare": "Außerhalb des Systems vorbereiten",
+      "dates": "Gesetzliche Daten",
+      "notes": "Hinweise",
+      "docs": "Referenzen"
+    },
+    "form": {
+      "title": "Einstellungen",
+      "enabled": "Rechnungen an die Steuerbehörde senden",
+      "enabledHint": "Vor der Aktivierung getätigte Verkäufe werden nie gesendet.",
+      "enabledSince": "Aktiv seit {{time}}. Frühere Verkäufe werden nie gesendet.",
+      "environment": "Umgebung",
+      "config": "Angaben",
+      "credentials": "Schlüssel und Zertifikate",
+      "credentialsHint": "Verschlüsselt gespeichert und nie wieder angezeigt. Lassen Sie ein Feld leer, um den gespeicherten Wert zu behalten."
+    },
+    "secret": {
+      "saved": "Gespeichert ({{mask}})",
+      "notSet": "Nicht gesetzt",
+      "willRemove": "Wird beim Speichern entfernt",
+      "keepPlaceholder": "Gespeicherten Wert behalten",
+      "remove": "Entfernen",
+      "undoRemove": "Behalten",
+      "show": "Anzeigen",
+      "hide": "Ausblenden"
+    },
+    "test": {
+      "title": "Verbindung testen",
+      "hint": "Prüft die gespeicherten Einstellungen bei der Behörde, ohne eine Rechnung zu senden.",
+      "run": "Jetzt testen",
+      "ok": "Verbindung funktioniert",
+      "failed": "Verbindung fehlgeschlagen"
+    },
+    "eg": {
+      "signerTitle": "Wie Rechnungen signiert werden",
+      "signerHint": "Rechnungen und Belege werden mit dem E-Siegel-Zertifikat des Unternehmens signiert. Bei einem externen Signaturdienst (empfohlen für USB-Token) verlässt der Schlüssel nie das Gerät des Inhabers: Der Dienst erhält den Text und gibt nur die Signatur zurück."
+    },
+    "sa": {
+      "title": "Mit Fatoora verbinden",
+      "hint": "Führen Sie diese Schritte der Reihe nach aus und aktivieren Sie dann oben die E-Rechnung.",
+      "readOnly": "Nur Benutzer, die die E-Rechnungs-Einstellungen ändern dürfen, können diese Schritte ausführen.",
+      "steps": {
+        "csr": "Geräteschlüssel und Zertifikatsanforderung erstellen",
+        "compliance": "Compliance-Zertifikat holen",
+        "checks": "Compliance-Prüfungen ausführen",
+        "production": "Produktionszertifikat holen",
+        "enable": "E-Rechnung aktivieren"
+      },
+      "csrHint": "Der Schlüssel wird auf dem Server erstellt und verschlüsselt aufbewahrt.",
+      "generate": "Anforderung erstellen",
+      "csrDone": "Zertifikatsanforderung erstellt.",
+      "csr": "Zertifikatsanforderung",
+      "keyStored": "Schlüssel sicher gespeichert",
+      "keyNotStored": "Schlüssel nicht gespeichert",
+      "forceTitle": "Geräteschlüssel ersetzen?",
+      "forceHint": "Es existiert bereits ein Schlüssel. Beim Ersetzen werden die dafür ausgestellten Zertifikate ungültig, und die Schritte müssen erneut durchgeführt werden.",
+      "forceConfirm": "Schlüssel ersetzen",
+      "otpHint": "Geben Sie den Einmalcode aus dem Fatoora-Portal ein (etwa eine Stunde gültig).",
+      "otp": "Einmalcode",
+      "sendOtp": "Zertifikat holen",
+      "csidDone": "Compliance-Zertifikat erhalten.",
+      "validTo": "Gültig bis {{date}}",
+      "checksHint": "Sendet signierte Beispielrechnungen, um sicherzustellen, dass alles akzeptiert wird.",
+      "runChecks": "Prüfungen ausführen",
+      "checksPassed": "Alle Prüfungen bestanden",
+      "checksFailed": "Einige Prüfungen sind fehlgeschlagen",
+      "productionHint": "Ersetzt das Testzertifikat durch das Produktionszertifikat. Die Prüfungen müssen bestanden sein.",
+      "getProduction": "Produktionszertifikat holen",
+      "productionDone": "Produktionszertifikat erhalten.",
+      "enableHint": "Aktivieren Sie oben „Rechnungen an die Steuerbehörde senden“ und speichern Sie.",
+      "outcome": {
+        "success": "Bestanden",
+        "error": "Fehlgeschlagen",
+        "warning": "Warnung"
+      },
+      "errors": {
+        "otp": "Geben Sie den 6-stelligen Code ein."
+      }
+    }
   }
 }

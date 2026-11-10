@@ -355,7 +355,8 @@
       "cleared": "Tahsil edildi",
       "bounced": "Karşılıksız",
       "replaced": "Değiştirildi",
-      "written_off": "Silindi"
+      "written_off": "Silindi",
+      "other": "Diğer"
     },
     "buckets": {
       "overdue": "Vadesi geçmiş",
@@ -960,5 +961,268 @@
     "bankLineHint": "Ekstre satırında yazdığı gibi.",
     "matched": "Ödeme eşleşti",
     "matchedAt": "Eşleşme zamanı"
+  },
+  "returns": {
+    "dispositions": {
+      "restock": "Stoğa geri",
+      "waste": "Fire",
+      "none": "Stok değişmez"
+    },
+    "sources": {
+      "explicit": "Ürün için seçildi",
+      "request": "Tüm iade için seçildi",
+      "reason": "İade nedeninden",
+      "default": "Şube varsayılanı",
+      "amount": "Yalnızca tutar"
+    },
+    "stockStatus": {
+      "processing": "Güncelleniyor",
+      "done": "Güncellendi",
+      "partial": "Kısmen güncellendi",
+      "none": "Değişiklik yok",
+      "failed": "Güncellenmedi"
+    },
+    "methods": {
+      "original": "Ödendiği gibi",
+      "store_credit": "Müşteri cüzdan bakiyesi",
+      "other": "Diğer"
+    },
+    "reasons": {
+      "customer_complaint": "Müşteri şikâyeti",
+      "wrong_order": "Yanlış sipariş",
+      "quality_issue": "Kalite sorunu",
+      "overcharge": "Fazla tahsilat",
+      "other": "Diğer"
+    },
+    "effects": {
+      "title": "Stok ve çekmece",
+      "stock": "Stok",
+      "restocked": "Stoğa geri döndü (maliyet)",
+      "waste": "Fire oldu (maliyet)",
+      "cashOut": "Çekmeceden alındı",
+      "drawerAfter": "Sonrasında beklenen çekmece",
+      "disposition": "Ne oldu",
+      "cost": "Maliyet",
+      "shortfall": "Çekmecede bu iade için yeterli nakit yoktu.",
+      "failed": "Para çıktı ama stok geri dönmedi. Sistem kendiliğinden yeniden dener; şimdi de deneyebilirsiniz.",
+      "retry": "Stoğu yeniden dene",
+      "retrying": "Yeniden deneniyor…",
+      "retried": "Stok yeniden denendi"
+    },
+    "drawer": {
+      "title": "Bu çekmeceden ödenen iadeler",
+      "hint": "Nakit iadeler {{amount}} — beklenen nakitten zaten düşüldü."
+    },
+    "report": {
+      "title": "İade raporu",
+      "description": "Neyin iade edildiği, nasıl ödendiği ve stoğa ne olduğu.",
+      "empty": "Bu dönemde iade yok",
+      "emptyHint": "Kasada yapılan iadeler burada görünür.",
+      "refunds": "İadeler",
+      "cashOut": "Çekmecelerden çıkan nakit",
+      "restocked": "Stoğa geri döndü (maliyet)",
+      "waste": "Fire oldu (maliyet)",
+      "shortfalls": "Nakdi yetmeyen çekmeceler",
+      "byMethod": "Yönteme göre",
+      "byReason": "Nedene göre",
+      "byDisposition": "Stoğa olana göre",
+      "stockStatus": "Stok güncellemeleri",
+      "topItems": "En çok iade edilen ürünler",
+      "count": "Adet",
+      "amount": "Tutar"
+    },
+    "settings": {
+      "title": "İadeler",
+      "hint": "Kasa bir siparişi iade ettiğinde stok ve nakde ne olur.",
+      "isDefault": "Varsayılan kurallar",
+      "autoRestock": "İade edilen ürünleri stoğa geri koy",
+      "autoRestockHint": "Kapalıysa, seçilmedikçe iadeler stoğu hareket ettirmez.",
+      "default": "Varsayılan olarak",
+      "defaultHint": "Kasiyer seçmediğinde ve neden belirleyici olmadığında kullanılır.",
+      "wasteReasons": "Fire anlamına gelen nedenler",
+      "wasteReasonsHint": "Bu nedenlerle iade edilen ürünler fire olarak kaydedilir.",
+      "noneReasons": "Stok değiştirmeyen nedenler",
+      "noneReasonsHint": "Bu nedenlerle iade edilen ürünler stoğu hareket ettirmez.",
+      "overlap": "Bir neden iki listede birden olamaz.",
+      "blockCash": "Çekmeceyi aşan nakit iadelerini engelle",
+      "blockCashHint": "Çekmecede yeterli nakit yoksa iade reddedilir."
+    }
+  },
+  "ratings": {
+    "title": "Misafir puanları",
+    "description": "Misafirlerin ziyaretleri hakkında söyledikleri; yanıtlar ve inceleme ile.",
+    "view": "Göster",
+    "views": {
+      "all": "Tüm puanlar",
+      "queue": "İncelenecek",
+      "alerts": "Uyarılar"
+    },
+    "status": "Durum",
+    "statuses": {
+      "published": "Yayında",
+      "flagged": "İncelenecek",
+      "hidden": "Gizli",
+      "removed_soft": "Kaldırıldı"
+    },
+    "anyStatus": "Herhangi bir durum",
+    "anyStars": "Herhangi bir yıldız",
+    "minStars": "En az",
+    "maxStars": "En çok",
+    "stars_one": "{{count}} yıldız",
+    "stars_other": "{{count}} yıldız",
+    "channel": "Kaynak",
+    "anyChannel": "Herhangi bir kaynak",
+    "channels": {
+      "invoice_qr": "Fiş QR kodu",
+      "sms": "Kısa mesaj",
+      "table_qr": "Masa QR kodu",
+      "direct_app": "Web sitesi / uygulama",
+      "staff": "Personel girdi",
+      "kiosk_survey": "Kiosk",
+      "platform": "Teslimat platformu"
+    },
+    "unanswered": "Henüz yanıtlanmadı",
+    "empty": "Henüz puan yok",
+    "emptyHint": "Misafirler ziyaretini puanlayınca puanlar burada görünür.",
+    "queueEmpty": "İncelenecek bir şey yok",
+    "queueHint": "Şüpheli puanlar sayılmadan önce burada bekler.",
+    "alertsEmpty": "Uyarı yok",
+    "alertsHint": "Düşük puanlar burada uyarı oluşturur.",
+    "alertLow": "{{no}} numaralı siparişte düşük puan ({{stars}}★)",
+    "alertItem": "{{no}} numaralı siparişte düşük yemek puanı",
+    "overallOf": "5 üzerinden {{count}}",
+    "verified": "Doğrulanmış ziyaret",
+    "verifiedLabel": "Doğrulanmış ziyaret",
+    "replied": "Yanıtlandı",
+    "order": "Sipariş {{no}}",
+    "one": "Puan",
+    "back": "Puanlara dön",
+    "tabs": "Puan bölümleri",
+    "summary": "Puan",
+    "axes": {
+      "food": "Yemek",
+      "service": "Servis",
+      "ambiance": "Ortam",
+      "waiter": "Garson"
+    },
+    "branch": "Şube",
+    "waiter": "Garson",
+    "customer": "Misafir",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "yes": "Evet",
+    "no": "Hayır",
+    "dishes": "Yemekler",
+    "signals": "İnceleme işaretleri",
+    "fraudScore": "Şüphe puanı: {{score}} / 100",
+    "flags": {
+      "other": "Olağandışı örüntü"
+    },
+    "reply": "Misafire yanıt ver",
+    "replyNew": "Yanıtınız",
+    "replyReplace": "Yanıtı değiştir",
+    "sendReply": "Yanıtı gönder",
+    "replySaved": "Yanıt kaydedildi",
+    "replyClosed": "Gizli veya kaldırılmış puanlara yanıt verilemez.",
+    "moderate": "İncele",
+    "moderateHint": "Gizlemek veya kaldırmak için neden gerekir.",
+    "actions": {
+      "publish": "Yayınla",
+      "hide": "Gizle",
+      "flag": "İncelemeye gönder",
+      "remove": "Kaldır"
+    },
+    "reason": "Neden",
+    "reasonShort": "En az 3 karakter yazın.",
+    "moderated": "Puan güncellendi",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "page": "Sayfa {{page}} / {{count}}",
+    "goToPage": "{{page}}. sayfaya git",
+    "pages": "Sayfalar",
+    "analytics": {
+      "title": "Puan panosu",
+      "description": "Yalnızca yayındaki puanlar.",
+      "rangeHint": "Tarih yoksa: son 30 gün.",
+      "export": "CSV olarak aktar",
+      "exporting": "Aktarılıyor…",
+      "empty": "Bu dönemde puan yok",
+      "avg_one": "{{count}} puanın ortalaması",
+      "avg_other": "{{count}} puanın ortalaması",
+      "low": "Düşük puanlar",
+      "responded": "Yanıtlandı",
+      "flagged": "İnceleme bekliyor",
+      "axes": "Ortalamalar",
+      "distribution": "Yıldızlar",
+      "trend": "Zaman içinde",
+      "bucket": "Gruplama",
+      "buckets": {
+        "day": "Gün",
+        "week": "Hafta",
+        "month": "Ay"
+      },
+      "byChannel": "Kaynağa göre",
+      "branches": "Şubeye göre",
+      "items": "Yemeğe göre",
+      "sort": "Sırala",
+      "sorts": {
+        "worst": "En düşük önce",
+        "best": "En yüksek önce",
+        "count": "En çok puanlanan"
+      },
+      "item": "Yemek",
+      "count": "Puanlar",
+      "average": "Ortalama",
+      "last": "Son puanlama",
+      "noItems": "Henüz yemek puanı yok",
+      "waiters": "Garsona göre",
+      "minCount_one": "{{count}} puandan itibaren gösterilir",
+      "minCount_other": "{{count}} puandan itibaren gösterilir",
+      "noWaiters": "Henüz garson puanı yok",
+      "notEnough": "Yeterli veri yok"
+    },
+    "settings": {
+      "title": "Puanlama ayarları",
+      "description": "Şube başına: bağlantılar, uyarılar, kötüye kullanım sınırları ve gönderim.",
+      "readOnly": "Bu ayarları görebilirsiniz ama değiştiremezsiniz.",
+      "general": "Genel",
+      "alerts": "Uyarılar",
+      "abuse": "Kötüye kullanım koruması",
+      "dispatch": "Bağlantıyı ziyaretten sonra gönder",
+      "dispatchHint": "Bir sağlayıcı kurulana kadar kısa mesajlar kapalıdır.",
+      "saved": "Puanlama ayarları kaydedildi",
+      "fields": {
+        "enabled": "Puanlama açık",
+        "autoLinkEnabled": "Ödenen her sipariş için bağlantı oluştur",
+        "tokenValidDays": "Bağlantı geçerlilik süresi (gün)",
+        "alertEnabled": "Düşük puanda uyar",
+        "lowThreshold": "Düşük puan: en fazla (yıldız)",
+        "itemLowThreshold": "Düşük yemek puanı: en fazla (yıldız)",
+        "fraudMaxAttempts": "Tek cihazdan en fazla deneme",
+        "fraudWindowMinutes": "Süre içinde (dakika)",
+        "dispatchEnabled": "Bağlantıyı mesajla gönder",
+        "dispatchDelayMinutes": "Şu kadar sonra gönder (dakika)"
+      },
+      "hints": {
+        "enabled": "Kapalıyken misafirler bu şubeyi puanlayamaz.",
+        "autoLinkEnabled": "Bağlantı fişe QR olarak basılır.",
+        "tokenValidDays": "1 ile 90 gün arası.",
+        "alertEnabled": "Yöneticilere hemen haber verilir.",
+        "lowThreshold": "1 ile 4 yıldız arası.",
+        "itemLowThreshold": "1 ile 4 yıldız arası.",
+        "fraudMaxAttempts": "Fazla denemeler inceleme için tutulur.",
+        "fraudWindowMinutes": "Denemeler için zaman aralığı.",
+        "dispatchEnabled": "Telefon numarası bırakan misafirlere.",
+        "dispatchDelayMinutes": "Hesap ödendikten sonra."
+      },
+      "problems": {
+        "tokenValidDays": "1 ile 90 arasında girin.",
+        "lowThreshold": "1 ile 4 arasında girin.",
+        "itemLowThreshold": "1 ile 4 arasında girin.",
+        "fraudMaxAttempts": "Sıfırdan büyük bir tam sayı girin.",
+        "fraudWindowMinutes": "Sıfırdan büyük bir tam sayı girin.",
+        "dispatchDelayMinutes": "Bir tam sayı girin."
+      }
+    }
   }
 }

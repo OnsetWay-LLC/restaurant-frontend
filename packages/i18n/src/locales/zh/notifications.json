@@ -648,6 +648,58 @@
         "title": "厨房有一项订单更改未确认",
         "group_other": "厨房有 {{count}} 项订单更改未确认"
       }
+    },
+    "rtg": {
+      "low_rating": {
+        "title": "订单 {{order_no}} 收到低分评价",
+        "group_other": "{{count}} 条顾客低分评价"
+      },
+      "low_item_rating": {
+        "title": "订单 {{order_no}} 中有菜品收到低分评价",
+        "group_other": "{{count}} 条菜品低分评价"
+      }
+    },
+    "qlt": {
+      "alert_critical": {
+        "title": "严重质量警报",
+        "group_other": "{{count}} 条严重质量警报"
+      },
+      "alert_warning": {
+        "title": "质量警报",
+        "group_other": "{{count}} 条质量警报"
+      },
+      "alert_info": {
+        "title": "质量提示"
+      },
+      "approval_pending": {
+        "title": "有一条质量记录待您审批",
+        "group_other": "{{count}} 条质量记录待您审批"
+      },
+      "approval_result": {
+        "title": "您的质量申请已有结果"
+      }
+    },
+    "recipe": {
+      "approval_pending": {
+        "title": "有一个配方版本待您审批",
+        "group_other": "{{count}} 个配方版本待您审批"
+      },
+      "approved": {
+        "title": "您的配方已获批准"
+      },
+      "rejected": {
+        "title": "您的配方已退回"
+      },
+      "substitute_pending": {
+        "title": "有一个替代原料待您审批",
+        "group_other": "{{count}} 个替代原料待您审批"
+      },
+      "substitute_approved": {
+        "title": "您的替代原料已获批准"
+      },
+      "substitute_rejected": {
+        "title": "您的替代原料被拒绝"
+      }
     }
   },
   "announcement": {

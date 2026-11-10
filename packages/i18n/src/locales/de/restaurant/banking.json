@@ -519,7 +519,11 @@
     "statuses": {
       "pending": "Ausstehend",
       "cleared": "Eingelöst",
-      "cancelled": "Storniert"
+      "cancelled": "Storniert",
+      "deposited": "Eingereicht",
+      "bounced": "Geplatzt",
+      "replaced": "Ersetzt",
+      "other": "Sonstige"
     },
     "empty": "Noch keine Schecks ausgestellt",
     "emptyHint": "Stellen Sie einen Scheck für eine per Scheck erfolgte Lieferantenzahlung aus.",
@@ -527,7 +531,8 @@
       "due_date": "Fälligkeitsdatum ändern",
       "clear": "Als eingelöst markieren",
       "cancel": "Scheck stornieren",
-      "stop_payment": "Zahlung stoppen"
+      "stop_payment": "Zahlung stoppen",
+      "bounce": "Rückläufer erfassen"
     },
     "done": {
       "clear": "Scheck eingelöst.",
@@ -558,13 +563,62 @@
       "cancelled": "Storniert",
       "stop_payment": "Zahlung gestoppt",
       "stopped": "Zahlung gestoppt",
-      "other": "Änderung"
+      "other": "Änderung",
+      "bounced": "Geplatzt",
+      "replaced": "Ersetzt"
     },
     "voidPaymentTitle": "Lieferantenzahlung stornieren",
     "voidPaymentHint": "Damit die Rechnung wieder als unbezahlt erscheint.",
     "voidPayment": "Lieferantenzahlung stornieren",
     "voidPaymentSheetHint": "Die Zahlung wird im Einkauf storniert und ihre Rechnungen sind wieder unbezahlt.",
     "paymentVoided": "Lieferantenzahlung storniert.",
-    "openPayments": "Lieferantenzahlungen öffnen"
+    "openPayments": "Lieferantenzahlungen öffnen",
+    "bounce": {
+      "hint": "Die Bank hat den Scheck zurückgegeben. Die Zahlungsbuchung wird storniert.",
+      "reason": "Grund der Rückgabe",
+      "chooseReason": "Grund wählen",
+      "reasonRequired": "Wählen Sie einen Grund.",
+      "note": "Notiz",
+      "noteRequired": "Schreiben Sie eine Notiz für „Sonstige“.",
+      "reasons": {
+        "insufficient_funds": "Deckung nicht ausreichend",
+        "signature_mismatch": "Unterschrift stimmt nicht überein",
+        "account_closed": "Konto geschlossen",
+        "stopped_by_drawer": "Vom Aussteller gesperrt",
+        "other": "Sonstige"
+      },
+      "reopen": "Bezahlte Rechnungen wieder öffnen",
+      "reopenHint": "Die Rechnungen werden wieder offen und ein Ersatzscheck kann sie begleichen.",
+      "parkHint": "Die Rechnungen bleiben bezahlt; der Betrag wird separat verwahrt und manuell beglichen.",
+      "done": "Rückläufer erfasst.",
+      "bannerTitle": "Dieser Scheck ist geplatzt",
+      "reopenedList": "Diese Rechnungen sind wieder offen:",
+      "parked": "Die Rechnungen wurden als bezahlt belassen; begleichen Sie den Betrag manuell.",
+      "replaceNext": "Nächster Schritt: Stellen Sie dem Lieferanten einen Ersatzscheck aus."
+    }
+  },
+  "alerts": {
+    "title": "Scheckwarnungen",
+    "description": "Fälligkeitswarnungen für ausgestellte Schecks, mit dem tatsächlichen Ergebnis jeder E-Mail.",
+    "run": "Jetzt ausführen",
+    "ran_one": "1 Warnung geprüft.",
+    "ran_other": "{{count}} Warnungen geprüft.",
+    "ranEmail": "E-Mails in der Warteschlange: {{queued}} · E-Mail nicht eingerichtet: {{notConfigured}} · keine Empfänger: {{noRecipients}} · fehlgeschlagen: {{failed}}",
+    "empty": "Noch keine Scheckwarnungen",
+    "when": "Wann",
+    "channels": "Kanäle",
+    "email": "E-Mail",
+    "channel": {
+      "email": "E-Mail",
+      "in_app": "In der App"
+    },
+    "emailStatus": {
+      "none": "Keine E-Mail",
+      "queued": "In der Warteschlange",
+      "not_configured": "E-Mail nicht eingerichtet",
+      "no_recipients": "Keine Empfänger",
+      "failed": "Fehlgeschlagen"
+    },
+    "delivery": "Gesendet {{sent}} · fehlgeschlagen {{failed}}"
   }
 }

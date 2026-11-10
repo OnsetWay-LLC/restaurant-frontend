@@ -135,7 +135,9 @@
     "notConnected": "El texto de consentimiento aún no se puede mostrar con tus permisos (se propone un acceso ligero). Explica al cliente cómo se usan sus datos antes de marcar la casilla.",
     "agree": "El cliente acepta que se guarden sus datos",
     "recordedAt": "Aceptado el",
-    "source": "Aceptado mediante"
+    "source": "Aceptado mediante",
+    "noTextCashier": "Todavía no hay un texto de consentimiento. Pide a un responsable que lo añada en los ajustes del CRM y explica al cliente cómo se usarán sus datos antes de marcar la casilla.",
+    "noPermission": "Con tus permisos no puedes ver el texto de consentimiento. Explica al cliente cómo se usarán sus datos antes de marcar la casilla."
   },
   "blacklist": {
     "title": "Bloquear cliente",
@@ -182,7 +184,10 @@
     "occasions": "Ocasiones",
     "visits": "Visitas",
     "vip": "VIP",
-    "wallet": "Monedero"
+    "wallet": "Monedero",
+    "marketing": "Marketing",
+    "loyalty": "Fidelización",
+    "audit": "Registro de cambios"
   },
   "profile": {
     "contact": "Contacto",
@@ -208,7 +213,11 @@
     "none": "Nada todavía",
     "deleteTitle": "¿Eliminar “{{value}}”?",
     "deleteHint": "Se quita del perfil del cliente y caja ya no la verá.",
-    "deleted": "Eliminado"
+    "deleted": "Eliminado",
+    "editTitle": "Editar la preferencia",
+    "saved": "Guardado",
+    "typeLocked": "No se puede cambiar el tipo. Para cambiarlo, elimina esta preferencia y añade una nueva.",
+    "hintEdit": "Las alergias se muestran al cajero y a la cocina. Cada cambio queda registrado."
   },
   "addresses": {
     "add": "Añadir dirección",
@@ -359,7 +368,9 @@
     "type": "Tipo",
     "balanceAfter": "Saldo después",
     "details": "Detalles",
-    "locked": "Este perfil está cerrado: el monedero solo se puede consultar."
+    "locked": "Este perfil está cerrado: el monedero solo se puede consultar.",
+    "decimalsHint_one": "Hasta {{count}} decimal",
+    "decimalsHint_other": "Hasta {{count}} decimales"
   },
   "segments": {
     "title": "Segmentos",
@@ -698,6 +709,62 @@
     "consent": "El cliente debe aceptar primero",
     "preferenceDuplicate": "Ya está en el perfil",
     "customer": "Elige un cliente",
-    "rectifyEmpty": "Rellena al menos un campo corregido"
+    "rectifyEmpty": "Rellena al menos un campo corregido",
+    "precision_one": "Usa como máximo {{count}} decimal",
+    "precision_other": "Usa como máximo {{count}} decimales"
+  },
+  "audit": {
+    "title": "Registro de cambios de clientes",
+    "description": "Cada cambio en las fichas de clientes: quién lo hizo, cuándo y qué campos cambiaron.",
+    "hint": "Cada cambio en esta ficha, del más reciente al más antiguo. Solo se indican los campos modificados, no sus valores.",
+    "empty": "No hay cambios registrados",
+    "emptyHint": "Los cambios en las fichas de clientes aparecerán aquí.",
+    "from": "Desde",
+    "to": "Hasta",
+    "by": "Por {{name}}",
+    "bySystem": "Por el sistema",
+    "fieldsLine": "Cambiado: {{fields}}",
+    "change": "Cambio",
+    "openCustomer": "Abrir el cliente",
+    "otherField": "Otro campo",
+    "actions": {
+      "created": "Creado",
+      "updated": "Modificado",
+      "phone_changed": "Teléfono cambiado",
+      "blocked": "Bloqueado",
+      "unblocked": "Desbloqueado",
+      "merged": "Fusionado",
+      "anonymized": "Anonimizado",
+      "deleted": "Eliminado",
+      "preference_added": "Preferencia añadida",
+      "preference_updated": "Preferencia modificada",
+      "preference_removed": "Preferencia eliminada",
+      "address_added": "Dirección añadida",
+      "address_updated": "Dirección modificada",
+      "address_removed": "Dirección eliminada",
+      "note_added": "Nota añadida",
+      "note_removed": "Nota eliminada",
+      "occasion_added": "Ocasión añadida",
+      "occasion_removed": "Ocasión eliminada",
+      "wallet_topup": "Recarga de monedero",
+      "wallet_adjust": "Ajuste de monedero",
+      "vip_override": "VIP cambiado a mano",
+      "consent_recorded": "Consentimiento registrado"
+    },
+    "fields": {
+      "full_name": "Nombre",
+      "phone": "Teléfono",
+      "email": "Correo electrónico",
+      "birth_date": "Fecha de nacimiento",
+      "gender": "Género",
+      "preferred_language": "Idioma",
+      "notes": "Notas",
+      "is_blacklisted": "Bloqueado",
+      "blacklist_reason": "Motivo del bloqueo",
+      "consent": "Consentimiento",
+      "address": "Dirección",
+      "vip_tier": "Nivel VIP",
+      "tags": "Etiquetas"
+    }
   }
 }

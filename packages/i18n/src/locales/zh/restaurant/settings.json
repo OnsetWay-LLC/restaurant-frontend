@@ -1,0 +1,159 @@
+{
+  "glue": {
+    "title": "模块关联",
+    "description": "模块如何协同工作：统一编号、过账规则、成本中心、平台评分、未支付线上订单、桌位保留和已冻结客户。",
+    "saved": "设置已保存。",
+    "apply": "应用",
+    "readOnly": "您可以查看这些设置，但不能更改。",
+    "sections": {
+      "switches": "关联",
+      "switchesHint": "逐项开启或关闭关联。",
+      "orders": "订单与客户",
+      "ordersHint": "未支付的线上订单、收银台的已预订桌位以及已冻结客户。",
+      "status": "健康状况",
+      "statusHint": "可能需要关注的事项。",
+      "costCenters": "各分店默认成本中心",
+      "costCentersHint": "未选择成本中心时，该分店的分录使用此成本中心。"
+    },
+    "switches": {
+      "numbering_central": {
+        "label": "统一单据编号",
+        "hint": "销售、库存、调拨和采购的编号来自编号设置。编号格式可能会变化。"
+      },
+      "journal_numbering_central": {
+        "label": "统一日记账分录编号",
+        "hint": "日记账分录按年份编号，例如 JE-2026-000346。"
+      },
+      "posting_rules_enabled": {
+        "label": "使用过账规则",
+        "hint": "优先尝试已启用的过账规则；无匹配时，过账标准分录。"
+      },
+      "auto_cost_center_tagging": {
+        "label": "自动标记成本中心",
+        "hint": "分录使用其来源的成本中心。"
+      },
+      "branch_cost_center_fallback": {
+        "label": "回退到分店成本中心",
+        "hint": "分录没有成本中心时，使用分店的默认成本中心。"
+      },
+      "cost_center_sync": {
+        "label": "保持成本中心同步",
+        "hint": "在组织中创建的成本中心会出现在会计中，反之亦然。"
+      },
+      "rating_sink_enabled": {
+        "label": "引入配送平台评分",
+        "hint": "配送平台的评分每 5 分钟添加到评分中。"
+      },
+      "drc_unpaid_auto_cancel": {
+        "label": "取消未支付的线上订单",
+        "hint": "超过时限仍未支付的线上订单将被取消。"
+      }
+    },
+    "timeout": "付款时限（分钟）",
+    "timeoutHint": "范围 {{min}} 至 {{max}} 分钟。",
+    "timeoutError": "请输入 {{min}} 至 {{max}} 之间的整数。",
+    "holdMode": "收银台的已预订桌位",
+    "holdModeHint": "收银员在即将被预订的桌位上开单时的处理方式。",
+    "holdModes": {
+      "off": "不处理",
+      "warn": "仅提示",
+      "confirm": "要求确认",
+      "block": "不允许"
+    },
+    "holdMinutes": "预订保留（提前分钟数）",
+    "holdMinutesHint": "范围 {{min}} 至 {{max}} 分钟。",
+    "holdMinutesError": "请输入 {{min}} 至 {{max}} 之间的整数。",
+    "blacklistMode": "收银台的已冻结客户",
+    "blacklistModeHint": "关联已冻结客户，或让其挂账、用支票、钱包或积分付款。",
+    "blacklistModes": {
+      "off": "允许",
+      "warn": "仅提示",
+      "block": "不允许"
+    },
+    "numberingNotice": "统一编号已开启",
+    "numberingNoticeHint": "新单据的编号格式可能不同（前缀、长度、按年重置）。编号保持连续，不会断号。",
+    "status": {
+      "numbering": "使用统一编号的单据类型",
+      "wiredOf": "{{wired}} / {{total}}",
+      "enforceActivation": "模块启用检查",
+      "on": "开",
+      "off": "关",
+      "ratings_pending_sync": "等待同步的评分",
+      "cost_center_drift": "不同步的成本中心",
+      "unpaid_drc_orders": "未支付的线上订单",
+      "reservations_without_table": "未分配桌位的预订",
+      "kiosk_refunds_open": "未完成的自助终端退款",
+      "tables_with_booking_next_4h": "未来 4 小时内已预订的桌位"
+    },
+    "branch": "分店",
+    "costCenter": "成本中心",
+    "noCostCenter": "无",
+    "resync": "修复同步",
+    "resynced_other": "已修复 {{count}} 个成本中心。"
+  },
+  "numbering": {
+    "title": "单据编号",
+    "description": "每种单据类型按年设置前缀、编号长度和下一个编号。",
+    "year": "年度",
+    "empty": "没有单据类型",
+    "centralNotice": "编号在单据批准时保留，草稿阶段不保留",
+    "centralNoticeHint": "开启统一编号后，单据编号的格式可能会变化。编号保持连续，不会断号。",
+    "type": "单据",
+    "prefix": "前缀",
+    "prefixHint": "1 至 6 个英文大写字母或数字。",
+    "digits": "编号长度",
+    "digitsHint": "{{min}} 至 {{max}} 位数字。",
+    "lastNumber": "{{year}} 年最后编号",
+    "notUsedYet": "尚未使用",
+    "nextNumber": "下一个编号",
+    "preview": "下一个编号的样式",
+    "previewHint": "预期格式（此模块关联后生效）",
+    "appliesLater": "稍后生效",
+    "notWired": "前缀和长度稍后生效",
+    "notWiredHint": "此模块仍自行生成编号。下一个编号立即生效；前缀和长度在模块关联后生效。",
+    "lastUsed": "{{year}} 年最后使用的编号：{{last}}。下一个编号必须更大。",
+    "unused": "{{year}} 年尚未使用任何编号。",
+    "reserveNote": "编号在单据批准时保留，草稿阶段不保留。",
+    "reset": {
+      "yearly": "每年重新开始",
+      "never": "从不重新开始"
+    },
+    "edit": "编辑",
+    "editTitle": "编号 — {{type}}",
+    "editHint": "仅保存您更改的内容。",
+    "save": "保存",
+    "saved": "编号已保存。",
+    "history": "历史",
+    "historyTitle": "变更 — {{type}}",
+    "historyEmpty": "尚无变更。",
+    "close": "关闭",
+    "actions": "操作",
+    "unknownType": "单据",
+    "errors": {
+      "prefix": "请使用 1 至 6 个英文大写字母或数字。",
+      "digits": "请使用 {{min}} 至 {{max}} 位数字。",
+      "nextNumber": "请输入 1 或更大的整数。",
+      "belowUsed": "必须大于最后使用的编号（{{last}}）。",
+      "tooLarge": "此编号长度超过了设定的编号长度。"
+    },
+    "types": {
+      "inv_in": "入库单",
+      "inv_out": "出库单",
+      "inv_transfer": "仓库调拨",
+      "inv_count": "盘点",
+      "sal_quote": "报价单",
+      "sal_order": "销售订单",
+      "sal_contract": "合同",
+      "sal_invoice": "销售发票",
+      "sal_receipt": "收款凭证",
+      "sal_credit_note": "贷项通知单",
+      "sal_delivery_note": "送货单",
+      "sal_payment": "付款凭证",
+      "pur_request": "采购申请",
+      "pur_order": "采购订单",
+      "pur_receipt": "收货单",
+      "pur_invoice": "供应商发票",
+      "acc_journal": "日记账分录"
+    }
+  }
+}

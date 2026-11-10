@@ -339,8 +339,39 @@
       "errors": {
         "phrase": "{{phrase}} ifadesini tam olarak yazın.",
         "password": "Şifrenizi girin."
-      }
-    }
+      },
+      "signInAgain": "Yeniden oturum açın — uygulama yeniden yüklenecek."
+    },
+    "nightly": {
+      "title": "Otomatik yedekleme",
+      "enabled": "Otomatik yedek al",
+      "hint": "Henüz otomatik yedekleme çalışmadı.",
+      "last": "Son otomatik yedekleme: {{date}}",
+      "hour": "Saat (sunucu saati, 0–23)",
+      "hourError": "0 ile 23 arası bir saat girin.",
+      "retention": "Yedekleri şu kadar süre sakla (gün)",
+      "retentionHint": "Bundan eski otomatik yedekler silinir. Manuel yedekler ve son sağlam yedek saklanır.",
+      "retentionError": "1 ile 3650 gün arası girin.",
+      "interval": "Sıklık",
+      "every_one": "Her saat",
+      "every_other": "Her {{count}} saatte bir",
+      "save": "Kaydet"
+    },
+    "kinds": {
+      "manual": "Manuel",
+      "scheduled": "Otomatik",
+      "pre_restore": "Geri yüklemeden önce"
+    },
+    "kindFilter": "Yedek türü",
+    "allKinds": "Tüm türler",
+    "fileMissing": "Dosya sunucudan kaldırıldı",
+    "download": "İndir",
+    "downloadWarning": "Bu dosya tüm müşteri ve personel verilerini içerir. Güvenli bir yerde saklayın.",
+    "delete": "Sil",
+    "deleteTitle": "Yedeği sil",
+    "deleteHint": "{{date}} tarihli yedek.",
+    "deleteWarning": "Yedek dosyası sunucudan kaldırılacak ve geri yüklenemeyecek.",
+    "deleted": "Yedek silindi."
   },
   "restoreRequests": {
     "title": "Geri yükleme onayları",

@@ -135,7 +135,9 @@
     "notConnected": "Il testo del consenso non può ancora essere mostrato con i tuoi permessi (è proposto un accesso leggero). Spiega al cliente come vengono usati i suoi dati prima di spuntare.",
     "agree": "Il cliente accetta che i suoi dati vengano conservati",
     "recordedAt": "Accettato il",
-    "source": "Accettato tramite"
+    "source": "Accettato tramite",
+    "noTextCashier": "Non è ancora stato impostato un testo di consenso. Chiedi a un responsabile di aggiungerlo nelle impostazioni del CRM e spiega al cliente come vengono usati i suoi dati prima di spuntare la casella.",
+    "noPermission": "Con i tuoi permessi non puoi vedere il testo di consenso. Spiega al cliente come vengono usati i suoi dati prima di spuntare la casella."
   },
   "blacklist": {
     "title": "Blocca cliente",
@@ -182,7 +184,10 @@
     "occasions": "Ricorrenze",
     "visits": "Visite",
     "vip": "VIP",
-    "wallet": "Portafoglio"
+    "wallet": "Portafoglio",
+    "marketing": "Marketing",
+    "loyalty": "Fedeltà",
+    "audit": "Registro delle modifiche"
   },
   "profile": {
     "contact": "Contatti",
@@ -208,7 +213,11 @@
     "none": "Ancora niente",
     "deleteTitle": "Eliminare “{{value}}”?",
     "deleteHint": "Viene rimossa dal profilo del cliente e la cassa non la vedrà più.",
-    "deleted": "Eliminato"
+    "deleted": "Eliminato",
+    "editTitle": "Modifica la preferenza",
+    "saved": "Salvato",
+    "typeLocked": "Il tipo non può essere cambiato. Per cambiarlo, elimina questa preferenza e aggiungine una nuova.",
+    "hintEdit": "Le allergie vengono mostrate alla cassa e alla cucina. Ogni modifica viene registrata."
   },
   "addresses": {
     "add": "Aggiungi indirizzo",
@@ -359,7 +368,9 @@
     "type": "Tipo",
     "balanceAfter": "Saldo dopo",
     "details": "Dettagli",
-    "locked": "Questo profilo è chiuso: il portafoglio si può solo consultare."
+    "locked": "Questo profilo è chiuso: il portafoglio si può solo consultare.",
+    "decimalsHint_one": "Fino a {{count}} decimale",
+    "decimalsHint_other": "Fino a {{count}} decimali"
   },
   "segments": {
     "title": "Segmenti",
@@ -698,6 +709,62 @@
     "consent": "Il cliente deve prima accettare",
     "preferenceDuplicate": "Già nel profilo",
     "customer": "Scegli un cliente",
-    "rectifyEmpty": "Compila almeno un campo corretto"
+    "rectifyEmpty": "Compila almeno un campo corretto",
+    "precision_one": "Usa al massimo {{count}} decimale",
+    "precision_other": "Usa al massimo {{count}} decimali"
+  },
+  "audit": {
+    "title": "Registro delle modifiche dei clienti",
+    "description": "Ogni modifica alle schede cliente: chi l'ha fatta, quando e quali campi sono cambiati.",
+    "hint": "Ogni modifica a questa scheda, dalla più recente. Sono elencati solo i campi modificati, non i loro valori.",
+    "empty": "Nessuna modifica registrata",
+    "emptyHint": "Le modifiche alle schede cliente compariranno qui.",
+    "from": "Dal",
+    "to": "Al",
+    "by": "Da {{name}}",
+    "bySystem": "Dal sistema",
+    "fieldsLine": "Modificato: {{fields}}",
+    "change": "Modifica",
+    "openCustomer": "Apri il cliente",
+    "otherField": "Altro campo",
+    "actions": {
+      "created": "Creato",
+      "updated": "Modificato",
+      "phone_changed": "Telefono cambiato",
+      "blocked": "Bloccato",
+      "unblocked": "Sbloccato",
+      "merged": "Unito",
+      "anonymized": "Anonimizzato",
+      "deleted": "Eliminato",
+      "preference_added": "Preferenza aggiunta",
+      "preference_updated": "Preferenza modificata",
+      "preference_removed": "Preferenza rimossa",
+      "address_added": "Indirizzo aggiunto",
+      "address_updated": "Indirizzo modificato",
+      "address_removed": "Indirizzo rimosso",
+      "note_added": "Nota aggiunta",
+      "note_removed": "Nota rimossa",
+      "occasion_added": "Ricorrenza aggiunta",
+      "occasion_removed": "Ricorrenza rimossa",
+      "wallet_topup": "Ricarica portafoglio",
+      "wallet_adjust": "Rettifica portafoglio",
+      "vip_override": "VIP modificato a mano",
+      "consent_recorded": "Consenso registrato"
+    },
+    "fields": {
+      "full_name": "Nome",
+      "phone": "Telefono",
+      "email": "Email",
+      "birth_date": "Data di nascita",
+      "gender": "Genere",
+      "preferred_language": "Lingua",
+      "notes": "Note",
+      "is_blacklisted": "Bloccato",
+      "blacklist_reason": "Motivo del blocco",
+      "consent": "Consenso",
+      "address": "Indirizzo",
+      "vip_tier": "Livello VIP",
+      "tags": "Etichette"
+    }
   }
 }

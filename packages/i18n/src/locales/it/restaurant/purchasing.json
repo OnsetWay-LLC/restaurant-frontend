@@ -498,7 +498,8 @@
       "sent": "E-mail inviata",
       "failed": "E-mail non riuscita",
       "viewed": "Aperta",
-      "responded": "Risposto"
+      "responded": "Risposto",
+      "no_response": "Nessuna risposta"
     },
     "comparison": "Confronta e assegna",
     "recommended": "Consigliato",
@@ -867,7 +868,8 @@
     },
     "methods": {
       "value": "Valore",
-      "qty": "Quantità"
+      "qty": "Quantità",
+      "weight": "Peso"
     }
   },
   "statements": {
@@ -992,6 +994,149 @@
       "tax_rate": "Aliquota",
       "net_amount": "Al netto delle imposte",
       "tax_amount": "Imposta"
+    }
+  },
+  "gaps": {
+    "items": {
+      "formDescription": "Un articolo e un'unità possono avere più periodi di prezzo, purché le date non si sovrappongano.",
+      "overlap": "Queste date si sovrappongono a un altro prezzo concordato per questo articolo e unità ({{from}} – {{to}}).",
+      "open": "aperto"
+    },
+    "orders": {
+      "expiredTitle": "Il prezzo concordato è scaduto",
+      "expiredLine": "{{name}}: {{price}}, scaduto il {{date}}",
+      "confirmExpiredTitle": "Usare il prezzo concordato scaduto?",
+      "confirmExpiredDescription": "Il prezzo concordato del fornitore {{price}} è scaduto il {{date}}. Usalo comunque, oppure annulla e digita il prezzo sulla riga.",
+      "useExpired": "Usa il vecchio prezzo",
+      "agreedPrice": "Prezzo concordato",
+      "priceDiff": "Differenza",
+      "source": {
+        "agreed": "Prezzo concordato",
+        "agreed_expired": "Prezzo concordato scaduto",
+        "manual": "Prezzo digitato"
+      },
+      "belowMoqTitle": "Sotto l'ordine minimo del fornitore",
+      "belowMoqDescription": "Alcune quantità sono inferiori al minimo accettato da questo fornitore. Inviare comunque l'ordine per approvazione?",
+      "submitAnyway": "Invia comunque"
+    },
+    "suggestions": {
+      "title": "Proposte di reso",
+      "description": "Quantità respinte al ricevimento, da regolare con il fornitore.",
+      "empty": "Nessuna proposta di reso",
+      "emptyHint": "Una proposta si apre quando viene contabilizzato un ricevimento con quantità respinte.",
+      "receipt": "Ricevimento",
+      "created": "Aperta il",
+      "qty": "Quantità respinta",
+      "decidedAt": "Decisa il",
+      "note": "Nota",
+      "notReturn": "Questo non è un documento di reso: la quantità respinta non è mai entrata in magazzino, quindi non si muove alcuna scrittura di magazzino o contabile.",
+      "otherReason": "Altro",
+      "confirm": "Conferma",
+      "dismiss": "Scarta",
+      "confirmed": "Proposta confermata.",
+      "dismissed": "Proposta scartata.",
+      "confirmTitle": "Confermare il reso per {{number}}?",
+      "confirmDescription": "Registra che le quantità respinte tornano al fornitore.",
+      "dismissTitle": "Scartare la proposta per {{number}}?",
+      "dismissDescription": "Nulla torna al fornitore per questo ricevimento.",
+      "status": {
+        "draft": "In attesa di decisione",
+        "confirmed": "Confermata",
+        "dismissed": "Scartata"
+      }
+    },
+    "expiring": {
+      "title": "Accordi in scadenza",
+      "description": "Prezzi concordati dei fornitori che scadono entro i giorni scelti.",
+      "search": "Cerca per fornitore o articolo",
+      "window": "In scadenza entro",
+      "within_one": "Entro {{count}} giorno",
+      "within_other": "Entro {{count}} giorni",
+      "left": "Tempo rimasto",
+      "daysLeft_one": "{{count}} giorno rimasto",
+      "daysLeft_other": "{{count}} giorni rimasti",
+      "empty": "Nessun accordo in scadenza",
+      "emptyHint": "Prova un intervallo più lungo."
+    },
+    "weights": {
+      "title": "Pesi degli articoli",
+      "description": "Peso per unità base, usato per ripartire i costi accessori in base al peso.",
+      "search": "Cerca per articolo",
+      "add": "Aggiungi peso",
+      "edit": "Modifica il peso di {{name}}",
+      "remove": "Rimuovi il peso di {{name}}",
+      "removeTitle": "Rimuovere il peso di {{name}}?",
+      "removeDescription": "I costi accessori ripartiti per peso lo richiederanno di nuovo.",
+      "removed": "Peso di {{name}} rimosso.",
+      "saved": "Peso di {{name}} salvato.",
+      "formDescription": "Chilogrammi per una unità base dell'articolo.",
+      "weight": "Peso (kg per unità base)",
+      "weightHint": "Maggiore di 0, fino a 6 decimali.",
+      "invalid": "Inserisci un peso maggiore di 0 con fino a 6 decimali.",
+      "perUnit": "{{weight}} kg",
+      "unnamed": "Articolo",
+      "empty": "Nessun peso degli articoli",
+      "emptyHint": "Aggiungi i pesi degli articoli su cui ripartisci i costi in base al peso.",
+      "methodHint": "Ogni articolo dei ricevimenti scelti richiede un peso.",
+      "missing_one": "{{count}} articolo non ha un peso, quindi il costo non può essere ripartito per peso.",
+      "missing_other": "{{count}} articoli non hanno un peso, quindi il costo non può essere ripartito per peso.",
+      "open": "Imposta i pesi degli articoli"
+    },
+    "fx": {
+      "currency": "Valuta della fattura",
+      "currencyHint": "Lascia vuoto per la valuta della filiale. Tre lettere, es. USD.",
+      "rate": "Tasso di cambio",
+      "rateHint": "1 {{currency}} = quanto nella valuta della filiale. Vuoto = tasso del giorno.",
+      "rateNeedsCurrency": "Scegli prima una valuta.",
+      "badCurrency": "Inserisci un codice valuta di tre lettere.",
+      "badRate": "Inserisci un tasso maggiore di 0 con fino a 8 decimali.",
+      "invoiceIn": "In {{currency}} a {{rate}} (tasso del {{date}})",
+      "amountsInBook": "Gli importi qui sotto sono nella valuta della filiale.",
+      "originalDeclared": "Totale dichiarato in fattura: {{amount}} {{currency}}.",
+      "stale": "Il tasso usato è vecchio; controllalo prima di contabilizzare.",
+      "inCurrency": "In {{currency}}",
+      "settlementRate": "Tasso del giorno del pagamento ({{currency}})",
+      "settlementHint": "Tasso della fattura: {{rate}}. Vuoto = tasso del giorno. La differenza è contabilizzata come utile o perdita su cambi.",
+      "settlementHintNoRate": "Vuoto = tasso del giorno. La differenza è contabilizzata come utile o perdita su cambi.",
+      "rateMissing": "Nessun tasso di cambio da {{from}} a {{to}} per il {{date}}.",
+      "rateMissingHint": "Aggiungi il tasso in Contabilità › Tassi di cambio, oppure digitane uno."
+    },
+    "payments": {
+      "inProgress": "Questo pagamento è ancora in elaborazione.",
+      "inProgressHint": "Attendi due secondi e premi di nuovo Paga — non verrà pagato due volte.",
+      "reused": "Questo pagamento è già stato inviato con altri dettagli.",
+      "checkList": "Controlla l'elenco dei pagamenti prima di riprovare",
+      "bounced": "Insoluto: {{amount}}",
+      "bouncedTag": "Assegno insoluto",
+      "fxDiff": "Differenza di cambio {{amount}} (tasso {{rate}})"
+    },
+    "scores": {
+      "title": "Punteggi mensili dei fornitori",
+      "description": "Il punteggio salvato di ogni fornitore per periodo, calcolato ogni mese.",
+      "monthly": "Punteggi mensili",
+      "live": "Punteggio per qualsiasi periodo",
+      "periodTo": "Periodo che termina il",
+      "period": "Periodo",
+      "final": "Punteggio",
+      "overridden": "Modificato a mano (calcolato: {{computed}})",
+      "empty": "Nessun punteggio salvato",
+      "emptyHint": "I punteggi vengono salvati ogni mese, oppure ricalcolali ora.",
+      "recalculate": "Ricalcola",
+      "recalculateTitle": "Ricalcola i punteggi dei fornitori",
+      "recalculateDescription": "Scegli un periodo, oppure lascia vuote entrambe le date per il mese scorso.",
+      "recalculated": "Punteggi ricalcolati.",
+      "override": "Modifica il punteggio di {{name}}",
+      "overrideTitle": "Modifica il punteggio di {{name}}",
+      "overrideDescription": "Punteggio calcolato: {{computed}}. Il tuo punteggio lo sostituisce finché non viene rimosso.",
+      "overrideScore": "Punteggio",
+      "overrideScoreHint": "Da 0 a 100.",
+      "badScore": "Inserisci un punteggio da 0 a 100.",
+      "overrideSaved": "Punteggio modificato.",
+      "clearOverride": "Rimuovi il punteggio modificato di {{name}}",
+      "clearTitle": "Rimuovere il punteggio modificato di {{name}}?",
+      "clearDescription": "Viene usato di nuovo il punteggio calcolato.",
+      "clear": "Rimuovi",
+      "cleared": "Punteggio modificato rimosso."
     }
   }
 }

@@ -649,6 +649,65 @@
         "group_one": "Mutfak bir sipariş değişikliğini onaylamadı",
         "group_other": "Mutfak {{count}} sipariş değişikliğini onaylamadı"
       }
+    },
+    "rtg": {
+      "low_rating": {
+        "title": "{{order_no}} numaralı siparişte düşük puan",
+        "group_one": "Bir düşük misafir puanı",
+        "group_other": "{{count}} düşük misafir puanı"
+      },
+      "low_item_rating": {
+        "title": "{{order_no}} numaralı siparişte bir yemek düşük puan aldı",
+        "group_one": "Bir düşük yemek puanı",
+        "group_other": "{{count}} düşük yemek puanı"
+      }
+    },
+    "qlt": {
+      "alert_critical": {
+        "title": "Kritik kalite uyarısı",
+        "group_one": "Kritik kalite uyarısı",
+        "group_other": "{{count}} kritik kalite uyarısı"
+      },
+      "alert_warning": {
+        "title": "Kalite uyarısı",
+        "group_one": "Kalite uyarısı",
+        "group_other": "{{count}} kalite uyarısı"
+      },
+      "alert_info": {
+        "title": "Kalite bildirimi"
+      },
+      "approval_pending": {
+        "title": "Bir kalite kaydı onayınızı bekliyor",
+        "group_one": "Bir kalite kaydı onayınızı bekliyor",
+        "group_other": "{{count}} kalite kaydı onayınızı bekliyor"
+      },
+      "approval_result": {
+        "title": "Kalite talebiniz karara bağlandı"
+      }
+    },
+    "recipe": {
+      "approval_pending": {
+        "title": "Bir tarif sürümü onayınızı bekliyor",
+        "group_one": "Bir tarif sürümü onayınızı bekliyor",
+        "group_other": "{{count}} tarif sürümü onayınızı bekliyor"
+      },
+      "approved": {
+        "title": "Tarifiniz onaylandı"
+      },
+      "rejected": {
+        "title": "Tarifiniz geri gönderildi"
+      },
+      "substitute_pending": {
+        "title": "Bir ikame malzeme onayınızı bekliyor",
+        "group_one": "Bir ikame malzeme onayınızı bekliyor",
+        "group_other": "{{count}} ikame malzeme onayınızı bekliyor"
+      },
+      "substitute_approved": {
+        "title": "İkameniz onaylandı"
+      },
+      "substitute_rejected": {
+        "title": "İkameniz reddedildi"
+      }
     }
   },
   "announcement": {

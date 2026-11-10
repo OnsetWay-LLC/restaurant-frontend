@@ -105,5 +105,403 @@
     "errors": {
       "url": "Inserisci un indirizzo web completo che inizi con https://"
     }
+  },
+  "centre": {
+    "title": "Centro report",
+    "description": "Tutti i report che puoi eseguire, raggruppati. Aprine uno per impostare i filtri, vederlo a schermo o scaricarlo.",
+    "search": "Cerca report",
+    "group": "Gruppo",
+    "allGroups": "Tutti i gruppi",
+    "empty": "Nessun report corrisponde",
+    "close": "Chiudi",
+    "groups": {
+      "sales": "Vendite",
+      "inventory": "Magazzino",
+      "hr": "Personale",
+      "finance": "Finanza",
+      "accounting": "Contabilità",
+      "purchasing": "Acquisti",
+      "crm": "Clienti",
+      "pos": "Punto vendita",
+      "delivery": "Consegne",
+      "loyalty": "Fedeltà",
+      "marketing": "Marketing",
+      "tax": "Imposte",
+      "recipes": "Ricette",
+      "dashboard": "Dashboard"
+    },
+    "modules": {
+      "inventory": "Magazzino",
+      "purchasing": "Acquisti",
+      "crm": "Clienti",
+      "pos": "Punto vendita",
+      "sales": "Vendite aziendali",
+      "hr": "Personale",
+      "accounting": "Contabilità"
+    },
+    "params": {
+      "any": "Qualsiasi",
+      "required": "Obbligatorio",
+      "range": {
+        "order": "La data di inizio deve precedere la data di fine.",
+        "tooLong": "Scegli un periodo di massimo 366 giorni."
+      },
+      "date_from": "Da",
+      "date_to": "A",
+      "from": "Da",
+      "to": "A",
+      "as_of": "Al",
+      "branch_id": "Filiale",
+      "channel": "Canale",
+      "payment_method": "Metodo di pagamento",
+      "search": "Cerca",
+      "q": "Cerca",
+      "status": "Stato",
+      "hide_zero": "Nascondi saldi a zero",
+      "closing_mode": "Scritture di chiusura",
+      "year": "Anno",
+      "segment": "Segmento",
+      "blacklisted": "Clienti bloccati",
+      "business_date": "Giornata lavorativa",
+      "employment_status": "Stato di impiego",
+      "overdue": "Solo scaduti",
+      "due_from": "Scadenza da",
+      "due_to": "Scadenza a",
+      "match_status": "Stato di abbinamento",
+      "payment_status": "Stato del pagamento",
+      "collection_status": "Stato dell'incasso",
+      "entry_type": "Tipo di scrittura"
+    },
+    "values": {
+      "true": "Sì",
+      "false": "No",
+      "active": "Attivo",
+      "inactive": "Inattivo",
+      "archived": "Archiviato",
+      "blacklisted": "Bloccato"
+    },
+    "run": {
+      "show": "Mostra",
+      "cancel": "Ferma",
+      "fileOnly": "Questo report è disponibile solo come file.",
+      "statuses": {
+        "queued": "In attesa di avvio…",
+        "running": "Preparazione del report…",
+        "completed": "Pronto",
+        "failed": "Non riuscito",
+        "cancelled": "Fermato"
+      }
+    },
+    "orientation": {
+      "portrait": "Verticale",
+      "landscape": "Orizzontale"
+    },
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "docx": "Word",
+      "csv": "CSV",
+      "html": "Pagina di stampa"
+    },
+    "download": {
+      "action": "Scarica",
+      "format": "Tipo di file",
+      "orientation": "Orientamento della pagina",
+      "done": "File scaricato.",
+      "htmlFallback": "Il PDF non è al momento disponibile sul server, quindi è stata scaricata la pagina di stampa. Aprila e stampa in PDF.",
+      "truncated": "Il file è parziale perché ha raggiunto il limite di righe. Restringi i filtri e scarica di nuovo."
+    },
+    "table": {
+      "empty": "Niente da mostrare con questi filtri.",
+      "total": "Totale",
+      "truncated": "Viene mostrata solo una parte delle righe. Scarica il file per vedere tutto."
+    }
+  },
+  "financial": {
+    "title": "Report finanziari",
+    "description": "Bilancio di verifica per livello, confronto anno su anno, bilancio di verifica post-chiusura e report fiscali, ciascuno scaricabile in tutti i formati abilitati.",
+    "tabs": {
+      "levels": "Bilancio di verifica per livello",
+      "yoy": "Anno su anno",
+      "postClosing": "Bilancio di verifica post-chiusura",
+      "salesTax": "Imposta sulle vendite",
+      "declaration": "Riepilogo dichiarazione"
+    },
+    "asOf": "Al",
+    "depth": "Livelli dei conti",
+    "level": "Fino al livello {{level}}",
+    "form": "Modulo di dichiarazione",
+    "forms": {
+      "JO_GST": "Imposta generale sulle vendite",
+      "JO_SPECIAL": "Imposta speciale sulle vendite"
+    },
+    "hideZero": "Nascondi saldi a zero",
+    "pickPeriod": "Scegli le date di inizio e fine per vedere questo report.",
+    "account": "Conto",
+    "basis": "Basato su",
+    "bases": {
+      "period": "Movimento del periodo",
+      "closing": "Saldo finale"
+    },
+    "expand": "Mostra sottoconti",
+    "notBalanced": "Il bilancio di verifica non quadra",
+    "difference": "Differenza: {{value}}",
+    "cols": {
+      "opening_debit": "Dare iniziale",
+      "opening_credit": "Avere iniziale",
+      "period_debit": "Dare del periodo",
+      "period_credit": "Avere del periodo",
+      "closing_debit": "Dare finale",
+      "closing_credit": "Avere finale",
+      "current": "Quest'anno",
+      "prior": "Anno scorso",
+      "change": "Variazione",
+      "change_pct": "Variazione %",
+      "debit": "Dare",
+      "credit": "Avere"
+    },
+    "net": {
+      "current": "Risultato netto quest'anno",
+      "prior": "Risultato netto anno scorso",
+      "change": "Variazione",
+      "change_pct": "Variazione %"
+    },
+    "warnings": {
+      "YEAR_NOT_CLOSED": "L'esercizio non è ancora chiuso",
+      "NO_CLOSE_RECORD": "Quadra, ma non c'è una chiusura d'esercizio approvata"
+    },
+    "pnlRemaining": "Ricavi e costi ancora aperti: {{value}}",
+    "reconciliation": {
+      "differences": "Il registro fiscale e i conti fiscali non corrispondono",
+      "accounts_not_mapped": "I conti fiscali non sono ancora collegati, quindi la riconciliazione non può essere eseguita"
+    },
+    "tax": {
+      "document_type": "Documento",
+      "document_number": "Numero",
+      "document_date": "Data",
+      "party_name": "Cliente",
+      "treatment": "Trattamento",
+      "tax_rate": "Aliquota",
+      "taxable_base": "Imponibile",
+      "tax_amount": "Imposta",
+      "net_amount": "Totale"
+    },
+    "notOfficial": "Riepilogo interno — non è una dichiarazione ufficiale",
+    "netPayable": "Imposta netta da versare"
+  },
+  "operations": {
+    "title": "Report vendite e magazzino",
+    "description": "Report sui crediti e sul magazzino: vedili a schermo o scaricali.",
+    "tabs": {
+      "sales": "Crediti",
+      "inventory": "Magazzino"
+    },
+    "report": "Report",
+    "result": "Risultato",
+    "asOf": "Al",
+    "days": "Giorni",
+    "search": "Cerca",
+    "status": "Stato",
+    "minDays": "Inattivo da almeno (giorni)",
+    "minDaysOverdue": "Scaduto da almeno (giorni)",
+    "fillRequired": "Compila i filtri obbligatori per vedere questo report.",
+    "batchStatuses": {
+      "blocked": "Bloccato",
+      "expired": "Scaduto"
+    },
+    "sales": {
+      "customer-balances": "Saldi clienti",
+      "aging": "Scadenzario crediti",
+      "open-invoices": "Fatture aperte",
+      "receipt-vouchers": "Ricevute di incasso",
+      "customer-cards": "Anagrafica clienti",
+      "cheque-portfolio": "Portafoglio assegni",
+      "dormant-customers": "Clienti inattivi"
+    },
+    "inventory": {
+      "stock-balances": "Giacenze",
+      "movement-summary": "Riepilogo movimenti articoli",
+      "expiry": "Report scadenze",
+      "batches": "Lotti",
+      "dead-stock": "Scorte a lenta rotazione",
+      "shortages": "Scorte mancanti",
+      "manual-adjustments": "Rettifiche manuali",
+      "count-variances": "Differenze di inventario"
+    }
+  },
+  "exports": {
+    "title": "Esportazioni Excel e CSV",
+    "description": "Scarica qualsiasi elenco principale in Excel o CSV con i filtri che scegli.",
+    "empty": "Nessuna esportazione disponibile per te",
+    "sheetHint": "Imposta i filtri, poi scarica.",
+    "requiredHint": "Compila prima i filtri obbligatori."
+  },
+  "data": {
+    "title": "Importa ed esporta dati",
+    "description": "Scarica un modello, controlla il file senza salvare, poi importalo. Richiedi l'esportazione di più elenchi insieme.",
+    "tabs": {
+      "entities": "Elenchi",
+      "imports": "Cronologia importazioni",
+      "jobs": "Richieste di esportazione"
+    },
+    "entity": "Elenco",
+    "kind": "Tipo",
+    "kinds": {
+      "master": "Dati anagrafici",
+      "transaction": "Transazioni"
+    },
+    "importStatus": "Importazione",
+    "importable": "Importabile",
+    "exportOnly": "Solo esportazione",
+    "active": "Abilitato",
+    "actions": "Azioni",
+    "sensitive": "Sensibile",
+    "template": "Scarica modello",
+    "when": "Quando",
+    "by": "Da",
+    "importsEmpty": "Nessuna importazione finora.",
+    "entities": {
+      "opening-stock": "Giacenze iniziali",
+      "journal-opening-balances": "Scrittura dei saldi iniziali"
+    },
+    "import": {
+      "open": "Importa un file",
+      "title": "Importa {{entity}}",
+      "hint": "Controlla prima il file — nulla viene salvato finché non importi.",
+      "file": "File Excel o CSV",
+      "fileHint": "Usa il modello; viene letto il primo foglio.",
+      "remove": "Rimuovi file",
+      "onDuplicate": "Quando una riga esiste già",
+      "modes": {
+        "insert_only": "Interrompi con un errore",
+        "skip": "Salta",
+        "upsert": "Aggiorna"
+      },
+      "allOrNothing": "Tutto o niente",
+      "allOrNothingHint": "Qualsiasi errore annulla l'intera importazione.",
+      "validate": "Controlla file",
+      "commit": "Importa",
+      "clean": "Il file non contiene errori. Ora puoi importarlo.",
+      "notAtomic": "Questo elenco viene importato riga per riga: le righe rifiutate dal sistema vengono segnalate e le altre vengono salvate.",
+      "ignored": "Colonne ignorate: {{columns}}",
+      "row": "Riga",
+      "column": "Colonna",
+      "message": "Problema",
+      "done_one": "{{count}} riga importata.",
+      "done_other": "{{count}} righe importate.",
+      "counts": {
+        "total_rows": "Righe",
+        "valid_rows": "Valide",
+        "invalid_rows": "Con errori",
+        "failed": "Non riuscite",
+        "inserted": "Importate"
+      }
+    },
+    "jobs": {
+      "title": "Richieste di esportazione",
+      "description": "Esportazioni di più elenchi. Un'esportazione completa richiede un motivo, la tua password e l'approvazione di un'altra persona; il file si scarica una sola volta, entro due ore.",
+      "new": "Nuova esportazione",
+      "newTitle": "Nuova esportazione",
+      "newHint": "Scegli gli elenchi da esportare insieme.",
+      "entities": "Elenchi",
+      "pickOne": "Scegli almeno un elenco.",
+      "format": "Tipo di file",
+      "full": "Esportazione completa",
+      "fullBadge": "Esportazione completa",
+      "fullNotice": "Questa è un'esportazione completa",
+      "fullNoticeHint": "Richiede un motivo, la tua password e l'approvazione di un'altra persona.",
+      "reason": "Motivo",
+      "reasonError": "Scrivi almeno {{min}} caratteri.",
+      "password": "La tua password",
+      "passwordError": "Inserisci la tua password.",
+      "showPassword": "Mostra password",
+      "hidePassword": "Nascondi password",
+      "create": "Crea esportazione",
+      "requestApproval": "Richiedi approvazione",
+      "waiting": "Richiesta inviata. È in attesa di approvazione.",
+      "ready": "L'esportazione è pronta per il download.",
+      "empty": "Nessuna richiesta di esportazione finora.",
+      "download": "Scarica",
+      "downloaded": "File scaricato. Non può essere scaricato di nuovo.",
+      "approve": "Approva",
+      "approved": "Esportazione approvata.",
+      "reject": "Rifiuta",
+      "rejectTitle": "Rifiuta esportazione",
+      "rejectHint": "Chi ha fatto la richiesta vedrà la tua nota.",
+      "note": "Nota",
+      "rejected": "Esportazione rifiutata.",
+      "cancel": "Annulla richiesta",
+      "cancelled": "Richiesta annullata.",
+      "statuses": {
+        "pending_approval": "In attesa di approvazione",
+        "ready": "Pronto",
+        "rejected": "Rifiutato",
+        "cancelled": "Annullato",
+        "downloaded": "Scaricato",
+        "expired": "Scaduto",
+        "failed": "Non riuscito",
+        "other": "Sconosciuto"
+      }
+    }
+  },
+  "letterhead": {
+    "pageTitle": "Carta intestata e file",
+    "pageDescription": "L'intestazione di ogni report stampato, i tipi di file scaricabili e il registro di stampa.",
+    "title": "Carta intestata",
+    "description": "Logo, nome, indirizzo e piè di pagina stampati sui report. La carta intestata di una filiale ha la precedenza su quella del ristorante.",
+    "scope": "Carta intestata di",
+    "company": "Intero ristorante",
+    "branchHint": "I campi lasciati vuoti usano la carta intestata del ristorante.",
+    "fields": {
+      "org_name": "Nome (inglese)",
+      "org_name_ar": "Nome (arabo)",
+      "address": "Indirizzo (inglese)",
+      "address_ar": "Indirizzo (arabo)",
+      "phone": "Telefono",
+      "email": "Email",
+      "tax_number": "Partita IVA",
+      "footer_note": "Nota a piè di pagina",
+      "copyright_text": "Riga del copyright",
+      "accent_color": "Colore di risalto",
+      "paper_size": "Formato carta",
+      "show_printed_by": "Mostra chi ha stampato e quando"
+    },
+    "pickColor": "Scegli colore",
+    "colorError": "Usa un colore come #1F4E79.",
+    "uploadLogo": "Carica logo",
+    "replaceLogo": "Sostituisci logo",
+    "clearLogo": "Rimuovi logo",
+    "logoSaved": "Logo salvato.",
+    "logoCleared": "Logo rimosso.",
+    "logoErrors": {
+      "type": "Usa un'immagine PNG, JPG o WebP.",
+      "size": "Il logo deve pesare al massimo 1 MB."
+    },
+    "saved": "Carta intestata salvata."
+  },
+  "output": {
+    "title": "Tipi di file",
+    "description": "Scegli quali tipi di file le persone possono scaricare.",
+    "engine": "Motore PDF:",
+    "engines": {
+      "playwright": "Motore browser",
+      "puppeteer": "Motore browser",
+      "chromium": "Motore browser",
+      "pure-js": "Motore integrato",
+      "html": "Solo pagina di stampa",
+      "none": "Non disponibile"
+    },
+    "htmlFallback": "Usa la pagina di stampa quando il PDF non è disponibile",
+    "htmlFallbackHint": "Le persone ricevono una pagina pronta da stampare che possono salvare in PDF.",
+    "saved": "Impostazioni dei file salvate."
+  },
+  "printLog": {
+    "title": "Registro di stampa",
+    "description": "Report stampati o scaricati con la carta intestata.",
+    "empty": "Ancora nulla di stampato.",
+    "when": "Quando",
+    "report": "Report",
+    "format": "Tipo di file",
+    "by": "Da"
   }
 }

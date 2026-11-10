@@ -1,0 +1,160 @@
+{
+  "glue": {
+    "title": "Modül bağlantıları",
+    "description": "Modüllerin birlikte çalışma şekli: merkezi numaralandırma, kayıt kuralları, maliyet merkezleri, platform puanları, ödenmemiş çevrimiçi siparişler, masa rezervasyonları ve engellenen müşteriler.",
+    "saved": "Ayarlar kaydedildi.",
+    "apply": "Uygula",
+    "readOnly": "Bu ayarları görüntüleyebilirsiniz ancak değiştiremezsiniz.",
+    "sections": {
+      "switches": "Bağlantılar",
+      "switchesHint": "Her bağlantıyı açın veya kapatın.",
+      "orders": "Siparişler ve müşteriler",
+      "ordersHint": "Ödenmemiş çevrimiçi siparişler, kasada rezerve masalar ve engellenen müşteriler.",
+      "status": "Sağlık durumu",
+      "statusHint": "Dikkat gerektirebilecek konular.",
+      "costCenters": "Şube başına varsayılan maliyet merkezi",
+      "costCentersHint": "Maliyet merkezi seçilmediğinde bir şubenin kayıtları bunu alır."
+    },
+    "switches": {
+      "numbering_central": {
+        "label": "Merkezi belge numaralandırma",
+        "hint": "Satış, stok, transfer ve satın alma numaralarını numaralandırma ayarlarından alır. Numara biçimleri değişebilir."
+      },
+      "journal_numbering_central": {
+        "label": "Merkezi yevmiye kaydı numaralandırma",
+        "hint": "Yevmiye kayıtları yılla birlikte numaralandırılır, örn. JE-2026-000346."
+      },
+      "posting_rules_enabled": {
+        "label": "Kayıt kurallarını kullan",
+        "hint": "Önce etkin kayıt kurallarını dene; hiçbiri uymazsa standart kayıtlar atılır."
+      },
+      "auto_cost_center_tagging": {
+        "label": "Maliyet merkezlerini otomatik etiketle",
+        "hint": "Kayıtlar kaynaklarının maliyet merkezini alır."
+      },
+      "branch_cost_center_fallback": {
+        "label": "Şube maliyet merkezine geri dön",
+        "hint": "Bir kaydın maliyet merkezi yoksa şubenin varsayılanını kullan."
+      },
+      "cost_center_sync": {
+        "label": "Maliyet merkezlerini eşitle",
+        "hint": "Kuruluşta oluşturulan maliyet merkezi muhasebede de görünür, tersi de geçerlidir."
+      },
+      "rating_sink_enabled": {
+        "label": "Teslimat platformu puanlarını al",
+        "hint": "Teslimat platformlarından gelen puanlar her 5 dakikada bir puanlara eklenir."
+      },
+      "drc_unpaid_auto_cancel": {
+        "label": "Ödenmemiş çevrimiçi siparişleri iptal et",
+        "hint": "Süre sonunda hâlâ ödenmemiş çevrimiçi siparişler iptal edilir."
+      }
+    },
+    "timeout": "Ödeme süre sınırı (dakika)",
+    "timeoutHint": "{{min}} ile {{max}} dakika arası.",
+    "timeoutError": "{{min}} ile {{max}} arasında bir tam sayı girin.",
+    "holdMode": "Kasada rezerve masa",
+    "holdModeHint": "Kasiyer yakında rezerve edilmiş bir masada sipariş açtığında ne olur.",
+    "holdModes": {
+      "off": "Hiçbir şey yapma",
+      "warn": "Yalnızca uyar",
+      "confirm": "Onay iste",
+      "block": "İzin verme"
+    },
+    "holdMinutes": "Rezervasyon tutma (öncesinde dakika)",
+    "holdMinutesHint": "{{min}} ile {{max}} dakika arası.",
+    "holdMinutesError": "{{min}} ile {{max}} arasında bir tam sayı girin.",
+    "blacklistMode": "Kasada engellenen müşteriler",
+    "blacklistModeHint": "Engellenen bir müşteriyi bağlama veya cari hesap, çek, cüzdan ya da puanla ödeme yaptırma.",
+    "blacklistModes": {
+      "off": "İzin ver",
+      "warn": "Yalnızca uyar",
+      "block": "İzin verme"
+    },
+    "numberingNotice": "Merkezi numaralandırma açık",
+    "numberingNoticeHint": "Yeni belgeler farklı bir numara biçimine sahip olabilir (ön ek, uzunluk, yıllık sıfırlama). Numaralar boşluksuz sırayla devam eder.",
+    "status": {
+      "numbering": "Merkezi numaralandırma kullanan belge türleri",
+      "wiredOf": "{{wired}} / {{total}}",
+      "enforceActivation": "Modül etkinleştirme kontrolü",
+      "on": "Açık",
+      "off": "Kapalı",
+      "ratings_pending_sync": "Eşitlenmeyi bekleyen puanlar",
+      "cost_center_drift": "Eşitlenmemiş maliyet merkezleri",
+      "unpaid_drc_orders": "Ödenmemiş çevrimiçi siparişler",
+      "reservations_without_table": "Masasız rezervasyonlar",
+      "kiosk_refunds_open": "Hâlâ açık kiosk iadeleri",
+      "tables_with_booking_next_4h": "Önümüzdeki 4 saatte rezerve masalar"
+    },
+    "branch": "Şube",
+    "costCenter": "Maliyet merkezi",
+    "noCostCenter": "Yok",
+    "resync": "Eşitlemeyi onar",
+    "resynced_one": "{{count}} maliyet merkezi onarıldı.",
+    "resynced_other": "{{count}} maliyet merkezi onarıldı."
+  },
+  "numbering": {
+    "title": "Belge numaralandırma",
+    "description": "Her belge türü için yıl bazında ön ek, numara uzunluğu ve sonraki numara.",
+    "year": "Yıl",
+    "empty": "Belge türü yok",
+    "centralNotice": "Numaralar, belge taslak iken değil onaylandığında ayrılır",
+    "centralNoticeHint": "Merkezi numaralandırma açıkken belge numaralarının biçimi değişebilir. Numaralar boşluksuz sırayla devam eder.",
+    "type": "Belge",
+    "prefix": "Ön ek",
+    "prefixHint": "1 ile 6 arası İngilizce büyük harf veya rakam.",
+    "digits": "Numara uzunluğu",
+    "digitsHint": "{{min}} ile {{max}} basamak arası.",
+    "lastNumber": "{{year}} yılındaki son numara",
+    "notUsedYet": "Henüz kullanılmadı",
+    "nextNumber": "Sonraki numara",
+    "preview": "Sonraki numara şöyle görünecek",
+    "previewHint": "Beklenen biçim (bu modül bağlandığında geçerli olur)",
+    "appliesLater": "Daha sonra uygulanır",
+    "notWired": "Ön ek ve uzunluk daha sonra uygulanır",
+    "notWiredHint": "Bu modül numaralarını hâlâ kendisi oluşturuyor. Sonraki numara hemen geçerli olur; ön ek ve uzunluk modül bağlandığında uygulanır.",
+    "lastUsed": "{{year}} yılında kullanılan son numara: {{last}}. Sonraki numara bundan büyük olmalıdır.",
+    "unused": "{{year}} yılında henüz numara kullanılmadı.",
+    "reserveNote": "Numara, belge taslak iken değil onaylandığında ayrılır.",
+    "reset": {
+      "yearly": "Her yıl sıfırlanır",
+      "never": "Hiç sıfırlanmaz"
+    },
+    "edit": "Düzenle",
+    "editTitle": "Numaralandırma — {{type}}",
+    "editHint": "Yalnızca değiştirdikleriniz kaydedilir.",
+    "save": "Kaydet",
+    "saved": "Numaralandırma kaydedildi.",
+    "history": "Geçmiş",
+    "historyTitle": "Değişiklikler — {{type}}",
+    "historyEmpty": "Henüz değişiklik yok.",
+    "close": "Kapat",
+    "actions": "İşlemler",
+    "unknownType": "Belge",
+    "errors": {
+      "prefix": "1 ile 6 arası İngilizce büyük harf veya rakam kullanın.",
+      "digits": "{{min}} ile {{max}} basamak kullanın.",
+      "nextNumber": "1 veya daha büyük bir tam sayı girin.",
+      "belowUsed": "Kullanılan son numaradan ({{last}}) büyük olmalıdır.",
+      "tooLarge": "Bu numara, numara uzunluğundan daha uzun."
+    },
+    "types": {
+      "inv_in": "Stok giriş fişi",
+      "inv_out": "Stok çıkış fişi",
+      "inv_transfer": "Depolar arası transfer",
+      "inv_count": "Stok sayımı",
+      "sal_quote": "Teklif",
+      "sal_order": "Satış siparişi",
+      "sal_contract": "Sözleşme",
+      "sal_invoice": "Satış faturası",
+      "sal_receipt": "Tahsilat makbuzu",
+      "sal_credit_note": "Alacak dekontu",
+      "sal_delivery_note": "İrsaliye",
+      "sal_payment": "Ödeme makbuzu",
+      "pur_request": "Satın alma talebi",
+      "pur_order": "Satın alma siparişi",
+      "pur_receipt": "Mal kabul",
+      "pur_invoice": "Tedarikçi faturası",
+      "acc_journal": "Yevmiye kaydı"
+    }
+  }
+}

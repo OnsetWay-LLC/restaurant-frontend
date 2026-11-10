@@ -339,8 +339,38 @@
       "errors": {
         "phrase": "请准确输入 {{phrase}}。",
         "password": "请输入您的密码。"
-      }
-    }
+      },
+      "signInAgain": "请重新登录 — 应用将重新加载。"
+    },
+    "nightly": {
+      "title": "自动备份",
+      "enabled": "自动执行备份",
+      "hint": "尚未运行过自动备份。",
+      "last": "上次自动备份：{{date}}",
+      "hour": "小时（服务器时间，0–23）",
+      "hourError": "请输入 0 至 23 之间的小时。",
+      "retention": "备份保留（天）",
+      "retentionHint": "早于此期限的自动备份将被删除。手动备份和最近一次成功的备份会保留。",
+      "retentionError": "请输入 1 至 3650 天。",
+      "interval": "频率",
+      "every_other": "每 {{count}} 小时",
+      "save": "保存"
+    },
+    "kinds": {
+      "manual": "手动",
+      "scheduled": "自动",
+      "pre_restore": "恢复前"
+    },
+    "kindFilter": "备份类型",
+    "allKinds": "所有类型",
+    "fileMissing": "文件已从服务器移除",
+    "download": "下载",
+    "downloadWarning": "此文件包含所有客户和员工数据。请妥善保管。",
+    "delete": "删除",
+    "deleteTitle": "删除备份",
+    "deleteHint": "{{date}} 的备份。",
+    "deleteWarning": "备份文件将从服务器移除，且无法恢复。",
+    "deleted": "备份已删除。"
   },
   "restoreRequests": {
     "title": "恢复审批",

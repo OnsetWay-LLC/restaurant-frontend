@@ -785,5 +785,302 @@
         "country": "请输入两位字母的国家代码。"
       }
     }
+  },
+  "einDocs": {
+    "title": "电子发票",
+    "description": "发送给税务机关的发票、退款和贷项通知单。销售不会等待此过程：立即打印，后台发送。",
+    "runQueue": "立即发送待处理项",
+    "queueRan_other": "完成 — 已处理 {{count}} 张单据。",
+    "searchNumber": "按发票号搜索",
+    "allCountries": "全部国家",
+    "allSources": "全部销售类型",
+    "allKinds": "全部种类",
+    "createdFrom": "创建起始",
+    "createdTo": "创建截止",
+    "empty": "暂无电子发票",
+    "emptyHint": "某国启用电子发票后，其销售会在几分钟内显示在此处。",
+    "emptyFiltered": "没有符合这些筛选条件的电子发票",
+    "clearFilters": "清除筛选",
+    "noNumber": "无编号",
+    "nextAttempt": "下次尝试 {{time}}",
+    "back": "电子发票",
+    "openSale": "打开该销售",
+    "openOriginal": "打开原发票",
+    "problem": "出了什么问题",
+    "fixThenResubmit": "请更正数据，然后使用“重建并发送”。",
+    "noAttempts": "暂无尝试记录。",
+    "attemptNo": "第 {{no}} 次尝试",
+    "copy": "复制",
+    "copied": "已复制。",
+    "request": "发送内容",
+    "response": "税务机关的答复",
+    "payloadsHint": "与税务机关交换的原始文本，供技术支持使用。",
+    "noPayloads": "无记录。",
+    "tabs": {
+      "details": "详情",
+      "attempts": "尝试",
+      "payloads": "发送与接收"
+    },
+    "fields": {
+      "number": "发票号",
+      "status": "状态",
+      "branch": "分支机构",
+      "country": "国家",
+      "source": "销售类型",
+      "kind": "种类",
+      "net": "不含税",
+      "tax": "税额",
+      "total": "合计",
+      "attempts": "发送次数",
+      "created": "创建时间",
+      "submitted": "发送时间",
+      "accepted": "接受时间",
+      "nextAttempt": "下次尝试",
+      "deadline": "报送截止",
+      "authorityRef": "税务机关参考号"
+    },
+    "status": {
+      "draft": "草稿",
+      "pending": "等待中",
+      "submitted": "已发送，等待答复",
+      "accepted": "已接受",
+      "rejected": "已拒绝",
+      "failed": "失败",
+      "cancelled": "已取消",
+      "unknown": "其他"
+    },
+    "source": {
+      "pos_invoice": "POS 发票",
+      "pos_refund": "POS 退款",
+      "sal_invoice": "销售发票",
+      "sal_credit_note": "贷项通知单",
+      "sal_invoice_void": "已作废销售发票",
+      "other": "销售"
+    },
+    "deadline": {
+      "past": "已过截止期",
+      "near": "即将截止",
+      "pastLong": "报送截止时间（{{time}}）已过。",
+      "nearLong": "必须在 {{time}} 之前被接受。"
+    },
+    "summary": {
+      "accepted": "已接受",
+      "waiting": "等待或已发送",
+      "needsAttention": "需要处理",
+      "deadlines": "截止期（已过 · 即将）",
+      "deadlineValue": "{{past}} · {{near}}"
+    },
+    "notices": {
+      "attention": "此单据需要人工处理",
+      "attentionHint": "被拒绝和失败的单据不会自动重发。请排除原因后，重建并发送，或取消。",
+      "waitingOriginal": "等待原发票被接受 — 之后将自动发送。"
+    },
+    "actions": {
+      "retry": "重试",
+      "checkStatus": "检查状态",
+      "resubmit": "重建并发送",
+      "cancel": "取消单据",
+      "reportOriginal": "报告原发票"
+    },
+    "done": {
+      "retry": "已重新发送。",
+      "resubmit": "已重建并发送。",
+      "cancel": "单据已取消。",
+      "report-original": "原发票已排队；此贷项通知单等待其完成。"
+    },
+    "cancel": {
+      "title": "取消此单据",
+      "hint": "将不会发送。已接受的单据无法取消 — 请改开贷项通知单。",
+      "hintSubmitted": "税务机关已收到：在支持的情况下将向税务机关申请取消，否则仅在此处取消。",
+      "reason": "原因",
+      "errors": {
+        "short": "请至少输入 3 个字符。",
+        "long": "最多 500 个字符。"
+      }
+    },
+    "outcome": {
+      "accepted": "已接受",
+      "rejected": "已拒绝",
+      "pending": "等待答复",
+      "transient_error": "临时错误",
+      "other": "其他"
+    },
+    "qr": {
+      "title": "发票二维码",
+      "final": "最终税务二维码",
+      "placeholder": "临时 — 非有效税务二维码",
+      "placeholderHint": "在税务机关答复前打印。最终二维码就绪后请重新打印发票。",
+      "none": "暂无二维码。",
+      "noneAccepted": "税务机关接受时未提供二维码 — 不打印任何内容。",
+      "copy": "复制二维码文本"
+    },
+    "lastError": {
+      "EIN_VALIDATION_FAILED": "单据有数据错误。",
+      "EIN_ORIGINAL_NOT_FOUND": "原发票是在启用电子发票之前开具的。",
+      "EIN_ORIGINAL_NOT_ACCEPTED": "等待原发票被接受。",
+      "EIN_ORIGINAL_NOT_QUEUED": "原发票不在队列中。",
+      "EIN_ORIGINAL_FAILED": "原发票失败；本单据等待其修复。",
+      "EIN_CREDIT_EXCEEDS_ORIGINAL": "贷项通知单超过原发票金额。",
+      "EIN_MAX_ATTEMPTS_REACHED": "尝试次数过多 — 已停止尝试。",
+      "EIN_NETWORK_ERROR": "无法连接税务机关；将重试。",
+      "EIN_AUTH_FAILED": "税务机关拒绝了凭据。请检查国家设置。",
+      "EIN_AUTHORITY_UNAVAILABLE": "税务机关目前没有响应。",
+      "EIN_REJECTED": "税务机关拒绝了该单据。",
+      "EIN_QR_MISSING": "已接受，但没有二维码。",
+      "EIN_CANCELLED": "单据已取消。",
+      "EIN_INTERNAL_ERROR": "我们这边出现了问题。",
+      "EG_SIGNER_MISSING": "未设置签名证书。",
+      "EG_SIGNER_UNAVAILABLE": "签名服务不可用；将重试。",
+      "EG_DUPLICATE_SUBMISSION": "税务机关已收到此单据。",
+      "other": "税务机关返回了错误。"
+    },
+    "validation": {
+      "EG_SELLER_RIN": "卖方税务登记号缺失或有误。",
+      "EG_SELLER_NAME": "缺少卖方名称。",
+      "EG_CONFIG_MISSING": "缺少所需的国家设置。",
+      "EG_CURRENCY": "仅支持埃及镑。",
+      "EG_DATE": "单据日期无效。",
+      "EG_NO_LINES": "单据没有行。",
+      "EG_LINE": "某行数据无效。",
+      "EG_TAX_RATE": "某税率不被接受。",
+      "EG_SPECIAL_TAX": "不支持特别税。",
+      "EG_REFERENCE_UUID": "原发票没有税务机关标识符。",
+      "EG_REFERENCE_KIND": "原单据的种类有误。",
+      "EG_CREDIT_REASON": "贷项通知单需要填写原因。",
+      "EG_POS_SERIAL": "缺少销售点序列号。",
+      "EG_RECEIVER": "买方信息缺失或有误。",
+      "EG_BUYER_REQUIRED": "合计达到 150,000 埃及镑或以上时，需要买方的身份证号和姓名。",
+      "other": "数据校验失败。"
+    }
+  },
+  "einSettings": {
+    "title": "电子发票国家",
+    "description": "各分支机构所在国家决定其发票的去向。设置按国家进行。",
+    "empty": "暂无国家",
+    "back": "国家",
+    "cancel": "取消",
+    "save": "保存",
+    "saved": "设置已保存。",
+    "nothingChanged": "没有变化。",
+    "required": "启用所必需。",
+    "readOnly": "您可以查看这些设置，但不能更改。",
+    "fixErrors": "启用前请先修正这些问题",
+    "cannotEnable": "暂不能启用",
+    "cannotTest": "暂不能测试",
+    "notChosen": "未选择",
+    "notImplemented": "可以设置 — 尚未生效",
+    "notImplementedHint": "您现在可以保存设置；集成可用后才能启用。",
+    "mock": "测试模式",
+    "mockHint": "测试模式：不会发送到税务机关。仅供试用。",
+    "tabs": {
+      "settings": "设置"
+    },
+    "state": {
+      "enabled": "已开启",
+      "implemented": "可用",
+      "interfaceReady": "已提前设置",
+      "configured": "已设置"
+    },
+    "environment": {
+      "sandbox": "沙盒",
+      "production": "生产"
+    },
+    "environmentHint": {
+      "sandbox": "税务机关的测试环境。",
+      "production": "向税务机关的真实提交。"
+    },
+    "model": {
+      "direct_api": "餐厅直接连接税务机关。",
+      "accredited_intermediary": "需要经认可的中介机构。",
+      "certified_hardware_or_software": "需要经认证的硬件或软件。",
+      "no_open_api": "税务机关没有开放接口。",
+      "other": "未指定连接类型。"
+    },
+    "tags": {
+      "OFF": "官方",
+      "SEC": "次要来源",
+      "MEM": "未经核实",
+      "CONFLICT": "来源不一致"
+    },
+    "about": {
+      "title": "关于该国家",
+      "prepare": "在系统外准备",
+      "dates": "法定日期",
+      "notes": "备注",
+      "docs": "参考资料"
+    },
+    "form": {
+      "title": "设置",
+      "enabled": "向税务机关发送发票",
+      "enabledHint": "启用之前的销售不会被发送。",
+      "enabledSince": "自 {{time}} 起开启。此前的销售不会被发送。",
+      "environment": "环境",
+      "config": "详细信息",
+      "credentials": "密钥和证书",
+      "credentialsHint": "加密保存，之后不再显示。字段留空则保留已保存的内容。"
+    },
+    "secret": {
+      "saved": "已保存（{{mask}}）",
+      "notSet": "未设置",
+      "willRemove": "保存时将被删除",
+      "keepPlaceholder": "保留已保存的值",
+      "remove": "删除",
+      "undoRemove": "保留",
+      "show": "显示",
+      "hide": "隐藏"
+    },
+    "test": {
+      "title": "测试连接",
+      "hint": "对照税务机关检查已保存的设置，不发送任何发票。",
+      "run": "立即测试",
+      "ok": "连接正常",
+      "failed": "连接失败"
+    },
+    "eg": {
+      "signerTitle": "发票的签名方式",
+      "signerHint": "发票和收据使用企业的电子印章证书签名。使用外部签名服务（推荐用于 USB 令牌）时，密钥不会离开所有者的设备：服务接收文本，只返回签名。"
+    },
+    "sa": {
+      "title": "连接 Fatoora",
+      "hint": "请按顺序完成这些步骤，然后在上方开启电子发票。",
+      "readOnly": "只有可更改电子发票设置的用户才能执行这些步骤。",
+      "steps": {
+        "csr": "创建设备密钥和证书请求",
+        "compliance": "获取合规证书",
+        "checks": "运行合规检查",
+        "production": "获取生产证书",
+        "enable": "开启电子发票"
+      },
+      "csrHint": "密钥在服务器上创建并加密保存。",
+      "generate": "创建请求",
+      "csrDone": "证书请求已创建。",
+      "csr": "证书请求",
+      "keyStored": "密钥已安全保存",
+      "keyNotStored": "密钥未保存",
+      "forceTitle": "替换设备密钥？",
+      "forceHint": "密钥已存在。替换会使为其签发的证书失效，且必须重新执行各步骤。",
+      "forceConfirm": "替换密钥",
+      "otpHint": "请输入来自 Fatoora 门户的一次性验证码（约一小时内有效）。",
+      "otp": "一次性验证码",
+      "sendOtp": "获取证书",
+      "csidDone": "已收到合规证书。",
+      "validTo": "有效期至 {{date}}",
+      "checksHint": "发送已签名的示例发票，以确认一切均被接受。",
+      "runChecks": "运行检查",
+      "checksPassed": "所有检查均已通过",
+      "checksFailed": "部分检查未通过",
+      "productionHint": "将测试证书换成生产证书。需要检查通过。",
+      "getProduction": "获取生产证书",
+      "productionDone": "已收到生产证书。",
+      "enableHint": "请开启上方的“向税务机关发送发票”并保存。",
+      "outcome": {
+        "success": "通过",
+        "error": "失败",
+        "warning": "警告"
+      },
+      "errors": {
+        "otp": "请输入 6 位验证码。"
+      }
+    }
   }
 }

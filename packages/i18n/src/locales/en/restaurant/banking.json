@@ -519,7 +519,11 @@
     "statuses": {
       "pending": "Pending",
       "cleared": "Cleared",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "deposited": "Deposited",
+      "bounced": "Bounced",
+      "replaced": "Replaced",
+      "other": "Other"
     },
     "empty": "No cheques issued yet",
     "emptyHint": "Issue a cheque for a supplier payment made by cheque.",
@@ -527,7 +531,8 @@
       "due_date": "Change due date",
       "clear": "Mark cleared",
       "cancel": "Cancel cheque",
-      "stop_payment": "Stop payment"
+      "stop_payment": "Stop payment",
+      "bounce": "Record bounce"
     },
     "done": {
       "clear": "Cheque cleared.",
@@ -558,13 +563,62 @@
       "cancelled": "Cancelled",
       "stop_payment": "Payment stopped",
       "stopped": "Payment stopped",
-      "other": "Change"
+      "other": "Change",
+      "bounced": "Bounced",
+      "replaced": "Replaced"
     },
     "voidPaymentTitle": "Void the supplier payment",
     "voidPaymentHint": "So the invoice shows as unpaid again.",
     "voidPayment": "Void supplier payment",
     "voidPaymentSheetHint": "The payment is voided in Purchasing and its invoices become unpaid again.",
     "paymentVoided": "Supplier payment voided.",
-    "openPayments": "Open supplier payments"
+    "openPayments": "Open supplier payments",
+    "bounce": {
+      "hint": "The bank returned the cheque. The payment entry is reversed.",
+      "reason": "Bounce reason",
+      "chooseReason": "Choose a reason",
+      "reasonRequired": "Choose a reason.",
+      "note": "Note",
+      "noteRequired": "Write a note for \"Other\".",
+      "reasons": {
+        "insufficient_funds": "Insufficient funds",
+        "signature_mismatch": "Signature mismatch",
+        "account_closed": "Account closed",
+        "stopped_by_drawer": "Stopped by the drawer",
+        "other": "Other"
+      },
+      "reopen": "Reopen the paid invoices",
+      "reopenHint": "The invoices become unpaid again and a replacement cheque can settle them.",
+      "parkHint": "The invoices stay paid; the amount is kept aside to settle by hand.",
+      "done": "Bounce recorded.",
+      "bannerTitle": "This cheque bounced",
+      "reopenedList": "These invoices are open again:",
+      "parked": "The invoices were kept as paid; settle the amount by hand.",
+      "replaceNext": "Next step: issue a replacement cheque for the supplier."
+    }
+  },
+  "alerts": {
+    "title": "Cheque alerts",
+    "description": "Due-date alerts for issued cheques, with what really happened to each e-mail.",
+    "run": "Run now",
+    "ran_one": "1 alert checked.",
+    "ran_other": "{{count}} alerts checked.",
+    "ranEmail": "E-mails queued: {{queued}} · mail not set up: {{notConfigured}} · no recipients: {{noRecipients}} · failed: {{failed}}",
+    "empty": "No cheque alerts yet",
+    "when": "When",
+    "channels": "Channels",
+    "email": "E-mail",
+    "channel": {
+      "email": "E-mail",
+      "in_app": "In the app"
+    },
+    "emailStatus": {
+      "none": "No e-mail",
+      "queued": "Queued",
+      "not_configured": "Mail not set up",
+      "no_recipients": "No recipients",
+      "failed": "Failed"
+    },
+    "delivery": "Sent {{sent}} · failed {{failed}}"
   }
 }

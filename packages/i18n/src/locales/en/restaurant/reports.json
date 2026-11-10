@@ -105,5 +105,403 @@
     "errors": {
       "url": "Enter a full web address starting with https://"
     }
+  },
+  "centre": {
+    "title": "Reports centre",
+    "description": "Every report you're allowed to run, grouped. Open one to set its filters, see it on screen or download it.",
+    "search": "Search reports",
+    "group": "Group",
+    "allGroups": "All groups",
+    "empty": "No reports match",
+    "close": "Close",
+    "groups": {
+      "sales": "Sales",
+      "inventory": "Inventory",
+      "hr": "People",
+      "finance": "Finance",
+      "accounting": "Accounting",
+      "purchasing": "Purchasing",
+      "crm": "Customers",
+      "pos": "Point of sale",
+      "delivery": "Delivery",
+      "loyalty": "Loyalty",
+      "marketing": "Marketing",
+      "tax": "Tax",
+      "recipes": "Recipes",
+      "dashboard": "Dashboard"
+    },
+    "modules": {
+      "inventory": "Inventory",
+      "purchasing": "Purchasing",
+      "crm": "Customers",
+      "pos": "Point of sale",
+      "sales": "Corporate sales",
+      "hr": "People",
+      "accounting": "Accounting"
+    },
+    "params": {
+      "any": "Any",
+      "required": "Required",
+      "range": {
+        "order": "The start date must come before the end date.",
+        "tooLong": "Pick a period of 366 days or less."
+      },
+      "date_from": "From",
+      "date_to": "To",
+      "from": "From",
+      "to": "To",
+      "as_of": "As of",
+      "branch_id": "Branch",
+      "channel": "Channel",
+      "payment_method": "Payment method",
+      "search": "Search",
+      "q": "Search",
+      "status": "Status",
+      "hide_zero": "Hide zero balances",
+      "closing_mode": "Closing entries",
+      "year": "Year",
+      "segment": "Segment",
+      "blacklisted": "Blocked customers",
+      "business_date": "Business day",
+      "employment_status": "Employment status",
+      "overdue": "Overdue only",
+      "due_from": "Due from",
+      "due_to": "Due to",
+      "match_status": "Match status",
+      "payment_status": "Payment status",
+      "collection_status": "Collection status",
+      "entry_type": "Entry type"
+    },
+    "values": {
+      "true": "Yes",
+      "false": "No",
+      "active": "Active",
+      "inactive": "Inactive",
+      "archived": "Archived",
+      "blacklisted": "Blocked"
+    },
+    "run": {
+      "show": "Show",
+      "cancel": "Stop",
+      "fileOnly": "This report is available as a file only.",
+      "statuses": {
+        "queued": "Waiting to start…",
+        "running": "Preparing the report…",
+        "completed": "Ready",
+        "failed": "Failed",
+        "cancelled": "Stopped"
+      }
+    },
+    "orientation": {
+      "portrait": "Portrait",
+      "landscape": "Landscape"
+    },
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "docx": "Word",
+      "csv": "CSV",
+      "html": "Print page"
+    },
+    "download": {
+      "action": "Download",
+      "format": "File type",
+      "orientation": "Page orientation",
+      "done": "File downloaded.",
+      "htmlFallback": "PDF isn't available on the server right now, so the print page was downloaded instead. Open it and print to PDF.",
+      "truncated": "The file is partial because it reached the row limit. Narrow the filters and download again."
+    },
+    "table": {
+      "empty": "Nothing to show for these filters.",
+      "total": "Total",
+      "truncated": "Only part of the rows is shown. Download the file for everything."
+    }
+  },
+  "financial": {
+    "title": "Financial reports",
+    "description": "Trial balance by level, year-over-year comparison, post-closing trial balance and the tax reports, each downloadable in every enabled format.",
+    "tabs": {
+      "levels": "Trial balance by level",
+      "yoy": "Year over year",
+      "postClosing": "Post-closing trial balance",
+      "salesTax": "Sales tax",
+      "declaration": "Return summary"
+    },
+    "asOf": "As of",
+    "depth": "Account levels",
+    "level": "Down to level {{level}}",
+    "form": "Return form",
+    "forms": {
+      "JO_GST": "General sales tax",
+      "JO_SPECIAL": "Special sales tax"
+    },
+    "hideZero": "Hide zero balances",
+    "pickPeriod": "Pick the start and end dates to see this report.",
+    "account": "Account",
+    "basis": "Based on",
+    "bases": {
+      "period": "Period movement",
+      "closing": "Closing balance"
+    },
+    "expand": "Show sub-accounts",
+    "notBalanced": "The trial balance is not balanced",
+    "difference": "Difference: {{value}}",
+    "cols": {
+      "opening_debit": "Opening debit",
+      "opening_credit": "Opening credit",
+      "period_debit": "Period debit",
+      "period_credit": "Period credit",
+      "closing_debit": "Closing debit",
+      "closing_credit": "Closing credit",
+      "current": "This year",
+      "prior": "Last year",
+      "change": "Change",
+      "change_pct": "Change %",
+      "debit": "Debit",
+      "credit": "Credit"
+    },
+    "net": {
+      "current": "Net result this year",
+      "prior": "Net result last year",
+      "change": "Change",
+      "change_pct": "Change %"
+    },
+    "warnings": {
+      "YEAR_NOT_CLOSED": "The financial year isn't closed yet",
+      "NO_CLOSE_RECORD": "Balanced, but there is no approved year close"
+    },
+    "pnlRemaining": "Income and expenses still open: {{value}}",
+    "reconciliation": {
+      "differences": "The tax ledger and the tax accounts don't match",
+      "accounts_not_mapped": "Tax accounts aren't linked yet, so the reconciliation can't run"
+    },
+    "tax": {
+      "document_type": "Document",
+      "document_number": "Number",
+      "document_date": "Date",
+      "party_name": "Customer",
+      "treatment": "Treatment",
+      "tax_rate": "Rate",
+      "taxable_base": "Taxable amount",
+      "tax_amount": "Tax",
+      "net_amount": "Total"
+    },
+    "notOfficial": "Internal summary — not an official filing",
+    "netPayable": "Net tax payable"
+  },
+  "operations": {
+    "title": "Sales & stock reports",
+    "description": "Receivables reports and inventory reports: see them on screen or download them.",
+    "tabs": {
+      "sales": "Receivables",
+      "inventory": "Inventory"
+    },
+    "report": "Report",
+    "result": "Result",
+    "asOf": "As of",
+    "days": "Days",
+    "search": "Search",
+    "status": "Status",
+    "minDays": "Inactive for at least (days)",
+    "minDaysOverdue": "Overdue by at least (days)",
+    "fillRequired": "Fill in the required filters to see this report.",
+    "batchStatuses": {
+      "blocked": "Blocked",
+      "expired": "Expired"
+    },
+    "sales": {
+      "customer-balances": "Customer balances",
+      "aging": "Receivables aging",
+      "open-invoices": "Open invoices",
+      "receipt-vouchers": "Receipt vouchers",
+      "customer-cards": "Customer directory",
+      "cheque-portfolio": "Cheque portfolio",
+      "dormant-customers": "Dormant customers"
+    },
+    "inventory": {
+      "stock-balances": "Stock balances",
+      "movement-summary": "Item movement summary",
+      "expiry": "Expiry report",
+      "batches": "Batches",
+      "dead-stock": "Slow-moving stock",
+      "shortages": "Stock shortages",
+      "manual-adjustments": "Manual adjustments",
+      "count-variances": "Stock count differences"
+    }
+  },
+  "exports": {
+    "title": "Excel & CSV exports",
+    "description": "Download any main list as Excel or CSV with the filters you choose.",
+    "empty": "No exports available to you",
+    "sheetHint": "Set the filters, then download.",
+    "requiredHint": "Fill in the required filters first."
+  },
+  "data": {
+    "title": "Import & export data",
+    "description": "Download a template, check your file without saving, then import it. Request exports of several lists at once.",
+    "tabs": {
+      "entities": "Lists",
+      "imports": "Import history",
+      "jobs": "Export requests"
+    },
+    "entity": "List",
+    "kind": "Type",
+    "kinds": {
+      "master": "Master data",
+      "transaction": "Transactions"
+    },
+    "importStatus": "Import",
+    "importable": "Can import",
+    "exportOnly": "Export only",
+    "active": "Enabled",
+    "actions": "Actions",
+    "sensitive": "Sensitive",
+    "template": "Download template",
+    "when": "When",
+    "by": "By",
+    "importsEmpty": "No imports yet.",
+    "entities": {
+      "opening-stock": "Opening stock",
+      "journal-opening-balances": "Opening balances entry"
+    },
+    "import": {
+      "open": "Import a file",
+      "title": "Import {{entity}}",
+      "hint": "Check the file first — nothing is saved until you import.",
+      "file": "Excel or CSV file",
+      "fileHint": "Use the template; the first sheet is read.",
+      "remove": "Remove file",
+      "onDuplicate": "When a row already exists",
+      "modes": {
+        "insert_only": "Stop with an error",
+        "skip": "Skip it",
+        "upsert": "Update it"
+      },
+      "allOrNothing": "All or nothing",
+      "allOrNothingHint": "Any error cancels the whole import.",
+      "validate": "Check file",
+      "commit": "Import",
+      "clean": "The file has no errors. You can import it now.",
+      "notAtomic": "This list is imported row by row: rows the system refuses are reported and the rest are saved.",
+      "ignored": "Columns ignored: {{columns}}",
+      "row": "Row",
+      "column": "Column",
+      "message": "Problem",
+      "done_one": "{{count}} row imported.",
+      "done_other": "{{count}} rows imported.",
+      "counts": {
+        "total_rows": "Rows",
+        "valid_rows": "Valid",
+        "invalid_rows": "With errors",
+        "failed": "Failed",
+        "inserted": "Imported"
+      }
+    },
+    "jobs": {
+      "title": "Export requests",
+      "description": "Exports of several lists. A full export needs a reason, your password and another person's approval; the file downloads once, within two hours.",
+      "new": "New export",
+      "newTitle": "New export",
+      "newHint": "Pick the lists to export together.",
+      "entities": "Lists",
+      "pickOne": "Pick at least one list.",
+      "format": "File type",
+      "full": "Full export",
+      "fullBadge": "Full export",
+      "fullNotice": "This is a full export",
+      "fullNoticeHint": "It needs a reason, your password and approval by another person.",
+      "reason": "Reason",
+      "reasonError": "Write at least {{min}} characters.",
+      "password": "Your password",
+      "passwordError": "Enter your password.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "create": "Create export",
+      "requestApproval": "Request approval",
+      "waiting": "Request sent. It waits for approval.",
+      "ready": "The export is ready to download.",
+      "empty": "No export requests yet.",
+      "download": "Download",
+      "downloaded": "File downloaded. It can't be downloaded again.",
+      "approve": "Approve",
+      "approved": "Export approved.",
+      "reject": "Reject",
+      "rejectTitle": "Reject export",
+      "rejectHint": "The requester will see your note.",
+      "note": "Note",
+      "rejected": "Export rejected.",
+      "cancel": "Cancel request",
+      "cancelled": "Request cancelled.",
+      "statuses": {
+        "pending_approval": "Waiting for approval",
+        "ready": "Ready",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled",
+        "downloaded": "Downloaded",
+        "expired": "Expired",
+        "failed": "Failed",
+        "other": "Unknown"
+      }
+    }
+  },
+  "letterhead": {
+    "pageTitle": "Letterhead & files",
+    "pageDescription": "The header every printed report carries, the file types people can download, and the print log.",
+    "title": "Letterhead",
+    "description": "Logo, name, address and footer printed on reports. A branch's letterhead overrides the restaurant's.",
+    "scope": "Letterhead of",
+    "company": "Whole restaurant",
+    "branchHint": "Fields left empty use the restaurant's letterhead.",
+    "fields": {
+      "org_name": "Name (English)",
+      "org_name_ar": "Name (Arabic)",
+      "address": "Address (English)",
+      "address_ar": "Address (Arabic)",
+      "phone": "Phone",
+      "email": "Email",
+      "tax_number": "Tax number",
+      "footer_note": "Footer note",
+      "copyright_text": "Copyright line",
+      "accent_color": "Accent colour",
+      "paper_size": "Paper size",
+      "show_printed_by": "Show who printed it and when"
+    },
+    "pickColor": "Pick colour",
+    "colorError": "Use a colour like #1F4E79.",
+    "uploadLogo": "Upload logo",
+    "replaceLogo": "Replace logo",
+    "clearLogo": "Remove logo",
+    "logoSaved": "Logo saved.",
+    "logoCleared": "Logo removed.",
+    "logoErrors": {
+      "type": "Use a PNG, JPG or WebP image.",
+      "size": "The logo must be 1 MB or smaller."
+    },
+    "saved": "Letterhead saved."
+  },
+  "output": {
+    "title": "File types",
+    "description": "Choose which file types people can download.",
+    "engine": "PDF engine:",
+    "engines": {
+      "playwright": "Browser engine",
+      "puppeteer": "Browser engine",
+      "chromium": "Browser engine",
+      "pure-js": "Built-in engine",
+      "html": "Print page only",
+      "none": "Not available"
+    },
+    "htmlFallback": "Use the print page when PDF isn't available",
+    "htmlFallbackHint": "People get a print-ready page they can save as PDF.",
+    "saved": "File settings saved."
+  },
+  "printLog": {
+    "title": "Print log",
+    "description": "Reports printed or downloaded with the letterhead.",
+    "empty": "Nothing printed yet.",
+    "when": "When",
+    "report": "Report",
+    "format": "File type",
+    "by": "By"
   }
 }

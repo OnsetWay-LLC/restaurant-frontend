@@ -495,7 +495,8 @@
       "sent": "邮件已发送",
       "failed": "邮件发送失败",
       "viewed": "已打开",
-      "responded": "已回复"
+      "responded": "已回复",
+      "no_response": "无回复"
     },
     "comparison": "比较并授标",
     "recommended": "推荐",
@@ -864,7 +865,8 @@
     },
     "methods": {
       "value": "金额",
-      "qty": "数量"
+      "qty": "数量",
+      "weight": "重量"
     }
   },
   "statements": {
@@ -988,6 +990,146 @@
       "tax_rate": "税率",
       "net_amount": "税前金额",
       "tax_amount": "税额"
+    }
+  },
+  "gaps": {
+    "items": {
+      "formDescription": "同一商品和单位可以有多个价格期间，只要日期不重叠。",
+      "overlap": "这些日期与此商品和单位的另一个协议价重叠（{{from}} – {{to}}）。",
+      "open": "未到期"
+    },
+    "orders": {
+      "expiredTitle": "协议价已到期",
+      "expiredLine": "{{name}}：{{price}}，已于 {{date}} 到期",
+      "confirmExpiredTitle": "使用已到期的协议价？",
+      "confirmExpiredDescription": "供应商的协议价 {{price}} 已于 {{date}} 到期。仍要使用，或取消并在行上输入价格。",
+      "useExpired": "使用旧价格",
+      "agreedPrice": "协议价",
+      "priceDiff": "差异",
+      "source": {
+        "agreed": "协议价",
+        "agreed_expired": "已到期的协议价",
+        "manual": "手工输入的价格"
+      },
+      "belowMoqTitle": "低于供应商的最小订货量",
+      "belowMoqDescription": "部分数量低于该供应商的最小订货量。仍要提交订单审批吗？",
+      "submitAnyway": "仍然提交"
+    },
+    "suggestions": {
+      "title": "退货建议",
+      "description": "收货时被拒收的数量，待与供应商结算。",
+      "empty": "暂无退货建议",
+      "emptyHint": "过账含拒收数量的收货单时，会生成一条建议。",
+      "receipt": "收货单",
+      "created": "开立日期",
+      "qty": "拒收数量",
+      "decidedAt": "决定日期",
+      "note": "备注",
+      "notReturn": "这不是退货单据：被拒收的数量从未入库，因此没有库存或会计分录变动。",
+      "otherReason": "其他",
+      "confirm": "确认",
+      "dismiss": "忽略",
+      "confirmed": "建议已确认。",
+      "dismissed": "建议已忽略。",
+      "confirmTitle": "确认 {{number}} 的退货？",
+      "confirmDescription": "记录被拒收的数量退还给供应商。",
+      "dismissTitle": "忽略 {{number}} 的建议？",
+      "dismissDescription": "此收货单没有任何货物退还给供应商。",
+      "status": {
+        "draft": "待决定",
+        "confirmed": "已确认",
+        "dismissed": "已忽略"
+      }
+    },
+    "expiring": {
+      "title": "即将到期的协议",
+      "description": "在所选天数内到期的供应商协议价。",
+      "search": "按供应商或商品搜索",
+      "window": "到期范围",
+      "within_other": "{{count}} 天内",
+      "left": "剩余时间",
+      "daysLeft_other": "剩余 {{count}} 天",
+      "empty": "没有即将到期的协议",
+      "emptyHint": "请尝试更长的范围。"
+    },
+    "weights": {
+      "title": "商品重量",
+      "description": "每基本单位的重量，用于按重量分摊到岸成本。",
+      "search": "按商品搜索",
+      "add": "添加重量",
+      "edit": "编辑 {{name}} 的重量",
+      "remove": "删除 {{name}} 的重量",
+      "removeTitle": "删除 {{name}} 的重量？",
+      "removeDescription": "按重量分摊的到岸成本将再次需要该重量。",
+      "removed": "已删除 {{name}} 的重量。",
+      "saved": "已保存 {{name}} 的重量。",
+      "formDescription": "商品一个基本单位的千克数。",
+      "weight": "重量（每基本单位千克）",
+      "weightHint": "大于 0，最多 6 位小数。",
+      "invalid": "请输入大于 0、最多 6 位小数的重量。",
+      "perUnit": "{{weight}} 千克",
+      "unnamed": "商品",
+      "empty": "暂无商品重量",
+      "emptyHint": "添加您按重量分摊成本的商品的重量。",
+      "methodHint": "所选收货单上的每个商品都需要重量。",
+      "missing_other": "有 {{count}} 个商品没有重量，因此无法按重量分摊成本。",
+      "open": "设置商品重量"
+    },
+    "fx": {
+      "currency": "发票币种",
+      "currencyHint": "留空则使用分支机构币种。三个字母，如 USD。",
+      "rate": "汇率",
+      "rateHint": "1 {{currency}} = 多少分支机构币种。留空 = 当日汇率。",
+      "rateNeedsCurrency": "请先选择币种。",
+      "badCurrency": "请输入三个字母的币种代码。",
+      "badRate": "请输入大于 0、最多 8 位小数的汇率。",
+      "invoiceIn": "以 {{currency}} 计，汇率 {{rate}}（{{date}} 的汇率）",
+      "amountsInBook": "以下金额以分支机构币种计。",
+      "originalDeclared": "发票上申报的合计：{{amount}} {{currency}}。",
+      "stale": "所用汇率已过期；过账前请核对。",
+      "inCurrency": "以 {{currency}} 计",
+      "settlementRate": "付款日汇率（{{currency}}）",
+      "settlementHint": "发票汇率：{{rate}}。留空 = 当日汇率。差额作为汇兑损益过账。",
+      "settlementHintNoRate": "留空 = 当日汇率。差额作为汇兑损益过账。",
+      "rateMissing": "没有 {{date}} 从 {{from}} 到 {{to}} 的汇率。",
+      "rateMissingHint": "请在会计 › 汇率中添加汇率，或手工输入。"
+    },
+    "payments": {
+      "inProgress": "此付款仍在处理中。",
+      "inProgressHint": "请等待两秒后再按“付款”— 不会重复付款。",
+      "reused": "此付款已用其他详细信息发送过。",
+      "checkList": "重试前请检查付款列表",
+      "bounced": "已退票：{{amount}}",
+      "bouncedTag": "退票支票",
+      "fxDiff": "汇兑差额 {{amount}}（汇率 {{rate}}）"
+    },
+    "scores": {
+      "title": "供应商月度评分",
+      "description": "按期间保存的各供应商评分，按月计算。",
+      "monthly": "月度评分",
+      "live": "任意期间的评分",
+      "periodTo": "期间截止",
+      "period": "期间",
+      "final": "评分",
+      "overridden": "已手工修改（计算值：{{computed}}）",
+      "empty": "暂无已保存的评分",
+      "emptyHint": "评分每月保存，或立即重新计算。",
+      "recalculate": "重新计算",
+      "recalculateTitle": "重新计算供应商评分",
+      "recalculateDescription": "选择期间，或将两个日期都留空以计算上个月。",
+      "recalculated": "评分已重新计算。",
+      "override": "修改 {{name}} 的评分",
+      "overrideTitle": "修改 {{name}} 的评分",
+      "overrideDescription": "计算得出的评分：{{computed}}。您的评分将替代它，直至移除。",
+      "overrideScore": "评分",
+      "overrideScoreHint": "0 到 100。",
+      "badScore": "请输入 0 到 100 的评分。",
+      "overrideSaved": "评分已修改。",
+      "clearOverride": "移除 {{name}} 的修改评分",
+      "clearTitle": "移除 {{name}} 的修改评分？",
+      "clearDescription": "将再次使用计算得出的评分。",
+      "clear": "移除",
+      "cleared": "修改的评分已移除。"
     }
   }
 }

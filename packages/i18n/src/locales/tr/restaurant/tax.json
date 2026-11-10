@@ -792,5 +792,303 @@
         "country": "İki harfli bir ülke kodu girin."
       }
     }
+  },
+  "einDocs": {
+    "title": "E-faturalar",
+    "description": "Vergi idaresine gönderilen faturalar, iadeler ve alacak dekontları. Satışlar bunu asla beklemez: hemen yazdırılır ve arka planda gönderilir.",
+    "runQueue": "Bekleyenleri şimdi gönder",
+    "queueRan_one": "Tamamlandı — 1 belge işlendi.",
+    "queueRan_other": "Tamamlandı — {{count}} belge işlendi.",
+    "searchNumber": "Fatura numarasına göre ara",
+    "allCountries": "Tüm ülkeler",
+    "allSources": "Tüm satış türleri",
+    "allKinds": "Tüm türler",
+    "createdFrom": "Oluşturma başlangıcı",
+    "createdTo": "Oluşturma bitişi",
+    "empty": "Henüz e-fatura yok",
+    "emptyHint": "Bir ülke için e-fatura açıldığında, satışları dakikalar içinde burada görünür.",
+    "emptyFiltered": "Bu filtrelere uyan e-fatura yok",
+    "clearFilters": "Filtreleri temizle",
+    "noNumber": "Numara yok",
+    "nextAttempt": "Sonraki deneme: {{time}}",
+    "back": "E-faturalar",
+    "openSale": "Satışı aç",
+    "openOriginal": "Asıl faturayı aç",
+    "problem": "Ne ters gitti",
+    "fixThenResubmit": "Verileri düzeltin, ardından “Yeniden oluştur ve gönder” seçeneğini kullanın.",
+    "noAttempts": "Henüz deneme yok.",
+    "attemptNo": "Deneme {{no}}",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı.",
+    "request": "Gönderilen",
+    "response": "İdarenin yanıtı",
+    "payloadsHint": "Vergi idaresiyle değiş tokuş edilen ham metin, destek için.",
+    "noPayloads": "Kayıt yok.",
+    "tabs": {
+      "details": "Ayrıntılar",
+      "attempts": "Denemeler",
+      "payloads": "Gönderilen ve alınan"
+    },
+    "fields": {
+      "number": "Fatura numarası",
+      "status": "Durum",
+      "branch": "Şube",
+      "country": "Ülke",
+      "source": "Satış türü",
+      "kind": "Tür",
+      "net": "Vergi öncesi",
+      "tax": "Vergi",
+      "total": "Toplam",
+      "attempts": "Gönderim sayısı",
+      "created": "Oluşturulma",
+      "submitted": "Gönderildi",
+      "accepted": "Kabul edildi",
+      "nextAttempt": "Sonraki deneme",
+      "deadline": "Bildirim son tarihi",
+      "authorityRef": "İdare referansı"
+    },
+    "status": {
+      "draft": "Taslak",
+      "pending": "Bekliyor",
+      "submitted": "Gönderildi, yanıt bekleniyor",
+      "accepted": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "failed": "Başarısız",
+      "cancelled": "İptal edildi",
+      "unknown": "Diğer"
+    },
+    "source": {
+      "pos_invoice": "POS faturası",
+      "pos_refund": "POS iadesi",
+      "sal_invoice": "Satış faturası",
+      "sal_credit_note": "Alacak dekontu",
+      "sal_invoice_void": "İptal edilmiş satış faturası",
+      "other": "Satış"
+    },
+    "deadline": {
+      "past": "Süre geçti",
+      "near": "Süre yaklaşıyor",
+      "pastLong": "Bildirim süresi ({{time}}) geçti.",
+      "nearLong": "{{time}} tarihinden önce kabul edilmelidir."
+    },
+    "summary": {
+      "accepted": "Kabul edilen",
+      "waiting": "Bekleyen veya gönderilen",
+      "needsAttention": "İlgi gerektiren",
+      "deadlines": "Son tarihler (geçen · yaklaşan)",
+      "deadlineValue": "{{past}} · {{near}}"
+    },
+    "notices": {
+      "attention": "Bu belge birinin ilgisini gerektiriyor",
+      "attentionHint": "Reddedilen ve başarısız belgeler kendiliğinden yeniden gönderilmez. Nedeni düzeltin, ardından yeniden oluşturup gönderin veya iptal edin.",
+      "waitingOriginal": "Asıl faturanın kabul edilmesi bekleniyor — kendiliğinden gönderilecek."
+    },
+    "actions": {
+      "retry": "Tekrar dene",
+      "checkStatus": "Durumu kontrol et",
+      "resubmit": "Yeniden oluştur ve gönder",
+      "cancel": "Belgeyi iptal et",
+      "reportOriginal": "Asıl faturayı bildir"
+    },
+    "done": {
+      "retry": "Yeniden gönderildi.",
+      "resubmit": "Yeniden oluşturuldu ve gönderildi.",
+      "cancel": "Belge iptal edildi.",
+      "report-original": "Asıl fatura sıraya alındı; bu alacak dekontu onu bekliyor."
+    },
+    "cancel": {
+      "title": "Bu belgeyi iptal et",
+      "hint": "Gönderilmeyecek. Kabul edilmiş bir belge iptal edilemez — bunun yerine alacak dekontu düzenleyin.",
+      "hintSubmitted": "İdarede zaten var: iptal, destekleniyorsa idareden talep edilir, aksi hâlde yalnızca burada iptal edilir.",
+      "reason": "Gerekçe",
+      "errors": {
+        "short": "En az 3 karakter yazın.",
+        "long": "En fazla 500 karakter kullanın."
+      }
+    },
+    "outcome": {
+      "accepted": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "pending": "Yanıt bekleniyor",
+      "transient_error": "Geçici hata",
+      "other": "Diğer"
+    },
+    "qr": {
+      "title": "Fatura QR’ı",
+      "final": "Nihai vergi QR’ı",
+      "placeholder": "Geçici — geçerli bir vergi QR’ı değil",
+      "placeholderHint": "İdare yanıt verene kadar yazdırılır. Nihai QR hazır olunca faturayı yeniden yazdırın.",
+      "none": "Henüz QR yok.",
+      "noneAccepted": "İdare QR olmadan kabul etti — hiçbir şey yazdırılmaz.",
+      "copy": "QR metnini kopyala"
+    },
+    "lastError": {
+      "EIN_VALIDATION_FAILED": "Belgede veri hataları var.",
+      "EIN_ORIGINAL_NOT_FOUND": "Asıl fatura, e-fatura açılmadan önce düzenlendi.",
+      "EIN_ORIGINAL_NOT_ACCEPTED": "Asıl faturanın kabul edilmesi bekleniyor.",
+      "EIN_ORIGINAL_NOT_QUEUED": "Asıl fatura sırada değil.",
+      "EIN_ORIGINAL_FAILED": "Asıl fatura başarısız oldu; düzeltilmesi bekleniyor.",
+      "EIN_CREDIT_EXCEEDS_ORIGINAL": "Alacak dekontları asıl faturayı aşıyor.",
+      "EIN_MAX_ATTEMPTS_REACHED": "Çok fazla deneme — denemeyi bıraktı.",
+      "EIN_NETWORK_ERROR": "İdareye ulaşılamadı; tekrar denenecek.",
+      "EIN_AUTH_FAILED": "İdare kimlik bilgilerini reddetti. Ülke ayarlarını kontrol edin.",
+      "EIN_AUTHORITY_UNAVAILABLE": "İdare şu anda yanıt vermiyor.",
+      "EIN_REJECTED": "İdare belgeyi reddetti.",
+      "EIN_QR_MISSING": "QR olmadan kabul edildi.",
+      "EIN_CANCELLED": "Belge iptal edildi.",
+      "EIN_INTERNAL_ERROR": "Bizim tarafımızda bir sorun oluştu.",
+      "EG_SIGNER_MISSING": "İmza sertifikası ayarlanmamış.",
+      "EG_SIGNER_UNAVAILABLE": "İmza hizmeti kullanılamıyor; tekrar denenecek.",
+      "EG_DUPLICATE_SUBMISSION": "İdare bu belgeyi zaten aldı.",
+      "other": "İdare bir hata döndürdü."
+    },
+    "validation": {
+      "EG_SELLER_RIN": "Satıcının vergi kayıt numarası eksik veya hatalı.",
+      "EG_SELLER_NAME": "Satıcının adı eksik.",
+      "EG_CONFIG_MISSING": "Gerekli ülke ayarları eksik.",
+      "EG_CURRENCY": "Yalnızca Mısır poundu desteklenir.",
+      "EG_DATE": "Belge tarihi geçersiz.",
+      "EG_NO_LINES": "Belgede satır yok.",
+      "EG_LINE": "Bir satırda geçersiz veri var.",
+      "EG_TAX_RATE": "Bir vergi oranı kabul edilmiyor.",
+      "EG_SPECIAL_TAX": "Özel vergi desteklenmiyor.",
+      "EG_REFERENCE_UUID": "Asıl faturanın idare tanımlayıcısı yok.",
+      "EG_REFERENCE_KIND": "Asıl belge yanlış türde.",
+      "EG_CREDIT_REASON": "Alacak dekontu için bir neden gerekli.",
+      "EG_POS_SERIAL": "Satış noktası seri numarası eksik.",
+      "EG_RECEIVER": "Alıcının bilgileri eksik veya hatalı.",
+      "EG_BUYER_REQUIRED": "150.000 EGP ve üzeri toplamlar için alıcının kimlik numarası ve adı gerekir.",
+      "other": "Bir veri kontrolü başarısız oldu."
+    }
+  },
+  "einSettings": {
+    "title": "E-fatura ülkeleri",
+    "description": "Her şubenin ülkesi, faturalarının nereye gideceğini belirler. Ayarlar ülke bazındadır.",
+    "empty": "Ülke yok",
+    "back": "Ülkeler",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "saved": "Ayarlar kaydedildi.",
+    "nothingChanged": "Değişiklik yok.",
+    "required": "Açmak için gerekli.",
+    "readOnly": "Bu ayarları görebilir ancak değiştiremezsiniz.",
+    "fixErrors": "Açmadan önce bunları düzeltin",
+    "cannotEnable": "Henüz açılamaz",
+    "cannotTest": "Henüz test edilemez",
+    "notChosen": "Seçilmedi",
+    "notImplemented": "Kuruluma hazır — henüz aktif değil",
+    "notImplementedHint": "Ayarları şimdi kaydedebilirsiniz; entegrasyon hazır olduğunda açılabilir.",
+    "mock": "Test modu",
+    "mockHint": "Test modu: hiçbir şey vergi idaresine ulaşmaz. Yalnızca deneme içindir.",
+    "tabs": {
+      "settings": "Ayarlar"
+    },
+    "state": {
+      "enabled": "Açık",
+      "implemented": "Kullanılabilir",
+      "interfaceReady": "Önceden ayarlandı",
+      "configured": "Ayarlandı"
+    },
+    "environment": {
+      "sandbox": "Test ortamı",
+      "production": "Canlı ortam"
+    },
+    "environmentHint": {
+      "sandbox": "İdarenin test ortamı.",
+      "production": "İdareye gerçek gönderimler."
+    },
+    "model": {
+      "direct_api": "Restoran idareye doğrudan bağlanır.",
+      "accredited_intermediary": "Yetkili bir aracı kurum gerekir.",
+      "certified_hardware_or_software": "Sertifikalı donanım veya yazılım gerekir.",
+      "no_open_api": "İdarenin açık bir arayüzü yok.",
+      "other": "Bağlantı türü belirtilmemiş."
+    },
+    "tags": {
+      "OFF": "Resmî",
+      "SEC": "İkincil kaynak",
+      "MEM": "Doğrulanmadı",
+      "CONFLICT": "Kaynaklar çelişiyor"
+    },
+    "about": {
+      "title": "Bu ülke hakkında",
+      "prepare": "Sistem dışında hazırlayın",
+      "dates": "Yasal tarihler",
+      "notes": "Notlar",
+      "docs": "Kaynaklar"
+    },
+    "form": {
+      "title": "Ayarlar",
+      "enabled": "Faturaları vergi idaresine gönder",
+      "enabledHint": "Açılmadan önce yapılan satışlar asla gönderilmez.",
+      "enabledSince": "{{time}} tarihinden beri açık. Önceki satışlar asla gönderilmez.",
+      "environment": "Ortam",
+      "config": "Ayrıntılar",
+      "credentials": "Anahtarlar ve sertifikalar",
+      "credentialsHint": "Şifreli kaydedilir ve bir daha gösterilmez. Kayıtlı değeri korumak için alanı boş bırakın."
+    },
+    "secret": {
+      "saved": "Kaydedildi ({{mask}})",
+      "notSet": "Ayarlanmadı",
+      "willRemove": "Kaydedilirken kaldırılacak",
+      "keepPlaceholder": "Kayıtlı değeri koru",
+      "remove": "Kaldır",
+      "undoRemove": "Koru",
+      "show": "Göster",
+      "hide": "Gizle"
+    },
+    "test": {
+      "title": "Bağlantıyı test et",
+      "hint": "Kayıtlı ayarları, fatura göndermeden idareye karşı kontrol eder.",
+      "run": "Şimdi test et",
+      "ok": "Bağlantı çalışıyor",
+      "failed": "Bağlantı başarısız"
+    },
+    "eg": {
+      "signerTitle": "Faturaların imzalanma şekli",
+      "signerHint": "Faturalar ve fişler, işletmenin e-mühür sertifikasıyla imzalanır. Harici bir imza hizmetiyle (USB token için önerilir) anahtar sahibinin cihazından hiç çıkmaz: hizmet metni alır ve yalnızca imzayı döndürür."
+    },
+    "sa": {
+      "title": "Fatura’ya bağlan",
+      "hint": "Bu adımları sırayla yapın, ardından yukarıdan e-faturayı açın.",
+      "readOnly": "Bu adımları yalnızca e-fatura ayarlarını değiştirebilen kullanıcılar çalıştırabilir.",
+      "steps": {
+        "csr": "Cihaz anahtarını ve sertifika talebini oluştur",
+        "compliance": "Uyumluluk sertifikasını al",
+        "checks": "Uyumluluk kontrollerini çalıştır",
+        "production": "Canlı sertifikayı al",
+        "enable": "E-faturayı aç"
+      },
+      "csrHint": "Anahtar oluşturulur ve sunucuda şifreli saklanır.",
+      "generate": "Talep oluştur",
+      "csrDone": "Sertifika talebi oluşturuldu.",
+      "csr": "Sertifika talebi",
+      "keyStored": "Anahtar güvenle kaydedildi",
+      "keyNotStored": "Anahtar kaydedilmedi",
+      "forceTitle": "Cihaz anahtarı değiştirilsin mi?",
+      "forceHint": "Zaten bir anahtar var. Değiştirmek, onun için verilen sertifikaları iptal eder ve adımların yeniden yapılması gerekir.",
+      "forceConfirm": "Anahtarı değiştir",
+      "otpHint": "Fatura portalındaki tek kullanımlık kodu girin (yaklaşık bir saat geçerli).",
+      "otp": "Tek kullanımlık kod",
+      "sendOtp": "Sertifikayı al",
+      "csidDone": "Uyumluluk sertifikası alındı.",
+      "validTo": "{{date}} tarihine kadar geçerli",
+      "checksHint": "Her şeyin kabul edildiğinden emin olmak için imzalı örnek faturalar gönderir.",
+      "runChecks": "Kontrolleri çalıştır",
+      "checksPassed": "Tüm kontroller geçti",
+      "checksFailed": "Bazı kontroller başarısız",
+      "productionHint": "Test sertifikasını canlı sertifikayla değiştirir. Kontrollerin geçmesi gerekir.",
+      "getProduction": "Canlı sertifikayı al",
+      "productionDone": "Canlı sertifika alındı.",
+      "enableHint": "Yukarıdan “Faturaları vergi idaresine gönder” seçeneğini açın ve kaydedin.",
+      "outcome": {
+        "success": "Geçti",
+        "error": "Başarısız",
+        "warning": "Uyarı"
+      },
+      "errors": {
+        "otp": "6 haneli kodu girin."
+      }
+    }
   }
 }

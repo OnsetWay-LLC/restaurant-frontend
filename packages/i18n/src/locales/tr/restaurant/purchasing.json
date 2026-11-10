@@ -498,7 +498,8 @@
       "sent": "E-posta gönderildi",
       "failed": "E-posta başarısız",
       "viewed": "Açıldı",
-      "responded": "Yanıtlandı"
+      "responded": "Yanıtlandı",
+      "no_response": "Yanıt yok"
     },
     "comparison": "Karşılaştır ve ver",
     "recommended": "Önerilen",
@@ -867,7 +868,8 @@
     },
     "methods": {
       "value": "Değer",
-      "qty": "Miktar"
+      "qty": "Miktar",
+      "weight": "Ağırlık"
     }
   },
   "statements": {
@@ -992,6 +994,149 @@
       "tax_rate": "Oran",
       "net_amount": "Vergi öncesi",
       "tax_amount": "Vergi"
+    }
+  },
+  "gaps": {
+    "items": {
+      "formDescription": "Bir kalem ve birimin, tarihleri çakışmadığı sürece birden çok fiyat dönemi olabilir.",
+      "overlap": "Bu tarihler, bu kalem ve birim için başka bir anlaşmalı fiyatla çakışıyor ({{from}} – {{to}}).",
+      "open": "açık"
+    },
+    "orders": {
+      "expiredTitle": "Anlaşmalı fiyat sona erdi",
+      "expiredLine": "{{name}}: {{price}}, {{date}} tarihinde sona erdi",
+      "confirmExpiredTitle": "Süresi dolmuş anlaşmalı fiyat kullanılsın mı?",
+      "confirmExpiredDescription": "Tedarikçinin {{price}} anlaşmalı fiyatı {{date}} tarihinde sona erdi. Yine de kullanın veya iptal edip fiyatı satıra girin.",
+      "useExpired": "Eski fiyatı kullan",
+      "agreedPrice": "Anlaşmalı fiyat",
+      "priceDiff": "Fark",
+      "source": {
+        "agreed": "Anlaşmalı fiyat",
+        "agreed_expired": "Süresi dolmuş anlaşmalı fiyat",
+        "manual": "Elle girilen fiyat"
+      },
+      "belowMoqTitle": "Tedarikçinin asgari sipariş miktarının altında",
+      "belowMoqDescription": "Bazı miktarlar bu tedarikçinin kabul ettiği asgari miktarın altında. Sipariş yine de onaya gönderilsin mi?",
+      "submitAnyway": "Yine de gönder"
+    },
+    "suggestions": {
+      "title": "İade önerileri",
+      "description": "Mal kabulde reddedilen miktarlar, tedarikçiyle mutabakat için.",
+      "empty": "İade önerisi yok",
+      "emptyHint": "Reddedilen miktarlı bir mal kabul kaydedildiğinde bir öneri açılır.",
+      "receipt": "Mal kabul",
+      "created": "Açılış tarihi",
+      "qty": "Reddedilen miktar",
+      "decidedAt": "Karar tarihi",
+      "note": "Not",
+      "notReturn": "Bu bir iade belgesi değildir: reddedilen miktar stoğa hiç girmedi, bu nedenle stok veya muhasebe kaydı hareket etmez.",
+      "otherReason": "Diğer",
+      "confirm": "Onayla",
+      "dismiss": "Reddet",
+      "confirmed": "Öneri onaylandı.",
+      "dismissed": "Öneri reddedildi.",
+      "confirmTitle": "{{number}} için iade onaylansın mı?",
+      "confirmDescription": "Reddedilen miktarların tedarikçiye geri gideceğini kaydeder.",
+      "dismissTitle": "{{number}} için öneri reddedilsin mi?",
+      "dismissDescription": "Bu mal kabul için tedarikçiye hiçbir şey geri gitmez.",
+      "status": {
+        "draft": "Karar bekliyor",
+        "confirmed": "Onaylandı",
+        "dismissed": "Reddedildi"
+      }
+    },
+    "expiring": {
+      "title": "Yakında sona erecek anlaşmalar",
+      "description": "Seçilen gün içinde sona erecek tedarikçi anlaşmalı fiyatları.",
+      "search": "Tedarikçi veya kaleme göre ara",
+      "window": "Bitiş süresi",
+      "within_one": "{{count}} gün içinde",
+      "within_other": "{{count}} gün içinde",
+      "left": "Kalan süre",
+      "daysLeft_one": "{{count}} gün kaldı",
+      "daysLeft_other": "{{count}} gün kaldı",
+      "empty": "Yakında sona erecek anlaşma yok",
+      "emptyHint": "Daha uzun bir aralık deneyin."
+    },
+    "weights": {
+      "title": "Kalem ağırlıkları",
+      "description": "Ek maliyetleri ağırlığa göre dağıtmak için kullanılan, temel birim başına ağırlık.",
+      "search": "Kaleme göre ara",
+      "add": "Ağırlık ekle",
+      "edit": "{{name}} ağırlığını düzenle",
+      "remove": "{{name}} ağırlığını kaldır",
+      "removeTitle": "{{name}} ağırlığı kaldırılsın mı?",
+      "removeDescription": "Ağırlığa göre dağıtılan ek maliyetler bunu yeniden gerektirecek.",
+      "removed": "{{name}} ağırlığı kaldırıldı.",
+      "saved": "{{name}} ağırlığı kaydedildi.",
+      "formDescription": "Kalemin bir temel birimi için kilogram.",
+      "weight": "Ağırlık (temel birim başına kg)",
+      "weightHint": "0’dan büyük, en fazla 6 ondalık.",
+      "invalid": "En fazla 6 ondalıklı, 0’dan büyük bir ağırlık girin.",
+      "perUnit": "{{weight}} kg",
+      "unnamed": "Kalem",
+      "empty": "Kalem ağırlığı yok",
+      "emptyHint": "Maliyetleri ağırlığa göre dağıttığınız kalemlerin ağırlıklarını ekleyin.",
+      "methodHint": "Seçilen mal kabullerdeki her kalemin bir ağırlığı olmalıdır.",
+      "missing_one": "{{count}} kalemin ağırlığı yok, bu nedenle maliyet ağırlığa göre dağıtılamıyor.",
+      "missing_other": "{{count}} kalemin ağırlığı yok, bu nedenle maliyet ağırlığa göre dağıtılamıyor.",
+      "open": "Kalem ağırlıklarını ayarla"
+    },
+    "fx": {
+      "currency": "Fatura para birimi",
+      "currencyHint": "Şubenin para birimi için boş bırakın. Üç harf, ör. USD.",
+      "rate": "Döviz kuru",
+      "rateHint": "1 {{currency}} = şube para biriminde ne kadar. Boş = günün kuru.",
+      "rateNeedsCurrency": "Önce bir para birimi seçin.",
+      "badCurrency": "Üç harfli bir para birimi kodu girin.",
+      "badRate": "En fazla 8 ondalıklı, 0’dan büyük bir kur girin.",
+      "invoiceIn": "{{currency}} cinsinden, {{rate}} kuruyla ({{date}} kuru)",
+      "amountsInBook": "Aşağıdaki tutarlar şubenin para birimindedir.",
+      "originalDeclared": "Faturadaki beyan edilen toplam: {{amount}} {{currency}}.",
+      "stale": "Kullanılan kur eski; kaydetmeden önce kontrol edin.",
+      "inCurrency": "{{currency}} cinsinden",
+      "settlementRate": "Ödeme günündeki kur ({{currency}})",
+      "settlementHint": "Fatura kuru: {{rate}}. Boş = günün kuru. Fark, kur farkı kârı veya zararı olarak kaydedilir.",
+      "settlementHintNoRate": "Boş = günün kuru. Fark, kur farkı kârı veya zararı olarak kaydedilir.",
+      "rateMissing": "{{date}} için {{from}} biriminden {{to}} birimine döviz kuru yok.",
+      "rateMissingHint": "Kuru Muhasebe › Döviz kurları bölümüne ekleyin veya bir kur girin."
+    },
+    "payments": {
+      "inProgress": "Bu ödeme hâlâ işleniyor.",
+      "inProgressHint": "İki saniye bekleyip Öde’ye tekrar basın — iki kez ödenmez.",
+      "reused": "Bu ödeme zaten başka ayrıntılarla gönderildi.",
+      "checkList": "Tekrar denemeden önce ödeme listesini kontrol edin",
+      "bounced": "Karşılıksız: {{amount}}",
+      "bouncedTag": "Karşılıksız çek",
+      "fxDiff": "Kur farkı {{amount}} (kur {{rate}})"
+    },
+    "scores": {
+      "title": "Aylık tedarikçi puanları",
+      "description": "Her tedarikçinin dönem başına saklanan puanı, aylık hesaplanır.",
+      "monthly": "Aylık puanlar",
+      "live": "Herhangi bir dönem için puan",
+      "periodTo": "Dönem sonu",
+      "period": "Dönem",
+      "final": "Puan",
+      "overridden": "Elle değiştirildi (hesaplanan: {{computed}})",
+      "empty": "Saklanan puan yok",
+      "emptyHint": "Puanlar her ay saklanır veya şimdi yeniden hesaplayın.",
+      "recalculate": "Yeniden hesapla",
+      "recalculateTitle": "Tedarikçi puanlarını yeniden hesapla",
+      "recalculateDescription": "Bir dönem seçin veya geçen ay için iki tarihi de boş bırakın.",
+      "recalculated": "Puanlar yeniden hesaplandı.",
+      "override": "{{name}} puanını değiştir",
+      "overrideTitle": "{{name}} puanını değiştir",
+      "overrideDescription": "Hesaplanan puan: {{computed}}. Sizin puanınız, kaldırılana kadar onun yerine geçer.",
+      "overrideScore": "Puan",
+      "overrideScoreHint": "0 ile 100 arasında.",
+      "badScore": "0 ile 100 arasında bir puan girin.",
+      "overrideSaved": "Puan değiştirildi.",
+      "clearOverride": "{{name}} için değiştirilen puanı kaldır",
+      "clearTitle": "{{name}} için değiştirilen puan kaldırılsın mı?",
+      "clearDescription": "Hesaplanan puan yeniden kullanılır.",
+      "clear": "Kaldır",
+      "cleared": "Değiştirilen puan kaldırıldı."
     }
   }
 }

@@ -498,7 +498,8 @@
       "sent": "E-Mail gesendet",
       "failed": "E-Mail fehlgeschlagen",
       "viewed": "Geöffnet",
-      "responded": "Beantwortet"
+      "responded": "Beantwortet",
+      "no_response": "Keine Antwort"
     },
     "comparison": "Vergleichen und vergeben",
     "recommended": "Empfohlen",
@@ -867,7 +868,8 @@
     },
     "methods": {
       "value": "Wert",
-      "qty": "Menge"
+      "qty": "Menge",
+      "weight": "Gewicht"
     }
   },
   "statements": {
@@ -992,6 +994,149 @@
       "tax_rate": "Satz",
       "net_amount": "Vor Steuer",
       "tax_amount": "Steuer"
+    }
+  },
+  "gaps": {
+    "items": {
+      "formDescription": "Ein Artikel und eine Einheit können mehrere Preiszeiträume haben, solange sich ihre Daten nicht überschneiden.",
+      "overlap": "Diese Daten überschneiden sich mit einem anderen vereinbarten Preis für diesen Artikel und diese Einheit ({{from}} – {{to}}).",
+      "open": "offen"
+    },
+    "orders": {
+      "expiredTitle": "Der vereinbarte Preis ist abgelaufen",
+      "expiredLine": "{{name}}: {{price}}, abgelaufen am {{date}}",
+      "confirmExpiredTitle": "Abgelaufenen vereinbarten Preis verwenden?",
+      "confirmExpiredDescription": "Der vereinbarte Preis des Lieferanten {{price}} ist am {{date}} abgelaufen. Verwenden Sie ihn trotzdem oder brechen Sie ab und geben Sie den Preis in der Zeile ein.",
+      "useExpired": "Alten Preis verwenden",
+      "agreedPrice": "Vereinbarter Preis",
+      "priceDiff": "Differenz",
+      "source": {
+        "agreed": "Vereinbarter Preis",
+        "agreed_expired": "Abgelaufener vereinbarter Preis",
+        "manual": "Eingegebener Preis"
+      },
+      "belowMoqTitle": "Unter der Mindestbestellmenge des Lieferanten",
+      "belowMoqDescription": "Einige Mengen liegen unter dem Minimum, das dieser Lieferant annimmt. Die Bestellung trotzdem zur Genehmigung senden?",
+      "submitAnyway": "Trotzdem einreichen"
+    },
+    "suggestions": {
+      "title": "Rücksendevorschläge",
+      "description": "Beim Wareneingang abgelehnte Mengen, mit dem Lieferanten zu klären.",
+      "empty": "Keine Rücksendevorschläge",
+      "emptyHint": "Ein Vorschlag wird eröffnet, wenn ein Wareneingang mit abgelehnten Mengen gebucht wird.",
+      "receipt": "Wareneingang",
+      "created": "Eröffnet am",
+      "qty": "Abgelehnte Menge",
+      "decidedAt": "Entschieden am",
+      "note": "Notiz",
+      "notReturn": "Dies ist kein Rücksendebeleg: Die abgelehnte Menge ist nie in den Bestand gelangt, daher erfolgt keine Bestands- oder Buchhaltungsbewegung.",
+      "otherReason": "Sonstige",
+      "confirm": "Bestätigen",
+      "dismiss": "Verwerfen",
+      "confirmed": "Vorschlag bestätigt.",
+      "dismissed": "Vorschlag verworfen.",
+      "confirmTitle": "Rücksendung für {{number}} bestätigen?",
+      "confirmDescription": "Hält fest, dass die abgelehnten Mengen an den Lieferanten zurückgehen.",
+      "dismissTitle": "Vorschlag für {{number}} verwerfen?",
+      "dismissDescription": "Für diesen Wareneingang geht nichts an den Lieferanten zurück.",
+      "status": {
+        "draft": "Entscheidung ausstehend",
+        "confirmed": "Bestätigt",
+        "dismissed": "Verworfen"
+      }
+    },
+    "expiring": {
+      "title": "Bald endende Vereinbarungen",
+      "description": "Vereinbarte Lieferantenpreise, die innerhalb der gewählten Tage enden.",
+      "search": "Suche nach Lieferant oder Artikel",
+      "window": "Endet innerhalb von",
+      "within_one": "Innerhalb von {{count}} Tag",
+      "within_other": "Innerhalb von {{count}} Tagen",
+      "left": "Verbleibende Zeit",
+      "daysLeft_one": "noch {{count}} Tag",
+      "daysLeft_other": "noch {{count}} Tage",
+      "empty": "Keine bald endenden Vereinbarungen",
+      "emptyHint": "Versuchen Sie einen längeren Zeitraum."
+    },
+    "weights": {
+      "title": "Artikelgewichte",
+      "description": "Gewicht je Basiseinheit, zur Verteilung der Bezugskosten nach Gewicht.",
+      "search": "Suche nach Artikel",
+      "add": "Gewicht hinzufügen",
+      "edit": "Gewicht von {{name}} bearbeiten",
+      "remove": "Gewicht von {{name}} entfernen",
+      "removeTitle": "Das Gewicht von {{name}} entfernen?",
+      "removeDescription": "Nach Gewicht verteilte Bezugskosten benötigen es wieder.",
+      "removed": "Gewicht von {{name}} entfernt.",
+      "saved": "Gewicht von {{name}} gespeichert.",
+      "formDescription": "Kilogramm für eine Basiseinheit des Artikels.",
+      "weight": "Gewicht (kg je Basiseinheit)",
+      "weightHint": "Über 0, bis zu 6 Dezimalstellen.",
+      "invalid": "Geben Sie ein Gewicht über 0 mit bis zu 6 Dezimalstellen ein.",
+      "perUnit": "{{weight}} kg",
+      "unnamed": "Artikel",
+      "empty": "Keine Artikelgewichte",
+      "emptyHint": "Fügen Sie die Gewichte der Artikel hinzu, deren Kosten Sie nach Gewicht verteilen.",
+      "methodHint": "Jeder Artikel auf den gewählten Wareneingängen braucht ein Gewicht.",
+      "missing_one": "{{count}} Artikel hat kein Gewicht, daher können die Kosten nicht nach Gewicht verteilt werden.",
+      "missing_other": "{{count}} Artikel haben kein Gewicht, daher können die Kosten nicht nach Gewicht verteilt werden.",
+      "open": "Artikelgewichte festlegen"
+    },
+    "fx": {
+      "currency": "Rechnungswährung",
+      "currencyHint": "Leer lassen für die Währung der Filiale. Drei Buchstaben, z. B. USD.",
+      "rate": "Wechselkurs",
+      "rateHint": "1 {{currency}} = wie viel in der Währung der Filiale. Leer = Tageskurs.",
+      "rateNeedsCurrency": "Wählen Sie zuerst eine Währung.",
+      "badCurrency": "Geben Sie einen dreistelligen Währungscode ein.",
+      "badRate": "Geben Sie einen Kurs über 0 mit bis zu 8 Dezimalstellen ein.",
+      "invoiceIn": "In {{currency}} zum Kurs {{rate}} (Kurs vom {{date}})",
+      "amountsInBook": "Die Beträge unten sind in der Währung der Filiale.",
+      "originalDeclared": "Angegebene Summe auf der Rechnung: {{amount}} {{currency}}.",
+      "stale": "Der verwendete Kurs ist veraltet; prüfen Sie ihn vor dem Buchen.",
+      "inCurrency": "In {{currency}}",
+      "settlementRate": "Kurs am Zahlungstag ({{currency}})",
+      "settlementHint": "Rechnungskurs: {{rate}}. Leer = Tageskurs. Die Differenz wird als Kursgewinn oder -verlust gebucht.",
+      "settlementHintNoRate": "Leer = Tageskurs. Die Differenz wird als Kursgewinn oder -verlust gebucht.",
+      "rateMissing": "Kein Wechselkurs von {{from}} nach {{to}} für {{date}}.",
+      "rateMissingHint": "Fügen Sie den Kurs unter Buchhaltung › Wechselkurse hinzu oder geben Sie einen ein."
+    },
+    "payments": {
+      "inProgress": "Diese Zahlung wird noch verarbeitet.",
+      "inProgressHint": "Warten Sie zwei Sekunden und drücken Sie erneut auf Zahlen — es wird nicht doppelt bezahlt.",
+      "reused": "Diese Zahlung wurde bereits mit anderen Angaben gesendet.",
+      "checkList": "Prüfen Sie die Zahlungsliste, bevor Sie es erneut versuchen",
+      "bounced": "Geplatzt: {{amount}}",
+      "bouncedTag": "Geplatzter Scheck",
+      "fxDiff": "Kursdifferenz {{amount}} (Kurs {{rate}})"
+    },
+    "scores": {
+      "title": "Monatliche Lieferantenbewertungen",
+      "description": "Die gespeicherte Bewertung jedes Lieferanten je Zeitraum, monatlich berechnet.",
+      "monthly": "Monatliche Bewertungen",
+      "live": "Bewertung für einen beliebigen Zeitraum",
+      "periodTo": "Zeitraum endet",
+      "period": "Zeitraum",
+      "final": "Bewertung",
+      "overridden": "Manuell geändert (berechnet: {{computed}})",
+      "empty": "Keine gespeicherten Bewertungen",
+      "emptyHint": "Bewertungen werden jeden Monat gespeichert, oder berechnen Sie sie jetzt neu.",
+      "recalculate": "Neu berechnen",
+      "recalculateTitle": "Lieferantenbewertungen neu berechnen",
+      "recalculateDescription": "Wählen Sie einen Zeitraum oder lassen Sie beide Daten leer für den letzten Monat.",
+      "recalculated": "Bewertungen neu berechnet.",
+      "override": "Bewertung von {{name}} ändern",
+      "overrideTitle": "Bewertung von {{name}} ändern",
+      "overrideDescription": "Berechnete Bewertung: {{computed}}. Ihre Bewertung ersetzt sie, bis sie entfernt wird.",
+      "overrideScore": "Bewertung",
+      "overrideScoreHint": "Von 0 bis 100.",
+      "badScore": "Geben Sie eine Bewertung von 0 bis 100 ein.",
+      "overrideSaved": "Bewertung geändert.",
+      "clearOverride": "Geänderte Bewertung von {{name}} entfernen",
+      "clearTitle": "Die geänderte Bewertung von {{name}} entfernen?",
+      "clearDescription": "Die berechnete Bewertung wird wieder verwendet.",
+      "clear": "Entfernen",
+      "cleared": "Geänderte Bewertung entfernt."
     }
   }
 }

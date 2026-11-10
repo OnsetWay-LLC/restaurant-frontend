@@ -649,6 +649,65 @@
         "group_one": "The kitchen hasn't confirmed an order change",
         "group_other": "The kitchen hasn't confirmed {{count}} order changes"
       }
+    },
+    "rtg": {
+      "low_rating": {
+        "title": "Low rating on order {{order_no}}",
+        "group_one": "A low guest rating",
+        "group_other": "{{count}} low guest ratings"
+      },
+      "low_item_rating": {
+        "title": "A dish got a low rating on order {{order_no}}",
+        "group_one": "A low dish rating",
+        "group_other": "{{count}} low dish ratings"
+      }
+    },
+    "qlt": {
+      "alert_critical": {
+        "title": "Critical quality alert",
+        "group_one": "Critical quality alert",
+        "group_other": "{{count}} critical quality alerts"
+      },
+      "alert_warning": {
+        "title": "Quality alert",
+        "group_one": "Quality alert",
+        "group_other": "{{count}} quality alerts"
+      },
+      "alert_info": {
+        "title": "Quality notice"
+      },
+      "approval_pending": {
+        "title": "A quality record needs your approval",
+        "group_one": "A quality record needs your approval",
+        "group_other": "{{count}} quality records need your approval"
+      },
+      "approval_result": {
+        "title": "Your quality request was decided"
+      }
+    },
+    "recipe": {
+      "approval_pending": {
+        "title": "A recipe version needs your approval",
+        "group_one": "A recipe version needs your approval",
+        "group_other": "{{count}} recipe versions need your approval"
+      },
+      "approved": {
+        "title": "Your recipe was approved"
+      },
+      "rejected": {
+        "title": "Your recipe was sent back"
+      },
+      "substitute_pending": {
+        "title": "A substitute ingredient needs your approval",
+        "group_one": "A substitute ingredient needs your approval",
+        "group_other": "{{count}} substitute ingredients need your approval"
+      },
+      "substitute_approved": {
+        "title": "Your substitute was approved"
+      },
+      "substitute_rejected": {
+        "title": "Your substitute was declined"
+      }
     }
   },
   "announcement": {

@@ -339,8 +339,39 @@
       "errors": {
         "phrase": "Saisissez {{phrase}} exactement.",
         "password": "Saisissez votre mot de passe."
-      }
-    }
+      },
+      "signInAgain": "Reconnectez-vous — l'application va se recharger."
+    },
+    "nightly": {
+      "title": "Sauvegarde automatique",
+      "enabled": "Effectuer une sauvegarde automatiquement",
+      "hint": "Aucune sauvegarde automatique n'a encore été exécutée.",
+      "last": "Dernière sauvegarde automatique : {{date}}",
+      "hour": "Heure (heure du serveur, 0–23)",
+      "hourError": "Saisissez une heure de 0 à 23.",
+      "retention": "Conserver les sauvegardes (jours)",
+      "retentionHint": "Les sauvegardes automatiques plus anciennes sont supprimées. Les sauvegardes manuelles et la dernière sauvegarde valide sont conservées.",
+      "retentionError": "Saisissez de 1 à 3650 jours.",
+      "interval": "Fréquence",
+      "every_one": "Toutes les heures",
+      "every_other": "Toutes les {{count}} heures",
+      "save": "Enregistrer"
+    },
+    "kinds": {
+      "manual": "Manuelle",
+      "scheduled": "Automatique",
+      "pre_restore": "Avant restauration"
+    },
+    "kindFilter": "Type de sauvegarde",
+    "allKinds": "Tous les types",
+    "fileMissing": "Fichier supprimé du serveur",
+    "download": "Télécharger",
+    "downloadWarning": "Ce fichier contient toutes les données des clients et du personnel. Conservez-le en lieu sûr.",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer la sauvegarde",
+    "deleteHint": "Sauvegarde du {{date}}.",
+    "deleteWarning": "Le fichier de sauvegarde sera supprimé du serveur et ne pourra plus être restauré.",
+    "deleted": "Sauvegarde supprimée."
   },
   "restoreRequests": {
     "title": "Approbations de restauration",

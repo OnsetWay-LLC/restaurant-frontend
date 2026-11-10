@@ -105,5 +105,403 @@
     "errors": {
       "url": "Introduzca una dirección web completa que empiece por https://"
     }
+  },
+  "centre": {
+    "title": "Centro de informes",
+    "description": "Todos los informes que puedes ejecutar, agrupados. Abre uno para definir sus filtros, verlo en pantalla o descargarlo.",
+    "search": "Buscar informes",
+    "group": "Grupo",
+    "allGroups": "Todos los grupos",
+    "empty": "Ningún informe coincide",
+    "close": "Cerrar",
+    "groups": {
+      "sales": "Ventas",
+      "inventory": "Inventario",
+      "hr": "Personal",
+      "finance": "Finanzas",
+      "accounting": "Contabilidad",
+      "purchasing": "Compras",
+      "crm": "Clientes",
+      "pos": "Punto de venta",
+      "delivery": "Entrega a domicilio",
+      "loyalty": "Fidelización",
+      "marketing": "Marketing",
+      "tax": "Impuestos",
+      "recipes": "Recetas",
+      "dashboard": "Panel"
+    },
+    "modules": {
+      "inventory": "Inventario",
+      "purchasing": "Compras",
+      "crm": "Clientes",
+      "pos": "Punto de venta",
+      "sales": "Ventas corporativas",
+      "hr": "Personal",
+      "accounting": "Contabilidad"
+    },
+    "params": {
+      "any": "Cualquiera",
+      "required": "Obligatorio",
+      "range": {
+        "order": "La fecha de inicio debe ser anterior a la fecha final.",
+        "tooLong": "Elige un período de 366 días o menos."
+      },
+      "date_from": "Desde",
+      "date_to": "Hasta",
+      "from": "Desde",
+      "to": "Hasta",
+      "as_of": "A la fecha",
+      "branch_id": "Sucursal",
+      "channel": "Canal",
+      "payment_method": "Método de pago",
+      "search": "Buscar",
+      "q": "Buscar",
+      "status": "Estado",
+      "hide_zero": "Ocultar saldos en cero",
+      "closing_mode": "Asientos de cierre",
+      "year": "Año",
+      "segment": "Segmento",
+      "blacklisted": "Clientes bloqueados",
+      "business_date": "Día laborable",
+      "employment_status": "Situación laboral",
+      "overdue": "Solo vencidos",
+      "due_from": "Vence desde",
+      "due_to": "Vence hasta",
+      "match_status": "Estado de conciliación",
+      "payment_status": "Estado de pago",
+      "collection_status": "Estado de cobro",
+      "entry_type": "Tipo de asiento"
+    },
+    "values": {
+      "true": "Sí",
+      "false": "No",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "archived": "Archivado",
+      "blacklisted": "Bloqueado"
+    },
+    "run": {
+      "show": "Mostrar",
+      "cancel": "Detener",
+      "fileOnly": "Este informe solo está disponible como archivo.",
+      "statuses": {
+        "queued": "Esperando para iniciar…",
+        "running": "Preparando el informe…",
+        "completed": "Listo",
+        "failed": "Fallido",
+        "cancelled": "Detenido"
+      }
+    },
+    "orientation": {
+      "portrait": "Vertical",
+      "landscape": "Horizontal"
+    },
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "docx": "Word",
+      "csv": "CSV",
+      "html": "Página de impresión"
+    },
+    "download": {
+      "action": "Descargar",
+      "format": "Tipo de archivo",
+      "orientation": "Orientación de página",
+      "done": "Archivo descargado.",
+      "htmlFallback": "El PDF no está disponible en el servidor en este momento, así que se descargó la página de impresión. Ábrela e imprímela como PDF.",
+      "truncated": "El archivo es parcial porque alcanzó el límite de filas. Acota los filtros y descarga de nuevo."
+    },
+    "table": {
+      "empty": "No hay nada que mostrar con estos filtros.",
+      "total": "Total",
+      "truncated": "Solo se muestra una parte de las filas. Descarga el archivo para verlas todas."
+    }
+  },
+  "financial": {
+    "title": "Informes financieros",
+    "description": "Balance de comprobación por nivel, comparación interanual, balance posterior al cierre e informes de impuestos, todos descargables en cada formato habilitado.",
+    "tabs": {
+      "levels": "Balance de comprobación por nivel",
+      "yoy": "Interanual",
+      "postClosing": "Balance posterior al cierre",
+      "salesTax": "Impuesto sobre ventas",
+      "declaration": "Resumen de la declaración"
+    },
+    "asOf": "A la fecha",
+    "depth": "Niveles de cuenta",
+    "level": "Hasta el nivel {{level}}",
+    "form": "Formulario de declaración",
+    "forms": {
+      "JO_GST": "Impuesto general sobre ventas",
+      "JO_SPECIAL": "Impuesto especial sobre ventas"
+    },
+    "hideZero": "Ocultar saldos en cero",
+    "pickPeriod": "Elige las fechas de inicio y fin para ver este informe.",
+    "account": "Cuenta",
+    "basis": "Basado en",
+    "bases": {
+      "period": "Movimiento del período",
+      "closing": "Saldo final"
+    },
+    "expand": "Mostrar subcuentas",
+    "notBalanced": "El balance de comprobación no está cuadrado",
+    "difference": "Diferencia: {{value}}",
+    "cols": {
+      "opening_debit": "Debe inicial",
+      "opening_credit": "Haber inicial",
+      "period_debit": "Debe del período",
+      "period_credit": "Haber del período",
+      "closing_debit": "Debe final",
+      "closing_credit": "Haber final",
+      "current": "Este año",
+      "prior": "Año pasado",
+      "change": "Variación",
+      "change_pct": "Variación %",
+      "debit": "Debe",
+      "credit": "Haber"
+    },
+    "net": {
+      "current": "Resultado neto de este año",
+      "prior": "Resultado neto del año pasado",
+      "change": "Variación",
+      "change_pct": "Variación %"
+    },
+    "warnings": {
+      "YEAR_NOT_CLOSED": "El ejercicio financiero aún no está cerrado",
+      "NO_CLOSE_RECORD": "Cuadrado, pero no hay un cierre de ejercicio aprobado"
+    },
+    "pnlRemaining": "Ingresos y gastos aún abiertos: {{value}}",
+    "reconciliation": {
+      "differences": "El libro de impuestos y las cuentas de impuestos no coinciden",
+      "accounts_not_mapped": "Las cuentas de impuestos aún no están vinculadas, por lo que no se puede ejecutar la conciliación"
+    },
+    "tax": {
+      "document_type": "Documento",
+      "document_number": "Número",
+      "document_date": "Fecha",
+      "party_name": "Cliente",
+      "treatment": "Tratamiento",
+      "tax_rate": "Tasa",
+      "taxable_base": "Base imponible",
+      "tax_amount": "Impuesto",
+      "net_amount": "Total"
+    },
+    "notOfficial": "Resumen interno: no es una declaración oficial",
+    "netPayable": "Impuesto neto a pagar"
+  },
+  "operations": {
+    "title": "Ventas",
+    "description": "Informes de cuentas por cobrar e informes de inventario: velos en pantalla o descárgalos.",
+    "tabs": {
+      "sales": "Cuentas por cobrar",
+      "inventory": "Inventario"
+    },
+    "report": "Informe",
+    "result": "Resultado",
+    "asOf": "A la fecha",
+    "days": "Días",
+    "search": "Buscar",
+    "status": "Estado",
+    "minDays": "Inactivo durante al menos (días)",
+    "minDaysOverdue": "Vencido desde hace al menos (días)",
+    "fillRequired": "Completa los filtros obligatorios para ver este informe.",
+    "batchStatuses": {
+      "blocked": "Bloqueado",
+      "expired": "Vencido"
+    },
+    "sales": {
+      "customer-balances": "Saldos de clientes",
+      "aging": "Antigüedad de cuentas por cobrar",
+      "open-invoices": "Facturas abiertas",
+      "receipt-vouchers": "Recibos de cobro",
+      "customer-cards": "Directorio de clientes",
+      "cheque-portfolio": "Cartera de cheques",
+      "dormant-customers": "Clientes inactivos"
+    },
+    "inventory": {
+      "stock-balances": "Saldos de existencias",
+      "movement-summary": "Resumen de movimientos de artículos",
+      "expiry": "Informe de caducidad",
+      "batches": "Lotes",
+      "dead-stock": "Existencias de baja rotación",
+      "shortages": "Faltantes de existencias",
+      "manual-adjustments": "Ajustes manuales",
+      "count-variances": "Diferencias de conteo de existencias"
+    }
+  },
+  "exports": {
+    "title": "Exportaciones a Excel y CSV",
+    "description": "Descarga cualquier lista principal en Excel o CSV con los filtros que elijas.",
+    "empty": "No tienes exportaciones disponibles",
+    "sheetHint": "Define los filtros y luego descarga.",
+    "requiredHint": "Completa primero los filtros obligatorios."
+  },
+  "data": {
+    "title": "Importar y exportar datos",
+    "description": "Descarga una plantilla, revisa tu archivo sin guardar y luego impórtalo. Solicita exportaciones de varias listas a la vez.",
+    "tabs": {
+      "entities": "Listas",
+      "imports": "Historial de importaciones",
+      "jobs": "Solicitudes de exportación"
+    },
+    "entity": "Lista",
+    "kind": "Tipo",
+    "kinds": {
+      "master": "Datos maestros",
+      "transaction": "Transacciones"
+    },
+    "importStatus": "Importar",
+    "importable": "Se puede importar",
+    "exportOnly": "Solo exportar",
+    "active": "Habilitado",
+    "actions": "Acciones",
+    "sensitive": "Sensible",
+    "template": "Descargar plantilla",
+    "when": "Cuándo",
+    "by": "Por",
+    "importsEmpty": "Aún no hay importaciones.",
+    "entities": {
+      "opening-stock": "Existencias iniciales",
+      "journal-opening-balances": "Asiento de saldos iniciales"
+    },
+    "import": {
+      "open": "Importar un archivo",
+      "title": "Importar {{entity}}",
+      "hint": "Revisa primero el archivo: no se guarda nada hasta que importes.",
+      "file": "Archivo Excel o CSV",
+      "fileHint": "Usa la plantilla; se lee la primera hoja.",
+      "remove": "Quitar archivo",
+      "onDuplicate": "Cuando una fila ya existe",
+      "modes": {
+        "insert_only": "Detener con un error",
+        "skip": "Omitirla",
+        "upsert": "Actualizarla"
+      },
+      "allOrNothing": "Todo o nada",
+      "allOrNothingHint": "Cualquier error cancela toda la importación.",
+      "validate": "Revisar archivo",
+      "commit": "Importar",
+      "clean": "El archivo no tiene errores. Ya puedes importarlo.",
+      "notAtomic": "Esta lista se importa fila por fila: las filas que el sistema rechaza se informan y el resto se guarda.",
+      "ignored": "Columnas ignoradas: {{columns}}",
+      "row": "Fila",
+      "column": "Columna",
+      "message": "Problema",
+      "done_one": "{{count}} fila importada.",
+      "done_other": "{{count}} filas importadas.",
+      "counts": {
+        "total_rows": "Filas",
+        "valid_rows": "Válidas",
+        "invalid_rows": "Con errores",
+        "failed": "Fallidas",
+        "inserted": "Importadas"
+      }
+    },
+    "jobs": {
+      "title": "Solicitudes de exportación",
+      "description": "Exportaciones de varias listas. Una exportación completa requiere un motivo, tu contraseña y la aprobación de otra persona; el archivo se descarga una vez, dentro de dos horas.",
+      "new": "Nueva exportación",
+      "newTitle": "Nueva exportación",
+      "newHint": "Elige las listas que exportar juntas.",
+      "entities": "Listas",
+      "pickOne": "Elige al menos una lista.",
+      "format": "Tipo de archivo",
+      "full": "Exportación completa",
+      "fullBadge": "Exportación completa",
+      "fullNotice": "Esta es una exportación completa",
+      "fullNoticeHint": "Requiere un motivo, tu contraseña y la aprobación de otra persona.",
+      "reason": "Motivo",
+      "reasonError": "Escribe al menos {{min}} caracteres.",
+      "password": "Tu contraseña",
+      "passwordError": "Introduce tu contraseña.",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña",
+      "create": "Crear exportación",
+      "requestApproval": "Solicitar aprobación",
+      "waiting": "Solicitud enviada. Está pendiente de aprobación.",
+      "ready": "La exportación está lista para descargar.",
+      "empty": "Aún no hay solicitudes de exportación.",
+      "download": "Descargar",
+      "downloaded": "Archivo descargado. No se puede volver a descargar.",
+      "approve": "Aprobar",
+      "approved": "Exportación aprobada.",
+      "reject": "Rechazar",
+      "rejectTitle": "Rechazar exportación",
+      "rejectHint": "El solicitante verá tu nota.",
+      "note": "Nota",
+      "rejected": "Exportación rechazada.",
+      "cancel": "Cancelar solicitud",
+      "cancelled": "Solicitud cancelada.",
+      "statuses": {
+        "pending_approval": "Pendiente de aprobación",
+        "ready": "Lista",
+        "rejected": "Rechazada",
+        "cancelled": "Cancelada",
+        "downloaded": "Descargada",
+        "expired": "Caducada",
+        "failed": "Fallida",
+        "other": "Desconocido"
+      }
+    }
+  },
+  "letterhead": {
+    "pageTitle": "Membrete y archivos",
+    "pageDescription": "El encabezado que lleva cada informe impreso, los tipos de archivo que se pueden descargar y el registro de impresión.",
+    "title": "Membrete",
+    "description": "Logotipo, nombre, dirección y pie impresos en los informes. El membrete de una sucursal prevalece sobre el del restaurante.",
+    "scope": "Membrete de",
+    "company": "Todo el restaurante",
+    "branchHint": "Los campos vacíos usan el membrete del restaurante.",
+    "fields": {
+      "org_name": "Nombre (inglés)",
+      "org_name_ar": "Nombre (árabe)",
+      "address": "Dirección (inglés)",
+      "address_ar": "Dirección (árabe)",
+      "phone": "Teléfono",
+      "email": "Correo electrónico",
+      "tax_number": "Número de identificación fiscal",
+      "footer_note": "Nota de pie",
+      "copyright_text": "Línea de derechos de autor",
+      "accent_color": "Color de acento",
+      "paper_size": "Tamaño de papel",
+      "show_printed_by": "Mostrar quién imprimió y cuándo"
+    },
+    "pickColor": "Elegir color",
+    "colorError": "Usa un color como #1F4E79.",
+    "uploadLogo": "Subir logotipo",
+    "replaceLogo": "Reemplazar logotipo",
+    "clearLogo": "Quitar logotipo",
+    "logoSaved": "Logotipo guardado.",
+    "logoCleared": "Logotipo eliminado.",
+    "logoErrors": {
+      "type": "Usa una imagen PNG, JPG o WebP.",
+      "size": "El logotipo debe pesar 1 MB o menos."
+    },
+    "saved": "Membrete guardado."
+  },
+  "output": {
+    "title": "Tipos de archivo",
+    "description": "Elige qué tipos de archivo se pueden descargar.",
+    "engine": "Motor de PDF:",
+    "engines": {
+      "playwright": "Motor del navegador",
+      "puppeteer": "Motor del navegador",
+      "chromium": "Motor del navegador",
+      "pure-js": "Motor integrado",
+      "html": "Solo página de impresión",
+      "none": "No disponible"
+    },
+    "htmlFallback": "Usar la página de impresión cuando el PDF no esté disponible",
+    "htmlFallbackHint": "Se entrega una página lista para imprimir que se puede guardar como PDF.",
+    "saved": "Configuración de archivos guardada."
+  },
+  "printLog": {
+    "title": "Registro de impresión",
+    "description": "Informes impresos o descargados con el membrete.",
+    "empty": "Aún no se ha impreso nada.",
+    "when": "Cuándo",
+    "report": "Informe",
+    "format": "Tipo de archivo",
+    "by": "Por"
   }
 }

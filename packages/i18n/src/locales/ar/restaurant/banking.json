@@ -547,7 +547,11 @@
     "statuses": {
       "pending": "معلّق",
       "cleared": "مصروف",
-      "cancelled": "ملغى"
+      "cancelled": "ملغى",
+      "deposited": "مودَع",
+      "bounced": "مرتجع",
+      "replaced": "مستبدَل",
+      "other": "أخرى"
     },
     "empty": "لا توجد شيكات صادرة بعد",
     "emptyHint": "أصدِر شيكًا لدفعة مورد تمت بشيك.",
@@ -555,7 +559,8 @@
       "due_date": "تغيير تاريخ الاستحقاق",
       "clear": "تسجيل الصرف",
       "cancel": "إلغاء الشيك",
-      "stop_payment": "إيقاف الصرف"
+      "stop_payment": "إيقاف الصرف",
+      "bounce": "تسجيل الارتجاع"
     },
     "done": {
       "clear": "سُجّل صرف الشيك.",
@@ -586,13 +591,66 @@
       "cancelled": "أُلغي",
       "stop_payment": "أُوقف الصرف",
       "stopped": "أُوقف الصرف",
-      "other": "تغيير"
+      "other": "تغيير",
+      "bounced": "ارتجاع",
+      "replaced": "استبدال"
     },
     "voidPaymentTitle": "ألغِ دفعة المورد",
     "voidPaymentHint": "لتعود الفاتورة غير مسدَّدة.",
     "voidPayment": "إلغاء دفعة المورد",
     "voidPaymentSheetHint": "تُلغى الدفعة في المشتريات وتعود فواتيرها غير مسدَّدة.",
     "paymentVoided": "أُلغيت دفعة المورد.",
-    "openPayments": "فتح دفعات الموردين"
+    "openPayments": "فتح دفعات الموردين",
+    "bounce": {
+      "hint": "أعاد البنك الشيك. يُعكس قيد الدفعة.",
+      "reason": "سبب الارتجاع",
+      "chooseReason": "اختر سبباً",
+      "reasonRequired": "اختر سبباً.",
+      "note": "ملاحظة",
+      "noteRequired": "اكتب ملاحظة عند اختيار «أخرى».",
+      "reasons": {
+        "insufficient_funds": "رصيد غير كافٍ",
+        "signature_mismatch": "عدم تطابق التوقيع",
+        "account_closed": "الحساب مغلق",
+        "stopped_by_drawer": "أوقفه الساحب",
+        "other": "أخرى"
+      },
+      "reopen": "إعادة فتح الفواتير المسددة",
+      "reopenHint": "تعود الفواتير غير مسددة ويمكن تسديدها بشيك بديل.",
+      "parkHint": "تبقى الفواتير مسددة، ويُحفظ المبلغ جانباً لتسويته يدوياً.",
+      "done": "سُجّل الارتجاع.",
+      "bannerTitle": "هذا الشيك مرتجع",
+      "reopenedList": "أُعيد فتح هذه الفواتير:",
+      "parked": "بقيت الفواتير مسددة؛ سوِّ المبلغ يدوياً.",
+      "replaceNext": "الخطوة التالية: إصدار شيك بديل للمورد."
+    }
+  },
+  "alerts": {
+    "title": "تنبيهات الشيكات",
+    "description": "تنبيهات استحقاق الشيكات الصادرة، مع ما حدث فعلاً لكل بريد.",
+    "run": "تشغيل الآن",
+    "ran_zero": "لم يُفحص أي تنبيه.",
+    "ran_one": "فُحص تنبيه واحد.",
+    "ran_two": "فُحص تنبيهان.",
+    "ran_few": "فُحصت {{count}} تنبيهات.",
+    "ran_many": "فُحص {{count}} تنبيهاً.",
+    "ran_other": "فُحص {{count}} تنبيه.",
+    "ranEmail": "رسائل في الطابور: {{queued}} · البريد غير مضبوط: {{notConfigured}} · بلا مستلمين: {{noRecipients}} · فشل: {{failed}}",
+    "empty": "لا توجد تنبيهات شيكات بعد",
+    "when": "الوقت",
+    "channels": "القنوات",
+    "email": "البريد",
+    "channel": {
+      "email": "البريد",
+      "in_app": "داخل التطبيق"
+    },
+    "emailStatus": {
+      "none": "بلا بريد",
+      "queued": "في الطابور",
+      "not_configured": "البريد غير مضبوط",
+      "no_recipients": "بلا مستلمين",
+      "failed": "فشل"
+    },
+    "delivery": "أُرسل {{sent}} · فشل {{failed}}"
   }
 }

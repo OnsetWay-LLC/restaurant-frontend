@@ -519,7 +519,11 @@
     "statuses": {
       "pending": "Pendiente",
       "cleared": "Cobrado",
-      "cancelled": "Cancelado"
+      "cancelled": "Cancelado",
+      "deposited": "Depositado",
+      "bounced": "Rechazado",
+      "replaced": "Reemplazado",
+      "other": "Otro"
     },
     "empty": "Aún no se han emitido cheques",
     "emptyHint": "Emita un cheque para un pago a proveedor hecho con cheque.",
@@ -527,7 +531,8 @@
       "due_date": "Cambiar fecha de vencimiento",
       "clear": "Marcar como cobrado",
       "cancel": "Cancelar cheque",
-      "stop_payment": "Detener pago"
+      "stop_payment": "Detener pago",
+      "bounce": "Registrar rechazo"
     },
     "done": {
       "clear": "Cheque cobrado.",
@@ -558,13 +563,62 @@
       "cancelled": "Cancelado",
       "stop_payment": "Pago detenido",
       "stopped": "Pago detenido",
-      "other": "Cambio"
+      "other": "Cambio",
+      "bounced": "Rechazado",
+      "replaced": "Reemplazado"
     },
     "voidPaymentTitle": "Anular el pago al proveedor",
     "voidPaymentHint": "Para que la factura vuelva a figurar como no pagada.",
     "voidPayment": "Anular pago al proveedor",
     "voidPaymentSheetHint": "El pago se anula en Compras y sus facturas vuelven a quedar sin pagar.",
     "paymentVoided": "Pago al proveedor anulado.",
-    "openPayments": "Abrir pagos a proveedores"
+    "openPayments": "Abrir pagos a proveedores",
+    "bounce": {
+      "hint": "El banco devolvió el cheque. Se revierte el asiento de pago.",
+      "reason": "Motivo del rechazo",
+      "chooseReason": "Elija un motivo",
+      "reasonRequired": "Elija un motivo.",
+      "note": "Nota",
+      "noteRequired": "Escriba una nota para «Otro».",
+      "reasons": {
+        "insufficient_funds": "Fondos insuficientes",
+        "signature_mismatch": "Firma no coincide",
+        "account_closed": "Cuenta cerrada",
+        "stopped_by_drawer": "Pago detenido por el librador",
+        "other": "Otro"
+      },
+      "reopen": "Reabrir las facturas pagadas",
+      "reopenHint": "Las facturas vuelven a quedar sin pagar y un cheque de reemplazo puede liquidarlas.",
+      "parkHint": "Las facturas siguen pagadas; el importe se aparta para liquidarlo manualmente.",
+      "done": "Rechazo registrado.",
+      "bannerTitle": "Este cheque fue rechazado",
+      "reopenedList": "Estas facturas están abiertas de nuevo:",
+      "parked": "Las facturas se mantuvieron como pagadas; liquide el importe manualmente.",
+      "replaceNext": "Siguiente paso: emita un cheque de reemplazo para el proveedor."
+    }
+  },
+  "alerts": {
+    "title": "Alertas de cheques",
+    "description": "Alertas de vencimiento de cheques emitidos, con lo que realmente pasó con cada correo.",
+    "run": "Ejecutar ahora",
+    "ran_one": "1 alerta revisada.",
+    "ran_other": "{{count}} alertas revisadas.",
+    "ranEmail": "Correos en cola: {{queued}} · correo no configurado: {{notConfigured}} · sin destinatarios: {{noRecipients}} · fallidos: {{failed}}",
+    "empty": "Aún no hay alertas de cheques",
+    "when": "Cuándo",
+    "channels": "Canales",
+    "email": "Correo",
+    "channel": {
+      "email": "Correo",
+      "in_app": "En la aplicación"
+    },
+    "emailStatus": {
+      "none": "Sin correo",
+      "queued": "En cola",
+      "not_configured": "Correo no configurado",
+      "no_recipients": "Sin destinatarios",
+      "failed": "Fallido"
+    },
+    "delivery": "Enviados {{sent}} · fallidos {{failed}}"
   }
 }

@@ -519,7 +519,11 @@
     "statuses": {
       "pending": "Pendente",
       "cleared": "Compensado",
-      "cancelled": "Cancelado"
+      "cancelled": "Cancelado",
+      "deposited": "Depositado",
+      "bounced": "Devolvido",
+      "replaced": "Substituído",
+      "other": "Outro"
     },
     "empty": "Ainda não há cheques emitidos",
     "emptyHint": "Emita um cheque para um pagamento a fornecedor feito em cheque.",
@@ -527,7 +531,8 @@
       "due_date": "Alterar data de vencimento",
       "clear": "Marcar como compensado",
       "cancel": "Cancelar cheque",
-      "stop_payment": "Sustar pagamento"
+      "stop_payment": "Sustar pagamento",
+      "bounce": "Registrar devolução"
     },
     "done": {
       "clear": "Cheque compensado.",
@@ -558,13 +563,62 @@
       "cancelled": "Cancelado",
       "stop_payment": "Pagamento sustado",
       "stopped": "Pagamento sustado",
-      "other": "Alteração"
+      "other": "Alteração",
+      "bounced": "Devolvido",
+      "replaced": "Substituído"
     },
     "voidPaymentTitle": "Anular o pagamento ao fornecedor",
     "voidPaymentHint": "Para que a fatura volte a aparecer como não paga.",
     "voidPayment": "Anular pagamento ao fornecedor",
     "voidPaymentSheetHint": "O pagamento é anulado em Compras e suas faturas voltam a ficar não pagas.",
     "paymentVoided": "Pagamento ao fornecedor anulado.",
-    "openPayments": "Abrir pagamentos a fornecedores"
+    "openPayments": "Abrir pagamentos a fornecedores",
+    "bounce": {
+      "hint": "O banco devolveu o cheque. O lançamento do pagamento é estornado.",
+      "reason": "Motivo da devolução",
+      "chooseReason": "Escolha um motivo",
+      "reasonRequired": "Escolha um motivo.",
+      "note": "Observação",
+      "noteRequired": "Escreva uma observação para “Outro”.",
+      "reasons": {
+        "insufficient_funds": "Fundos insuficientes",
+        "signature_mismatch": "Assinatura divergente",
+        "account_closed": "Conta encerrada",
+        "stopped_by_drawer": "Sustado pelo emitente",
+        "other": "Outro"
+      },
+      "reopen": "Reabrir as faturas pagas",
+      "reopenHint": "As faturas voltam a ficar em aberto e um cheque substituto pode quitá-las.",
+      "parkHint": "As faturas continuam pagas; o valor fica separado para ser quitado manualmente.",
+      "done": "Devolução registrada.",
+      "bannerTitle": "Este cheque foi devolvido",
+      "reopenedList": "Estas faturas estão em aberto novamente:",
+      "parked": "As faturas foram mantidas como pagas; quite o valor manualmente.",
+      "replaceNext": "Próximo passo: emitir um cheque substituto para o fornecedor."
+    }
+  },
+  "alerts": {
+    "title": "Alertas de cheques",
+    "description": "Alertas de vencimento dos cheques emitidos, com o que realmente aconteceu com cada e-mail.",
+    "run": "Executar agora",
+    "ran_one": "1 alerta verificado.",
+    "ran_other": "{{count}} alertas verificados.",
+    "ranEmail": "E-mails na fila: {{queued}} · e-mail não configurado: {{notConfigured}} · sem destinatários: {{noRecipients}} · com falha: {{failed}}",
+    "empty": "Nenhum alerta de cheque ainda",
+    "when": "Quando",
+    "channels": "Canais",
+    "email": "E-mail",
+    "channel": {
+      "email": "E-mail",
+      "in_app": "No aplicativo"
+    },
+    "emailStatus": {
+      "none": "Sem e-mail",
+      "queued": "Na fila",
+      "not_configured": "E-mail não configurado",
+      "no_recipients": "Sem destinatários",
+      "failed": "Falhou"
+    },
+    "delivery": "Enviados {{sent}} · com falha {{failed}}"
   }
 }

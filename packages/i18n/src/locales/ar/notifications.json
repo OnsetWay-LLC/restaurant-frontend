@@ -828,6 +828,93 @@
         "group_many": "لم يؤكد المطبخ {{count}} تغييراً على طلبات",
         "group_other": "لم يؤكد المطبخ {{count}} تغيير على طلبات"
       }
+    },
+    "rtg": {
+      "low_rating": {
+        "title": "تقييم منخفض للطلب {{order_no}}",
+        "group_zero": "لا تقييمات منخفضة",
+        "group_one": "تقييم منخفض من ضيف",
+        "group_two": "تقييمان منخفضان",
+        "group_few": "{{count}} تقييمات منخفضة",
+        "group_many": "{{count}} تقييمًا منخفضًا",
+        "group_other": "{{count}} تقييم منخفض"
+      },
+      "low_item_rating": {
+        "title": "طبق حصل على تقييم منخفض في الطلب {{order_no}}",
+        "group_zero": "لا تقييمات أطباق منخفضة",
+        "group_one": "تقييم طبق منخفض",
+        "group_two": "تقييما طبقين منخفضان",
+        "group_few": "{{count}} تقييمات أطباق منخفضة",
+        "group_many": "{{count}} تقييمًا منخفضًا للأطباق",
+        "group_other": "{{count}} تقييم منخفض للأطباق"
+      }
+    },
+    "qlt": {
+      "alert_critical": {
+        "title": "تنبيه جودة حرج",
+        "group_zero": "{{count}} تنبيهات جودة حرجة",
+        "group_one": "تنبيه جودة حرج",
+        "group_two": "{{count}} تنبيهات جودة حرجة",
+        "group_few": "{{count}} تنبيهات جودة حرجة",
+        "group_many": "{{count}} تنبيهات جودة حرجة",
+        "group_other": "{{count}} تنبيهات جودة حرجة"
+      },
+      "alert_warning": {
+        "title": "تنبيه جودة",
+        "group_zero": "{{count}} تنبيهات جودة",
+        "group_one": "تنبيه جودة",
+        "group_two": "{{count}} تنبيهات جودة",
+        "group_few": "{{count}} تنبيهات جودة",
+        "group_many": "{{count}} تنبيهات جودة",
+        "group_other": "{{count}} تنبيهات جودة"
+      },
+      "alert_info": {
+        "title": "ملاحظة جودة"
+      },
+      "approval_pending": {
+        "title": "سجل جودة بانتظار موافقتك",
+        "group_zero": "{{count}} سجلات جودة بانتظار موافقتك",
+        "group_one": "سجل جودة بانتظار موافقتك",
+        "group_two": "{{count}} سجلات جودة بانتظار موافقتك",
+        "group_few": "{{count}} سجلات جودة بانتظار موافقتك",
+        "group_many": "{{count}} سجلات جودة بانتظار موافقتك",
+        "group_other": "{{count}} سجلات جودة بانتظار موافقتك"
+      },
+      "approval_result": {
+        "title": "تم البتّ في طلب الجودة الخاص بك"
+      }
+    },
+    "recipe": {
+      "approval_pending": {
+        "title": "نسخة وصفة بانتظار موافقتك",
+        "group_zero": "{{count}} نسخ وصفات بانتظار موافقتك",
+        "group_one": "نسخة وصفة بانتظار موافقتك",
+        "group_two": "{{count}} نسخ وصفات بانتظار موافقتك",
+        "group_few": "{{count}} نسخ وصفات بانتظار موافقتك",
+        "group_many": "{{count}} نسخ وصفات بانتظار موافقتك",
+        "group_other": "{{count}} نسخ وصفات بانتظار موافقتك"
+      },
+      "approved": {
+        "title": "تمت الموافقة على وصفتك"
+      },
+      "rejected": {
+        "title": "أُعيدت وصفتك للتعديل"
+      },
+      "substitute_pending": {
+        "title": "مكوّن بديل بانتظار موافقتك",
+        "group_zero": "{{count}} مكونات بديلة بانتظار موافقتك",
+        "group_one": "مكوّن بديل بانتظار موافقتك",
+        "group_two": "{{count}} مكونات بديلة بانتظار موافقتك",
+        "group_few": "{{count}} مكونات بديلة بانتظار موافقتك",
+        "group_many": "{{count}} مكونات بديلة بانتظار موافقتك",
+        "group_other": "{{count}} مكونات بديلة بانتظار موافقتك"
+      },
+      "substitute_approved": {
+        "title": "تمت الموافقة على البديل"
+      },
+      "substitute_rejected": {
+        "title": "رُفض البديل"
+      }
     }
   },
   "announcement": {

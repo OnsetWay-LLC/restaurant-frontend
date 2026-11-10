@@ -498,7 +498,8 @@
       "sent": "E-mail enviado",
       "failed": "Falha no e-mail",
       "viewed": "Aberto",
-      "responded": "Respondido"
+      "responded": "Respondido",
+      "no_response": "Sem resposta"
     },
     "comparison": "Comparar e adjudicar",
     "recommended": "Recomendado",
@@ -867,7 +868,8 @@
     },
     "methods": {
       "value": "Valor",
-      "qty": "Quantidade"
+      "qty": "Quantidade",
+      "weight": "Peso"
     }
   },
   "statements": {
@@ -992,6 +994,149 @@
       "tax_rate": "Alíquota",
       "net_amount": "Antes dos impostos",
       "tax_amount": "Imposto"
+    }
+  },
+  "gaps": {
+    "items": {
+      "formDescription": "Um item e unidade podem ter vários períodos de preço, desde que as datas não se sobreponham.",
+      "overlap": "Estas datas se sobrepõem a outro preço acordado para este item e unidade ({{from}} – {{to}}).",
+      "open": "aberto"
+    },
+    "orders": {
+      "expiredTitle": "O preço acordado terminou",
+      "expiredLine": "{{name}}: {{price}}, terminou em {{date}}",
+      "confirmExpiredTitle": "Usar o preço acordado expirado?",
+      "confirmExpiredDescription": "O preço acordado do fornecedor {{price}} terminou em {{date}}. Use-o mesmo assim, ou cancele e digite o preço na linha.",
+      "useExpired": "Usar o preço antigo",
+      "agreedPrice": "Preço acordado",
+      "priceDiff": "Diferença",
+      "source": {
+        "agreed": "Preço acordado",
+        "agreed_expired": "Preço acordado expirado",
+        "manual": "Preço digitado"
+      },
+      "belowMoqTitle": "Abaixo do pedido mínimo do fornecedor",
+      "belowMoqDescription": "Algumas quantidades estão abaixo do mínimo que este fornecedor aceita. Enviar o pedido para aprovação mesmo assim?",
+      "submitAnyway": "Enviar mesmo assim"
+    },
+    "suggestions": {
+      "title": "Sugestões de devolução",
+      "description": "Quantidades rejeitadas no recebimento, a acertar com o fornecedor.",
+      "empty": "Nenhuma sugestão de devolução",
+      "emptyHint": "Uma sugestão é aberta quando um recebimento com quantidades rejeitadas é lançado.",
+      "receipt": "Recebimento",
+      "created": "Aberta em",
+      "qty": "Quantidade rejeitada",
+      "decidedAt": "Decidida em",
+      "note": "Observação",
+      "notReturn": "Isto não é um documento de devolução: a quantidade rejeitada nunca entrou no estoque, então nenhum lançamento de estoque ou contábil é movimentado.",
+      "otherReason": "Outro",
+      "confirm": "Confirmar",
+      "dismiss": "Descartar",
+      "confirmed": "Sugestão confirmada.",
+      "dismissed": "Sugestão descartada.",
+      "confirmTitle": "Confirmar a devolução de {{number}}?",
+      "confirmDescription": "Registra que as quantidades rejeitadas voltam ao fornecedor.",
+      "dismissTitle": "Descartar a sugestão de {{number}}?",
+      "dismissDescription": "Nada volta ao fornecedor por este recebimento.",
+      "status": {
+        "draft": "Aguardando decisão",
+        "confirmed": "Confirmada",
+        "dismissed": "Descartada"
+      }
+    },
+    "expiring": {
+      "title": "Acordos que terminam em breve",
+      "description": "Preços acordados com fornecedores que terminam nos dias escolhidos.",
+      "search": "Buscar por fornecedor ou item",
+      "window": "Terminando em",
+      "within_one": "Em {{count}} dia",
+      "within_other": "Em {{count}} dias",
+      "left": "Tempo restante",
+      "daysLeft_one": "falta {{count}} dia",
+      "daysLeft_other": "faltam {{count}} dias",
+      "empty": "Nenhum acordo terminando em breve",
+      "emptyHint": "Tente um prazo maior."
+    },
+    "weights": {
+      "title": "Pesos dos itens",
+      "description": "Peso por unidade base, usado para ratear custos de importação por peso.",
+      "search": "Buscar por item",
+      "add": "Adicionar peso",
+      "edit": "Editar peso de {{name}}",
+      "remove": "Remover peso de {{name}}",
+      "removeTitle": "Remover o peso de {{name}}?",
+      "removeDescription": "Os custos rateados por peso vão precisar dele novamente.",
+      "removed": "Peso de {{name}} removido.",
+      "saved": "Peso de {{name}} salvo.",
+      "formDescription": "Quilogramas para uma unidade base do item.",
+      "weight": "Peso (kg por unidade base)",
+      "weightHint": "Acima de 0, até 6 casas decimais.",
+      "invalid": "Informe um peso acima de 0 com até 6 casas decimais.",
+      "perUnit": "{{weight}} kg",
+      "unnamed": "Item",
+      "empty": "Nenhum peso de item",
+      "emptyHint": "Adicione os pesos dos itens cujos custos você rateia por peso.",
+      "methodHint": "Todos os itens dos recebimentos escolhidos precisam de peso.",
+      "missing_one": "{{count}} item não tem peso, então o custo não pode ser rateado por peso.",
+      "missing_other": "{{count}} itens não têm peso, então o custo não pode ser rateado por peso.",
+      "open": "Definir pesos dos itens"
+    },
+    "fx": {
+      "currency": "Moeda da fatura",
+      "currencyHint": "Deixe vazio para a moeda da filial. Três letras, por exemplo USD.",
+      "rate": "Taxa de câmbio",
+      "rateHint": "1 {{currency}} = quanto na moeda da filial. Vazio = taxa do dia.",
+      "rateNeedsCurrency": "Escolha primeiro uma moeda.",
+      "badCurrency": "Informe um código de moeda de três letras.",
+      "badRate": "Informe uma taxa acima de 0 com até 8 casas decimais.",
+      "invoiceIn": "Em {{currency}} a {{rate}} (taxa de {{date}})",
+      "amountsInBook": "Os valores abaixo estão na moeda da filial.",
+      "originalDeclared": "Total declarado na fatura: {{amount}} {{currency}}.",
+      "stale": "A taxa usada é antiga; verifique-a antes de lançar.",
+      "inCurrency": "Em {{currency}}",
+      "settlementRate": "Taxa no dia do pagamento ({{currency}})",
+      "settlementHint": "Taxa da fatura: {{rate}}. Vazio = taxa do dia. A diferença é lançada como ganho ou perda cambial.",
+      "settlementHintNoRate": "Vazio = taxa do dia. A diferença é lançada como ganho ou perda cambial.",
+      "rateMissing": "Não há taxa de câmbio de {{from}} para {{to}} em {{date}}.",
+      "rateMissingHint": "Adicione a taxa em Contabilidade › Taxas de câmbio, ou digite uma."
+    },
+    "payments": {
+      "inProgress": "Este pagamento ainda está sendo processado.",
+      "inProgressHint": "Aguarde dois segundos e pressione Pagar novamente — ele não será pago duas vezes.",
+      "reused": "Este pagamento já foi enviado com outros dados.",
+      "checkList": "Verifique a lista de pagamentos antes de tentar novamente",
+      "bounced": "Devolvido: {{amount}}",
+      "bouncedTag": "Cheque devolvido",
+      "fxDiff": "Diferença cambial {{amount}} (taxa {{rate}})"
+    },
+    "scores": {
+      "title": "Pontuações mensais dos fornecedores",
+      "description": "A pontuação guardada de cada fornecedor por período, calculada mensalmente.",
+      "monthly": "Pontuações mensais",
+      "live": "Pontuação de qualquer período",
+      "periodTo": "Período terminando em",
+      "period": "Período",
+      "final": "Pontuação",
+      "overridden": "Alterada manualmente (calculada: {{computed}})",
+      "empty": "Nenhuma pontuação guardada",
+      "emptyHint": "As pontuações são guardadas todo mês, ou recalcule-as agora.",
+      "recalculate": "Recalcular",
+      "recalculateTitle": "Recalcular pontuações dos fornecedores",
+      "recalculateDescription": "Escolha um período ou deixe as duas datas vazias para o mês passado.",
+      "recalculated": "Pontuações recalculadas.",
+      "override": "Alterar a pontuação de {{name}}",
+      "overrideTitle": "Alterar a pontuação de {{name}}",
+      "overrideDescription": "Pontuação calculada: {{computed}}. Sua pontuação a substitui até ser removida.",
+      "overrideScore": "Pontuação",
+      "overrideScoreHint": "De 0 a 100.",
+      "badScore": "Informe uma pontuação de 0 a 100.",
+      "overrideSaved": "Pontuação alterada.",
+      "clearOverride": "Remover a pontuação alterada de {{name}}",
+      "clearTitle": "Remover a pontuação alterada de {{name}}?",
+      "clearDescription": "A pontuação calculada volta a ser usada.",
+      "clear": "Remover",
+      "cleared": "Pontuação alterada removida."
     }
   }
 }

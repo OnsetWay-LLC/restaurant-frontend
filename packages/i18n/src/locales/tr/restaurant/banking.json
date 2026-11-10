@@ -519,7 +519,11 @@
     "statuses": {
       "pending": "Beklemede",
       "cleared": "Tahsil edildi",
-      "cancelled": "İptal edildi"
+      "cancelled": "İptal edildi",
+      "deposited": "Bankaya yatırıldı",
+      "bounced": "Karşılıksız",
+      "replaced": "Yenisiyle değiştirildi",
+      "other": "Diğer"
     },
     "empty": "Henüz çek düzenlenmedi",
     "emptyHint": "Çekle yapılan bir tedarikçi ödemesi için çek düzenleyin.",
@@ -527,7 +531,8 @@
       "due_date": "Vade tarihini değiştir",
       "clear": "Tahsil edildi olarak işaretle",
       "cancel": "Çeki iptal et",
-      "stop_payment": "Ödemeyi durdur"
+      "stop_payment": "Ödemeyi durdur",
+      "bounce": "Karşılıksız kaydı yap"
     },
     "done": {
       "clear": "Çek tahsil edildi.",
@@ -558,13 +563,62 @@
       "cancelled": "İptal edildi",
       "stop_payment": "Ödeme durduruldu",
       "stopped": "Ödeme durduruldu",
-      "other": "Değişiklik"
+      "other": "Değişiklik",
+      "bounced": "Karşılıksız",
+      "replaced": "Yenisiyle değiştirildi"
     },
     "voidPaymentTitle": "Tedarikçi ödemesini iptal et",
     "voidPaymentHint": "Faturanın yeniden ödenmemiş görünmesi için.",
     "voidPayment": "Tedarikçi ödemesini iptal et",
     "voidPaymentSheetHint": "Ödeme Satın Alma'da iptal edilir ve faturaları yeniden ödenmemiş olur.",
     "paymentVoided": "Tedarikçi ödemesi iptal edildi.",
-    "openPayments": "Tedarikçi ödemelerini aç"
+    "openPayments": "Tedarikçi ödemelerini aç",
+    "bounce": {
+      "hint": "Banka çeki iade etti. Ödeme kaydı ters çevrilir.",
+      "reason": "Karşılıksız nedeni",
+      "chooseReason": "Neden seçin",
+      "reasonRequired": "Bir neden seçin.",
+      "note": "Not",
+      "noteRequired": "“Diğer” için bir not yazın.",
+      "reasons": {
+        "insufficient_funds": "Yetersiz bakiye",
+        "signature_mismatch": "İmza uyuşmazlığı",
+        "account_closed": "Hesap kapatılmış",
+        "stopped_by_drawer": "Keşideci tarafından durduruldu",
+        "other": "Diğer"
+      },
+      "reopen": "Ödenen faturaları yeniden aç",
+      "reopenHint": "Faturalar yeniden ödenmemiş olur ve yerine verilen çek bunları kapatabilir.",
+      "parkHint": "Faturalar ödenmiş kalır; tutar elle kapatılmak üzere ayrı tutulur.",
+      "done": "Karşılıksız kaydı yapıldı.",
+      "bannerTitle": "Bu çek karşılıksız çıktı",
+      "reopenedList": "Bu faturalar yeniden açıldı:",
+      "parked": "Faturalar ödenmiş olarak bırakıldı; tutarı elle kapatın.",
+      "replaceNext": "Sonraki adım: tedarikçi için yerine yeni bir çek düzenleyin."
+    }
+  },
+  "alerts": {
+    "title": "Çek uyarıları",
+    "description": "Düzenlenen çeklerin vade uyarıları ve her e-postaya gerçekte ne olduğu.",
+    "run": "Şimdi çalıştır",
+    "ran_one": "1 uyarı kontrol edildi.",
+    "ran_other": "{{count}} uyarı kontrol edildi.",
+    "ranEmail": "Sıraya alınan e-postalar: {{queued}} · e-posta ayarlı değil: {{notConfigured}} · alıcı yok: {{noRecipients}} · başarısız: {{failed}}",
+    "empty": "Henüz çek uyarısı yok",
+    "when": "Zaman",
+    "channels": "Kanallar",
+    "email": "E-posta",
+    "channel": {
+      "email": "E-posta",
+      "in_app": "Uygulama içi"
+    },
+    "emailStatus": {
+      "none": "E-posta yok",
+      "queued": "Sırada",
+      "not_configured": "E-posta ayarlı değil",
+      "no_recipients": "Alıcı yok",
+      "failed": "Başarısız"
+    },
+    "delivery": "Gönderilen {{sent}} · başarısız {{failed}}"
   }
 }

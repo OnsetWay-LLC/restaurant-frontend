@@ -128,5 +128,216 @@
       "high": "élevée",
       "critical": "critique"
     }
+  },
+  "kds": {
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "target": "Objectif",
+    "reason": "Motif",
+    "note": "Note",
+    "printer": "Imprimante",
+    "stationPrinter": "L'imprimante du poste",
+    "reprinted": "Renvoyé à l'imprimante",
+    "priorityHint": "Les tickets urgents passent en haut de tous les écrans.",
+    "noOtherStation": "Il n'y a pas d'autre poste dans ce site.",
+    "noCourses": "Cette commande n'a pas de services.",
+    "noEvents": "Il ne s'est encore rien passé sur ce ticket.",
+    "fire": "Lancer maintenant",
+    "hold": "Retenir",
+    "fired": "Le service a été envoyé en cuisine",
+    "firedEarly": "Le service a été envoyé avant la fin du précédent",
+    "voidHint": "Le plat est en cuisson. Un responsable confirme l'annulation.",
+    "posActionRequired": "Annulé. La caisse doit mettre l'addition à jour.",
+    "rushOn": "Coup de feu à {{stations}}",
+    "rushHint": "Trop de tickets à la fois : l'écran n'affiche que l'essentiel.",
+    "heldItems_one": "{{count}} plat attend le service suivant",
+    "heldItems_other": "{{count}} plats attendent le service suivant",
+    "recalled_one": "Rappelé une fois",
+    "recalled_other": "Rappelé {{count}} fois",
+    "priority": {
+      "0": "Normal",
+      "1": "Haute",
+      "2": "Urgent"
+    },
+    "views": {
+      "overview": "Postes",
+      "printing": "Impression",
+      "settings": "Réglages"
+    },
+    "actions": {
+      "priority": "Priorité",
+      "courses": "Services",
+      "move": "Passer à un autre poste",
+      "reprint": "Imprimer à nouveau",
+      "history": "Historique du ticket",
+      "more": "Plus pour {{name}}"
+    },
+    "itemStatus": {
+      "queued": "En attente",
+      "cooking": "En cuisson",
+      "ready": "Prêt",
+      "bumped": "Servi",
+      "void_requested": "Annulation demandée",
+      "voided": "Annulé"
+    },
+    "itemActions": {
+      "start": "Démarrer",
+      "ready": "Prêt",
+      "bump": "Terminé",
+      "recall": "Rappeler",
+      "void-request": "Demander l'annulation",
+      "void-confirm": "Confirmer l'annulation",
+      "void-reject": "Garder"
+    },
+    "sheets": {
+      "priority": "Priorité de la commande {{number}}",
+      "move": "Déplacer la commande {{number}}",
+      "reprint": "Réimprimer la commande {{number}}",
+      "courses": "Services de la commande {{number}}",
+      "history": "Historique de la commande {{number}}",
+      "void": "Annuler {{name}}",
+      "item-more": "Signaler un problème sur {{name}}"
+    },
+    "courseStatus": {
+      "held": "Retenu",
+      "fired": "Envoyé",
+      "in_progress": "En cuisson",
+      "completed": "Terminé",
+      "bumped": "Terminé"
+    },
+    "events": {
+      "start": "Démarré",
+      "ready": "Prêt",
+      "bump": "Terminé",
+      "recall": "Rappelé",
+      "void_request": "Annulation demandée",
+      "void_confirm": "Annulation confirmée",
+      "void_reject": "Annulation refusée",
+      "priority": "Priorité modifiée",
+      "move": "Passé à un autre poste",
+      "reprint": "Réimprimé",
+      "other": "Mis à jour"
+    },
+    "report86": {
+      "tab": "Épuisé",
+      "hint": "Le plat n'est plus vendu tant qu'il n'est pas de retour.",
+      "submit": "Signaler épuisé",
+      "done": "Signalé comme épuisé",
+      "already": "Déjà signalé comme épuisé",
+      "reasons": {
+        "out_of_stock": "Rupture de stock",
+        "ingredient_missing": "Un ingrédient manque",
+        "equipment_failure": "Panne de matériel",
+        "quality_issue": "Problème de qualité",
+        "other": "Autre"
+      }
+    },
+    "waste": {
+      "tab": "Perte",
+      "hint": "Notez la nourriture jetée. Le contrôle qualité la vérifie.",
+      "submit": "Noter la perte",
+      "done": "Perte notée pour vérification",
+      "qty": "Quantité",
+      "qtyHint": "Laissez vide pour tout le plat.",
+      "qtyBad": "Saisissez une quantité supérieure à zéro et pas plus que le plat.",
+      "reasons": {
+        "spoiled": "Avarié",
+        "burnt": "Brûlé",
+        "dropped": "Tombé",
+        "wrong_prep": "Mal préparé",
+        "customer_return": "Renvoyé par le client",
+        "other": "Autre"
+      }
+    },
+    "overview": {
+      "title": "Charge des postes",
+      "empty": "Aucun poste dans ce site pour l'instant",
+      "rush": "Coup de feu",
+      "load": "Charge",
+      "rushOn": "Démarrer le coup de feu",
+      "rushOff": "Terminer le coup de feu",
+      "suggestions": "Suggestions pour répartir le travail",
+      "active_one": "{{count}} ticket",
+      "active_other": "{{count}} tickets",
+      "overdue_one": "{{count}} en retard",
+      "overdue_other": "{{count}} en retard",
+      "suggestMove_one": "Passer {{count}} ticket de {{from}} à {{to}}",
+      "suggestMove_other": "Passer {{count}} tickets de {{from}} à {{to}}"
+    },
+    "printing": {
+      "noAccess": "Vous n'avez pas accès à l'impression cuisine.",
+      "jobs": "Travaux d'impression",
+      "job": "Travail d'impression",
+      "noJobs": "Aucun travail d'impression",
+      "process": "Imprimer maintenant les travaux en attente",
+      "processed": "Travaux en attente envoyés aux imprimantes",
+      "reprint": "Réimprimer",
+      "attempts_one": "{{count}} essai",
+      "attempts_other": "{{count}} essais",
+      "status": {
+        "all": "Tous",
+        "queued": "En attente",
+        "printed": "Imprimé",
+        "failed": "Échoué",
+        "rerouted": "Envoyé en secours"
+      },
+      "printers": "Imprimantes cuisine",
+      "add": "Ajouter une imprimante",
+      "edit": "Modifier {{name}}",
+      "noPrinters": "Pas encore d'imprimante cuisine",
+      "noPrintersHint": "Sans imprimante, les tickets s'affichent seulement à l'écran.",
+      "mock": "Imprimante de test (écrit seulement dans le journal)",
+      "network": "Imprimante réseau",
+      "inactive": "Éteinte",
+      "test": "Tester",
+      "tested": "Page de test envoyée",
+      "name": "Nom",
+      "nameBad": "Saisissez au moins 2 caractères.",
+      "address": "Adresse",
+      "addressHint": "L'adresse réseau de l'imprimante, si elle en a une.",
+      "active": "Utilisée"
+    },
+    "settings": {
+      "readOnly": "Vous pouvez voir ces réglages mais pas les modifier.",
+      "branch": "Valeurs par défaut du site",
+      "stations": "Postes",
+      "noStations": "Aucun poste dans ce site pour l'instant",
+      "editStation": "Réglages de {{name}}",
+      "stationHint": "Laissez un champ vide pour utiliser la valeur du site.",
+      "default": "Par défaut",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "printer": "Imprimante",
+      "fallbackPrinter": "Imprimante de secours",
+      "fallbackHint": "Utilisée après 3 essais ratés sur l'imprimante principale.",
+      "samePrinter": "Choisissez une autre imprimante de secours.",
+      "noPrinter": "Aucune",
+      "fields": {
+        "target": "Temps cible",
+        "default_target_prep_seconds": "Temps cible (minutes)",
+        "warn_pct": "Orange à (% de l'objectif)",
+        "critical_pct": "Rouge à (% de l'objectif)",
+        "rush_threshold": "Coup de feu à partir de (tickets ouverts)",
+        "rush_exit_pct": "Fin du coup de feu sous (% du seuil de coup de feu)",
+        "recall_window_seconds": "Rappel autorisé pendant (secondes)",
+        "auto_fire_delay_seconds": "Service suivant après (secondes)",
+        "course_auto_hold": "Retenir les services suivants"
+      },
+      "hints": {
+        "default_target_prep_seconds": "Le temps que doit prendre un ticket.",
+        "warn_pct": "Le minuteur passe à l'orange.",
+        "critical_pct": "Le minuteur passe au rouge.",
+        "rush_threshold": "Un poste passe en coup de feu à ce nombre de tickets.",
+        "rush_exit_pct": "Le coup de feu se termine sous cette part de tickets.",
+        "recall_window_seconds": "Passé ce délai, seul le chef peut rappeler un plat.",
+        "auto_fire_delay_seconds": "Attente après la fin du service précédent.",
+        "course_auto_hold": "Seul le premier service part tout de suite ; les autres attendent."
+      },
+      "problems": {
+        "range": "Saisissez un nombre entier dans la plage autorisée.",
+        "order": "Le rouge doit être supérieur à l'orange."
+      }
+    }
   }
 }

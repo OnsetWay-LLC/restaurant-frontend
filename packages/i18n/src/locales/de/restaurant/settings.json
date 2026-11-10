@@ -1,0 +1,160 @@
+{
+  "glue": {
+    "title": "Modulverknüpfungen",
+    "description": "Wie Module zusammenarbeiten: zentrale Nummerierung, Buchungsregeln, Kostenstellen, Plattformbewertungen, unbezahlte Onlinebestellungen, Tischreservierungen und gesperrte Kunden.",
+    "saved": "Einstellungen gespeichert.",
+    "apply": "Anwenden",
+    "readOnly": "Sie können diese Einstellungen ansehen, aber nicht ändern.",
+    "sections": {
+      "switches": "Verknüpfungen",
+      "switchesHint": "Schalten Sie jede Verknüpfung ein oder aus.",
+      "orders": "Bestellungen und Kunden",
+      "ordersHint": "Unbezahlte Onlinebestellungen, reservierte Tische an der Kasse und gesperrte Kunden.",
+      "status": "Zustand",
+      "statusHint": "Dinge, die Aufmerksamkeit brauchen könnten.",
+      "costCenters": "Standard-Kostenstelle pro Filiale",
+      "costCentersHint": "Buchungen einer Filiale erhalten diese Kostenstelle, wenn keine gewählt wurde."
+    },
+    "switches": {
+      "numbering_central": {
+        "label": "Zentrale Belegnummerierung",
+        "hint": "Verkauf, Lager, Umlagerungen und Einkauf beziehen ihre Nummern aus den Nummerierungseinstellungen. Die Nummernformate können sich ändern."
+      },
+      "journal_numbering_central": {
+        "label": "Zentrale Buchungsnummerierung",
+        "hint": "Buchungssätze werden mit dem Jahr nummeriert, z. B. JE-2026-000346."
+      },
+      "posting_rules_enabled": {
+        "label": "Buchungsregeln verwenden",
+        "hint": "Zuerst die aktiven Buchungsregeln versuchen; wenn keine passt, werden die Standardbuchungen erstellt."
+      },
+      "auto_cost_center_tagging": {
+        "label": "Kostenstellen automatisch zuordnen",
+        "hint": "Buchungen erhalten die Kostenstelle ihrer Quelle."
+      },
+      "branch_cost_center_fallback": {
+        "label": "Auf Kostenstelle der Filiale zurückgreifen",
+        "hint": "Hat eine Buchung keine Kostenstelle, wird die Standardkostenstelle der Filiale verwendet."
+      },
+      "cost_center_sync": {
+        "label": "Kostenstellen synchron halten",
+        "hint": "Eine in der Organisation angelegte Kostenstelle erscheint in der Buchhaltung und umgekehrt."
+      },
+      "rating_sink_enabled": {
+        "label": "Bewertungen von Lieferplattformen übernehmen",
+        "hint": "Bewertungen von Lieferplattformen werden alle 5 Minuten zu den Bewertungen hinzugefügt."
+      },
+      "drc_unpaid_auto_cancel": {
+        "label": "Unbezahlte Onlinebestellungen stornieren",
+        "hint": "Onlinebestellungen, die nach Ablauf der Frist noch unbezahlt sind, werden storniert."
+      }
+    },
+    "timeout": "Zahlungsfrist (Minuten)",
+    "timeoutHint": "Von {{min}} bis {{max}} Minuten.",
+    "timeoutError": "Geben Sie eine ganze Zahl von {{min}} bis {{max}} ein.",
+    "holdMode": "Reservierter Tisch an der Kasse",
+    "holdModeHint": "Was passiert, wenn ein Kassierer eine Bestellung an einem bald gebuchten Tisch öffnet.",
+    "holdModes": {
+      "off": "Nichts tun",
+      "warn": "Nur warnen",
+      "confirm": "Bestätigung verlangen",
+      "block": "Nicht erlauben"
+    },
+    "holdMinutes": "Reservierungssperre (Minuten vorher)",
+    "holdMinutesHint": "Von {{min}} bis {{max}} Minuten.",
+    "holdMinutesError": "Geben Sie eine ganze Zahl von {{min}} bis {{max}} ein.",
+    "blacklistMode": "Gesperrte Kunden an der Kasse",
+    "blacklistModeHint": "Einen gesperrten Kunden zuordnen oder ihn auf Rechnung, per Scheck, Guthaben oder Punkte zahlen lassen.",
+    "blacklistModes": {
+      "off": "Erlauben",
+      "warn": "Nur warnen",
+      "block": "Nicht erlauben"
+    },
+    "numberingNotice": "Zentrale Nummerierung ist aktiv",
+    "numberingNoticeHint": "Neue Belege können ein anderes Nummernformat haben (Präfix, Länge, jährlicher Neustart). Die Nummern bleiben lückenlos fortlaufend.",
+    "status": {
+      "numbering": "Belegarten mit zentraler Nummerierung",
+      "wiredOf": "{{wired}} von {{total}}",
+      "enforceActivation": "Modulaktivierungsprüfung",
+      "on": "Ein",
+      "off": "Aus",
+      "ratings_pending_sync": "Bewertungen warten auf Synchronisierung",
+      "cost_center_drift": "Kostenstellen nicht synchron",
+      "unpaid_drc_orders": "Unbezahlte Onlinebestellungen",
+      "reservations_without_table": "Buchungen ohne Tisch",
+      "kiosk_refunds_open": "Noch offene Kiosk-Rückerstattungen",
+      "tables_with_booking_next_4h": "In den nächsten 4 Stunden gebuchte Tische"
+    },
+    "branch": "Filiale",
+    "costCenter": "Kostenstelle",
+    "noCostCenter": "Keine",
+    "resync": "Synchronisierung reparieren",
+    "resynced_one": "{{count}} Kostenstelle repariert.",
+    "resynced_other": "{{count}} Kostenstellen repariert."
+  },
+  "numbering": {
+    "title": "Belegnummerierung",
+    "description": "Präfix, Nummernlänge und nächste Nummer je Belegart und Jahr.",
+    "year": "Jahr",
+    "empty": "Keine Belegarten",
+    "centralNotice": "Nummern werden bei der Genehmigung eines Belegs vergeben, nicht im Entwurf",
+    "centralNoticeHint": "Bei aktiver zentraler Nummerierung kann sich das Format der Belegnummern ändern. Die Nummern bleiben lückenlos fortlaufend.",
+    "type": "Beleg",
+    "prefix": "Präfix",
+    "prefixHint": "1 bis 6 englische Großbuchstaben oder Ziffern.",
+    "digits": "Nummernlänge",
+    "digitsHint": "Von {{min}} bis {{max}} Ziffern.",
+    "lastNumber": "Letzte Nummer in {{year}}",
+    "notUsedYet": "Noch keine verwendet",
+    "nextNumber": "Nächste Nummer",
+    "preview": "Die nächste Nummer sieht so aus",
+    "previewHint": "Erwartetes Format (gilt, sobald dieses Modul verknüpft ist)",
+    "appliesLater": "Gilt später",
+    "notWired": "Präfix und Länge gelten später",
+    "notWiredHint": "Dieses Modul erzeugt seine Nummern noch selbst. Die nächste Nummer gilt sofort; Präfix und Länge gelten, sobald das Modul verknüpft ist.",
+    "lastUsed": "Zuletzt verwendete Nummer in {{year}}: {{last}}. Die nächste Nummer muss höher sein.",
+    "unused": "In {{year}} wurde noch keine Nummer verwendet.",
+    "reserveNote": "Eine Nummer wird bei der Genehmigung des Belegs vergeben, nicht im Entwurf.",
+    "reset": {
+      "yearly": "Beginnt jedes Jahr neu",
+      "never": "Beginnt nie neu"
+    },
+    "edit": "Bearbeiten",
+    "editTitle": "Nummerierung – {{type}}",
+    "editHint": "Es wird nur gespeichert, was Sie ändern.",
+    "save": "Speichern",
+    "saved": "Nummerierung gespeichert.",
+    "history": "Verlauf",
+    "historyTitle": "Änderungen – {{type}}",
+    "historyEmpty": "Noch keine Änderungen.",
+    "close": "Schließen",
+    "actions": "Aktionen",
+    "unknownType": "Beleg",
+    "errors": {
+      "prefix": "Verwenden Sie 1 bis 6 englische Großbuchstaben oder Ziffern.",
+      "digits": "Verwenden Sie {{min}} bis {{max}} Ziffern.",
+      "nextNumber": "Geben Sie eine ganze Zahl ab 1 ein.",
+      "belowUsed": "Muss höher sein als die zuletzt verwendete Nummer ({{last}}).",
+      "tooLarge": "Diese Nummer ist länger als die Nummernlänge."
+    },
+    "types": {
+      "inv_in": "Wareneingangsbeleg",
+      "inv_out": "Warenausgangsbeleg",
+      "inv_transfer": "Lagerumlagerung",
+      "inv_count": "Inventur",
+      "sal_quote": "Angebot",
+      "sal_order": "Kundenauftrag",
+      "sal_contract": "Vertrag",
+      "sal_invoice": "Verkaufsrechnung",
+      "sal_receipt": "Einzahlungsbeleg",
+      "sal_credit_note": "Gutschrift",
+      "sal_delivery_note": "Lieferschein",
+      "sal_payment": "Zahlungsbeleg",
+      "pur_request": "Bestellanforderung",
+      "pur_order": "Bestellung",
+      "pur_receipt": "Wareneingang",
+      "pur_invoice": "Lieferantenrechnung",
+      "acc_journal": "Buchungssatz"
+    }
+  }
+}

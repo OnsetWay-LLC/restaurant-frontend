@@ -121,5 +121,209 @@
       "high": "高",
       "critical": "危急"
     }
+  },
+  "kds": {
+    "close": "关闭",
+    "save": "保存",
+    "saved": "已保存",
+    "target": "目标",
+    "reason": "原因",
+    "note": "备注",
+    "printer": "打印机",
+    "stationPrinter": "本工位的打印机",
+    "reprinted": "已再次发送到打印机",
+    "priorityHint": "加急单会排到所有屏幕的最前面。",
+    "noOtherStation": "本门店没有其他工位。",
+    "noCourses": "此订单没有上菜顺序。",
+    "noEvents": "这张单还没有任何动态。",
+    "fire": "立即起菜",
+    "hold": "暂缓",
+    "fired": "该道菜已发送到厨房",
+    "firedEarly": "上一道未完成就已发送该道菜",
+    "voidHint": "菜品正在制作。需要主管确认取消。",
+    "posActionRequired": "已取消。收银员需要更新账单。",
+    "rushOn": "{{stations}} 进入高峰",
+    "rushHint": "同时单量太多：屏幕只显示重点。",
+    "heldItems_other": "{{count}} 个菜品等待下一道",
+    "recalled_other": "已召回 {{count}} 次",
+    "priority": {
+      "0": "普通",
+      "1": "较高",
+      "2": "加急"
+    },
+    "views": {
+      "overview": "工位",
+      "printing": "打印",
+      "settings": "设置"
+    },
+    "actions": {
+      "priority": "优先级",
+      "courses": "上菜顺序",
+      "move": "移到其他工位",
+      "reprint": "再次打印",
+      "history": "单据记录",
+      "more": "{{name}} 的更多操作"
+    },
+    "itemStatus": {
+      "queued": "等待中",
+      "cooking": "制作中",
+      "ready": "已备好",
+      "bumped": "已上菜",
+      "void_requested": "已申请取消",
+      "voided": "已取消"
+    },
+    "itemActions": {
+      "start": "开始",
+      "ready": "备好",
+      "bump": "完成",
+      "recall": "召回",
+      "void-request": "申请取消",
+      "void-confirm": "确认取消",
+      "void-reject": "保留"
+    },
+    "sheets": {
+      "priority": "订单 {{number}} 的优先级",
+      "move": "移动订单 {{number}}",
+      "reprint": "再次打印订单 {{number}}",
+      "courses": "订单 {{number}} 的上菜顺序",
+      "history": "订单 {{number}} 的记录",
+      "void": "取消 {{name}}",
+      "item-more": "反馈 {{name}} 的问题"
+    },
+    "courseStatus": {
+      "held": "暂缓中",
+      "fired": "已发送",
+      "in_progress": "制作中",
+      "completed": "已完成",
+      "bumped": "已完成"
+    },
+    "events": {
+      "start": "已开始",
+      "ready": "已备好",
+      "bump": "已完成",
+      "recall": "已召回",
+      "void_request": "已申请取消",
+      "void_confirm": "取消已确认",
+      "void_reject": "取消被拒绝",
+      "priority": "优先级已更改",
+      "move": "已移到其他工位",
+      "reprint": "已再次打印",
+      "other": "已更新"
+    },
+    "report86": {
+      "tab": "已售罄",
+      "hint": "该菜品在恢复前停止销售。",
+      "submit": "报告售罄",
+      "done": "已报告售罄",
+      "already": "已报告过售罄",
+      "reasons": {
+        "out_of_stock": "无库存",
+        "ingredient_missing": "缺少食材",
+        "equipment_failure": "设备故障",
+        "quality_issue": "质量问题",
+        "other": "其他"
+      }
+    },
+    "waste": {
+      "tab": "损耗",
+      "hint": "记录倒掉的食物，由质检复核。",
+      "submit": "记录损耗",
+      "done": "损耗已记录，待复核",
+      "qty": "数量",
+      "qtyHint": "留空表示整份菜品。",
+      "qtyBad": "请输入大于零且不超过该菜品的数量。",
+      "reasons": {
+        "spoiled": "变质",
+        "burnt": "烧焦",
+        "dropped": "掉落",
+        "wrong_prep": "做错了",
+        "customer_return": "顾客退回",
+        "other": "其他"
+      }
+    },
+    "overview": {
+      "title": "工位负荷",
+      "empty": "本门店还没有工位",
+      "rush": "高峰",
+      "load": "负荷",
+      "rushOn": "开始高峰模式",
+      "rushOff": "结束高峰模式",
+      "suggestions": "分担工作的建议",
+      "active_other": "{{count}} 张单",
+      "overdue_other": "{{count}} 张超时",
+      "suggestMove_other": "把 {{count}} 张单从 {{from}} 移到 {{to}}"
+    },
+    "printing": {
+      "noAccess": "你没有厨房打印的权限。",
+      "jobs": "打印任务",
+      "job": "打印任务",
+      "noJobs": "没有打印任务",
+      "process": "立即打印等待中的任务",
+      "processed": "等待中的任务已发送到打印机",
+      "reprint": "重新打印",
+      "attempts_other": "{{count}} 次尝试",
+      "status": {
+        "all": "全部",
+        "queued": "等待中",
+        "printed": "已打印",
+        "failed": "失败",
+        "rerouted": "已转备用"
+      },
+      "printers": "厨房打印机",
+      "add": "添加打印机",
+      "edit": "编辑 {{name}}",
+      "noPrinters": "还没有厨房打印机",
+      "noPrintersHint": "没有打印机时，单据只显示在屏幕上。",
+      "mock": "测试打印机（只写入日志）",
+      "network": "网络打印机",
+      "inactive": "已关闭",
+      "test": "测试",
+      "tested": "测试页已发送",
+      "name": "名称",
+      "nameBad": "请至少输入 2 个字符。",
+      "address": "地址",
+      "addressHint": "打印机的网络地址（如有）。",
+      "active": "使用中"
+    },
+    "settings": {
+      "readOnly": "你可以查看这些设置，但不能修改。",
+      "branch": "门店默认值",
+      "stations": "工位",
+      "noStations": "本门店还没有工位",
+      "editStation": "{{name}} 的设置",
+      "stationHint": "留空则使用门店默认值。",
+      "default": "默认",
+      "minutes_other": "{{count}} 分钟",
+      "printer": "打印机",
+      "fallbackPrinter": "备用打印机",
+      "fallbackHint": "主打印机连续 3 次失败后使用。",
+      "samePrinter": "请选择不同的备用打印机。",
+      "noPrinter": "无",
+      "fields": {
+        "target": "目标时间",
+        "default_target_prep_seconds": "目标时间（分钟）",
+        "warn_pct": "变黄时机（目标的 %）",
+        "critical_pct": "变红时机（目标的 %）",
+        "rush_threshold": "高峰起点（未完成单数）",
+        "rush_exit_pct": "低于多少结束高峰（高峰水平的 %）",
+        "recall_window_seconds": "允许召回的时长（秒）",
+        "auto_fire_delay_seconds": "下一道菜延迟（秒）",
+        "course_auto_hold": "暂缓后面的菜"
+      },
+      "hints": {
+        "default_target_prep_seconds": "一张单应该用多长时间。",
+        "warn_pct": "计时器变为黄色。",
+        "critical_pct": "计时器变为红色。",
+        "rush_threshold": "工位的单数达到这个数量就进入高峰。",
+        "rush_exit_pct": "单数降到这个比例以下时，高峰结束。",
+        "recall_window_seconds": "超过这个时间后，只有主厨可以召回菜品。",
+        "auto_fire_delay_seconds": "上一道完成后等待的时间。",
+        "course_auto_hold": "只立即发送第一道菜，其余的等待。"
+      },
+      "problems": {
+        "range": "请输入允许范围内的整数。",
+        "order": "红色必须大于黄色。"
+      }
+    }
   }
 }

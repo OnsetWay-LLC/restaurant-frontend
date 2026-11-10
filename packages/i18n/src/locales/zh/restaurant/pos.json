@@ -355,7 +355,8 @@
       "cleared": "已到账",
       "bounced": "已退票",
       "replaced": "已更换",
-      "written_off": "已核销"
+      "written_off": "已核销",
+      "other": "其他"
     },
     "buckets": {
       "overdue": "已逾期",
@@ -959,5 +960,265 @@
     "bankLineHint": "与对账单行上的写法一致。",
     "matched": "付款已核对",
     "matchedAt": "核对时间"
+  },
+  "returns": {
+    "dispositions": {
+      "restock": "退回库存",
+      "waste": "损耗",
+      "none": "库存不变"
+    },
+    "sources": {
+      "explicit": "按商品选择",
+      "request": "按整笔退货选择",
+      "reason": "按退货原因",
+      "default": "门店默认",
+      "amount": "仅金额"
+    },
+    "stockStatus": {
+      "processing": "更新中",
+      "done": "已更新",
+      "partial": "部分更新",
+      "none": "无变化",
+      "failed": "未更新"
+    },
+    "methods": {
+      "original": "原路退回",
+      "store_credit": "顾客钱包余额",
+      "other": "其他"
+    },
+    "reasons": {
+      "customer_complaint": "顾客投诉",
+      "wrong_order": "订单有误",
+      "quality_issue": "质量问题",
+      "overcharge": "多收费用",
+      "other": "其他"
+    },
+    "effects": {
+      "title": "库存与钱箱",
+      "stock": "库存",
+      "restocked": "退回库存（成本）",
+      "waste": "损耗（成本）",
+      "cashOut": "从钱箱取出",
+      "drawerAfter": "之后钱箱应有",
+      "disposition": "处理结果",
+      "cost": "成本",
+      "shortfall": "钱箱里的现金不够这次退货。",
+      "failed": "钱已退出，但库存没有回来。系统会自动重试；你也可以现在重试。",
+      "retry": "重试库存",
+      "retrying": "正在重试…",
+      "retried": "库存已重试"
+    },
+    "drawer": {
+      "title": "从此钱箱支付的退货",
+      "hint": "现金退货 {{amount}} — 已从应有现金中扣除。"
+    },
+    "report": {
+      "title": "退货报表",
+      "description": "退了什么、怎么付的款，以及库存怎么处理。",
+      "empty": "此期间没有退货",
+      "emptyHint": "在收银台办理的退货会显示在这里。",
+      "refunds": "退货",
+      "cashOut": "钱箱取出的现金",
+      "restocked": "退回库存（成本）",
+      "waste": "损耗（成本）",
+      "shortfalls": "现金不足的钱箱",
+      "byMethod": "按方式",
+      "byReason": "按原因",
+      "byDisposition": "按库存处理结果",
+      "stockStatus": "库存更新",
+      "topItems": "退货最多的商品",
+      "count": "数量",
+      "amount": "金额"
+    },
+    "settings": {
+      "title": "退货",
+      "hint": "收银台退货时，库存和现金如何处理。",
+      "isDefault": "默认规则",
+      "autoRestock": "把退回的商品放回库存",
+      "autoRestockHint": "关闭时，除非另行选择，退货不会改动库存。",
+      "default": "默认",
+      "defaultHint": "收银员没有选择、且原因也无法决定时使用。",
+      "wasteReasons": "视为损耗的原因",
+      "wasteReasonsHint": "因这些原因退回的商品记为损耗。",
+      "noneReasons": "库存不变的原因",
+      "noneReasonsHint": "因这些原因退回的商品不改动库存。",
+      "overlap": "同一个原因不能同时出现在两个列表中。",
+      "blockCash": "禁止超过钱箱现金的现金退货",
+      "blockCashHint": "钱箱现金不足时，退货会被拒绝。"
+    }
+  },
+  "ratings": {
+    "title": "顾客评价",
+    "description": "顾客对用餐的评价，可回复和复核。",
+    "view": "显示",
+    "views": {
+      "all": "全部评价",
+      "queue": "待复核",
+      "alerts": "提醒"
+    },
+    "status": "状态",
+    "statuses": {
+      "published": "已发布",
+      "flagged": "待复核",
+      "hidden": "已隐藏",
+      "removed_soft": "已移除"
+    },
+    "anyStatus": "任意状态",
+    "anyStars": "任意星级",
+    "minStars": "至少",
+    "maxStars": "至多",
+    "stars_other": "{{count}} 星",
+    "channel": "来源",
+    "anyChannel": "任意来源",
+    "channels": {
+      "invoice_qr": "小票二维码",
+      "sms": "短信",
+      "table_qr": "桌台二维码",
+      "direct_app": "网站 / 应用",
+      "staff": "员工录入",
+      "kiosk_survey": "自助机",
+      "platform": "外卖平台"
+    },
+    "unanswered": "尚未回复",
+    "empty": "还没有评价",
+    "emptyHint": "顾客评价用餐后，评价会显示在这里。",
+    "queueEmpty": "没有待复核的内容",
+    "queueHint": "可疑评价会先在这里等待，再计入统计。",
+    "alertsEmpty": "没有提醒",
+    "alertsHint": "低分评价会在这里产生提醒。",
+    "alertLow": "订单 {{no}} 收到低分评价（{{stars}}★）",
+    "alertItem": "订单 {{no}} 的菜品收到低分评价",
+    "overallOf": "{{count}} 分（满分 5 分）",
+    "verified": "已验证的用餐",
+    "verifiedLabel": "已验证的用餐",
+    "replied": "已回复",
+    "order": "订单 {{no}}",
+    "one": "评价",
+    "back": "返回评价列表",
+    "tabs": "评价分区",
+    "summary": "评价",
+    "axes": {
+      "food": "菜品",
+      "service": "服务",
+      "ambiance": "环境",
+      "waiter": "服务员"
+    },
+    "branch": "门店",
+    "waiter": "服务员",
+    "customer": "顾客",
+    "phone": "电话",
+    "email": "邮箱",
+    "yes": "是",
+    "no": "否",
+    "dishes": "菜品",
+    "signals": "复核信号",
+    "fraudScore": "可疑分数：{{score}} / 100",
+    "flags": {
+      "other": "异常模式"
+    },
+    "reply": "回复顾客",
+    "replyNew": "你的回复",
+    "replyReplace": "替换回复",
+    "sendReply": "发送回复",
+    "replySaved": "回复已保存",
+    "replyClosed": "已隐藏或已移除的评价无法回复。",
+    "moderate": "复核",
+    "moderateHint": "隐藏或移除需要填写原因。",
+    "actions": {
+      "publish": "发布",
+      "hide": "隐藏",
+      "flag": "送去复核",
+      "remove": "移除"
+    },
+    "reason": "原因",
+    "reasonShort": "请至少写 3 个字符。",
+    "moderated": "评价已更新",
+    "previous": "上一页",
+    "next": "下一页",
+    "page": "第 {{page}} 页，共 {{count}} 页",
+    "goToPage": "前往第 {{page}} 页",
+    "pages": "页码",
+    "analytics": {
+      "title": "评价看板",
+      "description": "仅含已发布的评价。",
+      "rangeHint": "不选日期：最近 30 天。",
+      "export": "导出 CSV",
+      "exporting": "正在导出…",
+      "empty": "此期间没有评价",
+      "avg_other": "{{count}} 条评价的平均分",
+      "low": "低分评价",
+      "responded": "已回复",
+      "flagged": "等待复核",
+      "axes": "平均分",
+      "distribution": "星级",
+      "trend": "随时间变化",
+      "bucket": "分组方式",
+      "buckets": {
+        "day": "日",
+        "week": "周",
+        "month": "月"
+      },
+      "byChannel": "按来源",
+      "branches": "按门店",
+      "items": "按菜品",
+      "sort": "排序",
+      "sorts": {
+        "worst": "分低的在前",
+        "best": "分高的在前",
+        "count": "评价最多"
+      },
+      "item": "菜品",
+      "count": "评价数",
+      "average": "平均分",
+      "last": "最近评价",
+      "noItems": "还没有菜品评价",
+      "waiters": "按服务员",
+      "minCount_other": "达到 {{count}} 条评价后显示",
+      "noWaiters": "还没有服务员评价",
+      "notEnough": "数据不足"
+    },
+    "settings": {
+      "title": "评价设置",
+      "description": "按门店设置：链接、提醒、防滥用限制和发送。",
+      "readOnly": "你可以查看这些设置，但不能修改。",
+      "general": "常规",
+      "alerts": "提醒",
+      "abuse": "防滥用保护",
+      "dispatch": "用餐后发送链接",
+      "dispatchHint": "在配置服务商之前，短信功能是关闭的。",
+      "saved": "评价设置已保存",
+      "fields": {
+        "enabled": "开启评价",
+        "autoLinkEnabled": "为每笔已付款订单生成链接",
+        "tokenValidDays": "链接有效期（天）",
+        "alertEnabled": "低分评价时提醒",
+        "lowThreshold": "低分：不超过（星）",
+        "itemLowThreshold": "菜品低分：不超过（星）",
+        "fraudMaxAttempts": "单个设备最多尝试次数",
+        "fraudWindowMinutes": "时间范围内（分钟）",
+        "dispatchEnabled": "用消息发送链接",
+        "dispatchDelayMinutes": "多久后发送（分钟）"
+      },
+      "hints": {
+        "enabled": "关闭后，顾客无法评价本门店。",
+        "autoLinkEnabled": "链接会以二维码印在小票上。",
+        "tokenValidDays": "1 到 90 天。",
+        "alertEnabled": "会立即通知经理。",
+        "lowThreshold": "1 到 4 星。",
+        "itemLowThreshold": "1 到 4 星。",
+        "fraudMaxAttempts": "超出的尝试会被扣留等待复核。",
+        "fraudWindowMinutes": "统计尝试次数的时间范围。",
+        "dispatchEnabled": "发给留下电话号码的顾客。",
+        "dispatchDelayMinutes": "账单付款之后。"
+      },
+      "problems": {
+        "tokenValidDays": "请输入 1 到 90。",
+        "lowThreshold": "请输入 1 到 4。",
+        "itemLowThreshold": "请输入 1 到 4。",
+        "fraudMaxAttempts": "请输入大于零的整数。",
+        "fraudWindowMinutes": "请输入大于零的整数。",
+        "dispatchDelayMinutes": "请输入整数。"
+      }
+    }
   }
 }

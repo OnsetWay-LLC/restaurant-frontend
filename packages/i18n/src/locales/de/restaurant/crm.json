@@ -135,7 +135,9 @@
     "notConnected": "Der Einwilligungstext kann mit Ihren Berechtigungen noch nicht angezeigt werden (ein einfacher Einwilligungs-Endpunkt ist vorgeschlagen). Erklären Sie dem Kunden vor dem Anhaken, wie seine Daten verwendet werden.",
     "agree": "Der Kunde stimmt der Speicherung seiner Daten zu",
     "recordedAt": "Zugestimmt am",
-    "source": "Zugestimmt über"
+    "source": "Zugestimmt über",
+    "noTextCashier": "Es ist noch kein Einwilligungstext hinterlegt. Bitten Sie eine Leitungsperson, ihn in den CRM-Einstellungen zu ergänzen, und erklären Sie dem Kunden, wie seine Daten verwendet werden, bevor Sie das Häkchen setzen.",
+    "noPermission": "Mit Ihren Berechtigungen können Sie den Einwilligungstext nicht sehen. Erklären Sie dem Kunden, wie seine Daten verwendet werden, bevor Sie das Häkchen setzen."
   },
   "blacklist": {
     "title": "Kunde sperren",
@@ -182,7 +184,10 @@
     "occasions": "Anlässe",
     "visits": "Besuche",
     "vip": "VIP",
-    "wallet": "Guthaben"
+    "wallet": "Guthaben",
+    "marketing": "Marketing",
+    "loyalty": "Treueprogramm",
+    "audit": "Änderungsprotokoll"
   },
   "profile": {
     "contact": "Kontakt",
@@ -208,7 +213,11 @@
     "none": "Noch nichts",
     "deleteTitle": "„{{value}}“ löschen?",
     "deleteHint": "Es wird aus dem Kundenprofil entfernt und die Kasse sieht es nicht mehr.",
-    "deleted": "Gelöscht"
+    "deleted": "Gelöscht",
+    "editTitle": "Präferenz bearbeiten",
+    "saved": "Gespeichert",
+    "typeLocked": "Der Typ kann nicht geändert werden. Löschen Sie diesen Eintrag dafür und legen Sie einen neuen an.",
+    "hintEdit": "Allergien werden der Kasse und der Küche angezeigt. Jede Änderung wird protokolliert."
   },
   "addresses": {
     "add": "Adresse hinzufügen",
@@ -359,7 +368,9 @@
     "type": "Art",
     "balanceAfter": "Guthaben danach",
     "details": "Details",
-    "locked": "Dieses Profil ist geschlossen: Das Guthaben kann nur angezeigt werden."
+    "locked": "Dieses Profil ist geschlossen: Das Guthaben kann nur angezeigt werden.",
+    "decimalsHint_one": "Bis zu {{count}} Dezimalstelle",
+    "decimalsHint_other": "Bis zu {{count}} Dezimalstellen"
   },
   "segments": {
     "title": "Segmente",
@@ -698,6 +709,62 @@
     "consent": "Der Kunde muss zuerst zustimmen",
     "preferenceDuplicate": "Bereits im Profil",
     "customer": "Wählen Sie einen Kunden",
-    "rectifyEmpty": "Füllen Sie mindestens ein korrigiertes Feld aus"
+    "rectifyEmpty": "Füllen Sie mindestens ein korrigiertes Feld aus",
+    "precision_one": "Höchstens {{count}} Dezimalstelle verwenden",
+    "precision_other": "Höchstens {{count}} Dezimalstellen verwenden"
+  },
+  "audit": {
+    "title": "Änderungsprotokoll der Kunden",
+    "description": "Jede Änderung an Kundendateien: wer sie vorgenommen hat, wann und welche Felder betroffen waren.",
+    "hint": "Jede Änderung an dieser Datei, die neueste zuerst. Es werden nur die geänderten Felder aufgeführt, nicht ihre Werte.",
+    "empty": "Keine Änderungen protokolliert",
+    "emptyHint": "Änderungen an Kundendateien erscheinen hier.",
+    "from": "Von",
+    "to": "Bis",
+    "by": "Von {{name}}",
+    "bySystem": "Vom System",
+    "fieldsLine": "Geändert: {{fields}}",
+    "change": "Änderung",
+    "openCustomer": "Kunden öffnen",
+    "otherField": "Anderes Feld",
+    "actions": {
+      "created": "Erstellt",
+      "updated": "Geändert",
+      "phone_changed": "Telefon geändert",
+      "blocked": "Gesperrt",
+      "unblocked": "Entsperrt",
+      "merged": "Zusammengeführt",
+      "anonymized": "Anonymisiert",
+      "deleted": "Gelöscht",
+      "preference_added": "Vorliebe hinzugefügt",
+      "preference_updated": "Vorliebe geändert",
+      "preference_removed": "Vorliebe entfernt",
+      "address_added": "Adresse hinzugefügt",
+      "address_updated": "Adresse geändert",
+      "address_removed": "Adresse entfernt",
+      "note_added": "Notiz hinzugefügt",
+      "note_removed": "Notiz entfernt",
+      "occasion_added": "Anlass hinzugefügt",
+      "occasion_removed": "Anlass entfernt",
+      "wallet_topup": "Guthaben aufgeladen",
+      "wallet_adjust": "Guthaben angepasst",
+      "vip_override": "VIP manuell geändert",
+      "consent_recorded": "Einwilligung erfasst"
+    },
+    "fields": {
+      "full_name": "Name",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "birth_date": "Geburtsdatum",
+      "gender": "Geschlecht",
+      "preferred_language": "Sprache",
+      "notes": "Notizen",
+      "is_blacklisted": "Gesperrt",
+      "blacklist_reason": "Sperrgrund",
+      "consent": "Einwilligung",
+      "address": "Adresse",
+      "vip_tier": "VIP-Stufe",
+      "tags": "Tags"
+    }
   }
 }

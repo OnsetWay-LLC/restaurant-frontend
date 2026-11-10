@@ -355,7 +355,8 @@
       "cleared": "Compensado",
       "bounced": "Devolvido",
       "replaced": "Substituído",
-      "written_off": "Abatido"
+      "written_off": "Abatido",
+      "other": "Outro"
     },
     "buckets": {
       "overdue": "Vencido",
@@ -960,5 +961,268 @@
     "bankLineHint": "Tal como escrita na linha do extrato.",
     "matched": "Pagamento conciliado",
     "matchedAt": "Conciliado em"
+  },
+  "returns": {
+    "dispositions": {
+      "restock": "Volta ao stock",
+      "waste": "Desperdício",
+      "none": "Sem alteração de stock"
+    },
+    "sources": {
+      "explicit": "Escolhido para o artigo",
+      "request": "Escolhido para toda a devolução",
+      "reason": "Pelo motivo da devolução",
+      "default": "Predefinição da filial",
+      "amount": "Só valor"
+    },
+    "stockStatus": {
+      "processing": "A atualizar",
+      "done": "Atualizado",
+      "partial": "Atualizado em parte",
+      "none": "Sem alterações",
+      "failed": "Não atualizado"
+    },
+    "methods": {
+      "original": "Igual ao pagamento",
+      "store_credit": "Saldo da carteira do cliente",
+      "other": "Outro"
+    },
+    "reasons": {
+      "customer_complaint": "Reclamação do cliente",
+      "wrong_order": "Pedido errado",
+      "quality_issue": "Problema de qualidade",
+      "overcharge": "Cobrado a mais",
+      "other": "Outro"
+    },
+    "effects": {
+      "title": "Stock e gaveta",
+      "stock": "Stock",
+      "restocked": "Voltou ao stock (custo)",
+      "waste": "Desperdiçado (custo)",
+      "cashOut": "Retirado da gaveta",
+      "drawerAfter": "Gaveta esperada depois",
+      "disposition": "O que aconteceu",
+      "cost": "Custo",
+      "shortfall": "A gaveta não tinha dinheiro suficiente para esta devolução.",
+      "failed": "O dinheiro saiu mas o stock não voltou. O sistema tenta de novo sozinho; pode tentar agora.",
+      "retry": "Repetir stock",
+      "retrying": "A repetir…",
+      "retried": "Stock repetido"
+    },
+    "drawer": {
+      "title": "Devoluções pagas por esta gaveta",
+      "hint": "Devoluções em dinheiro {{amount}} — já retiradas do dinheiro esperado."
+    },
+    "report": {
+      "title": "Relatório de devoluções",
+      "description": "O que voltou, como foi pago e o que aconteceu ao stock.",
+      "empty": "Sem devoluções neste período",
+      "emptyHint": "As devoluções feitas no POS aparecem aqui.",
+      "refunds": "Devoluções",
+      "cashOut": "Dinheiro saído das gavetas",
+      "restocked": "Voltou ao stock (custo)",
+      "waste": "Desperdiçado (custo)",
+      "shortfalls": "Gavetas que ficaram a faltar",
+      "byMethod": "Por método",
+      "byReason": "Por motivo",
+      "byDisposition": "Por destino do stock",
+      "stockStatus": "Atualizações de stock",
+      "topItems": "Artigos mais devolvidos",
+      "count": "Quantidade",
+      "amount": "Valor"
+    },
+    "settings": {
+      "title": "Devoluções",
+      "hint": "O que acontece ao stock e ao dinheiro quando o POS devolve um pedido.",
+      "isDefault": "Regras predefinidas",
+      "autoRestock": "Devolver ao stock os artigos devolvidos",
+      "autoRestockHint": "Desligado, as devoluções não mexem no stock a não ser que se escolha.",
+      "default": "Por predefinição",
+      "defaultHint": "Usado quando o operador não escolhe e o motivo não decide.",
+      "wasteReasons": "Motivos que significam desperdício",
+      "wasteReasonsHint": "Os artigos devolvidos por estes motivos são registados como desperdício.",
+      "noneReasons": "Motivos sem alteração de stock",
+      "noneReasonsHint": "Os artigos devolvidos por estes motivos não mexem no stock.",
+      "overlap": "Um motivo não pode estar nas duas listas.",
+      "blockCash": "Bloquear devoluções em dinheiro acima da gaveta",
+      "blockCashHint": "A devolução é recusada se a gaveta não tiver dinheiro suficiente."
+    }
+  },
+  "ratings": {
+    "title": "Avaliações dos clientes",
+    "description": "O que os clientes disseram da visita, com respostas e revisão.",
+    "view": "Mostrar",
+    "views": {
+      "all": "Todas as avaliações",
+      "queue": "Para rever",
+      "alerts": "Alertas"
+    },
+    "status": "Estado",
+    "statuses": {
+      "published": "Publicada",
+      "flagged": "Para rever",
+      "hidden": "Oculta",
+      "removed_soft": "Removida"
+    },
+    "anyStatus": "Qualquer estado",
+    "anyStars": "Qualquer número de estrelas",
+    "minStars": "Pelo menos",
+    "maxStars": "No máximo",
+    "stars_one": "{{count}} estrela",
+    "stars_other": "{{count}} estrelas",
+    "channel": "Origem",
+    "anyChannel": "Qualquer origem",
+    "channels": {
+      "invoice_qr": "QR do talão",
+      "sms": "Mensagem de texto",
+      "table_qr": "QR da mesa",
+      "direct_app": "Site / app",
+      "staff": "Introduzida pela equipa",
+      "kiosk_survey": "Quiosque",
+      "platform": "Plataforma de entregas"
+    },
+    "unanswered": "Ainda sem resposta",
+    "empty": "Ainda não há avaliações",
+    "emptyHint": "As avaliações aparecem aqui quando os clientes avaliarem a visita.",
+    "queueEmpty": "Nada para rever",
+    "queueHint": "As avaliações suspeitas esperam aqui antes de contarem.",
+    "alertsEmpty": "Sem alertas",
+    "alertsHint": "As avaliações baixas geram um alerta aqui.",
+    "alertLow": "Avaliação baixa ({{stars}}★) no pedido {{no}}",
+    "alertItem": "Avaliação baixa de um prato no pedido {{no}}",
+    "overallOf": "{{count}} em 5",
+    "verified": "Visita verificada",
+    "verifiedLabel": "Visita verificada",
+    "replied": "Respondida",
+    "order": "Pedido {{no}}",
+    "one": "Avaliação",
+    "back": "Voltar às avaliações",
+    "tabs": "Secções das avaliações",
+    "summary": "Avaliação",
+    "axes": {
+      "food": "Comida",
+      "service": "Serviço",
+      "ambiance": "Ambiente",
+      "waiter": "Empregado"
+    },
+    "branch": "Filial",
+    "waiter": "Empregado",
+    "customer": "Cliente",
+    "phone": "Telefone",
+    "email": "E-mail",
+    "yes": "Sim",
+    "no": "Não",
+    "dishes": "Pratos",
+    "signals": "Sinais de revisão",
+    "fraudScore": "Pontuação de suspeita: {{score}} / 100",
+    "flags": {
+      "other": "Padrão invulgar"
+    },
+    "reply": "Responder ao cliente",
+    "replyNew": "A sua resposta",
+    "replyReplace": "Substituir a resposta",
+    "sendReply": "Enviar resposta",
+    "replySaved": "Resposta guardada",
+    "replyClosed": "Não é possível responder a avaliações ocultas ou removidas.",
+    "moderate": "Rever",
+    "moderateHint": "Ocultar ou remover exige um motivo.",
+    "actions": {
+      "publish": "Publicar",
+      "hide": "Ocultar",
+      "flag": "Enviar para revisão",
+      "remove": "Remover"
+    },
+    "reason": "Motivo",
+    "reasonShort": "Escreva pelo menos 3 caracteres.",
+    "moderated": "Avaliação atualizada",
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "page": "Página {{page}} de {{count}}",
+    "goToPage": "Ir para a página {{page}}",
+    "pages": "Páginas",
+    "analytics": {
+      "title": "Painel de avaliações",
+      "description": "Só avaliações publicadas.",
+      "rangeHint": "Sem datas: os últimos 30 dias.",
+      "export": "Exportar CSV",
+      "exporting": "A exportar…",
+      "empty": "Sem avaliações neste período",
+      "avg_one": "Média de {{count}} avaliação",
+      "avg_other": "Média de {{count}} avaliações",
+      "low": "Avaliações baixas",
+      "responded": "Respondidas",
+      "flagged": "À espera de revisão",
+      "axes": "Médias",
+      "distribution": "Estrelas",
+      "trend": "Ao longo do tempo",
+      "bucket": "Agrupar por",
+      "buckets": {
+        "day": "Dia",
+        "week": "Semana",
+        "month": "Mês"
+      },
+      "byChannel": "Por origem",
+      "branches": "Por filial",
+      "items": "Por prato",
+      "sort": "Ordenar",
+      "sorts": {
+        "worst": "Mais baixas primeiro",
+        "best": "Mais altas primeiro",
+        "count": "Mais avaliados"
+      },
+      "item": "Prato",
+      "count": "Avaliações",
+      "average": "Média",
+      "last": "Última avaliação",
+      "noItems": "Ainda não há avaliações de pratos",
+      "waiters": "Por empregado",
+      "minCount_one": "Mostrado a partir de {{count}} avaliação",
+      "minCount_other": "Mostrado a partir de {{count}} avaliações",
+      "noWaiters": "Ainda não há avaliações de empregados",
+      "notEnough": "Dados insuficientes"
+    },
+    "settings": {
+      "title": "Definições de avaliações",
+      "description": "Por filial: links, alertas, limites contra abusos e envio.",
+      "readOnly": "Pode ver estas definições, mas não as alterar.",
+      "general": "Geral",
+      "alerts": "Alertas",
+      "abuse": "Proteção contra abusos",
+      "dispatch": "Enviar o link após a visita",
+      "dispatchHint": "As mensagens de texto ficam desligadas até haver um fornecedor configurado.",
+      "saved": "Definições de avaliações guardadas",
+      "fields": {
+        "enabled": "Avaliações ativas",
+        "autoLinkEnabled": "Criar um link para cada pedido pago",
+        "tokenValidDays": "Link válido por (dias)",
+        "alertEnabled": "Alertar em avaliações baixas",
+        "lowThreshold": "Avaliação baixa até (estrelas)",
+        "itemLowThreshold": "Avaliação baixa de prato até (estrelas)",
+        "fraudMaxAttempts": "Máximo de tentativas de um dispositivo",
+        "fraudWindowMinutes": "Em (minutos)",
+        "dispatchEnabled": "Enviar o link por mensagem",
+        "dispatchDelayMinutes": "Enviar após (minutos)"
+      },
+      "hints": {
+        "enabled": "Desligado, os clientes não podem avaliar esta filial.",
+        "autoLinkEnabled": "O link é impresso no talão como QR.",
+        "tokenValidDays": "De 1 a 90 dias.",
+        "alertEnabled": "Os gestores são avisados de imediato.",
+        "lowThreshold": "De 1 a 4 estrelas.",
+        "itemLowThreshold": "De 1 a 4 estrelas.",
+        "fraudMaxAttempts": "As tentativas a mais ficam retidas para revisão.",
+        "fraudWindowMinutes": "O intervalo de tempo das tentativas.",
+        "dispatchEnabled": "Para clientes que deixaram um número de telefone.",
+        "dispatchDelayMinutes": "Depois de a conta ser paga."
+      },
+      "problems": {
+        "tokenValidDays": "Indique de 1 a 90.",
+        "lowThreshold": "Indique de 1 a 4.",
+        "itemLowThreshold": "Indique de 1 a 4.",
+        "fraudMaxAttempts": "Indique um número inteiro acima de zero.",
+        "fraudWindowMinutes": "Indique um número inteiro acima de zero.",
+        "dispatchDelayMinutes": "Indique um número inteiro."
+      }
+    }
   }
 }

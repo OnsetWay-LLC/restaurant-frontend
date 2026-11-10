@@ -105,5 +105,403 @@
     "errors": {
       "url": "https:// ile başlayan tam bir web adresi girin"
     }
+  },
+  "centre": {
+    "title": "Raporlar merkezi",
+    "description": "Çalıştırmanıza izin verilen tüm raporlar, gruplanmış halde. Filtrelerini ayarlamak, ekranda görmek veya indirmek için birini açın.",
+    "search": "Rapor ara",
+    "group": "Grup",
+    "allGroups": "Tüm gruplar",
+    "empty": "Eşleşen rapor yok",
+    "close": "Kapat",
+    "groups": {
+      "sales": "Satış",
+      "inventory": "Stok",
+      "hr": "Personel",
+      "finance": "Finans",
+      "accounting": "Muhasebe",
+      "purchasing": "Satın alma",
+      "crm": "Müşteriler",
+      "pos": "Satış noktası",
+      "delivery": "Teslimat",
+      "loyalty": "Sadakat",
+      "marketing": "Pazarlama",
+      "tax": "Vergi",
+      "recipes": "Reçeteler",
+      "dashboard": "Gösterge paneli"
+    },
+    "modules": {
+      "inventory": "Stok",
+      "purchasing": "Satın alma",
+      "crm": "Müşteriler",
+      "pos": "Satış noktası",
+      "sales": "Kurumsal satışlar",
+      "hr": "Personel",
+      "accounting": "Muhasebe"
+    },
+    "params": {
+      "any": "Herhangi",
+      "required": "Zorunlu",
+      "range": {
+        "order": "Başlangıç tarihi bitiş tarihinden önce olmalıdır.",
+        "tooLong": "366 gün veya daha kısa bir dönem seçin."
+      },
+      "date_from": "Başlangıç",
+      "date_to": "Bitiş",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "as_of": "Tarihi itibarıyla",
+      "branch_id": "Şube",
+      "channel": "Kanal",
+      "payment_method": "Ödeme yöntemi",
+      "search": "Ara",
+      "q": "Ara",
+      "status": "Durum",
+      "hide_zero": "Sıfır bakiyeleri gizle",
+      "closing_mode": "Kapanış kayıtları",
+      "year": "Yıl",
+      "segment": "Segment",
+      "blacklisted": "Engellenen müşteriler",
+      "business_date": "İş günü",
+      "employment_status": "Çalışma durumu",
+      "overdue": "Yalnızca vadesi geçenler",
+      "due_from": "Vade başlangıcı",
+      "due_to": "Vade bitişi",
+      "match_status": "Eşleşme durumu",
+      "payment_status": "Ödeme durumu",
+      "collection_status": "Tahsilat durumu",
+      "entry_type": "Kayıt türü"
+    },
+    "values": {
+      "true": "Evet",
+      "false": "Hayır",
+      "active": "Aktif",
+      "inactive": "Pasif",
+      "archived": "Arşivlendi",
+      "blacklisted": "Engellendi"
+    },
+    "run": {
+      "show": "Göster",
+      "cancel": "Durdur",
+      "fileOnly": "Bu rapor yalnızca dosya olarak mevcuttur.",
+      "statuses": {
+        "queued": "Başlamayı bekliyor…",
+        "running": "Rapor hazırlanıyor…",
+        "completed": "Hazır",
+        "failed": "Başarısız",
+        "cancelled": "Durduruldu"
+      }
+    },
+    "orientation": {
+      "portrait": "Dikey",
+      "landscape": "Yatay"
+    },
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "docx": "Word",
+      "csv": "CSV",
+      "html": "Yazdırma sayfası"
+    },
+    "download": {
+      "action": "İndir",
+      "format": "Dosya türü",
+      "orientation": "Sayfa yönü",
+      "done": "Dosya indirildi.",
+      "htmlFallback": "PDF şu anda sunucuda kullanılamıyor, bu nedenle yazdırma sayfası indirildi. Açıp PDF olarak yazdırın.",
+      "truncated": "Satır sınırına ulaşıldığı için dosya eksik. Filtreleri daraltıp yeniden indirin."
+    },
+    "table": {
+      "empty": "Bu filtreler için gösterilecek bir şey yok.",
+      "total": "Toplam",
+      "truncated": "Satırların yalnızca bir kısmı gösteriliyor. Tamamı için dosyayı indirin."
+    }
+  },
+  "financial": {
+    "title": "Finansal raporlar",
+    "description": "Seviyeye göre mizan, yıllık karşılaştırma, kapanış sonrası mizan ve vergi raporları; her biri etkin tüm biçimlerde indirilebilir.",
+    "tabs": {
+      "levels": "Seviyeye göre mizan",
+      "yoy": "Yıllık karşılaştırma",
+      "postClosing": "Kapanış sonrası mizan",
+      "salesTax": "Satış vergisi",
+      "declaration": "Beyanname özeti"
+    },
+    "asOf": "Tarihi itibarıyla",
+    "depth": "Hesap seviyeleri",
+    "level": "{{level}}. seviyeye kadar",
+    "form": "Beyanname formu",
+    "forms": {
+      "JO_GST": "Genel satış vergisi",
+      "JO_SPECIAL": "Özel satış vergisi"
+    },
+    "hideZero": "Sıfır bakiyeleri gizle",
+    "pickPeriod": "Bu raporu görmek için başlangıç ve bitiş tarihlerini seçin.",
+    "account": "Hesap",
+    "basis": "Esas alınan",
+    "bases": {
+      "period": "Dönem hareketi",
+      "closing": "Kapanış bakiyesi"
+    },
+    "expand": "Alt hesapları göster",
+    "notBalanced": "Mizan dengede değil",
+    "difference": "Fark: {{value}}",
+    "cols": {
+      "opening_debit": "Açılış borç",
+      "opening_credit": "Açılış alacak",
+      "period_debit": "Dönem borç",
+      "period_credit": "Dönem alacak",
+      "closing_debit": "Kapanış borç",
+      "closing_credit": "Kapanış alacak",
+      "current": "Bu yıl",
+      "prior": "Geçen yıl",
+      "change": "Değişim",
+      "change_pct": "Değişim %",
+      "debit": "Borç",
+      "credit": "Alacak"
+    },
+    "net": {
+      "current": "Bu yılın net sonucu",
+      "prior": "Geçen yılın net sonucu",
+      "change": "Değişim",
+      "change_pct": "Değişim %"
+    },
+    "warnings": {
+      "YEAR_NOT_CLOSED": "Mali yıl henüz kapatılmadı",
+      "NO_CLOSE_RECORD": "Dengede, ancak onaylı bir yıl sonu kapanışı yok"
+    },
+    "pnlRemaining": "Hâlâ açık olan gelir ve giderler: {{value}}",
+    "reconciliation": {
+      "differences": "Vergi defteri ile vergi hesapları uyuşmuyor",
+      "accounts_not_mapped": "Vergi hesapları henüz bağlanmadı, bu yüzden mutabakat çalıştırılamıyor"
+    },
+    "tax": {
+      "document_type": "Belge",
+      "document_number": "Numara",
+      "document_date": "Tarih",
+      "party_name": "Müşteri",
+      "treatment": "İşlem şekli",
+      "tax_rate": "Oran",
+      "taxable_base": "Vergi matrahı",
+      "tax_amount": "Vergi",
+      "net_amount": "Toplam"
+    },
+    "notOfficial": "Dahili özet — resmi beyan değildir",
+    "netPayable": "Ödenecek net vergi"
+  },
+  "operations": {
+    "title": "Satış ve stok raporları",
+    "description": "Alacak raporları ve stok raporları: ekranda görün veya indirin.",
+    "tabs": {
+      "sales": "Alacaklar",
+      "inventory": "Stok"
+    },
+    "report": "Rapor",
+    "result": "Sonuç",
+    "asOf": "Tarihi itibarıyla",
+    "days": "Gün",
+    "search": "Ara",
+    "status": "Durum",
+    "minDays": "En az şu kadar süredir hareketsiz (gün)",
+    "minDaysOverdue": "En az şu kadar gecikmiş (gün)",
+    "fillRequired": "Bu raporu görmek için zorunlu filtreleri doldurun.",
+    "batchStatuses": {
+      "blocked": "Engellendi",
+      "expired": "Süresi doldu"
+    },
+    "sales": {
+      "customer-balances": "Müşteri bakiyeleri",
+      "aging": "Alacak yaşlandırma",
+      "open-invoices": "Açık faturalar",
+      "receipt-vouchers": "Tahsilat makbuzları",
+      "customer-cards": "Müşteri rehberi",
+      "cheque-portfolio": "Çek portföyü",
+      "dormant-customers": "Pasif müşteriler"
+    },
+    "inventory": {
+      "stock-balances": "Stok bakiyeleri",
+      "movement-summary": "Ürün hareket özeti",
+      "expiry": "Son kullanma raporu",
+      "batches": "Partiler",
+      "dead-stock": "Yavaş hareket eden stok",
+      "shortages": "Stok eksikleri",
+      "manual-adjustments": "Manuel düzeltmeler",
+      "count-variances": "Stok sayım farkları"
+    }
+  },
+  "exports": {
+    "title": "Excel ve CSV dışa aktarımları",
+    "description": "Seçtiğiniz filtrelerle herhangi bir ana listeyi Excel veya CSV olarak indirin.",
+    "empty": "Size açık dışa aktarım yok",
+    "sheetHint": "Filtreleri ayarlayın, sonra indirin.",
+    "requiredHint": "Önce zorunlu filtreleri doldurun."
+  },
+  "data": {
+    "title": "Veri içe ve dışa aktarma",
+    "description": "Bir şablon indirin, dosyanızı kaydetmeden kontrol edin, sonra içe aktarın. Birden çok listenin dışa aktarımını birlikte isteyin.",
+    "tabs": {
+      "entities": "Listeler",
+      "imports": "İçe aktarma geçmişi",
+      "jobs": "Dışa aktarma istekleri"
+    },
+    "entity": "Liste",
+    "kind": "Tür",
+    "kinds": {
+      "master": "Ana veri",
+      "transaction": "İşlemler"
+    },
+    "importStatus": "İçe aktarma",
+    "importable": "İçe aktarılabilir",
+    "exportOnly": "Yalnızca dışa aktarma",
+    "active": "Etkin",
+    "actions": "İşlemler",
+    "sensitive": "Hassas",
+    "template": "Şablonu indir",
+    "when": "Zaman",
+    "by": "Kullanıcı",
+    "importsEmpty": "Henüz içe aktarma yok.",
+    "entities": {
+      "opening-stock": "Açılış stoku",
+      "journal-opening-balances": "Açılış bakiyeleri kaydı"
+    },
+    "import": {
+      "open": "Dosya içe aktar",
+      "title": "{{entity}} içe aktar",
+      "hint": "Önce dosyayı kontrol edin — içe aktarana kadar hiçbir şey kaydedilmez.",
+      "file": "Excel veya CSV dosyası",
+      "fileHint": "Şablonu kullanın; ilk sayfa okunur.",
+      "remove": "Dosyayı kaldır",
+      "onDuplicate": "Satır zaten varsa",
+      "modes": {
+        "insert_only": "Hatayla durdur",
+        "skip": "Atla",
+        "upsert": "Güncelle"
+      },
+      "allOrNothing": "Ya hep ya hiç",
+      "allOrNothingHint": "Herhangi bir hata tüm içe aktarmayı iptal eder.",
+      "validate": "Dosyayı kontrol et",
+      "commit": "İçe aktar",
+      "clean": "Dosyada hata yok. Şimdi içe aktarabilirsiniz.",
+      "notAtomic": "Bu liste satır satır içe aktarılır: sistemin reddettiği satırlar bildirilir, kalanlar kaydedilir.",
+      "ignored": "Yok sayılan sütunlar: {{columns}}",
+      "row": "Satır",
+      "column": "Sütun",
+      "message": "Sorun",
+      "done_one": "{{count}} satır içe aktarıldı.",
+      "done_other": "{{count}} satır içe aktarıldı.",
+      "counts": {
+        "total_rows": "Satırlar",
+        "valid_rows": "Geçerli",
+        "invalid_rows": "Hatalı",
+        "failed": "Başarısız",
+        "inserted": "İçe aktarıldı"
+      }
+    },
+    "jobs": {
+      "title": "Dışa aktarma istekleri",
+      "description": "Birden çok listenin dışa aktarımları. Tam dışa aktarım için gerekçe, şifreniz ve başka bir kişinin onayı gerekir; dosya iki saat içinde bir kez indirilir.",
+      "new": "Yeni dışa aktarım",
+      "newTitle": "Yeni dışa aktarım",
+      "newHint": "Birlikte dışa aktarılacak listeleri seçin.",
+      "entities": "Listeler",
+      "pickOne": "En az bir liste seçin.",
+      "format": "Dosya türü",
+      "full": "Tam dışa aktarım",
+      "fullBadge": "Tam dışa aktarım",
+      "fullNotice": "Bu bir tam dışa aktarımdır",
+      "fullNoticeHint": "Gerekçe, şifreniz ve başka bir kişinin onayı gerekir.",
+      "reason": "Gerekçe",
+      "reasonError": "En az {{min}} karakter yazın.",
+      "password": "Şifreniz",
+      "passwordError": "Şifrenizi girin.",
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle",
+      "create": "Dışa aktarım oluştur",
+      "requestApproval": "Onay iste",
+      "waiting": "İstek gönderildi. Onay bekliyor.",
+      "ready": "Dışa aktarım indirilmeye hazır.",
+      "empty": "Henüz dışa aktarma isteği yok.",
+      "download": "İndir",
+      "downloaded": "Dosya indirildi. Tekrar indirilemez.",
+      "approve": "Onayla",
+      "approved": "Dışa aktarım onaylandı.",
+      "reject": "Reddet",
+      "rejectTitle": "Dışa aktarımı reddet",
+      "rejectHint": "Talep eden notunuzu görecek.",
+      "note": "Not",
+      "rejected": "Dışa aktarım reddedildi.",
+      "cancel": "İsteği iptal et",
+      "cancelled": "İstek iptal edildi.",
+      "statuses": {
+        "pending_approval": "Onay bekliyor",
+        "ready": "Hazır",
+        "rejected": "Reddedildi",
+        "cancelled": "İptal edildi",
+        "downloaded": "İndirildi",
+        "expired": "Süresi doldu",
+        "failed": "Başarısız",
+        "other": "Bilinmiyor"
+      }
+    }
+  },
+  "letterhead": {
+    "pageTitle": "Antet ve dosyalar",
+    "pageDescription": "Yazdırılan her raporun taşıdığı üst bilgi, kullanıcıların indirebileceği dosya türleri ve yazdırma günlüğü.",
+    "title": "Antet",
+    "description": "Raporlarda basılan logo, ad, adres ve alt bilgi. Şubenin anteti restoranınkinin yerine geçer.",
+    "scope": "Anteti:",
+    "company": "Tüm restoran",
+    "branchHint": "Boş bırakılan alanlar restoranın antetini kullanır.",
+    "fields": {
+      "org_name": "Ad (İngilizce)",
+      "org_name_ar": "Ad (Arapça)",
+      "address": "Adres (İngilizce)",
+      "address_ar": "Adres (Arapça)",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "tax_number": "Vergi numarası",
+      "footer_note": "Alt bilgi notu",
+      "copyright_text": "Telif hakkı satırı",
+      "accent_color": "Vurgu rengi",
+      "paper_size": "Kâğıt boyutu",
+      "show_printed_by": "Kimin ne zaman yazdırdığını göster"
+    },
+    "pickColor": "Renk seç",
+    "colorError": "#1F4E79 gibi bir renk kullanın.",
+    "uploadLogo": "Logo yükle",
+    "replaceLogo": "Logoyu değiştir",
+    "clearLogo": "Logoyu kaldır",
+    "logoSaved": "Logo kaydedildi.",
+    "logoCleared": "Logo kaldırıldı.",
+    "logoErrors": {
+      "type": "PNG, JPG veya WebP görsel kullanın.",
+      "size": "Logo 1 MB veya daha küçük olmalıdır."
+    },
+    "saved": "Antet kaydedildi."
+  },
+  "output": {
+    "title": "Dosya türleri",
+    "description": "Kullanıcıların hangi dosya türlerini indirebileceğini seçin.",
+    "engine": "PDF altyapısı:",
+    "engines": {
+      "playwright": "Tarayıcı altyapısı",
+      "puppeteer": "Tarayıcı altyapısı",
+      "chromium": "Tarayıcı altyapısı",
+      "pure-js": "Yerleşik altyapı",
+      "html": "Yalnızca yazdırma sayfası",
+      "none": "Kullanılamıyor"
+    },
+    "htmlFallback": "PDF kullanılamadığında yazdırma sayfasını kullan",
+    "htmlFallbackHint": "Kullanıcılar PDF olarak kaydedebilecekleri, yazdırmaya hazır bir sayfa alır.",
+    "saved": "Dosya ayarları kaydedildi."
+  },
+  "printLog": {
+    "title": "Yazdırma günlüğü",
+    "description": "Antetle yazdırılan veya indirilen raporlar.",
+    "empty": "Henüz yazdırılan bir şey yok.",
+    "when": "Zaman",
+    "report": "Rapor",
+    "format": "Dosya türü",
+    "by": "Kullanıcı"
   }
 }

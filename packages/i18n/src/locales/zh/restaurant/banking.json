@@ -519,7 +519,11 @@
     "statuses": {
       "pending": "待处理",
       "cleared": "已兑付",
-      "cancelled": "已取消"
+      "cancelled": "已取消",
+      "deposited": "已存入",
+      "bounced": "已退票",
+      "replaced": "已更换",
+      "other": "其他"
     },
     "empty": "还没有开具支票",
     "emptyHint": "为用支票支付的供应商付款开具支票。",
@@ -527,7 +531,8 @@
       "due_date": "更改到期日",
       "clear": "标记为已兑付",
       "cancel": "取消支票",
-      "stop_payment": "止付"
+      "stop_payment": "止付",
+      "bounce": "登记退票"
     },
     "done": {
       "clear": "支票已兑付。",
@@ -558,13 +563,61 @@
       "cancelled": "已取消",
       "stop_payment": "已止付",
       "stopped": "已止付",
-      "other": "变更"
+      "other": "变更",
+      "bounced": "已退票",
+      "replaced": "已更换"
     },
     "voidPaymentTitle": "作废供应商付款",
     "voidPaymentHint": "使发票重新显示为未付。",
     "voidPayment": "作废供应商付款",
     "voidPaymentSheetHint": "该付款将在采购中作废，其发票恢复为未付。",
     "paymentVoided": "供应商付款已作废。",
-    "openPayments": "打开供应商付款"
+    "openPayments": "打开供应商付款",
+    "bounce": {
+      "hint": "银行已退回支票。付款分录将被冲销。",
+      "reason": "退票原因",
+      "chooseReason": "选择原因",
+      "reasonRequired": "请选择原因。",
+      "note": "备注",
+      "noteRequired": "请为“其他”填写备注。",
+      "reasons": {
+        "insufficient_funds": "余额不足",
+        "signature_mismatch": "签章不符",
+        "account_closed": "账户已关闭",
+        "stopped_by_drawer": "出票人止付",
+        "other": "其他"
+      },
+      "reopen": "重新开启已付发票",
+      "reopenHint": "发票恢复为未付，可用替换支票结清。",
+      "parkHint": "发票保持已付状态；款项另行保留，需手工结清。",
+      "done": "退票已登记。",
+      "bannerTitle": "此支票已退票",
+      "reopenedList": "这些发票已重新开启：",
+      "parked": "发票保持已付状态；请手工结清该金额。",
+      "replaceNext": "下一步：为供应商开具替换支票。"
+    }
+  },
+  "alerts": {
+    "title": "支票提醒",
+    "description": "已开出支票的到期提醒，以及每封电子邮件的实际结果。",
+    "run": "立即运行",
+    "ran_other": "已检查 {{count}} 条提醒。",
+    "ranEmail": "电子邮件已排队：{{queued}} · 邮件未设置：{{notConfigured}} · 无收件人：{{noRecipients}} · 失败：{{failed}}",
+    "empty": "暂无支票提醒",
+    "when": "时间",
+    "channels": "渠道",
+    "email": "电子邮件",
+    "channel": {
+      "email": "电子邮件",
+      "in_app": "应用内"
+    },
+    "emailStatus": {
+      "none": "无邮件",
+      "queued": "已排队",
+      "not_configured": "邮件未设置",
+      "no_recipients": "无收件人",
+      "failed": "失败"
+    },
+    "delivery": "已发送 {{sent}} · 失败 {{failed}}"
   }
 }

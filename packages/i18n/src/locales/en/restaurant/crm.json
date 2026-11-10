@@ -135,7 +135,9 @@
     "notConnected": "The consent text can't be shown with your permissions yet (a light consent endpoint is proposed). Explain to the customer how their data is used before ticking.",
     "agree": "The customer agreed to keep their data",
     "recordedAt": "Agreed on",
-    "source": "Agreed through"
+    "source": "Agreed through",
+    "noTextCashier": "No consent text is set yet. Ask a manager to add it in CRM settings, and explain to the customer how their data is used before ticking.",
+    "noPermission": "You can't see the consent text with your permissions. Explain to the customer how their data is used before ticking."
   },
   "blacklist": {
     "title": "Block customer",
@@ -182,7 +184,10 @@
     "occasions": "Occasions",
     "visits": "Visits",
     "vip": "VIP",
-    "wallet": "Wallet"
+    "wallet": "Wallet",
+    "marketing": "Marketing",
+    "loyalty": "Loyalty",
+    "audit": "Change log"
   },
   "profile": {
     "contact": "Contact",
@@ -208,7 +213,11 @@
     "none": "Nothing yet",
     "deleteTitle": "Delete “{{value}}”?",
     "deleteHint": "It's removed from the customer's profile and the cashier won't see it.",
-    "deleted": "Deleted"
+    "deleted": "Deleted",
+    "editTitle": "Edit the preference",
+    "saved": "Saved",
+    "typeLocked": "The type can't be changed. To change it, delete this one and add a new one.",
+    "hintEdit": "Allergies show to the cashier and the kitchen. Every change is recorded."
   },
   "addresses": {
     "add": "Add address",
@@ -359,7 +368,9 @@
     "type": "Type",
     "balanceAfter": "Balance after",
     "details": "Details",
-    "locked": "This profile is closed: the wallet can only be viewed."
+    "locked": "This profile is closed: the wallet can only be viewed.",
+    "decimalsHint_one": "Up to {{count}} decimal place",
+    "decimalsHint_other": "Up to {{count}} decimal places"
   },
   "segments": {
     "title": "Segments",
@@ -698,6 +709,62 @@
     "consent": "The customer must agree first",
     "preferenceDuplicate": "Already on the profile",
     "customer": "Choose a customer",
-    "rectifyEmpty": "Fill at least one corrected field"
+    "rectifyEmpty": "Fill at least one corrected field",
+    "precision_one": "Use at most {{count}} decimal place",
+    "precision_other": "Use at most {{count}} decimal places"
+  },
+  "audit": {
+    "title": "Customer change log",
+    "description": "Every change to customer files: who made it, when, and which fields changed.",
+    "hint": "Every change to this file, newest first. Only the changed fields are listed, not their values.",
+    "empty": "No changes recorded",
+    "emptyHint": "Changes to customer files will show here.",
+    "from": "From",
+    "to": "To",
+    "by": "By {{name}}",
+    "bySystem": "By the system",
+    "fieldsLine": "Changed: {{fields}}",
+    "change": "Change",
+    "openCustomer": "Open the customer",
+    "otherField": "Other field",
+    "actions": {
+      "created": "Created",
+      "updated": "Updated",
+      "phone_changed": "Phone changed",
+      "blocked": "Blocked",
+      "unblocked": "Unblocked",
+      "merged": "Merged",
+      "anonymized": "Anonymized",
+      "deleted": "Deleted",
+      "preference_added": "Preference added",
+      "preference_updated": "Preference updated",
+      "preference_removed": "Preference removed",
+      "address_added": "Address added",
+      "address_updated": "Address updated",
+      "address_removed": "Address removed",
+      "note_added": "Note added",
+      "note_removed": "Note removed",
+      "occasion_added": "Occasion added",
+      "occasion_removed": "Occasion removed",
+      "wallet_topup": "Wallet top-up",
+      "wallet_adjust": "Wallet adjustment",
+      "vip_override": "VIP changed by hand",
+      "consent_recorded": "Consent recorded"
+    },
+    "fields": {
+      "full_name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "birth_date": "Date of birth",
+      "gender": "Gender",
+      "preferred_language": "Language",
+      "notes": "Notes",
+      "is_blacklisted": "Blocked",
+      "blacklist_reason": "Block reason",
+      "consent": "Consent",
+      "address": "Address",
+      "vip_tier": "VIP tier",
+      "tags": "Tags"
+    }
   }
 }

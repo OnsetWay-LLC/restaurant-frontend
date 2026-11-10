@@ -649,6 +649,65 @@
         "group_one": "Die Küche hat eine Bestelländerung nicht bestätigt",
         "group_other": "Die Küche hat {{count}} Bestelländerungen nicht bestätigt"
       }
+    },
+    "rtg": {
+      "low_rating": {
+        "title": "Niedrige Bewertung bei Bestellung {{order_no}}",
+        "group_one": "Eine niedrige Gästebewertung",
+        "group_other": "{{count}} niedrige Gästebewertungen"
+      },
+      "low_item_rating": {
+        "title": "Ein Gericht wurde bei Bestellung {{order_no}} niedrig bewertet",
+        "group_one": "Eine niedrige Gerichtbewertung",
+        "group_other": "{{count}} niedrige Gerichtbewertungen"
+      }
+    },
+    "qlt": {
+      "alert_critical": {
+        "title": "Kritischer Qualitätsalarm",
+        "group_one": "Kritischer Qualitätsalarm",
+        "group_other": "{{count}} kritische Qualitätsalarme"
+      },
+      "alert_warning": {
+        "title": "Qualitätsalarm",
+        "group_one": "Qualitätsalarm",
+        "group_other": "{{count}} Qualitätsalarme"
+      },
+      "alert_info": {
+        "title": "Qualitätshinweis"
+      },
+      "approval_pending": {
+        "title": "Ein Qualitätseintrag wartet auf Ihre Freigabe",
+        "group_one": "Ein Qualitätseintrag wartet auf Ihre Freigabe",
+        "group_other": "{{count}} Qualitätseinträge warten auf Ihre Freigabe"
+      },
+      "approval_result": {
+        "title": "Über Ihre Qualitätsanfrage wurde entschieden"
+      }
+    },
+    "recipe": {
+      "approval_pending": {
+        "title": "Eine Rezeptversion wartet auf Ihre Freigabe",
+        "group_one": "Eine Rezeptversion wartet auf Ihre Freigabe",
+        "group_other": "{{count}} Rezeptversionen warten auf Ihre Freigabe"
+      },
+      "approved": {
+        "title": "Ihr Rezept wurde freigegeben"
+      },
+      "rejected": {
+        "title": "Ihr Rezept wurde zurückgegeben"
+      },
+      "substitute_pending": {
+        "title": "Eine Ersatzzutat wartet auf Ihre Freigabe",
+        "group_one": "Eine Ersatzzutat wartet auf Ihre Freigabe",
+        "group_other": "{{count}} Ersatzzutaten warten auf Ihre Freigabe"
+      },
+      "substitute_approved": {
+        "title": "Ihr Ersatz wurde freigegeben"
+      },
+      "substitute_rejected": {
+        "title": "Ihr Ersatz wurde abgelehnt"
+      }
     }
   },
   "announcement": {

@@ -1,0 +1,160 @@
+{
+  "glue": {
+    "title": "Module links",
+    "description": "How modules work together: central numbering, posting rules, cost centers, platform ratings, unpaid online orders, table holds and blocked customers.",
+    "saved": "Settings saved.",
+    "apply": "Apply",
+    "readOnly": "You can view these settings but not change them.",
+    "sections": {
+      "switches": "Links",
+      "switchesHint": "Turn each link on or off.",
+      "orders": "Orders and customers",
+      "ordersHint": "Unpaid online orders, reserved tables at the till, and blocked customers.",
+      "status": "Health",
+      "statusHint": "Things that may need attention.",
+      "costCenters": "Default cost center per branch",
+      "costCentersHint": "Entries of a branch get this cost center when none is chosen."
+    },
+    "switches": {
+      "numbering_central": {
+        "label": "Central document numbering",
+        "hint": "Sales, inventory, transfers and purchasing take their numbers from the numbering settings. Number shapes may change."
+      },
+      "journal_numbering_central": {
+        "label": "Central journal entry numbering",
+        "hint": "Journal entries are numbered with the year, like JE-2026-000346."
+      },
+      "posting_rules_enabled": {
+        "label": "Use posting rules",
+        "hint": "Try the active posting rules first; when none matches, the standard entries are posted."
+      },
+      "auto_cost_center_tagging": {
+        "label": "Tag cost centers automatically",
+        "hint": "Entries get the cost center of their source."
+      },
+      "branch_cost_center_fallback": {
+        "label": "Fall back to the branch cost center",
+        "hint": "When an entry has no cost center, use the branch's default."
+      },
+      "cost_center_sync": {
+        "label": "Keep cost centers in sync",
+        "hint": "A cost center created in the organisation appears in accounting, and the other way round."
+      },
+      "rating_sink_enabled": {
+        "label": "Bring in delivery platform ratings",
+        "hint": "Ratings from delivery platforms are added to ratings every 5 minutes."
+      },
+      "drc_unpaid_auto_cancel": {
+        "label": "Cancel unpaid online orders",
+        "hint": "Online orders still unpaid after the time limit are cancelled."
+      }
+    },
+    "timeout": "Payment time limit (minutes)",
+    "timeoutHint": "From {{min}} to {{max}} minutes.",
+    "timeoutError": "Enter a whole number from {{min}} to {{max}}.",
+    "holdMode": "Reserved table at the till",
+    "holdModeHint": "What happens when a cashier opens an order on a table booked soon.",
+    "holdModes": {
+      "off": "Do nothing",
+      "warn": "Warn only",
+      "confirm": "Ask to confirm",
+      "block": "Don't allow"
+    },
+    "holdMinutes": "Booking hold (minutes before)",
+    "holdMinutesHint": "From {{min}} to {{max}} minutes.",
+    "holdMinutesError": "Enter a whole number from {{min}} to {{max}}.",
+    "blacklistMode": "Blocked customers at the till",
+    "blacklistModeHint": "Linking a blocked customer, or letting them pay on account, by cheque, wallet or points.",
+    "blacklistModes": {
+      "off": "Allow",
+      "warn": "Warn only",
+      "block": "Don't allow"
+    },
+    "numberingNotice": "Central numbering is on",
+    "numberingNoticeHint": "New documents may have a different number shape (prefix, length, yearly reset). Numbers stay in sequence with no gaps.",
+    "status": {
+      "numbering": "Document types using central numbering",
+      "wiredOf": "{{wired}} of {{total}}",
+      "enforceActivation": "Module activation check",
+      "on": "On",
+      "off": "Off",
+      "ratings_pending_sync": "Ratings waiting to sync",
+      "cost_center_drift": "Cost centers out of sync",
+      "unpaid_drc_orders": "Unpaid online orders",
+      "reservations_without_table": "Bookings without a table",
+      "kiosk_refunds_open": "Kiosk refunds still open",
+      "tables_with_booking_next_4h": "Tables booked in the next 4 hours"
+    },
+    "branch": "Branch",
+    "costCenter": "Cost center",
+    "noCostCenter": "None",
+    "resync": "Repair sync",
+    "resynced_one": "{{count}} cost center repaired.",
+    "resynced_other": "{{count}} cost centers repaired."
+  },
+  "numbering": {
+    "title": "Document numbering",
+    "description": "Prefix, number length and next number for each document type, per year.",
+    "year": "Year",
+    "empty": "No document types",
+    "centralNotice": "Numbers are reserved when a document is approved, not while it's a draft",
+    "centralNoticeHint": "With central numbering on, the shape of document numbers may change. Numbers stay in sequence with no gaps.",
+    "type": "Document",
+    "prefix": "Prefix",
+    "prefixHint": "1 to 6 English capital letters or digits.",
+    "digits": "Number length",
+    "digitsHint": "From {{min}} to {{max}} digits.",
+    "lastNumber": "Last number in {{year}}",
+    "notUsedYet": "None used yet",
+    "nextNumber": "Next number",
+    "preview": "Next number will look like",
+    "previewHint": "Expected shape (applies once this module is linked)",
+    "appliesLater": "Applies later",
+    "notWired": "Prefix and length apply later",
+    "notWiredHint": "This module still builds its own numbers. The next number takes effect now; prefix and length apply once the module is linked.",
+    "lastUsed": "Last number used in {{year}}: {{last}}. The next number must be higher.",
+    "unused": "No number has been used in {{year}} yet.",
+    "reserveNote": "A number is reserved when the document is approved, not while it's a draft.",
+    "reset": {
+      "yearly": "Restarts every year",
+      "never": "Never restarts"
+    },
+    "edit": "Edit",
+    "editTitle": "Numbering — {{type}}",
+    "editHint": "Only what you change is saved.",
+    "save": "Save",
+    "saved": "Numbering saved.",
+    "history": "History",
+    "historyTitle": "Changes — {{type}}",
+    "historyEmpty": "No changes yet.",
+    "close": "Close",
+    "actions": "Actions",
+    "unknownType": "Document",
+    "errors": {
+      "prefix": "Use 1 to 6 English capital letters or digits.",
+      "digits": "Use {{min}} to {{max}} digits.",
+      "nextNumber": "Enter a whole number of 1 or more.",
+      "belowUsed": "Must be higher than the last number used ({{last}}).",
+      "tooLarge": "This number is longer than the number length."
+    },
+    "types": {
+      "inv_in": "Stock receipt voucher",
+      "inv_out": "Stock issue voucher",
+      "inv_transfer": "Warehouse transfer",
+      "inv_count": "Stock count",
+      "sal_quote": "Quotation",
+      "sal_order": "Sales order",
+      "sal_contract": "Contract",
+      "sal_invoice": "Sales invoice",
+      "sal_receipt": "Receipt voucher",
+      "sal_credit_note": "Credit note",
+      "sal_delivery_note": "Delivery note",
+      "sal_payment": "Payment voucher",
+      "pur_request": "Purchase request",
+      "pur_order": "Purchase order",
+      "pur_receipt": "Goods receipt",
+      "pur_invoice": "Supplier invoice",
+      "acc_journal": "Journal entry"
+    }
+  }
+}

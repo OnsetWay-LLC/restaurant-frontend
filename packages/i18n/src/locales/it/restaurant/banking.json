@@ -519,7 +519,11 @@
     "statuses": {
       "pending": "In attesa",
       "cleared": "Incassato",
-      "cancelled": "Annullato"
+      "cancelled": "Annullato",
+      "deposited": "Versato",
+      "bounced": "Insoluto",
+      "replaced": "Sostituito",
+      "other": "Altro"
     },
     "empty": "Ancora nessun assegno emesso",
     "emptyHint": "Emetti un assegno per un pagamento a fornitore fatto con assegno.",
@@ -527,7 +531,8 @@
       "due_date": "Cambia data di scadenza",
       "clear": "Segna come incassato",
       "cancel": "Annulla assegno",
-      "stop_payment": "Blocca pagamento"
+      "stop_payment": "Blocca pagamento",
+      "bounce": "Registra insoluto"
     },
     "done": {
       "clear": "Assegno incassato.",
@@ -558,13 +563,62 @@
       "cancelled": "Annullato",
       "stop_payment": "Pagamento bloccato",
       "stopped": "Pagamento bloccato",
-      "other": "Modifica"
+      "other": "Modifica",
+      "bounced": "Insoluto",
+      "replaced": "Sostituito"
     },
     "voidPaymentTitle": "Annulla il pagamento al fornitore",
     "voidPaymentHint": "Così la fattura risulta di nuovo non pagata.",
     "voidPayment": "Annulla pagamento al fornitore",
     "voidPaymentSheetHint": "Il pagamento viene annullato negli Acquisti e le sue fatture tornano non pagate.",
     "paymentVoided": "Pagamento al fornitore annullato.",
-    "openPayments": "Apri pagamenti ai fornitori"
+    "openPayments": "Apri pagamenti ai fornitori",
+    "bounce": {
+      "hint": "La banca ha restituito l'assegno. La scrittura del pagamento viene stornata.",
+      "reason": "Motivo dell'insoluto",
+      "chooseReason": "Scegli un motivo",
+      "reasonRequired": "Scegli un motivo.",
+      "note": "Nota",
+      "noteRequired": "Scrivi una nota per “Altro”.",
+      "reasons": {
+        "insufficient_funds": "Fondi insufficienti",
+        "signature_mismatch": "Firma non corrispondente",
+        "account_closed": "Conto chiuso",
+        "stopped_by_drawer": "Bloccato dal traente",
+        "other": "Altro"
+      },
+      "reopen": "Riapri le fatture pagate",
+      "reopenHint": "Le fatture tornano a essere non pagate e un assegno sostitutivo può saldarle.",
+      "parkHint": "Le fatture restano pagate; l'importo viene tenuto da parte per essere saldato a mano.",
+      "done": "Insoluto registrato.",
+      "bannerTitle": "Questo assegno è insoluto",
+      "reopenedList": "Queste fatture sono di nuovo aperte:",
+      "parked": "Le fatture sono state mantenute come pagate; salda l'importo a mano.",
+      "replaceNext": "Passo successivo: emetti un assegno sostitutivo per il fornitore."
+    }
+  },
+  "alerts": {
+    "title": "Avvisi sugli assegni",
+    "description": "Avvisi di scadenza per gli assegni emessi, con l'esito reale di ogni e-mail.",
+    "run": "Esegui ora",
+    "ran_one": "1 avviso controllato.",
+    "ran_other": "{{count}} avvisi controllati.",
+    "ranEmail": "E-mail in coda: {{queued}} · posta non configurata: {{notConfigured}} · senza destinatari: {{noRecipients}} · non riuscite: {{failed}}",
+    "empty": "Nessun avviso sugli assegni",
+    "when": "Quando",
+    "channels": "Canali",
+    "email": "E-mail",
+    "channel": {
+      "email": "E-mail",
+      "in_app": "Nell'app"
+    },
+    "emailStatus": {
+      "none": "Nessuna e-mail",
+      "queued": "In coda",
+      "not_configured": "Posta non configurata",
+      "no_recipients": "Nessun destinatario",
+      "failed": "Non riuscita"
+    },
+    "delivery": "Inviate {{sent}} · non riuscite {{failed}}"
   }
 }

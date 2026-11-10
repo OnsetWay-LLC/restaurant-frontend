@@ -339,8 +339,39 @@
       "errors": {
         "phrase": "Scrivi {{phrase}} esattamente.",
         "password": "Inserisci la tua password."
-      }
-    }
+      },
+      "signInAgain": "Accedi di nuovo — l'app si ricaricherà."
+    },
+    "nightly": {
+      "title": "Backup automatico",
+      "enabled": "Esegui un backup automaticamente",
+      "hint": "Nessun backup automatico è ancora stato eseguito.",
+      "last": "Ultimo backup automatico: {{date}}",
+      "hour": "Ora (ora del server, 0–23)",
+      "hourError": "Inserisci un'ora da 0 a 23.",
+      "retention": "Conserva i backup per (giorni)",
+      "retentionHint": "I backup automatici più vecchi vengono eliminati. I backup manuali e l'ultimo backup valido vengono conservati.",
+      "retentionError": "Inserisci da 1 a 3650 giorni.",
+      "interval": "Frequenza",
+      "every_one": "Ogni ora",
+      "every_other": "Ogni {{count}} ore",
+      "save": "Salva"
+    },
+    "kinds": {
+      "manual": "Manuale",
+      "scheduled": "Automatico",
+      "pre_restore": "Prima del ripristino"
+    },
+    "kindFilter": "Tipo di backup",
+    "allKinds": "Tutti i tipi",
+    "fileMissing": "File rimosso dal server",
+    "download": "Scarica",
+    "downloadWarning": "Questo file contiene tutti i dati di clienti e personale. Conservalo in un posto sicuro.",
+    "delete": "Elimina",
+    "deleteTitle": "Elimina backup",
+    "deleteHint": "Backup del {{date}}.",
+    "deleteWarning": "Il file di backup verrà rimosso dal server e non potrà essere ripristinato.",
+    "deleted": "Backup eliminato."
   },
   "restoreRequests": {
     "title": "Approvazioni di ripristino",

@@ -128,5 +128,216 @@
       "high": "alta",
       "critical": "critica"
     }
+  },
+  "kds": {
+    "close": "Chiudi",
+    "save": "Salva",
+    "saved": "Salvato",
+    "target": "Obiettivo",
+    "reason": "Motivo",
+    "note": "Nota",
+    "printer": "Stampante",
+    "stationPrinter": "La stampante della postazione",
+    "reprinted": "Inviato di nuovo alla stampante",
+    "priorityHint": "Le comande urgenti salgono in cima a tutti gli schermi.",
+    "noOtherStation": "Non c'è un'altra postazione in questa sede.",
+    "noCourses": "Questo ordine non ha portate.",
+    "noEvents": "Non è ancora successo nulla su questa comanda.",
+    "fire": "Lancia ora",
+    "hold": "Trattieni",
+    "fired": "La portata è stata inviata in cucina",
+    "firedEarly": "La portata è stata inviata prima della fine della precedente",
+    "voidHint": "Il piatto è in preparazione. Un responsabile conferma l'annullamento.",
+    "posActionRequired": "Annullato. La cassa deve aggiornare il conto.",
+    "rushOn": "Ora di punta a {{stations}}",
+    "rushHint": "Troppe comande insieme: lo schermo mostra solo l'essenziale.",
+    "heldItems_one": "{{count}} piatto aspetta la portata successiva",
+    "heldItems_other": "{{count}} piatti aspettano la portata successiva",
+    "recalled_one": "Richiamato una volta",
+    "recalled_other": "Richiamato {{count}} volte",
+    "priority": {
+      "0": "Normale",
+      "1": "Alta",
+      "2": "Urgente"
+    },
+    "views": {
+      "overview": "Postazioni",
+      "printing": "Stampa",
+      "settings": "Impostazioni"
+    },
+    "actions": {
+      "priority": "Priorità",
+      "courses": "Portate",
+      "move": "Sposta a un'altra postazione",
+      "reprint": "Stampa di nuovo",
+      "history": "Storico della comanda",
+      "more": "Altro su {{name}}"
+    },
+    "itemStatus": {
+      "queued": "In attesa",
+      "cooking": "In cottura",
+      "ready": "Pronto",
+      "bumped": "Servito",
+      "void_requested": "Annullamento richiesto",
+      "voided": "Annullato"
+    },
+    "itemActions": {
+      "start": "Inizia",
+      "ready": "Pronto",
+      "bump": "Fatto",
+      "recall": "Richiama",
+      "void-request": "Chiedi di annullare",
+      "void-confirm": "Conferma annullamento",
+      "void-reject": "Mantieni"
+    },
+    "sheets": {
+      "priority": "Priorità dell'ordine {{number}}",
+      "move": "Sposta l'ordine {{number}}",
+      "reprint": "Stampa di nuovo l'ordine {{number}}",
+      "courses": "Portate dell'ordine {{number}}",
+      "history": "Storico dell'ordine {{number}}",
+      "void": "Annulla {{name}}",
+      "item-more": "Segnala un problema con {{name}}"
+    },
+    "courseStatus": {
+      "held": "Trattenuta",
+      "fired": "Inviata",
+      "in_progress": "In cottura",
+      "completed": "Fatta",
+      "bumped": "Fatta"
+    },
+    "events": {
+      "start": "Iniziato",
+      "ready": "Pronto",
+      "bump": "Fatto",
+      "recall": "Richiamato",
+      "void_request": "Annullamento richiesto",
+      "void_confirm": "Annullamento confermato",
+      "void_reject": "Annullamento rifiutato",
+      "priority": "Priorità cambiata",
+      "move": "Spostato a un'altra postazione",
+      "reprint": "Stampato di nuovo",
+      "other": "Aggiornato"
+    },
+    "report86": {
+      "tab": "Esaurito",
+      "hint": "Il piatto non viene più venduto finché non torna disponibile.",
+      "submit": "Segnala esaurito",
+      "done": "Segnalato come esaurito",
+      "already": "Già segnalato come esaurito",
+      "reasons": {
+        "out_of_stock": "Scorte finite",
+        "ingredient_missing": "Manca un ingrediente",
+        "equipment_failure": "Guasto di un'attrezzatura",
+        "quality_issue": "Problema di qualità",
+        "other": "Altro"
+      }
+    },
+    "waste": {
+      "tab": "Scarto",
+      "hint": "Registra il cibo buttato. Il controllo qualità lo verifica.",
+      "submit": "Registra scarto",
+      "done": "Scarto registrato per la verifica",
+      "qty": "Quantità",
+      "qtyHint": "Lascia vuoto per tutto il piatto.",
+      "qtyBad": "Inserisci una quantità maggiore di zero e non superiore al piatto.",
+      "reasons": {
+        "spoiled": "Rovinato",
+        "burnt": "Bruciato",
+        "dropped": "Caduto",
+        "wrong_prep": "Preparato male",
+        "customer_return": "Restituito dal cliente",
+        "other": "Altro"
+      }
+    },
+    "overview": {
+      "title": "Carico delle postazioni",
+      "empty": "Ancora nessuna postazione in questa sede",
+      "rush": "Ora di punta",
+      "load": "Carico",
+      "rushOn": "Avvia ora di punta",
+      "rushOff": "Termina ora di punta",
+      "suggestions": "Suggerimenti per dividere il lavoro",
+      "active_one": "{{count}} comanda",
+      "active_other": "{{count}} comande",
+      "overdue_one": "{{count}} in ritardo",
+      "overdue_other": "{{count}} in ritardo",
+      "suggestMove_one": "Sposta {{count}} comanda da {{from}} a {{to}}",
+      "suggestMove_other": "Sposta {{count}} comande da {{from}} a {{to}}"
+    },
+    "printing": {
+      "noAccess": "Non hai accesso alla stampa di cucina.",
+      "jobs": "Lavori di stampa",
+      "job": "Lavoro di stampa",
+      "noJobs": "Nessun lavoro di stampa",
+      "process": "Stampa ora i lavori in attesa",
+      "processed": "Lavori in attesa inviati alle stampanti",
+      "reprint": "Ristampa",
+      "attempts_one": "{{count}} tentativo",
+      "attempts_other": "{{count}} tentativi",
+      "status": {
+        "all": "Tutti",
+        "queued": "In attesa",
+        "printed": "Stampato",
+        "failed": "Fallito",
+        "rerouted": "Inviato alla riserva"
+      },
+      "printers": "Stampanti di cucina",
+      "add": "Aggiungi stampante",
+      "edit": "Modifica {{name}}",
+      "noPrinters": "Ancora nessuna stampante di cucina",
+      "noPrintersHint": "Senza stampante, le comande compaiono solo sullo schermo.",
+      "mock": "Stampante di prova (scrive solo nel registro)",
+      "network": "Stampante di rete",
+      "inactive": "Spenta",
+      "test": "Prova",
+      "tested": "Pagina di prova inviata",
+      "name": "Nome",
+      "nameBad": "Inserisci almeno 2 caratteri.",
+      "address": "Indirizzo",
+      "addressHint": "L'indirizzo di rete della stampante, se ce l'ha.",
+      "active": "In uso"
+    },
+    "settings": {
+      "readOnly": "Puoi vedere queste impostazioni ma non modificarle.",
+      "branch": "Valori predefiniti della sede",
+      "stations": "Postazioni",
+      "noStations": "Ancora nessuna postazione in questa sede",
+      "editStation": "Impostazioni di {{name}}",
+      "stationHint": "Lascia un campo vuoto per usare il valore della sede.",
+      "default": "Predefinito",
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minuti",
+      "printer": "Stampante",
+      "fallbackPrinter": "Stampante di riserva",
+      "fallbackHint": "Usata dopo 3 tentativi falliti sulla stampante principale.",
+      "samePrinter": "Scegli un'altra stampante di riserva.",
+      "noPrinter": "Nessuna",
+      "fields": {
+        "target": "Tempo obiettivo",
+        "default_target_prep_seconds": "Tempo obiettivo (minuti)",
+        "warn_pct": "Arancione a (% dell'obiettivo)",
+        "critical_pct": "Rosso a (% dell'obiettivo)",
+        "rush_threshold": "Ora di punta da (comande aperte)",
+        "rush_exit_pct": "Fine ora di punta sotto (% del livello di punta)",
+        "recall_window_seconds": "Richiamo consentito per (secondi)",
+        "auto_fire_delay_seconds": "Portata successiva dopo (secondi)",
+        "course_auto_hold": "Trattieni le portate successive"
+      },
+      "hints": {
+        "default_target_prep_seconds": "Quanto dovrebbe durare una comanda.",
+        "warn_pct": "Il timer diventa arancione.",
+        "critical_pct": "Il timer diventa rosso.",
+        "rush_threshold": "Una postazione va in ora di punta con questo numero di comande.",
+        "rush_exit_pct": "L'ora di punta finisce quando le comande scendono sotto questa quota.",
+        "recall_window_seconds": "Dopo questo tempo, solo lo chef può richiamare un piatto.",
+        "auto_fire_delay_seconds": "Attesa dopo la fine della portata precedente.",
+        "course_auto_hold": "Parte subito solo la prima portata; le altre aspettano."
+      },
+      "problems": {
+        "range": "Inserisci un numero intero nell'intervallo consentito.",
+        "order": "Il rosso deve essere maggiore dell'arancione."
+      }
+    }
   }
 }

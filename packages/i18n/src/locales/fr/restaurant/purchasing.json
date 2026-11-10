@@ -498,7 +498,8 @@
       "sent": "E-mail envoyé",
       "failed": "E-mail échoué",
       "viewed": "Ouvert",
-      "responded": "Répondu"
+      "responded": "Répondu",
+      "no_response": "Aucune réponse"
     },
     "comparison": "Comparer et attribuer",
     "recommended": "Recommandé",
@@ -867,7 +868,8 @@
     },
     "methods": {
       "value": "Valeur",
-      "qty": "Quantité"
+      "qty": "Quantité",
+      "weight": "Poids"
     }
   },
   "statements": {
@@ -992,6 +994,149 @@
       "tax_rate": "Taux",
       "net_amount": "Hors taxes",
       "tax_amount": "Taxe"
+    }
+  },
+  "gaps": {
+    "items": {
+      "formDescription": "Un article et une unité peuvent avoir plusieurs périodes de prix, tant que leurs dates ne se chevauchent pas.",
+      "overlap": "Ces dates chevauchent un autre prix convenu pour cet article et cette unité ({{from}} – {{to}}).",
+      "open": "ouvert"
+    },
+    "orders": {
+      "expiredTitle": "Le prix convenu est expiré",
+      "expiredLine": "{{name}} : {{price}}, expiré le {{date}}",
+      "confirmExpiredTitle": "Utiliser le prix convenu expiré ?",
+      "confirmExpiredDescription": "Le prix convenu du fournisseur {{price}} a expiré le {{date}}. Utilisez-le quand même, ou annulez et saisissez le prix sur la ligne.",
+      "useExpired": "Utiliser l'ancien prix",
+      "agreedPrice": "Prix convenu",
+      "priceDiff": "Écart",
+      "source": {
+        "agreed": "Prix convenu",
+        "agreed_expired": "Prix convenu expiré",
+        "manual": "Prix saisi"
+      },
+      "belowMoqTitle": "Inférieur au minimum de commande du fournisseur",
+      "belowMoqDescription": "Certaines quantités sont inférieures au minimum accepté par ce fournisseur. Envoyer quand même la commande pour approbation ?",
+      "submitAnyway": "Envoyer quand même"
+    },
+    "suggestions": {
+      "title": "Suggestions de retour",
+      "description": "Quantités refusées à la réception, à régler avec le fournisseur.",
+      "empty": "Aucune suggestion de retour",
+      "emptyHint": "Une suggestion s'ouvre lorsqu'une réception comportant des quantités refusées est comptabilisée.",
+      "receipt": "Réception",
+      "created": "Ouverte le",
+      "qty": "Quantité refusée",
+      "decidedAt": "Décidée le",
+      "note": "Note",
+      "notReturn": "Ce n'est pas un document de retour : la quantité refusée n'est jamais entrée en stock, aucune écriture de stock ou comptable n'est donc passée.",
+      "otherReason": "Autre",
+      "confirm": "Confirmer",
+      "dismiss": "Écarter",
+      "confirmed": "Suggestion confirmée.",
+      "dismissed": "Suggestion écartée.",
+      "confirmTitle": "Confirmer le retour pour {{number}} ?",
+      "confirmDescription": "Enregistre que les quantités refusées retournent au fournisseur.",
+      "dismissTitle": "Écarter la suggestion pour {{number}} ?",
+      "dismissDescription": "Rien ne retourne au fournisseur pour cette réception.",
+      "status": {
+        "draft": "En attente de décision",
+        "confirmed": "Confirmée",
+        "dismissed": "Écartée"
+      }
+    },
+    "expiring": {
+      "title": "Accords bientôt échus",
+      "description": "Prix convenus avec les fournisseurs qui se terminent dans le délai choisi.",
+      "search": "Rechercher par fournisseur ou article",
+      "window": "Se terminant dans",
+      "within_one": "Dans {{count}} jour",
+      "within_other": "Dans {{count}} jours",
+      "left": "Temps restant",
+      "daysLeft_one": "{{count}} jour restant",
+      "daysLeft_other": "{{count}} jours restants",
+      "empty": "Aucun accord bientôt échu",
+      "emptyHint": "Essayez une période plus longue."
+    },
+    "weights": {
+      "title": "Poids des articles",
+      "description": "Poids par unité de base, utilisé pour répartir les frais d'approche au poids.",
+      "search": "Rechercher par article",
+      "add": "Ajouter un poids",
+      "edit": "Modifier le poids de {{name}}",
+      "remove": "Supprimer le poids de {{name}}",
+      "removeTitle": "Supprimer le poids de {{name}} ?",
+      "removeDescription": "Les frais d'approche répartis au poids en auront de nouveau besoin.",
+      "removed": "Poids de {{name}} supprimé.",
+      "saved": "Poids de {{name}} enregistré.",
+      "formDescription": "Kilogrammes pour une unité de base de l'article.",
+      "weight": "Poids (kg par unité de base)",
+      "weightHint": "Supérieur à 0, jusqu'à 6 décimales.",
+      "invalid": "Saisissez un poids supérieur à 0 avec 6 décimales au plus.",
+      "perUnit": "{{weight}} kg",
+      "unnamed": "Article",
+      "empty": "Aucun poids d'article",
+      "emptyHint": "Ajoutez les poids des articles sur lesquels vous répartissez les coûts au poids.",
+      "methodHint": "Chaque article des réceptions choisies doit avoir un poids.",
+      "missing_one": "{{count}} article n'a pas de poids, le coût ne peut donc pas être réparti au poids.",
+      "missing_other": "{{count}} articles n'ont pas de poids, le coût ne peut donc pas être réparti au poids.",
+      "open": "Définir les poids des articles"
+    },
+    "fx": {
+      "currency": "Devise de la facture",
+      "currencyHint": "Laissez vide pour la devise de la succursale. Trois lettres, p. ex. USD.",
+      "rate": "Taux de change",
+      "rateHint": "1 {{currency}} = combien dans la devise de la succursale. Vide = taux du jour.",
+      "rateNeedsCurrency": "Choisissez d'abord une devise.",
+      "badCurrency": "Saisissez un code de devise à trois lettres.",
+      "badRate": "Saisissez un taux supérieur à 0 avec 8 décimales au plus.",
+      "invoiceIn": "En {{currency}} au taux de {{rate}} (taux du {{date}})",
+      "amountsInBook": "Les montants ci-dessous sont dans la devise de la succursale.",
+      "originalDeclared": "Total déclaré sur la facture : {{amount}} {{currency}}.",
+      "stale": "Le taux utilisé est ancien ; vérifiez-le avant de comptabiliser.",
+      "inCurrency": "En {{currency}}",
+      "settlementRate": "Taux du jour du paiement ({{currency}})",
+      "settlementHint": "Taux de la facture : {{rate}}. Vide = taux du jour. La différence est comptabilisée en gain ou perte de change.",
+      "settlementHintNoRate": "Vide = taux du jour. La différence est comptabilisée en gain ou perte de change.",
+      "rateMissing": "Aucun taux de change de {{from}} vers {{to}} pour le {{date}}.",
+      "rateMissingHint": "Ajoutez le taux dans Comptabilité › Taux de change, ou saisissez-en un."
+    },
+    "payments": {
+      "inProgress": "Ce paiement est encore en cours de traitement.",
+      "inProgressHint": "Attendez deux secondes et appuyez de nouveau sur Payer — il ne sera pas payé deux fois.",
+      "reused": "Ce paiement a déjà été envoyé avec d'autres informations.",
+      "checkList": "Vérifiez la liste des paiements avant de réessayer",
+      "bounced": "Impayé : {{amount}}",
+      "bouncedTag": "Chèque impayé",
+      "fxDiff": "Écart de change {{amount}} (taux {{rate}})"
+    },
+    "scores": {
+      "title": "Scores fournisseurs mensuels",
+      "description": "Le score enregistré de chaque fournisseur par période, calculé chaque mois.",
+      "monthly": "Scores mensuels",
+      "live": "Score pour une période quelconque",
+      "periodTo": "Période se terminant le",
+      "period": "Période",
+      "final": "Score",
+      "overridden": "Modifié manuellement (calculé : {{computed}})",
+      "empty": "Aucun score enregistré",
+      "emptyHint": "Les scores sont enregistrés chaque mois, ou recalculez-les maintenant.",
+      "recalculate": "Recalculer",
+      "recalculateTitle": "Recalculer les scores fournisseurs",
+      "recalculateDescription": "Choisissez une période, ou laissez les deux dates vides pour le mois dernier.",
+      "recalculated": "Scores recalculés.",
+      "override": "Modifier le score de {{name}}",
+      "overrideTitle": "Modifier le score de {{name}}",
+      "overrideDescription": "Score calculé : {{computed}}. Votre score le remplace jusqu'à sa suppression.",
+      "overrideScore": "Score",
+      "overrideScoreHint": "De 0 à 100.",
+      "badScore": "Saisissez un score de 0 à 100.",
+      "overrideSaved": "Score modifié.",
+      "clearOverride": "Supprimer le score modifié de {{name}}",
+      "clearTitle": "Supprimer le score modifié de {{name}} ?",
+      "clearDescription": "Le score calculé est de nouveau utilisé.",
+      "clear": "Supprimer",
+      "cleared": "Score modifié supprimé."
     }
   }
 }

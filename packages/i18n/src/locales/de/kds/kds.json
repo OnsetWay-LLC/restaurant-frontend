@@ -128,5 +128,216 @@
       "high": "hoch",
       "critical": "kritisch"
     }
+  },
+  "kds": {
+    "close": "Schließen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "target": "Ziel",
+    "reason": "Grund",
+    "note": "Notiz",
+    "printer": "Drucker",
+    "stationPrinter": "Drucker der Station",
+    "reprinted": "Erneut an den Drucker gesendet",
+    "priorityHint": "Eilige Bons wandern auf allen Bildschirmen nach oben.",
+    "noOtherStation": "In dieser Filiale gibt es keine andere Station.",
+    "noCourses": "Diese Bestellung hat keine Gänge.",
+    "noEvents": "Auf diesem Bon ist noch nichts passiert.",
+    "fire": "Jetzt starten",
+    "hold": "Zurückhalten",
+    "fired": "Der Gang wurde an die Küche gesendet",
+    "firedEarly": "Der Gang wurde gesendet, bevor der vorherige fertig war",
+    "voidHint": "Der Artikel wird gerade gekocht. Eine Aufsichtsperson bestätigt die Stornierung.",
+    "posActionRequired": "Storniert. Die Kasse muss die Rechnung anpassen.",
+    "rushOn": "Stoßzeit an {{stations}}",
+    "rushHint": "Zu viele Bons auf einmal: Der Bildschirm zeigt nur das Wichtige.",
+    "heldItems_one": "{{count}} Artikel wartet auf den nächsten Gang",
+    "heldItems_other": "{{count}} Artikel warten auf den nächsten Gang",
+    "recalled_one": "Einmal zurückgeholt",
+    "recalled_other": "{{count}}-mal zurückgeholt",
+    "priority": {
+      "0": "Normal",
+      "1": "Hoch",
+      "2": "Eilig"
+    },
+    "views": {
+      "overview": "Stationen",
+      "printing": "Druck",
+      "settings": "Einstellungen"
+    },
+    "actions": {
+      "priority": "Priorität",
+      "courses": "Gänge",
+      "move": "An andere Station verschieben",
+      "reprint": "Erneut drucken",
+      "history": "Verlauf des Bons",
+      "more": "Mehr zu {{name}}"
+    },
+    "itemStatus": {
+      "queued": "Wartet",
+      "cooking": "In Arbeit",
+      "ready": "Fertig",
+      "bumped": "Serviert",
+      "void_requested": "Storno angefragt",
+      "voided": "Storniert"
+    },
+    "itemActions": {
+      "start": "Start",
+      "ready": "Fertig",
+      "bump": "Erledigt",
+      "recall": "Zurückholen",
+      "void-request": "Storno anfragen",
+      "void-confirm": "Storno bestätigen",
+      "void-reject": "Behalten"
+    },
+    "sheets": {
+      "priority": "Priorität der Bestellung {{number}}",
+      "move": "Bestellung {{number}} verschieben",
+      "reprint": "Bestellung {{number}} erneut drucken",
+      "courses": "Gänge der Bestellung {{number}}",
+      "history": "Verlauf der Bestellung {{number}}",
+      "void": "{{name}} stornieren",
+      "item-more": "Problem mit {{name}} melden"
+    },
+    "courseStatus": {
+      "held": "Zurückgehalten",
+      "fired": "Gesendet",
+      "in_progress": "In Arbeit",
+      "completed": "Erledigt",
+      "bumped": "Erledigt"
+    },
+    "events": {
+      "start": "Gestartet",
+      "ready": "Fertig",
+      "bump": "Erledigt",
+      "recall": "Zurückgeholt",
+      "void_request": "Storno angefragt",
+      "void_confirm": "Storno bestätigt",
+      "void_reject": "Storno abgelehnt",
+      "priority": "Priorität geändert",
+      "move": "An andere Station verschoben",
+      "reprint": "Erneut gedruckt",
+      "other": "Aktualisiert"
+    },
+    "report86": {
+      "tab": "Ausverkauft",
+      "hint": "Der Artikel wird nicht mehr verkauft, bis er wieder da ist.",
+      "submit": "Als ausverkauft melden",
+      "done": "Als ausverkauft gemeldet",
+      "already": "Bereits als ausverkauft gemeldet",
+      "reasons": {
+        "out_of_stock": "Nicht mehr auf Lager",
+        "ingredient_missing": "Eine Zutat fehlt",
+        "equipment_failure": "Geräteausfall",
+        "quality_issue": "Qualitätsproblem",
+        "other": "Sonstiges"
+      }
+    },
+    "waste": {
+      "tab": "Verlust",
+      "hint": "Weggeworfenes Essen erfassen. Die Qualitätskontrolle prüft es.",
+      "submit": "Verlust erfassen",
+      "done": "Verlust zur Prüfung erfasst",
+      "qty": "Menge",
+      "qtyHint": "Leer lassen für den ganzen Artikel.",
+      "qtyBad": "Gib eine Menge über null ein, die nicht größer als der Artikel ist.",
+      "reasons": {
+        "spoiled": "Verdorben",
+        "burnt": "Verbrannt",
+        "dropped": "Heruntergefallen",
+        "wrong_prep": "Falsch zubereitet",
+        "customer_return": "Vom Gast zurückgegeben",
+        "other": "Sonstiges"
+      }
+    },
+    "overview": {
+      "title": "Auslastung der Stationen",
+      "empty": "Noch keine Stationen in dieser Filiale",
+      "rush": "Stoßzeit",
+      "load": "Auslastung",
+      "rushOn": "Stoßzeit starten",
+      "rushOff": "Stoßzeit beenden",
+      "suggestions": "Vorschläge zur Entlastung",
+      "active_one": "{{count}} Bon",
+      "active_other": "{{count}} Bons",
+      "overdue_one": "{{count}} verspätet",
+      "overdue_other": "{{count}} verspätet",
+      "suggestMove_one": "{{count}} Bon von {{from}} nach {{to}} verschieben",
+      "suggestMove_other": "{{count}} Bons von {{from}} nach {{to}} verschieben"
+    },
+    "printing": {
+      "noAccess": "Du hast keinen Zugriff auf den Küchendruck.",
+      "jobs": "Druckaufträge",
+      "job": "Druckauftrag",
+      "noJobs": "Keine Druckaufträge",
+      "process": "Wartende Aufträge jetzt drucken",
+      "processed": "Wartende Aufträge an die Drucker gesendet",
+      "reprint": "Erneut drucken",
+      "attempts_one": "{{count}} Versuch",
+      "attempts_other": "{{count}} Versuche",
+      "status": {
+        "all": "Alle",
+        "queued": "Wartet",
+        "printed": "Gedruckt",
+        "failed": "Fehlgeschlagen",
+        "rerouted": "An Ersatzdrucker gesendet"
+      },
+      "printers": "Küchendrucker",
+      "add": "Drucker hinzufügen",
+      "edit": "{{name}} bearbeiten",
+      "noPrinters": "Noch keine Küchendrucker",
+      "noPrintersHint": "Ohne Drucker erscheinen Bons nur auf dem Bildschirm.",
+      "mock": "Testdrucker (schreibt nur ins Protokoll)",
+      "network": "Netzwerkdrucker",
+      "inactive": "Aus",
+      "test": "Test",
+      "tested": "Testseite gesendet",
+      "name": "Name",
+      "nameBad": "Gib mindestens 2 Zeichen ein.",
+      "address": "Adresse",
+      "addressHint": "Die Netzwerkadresse des Druckers, falls vorhanden.",
+      "active": "In Benutzung"
+    },
+    "settings": {
+      "readOnly": "Du kannst diese Einstellungen ansehen, aber nicht ändern.",
+      "branch": "Standardwerte der Filiale",
+      "stations": "Stationen",
+      "noStations": "Noch keine Stationen in dieser Filiale",
+      "editStation": "Einstellungen von {{name}}",
+      "stationHint": "Leeres Feld = Standardwert der Filiale.",
+      "default": "Standard",
+      "minutes_one": "{{count}} Minute",
+      "minutes_other": "{{count}} Minuten",
+      "printer": "Drucker",
+      "fallbackPrinter": "Ersatzdrucker",
+      "fallbackHint": "Wird nach 3 fehlgeschlagenen Versuchen am Hauptdrucker genutzt.",
+      "samePrinter": "Wähle einen anderen Ersatzdrucker.",
+      "noPrinter": "Keiner",
+      "fields": {
+        "target": "Zielzeit",
+        "default_target_prep_seconds": "Zielzeit (Minuten)",
+        "warn_pct": "Gelb ab (% der Zielzeit)",
+        "critical_pct": "Rot ab (% der Zielzeit)",
+        "rush_threshold": "Stoßzeit ab (offene Bons)",
+        "rush_exit_pct": "Stoßzeit endet unter (% der Stoßzeit-Schwelle)",
+        "recall_window_seconds": "Zurückholen erlaubt für (Sekunden)",
+        "auto_fire_delay_seconds": "Nächster Gang nach (Sekunden)",
+        "course_auto_hold": "Spätere Gänge zurückhalten"
+      },
+      "hints": {
+        "default_target_prep_seconds": "Wie lange ein Bon dauern soll.",
+        "warn_pct": "Der Timer wird gelb.",
+        "critical_pct": "Der Timer wird rot.",
+        "rush_threshold": "Eine Station geht bei dieser Bonzahl in die Stoßzeit.",
+        "rush_exit_pct": "Die Stoßzeit endet, wenn die Bons unter diesen Anteil fallen.",
+        "recall_window_seconds": "Danach kann nur der Küchenchef einen Artikel zurückholen.",
+        "auto_fire_delay_seconds": "Wartezeit, nachdem der vorherige Gang fertig ist.",
+        "course_auto_hold": "Nur der erste Gang wird sofort gesendet, die anderen warten."
+      },
+      "problems": {
+        "range": "Gib eine ganze Zahl im erlaubten Bereich ein.",
+        "order": "Rot muss höher sein als Gelb."
+      }
+    }
   }
 }

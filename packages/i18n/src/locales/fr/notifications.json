@@ -649,6 +649,65 @@
         "group_one": "La cuisine n'a pas confirmé une modification de commande",
         "group_other": "La cuisine n'a pas confirmé {{count}} modifications de commande"
       }
+    },
+    "rtg": {
+      "low_rating": {
+        "title": "Note basse sur la commande {{order_no}}",
+        "group_one": "Une note basse d'un client",
+        "group_other": "{{count}} notes basses de clients"
+      },
+      "low_item_rating": {
+        "title": "Un plat a reçu une note basse sur la commande {{order_no}}",
+        "group_one": "Une note basse sur un plat",
+        "group_other": "{{count}} notes basses sur des plats"
+      }
+    },
+    "qlt": {
+      "alert_critical": {
+        "title": "Alerte qualité critique",
+        "group_one": "Alerte qualité critique",
+        "group_other": "{{count}} alertes qualité critiques"
+      },
+      "alert_warning": {
+        "title": "Alerte qualité",
+        "group_one": "Alerte qualité",
+        "group_other": "{{count}} alertes qualité"
+      },
+      "alert_info": {
+        "title": "Information qualité"
+      },
+      "approval_pending": {
+        "title": "Un enregistrement qualité attend votre validation",
+        "group_one": "Un enregistrement qualité attend votre validation",
+        "group_other": "{{count}} enregistrements qualité attendent votre validation"
+      },
+      "approval_result": {
+        "title": "Une décision a été prise sur votre demande qualité"
+      }
+    },
+    "recipe": {
+      "approval_pending": {
+        "title": "Une version de recette attend votre validation",
+        "group_one": "Une version de recette attend votre validation",
+        "group_other": "{{count}} versions de recette attendent votre validation"
+      },
+      "approved": {
+        "title": "Votre recette a été validée"
+      },
+      "rejected": {
+        "title": "Votre recette a été renvoyée"
+      },
+      "substitute_pending": {
+        "title": "Un ingrédient de remplacement attend votre validation",
+        "group_one": "Un ingrédient de remplacement attend votre validation",
+        "group_other": "{{count}} ingrédients de remplacement attendent votre validation"
+      },
+      "substitute_approved": {
+        "title": "Votre remplacement a été validé"
+      },
+      "substitute_rejected": {
+        "title": "Votre remplacement a été refusé"
+      }
     }
   },
   "announcement": {

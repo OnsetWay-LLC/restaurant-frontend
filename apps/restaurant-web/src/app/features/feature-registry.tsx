@@ -104,6 +104,42 @@ import {
 } from "lucide-react";
 
 import {
+  CalendarClock as ReservationsIcon,
+  ConciergeBell as TableServiceIcon,
+  Globe as OnlineOrdersIcon,
+  MonitorSmartphone as KioskOrdersIcon,
+  Settings2 as OnlineSettingsIcon,
+} from "lucide-react";
+
+import {
+  KioskOrdersPage,
+} from "./dining/KioskOrdersPage";
+
+import {
+  KSK,
+} from "./dining/kiosk-common";
+
+import {
+  ServiceCallsPage,
+} from "./dining/ServiceCallsPage";
+
+import {
+  DRC,
+} from "./direct/direct-common";
+
+import {
+  OnlineOrdersPage,
+} from "./direct/OnlineOrdersPage";
+
+import {
+  OnlineSettingsPage,
+} from "./direct/OnlineSettingsPage";
+
+import {
+  ReservationsPage as TableBookingsPage,
+} from "./direct/ReservationsPage";
+
+import {
   Archive as EinArchiveIcon,
   DatabaseBackup as BackupIcon,
   EyeOff as FieldAccessIcon,
@@ -219,7 +255,48 @@ import {
 
 import {
   DLV,
+  DLV_OPS,
+  DLV_PLAT,
+  MAP as MAP_PERMS,
 } from "./delivery/delivery-permissions";
+
+import {
+  Banknote as DriverCashIcon,
+  ClipboardList as DeliveryOrdersIcon,
+  GitCompareArrows as DeliverySettlementIcon,
+  Map as MapSettingsIcon,
+  PlugZap as DeliveryPlatformIcon,
+  Radar as LiveDriversIcon,
+  ShoppingBag as PlatformOrdersIcon,
+} from "lucide-react";
+
+import {
+  DeliveryOrdersPage,
+} from "./delivery/orders/OrdersPage";
+
+import {
+  DriverCashPage,
+} from "./delivery/driver-cash/DriverCashPage";
+
+import {
+  PlatformOrdersPage,
+} from "./delivery/platform-orders/PlatformOrdersPage";
+
+import {
+  DeliverySettlementPage,
+} from "./delivery/settlement/SettlementPage";
+
+import {
+  DeliveryPlatformPage,
+} from "./delivery/platform/PlatformHubPage";
+
+import {
+  MapSettingsPage,
+} from "./delivery/maps/MapSettingsPage";
+
+import {
+  LiveDriversPage,
+} from "./delivery/maps/LiveDriversPage";
 
 import {
   TaxSetupPage,
@@ -646,6 +723,109 @@ import {
   RCP,
 } from "./recipes/recipes-common";
 
+/*
+ * PRODUCTION (K2/K3) + QUALITY (K4)
+ */
+import {
+  Ban as HoldIcon,
+  Factory as ProductionOrdersIcon,
+  GitPullRequestArrow as RecipeChangeIcon,
+  LayoutDashboard as ClarityIcon,
+  MessageSquareWarning as ComplaintIcon,
+  Recycle as ReworkIcon,
+  Siren as QualityAlertIcon,
+  Soup as StaffMealIcon,
+  Thermometer as HaccpIcon,
+} from "lucide-react";
+
+import {
+  ProductionOrderDetailPage,
+} from "./production/ProductionOrderDetailPage";
+
+import {
+  ProductionOrdersPage,
+} from "./production/ProductionOrdersPage";
+
+import {
+  ProductionSettingsPage,
+} from "./production/ProductionSettingsPage";
+
+import {
+  ReworksPage,
+} from "./production/ReworksPage";
+
+import {
+  PRD,
+} from "./production/prd-common";
+
+import {
+  KitchenClarityPage,
+} from "./production/planning/KitchenClarityPage";
+
+import {
+  PlanDetailPage,
+} from "./production/planning/PlanDetailPage";
+
+import {
+  PlanningSettingsPage,
+} from "./production/planning/PlanningSettingsPage";
+
+import {
+  PlansPage,
+} from "./production/planning/PlansPage";
+
+import {
+  RecipeChangeDetailPage,
+} from "./production/planning/RecipeChangeDetailPage";
+
+import {
+  RecipeChangesPage,
+} from "./production/planning/RecipeChangesPage";
+
+import {
+  PPL,
+} from "./production/planning/ppl-common";
+
+import {
+  BatchHoldsPage,
+} from "./quality/BatchHoldsPage";
+
+import {
+  ComplaintsPage,
+} from "./quality/ComplaintsPage";
+
+import {
+  CompliancePage,
+} from "./quality/CompliancePage";
+
+import {
+  HaccpPage,
+} from "./quality/HaccpPage";
+
+import {
+  QualityAlertsPage,
+} from "./quality/QualityAlertsPage";
+
+import {
+  QualitySettingsPage,
+} from "./quality/QualitySettingsPage";
+
+import {
+  StaffMealsPage,
+} from "./quality/StaffMealsPage";
+
+import {
+  VariancePage,
+} from "./quality/VariancePage";
+
+import {
+  WastePage,
+} from "./quality/WastePage";
+
+import {
+  QLT,
+} from "./quality/qlt-common";
+
 import {
   SuspendedItemsPage,
 } from "./menu/items/SuspendedItemsPage";
@@ -912,8 +1092,65 @@ import {
 } from "./banking/banking-features";
 
 import {
+  N7_FEATURES,
+} from "./accounting/n7-features";
+
+import {
+  BRANCH_CLOSE_FEATURES,
+} from "./accounting/periods/branch-close-features";
+
+import {
+  TAX_ENGINE_FEATURES,
+} from "./accounting/tax-engine/tax-engine-features";
+
+import {
+  EIN_FEATURES,
+} from "./tax/einvoicing/ein-features";
+
+import {
+  PUR_GAPS_FEATURES,
+} from "./purchasing/pur-gaps-features";
+
+import {
+  PAYMENTS_FEATURES,
+} from "./payments/payments-features";
+
+import {
+  ORG_GOVERNANCE_FEATURES,
+} from "./organization/governance/governance-features";
+
+import {
+  REPORTS_FEATURES,
+} from "./reports/reports-features";
+
+import {
+  PLATFORM_SETTINGS_FEATURES,
+} from "./settings/platform-settings-features";
+
+import {
   CRM_FEATURES,
 } from "./crm/crm-features";
+
+import {
+  RATING_FEATURES,
+  RETURN_FEATURES,
+} from "./ratings/ratings-features";
+
+import {
+  SALES_FEATURES,
+} from "./sales/sales-features";
+
+import {
+  MARKETING_FEATURES,
+} from "./marketing/marketing-features";
+
+import {
+  LOYALTY_FEATURES,
+} from "./loyalty/loyalty-features";
+
+import {
+  PROMOTION_FEATURES,
+} from "./promotions/promotions-features";
 
 import type {
   FeatureDefinition,
@@ -1862,6 +2099,212 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
   },
 
   /*
+   * PRODUCTION — orders, reworks, plans, recipe
+   * changes, kitchen clarity
+   * K2_PRD + Q2 §5–6 + K3_PPL (codes:
+   * features/production/prd-common.ts,
+   * features/production/planning/ppl-common.ts)
+   */
+  {
+    key: "production-orders",
+    section: "production",
+    path: "production/orders",
+    labelKey: "navigation.productionOrders",
+    descriptionKey: "features.productionOrders",
+    icon: ProductionOrdersIcon,
+    permission: PRD.view,
+    element: <ProductionOrdersPage />,
+  },
+  {
+    key: "production-order",
+    section: "production",
+    path: "production/orders/:id",
+    labelKey: "navigation.productionOrder",
+    icon: ProductionOrdersIcon,
+    permission: PRD.view,
+    hidden: true,
+    parentKey: "production-orders",
+    element: <ProductionOrderDetailPage />,
+  },
+  {
+    key: "production-reworks",
+    section: "production",
+    path: "production/reworks",
+    labelKey: "navigation.productionReworks",
+    descriptionKey: "features.productionReworks",
+    icon: ReworkIcon,
+    permission: PRD.view,
+    element: <ReworksPage />,
+  },
+  {
+    key: "production-plans",
+    section: "production",
+    path: "production/plans",
+    labelKey: "navigation.productionPlans",
+    descriptionKey: "features.productionPlans",
+    icon: CalendarRange,
+    permission: PPL.planView,
+    element: <PlansPage />,
+  },
+  {
+    key: "production-plan",
+    section: "production",
+    path: "production/plans/:id",
+    labelKey: "navigation.productionPlan",
+    icon: CalendarRange,
+    permission: PPL.planView,
+    hidden: true,
+    parentKey: "production-plans",
+    element: <PlanDetailPage />,
+  },
+  {
+    key: "recipe-changes",
+    section: "production",
+    path: "production/recipe-changes",
+    labelKey: "navigation.recipeChanges",
+    descriptionKey: "features.recipeChanges",
+    icon: RecipeChangeIcon,
+    permission: PPL.changeView,
+    element: <RecipeChangesPage />,
+  },
+  {
+    key: "recipe-change",
+    section: "production",
+    path: "production/recipe-changes/:id",
+    labelKey: "navigation.recipeChange",
+    icon: RecipeChangeIcon,
+    permission: PPL.changeView,
+    hidden: true,
+    parentKey: "recipe-changes",
+    element: <RecipeChangeDetailPage />,
+  },
+  {
+    key: "kitchen-clarity",
+    section: "production",
+    path: "production/clarity",
+    labelKey: "navigation.kitchenClarity",
+    descriptionKey: "features.kitchenClarity",
+    icon: ClarityIcon,
+    permission: PPL.clarityView,
+    element: <KitchenClarityPage />,
+  },
+  {
+    key: "production-settings",
+    section: "production",
+    path: "production/settings",
+    labelKey: "navigation.productionSettings",
+    descriptionKey: "features.productionSettings",
+    icon: SlidersHorizontal,
+    permission: PRD.view,
+    element: <ProductionSettingsPage />,
+  },
+  {
+    key: "planning-settings",
+    section: "production",
+    path: "production/planning-settings",
+    labelKey: "navigation.planningSettings",
+    descriptionKey: "features.planningSettings",
+    icon: Settings2,
+    permission: PPL.settingsView,
+    element: <PlanningSettingsPage />,
+  },
+
+  /*
+   * QUALITY — K4_QLT (codes:
+   * features/quality/qlt-common.ts)
+   */
+  {
+    key: "quality-alerts",
+    section: "quality",
+    path: "quality/alerts",
+    labelKey: "navigation.qualityAlerts",
+    descriptionKey: "features.qualityAlerts",
+    icon: QualityAlertIcon,
+    permission: QLT.alertView,
+    element: <QualityAlertsPage />,
+  },
+  {
+    key: "quality-waste",
+    section: "quality",
+    path: "quality/waste",
+    labelKey: "navigation.qualityWaste",
+    descriptionKey: "features.qualityWaste",
+    icon: Trash2,
+    permission: QLT.wasteView,
+    element: <WastePage />,
+  },
+  {
+    key: "quality-haccp",
+    section: "quality",
+    path: "quality/haccp",
+    labelKey: "navigation.qualityHaccp",
+    descriptionKey: "features.qualityHaccp",
+    icon: HaccpIcon,
+    permission: QLT.haccpView,
+    element: <HaccpPage />,
+  },
+  {
+    key: "quality-holds",
+    section: "quality",
+    path: "quality/holds",
+    labelKey: "navigation.qualityHolds",
+    descriptionKey: "features.qualityHolds",
+    icon: HoldIcon,
+    permission: QLT.holdView,
+    element: <BatchHoldsPage />,
+  },
+  {
+    key: "quality-staff-meals",
+    section: "quality",
+    path: "quality/staff-meals",
+    labelKey: "navigation.qualityStaffMeals",
+    descriptionKey: "features.qualityStaffMeals",
+    icon: StaffMealIcon,
+    permission: QLT.mealView,
+    element: <StaffMealsPage />,
+  },
+  {
+    key: "quality-complaints",
+    section: "quality",
+    path: "quality/complaints",
+    labelKey: "navigation.qualityComplaints",
+    descriptionKey: "features.qualityComplaints",
+    icon: ComplaintIcon,
+    permission: QLT.complaintView,
+    element: <ComplaintsPage />,
+  },
+  {
+    key: "quality-compliance",
+    section: "quality",
+    path: "quality/compliance",
+    labelKey: "navigation.qualityCompliance",
+    descriptionKey: "features.qualityCompliance",
+    icon: ClipboardCheck,
+    permission: QLT.complianceView,
+    element: <CompliancePage />,
+  },
+  {
+    key: "quality-variance",
+    section: "quality",
+    path: "quality/variance",
+    labelKey: "navigation.qualityVariance",
+    descriptionKey: "features.qualityVariance",
+    icon: Scale,
+    permission: QLT.varianceView,
+    element: <VariancePage />,
+  },
+  {
+    key: "quality-settings",
+    section: "quality",
+    path: "quality/settings",
+    labelKey: "navigation.qualitySettings",
+    descriptionKey: "features.qualitySettings",
+    icon: SlidersHorizontal,
+    permission: QLT.settingsView,
+    element: <QualitySettingsPage />,
+  },
+
+  /*
    * DINING — tables, table QR, public QR, kiosk
    * POS §3 + QR v1.0 (codes:
    * features/dining/dining-common.ts)
@@ -1895,6 +2338,62 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: ScanLine,
     permission: DIN.qrManage,
     element: <QrSettingsPage />,
+  },
+
+  /*
+   * Kiosk orders (Q1 §4.5, X1 §14–§16), table
+   * service panel (C1 §8), bookings and the
+   * restaurant's own online ordering (C1 §7, §9)
+   */
+  {
+    key: "dining-kiosk-orders",
+    section: "dining",
+    path: "dining/kiosk-orders",
+    labelKey: "navigation.diningKioskOrders",
+    descriptionKey: "features.diningKioskOrders",
+    icon: KioskOrdersIcon,
+    permission: KSK.view,
+    element: <KioskOrdersPage />,
+  },
+  {
+    key: "dining-service",
+    section: "dining",
+    path: "dining/service",
+    labelKey: "navigation.diningService",
+    descriptionKey: "features.diningService",
+    icon: TableServiceIcon,
+    permission: DIN.qrManage,
+    element: <ServiceCallsPage />,
+  },
+  {
+    key: "dining-reservations",
+    section: "dining",
+    path: "dining/reservations",
+    labelKey: "navigation.diningReservations",
+    descriptionKey: "features.diningReservations",
+    icon: ReservationsIcon,
+    permission: DRC.reservations,
+    element: <TableBookingsPage />,
+  },
+  {
+    key: "dining-online-orders",
+    section: "dining",
+    path: "dining/online-orders",
+    labelKey: "navigation.diningOnlineOrders",
+    descriptionKey: "features.diningOnlineOrders",
+    icon: OnlineOrdersIcon,
+    permission: DRC.orderView,
+    element: <OnlineOrdersPage />,
+  },
+  {
+    key: "dining-online-settings",
+    section: "dining",
+    path: "dining/online-settings",
+    labelKey: "navigation.diningOnlineSettings",
+    descriptionKey: "features.diningOnlineSettings",
+    icon: OnlineSettingsIcon,
+    permission: DRC.settings,
+    element: <OnlineSettingsPage />,
   },
 
   /*
@@ -2052,6 +2551,12 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     parentKey: "pos-refunds",
     element: <PosRefundDetailPage />,
   },
+
+  /*
+   * N4 RET — returns report
+   * (screens: features/ratings/ratings-features.tsx)
+   */
+  ...RETURN_FEATURES,
   {
     key: "pos-cheques",
     section: "pos",
@@ -2241,6 +2746,41 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
    * (screens: features/crm/crm-features.tsx)
    */
   ...CRM_FEATURES,
+
+  /*
+   * N4 RTG — guest ratings, review queue,
+   * dashboard and settings
+   * (screens: features/ratings/ratings-features.tsx)
+   */
+  ...RATING_FEATURES,
+
+  /*
+   * SAL v1.0 — corporate customers, credit
+   * invoices, receipts, payments, credit notes,
+   * documents, prices, contracts, statement
+   * and reports (screens: features/sales/sales-features.tsx)
+   */
+  ...SALES_FEATURES,
+
+  /*
+   * LOY v1.0 — loyalty points, rewards and gift
+   * cards (screens: features/loyalty/loyalty-features.tsx)
+   */
+  ...LOYALTY_FEATURES,
+
+  /*
+   * PRM v1.0 — promotions, coupons, settings,
+   * reports and branch exception requests
+   * (screens: features/promotions/promotions-features.tsx)
+   */
+  ...PROMOTION_FEATURES,
+
+  /*
+   * MKT v1.0 — campaigns, templates, automations,
+   * consent, do-not-contact, budgets, ROI
+   * (screens: features/marketing/marketing-features.tsx)
+   */
+  ...MARKETING_FEATURES,
 
   /*
    * HR
@@ -2758,6 +3298,91 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     element: <PriceListPage />,
   },
   /*
+   * D1_DLV §2–§4 — delivery orders, dispatch,
+   * driver cash.
+   */
+  {
+    key: "delivery-orders",
+    section: "delivery",
+    path: "delivery/orders",
+    labelKey: "navigation.deliveryOrders",
+    descriptionKey: "features.deliveryOrders",
+    icon: DeliveryOrdersIcon,
+    permission: DLV_OPS.orderView,
+    element: <DeliveryOrdersPage />,
+  },
+  {
+    key: "delivery-driver-cash",
+    section: "delivery",
+    path: "delivery/driver-cash",
+    labelKey: "navigation.deliveryDriverCash",
+    descriptionKey: "features.deliveryDriverCash",
+    icon: DriverCashIcon,
+    permission: DLV_OPS.settlementView,
+    element: <DriverCashPage />,
+  },
+  /*
+   * D1_DLV §5–§7 — platform orders and the
+   * settlement with the platforms.
+   */
+  {
+    key: "delivery-platform-orders",
+    section: "delivery",
+    path: "delivery/platform-orders",
+    labelKey: "navigation.deliveryPlatformOrders",
+    descriptionKey: "features.deliveryPlatformOrders",
+    icon: PlatformOrdersIcon,
+    permission: DLV_OPS.providerOrderView,
+    element: <PlatformOrdersPage />,
+  },
+  {
+    key: "delivery-settlement",
+    section: "delivery",
+    path: "delivery/settlement",
+    labelKey: "navigation.deliverySettlement",
+    descriptionKey: "features.deliverySettlement",
+    icon: DeliverySettlementIcon,
+    permission: DLV_OPS.statementView,
+    element: <DeliverySettlementPage />,
+  },
+  /*
+   * N5_DLV_PLAT — platform adapters' queue,
+   * menu sync and ratings.
+   */
+  {
+    key: "delivery-platform",
+    section: "delivery",
+    path: "delivery/platform",
+    labelKey: "navigation.deliveryPlatform",
+    descriptionKey: "features.deliveryPlatform",
+    icon: DeliveryPlatformIcon,
+    permission: DLV_PLAT.view,
+    element: <DeliveryPlatformPage />,
+  },
+  /*
+   * D2_MAP — live drivers and map settings.
+   */
+  {
+    key: "delivery-live",
+    section: "delivery",
+    path: "delivery/live",
+    labelKey: "navigation.deliveryLive",
+    descriptionKey: "features.deliveryLive",
+    icon: LiveDriversIcon,
+    permission: MAP_PERMS.trackingView,
+    element: <LiveDriversPage />,
+  },
+  {
+    key: "delivery-maps",
+    section: "delivery",
+    path: "delivery/maps",
+    labelKey: "navigation.deliveryMaps",
+    descriptionKey: "features.deliveryMaps",
+    icon: MapSettingsIcon,
+    permission: MAP_PERMS.providerView,
+    element: <MapSettingsPage />,
+  },
+  /*
    * ACC-FX §2 — rates for branches in another
    * currency.
    */
@@ -3156,4 +3781,22 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
    * (screens: features/banking/banking-features.tsx)
    */
   ...BANKING_FEATURES,
+  /*
+   * Batch 10 — N7 (fixed assets, posting rules,
+   * cost centers), Z2 branch close, T2 tax
+   * engine + output tax, EIN, PUR gaps.
+   */
+  ...N7_FEATURES,
+  ...BRANCH_CLOSE_FEATURES,
+  ...TAX_ENGINE_FEATURES,
+  ...EIN_FEATURES,
+  ...PUR_GAPS_FEATURES,
+  /*
+   * N1 PAY, N6 ORG, R1/R2/T1/N3/SYS reports
+   * centre, Z1 glue + document numbering.
+   */
+  ...PAYMENTS_FEATURES,
+  ...ORG_GOVERNANCE_FEATURES,
+  ...REPORTS_FEATURES,
+  ...PLATFORM_SETTINGS_FEATURES,
 ];

@@ -128,5 +128,216 @@
       "high": "yüksek",
       "critical": "kritik"
     }
+  },
+  "kds": {
+    "close": "Kapat",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "target": "Hedef",
+    "reason": "Neden",
+    "note": "Not",
+    "printer": "Yazıcı",
+    "stationPrinter": "İstasyonun yazıcısı",
+    "reprinted": "Yazıcıya yeniden gönderildi",
+    "priorityHint": "Acil fişler tüm ekranlarda en üste çıkar.",
+    "noOtherStation": "Bu şubede başka istasyon yok.",
+    "noCourses": "Bu siparişte servis sırası yok.",
+    "noEvents": "Bu fişte henüz bir şey olmadı.",
+    "fire": "Şimdi başlat",
+    "hold": "Beklet",
+    "fired": "Servis mutfağa gönderildi",
+    "firedEarly": "Servis, öncekinin bitmesini beklemeden gönderildi",
+    "voidHint": "Ürün pişiyor. İptali bir yetkili onaylar.",
+    "posActionRequired": "İptal edildi. Kasiyer hesabı güncellemeli.",
+    "rushOn": "{{stations}} istasyonunda yoğunluk",
+    "rushHint": "Aynı anda çok fiş var: ekran yalnızca önemli olanı gösterir.",
+    "heldItems_one": "{{count}} ürün sonraki servisi bekliyor",
+    "heldItems_other": "{{count}} ürün sonraki servisi bekliyor",
+    "recalled_one": "Bir kez geri çağrıldı",
+    "recalled_other": "{{count}} kez geri çağrıldı",
+    "priority": {
+      "0": "Normal",
+      "1": "Yüksek",
+      "2": "Acil"
+    },
+    "views": {
+      "overview": "İstasyonlar",
+      "printing": "Yazdırma",
+      "settings": "Ayarlar"
+    },
+    "actions": {
+      "priority": "Öncelik",
+      "courses": "Servisler",
+      "move": "Başka istasyona taşı",
+      "reprint": "Yeniden yazdır",
+      "history": "Fiş geçmişi",
+      "more": "{{name}} için daha fazlası"
+    },
+    "itemStatus": {
+      "queued": "Bekliyor",
+      "cooking": "Pişiyor",
+      "ready": "Hazır",
+      "bumped": "Servis edildi",
+      "void_requested": "İptal istendi",
+      "voided": "İptal edildi"
+    },
+    "itemActions": {
+      "start": "Başla",
+      "ready": "Hazır",
+      "bump": "Bitti",
+      "recall": "Geri getir",
+      "void-request": "İptal iste",
+      "void-confirm": "İptali onayla",
+      "void-reject": "Kalsın"
+    },
+    "sheets": {
+      "priority": "{{number}} numaralı siparişin önceliği",
+      "move": "{{number}} numaralı siparişi taşı",
+      "reprint": "{{number}} numaralı siparişi yeniden yazdır",
+      "courses": "{{number}} numaralı siparişin servisleri",
+      "history": "{{number}} numaralı siparişin geçmişi",
+      "void": "{{name}} ürününü iptal et",
+      "item-more": "{{name}} için sorun bildir"
+    },
+    "courseStatus": {
+      "held": "Bekletiliyor",
+      "fired": "Gönderildi",
+      "in_progress": "Pişiyor",
+      "completed": "Bitti",
+      "bumped": "Bitti"
+    },
+    "events": {
+      "start": "Başladı",
+      "ready": "Hazır",
+      "bump": "Bitti",
+      "recall": "Geri getirildi",
+      "void_request": "İptal istendi",
+      "void_confirm": "İptal onaylandı",
+      "void_reject": "İptal reddedildi",
+      "priority": "Öncelik değişti",
+      "move": "Başka istasyona taşındı",
+      "reprint": "Yeniden yazdırıldı",
+      "other": "Güncellendi"
+    },
+    "report86": {
+      "tab": "Tükendi",
+      "hint": "Ürün geri gelene kadar satışa kapanır.",
+      "submit": "Tükendi bildir",
+      "done": "Tükendi olarak bildirildi",
+      "already": "Zaten tükendi olarak bildirildi",
+      "reasons": {
+        "out_of_stock": "Stokta yok",
+        "ingredient_missing": "Bir malzeme eksik",
+        "equipment_failure": "Cihaz arızası",
+        "quality_issue": "Kalite sorunu",
+        "other": "Diğer"
+      }
+    },
+    "waste": {
+      "tab": "Fire",
+      "hint": "Atılan yemeği kaydedin. Kalite kontrol inceler.",
+      "submit": "Fire kaydet",
+      "done": "Fire inceleme için kaydedildi",
+      "qty": "Miktar",
+      "qtyHint": "Ürünün tamamı için boş bırakın.",
+      "qtyBad": "Sıfırdan büyük ve ürünü aşmayan bir miktar girin.",
+      "reasons": {
+        "spoiled": "Bozuldu",
+        "burnt": "Yandı",
+        "dropped": "Düştü",
+        "wrong_prep": "Yanlış hazırlandı",
+        "customer_return": "Müşteri geri gönderdi",
+        "other": "Diğer"
+      }
+    },
+    "overview": {
+      "title": "İstasyon yükü",
+      "empty": "Bu şubede henüz istasyon yok",
+      "rush": "Yoğunluk",
+      "load": "Yük",
+      "rushOn": "Yoğunluğu başlat",
+      "rushOff": "Yoğunluğu bitir",
+      "suggestions": "İşi dağıtmak için öneriler",
+      "active_one": "{{count}} fiş",
+      "active_other": "{{count}} fiş",
+      "overdue_one": "{{count}} geciken",
+      "overdue_other": "{{count}} geciken",
+      "suggestMove_one": "{{count}} fişi {{from}} istasyonundan {{to}} istasyonuna taşı",
+      "suggestMove_other": "{{count}} fişi {{from}} istasyonundan {{to}} istasyonuna taşı"
+    },
+    "printing": {
+      "noAccess": "Mutfak yazdırmaya erişiminiz yok.",
+      "jobs": "Yazdırma işleri",
+      "job": "Yazdırma işi",
+      "noJobs": "Yazdırma işi yok",
+      "process": "Bekleyen işleri şimdi yazdır",
+      "processed": "Bekleyen işler yazıcılara gönderildi",
+      "reprint": "Yeniden yazdır",
+      "attempts_one": "{{count}} deneme",
+      "attempts_other": "{{count}} deneme",
+      "status": {
+        "all": "Tümü",
+        "queued": "Bekliyor",
+        "printed": "Yazdırıldı",
+        "failed": "Başarısız",
+        "rerouted": "Yedeğe gönderildi"
+      },
+      "printers": "Mutfak yazıcıları",
+      "add": "Yazıcı ekle",
+      "edit": "{{name}} düzenle",
+      "noPrinters": "Henüz mutfak yazıcısı yok",
+      "noPrintersHint": "Yazıcı yoksa fişler yalnızca ekranda görünür.",
+      "mock": "Test yazıcısı (yalnızca kayda yazar)",
+      "network": "Ağ yazıcısı",
+      "inactive": "Kapalı",
+      "test": "Dene",
+      "tested": "Deneme sayfası gönderildi",
+      "name": "Ad",
+      "nameBad": "En az 2 karakter girin.",
+      "address": "Adres",
+      "addressHint": "Varsa yazıcının ağ adresi.",
+      "active": "Kullanımda"
+    },
+    "settings": {
+      "readOnly": "Bu ayarları görebilirsiniz ama değiştiremezsiniz.",
+      "branch": "Şube varsayılanları",
+      "stations": "İstasyonlar",
+      "noStations": "Bu şubede henüz istasyon yok",
+      "editStation": "{{name}} ayarları",
+      "stationHint": "Şube varsayılanını kullanmak için alanı boş bırakın.",
+      "default": "Varsayılan",
+      "minutes_one": "{{count}} dakika",
+      "minutes_other": "{{count}} dakika",
+      "printer": "Yazıcı",
+      "fallbackPrinter": "Yedek yazıcı",
+      "fallbackHint": "Ana yazıcıda 3 başarısız denemeden sonra kullanılır.",
+      "samePrinter": "Farklı bir yedek yazıcı seçin.",
+      "noPrinter": "Yok",
+      "fields": {
+        "target": "Hedef süre",
+        "default_target_prep_seconds": "Hedef süre (dakika)",
+        "warn_pct": "Sarı eşik (hedefin %)",
+        "critical_pct": "Kırmızı eşik (hedefin %)",
+        "rush_threshold": "Yoğunluk başlangıcı (açık fiş)",
+        "rush_exit_pct": "Yoğunluk bitişi (yoğunluk seviyesinin altında %)",
+        "recall_window_seconds": "Geri getirme izni (saniye)",
+        "auto_fire_delay_seconds": "Sonraki servis (saniye sonra)",
+        "course_auto_hold": "Sonraki servisleri beklet"
+      },
+      "hints": {
+        "default_target_prep_seconds": "Bir fişin ne kadar sürmesi gerektiği.",
+        "warn_pct": "Sayaç sarıya döner.",
+        "critical_pct": "Sayaç kırmızıya döner.",
+        "rush_threshold": "İstasyon bu fiş sayısında yoğunluğa girer.",
+        "rush_exit_pct": "Fişler bu oranın altına düşünce yoğunluk biter.",
+        "recall_window_seconds": "Bundan sonra ürünü yalnızca şef geri getirebilir.",
+        "auto_fire_delay_seconds": "Önceki servis bittikten sonraki bekleme.",
+        "course_auto_hold": "Yalnızca ilk servis hemen gider; diğerleri bekler."
+      },
+      "problems": {
+        "range": "İzin verilen aralıkta bir tam sayı girin.",
+        "order": "Kırmızı, sarıdan büyük olmalı."
+      }
+    }
   }
 }

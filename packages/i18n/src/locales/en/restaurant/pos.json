@@ -355,7 +355,8 @@
       "cleared": "Cleared",
       "bounced": "Bounced",
       "replaced": "Replaced",
-      "written_off": "Written off"
+      "written_off": "Written off",
+      "other": "Other"
     },
     "buckets": {
       "overdue": "Overdue",
@@ -960,5 +961,268 @@
     "bankLineHint": "As written on the statement line.",
     "matched": "Payment matched",
     "matchedAt": "Matched at"
+  },
+  "returns": {
+    "dispositions": {
+      "restock": "Back to stock",
+      "waste": "Waste",
+      "none": "No stock change"
+    },
+    "sources": {
+      "explicit": "Chosen for the item",
+      "request": "Chosen for the whole return",
+      "reason": "From the return reason",
+      "default": "Branch default",
+      "amount": "Amount only"
+    },
+    "stockStatus": {
+      "processing": "Updating",
+      "done": "Updated",
+      "partial": "Partly updated",
+      "none": "No change",
+      "failed": "Not updated"
+    },
+    "methods": {
+      "original": "Same as paid",
+      "store_credit": "Customer wallet balance",
+      "other": "Other"
+    },
+    "reasons": {
+      "customer_complaint": "Customer complaint",
+      "wrong_order": "Wrong order",
+      "quality_issue": "Quality problem",
+      "overcharge": "Charged too much",
+      "other": "Other"
+    },
+    "effects": {
+      "title": "Stock and drawer",
+      "stock": "Stock",
+      "restocked": "Back in stock (cost)",
+      "waste": "Wasted (cost)",
+      "cashOut": "Taken from the drawer",
+      "drawerAfter": "Drawer expected after",
+      "disposition": "What happened",
+      "cost": "Cost",
+      "shortfall": "The drawer didn't have enough cash for this return.",
+      "failed": "The money went out but the stock didn't come back. The system retries by itself; you can retry now.",
+      "retry": "Retry stock",
+      "retrying": "Retrying…",
+      "retried": "Stock retried"
+    },
+    "drawer": {
+      "title": "Returns paid from this drawer",
+      "hint": "Cash returns {{amount}} — already taken off the expected cash."
+    },
+    "report": {
+      "title": "Returns report",
+      "description": "What went back, how it was paid, and what happened to the stock.",
+      "empty": "No returns in this period",
+      "emptyHint": "Returns made at the POS appear here.",
+      "refunds": "Returns",
+      "cashOut": "Cash out of drawers",
+      "restocked": "Back in stock (cost)",
+      "waste": "Wasted (cost)",
+      "shortfalls": "Drawers that ran short",
+      "byMethod": "By method",
+      "byReason": "By reason",
+      "byDisposition": "By what happened to stock",
+      "stockStatus": "Stock updates",
+      "topItems": "Most returned items",
+      "count": "Count",
+      "amount": "Amount"
+    },
+    "settings": {
+      "title": "Returns",
+      "hint": "What happens to stock and cash when the POS returns an order.",
+      "isDefault": "Default rules",
+      "autoRestock": "Put returned items back in stock",
+      "autoRestockHint": "When off, returns don't move stock unless chosen.",
+      "default": "By default",
+      "defaultHint": "Used when the cashier doesn't choose and the reason doesn't decide.",
+      "wasteReasons": "Reasons that mean waste",
+      "wasteReasonsHint": "Items returned for these reasons are booked as waste.",
+      "noneReasons": "Reasons with no stock change",
+      "noneReasonsHint": "Items returned for these reasons don't move stock.",
+      "overlap": "A reason can't be in both lists.",
+      "blockCash": "Stop cash returns above the drawer",
+      "blockCashHint": "The return is refused if the drawer doesn't hold enough cash."
+    }
+  },
+  "ratings": {
+    "title": "Guest ratings",
+    "description": "What guests said about their visit, with replies and review.",
+    "view": "Show",
+    "views": {
+      "all": "All ratings",
+      "queue": "To review",
+      "alerts": "Alerts"
+    },
+    "status": "Status",
+    "statuses": {
+      "published": "Published",
+      "flagged": "To review",
+      "hidden": "Hidden",
+      "removed_soft": "Removed"
+    },
+    "anyStatus": "Any status",
+    "anyStars": "Any stars",
+    "minStars": "At least",
+    "maxStars": "At most",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "channel": "Source",
+    "anyChannel": "Any source",
+    "channels": {
+      "invoice_qr": "Receipt QR",
+      "sms": "Text message",
+      "table_qr": "Table QR",
+      "direct_app": "Website / app",
+      "staff": "Entered by staff",
+      "kiosk_survey": "Kiosk",
+      "platform": "Delivery platform"
+    },
+    "unanswered": "Not replied yet",
+    "empty": "No ratings yet",
+    "emptyHint": "Ratings appear here once guests rate their visit.",
+    "queueEmpty": "Nothing to review",
+    "queueHint": "Suspicious ratings wait here before they count.",
+    "alertsEmpty": "No alerts",
+    "alertsHint": "Low ratings raise an alert here.",
+    "alertLow": "Low rating ({{stars}}★) on order {{no}}",
+    "alertItem": "Low dish rating on order {{no}}",
+    "overallOf": "{{count}} out of 5",
+    "verified": "Verified visit",
+    "verifiedLabel": "Verified visit",
+    "replied": "Replied",
+    "order": "Order {{no}}",
+    "one": "Rating",
+    "back": "Back to ratings",
+    "tabs": "Rating sections",
+    "summary": "Rating",
+    "axes": {
+      "food": "Food",
+      "service": "Service",
+      "ambiance": "Ambiance",
+      "waiter": "Waiter"
+    },
+    "branch": "Branch",
+    "waiter": "Waiter",
+    "customer": "Guest",
+    "phone": "Phone",
+    "email": "Email",
+    "yes": "Yes",
+    "no": "No",
+    "dishes": "Dishes",
+    "signals": "Review signals",
+    "fraudScore": "Suspicion score: {{score}} / 100",
+    "flags": {
+      "other": "Unusual pattern"
+    },
+    "reply": "Reply to the guest",
+    "replyNew": "Your reply",
+    "replyReplace": "Replace the reply",
+    "sendReply": "Send reply",
+    "replySaved": "Reply saved",
+    "replyClosed": "Hidden or removed ratings can't get a reply.",
+    "moderate": "Review",
+    "moderateHint": "Hiding or removing needs a reason.",
+    "actions": {
+      "publish": "Publish",
+      "hide": "Hide",
+      "flag": "Send to review",
+      "remove": "Remove"
+    },
+    "reason": "Reason",
+    "reasonShort": "Write at least 3 characters.",
+    "moderated": "Rating updated",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{count}}",
+    "goToPage": "Go to page {{page}}",
+    "pages": "Pages",
+    "analytics": {
+      "title": "Ratings dashboard",
+      "description": "Published ratings only.",
+      "rangeHint": "Without dates: the last 30 days.",
+      "export": "Export CSV",
+      "exporting": "Exporting…",
+      "empty": "No ratings in this period",
+      "avg_one": "Average of {{count}} rating",
+      "avg_other": "Average of {{count}} ratings",
+      "low": "Low ratings",
+      "responded": "Replied",
+      "flagged": "Waiting for review",
+      "axes": "Averages",
+      "distribution": "Stars",
+      "trend": "Over time",
+      "bucket": "Group by",
+      "buckets": {
+        "day": "Day",
+        "week": "Week",
+        "month": "Month"
+      },
+      "byChannel": "By source",
+      "branches": "By branch",
+      "items": "By dish",
+      "sort": "Sort",
+      "sorts": {
+        "worst": "Lowest first",
+        "best": "Highest first",
+        "count": "Most rated"
+      },
+      "item": "Dish",
+      "count": "Ratings",
+      "average": "Average",
+      "last": "Last rated",
+      "noItems": "No dish ratings yet",
+      "waiters": "By waiter",
+      "minCount_one": "Shown from {{count}} rating",
+      "minCount_other": "Shown from {{count}} ratings",
+      "noWaiters": "No waiter ratings yet",
+      "notEnough": "Not enough data"
+    },
+    "settings": {
+      "title": "Rating settings",
+      "description": "Per branch: links, alerts, abuse limits and sending.",
+      "readOnly": "You can view these settings but not change them.",
+      "general": "General",
+      "alerts": "Alerts",
+      "abuse": "Abuse protection",
+      "dispatch": "Send the link after the visit",
+      "dispatchHint": "Text messages are off until a provider is set up.",
+      "saved": "Rating settings saved",
+      "fields": {
+        "enabled": "Ratings on",
+        "autoLinkEnabled": "Make a link for every paid order",
+        "tokenValidDays": "Link valid for (days)",
+        "alertEnabled": "Alert on low ratings",
+        "lowThreshold": "Low rating at or below (stars)",
+        "itemLowThreshold": "Low dish rating at or below (stars)",
+        "fraudMaxAttempts": "Most tries from one device",
+        "fraudWindowMinutes": "Within (minutes)",
+        "dispatchEnabled": "Send the link by message",
+        "dispatchDelayMinutes": "Send after (minutes)"
+      },
+      "hints": {
+        "enabled": "When off, guests can't rate this branch.",
+        "autoLinkEnabled": "The link prints on the receipt as a QR.",
+        "tokenValidDays": "1 to 90 days.",
+        "alertEnabled": "Managers are told right away.",
+        "lowThreshold": "1 to 4 stars.",
+        "itemLowThreshold": "1 to 4 stars.",
+        "fraudMaxAttempts": "More tries are held for review.",
+        "fraudWindowMinutes": "The time window for the tries.",
+        "dispatchEnabled": "To guests who left a phone number.",
+        "dispatchDelayMinutes": "After the bill is paid."
+      },
+      "problems": {
+        "tokenValidDays": "Enter 1 to 90.",
+        "lowThreshold": "Enter 1 to 4.",
+        "itemLowThreshold": "Enter 1 to 4.",
+        "fraudMaxAttempts": "Enter a whole number above zero.",
+        "fraudWindowMinutes": "Enter a whole number above zero.",
+        "dispatchDelayMinutes": "Enter a whole number."
+      }
+    }
   }
 }

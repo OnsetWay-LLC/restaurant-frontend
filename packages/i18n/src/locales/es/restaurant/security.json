@@ -339,8 +339,39 @@
       "errors": {
         "phrase": "Escriba {{phrase}} exactamente.",
         "password": "Introduzca su contraseña."
-      }
-    }
+      },
+      "signInAgain": "Vuelve a iniciar sesión: la aplicación se recargará."
+    },
+    "nightly": {
+      "title": "Copia de seguridad automática",
+      "enabled": "Hacer una copia de seguridad automáticamente",
+      "hint": "Aún no se ha ejecutado ninguna copia automática.",
+      "last": "Última copia automática: {{date}}",
+      "hour": "Hora (hora del servidor, 0–23)",
+      "hourError": "Introduce una hora de 0 a 23.",
+      "retention": "Conservar las copias durante (días)",
+      "retentionHint": "Las copias automáticas más antiguas se eliminan. Se conservan las copias manuales y la última copia correcta.",
+      "retentionError": "Introduce de 1 a 3650 días.",
+      "interval": "Con qué frecuencia",
+      "every_one": "Cada hora",
+      "every_other": "Cada {{count}} horas",
+      "save": "Guardar"
+    },
+    "kinds": {
+      "manual": "Manual",
+      "scheduled": "Automática",
+      "pre_restore": "Antes de restaurar"
+    },
+    "kindFilter": "Tipo de copia",
+    "allKinds": "Todos los tipos",
+    "fileMissing": "Archivo eliminado del servidor",
+    "download": "Descargar",
+    "downloadWarning": "Este archivo contiene todos los datos de clientes y personal. Guárdalo en un lugar seguro.",
+    "delete": "Eliminar",
+    "deleteTitle": "Eliminar copia de seguridad",
+    "deleteHint": "Copia de seguridad del {{date}}.",
+    "deleteWarning": "El archivo de la copia se eliminará del servidor y no se podrá restaurar.",
+    "deleted": "Copia de seguridad eliminada."
   },
   "restoreRequests": {
     "title": "Aprobaciones de restauración",

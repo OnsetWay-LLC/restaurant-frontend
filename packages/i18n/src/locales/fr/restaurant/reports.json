@@ -105,5 +105,403 @@
     "errors": {
       "url": "Saisissez une adresse web complète commençant par https://"
     }
+  },
+  "centre": {
+    "title": "Centre de rapports",
+    "description": "Tous les rapports que vous pouvez exécuter, par groupe. Ouvrez-en un pour définir ses filtres, l'afficher à l'écran ou le télécharger.",
+    "search": "Rechercher des rapports",
+    "group": "Groupe",
+    "allGroups": "Tous les groupes",
+    "empty": "Aucun rapport correspondant",
+    "close": "Fermer",
+    "groups": {
+      "sales": "Ventes",
+      "inventory": "Stock",
+      "hr": "Personnel",
+      "finance": "Finance",
+      "accounting": "Comptabilité",
+      "purchasing": "Achats",
+      "crm": "Clients",
+      "pos": "Point de vente",
+      "delivery": "Livraison",
+      "loyalty": "Fidélité",
+      "marketing": "Marketing",
+      "tax": "Taxes",
+      "recipes": "Recettes",
+      "dashboard": "Tableau de bord"
+    },
+    "modules": {
+      "inventory": "Stock",
+      "purchasing": "Achats",
+      "crm": "Clients",
+      "pos": "Point de vente",
+      "sales": "Ventes entreprises",
+      "hr": "Personnel",
+      "accounting": "Comptabilité"
+    },
+    "params": {
+      "any": "Tous",
+      "required": "Obligatoire",
+      "range": {
+        "order": "La date de début doit précéder la date de fin.",
+        "tooLong": "Choisissez une période de 366 jours maximum."
+      },
+      "date_from": "Du",
+      "date_to": "Au",
+      "from": "Du",
+      "to": "Au",
+      "as_of": "Au",
+      "branch_id": "Succursale",
+      "channel": "Canal",
+      "payment_method": "Mode de paiement",
+      "search": "Rechercher",
+      "q": "Rechercher",
+      "status": "Statut",
+      "hide_zero": "Masquer les soldes nuls",
+      "closing_mode": "Écritures de clôture",
+      "year": "Année",
+      "segment": "Segment",
+      "blacklisted": "Clients bloqués",
+      "business_date": "Jour d'activité",
+      "employment_status": "Statut d'emploi",
+      "overdue": "Impayés uniquement",
+      "due_from": "Échéance du",
+      "due_to": "Échéance au",
+      "match_status": "Statut de rapprochement",
+      "payment_status": "Statut de paiement",
+      "collection_status": "Statut de recouvrement",
+      "entry_type": "Type d'écriture"
+    },
+    "values": {
+      "true": "Oui",
+      "false": "Non",
+      "active": "Actif",
+      "inactive": "Inactif",
+      "archived": "Archivé",
+      "blacklisted": "Bloqué"
+    },
+    "run": {
+      "show": "Afficher",
+      "cancel": "Arrêter",
+      "fileOnly": "Ce rapport n'est disponible que sous forme de fichier.",
+      "statuses": {
+        "queued": "En attente de démarrage…",
+        "running": "Préparation du rapport…",
+        "completed": "Prêt",
+        "failed": "Échec",
+        "cancelled": "Arrêté"
+      }
+    },
+    "orientation": {
+      "portrait": "Portrait",
+      "landscape": "Paysage"
+    },
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "docx": "Word",
+      "csv": "CSV",
+      "html": "Page d'impression"
+    },
+    "download": {
+      "action": "Télécharger",
+      "format": "Type de fichier",
+      "orientation": "Orientation de la page",
+      "done": "Fichier téléchargé.",
+      "htmlFallback": "Le PDF n'est pas disponible sur le serveur pour le moment ; la page d'impression a été téléchargée à la place. Ouvrez-la et imprimez-la en PDF.",
+      "truncated": "Le fichier est partiel car la limite de lignes a été atteinte. Affinez les filtres et téléchargez à nouveau."
+    },
+    "table": {
+      "empty": "Rien à afficher pour ces filtres.",
+      "total": "Total",
+      "truncated": "Seule une partie des lignes est affichée. Téléchargez le fichier pour tout voir."
+    }
+  },
+  "financial": {
+    "title": "Rapports financiers",
+    "description": "Balance par niveau, comparaison annuelle, balance après clôture et rapports de taxes, chacun téléchargeable dans tous les formats activés.",
+    "tabs": {
+      "levels": "Balance par niveau",
+      "yoy": "Année sur année",
+      "postClosing": "Balance après clôture",
+      "salesTax": "Taxe sur les ventes",
+      "declaration": "Résumé de la déclaration"
+    },
+    "asOf": "Au",
+    "depth": "Niveaux de comptes",
+    "level": "Jusqu'au niveau {{level}}",
+    "form": "Formulaire de déclaration",
+    "forms": {
+      "JO_GST": "Taxe générale sur les ventes",
+      "JO_SPECIAL": "Taxe spéciale sur les ventes"
+    },
+    "hideZero": "Masquer les soldes nuls",
+    "pickPeriod": "Choisissez les dates de début et de fin pour voir ce rapport.",
+    "account": "Compte",
+    "basis": "Basé sur",
+    "bases": {
+      "period": "Mouvement de la période",
+      "closing": "Solde de clôture"
+    },
+    "expand": "Afficher les sous-comptes",
+    "notBalanced": "La balance n'est pas équilibrée",
+    "difference": "Écart : {{value}}",
+    "cols": {
+      "opening_debit": "Débit d'ouverture",
+      "opening_credit": "Crédit d'ouverture",
+      "period_debit": "Débit de la période",
+      "period_credit": "Crédit de la période",
+      "closing_debit": "Débit de clôture",
+      "closing_credit": "Crédit de clôture",
+      "current": "Cette année",
+      "prior": "Année dernière",
+      "change": "Variation",
+      "change_pct": "Variation %",
+      "debit": "Débit",
+      "credit": "Crédit"
+    },
+    "net": {
+      "current": "Résultat net de cette année",
+      "prior": "Résultat net de l'année dernière",
+      "change": "Variation",
+      "change_pct": "Variation %"
+    },
+    "warnings": {
+      "YEAR_NOT_CLOSED": "L'exercice n'est pas encore clôturé",
+      "NO_CLOSE_RECORD": "Équilibré, mais aucune clôture d'exercice approuvée"
+    },
+    "pnlRemaining": "Produits et charges encore ouverts : {{value}}",
+    "reconciliation": {
+      "differences": "Le registre de taxes et les comptes de taxes ne concordent pas",
+      "accounts_not_mapped": "Les comptes de taxes ne sont pas encore liés ; le rapprochement ne peut pas être exécuté"
+    },
+    "tax": {
+      "document_type": "Document",
+      "document_number": "Numéro",
+      "document_date": "Date",
+      "party_name": "Client",
+      "treatment": "Traitement",
+      "tax_rate": "Taux",
+      "taxable_base": "Montant imposable",
+      "tax_amount": "Taxes",
+      "net_amount": "Total"
+    },
+    "notOfficial": "Résumé interne — pas une déclaration officielle",
+    "netPayable": "Taxe nette à payer"
+  },
+  "operations": {
+    "title": "Rapports ventes et stock",
+    "description": "Rapports des créances et du stock : consultez-les à l'écran ou téléchargez-les.",
+    "tabs": {
+      "sales": "Créances",
+      "inventory": "Stock"
+    },
+    "report": "Rapport",
+    "result": "Résultat",
+    "asOf": "Au",
+    "days": "Jours",
+    "search": "Rechercher",
+    "status": "Statut",
+    "minDays": "Inactif depuis au moins (jours)",
+    "minDaysOverdue": "En retard d'au moins (jours)",
+    "fillRequired": "Renseignez les filtres obligatoires pour voir ce rapport.",
+    "batchStatuses": {
+      "blocked": "Bloqué",
+      "expired": "Expiré"
+    },
+    "sales": {
+      "customer-balances": "Soldes clients",
+      "aging": "Balance âgée des créances",
+      "open-invoices": "Factures ouvertes",
+      "receipt-vouchers": "Bons d'encaissement",
+      "customer-cards": "Annuaire clients",
+      "cheque-portfolio": "Portefeuille de chèques",
+      "dormant-customers": "Clients dormants"
+    },
+    "inventory": {
+      "stock-balances": "Soldes de stock",
+      "movement-summary": "Résumé des mouvements d'articles",
+      "expiry": "Rapport d'expiration",
+      "batches": "Lots",
+      "dead-stock": "Stock à faible rotation",
+      "shortages": "Ruptures de stock",
+      "manual-adjustments": "Ajustements manuels",
+      "count-variances": "Écarts d'inventaire"
+    }
+  },
+  "exports": {
+    "title": "Exports Excel et CSV",
+    "description": "Téléchargez n'importe quelle liste principale en Excel ou CSV avec les filtres de votre choix.",
+    "empty": "Aucun export disponible pour vous",
+    "sheetHint": "Définissez les filtres, puis téléchargez.",
+    "requiredHint": "Renseignez d'abord les filtres obligatoires."
+  },
+  "data": {
+    "title": "Import et export de données",
+    "description": "Téléchargez un modèle, vérifiez votre fichier sans l'enregistrer, puis importez-le. Demandez l'export de plusieurs listes à la fois.",
+    "tabs": {
+      "entities": "Listes",
+      "imports": "Historique des imports",
+      "jobs": "Demandes d'export"
+    },
+    "entity": "Liste",
+    "kind": "Type",
+    "kinds": {
+      "master": "Données de base",
+      "transaction": "Transactions"
+    },
+    "importStatus": "Importer",
+    "importable": "Importable",
+    "exportOnly": "Export uniquement",
+    "active": "Activé",
+    "actions": "Actions",
+    "sensitive": "Sensible",
+    "template": "Télécharger le modèle",
+    "when": "Quand",
+    "by": "Par",
+    "importsEmpty": "Aucun import pour le moment.",
+    "entities": {
+      "opening-stock": "Stock d'ouverture",
+      "journal-opening-balances": "Écriture de soldes d'ouverture"
+    },
+    "import": {
+      "open": "Importer un fichier",
+      "title": "Importer {{entity}}",
+      "hint": "Vérifiez d'abord le fichier : rien n'est enregistré avant l'import.",
+      "file": "Fichier Excel ou CSV",
+      "fileHint": "Utilisez le modèle ; la première feuille est lue.",
+      "remove": "Supprimer le fichier",
+      "onDuplicate": "Si une ligne existe déjà",
+      "modes": {
+        "insert_only": "Arrêter avec une erreur",
+        "skip": "L'ignorer",
+        "upsert": "La mettre à jour"
+      },
+      "allOrNothing": "Tout ou rien",
+      "allOrNothingHint": "Toute erreur annule l'ensemble de l'import.",
+      "validate": "Vérifier le fichier",
+      "commit": "Importer",
+      "clean": "Le fichier ne contient aucune erreur. Vous pouvez l'importer maintenant.",
+      "notAtomic": "Cette liste est importée ligne par ligne : les lignes refusées par le système sont signalées et les autres sont enregistrées.",
+      "ignored": "Colonnes ignorées : {{columns}}",
+      "row": "Ligne",
+      "column": "Colonne",
+      "message": "Problème",
+      "done_one": "{{count}} ligne importée.",
+      "done_other": "{{count}} lignes importées.",
+      "counts": {
+        "total_rows": "Lignes",
+        "valid_rows": "Valides",
+        "invalid_rows": "Avec erreurs",
+        "failed": "Échec",
+        "inserted": "Importées"
+      }
+    },
+    "jobs": {
+      "title": "Demandes d'export",
+      "description": "Exports de plusieurs listes. Un export complet nécessite un motif, votre mot de passe et l'approbation d'une autre personne ; le fichier se télécharge une seule fois, dans un délai de deux heures.",
+      "new": "Nouvel export",
+      "newTitle": "Nouvel export",
+      "newHint": "Choisissez les listes à exporter ensemble.",
+      "entities": "Listes",
+      "pickOne": "Choisissez au moins une liste.",
+      "format": "Type de fichier",
+      "full": "Export complet",
+      "fullBadge": "Export complet",
+      "fullNotice": "Ceci est un export complet",
+      "fullNoticeHint": "Il nécessite un motif, votre mot de passe et l'approbation d'une autre personne.",
+      "reason": "Motif",
+      "reasonError": "Saisissez au moins {{min}} caractères.",
+      "password": "Votre mot de passe",
+      "passwordError": "Saisissez votre mot de passe.",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "create": "Créer l'export",
+      "requestApproval": "Demander l'approbation",
+      "waiting": "Demande envoyée. Elle attend l'approbation.",
+      "ready": "L'export est prêt à être téléchargé.",
+      "empty": "Aucune demande d'export pour le moment.",
+      "download": "Télécharger",
+      "downloaded": "Fichier téléchargé. Il ne peut pas être téléchargé à nouveau.",
+      "approve": "Approuver",
+      "approved": "Export approuvé.",
+      "reject": "Rejeter",
+      "rejectTitle": "Rejeter l'export",
+      "rejectHint": "Le demandeur verra votre note.",
+      "note": "Note",
+      "rejected": "Export rejeté.",
+      "cancel": "Annuler la demande",
+      "cancelled": "Demande annulée.",
+      "statuses": {
+        "pending_approval": "En attente d'approbation",
+        "ready": "Prêt",
+        "rejected": "Rejeté",
+        "cancelled": "Annulé",
+        "downloaded": "Téléchargé",
+        "expired": "Expiré",
+        "failed": "Échec",
+        "other": "Inconnu"
+      }
+    }
+  },
+  "letterhead": {
+    "pageTitle": "En-tête et fichiers",
+    "pageDescription": "L'en-tête de chaque rapport imprimé, les types de fichiers téléchargeables et le journal d'impression.",
+    "title": "En-tête",
+    "description": "Logo, nom, adresse et pied de page imprimés sur les rapports. L'en-tête d'une succursale remplace celui du restaurant.",
+    "scope": "En-tête de",
+    "company": "Tout le restaurant",
+    "branchHint": "Les champs laissés vides utilisent l'en-tête du restaurant.",
+    "fields": {
+      "org_name": "Nom (anglais)",
+      "org_name_ar": "Nom (arabe)",
+      "address": "Adresse (anglais)",
+      "address_ar": "Adresse (arabe)",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "tax_number": "Numéro fiscal",
+      "footer_note": "Note de pied de page",
+      "copyright_text": "Ligne de copyright",
+      "accent_color": "Couleur d'accent",
+      "paper_size": "Format du papier",
+      "show_printed_by": "Afficher qui a imprimé et quand"
+    },
+    "pickColor": "Choisir la couleur",
+    "colorError": "Utilisez une couleur comme #1F4E79.",
+    "uploadLogo": "Téléverser le logo",
+    "replaceLogo": "Remplacer le logo",
+    "clearLogo": "Supprimer le logo",
+    "logoSaved": "Logo enregistré.",
+    "logoCleared": "Logo supprimé.",
+    "logoErrors": {
+      "type": "Utilisez une image PNG, JPG ou WebP.",
+      "size": "Le logo doit faire 1 Mo maximum."
+    },
+    "saved": "En-tête enregistré."
+  },
+  "output": {
+    "title": "Types de fichiers",
+    "description": "Choisissez les types de fichiers que les utilisateurs peuvent télécharger.",
+    "engine": "Moteur PDF :",
+    "engines": {
+      "playwright": "Moteur du navigateur",
+      "puppeteer": "Moteur du navigateur",
+      "chromium": "Moteur du navigateur",
+      "pure-js": "Moteur intégré",
+      "html": "Page d'impression uniquement",
+      "none": "Non disponible"
+    },
+    "htmlFallback": "Utiliser la page d'impression quand le PDF n'est pas disponible",
+    "htmlFallbackHint": "Les utilisateurs obtiennent une page prête à imprimer qu'ils peuvent enregistrer en PDF.",
+    "saved": "Paramètres de fichiers enregistrés."
+  },
+  "printLog": {
+    "title": "Journal d'impression",
+    "description": "Rapports imprimés ou téléchargés avec l'en-tête.",
+    "empty": "Rien d'imprimé pour le moment.",
+    "when": "Quand",
+    "report": "Rapport",
+    "format": "Type de fichier",
+    "by": "Par"
   }
 }

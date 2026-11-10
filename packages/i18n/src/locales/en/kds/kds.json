@@ -128,5 +128,216 @@
       "high": "high",
       "critical": "critical"
     }
+  },
+  "kds": {
+    "close": "Close",
+    "save": "Save",
+    "saved": "Saved",
+    "target": "Target",
+    "reason": "Reason",
+    "note": "Note",
+    "printer": "Printer",
+    "stationPrinter": "The station's printer",
+    "reprinted": "Sent to the printer again",
+    "priorityHint": "Rush tickets move to the top of every screen.",
+    "noOtherStation": "There is no other station in this branch.",
+    "noCourses": "This order has no courses.",
+    "noEvents": "Nothing has happened on this ticket yet.",
+    "fire": "Fire now",
+    "hold": "Hold",
+    "fired": "The course was sent to the kitchen",
+    "firedEarly": "The course was sent before the previous one finished",
+    "voidHint": "The item is being cooked. A supervisor confirms the cancellation.",
+    "posActionRequired": "Cancelled. The cashier must update the bill.",
+    "rushOn": "Rush at {{stations}}",
+    "rushHint": "Too many tickets at once: the screen shows only what matters.",
+    "heldItems_one": "{{count}} item waits for the next course",
+    "heldItems_other": "{{count}} items wait for the next course",
+    "recalled_one": "Recalled once",
+    "recalled_other": "Recalled {{count}} times",
+    "priority": {
+      "0": "Normal",
+      "1": "High",
+      "2": "Rush"
+    },
+    "views": {
+      "overview": "Stations",
+      "printing": "Printing",
+      "settings": "Settings"
+    },
+    "actions": {
+      "priority": "Priority",
+      "courses": "Courses",
+      "move": "Move to another station",
+      "reprint": "Print again",
+      "history": "Ticket history",
+      "more": "More for {{name}}"
+    },
+    "itemStatus": {
+      "queued": "Waiting",
+      "cooking": "Cooking",
+      "ready": "Ready",
+      "bumped": "Served",
+      "void_requested": "Cancel requested",
+      "voided": "Cancelled"
+    },
+    "itemActions": {
+      "start": "Start",
+      "ready": "Ready",
+      "bump": "Done",
+      "recall": "Bring back",
+      "void-request": "Ask to cancel",
+      "void-confirm": "Confirm cancel",
+      "void-reject": "Keep it"
+    },
+    "sheets": {
+      "priority": "Priority of order {{number}}",
+      "move": "Move order {{number}}",
+      "reprint": "Print order {{number}} again",
+      "courses": "Courses of order {{number}}",
+      "history": "History of order {{number}}",
+      "void": "Cancel {{name}}",
+      "item-more": "Report a problem with {{name}}"
+    },
+    "courseStatus": {
+      "held": "On hold",
+      "fired": "Sent",
+      "in_progress": "Cooking",
+      "completed": "Done",
+      "bumped": "Done"
+    },
+    "events": {
+      "start": "Started",
+      "ready": "Ready",
+      "bump": "Done",
+      "recall": "Brought back",
+      "void_request": "Cancel requested",
+      "void_confirm": "Cancel confirmed",
+      "void_reject": "Cancel refused",
+      "priority": "Priority changed",
+      "move": "Moved to another station",
+      "reprint": "Printed again",
+      "other": "Updated"
+    },
+    "report86": {
+      "tab": "Sold out",
+      "hint": "The item stops being sold until it is back.",
+      "submit": "Report sold out",
+      "done": "Reported as sold out",
+      "already": "Already reported as sold out",
+      "reasons": {
+        "out_of_stock": "Out of stock",
+        "ingredient_missing": "An ingredient is missing",
+        "equipment_failure": "Equipment failure",
+        "quality_issue": "Quality problem",
+        "other": "Other"
+      }
+    },
+    "waste": {
+      "tab": "Waste",
+      "hint": "Record food thrown away. Quality control reviews it.",
+      "submit": "Record waste",
+      "done": "Waste recorded for review",
+      "qty": "Quantity",
+      "qtyHint": "Leave empty for the whole item.",
+      "qtyBad": "Enter a quantity above zero and not more than the item.",
+      "reasons": {
+        "spoiled": "Spoiled",
+        "burnt": "Burnt",
+        "dropped": "Dropped",
+        "wrong_prep": "Made wrong",
+        "customer_return": "Returned by the customer",
+        "other": "Other"
+      }
+    },
+    "overview": {
+      "title": "Station load",
+      "empty": "No stations in this branch yet",
+      "rush": "Rush",
+      "load": "Load",
+      "rushOn": "Start rush",
+      "rushOff": "End rush",
+      "suggestions": "Suggestions to share the work",
+      "active_one": "{{count}} ticket",
+      "active_other": "{{count}} tickets",
+      "overdue_one": "{{count}} late",
+      "overdue_other": "{{count}} late",
+      "suggestMove_one": "Move {{count}} ticket from {{from}} to {{to}}",
+      "suggestMove_other": "Move {{count}} tickets from {{from}} to {{to}}"
+    },
+    "printing": {
+      "noAccess": "You don't have access to kitchen printing.",
+      "jobs": "Print jobs",
+      "job": "Print job",
+      "noJobs": "No print jobs",
+      "process": "Print waiting jobs now",
+      "processed": "Waiting jobs sent to the printers",
+      "reprint": "Reprint",
+      "attempts_one": "{{count}} try",
+      "attempts_other": "{{count}} tries",
+      "status": {
+        "all": "All",
+        "queued": "Waiting",
+        "printed": "Printed",
+        "failed": "Failed",
+        "rerouted": "Sent to back-up"
+      },
+      "printers": "Kitchen printers",
+      "add": "Add printer",
+      "edit": "Edit {{name}}",
+      "noPrinters": "No kitchen printers yet",
+      "noPrintersHint": "Without a printer, tickets show on the screen only.",
+      "mock": "Test printer (prints to the log only)",
+      "network": "Network printer",
+      "inactive": "Off",
+      "test": "Test",
+      "tested": "Test page sent",
+      "name": "Name",
+      "nameBad": "Enter at least 2 characters.",
+      "address": "Address",
+      "addressHint": "The printer's network address, if it has one.",
+      "active": "In use"
+    },
+    "settings": {
+      "readOnly": "You can view these settings but not change them.",
+      "branch": "Branch defaults",
+      "stations": "Stations",
+      "noStations": "No stations in this branch yet",
+      "editStation": "Settings of {{name}}",
+      "stationHint": "Leave a field empty to use the branch default.",
+      "default": "Default",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "printer": "Printer",
+      "fallbackPrinter": "Back-up printer",
+      "fallbackHint": "Used after 3 failed tries on the main printer.",
+      "samePrinter": "Pick a different back-up printer.",
+      "noPrinter": "None",
+      "fields": {
+        "target": "Target time",
+        "default_target_prep_seconds": "Target time (minutes)",
+        "warn_pct": "Amber at (% of target)",
+        "critical_pct": "Red at (% of target)",
+        "rush_threshold": "Rush from (open tickets)",
+        "rush_exit_pct": "End rush below (% of the rush level)",
+        "recall_window_seconds": "Bring back allowed for (seconds)",
+        "auto_fire_delay_seconds": "Next course after (seconds)",
+        "course_auto_hold": "Hold later courses"
+      },
+      "hints": {
+        "default_target_prep_seconds": "How long a ticket should take.",
+        "warn_pct": "The timer turns amber.",
+        "critical_pct": "The timer turns red.",
+        "rush_threshold": "A station goes into rush at this many tickets.",
+        "rush_exit_pct": "Rush ends when tickets drop below this share.",
+        "recall_window_seconds": "After this, only the head chef can bring an item back.",
+        "auto_fire_delay_seconds": "Wait after the previous course is done.",
+        "course_auto_hold": "Only the first course is sent at once; the rest wait."
+      },
+      "problems": {
+        "range": "Enter a whole number in the allowed range.",
+        "order": "Red must be higher than amber."
+      }
+    }
   }
 }

@@ -135,7 +135,9 @@
     "notConnected": "以您当前的权限暂时无法显示同意声明（已提议一个轻量接口）。勾选前请向客户说明其数据的用途。",
     "agree": "客户同意保留其数据",
     "recordedAt": "同意时间",
-    "source": "同意渠道"
+    "source": "同意渠道",
+    "noTextCashier": "尚未设置同意声明文本。请让经理在 CRM 设置中添加，并在勾选之前向顾客说明其数据将如何使用。",
+    "noPermission": "以您当前的权限无法查看同意声明文本。请在勾选之前向顾客说明其数据将如何使用。"
   },
   "blacklist": {
     "title": "拉黑客户",
@@ -182,7 +184,10 @@
     "occasions": "纪念日",
     "visits": "到店记录",
     "vip": "VIP",
-    "wallet": "钱包"
+    "wallet": "钱包",
+    "marketing": "营销",
+    "loyalty": "会员积分",
+    "audit": "变更日志"
   },
   "profile": {
     "contact": "联系方式",
@@ -208,7 +213,11 @@
     "none": "暂无",
     "deleteTitle": "删除“{{value}}”？",
     "deleteHint": "它将从客户资料中移除，收银台不再显示。",
-    "deleted": "已删除"
+    "deleted": "已删除",
+    "editTitle": "编辑偏好",
+    "saved": "已保存",
+    "typeLocked": "类型无法更改。如需更改，请删除此项并重新添加。",
+    "hintEdit": "过敏信息会显示给收银员和厨房。每次更改都会被记录。"
   },
   "addresses": {
     "add": "添加地址",
@@ -359,7 +368,8 @@
     "type": "类型",
     "balanceAfter": "变动后余额",
     "details": "详情",
-    "locked": "此资料已关闭：钱包只能查看。"
+    "locked": "此资料已关闭：钱包只能查看。",
+    "decimalsHint_other": "最多 {{count}} 位小数"
   },
   "segments": {
     "title": "客户分群",
@@ -698,6 +708,61 @@
     "consent": "客户必须先同意",
     "preferenceDuplicate": "资料中已有",
     "customer": "请选择客户",
-    "rectifyEmpty": "请至少填写一个更正项"
+    "rectifyEmpty": "请至少填写一个更正项",
+    "precision_other": "最多使用 {{count}} 位小数"
+  },
+  "audit": {
+    "title": "顾客变更日志",
+    "description": "顾客档案的每一次变更：谁改的、何时改的、哪些字段发生了变化。",
+    "hint": "此档案的每一次变更，最新的在前。只列出被更改的字段，不显示字段的值。",
+    "empty": "没有变更记录",
+    "emptyHint": "顾客档案的变更会显示在这里。",
+    "from": "从",
+    "to": "至",
+    "by": "操作人：{{name}}",
+    "bySystem": "由系统",
+    "fieldsLine": "已更改：{{fields}}",
+    "change": "变更",
+    "openCustomer": "打开顾客档案",
+    "otherField": "其他字段",
+    "actions": {
+      "created": "已创建",
+      "updated": "已修改",
+      "phone_changed": "已更改电话",
+      "blocked": "已封禁",
+      "unblocked": "已解封",
+      "merged": "已合并",
+      "anonymized": "已匿名化",
+      "deleted": "已删除",
+      "preference_added": "已添加偏好",
+      "preference_updated": "已修改偏好",
+      "preference_removed": "已删除偏好",
+      "address_added": "已添加地址",
+      "address_updated": "已修改地址",
+      "address_removed": "已删除地址",
+      "note_added": "已添加备注",
+      "note_removed": "已删除备注",
+      "occasion_added": "已添加纪念日",
+      "occasion_removed": "已删除纪念日",
+      "wallet_topup": "钱包充值",
+      "wallet_adjust": "钱包调整",
+      "vip_override": "手动更改 VIP",
+      "consent_recorded": "已记录同意"
+    },
+    "fields": {
+      "full_name": "姓名",
+      "phone": "电话",
+      "email": "电子邮件",
+      "birth_date": "出生日期",
+      "gender": "性别",
+      "preferred_language": "语言",
+      "notes": "备注",
+      "is_blacklisted": "已封禁",
+      "blacklist_reason": "封禁原因",
+      "consent": "同意",
+      "address": "地址",
+      "vip_tier": "VIP 等级",
+      "tags": "标签"
+    }
   }
 }

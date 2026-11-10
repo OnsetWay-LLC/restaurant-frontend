@@ -792,5 +792,303 @@
         "country": "Enter a two-letter country code."
       }
     }
+  },
+  "einDocs": {
+    "title": "E-invoices",
+    "description": "Invoices, refunds and credit notes sent to the tax authority. Sales never wait for this: they print at once and are sent in the background.",
+    "runQueue": "Send waiting now",
+    "queueRan_one": "Done — 1 document handled.",
+    "queueRan_other": "Done — {{count}} documents handled.",
+    "searchNumber": "Search by invoice number",
+    "allCountries": "All countries",
+    "allSources": "All sale types",
+    "allKinds": "All kinds",
+    "createdFrom": "Created from",
+    "createdTo": "Created to",
+    "empty": "No e-invoices yet",
+    "emptyHint": "Once e-invoicing is turned on for a country, its sales appear here within minutes.",
+    "emptyFiltered": "No e-invoices match these filters",
+    "clearFilters": "Clear filters",
+    "noNumber": "No number",
+    "nextAttempt": "Next try {{time}}",
+    "back": "E-invoices",
+    "openSale": "Open the sale",
+    "openOriginal": "Open the original invoice",
+    "problem": "What went wrong",
+    "fixThenResubmit": "Correct the data, then use “Rebuild and send”.",
+    "noAttempts": "No tries yet.",
+    "attemptNo": "Try {{no}}",
+    "copy": "Copy",
+    "copied": "Copied.",
+    "request": "What was sent",
+    "response": "The authority's reply",
+    "payloadsHint": "The raw text exchanged with the tax authority, for support.",
+    "noPayloads": "Nothing recorded.",
+    "tabs": {
+      "details": "Details",
+      "attempts": "Tries",
+      "payloads": "Sent and received"
+    },
+    "fields": {
+      "number": "Invoice number",
+      "status": "Status",
+      "branch": "Branch",
+      "country": "Country",
+      "source": "Sale type",
+      "kind": "Kind",
+      "net": "Before tax",
+      "tax": "Tax",
+      "total": "Total",
+      "attempts": "Times sent",
+      "created": "Created",
+      "submitted": "Sent",
+      "accepted": "Accepted",
+      "nextAttempt": "Next try",
+      "deadline": "Report by",
+      "authorityRef": "Authority reference"
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "Waiting",
+      "submitted": "Sent, awaiting answer",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "unknown": "Other"
+    },
+    "source": {
+      "pos_invoice": "POS invoice",
+      "pos_refund": "POS refund",
+      "sal_invoice": "Sales invoice",
+      "sal_credit_note": "Credit note",
+      "sal_invoice_void": "Voided sales invoice",
+      "other": "Sale"
+    },
+    "deadline": {
+      "past": "Past deadline",
+      "near": "Deadline soon",
+      "pastLong": "The reporting deadline ({{time}}) has passed.",
+      "nearLong": "Must be accepted before {{time}}."
+    },
+    "summary": {
+      "accepted": "Accepted",
+      "waiting": "Waiting or sent",
+      "needsAttention": "Need attention",
+      "deadlines": "Deadlines (past · soon)",
+      "deadlineValue": "{{past}} · {{near}}"
+    },
+    "notices": {
+      "attention": "This document needs someone",
+      "attentionHint": "Rejected and failed documents are never resent on their own. Fix the cause, then rebuild and send, or cancel.",
+      "waitingOriginal": "Waiting for the original invoice to be accepted — it will be sent on its own."
+    },
+    "actions": {
+      "retry": "Try again",
+      "checkStatus": "Check status",
+      "resubmit": "Rebuild and send",
+      "cancel": "Cancel document",
+      "reportOriginal": "Report the original invoice"
+    },
+    "done": {
+      "retry": "Sent again.",
+      "resubmit": "Rebuilt and sent.",
+      "cancel": "Document cancelled.",
+      "report-original": "The original invoice was queued; this credit note waits for it."
+    },
+    "cancel": {
+      "title": "Cancel this document",
+      "hint": "It won't be sent. An accepted document can't be cancelled — issue a credit note instead.",
+      "hintSubmitted": "The authority already has it: cancellation is requested from the authority where supported, otherwise it's cancelled here only.",
+      "reason": "Reason",
+      "errors": {
+        "short": "Write at least 3 characters.",
+        "long": "Use at most 500 characters."
+      }
+    },
+    "outcome": {
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "pending": "Awaiting answer",
+      "transient_error": "Temporary error",
+      "other": "Other"
+    },
+    "qr": {
+      "title": "Invoice QR",
+      "final": "Final tax QR",
+      "placeholder": "Temporary — not a valid tax QR",
+      "placeholderHint": "Printed until the authority answers. Reprint the invoice once the final QR is ready.",
+      "none": "No QR yet.",
+      "noneAccepted": "The authority accepted it without a QR — nothing is printed.",
+      "copy": "Copy QR text"
+    },
+    "lastError": {
+      "EIN_VALIDATION_FAILED": "The document has data errors.",
+      "EIN_ORIGINAL_NOT_FOUND": "The original invoice was issued before e-invoicing was turned on.",
+      "EIN_ORIGINAL_NOT_ACCEPTED": "Waiting for the original invoice to be accepted.",
+      "EIN_ORIGINAL_NOT_QUEUED": "The original invoice isn't in the queue.",
+      "EIN_ORIGINAL_FAILED": "The original invoice failed; this waits for it to be fixed.",
+      "EIN_CREDIT_EXCEEDS_ORIGINAL": "Credit notes exceed the original invoice.",
+      "EIN_MAX_ATTEMPTS_REACHED": "Too many tries — stopped trying.",
+      "EIN_NETWORK_ERROR": "Couldn't reach the authority; will try again.",
+      "EIN_AUTH_FAILED": "The authority refused the credentials. Check the country settings.",
+      "EIN_AUTHORITY_UNAVAILABLE": "The authority isn't answering right now.",
+      "EIN_REJECTED": "The authority rejected the document.",
+      "EIN_QR_MISSING": "Accepted without a QR.",
+      "EIN_CANCELLED": "The document was cancelled.",
+      "EIN_INTERNAL_ERROR": "Something went wrong on our side.",
+      "EG_SIGNER_MISSING": "No signing certificate is set up.",
+      "EG_SIGNER_UNAVAILABLE": "The signing service isn't available; will try again.",
+      "EG_DUPLICATE_SUBMISSION": "The authority already received this document.",
+      "other": "The authority returned an error."
+    },
+    "validation": {
+      "EG_SELLER_RIN": "The seller's tax registration number is missing or wrong.",
+      "EG_SELLER_NAME": "The seller's name is missing.",
+      "EG_CONFIG_MISSING": "Required country settings are missing.",
+      "EG_CURRENCY": "Only Egyptian pounds are supported.",
+      "EG_DATE": "The document date is invalid.",
+      "EG_NO_LINES": "The document has no lines.",
+      "EG_LINE": "A line has invalid data.",
+      "EG_TAX_RATE": "A tax rate isn't accepted.",
+      "EG_SPECIAL_TAX": "Special tax isn't supported.",
+      "EG_REFERENCE_UUID": "The original invoice has no authority identifier.",
+      "EG_REFERENCE_KIND": "The original document is of the wrong kind.",
+      "EG_CREDIT_REASON": "A credit note reason is required.",
+      "EG_POS_SERIAL": "The point-of-sale serial number is missing.",
+      "EG_RECEIVER": "The buyer's details are missing or wrong.",
+      "EG_BUYER_REQUIRED": "Totals of 150,000 EGP or more need the buyer's ID and name.",
+      "other": "A data check failed."
+    }
+  },
+  "einSettings": {
+    "title": "E-invoicing countries",
+    "description": "Each branch's country decides where its invoices go. Settings are per country.",
+    "empty": "No countries",
+    "back": "Countries",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "Settings saved.",
+    "nothingChanged": "Nothing changed.",
+    "required": "Required to turn on.",
+    "readOnly": "You can see these settings but not change them.",
+    "fixErrors": "Fix these before turning it on",
+    "cannotEnable": "Can't be turned on yet",
+    "cannotTest": "Can't be tested yet",
+    "notChosen": "Not chosen",
+    "notImplemented": "Ready to set up — not active yet",
+    "notImplementedHint": "You can save the settings now; turning it on comes once the integration is available.",
+    "mock": "Test mode",
+    "mockHint": "Test mode: nothing reaches the tax authority. For trying things out only.",
+    "tabs": {
+      "settings": "Settings"
+    },
+    "state": {
+      "enabled": "On",
+      "implemented": "Available",
+      "interfaceReady": "Set up in advance",
+      "configured": "Set up"
+    },
+    "environment": {
+      "sandbox": "Sandbox",
+      "production": "Production"
+    },
+    "environmentHint": {
+      "sandbox": "The authority's test environment.",
+      "production": "Real submissions to the authority."
+    },
+    "model": {
+      "direct_api": "The restaurant connects to the authority directly.",
+      "accredited_intermediary": "Needs an accredited intermediary.",
+      "certified_hardware_or_software": "Needs certified hardware or software.",
+      "no_open_api": "The authority has no open interface.",
+      "other": "Connection type not specified."
+    },
+    "tags": {
+      "OFF": "Official",
+      "SEC": "Secondary source",
+      "MEM": "Not verified",
+      "CONFLICT": "Sources disagree"
+    },
+    "about": {
+      "title": "About this country",
+      "prepare": "Prepare outside the system",
+      "dates": "Legal dates",
+      "notes": "Notes",
+      "docs": "References"
+    },
+    "form": {
+      "title": "Settings",
+      "enabled": "Send invoices to the tax authority",
+      "enabledHint": "Sales made before turning it on are never sent.",
+      "enabledSince": "On since {{time}}. Earlier sales are never sent.",
+      "environment": "Environment",
+      "config": "Details",
+      "credentials": "Keys and certificates",
+      "credentialsHint": "Saved encrypted and never shown again. Leave a field empty to keep what is saved."
+    },
+    "secret": {
+      "saved": "Saved ({{mask}})",
+      "notSet": "Not set",
+      "willRemove": "Will be removed on save",
+      "keepPlaceholder": "Keep the saved value",
+      "remove": "Remove",
+      "undoRemove": "Keep it",
+      "show": "Show",
+      "hide": "Hide"
+    },
+    "test": {
+      "title": "Test the connection",
+      "hint": "Checks the saved settings against the authority without sending any invoice.",
+      "run": "Test now",
+      "ok": "Connection works",
+      "failed": "Connection failed"
+    },
+    "eg": {
+      "signerTitle": "How invoices are signed",
+      "signerHint": "Invoices and receipts are signed with the business's e-seal certificate. With an external signing service (recommended for USB tokens), the key never leaves the owner's device: the service receives the text and returns only the signature."
+    },
+    "sa": {
+      "title": "Connect to Fatoora",
+      "hint": "Do these steps in order, then turn e-invoicing on above.",
+      "readOnly": "Only users who can change e-invoicing settings can run these steps.",
+      "steps": {
+        "csr": "Create the device key and certificate request",
+        "compliance": "Get the compliance certificate",
+        "checks": "Run the compliance checks",
+        "production": "Get the production certificate",
+        "enable": "Turn e-invoicing on"
+      },
+      "csrHint": "The key is created and kept encrypted on the server.",
+      "generate": "Create request",
+      "csrDone": "Certificate request created.",
+      "csr": "Certificate request",
+      "keyStored": "Key saved securely",
+      "keyNotStored": "Key not saved",
+      "forceTitle": "Replace the device key?",
+      "forceHint": "A key already exists. Replacing it cancels the certificates issued for it, and the steps must be done again.",
+      "forceConfirm": "Replace key",
+      "otpHint": "Enter the one-time code from the Fatoora portal (valid for about an hour).",
+      "otp": "One-time code",
+      "sendOtp": "Get certificate",
+      "csidDone": "Compliance certificate received.",
+      "validTo": "Valid until {{date}}",
+      "checksHint": "Sends signed sample invoices to make sure everything is accepted.",
+      "runChecks": "Run checks",
+      "checksPassed": "All checks passed",
+      "checksFailed": "Some checks failed",
+      "productionHint": "Swaps the test certificate for the production one. Needs the checks to pass.",
+      "getProduction": "Get production certificate",
+      "productionDone": "Production certificate received.",
+      "enableHint": "Switch on “Send invoices to the tax authority” above and save.",
+      "outcome": {
+        "success": "Passed",
+        "error": "Failed",
+        "warning": "Warning"
+      },
+      "errors": {
+        "otp": "Enter the 6-digit code."
+      }
+    }
   }
 }

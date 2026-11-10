@@ -1,0 +1,160 @@
+{
+  "glue": {
+    "title": "Collegamenti tra moduli",
+    "description": "Come i moduli lavorano insieme: numerazione centrale, regole di registrazione, centri di costo, valutazioni delle piattaforme, ordini online non pagati, blocco dei tavoli e clienti bloccati.",
+    "saved": "Impostazioni salvate.",
+    "apply": "Applica",
+    "readOnly": "Puoi vedere queste impostazioni ma non modificarle.",
+    "sections": {
+      "switches": "Collegamenti",
+      "switchesHint": "Attiva o disattiva ogni collegamento.",
+      "orders": "Ordini e clienti",
+      "ordersHint": "Ordini online non pagati, tavoli riservati in cassa e clienti bloccati.",
+      "status": "Stato di salute",
+      "statusHint": "Cose che potrebbero richiedere attenzione.",
+      "costCenters": "Centro di costo predefinito per filiale",
+      "costCentersHint": "Le scritture di una filiale ricevono questo centro di costo quando non ne viene scelto uno."
+    },
+    "switches": {
+      "numbering_central": {
+        "label": "Numerazione centrale dei documenti",
+        "hint": "Vendite, magazzino, trasferimenti e acquisti prendono i numeri dalle impostazioni di numerazione. Il formato dei numeri può cambiare."
+      },
+      "journal_numbering_central": {
+        "label": "Numerazione centrale delle scritture contabili",
+        "hint": "Le scritture contabili sono numerate con l'anno, ad esempio JE-2026-000346."
+      },
+      "posting_rules_enabled": {
+        "label": "Usa le regole di registrazione",
+        "hint": "Prova prima le regole di registrazione attive; se nessuna corrisponde, vengono registrate le scritture standard."
+      },
+      "auto_cost_center_tagging": {
+        "label": "Assegna i centri di costo automaticamente",
+        "hint": "Le scritture ricevono il centro di costo della loro origine."
+      },
+      "branch_cost_center_fallback": {
+        "label": "Usa il centro di costo della filiale come alternativa",
+        "hint": "Quando una scrittura non ha un centro di costo, usa quello predefinito della filiale."
+      },
+      "cost_center_sync": {
+        "label": "Mantieni i centri di costo sincronizzati",
+        "hint": "Un centro di costo creato nell'organizzazione compare in contabilità, e viceversa."
+      },
+      "rating_sink_enabled": {
+        "label": "Importa le valutazioni delle piattaforme di consegna",
+        "hint": "Le valutazioni delle piattaforme di consegna vengono aggiunte alle valutazioni ogni 5 minuti."
+      },
+      "drc_unpaid_auto_cancel": {
+        "label": "Annulla gli ordini online non pagati",
+        "hint": "Gli ordini online ancora non pagati dopo il limite di tempo vengono annullati."
+      }
+    },
+    "timeout": "Limite di tempo per il pagamento (minuti)",
+    "timeoutHint": "Da {{min}} a {{max}} minuti.",
+    "timeoutError": "Inserisci un numero intero da {{min}} a {{max}}.",
+    "holdMode": "Tavolo riservato in cassa",
+    "holdModeHint": "Cosa succede quando un cassiere apre un ordine su un tavolo prenotato a breve.",
+    "holdModes": {
+      "off": "Non fare nulla",
+      "warn": "Solo avviso",
+      "confirm": "Chiedi conferma",
+      "block": "Non consentire"
+    },
+    "holdMinutes": "Blocco della prenotazione (minuti prima)",
+    "holdMinutesHint": "Da {{min}} a {{max}} minuti.",
+    "holdMinutesError": "Inserisci un numero intero da {{min}} a {{max}}.",
+    "blacklistMode": "Clienti bloccati in cassa",
+    "blacklistModeHint": "Associare un cliente bloccato, o lasciarlo pagare a credito, con assegno, portafoglio o punti.",
+    "blacklistModes": {
+      "off": "Consenti",
+      "warn": "Solo avviso",
+      "block": "Non consentire"
+    },
+    "numberingNotice": "La numerazione centrale è attiva",
+    "numberingNoticeHint": "I nuovi documenti possono avere un formato di numero diverso (prefisso, lunghezza, azzeramento annuale). I numeri restano in sequenza, senza buchi.",
+    "status": {
+      "numbering": "Tipi di documento con numerazione centrale",
+      "wiredOf": "{{wired}} di {{total}}",
+      "enforceActivation": "Controllo di attivazione dei moduli",
+      "on": "Attivo",
+      "off": "Disattivato",
+      "ratings_pending_sync": "Valutazioni in attesa di sincronizzazione",
+      "cost_center_drift": "Centri di costo non sincronizzati",
+      "unpaid_drc_orders": "Ordini online non pagati",
+      "reservations_without_table": "Prenotazioni senza tavolo",
+      "kiosk_refunds_open": "Rimborsi del chiosco ancora aperti",
+      "tables_with_booking_next_4h": "Tavoli prenotati nelle prossime 4 ore"
+    },
+    "branch": "Filiale",
+    "costCenter": "Centro di costo",
+    "noCostCenter": "Nessuno",
+    "resync": "Ripara sincronizzazione",
+    "resynced_one": "{{count}} centro di costo riparato.",
+    "resynced_other": "{{count}} centri di costo riparati."
+  },
+  "numbering": {
+    "title": "Numerazione dei documenti",
+    "description": "Prefisso, lunghezza e numero successivo per ogni tipo di documento, per anno.",
+    "year": "Anno",
+    "empty": "Nessun tipo di documento",
+    "centralNotice": "I numeri vengono riservati quando un documento è approvato, non quando è una bozza",
+    "centralNoticeHint": "Con la numerazione centrale attiva, il formato dei numeri dei documenti può cambiare. I numeri restano in sequenza, senza buchi.",
+    "type": "Documento",
+    "prefix": "Prefisso",
+    "prefixHint": "Da 1 a 6 lettere maiuscole inglesi o cifre.",
+    "digits": "Lunghezza del numero",
+    "digitsHint": "Da {{min}} a {{max}} cifre.",
+    "lastNumber": "Ultimo numero nel {{year}}",
+    "notUsedYet": "Ancora nessuno usato",
+    "nextNumber": "Numero successivo",
+    "preview": "Il prossimo numero avrà questo aspetto",
+    "previewHint": "Formato previsto (si applica quando questo modulo sarà collegato)",
+    "appliesLater": "Si applica più tardi",
+    "notWired": "Prefisso e lunghezza si applicano più tardi",
+    "notWiredHint": "Questo modulo genera ancora i propri numeri. Il numero successivo ha effetto subito; prefisso e lunghezza si applicano quando il modulo sarà collegato.",
+    "lastUsed": "Ultimo numero usato nel {{year}}: {{last}}. Il numero successivo deve essere più alto.",
+    "unused": "Nel {{year}} non è ancora stato usato alcun numero.",
+    "reserveNote": "Un numero viene riservato quando il documento è approvato, non quando è una bozza.",
+    "reset": {
+      "yearly": "Riparte ogni anno",
+      "never": "Non riparte mai"
+    },
+    "edit": "Modifica",
+    "editTitle": "Numerazione — {{type}}",
+    "editHint": "Viene salvato solo ciò che modifichi.",
+    "save": "Salva",
+    "saved": "Numerazione salvata.",
+    "history": "Cronologia",
+    "historyTitle": "Modifiche — {{type}}",
+    "historyEmpty": "Nessuna modifica finora.",
+    "close": "Chiudi",
+    "actions": "Azioni",
+    "unknownType": "Documento",
+    "errors": {
+      "prefix": "Usa da 1 a 6 lettere maiuscole inglesi o cifre.",
+      "digits": "Usa da {{min}} a {{max}} cifre.",
+      "nextNumber": "Inserisci un numero intero pari o superiore a 1.",
+      "belowUsed": "Deve essere più alto dell'ultimo numero usato ({{last}}).",
+      "tooLarge": "Questo numero è più lungo della lunghezza del numero."
+    },
+    "types": {
+      "inv_in": "Buono di carico",
+      "inv_out": "Buono di scarico",
+      "inv_transfer": "Trasferimento tra magazzini",
+      "inv_count": "Inventario",
+      "sal_quote": "Preventivo",
+      "sal_order": "Ordine di vendita",
+      "sal_contract": "Contratto",
+      "sal_invoice": "Fattura di vendita",
+      "sal_receipt": "Ricevuta di incasso",
+      "sal_credit_note": "Nota di credito",
+      "sal_delivery_note": "Documento di trasporto",
+      "sal_payment": "Buono di pagamento",
+      "pur_request": "Richiesta di acquisto",
+      "pur_order": "Ordine di acquisto",
+      "pur_receipt": "Ricevimento merci",
+      "pur_invoice": "Fattura fornitore",
+      "acc_journal": "Scrittura contabile"
+    }
+  }
+}

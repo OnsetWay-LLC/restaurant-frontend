@@ -135,7 +135,9 @@
     "notConnected": "Le texte de consentement ne peut pas encore être affiché avec vos droits (un accès léger est proposé). Expliquez au client comment ses données sont utilisées avant de cocher.",
     "agree": "Le client accepte que ses données soient conservées",
     "recordedAt": "Accepté le",
-    "source": "Accepté via"
+    "source": "Accepté via",
+    "noTextCashier": "Aucun texte de consentement n'est encore défini. Demandez à un responsable de l'ajouter dans les paramètres du CRM, et expliquez au client comment ses données sont utilisées avant de cocher la case.",
+    "noPermission": "Avec vos autorisations, vous ne pouvez pas voir le texte de consentement. Expliquez au client comment ses données sont utilisées avant de cocher la case."
   },
   "blacklist": {
     "title": "Bloquer le client",
@@ -182,7 +184,10 @@
     "occasions": "Occasions",
     "visits": "Visites",
     "vip": "VIP",
-    "wallet": "Portefeuille"
+    "wallet": "Portefeuille",
+    "marketing": "Marketing",
+    "loyalty": "Fidélité",
+    "audit": "Journal des modifications"
   },
   "profile": {
     "contact": "Contact",
@@ -208,7 +213,11 @@
     "none": "Rien pour l’instant",
     "deleteTitle": "Supprimer « {{value}} » ?",
     "deleteHint": "Elle est retirée du profil du client et la caisse ne la verra plus.",
-    "deleted": "Supprimé"
+    "deleted": "Supprimé",
+    "editTitle": "Modifier la préférence",
+    "saved": "Enregistré",
+    "typeLocked": "Le type ne peut pas être modifié. Pour le changer, supprimez cette préférence et ajoutez-en une nouvelle.",
+    "hintEdit": "Les allergies s'affichent pour le caissier et la cuisine. Chaque modification est enregistrée."
   },
   "addresses": {
     "add": "Ajouter une adresse",
@@ -359,7 +368,9 @@
     "type": "Type",
     "balanceAfter": "Solde après",
     "details": "Détails",
-    "locked": "Ce profil est fermé : le portefeuille peut seulement être consulté."
+    "locked": "Ce profil est fermé : le portefeuille peut seulement être consulté.",
+    "decimalsHint_one": "Jusqu'à {{count}} décimale",
+    "decimalsHint_other": "Jusqu'à {{count}} décimales"
   },
   "segments": {
     "title": "Segments",
@@ -698,6 +709,62 @@
     "consent": "Le client doit d’abord accepter",
     "preferenceDuplicate": "Déjà dans le profil",
     "customer": "Choisissez un client",
-    "rectifyEmpty": "Remplissez au moins un champ corrigé"
+    "rectifyEmpty": "Remplissez au moins un champ corrigé",
+    "precision_one": "Utilisez au maximum {{count}} décimale",
+    "precision_other": "Utilisez au maximum {{count}} décimales"
+  },
+  "audit": {
+    "title": "Journal des modifications des clients",
+    "description": "Chaque modification des fiches clients : qui l'a faite, quand, et quels champs ont changé.",
+    "hint": "Chaque modification de cette fiche, de la plus récente à la plus ancienne. Seuls les champs modifiés sont listés, pas leurs valeurs.",
+    "empty": "Aucune modification enregistrée",
+    "emptyHint": "Les modifications des fiches clients s'afficheront ici.",
+    "from": "Du",
+    "to": "Au",
+    "by": "Par {{name}}",
+    "bySystem": "Par le système",
+    "fieldsLine": "Modifié : {{fields}}",
+    "change": "Modification",
+    "openCustomer": "Ouvrir le client",
+    "otherField": "Autre champ",
+    "actions": {
+      "created": "Créé",
+      "updated": "Modifié",
+      "phone_changed": "Téléphone modifié",
+      "blocked": "Bloqué",
+      "unblocked": "Débloqué",
+      "merged": "Fusionné",
+      "anonymized": "Anonymisé",
+      "deleted": "Supprimé",
+      "preference_added": "Préférence ajoutée",
+      "preference_updated": "Préférence modifiée",
+      "preference_removed": "Préférence supprimée",
+      "address_added": "Adresse ajoutée",
+      "address_updated": "Adresse modifiée",
+      "address_removed": "Adresse supprimée",
+      "note_added": "Note ajoutée",
+      "note_removed": "Note supprimée",
+      "occasion_added": "Occasion ajoutée",
+      "occasion_removed": "Occasion supprimée",
+      "wallet_topup": "Recharge du porte-monnaie",
+      "wallet_adjust": "Ajustement du porte-monnaie",
+      "vip_override": "VIP modifié manuellement",
+      "consent_recorded": "Consentement enregistré"
+    },
+    "fields": {
+      "full_name": "Nom",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "birth_date": "Date de naissance",
+      "gender": "Genre",
+      "preferred_language": "Langue",
+      "notes": "Notes",
+      "is_blacklisted": "Bloqué",
+      "blacklist_reason": "Motif du blocage",
+      "consent": "Consentement",
+      "address": "Adresse",
+      "vip_tier": "Niveau VIP",
+      "tags": "Étiquettes"
+    }
   }
 }
