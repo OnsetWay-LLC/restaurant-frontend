@@ -474,7 +474,43 @@
       "calories": "请输入不超过 20,000 的整数。",
       "channels": "请至少选择一个销售渠道。",
       "noSlots": "已发布的套餐至少需要一个栏位。",
-      "slots": "请检查标红的栏位。"
-    }
+      "slots": "请检查标红的栏位。",
+      "duplicateBarcode": "您添加的条码已被其他商品或套餐使用。请删除或输入其他条码。"
+    },
+    "scheduleFor": "时段适用于",
+    "generalSchedule": "所有门店(通用时段)",
+    "branchScheduleHint": "仅此门店的时段。未设置时,门店沿用通用时段。",
+    "scheduleSource": {
+      "branch": "此门店为该套餐设置了专属时段。",
+      "general": "此门店沿用套餐的通用时段。",
+      "category": "此门店沿用套餐所属分类的时段。"
+    },
+    "order": "排序",
+    "moveComboUp": "上移 {{name}}",
+    "moveComboDown": "下移 {{name}}",
+    "orderSaved": "套餐排序已保存",
+    "orderFiltered": "请清除搜索和筛选后再调整套餐顺序。"
+  },
+  "lookup": {
+    "label": "按条码查找",
+    "placeholder": "扫描或输入条码",
+    "find": "查找",
+    "notFound": "没有商品或套餐的条码为 {{barcode}}。"
+  },
+  "missingPrices": {
+    "title": "缺少价格",
+    "description": "有门店使用某币种,但没有该币种价格的在售商品和套餐。使用该币种的门店无法销售它们。{{currency}} 价格在各商品中设置。",
+    "search": "按名称搜索",
+    "currency": "币种",
+    "allCurrencies": "所有币种",
+    "kind": "类型",
+    "kinds": {
+      "item": "商品",
+      "combo": "套餐"
+    },
+    "missingIn": "无价格币种",
+    "addPrices": "添加价格",
+    "empty": "没有缺少的价格",
+    "emptyHint": "每个在售商品和套餐在门店使用的每种币种下都有价格。"
   }
 }

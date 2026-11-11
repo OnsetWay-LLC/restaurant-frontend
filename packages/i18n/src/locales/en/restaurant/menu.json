@@ -482,7 +482,43 @@
       "calories": "Enter a whole number up to 20,000.",
       "channels": "Choose at least one sales channel.",
       "noSlots": "A published combo needs at least one slot.",
-      "slots": "Check the slots marked in red."
-    }
+      "slots": "Check the slots marked in red.",
+      "duplicateBarcode": "A barcode you added is already used by another item or combo. Remove it or enter a different one."
+    },
+    "scheduleFor": "Hours for",
+    "generalSchedule": "All branches (general hours)",
+    "branchScheduleHint": "Hours for this branch only. Without them, the branch follows the general hours.",
+    "scheduleSource": {
+      "branch": "This branch has its own hours for this combo.",
+      "general": "This branch follows the combo's general hours.",
+      "category": "This branch follows the hours of the combo's category."
+    },
+    "order": "Order",
+    "moveComboUp": "Move {{name}} up",
+    "moveComboDown": "Move {{name}} down",
+    "orderSaved": "Combo order saved",
+    "orderFiltered": "Clear the search and filters to change the order of combos."
+  },
+  "lookup": {
+    "label": "Find by barcode",
+    "placeholder": "Scan or type a barcode",
+    "find": "Find",
+    "notFound": "No item or combo has the barcode {{barcode}}."
+  },
+  "missingPrices": {
+    "title": "Missing prices",
+    "description": "Active items and combos without a price in a currency one of your branches uses. Branches with that currency can't sell them. Prices in {{currency}} are set on each item.",
+    "search": "Search by name",
+    "currency": "Currency",
+    "allCurrencies": "All currencies",
+    "kind": "Type",
+    "kinds": {
+      "item": "Item",
+      "combo": "Combo"
+    },
+    "missingIn": "No price in",
+    "addPrices": "Add prices",
+    "empty": "No missing prices",
+    "emptyHint": "Every active item and combo has a price in each currency your branches use."
   }
 }

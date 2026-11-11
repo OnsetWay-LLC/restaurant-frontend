@@ -59,6 +59,10 @@ import {
 } from "../menu-common";
 
 import {
+  BarcodeLookup,
+} from "../BarcodeLookup";
+
+import {
   ITEM_STATUSES,
   STATUS_TONE,
   useItems,
@@ -124,6 +128,7 @@ export function ItemsListPage() {
           </Button>
         ) : undefined
       }
+      summary={<BarcodeLookup />}
       search={{ value: list.search, onChange: list.setSearch, placeholder: t("items.search") }}
       filters={
         <>

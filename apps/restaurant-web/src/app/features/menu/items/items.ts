@@ -351,6 +351,18 @@ function positive(value: string): boolean {
   return AMOUNT.test(value.trim()) && amount(value) > 0;
 }
 
+/*
+ * Barcodes (items and combos alike): 3–60
+ * letters, numbers, dots or dashes, none twice.
+ */
+export function barcodesProblem(rows: readonly Pick<BarcodeValues, "barcode">[]): string | null {
+  const codes = rows.map((row) => row.barcode.trim().toLowerCase());
+
+  if (rows.some((row) => !BARCODE.test(row.barcode.trim()))) return "items.errors.barcode";
+
+  return new Set(codes).size !== codes.length ? "items.errors.barcodeRepeated" : null;
+}
+
 export type ItemField = "names" | "descriptions" | "badges" | "category" | "sku" | "price" | "range" | "calories" | "currency" | "channels" | "barcodes" | "schedule" | "images";
 
 /*
@@ -378,10 +390,9 @@ export function itemProblems(values: ItemValues, languages: readonly string[]): 
   if (Object.values(values.currencyPrices).some((price) => price.trim() && !positive(price))) problems.currency = "items.errors.price";
   if (!values.channels.length) problems.channels = "items.errors.channels";
 
-  const codes = values.barcodes.map((row) => row.barcode.trim().toLowerCase());
+  const barcodes = barcodesProblem(values.barcodes);
 
-  if (values.barcodes.some((row) => !BARCODE.test(row.barcode.trim()))) problems.barcodes = "items.errors.barcode";
-  else if (new Set(codes).size !== codes.length) problems.barcodes = "items.errors.barcodeRepeated";
+  if (barcodes) problems.barcodes = barcodes;
 
   const schedule = scheduleProblem(values.schedule);
 
@@ -677,12 +688,18 @@ export function scheduleToEdit(reply: ScheduleReply): ScheduleWindow[] {
 /*
  * No branch: the item's own (general) schedule.
  */
-export function useItemSchedule(id: string | undefined, branchId?: string) {
-  return useMenuQuery(["item-schedule", id, branchId ?? null], () => menuGet<ScheduleReply>(`/menu/items/${id}/availability-schedule`, { branch_id: branchId }), Boolean(id));
+/*
+ * `owner`: items or combos — the same endpoints
+ * and replies (v2.0 §2.5, §2.11).
+ */
+export type ScheduleOwner = "/menu/items" | "/menu/combos";
+
+export function useItemSchedule(id: string | undefined, branchId?: string, owner: ScheduleOwner = "/menu/items") {
+  return useMenuQuery([owner === "/menu/items" ? "item-schedule" : "combo-schedule", id, branchId ?? null], () => menuGet<ScheduleReply>(`${owner}/${id}/availability-schedule`, { branch_id: branchId }), Boolean(id));
 }
 
-export function useSaveSchedule() {
-  return useMenuMutation(({ id, branchId, rows }: { id: string; branchId?: string; rows: readonly ScheduleRow[] }) => menuSend<ScheduleReply>("put", `/menu/items/${id}/availability-schedule${branchId ? `?branch_id=${branchId}` : ""}`, { windows: windowsFromRows(rows) }));
+export function useSaveSchedule(owner: ScheduleOwner = "/menu/items") {
+  return useMenuMutation(({ id, branchId, rows }: { id: string; branchId?: string; rows: readonly ScheduleRow[] }) => menuSend<ScheduleReply>("put", `${owner}/${id}/availability-schedule${branchId ? `?branch_id=${encodeURIComponent(branchId)}` : ""}`, { windows: windowsFromRows(rows) }));
 }
 
 export function useSaveItem() {

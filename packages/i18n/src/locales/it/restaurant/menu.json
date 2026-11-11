@@ -482,7 +482,43 @@
       "calories": "Inserisci un numero intero fino a 20.000.",
       "channels": "Scegli almeno un canale di vendita.",
       "noSlots": "Un combo pubblicato richiede almeno uno slot.",
-      "slots": "Controlla gli slot segnati in rosso."
-    }
+      "slots": "Controlla gli slot segnati in rosso.",
+      "duplicateBarcode": "Un codice a barre aggiunto è già usato da un altro articolo o combo. Rimuovilo o inseriscine un altro."
+    },
+    "scheduleFor": "Orari per",
+    "generalSchedule": "Tutte le filiali (orari generali)",
+    "branchScheduleHint": "Orari solo per questa filiale. Senza, la filiale segue gli orari generali.",
+    "scheduleSource": {
+      "branch": "Questa filiale ha orari propri per questo combo.",
+      "general": "Questa filiale segue gli orari generali del combo.",
+      "category": "Questa filiale segue gli orari della categoria del combo."
+    },
+    "order": "Ordine",
+    "moveComboUp": "Sposta {{name}} su",
+    "moveComboDown": "Sposta {{name}} giù",
+    "orderSaved": "Ordine dei combo salvato",
+    "orderFiltered": "Cancella ricerca e filtri per cambiare l'ordine dei combo."
+  },
+  "lookup": {
+    "label": "Cerca per codice a barre",
+    "placeholder": "Scansiona o digita un codice a barre",
+    "find": "Cerca",
+    "notFound": "Nessun articolo o combo ha il codice a barre {{barcode}}."
+  },
+  "missingPrices": {
+    "title": "Prezzi mancanti",
+    "description": "Articoli e combo attivi senza prezzo in una valuta usata da una delle tue filiali. Le filiali con quella valuta non possono venderli. I prezzi in {{currency}} si impostano su ogni articolo.",
+    "search": "Cerca per nome",
+    "currency": "Valuta",
+    "allCurrencies": "Tutte le valute",
+    "kind": "Tipo",
+    "kinds": {
+      "item": "Articolo",
+      "combo": "Combo"
+    },
+    "missingIn": "Nessun prezzo in",
+    "addPrices": "Aggiungi prezzi",
+    "empty": "Nessun prezzo mancante",
+    "emptyHint": "Ogni articolo e combo attivo ha un prezzo in ogni valuta usata dalle tue filiali."
   }
 }

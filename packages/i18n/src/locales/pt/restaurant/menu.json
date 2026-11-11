@@ -482,7 +482,43 @@
       "calories": "Introduza um número inteiro até 20 000.",
       "channels": "Escolha pelo menos um canal de venda.",
       "noSlots": "Um combo publicado precisa de pelo menos um espaço.",
-      "slots": "Verifique os espaços marcados a vermelho."
-    }
+      "slots": "Verifique os espaços marcados a vermelho.",
+      "duplicateBarcode": "Um código de barras adicionado já é usado por outro item ou combo. Remova-o ou digite outro."
+    },
+    "scheduleFor": "Horários de",
+    "generalSchedule": "Todas as filiais (horários gerais)",
+    "branchScheduleHint": "Horários só para esta filial. Sem eles, a filial segue os horários gerais.",
+    "scheduleSource": {
+      "branch": "Esta filial tem horários próprios para este combo.",
+      "general": "Esta filial segue os horários gerais do combo.",
+      "category": "Esta filial segue os horários da categoria do combo."
+    },
+    "order": "Ordem",
+    "moveComboUp": "Mover {{name}} para cima",
+    "moveComboDown": "Mover {{name}} para baixo",
+    "orderSaved": "Ordem dos combos guardada",
+    "orderFiltered": "Limpe a pesquisa e os filtros para alterar a ordem dos combos."
+  },
+  "lookup": {
+    "label": "Procurar por código de barras",
+    "placeholder": "Leia ou digite um código de barras",
+    "find": "Procurar",
+    "notFound": "Nenhum item ou combo tem o código de barras {{barcode}}."
+  },
+  "missingPrices": {
+    "title": "Preços em falta",
+    "description": "Itens e combos ativos sem preço numa moeda usada por uma das suas filiais. As filiais com essa moeda não os podem vender. Os preços em {{currency}} são definidos em cada item.",
+    "search": "Pesquisar por nome",
+    "currency": "Moeda",
+    "allCurrencies": "Todas as moedas",
+    "kind": "Tipo",
+    "kinds": {
+      "item": "Item",
+      "combo": "Combo"
+    },
+    "missingIn": "Sem preço em",
+    "addPrices": "Adicionar preços",
+    "empty": "Sem preços em falta",
+    "emptyHint": "Todos os itens e combos ativos têm preço em cada moeda usada pelas suas filiais."
   }
 }

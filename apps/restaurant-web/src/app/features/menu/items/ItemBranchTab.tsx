@@ -70,6 +70,7 @@ import {
   useItemSchedule,
   useSaveSchedule,
   type MenuItemDetail,
+  type ScheduleOwner,
   type ScheduleReply,
 } from "./items";
 
@@ -169,16 +170,22 @@ function SuspendSheet({
 
 /*
  * The branch's own hours. Empty goes back to the
- * item's general hours.
+ * general hours. Combos use it too (`owner`,
+ * with their own wording for where the hours
+ * come from: `sourceKey`).
  */
-function BranchSchedule({
+export function BranchSchedule({
   itemId,
   branchId,
   reply,
+  owner = "/menu/items",
+  sourceKey = "branchTab.source",
 }: {
   itemId: string;
   branchId: string;
   reply: ScheduleReply;
+  owner?: ScheduleOwner;
+  sourceKey?: string;
 }) {
   const {
     t,
@@ -191,7 +198,7 @@ function BranchSchedule({
     useErrorToast();
 
   const save =
-    useSaveSchedule();
+    useSaveSchedule(owner);
 
   const canEdit =
     useCan(MNU.availability);
@@ -229,7 +236,7 @@ function BranchSchedule({
   return (
     <Section
       title={t("branchTab.hoursTitle")}
-      description={t(`branchTab.source.${reply.source ?? (own.length ? "branch" : "general")}`)}
+      description={t(`${sourceKey}.${reply.source ?? (own.length ? "branch" : "general")}`)}
     >
       <ScheduleEditor
         rows={rows}

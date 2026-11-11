@@ -16,6 +16,7 @@ import {
 } from "@onsetway/api-client";
 
 import {
+  QueryErrorState,
   useErrorToast,
 } from "@onsetway/app-kit";
 
@@ -40,6 +41,7 @@ import {
   InfoBanner,
   Input,
   Select,
+  Skeleton,
   Switch,
   toast,
 } from "@onsetway/ui";
@@ -82,10 +84,19 @@ import {
 } from "../menu-common";
 
 import {
+  BarcodesSection,
   NamesFields,
   ScheduleEditor,
   Section,
 } from "../menu-ui";
+
+import {
+  BranchSchedule,
+} from "../items/ItemBranchTab";
+
+import {
+  useItemSchedule,
+} from "../items/items";
 
 import {
   useMenuLanguages,
@@ -110,6 +121,46 @@ import {
 } from "./combos";
 
 const NO_CATEGORY = "none";
+const ALL = "all";
+
+/*
+ * One branch's own hours for a saved combo
+ * (GET / PUT …/availability-schedule?branch_id=).
+ */
+function ComboBranchSchedule({
+  comboId,
+  branchId,
+}: {
+  comboId: string;
+  branchId: string;
+}) {
+  const schedule =
+    useItemSchedule(comboId, branchId, "/menu/combos");
+
+  if (schedule.isError) {
+    return (
+      <QueryErrorState
+        error={schedule.error}
+        onRetry={() => {
+          void schedule.refetch();
+        }}
+      />
+    );
+  }
+
+  if (!schedule.data) return <Skeleton className="h-24 w-full" />;
+
+  return (
+    <BranchSchedule
+      key={branchId}
+      itemId={comboId}
+      branchId={branchId}
+      reply={schedule.data}
+      owner="/menu/combos"
+      sourceKey="combos.scheduleSource"
+    />
+  );
+}
 
 /*
  * ==========================================
@@ -231,6 +282,20 @@ export function ComboForm({
   const range =
     priceRange(values);
 
+  /*
+   * Hours per branch (v2.0 §2.5): "all" is the
+   * general schedule, saved with the form; a
+   * branch's own hours save on their own.
+   */
+  const [
+    scheduleBranch,
+    setScheduleBranch,
+  ] =
+    useState(ALL);
+
+  const scheduleBranches =
+    branches.filter((branch) => initial.branchId === ALL || branch.id === initial.branchId);
+
   const allCategories =
     useMemo(() => flattenCategories(categories.data ?? []).filter((row) => row.status === "active" || row.id === initial.categoryId), [categories.data, initial.categoryId]);
 
@@ -290,6 +355,12 @@ export function ComboForm({
         if (id) window.setTimeout(() => onSaved(id), 0);
       } catch (error) {
         const apiError = toApiError(error);
+
+        if (apiError.code === "DUPLICATE_BARCODE") {
+          toast.error(t("combos.errors.duplicateBarcode"));
+
+          return;
+        }
 
         if (apiError.code === "EMPTY_COMBO_SLOT" && typeof apiError.data.slot_name === "string") {
           toast.error(t("combos.errors.emptySlot", { slot: apiError.data.slot_name, count: Math.max(Number(apiError.data.min_select) || 0, 1) }));
@@ -587,15 +658,45 @@ export function ComboForm({
             </fieldset>
           </Section>
 
+          <BarcodesSection
+            rows={values.barcodes}
+            error={shown("barcodes")}
+            onChange={(barcodes, removedId) => set({ barcodes, ...(removedId ? { removedBarcodeIds: [...values.removedBarcodeIds, removedId] } : {}) })}
+          />
+
           <Section
             title={t("combos.sections.availability")}
-            description={t("combos.availabilityHint")}
+            description={t(scheduleBranch === ALL ? "combos.availabilityHint" : "combos.branchScheduleHint")}
           >
-            <ScheduleEditor
-              rows={values.schedule}
-              onChange={(schedule) => set({ schedule, scheduleSaved: false })}
-            />
-            {shown("schedule") && <p className="type-caption text-danger">{shown("schedule")}</p>}
+            {initial.id && scheduleBranches.length > 0 && (
+              <FormField
+                id="combo-schedule-branch"
+                label={t("combos.scheduleFor")}
+                className="max-w-sm"
+              >
+                <Select
+                  aria-label={t("combos.scheduleFor")}
+                  dir={i18n.dir()}
+                  value={scheduleBranch}
+                  onValueChange={setScheduleBranch}
+                  options={[{ value: ALL, label: t("combos.generalSchedule") }, ...scheduleBranches.map((branch) => ({ value: branch.id, label: branch.name }))]}
+                />
+              </FormField>
+            )}
+            {scheduleBranch === ALL ? (
+              <>
+                <ScheduleEditor
+                  rows={values.schedule}
+                  onChange={(schedule) => set({ schedule, scheduleSaved: false })}
+                />
+                {shown("schedule") && <p className="type-caption text-danger">{shown("schedule")}</p>}
+              </>
+            ) : (
+              <ComboBranchSchedule
+                comboId={initial.id ?? ""}
+                branchId={scheduleBranch}
+              />
+            )}
           </Section>
         </fieldset>
 

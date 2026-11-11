@@ -482,7 +482,43 @@
       "calories": "Saisissez un nombre entier jusqu'à 20 000.",
       "channels": "Choisissez au moins un canal de vente.",
       "noSlots": "Une formule publiée a besoin d'au moins un emplacement.",
-      "slots": "Vérifiez les emplacements marqués en rouge."
-    }
+      "slots": "Vérifiez les emplacements marqués en rouge.",
+      "duplicateBarcode": "Un code-barres ajouté est déjà utilisé par un autre article ou menu composé. Supprimez-le ou saisissez-en un autre."
+    },
+    "scheduleFor": "Horaires pour",
+    "generalSchedule": "Toutes les succursales (horaires généraux)",
+    "branchScheduleHint": "Horaires pour cette succursale uniquement. Sans eux, elle suit les horaires généraux.",
+    "scheduleSource": {
+      "branch": "Cette succursale a ses propres horaires pour ce menu composé.",
+      "general": "Cette succursale suit les horaires généraux du menu composé.",
+      "category": "Cette succursale suit les horaires de la catégorie du menu composé."
+    },
+    "order": "Ordre",
+    "moveComboUp": "Monter {{name}}",
+    "moveComboDown": "Descendre {{name}}",
+    "orderSaved": "Ordre des menus composés enregistré",
+    "orderFiltered": "Effacez la recherche et les filtres pour changer l'ordre des menus composés."
+  },
+  "lookup": {
+    "label": "Rechercher par code-barres",
+    "placeholder": "Scannez ou saisissez un code-barres",
+    "find": "Rechercher",
+    "notFound": "Aucun article ni menu composé n'a le code-barres {{barcode}}."
+  },
+  "missingPrices": {
+    "title": "Prix manquants",
+    "description": "Articles et menus composés actifs sans prix dans une devise utilisée par l'une de vos succursales. Les succursales avec cette devise ne peuvent pas les vendre. Les prix en {{currency}} se définissent sur chaque article.",
+    "search": "Rechercher par nom",
+    "currency": "Devise",
+    "allCurrencies": "Toutes les devises",
+    "kind": "Type",
+    "kinds": {
+      "item": "Article",
+      "combo": "Menu composé"
+    },
+    "missingIn": "Pas de prix en",
+    "addPrices": "Ajouter des prix",
+    "empty": "Aucun prix manquant",
+    "emptyHint": "Chaque article et menu composé actif a un prix dans chaque devise utilisée par vos succursales."
   }
 }

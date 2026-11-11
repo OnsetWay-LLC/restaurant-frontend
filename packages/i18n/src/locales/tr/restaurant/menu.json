@@ -482,7 +482,43 @@
       "calories": "20.000'e kadar bir tam sayı girin.",
       "channels": "En az bir satış kanalı seçin.",
       "noSlots": "Yayınlanmış bir kombonun en az bir slotu olmalı.",
-      "slots": "Kırmızı işaretli slotları kontrol edin."
-    }
+      "slots": "Kırmızı işaretli slotları kontrol edin.",
+      "duplicateBarcode": "Eklediğiniz bir barkod başka bir ürün veya kombo tarafından kullanılıyor. Kaldırın veya başka bir barkod girin."
+    },
+    "scheduleFor": "Saatler:",
+    "generalSchedule": "Tüm şubeler (genel saatler)",
+    "branchScheduleHint": "Yalnızca bu şube için saatler. Yoksa şube genel saatleri izler.",
+    "scheduleSource": {
+      "branch": "Bu şubenin bu kombo için kendi saatleri var.",
+      "general": "Bu şube kombonun genel saatlerini izliyor.",
+      "category": "Bu şube kombonun kategorisinin saatlerini izliyor."
+    },
+    "order": "Sıra",
+    "moveComboUp": "{{name}} yukarı taşı",
+    "moveComboDown": "{{name}} aşağı taşı",
+    "orderSaved": "Kombo sırası kaydedildi",
+    "orderFiltered": "Kombo sırasını değiştirmek için aramayı ve filtreleri temizleyin."
+  },
+  "lookup": {
+    "label": "Barkodla bul",
+    "placeholder": "Barkodu okutun veya yazın",
+    "find": "Bul",
+    "notFound": "{{barcode}} barkodlu ürün veya kombo yok."
+  },
+  "missingPrices": {
+    "title": "Eksik fiyatlar",
+    "description": "Şubelerinizden birinin kullandığı para biriminde fiyatı olmayan aktif ürün ve komboler. Bu para birimini kullanan şubeler bunları satamaz. {{currency}} fiyatları her üründe belirlenir.",
+    "search": "Ada göre ara",
+    "currency": "Para birimi",
+    "allCurrencies": "Tüm para birimleri",
+    "kind": "Tür",
+    "kinds": {
+      "item": "Ürün",
+      "combo": "Kombo"
+    },
+    "missingIn": "Fiyat yok:",
+    "addPrices": "Fiyat ekle",
+    "empty": "Eksik fiyat yok",
+    "emptyHint": "Her aktif ürün ve kombonun, şubelerinizin kullandığı her para biriminde fiyatı var."
   }
 }

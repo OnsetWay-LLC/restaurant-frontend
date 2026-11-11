@@ -482,7 +482,43 @@
       "calories": "Introduce un número entero de hasta 20 000.",
       "channels": "Elige al menos un canal de venta.",
       "noSlots": "Un combo publicado necesita al menos un hueco.",
-      "slots": "Revisa los huecos marcados en rojo."
-    }
+      "slots": "Revisa los huecos marcados en rojo.",
+      "duplicateBarcode": "Un código de barras que añadiste ya lo usa otro artículo o combo. Quítalo o escribe otro."
+    },
+    "scheduleFor": "Horario de",
+    "generalSchedule": "Todas las sucursales (horario general)",
+    "branchScheduleHint": "Horario solo para esta sucursal. Si no lo tiene, la sucursal sigue el horario general.",
+    "scheduleSource": {
+      "branch": "Esta sucursal tiene su propio horario para este combo.",
+      "general": "Esta sucursal sigue el horario general del combo.",
+      "category": "Esta sucursal sigue el horario de la categoría del combo."
+    },
+    "order": "Orden",
+    "moveComboUp": "Subir {{name}}",
+    "moveComboDown": "Bajar {{name}}",
+    "orderSaved": "Orden de combos guardado",
+    "orderFiltered": "Borra la búsqueda y los filtros para cambiar el orden de los combos."
+  },
+  "lookup": {
+    "label": "Buscar por código de barras",
+    "placeholder": "Escanea o escribe un código de barras",
+    "find": "Buscar",
+    "notFound": "Ningún artículo ni combo tiene el código de barras {{barcode}}."
+  },
+  "missingPrices": {
+    "title": "Precios faltantes",
+    "description": "Artículos y combos activos sin precio en una moneda que usa alguna de tus sucursales. Las sucursales con esa moneda no pueden venderlos. Los precios en {{currency}} se definen en cada artículo.",
+    "search": "Buscar por nombre",
+    "currency": "Moneda",
+    "allCurrencies": "Todas las monedas",
+    "kind": "Tipo",
+    "kinds": {
+      "item": "Artículo",
+      "combo": "Combo"
+    },
+    "missingIn": "Sin precio en",
+    "addPrices": "Añadir precios",
+    "empty": "No faltan precios",
+    "emptyHint": "Todos los artículos y combos activos tienen precio en cada moneda que usan tus sucursales."
   }
 }

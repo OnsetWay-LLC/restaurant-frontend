@@ -16,12 +16,20 @@ import {
 
 import {
   Button,
+  Checkbox,
   FormField,
   IconButton,
   Input,
+  Select,
   Textarea,
   WeekdayPicker,
 } from "@onsetway/ui";
+
+import {
+  BARCODE_TYPES,
+  type BarcodeType,
+  type BarcodeValues,
+} from "./items/items";
 
 import {
   newScheduleRow,
@@ -240,5 +248,109 @@ export function ScheduleEditor({
         </Button>
       )}
     </div>
+  );
+}
+
+let barcodeSeq = 0;
+
+/*
+ * Barcodes on an item or a combo. A saved one
+ * can't be edited, only removed (`removedId`
+ * goes to the server on save).
+ */
+export function BarcodesSection({
+  rows,
+  error,
+  onChange,
+}: {
+  rows: readonly BarcodeValues[];
+  error?: string;
+  onChange: (rows: BarcodeValues[], removedId?: string) => void;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/menu",
+    );
+
+  return (
+    <Section
+      title={t("items.sections.barcodes")}
+      aside={
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            barcodeSeq += 1;
+            onChange([...rows, { key: `barcode-new-${barcodeSeq}`, barcode: "", type: "other", isPrimary: rows.length === 0, saved: false }]);
+          }}
+        >
+          <Plus
+            aria-hidden="true"
+            className="size-4"
+          />
+          {t("items.addBarcode")}
+        </Button>
+      }
+    >
+      {rows.length === 0 && <p className="type-body-sm text-fg-secondary">{t("items.noBarcodes")}</p>}
+      {rows.map((row) => {
+        const patch = (change: Partial<BarcodeValues>) => onChange(rows.map((other) => (other.key === row.key ? { ...other, ...change } : other)));
+
+        return (
+          <div
+            key={row.key}
+            className="flex flex-wrap items-end gap-3"
+          >
+            <FormField
+              id={row.key}
+              label={t("items.barcode")}
+              className="min-w-40 flex-1 gap-1"
+            >
+              <Input
+                id={row.key}
+                dir="ltr"
+                maxLength={60}
+                disabled={row.saved}
+                value={row.barcode}
+                onChange={(event) => patch({ barcode: event.target.value })}
+              />
+            </FormField>
+            <FormField
+              id={`${row.key}-type`}
+              label={t("items.barcodeType")}
+              className="w-32 gap-1"
+            >
+              <Select
+                aria-label={t("items.barcodeType")}
+                dir={i18n.dir()}
+                value={row.type}
+                disabled={row.saved}
+                onValueChange={(type) => patch({ type: type as BarcodeType })}
+                options={BARCODE_TYPES.map((type) => ({ value: type, label: t(`items.barcodeTypes.${type}`) }))}
+              />
+            </FormField>
+            <label className="flex items-center gap-2 pb-2 type-body-sm text-fg">
+              <Checkbox
+                checked={row.isPrimary}
+                disabled={row.saved}
+                onCheckedChange={(checked) => onChange(rows.map((other) => ({ ...other, isPrimary: other.key === row.key ? checked === true : checked === true ? false : other.isPrimary })))}
+              />
+              {t("items.primaryBarcode")}
+            </label>
+            <IconButton
+              type="button"
+              variant="ghost"
+              aria-label={t("items.removeBarcode")}
+              icon={<Trash2 />}
+              onClick={() => onChange(rows.filter((other) => other.key !== row.key), row.saved ? row.id : undefined)}
+            />
+          </div>
+        );
+      })}
+      {error && <p className="type-caption text-danger">{error}</p>}
+    </Section>
   );
 }

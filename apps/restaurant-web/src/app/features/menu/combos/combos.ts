@@ -24,6 +24,12 @@ import {
   type ScheduleWindow,
 } from "../menu-common";
 
+import {
+  barcodesProblem,
+  type BarcodeValues,
+  type ItemBarcode,
+} from "../items/items";
+
 /*
  * ==========================================
  * COMBOS (MNU v1.1 §9, Menu v2.0 §1.3 / §2.11,
@@ -109,6 +115,7 @@ export interface ComboDetail {
   has_image?: boolean;
   image_url?: string | null;
   channels?: string[];
+  barcodes?: ItemBarcode[];
   slots: ComboSlot[];
 }
 
@@ -174,6 +181,8 @@ export interface ComboValues {
   removedSlotIds: string[];
   schedule: ScheduleRow[];
   scheduleSaved: boolean;
+  barcodes: BarcodeValues[];
+  removedBarcodeIds: string[];
 }
 
 let keySeq = 0;
@@ -212,6 +221,8 @@ export function emptyCombo(): ComboValues {
     removedSlotIds: [],
     schedule: [],
     scheduleSaved: true,
+    barcodes: [],
+    removedBarcodeIds: [],
   };
 }
 
@@ -281,6 +292,7 @@ export function valuesFromCombo(combo: ComboDetail, windows: readonly ScheduleWi
     image: combo.image_url ? { file: null, url: resolve(combo.image_url) } : null,
     slots: [...combo.slots].sort((a, b) => a.sort_order - b.sort_order).map((slot) => slotValues(slot, primary)),
     schedule: rowsFromWindows(windows),
+    barcodes: (combo.barcodes ?? []).map((row) => ({ key: `barcode-${row.id}`, barcode: row.barcode, type: row.barcode_type, isPrimary: row.is_primary, saved: true, id: row.id })),
   };
 }
 
@@ -300,7 +312,7 @@ function count(value: string): number | null {
   return /^\d{1,3}$/.test(value.trim()) ? Number(value) : null;
 }
 
-export type ComboField = "names" | "descriptions" | "badges" | "sku" | "price" | "calories" | "currency" | "channels" | "image" | "schedule" | "slots";
+export type ComboField = "names" | "descriptions" | "badges" | "sku" | "price" | "calories" | "currency" | "channels" | "image" | "schedule" | "slots" | "barcodes";
 
 export type SlotProblem = "name" | "range" | "delta" | "repeated" | "few";
 
@@ -353,6 +365,10 @@ export function comboProblems(values: ComboValues, languages: readonly string[],
   const schedule = scheduleProblem(values.schedule);
 
   if (schedule) problems.schedule = schedule;
+
+  const barcodes = barcodesProblem(values.barcodes);
+
+  if (barcodes) problems.barcodes = barcodes;
 
   if (publishing && values.slots.length === 0) problems.slots = "combos.errors.noSlots";
   else if (values.slots.some((slot) => slotProblem(slot, languages, publishing))) problems.slots = "combos.errors.slots";
@@ -568,6 +584,24 @@ export async function saveCombo(start: ComboValues, status: "active" | null, pri
     step({ image: { file: null, url: values.image.url }, imageRemoved: false });
   }
 
+  // barcodes are unique across items and combos (409 DUPLICATE_BARCODE)
+  for (const id of values.removedBarcodeIds) {
+    combo = await menuSend<ComboDetail>("delete", `${path(combo.id)}/barcodes/${id}`);
+    step({ removedBarcodeIds: values.removedBarcodeIds.filter((other) => other !== id) });
+  }
+
+  for (const row of values.barcodes) {
+    if (row.saved) continue;
+
+    const code = row.barcode.trim();
+
+    combo = await menuSend<ComboDetail>("post", `${path(combo.id)}/barcodes`, { barcode: code, barcode_type: row.type, is_primary: row.isPrimary });
+
+    const id = combo.barcodes?.find((other) => other.barcode === code)?.id;
+
+    step({ barcodes: values.barcodes.map((other) => (other.key === row.key ? { ...other, saved: true, id } : other)) });
+  }
+
   if (!isNew) {
     for (const action of slotSteps(values)) {
       if (action.kind === "add-slot") combo = await menuSend<ComboDetail>("post", `${path(combo.id)}/slots`, action.body);
@@ -695,4 +729,29 @@ export function filterCombos(rows: readonly ComboDetail[], search: string): Comb
 
 export function sortCombos(rows: readonly ComboDetail[]): ComboDetail[] {
   return [...rows].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.name.localeCompare(b.name));
+}
+
+/*
+ * Swap a combo with its neighbour in the shown
+ * order; every combo gets its new place
+ * (PATCH /menu/combos/reorder). Null at either
+ * end.
+ */
+export function moveCombo(rows: readonly ComboDetail[], id: string, direction: -1 | 1): { id: string; sort_order: number }[] | null {
+  const ordered = sortCombos(rows);
+  const at = ordered.findIndex((row) => row.id === id);
+  const to = at + direction;
+
+  if (at < 0 || to < 0 || to >= ordered.length) return null;
+
+  const moved = ordered[at]!;
+
+  ordered[at] = ordered[to]!;
+  ordered[to] = moved;
+
+  return ordered.map((row, index) => ({ id: row.id, sort_order: index }));
+}
+
+export function useReorderCombos() {
+  return useMenuMutation((items: { id: string; sort_order: number }[]) => menuSend<unknown>("patch", "/menu/combos/reorder", { items }));
 }

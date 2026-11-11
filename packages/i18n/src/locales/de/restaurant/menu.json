@@ -482,7 +482,43 @@
       "calories": "Gib eine ganze Zahl bis 20.000 ein.",
       "channels": "Wähle mindestens einen Verkaufskanal.",
       "noSlots": "Eine veröffentlichte Kombi braucht mindestens einen Slot.",
-      "slots": "Prüfe die rot markierten Slots."
-    }
+      "slots": "Prüfe die rot markierten Slots.",
+      "duplicateBarcode": "Ein hinzugefügter Barcode wird bereits von einem anderen Artikel oder einer anderen Kombi verwendet. Entfernen Sie ihn oder geben Sie einen anderen ein."
+    },
+    "scheduleFor": "Zeiten für",
+    "generalSchedule": "Alle Filialen (allgemeine Zeiten)",
+    "branchScheduleHint": "Zeiten nur für diese Filiale. Ohne eigene Zeiten gelten die allgemeinen Zeiten.",
+    "scheduleSource": {
+      "branch": "Diese Filiale hat eigene Zeiten für diese Kombi.",
+      "general": "Diese Filiale folgt den allgemeinen Zeiten der Kombi.",
+      "category": "Diese Filiale folgt den Zeiten der Kategorie der Kombi."
+    },
+    "order": "Reihenfolge",
+    "moveComboUp": "{{name}} nach oben",
+    "moveComboDown": "{{name}} nach unten",
+    "orderSaved": "Kombi-Reihenfolge gespeichert",
+    "orderFiltered": "Suche und Filter zurücksetzen, um die Reihenfolge der Kombis zu ändern."
+  },
+  "lookup": {
+    "label": "Per Barcode suchen",
+    "placeholder": "Barcode scannen oder eingeben",
+    "find": "Suchen",
+    "notFound": "Kein Artikel und keine Kombi hat den Barcode {{barcode}}."
+  },
+  "missingPrices": {
+    "title": "Fehlende Preise",
+    "description": "Aktive Artikel und Kombis ohne Preis in einer Währung, die eine Ihrer Filialen verwendet. Filialen mit dieser Währung können sie nicht verkaufen. Preise in {{currency}} werden am jeweiligen Artikel festgelegt.",
+    "search": "Nach Name suchen",
+    "currency": "Währung",
+    "allCurrencies": "Alle Währungen",
+    "kind": "Typ",
+    "kinds": {
+      "item": "Artikel",
+      "combo": "Kombi"
+    },
+    "missingIn": "Kein Preis in",
+    "addPrices": "Preise hinzufügen",
+    "empty": "Keine fehlenden Preise",
+    "emptyHint": "Jeder aktive Artikel und jede Kombi hat einen Preis in jeder von Ihren Filialen verwendeten Währung."
   }
 }

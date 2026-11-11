@@ -1,4 +1,6 @@
 import {
+  ArrowDown,
+  ArrowUp,
   ImageOff,
   Layers,
   Plus,
@@ -14,6 +16,10 @@ import {
 } from "@onsetway/access-control";
 
 import {
+  useErrorToast,
+} from "@onsetway/app-kit";
+
+import {
   i18n,
   useTranslation,
 } from "@onsetway/i18n";
@@ -26,6 +32,7 @@ import {
 import {
   Badge,
   Button,
+  IconButton,
   Select,
   Table,
   TableBody,
@@ -33,6 +40,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  toast,
 } from "@onsetway/ui";
 
 import {
@@ -57,12 +65,18 @@ import {
 } from "../menu-common";
 
 import {
+  BarcodeLookup,
+} from "../BarcodeLookup";
+
+import {
   COMBO,
   COMBO_STATUS_TONE,
   COMBO_STATUSES,
   filterCombos,
+  moveCombo,
   sortCombos,
   useCombos,
+  useReorderCombos,
 } from "./combos";
 
 /*
@@ -71,7 +85,9 @@ import {
  * ==========================================
  *
  * GET /menu/combos returns them all (no
- * paging); the search runs on the page.
+ * paging); the search runs on the page. The
+ * order guests see is changed here, only on the
+ * full list (no search or filter).
  */
 export function CombosListPage() {
   const {
@@ -104,8 +120,35 @@ export function CombosListPage() {
   const settings =
     useMenuSettings();
 
+  const canUpdate =
+    useCan(COMBO.update);
+
+  const reorder =
+    useReorderCombos();
+
+  const showError =
+    useErrorToast();
+
   const rows =
     sortCombos(filterCombos(query.data ?? [], list.search));
+
+  const filtered =
+    Boolean(list.search || list.filters.status || list.filters.branch);
+
+  const canMove =
+    canUpdate && !filtered && rows.length > 1;
+
+  const move =
+    (id: string, direction: -1 | 1) => {
+      const items = moveCombo(rows, id, direction);
+
+      if (!items) return;
+
+      reorder
+        .mutateAsync(items)
+        .then(() => toast.success(t("combos.orderSaved")))
+        .catch(showError);
+    };
 
   const currency =
     settings.data?.base_currency ?? "";
@@ -124,6 +167,12 @@ export function CombosListPage() {
             {t("combos.add")}
           </Button>
         ) : undefined
+      }
+      summary={
+        <div className="space-y-1">
+          <BarcodeLookup />
+          {canUpdate && filtered && rows.length > 1 && <p className="type-caption text-fg-muted">{t("combos.orderFiltered")}</p>}
+        </div>
       }
       search={{ value: list.search, onChange: list.setSearch, placeholder: t("combos.search") }}
       filters={
@@ -151,7 +200,7 @@ export function CombosListPage() {
       onRetry={() => {
         void query.refetch();
       }}
-      isFiltered={Boolean(list.search || list.filters.status || list.filters.branch)}
+      isFiltered={filtered}
       onClearFilters={list.clearAll}
       isEmpty={rows.length === 0}
       empty={{
@@ -174,10 +223,11 @@ export function CombosListPage() {
               <TableHead>{t("items.price")}</TableHead>
               <TableHead>{t("shared.branch")}</TableHead>
               <TableHead>{t("items.status")}</TableHead>
+              {canMove && <TableHead>{t("combos.order")}</TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map((combo) => (
+            {rows.map((combo, index) => (
               <TableRow key={combo.id}>
                 <TableCell>
                   <span className="flex items-center gap-2">
@@ -207,6 +257,26 @@ export function CombosListPage() {
                 <TableCell>{formatMenuPrice(combo.base_price, currency, language)}</TableCell>
                 <TableCell><bdi>{combo.branch_id ? (branches.find((branch) => branch.id === combo.branch_id)?.name ?? "—") : t("shared.allBranches")}</bdi></TableCell>
                 <TableCell><Badge variant={COMBO_STATUS_TONE[combo.status]}>{t(`items.statuses.${combo.status}`)}</Badge></TableCell>
+                {canMove && (
+                  <TableCell>
+                    <span className="flex items-center gap-1">
+                      <IconButton
+                        variant="ghost"
+                        aria-label={t("combos.moveComboUp", { name: pickName(combo, language) })}
+                        icon={<ArrowUp />}
+                        disabled={index === 0 || reorder.isPending}
+                        onClick={() => move(combo.id, -1)}
+                      />
+                      <IconButton
+                        variant="ghost"
+                        aria-label={t("combos.moveComboDown", { name: pickName(combo, language) })}
+                        icon={<ArrowDown />}
+                        disabled={index === rows.length - 1 || reorder.isPending}
+                        onClick={() => move(combo.id, 1)}
+                      />
+                    </span>
+                  </TableCell>
+                )}
               </TableRow>
             ))}
           </TableBody>

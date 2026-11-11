@@ -855,6 +855,10 @@ import {
 } from "./menu/combos/combos";
 
 import {
+  MissingPricesPage,
+} from "./menu/missing-prices/MissingPricesPage";
+
+import {
   PUR,
 } from "./purchasing/purchasing-permissions";
 
@@ -2077,6 +2081,16 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     hidden: true,
     parentKey: "menu-combos",
     element: <ComboDetailPage />,
+  },
+  {
+    key: "menu-missing-prices",
+    section: "menu",
+    path: "menu/missing-prices",
+    labelKey: "navigation.menuMissingPrices",
+    descriptionKey: "features.menuMissingPrices",
+    icon: Coins,
+    permission: MNU.view,
+    element: <MissingPricesPage />,
   },
 
   /*

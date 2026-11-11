@@ -10,7 +10,6 @@ import {
   Circle,
   Eye,
   ImagePlus,
-  Plus,
   Star,
   Trash2,
 } from "lucide-react";
@@ -81,6 +80,7 @@ import {
 } from "../menu-common";
 
 import {
+  BarcodesSection,
   NamesFields,
   ScheduleEditor,
   Section,
@@ -97,7 +97,6 @@ import {
 import {
   ALLERGENS,
   BADGE_MAX,
-  BARCODE_TYPES,
   BUILDER_KINDS,
   canPublish,
   checklist,
@@ -108,7 +107,6 @@ import {
   previewMenu,
   SALES_CHANNELS,
   useSaveItem,
-  type BarcodeType,
   type ItemStatus,
   type ItemValues,
 } from "./items";
@@ -364,13 +362,6 @@ export function ItemForm({
       const row = values.images.find((image) => image.key === key);
 
       set({ images: values.images.filter((image) => image.key !== key), ...(row?.id ? { removedImageIds: [...values.removedImageIds, row.id] } : {}) });
-    };
-
-  const removeBarcode =
-    (key: string) => {
-      const row = values.barcodes.find((barcode) => barcode.key === key);
-
-      set({ barcodes: values.barcodes.filter((barcode) => barcode.key !== key), ...(row?.id && row.saved ? { removedBarcodeIds: [...values.removedBarcodeIds, row.id] } : {}) });
     };
 
   return (
@@ -708,80 +699,11 @@ export function ItemForm({
             </FormField>
           </Section>
 
-          <Section
-            title={t("items.sections.barcodes")}
-            aside={
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => set({ barcodes: [...values.barcodes, { key: nextKey("barcode"), barcode: "", type: "other", isPrimary: values.barcodes.length === 0, saved: false }] })}
-              >
-                <Plus
-                  aria-hidden="true"
-                  className="size-4"
-                />
-                {t("items.addBarcode")}
-              </Button>
-            }
-          >
-            {values.barcodes.length === 0 && <p className="type-body-sm text-fg-secondary">{t("items.noBarcodes")}</p>}
-            {values.barcodes.map((row) => {
-              const patch = (change: Partial<typeof row>) => set({ barcodes: values.barcodes.map((other) => (other.key === row.key ? { ...other, ...change } : other)) });
-
-              return (
-                <div
-                  key={row.key}
-                  className="flex flex-wrap items-end gap-3"
-                >
-                  <FormField
-                    id={row.key}
-                    label={t("items.barcode")}
-                    className="min-w-40 flex-1 gap-1"
-                  >
-                    <Input
-                      id={row.key}
-                      dir="ltr"
-                      maxLength={60}
-                      disabled={row.saved}
-                      value={row.barcode}
-                      onChange={(event) => patch({ barcode: event.target.value })}
-                    />
-                  </FormField>
-                  <FormField
-                    id={`${row.key}-type`}
-                    label={t("items.barcodeType")}
-                    className="w-32 gap-1"
-                  >
-                    <Select
-                      aria-label={t("items.barcodeType")}
-                      dir={i18n.dir()}
-                      value={row.type}
-                      disabled={row.saved}
-                      onValueChange={(type) => patch({ type: type as BarcodeType })}
-                      options={BARCODE_TYPES.map((type) => ({ value: type, label: t(`items.barcodeTypes.${type}`) }))}
-                    />
-                  </FormField>
-                  <label className="flex items-center gap-2 pb-2 type-body-sm text-fg">
-                    <Checkbox
-                      checked={row.isPrimary}
-                      disabled={row.saved}
-                      onCheckedChange={(checked) => set({ barcodes: values.barcodes.map((other) => ({ ...other, isPrimary: other.key === row.key ? checked === true : checked === true ? false : other.isPrimary })) })}
-                    />
-                    {t("items.primaryBarcode")}
-                  </label>
-                  <IconButton
-                    type="button"
-                    variant="ghost"
-                    aria-label={t("items.removeBarcode")}
-                    icon={<Trash2 />}
-                    onClick={() => removeBarcode(row.key)}
-                  />
-                </div>
-              );
-            })}
-            {shown("barcodes") && <p className="type-caption text-danger">{shown("barcodes")}</p>}
-          </Section>
+          <BarcodesSection
+            rows={values.barcodes}
+            error={shown("barcodes")}
+            onChange={(barcodes, removedId) => set({ barcodes, ...(removedId ? { removedBarcodeIds: [...values.removedBarcodeIds, removedId] } : {}) })}
+          />
 
           <Section title={t("items.sections.addons")}>
             {allGroups.length === 0 ? (
