@@ -1,3 +1,7 @@
+import type {
+  ReactNode,
+} from "react";
+
 import {
   useCallback,
   useEffect,
@@ -63,11 +67,14 @@ import {
 
 import {
   CartBar,
+  CartPanel,
   CartSheet,
+  cartViewOf,
   CheckoutSheet,
 } from "./CartFlow";
 
 import type {
+  CartView,
   CheckoutMode,
   JustAdded,
   OrderRequest,
@@ -177,6 +184,61 @@ export interface DigitalMenuProps {
    */
   checkout?: CheckoutMode;
   className?: string;
+
+  /*
+   * The host keeps the cart (the online store:
+   * a server cart priced by the server). Adding
+   * goes to `onAdd` (resolve false when it
+   * didn't go in); the same cart bar, sheet and
+   * side panel show the host's priced lines;
+   * "checkout" goes to the host (the built-in
+   * checkout sheet stays closed).
+   */
+  hostCart?: HostCart;
+
+  /*
+   * A big touch screen (kiosk): everything a
+   * size larger.
+   */
+  large?: boolean;
+
+  /*
+   * Shown under the sticky section bar (offers,
+   * filters…), inside the menu's colors.
+   */
+  lead?: ReactNode;
+
+  /*
+   * A search the host controls (its own box);
+   * the design's search box follows it too.
+   */
+  search?: string;
+  onSearchChange?: (value: string) => void;
+}
+
+/*
+ * One line the guest added, without prices
+ * (the host's server prices it).
+ */
+export interface HostCartLine {
+  itemId: string;
+  name: string;
+  qty: number;
+  options: { groupId: string; optionId: string }[];
+}
+
+export interface HostCart {
+  count: number;
+
+  /*
+   * Already formatted by the host (from its
+   * server quote), or null to show none.
+   */
+  total: string | null;
+  view: CartView;
+  onAdd: (line: HostCartLine) => Promise<boolean | void> | boolean | void;
+  onQty: (key: string, qty: number) => void;
+  onCheckout: () => void;
 }
 
 const pretendOrder = () =>
@@ -196,6 +258,11 @@ export function DigitalMenu({
   onPlaceOrder = pretendOrder,
   checkout,
   className = "",
+  hostCart,
+  large = false,
+  lead,
+  search: hostSearch,
+  onSearchChange,
 }: DigitalMenuProps) {
   const branding = useMemo(() => ({ ...given, contact: contactFor(given.contact, "digital") }), [given]);
   const [language, setLanguage] = useState(() => menuLanguageFor(readerLanguage, menu.menu_languages));
@@ -228,7 +295,9 @@ export function DigitalMenu({
   const [panel, setPanel] = useState<"none" | "cart" | "checkout">("none");
   const [cart, dispatch] = useReducer(cartReducer, EMPTY_CART);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
+  const [ownSearch, setOwnSearch] = useState("");
+  const search = hostSearch ?? ownSearch;
+  const setSearch = onSearchChange ?? setOwnSearch;
 
   const stage = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -242,6 +311,7 @@ export function DigitalMenu({
    */
   const [heroInView, setHeroInView] = useState(true);
   const floatingCart = useRef<HTMLButtonElement>(null);
+  const sidePanel = useRef<HTMLDivElement>(null);
 
   /*
    * "Play again" (new introKey) or turning
@@ -262,7 +332,9 @@ export function DigitalMenu({
   const price = useCallback((units: bigint | null) => formatMenuPrice(units, view.currency, language), [view.currency, language]);
   const delta = useCallback((units: bigint) => formatPriceDelta(units, view.currency, language), [view.currency, language]);
 
-  const cartTarget = () => floatingCart.current ?? barCart.current;
+  // The landing spot that is on screen: the bar (phone), the side panel (wide), the top bar.
+  const shown = <T extends HTMLElement>(element: T | null) => (element && element.getClientRects().length > 0 ? element : null);
+  const cartTarget = () => shown(floatingCart.current) ?? shown(sidePanel.current) ?? barCart.current;
   const cartEffect = display.cartEffect;
   const [justAdded, setJustAdded] = useState<JustAdded | null>(null);
 
@@ -277,8 +349,41 @@ export function DigitalMenu({
     return () => window.clearTimeout(timer);
   }, [justAdded]);
 
+  const host = useRef(hostCart);
+
+  useEffect(() => {
+    host.current = hostCart;
+  });
+
   const addToCart = useCallback(
     (request: AddRequest) => {
+      const fly = () =>
+        // after the cart bar has appeared (first item) — it's the landing spot
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            void flyToCart(stage.current, request.source, cartTarget(), request.picture, cartEffect, request.item.name).then(() =>
+              setJustAdded({ key: Date.now(), name: request.item.name, qty: request.qty, imageUrl: request.item.imageUrl, art: request.item.art }),
+            ),
+          ),
+        );
+
+      if (host.current) {
+        const line: HostCartLine = {
+          itemId: request.item.id,
+          name: request.item.name,
+          qty: request.qty,
+          options: request.options.map((option) => ({ groupId: option.groupId, optionId: option.optionId })),
+        };
+
+        void Promise.resolve(host.current.onAdd(line)).then((added) => {
+          if (added !== false) {
+            fly();
+          }
+        });
+
+        return;
+      }
+
       dispatch({
         type: "add",
         line: {
@@ -292,14 +397,7 @@ export function DigitalMenu({
           art: request.item.art,
         },
       });
-      // after the cart bar has appeared (first item) — it's the landing spot
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() =>
-          void flyToCart(stage.current, request.source, cartTarget(), request.picture, cartEffect, request.item.name).then(() =>
-            setJustAdded({ key: Date.now(), name: request.item.name, qty: request.qty, imageUrl: request.item.imageUrl, art: request.item.art }),
-          ),
-        ),
-      );
+      fly();
     },
     [cartEffect],
   );
@@ -365,7 +463,7 @@ export function DigitalMenu({
       look: resolveLook(branding),
       sectionPhotos: view.sections.map((section) => mediaUrl(section.imageUrl, mediaBase)).filter((url): url is string => Boolean(url)),
     }),
-    [display, language, view.currency, t, mediaBase, price, delta, ordering, quickAdd, brand, search, cover, branding, view.sections],
+    [display, language, view.currency, t, mediaBase, price, delta, ordering, quickAdd, brand, search, setSearch, cover, branding, view.sections],
   );
 
   /*
@@ -498,11 +596,23 @@ export function DigitalMenu({
   const sections = useMemo(() => searchSections(view.sections, search), [view.sections, search]);
 
   const otherLanguage = view.menuLanguages.length > 1 ? view.menuLanguages.find((code) => code !== language) ?? null : null;
-  const { count } = cartTotals(cart);
+  const count = hostCart ? hostCart.count : cartTotals(cart).count;
+  const openCart = () => setPanel("cart");
+  const cartView: CartView = hostCart ? hostCart.view : cartViewOf(cart, price);
+  const cartTotal = hostCart ? hostCart.total : cartView.subtotal;
+  const changeQty = (key: string, qty: number) => (hostCart ? hostCart.onQty(key, qty) : dispatch({ type: "setQty", key, qty }));
+  const toCheckout = () => {
+    if (hostCart) {
+      setPanel("none");
+      hostCart.onCheckout();
+    } else {
+      setPanel("checkout");
+    }
+  };
 
   return (
     <DigitalContext.Provider value={context}>
-      <MenuThemeRoot ref={stage} branding={branding} medium="digital" language={language} dir={view.dir} className={`relative isolate h-full overflow-hidden ${className}`}>
+      <MenuThemeRoot ref={stage} branding={branding} medium="digital" language={language} dir={view.dir} className={`@container relative isolate h-full overflow-hidden ${className}`} style={large ? { zoom: 1.2 } : undefined}>
         {showIntro && ready && (
           <Splash
             key={`${introKey}-${display.introStyle}`}
@@ -517,45 +627,58 @@ export function DigitalMenu({
           />
         )}
 
-        <div ref={scroller} className="mr-scroll h-full overflow-y-auto overscroll-contain">
-          {ready && (
-            <div className="relative isolate min-h-full">
-              {design.Backdrop && <design.Backdrop />}
-              <div ref={heroBox}>
-                <design.Hero />
+        {/*
+          Phone / narrow: the menu full width, a cart bar and sheets.
+          Wide (tablet landscape, desktop, kiosk): the menu and the cart side by side.
+        */}
+        <div className="flex h-full">
+          <div ref={scroller} className="mr-scroll h-full min-w-0 flex-1 overflow-y-auto overscroll-contain">
+            {ready && (
+              <div className="relative isolate min-h-full">
+                {design.Backdrop && <design.Backdrop />}
+                <div ref={heroBox}>
+                  <design.Hero />
+                </div>
+                <MenuBar
+                  showBrand={!heroInView}
+                  ref={barCart}
+                  sections={sectionsForBar(view.sections, view.combos.length ? t("combos.title") : null)}
+                  activeId={activeId}
+                  onPick={pickSection}
+                  chip={design.chip}
+                  Nav={design.Nav}
+                  cartCount={count}
+                  onOpenCart={openCart}
+                  otherLanguage={otherLanguage ? { code: otherLanguage, label: languageName(otherLanguage) } : null}
+                  onSwitchLanguage={() => otherLanguage && setLanguage(otherLanguage)}
+                />
+
+                {preview && (
+                  <p className="mx-4 mt-3 flex items-center justify-center gap-1.5 rounded-full bg-(--mr-primary-soft) px-3 py-1.5 text-xs font-semibold text-(--mr-primary-text)">
+                    <Eye className="size-3.5" aria-hidden="true" />
+                    {t("preview.banner")}
+                  </p>
+                )}
+
+                {lead}
+
+                <design.Lead featured={view.featured} combos={view.combos} />
+                {sections.map((section, index) => (
+                  <design.Section key={section.id} section={section} index={index} />
+                ))}
+                {search && sections.length === 0 && <p className="px-6 py-12 text-center text-(--mr-muted)">{t("search.empty", { query: search })}</p>}
+                <MenuFooter contact={branding.contact} footerText={footerText} menuLanguages={view.menuLanguages} name={name} />
               </div>
-              <MenuBar
-                showBrand={!heroInView}
-                ref={barCart}
-                sections={sectionsForBar(view.sections, view.combos.length ? t("combos.title") : null)}
-                activeId={activeId}
-                onPick={pickSection}
-                chip={design.chip}
-                Nav={design.Nav}
-                cartCount={count}
-                onOpenCart={() => setPanel("cart")}
-                otherLanguage={otherLanguage ? { code: otherLanguage, label: languageName(otherLanguage) } : null}
-                onSwitchLanguage={() => otherLanguage && setLanguage(otherLanguage)}
-              />
-
-              {preview && (
-                <p className="mx-4 mt-3 flex items-center justify-center gap-1.5 rounded-full bg-(--mr-primary-soft) px-3 py-1.5 text-xs font-semibold text-(--mr-primary-text)">
-                  <Eye className="size-3.5" aria-hidden="true" />
-                  {t("preview.banner")}
-                </p>
-              )}
-
-              <design.Lead featured={view.featured} combos={view.combos} />
-              {sections.map((section, index) => (
-                <design.Section key={section.id} section={section} index={index} />
-              ))}
-              {search && sections.length === 0 && <p className="px-6 py-12 text-center text-(--mr-muted)">{t("search.empty", { query: search })}</p>}
-              <MenuFooter contact={branding.contact} footerText={footerText} menuLanguages={view.menuLanguages} name={name} />
+            )}
+          </div>
+          {ordering && (
+            <div ref={sidePanel} className="hidden h-full w-[22rem] shrink-0 @4xl:flex @7xl:w-[26rem]">
+              <CartPanel view={cartView} onQty={changeQty} onCheckout={toCheckout} className="flex h-full w-full" />
             </div>
           )}
         </div>
 
-        {ordering && <CartBar ref={floatingCart} cart={cart} added={justAdded} onOpen={() => setPanel("cart")} />}
+        {ordering && <CartBar ref={floatingCart} count={count} total={cartTotal} added={justAdded} onOpen={openCart} className="@4xl:hidden" />}
 
         <ItemSheet
           stage={resolveLook(branding).sheet === "stage"}
@@ -571,26 +694,25 @@ export function DigitalMenu({
           }}
         />
 
-        <CartSheet
-          open={panel === "cart"}
-          cart={cart}
-          dispatch={dispatch}
-          onClose={() => setPanel("none")}
-          onCheckout={() => setPanel("checkout")}
-        />
+        <CartSheet open={panel === "cart"} view={cartView} onQty={changeQty} onClose={() => setPanel("none")} onCheckout={toCheckout} />
 
-        <CheckoutSheet
-          open={panel === "checkout"}
-          cart={cart}
-          onClose={() => setPanel("none")}
-          onBack={() => setPanel("cart")}
-          mode={checkout}
-          onPlace={onPlaceOrder}
-          onDone={() => {
-            dispatch({ type: "clear" });
-            setPanel("none");
-          }}
-        />
+        {!hostCart && (
+          <>
+
+            <CheckoutSheet
+              open={panel === "checkout"}
+              cart={cart}
+              onClose={() => setPanel("none")}
+              onBack={() => setPanel("cart")}
+              mode={checkout}
+              onPlace={onPlaceOrder}
+              onDone={() => {
+                dispatch({ type: "clear" });
+                setPanel("none");
+              }}
+            />
+          </>
+        )}
       </MenuThemeRoot>
     </DigitalContext.Provider>
   );

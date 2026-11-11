@@ -22,7 +22,6 @@ import {
 } from "../cart/cart";
 
 import type {
-  CartAction,
   CartLine,
   CartState,
 } from "../cart/cart";
@@ -65,18 +64,73 @@ export interface JustAdded {
   art: CartLine["art"];
 }
 
-export const CartBar = forwardRef<HTMLButtonElement, { cart: CartState; onOpen: () => void; added?: JustAdded | null }>(function CartBar({ cart, onOpen, added = null }, ref) {
-  const { t, price, mediaBase } = useDigital();
+/*
+ * One cart line as the guest sees it, already
+ * priced — from this cart (QR table, kiosk) or
+ * from a host's server quote (online store).
+ */
+export interface CartLineView {
+  key: string;
+  name: string;
+  detail: string;
+  price: string;
+  qty: number;
+  imageUrl: string | null;
+  art: CartLine["art"] | null;
+
+  /*
+   * What stops this line (sold out…), in words.
+   */
+  problem?: string | null;
+  canIncrease?: boolean;
+}
+
+export interface CartView {
+  count: number;
+  lines: CartLineView[];
+  subtotal: string;
+
+  /*
+   * Under the lines (e.g. "add 2.00 more for
+   * delivery"), in words.
+   */
+  notice?: string | null;
+  busy?: boolean;
+  checkoutLabel?: string;
+}
+
+/*
+ * This cart → what the cart sheet shows.
+ */
+export function cartViewOf(cart: CartState, price: (units: bigint) => string): CartView {
   const { count, subtotal } = cartTotals(cart);
+
+  return {
+    count,
+    subtotal: price(subtotal),
+    lines: cart.lines.map((line) => ({
+      key: line.key,
+      name: line.name,
+      detail: line.options.map((option) => option.name).join(" · "),
+      price: price(line.unitPrice * BigInt(line.qty)),
+      qty: line.qty,
+      imageUrl: line.imageUrl,
+      art: line.art,
+    })),
+  };
+}
+
+export const CartBar = forwardRef<HTMLButtonElement, { count: number; total: string | null; onOpen: () => void; added?: JustAdded | null; className?: string }>(function CartBar({ count, total, onOpen, added = null, className = "" }, ref) {
+  const { t, mediaBase } = useDigital();
 
   if (count === 0) {
     return null;
   }
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 p-3">
+    <div className={`pointer-events-none absolute inset-x-0 bottom-0 z-30 p-3 ${className}`}>
       {added && (
-        <div key={added.key} role="status" className="mr-added mb-2 flex items-center gap-3 rounded-2xl bg-(--mr-surface) p-2 pe-4 text-(--mr-text) shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] ring-1 ring-(--mr-border)">
+        <div key={added.key} role="status" className="mr-added mx-auto mb-2 flex max-w-xl items-center gap-3 rounded-2xl bg-(--mr-surface) p-2 pe-4 text-(--mr-text) shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] ring-1 ring-(--mr-border)">
           <span className="relative size-12 shrink-0 overflow-hidden rounded-xl">
             <ItemPicture name={added.name} imageUrl={added.imageUrl} art={added.art} mediaBase={mediaBase} className="size-full" />
           </span>
@@ -96,7 +150,7 @@ export const CartBar = forwardRef<HTMLButtonElement, { cart: CartState; onOpen: 
         key={added?.key ?? 0}
         type="button"
         onClick={onOpen}
-        className={`mr-rise pointer-events-auto relative flex h-14 w-full items-center gap-3 overflow-hidden rounded-full bg-(--mr-primary) ps-2 pe-5 text-(--mr-on-primary) shadow-[0_12px_30px_rgba(0,0,0,0.3)] ${added ? "mr-shine" : ""}`}
+        className={`mr-rise pointer-events-auto relative mx-auto flex h-14 w-full max-w-xl items-center gap-3 overflow-hidden rounded-full bg-(--mr-primary) ps-2 pe-5 text-(--mr-on-primary) shadow-[0_12px_30px_rgba(0,0,0,0.3)] ${added ? "mr-shine" : ""}`}
       >
         <span className={`relative flex size-10 items-center justify-center rounded-full bg-(--mr-on-primary)/15 ${added ? "mr-gulp" : ""}`}>
           <ShoppingBag className="size-5" aria-hidden="true" />
@@ -109,95 +163,147 @@ export const CartBar = forwardRef<HTMLButtonElement, { cart: CartState; onOpen: 
           <span className="text-xs opacity-85">{t("cart.items", { count })}</span>
         </span>
         <span className="text-lg font-extrabold" style={{ fontFamily: "var(--mr-font-price)" }}>
-          {price(subtotal)}
+          {total}
         </span>
       </button>
     </div>
   );
 });
 
-export interface CartSheetProps {
-  open: boolean;
-  cart: CartState;
-  dispatch: (action: CartAction) => void;
-  onClose: () => void;
+export interface CartContentProps {
+  view: CartView;
+  onQty: (key: string, qty: number) => void;
   onCheckout: () => void;
 }
 
-export function CartSheet({ open, cart, dispatch, onClose, onCheckout }: CartSheetProps) {
-  const { t, price, mediaBase } = useDigital();
-  const { count, subtotal } = cartTotals(cart);
+/*
+ * The cart's lines: the same in the phone's
+ * sheet and the wide screen's side panel.
+ */
+function CartLines({ view, onQty }: Pick<CartContentProps, "view" | "onQty">) {
+  const { t, mediaBase } = useDigital();
+
+  if (view.count === 0) {
+    return (
+      <div className="flex flex-col items-center py-10 text-center">
+        <div className="flex size-16 items-center justify-center rounded-full bg-(--mr-primary-soft) text-(--mr-primary-text)">
+          <ShoppingBasket className="size-7" aria-hidden="true" />
+        </div>
+        <p className="mt-3 font-bold">{t("cart.empty")}</p>
+        <p className="text-sm text-(--mr-muted)">{t("cart.emptyHint")}</p>
+      </div>
+    );
+  }
 
   return (
-    <BottomSheet
-      open={open}
-      onClose={onClose}
-      label={t("cart.title")}
-      footer={
-        count > 0 && (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between font-bold">
-              <span>{t("cart.subtotal")}</span>
-              <span className="text-lg">{price(subtotal)}</span>
-            </div>
-            <button type="button" onClick={onCheckout} className="flex h-12 w-full items-center justify-center rounded-full bg-(--mr-primary) font-bold text-(--mr-on-primary) shadow-md">
-              {t("cart.checkout")}
+    <ul className="mt-3 divide-y divide-(--mr-border)">
+      {view.lines.map((line) => (
+        <li key={line.key} className="mr-fade flex gap-3 py-3">
+          <div className="size-14 shrink-0 overflow-hidden rounded-xl">
+            <ItemPicture name={line.name} imageUrl={line.imageUrl} art={line.art} mediaBase={mediaBase} className="size-full" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-bold">{line.name}</p>
+            {line.detail && <p className="text-xs text-(--mr-muted)">{line.detail}</p>}
+            <p className="mt-0.5 text-sm font-bold text-(--mr-primary-text)">{line.price}</p>
+            {line.problem && (
+              <p role="alert" className="mt-0.5 text-xs font-semibold text-(--mr-accent-text)">
+                {line.problem}
+              </p>
+            )}
+          </div>
+          <div className="flex items-center self-center rounded-full ring-1 ring-(--mr-border)">
+            <button
+              type="button"
+              disabled={view.busy}
+              aria-label={line.qty === 1 ? t("cart.remove", { name: line.name }) : t("cart.decrease", { name: line.name })}
+              onClick={() => onQty(line.key, line.qty - 1)}
+              className="flex size-10 items-center justify-center disabled:opacity-40"
+            >
+              {line.qty === 1 ? <Trash2 className="size-4" aria-hidden="true" /> : <Minus className="size-4" aria-hidden="true" />}
+            </button>
+            <span className="w-6 text-center text-sm font-bold tabular-nums">{line.qty}</span>
+            <button
+              type="button"
+              disabled={view.busy || line.canIncrease === false}
+              aria-label={t("cart.increase", { name: line.name })}
+              onClick={() => onQty(line.key, line.qty + 1)}
+              className="flex size-10 items-center justify-center disabled:opacity-40"
+            >
+              <Plus className="size-4" aria-hidden="true" />
             </button>
           </div>
-        )
-      }
-    >
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CartFooter({ view, onCheckout }: Pick<CartContentProps, "view" | "onCheckout">) {
+  const { t } = useDigital();
+
+  if (view.count === 0) {
+    return null;
+  }
+
+  return (
+    <div className="space-y-3">
+      {view.notice && <p className="rounded-2xl bg-(--mr-primary-soft) p-2.5 text-sm font-semibold text-(--mr-primary-text)">{view.notice}</p>}
+      <div className="flex items-center justify-between font-bold">
+        <span>{t("cart.subtotal")}</span>
+        <span className="text-lg">{view.subtotal}</span>
+      </div>
+      <button type="button" disabled={view.busy} onClick={onCheckout} className="flex h-12 w-full items-center justify-center rounded-full bg-(--mr-primary) font-bold text-(--mr-on-primary) shadow-md disabled:opacity-60">
+        {view.checkoutLabel ?? t("cart.checkout")}
+      </button>
+    </div>
+  );
+}
+
+export interface CartSheetProps extends CartContentProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function CartSheet({ open, view, onQty, onClose, onCheckout }: CartSheetProps) {
+  const { t } = useDigital();
+
+  return (
+    <BottomSheet open={open} onClose={onClose} label={t("cart.title")} footer={view.count > 0 && <CartFooter view={view} onCheckout={onCheckout} />}>
       <div className="px-5 pt-3 pb-4">
         <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>
           {t("cart.title")}
         </h2>
-        {count > 0 && <p className="text-sm text-(--mr-muted)">{t("cart.items", { count })}</p>}
-
-        {count === 0 ? (
-          <div className="flex flex-col items-center py-10 text-center">
-            <div className="flex size-16 items-center justify-center rounded-full bg-(--mr-primary-soft) text-(--mr-primary-text)">
-              <ShoppingBasket className="size-7" aria-hidden="true" />
-            </div>
-            <p className="mt-3 font-bold">{t("cart.empty")}</p>
-            <p className="text-sm text-(--mr-muted)">{t("cart.emptyHint")}</p>
-          </div>
-        ) : (
-          <ul className="mt-3 divide-y divide-(--mr-border)">
-            {cart.lines.map((line) => (
-              <li key={line.key} className="mr-fade flex gap-3 py-3">
-                <div className="size-14 shrink-0 overflow-hidden rounded-xl">
-                  <ItemPicture name={line.name} imageUrl={line.imageUrl} art={line.art} mediaBase={mediaBase} className="size-full" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="font-bold">{line.name}</p>
-                  {line.options.length > 0 && <p className="text-xs text-(--mr-muted)">{line.options.map((option) => option.name).join(" · ")}</p>}
-                  <p className="mt-0.5 text-sm font-bold text-(--mr-primary-text)">{price(line.unitPrice * BigInt(line.qty))}</p>
-                </div>
-                <div className="flex items-center self-center rounded-full ring-1 ring-(--mr-border)">
-                  <button
-                    type="button"
-                    aria-label={line.qty === 1 ? t("cart.remove", { name: line.name }) : t("cart.decrease", { name: line.name })}
-                    onClick={() => dispatch({ type: "setQty", key: line.key, qty: line.qty - 1 })}
-                    className="flex size-8 items-center justify-center"
-                  >
-                    {line.qty === 1 ? <Trash2 className="size-3.5" aria-hidden="true" /> : <Minus className="size-3.5" aria-hidden="true" />}
-                  </button>
-                  <span className="w-6 text-center text-sm font-bold tabular-nums">{line.qty}</span>
-                  <button
-                    type="button"
-                    aria-label={t("cart.increase", { name: line.name })}
-                    onClick={() => dispatch({ type: "setQty", key: line.key, qty: line.qty + 1 })}
-                    className="flex size-8 items-center justify-center"
-                  >
-                    <Plus className="size-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+        {view.count > 0 && <p className="text-sm text-(--mr-muted)">{t("cart.items", { count: view.count })}</p>}
+        <CartLines view={view} onQty={onQty} />
       </div>
     </BottomSheet>
+  );
+}
+
+/*
+ * Wide screens (tablet landscape, desktop,
+ * kiosk): the same cart, always open beside the
+ * menu.
+ */
+export function CartPanel({ view, onQty, onCheckout, className = "" }: CartContentProps & { className?: string }) {
+  const { t } = useDigital();
+
+  return (
+    <aside aria-label={t("cart.title")} className={`flex-col border-s border-(--mr-border) bg-(--mr-bg) ${className}`}>
+      <div className="mr-scroll min-h-0 flex-1 overflow-y-auto px-5 pt-5 pb-4">
+        <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>
+          {t("cart.title")}
+        </h2>
+        {view.count > 0 && <p className="text-sm text-(--mr-muted)">{t("cart.items", { count: view.count })}</p>}
+        <CartLines view={view} onQty={onQty} />
+      </div>
+      {view.count > 0 && (
+        <div className="shrink-0 border-t border-(--mr-border) p-4">
+          <CartFooter view={view} onCheckout={onCheckout} />
+        </div>
+      )}
+    </aside>
   );
 }
 

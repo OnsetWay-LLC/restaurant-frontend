@@ -27,6 +27,11 @@ import {
   type Slot,
 } from "./guest-logic";
 
+import {
+  browserStore,
+  createDirectSession,
+} from "./direct-session";
+
 export {
   brandingDto,
   draftLines,
@@ -106,7 +111,22 @@ export interface KioskSetup extends PublicMenu {
   payments: KioskPayment[];
   card_available: boolean;
   idle_seconds: number;
+
+  /*
+   * Start screen texts per language (not in Q1
+   * yet — empty until the server sends them).
+   */
+  kiosk_welcome_text: Record<string, string>;
+  kiosk_start_label: Record<string, string>;
 }
+
+const localizedTexts = (value: unknown, max: number): Record<string, string> => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+
+  return Object.fromEntries(
+    Object.entries(value as Record<string, unknown>).flatMap(([language, text]) => (typeof text === "string" && text.trim() ? [[language, text.trim().slice(0, max)]] : [])),
+  );
+};
 
 const DEVICE_KEY = "onsetway:guest:device";
 
@@ -287,6 +307,8 @@ export const kioskSetup = async (token: string): Promise<KioskSetup> => {
     payments: (Array.isArray(data.payments) ? data.payments : ["card"]).filter((value): value is KioskPayment => value === "card" || value === "counter"),
     card_available: cardAvailable,
     idle_seconds: Math.min(600, Math.max(30, Number(data.idle_seconds) || 60)),
+    kiosk_welcome_text: localizedTexts(data.kiosk_welcome_text, 80),
+    kiosk_start_label: localizedTexts(data.kiosk_start_label, 30),
   };
 };
 export const kioskOrder = (token: string, body: Record<string, unknown>, key: string) => post<KioskOrder>("/public/kiosk/orders", body, { ...device(token), "Idempotency-Key": key });
@@ -305,41 +327,18 @@ export interface Tracker {
 
 export const trackOrder = (token: string) => get<Tracker>(`/public/qr/o/${encodeURIComponent(token)}`);
 
-// ---------- table booking (C1 §9, guest session) ----------
-const SESSION_KEY = "onsetway:guest:drc";
-
+// ---------- the direct session (C1 §2): booking and online order ----------
 /*
- * A guest session for booking: opened once and
- * kept until it runs out (12 h).
+ * One session for this browser, shared by the
+ * table booking and the online store.
  */
-async function guestToken(): Promise<string> {
-  try {
-    const kept = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "null") as { token: string; until: string } | null;
+export const directSession = createDirectSession({
+  transport: { post: (path, body, headers) => post(path, body, headers) },
+  storage: browserStore,
+  deviceId,
+});
 
-    if (kept && new Date(kept.until).getTime() - Date.now() > 60_000) return kept.token;
-  } catch {
-    // open a new one
-  }
-
-  const made = await post<{ access_token: string; access_expires_at: string }>("/public/direct/auth/guest", { channel: "web", device_id: deviceId() });
-
-  try {
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ token: made.access_token, until: made.access_expires_at }));
-  } catch {
-    // one booking per page load is still fine
-  }
-
-  return made.access_token;
-}
-
-export function forgetGuestSession(): void {
-  try {
-    sessionStorage.removeItem(SESSION_KEY);
-  } catch {
-    // nothing kept
-  }
-}
-
+// ---------- table booking (C1 §9, guest session) ----------
 export interface Reservation {
   id: string;
   code: string;
@@ -352,8 +351,12 @@ export interface Reservation {
 export const availability = async (branchCode: string, date: string, partySize: number): Promise<Slot[]> =>
   readSlots(await get<unknown>("/public/direct/reservations/availability", { branch_code: branchCode, date, party_size: partySize }));
 
-export const book = async (body: { branch_code: string; starts_at: string; party_size: number; name: string; phone: string; notes?: string }) =>
-  post<Reservation>("/public/direct/reservations", body, { Authorization: `Bearer ${await guestToken()}` });
+/*
+ * An ended session is renewed and the call runs
+ * once more (direct-session).
+ */
+export const book = (body: { branch_code: string; starts_at: string; party_size: number; name?: string; phone?: string; notes?: string }) =>
+  directSession.run((headers) => post<Reservation>("/public/direct/reservations", body, headers));
 
-export const cancelBooking = async (code: string, phone: string) =>
-  post<Reservation>(`/public/direct/reservations/${encodeURIComponent(code)}/cancel`, { phone }, { Authorization: `Bearer ${await guestToken()}` });
+export const cancelBooking = (code: string, phone: string) =>
+  directSession.run((headers) => post<Reservation>(`/public/direct/reservations/${encodeURIComponent(code)}/cancel`, phone ? { phone } : {}, headers));

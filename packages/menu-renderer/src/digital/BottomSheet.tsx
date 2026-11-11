@@ -63,7 +63,8 @@ export function BottomSheet({ open, onClose, label, children, footer, tall = fal
   }
 
   return (
-    <div className="absolute inset-0 z-40 flex flex-col justify-end">
+    // Phone: a sheet from the bottom. Wide screens: a dialog in the middle.
+    <div className="absolute inset-0 z-40 flex flex-col justify-end @3xl:items-center @3xl:justify-center @3xl:p-6">
       <button type="button" aria-label={label} tabIndex={-1} onClick={onClose} className="mr-fade absolute inset-0 bg-black/45 backdrop-blur-[2px]" />
       <div
         ref={panel}
@@ -71,9 +72,9 @@ export function BottomSheet({ open, onClose, label, children, footer, tall = fal
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
-        className={`mr-sheet-in relative flex flex-col overflow-hidden rounded-t-[1.75rem] bg-(--mr-bg) shadow-[0_-12px_40px_rgba(0,0,0,0.25)] outline-none ${tall ? "h-[92%]" : "max-h-[90%]"}`}
+        className={`mr-sheet-in relative flex flex-col overflow-hidden rounded-t-[1.75rem] bg-(--mr-bg) shadow-[0_-12px_40px_rgba(0,0,0,0.25)] outline-none @3xl:w-full @3xl:max-w-xl @3xl:rounded-[1.75rem] ${tall ? "h-[92%] @3xl:h-[88%]" : "max-h-[90%]"}`}
       >
-        <div aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-11 shrink-0 rounded-full bg-(--mr-border)" />
+        <div aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-11 shrink-0 rounded-full bg-(--mr-border) @3xl:hidden" />
         <div className="mr-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
         {footer && <div className="shrink-0 border-t border-(--mr-border) bg-(--mr-bg) p-4">{footer}</div>}
       </div>

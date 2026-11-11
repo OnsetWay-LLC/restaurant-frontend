@@ -25,9 +25,8 @@ import {
   useParams,
 } from "react-router-dom";
 
-import {
-  DigitalMenu,
-  type BranchMenuDto,
+import type {
+  BranchMenuDto,
 } from "@onsetway/menu-renderer";
 
 import {
@@ -59,9 +58,12 @@ import {
 } from "./guest-logic";
 
 import {
-  MEDIA_BASE,
   useGuestText,
 } from "./guest-text";
+
+import {
+  OrderingMenu,
+} from "./ordering/OrderingMenu";
 
 import {
   BigButton,
@@ -290,12 +292,11 @@ export function TableGuest() {
           <ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" />
         </button>
         {menu ? (
-          <DigitalMenu
-            branding={canOrder ? branding : { ...branding, digital: { ...branding.digital, orderingEnabled: false } }}
+          <OrderingMenu
+            mode={canOrder ? "table" : "browse"}
+            branding={branding}
             menu={menu}
-            language={language}
             restaurantName={name}
-            mediaBase={MEDIA_BASE}
             checkout={{ kind: "table", table: session.table.code }}
             onPlaceOrder={async (order) => {
               try {
@@ -306,7 +307,6 @@ export function TableGuest() {
 
               return { number: "" };
             }}
-            className="h-full"
           />
         ) : (
           <Loading />

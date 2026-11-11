@@ -17,9 +17,11 @@ import {
 } from "lucide-react";
 
 import {
-  DigitalMenu,
   MenuThemeRoot,
   QrCode,
+  mediaUrl,
+  pickText,
+  type MenuBranding,
   type OrderRequest,
 } from "@onsetway/menu-renderer";
 
@@ -49,12 +51,20 @@ import {
 } from "./guest-logic";
 
 import {
+  i18n,
+  SUPPORTED_LANGUAGES,
+} from "@onsetway/i18n";
+
+import {
   MEDIA_BASE,
   useGuestText,
 } from "./guest-text";
 
 import {
-  GuestFrame,
+  OrderingMenu,
+} from "./ordering/OrderingMenu";
+
+import {
   Loading,
   Message,
 } from "./guest-ui";
@@ -350,6 +360,30 @@ export function Kiosk() {
   const payments = useMemo(() => (setup ? kioskPayments(setup.payments, setup.card_available) : []), [setup]);
 
   /*
+   * A kiosk is shared: every new guest starts in
+   * the menu's main language (not the device's
+   * browser language), and can switch on the
+   * start screen.
+   */
+  const defaulted = useRef(false);
+
+  useEffect(() => {
+    if (started) {
+      defaulted.current = false;
+
+      return;
+    }
+
+    const first = setup?.menu.menu_languages?.[0];
+
+    // once per start screen, so the guest's own choice there sticks
+    if (!first || defaulted.current) return;
+
+    defaulted.current = true;
+    if (i18n.resolvedLanguage !== first) void i18n.changeLanguage(first);
+  }, [setup, started]);
+
+  /*
    * The order is made on the server (one key per
    * try, so a lost connection doesn't make two),
    * then the payment screen takes over until it
@@ -413,38 +447,19 @@ export function Kiosk() {
   if (!setup) return <Loading />;
 
   if (!started) {
-    return (
-      <button type="button" className="block h-full w-full" disabled={payments.length === 0} onClick={() => setStarted(true)} aria-label={t("kiosk.start")}>
-        <GuestFrame branding={branding} name={setup.restaurant_name} large>
-          <h1 className="text-center text-5xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.orderHere")}</h1>
-          {payments.length === 0 ? (
-            <p className="mt-6 rounded-3xl bg-(--mr-surface) px-8 py-5 text-center text-xl font-bold ring-1 ring-(--mr-border)">{t("kiosk.unavailable")}</p>
-          ) : (
-            <>
-              <span className="mt-6 flex items-center gap-3 rounded-full bg-(--mr-primary) px-10 py-5 text-2xl font-bold text-(--mr-on-primary) shadow-lg">
-                <Hand aria-hidden="true" className="size-8" />
-                {t("kiosk.start")}
-              </span>
-              {!setup.card_available && setup.payments.includes("card") && <p className="text-center text-lg text-(--mr-muted)">{t("kiosk.cardOff")}</p>}
-            </>
-          )}
-        </GuestFrame>
-      </button>
-    );
+    return <KioskWelcome setup={setup} branding={branding} available={payments.length > 0} onStart={() => setStarted(true)} />;
   }
 
   return (
     <>
-      <DigitalMenu
+      <OrderingMenu
         key={round}
+        mode="kiosk"
         branding={branding}
         menu={setup.menu}
-        language={language}
         restaurantName={setup.restaurant_name}
-        mediaBase={MEDIA_BASE}
         checkout={{ kind: "kiosk", payments }}
         onPlaceOrder={place}
-        className="h-full"
       />
       {order && (
         <MenuThemeRoot branding={branding} medium="digital" language={language} dir={dir}>
@@ -462,5 +477,78 @@ export function Kiosk() {
         </MenuThemeRoot>
       )}
     </>
+  );
+}
+
+/*
+ * The start screen: logo, the restaurant's name,
+ * a welcome line and one big button, in the
+ * menu's own colours and fonts. Welcome line =
+ * the kiosk's own text, else the menu tagline,
+ * else "Order here". Sized by the screen's short
+ * side, so it fits portrait and landscape.
+ */
+function KioskWelcome({ setup, branding, available, onStart }: { setup: KioskSetup; branding: MenuBranding; available: boolean; onStart: () => void }) {
+  const { t, language, dir } = useGuestText();
+  const logo = mediaUrl(branding.logoUrl, MEDIA_BASE);
+  const name = pickText(branding.texts.name, language, [language, "ar", "en"]) || setup.restaurant_name;
+  const welcome = setup.kiosk_welcome_text[language] || branding.texts.tagline?.[language]?.trim() || t("kiosk.orderHere");
+  const startLabel = setup.kiosk_start_label[language] || t("kiosk.start");
+
+  return (
+    <MenuThemeRoot branding={branding} medium="digital" language={language} dir={dir} className="relative isolate min-h-full overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -top-[20vmin] -start-[15vmin] size-[70vmin] rounded-full bg-(--mr-primary-soft) opacity-80 blur-3xl" />
+        <div className="absolute -bottom-[25vmin] -end-[10vmin] size-[80vmin] rounded-full bg-(--mr-primary) opacity-15 blur-3xl" />
+      </div>
+      {setup.menu.menu_languages.length > 1 && (
+        <div className="absolute inset-x-0 top-[3vmin] z-10 flex flex-wrap justify-center gap-[1.5vmin] px-4">
+          {setup.menu.menu_languages.map((code) => (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              aria-pressed={code === language}
+              onClick={() => void i18n.changeLanguage(code)}
+              className={`rounded-full px-[3vmin] py-[1.4vmin] text-[clamp(1rem,2.6vmin,1.5rem)] font-bold ring-1 ring-(--mr-border) ${code === language ? "bg-(--mr-primary) text-(--mr-on-primary)" : "bg-(--mr-surface) text-(--mr-text)"}`}
+            >
+              {SUPPORTED_LANGUAGES.find((entry) => entry.code === code)?.nativeName ?? code}
+            </button>
+          ))}
+        </div>
+      )}
+      <button
+        type="button"
+        disabled={!available}
+        onClick={onStart}
+        aria-label={startLabel}
+        className="flex min-h-dvh w-full flex-col items-center justify-center gap-[4vmin] px-6 py-[6vmin] text-center landscape:gap-[3vmin]"
+      >
+        {logo ? (
+          <img src={logo} alt="" className="h-[22vmin] max-h-60 w-auto max-w-[70vw] object-contain drop-shadow-sm" />
+        ) : (
+          <span aria-hidden="true" className="flex size-[22vmin] max-h-60 max-w-60 items-center justify-center rounded-full bg-(--mr-primary) text-[9vmin] font-bold text-(--mr-on-primary) shadow-lg" style={{ fontFamily: "var(--mr-font-heading)" }}>
+            {name.trim().charAt(0)}
+          </span>
+        )}
+        <span className="text-[clamp(1.5rem,4.5vmin,3rem)] font-semibold text-(--mr-muted)" style={{ fontFamily: "var(--mr-font-brand, var(--mr-font-heading))" }}>
+          <bdi>{name}</bdi>
+        </span>
+        <h1 className="max-w-[18ch] text-[clamp(2.25rem,8vmin,6rem)] font-bold leading-[1.1] text-balance text-(--mr-text)" style={{ fontFamily: "var(--mr-font-heading)" }}>
+          {welcome}
+        </h1>
+        {available ? (
+          <>
+            <span className="mt-[2vmin] flex items-center gap-[1.5vmin] rounded-full bg-(--mr-primary) px-[7vmin] py-[2.6vmin] text-[clamp(1.25rem,3.8vmin,2.5rem)] font-bold text-(--mr-on-primary) shadow-xl ring-8 ring-(--mr-primary-soft)">
+              <Hand aria-hidden="true" className="size-[1.3em]" />
+              {startLabel}
+            </span>
+            {!setup.card_available && setup.payments.includes("card") && <p className="text-[clamp(1rem,2.4vmin,1.5rem)] text-(--mr-muted)">{t("kiosk.cardOff")}</p>}
+          </>
+        ) : (
+          <p className="mt-[2vmin] rounded-3xl bg-(--mr-surface) px-8 py-5 text-[clamp(1.125rem,3vmin,1.75rem)] font-bold ring-1 ring-(--mr-border)">{t("kiosk.unavailable")}</p>
+        )}
+      </button>
+    </MenuThemeRoot>
   );
 }

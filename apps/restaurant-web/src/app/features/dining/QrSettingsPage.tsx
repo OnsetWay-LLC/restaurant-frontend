@@ -13,9 +13,11 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  Badge,
   Button,
   Checkbox,
   FormField,
+  InfoBanner,
   Input,
   PageHeader,
   Select,
@@ -34,7 +36,12 @@ import {
 
 import {
   Section as Card,
+  NamesFields,
 } from "../menu/menu-ui";
+
+import {
+  useMenuLanguages,
+} from "../menu/use-menu-languages";
 
 import {
   useUsersList,
@@ -45,7 +52,12 @@ import {
 } from "../pos/pos-common";
 
 import {
+  KIOSK_START_MAX,
+  KIOSK_TEXT_FIELDS,
+  KIOSK_WELCOME_MAX,
   kioskProblems,
+  kioskTexts,
+  rejectsUnknownFields,
   useFloor,
   usePageBranch,
   useQrSettings,
@@ -56,6 +68,10 @@ import {
   type QrSettings,
   type Section,
 } from "./dining-common";
+
+import {
+  BrandingHint,
+} from "./BrandingHint";
 
 function Toggle({
   label,
@@ -188,8 +204,14 @@ function KioskSettings({
   const [terminal, setTerminal] = useState(data.kiosk_pos_terminal_id ?? "");
   const [provider, setProvider] = useState<KioskCardProvider>(data.kiosk_card_provider ?? "disabled");
   const [connector, setConnector] = useState(data.kiosk_card_connector_code ?? "");
+  const languages = useMenuLanguages();
+  const [welcome, setWelcome] = useState<Record<string, string>>(data.kiosk_welcome_text ?? {});
+  const [startLabel, setStartLabel] = useState<Record<string, string>>(data.kiosk_start_label ?? {});
+  const [textsTouched, setTextsTouched] = useState(false);
+  const [textsPending, setTextsPending] = useState(false);
   const [dirty, setDirty] = useState(false);
   const problems = kioskProblems({ payments, idle, provider, connector });
+  const hadTexts = Boolean(data.kiosk_welcome_text || data.kiosk_start_label);
   const posTerminals = (terminals.data?.items ?? []).filter((row) => (row as { kind?: string }).kind !== "kiosk");
   const touch = () => setDirty(true);
 
@@ -251,25 +273,71 @@ function KioskSettings({
           </FormField>
         )}
       </div>
+      <div className="space-y-3 rounded-card border border-border p-3">
+        <div className="space-y-1">
+          <p className="flex flex-wrap items-center gap-2 type-body-sm font-semibold text-fg">
+            {t("kiosk.welcomeTitle")}
+            {textsPending && <Badge variant="warning">{t("kiosk.textsNotConnected")}</Badge>}
+          </p>
+          <p className="type-caption text-fg-secondary">{t("kiosk.welcomeHint")}</p>
+        </div>
+        {textsPending && <InfoBanner tone="neutral" title={t("kiosk.textsPendingTitle")} description={t("kiosk.textsPendingHint")} />}
+        <NamesFields
+          id="kiosk-welcome"
+          label={t("kiosk.welcome")}
+          optional
+          languages={languages}
+          max={KIOSK_WELCOME_MAX}
+          value={welcome}
+          onChange={(next) => {
+            touch();
+            setTextsTouched(true);
+            setWelcome(next);
+          }}
+        />
+        <NamesFields
+          id="kiosk-start-label"
+          label={t("kiosk.startLabel")}
+          optional
+          languages={languages}
+          max={KIOSK_START_MAX}
+          value={startLabel}
+          onChange={(next) => {
+            touch();
+            setTextsTouched(true);
+            setStartLabel(next);
+          }}
+        />
+      </div>
       <div className="flex justify-end">
         <Button
           disabled={!dirty || Object.keys(problems).length > 0 || save.isPending}
           onClick={() => {
+            const base = {
+              kiosk_payments: payments,
+              kiosk_idle_seconds: Number(idle),
+              kiosk_user_id: user || null,
+              kiosk_pos_terminal_id: terminal || null,
+              kiosk_card_provider: provider,
+              ...(provider === "connector" ? { kiosk_card_connector_code: connector.trim() } : {}),
+            };
+            // The texts aren't in Q1 yet: sent only when there is something to send and the server hasn't refused them.
+            const withTexts = !textsPending && (textsTouched || hadTexts);
+            const texts = withTexts ? { kiosk_welcome_text: kioskTexts(welcome, languages, KIOSK_WELCOME_MAX), kiosk_start_label: kioskTexts(startLabel, languages, KIOSK_START_MAX) } : {};
+            const done = () => {
+              setDirty(false);
+              toast.success(t("kiosk.settingsSaved"));
+            };
+
             void save
-              .mutateAsync({
-                branchId,
-                body: {
-                  kiosk_payments: payments,
-                  kiosk_idle_seconds: Number(idle),
-                  kiosk_user_id: user || null,
-                  kiosk_pos_terminal_id: terminal || null,
-                  kiosk_card_provider: provider,
-                  ...(provider === "connector" ? { kiosk_card_connector_code: connector.trim() } : {}),
-                },
-              })
-              .then(() => {
-                setDirty(false);
-                toast.success(t("kiosk.settingsSaved"));
+              .mutateAsync({ branchId, body: { ...base, ...texts } })
+              .then(done)
+              .catch((error: unknown) => {
+                if (!withTexts || !rejectsUnknownFields(error, KIOSK_TEXT_FIELDS)) throw error;
+
+                setTextsPending(true);
+
+                return save.mutateAsync({ branchId, body: base }).then(done);
               })
               .catch(showError);
           }}
@@ -352,6 +420,7 @@ export function QrSettingsPage() {
   return (
     <section className="space-y-5">
       <PageHeader title={t("settings.pageTitle")} description={t("settings.pageDescription")} />
+      <BrandingHint />
       <div className="max-w-xs">
         <Select aria-label={t("common.branch")} dir={i18n.dir()} value={branchId} onValueChange={setBranchId} options={branches.map((row) => ({ value: row.id, label: row.name }))} />
       </div>

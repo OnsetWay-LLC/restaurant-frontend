@@ -8,6 +8,7 @@ import {
   Copy,
   CreditCard,
   ExternalLink,
+  Link2,
   MonitorSmartphone,
   Plus,
   Printer,
@@ -77,17 +78,23 @@ import {
 import {
   bookingUrl,
   MENU_QR_SOURCES,
-  publicMenuSourceUrl,
+  publicQrUrl,
   useMenuVisits,
   usePageBranch,
   type MenuQrSource,
+  type PublicQrTarget,
 } from "./dining-common";
+
+import {
+  BrandingHint,
+} from "./BrandingHint";
 
 import {
   KSK,
   kioskPairUrl,
   useCreateKiosk,
   useKioskDevices,
+  useRotateKiosk,
   useSetCardReader,
   type KioskDevice,
 } from "./kiosk-common";
@@ -147,26 +154,7 @@ function NewKioskSheet({
   const [made, setMade] = useState<KioskDevice | null>(null);
 
   if (made) {
-    return (
-      <FormSheet open onOpenChange={onClose} title={t("kiosk.pairTitle", { name: made.name })} submitLabel={t("kiosk.pairDone")} isSubmitting={false} isDirty={false} size="sm" onSubmit={async () => onClose()}>
-        <InfoBanner tone="warning" title={t("kiosk.pairOnce")} description={t("kiosk.pairOnceHint")} />
-        {made.device_token ? (
-          <>
-            <div className="mx-auto w-48 rounded-card border border-border bg-white p-3">
-              <QrCode value={kioskPairUrl(made.device_token)} label={t("kiosk.pairQr")} className="w-full" />
-            </div>
-            <LinkRow url={kioskPairUrl(made.device_token)} secret />
-            <ol className="list-decimal space-y-1 ps-5 type-body-sm text-fg-secondary">
-              <li>{t("kiosk.pairStep1")}</li>
-              <li>{t("kiosk.pairStep2")}</li>
-              <li>{t("kiosk.pairStep3")}</li>
-            </ol>
-          </>
-        ) : (
-          <p className="type-body-sm text-fg-secondary">{t("kiosk.pairMissing")}</p>
-        )}
-      </FormSheet>
-    );
+    return <PairSheet device={made} onClose={onClose} />;
   }
 
   return (
@@ -194,6 +182,85 @@ function NewKioskSheet({
       <FormField id="kiosk-name" label={t("kiosk.name")} description={t("kiosk.nameHint")} required error={tried && !name.trim() ? t("kiosk.errors.name") : undefined}>
         <Input id="kiosk-name" maxLength={100} value={name} onChange={(event) => setName(event.target.value)} />
       </FormField>
+    </FormSheet>
+  );
+}
+
+/*
+ * The kiosk's link and QR, right after a token
+ * was made (new kiosk or a new link).
+ */
+function PairSheet({
+  device,
+  onClose,
+}: {
+  device: KioskDevice;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation("restaurant/dining");
+
+  return (
+    <FormSheet open onOpenChange={onClose} title={t("kiosk.pairTitle", { name: device.name })} submitLabel={t("kiosk.pairDone")} isSubmitting={false} isDirty={false} size="sm" onSubmit={async () => onClose()}>
+      <InfoBanner tone="warning" title={t("kiosk.pairOnce")} description={t("kiosk.pairAgainHint")} />
+      {device.device_token ? (
+        <>
+          <div className="mx-auto w-48 rounded-card border border-border bg-white p-3">
+            <QrCode value={kioskPairUrl(device.device_token)} label={t("kiosk.pairQr")} className="w-full" />
+          </div>
+          <LinkRow url={kioskPairUrl(device.device_token)} secret />
+          <ol className="list-decimal space-y-1 ps-5 type-body-sm text-fg-secondary">
+            <li>{t("kiosk.pairStep1")}</li>
+            <li>{t("kiosk.pairStep2")}</li>
+            <li>{t("kiosk.pairStep3")}</li>
+          </ol>
+        </>
+      ) : (
+        <p className="type-body-sm text-fg-secondary">{t("kiosk.pairMissing")}</p>
+      )}
+    </FormSheet>
+  );
+}
+
+/*
+ * "Kiosk link" for an existing kiosk: confirm,
+ * then a NEW link (the server never shows an
+ * old one again).
+ */
+function NewLinkSheet({
+  device,
+  onClose,
+}: {
+  device: KioskDevice;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation("restaurant/dining");
+  const showError = useErrorToast();
+  const rotate = useRotateKiosk();
+  const [made, setMade] = useState<KioskDevice | null>(null);
+
+  if (made) {
+    return <PairSheet device={{ ...device, ...made }} onClose={onClose} />;
+  }
+
+  return (
+    <FormSheet
+      open
+      onOpenChange={onClose}
+      title={t("kiosk.linkTitle", { name: device.name })}
+      description={t("kiosk.linkHint")}
+      submitLabel={t("kiosk.linkMake")}
+      isSubmitting={rotate.isPending}
+      isDirty={false}
+      size="sm"
+      onSubmit={async () => {
+        try {
+          setMade(await rotate.mutateAsync(device.id));
+        } catch (error) {
+          showError(error);
+        }
+      }}
+    >
+      <InfoBanner tone="info" title={t("kiosk.linkWhy")} description={t("kiosk.linkWhyHint")} />
     </FormSheet>
   );
 }
@@ -254,6 +321,7 @@ function KioskDevices({
   const devices = useKioskDevices(branchId, canView);
   const [adding, setAdding] = useState(false);
   const [reader, setReader] = useState<KioskDevice | null>(null);
+  const [linking, setLinking] = useState<KioskDevice | null>(null);
   const rows = devices.data ?? [];
 
   return (
@@ -284,6 +352,12 @@ function KioskDevices({
               </span>
               <span className="flex items-center gap-2">
                 <Badge variant={device.card_device_ref ? "success" : "neutral"}>{device.card_device_ref ? t("kiosk.readerLinked") : t("kiosk.readerNone")}</Badge>
+                {canAdd && (
+                  <Button size="sm" variant="outline" onClick={() => setLinking(device)}>
+                    <Link2 aria-hidden="true" className="size-4" />
+                    {t("kiosk.link")}
+                  </Button>
+                )}
                 {canManage && <IconButton variant="ghost" aria-label={t("kiosk.readerTitle", { name: device.name })} icon={<CreditCard />} onClick={() => setReader(device)} />}
               </span>
             </li>
@@ -292,6 +366,7 @@ function KioskDevices({
       )}
       {adding && <NewKioskSheet branchId={branchId} onClose={() => setAdding(false)} />}
       {reader && <CardReaderSheet device={reader} onClose={() => setReader(null)} />}
+      {linking && <NewLinkSheet device={linking} onClose={() => setLinking(null)} />}
     </div>
   );
 }
@@ -353,8 +428,9 @@ function MenuVisitsCard({
  *
  * A QR for anywhere outside the tables (door,
  * window, flyer, social media) that opens the
- * menu to read (Q1 §3, `src` counts where it
- * was scanned), the table booking link (C1 §9),
+ * online store to order (C1 DRC), or the menu
+ * to read only (Q1 §3); `src` counts where it
+ * was scanned. The table booking link (C1 §9),
  * and the kiosk devices (Q1 §4).
  */
 export function PublicQrPage() {
@@ -366,8 +442,10 @@ export function PublicQrPage() {
   const restaurant = useRestaurantProfile();
   const posterRef = useRef<HTMLDivElement>(null);
   const [source, setSource] = useState<MenuQrSource>("door");
+  const [target, setTarget] = useState<PublicQrTarget>("order");
   const branch = branches.find((row) => row.id === branchId);
-  const menuUrl = branch ? publicMenuSourceUrl(branch.code, source) : "";
+  const menuUrl = branch ? publicQrUrl(target, branch.code, source) : "";
+  const qrTitle = target === "order" ? t("public.orderTitle") : t("public.menuTitle");
   const design = branding.data?.published?.branding;
   const logo = mediaUrl(design?.logoUrl, apiMediaBase());
   const primary = design?.colors.primary ?? "#111111";
@@ -375,6 +453,7 @@ export function PublicQrPage() {
   return (
     <section className="space-y-5">
       <PageHeader title={t("public.title")} description={t("public.description")} />
+      <BrandingHint />
 
       <div className="max-w-xs">
         <Select aria-label={t("common.branch")} dir={i18n.dir()} value={branchId} onValueChange={setBranchId} options={branches.map((row) => ({ value: row.id, label: row.name }))} />
@@ -383,9 +462,21 @@ export function PublicQrPage() {
       {branch && (
         <div className="grid gap-5 lg:grid-cols-2">
           <Section
-            title={t("public.menuTitle")}
-            description={t("public.menuHint")}
+            title={t("public.qrTitle")}
+            description={target === "order" ? t("public.orderHint") : t("public.menuHint")}
           >
+            <FormField id="public-qr-target" label={t("public.target")} description={t("public.targetHint")}>
+              <Select
+                aria-label={t("public.target")}
+                dir={i18n.dir()}
+                value={target}
+                onValueChange={(value) => setTarget(value as PublicQrTarget)}
+                options={[
+                  { value: "order", label: t("public.targetOrder") },
+                  { value: "menu", label: t("public.targetMenu") },
+                ]}
+              />
+            </FormField>
             <FormField id="menu-qr-source" label={t("public.source")} description={t("public.sourceHint")}>
               <Select
                 aria-label={t("public.source")}
@@ -396,7 +487,7 @@ export function PublicQrPage() {
               />
             </FormField>
             <div className="mx-auto w-56 rounded-card border border-border bg-white p-3">
-              <QrCode value={menuUrl} label={t("public.menuTitle")} className="w-full" />
+              <QrCode value={menuUrl} label={qrTitle} className="w-full" />
             </div>
             <LinkRow url={menuUrl} />
             <Button
@@ -445,10 +536,10 @@ export function PublicQrPage() {
           >
             {logo && <img src={logo} alt="" style={{ height: "30mm", width: "auto", objectFit: "contain" }} />}
             <strong style={{ fontSize: "28pt", color: primary }}>{restaurant.data?.name}</strong>
-            {menuUrl && <QrCode value={menuUrl} label={t("public.menuTitle")} className="h-[110mm] w-[110mm]" />}
+            {menuUrl && <QrCode value={menuUrl} label={qrTitle} className="h-[110mm] w-[110mm]" />}
             <div style={{ fontSize: "16pt" }}>
               {languages.map((code) => (
-                <div key={code}>{i18n.getFixedT(code, "restaurant/dining")("print.scanMenu")}</div>
+                <div key={code}>{i18n.getFixedT(code, "restaurant/dining")(target === "order" ? "print.scanOrder" : "print.scanMenu")}</div>
               ))}
             </div>
           </div>

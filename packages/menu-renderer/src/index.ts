@@ -55,9 +55,11 @@ export * from "./shared/contact";
 
 // the QR menu (T2)
 export { DigitalMenu } from "./digital/DigitalMenu";
-export type { DigitalMenuProps } from "./digital/DigitalMenu";
+export type { DigitalMenuProps, HostCart, HostCartLine } from "./digital/DigitalMenu";
 export type { CheckoutMode, OrderRequest, PlacedOrder } from "./digital/CartFlow";
 export * from "./digital/digital-logic";
+export { BottomSheet } from "./digital/BottomSheet";
+export type { BottomSheetProps } from "./digital/BottomSheet";
 
 // the printed menu (T3)
 export * from "./print/paginate";

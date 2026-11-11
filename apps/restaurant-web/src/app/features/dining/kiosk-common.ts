@@ -131,6 +131,15 @@ export const useKioskDevices = (branchId: string, enabled = true) =>
  */
 export const useCreateKiosk = () => useKioskMutation((body: { branch_id: string; name: string }) => menuSend<KioskDevice>("post", "/pos/terminals", { ...body, kind: "kiosk" }));
 
+/*
+ * The kiosk's link can't be shown again (the
+ * server keeps only a hash of the token), so
+ * "show the link" makes a NEW token: the old
+ * link stops working and the kiosk screen
+ * opens the new one.
+ */
+export const useRotateKiosk = () => useKioskMutation((id: string) => menuSend<KioskDevice>("post", `/pos/terminals/${id}/actions/rotate-token`));
+
 export const useSetCardReader = () => useKioskMutation(({ id, ref }: { id: string; ref: string | null }) => menuSend<KioskDevice>("put", `/pos/kiosk/devices/${id}`, { card_device_ref: ref }));
 
 export const useKioskOrders = (params: { branch_id: string; status?: string; refund_status?: string; limit?: number }) =>

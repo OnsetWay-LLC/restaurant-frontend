@@ -50,6 +50,30 @@ import {
   Track,
 } from "./Track";
 
+import {
+  AccountPage,
+} from "./store/AccountPage";
+
+import {
+  BranchPicker,
+} from "./store/BranchPicker";
+
+import {
+  CartPage,
+} from "./store/CartPage";
+
+import {
+  OrderPage,
+} from "./store/OrderPage";
+
+import {
+  Storefront,
+} from "./store/Storefront";
+
+import {
+  TrackPage,
+} from "./store/TrackPage";
+
 function NotFound() {
   const { t } = useGuestText();
 
@@ -73,6 +97,14 @@ function NotFound() {
  * /geo/optout/:t   stop geo messages (N2 §3.8)
  * /rate/:token     rate the visit from the receipt link (RTG §2.1)
  * /rate/qr/:s      rate the visit from the table QR session
+ *
+ * Online ordering (C1 DRC §2–§6):
+ * /order                      pick a branch (or the nearest)
+ * /order/:branchCode          the store (menu + server cart)
+ * /order/:branchCode/cart     cart and checkout
+ * /order/orders/:id           my order (status, cancel, invoice)
+ * /order/track/:token         follow an order (open link)
+ * /order/account              sign in by phone; my account
  */
 export default function App() {
   return (
@@ -91,6 +123,12 @@ export default function App() {
         <Route path="/geo/optout/:ticket" element={<GeoOptout />} />
         <Route path="/rate/qr/:session" element={<RatePage by="qr" />} />
         <Route path="/rate/:token" element={<RatePage by="token" />} />
+        <Route path="/order" element={<BranchPicker />} />
+        <Route path="/order/account" element={<AccountPage />} />
+        <Route path="/order/orders/:id" element={<OrderPage />} />
+        <Route path="/order/track/:token" element={<TrackPage />} />
+        <Route path="/order/:branchCode" element={<Storefront />} />
+        <Route path="/order/:branchCode/cart" element={<CartPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

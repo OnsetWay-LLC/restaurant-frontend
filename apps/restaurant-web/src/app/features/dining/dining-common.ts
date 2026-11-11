@@ -10,6 +10,10 @@ import {
 } from "react";
 
 import {
+  toApiError,
+} from "@onsetway/api-client";
+
+import {
   ALL_BRANCHES,
 } from "../../branch/branch.types";
 
@@ -129,6 +133,54 @@ export interface QrSettings {
   kiosk_pos_terminal_id?: string | null;
   kiosk_card_provider?: KioskCardProvider;
   kiosk_card_connector_code?: string | null;
+
+  /*
+   * Not in Q1 yet (asked for in
+   * pos-requests.md): the start screen's
+   * welcome line and button, per menu language.
+   * Sent only behind a guard.
+   */
+  kiosk_welcome_text?: Record<string, string> | null;
+  kiosk_start_label?: Record<string, string> | null;
+}
+
+export const KIOSK_TEXT_FIELDS = ["kiosk_welcome_text", "kiosk_start_label"] as const;
+
+export const KIOSK_WELCOME_MAX = 80;
+
+export const KIOSK_START_MAX = 30;
+
+/*
+ * Per-language texts → only filled languages
+ * of the menu, trimmed and cut to `max`.
+ */
+export function kioskTexts(values: Record<string, string> | null | undefined, languages: readonly string[], max: number): Record<string, string> {
+  const out: Record<string, string> = {};
+
+  for (const language of languages) {
+    const text = (values?.[language] ?? "").trim().slice(0, max);
+
+    if (text) out[language] = text;
+  }
+
+  return out;
+}
+
+/*
+ * The server refused fields it doesn't know
+ * (forbidNonWhitelisted: "property x should not
+ * exist") — those fields aren't connected yet.
+ */
+export function rejectsUnknownFields(error: unknown, fields: readonly string[]): boolean {
+  const apiError = toApiError(error);
+
+  if (apiError.status !== 400 && apiError.status !== 422) return false;
+
+  const data = apiError.data as { message?: unknown; details?: unknown; errors?: unknown };
+  const raw = data.message ?? apiError.message ?? "";
+  const text = `${Array.isArray(raw) ? raw.join(" ") : String(raw)} ${JSON.stringify(data.details ?? data.errors ?? "")}`;
+
+  return fields.some((field) => text.includes(field)) && /should not exist|not allowed|unknown|whitelist|unexpected|not permitted/i.test(text);
 }
 
 export type KioskCardProvider = "disabled" | "mock" | "connector";
@@ -181,8 +233,25 @@ export function guestUrl(path: string, origin = globalThis.location?.origin ?? "
   return `${origin}/apps/customer${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/*
+ * The table's QR link is built HERE, on the
+ * address guests actually open (this site's
+ * /apps/customer/…). The server's own `qr_url`
+ * uses the backend host (e.g. localhost:3000),
+ * which isn't the guest app — only used when
+ * there's no path to build from.
+ */
 export function tableQrUrl(row: Pick<SheetRow, "qr_url" | "qr_path">): string | null {
-  return row.qr_url ?? (row.qr_path ? guestUrl(row.qr_path) : null);
+  const path = row.qr_path ?? (row.qr_url ? qrPathOf(row.qr_url) : null);
+
+  return path ? guestUrl(path) : row.qr_url;
+}
+
+/* "/qr/t/<token>" out of any full link the server sends. */
+function qrPathOf(url: string): string | null {
+  const match = /\/qr\/t\/[^/?#]+/.exec(url);
+
+  return match ? match[0] : null;
 }
 
 export const publicMenuUrl = (branchCode: string) => guestUrl(`/m/${encodeURIComponent(branchCode)}`);
@@ -196,6 +265,21 @@ export const MENU_QR_SOURCES = ["door", "window", "social", "flyer", "other"] as
 export type MenuQrSource = (typeof MENU_QR_SOURCES)[number];
 
 export const publicMenuSourceUrl = (branchCode: string, src: MenuQrSource) => `${publicMenuUrl(branchCode)}?src=${src}`;
+
+/*
+ * The online store (C1 DRC §3–§5): browse and
+ * order for delivery, pickup or dine-in; `src`
+ * counts the visit like the menu QR.
+ */
+export const onlineOrderUrl = (branchCode: string, src?: MenuQrSource) => `${guestUrl(`/order/${encodeURIComponent(branchCode)}`)}${src ? `?src=${src}` : ""}`;
+
+/*
+ * What a public QR opens: the store (ordering)
+ * or the menu to read only.
+ */
+export type PublicQrTarget = "order" | "menu";
+
+export const publicQrUrl = (target: PublicQrTarget, branchCode: string, src: MenuQrSource) => (target === "order" ? onlineOrderUrl(branchCode, src) : publicMenuSourceUrl(branchCode, src));
 
 /*
  * The guest's table booking page (C1 §9).

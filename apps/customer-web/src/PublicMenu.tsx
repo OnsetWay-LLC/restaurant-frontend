@@ -10,10 +10,6 @@ import {
 } from "react-router-dom";
 
 import {
-  DigitalMenu,
-} from "@onsetway/menu-renderer";
-
-import {
   brandingOf,
   guestError,
   publicMenu,
@@ -25,9 +21,12 @@ import {
 } from "./guest-logic";
 
 import {
-  MEDIA_BASE,
   useGuestText,
 } from "./guest-text";
+
+import {
+  OrderingMenu,
+} from "./ordering/OrderingMenu";
 
 import {
   Loading,
@@ -49,7 +48,7 @@ export function PublicMenu() {
   const [search] = useSearchParams();
   // Where the printed QR hangs (Q1 §3), for the visits report.
   const src = menuSource(search.get("src"));
-  const { t, language } = useGuestText();
+  const { t } = useGuestText();
   const [data, setData] = useState<PublicMenuData | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
 
@@ -65,24 +64,13 @@ export function PublicMenu() {
     };
   }, [branchCode, src, t]);
 
-  const branding = useMemo(() => {
-    const base = brandingOf(data?.branding);
-
-    return { ...base, digital: { ...base.digital, orderingEnabled: false } };
-  }, [data?.branding]);
+  const branding = useMemo(() => brandingOf(data?.branding), [data?.branding]);
 
   if (failure) return <Message title={t("guest.cantOpen")} body={failure} />;
 
   if (!data) return <Loading />;
 
   return (
-    <DigitalMenu
-      branding={branding}
-      menu={data.menu}
-      language={language}
-      restaurantName={data.restaurant_name}
-      mediaBase={MEDIA_BASE}
-      className="h-full"
-    />
+    <OrderingMenu mode="browse" branding={branding} menu={data.menu} restaurantName={data.restaurant_name} />
   );
 }

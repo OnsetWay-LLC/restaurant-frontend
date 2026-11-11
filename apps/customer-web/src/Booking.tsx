@@ -2,6 +2,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 import {
@@ -19,8 +20,8 @@ import {
   book,
   brandingOf,
   cancelBooking,
+  directSession,
   errorCode,
-  forgetGuestSession,
   guestError,
   publicMenu,
   type PublicMenu,
@@ -75,6 +76,8 @@ export function Booking() {
   const [closed, setClosed] = useState<string | null>(null);
   const [booked, setBooked] = useState<Reservation | null>(null);
   const [cancelled, setCancelled] = useState(false);
+  // A signed-in customer is known: no name or phone to type (C1 §9).
+  const signedIn = useSyncExternalStore(directSession.subscribe, directSession.isCustomer);
 
   // The restaurant's look and name; the default look if it can't be read.
   useEffect(() => {
@@ -111,28 +114,20 @@ export function Booking() {
   const restaurant = info?.restaurant_name ?? "";
   const timeOf = (iso: string) => new Date(iso).toLocaleTimeString(language, { hour: "2-digit", minute: "2-digit" });
   const dayLabel = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString(language, { weekday: "short", day: "numeric", month: "short" });
-  const phoneOk = PHONE_OK.test(phone.trim());
+  const phoneOk = signedIn || PHONE_OK.test(phone.trim());
+  const nameOk = signedIn || Boolean(name.trim());
   const field = "h-12 w-full rounded-2xl bg-(--mr-surface) px-4 ring-1 ring-(--mr-border) outline-none focus:ring-2 focus:ring-(--mr-primary)";
 
   const submit = async () => {
-    if (!slot || !name.trim() || !phoneOk) return;
+    if (!slot || !nameOk || !phoneOk) return;
 
     setBusy(true);
     setNotice(null);
 
     try {
-      const body = { branch_code: branchCode, starts_at: slot.starts_at, party_size: party, name: name.trim(), phone: phone.trim(), ...(notes.trim() ? { notes: notes.trim() } : {}) };
+      const who = signedIn ? {} : { name: name.trim(), phone: phone.trim() };
 
-      setBooked(
-        await book(body).catch((error) => {
-          // An ended guest session: open a new one and try once more.
-          if (errorCode(error) !== "DRC_SESSION_EXPIRED" && errorCode(error) !== "DRC_UNAUTHENTICATED") throw error;
-
-          forgetGuestSession();
-
-          return book(body);
-        }),
-      );
+      setBooked(await book({ branch_code: branchCode, starts_at: slot.starts_at, party_size: party, ...who, ...(notes.trim() ? { notes: notes.trim() } : {}) }));
     } catch (error) {
       setNotice(guestError(t, error));
       if (errorCode(error) === "DRC_SLOT_FULL") void availability(branchCode, day, party).then((next) => setLoaded({ key: searchKey, slots: next })).catch(() => undefined);
@@ -148,7 +143,7 @@ export function Booking() {
     setNotice(null);
 
     try {
-      await cancelBooking(booked.code, phone.trim());
+      await cancelBooking(booked.code, signedIn ? "" : phone.trim());
       setCancelled(true);
     } catch (error) {
       setNotice(guestError(t, error));
@@ -241,14 +236,18 @@ export function Booking() {
 
       {slot && (
         <div className="w-full space-y-3">
-          <label className="block space-y-1.5">
-            <span className="font-bold">{t("booking.name")}</span>
-            <input value={name} maxLength={100} autoComplete="name" onChange={(event) => setName(event.target.value)} className={field} />
-          </label>
-          <label className="block space-y-1.5">
-            <span className="font-bold">{t("booking.phone")}</span>
-            <input value={phone} dir="ltr" inputMode="tel" autoComplete="tel" maxLength={20} onChange={(event) => setPhone(event.target.value)} className={field} />
-          </label>
+          {!signedIn && (
+            <>
+              <label className="block space-y-1.5">
+                <span className="font-bold">{t("booking.name")}</span>
+                <input value={name} maxLength={100} autoComplete="name" onChange={(event) => setName(event.target.value)} className={field} />
+              </label>
+              <label className="block space-y-1.5">
+                <span className="font-bold">{t("booking.phone")}</span>
+                <input value={phone} dir="ltr" inputMode="tel" autoComplete="tel" maxLength={20} onChange={(event) => setPhone(event.target.value)} className={field} />
+              </label>
+            </>
+          )}
           <label className="block space-y-1.5">
             <span className="font-bold">{t("guest.noteOptional")}</span>
             <textarea value={notes} maxLength={300} rows={2} onChange={(event) => setNotes(event.target.value)} className="w-full rounded-2xl bg-(--mr-surface) p-3 ring-1 ring-(--mr-border) outline-none focus:ring-2 focus:ring-(--mr-primary)" />
@@ -260,7 +259,7 @@ export function Booking() {
 
       <button
         type="button"
-        disabled={busy || !slot || !name.trim() || !phoneOk}
+        disabled={busy || !slot || !nameOk || !phoneOk}
         onClick={() => void submit()}
         className="h-14 w-full rounded-full bg-(--mr-primary) text-lg font-bold text-(--mr-on-primary) shadow-md disabled:opacity-60"
       >

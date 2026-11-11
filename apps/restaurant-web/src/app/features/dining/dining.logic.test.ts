@@ -6,10 +6,14 @@ import {
 
 import {
   bookingUrl,
+  onlineOrderUrl,
+  publicQrUrl,
   floorOf,
   guestUrl,
   kioskProblems,
+  kioskTexts,
   publicMenuSourceUrl,
+  rejectsUnknownFields,
   sheetRows,
   publicMenuUrl,
   tableProblems,
@@ -49,11 +53,15 @@ describe("guest links (QR v1.0 §0, Q1 §3–§4, C1 §9)", () => {
     expect(publicMenuUrl("AB01")).toBe(`/apps/customer/m/AB01`);
     expect(publicMenuSourceUrl("AB01", "door")).toBe(`/apps/customer/m/AB01?src=door`);
     expect(bookingUrl("AB 01")).toBe(`/apps/customer/r/AB%2001`);
+    expect(onlineOrderUrl("AB 01")).toBe(`/apps/customer/order/AB%2001`);
+    expect(publicQrUrl("order", "AB01", "flyer")).toBe(`/apps/customer/order/AB01?src=flyer`);
+    expect(publicQrUrl("menu", "AB01", "door")).toBe(`/apps/customer/m/AB01?src=door`);
     expect(kioskPairUrl("tok/1", "https://shop.test")).toBe("https://shop.test/apps/customer/kiosk#device=tok%2F1");
   });
 
   it("the server's full link wins; else the path is put on this site", () => {
-    expect(tableQrUrl({ qr_url: "https://menu.example/qr/t/x", qr_path: "/qr/t/x" })).toBe("https://menu.example/qr/t/x");
+    expect(tableQrUrl({ qr_url: "http://localhost:3000/qr/t/x", qr_path: "/qr/t/x" })).toBe(`/apps/customer/qr/t/x`);
+    expect(tableQrUrl({ qr_url: "http://localhost:3000/qr/t/y", qr_path: null })).toBe(`/apps/customer/qr/t/y`);
     expect(tableQrUrl({ qr_url: null, qr_path: "/qr/t/x" })).toBe(`/apps/customer/qr/t/x`);
     expect(tableQrUrl({ qr_url: null, qr_path: null })).toBeNull();
   });
@@ -135,5 +143,23 @@ describe("table service panel (C1 §8)", () => {
     expect(splitSeconds(125)).toEqual({ minutes: 2, seconds: 5 });
     expect(splitSeconds(null)).toBeNull();
     expect(reportOf({}).overall.total).toBe(0);
+  });
+});
+
+describe("kiosk welcome texts", () => {
+  it("keeps only filled menu languages, trimmed and cut", () => {
+    expect(kioskTexts({ ar: "  أهلاً  ", en: " ", fr: "Bonjour" }, ["ar", "en"], 80)).toEqual({ ar: "أهلاً" });
+    expect(kioskTexts({ en: "x".repeat(100) }, ["en"], 80).en).toHaveLength(80);
+    expect(kioskTexts(null, ["ar"], 80)).toEqual({});
+  });
+
+  it("knows when the server refuses the new fields", () => {
+    const refused = { kind: "http", status: 400, code: null, data: { message: ["property kiosk_welcome_text should not exist"], statusCode: 400 } };
+    const other = { kind: "http", status: 400, code: null, data: { message: ["kiosk_idle_seconds must not be less than 30"] } };
+    const server = { kind: "http", status: 500, code: null, data: { message: "property kiosk_start_label should not exist" } };
+
+    expect(rejectsUnknownFields(refused, ["kiosk_welcome_text", "kiosk_start_label"])).toBe(true);
+    expect(rejectsUnknownFields(other, ["kiosk_welcome_text", "kiosk_start_label"])).toBe(false);
+    expect(rejectsUnknownFields(server, ["kiosk_welcome_text", "kiosk_start_label"])).toBe(false);
   });
 });
