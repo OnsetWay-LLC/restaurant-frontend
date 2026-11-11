@@ -31,8 +31,20 @@ import {
   invoiceHtml,
   printHtml,
   provisionalReceiptHtml,
+  type ReceiptEinvoice,
   type ReceiptRating,
 } from "./print";
+
+import {
+  fetchInvoiceQr,
+} from "./einvoice/einvoice-api";
+
+import {
+  invoiceEinvoice,
+  pendingText,
+  pickEinvoice,
+  shouldRefresh,
+} from "./einvoice/einvoice-logic";
 
 /*
  * ==========================================
@@ -85,8 +97,25 @@ export function usePrintInvoice() {
     [t],
   );
 
+  /*
+   * EIN §6–§7: the invoice's e-invoice QR (a
+   * pending one is asked for again first);
+   * none when the invoice has no e-invoice.
+   */
+  const einvoiceFor = useCallback(
+    async (invoice: Invoice): Promise<ReceiptEinvoice | undefined> => {
+      const own = invoiceEinvoice(invoice);
+      const qr = shouldRefresh(own) ? pickEinvoice(own, await fetchInvoiceQr(invoice.id)) : own;
+
+      if (!qr) return undefined;
+
+      return { label: t("einvoice.label"), pending: qr.placeholder ? pendingText(t("einvoice.pending")) : null, qr: qrPath(qr.payload) };
+    },
+    [t],
+  );
+
   const render = useCallback(
-    (invoice: Invoice, stamp?: string, rating?: ReceiptRating) => {
+    (invoice: Invoice, stamp?: string, rating?: ReceiptRating, einvoice?: ReceiptEinvoice) => {
       const language = i18n.language;
 
       printHtml(
@@ -97,6 +126,7 @@ export function usePrintInvoice() {
           i18n.dir(language) === "rtl" ? "rtl" : "ltr",
           stamp ? t("invoice.copy", { stamp }) : undefined,
           rating,
+          einvoice,
         ),
       );
     },
@@ -118,12 +148,12 @@ export function usePrintInvoice() {
       try {
         const [invoice, rating] = await Promise.all([getOrderInvoice(orderId), ratingFor(orderId)]);
 
-        render(invoice, undefined, rating);
+        render(invoice, undefined, rating, await einvoiceFor(invoice));
       } catch (error) {
         showError(error);
       }
     },
-    [render, ratingFor],
+    [render, ratingFor, einvoiceFor],
   );
 
   const reprint = useCallback(
@@ -132,12 +162,12 @@ export function usePrintInvoice() {
         const invoice = await getOrderInvoice(orderId);
         const [copy, rating] = await Promise.all([reprintInvoice(invoice.id, terminalId), ratingFor(orderId)]);
 
-        render(copy.invoice, String(copy.copy_no), rating);
+        render(copy.invoice, String(copy.copy_no), rating, await einvoiceFor(copy.invoice));
       } catch (error) {
         showError(error);
       }
     },
-    [render, ratingFor],
+    [render, ratingFor, einvoiceFor],
   );
 
   return { print, reprint, printProvisional };

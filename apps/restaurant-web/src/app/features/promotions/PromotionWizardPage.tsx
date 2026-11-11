@@ -69,6 +69,10 @@ import {
 } from "../crm/crm-ui";
 
 import {
+  useLoyaltyTiers,
+} from "../loyalty/loyalty-common";
+
+import {
   PRM,
   addRule,
   putPart,
@@ -98,6 +102,7 @@ import {
   STACK_BASIS,
   WIZARD_STEPS,
   benefitBody,
+  tierOptions,
   conditionRoot,
   createBody,
   customerScopeBody,
@@ -139,6 +144,7 @@ import {
   CategoriesPicker,
   ChoicePills,
   ItemsPicker,
+  TierPills,
 } from "./promotions-ui";
 
 /*
@@ -549,6 +555,7 @@ function WhereStep({
 }) {
   const { t } = useTranslation("restaurant/promotions");
   const segments = useSegments();
+  const tiers = useLoyaltyTiers(values.customer_scopes.some((row) => row.condition_type === "loyalty_tier"));
   const [customerNames, setCustomerNames] = useState<Record<string, string>>({});
   const patchScope = (key: string, change: Partial<WizardValues["customer_scopes"][number]>) => set("customer_scopes", values.customer_scopes.map((row) => (row.key === key ? { ...row, ...change } : row)));
 
@@ -599,6 +606,9 @@ function WhereStep({
             </div>
             {row.condition_type === "customer_segment" && (
               <ChoicePills label={t("customerScopes.customer_segment")} value={row.ids} onChange={(ids) => patchScope(row.key, { ids })} options={(segments.data ?? []).map((segment) => ({ value: segment.id, label: segment.name }))} />
+            )}
+            {row.condition_type === "loyalty_tier" && (
+              <TierPills label={t("customerScopes.loyalty_tier")} value={row.ids} onChange={(ids) => patchScope(row.key, { ids })} loading={tiers.isLoading} failed={tiers.isError} options={tierOptions(tiers.data ?? [])} />
             )}
             {row.condition_type === "specific_customer" && (
               <div className="space-y-2">

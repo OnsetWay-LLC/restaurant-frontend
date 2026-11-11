@@ -31,6 +31,10 @@ import {
 } from "../crm/crm-common";
 
 import {
+  useLoyaltyTiers,
+} from "../loyalty/loyalty-common";
+
+import {
   BENEFIT_SCOPES,
   BENEFIT_TYPES,
   CHANNELS,
@@ -43,6 +47,7 @@ import {
   TIER_BASIS,
   TIER_BENEFITS,
   newBenefit,
+  tierOptions,
   newCondition,
   newSlot,
   newTier,
@@ -62,6 +67,7 @@ import {
   CategoriesPicker,
   ChoicePills,
   ItemsPicker,
+  TierPills,
 } from "./promotions-ui";
 
 /*
@@ -144,6 +150,7 @@ function ConditionValueFields({
   const { t } = useTranslation("restaurant/promotions");
   const { branches } = useBranchContext();
   const segments = useSegments();
+  const tiers = useLoyaltyTiers(row.type === "loyalty_tier");
   const days = useDayOptions();
   const set = (patch: Partial<ConditionValues>) => onChange({ ...row, ...patch });
   const operator = (
@@ -193,6 +200,8 @@ function ConditionValueFields({
       return <ChoicePills label={t("conditions.day_of_week")} value={row.ids} onChange={(ids) => set({ ids })} options={days} />;
     case "customer_segment":
       return <ChoicePills label={t("conditions.customer_segment")} value={row.ids} onChange={(ids) => set({ ids })} options={(segments.data ?? []).map((segment) => ({ value: segment.id, label: segment.name }))} />;
+    case "loyalty_tier":
+      return <TierPills label={t("conditions.loyalty_tier")} value={row.ids} onChange={(ids) => set({ ids })} loading={tiers.isLoading} failed={tiers.isError} options={tierOptions(tiers.data ?? [])} />;
     case "time_range":
     case "date_range":
       return (

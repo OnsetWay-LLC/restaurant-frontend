@@ -241,6 +241,42 @@ export function ChoicePills({
 }
 
 /*
+ * PRM §2 loyalty_tier: the loyalty tiers as
+ * pills (GET /loyalty/tiers), with the
+ * loading / failed / empty states.
+ */
+export function TierPills({
+  options,
+  value,
+  onChange,
+  label,
+  loading,
+  failed,
+}: {
+  options: readonly { value: string; label: string }[];
+  value: readonly string[];
+  onChange: (next: string[]) => void;
+  label: string;
+  loading?: boolean;
+  failed?: boolean;
+}) {
+  const { t } = useTranslation("restaurant/promotions");
+  const known = new Set(options.map((option) => option.value));
+  const unknown = value.filter((id) => !known.has(id)).length;
+
+  if (loading) return <p className="type-caption text-fg-secondary">{t("loyaltyTiers.loading")}</p>;
+  if (failed) return <p className="type-caption text-danger">{t("loyaltyTiers.failed")}</p>;
+  if (!options.length) return <p className="type-caption text-fg-secondary">{t("loyaltyTiers.none")}</p>;
+
+  return (
+    <div className="space-y-2">
+      <ChoicePills label={label} value={value} onChange={onChange} options={options} />
+      {unknown > 0 && <p className="type-caption text-fg-secondary">{t("loyaltyTiers.unknown", { count: unknown })}</p>}
+    </div>
+  );
+}
+
+/*
  * One promotion from the list, by name; the
  * value is its code or id (never shown).
  */

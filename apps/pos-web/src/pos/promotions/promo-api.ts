@@ -46,3 +46,10 @@ export const applyPromotions = (orderId: string, body: { coupon_codes: string[];
  */
 export const validateCoupon = (body: { code: string; branch_id: string; order_id: string; customer_id?: string; channel?: string; reserve?: boolean }) =>
   watched(async () => (await getApiClient().post<unknown>("/coupons/validate", body)).data);
+
+/*
+ * §3: room left under the order's total
+ * discount cap — asked before a manual
+ * discount.
+ */
+export const getDiscountCapacity = (orderId: string) => watched(async () => (await getApiClient().get<unknown>("/promotions/discount-capacity", { params: { order_id: orderId } })).data);

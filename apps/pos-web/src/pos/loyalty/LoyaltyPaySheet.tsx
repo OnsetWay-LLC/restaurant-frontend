@@ -26,7 +26,7 @@ import type { OrderDetail, PaymentResult } from "../pos-types";
 
 import { SheetFrame } from "../SheetFrame";
 
-import { giftCardBalance, payWithGiftCard, payWithPoints, previewRedemption, type CardBalance } from "./loyalty-api";
+import { giftCardBalance, payWithGiftCard, payWithPoints, previewRedemption, scanGiftCard, type CardBalance } from "./loyalty-api";
 
 import { cardNumberOk, cleanCardNumber, giftCardCharge, giftPaymentBody, isNotWired, last4Ok, pointsPaymentBody, pointsProblem, pointsValue, roundDown } from "./loyalty-logic";
 
@@ -243,22 +243,26 @@ function GiftPanel({ order, ctl, target, shareId, onBack, onClose }: { order: Or
   const usable = card && (card.status === "active" || card.status === "partially_used");
   const valid = Boolean(usable) && amountMilli !== null && amountMilli > 0n && amountMilli <= charge && !notWired;
 
-  const check = async () => {
+  /*
+   * Enter from a scanner = a scan (GET
+   * /gift-cards/scan/:code); the button = the
+   * balance check. Same answer.
+   */
+  const check = async (scanned = false) => {
     if (!cardNumberOk(code)) return;
 
     setChecking(true);
 
     try {
-      const result = await giftCardBalance(cleanCardNumber(code), pin.trim() || undefined);
+      const result = await (scanned ? scanGiftCard : giftCardBalance)(cleanCardNumber(code), pin.trim() || undefined);
       const next = giftCardCharge(target, result.balance);
 
       setCard(result);
       setAmount(next > 0n ? milliToNumber(next).toFixed(3) : "");
     } catch (error) {
       setCard(null);
-
-      if (isNotWired(error)) setNotWired(true);
-      else toast.error(errorMessage(error));
+      // the balance / scan routes are live (§5.2); only paying is being wired (§6)
+      toast.error(errorMessage(error));
     } finally {
       setChecking(false);
     }
@@ -269,7 +273,7 @@ function GiftPanel({ order, ctl, target, shareId, onBack, onClose }: { order: Or
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-        <FormField id="gift-code" label={t("loyalty.cardNumber")} error={code && !cardNumberOk(code) ? t("loyalty.errors.cardNumber") : undefined}>
+        <FormField id="gift-code" label={t("loyalty.cardNumber")} description={t("loyalty.scanHint")} error={code && !cardNumberOk(code) ? t("loyalty.errors.cardNumber") : undefined}>
           <Input
             dir="ltr"
             inputMode="numeric"
@@ -279,6 +283,12 @@ function GiftPanel({ order, ctl, target, shareId, onBack, onClose }: { order: Or
             onChange={(event) => {
               setCode(event.target.value);
               setCard(null);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                void check(true);
+              }
             }}
             className="h-14 text-xl font-semibold"
           />

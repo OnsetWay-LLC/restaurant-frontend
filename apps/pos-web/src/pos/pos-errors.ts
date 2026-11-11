@@ -24,6 +24,10 @@ export function errorMessage(error: unknown): string {
     return i18n.t("pos/pos:offline.blocked");
   }
 
+  if (error instanceof ItemOnHold) {
+    return i18n.t("pos/pos:quality.onHold", { name: error.itemName });
+  }
+
   const api = toApiError(error);
 
   if (api.kind === "network") {
@@ -90,5 +94,19 @@ export class OfflineBlocked extends Error {
   constructor() {
     super("Not available offline");
     this.name = "OfflineBlocked";
+  }
+}
+
+/*
+ * K4 QLT §5: the item is on a quality hold —
+ * not added (checked before adding).
+ */
+export class ItemOnHold extends Error {
+  readonly itemName: string;
+
+  constructor(itemName: string) {
+    super("Item on hold");
+    this.itemName = itemName;
+    this.name = "ItemOnHold";
   }
 }

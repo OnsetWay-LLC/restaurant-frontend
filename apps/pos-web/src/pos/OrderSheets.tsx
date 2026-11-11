@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Copy,
   CreditCard,
+  Crown,
   Gift,
   History,
   Layers,
@@ -162,6 +163,14 @@ import {
   GiftCardDesk,
 } from "./loyalty/GiftCardDesk";
 
+import {
+  RewardsSheet,
+} from "./loyalty/RewardsSheet";
+
+import {
+  useDiscountCapacity,
+} from "./promotions/DiscountCapacity";
+
 /*
  * ==========================================
  * ORDER SHEETS — everything beyond the panel
@@ -243,8 +252,10 @@ function MoreSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: OrderCont
   const go = (sheet: OrderSheet, server = true) => (server && needsServer() ? undefined : ctl.open(sheet));
   const icon = (node: ReactNode) => <span className="text-brand-primary">{node}</span>;
   const [giftDesk, setGiftDesk] = useState(false);
+  const [rewards, setRewards] = useState(false);
 
   if (giftDesk) return <GiftCardDesk currency={order.currency_code} onClose={onClose} />;
+  if (rewards) return <RewardsSheet order={order} ctl={ctl} onClose={onClose} />;
 
   return (
     <SheetFrame title={t("more.title")} onClose={onClose}>
@@ -272,6 +283,7 @@ function MoreSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: OrderCont
         )}
         {isRefundable(order.status) && <ActionTile icon={icon(<RotateCcw className="size-6" />)} label={t("more.refund")} onClick={() => go({ kind: "refund" })} />}
         {order.invoice_id && <ActionTile icon={icon(<Star className="size-6" />)} label={t("rating.action")} onClick={() => go({ kind: "rating" })} />}
+        {order.customer_id && <ActionTile icon={icon(<Crown className="size-6" />)} label={t("rewards.action")} disabled={!editable || frozen} onClick={() => !needsServer() && setRewards(true)} />}
         <ActionTile icon={icon(<CreditCard className="size-6" />)} label={t("giftDesk.title")} onClick={() => !needsServer() && setGiftDesk(true)} />
       </div>
     </SheetFrame>
@@ -286,6 +298,7 @@ function DiscountSheet({ order, lineId, ctl, onClose }: { order: OrderDetail; li
   const amount = parseAmount(value);
   const invalid = amount === null || amount <= 0n || (kind === "percent" && amount > 100_000n);
   const line = lineId ? order.lines.find((row) => row.id === lineId) : null;
+  const room = useDiscountCapacity(order, lineId, kind, amount);
 
   return (
     <SheetFrame
@@ -295,7 +308,7 @@ function DiscountSheet({ order, lineId, ctl, onClose }: { order: OrderDetail; li
       footer={
         <Button
           isLoading={ctl.busy === "discount"}
-          disabled={invalid}
+          disabled={invalid || room.verdict === "blocked" || room.verdict === "over"}
           onClick={() =>
             void ctl.run("discount", (approval) => addDiscount(order.id, { line_id: lineId, kind, value: milliToNumber(amount!), reason: reason.trim() || undefined }, approval), {
               onResult: () => {
@@ -324,6 +337,7 @@ function DiscountSheet({ order, lineId, ctl, onClose }: { order: OrderDetail; li
       <FormField id="discount-reason" label={t("discount.reason")}>
         <Input maxLength={300} value={reason} onChange={(event) => setReason(event.target.value)} />
       </FormField>
+      {room.notice}
     </SheetFrame>
   );
 }

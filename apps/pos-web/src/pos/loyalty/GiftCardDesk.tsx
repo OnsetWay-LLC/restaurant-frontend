@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { KeyRound, PlugZap, Printer, WifiOff } from "lucide-react";
+import { KeyRound, Printer, WifiOff } from "lucide-react";
 
 import { useQuery } from "@tanstack/react-query";
 
@@ -22,9 +22,9 @@ import { printGiftCardSlip } from "../print";
 
 import { SheetFrame } from "../SheetFrame";
 
-import { giftCardBalance, listCardTypes, reloadGiftCard, sellGiftCard, type CardBalance, type IssuedCard } from "./loyalty-api";
+import { giftCardBalance, listCardTypes, reloadGiftCard, scanGiftCard, sellGiftCard, type CardBalance, type IssuedCard } from "./loyalty-api";
 
-import { cardNumberOk, cleanCardNumber, GIFT_SALE_METHODS, isNotWired, type GiftSaleMethod } from "./loyalty-logic";
+import { cardNumberOk, cleanCardNumber, GIFT_SALE_METHODS, type GiftSaleMethod } from "./loyalty-logic";
 
 type Mode = "balance" | "sell" | "reload";
 
@@ -96,7 +96,6 @@ export function GiftCardDesk({ currency, onClose }: { currency: string; onClose:
   const [amount, setAmount] = useState("");
   const [method, setMethod] = useState<GiftSaleMethod>("cash");
   const [busy, setBusy] = useState(false);
-  const [notWired, setNotWired] = useState(false);
   const [issued, setIssued] = useState<IssuedCard | null>(null);
   const [key, setKey] = useState(createIdempotencyKey);
   const types = useQuery({ queryKey: ["pos", "gift-card-types"], queryFn: listCardTypes, enabled: mode === "sell" && !offline, staleTime: 60_000, retry: false });
@@ -105,15 +104,20 @@ export function GiftCardDesk({ currency, onClose }: { currency: string; onClose:
 
   const fail = (error: unknown) => {
     if (!isNetworkFailure(error)) setKey(createIdempotencyKey());
-    if (isNotWired(error)) setNotWired(true);
-    else toast.error(errorMessage(error));
+    toast.error(errorMessage(error));
   };
 
-  const check = async () => {
+  /*
+   * A scanner types the code and Enter: that
+   * read goes to GET /gift-cards/scan/:code.
+   */
+  const check = async (scanned = false) => {
+    if (!cardNumberOk(code)) return;
+
     setBusy(true);
 
     try {
-      setCard(await giftCardBalance(cleanCardNumber(code), pin.trim() || undefined));
+      setCard(await (scanned ? scanGiftCard : giftCardBalance)(cleanCardNumber(code), pin.trim() || undefined));
     } catch (error) {
       setCard(null);
       fail(error);
@@ -168,8 +172,22 @@ export function GiftCardDesk({ currency, onClose }: { currency: string; onClose:
 
   const cardFields = (
     <>
-      <FormField id="desk-code" label={t("loyalty.cardNumber")} error={code && !cardNumberOk(code) ? t("loyalty.errors.cardNumber") : undefined}>
-        <Input dir="ltr" inputMode="numeric" autoComplete="off" maxLength={48} value={code} onChange={(event) => { setCode(event.target.value); setCard(null); }} className="h-12 text-lg font-semibold" />
+      <FormField id="desk-code" label={t("loyalty.cardNumber")} description={t("loyalty.scanHint")} error={code && !cardNumberOk(code) ? t("loyalty.errors.cardNumber") : undefined}>
+        <Input
+          dir="ltr"
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={48}
+          value={code}
+          onChange={(event) => { setCode(event.target.value); setCard(null); }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              void check(true);
+            }
+          }}
+          className="h-12 text-lg font-semibold"
+        />
       </FormField>
       <FormField id="desk-pin" label={t("loyalty.cardPin")}>
         <Input type="password" dir="ltr" inputMode="numeric" autoComplete="off" maxLength={12} value={pin} onChange={(event) => setPin(event.target.value)} />
@@ -205,8 +223,6 @@ export function GiftCardDesk({ currency, onClose }: { currency: string; onClose:
     <SheetFrame title={t("giftDesk.title")} description={t("giftDesk.hint")} onClose={onClose}>
       {offline ? (
         <InfoBanner tone="warning" icon={<WifiOff aria-hidden="true" className="size-4" />} title={t("loyalty.offline")} />
-      ) : notWired ? (
-        <InfoBanner tone="info" icon={<PlugZap aria-hidden="true" className="size-4" />} title={t("loyalty.notWired")} description={t("loyalty.notWiredHint")} />
       ) : (
         <div className="space-y-4">
           <SegmentedControl aria-label={t("giftDesk.title")} dir={i18n.dir()} value={mode} onValueChange={(value) => reset(value as Mode)} options={(["balance", "sell", "reload"] as const).map((value) => ({ value, label: t(`giftDesk.modes.${value}`) }))} />

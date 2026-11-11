@@ -41,6 +41,10 @@ import {
 } from "../pos-logic";
 
 import {
+  assertNotOnHold,
+} from "../quality/hold-api";
+
+import {
   localAddLine,
   localDuplicateLine,
   localHold,
@@ -161,7 +165,15 @@ export interface LineDisplay {
 export function smartAddLine(order: OrderDetail, body: NewLine, display: LineDisplay): Promise<OrderDetail> {
   return onlineOr(
     order.id,
-    () => addLine(order.id, body),
+    /*
+     * K4 QLT §5: a held item isn't added (online
+     * only — offline the check is skipped).
+     */
+    async () => {
+      await assertNotOnHold(body.item_id, order.branch_id, display.name);
+
+      return addLine(order.id, body);
+    },
     () => {
       const lineId = localId("line");
       const key = createIdempotencyKey();

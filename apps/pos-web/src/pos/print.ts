@@ -97,7 +97,27 @@ function ratingBlock(rating: ReceiptRating | undefined): string {
   return `<div class="rate"><div>${escape(rating.label)}</div><svg viewBox="${-quiet} ${-quiet} ${box} ${box}" width="120" height="120" shape-rendering="crispEdges"><rect x="${-quiet}" y="${-quiet}" width="${box}" height="${box}" fill="#fff"/><path d="${escape(rating.qr.path)}" fill="#000"/></svg><div class="url">${escape(rating.url)}</div></div>`;
 }
 
-export function invoiceHtml(invoice: Invoice, labels: InvoiceLabels, language: string, dir: "rtl" | "ltr", stamp?: string, rating?: ReceiptRating): string {
+/*
+ * EIN §6–§7: the e-invoice QR (qr_payload as a
+ * QR); while it's a placeholder, the visible
+ * "not a valid tax QR" line under it.
+ */
+export interface ReceiptEinvoice {
+  label: string;
+  pending: string | null;
+  qr: { size: number; path: string };
+}
+
+function einvoiceBlock(einvoice: ReceiptEinvoice | undefined): string {
+  if (!einvoice) return "";
+
+  const quiet = 2;
+  const box = einvoice.qr.size + quiet * 2;
+
+  return `<div class="einv"><div>${escape(einvoice.label)}</div><svg viewBox="${-quiet} ${-quiet} ${box} ${box}" width="140" height="140" shape-rendering="crispEdges"><rect x="${-quiet}" y="${-quiet}" width="${box}" height="${box}" fill="#fff"/><path d="${escape(einvoice.qr.path)}" fill="#000"/></svg>${einvoice.pending ? `<div class="pending">${escape(einvoice.pending)}</div>` : ""}</div>`;
+}
+
+export function invoiceHtml(invoice: Invoice, labels: InvoiceLabels, language: string, dir: "rtl" | "ltr", stamp?: string, rating?: ReceiptRating, einvoice?: ReceiptEinvoice): string {
   const money = (value: string | null | undefined) => escape(formatMoney(value ?? null, invoice.currency_code, language));
   const lines = invoice.snapshot.lines
     .filter((line) => line.status === "active")
@@ -125,6 +145,7 @@ hr{border:0;border-top:1px dashed #000;margin:6px 0}
 .strong td{font-weight:700;font-size:14px}
 .thanks{text-align:center;margin-top:10px}
 .rate{text-align:center;margin-top:10px}.rate .url{font-size:9px;word-break:break-all;direction:ltr}
+.einv{text-align:center;margin-top:10px}.einv .pending{font-weight:700;border:1px solid #000;padding:2px;margin-top:4px}
 @page{margin:4mm}
 </style></head><body>
 <h1>${escape(labels.title)}</h1>
@@ -134,6 +155,7 @@ ${stamp ? `<div class="stamp">${escape(stamp)}</div>` : ""}
 <table>${row(labels.subtotal, invoice.subtotal)}${row(labels.discount, invoice.discount_total)}${row(labels.service, invoice.service_charge)}${row(labels.tax, invoice.sales_tax)}${row(labels.total, invoice.grand_total, true)}${row(labels.tip, invoice.tip_total)}</table>
 ${payments ? `<hr><div>${escape(labels.payments)}</div><table>${payments}</table>` : ""}
 <div class="thanks">${escape(labels.thanks)}</div>
+${einvoiceBlock(einvoice)}
 ${ratingBlock(rating)}
 </body></html>`;
 }

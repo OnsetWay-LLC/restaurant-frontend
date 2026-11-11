@@ -8,6 +8,8 @@ import type { PaymentResult } from "../pos-types";
 
 import { toBrief, toPreview, type giftPaymentBody, type pointsPaymentBody } from "./loyalty-logic";
 
+import { toRewards, type redeemBody } from "./rewards-logic";
+
 /*
  * ==========================================
  * POS — LOYALTY & GIFT CARD REQUESTS (LOY §2, §3, §5, §6)
@@ -93,3 +95,21 @@ export interface IssuedCard {
 export const sellGiftCard = (body: Record<string, unknown>, key: string) => post<IssuedCard>("/gift-cards", body, key);
 
 export const reloadGiftCard = (cardId: string, body: Record<string, unknown>, key: string) => post<IssuedCard>(`/gift-cards/${cardId}/actions/reload`, body, key);
+
+/*
+ * §5.2: a barcode / camera read gives the same
+ * answer as the balance check.
+ */
+export const scanGiftCard = (code: string, pin?: string) => get<CardBalance>(`/gift-cards/scan/${encodeURIComponent(code)}`, pin ? { pin } : undefined);
+
+/*
+ * §3: what the customer can buy with their
+ * points in this branch (branch_id required).
+ */
+export const listCustomerRewards = async (customerId: string, branchId: string) => toRewards(await get<unknown>(`/customers/${customerId}/loyalty/rewards`, { branch_id: branchId }));
+
+/*
+ * §2 (K): spends the points; the answer
+ * carries the reward the POS then applies.
+ */
+export const redeemReward = (rewardId: string, body: ReturnType<typeof redeemBody>, key: string) => post<unknown>(`/loyalty/rewards/${rewardId}/actions/redeem`, body, key);

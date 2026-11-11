@@ -74,6 +74,7 @@ export const CONDITION_TYPES = [
   "customer_first_order",
   "payment_method",
   "coupon_code",
+  "loyalty_tier",
 ] as const;
 export type ConditionType = (typeof CONDITION_TYPES)[number];
 
@@ -103,7 +104,7 @@ export const GROUP_POLICIES = ["cheapest_matched", "most_expensive_matched"] as 
 export const TIER_BENEFITS = ["percentage_discount", "fixed_amount_discount", "free_delivery"] as const;
 export const TIER_BASIS = ["subtotal", "eligible_items_subtotal"] as const;
 
-export const CUSTOMER_SCOPE_TYPES = ["customer_segment", "is_first_order", "has_birthday_within_days", "lifetime_spend_gte", "specific_customer"] as const;
+export const CUSTOMER_SCOPE_TYPES = ["customer_segment", "is_first_order", "has_birthday_within_days", "lifetime_spend_gte", "specific_customer", "loyalty_tier"] as const;
 export type CustomerScopeType = (typeof CUSTOMER_SCOPE_TYPES)[number];
 
 export const LIMIT_TYPES = [
@@ -556,6 +557,7 @@ function conditionProblem(row: ConditionValues): string | null {
     case "day_of_week":
     case "customer_segment":
     case "payment_method":
+    case "loyalty_tier":
       return row.ids.length ? null : "errors.pickOne";
     case "time_range":
       return TIME.test(row.from) && TIME.test(row.to) ? null : "errors.time";
@@ -693,7 +695,7 @@ export function stepProblems(step: WizardStep, values: WizardValues): Problems {
     if (!values.all_branches && !values.branch_ids.length) out.branch_ids = "errors.pickOne";
 
     values.customer_scopes.forEach((row) => {
-      if (row.condition_type === "customer_segment" || row.condition_type === "specific_customer") {
+      if (row.condition_type === "customer_segment" || row.condition_type === "specific_customer" || row.condition_type === "loyalty_tier") {
         if (!row.ids.length) out[`customer.${row.key}`] = "errors.pickOne";
       } else if (row.condition_type === "has_birthday_within_days") {
         if (!wholeIn(row.value, 0, 366)) out[`customer.${row.key}`] = "errors.whole";
@@ -821,6 +823,7 @@ export function conditionLeaf(row: ConditionValues): Record<string, unknown> {
     case "order_type":
     case "customer_segment":
     case "payment_method":
+    case "loyalty_tier":
       return { type: row.type, operator: "in", value: row.ids };
     case "time_range":
     case "date_range":
@@ -1739,4 +1742,19 @@ export function promoName(row: { name_ar?: string | null; name_en?: string | nul
   if (language.startsWith("ar")) return row.name_ar || row.promotion_name || row.name || row.name_en || fallback;
 
   return row.name_en || row.name_ar || row.promotion_name || row.name || fallback;
+}
+
+/*
+ * PRM §2: `loyalty_tier` (a condition or a
+ * customer rule) takes tier ids — picked from
+ * GET /loyalty/tiers (CRM tiers). Rows without
+ * an id or a name are left out; inactive tiers
+ * go last.
+ */
+export function tierOptions(tiers: readonly { id?: string | null; tier_id?: string | null; name?: string | null; tier_name?: string | null; priority?: number | null; is_active?: boolean }[]): { value: string; label: string }[] {
+  return tiers
+    .map((tier) => ({ value: tier.tier_id ?? tier.id ?? "", label: (tier.name ?? tier.tier_name ?? "").trim(), priority: tier.priority ?? 0, active: tier.is_active !== false }))
+    .filter((tier) => tier.value && tier.label)
+    .sort((a, b) => Number(b.active) - Number(a.active) || a.priority - b.priority || a.label.localeCompare(b.label))
+    .map(({ value, label }) => ({ value, label }));
 }
