@@ -1094,7 +1094,8 @@
       "errors": {
         "otp": "Ingrese el código de 6 dígitos."
       }
-    }
+    },
+    "noBranchCountry": "El país de tu sucursal no tiene ajustes de factura electrónica. Elige otra sucursal o define el país de la sucursal en Sucursales."
   },
   "saleEin": {
     "title": "Factura electrónica",
@@ -1116,5 +1117,865 @@
     "submit": "Enviar a facturación electrónica",
     "submitted": "Enviada a facturación electrónica.",
     "open": "Abrir la factura electrónica"
+  },
+  "einServer": {
+    "AE": {
+      "fields": {
+        "asp_api_key": {
+          "label": "Clave API del ASP",
+          "help": "La emite el proveedor de servicios Peppol acreditado."
+        },
+        "asp_api_secret": {
+          "label": "Secreto API del ASP",
+          "help": "Solo si el ASP usa clave + secreto u OAuth."
+        },
+        "asp_name": {
+          "label": "Nombre del ASP",
+          "help": "Nombre del proveedor de servicios acreditado."
+        },
+        "asp_base_url": {
+          "label": "URL base de la API del ASP",
+          "help": "URL raíz de la API del ASP (propia de cada ASP, sin especificación pública)."
+        },
+        "trn": {
+          "label": "Número de registro fiscal (TRN)",
+          "help": "15 dígitos."
+        },
+        "peppol_participant_id": {
+          "label": "ID de participante Peppol",
+          "help": "Esquema 0235 + TIN de 10 dígitos, p. ej. 0235:1234567890."
+        },
+        "legal_registration_id": {
+          "label": "Licencia comercial / número de registro legal",
+          "help": "Obligatorio en PINT-AE."
+        }
+      },
+      "prepare": {
+        "0": "Designar un proveedor de servicios acreditado (ASP) en EmaraTax (la designación la inicia el contribuyente, no el ASP)",
+        "1": "El TRN de 15 dígitos; el ID de participante Peppol es 0235 + los primeros 10 dígitos (TIN)"
+      },
+      "dates": {
+        "0": "Piloto desde el 1 jul 2026 [OFF]",
+        "1": "Obligatorio el 1 ene 2027 para ingresos de 50 M AED o más [OFF]",
+        "2": "Obligatorio el 1 jul 2027 para ingresos inferiores a 50 M AED [OFF]",
+        "3": "Obligatorio el 1 oct 2027 para entidades gubernamentales [OFF]",
+        "4": "Norma de acreditación de ASP: MD 64/2025 [OFF] frente a MD 168/2026 [CONFLICT]"
+      },
+      "notes": {
+        "0": "No existe una API directa entre el contribuyente y la FTA: las facturas van a un ASP, que las envía por Peppol y comunica los datos fiscales a la FTA. [OFF]",
+        "1": "Los recibos B2C y de consumidor quedan fuera del alcance; para un restaurante solo cuentan las ventas B2B / B2G facturadas. [OFF]",
+        "2": "Formato PINT-AE (UBL 2.1), sin QR y sin firma especificada. No se consultaron el diccionario de datos de PINT-AE ni las API de los ASP."
+      }
+    },
+    "CN": {
+      "fields": {
+        "provider_app_key": {
+          "label": "App key del proveedor",
+          "help": "La emite el proveedor de servicios de facturación."
+        },
+        "provider_app_secret": {
+          "label": "App secret del proveedor",
+          "help": "Lo emite el proveedor de servicios de facturación."
+        },
+        "provider_name": {
+          "label": "Nombre del proveedor Leqi",
+          "help": "Nombre del proveedor de facturación conectado a Leqi."
+        },
+        "provider_base_url": {
+          "label": "URL base de la API del proveedor",
+          "help": "URL raíz de la API del proveedor (privada, distinta en cada proveedor)."
+        },
+        "taxpayer_id": {
+          "label": "Código unificado de crédito social (ID de contribuyente)",
+          "help": "18 caracteres."
+        },
+        "default_tax_class_code": {
+          "label": "Código de clasificación fiscal predeterminado",
+          "help": "Código usado para los artículos que no tienen uno propio."
+        },
+        "invoice_type": {
+          "label": "Tipo de factura",
+          "help": "Ordinaria digital (pu piao) o especial de IVA (zhuan piao)."
+        }
+      },
+      "options": {
+        "invoice_type": {
+          "digital_ordinary": "Factura ordinaria digital",
+          "digital_special": "Factura especial de IVA digital"
+        }
+      },
+      "prepare": {
+        "0": "Una cuenta en la oficina tributaria con autenticación de nombre real",
+        "1": "Un contrato con un proveedor de servicios de facturación conectado a Leqi (o cualificación Leqi propia, con requisitos elevados)",
+        "2": "Códigos de clasificación fiscal para los artículos del menú"
+      },
+      "dates": {
+        "0": "Factura electrónica totalmente digitalizada en todo el país desde el 1 dic 2024 (Anuncio STA 2024 n.º 11) [OFF]",
+        "1": "El papel restante debe verificarse o anularse antes del 31 dic 2026 [SEC]",
+        "2": "Directriz de prueba de uso compartido de Leqi en Shanghái del 28 ene 2026 [OFF]"
+      },
+      "notes": {
+        "0": "La factura es un registro emitido por la plataforma tributaria (número de 20 dígitos); el restaurante no puede generarla ni firmarla por sí mismo.",
+        "1": "La API, la criptografía y los formatos de mensaje de Leqi no son públicos; solo se facilitan a participantes aprobados.",
+        "2": "Un restaurante debe emitir factura cuando se le solicite, normalmente mediante un QR de escanear para emitir en el recibo. [SEC]",
+        "3": "Solo compensa si hay un cliente restaurante en China."
+      }
+    },
+    "DE": {
+      "fields": {
+        "tse_api_key": {
+          "label": "Clave API de la TSE en la nube",
+          "help": "Solo si se usa un proveedor de TSE en la nube."
+        },
+        "tse_api_secret": {
+          "label": "Secreto API de la TSE en la nube",
+          "help": "Solo si se usa un proveedor de TSE en la nube."
+        },
+        "tse_serial": {
+          "label": "Número de serie de la TSE",
+          "help": "Número de serie / ID del certificado de la TSE."
+        },
+        "tse_type": {
+          "label": "Tipo de TSE",
+          "help": "TSE de hardware (USB/SD) o en la nube."
+        },
+        "cash_register_id": {
+          "label": "ID de la caja registradora (Kassen-ID)",
+          "help": "ID de la caja tal como se comunicó a la oficina tributaria."
+        },
+        "vat_id": {
+          "label": "NIF-IVA (USt-IdNr.)",
+          "help": "DE + 9 dígitos."
+        },
+        "leitweg_id": {
+          "label": "Leitweg-ID",
+          "help": "Solo para facturas a organismos públicos (B2G)."
+        },
+        "peppol_id": {
+          "label": "ID de participante Peppol",
+          "help": "Opcional, para entregas B2B por Peppol."
+        }
+      },
+      "options": {
+        "tse_type": {
+          "hardware": "Hardware (USB/SD)",
+          "cloud": "Nube"
+        }
+      },
+      "prepare": {
+        "0": "Un sistema técnico de seguridad certificado (TSE, certificado por la BSI) en la caja registradora o detrás de ella",
+        "1": "Registrar la caja registradora y la TSE ante la oficina tributaria (Meldepflicht)",
+        "2": "Para facturas electrónicas B2B: una dirección de correo electrónico o Peppol capaz de recibir XRechnung / ZUGFeRD"
+      },
+      "dates": {
+        "0": "Recepción de facturas electrónicas (EN 16931) obligatoria para todas las empresas desde el 1 ene 2025 [SEC]",
+        "1": "Emisión de facturas electrónicas obligatoria el 1 ene 2027 (facturación superior a 800.000 EUR) y el 1 ene 2028 (todas) [SEC]",
+        "2": "Tickets de caja con TSE (art. 146a AO) en vigor desde 2020 [SEC]"
+      },
+      "notes": {
+        "0": "Sin API estatal: modelo de auditoría posterior. Los sitios oficiales del gobierno no estaban accesibles durante la investigación, por lo que las fechas son [SEC].",
+        "1": "Los tickets B2C de restaurante requieren la firma de la TSE y la exportación DSFinV-K, no una factura electrónica. [SEC]",
+        "2": "Cuestión abierta: si las cuentas de restaurante de más de 250 EUR a empresas requieren XRechnung. [MEM]"
+      }
+    },
+    "EG": {
+      "fields": {
+        "client_id": {
+          "label": "ID de cliente ETA (ERP / sistema registrado en el perfil del contribuyente)",
+          "help": "Perfil del contribuyente en profile.eta.gov.eg -> registrar un sistema ERP -> ID y secreto de cliente. Con un intermediario, es el ID de cliente del intermediario."
+        },
+        "client_secret": {
+          "label": "Secreto de cliente ETA"
+        },
+        "pos_client_id": {
+          "label": "ID de cliente POS de e-Receipt (opcional, predeterminado = ID de cliente)"
+        },
+        "pos_client_secret": {
+          "label": "Secreto de cliente POS de e-Receipt (opcional, predeterminado = secreto de cliente)"
+        },
+        "pos_preshared_key": {
+          "label": "Clave precompartida POS de e-Receipt",
+          "help": "Se emite al registrar el dispositivo POS (número de serie) en el portal de la ETA. Necesaria para recibos B2C."
+        },
+        "signer_private_key_pem": {
+          "label": "Clave privada del eSeal (PEM, RSA): solo para signer_mode = pem",
+          "help": "Solo si el titular puede exportar la clave (certificado de software). Una clave en token USB / HSM no se puede exportar: usa signer_mode = external."
+        },
+        "signer_certificate_pem": {
+          "label": "Certificado del eSeal (PEM): solo para signer_mode = pem"
+        },
+        "signer_key_passphrase": {
+          "label": "Frase de contraseña de la clave privada cifrada (opcional)"
+        },
+        "signer_api_key": {
+          "label": "Token Bearer del servicio de firma externo (opcional)"
+        },
+        "document_mode": {
+          "label": "Qué emite el restaurante",
+          "help": "receipt = solo recibos electrónicos B2C (cadena del dispositivo POS); invoice = solo facturas electrónicas B2B; auto = factura electrónica cuando el comprador tiene número de registro (o la venta procede de SAL); en caso contrario, recibo electrónico."
+        },
+        "seller_rin": {
+          "label": "Número de registro del emisor (sustituye al número fiscal del perfil del restaurante)"
+        },
+        "seller_name": {
+          "label": "Nombre registrado del emisor (sustituye al perfil del restaurante)"
+        },
+        "activity_code": {
+          "label": "Código de actividad del contribuyente (taxpayerActivityCode)",
+          "help": "De la tabla de códigos de tipos de actividad de la ETA (la actividad de restauración registrada para el contribuyente)."
+        },
+        "branch_id": {
+          "label": "Código de sucursal registrado en la ETA"
+        },
+        "issuer_governate": {
+          "label": "Gobernación del emisor"
+        },
+        "issuer_region_city": {
+          "label": "Región / ciudad del emisor"
+        },
+        "issuer_street": {
+          "label": "Calle del emisor"
+        },
+        "issuer_building_number": {
+          "label": "Número de edificio del emisor"
+        },
+        "issuer_postal_code": {
+          "label": "Código postal del emisor"
+        },
+        "default_item_type": {
+          "label": "Tipo de código de artículo usado en cada línea"
+        },
+        "default_item_code": {
+          "label": "Código de artículo usado en cada línea (código EGS registrado por el contribuyente o código GS1)",
+          "help": "La ETA exige un código registrado por artículo. Hasta que el menú esté asignado a códigos, se envía un código genérico de restaurante en cada línea."
+        },
+        "standard_vat_rate": {
+          "label": "Tipo general de IVA (%)"
+        },
+        "zero_rated_subtype": {
+          "label": "Subtipo de IVA de las líneas a tipo cero"
+        },
+        "exempt_subtype": {
+          "label": "Subtipo de IVA de las líneas exentas"
+        },
+        "pos_serial": {
+          "label": "Número de serie del POS registrado en la ETA (recibos electrónicos)",
+          "help": "Una cadena de recibos por cada número de serie de POS. Un sistema central para varios locales debe registrar cada local como un POS."
+        },
+        "pos_os_version": {
+          "label": "Cabecera de versión del software POS (máx. 50)"
+        },
+        "pos_model_framework": {
+          "label": "Cabecera de modelo / framework del POS (máx. 10)"
+        },
+        "order_delivery_mode": {
+          "label": "Modalidad de entrega del pedido en el recibo del restaurante"
+        },
+        "sign_receipts": {
+          "label": "Firmar el lote de recibos (la ETA aún no valida las firmas de recibos)"
+        },
+        "person_buyer_threshold": {
+          "label": "DNI y nombre del comprador obligatorios a partir de este total (EGP)"
+        },
+        "on_behalf_of_rin": {
+          "label": "Modo intermediario: número de registro del contribuyente (cabecera onbehalfof)",
+          "help": "Solo si el ID de cliente pertenece a un intermediario autorizado por el contribuyente en el portal de la ETA."
+        },
+        "signer_mode": {
+          "label": "Cómo se firman los documentos (CAdES-BES con el eSeal)",
+          "help": "pem = clave PEM + certificado guardados aquí; external = enviar por POST el texto canónico a un agente de firma conectado al token USB / HSM (signer_url); none = solo recibos, sin firma."
+        },
+        "signer_url": {
+          "label": "URL del firmante externo (signer_mode = external)"
+        },
+        "signer_timeout_ms": {
+          "label": "Tiempo de espera del firmante externo (ms)"
+        },
+        "id_url": {
+          "label": "URL del servicio de identidad (predeterminada según el entorno)"
+        },
+        "api_url": {
+          "label": "URL de la API (predeterminada según el entorno)"
+        },
+        "receipt_api_url": {
+          "label": "URL de la API de e-Receipt (predeterminada = URL de la API)"
+        },
+        "portal_url": {
+          "label": "URL del portal usada en los enlaces QR (predeterminada según el entorno)"
+        },
+        "timeout_ms": {
+          "label": "Tiempo de espera de la solicitud (ms)"
+        },
+        "max_attempts": {
+          "label": "Reintentos automáticos antes de marcar el documento como fallido"
+        },
+        "service_charge_label": {
+          "label": "Descripción de la línea de cargo por servicio"
+        },
+        "mock": {
+          "label": "MODO DE PRUEBA: responde una ETA en memoria, no se envía nada"
+        },
+        "mock_reject": {
+          "label": "MODO DE PRUEBA: la respuesta predefinida es un rechazo"
+        }
+      },
+      "options": {
+        "document_mode": {
+          "auto": "Automático (factura o recibo electrónico)",
+          "receipt": "Solo recibos electrónicos (B2C)",
+          "invoice": "Solo facturas electrónicas (B2B)"
+        },
+        "order_delivery_mode": {
+          "FC": "Para comer aquí (FC)",
+          "TO": "Para llevar (TO)",
+          "TC": "Entrega a domicilio (TC)"
+        },
+        "signer_mode": {
+          "pem": "Clave PEM y certificado guardados aquí",
+          "external": "Servicio de firma externo (token USB / HSM)",
+          "none": "Sin firma (solo recibos)"
+        }
+      },
+      "prepare": {
+        "0": "Perfil de contribuyente en la ETA con el sistema ERP / POS registrado (ID y secreto de cliente)",
+        "1": "Un certificado eSeal en token USB o HSM, accesible mediante el servicio de firma (clave PEM o URL de firmante externo)",
+        "2": "Para recibos electrónicos: registro del POS en la ETA (número de serie del POS y clave precompartida)"
+      },
+      "dates": {
+        "0": "Factura electrónica obligatoria para contribuyentes registrados en el IVA según las fases de la ETA (resoluciones sucesivas de la ETA, p. ej. 281/2025, 361/2025) [OFF]",
+        "1": "No está verificado si los restaurantes figuran en la lista de recibos electrónicos [CONFLICT]"
+      },
+      "notes": {
+        "0": "Implementado. Documentos v1.0 y recibos v1.2, CAdES-BES mediante el SignerProvider; ver NOTES.md."
+      }
+    },
+    "ES": {
+      "fields": {
+        "certificate_pem": {
+          "label": "Certificado de cliente de la AEAT (PEM)",
+          "help": "Certificado usado para TLS mutuo con la AEAT."
+        },
+        "certificate_key_pem": {
+          "label": "Clave privada del certificado (PEM)",
+          "help": "Clave privada del certificado."
+        },
+        "certificate_passphrase": {
+          "label": "Frase de contraseña de la clave",
+          "help": "Solo si la clave está cifrada."
+        },
+        "nif": {
+          "label": "NIF del emisor",
+          "help": "Identificación fiscal del emisor de la factura."
+        },
+        "regime": {
+          "label": "Régimen de comunicación",
+          "help": "VERI*FACTU (AEAT), SII o TicketBAI (País Vasco)."
+        },
+        "system_name": {
+          "label": "Nombre del sistema informático",
+          "help": "Nombre del sistema de facturación tal como se declaró a la AEAT."
+        },
+        "installation_number": {
+          "label": "Número de instalación",
+          "help": "Número de esta instalación (NumeroInstalacion)."
+        },
+        "series_prefix": {
+          "label": "Prefijo de la serie de facturas",
+          "help": "Prefijo de la serie de facturas."
+        }
+      },
+      "options": {
+        "regime": {
+          "verifactu": "VERI*FACTU (AEAT)",
+          "sii": "SII",
+          "ticketbai": "TicketBAI (País Vasco)"
+        }
+      },
+      "prepare": {
+        "0": "Un certificado electrónico cualificado (propio, de representante o sello de empresa) válido ante la AEAT",
+        "1": "La declaración responsable del productor del software es obligación del productor, no del restaurante"
+      },
+      "dates": {
+        "0": "VERI*FACTU legalmente el 1 ene 2027 (contribuyentes del impuesto sobre sociedades) y el 1 jul 2027 (resto) [SEC]",
+        "1": "Una nota del Ministerio del 5 oct 2026 anuncia el aplazamiento a oct 2028, aún NO publicado en el BOE según las fuentes consultadas [CONFLICT]",
+        "2": "Factura electrónica B2B el 6 oct 2027 (facturación superior a 8 M EUR) y el 6 oct 2028 (resto) [SEC]"
+      },
+      "notes": {
+        "0": "Se consultó el PDF de descripción de los servicios web de la AEAT [OFF]; endpoints: prewww1.aeat.es (pruebas) y www1.agenciatributaria.gob.es (producción), SOAP, certificado de cliente.",
+        "1": "Se exigen una cadena de registros SHA-256 y un QR (ValidarQR); las URL de producción y los detalles del QR deben volver a comprobarse con las especificaciones de la AEAT.",
+        "2": "Delegar el uso del certificado en un SaaS (un certificado por cliente) es una cuestión de diseño abierta."
+      }
+    },
+    "FR": {
+      "fields": {
+        "pa_client_id": {
+          "label": "ID de cliente OAuth de la PA",
+          "help": "Lo emite la plataforma acreditada."
+        },
+        "pa_client_secret": {
+          "label": "Secreto de cliente OAuth de la PA",
+          "help": "Lo emite la plataforma acreditada."
+        },
+        "pa_api_key": {
+          "label": "Clave API de la PA",
+          "help": "Cuando la plataforma usa una clave API en lugar de OAuth."
+        },
+        "pa_name": {
+          "label": "Nombre de la PA / PDP",
+          "help": "Nombre de la plataforma acreditada."
+        },
+        "pa_id": {
+          "label": "ID de registro de la PA / PDP",
+          "help": "Número de registro de la plataforma en el directorio PPF."
+        },
+        "pa_base_url": {
+          "label": "URL base de la API de la PA",
+          "help": "URL raíz de la API de la plataforma (AFNOR XP Z12-013)."
+        },
+        "siren": {
+          "label": "SIREN",
+          "help": "9 dígitos."
+        },
+        "siret": {
+          "label": "SIRET",
+          "help": "14 dígitos de este establecimiento."
+        },
+        "vat_number": {
+          "label": "Número de IVA",
+          "help": "FR + 11 caracteres."
+        },
+        "format": {
+          "label": "Formato de factura",
+          "help": "Formato enviado a la plataforma."
+        }
+      },
+      "options": {
+        "format": {
+          "factur-x": "Factur-X",
+          "ubl": "UBL",
+          "cii": "CII"
+        }
+      },
+      "prepare": {
+        "0": "Un contrato con una plataforma acreditada (plateforme agreee, PA / PDP); el portal público (PPF) es solo el directorio",
+        "1": "Conformidad de la caja: certificado NF525 o atestación del editor para el software de caja registradora",
+        "2": "El SIREN / SIRET de cada establecimiento"
+      },
+      "dates": {
+        "0": "Recepción de facturas electrónicas: todas las empresas desde el 1 sep 2026 [SEC]",
+        "1": "Emisión: grandes y medianas empresas desde el 1 sep 2026; pymes y microempresas desde el 1 sep 2027 [SEC]",
+        "2": "El e-reporting de ventas B2C (flujos de datos 10.3 / 10.4) sigue el mismo calendario [SEC]",
+        "3": "Especificaciones externas v3.2 en la página de la DGFiP [OFF]"
+      },
+      "notes": {
+        "0": "Modelo descentralizado: el contribuyente nunca envía al Estado; lo hace una PA. [OFF]",
+        "1": "El modelo de datos de e-reporting para restaurantes y la versión AFNOR difieren según las fuentes. [CONFLICT]"
+      }
+    },
+    "IT": {
+      "fields": {
+        "sdi_client_certificate_pem": {
+          "label": "Certificado del canal SDI (PEM)",
+          "help": "Certificado para el canal SdICoop / SdIFtp."
+        },
+        "sdi_client_key_pem": {
+          "label": "Clave privada del canal SDI (PEM)",
+          "help": "Clave privada del certificado del canal."
+        },
+        "provider_api_key": {
+          "label": "Clave API del intermediario",
+          "help": "Cuando un intermediario acreditado envía las facturas."
+        },
+        "rt_password": {
+          "label": "Contraseña del dispositivo RT",
+          "help": "Credencial del Registratore Telematico, si está integrado."
+        },
+        "partita_iva": {
+          "label": "Partita IVA",
+          "help": "Número de IVA italiano (11 dígitos)."
+        },
+        "codice_fiscale": {
+          "label": "Codice fiscale",
+          "help": "Código fiscal del emisor."
+        },
+        "sdi_channel_code": {
+          "label": "Código de canal SDI (codice destinatario)",
+          "help": "Código de siete caracteres del canal registrado en el SDI."
+        },
+        "channel": {
+          "label": "Canal",
+          "help": "Cómo llegan las facturas al SDI."
+        },
+        "regime_fiscale": {
+          "label": "Regime fiscale",
+          "help": "RF01 para el régimen ordinario."
+        },
+        "rt_serial": {
+          "label": "Número de serie del RT",
+          "help": "Número de serie del Registratore Telematico."
+        },
+        "provider_name": {
+          "label": "Nombre del intermediario",
+          "help": "Intermediario acreditado, si se usa."
+        },
+        "provider_base_url": {
+          "label": "URL base de la API del intermediario",
+          "help": "URL raíz de la API del intermediario."
+        }
+      },
+      "options": {
+        "channel": {
+          "sdicoop": "SdICoop (servicio web)",
+          "sdiftp": "SdIFtp (transferencia de archivos)",
+          "pec": "PEC (correo electrónico certificado)",
+          "intermediary": "Intermediario acreditado"
+        }
+      },
+      "prepare": {
+        "0": "Una acreditación SDI propia (plazo largo) o un contrato con un intermediario acreditado",
+        "1": "Una impresora fiscal certificada / Registratore Telematico (RT) para los corrispettivi diarios (recibos del restaurante)",
+        "2": "El código de destinatario SDI (codice destinatario) o una dirección PEC para recibir facturas"
+      },
+      "dates": {
+        "0": "Facturación electrónica B2B y B2C a través del SDI obligatoria desde el 1 ene 2019 [SEC]",
+        "1": "FatturaPA FPR12, especificaciones técnicas 1.9 / 1.9.1 [SEC] (Allegato A v1.9 consultado en un sitio espejo)",
+        "2": "Corrispettivi: transmisión telemática diaria mediante RT [SEC]"
+      },
+      "notes": {
+        "0": "En B2C, un restaurante normalmente emite un documento commerciale mediante el RT, y una factura FatturaPA solo si se solicita.",
+        "1": "Las páginas HTML oficiales de la Agenzia Entrate no estaban accesibles durante la investigación; no se consultó el contenido de las especificaciones 1.9.1."
+      }
+    },
+    "JO": {
+      "fields": {
+        "client_id": {
+          "label": "ID de cliente",
+          "help": "De la pantalla de vinculación de dispositivos del sistema nacional de facturación (JoFotara)."
+        },
+        "secret_key": {
+          "label": "Clave secreta",
+          "help": "Se genera junto con el ID de cliente."
+        },
+        "taxpayer_type": {
+          "label": "Tipo de contribuyente",
+          "help": "income = no registrado en el impuesto sobre ventas; general_sales; special_sales."
+        },
+        "invoice_scope": {
+          "label": "Ámbito de la factura"
+        },
+        "activity_number": {
+          "label": "Número secuencial de la fuente de ingresos (actividad)"
+        },
+        "seller_tax_number": {
+          "label": "Número fiscal del vendedor (sustituye al perfil del restaurante)"
+        },
+        "seller_name": {
+          "label": "Nombre registrado del vendedor (sustituye al perfil del restaurante)"
+        },
+        "base_url": {
+          "label": "URL del endpoint (predeterminada según el entorno)"
+        },
+        "timeout_ms": {
+          "label": "Tiempo de espera de la solicitud (ms)"
+        },
+        "buyer_required_threshold": {
+          "label": "Nombre del comprador obligatorio por encima de este importe en efectivo"
+        },
+        "max_attempts": {
+          "label": "Reintentos automáticos antes de marcar el documento como fallido"
+        },
+        "mock": {
+          "label": "MODO DE PRUEBA: responde con una aceptación predefinida, no se envía nada"
+        },
+        "mock_reject": {
+          "label": "MODO DE PRUEBA: la respuesta predefinida es un rechazo"
+        }
+      },
+      "options": {
+        "taxpayer_type": {
+          "income": "Solo impuesto sobre la renta (no registrado en el impuesto sobre ventas)",
+          "general_sales": "Impuesto general sobre ventas",
+          "special_sales": "Impuesto especial sobre ventas"
+        },
+        "invoice_scope": {
+          "local": "Local",
+          "export": "Exportación",
+          "development": "Zona de desarrollo"
+        }
+      },
+      "prepare": {
+        "0": "Cuenta en el portal JoFotara con ID de cliente y clave secreta (generados en el portal)",
+        "1": "Número de actividad del Departamento del Impuesto sobre la Renta y Ventas"
+      },
+      "dates": {
+        "0": "Sistema nacional de facturación electrónica JoFotara, por fases según la categoría de contribuyente [MEM]"
+      },
+      "notes": {
+        "0": "Implementado. Modelo de validación previa (clearance), UBL 2.1 XML, QR devuelto por la autoridad."
+      }
+    },
+    "PT": {
+      "fields": {
+        "at_subuser": {
+          "label": "Subusuario de la AT",
+          "help": "Formato NIF/número, creado en el portal de la AT."
+        },
+        "at_password": {
+          "label": "Contraseña del subusuario de la AT",
+          "help": "Contraseña del subusuario de la AT."
+        },
+        "at_certificate_pem": {
+          "label": "Certificado de clave pública de la AT (PEM)",
+          "help": "Certificado usado para el cifrado WS-Security de la llamada a la AT."
+        },
+        "nif": {
+          "label": "NIF del emisor",
+          "help": "Identificación fiscal portuguesa."
+        },
+        "atcud_series": {
+          "label": "Código de serie ATCUD",
+          "help": "Código de validación de la serie devuelto por la AT para la serie de documentos."
+        },
+        "series_id": {
+          "label": "Identificador de serie",
+          "help": "Nombre de la serie, p. ej. FS2026A."
+        },
+        "certificate_number": {
+          "label": "Número de certificación del software",
+          "help": "Número de certificación del software otorgado por la AT."
+        },
+        "transmission": {
+          "label": "Transmisión",
+          "help": "Archivo SAF-T mensual o servicio web en tiempo real."
+        }
+      },
+      "options": {
+        "transmission": {
+          "saft_monthly": "Archivo SAF-T mensual",
+          "realtime_ws": "Servicio web en tiempo real"
+        }
+      },
+      "prepare": {
+        "0": "Software de facturación certificado por la AT (Autoridade Tributaria) o un proveedor certificado",
+        "1": "Serie de documentos registrada en la AT, que devuelve el código de validación usado en el ATCUD",
+        "2": "Subusuario de servicio web de la AT (WFA/WSE) con permiso de facturación, cuando los documentos se envían en tiempo real"
+      },
+      "dates": {
+        "0": "ATCUD + QR en todos los documentos fiscales desde el 1 ene 2023 [SEC]",
+        "1": "La Portaria 195/2020 define el contenido del QR [OFF]",
+        "2": "Factura electrónica B2G CIUS-PT para todos los proveedores en 2026 [SEC]",
+        "3": "No verificada la exigencia de firma electrónica cualificada para 2027 [MEM]"
+      },
+      "notes": {
+        "0": "La certificación del software por la AT es obligatoria y lleva tiempo (unos 30 días tras tener el producto terminado [SEC]); un proveedor certificado puede salir más barato que certificarnos nosotros.",
+        "1": "Los endpoints del servicio web de la AT, la autenticación y la cadena de hash RSA proceden de memoria [MEM]."
+      }
+    },
+    "SA": {
+      "fields": {
+        "private_key": {
+          "label": "Clave privada del dispositivo (PEM): la escribe la acción generate-csr",
+          "help": "Clave privada EC de esta unidad de solución. Nunca sale del servidor; perderla implica repetir el alta."
+        },
+        "csid_certificate": {
+          "label": "CSID de cumplimiento (binarySecurityToken): lo escribe compliance-csid"
+        },
+        "csid_secret": {
+          "label": "Secreto del CSID de cumplimiento: lo escribe compliance-csid"
+        },
+        "csid_request_id": {
+          "label": "ID de solicitud de cumplimiento: lo escribe compliance-csid"
+        },
+        "production_certificate": {
+          "label": "CSID de producción (binarySecurityToken): lo escribe production-csid"
+        },
+        "production_secret": {
+          "label": "Secreto del CSID de producción: lo escribe production-csid"
+        },
+        "production_request_id": {
+          "label": "ID de solicitud del CSID de producción: lo escribe production-csid"
+        },
+        "seller_vat_number": {
+          "label": "Número de IVA del vendedor, 15 dígitos que empiezan y terminan en 3 (predeterminado: número fiscal del perfil del restaurante)"
+        },
+        "seller_name": {
+          "label": "Nombre registrado del vendedor (predeterminado: razón social del perfil del restaurante)"
+        },
+        "seller_crn": {
+          "label": "Número de registro mercantil (CRN)"
+        },
+        "seller_street": {
+          "label": "Calle del vendedor"
+        },
+        "seller_building_number": {
+          "label": "Número de edificio del vendedor (4 dígitos)"
+        },
+        "seller_district": {
+          "label": "Distrito del vendedor"
+        },
+        "seller_city": {
+          "label": "Ciudad del vendedor"
+        },
+        "seller_postal_code": {
+          "label": "Código postal del vendedor (5 dígitos)"
+        },
+        "zatca_stage": {
+          "label": "Entorno de ZATCA (predeterminado: developer-portal para sandbox, core para producción)"
+        },
+        "invoice_mode": {
+          "label": "auto = B2B (comprador con número de IVA) es una factura estándar que se valida; todo lo demás, simplificada"
+        },
+        "invoice_type_mask": {
+          "label": "Tipos de factura de esta unidad para el CSR / las comprobaciones de cumplimiento (1100 ambos, 1000 estándar, 0100 simplificada)"
+        },
+        "branch_name": {
+          "label": "Nombre de la sucursal (unidad organizativa del CSR)"
+        },
+        "industry": {
+          "label": "Sector / categoría de negocio para el CSR",
+          "help": "Por ejemplo, Restaurantes"
+        },
+        "egs_solution_name": {
+          "label": "Nombre de la solución en el número de serie EGS (1-...)"
+        },
+        "egs_model": {
+          "label": "Modelo en el número de serie EGS (2-...)"
+        },
+        "key_curve": {
+          "label": "Curva de la clave del dispositivo (secp256k1 es la que usa el SDK de ZATCA; prime256v1 = P-256)"
+        },
+        "csr_template_name": {
+          "label": "Nombre de plantilla de certificado personalizado para el CSR"
+        },
+        "zero_rated_reason_code": {
+          "label": "Código de motivo VATEX-SA para líneas a tipo cero"
+        },
+        "exempt_reason_code": {
+          "label": "Código de motivo VATEX-SA para líneas exentas"
+        },
+        "accept_language": {
+          "label": "Idioma de los mensajes de ZATCA"
+        },
+        "utc_offset_minutes": {
+          "label": "Minutos al este de UTC para IssueDate / IssueTime (Arabia Saudí = 180)"
+        },
+        "use_utc_timestamps": {
+          "label": "Escribir IssueDate / IssueTime / marca de tiempo del QR en UTC con Z final"
+        },
+        "base_url": {
+          "label": "URL base personalizada (predeterminada https://gw-fatoora.zatca.gov.sa/e-invoicing/<environment>)"
+        },
+        "timeout_ms": {
+          "label": "Tiempo de espera de la solicitud (ms)"
+        },
+        "max_attempts": {
+          "label": "Reintentos automáticos tras el plazo de comunicación de 24 horas antes de marcar el documento como fallido"
+        },
+        "mock": {
+          "label": "MODO DE PRUEBA: responde como ZATCA con una respuesta predefinida, no se envía nada"
+        },
+        "mock_result": {
+          "label": "MODO DE PRUEBA: la respuesta predefinida (aceptada, con advertencias o rechazada)"
+        }
+      },
+      "options": {
+        "zatca_stage": {
+          "developer-portal": "Portal para desarrolladores",
+          "simulation": "Simulación",
+          "core": "Core (producción)"
+        },
+        "invoice_mode": {
+          "auto": "Automático (estándar para B2B, simplificada en los demás casos)",
+          "simplified_only": "Solo facturas simplificadas"
+        },
+        "invoice_type_mask": {
+          "1100": "Ambos (1100)",
+          "1000": "Solo estándar (1000)",
+          "0100": "Solo simplificada (0100)"
+        },
+        "accept_language": {
+          "en": "Inglés",
+          "ar": "Árabe"
+        },
+        "mock_result": {
+          "accepted": "Aceptada",
+          "warning": "Aceptada con advertencias",
+          "rejected": "Rechazada"
+        }
+      },
+      "prepare": {
+        "0": "OTP del portal Fatoora por dispositivo (unidad EGS), luego pruebas de cumplimiento y un CSID de producción",
+        "1": "Número de registro de IVA y registro mercantil"
+      },
+      "dates": {
+        "0": "Fase 1 (generación) desde el 4 dic 2021 [OFF]",
+        "1": "Fase 2 (integración) por oleadas; oleada 24 el 30 jun 2026, oleada 25 el 1 feb 2027 [SEC]"
+      },
+      "notes": {
+        "0": "Implementado. Validación previa (B2B) y comunicación (B2C), firma XAdES-B-B, cadena ICV/PIH, QR TLV."
+      }
+    },
+    "TR": {
+      "fields": {
+        "integrator_username": {
+          "label": "Usuario del integrador",
+          "help": "Cuenta en el integrador privado."
+        },
+        "integrator_password": {
+          "label": "Contraseña del integrador",
+          "help": "Contraseña de la cuenta del integrador."
+        },
+        "integrator_api_key": {
+          "label": "Clave API del integrador",
+          "help": "Cuando el integrador usa una clave."
+        },
+        "integrator_name": {
+          "label": "Nombre del integrador",
+          "help": "Nombre del integrador privado."
+        },
+        "integrator_base_url": {
+          "label": "URL base de la API del integrador",
+          "help": "URL raíz de la API del integrador (propietaria, distinta en cada integrador)."
+        },
+        "vkn": {
+          "label": "Número fiscal (VKN)",
+          "help": "10 dígitos; el TCKN tiene 11."
+        },
+        "invoice_prefix": {
+          "label": "Prefijo de la serie de facturas",
+          "help": "Tres letras de la serie e-Fatura / e-Arsiv."
+        },
+        "document_type": {
+          "label": "Tipo de documento",
+          "help": "e-Fatura para usuarios registrados; e-Arsiv en los demás casos."
+        },
+        "okc_serial": {
+          "label": "Número de serie del dispositivo OKC",
+          "help": "Número de serie de la caja registradora YN OKC."
+        }
+      },
+      "options": {
+        "document_type": {
+          "e-arsiv": "e-Arsiv",
+          "e-fatura": "e-Fatura",
+          "auto": "Automático"
+        }
+      },
+      "prepare": {
+        "0": "Un Mali Muhur (sello cualificado) de Kamu SM, o que el integrador firme por su parte",
+        "1": "Un contrato con un integrador privado (ozel entegrator) aprobado por la GIB",
+        "2": "Para recibos fiscales: una caja registradora de nueva generación homologada (YN OKC) con la integración del fabricante"
+      },
+      "dates": {
+        "0": "e-Arsiv para todas las facturas desde el 1 ene 2027 [SEC]",
+        "1": "Paquete de listas de códigos UBL-TR actualizado, en vigor desde el 14 sep 2026 [SEC]",
+        "2": "e-Fatura para contribuyentes por encima del umbral de facturación (3 M TRY) o de sectores incluidos en la lista [SEC]"
+      },
+      "notes": {
+        "0": "Es el país con la evidencia más débil: gib.gov.tr no estaba accesible, por lo que todo aquí es [SEC].",
+        "1": "UBL-TR 1.2.1 en un ZIP SBDH, firma XAdES-BES; no existe una API estándar de integradores.",
+        "2": "El recibo fiscal OKC requiere hardware homologado y una integración GMP-3 específica del fabricante, un proyecto aparte."
+      }
+    }
   }
 }

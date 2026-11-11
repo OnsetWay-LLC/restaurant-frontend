@@ -1094,7 +1094,8 @@
       "errors": {
         "otp": "6 haneli kodu girin."
       }
-    }
+    },
+    "noBranchCountry": "Şubenizin ülkesi için e-fatura ayarı yok. Başka bir şube seçin veya şubenin ülkesini Şubeler'den ayarlayın."
   },
   "saleEin": {
     "title": "E-fatura",
@@ -1116,5 +1117,865 @@
     "submit": "E-faturaya gönder",
     "submitted": "E-faturaya gönderildi.",
     "open": "E-faturayı aç"
+  },
+  "einServer": {
+    "AE": {
+      "fields": {
+        "asp_api_key": {
+          "label": "ASP API anahtarı",
+          "help": "Akredite Peppol hizmet sağlayıcısı tarafından verilir."
+        },
+        "asp_api_secret": {
+          "label": "ASP API gizli anahtarı",
+          "help": "Yalnızca ASP anahtar + gizli anahtar veya OAuth kullanıyorsa gereklidir."
+        },
+        "asp_name": {
+          "label": "ASP adı",
+          "help": "Akredite hizmet sağlayıcısının adı."
+        },
+        "asp_base_url": {
+          "label": "ASP API temel URL'si",
+          "help": "ASP API'sinin kök URL'si (ASP'ye özgüdür, herkese açık bir spesifikasyonu yoktur)."
+        },
+        "trn": {
+          "label": "Vergi kayıt numarası (TRN)",
+          "help": "15 haneli."
+        },
+        "peppol_participant_id": {
+          "label": "Peppol katılımcı kimliği",
+          "help": "0235 şeması + 10 haneli TIN, örn. 0235:1234567890."
+        },
+        "legal_registration_id": {
+          "label": "Ticaret lisansı / yasal sicil numarası",
+          "help": "PINT-AE'de zorunludur."
+        }
+      },
+      "prepare": {
+        "0": "EmaraTax üzerinden akredite bir hizmet sağlayıcı (ASP) atayın (atamayı ASP değil, mükellef başlatır)",
+        "1": "15 haneli TRN; Peppol katılımcı kimliği 0235 + ilk 10 hanedir (TIN)"
+      },
+      "dates": {
+        "0": "1 Tem 2026'dan itibaren pilot uygulama [OFF]",
+        "1": "Cirosu 50 milyon AED ve üzeri olanlar için 1 Oca 2027'den itibaren zorunlu [OFF]",
+        "2": "Cirosu 50 milyon AED altında olanlar için 1 Tem 2027'den itibaren zorunlu [OFF]",
+        "3": "Kamu kurumları için 1 Eki 2027'den itibaren zorunlu [OFF]",
+        "4": "ASP akreditasyon kuralı: MD 64/2025 [OFF] ile MD 168/2026 karşılaştırması [CONFLICT]"
+      },
+      "notes": {
+        "0": "Mükelleften FTA'ya doğrudan bir API yoktur: faturalar bir ASP'ye gider; ASP bunları Peppol üzerinden iletir ve vergi verilerini FTA'ya bildirir. [OFF]",
+        "1": "B2C ve tüketici fişleri kapsam dışıdır; bir restoran için yalnızca faturalı B2B / B2G satışlar önemlidir. [OFF]",
+        "2": "Format PINT-AE (UBL 2.1); QR yok, imza belirtilmemiş. PINT-AE veri sözlüğü ve ASP API'leri incelenmedi."
+      }
+    },
+    "CN": {
+      "fields": {
+        "provider_app_key": {
+          "label": "Sağlayıcı uygulama anahtarı",
+          "help": "Fatura hizmet sağlayıcısı tarafından verilir."
+        },
+        "provider_app_secret": {
+          "label": "Sağlayıcı uygulama gizli anahtarı",
+          "help": "Fatura hizmet sağlayıcısı tarafından verilir."
+        },
+        "provider_name": {
+          "label": "Leqi sağlayıcı adı",
+          "help": "Leqi'ye bağlı fatura sağlayıcısının adı."
+        },
+        "provider_base_url": {
+          "label": "Sağlayıcı API temel URL'si",
+          "help": "Sağlayıcı API'sinin kök URL'si (özeldir, sağlayıcıya göre değişir)."
+        },
+        "taxpayer_id": {
+          "label": "Birleşik sosyal kredi kodu (mükellef kimliği)",
+          "help": "18 karakter."
+        },
+        "default_tax_class_code": {
+          "label": "Varsayılan vergi sınıflandırma kodu",
+          "help": "Kendi kodu olmayan ürünler için kullanılan kod."
+        },
+        "invoice_type": {
+          "label": "Fatura türü",
+          "help": "Dijital normal (pu piao) veya özel KDV (zhuan piao)."
+        }
+      },
+      "options": {
+        "invoice_type": {
+          "digital_ordinary": "Dijital normal fatura",
+          "digital_special": "Dijital özel KDV faturası"
+        }
+      },
+      "prepare": {
+        "0": "Gerçek kimlik doğrulaması yapılmış bir vergi dairesi hesabı",
+        "1": "Leqi'ye bağlı bir fatura hizmet sağlayıcısıyla sözleşme (veya yüksek eşikleri olan kendi Leqi yeterliliğiniz)",
+        "2": "Menü ürünleri için vergi sınıflandırma kodları"
+      },
+      "dates": {
+        "0": "1 Ara 2024'ten itibaren ülke genelinde tamamen dijital e-fatura (STA 2024 tarihli 11 sayılı Duyuru) [OFF]",
+        "1": "Kalan kâğıt fatura stoğunun 31 Ara 2026'ya kadar doğrulanması veya iptal edilmesi gerekir [SEC]",
+        "2": "28 Oca 2026 tarihli Şanghay Leqi ortak kullanım deneme kılavuzu [OFF]"
+      },
+      "notes": {
+        "0": "Fatura, vergi platformu tarafından düzenlenen bir kayıttır (20 haneli numara); restoran faturayı kendisi oluşturamaz veya imzalayamaz.",
+        "1": "Leqi API'si, şifreleme ve mesaj formatları herkese açık değildir; yalnızca onaylı katılımcılara verilir.",
+        "2": "Restoran talep üzerine fatura düzenlemek zorundadır; bu genellikle fişteki tarayarak-düzenle QR'ı ile yapılır. [SEC]",
+        "3": "Yalnızca Çin'de faaliyet gösteren bir restoran müşterisi varsa değerlidir."
+      }
+    },
+    "DE": {
+      "fields": {
+        "tse_api_key": {
+          "label": "Bulut TSE API anahtarı",
+          "help": "Yalnızca bulut TSE sağlayıcısı kullanılıyorsa."
+        },
+        "tse_api_secret": {
+          "label": "Bulut TSE API gizli anahtarı",
+          "help": "Yalnızca bulut TSE sağlayıcısı kullanılıyorsa."
+        },
+        "tse_serial": {
+          "label": "TSE seri numarası",
+          "help": "TSE'nin seri numarası / sertifika kimliği."
+        },
+        "tse_type": {
+          "label": "TSE türü",
+          "help": "Donanım (USB/SD) veya bulut TSE."
+        },
+        "cash_register_id": {
+          "label": "Yazar kasa kimliği (Kassen-ID)",
+          "help": "Vergi dairesine bildirilen kasa kimliği."
+        },
+        "vat_id": {
+          "label": "KDV kimliği (USt-IdNr.)",
+          "help": "DE + 9 hane."
+        },
+        "leitweg_id": {
+          "label": "Leitweg-ID",
+          "help": "Yalnızca kamu kurumlarına kesilen faturalar için (B2G)."
+        },
+        "peppol_id": {
+          "label": "Peppol katılımcı kimliği",
+          "help": "İsteğe bağlı, Peppol üzerinden B2B teslimat için."
+        }
+      },
+      "options": {
+        "tse_type": {
+          "hardware": "Donanım (USB/SD)",
+          "cloud": "Bulut"
+        }
+      },
+      "prepare": {
+        "0": "Yazar kasada veya kasanın arkasında sertifikalı bir teknik güvenlik sistemi (TSE, BSI sertifikalı)",
+        "1": "Yazar kasayı ve TSE'yi vergi dairesine kaydettirin (Meldepflicht)",
+        "2": "B2B e-faturalar için: XRechnung / ZUGFeRD alabilen bir e-posta veya Peppol adresi"
+      },
+      "dates": {
+        "0": "1 Oca 2025'ten bu yana tüm işletmeler için e-fatura (EN 16931) alma zorunlu [SEC]",
+        "1": "E-fatura düzenleme 1 Oca 2027'den itibaren (cirosu 800 bin EUR üzeri) ve 1 Oca 2028'den itibaren (tümü) zorunlu [SEC]",
+        "2": "TSE'li kasa fişleri (AO md. 146a) 2020'den bu yana yürürlükte [SEC]"
+      },
+      "notes": {
+        "0": "Devlet API'si yoktur: sonradan denetim modeli. Araştırma sırasında resmi devlet sitelerine erişilemediği için tarihler [SEC].",
+        "1": "Restoran B2C fişleri e-fatura değil, TSE imzası ve DSFinV-K dışa aktarımı gerektirir. [SEC]",
+        "2": "Açık soru: işletmelere kesilen 250 EUR üzeri restoran hesaplarının XRechnung gerektirip gerektirmediği. [MEM]"
+      }
+    },
+    "EG": {
+      "fields": {
+        "client_id": {
+          "label": "ETA istemci kimliği (mükellef profilinde kayıtlı ERP / sistem)",
+          "help": "profile.eta.gov.eg üzerindeki mükellef profili -> ERP sistemi kaydet -> istemci kimliği ve gizli anahtar. Aracı kullanılıyorsa bu, aracının istemci kimliğidir."
+        },
+        "client_secret": {
+          "label": "ETA istemci gizli anahtarı"
+        },
+        "pos_client_id": {
+          "label": "e-Fiş POS istemci kimliği (isteğe bağlı, varsayılan = istemci kimliği)"
+        },
+        "pos_client_secret": {
+          "label": "e-Fiş POS istemci gizli anahtarı (isteğe bağlı, varsayılan = istemci gizli anahtarı)"
+        },
+        "pos_preshared_key": {
+          "label": "e-Fiş POS ön paylaşımlı anahtarı",
+          "help": "POS cihazı (seri numarası) ETA portalına kaydedildiğinde verilir. B2C fişleri için gereklidir."
+        },
+        "signer_private_key_pem": {
+          "label": "e-Mühür özel anahtarı (PEM, RSA) - yalnızca signer_mode = pem için",
+          "help": "Yalnızca sahibi anahtarı dışa aktarabiliyorsa (yazılım sertifikası). USB token / HSM anahtarı dışa aktarılamaz: signer_mode = external kullanın."
+        },
+        "signer_certificate_pem": {
+          "label": "e-Mühür sertifikası (PEM) - yalnızca signer_mode = pem için"
+        },
+        "signer_key_passphrase": {
+          "label": "Şifrelenmiş özel anahtarın parolası (isteğe bağlı)"
+        },
+        "signer_api_key": {
+          "label": "Harici imzalama servisi için Bearer token (isteğe bağlı)"
+        },
+        "document_mode": {
+          "label": "Restoranın düzenlediği belge",
+          "help": "receipt = yalnızca B2C e-fişler (POS cihaz zinciri); invoice = yalnızca B2B e-faturalar; auto = alıcının sicil numarası varsa (veya satış SAL'dan geliyorsa) e-fatura, aksi halde e-fiş."
+        },
+        "seller_rin": {
+          "label": "Düzenleyen sicil numarası (restoran profilindeki vergi numarasını geçersiz kılar)"
+        },
+        "seller_name": {
+          "label": "Düzenleyenin kayıtlı unvanı (restoran profilini geçersiz kılar)"
+        },
+        "activity_code": {
+          "label": "Mükellef faaliyet kodu (taxpayerActivityCode)",
+          "help": "ETA faaliyet türleri kod tablosundan (mükellef adına kayıtlı restoran faaliyeti)."
+        },
+        "branch_id": {
+          "label": "ETA'ya kayıtlı şube kodu"
+        },
+        "issuer_governate": {
+          "label": "Düzenleyen vilayeti"
+        },
+        "issuer_region_city": {
+          "label": "Düzenleyen bölge / şehir"
+        },
+        "issuer_street": {
+          "label": "Düzenleyen sokak"
+        },
+        "issuer_building_number": {
+          "label": "Düzenleyen bina numarası"
+        },
+        "issuer_postal_code": {
+          "label": "Düzenleyen posta kodu"
+        },
+        "default_item_type": {
+          "label": "Her satırda kullanılan ürün kodu türü"
+        },
+        "default_item_code": {
+          "label": "Her satırda kullanılan ürün kodu (mükellefin kaydettiği EGS kodu veya bir GS1 kodu)",
+          "help": "ETA her ürün için kayıtlı bir kod ister. Menü kodlarla eşleştirilene kadar her satırda tek bir genel restoran kodu gönderilir."
+        },
+        "standard_vat_rate": {
+          "label": "Standart KDV oranı (%)"
+        },
+        "zero_rated_subtype": {
+          "label": "Sıfır oranlı satırların KDV alt türü"
+        },
+        "exempt_subtype": {
+          "label": "İstisna satırların KDV alt türü"
+        },
+        "pos_serial": {
+          "label": "ETA'ya kayıtlı POS seri numarası (e-fişler)",
+          "help": "Her POS seri numarası için bir fiş zinciri. Birden fazla satış noktası için merkezi bir sistem, her satış noktasını ayrı bir POS olarak kaydetmelidir."
+        },
+        "pos_os_version": {
+          "label": "POS yazılım sürümü başlığı (en fazla 50)"
+        },
+        "pos_model_framework": {
+          "label": "POS model / çerçeve başlığı (en fazla 10)"
+        },
+        "order_delivery_mode": {
+          "label": "Restoran fişinin sipariş teslim şekli"
+        },
+        "sign_receipts": {
+          "label": "Fiş grubunu imzala (ETA henüz fiş imzalarını doğrulamıyor)"
+        },
+        "person_buyer_threshold": {
+          "label": "Bu tutardan itibaren alıcının kimlik numarası + adı zorunlu (EGP)"
+        },
+        "on_behalf_of_rin": {
+          "label": "Aracı modu: mükellefin sicil numarası (onbehalfof başlığı)",
+          "help": "Yalnızca istemci kimliği, mükellefin ETA portalında yetkilendirdiği bir aracıya aitse."
+        },
+        "signer_mode": {
+          "label": "Belgelerin imzalanma şekli (e-Mühür ile CAdES-BES)",
+          "help": "pem = PEM anahtar + sertifika burada saklanır; external = kanonik metin, USB token / HSM'ye bağlı bir imzalama ajanına POST edilir (signer_url); none = yalnızca fişler, imzasız."
+        },
+        "signer_url": {
+          "label": "Harici imzalayıcı URL'si (signer_mode = external)"
+        },
+        "signer_timeout_ms": {
+          "label": "Harici imzalayıcı zaman aşımı (ms)"
+        },
+        "id_url": {
+          "label": "Kimlik servisi URL'si (varsayılan ortama göre)"
+        },
+        "api_url": {
+          "label": "API URL'si (varsayılan ortama göre)"
+        },
+        "receipt_api_url": {
+          "label": "e-Fiş API URL'si (varsayılan = API URL'si)"
+        },
+        "portal_url": {
+          "label": "QR bağlantılarında kullanılan portal URL'si (varsayılan ortama göre)"
+        },
+        "timeout_ms": {
+          "label": "İstek zaman aşımı (ms)"
+        },
+        "max_attempts": {
+          "label": "Belge başarısız olarak işaretlenmeden önceki otomatik deneme sayısı"
+        },
+        "service_charge_label": {
+          "label": "Servis ücreti satırının açıklaması"
+        },
+        "mock": {
+          "label": "TEST MODU: bellek içi bir ETA yanıt verir, hiçbir şey gönderilmez"
+        },
+        "mock_reject": {
+          "label": "TEST MODU: hazır yanıt bir retdir"
+        }
+      },
+      "options": {
+        "document_mode": {
+          "auto": "Otomatik (e-fatura veya e-fiş)",
+          "receipt": "Yalnızca e-fişler (B2C)",
+          "invoice": "Yalnızca e-faturalar (B2B)"
+        },
+        "order_delivery_mode": {
+          "FC": "Restoranda (FC)",
+          "TO": "Paket al (TO)",
+          "TC": "Teslimat (TC)"
+        },
+        "signer_mode": {
+          "pem": "PEM anahtar ve sertifika burada saklanır",
+          "external": "Harici imzalama servisi (USB token / HSM)",
+          "none": "İmza yok (yalnızca fişler)"
+        }
+      },
+      "prepare": {
+        "0": "ERP / POS sisteminin kayıtlı olduğu ETA mükellef profili (istemci kimliği ve gizli anahtar)",
+        "1": "USB token veya HSM üzerinde, imzalama servisi aracılığıyla erişilen bir e-Mühür sertifikası (PEM anahtar veya harici imzalayıcı URL'si)",
+        "2": "e-Fişler için: ETA'da POS kaydı (POS seri numarası ve ön paylaşımlı anahtar)"
+      },
+      "dates": {
+        "0": "KDV mükellefleri için ETA aşamalarına göre e-fatura zorunlu (kademeli ETA kararları, örn. 281/2025, 361/2025) [OFF]",
+        "1": "Restoranların e-fiş listesinde olup olmadığı doğrulanmadı [CONFLICT]"
+      },
+      "notes": {
+        "0": "Uygulandı. Belgeler v1.0 ve fişler v1.2, SignerProvider üzerinden CAdES-BES; bkz. NOTES.md."
+      }
+    },
+    "ES": {
+      "fields": {
+        "certificate_pem": {
+          "label": "AEAT istemci sertifikası (PEM)",
+          "help": "AEAT ile karşılıklı TLS için kullanılan sertifika."
+        },
+        "certificate_key_pem": {
+          "label": "Sertifika özel anahtarı (PEM)",
+          "help": "Sertifikanın özel anahtarı."
+        },
+        "certificate_passphrase": {
+          "label": "Anahtar parolası",
+          "help": "Yalnızca anahtar şifrelenmişse."
+        },
+        "nif": {
+          "label": "Düzenleyenin NIF'i",
+          "help": "Fatura düzenleyenin vergi kimliği."
+        },
+        "regime": {
+          "label": "Bildirim rejimi",
+          "help": "VERI*FACTU (AEAT), SII veya TicketBAI (Bask Bölgesi)."
+        },
+        "system_name": {
+          "label": "Yazılım sistemi adı",
+          "help": "AEAT'ye bildirilen faturalama sisteminin adı."
+        },
+        "installation_number": {
+          "label": "Kurulum numarası",
+          "help": "Bu kurulumun numarası (NumeroInstalacion)."
+        },
+        "series_prefix": {
+          "label": "Fatura seri öneki",
+          "help": "Fatura serisinin öneki."
+        }
+      },
+      "options": {
+        "regime": {
+          "verifactu": "VERI*FACTU (AEAT)",
+          "sii": "SII",
+          "ticketbai": "TicketBAI (Bask Bölgesi)"
+        }
+      },
+      "prepare": {
+        "0": "AEAT için geçerli nitelikli bir elektronik sertifika (kişisel, temsilci veya şirket mührü)",
+        "1": "Yazılım üreticisi beyanı (declaracion responsable) restoranın değil, üreticinin yükümlülüğüdür"
+      },
+      "dates": {
+        "0": "VERI*FACTU yasal olarak 1 Oca 2027 (kurumlar vergisi mükellefleri) ve 1 Tem 2027 (diğerleri) [SEC]",
+        "1": "Bakanlığın 5 Eki 2026 tarihli notu Eki 2028'e ertelemeyi duyuruyor; incelenen kaynaklarda henüz BOE'de yayımlanmadı [CONFLICT]",
+        "2": "B2B e-fatura 6 Eki 2027 (cirosu 8 milyon EUR üzeri) ve 6 Eki 2028 (diğerleri) [SEC]"
+      },
+      "notes": {
+        "0": "AEAT web servisi açıklama PDF'i incelendi [OFF]; uç noktalar: prewww1.aeat.es (test) ve www1.agenciatributaria.gob.es (canlı), SOAP, istemci sertifikası.",
+        "1": "SHA-256 kayıt zinciri ve bir QR (ValidarQR) zorunludur; canlı URL'ler ve QR ayrıntıları AEAT spesifikasyonlarına göre yeniden kontrol edilmelidir.",
+        "2": "SaaS ortamında sertifika kullanımının devredilmesi (her müşteri için bir sertifika) açık bir tasarım sorusudur."
+      }
+    },
+    "FR": {
+      "fields": {
+        "pa_client_id": {
+          "label": "PA OAuth istemci kimliği",
+          "help": "Akredite platform tarafından verilir."
+        },
+        "pa_client_secret": {
+          "label": "PA OAuth istemci gizli anahtarı",
+          "help": "Akredite platform tarafından verilir."
+        },
+        "pa_api_key": {
+          "label": "PA API anahtarı",
+          "help": "Platform OAuth yerine API anahtarı kullanıyorsa."
+        },
+        "pa_name": {
+          "label": "PA / PDP adı",
+          "help": "Akredite platformun adı."
+        },
+        "pa_id": {
+          "label": "PA / PDP kayıt kimliği",
+          "help": "Platformun PPF dizinindeki kayıt numarası."
+        },
+        "pa_base_url": {
+          "label": "PA API temel URL'si",
+          "help": "Platform API'sinin kök URL'si (AFNOR XP Z12-013)."
+        },
+        "siren": {
+          "label": "SIREN",
+          "help": "9 hane."
+        },
+        "siret": {
+          "label": "SIRET",
+          "help": "Bu işyerinin 14 hanesi."
+        },
+        "vat_number": {
+          "label": "KDV numarası",
+          "help": "FR + 11 karakter."
+        },
+        "format": {
+          "label": "Fatura formatı",
+          "help": "Platforma gönderilen format."
+        }
+      },
+      "options": {
+        "format": {
+          "factur-x": "Factur-X",
+          "ubl": "UBL",
+          "cii": "CII"
+        }
+      },
+      "prepare": {
+        "0": "Akredite bir platformla (plateforme agreee, PA / PDP) sözleşme; kamu portalı (PPF) yalnızca dizindir",
+        "1": "Kasa uyumluluğu: kasa yazılımı için NF525 sertifikası veya yazılım üreticisi beyanı",
+        "2": "Her işyerinin SIREN / SIRET numarası"
+      },
+      "dates": {
+        "0": "E-fatura alma: 1 Eyl 2026'dan itibaren tüm şirketler [SEC]",
+        "1": "Düzenleme: büyük ve orta ölçekli şirketler 1 Eyl 2026'dan, KOBİ'ler ve mikro işletmeler 1 Eyl 2027'den itibaren [SEC]",
+        "2": "B2C satışların e-raporlaması (veri akışları 10.3 / 10.4) aynı takvimi izler [SEC]",
+        "3": "DGFiP sayfasındaki harici spesifikasyonlar v3.2 [OFF]"
+      },
+      "notes": {
+        "0": "Merkezi olmayan model: mükellef devlete asla doğrudan göndermez, gönderimi bir PA yapar. [OFF]",
+        "1": "Restoran e-raporlama veri modeli ve AFNOR sürümü kaynaklar arasında farklılık gösteriyor. [CONFLICT]"
+      }
+    },
+    "IT": {
+      "fields": {
+        "sdi_client_certificate_pem": {
+          "label": "SDI kanal sertifikası (PEM)",
+          "help": "SdICoop / SdIFtp kanalı için sertifika."
+        },
+        "sdi_client_key_pem": {
+          "label": "SDI kanal özel anahtarı (PEM)",
+          "help": "Kanal sertifikasının özel anahtarı."
+        },
+        "provider_api_key": {
+          "label": "Aracı API anahtarı",
+          "help": "Faturaları akredite bir aracı gönderiyorsa."
+        },
+        "rt_password": {
+          "label": "RT cihaz parolası",
+          "help": "Entegre edilmişse Registratore Telematico'nun kimlik bilgisi."
+        },
+        "partita_iva": {
+          "label": "Partita IVA",
+          "help": "İtalyan KDV numarası (11 hane)."
+        },
+        "codice_fiscale": {
+          "label": "Codice fiscale",
+          "help": "Düzenleyenin vergi kodu."
+        },
+        "sdi_channel_code": {
+          "label": "SDI kanal kodu (codice destinatario)",
+          "help": "SDI'da kayıtlı kanalın yedi karakterli kodu."
+        },
+        "channel": {
+          "label": "Kanal",
+          "help": "Faturaların SDI'a ulaşma yolu."
+        },
+        "regime_fiscale": {
+          "label": "Regime fiscale",
+          "help": "Olağan rejim için RF01."
+        },
+        "rt_serial": {
+          "label": "RT seri numarası",
+          "help": "Registratore Telematico'nun seri numarası."
+        },
+        "provider_name": {
+          "label": "Aracı adı",
+          "help": "Kullanılıyorsa akredite aracı."
+        },
+        "provider_base_url": {
+          "label": "Aracı API temel URL'si",
+          "help": "Aracı API'sinin kök URL'si."
+        }
+      },
+      "options": {
+        "channel": {
+          "sdicoop": "SdICoop (web servisi)",
+          "sdiftp": "SdIFtp (dosya aktarımı)",
+          "pec": "PEC (kayıtlı e-posta)",
+          "intermediary": "Akredite aracı"
+        }
+      },
+      "prepare": {
+        "0": "Ya kendi SDI akreditasyonunuz (uzun süre alır) ya da akredite bir aracıyla sözleşme",
+        "1": "Günlük corrispettivi (restoran fişleri) için sertifikalı bir mali yazıcı / Registratore Telematico (RT)",
+        "2": "Fatura almak için SDI alıcı kodu (codice destinatario) veya bir PEC adresi"
+      },
+      "dates": {
+        "0": "SDI üzerinden B2B ve B2C e-fatura 1 Oca 2019'dan bu yana zorunlu [SEC]",
+        "1": "FatturaPA FPR12, teknik spesifikasyonlar 1.9 / 1.9.1 [SEC] (Allegato A v1.9 bir yansı sitede incelendi)",
+        "2": "Corrispettivi: RT ile günlük elektronik iletim [SEC]"
+      },
+      "notes": {
+        "0": "Restoran B2C satışlarında normalde RT üzerinden documento commerciale düzenlenir, FatturaPA faturası yalnızca talep üzerine kesilir.",
+        "1": "Araştırma sırasında resmi Agenzia Entrate HTML sayfalarına erişilemedi; 1.9.1 spesifikasyonlarının içeriği incelenmedi."
+      }
+    },
+    "JO": {
+      "fields": {
+        "client_id": {
+          "label": "İstemci kimliği",
+          "help": "Ulusal faturalama sisteminin (JoFotara) cihaz bağlama ekranından alınır."
+        },
+        "secret_key": {
+          "label": "Gizli anahtar",
+          "help": "İstemci kimliğiyle birlikte oluşturulur."
+        },
+        "taxpayer_type": {
+          "label": "Mükellef türü",
+          "help": "income = satış vergisine kayıtlı değil; general_sales; special_sales."
+        },
+        "invoice_scope": {
+          "label": "Fatura kapsamı"
+        },
+        "activity_number": {
+          "label": "Gelir kaynağı (faaliyet) sıra numarası"
+        },
+        "seller_tax_number": {
+          "label": "Satıcı vergi numarası (restoran profilini geçersiz kılar)"
+        },
+        "seller_name": {
+          "label": "Satıcının kayıtlı unvanı (restoran profilini geçersiz kılar)"
+        },
+        "base_url": {
+          "label": "Uç nokta URL'si (varsayılan ortama göre)"
+        },
+        "timeout_ms": {
+          "label": "İstek zaman aşımı (ms)"
+        },
+        "buyer_required_threshold": {
+          "label": "Bu nakit tutarın üzerinde alıcı adı zorunlu"
+        },
+        "max_attempts": {
+          "label": "Belge başarısız olarak işaretlenmeden önceki otomatik deneme sayısı"
+        },
+        "mock": {
+          "label": "TEST MODU: hazır bir kabul yanıtı döner, hiçbir şey gönderilmez"
+        },
+        "mock_reject": {
+          "label": "TEST MODU: hazır yanıt bir retdir"
+        }
+      },
+      "options": {
+        "taxpayer_type": {
+          "income": "Yalnızca gelir vergisi (satış vergisine kayıtlı değil)",
+          "general_sales": "Genel satış vergisi",
+          "special_sales": "Özel satış vergisi"
+        },
+        "invoice_scope": {
+          "local": "Yurt içi",
+          "export": "İhracat",
+          "development": "Kalkınma bölgesi"
+        }
+      },
+      "prepare": {
+        "0": "İstemci kimliği ve gizli anahtarı olan JoFotara portal hesabı (portalda oluşturulur)",
+        "1": "Gelir ve Satış Vergisi Dairesi faaliyet numarası"
+      },
+      "dates": {
+        "0": "JoFotara ulusal e-fatura sistemi, mükellef kategorisine göre kademeli [MEM]"
+      },
+      "notes": {
+        "0": "Uygulandı. Onay (clearance) modeli, UBL 2.1 XML, QR'ı vergi idaresi döndürür."
+      }
+    },
+    "PT": {
+      "fields": {
+        "at_subuser": {
+          "label": "AT alt kullanıcısı",
+          "help": "NIF/numara formatında, AT portalında oluşturulur."
+        },
+        "at_password": {
+          "label": "AT alt kullanıcı parolası",
+          "help": "AT alt kullanıcısının parolası."
+        },
+        "at_certificate_pem": {
+          "label": "AT açık anahtar sertifikası (PEM)",
+          "help": "AT çağrısının WS-Security şifrelemesi için kullanılan sertifika."
+        },
+        "nif": {
+          "label": "Düzenleyenin NIF'i",
+          "help": "Portekiz vergi kimliği."
+        },
+        "atcud_series": {
+          "label": "ATCUD seri kodu",
+          "help": "Belge serisi için AT'nin döndürdüğü seri doğrulama kodu."
+        },
+        "series_id": {
+          "label": "Seri tanımlayıcısı",
+          "help": "Seri adı, örn. FS2026A."
+        },
+        "certificate_number": {
+          "label": "Yazılım sertifika numarası",
+          "help": "Yazılımın AT sertifika numarası."
+        },
+        "transmission": {
+          "label": "İletim",
+          "help": "Aylık SAF-T dosyası veya gerçek zamanlı web servisi."
+        }
+      },
+      "options": {
+        "transmission": {
+          "saft_monthly": "Aylık SAF-T dosyası",
+          "realtime_ws": "Gerçek zamanlı web servisi"
+        }
+      },
+      "prepare": {
+        "0": "AT (Autoridade Tributaria) tarafından sertifikalandırılmış faturalama yazılımı veya sertifikalı bir sağlayıcı",
+        "1": "AT'ye kayıtlı belge serisi; AT, ATCUD'da kullanılan doğrulama kodunu döndürür",
+        "2": "Belgeler gerçek zamanlı gönderiliyorsa, faturalama yetkisine sahip AT web servisi alt kullanıcısı (WFA/WSE)"
+      },
+      "dates": {
+        "0": "1 Oca 2023'ten bu yana tüm mali belgelerde ATCUD + QR [SEC]",
+        "1": "195/2020 sayılı Portaria QR içeriğini tanımlar [OFF]",
+        "2": "2026'da tüm tedarikçiler için B2G CIUS-PT e-fatura [SEC]",
+        "3": "2027 için nitelikli e-imza iddiası doğrulanmadı [MEM]"
+      },
+      "notes": {
+        "0": "Yazılımın AT sertifikasyonu zorunludur ve zaman alır (ürün tamamlandıktan sonra yaklaşık 30 gün [SEC]); sertifikalı bir sağlayıcı, kendimizi sertifikalandırmaktan daha ucuz olabilir.",
+        "1": "AT web servisi uç noktaları, kimlik doğrulama ve RSA hash zinciri bellekten aktarılmıştır [MEM]."
+      }
+    },
+    "SA": {
+      "fields": {
+        "private_key": {
+          "label": "Cihaz özel anahtarı (PEM) - generate-csr işlemi tarafından yazılır",
+          "help": "Bu çözüm biriminin EC özel anahtarı. Sunucudan asla çıkmaz; kaybedilirse kayıt işlemi baştan yapılmalıdır."
+        },
+        "csid_certificate": {
+          "label": "Uyumluluk CSID'si (binarySecurityToken) - compliance-csid tarafından yazılır"
+        },
+        "csid_secret": {
+          "label": "Uyumluluk CSID gizli anahtarı - compliance-csid tarafından yazılır"
+        },
+        "csid_request_id": {
+          "label": "Uyumluluk istek kimliği - compliance-csid tarafından yazılır"
+        },
+        "production_certificate": {
+          "label": "Canlı CSID (binarySecurityToken) - production-csid tarafından yazılır"
+        },
+        "production_secret": {
+          "label": "Canlı CSID gizli anahtarı - production-csid tarafından yazılır"
+        },
+        "production_request_id": {
+          "label": "Canlı CSID istek kimliği - production-csid tarafından yazılır"
+        },
+        "seller_vat_number": {
+          "label": "Satıcı KDV numarası, 3 ile başlayıp 3 ile biten 15 hane (varsayılan: restoran profilindeki vergi numarası)"
+        },
+        "seller_name": {
+          "label": "Satıcının kayıtlı unvanı (varsayılan: restoran profilindeki yasal unvan)"
+        },
+        "seller_crn": {
+          "label": "Ticaret sicil numarası (CRN)"
+        },
+        "seller_street": {
+          "label": "Satıcı sokak adı"
+        },
+        "seller_building_number": {
+          "label": "Satıcı bina numarası (4 hane)"
+        },
+        "seller_district": {
+          "label": "Satıcı semti"
+        },
+        "seller_city": {
+          "label": "Satıcı şehri"
+        },
+        "seller_postal_code": {
+          "label": "Satıcı posta kodu (5 hane)"
+        },
+        "zatca_stage": {
+          "label": "ZATCA ortamı (varsayılan: sandbox için developer-portal, canlı için core)"
+        },
+        "invoice_mode": {
+          "label": "auto = B2B (KDV numarası olan alıcı) onaya gönderilen standart faturadır, diğer her şey basitleştirilmiş faturadır"
+        },
+        "invoice_type_mask": {
+          "label": "CSR / uyumluluk kontrolleri için bu birimin fatura türleri (1100 her ikisi, 1000 standart, 0100 basitleştirilmiş)"
+        },
+        "branch_name": {
+          "label": "Şube adı (CSR organizasyon birimi)"
+        },
+        "industry": {
+          "label": "CSR için sektör / iş kategorisi",
+          "help": "Örneğin Restoranlar"
+        },
+        "egs_solution_name": {
+          "label": "EGS seri numarasındaki çözüm adı (1-...)"
+        },
+        "egs_model": {
+          "label": "EGS seri numarasındaki model (2-...)"
+        },
+        "key_curve": {
+          "label": "Cihaz anahtarının eğrisi (ZATCA SDK secp256k1 kullanır; prime256v1 = P-256)"
+        },
+        "csr_template_name": {
+          "label": "CSR için sertifika şablonu adını geçersiz kılma"
+        },
+        "zero_rated_reason_code": {
+          "label": "Sıfır oranlı satırlar için VATEX-SA gerekçe kodu"
+        },
+        "exempt_reason_code": {
+          "label": "İstisna satırlar için VATEX-SA gerekçe kodu"
+        },
+        "accept_language": {
+          "label": "ZATCA mesajlarının dili"
+        },
+        "utc_offset_minutes": {
+          "label": "IssueDate / IssueTime için UTC'nin doğusundaki dakika (Suudi Arabistan = 180)"
+        },
+        "use_utc_timestamps": {
+          "label": "IssueDate / IssueTime / QR zaman damgasını sonunda Z ile UTC olarak yaz"
+        },
+        "base_url": {
+          "label": "Temel URL'yi geçersiz kılma (varsayılan https://gw-fatoora.zatca.gov.sa/e-invoicing/<environment>)"
+        },
+        "timeout_ms": {
+          "label": "İstek zaman aşımı (ms)"
+        },
+        "max_attempts": {
+          "label": "24 saatlik bildirim süresi dolduktan sonra, belge başarısız olarak işaretlenmeden önceki otomatik deneme sayısı"
+        },
+        "mock": {
+          "label": "TEST MODU: ZATCA gibi hazır bir yanıt döner, hiçbir şey gönderilmez"
+        },
+        "mock_result": {
+          "label": "TEST MODU: hazır yanıt (kabul, uyarı veya ret)"
+        }
+      },
+      "options": {
+        "zatca_stage": {
+          "developer-portal": "Geliştirici portalı",
+          "simulation": "Simülasyon",
+          "core": "Core (canlı)"
+        },
+        "invoice_mode": {
+          "auto": "Otomatik (B2B için standart, diğerleri basitleştirilmiş)",
+          "simplified_only": "Yalnızca basitleştirilmiş faturalar"
+        },
+        "invoice_type_mask": {
+          "1100": "Her ikisi (1100)",
+          "1000": "Yalnızca standart (1000)",
+          "0100": "Yalnızca basitleştirilmiş (0100)"
+        },
+        "accept_language": {
+          "en": "İngilizce",
+          "ar": "Arapça"
+        },
+        "mock_result": {
+          "accepted": "Kabul edildi",
+          "warning": "Uyarılarla kabul edildi",
+          "rejected": "Reddedildi"
+        }
+      },
+      "prepare": {
+        "0": "Her cihaz (EGS birimi) için Fatoora portalından OTP, ardından uyumluluk testleri ve canlı CSID",
+        "1": "KDV kayıt numarası ve ticaret sicili"
+      },
+      "dates": {
+        "0": "1. Aşama (oluşturma) 4 Ara 2021'den bu yana [OFF]",
+        "1": "2. Aşama (entegrasyon) dalgalar halinde; 24. dalga 30 Haz 2026, 25. dalga 1 Şub 2027 [SEC]"
+      },
+      "notes": {
+        "0": "Uygulandı. Onay (B2B) ve bildirim (B2C), XAdES-B-B imzası, ICV/PIH zinciri, TLV QR."
+      }
+    },
+    "TR": {
+      "fields": {
+        "integrator_username": {
+          "label": "Entegratör kullanıcı adı",
+          "help": "Özel entegratördeki hesap."
+        },
+        "integrator_password": {
+          "label": "Entegratör şifresi",
+          "help": "Entegratör hesabının şifresi."
+        },
+        "integrator_api_key": {
+          "label": "Entegratör API anahtarı",
+          "help": "Entegratör anahtar kullanıyorsa."
+        },
+        "integrator_name": {
+          "label": "Entegratör adı",
+          "help": "Özel entegratörün adı."
+        },
+        "integrator_base_url": {
+          "label": "Entegratör API temel URL'si",
+          "help": "Entegratör API'sinin kök URL'si (entegratöre özeldir, her entegratörde farklıdır)."
+        },
+        "vkn": {
+          "label": "Vergi kimlik numarası (VKN)",
+          "help": "10 hane; TCKN 11 hanedir."
+        },
+        "invoice_prefix": {
+          "label": "Fatura seri öneki",
+          "help": "e-Fatura / e-Arşiv serisinin üç harfi."
+        },
+        "document_type": {
+          "label": "Belge türü",
+          "help": "Kayıtlı kullanıcılar için e-Fatura, diğerleri için e-Arşiv."
+        },
+        "okc_serial": {
+          "label": "ÖKC cihaz seri numarası",
+          "help": "YN ÖKC yazar kasasının seri numarası."
+        }
+      },
+      "options": {
+        "document_type": {
+          "e-arsiv": "e-Arşiv",
+          "e-fatura": "e-Fatura",
+          "auto": "Otomatik"
+        }
+      },
+      "prepare": {
+        "0": "Kamu SM'den alınmış bir Mali Mühür veya imzanın entegratör tarafında atılması",
+        "1": "GİB tarafından onaylanmış bir özel entegratörle sözleşme",
+        "2": "Mali fişler için: üretici entegrasyonuna sahip, onaylı yeni nesil yazar kasa (YN ÖKC)"
+      },
+      "dates": {
+        "0": "1 Oca 2027'den itibaren tüm faturalar için e-Arşiv [SEC]",
+        "1": "UBL-TR kod listesi paketi güncellendi, 14 Eyl 2026'dan itibaren yürürlükte [SEC]",
+        "2": "Ciro eşiğini (3 milyon TRY) aşan veya listelenen sektörlerdeki mükellefler için e-Fatura [SEC]"
+      },
+      "notes": {
+        "0": "Tüm ülkeler arasında kanıtı en zayıf olan: gib.gov.tr sitesine erişilemedi, bu nedenle buradaki her şey [SEC].",
+        "1": "SBDH ZIP içinde UBL-TR 1.2.1, XAdES-BES imzası; standart bir entegratör API'si yoktur.",
+        "2": "ÖKC mali fişi onaylı donanım ve üreticiye özgü GMP-3 entegrasyonu gerektirir; bu ayrı bir projedir."
+      }
+    }
   }
 }

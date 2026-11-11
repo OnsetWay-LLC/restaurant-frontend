@@ -1086,7 +1086,8 @@
       "errors": {
         "otp": "请输入 6 位验证码。"
       }
-    }
+    },
+    "noBranchCountry": "您分店所在国家没有电子发票设置。请选择其他分店，或在“分店”中设置分店的国家。"
   },
   "saleEin": {
     "title": "电子发票",
@@ -1108,5 +1109,865 @@
     "submit": "提交电子发票",
     "submitted": "已提交电子发票。",
     "open": "打开电子发票"
+  },
+  "einServer": {
+    "AE": {
+      "fields": {
+        "asp_api_key": {
+          "label": "ASP API 密钥",
+          "help": "由经认证的 Peppol 服务提供商签发。"
+        },
+        "asp_api_secret": {
+          "label": "ASP API Secret",
+          "help": "仅当 ASP 使用密钥 + secret 或 OAuth 时需要。"
+        },
+        "asp_name": {
+          "label": "ASP 名称",
+          "help": "经认证服务提供商的名称。"
+        },
+        "asp_base_url": {
+          "label": "ASP API 基础 URL",
+          "help": "ASP API 的根 URL（各 ASP 自定，无公开规范）。"
+        },
+        "trn": {
+          "label": "税务登记号（TRN）",
+          "help": "15 位数字。"
+        },
+        "peppol_participant_id": {
+          "label": "Peppol 参与方 ID",
+          "help": "方案 0235 + 10 位 TIN，例如 0235:1234567890。"
+        },
+        "legal_registration_id": {
+          "label": "营业执照 / 法定注册号",
+          "help": "PINT-AE 中为必填项。"
+        }
+      },
+      "prepare": {
+        "0": "在 EmaraTax 中指定经认证的服务提供商（ASP）（由纳税人发起指定，而非 ASP）",
+        "1": "15 位 TRN；Peppol 参与方 ID 为 0235 + 前 10 位数字（TIN）"
+      },
+      "dates": {
+        "0": "自2026年7月1日起试点 [OFF]",
+        "1": "营业额达 5000 万迪拉姆（AED）及以上者，2027年1月1日起强制执行 [OFF]",
+        "2": "营业额低于 5000 万迪拉姆（AED）者，2027年7月1日起强制执行 [OFF]",
+        "3": "政府机构 2027年10月1日起强制执行 [OFF]",
+        "4": "ASP 认证规则：MD 64/2025 [OFF] 与 MD 168/2026 [CONFLICT]"
+      },
+      "notes": {
+        "0": "纳税人与 FTA 之间没有直连 API：发票发送给 ASP，由 ASP 通过 Peppol 传输并向 FTA 报送税务数据。[OFF]",
+        "1": "B2C 及消费者收据不在适用范围内；对餐厅而言，只涉及开具发票的 B2B / B2G 销售。[OFF]",
+        "2": "格式为 PINT-AE（UBL 2.1），未规定 QR 码和签名。尚未查阅 PINT-AE 数据字典及 ASP API。"
+      }
+    },
+    "CN": {
+      "fields": {
+        "provider_app_key": {
+          "label": "服务商 App Key",
+          "help": "由发票服务商签发。"
+        },
+        "provider_app_secret": {
+          "label": "服务商 App Secret",
+          "help": "由发票服务商签发。"
+        },
+        "provider_name": {
+          "label": "乐企服务商名称",
+          "help": "已接入乐企的发票服务商名称。"
+        },
+        "provider_base_url": {
+          "label": "服务商 API 基础 URL",
+          "help": "服务商 API 的根 URL（非公开，各服务商不同）。"
+        },
+        "taxpayer_id": {
+          "label": "统一社会信用代码（纳税人识别号）",
+          "help": "18 位字符。"
+        },
+        "default_tax_class_code": {
+          "label": "默认税收分类编码",
+          "help": "用于未单独设置编码的商品。"
+        },
+        "invoice_type": {
+          "label": "发票类型",
+          "help": "数电普票或数电专票（增值税专用发票）。"
+        }
+      },
+      "options": {
+        "invoice_type": {
+          "digital_ordinary": "数电普票（普通发票）",
+          "digital_special": "数电专票（增值税专用发票）"
+        }
+      },
+      "prepare": {
+        "0": "已完成实名认证的电子税务局账户",
+        "1": "与已接入乐企的发票服务商签订合同（或自行取得乐企资质，门槛较高）",
+        "2": "菜单商品的税收分类编码"
+      },
+      "dates": {
+        "0": "自2024年12月1日起在全国推行全面数字化电子发票（国家税务总局公告2024年第11号）[OFF]",
+        "1": "剩余纸质发票须于2026年12月31日前完成验旧或作废 [SEC]",
+        "2": "上海乐企共用试点指引，2026年1月28日 [OFF]"
+      },
+      "notes": {
+        "0": "发票是由税务平台开具的记录（20 位号码）；餐厅无法自行生成或签名。",
+        "1": "乐企 API、加密方式及报文格式均未公开，仅提供给获批的接入方。",
+        "2": "餐厅须应顾客要求开具发票，通常通过小票上的扫码开票二维码实现。[SEC]",
+        "3": "仅在有中国餐厅客户时才值得接入。"
+      }
+    },
+    "DE": {
+      "fields": {
+        "tse_api_key": {
+          "label": "云 TSE API 密钥",
+          "help": "仅在使用云 TSE 服务商时需要。"
+        },
+        "tse_api_secret": {
+          "label": "云 TSE API Secret",
+          "help": "仅在使用云 TSE 服务商时需要。"
+        },
+        "tse_serial": {
+          "label": "TSE 序列号",
+          "help": "TSE 的序列号 / 证书 ID。"
+        },
+        "tse_type": {
+          "label": "TSE 类型",
+          "help": "硬件（USB/SD）或云 TSE。"
+        },
+        "cash_register_id": {
+          "label": "收银机 ID（Kassen-ID）",
+          "help": "向税务局报备的收银机 ID。"
+        },
+        "vat_id": {
+          "label": "增值税号（USt-IdNr.）",
+          "help": "DE + 9 位数字。"
+        },
+        "leitweg_id": {
+          "label": "Leitweg-ID",
+          "help": "仅用于开给公共机构的发票（B2G）。"
+        },
+        "peppol_id": {
+          "label": "Peppol 参与方 ID",
+          "help": "可选，用于通过 Peppol 进行 B2B 传递。"
+        }
+      },
+      "options": {
+        "tse_type": {
+          "hardware": "硬件（USB/SD）",
+          "cloud": "云端"
+        }
+      },
+      "prepare": {
+        "0": "收银机内置或外接经认证的技术安全系统（TSE，BSI 认证）",
+        "1": "向税务局登记收银机和 TSE（Meldepflicht）",
+        "2": "B2B 电子发票：可接收 XRechnung / ZUGFeRD 的电子邮箱或 Peppol 地址"
+      },
+      "dates": {
+        "0": "自2025年1月1日起，所有企业必须能接收电子发票（EN 16931）[SEC]",
+        "1": "开具电子发票：2027年1月1日起强制（营业额超过 80 万欧元），2028年1月1日起全面强制 [SEC]",
+        "2": "带 TSE 的收银小票（AO 第 146a 条）自2020年起生效 [SEC]"
+      },
+      "notes": {
+        "0": "无政府 API：采用事后审计模式。调研期间无法访问官方政府网站，因此日期标为 [SEC]。",
+        "1": "餐厅 B2C 小票需要 TSE 签名和 DSFinV-K 导出，而非电子发票。[SEC]",
+        "2": "待确认：开给企业且超过 250 欧元的餐厅账单是否需要 XRechnung。[MEM]"
+      }
+    },
+    "EG": {
+      "fields": {
+        "client_id": {
+          "label": "ETA Client ID（在纳税人档案中注册的 ERP / 系统）",
+          "help": "在 profile.eta.gov.eg 的纳税人档案中 -> 注册 ERP 系统 -> 获取 client id 和 secret。如通过中介机构接入，则为中介机构的 client id。"
+        },
+        "client_secret": {
+          "label": "ETA Client Secret"
+        },
+        "pos_client_id": {
+          "label": "电子收据 POS Client ID（可选，默认 = Client ID）"
+        },
+        "pos_client_secret": {
+          "label": "电子收据 POS Client Secret（可选，默认 = Client Secret）"
+        },
+        "pos_preshared_key": {
+          "label": "电子收据 POS 预共享密钥",
+          "help": "在 ETA 门户中注册 POS 设备（序列号）时签发。B2C 收据需要此项。"
+        },
+        "signer_private_key_pem": {
+          "label": "电子印章私钥（PEM，RSA）- 仅用于 signer_mode = pem",
+          "help": "仅当所有者可导出密钥（软件证书）时使用。USB 令牌 / HSM 中的密钥无法导出：请使用 signer_mode = external。"
+        },
+        "signer_certificate_pem": {
+          "label": "电子印章证书（PEM）- 仅用于 signer_mode = pem"
+        },
+        "signer_key_passphrase": {
+          "label": "加密私钥的口令（可选）"
+        },
+        "signer_api_key": {
+          "label": "外部签名服务的 Bearer 令牌（可选）"
+        },
+        "document_mode": {
+          "label": "餐厅开具的单据类型",
+          "help": "receipt = 仅 B2C 电子收据（POS 设备链）；invoice = 仅 B2B 电子发票；auto = 买方有登记号（或销售来自 SAL）时开具电子发票，否则开具电子收据。"
+        },
+        "seller_rin": {
+          "label": "开票方登记号（覆盖餐厅档案中的税号）"
+        },
+        "seller_name": {
+          "label": "开票方注册名称（覆盖餐厅档案）"
+        },
+        "activity_code": {
+          "label": "纳税人经营活动代码（taxpayerActivityCode）",
+          "help": "取自 ETA 经营活动类型代码表（纳税人登记的餐饮活动）。"
+        },
+        "branch_id": {
+          "label": "在 ETA 登记的分店代码"
+        },
+        "issuer_governate": {
+          "label": "开票方省份"
+        },
+        "issuer_region_city": {
+          "label": "开票方地区 / 城市"
+        },
+        "issuer_street": {
+          "label": "开票方街道"
+        },
+        "issuer_building_number": {
+          "label": "开票方门牌号"
+        },
+        "issuer_postal_code": {
+          "label": "开票方邮政编码"
+        },
+        "default_item_type": {
+          "label": "各明细行使用的商品编码类型"
+        },
+        "default_item_code": {
+          "label": "各明细行使用的商品编码（纳税人注册的 EGS 编码或 GS1 编码）",
+          "help": "ETA 要求每个商品使用已注册的编码。在菜单完成编码映射之前，每行都发送同一个通用餐饮编码。"
+        },
+        "standard_vat_rate": {
+          "label": "标准增值税税率（%）"
+        },
+        "zero_rated_subtype": {
+          "label": "零税率行的增值税子类型"
+        },
+        "exempt_subtype": {
+          "label": "免税行的增值税子类型"
+        },
+        "pos_serial": {
+          "label": "在 ETA 登记的 POS 序列号（电子收据）",
+          "help": "每个 POS 序列号对应一条收据链。为多个门店服务的中央系统必须将每个门店分别登记为一个 POS。"
+        },
+        "pos_os_version": {
+          "label": "POS 软件版本请求头（最多 50 个字符）"
+        },
+        "pos_model_framework": {
+          "label": "POS 型号 / 框架请求头（最多 10 个字符）"
+        },
+        "order_delivery_mode": {
+          "label": "餐厅收据的订单交付方式"
+        },
+        "sign_receipts": {
+          "label": "对收据批次签名（ETA 目前尚不校验收据签名）"
+        },
+        "person_buyer_threshold": {
+          "label": "金额达到此值（EGP）时须提供买方身份证号和姓名"
+        },
+        "on_behalf_of_rin": {
+          "label": "中介模式：纳税人登记号（onbehalfof 请求头）",
+          "help": "仅当 client id 属于纳税人已在 ETA 门户中授权的中介机构时使用。"
+        },
+        "signer_mode": {
+          "label": "单据签名方式（使用电子印章的 CAdES-BES）",
+          "help": "pem = 在此存储 PEM 密钥 + 证书；external = 将规范化文本 POST 到连接 USB 令牌 / HSM 的签名代理（signer_url）；none = 仅收据，不签名。"
+        },
+        "signer_url": {
+          "label": "外部签名服务 URL（signer_mode = external）"
+        },
+        "signer_timeout_ms": {
+          "label": "外部签名服务超时（毫秒）"
+        },
+        "id_url": {
+          "label": "身份服务 URL（默认按环境）"
+        },
+        "api_url": {
+          "label": "API URL（默认按环境）"
+        },
+        "receipt_api_url": {
+          "label": "电子收据 API URL（默认 = API URL）"
+        },
+        "portal_url": {
+          "label": "QR 链接中使用的门户 URL（默认按环境）"
+        },
+        "timeout_ms": {
+          "label": "请求超时（毫秒）"
+        },
+        "max_attempts": {
+          "label": "单据标记为失败前的自动重试次数"
+        },
+        "service_charge_label": {
+          "label": "服务费明细行描述"
+        },
+        "mock": {
+          "label": "测试模式：由内存中的模拟 ETA 应答，不发送任何数据"
+        },
+        "mock_reject": {
+          "label": "测试模式：预设应答为拒绝"
+        }
+      },
+      "options": {
+        "document_mode": {
+          "auto": "自动（电子发票或电子收据）",
+          "receipt": "仅电子收据（B2C）",
+          "invoice": "仅电子发票（B2B）"
+        },
+        "order_delivery_mode": {
+          "FC": "堂食（FC）",
+          "TO": "外带（TO）",
+          "TC": "外送（TC）"
+        },
+        "signer_mode": {
+          "pem": "在此存储 PEM 密钥和证书",
+          "external": "外部签名服务（USB 令牌 / HSM）",
+          "none": "不签名（仅收据）"
+        }
+      },
+      "prepare": {
+        "0": "已注册 ERP / POS 系统的 ETA 纳税人档案（client id 和 secret）",
+        "1": "存放于 USB 令牌或 HSM 的电子印章证书，通过签名服务调用（PEM 密钥或外部签名服务 URL）",
+        "2": "电子收据：在 ETA 完成 POS 登记（POS 序列号和预共享密钥）"
+      },
+      "dates": {
+        "0": "增值税登记纳税人按 ETA 阶段强制使用电子发票（ETA 滚动决议，如 281/2025、361/2025）[OFF]",
+        "1": "餐厅是否列入电子收据名单尚未核实 [CONFLICT]"
+      },
+      "notes": {
+        "0": "已实现。单据 v1.0 和收据 v1.2，通过 SignerProvider 实现 CAdES-BES，详见 NOTES.md。"
+      }
+    },
+    "ES": {
+      "fields": {
+        "certificate_pem": {
+          "label": "AEAT 客户端证书（PEM）",
+          "help": "用于与 AEAT 进行双向 TLS 认证的证书。"
+        },
+        "certificate_key_pem": {
+          "label": "证书私钥（PEM）",
+          "help": "该证书的私钥。"
+        },
+        "certificate_passphrase": {
+          "label": "密钥口令",
+          "help": "仅当密钥已加密时需要。"
+        },
+        "nif": {
+          "label": "开票方 NIF",
+          "help": "发票开具方的税号。"
+        },
+        "regime": {
+          "label": "申报制度",
+          "help": "VERI*FACTU（AEAT）、SII 或 TicketBAI（巴斯克地区）。"
+        },
+        "system_name": {
+          "label": "软件系统名称",
+          "help": "向 AEAT 申报的开票系统名称。"
+        },
+        "installation_number": {
+          "label": "安装编号",
+          "help": "本次安装的编号（NumeroInstalacion）。"
+        },
+        "series_prefix": {
+          "label": "发票序列前缀",
+          "help": "发票序列的前缀。"
+        }
+      },
+      "options": {
+        "regime": {
+          "verifactu": "VERI*FACTU（AEAT）",
+          "sii": "SII",
+          "ticketbai": "TicketBAI（巴斯克地区）"
+        }
+      },
+      "prepare": {
+        "0": "AEAT 认可的合格电子证书（个人、代表人或企业印章证书）",
+        "1": "软件开发商声明（declaracion responsable）是开发商的义务，而非餐厅的义务"
+      },
+      "dates": {
+        "0": "VERI*FACTU 法定生效日期：2027年1月1日（企业所得税纳税人）及2027年7月1日（其他纳税人）[SEC]",
+        "1": "财政部2026年10月5日的通知宣布推迟至2028年10月，但在所查阅资料中尚未见于 BOE [CONFLICT]",
+        "2": "B2B 电子发票：2027年10月6日（营业额超过 800 万欧元）及2028年10月6日（其他）[SEC]"
+      },
+      "notes": {
+        "0": "已查阅 AEAT 网络服务说明 PDF [OFF]；端点：prewww1.aeat.es（测试）和 www1.agenciatributaria.gob.es（生产），SOAP，客户端证书。",
+        "1": "必须使用 SHA-256 记录链和 QR 码（ValidarQR）；生产环境 URL 及 QR 细节需对照 AEAT 规范再次核实。",
+        "2": "在 SaaS 中委托使用证书（每个客户一张证书）仍是待定的设计问题。"
+      }
+    },
+    "FR": {
+      "fields": {
+        "pa_client_id": {
+          "label": "PA OAuth Client ID",
+          "help": "由认证平台签发。"
+        },
+        "pa_client_secret": {
+          "label": "PA OAuth Client Secret",
+          "help": "由认证平台签发。"
+        },
+        "pa_api_key": {
+          "label": "PA API 密钥",
+          "help": "当平台使用 API 密钥而非 OAuth 时需要。"
+        },
+        "pa_name": {
+          "label": "PA / PDP 名称",
+          "help": "认证平台的名称。"
+        },
+        "pa_id": {
+          "label": "PA / PDP 注册 ID",
+          "help": "平台在 PPF 目录中的注册编号。"
+        },
+        "pa_base_url": {
+          "label": "PA API 基础 URL",
+          "help": "平台 API 的根 URL（AFNOR XP Z12-013）。"
+        },
+        "siren": {
+          "label": "SIREN",
+          "help": "9 位数字。"
+        },
+        "siret": {
+          "label": "SIRET",
+          "help": "本营业场所的 14 位数字。"
+        },
+        "vat_number": {
+          "label": "增值税号",
+          "help": "FR + 11 位字符。"
+        },
+        "format": {
+          "label": "发票格式",
+          "help": "发送至平台的格式。"
+        }
+      },
+      "options": {
+        "format": {
+          "factur-x": "Factur-X",
+          "ubl": "UBL",
+          "cii": "CII"
+        }
+      },
+      "prepare": {
+        "0": "与认证平台（plateforme agreee，PA / PDP）签订合同；公共门户（PPF）仅作为目录",
+        "1": "收银合规：收银软件须具备 NF525 证书或开发商证明",
+        "2": "每个营业场所的 SIREN / SIRET"
+      },
+      "dates": {
+        "0": "接收电子发票：所有企业自2026年9月1日起 [SEC]",
+        "1": "开具电子发票：大中型企业自2026年9月1日起；中小微企业自2027年9月1日起 [SEC]",
+        "2": "B2C 销售电子申报（数据流 10.3 / 10.4）遵循相同时间表 [SEC]",
+        "3": "DGFiP 页面上的外部规范 v3.2 [OFF]"
+      },
+      "notes": {
+        "0": "去中心化模式：纳税人从不直接向国家发送，而是由 PA 发送。[OFF]",
+        "1": "餐厅电子申报数据模型及 AFNOR 版本在不同资料中存在差异。[CONFLICT]"
+      }
+    },
+    "IT": {
+      "fields": {
+        "sdi_client_certificate_pem": {
+          "label": "SDI 通道证书（PEM）",
+          "help": "用于 SdICoop / SdIFtp 通道的证书。"
+        },
+        "sdi_client_key_pem": {
+          "label": "SDI 通道私钥（PEM）",
+          "help": "通道证书的私钥。"
+        },
+        "provider_api_key": {
+          "label": "中介机构 API 密钥",
+          "help": "当由认证中介机构发送发票时需要。"
+        },
+        "rt_password": {
+          "label": "RT 设备密码",
+          "help": "Registratore Telematico 的凭据（如已集成）。"
+        },
+        "partita_iva": {
+          "label": "Partita IVA",
+          "help": "意大利增值税号（11 位数字）。"
+        },
+        "codice_fiscale": {
+          "label": "Codice fiscale",
+          "help": "开票方的税务代码。"
+        },
+        "sdi_channel_code": {
+          "label": "SDI 通道代码（codice destinatario）",
+          "help": "在 SDI 注册的通道的 7 位字符代码。"
+        },
+        "channel": {
+          "label": "通道",
+          "help": "发票送达 SDI 的方式。"
+        },
+        "regime_fiscale": {
+          "label": "Regime fiscale",
+          "help": "普通制度为 RF01。"
+        },
+        "rt_serial": {
+          "label": "RT 序列号",
+          "help": "Registratore Telematico 的序列号。"
+        },
+        "provider_name": {
+          "label": "中介机构名称",
+          "help": "使用的认证中介机构（如有）。"
+        },
+        "provider_base_url": {
+          "label": "中介机构 API 基础 URL",
+          "help": "中介机构 API 的根 URL。"
+        }
+      },
+      "options": {
+        "channel": {
+          "sdicoop": "SdICoop（网络服务）",
+          "sdiftp": "SdIFtp（文件传输）",
+          "pec": "PEC（认证电子邮件）",
+          "intermediary": "认证中介机构"
+        }
+      },
+      "prepare": {
+        "0": "自行取得 SDI 认证（周期较长），或与认证中介机构签订合同",
+        "1": "用于每日 corrispettivi（餐厅收据）的认证税控打印机 / Registratore Telematico（RT）",
+        "2": "用于接收发票的 SDI 接收方代码（codice destinatario）或 PEC 地址"
+      },
+      "dates": {
+        "0": "自2019年1月1日起，B2B 和 B2C 必须通过 SDI 开具电子发票 [SEC]",
+        "1": "FatturaPA FPR12，技术规范 1.9 / 1.9.1 [SEC]（Allegato A v1.9 系在镜像站点查阅）",
+        "2": "Corrispettivi：由 RT 每日远程传输 [SEC]"
+      },
+      "notes": {
+        "0": "餐厅 B2C 通常通过 RT 开具 documento commerciale，仅应要求开具 FatturaPA 发票。",
+        "1": "调研期间无法访问 Agenzia Entrate 官方 HTML 页面；尚未查阅规范 1.9.1 的内容。"
+      }
+    },
+    "JO": {
+      "fields": {
+        "client_id": {
+          "label": "Client ID",
+          "help": "取自国家开票系统（JoFotara）的设备绑定页面。"
+        },
+        "secret_key": {
+          "label": "Secret Key",
+          "help": "与 client id 一同生成。"
+        },
+        "taxpayer_type": {
+          "label": "纳税人类型",
+          "help": "income = 未登记销售税；general_sales；special_sales。"
+        },
+        "invoice_scope": {
+          "label": "发票范围"
+        },
+        "activity_number": {
+          "label": "收入来源（经营活动）序号"
+        },
+        "seller_tax_number": {
+          "label": "卖方税号（覆盖餐厅档案）"
+        },
+        "seller_name": {
+          "label": "卖方注册名称（覆盖餐厅档案）"
+        },
+        "base_url": {
+          "label": "端点 URL（默认按环境）"
+        },
+        "timeout_ms": {
+          "label": "请求超时（毫秒）"
+        },
+        "buyer_required_threshold": {
+          "label": "现金金额超过此值时须提供买方姓名"
+        },
+        "max_attempts": {
+          "label": "单据标记为失败前的自动重试次数"
+        },
+        "mock": {
+          "label": "测试模式：返回预设的接受应答，不发送任何数据"
+        },
+        "mock_reject": {
+          "label": "测试模式：预设应答为拒绝"
+        }
+      },
+      "options": {
+        "taxpayer_type": {
+          "income": "仅所得税（未登记销售税）",
+          "general_sales": "一般销售税",
+          "special_sales": "特别销售税"
+        },
+        "invoice_scope": {
+          "local": "本地",
+          "export": "出口",
+          "development": "开发区"
+        }
+      },
+      "prepare": {
+        "0": "JoFotara 门户账户及 client id 和 secret key（在门户中生成）",
+        "1": "所得税与销售税局的经营活动编号"
+      },
+      "dates": {
+        "0": "JoFotara 国家电子发票系统，按纳税人类别分阶段实施 [MEM]"
+      },
+      "notes": {
+        "0": "已实现。清关模式，UBL 2.1 XML，QR 码由税务机关返回。"
+      }
+    },
+    "PT": {
+      "fields": {
+        "at_subuser": {
+          "label": "AT 子用户",
+          "help": "格式为 NIF/编号，在 AT 门户中创建。"
+        },
+        "at_password": {
+          "label": "AT 子用户密码",
+          "help": "AT 子用户的密码。"
+        },
+        "at_certificate_pem": {
+          "label": "AT 公钥证书（PEM）",
+          "help": "用于对 AT 调用进行 WS-Security 加密的证书。"
+        },
+        "nif": {
+          "label": "开票方 NIF",
+          "help": "葡萄牙税号。"
+        },
+        "atcud_series": {
+          "label": "ATCUD 序列代码",
+          "help": "AT 为单据序列返回的序列验证码。"
+        },
+        "series_id": {
+          "label": "序列标识",
+          "help": "序列名称，例如 FS2026A。"
+        },
+        "certificate_number": {
+          "label": "软件认证编号",
+          "help": "软件的 AT 认证编号。"
+        },
+        "transmission": {
+          "label": "传输方式",
+          "help": "每月 SAF-T 文件或实时网络服务。"
+        }
+      },
+      "options": {
+        "transmission": {
+          "saft_monthly": "每月 SAF-T 文件",
+          "realtime_ws": "实时网络服务"
+        }
+      },
+      "prepare": {
+        "0": "经 AT（Autoridade Tributaria）认证的开票软件，或经认证的服务商",
+        "1": "在 AT 登记的单据序列，AT 会返回用于 ATCUD 的验证码",
+        "2": "实时发送单据时：具有开票权限的 AT 网络服务子用户（WFA/WSE）"
+      },
+      "dates": {
+        "0": "自2023年1月1日起，所有税务单据须包含 ATCUD + QR 码 [SEC]",
+        "1": "Portaria 195/2020 规定了 QR 码内容 [OFF]",
+        "2": "2026年起所有供应商须使用 B2G CIUS-PT 电子发票 [SEC]",
+        "3": "2027年需合格电子签名的说法尚未核实 [MEM]"
+      },
+      "notes": {
+        "0": "软件必须经过 AT 认证，且耗时较长（产品完成后约 30 天 [SEC]）；使用经认证的服务商可能比自行认证更省成本。",
+        "1": "AT 网络服务端点、认证方式及 RSA 哈希链均凭记忆整理 [MEM]。"
+      }
+    },
+    "SA": {
+      "fields": {
+        "private_key": {
+          "label": "设备私钥（PEM）- 由 generate-csr 操作写入",
+          "help": "本解决方案单元的 EC 私钥。永不离开服务器；一旦丢失须重新入网。"
+        },
+        "csid_certificate": {
+          "label": "合规 CSID（binarySecurityToken）- 由 compliance-csid 写入"
+        },
+        "csid_secret": {
+          "label": "合规 CSID Secret - 由 compliance-csid 写入"
+        },
+        "csid_request_id": {
+          "label": "合规请求 ID - 由 compliance-csid 写入"
+        },
+        "production_certificate": {
+          "label": "生产 CSID（binarySecurityToken）- 由 production-csid 写入"
+        },
+        "production_secret": {
+          "label": "生产 CSID Secret - 由 production-csid 写入"
+        },
+        "production_request_id": {
+          "label": "生产 CSID 请求 ID - 由 production-csid 写入"
+        },
+        "seller_vat_number": {
+          "label": "卖方增值税号，15 位数字，以 3 开头并以 3 结尾（默认：餐厅档案税号）"
+        },
+        "seller_name": {
+          "label": "卖方注册名称（默认：餐厅档案法定名称）"
+        },
+        "seller_crn": {
+          "label": "商业登记号（CRN）"
+        },
+        "seller_street": {
+          "label": "卖方街道名称"
+        },
+        "seller_building_number": {
+          "label": "卖方门牌号（4 位数字）"
+        },
+        "seller_district": {
+          "label": "卖方街区"
+        },
+        "seller_city": {
+          "label": "卖方城市"
+        },
+        "seller_postal_code": {
+          "label": "卖方邮政编码（5 位数字）"
+        },
+        "zatca_stage": {
+          "label": "ZATCA 环境（默认：沙箱为 developer-portal，生产为 core）"
+        },
+        "invoice_mode": {
+          "label": "auto = B2B（买方有增值税号）开具需清关的标准发票，其余均为简化发票"
+        },
+        "invoice_type_mask": {
+          "label": "本单元用于 CSR / 合规检查的发票类型（1100 两者，1000 标准，0100 简化）"
+        },
+        "branch_name": {
+          "label": "分店名称（CSR 组织单位）"
+        },
+        "industry": {
+          "label": "CSR 所用行业 / 业务类别",
+          "help": "例如 Restaurants"
+        },
+        "egs_solution_name": {
+          "label": "EGS 序列号中的解决方案名称（1-...）"
+        },
+        "egs_model": {
+          "label": "EGS 序列号中的型号（2-...）"
+        },
+        "key_curve": {
+          "label": "设备密钥曲线（ZATCA SDK 使用 secp256k1；prime256v1 = P-256）"
+        },
+        "csr_template_name": {
+          "label": "CSR 证书模板名称覆盖"
+        },
+        "zero_rated_reason_code": {
+          "label": "零税率行的 VATEX-SA 原因代码"
+        },
+        "exempt_reason_code": {
+          "label": "免税行的 VATEX-SA 原因代码"
+        },
+        "accept_language": {
+          "label": "ZATCA 消息语言"
+        },
+        "utc_offset_minutes": {
+          "label": "IssueDate / IssueTime 相对 UTC 向东偏移的分钟数（沙特阿拉伯 = 180）"
+        },
+        "use_utc_timestamps": {
+          "label": "以 UTC 写入 IssueDate / IssueTime / QR 时间戳，末尾带 Z"
+        },
+        "base_url": {
+          "label": "基础 URL 覆盖（默认 https://gw-fatoora.zatca.gov.sa/e-invoicing/<environment>）"
+        },
+        "timeout_ms": {
+          "label": "请求超时（毫秒）"
+        },
+        "max_attempts": {
+          "label": "超过 24 小时报送期限后、单据标记为失败前的自动重试次数"
+        },
+        "mock": {
+          "label": "测试模式：以预设应答模拟 ZATCA，不发送任何数据"
+        },
+        "mock_result": {
+          "label": "测试模式：预设应答（接受、警告或拒绝）"
+        }
+      },
+      "options": {
+        "zatca_stage": {
+          "developer-portal": "开发者门户",
+          "simulation": "模拟环境",
+          "core": "Core（生产）"
+        },
+        "invoice_mode": {
+          "auto": "自动（B2B 为标准发票，其余为简化发票）",
+          "simplified_only": "仅简化发票"
+        },
+        "invoice_type_mask": {
+          "1100": "两者（1100）",
+          "1000": "仅标准（1000）",
+          "0100": "仅简化（0100）"
+        },
+        "accept_language": {
+          "en": "英语",
+          "ar": "阿拉伯语"
+        },
+        "mock_result": {
+          "accepted": "已接受",
+          "warning": "已接受（含警告）",
+          "rejected": "已拒绝"
+        }
+      },
+      "prepare": {
+        "0": "每台设备（EGS 单元）的 Fatoora 门户 OTP，随后完成合规测试并获取生产 CSID",
+        "1": "增值税登记号和商业登记"
+      },
+      "dates": {
+        "0": "第一阶段（生成）自2021年12月4日起 [OFF]",
+        "1": "第二阶段（集成）分批实施；第 24 批 2026年6月30日，第 25 批 2027年2月1日 [SEC]"
+      },
+      "notes": {
+        "0": "已实现。清关（B2B）和报送（B2C），XAdES-B-B 签名，ICV/PIH 链，TLV QR 码。"
+      }
+    },
+    "TR": {
+      "fields": {
+        "integrator_username": {
+          "label": "集成商用户名",
+          "help": "私营集成商处的账户。"
+        },
+        "integrator_password": {
+          "label": "集成商密码",
+          "help": "集成商账户的密码。"
+        },
+        "integrator_api_key": {
+          "label": "集成商 API 密钥",
+          "help": "当集成商使用密钥时需要。"
+        },
+        "integrator_name": {
+          "label": "集成商名称",
+          "help": "私营集成商的名称。"
+        },
+        "integrator_base_url": {
+          "label": "集成商 API 基础 URL",
+          "help": "集成商 API 的根 URL（专有接口，各集成商不同）。"
+        },
+        "vkn": {
+          "label": "税号（VKN）",
+          "help": "10 位数字；TCKN 为 11 位。"
+        },
+        "invoice_prefix": {
+          "label": "发票序列前缀",
+          "help": "e-Fatura / e-Arsiv 序列的三个字母。"
+        },
+        "document_type": {
+          "label": "单据类型",
+          "help": "已注册用户使用 e-Fatura，否则使用 e-Arsiv。"
+        },
+        "okc_serial": {
+          "label": "OKC 设备序列号",
+          "help": "YN OKC 收银机的序列号。"
+        }
+      },
+      "options": {
+        "document_type": {
+          "e-arsiv": "e-Arsiv",
+          "e-fatura": "e-Fatura",
+          "auto": "自动"
+        }
+      },
+      "prepare": {
+        "0": "由 Kamu SM 签发的 Mali Muhur（合格印章），或由集成商在其端签名",
+        "1": "与 GIB 批准的私营集成商（ozel entegrator）签订合同",
+        "2": "税控收据：经型式认可的新一代收银机（YN OKC）及制造商集成"
+      },
+      "dates": {
+        "0": "自2027年1月1日起所有发票使用 e-Arsiv [SEC]",
+        "1": "UBL-TR 代码表包已更新，自2026年9月14日起生效 [SEC]",
+        "2": "营业额超过门槛（300 万土耳其里拉）或属于指定行业的纳税人须使用 e-Fatura [SEC]"
+      },
+      "notes": {
+        "0": "所有国家中证据最薄弱：无法访问 gib.gov.tr，因此此处所有内容均为 [SEC]。",
+        "1": "UBL-TR 1.2.1 封装于 SBDH ZIP 中，XAdES-BES 签名；没有标准的集成商 API。",
+        "2": "OKC 税控收据需要经批准的硬件以及制造商特定的 GMP-3 集成，属于独立项目。"
+      }
+    }
   }
 }

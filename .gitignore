@@ -6,3 +6,6 @@ storybook-static/
 .env*.local
 .vite/
 .DS_Store
+
+# Test accounts for local E2E testing (never commit)
+docs/qa/test-accounts.local.md
