@@ -1,8 +1,20 @@
+import {
+  currentReportPaper,
+  withReportPaper,
+} from "../../lib/report-paper";
+
 /*
- * Print a self-contained HTML page (a receipt)
- * through a hidden iframe, then remove it.
+ * Print a self-contained HTML page (a receipt,
+ * an invoice, a statement) through a hidden
+ * iframe, then remove it. The page takes the
+ * paper size chosen on the letterhead (current
+ * branch, else the restaurant, else A4).
  */
 export function printHtml(html: string): void {
+  void currentReportPaper().then((paper) => printNow(withReportPaper(html, paper)));
+}
+
+function printNow(html: string): void {
   const frame = document.createElement("iframe");
 
   frame.setAttribute("aria-hidden", "true");

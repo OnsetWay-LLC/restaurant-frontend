@@ -21,8 +21,15 @@ import {
   ConfirmDialog,
   DescriptionItem,
   DescriptionList,
+  DevicePrinterCard,
   EmptyState,
   InfoBanner,
+  PRINTER_CONNECTIONS,
+  DEVICE_PAPER_SIZES,
+  testPageHtml,
+  type DevicePaper,
+  type DevicePrinterCardLabels,
+  type DevicePrinterSettings,
 } from "@onsetway/ui";
 
 import {
@@ -39,6 +46,14 @@ import {
 import {
   usePos,
 } from "./pos-context";
+
+import {
+  printHtml,
+} from "./print";
+
+import {
+  POS_PRINTER_KEY,
+} from "./printer-settings";
 
 import {
   forgetDevice,
@@ -84,6 +99,8 @@ export function DeviceView() {
         )}
       </div>
 
+      <PrinterCard />
+
       <SyncPanel />
 
       <ConfirmDialog
@@ -101,6 +118,53 @@ export function DeviceView() {
       />
     </div>
   );
+}
+
+/*
+ * This device's printer and paper (kept on the
+ * device). Receipts, invoices and the Z report
+ * use them.
+ */
+function PrinterCard() {
+  const { t } = useTranslation("pos/pos");
+  const pos = usePos();
+  const dir = i18n.dir(i18n.language) === "rtl" ? "rtl" : "ltr";
+  const labels: DevicePrinterCardLabels = {
+    title: t("printer.title"),
+    hint: t("printer.hint"),
+    connection: t("printer.connection"),
+    connections: Object.fromEntries(PRINTER_CONNECTIONS.map((value) => [value, { title: t(`printer.connections.${value}`), description: t(`printer.connections.${value}Hint`) }])) as DevicePrinterCardLabels["connections"],
+    unsupported: t("printer.unsupported"),
+    unsupportedNotice: t("printer.unsupportedNotice"),
+    directNotice: t("printer.directNotice"),
+    networkNotice: t("printer.networkNotice"),
+    host: t("printer.host"),
+    hostHint: t("printer.hostHint"),
+    hostError: t("printer.hostError"),
+    port: t("printer.port"),
+    portError: t("printer.portError"),
+    paper: t("printer.paper"),
+    papers: Object.fromEntries(DEVICE_PAPER_SIZES.map((value) => [value, t(`printer.papers.${value}`)])) as Record<DevicePaper, string>,
+    paperHint: (paper) => t(`printer.paperHints.${paper}`),
+    copies: t("printer.copies"),
+    fewer: t("printer.fewer"),
+    more: t("printer.more"),
+    autoPrint: t("printer.autoPrint"),
+    autoPrintHint: t("printer.autoPrintHint"),
+    test: t("printer.test"),
+    storedHere: t("printer.storedHere"),
+  };
+  const testPrint = (settings: DevicePrinterSettings) =>
+    printHtml(
+      testPageHtml({
+        title: t("printer.testTitle"),
+        lines: [t("printer.testDevice", { name: pos.terminal.name }), t("printer.testPaper", { paper: t(`printer.papers.${settings.paper}`) }), t("printer.testCopies", { count: settings.copies }), new Date().toLocaleString(i18n.language)],
+        language: i18n.language,
+        dir,
+      }),
+    );
+
+  return <DevicePrinterCard storageKey={POS_PRINTER_KEY} labels={labels} dir={dir} onTestPrint={testPrint} />;
 }
 
 function SyncPanel() {

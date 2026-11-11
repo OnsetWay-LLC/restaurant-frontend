@@ -87,6 +87,10 @@ import {
 } from "./use-print-invoice";
 
 import {
+  posPrinter,
+} from "./printer-settings";
+
+import {
   LoyaltyPaySheet,
   LoyaltyPayTiles,
   type LoyaltyPayKind,
@@ -186,6 +190,12 @@ export function PaymentSheet({ order, ctl, method: initial, shareId, shareAmount
         setDone(result);
 
         if (!result.provisional) ctl.refetchPayments();
+
+        // Device → Printer and paper: print the receipt as soon as it is paid.
+        if (result.order.status === "paid" && posPrinter().autoPrint) {
+          if (result.provisional) printProvisional(result.order, result.payments);
+          else void print(result.order.id);
+        }
       },
     });
 

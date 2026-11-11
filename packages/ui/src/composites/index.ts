@@ -78,3 +78,5 @@ export * from "./step-nav";
 export * from "./device-frame";
 
 export * from "./zoom-viewer";
+
+export * from "./device-printer";

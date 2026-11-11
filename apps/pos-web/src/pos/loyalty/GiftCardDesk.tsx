@@ -18,6 +18,8 @@ import { usePos } from "../pos-context";
 
 import { errorMessage } from "../pos-errors";
 
+import { printGiftCardSlip } from "../print";
+
 import { SheetFrame } from "../SheetFrame";
 
 import { giftCardBalance, listCardTypes, reloadGiftCard, sellGiftCard, type CardBalance, type IssuedCard } from "./loyalty-api";
@@ -48,7 +50,20 @@ function Issued({ issued, currency }: { issued: IssuedCard; currency: string }) 
       )}
       <p className="type-body-sm text-fg">{t("giftDesk.balance", { amount: formatMoney(issued.card.balance, currency, i18n.language) })}</p>
       <InfoBanner tone="warning" title={t("giftDesk.onceWarning")} />
-      <Button variant="outline" className="w-full rounded-xl" onClick={() => window.print()}>
+      <Button
+        variant="outline"
+        className="w-full rounded-xl"
+        onClick={() =>
+          printGiftCardSlip({
+            title: t("giftDesk.issuedTitle"),
+            number,
+            pin: issued.pin ?? null,
+            balance: t("giftDesk.balance", { amount: formatMoney(issued.card.balance, currency, i18n.language) }),
+            note: t("giftDesk.onceWarning"),
+            dir: i18n.dir() === "rtl" ? "rtl" : "ltr",
+          })
+        }
+      >
         <Printer aria-hidden="true" className="size-4" />
         {t("giftDesk.print")}
       </Button>

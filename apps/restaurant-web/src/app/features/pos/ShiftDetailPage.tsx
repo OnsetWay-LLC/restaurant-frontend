@@ -75,6 +75,11 @@ import {
   Fact,
 } from "./pos-ui";
 
+import {
+  useReportPaper,
+  withReportPaper,
+} from "../../lib/report-paper";
+
 const SESSION_TONE = { open: "success", closed: "neutral", variance_flagged: "danger", reconciled: "info" } as const;
 
 function ReportView({
@@ -226,6 +231,7 @@ function ZPrintTab({
   const { t } = useTranslation("restaurant/pos");
   const frame = useRef<HTMLIFrameElement>(null);
   const query = useZPrint(shiftId, true);
+  const paper = useReportPaper();
 
   if (query.isPending) return <Skeleton className="h-96 w-full" />;
   if (query.isError) return <QueryErrorState error={query.error} onRetry={() => void query.refetch()} />;
@@ -243,7 +249,7 @@ function ZPrintTab({
           {t("shifts.printZ")}
         </Button>
       </div>
-      <iframe ref={frame} title={t("shifts.zPrint")} sandbox="allow-same-origin allow-modals" srcDoc={query.data ?? ""} className="h-[70vh] w-full rounded-card border border-border bg-white" />
+      <iframe ref={frame} title={t("shifts.zPrint")} sandbox="allow-same-origin allow-modals" srcDoc={withReportPaper(query.data ?? "", paper)} className="h-[70vh] w-full rounded-card border border-border bg-white" />
     </div>
   );
 }

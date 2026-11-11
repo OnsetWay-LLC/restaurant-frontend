@@ -1,6 +1,7 @@
 import {
   Cable,
   Hash,
+  Printer,
 } from "lucide-react";
 
 import type {
@@ -19,6 +20,14 @@ import {
 import {
   DocumentNumberingPage,
 } from "./numbering/DocumentNumberingPage";
+
+import {
+  PrintersPage,
+} from "./printers/PrintersPage";
+
+import {
+  PRINTERS,
+} from "./printers/printers-logic";
 
 /*
  * ==========================================
@@ -48,5 +57,15 @@ export const PLATFORM_SETTINGS_FEATURES: FeatureDefinition[] = [
     icon: Cable,
     permission: GLUE.view,
     element: <GlueSettingsPage />,
+  },
+  {
+    key: "printers",
+    section: "settings",
+    path: "settings/printers",
+    labelKey: "navigation.printers",
+    descriptionKey: "features.printers",
+    icon: Printer,
+    permission: PRINTERS.view,
+    element: <PrintersPage />,
   },
 ];

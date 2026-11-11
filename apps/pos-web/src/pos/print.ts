@@ -1,4 +1,9 @@
 import {
+  applyPaper,
+  printDocument,
+} from "@onsetway/ui";
+
+import {
   formatMoney,
   formatQuantity,
 } from "./money";
@@ -9,6 +14,10 @@ import type {
   PaymentsReply,
 } from "./pos-types";
 
+import {
+  posPrinter,
+} from "./printer-settings";
+
 /*
  * ==========================================
  * PRINTING (contract §14: the UI prints)
@@ -16,31 +25,15 @@ import type {
  *
  * A hidden iframe gets the page and prints
  * it; the cashier's screen stays as it is.
+ * Every page is fitted to this device's paper
+ * (80 / 58 mm roll, A4, A5) and printed as many
+ * times as the device asks.
  */
 export function printHtml(html: string) {
-  const frame = document.createElement("iframe");
-
-  frame.setAttribute("aria-hidden", "true");
-  frame.style.position = "fixed";
-  frame.style.width = "0";
-  frame.style.height = "0";
-  frame.style.border = "0";
-  frame.style.insetInlineStart = "-9999px";
-  document.body.appendChild(frame);
-
-  const done = () => window.setTimeout(() => frame.remove(), 1000);
-
-  frame.onload = () => {
-    try {
-      frame.contentWindow?.focus();
-      frame.contentWindow?.print();
-    } finally {
-      done();
-    }
-  };
-
-  frame.srcdoc = html;
+  printDocument(withDevicePaper(html));
 }
+
+export const withDevicePaper = (html: string) => applyPaper(html, posPrinter());
 
 const escape = (value: unknown) =>
   String(value ?? "")
@@ -48,6 +41,20 @@ const escape = (value: unknown) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+
+/*
+ * A sold gift card's slip (number, PIN once,
+ * balance) on this device's paper — never the
+ * whole cashier screen.
+ */
+export function printGiftCardSlip(slip: { title: string; number: string; pin: string | null; balance: string; note: string; dir: "rtl" | "ltr" }) {
+  printHtml(`<!doctype html><html dir="${slip.dir}"><head><meta charset="utf-8"><title>${escape(slip.title)}</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:8px;text-align:center}h1{font-size:16px;margin:0 0 8px}
+.n{font-family:monospace;font-size:18px;font-weight:700;direction:ltr;margin:6px 0}.p{font-family:monospace;font-size:22px;font-weight:700;letter-spacing:4px;direction:ltr}
+p{margin:6px 0;font-size:12px}</style></head><body>
+<h1>${escape(slip.title)}</h1><div class="n">${escape(slip.number)}</div>${slip.pin ? `<div class="p">${escape(slip.pin)}</div>` : ""}
+<p>${escape(slip.balance)}</p><p>${escape(slip.note)}</p></body></html>`);
+}
 
 export interface InvoiceLabels {
   title: string;

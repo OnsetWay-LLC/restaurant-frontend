@@ -17,8 +17,11 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  applyPaper,
   Badge,
   Button,
+  DEVICE_PAPER_SIZES,
+  DevicePrinterCard,
   EmptyState,
   FormField,
   IconButton,
@@ -30,8 +33,14 @@ import {
   SheetContent,
   SheetFooter,
   Spinner,
+  PRINTER_CONNECTIONS,
+  printDocument,
   Switch,
+  testPageHtml,
   toast,
+  type DevicePaper,
+  type DevicePrinterCardLabels,
+  type DevicePrinterSettings,
 } from "@onsetway/ui";
 
 import {
@@ -163,6 +172,8 @@ export function KitchenSettings({ branchId }: { branchId: string }) {
         )}
       </section>
 
+      <KitchenPrinterCard />
+
       <section className="space-y-3">
         <h2 className="type-section-title text-fg">{t("kds.settings.stations")}</h2>
         {stations === null ? (
@@ -215,6 +226,55 @@ export function KitchenSettings({ branchId }: { branchId: string }) {
       </Sheet>
     </div>
   );
+}
+
+/*
+ * This screen's own printer and paper (kept on
+ * the device). Station printers above go through
+ * the server's print queue.
+ */
+const KDS_PRINTER_KEY = "onsetway:kds:printer";
+
+function KitchenPrinterCard() {
+  const { t } = useTranslation("kds/kds");
+  const dir = i18n.dir(i18n.language) === "rtl" ? "rtl" : "ltr";
+  const labels: DevicePrinterCardLabels = {
+    title: t("kds.devicePrinter.title"),
+    hint: t("kds.devicePrinter.hint"),
+    connection: t("kds.devicePrinter.connection"),
+    connections: Object.fromEntries(PRINTER_CONNECTIONS.map((value) => [value, { title: t(`kds.devicePrinter.connections.${value}`), description: t(`kds.devicePrinter.connections.${value}Hint`) }])) as DevicePrinterCardLabels["connections"],
+    unsupported: t("kds.devicePrinter.unsupported"),
+    unsupportedNotice: t("kds.devicePrinter.unsupportedNotice"),
+    directNotice: t("kds.devicePrinter.directNotice"),
+    networkNotice: t("kds.devicePrinter.networkNotice"),
+    host: t("kds.devicePrinter.host"),
+    hostHint: t("kds.devicePrinter.hostHint"),
+    hostError: t("kds.devicePrinter.hostError"),
+    port: t("kds.devicePrinter.port"),
+    portError: t("kds.devicePrinter.portError"),
+    paper: t("kds.devicePrinter.paper"),
+    papers: Object.fromEntries(DEVICE_PAPER_SIZES.map((value) => [value, t(`kds.devicePrinter.papers.${value}`)])) as Record<DevicePaper, string>,
+    paperHint: (paper) => t(`kds.devicePrinter.paperHints.${paper}`),
+    copies: t("kds.devicePrinter.copies"),
+    fewer: t("kds.devicePrinter.fewer"),
+    more: t("kds.devicePrinter.more"),
+    test: t("kds.devicePrinter.test"),
+    storedHere: t("kds.devicePrinter.storedHere"),
+  };
+  const testPrint = (settings: DevicePrinterSettings) =>
+    printDocument(
+      applyPaper(
+        testPageHtml({
+          title: t("kds.devicePrinter.testTitle"),
+          lines: [t("kds.devicePrinter.testPaper", { paper: t(`kds.devicePrinter.papers.${settings.paper}`) }), new Date().toLocaleString(i18n.language)],
+          language: i18n.language,
+          dir,
+        }),
+        settings,
+      ),
+    );
+
+  return <DevicePrinterCard storageKey={KDS_PRINTER_KEY} labels={labels} dir={dir} onTestPrint={testPrint} />;
 }
 
 function toDraft(values: KdsSettings): Record<NumberKey, string> & { course_auto_hold: boolean } {

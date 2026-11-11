@@ -60,6 +60,10 @@ import type {
 } from "./pos-types";
 
 import {
+  withDevicePaper,
+} from "./print";
+
+import {
   lastClosedShift,
 } from "./shift-memory";
 
@@ -242,7 +246,7 @@ function ZPrint({ html, onClose }: { html: string; onClose: () => void }) {
         </Button>
       }
     >
-      <iframe ref={frame} title={t("reports.printZ")} srcDoc={html} sandbox="allow-modals allow-same-origin" className="h-[70vh] w-full rounded-xl border border-border bg-white" />
+      <iframe ref={frame} title={t("reports.printZ")} srcDoc={withDevicePaper(html)} sandbox="allow-modals allow-same-origin" className="h-[70vh] w-full rounded-xl border border-border bg-white" />
     </SheetFrame>
   );
 }
