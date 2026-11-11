@@ -17,6 +17,10 @@ import {
 } from "@onsetway/access-control";
 
 import {
+  qrPath,
+} from "@onsetway/menu-renderer";
+
+import {
   formatDateTime,
   i18n,
   useTranslation,
@@ -78,6 +82,21 @@ import {
   Fact,
 } from "./pos-ui";
 
+import {
+  SaleEinvoiceCard,
+} from "../tax/einvoicing/SaleEinvoiceCard";
+
+import {
+  useSaleQr,
+} from "../tax/einvoicing/ein.api";
+
+import {
+  effectiveEinvoice,
+  printableQr,
+  qrSvg,
+  saleEinvoiceOf,
+} from "../tax/einvoicing/sale-einvoice";
+
 /*
  * ==========================================
  * INVOICE — /pos/invoices/:id (POS §6.2)
@@ -100,6 +119,17 @@ export function InvoiceDetailPage() {
   const invoice = query.data;
   const lines = invoice ? receiptLines(invoice, language) : [];
   const payments = invoice?.snapshot?.payments ?? [];
+  const saleQr = useSaleQr("pos_invoice", invoice?.id);
+
+  /*
+   * EIN §7: the QR printed under the receipt
+   * (placeholder → a visible "not valid" line).
+   */
+  const receiptQr = (doc: Invoice) => {
+    const qr = printableQr(effectiveEinvoice(saleEinvoiceOf(doc.einvoice), saleQr.data));
+
+    return qr ? { svg: qrSvg(qrPath(qr.payload), 32), note: qr.placeholder ? t("invoices.einvoicePending") : null } : null;
+  };
 
   const print = (doc: Invoice, stamp?: string) =>
     printHtml(
@@ -122,6 +152,7 @@ export function InvoiceDetailPage() {
         ],
         payments: (doc.snapshot?.payments ?? []).map((row) => [t(`methods.${row.method}`), format(row.amount)] as [string, string]),
         money: (value) => format(value),
+        qr: receiptQr(doc),
       }),
     );
 
@@ -209,6 +240,7 @@ export function InvoiceDetailPage() {
                   <Fact label={t("invoices.tips")} value={format(invoice.tip_total)} />
                 </dl>
               </Card>
+              <SaleEinvoiceCard sourceType="pos_invoice" sourceId={invoice.id} field={saleEinvoiceOf(invoice.einvoice)} />
             </div>
           ),
         },

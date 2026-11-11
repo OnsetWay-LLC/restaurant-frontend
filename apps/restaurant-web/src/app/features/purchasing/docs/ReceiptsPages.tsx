@@ -97,6 +97,10 @@ import {
 } from "../purchasing-permissions";
 
 import {
+  ReceiptSuggestionLinks,
+} from "../gaps/ReceiptSuggestionLinks";
+
+import {
   useSuppliers,
 } from "../suppliers/suppliers.queries";
 
@@ -1057,6 +1061,11 @@ export function GoodsReceiptDetailPage() {
                           {receipt.order_number}
                         </Link>
                       )}
+                      <ReceiptSuggestionLinks
+                        receiptId={receipt.id}
+                        status={receipt.status}
+                        lines={receipt.lines}
+                      />
                       <div className="overflow-x-auto rounded-card border border-border">
                         <Table>
                           <TableHeader>

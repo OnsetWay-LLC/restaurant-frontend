@@ -164,6 +164,51 @@ export function drilldownTab(key: string): { path: string; tab?: string } | null
   return null;
 }
 
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/*
+ * The link a cost category opens: its screen
+ * with the same branch and dates in the query
+ * (and the meal kind for meals).
+ */
+export function drilldownHref(key: string, filters: { branch: string; from: string; to: string }): string | null {
+  const target = drilldownTab(key);
+
+  if (!target) return null;
+
+  const params = new URLSearchParams();
+
+  if (filters.branch) params.set("branch", filters.branch);
+  if (DAY.test(filters.from)) params.set("from", filters.from);
+  if (DAY.test(filters.to)) params.set("to", filters.to);
+  if (key === "staff_meals") params.set("kind", "staff_meal");
+  if (key === "hospitality" || key === "complimentary") params.set("kind", key);
+
+  const query = params.toString();
+
+  return query ? `${target.path}?${query}` : target.path;
+}
+
+/*
+ * What a drilldown link put in the URL:
+ * `branch`, `from`, `to` (and `kind`). Bad
+ * dates are dropped.
+ */
+export function drilldownFilters(params: URLSearchParams): { branch_id?: string; from?: string; to?: string; kind?: string } {
+  const out: { branch_id?: string; from?: string; to?: string; kind?: string } = {};
+  const branch = params.get("branch")?.trim();
+  const from = params.get("from") ?? "";
+  const to = params.get("to") ?? "";
+  const kind = params.get("kind") ?? "";
+
+  if (branch) out.branch_id = branch;
+  if (DAY.test(from)) out.from = from;
+  if (DAY.test(to)) out.to = to;
+  if (kind === "staff_meal" || kind === "hospitality" || kind === "complimentary") out.kind = kind;
+
+  return out;
+}
+
 // ---------- HACCP (§3) ----------
 export function limitsProblem(min: string, max: string): "none" | "order" | null {
   if (!min.trim() && !max.trim()) return "none";

@@ -3,6 +3,10 @@ import {
 } from "react";
 
 import {
+  useSearchParams,
+} from "react-router-dom";
+
+import {
   useCan,
 } from "@onsetway/access-control";
 
@@ -52,6 +56,7 @@ import {
 import {
   approvalActions,
   approvalTone,
+  drilldownFilters,
 } from "./qlt-logic";
 
 /*
@@ -109,7 +114,12 @@ function MealsTab() {
   const canCreate = useCan(QLT.mealCreate);
   const perms = { approve: useCan(QLT.mealApprove), void: useCan(QLT.mealVoid) };
   const current = useCurrentBranchId();
-  const [filters, setFilters] = useState({ branch_id: current, kind: "", status: "", from: "", to: "" });
+  const [params] = useSearchParams();
+  const [filters, setFilters] = useState(() => {
+    const linked = drilldownFilters(params);
+
+    return { branch_id: linked.branch_id ?? current, kind: linked.kind ?? "", status: "", from: linked.from ?? "", to: linked.to ?? "" };
+  });
   const query = qlt.useAreaList<StaffMeal>(["meals", filters], `${Q}/staff-meals`, Object.fromEntries(Object.entries(filters).filter(([, value]) => value)));
   const send = qlt.useAreaSend();
   const run = useRun();

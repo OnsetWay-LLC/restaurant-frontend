@@ -49,6 +49,10 @@ import {
 } from "../security/users/users.queries";
 
 import {
+  SeoCard,
+} from "./SeoCard";
+
+import {
   directSettingsProblems,
   useDirectSettings,
   useSaveDirectSettings,
@@ -249,6 +253,7 @@ export function OnlineSettingsPage() {
       ) : (
         <SettingsForm key={branchId} branchId={branchId} data={settings.data} />
       )}
+      {branchId && <SeoCard key={branchId} branchId={branchId} />}
     </section>
   );
 }

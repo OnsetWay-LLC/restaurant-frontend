@@ -1,3 +1,7 @@
+import type {
+  DocumentRejection,
+} from "./einvoicing-logic";
+
 /*
  * ==========================================
  * E-INVOICING DOCUMENTS — PURE LOGIC (EIN §4–§5)
@@ -60,6 +64,8 @@ export interface EinDocument {
   accepted_at?: string | null;
   created_at?: string | null;
   updated_at?: string | null;
+  // W6 §1.2 (additive): the classified rejection
+  rejection?: DocumentRejection | null;
 }
 
 export interface EinAttempt {

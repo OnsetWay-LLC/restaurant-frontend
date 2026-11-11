@@ -3,6 +3,10 @@ import {
 } from "react";
 
 import {
+  useSearchParams,
+} from "react-router-dom";
+
+import {
   useCan,
 } from "@onsetway/access-control";
 
@@ -54,6 +58,7 @@ import {
 import {
   approvalActions,
   approvalTone,
+  drilldownFilters,
 } from "./qlt-logic";
 
 function useWasteReasons(activeOnly = true) {
@@ -68,7 +73,12 @@ function LogsTab() {
   const current = useCurrentBranchId();
   const branchName = useBranchName();
   const reasons = useWasteReasons();
-  const [filters, setFilters] = useState({ branch_id: current, status: "", stage: "", reason_code: "", from: "", to: "" });
+  const [params] = useSearchParams();
+  const [filters, setFilters] = useState(() => {
+    const linked = drilldownFilters(params);
+
+    return { branch_id: linked.branch_id ?? current, status: "", stage: "", reason_code: "", from: linked.from ?? "", to: linked.to ?? "" };
+  });
   const query = qlt.useAreaQuery<{ items?: WasteLog[]; total?: number; total_value?: string; by_reason?: { reason_code: string; value?: string; qty?: string }[] }>(["waste", filters], `${Q}/waste-logs`, {
     ...Object.fromEntries(Object.entries(filters).filter(([, value]) => value)),
     limit: 100,

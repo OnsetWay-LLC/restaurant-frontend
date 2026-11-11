@@ -66,6 +66,10 @@ import {
 } from "./dining-common";
 
 import {
+  ServiceHistoryCard,
+} from "./ServiceHistoryCard";
+
+import {
   serviceCode,
   serviceItemProblems,
   serviceSettingsProblems,
@@ -391,6 +395,8 @@ export function ServiceCallsPage() {
       {settings.data && <SettingsCard key={branchId} branchId={branchId} data={settings.data} />}
 
       {canReport && branchId && <ReportCard branchId={branchId} />}
+
+      {canReport && branchId && <ServiceHistoryCard key={branchId} branchId={branchId} />}
 
       {editing && <ItemSheet branchId={branchId} item={editing === "new" ? null : editing} nextOrder={items.length + 1} onClose={() => setEditing(null)} />}
       {deleting && (

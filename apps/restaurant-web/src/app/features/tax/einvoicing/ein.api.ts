@@ -13,6 +13,11 @@ import {
   cleanQuery,
 } from "../../../lib/file-download";
 
+import {
+  createIdempotencyKey,
+  IDEMPOTENCY_HEADER,
+} from "../../../lib/idempotency";
+
 import type {
   EinAttempt,
   EinDocument,
@@ -20,6 +25,12 @@ import type {
   EinSourceType,
   EinSummary,
 } from "./ein-documents";
+
+import {
+  qrStillMoving,
+  saleQrOf,
+  type SaleQr,
+} from "./sale-einvoice";
 
 import type {
   ComplianceResult,
@@ -172,6 +183,28 @@ export const useDocumentAction = () =>
  */
 export const useSubmitFor = () =>
   useEinWrite(async (body: { source_type: EinSourceType; source_id: string }) => (await api().post<EinDocument>("/einvoicing/documents/actions/submit-for", body)).data);
+
+/*
+ * §7 GET /qr: a sale's QR and its document (no
+ * error for the country). Asked again every
+ * 10 s while the QR is a placeholder on its way
+ * (about two minutes at most).
+ */
+export function useSaleQr(sourceType: EinSourceType, sourceId: string | undefined, enabled = true) {
+  return useQuery({
+    queryKey: [...KEY, "sale-qr", sourceType, sourceId],
+    queryFn: async () => saleQrOf((await api().get<SaleQr>("/einvoicing/qr", { params: { source_type: sourceType, source_id: sourceId } })).data),
+    enabled: Boolean(sourceId) && enabled,
+    retry: false,
+    refetchInterval: (query) => (qrStillMoving(query.state.data) && query.state.dataUpdateCount <= 12 ? 10_000 : false),
+  });
+}
+
+/*
+ * W6 §1.3: archive one accepted document now.
+ */
+export const useArchiveDocument = () =>
+  useEinWrite(async (id: string) => (await api().post<unknown>(`/einvoicing/documents/${id}/actions/archive`, {}, { headers: { [IDEMPOTENCY_HEADER]: createIdempotencyKey() } })).data);
 
 export const useRunQueue = () =>
   useEinWrite(async () => (await api().post<{ processed?: number; polled?: number; swept?: number }>("/einvoicing/documents/actions/run-queue", {})).data);

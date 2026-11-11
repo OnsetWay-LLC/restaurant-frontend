@@ -9,6 +9,7 @@ import {
   Power,
   ScrollText,
   SlidersHorizontal,
+  Tags,
 } from "lucide-react";
 
 import type {
@@ -34,6 +35,10 @@ import {
 import {
   DimensionsPage,
 } from "./DimensionsPage";
+
+import {
+  DimensionTagsPage,
+} from "./DimensionTagsPage";
 
 import {
   ORG,
@@ -133,6 +138,17 @@ export const ORG_GOVERNANCE_FEATURES: FeatureDefinition[] = [
     permission: ORG.dimensionManage,
     tenantOnly: true,
     element: <DimensionsPage />,
+  },
+  {
+    key: "org-dimension-tags",
+    section: "organization",
+    path: "organization/dimension-tags",
+    labelKey: "navigation.orgDimensionTags",
+    descriptionKey: "features.orgDimensionTags",
+    icon: Tags,
+    permission: ORG.dimensionManage,
+    tenantOnly: true,
+    element: <DimensionTagsPage />,
   },
   {
     key: "org-intercompany",

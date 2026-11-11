@@ -524,6 +524,12 @@ export interface ReceiptText {
   lines: ReceiptLine[];
   payments: [string, string][];
   money: (value: string) => string;
+  /*
+   * EIN §7: the e-invoice QR (inline SVG built
+   * from the QR text) and, while it's a
+   * placeholder, the "not a valid tax QR" line.
+   */
+  qr?: { svg: string; note?: string | null } | null;
 }
 
 /*
@@ -542,9 +548,9 @@ export function receiptHtml(receipt: ReceiptText): string {
   return `<!doctype html><html lang="${e(receipt.lang)}" dir="${receipt.dir}"><head><meta charset="utf-8"><title>${e(receipt.number)}</title><style>
 @page{size:80mm auto;margin:4mm}body{font-family:system-ui,sans-serif;font-size:12px;color:#000;margin:0}h1{font-size:15px;text-align:center;margin:0 0 4px}
 .c{text-align:center}.s{border:2px solid #000;font-weight:700;text-align:center;padding:2px;margin:6px 0}table{width:100%;border-collapse:collapse}td{padding:2px 0;vertical-align:top}
-.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}.x{font-size:10px;color:#333}hr{border:0;border-top:1px dashed #000;margin:6px 0}</style></head><body>
+.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}.x{font-size:10px;color:#333}hr{border:0;border-top:1px dashed #000;margin:6px 0}.q{text-align:center;margin-top:6px}.q svg{display:block;margin:0 auto}</style></head><body>
 <h1>${e(receipt.restaurant)}</h1><div class="c">${e(receipt.title)}</div><div class="c">${e(receipt.number)}</div><div class="c">${e(receipt.date)}</div>
-${receipt.stamp ? `<div class="s">${e(receipt.stamp)}</div>` : ""}<hr><table>${lines}</table><hr><table>${rows}</table>${payments ? `<hr><table>${payments}</table>` : ""}</body></html>`;
+${receipt.stamp ? `<div class="s">${e(receipt.stamp)}</div>` : ""}<hr><table>${lines}</table><hr><table>${rows}</table>${payments ? `<hr><table>${payments}</table>` : ""}${receipt.qr ? `<hr><div class="q">${receipt.qr.svg}${receipt.qr.note ? `<div class="s">${e(receipt.qr.note)}</div>` : ""}</div>` : ""}</body></html>`;
 }
 
 // ---------- my PIN (POS §1.2 PUT /pos/auth/pin) ----------

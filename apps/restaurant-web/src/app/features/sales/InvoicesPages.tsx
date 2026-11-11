@@ -121,6 +121,20 @@ import {
 } from "./sales-print";
 
 import {
+  SaleEinvoiceCard,
+} from "../tax/einvoicing/SaleEinvoiceCard";
+
+import {
+  useSaleQr,
+} from "../tax/einvoicing/ein.api";
+
+import {
+  effectiveEinvoice,
+  printableQr,
+  saleEinvoiceOf,
+} from "../tax/einvoicing/sale-einvoice";
+
+import {
   AllocationsTable,
   BranchSelect,
   CustomerName,
@@ -269,6 +283,13 @@ export function InvoiceDetailPage() {
   const query = useInvoice(id);
   const invoice = query.data && !query.isPlaceholderData ? query.data : undefined;
   const customer = useSalCustomer(invoice?.customer_id);
+  /*
+   * EIN §6: only issued invoices go to the tax
+   * authority (posted, or reversed after).
+   */
+  const issued = invoice?.status === "posted" || invoice?.status === "reversed";
+  const einvoiceField = saleEinvoiceOf(invoice?.einvoice);
+  const saleQr = useSaleQr("sal_invoice", invoice?.id, issued);
   const canSettings = useCan(SAL.settingsView);
   const settings = useSalSettings(canSettings);
   const action = useInvoiceAction();
@@ -375,7 +396,7 @@ export function InvoiceDetailPage() {
                   {t("common.edit")}
                 </Button>
               )}
-              <Button variant="outline" onClick={() => printInvoice(invoice, customer.data, printContext({ branchId: invoice.branch_id, customerName: customerLabel }))}>
+              <Button variant="outline" onClick={() => printInvoice(invoice, customer.data, printContext({ branchId: invoice.branch_id, customerName: customerLabel }), printableQr(effectiveEinvoice(einvoiceField, saleQr.data)))}>
                 <Printer aria-hidden="true" className="size-4" />
                 {t("common.print")}
               </Button>
@@ -426,6 +447,7 @@ export function InvoiceDetailPage() {
                           { label: t("fields.balance"), value: invoice.status === "posted" ? fromUnits(invoiceBalance(invoice)) : null, strong: true },
                         ]}
                       />
+                      {issued && <SaleEinvoiceCard sourceType="sal_invoice" sourceId={invoice.id} field={einvoiceField} fallbackStatus={invoice.e_invoice_status} />}
                     </div>
                   ),
                 },

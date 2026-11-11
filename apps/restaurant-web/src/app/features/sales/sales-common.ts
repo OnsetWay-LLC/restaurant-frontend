@@ -221,6 +221,9 @@ export interface Invoice {
   void_reason?: string | null;
   write_off_reason?: string | null;
   created_at?: string;
+  // EIN §6: the e-invoice beside the invoice
+  einvoice?: unknown;
+  e_invoice_status?: string | null;
   [key: string]: unknown;
 }
 

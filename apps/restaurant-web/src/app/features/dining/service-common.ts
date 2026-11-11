@@ -115,6 +115,96 @@ export function reportOf(data: unknown): ServiceReport {
   };
 }
 
+// ---------- history (C1 §8 GET /pos/service-calls/history) ----------
+export interface ServiceCallLine {
+  code: string;
+  names: Record<string, string | undefined>;
+  icon_key?: string | null;
+  quantity: number;
+}
+
+export interface ServiceCallRow {
+  id: string;
+  table_code: string | null;
+  section_name: string | null;
+  type: string | null;
+  note: string | null;
+  status: string;
+  is_red: boolean;
+  lines: ServiceCallLine[];
+  answered_by: string | null;
+  created_at: string | null;
+  acknowledged_at: string | null;
+  resolved_at: string | null;
+  response_seconds: number | null;
+}
+
+export const SERVICE_CALL_STATUSES = ["pending", "acknowledged", "resolved", "cancelled"] as const;
+
+export const HISTORY_PAGE = 25;
+
+const text = (value: unknown): string | null => (typeof value === "string" && value.trim() ? value : typeof value === "number" ? String(value) : null);
+
+/*
+ * The history reply's shape isn't spelled out
+ * (C1 §8): rows like the waiter's stream, as a
+ * list or a page. Read both, keep a total.
+ */
+export function historyOf(data: unknown): { items: ServiceCallRow[]; total: number } {
+  const rows = listOf<Record<string, unknown>>(data);
+  const box = (data && typeof data === "object" && !Array.isArray(data) ? data : {}) as Record<string, unknown>;
+  const items = rows.map((row) => ({
+    id: String(row.id ?? ""),
+    table_code: text(row.table_code),
+    section_name: text(row.section_name),
+    type: text(row.type),
+    note: text(row.note),
+    status: text(row.status) ?? "pending",
+    is_red: row.is_red === true || row.escalated === true || Boolean(row.escalated_at),
+    lines: Array.isArray(row.lines) ? (row.lines as ServiceCallLine[]).map((line) => ({ ...line, quantity: Number(line.quantity) || 1 })) : [],
+    answered_by: text(row.answered_by),
+    created_at: text(row.created_at),
+    acknowledged_at: text(row.acknowledged_at),
+    resolved_at: text(row.resolved_at),
+    response_seconds: row.response_seconds === null || row.response_seconds === undefined || !Number.isFinite(Number(row.response_seconds)) ? null : Number(row.response_seconds),
+  }));
+  const total = Number(box.total);
+
+  return { items, total: Number.isFinite(total) && total >= 0 ? total : items.length };
+}
+
+export function callStatusTone(status: string): "warning" | "info" | "success" | "neutral" {
+  if (status === "pending") return "warning";
+  if (status === "acknowledged") return "info";
+  if (status === "resolved") return "success";
+
+  return "neutral";
+}
+
+/*
+ * What the guest asked for, in the shown
+ * language ("Water ×2، Napkins"); a bare
+ * waiter call has no lines.
+ */
+export function callSummary(lines: readonly ServiceCallLine[], language: string, separator = "، "): string {
+  return lines
+    .map((line) => {
+      const name = line.names?.[language] || line.names?.ar || line.names?.en || "";
+
+      return name ? (line.quantity > 1 ? `${name} ×${line.quantity}` : name) : "";
+    })
+    .filter(Boolean)
+    .join(separator);
+}
+
+export function historyRangeProblem(from: string, to: string): "required" | "order" | null {
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+
+  if (!day.test(from) || !day.test(to)) return "required";
+
+  return from > to ? "order" : null;
+}
+
 // ---------- plumbing ----------
 function useServiceMutation<TVars, TResult>(fn: (vars: TVars) => Promise<TResult>) {
   const client = useQueryClient();
@@ -149,3 +239,6 @@ export const useSaveServiceSettings = () => useServiceMutation(({ branchId, body
 
 export const useServiceReport = (params: { branch_id: string; from: string; to: string; tz: string }, enabled = true) =>
   useQuery({ queryKey: ["dining", "service", "report", params], queryFn: async () => reportOf(await menuGet<unknown>("/pos/service-calls/report", params)), enabled: Boolean(params.branch_id) && enabled, placeholderData: keepPreviousData });
+
+export const useServiceHistory = (params: { branch_id: string; from: string; to: string; tz: string; page: number; limit: number }, enabled = true) =>
+  useQuery({ queryKey: ["dining", "service", "history", params], queryFn: async () => historyOf(await menuGet<unknown>("/pos/service-calls/history", params)), enabled: Boolean(params.branch_id) && enabled, placeholderData: keepPreviousData });

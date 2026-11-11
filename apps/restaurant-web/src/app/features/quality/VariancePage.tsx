@@ -4,6 +4,7 @@ import {
 
 import {
   Link,
+  useSearchParams,
 } from "react-router-dom";
 
 import {
@@ -52,7 +53,8 @@ import {
 
 import {
   ALLOCATION_KEYS,
-  drilldownTab,
+  drilldownFilters,
+  drilldownHref,
   rangeProblem,
 } from "./qlt-logic";
 
@@ -68,7 +70,16 @@ function VarianceTab() {
   const { t } = useTranslation("restaurant/quality");
   const canCompute = useCan(QLT.varianceCompute);
   const current = useCurrentBranchId();
-  const [filters, setFilters] = useState({ branch_id: current, date: yesterday(), status: "" });
+  const [params] = useSearchParams();
+  /*
+   * A drilldown (K4 §9) opens on its branch and
+   * the period's last day.
+   */
+  const [filters, setFilters] = useState(() => {
+    const linked = drilldownFilters(params);
+
+    return { branch_id: linked.branch_id ?? current, date: linked.to ?? yesterday(), status: "" };
+  });
   const query = qlt.useAreaQuery<{ computed?: boolean; open_orders?: number; needs_review_count?: number; items?: VarianceItem[] }>(
     ["variance", filters],
     `${Q}/variance`,
@@ -196,11 +207,11 @@ function AllocationTab() {
                       key: "key",
                       label: t("variance.category"),
                       render: (row) => {
-                        const target = drilldownTab(row.key);
+                        const target = drilldownHref(row.key, { branch: filters.branch_id, from: filters.from, to: filters.to });
 
                         return target ? (
                           <Link
-                            to={`${target.path}?branch=${filters.branch_id}&from=${filters.from}&to=${filters.to}`}
+                            to={target}
                             className="font-semibold text-brand-primary underline-offset-4 hover:underline focus-visible:underline"
                           >
                             {t(`variance.categories.${row.key}`, { defaultValue: row.key })}

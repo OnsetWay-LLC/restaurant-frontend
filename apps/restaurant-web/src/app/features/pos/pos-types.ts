@@ -268,6 +268,8 @@ export interface Invoice extends InvoiceSummary {
   service_charge: string;
   sales_tax: string;
   rounding_adjustment: string;
+  // EIN §6: the e-invoice beside the invoice
+  einvoice?: unknown;
   snapshot: {
     order?: { id?: string; daily_no?: number; order_type?: string };
     lines?: SnapshotLine[];

@@ -287,6 +287,18 @@ export function clampDays(value: string | null | undefined, fallback = 30): numb
   return Number.isInteger(days) && days >= 1 && days <= 365 ? days : fallback;
 }
 
+/*
+ * §4: posting a receipt with rejected
+ * quantities opens one return suggestion.
+ * Only a posted (or later reversed) receipt
+ * can have one.
+ */
+export function receiptHasSuggestion(status: string, lines: readonly { qty_rejected?: string | number | null }[]): boolean {
+  if (status !== "posted" && status !== "reversed") return false;
+
+  return lines.some((line) => Number(line.qty_rejected ?? 0) > 0);
+}
+
 export function daysLeftTone(days: number): "danger" | "warning" | "info" {
   return days <= 7 ? "danger" : days <= 14 ? "warning" : "info";
 }

@@ -15,6 +15,7 @@ import {
   Pencil,
   Send,
   ShieldAlert,
+  Tags,
   Trash2,
   Undo2,
   Users,
@@ -94,6 +95,18 @@ import {
   FxLineNote,
 } from "../fx/fx-ui";
 
+import {
+  CostCenterTagsSheet,
+} from "../cost-centers/CostCenterTagsSheet";
+
+import {
+  entryTagLines,
+} from "../cost-centers/cost-centers.logic";
+
+import {
+  N7,
+} from "../n7-common";
+
 /*
  * ==========================================
  * JOURNAL ENTRY — /accounting/journal-entries/:id
@@ -155,6 +168,19 @@ export function JournalEntryDetailPage() {
 
   const canViewSettings =
     useCan(ACC.periodView);
+
+  /*
+   * N7 §4: tag the whole posted entry's lines
+   * with cost centers (PUT /cost-centers/tags).
+   */
+  const canTag =
+    useCan(N7.centerTag);
+
+  const [
+    tagging,
+    setTagging,
+  ] =
+    useState(false);
 
   const settings =
     useAccountingSettings(
@@ -274,6 +300,20 @@ export function JournalEntryDetailPage() {
           actions:
             entry && actions ? (
               <div className="flex flex-wrap gap-2">
+                {canTag && entry.status === "posted" && entry.lines.length > 0 && (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      setTagging(true)
+                    }
+                  >
+                    <Tags
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("costCenters.tags.title")}
+                  </Button>
+                )}
                 {actions.submit && (
                   <Button
                     onClick={() =>
@@ -561,6 +601,17 @@ export function JournalEntryDetailPage() {
                 setDialog(null);
               }
             }}
+          />
+        )}
+
+      {entry &&
+        tagging && (
+          <CostCenterTagsSheet
+            entryId={entry.id}
+            lines={entryTagLines(entry.lines)}
+            onClose={() =>
+              setTagging(false)
+            }
           />
         )}
 

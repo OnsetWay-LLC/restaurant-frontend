@@ -587,6 +587,60 @@ export function namedProblems(values: NamedValues): Problems<NamedField> {
   return out;
 }
 
+// ---------- §4 dimension tags ----------
+/*
+ * What can carry dimension values. The
+ * contract leaves entity_type open; these
+ * are the organisation's own records that
+ * have a picker here.
+ */
+export const DIMENSION_TAG_ENTITIES = ["branch", "cost_center"] as const;
+
+export type DimensionTagEntity = (typeof DIMENSION_TAG_ENTITIES)[number];
+
+/*
+ * GET /dimension-tags: the reply's shape isn't
+ * fixed — `value_ids[]`, a list of tags with
+ * `value_id`, or the values themselves.
+ */
+export function tagValueIds(data: unknown): string[] {
+  const box = data && typeof data === "object" && !Array.isArray(data) ? (data as Record<string, unknown>) : null;
+  const direct = box?.value_ids;
+
+  if (Array.isArray(direct)) return [...new Set(direct.filter((id): id is string => typeof id === "string" && id !== ""))];
+
+  const rows = listOf<unknown>(box?.tags ?? data);
+  const ids = rows.map((row) => {
+    if (typeof row === "string") return row;
+    if (!row || typeof row !== "object") return "";
+
+    const item = row as Record<string, unknown>;
+    const id = item.value_id ?? item.dimension_value_id ?? item.id;
+
+    return typeof id === "string" ? id : "";
+  });
+
+  return [...new Set(ids.filter(Boolean))];
+}
+
+export function sameIdSet(a: readonly string[], b: readonly string[]): boolean {
+  if (a.length !== b.length) return false;
+
+  const set = new Set(a);
+
+  return b.every((id) => set.has(id));
+}
+
+/*
+ * One dimension's ticks replace only that
+ * dimension's part of the picked values.
+ */
+export function replaceDimensionPick(picked: readonly string[], dimensionValueIds: readonly string[], next: readonly string[]): string[] {
+  const own = new Set(dimensionValueIds);
+
+  return [...picked.filter((id) => !own.has(id)), ...next.filter((id) => own.has(id))];
+}
+
 // ---------- §5 intercompany ----------
 export interface IcValues {
   from_branch_id: string;

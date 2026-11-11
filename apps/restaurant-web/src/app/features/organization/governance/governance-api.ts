@@ -21,6 +21,7 @@ import {
 import {
   listOf,
   pageOf,
+  tagValueIds,
 } from "./governance.logic";
 
 import type {
@@ -198,6 +199,12 @@ export const useSaveDimensionValue = () =>
   useOrgMutation(({ dimensionId, id, body }: { dimensionId: string; id?: string; body: Record<string, unknown> }) =>
     id ? send<unknown>("patch", `/dimensions/${dimensionId}/values/${id}`, body) : send<unknown>("post", `/dimensions/${dimensionId}/values`, body),
   );
+
+export const useDimensionTags = (entityType: string, entityId: string) =>
+  useOrgQuery(["dimension-tags", entityType, entityId], async () => tagValueIds(await get<unknown>("/dimension-tags", { entity_type: entityType, entity_id: entityId })), Boolean(entityType && entityId), false);
+
+export const useSaveDimensionTags = () =>
+  useOrgMutation((body: { entity_type: string; entity_id: string; value_ids: string[] }) => send<unknown>("put", "/dimension-tags", body));
 
 export const useDeleteDimensionValue = () => useOrgMutation(({ dimensionId, id }: { dimensionId: string; id: string }) => send<unknown>("delete", `/dimensions/${dimensionId}/values/${id}`));
 

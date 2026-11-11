@@ -53,6 +53,10 @@ import {
   type WaiterRequest,
 } from "./qr-api";
 
+import {
+  watchServiceCalls,
+} from "./service-stream";
+
 const POLL_MS = 3000;
 const RING_MS = 4000;
 const BRANCH_KEY = "onsetway:pos:qr-branch";
@@ -100,6 +104,11 @@ export function WaiterCalls() {
   const [rejecting, setRejecting] = useState<{ id: string; reason: string } | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [serviceMode, setServiceMode] = useState(false);
+  /*
+   * C1 §8: the live service-call stream; while
+   * it delivers, only the QR orders are polled.
+   */
+  const [live, setLive] = useState(false);
   const counts = useRef<Map<string, number>>(new Map());
   const language = i18n.resolvedLanguage ?? "ar";
 
@@ -123,15 +132,16 @@ export function WaiterCalls() {
 
     let stop = false;
 
-    counts.current = new Map();
-
     const load = () =>
-      Promise.all([loadCalls(branchId), listDrafts(branchId)])
+      Promise.all([live ? null : loadCalls(branchId), listDrafts(branchId)])
         .then(([nextCalls, nextDrafts]) => {
           if (stop) return;
 
-          setServiceMode(nextCalls.service);
-          setRequests(nextCalls.rows);
+          if (nextCalls) {
+            setServiceMode(nextCalls.service);
+            setRequests(nextCalls.rows);
+          }
+
           setDrafts(nextDrafts);
           setFailure(null);
           setNow(Date.now());
@@ -145,7 +155,30 @@ export function WaiterCalls() {
       stop = true;
       window.clearInterval(timer);
     };
-  }, [branchId, t]);
+  }, [branchId, live, t]);
+
+  useEffect(() => {
+    if (!branchId) return;
+
+    counts.current = new Map();
+
+    const stop = watchServiceCalls({
+      branchId,
+      onSnapshot: (snapshot) => {
+        setServiceMode(true);
+        setRequests(snapshot.calls);
+        setFailure(null);
+        setNow(Date.now());
+      },
+      onLive: setLive,
+    });
+
+    // another branch starts from polling until its stream answers
+    return () => {
+      stop();
+      setLive(false);
+    };
+  }, [branchId]);
 
   /*
    * Chime while any call waits, every few
@@ -226,6 +259,7 @@ export function WaiterCalls() {
           <BellRing aria-hidden="true" className="size-5" />
           {t("callsTitle")}
           {waiting && <span className="size-2.5 animate-ping rounded-full bg-danger" aria-hidden="true" />}
+          {live && <Badge variant="success">{t("live")}</Badge>}
         </h2>
         {requests.length === 0 ? (
           <div className="rounded-card border border-border bg-surface py-8">

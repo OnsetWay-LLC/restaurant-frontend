@@ -1,6 +1,14 @@
 import {
+  qrPath,
+} from "@onsetway/menu-renderer";
+
+import {
   fromUnits,
 } from "../../lib/money";
+
+import {
+  qrSvg,
+} from "../tax/einvoicing/sale-einvoice";
 
 import {
   printHtml,
@@ -44,6 +52,7 @@ const STYLE = `
   table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #ddd;padding:6px;text-align:start}
   th{background:#f3f3f3}.num{text-align:end;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
   .totals{margin-inline-start:auto;width:280px;margin-top:12px}.totals td{border:0;padding:3px 6px}.totals .strong td{border-top:1px solid #111;font-weight:700}
+  .einv{display:flex;align-items:center;gap:12px;margin-top:16px;page-break-inside:avoid}.einv .pending{font-weight:700;border:2px solid #111;padding:4px 6px}
   @media print{body{margin:10mm}}
 `;
 
@@ -53,7 +62,18 @@ function page(ctx: PrintContext, title: string, body: string): string {
 
 const cell = (value: unknown, num = false) => `<td${num ? ' class="num"' : ""}>${escapeHtml(value)}</td>`;
 
-export function printInvoice(invoice: Invoice, customer: SalCustomer | null | undefined, ctx: PrintContext): void {
+/*
+ * EIN §6–§7: the e-invoice QR when e-invoicing
+ * is on for the sale; while it's a placeholder
+ * a clear line says it isn't a valid tax QR.
+ */
+function einvoiceBlock(ctx: PrintContext, qr: { payload: string; placeholder: boolean } | null | undefined): string {
+  if (!qr) return "";
+
+  return `<div class="einv">${qrSvg(qrPath(qr.payload), 30)}<div><div>${escapeHtml(ctx.t("print.einvoiceQr"))}</div>${qr.placeholder ? `<div class="pending">${escapeHtml(ctx.t("print.einvoicePending"))}</div>` : ""}</div></div>`;
+}
+
+export function printInvoice(invoice: Invoice, customer: SalCustomer | null | undefined, ctx: PrintContext, einvoice?: { payload: string; placeholder: boolean } | null): void {
   const { t, money, day } = ctx;
   const no = numberOf(invoice);
   const lines = (invoice.lines ?? [])
@@ -83,6 +103,7 @@ export function printInvoice(invoice: Invoice, customer: SalCustomer | null | un
       ${total(t("fields.credited"), invoice.credited_amount)}
     </tbody></table>
     ${invoice.notes ? `<h2>${escapeHtml(t("fields.notes"))}</h2><p>${escapeHtml(invoice.notes)}</p>` : ""}
+    ${einvoiceBlock(ctx, einvoice)}
   `;
 
   printHtml(page(ctx, no, body));

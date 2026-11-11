@@ -164,3 +164,16 @@ export function tagBody(entryId: string, tags: readonly EntryTag[]): { entry_id:
     })),
   };
 }
+
+/*
+ * The whole entry's lines for the tags sheet
+ * (from the entry page): one row per line,
+ * named by its account and note, never by an
+ * id.
+ */
+export function entryTagLines(lines: readonly { lineNo: number; accountName?: string | null; description?: string | null }[]): { line_no: number; label: string }[] {
+  return lines.map((line) => ({
+    line_no: line.lineNo,
+    label: [line.accountName, line.description].filter((part) => part && part.trim()).join(" — ") || "—",
+  }));
+}

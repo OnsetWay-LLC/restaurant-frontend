@@ -4,6 +4,7 @@ import {
 } from "react";
 
 import {
+  Archive,
   Copy,
 } from "lucide-react";
 
@@ -86,10 +87,16 @@ import {
 } from "./ein-documents";
 
 import {
+  useArchiveDocument,
   useDocumentAction,
   useEinAttempts,
   useEinDocument,
 } from "./ein.api";
+
+import {
+  EIN,
+  rejectionText,
+} from "./einvoicing-logic";
 
 import {
   EinStatusBadge,
@@ -213,6 +220,8 @@ export function EinDocumentDetailPage() {
   const can = { retry: useCan(EIN_DOC.retry), cancel: useCan(EIN_DOC.cancel), submit: useCan(EIN_DOC.submit) };
   const attemptsQuery = useEinAttempts(documentId, Boolean(doc) && !doc?.attempts);
   const run = useDocumentAction();
+  const canArchive = useCan(EIN.archiveManage);
+  const archive = useArchiveDocument();
   const showError = useErrorToast();
   const [cancelling, setCancelling] = useState(false);
   const locale = i18n.resolvedLanguage ?? "en";
@@ -225,6 +234,7 @@ export function EinDocumentDetailPage() {
   const source = doc ? sourcePath(doc) : null;
   const money = (value: string | null | undefined) => (value ? `${formatMoney(value, locale, currencyDecimals(doc?.currency_code))} ${doc?.currency_code ?? ""}` : "—");
   const lastError = doc ? errorKey(doc.last_error_code) : null;
+  const rejection = doc?.rejection ? rejectionText(doc.rejection, locale) : null;
 
   const perform = (action: EinAction) => {
     if (!doc) return;
@@ -254,8 +264,23 @@ export function EinDocumentDetailPage() {
           title: doc ? <bdi dir="ltr">{doc.local_number ?? t("einDocs.noNumber")}</bdi> : "",
           subtitle: doc ? `${t(`einDocs.source.${doc.source_type}`, { defaultValue: t("einDocs.source.other") })} · ${countryName(doc.country_code)}` : undefined,
           status: doc ? <EinStatusBadge status={String(doc.status)} /> : undefined,
-          actions: actions.length ? (
+          actions: actions.length || (doc?.status === "accepted" && canArchive) ? (
             <div className="flex flex-wrap gap-2">
+              {doc?.status === "accepted" && canArchive && (
+                <Button
+                  variant="outline"
+                  isLoading={archive.isPending}
+                  onClick={() => {
+                    void archive
+                      .mutateAsync(doc.id)
+                      .then(() => toast.success(t("einDocs.done.archive")))
+                      .catch(showError);
+                  }}
+                >
+                  <Archive aria-hidden="true" className="size-4" />
+                  {t("einDocs.actions.archive")}
+                </Button>
+              )}
               {actions.map((action) => (
                 <Button
                   key={action}
@@ -317,6 +342,28 @@ export function EinDocumentDetailPage() {
                     </div>
                   )}
                 </SectionCard>
+                {doc.rejection && rejection && (
+                  <SectionCard title={t("einDocs.rejection.title")}>
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {doc.rejection.known ? (
+                          <StatusBadge status="info">{t(`einvoicing.categories.${doc.rejection.category}`, { defaultValue: t("einvoicing.categories.unknown") })}</StatusBadge>
+                        ) : (
+                          <StatusBadge status="warning">{t("einvoicing.reasons.unclassified")}</StatusBadge>
+                        )}
+                        {doc.rejection.is_retryable && <StatusBadge status="success">{t("einvoicing.reasons.retryBadge")}</StatusBadge>}
+                      </div>
+                      {rejection.raw && <p className="break-words type-body-sm font-medium text-fg"><bdi dir="ltr">{rejection.raw}</bdi></p>}
+                      {rejection.message && <p className="type-body-sm text-fg"><bdi>{rejection.message}</bdi></p>}
+                      {rejection.action && (
+                        <div className="rounded-control bg-surface-muted p-3">
+                          <p className="type-caption font-semibold text-fg-secondary">{t("einvoicing.reasons.whatToDo")}</p>
+                          <p className="type-body-sm text-fg"><bdi>{rejection.action}</bdi></p>
+                        </div>
+                      )}
+                    </div>
+                  </SectionCard>
+                )}
                 {(lastError || doc.last_error_message || validation.length > 0) && (
                   <SectionCard title={t("einDocs.problem")}>
                     <div className="space-y-2">
