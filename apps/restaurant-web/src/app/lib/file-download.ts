@@ -71,12 +71,12 @@ async function withJsonError(error: unknown): Promise<never> {
   throw error;
 }
 
-export async function downloadFile(path: string, params: Record<string, unknown>, fallbackName: string): Promise<DownloadResult> {
+export async function downloadFile(path: string, params: Record<string, unknown>, fallbackName: string, options: { timeout?: number } = {}): Promise<DownloadResult> {
   const response = await getApiClient()
     .get<Blob>(path, {
       params: cleanQuery(params),
       responseType: "blob",
-      timeout: 120_000,
+      timeout: options.timeout ?? 120_000,
     })
     .catch(withJsonError);
 

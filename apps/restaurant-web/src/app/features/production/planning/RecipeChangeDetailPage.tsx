@@ -36,7 +36,7 @@ import {
 } from "@onsetway/ui";
 
 import {
-  createIdempotencyKey,
+  useIdempotencyKey,
 } from "../../../lib/idempotency";
 
 import {
@@ -109,7 +109,7 @@ export function RecipeChangeDetailPage() {
   const perms = { manage: useCan(PPL.changeManage), chef: useCan(PPL.approveChef), cfo: useCan(PPL.approveCfo), publish: useCan(PPL.publish), rollback: useCan(PPL.rollback) };
   const [sheet, setSheet] = useState<Sheet>(null);
   const [voiding, setVoiding] = useState<string | null>(null);
-  const [publishKey] = useState(createIdempotencyKey);
+  const publishKey = useIdempotencyKey();
   const proposal = query.data;
   const actions = proposal ? proposalActions(proposal.status, perms) : [];
   const path = `${PROPOSALS}/${id}`;
@@ -442,7 +442,7 @@ export function RecipeChangeDetailPage() {
           description={t("changes.publishHint")}
           submitLabel={t("changes.actions.publish")}
           specs={[{ key: "effective_date", label: t("changes.effectiveDate"), kind: "date", hint: t("changes.effectiveHint"), minDate: todayIso() }]}
-          onSubmit={(values) => send.mutateAsync({ path: `${path}/actions/publish`, key: publishKey, body: values.effective_date && !publishDateProblem(values.effective_date, todayIso()) ? { effective_date: values.effective_date } : {} })}
+          onSubmit={(values) => send.mutateAsync({ path: `${path}/actions/publish`, key: publishKey.key, body: values.effective_date && !publishDateProblem(values.effective_date, todayIso()) ? { effective_date: values.effective_date } : {} }).catch((failure: unknown) => { publishKey.renewAfter(failure); throw failure; })}
           onOpenChange={close}
         />
       )}

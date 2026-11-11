@@ -29,7 +29,7 @@ import {
 } from "@onsetway/ui";
 
 import {
-  createIdempotencyKey,
+  useIdempotencyKey,
 } from "../../lib/idempotency";
 
 import {
@@ -90,7 +90,7 @@ function NewOrderSheet({ onOpenChange }: { onOpenChange: () => void }) {
   const nameOf = useRecipeName();
   const recipes = useRecipes({ recipe_type: "prep", status: "active" });
   const branchId = useCurrentBranchId();
-  const [key] = useState(createIdempotencyKey);
+  const idempotency = useIdempotencyKey();
 
   return (
     <SpecSheet
@@ -109,7 +109,7 @@ function NewOrderSheet({ onOpenChange }: { onOpenChange: () => void }) {
       onSubmit={async (values) => {
         const order = await send.mutateAsync({
           path: ORDERS,
-          key,
+          key: idempotency.key,
           body: {
             recipe_id: values.recipe_id,
             warehouse_id: values.warehouse_id,
@@ -118,6 +118,9 @@ function NewOrderSheet({ onOpenChange }: { onOpenChange: () => void }) {
             station: values.station?.trim() || undefined,
             notes: values.notes?.trim() || undefined,
           },
+        }).catch((failure: unknown) => {
+          idempotency.renewAfter(failure);
+          throw failure;
         });
 
         if (order?.id) navigate(`/production/orders/${order.id}`);

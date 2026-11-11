@@ -35,8 +35,10 @@ import {
   holdMinutesProblem,
   numberingChanges,
   numberingProblems,
+  numberingYearScope,
   previewNumber,
   timeoutProblem,
+  yearScopedChanges,
   counterValue,
 } from "./numbering-glue-logic";
 
@@ -170,6 +172,15 @@ describe("document numbering and glue", () => {
   it("sends only what changed", () => {
     expect(numberingChanges(draftOf(setting), setting)).toBeNull();
     expect(numberingChanges({ ...draftOf(setting), prefix: "fa" }, setting)).toEqual({ prefix: "FA" });
+  });
+
+  it("scopes another year to its next number only (P3 §2)", () => {
+    expect(numberingYearScope(setting, 2025, 2026)).toBe(2025);
+    expect(numberingYearScope(setting, 2026, 2026)).toBeNull();
+    expect(numberingYearScope({ ...setting, reset_frequency: "never" }, 2025, 2026)).toBeNull();
+    expect(yearScopedChanges({ prefix: "FA", next_number: 50 })).toEqual({ next_number: 50 });
+    expect(yearScopedChanges({ prefix: "FA" })).toBeNull();
+    expect(yearScopedChanges(null)).toBeNull();
   });
 
   it("previews a number", () => {

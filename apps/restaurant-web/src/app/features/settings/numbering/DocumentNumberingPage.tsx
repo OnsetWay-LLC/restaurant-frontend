@@ -60,7 +60,9 @@ import {
   draftOf,
   numberingChanges,
   numberingProblems,
+  numberingYearScope,
   previewNumber,
+  yearScopedChanges,
   type NumberingDraft,
   type NumberingSetting,
 } from "../../reports/centre/numbering-glue-logic";
@@ -84,7 +86,7 @@ function labelOf(setting: NumberingSetting, language: string, t: (key: string, o
   return own || t(`numbering.types.${setting.doc_type}`, { defaultValue: t("numbering.unknownType") });
 }
 
-function EditSheet({ setting, onClose }: { setting: NumberingSetting; onClose: () => void }) {
+function EditSheet({ setting, year, onClose }: { setting: NumberingSetting; year: number; onClose: () => void }) {
   const { t } = useTranslation("restaurant/settings");
   const language = i18n.resolvedLanguage ?? "en";
   const save = useSaveNumbering();
@@ -92,8 +94,10 @@ function EditSheet({ setting, onClose }: { setting: NumberingSetting; onClose: (
   const [tried, setTried] = useState(false);
   const [alert, setAlert] = useState<FormAlert | null>(null);
   const [serverField, setServerField] = useState<Partial<Record<keyof NumberingDraft, string>>>({});
-  const problems = numberingProblems(draft, setting);
-  const changes = numberingChanges(draft, setting);
+  const scopedYear = numberingYearScope(setting, year, new Date().getFullYear());
+  const allProblems = numberingProblems(draft, setting);
+  const problems = scopedYear ? (allProblems.next_number ? { next_number: allProblems.next_number } : {}) : allProblems;
+  const changes = scopedYear ? yearScopedChanges(numberingChanges(draft, setting)) : numberingChanges(draft, setting);
   const set = (field: keyof NumberingDraft, value: string) => {
     setDraft((current) => ({ ...current, [field]: value }));
     setServerField((current) => ({ ...current, [field]: undefined }));
@@ -120,7 +124,7 @@ function EditSheet({ setting, onClose }: { setting: NumberingSetting; onClose: (
         if (Object.keys(problems).length || !changes) return;
 
         try {
-          await save.mutateAsync({ docType: setting.doc_type, body: changes });
+          await save.mutateAsync({ docType: setting.doc_type, body: changes, year: scopedYear });
           toast.success(t("numbering.saved"));
           onClose();
         } catch (error) {
@@ -138,11 +142,12 @@ function EditSheet({ setting, onClose }: { setting: NumberingSetting; onClose: (
     >
       <div className="space-y-4">
         {!setting.wired && <InfoBanner tone="warning" title={t("numbering.notWired")} description={t("numbering.notWiredHint")} />}
+        {scopedYear && <InfoBanner tone="info" title={t("numbering.yearScoped", { year: scopedYear })} description={t("numbering.yearScopedHint")} />}
         <FormField id="num-prefix" label={t("numbering.prefix")} required error={errorOf("prefix")} description={t("numbering.prefixHint")}>
-          <Input id="num-prefix" dir="ltr" maxLength={6} autoComplete="off" value={draft.prefix} onChange={(event) => set("prefix", event.target.value.toUpperCase())} />
+          <Input id="num-prefix" dir="ltr" maxLength={6} autoComplete="off" disabled={Boolean(scopedYear)} value={draft.prefix} onChange={(event) => set("prefix", event.target.value.toUpperCase())} />
         </FormField>
         <FormField id="num-digits" label={t("numbering.digits")} required error={errorOf("digits")} description={t("numbering.digitsHint", { min: DIGITS_MIN, max: DIGITS_MAX })}>
-          <Input id="num-digits" type="number" dir="ltr" min={DIGITS_MIN} max={DIGITS_MAX} value={draft.digits} onChange={(event) => set("digits", event.target.value)} />
+          <Input id="num-digits" type="number" dir="ltr" min={DIGITS_MIN} max={DIGITS_MAX} disabled={Boolean(scopedYear)} value={draft.digits} onChange={(event) => set("digits", event.target.value)} />
         </FormField>
         <FormField
           id="num-next"
@@ -273,7 +278,7 @@ export function DocumentNumberingPage() {
           </div>
         </div>
       </ListPageTemplate>
-      {editing && <EditSheet setting={editing} onClose={() => setEditing(null)} />}
+      {editing && <EditSheet setting={editing} year={year} onClose={() => setEditing(null)} />}
       {viewing && <HistorySheet setting={viewing} onClose={() => setViewing(null)} />}
     </>
   );

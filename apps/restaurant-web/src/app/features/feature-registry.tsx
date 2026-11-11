@@ -142,6 +142,7 @@ import {
 import {
   Archive as EinArchiveIcon,
   DatabaseBackup as BackupIcon,
+  DatabaseZap as BranchExportIcon,
   EyeOff as FieldAccessIcon,
   FileBadge as CertifiedReportIcon,
   FileWarning as RejectionReasonIcon,
@@ -192,6 +193,14 @@ import {
 import {
   BackupsPage,
 } from "./settings/backup/BackupsPage";
+
+import {
+  BranchExportPage,
+} from "./settings/branch-export/BranchExportPage";
+
+import {
+  BRANCH_EXPORT,
+} from "./settings/branch-export/branch-export-logic";
 
 import {
   RestoreRequestsPage,
@@ -3826,6 +3835,21 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: BackupIcon,
     permission: BACKUP.manage,
     element: <BackupsPage />,
+  },
+  /*
+   * X1: export everything of one branch
+   * (head office only).
+   */
+  {
+    key: "branch-export",
+    section: "settings",
+    tenantOnly: true,
+    path: "settings/branch-export",
+    labelKey: "navigation.branchExport",
+    descriptionKey: "features.branchExport",
+    icon: BranchExportIcon,
+    permission: BRANCH_EXPORT.run,
+    element: <BranchExportPage />,
   },
   {
     key: "restore-requests",

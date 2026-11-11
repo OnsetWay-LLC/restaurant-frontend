@@ -13,6 +13,10 @@ import {
 } from "@onsetway/access-control";
 
 import {
+  toApiError,
+} from "@onsetway/api-client";
+
+import {
   i18n,
   useTranslation,
 } from "@onsetway/i18n";
@@ -89,6 +93,21 @@ export function useDisciplineDecisions(): {
 
   const decide =
     useDecideDiscipline();
+
+  /*
+   * P3 §5: whoever wrote the action can't
+   * approve it (403 SELF_APPROVAL_NOT_ALLOWED);
+   * rejecting is allowed.
+   */
+  const approveError = (error: unknown) => {
+    if (toApiError(error).code === "SELF_APPROVAL_NOT_ALLOWED") {
+      toast.error(t("decide.selfApproval"));
+
+      return;
+    }
+
+    showError(error);
+  };
 
   const cancel =
     useCancelDiscipline();
@@ -181,7 +200,7 @@ export function useDisciplineDecisions(): {
             toast.success(t("decide.approved", { name: approving.employeeName }));
             setApproving(null);
           }}
-          onConfirmError={showError}
+          onConfirmError={approveError}
         >
           <div className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-muted px-3 py-2">
             <span className="type-body-sm font-medium text-fg">{t(`categories.${approving.category}`)}</span>

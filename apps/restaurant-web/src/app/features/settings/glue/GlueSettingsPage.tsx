@@ -12,6 +12,10 @@ import {
 } from "@onsetway/access-control";
 
 import {
+  toApiError,
+} from "@onsetway/api-client";
+
+import {
   QueryErrorState,
   useErrorToast,
 } from "@onsetway/app-kit";
@@ -276,7 +280,18 @@ function BranchCostCentersPanel({ canManage }: { canManage: boolean }) {
                             void assign
                               .mutateAsync({ branchId: branch.id, costCenterId: value === "none" ? null : value })
                               .then(() => toast.success(t("glue.saved")))
-                              .catch(showError);
+                              .catch((failure: unknown) => {
+                                showError(failure);
+                                /*
+                                 * P3 §2: 404 BRANCH_NOT_FOUND /
+                                 * COST_CENTER_NOT_FOUND — the lists
+                                 * are stale, reload them.
+                                 */
+                                if (toApiError(failure).status === 404) {
+                                  void rows.refetch();
+                                  void options.refetch();
+                                }
+                              });
                           }}
                           options={[
                             { value: "none", label: t("glue.noCostCenter") },

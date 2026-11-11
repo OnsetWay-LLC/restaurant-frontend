@@ -106,6 +106,14 @@ export function mapCalculate(dto: CalculateResultDto): CalculateResult {
     run: mapRun(dto.run),
     linesCalculated: dto.lines_calculated ?? 0,
     warnings: (dto.warnings ?? []).map<RunWarning>((w) => ({ employeeId: w.employee_id, employeeCode: w.employee_code, code: w.code })),
+    skipped: (dto.skipped ?? []).map((row) => ({
+      employeeId: row.employee_id,
+      employeeCode: row.employee_code ?? "",
+      fullName: row.full_name ?? "",
+      branchId: row.branch_id ?? null,
+      sheetStatus: row.sheet_status ?? null,
+      reason: row.reason,
+    })),
   };
 }
 

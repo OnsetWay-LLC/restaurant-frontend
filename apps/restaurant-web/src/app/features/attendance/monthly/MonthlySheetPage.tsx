@@ -13,6 +13,7 @@ import {
   Hourglass,
   ListChecks,
   Lock,
+  MessageSquareText,
   Timer,
   TriangleAlert,
   Undo2,
@@ -302,6 +303,14 @@ export function MonthlySheetPage() {
                   icon={<Undo2 />}
                   title={t("detail.returned")}
                   description={sheet.rejectionReason}
+                />
+              )}
+              {sheet.zeroWorkReason && (
+                <InfoBanner
+                  tone="info"
+                  icon={<MessageSquareText />}
+                  title={t("detail.zeroWorkReason")}
+                  description={<span dir="auto">{sheet.zeroWorkReason}</span>}
                 />
               )}
               {sheet.status !== "approved" && !ended && (

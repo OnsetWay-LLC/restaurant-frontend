@@ -74,14 +74,20 @@ export async function getSheet(id: string): Promise<MonthlySheet> {
   return mapSheet(data);
 }
 
-export async function managerApproveSheet(id: string): Promise<MonthlySheet> {
-  const { data } = await client().post<MonthlySheetDto>(`/attendance/monthly-sheets/${id}/manager-approve`);
+/*
+ * P3 §5: `reason` only when the server asked
+ * for it (422 ZERO_WORKED_DAYS_REASON_REQUIRED).
+ */
+const approveBody = (reason?: string) => (reason ? { reason } : undefined);
+
+export async function managerApproveSheet(id: string, reason?: string): Promise<MonthlySheet> {
+  const { data } = await client().post<MonthlySheetDto>(`/attendance/monthly-sheets/${id}/manager-approve`, approveBody(reason));
 
   return mapSheet(data);
 }
 
-export async function hrApproveSheet(id: string): Promise<MonthlySheet> {
-  const { data } = await client().post<MonthlySheetDto>(`/attendance/monthly-sheets/${id}/hr-approve`);
+export async function hrApproveSheet(id: string, reason?: string): Promise<MonthlySheet> {
+  const { data } = await client().post<MonthlySheetDto>(`/attendance/monthly-sheets/${id}/hr-approve`, approveBody(reason));
 
   return mapSheet(data);
 }

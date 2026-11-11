@@ -53,4 +53,20 @@ describe("shouldKeepIdempotencyKey", () => {
       }),
     ).toBe(false);
   });
+
+  it("renews after IDEMPOTENCY_KEY_REUSED and after a 422 (P3 §1)", () => {
+    expect(
+      shouldKeepIdempotencyKey({
+        isAxiosError: true,
+        response: { status: 409, data: { code: "IDEMPOTENCY_KEY_REUSED" } },
+      }),
+    ).toBe(false);
+
+    expect(
+      shouldKeepIdempotencyKey({
+        isAxiosError: true,
+        response: { status: 422, data: { code: "VALIDATION_ERROR" } },
+      }),
+    ).toBe(false);
+  });
 });

@@ -8,12 +8,18 @@ import {
 } from "lucide-react";
 
 import {
+  toApiError,
+} from "@onsetway/api-client";
+
+import {
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
   ConfirmDialog,
+  FormField,
   InfoBanner,
+  Textarea,
   toast,
 } from "@onsetway/ui";
 
@@ -35,6 +41,12 @@ import {
 } from "./month-name";
 
 type Stage = "manager" | "hr" | "reject";
+
+const ZERO_DAYS = "ZERO_WORKED_DAYS_REASON_REQUIRED";
+
+const REASON_MIN = 3;
+
+const REASON_MAX = 500;
 
 /*
  * ==========================================
@@ -78,14 +90,43 @@ export function useSheetDecisions(onDecided?: () => void): {
   ] =
     useState<{ sheet: MonthlySheet; stage: Stage } | null>(null);
 
+  /*
+   * P3 §5: a month with scheduled days but no
+   * work, leave or absence needs a reason —
+   * the server answers 422
+   * ZERO_WORKED_DAYS_REASON_REQUIRED, we ask for
+   * it and send again with { reason }.
+   */
+  const [
+    reason,
+    setReason,
+  ] =
+    useState<string | null>(null);
+
   const close = (open: boolean) => {
-    if (!open) setCurrent(null);
+    if (!open) {
+      setCurrent(null);
+      setReason(null);
+    }
   };
 
   const onError = (error: unknown) => {
     showError(error);
     onDecided?.();
   };
+
+  const onApproveError = (error: unknown) => {
+    if (toApiError(error).code === ZERO_DAYS && reason === null) {
+      setReason("");
+
+      return;
+    }
+
+    onError(error);
+  };
+
+  const trimmed =
+    reason?.trim() ?? "";
 
   const dialogs = current && (
     current.stage === "reject" ? (
@@ -112,14 +153,39 @@ export function useSheetDecisions(onDecided?: () => void): {
         cancelLabel={t("decide.cancel")}
         confirmLabel={t(current.stage === "hr" ? "decide.hrConfirm" : "decide.managerConfirm")}
         confirmVariant="primary"
+        confirmDisabled={reason !== null && trimmed.length < REASON_MIN}
         onConfirm={async () => {
-          await decide.mutateAsync({ id: current.sheet.id, action: current.stage === "hr" ? "hr" : "manager" });
+          await decide.mutateAsync({ id: current.sheet.id, action: current.stage === "hr" ? "hr" : "manager", reason: reason === null ? undefined : trimmed });
           toast.success(t(current.stage === "hr" ? "decide.hrDone" : "decide.managerDone", { name: current.sheet.employeeName }));
           setCurrent(null);
+          setReason(null);
           onDecided?.();
         }}
-        onConfirmError={onError}
+        onConfirmError={onApproveError}
       >
+        {reason !== null && (
+          <>
+            <InfoBanner
+              tone="warning"
+              title={t("decide.zeroDaysTitle")}
+              description={t("decide.zeroDaysDescription")}
+            />
+            <FormField
+              id="sheet-zero-reason"
+              label={t("decide.zeroDaysReason")}
+              required
+            >
+              <Textarea
+                id="sheet-zero-reason"
+                dir="auto"
+                rows={3}
+                maxLength={REASON_MAX}
+                value={reason}
+                onChange={(event) => setReason(event.target.value)}
+              />
+            </FormField>
+          </>
+        )}
         {current.stage === "hr" && (
           <InfoBanner
             tone="warning"
@@ -133,7 +199,10 @@ export function useSheetDecisions(onDecided?: () => void): {
   );
 
   return {
-    open: (sheet, stage) => setCurrent({ sheet, stage }),
+    open: (sheet, stage) => {
+      setReason(null);
+      setCurrent({ sheet, stage });
+    },
     dialogs,
   };
 }

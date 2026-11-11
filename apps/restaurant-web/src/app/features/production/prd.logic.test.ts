@@ -8,6 +8,7 @@ import {
   commitProblems,
   orderActions,
   orderStage,
+  productionShortages,
   overrideTotal,
   pickBody,
   pickProblems,
@@ -89,5 +90,15 @@ describe("commit (K2)", () => {
   it("needs the output, a future expiry and a note to skip picking", () => {
     expect(commitProblems({ actual: "0", expiry: "", allowUnpicked: true, notes: "" }, "2026-11-10")).toEqual({ actual: "positive", expiry: "required", notes: "required" });
     expect(commitProblems({ actual: "5", expiry: "2026-11-09", allowUnpicked: false, notes: "" }, "2026-11-10")).toEqual({ expiry: "past" });
+  });
+});
+
+describe("productionShortages (P3 §4)", () => {
+  it("reads what each ingredient is missing", () => {
+    expect(productionShortages({ code: "INSUFFICIENT_STOCK", shortages: [{ inventory_item_id: "i1", item_name: "Flour", required_qty: "5", on_hand: "2", shortage: "3" }, null] })).toEqual([
+      { itemId: "i1", itemName: "Flour", required: "5", onHand: "2", shortage: "3" },
+    ]);
+    expect(productionShortages({ code: "X" })).toEqual([]);
+    expect(productionShortages(null)).toEqual([]);
   });
 });

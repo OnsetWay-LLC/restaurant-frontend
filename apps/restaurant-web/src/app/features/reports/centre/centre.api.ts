@@ -468,8 +468,8 @@ export function useNumberingHistory(docType: string | null) {
 }
 
 export const useSaveNumbering = () =>
-  useCentreMutation(async ({ docType, body }: { docType: string; body: Record<string, unknown> }) =>
-    (await api().put<NumberingSetting>(`/document-numbering/settings/${encodeURIComponent(docType)}`, body, idem())).data);
+  useCentreMutation(async ({ docType, body, year }: { docType: string; body: Record<string, unknown>; year?: number | null }) =>
+    (await api().put<NumberingSetting>(`/document-numbering/settings/${encodeURIComponent(docType)}`, body, { ...idem(), ...(year ? { params: { year } } : {}) })).data);
 
 /*
  * ---------- glue (Z1 §1–2) ----------

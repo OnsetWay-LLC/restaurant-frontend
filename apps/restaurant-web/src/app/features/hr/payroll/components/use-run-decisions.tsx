@@ -145,6 +145,12 @@ export function useRunDecisions(): {
       const result =
         await calculate.mutateAsync(run.id);
 
+      if (result.skipped.length > 0) {
+        toast.warning(t("decide.calculatedWithSkipped", { count: result.linesCalculated, skipped: result.skipped.length }));
+
+        return;
+      }
+
       toast.success(
         result.warnings.length > 0
           ? t("decide.calculatedWithWarnings", { count: result.linesCalculated, warnings: result.warnings.length })

@@ -93,6 +93,23 @@ export function numberingChanges(draft: NumberingDraft, setting: NumberingSettin
 }
 
 /*
+ * P3 §2: editing a year other than the current
+ * one sends `?year=` and changes only that
+ * year's counter — prefix and digits are shared
+ * by all years (else 422
+ * YEAR_SCOPE_NEXT_NUMBER_ONLY). A type that
+ * never restarts has one counter, so it is not
+ * year scoped. null = the old behaviour.
+ */
+export function numberingYearScope(setting: NumberingSetting, year: number, currentYear: number): number | null {
+  return year !== currentYear && setting.reset_frequency !== "never" ? year : null;
+}
+
+export function yearScopedChanges(changes: ReturnType<typeof numberingChanges>): { next_number: number } | null {
+  return changes?.next_number === undefined ? null : { next_number: changes.next_number };
+}
+
+/*
  * A preview built on the screen — only as a
  * hint; the server's next_preview is shown
  * as the real shape only when `wired`.

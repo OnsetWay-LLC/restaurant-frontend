@@ -1,13 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const get = vi.hoisted(() => vi.fn());
+const post = vi.hoisted(() => vi.fn());
 
 vi.mock("@onsetway/api-client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@onsetway/api-client")>()),
-  getApiClient: () => ({ get }),
+  getApiClient: () => ({ get, post }),
 }));
 
-import { getMySheet, listSheets } from "./monthly.api";
+import { getMySheet, hrApproveSheet, listSheets, managerApproveSheet } from "./monthly.api";
 
 const row = (name: string) => ({
   id: name,
@@ -35,6 +36,21 @@ const row = (name: string) => ({
 
 afterEach(() => {
   get.mockReset();
+  post.mockReset();
+});
+
+describe("approve with a reason (P3 §5)", () => {
+  it("sends no body normally, { reason } when asked, and reads zero_work_reason", async () => {
+    post.mockResolvedValue({ data: { ...row("Sara"), worked_days: 0, zero_work_reason: "Sick all month" } });
+
+    await managerApproveSheet("s1");
+    expect(post).toHaveBeenLastCalledWith("/attendance/monthly-sheets/s1/manager-approve", undefined);
+
+    const sheet = await hrApproveSheet("s1", "Sick all month");
+
+    expect(post).toHaveBeenLastCalledWith("/attendance/monthly-sheets/s1/hr-approve", { reason: "Sick all month" });
+    expect(sheet.zeroWorkReason).toBe("Sick all month");
+  });
 });
 
 describe("listSheets (HR v1.1 §9)", () => {

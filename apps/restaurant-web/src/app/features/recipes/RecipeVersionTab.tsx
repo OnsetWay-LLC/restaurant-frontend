@@ -135,6 +135,14 @@ function LineSheet({
   const shown =
     (key: keyof typeof problems) => (tried && problems[key] ? t(problems[key]) : undefined);
 
+  /*
+   * P3 §4: the same ingredient twice → 409
+   * DUPLICATE_INGREDIENT. Say so before sending:
+   * change the existing line's quantity.
+   */
+  const duplicate =
+    !line && Boolean(values.itemId) && version.ingredients.some((row) => row.inventory_item_id === values.itemId);
+
   const set =
     (next: Partial<LineValues>) => setValues((current) => ({ ...current, ...next }));
 
@@ -151,7 +159,7 @@ function LineSheet({
       onSubmit={async () => {
         setTried(true);
 
-        if (Object.keys(problems).length) return;
+        if (Object.keys(problems).length || duplicate) return;
 
         try {
           if (line) await patch.mutateAsync({ id: recipe.id, versionId: version.id, lineId: line.id, body: lineBody(values, false) });
@@ -168,7 +176,7 @@ function LineSheet({
         id="line-item"
         label={t("ingredients.item")}
         required
-        error={shown("item")}
+        error={shown("item") ?? (duplicate ? t("ingredients.duplicate") : undefined)}
       >
         <IngredientPicker
           id="line-item"

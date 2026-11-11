@@ -8,6 +8,7 @@ import {
   eosPreview,
   groupWarnings,
   lineBreakdown,
+  mapCalculate,
   mapEndOfService,
   mapLine,
   mapRates,
@@ -319,5 +320,19 @@ describe("social security rates (§10.2)", () => {
     expect(rateOn(history, "2026-09-30")?.id).toBe("b");
     expect(rateOn(history, "2025-06-30")?.id).toBe("a");
     expect(rateOn(history, "2024-12-31")).toBeNull();
+  });
+});
+
+describe("mapCalculate (P3 §5 skipped)", () => {
+  it("lists the employees skipped for an unapproved sheet", () => {
+    const result = mapCalculate({
+      run: runDto(),
+      lines_calculated: 3,
+      warnings: [],
+      skipped: [{ employee_id: "e1", employee_code: "E-1", full_name: "Sara Ali", branch_id: "b1", sheet_status: "draft", reason: "ATTENDANCE_NOT_APPROVED" }],
+    });
+
+    expect(result.skipped).toEqual([{ employeeId: "e1", employeeCode: "E-1", fullName: "Sara Ali", branchId: "b1", sheetStatus: "draft", reason: "ATTENDANCE_NOT_APPROVED" }]);
+    expect(mapCalculate({ run: runDto(), lines_calculated: 0, warnings: [] }).skipped).toEqual([]);
   });
 });

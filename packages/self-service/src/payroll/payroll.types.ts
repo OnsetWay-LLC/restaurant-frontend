@@ -170,10 +170,25 @@ export interface RunWarningDto {
   code: string;
 }
 
+/*
+ * P3 §5: an employee without an approved
+ * monthly sheet is skipped; the rest are
+ * calculated.
+ */
+export interface SkippedEmployeeDto {
+  employee_id: string;
+  employee_code?: string | null;
+  full_name?: string | null;
+  branch_id?: string | null;
+  sheet_status?: string | null;
+  reason: string;
+}
+
 export interface CalculateResultDto {
   run: PayrollRunDto;
   lines_calculated: number;
   warnings: RunWarningDto[];
+  skipped?: SkippedEmployeeDto[];
 }
 
 export interface RunWarning {
@@ -182,10 +197,20 @@ export interface RunWarning {
   code: string;
 }
 
+export interface SkippedEmployee {
+  employeeId: string;
+  employeeCode: string;
+  fullName: string;
+  branchId: string | null;
+  sheetStatus: string | null;
+  reason: string;
+}
+
 export interface CalculateResult {
   run: PayrollRun;
   linesCalculated: number;
   warnings: RunWarning[];
+  skipped: SkippedEmployee[];
 }
 
 // ---------- lines (§10.3) ----------

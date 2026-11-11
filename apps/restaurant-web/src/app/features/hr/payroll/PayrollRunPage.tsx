@@ -283,7 +283,14 @@ function Warnings({
   const groups =
     groupWarnings(last.warnings);
 
-  if (groups.length === 0) {
+  /*
+   * P3 §5: employees left out because their
+   * monthly sheet isn't approved.
+   */
+  const skipped =
+    last.skipped ?? [];
+
+  if (groups.length === 0 && skipped.length === 0) {
     return (
       <InfoBanner
         tone="success"
@@ -299,6 +306,29 @@ function Warnings({
       icon={<TriangleAlert />}
     >
       <ul className="space-y-3">
+        {skipped.length > 0 && (
+          <li className="rounded-2xl border border-warning/30 bg-warning/5 p-3.5">
+            <span className="type-body-sm font-semibold text-fg">{t("warnings.skipped.title", { count: skipped.length })}</span>
+            <p className="mt-1.5 type-body-sm text-fg-secondary">{t("warnings.skipped.long")}</p>
+            <ul className="mt-1.5 space-y-1 type-caption">
+              {skipped.map((employee) => (
+                <li
+                  key={employee.employeeId}
+                  className="flex flex-wrap items-center gap-x-2"
+                >
+                  <Link
+                    to={`/hr/employees/${employee.employeeId}`}
+                    className="font-semibold text-brand-primary hover:underline"
+                  >
+                    <bdi>{employee.fullName || employee.employeeCode}</bdi>
+                  </Link>
+                  {employee.fullName && employee.employeeCode && <bdi className="text-fg-secondary">{employee.employeeCode}</bdi>}
+                  <span className="text-fg-secondary">· {t(`warnings.skipped.reasons.${employee.reason}`, { defaultValue: t("warnings.skipped.reasons.other") })}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        )}
         {groups.map((group) => (
           <li
             key={group.code}

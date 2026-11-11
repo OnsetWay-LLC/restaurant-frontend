@@ -111,9 +111,11 @@ import {
   pickBody,
   pickProblems,
   pinNeeded,
+  productionShortages,
   stageTone,
   type OrderAction,
   type PickValues,
+  type ProductionShortage,
 } from "./prd-logic";
 
 function batchesText(rows: PickBatch[] | null | undefined): string {
@@ -497,6 +499,7 @@ export function ProductionOrderDetailPage() {
   const canRework = useCan(PRD.reworkCreate);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [line, setLine] = useState<PickLine | null>(null);
+  const [shortages, setShortages] = useState<ProductionShortage[]>([]);
   const [spoilageRead, setSpoilageRead] = useState<ScaleRead | null>(null);
   const consumeAfterSave = useConsumeAfterSave();
   const order = query.data;
@@ -560,8 +563,17 @@ export function ProductionOrderDetailPage() {
                     variant={action === "cancel" ? "outline" : "primary"}
                     disabled={send.isPending}
                     onClick={() => {
-                      if (action === "start") void run(() => send.mutateAsync({ path: `${path}/start` }), t("orders.started"));
-                      else setSheet(action);
+                      if (action === "start") {
+                        void run(async () => {
+                          try {
+                            await send.mutateAsync({ path: `${path}/start` });
+                            setShortages([]);
+                          } catch (failure) {
+                            setShortages(productionShortages(toApiError(failure).data));
+                            throw failure;
+                          }
+                        }, t("orders.started"));
+                      } else setSheet(action);
                     }}
                   >
                     {t(`orders.actions.${action}`)}
@@ -580,9 +592,24 @@ export function ProductionOrderDetailPage() {
           ),
         }}
         notices={
-          order?.warnings?.length ? (
+          order?.warnings?.length || shortages.length ? (
             <div className="space-y-2">
-              {order.warnings.map((code) => (
+              {shortages.length > 0 && (
+                <InfoBanner
+                  tone="danger"
+                  title={t("orders.shortages.title")}
+                  description={
+                    <ul className="list-disc space-y-1 ps-5">
+                      {shortages.map((row) => (
+                        <li key={row.itemId}>
+                          {t("orders.shortages.row", { item: row.itemName || t("orders.shortages.unknownItem"), required: qty(row.required), onHand: qty(row.onHand), shortage: qty(row.shortage) })}
+                        </li>
+                      ))}
+                    </ul>
+                  }
+                />
+              )}
+              {(order?.warnings ?? []).map((code) => (
                 <InfoBanner
                   key={code}
                   tone="warning"

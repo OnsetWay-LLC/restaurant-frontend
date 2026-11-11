@@ -52,6 +52,11 @@ export interface MonthlySheetDto {
   hr_approved_by: string | null;
   hr_approved_at?: string | null;
   rejection_reason: string | null;
+  /*
+   * P3 §5: why a month with no worked days was
+   * approved anyway.
+   */
+  zero_work_reason?: string | null;
   days?: DailySummaryDto[];
   pending?: SheetPendingDto;
 }
@@ -92,6 +97,7 @@ export interface MonthlySheet {
   hrApproved: boolean;
   hrApprovedAt: string | null;
   rejectionReason: string | null;
+  zeroWorkReason: string | null;
   /*
    * Only on GET /:id.
    */

@@ -26,6 +26,15 @@ import {
  * - after success, or after the server gave
  *   a real answer (e.g. 409 / 422), the next
  *   attempt is a new operation → new key
+ *
+ * P3 §1: the server answers 409
+ * IDEMPOTENCY_KEY_REUSED when the same key comes
+ * back on the same path with a different body or
+ * query. So a key held for a whole sheet must be
+ * renewed after a real answer — otherwise the
+ * user's corrected retry is refused. (Reusing it
+ * after a 400 / 422 is allowed, a new key is
+ * just as valid.)
  */
 export const IDEMPOTENCY_HEADER =
   "Idempotency-Key";
@@ -95,8 +104,23 @@ export function useIdempotencyKey() {
       [],
     );
 
+  /*
+   * Call from a catch: renews unless the
+   * request never got an answer.
+   */
+  const renewAfter =
+    useCallback(
+      (error: unknown) => {
+        if (!shouldKeepIdempotencyKey(error)) {
+          setKey(createIdempotencyKey());
+        }
+      },
+      [],
+    );
+
   return {
     key,
     renew,
+    renewAfter,
   };
 }

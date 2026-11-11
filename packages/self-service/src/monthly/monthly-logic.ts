@@ -34,6 +34,7 @@ export function mapSheet(dto: MonthlySheetDto): MonthlySheet {
     hrApproved: Boolean(dto.hr_approved_by),
     hrApprovedAt: dto.hr_approved_at ?? null,
     rejectionReason: dto.rejection_reason,
+    zeroWorkReason: dto.zero_work_reason ?? null,
     days: (dto.days ?? []).map(mapSummary),
     pending: dto.pending
       ? {

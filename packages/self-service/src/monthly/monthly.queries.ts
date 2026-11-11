@@ -68,13 +68,13 @@ export function useGenerateSheets() {
 }
 
 export type SheetDecision =
-  | { id: string; action: "manager" }
-  | { id: string; action: "hr" }
+  | { id: string; action: "manager"; reason?: string }
+  | { id: string; action: "hr"; reason?: string }
   | { id: string; action: "reject"; reason: string };
 
 export function decideSheet(decision: SheetDecision) {
-  if (decision.action === "manager") return managerApproveSheet(decision.id);
-  if (decision.action === "hr") return hrApproveSheet(decision.id);
+  if (decision.action === "manager") return managerApproveSheet(decision.id, decision.reason);
+  if (decision.action === "hr") return hrApproveSheet(decision.id, decision.reason);
 
   return rejectSheet(decision.id, decision.reason);
 }

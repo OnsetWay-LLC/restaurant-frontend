@@ -45,7 +45,7 @@ import {
 } from "@onsetway/ui";
 
 import {
-  createIdempotencyKey,
+  useIdempotencyKey,
 } from "../../lib/idempotency";
 
 import {
@@ -150,10 +150,8 @@ function ProduceSheet({
   const unit =
     useUnitLabel();
 
-  const [
-    key,
-  ] =
-    useState(createIdempotencyKey);
+  const idempotency =
+    useIdempotencyKey();
 
   const [
     recipeId,
@@ -250,7 +248,7 @@ function ProduceSheet({
 
         try {
           const made = await produce.mutateAsync({
-            key,
+            key: idempotency.key,
             body: {
               recipe_id: recipeId,
               warehouse_id: warehouseId,
@@ -266,6 +264,7 @@ function ProduceSheet({
           onOpenChange();
         } catch (error) {
           showError(error);
+          idempotency.renewAfter(error);
         }
       }}
     >

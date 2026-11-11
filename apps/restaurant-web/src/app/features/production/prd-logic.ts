@@ -206,3 +206,32 @@ export function commitProblems(values: { actual: string; expiry: string; allowUn
 
   return out;
 }
+
+/*
+ * P3 §4: start short of stock → 409
+ * INSUFFICIENT_STOCK with shortages[]. Reads
+ * the error's data; [] when there's none.
+ */
+export interface ProductionShortage {
+  itemId: string;
+  itemName: string;
+  required: string;
+  onHand: string;
+  shortage: string;
+}
+
+export function productionShortages(data: unknown): ProductionShortage[] {
+  const raw = data && typeof data === "object" ? (data as { shortages?: unknown }).shortages : undefined;
+
+  if (!Array.isArray(raw)) return [];
+
+  return raw
+    .filter((entry): entry is Record<string, unknown> => typeof entry === "object" && entry !== null)
+    .map((entry) => ({
+      itemId: String(entry.inventory_item_id ?? ""),
+      itemName: typeof entry.item_name === "string" ? entry.item_name : "",
+      required: String(entry.required_qty ?? "0"),
+      onHand: String(entry.on_hand ?? "0"),
+      shortage: String(entry.shortage ?? "0"),
+    }));
+}
