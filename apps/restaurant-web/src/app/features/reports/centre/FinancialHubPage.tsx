@@ -31,6 +31,10 @@ import {
 } from "@onsetway/ui";
 
 import {
+  useBranchContext,
+} from "../../../branch/branch-context";
+
+import {
   formatMoney,
 } from "../../../lib/money";
 
@@ -50,6 +54,7 @@ import {
 
 import {
   fetchFile,
+  printTable,
   useHubJson,
   useOutputSettings,
 } from "./centre.api";
@@ -59,6 +64,7 @@ import {
   DateInput,
   DownloadBar,
   Panel,
+  PrintBar,
   ReportTableView,
 } from "./centre-ui";
 
@@ -70,6 +76,13 @@ import {
   type HubTab,
 } from "./financial-hub-logic";
 
+import {
+  buildPrintBody,
+  hubPrintTable,
+  printFilters,
+  type PrintOrientation,
+} from "./print-logic";
+
 /*
  * ==========================================
  * FINANCIAL REPORTS HUB — /reports/financial
@@ -79,7 +92,8 @@ import {
  * The three new ledger reports (trial balance
  * by level, year over year, post-closing trial
  * balance) and the two tax screens, each with
- * its file in every enabled format.
+ * its file in every enabled format and a direct
+ * print of the table shown (R1 §4).
  */
 type Row = Record<string, unknown>;
 
@@ -293,6 +307,22 @@ export function FinancialHubPage() {
   const request = hubRequest(tab, { bookId, branch, from, to, asOf, depth, hideZero, form });
   const query = useHubJson<Row>(request.path, request.params, request.ready);
   const dates = hubDates(tab);
+  const { branches } = useBranchContext();
+
+  const print = (orientation: PrintOrientation) => {
+    const data = (query.data ?? {}) as Row;
+    const printed = hubPrintTable(tab, data, (key) => t(key), language);
+    const filters = printFilters([
+      [t("centre.print.book"), book && !book.isMother ? book.branchName : ""],
+      ...(dates === "asOf" ? [[t("financial.asOf"), asOf] as const] : [[t("common.from"), from] as const, [t("common.to"), to] as const]),
+      [t("common.branch"), branch ? (branches.find((item) => item.id === branch)?.name ?? "") : t("common.allBranches")],
+      [t("financial.depth"), tab === "levels" || tab === "yoy" ? t("financial.level", { level: depth }) : ""],
+      [t("financial.form"), tab === "declaration" ? t(`financial.forms.${form}`) : ""],
+      [t("financial.hideZero"), tab !== "salesTax" && tab !== "declaration" && hideZero ? t("centre.print.yes") : ""],
+    ]);
+
+    return printTable(buildPrintBody({ title: t(`financial.tabs.${tab}`), filters, table: printed, totalsLabel: printed.totalsLabel, language, orientation, branchId: branch || null }));
+  };
 
   return (
     <section className="space-y-5">
@@ -335,11 +365,14 @@ export function FinancialHubPage() {
       <Panel
         title={t(`financial.tabs.${tab}`)}
         aside={
-          <DownloadBar
-            formats={offeredFormats(null, settings.data?.enabled_formats)}
-            disabled={!request.ready}
-            onDownload={(format: FileFormat) => fetchFile("get", request.exportPath, { ...request.params, format, lang: language.startsWith("ar") ? "ar" : "en" }, `${tab}.${format}`)}
-          />
+          <div className="flex flex-wrap items-end gap-2">
+            <PrintBar disabled={!request.ready || !query.isSuccess || query.isPlaceholderData} onPrint={print} />
+            <DownloadBar
+              formats={offeredFormats(null, settings.data?.enabled_formats)}
+              disabled={!request.ready}
+              onDownload={(format: FileFormat) => fetchFile("get", request.exportPath, { ...request.params, format, lang: language.startsWith("ar") ? "ar" : "en" }, `${tab}.${format}`)}
+            />
+          </div>
         }
       >
         {!request.ready ? (

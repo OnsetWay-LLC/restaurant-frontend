@@ -5,7 +5,12 @@ import {
 
 import {
   Download,
+  Printer,
 } from "lucide-react";
+
+import {
+  toApiError,
+} from "@onsetway/api-client";
 
 import {
   useErrorToast,
@@ -47,7 +52,14 @@ import {
 
 import type {
   FileResult,
+  PrintResult,
 } from "./centre.api";
+
+import {
+  PRINT_ORIENTATIONS,
+  printErrorKind,
+  type PrintOrientation,
+} from "./print-logic";
 
 /*
  * ==========================================
@@ -168,6 +180,74 @@ export function DownloadBar({ formats, onDownload, disabled }: { formats: readon
         <Download aria-hidden="true" className="size-4" />
         {t("centre.download.action")}
       </Button>
+    </div>
+  );
+}
+
+/*
+ * Direct print (R1 §4): disabled while the page
+ * is fetched; a refused print says so plainly.
+ */
+export function PrintButton({ onPrint, disabled }: { onPrint: () => Promise<PrintResult>; disabled?: boolean }) {
+  const { t } = useTranslation("restaurant/reports");
+  const showError = useErrorToast();
+  const [busy, setBusy] = useState(false);
+
+  return (
+    <Button
+      variant="outline"
+      disabled={disabled || busy}
+      aria-busy={busy || undefined}
+      onClick={() => {
+        setBusy(true);
+        void onPrint()
+          .then((result) => {
+            if (result === "pdf") toast.info(t("centre.print.pdfOpened"));
+          })
+          .catch((error: unknown) => {
+            const apiError = toApiError(error);
+            const kind = printErrorKind(apiError.status, apiError.code);
+
+            if (kind === "forbidden") toast.error(t("centre.print.forbidden"));
+            else if (kind === "server") showError(error);
+            else toast.error(t("centre.print.failed"));
+          })
+          .finally(() => setBusy(false));
+      }}
+    >
+      <Printer aria-hidden="true" className="size-4" />
+      {busy ? t("centre.print.busy") : t("centre.print.action")}
+    </Button>
+  );
+}
+
+export function OrientationSelect({ value, onChange }: { value: PrintOrientation; onChange: (value: PrintOrientation) => void }) {
+  const { t } = useTranslation("restaurant/reports");
+
+  return (
+    <div className="w-36">
+      <Select
+        aria-label={t("centre.download.orientation")}
+        dir={i18n.dir()}
+        value={value}
+        onValueChange={(next) => onChange(next as PrintOrientation)}
+        options={PRINT_ORIENTATIONS.map((option) => ({ value: option, label: t(`centre.orientation.${option}`) }))}
+      />
+    </div>
+  );
+}
+
+/*
+ * Orientation + print, for a table shown on
+ * screen.
+ */
+export function PrintBar({ onPrint, disabled }: { onPrint: (orientation: PrintOrientation) => Promise<PrintResult>; disabled?: boolean }) {
+  const [orientation, setOrientation] = useState<PrintOrientation>("portrait");
+
+  return (
+    <div className="flex flex-wrap items-end gap-2">
+      <OrientationSelect value={orientation} onChange={setOrientation} />
+      <PrintButton disabled={disabled} onPrint={() => onPrint(orientation)} />
     </div>
   );
 }

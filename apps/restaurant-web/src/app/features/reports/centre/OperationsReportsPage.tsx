@@ -27,14 +27,20 @@ import {
 } from "@onsetway/ui";
 
 import {
+  useBranchContext,
+} from "../../../branch/branch-context";
+
+import {
   localText,
   normalizeTable,
   offeredFormats,
   type FileFormat,
+  type ReportTable,
 } from "./centre-logic";
 
 import {
   fetchFile,
+  printTable,
   useHubJson,
   useOutputSettings,
   useSalesHubList,
@@ -45,8 +51,17 @@ import {
   DateInput,
   DownloadBar,
   Panel,
+  PrintBar,
   ReportTableView,
 } from "./centre-ui";
+
+import {
+  buildPrintBody,
+  printFilters,
+  tableForPrint,
+  type PrintFilter,
+  type PrintOrientation,
+} from "./print-logic";
 
 import {
   INVENTORY_HUB,
@@ -65,9 +80,21 @@ import {
  * ==========================================
  *
  * Pick a report, set its filters, see the table
- * and download it in any enabled format.
+ * download it in any enabled format, or print
+ * the table shown (R1 §4).
  */
 type Source = "sales" | "inventory";
+
+function useBranchName() {
+  const { t } = useTranslation("restaurant/reports");
+  const { branches } = useBranchContext();
+
+  return (id: string | undefined) => (id ? (branches.find((branch) => branch.id === id)?.name ?? "") : t("common.allBranches"));
+}
+
+function printShown(table: ReportTable, title: string, filters: PrintFilter[], language: string, orientation: PrintOrientation, branchId: string | undefined, totalsLabel: string, reportCode?: string) {
+  return printTable(buildPrintBody({ title, filters, table: tableForPrint(table), totalsLabel, language, orientation, branchId: branchId || null, reportCode: reportCode ?? null }));
+}
 
 function SalesTab() {
   const { t } = useTranslation("restaurant/reports");
@@ -83,6 +110,26 @@ function SalesTab() {
   const table = useMemo(() => (query.data ? normalizeTable(query.data, language) : null), [query.data, language]);
   const fields = SALES_FILTERS[current] ?? [];
   const set = (name: string, value: string) => setValues((old) => ({ ...old, [name]: value }));
+  const branchName = useBranchName();
+  const reportLabel = (value: string) => {
+    const report = reports.find((entry) => entry.slug === value);
+
+    return (report ? localText(report.title, report.title_ar, language) : "") || t(`operations.sales.${value}`, { defaultValue: value });
+  };
+
+  const print = (orientation: PrintOrientation) => {
+    if (!table) return Promise.reject(new Error("NO_TABLE"));
+
+    const filters = printFilters([
+      [t("common.from"), fields.includes("date_from") ? params.date_from : ""],
+      [t("common.to"), fields.includes("date_to") ? params.date_to : ""],
+      [t("common.branch"), fields.includes("branch_id") ? branchName(params.branch_id) : ""],
+      [t("operations.minDays"), params.min_days],
+      [t("operations.minDaysOverdue"), params.min_days_overdue],
+    ]);
+
+    return printShown(table, table.title || reportLabel(current), filters, language, orientation, params.branch_id, t("centre.table.total"));
+  };
 
   if (list.isPending) return <Skeleton className="h-48 w-full" />;
   if (list.isError) return <QueryErrorState error={list.error} onRetry={() => void list.refetch()} />;
@@ -100,7 +147,7 @@ function SalesTab() {
               setSlug(value);
               setValues({});
             }}
-            options={reports.map((report) => ({ value: report.slug, label: localText(report.title, report.title_ar, language) || t(`operations.sales.${report.slug}`, { defaultValue: report.slug }) }))}
+            options={reports.map((report) => ({ value: report.slug, label: reportLabel(report.slug) }))}
           />
         </div>
         {fields.includes("date_from") && <DateInput id="sal-from" label={t("common.from")} value={values.date_from ?? ""} onChange={(value) => set("date_from", value)} />}
@@ -122,11 +169,14 @@ function SalesTab() {
       <Panel
         title={table?.title || t("operations.result")}
         aside={
-          <DownloadBar
-            formats={offeredFormats(null, settings.data?.enabled_formats)}
-            disabled={!current}
-            onDownload={(format: FileFormat) => fetchFile("get", `/sales/report-hub/${encodeURIComponent(current)}/export`, { ...params, format, lang: language.startsWith("ar") ? "ar" : "en" }, `${current}.${format}`)}
-          />
+          <div className="flex flex-wrap items-end gap-2">
+            <PrintBar disabled={!table || query.isPlaceholderData} onPrint={print} />
+            <DownloadBar
+              formats={offeredFormats(null, settings.data?.enabled_formats)}
+              disabled={!current}
+              onDownload={(format: FileFormat) => fetchFile("get", `/sales/report-hub/${encodeURIComponent(current)}/export`, { ...params, format, lang: language.startsWith("ar") ? "ar" : "en" }, `${current}.${format}`)}
+            />
+          </div>
         }
       >
         {query.isPending ? <Skeleton className="h-40 w-full" /> : query.isError ? <QueryErrorState error={query.error} onRetry={() => void query.refetch()} /> : table ? <ReportTableView table={table} /> : null}
@@ -157,6 +207,24 @@ function InventoryTab() {
   const query = useHubJson<unknown>(`/inventory/report-hub/${slug}`, params, problems.length === 0);
   const table = useMemo(() => (query.data ? normalizeTable(query.data, language) : null), [query.data, language]);
   const set = (name: string, value: string) => setValues((old) => ({ ...old, [name]: value }));
+  const branchName = useBranchName();
+
+  const print = (orientation: PrintOrientation) => {
+    if (!table) return Promise.reject(new Error("NO_TABLE"));
+
+    const pick = (field: string) => (spec.fields.includes(field) ? (values[field] ?? "") : "");
+    const filters = printFilters([
+      [t("operations.asOf"), pick("as_of")],
+      [t("common.from"), pick("from")],
+      [t("common.to"), pick("to")],
+      [t("common.branch"), spec.fields.includes("branch_id") ? branchName(values.branch_id) : ""],
+      [t("operations.days"), spec.fields.includes("days") ? values.days || String(spec.defaultDays ?? "") : ""],
+      [t("operations.search"), pick("search")],
+      [t("operations.status"), pick("status") ? t(`operations.batchStatuses.${values.status}`) : ""],
+    ]);
+
+    return printShown(table, table.title || t(`operations.inventory.${slug}`), filters, language, orientation, values.branch_id, t("centre.table.total"), inventoryOutputCode(slug));
+  };
 
   return (
     <div className="space-y-4">
@@ -206,12 +274,15 @@ function InventoryTab() {
       <Panel
         title={table?.title || t(`operations.inventory.${slug}`)}
         aside={
-          <DownloadBar
-            formats={offeredFormats(null, settings.data?.enabled_formats)}
-            disabled={problems.length > 0}
-            onDownload={(format: FileFormat) =>
-              fetchFile("post", `/reports/output/report/${inventoryOutputCode(slug)}`, { format, lang: language.startsWith("ar") ? "ar" : "en" }, `${slug}.${format}`, { params, lang: language.startsWith("ar") ? "ar" : "en" })}
-          />
+          <div className="flex flex-wrap items-end gap-2">
+            <PrintBar disabled={problems.length > 0 || !table || query.isPlaceholderData} onPrint={print} />
+            <DownloadBar
+              formats={offeredFormats(null, settings.data?.enabled_formats)}
+              disabled={problems.length > 0}
+              onDownload={(format: FileFormat) =>
+                fetchFile("post", `/reports/output/report/${inventoryOutputCode(slug)}`, { format, lang: language.startsWith("ar") ? "ar" : "en" }, `${slug}.${format}`, { params, lang: language.startsWith("ar") ? "ar" : "en" })}
+            />
+          </div>
         }
       >
         {problems.length > 0 ? (

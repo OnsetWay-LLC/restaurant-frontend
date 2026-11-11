@@ -18,6 +18,14 @@ import {
 } from "../../../lib/file-download";
 
 import {
+  currentReportPaper,
+} from "../../../lib/report-paper";
+
+import {
+  printHtml,
+} from "../../pos/pos-print";
+
+import {
   createIdempotencyKey,
   IDEMPOTENCY_HEADER,
 } from "../../../lib/idempotency";
@@ -28,6 +36,13 @@ import type {
   FileFormat,
   ImportReport,
 } from "./centre-logic";
+
+import {
+  isPdfResponse,
+  withPrintPaper,
+  type PrintOrientation,
+  type PrintRequest,
+} from "./print-logic";
 
 import type {
   GlueSettings,
@@ -239,6 +254,65 @@ export const cancelRun = async (id: string) => (await api().post(`/reports/runs/
 export function downloadReport(code: string, format: FileFormat, params: Record<string, unknown>, lang: string, orientation: string) {
   return fetchFile("post", `/reports/output/report/${encodeURIComponent(code)}`, { format, lang, orientation }, `${code}.${format}`, { params, lang, orientation });
 }
+
+/*
+ * ---------- direct print (R1 §4) ----------
+ *
+ * The print endpoints answer ready HTML with
+ * the letterhead. It is fetched with the
+ * session token and printed here through a
+ * hidden iframe, on the letterhead's paper and
+ * the asked orientation (wins over any @page
+ * the page sets). `autoprint` is never sent.
+ * A real PDF (server PDF engine on) opens in a
+ * new tab to print from there.
+ */
+export type PrintResult = "html" | "pdf";
+
+async function printResponse(request: () => Promise<{ data: Blob; headers: unknown }>, orientation: PrintOrientation): Promise<PrintResult> {
+  const response = await request().catch(blobError);
+  const headers = headersOf(response.headers);
+
+  if (isPdfResponse(headers["content-type"] ?? response.data.type)) {
+    const url = URL.createObjectURL(response.data);
+
+    // "noopener" would always answer null: drop the opener by hand instead
+    const tab = window.open(url, "_blank");
+
+    if (tab) tab.opener = null;
+    else saveBlob(response.data, fileNameFromDisposition(headers["content-disposition"], "report.pdf"));
+
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+
+    return "pdf";
+  }
+
+  const paper = await currentReportPaper();
+
+  printHtml(withPrintPaper(await response.data.text(), paper, orientation));
+
+  return "html";
+}
+
+const PRINT_CONFIG = { responseType: "blob" as const, timeout: 180_000 };
+
+/*
+ * A catalogue report with the current filters.
+ */
+export const printReport = (code: string, params: Record<string, unknown>, lang: string, orientation: PrintOrientation) =>
+  printResponse(() => api().post<Blob>(`/reports/${encodeURIComponent(code)}/print`, { params, lang, orientation }, PRINT_CONFIG), orientation);
+
+/*
+ * A finished run, as shown.
+ */
+export const printRun = (runId: string, orientation: PrintOrientation) =>
+  printResponse(() => api().get<Blob>(`/reports/runs/${encodeURIComponent(runId)}/print`, { ...PRINT_CONFIG, params: { orientation } }), orientation);
+
+/*
+ * Any list shown on screen.
+ */
+export const printTable = (body: PrintRequest) =>
+  printResponse(() => api().post<Blob>("/reports/print", body, PRINT_CONFIG), body.orientation);
 
 export function usePrintLog(page: number, limit: number) {
   return useQuery({

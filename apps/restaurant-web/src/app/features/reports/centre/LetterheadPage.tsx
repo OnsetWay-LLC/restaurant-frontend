@@ -72,6 +72,10 @@ import {
   Panel,
 } from "./centre-ui";
 
+import {
+  forgetReportPaper,
+} from "../../../lib/report-paper";
+
 /*
  * ==========================================
  * LETTERHEAD & OUTPUT — /reports/letterhead
@@ -89,13 +93,13 @@ type TextField = (typeof TEXT_FIELDS)[number];
 
 type Draft = Record<TextField, string> & { accent_color: string; paper_size: string; show_printed_by: boolean };
 
-function draftOf(row: BrandingRow | null | undefined): Draft {
+function draftOf(row: BrandingRow | null | undefined, inheritedPaper?: string | null): Draft {
   const draft = {} as Draft;
 
   for (const field of TEXT_FIELDS) draft[field] = String(row?.[field] ?? "");
 
   draft.accent_color = row?.accent_color ?? "#1F4E79";
-  draft.paper_size = row?.paper_size ?? "A4";
+  draft.paper_size = row?.paper_size ?? inheritedPaper ?? "A4";
   draft.show_printed_by = row?.show_printed_by !== false;
 
   return draft;
@@ -111,7 +115,7 @@ function BrandingPanel({ canManage }: { canManage: boolean }) {
   const [branchId, setBranchId] = useState("");
   const row = branchId ? (branding.data?.branches.find((entry) => entry.branch_id === branchId) ?? null) : (branding.data?.company ?? null);
   const [edits, setDraft] = useState<Draft | null>(null);
-  const draft = edits ?? draftOf(row);
+  const draft = edits ?? draftOf(row, branchId ? branding.data?.company?.paper_size : null);
 
   if (branding.isPending) return <Skeleton className="h-64 w-full" />;
   if (branding.isError) return <QueryErrorState error={branding.error} onRetry={() => void branding.refetch()} />;
@@ -145,7 +149,7 @@ function BrandingPanel({ canManage }: { canManage: boolean }) {
           </FormField>
         ))}
         <ColorField label={t("letterhead.fields.accent_color")} pickLabel={t("letterhead.pickColor")} invalidLabel={t("letterhead.colorError")} value={draft.accent_color} disabled={!canManage} onChange={(value) => set("accent_color", value)} />
-        <FormField id="lh-paper" label={t("letterhead.fields.paper_size")}>
+        <FormField id="lh-paper" label={t("letterhead.fields.paper_size")} description={t("letterhead.paperHint")}>
           <Select aria-label={t("letterhead.fields.paper_size")} dir={i18n.dir()} value={draft.paper_size} onValueChange={(value) => set("paper_size", value)} options={PAPER_SIZES.map((value) => ({ value, label: value }))} />
         </FormField>
         <label className="flex items-center justify-between gap-3 rounded-card border border-border p-3 type-body-sm text-fg sm:col-span-2">
@@ -204,7 +208,10 @@ function BrandingPanel({ canManage }: { canManage: boolean }) {
               onClick={() => {
                 void save
                   .mutateAsync({ branch_id: branchId || null, ...draft })
-                  .then(() => toast.success(t("letterhead.saved")))
+                  .then(() => {
+                    forgetReportPaper();
+                    toast.success(t("letterhead.saved"));
+                  })
                   .catch(showError);
               }}
             >

@@ -104,6 +104,8 @@ export function useBackups(enabled: boolean, kind?: string) {
     queryKey: [...KEY, "list", kind ?? ""],
     queryFn: async () => listOf<Backup>((await api().get("/system/backups", { params: { limit: 100, ...(kind ? { kind } : {}) } })).data),
     enabled,
+    // while a backup is being made, check every few seconds until it's done
+    refetchInterval: (query) => ((query.state.data ?? []).some((backup) => backup.status === "running") ? 3000 : false),
   });
 }
 

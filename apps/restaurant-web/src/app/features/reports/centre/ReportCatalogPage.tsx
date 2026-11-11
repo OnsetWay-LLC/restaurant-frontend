@@ -52,6 +52,8 @@ import {
   downloadReport,
   getRun,
   getRunResult,
+  printReport,
+  printRun,
   startRun,
   useOutputSettings,
   useReportCatalog,
@@ -59,9 +61,15 @@ import {
 
 import {
   DownloadBar,
+  OrientationSelect,
   ParamField,
+  PrintButton,
   ReportTableView,
 } from "./centre-ui";
+
+import {
+  type PrintOrientation,
+} from "./print-logic";
 
 /*
  * ==========================================
@@ -71,8 +79,10 @@ import {
  *
  * Every report the user may run, grouped. A
  * report opens a panel: its filters, "Show"
- * (sync or queued run, polled every 4 s) and a
- * download in the enabled formats.
+ * (sync or queued run, polled every 4 s), a
+ * download in the enabled formats and a direct
+ * print (the shown run as is, else the report
+ * with the current filters — R1 §4).
  */
 const POLL_MS = 4_000;
 
@@ -84,13 +94,17 @@ function RunSheet({ item, enabledFormats, onClose }: { item: CatalogItem; enable
   const params = useMemo(() => (item.params ?? []).filter((param) => param.required || isPickable(param)), [item.params]);
   const [values, setValues] = useState<Record<string, string>>({});
   const [tried, setTried] = useState(false);
-  const [orientation, setOrientation] = useState("portrait");
+  const [orientation, setOrientation] = useState<PrintOrientation>("portrait");
   const [running, setRunning] = useState<{ id?: string; status: string; progress?: number | null } | null>(null);
   const [table, setTable] = useState<ReportTable | null>(null);
+  // the run shown + the filters it ran with: printed as is while they still match
+  const [shownRun, setShownRun] = useState<{ id: string; key: string } | null>(null);
   const alive = useRef(true);
   const problems = paramProblems(params, values);
   const formats = offeredFormats(item.formats, enabledFormats);
   const runnable = item.runnable !== false;
+  const printable = runnable && item.printable !== false;
+  const paramsKey = JSON.stringify(buildParams(params, values));
 
   useEffect(() => {
     alive.current = true;
@@ -100,7 +114,7 @@ function RunSheet({ item, enabledFormats, onClose }: { item: CatalogItem; enable
     };
   }, []);
 
-  const poll = async (id: string) => {
+  const poll = async (id: string, key: string) => {
     while (alive.current) {
       await new Promise((resolve) => setTimeout(resolve, POLL_MS));
 
@@ -111,7 +125,10 @@ function RunSheet({ item, enabledFormats, onClose }: { item: CatalogItem; enable
       setRunning({ id, status: state.status ?? "running", progress: state.progress_pct });
 
       if (runIsDone(state.status)) {
-        if (state.status === "completed") setTable(normalizeTable(await getRunResult(id), language));
+        if (state.status === "completed") {
+          setTable(normalizeTable(await getRunResult(id), language));
+          setShownRun({ id, key });
+        }
         else showError(Object.assign(new Error(state.error_code ?? "RUN_FAILED"), { response: { data: { code: state.error_code } } }));
 
         setRunning(null);
@@ -127,22 +144,36 @@ function RunSheet({ item, enabledFormats, onClose }: { item: CatalogItem; enable
     if (hasProblems(problems)) return;
 
     setTable(null);
+    setShownRun(null);
     setRunning({ status: "queued" });
+
+    const key = paramsKey;
 
     try {
       const result = await startRun(item.code, buildParams(params, values), lang);
 
       if (result.status === "completed") {
         setTable(normalizeTable(result, language));
+        setShownRun(result.run_id ? { id: result.run_id, key } : null);
         setRunning(null);
       } else if (result.run_id) {
         setRunning({ id: result.run_id, status: result.status ?? "queued" });
-        await poll(result.run_id);
+        await poll(result.run_id, key);
       }
     } catch (error) {
       setRunning(null);
       showError(error);
     }
+  };
+
+  const print = () => {
+    if (shownRun && shownRun.key === paramsKey) return printRun(shownRun.id, orientation);
+
+    setTried(true);
+
+    if (hasProblems(problems)) return Promise.reject(Object.assign(new Error("INVALID_FILTER"), { response: { data: { code: "INVALID_FILTER" } } }));
+
+    return printReport(item.code, buildParams(params, values), lang, orientation);
   };
 
   const errorOf = (name: string) => (tried && problems.missing.includes(name) ? t("centre.params.required") : undefined);
@@ -187,15 +218,8 @@ function RunSheet({ item, enabledFormats, onClose }: { item: CatalogItem; enable
               <p className="type-caption text-fg-secondary">{t("centre.run.fileOnly")}</p>
             )}
             <div className="flex flex-wrap items-end gap-2">
-              <div className="w-36">
-                <Select
-                  aria-label={t("centre.download.orientation")}
-                  dir={i18n.dir()}
-                  value={orientation}
-                  onValueChange={setOrientation}
-                  options={["portrait", "landscape"].map((value) => ({ value, label: t(`centre.orientation.${value}`) }))}
-                />
-              </div>
+              <OrientationSelect value={orientation} onChange={setOrientation} />
+              {printable && <PrintButton disabled={Boolean(running)} onPrint={print} />}
               <DownloadBar
                 formats={formats}
                 onDownload={async (format) => {

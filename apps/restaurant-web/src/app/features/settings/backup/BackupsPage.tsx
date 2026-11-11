@@ -346,7 +346,7 @@ function BackupRow({ backup, step, onRestore, onRequest, onCancel, onDelete, bus
           )}
           {backup.kind && <span className="rounded-full bg-surface-muted px-2 py-0.5">{t(`backup.kinds.${backup.kind}`, { defaultValue: backup.kind })}</span>}
           {backup.status && <span>{t(`backup.statuses.${backup.status}`, { defaultValue: backup.status })}</span>}
-          {backup.file_exists === false && <span className="text-danger">{t("backup.fileMissing")}</span>}
+          {backup.file_exists === false && backup.status !== "running" && <span className="text-danger">{t("backup.fileMissing")}</span>}
           {size && <bdi dir="ltr">{size}</bdi>}
           {backup.note && <bdi>{backup.note}</bdi>}
         </p>
