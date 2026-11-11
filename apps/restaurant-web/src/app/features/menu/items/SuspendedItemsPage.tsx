@@ -55,6 +55,11 @@ import {
   useSuspensions,
 } from "./item-extras";
 
+import {
+  useItems,
+  useItemStatus,
+} from "./items";
+
 /*
  * ==========================================
  * PAUSED ITEMS (86) — /menu/86
@@ -62,7 +67,8 @@ import {
  *
  * What each branch has stopped selling, for the
  * kitchen and the floor: bring an item back from
- * here.
+ * here. Items stopped for every branch (their
+ * status) are listed on top.
  */
 export function SuspendedItemsPage() {
   const {
@@ -98,6 +104,21 @@ export function SuspendedItemsPage() {
   const rows =
     query.data ?? [];
 
+  /*
+   * Items stopped for the whole restaurant (their
+   * own status "inactive", from the item page) —
+   * not a branch's 86, so the list above misses
+   * them. Shown when no branch is picked.
+   */
+  const canPublish =
+    useCan(MNU.itemUpdate);
+  const everywhere =
+    useItems({ status: "inactive", page: 1, limit: 100 });
+  const publish =
+    useItemStatus();
+  const paused =
+    list.filters.branch || list.filters.ended ? [] : (everywhere.data?.items ?? []);
+
   return (
     <ListPageTemplate
       title={t("suspended.title")}
@@ -127,7 +148,7 @@ export function SuspendedItemsPage() {
       }}
       isFiltered={Boolean(list.filters.branch || list.filters.ended)}
       onClearFilters={list.clearAll}
-      isEmpty={rows.length === 0}
+      isEmpty={rows.length === 0 && paused.length === 0}
       empty={{
         icon: (
           <CirclePause
@@ -139,6 +160,42 @@ export function SuspendedItemsPage() {
         description: t("suspended.emptyHint"),
       }}
     >
+      {paused.length > 0 && (
+        <section className="mb-6 space-y-3">
+          <div>
+            <h2 className="type-section-title text-fg">{t("suspended.everywhere")}</h2>
+            <p className="type-body-sm text-fg-secondary">{t("suspended.everywhereHint")}</p>
+          </div>
+          <ul className="divide-y divide-border rounded-card border border-border bg-surface">
+            {paused.map((item) => (
+              <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
+                <span className="min-w-0">
+                  <Link to={`/menu/items/${item.id}`} className="font-semibold text-fg underline-offset-4 hover:underline focus-visible:underline">
+                    <bdi>{pickName({ name: item.name, names: item.names }, language)}</bdi>
+                  </Link>
+                  {item.category_name && <span className="block type-caption text-fg-secondary"><bdi>{item.category_name}</bdi></span>}
+                </span>
+                {canPublish && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={publish.isPending}
+                    onClick={() => {
+                      void publish
+                        .mutateAsync({ id: item.id, status: "active" })
+                        .then(() => toast.success(t("items.statusChanged.active")))
+                        .catch(showError);
+                    }}
+                  >
+                    {t("suspended.publish")}
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {rows.length > 0 && (
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
@@ -203,6 +260,7 @@ export function SuspendedItemsPage() {
           </TableBody>
         </Table>
       </div>
+      )}
     </ListPageTemplate>
   );
 }
