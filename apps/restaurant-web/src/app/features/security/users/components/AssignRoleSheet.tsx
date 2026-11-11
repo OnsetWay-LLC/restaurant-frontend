@@ -22,6 +22,7 @@ import {
 } from "react-router-dom";
 
 import {
+  useAccessProfile,
   useCan,
 } from "@onsetway/access-control";
 
@@ -36,6 +37,7 @@ import {
   InfoBanner,
   SearchBar,
   SegmentedControl,
+  Select,
   SelectableCardGroup,
   Skeleton,
   toast,
@@ -66,9 +68,14 @@ import {
   ASSIGN_ROLE_DEFAULTS,
   assignRoleSchema,
   buildAssignRoleRequest,
+  accountingScopeProblem,
+  actorCanManageRole,
+  BRANCH_ACCOUNTANT_ROLE_CODE,
   CFO_ROLE_CODE,
   cfoBlocksRole,
   cfoConflict,
+  fixedScopeOf,
+  isCfoActor,
   type AssignRoleValues,
 } from "../assign-role";
 
@@ -110,6 +117,14 @@ import {
  * POST /security/users/:id/roles (rbac §30).
  * Privilege escalation is refused by the
  * Backend; the alert lists what is missing.
+ *
+ * X2: the CFO holds no other role
+ * (CFO_MUST_BE_ONLY_ROLE); a signed-in CFO
+ * (not the owner) only sees ACCOUNTANT and
+ * HQ_ACCOUNTANT (CFO_ASSIGNS_ACCOUNTANTS_ONLY);
+ * a branch accountant gets exactly one branch
+ * and the HQ accountant the whole restaurant
+ * (ACCOUNTING_ROLE_SCOPE_INVALID).
  */
 export function AssignRoleSheet({
   user,
@@ -145,6 +160,20 @@ export function AssignRoleSheet({
     useCan(
       "sec.permission.view",
     );
+
+  /*
+   * X2 §3: who is giving the role.
+   */
+  const {
+    profile: access,
+  } =
+    useAccessProfile();
+
+  const actorRoles =
+    access?.roles;
+
+  const cfoActor =
+    isCfoActor(actorRoles);
 
   const rolesQuery =
     useRoleCatalog(
@@ -195,6 +224,12 @@ export function AssignRoleSheet({
           "roleId",
         ACCOUNTING_ROLE_SCOPE_INVALID:
           "branchIds",
+        // X2 §2–§4
+        CFO_MUST_BE_ONLY_ROLE:
+          "roleId",
+        CFO_ASSIGNS_ACCOUNTANTS_ONLY:
+          "roleId",
+        // older servers (before X2)
         CFO_ROLE_EXCLUSIVE:
           "roleId",
       },
@@ -271,8 +306,33 @@ export function AssignRoleSheet({
       ? suggestedScope(selectedRole)
       : null;
 
+  /*
+   * X2 §3: ACCOUNTANT is always one branch,
+   * HQ_ACCOUNTANT always the whole restaurant.
+   */
+  const fixedScope =
+    fixedScopeOf(
+      selectedRole?.code,
+    );
+
+  const oneBranchOnly =
+    selectedRole?.code ===
+    BRANCH_ACCOUNTANT_ROLE_CODE;
+
   useEffect(() => {
-    if (
+    if (fixedScope) {
+      form.setValue(
+        "scope",
+        fixedScope,
+      );
+
+      if (oneBranchOnly) {
+        form.setValue(
+          "branchIds",
+          form.getValues("branchIds").slice(0, 1),
+        );
+      }
+    } else if (
       suggested &&
       !form.getFieldState("scope").isDirty
     ) {
@@ -312,6 +372,13 @@ export function AssignRoleSheet({
         return (rolesQuery.data ?? [])
           .filter(
             (role) =>
+              actorCanManageRole(
+                role.code,
+                actorRoles,
+              ),
+          )
+          .filter(
+            (role) =>
               !needle ||
               roleLabel(role)
                 .toLowerCase()
@@ -326,7 +393,7 @@ export function AssignRoleSheet({
               ),
           );
       },
-      [rolesQuery.data, search],
+      [rolesQuery.data, search, actorRoles],
     );
 
   const onSubmit =
@@ -334,6 +401,26 @@ export function AssignRoleSheet({
       async (values) => {
         if (conflict) {
           form.setError("roleId", { message: t(`assign.cfo.${conflict}`) });
+
+          return;
+        }
+
+        const scopeProblem =
+          accountingScopeProblem(
+            selectedRole?.code,
+            values,
+          );
+
+        if (scopeProblem) {
+          form.setError(
+            scopeProblem === "accountantOneBranch"
+              ? "branchIds"
+              : "roleId",
+            {
+              type: "server",
+              message: t(`assign.accounting.${scopeProblem}`),
+            },
+          );
 
           return;
         }
@@ -426,6 +513,14 @@ export function AssignRoleSheet({
           </div>
         ) : (
           <div className="space-y-3">
+            {cfoActor && (
+              <InfoBanner
+                tone="info"
+                icon={<ShieldAlert />}
+                title={t("assign.cfoActor.title")}
+                description={t("assign.cfoActor.description")}
+              />
+            )}
             {(holdsCfo || conflict) && (
               <InfoBanner
                 tone="warning"
@@ -591,6 +686,8 @@ export function AssignRoleSheet({
                 {
                   value:
                     "tenant",
+                  disabled:
+                    fixedScope === "branch",
                   label: t(
                     "assign.scope.tenant",
                   ),
@@ -604,6 +701,8 @@ export function AssignRoleSheet({
                 {
                   value:
                     "branch",
+                  disabled:
+                    fixedScope === "tenant",
                   label: t(
                     "assign.scope.branch",
                   ),
@@ -674,6 +773,48 @@ export function AssignRoleSheet({
             <p className="type-body-sm text-fg-secondary">
               {t("assign.noBranches")}
             </p>
+          ) : oneBranchOnly ? (
+            /*
+             * X2 §3: a branch accountant works
+             * on exactly one branch.
+             */
+            <Controller
+              control={form.control}
+              name="branchIds"
+              render={({ field }) => (
+                <div className="space-y-1.5">
+                  <Select
+                    aria-label={t(
+                      "assign.steps.branches",
+                    )}
+                    dir={i18n.dir()}
+                    value={field.value[0] ?? ""}
+                    onValueChange={(value) =>
+                      field.onChange(
+                        value ? [value] : [],
+                      )
+                    }
+                    placeholder={t(
+                      "assign.accounting.pickBranch",
+                    )}
+                    isInvalid={Boolean(
+                      errors.branchIds,
+                    )}
+                    options={branches.map(
+                      (branch) => ({
+                        value:
+                          branch.id,
+                        label:
+                          branch.name,
+                      }),
+                    )}
+                  />
+                  <p className="type-caption text-fg-secondary">
+                    {t("assign.accounting.oneBranchHint")}
+                  </p>
+                </div>
+              )}
+            />
           ) : (
             <Controller
               control={form.control}

@@ -17,6 +17,7 @@ import {
 
 import {
   Can,
+  useAccessProfile,
   useCan,
 } from "@onsetway/access-control";
 
@@ -44,6 +45,10 @@ import {
 import {
   appsOfUser,
 } from "../role-apps";
+
+import {
+  actorCanManageRole,
+} from "../assign-role";
 
 import {
   useEffectivePermissions,
@@ -299,6 +304,21 @@ function AssignmentCard({
       user.id,
     );
 
+  /*
+   * X2 §3: a CFO (not the owner) takes back
+   * the accountant roles only.
+   */
+  const {
+    profile: access,
+  } =
+    useAccessProfile();
+
+  const canRevoke =
+    actorCanManageRole(
+      assignment.role.code,
+      access?.roles,
+    );
+
   const isTenant =
     assignment.scopeType ===
     "tenant";
@@ -376,7 +396,7 @@ function AssignmentCard({
               })}
         </p>
 
-        {assignment.isActive && (
+        {assignment.isActive && canRevoke && (
           <Can permission="sec.user.update">
             <ConfirmDialog
               trigger={

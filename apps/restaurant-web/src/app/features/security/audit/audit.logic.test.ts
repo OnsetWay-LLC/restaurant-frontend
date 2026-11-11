@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { changesOf, describeAction, parseKeys, permissionDeltas, retentionBody, retentionProblem, splitGrant, valueKind } from "./audit-logic";
+import { AUDIT_MODULES, auditDate, changesOf, describeAction, parseKeys, permissionDeltas, retentionBody, retentionProblem, splitGrant, valueKind } from "./audit-logic";
 
 describe("describeAction", () => {
   it("splits area, things and verb", () => {
@@ -44,5 +44,21 @@ describe("retention policy", () => {
     expect(retentionProblem({ days: "3650", logSensitiveReads: true, extraKeys: "" })).toBeNull();
     expect(parseKeys("iban, national_id\nnational_id،card")).toEqual(["iban", "national_id", "card"]);
     expect(retentionBody({ days: "365", logSensitiveReads: false, extraKeys: "iban" })).toEqual({ retention_days: 365, log_sensitive_reads: false, extra_redact_keys: ["iban"] });
+  });
+});
+
+describe("auditDate (P3 §2)", () => {
+  it("keeps real dates and drops anything else", () => {
+    expect(auditDate("2026-02-28")).toBe("2026-02-28");
+    expect(auditDate("2026-02-30")).toBeUndefined();
+    expect(auditDate("2026-2-3")).toBeUndefined();
+    expect(auditDate("abc")).toBeUndefined();
+    expect(auditDate("")).toBeUndefined();
+    expect(auditDate(null)).toBeUndefined();
+  });
+
+  it("lists the new modules once each", () => {
+    expect(AUDIT_MODULES).toEqual(expect.arrayContaining(["ORG", "UOM", "NUM", "GLU", "NTF", "SAL", "DLV", "PAY", "MKT", "DIR", "GEO", "MAP"]));
+    expect(new Set(AUDIT_MODULES).size).toBe(AUDIT_MODULES.length);
   });
 });

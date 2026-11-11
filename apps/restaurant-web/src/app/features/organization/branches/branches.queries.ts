@@ -13,6 +13,7 @@ import {
 } from "./branches.api";
 
 import type {
+  ContractType,
   CreateBranchRequestDto,
   UpdateBranchRequestDto,
 } from "./branches.types";
@@ -40,7 +41,21 @@ export type BranchListMode = "all" | "mine";
 export function useBranchList(mode: BranchListMode) {
   return useQuery({
     queryKey: mode === "all" ? branchesKeys.admin : branchesKeys.mine,
-    queryFn: mode === "all" ? listBranches : listMyBranches,
+    queryFn: mode === "all" ? () => listBranches() : listMyBranches,
+  });
+}
+
+/*
+ * O1 §2: the admin list of one contract
+ * type (GET /organization/branches?
+ * contract_type=). Off when no type is
+ * picked.
+ */
+export function useBranchesOfType(contractType: ContractType | undefined) {
+  return useQuery({
+    queryKey: [...branchesKeys.admin, { contractType }] as const,
+    queryFn: () => listBranches(contractType),
+    enabled: Boolean(contractType),
   });
 }
 

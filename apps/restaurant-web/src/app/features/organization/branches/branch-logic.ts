@@ -9,6 +9,7 @@ import {
 import {
   CONTRACT_TYPES,
   type Branch,
+  type ContractType,
   type BranchDto,
   type BranchStatus,
   type UpdateBranchRequestDto,
@@ -164,16 +165,17 @@ export function orderBranchTree(branches: readonly Branch[], locale = "en"): Bra
  */
 export function filterBranchRows(
   rows: readonly BranchRow[],
-  { search, status }: { search: string; status?: BranchStatus },
+  { search, status, contractType }: { search: string; status?: BranchStatus; contractType?: ContractType },
 ): BranchRow[] {
   const needle = search.trim().toLocaleLowerCase();
 
-  if (!needle && !status) {
+  if (!needle && !status && !contractType) {
     return [...rows];
   }
 
   return rows
     .filter((row) => !status || row.branch.status === status)
+    .filter((row) => !contractType || row.branch.contractType === contractType)
     .filter((row) => !needle || row.branch.name.toLocaleLowerCase().includes(needle))
     .map((row) => ({ ...row, depth: 0 }));
 }
@@ -409,4 +411,59 @@ export function isBranchNameTaken(
  */
 export function parentCandidates(branches: readonly Branch[]): Branch[] {
   return branches.filter((branch) => branch.status === "active");
+}
+
+/*
+ * ==========================================
+ * CONTRACT TYPE (O1 §1–§2)
+ * ==========================================
+ *
+ * The list filter lives in the URL: only a
+ * known type is used (anything else would
+ * be 422 INVALID_CONTRACT_TYPE).
+ */
+export function parseContractType(value: string | null | undefined): ContractType | undefined {
+  return CONTRACT_TYPES.includes(value as ContractType) ? (value as ContractType) : undefined;
+}
+
+/*
+ * 409 CONTRACT_TYPE_CHANGE_NEEDS_CONFIRMATION
+ * { from, to }: the branch has posted
+ * entries, so the change needs a reason.
+ * null for any other error.
+ */
+export interface ContractTypeChange {
+  from: ContractType | null;
+  to: ContractType | null;
+}
+
+export function contractTypeChangeOf(error: { code: string | null; data?: unknown }): ContractTypeChange | null {
+  if (error.code !== "CONTRACT_TYPE_CHANGE_NEEDS_CONFIRMATION") {
+    return null;
+  }
+
+  const data = (error.data && typeof error.data === "object" ? error.data : {}) as Record<string, unknown>;
+  const details = (data.details && typeof data.details === "object" ? data.details : {}) as Record<string, unknown>;
+
+  return {
+    from: parseContractType(String(data.from ?? details.from ?? "")) ?? null,
+    to: parseContractType(String(data.to ?? details.to ?? "")) ?? null,
+  };
+}
+
+export const CONTRACT_CHANGE_REASON_MAX = 500;
+
+/*
+ * The same patch, resent with the
+ * confirmation and the reason.
+ */
+export function confirmContractTypeChange(
+  patch: UpdateBranchRequestDto,
+  reason: string,
+): UpdateBranchRequestDto {
+  return {
+    ...patch,
+    confirm_contract_type_change: true,
+    contract_type_change_reason: reason.trim(),
+  };
 }

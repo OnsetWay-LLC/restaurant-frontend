@@ -17,6 +17,7 @@ import {
 import type {
   Branch,
   BranchDto,
+  ContractType,
   CreateBranchRequestDto,
   UpdateBranchRequestDto,
 } from "./branches.types";
@@ -35,8 +36,15 @@ import type {
  * No delete in the contract: a branch is
  * deactivated (status inactive).
  */
-export async function listBranches(): Promise<Branch[]> {
-  const { data } = await getApiClient().get<BranchDto[]>("/organization/branches");
+export async function listBranches(contractType?: ContractType): Promise<Branch[]> {
+  /*
+   * O1 §2: ?contract_type= (a wrong value →
+   * 422 INVALID_CONTRACT_TYPE; we only send
+   * known values).
+   */
+  const { data } = await getApiClient().get<BranchDto[]>("/organization/branches", {
+    params: contractType ? { contract_type: contractType } : undefined,
+  });
 
   return data.map(mapBranch);
 }

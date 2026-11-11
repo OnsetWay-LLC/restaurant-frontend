@@ -14,11 +14,17 @@ import {
   downloadFile,
 } from "../../../lib/file-download";
 
+import {
+  auditDate,
+} from "./audit-logic";
+
 import type {
   AuditEvent,
   AuditPage,
   RetentionPolicy,
 } from "./audit-logic";
+
+const withDates = (filters: AuditFilters): AuditFilters => ({ ...filters, from: auditDate(filters.from), to: auditDate(filters.to) });
 
 /*
  * ==========================================
@@ -63,7 +69,7 @@ export function useAuditEvents(filters: AuditFilters, page: number, limit: numbe
   return useQuery({
     queryKey: auditKeys.events(filters, page, limit),
     queryFn: async () => {
-      const { data } = await api().get("/audit/events", { params: cleanQuery({ ...filters, page, limit }) });
+      const { data } = await api().get("/audit/events", { params: cleanQuery({ ...withDates(filters), page, limit }) });
 
       return toPage(data, page, limit);
     },
@@ -75,7 +81,7 @@ export function useMyActivity(from: string, to: string, page: number, limit: num
   return useQuery({
     queryKey: auditKeys.mine(from, to, page),
     queryFn: async () => {
-      const { data } = await api().get("/audit/my-activity", { params: cleanQuery({ from, to, page, limit }) });
+      const { data } = await api().get("/audit/my-activity", { params: cleanQuery({ from: auditDate(from), to: auditDate(to), page, limit }) });
 
       return toPage(data, page, limit);
     },
@@ -84,7 +90,7 @@ export function useMyActivity(from: string, to: string, page: number, limit: num
 }
 
 export function exportAuditEvents(filters: AuditFilters) {
-  return downloadFile("/audit/events/export", { ...filters }, "audit-events.csv");
+  return downloadFile("/audit/events/export", { ...withDates(filters) }, "audit-events.csv");
 }
 
 export function useRetentionPolicy(enabled: boolean) {

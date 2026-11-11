@@ -4,12 +4,15 @@ import {
   branchFormSchema,
   branchFormValues,
   buildBranchPatch,
+  confirmContractTypeChange,
+  contractTypeChangeOf,
   coordinatesOf,
   filterBranchRows,
   generateBranchCode,
   isBranchNameTaken,
   newBranchValues,
   orderBranchTree,
+  parseContractType,
   suggestBranchCode,
 } from "./branch-logic";
 
@@ -177,5 +180,38 @@ describe("branch form", () => {
 
     expect(isBranchNameTaken(list, " abdoun ")).toBe(true);
     expect(isBranchNameTaken(list, "Abdoun", "abdoun")).toBe(false);
+  });
+});
+
+describe("contract type (O1)", () => {
+  it("filters rows by contract type", () => {
+    const rows = orderBranchTree([
+      branch("a", "Abdoun"),
+      branch("b", "Sweifieh", { contractType: "franchise" }),
+    ]);
+
+    expect(filterBranchRows(rows, { search: "", contractType: "franchise" }).map((row) => row.branch.id)).toEqual(["b"]);
+  });
+
+  it("only accepts known types from the URL", () => {
+    expect(parseContractType("franchise")).toBe("franchise");
+    expect(parseContractType("FRANCHISE")).toBeUndefined();
+    expect(parseContractType(undefined)).toBeUndefined();
+  });
+
+  it("reads from / to of the confirmation error", () => {
+    expect(contractTypeChangeOf({ code: "CONTRACT_TYPE_CHANGE_NEEDS_CONFIRMATION", data: { from: "company_owned", to: "franchise" } }))
+      .toEqual({ from: "company_owned", to: "franchise" });
+    expect(contractTypeChangeOf({ code: "CONTRACT_TYPE_CHANGE_NEEDS_CONFIRMATION", data: { details: { from: "franchise", to: "x" } } }))
+      .toEqual({ from: "franchise", to: null });
+    expect(contractTypeChangeOf({ code: "CONTRACT_LINKING_RULE_VIOLATED", data: {} })).toBeNull();
+  });
+
+  it("resends the patch with the confirmation and a trimmed reason", () => {
+    expect(confirmContractTypeChange({ contract_type: "franchise" }, "  signed  ")).toEqual({
+      contract_type: "franchise",
+      confirm_contract_type_change: true,
+      contract_type_change_reason: "signed",
+    });
   });
 });

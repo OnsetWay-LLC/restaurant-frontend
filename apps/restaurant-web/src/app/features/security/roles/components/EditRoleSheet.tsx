@@ -99,6 +99,8 @@ export function EditRoleSheet({
         defaults,
       fieldCodes: {
         ROLE_NAME_ALREADY_EXISTS: "name",
+        // X2 §1: a role can't be renamed to the CFO
+        CFO_ROLE_IS_UNIQUE: "name",
       },
     });
 

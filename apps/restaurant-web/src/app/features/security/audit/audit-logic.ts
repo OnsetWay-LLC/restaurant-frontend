@@ -3,7 +3,7 @@
  * AUDIT LOG — PURE LOGIC (W5 §1)
  * ==========================================
  */
-export const AUDIT_MODULES = ["SEC", "ACC", "INV", "HR", "POS", "APR", "SYS", "RPT", "CRM", "PUR"] as const;
+export const AUDIT_MODULES = ["SEC", "ACC", "INV", "HR", "POS", "APR", "SYS", "RPT", "CRM", "PUR", "ORG", "UOM", "NUM", "GLU", "NTF", "SAL", "DLV", "PAY", "MKT", "DIR", "GEO", "MAP"] as const;
 
 export const AUDIT_SEVERITIES = ["info", "warning", "critical"] as const;
 
@@ -64,6 +64,21 @@ export function describeAction(action: string): { area: string; things: string[]
   const area = parts[0] ?? "";
 
   return { area, things: parts.slice(1, -1), verb };
+}
+
+/*
+ * P3 §2: `from` / `to` must be real dates or
+ * the server answers 422 INVALID_DATE. They
+ * come from the URL, so a hand-typed value is
+ * dropped instead of sent.
+ */
+export function auditDate(value: string | null | undefined): string | undefined {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+
+  const [year, month, day] = value.split("-").map(Number) as [number, number, number];
+  const date = new Date(Date.UTC(year, month - 1, day));
+
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? value : undefined;
 }
 
 export function humanize(segment: string): string {

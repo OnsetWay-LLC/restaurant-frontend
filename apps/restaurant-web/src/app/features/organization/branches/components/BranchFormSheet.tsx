@@ -1,6 +1,7 @@
 import {
   useEffect,
   useMemo,
+  useState,
 } from "react";
 
 import {
@@ -18,14 +19,20 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  ConfirmDialog,
   FormField,
   InfoBanner,
   Input,
   Select,
   SelectableCardGroup,
   Switch,
+  Textarea,
   toast,
 } from "@onsetway/ui";
+
+import {
+  mapServerError,
+} from "../../../../lib/server-errors";
 
 import {
   useServerForm,
@@ -47,6 +54,9 @@ import {
   branchFormSchema,
   branchFormValues,
   buildBranchPatch,
+  confirmContractTypeChange,
+  CONTRACT_CHANGE_REASON_MAX,
+  contractTypeChangeOf,
   COORDINATE_DECIMALS,
   coordinatesOf,
   generateBranchCode,
@@ -56,6 +66,7 @@ import {
   parentCandidates,
   REGISTRATION_MAX,
   type BranchFormValues,
+  type ContractTypeChange,
 } from "../branch-logic";
 
 import {
@@ -66,6 +77,7 @@ import {
 import {
   CONTRACT_TYPES,
   type Branch,
+  type UpdateBranchRequestDto,
 } from "../branches.types";
 
 /*
@@ -104,6 +116,14 @@ const NO_PARENT = "__none__";
  *   the branch's tax settings
  * - map position: latitude + longitude
  *   together, or neither (DLV §1)
+ * - O1 §1: changing the contract type of a
+ *   branch with posted entries answers 409
+ *   CONTRACT_TYPE_CHANGE_NEEDS_CONFIRMATION;
+ *   a dialog asks for the reason and resends
+ *   with the confirmation. A change that
+ *   breaks the parent / child rules
+ *   (CONTRACT_LINKING_RULE_VIOLATED) shows
+ *   in the form's alert.
  */
 export function BranchFormSheet({
   open,
@@ -144,6 +164,19 @@ export function BranchFormSheet({
 
   const isEdit =
     branch !== null;
+
+  /*
+   * O1 §1: the patch waiting for a reason.
+   */
+  const [
+    pendingChange,
+    setPendingChange,
+  ] =
+    useState<{
+      patch: UpdateBranchRequestDto;
+      change: ContractTypeChange;
+      name: string;
+    } | null>(null);
 
   const createBranch =
     useCreateBranch();
@@ -301,9 +334,28 @@ export function BranchFormSheet({
             Object.keys(patch)
               .length > 0
           ) {
-            await updateBranch.mutateAsync(
-              patch,
-            );
+            try {
+              await updateBranch.mutateAsync(
+                patch,
+              );
+            } catch (error) {
+              const change =
+                contractTypeChangeOf(
+                  toApiError(error),
+                );
+
+              if (!change) {
+                throw error;
+              }
+
+              setPendingChange({
+                patch,
+                change,
+                name,
+              });
+
+              return;
+            }
           }
 
           toast.success(
@@ -388,6 +440,7 @@ export function BranchFormSheet({
   }
 
   return (
+    <>
     <FormSheet
       open={open}
       onOpenChange={onOpenChange}
@@ -801,5 +854,161 @@ export function BranchFormSheet({
         </div>
       </section>
     </FormSheet>
+
+    {pendingChange && (
+      <ContractTypeChangeDialog
+        key={`${pendingChange.change.from}-${pendingChange.change.to}`}
+        change={pendingChange.change}
+        name={pendingChange.name}
+        onOpenChange={(next) => {
+          if (!next) {
+            setPendingChange(null);
+          }
+        }}
+        onConfirm={async (reason) => {
+          await updateBranch.mutateAsync(
+            confirmContractTypeChange(
+              pendingChange.patch,
+              reason,
+            ),
+          );
+
+          toast.success(
+            t("branches.form.saved", {
+              name: pendingChange.name,
+            }),
+          );
+
+          onOpenChange(false);
+        }}
+      />
+    )}
+    </>
+  );
+}
+
+/*
+ * ==========================================
+ * CONFIRM A CONTRACT TYPE CHANGE (O1 §1)
+ * ==========================================
+ *
+ * The branch already has posted entries:
+ * say what changes (from → to) and ask why.
+ * The reason is saved with the change (audit
+ * event branch_contract_type_changed).
+ */
+function ContractTypeChangeDialog({
+  change,
+  name,
+  onOpenChange,
+  onConfirm,
+}: {
+  change: ContractTypeChange;
+  name: string;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: (reason: string) => Promise<void>;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/organization",
+    );
+
+  const {
+    t: tErrors,
+  } =
+    useTranslation(
+      "errors",
+    );
+
+  const [
+    reason,
+    setReason,
+  ] =
+    useState("");
+
+  const trimmed =
+    reason.trim();
+
+  const typeLabel = (
+    type: ContractTypeChange["from"],
+  ) =>
+    type
+      ? t(`contractTypes.${type}.label`)
+      : "—";
+
+  return (
+    <ConfirmDialog
+      open
+      onOpenChange={onOpenChange}
+      title={t(
+        "branches.contractChange.title",
+        {
+          name,
+        },
+      )}
+      description={t(
+        "branches.contractChange.description",
+        {
+          from: typeLabel(change.from),
+          to: typeLabel(change.to),
+        },
+      )}
+      cancelLabel={t("form.cancel")}
+      confirmLabel={t(
+        "branches.contractChange.confirm",
+      )}
+      confirmLoadingLabel={t(
+        "form.saving",
+      )}
+      confirmVariant="primary"
+      confirmDisabled={
+        trimmed.length === 0
+      }
+      onConfirm={() =>
+        onConfirm(trimmed)
+      }
+      onConfirmError={(error) => {
+        const mapped =
+          mapServerError(
+            error,
+          );
+
+        toast.error(
+          tErrors(
+            mapped.alert
+              ?.messageKey ??
+              "server.GENERIC",
+            mapped.alert
+              ?.values,
+          ),
+        );
+      }}
+    >
+      <FormField
+        id="branch-contract-change-reason"
+        label={t(
+          "branches.contractChange.reason",
+        )}
+        required
+      >
+        <Textarea
+          id="branch-contract-change-reason"
+          rows={2}
+          maxLength={CONTRACT_CHANGE_REASON_MAX}
+          autoFocus
+          value={reason}
+          placeholder={t(
+            "branches.contractChange.reasonPlaceholder",
+          )}
+          onChange={(event) =>
+            setReason(
+              event.target.value,
+            )
+          }
+        />
+      </FormField>
+    </ConfirmDialog>
   );
 }

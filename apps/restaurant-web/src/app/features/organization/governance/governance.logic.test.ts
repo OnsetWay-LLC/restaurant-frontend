@@ -205,6 +205,14 @@ describe("consolidation", () => {
     expect(runBody(values, true).confirm_new_version).toBe(true);
   });
 
+  it("sends the ownership scope only without picked branches (O1 §3)", () => {
+    const values = { period_start: "2026-10-01", period_end: "2026-10-31", mode: "draft" as const, branch_ids: [] as string[], root_branch_id: "", notes: "" };
+
+    expect(runBody(values).ownership_scope).toBe("owned");
+    expect(runBody({ ...values, ownership_scope: "franchise" }).ownership_scope).toBe("franchise");
+    expect(runBody({ ...values, branch_ids: ["b1"], ownership_scope: "all" }).ownership_scope).toBeUndefined();
+  });
+
   it("groups statement rows and marks memos", () => {
     const sections = statementSections({ balance_sheet: [{ account_code: "1101", account_name: "Cash", amount: "10.0000", row_type: "balance_memo" }], income_statement: [] }, "en");
 

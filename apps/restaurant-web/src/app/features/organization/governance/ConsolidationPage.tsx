@@ -58,6 +58,7 @@ import {
 } from "./governance-errors";
 
 import {
+  RUN_OWNERSHIP_SCOPES,
   RUN_TONE,
   runBody,
   runProblems,
@@ -87,12 +88,15 @@ import {
  * Posted again for the same period → 409
  * CONSOLIDATION_ALREADY_POSTED; confirming
  * re-sends with confirm_new_version.
+ * O1 §3: ownership scope (owned / all /
+ * franchise) while no branches are ticked
+ * (the server ignores it with branch_ids).
  */
 function NewRunSheet({ onClose }: { onClose: () => void }) {
   const { t } = useGt();
   const showError = useOrgErrorToast();
   const create = useCreateRun();
-  const [values, setValues] = useState<RunValues>({ period_start: "", period_end: "", mode: "draft", branch_ids: [], root_branch_id: "", notes: "" });
+  const [values, setValues] = useState<RunValues>({ period_start: "", period_end: "", mode: "draft", branch_ids: [], root_branch_id: "", notes: "", ownership_scope: "owned" });
   const [confirmVersion, setConfirmVersion] = useState(false);
   const [tried, setTried] = useState(false);
   const problems = runProblems(values);
@@ -153,6 +157,18 @@ function NewRunSheet({ onClose }: { onClose: () => void }) {
       <FormField id="run-root" label={t("consolidation.root")} description={t("consolidation.rootHint")}>
         <BranchSelect value={values.root_branch_id} onChange={(id) => set({ root_branch_id: id })} withAll placeholder={t("consolidation.wholeGroup")} />
       </FormField>
+      {values.branch_ids.length === 0 && (
+        <FormField id="run-ownership" label={t("consolidation.ownership.label")} description={t("consolidation.ownership.hint")}>
+          <SegmentedControl
+            aria-label={t("consolidation.ownership.label")}
+            dir={i18n.dir()}
+            size="sm"
+            value={values.ownership_scope ?? "owned"}
+            onValueChange={(value) => set({ ownership_scope: RUN_OWNERSHIP_SCOPES.find((scope) => scope === value) ?? "owned" })}
+            options={RUN_OWNERSHIP_SCOPES.map((value) => ({ value, label: t(`consolidation.ownership.${value}`) }))}
+          />
+        </FormField>
+      )}
       {!values.root_branch_id && (
         <FormField id="run-branches" label={t("common.branches")} description={t("consolidation.branchesHint")}>
           <BranchChecklist value={values.branch_ids} onChange={(ids) => set({ branch_ids: ids })} />

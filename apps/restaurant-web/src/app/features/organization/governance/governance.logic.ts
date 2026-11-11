@@ -783,7 +783,20 @@ export interface RunValues {
   branch_ids: string[];
   root_branch_id: string;
   notes: string;
+
+  /*
+   * O1 §3: owned (owned + managed, the
+   * default) / all / franchise. The server
+   * ignores it when branch_ids are sent, so
+   * it's only sent without them. Optional so
+   * older callers keep working.
+   */
+  ownership_scope?: RunOwnershipScope;
 }
+
+export const RUN_OWNERSHIP_SCOPES = ["owned", "all", "franchise"] as const;
+
+export type RunOwnershipScope = (typeof RUN_OWNERSHIP_SCOPES)[number];
 
 export type RunField = "period_start" | "period_end" | "notes";
 
@@ -806,6 +819,7 @@ export function runBody(values: RunValues, confirmNewVersion = false): Record<st
     branch_ids: values.branch_ids.length ? values.branch_ids : undefined,
     root_branch_id: values.root_branch_id || undefined,
     confirm_new_version: confirmNewVersion || undefined,
+    ownership_scope: values.branch_ids.length ? undefined : (values.ownership_scope ?? "owned"),
     notes: text(values.notes),
   };
 }

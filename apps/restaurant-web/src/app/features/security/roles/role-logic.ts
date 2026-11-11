@@ -314,7 +314,7 @@ export const SYSTEM_ROLES: Readonly<Record<string, { scope: SuggestedScope; mfa:
   HR_MANAGER: { scope: "tenant", mfa: true },
   HR_OFFICER: { scope: "branch", mfa: false },
   PAYROLL_OFFICER: { scope: "tenant", mfa: true },
-  FINANCE_MANAGER: { scope: "tenant", mfa: true },
+  // X2 §1: FINANCE_MANAGER was merged into CFO (one finance-manager role only).
   // Accounting v4.0 §2: the CFO and the head-office accountant work on the whole
   // restaurant; a branch accountant on exactly one branch.
   CFO: { scope: "tenant", mfa: true },
@@ -332,6 +332,19 @@ export const SYSTEM_ROLES: Readonly<Record<string, { scope: SuggestedScope; mfa:
   DRIVER: { scope: "branch", mfa: false },
   EMPLOYEE: { scope: "branch", mfa: false },
 };
+
+/*
+ * X2 §1: there is exactly one CFO role. It
+ * can't be copied ("create similar"), and a
+ * new / renamed role can't take its name or
+ * code (409 CFO_ROLE_IS_UNIQUE, shown on the
+ * name field).
+ */
+export const CFO_ROLE = "CFO";
+
+export function canCopyRole(role: { code: string }): boolean {
+  return role.code !== CFO_ROLE;
+}
 
 interface RoleNaming {
   code: string;

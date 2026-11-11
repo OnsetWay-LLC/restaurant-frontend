@@ -116,6 +116,7 @@ import {
   diffDraft,
   draftFromRole,
   draftToPermissions,
+  canCopyRole,
   inheritedFromParents,
   isRoleEditable,
   roleDescription,
@@ -515,6 +516,8 @@ export function RoleDetailPage() {
           ) : undefined,
           actions: role ? (
             <div className="flex flex-wrap gap-2">
+              {/* X2 §1: the CFO role is unique — no copy */}
+              {canCopyRole(role) && (
               <Can permission="sec.role.create">
                 <Button
                   variant={
@@ -535,6 +538,7 @@ export function RoleDetailPage() {
                   )}
                 </Button>
               </Can>
+              )}
               {editable && (
                 <>
                   <Button

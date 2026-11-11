@@ -25,7 +25,7 @@ import {
  *   GET /accounting/reports/cash-flow         from to (required)
  *   GET /accounting/reports/tax-return        from to  (§13.5: from the ledger,
  *                                              not the filed return)
- *   GET /accounting/reports/consolidated      from? to?  (tenant, §12)
+ *   GET /accounting/reports/consolidated      from? to? ownership_scope?  (tenant, §12, O1 §3)
  */
 export const STATEMENTS = ["income", "balance", "equity", "cash", "tax"] as const;
 
@@ -197,6 +197,31 @@ export interface ConsolidatedEntity {
   is_mother: boolean;
   mode: string;
   linked_to_mother: boolean;
+
+  /*
+   * O1 §3: company_owned / franchise /
+   * managed_third_party (older servers may
+   * not send it).
+   */
+  contract_type?: string | null;
+}
+
+/*
+ * O1 §3: which branches are consolidated.
+ *   owned     — owned + managed (default;
+ *               franchises left out)
+ *   all       — every branch
+ *   franchise — franchise branches only
+ * A franchise's current accounts (1108 /
+ * 2105) are a real balance with the
+ * franchisee: never eliminated.
+ */
+export const OWNERSHIP_SCOPES = ["owned", "all", "franchise"] as const;
+
+export type OwnershipScope = (typeof OWNERSHIP_SCOPES)[number];
+
+export function parseOwnershipScope(value: string | null | undefined): OwnershipScope {
+  return OWNERSHIP_SCOPES.includes(value as OwnershipScope) ? (value as OwnershipScope) : "owned";
 }
 
 export interface ConsolidatedAccount {
@@ -226,6 +251,7 @@ export interface ConsolidatedAccount {
 export interface Consolidated {
   from: string | null;
   to: string;
+  ownership_scope?: OwnershipScope;
   entities: ConsolidatedEntity[];
   accounts: ConsolidatedAccount[];
   checks: { branch_id: string; branch_name: string; mother_balance: string; branch_balance: string; difference: string; matched: boolean }[];
@@ -235,12 +261,12 @@ export function flattenConsolidated(accounts: readonly ConsolidatedAccount[]): C
   return accounts.flatMap((account) => [account, ...flattenConsolidated(account.children ?? [])]);
 }
 
-export function useConsolidated(params: { from?: string; to?: string }) {
+export function useConsolidated(params: { from?: string; to?: string; ownershipScope?: OwnershipScope }) {
   return useQuery({
     queryKey: ["accounting", "consolidated", params],
     queryFn: async () => {
       const { data } = await getApiClient().get<Consolidated>("/accounting/reports/consolidated", {
-        params: { from: params.from || undefined, to: params.to || undefined },
+        params: { from: params.from || undefined, to: params.to || undefined, ownership_scope: params.ownershipScope ?? "owned" },
       });
 
       return data;

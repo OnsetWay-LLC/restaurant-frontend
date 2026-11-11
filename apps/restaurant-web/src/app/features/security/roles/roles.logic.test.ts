@@ -26,6 +26,7 @@ import {
   suggestedScope,
   suggestRoleCode,
   SYSTEM_ROLES,
+  canCopyRole,
 } from "./role-logic";
 
 /*
@@ -331,8 +332,12 @@ describe("section names (owner_module)", () => {
 });
 
 describe("system roles (after-test contract §F)", () => {
-  it("the 23 fixed roles, each with a usual scope", () => {
-    expect(Object.keys(SYSTEM_ROLES)).toHaveLength(23);
+  it("the 22 fixed roles, each with a usual scope", () => {
+    // X2 §1: FINANCE_MANAGER merged into CFO
+    expect(Object.keys(SYSTEM_ROLES)).toHaveLength(22);
+    expect(Object.hasOwn(SYSTEM_ROLES, "FINANCE_MANAGER")).toBe(false);
+    expect(canCopyRole({ code: "CFO" })).toBe(false);
+    expect(canCopyRole({ code: "ACCOUNTANT" })).toBe(true);
     // Accounting v4.0 §2
     expect(suggestedScope({ code: "CFO", isSystemRole: true })).toBe("tenant");
     expect(suggestedScope({ code: "ACCOUNTANT", isSystemRole: true })).toBe("branch");

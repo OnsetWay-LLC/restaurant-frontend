@@ -45,10 +45,12 @@ import {
   Button,
   DataTable,
   EmptyState,
+  FormField,
   InfoBanner,
   PageHeader,
   RowActionsMenu,
   ArchivedToggle,
+  Select,
   StatusBadge,
   type DataTableColumnDef,
   type RowActionItem,
@@ -69,16 +71,19 @@ import {
 import {
   filterBranchRows,
   orderBranchTree,
+  parseContractType,
   type BranchRow,
 } from "./branch-logic";
 
 import {
+  useBranchesOfType,
   useBranchList,
   useDeleteBranch,
 } from "./branches.queries";
 
 import {
   BRANCH_STATUSES,
+  CONTRACT_TYPES,
   type Branch,
   type BranchStatus,
 } from "./branches.types";
@@ -90,6 +95,11 @@ import {
 import {
   BranchStatusDialog,
 } from "./components/BranchStatusDialog";
+
+/*
+ * Radix Select items can't use "".
+ */
+const ALL_TYPES = "__all__";
 
 /*
  * ==========================================
@@ -197,6 +207,7 @@ export function BranchesListPage() {
   const list =
     useListUrlState([
       "status",
+      "contract_type",
     ]);
 
   const statusFilter =
@@ -206,6 +217,25 @@ export function BranchesListPage() {
     )
       ? (list.filters.status as BranchStatus)
       : undefined;
+
+  /*
+   * O1 §2: contract type filter. With
+   * whole-restaurant access the server
+   * filters (?contract_type=); the full
+   * list still feeds the form (names,
+   * parents, head office).
+   */
+  const contractTypeFilter =
+    parseContractType(
+      list.filters.contract_type,
+    );
+
+  const ofType =
+    useBranchesOfType(
+      tenant
+        ? contractTypeFilter
+        : undefined,
+    );
 
   const [
     sheet,
@@ -256,7 +286,11 @@ export function BranchesListPage() {
       () =>
         filterBranchRows(
           orderBranchTree(
-            branches,
+            tenant &&
+              contractTypeFilter &&
+              ofType.data
+              ? ofType.data
+              : branches,
             locale,
           ),
           {
@@ -264,10 +298,18 @@ export function BranchesListPage() {
               list.search,
             status:
               statusFilter,
+            contractType:
+              contractTypeFilter,
           },
         ),
-      [branches, locale, list.search, statusFilter],
+      [branches, ofType.data, tenant, contractTypeFilter, locale, list.search, statusFilter],
     );
+
+  const listQuery =
+    tenant &&
+    contractTypeFilter
+      ? ofType
+      : query;
 
   /*
    * New branches start with the restaurant's
@@ -555,7 +597,7 @@ export function BranchesListPage() {
             "branches.description",
           )}
           total={
-            query.data
+            listQuery.data
               ? rows.length
               : undefined
           }
@@ -572,32 +614,77 @@ export function BranchesListPage() {
             ),
           }}
           filters={
-            tenant ? (
-              /*
-               * After-test §A: a stopped branch
-               * is archived and hidden from the
-               * list. Showing them needs a list
-               * option the server doesn't have yet.
-               */
-              <ArchivedToggle
-                checked={false}
-                onCheckedChange={() => undefined}
-                disabled
-                label={tCommon("archived.show")}
-                hint={tCommon("archived.notConnected")}
-              />
-            ) : undefined
+            <div className="flex flex-wrap items-end gap-3">
+              <FormField
+                id="branches-filter-contract-type"
+                label={t(
+                  "branches.contractTypeFilter",
+                )}
+                className="w-full gap-1 sm:w-60"
+              >
+                <Select
+                  aria-label={t(
+                    "branches.contractTypeFilter",
+                  )}
+                  dir={i18n.dir()}
+                  value={
+                    contractTypeFilter ??
+                    ALL_TYPES
+                  }
+                  onValueChange={(value) =>
+                    list.setFilter(
+                      "contract_type",
+                      value === ALL_TYPES
+                        ? null
+                        : value,
+                    )
+                  }
+                  options={[
+                    {
+                      value: ALL_TYPES,
+                      label: t(
+                        "branches.allContractTypes",
+                      ),
+                    },
+                    ...CONTRACT_TYPES.map(
+                      (type) => ({
+                        value: type,
+                        label: t(
+                          `contractTypes.${type}.label`,
+                        ),
+                      }),
+                    ),
+                  ]}
+                />
+              </FormField>
+
+              {tenant && (
+                /*
+                 * After-test §A: a stopped branch
+                 * is archived and hidden from the
+                 * list. Showing them needs a list
+                 * option the server doesn't have yet.
+                 */
+                <ArchivedToggle
+                  checked={false}
+                  onCheckedChange={() => undefined}
+                  disabled
+                  label={tCommon("archived.show")}
+                  hint={tCommon("archived.notConnected")}
+                />
+              )}
+            </div>
           }
           status={
-            query.isPending
+            listQuery.isPending
               ? "loading"
-              : query.isError
+              : listQuery.isError
                 ? "error"
                 : "ready"
           }
-          error={query.error}
+          error={listQuery.error}
           onRetry={() => {
-            void query.refetch();
+            void listQuery.refetch();
           }}
           isFiltered={
             Boolean(
@@ -605,6 +692,9 @@ export function BranchesListPage() {
             ) ||
             Boolean(
               statusFilter,
+            ) ||
+            Boolean(
+              contractTypeFilter,
             )
           }
           onClearFilters={
@@ -636,7 +726,7 @@ export function BranchesListPage() {
         >
           <div
             aria-busy={
-              query.isFetching
+              listQuery.isFetching
             }
           >
             {/* Desktop: table */}

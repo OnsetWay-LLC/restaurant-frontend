@@ -118,4 +118,13 @@ export type UpdateBranchRequestDto = Partial<{
    */
   latitude: number | null;
   longitude: number | null;
+
+  /*
+   * O1 §1: a branch with posted entries
+   * needs both to change its contract type
+   * (else 409 CONTRACT_TYPE_CHANGE_NEEDS_
+   * CONFIRMATION with from / to).
+   */
+  confirm_contract_type_change: boolean;
+  contract_type_change_reason: string;
 }>;

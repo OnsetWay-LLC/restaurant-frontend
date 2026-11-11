@@ -51,6 +51,7 @@ import {
 
 import {
   CREATE_ROLE_DEFAULTS,
+  canCopyRole,
   cloneRoleName,
   createRoleSchema,
   generateRoleCode,
@@ -135,6 +136,8 @@ export function CreateRoleSheet({
         CREATE_ROLE_DEFAULTS,
       fieldCodes: {
         ROLE_NAME_ALREADY_EXISTS: "name",
+        // X2 §1: only one CFO role
+        CFO_ROLE_IS_UNIQUE: "name",
       },
     });
 
@@ -411,7 +414,7 @@ export function CreateRoleSheet({
                     "create.copyFromNone",
                   ),
                 },
-                ...roles.map(
+                ...roles.filter(canCopyRole).map(
                   (role) => ({
                     value: role.id,
                     label: t(

@@ -4,14 +4,17 @@ import {
 } from "lucide-react";
 
 import {
+  i18n,
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
+  Badge,
   FormField,
   InfoBanner,
   Input,
   PageHeader,
+  SegmentedControl,
   Skeleton,
   Table,
   TableBody,
@@ -31,8 +34,15 @@ import {
 
 import {
   flattenConsolidated,
+  OWNERSHIP_SCOPES,
+  parseOwnershipScope,
   useConsolidated,
 } from "./statements.api";
+
+import {
+  CONTRACT_TYPES,
+  type ContractType,
+} from "../../organization/branches/branches.types";
 
 import {
   AccountingLoadError,
@@ -56,7 +66,19 @@ import {
  * - a branch-only account shows on its own
  * - checks: each branch's 2105 against the
  *   mother's 1108 — a mismatch is a warning
+ * - O1 §3: ownership scope (owned = owned +
+ *   managed, the default; all; franchise
+ *   only) in the URL; each book's contract
+ *   type as a badge in its column header.
+ *   A franchise's current accounts are a
+ *   real balance with the franchisee and
+ *   are NOT eliminated (the page says so
+ *   when franchises are in).
  */
+function isContractType(value: string | null | undefined): value is ContractType {
+  return CONTRACT_TYPES.includes(value as ContractType);
+}
+
 export function ConsolidatedPage() {
   const {
     t,
@@ -65,11 +87,21 @@ export function ConsolidatedPage() {
       "restaurant/accounting",
     );
 
+  const {
+    t: tOrg,
+  } =
+    useTranslation(
+      "restaurant/organization",
+    );
+
   const list =
-    useListUrlState(["from", "to"]);
+    useListUrlState(["from", "to", "scope"]);
+
+  const scope =
+    parseOwnershipScope(list.filters.scope);
 
   const query =
-    useConsolidated({ from: list.filters.from, to: list.filters.to });
+    useConsolidated({ from: list.filters.from, to: list.filters.to, ownershipScope: scope });
 
   const data =
     query.data;
@@ -87,7 +119,7 @@ export function ConsolidatedPage() {
         description={t("consolidated.description")}
       />
 
-      <div className="grid gap-3 rounded-card border border-border bg-surface p-4 sm:grid-cols-2 lg:max-w-xl">
+      <div className="grid gap-3 rounded-card border border-border bg-surface p-4 sm:grid-cols-2 lg:max-w-3xl lg:grid-cols-[1fr_1fr_auto]">
         <FormField
           id="consolidated-from"
           label={t("reports.from")}
@@ -112,7 +144,23 @@ export function ConsolidatedPage() {
             onChange={(event) => list.setFilter("to", event.target.value || null)}
           />
         </FormField>
+        <FormField
+          id="consolidated-scope"
+          label={t("consolidated.scope.label")}
+          className="gap-1 sm:col-span-2 lg:col-span-1"
+        >
+          <SegmentedControl
+            aria-label={t("consolidated.scope.label")}
+            dir={i18n.dir()}
+            size="sm"
+            value={scope}
+            onValueChange={(value) => list.setFilter("scope", value === "owned" ? null : value)}
+            options={OWNERSHIP_SCOPES.map((value) => ({ value, label: t(`consolidated.scope.${value}`) }))}
+          />
+        </FormField>
       </div>
+
+      <p className="type-caption text-fg-secondary">{t(`consolidated.scope.hint.${scope}`)}</p>
 
       {query.isPending ? (
         <Skeleton className="h-80 rounded-card" />
@@ -146,6 +194,10 @@ export function ConsolidatedPage() {
 
           <p className="type-caption text-fg-secondary">{t("consolidated.eliminatedHint")}</p>
 
+          {scope !== "owned" && (
+            <p className="type-caption text-fg-secondary">{t("consolidated.franchiseNotEliminated")}</p>
+          )}
+
           <div className="overflow-x-auto rounded-card border border-border bg-surface">
             <Table>
               <TableHeader>
@@ -156,7 +208,14 @@ export function ConsolidatedPage() {
                       key={entity.branch_id}
                       className="text-end"
                     >
-                      {entity.is_mother ? t("books.motherName", { name: entity.branch_name }) : entity.branch_name}
+                      <div className="flex flex-col items-end gap-1">
+                        <span>{entity.is_mother ? t("books.motherName", { name: entity.branch_name }) : entity.branch_name}</span>
+                        {isContractType(entity.contract_type) && (
+                          <Badge variant={entity.contract_type === "franchise" ? "warning" : "neutral"}>
+                            {tOrg(`contractTypes.${entity.contract_type}.label`)}
+                          </Badge>
+                        )}
+                      </div>
                     </TableHead>
                   ))}
                   <TableHead className="text-end">{t("consolidated.total")}</TableHead>
