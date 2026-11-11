@@ -189,6 +189,29 @@ export function rateMissing(error: unknown): { from: string; to: string; date: s
 }
 
 /*
+ * P2: 422 RECEIPT_DATE_IN_FUTURE — the receipt
+ * date and the server's today (a future date
+ * needs allow_future_receipt_date).
+ */
+export function futureReceiptDate(error: unknown): { receiptDate: string; today: string } | null {
+  const data = dataOf(error, "RECEIPT_DATE_IN_FUTURE");
+
+  return data ? { receiptDate: text(data.receipt_date) ?? "", today: text(data.today) ?? "" } : null;
+}
+
+/*
+ * P2: 409 INVOICE_BLOCKED now carries the gap
+ * between the paper total and the lines, even
+ * when no line failed matching. null = no gap.
+ */
+export function blockedDeclaredDiff(error: unknown): number | null {
+  const data = dataOf(error, "INVOICE_BLOCKED");
+  const diff = data ? Number(data.declared_total_diff) : NaN;
+
+  return Number.isFinite(diff) && diff !== 0 ? diff : null;
+}
+
+/*
  * Z2 §5: the same payment key with another
  * body is 409 IDEMPOTENCY_KEY_REUSED (was 422);
  * one still running is 409

@@ -22,8 +22,10 @@ import type {
 
 import {
   escapeHtml,
+  nonZeroAmount,
   numberOf,
   runningBalances,
+  sellerLine,
 } from "./sales-logic";
 
 /*
@@ -76,6 +78,8 @@ function einvoiceBlock(ctx: PrintContext, qr: { payload: string; placeholder: bo
 export function printInvoice(invoice: Invoice, customer: SalCustomer | null | undefined, ctx: PrintContext, einvoice?: { payload: string; placeholder: boolean } | null): void {
   const { t, money, day } = ctx;
   const no = numberOf(invoice);
+  // O1 §4: the legal seller's name and tax number head the invoice.
+  const seller = sellerLine(invoice.seller);
   const lines = (invoice.lines ?? [])
     .map((line) => `<tr>${cell(line.item_name || line.description || "—")}${cell(line.qty, true)}${cell(money(line.unit_price), true)}${cell(money(line.discount_amount ?? "0"), true)}${cell(money(line.line_total ?? null), true)}</tr>`)
     .join("");
@@ -84,7 +88,7 @@ export function printInvoice(invoice: Invoice, customer: SalCustomer | null | un
   const body = `
     <div class="head">
       <div><h1>${escapeHtml(t("print.invoiceTitle"))}</h1><div class="muted" dir="ltr">${escapeHtml(no)}</div></div>
-      <div class="muted">${escapeHtml(ctx.branchName)}</div>
+      <div class="muted">${seller ? `<div><strong>${escapeHtml(seller.name)}</strong></div>${seller.taxNumber ? `<div>${escapeHtml(t("fields.sellerTaxNo", { number: seller.taxNumber }))}</div>` : ""}` : ""}<div>${escapeHtml(ctx.branchName)}</div></div>
     </div>
     <table><tbody>
       <tr>${cell(t("fields.customer"))}${cell(ctx.customerName)}${cell(t("fields.taxNo"))}${cell(customer?.tax_registration_no ?? "—")}</tr>
@@ -98,6 +102,7 @@ export function printInvoice(invoice: Invoice, customer: SalCustomer | null | un
       ${total(t("fields.discount"), invoice.discount_total)}
       ${total(t("fields.serviceCharge"), invoice.service_charge)}
       ${total(t("fields.tax"), invoice.tax_total)}
+      ${total(t("fields.specialTaxIncluded"), nonZeroAmount(invoice.special_tax_amount))}
       ${total(t("fields.total"), invoice.total, true)}
       ${total(t("fields.paid"), invoice.paid_amount)}
       ${total(t("fields.credited"), invoice.credited_amount)}

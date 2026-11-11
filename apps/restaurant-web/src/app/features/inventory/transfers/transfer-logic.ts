@@ -609,6 +609,12 @@ export function planTransferUpdate(
 
 export interface Shortage {
   lineId: string | null;
+
+  /*
+   * P3 §3: every line of the item (line_id is
+   * only the first one).
+   */
+  lineIds: string[];
   itemId: string;
   requestedQty: string;
   availableQty: string;
@@ -627,12 +633,31 @@ export function shortagesFromError(error: unknown): Shortage[] {
 
   return raw
     .filter((entry): entry is Record<string, unknown> => typeof entry === "object" && entry !== null)
-    .map((entry) => ({
-      lineId: typeof entry.line_id === "string" ? entry.line_id : null,
-      itemId: String(entry.item_id ?? ""),
-      requestedQty: String(entry.requested_qty ?? "0"),
-      availableQty: String(entry.available_qty ?? "0"),
-    }));
+    .map((entry) => {
+      const lineId = typeof entry.line_id === "string" ? entry.line_id : null;
+      const lineIds = Array.isArray(entry.line_ids) ? entry.line_ids.filter((id): id is string => typeof id === "string" && id !== "") : [];
+
+      return {
+        lineId,
+        lineIds: lineIds.length ? lineIds : lineId ? [lineId] : [],
+        itemId: String(entry.item_id ?? ""),
+        requestedQty: String(entry.requested_qty ?? "0"),
+        availableQty: String(entry.available_qty ?? "0"),
+      };
+    });
+}
+
+/*
+ * The lines a shortage marks: the ones the
+ * server named, else every line of the item.
+ * `perItem` = the amounts are the item's total
+ * over several lines.
+ */
+export function shortageLines<TLine extends { id: string; itemId: string }>(shortage: Shortage, lines: readonly TLine[]): { lines: TLine[]; perItem: boolean } {
+  const named = shortage.lineIds.length ? lines.filter((line) => shortage.lineIds.includes(line.id)) : [];
+  const picked = named.length ? named : lines.filter((line) => line.itemId === shortage.itemId);
+
+  return { lines: picked, perItem: !named.length || named.length > 1 };
 }
 
 /*

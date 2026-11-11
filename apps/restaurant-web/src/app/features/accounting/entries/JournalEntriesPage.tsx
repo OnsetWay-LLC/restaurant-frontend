@@ -283,9 +283,14 @@ export function JournalEntriesPage() {
           id: "status",
           header: t("entries.columns.status"),
           cell: ({ row }) => (
-            <EntryStatusBadge
-              status={row.original.status}
-            />
+            <span className="inline-flex flex-col items-start gap-1">
+              <EntryStatusBadge
+                status={row.original.status}
+              />
+              <ReversalLink
+                entry={row.original}
+              />
+            </span>
           ),
         },
       ],
@@ -614,9 +619,14 @@ export function JournalEntriesPage() {
                         isStale={entry.fxIsStale}
                       />
                     </span>
-                    <EntryStatusBadge
-                      status={entry.status}
-                    />
+                    <span className="inline-flex flex-col items-end gap-1">
+                      <EntryStatusBadge
+                        status={entry.status}
+                      />
+                      <ReversalLink
+                        entry={entry}
+                      />
+                    </span>
                   </div>
                   <p className="truncate type-body-sm text-fg-secondary">
                     {entry.description ??
@@ -678,6 +688,42 @@ function EntryLink({
       "
     >
       {entry.number}
+    </Link>
+  );
+}
+
+/*
+ * P3 §3: a reversed entry names the entry that
+ * reversed it, and a reversal names the one it
+ * reverses — a link to the other entry.
+ */
+function ReversalLink({
+  entry,
+}: {
+  entry: Pick<JournalEntry, "reversesId" | "reversesNumber" | "reversedById" | "reversedByNumber">;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/accounting",
+    );
+
+  const target =
+    entry.reversedById
+      ? { id: entry.reversedById, number: entry.reversedByNumber, key: "entries.reversal.reversedBy", fallback: "entries.detail.reversedTitle" }
+      : entry.reversesId
+        ? { id: entry.reversesId, number: entry.reversesNumber, key: "entries.reversal.reverses", fallback: "entries.detail.reversesTitle" }
+        : null;
+
+  if (!target) return null;
+
+  return (
+    <Link
+      to={`/accounting/journal-entries/${target.id}`}
+      className="type-caption text-fg-secondary underline-offset-2 hover:text-fg hover:underline"
+    >
+      {target.number ? t(target.key, { number: target.number }) : t(target.fallback)}
     </Link>
   );
 }

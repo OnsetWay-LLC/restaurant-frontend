@@ -43,6 +43,7 @@ describe("output tax ledger (ACC addendum §1)", () => {
     expect(documentLink("sal_void", "a")).toBe("/sales/invoices/a");
     expect(documentLink("sal_credit_note", "a")).toBe("/sales/credit-notes/a");
     expect(documentLink("other", "a")).toBeNull();
+    expect(documentLink("dlv_platform_order", "a")).toBeNull();
     expect(documentLink("pos_invoice", null)).toBeNull();
   });
 

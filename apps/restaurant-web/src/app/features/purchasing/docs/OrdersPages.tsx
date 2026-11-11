@@ -104,6 +104,9 @@ import {
 import {
   PUR,
 } from "../purchasing-permissions";
+import {
+  ReceiptPrintActions,
+} from "../../../lib/ReceiptPrintActions";
 
 import {
   useSuppliers,
@@ -115,6 +118,14 @@ import {
   ORDER_STATUSES,
   type LineValues,
 } from "./doc-common";
+
+import {
+  BarcodeScanBox,
+} from "../barcodes/BarcodeScanBox";
+
+import {
+  addScannedLine,
+} from "../barcodes/pur-barcodes";
 
 import {
   DocLinesEditor,
@@ -538,6 +549,24 @@ function OrderSheet({
       </div>
 
       {supplierId && (
+        <BarcodeScanBox
+          supplierId={supplierId}
+          onScanned={(scanned) => {
+            form.setValue(
+              "lines",
+              addScannedLine(form.getValues("lines"), scanned, {
+                qty: (line) => line.qty,
+                withQty: (line, qty) => ({ ...line, qty }),
+                fill: (line) => ({ ...line, item_id: scanned.item_id, item_name: scanned.item_name, uom_id: scanned.uom_id, unit_price: line.unit_price || scanned.unit_price, tax_group_code: line.tax_group_code || scanned.tax_group_code }),
+                make: emptyLine,
+              }),
+              { shouldDirty: true, shouldValidate: form.formState.isSubmitted },
+            );
+          }}
+        />
+      )}
+
+      {supplierId && (
         <DocLinesEditor
           form={form as unknown as UseFormReturn<{ lines: LineValues[] }>}
           priced
@@ -815,6 +844,7 @@ export function PurchaseOrderDetailPage() {
                   {t("docs.cancel")}
                 </Button>
               )}
+              {order.status !== "cancelled" && <ReceiptPrintActions doc="purchasing/orders" id={order.id} fileName={order.po_number} />}
             </div>
           ) : undefined,
         }}

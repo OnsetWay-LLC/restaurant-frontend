@@ -3,6 +3,10 @@ import {
   toUnits,
 } from "../../lib/money";
 
+import {
+  amountInRange,
+} from "../../lib/amount-range";
+
 /*
  * ==========================================
  * CORPORATE CREDIT SALES (SAL v1.0) — LOGIC
@@ -150,6 +154,31 @@ function intIn(text: string, min: number, max: number): number | null {
 }
 
 const lengthIn = (text: string, min: number, max: number) => text.trim().length >= min && text.trim().length <= max;
+
+/*
+ * X5: special tax shows only when there is
+ * some (a zero or missing amount → null).
+ */
+export function nonZeroAmount(value: string | number | null | undefined): string | null {
+  if (value === null || value === undefined || value === "") return null;
+
+  const number = Number(value);
+
+  return Number.isFinite(number) && number !== 0 ? String(value) : null;
+}
+
+/*
+ * O1 §4: the seller's line on the invoice —
+ * legal name and tax number; null when the
+ * server has none to give.
+ */
+export function sellerLine(seller: { legal_name?: string | null; tax_number?: string | null; source?: string | null } | null | undefined): { name: string; taxNumber: string | null } | null {
+  const name = seller?.legal_name?.trim();
+
+  if (!seller || seller.source === "missing" || !name) return null;
+
+  return { name, taxNumber: seller.tax_number?.trim() || null };
+}
 
 /*
  * Document numbers are fine to show
@@ -550,6 +579,7 @@ export function receiptProblems(values: ReceiptValues): Problems<keyof ReceiptVa
   if (!values.customer_id) out.customer_id = "validation.customer";
   if (!values.branch_id) out.branch_id = "validation.branch";
   if (amount === null || amount <= 0) out.amount = "validation.amountPositive";
+  else if (!amountInRange(values.amount)) out.amount = "validation.amountTooBig";
   if (values.voucher_date && !isDay(values.voucher_date)) out.voucher_date = "validation.date";
   if (values.reference.trim().length > 100) out.reference = "validation.max100";
   if (values.notes.trim().length > 500) out.notes = "validation.max500";
@@ -611,6 +641,7 @@ export function paymentVoucherProblems(values: PaymentVoucherValues): Problems<k
   if (!values.customer_id) out.customer_id = "validation.customer";
   if (!values.branch_id) out.branch_id = "validation.branch";
   if (amount === null || amount <= 0) out.amount = "validation.amountPositive";
+  else if (!amountInRange(values.amount)) out.amount = "validation.amountTooBig";
   if (!reasonOk(values.reason)) out.reason = "validation.reason3";
   if (values.voucher_date && !isDay(values.voucher_date)) out.voucher_date = "validation.date";
   if (values.reference.trim().length > 100) out.reference = "validation.max100";

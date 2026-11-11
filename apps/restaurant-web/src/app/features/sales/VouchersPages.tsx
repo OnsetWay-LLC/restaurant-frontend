@@ -52,6 +52,10 @@ import {
 } from "../../lib/use-list-url-state";
 
 import {
+  ReceiptPrintActions,
+} from "../../lib/ReceiptPrintActions";
+
+import {
   DetailPageTemplate,
 } from "../../templates/DetailPageTemplate";
 
@@ -341,6 +345,7 @@ export function ReceiptDetailPage() {
                   {t("common.edit")}
                 </Button>
               )}
+              {receipt.status !== "draft" && receipt.status !== "cancelled" && <ReceiptPrintActions doc="sales/receipt-vouchers" id={receipt.id} fileName={number} />}
               {more.length > 0 && <RowActionsMenu items={more} label={t("common.more")} dir={i18n.dir()} />}
             </div>
           ) : undefined,

@@ -573,6 +573,7 @@ export function DocumentDetailPage() {
                         {doc.doc_type === "quote" && <Fact label={t("fields.validUntil")} value={day(doc.valid_until)} />}
                         <Fact label={t("fields.deliveryDate")} value={day(doc.delivery_date)} />
                         <Fact label={t("fields.poReference")} value={doc.po_reference || "—"} />
+                        {doc.tax_channel && <Fact label={t("fields.taxChannel")} value={t(`taxChannel.${doc.tax_channel}`)} />}
                         {doc.source_document_id && <Fact label={t("documents.source")} value={<DocNo to={`/sales/documents/${doc.source_document_id}`}>{doc.source_document_no ?? t("documents.openSource")}</DocNo>} />}
                         {doc.delivery_address?.line1 && <Fact label={t("fields.deliveryAddress")} value={[doc.delivery_address.line1, doc.delivery_address.city].filter(Boolean).join("، ")} />}
                         {doc.notes && <Fact label={t("fields.notes")} value={doc.notes} />}

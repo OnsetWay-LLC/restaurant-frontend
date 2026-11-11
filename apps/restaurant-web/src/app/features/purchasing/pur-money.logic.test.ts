@@ -10,6 +10,7 @@ import {
   invoiceProblem,
   moneyString,
   paymentBody,
+  priceVariance,
   type InvoiceLineValues,
   type InvoiceValues,
 } from "./docs/invoices";
@@ -60,6 +61,25 @@ describe("invoices (§8)", () => {
 
     expect(body).not.toHaveProperty("supplier_id");
     expect(body.lines).toHaveLength(1);
+  });
+
+  it("P2: an edited goods price is sent; a header-only edit leaves the lines out", () => {
+    expect(invoiceBody({ ...invoice, lines: [goods({ unit_price: "12,5" })] }).lines).toEqual([{ receipt_line_id: "rl1", qty: 5, unit_price: 12.5 }]);
+
+    const header = invoiceBody({ ...invoice, notes: "Paper copy", declared_total: "60" }, true, invoice);
+
+    expect(header).not.toHaveProperty("lines");
+    expect(header).toMatchObject({ notes: "Paper copy", declared_total: 60 });
+    expect(invoiceBody({ ...invoice, lines: [goods({ qty: "4" })] }, true, invoice).lines).toHaveLength(1);
+    expect(invoiceBody({ ...invoice, currency_code: "USD" }, true, invoice).lines).toHaveLength(1);
+  });
+
+  it("P2: the price difference from the receipt cost", () => {
+    expect(priceVariance(goods({ unit_price: "11", receipt_cost: "10.0000" }))).toEqual({ diff: 1, pct: 10 });
+    expect(priceVariance(goods({ unit_price: "10", receipt_cost: "10.0000" }))).toBeNull();
+    expect(priceVariance(goods({ unit_price: "", receipt_cost: "10" }))).toBeNull();
+    expect(priceVariance(goods({ unit_price: "1", receipt_cost: "0" }))).toEqual({ diff: 1, pct: null });
+    expect(priceVariance(goods({ receipt_line_id: "", unit_price: "11", receipt_cost: "10" }))).toBeNull();
   });
 
   const can = { create: true, post: true, reverse: true, override: true, pay: true };
@@ -114,6 +134,12 @@ describe("returns (§10)", () => {
     expect(returnActions({ status: "draft", return_type: "unlinked" }, can)).toEqual(["edit", "submit", "cancel"]);
     expect(returnActions({ status: "pending_approval", return_type: "unlinked" }, can)).toEqual(["approve", "reject"]);
     expect(returnActions({ status: "approved", return_type: "unlinked" }, can)).toEqual(["post"]);
+  });
+
+  it("only a posted return can be reversed, by someone who can post (P2)", () => {
+    expect(returnActions({ status: "posted", return_type: "linked" }, can)).toEqual(["reverse"]);
+    expect(returnActions({ status: "posted", return_type: "unlinked" }, { ...can, post: false })).toEqual([]);
+    expect(returnActions({ status: "reversed", return_type: "linked" }, can)).toEqual([]);
   });
 
   it("linked quantities go as strings", () => {

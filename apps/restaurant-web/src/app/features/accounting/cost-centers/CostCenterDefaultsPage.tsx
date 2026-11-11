@@ -39,7 +39,7 @@ import {
 } from "../../../lib/calendar-day";
 
 import {
-  createIdempotencyKey,
+  useIdempotencyKey,
 } from "../../../lib/idempotency";
 
 import {
@@ -167,7 +167,7 @@ function ApplySheet({
   const today = todayDay();
   const [from, setFrom] = useState(() => `${today.slice(0, 7)}-01`);
   const [to, setTo] = useState(today);
-  const [key] = useState(createIdempotencyKey);
+  const idempotency = useIdempotencyKey();
   const problem = rangeProblem(from, to);
 
   return (
@@ -184,12 +184,13 @@ function ApplySheet({
         if (problem) return;
 
         try {
-          const result = await apply.mutateAsync({ from, to, key });
+          const result = await apply.mutateAsync({ from, to, key: idempotency.key });
 
           toast.success(t("costCenters.defaults.applied", { count: Number(result?.tagged_lines ?? 0) }));
           onClose();
         } catch (failure) {
           showError(failure);
+          idempotency.renewAfter(failure);
         }
       }}
     >

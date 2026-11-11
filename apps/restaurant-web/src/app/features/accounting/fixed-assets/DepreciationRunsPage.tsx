@@ -40,6 +40,7 @@ import {
 
 import {
   createIdempotencyKey,
+  shouldKeepIdempotencyKey,
 } from "../../../lib/idempotency";
 
 import {
@@ -184,6 +185,7 @@ export function DepreciationRunsPage() {
       toast.success(result.assets_count ? t("fixedAssets.runs.posted", { count: result.assets_count }) : t("fixedAssets.runs.nothing"));
     } catch (failure) {
       showError(failure);
+      if (!shouldKeepIdempotencyKey(failure)) setRunKey(createIdempotencyKey());
     }
   };
 

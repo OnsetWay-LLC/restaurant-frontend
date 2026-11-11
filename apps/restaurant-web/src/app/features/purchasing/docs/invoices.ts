@@ -204,6 +204,13 @@ export interface InvoiceLineValues {
   qty: string;
   unit_price: string;
   tax_group_code: string;
+  /*
+   * P2: a goods line's receipt cost, to show the
+   * price difference while typing (the server
+   * now takes an edited unit_price and checks it
+   * against the tolerance).
+   */
+  receipt_cost?: string | null;
 }
 
 export interface InvoiceValues {
@@ -248,7 +255,57 @@ export function invoiceProblem(values: InvoiceValues): string | null {
   return null;
 }
 
-export function invoiceBody(values: InvoiceValues, editing = false) {
+/*
+ * A goods line priced away from its receipt:
+ * the difference and its percentage (null =
+ * nothing to show).
+ */
+export function priceVariance(line: Pick<InvoiceLineValues, "receipt_line_id" | "unit_price" | "receipt_cost">): { diff: number; pct: number | null } | null {
+  const typed = line.unit_price.trim();
+
+  if (!line.receipt_line_id || !typed || !DECIMAL.test(typed) || line.receipt_cost === null || line.receipt_cost === undefined || line.receipt_cost === "") return null;
+
+  const cost = Number(line.receipt_cost);
+  const diff = Math.round((toNumber(typed) - cost) * 10_000) / 10_000;
+
+  if (diff === 0) return null;
+
+  return { diff, pct: cost > 0 ? Math.round((diff / cost) * 10_000) / 100 : null };
+}
+
+const lineKey = (line: InvoiceLineValues) => [line.receipt_line_id, line.expense_account_id, line.description.trim(), toNumber(line.qty || "0"), line.unit_price.trim() ? toNumber(line.unit_price) : "", line.tax_group_code].join("|");
+
+/*
+ * P2: PATCH takes the header alone. The lines
+ * go only when they changed — or when the
+ * currency / rate changed (those still need
+ * them).
+ */
+export function invoiceLinesNeeded(values: InvoiceValues, original: InvoiceValues): boolean {
+  if ((values.currency_code ?? "").trim().toUpperCase() !== (original.currency_code ?? "").trim().toUpperCase()) return true;
+  if ((values.exchange_rate ?? "").trim() !== (original.exchange_rate ?? "").trim()) return true;
+  if (values.lines.length !== original.lines.length) return true;
+
+  return values.lines.some((line, index) => lineKey(line) !== lineKey(original.lines[index]!));
+}
+
+export function invoiceBody(values: InvoiceValues, editing = false, original?: InvoiceValues) {
+  const headerOnly = editing && original !== undefined && !invoiceLinesNeeded(values, original);
+
+  return { ...invoiceHeader(values, editing), ...(headerOnly ? {} : { lines: invoiceLines(values) }) };
+}
+
+function invoiceLines(values: InvoiceValues) {
+  return values.lines.map((line) => ({
+    ...(line.receipt_line_id ? { receipt_line_id: line.receipt_line_id } : { expense_account_id: line.expense_account_id }),
+    ...(line.description.trim() ? { description: line.description.trim() } : {}),
+    qty: toNumber(line.qty),
+    ...(line.unit_price.trim() ? { unit_price: toNumber(line.unit_price) } : {}),
+    ...(line.tax_group_code ? { tax_group_code: line.tax_group_code } : {}),
+  }));
+}
+
+function invoiceHeader(values: InvoiceValues, editing: boolean) {
   return {
     ...(editing ? {} : { supplier_id: values.supplier_id }),
     supplier_invoice_no: values.supplier_invoice_no.trim(),
@@ -258,13 +315,6 @@ export function invoiceBody(values: InvoiceValues, editing = false) {
     ...(values.notes.trim() ? { notes: values.notes.trim() } : {}),
     ...(values.currency_code?.trim() ? { currency_code: values.currency_code.trim().toUpperCase() } : {}),
     ...(values.currency_code?.trim() && values.exchange_rate?.trim() ? { exchange_rate: rateValue(values.exchange_rate) } : {}),
-    lines: values.lines.map((line) => ({
-      ...(line.receipt_line_id ? { receipt_line_id: line.receipt_line_id } : { expense_account_id: line.expense_account_id }),
-      ...(line.description.trim() ? { description: line.description.trim() } : {}),
-      qty: toNumber(line.qty),
-      ...(line.unit_price.trim() ? { unit_price: toNumber(line.unit_price) } : {}),
-      ...(line.tax_group_code ? { tax_group_code: line.tax_group_code } : {}),
-    })),
   };
 }
 

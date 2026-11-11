@@ -60,6 +60,11 @@ describe("purchasing settings (PUR §4)", () => {
     expect(settingsBody(draft, SETTINGS)).toEqual({ price_tolerance_pct: 3.5, qc_required: true, rfq_link_valid_days: 7 });
   });
 
+  it("future receipt dates default to off when the server doesn't send the setting (P2)", () => {
+    expect(settingsDraft(SETTINGS).allow_future_receipt_date).toBe(false);
+    expect(settingsBody({ ...settingsDraft(SETTINGS), allow_future_receipt_date: true }, SETTINGS)).toEqual({ allow_future_receipt_date: true });
+  });
+
   it("checks percentages, amounts and days", () => {
     const draft = { ...settingsDraft(SETTINGS), over_receipt_pct: "120", tolerance_amount: "-1", rfq_link_valid_days: "0", default_payment_terms_days: "0" };
     const problems = settingsProblems(draft);

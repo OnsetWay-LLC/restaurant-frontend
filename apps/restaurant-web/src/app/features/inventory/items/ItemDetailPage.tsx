@@ -1,5 +1,6 @@
 import {
   Archive,
+  Barcode,
   Trash2,
   ArchiveRestore,
   ArrowDownToLine,
@@ -118,6 +119,12 @@ import {
 import {
   ItemUnitsTab,
 } from "./components/units/ItemUnitsTab";
+import {
+  PurchaseBarcodesPanel,
+} from "../../purchasing/barcodes/BarcodesPanel";
+import {
+  PUR,
+} from "../../purchasing/purchasing-permissions";
 
 import {
   useItem,
@@ -197,6 +204,9 @@ export function ItemDetailPage() {
 
   const canViewUnits =
     useCan(UOM.itemUnitView);
+
+  const canViewPurchaseBarcodes =
+    useCan(PUR.barcodeScan);
 
   const canViewBatches =
     useCan(INV.batchView);
@@ -534,6 +544,25 @@ export function ItemDetailPage() {
                   content: (
                     <ItemUnitsTab
                       item={item}
+                    />
+                  ),
+                },
+                {
+                  value: "purchase-barcodes",
+                  label: t(
+                    "items.detail.tabs.purchaseBarcodes",
+                  ),
+                  icon: (
+                    <Barcode
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                  ),
+                  hidden:
+                    !canViewPurchaseBarcodes,
+                  content: (
+                    <PurchaseBarcodesPanel
+                      scope={{ kind: "item", itemId: item.id }}
                     />
                   ),
                 },

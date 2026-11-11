@@ -27,7 +27,7 @@ import {
  * pending_approval → approved → posted, qty as a
  * number, reason of 5+ letters.
  */
-export const RETURN_STATUSES = ["draft", "pending_approval", "approved", "posted", "cancelled"] as const;
+export const RETURN_STATUSES = ["draft", "pending_approval", "approved", "posted", "reversed", "cancelled"] as const;
 
 export type ReturnStatus = (typeof RETURN_STATUSES)[number];
 
@@ -73,7 +73,7 @@ export interface SupplierReturn extends ReturnListItem {
   events?: DocEvent[];
 }
 
-export type ReturnAction = "edit" | "submit" | "approve" | "reject" | "post" | "cancel";
+export type ReturnAction = "edit" | "submit" | "approve" | "reject" | "post" | "cancel" | "reverse";
 
 export function returnActions(row: Pick<ReturnListItem, "status" | "return_type">, can: Record<"create" | "post" | "approve", boolean>): ReturnAction[] {
   const out: ReturnAction[] = [];
@@ -84,6 +84,8 @@ export function returnActions(row: Pick<ReturnListItem, "status" | "return_type"
   if (row.status === "pending_approval" && can.approve) out.push("approve", "reject");
   if (((row.status === "draft" && linked) || (row.status === "approved" && !linked)) && can.post) out.push("post");
   if (row.status === "draft" && can.create) out.push("cancel");
+  // P2: only a posted return can be reversed (pur.return.post).
+  if (row.status === "posted" && can.post) out.push("reverse");
 
   return out;
 }

@@ -112,6 +112,7 @@ import {
   INVOICE_STATUSES,
   invoiceActions,
   invoiceBalance,
+  nonZeroAmount,
   numberOf,
   type InvoiceAction,
 } from "./sales-logic";
@@ -143,6 +144,8 @@ import {
   Money,
   ReasonDialog,
   SalStatusBadge,
+  SellerFact,
+  SellerMissingBanner,
   StatusSelect,
   Totals,
   VoidDialog,
@@ -151,6 +154,10 @@ import {
 import {
   fromUnits,
 } from "../../lib/money";
+
+import {
+  ReceiptPrintActions,
+} from "../../lib/ReceiptPrintActions";
 
 const LIMIT = 25;
 
@@ -396,10 +403,15 @@ export function InvoiceDetailPage() {
                   {t("common.edit")}
                 </Button>
               )}
-              <Button variant="outline" onClick={() => printInvoice(invoice, customer.data, printContext({ branchId: invoice.branch_id, customerName: customerLabel }), printableQr(effectiveEinvoice(einvoiceField, saleQr.data)))}>
-                <Printer aria-hidden="true" className="size-4" />
-                {t("common.print")}
-              </Button>
+              {/* X5 §1: an issued invoice prints from the server (72 mm / A4 / PDF); a draft keeps the page print. */}
+              {issued ? (
+                <ReceiptPrintActions doc="sales/invoices" id={invoice.id} fileName={number} />
+              ) : (
+                <Button variant="outline" onClick={() => printInvoice(invoice, customer.data, printContext({ branchId: invoice.branch_id, customerName: customerLabel }), printableQr(effectiveEinvoice(einvoiceField, saleQr.data)))}>
+                  <Printer aria-hidden="true" className="size-4" />
+                  {t("common.print")}
+                </Button>
+              )}
               {more.length > 0 && <RowActionsMenu items={more} label={t("common.more")} dir={i18n.dir()} />}
             </div>
           ) : undefined,
@@ -408,6 +420,7 @@ export function InvoiceDetailPage() {
           invoice ? (
             <div className="space-y-3">
               {invoice.status === "draft" && settings.data?.invoice_approval_required && <InfoBanner tone="info" title={t("invoices.approvalNeeded")} />}
+              {invoice.seller?.source === "missing" && <SellerMissingBanner />}
               {invoice.collection_status === "overdue" && <InfoBanner tone="danger" title={t("invoices.overdueNotice", { date: day(invoice.due_date) })} />}
               {(invoice.void_reason || invoice.cancel_reason || invoice.write_off_reason) && (
                 <InfoBanner tone="neutral" icon={<ScrollText aria-hidden="true" className="size-4" />} title={invoice.void_reason ? t("invoices.voidedNotice") : invoice.write_off_reason ? t("invoices.writtenOffNotice") : t("invoices.cancelledNotice")} description={invoice.void_reason ?? invoice.write_off_reason ?? invoice.cancel_reason ?? undefined} />
@@ -426,6 +439,7 @@ export function InvoiceDetailPage() {
                     <div className="space-y-5">
                       <dl className="grid gap-4 rounded-card border border-border bg-surface p-4 sm:grid-cols-3">
                         <Fact label={t("fields.branch")} value={branchName(invoice.branch_id)} />
+                        <SellerFact seller={invoice.seller} />
                         <Fact label={t("fields.invoiceDate")} value={day(invoice.invoice_date)} />
                         <Fact label={t("fields.dueDate")} value={day(invoice.due_date)} />
                         <Fact label={t("fields.poReference")} value={invoice.po_reference || "—"} />
@@ -441,6 +455,7 @@ export function InvoiceDetailPage() {
                           { label: t("fields.discount"), value: invoice.discount_total },
                           { label: t("fields.serviceCharge"), value: invoice.service_charge },
                           { label: t("fields.tax"), value: invoice.tax_total },
+                          { label: t("fields.specialTaxIncluded"), value: nonZeroAmount(invoice.special_tax_amount) },
                           { label: t("fields.total"), value: invoice.total, strong: true },
                           { label: t("fields.paid"), value: invoice.paid_amount },
                           { label: t("fields.credited"), value: invoice.credited_amount },

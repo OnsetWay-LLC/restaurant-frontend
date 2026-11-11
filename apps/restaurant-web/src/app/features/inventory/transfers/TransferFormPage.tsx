@@ -133,6 +133,7 @@ import {
   newTransferForm,
   newTransferLine,
   planTransferUpdate,
+  shortageLines,
   shortagesFromError,
   toCreateTransferRequest,
   transferFormSchema,
@@ -1109,23 +1110,16 @@ function TransferEditor({
 
     for (const shortage of shortages) {
       const affected =
-        shortage.lineId
-          ? current.lines.filter(
-              (line) =>
-                line.id ===
-                shortage.lineId,
-            )
-          : current.lines.filter(
-              (line) =>
-                line.itemId ===
-                shortage.itemId,
-            );
+        shortageLines(
+          shortage,
+          current.lines,
+        );
 
-      for (const line of affected) {
+      for (const line of affected.lines) {
         next[line.id] = t(
-          shortage.lineId
-            ? "transfers.form.shortageLine"
-            : "transfers.form.shortageItem",
+          affected.perItem
+            ? "transfers.form.shortageItem"
+            : "transfers.form.shortageLine",
           {
             available:
               lookups.qtyWithUnit(

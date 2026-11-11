@@ -28,6 +28,8 @@ export interface PurchasingSettings {
   block_unmatched_invoice: boolean;
   require_po: boolean;
   default_payment_terms_days: number;
+  /* P2: a goods receipt dated after today is refused unless this is on (default off). */
+  allow_future_receipt_date?: boolean;
   updated_at?: string | null;
 }
 
@@ -39,7 +41,7 @@ export const AMOUNT_FIELDS = ["tolerance_amount", "award_justification_threshold
 
 export const DAY_FIELDS = ["rfq_link_valid_days", "default_payment_terms_days"] as const;
 
-export const SWITCH_FIELDS = ["over_receipt_requires_approval", "unlinked_return_requires_approval", "qc_required", "block_unmatched_invoice", "require_po"] as const;
+export const SWITCH_FIELDS = ["over_receipt_requires_approval", "unlinked_return_requires_approval", "qc_required", "allow_future_receipt_date", "block_unmatched_invoice", "require_po"] as const;
 
 export type SettingsDraft = Record<(typeof PERCENT_FIELDS)[number] | (typeof AMOUNT_FIELDS)[number] | (typeof DAY_FIELDS)[number], string> & Record<(typeof SWITCH_FIELDS)[number], boolean>;
 
@@ -57,6 +59,7 @@ export function settingsDraft(settings: PurchasingSettings): SettingsDraft {
     over_receipt_requires_approval: settings.over_receipt_requires_approval,
     unlinked_return_requires_approval: settings.unlinked_return_requires_approval,
     qc_required: settings.qc_required,
+    allow_future_receipt_date: settings.allow_future_receipt_date ?? false,
     block_unmatched_invoice: settings.block_unmatched_invoice,
     require_po: settings.require_po,
   };

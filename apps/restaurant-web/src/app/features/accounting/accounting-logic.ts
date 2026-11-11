@@ -12,6 +12,11 @@ import {
   toUnits,
 } from "../../lib/money";
 
+import {
+  amountInRange,
+  entryTotalInRange,
+} from "../../lib/amount-range";
+
 import type {
   Account,
   AccountDto,
@@ -624,6 +629,10 @@ export const entryFormSchema = z
       }
     });
 
+    if (!entryTotalInRange(toUnits(entryBalance(values.lines).debit) ?? 0n) || !entryTotalInRange(toUnits(entryBalance(values.lines).credit) ?? 0n)) {
+      context.addIssue({ code: "custom", path: ["lines"], message: "entries.form.errors.totalTooBig" });
+    }
+
     if (values.lines.length >= LINES_MIN && entryBalance(values.lines).difference !== "0.0000") {
       context.addIssue({ code: "custom", path: ["lines"], message: "entries.form.errors.unbalanced" });
     }
@@ -657,6 +666,15 @@ export function lineProblem(
   ] as const) {
     if (value && !AMOUNT.test(value)) {
       return { field, message: "entries.form.errors.amountInvalid" };
+    }
+  }
+
+  for (const [field, value] of [
+    ["debit", debit],
+    ["credit", credit],
+  ] as const) {
+    if (!amountInRange(value)) {
+      return { field, message: "entries.form.errors.amountTooBig" };
     }
   }
 

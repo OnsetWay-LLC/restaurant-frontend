@@ -17,6 +17,8 @@ import {
 } from "@onsetway/ui";
 
 import {
+  blockedDeclaredDiff,
+  futureReceiptDate,
   idempotencyState,
   missingWeights,
   rateMissing,
@@ -68,6 +70,34 @@ export function usePurErrorToast() {
       toast.error(t("gaps.fx.rateMissing", { from: rate.from, to: rate.to, date: rate.date ? formatDate(rate.date, i18n.resolvedLanguage ?? "en") : "—" }), {
         description: t("gaps.fx.rateMissingHint"),
       });
+
+      return;
+    }
+
+    const future = futureReceiptDate(error);
+
+    if (future) {
+      const locale = i18n.resolvedLanguage ?? "en";
+
+      toast.error(t("gaps.futureReceipt.title", { date: future.receiptDate ? formatDate(future.receiptDate, locale) : "—", today: future.today ? formatDate(future.today, locale) : "—" }), {
+        description: (
+          <Link
+            to="/purchasing/settings"
+            className="text-brand-primary underline-offset-4 hover:underline"
+          >
+            {t("gaps.futureReceipt.hint")}
+          </Link>
+        ),
+        duration: 8_000,
+      });
+
+      return;
+    }
+
+    const declaredDiff = blockedDeclaredDiff(error);
+
+    if (declaredDiff !== null) {
+      toast.error(t("gaps.blockedDeclared.title"), { description: t("gaps.blockedDeclared.hint", { diff: `${declaredDiff > 0 ? "+" : ""}${declaredDiff}` }), duration: 8_000 });
 
       return;
     }

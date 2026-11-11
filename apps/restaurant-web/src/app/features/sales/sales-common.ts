@@ -188,6 +188,22 @@ export interface DocLine {
   credited_amount?: string | null;
   delivered_qty?: string | null;
   invoiced_qty?: string | null;
+  // X5 §2: the line's special tax (already inside tax_amount).
+  line_special_tax_amount?: string | null;
+  special_tax_group_code?: string | null;
+}
+
+/*
+ * O1 §4: who issued the invoice — a franchise
+ * branch's own tax identity, else the
+ * restaurant profile; "missing" = none.
+ */
+export interface Seller {
+  legal_name?: string | null;
+  tax_number?: string | null;
+  commercial_register?: string | null;
+  contract_type?: string | null;
+  source?: "branch_tax_identity" | "restaurant_profile" | "missing" | null;
 }
 
 export interface Invoice {
@@ -223,6 +239,10 @@ export interface Invoice {
   created_at?: string;
   // EIN §6: the e-invoice beside the invoice
   einvoice?: unknown;
+  // O1 §4
+  seller?: Seller | null;
+  // X5 §2: part of tax_total (sales tax + special tax).
+  special_tax_amount?: string | null;
   e_invoice_status?: string | null;
   [key: string]: unknown;
 }
@@ -307,8 +327,12 @@ export interface CreditNote {
   applied_amount?: string | null;
   refunded_amount?: string | null;
   available_credit?: string | null;
-  lines?: { id?: string; invoice_line_id: string; description?: string | null; item_name?: string | null; qty: string; amount?: string | null }[];
+  lines?: { id?: string; invoice_line_id: string; description?: string | null; item_name?: string | null; qty: string; amount?: string | null; line_special_tax_amount?: string | null }[];
   journal_entry_id?: string | null;
+  // O1 §4
+  seller?: Seller | null;
+  // X5 §2
+  special_tax_amount?: string | null;
   [key: string]: unknown;
 }
 

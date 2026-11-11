@@ -226,6 +226,7 @@ function SettingsForm({
         {row("over_receipt_pct", <PackageCheck />, number("over_receipt_pct", "%"))}
         {row("over_receipt_requires_approval", <BadgeCheck />, toggle("over_receipt_requires_approval"))}
         {row("qc_required", <ClipboardCheck />, toggle("qc_required"))}
+        {row("allow_future_receipt_date", <CalendarClock />, toggle("allow_future_receipt_date"))}
       </Group>
 
       <Group title={t("settings.groups.ordering")}>

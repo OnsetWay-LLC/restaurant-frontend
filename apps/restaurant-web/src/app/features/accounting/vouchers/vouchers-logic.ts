@@ -11,6 +11,10 @@ import {
   toUnits,
 } from "../../../lib/money";
 
+import {
+  amountInRange,
+} from "../../../lib/amount-range";
+
 import type {
   CashVoucher,
   CashVoucherDto,
@@ -71,6 +75,8 @@ export const voucherFormSchema = z
 
     if (!AMOUNT.test(values.amount) || (toUnits(values.amount.replace(",", ".")) ?? 0n) <= 0n) {
       context.addIssue({ code: "custom", path: ["amount"], message: "vouchers.errors.amount" });
+    } else if (!amountInRange(values.amount)) {
+      context.addIssue({ code: "custom", path: ["amount"], message: "vouchers.errors.amountTooBig" });
     }
 
     if (values.partyType === "account") {

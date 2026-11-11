@@ -94,6 +94,9 @@ import {
 import {
   PUR,
 } from "../purchasing-permissions";
+import {
+  ReceiptPrintActions,
+} from "../../../lib/ReceiptPrintActions";
 
 import {
   emptyLine,
@@ -497,6 +500,7 @@ export function PurchaseRequestDetailPage() {
                   {t("docs.cancel")}
                 </Button>
               )}
+              {request.status !== "cancelled" && <ReceiptPrintActions doc="purchasing/requests" id={request.id} fileName={request.request_number} />}
             </div>
           ) : undefined,
         }}

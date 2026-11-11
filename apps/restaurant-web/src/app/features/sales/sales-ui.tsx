@@ -31,6 +31,7 @@ import {
   EmptyState,
   FormField,
   IconButton,
+  InfoBanner,
   Input,
   Select,
   Table,
@@ -64,11 +65,16 @@ import {
 } from "../tax/tax.queries";
 
 import {
+  Fact,
+} from "../banking/banking-ui";
+
+import {
   SAL,
   useAllocations,
   useSalCustomers,
   useVoidAllocation,
   useVoucherTypes,
+  type Seller,
 } from "./sales-common";
 
 import {
@@ -79,8 +85,10 @@ import {
   customerNameOf,
   emptyLine,
   lineProblems,
+  nonZeroAmount,
   PAYMENT_METHODS,
   reasonOk,
+  sellerLine,
   STATUS_TONE,
   TAX_CHANNELS,
   REVENUE_KEYS,
@@ -533,7 +541,7 @@ export function LinesEditor({
 export function LinesTable({
   lines,
 }: {
-  lines: readonly { id: string; item_name?: string | null; description: string | null; qty: string; unit_price: string | null; discount_amount: string | null; tax_amount?: string | null; line_total?: string | null }[] | undefined;
+  lines: readonly { id: string; item_name?: string | null; description: string | null; qty: string; unit_price: string | null; discount_amount: string | null; tax_amount?: string | null; line_total?: string | null; line_special_tax_amount?: string | null }[] | undefined;
 }) {
   const { t } = useTranslation("restaurant/sales");
 
@@ -562,7 +570,15 @@ export function LinesTable({
               <TableCell className="text-end tabular-nums" dir="ltr">{Number(line.qty).toLocaleString(i18n.resolvedLanguage ?? "en")}</TableCell>
               <TableCell className="text-end"><Money value={line.unit_price} /></TableCell>
               <TableCell className="text-end"><Money value={line.discount_amount ?? "0"} /></TableCell>
-              <TableCell className="text-end"><Money value={line.tax_amount ?? null} /></TableCell>
+              <TableCell className="text-end">
+                <Money value={line.tax_amount ?? null} />
+                {/* X5 §2: the special tax inside the line's tax. */}
+                {nonZeroAmount(line.line_special_tax_amount) && (
+                  <span className="block type-caption text-fg-secondary">
+                    {t("fields.specialTax")} <Money value={line.line_special_tax_amount} />
+                  </span>
+                )}
+              </TableCell>
               <TableCell className="text-end font-medium"><Money value={line.line_total ?? null} /></TableCell>
             </TableRow>
           ))}
@@ -782,5 +798,54 @@ export function Totals({
           </div>
         ))}
     </dl>
+  );
+}
+
+/*
+ * O1 §4: the legal seller on an invoice or a
+ * credit note (a franchise branch's own
+ * identity, else the restaurant's).
+ */
+export function SellerFact({
+  seller,
+}: {
+  seller: Seller | null | undefined;
+}) {
+  const { t } = useTranslation("restaurant/sales");
+  const line = sellerLine(seller);
+
+  if (!line) return null;
+
+  return (
+    <Fact
+      label={t("fields.seller")}
+      value={
+        <>
+          <bdi>{line.name}</bdi>
+          {line.taxNumber && <span className="block type-caption text-fg-secondary">{t("fields.sellerTaxNo", { number: line.taxNumber })}</span>}
+        </>
+      }
+    />
+  );
+}
+
+/*
+ * O1 §4: no tax identity for the seller —
+ * posting will be refused for a franchise
+ * branch until one is added.
+ */
+export function SellerMissingBanner() {
+  const { t } = useTranslation("restaurant/sales");
+
+  return (
+    <InfoBanner
+      tone="warning"
+      title={t("seller.missingTitle")}
+      description={
+        <Link to="/organization/tax-identities" className="text-brand-primary underline-offset-4 hover:underline">
+          {t("seller.missingLink")}
+        </Link>
+      }
+    />
   );
 }

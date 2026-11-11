@@ -32,7 +32,6 @@ import {
 } from "@onsetway/access-control";
 
 import {
-  useErrorToast,
 } from "@onsetway/app-kit";
 
 import {
@@ -127,6 +126,9 @@ import {
 import {
   PUR,
 } from "../purchasing-permissions";
+import {
+  ReceiptPrintActions,
+} from "../../../lib/ReceiptPrintActions";
 
 import {
   useSuppliers,
@@ -148,6 +150,7 @@ import {
   INVOICE_STATUSES,
   invoiceActions,
   invoiceBody,
+  priceVariance,
   invoiceProblem,
   invoiceValues,
   MATCH_TONE,
@@ -405,6 +408,15 @@ function InvoiceSheet({
   ] =
     useState<InvoiceValues>(() => (invoice ? invoiceValues(invoice) : { supplier_id: "", supplier_invoice_no: "", invoice_date: todayDay(), due_date: "", declared_total: "", notes: "", lines: [], currency_code: "", exchange_rate: "" }));
 
+  /*
+   * P2: what the draft was when opened — a
+   * header-only change doesn't resend the lines.
+   */
+  const [
+    original,
+  ] =
+    useState<InvoiceValues | undefined>(() => (invoice ? invoiceValues(invoice) : undefined));
+
   const [
     branchId,
     setBranchId,
@@ -451,7 +463,7 @@ function InvoiceSheet({
           const lines = receipt.lines
             .map((line) => ({ line, open: openQty(line.qty_received, line.qty_invoiced) }))
             .filter(({ line, open }) => open > 0 && !have.has(line.id))
-            .map(({ line, open }) => ({ key: line.id, receipt_line_id: line.id, label: `${line.item_name ?? ""} · ${receipt.grn_number}`, max: open, expense_account_id: "", description: "", qty: String(open), unit_price: "", tax_group_code: line.tax_group_code ?? "" }));
+            .map(({ line, open }) => ({ key: line.id, receipt_line_id: line.id, label: `${line.item_name ?? ""} · ${receipt.grn_number}`, max: open, expense_account_id: "", description: "", qty: String(open), unit_price: "", tax_group_code: line.tax_group_code ?? "", receipt_cost: line.unit_cost }));
 
           return { ...current, lines: [...current.lines, ...lines] };
         });
@@ -475,7 +487,7 @@ function InvoiceSheet({
       isDirty
       onSubmit={async () => {
         try {
-          const saved = await save.mutateAsync({ id: invoice?.id, body: invoiceBody(values, Boolean(invoice)) });
+          const saved = await save.mutateAsync({ id: invoice?.id, body: invoiceBody(values, Boolean(invoice), original) });
 
           toast.success(t("invoices.saved", { number: saved.invoice_number }));
           onOpenChange();
@@ -681,7 +693,7 @@ function InvoiceSheet({
               <FormField
                 id={`il-price-${index}`}
                 label={t("docs.fields.unitPrice")}
-                description={line.receipt_line_id ? t("invoices.priceHint") : undefined}
+                description={line.receipt_line_id ? <PriceVarianceNote line={line} /> : undefined}
               >
                 <Input
                   id={`il-price-${index}`}
@@ -1102,7 +1114,7 @@ export function InvoiceDetailPage() {
     useVoidPayment();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const invoice =
     query.data;
@@ -1270,6 +1282,7 @@ export function InvoiceDetailPage() {
                   {t("docs.cancel")}
                 </Button>
               )}
+              {invoice.status !== "cancelled" && <ReceiptPrintActions doc="purchasing/invoices" id={invoice.id} fileName={invoice.invoice_number} />}
             </div>
           ) : undefined,
         }}
@@ -1915,5 +1928,34 @@ function NewPaymentSheet({
         </>
       )}
     </FormSheet>
+  );
+}
+
+/*
+ * P2: a goods line priced away from its
+ * receipt — the difference is checked against
+ * the matching tolerance on save.
+ */
+function PriceVarianceNote({
+  line,
+}: {
+  line: InvoiceLineValues;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/purchasing",
+    );
+
+  const variance =
+    priceVariance(line);
+
+  if (!variance) return <>{t("invoices.priceHint")}</>;
+
+  return (
+    <span className={variance.diff > 0 ? "text-warning" : undefined}>
+      {t(variance.pct === null ? "invoices.priceVarianceNoPct" : "invoices.priceVariance", { cost: fmtQty(line.receipt_cost), diff: `${variance.diff > 0 ? "+" : ""}${variance.diff}`, pct: variance.pct })}
+    </span>
   );
 }

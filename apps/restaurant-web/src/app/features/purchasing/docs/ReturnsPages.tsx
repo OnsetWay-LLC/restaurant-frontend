@@ -110,6 +110,9 @@ import {
 import {
   PUR,
 } from "../purchasing-permissions";
+import {
+  ReceiptPrintActions,
+} from "../../../lib/ReceiptPrintActions";
 
 import {
   useSuppliers,
@@ -765,7 +768,7 @@ export function ReturnDetailPage() {
     dialog,
     setDialog,
   ] =
-    useState<"edit" | "cancel" | "approve" | "reject" | null>(null);
+    useState<"edit" | "cancel" | "approve" | "reject" | "reverse" | null>(null);
 
   const actions =
     row ? returnActions(row, can) : [];
@@ -842,6 +845,15 @@ export function ReturnDetailPage() {
                   {t("docs.cancel")}
                 </Button>
               )}
+              {actions.includes("reverse") && (
+                <Button
+                  variant="destructive-outline"
+                  onClick={() => setDialog("reverse")}
+                >
+                  {t("receipts.reverse")}
+                </Button>
+              )}
+              {row.status !== "cancelled" && <ReceiptPrintActions doc="purchasing/returns" id={row.id} fileName={row.return_number} />}
             </div>
           ) : undefined,
         }}
@@ -945,6 +957,16 @@ export function ReturnDetailPage() {
           successMessage={t("returns.cancelled", { number: row.return_number })}
           onOpenChange={() => setDialog(null)}
           onConfirm={(reason) => action.mutateAsync({ id: row.id, action: "cancel", body: { reason } })}
+        />
+      )}
+      {row && dialog === "reverse" && (
+        <ReasonDialog
+          title={t("returns.reverseTitle", { number: row.return_number })}
+          description={t("returns.reverseDescription")}
+          confirmLabel={t("receipts.reverse")}
+          successMessage={t("returns.reversed", { number: row.return_number })}
+          onOpenChange={() => setDialog(null)}
+          onConfirm={(reason) => action.mutateAsync({ id: row.id, action: "reverse", body: { reason } })}
         />
       )}
       {row && dialog === "reject" && (

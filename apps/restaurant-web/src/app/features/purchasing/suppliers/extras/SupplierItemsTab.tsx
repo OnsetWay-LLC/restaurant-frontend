@@ -8,6 +8,7 @@ import {
 } from "react-hook-form";
 
 import {
+  Barcode,
   Package,
   Pencil,
   Plus,
@@ -15,6 +16,9 @@ import {
   Trash2,
 } from "lucide-react";
 
+import {
+  useCan,
+} from "@onsetway/access-control";
 import {
   fieldErrorText,
   QueryErrorState,
@@ -37,6 +41,9 @@ import {
   IconButton,
   Input,
   Select,
+  Sheet,
+  SheetBody,
+  SheetContent,
   Skeleton,
   Switch,
   Table,
@@ -56,6 +63,12 @@ import {
 import {
   FormSheet,
 } from "../../../../templates/FormSheet";
+import {
+  PurchaseBarcodesPanel,
+} from "../../barcodes/BarcodesPanel";
+import {
+  PUR,
+} from "../../purchasing-permissions";
 
 import {
   ItemPicker,
@@ -148,6 +161,18 @@ export function SupplierItemsTab({
   ] =
     useState<SupplierItem | null>(null);
 
+  const [
+    barcodesOf,
+    setBarcodesOf,
+  ] =
+    useState<SupplierItem | null>(null);
+
+  const canScan =
+    useCan(PUR.barcodeScan);
+
+  const showActions =
+    canUpdate || canScan;
+
   const groups =
     useTaxGroups();
 
@@ -216,7 +241,7 @@ export function SupplierItemsTab({
                 <TableHead className="text-end">{t("items.columns.minQty")}</TableHead>
                 <TableHead className="text-end">{t("items.columns.lead")}</TableHead>
                 <TableHead>{t("items.columns.validity")}</TableHead>
-                {canUpdate && <TableHead className="w-24"><span className="sr-only">{t("common.actions")}</span></TableHead>}
+                {showActions && <TableHead className="w-32"><span className="sr-only">{t("common.actions")}</span></TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -268,21 +293,33 @@ export function SupplierItemsTab({
                         <span className="type-caption text-fg-muted">{validity(row)}</span>
                       </div>
                     </TableCell>
-                    {canUpdate && (
+                    {showActions && (
                       <TableCell>
                         <div className="flex justify-end gap-1">
-                          <IconButton
-                            variant="ghost"
-                            aria-label={t("items.edit", { name: row.item_name ?? "" })}
-                            onClick={() => setEditing(row)}
-                            icon={<Pencil />}
-                          />
-                          <IconButton
-                            variant="ghost"
-                            aria-label={t("items.remove", { name: row.item_name ?? "" })}
-                            onClick={() => setRemoving(row)}
-                            icon={<Trash2 />}
-                          />
+                          {canScan && (
+                            <IconButton
+                              variant="ghost"
+                              aria-label={t("barcodes.ofItem", { name: row.item_name ?? "" })}
+                              onClick={() => setBarcodesOf(row)}
+                              icon={<Barcode />}
+                            />
+                          )}
+                          {canUpdate && (
+                            <>
+                              <IconButton
+                                variant="ghost"
+                                aria-label={t("items.edit", { name: row.item_name ?? "" })}
+                                onClick={() => setEditing(row)}
+                                icon={<Pencil />}
+                              />
+                              <IconButton
+                                variant="ghost"
+                                aria-label={t("items.remove", { name: row.item_name ?? "" })}
+                                onClick={() => setRemoving(row)}
+                                icon={<Trash2 />}
+                              />
+                            </>
+                          )}
                         </div>
                       </TableCell>
                     )}
@@ -300,6 +337,26 @@ export function SupplierItemsTab({
           row={editing === "new" ? null : editing}
           onOpenChange={(open) => !open && setEditing(null)}
         />
+      )}
+
+      {barcodesOf && (
+        <Sheet
+          open
+          onOpenChange={(open) => !open && setBarcodesOf(null)}
+        >
+          <SheetContent
+            title={t("barcodes.ofItem", { name: barcodesOf.item_name ?? "" })}
+            description={t("barcodes.supplierHint", { unit: barcodesOf.uom_code ?? "" })}
+            closeLabel={t("barcodes.closeInfo")}
+            size="md"
+          >
+            <SheetBody>
+              <PurchaseBarcodesPanel
+                scope={{ kind: "supplier-item", supplierId, supplierItemId: barcodesOf.id }}
+              />
+            </SheetBody>
+          </SheetContent>
+        </Sheet>
       )}
 
       {removing && (

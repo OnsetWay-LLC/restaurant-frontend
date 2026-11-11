@@ -155,6 +155,8 @@ describe("journal entry form", () => {
   it("one amount per line, above zero, max 4 decimals", () => {
     expect(lineProblem({ debit: "500", credit: "" })).toBeNull();
     expect(lineProblem({ debit: "500", credit: "1" })?.message).toBe("entries.form.errors.bothSides");
+    // P2: one amount at most 999,999,999,999.9999.
+    expect(lineProblem({ debit: "1000000000000", credit: "" })).toEqual({ field: "debit", message: "entries.form.errors.amountTooBig" });
     expect(lineProblem({ debit: "", credit: "" })?.message).toBe("entries.form.errors.amountRequired");
     expect(lineProblem({ debit: "0", credit: "0" })?.message).toBe("entries.form.errors.amountRequired");
     expect(lineProblem({ debit: "1.12345", credit: "" })?.message).toBe("entries.form.errors.amountInvalid");

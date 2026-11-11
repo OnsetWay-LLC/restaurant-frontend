@@ -727,6 +727,8 @@ function ReportCell({
       return <>{t("items.days", { count: Number(value) })}</>;
     case "number":
       return <span className="tabular-nums">{String(value)}</span>;
+    case "docType":
+      return <>{t(`reports.docTypes.${String(value)}`, { defaultValue: t("reports.docTypes.other") })}</>;
     default:
       return <bdi>{String(value)}</bdi>;
   }
@@ -886,7 +888,7 @@ export function PurchasingReportsPage() {
               {def.columns.map((column) => (
                 <TableHead
                   key={column.key}
-                  className={column.type === "text" || column.type === "date" ? undefined : "text-end"}
+                  className={column.type === "text" || column.type === "date" || column.type === "docType" ? undefined : "text-end"}
                 >
                   {t(`reports.columns.${column.key}`)}
                 </TableHead>
@@ -899,7 +901,7 @@ export function PurchasingReportsPage() {
                 {def.columns.map((column) => (
                   <TableCell
                     key={column.key}
-                    className={column.type === "text" || column.type === "date" ? undefined : "text-end"}
+                    className={column.type === "text" || column.type === "date" || column.type === "docType" ? undefined : "text-end"}
                   >
                     <ReportCell
                       column={column}

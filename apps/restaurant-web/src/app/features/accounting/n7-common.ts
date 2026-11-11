@@ -3,6 +3,10 @@ import {
   toUnits,
 } from "../../lib/money";
 
+import {
+  amountInRange,
+} from "../../lib/amount-range";
+
 /*
  * ==========================================
  * N7_ACC — SHARED PURE HELPERS
@@ -63,7 +67,9 @@ export function positiveProblem(value: string): string | null {
 
   const parsed = toUnits(value);
 
-  return parsed === null || parsed <= 0n ? "n7.errors.amount" : null;
+  if (parsed === null || parsed <= 0n) return "n7.errors.amount";
+
+  return amountInRange(value) ? null : "n7.errors.amountTooBig";
 }
 
 /*
@@ -74,7 +80,9 @@ export function optionalAmountProblem(value: string): string | null {
 
   const parsed = toUnits(value);
 
-  return parsed === null || parsed < 0n ? "n7.errors.amount" : null;
+  if (parsed === null || parsed < 0n) return "n7.errors.amount";
+
+  return amountInRange(value) ? null : "n7.errors.amountTooBig";
 }
 
 export const normalAmount = (value: string) => fromUnits(toUnits(value) ?? 0n);

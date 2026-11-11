@@ -81,7 +81,13 @@ export const RECON_TONE: Record<ReconStatus, Tone> = {
 
 export const reconTone = (status: string | null | undefined): Tone => RECON_TONE[status as ReconStatus] ?? "neutral";
 
-export const OUTPUT_DOCUMENT_TYPES = ["pos_invoice", "pos_refund", "sal_invoice", "sal_credit_note", "sal_void"] as const;
+/*
+ * P2: dlv_platform_order — a delivery
+ * platform's order (party = the provider,
+ * number = the platform's own); it has no
+ * screen of its own to open.
+ */
+export const OUTPUT_DOCUMENT_TYPES = ["pos_invoice", "pos_refund", "sal_invoice", "sal_credit_note", "sal_void", "dlv_platform_order"] as const;
 
 export type OutputDocumentType = (typeof OUTPUT_DOCUMENT_TYPES)[number];
 

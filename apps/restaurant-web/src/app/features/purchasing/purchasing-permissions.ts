@@ -71,4 +71,8 @@ export const PUR = {
   statementManage: "pur.statement.manage",
 
   reportView: "pur.report.view",
+
+  // X4 §2: purchasing barcodes (scan = read + lookup; manage = add / delete).
+  barcodeScan: "pur.barcode.scan",
+  barcodeManage: "pur.barcode.manage",
 } as const;

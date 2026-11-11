@@ -102,6 +102,7 @@ import {
   CREDIT_NOTE_STATUSES,
   creditNoteActions,
   invoiceBalance,
+  nonZeroAmount,
   numberOf,
   unitsOf,
 } from "./sales-logic";
@@ -112,8 +113,14 @@ import {
   DocNo,
   Money,
   SalStatusBadge,
+  SellerFact,
+  SellerMissingBanner,
   StatusSelect,
 } from "./sales-ui";
+
+import {
+  ReceiptPrintActions,
+} from "../../lib/ReceiptPrintActions";
 
 const LIMIT = 25;
 
@@ -324,9 +331,11 @@ export function CreditNoteDetailPage() {
                   {t("creditNotes.cancel")}
                 </Button>
               )}
+              {note.status !== "draft" && note.status !== "cancelled" && <ReceiptPrintActions doc="sales/credit-notes" id={note.id} fileName={number} />}
             </div>
           ) : undefined,
         }}
+        notices={note?.seller?.source === "missing" && note.status === "draft" ? <SellerMissingBanner /> : undefined}
         tabs={
           note
             ? [
@@ -340,7 +349,9 @@ export function CreditNoteDetailPage() {
                         <Fact label={t("fields.invoice")} value={<DocNo to={`/sales/invoices/${note.invoice_id}`}>{note.invoice_no ?? t("allocations.openInvoice")}</DocNo>} />
                         <Fact label={t("fields.date")} value={day(note.credit_date)} />
                         <Fact label={t("fields.branch")} value={branchName(note.branch_id)} />
+                        <SellerFact seller={note.seller} />
                         <Fact label={t("fields.total")} value={<Money value={note.total} className="font-semibold" />} />
+                        {nonZeroAmount(note.special_tax_amount) && <Fact label={t("fields.specialTaxIncluded")} value={<Money value={note.special_tax_amount} />} />}
                         {note.applied_amount != null && <Fact label={t("fields.applied")} value={<Money value={note.applied_amount} />} />}
                         {note.refunded_amount != null && <Fact label={t("fields.refunded")} value={<Money value={note.refunded_amount} />} />}
                         {note.available_credit != null && <Fact label={t("fields.creditLeft")} value={<Money value={note.available_credit} />} />}
@@ -362,7 +373,14 @@ export function CreditNoteDetailPage() {
                                 <TableRow key={line.id ?? `${line.invoice_line_id}-${index}`}>
                                   <TableCell><bdi>{line.item_name || line.description || "—"}</bdi></TableCell>
                                   <TableCell className="text-end tabular-nums" dir="ltr">{Number(line.qty).toLocaleString(i18n.resolvedLanguage ?? "en")}</TableCell>
-                                  <TableCell className="text-end"><Money value={line.amount ?? null} /></TableCell>
+                                  <TableCell className="text-end">
+                                    <Money value={line.amount ?? null} />
+                                    {nonZeroAmount(line.line_special_tax_amount) && (
+                                      <span className="block type-caption text-fg-secondary">
+                                        {t("fields.specialTax")} <Money value={line.line_special_tax_amount} />
+                                      </span>
+                                    )}
+                                  </TableCell>
                                 </TableRow>
                               ))}
                             </TableBody>

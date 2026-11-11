@@ -18,6 +18,7 @@ import {
   planTransferUpdate,
   receiptDefaults,
   shipmentToForm,
+  shortageLines,
   shortagesFromError,
   toCreateTransferRequest,
   toGoodsIssueRequest,
@@ -322,8 +323,26 @@ describe("transfers (v1.5 §4)", () => {
       },
     };
 
-    expect(shortagesFromError(error)).toEqual([{ lineId: null, itemId: "oil", requestedQty: "85.0000", availableQty: "82.0000" }]);
+    expect(shortagesFromError(error)).toEqual([{ lineId: null, lineIds: [], itemId: "oil", requestedQty: "85.0000", availableQty: "82.0000" }]);
     expect(shortagesFromError(new Error("x"))).toEqual([]);
+  });
+
+  it("marks every line the shortage names (P3 §3 line_ids)", () => {
+    const error = {
+      isAxiosError: true,
+      response: { status: 409, data: { code: "INSUFFICIENT_STOCK", shortages: [{ line_id: "a", line_ids: ["a", "b"], item_id: "oil", requested_qty: "9", available_qty: "4" }] } },
+    };
+    const [shortage] = shortagesFromError(error);
+    const lines = [
+      { id: "a", itemId: "oil" },
+      { id: "b", itemId: "oil" },
+      { id: "c", itemId: "rice" },
+    ];
+
+    expect(shortage?.lineIds).toEqual(["a", "b"]);
+    expect(shortageLines(shortage!, lines)).toEqual({ lines: [lines[0], lines[1]], perItem: true });
+    expect(shortageLines({ lineId: "c", lineIds: ["c"], itemId: "rice", requestedQty: "1", availableQty: "0" }, lines)).toEqual({ lines: [lines[2]], perItem: false });
+    expect(shortageLines({ lineId: null, lineIds: [], itemId: "oil", requestedQty: "1", availableQty: "0" }, lines).lines).toHaveLength(2);
   });
 
   it("goods issue: full by default; less needs a reason; never more", () => {

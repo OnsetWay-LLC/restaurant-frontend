@@ -28,7 +28,6 @@ import {
 } from "@onsetway/access-control";
 
 import {
-  useErrorToast,
 } from "@onsetway/app-kit";
 
 import {
@@ -71,6 +70,15 @@ import {
 import {
   FormSheet,
 } from "../../../templates/FormSheet";
+import {
+  usePurErrorToast,
+} from "../gaps/gaps-ui";
+import {
+  BarcodeScanBox,
+} from "../barcodes/BarcodeScanBox";
+import {
+  addScannedLine,
+} from "../barcodes/pur-barcodes";
 
 import {
   ListPageTemplate,
@@ -95,6 +103,9 @@ import {
 import {
   PUR,
 } from "../purchasing-permissions";
+import {
+  ReceiptPrintActions,
+} from "../../../lib/ReceiptPrintActions";
 
 import {
   ReceiptSuggestionLinks,
@@ -333,7 +344,7 @@ function FromOrderSheet({
     useReceiveOrder();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const [
     orderId,
@@ -416,7 +427,7 @@ function ReceiptSheet({
     useSaveReceipt();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const rejectOptions =
     useRejectOptions();
@@ -503,6 +514,7 @@ function ReceiptSheet({
         <FormField
           id="receipt-date"
           label={t("receipts.date")}
+          description={values.receipt_date > todayDay() ? t("receipts.futureHint") : undefined}
           required
         >
           <Input
@@ -525,6 +537,23 @@ function ReceiptSheet({
           />
         </FormField>
       </div>
+
+      {!linked && (
+        <BarcodeScanBox
+          supplierId={values.supplier_id || undefined}
+          onScanned={(scanned) =>
+            setValues((current) => ({
+              ...current,
+              lines: addScannedLine(current.lines, scanned, {
+                qty: (line) => line.qty_received,
+                withQty: (line, qty_received) => ({ ...line, qty_received }),
+                fill: (line) => ({ ...line, item_id: scanned.item_id, item_name: scanned.item_name, uom_id: scanned.uom_id, unit_cost: line.unit_cost || scanned.unit_price }),
+                make: emptyReceiptLine,
+              }),
+            }))
+          }
+        />
+      )}
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-2">
@@ -723,7 +752,7 @@ function InspectSheet({
     useReceiptAction();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const rejectOptions =
     useRejectOptions();
@@ -875,7 +904,7 @@ export function GoodsReceiptDetailPage() {
     useReceiptAction();
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const receipt =
     query.data;
@@ -993,6 +1022,7 @@ export function GoodsReceiptDetailPage() {
                   {t("docs.cancel")}
                 </Button>
               )}
+              {receipt.status !== "cancelled" && <ReceiptPrintActions doc="purchasing/goods-receipts" id={receipt.id} fileName={receipt.grn_number} />}
             </div>
           ) : undefined,
         }}

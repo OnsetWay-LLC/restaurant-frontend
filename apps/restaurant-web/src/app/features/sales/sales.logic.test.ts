@@ -42,6 +42,7 @@ import {
   invoiceProblems,
   lineProblems,
   linesEstimate,
+  nonZeroAmount,
   numberOf,
   paymentVoucherActions,
   priceAgreementProblems,
@@ -53,6 +54,7 @@ import {
   emptyReceipt,
   roundUnits,
   runningBalances,
+  sellerLine,
   settingsBody,
   settingsProblems,
   splitBody,
@@ -183,6 +185,11 @@ describe("receipts and vouchers", () => {
 
     expect(Object.keys(receiptProblems(values)).sort()).toEqual(["cheque_bank", "cheque_drawer", "cheque_due_date", "cheque_no"]);
     expect(receiptBody({ ...values, payment_method: "cash", cheque_no: "1" }, { create: true })).not.toHaveProperty("cheque_no");
+  });
+
+  it("P2: a receipt amount above 999,999,999,999.9999 is refused before sending", () => {
+    expect(receiptProblems({ ...emptyReceipt("b1", "c1"), amount: "1000000000000" }).amount).toBe("validation.amountTooBig");
+    expect(receiptProblems({ ...emptyReceipt("b1", "c1"), amount: "999999999999.9999" }).amount).toBeUndefined();
   });
 
   it("offers actions by status", () => {
@@ -360,5 +367,21 @@ describe("printing", () => {
   it("escapes every text", () => {
     expect(escapeHtml(`<b onclick="x">'&'</b>`)).toBe("&lt;b onclick=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/b&gt;");
     expect(escapeHtml(null)).toBe("");
+  });
+});
+
+describe("O1 / X5 on sales documents", () => {
+  it("special tax shows only when not zero", () => {
+    expect(nonZeroAmount("44.0000")).toBe("44.0000");
+    expect(nonZeroAmount("0.0000")).toBeNull();
+    expect(nonZeroAmount(null)).toBeNull();
+    expect(nonZeroAmount("")).toBeNull();
+  });
+
+  it("the seller line has a legal name, else nothing", () => {
+    expect(sellerLine({ legal_name: " S Restaurants ", tax_number: "123", source: "branch_tax_identity" })).toEqual({ name: "S Restaurants", taxNumber: "123" });
+    expect(sellerLine({ legal_name: "S", tax_number: "", source: "restaurant_profile" })).toEqual({ name: "S", taxNumber: null });
+    expect(sellerLine({ legal_name: "S", source: "missing" })).toBeNull();
+    expect(sellerLine(null)).toBeNull();
   });
 });

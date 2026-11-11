@@ -608,6 +608,36 @@ export function voucherErrorLine(error: unknown): number | null {
   return Number.isInteger(lineNo) && lineNo > 0 ? lineNo : null;
 }
 
+/*
+ * P2: 409 INSUFFICIENT_AVAILABLE_STOCK on post —
+ * an issue would take the balance below what
+ * is reserved. Quantities are base-unit
+ * strings, shown as they are (trailing zeros
+ * dropped). null = another error.
+ */
+export interface AvailableShortfall {
+  lineNo: number | null;
+  available: string;
+  requested: string;
+  reserved: string;
+  onHand: string;
+}
+
+export function availableShortfall(error: unknown): AvailableShortfall | null {
+  const apiError = toApiError(error);
+
+  if (apiError.code !== "INSUFFICIENT_AVAILABLE_STOCK") return null;
+
+  const data = apiError.data ?? {};
+  const qty = (value: unknown) => {
+    const number = Number(value);
+
+    return value === null || value === undefined || value === "" || !Number.isFinite(number) ? "—" : String(number);
+  };
+
+  return { lineNo: voucherErrorLine(error), available: qty(data.available_qty), requested: qty(data.requested_qty), reserved: qty(data.reserved_qty), onHand: qty(data.on_hand_qty) };
+}
+
 export const VOUCHER_REASON_MIN = 3;
 
 export const VOUCHER_REASON_MAX = 500;

@@ -31,6 +31,12 @@ import {
 } from "../../inventory-format";
 
 import {
+  useInventoryLookups,
+} from "../../use-inventory-lookups";
+
+import {
+  shortageLines,
+  shortagesFromError,
   TRANSFER_REASON_MAX,
   TRANSFER_REASON_MIN,
 } from "../transfer-logic";
@@ -117,6 +123,21 @@ export function TransferActionDialog({
   ] =
     useState("");
 
+  /*
+   * P3 §3: submit short of stock — what each
+   * line is missing (line_id / line_ids).
+   */
+  const [
+    shortages,
+    setShortages,
+  ] =
+    useState<{ id: string; text: string }[]>([]);
+
+  const lookups =
+    useInventoryLookups({
+      withItems: false,
+    });
+
   const needsReason =
     WITH_REASON.includes(action);
 
@@ -192,6 +213,36 @@ export function TransferActionDialog({
         const code =
           toApiError(error).code;
 
+        if (action === "submit") {
+          const rows =
+            shortagesFromError(error).flatMap((shortage) => {
+              const affected =
+                shortageLines(
+                  shortage,
+                  transfer.lines,
+                );
+
+              return affected.lines.map((line) => ({
+                id: line.id,
+                text: t("transfers.form.shortageRow", {
+                  line: line.lineNo,
+                  item: line.itemName,
+                  message: t(
+                    affected.perItem
+                      ? "transfers.form.shortageItem"
+                      : "transfers.form.shortageLine",
+                    {
+                      available: lookups.qtyWithUnit(shortage.availableQty, line.baseUomId),
+                      requested: lookups.qtyWithUnit(shortage.requestedQty, line.baseUomId),
+                    },
+                  ),
+                }),
+              }));
+            });
+
+          setShortages(rows);
+        }
+
         if (
           (action === "recall" || action === "reverse") &&
           (code === "LOCATION_REQUIRED" ||
@@ -219,6 +270,21 @@ export function TransferActionDialog({
         );
       }}
     >
+      {shortages.length > 0 && (
+        <InfoBanner
+          tone="danger"
+          icon={<TriangleAlert />}
+          title={tErrors("server.INSUFFICIENT_STOCK_GENERIC")}
+          description={
+            <ul className="list-disc space-y-1 ps-5">
+              {shortages.map((row) => (
+                <li key={row.id}>{row.text}</li>
+              ))}
+            </ul>
+          }
+        />
+      )}
+
       {action === "reverse" && (
         <InfoBanner
           tone="warning"

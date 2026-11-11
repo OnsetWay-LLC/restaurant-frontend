@@ -23,6 +23,7 @@ import {
 } from "../../../../lib/server-errors";
 
 import {
+  availableShortfall,
   VOUCHER_REASON_MAX,
   VOUCHER_REASON_MIN,
   voucherErrorLine,
@@ -165,12 +166,24 @@ export function VoucherActionDialog({
             error,
           );
 
-        const message =
-          tErrors(
-            mapped.alert?.messageKey ??
-              "server.GENERIC",
-            mapped.alert?.values,
+        const shortfall =
+          availableShortfall(
+            error,
           );
+
+        const message =
+          shortfall
+            ? t("vouchers.reservedShortfall", {
+                available: shortfall.available,
+                requested: shortfall.requested,
+                reserved: shortfall.reserved,
+                onHand: shortfall.onHand,
+              })
+            : tErrors(
+                mapped.alert?.messageKey ??
+                  "server.GENERIC",
+                mapped.alert?.values,
+              );
 
         const lineNo =
           voucherErrorLine(error);

@@ -239,7 +239,7 @@ export function useDecideLine() {
 }
 
 // ---------- reports (§14) ----------
-export type ColumnType = "text" | "amount" | "qty" | "pct" | "date" | "number" | "days";
+export type ColumnType = "text" | "amount" | "qty" | "pct" | "date" | "number" | "days" | "docType";
 
 export interface ReportColumn {
   key: string;
@@ -375,6 +375,8 @@ export const REPORTS: readonly ReportDef[] = [
     rowKey: "document_id",
     paged: true,
     columns: [
+      // P2: a manual debit note shows here too (negative amounts).
+      { key: "document_type", type: "docType" },
       { key: "document_number", type: "text" },
       { key: "document_date", type: "date" },
       { key: "supplier_name", type: "text" },

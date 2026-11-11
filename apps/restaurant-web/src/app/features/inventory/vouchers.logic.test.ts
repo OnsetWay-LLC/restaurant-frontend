@@ -12,6 +12,7 @@ import {
   toCreateVoucherRequest,
   toUpdateVoucherRequest,
   voucherActions,
+  availableShortfall,
   voucherErrorLine,
   voucherFormSchema,
   voucherLineRules,
@@ -239,6 +240,12 @@ describe("server answers", () => {
   it("the failing line from line_no", () => {
     expect(voucherErrorLine({ isAxiosError: true, response: { status: 409, data: { code: "INSUFFICIENT_STOCK", line_no: 2 } } })).toBe(2);
     expect(voucherErrorLine({ isAxiosError: true, response: { status: 409, data: { code: "X" } } })).toBeNull();
+  });
+
+  it("P2: a reserved-stock shortfall gives the line and the four quantities", () => {
+    expect(availableShortfall({ isAxiosError: true, response: { status: 409, data: { code: "INSUFFICIENT_AVAILABLE_STOCK", line_no: 3, available_qty: "2.0000", requested_qty: "5.0000", reserved_qty: "8.0000", on_hand_qty: "10.0000" } } })).toEqual({ lineNo: 3, available: "2", requested: "5", reserved: "8", onHand: "10" });
+    expect(availableShortfall({ isAxiosError: true, response: { status: 409, data: { code: "INSUFFICIENT_AVAILABLE_STOCK" } } })).toEqual({ lineNo: null, available: "—", requested: "—", reserved: "—", onHand: "—" });
+    expect(availableShortfall({ isAxiosError: true, response: { status: 409, data: { code: "INSUFFICIENT_STOCK", line_no: 2 } } })).toBeNull();
   });
 
   it("maps a voucher and back into the form", () => {
