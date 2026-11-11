@@ -53,7 +53,7 @@ describe("pos e-invoice QR", () => {
       status: "issued",
       snapshot: { order: { id: "o", daily_no: 1, order_type: "takeaway", table_id: null, customer_id: null }, lines: [], payments: [] },
     } as unknown as Invoice;
-    const labels = { title: "T", invoiceNo: "N", order: "O", date: "D", subtotal: "S", discount: "Di", service: "Se", tax: "Tx", tip: "Ti", total: "To", payments: "P", method: (method: string) => method, thanks: "Th" } satisfies InvoiceLabels;
+    const labels = { title: "T", invoiceNo: "N", order: "O", date: "D", subtotal: "S", discount: "Di", service: "Se", specialTax: "Sp", tax: "Tx", tip: "Ti", total: "To", payments: "P", method: (method: string) => method, thanks: "Th", taxNumber: "TN", commercialRegister: "CR" } satisfies InvoiceLabels;
     const withQr = invoiceHtml(invoice, labels, "en", "ltr", undefined, undefined, { label: "E-invoice", pending: PENDING_LINE, qr: { size: 21, path: "M0 0h1v1h-1z" } });
 
     expect(withQr).toContain('class="einv"');

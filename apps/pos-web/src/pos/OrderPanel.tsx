@@ -361,6 +361,7 @@ export function OrderPanel({ ctl, images, undoLeftMs, onUndo, customerName }: { 
             ))}
             {discounts.length > 1 && <Row label={t("summary.discounts")} value={`−${money(discountsTotal(order))}`} />}
             {Number(order.totals.service_charge) !== 0 && <Row label={t("summary.service")} value={money(order.totals.service_charge)} />}
+            {order.totals.special_tax && Number(order.totals.special_tax) !== 0 && <Row label={t("summary.specialTax")} value={money(order.totals.special_tax)} />}
             <Row label={order.totals.price_includes_tax ? t("summary.taxIncluded") : t("summary.tax")} value={money(order.totals.sales_tax)} />
             <div className="flex items-center justify-between gap-2 border-t border-border pt-2">
               <span className="type-body font-semibold text-fg">{t("summary.total")}</span>

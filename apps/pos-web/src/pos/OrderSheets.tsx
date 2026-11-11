@@ -56,10 +56,20 @@ import {
 } from "@onsetway/ui";
 
 import {
+  formatMoney,
   formatQuantity,
   parseAmount,
   milliToNumber,
 } from "./money";
+
+import {
+  errorCode,
+  errorField,
+} from "./pos-errors";
+
+import {
+  discountBase,
+} from "./promotions/capacity-logic";
 
 import {
   isOfflineNow,
@@ -105,11 +115,13 @@ import {
   activeLines,
   allowedDispositions,
   defaultDisposition,
+  discountProblem,
   type Disposition,
   isActiveOrder,
   isEditable,
   isFrozen,
   isRefundable,
+  lineBlocksMove,
 } from "./pos-logic";
 
 import type {
@@ -150,6 +162,10 @@ import {
 import {
   useLiveFloor,
 } from "./use-floor";
+
+import {
+  orderKey,
+} from "./use-order";
 
 import {
   useOrdersList,
@@ -296,9 +312,13 @@ function DiscountSheet({ order, lineId, ctl, onClose }: { order: OrderDetail; li
   const [value, setValue] = useState("");
   const [reason, setReason] = useState("");
   const amount = parseAmount(value);
-  const invalid = amount === null || amount <= 0n || (kind === "percent" && amount > 100_000n);
   const line = lineId ? order.lines.find((row) => row.id === lineId) : null;
+  const base = discountBase(order, lineId);
+  const problem = discountProblem(kind, amount, base);
+  const invalid = problem !== null;
   const room = useDiscountCapacity(order, lineId, kind, amount);
+  const money = (amountValue: unknown) => formatMoney(typeof amountValue === "string" || typeof amountValue === "number" ? String(amountValue) : null, order.currency_code, i18n.language);
+  const problemText = problem === "percentOver" ? t("discount.percentOver") : problem === "amountOver" ? t("discount.amountOver", { max: money(base) }) : t("discount.invalid");
 
   return (
     <SheetFrame
@@ -314,6 +334,16 @@ function DiscountSheet({ order, lineId, ctl, onClose }: { order: OrderDetail; li
               onResult: () => {
                 ctl.markUndoable();
                 onClose();
+              },
+              // P1 §2: the server names the most it allows
+              onError: (error) => {
+                if (errorCode(error) !== "POS_DISCOUNT_EXCEEDS_TOTAL") return false;
+
+                const max = errorField(error, "max_amount");
+
+                toast.error(max === undefined || max === null ? i18n.t("errors:server.POS_DISCOUNT_EXCEEDS_TOTAL") : t("discount.amountOver", { max: money(max) }));
+
+                return true;
               },
             })
           }
@@ -331,7 +361,7 @@ function DiscountSheet({ order, lineId, ctl, onClose }: { order: OrderDetail; li
           { value: "amount", label: t("discount.amount") },
         ]}
       />
-      <FormField id="discount-value" label={kind === "percent" ? t("discount.percentLabel") : t("discount.amountLabel")} error={value && invalid ? t("discount.invalid") : undefined}>
+      <FormField id="discount-value" label={kind === "percent" ? t("discount.percentLabel") : t("discount.amountLabel")} error={value && invalid ? problemText : undefined}>
         <Input inputMode="decimal" dir="ltr" value={value} onChange={(event) => setValue(event.target.value)} className="h-12 text-lg" />
       </FormField>
       <FormField id="discount-reason" label={t("discount.reason")}>
@@ -770,13 +800,24 @@ function MoveMergeSheet({ order, mode, ctl, onClose }: { order: OrderDetail; mod
   const orders = useOrdersList();
   const [targetId, setTargetId] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
+  const queryClient = useQueryClient();
   const others = (orders.data ?? []).filter((row) => row.id !== order.id && isEditable(row.status) && !row.payable_total);
   const lines = activeLines(order);
+
+  /*
+   * P1 §3: promotions are worked out again on
+   * both orders, so both totals may change.
+   */
+  const refreshBoth = () => {
+    for (const id of [order.id, targetId]) {
+      if (id) void queryClient.invalidateQueries({ queryKey: orderKey(id) });
+    }
+  };
 
   return (
     <SheetFrame
       title={mode === "move" ? t("move.title") : t("merge.title")}
-      description={mode === "move" ? t("move.hint") : t("merge.hint")}
+      description={mode === "move" ? t("move.hintManual") : t("merge.hint")}
       onClose={onClose}
       footer={
         <Button
@@ -785,6 +826,7 @@ function MoveMergeSheet({ order, mode, ctl, onClose }: { order: OrderDetail; mod
           onClick={() =>
             void ctl.run(mode, () => (mode === "move" ? moveLines(order.id, targetId, picked) : mergeOrders(order.id, targetId)), {
               onResult: () => {
+                refreshBoth();
                 toast.success(mode === "move" ? t("move.done") : t("merge.done"));
                 onClose();
               },
@@ -811,7 +853,7 @@ function MoveMergeSheet({ order, mode, ctl, onClose }: { order: OrderDetail; mod
       {mode === "move" && (
         <ul className="space-y-2">
           {lines.map((line) => {
-            const discounted = Number(line.discount_amount) > 0;
+            const discounted = lineBlocksMove(order, line.id);
 
             return (
               <li key={line.id}>
@@ -824,7 +866,7 @@ function MoveMergeSheet({ order, mode, ctl, onClose }: { order: OrderDetail; mod
                   <span className="flex-1 type-body-sm text-fg">
                     {formatQuantity(line.quantity)} × {line.name}
                   </span>
-                  {discounted && <Badge variant="neutral">{t("move.hasDiscount")}</Badge>}
+                  {discounted && <Badge variant="neutral">{t("move.hasManualDiscount")}</Badge>}
                 </label>
               </li>
             );

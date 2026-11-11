@@ -489,3 +489,36 @@ export function selectionFromModifiers(modifiers: readonly { group_id: string; o
 
   return selection;
 }
+
+/*
+ * ------------------------------------------
+ * P1 §2–§3 (manual discount, move / merge)
+ * ------------------------------------------
+ */
+export type DiscountProblem = "invalid" | "percentOver" | "amountOver";
+
+/*
+ * Checked before sending (the server still
+ * decides): a percent above 100, or an amount
+ * above what the discounted items are worth
+ * (`base`, when known).
+ */
+export function discountProblem(kind: "percent" | "amount", value: bigint | null, base: string | null): DiscountProblem | null {
+  if (value === null || value <= 0n) return "invalid";
+
+  if (kind === "percent") return value > 100_000n ? "percentOver" : null;
+
+  const max = toMilli(base);
+
+  return max !== null && max > 0n && value > max ? "amountOver" : null;
+}
+
+/*
+ * Only a manual discount or "on the house" on
+ * the line stops it moving; promotions and VIP
+ * discounts are worked out again on both
+ * orders.
+ */
+export function lineBlocksMove(order: Pick<OrderDetail, "discounts">, lineId: string): boolean {
+  return order.discounts.some((row) => row.status === "active" && row.line_id === lineId && (row.source === "manual" || row.source === "comp"));
+}

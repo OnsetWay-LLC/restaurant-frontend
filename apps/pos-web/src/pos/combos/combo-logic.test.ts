@@ -22,6 +22,7 @@ function combo(patch: Partial<ComboView> = {}): ComboView {
     name: "Burger meal",
     description: "with fries",
     imageUrl: null,
+    imageUrls: [],
     available: true,
     unavailableReason: null,
     badge: null,

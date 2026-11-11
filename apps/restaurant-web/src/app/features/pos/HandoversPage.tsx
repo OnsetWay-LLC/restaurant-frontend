@@ -63,6 +63,7 @@ import {
 } from "./pos-common";
 
 import {
+  posErrorCode,
   usePosErrorToast,
 } from "./pos-errors";
 
@@ -128,6 +129,14 @@ function LinkDepositSheet({
           onClose();
         } catch (error) {
           showError(error);
+
+          // P1 §7: the deposit is gone or voided — pick again from a fresh list
+          const code = posErrorCode(error);
+
+          if (code === "SES_BANK_DEPOSIT_NOT_FOUND" || code === "SES_BANK_DEPOSIT_VOIDED") {
+            setDepositId("");
+            void deposits.refetch();
+          }
         }
       }}
     >

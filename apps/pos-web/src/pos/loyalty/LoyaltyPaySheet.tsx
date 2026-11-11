@@ -18,7 +18,7 @@ import { createIdempotencyKey } from "../pos-api";
 
 import { usePos } from "../pos-context";
 
-import { errorMessage } from "../pos-errors";
+import { errorCode, errorMessage, showPayStockError } from "../pos-errors";
 
 import { leftToPay } from "../pos-logic";
 
@@ -103,6 +103,7 @@ function PointsPanel({ order, ctl, target, shareId, onBack, onClose }: { order: 
   const [points, setPoints] = useState("");
   const [pin, setPin] = useState("");
   const [last4, setLast4] = useState("");
+  const [blocked, setBlocked] = useState(false);
   const [key, setKey] = useState(createIdempotencyKey);
   const customerId = order.customer_id;
   const preview = useQuery({
@@ -118,7 +119,7 @@ function PointsPanel({ order, ctl, target, shareId, onBack, onClose }: { order: 
   const rawValue = data ? pointsValue(count, data.points_per_unit) : 0n;
   const maxValue = data ? (toMilli(data.max_value) ?? rawValue) : rawValue;
   const value = rawValue > maxValue ? maxValue : rawValue > target ? target : rawValue;
-  const valid = Boolean(data?.allowed) && !problem && value > 0n && last4Ok(last4) && !notWired;
+  const valid = Boolean(data?.allowed) && !problem && value > 0n && last4Ok(last4) && !notWired && !blocked;
 
   if (!customerId) {
     return (
@@ -191,6 +192,7 @@ function PointsPanel({ order, ctl, target, shareId, onBack, onClose }: { order: 
               <Input inputMode="numeric" dir="ltr" maxLength={4} value={last4} onChange={(event) => setLast4(event.target.value.replace(/\D/g, ""))} />
             </FormField>
           </div>
+          {blocked && <InfoBanner tone="danger" title={i18n.t("errors:server.LOY_ORDER_BLOCKED")} />}
           <Button
             size="touch"
             className="w-full rounded-xl text-lg"
@@ -212,7 +214,10 @@ function PointsPanel({ order, ctl, target, shareId, onBack, onClose }: { order: 
                       return true;
                     }
 
-                    return false;
+                    // P1 §4: 3 wrong tries — points are blocked for this order
+                    if (errorCode(error) === "LOY_ORDER_BLOCKED") setBlocked(true);
+
+                    return showPayStockError(error);
                   },
                 })
             }
@@ -341,7 +346,7 @@ function GiftPanel({ order, ctl, target, shareId, onBack, onClose }: { order: Or
                       return true;
                     }
 
-                    return false;
+                    return showPayStockError(error);
                   },
                 })
             }

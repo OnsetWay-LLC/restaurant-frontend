@@ -3,6 +3,7 @@ import {
 } from "../qr/qr-api";
 
 import {
+  milliToString,
   toMilli,
 } from "./money";
 
@@ -220,4 +221,71 @@ export function effectsFrom(raw: unknown): ReturnEffects | null {
       disposition: readDisposition(line.disposition),
     })),
   };
+}
+
+/*
+ * ------------------------------------------
+ * P1 §5–§6
+ * ------------------------------------------
+ */
+
+/*
+ * A cash refund needs a cash (or cheque)
+ * payment on the order. Unknown (no payments
+ * listed yet) counts as allowed — the server
+ * still decides.
+ */
+export function cashRefundAllowed(payments: readonly ReturnablePayment[]): boolean {
+  if (payments.length === 0) return true;
+
+  return payments.some((row) => row.method === "cash" || row.method === "cheque");
+}
+
+/*
+ * Paid by more than one method: "same as
+ * paid" sends each part back to its own
+ * method.
+ */
+export const paidByMany = (payments: readonly ReturnablePayment[]) => new Set(payments.map((row) => row.method)).size > 1;
+
+export interface SplitRefund {
+  refundNo: string;
+  method: string;
+  amount: string;
+}
+
+export interface ReturnResult {
+  splits: SplitRefund[];
+  restoredPoints: string | null;
+}
+
+/*
+ * What "same as paid" did: one refund per
+ * method (split_refunds) and the points put
+ * back (tender_restore). An older answer
+ * without split_refunds gives nothing here.
+ */
+export function returnResultFrom(raw: unknown): ReturnResult {
+  const box = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const restore = (box.tender_restore && typeof box.tender_restore === "object" ? box.tender_restore : null) as Record<string, unknown> | null;
+  const points = restore ? restore.restored_points : null;
+
+  return {
+    splits: asList<Record<string, unknown>>(box.split_refunds ?? []).map((row) => ({
+      refundNo: text(row.refund_no),
+      method: text(row.method),
+      amount: text(row.amount, "0"),
+    })),
+    restoredPoints: points === null || points === undefined || text(points) === "" ? null : text(points),
+  };
+}
+
+/*
+ * The main answer is the first refund only;
+ * with several parts the total is their sum.
+ */
+export function returnTotal(amount: string, result: ReturnResult): string {
+  if (result.splits.length < 2) return amount;
+
+  return milliToString(result.splits.reduce((sum, row) => sum + (toMilli(row.amount) ?? 0n), 0n));
 }

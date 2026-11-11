@@ -10,6 +10,7 @@ import {
 
 import type {
   Invoice,
+  InvoiceSeller,
   OrderDetail,
   PaymentsReply,
 } from "./pos-types";
@@ -64,12 +65,39 @@ export interface InvoiceLabels {
   subtotal: string;
   discount: string;
   service: string;
+  specialTax: string;
   tax: string;
   tip: string;
   total: string;
   payments: string;
   method: (method: string) => string;
   thanks: string;
+  taxNumber: string;
+  commercialRegister: string;
+}
+
+/*
+ * O1 §4: the seller (the franchise's legal
+ * entity or the restaurant) under the title —
+ * name, tax number, commercial register. Left
+ * out when the server has nothing to print.
+ */
+export function sellerBlock(seller: InvoiceSeller | null | undefined, labels: Pick<InvoiceLabels, "taxNumber" | "commercialRegister">): string {
+  if (!seller || seller.source === "missing") return "";
+
+  const name = seller.legal_name?.trim() ?? "";
+  const tax = seller.tax_number?.trim() ?? "";
+  const register = seller.commercial_register?.trim() ?? "";
+
+  if (!name && !tax && !register) return "";
+
+  const parts = [
+    name ? `<div class="seller-name"><bdi>${escape(name)}</bdi></div>` : "",
+    tax ? `<div>${escape(labels.taxNumber)}: <bdi>${escape(tax)}</bdi></div>` : "",
+    register ? `<div>${escape(labels.commercialRegister)}: <bdi>${escape(register)}</bdi></div>` : "",
+  ];
+
+  return `<div class="seller">${parts.join("")}</div>`;
 }
 
 /*
@@ -137,6 +165,7 @@ export function invoiceHtml(invoice: Invoice, labels: InvoiceLabels, language: s
 body{font-family:system-ui,sans-serif;font-size:12px;margin:0;padding:12px;color:#000;max-width:80mm}
 h1{font-size:16px;text-align:center;margin:0 0 6px}
 .stamp{text-align:center;font-weight:700;border:2px solid #000;padding:2px;margin:6px 0}
+.seller{text-align:center;margin-bottom:6px}.seller-name{font-weight:700}
 .meta{text-align:center;margin-bottom:8px}
 table{width:100%;border-collapse:collapse}td{padding:2px 0;vertical-align:top}
 .num{text-align:end;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
@@ -149,10 +178,11 @@ hr{border:0;border-top:1px dashed #000;margin:6px 0}
 @page{margin:4mm}
 </style></head><body>
 <h1>${escape(labels.title)}</h1>
+${sellerBlock(invoice.seller, labels)}
 ${stamp ? `<div class="stamp">${escape(stamp)}</div>` : ""}
 <div class="meta">${escape(labels.invoiceNo)}: <bdi>${escape(invoice.invoice_no)}</bdi><br>${escape(labels.order)}: #${escape(invoice.snapshot.order.daily_no)}<br>${escape(labels.date)}: <bdi>${escape(new Date(invoice.issued_at).toLocaleString(language))}</bdi></div>
 <hr><table>${lines}</table><hr>
-<table>${row(labels.subtotal, invoice.subtotal)}${row(labels.discount, invoice.discount_total)}${row(labels.service, invoice.service_charge)}${row(labels.tax, invoice.sales_tax)}${row(labels.total, invoice.grand_total, true)}${row(labels.tip, invoice.tip_total)}</table>
+<table>${row(labels.subtotal, invoice.subtotal)}${row(labels.discount, invoice.discount_total)}${row(labels.service, invoice.service_charge)}${row(labels.specialTax, invoice.special_tax)}${row(labels.tax, invoice.sales_tax)}${row(labels.total, invoice.grand_total, true)}${row(labels.tip, invoice.tip_total)}</table>
 ${payments ? `<hr><div>${escape(labels.payments)}</div><table>${payments}</table>` : ""}
 <div class="thanks">${escape(labels.thanks)}</div>
 ${einvoiceBlock(einvoice)}

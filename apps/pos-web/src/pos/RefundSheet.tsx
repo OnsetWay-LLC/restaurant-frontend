@@ -61,15 +61,20 @@ import {
   DISPOSITIONS,
   REFUND_TO,
   badPicks,
+  cashRefundAllowed,
   effectsFrom,
   needsReturnCustomer,
   needsReturnReference,
   openLines,
   originalMethod,
+  paidByMany,
   returnLines,
+  returnResultFrom,
+  returnTotal,
   type RefundTo,
   type ReturnDisposition,
   type ReturnEffects,
+  type ReturnResult,
 } from "./returns";
 
 import {
@@ -107,19 +112,22 @@ export function RefundSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: 
   const [reason, setReason] = useState("");
   const [reference, setReference] = useState("");
   const [key, setKey] = useState(createIdempotencyKey);
-  const [done, setDone] = useState<{ amount: string; effects: ReturnEffects | null } | null>(null);
+  const [done, setDone] = useState<ReturnOutcome | null>(null);
 
   const data = returnable.data;
   const lines = data ? openLines(data.lines) : [];
   const payments = data?.payments ?? [];
   const original = originalMethod(payments);
+  const cashAllowed = cashRefundAllowed(payments);
+  const split = paidByMany(payments);
   const requestLines = returnLines(lines, picks, dispositions);
   const bad = badPicks(lines, picks);
   const amountMilli = parseAmount(amount);
   const scopeOk = mode === "lines" ? requestLines.length > 0 && bad.size === 0 : amountMilli !== null && amountMilli > 0n;
   const referenceNeeded = needsReturnReference(refundTo, payments);
   const customerMissing = needsReturnCustomer(refundTo) && !order.customer_id;
-  const valid = scopeOk && (!referenceNeeded || reference.trim().length > 0) && !customerMissing;
+  const cashBlocked = refundTo === "cash" && !cashAllowed;
+  const valid = scopeOk && (!referenceNeeded || reference.trim().length > 0) && !customerMissing && !cashBlocked;
   const dispositionOptions = [{ value: AUTO, label: t("returns.auto") }, ...DISPOSITIONS.map((value) => ({ value, label: t(`returns.disposition.${value}`) }))];
 
   const submit = async () => {
@@ -141,8 +149,10 @@ export function RefundSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: 
         ),
       {
         onResult: (refund) => {
-          toast.success(t("refund.done", { amount: formatMoney(refund.amount, order.currency_code, language) }));
-          setDone({ amount: refund.amount, effects: effectsFrom(refund.return_effects) });
+          const result = returnResultFrom(refund);
+
+          toast.success(t("refund.done", { amount: formatMoney(returnTotal(refund.amount, result), order.currency_code, language) }));
+          setDone({ amount: refund.amount, effects: effectsFrom(refund.return_effects), result });
         },
       },
     );
@@ -235,8 +245,27 @@ export function RefundSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: 
       )}
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormField id="refund-to" label={t("refund.method")} description={refundTo === "original" && original ? t("returns.originalIs", { method: t(`method.${original}`, { defaultValue: t("returns.to.original") }) }) : undefined}>
-          <Select aria-label={t("refund.method")} dir={dir} value={refundTo} onValueChange={(value) => setRefundTo(value as RefundTo)} options={REFUND_TO.map((value) => ({ value, label: t(`returns.to.${value}`) }))} />
+        <FormField
+          id="refund-to"
+          label={t("refund.method")}
+          description={
+            refundTo === "original" && split
+              ? t("returns.originalSplit")
+              : refundTo === "original" && original
+                ? t("returns.originalIs", { method: t(`method.${original}`, { defaultValue: t("returns.to.original") }) })
+                : !cashAllowed
+                  ? t("returns.noCashPayment")
+                  : undefined
+          }
+          error={cashBlocked ? t("returns.noCashPayment") : undefined}
+        >
+          <Select
+            aria-label={t("refund.method")}
+            dir={dir}
+            value={refundTo}
+            onValueChange={(value) => setRefundTo(value as RefundTo)}
+            options={REFUND_TO.map((value) => ({ value, label: t(`returns.to.${value}`), disabled: value === "cash" && !cashAllowed }))}
+          />
         </FormField>
         <FormField id="refund-reason-code" label={t("refund.reasonCode")}>
           <Select aria-label={t("refund.reasonCode")} dir={dir} value={reasonCode} onValueChange={setReasonCode} options={REFUND_REASONS.map((value) => ({ value, label: t(`refundReason.${value}`) }))} />
@@ -255,6 +284,12 @@ export function RefundSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: 
   );
 }
 
+interface ReturnOutcome {
+  amount: string;
+  effects: ReturnEffects | null;
+  result: ReturnResult;
+}
+
 const STOCK_TONE = {
   done: "success",
   processing: "info",
@@ -269,7 +304,7 @@ const STOCK_TONE = {
  * the stock didn't come back yet (the system
  * tries again by itself).
  */
-function ReturnDone({ order, done, onClose }: { order: OrderDetail; done: { amount: string; effects: ReturnEffects | null }; onClose: () => void }) {
+function ReturnDone({ order, done, onClose }: { order: OrderDetail; done: ReturnOutcome; onClose: () => void }) {
   const { t } = useTranslation("pos/pos");
   const language = i18n.language;
   const money = (value: string) => formatMoney(value, order.currency_code, language);
@@ -279,8 +314,34 @@ function ReturnDone({ order, done, onClose }: { order: OrderDetail; done: { amou
     <SheetFrame title={t("returns.doneTitle")} onClose={onClose} footer={<Button onClick={onClose}>{t("common.close")}</Button>}>
       <div className="flex items-center gap-3 rounded-2xl bg-success/10 p-4">
         <CheckCircle2 aria-hidden="true" className="size-8 text-success" />
-        <p className="type-section-title text-fg">{t("refund.done", { amount: money(done.amount) })}</p>
+        <p className="type-section-title text-fg">{t("refund.done", { amount: money(returnTotal(done.amount, done.result)) })}</p>
       </div>
+
+      {done.result.splits.length > 1 && (
+        <div className="space-y-2">
+          <p className="type-body-sm font-medium text-fg">{t("returns.splitTitle")}</p>
+          <ul className="space-y-2">
+            {done.result.splits.map((row, index) => (
+              <li key={`${row.refundNo}-${index}`} className="flex items-center justify-between gap-3 rounded-xl border border-border p-3 type-body-sm">
+                <span className="min-w-0">
+                  <span className="block text-fg">{t(`method.${row.method}`, { defaultValue: t("returns.to.original") })}</span>
+                  {row.refundNo && (
+                    <bdi dir="ltr" className="block type-caption text-fg-secondary">
+                      {row.refundNo}
+                    </bdi>
+                  )}
+                </span>
+                <span className="shrink-0 font-semibold tabular-nums text-fg" dir="ltr">
+                  {money(row.amount)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {done.result.restoredPoints !== null && Number(done.result.restoredPoints) > 0 && (
+        <InfoBanner tone="info" title={t("returns.pointsRestored", { points: Number(done.result.restoredPoints).toLocaleString(language) })} />
+      )}
 
       {effects ? (
         <>

@@ -94,6 +94,9 @@ export const POS_ERROR_CODES = new Set([
   "SES_SETTLEMENT_NO_PAYMENTS",
   "SES_SETTLEMENT_PAYMENT_NOT_IN_BATCH",
   "SES_SETTLEMENT_ALREADY_MATCHED",
+  // P1 §7: link a handover to a bank deposit
+  "SES_BANK_DEPOSIT_NOT_FOUND",
+  "SES_BANK_DEPOSIT_VOIDED",
 ]);
 
 export function posErrorCode(error: unknown): string | null {

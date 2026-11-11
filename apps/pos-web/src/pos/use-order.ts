@@ -174,12 +174,23 @@ export function useOrder(orderId: string | null) {
           void orderQuery.refetch();
         }
 
+        /*
+         * P1 §1: a payment that couldn't send the
+         * unsent items (no stock) took nothing and
+         * the order stays open; a close with unsent
+         * items was refused — show it as it is.
+         */
+        if (errorCode(error) === "INSUFFICIENT_STOCK" || errorCode(error) === "POS_UNSENT_LINES") {
+          void orderQuery.refetch();
+          void paymentsQuery.refetch();
+        }
+
         return null;
       } finally {
         setBusy(null);
       }
     },
-    [apply, approve, orderQuery],
+    [apply, approve, orderQuery, paymentsQuery],
   );
 
   return {

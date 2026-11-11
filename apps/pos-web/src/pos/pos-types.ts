@@ -115,7 +115,14 @@ export interface OrderTotals {
   grand_total: string;
   rounded_amount?: string;
   rounding_adjustment?: string;
-  lines: { line_no: number; net_amount: string; sales_tax_amount: string; line_total: string }[];
+
+  /*
+   * X5 §2: special tax (excise) — part of the
+   * taxable amount, shown on its own row.
+   */
+  special_tax?: string | null;
+  taxable_amount?: string | null;
+  lines: { line_no: number; net_amount: string; sales_tax_amount: string; special_tax_amount?: string | null; taxable_amount?: string | null; line_total: string }[];
 }
 
 export interface AllergyWarning {
@@ -230,7 +237,20 @@ export interface PaymentResult extends PaymentsReply {
 }
 
 export interface SnapshotLine extends OrderLine {
-  tax?: { line_no: number; net_amount: string; sales_tax_amount: string; service_charge_amount?: string; line_total: string };
+  tax?: { line_no: number; net_amount: string; sales_tax_amount: string; service_charge_amount?: string; special_tax_amount?: string | null; taxable_amount?: string | null; line_total: string };
+}
+
+/*
+ * O1 §4: who issues the invoice (the
+ * franchise's legal entity, or the
+ * restaurant). Printed in the receipt header.
+ */
+export interface InvoiceSeller {
+  legal_name: string | null;
+  tax_number: string | null;
+  commercial_register: string | null;
+  contract_type?: string | null;
+  source?: "branch_tax_identity" | "restaurant_profile" | "missing" | null;
 }
 
 export interface Invoice {
@@ -244,9 +264,15 @@ export interface Invoice {
   discount_total: string;
   service_charge: string;
   sales_tax: string;
+
+  /*
+   * X5 §2: special tax on the invoice.
+   */
+  special_tax?: string | null;
   tip_total: string;
   grand_total: string;
   status: "issued" | "refunded";
+  seller?: InvoiceSeller | null;
   snapshot: {
     order: { id: string; daily_no: number; order_type: OrderType; table_id: string | null; customer_id: string | null };
     lines: SnapshotLine[];
@@ -270,6 +296,11 @@ export interface Refund {
   amount: string;
   reason_code: string;
   created_at: string;
+
+  /*
+   * X5 §2.
+   */
+  special_tax_amount?: string | null;
 }
 
 export interface TrailEvent {

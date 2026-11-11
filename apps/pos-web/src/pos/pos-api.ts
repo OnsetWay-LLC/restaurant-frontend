@@ -446,7 +446,7 @@ export interface NewReturn {
 }
 
 export const returnOrder = (orderId: string, body: NewReturn, key: string, approval?: Approval) =>
-  send<Refund & { return_effects?: unknown; refund_method?: string }>("post", `/pos/orders/${orderId}/returns`, { ...body, client_generated_id: key, ...(approval ? { approver_pin: approval.approver_pin } : {}) }, { key });
+  send<Refund & { return_effects?: unknown; refund_method?: string; refund_to?: string; split_refunds?: unknown; tender_restore?: unknown }>("post", `/pos/orders/${orderId}/returns`, { ...body, client_generated_id: key, ...(approval ? { approver_pin: approval.approver_pin } : {}) }, { key });
 
 /*
  * N4 RTG §2.2: the order's rating link (made

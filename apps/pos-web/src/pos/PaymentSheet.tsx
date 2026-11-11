@@ -79,6 +79,10 @@ import type {
 } from "./pos-types";
 
 import {
+  showPayStockError,
+} from "./pos-errors";
+
+import {
   SheetFrame,
 } from "./SheetFrame";
 
@@ -197,6 +201,8 @@ export function PaymentSheet({ order, ctl, method: initial, shareId, shareAmount
           else void print(result.order.id);
         }
       },
+      // P1 §1: not enough stock for the unsent items — nothing was paid
+      onError: showPayStockError,
     });
 
     setKey(createIdempotencyKey());
