@@ -888,13 +888,15 @@
       "checkStatus": "Check status",
       "resubmit": "Rebuild and send",
       "cancel": "Cancel document",
-      "reportOriginal": "Report the original invoice"
+      "reportOriginal": "Report the original invoice",
+      "archive": "Archive now"
     },
     "done": {
       "retry": "Sent again.",
       "resubmit": "Rebuilt and sent.",
       "cancel": "Document cancelled.",
-      "report-original": "The original invoice was queued; this credit note waits for it."
+      "report-original": "The original invoice was queued; this credit note waits for it.",
+      "archive": "E-invoice archived."
     },
     "cancel": {
       "title": "Cancel this document",
@@ -959,6 +961,9 @@
       "EG_RECEIVER": "The buyer's details are missing or wrong.",
       "EG_BUYER_REQUIRED": "Totals of 150,000 EGP or more need the buyer's ID and name.",
       "other": "A data check failed."
+    },
+    "rejection": {
+      "title": "Why it was rejected"
     }
   },
   "einSettings": {
@@ -1090,5 +1095,26 @@
         "otp": "Enter the 6-digit code."
       }
     }
+  },
+  "saleEin": {
+    "title": "E-invoice",
+    "off": "E-invoicing isn't on for this sale.",
+    "qr": "E-invoice QR",
+    "statuses": {
+      "draft": "Draft",
+      "pending": "Waiting to send",
+      "submitted": "Sent, awaiting reply",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "queued": "In the queue",
+      "none": "Not sent yet"
+    },
+    "placeholderHint": "This QR is temporary and isn't a valid tax QR until the tax authority accepts the invoice.",
+    "attention": "The tax authority didn't accept this invoice. Open the e-invoice to fix it.",
+    "submit": "Submit for e-invoicing",
+    "submitted": "Sent for e-invoicing.",
+    "open": "Open the e-invoice"
   }
 }

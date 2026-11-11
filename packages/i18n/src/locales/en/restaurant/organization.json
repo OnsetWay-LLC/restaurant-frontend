@@ -691,6 +691,21 @@
       "maxDimensionsHint": "How many analysis dimensions the restaurant may have.",
       "days": "days",
       "hours": "hours"
+    },
+    "dimensionTags": {
+      "title": "Dimension tags",
+      "description": "Tick the dimension values a branch or a cost center carries, for analysis reports.",
+      "record": "Record",
+      "entityType": "Tag a",
+      "entities": {
+        "branch": "Branch",
+        "cost_center": "Cost center"
+      },
+      "chooseCenter": "Choose a cost center",
+      "pickFirst": "Choose a record to see its dimension values.",
+      "noDimensions": "No dimensions yet. Add them on the Dimensions page.",
+      "noValues": "This dimension has no values yet.",
+      "saved": "Dimension tags saved."
     }
   }
 }

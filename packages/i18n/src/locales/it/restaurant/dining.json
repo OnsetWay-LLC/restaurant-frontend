@@ -338,6 +338,32 @@
       "ring": "Inserisci secondi interi da 5 a 600.",
       "escalate": "Inserisci secondi interi da 10 a 3600.",
       "maxRings": "Inserisci un numero intero da 1 a 1000."
+    },
+    "history": {
+      "title": "Storico chiamate",
+      "hint": "Tutte le chiamate dei tavoli nel periodo: cosa è stato chiesto, chi ha risposto e quanto in fretta.",
+      "from": "Dal",
+      "to": "Al",
+      "rangeOrder": "La data di inizio deve essere uguale o precedente alla data di fine.",
+      "rangeRequired": "Scegli entrambe le date.",
+      "empty": "Nessuna chiamata in questo periodo",
+      "table": "Tavolo {{table}}",
+      "noTable": "Tavolo sconosciuto",
+      "escalated": "Escalata",
+      "callWaiter": "Chiama il cameriere",
+      "statuses": {
+        "pending": "In attesa",
+        "acknowledged": "In arrivo",
+        "resolved": "Fatto",
+        "cancelled": "Annullata",
+        "other": "Altro"
+      },
+      "answeredBy": "Risposta da {{name}}",
+      "responded": "Risposta in {{time}}",
+      "previous": "Precedente",
+      "next": "Successivo",
+      "pageOf": "Pagina {{page}} di {{total}}",
+      "page": "Pagina {{page}}"
     }
   },
   "reservations": {
@@ -519,5 +545,50 @@
   "branding": {
     "hint": "L’aspetto (modello, logo, colori, caratteri) deriva dall’identità del menu.",
     "edit": "Modifica l’identità del menu"
+  },
+  "seo": {
+    "title": "Motori di ricerca (SEO)",
+    "description": "Come appaiono nei risultati di ricerca la pagina della filiale, le categorie e gli articoli del negozio online, in arabo e inglese.",
+    "what": "Per",
+    "types": {
+      "branch": "Questa filiale",
+      "category": "Categoria",
+      "item": "Articolo"
+    },
+    "pickCategory": "Scegli una categoria",
+    "pickItem": "Scegli un articolo",
+    "noItems": "Nessun articolo corrispondente",
+    "searching": "Ricerca in corso…",
+    "language": "Lingua",
+    "locales": {
+      "ar": "Arabo",
+      "en": "Inglese"
+    },
+    "offline": "Questa filiale non accetta ancora ordini online",
+    "offlineHint": "I dati di ricerca salvati non possono essere mostrati finché gli ordini online non sono attivi. Puoi comunque salvarne di nuovi.",
+    "titleField": "Titolo della pagina",
+    "descriptionField": "Descrizione",
+    "counter": "{{length}} di {{max}} caratteri",
+    "slug": "Nome del link",
+    "slugHint": "Lettere minuscole, cifre e trattini, ad es. mixed-grill.",
+    "makeSlug": "Crea dal nome",
+    "keywords": "Parole chiave",
+    "keywordsHint": "Separale con virgole.",
+    "noindex": "Nascondi ai motori di ricerca",
+    "noindexHint": "Ai motori di ricerca viene chiesto di non elencare questa pagina.",
+    "preview": "Anteprima del risultato di ricerca",
+    "remove": "Rimuovi",
+    "removeTitle": "Rimuovere questi dati di ricerca?",
+    "removeHint": "I dati di ricerca in {{language}} tornano ai valori predefiniti.",
+    "removed": "Dati di ricerca rimossi.",
+    "saved": "Dati di ricerca salvati.",
+    "errors": {
+      "title": "Il titolo deve avere al massimo 70 caratteri.",
+      "description": "La descrizione deve avere al massimo 170 caratteri.",
+      "slug": "Usa solo lettere minuscole, cifre e trattini singoli.",
+      "keywordsMany": "Usa al massimo 20 parole chiave.",
+      "keywordLong": "Ogni parola chiave deve avere al massimo 50 caratteri.",
+      "empty": "Compila almeno un campo."
+    }
   }
 }

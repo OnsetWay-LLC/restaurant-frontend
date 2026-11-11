@@ -888,13 +888,15 @@
       "checkStatus": "Verificar estado",
       "resubmit": "Reconstruir y enviar",
       "cancel": "Cancelar documento",
-      "reportOriginal": "Informar la factura original"
+      "reportOriginal": "Informar la factura original",
+      "archive": "Archivar ahora"
     },
     "done": {
       "retry": "Enviado de nuevo.",
       "resubmit": "Reconstruido y enviado.",
       "cancel": "Documento cancelado.",
-      "report-original": "La factura original se puso en cola; esta nota de crédito la espera."
+      "report-original": "La factura original se puso en cola; esta nota de crédito la espera.",
+      "archive": "Factura electrónica archivada."
     },
     "cancel": {
       "title": "Cancelar este documento",
@@ -959,6 +961,9 @@
       "EG_RECEIVER": "Faltan los datos del comprador o son incorrectos.",
       "EG_BUYER_REQUIRED": "Los totales de 150 000 EGP o más requieren la identificación y el nombre del comprador.",
       "other": "Falló una verificación de datos."
+    },
+    "rejection": {
+      "title": "Por qué fue rechazada"
     }
   },
   "einSettings": {
@@ -1090,5 +1095,26 @@
         "otp": "Ingrese el código de 6 dígitos."
       }
     }
+  },
+  "saleEin": {
+    "title": "Factura electrónica",
+    "off": "La facturación electrónica no está activa para esta venta.",
+    "qr": "QR de factura electrónica",
+    "statuses": {
+      "draft": "Borrador",
+      "pending": "Esperando envío",
+      "submitted": "Enviada, esperando respuesta",
+      "accepted": "Aceptada",
+      "rejected": "Rechazada",
+      "failed": "Fallida",
+      "cancelled": "Cancelada",
+      "queued": "En cola",
+      "none": "Aún no enviada"
+    },
+    "placeholderHint": "Este QR es temporal y no es un QR fiscal válido hasta que la autoridad tributaria acepte la factura.",
+    "attention": "La autoridad tributaria no aceptó esta factura. Abra la factura electrónica para corregirla.",
+    "submit": "Enviar a facturación electrónica",
+    "submitted": "Enviada a facturación electrónica.",
+    "open": "Abrir la factura electrónica"
   }
 }

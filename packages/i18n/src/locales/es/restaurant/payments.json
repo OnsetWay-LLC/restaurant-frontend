@@ -702,5 +702,75 @@
     "requireScale": "Báscula obligatoria",
     "requireScaleHint": "La cantidad debe venir de la báscula; no se permite escribirla.",
     "requireScaleShort": "Báscula obligatoria"
+  },
+  "connectorCall": {
+    "tab": "Probar una llamada",
+    "title": "Probar una llamada",
+    "description": "Envíe una solicitud real por uno de los endpoints de este conector y vea la respuesta. Las credenciales nunca se muestran.",
+    "disabledTitle": "El conector está desactivado",
+    "disabledHint": "Active el conector para enviar llamadas. Use la prueba del endpoint para un ensayo.",
+    "noEndpoints": "Añada primero un endpoint activo.",
+    "endpoint": "Endpoint",
+    "chooseEndpoint": "Elija un endpoint",
+    "endpointRequired": "Elija un endpoint.",
+    "input": "Entrada (JSON)",
+    "inputHint": "Un objeto JSON. Sus valores rellenan los marcadores {{placeholder}} del endpoint.",
+    "fillTemplate": "Rellenar desde el endpoint",
+    "send": "Enviar llamada",
+    "sending": "Enviando…",
+    "realWarning": "Esto envía una solicitud real al servicio externo y queda registrado en el registro de llamadas.",
+    "outcomes": {
+      "ok": "Correcta",
+      "rejected": "Rechazada por el servicio",
+      "failed": "Fallida"
+    }
+  },
+  "weigh": {
+    "nowTitle": "Pesar ahora",
+    "nowHint": "Lee el peso actual de la balanza. No se consume nada.",
+    "now": "Pesar ahora",
+    "nowEmpty": "Ponga el artículo en la balanza y pulse Pesar ahora.",
+    "reading": "Leyendo…",
+    "age": "Antigüedad de la lectura",
+    "ageValue": "{{value}} s",
+    "scale": "Balanza",
+    "chooseScale": "Elija una balanza",
+    "read": "Leer de la balanza",
+    "readFrom": "Leer de {{name}}",
+    "filled": "Rellenado con {{weight}}",
+    "noScales": "No hay balanzas en esta sucursal.",
+    "notWeightUnit": "Esta unidad no es de peso, así que no se puede leer de una balanza.",
+    "offlineTitle": "{{name}} está sin conexión",
+    "offlineHint": "No se ha recibido nada de la balanza en el último minuto. Revise su cable y el programa puente, o escriba la cantidad a mano.",
+    "problems": {
+      "noReading": {
+        "title": "Aún no hay lectura",
+        "hint": "La balanza no ha enviado un peso. Compruebe que esté encendida y conectada."
+      },
+      "stale": {
+        "title": "La lectura es antigua",
+        "hint": "El último peso es demasiado antiguo. Revise la conexión de la balanza e inténtelo de nuevo."
+      },
+      "unstable": {
+        "title": "El peso aún se mueve",
+        "hint": "Espere a que la balanza se estabilice e inténtelo de nuevo."
+      },
+      "used": {
+        "title": "Esta lectura ya se usó",
+        "hint": "Ponga el siguiente artículo en la balanza e inténtelo de nuevo."
+      },
+      "overload": {
+        "title": "Sobrecarga",
+        "hint": "El peso supera lo que admite la balanza."
+      },
+      "empty": {
+        "title": "La balanza está vacía",
+        "hint": "Ponga el artículo en la balanza e inténtelo de nuevo."
+      },
+      "offline": {
+        "title": "La balanza está inactiva",
+        "hint": "Active la balanza en sus ajustes o elija otra."
+      }
+    }
   }
 }

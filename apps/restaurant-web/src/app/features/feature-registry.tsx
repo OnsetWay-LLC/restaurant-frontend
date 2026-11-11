@@ -839,6 +839,22 @@ import {
 } from "./menu/modifiers/ModifierGroupsPage";
 
 import {
+  CombosListPage,
+} from "./menu/combos/CombosListPage";
+
+import {
+  NewComboPage,
+} from "./menu/combos/NewComboPage";
+
+import {
+  ComboDetailPage,
+} from "./menu/combos/ComboDetailPage";
+
+import {
+  COMBO,
+} from "./menu/combos/combos";
+
+import {
   PUR,
 } from "./purchasing/purchasing-permissions";
 
@@ -2029,6 +2045,38 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     icon: ListPlus,
     permission: MNU.view,
     element: <ModifierGroupsPage />,
+  },
+  {
+    key: "menu-combos",
+    section: "menu",
+    path: "menu/combos",
+    labelKey: "navigation.menuCombos",
+    descriptionKey: "features.menuCombos",
+    icon: Layers,
+    permission: MNU.view,
+    element: <CombosListPage />,
+  },
+  {
+    key: "menu-combo-new",
+    section: "menu",
+    path: "menu/combos/new",
+    labelKey: "navigation.menuComboNew",
+    icon: Layers,
+    permission: COMBO.create,
+    hidden: true,
+    parentKey: "menu-combos",
+    element: <NewComboPage />,
+  },
+  {
+    key: "menu-combo",
+    section: "menu",
+    path: "menu/combos/:id",
+    labelKey: "navigation.menuCombo",
+    icon: Layers,
+    permission: MNU.view,
+    hidden: true,
+    parentKey: "menu-combos",
+    element: <ComboDetailPage />,
   },
 
   /*

@@ -692,6 +692,21 @@
       "maxDimensionsHint": "Cuántas dimensiones de análisis puede tener el restaurante.",
       "days": "días",
       "hours": "horas"
+    },
+    "dimensionTags": {
+      "title": "Etiquetas de dimensión",
+      "description": "Marque los valores de dimensión de una sucursal o centro de costos, para los informes de análisis.",
+      "record": "Registro",
+      "entityType": "Etiquetar",
+      "entities": {
+        "branch": "Sucursal",
+        "cost_center": "Centro de costos"
+      },
+      "chooseCenter": "Elija un centro de costos",
+      "pickFirst": "Elija un registro para ver sus valores de dimensión.",
+      "noDimensions": "Aún no hay dimensiones. Agréguelas en la página Dimensiones.",
+      "noValues": "Esta dimensión aún no tiene valores.",
+      "saved": "Etiquetas de dimensión guardadas."
     }
   }
 }

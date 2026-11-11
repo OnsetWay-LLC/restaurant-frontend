@@ -888,13 +888,15 @@
       "checkStatus": "Verifica stato",
       "resubmit": "Ricostruisci e invia",
       "cancel": "Annulla documento",
-      "reportOriginal": "Segnala la fattura originale"
+      "reportOriginal": "Segnala la fattura originale",
+      "archive": "Archivia ora"
     },
     "done": {
       "retry": "Inviato di nuovo.",
       "resubmit": "Ricostruito e inviato.",
       "cancel": "Documento annullato.",
-      "report-original": "La fattura originale è stata messa in coda; questa nota di credito la attende."
+      "report-original": "La fattura originale è stata messa in coda; questa nota di credito la attende.",
+      "archive": "Fattura elettronica archiviata."
     },
     "cancel": {
       "title": "Annulla questo documento",
@@ -959,6 +961,9 @@
       "EG_RECEIVER": "I dati dell'acquirente mancano o sono errati.",
       "EG_BUYER_REQUIRED": "I totali di 150.000 EGP o più richiedono l'identificativo e il nome dell'acquirente.",
       "other": "Un controllo dei dati non è riuscito."
+    },
+    "rejection": {
+      "title": "Perché è stata rifiutata"
     }
   },
   "einSettings": {
@@ -1090,5 +1095,26 @@
         "otp": "Inserisci il codice di 6 cifre."
       }
     }
+  },
+  "saleEin": {
+    "title": "Fattura elettronica",
+    "off": "La fatturazione elettronica non è attiva per questa vendita.",
+    "qr": "QR fattura elettronica",
+    "statuses": {
+      "draft": "Bozza",
+      "pending": "In attesa di invio",
+      "submitted": "Inviata, in attesa di risposta",
+      "accepted": "Accettata",
+      "rejected": "Rifiutata",
+      "failed": "Non riuscita",
+      "cancelled": "Annullata",
+      "queued": "In coda",
+      "none": "Non ancora inviata"
+    },
+    "placeholderHint": "Questo QR è temporaneo e non è un QR fiscale valido finché l'autorità fiscale non accetta la fattura.",
+    "attention": "L'autorità fiscale non ha accettato questa fattura. Apri la fattura elettronica per correggerla.",
+    "submit": "Invia alla fatturazione elettronica",
+    "submitted": "Inviata alla fatturazione elettronica.",
+    "open": "Apri la fattura elettronica"
   }
 }

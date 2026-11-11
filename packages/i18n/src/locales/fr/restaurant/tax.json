@@ -888,13 +888,15 @@
       "checkStatus": "Vérifier le statut",
       "resubmit": "Reconstruire et envoyer",
       "cancel": "Annuler le document",
-      "reportOriginal": "Déclarer la facture d'origine"
+      "reportOriginal": "Déclarer la facture d'origine",
+      "archive": "Archiver maintenant"
     },
     "done": {
       "retry": "Renvoyé.",
       "resubmit": "Reconstruit et envoyé.",
       "cancel": "Document annulé.",
-      "report-original": "La facture d'origine a été mise en file ; cet avoir l'attend."
+      "report-original": "La facture d'origine a été mise en file ; cet avoir l'attend.",
+      "archive": "Facture électronique archivée."
     },
     "cancel": {
       "title": "Annuler ce document",
@@ -959,6 +961,9 @@
       "EG_RECEIVER": "Les informations de l'acheteur sont manquantes ou incorrectes.",
       "EG_BUYER_REQUIRED": "Les totaux de 150 000 EGP ou plus exigent l'identifiant et le nom de l'acheteur.",
       "other": "Un contrôle de données a échoué."
+    },
+    "rejection": {
+      "title": "Pourquoi elle a été rejetée"
     }
   },
   "einSettings": {
@@ -1090,5 +1095,26 @@
         "otp": "Saisissez le code à 6 chiffres."
       }
     }
+  },
+  "saleEin": {
+    "title": "Facture électronique",
+    "off": "La facturation électronique n'est pas activée pour cette vente.",
+    "qr": "QR de facture électronique",
+    "statuses": {
+      "draft": "Brouillon",
+      "pending": "En attente d'envoi",
+      "submitted": "Envoyée, en attente de réponse",
+      "accepted": "Acceptée",
+      "rejected": "Rejetée",
+      "failed": "Échec",
+      "cancelled": "Annulé",
+      "queued": "En file d'attente",
+      "none": "Pas encore envoyée"
+    },
+    "placeholderHint": "Ce QR est provisoire et n'est pas un QR fiscal valide tant que l'administration fiscale n'a pas accepté la facture.",
+    "attention": "L'administration fiscale n'a pas accepté cette facture. Ouvrez la facture électronique pour la corriger.",
+    "submit": "Envoyer en facturation électronique",
+    "submitted": "Envoyée en facturation électronique.",
+    "open": "Ouvrir la facture électronique"
   }
 }

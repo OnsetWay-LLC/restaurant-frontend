@@ -334,6 +334,32 @@
       "ring": "请输入 5 到 600 之间的整数秒数。",
       "escalate": "请输入 10 到 3600 之间的整数秒数。",
       "maxRings": "请输入 1 到 1000 之间的整数。"
+    },
+    "history": {
+      "title": "呼叫记录",
+      "hint": "该时段内所有桌台呼叫:需求内容、谁响应以及响应速度。",
+      "from": "从",
+      "to": "至",
+      "rangeOrder": "开始日期不能晚于结束日期。",
+      "rangeRequired": "请选择两个日期。",
+      "empty": "该时段内没有呼叫",
+      "table": "桌台 {{table}}",
+      "noTable": "桌台未知",
+      "escalated": "已升级",
+      "callWaiter": "呼叫服务员",
+      "statuses": {
+        "pending": "等待中",
+        "acknowledged": "正在前往",
+        "resolved": "已完成",
+        "cancelled": "已取消",
+        "other": "其他"
+      },
+      "answeredBy": "由 {{name}} 响应",
+      "responded": "{{time}} 内响应",
+      "previous": "上一页",
+      "next": "下一页",
+      "pageOf": "第 {{page}} 页,共 {{total}} 页",
+      "page": "第 {{page}} 页"
     }
   },
   "reservations": {
@@ -513,5 +539,50 @@
   "branding": {
     "hint": "外观（模板、标志、颜色、字体）来自菜单形象设置。",
     "edit": "编辑菜单形象"
+  },
+  "seo": {
+    "title": "搜索引擎(SEO)",
+    "description": "网店的分店页面、分类和商品在搜索结果中的显示方式(阿拉伯语和英语)。",
+    "what": "对象",
+    "types": {
+      "branch": "本分店",
+      "category": "分类",
+      "item": "商品"
+    },
+    "pickCategory": "选择分类",
+    "pickItem": "选择商品",
+    "noItems": "没有匹配的商品",
+    "searching": "搜索中…",
+    "language": "语言",
+    "locales": {
+      "ar": "阿拉伯语",
+      "en": "英语"
+    },
+    "offline": "本分店暂不接受在线订单",
+    "offlineHint": "开启在线点单后才能显示已保存的搜索信息。您仍可保存新的信息。",
+    "titleField": "页面标题",
+    "descriptionField": "描述",
+    "counter": "{{length}} / {{max}} 个字符",
+    "slug": "链接名称",
+    "slugHint": "小写字母、数字和连字符,例如 mixed-grill。",
+    "makeSlug": "根据名称生成",
+    "keywords": "关键词",
+    "keywordsHint": "用逗号分隔。",
+    "noindex": "对搜索引擎隐藏",
+    "noindexHint": "要求搜索引擎不收录此页面。",
+    "preview": "搜索结果预览",
+    "remove": "移除",
+    "removeTitle": "移除这些搜索信息?",
+    "removeHint": "{{language}} 的搜索信息将恢复为默认值。",
+    "removed": "搜索信息已移除。",
+    "saved": "搜索信息已保存。",
+    "errors": {
+      "title": "标题不能超过 70 个字符。",
+      "description": "描述不能超过 170 个字符。",
+      "slug": "仅可使用小写字母、数字和单个连字符。",
+      "keywordsMany": "关键词不能超过 20 个。",
+      "keywordLong": "每个关键词不能超过 50 个字符。",
+      "empty": "请至少填写一项。"
+    }
   }
 }

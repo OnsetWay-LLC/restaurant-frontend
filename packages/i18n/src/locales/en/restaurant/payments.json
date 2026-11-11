@@ -702,5 +702,75 @@
     "requireScale": "Scale required",
     "requireScaleHint": "The quantity must come from the scale; typing it is refused.",
     "requireScaleShort": "Scale required"
+  },
+  "connectorCall": {
+    "tab": "Try a call",
+    "title": "Try a call",
+    "description": "Send a real request through one of this connector's endpoints and see the reply. Credentials are never shown.",
+    "disabledTitle": "The connector is off",
+    "disabledHint": "Turn the connector on to send calls. Use the endpoint test for a dry run.",
+    "noEndpoints": "Add an active endpoint first.",
+    "endpoint": "Endpoint",
+    "chooseEndpoint": "Choose an endpoint",
+    "endpointRequired": "Choose an endpoint.",
+    "input": "Input (JSON)",
+    "inputHint": "A JSON object. Its values fill the endpoint’s {{placeholder}} placeholders.",
+    "fillTemplate": "Fill from endpoint",
+    "send": "Send call",
+    "sending": "Sending…",
+    "realWarning": "This sends a real request to the outside service and is recorded in the call log.",
+    "outcomes": {
+      "ok": "Succeeded",
+      "rejected": "Refused by the service",
+      "failed": "Failed"
+    }
+  },
+  "weigh": {
+    "nowTitle": "Weigh now",
+    "nowHint": "Reads the current weight from the scale. Nothing is used up.",
+    "now": "Weigh now",
+    "nowEmpty": "Place the item on the scale, then press Weigh now.",
+    "reading": "Reading…",
+    "age": "Reading age",
+    "ageValue": "{{value}} s",
+    "scale": "Scale",
+    "chooseScale": "Choose a scale",
+    "read": "Read from scale",
+    "readFrom": "Read from {{name}}",
+    "filled": "Filled with {{weight}}",
+    "noScales": "No scales in this branch.",
+    "notWeightUnit": "This unit isn't a weight, so it can't be read from a scale.",
+    "offlineTitle": "{{name}} is offline",
+    "offlineHint": "The scale hasn't been heard from in the last minute. Check its cable and bridge program, or enter the quantity by hand.",
+    "problems": {
+      "noReading": {
+        "title": "No reading yet",
+        "hint": "The scale hasn't sent a weight. Check that it is on and connected."
+      },
+      "stale": {
+        "title": "The reading is old",
+        "hint": "The last weight is too old. Check the scale's connection, then try again."
+      },
+      "unstable": {
+        "title": "The weight is still moving",
+        "hint": "Wait until the scale settles, then try again."
+      },
+      "used": {
+        "title": "This reading was already used",
+        "hint": "Place the next item on the scale, then try again."
+      },
+      "overload": {
+        "title": "Over capacity",
+        "hint": "The weight is more than the scale can take."
+      },
+      "empty": {
+        "title": "The scale is empty",
+        "hint": "Place the item on the scale, then try again."
+      },
+      "offline": {
+        "title": "The scale is inactive",
+        "hint": "Turn the scale on in its settings, or choose another scale."
+      }
+    }
   }
 }

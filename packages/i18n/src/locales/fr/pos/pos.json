@@ -869,7 +869,8 @@
       "last4": "Saisissez 4 chiffres.",
       "cardNumber": "Les numéros de carte comportent 12 à 40 chiffres.",
       "aboveCard": "La carte peut payer jusqu'à {{amount}}."
-    }
+    },
+    "scanHint": "Scannez la carte ou saisissez son numéro."
   },
   "giftDesk": {
     "title": "Cartes cadeaux",
@@ -1076,5 +1077,61 @@
     "testPaper": "Papier : {{paper}}",
     "testCopies_one": "{{count}} copie",
     "testCopies_other": "{{count}} copies"
+  },
+  "combos": {
+    "tab": "Formules",
+    "empty": "Aucune formule ici",
+    "badge": "Formule",
+    "slotCount_one": "{{count}} choix",
+    "slotCount_other": "{{count}} choix",
+    "notSoldYet": "Les formules ne peuvent pas encore être ajoutées à une commande",
+    "notSoldYetHint": "Vous pouvez composer une formule ici pour voir son prix. Pour la vendre maintenant, ajoutez ses articles un par un.",
+    "notSoldYetShort": "Pas encore disponible",
+    "unavailable": {
+      "outside_schedule": "Pas maintenant",
+      "price_missing": "Sans prix",
+      "slot_unavailable": "Article manquant",
+      "component_unavailable": "Article manquant"
+    }
+  },
+  "rewards": {
+    "action": "Récompenses",
+    "title": "Récompenses de fidélité",
+    "hint": "Récompenses que ce client peut obtenir ici avec ses points.",
+    "kinds": {
+      "menu_item": "{{name}} offert",
+      "discount_percent": "{{value}} % de remise sur l'addition",
+      "discount_amount": "{{amount}} de remise sur l'addition"
+    },
+    "reason": "Récompense de fidélité : {{name}}",
+    "redeem": "Échanger contre {{points}} points",
+    "applied": "{{name}} a été ajouté à la commande.",
+    "redeemed": "Points dépensés pour {{name}}",
+    "notOnOrder": "La récompense n'est pas encore sur la commande",
+    "notOnOrderHint": "Les points sont déjà dépensés. Réessayez pour l'ajouter ; les points ne seront pas débités deux fois.",
+    "manualApply": "Les points sont dépensés. Ajoutez cette récompense à la commande manuellement.",
+    "applyAgain": "Ajouter la récompense à la commande",
+    "notMember": "Ce client n'est pas dans le programme de fidélité.",
+    "none": "Aucune récompense disponible",
+    "noneHint": "Le client n'a pas assez de points pour une récompense dans cette succursale."
+  },
+  "discountRoom": {
+    "checking": "Vérification de la marge de remise…",
+    "left": "Marge de remise restante",
+    "ofCap": "Sur {{cap}}",
+    "ofCapUsed": "Sur {{cap}} · {{used}} utilisé",
+    "noCap": "Aucune limite de remise totale sur cette commande.",
+    "blocked": "Une remise manuelle n'est pas autorisée sur cette commande",
+    "blockedHint": "Une promotion s'applique déjà et les remises manuelles ne peuvent pas s'y ajouter.",
+    "over": "C'est plus que les {{amount}} restants",
+    "overHint": "Réduisez la remise pour respecter la limite de remise totale de la commande.",
+    "approval": "Une promotion s'applique : un responsable approuve cette remise."
+  },
+  "quality": {
+    "onHold": "{{name}} est en blocage qualité et ne peut pas être vendu pour le moment."
+  },
+  "einvoice": {
+    "label": "Facture électronique",
+    "pending": "Facture électronique en attente — QR fiscal non valide"
   }
 }

@@ -338,6 +338,32 @@
       "ring": "Geben Sie ganze Sekunden von 5 bis 600 ein.",
       "escalate": "Geben Sie ganze Sekunden von 10 bis 3600 ein.",
       "maxRings": "Geben Sie eine ganze Zahl von 1 bis 1000 ein."
+    },
+    "history": {
+      "title": "Anrufverlauf",
+      "hint": "Alle Tischrufe im Zeitraum: was gewünscht wurde, wer geantwortet hat und wie schnell.",
+      "from": "Von",
+      "to": "Bis",
+      "rangeOrder": "Das Startdatum muss vor oder am Enddatum liegen.",
+      "rangeRequired": "Wählen Sie beide Daten.",
+      "empty": "Keine Anrufe in diesem Zeitraum",
+      "table": "Tisch {{table}}",
+      "noTable": "Tisch unbekannt",
+      "escalated": "Eskaliert",
+      "callWaiter": "Kellner rufen",
+      "statuses": {
+        "pending": "Wartet",
+        "acknowledged": "Unterwegs",
+        "resolved": "Erledigt",
+        "cancelled": "Storniert",
+        "other": "Sonstiges"
+      },
+      "answeredBy": "Beantwortet von {{name}}",
+      "responded": "Beantwortet in {{time}}",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "pageOf": "Seite {{page}} von {{total}}",
+      "page": "Seite {{page}}"
     }
   },
   "reservations": {
@@ -519,5 +545,50 @@
   "branding": {
     "hint": "Das Aussehen (Vorlage, Logo, Farben, Schriften) kommt aus dem Menü-Branding.",
     "edit": "Menü-Branding bearbeiten"
+  },
+  "seo": {
+    "title": "Suchmaschinen (SEO)",
+    "description": "Wie die Filialseite, Kategorien und Artikel des Online-Shops in den Suchergebnissen erscheinen, auf Arabisch und Englisch.",
+    "what": "Für",
+    "types": {
+      "branch": "Diese Filiale",
+      "category": "Kategorie",
+      "item": "Artikel"
+    },
+    "pickCategory": "Kategorie wählen",
+    "pickItem": "Artikel wählen",
+    "noItems": "Keine passenden Artikel",
+    "searching": "Suche läuft…",
+    "language": "Sprache",
+    "locales": {
+      "ar": "Arabisch",
+      "en": "Englisch"
+    },
+    "offline": "Diese Filiale nimmt noch keine Online-Bestellungen an",
+    "offlineHint": "Gespeicherte Suchangaben können erst angezeigt werden, wenn Online-Bestellungen aktiv sind. Neue können Sie trotzdem speichern.",
+    "titleField": "Seitentitel",
+    "descriptionField": "Beschreibung",
+    "counter": "{{length}} von {{max}} Zeichen",
+    "slug": "Linkname",
+    "slugHint": "Kleinbuchstaben, Ziffern und Bindestriche, z. B. mixed-grill.",
+    "makeSlug": "Aus dem Namen erzeugen",
+    "keywords": "Schlüsselwörter",
+    "keywordsHint": "Mit Kommas trennen.",
+    "noindex": "Vor Suchmaschinen verbergen",
+    "noindexHint": "Suchmaschinen werden gebeten, diese Seite nicht aufzulisten.",
+    "preview": "Vorschau des Suchergebnisses",
+    "remove": "Entfernen",
+    "removeTitle": "Diese Suchangaben entfernen?",
+    "removeHint": "Die Suchangaben in {{language}} werden auf die Standardwerte zurückgesetzt.",
+    "removed": "Suchangaben entfernt.",
+    "saved": "Suchangaben gespeichert.",
+    "errors": {
+      "title": "Der Titel darf höchstens 70 Zeichen lang sein.",
+      "description": "Die Beschreibung darf höchstens 170 Zeichen lang sein.",
+      "slug": "Nur Kleinbuchstaben, Ziffern und einzelne Bindestriche verwenden.",
+      "keywordsMany": "Höchstens 20 Schlüsselwörter verwenden.",
+      "keywordLong": "Jedes Schlüsselwort darf höchstens 50 Zeichen lang sein.",
+      "empty": "Füllen Sie mindestens ein Feld aus."
+    }
   }
 }

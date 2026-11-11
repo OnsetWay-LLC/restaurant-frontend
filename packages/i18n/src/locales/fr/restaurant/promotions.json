@@ -95,7 +95,8 @@
     "customer_segment": "Groupe de clients",
     "customer_first_order": "Première commande du client",
     "payment_method": "Mode de paiement",
-    "coupon_code": "Code coupon"
+    "coupon_code": "Code coupon",
+    "loyalty_tier": "Niveau de fidélité"
   },
   "benefitTypes": {
     "percentage_discount": "Remise en pourcentage",
@@ -114,7 +115,8 @@
     "is_first_order": "Première commande uniquement",
     "has_birthday_within_days": "Anniversaire dans les (jours)",
     "lifetime_spend_gte": "A dépensé au moins",
-    "specific_customer": "Clients choisis"
+    "specific_customer": "Clients choisis",
+    "loyalty_tier": "Dans les niveaux de fidélité"
   },
   "limitTypes": {
     "max_total_redemptions": "Utilisations totales",
@@ -897,5 +899,12 @@
     "rejectHint": "Dites à la succursale pourquoi (facultatif).",
     "approved": "Demande approuvée.",
     "rejected": "Demande refusée."
+  },
+  "loyaltyTiers": {
+    "loading": "Chargement des niveaux de fidélité…",
+    "failed": "Impossible de charger les niveaux de fidélité.",
+    "none": "Il n'y a pas encore de niveaux de fidélité.",
+    "unknown_one": "{{count}} niveau choisi n'est plus dans la liste.",
+    "unknown_other": "{{count}} niveaux choisis ne sont plus dans la liste."
   }
 }

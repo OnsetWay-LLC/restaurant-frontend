@@ -702,5 +702,75 @@
     "requireScale": "Balança obrigatória",
     "requireScaleHint": "A quantidade deve vir da balança; digitá-la é recusado.",
     "requireScaleShort": "Balança obrigatória"
+  },
+  "connectorCall": {
+    "tab": "Testar uma chamada",
+    "title": "Testar uma chamada",
+    "description": "Envie uma requisição real por um dos endpoints deste conector e veja a resposta. As credenciais nunca são mostradas.",
+    "disabledTitle": "O conector está desativado",
+    "disabledHint": "Ative o conector para enviar chamadas. Use o teste do endpoint para um ensaio.",
+    "noEndpoints": "Adicione primeiro um endpoint ativo.",
+    "endpoint": "Endpoint",
+    "chooseEndpoint": "Escolha um endpoint",
+    "endpointRequired": "Escolha um endpoint.",
+    "input": "Entrada (JSON)",
+    "inputHint": "Um objeto JSON. Seus valores preenchem os marcadores {{placeholder}} do endpoint.",
+    "fillTemplate": "Preencher a partir do endpoint",
+    "send": "Enviar chamada",
+    "sending": "Enviando…",
+    "realWarning": "Isto envia uma requisição real ao serviço externo e fica registrado no log de chamadas.",
+    "outcomes": {
+      "ok": "Bem-sucedida",
+      "rejected": "Recusada pelo serviço",
+      "failed": "Falhou"
+    }
+  },
+  "weigh": {
+    "nowTitle": "Pesar agora",
+    "nowHint": "Lê o peso atual da balança. Nada é consumido.",
+    "now": "Pesar agora",
+    "nowEmpty": "Coloque o item na balança e pressione Pesar agora.",
+    "reading": "Lendo…",
+    "age": "Idade da leitura",
+    "ageValue": "{{value}} s",
+    "scale": "Balança",
+    "chooseScale": "Escolha uma balança",
+    "read": "Ler da balança",
+    "readFrom": "Ler de {{name}}",
+    "filled": "Preenchido com {{weight}}",
+    "noScales": "Não há balanças nesta filial.",
+    "notWeightUnit": "Esta unidade não é de peso, então não pode ser lida de uma balança.",
+    "offlineTitle": "{{name}} está offline",
+    "offlineHint": "Não se teve notícias da balança no último minuto. Verifique o cabo e o programa ponte, ou digite a quantidade manualmente.",
+    "problems": {
+      "noReading": {
+        "title": "Ainda sem leitura",
+        "hint": "A balança não enviou um peso. Verifique se está ligada e conectada."
+      },
+      "stale": {
+        "title": "A leitura é antiga",
+        "hint": "O último peso é muito antigo. Verifique a conexão da balança e tente novamente."
+      },
+      "unstable": {
+        "title": "O peso ainda está oscilando",
+        "hint": "Espere a balança estabilizar e tente novamente."
+      },
+      "used": {
+        "title": "Esta leitura já foi usada",
+        "hint": "Coloque o próximo item na balança e tente novamente."
+      },
+      "overload": {
+        "title": "Acima da capacidade",
+        "hint": "O peso é maior do que a balança suporta."
+      },
+      "empty": {
+        "title": "A balança está vazia",
+        "hint": "Coloque o item na balança e tente novamente."
+      },
+      "offline": {
+        "title": "A balança está inativa",
+        "hint": "Ative a balança nas configurações ou escolha outra."
+      }
+    }
   }
 }

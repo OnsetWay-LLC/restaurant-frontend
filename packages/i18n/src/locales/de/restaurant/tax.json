@@ -888,13 +888,15 @@
       "checkStatus": "Status prüfen",
       "resubmit": "Neu erstellen und senden",
       "cancel": "Beleg stornieren",
-      "reportOriginal": "Originalrechnung melden"
+      "reportOriginal": "Originalrechnung melden",
+      "archive": "Jetzt archivieren"
     },
     "done": {
       "retry": "Erneut gesendet.",
       "resubmit": "Neu erstellt und gesendet.",
       "cancel": "Beleg storniert.",
-      "report-original": "Die Originalrechnung wurde in die Warteschlange gestellt; diese Gutschrift wartet darauf."
+      "report-original": "Die Originalrechnung wurde in die Warteschlange gestellt; diese Gutschrift wartet darauf.",
+      "archive": "E-Rechnung archiviert."
     },
     "cancel": {
       "title": "Diesen Beleg stornieren",
@@ -959,6 +961,9 @@
       "EG_RECEIVER": "Die Angaben zum Käufer fehlen oder sind falsch.",
       "EG_BUYER_REQUIRED": "Summen ab 150.000 EGP erfordern Ausweisnummer und Namen des Käufers.",
       "other": "Eine Datenprüfung ist fehlgeschlagen."
+    },
+    "rejection": {
+      "title": "Warum sie abgelehnt wurde"
     }
   },
   "einSettings": {
@@ -1090,5 +1095,26 @@
         "otp": "Geben Sie den 6-stelligen Code ein."
       }
     }
+  },
+  "saleEin": {
+    "title": "E-Rechnung",
+    "off": "E-Rechnung ist für diesen Verkauf nicht aktiv.",
+    "qr": "E-Rechnung-QR",
+    "statuses": {
+      "draft": "Entwurf",
+      "pending": "Wartet auf Versand",
+      "submitted": "Gesendet, Antwort ausstehend",
+      "accepted": "Akzeptiert",
+      "rejected": "Abgelehnt",
+      "failed": "Fehlgeschlagen",
+      "cancelled": "Storniert",
+      "queued": "In der Warteschlange",
+      "none": "Noch nicht gesendet"
+    },
+    "placeholderHint": "Dieser QR-Code ist vorläufig und kein gültiger Steuer-QR, bis die Steuerbehörde die Rechnung akzeptiert.",
+    "attention": "Die Steuerbehörde hat diese Rechnung nicht akzeptiert. Öffnen Sie die E-Rechnung, um das zu beheben.",
+    "submit": "Zur E-Rechnung senden",
+    "submitted": "Zur E-Rechnung gesendet.",
+    "open": "E-Rechnung öffnen"
   }
 }

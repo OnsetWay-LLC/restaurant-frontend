@@ -702,5 +702,75 @@
     "requireScale": "Balance obligatoire",
     "requireScaleHint": "La quantité doit provenir de la balance ; la saisie manuelle est refusée.",
     "requireScaleShort": "Balance obligatoire"
+  },
+  "connectorCall": {
+    "tab": "Essayer un appel",
+    "title": "Essayer un appel",
+    "description": "Envoyez une vraie requête via l'un des points d'accès de ce connecteur et voyez la réponse. Les identifiants ne sont jamais affichés.",
+    "disabledTitle": "Le connecteur est désactivé",
+    "disabledHint": "Activez le connecteur pour envoyer des appels. Utilisez le test du point d'accès pour un essai à blanc.",
+    "noEndpoints": "Ajoutez d'abord un point d'accès actif.",
+    "endpoint": "Point d'accès",
+    "chooseEndpoint": "Choisir un point d'accès",
+    "endpointRequired": "Choisissez un point d'accès.",
+    "input": "Entrée (JSON)",
+    "inputHint": "Un objet JSON. Ses valeurs remplissent les marqueurs {{placeholder}} du point d'accès.",
+    "fillTemplate": "Remplir depuis le point d'accès",
+    "send": "Envoyer l'appel",
+    "sending": "Envoi…",
+    "realWarning": "Cela envoie une vraie requête au service externe et est enregistré dans le journal des appels.",
+    "outcomes": {
+      "ok": "Réussi",
+      "rejected": "Refusé par le service",
+      "failed": "Échec"
+    }
+  },
+  "weigh": {
+    "nowTitle": "Peser maintenant",
+    "nowHint": "Lit le poids actuel sur la balance. Rien n'est consommé.",
+    "now": "Peser maintenant",
+    "nowEmpty": "Posez l'article sur la balance, puis appuyez sur Peser maintenant.",
+    "reading": "Lecture…",
+    "age": "Âge de la lecture",
+    "ageValue": "{{value}} s",
+    "scale": "Balance",
+    "chooseScale": "Choisir une balance",
+    "read": "Lire depuis la balance",
+    "readFrom": "Lire depuis {{name}}",
+    "filled": "Rempli avec {{weight}}",
+    "noScales": "Aucune balance dans cette succursale.",
+    "notWeightUnit": "Cette unité n'est pas un poids, elle ne peut donc pas être lue depuis une balance.",
+    "offlineTitle": "{{name}} est hors ligne",
+    "offlineHint": "La balance n'a rien envoyé depuis une minute. Vérifiez son câble et le programme passerelle, ou saisissez la quantité à la main.",
+    "problems": {
+      "noReading": {
+        "title": "Pas encore de lecture",
+        "hint": "La balance n'a pas envoyé de poids. Vérifiez qu'elle est allumée et connectée."
+      },
+      "stale": {
+        "title": "La lecture est ancienne",
+        "hint": "Le dernier poids est trop ancien. Vérifiez la connexion de la balance, puis réessayez."
+      },
+      "unstable": {
+        "title": "Le poids bouge encore",
+        "hint": "Attendez que la balance se stabilise, puis réessayez."
+      },
+      "used": {
+        "title": "Cette lecture a déjà été utilisée",
+        "hint": "Posez l'article suivant sur la balance, puis réessayez."
+      },
+      "overload": {
+        "title": "Surcharge",
+        "hint": "Le poids dépasse ce que la balance peut supporter."
+      },
+      "empty": {
+        "title": "La balance est vide",
+        "hint": "Posez l'article sur la balance, puis réessayez."
+      },
+      "offline": {
+        "title": "La balance est inactive",
+        "hint": "Activez la balance dans ses réglages ou choisissez-en une autre."
+      }
+    }
   }
 }

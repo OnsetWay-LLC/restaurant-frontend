@@ -1954,7 +1954,17 @@
     "DRC_PARTY_TOO_LARGE": "That's a big group! Please call us to book.",
     "DRC_SLOT_INVALID": "This time can't be booked. Please pick another.",
     "DRC_SLOT_FULL": "This time just filled up. Please pick another.",
-    "CFO_ROLE_EXCLUSIVE": "The CFO can't have any other role."
+    "CFO_ROLE_EXCLUSIVE": "The CFO can't have any other role.",
+    "COMBO_WITHOUT_SLOTS": "A published combo needs at least one slot.",
+    "EMPTY_COMBO_SLOT": "A slot in this combo doesn't have enough published items.",
+    "DUPLICATE_SLOT_ITEM": "This item is already in the slot.",
+    "INVALID_SLOT_ITEM": "One of the items no longer exists or is archived.",
+    "SLOT_NOT_FOUND": "This slot no longer exists. Reload the page.",
+    "SLOT_ITEM_NOT_FOUND": "This item is no longer in the slot. Reload the page.",
+    "SCL_NO_READING": "The scale hasn't sent a weight yet. Check that it is on and connected.",
+    "SCL_READING_STALE": "The scale's last reading is too old. Check its connection.",
+    "SCL_WEIGHT_UNSTABLE": "The weight is still moving. Try again in a second.",
+    "SCL_READING_ALREADY_USED": "This reading was already used. Place the next item on the scale."
   },
   "load": {
     "session": "Sign in again to continue.",

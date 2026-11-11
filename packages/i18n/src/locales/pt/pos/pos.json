@@ -869,7 +869,8 @@
       "last4": "Informe 4 dígitos.",
       "cardNumber": "Os números de cartão têm de 12 a 40 dígitos.",
       "aboveCard": "O cartão pode pagar até {{amount}}."
-    }
+    },
+    "scanHint": "Digitalize o cartão ou digite o número."
   },
   "giftDesk": {
     "title": "Vale-presentes",
@@ -1076,5 +1077,61 @@
     "testPaper": "Papel: {{paper}}",
     "testCopies_one": "{{count}} cópia",
     "testCopies_other": "{{count}} cópias"
+  },
+  "combos": {
+    "tab": "Combos",
+    "empty": "Não há combos aqui",
+    "badge": "Combo",
+    "slotCount_one": "{{count}} escolha",
+    "slotCount_other": "{{count}} escolhas",
+    "notSoldYet": "Os combos ainda não podem ser adicionados a um pedido",
+    "notSoldYetHint": "Pode montar um combo aqui para ver o preço. Para o vender já, adicione os itens um a um.",
+    "notSoldYetShort": "Ainda não disponível",
+    "unavailable": {
+      "outside_schedule": "Agora não",
+      "price_missing": "Sem preço",
+      "slot_unavailable": "Item em falta",
+      "component_unavailable": "Item em falta"
+    }
+  },
+  "rewards": {
+    "action": "Recompensas",
+    "title": "Recompensas de fidelidade",
+    "hint": "Recompensas que este cliente pode obter aqui com os seus pontos.",
+    "kinds": {
+      "menu_item": "{{name}} grátis",
+      "discount_percent": "{{value}}% de desconto na conta",
+      "discount_amount": "{{amount}} de desconto na conta"
+    },
+    "reason": "Recompensa de fidelidade: {{name}}",
+    "redeem": "Resgatar por {{points}} pontos",
+    "applied": "{{name}} adicionado ao pedido.",
+    "redeemed": "Pontos gastos em {{name}}",
+    "notOnOrder": "A recompensa ainda não está no pedido",
+    "notOnOrderHint": "Os pontos já foram gastos. Tente novamente para adicioná-la — os pontos não serão cobrados duas vezes.",
+    "manualApply": "Os pontos foram gastos. Adicione esta recompensa ao pedido manualmente.",
+    "applyAgain": "Adicionar a recompensa ao pedido",
+    "notMember": "Este cliente não está no programa de fidelidade.",
+    "none": "Nenhuma recompensa disponível",
+    "noneHint": "O cliente não tem pontos suficientes para uma recompensa nesta filial."
+  },
+  "discountRoom": {
+    "checking": "Verificando a margem de desconto…",
+    "left": "Margem de desconto restante",
+    "ofCap": "De {{cap}}",
+    "ofCapUsed": "De {{cap}} · {{used}} usado",
+    "noCap": "Não há limite de desconto total neste pedido.",
+    "blocked": "Desconto manual não é permitido neste pedido",
+    "blockedHint": "Já há uma promoção aplicada e não é possível somar descontos manuais.",
+    "over": "É mais do que os {{amount}} restantes",
+    "overHint": "Reduza o desconto para caber no limite de desconto total do pedido.",
+    "approval": "Uma promoção se aplica: um gerente aprova este desconto."
+  },
+  "quality": {
+    "onHold": "{{name}} está em retenção de qualidade e não pode ser vendido agora."
+  },
+  "einvoice": {
+    "label": "Fatura eletrônica",
+    "pending": "Fatura eletrônica pendente — QR fiscal inválido"
   }
 }

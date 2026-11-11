@@ -95,7 +95,8 @@
     "customer_segment": "Customer group",
     "customer_first_order": "Customer's first order",
     "payment_method": "Payment method",
-    "coupon_code": "Coupon code"
+    "coupon_code": "Coupon code",
+    "loyalty_tier": "Loyalty tier"
   },
   "benefitTypes": {
     "percentage_discount": "Percentage off",
@@ -114,7 +115,8 @@
     "is_first_order": "First order only",
     "has_birthday_within_days": "Birthday within (days)",
     "lifetime_spend_gte": "Has spent at least",
-    "specific_customer": "Chosen customers"
+    "specific_customer": "Chosen customers",
+    "loyalty_tier": "In loyalty tiers"
   },
   "limitTypes": {
     "max_total_redemptions": "Total uses",
@@ -897,5 +899,12 @@
     "rejectHint": "Tell the branch why (optional).",
     "approved": "Request approved.",
     "rejected": "Request rejected."
+  },
+  "loyaltyTiers": {
+    "loading": "Loading loyalty tiers…",
+    "failed": "Loyalty tiers couldn't be loaded.",
+    "none": "There are no loyalty tiers yet.",
+    "unknown_one": "{{count}} chosen tier is no longer in the list.",
+    "unknown_other": "{{count}} chosen tiers are no longer in the list."
   }
 }

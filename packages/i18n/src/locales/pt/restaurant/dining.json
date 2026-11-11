@@ -338,6 +338,32 @@
       "ring": "Digite segundos inteiros de 5 a 600.",
       "escalate": "Digite segundos inteiros de 10 a 3600.",
       "maxRings": "Digite um número inteiro de 1 a 1000."
+    },
+    "history": {
+      "title": "Histórico de chamadas",
+      "hint": "Todas as chamadas de mesa no período: o que foi pedido, quem atendeu e em quanto tempo.",
+      "from": "De",
+      "to": "Até",
+      "rangeOrder": "A data inicial deve ser igual ou anterior à data final.",
+      "rangeRequired": "Escolha as duas datas.",
+      "empty": "Nenhuma chamada neste período",
+      "table": "Mesa {{table}}",
+      "noTable": "Mesa desconhecida",
+      "escalated": "Escalada",
+      "callWaiter": "Chamar o garçom",
+      "statuses": {
+        "pending": "Aguardando",
+        "acknowledged": "A caminho",
+        "resolved": "Concluído",
+        "cancelled": "Cancelada",
+        "other": "Outro"
+      },
+      "answeredBy": "Atendida por {{name}}",
+      "responded": "Atendida em {{time}}",
+      "previous": "Anterior",
+      "next": "Próximo",
+      "pageOf": "Página {{page}} de {{total}}",
+      "page": "Página {{page}}"
     }
   },
   "reservations": {
@@ -519,5 +545,50 @@
   "branding": {
     "hint": "A aparência (modelo, logotipo, cores, fontes) vem da identidade do cardápio.",
     "edit": "Editar a identidade do cardápio"
+  },
+  "seo": {
+    "title": "Mecanismos de busca (SEO)",
+    "description": "Como a página da filial, as categorias e os itens da loja online aparecem nos resultados de busca, em árabe e inglês.",
+    "what": "Para",
+    "types": {
+      "branch": "Esta filial",
+      "category": "Categoria",
+      "item": "Item"
+    },
+    "pickCategory": "Escolha uma categoria",
+    "pickItem": "Escolha um item",
+    "noItems": "Nenhum item correspondente",
+    "searching": "Buscando…",
+    "language": "Idioma",
+    "locales": {
+      "ar": "Árabe",
+      "en": "Inglês"
+    },
+    "offline": "Esta filial ainda não recebe pedidos online",
+    "offlineHint": "Os dados de busca salvos só aparecem quando os pedidos online estiverem ativos. Você ainda pode salvar novos.",
+    "titleField": "Título da página",
+    "descriptionField": "Descrição",
+    "counter": "{{length}} de {{max}} caracteres",
+    "slug": "Nome do link",
+    "slugHint": "Letras minúsculas, dígitos e hífens, ex.: mixed-grill.",
+    "makeSlug": "Criar a partir do nome",
+    "keywords": "Palavras-chave",
+    "keywordsHint": "Separe-as com vírgulas.",
+    "noindex": "Ocultar dos mecanismos de busca",
+    "noindexHint": "Os mecanismos de busca são solicitados a não listar esta página.",
+    "preview": "Pré-visualização do resultado de busca",
+    "remove": "Remover",
+    "removeTitle": "Remover estes dados de busca?",
+    "removeHint": "Os dados de busca em {{language}} voltam aos padrões.",
+    "removed": "Dados de busca removidos.",
+    "saved": "Dados de busca salvos.",
+    "errors": {
+      "title": "O título deve ter no máximo 70 caracteres.",
+      "description": "A descrição deve ter no máximo 170 caracteres.",
+      "slug": "Use apenas letras minúsculas, dígitos e hífens simples.",
+      "keywordsMany": "Use no máximo 20 palavras-chave.",
+      "keywordLong": "Cada palavra-chave deve ter no máximo 50 caracteres.",
+      "empty": "Preencha pelo menos um campo."
+    }
   }
 }

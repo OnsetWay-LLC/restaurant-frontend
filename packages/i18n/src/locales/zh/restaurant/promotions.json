@@ -95,7 +95,8 @@
     "customer_segment": "客户分组",
     "customer_first_order": "客户首单",
     "payment_method": "支付方式",
-    "coupon_code": "优惠券码"
+    "coupon_code": "优惠券码",
+    "loyalty_tier": "会员等级"
   },
   "benefitTypes": {
     "percentage_discount": "折扣百分比",
@@ -114,7 +115,8 @@
     "is_first_order": "仅限首单",
     "has_birthday_within_days": "生日在（天）内",
     "lifetime_spend_gte": "累计消费至少",
-    "specific_customer": "指定客户"
+    "specific_customer": "指定客户",
+    "loyalty_tier": "属于会员等级"
   },
   "limitTypes": {
     "max_total_redemptions": "总使用次数",
@@ -891,5 +893,11 @@
     "rejectHint": "告诉分店原因（可选）。",
     "approved": "申请已批准。",
     "rejected": "申请已驳回。"
+  },
+  "loyaltyTiers": {
+    "loading": "正在加载会员等级…",
+    "failed": "无法加载会员等级。",
+    "none": "还没有会员等级。",
+    "unknown_other": "所选的{{count}}个等级已不在列表中。"
   }
 }

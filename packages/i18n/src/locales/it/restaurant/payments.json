@@ -702,5 +702,75 @@
     "requireScale": "Bilancia obbligatoria",
     "requireScaleHint": "La quantità deve provenire dalla bilancia; digitarla viene rifiutato.",
     "requireScaleShort": "Bilancia obbligatoria"
+  },
+  "connectorCall": {
+    "tab": "Prova una chiamata",
+    "title": "Prova una chiamata",
+    "description": "Invia una richiesta reale tramite uno degli endpoint di questo connettore e guarda la risposta. Le credenziali non vengono mai mostrate.",
+    "disabledTitle": "Il connettore è disattivato",
+    "disabledHint": "Attiva il connettore per inviare chiamate. Usa il test dell'endpoint per una prova.",
+    "noEndpoints": "Aggiungi prima un endpoint attivo.",
+    "endpoint": "Endpoint",
+    "chooseEndpoint": "Scegli un endpoint",
+    "endpointRequired": "Scegli un endpoint.",
+    "input": "Input (JSON)",
+    "inputHint": "Un oggetto JSON. I suoi valori riempiono i segnaposto {{placeholder}} dell'endpoint.",
+    "fillTemplate": "Compila dall'endpoint",
+    "send": "Invia chiamata",
+    "sending": "Invio…",
+    "realWarning": "Questo invia una richiesta reale al servizio esterno e viene registrato nel registro chiamate.",
+    "outcomes": {
+      "ok": "Riuscita",
+      "rejected": "Rifiutata dal servizio",
+      "failed": "Non riuscita"
+    }
+  },
+  "weigh": {
+    "nowTitle": "Pesa ora",
+    "nowHint": "Legge il peso attuale dalla bilancia. Non si consuma nulla.",
+    "now": "Pesa ora",
+    "nowEmpty": "Metti l'articolo sulla bilancia, poi premi Pesa ora.",
+    "reading": "Lettura…",
+    "age": "Età della lettura",
+    "ageValue": "{{value}} s",
+    "scale": "Bilancia",
+    "chooseScale": "Scegli una bilancia",
+    "read": "Leggi dalla bilancia",
+    "readFrom": "Leggi da {{name}}",
+    "filled": "Compilato con {{weight}}",
+    "noScales": "Nessuna bilancia in questa filiale.",
+    "notWeightUnit": "Questa unità non è un peso, quindi non si può leggere da una bilancia.",
+    "offlineTitle": "{{name}} è offline",
+    "offlineHint": "La bilancia non si è fatta sentire nell'ultimo minuto. Controlla il cavo e il programma ponte, oppure inserisci la quantità a mano.",
+    "problems": {
+      "noReading": {
+        "title": "Ancora nessuna lettura",
+        "hint": "La bilancia non ha inviato un peso. Controlla che sia accesa e collegata."
+      },
+      "stale": {
+        "title": "La lettura è vecchia",
+        "hint": "L'ultimo peso è troppo vecchio. Controlla il collegamento della bilancia, poi riprova."
+      },
+      "unstable": {
+        "title": "Il peso si sta ancora muovendo",
+        "hint": "Attendi che la bilancia si stabilizzi, poi riprova."
+      },
+      "used": {
+        "title": "Questa lettura è già stata usata",
+        "hint": "Metti il prossimo articolo sulla bilancia, poi riprova."
+      },
+      "overload": {
+        "title": "Sovraccarico",
+        "hint": "Il peso supera quello che la bilancia può sopportare."
+      },
+      "empty": {
+        "title": "La bilancia è vuota",
+        "hint": "Metti l'articolo sulla bilancia, poi riprova."
+      },
+      "offline": {
+        "title": "La bilancia è inattiva",
+        "hint": "Attiva la bilancia nelle sue impostazioni o scegline un'altra."
+      }
+    }
   }
 }

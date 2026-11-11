@@ -95,7 +95,8 @@
     "customer_segment": "Kundengruppe",
     "customer_first_order": "Erste Bestellung des Kunden",
     "payment_method": "Zahlungsart",
-    "coupon_code": "Gutscheincode"
+    "coupon_code": "Gutscheincode",
+    "loyalty_tier": "Treuestufe"
   },
   "benefitTypes": {
     "percentage_discount": "Prozent Rabatt",
@@ -114,7 +115,8 @@
     "is_first_order": "Nur erste Bestellung",
     "has_birthday_within_days": "Geburtstag innerhalb von (Tagen)",
     "lifetime_spend_gte": "Hat mindestens ausgegeben",
-    "specific_customer": "Ausgewählte Kunden"
+    "specific_customer": "Ausgewählte Kunden",
+    "loyalty_tier": "In Treuestufen"
   },
   "limitTypes": {
     "max_total_redemptions": "Einlösungen gesamt",
@@ -897,5 +899,12 @@
     "rejectHint": "Sag der Filiale, warum (optional).",
     "approved": "Anfrage genehmigt.",
     "rejected": "Anfrage abgelehnt."
+  },
+  "loyaltyTiers": {
+    "loading": "Treuestufen werden geladen…",
+    "failed": "Treuestufen konnten nicht geladen werden.",
+    "none": "Es gibt noch keine Treuestufen.",
+    "unknown_one": "{{count}} gewählte Stufe ist nicht mehr in der Liste.",
+    "unknown_other": "{{count}} gewählte Stufen sind nicht mehr in der Liste."
   }
 }

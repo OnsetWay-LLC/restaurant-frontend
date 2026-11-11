@@ -95,7 +95,8 @@
     "customer_segment": "Müşteri grubu",
     "customer_first_order": "Müşterinin ilk siparişi",
     "payment_method": "Ödeme yöntemi",
-    "coupon_code": "Kupon kodu"
+    "coupon_code": "Kupon kodu",
+    "loyalty_tier": "Sadakat seviyesi"
   },
   "benefitTypes": {
     "percentage_discount": "Yüzde indirim",
@@ -114,7 +115,8 @@
     "is_first_order": "Yalnızca ilk sipariş",
     "has_birthday_within_days": "Doğum günü (gün içinde)",
     "lifetime_spend_gte": "En az şu kadar harcamış",
-    "specific_customer": "Seçilen müşteriler"
+    "specific_customer": "Seçilen müşteriler",
+    "loyalty_tier": "Sadakat seviyelerinde"
   },
   "limitTypes": {
     "max_total_redemptions": "Toplam kullanım",
@@ -897,5 +899,12 @@
     "rejectHint": "Şubeye nedenini söyleyin (isteğe bağlı).",
     "approved": "Talep onaylandı.",
     "rejected": "Talep reddedildi."
+  },
+  "loyaltyTiers": {
+    "loading": "Sadakat seviyeleri yükleniyor…",
+    "failed": "Sadakat seviyeleri yüklenemedi.",
+    "none": "Henüz sadakat seviyesi yok.",
+    "unknown_one": "Seçilen {{count}} seviye artık listede değil.",
+    "unknown_other": "Seçilen {{count}} seviye artık listede değil."
   }
 }

@@ -338,6 +338,32 @@
       "ring": "5 ile 600 arasında tam saniye girin.",
       "escalate": "10 ile 3600 arasında tam saniye girin.",
       "maxRings": "1 ile 1000 arasında tam sayı girin."
+    },
+    "history": {
+      "title": "Çağrı geçmişi",
+      "hint": "Dönemdeki tüm masa çağrıları: ne istendi, kim yanıtladı ve ne kadar hızlı.",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "rangeOrder": "Başlangıç tarihi bitiş tarihinden önce veya aynı gün olmalıdır.",
+      "rangeRequired": "İki tarihi de seçin.",
+      "empty": "Bu dönemde çağrı yok",
+      "table": "Masa {{table}}",
+      "noTable": "Masa bilinmiyor",
+      "escalated": "Üst kademeye iletildi",
+      "callWaiter": "Garsonu çağır",
+      "statuses": {
+        "pending": "Bekliyor",
+        "acknowledged": "Yolda",
+        "resolved": "Tamamlandı",
+        "cancelled": "İptal edildi",
+        "other": "Diğer"
+      },
+      "answeredBy": "{{name}} yanıtladı",
+      "responded": "{{time}} içinde yanıtlandı",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "pageOf": "Sayfa {{page}} / {{total}}",
+      "page": "Sayfa {{page}}"
     }
   },
   "reservations": {
@@ -519,5 +545,50 @@
   "branding": {
     "hint": "Görünüm (şablon, logo, renkler, yazı tipleri) menü kimliğinden gelir.",
     "edit": "Menü kimliğini düzenle"
+  },
+  "seo": {
+    "title": "Arama motorları (SEO)",
+    "description": "Çevrimiçi mağazanın şube sayfasının, kategorilerinin ve ürünlerinin arama sonuçlarında Arapça ve İngilizce nasıl göründüğü.",
+    "what": "Hedef",
+    "types": {
+      "branch": "Bu şube",
+      "category": "Kategori",
+      "item": "Ürün"
+    },
+    "pickCategory": "Bir kategori seçin",
+    "pickItem": "Bir ürün seçin",
+    "noItems": "Eşleşen ürün yok",
+    "searching": "Aranıyor…",
+    "language": "Dil",
+    "locales": {
+      "ar": "Arapça",
+      "en": "İngilizce"
+    },
+    "offline": "Bu şube henüz çevrimiçi sipariş almıyor",
+    "offlineHint": "Kayıtlı arama bilgileri, çevrimiçi sipariş açılana kadar gösterilemez. Yine de yenilerini kaydedebilirsiniz.",
+    "titleField": "Sayfa başlığı",
+    "descriptionField": "Açıklama",
+    "counter": "{{length}} / {{max}} karakter",
+    "slug": "Bağlantı adı",
+    "slugHint": "Küçük harfler, rakamlar ve tire, örn. mixed-grill.",
+    "makeSlug": "Addan oluştur",
+    "keywords": "Anahtar kelimeler",
+    "keywordsHint": "Virgülle ayırın.",
+    "noindex": "Arama motorlarından gizle",
+    "noindexHint": "Arama motorlarından bu sayfayı listelememeleri istenir.",
+    "preview": "Arama sonucu önizlemesi",
+    "remove": "Kaldır",
+    "removeTitle": "Bu arama bilgileri kaldırılsın mı?",
+    "removeHint": "{{language}} arama bilgileri varsayılanlara döner.",
+    "removed": "Arama bilgileri kaldırıldı.",
+    "saved": "Arama bilgileri kaydedildi.",
+    "errors": {
+      "title": "Başlık en fazla 70 karakter olmalıdır.",
+      "description": "Açıklama en fazla 170 karakter olmalıdır.",
+      "slug": "Yalnızca küçük harf, rakam ve tek tire kullanın.",
+      "keywordsMany": "En fazla 20 anahtar kelime kullanın.",
+      "keywordLong": "Her anahtar kelime en fazla 50 karakter olmalıdır.",
+      "empty": "En az bir alanı doldurun."
+    }
   }
 }

@@ -338,6 +338,32 @@
       "ring": "Saisissez un nombre entier de secondes de 5 à 600.",
       "escalate": "Saisissez un nombre entier de secondes de 10 à 3600.",
       "maxRings": "Saisissez un nombre entier de 1 à 1000."
+    },
+    "history": {
+      "title": "Historique des appels",
+      "hint": "Tous les appels de table de la période : ce qui a été demandé, qui a répondu et en combien de temps.",
+      "from": "Du",
+      "to": "Au",
+      "rangeOrder": "La date de début doit être antérieure ou égale à la date de fin.",
+      "rangeRequired": "Choisissez les deux dates.",
+      "empty": "Aucun appel sur cette période",
+      "table": "Table {{table}}",
+      "noTable": "Table inconnue",
+      "escalated": "Escaladé",
+      "callWaiter": "Appeler le serveur",
+      "statuses": {
+        "pending": "En attente",
+        "acknowledged": "En route",
+        "resolved": "Terminé",
+        "cancelled": "Annulé",
+        "other": "Autre"
+      },
+      "answeredBy": "Prise en charge par {{name}}",
+      "responded": "Prise en charge en {{time}}",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "pageOf": "Page {{page}} sur {{total}}",
+      "page": "Page {{page}}"
     }
   },
   "reservations": {
@@ -519,5 +545,50 @@
   "branding": {
     "hint": "L’apparence (modèle, logo, couleurs, polices) vient de l’identité du menu.",
     "edit": "Modifier l’identité du menu"
+  },
+  "seo": {
+    "title": "Moteurs de recherche (SEO)",
+    "description": "Comment la page de la succursale, les catégories et les articles de la boutique en ligne apparaissent dans les résultats de recherche, en arabe et en anglais.",
+    "what": "Pour",
+    "types": {
+      "branch": "Cette succursale",
+      "category": "Catégorie",
+      "item": "Article"
+    },
+    "pickCategory": "Choisir une catégorie",
+    "pickItem": "Choisir un article",
+    "noItems": "Aucun article correspondant",
+    "searching": "Recherche…",
+    "language": "Langue",
+    "locales": {
+      "ar": "Arabe",
+      "en": "Anglais"
+    },
+    "offline": "Cette succursale ne prend pas encore de commandes en ligne",
+    "offlineHint": "Les informations de recherche enregistrées ne s'affichent qu'une fois les commandes en ligne activées. Vous pouvez quand même en enregistrer de nouvelles.",
+    "titleField": "Titre de la page",
+    "descriptionField": "Description",
+    "counter": "{{length}} sur {{max}} caractères",
+    "slug": "Nom du lien",
+    "slugHint": "Lettres minuscules, chiffres et tirets, p. ex. mixed-grill.",
+    "makeSlug": "Créer à partir du nom",
+    "keywords": "Mots-clés",
+    "keywordsHint": "Séparez-les par des virgules.",
+    "noindex": "Masquer aux moteurs de recherche",
+    "noindexHint": "Les moteurs de recherche sont priés de ne pas lister cette page.",
+    "preview": "Aperçu du résultat de recherche",
+    "remove": "Supprimer",
+    "removeTitle": "Supprimer ces informations de recherche ?",
+    "removeHint": "Les informations de recherche en {{language}} reviennent aux valeurs par défaut.",
+    "removed": "Informations de recherche supprimées.",
+    "saved": "Informations de recherche enregistrées.",
+    "errors": {
+      "title": "Le titre doit faire 70 caractères maximum.",
+      "description": "La description doit faire 170 caractères maximum.",
+      "slug": "Utilisez uniquement des minuscules, des chiffres et des tirets simples.",
+      "keywordsMany": "Utilisez 20 mots-clés maximum.",
+      "keywordLong": "Chaque mot-clé doit faire 50 caractères maximum.",
+      "empty": "Remplissez au moins un champ."
+    }
   }
 }

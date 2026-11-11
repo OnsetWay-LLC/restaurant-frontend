@@ -888,13 +888,15 @@
       "checkStatus": "Durumu kontrol et",
       "resubmit": "Yeniden oluştur ve gönder",
       "cancel": "Belgeyi iptal et",
-      "reportOriginal": "Asıl faturayı bildir"
+      "reportOriginal": "Asıl faturayı bildir",
+      "archive": "Şimdi arşivle"
     },
     "done": {
       "retry": "Yeniden gönderildi.",
       "resubmit": "Yeniden oluşturuldu ve gönderildi.",
       "cancel": "Belge iptal edildi.",
-      "report-original": "Asıl fatura sıraya alındı; bu alacak dekontu onu bekliyor."
+      "report-original": "Asıl fatura sıraya alındı; bu alacak dekontu onu bekliyor.",
+      "archive": "E-fatura arşivlendi."
     },
     "cancel": {
       "title": "Bu belgeyi iptal et",
@@ -959,6 +961,9 @@
       "EG_RECEIVER": "Alıcının bilgileri eksik veya hatalı.",
       "EG_BUYER_REQUIRED": "150.000 EGP ve üzeri toplamlar için alıcının kimlik numarası ve adı gerekir.",
       "other": "Bir veri kontrolü başarısız oldu."
+    },
+    "rejection": {
+      "title": "Neden reddedildi"
     }
   },
   "einSettings": {
@@ -1090,5 +1095,26 @@
         "otp": "6 haneli kodu girin."
       }
     }
+  },
+  "saleEin": {
+    "title": "E-fatura",
+    "off": "Bu satış için e-fatura açık değil.",
+    "qr": "E-fatura QR",
+    "statuses": {
+      "draft": "Taslak",
+      "pending": "Gönderim bekliyor",
+      "submitted": "Gönderildi, yanıt bekleniyor",
+      "accepted": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "failed": "Başarısız",
+      "cancelled": "İptal edildi",
+      "queued": "Sırada",
+      "none": "Henüz gönderilmedi"
+    },
+    "placeholderHint": "Bu QR geçicidir ve vergi idaresi faturayı kabul edene kadar geçerli bir vergi QR'ı değildir.",
+    "attention": "Vergi idaresi bu faturayı kabul etmedi. Düzeltmek için e-faturayı açın.",
+    "submit": "E-faturaya gönder",
+    "submitted": "E-faturaya gönderildi.",
+    "open": "E-faturayı aç"
   }
 }

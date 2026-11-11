@@ -888,13 +888,15 @@
       "checkStatus": "Verificar status",
       "resubmit": "Reconstruir e enviar",
       "cancel": "Cancelar documento",
-      "reportOriginal": "Informar a fatura original"
+      "reportOriginal": "Informar a fatura original",
+      "archive": "Arquivar agora"
     },
     "done": {
       "retry": "Enviada novamente.",
       "resubmit": "Reconstruída e enviada.",
       "cancel": "Documento cancelado.",
-      "report-original": "A fatura original foi colocada na fila; esta nota de crédito aguarda por ela."
+      "report-original": "A fatura original foi colocada na fila; esta nota de crédito aguarda por ela.",
+      "archive": "Fatura eletrônica arquivada."
     },
     "cancel": {
       "title": "Cancelar este documento",
@@ -959,6 +961,9 @@
       "EG_RECEIVER": "Os dados do comprador estão ausentes ou errados.",
       "EG_BUYER_REQUIRED": "Totais de 150.000 EGP ou mais exigem o documento de identidade e o nome do comprador.",
       "other": "Uma verificação de dados falhou."
+    },
+    "rejection": {
+      "title": "Por que foi rejeitada"
     }
   },
   "einSettings": {
@@ -1090,5 +1095,26 @@
         "otp": "Informe o código de 6 dígitos."
       }
     }
+  },
+  "saleEin": {
+    "title": "Fatura eletrônica",
+    "off": "A fatura eletrônica não está ativa para esta venda.",
+    "qr": "QR da fatura eletrônica",
+    "statuses": {
+      "draft": "Rascunho",
+      "pending": "Aguardando envio",
+      "submitted": "Enviada, aguardando resposta",
+      "accepted": "Aceita",
+      "rejected": "Rejeitada",
+      "failed": "Falhou",
+      "cancelled": "Cancelada",
+      "queued": "Na fila",
+      "none": "Ainda não enviada"
+    },
+    "placeholderHint": "Este QR é temporário e não é um QR fiscal válido até a autoridade tributária aceitar a fatura.",
+    "attention": "A autoridade tributária não aceitou esta fatura. Abra a fatura eletrônica para corrigi-la.",
+    "submit": "Enviar para fatura eletrônica",
+    "submitted": "Enviada para fatura eletrônica.",
+    "open": "Abrir a fatura eletrônica"
   }
 }

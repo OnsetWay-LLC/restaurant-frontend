@@ -687,6 +687,21 @@
       "maxDimensionsHint": "餐厅可拥有的分析维度数量。",
       "days": "天",
       "hours": "小时"
+    },
+    "dimensionTags": {
+      "title": "维度标签",
+      "description": "勾选分店或成本中心所带的维度值,用于分析报表。",
+      "record": "记录",
+      "entityType": "标记对象",
+      "entities": {
+        "branch": "分店",
+        "cost_center": "成本中心"
+      },
+      "chooseCenter": "选择成本中心",
+      "pickFirst": "选择一条记录以查看其维度值。",
+      "noDimensions": "暂无维度。请在“维度”页面添加。",
+      "noValues": "此维度暂无值。",
+      "saved": "维度标签已保存。"
     }
   }
 }

@@ -849,7 +849,8 @@
       "last4": "请输入 4 位数字。",
       "cardNumber": "卡号为 12–40 位数字。",
       "aboveCard": "该卡最多可支付 {{amount}}。"
-    }
+    },
+    "scanHint": "扫描卡片或输入卡号。"
   },
   "giftDesk": {
     "title": "礼品卡",
@@ -1054,5 +1055,60 @@
     "testPaper": "纸张：{{paper}}",
     "testCopies_one": "{{count}} 份",
     "testCopies_other": "{{count}} 份"
+  },
+  "combos": {
+    "tab": "套餐",
+    "empty": "这里没有套餐",
+    "badge": "套餐",
+    "slotCount_other": "{{count}} 项选择",
+    "notSoldYet": "套餐暂时无法加入订单",
+    "notSoldYetHint": "你可以在这里搭配套餐以查看价格。若要立即销售，请逐个添加其中的菜品。",
+    "notSoldYetShort": "暂不可用",
+    "unavailable": {
+      "outside_schedule": "当前不可用",
+      "price_missing": "无价格",
+      "slot_unavailable": "缺少菜品",
+      "component_unavailable": "缺少菜品"
+    }
+  },
+  "rewards": {
+    "action": "奖励",
+    "title": "会员奖励",
+    "hint": "该顾客可在此用积分兑换的奖励。",
+    "kinds": {
+      "menu_item": "免费{{name}}",
+      "discount_percent": "账单享{{value}}%折扣",
+      "discount_amount": "账单减免{{amount}}"
+    },
+    "reason": "会员奖励:{{name}}",
+    "redeem": "用{{points}}积分兑换",
+    "applied": "已将{{name}}加入订单。",
+    "redeemed": "已为{{name}}消耗积分",
+    "notOnOrder": "奖励尚未加入订单",
+    "notOnOrderHint": "积分已扣除。请重试以添加奖励,积分不会重复扣除。",
+    "manualApply": "积分已扣除。请手动将此奖励加入订单。",
+    "applyAgain": "将奖励加入订单",
+    "notMember": "该顾客不在会员计划中。",
+    "none": "没有可用奖励",
+    "noneHint": "该顾客的积分不足以在本分店兑换奖励。"
+  },
+  "discountRoom": {
+    "checking": "正在检查折扣额度…",
+    "left": "剩余折扣额度",
+    "ofCap": "总额度{{cap}}",
+    "ofCapUsed": "总额度{{cap}} · 已用{{used}}",
+    "noCap": "此订单没有折扣总额上限。",
+    "blocked": "此订单不允许手动折扣",
+    "blockedHint": "已应用促销,不能再叠加手动折扣。",
+    "over": "超出剩余的{{amount}}",
+    "overHint": "请降低折扣,使其不超过订单的折扣总额上限。",
+    "approval": "已应用促销:此折扣需经理批准。"
+  },
+  "quality": {
+    "onHold": "{{name}}处于质量冻结状态,目前无法销售。"
+  },
+  "einvoice": {
+    "label": "电子发票",
+    "pending": "电子发票待处理 — 不是有效的税务二维码"
   }
 }

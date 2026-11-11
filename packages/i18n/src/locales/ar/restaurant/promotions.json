@@ -95,7 +95,8 @@
     "customer_segment": "مجموعة العملاء",
     "customer_first_order": "أول طلب للعميل",
     "payment_method": "طريقة الدفع",
-    "coupon_code": "رمز الكوبون"
+    "coupon_code": "رمز الكوبون",
+    "loyalty_tier": "شريحة الولاء"
   },
   "benefitTypes": {
     "percentage_discount": "خصم بنسبة مئوية",
@@ -114,7 +115,8 @@
     "is_first_order": "أول طلب فقط",
     "has_birthday_within_days": "عيد ميلاد خلال (أيام)",
     "lifetime_spend_gte": "أنفق ما لا يقل عن",
-    "specific_customer": "عملاء محددون"
+    "specific_customer": "عملاء محددون",
+    "loyalty_tier": "ضمن شرائح الولاء"
   },
   "limitTypes": {
     "max_total_redemptions": "إجمالي مرات الاستعمال",
@@ -921,5 +923,16 @@
     "rejectHint": "أخبر الفرع بالسبب (اختياري).",
     "approved": "قُبل الطلب.",
     "rejected": "رُفض الطلب."
+  },
+  "loyaltyTiers": {
+    "loading": "جارٍ تحميل شرائح الولاء…",
+    "failed": "تعذّر تحميل شرائح الولاء.",
+    "none": "لا توجد شرائح ولاء بعد.",
+    "unknown_zero": "كل الشرائح المختارة موجودة في القائمة.",
+    "unknown_one": "شريحة مختارة واحدة لم تعد في القائمة.",
+    "unknown_two": "شريحتان مختارتان لم تعودا في القائمة.",
+    "unknown_few": "{{count}} شرائح مختارة لم تعد في القائمة.",
+    "unknown_many": "{{count}} شريحة مختارة لم تعد في القائمة.",
+    "unknown_other": "{{count}} شريحة مختارة لم تعد في القائمة."
   }
 }

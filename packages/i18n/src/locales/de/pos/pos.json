@@ -869,7 +869,8 @@
       "last4": "4 Ziffern eingeben.",
       "cardNumber": "Kartennummern haben 12–40 Ziffern.",
       "aboveCard": "Die Karte kann bis zu {{amount}} bezahlen."
-    }
+    },
+    "scanHint": "Karte scannen oder Nummer eingeben."
   },
   "giftDesk": {
     "title": "Geschenkkarten",
@@ -1076,5 +1077,61 @@
     "testPaper": "Papier: {{paper}}",
     "testCopies_one": "{{count}} Kopie",
     "testCopies_other": "{{count}} Kopien"
+  },
+  "combos": {
+    "tab": "Kombis",
+    "empty": "Keine Kombis hier",
+    "badge": "Kombi",
+    "slotCount_one": "{{count}} Auswahl",
+    "slotCount_other": "{{count}} Auswahlen",
+    "notSoldYet": "Kombis können noch nicht zu einer Bestellung hinzugefügt werden",
+    "notSoldYetHint": "Du kannst hier eine Kombi zusammenstellen, um ihren Preis zu sehen. Um sie jetzt zu verkaufen, füge ihre Artikel einzeln hinzu.",
+    "notSoldYetShort": "Noch nicht verfügbar",
+    "unavailable": {
+      "outside_schedule": "Gerade nicht",
+      "price_missing": "Kein Preis",
+      "slot_unavailable": "Artikel fehlt",
+      "component_unavailable": "Artikel fehlt"
+    }
+  },
+  "rewards": {
+    "action": "Prämien",
+    "title": "Treueprämien",
+    "hint": "Prämien, die dieser Kunde hier mit seinen Punkten erhalten kann.",
+    "kinds": {
+      "menu_item": "Gratis {{name}}",
+      "discount_percent": "{{value}} % Rabatt auf die Rechnung",
+      "discount_amount": "{{amount}} Rabatt auf die Rechnung"
+    },
+    "reason": "Treueprämie: {{name}}",
+    "redeem": "Für {{points}} Punkte einlösen",
+    "applied": "{{name}} wurde zur Bestellung hinzugefügt.",
+    "redeemed": "Punkte für {{name}} eingelöst",
+    "notOnOrder": "Die Prämie ist noch nicht in der Bestellung",
+    "notOnOrderHint": "Die Punkte sind bereits abgebucht. Versuchen Sie es erneut, um sie hinzuzufügen – die Punkte werden nicht doppelt abgebucht.",
+    "manualApply": "Die Punkte sind abgebucht. Fügen Sie diese Prämie von Hand zur Bestellung hinzu.",
+    "applyAgain": "Prämie zur Bestellung hinzufügen",
+    "notMember": "Dieser Kunde ist nicht im Treueprogramm.",
+    "none": "Keine Prämien verfügbar",
+    "noneHint": "Der Kunde hat nicht genug Punkte für eine Prämie in dieser Filiale."
+  },
+  "discountRoom": {
+    "checking": "Rabattspielraum wird geprüft…",
+    "left": "Verbleibender Rabattspielraum",
+    "ofCap": "Von {{cap}}",
+    "ofCapUsed": "Von {{cap}} · {{used}} verwendet",
+    "noCap": "Kein Gesamtrabattlimit für diese Bestellung.",
+    "blocked": "Ein manueller Rabatt ist für diese Bestellung nicht erlaubt",
+    "blockedHint": "Es gilt bereits eine Aktion, darauf können keine manuellen Rabatte gewährt werden.",
+    "over": "Das ist mehr als die verbleibenden {{amount}}",
+    "overHint": "Verringern Sie den Rabatt, damit er in das Gesamtrabattlimit der Bestellung passt.",
+    "approval": "Es gilt eine Aktion: Ein Manager genehmigt diesen Rabatt."
+  },
+  "quality": {
+    "onHold": "{{name}} ist in Qualitätssperre und kann derzeit nicht verkauft werden."
+  },
+  "einvoice": {
+    "label": "E-Rechnung",
+    "pending": "E-Rechnung ausstehend — kein gültiger Steuer-QR"
   }
 }

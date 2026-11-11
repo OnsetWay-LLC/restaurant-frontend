@@ -702,5 +702,75 @@
     "requireScale": "Terazi zorunlu",
     "requireScaleHint": "Miktar teraziden gelmelidir; elle yazılması reddedilir.",
     "requireScaleShort": "Terazi zorunlu"
+  },
+  "connectorCall": {
+    "tab": "Çağrı dene",
+    "title": "Çağrı dene",
+    "description": "Bu bağlayıcının uç noktalarından biriyle gerçek bir istek gönderin ve yanıtı görün. Kimlik bilgileri asla gösterilmez.",
+    "disabledTitle": "Bağlayıcı kapalı",
+    "disabledHint": "Çağrı göndermek için bağlayıcıyı açın. Deneme için uç nokta testini kullanın.",
+    "noEndpoints": "Önce etkin bir uç nokta ekleyin.",
+    "endpoint": "Uç nokta",
+    "chooseEndpoint": "Bir uç nokta seçin",
+    "endpointRequired": "Bir uç nokta seçin.",
+    "input": "Girdi (JSON)",
+    "inputHint": "Bir JSON nesnesi. Değerleri uç noktanın {{placeholder}} yer tutucularını doldurur.",
+    "fillTemplate": "Uç noktadan doldur",
+    "send": "Çağrı gönder",
+    "sending": "Gönderiliyor…",
+    "realWarning": "Bu, dış hizmete gerçek bir istek gönderir ve çağrı günlüğüne kaydedilir.",
+    "outcomes": {
+      "ok": "Başarılı",
+      "rejected": "Hizmet tarafından reddedildi",
+      "failed": "Başarısız"
+    }
+  },
+  "weigh": {
+    "nowTitle": "Şimdi tart",
+    "nowHint": "Teraziden güncel ağırlığı okur. Hiçbir şey tüketilmez.",
+    "now": "Şimdi tart",
+    "nowEmpty": "Ürünü teraziye koyun, sonra Şimdi tart'a basın.",
+    "reading": "Okunuyor…",
+    "age": "Okuma yaşı",
+    "ageValue": "{{value}} sn",
+    "scale": "Terazi",
+    "chooseScale": "Bir terazi seçin",
+    "read": "Teraziden oku",
+    "readFrom": "{{name}} cihazından oku",
+    "filled": "{{weight}} ile dolduruldu",
+    "noScales": "Bu şubede terazi yok.",
+    "notWeightUnit": "Bu birim bir ağırlık değil, bu yüzden teraziden okunamaz.",
+    "offlineTitle": "{{name}} çevrimdışı",
+    "offlineHint": "Teraziden son bir dakikada haber alınmadı. Kablosunu ve köprü programını kontrol edin veya miktarı elle girin.",
+    "problems": {
+      "noReading": {
+        "title": "Henüz okuma yok",
+        "hint": "Terazi bir ağırlık göndermedi. Açık ve bağlı olduğunu kontrol edin."
+      },
+      "stale": {
+        "title": "Okuma eski",
+        "hint": "Son ağırlık çok eski. Terazinin bağlantısını kontrol edin, sonra tekrar deneyin."
+      },
+      "unstable": {
+        "title": "Ağırlık hâlâ değişiyor",
+        "hint": "Terazi sabitlenene kadar bekleyin, sonra tekrar deneyin."
+      },
+      "used": {
+        "title": "Bu okuma zaten kullanıldı",
+        "hint": "Sıradaki ürünü teraziye koyun, sonra tekrar deneyin."
+      },
+      "overload": {
+        "title": "Kapasite aşıldı",
+        "hint": "Ağırlık terazinin kaldırabileceğinden fazla."
+      },
+      "empty": {
+        "title": "Terazi boş",
+        "hint": "Ürünü teraziye koyun, sonra tekrar deneyin."
+      },
+      "offline": {
+        "title": "Terazi etkin değil",
+        "hint": "Terazinin ayarlarından açın veya başka bir terazi seçin."
+      }
+    }
   }
 }

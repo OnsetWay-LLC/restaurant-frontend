@@ -691,6 +691,21 @@
       "maxDimensionsHint": "Restoranın sahip olabileceği analiz boyutu sayısı.",
       "days": "gün",
       "hours": "saat"
+    },
+    "dimensionTags": {
+      "title": "Boyut etiketleri",
+      "description": "Analiz raporları için bir şubenin veya maliyet merkezinin boyut değerlerini işaretleyin.",
+      "record": "Kayıt",
+      "entityType": "Etiketle",
+      "entities": {
+        "branch": "Şube",
+        "cost_center": "Maliyet merkezi"
+      },
+      "chooseCenter": "Bir maliyet merkezi seçin",
+      "pickFirst": "Boyut değerlerini görmek için bir kayıt seçin.",
+      "noDimensions": "Henüz boyut yok. Boyutlar sayfasından ekleyin.",
+      "noValues": "Bu boyutun henüz değeri yok.",
+      "saved": "Boyut etiketleri kaydedildi."
     }
   }
 }

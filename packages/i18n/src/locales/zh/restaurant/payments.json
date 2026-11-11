@@ -695,5 +695,75 @@
     "requireScale": "必须使用电子秤",
     "requireScaleHint": "数量必须来自电子秤；手动输入会被拒绝。",
     "requireScaleShort": "必须使用电子秤"
+  },
+  "connectorCall": {
+    "tab": "试调用",
+    "title": "试调用",
+    "description": "通过此连接器的某个端点发送真实请求并查看回复。凭据不会显示。",
+    "disabledTitle": "连接器已关闭",
+    "disabledHint": "开启连接器后才能发送调用。可用端点测试进行试运行。",
+    "noEndpoints": "请先添加一个启用的端点。",
+    "endpoint": "端点",
+    "chooseEndpoint": "选择端点",
+    "endpointRequired": "请选择端点。",
+    "input": "输入(JSON)",
+    "inputHint": "一个 JSON 对象。其值会填入端点的 {{placeholder}} 占位符。",
+    "fillTemplate": "从端点填充",
+    "send": "发送调用",
+    "sending": "正在发送…",
+    "realWarning": "这会向外部服务发送真实请求,并记录在调用日志中。",
+    "outcomes": {
+      "ok": "成功",
+      "rejected": "被服务拒绝",
+      "failed": "失败"
+    }
+  },
+  "weigh": {
+    "nowTitle": "立即称重",
+    "nowHint": "从秤读取当前重量。不会消耗任何东西。",
+    "now": "立即称重",
+    "nowEmpty": "把物品放在秤上,然后按“立即称重”。",
+    "reading": "正在读取…",
+    "age": "读数时长",
+    "ageValue": "{{value}} 秒",
+    "scale": "秤",
+    "chooseScale": "选择秤",
+    "read": "从秤读取",
+    "readFrom": "从{{name}}读取",
+    "filled": "已填入{{weight}}",
+    "noScales": "此分店没有秤。",
+    "notWeightUnit": "此单位不是重量单位,无法从秤读取。",
+    "offlineTitle": "{{name}}已离线",
+    "offlineHint": "最近一分钟没有收到秤的信号。请检查线缆和桥接程序,或手动输入数量。",
+    "problems": {
+      "noReading": {
+        "title": "还没有读数",
+        "hint": "秤没有发送重量。请检查它是否已开机并连接。"
+      },
+      "stale": {
+        "title": "读数已过期",
+        "hint": "最后一次重量太旧。请检查秤的连接,然后重试。"
+      },
+      "unstable": {
+        "title": "重量仍在变动",
+        "hint": "请等秤稳定后再重试。"
+      },
+      "used": {
+        "title": "此读数已被使用",
+        "hint": "请把下一件物品放在秤上,然后重试。"
+      },
+      "overload": {
+        "title": "超出量程",
+        "hint": "重量超过了秤的承受范围。"
+      },
+      "empty": {
+        "title": "秤上是空的",
+        "hint": "请把物品放在秤上,然后重试。"
+      },
+      "offline": {
+        "title": "秤未启用",
+        "hint": "请在秤的设置中开启它,或选择另一台秤。"
+      }
+    }
   }
 }

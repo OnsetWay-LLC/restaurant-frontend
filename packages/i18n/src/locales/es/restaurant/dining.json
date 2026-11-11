@@ -338,6 +338,32 @@
       "ring": "Escribe segundos enteros de 5 a 600.",
       "escalate": "Escribe segundos enteros de 10 a 3600.",
       "maxRings": "Escribe un número entero de 1 a 1000."
+    },
+    "history": {
+      "title": "Historial de llamadas",
+      "hint": "Todas las llamadas de mesa del período: qué se pidió, quién respondió y con qué rapidez.",
+      "from": "Desde",
+      "to": "Hasta",
+      "rangeOrder": "La fecha de inicio debe ser igual o anterior a la fecha final.",
+      "rangeRequired": "Elija ambas fechas.",
+      "empty": "No hay llamadas en este período",
+      "table": "Mesa {{table}}",
+      "noTable": "Mesa desconocida",
+      "escalated": "Escalada",
+      "callWaiter": "Llamar al mesero",
+      "statuses": {
+        "pending": "En espera",
+        "acknowledged": "En camino",
+        "resolved": "Listo",
+        "cancelled": "Cancelada",
+        "other": "Otro"
+      },
+      "answeredBy": "Atendida por {{name}}",
+      "responded": "Atendida en {{time}}",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "pageOf": "Página {{page}} de {{total}}",
+      "page": "Página {{page}}"
     }
   },
   "reservations": {
@@ -519,5 +545,50 @@
   "branding": {
     "hint": "El aspecto (plantilla, logotipo, colores, fuentes) viene de la identidad del menú.",
     "edit": "Editar la identidad del menú"
+  },
+  "seo": {
+    "title": "Buscadores (SEO)",
+    "description": "Cómo aparecen en los resultados de búsqueda la página de la sucursal, las categorías y los artículos de la tienda en línea, en árabe e inglés.",
+    "what": "Para",
+    "types": {
+      "branch": "Esta sucursal",
+      "category": "Categoría",
+      "item": "Artículo"
+    },
+    "pickCategory": "Elija una categoría",
+    "pickItem": "Elija un artículo",
+    "noItems": "No hay artículos que coincidan",
+    "searching": "Buscando…",
+    "language": "Idioma",
+    "locales": {
+      "ar": "Árabe",
+      "en": "Inglés"
+    },
+    "offline": "Esta sucursal aún no recibe pedidos en línea",
+    "offlineHint": "Los datos de búsqueda guardados no se pueden mostrar hasta activar los pedidos en línea. Aun así puede guardar nuevos.",
+    "titleField": "Título de la página",
+    "descriptionField": "Descripción",
+    "counter": "{{length}} de {{max}} caracteres",
+    "slug": "Nombre del enlace",
+    "slugHint": "Minúsculas, dígitos y guiones, p. ej. mixed-grill.",
+    "makeSlug": "Crear a partir del nombre",
+    "keywords": "Palabras clave",
+    "keywordsHint": "Sepárelas con comas.",
+    "noindex": "Ocultar de los buscadores",
+    "noindexHint": "Se pide a los buscadores que no muestren esta página.",
+    "preview": "Vista previa del resultado de búsqueda",
+    "remove": "Quitar",
+    "removeTitle": "¿Quitar estos datos de búsqueda?",
+    "removeHint": "Los datos de búsqueda en {{language}} vuelven a los valores predeterminados.",
+    "removed": "Datos de búsqueda quitados.",
+    "saved": "Datos de búsqueda guardados.",
+    "errors": {
+      "title": "El título debe tener 70 caracteres o menos.",
+      "description": "La descripción debe tener 170 caracteres o menos.",
+      "slug": "Use solo minúsculas, dígitos y guiones simples.",
+      "keywordsMany": "Use 20 palabras clave o menos.",
+      "keywordLong": "Cada palabra clave debe tener 50 caracteres o menos.",
+      "empty": "Complete al menos un campo."
+    }
   }
 }

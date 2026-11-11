@@ -338,6 +338,32 @@
       "ring": "Enter whole seconds from 5 to 600.",
       "escalate": "Enter whole seconds from 10 to 3600.",
       "maxRings": "Enter a whole number from 1 to 1000."
+    },
+    "history": {
+      "title": "Call history",
+      "hint": "Every table call in the period: what was asked for, who answered and how fast.",
+      "from": "From",
+      "to": "To",
+      "rangeOrder": "The start date must be on or before the end date.",
+      "rangeRequired": "Choose both dates.",
+      "empty": "No calls in this period",
+      "table": "Table {{table}}",
+      "noTable": "Table not known",
+      "escalated": "Escalated",
+      "callWaiter": "Call the waiter",
+      "statuses": {
+        "pending": "Waiting",
+        "acknowledged": "On the way",
+        "resolved": "Done",
+        "cancelled": "Cancelled",
+        "other": "Other"
+      },
+      "answeredBy": "Answered by {{name}}",
+      "responded": "Answered in {{time}}",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{total}}",
+      "page": "Page {{page}}"
     }
   },
   "reservations": {
@@ -519,5 +545,50 @@
   "branding": {
     "hint": "The look (template, logo, colours, fonts) comes from the menu branding.",
     "edit": "Edit menu branding"
+  },
+  "seo": {
+    "title": "Search engines (SEO)",
+    "description": "How the online store's branch page, categories and items appear in search results, in Arabic and English.",
+    "what": "For",
+    "types": {
+      "branch": "This branch",
+      "category": "Category",
+      "item": "Item"
+    },
+    "pickCategory": "Choose a category",
+    "pickItem": "Choose an item",
+    "noItems": "No matching items",
+    "searching": "Searching…",
+    "language": "Language",
+    "locales": {
+      "ar": "Arabic",
+      "en": "English"
+    },
+    "offline": "This branch doesn't take online orders yet",
+    "offlineHint": "Saved search details can't be shown until online ordering is on. You can still save new ones.",
+    "titleField": "Page title",
+    "descriptionField": "Description",
+    "counter": "{{length}} of {{max}} characters",
+    "slug": "Link name",
+    "slugHint": "Small letters, digits and hyphens, e.g. mixed-grill.",
+    "makeSlug": "Make from the name",
+    "keywords": "Keywords",
+    "keywordsHint": "Separate them with commas.",
+    "noindex": "Hide from search engines",
+    "noindexHint": "Search engines are asked not to list this page.",
+    "preview": "Search result preview",
+    "remove": "Remove",
+    "removeTitle": "Remove these search details?",
+    "removeHint": "The {{language}} search details go back to the defaults.",
+    "removed": "Search details removed.",
+    "saved": "Search details saved.",
+    "errors": {
+      "title": "Keep the title to 70 characters or fewer.",
+      "description": "Keep the description to 170 characters or fewer.",
+      "slug": "Use small letters, digits and single hyphens only.",
+      "keywordsMany": "Use 20 keywords or fewer.",
+      "keywordLong": "Each keyword must be 50 characters or fewer.",
+      "empty": "Fill in at least one field."
+    }
   }
 }

@@ -702,5 +702,75 @@
     "requireScale": "Waage erforderlich",
     "requireScaleHint": "Die Menge muss von der Waage kommen; Eintippen wird abgelehnt.",
     "requireScaleShort": "Waage erforderlich"
+  },
+  "connectorCall": {
+    "tab": "Aufruf testen",
+    "title": "Aufruf testen",
+    "description": "Senden Sie eine echte Anfrage über einen Endpunkt dieses Connectors und sehen Sie die Antwort. Zugangsdaten werden nie angezeigt.",
+    "disabledTitle": "Der Connector ist aus",
+    "disabledHint": "Schalten Sie den Connector ein, um Aufrufe zu senden. Nutzen Sie den Endpunkttest für einen Probelauf.",
+    "noEndpoints": "Fügen Sie zuerst einen aktiven Endpunkt hinzu.",
+    "endpoint": "Endpunkt",
+    "chooseEndpoint": "Endpunkt wählen",
+    "endpointRequired": "Wählen Sie einen Endpunkt.",
+    "input": "Eingabe (JSON)",
+    "inputHint": "Ein JSON-Objekt. Seine Werte füllen die {{placeholder}}-Platzhalter des Endpunkts.",
+    "fillTemplate": "Aus Endpunkt füllen",
+    "send": "Aufruf senden",
+    "sending": "Wird gesendet…",
+    "realWarning": "Dies sendet eine echte Anfrage an den externen Dienst und wird im Aufrufprotokoll erfasst.",
+    "outcomes": {
+      "ok": "Erfolgreich",
+      "rejected": "Vom Dienst abgelehnt",
+      "failed": "Fehlgeschlagen"
+    }
+  },
+  "weigh": {
+    "nowTitle": "Jetzt wiegen",
+    "nowHint": "Liest das aktuelle Gewicht von der Waage. Es wird nichts verbraucht.",
+    "now": "Jetzt wiegen",
+    "nowEmpty": "Legen Sie den Artikel auf die Waage und drücken Sie dann Jetzt wiegen.",
+    "reading": "Wird gelesen…",
+    "age": "Alter der Messung",
+    "ageValue": "{{value}} s",
+    "scale": "Waage",
+    "chooseScale": "Waage wählen",
+    "read": "Von der Waage lesen",
+    "readFrom": "Von {{name}} lesen",
+    "filled": "Mit {{weight}} gefüllt",
+    "noScales": "Keine Waagen in dieser Filiale.",
+    "notWeightUnit": "Diese Einheit ist kein Gewicht und kann nicht von einer Waage gelesen werden.",
+    "offlineTitle": "{{name}} ist offline",
+    "offlineHint": "Von der Waage kam in der letzten Minute kein Signal. Prüfen Sie Kabel und Brückenprogramm oder geben Sie die Menge von Hand ein.",
+    "problems": {
+      "noReading": {
+        "title": "Noch keine Messung",
+        "hint": "Die Waage hat kein Gewicht gesendet. Prüfen Sie, ob sie eingeschaltet und verbunden ist."
+      },
+      "stale": {
+        "title": "Die Messung ist veraltet",
+        "hint": "Das letzte Gewicht ist zu alt. Prüfen Sie die Verbindung der Waage und versuchen Sie es erneut."
+      },
+      "unstable": {
+        "title": "Das Gewicht schwankt noch",
+        "hint": "Warten Sie, bis sich die Waage beruhigt hat, und versuchen Sie es erneut."
+      },
+      "used": {
+        "title": "Diese Messung wurde bereits verwendet",
+        "hint": "Legen Sie den nächsten Artikel auf die Waage und versuchen Sie es erneut."
+      },
+      "overload": {
+        "title": "Überlastet",
+        "hint": "Das Gewicht übersteigt die Tragkraft der Waage."
+      },
+      "empty": {
+        "title": "Die Waage ist leer",
+        "hint": "Legen Sie den Artikel auf die Waage und versuchen Sie es erneut."
+      },
+      "offline": {
+        "title": "Die Waage ist inaktiv",
+        "hint": "Schalten Sie die Waage in ihren Einstellungen ein oder wählen Sie eine andere Waage."
+      }
+    }
   }
 }

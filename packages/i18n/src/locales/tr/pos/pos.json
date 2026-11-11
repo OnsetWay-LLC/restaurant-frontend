@@ -869,7 +869,8 @@
       "last4": "4 hane girin.",
       "cardNumber": "Kart numaraları 12–40 haneli olur.",
       "aboveCard": "Kart en fazla {{amount}} ödeyebilir."
-    }
+    },
+    "scanHint": "Kartı okutun veya numarasını yazın."
   },
   "giftDesk": {
     "title": "Hediye kartları",
@@ -1076,5 +1077,61 @@
     "testPaper": "Kâğıt: {{paper}}",
     "testCopies_one": "{{count}} kopya",
     "testCopies_other": "{{count}} kopya"
+  },
+  "combos": {
+    "tab": "Kombolar",
+    "empty": "Burada kombo yok",
+    "badge": "Kombo",
+    "slotCount_one": "{{count}} seçim",
+    "slotCount_other": "{{count}} seçim",
+    "notSoldYet": "Kombolar henüz siparişe eklenemez",
+    "notSoldYetHint": "Fiyatını görmek için burada bir kombo oluşturabilirsiniz. Şimdi satmak için ürünlerini tek tek ekleyin.",
+    "notSoldYetShort": "Henüz kullanılamıyor",
+    "unavailable": {
+      "outside_schedule": "Şimdi değil",
+      "price_missing": "Fiyat yok",
+      "slot_unavailable": "Ürün eksik",
+      "component_unavailable": "Ürün eksik"
+    }
+  },
+  "rewards": {
+    "action": "Ödüller",
+    "title": "Sadakat ödülleri",
+    "hint": "Bu müşterinin buradaki puanlarıyla alabileceği ödüller.",
+    "kinds": {
+      "menu_item": "Bedava {{name}}",
+      "discount_percent": "Hesapta %{{value}} indirim",
+      "discount_amount": "Hesapta {{amount}} indirim"
+    },
+    "reason": "Sadakat ödülü: {{name}}",
+    "redeem": "{{points}} puana kullan",
+    "applied": "{{name}} siparişe eklendi.",
+    "redeemed": "{{name}} için puan harcandı",
+    "notOnOrder": "Ödül henüz siparişte değil",
+    "notOnOrderHint": "Puanlar zaten harcandı. Eklemek için tekrar deneyin; puanlar iki kez düşülmez.",
+    "manualApply": "Puanlar harcandı. Bu ödülü siparişe elle ekleyin.",
+    "applyAgain": "Ödülü siparişe ekle",
+    "notMember": "Bu müşteri sadakat programında değil.",
+    "none": "Kullanılabilir ödül yok",
+    "noneHint": "Müşterinin bu şubede bir ödül için yeterli puanı yok."
+  },
+  "discountRoom": {
+    "checking": "İndirim payı kontrol ediliyor…",
+    "left": "Kalan indirim payı",
+    "ofCap": "Toplam {{cap}}",
+    "ofCapUsed": "Toplam {{cap}} · {{used}} kullanıldı",
+    "noCap": "Bu siparişte toplam indirim sınırı yok.",
+    "blocked": "Bu siparişte elle indirim yapılamaz",
+    "blockedHint": "Zaten bir kampanya uygulanıyor, üstüne elle indirim eklenemez.",
+    "over": "Kalan {{amount}} tutarından fazla",
+    "overHint": "İndirimi siparişin toplam indirim sınırına sığacak şekilde azaltın.",
+    "approval": "Bir kampanya uygulanıyor: bu indirimi bir yönetici onaylar."
+  },
+  "quality": {
+    "onHold": "{{name}} kalite beklemesinde ve şu anda satılamaz."
+  },
+  "einvoice": {
+    "label": "E-fatura",
+    "pending": "E-fatura beklemede — geçerli bir vergi QR'ı değil"
   }
 }

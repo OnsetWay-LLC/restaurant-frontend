@@ -869,7 +869,8 @@
       "last4": "Enter 4 digits.",
       "cardNumber": "Card numbers are 12–40 digits.",
       "aboveCard": "The card can pay up to {{amount}}."
-    }
+    },
+    "scanHint": "Scan the card or type its number."
   },
   "giftDesk": {
     "title": "Gift cards",
@@ -1076,5 +1077,61 @@
     "testPaper": "Paper: {{paper}}",
     "testCopies_one": "{{count}} copy",
     "testCopies_other": "{{count}} copies"
+  },
+  "combos": {
+    "tab": "Combos",
+    "empty": "No combos here",
+    "badge": "Combo",
+    "slotCount_one": "{{count}} choice",
+    "slotCount_other": "{{count}} choices",
+    "notSoldYet": "Combos can't be added to an order yet",
+    "notSoldYetHint": "You can build a combo here to see its price. To sell it now, add its items one by one.",
+    "notSoldYetShort": "Not available yet",
+    "unavailable": {
+      "outside_schedule": "Not now",
+      "price_missing": "No price",
+      "slot_unavailable": "Item missing",
+      "component_unavailable": "Item missing"
+    }
+  },
+  "rewards": {
+    "action": "Rewards",
+    "title": "Loyalty rewards",
+    "hint": "Rewards this customer can get with their points here.",
+    "kinds": {
+      "menu_item": "Free {{name}}",
+      "discount_percent": "{{value}}% off the bill",
+      "discount_amount": "{{amount}} off the bill"
+    },
+    "reason": "Loyalty reward: {{name}}",
+    "redeem": "Redeem for {{points}} points",
+    "applied": "{{name}} added to the order.",
+    "redeemed": "Points spent for {{name}}",
+    "notOnOrder": "The reward isn't on the order yet",
+    "notOnOrderHint": "The points are already spent. Try again to add it — the points won't be taken twice.",
+    "manualApply": "The points are spent. Add this reward to the order by hand.",
+    "applyAgain": "Add the reward to the order",
+    "notMember": "This customer isn't in the loyalty program.",
+    "none": "No rewards available",
+    "noneHint": "The customer doesn't have enough points for a reward in this branch."
+  },
+  "discountRoom": {
+    "checking": "Checking the discount room…",
+    "left": "Discount room left",
+    "ofCap": "Out of {{cap}}",
+    "ofCapUsed": "Out of {{cap}} · {{used}} used",
+    "noCap": "No total discount limit on this order.",
+    "blocked": "A manual discount isn't allowed on this order",
+    "blockedHint": "A promotion already applies, and manual discounts can't be added on top.",
+    "over": "This is more than the {{amount}} left",
+    "overHint": "Lower the discount to fit the order's total discount limit.",
+    "approval": "A promotion applies: a manager approves this discount."
+  },
+  "quality": {
+    "onHold": "{{name}} is on a quality hold and can't be sold right now."
+  },
+  "einvoice": {
+    "label": "E-invoice",
+    "pending": "E-invoice pending — not a valid tax QR"
   }
 }

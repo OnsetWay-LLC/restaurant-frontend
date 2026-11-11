@@ -880,13 +880,15 @@
       "checkStatus": "检查状态",
       "resubmit": "重建并发送",
       "cancel": "取消单据",
-      "reportOriginal": "报告原发票"
+      "reportOriginal": "报告原发票",
+      "archive": "立即归档"
     },
     "done": {
       "retry": "已重新发送。",
       "resubmit": "已重建并发送。",
       "cancel": "单据已取消。",
-      "report-original": "原发票已排队；此贷项通知单等待其完成。"
+      "report-original": "原发票已排队；此贷项通知单等待其完成。",
+      "archive": "电子发票已归档。"
     },
     "cancel": {
       "title": "取消此单据",
@@ -951,6 +953,9 @@
       "EG_RECEIVER": "买方信息缺失或有误。",
       "EG_BUYER_REQUIRED": "合计达到 150,000 埃及镑或以上时，需要买方的身份证号和姓名。",
       "other": "数据校验失败。"
+    },
+    "rejection": {
+      "title": "被拒绝的原因"
     }
   },
   "einSettings": {
@@ -1082,5 +1087,26 @@
         "otp": "请输入 6 位验证码。"
       }
     }
+  },
+  "saleEin": {
+    "title": "电子发票",
+    "off": "此销售未启用电子发票。",
+    "qr": "电子发票二维码",
+    "statuses": {
+      "draft": "草稿",
+      "pending": "等待发送",
+      "submitted": "已发送,等待回复",
+      "accepted": "已接受",
+      "rejected": "已拒绝",
+      "failed": "失败",
+      "cancelled": "已取消",
+      "queued": "排队中",
+      "none": "尚未发送"
+    },
+    "placeholderHint": "此二维码为临时码,税务机关接受发票前不是有效的税务二维码。",
+    "attention": "税务机关未接受此发票。请打开电子发票进行修正。",
+    "submit": "提交电子发票",
+    "submitted": "已提交电子发票。",
+    "open": "打开电子发票"
   }
 }

@@ -691,6 +691,21 @@
       "maxDimensionsHint": "Wie viele Analysedimensionen das Restaurant haben darf.",
       "days": "Tage",
       "hours": "Stunden"
+    },
+    "dimensionTags": {
+      "title": "Dimensions-Tags",
+      "description": "Wählen Sie die Dimensionswerte einer Filiale oder Kostenstelle für Analyseberichte aus.",
+      "record": "Datensatz",
+      "entityType": "Zuordnen für",
+      "entities": {
+        "branch": "Filiale",
+        "cost_center": "Kostenstelle"
+      },
+      "chooseCenter": "Kostenstelle wählen",
+      "pickFirst": "Wählen Sie einen Datensatz, um seine Dimensionswerte zu sehen.",
+      "noDimensions": "Noch keine Dimensionen. Fügen Sie sie auf der Seite Dimensionen hinzu.",
+      "noValues": "Diese Dimension hat noch keine Werte.",
+      "saved": "Dimensions-Tags gespeichert."
     }
   }
 }
