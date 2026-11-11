@@ -31,6 +31,7 @@ import {
 import {
   useChannelTax,
   useItemTax,
+  type MenuOwner,
 } from "./item-extras";
 
 import {
@@ -50,8 +51,19 @@ const DEFAULT = "default";
  */
 export function ItemTaxTab({
   item,
+  owner,
+  fallbackLabel,
+  hint,
 }: {
-  item: MenuItemDetail;
+  item: Pick<MenuItemDetail, "id">;
+  owner?: MenuOwner;
+
+  /*
+   * The "no group of its own" choice (combos:
+   * "use the combo's").
+   */
+  fallbackLabel?: string;
+  hint?: (name: string) => string;
 }) {
   const {
     t,
@@ -64,7 +76,7 @@ export function ItemTaxTab({
     useErrorToast();
 
   const tax =
-    useItemTax(item.id);
+    useItemTax(item.id, owner);
 
   const groups =
     useTaxGroups();
@@ -94,7 +106,7 @@ export function ItemTaxTab({
   return (
     <Section
       title={t("tax.title")}
-      description={t("tax.hint", { name: nameOf(fallback) })}
+      description={hint ? hint(nameOf(fallback)) : t("tax.hint", { name: nameOf(fallback) })}
     >
       <div className="overflow-x-auto">
         <Table>
@@ -125,12 +137,12 @@ export function ItemTaxTab({
                         if (code === own) return;
 
                         void save
-                          .mutateAsync({ id: item.id, channel, code })
+                          .mutateAsync({ id: item.id, channel, code, base: owner })
                           .then(() => toast.success(t("tax.saved")))
                           .catch(showError);
                       }}
                       options={[
-                        { value: DEFAULT, label: t("tax.useItems") },
+                        { value: DEFAULT, label: fallbackLabel ?? t("tax.useItems") },
                         ...(groups.data ?? []).filter((group) => group.isActive || group.code === own).map((group) => ({ value: group.code, label: group.name })),
                       ]}
                     />

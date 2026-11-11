@@ -9,6 +9,7 @@ import {
 
 import {
   Coffee,
+  Layers,
   LayoutGrid,
   Minus,
   Plus,
@@ -73,6 +74,10 @@ import {
 import {
   OrderPanel,
 } from "./OrderPanel";
+
+import {
+  PosCombos,
+} from "./combos/PosCombos";
 
 import {
   OrderSheets,
@@ -478,6 +483,7 @@ export function OrderView() {
           <div className="flex gap-3 overflow-x-auto pb-1" role="tablist" aria-label={t("menu.categories")}>
             <CategoryCard selected={sectionId === "quick"} name={t("favorites.tab")} count={null} icon={<Sparkles aria-hidden="true" className="size-6" />} image={null} onClick={() => setSectionId("quick")} />
             <CategoryCard selected={sectionId === "all"} name={t("menu.all")} count={allItems.size} image={null} onClick={() => setSectionId("all")} />
+            {Boolean(menu?.combos.length) && <CategoryCard selected={sectionId === "combos"} name={t("combos.tab")} count={null} icon={<Layers aria-hidden="true" className="size-6" />} image={null} onClick={() => setSectionId("combos")} />}
             {(menu?.sections ?? []).map((section) => (
               <CategoryCard
                 key={section.id}
@@ -497,6 +503,8 @@ export function OrderView() {
                 <Skeleton key={index} className="h-60 rounded-2xl" />
               ))}
             </div>
+          ) : sectionId === "combos" ? (
+            <PosCombos combos={menu?.combos ?? []} currency={currency} search={pos.menuSearch} />
           ) : sectionId === "quick" ? (
             quickGroups.length === 0 ? (
               <div className="rounded-2xl border border-border bg-surface py-10">

@@ -118,33 +118,39 @@ export function channelRows(prices: ItemPrices | undefined): ChannelPrice[] {
   return SALES_CHANNELS.map((channel) => prices?.channels.find((row) => row.channel === channel) ?? { channel, price: null, effective_price: prices?.base_price ?? null });
 }
 
-const path = (id: string) => `/menu/items/${id}`;
+/*
+ * Combos answer the same prices and tax
+ * endpoints (v2.0 §2.11): `base` picks which.
+ */
+export type MenuOwner = "/menu/items" | "/menu/combos";
+
+const path = (id: string, base: MenuOwner = "/menu/items") => `${base}/${id}`;
 
 // ---------- prices (§6) ----------
-export function useItemPrices(id: string) {
-  return useMenuQuery(["item-prices", id], () => menuGet<ItemPrices>(`${path(id)}/prices`));
+export function useItemPrices(id: string, base: MenuOwner = "/menu/items") {
+  return useMenuQuery(["item-prices", base, id], () => menuGet<ItemPrices>(`${path(id, base)}/prices`));
 }
 
 export function useChannelPrice() {
-  return useMenuMutation(({ id, channel, price }: { id: string; channel: SalesChannel; price: number | null }) =>
-    price === null ? menuSend<ItemPrices>("delete", `${path(id)}/prices/${channel}`) : menuSend<ItemPrices>("put", `${path(id)}/prices/${channel}`, { price }),
+  return useMenuMutation(({ id, channel, price, base }: { id: string; channel: SalesChannel; price: number | null; base?: MenuOwner }) =>
+    price === null ? menuSend<ItemPrices>("delete", `${path(id, base)}/prices/${channel}`) : menuSend<ItemPrices>("put", `${path(id, base)}/prices/${channel}`, { price }),
   );
 }
 
 export function useBranchPrice() {
-  return useMenuMutation(({ id, branchId, channel, price }: { id: string; branchId: string; channel: SalesChannel; price: number | null }) =>
-    price === null ? menuSend<ItemPrices>("delete", `${path(id)}/branch-prices/${branchId}/${channel}`) : menuSend<ItemPrices>("put", `${path(id)}/branch-prices/${branchId}`, { channel, price }),
+  return useMenuMutation(({ id, branchId, channel, price, base }: { id: string; branchId: string; channel: SalesChannel; price: number | null; base?: MenuOwner }) =>
+    price === null ? menuSend<ItemPrices>("delete", `${path(id, base)}/branch-prices/${branchId}/${channel}`) : menuSend<ItemPrices>("put", `${path(id, base)}/branch-prices/${branchId}`, { channel, price }),
   );
 }
 
 // ---------- tax per channel (§7) ----------
-export function useItemTax(id: string) {
-  return useMenuQuery(["item-tax", id], () => menuGet<ItemTaxGroups>(`${path(id)}/tax-groups`));
+export function useItemTax(id: string, base: MenuOwner = "/menu/items") {
+  return useMenuQuery(["item-tax", base, id], () => menuGet<ItemTaxGroups>(`${path(id, base)}/tax-groups`));
 }
 
 export function useChannelTax() {
-  return useMenuMutation(({ id, channel, code }: { id: string; channel: SalesChannel; code: string | null }) =>
-    code === null ? menuSend<ItemTaxGroups>("delete", `${path(id)}/tax-groups/${channel}`) : menuSend<ItemTaxGroups>("put", `${path(id)}/tax-groups/${channel}`, { tax_group_code: code }),
+  return useMenuMutation(({ id, channel, code, base }: { id: string; channel: SalesChannel; code: string | null; base?: MenuOwner }) =>
+    code === null ? menuSend<ItemTaxGroups>("delete", `${path(id, base)}/tax-groups/${channel}`) : menuSend<ItemTaxGroups>("put", `${path(id, base)}/tax-groups/${channel}`, { tax_group_code: code }),
   );
 }
 

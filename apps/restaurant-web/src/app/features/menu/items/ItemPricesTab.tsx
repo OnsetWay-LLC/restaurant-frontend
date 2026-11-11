@@ -54,6 +54,7 @@ import {
   useChannelPrice,
   useItemPrices,
   type ChannelPrice,
+  type MenuOwner,
   type SalesChannel,
 } from "./item-extras";
 
@@ -70,10 +71,12 @@ function ChannelRow({
   itemId,
   row,
   currency,
+  owner,
 }: {
   itemId: string;
   row: ChannelPrice;
   currency: string;
+  owner?: MenuOwner;
 }) {
   const {
     t,
@@ -106,7 +109,7 @@ function ChannelRow({
   const submit =
     async (price: number | null) => {
       try {
-        await save.mutateAsync({ id: itemId, channel: row.channel, price });
+        await save.mutateAsync({ id: itemId, channel: row.channel, price, base: owner });
         toast.success(t("prices.saved"));
 
         if (price === null) setValue("");
@@ -172,8 +175,12 @@ function ChannelRow({
  */
 export function ItemPricesTab({
   item,
+  owner,
+  missingHint,
 }: {
-  item: MenuItemDetail;
+  item: Pick<MenuItemDetail, "id" | "is_open_price" | "base_currency">;
+  owner?: MenuOwner;
+  missingHint?: (currencies: string) => string;
 }) {
   const {
     t,
@@ -194,7 +201,7 @@ export function ItemPricesTab({
     useBranchContext();
 
   const prices =
-    useItemPrices(item.id);
+    useItemPrices(item.id, owner);
 
   const branchPrice =
     useBranchPrice();
@@ -264,7 +271,7 @@ export function ItemPricesTab({
       if (!branchId || priceProblem(price)) return;
 
       try {
-        await branchPrice.mutateAsync({ id: item.id, branchId, channel, price: toAmount(price) });
+        await branchPrice.mutateAsync({ id: item.id, branchId, channel, price: toAmount(price), base: owner });
         toast.success(t("prices.saved"));
         setPrice("");
         setTried(false);
@@ -278,7 +285,7 @@ export function ItemPricesTab({
       {Boolean(data.missing_currencies?.length) && (
         <InfoBanner
           tone="warning"
-          title={t("prices.missingCurrencies", { currencies: new Intl.ListFormat(language).format(data.missing_currencies ?? []) })}
+          title={(missingHint ?? ((currencies: string) => t("prices.missingCurrencies", { currencies })))(new Intl.ListFormat(language).format(data.missing_currencies ?? []))}
         />
       )}
 
@@ -301,6 +308,7 @@ export function ItemPricesTab({
                 <ChannelRow
                   key={`${row.channel}-${row.price ?? ""}`}
                   itemId={item.id}
+                  owner={owner}
                   row={row}
                   currency={base}
                 />
@@ -341,7 +349,7 @@ export function ItemPricesTab({
                         disabled={branchPrice.isPending}
                         onClick={() => {
                           void branchPrice
-                            .mutateAsync({ id: item.id, branchId: row.branch_id, channel: row.channel, price: null })
+                            .mutateAsync({ id: item.id, branchId: row.branch_id, channel: row.channel, price: null, base: owner })
                             .then(() => toast.success(t("prices.saved")))
                             .catch(showError);
                         }}

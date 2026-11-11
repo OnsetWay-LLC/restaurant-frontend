@@ -1,4 +1,8 @@
 import {
+  useMemo,
+} from "react";
+
+import {
   DigitalMenu,
   type DigitalMenuProps,
 } from "@onsetway/menu-renderer";
@@ -7,6 +11,10 @@ import {
   MEDIA_BASE,
   useGuestText,
 } from "../guest-text";
+
+import {
+  menuForMode,
+} from "./ordering-menu";
 
 /*
  * ==========================================
@@ -40,9 +48,12 @@ export type OrderingMenuProps = Omit<DigitalMenuProps, "language" | "mediaBase" 
   mode: OrderingMode;
 };
 
-export function OrderingMenu({ mode, className = "", branding, ...rest }: OrderingMenuProps) {
+export function OrderingMenu({ mode, className = "", branding, menu, ...rest }: OrderingMenuProps) {
   const { language } = useGuestText();
   const shown = mode === "browse" ? { ...branding, digital: { ...branding.digital, orderingEnabled: false } } : branding;
 
-  return <DigitalMenu {...rest} branding={shown} language={language} mediaBase={MEDIA_BASE} large={mode === "kiosk"} className={`h-full ${className}`} />;
+  // combos only where nothing is ordered (ordering-menu.ts)
+  const sold = useMemo(() => menuForMode(menu, mode), [menu, mode]);
+
+  return <DigitalMenu {...rest} menu={sold} branding={shown} language={language} mediaBase={MEDIA_BASE} large={mode === "kiosk"} className={`h-full ${className}`} />;
 }
