@@ -73,6 +73,10 @@ import {
 } from "./payments.logic";
 
 import {
+  WeighNowCard,
+} from "./ScaleWeigh";
+
+import {
   ManualReadingSheet,
   ScaleSheet,
   TareSheet,
@@ -195,6 +199,7 @@ export function ScaleDetailPage() {
             label: t("scales.overview"),
             content: scale && (
               <div className="space-y-4">
+                <WeighNowCard scale={scale} />
                 <Card title={t("scales.lastReading")}>
                   <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
                     <p className="text-3xl font-bold tabular-nums text-fg"><bdi>{formatWeight(readingWeight(last), last?.unit ?? scale.unit, language, scale.decimals ?? 3)}</bdi></p>

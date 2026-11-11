@@ -28,6 +28,10 @@ import type {
 } from "./recon-csv";
 
 import type {
+  WeighResult,
+} from "./scale-weigh.logic";
+
+import type {
   Connector,
   ConnectorCallResult,
   ConnectorEndpoint,
@@ -194,6 +198,14 @@ export const useTestEndpoint = () =>
     send<ConnectorCallResult>("post", `/connectors/${connectorId}/endpoints/${id}/actions/test`, { ...(input === undefined ? {} : { input }), dry_run: dryRun }),
   );
 
+/*
+ * A live call (cnx.connector.call). Always 200:
+ * the result says ok / status / error / data.
+ * Refreshes the logs.
+ */
+export const useCallConnector = () =>
+  usePayMutation(({ connectorId, body }: { connectorId: string; body: Record<string, unknown> }) => send<ConnectorCallResult>("post", `/connectors/${connectorId}/actions/call`, body));
+
 export const useConnectorLogs = (params: Params) => usePayQuery(["logs", params], async () => pagedOf<ConnectorLog>(await get<unknown>("/connectors/logs", params)));
 
 export const useConnectorLog = (id: string | null) => usePayQuery(["log", id], () => get<ConnectorLog>(`/connectors/logs/${id}`), Boolean(id));
@@ -217,7 +229,23 @@ export const useScaleReadings = (id: string | undefined, limit: number) => usePa
 
 export const useManualReading = () => usePayMutation(({ id, body }: { id: string; body: Record<string, unknown> }) => send<ScaleReading>("post", `/devices/scales/${id}/readings/manual`, body));
 
-export const useScaleItemConfigs = (params: Params = {}) => usePayQuery(["item-config", params], async () => pagedOf<ScaleItemConfig>(await get<unknown>("/devices/scales/item-config", params)));
+// ---------- §8.2 weigh + consume ----------
+/*
+ * A fresh weight (scl.scale.read). Never cached:
+ * every press asks the scale again.
+ */
+export const weighScale = (id: string, query: Record<string, string | number>) => get<WeighResult>(`/devices/scales/${id}/weigh`, query);
+
+export const useWeighScale = () => usePayMutation(({ id, query }: { id: string; query: Record<string, string | number> }) => weighScale(id, query));
+
+/*
+ * Marks a reading as used (scl.reading.consume);
+ * once only.
+ */
+export const useConsumeReading = () =>
+  usePayMutation(({ readingId, body }: { readingId: string; body: Record<string, unknown> }) => send<unknown>("post", `/devices/scales/readings/${readingId}/actions/consume`, body));
+
+export const useScaleItemConfigs =(params: Params = {}) => usePayQuery(["item-config", params], async () => pagedOf<ScaleItemConfig>(await get<unknown>("/devices/scales/item-config", params)));
 
 /*
  * PUT = add or replace the row for scope + item.

@@ -137,14 +137,15 @@ export function ProductionOrdersPage() {
   const language = i18n.resolvedLanguage ?? "en";
   const nameOf = useRecipeName();
   const canCreate = useCan(PRD.create);
-  const list = useListUrlState(["status", "recipe", "from", "to"]);
+  const list = useListUrlState(["status", "recipe", "from", "to", "branch"]);
   const recipes = useRecipes({ recipe_type: "prep" });
   const branchId = useCurrentBranchId();
   const [making, setMaking] = useState(false);
   const query = prd.useAreaQuery<unknown>(["orders"], ORDERS, {
     status: list.filters.status,
     recipe_id: list.filters.recipe,
-    branch_id: branchId || undefined,
+    // a quality drilldown (K4 §9) names its branch
+    branch_id: list.filters.branch || branchId || undefined,
     from: list.filters.from,
     to: list.filters.to,
     page: list.page,

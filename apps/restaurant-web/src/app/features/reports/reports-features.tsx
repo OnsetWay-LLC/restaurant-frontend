@@ -1,6 +1,7 @@
 import {
   ArrowDownUp,
   FileBarChart,
+  FileCog,
   FileSpreadsheet,
   Landmark,
   PackageSearch,
@@ -14,6 +15,14 @@ import type {
 import {
   RPT,
 } from "./centre/centre-logic";
+
+import {
+  CUSTOM_PERMISSION,
+} from "./centre/custom-report-logic";
+
+import {
+  CustomReportsPage,
+} from "./centre/CustomReportsPage";
 
 import {
   DataTransferPage,
@@ -80,6 +89,17 @@ export const REPORTS_FEATURES: FeatureDefinition[] = [
     icon: PackageSearch,
     permission: RPT.print,
     element: <OperationsReportsPage />,
+  },
+  {
+    key: "reports-custom",
+    section: "reports",
+    tenantOnly: true,
+    path: "reports/custom",
+    labelKey: "navigation.reportsCustom",
+    descriptionKey: "features.reportsCustom",
+    icon: FileCog,
+    permission: CUSTOM_PERMISSION,
+    element: <CustomReportsPage />,
   },
   {
     key: "reports-exports",

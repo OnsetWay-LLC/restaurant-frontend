@@ -399,7 +399,12 @@ export function SpecSheet({
   submitLabel?: ReactNode;
   destructive?: boolean;
   size?: "sm" | "md" | "lg";
-  extra?: (values: FormValues) => ReactNode;
+  /*
+   * Extra content below the fields; `set`
+   * changes values (e.g. a quantity read from a
+   * scale).
+   */
+  extra?: (values: FormValues, set: (patch: FormValues) => void) => ReactNode;
   onValuesChange?: (values: FormValues) => void;
   /*
    * A rule across fields: the message blocks
@@ -416,6 +421,13 @@ export function SpecSheet({
   const [busy, setBusy] = useState(false);
   const problems = formProblems(specs, values);
   const rule = validate?.(values) ?? null;
+
+  const change = (patch: FormValues) => {
+    const next = { ...values, ...patch };
+
+    setValues(next);
+    onValuesChange?.(next);
+  };
 
   return (
     <FormSheet
@@ -449,12 +461,7 @@ export function SpecSheet({
         specs={specs}
         values={values}
         problems={tried ? problems : undefined}
-        onChange={(patch) => {
-          const next = { ...values, ...patch };
-
-          setValues(next);
-          onValuesChange?.(next);
-        }}
+        onChange={change}
       />
       {tried && rule && (
         <InfoBanner
@@ -462,7 +469,7 @@ export function SpecSheet({
           title={rule}
         />
       )}
-      {extra?.(values)}
+      {extra?.(values, change)}
     </FormSheet>
   );
 }

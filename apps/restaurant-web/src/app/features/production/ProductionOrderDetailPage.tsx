@@ -59,6 +59,20 @@ import {
 } from "../recipes/recipes-common";
 
 import {
+  ScaleReadButton,
+  type ScaleRead,
+} from "../payments/ScaleWeigh";
+
+import {
+  useConsumeAfterSave,
+} from "../payments/scale-consume";
+
+import {
+  shouldConsume,
+  weightUnitOf,
+} from "../payments/scale-weigh.logic";
+
+import {
   pct,
   qty,
   todayIso,
@@ -132,6 +146,8 @@ function PickSheet({
   const canReset = useCan(PRD.resetLock);
   const send = prd.useAreaSend();
   const run = useRun();
+  const consumeAfterSave = useConsumeAfterSave();
+  const [reading, setReading] = useState<ScaleRead | null>(null);
   const [values, setValues] = useState<PickValues & { pickedByLabel: string }>({
     qty: qty(line.required_qty ?? line.planned_qty).replace("—", ""),
     pickedBy: "",
@@ -168,6 +184,9 @@ function PickSheet({
 
         try {
           await send.mutateAsync({ path: `${ORDERS}/${order.id}/pick-lines/${line.id}/pick`, body: pickBody(values, me) });
+
+          if (shouldConsume(reading, values.qty)) await consumeAfterSave(reading?.readingId, "other", order.id);
+
           onOpenChange();
         } catch (error) {
           const api = toApiError(error);
@@ -222,6 +241,16 @@ function PickSheet({
             onChange={(event) => set({ qty: event.target.value })}
           />
         </FormField>
+        <div className="sm:col-span-2">
+          <ScaleReadButton
+            branchId={order.branch_id}
+            unit={weightUnitOf(line.uom_code ?? line.base_uom_code)}
+            onRead={(read) => {
+              setReading(read);
+              set({ qty: read.qty });
+            }}
+          />
+        </div>
         <FieldInput
           spec={{ key: "picked_by", label: t("pick.pickedBy"), kind: "user", hint: t("pick.pickedByHint") }}
           values={{ picked_by: values.pickedBy, picked_by__label: values.pickedByLabel }}
@@ -341,6 +370,8 @@ function CommitSheet({ order, onOpenChange }: { order: OrderDetail; onOpenChange
   const { t } = useTranslation("restaurant/production");
   const showError = useErrorToast();
   const send = prd.useAreaSend();
+  const consumeAfterSave = useConsumeAfterSave();
+  const [reading, setReading] = useState<ScaleRead | null>(null);
   const unpicked = (order.pick_lines ?? []).some((line) => !line.picked_at);
   const [values, setValues] = useState({ actual: qty(order.planned_qty).replace("—", ""), expiry: "", allowUnpicked: false, notes: "" });
   const [tried, setTried] = useState(false);
@@ -368,6 +399,9 @@ function CommitSheet({ order, onOpenChange }: { order: OrderDetail; onOpenChange
             path: `${ORDERS}/${order.id}/commit`,
             body: { actual_qty: Number(values.actual.replace(",", ".")), expiry_date: values.expiry, ...(values.allowUnpicked ? { allow_unpicked: true } : {}), ...(values.notes.trim() ? { notes: values.notes.trim() } : {}) },
           });
+
+          if (shouldConsume(reading, values.actual)) await consumeAfterSave(reading?.readingId, "other", order.id);
+
           onOpenChange();
         } catch (error) {
           showError(error);
@@ -390,6 +424,16 @@ function CommitSheet({ order, onOpenChange }: { order: OrderDetail; onOpenChange
             onChange={(event) => set({ actual: event.target.value })}
           />
         </FormField>
+        <div className="sm:col-span-2 sm:order-last">
+          <ScaleReadButton
+            branchId={order.branch_id}
+            unit={weightUnitOf(order.uom_code)}
+            onRead={(read) => {
+              setReading(read);
+              set({ actual: read.qty });
+            }}
+          />
+        </div>
         <FormField
           id="commit-expiry"
           label={t("commit.expiry")}
@@ -453,6 +497,8 @@ export function ProductionOrderDetailPage() {
   const canRework = useCan(PRD.reworkCreate);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [line, setLine] = useState<PickLine | null>(null);
+  const [spoilageRead, setSpoilageRead] = useState<ScaleRead | null>(null);
+  const consumeAfterSave = useConsumeAfterSave();
   const order = query.data;
   const notFound = toApiError(query.error).status === 404;
   const stage = order ? orderStage(order) : "planned";
@@ -463,7 +509,10 @@ export function ProductionOrderDetailPage() {
   const requirePin = settingRow?.effective_require_pick_pin ?? true;
   const reasonOptions = (reasons.data ?? []).filter((row) => row.is_active !== false).map((row) => ({ value: row.id, label: reasonName(row, language) }));
   const path = `${ORDERS}/${id}`;
-  const close = () => setSheet(null);
+  const close = () => {
+    setSheet(null);
+    setSpoilageRead(null);
+  };
 
   const facts: [string, string][] = order
     ? [
@@ -791,12 +840,24 @@ export function ProductionOrderDetailPage() {
             { key: "qty", label: t("pick.qty"), kind: "number", required: true, min: 0.0001 },
             { key: "notes", label: t("orders.notes"), kind: "textarea" },
           ]}
-          onSubmit={(values) =>
-            send.mutateAsync({
+          extra={(_values, set) => (
+            <ScaleReadButton
+              branchId={order.branch_id}
+              unit={weightUnitOf(order.uom_code)}
+              onRead={(read) => {
+                setSpoilageRead(read);
+                set({ qty: read.qty });
+              }}
+            />
+          )}
+          onSubmit={async (values) => {
+            await send.mutateAsync({
               path: `${path}/spoilage`,
               body: { reason_id: values.reason_id, ...(values.batch_id ? { batch_id: values.batch_id } : {}), qty: Number(values.qty.replace(",", ".")), ...(values.notes?.trim() ? { notes: values.notes.trim() } : {}) },
-            })
-          }
+            });
+
+            if (shouldConsume(spoilageRead, values.qty)) await consumeAfterSave(spoilageRead?.readingId, "other", order.id);
+          }}
           onOpenChange={close}
         />
       )}

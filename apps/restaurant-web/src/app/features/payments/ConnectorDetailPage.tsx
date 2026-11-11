@@ -57,6 +57,10 @@ import {
 } from "../../templates/DetailPageTemplate";
 
 import {
+  ConnectorCallPanel,
+} from "./ConnectorCallPanel";
+
+import {
   ConnectorSheet,
   CredentialsSheet,
   EndpointSheet,
@@ -228,6 +232,15 @@ export function ConnectorDetailPage() {
               </Card>
             ),
           },
+          ...(canCall && connector
+            ? [
+                {
+                  value: "call",
+                  label: t("connectorCall.tab"),
+                  content: <ConnectorCallPanel connector={connector} enabled={enabled} />,
+                },
+              ]
+            : []),
           {
             value: "credentials",
             label: t("connectors.credentials"),
