@@ -66,12 +66,16 @@ import {
   ASSIGN_ROLE_DEFAULTS,
   assignRoleSchema,
   buildAssignRoleRequest,
+  CFO_ROLE_CODE,
+  cfoBlocksRole,
+  cfoConflict,
   type AssignRoleValues,
 } from "../assign-role";
 
 import {
   useAssignRole,
   useRoleCatalog,
+  useUserRoles,
 } from "../users.queries";
 
 import type {
@@ -191,6 +195,8 @@ export function AssignRoleSheet({
           "roleId",
         ACCOUNTING_ROLE_SCOPE_INVALID:
           "branchIds",
+        CFO_ROLE_EXCLUSIVE:
+          "roleId",
       },
     });
 
@@ -226,6 +232,32 @@ export function AssignRoleSheet({
       (role) =>
         role.id ===
         selectedRoleId,
+    );
+
+  /*
+   * The CFO holds no other role (and vice
+   * versa): roles that would break that can't
+   * be picked, and the reason is shown.
+   */
+  const userRolesQuery =
+    useUserRoles(
+      user.id,
+      false,
+      open,
+    );
+
+  const activeCodes =
+    (userRolesQuery.data ?? [])
+      .filter((row) => row.isActive)
+      .map((row) => row.role.code);
+
+  const holdsCfo =
+    activeCodes.includes(CFO_ROLE_CODE);
+
+  const conflict =
+    cfoConflict(
+      selectedRole?.code,
+      activeCodes,
     );
 
   /*
@@ -300,6 +332,12 @@ export function AssignRoleSheet({
   const onSubmit =
     submit(
       async (values) => {
+        if (conflict) {
+          form.setError("roleId", { message: t(`assign.cfo.${conflict}`) });
+
+          return;
+        }
+
         await assignRole.mutateAsync(
           buildAssignRoleRequest(
             values,
@@ -388,6 +426,14 @@ export function AssignRoleSheet({
           </div>
         ) : (
           <div className="space-y-3">
+            {(holdsCfo || conflict) && (
+              <InfoBanner
+                tone="warning"
+                icon={<ShieldAlert />}
+                title={t("assign.cfo.title")}
+                description={t(holdsCfo ? "assign.cfo.cfoHasOnlyCfo" : "assign.cfo.cfoNeedsNoOtherRoles")}
+              />
+            )}
             <SearchBar
               value={search}
               onValueChange={setSearch}
@@ -427,7 +473,8 @@ export function AssignRoleSheet({
                         value:
                           role.id,
                         disabled:
-                          !role.isActive,
+                          !role.isActive ||
+                          cfoBlocksRole(role.code, activeCodes),
                         title:
                           roleLabel(role),
                         description: [

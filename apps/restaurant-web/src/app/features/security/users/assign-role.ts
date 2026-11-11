@@ -50,3 +50,34 @@ export function buildAssignRoleRequest(values: AssignRoleValues): AssignRoleRequ
     scope_id: [...new Set(values.branchIds)],
   };
 }
+
+/*
+ * ==========================================
+ * CFO IS A ROLE ON ITS OWN
+ * ==========================================
+ *
+ * The head-office CFO holds the CFO role only:
+ * a user with CFO gets no other role, and a
+ * user who already has another role can't be
+ * given CFO (owner's decision, 2026-11-11).
+ * The server is asked to enforce it too
+ * (CFO_ROLE_EXCLUSIVE).
+ */
+export const CFO_ROLE_CODE = "CFO";
+
+export type CfoConflict = "cfoHasOnlyCfo" | "cfoNeedsNoOtherRoles";
+
+export function cfoConflict(selectedCode: string | null | undefined, activeCodes: readonly string[]): CfoConflict | null {
+  if (!selectedCode) return null;
+
+  const others = activeCodes.filter((code) => code !== CFO_ROLE_CODE);
+
+  if (selectedCode === CFO_ROLE_CODE) return others.length > 0 ? "cfoNeedsNoOtherRoles" : null;
+
+  return activeCodes.includes(CFO_ROLE_CODE) ? "cfoHasOnlyCfo" : null;
+}
+
+/* Which roles can't be picked for this user at all. */
+export function cfoBlocksRole(roleCode: string, activeCodes: readonly string[]): boolean {
+  return cfoConflict(roleCode, activeCodes) !== null;
+}

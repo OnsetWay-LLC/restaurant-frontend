@@ -3625,7 +3625,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
    */
   {
     key: "menu-branding",
-    section: "settings",
+    section: "menu",
     tenantOnly: true,
     path: "settings/menu-branding",
     labelKey: "navigation.menuBranding",
