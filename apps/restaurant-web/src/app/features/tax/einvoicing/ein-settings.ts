@@ -10,7 +10,15 @@
  */
 export type FieldType = "string" | "secret" | "number" | "boolean" | "select";
 
-export type FieldOption = string | number | { value: string | number; label?: string | null };
+export type FieldOption = string | number | { value: string | number; label?: string | null; label_i18n?: LocalTexts | null };
+
+/*
+ * Proposed (backend request): the server's
+ * texts per language ({ ar, en, ... }). Until
+ * it sends them, the English text is shown.
+ */
+export type LocalTexts = Record<string, string>;
+export type LocalLists = Record<string, string[]>;
 
 export interface FieldSpec {
   key: string;
@@ -21,6 +29,8 @@ export interface FieldSpec {
   options?: FieldOption[] | null;
   default?: unknown;
   help?: string | null;
+  label_i18n?: LocalTexts | null;
+  help_i18n?: LocalTexts | null;
 }
 
 export type EinCountryStatus = "implemented" | "interface_ready";
@@ -37,6 +47,9 @@ export interface EinCountry {
   legal_dates?: string[];
   docs_urls?: string[];
   notes?: string[];
+  required_from_restaurant_i18n?: LocalLists | null;
+  legal_dates_i18n?: LocalLists | null;
+  notes_i18n?: LocalLists | null;
   enabled: boolean;
   environment: "sandbox" | "production" | null;
   configured?: boolean;
@@ -109,8 +122,25 @@ export function optionValue(option: FieldOption): string {
   return typeof option === "object" && option !== null ? String(option.value) : String(option);
 }
 
-export function optionLabel(option: FieldOption): string {
-  return typeof option === "object" && option !== null ? String(option.label ?? option.value) : String(option);
+export function optionLabel(option: FieldOption, language = "en"): string {
+  return typeof option === "object" && option !== null ? localText(option.label_i18n, language, String(option.label ?? option.value)) : String(option);
+}
+
+/*
+ * The server text in the reader's language,
+ * else the one it always sends.
+ */
+export function localText(texts: LocalTexts | null | undefined, language: string, fallback: string): string {
+  const base = language.split("-")[0];
+
+  return texts?.[language]?.trim() || texts?.[base]?.trim() || fallback;
+}
+
+export function localList(lists: LocalLists | null | undefined, language: string, fallback: readonly string[] | undefined): string[] {
+  const base = language.split("-")[0];
+  const picked = lists?.[language] ?? lists?.[base];
+
+  return Array.isArray(picked) && picked.length ? picked : [...(fallback ?? [])];
 }
 
 function configText(spec: FieldSpec, value: unknown): string | boolean {
@@ -126,7 +156,10 @@ export function formValues(settings: EinSettings): FormValues {
   for (const spec of settings.config_fields ?? []) {
     const saved = settings.config?.[spec.key];
 
-    config[spec.key] = configText(spec, saved === undefined ? spec.default : saved);
+    // nothing saved yet (or saved empty): the server's default fills it
+    const empty = saved === undefined || saved === null || saved === "";
+
+    config[spec.key] = configText(spec, empty && spec.default !== undefined ? spec.default : saved);
   }
 
   const credentials: Record<string, string> = {};
@@ -306,3 +339,48 @@ export const outcomeTone = (outcome: string | null | undefined): "success" | "er
 
   return "error";
 };
+
+/*
+ * The countries this view is about: the
+ * picked branch's country, or (all branches)
+ * the countries the user's branches are in.
+ * A country with no branch isn't shown.
+ */
+export function branchCountries(branches: readonly { id: string; countryCode: string }[], selectedBranchId: string | null, allBranches: string): Set<string> {
+  const picked = selectedBranchId && selectedBranchId !== allBranches ? branches.filter((branch) => branch.id === selectedBranchId) : branches;
+
+  return new Set(picked.map((branch) => branch.countryCode.trim().toUpperCase()).filter(Boolean));
+}
+
+/*
+ * ==========================================
+ * THE SERVER'S TEXTS IN 9 LANGUAGES
+ * ==========================================
+ *
+ * Field names, hints, options, notes, "what to
+ * prepare" and dates come from the server in
+ * English. restaurant/tax einServer.<country>
+ * holds them translated, next to the English
+ * they were made from: a translation is used
+ * only while the server still sends that exact
+ * English (a changed text shows as sent,
+ * never a stale translation). The server's own
+ * *_i18n texts win when it sends them.
+ */
+export type Translate = (key: string) => string | undefined;
+
+export function serverText(english: Translate, local: Translate, key: string, sent: string): string {
+  return english(key) === sent ? (local(key) ?? sent) : sent;
+}
+
+export function serverList(english: Translate, local: Translate, key: string, sent: readonly string[]): string[] {
+  return sent.map((line, index) => serverText(english, local, `${key}.${index}`, line));
+}
+
+/*
+ * An option code ("general_sales") as words;
+ * an unknown code shows as it is.
+ */
+export function serverOption(local: Translate, key: string, value: string): string {
+  return local(key) ?? value;
+}

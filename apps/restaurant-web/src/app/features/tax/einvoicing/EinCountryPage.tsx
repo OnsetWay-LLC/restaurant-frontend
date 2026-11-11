@@ -66,6 +66,11 @@ import {
   isMock,
   legalDate,
   missingRequired,
+  localList,
+  localText,
+  serverList,
+  serverOption,
+  serverText,
   optionLabel,
   optionValue,
   settingsBody,
@@ -102,6 +107,24 @@ import {
  */
 const NONE = "__none__";
 
+/*
+ * The server's English texts for this country
+ * in the reader's language (ein-settings.ts).
+ */
+function useServerText(country: string) {
+  const { t } = useTranslation("restaurant/tax");
+  const { t: english } = useTranslation("restaurant/tax", { lng: "en" });
+  const pick = (translate: typeof t) => (key: string) => translate(`einServer.${country}.${key}`, { defaultValue: "" }) || undefined;
+  const en = pick(english);
+  const local = pick(t);
+
+  return {
+    text: (key: string, sent: string) => serverText(en, local, key, sent),
+    list: (key: string, sent: readonly string[]) => serverList(en, local, key, sent),
+    option: (field: string, value: string) => serverOption(local, `options.${field}.${value}`, value),
+  };
+}
+
 function SettingField({
   spec,
   values,
@@ -119,6 +142,10 @@ function SettingField({
 }) {
   const { t } = useTranslation("restaurant/tax");
   const id = `ein-${fieldId(spec).replace(/\./g, "-")}`;
+  const language = i18n.resolvedLanguage ?? "en";
+  const server = useServerText(settings.country_code);
+  const label = localText(spec.label_i18n, language, server.text(`fields.${spec.key}.label`, spec.label));
+  const help = spec.help ? localText(spec.help_i18n, language, server.text(`fields.${spec.key}.help`, spec.help)) : null;
 
   if (spec.location === "credentials") {
     const saved = settings.credentials?.find((row) => row.key === spec.key);
@@ -131,7 +158,7 @@ function SettingField({
       : t("einSettings.secret.notSet");
 
     return (
-      <FormField id={id} label={spec.label} required={Boolean(spec.required)} error={error} description={[spec.help, status].filter(Boolean).join(" · ")}>
+      <FormField id={id} label={label} required={Boolean(spec.required)} error={error} description={[help, status].filter(Boolean).join(" · ")}>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <PasswordInput
             id={id}
@@ -168,8 +195,8 @@ function SettingField({
       <div className="space-y-1">
         <label htmlFor={id} className="flex items-center justify-between gap-4 rounded-card border border-border p-3 type-body-sm text-fg">
           <span>
-            {spec.label}
-            {spec.help && <span className="block type-caption text-fg-secondary">{spec.help}</span>}
+            {label}
+            {help && <span className="block type-caption text-fg-secondary">{help}</span>}
           </span>
           <Switch id={id} disabled={disabled} checked={value === true} onCheckedChange={(checked) => set(checked)} />
         </label>
@@ -182,22 +209,22 @@ function SettingField({
     const options = spec.options ?? [];
 
     return (
-      <FormField id={id} label={spec.label} required={Boolean(spec.required)} error={error} description={spec.help ?? undefined}>
+      <FormField id={id} label={label} required={Boolean(spec.required)} error={error} description={help ?? undefined}>
         <Select
-          aria-label={spec.label}
+          aria-label={label}
           dir={i18n.dir()}
           disabled={disabled}
           value={String(value ?? "") || NONE}
           onValueChange={(next) => set(next === NONE ? "" : next)}
-          options={[...(spec.required ? [] : [{ value: NONE, label: t("einSettings.notChosen") }]), ...options.map((option) => ({ value: optionValue(option), label: optionLabel(option) }))]}
+          options={[...(spec.required ? [] : [{ value: NONE, label: t("einSettings.notChosen") }]), ...options.map((option) => ({ value: optionValue(option), label: typeof option === "object" && option !== null && (option.label_i18n || option.label) ? optionLabel(option, language) : server.option(spec.key, optionValue(option)) }))]}
         />
       </FormField>
     );
   }
 
   return (
-    <FormField id={id} label={spec.label} required={Boolean(spec.required)} error={error} description={spec.help ?? undefined}>
-      <Input id={id} dir="ltr" disabled={disabled} inputMode={spec.type === "number" ? "decimal" : undefined} value={String(value ?? "")} onChange={(event) => set(event.target.value)} />
+    <FormField id={id} label={label} required={Boolean(spec.required)} error={error} description={help ?? undefined}>
+      <Input id={id} dir="ltr" disabled={disabled} inputMode={spec.type === "number" ? "decimal" : undefined} placeholder={typeof spec.default === "string" || typeof spec.default === "number" ? String(spec.default) : undefined} value={String(value ?? "")} onChange={(event) => set(event.target.value)} />
     </FormField>
   );
 }
@@ -366,9 +393,11 @@ function TestCard({ code }: { code: string }) {
 
 function AboutCard({ settings }: { settings: EinSettings }) {
   const { t } = useTranslation("restaurant/tax");
-  const prepare = settings.required_from_restaurant ?? [];
-  const dates = settings.legal_dates ?? [];
-  const notes = settings.notes ?? [];
+  const language = i18n.resolvedLanguage ?? "en";
+  const server = useServerText(settings.country_code);
+  const prepare = settings.required_from_restaurant_i18n ? localList(settings.required_from_restaurant_i18n, language, settings.required_from_restaurant) : server.list("prepare", settings.required_from_restaurant ?? []);
+  const dates = settings.legal_dates_i18n ? localList(settings.legal_dates_i18n, language, settings.legal_dates) : server.list("dates", settings.legal_dates ?? []);
+  const notes = settings.notes_i18n ? localList(settings.notes_i18n, language, settings.notes) : server.list("notes", settings.notes ?? []);
   const links = settings.docs_urls ?? [];
 
   return (

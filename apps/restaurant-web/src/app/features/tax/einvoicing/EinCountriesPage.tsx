@@ -23,11 +23,20 @@ import {
 } from "@onsetway/ui";
 
 import {
+  ALL_BRANCHES,
+} from "../../../branch/branch.types";
+
+import {
+  useBranchContext,
+} from "../../../branch/branch-context";
+
+import {
   useCountryName,
 } from "../components/use-country-name";
 
-import type {
-  EinCountry,
+import {
+  branchCountries,
+  type EinCountry,
 } from "./ein-settings";
 
 import {
@@ -40,7 +49,9 @@ import {
  * ==========================================
  *
  * EIN §2: the country of each branch decides
- * where its invoices go. Jordan, Saudi Arabia
+ * where its invoices go. Only the picked
+ * branch's country is listed (all branches:
+ * the countries of the user's branches). Jordan, Saudi Arabia
  * and Egypt are live; the others are ready to
  * be set up in advance but can't be turned on
  * yet.
@@ -58,7 +69,14 @@ export function EinCountriesPage() {
   const { t } = useTranslation("restaurant/tax");
   const countryName = useCountryName();
   const query = useEinCountries();
-  const rows = query.data ?? [];
+  const { branches, selectedBranchId } = useBranchContext();
+
+  /*
+   * Only the country of the picked branch (or of
+   * the user's branches on "all branches").
+   */
+  const countries = branchCountries(branches, selectedBranchId, ALL_BRANCHES);
+  const rows = (query.data ?? []).filter((row) => countries.has(row.country_code.toUpperCase()));
 
   return (
     <section className="space-y-5">
@@ -70,7 +88,7 @@ export function EinCountriesPage() {
       ) : query.isError ? (
         <QueryErrorState error={query.error} onRetry={() => void query.refetch()} />
       ) : rows.length === 0 ? (
-        <EmptyState icon={<Globe2 aria-hidden="true" className="size-6" />} title={t("einSettings.empty")} />
+        <EmptyState icon={<Globe2 aria-hidden="true" className="size-6" />} title={t("einSettings.empty")} description={(query.data ?? []).length > 0 ? t("einSettings.noBranchCountry") : undefined} />
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((row) => (
