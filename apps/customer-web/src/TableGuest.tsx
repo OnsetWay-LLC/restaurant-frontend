@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -52,6 +53,11 @@ import {
 } from "./guest-api";
 
 import {
+  i18n,
+  SUPPORTED_LANGUAGES,
+} from "@onsetway/i18n";
+
+import {
   pickNames,
   serviceLines,
   type ServiceCatalog,
@@ -60,6 +66,10 @@ import {
 import {
   useGuestText,
 } from "./guest-text";
+
+import {
+  loadRatingForm,
+} from "./rating-api";
 
 import {
   OrderingMenu,
@@ -107,7 +117,7 @@ export function TableGuest() {
   const { token = "" } = useParams();
   const { t, language } = useGuestText();
   const [session, setSession] = useState<TableSession | null>(null);
-  const [failure, setFailure] = useState<string | null>(null);
+  const [failure, setFailure] = useState<unknown>(null);
   const [screen, setScreen] = useState<Screen>("home");
   const [menu, setMenu] = useState<BranchMenuDto | null>(null);
   const [menuBranding, setMenuBranding] = useState<unknown>(null);
@@ -126,24 +136,88 @@ export function TableGuest() {
       setFailure(null);
       setSession(await openTable(token));
     } catch (error) {
-      setFailure(guestError(t, error));
+      setFailure(error ?? new Error("failed"));
     }
-  }, [token, t]);
+  }, [token]);
 
   useEffect(() => {
     let stop = false;
 
     openTable(token)
       .then((next) => !stop && setSession(next))
-      .catch((error) => !stop && setFailure(guestError(t, error)));
+      .catch((error) => !stop && setFailure(error ?? new Error("failed")));
 
     return () => {
       stop = true;
     };
-  }, [token, t]);
+  }, [token]);
 
   const sessionToken = session?.session_token ?? "";
+
+  /*
+   * The table opens in the menu's main language
+   * (like the kiosk), not the phone's: the menu
+   * is loaded as soon as the table opens, and
+   * the guest can switch from the home screen.
+   */
+  const defaulted = useRef(false);
+  const languages = menu?.menu_languages ?? [];
+
+  useEffect(() => {
+    if (!sessionToken || menu) return;
+
+    let stop = false;
+
+    tableMenu(sessionToken)
+      .then((reply) => {
+        if (stop) return;
+
+        setMenu(reply.menu);
+        setMenuBranding(reply.branding);
+      })
+      .catch(() => undefined);
+
+    return () => {
+      stop = true;
+    };
+  }, [sessionToken, menu]);
+
+  useEffect(() => {
+    const first = menu?.menu_languages?.[0];
+
+    if (!first || defaulted.current) return;
+
+    defaulted.current = true;
+    if (i18n.resolvedLanguage !== first) void i18n.changeLanguage(first);
+  }, [menu]);
   const waitsForOrder = session?.can_order === false;
+
+  /*
+   * "Rate your visit" only once the server
+   * takes a rating (the bill is paid and the
+   * order closed, not rated yet): asked now and
+   * every half minute.
+   */
+  const [canRate, setCanRate] = useState(false);
+
+  useEffect(() => {
+    if (!sessionToken) return;
+
+    let stop = false;
+
+    const check = () =>
+      loadRatingForm({ kind: "qr", session: sessionToken })
+        .then(() => !stop && setCanRate(true))
+        .catch(() => !stop && setCanRate(false));
+
+    void check();
+    const timer = window.setInterval(check, 30_000);
+
+    return () => {
+      stop = true;
+      window.clearInterval(timer);
+    };
+  }, [sessionToken]);
 
   /*
    * The table's calls, kept fresh while the
@@ -276,7 +350,7 @@ export function TableGuest() {
     }
   };
 
-  if (failure) return <Message title={t("guest.cantOpen")} body={failure} action={<button type="button" onClick={() => void open()} className="mt-2 rounded-full bg-neutral-900 px-6 py-3 font-bold text-white">{t("guest.retry")}</button>} />;
+  if (failure) return <Message title={t("guest.cantOpen")} body={guestError(t, failure)} action={<button type="button" onClick={() => void open()} className="mt-2 rounded-full bg-neutral-900 px-6 py-3 font-bold text-white">{t("guest.retry")}</button>} />;
 
   if (!session) return <Loading />;
 
@@ -343,6 +417,22 @@ export function TableGuest() {
 
       {screen === "home" && (
         <>
+          {languages.length > 1 && (
+            <div className="flex flex-wrap justify-center gap-2" role="group" aria-label={t("header.language")}>
+              {languages.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  lang={code}
+                  aria-pressed={code === language}
+                  onClick={() => void i18n.changeLanguage(code)}
+                  className={`rounded-full px-4 py-1.5 text-sm font-bold ring-1 ring-(--mr-border) ${code === language ? "bg-(--mr-primary) text-(--mr-on-primary)" : "bg-(--mr-surface)"}`}
+                >
+                  {SUPPORTED_LANGUAGES.find((entry) => entry.code === code)?.nativeName ?? code}
+                </button>
+              ))}
+            </div>
+          )}
           <h1 className="text-center text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("guest.welcome")}</h1>
           <BigButton icon={<BellRing aria-hidden="true" className="size-7" />} label={t("guest.callWaiter")} hint={t("guest.callWaiterHint")} onClick={() => setScreen("call")} />
           <BigButton
@@ -378,7 +468,7 @@ export function TableGuest() {
             </ul>
           )}
           <TableGeoOffers session={sessionToken} />
-          {sessionToken && (
+          {sessionToken && canRate && (
             <Link
               to={`/rate/qr/${encodeURIComponent(sessionToken)}`}
               className="w-full rounded-full py-3 text-center text-sm font-bold text-(--mr-primary) ring-1 ring-(--mr-border)"

@@ -38,6 +38,10 @@ import {
 } from "../qr/WaiterCalls";
 
 import {
+  CallAlarm,
+} from "../qr/CallAlarm";
+
+import {
   DeviceView,
 } from "./DeviceView";
 
@@ -223,6 +227,7 @@ export function PosShell({ operator }: { operator: PosOperator }) {
 
   return (
     <PosContext.Provider value={state}>
+      <CallAlarm branchId={branchId} onOpen={() => setView("calls")} />
       <div className="flex min-h-[calc(100dvh-4rem)] bg-app-bg">
         {/* Rail (tablet / desktop) */}
         <nav aria-label={t("nav.label")} className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-24 shrink-0 flex-col items-center gap-1 border-e border-border bg-surface py-4 md:flex">

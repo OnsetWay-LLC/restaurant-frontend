@@ -41,3 +41,65 @@ export function playChime(): void {
     tone.stop(at + 0.22);
   });
 }
+
+export const chimeReady = () => context?.state === "running";
+
+/*
+ * ==========================================
+ * THE CALL ALARM (bell)
+ * ==========================================
+ *
+ * A loud ringing bell — quick ding-ding-ding
+ * strikes, then a short pause — repeating until
+ * stopped, to be heard across a busy hall.
+ * Each strike is a bell tone (a few
+ * inharmonic partials that fade out).
+ */
+const SIREN_MS = 1600;
+const PARTIALS: ReadonlyArray<[ratio: number, level: number]> = [[1, 1], [2.76, 0.5], [5.4, 0.25], [8.93, 0.12]];
+let sirenTimer: number | null = null;
+
+function strike(at: number): void {
+  if (!context) return;
+
+  const gain = context.createGain();
+
+  gain.gain.setValueAtTime(0.0001, at);
+  gain.gain.exponentialRampToValueAtTime(0.85, at + 0.005);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.9);
+  gain.connect(context.destination);
+
+  PARTIALS.forEach(([ratio, level]) => {
+    const tone = context!.createOscillator();
+    const part = context!.createGain();
+
+    tone.type = "sine";
+    tone.frequency.value = 1046 * ratio;
+    part.gain.value = level;
+    tone.connect(part).connect(gain);
+    tone.start(at);
+    tone.stop(at + 0.95);
+  });
+}
+
+function wail(): void {
+  if (!context || context.state !== "running") return;
+
+  const start = context.currentTime;
+
+  for (let index = 0; index < 5; index += 1) strike(start + index * 0.16);
+}
+
+export function startSiren(): void {
+  if (sirenTimer !== null) return;
+
+  wail();
+  sirenTimer = window.setInterval(wail, SIREN_MS);
+}
+
+export function stopSiren(): void {
+  if (sirenTimer === null) return;
+
+  window.clearInterval(sirenTimer);
+  sirenTimer = null;
+}

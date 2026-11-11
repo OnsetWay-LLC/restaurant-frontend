@@ -133,3 +133,49 @@ export function minutesSince(at: string, now = Date.now()): number {
 export function ringing(rows: readonly WaiterRequest[]): boolean {
   return rows.some((row) => row.status === "pending");
 }
+
+/*
+ * Calls from the service list (C1 §8) when the
+ * server has it, else the QR requests.
+ */
+export async function loadCalls(branch: string): Promise<{ rows: WaiterRequest[]; service: boolean }> {
+  const calls = await listServiceCalls(branch);
+
+  return calls ? { rows: calls, service: true } : { rows: await listRequests(branch), service: false };
+}
+
+/*
+ * How many times the guest pressed (the
+ * service list counts rings, the QR list
+ * presses).
+ */
+export const pressesOf = (row: WaiterRequest) => Math.max(row.press_count ?? 0, row.ring_count ?? 0);
+
+/*
+ * The presses already answered, per call: a
+ * call first seen as answered counts as heard,
+ * calls that are gone are forgotten.
+ */
+export function noteHeard(heard: ReadonlyMap<string, number>, rows: readonly WaiterRequest[]): Map<string, number> {
+  const next = new Map<string, number>();
+
+  for (const row of rows) {
+    const known = heard.get(row.id);
+
+    if (known !== undefined) next.set(row.id, known);
+    else if (row.status === "acknowledged") next.set(row.id, pressesOf(row));
+  }
+
+  return next;
+}
+
+/*
+ * The calls that sound the alarm, oldest
+ * first: waiting with nobody on it, or
+ * pressed again after someone said "on my way".
+ */
+export function alarmCalls(rows: readonly WaiterRequest[], heard: ReadonlyMap<string, number>): WaiterRequest[] {
+  return rows
+    .filter((row) => (row.status === "pending" && (row.ringing ?? true)) || (row.status === "acknowledged" && pressesOf(row) > (heard.get(row.id) ?? Number.POSITIVE_INFINITY)))
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
+}

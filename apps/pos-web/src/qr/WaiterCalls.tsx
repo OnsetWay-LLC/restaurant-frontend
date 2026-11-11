@@ -1,6 +1,5 @@
 import {
   useEffect,
-  useRef,
   useState,
 } from "react";
 
@@ -30,6 +29,7 @@ import {
 } from "@onsetway/ui";
 
 import {
+  chimeReady,
   playChime,
   unlockChime,
 } from "./chime";
@@ -39,13 +39,10 @@ import {
   linesText,
   listBranches,
   listDrafts,
-  listRequests,
-  listServiceCalls,
+  loadCalls,
   minutesSince,
   rejectDraft,
   requestStep,
-  ringCounts,
-  ringDue,
   ringing,
   serviceStep,
   type Branch,
@@ -57,19 +54,12 @@ import {
   watchServiceCalls,
 } from "./service-stream";
 
+import {
+  CALLS_CHANGED,
+} from "./CallAlarm";
+
 const POLL_MS = 3000;
-const RING_MS = 4000;
 const BRANCH_KEY = "onsetway:pos:qr-branch";
-
-/*
- * Calls from the service list (C1 §8) when the
- * server has it, else the QR requests.
- */
-async function loadCalls(branch: string): Promise<{ rows: WaiterRequest[]; service: boolean }> {
-  const calls = await listServiceCalls(branch);
-
-  return calls ? { rows: calls, service: true } : { rows: await listRequests(branch), service: false };
-}
 
 function readBranch(): string {
   try {
@@ -99,7 +89,7 @@ export function WaiterCalls() {
   const [requests, setRequests] = useState<WaiterRequest[]>([]);
   const [drafts, setDrafts] = useState<QrDraft[]>([]);
   const [failure, setFailure] = useState<string | null>(null);
-  const [sound, setSound] = useState(false);
+  const [sound, setSound] = useState(chimeReady);
   const [busy, setBusy] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState<{ id: string; reason: string } | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -109,7 +99,6 @@ export function WaiterCalls() {
    * it delivers, only the QR orders are polled.
    */
   const [live, setLive] = useState(false);
-  const counts = useRef<Map<string, number>>(new Map());
   const language = i18n.resolvedLanguage ?? "ar";
 
   useEffect(() => {
@@ -160,8 +149,6 @@ export function WaiterCalls() {
   useEffect(() => {
     if (!branchId) return;
 
-    counts.current = new Map();
-
     const stop = watchServiceCalls({
       branchId,
       onSnapshot: (snapshot) => {
@@ -180,37 +167,19 @@ export function WaiterCalls() {
     };
   }, [branchId]);
 
-  /*
-   * Chime while any call waits, every few
-   * seconds, until someone takes it.
-   */
   const waiting = ringing(requests);
 
   /*
-   * Service calls: a chime for each new call
-   * or each raise of its ring counter.
+   * The sound itself is the POS-wide alarm
+   * (CallAlarm): it wails on every screen.
    */
-  useEffect(() => {
-    if (!serviceMode) return;
-
-    if (sound && ringDue(counts.current, requests)) playChime();
-    counts.current = ringCounts(requests);
-  }, [serviceMode, sound, requests]);
-
-  useEffect(() => {
-    if (serviceMode || !sound || !waiting) return;
-
-    playChime();
-    const timer = window.setInterval(playChime, RING_MS);
-
-    return () => window.clearInterval(timer);
-  }, [serviceMode, sound, waiting]);
 
   const act = async (key: string, run: () => Promise<unknown>) => {
     setBusy(key);
 
     try {
       await run();
+      window.dispatchEvent(new Event(CALLS_CHANGED));
       const [nextCalls, nextDrafts] = await Promise.all([loadCalls(branchId), listDrafts(branchId)]);
 
       setServiceMode(nextCalls.service);
