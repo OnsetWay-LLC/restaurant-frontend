@@ -76,7 +76,21 @@ export function RatePage({ by }: { by: "token" | "qr" }) {
     };
   }, [by, sourceKey]);
 
-  if (failure) return <Message title={t(failure === "already" ? "rating.thanksTitle" : "rating.cantOpen")} body={t(`rating.problems.${failure}`)} />;
+  if (failure) {
+    return (
+      <Message
+        title={t(failure === "already" ? "rating.thanksTitle" : "rating.cantOpen")}
+        body={t(`rating.problems.${failure}`)}
+        action={
+          window.history.length > 1 ? (
+            <button type="button" onClick={() => window.history.back()} className="mt-2 rounded-full bg-neutral-900 px-6 py-3 font-bold text-white">
+              {t("guest.back")}
+            </button>
+          ) : undefined
+        }
+      />
+    );
+  }
 
   if (!form) return <Loading />;
 

@@ -106,6 +106,13 @@ export interface BranchMenuItemDto {
   allergens: Allergen[];
   has_image: boolean;
   image_url: string | null;
+
+  /*
+   * Proposed (backend request): every picture of
+   * the item, the main one first. Without it
+   * the menu shows image_url only.
+   */
+  images?: string[] | null;
   is_open_price: boolean;
   price: string | null;
   min_amount: string | null;

@@ -81,6 +81,12 @@ interface SellableView {
   name: string;
   description: string;
   imageUrl: string | null;
+
+  /*
+   * Every picture, main first (one or none when
+   * the server sends only image_url).
+   */
+  imageUrls: string[];
   available: boolean;
   badge: string | null;
   featured: boolean;
@@ -207,6 +213,12 @@ function groupView(group: BranchMenuModifierGroupDto, language: string, language
   };
 }
 
+export function imageList(main: string | null, all: readonly string[] | null | undefined): string[] {
+  const list = [main, ...(Array.isArray(all) ? all : [])].filter((url): url is string => typeof url === "string" && url.trim() !== "");
+
+  return [...new Set(list)];
+}
+
 function itemView(item: BranchMenuItemDto, categoryId: string, language: string, languages: string[]): ItemView {
   return {
     kind: "item",
@@ -215,6 +227,7 @@ function itemView(item: BranchMenuItemDto, categoryId: string, language: string,
     name: pickText(item.names, language, languages, item.name),
     description: pickText(item.descriptions, language, languages, item.description ?? ""),
     imageUrl: item.image_url,
+    imageUrls: imageList(item.image_url, item.images),
     available: item.available,
     unavailableReason: item.unavailable_reason,
     badge: badgeText(item, language, languages),
@@ -238,6 +251,7 @@ function comboView(combo: BranchMenuComboDto, language: string, languages: strin
     name: pickText(combo.names, language, languages, combo.name),
     description: pickText(combo.descriptions, language, languages, combo.description ?? ""),
     imageUrl: combo.image_url,
+    imageUrls: imageList(combo.image_url, null),
     available: combo.available,
     unavailableReason: combo.unavailable_reason,
     badge: badgeText(combo, language, languages),

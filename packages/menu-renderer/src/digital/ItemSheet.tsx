@@ -197,6 +197,9 @@ function ItemSheetBody({ item, onClose, onAdd, stage }: { item: SellableItem; on
   const [selection, setSelection] = useState<Selection>(() => defaultSelection(item));
   const [qty, setQty] = useState(1);
   const [flagged, setFlagged] = useState<string | null>(null);
+  const [shot, setShot] = useState(0);
+  const pictures = item.imageUrls.length ? item.imageUrls : [item.imageUrl];
+  const shown = pictures[Math.min(shot, pictures.length - 1)] ?? null;
   const addButton = useRef<HTMLButtonElement>(null);
   const picture = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -260,15 +263,32 @@ function ItemSheetBody({ item, onClose, onAdd, stage }: { item: SellableItem; on
             <div aria-hidden="true" className="absolute -end-10 -top-10 size-40 rounded-full bg-(--mr-accent) opacity-30" />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-14 rounded-t-[50%] bg-(--mr-bg)" />
             <div ref={picture} className="relative mb-2 size-52 drop-shadow-[0_18px_18px_rgba(0,0,0,0.35)]">
-              <ItemPicture name={item.name} imageUrl={item.imageUrl} art={item.art} mediaBase={mediaBase} cutout className="size-full" />
+              <ItemPicture key={shown ?? "none"} name={item.name} imageUrl={shown} art={item.art} mediaBase={mediaBase} cutout className="size-full animate-[mr-fade_0.25s_ease-out]" />
             </div>
           </div>
         ) : display.showImages ? (
           <div ref={picture} className="mx-4 mt-3 aspect-[16/10] overflow-hidden rounded-3xl">
-            <ItemPicture name={item.name} imageUrl={item.imageUrl} art={item.art} mediaBase={mediaBase} className="size-full" />
+            <ItemPicture key={shown ?? "none"} name={item.name} imageUrl={shown} art={item.art} mediaBase={mediaBase} className="size-full animate-[mr-fade_0.25s_ease-out]" />
           </div>
         ) : (
           <div ref={picture} className="h-4" />
+        )}
+        {/* more than one picture: thumbnails to flip through them */}
+        {!builder && display.showImages && pictures.length > 1 && (
+          <div className="mt-2 flex justify-center gap-2 px-4" role="group" aria-label={t("item.pictures")}>
+            {pictures.map((url, index) => (
+              <button
+                key={url ?? index}
+                type="button"
+                aria-label={t("item.pictureNo", { number: index + 1, total: pictures.length })}
+                aria-pressed={index === Math.min(shot, pictures.length - 1)}
+                onClick={() => setShot(index)}
+                className={`size-12 overflow-hidden rounded-xl bg-(--mr-surface) transition ${index === Math.min(shot, pictures.length - 1) ? "ring-2 ring-(--mr-primary)" : "opacity-60 ring-1 ring-(--mr-border) hover:opacity-100"}`}
+              >
+                <ItemPicture name={item.name} imageUrl={url} art={item.art} mediaBase={mediaBase} className="size-full" />
+              </button>
+            ))}
+          </div>
         )}
         <button
           type="button"
@@ -293,6 +313,8 @@ function ItemSheetBody({ item, onClose, onAdd, stage }: { item: SellableItem; on
         {display.showDescriptions && item.description && <p className="leading-relaxed text-(--mr-muted)">{item.description}</p>}
         <ItemMeta item={item} />
         {!item.available && <p className="font-semibold text-(--mr-accent-text)">{reasonText(item, t)}</p>}
+        {/* open price: the staff set it, so a guest can't add it alone */}
+        {ordering && item.available && unit === null && <p className="rounded-xl bg-(--mr-primary-soft) p-3 font-semibold text-(--mr-primary-text)">{t("item.openPriceAsk")}</p>}
       </div>
 
       {canOrder && (
