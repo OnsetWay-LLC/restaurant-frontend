@@ -125,7 +125,8 @@
       "VARIANCE_REASON_REQUIRED": "Sapma tolerans dışında: kapatmadan önce bir neden seçin.",
       "JOURNAL_PENDING_GL_MAPPING": "Yevmiye kaydı hesap eşlemesini bekliyor; kapatma engellenmez.",
       "LINKED_TRANSFERS_EXIST": "Bu emrin bağlı transferleri var.",
-      "other": "Lütfen bu öğeyi gözden geçirin."
+      "other": "Lütfen bu öğeyi gözden geçirin.",
+      "PRODUCTION_BATCH_REVERSED": "Bu emrin ürettiği parti ters çevrildi. Artık verim eğilimine dahil edilmiyor."
     },
     "events": {
       "created": "Oluşturuldu",
@@ -135,7 +136,13 @@
       "closed": "Kapatıldı",
       "reopened": "Yeniden açıldı",
       "cancelled": "İptal edildi",
-      "other": "Güncellendi"
+      "other": "Güncellendi",
+      "batch_reversed": "Parti ters çevrildi"
+    },
+    "shortages": {
+      "title": "Başlamak için yeterli stok yok",
+      "row": "{{item}}: gereken {{required}}, eldeki {{onHand}}, eksik {{shortage}}",
+      "unknownItem": "Ürün"
     }
   },
   "pick": {

@@ -34,7 +34,10 @@
     "rejectTitle": "退回 {{name}} 的考勤表？",
     "rejectDescription": "将附上你的原因，以草稿形式退回给分店经理。",
     "rejected": "已退回给经理。",
-    "cancel": "取消"
+    "cancel": "取消",
+    "zeroDaysTitle": "本月没有出勤天数",
+    "zeroDaysDescription": "本月有排班天数，但没有出勤、请假或已记录的缺勤。请填写原因后再审批。",
+    "zeroDaysReason": "原因"
   },
   "bulk": {
     "managerTitle_other": "批准 {{month}} 的 {{count}} 张考勤表？",
@@ -116,7 +119,8 @@
     "locked": "{{month}} 已锁定",
     "lockedHint": "该员工当月的打卡、请假和加班不再能修改。",
     "returned": "人事部退回了此考勤表",
-    "noDays": "此考勤表没有日期数据。"
+    "noDays": "此考勤表没有日期数据。",
+    "zeroWorkReason": "在无出勤天数的情况下审批——原因"
   },
   "profile": {
     "openList": "全部月度考勤表",

@@ -197,6 +197,10 @@
       "default_payment_terms_days": {
         "title": "Standard-Zahlungsziel",
         "hint": "Für neue Lieferanten; 0 = bar."
+      },
+      "allow_future_receipt_date": {
+        "title": "Eingangsdatum nach heute erlauben",
+        "hint": "Aus: Ein Wareneingang mit zukünftigem Datum kann nicht gespeichert oder gebucht werden."
       }
     },
     "errors": {
@@ -650,7 +654,8 @@
       "qty": "Geben Sie Mengen ab 0 ein (bis zu 4 Dezimalstellen).",
       "qtyEmpty": "Eine Position braucht eine angenommene oder abgelehnte Menge.",
       "reason": "Wählen Sie, warum die Menge abgelehnt wurde."
-    }
+    },
+    "futureHint": "Ein Datum nach heute wird abgelehnt, sofern die Einkaufseinstellungen es nicht erlauben."
   },
   "invoices": {
     "title": "Lieferantenrechnungen",
@@ -724,7 +729,9 @@
       "account": "Wählen Sie ein Aufwandskonto für die Dienstleistung.",
       "description": "Beschreiben Sie die Dienstleistung.",
       "tooMuch": "Die Menge übersteigt das noch nicht Berechnete."
-    }
+    },
+    "priceVariance": "Eingangskosten {{cost}} · Differenz {{diff}} ({{pct}} %). Wird beim Speichern gegen die Preistoleranz geprüft.",
+    "priceVarianceNoPct": "Eingangskosten {{cost}} · Differenz {{diff}}. Wird beim Speichern gegen die Preistoleranz geprüft."
   },
   "payments": {
     "title": "Zahlungen",
@@ -798,7 +805,10 @@
     "rejectTitle": "{{number}} ablehnen?",
     "rejectDescription": "Sie geht zurück in den Entwurf. Die Person, die sie erstellt hat, liest den Grund.",
     "cancelTitle": "{{number}} stornieren?",
-    "cancelDescription": "Die Retoure wird nicht verwendet. Es wurde kein Bestand bewegt."
+    "cancelDescription": "Die Retoure wird nicht verwendet. Es wurde kein Bestand bewegt.",
+    "reverseTitle": "{{number}} stornieren?",
+    "reverseDescription": "Der Bestand kommt zurück, Vorsteuer und Belastungsanzeige werden aufgehoben und auf Rechnungen verrechnete Gutschriften freigegeben. Geben Sie den Grund an.",
+    "reversed": "Rücksendung {{number}} storniert."
   },
   "debitNotes": {
     "title": "Belastungsanzeigen",
@@ -993,7 +1003,14 @@
       "document_date": "Datum",
       "tax_rate": "Satz",
       "net_amount": "Vor Steuer",
-      "tax_amount": "Steuer"
+      "tax_amount": "Steuer",
+      "document_type": "Art"
+    },
+    "docTypes": {
+      "invoice": "Lieferantenrechnung",
+      "supplier_return": "Lieferantenrücksendung",
+      "debit_note": "Belastungsanzeige",
+      "other": "Beleg"
     }
   },
   "gaps": {
@@ -1138,6 +1155,67 @@
       "clearDescription": "Die berechnete Bewertung wird wieder verwendet.",
       "clear": "Entfernen",
       "cleared": "Geänderte Bewertung entfernt."
+    },
+    "futureReceipt": {
+      "title": "Das Eingangsdatum {{date}} liegt nach heute ({{today}}).",
+      "hint": "Ändern Sie das Datum oder erlauben Sie zukünftige Eingangsdaten in den Einkaufseinstellungen."
+    },
+    "blockedDeclared": {
+      "title": "Die Rechnung stimmt nicht mit der Papiersumme überein.",
+      "hint": "Die Positionen weichen um {{diff}} von der Summe auf der Papierrechnung ab. Korrigieren Sie dies oder übersteuern Sie den Abgleich, falls Sie dürfen."
     }
+  },
+  "barcodes": {
+    "hint": "Barcodes für den Einkauf. Jeder steht immer für diesen Artikel in einer Einheit.",
+    "add": "Barcode hinzufügen",
+    "empty": "Keine Einkaufsbarcodes",
+    "emptyHint": "Fügen Sie den Barcode von Karton oder Packung des Lieferanten hinzu.",
+    "formDescription": "Ein Barcode kann mehreren Lieferanten desselben Artikels und derselben Einheit gehören, nie einem anderen Artikel oder einer anderen Einheit.",
+    "code": "Barcode",
+    "codeHint": "3 bis 60 Buchstaben, Ziffern, Bindestriche oder Punkte.",
+    "type": "Barcode-Typ",
+    "unitHint": "Die Packung, auf der dieser Barcode steht.",
+    "primary": "Haupt",
+    "primaryField": "Hauptbarcode für diesen Artikel und diese Einheit",
+    "anySupplier": "Jeder Lieferant",
+    "checkDigit": "Prüfziffer prüfen",
+    "checkDigitHint": "Erkennt einen falsch eingegebenen EAN- oder UPC-Code.",
+    "remove": "Barcode {{code}} löschen",
+    "removeTitle": "Barcode {{code}} löschen?",
+    "removeDescription": "Beim Scannen wird dieser Artikel nicht mehr gefunden.",
+    "removeConfirm": "Löschen",
+    "removed": "Barcode {{code}} gelöscht.",
+    "added": "Barcode {{code}} hinzugefügt.",
+    "errors": {
+      "shape": "Verwenden Sie 3 bis 60 Buchstaben, Ziffern, Bindestriche oder Punkte.",
+      "checksum": "Die Prüfziffer ist falsch. Prüfen Sie den Code oder schalten Sie die Prüfung aus."
+    },
+    "types": {
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc": "UPC",
+      "code128": "Code 128",
+      "gs1_128": "GS1-128",
+      "qr": "QR-Code",
+      "other": "Andere"
+    },
+    "scan": "Barcode scannen",
+    "scanPlaceholder": "Scannen oder eingeben, dann Enter drücken",
+    "addByScan": "Hinzufügen",
+    "closeInfo": "Schließen",
+    "scannedLine": "Position aus Barcode {{code}} hinzugefügt.",
+    "needsBatch": "Charge erforderlich",
+    "unitOf": "{{unit}} ({{factor}} {{base}})",
+    "agreedPrice": "Vereinbarter Preis",
+    "priceExpired": "Vereinbarung abgelaufen",
+    "lastPurchase": "Letzter Einkauf",
+    "lastPurchaseValue": "{{cost}} pro {{unit}} am {{date}}",
+    "stock": "Auf Lager",
+    "taxRate": "Steuersatz",
+    "otherSuppliers": "Auch geliefert von {{names}}.",
+    "openOrders": "Noch in offenen Bestellungen",
+    "openRemaining": "{{qty}} offen",
+    "ofItem": "Barcodes von {{name}}",
+    "supplierHint": "Barcodes des Artikels dieses Lieferanten, in {{unit}}."
   }
 }

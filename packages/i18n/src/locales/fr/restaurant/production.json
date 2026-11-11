@@ -125,7 +125,8 @@
       "VARIANCE_REASON_REQUIRED": "L'écart dépasse la tolérance : choisissez un motif avant de clôturer.",
       "JOURNAL_PENDING_GL_MAPPING": "L'écriture comptable attend l'affectation des comptes ; la clôture n'est pas bloquée.",
       "LINKED_TRANSFERS_EXIST": "Cet ordre a des transferts liés.",
-      "other": "Veuillez vérifier cet élément."
+      "other": "Veuillez vérifier cet élément.",
+      "PRODUCTION_BATCH_REVERSED": "Le lot produit par cet ordre a été annulé. Il n'est plus pris en compte dans la tendance de rendement."
     },
     "events": {
       "created": "Créé",
@@ -135,7 +136,13 @@
       "closed": "Clôturé",
       "reopened": "Rouvert",
       "cancelled": "Annulé",
-      "other": "Mis à jour"
+      "other": "Mis à jour",
+      "batch_reversed": "Lot annulé"
+    },
+    "shortages": {
+      "title": "Stock insuffisant pour démarrer",
+      "row": "{{item}} : requis {{required}}, en stock {{onHand}}, manque {{shortage}}",
+      "unknownItem": "Article"
     }
   },
   "pick": {

@@ -514,7 +514,9 @@
         "bothSides": "Soll oder Haben, nicht beides.",
         "amountRequired": "Gib einen Soll- oder Haben-Betrag über null ein.",
         "unbalanced": "Soll und Haben müssen gleich sein.",
-        "tooLong": "Das ist zu lang."
+        "tooLong": "Das ist zu lang.",
+        "amountTooBig": "Der Betrag darf höchstens 999.999.999.999,9999 sein.",
+        "totalTooBig": "Die Buchungssumme darf höchstens 99.999.999.999.999,9999 sein."
       },
       "opening": {
         "title": "Eröffnungsbuchung",
@@ -614,6 +616,10 @@
       "approved": "Freigegeben und gebucht",
       "posted": "Gebucht",
       "reversed": "Storniert"
+    },
+    "reversal": {
+      "reversedBy": "Storniert durch {{number}}",
+      "reverses": "Storniert {{number}}"
     }
   },
   "reports": {
@@ -974,7 +980,8 @@
       "sameAccount": "Es darf nicht das Kassenkonto selbst sein.",
       "partyRequired": "Wählen Sie den Partner.",
       "tooLong": "Das ist zu lang.",
-      "reasonShort": "Mindestens 3 Zeichen."
+      "reasonShort": "Mindestens 3 Zeichen.",
+      "amountTooBig": "Der Betrag darf höchstens 999.999.999.999,9999 sein."
     }
   },
   "parties": {
@@ -1120,7 +1127,19 @@
     "matched": "Die Verrechnungskonten von Zentrale und Filialen stimmen überein.",
     "mismatch_one": "Das Verrechnungskonto von 1 Filiale stimmt nicht mit der Zentrale überein",
     "mismatch_other": "Die Verrechnungskonten von {{count}} Filialen stimmen nicht mit der Zentrale überein",
-    "mismatchLine": "{{name}}: Differenz {{difference}}"
+    "mismatchLine": "{{name}}: Differenz {{difference}}",
+    "scope": {
+      "label": "Einbezogene Filialen",
+      "owned": "Eigene & verwaltete",
+      "all": "Alle",
+      "franchise": "Franchise",
+      "hint": {
+        "owned": "Eigene und von Dritten verwaltete Filialen. Franchisefilialen sind ausgeschlossen.",
+        "all": "Alle Filialen, einschließlich Franchisefilialen.",
+        "franchise": "Nur Franchisefilialen, mit ihren Verrechnungskonten bei der Zentrale."
+      }
+    },
+    "franchiseNotEliminated": "Die Verrechnungskonten einer Franchisefiliale (1108 / 2105) sind ein echter Saldo mit dem Franchisenehmer und bleiben daher in der Summe."
   },
   "yearClose": {
     "title": "Jahresabschluss",
@@ -1602,7 +1621,8 @@
       "range": "Der Beginn darf nicht nach dem Ende liegen.",
       "reasonShort": "Geben Sie mindestens {{min}} Zeichen ein.",
       "reasonLong": "Maximal {{max}} Zeichen.",
-      "tooLong": "Zu lang."
+      "tooLong": "Zu lang.",
+      "amountTooBig": "Der Betrag darf höchstens 999.999.999.999,9999 sein."
     }
   },
   "fixedAssets": {
@@ -2025,7 +2045,8 @@
       "sal_invoice": "Verkaufsrechnung",
       "sal_credit_note": "Gutschrift",
       "sal_void": "Stornierte Verkaufsrechnung",
-      "other": "Beleg"
+      "other": "Beleg",
+      "dlv_platform_order": "Bestellung über Lieferplattform"
     },
     "reconTitle": "Abgleich mit dem Hauptbuch",
     "reconStatus": {

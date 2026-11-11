@@ -155,7 +155,9 @@
       "pur_receipt": "Mal kabul",
       "pur_invoice": "Tedarikçi faturası",
       "acc_journal": "Yevmiye kaydı"
-    }
+    },
+    "yearScoped": "Yalnızca {{year}} yılının sonraki numarası",
+    "yearScopedHint": "Bu yalnızca o yılın sayacını değiştirir. Önek ve uzunluk tüm yıllar için ortaktır — bunları içinde bulunulan yıldan değiştirin."
   },
   "printers": {
     "title": "Yazıcılar",
@@ -199,5 +201,157 @@
     "paper80": "80 mm",
     "save": "Kaydet",
     "saved": "Yazıcı kaydedildi."
+  },
+  "receipts": {
+    "title": "Fiş yazdırma",
+    "description": "Yazdırılan fiş ve belgelerin görünümü: kâğıt, gösterilen satırlar ve kapanış metinleri.",
+    "readOnly": "Bu ayarları görebilir ancak değiştiremezsiniz.",
+    "paper": "Varsayılan kâğıt",
+    "paperHint": "Yazdırma başka bir boyut istemediğinde kullanılır.",
+    "papers": {
+      "72mm": "72 mm rulo",
+      "a4": "A4 sayfa"
+    },
+    "linesTitle": "Fişte göster",
+    "toggles": {
+      "show_qr": "QR kodu",
+      "show_cashier": "Kasiyer adı",
+      "show_printed_at": "Yazdırma tarihi ve saati",
+      "show_tax_number": "Vergi numarası",
+      "show_branch_name": "Şube adı"
+    },
+    "thanksAr": "Teşekkür metni (Arapça)",
+    "thanksEn": "Teşekkür metni (İngilizce)",
+    "footerNote": "Alt bilgi notu",
+    "footerNoteHint": "Sonda yazdırılan kısa bir satır, örneğin iade politikası.",
+    "save": "Kaydet",
+    "saved": "Fiş ayarları kaydedildi"
+  },
+  "branchExport": {
+    "title": "Şube dışa aktarımı",
+    "description": "Bir şubeye ait her şeyi dışa aktarın; şube arşivlenirse bir veritabanı yöneticisi verileri geri yükleyebilir.",
+    "start": "Yeni dışa aktarım",
+    "notice": "Veritabanı yöneticisi için",
+    "noticeHint": "Bu dosyaları bir veritabanı yöneticisi psql ile Postgres'e yükler. İçe aktarma ekranından yüklemeyin. Parolalar, oturum belirteçleri ve sağlayıcı anahtarları asla dışa aktarılmaz.",
+    "busy": "{{branch}} dışa aktarımı sürüyor",
+    "busyHint": "Aynı anda yalnızca bir dışa aktarım çalışabilir. Bittiğinde yenisini başlatabilirsiniz.",
+    "open": "Ayrıntılar",
+    "list": "Dışa aktarımlar",
+    "statusFilter": "Durum",
+    "allStatuses": "Tüm durumlar",
+    "empty": "Henüz dışa aktarım yok",
+    "emptyHint": "Bir şubenin verilerinin tam kopyasını saklamak için dışa aktarım başlatın.",
+    "unknownBranch": "Şube",
+    "close": "Kapat",
+    "statuses": {
+      "queued": "Bekliyor",
+      "running": "Sürüyor",
+      "completed": "Hazır",
+      "failed": "Başarısız",
+      "expired": "Süresi doldu",
+      "other": "Bilinmiyor"
+    },
+    "phases": {
+      "schema": "Veritabanı yapısı okunuyor",
+      "keys": "Şube kayıtları toplanıyor",
+      "references": "Bağlı kayıtlar toplanıyor",
+      "tables": "Tablolar dışa aktarılıyor",
+      "packing": "Dosyalar hazırlanıyor"
+    },
+    "progress": {
+      "label": "Dışa aktarım ilerlemesi",
+      "queued": "Başlaması bekleniyor…",
+      "working": "İşleniyor…",
+      "tables": "{{total}} tablodan {{done}}",
+      "rows": "{{rows}} satır"
+    },
+    "formats": {
+      "xlsx": "Excel (xlsx)",
+      "csv": "CSV (zip)",
+      "dat": "Postgres (dat, zip)"
+    },
+    "formatHints": {
+      "xlsx": "Tek çalışma kitabı, her tablo için bir sayfa. Kolay okunur.",
+      "csv": "Her tablo için bir dosya, tam değerler.",
+      "dat": "psql ile Postgres'e yüklemeye hazır."
+    },
+    "form": {
+      "title": "Şubeyi dışa aktar",
+      "hint": "Dışa aktarım, tutarlı tek bir anlık görüntü üzerinde arka planda çalışır. Bu sayfadan ayrılabilirsiniz.",
+      "submit": "Dışa aktarımı başlat",
+      "started": "Dışa aktarım başladı.",
+      "branch": "Şube",
+      "chooseBranch": "Bir şube seçin",
+      "inactiveBranch": "{{name}} (pasif)",
+      "formats": "Dosyalar",
+      "formatsHint": "Bir veya daha fazlasını seçin.",
+      "includeArchived": "Arşivlenmiş ve silinmiş kayıtları dahil et",
+      "includeArchivedHint": "Arşivlenmiş depolar, arşivlenmiş ve silinmiş satırlar ile bunlara bağlı her şey.",
+      "includeReference": "Şube dışındaki bağlı kayıtları dahil et",
+      "includeReferenceHint": "Şube verilerinin işaret ettiği genel merkez kullanıcıları, ürünler, birimler, üst şube ve restoran profili — böylece dosyalar boş bir veritabanına yüklenebilir.",
+      "dateFrom": "Başlangıç",
+      "dateTo": "Bitiş",
+      "datesHint": "Tarihler yalnızca tarihli kayıtları (siparişler, yevmiyeler, fişler, hareketler) ve satırlarını sınırlar. Ana veriler (depolar, çalışanlar, ürünler) her zaman eksiksiz dışa aktarılır.",
+      "note": "Not",
+      "errors": {
+        "branchRequired": "Bir şube seçin.",
+        "formatsRequired": "En az bir dosya türü seçin.",
+        "dateInvalid": "Geçerli bir tarih girin.",
+        "dateRange": "Bitiş tarihi başlangıç tarihiyle aynı ya da sonra olmalıdır.",
+        "noteTooLong": "En fazla {{max}} karakter."
+      }
+    },
+    "download": {
+      "button": "İndir",
+      "done": "{{name}} indirildi.",
+      "mismatch": "İndirilen dosyanın parmak izi dışa aktarımla eşleşmiyor. Tekrar indirin."
+    },
+    "detail": {
+      "title": "{{branch}} dışa aktarımı",
+      "titleNoBranch": "Şube dışa aktarımı",
+      "expires": "{{date}} tarihine kadar kullanılabilir",
+      "failed": "Dışa aktarım başarısız oldu",
+      "failedHint": "Tekrar deneyin. Başarısız olmaya devam ederse destekle iletişime geçin.",
+      "expired": "Bu dışa aktarımın süresi doldu",
+      "expiredHint": "Dosyaları silindi. Gerekirse yeni bir dışa aktarım başlatın.",
+      "warnings": "Dışa aktarım notları ({{count}})",
+      "requestedBy": "Talep eden",
+      "finishedAt": "Bitiş",
+      "formats": "Dosyalar",
+      "period": "Tarihler",
+      "range": "{{from}} – {{to}}",
+      "allDates": "Tüm tarihler",
+      "archived": "Arşivlenmiş kayıtlar",
+      "reference": "Bağlı kayıtlar",
+      "yes": "Dahil",
+      "no": "Dahil değil",
+      "tables": "Tablolar",
+      "rows": "Satırlar",
+      "referenceRows": "Bağlı satırlar",
+      "downloads": "İndirmeler",
+      "note": "Not",
+      "sha256": "SHA-256"
+    },
+    "manifest": {
+      "title": "İçerik",
+      "tables": "Tablolar",
+      "empty": "Boş tablolar",
+      "excluded": "Hariç tutulan tablolar",
+      "lateKeys": "En son yüklenen bağlantılar",
+      "migration": "Veritabanı sürümü",
+      "checksum": "Sağlama toplamı",
+      "tableList": "Tablolar ve satır sayıları",
+      "reference": "Bağlı"
+    },
+    "help": {
+      "title": "Dosyalar nasıl yüklenir",
+      "step1": "Önce uygulamanın geçişlerini, içerikte gösterilen veritabanı sürümüyle aynı sürümde bir Postgres veritabanında çalıştırın. Dosyalar tablo oluşturmaz.",
+      "step2": "dat dosyasını açın ve klasörünün içinde bir terminal açın.",
+      "step3Empty": "Boş bir veritabanına:",
+      "step3Safe": "Ortak verileri zaten içeren bir veritabanına (orijinalin kopyası) — var olan satırlar atlanır:",
+      "step4": "Her betik tek bir işlem olarak çalışır: başarısız olursa hiçbir şey yüklenmez. Tabloların sahibi ya da şununla bir süper kullanıcı gerekir:",
+      "secrets": "Parolalar, oturum belirteçleri, MFA gizli anahtarları ve sağlayıcı anahtarları dosyalarda yoktur. Yükledikten sonra parolaları sıfırlayın ve sağlayıcı anahtarlarını yeniden girin.",
+      "noImport": "Bu dosyaları içe aktarma ekranından yüklemeyin."
+    }
   }
 }

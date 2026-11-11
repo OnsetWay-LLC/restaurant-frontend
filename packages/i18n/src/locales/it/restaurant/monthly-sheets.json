@@ -37,7 +37,10 @@
     "rejectTitle": "Rimandare il foglio di {{name}}?",
     "rejectDescription": "Torna al responsabile come bozza, con il tuo motivo.",
     "rejected": "Rimandato al responsabile.",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "zeroDaysTitle": "Nessun giorno lavorato questo mese",
+    "zeroDaysDescription": "Il mese ha giorni pianificati ma nessun lavoro, permesso o assenza registrata. Scrivi il motivo, poi approva.",
+    "zeroDaysReason": "Motivo"
   },
   "bulk": {
     "managerTitle_one": "Approvare {{count}} foglio di {{month}}?",
@@ -134,7 +137,8 @@
     "locked": "{{month}} è bloccato",
     "lockedHint": "Timbrature, ferie e straordinari di questo mese non cambiano più per questo dipendente.",
     "returned": "Le risorse umane hanno rimandato questo foglio",
-    "noDays": "Nessun giorno in questo foglio."
+    "noDays": "Nessun giorno in questo foglio.",
+    "zeroWorkReason": "Approvato senza giorni lavorati: motivo"
   },
   "profile": {
     "openList": "Tutti i fogli mensili",

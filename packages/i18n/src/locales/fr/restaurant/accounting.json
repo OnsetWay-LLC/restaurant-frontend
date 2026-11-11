@@ -514,7 +514,9 @@
         "bothSides": "Débit ou crédit, pas les deux.",
         "amountRequired": "Saisissez un débit ou un crédit supérieur à zéro.",
         "unbalanced": "Débit et crédit doivent être égaux.",
-        "tooLong": "C'est trop long."
+        "tooLong": "C'est trop long.",
+        "amountTooBig": "Le montant ne peut pas dépasser 999 999 999 999,9999.",
+        "totalTooBig": "Le total de l'écriture ne peut pas dépasser 99 999 999 999 999,9999."
       },
       "opening": {
         "title": "Écriture d'ouverture",
@@ -614,6 +616,10 @@
       "approved": "Validée et comptabilisée",
       "posted": "Comptabilisée",
       "reversed": "Contrepassée"
+    },
+    "reversal": {
+      "reversedBy": "Contrepassée par {{number}}",
+      "reverses": "Contrepasse {{number}}"
     }
   },
   "reports": {
@@ -974,7 +980,8 @@
       "sameAccount": "Ce ne peut pas être le compte de caisse lui-même.",
       "partyRequired": "Choisissez le tiers.",
       "tooLong": "C'est trop long.",
-      "reasonShort": "Au moins 3 caractères."
+      "reasonShort": "Au moins 3 caractères.",
+      "amountTooBig": "Le montant ne peut pas dépasser 999 999 999 999,9999."
     }
   },
   "parties": {
@@ -1120,7 +1127,19 @@
     "matched": "Les comptes courants du siège et des succursales concordent.",
     "mismatch_one": "Le compte courant d’1 succursale ne concorde pas avec le siège",
     "mismatch_other": "Les comptes courants de {{count}} succursales ne concordent pas avec le siège",
-    "mismatchLine": "{{name}} : écart {{difference}}"
+    "mismatchLine": "{{name}} : écart {{difference}}",
+    "scope": {
+      "label": "Succursales incluses",
+      "owned": "Détenues et gérées",
+      "all": "Toutes",
+      "franchise": "Franchises",
+      "hint": {
+        "owned": "Succursales détenues et gérées par un tiers. Les franchises sont exclues.",
+        "all": "Toutes les succursales, franchises comprises.",
+        "franchise": "Uniquement les franchises, avec leurs comptes courants au siège."
+      }
+    },
+    "franchiseNotEliminated": "Les comptes courants d'une franchise (1108 / 2105) sont un solde réel avec le franchisé : ils restent dans le total."
   },
   "yearClose": {
     "title": "Clôture de l'exercice",
@@ -1602,7 +1621,8 @@
       "range": "Le début doit être antérieur ou égal à la fin.",
       "reasonShort": "Saisissez au moins {{min}} caractères.",
       "reasonLong": "Moins de {{max}} caractères.",
-      "tooLong": "Trop long."
+      "tooLong": "Trop long.",
+      "amountTooBig": "Le montant ne peut pas dépasser 999 999 999 999,9999."
     }
   },
   "fixedAssets": {
@@ -2025,7 +2045,8 @@
       "sal_invoice": "Facture de vente",
       "sal_credit_note": "Avoir",
       "sal_void": "Facture de vente annulée",
-      "other": "Pièce"
+      "other": "Pièce",
+      "dlv_platform_order": "Commande de plateforme de livraison"
     },
     "reconTitle": "Rapprochement avec le grand livre",
     "reconStatus": {

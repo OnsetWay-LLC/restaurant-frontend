@@ -514,7 +514,9 @@
         "bothSides": "Dare o avere, non entrambi.",
         "amountRequired": "Inserisci un importo in dare o avere maggiore di zero.",
         "unbalanced": "Dare e avere devono coincidere.",
-        "tooLong": "È troppo lungo."
+        "tooLong": "È troppo lungo.",
+        "amountTooBig": "L'importo può essere al massimo 999.999.999.999,9999.",
+        "totalTooBig": "Il totale della registrazione può essere al massimo 99.999.999.999.999,9999."
       },
       "opening": {
         "title": "Scrittura di apertura",
@@ -614,6 +616,10 @@
       "approved": "Approvata e registrata",
       "posted": "Registrata",
       "reversed": "Stornata"
+    },
+    "reversal": {
+      "reversedBy": "Stornata da {{number}}",
+      "reverses": "Storna {{number}}"
     }
   },
   "reports": {
@@ -974,7 +980,8 @@
       "sameAccount": "Non può essere il conto cassa stesso.",
       "partyRequired": "Scegli il soggetto.",
       "tooLong": "Testo troppo lungo.",
-      "reasonShort": "Almeno 3 caratteri."
+      "reasonShort": "Almeno 3 caratteri.",
+      "amountTooBig": "L'importo può essere al massimo 999.999.999.999,9999."
     }
   },
   "parties": {
@@ -1120,7 +1127,19 @@
     "matched": "I conti correnti della sede centrale e delle filiali coincidono.",
     "mismatch_one": "Il conto corrente di 1 filiale non coincide con la sede centrale",
     "mismatch_other": "I conti correnti di {{count}} filiali non coincidono con la sede centrale",
-    "mismatchLine": "{{name}}: differenza {{difference}}"
+    "mismatchLine": "{{name}}: differenza {{difference}}",
+    "scope": {
+      "label": "Filiali incluse",
+      "owned": "Di proprietà e gestite",
+      "all": "Tutte",
+      "franchise": "Franchising",
+      "hint": {
+        "owned": "Filiali di proprietà e gestite da terzi. Le filiali in franchising sono escluse.",
+        "all": "Tutte le filiali, comprese quelle in franchising.",
+        "franchise": "Solo le filiali in franchising, con i loro conti correnti presso la sede centrale."
+      }
+    },
+    "franchiseNotEliminated": "I conti correnti di una filiale in franchising (1108 / 2105) sono un saldo reale con l'affiliato, quindi restano nel totale."
   },
   "yearClose": {
     "title": "Chiusura dell'esercizio",
@@ -1602,7 +1621,8 @@
       "range": "L'inizio deve essere uguale o precedente alla fine.",
       "reasonShort": "Scrivi almeno {{min}} caratteri.",
       "reasonLong": "Massimo {{max}} caratteri.",
-      "tooLong": "Troppo lungo."
+      "tooLong": "Troppo lungo.",
+      "amountTooBig": "L'importo può essere al massimo 999.999.999.999,9999."
     }
   },
   "fixedAssets": {
@@ -2025,7 +2045,8 @@
       "sal_invoice": "Fattura di vendita",
       "sal_credit_note": "Nota di credito",
       "sal_void": "Fattura di vendita annullata",
-      "other": "Documento"
+      "other": "Documento",
+      "dlv_platform_order": "Ordine da piattaforma di consegna"
     },
     "reconTitle": "Verifica con il mastro generale",
     "reconStatus": {

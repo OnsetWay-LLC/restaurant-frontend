@@ -274,7 +274,11 @@
     "validTo": "Valid to",
     "validUntil": "Valid until",
     "voucherType": "Voucher type",
-    "warningPct": "Credit warning at (%)"
+    "warningPct": "Credit warning at (%)",
+    "seller": "Seller",
+    "sellerTaxNo": "Tax number: {{number}}",
+    "specialTax": "Special tax",
+    "specialTaxIncluded": "Of which special tax"
   },
   "validation": {
     "amount": "Enter an amount with up to 4 decimals.",
@@ -338,10 +342,12 @@
     "taxNoRequired": "A company needs its tax registration number.",
     "terms": "Enter 0 to 365 days.",
     "validUntil": "A quotation needs a validity date.",
-    "validUntilBefore": "The validity date must be on or after the document date."
+    "validUntilBefore": "The validity date must be on or after the document date.",
+    "amountTooBig": "The amount can be at most 999,999,999,999.9999."
   },
   "errors": {
-    "creditDetails": "Limit {{limit}} · exposure {{exposure}} · requested {{requested}} · available {{available}}"
+    "creditDetails": "Limit {{limit}} · exposure {{exposure}} · requested {{requested}} · available {{available}}",
+    "openTaxIdentities": "Open the branch tax identities"
   },
   "tabs": {
     "allocations": "Allocations",
@@ -842,5 +848,9 @@
     "tax_channelHint": "Used when a document does not choose one.",
     "title": "Credit sales settings",
     "updatedAt": "Last changed {{date}}"
+  },
+  "seller": {
+    "missingTitle": "This branch has no tax identity for the document date.",
+    "missingLink": "Add it in the branch tax identities"
   }
 }

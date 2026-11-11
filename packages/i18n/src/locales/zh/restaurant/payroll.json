@@ -122,6 +122,14 @@
     "ZERO_BASE_SALARY": {
       "short": "工资为零",
       "long": "基本工资为零，请检查员工合同。"
+    },
+    "skipped": {
+      "title_other": "未计算：{{count}} 名员工",
+      "long": "这些员工没有已审批的月度考勤表，因此未计算。请审批其考勤表后重新计算。",
+      "reasons": {
+        "ATTENDANCE_NOT_APPROVED": "考勤表未审批",
+        "other": "未纳入计算"
+      }
     }
   },
   "lines": {
@@ -199,7 +207,8 @@
     "cancelConfirm": "取消工资单",
     "cancelDone": "{{month}} 工资已取消。",
     "back": "返回",
-    "close": "关闭"
+    "close": "关闭",
+    "calculatedWithSkipped": "已计算 {{count}} 名员工。{{skipped}} 名未计算——其考勤表未审批。"
   },
   "problems": {
     "open": "打开",

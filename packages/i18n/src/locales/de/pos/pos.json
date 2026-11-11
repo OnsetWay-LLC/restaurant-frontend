@@ -238,7 +238,8 @@
     "tip": "Trinkgeld",
     "total": "Gesamt",
     "paid": "Bezahlt",
-    "left": "Noch zu zahlen"
+    "left": "Noch zu zahlen",
+    "specialTax": "Sondersteuer"
   },
   "more": {
     "title": "Weitere Aktionen",
@@ -276,7 +277,9 @@
     "reason": "Grund (optional)",
     "apply": "Rabatt anwenden",
     "removeTitle": "Diesen Rabatt entfernen?",
-    "removeHint": "Die Summe steigt wieder."
+    "removeHint": "Die Summe steigt wieder.",
+    "percentOver": "Ein Prozentrabatt darf 100 % nicht übersteigen.",
+    "amountOver": "Der Rabatt darf höchstens {{max}} betragen (Wert der Artikel)."
   },
   "comp": {
     "title": "Bestellung aufs Haus",
@@ -353,7 +356,9 @@
     "pick": "Bestellung wählen",
     "hasDiscount": "Mit Rabatt",
     "confirm": "Artikel verschieben",
-    "done": "Artikel verschoben"
+    "done": "Artikel verschoben",
+    "hintManual": "Artikel mit manuellem Rabatt oder aufs Haus können nicht verschoben werden. Aktionen werden für beide Bestellungen neu berechnet.",
+    "hasManualDiscount": "Manueller Rabatt"
   },
   "merge": {
     "title": "Andere Bestellung in diese einfügen",
@@ -431,7 +436,9 @@
     "date": "Datum",
     "payments": "Bezahlt mit",
     "thanks": "Danke für Ihren Besuch",
-    "copy": "KOPIE {{stamp}}"
+    "copy": "KOPIE {{stamp}}",
+    "taxNumber": "Steuernr.",
+    "commercialRegister": "Handelsreg."
   },
   "refund": {
     "title": "Erstattung",
@@ -870,7 +877,9 @@
       "cardNumber": "Kartennummern haben 12–40 Ziffern.",
       "aboveCard": "Die Karte kann bis zu {{amount}} bezahlen."
     },
-    "scanHint": "Karte scannen oder Nummer eingeben."
+    "scanHint": "Karte scannen oder Nummer eingeben.",
+    "identityFailedLeft_one": "PIN oder Telefonziffern stimmen nicht. Noch {{count}} Versuch.",
+    "identityFailedLeft_other": "PIN oder Telefonziffern stimmen nicht. Noch {{count}} Versuche."
   },
   "giftDesk": {
     "title": "Geschenkkarten",
@@ -994,7 +1003,11 @@
     "drawerAfter": "In der Kasse sollten jetzt sein",
     "shortfall": "In der Kasse war nicht genug Bargeld für diese Rückgabe. Sag der Leitung Bescheid.",
     "stockFailed": "Das Geld wurde zurückgegeben, aber der Bestand wurde noch nicht aktualisiert. Das System versucht es von selbst erneut.",
-    "effectsLater": "Die Bestandsänderung erscheint gleich auf der Seite der Rückerstattung."
+    "effectsLater": "Die Bestandsänderung erscheint gleich auf der Seite der Rückerstattung.",
+    "originalSplit": "Jeder Teil geht auf dem Weg zurück, auf dem er bezahlt wurde (bar, Punkte, Geschenkkarte, Karte).",
+    "noCashPayment": "Diese Bestellung wurde nicht bar bezahlt und kann daher nicht bar erstattet werden.",
+    "splitTitle": "Zurückerstattet auf",
+    "pointsRestored": "{{points}} Punkte wurden dem Kundenkonto gutgeschrieben."
   },
   "rating": {
     "action": "Gästebewertung",
@@ -1133,5 +1146,11 @@
   "einvoice": {
     "label": "E-Rechnung",
     "pending": "E-Rechnung ausstehend — kein gültiger Steuer-QR"
+  },
+  "stock": {
+    "short": "Nicht genug Bestand für {{item}}. Nichts wurde an die Küche gesendet.",
+    "shortPlain": "Nicht genug Bestand für einen Artikel. Nichts wurde an die Küche gesendet.",
+    "shortPay": "Nicht genug Bestand für {{item}}. Die offenen Artikel wurden nicht gesendet und es wurde keine Zahlung erfasst. Die Bestellung bleibt offen.",
+    "shortPayPlain": "Nicht genug Bestand für einen Artikel. Die offenen Artikel wurden nicht gesendet und es wurde keine Zahlung erfasst. Die Bestellung bleibt offen."
   }
 }

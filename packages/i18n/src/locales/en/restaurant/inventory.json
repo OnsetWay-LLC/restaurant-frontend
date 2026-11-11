@@ -647,7 +647,8 @@
         "batches": "Batches",
         "value": "Value",
         "shelves": "Shelves",
-        "reorder": "Reorder"
+        "reorder": "Reorder",
+        "purchaseBarcodes": "Purchase barcodes"
       },
       "baseBadge": "Base unit: {{unit}}",
       "archivedTitle": "This item is archived",
@@ -1212,7 +1213,8 @@
       "draftNeedsApproval": "This kind of voucher needs approval: send it, and the last signature posts it.",
       "pendingTitle": "Waiting for approval",
       "pendingStep": "Level {{n}} of {{total}} — {{name}}. It can't be edited while it waits."
-    }
+    },
+    "reservedShortfall": "Only {{available}} can be issued: {{reserved}} of the {{onHand}} on hand are reserved (asked for {{requested}})."
   },
   "voucherTypes": {
     "title": "Voucher types",
@@ -1645,7 +1647,8 @@
         "fixLines_other": "Choose the shelf and batch on {{count}} lines."
       },
       "linesCleared_one": "{{count}} line was emptied: «{{name}}» doesn't have its item.",
-      "linesCleared_other": "{{count}} lines were emptied: «{{name}}» doesn't have their items."
+      "linesCleared_other": "{{count}} lines were emptied: «{{name}}» doesn't have their items.",
+      "shortageRow": "Line {{line}} · {{item}}: {{message}}"
     },
     "actions": {
       "edit": "Edit",

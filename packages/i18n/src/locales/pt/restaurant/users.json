@@ -196,6 +196,16 @@
       "title": "O diretor financeiro tem apenas uma função",
       "cfoHasOnlyCfo": "Este usuário é o diretor financeiro (CFO). Ele não pode ter nenhuma outra função.",
       "cfoNeedsNoOtherRoles": "Este usuário já tem outras funções. Remova-as primeiro: o CFO não pode ter nenhuma outra função."
+    },
+    "cfoActor": {
+      "title": "Só pode atribuir funções de contabilista",
+      "description": "Como diretor financeiro, atribui e retira as funções de contabilista de filial e contabilista da sede. As restantes funções são geridas pelo proprietário."
+    },
+    "accounting": {
+      "accountantOneBranch": "O contabilista de filial é atribuído a uma única filial.",
+      "hqAccountantWholeRestaurant": "O contabilista da sede é atribuído a todo o restaurante.",
+      "pickBranch": "Escolha uma filial",
+      "oneBranchHint": "Um contabilista de filial trabalha numa única filial."
     }
   },
   "permissions": {

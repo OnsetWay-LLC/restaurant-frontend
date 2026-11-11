@@ -169,6 +169,15 @@
       "description": "Nur eine Filiale ohne untergeordnete Filialen, Lager oder Mitarbeiter kann gelöscht werden. Mit Verlauf wird sie archiviert.",
       "openWarehouses": "Lager öffnen",
       "openEmployees": "Mitarbeiter öffnen"
+    },
+    "contractTypeFilter": "Eigentumsart",
+    "allContractTypes": "Alle Arten",
+    "contractChange": {
+      "title": "Eigentumsart von {{name}} ändern?",
+      "description": "Diese Filiale hat bereits gebuchte Buchungssätze. Die Änderung von {{from}} zu {{to}} wirkt sich ab jetzt auf konsolidierte Abschlüsse und Rechnungen aus. Geben Sie einen Grund an; er wird im Prüfprotokoll gespeichert.",
+      "reason": "Grund der Änderung",
+      "reasonPlaceholder": "z. B. Franchisevertrag unterzeichnet",
+      "confirm": "Eigentumsart ändern"
     }
   },
   "governance": {
@@ -542,7 +551,14 @@
         "lines": "Zeilen"
       },
       "empty": "Keine Konsolidierungsläufe",
-      "emptyHint": "Führen Sie eine Konsolidierung für einen abgeschlossenen Zeitraum aus."
+      "emptyHint": "Führen Sie eine Konsolidierung für einen abgeschlossenen Zeitraum aus.",
+      "ownership": {
+        "label": "Eigentum",
+        "hint": "Welche Filialen einbezogen werden, wenn keine angehakt sind. Franchisefilialen sind standardmäßig ausgeschlossen.",
+        "owned": "Eigene & verwaltete",
+        "all": "Alle Filialen",
+        "franchise": "Nur Franchise"
+      }
     },
     "activations": {
       "title": "Modulaktivierungen",

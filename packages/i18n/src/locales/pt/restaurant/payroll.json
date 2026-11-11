@@ -122,6 +122,15 @@
     "ZERO_BASE_SALARY": {
       "short": "Salário zero",
       "long": "O salário base é zero. Verifique o contrato."
+    },
+    "skipped": {
+      "title_one": "Não calculado: {{count}} colaborador",
+      "title_other": "Não calculados: {{count}} colaboradores",
+      "long": "Estes colaboradores não têm folha de assiduidade mensal aprovada, por isso ficaram de fora. Aprove as folhas e calcule novamente.",
+      "reasons": {
+        "ATTENDANCE_NOT_APPROVED": "Folha de assiduidade não aprovada",
+        "other": "Excluído do cálculo"
+      }
     }
   },
   "lines": {
@@ -199,7 +208,8 @@
     "cancelConfirm": "Cancelar processamento",
     "cancelDone": "Salários de {{month}} cancelados.",
     "back": "Voltar",
-    "close": "Fechar"
+    "close": "Fechar",
+    "calculatedWithSkipped": "Calculados: {{count}} colaboradores. {{skipped}} excluídos — a folha de assiduidade não está aprovada."
   },
   "problems": {
     "open": "Abrir",

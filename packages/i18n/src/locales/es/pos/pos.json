@@ -238,7 +238,8 @@
     "tip": "Propina",
     "total": "Total",
     "paid": "Pagado",
-    "left": "Falta por pagar"
+    "left": "Falta por pagar",
+    "specialTax": "Impuesto especial"
   },
   "more": {
     "title": "Más acciones",
@@ -276,7 +277,9 @@
     "reason": "Motivo (opcional)",
     "apply": "Aplicar descuento",
     "removeTitle": "¿Quitar este descuento?",
-    "removeHint": "El total vuelve a subir."
+    "removeHint": "El total vuelve a subir.",
+    "percentOver": "Un descuento porcentual no puede superar el 100 %.",
+    "amountOver": "El descuento puede ser como máximo {{max}} (el valor de los productos)."
   },
   "comp": {
     "title": "Pedido de cortesía",
@@ -353,7 +356,9 @@
     "pick": "Elige un pedido",
     "hasDiscount": "Con descuento",
     "confirm": "Mover artículos",
-    "done": "Artículos movidos"
+    "done": "Artículos movidos",
+    "hintManual": "Los productos con descuento manual o invitación de la casa no se pueden mover. Las promociones se recalculan en ambos pedidos.",
+    "hasManualDiscount": "Descuento manual"
   },
   "merge": {
     "title": "Unir otro pedido a este",
@@ -431,7 +436,9 @@
     "date": "Fecha",
     "payments": "Pagado con",
     "thanks": "Gracias por su visita",
-    "copy": "COPIA {{stamp}}"
+    "copy": "COPIA {{stamp}}",
+    "taxNumber": "N.º fiscal",
+    "commercialRegister": "Reg. mercantil"
   },
   "refund": {
     "title": "Reembolso",
@@ -870,7 +877,9 @@
       "cardNumber": "Los números de tarjeta tienen de 12 a 40 dígitos.",
       "aboveCard": "La tarjeta puede pagar hasta {{amount}}."
     },
-    "scanHint": "Escanee la tarjeta o escriba su número."
+    "scanHint": "Escanee la tarjeta o escriba su número.",
+    "identityFailedLeft_one": "El PIN o los dígitos del teléfono no coinciden. Queda {{count}} intento.",
+    "identityFailedLeft_other": "El PIN o los dígitos del teléfono no coinciden. Quedan {{count}} intentos."
   },
   "giftDesk": {
     "title": "Tarjetas regalo",
@@ -994,7 +1003,11 @@
     "drawerAfter": "La caja debería tener ahora",
     "shortfall": "La caja no tenía efectivo suficiente para esta devolución. Avisa a tu gerente.",
     "stockFailed": "El dinero se devolvió, pero el stock aún no se actualizó. El sistema lo intentará solo.",
-    "effectsLater": "La actualización del stock aparecerá pronto en la página del reembolso."
+    "effectsLater": "La actualización del stock aparecerá pronto en la página del reembolso.",
+    "originalSplit": "Cada parte se devuelve por el medio con el que se pagó (efectivo, puntos, tarjeta regalo, tarjeta).",
+    "noCashPayment": "Este pedido no se pagó en efectivo, así que no se puede reembolsar en efectivo.",
+    "splitTitle": "Devuelto a",
+    "pointsRestored": "Se devolvieron {{points}} puntos al saldo del cliente."
   },
   "rating": {
     "action": "Valoración del cliente",
@@ -1133,5 +1146,11 @@
   "einvoice": {
     "label": "Factura electrónica",
     "pending": "Factura electrónica pendiente — no es un QR fiscal válido"
+  },
+  "stock": {
+    "short": "No hay suficiente stock de {{item}}. No se envió nada a cocina.",
+    "shortPlain": "No hay suficiente stock de uno de los productos. No se envió nada a cocina.",
+    "shortPay": "No hay suficiente stock de {{item}}. Los productos pendientes no se enviaron y no se cobró nada. El pedido sigue abierto.",
+    "shortPayPlain": "No hay suficiente stock de uno de los productos. Los productos pendientes no se enviaron y no se cobró nada. El pedido sigue abierto."
   }
 }

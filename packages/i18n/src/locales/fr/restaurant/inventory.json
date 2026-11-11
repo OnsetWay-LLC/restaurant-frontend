@@ -650,7 +650,8 @@
         "batches": "Lots",
         "value": "Valeur",
         "shelves": "Étagères",
-        "reorder": "Réapprovisionnement"
+        "reorder": "Réapprovisionnement",
+        "purchaseBarcodes": "Codes-barres d'achat"
       },
       "baseBadge": "Unité de base : {{unit}}",
       "archivedTitle": "Cet article est archivé",
@@ -1215,7 +1216,8 @@
       "draftNeedsApproval": "Ce type de bon demande une approbation : envoyez-le, la dernière signature le comptabilise.",
       "pendingTitle": "En attente d’approbation",
       "pendingStep": "Niveau {{n}} sur {{total}} — {{name}}. Non modifiable pendant l’attente."
-    }
+    },
+    "reservedShortfall": "Seulement {{available}} peut être sorti : {{reserved}} des {{onHand}} en stock sont réservés (demandé : {{requested}})."
   },
   "voucherTypes": {
     "title": "Types de bons",
@@ -1648,7 +1650,8 @@
         "fixLines_other": "Choisissez l'emplacement et le lot sur {{count}} lignes."
       },
       "linesCleared_one": "{{count}} ligne vidée : « {{name}} » n'a pas son article.",
-      "linesCleared_other": "{{count}} lignes vidées : « {{name}} » n'a pas leurs articles."
+      "linesCleared_other": "{{count}} lignes vidées : « {{name}} » n'a pas leurs articles.",
+      "shortageRow": "Ligne {{line}} · {{item}} : {{message}}"
     },
     "actions": {
       "edit": "Modifier",

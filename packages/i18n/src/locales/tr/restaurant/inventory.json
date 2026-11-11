@@ -647,7 +647,8 @@
         "batches": "Partiler",
         "value": "Değer",
         "shelves": "Raflar",
-        "reorder": "Yeniden sipariş"
+        "reorder": "Yeniden sipariş",
+        "purchaseBarcodes": "Satın alma barkodları"
       },
       "baseBadge": "Temel birim: {{unit}}",
       "archivedTitle": "Bu ürün arşivlenmiş",
@@ -1212,7 +1213,8 @@
       "draftNeedsApproval": "Bu fiş türü onay gerektirir: gönderin, son imza kaydeder.",
       "pendingTitle": "Onay bekliyor",
       "pendingStep": "Seviye {{n}} / {{total}} — {{name}}. Beklerken düzenlenemez."
-    }
+    },
+    "reservedShortfall": "Yalnızca {{available}} çıkış yapılabilir: eldeki {{onHand}} miktarın {{reserved}} kadarı rezerve (istenen {{requested}})."
   },
   "voucherTypes": {
     "title": "Fiş türleri",
@@ -1645,7 +1647,8 @@
         "fixLines_other": "{{count}} satırda rafı ve partiyi seçin."
       },
       "linesCleared_one": "{{count}} satır boşaltıldı: «{{name}}» deposunda kalemi yok.",
-      "linesCleared_other": "{{count}} satır boşaltıldı: «{{name}}» deposunda kalemleri yok."
+      "linesCleared_other": "{{count}} satır boşaltıldı: «{{name}}» deposunda kalemleri yok.",
+      "shortageRow": "Satır {{line}} · {{item}}: {{message}}"
     },
     "actions": {
       "edit": "Düzenle",

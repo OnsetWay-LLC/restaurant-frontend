@@ -514,7 +514,9 @@
         "bothSides": "Use debit or credit, not both.",
         "amountRequired": "Enter a debit or a credit above zero.",
         "unbalanced": "Debit and credit must be equal.",
-        "tooLong": "That's too long."
+        "tooLong": "That's too long.",
+        "amountTooBig": "The amount can be at most 999,999,999,999.9999.",
+        "totalTooBig": "The entry total can be at most 99,999,999,999,999.9999."
       },
       "opening": {
         "title": "Opening balances entry",
@@ -614,6 +616,10 @@
       "approved": "Approved and posted",
       "posted": "Posted",
       "reversed": "Reversed"
+    },
+    "reversal": {
+      "reversedBy": "Reversed by {{number}}",
+      "reverses": "Reverses {{number}}"
     }
   },
   "reports": {
@@ -974,7 +980,8 @@
       "sameAccount": "It can't be the cash account itself.",
       "partyRequired": "Choose who.",
       "tooLong": "That's too long.",
-      "reasonShort": "At least 3 characters."
+      "reasonShort": "At least 3 characters.",
+      "amountTooBig": "The amount can be at most 999,999,999,999.9999."
     }
   },
   "parties": {
@@ -1120,7 +1127,19 @@
     "matched": "Head office and branch current accounts match.",
     "mismatch_one": "1 branch's current account doesn't match the head office",
     "mismatch_other": "{{count}} branches' current accounts don't match the head office",
-    "mismatchLine": "{{name}}: difference {{difference}}"
+    "mismatchLine": "{{name}}: difference {{difference}}",
+    "scope": {
+      "label": "Branches included",
+      "owned": "Owned & managed",
+      "all": "All",
+      "franchise": "Franchise",
+      "hint": {
+        "owned": "Company-owned and third-party-managed branches. Franchise branches are left out.",
+        "all": "Every branch, including franchise branches.",
+        "franchise": "Franchise branches only, with their current accounts in the head office."
+      }
+    },
+    "franchiseNotEliminated": "A franchise branch's current accounts (1108 / 2105) are a real balance with the franchisee, so they stay in the total."
   },
   "yearClose": {
     "title": "Year close",
@@ -1602,7 +1621,8 @@
       "range": "The start must be on or before the end.",
       "reasonShort": "Write at least {{min}} characters.",
       "reasonLong": "Keep it under {{max}} characters.",
-      "tooLong": "Too long."
+      "tooLong": "Too long.",
+      "amountTooBig": "The amount can be at most 999,999,999,999.9999."
     }
   },
   "fixedAssets": {
@@ -2025,7 +2045,8 @@
       "sal_invoice": "Sales invoice",
       "sal_credit_note": "Credit note",
       "sal_void": "Voided sales invoice",
-      "other": "Document"
+      "other": "Document",
+      "dlv_platform_order": "Delivery platform order"
     },
     "reconTitle": "Check with the general ledger",
     "reconStatus": {

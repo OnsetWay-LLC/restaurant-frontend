@@ -125,7 +125,8 @@
       "VARIANCE_REASON_REQUIRED": "Die Abweichung liegt außerhalb der Toleranz: Wähle vor dem Abschluss einen Grund.",
       "JOURNAL_PENDING_GL_MAPPING": "Der Buchungssatz wartet auf die Kontenzuordnung; der Abschluss wird nicht blockiert.",
       "LINKED_TRANSFERS_EXIST": "Dieser Auftrag hat verknüpfte Umlagerungen.",
-      "other": "Bitte prüfe diesen Eintrag."
+      "other": "Bitte prüfe diesen Eintrag.",
+      "PRODUCTION_BATCH_REVERSED": "Die von diesem Auftrag erzeugte Charge wurde storniert. Sie zählt nicht mehr im Ausbeutetrend."
     },
     "events": {
       "created": "Erstellt",
@@ -135,7 +136,13 @@
       "closed": "Abgeschlossen",
       "reopened": "Wieder geöffnet",
       "cancelled": "Storniert",
-      "other": "Aktualisiert"
+      "other": "Aktualisiert",
+      "batch_reversed": "Charge storniert"
+    },
+    "shortages": {
+      "title": "Nicht genug Bestand zum Starten",
+      "row": "{{item}}: benötigt {{required}}, vorhanden {{onHand}}, fehlt {{shortage}}",
+      "unknownItem": "Artikel"
     }
   },
   "pick": {

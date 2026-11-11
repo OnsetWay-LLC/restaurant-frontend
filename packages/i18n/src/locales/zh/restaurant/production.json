@@ -125,7 +125,8 @@
       "VARIANCE_REASON_REQUIRED": "差异超出容差：关闭前请选择原因。",
       "JOURNAL_PENDING_GL_MAPPING": "会计分录正在等待科目映射；不影响关闭。",
       "LINKED_TRANSFERS_EXIST": "此订单有关联的调拨。",
-      "other": "请检查此项。"
+      "other": "请检查此项。",
+      "PRODUCTION_BATCH_REVERSED": "此工单生产的批次已被冲销，不再计入产出率趋势。"
     },
     "events": {
       "created": "已创建",
@@ -135,7 +136,13 @@
       "closed": "已关闭",
       "reopened": "已重新打开",
       "cancelled": "已取消",
-      "other": "已更新"
+      "other": "已更新",
+      "batch_reversed": "批次已冲销"
+    },
+    "shortages": {
+      "title": "库存不足，无法开始",
+      "row": "{{item}}：需要 {{required}}，现有 {{onHand}}，短缺 {{shortage}}",
+      "unknownItem": "物料"
     }
   },
   "pick": {

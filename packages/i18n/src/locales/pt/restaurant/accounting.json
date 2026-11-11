@@ -514,7 +514,9 @@
         "bothSides": "Use débito ou crédito, não os dois.",
         "amountRequired": "Informe um débito ou crédito maior que zero.",
         "unbalanced": "Débito e crédito devem ser iguais.",
-        "tooLong": "Está longo demais."
+        "tooLong": "Está longo demais.",
+        "amountTooBig": "O valor pode ser no máximo 999.999.999.999,9999.",
+        "totalTooBig": "O total do lançamento pode ser no máximo 99.999.999.999.999,9999."
       },
       "opening": {
         "title": "Lançamento de abertura",
@@ -614,6 +616,10 @@
       "approved": "Aprovado e lançado",
       "posted": "Lançado",
       "reversed": "Estornado"
+    },
+    "reversal": {
+      "reversedBy": "Estornado por {{number}}",
+      "reverses": "Estorna {{number}}"
     }
   },
   "reports": {
@@ -974,7 +980,8 @@
       "sameAccount": "Não pode ser a própria conta de caixa.",
       "partyRequired": "Escolha a parte.",
       "tooLong": "Texto muito longo.",
-      "reasonShort": "Pelo menos 3 caracteres."
+      "reasonShort": "Pelo menos 3 caracteres.",
+      "amountTooBig": "O valor pode ser no máximo 999.999.999.999,9999."
     }
   },
   "parties": {
@@ -1120,7 +1127,19 @@
     "matched": "As contas correntes da matriz e das filiais coincidem.",
     "mismatch_one": "A conta corrente de 1 filial não coincide com a matriz",
     "mismatch_other": "As contas correntes de {{count}} filiais não coincidem com a matriz",
-    "mismatchLine": "{{name}}: diferença {{difference}}"
+    "mismatchLine": "{{name}}: diferença {{difference}}",
+    "scope": {
+      "label": "Filiais incluídas",
+      "owned": "Próprias e geridas",
+      "all": "Todas",
+      "franchise": "Franquias",
+      "hint": {
+        "owned": "Filiais próprias e geridas por terceiros. As franquias ficam de fora.",
+        "all": "Todas as filiais, incluindo as franquias.",
+        "franchise": "Só as franquias, com as respetivas contas correntes na sede."
+      }
+    },
+    "franchiseNotEliminated": "As contas correntes de uma franquia (1108 / 2105) são um saldo real com o franqueado, por isso ficam no total."
   },
   "yearClose": {
     "title": "Encerramento do exercício",
@@ -1602,7 +1621,8 @@
       "range": "O início deve ser igual ou anterior ao fim.",
       "reasonShort": "Escreva pelo menos {{min}} caracteres.",
       "reasonLong": "Use menos de {{max}} caracteres.",
-      "tooLong": "Muito longo."
+      "tooLong": "Muito longo.",
+      "amountTooBig": "O valor pode ser no máximo 999.999.999.999,9999."
     }
   },
   "fixedAssets": {
@@ -2025,7 +2045,8 @@
       "sal_invoice": "Fatura de venda",
       "sal_credit_note": "Nota de crédito",
       "sal_void": "Fatura de venda anulada",
-      "other": "Documento"
+      "other": "Documento",
+      "dlv_platform_order": "Pedido de plataforma de entregas"
     },
     "reconTitle": "Conferência com o razão geral",
     "reconStatus": {

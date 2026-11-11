@@ -274,7 +274,11 @@
     "validTo": "Valido fino al",
     "validUntil": "Valido fino al",
     "voucherType": "Tipo di voucher",
-    "warningPct": "Avviso di credito al (%)"
+    "warningPct": "Avviso di credito al (%)",
+    "seller": "Venditore",
+    "sellerTaxNo": "Partita IVA: {{number}}",
+    "specialTax": "Imposta speciale",
+    "specialTaxIncluded": "Di cui imposta speciale"
   },
   "validation": {
     "amount": "Inserisci un importo con al massimo 4 decimali.",
@@ -338,10 +342,12 @@
     "taxNoRequired": "Un’azienda deve indicare la propria partita IVA.",
     "terms": "Inserisci da 0 a 365 giorni.",
     "validUntil": "Un preventivo deve avere una data di validità.",
-    "validUntilBefore": "La data di validità deve essere uguale o successiva alla data del documento."
+    "validUntilBefore": "La data di validità deve essere uguale o successiva alla data del documento.",
+    "amountTooBig": "L'importo può essere al massimo 999.999.999.999,9999."
   },
   "errors": {
-    "creditDetails": "Limite {{limit}} · esposizione {{exposure}} · richiesto {{requested}} · disponibile {{available}}"
+    "creditDetails": "Limite {{limit}} · esposizione {{exposure}} · richiesto {{requested}} · disponibile {{available}}",
+    "openTaxIdentities": "Apri le identità fiscali delle filiali"
   },
   "tabs": {
     "allocations": "Imputazioni",
@@ -842,5 +848,9 @@
     "tax_channelHint": "Usato quando un documento non ne sceglie uno.",
     "title": "Impostazioni vendite a credito",
     "updatedAt": "Ultima modifica {{date}}"
+  },
+  "seller": {
+    "missingTitle": "Questa filiale non ha un'identità fiscale alla data del documento.",
+    "missingLink": "Aggiungila nelle identità fiscali delle filiali"
   }
 }

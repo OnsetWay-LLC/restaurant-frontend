@@ -170,6 +170,15 @@
       "description": "Só é possível excluir uma filial sem filiais, armazéns ou funcionários. Se tiver histórico, ela é arquivada.",
       "openWarehouses": "Abrir armazéns",
       "openEmployees": "Abrir funcionários"
+    },
+    "contractTypeFilter": "Tipo de propriedade",
+    "allContractTypes": "Todos os tipos",
+    "contractChange": {
+      "title": "Alterar o tipo de propriedade de {{name}}?",
+      "description": "Esta filial já tem lançamentos contabilísticos registados. Mudar de {{from}} para {{to}} afeta as demonstrações consolidadas e as faturas a partir de agora. Indique um motivo; fica guardado no registo de auditoria.",
+      "reason": "Motivo da alteração",
+      "reasonPlaceholder": "ex.: Contrato de franquia assinado",
+      "confirm": "Alterar tipo de propriedade"
     }
   },
   "governance": {
@@ -543,7 +552,14 @@
         "lines": "Linhas"
       },
       "empty": "Nenhuma execução de consolidação",
-      "emptyHint": "Execute uma consolidação para um período fechado."
+      "emptyHint": "Execute uma consolidação para um período fechado.",
+      "ownership": {
+        "label": "Propriedade",
+        "hint": "Que filiais incluir quando nenhuma está assinalada. As franquias ficam de fora por omissão.",
+        "owned": "Próprias e geridas",
+        "all": "Todas as filiais",
+        "franchise": "Só franquias"
+      }
     },
     "activations": {
       "title": "Ativações de módulos",

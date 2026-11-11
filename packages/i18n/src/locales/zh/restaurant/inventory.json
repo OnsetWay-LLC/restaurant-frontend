@@ -646,7 +646,8 @@
         "batches": "批次",
         "value": "价值",
         "shelves": "货架",
-        "reorder": "补货"
+        "reorder": "补货",
+        "purchaseBarcodes": "采购条码"
       },
       "baseBadge": "基本单位：{{unit}}",
       "archivedTitle": "该物品已归档",
@@ -1198,7 +1199,8 @@
       "draftNeedsApproval": "此类单据需要审批：提交后，由最后一个签字过账。",
       "pendingTitle": "待审批",
       "pendingStep": "第 {{n}} 级，共 {{total}} 级 — {{name}}。等待期间不可编辑。"
-    }
+    },
+    "reservedShortfall": "只能出库 {{available}}：现有 {{onHand}} 中有 {{reserved}} 已被预留（申请 {{requested}}）。"
   },
   "voucherTypes": {
     "title": "单据类型",
@@ -1619,7 +1621,8 @@
         "batchRequired": "请选择发货的批次",
         "fixLines_other": "请为 {{count}} 行选择货位和批次。"
       },
-      "linesCleared_other": "已清空 {{count}} 行：「{{name}}」没有对应物料。"
+      "linesCleared_other": "已清空 {{count}} 行：「{{name}}」没有对应物料。",
+      "shortageRow": "第 {{line}} 行 · {{item}}：{{message}}"
     },
     "actions": {
       "edit": "编辑",

@@ -274,7 +274,11 @@
     "validTo": "Valable jusqu’au",
     "validUntil": "Valable jusqu’au",
     "voucherType": "Type de pièce",
-    "warningPct": "Alerte de crédit à (%)"
+    "warningPct": "Alerte de crédit à (%)",
+    "seller": "Vendeur",
+    "sellerTaxNo": "Numéro fiscal : {{number}}",
+    "specialTax": "Taxe spéciale",
+    "specialTaxIncluded": "Dont taxe spéciale"
   },
   "validation": {
     "amount": "Saisissez un montant avec au plus 4 décimales.",
@@ -338,10 +342,12 @@
     "taxNoRequired": "Une entreprise doit avoir son numéro d’immatriculation fiscale.",
     "terms": "Saisissez de 0 à 365 jours.",
     "validUntil": "Un devis doit avoir une date de validité.",
-    "validUntilBefore": "La date de validité doit être égale ou postérieure à la date du document."
+    "validUntilBefore": "La date de validité doit être égale ou postérieure à la date du document.",
+    "amountTooBig": "Le montant ne peut pas dépasser 999 999 999 999,9999."
   },
   "errors": {
-    "creditDetails": "Limite {{limit}} · encours {{exposure}} · demandé {{requested}} · disponible {{available}}"
+    "creditDetails": "Limite {{limit}} · encours {{exposure}} · demandé {{requested}} · disponible {{available}}",
+    "openTaxIdentities": "Ouvrir les identités fiscales des succursales"
   },
   "tabs": {
     "allocations": "Affectations",
@@ -842,5 +848,9 @@
     "tax_channelHint": "Utilisé quand un document n’en choisit pas.",
     "title": "Paramètres des ventes à crédit",
     "updatedAt": "Dernière modification : {{date}}"
+  },
+  "seller": {
+    "missingTitle": "Cette succursale n'a pas d'identité fiscale à la date du document.",
+    "missingLink": "Ajoutez-la dans les identités fiscales des succursales"
   }
 }

@@ -37,7 +37,10 @@
     "rejectTitle": "Devolver a folha de {{name}}?",
     "rejectDescription": "Volta para o gerente da filial como rascunho, com o seu motivo.",
     "rejected": "Devolvida ao gerente.",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "zeroDaysTitle": "Sem dias trabalhados este mês",
+    "zeroDaysDescription": "O mês tem dias planeados mas nenhum trabalho, ausência autorizada ou falta registada. Escreva o motivo e depois aprove.",
+    "zeroDaysReason": "Motivo"
   },
   "bulk": {
     "managerTitle_one": "Aprovar {{count}} folha de {{month}}?",
@@ -134,7 +137,8 @@
     "locked": "{{month}} está travado",
     "lockedHint": "Pontos, licenças e horas extras deste mês não mudam mais para este funcionário.",
     "returned": "O RH devolveu esta folha",
-    "noDays": "Nenhum dia nesta folha."
+    "noDays": "Nenhum dia nesta folha.",
+    "zeroWorkReason": "Aprovada sem dias trabalhados — motivo"
   },
   "profile": {
     "openList": "Todas as folhas mensais",

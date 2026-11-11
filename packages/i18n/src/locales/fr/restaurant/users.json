@@ -196,6 +196,16 @@
       "title": "Le directeur financier n’a qu’un seul rôle",
       "cfoHasOnlyCfo": "Cet utilisateur est le directeur financier (CFO). Il ne peut avoir aucun autre rôle.",
       "cfoNeedsNoOtherRoles": "Cet utilisateur a déjà d’autres rôles. Retirez-les d’abord : le CFO ne peut avoir aucun autre rôle."
+    },
+    "cfoActor": {
+      "title": "Vous ne pouvez attribuer que des rôles de comptable",
+      "description": "En tant que directeur financier, vous attribuez et retirez les rôles de comptable de succursale et de comptable du siège. Les autres rôles sont gérés par le propriétaire."
+    },
+    "accounting": {
+      "accountantOneBranch": "Un comptable de succursale est attribué à une seule succursale.",
+      "hqAccountantWholeRestaurant": "Le comptable du siège est attribué pour tout le restaurant.",
+      "pickBranch": "Choisir une succursale",
+      "oneBranchHint": "Un comptable de succursale travaille sur une seule succursale."
     }
   },
   "permissions": {

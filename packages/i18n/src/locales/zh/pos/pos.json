@@ -231,7 +231,8 @@
     "tip": "小费",
     "total": "合计",
     "paid": "已付",
-    "left": "待付"
+    "left": "待付",
+    "specialTax": "特别税"
   },
   "more": {
     "title": "更多操作",
@@ -269,7 +270,9 @@
     "reason": "原因（选填）",
     "apply": "应用折扣",
     "removeTitle": "移除此折扣？",
-    "removeHint": "合计将恢复原价。"
+    "removeHint": "合计将恢复原价。",
+    "percentOver": "百分比折扣不能超过 100%。",
+    "amountOver": "折扣最多为 {{max}}（商品金额）。"
   },
   "comp": {
     "title": "整单免单",
@@ -346,7 +349,9 @@
     "pick": "选择订单",
     "hasDiscount": "有折扣",
     "confirm": "移动菜品",
-    "done": "菜品已移动"
+    "done": "菜品已移动",
+    "hintManual": "有手动折扣或招待的商品无法移动。两个订单上的促销会重新计算。",
+    "hasManualDiscount": "手动折扣"
   },
   "merge": {
     "title": "将另一个订单并入此订单",
@@ -423,7 +428,9 @@
     "date": "日期",
     "payments": "付款方式",
     "thanks": "感谢您的光临",
-    "copy": "副本 {{stamp}}"
+    "copy": "副本 {{stamp}}",
+    "taxNumber": "税号",
+    "commercialRegister": "商业登记号"
   },
   "refund": {
     "title": "退款",
@@ -850,7 +857,8 @@
       "cardNumber": "卡号为 12–40 位数字。",
       "aboveCard": "该卡最多可支付 {{amount}}。"
     },
-    "scanHint": "扫描卡片或输入卡号。"
+    "scanHint": "扫描卡片或输入卡号。",
+    "identityFailedLeft_other": "PIN 或手机号后四位不匹配。还剩 {{count}} 次机会。"
   },
   "giftDesk": {
     "title": "礼品卡",
@@ -972,7 +980,11 @@
     "drawerAfter": "钱箱现在应有",
     "shortfall": "钱箱里的现金不够这次退货。请告知经理。",
     "stockFailed": "钱已退回，但库存还没更新。系统会自动重试。",
-    "effectsLater": "库存更新很快会显示在退款页面上。"
+    "effectsLater": "库存更新很快会显示在退款页面上。",
+    "originalSplit": "每部分按原支付方式退回（现金、积分、礼品卡、银行卡）。",
+    "noCashPayment": "此订单未使用现金支付，因此不能现金退款。",
+    "splitTitle": "退回至",
+    "pointsRestored": "已将 {{points}} 积分退回客户余额。"
   },
   "rating": {
     "action": "顾客评价",
@@ -1110,5 +1122,11 @@
   "einvoice": {
     "label": "电子发票",
     "pending": "电子发票待处理 — 不是有效的税务二维码"
+  },
+  "stock": {
+    "short": "{{item}} 库存不足，未向厨房发送任何内容。",
+    "shortPlain": "某个商品库存不足，未向厨房发送任何内容。",
+    "shortPay": "{{item}} 库存不足。未发送的商品没有发送，也没有收款。订单仍处于打开状态。",
+    "shortPayPlain": "某个商品库存不足。未发送的商品没有发送，也没有收款。订单仍处于打开状态。"
   }
 }

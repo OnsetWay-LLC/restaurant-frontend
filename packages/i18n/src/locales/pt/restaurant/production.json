@@ -125,7 +125,8 @@
       "VARIANCE_REASON_REQUIRED": "A variação está fora da tolerância: escolha um motivo antes de fechar.",
       "JOURNAL_PENDING_GL_MAPPING": "O lançamento contábil aguarda o mapeamento de contas; o fechamento não é bloqueado.",
       "LINKED_TRANSFERS_EXIST": "Esta ordem tem transferências vinculadas.",
-      "other": "Revise este item."
+      "other": "Revise este item.",
+      "PRODUCTION_BATCH_REVERSED": "O lote produzido por esta ordem foi estornado. Já não conta na tendência de rendimento."
     },
     "events": {
       "created": "Criada",
@@ -135,7 +136,13 @@
       "closed": "Fechada",
       "reopened": "Reaberta",
       "cancelled": "Cancelada",
-      "other": "Atualizada"
+      "other": "Atualizada",
+      "batch_reversed": "Lote estornado"
+    },
+    "shortages": {
+      "title": "Stock insuficiente para iniciar",
+      "row": "{{item}}: necessário {{required}}, em stock {{onHand}}, em falta {{shortage}}",
+      "unknownItem": "Item"
     }
   },
   "pick": {

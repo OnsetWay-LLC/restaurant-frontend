@@ -125,7 +125,8 @@
       "VARIANCE_REASON_REQUIRED": "La desviación está fuera de la tolerancia: elige un motivo antes de cerrar.",
       "JOURNAL_PENDING_GL_MAPPING": "El asiento contable espera la asignación de cuentas; el cierre no se bloquea.",
       "LINKED_TRANSFERS_EXIST": "Esta orden tiene traspasos vinculados.",
-      "other": "Revisa este elemento."
+      "other": "Revisa este elemento.",
+      "PRODUCTION_BATCH_REVERSED": "Se revirtió el lote producido por esta orden. Ya no cuenta en la tendencia de rendimiento."
     },
     "events": {
       "created": "Creada",
@@ -135,7 +136,13 @@
       "closed": "Cerrada",
       "reopened": "Reabierta",
       "cancelled": "Cancelada",
-      "other": "Actualizada"
+      "other": "Actualizada",
+      "batch_reversed": "Lote revertido"
+    },
+    "shortages": {
+      "title": "No hay stock suficiente para empezar",
+      "row": "{{item}}: necesita {{required}}, disponible {{onHand}}, faltan {{shortage}}",
+      "unknownItem": "Artículo"
     }
   },
   "pick": {

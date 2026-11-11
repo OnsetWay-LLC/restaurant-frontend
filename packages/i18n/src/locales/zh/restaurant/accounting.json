@@ -508,7 +508,9 @@
         "bothSides": "借方或贷方只能填一个。",
         "amountRequired": "请输入大于零的借方或贷方金额。",
         "unbalanced": "借贷必须相等。",
-        "tooLong": "内容太长。"
+        "tooLong": "内容太长。",
+        "amountTooBig": "金额最多为 999,999,999,999.9999。",
+        "totalTooBig": "分录合计最多为 99,999,999,999,999.9999。"
       },
       "opening": {
         "title": "期初余额凭证",
@@ -608,6 +610,10 @@
       "approved": "已审批并过账",
       "posted": "已过账",
       "reversed": "已冲销"
+    },
+    "reversal": {
+      "reversedBy": "已被 {{number}} 冲销",
+      "reverses": "冲销 {{number}}"
     }
   },
   "reports": {
@@ -960,7 +966,8 @@
       "sameAccount": "不能是现金账户本身。",
       "partyRequired": "请选择往来单位。",
       "tooLong": "内容过长。",
-      "reasonShort": "至少 3 个字符。"
+      "reasonShort": "至少 3 个字符。",
+      "amountTooBig": "金额最多为 999,999,999,999.9999。"
     }
   },
   "parties": {
@@ -1104,7 +1111,19 @@
     "branchOnly": "仅此分店",
     "matched": "总部与分店的往来科目一致。",
     "mismatch_other": "{{count}} 个分店的往来科目与总部不一致",
-    "mismatchLine": "{{name}}：差额 {{difference}}"
+    "mismatchLine": "{{name}}：差额 {{difference}}",
+    "scope": {
+      "label": "包含的分店",
+      "owned": "自有与托管",
+      "all": "全部",
+      "franchise": "特许经营",
+      "hint": {
+        "owned": "自有分店和第三方托管分店，不包含特许经营分店。",
+        "all": "所有分店，包括特许经营分店。",
+        "franchise": "仅特许经营分店，以及其在总部的往来账户。"
+      }
+    },
+    "franchiseNotEliminated": "特许经营分店的往来账户（1108 / 2105）是与加盟商之间的真实余额，因此保留在合计中，不予抵销。"
   },
   "yearClose": {
     "title": "年度结账",
@@ -1581,7 +1600,8 @@
       "range": "开始日期不得晚于结束日期。",
       "reasonShort": "请至少输入 {{min}} 个字符。",
       "reasonLong": "请控制在 {{max}} 个字符以内。",
-      "tooLong": "过长。"
+      "tooLong": "过长。",
+      "amountTooBig": "金额最多为 999,999,999,999.9999。"
     }
   },
   "fixedAssets": {
@@ -1998,7 +2018,8 @@
       "sal_invoice": "销售发票",
       "sal_credit_note": "贷项通知单",
       "sal_void": "已作废销售发票",
-      "other": "单据"
+      "other": "单据",
+      "dlv_platform_order": "外卖平台订单"
     },
     "reconTitle": "与总账核对",
     "reconStatus": {

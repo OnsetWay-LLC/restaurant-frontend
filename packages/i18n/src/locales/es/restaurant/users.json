@@ -196,6 +196,16 @@
       "title": "El director financiero tiene un solo rol",
       "cfoHasOnlyCfo": "Este usuario es el director financiero (CFO). No puede tener ningún otro rol.",
       "cfoNeedsNoOtherRoles": "Este usuario ya tiene otros roles. Quítalos primero: el CFO no puede tener ningún otro rol."
+    },
+    "cfoActor": {
+      "title": "Solo puede asignar roles de contable",
+      "description": "Como director financiero, asigna y retira los roles de contable de sucursal y contable de la sede. El resto de roles los gestiona el propietario."
+    },
+    "accounting": {
+      "accountantOneBranch": "El contable de sucursal se asigna a una sola sucursal.",
+      "hqAccountantWholeRestaurant": "El contable de la sede se asigna a todo el restaurante.",
+      "pickBranch": "Elija una sucursal",
+      "oneBranchHint": "Un contable de sucursal trabaja en una sola sucursal."
     }
   },
   "permissions": {

@@ -196,6 +196,10 @@
       "default_payment_terms_days": {
         "title": "默认付款期限",
         "hint": "用于新供应商；0 = 现金。"
+      },
+      "allow_future_receipt_date": {
+        "title": "允许收货日期晚于今天",
+        "hint": "关闭时：日期在未来的收货单无法保存或过账。"
       }
     },
     "errors": {
@@ -647,7 +651,8 @@
       "qty": "请输入不小于 0 的数量（最多 4 位小数）。",
       "qtyEmpty": "每行需要有验收或拒收数量。",
       "reason": "请选择拒收原因。"
-    }
+    },
+    "futureHint": "除非采购设置允许，否则晚于今天的日期会被拒绝。"
   },
   "invoices": {
     "title": "供应商发票",
@@ -721,7 +726,9 @@
       "account": "请为该服务选择费用科目。",
       "description": "请填写服务说明。",
       "tooMuch": "数量超过了尚未开票的数量。"
-    }
+    },
+    "priceVariance": "收货成本 {{cost}} · 差额 {{diff}}（{{pct}}%）。保存时按价格容差检查。",
+    "priceVarianceNoPct": "收货成本 {{cost}} · 差额 {{diff}}。保存时按价格容差检查。"
   },
   "payments": {
     "title": "付款",
@@ -795,7 +802,10 @@
     "rejectTitle": "驳回 {{number}}？",
     "rejectDescription": "将退回草稿状态。创建人会看到原因。",
     "cancelTitle": "作废 {{number}}？",
-    "cancelDescription": "该退货单将不再使用。库存未变动。"
+    "cancelDescription": "该退货单将不再使用。库存未变动。",
+    "reverseTitle": "冲销 {{number}}？",
+    "reverseDescription": "库存将退回，进项税和借项通知单将被撤销，已抵扣到发票的贷项将被释放。请填写原因。",
+    "reversed": "退货 {{number}} 已冲销。"
   },
   "debitNotes": {
     "title": "借项通知单",
@@ -989,7 +999,14 @@
       "document_date": "日期",
       "tax_rate": "税率",
       "net_amount": "税前金额",
-      "tax_amount": "税额"
+      "tax_amount": "税额",
+      "document_type": "类型"
+    },
+    "docTypes": {
+      "invoice": "供应商发票",
+      "supplier_return": "供应商退货",
+      "debit_note": "借项通知单",
+      "other": "单据"
     }
   },
   "gaps": {
@@ -1131,6 +1148,67 @@
       "clearDescription": "将再次使用计算得出的评分。",
       "clear": "移除",
       "cleared": "修改的评分已移除。"
+    },
+    "futureReceipt": {
+      "title": "收货日期 {{date}} 晚于今天（{{today}}）。",
+      "hint": "请修改日期，或在采购设置中允许未来的收货日期。"
+    },
+    "blockedDeclared": {
+      "title": "发票与纸质总额不符。",
+      "hint": "明细行与纸质发票总额相差 {{diff}}。请更正，或在有权限时覆盖匹配。"
     }
+  },
+  "barcodes": {
+    "hint": "采购时使用的条码。每个条码始终代表此物品的一种单位。",
+    "add": "添加条码",
+    "empty": "没有采购条码",
+    "emptyHint": "添加供应商箱子或包装上印的条码。",
+    "formDescription": "一个条码可属于同一物品和单位的多个供应商，但绝不能属于其他物品或单位。",
+    "code": "条码",
+    "codeHint": "3 到 60 个字母、数字、连字符或点。",
+    "type": "条码类型",
+    "unitHint": "印有此条码的包装。",
+    "primary": "主条码",
+    "primaryField": "此物品和单位的主条码",
+    "anySupplier": "任意供应商",
+    "checkDigit": "检查校验位",
+    "checkDigitHint": "可发现输错的 EAN 或 UPC 码。",
+    "remove": "删除条码 {{code}}",
+    "removeTitle": "删除条码 {{code}}？",
+    "removeDescription": "扫描后将不再找到此物品。",
+    "removeConfirm": "删除",
+    "removed": "条码 {{code}} 已删除。",
+    "added": "条码 {{code}} 已添加。",
+    "errors": {
+      "shape": "请使用 3 到 60 个字母、数字、连字符或点。",
+      "checksum": "校验位错误。请检查条码或关闭校验。"
+    },
+    "types": {
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc": "UPC",
+      "code128": "Code 128",
+      "gs1_128": "GS1-128",
+      "qr": "二维码",
+      "other": "其他"
+    },
+    "scan": "扫描条码",
+    "scanPlaceholder": "扫描或输入后按回车",
+    "addByScan": "添加",
+    "closeInfo": "关闭",
+    "scannedLine": "已根据条码 {{code}} 添加一行。",
+    "needsBatch": "需要批次",
+    "unitOf": "{{unit}} ({{factor}} {{base}})",
+    "agreedPrice": "协议价格",
+    "priceExpired": "协议已到期",
+    "lastPurchase": "最近采购",
+    "lastPurchaseValue": "{{date}} 每{{unit}} {{cost}}",
+    "stock": "库存",
+    "taxRate": "税率",
+    "otherSuppliers": "其他供应商：{{names}}。",
+    "openOrders": "仍在未结订单中",
+    "openRemaining": "剩余 {{qty}}",
+    "ofItem": "{{name}} 的条码",
+    "supplierHint": "此供应商物品的条码，单位为 {{unit}}。"
   }
 }

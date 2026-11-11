@@ -274,7 +274,11 @@
     "validTo": "Válido até",
     "validUntil": "Válido até",
     "voucherType": "Tipo de comprovante",
-    "warningPct": "Aviso de crédito em (%)"
+    "warningPct": "Aviso de crédito em (%)",
+    "seller": "Vendedor",
+    "sellerTaxNo": "Número fiscal: {{number}}",
+    "specialTax": "Imposto especial",
+    "specialTaxIncluded": "Dos quais imposto especial"
   },
   "validation": {
     "amount": "Informe um valor com até 4 casas decimais.",
@@ -338,10 +342,12 @@
     "taxNoRequired": "Uma empresa precisa do número de registro fiscal.",
     "terms": "Informe de 0 a 365 dias.",
     "validUntil": "Um orçamento precisa de uma data de validade.",
-    "validUntilBefore": "A data de validade deve ser igual ou posterior à data do documento."
+    "validUntilBefore": "A data de validade deve ser igual ou posterior à data do documento.",
+    "amountTooBig": "O valor pode ser no máximo 999.999.999.999,9999."
   },
   "errors": {
-    "creditDetails": "Limite {{limit}} · exposição {{exposure}} · solicitado {{requested}} · disponível {{available}}"
+    "creditDetails": "Limite {{limit}} · exposição {{exposure}} · solicitado {{requested}} · disponível {{available}}",
+    "openTaxIdentities": "Abrir as identidades fiscais das filiais"
   },
   "tabs": {
     "allocations": "Alocações",
@@ -842,5 +848,9 @@
     "tax_channelHint": "Usado quando um documento não escolhe um.",
     "title": "Configurações de vendas a prazo",
     "updatedAt": "Última alteração em {{date}}"
+  },
+  "seller": {
+    "missingTitle": "Esta filial não tem identidade fiscal na data do documento.",
+    "missingLink": "Adicione-a nas identidades fiscais das filiais"
   }
 }

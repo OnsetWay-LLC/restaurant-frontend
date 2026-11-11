@@ -498,7 +498,38 @@
     "label": "按条码查找",
     "placeholder": "扫描或输入条码",
     "find": "查找",
-    "notFound": "没有商品或套餐的条码为 {{barcode}}。"
+    "notFound": "没有商品或套餐的条码为 {{barcode}}。",
+    "channel": "销售渠道",
+    "allChannels": "所有渠道",
+    "resultTitle": "条码结果",
+    "kindItem": "菜品",
+    "kindCombo": "套餐",
+    "paused": "本门店已暂停 (86)",
+    "openItem": "打开菜品",
+    "openCombo": "打开套餐",
+    "close": "关闭",
+    "basePrice": "基础价格",
+    "modifierGroups": "加料组",
+    "groupCount_other": "{{count}} 个组",
+    "noAllergens": "未列出",
+    "pickBranch": "在顶部选择一个门店以查看其价格、税费和供应情况。",
+    "taxRate": "税率",
+    "noRate": "无有效税率",
+    "ratePercent": "{{rate}}%",
+    "noChannels": "该门店的任何渠道均不销售此项。",
+    "notOnSale": "未在售",
+    "sources": {
+      "branch": "门店价格",
+      "channel": "渠道价格",
+      "base": "基础价格",
+      "open_price": "开放价格",
+      "currency": "该币种价格"
+    },
+    "treatments": {
+      "standard": "标准",
+      "zero_rated": "零税率",
+      "exempt": "免税"
+    }
   },
   "missingPrices": {
     "title": "缺少价格",

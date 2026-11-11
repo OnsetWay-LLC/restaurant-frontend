@@ -155,7 +155,9 @@
       "pur_receipt": "Goods receipt",
       "pur_invoice": "Supplier invoice",
       "acc_journal": "Journal entry"
-    }
+    },
+    "yearScoped": "Only {{year}}'s next number",
+    "yearScopedHint": "This changes only that year's counter. Prefix and length are shared by all years — change them from the current year."
   },
   "printers": {
     "title": "Printers",
@@ -199,5 +201,157 @@
     "paper80": "80 mm",
     "save": "Save",
     "saved": "Printer saved."
+  },
+  "receipts": {
+    "title": "Receipt printing",
+    "description": "How printed receipts and documents look: paper, lines shown and closing texts.",
+    "readOnly": "You can view these settings but not change them.",
+    "paper": "Default paper",
+    "paperHint": "Used when a print doesn't ask for another size.",
+    "papers": {
+      "72mm": "72 mm roll",
+      "a4": "A4 page"
+    },
+    "linesTitle": "Show on the receipt",
+    "toggles": {
+      "show_qr": "QR code",
+      "show_cashier": "Cashier name",
+      "show_printed_at": "Print date and time",
+      "show_tax_number": "Tax number",
+      "show_branch_name": "Branch name"
+    },
+    "thanksAr": "Thank-you text (Arabic)",
+    "thanksEn": "Thank-you text (English)",
+    "footerNote": "Footer note",
+    "footerNoteHint": "A short line printed at the end, such as a return policy.",
+    "save": "Save",
+    "saved": "Receipt settings saved"
+  },
+  "branchExport": {
+    "title": "Branch export",
+    "description": "Export everything that belongs to one branch, so a database admin can load it back if the branch is archived.",
+    "start": "New export",
+    "notice": "For the database admin",
+    "noticeHint": "A database admin loads these files into Postgres with psql. Don't upload them through the import screen. Passwords, sign-in tokens and provider keys are never exported.",
+    "busy": "An export of {{branch}} is in progress",
+    "busyHint": "Only one export can run at a time. You can start another when it finishes.",
+    "open": "Details",
+    "list": "Exports",
+    "statusFilter": "Status",
+    "allStatuses": "All statuses",
+    "empty": "No exports yet",
+    "emptyHint": "Start an export to keep a full copy of one branch's data.",
+    "unknownBranch": "Branch",
+    "close": "Close",
+    "statuses": {
+      "queued": "Waiting",
+      "running": "In progress",
+      "completed": "Ready",
+      "failed": "Failed",
+      "expired": "Expired",
+      "other": "Unknown"
+    },
+    "phases": {
+      "schema": "Reading the database structure",
+      "keys": "Collecting the branch's records",
+      "references": "Collecting linked records",
+      "tables": "Exporting tables",
+      "packing": "Packing the files"
+    },
+    "progress": {
+      "label": "Export progress",
+      "queued": "Waiting to start…",
+      "working": "Working…",
+      "tables": "{{done}} of {{total}} tables",
+      "rows": "{{rows}} rows"
+    },
+    "formats": {
+      "xlsx": "Excel (xlsx)",
+      "csv": "CSV (zip)",
+      "dat": "Postgres (dat, zip)"
+    },
+    "formatHints": {
+      "xlsx": "One workbook, a sheet per table. Easy to read.",
+      "csv": "A file per table, full values.",
+      "dat": "Ready to load into Postgres with psql."
+    },
+    "form": {
+      "title": "Export a branch",
+      "hint": "The export runs in the background on one consistent snapshot. You can leave this page.",
+      "submit": "Start export",
+      "started": "Export started.",
+      "branch": "Branch",
+      "chooseBranch": "Choose a branch",
+      "inactiveBranch": "{{name}} (inactive)",
+      "formats": "Files",
+      "formatsHint": "Choose one or more.",
+      "includeArchived": "Include archived and deleted records",
+      "includeArchivedHint": "Archived warehouses, archived and deleted rows, and what's under them.",
+      "includeReference": "Include linked records from outside the branch",
+      "includeReferenceHint": "Head-office users, items, units, the parent branch and the restaurant profile that the branch's data points to — so the files load into an empty database.",
+      "dateFrom": "From",
+      "dateTo": "To",
+      "datesHint": "Dates limit only dated records (orders, entries, vouchers, movements) and their lines. Master data (warehouses, employees, items) is always exported in full.",
+      "note": "Note",
+      "errors": {
+        "branchRequired": "Choose a branch.",
+        "formatsRequired": "Choose at least one file type.",
+        "dateInvalid": "Enter a valid date.",
+        "dateRange": "The end date must be on or after the start date.",
+        "noteTooLong": "Up to {{max}} characters."
+      }
+    },
+    "download": {
+      "button": "Download",
+      "done": "Downloaded {{name}}.",
+      "mismatch": "The downloaded file's fingerprint doesn't match the export. Download it again."
+    },
+    "detail": {
+      "title": "Export of {{branch}}",
+      "titleNoBranch": "Branch export",
+      "expires": "Available until {{date}}",
+      "failed": "The export failed",
+      "failedHint": "Try again. If it keeps failing, contact support.",
+      "expired": "This export has expired",
+      "expiredHint": "Its files were deleted. Start a new export if you need them.",
+      "warnings": "Notes from the export ({{count}})",
+      "requestedBy": "Requested by",
+      "finishedAt": "Finished",
+      "formats": "Files",
+      "period": "Dates",
+      "range": "{{from}} – {{to}}",
+      "allDates": "All dates",
+      "archived": "Archived records",
+      "reference": "Linked records",
+      "yes": "Included",
+      "no": "Not included",
+      "tables": "Tables",
+      "rows": "Rows",
+      "referenceRows": "Linked rows",
+      "downloads": "Downloads",
+      "note": "Note",
+      "sha256": "SHA-256"
+    },
+    "manifest": {
+      "title": "Contents",
+      "tables": "Tables",
+      "empty": "Empty tables",
+      "excluded": "Tables left out",
+      "lateKeys": "Links loaded last",
+      "migration": "Database version",
+      "checksum": "Checksum",
+      "tableList": "Tables and row counts",
+      "reference": "Linked"
+    },
+    "help": {
+      "title": "How to load the files",
+      "step1": "Run the app's migrations on a Postgres database first, at the same database version shown in the contents. The files don't create any tables.",
+      "step2": "Unzip the dat file and open a terminal inside its folder.",
+      "step3Empty": "Into an empty database:",
+      "step3Safe": "Into a database that already has the shared data (a copy of the original) — rows that already exist are skipped:",
+      "step4": "Each script runs as one transaction: if it fails, nothing is loaded. It needs the owner of the tables, or a superuser with:",
+      "secrets": "Passwords, sign-in tokens, MFA secrets and provider keys aren't in the files. After loading, reset passwords and enter the provider keys again.",
+      "noImport": "Don't upload these files through the import screen."
+    }
   }
 }

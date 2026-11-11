@@ -196,6 +196,16 @@
       "title": "Il direttore finanziario ha un solo ruolo",
       "cfoHasOnlyCfo": "Questo utente è il direttore finanziario (CFO). Non può avere altri ruoli.",
       "cfoNeedsNoOtherRoles": "Questo utente ha già altri ruoli. Rimuovili prima: il CFO non può avere altri ruoli."
+    },
+    "cfoActor": {
+      "title": "Puoi assegnare solo ruoli da contabile",
+      "description": "Come CFO assegni e revochi i ruoli di contabile di filiale e contabile della sede. Gli altri ruoli li gestisce il proprietario."
+    },
+    "accounting": {
+      "accountantOneBranch": "Il contabile di filiale si assegna a una sola filiale.",
+      "hqAccountantWholeRestaurant": "Il contabile della sede si assegna per l'intero ristorante.",
+      "pickBranch": "Scegli una filiale",
+      "oneBranchHint": "Un contabile di filiale lavora su una sola filiale."
     }
   },
   "permissions": {

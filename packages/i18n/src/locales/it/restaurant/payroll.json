@@ -122,6 +122,15 @@
     "ZERO_BASE_SALARY": {
       "short": "Stipendio zero",
       "long": "Lo stipendio base è zero. Controlla il contratto."
+    },
+    "skipped": {
+      "title_one": "Non calcolato: {{count}} dipendente",
+      "title_other": "Non calcolati: {{count}} dipendenti",
+      "long": "Questi dipendenti non hanno un foglio presenze mensile approvato, quindi sono stati esclusi. Approva i loro fogli e ricalcola.",
+      "reasons": {
+        "ATTENDANCE_NOT_APPROVED": "Foglio presenze non approvato",
+        "other": "Escluso dal calcolo"
+      }
     }
   },
   "lines": {
@@ -199,7 +208,8 @@
     "cancelConfirm": "Annulla elaborazione",
     "cancelDone": "Paghe di {{month}} annullate.",
     "back": "Indietro",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "calculatedWithSkipped": "Calcolati: {{count}} dipendenti. {{skipped}} esclusi: il loro foglio presenze non è approvato."
   },
   "problems": {
     "open": "Apri",

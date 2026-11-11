@@ -125,7 +125,8 @@
       "VARIANCE_REASON_REQUIRED": "The variance is outside the tolerance: choose a reason before closing.",
       "JOURNAL_PENDING_GL_MAPPING": "The journal entry waits for the account mapping; closing is not blocked.",
       "LINKED_TRANSFERS_EXIST": "This order has linked transfers.",
-      "other": "Please review this item."
+      "other": "Please review this item.",
+      "PRODUCTION_BATCH_REVERSED": "The batch made by this order was reversed. It no longer counts in the yield trend."
     },
     "events": {
       "created": "Created",
@@ -135,7 +136,13 @@
       "closed": "Closed",
       "reopened": "Reopened",
       "cancelled": "Cancelled",
-      "other": "Updated"
+      "other": "Updated",
+      "batch_reversed": "Batch reversed"
+    },
+    "shortages": {
+      "title": "Not enough stock to start",
+      "row": "{{item}}: needs {{required}}, on hand {{onHand}}, short {{shortage}}",
+      "unknownItem": "Item"
     }
   },
   "pick": {

@@ -274,7 +274,11 @@
     "validTo": "Gültig bis",
     "validUntil": "Gültig bis",
     "voucherType": "Belegtyp",
-    "warningPct": "Kreditwarnung bei (%)"
+    "warningPct": "Kreditwarnung bei (%)",
+    "seller": "Verkäufer",
+    "sellerTaxNo": "Steuernummer: {{number}}",
+    "specialTax": "Sondersteuer",
+    "specialTaxIncluded": "Davon Sondersteuer"
   },
   "validation": {
     "amount": "Geben Sie einen Betrag mit bis zu 4 Nachkommastellen ein.",
@@ -338,10 +342,12 @@
     "taxNoRequired": "Ein Unternehmen braucht seine Steuernummer.",
     "terms": "Geben Sie 0 bis 365 Tage ein.",
     "validUntil": "Ein Angebot braucht ein Gültigkeitsdatum.",
-    "validUntilBefore": "Das Gültigkeitsdatum darf nicht vor dem Belegdatum liegen."
+    "validUntilBefore": "Das Gültigkeitsdatum darf nicht vor dem Belegdatum liegen.",
+    "amountTooBig": "Der Betrag darf höchstens 999.999.999.999,9999 sein."
   },
   "errors": {
-    "creditDetails": "Limit {{limit}} · Obligo {{exposure}} · angefordert {{requested}} · verfügbar {{available}}"
+    "creditDetails": "Limit {{limit}} · Obligo {{exposure}} · angefordert {{requested}} · verfügbar {{available}}",
+    "openTaxIdentities": "Steueridentitäten der Filialen öffnen"
   },
   "tabs": {
     "allocations": "Zuordnungen",
@@ -842,5 +848,9 @@
     "tax_channelHint": "Wird verwendet, wenn ein Beleg keinen wählt.",
     "title": "Einstellungen für Verkäufe auf Rechnung",
     "updatedAt": "Zuletzt geändert {{date}}"
+  },
+  "seller": {
+    "missingTitle": "Diese Filiale hat zum Belegdatum keine Steueridentität.",
+    "missingLink": "In den Steueridentitäten der Filialen hinzufügen"
   }
 }

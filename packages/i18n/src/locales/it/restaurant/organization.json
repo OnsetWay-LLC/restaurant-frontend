@@ -170,6 +170,15 @@
       "description": "Si può eliminare solo una filiale senza filiali, magazzini o dipendenti. Se ha una cronologia viene archiviata.",
       "openWarehouses": "Apri magazzini",
       "openEmployees": "Apri dipendenti"
+    },
+    "contractTypeFilter": "Tipo di proprietà",
+    "allContractTypes": "Tutti i tipi",
+    "contractChange": {
+      "title": "Cambiare il tipo di proprietà di {{name}}?",
+      "description": "Questa filiale ha già registrazioni contabili. Passare da {{from}} a {{to}} influisce da ora sui bilanci consolidati e sulle fatture. Indica un motivo; viene salvato nel registro di controllo.",
+      "reason": "Motivo della modifica",
+      "reasonPlaceholder": "es. Contratto di franchising firmato",
+      "confirm": "Cambia tipo di proprietà"
     }
   },
   "governance": {
@@ -543,7 +552,14 @@
         "lines": "Righe"
       },
       "empty": "Nessuna esecuzione di consolidamento",
-      "emptyHint": "Esegui un consolidamento per un periodo chiuso."
+      "emptyHint": "Esegui un consolidamento per un periodo chiuso.",
+      "ownership": {
+        "label": "Proprietà",
+        "hint": "Quali filiali includere se non ne selezioni nessuna. Le filiali in franchising sono escluse per impostazione predefinita.",
+        "owned": "Di proprietà e gestite",
+        "all": "Tutte le filiali",
+        "franchise": "Solo franchising"
+      }
     },
     "activations": {
       "title": "Attivazioni dei moduli",

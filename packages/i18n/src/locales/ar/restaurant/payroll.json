@@ -122,6 +122,19 @@
     "ZERO_BASE_SALARY": {
       "short": "راتب صفري",
       "long": "الراتب الأساسي صفر. راجع عقد الموظف."
+    },
+    "skipped": {
+      "title_zero": "لم يُحتسب: {{count}} موظفين",
+      "title_one": "لم يُحتسب: موظف واحد",
+      "title_two": "لم يُحتسب: {{count}} موظفين",
+      "title_few": "لم يُحتسب: {{count}} موظفين",
+      "title_many": "لم يُحتسب: {{count}} موظفين",
+      "title_other": "لم يُحتسب: {{count}} موظفين",
+      "long": "ليس لهؤلاء الموظفين كشف حضور شهري معتمد، لذلك لم يُحتسبوا. اعتمد كشوفهم ثم احسب مرة أخرى.",
+      "reasons": {
+        "ATTENDANCE_NOT_APPROVED": "كشف الحضور غير معتمد",
+        "other": "مستثنى من الاحتساب"
+      }
     }
   },
   "lines": {
@@ -199,7 +212,8 @@
     "cancelConfirm": "إلغاء المسيرة",
     "cancelDone": "أُلغيت رواتب {{month}}.",
     "back": "رجوع",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "calculatedWithSkipped": "تم احتساب {{count}} موظفين. استُثني {{skipped}} — كشف حضورهم غير معتمد."
   },
   "problems": {
     "open": "فتح",

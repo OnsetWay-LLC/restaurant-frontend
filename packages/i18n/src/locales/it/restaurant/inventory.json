@@ -650,7 +650,8 @@
         "batches": "Lotti",
         "value": "Valore",
         "shelves": "Scaffali",
-        "reorder": "Riordino"
+        "reorder": "Riordino",
+        "purchaseBarcodes": "Codici di acquisto"
       },
       "baseBadge": "Unità di base: {{unit}}",
       "archivedTitle": "Questo articolo è archiviato",
@@ -1215,7 +1216,8 @@
       "draftNeedsApproval": "Questo tipo di buono richiede approvazione: invialo e l’ultima firma lo registra.",
       "pendingTitle": "In attesa di approvazione",
       "pendingStep": "Livello {{n}} di {{total}} — {{name}}. Non modificabile durante l’attesa."
-    }
+    },
+    "reservedShortfall": "Si possono scaricare solo {{available}}: {{reserved}} delle {{onHand}} a magazzino sono riservate (richieste {{requested}})."
   },
   "voucherTypes": {
     "title": "Tipi di buono",
@@ -1648,7 +1650,8 @@
         "fixLines_other": "Scegli ubicazione e lotto in {{count}} righe."
       },
       "linesCleared_one": "{{count}} riga svuotata: «{{name}}» non ha il suo articolo.",
-      "linesCleared_other": "{{count}} righe svuotate: «{{name}}» non ha i loro articoli."
+      "linesCleared_other": "{{count}} righe svuotate: «{{name}}» non ha i loro articoli.",
+      "shortageRow": "Riga {{line}} · {{item}}: {{message}}"
     },
     "actions": {
       "edit": "Modifica",

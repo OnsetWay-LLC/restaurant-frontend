@@ -196,6 +196,16 @@
       "title": "Der CFO hat nur eine Rolle",
       "cfoHasOnlyCfo": "Dieser Benutzer ist CFO. Ein CFO kann keine weitere Rolle haben.",
       "cfoNeedsNoOtherRoles": "Dieser Benutzer hat bereits andere Rollen. Entfernen Sie diese zuerst: Ein CFO kann keine weitere Rolle haben."
+    },
+    "cfoActor": {
+      "title": "Sie können nur Buchhalterrollen vergeben",
+      "description": "Als CFO vergeben und entziehen Sie die Rollen Filialbuchhalter und Zentralbuchhalter. Andere Rollen verwaltet der Inhaber."
+    },
+    "accounting": {
+      "accountantOneBranch": "Ein Filialbuchhalter wird für genau eine Filiale vergeben.",
+      "hqAccountantWholeRestaurant": "Der Zentralbuchhalter wird für das ganze Restaurant vergeben.",
+      "pickBranch": "Filiale wählen",
+      "oneBranchHint": "Ein Filialbuchhalter arbeitet nur für eine Filiale."
     }
   },
   "permissions": {

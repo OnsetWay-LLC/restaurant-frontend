@@ -37,7 +37,10 @@
     "rejectTitle": "Renvoyer la fiche de {{name}} ?",
     "rejectDescription": "Elle revient au responsable en brouillon, avec votre motif.",
     "rejected": "Renvoyée au responsable.",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "zeroDaysTitle": "Aucun jour travaillé ce mois-ci",
+    "zeroDaysDescription": "Le mois comporte des jours planifiés, mais aucun travail, congé ou absence enregistrée. Indiquez pourquoi, puis approuvez.",
+    "zeroDaysReason": "Motif"
   },
   "bulk": {
     "managerTitle_one": "Approuver {{count}} fiche de {{month}} ?",
@@ -134,7 +137,8 @@
     "locked": "{{month}} est verrouillé",
     "lockedHint": "Les pointages, congés et heures sup. de ce mois ne changent plus pour cet employé.",
     "returned": "Les RH ont renvoyé cette fiche",
-    "noDays": "Aucun jour dans cette fiche."
+    "noDays": "Aucun jour dans cette fiche.",
+    "zeroWorkReason": "Approuvée sans jour travaillé — motif"
   },
   "profile": {
     "openList": "Toutes les fiches mensuelles",

@@ -122,6 +122,15 @@
     "ZERO_BASE_SALARY": {
       "short": "Gehalt null",
       "long": "Das Grundgehalt ist null. Prüfe den Vertrag."
+    },
+    "skipped": {
+      "title_one": "Nicht berechnet: {{count}} Mitarbeiter",
+      "title_other": "Nicht berechnet: {{count}} Mitarbeitende",
+      "long": "Diese Mitarbeitenden haben keinen freigegebenen Monatsanwesenheitsbogen und wurden daher ausgelassen. Geben Sie ihre Bögen frei und berechnen Sie erneut.",
+      "reasons": {
+        "ATTENDANCE_NOT_APPROVED": "Anwesenheitsbogen nicht freigegeben",
+        "other": "Von der Berechnung ausgenommen"
+      }
     }
   },
   "lines": {
@@ -199,7 +208,8 @@
     "cancelConfirm": "Lauf stornieren",
     "cancelDone": "Gehälter für {{month}} storniert.",
     "back": "Zurück",
-    "close": "Schließen"
+    "close": "Schließen",
+    "calculatedWithSkipped": "Berechnet: {{count}} Mitarbeitende. {{skipped}} ausgelassen — ihr Anwesenheitsbogen ist nicht freigegeben."
   },
   "problems": {
     "open": "Öffnen",

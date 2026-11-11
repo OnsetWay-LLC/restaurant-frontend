@@ -122,6 +122,15 @@
     "ZERO_BASE_SALARY": {
       "short": "Salaire nul",
       "long": "Le salaire de base est nul. Vérifiez le contrat."
+    },
+    "skipped": {
+      "title_one": "Non calculé : {{count}} employé",
+      "title_other": "Non calculés : {{count}} employés",
+      "long": "Ces employés n'ont pas de feuille de présence mensuelle approuvée, ils ont donc été exclus. Approuvez leurs feuilles, puis recalculez.",
+      "reasons": {
+        "ATTENDANCE_NOT_APPROVED": "Feuille de présence non approuvée",
+        "other": "Exclu du calcul"
+      }
     }
   },
   "lines": {
@@ -199,7 +208,8 @@
     "cancelConfirm": "Annuler la paie",
     "cancelDone": "Paie de {{month}} annulée.",
     "back": "Retour",
-    "close": "Fermer"
+    "close": "Fermer",
+    "calculatedWithSkipped": "Calculés : {{count}} employés. {{skipped}} exclus — leur feuille de présence n'est pas approuvée."
   },
   "problems": {
     "open": "Ouvrir",

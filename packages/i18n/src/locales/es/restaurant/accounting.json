@@ -514,7 +514,9 @@
         "bothSides": "Usa el debe o el haber, no ambos.",
         "amountRequired": "Introduce un importe en el debe o en el haber mayor que cero.",
         "unbalanced": "El debe y el haber deben coincidir.",
-        "tooLong": "Es demasiado largo."
+        "tooLong": "Es demasiado largo.",
+        "amountTooBig": "El importe puede ser como máximo 999.999.999.999,9999.",
+        "totalTooBig": "El total del asiento puede ser como máximo 99.999.999.999.999,9999."
       },
       "opening": {
         "title": "Asiento de apertura",
@@ -614,6 +616,10 @@
       "approved": "Aprobado y contabilizado",
       "posted": "Contabilizado",
       "reversed": "Anulado"
+    },
+    "reversal": {
+      "reversedBy": "Revertido por {{number}}",
+      "reverses": "Revierte {{number}}"
     }
   },
   "reports": {
@@ -974,7 +980,8 @@
       "sameAccount": "No puede ser la propia cuenta de caja.",
       "partyRequired": "Elija el tercero.",
       "tooLong": "Es demasiado largo.",
-      "reasonShort": "Al menos 3 caracteres."
+      "reasonShort": "Al menos 3 caracteres.",
+      "amountTooBig": "El importe puede ser como máximo 999.999.999.999,9999."
     }
   },
   "parties": {
@@ -1120,7 +1127,19 @@
     "matched": "Las cuentas corrientes de la oficina central y las sucursales coinciden.",
     "mismatch_one": "La cuenta corriente de 1 sucursal no coincide con la oficina central",
     "mismatch_other": "Las cuentas corrientes de {{count}} sucursales no coinciden con la oficina central",
-    "mismatchLine": "{{name}}: diferencia {{difference}}"
+    "mismatchLine": "{{name}}: diferencia {{difference}}",
+    "scope": {
+      "label": "Sucursales incluidas",
+      "owned": "Propias y gestionadas",
+      "all": "Todas",
+      "franchise": "Franquicias",
+      "hint": {
+        "owned": "Sucursales propias y gestionadas por terceros. Las franquicias quedan fuera.",
+        "all": "Todas las sucursales, incluidas las franquicias.",
+        "franchise": "Solo las franquicias, con sus cuentas corrientes en la sede central."
+      }
+    },
+    "franchiseNotEliminated": "Las cuentas corrientes de una franquicia (1108 / 2105) son un saldo real con el franquiciado, por eso se mantienen en el total."
   },
   "yearClose": {
     "title": "Cierre del ejercicio",
@@ -1602,7 +1621,8 @@
       "range": "El inicio debe ser igual o anterior al fin.",
       "reasonShort": "Escriba al menos {{min}} caracteres.",
       "reasonLong": "Use menos de {{max}} caracteres.",
-      "tooLong": "Demasiado largo."
+      "tooLong": "Demasiado largo.",
+      "amountTooBig": "El importe puede ser como máximo 999.999.999.999,9999."
     }
   },
   "fixedAssets": {
@@ -2025,7 +2045,8 @@
       "sal_invoice": "Factura de venta",
       "sal_credit_note": "Nota de crédito",
       "sal_void": "Factura de venta anulada",
-      "other": "Documento"
+      "other": "Documento",
+      "dlv_platform_order": "Pedido de plataforma de reparto"
     },
     "reconTitle": "Verificación con el libro mayor",
     "reconStatus": {

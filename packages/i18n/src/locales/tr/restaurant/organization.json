@@ -169,6 +169,15 @@
       "description": "Yalnızca altında şube, depo veya çalışan olmayan bir şube silinebilir. Geçmişi varsa arşivlenir.",
       "openWarehouses": "Depoları aç",
       "openEmployees": "Çalışanları aç"
+    },
+    "contractTypeFilter": "Sahiplik türü",
+    "allContractTypes": "Tüm türler",
+    "contractChange": {
+      "title": "{{name}} için sahiplik türü değiştirilsin mi?",
+      "description": "Bu şubenin kayıtlı muhasebe fişleri var. {{from}} türünden {{to}} türüne geçmek bundan sonra konsolide tabloları ve faturaları etkiler. Bir neden yazın; denetim kaydında saklanır.",
+      "reason": "Değişiklik nedeni",
+      "reasonPlaceholder": "örn. Franchise sözleşmesi imzalandı",
+      "confirm": "Sahiplik türünü değiştir"
     }
   },
   "governance": {
@@ -542,7 +551,14 @@
         "lines": "Kalemler"
       },
       "empty": "Konsolidasyon çalıştırması yok",
-      "emptyHint": "Kapatılmış bir dönem için konsolidasyon çalıştırın."
+      "emptyHint": "Kapatılmış bir dönem için konsolidasyon çalıştırın.",
+      "ownership": {
+        "label": "Sahiplik",
+        "hint": "Hiç şube işaretlenmediğinde hangi şubelerin dahil edileceği. Franchise şubeleri varsayılan olarak hariçtir.",
+        "owned": "Sahip olunan ve yönetilen",
+        "all": "Tüm şubeler",
+        "franchise": "Yalnızca franchise"
+      }
     },
     "activations": {
       "title": "Modül etkinleştirmeleri",

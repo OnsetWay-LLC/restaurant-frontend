@@ -169,6 +169,15 @@
       "description": "只有下面没有分店、仓库或员工的分店才能删除。有历史记录的会被归档。",
       "openWarehouses": "打开仓库",
       "openEmployees": "打开员工"
+    },
+    "contractTypeFilter": "所有权类型",
+    "allContractTypes": "所有类型",
+    "contractChange": {
+      "title": "更改 {{name}} 的所有权类型？",
+      "description": "该分店已有已过账的会计分录。从 {{from}} 改为 {{to}} 将从现在起影响合并报表和发票。请填写原因，它会保存在审计日志中。",
+      "reason": "更改原因",
+      "reasonPlaceholder": "例如：已签署特许经营合同",
+      "confirm": "更改所有权类型"
     }
   },
   "governance": {
@@ -541,7 +550,14 @@
         "lines": "行数"
       },
       "empty": "没有合并运行",
-      "emptyHint": "对已结账期间运行合并。"
+      "emptyHint": "对已结账期间运行合并。",
+      "ownership": {
+        "label": "所有权",
+        "hint": "未勾选分店时要包含哪些分店。默认不包含特许经营分店。",
+        "owned": "自有与托管",
+        "all": "所有分店",
+        "franchise": "仅特许经营"
+      }
     },
     "activations": {
       "title": "模块启用",

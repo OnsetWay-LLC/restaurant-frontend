@@ -122,6 +122,15 @@
     "ZERO_BASE_SALARY": {
       "short": "Sıfır maaş",
       "long": "Temel ücret sıfır. Sözleşmeyi kontrol edin."
+    },
+    "skipped": {
+      "title_one": "Hesaplanmadı: {{count}} çalışan",
+      "title_other": "Hesaplanmadı: {{count}} çalışan",
+      "long": "Bu çalışanların onaylı aylık devam çizelgesi yok, bu yüzden dışarıda bırakıldılar. Çizelgelerini onaylayıp yeniden hesaplayın.",
+      "reasons": {
+        "ATTENDANCE_NOT_APPROVED": "Devam çizelgesi onaylanmadı",
+        "other": "Hesaplamaya dahil edilmedi"
+      }
     }
   },
   "lines": {
@@ -199,7 +208,8 @@
     "cancelConfirm": "Bordroyu iptal et",
     "cancelDone": "{{month}} bordrosu iptal edildi.",
     "back": "Geri",
-    "close": "Kapat"
+    "close": "Kapat",
+    "calculatedWithSkipped": "Hesaplandı: {{count}} çalışan. {{skipped}} kişi dışarıda bırakıldı — devam çizelgeleri onaylanmadı."
   },
   "problems": {
     "open": "Aç",

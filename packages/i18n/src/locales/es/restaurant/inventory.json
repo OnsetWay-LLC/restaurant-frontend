@@ -650,7 +650,8 @@
         "batches": "Lotes",
         "value": "Valor",
         "shelves": "Estantes",
-        "reorder": "Reposición"
+        "reorder": "Reposición",
+        "purchaseBarcodes": "Códigos de compra"
       },
       "baseBadge": "Unidad base: {{unit}}",
       "archivedTitle": "Este artículo está archivado",
@@ -1215,7 +1216,8 @@
       "draftNeedsApproval": "Este tipo de vale necesita aprobación: envíalo y la última firma lo contabiliza.",
       "pendingTitle": "Pendiente de aprobación",
       "pendingStep": "Nivel {{n}} de {{total}} — {{name}}. No se puede editar mientras espera."
-    }
+    },
+    "reservedShortfall": "Solo se pueden sacar {{available}}: {{reserved}} de las {{onHand}} en existencia están reservadas (se pidieron {{requested}})."
   },
   "voucherTypes": {
     "title": "Tipos de vale",
@@ -1648,7 +1650,8 @@
         "fixLines_other": "Elige la ubicación y el lote en {{count}} líneas."
       },
       "linesCleared_one": "Se vació {{count}} línea: «{{name}}» no tiene su artículo.",
-      "linesCleared_other": "Se vaciaron {{count}} líneas: «{{name}}» no tiene sus artículos."
+      "linesCleared_other": "Se vaciaron {{count}} líneas: «{{name}}» no tiene sus artículos.",
+      "shortageRow": "Línea {{line}} · {{item}}: {{message}}"
     },
     "actions": {
       "edit": "Editar",

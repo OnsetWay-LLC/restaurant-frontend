@@ -155,7 +155,9 @@
       "pur_receipt": "Recepción de mercancía",
       "pur_invoice": "Factura de proveedor",
       "acc_journal": "Asiento contable"
-    }
+    },
+    "yearScoped": "Solo el siguiente número de {{year}}",
+    "yearScopedHint": "Esto solo cambia el contador de ese año. El prefijo y la longitud son comunes a todos los años: cámbialos desde el año actual."
   },
   "printers": {
     "title": "Impresoras",
@@ -199,5 +201,157 @@
     "paper80": "80 mm",
     "save": "Guardar",
     "saved": "Impresora guardada."
+  },
+  "receipts": {
+    "title": "Impresión de recibos",
+    "description": "Cómo se ven los recibos y documentos impresos: papel, líneas mostradas y textos finales.",
+    "readOnly": "Puede ver estos ajustes, pero no cambiarlos.",
+    "paper": "Papel predeterminado",
+    "paperHint": "Se usa cuando una impresión no pide otro tamaño.",
+    "papers": {
+      "72mm": "Rollo de 72 mm",
+      "a4": "Página A4"
+    },
+    "linesTitle": "Mostrar en el recibo",
+    "toggles": {
+      "show_qr": "Código QR",
+      "show_cashier": "Nombre del cajero",
+      "show_printed_at": "Fecha y hora de impresión",
+      "show_tax_number": "Número fiscal",
+      "show_branch_name": "Nombre de la sucursal"
+    },
+    "thanksAr": "Texto de agradecimiento (árabe)",
+    "thanksEn": "Texto de agradecimiento (inglés)",
+    "footerNote": "Nota al pie",
+    "footerNoteHint": "Una línea corta al final, como la política de devoluciones.",
+    "save": "Guardar",
+    "saved": "Ajustes de recibos guardados"
+  },
+  "branchExport": {
+    "title": "Exportar sucursal",
+    "description": "Exporta todo lo que pertenece a una sucursal para que un administrador de base de datos pueda recuperarlo si la sucursal se archiva.",
+    "start": "Nueva exportación",
+    "notice": "Para el administrador de la base de datos",
+    "noticeHint": "Un administrador de base de datos carga estos archivos en Postgres con psql. No los subas desde la pantalla de importación. Las contraseñas, los tokens de acceso y las claves de proveedores nunca se exportan.",
+    "busy": "Hay una exportación de {{branch}} en curso",
+    "busyHint": "Solo puede haber una exportación a la vez. Podrás iniciar otra cuando termine.",
+    "open": "Detalles",
+    "list": "Exportaciones",
+    "statusFilter": "Estado",
+    "allStatuses": "Todos los estados",
+    "empty": "Aún no hay exportaciones",
+    "emptyHint": "Inicia una exportación para guardar una copia completa de los datos de una sucursal.",
+    "unknownBranch": "Sucursal",
+    "close": "Cerrar",
+    "statuses": {
+      "queued": "En espera",
+      "running": "En curso",
+      "completed": "Lista",
+      "failed": "Fallida",
+      "expired": "Caducada",
+      "other": "Desconocido"
+    },
+    "phases": {
+      "schema": "Leyendo la estructura de la base de datos",
+      "keys": "Reuniendo los registros de la sucursal",
+      "references": "Reuniendo los registros vinculados",
+      "tables": "Exportando tablas",
+      "packing": "Empaquetando los archivos"
+    },
+    "progress": {
+      "label": "Progreso de la exportación",
+      "queued": "Esperando para empezar…",
+      "working": "Procesando…",
+      "tables": "{{done}} de {{total}} tablas",
+      "rows": "{{rows}} filas"
+    },
+    "formats": {
+      "xlsx": "Excel (xlsx)",
+      "csv": "CSV (zip)",
+      "dat": "Postgres (dat, zip)"
+    },
+    "formatHints": {
+      "xlsx": "Un libro, una hoja por tabla. Fácil de leer.",
+      "csv": "Un archivo por tabla, valores completos.",
+      "dat": "Listo para cargar en Postgres con psql."
+    },
+    "form": {
+      "title": "Exportar una sucursal",
+      "hint": "La exportación se ejecuta en segundo plano sobre una única instantánea coherente. Puedes salir de esta página.",
+      "submit": "Iniciar exportación",
+      "started": "Exportación iniciada.",
+      "branch": "Sucursal",
+      "chooseBranch": "Elige una sucursal",
+      "inactiveBranch": "{{name}} (inactiva)",
+      "formats": "Archivos",
+      "formatsHint": "Elige uno o más.",
+      "includeArchived": "Incluir registros archivados y eliminados",
+      "includeArchivedHint": "Almacenes archivados, filas archivadas y eliminadas, y lo que depende de ellas.",
+      "includeReference": "Incluir registros vinculados de fuera de la sucursal",
+      "includeReferenceHint": "Usuarios de la sede, artículos, unidades, la sucursal principal y el perfil del restaurante a los que apuntan los datos de la sucursal, para que los archivos se carguen en una base de datos vacía.",
+      "dateFrom": "Desde",
+      "dateTo": "Hasta",
+      "datesHint": "Las fechas solo limitan los registros con fecha (pedidos, asientos, comprobantes, movimientos) y sus líneas. Los datos maestros (almacenes, empleados, artículos) se exportan siempre completos.",
+      "note": "Nota",
+      "errors": {
+        "branchRequired": "Elige una sucursal.",
+        "formatsRequired": "Elige al menos un tipo de archivo.",
+        "dateInvalid": "Introduce una fecha válida.",
+        "dateRange": "La fecha final debe ser igual o posterior a la inicial.",
+        "noteTooLong": "Hasta {{max}} caracteres."
+      }
+    },
+    "download": {
+      "button": "Descargar",
+      "done": "Se descargó {{name}}.",
+      "mismatch": "La huella del archivo descargado no coincide con la exportación. Descárgalo de nuevo."
+    },
+    "detail": {
+      "title": "Exportación de {{branch}}",
+      "titleNoBranch": "Exportación de sucursal",
+      "expires": "Disponible hasta el {{date}}",
+      "failed": "La exportación falló",
+      "failedHint": "Inténtalo de nuevo. Si sigue fallando, contacta con soporte.",
+      "expired": "Esta exportación ha caducado",
+      "expiredHint": "Sus archivos se eliminaron. Inicia una nueva exportación si los necesitas.",
+      "warnings": "Avisos de la exportación ({{count}})",
+      "requestedBy": "Solicitado por",
+      "finishedAt": "Terminó",
+      "formats": "Archivos",
+      "period": "Fechas",
+      "range": "{{from}} – {{to}}",
+      "allDates": "Todas las fechas",
+      "archived": "Registros archivados",
+      "reference": "Registros vinculados",
+      "yes": "Incluidos",
+      "no": "No incluidos",
+      "tables": "Tablas",
+      "rows": "Filas",
+      "referenceRows": "Filas vinculadas",
+      "downloads": "Descargas",
+      "note": "Nota",
+      "sha256": "SHA-256"
+    },
+    "manifest": {
+      "title": "Contenido",
+      "tables": "Tablas",
+      "empty": "Tablas vacías",
+      "excluded": "Tablas excluidas",
+      "lateKeys": "Vínculos cargados al final",
+      "migration": "Versión de la base de datos",
+      "checksum": "Suma de verificación",
+      "tableList": "Tablas y número de filas",
+      "reference": "Vinculada"
+    },
+    "help": {
+      "title": "Cómo cargar los archivos",
+      "step1": "Primero ejecuta las migraciones de la aplicación en una base de datos Postgres, con la misma versión de base de datos que indica el contenido. Los archivos no crean tablas.",
+      "step2": "Descomprime el archivo dat y abre una terminal dentro de su carpeta.",
+      "step3Empty": "En una base de datos vacía:",
+      "step3Safe": "En una base de datos que ya tiene los datos compartidos (una copia del original); las filas existentes se omiten:",
+      "step4": "Cada script se ejecuta como una sola transacción: si falla, no se carga nada. Necesita al propietario de las tablas o un superusuario con:",
+      "secrets": "Las contraseñas, los tokens de acceso, los secretos de MFA y las claves de proveedores no están en los archivos. Tras la carga, restablece las contraseñas y vuelve a introducir las claves.",
+      "noImport": "No subas estos archivos desde la pantalla de importación."
+    }
   }
 }

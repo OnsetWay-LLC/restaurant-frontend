@@ -197,6 +197,10 @@
       "default_payment_terms_days": {
         "title": "Plazo de pago predeterminado",
         "hint": "Para proveedores nuevos; 0 = contado."
+      },
+      "allow_future_receipt_date": {
+        "title": "Permitir fechas de recepción posteriores a hoy",
+        "hint": "Desactivado: una recepción con fecha futura no se puede guardar ni contabilizar."
       }
     },
     "errors": {
@@ -650,7 +654,8 @@
       "qty": "Ingrese cantidades de 0 o más (hasta 4 decimales).",
       "qtyEmpty": "Una línea necesita cantidad aceptada o rechazada.",
       "reason": "Elija por qué se rechazó la cantidad."
-    }
+    },
+    "futureHint": "Una fecha posterior a hoy se rechaza salvo que los ajustes de compras lo permitan."
   },
   "invoices": {
     "title": "Facturas de proveedores",
@@ -724,7 +729,9 @@
       "account": "Elija una cuenta de gasto para el servicio.",
       "description": "Describa el servicio.",
       "tooMuch": "La cantidad supera lo que aún no está facturado."
-    }
+    },
+    "priceVariance": "Coste de recepción {{cost}} · diferencia {{diff}} ({{pct}} %). Se compara con la tolerancia de precio al guardar.",
+    "priceVarianceNoPct": "Coste de recepción {{cost}} · diferencia {{diff}}. Se compara con la tolerancia de precio al guardar."
   },
   "payments": {
     "title": "Pagos",
@@ -798,7 +805,10 @@
     "rejectTitle": "¿Rechazar {{number}}?",
     "rejectDescription": "Vuelve a borrador. Quien la creó lee el motivo.",
     "cancelTitle": "¿Anular {{number}}?",
-    "cancelDescription": "La devolución no se usará. No se movió stock."
+    "cancelDescription": "La devolución no se usará. No se movió stock.",
+    "reverseTitle": "¿Revertir {{number}}?",
+    "reverseDescription": "El stock vuelve, se anulan el impuesto soportado y la nota de débito, y se liberan los créditos aplicados a facturas. Indique el motivo.",
+    "reversed": "Devolución {{number}} revertida."
   },
   "debitNotes": {
     "title": "Notas de débito",
@@ -993,7 +1003,14 @@
       "document_date": "Fecha",
       "tax_rate": "Tipo",
       "net_amount": "Antes de impuestos",
-      "tax_amount": "Impuesto"
+      "tax_amount": "Impuesto",
+      "document_type": "Tipo"
+    },
+    "docTypes": {
+      "invoice": "Factura de proveedor",
+      "supplier_return": "Devolución a proveedor",
+      "debit_note": "Nota de débito",
+      "other": "Documento"
     }
   },
   "gaps": {
@@ -1138,6 +1155,67 @@
       "clearDescription": "Se vuelve a usar la puntuación calculada.",
       "clear": "Quitar",
       "cleared": "Puntuación cambiada eliminada."
+    },
+    "futureReceipt": {
+      "title": "La fecha de recepción {{date}} es posterior a hoy ({{today}}).",
+      "hint": "Cambie la fecha o permita fechas de recepción futuras en los ajustes de compras."
+    },
+    "blockedDeclared": {
+      "title": "La factura no coincide con el total en papel.",
+      "hint": "Las líneas difieren en {{diff}} del total de la factura en papel. Corríjalo o anule la conciliación si tiene permiso."
     }
+  },
+  "barcodes": {
+    "hint": "Códigos de barras usados al comprar. Cada uno significa siempre este artículo en una unidad.",
+    "add": "Añadir código de barras",
+    "empty": "No hay códigos de barras de compra",
+    "emptyHint": "Añada el código impreso en la caja o el paquete del proveedor.",
+    "formDescription": "Un código puede pertenecer a varios proveedores del mismo artículo y unidad, nunca a otro artículo o unidad.",
+    "code": "Código de barras",
+    "codeHint": "De 3 a 60 letras, dígitos, guiones o puntos.",
+    "type": "Tipo de código",
+    "unitHint": "El envase en el que está impreso este código.",
+    "primary": "Principal",
+    "primaryField": "Código principal para este artículo y unidad",
+    "anySupplier": "Cualquier proveedor",
+    "checkDigit": "Comprobar el dígito de control",
+    "checkDigitHint": "Detecta un código EAN o UPC mal escrito.",
+    "remove": "Eliminar el código {{code}}",
+    "removeTitle": "¿Eliminar el código {{code}}?",
+    "removeDescription": "Al escanearlo ya no se encontrará este artículo.",
+    "removeConfirm": "Eliminar",
+    "removed": "Código {{code}} eliminado.",
+    "added": "Código {{code}} añadido.",
+    "errors": {
+      "shape": "Use de 3 a 60 letras, dígitos, guiones o puntos.",
+      "checksum": "El dígito de control es incorrecto. Revise el código o desactive la comprobación."
+    },
+    "types": {
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc": "UPC",
+      "code128": "Code 128",
+      "gs1_128": "GS1-128",
+      "qr": "Código QR",
+      "other": "Otro"
+    },
+    "scan": "Escanear un código",
+    "scanPlaceholder": "Escanee o escriba y pulse Intro",
+    "addByScan": "Añadir",
+    "closeInfo": "Cerrar",
+    "scannedLine": "Línea añadida desde el código {{code}}.",
+    "needsBatch": "Requiere lote",
+    "unitOf": "{{unit}} ({{factor}} {{base}})",
+    "agreedPrice": "Precio acordado",
+    "priceExpired": "acuerdo vencido",
+    "lastPurchase": "Última compra",
+    "lastPurchaseValue": "{{cost}} por {{unit}} el {{date}}",
+    "stock": "En stock",
+    "taxRate": "Tipo impositivo",
+    "otherSuppliers": "También lo venden {{names}}.",
+    "openOrders": "Aún en pedidos abiertos",
+    "openRemaining": "Quedan {{qty}}",
+    "ofItem": "Códigos de {{name}}",
+    "supplierHint": "Códigos del artículo de este proveedor, en {{unit}}."
   }
 }

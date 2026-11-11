@@ -661,7 +661,8 @@
         "batches": "الدفعات",
         "value": "القيمة",
         "shelves": "الرفوف",
-        "reorder": "إعادة الطلب"
+        "reorder": "إعادة الطلب",
+        "purchaseBarcodes": "باركودات الشراء"
       },
       "baseBadge": "الوحدة الأساسية: {{unit}}",
       "archivedTitle": "هذا الصنف مؤرشف",
@@ -1278,7 +1279,8 @@
       "draftNeedsApproval": "هذا النوع من السندات يحتاج موافقة: أرسله، وآخر توقيع يرحّله.",
       "pendingTitle": "بانتظار الموافقة",
       "pendingStep": "المستوى {{n}} من {{total}} — {{name}}. لا يمكن تعديله أثناء الانتظار."
-    }
+    },
+    "reservedShortfall": "يمكن صرف {{available}} فقط: {{reserved}} من أصل {{onHand}} في المخزون محجوزة (المطلوب {{requested}})."
   },
   "voucherTypes": {
     "title": "أنواع السندات",
@@ -1759,7 +1761,8 @@
       "linesCleared_two": "أُفرغ سطران لأن «{{name}}» لا يملك صنفيهما.",
       "linesCleared_few": "أُفرغت {{count}} أسطر لأن «{{name}}» لا يملك أصنافها.",
       "linesCleared_many": "أُفرغ {{count}} سطرًا لأن «{{name}}» لا يملك أصنافها.",
-      "linesCleared_other": "أُفرغ {{count}} سطر لأن «{{name}}» لا يملك أصنافها."
+      "linesCleared_other": "أُفرغ {{count}} سطر لأن «{{name}}» لا يملك أصنافها.",
+      "shortageRow": "السطر {{line}} · {{item}}: {{message}}"
     },
     "actions": {
       "edit": "تعديل",

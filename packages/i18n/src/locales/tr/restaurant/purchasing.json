@@ -197,6 +197,10 @@
       "default_payment_terms_days": {
         "title": "Varsayılan ödeme vadesi",
         "hint": "Yeni tedarikçiler için; 0 = peşin."
+      },
+      "allow_future_receipt_date": {
+        "title": "Bugünden sonraki teslim alma tarihlerine izin ver",
+        "hint": "Kapalı: ileri tarihli bir mal kabul kaydedilemez veya kayda alınamaz."
       }
     },
     "errors": {
@@ -650,7 +654,8 @@
       "qty": "0 veya daha büyük miktarlar girin (en fazla 4 ondalık).",
       "qtyEmpty": "Satırda kabul edilen veya reddedilen miktar olmalı.",
       "reason": "Miktarın neden reddedildiğini seçin."
-    }
+    },
+    "futureHint": "Satın alma ayarları izin vermedikçe bugünden sonraki bir tarih reddedilir."
   },
   "invoices": {
     "title": "Tedarikçi faturaları",
@@ -724,7 +729,9 @@
       "account": "Hizmet için bir gider hesabı seçin.",
       "description": "Hizmeti açıklayın.",
       "tooMuch": "Miktar, henüz faturalanmamış olandan fazla."
-    }
+    },
+    "priceVariance": "Teslim alma maliyeti {{cost}} · fark {{diff}} (%{{pct}}). Kaydederken fiyat toleransına göre kontrol edilir.",
+    "priceVarianceNoPct": "Teslim alma maliyeti {{cost}} · fark {{diff}}. Kaydederken fiyat toleransına göre kontrol edilir."
   },
   "payments": {
     "title": "Ödemeler",
@@ -798,7 +805,10 @@
     "rejectTitle": "{{number}} reddedilsin mi?",
     "rejectDescription": "Taslağa döner. Oluşturan kişi gerekçeyi okur.",
     "cancelTitle": "{{number}} iptal edilsin mi?",
-    "cancelDescription": "İade kullanılmayacak. Stok hareketi olmadı."
+    "cancelDescription": "İade kullanılmayacak. Stok hareketi olmadı.",
+    "reverseTitle": "{{number}} ters çevrilsin mi?",
+    "reverseDescription": "Stok geri gelir, indirilecek KDV ve borç dekontu iptal edilir, faturalara uygulanan alacaklar serbest bırakılır. Nedenini yazın.",
+    "reversed": "{{number}} iadesi ters çevrildi."
   },
   "debitNotes": {
     "title": "Borç dekontları",
@@ -993,7 +1003,14 @@
       "document_date": "Tarih",
       "tax_rate": "Oran",
       "net_amount": "Vergi öncesi",
-      "tax_amount": "Vergi"
+      "tax_amount": "Vergi",
+      "document_type": "Tür"
+    },
+    "docTypes": {
+      "invoice": "Tedarikçi faturası",
+      "supplier_return": "Tedarikçiye iade",
+      "debit_note": "Borç dekontu",
+      "other": "Belge"
     }
   },
   "gaps": {
@@ -1138,6 +1155,67 @@
       "clearDescription": "Hesaplanan puan yeniden kullanılır.",
       "clear": "Kaldır",
       "cleared": "Değiştirilen puan kaldırıldı."
+    },
+    "futureReceipt": {
+      "title": "Teslim alma tarihi {{date}} bugünden ({{today}}) sonra.",
+      "hint": "Tarihi değiştirin veya satın alma ayarlarında ileri tarihlere izin verin."
+    },
+    "blockedDeclared": {
+      "title": "Fatura kâğıt toplamla eşleşmiyor.",
+      "hint": "Satırlar kâğıt faturadaki toplamdan {{diff}} farklı. Düzeltin ya da yetkiniz varsa eşleştirmeyi geçersiz kılın."
     }
+  },
+  "barcodes": {
+    "hint": "Satın alırken kullanılan barkodlar. Her biri her zaman bu ürünü tek bir birimde ifade eder.",
+    "add": "Barkod ekle",
+    "empty": "Satın alma barkodu yok",
+    "emptyHint": "Tedarikçinin koli veya paketindeki barkodu ekleyin.",
+    "formDescription": "Bir barkod aynı ürün ve birimin birden çok tedarikçisine ait olabilir, asla başka bir ürüne veya birime değil.",
+    "code": "Barkod",
+    "codeHint": "3 ile 60 arası harf, rakam, tire veya nokta.",
+    "type": "Barkod türü",
+    "unitHint": "Bu barkodun basılı olduğu ambalaj.",
+    "primary": "Ana",
+    "primaryField": "Bu ürün ve birim için ana barkod",
+    "anySupplier": "Herhangi bir tedarikçi",
+    "checkDigit": "Kontrol hanesini doğrula",
+    "checkDigitHint": "Yanlış yazılmış bir EAN veya UPC kodunu yakalar.",
+    "remove": "{{code}} barkodunu sil",
+    "removeTitle": "{{code}} barkodu silinsin mi?",
+    "removeDescription": "Tarandığında artık bu ürünü bulmaz.",
+    "removeConfirm": "Sil",
+    "removed": "{{code}} barkodu silindi.",
+    "added": "{{code}} barkodu eklendi.",
+    "errors": {
+      "shape": "3 ile 60 arası harf, rakam, tire veya nokta kullanın.",
+      "checksum": "Kontrol hanesi yanlış. Kodu kontrol edin veya doğrulamayı kapatın."
+    },
+    "types": {
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc": "UPC",
+      "code128": "Code 128",
+      "gs1_128": "GS1-128",
+      "qr": "QR kod",
+      "other": "Diğer"
+    },
+    "scan": "Barkod tara",
+    "scanPlaceholder": "Tarayın veya yazın, sonra Enter'a basın",
+    "addByScan": "Ekle",
+    "closeInfo": "Kapat",
+    "scannedLine": "{{code}} barkodundan satır eklendi.",
+    "needsBatch": "Parti gerekir",
+    "unitOf": "{{unit}} ({{factor}} {{base}})",
+    "agreedPrice": "Anlaşmalı fiyat",
+    "priceExpired": "anlaşma sona erdi",
+    "lastPurchase": "Son alım",
+    "lastPurchaseValue": "{{date}} tarihinde {{unit}} başına {{cost}}",
+    "stock": "Stokta",
+    "taxRate": "Vergi oranı",
+    "otherSuppliers": "Ayrıca satanlar: {{names}}.",
+    "openOrders": "Hâlâ açık siparişlerde",
+    "openRemaining": "{{qty}} kaldı",
+    "ofItem": "{{name}} barkodları",
+    "supplierHint": "Bu tedarikçinin ürün barkodları, {{unit}} biriminde."
   }
 }

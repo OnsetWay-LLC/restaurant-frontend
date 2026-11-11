@@ -169,6 +169,15 @@
       "description": "Only a branch with no branches, warehouses or employees under it can go. If it has history it's archived.",
       "openWarehouses": "Open warehouses",
       "openEmployees": "Open employees"
+    },
+    "contractTypeFilter": "Ownership type",
+    "allContractTypes": "All types",
+    "contractChange": {
+      "title": "Change the ownership type of {{name}}?",
+      "description": "This branch already has posted accounting entries. Changing it from {{from}} to {{to}} affects consolidated statements and invoices from now on. Give a reason; it's kept in the audit log.",
+      "reason": "Reason for the change",
+      "reasonPlaceholder": "e.g. Franchise agreement signed",
+      "confirm": "Change ownership type"
     }
   },
   "governance": {
@@ -542,7 +551,14 @@
         "lines": "Lines"
       },
       "empty": "No consolidation runs",
-      "emptyHint": "Run a consolidation for a closed period."
+      "emptyHint": "Run a consolidation for a closed period.",
+      "ownership": {
+        "label": "Ownership",
+        "hint": "Which branches to include when no branches are ticked. Franchise branches are left out by default.",
+        "owned": "Owned & managed",
+        "all": "All branches",
+        "franchise": "Franchise only"
+      }
     },
     "activations": {
       "title": "Module activations",

@@ -125,7 +125,8 @@
       "VARIANCE_REASON_REQUIRED": "الانحراف خارج التسامح: اختر سبباً قبل الإغلاق.",
       "JOURNAL_PENDING_GL_MAPPING": "القيد ينتظر ربط الحسابات، ولا يمنع ذلك الإغلاق.",
       "LINKED_TRANSFERS_EXIST": "لهذا الأمر تحويلات مرتبطة.",
-      "other": "يرجى مراجعة هذا البند."
+      "other": "يرجى مراجعة هذا البند.",
+      "PRODUCTION_BATCH_REVERSED": "عُكست الدفعة التي أنتجها هذا الأمر. لم تعد تُحتسب في اتجاه المردود."
     },
     "events": {
       "created": "أُنشئ",
@@ -135,7 +136,13 @@
       "closed": "أُغلق",
       "reopened": "أُعيد فتحه",
       "cancelled": "أُلغي",
-      "other": "تحديث"
+      "other": "تحديث",
+      "batch_reversed": "عُكست الدفعة"
+    },
+    "shortages": {
+      "title": "المخزون غير كافٍ للبدء",
+      "row": "{{item}}: المطلوب {{required}}، المتوفر {{onHand}}، النقص {{shortage}}",
+      "unknownItem": "صنف"
     }
   },
   "pick": {

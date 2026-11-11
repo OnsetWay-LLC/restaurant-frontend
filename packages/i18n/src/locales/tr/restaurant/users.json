@@ -196,6 +196,16 @@
       "title": "Finans direktörünün tek bir rolü olur",
       "cfoHasOnlyCfo": "Bu kullanıcı finans direktörü (CFO). Başka bir rol verilemez.",
       "cfoNeedsNoOtherRoles": "Bu kullanıcının başka rolleri var. Önce onları kaldırın: CFO başka bir role sahip olamaz."
+    },
+    "cfoActor": {
+      "title": "Yalnızca muhasebeci rolleri verebilirsiniz",
+      "description": "CFO olarak şube muhasebecisi ve merkez muhasebecisi rollerini verir ve geri alırsınız. Diğer rolleri işletme sahibi yönetir."
+    },
+    "accounting": {
+      "accountantOneBranch": "Şube muhasebecisi tam olarak bir şube için verilir.",
+      "hqAccountantWholeRestaurant": "Merkez muhasebecisi tüm restoran için verilir.",
+      "pickBranch": "Bir şube seçin",
+      "oneBranchHint": "Şube muhasebecisi yalnızca bir şubede çalışır."
     }
   },
   "permissions": {

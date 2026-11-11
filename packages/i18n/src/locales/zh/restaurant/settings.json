@@ -154,7 +154,9 @@
       "pur_receipt": "收货单",
       "pur_invoice": "供应商发票",
       "acc_journal": "日记账分录"
-    }
+    },
+    "yearScoped": "仅 {{year}} 年的下一个编号",
+    "yearScopedHint": "此操作只更改该年份的计数器。前缀和位数为所有年份共用，请在当前年份中修改。"
   },
   "printers": {
     "title": "打印机",
@@ -198,5 +200,157 @@
     "paper80": "80 mm",
     "save": "保存",
     "saved": "打印机已保存。"
+  },
+  "receipts": {
+    "title": "小票打印",
+    "description": "打印小票和单据的样式：纸张、显示的行和结尾文字。",
+    "readOnly": "您可以查看这些设置，但不能更改。",
+    "paper": "默认纸张",
+    "paperHint": "打印未指定其他尺寸时使用。",
+    "papers": {
+      "72mm": "72 毫米卷纸",
+      "a4": "A4 纸"
+    },
+    "linesTitle": "在小票上显示",
+    "toggles": {
+      "show_qr": "二维码",
+      "show_cashier": "收银员姓名",
+      "show_printed_at": "打印日期和时间",
+      "show_tax_number": "税号",
+      "show_branch_name": "门店名称"
+    },
+    "thanksAr": "致谢文字（阿拉伯语）",
+    "thanksEn": "致谢文字（英语）",
+    "footerNote": "页脚备注",
+    "footerNoteHint": "打印在末尾的一行短文字，例如退货政策。",
+    "save": "保存",
+    "saved": "小票设置已保存"
+  },
+  "branchExport": {
+    "title": "门店数据导出",
+    "description": "导出某个门店的全部数据，以便门店归档后数据库管理员可以重新导入。",
+    "start": "新建导出",
+    "notice": "供数据库管理员使用",
+    "noticeHint": "这些文件由数据库管理员使用 psql 导入 Postgres。请勿通过导入页面上传。密码、登录令牌和服务商密钥永远不会被导出。",
+    "busy": "{{branch}} 正在导出",
+    "busyHint": "同一时间只能运行一个导出。完成后可以再开始新的导出。",
+    "open": "详情",
+    "list": "导出记录",
+    "statusFilter": "状态",
+    "allStatuses": "全部状态",
+    "empty": "暂无导出记录",
+    "emptyHint": "开始导出，以保存某个门店数据的完整副本。",
+    "unknownBranch": "门店",
+    "close": "关闭",
+    "statuses": {
+      "queued": "等待中",
+      "running": "进行中",
+      "completed": "已完成",
+      "failed": "失败",
+      "expired": "已过期",
+      "other": "未知"
+    },
+    "phases": {
+      "schema": "正在读取数据库结构",
+      "keys": "正在收集门店记录",
+      "references": "正在收集关联记录",
+      "tables": "正在导出数据表",
+      "packing": "正在打包文件"
+    },
+    "progress": {
+      "label": "导出进度",
+      "queued": "等待开始…",
+      "working": "处理中…",
+      "tables": "{{done}} / {{total}} 个数据表",
+      "rows": "{{rows}} 行"
+    },
+    "formats": {
+      "xlsx": "Excel (xlsx)",
+      "csv": "CSV（zip）",
+      "dat": "Postgres（dat，zip）"
+    },
+    "formatHints": {
+      "xlsx": "一个工作簿，每个数据表一张工作表，便于阅读。",
+      "csv": "每个数据表一个文件，数值完整。",
+      "dat": "可直接用 psql 导入 Postgres。"
+    },
+    "form": {
+      "title": "导出门店",
+      "hint": "导出基于同一时刻的一致数据快照在后台运行。您可以离开此页面。",
+      "submit": "开始导出",
+      "started": "导出已开始。",
+      "branch": "门店",
+      "chooseBranch": "选择门店",
+      "inactiveBranch": "{{name}}（已停用）",
+      "formats": "文件",
+      "formatsHint": "可选择一种或多种。",
+      "includeArchived": "包含已归档和已删除的记录",
+      "includeArchivedHint": "已归档的仓库、已归档和已删除的记录及其下属数据。",
+      "includeReference": "包含门店以外的关联记录",
+      "includeReferenceHint": "门店数据所引用的总部用户、物料、单位、上级门店和餐厅资料——以便文件可以导入空数据库。",
+      "dateFrom": "开始日期",
+      "dateTo": "结束日期",
+      "datesHint": "日期只限制带业务日期的记录（订单、凭证、单据、库存变动）及其明细。基础数据（仓库、员工、物料）始终完整导出。",
+      "note": "备注",
+      "errors": {
+        "branchRequired": "请选择门店。",
+        "formatsRequired": "请至少选择一种文件类型。",
+        "dateInvalid": "请输入有效日期。",
+        "dateRange": "结束日期必须等于或晚于开始日期。",
+        "noteTooLong": "最多 {{max}} 个字符。"
+      }
+    },
+    "download": {
+      "button": "下载",
+      "done": "已下载 {{name}}。",
+      "mismatch": "下载文件的指纹与导出不一致。请重新下载。"
+    },
+    "detail": {
+      "title": "{{branch}} 的导出",
+      "titleNoBranch": "门店导出",
+      "expires": "可用至 {{date}}",
+      "failed": "导出失败",
+      "failedHint": "请重试。如仍失败，请联系支持。",
+      "expired": "此导出已过期",
+      "expiredHint": "其文件已被删除。如需要，请重新导出。",
+      "warnings": "导出提示（{{count}}）",
+      "requestedBy": "申请人",
+      "finishedAt": "完成时间",
+      "formats": "文件",
+      "period": "日期范围",
+      "range": "{{from}} – {{to}}",
+      "allDates": "全部日期",
+      "archived": "已归档记录",
+      "reference": "关联记录",
+      "yes": "已包含",
+      "no": "未包含",
+      "tables": "数据表",
+      "rows": "行数",
+      "referenceRows": "关联行数",
+      "downloads": "下载次数",
+      "note": "备注",
+      "sha256": "SHA-256"
+    },
+    "manifest": {
+      "title": "内容",
+      "tables": "数据表",
+      "empty": "空数据表",
+      "excluded": "未导出的数据表",
+      "lateKeys": "最后加载的关联",
+      "migration": "数据库版本",
+      "checksum": "校验和",
+      "tableList": "数据表及行数",
+      "reference": "关联"
+    },
+    "help": {
+      "title": "如何导入文件",
+      "step1": "先在 Postgres 数据库上运行应用的迁移，版本须与内容中显示的数据库版本一致。文件本身不会创建任何数据表。",
+      "step2": "解压 dat 文件，并在其文件夹中打开终端。",
+      "step3Empty": "导入空数据库：",
+      "step3Safe": "导入已包含共享数据的数据库（原库副本）——已存在的行会被跳过：",
+      "step4": "每个脚本作为一个事务运行：如果失败，则不会导入任何内容。需要数据表的所有者，或使用以下参数的超级用户：",
+      "secrets": "文件中不包含密码、登录令牌、多重验证密钥和服务商密钥。导入后请重置密码并重新输入服务商密钥。",
+      "noImport": "请勿通过导入页面上传这些文件。"
+    }
   }
 }

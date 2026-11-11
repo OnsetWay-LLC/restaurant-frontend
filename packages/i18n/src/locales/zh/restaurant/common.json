@@ -418,7 +418,9 @@
     "menuCombo": "套餐",
     "reportsCustom": "自定义报表",
     "orgDimensionTags": "维度标签",
-    "menuMissingPrices": "缺少价格"
+    "menuMissingPrices": "缺少价格",
+    "receiptSettings": "小票打印",
+    "branchExport": "门店数据导出"
   },
   "shell": {
     "online": "在线",
@@ -707,7 +709,9 @@
     "menuCombos": "带有可供顾客选择的栏位的超值套餐",
     "reportsCustom": "用系统数据自建报表,然后运行、下载和打印。",
     "orgDimensionTags": "每个分店或成本中心所带的维度值。",
-    "menuMissingPrices": "查找在门店币种下没有价格的商品和套餐"
+    "menuMissingPrices": "查找在门店币种下没有价格的商品和套餐",
+    "receiptSettings": "打印小票的纸张、行和文字。",
+    "branchExport": "为数据库管理员导出某个门店的全部数据。"
   },
   "home": {
     "greeting": {
@@ -743,5 +747,14 @@
       "title": "找不到该项目",
       "description": "它可能已被删除，或链接有误。"
     }
+  },
+  "receiptPrint": {
+    "print": "打印",
+    "printing": "正在打印…",
+    "more": "更多打印选项",
+    "print72": "用 72 毫米纸打印",
+    "printA4": "用 A4 打印",
+    "pdfA4": "下载 PDF（A4）",
+    "pdf72": "下载 PDF（72 毫米）"
   }
 }

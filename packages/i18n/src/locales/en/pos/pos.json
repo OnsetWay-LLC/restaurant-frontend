@@ -238,7 +238,8 @@
     "tip": "Tip",
     "total": "Total",
     "paid": "Paid",
-    "left": "Left to pay"
+    "left": "Left to pay",
+    "specialTax": "Special tax"
   },
   "more": {
     "title": "More actions",
@@ -276,7 +277,9 @@
     "reason": "Reason (optional)",
     "apply": "Apply discount",
     "removeTitle": "Remove this discount?",
-    "removeHint": "The total goes back up."
+    "removeHint": "The total goes back up.",
+    "percentOver": "A percent discount can't be more than 100%.",
+    "amountOver": "The discount can be at most {{max}} (the value of the items)."
   },
   "comp": {
     "title": "Order on the house",
@@ -353,7 +356,9 @@
     "pick": "Choose an order",
     "hasDiscount": "Has discount",
     "confirm": "Move items",
-    "done": "Items moved"
+    "done": "Items moved",
+    "hintManual": "Items with a manual discount or on the house can't move. Promotions are worked out again on both orders.",
+    "hasManualDiscount": "Manual discount"
   },
   "merge": {
     "title": "Merge another order into this one",
@@ -431,7 +436,9 @@
     "date": "Date",
     "payments": "Paid by",
     "thanks": "Thank you for your visit",
-    "copy": "COPY {{stamp}}"
+    "copy": "COPY {{stamp}}",
+    "taxNumber": "Tax no.",
+    "commercialRegister": "Commercial reg."
   },
   "refund": {
     "title": "Refund",
@@ -870,7 +877,9 @@
       "cardNumber": "Card numbers are 12–40 digits.",
       "aboveCard": "The card can pay up to {{amount}}."
     },
-    "scanHint": "Scan the card or type its number."
+    "scanHint": "Scan the card or type its number.",
+    "identityFailedLeft_one": "The PIN or phone digits don't match. {{count}} try left.",
+    "identityFailedLeft_other": "The PIN or phone digits don't match. {{count}} tries left."
   },
   "giftDesk": {
     "title": "Gift cards",
@@ -994,7 +1003,11 @@
     "drawerAfter": "Drawer should now hold",
     "shortfall": "The drawer didn't have enough cash for this return. Tell your manager.",
     "stockFailed": "The money was returned, but the stock wasn't updated yet. The system will try again by itself.",
-    "effectsLater": "The stock update will show on the refund page shortly."
+    "effectsLater": "The stock update will show on the refund page shortly.",
+    "originalSplit": "Each part goes back the way it was paid (cash, points, gift card, card).",
+    "noCashPayment": "This order wasn't paid in cash, so it can't be refunded in cash.",
+    "splitTitle": "Returned to",
+    "pointsRestored": "{{points}} points went back to the customer's balance."
   },
   "rating": {
     "action": "Guest rating",
@@ -1133,5 +1146,11 @@
   "einvoice": {
     "label": "E-invoice",
     "pending": "E-invoice pending — not a valid tax QR"
+  },
+  "stock": {
+    "short": "Not enough stock for {{item}}. Nothing was sent to the kitchen.",
+    "shortPlain": "Not enough stock for one of the items. Nothing was sent to the kitchen.",
+    "shortPay": "Not enough stock for {{item}}. The unsent items weren't sent and no payment was taken. The order is still open.",
+    "shortPayPlain": "Not enough stock for one of the items. The unsent items weren't sent and no payment was taken. The order is still open."
   }
 }

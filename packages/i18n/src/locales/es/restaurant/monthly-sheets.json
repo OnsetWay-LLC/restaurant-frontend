@@ -37,7 +37,10 @@
     "rejectTitle": "¿Devolver la hoja de {{name}}?",
     "rejectDescription": "Vuelve al encargado de sucursal como borrador, con tu motivo.",
     "rejected": "Devuelta al encargado.",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "zeroDaysTitle": "Sin días trabajados este mes",
+    "zeroDaysDescription": "El mes tiene días programados pero ningún trabajo, permiso ni ausencia registrada. Escribe el motivo y luego aprueba.",
+    "zeroDaysReason": "Motivo"
   },
   "bulk": {
     "managerTitle_one": "¿Aprobar {{count}} hoja de {{month}}?",
@@ -134,7 +137,8 @@
     "locked": "{{month}} está cerrado",
     "lockedHint": "Los fichajes, permisos y horas extra de este mes ya no cambian para este empleado.",
     "returned": "RR. HH. devolvió esta hoja",
-    "noDays": "No hay días en esta hoja."
+    "noDays": "No hay días en esta hoja.",
+    "zeroWorkReason": "Aprobada sin días trabajados: motivo"
   },
   "profile": {
     "openList": "Todas las hojas mensuales",

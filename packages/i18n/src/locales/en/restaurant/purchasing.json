@@ -197,6 +197,10 @@
       "default_payment_terms_days": {
         "title": "Default payment terms",
         "hint": "For new suppliers; 0 = cash."
+      },
+      "allow_future_receipt_date": {
+        "title": "Allow receipt dates after today",
+        "hint": "Off: a goods receipt dated in the future can't be saved or posted."
       }
     },
     "errors": {
@@ -650,7 +654,8 @@
       "qty": "Enter quantities of 0 or more (up to 4 decimals).",
       "qtyEmpty": "A line needs an accepted or rejected quantity.",
       "reason": "Choose why the quantity was rejected."
-    }
+    },
+    "futureHint": "A date after today is refused unless purchasing settings allow it."
   },
   "invoices": {
     "title": "Supplier invoices",
@@ -724,7 +729,9 @@
       "account": "Choose an expense account for the service.",
       "description": "Describe the service.",
       "tooMuch": "The quantity is more than what's not invoiced yet."
-    }
+    },
+    "priceVariance": "Receipt cost {{cost}} · difference {{diff}} ({{pct}}%). Checked against the price tolerance on save.",
+    "priceVarianceNoPct": "Receipt cost {{cost}} · difference {{diff}}. Checked against the price tolerance on save."
   },
   "payments": {
     "title": "Payments",
@@ -798,7 +805,10 @@
     "rejectTitle": "Reject {{number}}?",
     "rejectDescription": "It goes back to a draft. The person who made it reads the reason.",
     "cancelTitle": "Cancel {{number}}?",
-    "cancelDescription": "The return won't be used. No stock moved."
+    "cancelDescription": "The return won't be used. No stock moved.",
+    "reverseTitle": "Reverse {{number}}?",
+    "reverseDescription": "The stock comes back, the input tax and the debit note are undone, and credits taken off invoices are released. Write why.",
+    "reversed": "Return {{number}} reversed."
   },
   "debitNotes": {
     "title": "Debit notes",
@@ -993,7 +1003,14 @@
       "document_date": "Date",
       "tax_rate": "Rate",
       "net_amount": "Before tax",
-      "tax_amount": "Tax"
+      "tax_amount": "Tax",
+      "document_type": "Type"
+    },
+    "docTypes": {
+      "invoice": "Supplier invoice",
+      "supplier_return": "Supplier return",
+      "debit_note": "Debit note",
+      "other": "Document"
     }
   },
   "gaps": {
@@ -1138,6 +1155,67 @@
       "clearDescription": "The worked-out score is used again.",
       "clear": "Remove",
       "cleared": "Changed score removed."
+    },
+    "futureReceipt": {
+      "title": "The receipt date {{date}} is after today ({{today}}).",
+      "hint": "Change the date, or allow future receipt dates in purchasing settings."
+    },
+    "blockedDeclared": {
+      "title": "The invoice doesn't match the paper total.",
+      "hint": "The lines differ from the total on the paper invoice by {{diff}}. Correct it, or override the matching if you are allowed to."
     }
+  },
+  "barcodes": {
+    "hint": "Barcodes used when buying. Each one always means this item in one unit.",
+    "add": "Add barcode",
+    "empty": "No purchase barcodes",
+    "emptyHint": "Add the barcode printed on the supplier's box or pack.",
+    "formDescription": "A barcode can belong to several suppliers of the same item and unit, never to another item or unit.",
+    "code": "Barcode",
+    "codeHint": "3 to 60 letters, digits, dashes or dots.",
+    "type": "Barcode type",
+    "unitHint": "The pack this barcode is printed on.",
+    "primary": "Main",
+    "primaryField": "Main barcode for this item and unit",
+    "anySupplier": "Any supplier",
+    "checkDigit": "Check the check digit",
+    "checkDigitHint": "Catches a mistyped EAN or UPC code.",
+    "remove": "Delete barcode {{code}}",
+    "removeTitle": "Delete barcode {{code}}?",
+    "removeDescription": "Scanning it will no longer find this item.",
+    "removeConfirm": "Delete",
+    "removed": "Barcode {{code}} deleted.",
+    "added": "Barcode {{code}} added.",
+    "errors": {
+      "shape": "Use 3 to 60 letters, digits, dashes or dots.",
+      "checksum": "The check digit is wrong. Check the code, or turn off the check."
+    },
+    "types": {
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc": "UPC",
+      "code128": "Code 128",
+      "gs1_128": "GS1-128",
+      "qr": "QR code",
+      "other": "Other"
+    },
+    "scan": "Scan a barcode",
+    "scanPlaceholder": "Scan or type, then press Enter",
+    "addByScan": "Add",
+    "closeInfo": "Close",
+    "scannedLine": "Line added from barcode {{code}}.",
+    "needsBatch": "Needs a batch",
+    "unitOf": "{{unit}} ({{factor}} {{base}})",
+    "agreedPrice": "Agreed price",
+    "priceExpired": "agreement ended",
+    "lastPurchase": "Last purchase",
+    "lastPurchaseValue": "{{cost}} per {{unit}} on {{date}}",
+    "stock": "In stock",
+    "taxRate": "Tax rate",
+    "otherSuppliers": "Also sold by {{names}}.",
+    "openOrders": "Still on open orders",
+    "openRemaining": "{{qty}} left",
+    "ofItem": "Barcodes of {{name}}",
+    "supplierHint": "Barcodes of this supplier's item, in {{unit}}."
   }
 }

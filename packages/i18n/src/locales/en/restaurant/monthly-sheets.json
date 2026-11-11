@@ -37,7 +37,10 @@
     "rejectTitle": "Send {{name}}'s sheet back?",
     "rejectDescription": "It goes back to the branch manager as a draft, with your reason.",
     "rejected": "Sent back to the manager.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "zeroDaysTitle": "No worked days this month",
+    "zeroDaysDescription": "The month has scheduled days but no work, leave or recorded absence. Write why, then approve.",
+    "zeroDaysReason": "Reason"
   },
   "bulk": {
     "managerTitle_one": "Approve {{count}} sheet for {{month}}?",
@@ -134,7 +137,8 @@
     "locked": "{{month}} is locked",
     "lockedHint": "This month's punches, leave and overtime can't change for this employee anymore.",
     "returned": "HR sent this sheet back",
-    "noDays": "No days in this sheet."
+    "noDays": "No days in this sheet.",
+    "zeroWorkReason": "Approved with no worked days — reason"
   },
   "profile": {
     "openList": "All monthly sheets",

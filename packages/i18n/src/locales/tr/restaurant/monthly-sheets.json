@@ -37,7 +37,10 @@
     "rejectTitle": "{{name}} çizelgesi geri gönderilsin mi?",
     "rejectDescription": "Gerekçenle birlikte taslak olarak şube müdürüne döner.",
     "rejected": "Müdüre geri gönderildi.",
-    "cancel": "Vazgeç"
+    "cancel": "Vazgeç",
+    "zeroDaysTitle": "Bu ay çalışılan gün yok",
+    "zeroDaysDescription": "Ayda planlanmış günler var ama çalışma, izin ya da kayıtlı devamsızlık yok. Nedenini yazın, ardından onaylayın.",
+    "zeroDaysReason": "Neden"
   },
   "bulk": {
     "managerTitle_one": "{{month}} için {{count}} çizelge onaylansın mı?",
@@ -134,7 +137,8 @@
     "locked": "{{month}} kilitli",
     "lockedHint": "Bu ayın giriş-çıkış, izin ve fazla mesai kayıtları bu çalışan için artık değişmez.",
     "returned": "İK bu çizelgeyi geri gönderdi",
-    "noDays": "Bu çizelgede gün yok."
+    "noDays": "Bu çizelgede gün yok.",
+    "zeroWorkReason": "Çalışılan gün olmadan onaylandı — neden"
   },
   "profile": {
     "openList": "Tüm aylık çizelgeler",

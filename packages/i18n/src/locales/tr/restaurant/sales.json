@@ -274,7 +274,11 @@
     "validTo": "Geçerlilik sonu",
     "validUntil": "Geçerlilik sonu",
     "voucherType": "Fiş türü",
-    "warningPct": "Kredi uyarısı (%)"
+    "warningPct": "Kredi uyarısı (%)",
+    "seller": "Satıcı",
+    "sellerTaxNo": "Vergi numarası: {{number}}",
+    "specialTax": "Özel vergi",
+    "specialTaxIncluded": "Dahil özel vergi"
   },
   "validation": {
     "amount": "En fazla 4 ondalık basamaklı bir tutar girin.",
@@ -338,10 +342,12 @@
     "taxNoRequired": "Bir şirketin vergi numarası olmalıdır.",
     "terms": "0 ile 365 gün arasında girin.",
     "validUntil": "Bir teklifin geçerlilik tarihi olmalıdır.",
-    "validUntilBefore": "Geçerlilik tarihi belge tarihiyle aynı veya sonrası olmalıdır."
+    "validUntilBefore": "Geçerlilik tarihi belge tarihiyle aynı veya sonrası olmalıdır.",
+    "amountTooBig": "Tutar en fazla 999.999.999.999,9999 olabilir."
   },
   "errors": {
-    "creditDetails": "Limit {{limit}} · risk {{exposure}} · talep edilen {{requested}} · kullanılabilir {{available}}"
+    "creditDetails": "Limit {{limit}} · risk {{exposure}} · talep edilen {{requested}} · kullanılabilir {{available}}",
+    "openTaxIdentities": "Şube vergi kimliklerini aç"
   },
   "tabs": {
     "allocations": "Eşleştirmeler",
@@ -842,5 +848,9 @@
     "tax_channelHint": "Bir belge kanal seçmediğinde kullanılır.",
     "title": "Vadeli satış ayarları",
     "updatedAt": "Son değişiklik {{date}}"
+  },
+  "seller": {
+    "missingTitle": "Bu şubenin belge tarihinde vergi kimliği yok.",
+    "missingLink": "Şube vergi kimliklerinden ekleyin"
   }
 }

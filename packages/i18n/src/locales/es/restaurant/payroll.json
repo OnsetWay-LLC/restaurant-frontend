@@ -122,6 +122,15 @@
     "ZERO_BASE_SALARY": {
       "short": "Salario cero",
       "long": "El salario base es cero. Revisa el contrato."
+    },
+    "skipped": {
+      "title_one": "Sin calcular: {{count}} empleado",
+      "title_other": "Sin calcular: {{count}} empleados",
+      "long": "Estos empleados no tienen una hoja de asistencia mensual aprobada, así que se dejaron fuera. Aprueba sus hojas y vuelve a calcular.",
+      "reasons": {
+        "ATTENDANCE_NOT_APPROVED": "Hoja de asistencia sin aprobar",
+        "other": "Excluido del cálculo"
+      }
     }
   },
   "lines": {
@@ -199,7 +208,8 @@
     "cancelConfirm": "Cancelar nómina",
     "cancelDone": "Nómina de {{month}} cancelada.",
     "back": "Volver",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "calculatedWithSkipped": "Calculados: {{count}} empleados. {{skipped}} excluidos: su hoja de asistencia no está aprobada."
   },
   "problems": {
     "open": "Abrir",

@@ -238,7 +238,8 @@
     "tip": "Bahşiş",
     "total": "Toplam",
     "paid": "Ödenen",
-    "left": "Kalan"
+    "left": "Kalan",
+    "specialTax": "Özel vergi"
   },
   "more": {
     "title": "Diğer işlemler",
@@ -276,7 +277,9 @@
     "reason": "Neden (isteğe bağlı)",
     "apply": "İndirimi uygula",
     "removeTitle": "Bu indirim kaldırılsın mı?",
-    "removeHint": "Toplam tekrar yükselir."
+    "removeHint": "Toplam tekrar yükselir.",
+    "percentOver": "Yüzde indirim %100'ü geçemez.",
+    "amountOver": "İndirim en fazla {{max}} olabilir (ürünlerin tutarı)."
   },
   "comp": {
     "title": "Sipariş ikram",
@@ -353,7 +356,9 @@
     "pick": "Sipariş seçin",
     "hasDiscount": "İndirimli",
     "confirm": "Ürünleri taşı",
-    "done": "Ürünler taşındı"
+    "done": "Ürünler taşındı",
+    "hintManual": "Elle indirim yapılmış veya ikram ürünler taşınamaz. Kampanyalar iki siparişte yeniden hesaplanır.",
+    "hasManualDiscount": "Elle indirim"
   },
   "merge": {
     "title": "Başka bir siparişi buna birleştir",
@@ -431,7 +436,9 @@
     "date": "Tarih",
     "payments": "Ödeme şekli",
     "thanks": "Ziyaretiniz için teşekkürler",
-    "copy": "KOPYA {{stamp}}"
+    "copy": "KOPYA {{stamp}}",
+    "taxNumber": "Vergi no.",
+    "commercialRegister": "Ticaret sicil"
   },
   "refund": {
     "title": "İade",
@@ -870,7 +877,9 @@
       "cardNumber": "Kart numaraları 12–40 haneli olur.",
       "aboveCard": "Kart en fazla {{amount}} ödeyebilir."
     },
-    "scanHint": "Kartı okutun veya numarasını yazın."
+    "scanHint": "Kartı okutun veya numarasını yazın.",
+    "identityFailedLeft_one": "PIN veya telefon haneleri eşleşmiyor. {{count}} deneme hakkı kaldı.",
+    "identityFailedLeft_other": "PIN veya telefon haneleri eşleşmiyor. {{count}} deneme hakkı kaldı."
   },
   "giftDesk": {
     "title": "Hediye kartları",
@@ -994,7 +1003,11 @@
     "drawerAfter": "Çekmecede şimdi olması gereken",
     "shortfall": "Çekmecede bu iade için yeterli nakit yoktu. Yöneticinize bildirin.",
     "stockFailed": "Para iade edildi ama stok henüz güncellenmedi. Sistem kendiliğinden yeniden deneyecek.",
-    "effectsLater": "Stok güncellemesi birazdan iade sayfasında görünecek."
+    "effectsLater": "Stok güncellemesi birazdan iade sayfasında görünecek.",
+    "originalSplit": "Her bölüm ödendiği şekilde iade edilir (nakit, puan, hediye kartı, kart).",
+    "noCashPayment": "Bu sipariş nakit ödenmediği için nakit iade edilemez.",
+    "splitTitle": "İade edilen",
+    "pointsRestored": "{{points}} puan müşterinin bakiyesine geri yüklendi."
   },
   "rating": {
     "action": "Misafir puanı",
@@ -1133,5 +1146,11 @@
   "einvoice": {
     "label": "E-fatura",
     "pending": "E-fatura beklemede — geçerli bir vergi QR'ı değil"
+  },
+  "stock": {
+    "short": "{{item}} için yeterli stok yok. Mutfağa hiçbir şey gönderilmedi.",
+    "shortPlain": "Ürünlerden biri için yeterli stok yok. Mutfağa hiçbir şey gönderilmedi.",
+    "shortPay": "{{item}} için yeterli stok yok. Gönderilmemiş ürünler gönderilmedi ve ödeme alınmadı. Sipariş hâlâ açık.",
+    "shortPayPlain": "Ürünlerden biri için yeterli stok yok. Gönderilmemiş ürünler gönderilmedi ve ödeme alınmadı. Sipariş hâlâ açık."
   }
 }

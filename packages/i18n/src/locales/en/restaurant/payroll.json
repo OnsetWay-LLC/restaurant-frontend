@@ -122,6 +122,15 @@
     "ZERO_BASE_SALARY": {
       "short": "Zero salary",
       "long": "The basic salary is zero. Check the employee's contract."
+    },
+    "skipped": {
+      "title_one": "Not calculated: {{count}} employee",
+      "title_other": "Not calculated: {{count}} employees",
+      "long": "These employees have no approved monthly attendance sheet, so they were left out. Approve their sheets, then calculate again.",
+      "reasons": {
+        "ATTENDANCE_NOT_APPROVED": "Attendance sheet not approved",
+        "other": "Left out of the calculation"
+      }
     }
   },
   "lines": {
@@ -199,7 +208,8 @@
     "cancelConfirm": "Cancel run",
     "cancelDone": "{{month}} payroll cancelled.",
     "back": "Back",
-    "close": "Close"
+    "close": "Close",
+    "calculatedWithSkipped": "Calculated: {{count}} employees. {{skipped}} left out — their attendance sheet isn't approved."
   },
   "problems": {
     "open": "Open",

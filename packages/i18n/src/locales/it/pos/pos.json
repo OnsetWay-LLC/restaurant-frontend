@@ -238,7 +238,8 @@
     "tip": "Mancia",
     "total": "Totale",
     "paid": "Pagato",
-    "left": "Resta da pagare"
+    "left": "Resta da pagare",
+    "specialTax": "Imposta speciale"
   },
   "more": {
     "title": "Altre azioni",
@@ -276,7 +277,9 @@
     "reason": "Motivo (facoltativo)",
     "apply": "Applica sconto",
     "removeTitle": "Rimuovere questo sconto?",
-    "removeHint": "Il totale risale."
+    "removeHint": "Il totale risale.",
+    "percentOver": "Uno sconto percentuale non può superare il 100%.",
+    "amountOver": "Lo sconto può essere al massimo {{max}} (il valore degli articoli)."
   },
   "comp": {
     "title": "Ordine offerto dalla casa",
@@ -353,7 +356,9 @@
     "pick": "Scegli un ordine",
     "hasDiscount": "Con sconto",
     "confirm": "Sposta articoli",
-    "done": "Articoli spostati"
+    "done": "Articoli spostati",
+    "hintManual": "Gli articoli con sconto manuale o offerti dalla casa non possono essere spostati. Le promozioni vengono ricalcolate su entrambi gli ordini.",
+    "hasManualDiscount": "Sconto manuale"
   },
   "merge": {
     "title": "Unisci un altro ordine a questo",
@@ -431,7 +436,9 @@
     "date": "Data",
     "payments": "Pagato con",
     "thanks": "Grazie per la visita",
-    "copy": "COPIA {{stamp}}"
+    "copy": "COPIA {{stamp}}",
+    "taxNumber": "P. IVA",
+    "commercialRegister": "Reg. imprese"
   },
   "refund": {
     "title": "Rimborso",
@@ -870,7 +877,9 @@
       "cardNumber": "I numeri di carta hanno da 12 a 40 cifre.",
       "aboveCard": "La carta può pagare fino a {{amount}}."
     },
-    "scanHint": "Scansiona la carta o digita il numero."
+    "scanHint": "Scansiona la carta o digita il numero.",
+    "identityFailedLeft_one": "Il PIN o le cifre del telefono non corrispondono. Resta {{count}} tentativo.",
+    "identityFailedLeft_other": "Il PIN o le cifre del telefono non corrispondono. Restano {{count}} tentativi."
   },
   "giftDesk": {
     "title": "Carte regalo",
@@ -994,7 +1003,11 @@
     "drawerAfter": "Il cassetto dovrebbe ora contenere",
     "shortfall": "Nel cassetto non c'erano abbastanza contanti per questo reso. Avvisa il responsabile.",
     "stockFailed": "I soldi sono stati restituiti, ma il magazzino non è ancora aggiornato. Il sistema riproverà da solo.",
-    "effectsLater": "L'aggiornamento del magazzino comparirà presto nella pagina del rimborso."
+    "effectsLater": "L'aggiornamento del magazzino comparirà presto nella pagina del rimborso.",
+    "originalSplit": "Ogni parte torna con il metodo con cui è stata pagata (contanti, punti, gift card, carta).",
+    "noCashPayment": "Questo ordine non è stato pagato in contanti, quindi non può essere rimborsato in contanti.",
+    "splitTitle": "Restituito su",
+    "pointsRestored": "{{points}} punti sono tornati al saldo del cliente."
   },
   "rating": {
     "action": "Valutazione dell'ospite",
@@ -1133,5 +1146,11 @@
   "einvoice": {
     "label": "Fattura elettronica",
     "pending": "Fattura elettronica in sospeso — QR fiscale non valido"
+  },
+  "stock": {
+    "short": "Scorte insufficienti per {{item}}. Nulla è stato inviato in cucina.",
+    "shortPlain": "Scorte insufficienti per uno degli articoli. Nulla è stato inviato in cucina.",
+    "shortPay": "Scorte insufficienti per {{item}}. Gli articoli non inviati non sono stati inviati e nessun pagamento è stato registrato. L'ordine resta aperto.",
+    "shortPayPlain": "Scorte insufficienti per uno degli articoli. Gli articoli non inviati non sono stati inviati e nessun pagamento è stato registrato. L'ordine resta aperto."
   }
 }

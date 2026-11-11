@@ -514,7 +514,9 @@
         "bothSides": "Borç ya da alacak, ikisi birden değil.",
         "amountRequired": "Sıfırdan büyük bir borç ya da alacak girin.",
         "unbalanced": "Borç ve alacak eşit olmalı.",
-        "tooLong": "Bu çok uzun."
+        "tooLong": "Bu çok uzun.",
+        "amountTooBig": "Tutar en fazla 999.999.999.999,9999 olabilir.",
+        "totalTooBig": "Fiş toplamı en fazla 99.999.999.999.999,9999 olabilir."
       },
       "opening": {
         "title": "Açılış fişi",
@@ -614,6 +616,10 @@
       "approved": "Onaylandı ve kesinleşti",
       "posted": "Kesinleşti",
       "reversed": "İptal edildi"
+    },
+    "reversal": {
+      "reversedBy": "{{number}} ile ters kaydedildi",
+      "reverses": "{{number}} kaydını ters çevirir"
     }
   },
   "reports": {
@@ -974,7 +980,8 @@
       "sameAccount": "Kasa hesabının kendisi olamaz.",
       "partyRequired": "Cariyi seçin.",
       "tooLong": "Çok uzun.",
-      "reasonShort": "En az 3 karakter."
+      "reasonShort": "En az 3 karakter.",
+      "amountTooBig": "Tutar en fazla 999.999.999.999,9999 olabilir."
     }
   },
   "parties": {
@@ -1120,7 +1127,19 @@
     "matched": "Merkez ofis ve şube cari hesapları eşleşiyor.",
     "mismatch_one": "1 şubenin cari hesabı merkez ofisle eşleşmiyor",
     "mismatch_other": "{{count}} şubenin cari hesabı merkez ofisle eşleşmiyor",
-    "mismatchLine": "{{name}}: fark {{difference}}"
+    "mismatchLine": "{{name}}: fark {{difference}}",
+    "scope": {
+      "label": "Dahil edilen şubeler",
+      "owned": "Sahip olunan ve yönetilen",
+      "all": "Tümü",
+      "franchise": "Franchise",
+      "hint": {
+        "owned": "Şirkete ait ve üçüncü tarafça yönetilen şubeler. Franchise şubeleri hariçtir.",
+        "all": "Franchise şubeleri dahil tüm şubeler.",
+        "franchise": "Yalnızca franchise şubeleri ve merkezdeki cari hesapları."
+      }
+    },
+    "franchiseNotEliminated": "Franchise şubesinin cari hesapları (1108 / 2105) franchise alanla gerçek bir bakiyedir, bu yüzden toplamda kalır."
   },
   "yearClose": {
     "title": "Yıl sonu kapanışı",
@@ -1602,7 +1621,8 @@
       "range": "Başlangıç, bitişten sonra olamaz.",
       "reasonShort": "En az {{min}} karakter yazın.",
       "reasonLong": "{{max}} karakterin altında tutun.",
-      "tooLong": "Çok uzun."
+      "tooLong": "Çok uzun.",
+      "amountTooBig": "Tutar en fazla 999.999.999.999,9999 olabilir."
     }
   },
   "fixedAssets": {
@@ -2025,7 +2045,8 @@
       "sal_invoice": "Satış faturası",
       "sal_credit_note": "Alacak dekontu",
       "sal_void": "İptal edilmiş satış faturası",
-      "other": "Belge"
+      "other": "Belge",
+      "dlv_platform_order": "Teslimat platformu siparişi"
     },
     "reconTitle": "Genel defterle kontrol",
     "reconStatus": {

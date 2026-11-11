@@ -37,7 +37,10 @@
     "rejectTitle": "Bogen von {{name}} zurückgeben?",
     "rejectDescription": "Er geht als Entwurf mit deinem Grund an die Filialleitung zurück.",
     "rejected": "An die Filialleitung zurückgegeben.",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "zeroDaysTitle": "Keine Arbeitstage in diesem Monat",
+    "zeroDaysDescription": "Der Monat hat geplante Tage, aber keine Arbeit, keinen Urlaub und keine erfasste Abwesenheit. Geben Sie den Grund an und geben Sie dann frei.",
+    "zeroDaysReason": "Grund"
   },
   "bulk": {
     "managerTitle_one": "{{count}} Bogen für {{month}} freigeben?",
@@ -134,7 +137,8 @@
     "locked": "{{month}} ist gesperrt",
     "lockedHint": "Stempelungen, Urlaub und Überstunden dieses Monats lassen sich für den Mitarbeiter nicht mehr ändern.",
     "returned": "HR hat diesen Bogen zurückgegeben",
-    "noDays": "Keine Tage in diesem Bogen."
+    "noDays": "Keine Tage in diesem Bogen.",
+    "zeroWorkReason": "Ohne Arbeitstage freigegeben — Grund"
   },
   "profile": {
     "openList": "Alle Monatsbögen",

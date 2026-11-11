@@ -506,7 +506,39 @@
     "label": "Per Barcode suchen",
     "placeholder": "Barcode scannen oder eingeben",
     "find": "Suchen",
-    "notFound": "Kein Artikel und keine Kombi hat den Barcode {{barcode}}."
+    "notFound": "Kein Artikel und keine Kombi hat den Barcode {{barcode}}.",
+    "channel": "Verkaufskanal",
+    "allChannels": "Alle Kanäle",
+    "resultTitle": "Barcode-Ergebnis",
+    "kindItem": "Artikel",
+    "kindCombo": "Menü",
+    "paused": "In dieser Filiale pausiert (86)",
+    "openItem": "Artikel öffnen",
+    "openCombo": "Menü öffnen",
+    "close": "Schließen",
+    "basePrice": "Grundpreis",
+    "modifierGroups": "Extra-Gruppen",
+    "groupCount_one": "{{count}} Gruppe",
+    "groupCount_other": "{{count}} Gruppen",
+    "noAllergens": "Keine angegeben",
+    "pickBranch": "Wählen Sie oben eine Filiale, um ihre Preise, Steuern und Verfügbarkeit zu sehen.",
+    "taxRate": "Steuersatz",
+    "noRate": "Kein gültiger Satz",
+    "ratePercent": "{{rate}} %",
+    "noChannels": "Wird in dieser Filiale auf keinem Kanal verkauft.",
+    "notOnSale": "Nicht im Verkauf",
+    "sources": {
+      "branch": "Filialpreis",
+      "channel": "Kanalpreis",
+      "base": "Grundpreis",
+      "open_price": "Offener Preis",
+      "currency": "Preis in dieser Währung"
+    },
+    "treatments": {
+      "standard": "Standard",
+      "zero_rated": "Nullsatz",
+      "exempt": "Steuerfrei"
+    }
   },
   "missingPrices": {
     "title": "Fehlende Preise",

@@ -155,7 +155,9 @@
       "pur_receipt": "Wareneingang",
       "pur_invoice": "Lieferantenrechnung",
       "acc_journal": "Buchungssatz"
-    }
+    },
+    "yearScoped": "Nur die nächste Nummer für {{year}}",
+    "yearScopedHint": "Dies ändert nur den Zähler dieses Jahres. Präfix und Länge gelten für alle Jahre — ändern Sie sie im aktuellen Jahr."
   },
   "printers": {
     "title": "Drucker",
@@ -199,5 +201,157 @@
     "paper80": "80 mm",
     "save": "Speichern",
     "saved": "Drucker gespeichert."
+  },
+  "receipts": {
+    "title": "Belegdruck",
+    "description": "So sehen gedruckte Belege und Dokumente aus: Papier, angezeigte Zeilen und Schlusstexte.",
+    "readOnly": "Sie können diese Einstellungen ansehen, aber nicht ändern.",
+    "paper": "Standardpapier",
+    "paperHint": "Wird verwendet, wenn ein Druck kein anderes Format anfordert.",
+    "papers": {
+      "72mm": "72-mm-Rolle",
+      "a4": "A4-Seite"
+    },
+    "linesTitle": "Auf dem Beleg anzeigen",
+    "toggles": {
+      "show_qr": "QR-Code",
+      "show_cashier": "Name des Kassierers",
+      "show_printed_at": "Druckdatum und -uhrzeit",
+      "show_tax_number": "Steuernummer",
+      "show_branch_name": "Filialname"
+    },
+    "thanksAr": "Danketext (Arabisch)",
+    "thanksEn": "Danketext (Englisch)",
+    "footerNote": "Fußzeilenhinweis",
+    "footerNoteHint": "Eine kurze Zeile am Ende, etwa eine Rückgaberegel.",
+    "save": "Speichern",
+    "saved": "Belegeinstellungen gespeichert"
+  },
+  "branchExport": {
+    "title": "Filialexport",
+    "description": "Exportieren Sie alles, was zu einer Filiale gehört, damit ein Datenbankadministrator es wieder laden kann, falls die Filiale archiviert wird.",
+    "start": "Neuer Export",
+    "notice": "Für den Datenbankadministrator",
+    "noticeHint": "Ein Datenbankadministrator lädt diese Dateien mit psql in Postgres. Laden Sie sie nicht über den Importbildschirm hoch. Passwörter, Anmeldetoken und Anbieterschlüssel werden nie exportiert.",
+    "busy": "Ein Export von {{branch}} läuft",
+    "busyHint": "Es kann immer nur ein Export laufen. Sie können einen weiteren starten, wenn er fertig ist.",
+    "open": "Details",
+    "list": "Exporte",
+    "statusFilter": "Status",
+    "allStatuses": "Alle Status",
+    "empty": "Noch keine Exporte",
+    "emptyHint": "Starten Sie einen Export, um eine vollständige Kopie der Daten einer Filiale zu behalten.",
+    "unknownBranch": "Filiale",
+    "close": "Schließen",
+    "statuses": {
+      "queued": "Wartend",
+      "running": "Läuft",
+      "completed": "Fertig",
+      "failed": "Fehlgeschlagen",
+      "expired": "Abgelaufen",
+      "other": "Unbekannt"
+    },
+    "phases": {
+      "schema": "Datenbankstruktur wird gelesen",
+      "keys": "Datensätze der Filiale werden gesammelt",
+      "references": "Verknüpfte Datensätze werden gesammelt",
+      "tables": "Tabellen werden exportiert",
+      "packing": "Dateien werden gepackt"
+    },
+    "progress": {
+      "label": "Exportfortschritt",
+      "queued": "Wartet auf den Start…",
+      "working": "Wird bearbeitet…",
+      "tables": "{{done}} von {{total}} Tabellen",
+      "rows": "{{rows}} Zeilen"
+    },
+    "formats": {
+      "xlsx": "Excel (xlsx)",
+      "csv": "CSV (ZIP)",
+      "dat": "Postgres (dat, ZIP)"
+    },
+    "formatHints": {
+      "xlsx": "Eine Arbeitsmappe, ein Blatt pro Tabelle. Gut lesbar.",
+      "csv": "Eine Datei pro Tabelle, vollständige Werte.",
+      "dat": "Bereit zum Laden in Postgres mit psql."
+    },
+    "form": {
+      "title": "Filiale exportieren",
+      "hint": "Der Export läuft im Hintergrund auf einem einheitlichen Datenstand. Sie können diese Seite verlassen.",
+      "submit": "Export starten",
+      "started": "Export gestartet.",
+      "branch": "Filiale",
+      "chooseBranch": "Filiale wählen",
+      "inactiveBranch": "{{name}} (inaktiv)",
+      "formats": "Dateien",
+      "formatsHint": "Wählen Sie einen oder mehrere.",
+      "includeArchived": "Archivierte und gelöschte Datensätze einbeziehen",
+      "includeArchivedHint": "Archivierte Lager, archivierte und gelöschte Zeilen sowie alles darunter.",
+      "includeReference": "Verknüpfte Datensätze außerhalb der Filiale einbeziehen",
+      "includeReferenceHint": "Benutzer der Zentrale, Artikel, Einheiten, die übergeordnete Filiale und das Restaurantprofil, auf die die Filialdaten verweisen — damit die Dateien in eine leere Datenbank geladen werden können.",
+      "dateFrom": "Von",
+      "dateTo": "Bis",
+      "datesHint": "Die Daten begrenzen nur datierte Datensätze (Bestellungen, Buchungen, Belege, Bewegungen) und ihre Positionen. Stammdaten (Lager, Mitarbeitende, Artikel) werden immer vollständig exportiert.",
+      "note": "Notiz",
+      "errors": {
+        "branchRequired": "Wählen Sie eine Filiale.",
+        "formatsRequired": "Wählen Sie mindestens einen Dateityp.",
+        "dateInvalid": "Geben Sie ein gültiges Datum ein.",
+        "dateRange": "Das Enddatum muss am oder nach dem Startdatum liegen.",
+        "noteTooLong": "Höchstens {{max}} Zeichen."
+      }
+    },
+    "download": {
+      "button": "Herunterladen",
+      "done": "{{name}} heruntergeladen.",
+      "mismatch": "Der Fingerabdruck der heruntergeladenen Datei stimmt nicht mit dem Export überein. Laden Sie sie erneut herunter."
+    },
+    "detail": {
+      "title": "Export von {{branch}}",
+      "titleNoBranch": "Filialexport",
+      "expires": "Verfügbar bis {{date}}",
+      "failed": "Der Export ist fehlgeschlagen",
+      "failedHint": "Versuchen Sie es erneut. Wenn es weiter fehlschlägt, wenden Sie sich an den Support.",
+      "expired": "Dieser Export ist abgelaufen",
+      "expiredHint": "Die Dateien wurden gelöscht. Starten Sie bei Bedarf einen neuen Export.",
+      "warnings": "Hinweise zum Export ({{count}})",
+      "requestedBy": "Angefordert von",
+      "finishedAt": "Beendet",
+      "formats": "Dateien",
+      "period": "Zeitraum",
+      "range": "{{from}} – {{to}}",
+      "allDates": "Alle Daten",
+      "archived": "Archivierte Datensätze",
+      "reference": "Verknüpfte Datensätze",
+      "yes": "Enthalten",
+      "no": "Nicht enthalten",
+      "tables": "Tabellen",
+      "rows": "Zeilen",
+      "referenceRows": "Verknüpfte Zeilen",
+      "downloads": "Downloads",
+      "note": "Notiz",
+      "sha256": "SHA-256"
+    },
+    "manifest": {
+      "title": "Inhalt",
+      "tables": "Tabellen",
+      "empty": "Leere Tabellen",
+      "excluded": "Ausgelassene Tabellen",
+      "lateKeys": "Zuletzt geladene Verknüpfungen",
+      "migration": "Datenbankversion",
+      "checksum": "Prüfsumme",
+      "tableList": "Tabellen und Zeilenzahlen",
+      "reference": "Verknüpft"
+    },
+    "help": {
+      "title": "So werden die Dateien geladen",
+      "step1": "Führen Sie zuerst die Migrationen der App auf einer Postgres-Datenbank aus, in der Datenbankversion aus dem Inhalt. Die Dateien legen keine Tabellen an.",
+      "step2": "Entpacken Sie die dat-Datei und öffnen Sie ein Terminal in ihrem Ordner.",
+      "step3Empty": "In eine leere Datenbank:",
+      "step3Safe": "In eine Datenbank, die die gemeinsamen Daten bereits enthält (eine Kopie des Originals) — vorhandene Zeilen werden übersprungen:",
+      "step4": "Jedes Skript läuft als eine Transaktion: Schlägt es fehl, wird nichts geladen. Es benötigt den Eigentümer der Tabellen oder einen Superuser mit:",
+      "secrets": "Passwörter, Anmeldetoken, MFA-Geheimnisse und Anbieterschlüssel sind nicht in den Dateien. Setzen Sie nach dem Laden die Passwörter zurück und geben Sie die Anbieterschlüssel erneut ein.",
+      "noImport": "Laden Sie diese Dateien nicht über den Importbildschirm hoch."
+    }
   }
 }

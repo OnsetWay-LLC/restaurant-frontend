@@ -274,7 +274,11 @@
     "validTo": "ساري حتى",
     "validUntil": "صالح حتى",
     "voucherType": "نوع السند",
-    "warningPct": "تحذير الائتمان عند (%)"
+    "warningPct": "تحذير الائتمان عند (%)",
+    "seller": "البائع",
+    "sellerTaxNo": "الرقم الضريبي: {{number}}",
+    "specialTax": "الضريبة الخاصة",
+    "specialTaxIncluded": "منها ضريبة خاصة"
   },
   "validation": {
     "amount": "أدخل مبلغاً بأربع خانات عشرية كحد أقصى.",
@@ -338,10 +342,12 @@
     "taxNoRequired": "تحتاج الشركة إلى رقمها الضريبي.",
     "terms": "أدخل من 0 إلى 365 يوماً.",
     "validUntil": "يحتاج عرض السعر إلى تاريخ صلاحية.",
-    "validUntilBefore": "يجب أن يكون تاريخ الصلاحية في تاريخ المستند أو بعده."
+    "validUntilBefore": "يجب أن يكون تاريخ الصلاحية في تاريخ المستند أو بعده.",
+    "amountTooBig": "أقصى مبلغ مسموح هو 999,999,999,999.9999."
   },
   "errors": {
-    "creditDetails": "الحد {{limit}} · التعرض {{exposure}} · المطلوب {{requested}} · المتاح {{available}}"
+    "creditDetails": "الحد {{limit}} · التعرض {{exposure}} · المطلوب {{requested}} · المتاح {{available}}",
+    "openTaxIdentities": "فتح الهويات الضريبية للفروع"
   },
   "tabs": {
     "allocations": "التوزيعات",
@@ -854,5 +860,9 @@
     "tax_channelHint": "تُستخدم عندما لا يحدد المستند قناة.",
     "title": "إعدادات البيع الآجل",
     "updatedAt": "آخر تعديل {{date}}"
+  },
+  "seller": {
+    "missingTitle": "لا توجد هوية ضريبية لهذا الفرع بتاريخ المستند.",
+    "missingLink": "أضفها في الهويات الضريبية للفروع"
   }
 }

@@ -647,7 +647,8 @@
         "batches": "Chargen",
         "value": "Wert",
         "shelves": "Regale",
-        "reorder": "Nachbestellung"
+        "reorder": "Nachbestellung",
+        "purchaseBarcodes": "Einkaufsbarcodes"
       },
       "baseBadge": "Basiseinheit: {{unit}}",
       "archivedTitle": "Dieser Artikel ist archiviert",
@@ -1212,7 +1213,8 @@
       "draftNeedsApproval": "Diese Belegart braucht eine Genehmigung: Senden Sie ihn, die letzte Unterschrift bucht ihn.",
       "pendingTitle": "Wartet auf Genehmigung",
       "pendingStep": "Stufe {{n}} von {{total}} — {{name}}. Während des Wartens nicht bearbeitbar."
-    }
+    },
+    "reservedShortfall": "Nur {{available}} kann ausgegeben werden: {{reserved}} der {{onHand}} auf Lager sind reserviert (angefordert {{requested}})."
   },
   "voucherTypes": {
     "title": "Belegarten",
@@ -1645,7 +1647,8 @@
         "fixLines_other": "Lagerplatz und Charge in {{count}} Zeilen wählen."
       },
       "linesCleared_one": "{{count}} Zeile geleert: «{{name}}» hat den Artikel nicht.",
-      "linesCleared_other": "{{count}} Zeilen geleert: «{{name}}» hat die Artikel nicht."
+      "linesCleared_other": "{{count}} Zeilen geleert: «{{name}}» hat die Artikel nicht.",
+      "shortageRow": "Zeile {{line}} · {{item}}: {{message}}"
     },
     "actions": {
       "edit": "Bearbeiten",

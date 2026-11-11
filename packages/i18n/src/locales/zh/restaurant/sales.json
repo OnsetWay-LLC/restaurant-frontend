@@ -274,7 +274,11 @@
     "validTo": "截止日期",
     "validUntil": "截止日期",
     "voucherType": "凭证类型",
-    "warningPct": "信用预警比例（%）"
+    "warningPct": "信用预警比例（%）",
+    "seller": "销售方",
+    "sellerTaxNo": "税号：{{number}}",
+    "specialTax": "特别税",
+    "specialTaxIncluded": "其中特别税"
   },
   "validation": {
     "amount": "请输入最多 4 位小数的金额。",
@@ -338,10 +342,12 @@
     "taxNoRequired": "公司必须填写税号。",
     "terms": "请输入 0 到 365 天。",
     "validUntil": "报价单必须有有效期。",
-    "validUntilBefore": "有效期不得早于单据日期。"
+    "validUntilBefore": "有效期不得早于单据日期。",
+    "amountTooBig": "金额最多为 999,999,999,999.9999。"
   },
   "errors": {
-    "creditDetails": "额度 {{limit}} · 风险敞口 {{exposure}} · 申请 {{requested}} · 可用 {{available}}"
+    "creditDetails": "额度 {{limit}} · 风险敞口 {{exposure}} · 申请 {{requested}} · 可用 {{available}}",
+    "openTaxIdentities": "打开分店税务身份"
   },
   "tabs": {
     "allocations": "分配",
@@ -839,5 +845,9 @@
     "tax_channelHint": "单据未选择时使用。",
     "title": "赊销设置",
     "updatedAt": "最后修改于 {{date}}"
+  },
+  "seller": {
+    "missingTitle": "此分店在单据日期没有税务身份。",
+    "missingLink": "在分店税务身份中添加"
   }
 }

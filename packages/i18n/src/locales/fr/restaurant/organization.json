@@ -170,6 +170,15 @@
       "description": "Seule une succursale sans succursales, entrepôts ni employés rattachés peut être supprimée. Avec un historique, elle est archivée.",
       "openWarehouses": "Ouvrir les entrepôts",
       "openEmployees": "Ouvrir les employés"
+    },
+    "contractTypeFilter": "Type de propriété",
+    "allContractTypes": "Tous les types",
+    "contractChange": {
+      "title": "Changer le type de propriété de {{name}} ?",
+      "description": "Cette succursale a déjà des écritures comptabilisées. Passer de {{from}} à {{to}} modifie dès maintenant les états consolidés et les factures. Indiquez un motif ; il est conservé dans le journal d'audit.",
+      "reason": "Motif du changement",
+      "reasonPlaceholder": "p. ex. Contrat de franchise signé",
+      "confirm": "Changer le type de propriété"
     }
   },
   "governance": {
@@ -543,7 +552,14 @@
         "lines": "Lignes"
       },
       "empty": "Aucune exécution de consolidation",
-      "emptyHint": "Lancez une consolidation pour une période clôturée."
+      "emptyHint": "Lancez une consolidation pour une période clôturée.",
+      "ownership": {
+        "label": "Propriété",
+        "hint": "Les succursales incluses quand aucune n'est cochée. Les franchises sont exclues par défaut.",
+        "owned": "Détenues et gérées",
+        "all": "Toutes les succursales",
+        "franchise": "Franchises uniquement"
+      }
     },
     "activations": {
       "title": "Activations de modules",

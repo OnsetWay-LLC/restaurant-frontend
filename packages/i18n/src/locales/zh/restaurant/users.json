@@ -196,6 +196,16 @@
       "title": "财务总监只能有一个角色",
       "cfoHasOnlyCfo": "该用户是财务总监（CFO），不能再分配其他角色。",
       "cfoNeedsNoOtherRoles": "该用户已有其他角色。请先移除：财务总监（CFO）不能兼任其他角色。"
+    },
+    "cfoActor": {
+      "title": "你只能分配会计角色",
+      "description": "作为首席财务官，你可以分配和收回分店会计和总部会计角色。其他角色由所有者管理。"
+    },
+    "accounting": {
+      "accountantOneBranch": "分店会计只能分配给一个分店。",
+      "hqAccountantWholeRestaurant": "总部会计适用于整个餐厅。",
+      "pickBranch": "选择分店",
+      "oneBranchHint": "分店会计只负责一个分店。"
     }
   },
   "permissions": {

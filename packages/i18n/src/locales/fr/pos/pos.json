@@ -238,7 +238,8 @@
     "tip": "Pourboire",
     "total": "Total",
     "paid": "Payé",
-    "left": "Reste à payer"
+    "left": "Reste à payer",
+    "specialTax": "Taxe spéciale"
   },
   "more": {
     "title": "Autres actions",
@@ -276,7 +277,9 @@
     "reason": "Motif (facultatif)",
     "apply": "Appliquer la remise",
     "removeTitle": "Retirer cette remise ?",
-    "removeHint": "Le total remonte."
+    "removeHint": "Le total remonte.",
+    "percentOver": "Une remise en pourcentage ne peut pas dépasser 100 %.",
+    "amountOver": "La remise ne peut pas dépasser {{max}} (la valeur des articles)."
   },
   "comp": {
     "title": "Commande offerte",
@@ -353,7 +356,9 @@
     "pick": "Choisir une commande",
     "hasDiscount": "Avec remise",
     "confirm": "Déplacer les articles",
-    "done": "Articles déplacés"
+    "done": "Articles déplacés",
+    "hintManual": "Les articles avec une remise manuelle ou offerts ne peuvent pas être déplacés. Les promotions sont recalculées sur les deux commandes.",
+    "hasManualDiscount": "Remise manuelle"
   },
   "merge": {
     "title": "Fusionner une autre commande dans celle-ci",
@@ -431,7 +436,9 @@
     "date": "Date",
     "payments": "Payé par",
     "thanks": "Merci de votre visite",
-    "copy": "COPIE {{stamp}}"
+    "copy": "COPIE {{stamp}}",
+    "taxNumber": "N° fiscal",
+    "commercialRegister": "RCS"
   },
   "refund": {
     "title": "Remboursement",
@@ -870,7 +877,9 @@
       "cardNumber": "Les numéros de carte comportent 12 à 40 chiffres.",
       "aboveCard": "La carte peut payer jusqu'à {{amount}}."
     },
-    "scanHint": "Scannez la carte ou saisissez son numéro."
+    "scanHint": "Scannez la carte ou saisissez son numéro.",
+    "identityFailedLeft_one": "Le PIN ou les chiffres du téléphone ne correspondent pas. Il reste {{count}} essai.",
+    "identityFailedLeft_other": "Le PIN ou les chiffres du téléphone ne correspondent pas. Il reste {{count}} essais."
   },
   "giftDesk": {
     "title": "Cartes cadeaux",
@@ -994,7 +1003,11 @@
     "drawerAfter": "Le tiroir devrait maintenant contenir",
     "shortfall": "Le tiroir n'avait pas assez d'espèces pour ce retour. Prévenez votre responsable.",
     "stockFailed": "L'argent a été rendu, mais le stock n'est pas encore mis à jour. Le système réessaiera tout seul.",
-    "effectsLater": "La mise à jour du stock s'affichera bientôt sur la page du remboursement."
+    "effectsLater": "La mise à jour du stock s'affichera bientôt sur la page du remboursement.",
+    "originalSplit": "Chaque part est rendue par le moyen utilisé pour la payer (espèces, points, carte cadeau, carte).",
+    "noCashPayment": "Cette commande n'a pas été payée en espèces, elle ne peut donc pas être remboursée en espèces.",
+    "splitTitle": "Rendu sur",
+    "pointsRestored": "{{points}} points ont été recrédités au client."
   },
   "rating": {
     "action": "Avis du client",
@@ -1133,5 +1146,11 @@
   "einvoice": {
     "label": "Facture électronique",
     "pending": "Facture électronique en attente — QR fiscal non valide"
+  },
+  "stock": {
+    "short": "Stock insuffisant pour {{item}}. Rien n'a été envoyé en cuisine.",
+    "shortPlain": "Stock insuffisant pour l'un des articles. Rien n'a été envoyé en cuisine.",
+    "shortPay": "Stock insuffisant pour {{item}}. Les articles non envoyés ne l'ont pas été et aucun paiement n'a été pris. La commande reste ouverte.",
+    "shortPayPlain": "Stock insuffisant pour l'un des articles. Les articles non envoyés ne l'ont pas été et aucun paiement n'a été pris. La commande reste ouverte."
   }
 }

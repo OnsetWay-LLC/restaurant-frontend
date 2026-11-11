@@ -196,6 +196,16 @@
       "title": "The CFO holds one role only",
       "cfoHasOnlyCfo": "This user is the CFO. The CFO can't have any other role.",
       "cfoNeedsNoOtherRoles": "This user already has other roles. Remove them first: the CFO can't have any other role."
+    },
+    "cfoActor": {
+      "title": "You can give accountant roles only",
+      "description": "As CFO you give and take back the branch accountant and head-office accountant roles. Other roles are managed by the owner."
+    },
+    "accounting": {
+      "accountantOneBranch": "A branch accountant is given for exactly one branch.",
+      "hqAccountantWholeRestaurant": "The head-office accountant is given for the whole restaurant.",
+      "pickBranch": "Choose a branch",
+      "oneBranchHint": "A branch accountant works on one branch only."
     }
   },
   "permissions": {

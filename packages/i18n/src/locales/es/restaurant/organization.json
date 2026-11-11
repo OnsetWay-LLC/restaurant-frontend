@@ -170,6 +170,15 @@
       "description": "Solo se puede eliminar una sucursal sin sucursales, almacenes ni empleados. Si tiene historial, se archiva.",
       "openWarehouses": "Abrir almacenes",
       "openEmployees": "Abrir empleados"
+    },
+    "contractTypeFilter": "Tipo de propiedad",
+    "allContractTypes": "Todos los tipos",
+    "contractChange": {
+      "title": "¿Cambiar el tipo de propiedad de {{name}}?",
+      "description": "Esta sucursal ya tiene asientos contables registrados. Cambiarla de {{from}} a {{to}} afecta a los estados consolidados y a las facturas a partir de ahora. Indique un motivo; se guarda en el registro de auditoría.",
+      "reason": "Motivo del cambio",
+      "reasonPlaceholder": "p. ej. Contrato de franquicia firmado",
+      "confirm": "Cambiar tipo de propiedad"
     }
   },
   "governance": {
@@ -543,7 +552,14 @@
         "lines": "Líneas"
       },
       "empty": "No hay ejecuciones de consolidación",
-      "emptyHint": "Ejecuta una consolidación para un período cerrado."
+      "emptyHint": "Ejecuta una consolidación para un período cerrado.",
+      "ownership": {
+        "label": "Propiedad",
+        "hint": "Qué sucursales incluir cuando no se marca ninguna. Las franquicias quedan fuera por defecto.",
+        "owned": "Propias y gestionadas",
+        "all": "Todas las sucursales",
+        "franchise": "Solo franquicias"
+      }
     },
     "activations": {
       "title": "Activaciones de módulos",

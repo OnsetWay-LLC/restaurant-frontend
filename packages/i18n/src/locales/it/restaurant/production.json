@@ -125,7 +125,8 @@
       "VARIANCE_REASON_REQUIRED": "Lo scostamento è fuori tolleranza: scegli un motivo prima di chiudere.",
       "JOURNAL_PENDING_GL_MAPPING": "La registrazione contabile attende l'assegnazione dei conti; la chiusura non è bloccata.",
       "LINKED_TRANSFERS_EXIST": "Questo ordine ha trasferimenti collegati.",
-      "other": "Controlla questo elemento."
+      "other": "Controlla questo elemento.",
+      "PRODUCTION_BATCH_REVERSED": "Il lotto prodotto da questo ordine è stato stornato. Non conta più nell'andamento della resa."
     },
     "events": {
       "created": "Creato",
@@ -135,7 +136,13 @@
       "closed": "Chiuso",
       "reopened": "Riaperto",
       "cancelled": "Annullato",
-      "other": "Aggiornato"
+      "other": "Aggiornato",
+      "batch_reversed": "Lotto stornato"
+    },
+    "shortages": {
+      "title": "Scorte insufficienti per iniziare",
+      "row": "{{item}}: servono {{required}}, disponibili {{onHand}}, mancano {{shortage}}",
+      "unknownItem": "Articolo"
     }
   },
   "pick": {
