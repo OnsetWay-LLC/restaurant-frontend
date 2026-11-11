@@ -215,6 +215,18 @@
       "empty": "Nothing to show for these filters.",
       "total": "Total",
       "truncated": "Only part of the rows is shown. Download the file for everything."
+    },
+    "print": {
+      "action": "Print",
+      "busy": "Preparing…",
+      "forbidden": "You don't have permission to print reports.",
+      "failed": "Couldn't prepare the print page. Please try again.",
+      "pdfOpened": "The report came back as a PDF. Print it from the new tab (or the downloaded file).",
+      "netResult": "Net result",
+      "box": "Box",
+      "amount": "Amount",
+      "book": "Book",
+      "yes": "Yes"
     }
   },
   "financial": {
@@ -477,7 +489,8 @@
       "type": "Use a PNG, JPG or WebP image.",
       "size": "The logo must be 1 MB or smaller."
     },
-    "saved": "Letterhead saved."
+    "saved": "Letterhead saved.",
+    "paperHint": "Also used for invoices, statements and receipts printed from this app."
   },
   "output": {
     "title": "File types",

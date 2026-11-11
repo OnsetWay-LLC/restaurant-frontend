@@ -191,7 +191,12 @@
       "title": "Muhasebe şube düzeyinde çalışmaz",
       "description": "Bu rol, yalnızca tüm restoran düzeyinde çalışan ortak restoran verilerine (muhasebe, birimler, ürün kataloğu veya ayarlar) yetkiler içeriyor. Şubelerde verildiğinde kullanıcı için çalışmaz — ihtiyacı varsa “Tüm restoran”ı seçin:"
     },
-    "headOfficeIsBranch": "Merkez de diğerleri gibi bir şubedir: onu seçmek tüm restoran anlamına gelmez."
+    "headOfficeIsBranch": "Merkez de diğerleri gibi bir şubedir: onu seçmek tüm restoran anlamına gelmez.",
+    "cfo": {
+      "title": "Finans direktörünün tek bir rolü olur",
+      "cfoHasOnlyCfo": "Bu kullanıcı finans direktörü (CFO). Başka bir rol verilemez.",
+      "cfoNeedsNoOtherRoles": "Bu kullanıcının başka rolleri var. Önce onları kaldırın: CFO başka bir role sahip olamaz."
+    }
   },
   "permissions": {
     "summary": {

@@ -215,6 +215,18 @@
       "empty": "No hay nada que mostrar con estos filtros.",
       "total": "Total",
       "truncated": "Solo se muestra una parte de las filas. Descarga el archivo para verlas todas."
+    },
+    "print": {
+      "action": "Imprimir",
+      "busy": "Preparando…",
+      "forbidden": "No tienes permiso para imprimir informes.",
+      "failed": "No se pudo preparar la página de impresión. Inténtalo de nuevo.",
+      "pdfOpened": "El informe llegó como PDF. Imprímelo desde la nueva pestaña (o el archivo descargado).",
+      "netResult": "Resultado neto",
+      "box": "Casilla",
+      "amount": "Importe",
+      "book": "Libro",
+      "yes": "Sí"
     }
   },
   "financial": {
@@ -477,7 +489,8 @@
       "type": "Usa una imagen PNG, JPG o WebP.",
       "size": "El logotipo debe pesar 1 MB o menos."
     },
-    "saved": "Membrete guardado."
+    "saved": "Membrete guardado.",
+    "paperHint": "También se usa para facturas, extractos y recibos impresos desde esta app."
   },
   "output": {
     "title": "Tipos de archivo",

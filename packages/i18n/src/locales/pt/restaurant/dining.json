@@ -83,7 +83,8 @@
   },
   "print": {
     "scan": "Leia para pedir ou chamar o empregado",
-    "scanMenu": "Leia para ver o nosso menu"
+    "scanMenu": "Leia para ver o nosso menu",
+    "scanOrder": "Escaneie para pedir online"
   },
   "public": {
     "title": "QR público e quiosque",
@@ -100,7 +101,14 @@
     "source": "Onde vai ficar?",
     "sourceHint": "Cada lugar tem seu próprio QR code, assim você vê de onde os clientes escaneiam.",
     "bookingTitle": "Link de reserva de mesa",
-    "bookingHint": "Os clientes escolhem um dia, um horário e quantas pessoas, e reservam. Coloque no seu site ou nas redes sociais."
+    "bookingHint": "Os clientes escolhem um dia, um horário e quantas pessoas, e reservam. Coloque no seu site ou nas redes sociais.",
+    "qrTitle": "QR público",
+    "orderTitle": "QR de pedidos online",
+    "orderHint": "Para a porta, a vitrine, panfletos ou redes sociais. Os clientes veem seu cardápio com o seu visual e pedem para entrega, retirada ou para comer no local.",
+    "target": "O que ele abre?",
+    "targetHint": "Para a maioria dos lugares o melhor é o pedido; escolha só o cardápio onde você não quer receber pedidos.",
+    "targetOrder": "Pedidos online",
+    "targetMenu": "Só o cardápio (leitura)"
   },
   "settings": {
     "pageTitle": "Definições de pedidos por QR",
@@ -150,7 +158,7 @@
     "pairQr": "Link de configuração do quiosque",
     "pairStep1": "No quiosque, escaneie este QR code ou abra o link.",
     "pairStep2": "O quiosque o guarda e abre a tela inicial.",
-    "pairStep3": "Perdeu? Remova o quiosque dos dispositivos POS e adicione de novo.",
+    "pairStep3": "Perdeu? Toque em “Link do quiosque” ao lado do quiosque para criar um novo.",
     "pairMissing": "O quiosque foi adicionado, mas o link de configuração dele não voltou. Crie um novo código para ele em dispositivos POS.",
     "lastSeen": "Visto pela última vez {{at}}",
     "neverSeen": "Ainda não usado",
@@ -192,7 +200,21 @@
       "payments": "Escolha pelo menos uma forma de pagamento.",
       "idle": "Digite segundos inteiros de 30 a 600.",
       "connector": "Digite a conexão."
-    }
+    },
+    "welcomeTitle": "Ecrã inicial",
+    "welcomeHint": "O que os clientes veem antes de começar. Se vazio: o lema do menu, senão «Peça aqui».",
+    "welcome": "Mensagem de boas-vindas",
+    "startLabel": "Texto do botão de início",
+    "textsNotConnected": "Ainda não ligado",
+    "textsPendingTitle": "Os textos do ecrã inicial ainda não estão ligados",
+    "textsPendingHint": "O servidor tem de adicionar estes campos. As outras definições do quiosque foram guardadas.",
+    "link": "Link do quiosque",
+    "linkTitle": "Link do quiosque — {{name}}",
+    "linkHint": "Abra este link uma vez na tela do quiosque; depois ele continua conectado.",
+    "linkMake": "Criar o link",
+    "linkWhy": "Um novo link é criado a cada vez",
+    "linkWhyHint": "Por segurança o link fica em segredo e não pode ser mostrado de novo. Um novo link substitui o antigo: abra-o na tela do quiosque.",
+    "pairAgainHint": "Abra este link agora na tela do quiosque. Você pode criar um novo link a qualquer momento na lista de quiosques."
   },
   "visits": {
     "title": "Escaneamentos do QR do cardápio",
@@ -493,5 +515,9 @@
       "days": "Digite dias inteiros de 0 a 60.",
       "amount": "Digite um valor maior que 0, com até 3 casas decimais."
     }
+  },
+  "branding": {
+    "hint": "A aparência (modelo, logotipo, cores, fontes) vem da identidade do cardápio.",
+    "edit": "Editar a identidade do cardápio"
   }
 }

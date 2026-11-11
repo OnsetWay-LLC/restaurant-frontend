@@ -191,7 +191,12 @@
       "title": "Buchhaltung funktioniert nicht auf Filialebene",
       "description": "Diese Rolle enthält Berechtigungen für gemeinsame Restaurantdaten (Buchhaltung, Einheiten, Artikelkatalog oder Einstellungen), die nur für das gesamte Restaurant wirken. Auf Filialen vergeben, funktionieren sie für den Benutzer nicht – wählen Sie „Gesamtes Restaurant“, wenn er sie braucht:"
     },
-    "headOfficeIsBranch": "Die Zentrale ist eine Filiale wie jede andere: Sie zu wählen bedeutet nicht das gesamte Restaurant."
+    "headOfficeIsBranch": "Die Zentrale ist eine Filiale wie jede andere: Sie zu wählen bedeutet nicht das gesamte Restaurant.",
+    "cfo": {
+      "title": "Der CFO hat nur eine Rolle",
+      "cfoHasOnlyCfo": "Dieser Benutzer ist CFO. Ein CFO kann keine weitere Rolle haben.",
+      "cfoNeedsNoOtherRoles": "Dieser Benutzer hat bereits andere Rollen. Entfernen Sie diese zuerst: Ein CFO kann keine weitere Rolle haben."
+    }
   },
   "permissions": {
     "summary": {

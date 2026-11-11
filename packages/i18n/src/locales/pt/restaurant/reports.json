@@ -215,6 +215,18 @@
       "empty": "Nada a exibir para estes filtros.",
       "total": "Total",
       "truncated": "Apenas parte das linhas é exibida. Baixe o arquivo para ver tudo."
+    },
+    "print": {
+      "action": "Imprimir",
+      "busy": "Preparando…",
+      "forbidden": "Você não tem permissão para imprimir relatórios.",
+      "failed": "Não foi possível preparar a página de impressão. Tente novamente.",
+      "pdfOpened": "O relatório veio em PDF. Imprima pela nova aba (ou pelo arquivo baixado).",
+      "netResult": "Resultado líquido",
+      "box": "Campo",
+      "amount": "Valor",
+      "book": "Livro",
+      "yes": "Sim"
     }
   },
   "financial": {
@@ -477,7 +489,8 @@
       "type": "Use uma imagem PNG, JPG ou WebP.",
       "size": "O logotipo deve ter no máximo 1 MB."
     },
-    "saved": "Papel timbrado salvo."
+    "saved": "Papel timbrado salvo.",
+    "paperHint": "Também usado para faturas, extratos e talões impressos a partir desta app."
   },
   "output": {
     "title": "Tipos de arquivo",

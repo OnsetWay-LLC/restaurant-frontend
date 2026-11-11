@@ -191,7 +191,12 @@
       "title": "Accounting won't work on a branch",
       "description": "This role has permissions for shared restaurant data (accounting, units, the item catalogue or settings), which work for the whole restaurant only. Given on branches, these won't work for the user — choose “Whole restaurant” if they need them:"
     },
-    "headOfficeIsBranch": "The head office is a branch like the others: choosing it doesn't mean the whole restaurant."
+    "headOfficeIsBranch": "The head office is a branch like the others: choosing it doesn't mean the whole restaurant.",
+    "cfo": {
+      "title": "The CFO holds one role only",
+      "cfoHasOnlyCfo": "This user is the CFO. The CFO can't have any other role.",
+      "cfoNeedsNoOtherRoles": "This user already has other roles. Remove them first: the CFO can't have any other role."
+    }
   },
   "permissions": {
     "summary": {

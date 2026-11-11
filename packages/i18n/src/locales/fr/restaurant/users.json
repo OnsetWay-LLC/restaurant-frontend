@@ -191,7 +191,12 @@
       "title": "La comptabilité ne fonctionne pas au niveau d’un établissement",
       "description": "Ce rôle comporte des autorisations sur des données partagées du restaurant (comptabilité, unités, catalogue d'articles ou paramètres), qui ne fonctionnent que pour tout le restaurant. Attribuées sur des établissements, elles ne fonctionneront pas pour l'utilisateur — choisissez « Tout le restaurant » s'il en a besoin :"
     },
-    "headOfficeIsBranch": "Le siège est un établissement comme les autres : le choisir ne signifie pas tout le restaurant."
+    "headOfficeIsBranch": "Le siège est un établissement comme les autres : le choisir ne signifie pas tout le restaurant.",
+    "cfo": {
+      "title": "Le directeur financier n’a qu’un seul rôle",
+      "cfoHasOnlyCfo": "Cet utilisateur est le directeur financier (CFO). Il ne peut avoir aucun autre rôle.",
+      "cfoNeedsNoOtherRoles": "Cet utilisateur a déjà d’autres rôles. Retirez-les d’abord : le CFO ne peut avoir aucun autre rôle."
+    }
   },
   "permissions": {
     "summary": {

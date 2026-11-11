@@ -191,7 +191,12 @@
       "title": "La contabilidad no funciona a nivel de sucursal",
       "description": "Este rol tiene permisos sobre datos compartidos del restaurante (contabilidad, unidades, catálogo de artículos o ajustes), que solo funcionan para todo el restaurante. Asignado en sucursales, no funcionarán para el usuario; elige «Todo el restaurante» si los necesita:"
     },
-    "headOfficeIsBranch": "La oficina central es una sucursal más: elegirla no significa todo el restaurante."
+    "headOfficeIsBranch": "La oficina central es una sucursal más: elegirla no significa todo el restaurante.",
+    "cfo": {
+      "title": "El director financiero tiene un solo rol",
+      "cfoHasOnlyCfo": "Este usuario es el director financiero (CFO). No puede tener ningún otro rol.",
+      "cfoNeedsNoOtherRoles": "Este usuario ya tiene otros roles. Quítalos primero: el CFO no puede tener ningún otro rol."
+    }
   },
   "permissions": {
     "summary": {

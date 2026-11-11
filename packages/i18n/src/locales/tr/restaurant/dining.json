@@ -83,7 +83,8 @@
   },
   "print": {
     "scan": "Sipariş vermek veya garsonu çağırmak için okutun",
-    "scanMenu": "Menümüzü görmek için okutun"
+    "scanMenu": "Menümüzü görmek için okutun",
+    "scanOrder": "Okut, online sipariş ver"
   },
   "public": {
     "title": "Genel QR ve kiosk",
@@ -100,7 +101,14 @@
     "source": "Nereye asılacak?",
     "sourceHint": "Her yerin kendi QR kodu olur, böylece misafirlerin nereden okuttuğunu görürsünüz.",
     "bookingTitle": "Masa rezervasyon bağlantısı",
-    "bookingHint": "Misafirler gün, saat ve kişi sayısını seçip rezervasyon yapar. Web sitenize veya sosyal medyanıza koyun."
+    "bookingHint": "Misafirler gün, saat ve kişi sayısını seçip rezervasyon yapar. Web sitenize veya sosyal medyanıza koyun.",
+    "qrTitle": "Herkese açık QR",
+    "orderTitle": "Online sipariş QR'ı",
+    "orderHint": "Kapı, vitrin, broşür veya sosyal medya için. Misafirler menünü senin tasarımında gezer; teslimat, gel-al ya da yerinde yeme için sipariş verir.",
+    "target": "Neyi açsın?",
+    "targetHint": "Çoğu yer için sipariş en iyisidir; sipariş istemediğin yerlerde yalnızca menüyü seç.",
+    "targetOrder": "Online sipariş",
+    "targetMenu": "Yalnızca menü (görüntüleme)"
   },
   "settings": {
     "pageTitle": "QR ile sipariş ayarları",
@@ -150,7 +158,7 @@
     "pairQr": "Kiosk kurulum bağlantısı",
     "pairStep1": "Kioskta bu QR kodu okutun veya bağlantıyı açın.",
     "pairStep2": "Kiosk bunu saklar ve başlangıç ekranını açar.",
-    "pairStep3": "Kaybettiniz mi? Kiosku POS cihazlarından kaldırıp yeniden ekleyin.",
+    "pairStep3": "Kaybettiniz mi? Yeni bir tane oluşturmak için kioskun yanındaki “Kiosk bağlantısı”na dokunun.",
     "pairMissing": "Kiosk eklendi ama kurulum bağlantısı gelmedi. POS cihazlarından onun için yeni bir kod oluşturun.",
     "lastSeen": "Son görülme {{at}}",
     "neverSeen": "Henüz kullanılmadı",
@@ -192,7 +200,21 @@
       "payments": "En az bir ödeme yöntemi seçin.",
       "idle": "30 ile 600 arasında tam saniye girin.",
       "connector": "Bağlantıyı girin."
-    }
+    },
+    "welcomeTitle": "Başlangıç ekranı",
+    "welcomeHint": "Misafirlerin başlamadan önce gördüğü metin. Boşsa: menünün sloganı, o da yoksa “Buradan sipariş verin”.",
+    "welcome": "Karşılama mesajı",
+    "startLabel": "Başlat düğmesi metni",
+    "textsNotConnected": "Henüz bağlı değil",
+    "textsPendingTitle": "Başlangıç ekranı metinleri henüz bağlı değil",
+    "textsPendingHint": "Sunucunun bu alanları eklemesi gerekiyor. Diğer kiosk ayarlarınız kaydedildi.",
+    "link": "Kiosk bağlantısı",
+    "linkTitle": "Kiosk bağlantısı — {{name}}",
+    "linkHint": "Bu bağlantıyı kiosk ekranında bir kez açın; sonrasında oturum açık kalır.",
+    "linkMake": "Bağlantı oluştur",
+    "linkWhy": "Her seferinde yeni bir bağlantı oluşturulur",
+    "linkWhyHint": "Güvenlik için bağlantı gizli tutulur ve tekrar gösterilemez. Yeni bağlantı eskisinin yerini alır: yeni bağlantıyı kiosk ekranında açın.",
+    "pairAgainHint": "Bu bağlantıyı şimdi kiosk ekranında açın. Kiosk listesinden istediğiniz zaman yeni bir bağlantı oluşturabilirsiniz."
   },
   "visits": {
     "title": "Menü QR taramaları",
@@ -493,5 +515,9 @@
       "days": "0 ile 60 arasında tam gün girin.",
       "amount": "0'dan büyük, en fazla 3 ondalıklı bir tutar girin."
     }
+  },
+  "branding": {
+    "hint": "Görünüm (şablon, logo, renkler, yazı tipleri) menü kimliğinden gelir.",
+    "edit": "Menü kimliğini düzenle"
   }
 }

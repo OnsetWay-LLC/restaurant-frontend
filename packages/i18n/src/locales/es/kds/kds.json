@@ -338,6 +338,50 @@
         "range": "Escribe un número entero dentro del rango permitido.",
         "order": "El rojo debe ser mayor que el ámbar."
       }
+    },
+    "devicePrinter": {
+      "title": "Impresora y papel",
+      "hint": "Se usa cuando esta pantalla imprime por sí misma. Las impresoras de estación de arriba imprimen los tickets de cocina mediante la cola del servidor.",
+      "connection": "Cómo este dispositivo llega a la impresora",
+      "connections": {
+        "system": "Impresora del sistema",
+        "systemHint": "El cuadro de impresión de este dispositivo. Funciona con cualquier impresora USB, Bluetooth o de red instalada en él.",
+        "network": "Impresora de red",
+        "networkHint": "Una impresora de la red del restaurante, por dirección IP y puerto.",
+        "bluetooth": "Bluetooth",
+        "bluetoothHint": "Una impresora Bluetooth emparejada con este dispositivo.",
+        "usb": "USB",
+        "usbHint": "Una impresora conectada a este dispositivo por cable."
+      },
+      "unsupported": "No compatible aquí",
+      "unsupportedNotice": "Este navegador no puede comunicarse solo con impresoras Bluetooth o USB. Se imprime con el cuadro de impresión: empareja o instala la impresora en el dispositivo y elígela allí.",
+      "directNotice": "Por ahora se imprime con el cuadro de impresión. Empareja o instala la impresora en este dispositivo una vez y elígela allí; la elección se recuerda.",
+      "networkNotice": "Las páginas impresas desde esta pantalla siguen usando el cuadro de impresión: elige esta impresora allí.",
+      "host": "Dirección IP de la impresora",
+      "hostHint": "Como aparece en la página de ajustes de la impresora, por ejemplo 192.168.1.50.",
+      "hostError": "Usa una dirección IP o un nombre de impresora sin espacios.",
+      "port": "Puerto",
+      "portError": "Usa un puerto del 1 al 65535.",
+      "paper": "Papel",
+      "papers": {
+        "80mm": "80 mm",
+        "58mm": "58 mm",
+        "A4": "A4",
+        "A5": "A5"
+      },
+      "paperHints": {
+        "80mm": "Rollo térmico, área de impresión de 72 mm.",
+        "58mm": "Rollo térmico estrecho, área de impresión de 48 mm.",
+        "A4": "Hoja completa para impresoras de oficina.",
+        "A5": "Media hoja."
+      },
+      "copies": "Copias de cada impresión",
+      "fewer": "Una copia menos",
+      "more": "Una copia más",
+      "test": "Imprimir página de prueba",
+      "storedHere": "Guardado solo en este dispositivo.",
+      "testTitle": "Página de prueba",
+      "testPaper": "Papel: {{paper}}"
     }
   }
 }

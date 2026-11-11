@@ -338,6 +338,50 @@
         "range": "Gib eine ganze Zahl im erlaubten Bereich ein.",
         "order": "Rot muss höher sein als Gelb."
       }
+    },
+    "devicePrinter": {
+      "title": "Drucker und Papier",
+      "hint": "Wird verwendet, wenn dieser Bildschirm selbst druckt. Die Stationsdrucker oben drucken Küchenbons über die Warteschlange des Servers.",
+      "connection": "So erreicht dieses Gerät den Drucker",
+      "connections": {
+        "system": "Systemdrucker",
+        "systemHint": "Der Druckdialog dieses Geräts. Funktioniert mit jedem darauf installierten USB-, Bluetooth- oder Netzwerkdrucker.",
+        "network": "Netzwerkdrucker",
+        "networkHint": "Ein Drucker im Netzwerk des Restaurants, per IP-Adresse und Port.",
+        "bluetooth": "Bluetooth",
+        "bluetoothHint": "Ein mit diesem Gerät gekoppelter Bluetooth-Drucker.",
+        "usb": "USB",
+        "usbHint": "Ein per Kabel an dieses Gerät angeschlossener Drucker."
+      },
+      "unsupported": "Hier nicht unterstützt",
+      "unsupportedNotice": "Dieser Browser kann nicht selbst mit Bluetooth- oder USB-Druckern kommunizieren. Gedruckt wird über den Druckdialog: Drucker auf dem Gerät koppeln oder installieren und dort auswählen.",
+      "directNotice": "Gedruckt wird vorerst über den Druckdialog. Drucker einmal auf diesem Gerät koppeln oder installieren und dort auswählen; die Auswahl wird gespeichert.",
+      "networkNotice": "Seiten von diesem Bildschirm werden weiterhin über den Druckdialog gedruckt: dort diesen Drucker auswählen.",
+      "host": "IP-Adresse des Druckers",
+      "hostHint": "Wie auf der Einstellungsseite des Druckers angezeigt, z. B. 192.168.1.50.",
+      "hostError": "Eine IP-Adresse oder einen Druckernamen ohne Leerzeichen verwenden.",
+      "port": "Port",
+      "portError": "Einen Port von 1 bis 65535 verwenden.",
+      "paper": "Papier",
+      "papers": {
+        "80mm": "80 mm",
+        "58mm": "58 mm",
+        "A4": "A4",
+        "A5": "A5"
+      },
+      "paperHints": {
+        "80mm": "Thermorolle, 72 mm Druckbereich.",
+        "58mm": "Schmale Thermorolle, 48 mm Druckbereich.",
+        "A4": "Ganzes Blatt für Bürodrucker.",
+        "A5": "Halbes Blatt."
+      },
+      "copies": "Kopien pro Ausdruck",
+      "fewer": "Eine Kopie weniger",
+      "more": "Eine Kopie mehr",
+      "test": "Testseite drucken",
+      "storedHere": "Nur auf diesem Gerät gespeichert.",
+      "testTitle": "Testseite",
+      "testPaper": "Papier: {{paper}}"
     }
   }
 }

@@ -215,6 +215,18 @@
       "empty": "Rien à afficher pour ces filtres.",
       "total": "Total",
       "truncated": "Seule une partie des lignes est affichée. Téléchargez le fichier pour tout voir."
+    },
+    "print": {
+      "action": "Imprimer",
+      "busy": "Préparation…",
+      "forbidden": "Vous n’avez pas l’autorisation d’imprimer des rapports.",
+      "failed": "Impossible de préparer la page d’impression. Réessayez.",
+      "pdfOpened": "Le rapport est arrivé en PDF. Imprimez-le depuis le nouvel onglet (ou le fichier téléchargé).",
+      "netResult": "Résultat net",
+      "box": "Case",
+      "amount": "Montant",
+      "book": "Livre",
+      "yes": "Oui"
     }
   },
   "financial": {
@@ -477,7 +489,8 @@
       "type": "Utilisez une image PNG, JPG ou WebP.",
       "size": "Le logo doit faire 1 Mo maximum."
     },
-    "saved": "En-tête enregistré."
+    "saved": "En-tête enregistré.",
+    "paperHint": "Aussi utilisé pour les factures, relevés et tickets imprimés depuis cette appli."
   },
   "output": {
     "title": "Types de fichiers",

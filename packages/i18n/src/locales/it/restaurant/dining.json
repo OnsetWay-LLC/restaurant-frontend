@@ -83,7 +83,8 @@
   },
   "print": {
     "scan": "Inquadra per ordinare o chiamare il cameriere",
-    "scanMenu": "Inquadra per vedere il nostro menu"
+    "scanMenu": "Inquadra per vedere il nostro menu",
+    "scanOrder": "Inquadra per ordinare online"
   },
   "public": {
     "title": "QR pubblico e chiosco",
@@ -100,7 +101,14 @@
     "source": "Dove sarà esposto?",
     "sourceHint": "Ogni posto ha il suo QR code, così vedi da dove scansionano i clienti.",
     "bookingTitle": "Link per prenotare il tavolo",
-    "bookingHint": "I clienti scelgono un giorno, un orario e quante persone, e prenotano. Mettilo sul tuo sito o sui social."
+    "bookingHint": "I clienti scelgono un giorno, un orario e quante persone, e prenotano. Mettilo sul tuo sito o sui social.",
+    "qrTitle": "QR pubblico",
+    "orderTitle": "QR per ordinare online",
+    "orderHint": "Per la porta, la vetrina, i volantini o i social. Gli ospiti sfogliano il tuo menu con il tuo stile e ordinano con consegna, ritiro o al tavolo.",
+    "target": "Cosa apre?",
+    "targetHint": "Per la maggior parte dei locali è meglio l’ordinazione; scegli solo il menu dove non vuoi ordini.",
+    "targetOrder": "Ordini online",
+    "targetMenu": "Solo menu (lettura)"
   },
   "settings": {
     "pageTitle": "Impostazioni ordini con QR",
@@ -150,7 +158,7 @@
     "pairQr": "Link di configurazione del chiosco",
     "pairStep1": "Sul chiosco, inquadra questo QR code o apri il link.",
     "pairStep2": "Il chiosco lo conserva e apre la schermata iniziale.",
-    "pairStep3": "Perso? Rimuovi il chiosco dai dispositivi POS e aggiungilo di nuovo.",
+    "pairStep3": "L’hai perso? Premi «Link del chiosco» accanto al chiosco per crearne uno nuovo.",
     "pairMissing": "Il chiosco è stato aggiunto, ma il suo link di configurazione non è tornato. Crea un nuovo codice dai dispositivi POS.",
     "lastSeen": "Visto l'ultima volta {{at}}",
     "neverSeen": "Non ancora usato",
@@ -192,7 +200,21 @@
       "payments": "Scegli almeno un metodo di pagamento.",
       "idle": "Inserisci secondi interi da 30 a 600.",
       "connector": "Inserisci la connessione."
-    }
+    },
+    "welcomeTitle": "Schermata iniziale",
+    "welcomeHint": "Cosa vedono i clienti prima di iniziare. Se vuoto: lo slogan del menu, altrimenti «Ordina qui».",
+    "welcome": "Messaggio di benvenuto",
+    "startLabel": "Testo del pulsante di avvio",
+    "textsNotConnected": "Non ancora collegato",
+    "textsPendingTitle": "I testi della schermata iniziale non sono ancora collegati",
+    "textsPendingHint": "Il server deve aggiungere questi campi. Le altre impostazioni del chiosco sono state salvate.",
+    "link": "Link del chiosco",
+    "linkTitle": "Link del chiosco — {{name}}",
+    "linkHint": "Apri questo link una volta sullo schermo del chiosco; poi resta collegato.",
+    "linkMake": "Crea il link",
+    "linkWhy": "Ogni volta viene creato un nuovo link",
+    "linkWhyHint": "Per sicurezza il link resta segreto e non può essere mostrato di nuovo. Un nuovo link sostituisce il precedente: aprilo sullo schermo del chiosco.",
+    "pairAgainHint": "Apri ora questo link sullo schermo del chiosco. Puoi creare un nuovo link in qualsiasi momento dall’elenco dei chioschi."
   },
   "visits": {
     "title": "Scansioni del QR del menu",
@@ -493,5 +515,9 @@
       "days": "Inserisci giorni interi da 0 a 60.",
       "amount": "Inserisci un importo maggiore di 0, con al massimo 3 decimali."
     }
+  },
+  "branding": {
+    "hint": "L’aspetto (modello, logo, colori, caratteri) deriva dall’identità del menu.",
+    "edit": "Modifica l’identità del menu"
   }
 }

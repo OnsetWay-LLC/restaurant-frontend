@@ -191,7 +191,12 @@
       "title": "A contabilidade não funciona ao nível de uma filial",
       "description": "Esta função tem permissões sobre dados compartilhados do restaurante (contabilidade, unidades, catálogo de itens ou configurações), que só funcionam para o restaurante inteiro. Atribuída a filiais, não funcionarão para o usuário — escolha “Restaurante inteiro” se ele precisar delas:"
     },
-    "headOfficeIsBranch": "A sede é uma filial como as outras: escolhê-la não significa o restaurante inteiro."
+    "headOfficeIsBranch": "A sede é uma filial como as outras: escolhê-la não significa o restaurante inteiro.",
+    "cfo": {
+      "title": "O diretor financeiro tem apenas uma função",
+      "cfoHasOnlyCfo": "Este usuário é o diretor financeiro (CFO). Ele não pode ter nenhuma outra função.",
+      "cfoNeedsNoOtherRoles": "Este usuário já tem outras funções. Remova-as primeiro: o CFO não pode ter nenhuma outra função."
+    }
   },
   "permissions": {
     "summary": {

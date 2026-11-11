@@ -1005,5 +1005,54 @@
       "4": "很好",
       "5": "非常棒"
     }
+  },
+  "printer": {
+    "title": "打印机和纸张",
+    "hint": "此设备是连接打印机的设备。小票、发票和 Z 报表将按这些选项打印。",
+    "connection": "此设备连接打印机的方式",
+    "connections": {
+      "system": "系统打印机",
+      "systemHint": "此设备的打印对话框。适用于设备上安装的任何 USB、蓝牙或网络打印机。",
+      "network": "网络打印机",
+      "networkHint": "餐厅网络中的打印机，通过 IP 地址和端口连接。",
+      "bluetooth": "蓝牙",
+      "bluetoothHint": "与此设备配对的蓝牙打印机。",
+      "usb": "USB",
+      "usbHint": "通过数据线连接到此设备的打印机。"
+    },
+    "unsupported": "此处不支持",
+    "unsupportedNotice": "此浏览器无法直接连接蓝牙或 USB 打印机。请使用打印对话框打印：先在设备上配对或安装打印机，再在对话框中选择。",
+    "directNotice": "目前通过打印对话框打印。请在此设备上配对或安装一次打印机并在对话框中选择；选择会被记住。",
+    "networkNotice": "小票仍通过打印对话框打印：请在其中选择此打印机。待服务器支持小票后，将通过服务器打印队列直接发送。",
+    "host": "打印机 IP 地址",
+    "hostHint": "如打印机设置页面所示，例如 192.168.1.50。",
+    "hostError": "请使用不含空格的 IP 地址或打印机名称。",
+    "port": "端口",
+    "portError": "请使用 1 到 65535 之间的端口。",
+    "paper": "纸张",
+    "papers": {
+      "80mm": "80 mm",
+      "58mm": "58 mm",
+      "A4": "A4",
+      "A5": "A5"
+    },
+    "paperHints": {
+      "80mm": "热敏卷纸，打印宽度 72 mm。",
+      "58mm": "窄热敏卷纸，打印宽度 48 mm。",
+      "A4": "办公打印机用整张纸。",
+      "A5": "半张纸。"
+    },
+    "copies": "每次打印的份数",
+    "fewer": "少一份",
+    "more": "多一份",
+    "autoPrint": "付款后打印小票",
+    "autoPrintHint": "订单全部付清后立即打印。",
+    "test": "打印测试页",
+    "storedHere": "仅保存在此设备上。",
+    "testTitle": "测试页",
+    "testDevice": "设备：{{name}}",
+    "testPaper": "纸张：{{paper}}",
+    "testCopies_one": "{{count}} 份",
+    "testCopies_other": "{{count}} 份"
   }
 }

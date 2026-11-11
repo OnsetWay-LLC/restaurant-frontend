@@ -1027,5 +1027,54 @@
       "4": "Très bien",
       "5": "Excellent"
     }
+  },
+  "printer": {
+    "title": "Imprimante et papier",
+    "hint": "Cet appareil est celui relié à l'imprimante. Les tickets, factures et le rapport Z s'impriment avec ces choix.",
+    "connection": "Comment cet appareil accède à l'imprimante",
+    "connections": {
+      "system": "Imprimante système",
+      "systemHint": "La fenêtre d'impression de cet appareil. Fonctionne avec toute imprimante USB, Bluetooth ou réseau installée dessus.",
+      "network": "Imprimante réseau",
+      "networkHint": "Une imprimante du réseau du restaurant, par adresse IP et port.",
+      "bluetooth": "Bluetooth",
+      "bluetoothHint": "Une imprimante Bluetooth associée à cet appareil.",
+      "usb": "USB",
+      "usbHint": "Une imprimante branchée à cet appareil par câble."
+    },
+    "unsupported": "Non pris en charge ici",
+    "unsupportedNotice": "Ce navigateur ne peut pas communiquer seul avec les imprimantes Bluetooth ou USB. L'impression passe par la fenêtre d'impression : associez ou installez l'imprimante sur l'appareil, puis choisissez-la là.",
+    "directNotice": "Pour l'instant, l'impression passe par la fenêtre d'impression. Associez ou installez l'imprimante une fois sur cet appareil et choisissez-la là ; le choix est mémorisé.",
+    "networkNotice": "Les tickets passent toujours par la fenêtre d'impression : choisissez cette imprimante là. L'envoi direct utilisera la file d'impression du serveur quand il gérera les tickets.",
+    "host": "Adresse IP de l'imprimante",
+    "hostHint": "Comme indiqué sur la page de réglages de l'imprimante, par exemple 192.168.1.50.",
+    "hostError": "Utilisez une adresse IP ou un nom d'imprimante sans espaces.",
+    "port": "Port",
+    "portError": "Utilisez un port de 1 à 65535.",
+    "paper": "Papier",
+    "papers": {
+      "80mm": "80 mm",
+      "58mm": "58 mm",
+      "A4": "A4",
+      "A5": "A5"
+    },
+    "paperHints": {
+      "80mm": "Rouleau thermique, zone d'impression de 72 mm.",
+      "58mm": "Rouleau thermique étroit, zone d'impression de 48 mm.",
+      "A4": "Feuille entière pour imprimantes de bureau.",
+      "A5": "Demi-feuille."
+    },
+    "copies": "Copies de chaque impression",
+    "fewer": "Une copie de moins",
+    "more": "Une copie de plus",
+    "autoPrint": "Imprimer le ticket après le paiement",
+    "autoPrintHint": "S'imprime dès que la commande est entièrement payée.",
+    "test": "Imprimer une page de test",
+    "storedHere": "Enregistré sur cet appareil uniquement.",
+    "testTitle": "Page de test",
+    "testDevice": "Appareil : {{name}}",
+    "testPaper": "Papier : {{paper}}",
+    "testCopies_one": "{{count}} copie",
+    "testCopies_other": "{{count}} copies"
   }
 }

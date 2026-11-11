@@ -1027,5 +1027,54 @@
       "4": "Very good",
       "5": "Excellent"
     }
+  },
+  "printer": {
+    "title": "Printer and paper",
+    "hint": "This device is the one wired to the printer. Receipts, invoices and the Z report print with these choices.",
+    "connection": "How this device reaches the printer",
+    "connections": {
+      "system": "System printer",
+      "systemHint": "The print dialog of this device. Works with any USB, Bluetooth or network printer installed on it.",
+      "network": "Network printer",
+      "networkHint": "A printer on the restaurant network, by IP address and port.",
+      "bluetooth": "Bluetooth",
+      "bluetoothHint": "A Bluetooth printer paired with this device.",
+      "usb": "USB",
+      "usbHint": "A printer plugged into this device by cable."
+    },
+    "unsupported": "Not supported here",
+    "unsupportedNotice": "This browser can't talk to Bluetooth or USB printers by itself. Printing uses the print dialog: pair or install the printer on the device, then pick it there.",
+    "directNotice": "Printing goes through the print dialog for now. Pair or install the printer on this device once and pick it there; the choice is remembered.",
+    "networkNotice": "Receipts still print through the print dialog: pick this printer there. Direct sending will use the server's print queue once it supports receipts.",
+    "host": "Printer IP address",
+    "hostHint": "As shown on the printer's settings page, like 192.168.1.50.",
+    "hostError": "Use an IP address or a printer name without spaces.",
+    "port": "Port",
+    "portError": "Use a port from 1 to 65535.",
+    "paper": "Paper",
+    "papers": {
+      "80mm": "80 mm",
+      "58mm": "58 mm",
+      "A4": "A4",
+      "A5": "A5"
+    },
+    "paperHints": {
+      "80mm": "Thermal roll, 72 mm print area.",
+      "58mm": "Narrow thermal roll, 48 mm print area.",
+      "A4": "Full sheet for office printers.",
+      "A5": "Half sheet."
+    },
+    "copies": "Copies of each print",
+    "fewer": "One copy less",
+    "more": "One copy more",
+    "autoPrint": "Print the receipt after payment",
+    "autoPrintHint": "Prints as soon as the order is fully paid.",
+    "test": "Print test page",
+    "storedHere": "Saved on this device only.",
+    "testTitle": "Test page",
+    "testDevice": "Device: {{name}}",
+    "testPaper": "Paper: {{paper}}",
+    "testCopies_one": "{{count}} copy",
+    "testCopies_other": "{{count}} copies"
   }
 }

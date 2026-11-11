@@ -1,0 +1,338 @@
+{
+  "nav": {
+    "back": "返回",
+    "account": "我的账户",
+    "signIn": "登录"
+  },
+  "common": {
+    "loading": "加载中…",
+    "retry": "重试",
+    "cancel": "取消",
+    "close": "关闭",
+    "save": "保存",
+    "edit": "编辑",
+    "delete": "删除"
+  },
+  "store": {
+    "cantOpen": "暂时无法打开店铺",
+    "closedTitle": "这里的在线点餐暂时关闭",
+    "pickBranch": "换一家门店",
+    "change": "更换",
+    "search": "想吃点什么？",
+    "clearSearch": "清除搜索",
+    "allergies": "过敏原",
+    "allergyCount_other": "已隐藏 {{count}} 项",
+    "allergyHint": "点选你过敏的食材，我们会隐藏含有它的菜品。",
+    "allergyClear": "重新显示所有菜品",
+    "allergyNote": "依据餐厅的配方。如果你的过敏比较严重，请在订单备注中告诉我们。",
+    "offers": "今日优惠",
+    "offerUntil": "截止 {{date}}",
+    "toCheckout": "去结算"
+  },
+  "branch": {
+    "title": "在线点餐",
+    "heading": "想让哪家门店为你下厨？",
+    "hint": "使用你的位置查找最近的门店，或从列表中选择一家。",
+    "useLocation": "使用我的位置",
+    "locateError": "暂时无法检查你所在的区域。",
+    "pickBelow": "你可以在下方选择一家门店。",
+    "weDeliver": "好消息，{{name}}可以送到你那里！",
+    "orderFrom": "在{{name}}下单",
+    "fee": "配送费 {{fee}}",
+    "eta_other": "约 {{count}} 分钟",
+    "minOrder": "起送金额 {{amount}}",
+    "noDelivery": "抱歉，我们暂未覆盖你所在的区域。你仍可以到门店自取。",
+    "noDeliveryPickup": "抱歉，我们暂未覆盖你所在的区域，但{{name}}离你很近：现在下单，到店自取。",
+    "pickupFrom": "到{{name}}自取",
+    "none": "目前没有门店接受在线订单，请稍后再来看看。",
+    "last": "你上次选的门店",
+    "meters_other": "距离 {{count}} 米",
+    "km": "距离 {{value}} 公里"
+  },
+  "cart": {
+    "title": "你的订单",
+    "items_other": "{{count}} 件商品",
+    "addMore": "再加点",
+    "empty": "购物篮是空的",
+    "emptyHint": "从菜单里挑点好吃的吧。",
+    "browse": "浏览菜单",
+    "remove": "移除{{name}}",
+    "less": "{{name}}少一份",
+    "more": "{{name}}多一份",
+    "notes": "给后厨的备注",
+    "notesHint": "不要洋葱、多加酱、请按门铃…"
+  },
+  "type": {
+    "title": "想怎么享用？",
+    "delivery": "外送",
+    "pickup": "自取",
+    "dine_in": "堂食",
+    "pickupHint": "到{{branch}}自取，我们会提前备好。",
+    "dineInHint": "我们会在餐厅为你上菜。"
+  },
+  "address": {
+    "title": "配送地址",
+    "new": "添加新地址",
+    "edit": "编辑地址",
+    "change": "更换地址",
+    "saved": "已保存的地址",
+    "default": "默认",
+    "makeDefault": "设为默认",
+    "delete": "删除{{name}}",
+    "deleteSure": "要删除这个地址吗？",
+    "deliverHere": "送到这里",
+    "pinTitle": "你家门在哪儿？",
+    "useLocation": "使用我的位置",
+    "pinByHand": "在地图上标记",
+    "mapLabel": "地图：移动地图，让图钉落在你家门口",
+    "pinHint": "移动地图，直到图钉落在你家门口。",
+    "pinMissing": "请移动地图来放置图钉。",
+    "needPin": "我们需要地图上的位置，骑手才能找到你。",
+    "locate": {
+      "denied": "位置权限已关闭，没关系：请自己在地图上放置图钉。",
+      "unavailable": "没能找到你的位置，请在地图上放置图钉。",
+      "unsupported": "此设备无法共享位置，请在地图上放置图钉。"
+    },
+    "line1": "街道和区域",
+    "line2": "楼层 / 房号",
+    "building": "楼栋",
+    "area": "街区",
+    "city": "城市",
+    "label": "给它起个名字（选填）",
+    "labelHint": "家、公司…",
+    "notes": "给骑手的指引（选填）",
+    "eta_other": "约 {{count}} 分钟后备好",
+    "tryPickup": "改为自取",
+    "guestHint": "经常点餐？保存你的地址："
+  },
+  "when": {
+    "title": "什么时候？",
+    "asap": "尽快",
+    "later": "稍后",
+    "noLater": "这家门店目前只接受立即下单。",
+    "pick": "选择日期和时间",
+    "at": "预约时间：{{time}}"
+  },
+  "coupon": {
+    "title": "优惠券和备注",
+    "placeholder": "优惠券代码",
+    "apply": "使用",
+    "applied": "已使用，尽情享受优惠！",
+    "invalid": "此代码不能用于这笔订单。",
+    "remove": "取消优惠券",
+    "promotions": "已享优惠：{{list}}"
+  },
+  "contact": {
+    "title": "你的信息",
+    "hint": "方便我们就订单与你联系。",
+    "name": "你的姓名",
+    "phone": "手机号码",
+    "orSignIn": "或登录以使用你已保存的信息",
+    "signInNeeded": "这家门店要求先登录再下单，用手机只需一分钟。"
+  },
+  "allergy": {
+    "title": "过敏原信息",
+    "contains": "你的订单含有：",
+    "ack": "我已阅读过敏原信息。"
+  },
+  "pay": {
+    "title": "支付",
+    "cod": "现金",
+    "codDelivery": "货到付款（现金）",
+    "online": "在线支付",
+    "onlineHint": "你将通过我们安全的支付服务商确认付款，我们不会看到你的银行卡信息。",
+    "onlineNot": "这笔订单暂不支持在线支付。",
+    "onlineNotReady": "在线支付暂未开通，请选择现金。",
+    "cancelled": "付款已取消，你可以再试一次。",
+    "declined": "付款未成功，也没有扣款。购物篮还在，请重试或选择现金。",
+    "codNot": "无法使用现金：",
+    "codCap": "订单总额超过了现金支付上限。",
+    "codCapAmount": "现金最多支持 {{max}}。",
+    "codOff": "这家门店的在线订单不接受现金。",
+    "noBranch": "请先选择门店。",
+    "unavailable": "此订单不适用。",
+    "method": {
+      "cod": "现金",
+      "online": "已在线支付"
+    },
+    "status": {
+      "cod_due": "收货时付款",
+      "pending": "待付款",
+      "paid": "已付款",
+      "failed": "付款失败",
+      "refunded": "已退款"
+    }
+  },
+  "total": {
+    "title": "订单摘要",
+    "subtotal": "商品",
+    "discount": "优惠",
+    "delivery": "配送费",
+    "deliveryDiscount": "配送费优惠",
+    "total": "合计",
+    "taxNote": "价格由餐厅制定，含税发票会随订单一起提供。"
+  },
+  "block": {
+    "empty": "购物篮是空的。",
+    "issues": "请先处理上方标红的提示。",
+    "orderType": "请选择外送或自取。",
+    "address": "请添加配送地址。",
+    "signIn": "请登录后下单。",
+    "contact": "请填写姓名和手机号码。",
+    "allergens": "请确认你已阅读过敏原信息。",
+    "payment": "请选择支付方式。"
+  },
+  "checkout": {
+    "title": "结算",
+    "place": "提交订单",
+    "payNow": "支付并下单",
+    "confirmNew": "确认新的合计",
+    "priceChanged": "自你开始点餐后，部分价格有变动。新的合计是 {{total}}，请核对并确认。",
+    "fixIssues": "订单里有些地方需要先看一下，才能提交。",
+    "ackAllergens": "请阅读过敏原信息并勾选确认。",
+    "offline": "网络连接断开了。请再点一次：不会重复扣款，也不会重复下单。"
+  },
+  "issue": {
+    "general": "订单里有些地方需要你看一下。",
+    "DRC_ITEM_UNAVAILABLE": "{{name}}目前已售罄，请移除。",
+    "DRC_ITEM_UNAVAILABLE_any": "其中一件商品目前已售罄，请移除。",
+    "DRC_ITEM_NOT_SOLD": "{{name}}不支持这种下单方式。",
+    "DRC_ITEM_NOT_SOLD_any": "其中一件商品不支持这种下单方式。",
+    "DRC_MODIFIER_COUNT": "请检查{{name}}的选项：移除后重新添加。",
+    "DRC_MODIFIER_COUNT_any": "请检查某件商品的选项：移除后重新添加。",
+    "DRC_MODIFIER_INVALID": "{{name}}的某个选项已不再提供，请移除后重新添加。",
+    "DRC_MODIFIER_INVALID_any": "某个选项已不再提供，请移除该商品后重新添加。",
+    "DRC_MODIFIER_DUPLICATE": "{{name}}的同一个选项选了两次，请移除后重新添加。",
+    "DRC_MODIFIER_DUPLICATE_any": "某件商品的同一个选项选了两次，请移除后重新添加。",
+    "DRC_ADDRESS_OUT_OF_ZONE": "抱歉，这个地址不在我们的配送范围内。",
+    "DRC_BELOW_MIN_ORDER": "再加 {{missing}} 就达到 {{minimum}} 的起送金额了。",
+    "DRC_ORDER_TYPE_DISABLED": "这家门店目前不接受这种订单，请换一种方式。",
+    "DRC_SCHEDULING_DISABLED": "这家门店不接受预约订单，请选择尽快。",
+    "DRC_SCHEDULE_TOO_SOON": "这个时间太近，我们来不及准备，请选晚一点的时间。",
+    "DRC_SCHEDULE_TOO_FAR": "这个时间太远了，请选近一点的日期。",
+    "DRC_ONLINE_DISABLED": "这家门店暂时停止了在线订单。"
+  },
+  "warning": {
+    "general": "请看一下你的订单。"
+  },
+  "problem": {
+    "general": "我们这边出了点问题，请重试。",
+    "offline": "你似乎已断网，请检查网络后重试。",
+    "DRC_ORDER_NOT_FOUND": "找不到这笔订单。如果你在其他设备上以访客身份下单，请从那台设备打开链接。",
+    "DRC_SESSION_EXPIRED": "你的访问已超时，请重试。"
+  },
+  "signIn": {
+    "title": "用手机号登录",
+    "hint": "我们会短信发送一个 6 位验证码，无需密码。",
+    "phone": "手机号码",
+    "badPhone": "请检查手机号码。",
+    "sendCode": "发送验证码",
+    "codeSent": "验证码已发送至",
+    "changePhone": "更换",
+    "code": "6 位验证码",
+    "verify": "登录",
+    "resend": "重新发送验证码",
+    "resendIn_other": "{{count}} 秒后可重新发送",
+    "welcomeNew": "欢迎！你是新朋友，请告诉我们你的姓名。",
+    "name": "你的姓名",
+    "consent": "我同意餐厅保存我的信息，用于处理我的订单。",
+    "create": "创建我的账户"
+  },
+  "account": {
+    "title": "我的账户",
+    "signInTitle": "你的订单、地址和积分，都在这里",
+    "hello": "你好，{{name}}",
+    "signOut": "退出登录",
+    "tab": {
+      "orders": "订单",
+      "addresses": "地址",
+      "favorites": "收藏",
+      "rewards": "积分与钱包",
+      "bookings": "预订",
+      "profile": "个人资料"
+    },
+    "noOrders": "还没有订单，第一单等着你！",
+    "startOrder": "开始点餐",
+    "reorder": "再来一单",
+    "more": "显示更多",
+    "noAddresses": "还没有保存的地址。",
+    "noFavorites": "在购物篮里点一下菜品上的爱心，就会收藏在这里。",
+    "noBookings": "还没有订桌记录。",
+    "bookTable": "预订座位",
+    "party_other": "{{count}} 位"
+  },
+  "booking": {
+    "booked": "已预订",
+    "seated": "已入座",
+    "completed": "已完成",
+    "cancelled": "已取消",
+    "no_show": "未到店",
+    "unknown": "预订"
+  },
+  "fav": {
+    "add": "收藏{{name}}",
+    "remove": "取消收藏{{name}}"
+  },
+  "rewards": {
+    "points": "你的积分",
+    "tier": "等级：{{tier}}",
+    "expiring_other": "{{count}} 积分即将到期",
+    "wallet": "钱包余额"
+  },
+  "reorder": {
+    "title": "已回到购物篮",
+    "added_other": "已按今日价格加入 {{count}} 件商品。",
+    "skipped_other": "有 {{count}} 件商品今天不供应，已为你略过。",
+    "priceChanged": "部分价格有变动：",
+    "priceRow": "{{name}}：{{from}} → {{to}}",
+    "goToCart": "查看我的购物篮"
+  },
+  "profile": {
+    "name": "姓名",
+    "phone": "手机号码",
+    "email": "邮箱（选填）",
+    "dob": "生日（选填）",
+    "gender": "性别（选填）",
+    "genderNone": "不愿透露",
+    "male": "男",
+    "female": "女",
+    "saved": "已保存，谢谢！"
+  },
+  "order": {
+    "title": "你的订单",
+    "number": "订单 {{number}}",
+    "thanks": "谢谢！我们已收到你的订单。",
+    "thanksHint": "备餐过程中，这个页面会自动更新。",
+    "status": "订单状态",
+    "items": "你点的菜",
+    "deliverTo": "配送至：{{address}}",
+    "shareLink": "分享跟踪链接",
+    "linkCopied": "链接已复制",
+    "cancel": "取消订单",
+    "cancelSure": "要取消这笔订单吗？后厨还没开始制作。",
+    "cancelRefund": "要取消这笔订单吗？你的在线付款将会退还。",
+    "cancelYes": "是的，取消",
+    "cancelNo": "保留订单",
+    "invoice": "发票",
+    "invoiceNo": "发票 {{number}}",
+    "invoiceReady": "你的发票已开具。",
+    "invoiceOpen": "打开发票",
+    "myOrders": "我的订单",
+    "orderAgain": "再点点别的"
+  },
+  "status": {
+    "awaiting_payment": "等待付款确认",
+    "received": "已收到订单",
+    "accepted": "餐厅已接单",
+    "preparing": "制作中",
+    "ready": "已备好",
+    "completed": "祝你用餐愉快！",
+    "cancelled": "此订单已取消。",
+    "rejected": "抱歉，餐厅无法接下这笔订单。如果你已在线付款，款项会退还。",
+    "payment_failed": "付款未成功，所以订单没有提交。"
+  },
+  "track": {
+    "cantFind": "找不到这笔订单",
+    "live": "此页面会自动更新。"
+  }
+}

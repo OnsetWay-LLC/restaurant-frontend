@@ -83,7 +83,8 @@
   },
   "print": {
     "scan": "Scan to order or call the waiter",
-    "scanMenu": "Scan to see our menu"
+    "scanMenu": "Scan to see our menu",
+    "scanOrder": "Scan to order online"
   },
   "public": {
     "title": "Public QR and kiosk",
@@ -100,7 +101,14 @@
     "source": "Where will it hang?",
     "sourceHint": "Each place gets its own QR, so you can see where guests scan from.",
     "bookingTitle": "Table booking link",
-    "bookingHint": "Guests pick a day, a time and how many, and book. Put it on your website or social media."
+    "bookingHint": "Guests pick a day, a time and how many, and book. Put it on your website or social media.",
+    "qrTitle": "Public QR",
+    "orderTitle": "Online ordering QR",
+    "orderHint": "For the door, the window, flyers or social media. Guests browse your menu in your design and order for delivery, pickup or dine-in.",
+    "target": "What does it open?",
+    "targetHint": "Ordering is best for most places; choose menu only where you don't want orders.",
+    "targetOrder": "Online ordering",
+    "targetMenu": "Menu only (read)"
   },
   "settings": {
     "pageTitle": "QR ordering settings",
@@ -150,7 +158,7 @@
     "pairQr": "Kiosk setup link",
     "pairStep1": "On the kiosk, scan this QR or open the link.",
     "pairStep2": "The kiosk keeps it and opens the start screen.",
-    "pairStep3": "Lost it? Remove the kiosk from POS devices and add it again.",
+    "pairStep3": "Lost it? Press “Kiosk link” next to the kiosk to make a new one.",
     "pairMissing": "The kiosk was added, but its setup link didn't come back. Make a new code for it from POS devices.",
     "lastSeen": "Last seen {{at}}",
     "neverSeen": "Not used yet",
@@ -192,7 +200,21 @@
       "payments": "Pick at least one way to pay.",
       "idle": "Enter whole seconds from 30 to 600.",
       "connector": "Enter the connection."
-    }
+    },
+    "welcomeTitle": "Start screen",
+    "welcomeHint": "What guests see before they start. Left empty: the menu's tagline, else \"Order here\".",
+    "welcome": "Welcome message",
+    "startLabel": "Start button text",
+    "textsNotConnected": "Not connected yet",
+    "textsPendingTitle": "The start screen texts aren't connected yet",
+    "textsPendingHint": "The server needs to add these fields. Your other kiosk settings were saved.",
+    "link": "Kiosk link",
+    "linkTitle": "Kiosk link — {{name}}",
+    "linkHint": "Open this link on the kiosk screen once; it stays signed in after that.",
+    "linkMake": "Create the link",
+    "linkWhy": "A new link is created each time",
+    "linkWhyHint": "For security the link is kept secret and can't be shown again. A new link replaces the old one: open the new link on the kiosk screen.",
+    "pairAgainHint": "Open this link on the kiosk screen now. You can create a new link any time from the kiosk list."
   },
   "visits": {
     "title": "Menu QR scans",
@@ -493,5 +515,9 @@
       "days": "Enter whole days from 0 to 60.",
       "amount": "Enter an amount above 0, up to 3 decimals."
     }
+  },
+  "branding": {
+    "hint": "The look (template, logo, colours, fonts) comes from the menu branding.",
+    "edit": "Edit menu branding"
   }
 }

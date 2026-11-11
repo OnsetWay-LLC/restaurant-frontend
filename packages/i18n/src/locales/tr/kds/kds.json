@@ -338,6 +338,50 @@
         "range": "İzin verilen aralıkta bir tam sayı girin.",
         "order": "Kırmızı, sarıdan büyük olmalı."
       }
+    },
+    "devicePrinter": {
+      "title": "Yazıcı ve kâğıt",
+      "hint": "Bu ekran kendi başına yazdırdığında kullanılır. Yukarıdaki istasyon yazıcıları mutfak fişlerini sunucunun kuyruğuyla yazdırır.",
+      "connection": "Bu cihazın yazıcıya bağlanma şekli",
+      "connections": {
+        "system": "Sistem yazıcısı",
+        "systemHint": "Bu cihazın yazdırma penceresi. Cihaza kurulu her USB, Bluetooth veya ağ yazıcısıyla çalışır.",
+        "network": "Ağ yazıcısı",
+        "networkHint": "Restoran ağındaki bir yazıcı, IP adresi ve port ile.",
+        "bluetooth": "Bluetooth",
+        "bluetoothHint": "Bu cihazla eşleştirilmiş bir Bluetooth yazıcı.",
+        "usb": "USB",
+        "usbHint": "Bu cihaza kabloyla takılı bir yazıcı."
+      },
+      "unsupported": "Burada desteklenmiyor",
+      "unsupportedNotice": "Bu tarayıcı Bluetooth veya USB yazıcılarla kendi başına iletişim kuramaz. Yazdırma, yazdırma penceresiyle yapılır: yazıcıyı cihaza eşleştirin veya kurun, sonra orada seçin.",
+      "directNotice": "Şimdilik yazdırma, yazdırma penceresiyle yapılıyor. Yazıcıyı bu cihaza bir kez eşleştirin veya kurun ve orada seçin; seçim hatırlanır.",
+      "networkNotice": "Bu ekrandan yazdırılan sayfalar yine yazdırma penceresinden geçer: yazıcıyı orada seçin.",
+      "host": "Yazıcı IP adresi",
+      "hostHint": "Yazıcının ayarlar sayfasında gösterildiği gibi, örneğin 192.168.1.50.",
+      "hostError": "Boşluksuz bir IP adresi veya yazıcı adı kullanın.",
+      "port": "Port",
+      "portError": "1 ile 65535 arasında bir port kullanın.",
+      "paper": "Kâğıt",
+      "papers": {
+        "80mm": "80 mm",
+        "58mm": "58 mm",
+        "A4": "A4",
+        "A5": "A5"
+      },
+      "paperHints": {
+        "80mm": "Termal rulo, 72 mm baskı alanı.",
+        "58mm": "Dar termal rulo, 48 mm baskı alanı.",
+        "A4": "Ofis yazıcıları için tam sayfa.",
+        "A5": "Yarım sayfa."
+      },
+      "copies": "Her yazdırmanın kopya sayısı",
+      "fewer": "Bir kopya az",
+      "more": "Bir kopya fazla",
+      "test": "Test sayfası yazdır",
+      "storedHere": "Yalnızca bu cihazda kayıtlı.",
+      "testTitle": "Test sayfası",
+      "testPaper": "Kâğıt: {{paper}}"
     }
   }
 }

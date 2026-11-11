@@ -83,7 +83,8 @@
   },
   "print": {
     "scan": "Escanea para pedir o llamar al camarero",
-    "scanMenu": "Escanea para ver nuestro menú"
+    "scanMenu": "Escanea para ver nuestro menú",
+    "scanOrder": "Escanea para pedir en línea"
   },
   "public": {
     "title": "QR público y kiosco",
@@ -100,7 +101,14 @@
     "source": "¿Dónde se colocará?",
     "sourceHint": "Cada lugar tiene su propio QR, así verás desde dónde escanean los clientes.",
     "bookingTitle": "Enlace de reserva de mesa",
-    "bookingHint": "Los clientes eligen un día, una hora y cuántas personas, y reservan. Ponlo en tu web o en tus redes sociales."
+    "bookingHint": "Los clientes eligen un día, una hora y cuántas personas, y reservan. Ponlo en tu web o en tus redes sociales.",
+    "qrTitle": "QR público",
+    "orderTitle": "QR de pedidos en línea",
+    "orderHint": "Para la puerta, el escaparate, folletos o redes sociales. Los clientes ven tu menú con tu diseño y piden a domicilio, para recoger o para comer en el local.",
+    "target": "¿Qué abre?",
+    "targetHint": "Para la mayoría de los locales lo mejor es el pedido; elige solo el menú si no quieres recibir pedidos.",
+    "targetOrder": "Pedidos en línea",
+    "targetMenu": "Solo menú (lectura)"
   },
   "settings": {
     "pageTitle": "Ajustes de pedidos por QR",
@@ -150,7 +158,7 @@
     "pairQr": "Enlace de configuración del quiosco",
     "pairStep1": "En el quiosco, escanea este QR o abre el enlace.",
     "pairStep2": "El quiosco lo guarda y abre la pantalla de inicio.",
-    "pairStep3": "¿Lo perdiste? Quita el quiosco de los dispositivos POS y vuelve a añadirlo.",
+    "pairStep3": "¿Lo perdiste? Pulsa «Enlace del quiosco» junto al quiosco para crear uno nuevo.",
     "pairMissing": "El quiosco se añadió, pero no llegó su enlace de configuración. Crea un código nuevo desde los dispositivos POS.",
     "lastSeen": "Visto por última vez {{at}}",
     "neverSeen": "Aún sin usar",
@@ -192,7 +200,21 @@
       "payments": "Elige al menos una forma de pago.",
       "idle": "Escribe segundos enteros de 30 a 600.",
       "connector": "Escribe la conexión."
-    }
+    },
+    "welcomeTitle": "Pantalla de inicio",
+    "welcomeHint": "Lo que ven los clientes antes de empezar. Si está vacío: el lema del menú; si no, «Pide aquí».",
+    "welcome": "Mensaje de bienvenida",
+    "startLabel": "Texto del botón de inicio",
+    "textsNotConnected": "Aún no conectado",
+    "textsPendingTitle": "Los textos de la pantalla de inicio aún no están conectados",
+    "textsPendingHint": "El servidor debe añadir estos campos. Los demás ajustes del quiosco se guardaron.",
+    "link": "Enlace del quiosco",
+    "linkTitle": "Enlace del quiosco — {{name}}",
+    "linkHint": "Abre este enlace una vez en la pantalla del quiosco; después queda conectado.",
+    "linkMake": "Crear el enlace",
+    "linkWhy": "Cada vez se crea un enlace nuevo",
+    "linkWhyHint": "Por seguridad el enlace es secreto y no se puede volver a mostrar. Un enlace nuevo sustituye al anterior: ábrelo en la pantalla del quiosco.",
+    "pairAgainHint": "Abre ahora este enlace en la pantalla del quiosco. Puedes crear un enlace nuevo cuando quieras desde la lista de quioscos."
   },
   "visits": {
     "title": "Escaneos del QR del menú",
@@ -493,5 +515,9 @@
       "days": "Escribe días enteros de 0 a 60.",
       "amount": "Escribe un importe mayor que 0, con hasta 3 decimales."
     }
+  },
+  "branding": {
+    "hint": "El aspecto (plantilla, logotipo, colores, fuentes) viene de la identidad del menú.",
+    "edit": "Editar la identidad del menú"
   }
 }

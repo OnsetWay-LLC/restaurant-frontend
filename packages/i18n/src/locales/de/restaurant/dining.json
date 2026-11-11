@@ -83,7 +83,8 @@
   },
   "print": {
     "scan": "Scannen, um zu bestellen oder den Kellner zu rufen",
-    "scanMenu": "Scannen, um unsere Speisekarte zu sehen"
+    "scanMenu": "Scannen, um unsere Speisekarte zu sehen",
+    "scanOrder": "Scannen und online bestellen"
   },
   "public": {
     "title": "Öffentlicher QR und Kiosk",
@@ -100,7 +101,14 @@
     "source": "Wo wird er hängen?",
     "sourceHint": "Jeder Ort bekommt einen eigenen QR-Code, so sehen Sie, wo Gäste scannen.",
     "bookingTitle": "Link zur Tischreservierung",
-    "bookingHint": "Gäste wählen Tag, Uhrzeit und Personenzahl und reservieren. Setzen Sie ihn auf Ihre Website oder in die sozialen Medien."
+    "bookingHint": "Gäste wählen Tag, Uhrzeit und Personenzahl und reservieren. Setzen Sie ihn auf Ihre Website oder in die sozialen Medien.",
+    "qrTitle": "Öffentlicher QR-Code",
+    "orderTitle": "QR-Code für Online-Bestellung",
+    "orderHint": "Für Tür, Fenster, Flyer oder Social Media. Gäste stöbern in deiner Speisekarte in deinem Design und bestellen für Lieferung, Abholung oder vor Ort.",
+    "target": "Was öffnet er?",
+    "targetHint": "Für die meisten Betriebe ist die Bestellung am besten; wähle nur die Speisekarte, wenn du keine Bestellungen möchtest.",
+    "targetOrder": "Online-Bestellung",
+    "targetMenu": "Nur Speisekarte (ansehen)"
   },
   "settings": {
     "pageTitle": "Einstellungen für QR-Bestellung",
@@ -150,7 +158,7 @@
     "pairQr": "Einrichtungslink des Kiosks",
     "pairStep1": "Scannen Sie am Kiosk diesen QR-Code oder öffnen Sie den Link.",
     "pairStep2": "Der Kiosk merkt ihn sich und öffnet den Startbildschirm.",
-    "pairStep3": "Verloren? Entfernen Sie den Kiosk aus den POS-Geräten und fügen Sie ihn erneut hinzu.",
+    "pairStep3": "Verloren? Tippen Sie neben dem Kiosk auf „Kiosk-Link“, um einen neuen zu erstellen.",
     "pairMissing": "Der Kiosk wurde hinzugefügt, aber sein Einrichtungslink ist nicht zurückgekommen. Erstellen Sie unter POS-Geräte einen neuen Code dafür.",
     "lastSeen": "Zuletzt gesehen {{at}}",
     "neverSeen": "Noch nicht benutzt",
@@ -192,7 +200,21 @@
       "payments": "Wählen Sie mindestens eine Zahlungsart.",
       "idle": "Geben Sie ganze Sekunden von 30 bis 600 ein.",
       "connector": "Geben Sie die Verbindung ein."
-    }
+    },
+    "welcomeTitle": "Startbildschirm",
+    "welcomeHint": "Das sehen Gäste vor dem Start. Leer: der Slogan der Speisekarte, sonst „Hier bestellen“.",
+    "welcome": "Willkommensnachricht",
+    "startLabel": "Text der Start-Schaltfläche",
+    "textsNotConnected": "Noch nicht verbunden",
+    "textsPendingTitle": "Die Texte des Startbildschirms sind noch nicht verbunden",
+    "textsPendingHint": "Der Server muss diese Felder noch ergänzen. Die übrigen Kiosk-Einstellungen wurden gespeichert.",
+    "link": "Kiosk-Link",
+    "linkTitle": "Kiosk-Link — {{name}}",
+    "linkHint": "Öffnen Sie diesen Link einmal am Kiosk-Bildschirm; danach bleibt er angemeldet.",
+    "linkMake": "Link erstellen",
+    "linkWhy": "Jedes Mal wird ein neuer Link erstellt",
+    "linkWhyHint": "Aus Sicherheitsgründen bleibt der Link geheim und kann nicht erneut angezeigt werden. Ein neuer Link ersetzt den alten: Öffnen Sie den neuen Link am Kiosk.",
+    "pairAgainHint": "Öffnen Sie diesen Link jetzt am Kiosk-Bildschirm. Einen neuen Link können Sie jederzeit in der Kiosk-Liste erstellen."
   },
   "visits": {
     "title": "QR-Scans der Speisekarte",
@@ -493,5 +515,9 @@
       "days": "Geben Sie ganze Tage von 0 bis 60 ein.",
       "amount": "Geben Sie einen Betrag über 0 mit höchstens 3 Dezimalstellen ein."
     }
+  },
+  "branding": {
+    "hint": "Das Aussehen (Vorlage, Logo, Farben, Schriften) kommt aus dem Menü-Branding.",
+    "edit": "Menü-Branding bearbeiten"
   }
 }

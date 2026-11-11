@@ -1027,5 +1027,54 @@
       "4": "Muito bom",
       "5": "Excelente"
     }
+  },
+  "printer": {
+    "title": "Impressora e papel",
+    "hint": "Este dispositivo é o ligado à impressora. Talões, faturas e o relatório Z são impressos com estas opções.",
+    "connection": "Como este dispositivo chega à impressora",
+    "connections": {
+      "system": "Impressora do sistema",
+      "systemHint": "A janela de impressão deste dispositivo. Funciona com qualquer impressora USB, Bluetooth ou de rede instalada nele.",
+      "network": "Impressora de rede",
+      "networkHint": "Uma impressora na rede do restaurante, por endereço IP e porta.",
+      "bluetooth": "Bluetooth",
+      "bluetoothHint": "Uma impressora Bluetooth emparelhada com este dispositivo.",
+      "usb": "USB",
+      "usbHint": "Uma impressora ligada a este dispositivo por cabo."
+    },
+    "unsupported": "Não suportado aqui",
+    "unsupportedNotice": "Este navegador não consegue comunicar sozinho com impressoras Bluetooth ou USB. A impressão usa a janela de impressão: emparelhe ou instale a impressora no dispositivo e escolha-a lá.",
+    "directNotice": "Por enquanto, a impressão passa pela janela de impressão. Emparelhe ou instale a impressora neste dispositivo uma vez e escolha-a lá; a escolha fica guardada.",
+    "networkNotice": "Os talões continuam a ser impressos pela janela de impressão: escolha esta impressora lá. O envio direto usará a fila de impressão do servidor quando ele suportar talões.",
+    "host": "Endereço IP da impressora",
+    "hostHint": "Como aparece na página de definições da impressora, por exemplo 192.168.1.50.",
+    "hostError": "Use um endereço IP ou um nome de impressora sem espaços.",
+    "port": "Porta",
+    "portError": "Use uma porta de 1 a 65535.",
+    "paper": "Papel",
+    "papers": {
+      "80mm": "80 mm",
+      "58mm": "58 mm",
+      "A4": "A4",
+      "A5": "A5"
+    },
+    "paperHints": {
+      "80mm": "Rolo térmico, área de impressão de 72 mm.",
+      "58mm": "Rolo térmico estreito, área de impressão de 48 mm.",
+      "A4": "Folha inteira para impressoras de escritório.",
+      "A5": "Meia folha."
+    },
+    "copies": "Cópias de cada impressão",
+    "fewer": "Menos uma cópia",
+    "more": "Mais uma cópia",
+    "autoPrint": "Imprimir o talão após o pagamento",
+    "autoPrintHint": "Imprime assim que o pedido estiver totalmente pago.",
+    "test": "Imprimir página de teste",
+    "storedHere": "Guardado apenas neste dispositivo.",
+    "testTitle": "Página de teste",
+    "testDevice": "Dispositivo: {{name}}",
+    "testPaper": "Papel: {{paper}}",
+    "testCopies_one": "{{count}} cópia",
+    "testCopies_other": "{{count}} cópias"
   }
 }

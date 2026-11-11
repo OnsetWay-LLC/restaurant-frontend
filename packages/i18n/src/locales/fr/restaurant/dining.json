@@ -83,7 +83,8 @@
   },
   "print": {
     "scan": "Scannez pour commander ou appeler le serveur",
-    "scanMenu": "Scannez pour voir notre menu"
+    "scanMenu": "Scannez pour voir notre menu",
+    "scanOrder": "Scannez pour commander en ligne"
   },
   "public": {
     "title": "QR public et borne",
@@ -100,7 +101,14 @@
     "source": "Où sera-t-il affiché ?",
     "sourceHint": "Chaque endroit a son propre QR code, pour voir d'où les clients scannent.",
     "bookingTitle": "Lien de réservation de table",
-    "bookingHint": "Les clients choisissent un jour, une heure et le nombre de personnes, puis réservent. Mettez-le sur votre site ou vos réseaux sociaux."
+    "bookingHint": "Les clients choisissent un jour, une heure et le nombre de personnes, puis réservent. Mettez-le sur votre site ou vos réseaux sociaux.",
+    "qrTitle": "QR code public",
+    "orderTitle": "QR code de commande en ligne",
+    "orderHint": "Pour la porte, la vitrine, les flyers ou les réseaux sociaux. Les clients parcourent votre menu à votre image et commandent en livraison, à emporter ou sur place.",
+    "target": "Que doit-il ouvrir ?",
+    "targetHint": "La commande convient le mieux à la plupart des établissements ; choisissez le menu seul si vous ne voulez pas de commandes.",
+    "targetOrder": "Commande en ligne",
+    "targetMenu": "Menu seul (consultation)"
   },
   "settings": {
     "pageTitle": "Réglages de la commande par QR",
@@ -150,7 +158,7 @@
     "pairQr": "Lien de configuration de la borne",
     "pairStep1": "Sur la borne, scannez ce QR code ou ouvrez le lien.",
     "pairStep2": "La borne le conserve et ouvre l'écran d'accueil.",
-    "pairStep3": "Perdu ? Retirez la borne des appareils POS et ajoutez-la à nouveau.",
+    "pairStep3": "Perdu ? Appuyez sur « Lien de la borne » à côté de la borne pour en créer un nouveau.",
     "pairMissing": "La borne a été ajoutée, mais son lien de configuration n'est pas revenu. Créez-lui un nouveau code depuis les appareils POS.",
     "lastSeen": "Vue pour la dernière fois {{at}}",
     "neverSeen": "Pas encore utilisée",
@@ -192,7 +200,21 @@
       "payments": "Choisissez au moins un mode de paiement.",
       "idle": "Saisissez un nombre entier de secondes de 30 à 600.",
       "connector": "Saisissez la connexion."
-    }
+    },
+    "welcomeTitle": "Écran d'accueil",
+    "welcomeHint": "Ce que voient les clients avant de commencer. Si vide : le slogan du menu, sinon « Commandez ici ».",
+    "welcome": "Message de bienvenue",
+    "startLabel": "Texte du bouton de démarrage",
+    "textsNotConnected": "Pas encore connecté",
+    "textsPendingTitle": "Les textes de l'écran d'accueil ne sont pas encore connectés",
+    "textsPendingHint": "Le serveur doit ajouter ces champs. Vos autres réglages de borne ont été enregistrés.",
+    "link": "Lien de la borne",
+    "linkTitle": "Lien de la borne — {{name}}",
+    "linkHint": "Ouvrez ce lien une fois sur l’écran de la borne ; elle reste ensuite connectée.",
+    "linkMake": "Créer le lien",
+    "linkWhy": "Un nouveau lien est créé à chaque fois",
+    "linkWhyHint": "Par sécurité, le lien reste secret et ne peut pas être réaffiché. Un nouveau lien remplace l’ancien : ouvrez-le sur l’écran de la borne.",
+    "pairAgainHint": "Ouvrez ce lien maintenant sur l’écran de la borne. Vous pouvez créer un nouveau lien à tout moment depuis la liste des bornes."
   },
   "visits": {
     "title": "Scans du QR code du menu",
@@ -493,5 +515,9 @@
       "days": "Saisissez un nombre entier de jours de 0 à 60.",
       "amount": "Saisissez un montant supérieur à 0, avec 3 décimales au maximum."
     }
+  },
+  "branding": {
+    "hint": "L’apparence (modèle, logo, couleurs, polices) vient de l’identité du menu.",
+    "edit": "Modifier l’identité du menu"
   }
 }

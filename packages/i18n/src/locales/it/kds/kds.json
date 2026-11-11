@@ -338,6 +338,50 @@
         "range": "Inserisci un numero intero nell'intervallo consentito.",
         "order": "Il rosso deve essere maggiore dell'arancione."
       }
+    },
+    "devicePrinter": {
+      "title": "Stampante e carta",
+      "hint": "Usato quando questo schermo stampa da solo. Le stampanti di postazione sopra stampano le comande di cucina tramite la coda del server.",
+      "connection": "Come questo dispositivo raggiunge la stampante",
+      "connections": {
+        "system": "Stampante di sistema",
+        "systemHint": "La finestra di stampa di questo dispositivo. Funziona con qualsiasi stampante USB, Bluetooth o di rete installata.",
+        "network": "Stampante di rete",
+        "networkHint": "Una stampante nella rete del ristorante, tramite indirizzo IP e porta.",
+        "bluetooth": "Bluetooth",
+        "bluetoothHint": "Una stampante Bluetooth associata a questo dispositivo.",
+        "usb": "USB",
+        "usbHint": "Una stampante collegata a questo dispositivo con un cavo."
+      },
+      "unsupported": "Non supportato qui",
+      "unsupportedNotice": "Questo browser non può comunicare da solo con stampanti Bluetooth o USB. Si stampa con la finestra di stampa: associa o installa la stampante sul dispositivo, poi scegline una lì.",
+      "directNotice": "Per ora si stampa con la finestra di stampa. Associa o installa la stampante su questo dispositivo una volta e sceglila lì; la scelta viene ricordata.",
+      "networkNotice": "Le pagine stampate da questo schermo passano ancora dalla finestra di stampa: scegli lì questa stampante.",
+      "host": "Indirizzo IP della stampante",
+      "hostHint": "Come mostrato nella pagina delle impostazioni della stampante, ad esempio 192.168.1.50.",
+      "hostError": "Usa un indirizzo IP o un nome di stampante senza spazi.",
+      "port": "Porta",
+      "portError": "Usa una porta da 1 a 65535.",
+      "paper": "Carta",
+      "papers": {
+        "80mm": "80 mm",
+        "58mm": "58 mm",
+        "A4": "A4",
+        "A5": "A5"
+      },
+      "paperHints": {
+        "80mm": "Rotolo termico, area di stampa di 72 mm.",
+        "58mm": "Rotolo termico stretto, area di stampa di 48 mm.",
+        "A4": "Foglio intero per stampanti da ufficio.",
+        "A5": "Mezzo foglio."
+      },
+      "copies": "Copie di ogni stampa",
+      "fewer": "Una copia in meno",
+      "more": "Una copia in più",
+      "test": "Stampa pagina di prova",
+      "storedHere": "Salvato solo su questo dispositivo.",
+      "testTitle": "Pagina di prova",
+      "testPaper": "Carta: {{paper}}"
     }
   }
 }
