@@ -20,13 +20,16 @@ import {
 } from "./ein-documents";
 
 import {
+  endpointPlaceholder,
   fieldErrors,
   formValues,
   isEmptyBody,
+  isEndpointField,
   legalDate,
   missingRequired,
   otpProblem,
   outcomeTone,
+  pickEndpoints,
   saStepFromNext,
   settingsBody,
   type EinSettings,
@@ -243,5 +246,28 @@ describe("Saudi onboarding", () => {
     expect(outcomeTone("failed")).toBe("error");
     expect(outcomeTone("WARNING")).toBe("warning");
     expect(outcomeTone(null)).toBe("error");
+  });
+});
+
+describe("API address (X4 addendum)", () => {
+  const endpoints = { production: "https://api.example/prod", sandbox: "https://api.example/sandbox", effective: "https://custom.example", overridden: true };
+
+  it("is shown under base_url only", () => {
+    expect(isEndpointField({ key: "base_url", location: "config" })).toBe(true);
+    expect(isEndpointField({ key: "api_url", location: "config" })).toBe(false);
+    expect(isEndpointField({ key: "base_url", location: "credentials" })).toBe(false);
+  });
+
+  it("uses the picked environment's address as the placeholder", () => {
+    expect(endpointPlaceholder(endpoints, "sandbox", "x")).toBe("https://api.example/sandbox");
+    expect(endpointPlaceholder(endpoints, "production", "x")).toBe("https://api.example/prod");
+    expect(endpointPlaceholder({ production: " " }, "production", "https://default")).toBe("https://default");
+    expect(endpointPlaceholder(null, "sandbox", undefined)).toBeUndefined();
+  });
+
+  it("prefers the settings reply's endpoints", () => {
+    expect(pickEndpoints({ endpoints }, { endpoints: null })).toBe(endpoints);
+    expect(pickEndpoints(undefined, { endpoints })).toBe(endpoints);
+    expect(pickEndpoints(null, null)).toBeNull();
   });
 });

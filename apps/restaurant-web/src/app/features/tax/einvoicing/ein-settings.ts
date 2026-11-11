@@ -37,6 +37,20 @@ export type EinCountryStatus = "implemented" | "interface_ready";
 
 export type IntegrationModel = "direct_api" | "accredited_intermediary" | "certified_hardware_or_software" | "no_open_api";
 
+/*
+ * X4 addendum: the authority's API address. The
+ * list sends production + sandbox; one country
+ * also sends the address in use (`effective`)
+ * and whether a custom one is saved
+ * (`overridden`).
+ */
+export interface EinEndpoints {
+  production?: string | null;
+  sandbox?: string | null;
+  effective?: string | null;
+  overridden?: boolean | null;
+}
+
 export interface EinCountry {
   country_code: string;
   display_name: string;
@@ -55,6 +69,7 @@ export interface EinCountry {
   configured?: boolean;
   credential_fields?: FieldSpec[];
   config_fields?: FieldSpec[];
+  endpoints?: EinEndpoints | null;
 }
 
 export interface CredentialState {
@@ -296,6 +311,37 @@ export function fieldErrors(errors: unknown, specs: FieldSpec[]): Record<string,
 export const fieldId = (spec: Pick<FieldSpec, "location" | "key">) => `${spec.location}.${spec.key}`;
 
 export const isMock = (settings: Pick<EinSettings, "config"> | null | undefined) => settings?.config?.mock === true;
+
+// ---------- API address (X4 addendum) ----------
+/*
+ * The settings field that overrides the API
+ * address: the server shows the address in use
+ * under it.
+ */
+export const ENDPOINT_FIELD = "base_url";
+
+export const isEndpointField = (spec: Pick<FieldSpec, "key" | "location">) => spec.location === "config" && spec.key === ENDPOINT_FIELD;
+
+/*
+ * The official address of the picked
+ * environment, as the field's placeholder;
+ * else the field's default.
+ */
+export function endpointPlaceholder(endpoints: EinEndpoints | null | undefined, environment: FormValues["environment"], fallback: unknown): string | undefined {
+  const url = endpoints?.[environment]?.trim();
+
+  if (url) return url;
+
+  return typeof fallback === "string" || typeof fallback === "number" ? String(fallback) : undefined;
+}
+
+/*
+ * The one-country reply carries the endpoints;
+ * the settings reply may too (it wins).
+ */
+export function pickEndpoints(settings: Pick<EinCountry, "endpoints"> | null | undefined, country: Pick<EinCountry, "endpoints"> | null | undefined): EinEndpoints | null {
+  return settings?.endpoints ?? country?.endpoints ?? null;
+}
 
 // ---------- Saudi onboarding (§3.6) ----------
 export const SA_STEPS = ["generate-csr", "compliance-csid", "run-compliance-checks", "production-csid", "enable"] as const;

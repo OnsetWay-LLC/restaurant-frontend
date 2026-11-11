@@ -59,10 +59,12 @@ import {
 
 import {
   TAG_TONE,
+  endpointPlaceholder,
   fieldErrors,
   fieldId,
   formValues,
   isEmptyBody,
+  isEndpointField,
   isMock,
   legalDate,
   missingRequired,
@@ -73,7 +75,9 @@ import {
   serverText,
   optionLabel,
   optionValue,
+  pickEndpoints,
   settingsBody,
+  type EinEndpoints,
   type EinSettings,
   type FieldSpec,
   type FormValues,
@@ -81,6 +85,7 @@ import {
 } from "./ein-settings";
 
 import {
+  useEinCountry,
   useEinSettings,
   useSaveEinSettings,
   useTestConnection,
@@ -129,6 +134,7 @@ function SettingField({
   spec,
   values,
   settings,
+  endpoints,
   disabled,
   error,
   onChange,
@@ -136,6 +142,7 @@ function SettingField({
   spec: FieldSpec;
   values: FormValues;
   settings: EinSettings;
+  endpoints: EinEndpoints | null;
   disabled: boolean;
   error?: string;
   onChange: (next: FormValues) => void;
@@ -222,14 +229,26 @@ function SettingField({
     );
   }
 
+  const endpoint = isEndpointField(spec) ? endpoints : null;
+  const effective = endpoint?.effective?.trim();
+
   return (
     <FormField id={id} label={label} required={Boolean(spec.required)} error={error} description={help ?? undefined}>
-      <Input id={id} dir="ltr" disabled={disabled} inputMode={spec.type === "number" ? "decimal" : undefined} placeholder={typeof spec.default === "string" || typeof spec.default === "number" ? String(spec.default) : undefined} value={String(value ?? "")} onChange={(event) => set(event.target.value)} />
+      <div className="space-y-1">
+        <Input id={id} dir="ltr" disabled={disabled} inputMode={spec.type === "number" ? "decimal" : undefined} placeholder={endpoint ? endpointPlaceholder(endpoint, values.environment, spec.default) : typeof spec.default === "string" || typeof spec.default === "number" ? String(spec.default) : undefined} value={String(value ?? "")} onChange={(event) => set(event.target.value)} />
+        {effective && (
+          <p className="flex flex-wrap items-center gap-2 type-caption text-fg-secondary">
+            <span>{t("einSettings.endpoint.inUse")}</span>
+            <bdi dir="ltr" className="min-w-0 break-all text-fg">{effective}</bdi>
+            <StatusBadge status={endpoint?.overridden ? "warning" : "info"}>{t(endpoint?.overridden ? "einSettings.endpoint.custom" : "einSettings.endpoint.official")}</StatusBadge>
+          </p>
+        )}
+      </div>
     </FormField>
   );
 }
 
-function SettingsForm({ settings, canConfigure }: { settings: EinSettings; canConfigure: boolean }) {
+function SettingsForm({ settings, endpoints, canConfigure }: { settings: EinSettings; endpoints: EinEndpoints | null; canConfigure: boolean }) {
   const { t } = useTranslation("restaurant/tax");
   const save = useSaveEinSettings(settings.country_code);
   const showError = useErrorToast();
@@ -312,7 +331,7 @@ function SettingsForm({ settings, canConfigure }: { settings: EinSettings; canCo
             <p className="type-label text-fg">{t("einSettings.form.config")}</p>
             <div className="grid gap-4 md:grid-cols-2">
               {(settings.config_fields ?? []).map((spec) => (
-                <SettingField key={fieldId(spec)} spec={spec} values={values} settings={settings} disabled={disabled} error={errorOf(spec)} onChange={setValues} />
+                <SettingField key={fieldId(spec)} spec={spec} values={values} settings={settings} endpoints={endpoints} disabled={disabled} error={errorOf(spec)} onChange={setValues} />
               ))}
             </div>
           </div>
@@ -323,7 +342,7 @@ function SettingsForm({ settings, canConfigure }: { settings: EinSettings; canCo
             <p className="type-caption text-fg-secondary">{t("einSettings.form.credentialsHint")}</p>
             <div className="grid gap-4 md:grid-cols-2">
               {(settings.credential_fields ?? []).map((spec) => (
-                <SettingField key={fieldId(spec)} spec={spec} values={values} settings={settings} disabled={disabled} error={errorOf(spec)} onChange={setValues} />
+                <SettingField key={fieldId(spec)} spec={spec} values={values} settings={settings} endpoints={endpoints} disabled={disabled} error={errorOf(spec)} onChange={setValues} />
               ))}
             </div>
           </div>
@@ -464,7 +483,9 @@ export function EinCountryPage() {
   const countryName = useCountryName();
   const canConfigure = useCan(EIN_DOC.settingsConfigure);
   const query = useEinSettings(/^[A-Z]{2}$/.test(code) ? code : undefined);
+  const country = useEinCountry(/^[A-Z]{2}$/.test(code) ? code : undefined);
   const settings = query.data;
+  const endpoints = pickEndpoints(settings, country.data);
   const apiError = query.isError ? toApiError(query.error) : null;
   const notFound = !/^[A-Z]{2}$/.test(code) || apiError?.status === 404 || apiError?.code === "EIN_COUNTRY_UNKNOWN";
 
@@ -501,7 +522,7 @@ export function EinCountryPage() {
           content: settings && (
             <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
               <div className="min-w-0 space-y-4">
-                <SettingsForm key={settings.updated_at ?? "new"} settings={settings} canConfigure={canConfigure} />
+                <SettingsForm key={settings.updated_at ?? "new"} settings={settings} endpoints={endpoints} canConfigure={canConfigure} />
                 {code === "SA" && settings.status === "implemented" && <SaOnboarding canConfigure={canConfigure} />}
               </div>
               <div className="min-w-0 space-y-4">

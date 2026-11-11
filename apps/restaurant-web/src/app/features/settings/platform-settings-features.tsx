@@ -2,6 +2,7 @@ import {
   Cable,
   Hash,
   Printer,
+  ReceiptText,
 } from "lucide-react";
 
 import type {
@@ -28,6 +29,14 @@ import {
 import {
   PRINTERS,
 } from "./printers/printers-logic";
+
+import {
+  ReceiptSettingsPage,
+} from "./receipts/ReceiptSettingsPage";
+
+import {
+  RECEIPT_SETTINGS,
+} from "./receipts/receipt-settings-logic";
 
 /*
  * ==========================================
@@ -67,5 +76,15 @@ export const PLATFORM_SETTINGS_FEATURES: FeatureDefinition[] = [
     icon: Printer,
     permission: PRINTERS.view,
     element: <PrintersPage />,
+  },
+  {
+    key: "receipt-settings",
+    section: "settings",
+    path: "settings/receipts",
+    labelKey: "navigation.receiptSettings",
+    descriptionKey: "features.receiptSettings",
+    icon: ReceiptText,
+    permission: RECEIPT_SETTINGS.view,
+    element: <ReceiptSettingsPage />,
   },
 ];

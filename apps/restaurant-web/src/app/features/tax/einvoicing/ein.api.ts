@@ -80,6 +80,20 @@ export function useEinCountries(enabled = true) {
   });
 }
 
+/*
+ * One country (X4 addendum): adds `endpoints`
+ * with the address in use. A failure only hides
+ * that line, the settings form still works.
+ */
+export function useEinCountry(code: string | undefined) {
+  return useQuery({
+    queryKey: [...KEY, "country", code],
+    queryFn: async () => (await api().get<EinCountry>(`/einvoicing/countries/${code}`)).data,
+    enabled: Boolean(code),
+    retry: false,
+  });
+}
+
 // ---------- §3 settings ----------
 export function useEinSettings(code: string | undefined) {
   return useQuery({

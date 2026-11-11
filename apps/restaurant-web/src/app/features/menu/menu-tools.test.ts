@@ -6,7 +6,13 @@ import {
 
 import {
   cleanBarcode,
+  isBarcodeMissing,
+  knownPriceSource,
+  knownTaxTreatment,
+  lookupParams,
   lookupPath,
+  scanBranch,
+  taxRateText,
 } from "./barcode-lookup";
 
 import {
@@ -68,6 +74,38 @@ describe("find by barcode", () => {
     expect(lookupPath({ type: "combo", item: null, combo: { id: "c1" } })).toBe("/menu/combos/c1");
     expect(lookupPath({ type: "combo", item: { id: "i1" }, combo: null })).toBeNull();
     expect(lookupPath(null)).toBeNull();
+  });
+
+  it("asks for the header's branch only when one is picked", () => {
+    expect(scanBranch("b1", "__all__")).toBe("b1");
+    expect(scanBranch("__all__", "__all__")).toBeUndefined();
+    expect(scanBranch(null, "__all__")).toBeUndefined();
+  });
+
+  it("sends the channel only with a branch", () => {
+    expect(lookupParams("123")).toEqual({ barcode: "123" });
+    expect(lookupParams("123", undefined, "dine_in")).toEqual({ barcode: "123" });
+    expect(lookupParams("123", "b1")).toEqual({ barcode: "123", branch_id: "b1" });
+    expect(lookupParams("123", "b1", "delivery")).toEqual({ barcode: "123", branch_id: "b1", channel: "delivery" });
+  });
+
+  it("treats only an unknown barcode as not found", () => {
+    expect(isBarcodeMissing({ kind: "http", status: 404, code: "BARCODE_NOT_FOUND", data: {} })).toBe(true);
+    expect(isBarcodeMissing({ kind: "http", status: 404, code: null, data: {} })).toBe(true);
+    expect(isBarcodeMissing({ kind: "http", status: 404, code: "BRANCH_NOT_FOUND", data: {} })).toBe(false);
+    expect(isBarcodeMissing({ kind: "http", status: 400, code: "INVALID_CHANNEL", data: {} })).toBe(false);
+  });
+
+  it("words the tax rate, price source and treatment", () => {
+    expect(taxRateText("16.0000")).toBe("16");
+    expect(taxRateText("7.5000")).toBe("7.5");
+    expect(taxRateText("0.0000")).toBe("0");
+    expect(taxRateText(null)).toBeNull();
+    expect(taxRateText("")).toBeNull();
+    expect(knownPriceSource("channel")).toBe("channel");
+    expect(knownPriceSource("mystery")).toBeNull();
+    expect(knownTaxTreatment("zero_rated")).toBe("zero_rated");
+    expect(knownTaxTreatment(undefined)).toBeNull();
   });
 });
 
