@@ -117,6 +117,22 @@ function resolveTarget(
   }
 
   /*
+   * Uploaded images (menu items, branding,
+   * logos…): the server answers them as
+   * "/uploads/…" on its own host, so they
+   * must reach the backend too — otherwise
+   * the frontend dev server answers with its
+   * HTML page and every image shows broken.
+   */
+  if (
+    url.startsWith(
+      "/uploads/",
+    )
+  ) {
+    return TARGETS.backend;
+  }
+
+  /*
    * ========================================
    * VITE WEBSOCKETS
    * ========================================
@@ -333,6 +349,7 @@ server.listen(
         "/apps/kds/*          → kds-web :5176",
         "/apps/customer/*     → customer-web :5177",
         `/api/*               → ${TARGETS.backend}`,
+        `/uploads/*           → ${TARGETS.backend}`,
         "",
       ].join(
         "\n",

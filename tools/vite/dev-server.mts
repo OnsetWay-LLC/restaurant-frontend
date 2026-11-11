@@ -94,6 +94,18 @@ export function createDevServerOptions({
         changeOrigin:
           true,
       },
+
+      /*
+       * Uploaded images ("/uploads/…") live on
+       * the backend host too.
+       */
+      "/uploads": {
+        target:
+          backendUrl,
+
+        changeOrigin:
+          true,
+      },
     },
 
     /*
