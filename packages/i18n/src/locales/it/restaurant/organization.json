@@ -162,7 +162,9 @@
       "registrationTitle": "Registrazione fiscale",
       "registrationHint": "Ogni filiale è un soggetto fiscale a sé: i due numeri sono obbligatori e non possono essere usati da un'altra filiale. Potrai cambiarli dalle impostazioni fiscali della filiale.",
       "locationTitle": "Posizione sulla mappa",
-      "locationHint": "Serve per le zone di consegna disegnate come cerchio attorno alla filiale. Copiala da qualsiasi app di mappe (fino a {{decimals}} decimali)."
+      "locationHint": "Serve per le zone di consegna disegnate come cerchio attorno alla filiale. Copiala da qualsiasi app di mappe (fino a {{decimals}} decimali).",
+      "linkRule": "Secondo le regole di collegamento, una filiale «{{child}}» non può dipendere da una filiale «{{parent}}». Scegli un'altra filiale madre o modifica le regole.",
+      "linkRuleBlocked": "Non consentito dalle regole di collegamento"
     },
     "childCount_many": "{{count}} filiali collegate",
     "remove": {
@@ -644,7 +646,8 @@
         "scheduled": "Pianificato",
         "applied": "Applicato",
         "cancelled": "Annullato"
-      }
+      },
+      "linkRule": "Secondo le regole di collegamento, una filiale «{{child}}» non può dipendere da una filiale «{{parent}}». Scegli un'altra filiale madre o modifica le regole."
     },
     "rules": {
       "hint": "Seleziona quali tipi di proprietà possono stare sotto quale tipo di capogruppo.",

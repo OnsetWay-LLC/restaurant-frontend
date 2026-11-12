@@ -162,7 +162,9 @@
       "registrationTitle": "Vergi kaydı",
       "registrationHint": "Her şube ayrı bir vergi mükellefidir: iki numara da zorunludur ve başka bir şube tarafından kullanılamaz. Daha sonra şubenin vergi ayarlarından değiştirebilirsiniz.",
       "locationTitle": "Haritadaki konum",
-      "locationHint": "Şubenin çevresine daire olarak çizilen teslimat bölgeleri için gerekir. Herhangi bir harita uygulamasından kopyalayın (en fazla {{decimals}} ondalık)."
+      "locationHint": "Şubenin çevresine daire olarak çizilen teslimat bölgeleri için gerekir. Herhangi bir harita uygulamasından kopyalayın (en fazla {{decimals}} ondalık).",
+      "linkRule": "Bağlantı kurallarına göre «{{child}}» türündeki bir şube, «{{parent}}» türündeki bir şubenin altında olamaz. Başka bir üst şube seçin veya kuralları değiştirin.",
+      "linkRuleBlocked": "Bağlantı kurallarına göre izin verilmiyor"
     },
     "remove": {
       "button": "Şubeyi sil",
@@ -643,7 +645,8 @@
         "scheduled": "Planlandı",
         "applied": "Uygulandı",
         "cancelled": "İptal edildi"
-      }
+      },
+      "linkRule": "Bağlantı kurallarına göre «{{child}}» türündeki bir şube, «{{parent}}» türündeki bir şubenin altında olamaz. Başka bir üst şube seçin veya kuralları değiştirin."
     },
     "rules": {
       "hint": "Hangi sahiplik türlerinin hangi üst tür altında yer alabileceğini işaretleyin.",

@@ -162,7 +162,9 @@
       "registrationTitle": "税务登记",
       "registrationHint": "每个分店都是独立的纳税主体：这两个号码为必填项，且不能被其他分店使用。之后可在分店的税务设置中修改。",
       "locationTitle": "地图位置",
-      "locationHint": "以分店为圆心绘制的配送区域需要此信息。可从任意地图应用复制（最多 {{decimals}} 位小数）。"
+      "locationHint": "以分店为圆心绘制的配送区域需要此信息。可从任意地图应用复制（最多 {{decimals}} 位小数）。",
+      "linkRule": "根据关联规则，「{{child}}」类型的分店不能隶属于「{{parent}}」类型的分店。请选择其他上级分店或修改规则。",
+      "linkRuleBlocked": "关联规则不允许"
     },
     "remove": {
       "button": "删除分店",
@@ -641,7 +643,8 @@
         "scheduled": "已计划",
         "applied": "已应用",
         "cancelled": "已取消"
-      }
+      },
+      "linkRule": "根据关联规则，「{{child}}」类型的分店不能隶属于「{{parent}}」类型的分店。请选择其他上级分店或修改规则。"
     },
     "rules": {
       "hint": "勾选哪些所有权类型可以位于哪些上级类型之下。",

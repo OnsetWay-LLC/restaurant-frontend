@@ -70,6 +70,7 @@ import {
 import {
   HISTORY_TONE,
   hierarchyRows,
+  linkRuleProblem,
   parentWithin,
   restructureMode,
   restructureProblems,
@@ -101,18 +102,23 @@ import {
   useGt,
 } from "./governance-hooks";
 
-function RestructureSheet({ branch, parents, onClose }: { branch: HierarchyRow; parents: Map<string, string | null>; onClose: () => void }) {
+function RestructureSheet({ branch, rows, parents, onClose }: { branch: HierarchyRow; rows: readonly HierarchyRow[]; parents: Map<string, string | null>; onClose: () => void }) {
   const { t } = useGt();
+  const { t: tOrg } = useTranslation("restaurant/organization");
+  const linkRules = useLinkRules().data ?? [];
   const branches = useBranchNames();
   const showError = useOrgErrorToast();
   const restructure = useRestructure();
   const today = todayDay();
   const [values, setValues] = useState<RestructureValues>({ new_parent_branch_id: "", effective_date: today, reason: "" });
   const [tried, setTried] = useState(false);
+  const ruleProblem = linkRuleProblem(linkRules, branch.contractType, rows.find((row) => row.id === values.new_parent_branch_id)?.contractType);
   const problems = restructureProblems(values, today);
+  const typeLabel = (type: string) => tOrg(`contractTypes.${type}.label`, { defaultValue: type });
   const blocked = subtreeOf(parents, branch.id);
   const set = (patch: Partial<RestructureValues>) => setValues((current) => ({ ...current, ...patch }));
   const error = (key: keyof typeof problems) => (tried && problems[key] ? t(problems[key] ?? "") : undefined);
+  const parentError = error("new_parent_branch_id") ?? (ruleProblem ? t("hierarchy.linkRule", { parent: typeLabel(ruleProblem.parent), child: typeLabel(ruleProblem.child) }) : undefined);
   const name = branch.name ?? branches.nameOf(branch.id);
   const mode = restructureMode(values.effective_date, today);
 
@@ -129,7 +135,7 @@ function RestructureSheet({ branch, parents, onClose }: { branch: HierarchyRow; 
       onSubmit={async () => {
         setTried(true);
 
-        if (Object.keys(problems).length) return;
+        if (Object.keys(problems).length || ruleProblem) return;
 
         try {
           await restructure.mutateAsync({ branchId: branch.id, body: { new_parent_branch_id: values.new_parent_branch_id, effective_date: values.effective_date, reason: values.reason.trim() || undefined } });
@@ -140,8 +146,8 @@ function RestructureSheet({ branch, parents, onClose }: { branch: HierarchyRow; 
         }
       }}
     >
-      <FormField id="rs-parent" label={t("hierarchy.newParent")} required error={error("new_parent_branch_id")}>
-        <BranchSelect value={values.new_parent_branch_id} onChange={(id) => set({ new_parent_branch_id: id })} invalid={Boolean(error("new_parent_branch_id"))} exclude={[...blocked, ...(parents.get(branch.id) ? [parents.get(branch.id) as string] : [])]} />
+      <FormField id="rs-parent" label={t("hierarchy.newParent")} required error={parentError}>
+        <BranchSelect value={values.new_parent_branch_id} onChange={(id) => set({ new_parent_branch_id: id })} invalid={Boolean(parentError)} exclude={[...blocked, ...(parents.get(branch.id) ? [parents.get(branch.id) as string] : [])]} />
       </FormField>
       <FormField id="rs-date" label={t("hierarchy.effectiveDate")} required error={error("effective_date")}>
         <Input id="rs-date" type="date" dir="ltr" min={today} value={values.effective_date} onChange={(event) => set({ effective_date: event.target.value })} />
@@ -200,7 +206,7 @@ function StructureTab() {
         />
       </TableState>
 
-      {moving && <RestructureSheet branch={moving} parents={parents} onClose={() => setMoving(null)} />}
+      {moving && <RestructureSheet branch={moving} rows={rows} parents={parents} onClose={() => setMoving(null)} />}
     </div>
   );
 }

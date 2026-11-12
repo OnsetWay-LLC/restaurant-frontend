@@ -162,7 +162,9 @@
       "registrationTitle": "Immatriculation fiscale",
       "registrationHint": "Chaque succursale est une entité fiscale à part : ces deux numéros sont obligatoires et ne peuvent pas être utilisés par une autre succursale. Vous pourrez les modifier dans les paramètres fiscaux de la succursale.",
       "locationTitle": "Position sur la carte",
-      "locationHint": "Nécessaire pour les zones de livraison tracées en cercle autour de la succursale. Copiez-la depuis n'importe quelle application de cartes ({{decimals}} décimales au plus)."
+      "locationHint": "Nécessaire pour les zones de livraison tracées en cercle autour de la succursale. Copiez-la depuis n'importe quelle application de cartes ({{decimals}} décimales au plus).",
+      "linkRule": "Selon les règles de rattachement, une succursale « {{child}} » ne peut pas dépendre d’une succursale « {{parent}} ». Choisissez un autre parent ou modifiez les règles.",
+      "linkRuleBlocked": "Non autorisé par les règles de rattachement"
     },
     "childCount_many": "{{count}} établissements rattachés",
     "remove": {
@@ -644,7 +646,8 @@
         "scheduled": "Planifié",
         "applied": "Appliqué",
         "cancelled": "Annulé"
-      }
+      },
+      "linkRule": "Selon les règles de rattachement, une succursale « {{child}} » ne peut pas dépendre d’une succursale « {{parent}} ». Choisissez un autre parent ou modifiez les règles."
     },
     "rules": {
       "hint": "Cochez quels types de propriété peuvent se trouver sous quel type de parent.",

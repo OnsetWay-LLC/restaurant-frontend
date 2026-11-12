@@ -80,6 +80,15 @@ import {
   type UpdateBranchRequestDto,
 } from "../branches.types";
 
+import {
+  useLinkRules,
+} from "../../governance/governance-api";
+
+import {
+  linkAllowed,
+  linkRuleProblem,
+} from "../../governance/governance.logic";
+
 /*
  * Radix Select items can't use "".
  */
@@ -272,6 +281,49 @@ export function BranchFormSheet({
       [branches],
     );
 
+  /*
+   * Ownership linking rules (Hierarchy → rules):
+   * checked here before saving, the server
+   * stays the judge. No rules readable = no
+   * check.
+   */
+  const linkRules =
+    useLinkRules().data ?? [];
+
+  const typeOf = (id: string | null | undefined) =>
+    id ? (branches.find((item) => item.id === id)?.contractType ?? null) : null;
+
+  const linkRuleText = (problem: { parent: string; child: string }) =>
+    t("branches.form.linkRule", {
+      parent: t(`contractTypes.${problem.parent}.label`),
+      child: t(`contractTypes.${problem.child}.label`),
+    });
+
+  /*
+   * The server's own linking-rule answer:
+   * show it with both types when sent.
+   */
+  const serverLinkProblem = (error: unknown): boolean => {
+    const apiError = toApiError(error);
+
+    if (apiError.code !== "CONTRACT_LINKING_RULE_VIOLATED") return false;
+
+    const data = apiError.data ?? {};
+    const parent = typeof data.parent_contract_type === "string" ? data.parent_contract_type : null;
+    const child = typeof data.child_contract_type === "string" ? data.child_contract_type : null;
+
+    form.setError(
+      branch ? "contractType" : "parentBranchId",
+      {
+        type: "server",
+        message: parent && child ? linkRuleText({ parent, child }) : i18n.t("errors:server.CONTRACT_LINKING_RULE_VIOLATED"),
+      },
+      { shouldFocus: true },
+    );
+
+    return true;
+  };
+
   const parentName =
     branch?.parentBranchId
       ? (branches.find(
@@ -323,6 +375,23 @@ export function BranchFormSheet({
           return;
         }
 
+        const ruleProblem = linkRuleProblem(
+          linkRules,
+          values.contractType,
+          branch ? typeOf(branch.parentBranchId) : values.isHeadOffice ? null : typeOf(values.parentBranchId),
+          branch ? branches.filter((item) => item.parentBranchId === branch.id).map((item) => item.contractType) : [],
+        );
+
+        if (ruleProblem) {
+          form.setError(
+            branch ? "contractType" : "parentBranchId",
+            { type: "server", message: linkRuleText(ruleProblem) },
+            { shouldFocus: true },
+          );
+
+          return;
+        }
+
         if (branch) {
           const patch =
             buildBranchPatch(
@@ -344,6 +413,8 @@ export function BranchFormSheet({
                   toApiError(error),
                 );
 
+              if (serverLinkProblem(error)) return;
+
               if (!change) {
                 throw error;
               }
@@ -364,10 +435,16 @@ export function BranchFormSheet({
             }),
           );
         } else {
-          await createWithFreshCode(
-            values,
-            name,
-          );
+          try {
+            await createWithFreshCode(
+              values,
+              name,
+            );
+          } catch (error) {
+            if (serverLinkProblem(error)) return;
+
+            throw error;
+          }
 
           toast.success(
             t("branches.form.created", {
@@ -498,6 +575,11 @@ export function BranchFormSheet({
             <p className="type-label font-medium text-fg">
               {t("fields.contractType")}
             </p>
+            {errors.contractType?.message && (
+              <p role="alert" className="type-caption text-danger">
+                {errors.contractType.message}
+              </p>
+            )}
             <SelectableCardGroup
               aria-label={t(
                 "fields.contractType",
@@ -673,13 +755,19 @@ export function BranchFormSheet({
                         ),
                       },
                       ...parentOptions.map(
-                        (row) => ({
-                          value:
-                            row.branch.id,
-                          label: `${" ".repeat(
-                            row.depth,
-                          )}${row.branch.name}`,
-                        }),
+                        (row) => {
+                          const blocked = !linkAllowed(
+                            linkRules,
+                            row.branch.contractType,
+                            watched.contractType,
+                          );
+
+                          return {
+                            value: row.branch.id,
+                            label: `${" ".repeat(row.depth)}${row.branch.name}${blocked ? ` — ${t("branches.form.linkRuleBlocked")}` : ""}`,
+                            disabled: blocked,
+                          };
+                        },
                       ),
                     ]}
                   />

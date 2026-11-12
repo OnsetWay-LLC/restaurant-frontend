@@ -162,7 +162,9 @@
       "registrationTitle": "Registo fiscal",
       "registrationHint": "Cada filial é uma entidade fiscal própria: os dois números são obrigatórios e não podem ser usados por outra filial. Pode alterá-los depois nas definições fiscais da filial.",
       "locationTitle": "Localização no mapa",
-      "locationHint": "Necessária para as zonas de entrega desenhadas como um círculo à volta da filial. Copie-a de qualquer aplicação de mapas (até {{decimals}} casas decimais)."
+      "locationHint": "Necessária para as zonas de entrega desenhadas como um círculo à volta da filial. Copie-a de qualquer aplicação de mapas (até {{decimals}} casas decimais).",
+      "linkRule": "Pelas regras de vinculação, uma filial «{{child}}» não pode ficar sob uma filial «{{parent}}». Escolha outra filial principal ou altere as regras.",
+      "linkRuleBlocked": "Não permitido pelas regras de vinculação"
     },
     "childCount_many": "{{count}} filiais dependentes",
     "remove": {
@@ -644,7 +646,8 @@
         "scheduled": "Agendada",
         "applied": "Aplicada",
         "cancelled": "Cancelada"
-      }
+      },
+      "linkRule": "Pelas regras de vinculação, uma filial «{{child}}» não pode ficar sob uma filial «{{parent}}». Escolha outra filial principal ou altere as regras."
     },
     "rules": {
       "hint": "Marque quais tipos de propriedade podem ficar sob quais tipos de pai.",

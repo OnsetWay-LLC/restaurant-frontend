@@ -20,3 +20,20 @@
 
 ## 6. تأكيد إيميل الحسابات التجريبية 🟢
 لفحص الصلاحيات بالدخول الفعلي: `UPDATE users SET email_verified_at = NOW() WHERE username LIKE 'e2e.%';` (6 حسابات على فرع خلدا).
+
+## 7. قواعد ربط أنواع الملكية ما بتنفرض على ربط الفروع 🔴
+القواعد المحفوظة (`PUT /organization/contract-linking-rules`) عندنا:
+- تحت «ملك الشركة»: «ملك الشركة» و«تديره جهة أخرى» **مسموح**، و«امتياز» **ممنوع**.
+
+مع هيك، فرع «الحلوين» (امتياز) **انحفظ تحت Main Head Office** (ملك الشركة) بدون أي خطأ.
+- O1 بيذكر `409 CONTRACT_LINKING_RULE_VIOLATED` عند **تغيير نوع العقد** بس.
+
+**المطلوب:** نفس الفحص بكل مكان بينربط فيه أب بتابع:
+1. `POST /organization/branches` مع `parent_branch_id`.
+2. `PATCH /organization/branches/:id` لما يتغيّر `parent_branch_id` أو `contract_type`، مع فحص التابعين كمان.
+3. النقل بالهيكل (restructure)، فوري أو مجدول. المجدول بيتفحص وقت التنفيذ كمان.
+
+**الرد المطلوب:** `409 CONTRACT_LINKING_RULE_VIOLATED`، وبالـ`data`: `parent_contract_type` و`child_contract_type`، عشان الواجهة تعرض النوعين.
+**الفروع الموجودة اللي بتخالف القواعد:** بدنا طريقة نعرفها، مثلاً تقرير أو حقل `link_rule_violation` بالهيكل.
+
+الواجهة صارت تفحص القواعد قبل الحفظ، بس **الباك هو المرجع**.

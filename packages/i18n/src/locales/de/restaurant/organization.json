@@ -162,7 +162,9 @@
       "registrationTitle": "Steuerliche Registrierung",
       "registrationHint": "Jede Filiale ist ein eigenes Steuersubjekt: Beide Nummern sind Pflicht und dürfen von keiner anderen Filiale verwendet werden. Sie können sie später in den Steuereinstellungen der Filiale ändern.",
       "locationTitle": "Position auf der Karte",
-      "locationHint": "Wird für Liefergebiete benötigt, die als Kreis um die Filiale gezeichnet werden. Aus jeder Karten-App kopieren (bis zu {{decimals}} Nachkommastellen)."
+      "locationHint": "Wird für Liefergebiete benötigt, die als Kreis um die Filiale gezeichnet werden. Aus jeder Karten-App kopieren (bis zu {{decimals}} Nachkommastellen).",
+      "linkRule": "Laut den Verknüpfungsregeln darf eine Filiale vom Typ „{{child}}“ nicht unter einer Filiale vom Typ „{{parent}}“ stehen. Wählen Sie eine andere übergeordnete Filiale oder ändern Sie die Regeln.",
+      "linkRuleBlocked": "Laut Verknüpfungsregeln nicht erlaubt"
     },
     "remove": {
       "button": "Filiale löschen",
@@ -643,7 +645,8 @@
         "scheduled": "Geplant",
         "applied": "Angewendet",
         "cancelled": "Abgebrochen"
-      }
+      },
+      "linkRule": "Laut den Verknüpfungsregeln darf eine Filiale vom Typ „{{child}}“ nicht unter einer Filiale vom Typ „{{parent}}“ stehen. Wählen Sie eine andere übergeordnete Filiale oder ändern Sie die Regeln."
     },
     "rules": {
       "hint": "Markieren Sie, welche Eigentumsarten unter welchem Elterntyp stehen dürfen.",

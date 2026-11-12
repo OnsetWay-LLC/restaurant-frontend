@@ -1076,3 +1076,42 @@ export function hierarchyRows(nodes: readonly { id?: string; branch_id?: string;
 
   return out;
 }
+
+/*
+ * ==========================================
+ * OWNERSHIP LINKING RULES (N6, O1)
+ * ==========================================
+ *
+ * Rows = the parent's ownership type, columns =
+ * the child's. A pair the rules don't list is
+ * allowed (the server stays the judge); a pair
+ * listed with is_allowed=false is not.
+ */
+export function linkAllowed(rules: readonly ContractLinkRule[], parentType: string | null | undefined, childType: string | null | undefined): boolean {
+  if (!parentType || !childType) return true;
+
+  const rule = rules.find((row) => row.parent_contract_type === parentType && row.child_contract_type === childType);
+
+  return rule ? rule.is_allowed : true;
+}
+
+/*
+ * The first broken pair when a branch of type
+ * `type` sits under `parentType` and has
+ * children of `childTypes` (edit / create /
+ * move), or null.
+ */
+export function linkRuleProblem(
+  rules: readonly ContractLinkRule[],
+  type: string | null | undefined,
+  parentType: string | null | undefined,
+  childTypes: readonly (string | null | undefined)[] = [],
+): { parent: string; child: string } | null {
+  if (parentType && type && !linkAllowed(rules, parentType, type)) return { parent: parentType, child: type };
+
+  for (const childType of childTypes) {
+    if (type && childType && !linkAllowed(rules, type, childType)) return { parent: type, child: childType };
+  }
+
+  return null;
+}
