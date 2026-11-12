@@ -22,6 +22,7 @@ import {
 
 import {
   Button,
+  EmptyState,
   FormField,
   InfoBanner,
   Input,
@@ -274,10 +275,35 @@ export function EliminationTable({ rows, query }: { rows: EliminationEntry[]; qu
   );
 }
 
+/*
+ * Entries belong to a run: pick one (newest
+ * first), or start a run when there is none.
+ */
 function EliminationsTab() {
-  const query = useEliminations({});
+  const { t } = useGt();
+  const runs = useConsolidationRuns({});
+  const list = runs.data ?? [];
+  const [picked, setPicked] = useState("");
+  const runId = picked || list[0]?.id || "";
+  const query = useEliminations(runId || undefined);
 
-  return <EliminationTable rows={query.data ?? []} query={query} />;
+  if (!runs.isPending && list.length === 0) return <EmptyState icon={<Scissors aria-hidden="true" className="size-6" />} title={t("consolidation.eliminations.noRuns")} description={t("consolidation.eliminations.noRunsHint")} />;
+
+  return (
+    <div className="space-y-4">
+      <FormField id="elim-run" label={t("consolidation.eliminations.run")} className="max-w-md">
+        <Select
+          aria-label={t("consolidation.eliminations.run")}
+          dir={i18n.dir()}
+          value={runId || undefined}
+          placeholder={t("consolidation.eliminations.pickRun")}
+          onValueChange={setPicked}
+          options={list.map((row) => ({ value: row.id, label: `${row.run_no ?? ""} ${row.period_start} – ${row.period_end} · ${t(`consolidation.modes.${row.mode}`, { defaultValue: row.mode })}`.trim() }))}
+        />
+      </FormField>
+      <EliminationTable rows={query.data ?? []} query={query} />
+    </div>
+  );
 }
 
 /*

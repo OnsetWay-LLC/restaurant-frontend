@@ -131,7 +131,8 @@ export function DeliveryOrdersPage() {
   const [creating, setCreating] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
 
-  const board = useOrderBoard(branchId, view === "board");
+  // the board is per branch (the server needs branch_id)
+  const board = useOrderBoard(branchId, view === "board" && Boolean(branchId));
   const orders = useOrders(
     { branchId: branchId || undefined, status, driverId: list.filters.driver || undefined, from: list.filters.from || undefined, to: list.filters.to || undefined, page: list.page, limit: PAGE_SIZE },
     view === "list",
@@ -275,7 +276,12 @@ export function DeliveryOrdersPage() {
           />
         )
       ) : view === "board" ? (
-        board.isPending ? (
+        !branchId ? (
+          <EmptyState
+            title={t("dispatch.pickBranch")}
+            description={t("orders.boardPickBranch")}
+          />
+        ) : board.isPending ? (
           <Skeleton className="h-72 w-full" />
         ) : board.isError ? (
           <ErrorState

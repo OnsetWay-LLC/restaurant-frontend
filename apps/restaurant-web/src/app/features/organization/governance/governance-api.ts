@@ -237,7 +237,13 @@ export const useCreateRun = () => useOrgMutation((body: Record<string, unknown>)
 
 export const exportRun = (id: string, format: "csv" | "json") => downloadFile(`${ROOT}/consolidation-runs/${id}/export`, { format }, `consolidation.${format}`);
 
-export const useEliminations = (params: Params) => useOrgQuery(["eliminations", params], () => listed<EliminationEntry>("/elimination-entries", params));
+/*
+ * The server needs the run's id (a bare list
+ * answers 400 "UUID is not a string"), so the
+ * entries are always asked for one run.
+ */
+export const useEliminations = (runId: string | undefined) =>
+  useOrgQuery(["eliminations", runId], () => listed<EliminationEntry>("/elimination-entries", { consolidation_run_id: runId }), Boolean(runId));
 
 // ---------- §7 activations ----------
 export const useActivations = (params: Params) => useOrgQuery(["activations", params], () => listed<Activation>("/activations", params));

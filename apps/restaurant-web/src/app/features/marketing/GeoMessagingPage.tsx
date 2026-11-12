@@ -82,7 +82,12 @@ import {
 function useFieldLabel() {
   const { t } = useTranslation("restaurant/marketing");
 
-  return (key: string) => t(`geo.fields.${key}`, { defaultValue: key.replace(/_/g, " ") });
+  // the server may name a field "credentials.account_sid" / "config.phone_number_id"
+  return (key: string) => {
+    const name = key.split(".").pop() ?? key;
+
+    return t(`geo.fields.${name}`, { defaultValue: name.replace(/_/g, " ") });
+  };
 }
 
 /*

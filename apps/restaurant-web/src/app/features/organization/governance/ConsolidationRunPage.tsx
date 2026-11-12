@@ -131,10 +131,10 @@ export function ConsolidationRunPage() {
   const branches = useBranchNames();
   const showError = useOrgErrorToast();
   const query = useConsolidationRun(id);
-  const eliminations = useEliminations({});
+  const eliminations = useEliminations(id);
   const [busy, setBusy] = useState<"csv" | "json" | null>(null);
   const run = query.data;
-  const ownEliminations = (eliminations.data ?? []).filter((row) => !row.consolidation_run_id || row.consolidation_run_id === id);
+  const ownEliminations = eliminations.data ?? [];
 
   if (query.isPending) return <Skeleton className="h-64 w-full" />;
   if (query.isError || !run) return <QueryErrorState error={query.error} onRetry={() => void query.refetch()} />;

@@ -22,6 +22,7 @@ import {
 
 import {
   Button,
+  EmptyState,
   SectionCard,
   StatTile,
 } from "@onsetway/ui";
@@ -71,9 +72,12 @@ const ACTION_STATUSES = ["open", "in_progress", "done", "cancelled"] as const;
 function DashboardTab({ branchId }: { branchId: string }) {
   const { t } = useTranslation("restaurant/production");
   const [filters, setFilters] = useState({ station_id: "", date: todayIso() });
-  const query = ppl.useAreaQuery<ClarityDashboard>(["clarity", branchId, filters], `${CLARITY}/dashboard`, { branch_id: branchId || undefined, station_id: filters.station_id || undefined, date: filters.date || undefined });
+  // the dashboard is per branch (the server needs branch_id)
+  const query = ppl.useAreaQuery<ClarityDashboard>(["clarity", branchId, filters], `${CLARITY}/dashboard`, { branch_id: branchId || undefined, station_id: filters.station_id || undefined, date: filters.date || undefined }, Boolean(branchId));
   const data = query.data;
   const actions = data?.open_actions ?? {};
+
+  if (!branchId) return <EmptyState title={t("clarity.pickBranch")} />;
 
   return (
     <div className="space-y-5">

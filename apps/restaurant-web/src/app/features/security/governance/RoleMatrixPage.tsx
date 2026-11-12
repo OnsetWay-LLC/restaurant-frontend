@@ -11,6 +11,10 @@ import {
 } from "lucide-react";
 
 import {
+  roleLabel,
+} from "../roles/role-logic";
+
+import {
   describePermission,
   useErrorToast,
 } from "@onsetway/app-kit";
@@ -67,6 +71,12 @@ const ALL = "__all__";
 export function RoleMatrixPage() {
   const { t } = useTranslation("restaurant/security");
   const { t: tp } = useTranslation("restaurant/permissions");
+  // the matrix names a module "acc.cost_center"; the labels are by prefix ("ACC")
+  const moduleName = (value: string) => {
+    const prefix = value.split(".")[0]?.toUpperCase() ?? value;
+
+    return tp(`modules.${value}`, { defaultValue: tp(`modules.${prefix}`, { defaultValue: value }) });
+  };
   const list = useListUrlState(["module"]);
   const query = useRoleMatrix();
   const showError = useErrorToast();
@@ -110,7 +120,7 @@ export function RoleMatrixPage() {
               dir={i18n.dir()}
               value={list.filters.module ?? ALL}
               onValueChange={(value) => list.setFilter("module", value === ALL ? null : value)}
-              options={[{ value: ALL, label: t("matrix.allModules") }, ...modules.map((value) => ({ value, label: tp(`modules.${value}`, { defaultValue: value }) }))]}
+              options={[{ value: ALL, label: t("matrix.allModules") }, ...modules.map((value) => ({ value, label: moduleName(value) }))]}
             />
           </FormField>
         </div>
@@ -131,7 +141,7 @@ export function RoleMatrixPage() {
               <TableHead className="sticky start-0 z-10 min-w-56 bg-surface">{t("matrix.permission")}</TableHead>
               {matrix.roles.map((role) => (
                 <TableHead key={role.code} className="min-w-28 text-center">
-                  <bdi className="block">{role.name}</bdi>
+                  <bdi className="block">{roleLabel({ code: role.code, name: role.name })}</bdi>
                   <span className="block type-caption font-normal text-fg-muted">{t("matrix.allowedCount", { count: totals[role.code]?.allow ?? 0 })}</span>
                 </TableHead>
               ))}
@@ -142,7 +152,7 @@ export function RoleMatrixPage() {
               <TableRow key={row.permission}>
                 <TableCell className="sticky start-0 z-10 bg-surface">
                   <span className="block font-medium text-fg">{describePermission(row.permission)}</span>
-                  <span className="block type-caption text-fg-muted">{tp(`modules.${row.module}`, { defaultValue: row.module })}</span>
+                  <span className="block type-caption text-fg-muted">{moduleName(row.module)}</span>
                 </TableCell>
                 {matrix.roles.map((role) => {
                   const grant = row.grants[role.code];

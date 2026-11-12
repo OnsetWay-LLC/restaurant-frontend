@@ -417,7 +417,13 @@ export const useTipDistributionAction = () =>
 
 // ---------- W3 §7: operating periods ----------
 export const usePeriods = (params: { branch_id?: string; status?: string; period_type?: string; page?: number; limit?: number }) =>
-  usePosQuery(["periods", params], async () => pageOf<OperatingPeriod>(await posGet<unknown>("/work-periods/periods", params), params.page, params.limit));
+  usePosQuery(["periods", params], async () => {
+    // the list takes filters only (page/limit → 400): page it here
+    const { page = 1, limit = 50, ...filters } = params;
+    const all = pageOf<OperatingPeriod>(await posGet<unknown>("/work-periods/periods", filters)).items;
+
+    return { items: all.slice((page - 1) * limit, page * limit), total: all.length, page, limit };
+  });
 
 export const usePeriod = (id: string | undefined) => usePosQuery(["period", id], () => posGet<OperatingPeriod>(`/work-periods/periods/${id}`), Boolean(id));
 
