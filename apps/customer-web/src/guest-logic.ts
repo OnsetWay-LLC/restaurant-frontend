@@ -238,3 +238,11 @@ export function bookingDays(from: Date, count: number): string[] {
 }
 
 export const PHONE_OK = /^\+?[0-9 ()-]{6,20}$/;
+
+/*
+ * "Table 5" from a code like "5"; a table named
+ * in words ("طاولة 1", "Terrace 2") shows as is.
+ */
+export function tableLabel(code: string, t: (key: string, options?: Record<string, unknown>) => string): string {
+  return /\s/.test(code.trim()) ? code.trim() : t("guest.table", { code });
+}

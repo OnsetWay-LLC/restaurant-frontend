@@ -59,6 +59,7 @@ import {
 
 import {
   pickNames,
+  tableLabel,
   serviceLines,
   type ServiceCatalog,
 } from "./guest-logic";
@@ -404,7 +405,7 @@ export function TableGuest() {
 
   return (
     <GuestFrame branding={branding} name={name}>
-      <p className="rounded-full bg-(--mr-primary-soft) px-5 py-2 text-lg font-bold text-(--mr-primary-text)">{t("guest.table", { code: session.table.code })}</p>
+      <p className="rounded-full bg-(--mr-primary-soft) px-5 py-2 text-lg font-bold text-(--mr-primary-text)">{tableLabel(session.table.code, t)}</p>
 
       {session.reserved_soon && (
         <p className="flex w-full items-center gap-2 rounded-2xl bg-(--mr-surface) p-3 text-sm font-semibold ring-1 ring-(--mr-border)">

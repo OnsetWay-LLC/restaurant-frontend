@@ -17,6 +17,7 @@ import {
   readPublicMenu,
   readSlots,
   serviceLines,
+  tableLabel,
   tokenFromHash,
 } from "./guest-logic";
 
@@ -105,5 +106,19 @@ describe("table booking (C1 §9)", () => {
 
   it("lists today and the next days", () => {
     expect(bookingDays(new Date(2026, 10, 30), 3)).toEqual(["2026-11-30", "2026-12-01", "2026-12-02"]);
+  });
+});
+
+describe("tableLabel", () => {
+  const t = (key: string, options?: Record<string, unknown>) => `${key}:${String(options?.code)}`;
+
+  it("a bare code gets the word for table", () => {
+    expect(tableLabel("5", t)).toBe("guest.table:5");
+    expect(tableLabel("E2E-T1", t)).toBe("guest.table:E2E-T1");
+  });
+
+  it("a table named in words shows as it is", () => {
+    expect(tableLabel("طاولة 1", t)).toBe("طاولة 1");
+    expect(tableLabel(" Terrace 2 ", t)).toBe("Terrace 2");
   });
 });
