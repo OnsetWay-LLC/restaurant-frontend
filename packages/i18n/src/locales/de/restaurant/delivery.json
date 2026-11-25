@@ -239,8 +239,13 @@
       "eta_one": "1 Minute",
       "eta_other": "{{count}} Minuten",
       "belowMin": "Unter dem Mindestbestellwert ({{min}}): Es fehlen {{missing}}.",
-      "alsoIn": "Auch in: {{list}}"
-    }
+      "alsoIn": "Auch in: {{list}}",
+      "pickPlace": "Es gibt mehrere Orte mit diesem Namen. Wähle den richtigen:",
+      "notFoundOnMap": "Der Name wurde auf der Karte nicht gefunden, daher nur nach Namen geprüft (passt zu Zonen mit Viertelliste). Klicke auf die Karte, um eine gezeichnete Zone zu prüfen."
+    },
+    "onlineOff": "Diese Filiale nimmt keine Online-Lieferbestellungen an",
+    "onlineOffHint": "Ihre Zonen erreichen Online-Kunden erst, wenn du für diese Filiale „Online-Bestellungen annehmen“ und „Lieferung“ einschaltest.",
+    "openOnline": "Einstellungen für Online-Bestellungen"
   },
   "providers": {
     "title": "Lieferdienste",

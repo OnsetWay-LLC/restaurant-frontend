@@ -239,8 +239,13 @@
       "eta_one": "1 minuto",
       "eta_other": "{{count}} minutos",
       "belowMin": "Abaixo do pedido mínimo ({{min}}): faltam {{missing}}.",
-      "alsoIn": "Também dentro de: {{list}}"
-    }
+      "alsoIn": "Também dentro de: {{list}}",
+      "pickPlace": "Há mais de um lugar com esse nome. Escolha o certo:",
+      "notFoundOnMap": "Não encontramos esse nome no mapa, então a verificação foi só pelo nome (vale para zonas de lista de bairros). Clique no mapa para verificar uma zona desenhada."
+    },
+    "onlineOff": "Esta unidade não aceita pedidos de entrega online",
+    "onlineOffHint": "As zonas dela não chegam aos clientes online até você ativar «Aceitar pedidos online» e «Entrega» para esta unidade.",
+    "openOnline": "Configurações de pedidos online"
   },
   "providers": {
     "title": "Empresas de entrega",

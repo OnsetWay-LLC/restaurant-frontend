@@ -263,13 +263,20 @@ function CartFooter({ view, onCheckout }: Pick<CartContentProps, "view" | "onChe
 export interface CartSheetProps extends CartContentProps {
   open: boolean;
   onClose: () => void;
+
+  /*
+   * From a tablet's width: a drawer from the
+   * side (off for the kiosk, whose cart stays
+   * at the bottom, under the finger).
+   */
+  side?: boolean;
 }
 
-export function CartSheet({ open, view, onQty, onClose, onCheckout }: CartSheetProps) {
+export function CartSheet({ open, view, onQty, onClose, onCheckout, side = true }: CartSheetProps) {
   const { t } = useDigital();
 
   return (
-    <BottomSheet open={open} onClose={onClose} label={t("cart.title")} footer={view.count > 0 && <CartFooter view={view} onCheckout={onCheckout} />}>
+    <BottomSheet side={side} open={open} onClose={onClose} label={t("cart.title")} footer={view.count > 0 && <CartFooter view={view} onCheckout={onCheckout} />}>
       <div className="px-5 pt-3 pb-4">
         <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>
           {t("cart.title")}
@@ -330,12 +337,15 @@ export interface OrderRequest {
  * - table: a guest at a known table (the QR on
  *   it): only a note; the waiter takes payment.
  * - kiosk: eat here or take away, a name, and
- *   the payments the kiosk takes.
+ *   the payments the kiosk takes, as big touch
+ *   steps (KioskSteps). `cardOff`: the card is
+ *   set up but its reader is down → the card
+ *   tile shows greyed out, with the reason.
  */
 export type CheckoutMode =
   | { kind: "full" }
   | { kind: "table"; table: string }
-  | { kind: "kiosk"; payments: readonly OrderRequest["payment"][] };
+  | { kind: "kiosk"; payments: readonly OrderRequest["payment"][]; cardOff?: boolean };
 
 export interface CheckoutSheetProps {
   open: boolean;
@@ -432,6 +442,23 @@ export function CheckoutSheet({ open, cart, mode = { kind: "full" }, onClose, on
             {t("success.again")}
           </button>
         </div>
+      ) : mode.kind === "kiosk" ? (
+        <KioskSteps
+          key={open ? "open" : "closed"}
+          cart={cart}
+          payments={payments}
+          cardOff={mode.cardOff === true}
+          orderType={orderType}
+          payment={payment}
+          name={name}
+          busy={busy}
+          failure={failure}
+          onOrderType={setOrderType}
+          onPayment={setPayment}
+          onName={setName}
+          onBack={onBack}
+          onPlace={() => void place()}
+        />
       ) : (
         <div className="flex min-h-full flex-col">
           <div className="flex items-center gap-2 px-3 pt-2">
@@ -523,11 +550,230 @@ export function CheckoutSheet({ open, cart, mode = { kind: "full" }, onClose, on
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-(--mr-primary) font-bold text-(--mr-on-primary) shadow-md disabled:opacity-70"
             >
               {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-              {busy && mode.kind === "kiosk" && payment === "card" ? t("checkout.payingCard") : t(atTable ? "checkout.sendTable" : "checkout.place", { total: price(subtotal) })}
+              {t(atTable ? "checkout.sendTable" : "checkout.place", { total: price(subtotal) })}
             </button>
           </div>
         </div>
       )}
     </BottomSheet>
+  );
+}
+
+/* ------------------------------------------
+ * KIOSK CHECKOUT — big touch steps
+ * ------------------------------------------
+ * ① eat here / take away ② how to pay (only
+ * what the kiosk takes now; the card greyed out
+ * with its reason while the reader is down)
+ * ③ a name (optional) ④ review and confirm.
+ * Tapping a choice moves on; Back goes one step
+ * back (from the first: to the cart).
+ */
+type KioskStep = "type" | "pay" | "name" | "confirm";
+
+interface KioskStepsProps {
+  cart: CartState;
+  payments: readonly OrderRequest["payment"][];
+  cardOff: boolean;
+  orderType: OrderRequest["orderType"];
+  payment: OrderRequest["payment"];
+  name: string;
+  busy: boolean;
+  failure: string | null;
+  onOrderType: (value: OrderRequest["orderType"]) => void;
+  onPayment: (value: OrderRequest["payment"]) => void;
+  onName: (value: string) => void;
+  onBack: () => void;
+  onPlace: () => void;
+}
+
+function BigChoice({ on, disabled = false, icon, label, hint, onClick }: { on: boolean; disabled?: boolean; icon: React.ReactNode; label: string; hint?: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      disabled={disabled}
+      onClick={onClick}
+      className={`flex min-h-36 flex-1 flex-col items-center justify-center gap-2 rounded-3xl p-5 text-center transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${on ? "bg-(--mr-primary) text-(--mr-on-primary) shadow-lg" : "bg-(--mr-surface) ring-2 ring-(--mr-border)"}`}
+    >
+      {icon}
+      <span className="text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{label}</span>
+      {hint && <span className={`text-base ${on ? "" : "text-(--mr-muted)"}`}>{hint}</span>}
+    </button>
+  );
+}
+
+function KioskSteps({ cart, payments, cardOff, orderType, payment, name, busy, failure, onOrderType, onPayment, onName, onBack, onPlace }: KioskStepsProps) {
+  const { t, price } = useDigital();
+  const { subtotal } = cartTotals(cart);
+
+  // one way to pay and nothing greyed out → no question to ask
+  const steps: KioskStep[] = payments.length > 1 || cardOff ? ["type", "pay", "name", "confirm"] : ["type", "name", "confirm"];
+  const [step, setStep] = useState<KioskStep>("type");
+  const at = Math.max(0, steps.indexOf(step));
+  const next = () => setStep(steps[Math.min(at + 1, steps.length - 1)]);
+  const back = () => (at === 0 ? onBack() : setStep(steps[at - 1]));
+  const icon = "size-12";
+  const titles: Record<KioskStep, string> = { type: t("checkout.orderType"), pay: t("checkout.kioskPayTitle"), name: t("checkout.kioskNameTitle"), confirm: t("checkout.kioskReview") };
+  const paymentIcon = payment === "card" ? <CreditCard className="size-5" aria-hidden="true" /> : <Banknote className="size-5" aria-hidden="true" />;
+  const paymentLabel = payment === "card" ? t("checkout.kioskCard") : t("checkout.kioskCash");
+  const chip = "flex min-h-12 items-center gap-2 rounded-full bg-(--mr-primary-soft) px-5 text-(--mr-primary-text)";
+
+  return (
+    <div className="flex min-h-full flex-col">
+      <div className="flex items-center gap-3 px-3 pt-3">
+        <button type="button" onClick={back} disabled={busy} aria-label={t("checkout.back")} className="flex size-14 shrink-0 items-center justify-center rounded-full bg-(--mr-surface) ring-1 ring-(--mr-border) disabled:opacity-50">
+          <ArrowLeft className="size-7 rtl:rotate-180" aria-hidden="true" />
+        </button>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-(--mr-muted)">{t("checkout.kioskStep", { step: at + 1, count: steps.length })}</p>
+          <h2 className="text-3xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{titles[step]}</h2>
+        </div>
+      </div>
+      <ol aria-hidden="true" className="flex gap-2 px-5 pt-3">
+        {steps.map((value, index) => (
+          <li key={value} className={`h-2 flex-1 rounded-full ${index <= at ? "bg-(--mr-primary)" : "bg-(--mr-border)"}`} />
+        ))}
+      </ol>
+
+      <div className="flex-1 space-y-5 px-5 py-6">
+        {step === "type" && (
+          <div className="flex flex-col gap-4 @md/mr:flex-row">
+            <BigChoice
+              on={orderType === "takeaway"}
+              icon={<ShoppingBag className={icon} aria-hidden="true" />}
+              label={t("checkout.takeaway")}
+              hint={t("checkout.kioskTakeawayHint")}
+              onClick={() => {
+                onOrderType("takeaway");
+                next();
+              }}
+            />
+            <BigChoice
+              on={orderType === "dine_in"}
+              icon={<UtensilsCrossed className={icon} aria-hidden="true" />}
+              label={t("checkout.dineIn")}
+              hint={t("checkout.kioskDineInHint")}
+              onClick={() => {
+                onOrderType("dine_in");
+                next();
+              }}
+            />
+          </div>
+        )}
+
+        {step === "pay" && (
+          <div className="flex flex-col gap-4 @md/mr:flex-row">
+            {payments.includes("counter") && (
+              <BigChoice
+                on={payment === "counter"}
+                icon={<Banknote className={icon} aria-hidden="true" />}
+                label={t("checkout.kioskCash")}
+                hint={t("checkout.kioskCashHint")}
+                onClick={() => {
+                  onPayment("counter");
+                  next();
+                }}
+              />
+            )}
+            {(payments.includes("card") || cardOff) && (
+              <BigChoice
+                on={!cardOff && payment === "card"}
+                disabled={cardOff}
+                icon={<CreditCard className={icon} aria-hidden="true" />}
+                label={t("checkout.kioskCard")}
+                hint={cardOff ? t("checkout.kioskCardOff") : t("checkout.kioskCardHint")}
+                onClick={() => {
+                  onPayment("card");
+                  next();
+                }}
+              />
+            )}
+          </div>
+        )}
+
+        {step === "name" && (
+          <form
+            className="space-y-4"
+            onSubmit={(event) => {
+              event.preventDefault();
+              next();
+            }}
+          >
+            <label className="block space-y-2">
+              <span className="text-lg text-(--mr-muted)">{t("checkout.kioskNameHint")}</span>
+              <input value={name} maxLength={60} onChange={(event) => onName(event.target.value)} autoComplete="off" enterKeyHint="next" className="h-16 w-full rounded-2xl bg-(--mr-surface) px-5 text-2xl ring-2 ring-(--mr-border) outline-none focus:ring-(--mr-primary)" />
+            </label>
+            <button type="submit" className="h-16 w-full rounded-full bg-(--mr-primary) text-xl font-bold text-(--mr-on-primary) shadow-md">
+              {name.trim() ? t("checkout.kioskNext") : t("checkout.kioskSkip")}
+            </button>
+          </form>
+        )}
+
+        {step === "confirm" && (
+          <div className="space-y-4">
+            <ul className="divide-y divide-(--mr-border) rounded-3xl bg-(--mr-surface) px-5 ring-1 ring-(--mr-border)">
+              {cart.lines.map((line) => (
+                <li key={line.key} className="flex items-start gap-3 py-3 text-lg">
+                  <span className="font-bold tabular-nums" dir="ltr">{line.qty}×</span>
+                  <span className="min-w-0 flex-1">
+                    <bdi className="font-semibold">{line.name}</bdi>
+                    {line.options.length > 0 && <span className="block text-sm text-(--mr-muted)">{line.options.map((option) => option.name).join(" · ")}</span>}
+                  </span>
+                  <span className="shrink-0 tabular-nums">{price(line.unitPrice * BigInt(line.qty))}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-2 text-lg font-bold">
+              <button type="button" onClick={() => setStep("type")} className={chip}>
+                {orderType === "takeaway" ? <ShoppingBag className="size-5" aria-hidden="true" /> : <UtensilsCrossed className="size-5" aria-hidden="true" />}
+                {t(orderType === "takeaway" ? "checkout.takeaway" : "checkout.dineIn")}
+              </button>
+              {steps.includes("pay") ? (
+                <button type="button" onClick={() => setStep("pay")} className={chip}>
+                  {paymentIcon}
+                  {paymentLabel}
+                </button>
+              ) : (
+                <span className={chip}>
+                  {paymentIcon}
+                  {paymentLabel}
+                </span>
+              )}
+              {name.trim() && (
+                <button type="button" onClick={() => setStep("name")} className={chip}>
+                  <bdi>{name.trim()}</bdi>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {failure && (
+          <p role="alert" className="rounded-2xl bg-(--mr-primary-soft) p-4 text-lg font-semibold text-(--mr-accent-text)">
+            {failure}
+          </p>
+        )}
+      </div>
+
+      {step === "confirm" && (
+        <div className="sticky bottom-0 space-y-2 border-t border-(--mr-border) bg-(--mr-bg) p-4">
+          <div className="flex items-center justify-between text-2xl font-bold">
+            <span>{t("checkout.total")}</span>
+            <span>{price(subtotal)}</span>
+          </div>
+          <p className="text-sm text-(--mr-muted)">{t("checkout.kioskTotalHint")}</p>
+          <button
+            type="button"
+            onClick={onPlace}
+            disabled={busy}
+            className="flex min-h-16 w-full items-center justify-center gap-3 rounded-full bg-(--mr-primary) py-4 text-2xl font-bold text-(--mr-on-primary) shadow-lg disabled:opacity-70"
+          >
+            {busy && <Loader2 className="size-6 animate-spin" aria-hidden="true" />}
+            {busy && payment === "card" ? t("checkout.payingCard") : t("checkout.kioskConfirm")}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

@@ -23,7 +23,7 @@ import type {
  * is at the counter, the open shift and
  * drawer, and the order being rung up.
  */
-export type PosView = "floor" | "order" | "orders" | "calls" | "drawer" | "reports" | "device";
+export type PosView = "floor" | "order" | "orders" | "online" | "bookings" | "calls" | "drawer" | "reports" | "device";
 
 export interface DraftOrder {
   type: CounterOrderType;

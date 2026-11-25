@@ -1,4 +1,8 @@
 import {
+  getApiClient,
+} from "@onsetway/api-client";
+
+import {
   useQuery,
 } from "@tanstack/react-query";
 
@@ -40,15 +44,36 @@ import {
  */
 export type EmailStatus = "not_sent" | "sent" | "failed" | "viewed" | "responded" | "no_response";
 
+export const RFQ_EMAIL_ERRORS = ["SUPPLIER_EMAIL_MISSING", "RFQ_BASE_URL_NOT_CONFIGURED", "EMAIL_DELIVERY_FAILED"] as const;
+
+/*
+ * The text key for a failed email: a known
+ * reason, else "other" (the code is shown).
+ */
+export function emailErrorKey(code: string | null | undefined): string | null {
+  if (!code) return null;
+
+  return (RFQ_EMAIL_ERRORS as readonly string[]).includes(code) ? `rfqs.emailError.${code}` : "rfqs.emailError.other";
+}
+
 export interface RfqSupplier {
   supplier_id: string;
   name: string;
   has_quote: boolean;
   email_to: string | null;
   email_status: EmailStatus;
+
+  /*
+   * Why the email failed (only when failed;
+   * cleared after a send that works).
+   */
+  email_error?: string | null;
   sent_at: string | null;
   viewed_at: string | null;
   responded_at: string | null;
+  attachments?: RfqAttachment[];
+  quote_mode?: QuoteMode | null;
+  total_amount?: string | null;
 }
 
 export interface RfqLine {
@@ -84,6 +109,41 @@ export interface RfqQuote {
   subtotal: string;
   received_at: string;
   lines: RfqQuoteLine[];
+  quote_mode?: QuoteMode | null;
+  total_amount?: string | null;
+}
+
+/*
+ * 2026-11-16: a supplier may answer with
+ * prices, a file, or both.
+ */
+export type QuoteMode = "lines" | "file" | "both";
+
+export interface RfqAttachment {
+  id: string;
+  file_name: string;
+  size_bytes: number;
+  content_type: string;
+  uploaded_at: string;
+}
+
+export const ATTACHMENT_MAX_BYTES = 10 * 1024 * 1024;
+export const ATTACHMENT_MAX_FILES = 5;
+export const ATTACHMENT_ACCEPT = ".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv,.docx";
+const ATTACHMENT_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "xlsx", "xls", "csv", "docx"];
+
+/*
+ * Checked before sending (the server checks
+ * the real content again).
+ */
+export function attachmentProblem(file: { name: string; size: number }, count: number): "type" | "size" | "limit" | null {
+  if (count >= ATTACHMENT_MAX_FILES) return "limit";
+
+  const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
+
+  if (!ATTACHMENT_EXTENSIONS.includes(extension)) return "type";
+
+  return file.size > ATTACHMENT_MAX_BYTES ? "size" : null;
 }
 
 export interface RfqListItem {
@@ -171,6 +231,7 @@ export interface QuoteValues {
   payment_terms_days: string;
   notes: string;
   lines: QuoteLineValues[];
+  total_amount?: string;
 }
 
 /*
@@ -178,23 +239,35 @@ export interface QuoteValues {
  * rows stay out. Each quoted line needs a price
  * and a tax group (§5.8). null = not sendable.
  */
-export function quoteBody(values: QuoteValues): Record<string, unknown> | null {
+/*
+ * taxOptional: the supplier's public page
+ * doesn't ask for a tax group (the restaurant
+ * knows its items' tax); it's left out when
+ * empty.
+ */
+export function quoteBody(values: QuoteValues, options: { taxOptional?: boolean; hasFiles?: boolean } = {}): Record<string, unknown> | null {
   const lines = [];
 
   for (const line of values.lines) {
     if (!line.unit_price.trim()) continue;
-    if (!DECIMAL.test(line.unit_price.trim()) || !line.tax_group_code) return null;
+    if (!DECIMAL.test(line.unit_price.trim()) || (!line.tax_group_code && !options.taxOptional)) return null;
     if (line.lead_time_days && !(/^\d+$/.test(line.lead_time_days) && Number(line.lead_time_days) <= 365)) return null;
 
     lines.push({
       rfq_line_id: line.rfq_line_id,
       unit_price: toNumber(line.unit_price),
-      tax_group_code: line.tax_group_code,
+      ...(line.tax_group_code ? { tax_group_code: line.tax_group_code } : {}),
       ...(line.lead_time_days ? { lead_time_days: Number(line.lead_time_days) } : {}),
     });
   }
 
-  if (!lines.length) return null;
+  /*
+   * No prices is fine when a file is attached
+   * (2026-11-16): the restaurant enters them
+   * from the file.
+   */
+  if (!lines.length && !options.hasFiles) return null;
+  if (values.total_amount?.trim() && !DECIMAL.test(values.total_amount.trim())) return null;
   if (values.payment_terms_days && !(/^\d+$/.test(values.payment_terms_days) && Number(values.payment_terms_days) <= 365)) return null;
 
   return {
@@ -202,7 +275,8 @@ export function quoteBody(values: QuoteValues): Record<string, unknown> | null {
     ...(values.valid_until ? { valid_until: values.valid_until } : {}),
     ...(values.payment_terms_days ? { payment_terms_days: Number(values.payment_terms_days) } : {}),
     ...(values.notes.trim() ? { notes: values.notes.trim() } : {}),
-    lines,
+    ...(values.total_amount?.trim() ? { total_amount: toNumber(values.total_amount) } : {}),
+    ...(lines.length ? { lines } : {}),
   };
 }
 
@@ -280,8 +354,20 @@ export interface PublicRfq {
   notes: string | null;
   open: boolean;
   supplier_name: string;
+
+  /*
+   * Asked from the backend: the language the
+   * email was sent in, and the tax groups the
+   * supplier may pick (the signed-in list
+   * can't be read without a session).
+   */
+  language?: string | null;
+  tax_groups?: { code: string; name?: string | null; name_ar?: string | null; name_en?: string | null }[] | null;
   lines: { rfq_line_id: string; line_no: number; item_name: string; qty: string; uom_symbol: string | null; notes: string | null }[];
+  my_attachments?: RfqAttachment[];
   my_quote?: {
+    quote_mode?: QuoteMode | null;
+    total_amount?: string | null;
     valid_until: string | null;
     payment_terms_days: number | null;
     notes: string | null;
@@ -291,6 +377,41 @@ export interface PublicRfq {
 
 export function usePublicRfq(token: string) {
   return useQuery({ queryKey: ["public-rfq", token], queryFn: () => apiGet<PublicRfq>(`/public/rfq-responses/${token}`), retry: false });
+}
+
+export function useUploadRfqFile(token: string) {
+  return usePurMutation((file: File) => {
+    const form = new FormData();
+
+    form.append("file", file, file.name);
+
+    /*
+     * The client defaults to JSON, which drops
+     * the file (FILE_REQUIRED): say multipart.
+     */
+    return apiSend<RfqAttachment>("post", `/public/rfq-responses/${token}/attachments`, form, { "Content-Type": "multipart/form-data" });
+  });
+}
+
+export function useDeleteRfqFile(token: string) {
+  return usePurMutation((id: string) => apiSend<{ ok: boolean }>("delete", `/public/rfq-responses/${token}/attachments/${id}`));
+}
+
+/*
+ * Staff download: the file comes with the
+ * session, so fetch it and save the blob.
+ */
+export async function downloadRfqFile(rfqId: string, file: RfqAttachment): Promise<void> {
+  const { data } = await getApiClient().get<Blob>(`/purchasing/rfqs/${rfqId}/attachments/${file.id}/download`, { responseType: "blob" });
+  const url = URL.createObjectURL(data);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = file.file_name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
 }
 
 export function useAnswerPublicRfq(token: string) {

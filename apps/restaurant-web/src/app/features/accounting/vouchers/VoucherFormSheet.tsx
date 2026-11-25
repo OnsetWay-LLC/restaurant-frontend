@@ -1,8 +1,4 @@
 import {
-  useMemo,
-} from "react";
-
-import {
   Controller,
   useWatch,
 } from "react-hook-form";
@@ -48,7 +44,6 @@ import {
 } from "../../purchasing/suppliers/suppliers.queries";
 
 import {
-  MAPPING_GROUPS,
   type Book,
 } from "../accounting.types";
 
@@ -72,13 +67,24 @@ import {
 } from "./vouchers.api";
 
 import {
+  keepAccountFor,
+} from "./method-accounts";
+
+import {
+  PayingAccountNotice,
+} from "./PayingAccountNotice";
+
+import {
+  usePayingAccountHint,
+  usePayingAccounts,
+} from "./use-paying-accounts";
+
+import {
   PARTY_TYPES,
   PAYMENT_METHODS,
   type CashVoucher,
   type VoucherKind,
 } from "./vouchers.types";
-
-const CASH_KEYS: readonly string[] = MAPPING_GROUPS.cash;
 
 /*
  * ==========================================
@@ -158,14 +164,18 @@ export function VoucherFormSheet({
   const employees =
     useEmployees({ page: 1, limit: 100 }, values.partyType === "employee");
 
-  const cashAccounts =
-    useMemo(
-      () =>
-        (accounts.data ?? []).filter(
-          (account) => account.type === "asset" && (account.cashFlowClass === "cash" || CASH_KEYS.includes(account.systemKey ?? "")),
-        ),
-      [accounts.data],
-    );
+  /*
+   * 2026-11-23 §1: the method narrows the
+   * list (cash → 1101 boxes; the others →
+   * 1102 banks, or 1103 collections when
+   * receiving), so PAYMENT_METHOD_ACCOUNT_MISMATCH
+   * can't happen.
+   */
+  const paying =
+    usePayingAccounts({ bookId: book.branchId, method: values.method, direction: values.kind });
+
+  const payingHint =
+    usePayingAccountHint(values.method, values.kind);
 
   const parties =
     values.partyType === "supplier"
@@ -205,7 +215,10 @@ export function VoucherFormSheet({
             dir={i18n.dir()}
             tone="primary"
             value={field.value}
-            onValueChange={(value) => field.onChange(value)}
+            onValueChange={(value) => {
+              field.onChange(value);
+              form.setValue("cashAccountId", keepAccountFor(paying.all, form.getValues("cashAccountId"), form.getValues("method"), value as VoucherKind));
+            }}
             options={[
               { value: "receipt", label: t("vouchers.kinds.receipt") },
               { value: "payment", label: t("vouchers.kinds.payment") },
@@ -230,6 +243,47 @@ export function VoucherFormSheet({
           />
         </FormField>
 
+        <FormField
+          id="voucher-amount"
+          label={t("vouchers.fields.amount")}
+          description={t("vouchers.amountHint")}
+          required
+          error={fieldErrorText(errors.amount, t)}
+        >
+          <Input
+            id="voucher-amount"
+            dir="ltr"
+            inputMode="decimal"
+            autoComplete="off"
+            isInvalid={Boolean(errors.amount)}
+            {...form.register("amount")}
+          />
+        </FormField>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Controller
+          control={form.control}
+          name="method"
+          render={({ field }) => (
+            <FormField
+              id="voucher-method"
+              label={t("vouchers.fields.method")}
+            >
+              <Select
+                aria-label={t("vouchers.fields.method")}
+                dir={i18n.dir()}
+                value={field.value}
+                onValueChange={(value) => {
+                  field.onChange(value);
+                  form.setValue("cashAccountId", keepAccountFor(paying.all, form.getValues("cashAccountId"), value, values.kind));
+                }}
+                options={PAYMENT_METHODS.map((value) => ({ value, label: t(`vouchers.methods.${value}`) }))}
+              />
+            </FormField>
+          )}
+        />
+
         <Controller
           control={form.control}
           name="cashAccountId"
@@ -237,20 +291,29 @@ export function VoucherFormSheet({
             <FormField
               id="voucher-cash"
               label={t("vouchers.fields.cash")}
+              description={payingHint}
               required
               error={fieldErrorText(errors.cashAccountId, t)}
             >
               <AccountPicker
                 id="voucher-cash"
-                accounts={cashAccounts}
+                accounts={paying.accounts}
                 value={field.value}
                 onChange={field.onChange}
+                disabled={paying.isPending}
                 isInvalid={Boolean(errors.cashAccountId)}
               />
             </FormField>
           )}
         />
       </div>
+
+      <PayingAccountNotice
+        problem={paying.problem}
+        method={values.method}
+        direction={values.kind}
+        onRetry={paying.retry}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Controller
@@ -347,44 +410,6 @@ export function VoucherFormSheet({
           )}
         />
       )}
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <FormField
-          id="voucher-amount"
-          label={t("vouchers.fields.amount")}
-          description={t("vouchers.amountHint")}
-          required
-          error={fieldErrorText(errors.amount, t)}
-        >
-          <Input
-            id="voucher-amount"
-            dir="ltr"
-            inputMode="decimal"
-            autoComplete="off"
-            isInvalid={Boolean(errors.amount)}
-            {...form.register("amount")}
-          />
-        </FormField>
-
-        <Controller
-          control={form.control}
-          name="method"
-          render={({ field }) => (
-            <FormField
-              id="voucher-method"
-              label={t("vouchers.fields.method")}
-            >
-              <Select
-                aria-label={t("vouchers.fields.method")}
-                dir={i18n.dir()}
-                value={field.value}
-                onValueChange={field.onChange}
-                options={PAYMENT_METHODS.map((value) => ({ value, label: t(`vouchers.methods.${value}`) }))}
-              />
-            </FormField>
-          )}
-        />
-      </div>
 
       <FormField
         id="voucher-reference"

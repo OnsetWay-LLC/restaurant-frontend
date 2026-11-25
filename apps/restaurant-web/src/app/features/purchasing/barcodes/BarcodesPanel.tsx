@@ -67,6 +67,10 @@ import {
   type PurBarcode,
 } from "./pur-barcodes";
 
+import {
+  useInventoryLookups,
+} from "../../inventory/use-inventory-lookups";
+
 /*
  * ==========================================
  * PURCHASING BARCODES — list / add / delete (X4 §2)
@@ -96,6 +100,13 @@ export function PurchaseBarcodesPanel({
 
   const canManage =
     useCan(PUR.barcodeManage);
+
+  /*
+   * Older replies send uom_id without
+   * uom_code: show the unit's name then.
+   */
+  const lookups =
+    useInventoryLookups({ withItems: false });
 
   const itemList =
     useItemBarcodes(scope.kind === "item" ? scope.itemId : "", scope.kind === "item");
@@ -196,7 +207,7 @@ export function PurchaseBarcodesPanel({
                     </div>
                   </TableCell>
                   <TableCell>{t(`barcodes.types.${row.barcode_type}`)}</TableCell>
-                  <TableCell dir="ltr">{row.uom_code ?? "—"}</TableCell>
+                  <TableCell>{row.uom_code ? <bdi dir="ltr">{row.uom_code}</bdi> : (lookups.unitOf(row.uom_id)?.name ?? "—")}</TableCell>
                   {scope.kind === "item" && <TableCell><bdi>{row.supplier_name ?? t("barcodes.anySupplier")}</bdi></TableCell>}
                   {canManage && (
                     <TableCell>

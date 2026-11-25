@@ -14,6 +14,8 @@ import {
   lineFromLookup,
   type BarcodeLookup,
   type BarcodeValues,
+  guessBarcodeType,
+  scanSupplierFor,
 } from "./pur-barcodes";
 
 describe("purchasing barcodes (X4 §2)", () => {
@@ -93,5 +95,27 @@ describe("purchasing barcodes (X4 §2)", () => {
     expect(asList([1, 2])).toEqual([1, 2]);
     expect(asList({ items: [3] })).toEqual([3]);
     expect(asList(null)).toEqual([]);
+  });
+});
+
+describe("barcode type from the code (new item)", () => {
+  it("valid GTINs by length and check digit, otherwise Code 128", () => {
+    expect(guessBarcodeType("4006381333931")).toBe("ean13");
+    expect(guessBarcodeType("4006381333932")).toBe("code128");
+    expect(guessBarcodeType("036000291452")).toBe("upc");
+    expect(guessBarcodeType("96385074")).toBe("ean8");
+    expect(guessBarcodeType("OIL-1L")).toBe("code128");
+  });
+});
+
+describe("supplier from a scan (order with no supplier yet)", () => {
+  const base = { barcode: "1", item: { id: "i", sku: null, name: "Oil", base_uom_code: "L", moving_avg_cost: null, requires_batch_tracking: false }, unit: { uom_id: "u", uom_code: "L", factor_to_base: "1", is_base_unit: true }, selected_supplier_id: null, tax_group_code: null, last_purchase: null, stock: null, open_order_lines: [] };
+  const supplier = (id: string, preferred: boolean) => ({ supplier_id: id, supplier_name: id, supplier_item_id: id, agreed_price: null, min_order_qty: null, lead_time_days: null, tax_group_code: null, is_preferred: preferred, price_expired: false, barcode_registered: true });
+
+  it("the server's choice, then the preferred, then the only one", () => {
+    expect(scanSupplierFor({ ...base, selected_supplier_id: "s9", suppliers: [supplier("s1", true)] } as never)).toBe("s9");
+    expect(scanSupplierFor({ ...base, suppliers: [supplier("s1", false), supplier("s2", true)] } as never)).toBe("s2");
+    expect(scanSupplierFor({ ...base, suppliers: [supplier("s1", false)] } as never)).toBe("s1");
+    expect(scanSupplierFor({ ...base, suppliers: [supplier("s1", false), supplier("s2", false)] } as never)).toBeNull();
   });
 });

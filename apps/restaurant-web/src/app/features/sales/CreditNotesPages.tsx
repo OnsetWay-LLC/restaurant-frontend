@@ -101,6 +101,7 @@ import {
   amountOf,
   CREDIT_NOTE_STATUSES,
   creditNoteActions,
+  goodsReturnKey,
   invoiceBalance,
   nonZeroAmount,
   numberOf,
@@ -356,6 +357,7 @@ export function CreditNoteDetailPage() {
                         {note.refunded_amount != null && <Fact label={t("fields.refunded")} value={<Money value={note.refunded_amount} />} />}
                         {note.available_credit != null && <Fact label={t("fields.creditLeft")} value={<Money value={note.available_credit} />} />}
                         {note.journal_entry_id !== undefined && <Fact label={t("fields.entry")} value={<EntryLink id={note.journal_entry_id} />} />}
+                        {goodsReturnKey(note) && <Fact label={t("creditNotes.goodsReturned")} value={t(goodsReturnKey(note) ?? "")} />}
                         <Fact label={t("fields.reason")} value={note.reason} />
                       </dl>
                       {note.lines?.length ? (

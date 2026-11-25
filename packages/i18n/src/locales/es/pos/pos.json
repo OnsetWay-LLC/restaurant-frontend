@@ -17,7 +17,9 @@
     "drawer": "Turno y caja",
     "reports": "Informes",
     "device": "Dispositivo",
-    "lock": "Bloquear pantalla"
+    "lock": "Bloquear pantalla",
+    "online": "Pedidos en línea",
+    "bookings": "Reservas"
   },
   "top": {
     "search": "Buscar en el menú",
@@ -54,7 +56,10 @@
     "modeAccount": "Tu cuenta",
     "registered": "Clave del dispositivo guardada",
     "yes": "Sí",
-    "no": "No"
+    "no": "No",
+    "branchPrinters": "Impresoras de la sucursal",
+    "branchPrintersHint": "Añade una impresora de recibos, cocina o etiquetas con los mismos pasos de configuración que en la administración.",
+    "addPrinter": "Añadir impresora"
   },
   "lock": {
     "title": "Introduce tu PIN",
@@ -438,7 +443,8 @@
     "thanks": "Gracias por su visita",
     "copy": "COPIA {{stamp}}",
     "taxNumber": "N.º fiscal",
-    "commercialRegister": "Reg. mercantil"
+    "commercialRegister": "Reg. mercantil",
+    "trackOrder": "Sigue tu pedido 📱"
   },
   "refund": {
     "title": "Reembolso",
@@ -502,6 +508,7 @@
     "empty": "No hay pedidos aquí",
     "filter": {
       "open": "Abiertos",
+      "kiosk": "Quiosco · en espera",
       "parked": "En espera",
       "paid": "Pagados",
       "all": "Todos"
@@ -1152,5 +1159,93 @@
     "shortPlain": "No hay suficiente stock de uno de los productos. No se envió nada a cocina.",
     "shortPay": "No hay suficiente stock de {{item}}. Los productos pendientes no se enviaron y no se cobró nada. El pedido sigue abierto.",
     "shortPayPlain": "No hay suficiente stock de uno de los productos. Los productos pendientes no se enviaron y no se cobró nada. El pedido sigue abierto."
+  },
+  "kiosk": {
+    "badge": "Quiosco",
+    "payAtCounter": "Quiosco · pagar en caja",
+    "collectHint": "Cobra el pago y envíalo a cocina"
+  },
+  "online": {
+    "title": "Pedidos en línea",
+    "hint": "Del sitio web y la app del restaurante. Acepta un pedido para que sea tuyo y se envíe a cocina.",
+    "filter": {
+      "active": "Activos",
+      "new": "Nuevos",
+      "kitchen": "En cocina",
+      "ready": "Listos",
+      "done": "Terminados",
+      "all": "Todos"
+    },
+    "denied": "No puedes ver los pedidos en línea",
+    "deniedHint": "Pide a un encargado el permiso «Ver pedidos en línea».",
+    "emptyNew": "No hay pedidos en línea nuevos ahora.",
+    "empty": "No hay pedidos aquí.",
+    "status": {
+      "awaiting_payment": "Esperando pago",
+      "received": "Nuevo — esperando aceptación",
+      "accepted": "Aceptado",
+      "preparing": "En preparación",
+      "ready": "Listo",
+      "completed": "Completado",
+      "cancelled": "Cancelado",
+      "rejected": "Rechazado",
+      "payment_failed": "Pago fallido"
+    },
+    "waited": "hace {{count}} min",
+    "type": {
+      "delivery": "A domicilio",
+      "pickup": "Recoger",
+      "dine_in": "En el local"
+    },
+    "paid": "Pagado",
+    "cashDue": "Efectivo a la entrega",
+    "scheduled": "Programado: {{time}}",
+    "pickupHere": "El cliente lo recoge en la sucursal.",
+    "deliveryFee": "Envío {{fee}}",
+    "rejectReason": "Motivo (lo ve el cliente, opcional)",
+    "keep": "Volver",
+    "reject": "Rechazar",
+    "accept": "Aceptar y enviar a cocina",
+    "openOnTill": "Abrir en la caja",
+    "needShift": "Abre primero el turno y la caja para aceptar pedidos.",
+    "sent": "Pedido {{no}} aceptado y enviado a cocina.",
+    "rejected": "Pedido {{no}} rechazado.",
+    "note": {
+      "web": "En línea",
+      "delivery": "Entrega",
+      "pickup": "Recoger en sucursal"
+    },
+    "alarm": {
+      "title": "Nuevo pedido en línea {{no}}",
+      "more": "En espera: {{count}}",
+      "open": "Ver pedido",
+      "sound": "Activar sonido"
+    }
+  },
+  "bookings": {
+    "title": "Reservas de mesa",
+    "summary": "Reservas: {{count}} · Personas: {{people}}",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "denied": "No puedes ver las reservas",
+    "deniedHint": "Pide a un encargado el permiso «Gestionar reservas de mesa».",
+    "empty": "No hay reservas este día.",
+    "inMinutes": "en {{count}} min",
+    "dueNow": "Llega ahora",
+    "group": {
+      "soon": "En menos de una hora",
+      "now": "En sala",
+      "later": "Más tarde hoy",
+      "past": "Terminada"
+    },
+    "status": {
+      "cancelled": "Cancelada",
+      "completed": "Completada",
+      "no_show": "No se presentó",
+      "seated": "Sentado"
+    },
+    "noName": "Sin nombre",
+    "people": "Personas: {{count}}",
+    "code": "Código {{code}}"
   }
 }

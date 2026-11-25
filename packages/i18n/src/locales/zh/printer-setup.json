@@ -1,0 +1,561 @@
+{
+  "title": "设置打印机",
+  "titleResume": "完成 {{name}} 的设置",
+  "description": "填写打印机信息，说明它打印什么、由谁使用，选择纸张以及纸上显示的内容。",
+  "editTitle": "{{name}}",
+  "editDescription": "修改任意部分，查看旁边的纸张效果后保存。",
+  "readOnly": "你可以查看打印机设置，但不能修改。",
+  "recommended": "推荐",
+  "purposeChange": "更改打印内容会保留纸张尺寸，并打开新纸张的所有元素。",
+  "saved": "{{name}} 已设置完成，可以使用。",
+  "savedEdit": "{{name}} 已保存。",
+  "notFound": "这台打印机已不在此门店。",
+  "finishHint": "这台打印机的纸张尚未设置。请检查每个标签页，然后点击“保存并启用”。",
+  "restored": {
+    "title": "我们保留了你未完成的设置。",
+    "body": "从上次停下的地方继续，或重新开始。",
+    "startOver": "重新开始"
+  },
+  "nav": {
+    "label": "设置步骤",
+    "tabs": "打印机设置项",
+    "back": "上一步",
+    "next": "下一步",
+    "saveNext": "保存打印机并继续",
+    "finish": "保存并启用",
+    "save": "保存更改",
+    "edit": "编辑",
+    "cancel": "取消",
+    "toList": "返回打印机列表",
+    "progress": "第 {{step}} 步，共 {{total}} 步",
+    "needsLook": "需要检查"
+  },
+  "steps": {
+    "purpose": {
+      "title": "它要打印什么？",
+      "short": "打印内容",
+      "hint": "每台打印机只打印一种纸张。选择后，后续步骤会随之调整。"
+    },
+    "printer": {
+      "title": "打印机",
+      "short": "打印机",
+      "hint": "为它命名并说明连接方式。继续时会保存打印机，以便打印测试页。"
+    },
+    "users": {
+      "title": "谁在使用？",
+      "short": "使用者",
+      "hint": "选择在这台打印机上打印的设备或工位。"
+    },
+    "paper": {
+      "title": "纸张",
+      "short": "纸张",
+      "hint": "打印机中装的纸张以及每次打印的份数。"
+    },
+    "content": {
+      "title": "纸上显示的内容",
+      "short": "显示内容",
+      "hint": "打开或关闭每个元素，即时查看纸张变化。"
+    },
+    "texts": {
+      "title": "语言和文字",
+      "short": "语言和文字",
+      "hint": "纸张的打印语言以及你自己的结束语。"
+    },
+    "review": {
+      "title": "检查并测试",
+      "short": "检查并测试",
+      "hint": "检查所有内容，打印一张测试小票，然后保存并启用。"
+    }
+  },
+  "purposes": {
+    "kiosk_receipts": {
+      "title": "自助点餐机小票",
+      "description": "顾客在自助点餐机上取走的小票。"
+    },
+    "customer_receipts": {
+      "title": "收银小票",
+      "description": "在收银台打印的小票或发票。"
+    },
+    "kitchen_tickets": {
+      "title": "厨房单",
+      "description": "各厨房工位据此制作的订单单据。"
+    },
+    "reports": {
+      "title": "报表",
+      "description": "在各屏幕上打印的结账单和报表。"
+    },
+    "labels": {
+      "title": "标签",
+      "description": "贴在杯子和袋子上的标签，显示菜品和订单号。"
+    }
+  },
+  "printer": {
+    "name": "打印机名称",
+    "nameHint": "让大家知道是哪台打印机，例如“1号点餐机打印机”。",
+    "nameError": "请使用 2 到 100 个字符。",
+    "branch": "门店",
+    "branchError": "请选择门店。",
+    "connection": "如何连接？",
+    "connections": {
+      "network": {
+        "title": "网络",
+        "description": "Wi-Fi 或网线，有 IP 地址。"
+      },
+      "usb": {
+        "title": "USB",
+        "description": "插在负责打印的设备上。"
+      },
+      "bluetooth": {
+        "title": "蓝牙",
+        "description": "已与负责打印的设备配对。"
+      }
+    },
+    "host": "IP 地址",
+    "hostHint": "见打印机的设置页（开机时按住进纸键即可打印）。",
+    "hostRequired": "请输入打印机的 IP 地址。",
+    "hostError": "请使用类似 192.168.1.50 的 IP 地址，不要有空格。",
+    "port": "端口",
+    "portHint": "通常为 9100。",
+    "portError": "请使用 1 到 65535 之间的端口。",
+    "device": "所连接的设备",
+    "deviceHint": {
+      "usb": "打印机数据线所连接的自助点餐机或收银设备。由该设备的浏览器打印，请在该设备上将其设为 Windows 默认打印机。",
+      "bluetooth": "与打印机配对的自助点餐机或收银设备。由该设备的浏览器打印，请在该设备上将其设为默认打印机。"
+    },
+    "deviceError": "请选择打印机所连接的设备。",
+    "isDefault": "此用途的默认打印机",
+    "isDefaultHint": "未选择其他打印机时用于“{{purpose}}”。之前的默认打印机将失去该标记。",
+    "isDefaultHintWizard": "未选择其他打印机时用于“{{purpose}}”。在保存并启用时生效；之前的默认打印机将失去该标记。",
+    "defaultBadge": "默认",
+    "active": "打印机已开启",
+    "activeHint": "关闭的打印机不会收到任何内容。",
+    "mode": {
+      "network": {
+        "title": "由服务器打印",
+        "body": "单据由服务器直接发送到打印机，设备上不会弹出打印窗口。"
+      },
+      "device": {
+        "title": "由设备通过浏览器打印",
+        "body": "自助点餐机、收银台或厨房屏幕使用自己的浏览器打印，因此该设备必须保持与这台打印机连接。"
+      },
+      "kioskTip": "在自助点餐机上，用此选项启动 Microsoft Edge，小票即可直接打印无需确认："
+    },
+    "devicePlaceholder": "选择设备",
+    "deviceKinds": {
+      "kiosk": "自助点餐机：{{name}}",
+      "terminal": "收银台：{{name}}"
+    },
+    "deviceNone": "此分店没有已注册的自助点餐机或收银设备。请先注册设备，或将打印机接入网络。"
+  },
+  "test": {
+    "page": "打印测试页",
+    "receipt": "打印测试小票",
+    "pageHintFirst": "先保存打印机，再发送测试页。",
+    "pageHint": "发送测试页以检查连接。",
+    "receiptHint": "按你选择的纸张、元素和文字打印一份样张。",
+    "printedPage": "测试页已发送到 {{name}}。",
+    "printedReceipt": "测试小票已发送到 {{name}}。",
+    "printedBody": "请确认纸张打印清晰。",
+    "failed": "{{name}} 未能打印。",
+    "failedBody": "请检查以下各项后重试：",
+    "checks": {
+      "network": {
+        "1": "打印机已开机、有纸且盖子已合上。",
+        "2": "它与餐厅服务器在同一网络中。",
+        "3": "IP 地址和端口与打印机设置页一致。"
+      },
+      "device": {
+        "1": "打印机已开机、有纸且盖子已合上。",
+        "2": "已插入设备或与设备配对。",
+        "3": "设备的浏览器中已选择这台打印机。"
+      }
+    },
+    "devicePrinted": "已发送到此设备打印。",
+    "devicePrintedBody": "{{name}} 通过此设备的浏览器打印。如果弹出打印窗口，请选择 {{name}} 并点击“打印”。如果没有出纸，请检查：",
+    "sheet": {
+      "title": "测试页",
+      "body": "如果能清楚看到这一行，说明打印机已连接到此设备并正常工作。"
+    }
+  },
+  "users": {
+    "loadError": "无法加载列表，请稍后再试。",
+    "kiosks": {
+      "title": "哪些自助点餐机在这里打印？",
+      "all": {
+        "title": "本门店所有自助点餐机",
+        "description": "所有点餐机，包括以后添加的。"
+      },
+      "selected": {
+        "title": "仅我选择的点餐机",
+        "description": "在下方选择。"
+      },
+      "pick": "自助点餐机",
+      "none": "本门店还没有自助点餐机。请在二维码和自助点餐机设置中添加。",
+      "pickError": "请至少选择一台自助点餐机。",
+      "conflict": "目前在 {{name}} 上打印。保存后改到这里。",
+      "conflictAll": "部分自助点餐机已在其他点餐机打印机上打印：{{names}}。保存后改到这里。"
+    },
+    "stations": {
+      "hint": "每个选中的工位都会在这台打印机上打印其单据。未选中的工位保留自己的打印机或使用默认厨房打印机。",
+      "none": "本门店还没有厨房工位。",
+      "current": "目前在 {{name}} 上打印",
+      "otherPrinter": "另一台打印机",
+      "noneChosen": "未选择工位：只有在它是默认打印机时，没有打印机的工位才会使用它。"
+    },
+    "terminals": {
+      "hint": "选中的收银设备会在这台打印机上打印顾客小票。",
+      "none": "本门店还没有收银设备。",
+      "noneChosen": "未选择：任何收银设备仍可选择这台打印机。"
+    }
+  },
+  "paper": {
+    "size": "纸张尺寸",
+    "sizes": {
+      "80mm": {
+        "title": "80 毫米卷纸",
+        "description": "常用的小票卷纸。"
+      },
+      "58mm": {
+        "title": "58 毫米卷纸",
+        "description": "适用于小型打印机的窄卷纸。"
+      },
+      "a4": {
+        "title": "A4 纸",
+        "description": "普通办公用纸。"
+      },
+      "a5": {
+        "title": "A5 纸",
+        "description": "半张 A4 纸。"
+      }
+    },
+    "autoCut": "每次打印后切纸",
+    "autoCutHint": "适用于带切刀的打印机。",
+    "copies": "份数",
+    "copiesHint": "每次打印的份数。",
+    "copiesCount_other": "{{count}} 份",
+    "less": "减少一份",
+    "more": "增加一份"
+  },
+  "content": {
+    "intro": "开始时所有元素都已打开，关闭你不需要的即可。",
+    "reset": "全部重新打开",
+    "locked": "始终显示",
+    "lockedHint": "没有它纸张就没有用处，因此不能关闭。",
+    "lockedEinvoice": "餐厅开具电子发票期间，法律要求必须显示。",
+    "orderNumberSize": "订单号大小",
+    "sizes": {
+      "large": "大",
+      "normal": "正常"
+    },
+    "groups": {
+      "header": "纸张顶部",
+      "order": "订单信息",
+      "items": "菜品",
+      "totals": "合计",
+      "payment": "付款",
+      "codes": "二维码",
+      "footer": "纸张底部",
+      "label": "标签上"
+    },
+    "elements": {
+      "logo": {
+        "label": "标志",
+        "hint": "顶部的餐厅标志。"
+      },
+      "restaurant_name": {
+        "label": "餐厅名称",
+        "hint": "与餐厅资料中的名称一致。"
+      },
+      "branch_name": {
+        "label": "门店名称",
+        "hint": "打印该单据的门店。"
+      },
+      "address_phone": {
+        "label": "地址和电话",
+        "hint": "门店的地址和电话号码。"
+      },
+      "tax_number": {
+        "label": "税号",
+        "hint": "餐厅的税务登记号。"
+      },
+      "order_number": {
+        "label": "订单号",
+        "hint": "叫号时使用的号码。"
+      },
+      "order_type": {
+        "label": "订单类型",
+        "hint": "堂食、外带或外送。"
+      },
+      "customer_name": {
+        "label": "顾客姓名",
+        "hint": "下单时留下的姓名。"
+      },
+      "date_time": {
+        "label": "日期和时间",
+        "hint": "下单的时间。"
+      },
+      "items": {
+        "label": "菜品",
+        "hint": "每个菜品及其数量和价格。"
+      },
+      "modifiers": {
+        "label": "加料和选项",
+        "hint": "每个菜品下的加料和选择。"
+      },
+      "unit_prices": {
+        "label": "单价",
+        "hint": "每个菜品下的单件价格。"
+      },
+      "item_notes": {
+        "label": "菜品备注",
+        "hint": "顾客为菜品写的备注。"
+      },
+      "subtotal": {
+        "label": "小计",
+        "hint": "税费和服务费之前的合计。"
+      },
+      "tax": {
+        "label": "税费",
+        "hint": "税额。"
+      },
+      "total": {
+        "label": "总计",
+        "hint": "应付金额。"
+      },
+      "payment_method": {
+        "label": "付款方式",
+        "hint": "银行卡、现金或其他。"
+      },
+      "card_details": {
+        "label": "银行卡",
+        "hint": "卡类型及后四位。"
+      },
+      "auth_code": {
+        "label": "授权码",
+        "hint": "刷卡终端返回的代码。"
+      },
+      "txn_ref": {
+        "label": "交易参考号",
+        "hint": "用于追踪刷卡付款。"
+      },
+      "tracking_qr": {
+        "label": "订单跟踪二维码",
+        "hint": "顾客扫码跟踪订单。"
+      },
+      "einvoice_qr": {
+        "label": "电子发票二维码",
+        "hint": "税务机关的二维码。"
+      },
+      "thanks_text": {
+        "label": "感谢语",
+        "hint": "你的结束语（在下一步设置）。"
+      },
+      "footer_note": {
+        "label": "底部备注",
+        "hint": "简短备注，如营业时间或 Wi-Fi。"
+      },
+      "invoice_number": {
+        "label": "发票号",
+        "hint": "销售发票的编号。"
+      },
+      "table": {
+        "label": "桌号",
+        "hint": "该订单的桌子。"
+      },
+      "cashier": {
+        "label": "收银员",
+        "hint": "收款的人。"
+      },
+      "discount": {
+        "label": "折扣",
+        "hint": "给予的折扣。"
+      },
+      "service_charge": {
+        "label": "服务费",
+        "hint": "如有，显示服务费金额。"
+      },
+      "change_due": {
+        "label": "找零",
+        "hint": "现金付款的找零。"
+      },
+      "rating_qr": {
+        "label": "评价二维码",
+        "hint": "顾客扫码评价本次用餐。"
+      },
+      "station_name": {
+        "label": "工位名称",
+        "hint": "负责制作的厨房工位。"
+      },
+      "printed_at": {
+        "label": "打印时间",
+        "hint": "单据打印的时间。"
+      },
+      "guests": {
+        "label": "用餐人数",
+        "hint": "这桌有多少人。"
+      },
+      "server_name": {
+        "label": "服务员",
+        "hint": "接单的人。"
+      },
+      "order_note": {
+        "label": "订单备注",
+        "hint": "针对整单的备注，如过敏信息。"
+      },
+      "course": {
+        "label": "上菜顺序",
+        "hint": "前菜、主菜……分段显示。"
+      },
+      "seat": {
+        "label": "座位",
+        "hint": "每个菜品对应的座位。"
+      },
+      "printed_by": {
+        "label": "打印人",
+        "hint": "打印报表的用户。"
+      },
+      "page_numbers": {
+        "label": "页码",
+        "hint": "底部显示“第 1 页，共 3 页”。"
+      },
+      "item_name": {
+        "label": "菜品名称",
+        "hint": "杯子或袋子里装的东西。"
+      }
+    },
+    "warnings": {
+      "tracking_qr_off": "没有跟踪二维码，顾客无法在手机上跟踪订单。",
+      "items_off": "没有菜品，顾客无法核对所付款项。",
+      "narrow_paper": "58 毫米较窄：二维码和大号订单号会占用更多纸张，也更难阅读。"
+    }
+  },
+  "texts": {
+    "language": "纸张语言",
+    "guest": {
+      "guest": "顾客的语言",
+      "order": "订单的语言",
+      "description": "每张单据都用下单时的语言打印。"
+    },
+    "fixed": {
+      "title": "始终使用一种语言",
+      "description": "所有单据都用你选择的语言打印。"
+    },
+    "fixedLanguage": "语言",
+    "hint": "每种菜单语言最多 {{max}} 个字符。留空则使用标准文字。",
+    "thanks": "感谢语",
+    "note": "底部备注",
+    "tooLong": "最多 {{max}} 个字符。",
+    "noTexts": "这种纸张没有自定义文字。",
+    "hiddenNote": "其中部分文字在“显示内容”中已关闭，因此不会打印。"
+  },
+  "review": {
+    "warnings": "保存前请注意",
+    "allKiosks": "本门店所有自助点餐机",
+    "nobody": "未选择",
+    "anyTerminal": "任何收银设备",
+    "noStations": "无工位（仅作为默认打印机）",
+    "shownCount_other": "显示 {{total}} 个元素中的 {{count}} 个",
+    "textsCount_other": "{{count}} 条自定义文字",
+    "autoCutOn": "每次打印后切纸",
+    "autoCutOff": "不切纸"
+  },
+  "preview": {
+    "title": "预览",
+    "show": "显示纸张",
+    "hide": "隐藏纸张",
+    "aria": "打印纸张示例",
+    "sampleNote": "示例订单",
+    "labels": {
+      "order": "订单",
+      "invoice": "发票",
+      "table": "桌号",
+      "customer": "姓名",
+      "cashier": "收银员",
+      "server": "服务员",
+      "guests": "人数",
+      "subtotal": "小计",
+      "discount": "折扣",
+      "serviceCharge": "服务费",
+      "tax": "税费",
+      "total": "总计",
+      "payment": "付款方式",
+      "authCode": "授权",
+      "txnRef": "参考号",
+      "changeDue": "找零",
+      "taxNumber": "税号",
+      "trackingQr": "扫码跟踪订单",
+      "ratingQr": "评价本次用餐",
+      "einvoiceQr": "电子发票",
+      "printedBy": "打印人",
+      "printedAt": "打印时间",
+      "orderNote": "备注",
+      "page": "第 1 页，共 1 页",
+      "cut": "切纸"
+    },
+    "sample": {
+      "restaurant": "你的餐厅",
+      "branch": "总店",
+      "addressPhone": "市场街 12 号 · 06 555 0101",
+      "orderType": "外带",
+      "customer": "萨拉",
+      "cashier": "奥马尔",
+      "server": "莉娜",
+      "station": "烤炉",
+      "orderNote": "坚果过敏",
+      "item1": "鸡肉汉堡",
+      "item2": "薯条",
+      "item3": "柠檬薄荷",
+      "modifier1": "加芝士",
+      "modifier2": "不要洋葱",
+      "itemNote": "全熟",
+      "course1": "前菜",
+      "course2": "主菜",
+      "seat": "2 号座",
+      "payment": "银行卡",
+      "reportTitle": "每日销售",
+      "reportOrders": "订单",
+      "reportSales": "销售额",
+      "reportCash": "现金",
+      "reportCard": "银行卡",
+      "thanks": "感谢光临！",
+      "note": "免费 Wi-Fi：请询问店员"
+    },
+    "identity": {
+      "fromMenu": "徽标、名称和地址来自菜单品牌。",
+      "defaults": "默认信息：在“菜单品牌”中添加徽标、名称和地址后会显示在这里。"
+    }
+  },
+  "list": {
+    "description": "门店的打印机：每台打印什么、由谁使用以及纸上显示什么。",
+    "emptyHint": "添加第一台打印机：向导会带你完成打印机、纸张和显示内容的设置。",
+    "connection": "连接",
+    "paper": "纸张",
+    "usedBy": "使用者",
+    "setUp": "已设置",
+    "notSetUp": "未设置",
+    "off": "已关闭",
+    "finish": "完成设置",
+    "edit": "编辑",
+    "kiosksCount_other": "{{count}} 台自助点餐机",
+    "terminalsCount_other": "{{count}} 台收银设备",
+    "noStations": "暂无工位",
+    "stationsDefault": "没有打印机的工位（默认）",
+    "anyScreen": "任何屏幕"
+  },
+  "devices": {
+    "title": "从设备添加打印机",
+    "hint": "允许员工在厨房屏幕或收银台上按相同步骤添加打印机。",
+    "kds": "厨房屏幕可以添加打印机",
+    "kdsHint": "在厨房屏幕的打印标签页中显示“添加打印机”。",
+    "pos": "收银设备可以添加打印机",
+    "posHint": "在收银台的设备设置中显示“添加打印机”。",
+    "saved": "已保存。"
+  },
+  "kioskLink": {
+    "title": "小票打印机",
+    "none": "尚未为自助点餐机设置小票打印机。",
+    "current": "在 {{name}} 上打印。",
+    "setup": "设置小票打印机",
+    "edit": "更改"
+  }
+}

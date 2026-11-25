@@ -1,0 +1,275 @@
+{
+  "labels": {
+    "open": "Anleitung",
+    "close": "Schließen",
+    "flows": "Was Sie hier tun können",
+    "tips": "Tipps",
+    "result": "Ergebnis:",
+    "example": "Beispiel:",
+    "story": "User Story"
+  },
+  "pages": {
+    "live": {
+      "title": "Leitfaden Live-Küchenboard",
+      "intro": "Bestellungen, die von der Kasse, per Tisch-QR, am Kiosk oder zur Lieferung an die Küche gehen, erscheinen hier als Bons, an ihre Station geleitet. Jeder Artikel hat eigene Tasten, so meldest du die Arbeit Gericht für Gericht.",
+      "story": "Als Linienkoch möchte ich jede Bestellung sehen, sobald sie an meiner Station ankommt, und jedes Gericht beim Kochen melden, damit nichts vergessen wird; als Expediter möchte ich sehen, was fertig ist, damit es rechtzeitig rausgeht.",
+      "flows": {
+        "setup": {
+          "title": "Den Bildschirm einrichten",
+          "steps": {
+            "1": "Wähle die „Filiale“ (nur sichtbar, wenn du in mehreren arbeitest) und die „Station“ oder lass „Alle Stationen“. Dieses Gerät merkt sich beides.",
+            "2": "Wähle, was angezeigt wird: „Alle offenen“, „In Zubereitung“ (wartende oder kochende Artikel) oder „Fertig“ (Gerichte, die auf den Service warten).",
+            "3": "Tippe auf „Ton einschalten“, damit bei jedem neuen Bon ein Signal ertönt, und zweimal, wenn eine Station in die Stoßzeit geht.",
+            "4": "Tippe auf „Vollbild“, um auf einem Küchenmonitor alles andere auszublenden."
+          },
+          "example": "Am Grillbildschirm: Station „Grill“, „Alle offenen“, Ton an, Vollbild.",
+          "result": "Neue Bons kommen von selbst; „Live“ heißt, die Verbindung steht, „Aktualisierung alle paar Sekunden“ heißt, sie holt auf."
+        },
+        "cook": {
+          "title": "Einen Artikel kochen: Start, Fertig, Erledigt",
+          "steps": {
+            "1": "Lies den Bon: Bestellnummer, Tisch oder Bestellart, Menge und Name jedes Artikels, seine Optionen (+) und die Notiz.",
+            "2": "Tippe beim Beginnen auf „Start“; der Artikel zeigt „In Arbeit“.",
+            "3": "Tippe auf „Fertig“, wenn das Gericht angerichtet ist; er zeigt „Fertig“.",
+            "4": "Tippe auf „Erledigt“, wenn das Gericht den Pass verlässt; er zeigt „Serviert“.",
+            "5": "Versehentlich „Erledigt“ getippt? Tippe auf „Zurückholen“, solange die Taste noch angezeigt wird."
+          },
+          "example": "Bestellung #27, Tisch T4: 2 × Grillteller. „Start“ um 12:05, „Fertig“ um 12:14, „Erledigt“, wenn der Kellner ihn abholt.",
+          "result": "Sind alle Artikel serviert oder storniert, verschwindet der Bon vom Board und die Zeilen gehen ins „Archiv“."
+        },
+        "void": {
+          "title": "Einen Artikel in Arbeit stornieren",
+          "steps": {
+            "1": "Tippe bei einem Artikel „In Arbeit“ auf „Storno anfragen“.",
+            "2": "Schreibe den „Grund“ (mindestens 3 Zeichen) und tippe auf „Storno anfragen“.",
+            "3": "Der Artikel zeigt „Storno angefragt“; ein Vorgesetzter tippt auf „Storno bestätigen“ oder „Behalten“."
+          },
+          "example": "Der Gast hat es sich anders überlegt, nachdem das Steak auf dem Grill lag: Grund „Gast hat am Tisch storniert“.",
+          "result": "Nach der Bestätigung zeigt der Artikel „Storniert“; muss die Rechnung geändert werden, meldet der Bildschirm, dass der Kassierer sie anpassen muss."
+        },
+        "report": {
+          "title": "Ausverkauft oder Verlust melden",
+          "steps": {
+            "1": "Tippe auf die Taste „…“ neben dem Artikel.",
+            "2": "Für einen Artikel, den du nicht mehr machen kannst, wähle „Ausverkauft“, den „Grund“ und tippe auf „Als ausverkauft melden“.",
+            "3": "Für weggeworfenes Essen wähle „Verlust“, den „Grund“, gib die „Menge“ ein (leer lassen für den ganzen Artikel), füge bei Bedarf eine „Notiz“ hinzu und tippe auf „Verlust erfassen“."
+          },
+          "example": "Der Fisch ist aus: „Ausverkauft“, Grund „Nicht mehr auf Lager“. Eine verbrannte Pizza: „Verlust“, Grund „Verbrannt“, Menge 1.",
+          "result": "Ein ausverkaufter Artikel wird nicht mehr verkauft, bis er wieder da ist; Verluste werden zur Prüfung durch die Qualitätskontrolle erfasst."
+        },
+        "ticket": {
+          "title": "Einen ganzen Bon steuern",
+          "steps": {
+            "1": "„Priorität“: wähle „Normal“, „Hoch“ oder „Eilig“ und tippe auf „Speichern“; eilige Bons stehen auf jedem Bildschirm oben.",
+            "2": "„An andere Station verschieben“ (Pfeil-Symbol): wähle die „Station“ und bestätige.",
+            "3": "„Erneut drucken“ (Drucker-Symbol): lass „Drucker der Station“ oder wähle einen anderen „Drucker“.",
+            "4": "„Gänge“: tippe bei einem Gang „Zurückgehalten“ auf „Jetzt starten“ oder auf „Zurückhalten“, um einen gesendeten anzuhalten.",
+            "5": "„Verlauf des Bons“ (Uhr-Symbol): wer wann was am Bon gemacht hat."
+          },
+          "example": "Ein VIP-Tisch: Bestellung #31 auf „Eilig“ setzen, dann den Salat an die Station „Kalt“ verschieben.",
+          "result": "Die Änderung erscheint sofort auf allen Küchenbildschirmen."
+        },
+        "recipe": {
+          "title": "Das Rezept eines Artikels öffnen",
+          "steps": {
+            "1": "Tippe auf den Namen des Artikels oder auf das Buch-Symbol daneben.",
+            "2": "Lies Foto, Vorbereitungs- und Garzeit, „Portion:“, „Servieren in:“, die „Zutaten“, „Zubereitung“ und „Anrichten“."
+          },
+          "example": "Bestellung 3 × Hähnchen-Schawarma: die Zutaten sind schon für 3 Gerichte hochgerechnet.",
+          "result": "Die Mengen folgen der bestellten Menge; eine andere Zahl probierst du in der Ansicht „Rezepte“."
+        }
+      },
+      "tips": {
+        "1": "Die Uhr des Bons läuft ab dem Senden; sie wird gelb („Verspätet sich“), dann rot („Zu spät“) an den Grenzen der Station aus „Einstellungen“.",
+        "2": "Ein rotes „Allergie“-Band auf einem Bon geht vor: lies es, bevor du anfängst.",
+        "3": "„Änderungen bestätigen“ erscheint, wenn der Kassierer einen Artikel ändert, den du schon hast: prüfe den Bon und tippe auf „Verstanden“. Bestätigt niemand, wird ein Manager informiert.",
+        "4": "„Zurückholen“ geht nur kurz nach „Erledigt“; danach kann es nur der Küchenchef.",
+        "5": "Tasten, die du nicht siehst, brauchen eine Berechtigung: Priorität und Verschieben, Nachdruck, Gänge starten und Storno bestätigen sind für Küchenleitung oder Küchenchef."
+      }
+    },
+    "recipes": {
+      "title": "Leitfaden Rezeptbuch",
+      "intro": "Jedes freigegebene Rezept dieser Filiale auf dem Küchenbildschirm: Gerichte und Vorbereitung. Hat die Filiale eine eigene freigegebene Fassung, ersetzt sie das Rezept der Zentrale.",
+      "story": "Als Koch möchte ich das freigegebene Rezept mit genauen Mengen vor mir haben, damit jedes Gericht gleich schmeckt und aussieht; als Küchenchef möchte ich, dass neue Mitarbeiter es befolgen, ohne mich zu fragen.",
+      "flows": {
+        "find": {
+          "title": "Ein Rezept finden",
+          "steps": {
+            "1": "Tippe in „Rezepte suchen“.",
+            "2": "Wähle „Alle“, „Gerichte“ oder „Vorbereitung“, um die Liste einzugrenzen.",
+            "3": "Tippe auf eine Rezeptkarte, um sie zu öffnen."
+          },
+          "example": "Suche „Hummus“ und wähle „Vorbereitung“, um die morgens gemachte Hummusbasis zu finden."
+        },
+        "read": {
+          "title": "Ein Rezept lesen und hochrechnen",
+          "steps": {
+            "1": "Prüfe Foto, Vorbereitungs- und Garminuten, „Portion:“ und „Servieren in:“.",
+            "2": "Tippe unter „Wie viele Gerichte?“ (bzw. „Wie viele Chargen?“ bei Vorbereitung) auf „Mehr“ oder „Weniger“.",
+            "3": "Wiege die „Zutaten“ ab: die Mengen folgen der gewählten Zahl; „optional“ markierte kannst du weglassen.",
+            "4": "Folge der „Zubereitung“ Schritt für Schritt, dann dem „Anrichten“."
+          },
+          "example": "Linsensuppe für 6 Gerichte: fünfmal „Mehr“ tippen, die Zutaten werden mit 6 multipliziert.",
+          "result": "Es wird nichts gespeichert: die Zahl ändert nur, was du am Bildschirm liest."
+        }
+      },
+      "tips": {
+        "1": "„Keine freigegebenen Rezepte für diese Filiale“: ein Rezept erscheint hier, sobald es unter „Rezeptfreigaben“ in der Restaurant-App freigegeben ist.",
+        "2": "„Noch keine Zubereitungsschritte“: der Koch ergänzt sie auf der Rezeptseite unter „Anrichtekarte“; bis dahin gelten die Anrichtehinweise.",
+        "3": "„Sie dürfen keine Rezepte sehen“: bitte den Inhaber, deiner Küchenrolle die Berechtigung zum Ansehen von Rezepten zu geben.",
+        "4": "Vom Bon aus öffnet sich das Rezept schon für die bestellte Menge hochgerechnet."
+      }
+    },
+    "overview": {
+      "title": "Leitfaden Stationen",
+      "intro": "Die Auslastung aller Stationen der Filiale auf einen Blick, mit Vorschlägen zur Verteilung der Arbeit. Aktualisiert sich alle paar Sekunden selbst.",
+      "story": "Als Küchenleiter möchte ich sehen, welche Station überlastet ist, damit ich Arbeit verschiebe oder die Stoßzeit starte, bevor Bestellungen zu spät kommen.",
+      "flows": {
+        "read": {
+          "title": "Die Auslastung einer Station lesen",
+          "steps": {
+            "1": "Jede Karte zeigt die offenen Bons und wie viele zu spät sind.",
+            "2": "Lies „Auslastung“: grün ist in Ordnung, gelb ab 70 %, rot ab 100 %.",
+            "3": "Ein Abzeichen „Stoßzeit“ heißt, die Station ist im Stoßzeit-Modus."
+          },
+          "example": "„Grill“: 14 Bons, 3 zu spät, Auslastung 120 % (rot); „Kalt“: 4 Bons, Auslastung 35 %."
+        },
+        "rush": {
+          "title": "Stoßzeit starten oder beenden",
+          "steps": {
+            "1": "Tippe auf der Karte der Station auf „Stoßzeit starten“.",
+            "2": "Wenn der Druck vorbei ist, tippe auf „Stoßzeit beenden“."
+          },
+          "example": "Freitag 20 Uhr, der Grill ist überlaufen: „Stoßzeit starten“ bei „Grill“.",
+          "result": "In der Stoßzeit werden die Bons der Station kompakter gezeigt; eine selbst gestartete Stoßzeit bleibt an, bis du sie beendest."
+        },
+        "share": {
+          "title": "Die Arbeit verteilen",
+          "steps": {
+            "1": "Lies „Vorschläge zur Entlastung“, etwa „2 Bons von Grill nach Warm verschieben“.",
+            "2": "Geh zu „Live“ und nutze „An andere Station verschieben“ bei den Bons deiner Wahl."
+          },
+          "example": "2 Grill-Bons an die Station „Warm“ verschieben, die bei 30 % liegt.",
+          "result": "Nichts wird von selbst verschoben: Menschen entscheiden."
+        }
+      },
+      "tips": {
+        "1": "„Stoßzeit starten“ und „Stoßzeit beenden“ sehen nur, wer Stationen konfigurieren darf (Küchenleitung, Küchenchef).",
+        "2": "Eine Station geht auch von selbst in die Stoßzeit, sobald die Zahl aus „Stoßzeit ab“ in „Einstellungen“ erreicht ist.",
+        "3": "Tippe auf „Aktualisieren“, um sofort zu aktualisieren."
+      }
+    },
+    "printing": {
+      "title": "Leitfaden Küchendruck",
+      "intro": "Die Küchendruckaufträge und Drucker der Filiale. Ein fehlgeschlagener Auftrag wird 3-mal wiederholt und dann an den Ersatzdrucker der Station gesendet.",
+      "story": "Als Küchenleiter möchte ich, dass jeder Bon an der richtigen Station gedruckt wird und Fehler an einen Ersatzdrucker gehen, damit keine Bestellung verloren geht, wenn ein Drucker klemmt.",
+      "flows": {
+        "jobs": {
+          "title": "Druckaufträge verfolgen",
+          "steps": {
+            "1": "Wähle unter „Druckaufträge“ „Alle“, „Wartet“, „Gedruckt“, „Fehlgeschlagen“ oder „An Ersatzdrucker gesendet“.",
+            "2": "Jeder Auftrag zeigt die Bestellung, den Drucker und die Zahl der Versuche.",
+            "3": "Tippe bei einem Auftrag auf „Erneut drucken“, um ihn noch einmal zu drucken.",
+            "4": "Tippe auf „Wartende Aufträge jetzt drucken“, um die Warteschlange an die Drucker zu schicken."
+          },
+          "example": "Filter „Fehlgeschlagen“: Bestellung #42 scheiterte 3-mal am Grilldrucker; nach dem Papierwechsel „Erneut drucken“ tippen.",
+          "result": "Nachgedruckte Aufträge tragen das Abzeichen „Erneut drucken“."
+        },
+        "add": {
+          "title": "Einen Küchendrucker hinzufügen",
+          "steps": {
+            "1": "Tippe unter „Küchendrucker“ auf „Drucker hinzufügen“.",
+            "2": "Gib den „Name“ (mindestens 2 Zeichen) und die Netzwerk-„Adresse“ ein, falls vorhanden.",
+            "3": "Lass „In Benutzung“ an und tippe auf „Speichern“.",
+            "4": "Tippe beim Drucker auf „Test“, um eine Testseite zu senden."
+          },
+          "example": "Name „Grilldrucker“, Adresse 192.168.1.50, in Benutzung.",
+          "result": "Weise ihn in „Einstellungen“ → „Stationen“ den Stationen zu."
+        },
+        "edit": {
+          "title": "Einen Drucker bearbeiten oder abschalten",
+          "steps": {
+            "1": "Tippe auf den Stift neben dem Drucker.",
+            "2": "Ändere Name oder Adresse oder schalte „In Benutzung“ aus, dann tippe auf „Speichern“."
+          },
+          "example": "„Bardrucker“ während der Reparatur ausschalten; er zeigt „Aus“."
+        }
+      },
+      "tips": {
+        "1": "Ohne Drucker erscheinen die Bons nur auf dem Bildschirm.",
+        "2": "„Testdrucker (schreibt nur ins Protokoll)“ ist ein Testdrucker, der nichts auf Papier druckt.",
+        "3": "„Du hast keinen Zugriff auf den Küchendruck.“ heißt, deiner Rolle fehlt die Druckberechtigung.",
+        "4": "Hinzufügen, Bearbeiten, Testen und „Wartende Aufträge jetzt drucken“ brauchen die Berechtigung zur Druckerverwaltung."
+      }
+    },
+    "settings": {
+      "title": "Leitfaden Kücheneinstellungen",
+      "intro": "Zeitregeln der Filialküche (Zielzeit, Farben der Uhr, Stoßzeit, Zurückholen, Gänge), die eigenen Werte und Drucker jeder Station sowie Drucker und Papier dieses Geräts.",
+      "story": "Als Küchenchef möchte ich festlegen, wie lange jede Station brauchen soll und wann die Uhr warnt, damit das Team auf einen Blick sieht, welche Bestellungen sich verspäten.",
+      "flows": {
+        "branch": {
+          "title": "Standardwerte der Filiale festlegen",
+          "steps": {
+            "1": "Gib unter „Standardwerte der Filiale“ die „Zielzeit (Minuten)“ ein.",
+            "2": "Setze „Gelb ab (% der Zielzeit)“ und „Rot ab (% der Zielzeit)“; Rot muss höher sein als Gelb.",
+            "3": "Setze „Stoßzeit ab (offene Bons)“ und „Stoßzeit endet unter (% der Stoßzeit-Schwelle)“.",
+            "4": "Setze „Zurückholen erlaubt für (Sekunden)“ und „Nächster Gang nach (Sekunden)“.",
+            "5": "Schalte „Spätere Gänge zurückhalten“ ein oder aus und tippe auf „Speichern“."
+          },
+          "example": "Zielzeit 12 Minuten, Gelb bei 70 %, Rot bei 100 %, Stoßzeit ab 15 Bons, Zurückholen 90 Sekunden.",
+          "result": "Die Uhren aller Bons folgen den neuen Werten."
+        },
+        "station": {
+          "title": "Einer Station eigene Werte und Drucker geben",
+          "steps": {
+            "1": "Tippe unter „Stationen“ auf den Stift einer Station.",
+            "2": "Fülle nur aus, was abweicht: „Zielzeit (Minuten)“, Gelb, Rot, „Stoßzeit ab“. Ein leeres Feld nutzt den Standard der Filiale.",
+            "3": "Wähle den „Drucker“ und einen anderen „Ersatzdrucker“.",
+            "4": "Tippe auf „Speichern“."
+          },
+          "example": "„Grill“: Zielzeit 15 Minuten, Drucker „Grilldrucker“, Ersatz „Passdrucker“.",
+          "result": "Von der Filiale übernommene Werte tragen das Abzeichen „Standard“."
+        },
+        "device": {
+          "title": "Drucker und Papier dieses Bildschirms einstellen",
+          "steps": {
+            "1": "Wähle unter „Drucker und Papier“, wie dieses Gerät den Drucker erreicht: „Systemdrucker“, „Netzwerkdrucker“, „Bluetooth“ oder „USB“.",
+            "2": "Für einen Netzwerkdrucker gib „IP-Adresse des Druckers“ und „Port“ ein.",
+            "3": "Wähle das „Papier“ (80 mm, 58 mm, A4 oder A5) und die „Kopien pro Ausdruck“.",
+            "4": "Tippe auf „Testseite drucken“."
+          },
+          "example": "Netzwerkdrucker 192.168.1.60, Port 9100, Papier 80 mm, 1 Kopie.",
+          "result": "Nur auf diesem Gerät gespeichert."
+        }
+      },
+      "tips": {
+        "1": "„Du kannst diese Einstellungen ansehen, aber nicht ändern.“ heißt, deine Rolle darf keine Stationen konfigurieren.",
+        "2": "Der Ersatzdrucker wird nach 3 Fehlversuchen am Hauptdrucker benutzt.",
+        "3": "Stationsdrucker drucken Bons über die Warteschlange des Servers; „Drucker und Papier“ gilt nur für das, was dieser Bildschirm selbst druckt.",
+        "4": "Ist „Spätere Gänge zurückhalten“ an, geht nur der erste Gang sofort raus; die übrigen warten auf den Start."
+      }
+    },
+    "archive": {
+      "title": "Leitfaden Küchenarchiv",
+      "intro": "Was die Küche erledigt hat: jedes Mal, wenn ein Artikel fertig, serviert oder storniert wurde, dazu automatisch archivierte alte Zeilen.",
+      "story": "Als Küchenleiter möchte ich nachsehen, was jede Station gemacht und storniert hat, damit ich eine Beschwerde beantworten oder eine Schicht prüfen kann.",
+      "flows": {
+        "search": {
+          "title": "Im Archiv nachsehen",
+          "steps": {
+            "1": "Setze „Von“ und „Bis“ (standardmäßig beide heute) und tippe auf „Aktualisieren“.",
+            "2": "Wähle oben eine „Station“, um nur ihre Zeilen zu sehen, oder „Alle Stationen“.",
+            "3": "Lies die Tabelle: „Zeit“, „Bestellung“, „Artikel“, „Was passiert ist“ und „Station“."
+          },
+          "example": "Von gestern bis heute, Station „Grill“: Bestellung #18, 1 × Kebab, „Storniert“ um 21:40.",
+          "result": "Die neuesten Zeilen stehen oben."
+        }
+      },
+      "tips": {
+        "1": "Das Startdatum muss am oder vor dem Enddatum liegen.",
+        "2": "Zeilen erscheinen hier, sobald sie fertig, serviert oder storniert sind; offene Arbeit bleibt in „Live“.",
+        "3": "„Automatisch archiviert“ kennzeichnet alte Zeilen, die der nächtliche Lauf geschlossen hat."
+      }
+    }
+  }
+}

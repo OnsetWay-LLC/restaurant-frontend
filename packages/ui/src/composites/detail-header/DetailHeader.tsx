@@ -1,6 +1,11 @@
-import type {
-  ReactNode,
+import {
+  useContext,
+  type ReactNode,
 } from "react";
+
+import {
+  PageGuideContext,
+} from "../page-guide/PageGuide";
 
 import {
   ArrowLeft,
@@ -87,6 +92,9 @@ export function DetailHeader({
   isLoading = false,
   className,
 }: DetailHeaderProps) {
+  const routeGuide =
+    useContext(PageGuideContext);
+
   return (
     <header className={cn("space-y-4", className)}>
       {back && (
@@ -111,14 +119,26 @@ export function DetailHeader({
         * row gets too narrow (name never
         * squeezed).
         */}
+      {/*
+        * The title box: the same primary-colour
+        * box as the list pages' PageHeader
+        * (2026-11-17).
+        */}
       <div
         className="
+          page-header-box
           flex
           flex-wrap
           items-start
           justify-between
           gap-x-6
           gap-y-4
+          rounded-card
+          px-4
+          py-4
+
+          sm:px-6
+          sm:py-5
         "
       >
         <div className="flex min-w-[min(100%,20rem)] flex-1 items-start gap-4">
@@ -154,6 +174,8 @@ export function DetailHeader({
                   >
                     {title}
                   </h1>
+
+                  {routeGuide}
 
                   {status}
                 </div>

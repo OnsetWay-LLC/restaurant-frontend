@@ -1,0 +1,275 @@
+{
+  "labels": {
+    "open": "Guide",
+    "close": "Fermer",
+    "flows": "Ce que vous pouvez faire ici",
+    "tips": "Conseils",
+    "result": "Résultat :",
+    "example": "Exemple :",
+    "story": "Récit utilisateur"
+  },
+  "pages": {
+    "live": {
+      "title": "Guide du tableau cuisine en direct",
+      "intro": "Les commandes envoyées en cuisine depuis la caisse, le QR de table, la borne ou la livraison apparaissent ici sous forme de tickets, dirigés vers leur poste. Chaque article a ses propres boutons : vous suivez le travail plat par plat.",
+      "story": "En tant que cuisinier de ligne, je veux voir chaque commande dès qu’elle arrive à mon poste et marquer chaque plat en le préparant, afin que rien ne soit oublié ; en tant qu’aboyeur, je veux voir ce qui est prêt afin de l’envoyer à temps.",
+      "flows": {
+        "setup": {
+          "title": "Préparer l’écran",
+          "steps": {
+            "1": "Choisissez le « Restaurant » (affiché seulement si vous travaillez dans plusieurs) et le « Poste », ou gardez « Tous les postes ». Cet appareil s’en souvient.",
+            "2": "Choisissez quoi afficher : « Tout ce qui est ouvert », « En cuisson » (articles en attente ou en cuisson) ou « Prêt » (plats qui attendent d’être servis).",
+            "3": "Touchez « Activer le son » pour qu’un signal retentisse à chaque nouveau ticket, et deux fois quand un poste passe en coup de feu.",
+            "4": "Touchez « Plein écran » pour masquer tout le reste sur un écran de cuisine."
+          },
+          "example": "Sur l’écran du grill : poste « Grill », « Tout ce qui est ouvert », son activé, plein écran.",
+          "result": "Les nouveaux tickets arrivent d’eux-mêmes ; « En direct » signifie que la connexion est active, « Mise à jour toutes les quelques secondes » qu’elle rattrape son retard."
+        },
+        "cook": {
+          "title": "Préparer un article : démarrer, prêt, terminé",
+          "steps": {
+            "1": "Lisez le ticket : numéro de commande, table ou type de commande, quantité et nom de chaque article, ses options (+) et la note.",
+            "2": "Touchez « Démarrer » sur l’article quand vous le commencez ; il affiche « En cuisson ».",
+            "3": "Touchez « Prêt » quand le plat est dressé ; il affiche « Prêt ».",
+            "4": "Touchez « Terminé » quand le plat quitte le passe ; il affiche « Servi ».",
+            "5": "« Terminé » touché par erreur ? Touchez « Rappeler » sur l’article tant que le bouton est affiché."
+          },
+          "example": "Commande #27, table T4 : 2 × Grillade mixte. « Démarrer » à 12:05, « Prêt » à 12:14, « Terminé » quand le serveur la récupère.",
+          "result": "Quand tous les articles sont servis ou annulés, le ticket quitte le tableau et les lignes passent dans les « Archives »."
+        },
+        "void": {
+          "title": "Annuler un article en cuisson",
+          "steps": {
+            "1": "Sur un article « En cuisson », touchez « Demander l'annulation ».",
+            "2": "Écrivez le « Motif » (au moins 3 caractères) et touchez « Demander l'annulation ».",
+            "3": "L’article affiche « Annulation demandée » ; un responsable touche « Confirmer l'annulation » ou « Garder »."
+          },
+          "example": "Le client a changé d’avis alors que le steak était sur le grill : motif « client a annulé à table ».",
+          "result": "Une fois confirmé, l’article affiche « Annulé » ; si l’addition doit changer, l’écran indique que le caissier doit la mettre à jour."
+        },
+        "report": {
+          "title": "Signaler un article épuisé ou une perte",
+          "steps": {
+            "1": "Touchez le bouton « … » à côté de l’article.",
+            "2": "Pour un article que vous ne pouvez plus faire, choisissez « Épuisé », le « Motif », puis touchez « Signaler épuisé ».",
+            "3": "Pour de la nourriture jetée, choisissez « Perte », le « Motif », saisissez la « Quantité » (vide pour l’article entier), ajoutez une « Note » si besoin et touchez « Noter la perte »."
+          },
+          "example": "Plus de poisson : « Épuisé », motif « Rupture de stock ». Une pizza brûlée : « Perte », motif « Brûlé », quantité 1.",
+          "result": "Un article épuisé n’est plus vendu jusqu’à son retour ; la perte est notée pour revue par le contrôle qualité."
+        },
+        "ticket": {
+          "title": "Gérer un ticket entier",
+          "steps": {
+            "1": "« Priorité » : choisissez « Normal », « Haute » ou « Urgent » et touchez « Enregistrer » ; les tickets urgents passent en haut de tous les écrans.",
+            "2": "« Passer à un autre poste » (icône flèches) : choisissez le « Poste » et confirmez.",
+            "3": "« Imprimer à nouveau » (icône imprimante) : gardez « L'imprimante du poste » ou choisissez une autre « Imprimante ».",
+            "4": "« Services » : touchez « Lancer maintenant » sur un service « Retenu » pour l’envoyer, ou « Retenir » pour en suspendre un déjà envoyé.",
+            "5": "« Historique du ticket » (icône horloge) : qui a fait quoi sur le ticket, et quand."
+          },
+          "example": "Une table VIP : passez la commande #31 en « Urgent », puis envoyez sa salade au poste « Froid ».",
+          "result": "Le changement apparaît aussitôt sur tous les écrans de cuisine."
+        },
+        "recipe": {
+          "title": "Ouvrir la recette d’un article",
+          "steps": {
+            "1": "Touchez le nom de l’article ou l’icône livre à côté.",
+            "2": "Consultez la photo, les temps de préparation et de cuisson, « Portion : », « Servir dans : », les « Ingrédients », la « Préparation » et le « Dressage »."
+          },
+          "example": "Commande de 3 × Shawarma poulet : les ingrédients sont déjà multipliés pour 3 plats.",
+          "result": "Les quantités suivent la quantité commandée ; pour essayer un autre nombre, utilisez la vue « Recettes »."
+        }
+      },
+      "tips": {
+        "1": "L’horloge du ticket part de son envoi ; elle passe à l’orange (« En retard ») puis au rouge (« Trop tard ») aux limites du poste fixées dans « Réglages ».",
+        "2": "Un bandeau rouge « Allergie » sur un ticket passe avant tout : lisez-le avant de commencer.",
+        "3": "« Modifications à confirmer » apparaît quand le caissier modifie un article que vous avez déjà : vérifiez le ticket puis touchez « Compris ». Sans confirmation, un responsable est prévenu.",
+        "4": "« Rappeler » n’est permis que peu de temps après « Terminé » ; ensuite, seul le chef de cuisine peut le faire.",
+        "5": "Les boutons que vous ne voyez pas demandent une autorisation : priorité et déplacement, réimpression, lancement des services et confirmation des annulations reviennent au responsable cuisine ou au chef de cuisine."
+      }
+    },
+    "recipes": {
+      "title": "Guide du livre de recettes",
+      "intro": "Toutes les recettes approuvées de ce restaurant sur l’écran de cuisine : plats et préparations. Quand le restaurant a sa propre copie approuvée, elle remplace la recette du siège.",
+      "story": "En tant que chef, je veux la recette approuvée avec les quantités exactes sous les yeux afin que chaque plat ait le même goût et le même aspect ; en tant que chef de cuisine, je veux que les nouveaux la suivent sans me demander.",
+      "flows": {
+        "find": {
+          "title": "Trouver une recette",
+          "steps": {
+            "1": "Tapez dans « Rechercher une recette ».",
+            "2": "Choisissez « Toutes », « Plats » ou « Préparations » pour réduire la liste.",
+            "3": "Touchez une carte de recette pour l’ouvrir."
+          },
+          "example": "Cherchez « houmous » et choisissez « Préparations » pour trouver la base de houmous faite le matin."
+        },
+        "read": {
+          "title": "Lire et ajuster une recette",
+          "steps": {
+            "1": "Vérifiez la photo, les minutes de préparation et de cuisson, « Portion : » et « Servir dans : ».",
+            "2": "Sous « Combien de plats ? » (ou « Combien de fournées ? » pour une préparation), touchez « Plus » ou « Moins ».",
+            "3": "Pesez les « Ingrédients » : les quantités suivent le nombre choisi ; les « facultatif » peuvent être omis.",
+            "4": "Suivez la « Préparation » étape par étape, puis le « Dressage »."
+          },
+          "example": "Soupe de lentilles pour 6 plats : touchez « Plus » cinq fois, les ingrédients sont multipliés par 6.",
+          "result": "Rien n’est enregistré : le nombre ne change que ce que vous lisez à l’écran."
+        }
+      },
+      "tips": {
+        "1": "« Aucune recette approuvée pour cette succursale » : une recette apparaît ici une fois approuvée dans « Approbations de recettes » dans l’app restaurant.",
+        "2": "« Pas encore d’étapes de préparation » : le chef les ajoute sur la page de la recette, dans « Fiche de dressage » ; en attendant, suivez les consignes de dressage.",
+        "3": "« Vous ne pouvez pas voir les recettes » : demandez au propriétaire de donner à votre rôle cuisine l’autorisation de voir les recettes.",
+        "4": "Depuis un ticket, la recette s’ouvre déjà ajustée à la quantité commandée."
+      }
+    },
+    "overview": {
+      "title": "Guide des postes",
+      "intro": "La charge de tous les postes du restaurant d’un coup d’œil, avec des suggestions pour répartir le travail. L’écran se met à jour seul toutes les quelques secondes.",
+      "story": "En tant que responsable cuisine, je veux voir quel poste est surchargé afin de déplacer du travail ou de lancer le coup de feu avant que les commandes prennent du retard.",
+      "flows": {
+        "read": {
+          "title": "Lire la charge d’un poste",
+          "steps": {
+            "1": "Chaque carte montre les tickets ouverts et combien sont en retard.",
+            "2": "Lisez « Charge » : vert, tout va bien ; orange dès 70 % ; rouge à 100 % ou plus.",
+            "3": "Un badge « Coup de feu » signifie que le poste est en mode coup de feu."
+          },
+          "example": "« Grill » : 14 tickets, 3 en retard, charge 120 % (rouge) ; « Froid » : 4 tickets, charge 35 %."
+        },
+        "rush": {
+          "title": "Démarrer ou terminer le coup de feu",
+          "steps": {
+            "1": "Touchez « Démarrer le coup de feu » sur la carte du poste.",
+            "2": "Quand la pression retombe, touchez « Terminer le coup de feu »."
+          },
+          "example": "Vendredi 20 h, le grill est débordé : « Démarrer le coup de feu » sur « Grill ».",
+          "result": "En coup de feu, les tickets du poste s’affichent de façon plus compacte ; un coup de feu lancé à la main reste actif jusqu’à ce que vous le terminiez."
+        },
+        "share": {
+          "title": "Répartir le travail",
+          "steps": {
+            "1": "Lisez « Suggestions pour répartir le travail », par exemple « Déplacer 2 tickets de Grill vers Chaud ».",
+            "2": "Allez dans « En direct » et utilisez « Passer à un autre poste » sur les tickets choisis."
+          },
+          "example": "Déplacez 2 tickets du grill vers le poste « Chaud », chargé à 30 %.",
+          "result": "Rien ne bouge tout seul : ce sont les personnes qui décident."
+        }
+      },
+      "tips": {
+        "1": "« Démarrer le coup de feu » et « Terminer le coup de feu » ne s’affichent que pour ceux qui peuvent configurer les postes (responsable cuisine, chef de cuisine).",
+        "2": "Un poste passe aussi seul en coup de feu au nombre fixé dans « Coup de feu à partir de » dans « Réglages ».",
+        "3": "Touchez « Actualiser » pour mettre à jour tout de suite."
+      }
+    },
+    "printing": {
+      "title": "Guide de l’impression cuisine",
+      "intro": "Les travaux d’impression et les imprimantes cuisine du restaurant. Un travail échoué est réessayé 3 fois, puis envoyé à l’imprimante de secours du poste.",
+      "story": "En tant que responsable cuisine, je veux que chaque ticket s’imprime au bon poste et que les échecs partent vers une imprimante de secours, afin qu’aucune commande ne se perde quand une imprimante se bloque.",
+      "flows": {
+        "jobs": {
+          "title": "Suivre les travaux d’impression",
+          "steps": {
+            "1": "Sous « Travaux d'impression », choisissez « Tous », « En attente », « Imprimé », « Échoué » ou « Envoyé en secours ».",
+            "2": "Chaque travail montre la commande, l’imprimante et le nombre d’essais.",
+            "3": "Touchez « Imprimer à nouveau » sur un travail pour le réimprimer.",
+            "4": "Touchez « Imprimer maintenant les travaux en attente » pour envoyer la file aux imprimantes."
+          },
+          "example": "Filtre « Échoué » : la commande #42 a échoué 3 fois sur l’imprimante du grill ; touchez « Imprimer à nouveau » après avoir remis du papier.",
+          "result": "Les travaux réimprimés portent le badge « Réimprimer »."
+        },
+        "add": {
+          "title": "Ajouter une imprimante cuisine",
+          "steps": {
+            "1": "Sous « Imprimantes cuisine », touchez « Ajouter une imprimante ».",
+            "2": "Saisissez le « Nom » (au moins 2 caractères) et l’« Adresse » réseau si elle en a une.",
+            "3": "Laissez « Utilisée » activé et touchez « Enregistrer ».",
+            "4": "Touchez « Tester » sur l’imprimante pour envoyer une page de test."
+          },
+          "example": "Nom « Imprimante grill », adresse 192.168.1.50, utilisée.",
+          "result": "Affectez-la aux postes dans « Réglages » → « Postes »."
+        },
+        "edit": {
+          "title": "Modifier ou éteindre une imprimante",
+          "steps": {
+            "1": "Touchez le crayon à côté de l’imprimante.",
+            "2": "Changez le nom ou l’adresse, ou désactivez « Utilisée », puis touchez « Enregistrer »."
+          },
+          "example": "Désactivez « Imprimante bar » pendant sa réparation ; elle affiche « Éteinte »."
+        }
+      },
+      "tips": {
+        "1": "Sans imprimante, les tickets ne s’affichent qu’à l’écran.",
+        "2": "« Imprimante de test (écrit seulement dans le journal) » est une imprimante d’essai qui n’imprime rien sur papier.",
+        "3": "« Vous n'avez pas accès à l'impression cuisine. » signifie que votre rôle n’a pas l’autorisation d’impression.",
+        "4": "Ajouter, modifier, tester et « Imprimer maintenant les travaux en attente » demandent l’autorisation de gestion des imprimantes."
+      }
+    },
+    "settings": {
+      "title": "Guide des réglages cuisine",
+      "intro": "Les règles de temps de la cuisine du restaurant (temps cible, couleurs de l’horloge, coup de feu, rappel, services), les valeurs et imprimantes propres à chaque poste, et l’imprimante et le papier de cet appareil.",
+      "story": "En tant que chef de cuisine, je veux fixer le temps prévu pour chaque poste et le moment où l’horloge alerte, afin que l’équipe voie d’un coup d’œil quelles commandes prennent du retard.",
+      "flows": {
+        "branch": {
+          "title": "Fixer les valeurs par défaut",
+          "steps": {
+            "1": "Sous « Valeurs par défaut du site », saisissez le « Temps cible (minutes) ».",
+            "2": "Fixez « Orange à (% de l'objectif) » et « Rouge à (% de l'objectif) » ; le rouge doit être plus haut que l’orange.",
+            "3": "Fixez « Coup de feu à partir de (tickets ouverts) » et « Fin du coup de feu sous (% du seuil de coup de feu) ».",
+            "4": "Fixez « Rappel autorisé pendant (secondes) » et « Service suivant après (secondes) ».",
+            "5": "Activez ou non « Retenir les services suivants », puis touchez « Enregistrer »."
+          },
+          "example": "Cible 12 minutes, orange à 70 %, rouge à 100 %, coup de feu dès 15 tickets, rappel pendant 90 secondes.",
+          "result": "Les horloges de tous les tickets suivent les nouvelles valeurs."
+        },
+        "station": {
+          "title": "Donner à un poste ses valeurs et imprimantes",
+          "steps": {
+            "1": "Sous « Postes », touchez le crayon d’un poste.",
+            "2": "Remplissez seulement ce qui diffère : « Temps cible (minutes) », orange, rouge, « Coup de feu à partir de ». Laissez un champ vide pour reprendre la valeur par défaut.",
+            "3": "Choisissez l’« Imprimante » et une « Imprimante de secours » différente.",
+            "4": "Touchez « Enregistrer »."
+          },
+          "example": "« Grill » : cible 15 minutes, imprimante « Imprimante grill », secours « Imprimante passe ».",
+          "result": "Les valeurs reprises du site portent le badge « Par défaut »."
+        },
+        "device": {
+          "title": "Régler l’imprimante et le papier de cet écran",
+          "steps": {
+            "1": "Sous « Imprimante et papier », choisissez comment cet appareil accède à l’imprimante : « Imprimante système », « Imprimante réseau », « Bluetooth » ou « USB ».",
+            "2": "Pour une imprimante réseau, saisissez l’« Adresse IP de l'imprimante » et le « Port ».",
+            "3": "Choisissez le « Papier » (80 mm, 58 mm, A4 ou A5) et les « Copies de chaque impression ».",
+            "4": "Touchez « Imprimer une page de test »."
+          },
+          "example": "Imprimante réseau 192.168.1.60, port 9100, papier 80 mm, 1 copie.",
+          "result": "Enregistré sur cet appareil uniquement."
+        }
+      },
+      "tips": {
+        "1": "« Vous pouvez voir ces réglages mais pas les modifier. » signifie que votre rôle ne peut pas configurer les postes.",
+        "2": "L’imprimante de secours sert après 3 essais échoués sur l’imprimante principale.",
+        "3": "Les imprimantes de poste impriment les tickets via la file du serveur ; « Imprimante et papier » ne concerne que ce que cet écran imprime lui-même.",
+        "4": "Avec « Retenir les services suivants » activé, seul le premier service part tout de suite ; les autres attendent d’être lancés."
+      }
+    },
+    "archive": {
+      "title": "Guide des archives cuisine",
+      "intro": "Ce que la cuisine a terminé : chaque fois qu’un article est devenu prêt, a été servi ou annulé, plus les anciennes lignes archivées automatiquement.",
+      "story": "En tant que responsable cuisine, je veux revoir ce que chaque poste a fait et annulé afin de répondre à une réclamation ou de contrôler un service.",
+      "flows": {
+        "search": {
+          "title": "Consulter les archives",
+          "steps": {
+            "1": "Fixez « Du » et « Au » (aujourd’hui par défaut) et touchez « Actualiser ».",
+            "2": "Choisissez un « Poste » en haut pour ne voir que ses lignes, ou « Tous les postes ».",
+            "3": "Lisez le tableau : « Heure », « Commande », « Article », « Ce qui s'est passé » et « Poste »."
+          },
+          "example": "D’hier à aujourd’hui, poste « Grill » : commande #18, 1 × Kebab, « Annulé » à 21:40.",
+          "result": "Les lignes les plus récentes s’affichent en premier."
+        }
+      },
+      "tips": {
+        "1": "La date de début doit être égale ou antérieure à la date de fin.",
+        "2": "Les lignes apparaissent ici une fois prêtes, servies ou annulées ; le travail ouvert reste dans « En direct ».",
+        "3": "« Archivé automatiquement » marque les anciennes lignes clôturées par le traitement de nuit."
+      }
+    }
+  }
+}

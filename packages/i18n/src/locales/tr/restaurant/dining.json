@@ -108,7 +108,11 @@
     "target": "Neyi açsın?",
     "targetHint": "Çoğu yer için sipariş en iyisidir; sipariş istemediğin yerlerde yalnızca menüyü seç.",
     "targetOrder": "Online sipariş",
-    "targetMenu": "Yalnızca menü (görüntüleme)"
+    "targetMenu": "Yalnızca menü (görüntüleme)",
+    "boardTitle": "Hazır siparişler ekranı",
+    "boardHint": "Restorandaki bir TV, kiosk ve paket siparişlerinin numaralarını gösterir: bir yanda hazırlananlar, diğer yanda teslim almaya hazır olanlar, zil sesiyle.",
+    "boardStep1": "Bu bağlantıyı TV'nin tarayıcısında tam ekran açın.",
+    "boardStep2": "Sesi açmak için ekrana bir kez dokunun."
   },
   "settings": {
     "pageTitle": "QR ile sipariş ayarları",
@@ -133,7 +137,25 @@
     "chooseUser": "Personel seçin",
     "escalation": "Şu süre sonra kırmızı olsun (dakika)",
     "escalationHint": "Bu sürede kimsenin almadığı çağrı kırmızı olur ve yöneticiyi uyarır.",
-    "saved": "QR ayarları kaydedildi"
+    "saved": "QR ayarları kaydedildi",
+    "tableMode": "Masa QR'ı neye izin veriyor?",
+    "tableModes": {
+      "menu_and_call": "Yalnızca garson çağırma ve menüyü görme",
+      "menu_and_callHint": "Misafirler garson çağırabilir, servis veya hesap isteyebilir ve menüye göz atabilir, ancak kendileri yemek sipariş edemez.",
+      "order": "Garson çağırma ve menüden sipariş",
+      "orderHint": "Yukarıdakilerin hepsi; ayrıca misafirler yemek seçip siparişlerini telefondan gönderebilir."
+    },
+    "orderStart": "Misafirler ne zaman sipariş verebilir?",
+    "orderStarts": {
+      "anytime": "Hemen, garsonu beklemeden",
+      "anytimeHint": "Misafirler boş bir masada bile sipariş verebilir; sipariş garsona gider, garson masayı açıp onaylar.",
+      "after_waiter_opens": "Garson masayı açtıktan sonra",
+      "after_waiter_opensHint": "Misafirler menüye göz atar ve garson masada bir sipariş açınca sipariş verebilir."
+    },
+    "modeNotConnected": "Henüz bağlı değil",
+    "modePendingTitle": "Masa QR seçenekleri henüz bağlı değil",
+    "modePendingHint": "Sunucunun bu iki alanı eklemesi gerekiyor. Masa QR ayarlarının geri kalanı kaydedildi.",
+    "savedWithoutMode": "Ayarlar kaydedildi, masa QR seçenekleri hariç (henüz bağlı değil)."
   },
   "waiters": {
     "title": "Her bölüme kim bakar",
@@ -280,7 +302,8 @@
     "refundResolveHint": "Misafire iadeyi kendiniz yaptıktan sonra (kart okuyucu hizmetinden) kullanın.",
     "note": "Ne yaptınız?",
     "refundResolve": "Çözüldü olarak işaretle",
-    "refundResolved": "İade çözüldü olarak işaretlendi"
+    "refundResolved": "İade çözüldü olarak işaretlendi",
+    "cardSimulator": "Kart okuyucu simülatörü (geliştirme)"
   },
   "service": {
     "title": "Masa servisi",
@@ -376,7 +399,7 @@
     "enabled": "Çevrim içi rezervasyon al",
     "enabledHint": "Kapalı: rezervasyon bağlantısı rezervasyonların kapalı olduğunu söyler.",
     "open": "İlk rezervasyon saati",
-    "close": "Son rezervasyon saati",
+    "close": "Kapanış saati",
     "slot": "Saatler şu aralıkla (dakika)",
     "slotHint": "Örneğin 19:00, 19:30, 20:00 için 30…",
     "duration": "Bir rezervasyon şu kadar sürer (dakika)",
@@ -426,7 +449,10 @@
       "advance": "0 ile 365 arasında tam gün girin.",
       "notice": "0 ile 10080 arasında tam dakika girin.",
       "capacity": "1 ile 100 arasında tam sayı girin."
-    }
+    },
+    "closeHint": "Misafirlerin seçebileceği son saat: {{time}}; rezervasyon kapanıştan önce biter.",
+    "closeHintNone": "Rezervasyon süresi rezervasyon saatlerinden uzun, bu yüzden hiçbir saat görünmez.",
+    "codeLabel": "Rezervasyon kodu {{code}}"
   },
   "online": {
     "title": "Çevrim içi siparişler",
@@ -531,7 +557,7 @@
     "posTitle": "POS'ta",
     "posHint": "Çevrim içi siparişlerin düştüğü yer.",
     "terminal": "POS cihazı",
-    "terminalHint": "Sipariş alabilmesi için açık bir vardiya gerekir.",
+    "terminalHint": "Çevrim içi siparişlerin geldiği ve çaldığı kasa. Kabul eden kasiyerin adına kaydedilir ve mutfağa gönderilir.",
     "user": "Siparişler şu adla girer",
     "userHint": "Bu şubede sipariş vermeye yetkili bir personel.",
     "notSet": "Ayarlanmadı",
@@ -540,7 +566,9 @@
       "prep": "0 ile 1440 arasında tam dakika girin.",
       "days": "0 ile 60 arasında tam gün girin.",
       "amount": "0'dan büyük, en fazla 3 ondalıklı bir tutar girin."
-    }
+    },
+    "unsaved": "Kaydedilmemiş değişikliklerin var. Kaydedene kadar çevrim içi siparişe uygulanmaz.",
+    "allSaved": "Tüm değişiklikler kaydedildi."
   },
   "branding": {
     "hint": "Görünüm (şablon, logo, renkler, yazı tipleri) menü kimliğinden gelir.",

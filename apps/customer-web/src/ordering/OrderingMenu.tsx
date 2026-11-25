@@ -3,6 +3,10 @@ import {
 } from "react";
 
 import {
+  i18n,
+} from "@onsetway/i18n";
+
+import {
   DigitalMenu,
   type DigitalMenuProps,
 } from "@onsetway/menu-renderer";
@@ -55,5 +59,5 @@ export function OrderingMenu({ mode, className = "", branding, menu, ...rest }: 
   // combos only where nothing is ordered (ordering-menu.ts)
   const sold = useMemo(() => menuForMode(menu, mode), [menu, mode]);
 
-  return <DigitalMenu {...rest} menu={sold} branding={shown} language={language} mediaBase={MEDIA_BASE} large={mode === "kiosk"} className={`h-full ${className}`} />;
+  return <DigitalMenu onLanguageChange={(code) => void i18n.changeLanguage(code)} {...rest} menu={sold} branding={shown} language={language} mediaBase={MEDIA_BASE} large={mode === "kiosk"} className={`h-full ${className}`} />;
 }

@@ -426,5 +426,55 @@
       "salaryOwed": "Salaire qui vous est dû",
       "advanceOwed": "Avance qu'il vous reste à rembourser"
     }
+  },
+  "eosProvision": {
+    "title": "Provision de fin de service",
+    "description": "Chaque mois, comptabilise l'indemnité de fin de service due aux employés actifs non couverts par la sécurité sociale : seulement l'écart avec ce qui a déjà été comptabilisé, une écriture par succursale.",
+    "monthCard": "Exécuter pour un mois",
+    "month": "Mois",
+    "monthErrors": {
+      "required": "Choisissez un mois.",
+      "future": "Choisissez ce mois-ci ou un mois antérieur."
+    },
+    "run": "Exécuter la provision",
+    "running": "Exécution…",
+    "accountsHint": "Les comptes charge de fin de service et provision de fin de service doivent être associés dans le livre.",
+    "confirmTitle": "Exécuter la provision de fin de service pour {{month}} ?",
+    "confirmDescription": "Les écritures sont comptabilisées immédiatement (charge de fin de service / provision de fin de service). Les employés déjà traités ce mois-ci sont ignorés.",
+    "confirm": "Exécuter",
+    "cancel": "Annuler",
+    "done": "Provision de fin de service comptabilisée pour {{month}}.",
+    "result": {
+      "title": "Résultat pour {{month}}",
+      "processed": "Employés traités",
+      "skipped": "Ignorés (déjà traités)",
+      "total": "Total comptabilisé",
+      "entries": "Écritures :",
+      "entry": "Écriture {{number}}",
+      "none": "Rien de nouveau à comptabiliser."
+    },
+    "columns": {
+      "employee": "Employé",
+      "required": "Dû en fin de mois",
+      "bookedBefore": "Déjà comptabilisé",
+      "posted": "Comptabilisé ce mois",
+      "entry": "Écriture"
+    },
+    "openEntry": "Ouvrir l'écriture",
+    "unknownEmployee": "Employé absent de votre liste",
+    "total": "Total",
+    "empty": "Aucune provision pour {{month}} pour l'instant",
+    "emptyHint": "Exécutez la provision pour comptabiliser ce mois.",
+    "errors": {
+      "EOS_PERIOD_IN_FUTURE": {
+        "title": "Ce mois n'est pas encore arrivé",
+        "description": "La provision peut être exécutée pour ce mois-ci ou un mois antérieur."
+      },
+      "ACCOUNT_MAPPING_MISSING": {
+        "title": "Les comptes de fin de service ne sont pas associés",
+        "description": "Associez les comptes charge et provision de fin de service dans Association des comptes, puis relancez.",
+        "action": "Ouvrir l'association des comptes"
+      }
+    }
   }
 }

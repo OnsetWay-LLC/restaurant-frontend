@@ -1,0 +1,275 @@
+{
+  "labels": {
+    "open": "Guida",
+    "close": "Chiudi",
+    "flows": "Cosa puoi fare qui",
+    "tips": "Suggerimenti",
+    "result": "Risultato:",
+    "example": "Esempio:",
+    "story": "User story"
+  },
+  "pages": {
+    "live": {
+      "title": "Guida alla bacheca di cucina in diretta",
+      "intro": "Gli ordini mandati in cucina dalla cassa, dal QR al tavolo, dal chiosco o dalla consegna compaiono qui come comande, indirizzate alla loro postazione. Ogni articolo ha i suoi pulsanti, così segni il lavoro piatto per piatto.",
+      "story": "Come cuoco di linea, voglio vedere ogni ordine appena arriva alla mia postazione e segnare ogni piatto mentre lo preparo, così niente viene dimenticato; come expediter, voglio vedere cosa è pronto per mandarlo fuori in tempo.",
+      "flows": {
+        "setup": {
+          "title": "Preparare lo schermo",
+          "steps": {
+            "1": "Scegli la «Sede» (compare solo se lavori in più di una) e la «Postazione», o lascia «Tutte le postazioni». Questo dispositivo le ricorda.",
+            "2": "Scegli cosa mostrare: «Tutti gli aperti», «In cottura» (articoli in attesa o sul fuoco) o «Pronto» (piatti che aspettano il servizio).",
+            "3": "Tocca «Attiva audio» per sentire un segnale a ogni nuova comanda, e due quando una postazione entra in ora di punta.",
+            "4": "Tocca «Schermo intero» per nascondere tutto il resto su un monitor di cucina."
+          },
+          "example": "Sullo schermo della griglia: postazione «Griglia», «Tutti gli aperti», audio attivo, schermo intero.",
+          "result": "Le nuove comande arrivano da sole; «In diretta» vuol dire che la connessione è attiva, «Aggiornamento ogni pochi secondi» che sta recuperando."
+        },
+        "cook": {
+          "title": "Preparare un articolo: inizia, pronto, fatto",
+          "steps": {
+            "1": "Leggi la comanda: numero d’ordine, tavolo o tipo di ordine, quantità e nome di ogni articolo, le sue opzioni (+) e la nota.",
+            "2": "Tocca «Inizia» sull’articolo quando lo cominci; mostra «In cottura».",
+            "3": "Tocca «Pronto» quando il piatto è impiattato; mostra «Pronto».",
+            "4": "Tocca «Fatto» quando il piatto lascia il pass; mostra «Servito».",
+            "5": "Hai toccato «Fatto» per errore? Tocca «Richiama» sull’articolo finché il pulsante è visibile."
+          },
+          "example": "Ordine #27, tavolo T4: 2 × Grigliata mista. «Inizia» alle 12:05, «Pronto» alle 12:14, «Fatto» quando il cameriere la ritira.",
+          "result": "Quando tutti gli articoli sono serviti o annullati, la comanda lascia la bacheca e le righe passano all’«Archivio»."
+        },
+        "void": {
+          "title": "Annullare un articolo in cottura",
+          "steps": {
+            "1": "Su un articolo «In cottura», tocca «Chiedi di annullare».",
+            "2": "Scrivi il «Motivo» (almeno 3 caratteri) e tocca «Chiedi di annullare».",
+            "3": "L’articolo mostra «Annullamento richiesto»; un supervisore tocca «Conferma annullamento» o «Mantieni»."
+          },
+          "example": "Il cliente ha cambiato idea con la bistecca già sulla griglia: motivo «il cliente ha annullato al tavolo».",
+          "result": "Dopo la conferma l’articolo mostra «Annullato»; se il conto deve cambiare, lo schermo avvisa che il cassiere deve aggiornarlo."
+        },
+        "report": {
+          "title": "Segnalare un esaurito o uno scarto",
+          "steps": {
+            "1": "Tocca il pulsante «…» accanto all’articolo.",
+            "2": "Per un articolo che non puoi più fare, scegli «Esaurito», il «Motivo» e tocca «Segnala esaurito».",
+            "3": "Per cibo buttato, scegli «Scarto», il «Motivo», inserisci la «Quantità» (vuota per l’intero articolo), aggiungi una «Nota» se serve e tocca «Registra scarto»."
+          },
+          "example": "Il pesce è finito: «Esaurito», motivo «Scorte finite». Una pizza bruciata: «Scarto», motivo «Bruciato», quantità 1.",
+          "result": "Un articolo esaurito non si vende più finché non torna; lo scarto viene registrato per la revisione del controllo qualità."
+        },
+        "ticket": {
+          "title": "Gestire un’intera comanda",
+          "steps": {
+            "1": "«Priorità»: scegli «Normale», «Alta» o «Urgente» e tocca «Salva»; le comande urgenti salgono in cima a ogni schermo.",
+            "2": "«Sposta a un'altra postazione» (icona frecce): scegli la «Postazione» e conferma.",
+            "3": "«Stampa di nuovo» (icona stampante): lascia «La stampante della postazione» o scegli un’altra «Stampante».",
+            "4": "«Portate»: tocca «Lancia ora» su una portata «Trattenuta» per mandarla, o «Trattieni» per fermarne una già mandata.",
+            "5": "«Storico della comanda» (icona orologio): chi ha fatto cosa sulla comanda e quando."
+          },
+          "example": "Un tavolo VIP: metti l’ordine #31 su «Urgente», poi sposta l’insalata alla postazione «Freddo».",
+          "result": "La modifica compare subito su tutti gli schermi di cucina."
+        },
+        "recipe": {
+          "title": "Aprire la ricetta di un articolo",
+          "steps": {
+            "1": "Tocca il nome dell’articolo o l’icona del libro accanto.",
+            "2": "Guarda la foto, i tempi di preparazione e cottura, «Porzione:», «Servire in:», gli «Ingredienti», la «Preparazione» e l’«Impiattamento»."
+          },
+          "example": "Ordine di 3 × Shawarma di pollo: gli ingredienti sono già moltiplicati per 3 piatti.",
+          "result": "Le quantità seguono la quantità ordinata; per provare un altro numero usa la vista «Ricette»."
+        }
+      },
+      "tips": {
+        "1": "L’orologio della comanda parte dall’invio; diventa arancione («In ritardo») e poi rosso («Ritardo») ai limiti della postazione impostati in «Impostazioni».",
+        "2": "Una fascia rossa «Allergia» su una comanda viene prima di tutto: leggila prima di cominciare.",
+        "3": "«Modifiche da confermare» compare quando il cassiere cambia un articolo che hai già: controlla la comanda e tocca «Ricevuto». Se nessuno conferma, viene avvisato un responsabile.",
+        "4": "«Richiama» è consentito solo per poco dopo «Fatto»; dopo, solo il capo chef può farlo.",
+        "5": "I pulsanti che non vedi richiedono un permesso: priorità e spostamento, ristampa, lancio delle portate e conferma degli annullamenti spettano al responsabile di cucina o al capo chef."
+      }
+    },
+    "recipes": {
+      "title": "Guida al ricettario",
+      "intro": "Tutte le ricette approvate di questa sede sullo schermo di cucina: piatti e preparazioni. Se la sede ha una sua copia approvata, sostituisce la ricetta della sede centrale.",
+      "story": "Come chef, voglio davanti la ricetta approvata con le quantità esatte, così ogni piatto ha lo stesso gusto e aspetto; come capo chef, voglio che i nuovi la seguano senza chiedermi.",
+      "flows": {
+        "find": {
+          "title": "Trovare una ricetta",
+          "steps": {
+            "1": "Scrivi in «Cerca ricette».",
+            "2": "Scegli «Tutte», «Piatti» o «Preparazioni» per restringere l’elenco.",
+            "3": "Tocca la scheda di una ricetta per aprirla."
+          },
+          "example": "Cerca «hummus» e scegli «Preparazioni» per trovare la base di hummus fatta al mattino."
+        },
+        "read": {
+          "title": "Leggere e scalare una ricetta",
+          "steps": {
+            "1": "Controlla la foto, i minuti di preparazione e cottura, «Porzione:» e «Servire in:».",
+            "2": "Sotto «Quanti piatti?» (o «Quanti lotti?» per le preparazioni) tocca «Più» o «Meno».",
+            "3": "Pesa gli «Ingredienti»: le quantità seguono il numero scelto; quelli «facoltativo» si possono omettere.",
+            "4": "Segui la «Preparazione» passo per passo, poi l’«Impiattamento»."
+          },
+          "example": "Zuppa di lenticchie per 6 piatti: tocca «Più» cinque volte e gli ingredienti si moltiplicano per 6.",
+          "result": "Non si salva nulla: il numero cambia solo ciò che leggi sullo schermo."
+        }
+      },
+      "tips": {
+        "1": "«Nessuna ricetta approvata per questa filiale»: una ricetta compare qui dopo l’approvazione in «Approvazioni ricette» nell’app del ristorante.",
+        "2": "«Nessun passaggio di preparazione»: lo chef li aggiunge nella pagina della ricetta, in «Scheda di impiattamento»; nel frattempo segui le istruzioni di impiattamento.",
+        "3": "«Non puoi vedere le ricette»: chiedi al titolare di dare al tuo ruolo di cucina il permesso di vedere le ricette.",
+        "4": "Da una comanda, la ricetta si apre già scalata alla quantità ordinata."
+      }
+    },
+    "overview": {
+      "title": "Guida alle postazioni",
+      "intro": "Il carico di tutte le postazioni della sede a colpo d’occhio, con suggerimenti per dividere il lavoro. Si aggiorna da sola ogni pochi secondi.",
+      "story": "Come responsabile di cucina, voglio vedere quale postazione è sovraccarica per spostare lavoro o avviare l’ora di punta prima che gli ordini vadano in ritardo.",
+      "flows": {
+        "read": {
+          "title": "Leggere il carico di una postazione",
+          "steps": {
+            "1": "Ogni scheda mostra le comande aperte e quante sono in ritardo.",
+            "2": "Leggi «Carico»: verde va bene, arancione dal 70 %, rosso dal 100 % in su.",
+            "3": "Un badge «Ora di punta» indica che la postazione è in modalità ora di punta."
+          },
+          "example": "«Griglia»: 14 comande, 3 in ritardo, carico 120 % (rosso); «Freddo»: 4 comande, carico 35 %."
+        },
+        "rush": {
+          "title": "Avviare o terminare l’ora di punta",
+          "steps": {
+            "1": "Tocca «Avvia ora di punta» sulla scheda della postazione.",
+            "2": "Quando la pressione cala, tocca «Termina ora di punta»."
+          },
+          "example": "Venerdì alle 20, la griglia è sommersa: «Avvia ora di punta» su «Griglia».",
+          "result": "In ora di punta le comande della postazione si mostrano più compatte; l’ora di punta avviata a mano resta attiva finché non la termini."
+        },
+        "share": {
+          "title": "Dividere il lavoro",
+          "steps": {
+            "1": "Leggi «Suggerimenti per dividere il lavoro», come «Sposta 2 comande da Griglia a Caldo».",
+            "2": "Vai su «In diretta» e usa «Sposta a un'altra postazione» sulle comande che scegli."
+          },
+          "example": "Sposta 2 comande della griglia alla postazione «Caldo», che è al 30 %.",
+          "result": "Niente si sposta da solo: decidono le persone."
+        }
+      },
+      "tips": {
+        "1": "«Avvia ora di punta» e «Termina ora di punta» li vede solo chi può configurare le postazioni (responsabile di cucina, capo chef).",
+        "2": "Una postazione entra da sola in ora di punta anche al numero di «Ora di punta da» impostato in «Impostazioni».",
+        "3": "Tocca «Aggiorna» per aggiornare subito."
+      }
+    },
+    "printing": {
+      "title": "Guida alla stampa di cucina",
+      "intro": "I lavori di stampa e le stampanti di cucina della sede. Un lavoro fallito viene ritentato 3 volte e poi mandato alla stampante di riserva della postazione.",
+      "story": "Come responsabile di cucina, voglio che ogni comanda si stampi alla postazione giusta e che i guasti passino a una stampante di riserva, così nessun ordine si perde quando una stampante si inceppa.",
+      "flows": {
+        "jobs": {
+          "title": "Seguire i lavori di stampa",
+          "steps": {
+            "1": "In «Lavori di stampa», scegli «Tutti», «In attesa», «Stampato», «Fallito» o «Inviato alla riserva».",
+            "2": "Ogni lavoro mostra l’ordine, la stampante e il numero di tentativi.",
+            "3": "Tocca «Stampa di nuovo» su un lavoro per ristamparlo.",
+            "4": "Tocca «Stampa ora i lavori in attesa» per mandare la coda alle stampanti."
+          },
+          "example": "Filtro «Fallito»: l’ordine #42 è fallito 3 volte sulla stampante della griglia; tocca «Stampa di nuovo» dopo aver rimesso la carta.",
+          "result": "I lavori ristampati hanno il badge «Ristampa»."
+        },
+        "add": {
+          "title": "Aggiungere una stampante di cucina",
+          "steps": {
+            "1": "In «Stampanti di cucina», tocca «Aggiungi stampante».",
+            "2": "Inserisci il «Nome» (almeno 2 caratteri) e l’«Indirizzo» di rete se ce l’ha.",
+            "3": "Lascia attivo «In uso» e tocca «Salva».",
+            "4": "Tocca «Prova» sulla stampante per mandare una pagina di prova."
+          },
+          "example": "Nome «Stampante griglia», indirizzo 192.168.1.50, in uso.",
+          "result": "Assegnala alle postazioni in «Impostazioni» → «Postazioni»."
+        },
+        "edit": {
+          "title": "Modificare o spegnere una stampante",
+          "steps": {
+            "1": "Tocca la matita accanto alla stampante.",
+            "2": "Cambia il nome o l’indirizzo, o disattiva «In uso», poi tocca «Salva»."
+          },
+          "example": "Disattiva «Stampante bar» durante la riparazione; mostra «Spenta»."
+        }
+      },
+      "tips": {
+        "1": "Senza stampante, le comande si vedono solo sullo schermo.",
+        "2": "«Stampante di prova (scrive solo nel registro)» è una stampante di test che non stampa nulla su carta.",
+        "3": "«Non hai accesso alla stampa di cucina.» significa che il tuo ruolo non ha il permesso di stampa.",
+        "4": "Aggiungere, modificare, provare e «Stampa ora i lavori in attesa» richiedono il permesso di gestione stampanti."
+      }
+    },
+    "settings": {
+      "title": "Guida alle impostazioni di cucina",
+      "intro": "Le regole di tempo della cucina della sede (tempo obiettivo, colori dell’orologio, ora di punta, richiamo, portate), i valori e le stampanti di ogni postazione, e la stampante e la carta di questo dispositivo.",
+      "story": "Come capo chef, voglio stabilire quanto deve impiegare ogni postazione e quando l’orologio avvisa, così la squadra vede a colpo d’occhio quali ordini sono in ritardo.",
+      "flows": {
+        "branch": {
+          "title": "Impostare i valori della sede",
+          "steps": {
+            "1": "In «Valori predefiniti della sede», inserisci il «Tempo obiettivo (minuti)».",
+            "2": "Imposta «Arancione a (% dell'obiettivo)» e «Rosso a (% dell'obiettivo)»; il rosso deve essere più alto dell’arancione.",
+            "3": "Imposta «Ora di punta da (comande aperte)» e «Fine ora di punta sotto (% del livello di punta)».",
+            "4": "Imposta «Richiamo consentito per (secondi)» e «Portata successiva dopo (secondi)».",
+            "5": "Attiva o disattiva «Trattieni le portate successive», poi tocca «Salva»."
+          },
+          "example": "Obiettivo 12 minuti, arancione al 70 %, rosso al 100 %, ora di punta da 15 comande, richiamo per 90 secondi.",
+          "result": "Gli orologi di tutte le comande seguono i nuovi valori."
+        },
+        "station": {
+          "title": "Dare a una postazione valori e stampanti propri",
+          "steps": {
+            "1": "In «Postazioni», tocca la matita di una postazione.",
+            "2": "Compila solo ciò che cambia: «Tempo obiettivo (minuti)», arancione, rosso, «Ora di punta da». Lascia un campo vuoto per usare il valore della sede.",
+            "3": "Scegli la «Stampante» e una «Stampante di riserva» diversa.",
+            "4": "Tocca «Salva»."
+          },
+          "example": "«Griglia»: obiettivo 15 minuti, stampante «Stampante griglia», riserva «Stampante pass».",
+          "result": "I valori presi dalla sede hanno il badge «Predefinito»."
+        },
+        "device": {
+          "title": "Impostare stampante e carta di questo schermo",
+          "steps": {
+            "1": "In «Stampante e carta», scegli come questo dispositivo raggiunge la stampante: «Stampante di sistema», «Stampante di rete», «Bluetooth» o «USB».",
+            "2": "Per una stampante di rete, inserisci l’«Indirizzo IP della stampante» e la «Porta».",
+            "3": "Scegli la «Carta» (80 mm, 58 mm, A4 o A5) e le «Copie di ogni stampa».",
+            "4": "Tocca «Stampa pagina di prova»."
+          },
+          "example": "Stampante di rete 192.168.1.60, porta 9100, carta 80 mm, 1 copia.",
+          "result": "Salvato solo su questo dispositivo."
+        }
+      },
+      "tips": {
+        "1": "«Puoi vedere queste impostazioni ma non modificarle.» significa che il tuo ruolo non può configurare le postazioni.",
+        "2": "La stampante di riserva si usa dopo 3 tentativi falliti sulla principale.",
+        "3": "Le stampanti di postazione stampano le comande tramite la coda del server; «Stampante e carta» riguarda solo ciò che questo schermo stampa da sé.",
+        "4": "Con «Trattieni le portate successive» attivo, parte subito solo la prima portata; le altre aspettano di essere lanciate."
+      }
+    },
+    "archive": {
+      "title": "Guida all’archivio di cucina",
+      "intro": "Ciò che la cucina ha finito: ogni volta che un articolo è diventato pronto, è stato servito o annullato, più le righe vecchie archiviate automaticamente.",
+      "story": "Come responsabile di cucina, voglio rivedere cosa ha fatto e annullato ogni postazione per rispondere a un reclamo o controllare un turno.",
+      "flows": {
+        "search": {
+          "title": "Consultare l’archivio",
+          "steps": {
+            "1": "Imposta «Da» e «A» (entrambi oggi per impostazione predefinita) e tocca «Aggiorna».",
+            "2": "Scegli una «Postazione» in alto per vedere solo le sue righe, o «Tutte le postazioni».",
+            "3": "Leggi la tabella: «Ora», «Ordine», «Articolo», «Cosa è successo» e «Postazione»."
+          },
+          "example": "Da ieri a oggi, postazione «Griglia»: ordine #18, 1 × Kebab, «Annullato» alle 21:40.",
+          "result": "Le righe più recenti compaiono per prime."
+        }
+      },
+      "tips": {
+        "1": "La data di inizio deve essere uguale o precedente a quella di fine.",
+        "2": "Le righe compaiono qui quando sono pronte, servite o annullate; il lavoro aperto resta in «In diretta».",
+        "3": "«Archiviato automaticamente» indica righe vecchie chiuse dal processo notturno."
+      }
+    }
+  }
+}

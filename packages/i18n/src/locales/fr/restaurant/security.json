@@ -239,14 +239,11 @@
     "add": "Ajouter une règle",
     "addTitle": "Nouvelle règle de champ",
     "addHint": "Choisissez l'enregistrement, le champ et le rôle concernés.",
-    "added": "Règle ajoutée.",
     "saved": "Règle enregistrée.",
     "resource": "Enregistrement",
     "chooseResource": "Choisissez un enregistrement",
     "allResources": "Tous les enregistrements",
     "field": "Champ",
-    "chooseField": "Choisissez un champ",
-    "fieldHint": "Le nom du champ tel que le système le stocke, p. ex. salary.",
     "role": "Rôle",
     "chooseRole": "Choisissez un rôle",
     "allRoles": "Tous les rôles",
@@ -283,9 +280,55 @@
     "errors": {
       "resourceRequired": "Choisissez un enregistrement.",
       "roleRequired": "Choisissez un rôle.",
-      "fieldRequired": "Saisissez le champ.",
-      "fieldFormat": "Utilisez des lettres, chiffres, points et tirets bas, en commençant par une lettre."
-    }
+      "fieldRequired": "Cochez au moins un champ.",
+      "notMaskable": "Un des champs choisis ne peut pas être masqué. Choisissez « Caché » ou « Lecture seule », ou décochez-le."
+    },
+    "sensitive": "Sensible",
+    "fieldsLabel": "Champs",
+    "fieldsHint": "Cochez-en un ou plusieurs. Les champs sensibles apparaissent en premier.",
+    "pickResourceFirst": "Choisissez d’abord un enregistrement.",
+    "noCatalog": "Aucun champ pour cet enregistrement",
+    "noCatalogHint": "Le serveur n’indique pas encore de champs protégeables pour lui.",
+    "rolesLabel": "Rôles",
+    "rolesHint": "La règle s’applique à chaque rôle coché.",
+    "maskTextOnly": "« Masqué » ne s’applique qu’aux champs texte (comme un IBAN ou un téléphone). Montants, nombres et dates peuvent être cachés ou en lecture seule.",
+    "previewTitle": "Ce qu’ils verront",
+    "allExist": "Ces champs ont déjà des règles pour ces rôles.",
+    "unknownHint": "Leur champ est inconnu du système (ancienne règle ou faute de frappe), elles ne cachent donc rien. Supprimez-les et ajoutez de nouveau le champ depuis la liste.",
+    "unknownBadge": "Champ inconnu",
+    "unknownRow": "Cette règle ne cache rien.",
+    "groups": {
+      "financial": "Financier",
+      "personal": "Personnel",
+      "contact": "Contact",
+      "employment": "Emploi",
+      "account": "Compte",
+      "customer": "Client",
+      "stock": "Stock",
+      "marketing": "Marketing",
+      "compliance": "Conformité",
+      "general": "Général"
+    },
+    "types": {
+      "string": "Texte",
+      "number": "Nombre",
+      "money": "Montant",
+      "date": "Date",
+      "boolean": "Oui / non"
+    },
+    "preview": {
+      "hidden": "{{roles}} ne verront pas du tout « {{field}} ».",
+      "masked": "{{roles}} verront « {{field}} » ainsi : {{sample}}.",
+      "read_only": "{{roles}} verront « {{field}} » sans pouvoir le modifier."
+    },
+    "addedMany_one": "1 règle ajoutée.",
+    "addedMany_other": "{{count}} règles ajoutées.",
+    "addedSome_one": "1 règle ajoutée ; {{skipped}} existaient déjà.",
+    "addedSome_other": "{{count}} règles ajoutées ; {{skipped}} existaient déjà.",
+    "addedPartly_one": "1 règle a été ajoutée avant l’erreur.",
+    "addedPartly_other": "{{count}} règles ont été ajoutées avant l’erreur.",
+    "unknownTitle_one": "1 règle ne fonctionne pas",
+    "unknownTitle_other": "{{count}} règles ne fonctionnent pas"
   },
   "sod": {
     "title": "Séparation des tâches",
@@ -319,7 +362,6 @@
     "noPermissions": "Aucune autorisation ne correspond.",
     "actionA": "Première étape",
     "actionB": "Deuxième étape",
-    "actionHint": "La requête telle que le serveur la nomme, p. ex. POST /accounting/journal-entries.",
     "mode": "Quand cela se produit",
     "modes": {
       "block": "Bloquer",
@@ -359,9 +401,23 @@
       "name": "Saisissez un nom d'au moins 3 lettres.",
       "permission": "Choisissez une autorisation.",
       "samePermission": "Choisissez deux autorisations différentes.",
-      "action": "Écrivez-le sous forme de méthode et de chemin, p. ex. POST /accounting/journal-entries.",
-      "sameAction": "Choisissez deux étapes différentes."
-    }
+      "sameAction": "Choisissez deux étapes différentes.",
+      "actionRequired": "Choisissez l’étape."
+    },
+    "document": "Document",
+    "chooseDocument": "Choisissez un document",
+    "chooseAction": "Choisissez une étape",
+    "previewTitle": "Ce que fait la règle",
+    "previewSame": "Celui qui fait « {{a}} » ne peut pas faire « {{b}} » sur le même {{document}}.",
+    "sameDocumentSteps": "{{document}} : celui qui fait « {{a}} » ne peut pas faire « {{b}} » sur le même document.",
+    "catalogMissing": "La liste des étapes n’est pas disponible",
+    "catalogMissingHint": "Le serveur n’a pas envoyé les étapes utilisables dans les règles. Réessayez plus tard.",
+    "brokenBadge": "Inactive",
+    "brokenActions": "Une de ses étapes est inconnue du système : cette règle n’empêche rien.",
+    "brokenPermissions": "Une de ses autorisations n’existe pas : cette règle n’empêche rien.",
+    "brokenHint": "Supprimez-les et ajoutez-les de nouveau en choisissant dans les listes.",
+    "brokenTitle_one": "1 règle ne fonctionne pas",
+    "brokenTitle_other": "{{count}} règles ne fonctionnent pas"
   },
   "matrix": {
     "title": "Rôle × autorisation",

@@ -8,12 +8,14 @@ import {
   ClipboardCheck,
   CookingPot,
   MapPin,
+  Store,
   Package,
   Refrigerator,
   SlidersHorizontal,
   Snowflake,
   Trash2,
   Truck,
+  Undo2,
   type LucideIcon,
 } from "lucide-react";
 
@@ -33,6 +35,7 @@ import type {
 export const WAREHOUSE_TYPE_ICON: Record<WarehouseType, LucideIcon> = {
   parent: Building2,
   child: MapPin,
+  store: Store,
 };
 
 /*
@@ -69,6 +72,7 @@ export const MOVEMENT_STYLE: Record<
   transfer: { icon: ArrowLeftRight, status: "inactive" },
   count: { icon: ClipboardCheck, status: "inactive" },
   production: { icon: CookingPot, status: "info" },
+  supplier_return: { icon: Undo2, status: "warning" },
 };
 
 /*

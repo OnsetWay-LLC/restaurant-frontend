@@ -377,6 +377,8 @@ export interface LineValues {
   qty: string;
   unit_price: string;
   discount_amount: string;
+  // SAL free qty (Nov 2026): on top of qty, menu-item lines of invoices only.
+  free_qty: string;
 }
 
 let lineSeq = 0;
@@ -384,11 +386,11 @@ let lineSeq = 0;
 export function emptyLine(): LineValues {
   lineSeq += 1;
 
-  return { key: `line-${lineSeq}`, item_id: "", item_name: "", description: "", qty: "1", unit_price: "", discount_amount: "" };
+  return { key: `line-${lineSeq}`, item_id: "", item_name: "", description: "", qty: "1", unit_price: "", discount_amount: "", free_qty: "" };
 }
 
-export function lineProblems(line: LineValues): Problems<"item" | "qty" | "unit_price" | "discount_amount"> {
-  const out: Problems<"item" | "qty" | "unit_price" | "discount_amount"> = {};
+export function lineProblems(line: LineValues): Problems<"item" | "qty" | "unit_price" | "discount_amount" | "free_qty"> {
+  const out: Problems<"item" | "qty" | "unit_price" | "discount_amount" | "free_qty"> = {};
   const qty = amountOf(line.qty);
 
   if (!line.item_id && !line.description.trim()) out.item = "validation.lineItem";
@@ -396,6 +398,15 @@ export function lineProblems(line: LineValues): Problems<"item" | "qty" | "unit_
   if (qty === null || qty <= 0) out.qty = "validation.qty";
   if (line.unit_price.trim() && amountOf(line.unit_price) === null) out.unit_price = "validation.amount";
   if (line.discount_amount.trim() && amountOf(line.discount_amount) === null) out.discount_amount = "validation.amount";
+
+  const free = (line.free_qty ?? "").trim();
+
+  if (free) {
+    const value = amountOf(free);
+
+    if (value === null) out.free_qty = "validation.freeQty";
+    else if (value > 0 && !line.item_id) out.free_qty = "validation.freeQtyNeedsItem";
+  }
 
   return out;
 }
@@ -416,6 +427,11 @@ export function linesBody(lines: readonly LineValues[]): Record<string, unknown>
     if (line.unit_price.trim()) out.unit_price = amountOf(line.unit_price);
     if (line.discount_amount.trim()) out.discount_amount = amountOf(line.discount_amount);
 
+    // Free qty rides only on a menu-item line; 0 is the server's default.
+    const free = line.item_id ? amountOf((line.free_qty ?? "").trim()) : null;
+
+    if (free) out.free_qty = free;
+
     return out;
   });
 }
@@ -423,6 +439,8 @@ export function linesBody(lines: readonly LineValues[]): Record<string, unknown>
 /*
  * Rough line total shown while typing (the
  * server prices empty lines and adds tax).
+ * Paid qty only — free qty is outside revenue
+ * and the tax base.
  */
 export function linesEstimate(lines: readonly LineValues[]): bigint {
   return lines.reduce((sum, line) => {
@@ -820,6 +838,18 @@ export function proportional(total: bigint, part: bigint, whole: bigint, decimal
   return roundUnits((total * part) / whole, decimals);
 }
 
+/*
+ * Free qty of a saved line as a number; a
+ * missing, zero or bad value → null.
+ */
+export function freeQtyOf(line: { free_qty?: string | number | null }): number | null {
+  const value = Number(line.free_qty ?? 0);
+
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+export const hasFreeQty = (lines: readonly { free_qty?: string | number | null }[] | null | undefined) => (lines ?? []).some((line) => freeQtyOf(line) !== null);
+
 export interface CreditLine {
   id: string;
   qty: string;
@@ -879,6 +909,43 @@ export function creditLinesBody(picks: Record<string, string>): { invoice_line_i
 
     return qty && qty > 0 ? [{ invoice_line_id: id, qty }] : [];
   });
+}
+
+/*
+ * Sales return (Nov 2026): did the goods come
+ * back, and in what state. Good goods go back
+ * to stock on post; damaged ones don't.
+ */
+export const GOODS_CONDITIONS = ["good", "damaged"] as const;
+export type GoodsCondition = (typeof GOODS_CONDITIONS)[number];
+
+export function creditGoodsBody(returned: boolean, condition: GoodsCondition): { goods_returned: boolean; goods_condition?: GoodsCondition } {
+  return returned ? { goods_returned: true, goods_condition: condition } : { goods_returned: false };
+}
+
+/*
+ * The note's goods line on its page: null when
+ * the server sent nothing (older notes).
+ */
+export function goodsReturnKey(note: { goods_returned?: boolean | null; goods_condition?: string | null }): string | null {
+  if (note.goods_returned == null) return null;
+  if (!note.goods_returned) return "creditNotes.goodsNotReturned";
+
+  return note.goods_condition === "damaged" ? "creditNotes.goodsReturnedDamaged" : "creditNotes.goodsReturnedGood";
+}
+
+/*
+ * 409 INSUFFICIENT_STOCK on post: the item and,
+ * when the invoice line is known, its number.
+ */
+export function stockShortage(data: unknown, lines: readonly { id: string; item_name?: string | null; description?: string | null }[] = []): { item: string | null; line: number | null } {
+  const record = data && typeof data === "object" ? (data as Record<string, unknown>) : {};
+  const lineId = typeof record.invoice_line_id === "string" ? record.invoice_line_id : null;
+  const index = lineId ? lines.findIndex((line) => line.id === lineId) : -1;
+  const named = typeof record.item_name === "string" && record.item_name.trim() ? record.item_name.trim() : null;
+  const fallback = index >= 0 ? lines[index]?.item_name || lines[index]?.description || null : null;
+
+  return { item: named ?? fallback, line: index >= 0 ? index + 1 : null };
 }
 
 export type CreditNoteAction = "post" | "cancel" | "apply" | "refund";
@@ -1295,7 +1362,11 @@ export interface SettingsValues {
   tax_channel: string;
   price_discount_approval_pct: string;
   override_valid_hours: string;
+  free_goods_cost_account: string;
 }
+
+// Where the cost of free goods posts (new invoices only).
+export const FREE_GOODS_COST_ACCOUNTS = ["cogs", "promotion_expense"] as const;
 
 export function settingsProblems(values: SettingsValues): Problems<keyof SettingsValues> {
   const out: Problems<keyof SettingsValues> = {};

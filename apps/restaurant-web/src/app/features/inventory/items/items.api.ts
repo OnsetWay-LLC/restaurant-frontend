@@ -99,7 +99,7 @@ export interface ItemWarehouseDto {
   warehouse_id: string;
   code: string;
   name: string;
-  warehouse_type: "parent" | "child";
+  warehouse_type: "parent" | "child" | "store";
   branch_id: string | null;
   branch_name: string | null;
   status: string;
@@ -109,7 +109,7 @@ export interface ItemWarehouseDto {
 export interface ItemWarehouse {
   warehouseId: string;
   name: string;
-  warehouseType: "parent" | "child";
+  warehouseType: "parent" | "child" | "store";
   branchId: string | null;
   branchName: string | null;
   frozen: boolean;

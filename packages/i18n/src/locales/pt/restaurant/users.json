@@ -192,11 +192,6 @@
       "description": "Esta função tem permissões sobre dados compartilhados do restaurante (contabilidade, unidades, catálogo de itens ou configurações), que só funcionam para o restaurante inteiro. Atribuída a filiais, não funcionarão para o usuário — escolha “Restaurante inteiro” se ele precisar delas:"
     },
     "headOfficeIsBranch": "A sede é uma filial como as outras: escolhê-la não significa o restaurante inteiro.",
-    "cfo": {
-      "title": "O diretor financeiro tem apenas uma função",
-      "cfoHasOnlyCfo": "Este usuário é o diretor financeiro (CFO). Ele não pode ter nenhuma outra função.",
-      "cfoNeedsNoOtherRoles": "Este usuário já tem outras funções. Remova-as primeiro: o CFO não pode ter nenhuma outra função."
-    },
     "cfoActor": {
       "title": "Só pode atribuir funções de contabilista",
       "description": "Como diretor financeiro, atribui e retira as funções de contabilista de filial e contabilista da sede. As restantes funções são geridas pelo proprietário."
@@ -206,6 +201,13 @@
       "hqAccountantWholeRestaurant": "O contabilista da sede é atribuído a todo o restaurante.",
       "pickBranch": "Escolha uma filial",
       "oneBranchHint": "Um contabilista de filial trabalha numa única filial."
+    },
+    "cfoTaken": {
+      "title": "O papel de diretor financeiro já está atribuído",
+      "description": "{{name}} tem agora o papel de diretor financeiro. Só pode haver um: retire-lhe o papel primeiro e depois atribua-o aqui.",
+      "short": "Já existe outro diretor financeiro.",
+      "someone": "outro utilizador",
+      "open": "Abrir os seus papéis"
     }
   },
   "permissions": {

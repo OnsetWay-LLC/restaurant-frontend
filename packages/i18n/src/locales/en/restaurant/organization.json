@@ -180,6 +180,18 @@
       "reason": "Reason for the change",
       "reasonPlaceholder": "e.g. Franchise agreement signed",
       "confirm": "Change ownership type"
+    },
+    "archived": {
+      "unavailableTitle": "Showing archived branches isn't available yet",
+      "unavailableHint": "The server can't list archived branches yet — it's been requested from the backend. Deleting and archiving work as usual."
+    },
+    "restore": {
+      "button": "Restore",
+      "title": "Restore “{{name}}”?",
+      "description": "It comes back to the branch list and the branch selector, inactive. Activate it when it's ready to work.",
+      "confirm": "Restore branch",
+      "cancel": "Cancel",
+      "success": "«{{name}}» was restored."
     }
   },
   "governance": {
@@ -315,7 +327,7 @@
       "search": "Search policies",
       "policy": "Policy",
       "key": "Policy key",
-      "keyHint": "A fixed name used by the system, e.g. max_discount_percent. It can't be changed later.",
+      "keyHint": "A fixed name used by the system, e.g. petty_cash_limit. It can't be changed later. The policy only has an effect if a module reads this key.",
       "type": "Value type",
       "types": {
         "number": "Number",
@@ -348,7 +360,8 @@
         "policy": "Head-office policy",
         "inherited": "Inherited from a parent branch",
         "override": "Branch override"
-      }
+      },
+      "historyPickBranch": "Choose a branch to see this policy's history there."
     },
     "overrides": {
       "add": "Request override",
@@ -416,7 +429,8 @@
       "deleted": "Cost center deleted.",
       "inUse": "This center is used in entries, so it can't be deleted.",
       "empty": "No cost centers yet",
-      "emptyHint": "Add centers to track costs by area or activity."
+      "emptyHint": "Add centers to track costs by area or activity.",
+      "reportButton": "Cost center report"
     },
     "dimensions": {
       "title": "Dimensions",
@@ -731,6 +745,160 @@
       "noDimensions": "No dimensions yet. Add them on the Dimensions page.",
       "noValues": "This dimension has no values yet.",
       "saved": "Dimension tags saved."
+    },
+    "dimensionReport": {
+      "title": "Dimension report",
+      "description": "Each dimension value with the branches and cost centers that carry it, and their revenue, expense and net for the period.",
+      "dimension": "Dimension",
+      "allDimensions": "All dimensions",
+      "from": "From",
+      "to": "To",
+      "download": "Download CSV",
+      "value": "Value",
+      "branches": "Branches",
+      "centers": "Cost centers",
+      "revenue": "Revenue",
+      "expense": "Expense",
+      "net": "Net",
+      "untagged": "Untagged",
+      "total": "Total",
+      "noValues": "This dimension has no values yet. Add values from the Dimensions page.",
+      "noDimensions": "No dimensions yet. Add one from the Dimensions page.",
+      "multiTitle": "Tagged with more than one value",
+      "multiHint": "{{names}} carry two different values of this dimension, so they appear under each. The total counts them once.",
+      "unused": "No branch or cost center carries: {{names}}.",
+      "badRange": "Check the dates: “From” must be before “To”.",
+      "noFiguresTitle": "Amounts are hidden",
+      "noFiguresHint": "You can see who carries each value. Amounts need the cost center report permission.",
+      "figuresFailed": "Some branches' amounts couldn't be read; their rows show zero.",
+      "howTitle": "How the amounts are worked out",
+      "howHint": "From the cost center report for the period: a tagged branch adds its whole result, a tagged cost center adds its own. A value includes the values under it, and nothing is counted twice. Entries not tagged with a cost center still count in their branch's total.",
+      "open": "Report for “{{name}}”",
+      "taggedCount_one": "{{count}} tagged",
+      "taggedCount_other": "{{count}} tagged"
+    }
+  },
+  "franchise": {
+    "title": "Franchise fees",
+    "description": "Each franchise branch pays the parent a percentage of its net sales before tax. Calculate each month, post the entry, and keep each branch's rate history.",
+    "tabs": {
+      "runs": "Monthly fees",
+      "settings": "Settings"
+    },
+    "branch": "Branch",
+    "chooseBranch": "Choose a franchise branch",
+    "month": "Month",
+    "status": "Status",
+    "allBranches": "All franchise branches",
+    "allStatuses": "All statuses",
+    "statuses": {
+      "draft": "Draft",
+      "posted": "Posted",
+      "reversed": "Reversed"
+    },
+    "noFranchiseTitle": "No franchise branches",
+    "noFranchiseHint": "Fees apply only to branches whose ownership type is Franchise. Set the type from Branches.",
+    "accountsMissingTitle": "Fee accounts not set",
+    "accountsMissingHint": "Choose the fee revenue account and the franchisee receivable account in Settings before posting.",
+    "noRuns": "No fees calculated yet",
+    "noRunsHint": "Press “Calculate” to work out a branch's fee for a month.",
+    "columns": {
+      "run": "Run",
+      "posNet": "POS net",
+      "salesNet": "Credit sales net",
+      "netSales": "Net sales",
+      "rate": "Rate",
+      "fee": "Fee",
+      "actions": "Actions"
+    },
+    "entry": "Entry",
+    "reversalEntry": "Reversal entry",
+    "cancel": "Cancel",
+    "calculate": {
+      "button": "Calculate",
+      "title": "Calculate the fee",
+      "hint": "Works out the month's net sales and the fee at the rate in force on the last day of the month. Recalculating a draft updates it.",
+      "submit": "Calculate",
+      "done": "Fee calculated: {{fee}} {{currency}} (draft).",
+      "monthHint": "Last month by default. The current month can be calculated, but not a future one.",
+      "formulaTitle": "How it's worked out",
+      "formula": "Net sales = POS (total − discounts − returns) + posted sales invoices − posted credit notes. Without tax, service charge or tips. Fee = net sales × rate."
+    },
+    "post": {
+      "button": "Post",
+      "title": "Post fee {{no}}?",
+      "hint": "An entry of {{fee}} {{currency}} is booked in the parent's book on the last day of the month: debit franchisee receivable, credit franchise fee revenue. The period must be open.",
+      "done": "The fee was posted."
+    },
+    "delete": {
+      "button": "Delete",
+      "title": "Delete draft {{no}}?",
+      "hint": "The draft is removed; you can calculate the month again.",
+      "done": "The draft was deleted."
+    },
+    "reverse": {
+      "button": "Reverse",
+      "title": "Reverse fee {{no}}",
+      "hint": "A reversing entry is booked today. The original entry stays.",
+      "submit": "Reverse",
+      "done": "The fee was reversed.",
+      "reason": "Reason",
+      "reasonRequired": "Write the reason for reversing."
+    },
+    "settings": {
+      "accountsTitle": "Accounts",
+      "accountsHint": "Both accounts are in the parent's (head office) book and must be active and postable.",
+      "revenueAccount": "Franchise fee revenue",
+      "revenueHint": "A revenue account: the fee is credited here.",
+      "receivableAccount": "Franchisee receivable",
+      "receivableHint": "An asset account: what the franchisee owes.",
+      "noAccount": "Not set",
+      "save": "Save",
+      "saved": "Accounts saved."
+    },
+    "rates": {
+      "title": "Rate per franchise branch",
+      "add": "New rate",
+      "addTitle": "New rate — {{name}}",
+      "addHint": "Old rates are kept. A new rate starts on its date; the one in force on the month's last day is used.",
+      "added": "Rate added.",
+      "percent": "Rate %",
+      "percentHint": "From 0 to 100, up to 4 decimals.",
+      "from": "Effective from",
+      "fromHint": "Not before the first day of this month.",
+      "reason": "Reason",
+      "current": "Current rate:",
+      "none": "not set",
+      "empty": "No rate yet",
+      "emptyHint": "Without a rate the month can't be calculated."
+    },
+    "errors": {
+      "month": "Choose a month.",
+      "futureMonth": "A future month can't be calculated.",
+      "rateRequired": "Enter the rate.",
+      "rateFormat": "Use a number with up to 4 decimals.",
+      "rateRange": "The rate must be between 0 and 100.",
+      "dateRequired": "Choose the date.",
+      "backdated": "The date can't be before the first day of this month.",
+      "dateExists": "This branch already has a rate starting on this date.",
+      "branchRequired": "Choose a franchise branch."
+    }
+  },
+  "mapLink": {
+    "label": "Google Maps link",
+    "placeholder": "Paste a Google Maps link here",
+    "helper": "Paste the place's link, an embed (iframe) code or “latitude, longitude”: both numbers below fill in by themselves and you can still edit them.",
+    "howTo": "To get the link: open the place in Google Maps → Share → Copy link.",
+    "resolving": "Finding the location…",
+    "located": "Location set:",
+    "openInMaps": "Open in Google Maps",
+    "editedByHand": "The coordinates were edited by hand. Paste a new link to replace them.",
+    "errors": {
+      "invalid": "This isn't a Google Maps link. Copy the link from Google Maps (Share → Copy link).",
+      "noCoordinates": "This link has no location. Open the place itself in Google Maps and share it again.",
+      "ambiguous": "This is a directions link. Open the destination place on its own and share its link.",
+      "outOfRange": "These numbers are out of range: latitude must be between −90 and 90, longitude between −180 and 180.",
+      "unreachable": "We couldn't reach this link right now. Enter the latitude and longitude by hand."
     }
   }
 }

@@ -6,7 +6,6 @@ import {
 
 import {
   Check,
-  MapPin,
   Search,
   ShieldAlert,
   Tag,
@@ -16,6 +15,7 @@ import {
 
 import {
   Link,
+  Navigate,
   useNavigate,
   useParams,
   useSearchParams,
@@ -51,6 +51,7 @@ import {
 
 import {
   addLine,
+  branches as loadBranches,
   changeLine,
   offers as loadOffers,
   removeLine,
@@ -58,6 +59,7 @@ import {
 
 import {
   cartCount,
+  entryBranch,
   issueView,
   lineModifiers,
   offerName,
@@ -71,6 +73,7 @@ import {
 import {
   rememberBranch,
   useSession,
+  useStoreLanguage,
   useStoreMenu,
   useStoreSeo,
 } from "./store-hooks";
@@ -112,7 +115,32 @@ export function Storefront() {
   const [toast, setToast] = useState<string | null>(null);
   const [cartBusy, setCartBusy] = useState(false);
 
+  /*
+   * The branches taking online orders. A printed
+   * QR may point at a branch whose online
+   * ordering is off: the guest goes on in one
+   * that takes orders (same menu, same prices;
+   * the branch is picked again at the checkout).
+   * None takes orders → the menu to look at
+   * only.
+   */
+  const [online, setOnline] = useState<string[] | null>(null);
+
+  useEffect(() => {
+    let stop = false;
+
+    loadBranches()
+      .then((rows) => !stop && setOnline(rows.map((row) => row.code)))
+      .catch(() => !stop && setOnline(null));
+
+    return () => {
+      stop = true;
+    };
+  }, []);
+
   useStoreSeo(menu, language);
+  // the menu's own languages (menu branding), the first one to open with
+  useStoreLanguage(menu?.menu.menu_languages);
 
   useEffect(() => {
     rememberBranch(branchCode);
@@ -149,7 +177,8 @@ export function Storefront() {
       return false;
     }
   });
-  const branding = useMemo(() => ({ ...base, digital: { ...base.digital, orderingEnabled: true, introAnimation: base.digital.introAnimation && !introSeen } }), [base, introSeen]);
+  const sells = online === null || online.includes(branchCode);
+  const branding = useMemo(() => ({ ...base, digital: { ...base.digital, orderingEnabled: sells, introAnimation: base.digital.introAnimation && !introSeen } }), [base, introSeen, sells]);
   const onlineMenu = useMemo(() => (menu ? { ...menu.menu, combos: [] } : null), [menu]);
   const quote = cart?.branchCode === branchCode ? cart.quote : null;
   const count = cartCount(quote);
@@ -206,6 +235,10 @@ export function Storefront() {
     },
   };
 
+  const elsewhere = online && !sells ? entryBranch(online.map((code) => ({ code, name: code, address: null, distanceM: null, latitude: null, longitude: null })), null) : null;
+
+  if (elsewhere) return <Navigate replace to={`/order/${encodeURIComponent(elsewhere)}${src ? `?src=${encodeURIComponent(src)}` : ""}`} />;
+
   if (failure && !menu) {
     const code = errorCode(failure);
 
@@ -222,14 +255,14 @@ export function Storefront() {
 
   const toggle = (allergen: string) => setExclude((list) => (list.includes(allergen) ? list.filter((entry) => entry !== allergen) : [...list, allergen].sort()));
 
+  /*
+   * The menu's own search box stays hidden (this one has the allergy
+   * filter beside it). The branch, delivery or pickup and the address
+   * are asked step by step at the checkout, not here.
+   */
   const lead = (
-    <div className="space-y-3 px-4 pt-4">
-      <div className="flex items-center gap-2">
-        <Link to="/order" className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-full bg-(--mr-surface) px-3 text-sm ring-1 ring-(--mr-border)">
-          <MapPin aria-hidden="true" className="size-4 shrink-0 text-(--mr-primary-text)" />
-          <span className="min-w-0 truncate font-semibold">{menu.branch.name || menu.restaurant_name}</span>
-          <span className="ms-auto shrink-0 text-xs text-(--mr-muted)">{t("store.change")}</span>
-        </Link>
+    <div className="space-y-3 px-4 pt-4 @min-[60rem]:px-6">
+      <div className="flex items-start justify-end gap-2">
         <Link to="/order/account" className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-(--mr-surface) px-3 text-sm font-semibold ring-1 ring-(--mr-border)">
           <UserRound aria-hidden="true" className="size-4" />
           <span className="max-w-24 truncate">{session?.kind === "customer" ? session.customer?.name || t("nav.account") : t("nav.signIn")}</span>
@@ -280,6 +313,8 @@ export function Storefront() {
           <p className="text-xs text-(--mr-muted)">{t("store.allergyNote")}</p>
         </div>
       )}
+
+      {!sells && <p role="status" className="rounded-2xl bg-(--mr-primary-soft) p-3 text-sm font-semibold text-(--mr-primary-text)">{t("store.viewOnly")}</p>}
 
       {menu.allergenDisclosure.notice && <p className="rounded-2xl bg-(--mr-primary-soft) p-3 text-xs text-(--mr-primary-text)">{menu.allergenDisclosure.notice}</p>}
 

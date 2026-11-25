@@ -136,7 +136,12 @@
     "toleranceHint": "Wie weit eine Portion abweichen darf. Standard 5 %.",
     "portionRange": "Erlaubte Portion: {{min}} – {{max}}",
     "notes": "Notizen",
-    "saved": "Gespeichert"
+    "saved": "Gespeichert",
+    "inputLabel": "Gesamtgewicht in der Charge",
+    "inputHint": "Alles, was in eine echte Probecharge kam, in der Ertragseinheit. Z. B. 6,6 kg.",
+    "inputFilled": "Aus der Summe der Zutaten übernommen ({{qty}}). Ändern Sie es, wenn die echte Charge abwich.",
+    "outputLabel": "Tatsächlich erhaltenes Gewicht",
+    "outputHint": "Was aus derselben Charge nach dem Kochen fertig herauskam. Z. B. 5,2 kg → tatsächlicher Ertrag 79 %."
   },
   "ingredients": {
     "title": "Zutaten",
@@ -167,7 +172,9 @@
     "removed": "Zutat entfernt",
     "edit": "{{name}} ändern",
     "remove": "{{name}} entfernen",
-    "duplicate": "Diese Zutat ist bereits im Rezept. Ändern Sie stattdessen ihre Menge."
+    "duplicate": "Diese Zutat ist bereits im Rezept. Ändern Sie stattdessen ihre Menge.",
+    "create": "Neuer Lagerartikel",
+    "createNamed": "„{{name}}“ als Lagerartikel anlegen"
   },
   "warnings": {
     "title": "Bitte vor dem Senden prüfen",
@@ -177,7 +184,8 @@
     "DUPLICATE_INGREDIENT": "Derselbe Artikel steht in zwei Zeilen: am besten zusammenführen",
     "OUTPUT_ABOVE_INPUT": "Es kommt mehr heraus, als hineinkam",
     "YIELD_VARIANCE": "Die tatsächliche Ausbeute weicht stark von der erwarteten ab",
-    "YIELD_DATA_MISSING": "Ein Vorbereitungsrezept braucht vor der Freigabe die Mengen für Eingang und Ausgang der Charge"
+    "YIELD_DATA_MISSING": "Ein Vorbereitungsrezept braucht vor der Freigabe die Mengen für Eingang und Ausgang der Charge",
+    "goToIngredients": "Zu den Zutaten"
   },
   "errors": {
     "positive": "Gib eine Zahl über null ein.",
@@ -331,7 +339,12 @@
     "portionFromRecipe": "Die Portion kommt aus dem Rezept und wird dort geändert.",
     "saved": "Anrichtekarte gespeichert",
     "minutes_one": "{{count}} Minute",
-    "minutes_other": "{{count}} Minuten"
+    "minutes_other": "{{count}} Minuten",
+    "stepsTitle": "Zubereitung",
+    "stepsHint": "Die Kochschritte, die der Küchenbildschirm mit dem Rezept zeigt. Ein Schritt pro Zeile.",
+    "steps": "Zubereitungsschritte",
+    "notConnected": "Nicht verbunden",
+    "stepsPending": "Das Speichern der Schritte wartet auf den Server. Bis dahin tragen Sie sie unten in den Anrichtehinweisen ein."
   },
   "auto86": {
     "title": "Auto 86",
@@ -515,7 +528,10 @@
     "warnings": {
       "YIELD_VARIANCE": "Was herauskam, weicht stark vom Plan ab.",
       "COST_MISSING": "Für eine Zutat gab es keinen Preis, daher sind die echten Kosten höher."
-    }
+    },
+    "reopenOrderFirst": "Öffnen Sie zuerst den Auftrag wieder",
+    "reopenOrderFirstHint": "Fertigungsauftrag {{order}} ist abgeschlossen. Das Wiederöffnen storniert die Abweichungsbuchung; danach diese Charge stornieren.",
+    "reopenOrderFirstHintNoNumber": "Der zugehörige Fertigungsauftrag ist abgeschlossen. Das Wiederöffnen storniert die Abweichungsbuchung; danach diese Charge stornieren."
   },
   "report": {
     "title": "Wareneinsatz",

@@ -67,7 +67,11 @@
       "description": {
         "inv_voucher": "Se il tuo è l’ultimo livello, il buono viene registrato e la merce si muove subito.",
         "trf_transfer": "Se il tuo è l’ultimo livello, il trasferimento è approvato e può essere spedito.",
-        "inv_stock_count": "Se il tuo è l’ultimo livello, l’inventario viene registrato e le differenze diventano rettifiche."
+        "inv_stock_count": "Se il tuo è l’ultimo livello, l’inventario viene registrato e le differenze diventano rettifiche.",
+        "pur_request": "Se il tuo livello è l’ultimo, la richiesta è approvata e può diventare un ordine o una richiesta d’offerta.",
+        "pur_order": "Se il tuo livello è l’ultimo, l’ordine è approvato e può essere inviato al fornitore.",
+        "pur_invoice": "Se il tuo livello è l’ultimo, la fattura è approvata e può essere registrata.",
+        "other": "Se il tuo livello è l’ultimo, il documento è approvato."
       }
     },
     "reject": {
@@ -78,7 +82,11 @@
       "description": {
         "inv_voucher": "Il buono torna bozza con il tuo motivo. Al nuovo invio, le firme ricominciano.",
         "trf_transfer": "Il trasferimento è rifiutato e il richiedente vede il tuo motivo.",
-        "inv_stock_count": "L’inventario si riapre per il conteggio con il tuo motivo. Al nuovo invio, le firme ricominciano."
+        "inv_stock_count": "L’inventario si riapre per il conteggio con il tuo motivo. Al nuovo invio, le firme ricominciano.",
+        "pur_request": "La richiesta torna al richiedente con il tuo motivo.",
+        "pur_order": "L’ordine torna in bozza con il tuo motivo.",
+        "pur_invoice": "La fattura torna indietro con il tuo motivo e non viene registrata.",
+        "other": "Il documento torna indietro con il tuo motivo."
       }
     },
     "namedPeople_one": "{{count}} persona nominata",

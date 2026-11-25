@@ -683,13 +683,21 @@ function Overview({
         <DescriptionItem
           icon={<Truck />}
           label={t("batches.fields.source")}
-          value={t(
-            `batches.source.${batch.sourceType}`,
-            {
-              defaultValue:
-                batch.sourceType,
-            },
-          )}
+          value={
+            batch.receiveKind === "supplier" && batch.supplierName ? (
+              batch.supplierId ? (
+                <Link to={`/purchasing/suppliers/${batch.supplierId}`} className="font-medium text-brand-primary hover:underline">
+                  {t("batches.receiveKinds.supplierNamed", { name: batch.supplierName })}
+                </Link>
+              ) : (
+                t("batches.receiveKinds.supplierNamed", { name: batch.supplierName })
+              )
+            ) : batch.receiveKind ? (
+              t(`batches.receiveKinds.${batch.receiveKind}`)
+            ) : (
+              t(`batches.source.${batch.sourceType}`, { defaultValue: batch.sourceType })
+            )
+          }
         />
       </DescriptionList>
     </div>

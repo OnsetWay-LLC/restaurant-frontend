@@ -28,7 +28,8 @@
     "allergyNote": "In base alle ricette del ristorante. Se la tua allergia è seria, scrivilo nelle note dell’ordine.",
     "offers": "Le offerte di oggi",
     "offerUntil": "Fino al {{date}}",
-    "toCheckout": "Vai al pagamento"
+    "toCheckout": "Vai al pagamento",
+    "viewOnly": "Gli ordini online non sono disponibili ora. Puoi comunque sfogliare il menu."
   },
   "branch": {
     "title": "Ordina online",
@@ -86,7 +87,7 @@
     "deleteSure": "Eliminare questo indirizzo?",
     "deliverHere": "Consegna qui",
     "pinTitle": "Dov’è la tua porta?",
-    "useLocation": "Usa la mia posizione",
+    "useLocation": "Localizzami automaticamente",
     "pinByHand": "Mettilo sulla mappa",
     "mapLabel": "Mappa: spostala finché il segnaposto è sulla tua porta",
     "pinHint": "Sposta la mappa finché il segnaposto è sulla tua porta.",
@@ -95,7 +96,8 @@
     "locate": {
       "denied": "L’accesso alla posizione è disattivato. Nessun problema: metti tu il segnaposto sulla mappa.",
       "unavailable": "Non siamo riusciti a trovare la tua posizione. Metti il segnaposto sulla mappa.",
-      "unsupported": "Questo dispositivo non può condividere la posizione. Metti il segnaposto sulla mappa."
+      "unsupported": "Questo dispositivo non può condividere la posizione. Metti il segnaposto sulla mappa.",
+      "insecure": "La posizione automatica non è disponibile su questo link (serve un link sicuro https). Sposta la mappa finché il segnaposto è sulla tua porta, oppure incolla un link di Google Maps."
     },
     "line1": "Via e zona",
     "line2": "Piano / interno",
@@ -108,7 +110,17 @@
     "eta_one": "Pronto in circa {{count}} minuto",
     "eta_other": "Pronto in circa {{count}} minuti",
     "tryPickup": "Passa al ritiro",
-    "guestHint": "Ordini spesso? Salva i tuoi indirizzi:"
+    "guestHint": "Ordini spesso? Salva i tuoi indirizzi:",
+    "mapLink": "Oppure incolla un link di Google Maps",
+    "mapLinkGo": "Posiziona",
+    "mapLinkHint": "Come un link ricevuto su WhatsApp. Il segnaposto si sposta lì e puoi regolarlo.",
+    "mapLinkError": {
+      "invalid": "Non è un link di Google Maps.",
+      "noCoordinates": "Questo link non ha un punto preciso. Condividi il segnaposto e incollalo.",
+      "ambiguous": "È un link di indicazioni. Condividi invece la posizione della destinazione.",
+      "outOfRange": "Coordinate non valide.",
+      "unreachable": "Impossibile leggere il link ora. Posiziona il segnaposto sulla mappa."
+    }
   },
   "when": {
     "title": "Quando?",
@@ -344,5 +356,72 @@
   "track": {
     "cantFind": "Non siamo riusciti a trovare questo ordine",
     "live": "Questa pagina si aggiorna da sola."
+  },
+  "steps": {
+    "of": "Passo {{step}} di {{count}}",
+    "next": "Avanti",
+    "edit": "Modifica",
+    "cartLine": "Totale carrello {{total}}",
+    "branch": {
+      "title": "In quale filiale ritiri?",
+      "short": "Filiale",
+      "samePrices": "I prezzi sono uguali in ogni filiale e il carrello resta com'è.",
+      "nearMe": "Ordina dalla più vicina"
+    },
+    "type": {
+      "title": "Consegna o ritiro?",
+      "short": "Consegna o ritiro",
+      "needed": "Scegli come ricevere l'ordine.",
+      "openMap": "Apri in Mappe"
+    },
+    "address": {
+      "title": "Dove consegniamo?",
+      "short": "Indirizzo",
+      "needed": "Aggiungi l'indirizzo di consegna e segnalo sulla mappa.",
+      "noBranch": "Spiacenti, nessuna filiale consegna ancora in questo luogo.",
+      "movedTo": "Il tuo ordine arriverà da {{name}}, la filiale che consegna da te."
+    },
+    "contact": {
+      "title": "Come ti contattiamo?",
+      "short": "Telefono",
+      "needed": "Scrivi nome e numero di telefono."
+    },
+    "review": {
+      "title": "Controlla l'ordine prima di confermare",
+      "short": "Riepilogo",
+      "summary": "Riepilogo ordine",
+      "from": "Da",
+      "how": "Modalità",
+      "who": "Nome",
+      "etaDelivery": "Arriva in circa {{minutes}} minuti",
+      "etaPickup": "Pronto per il ritiro in circa {{minutes}} minuti"
+    }
+  },
+  "card": {
+    "title": "Carta",
+    "testMode": "Modalità test: non inserire una carta reale. Usa la carta di prova",
+    "number": "Numero carta",
+    "name": "Nome sulla carta",
+    "expiry": "Scadenza",
+    "cvc": "Codice di sicurezza (CVC)",
+    "secure": "I dati della carta servono solo per questo pagamento e non vengono salvati.",
+    "needed": "Completa i dati della carta per confermare l'ordine.",
+    "error": {
+      "number": "Numero di carta non valido.",
+      "name": "Scrivi il nome come appare sulla carta.",
+      "expiry": "Data non valida o scaduta (MM/AA).",
+      "cvc": "Il codice ha 3 cifre (4 per AMEX)."
+    }
+  },
+  "sim": {
+    "title": "Verifica della banca",
+    "subtitle": "Simulatore di pagamento — modalità test",
+    "merchant": "Esercente",
+    "amount": "Importo",
+    "card": "Carta",
+    "note": "In un pagamento reale qui compare la verifica della banca (3-D Secure). Scegli l'esito per provare entrambi i casi.",
+    "approve": "Approva",
+    "decline": "Rifiuta",
+    "cancel": "Annulla"
   }
 }

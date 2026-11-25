@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./printer-setup": "./src/printer-setup/index.ts",
+    "./reservations": "./src/reservations/index.ts"
   },
   "dependencies": {
     "@onsetway/access-control": "*",

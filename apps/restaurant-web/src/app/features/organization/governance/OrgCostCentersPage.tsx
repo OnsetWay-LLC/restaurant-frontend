@@ -4,6 +4,11 @@ import {
 } from "react";
 
 import {
+  Link,
+} from "react-router-dom";
+
+import {
+  BarChart3,
   Network,
   Pencil,
   Plus,
@@ -20,6 +25,7 @@ import {
 
 import {
   Button,
+  buttonVariants,
   ConfirmDialog,
   FormField,
   IconButton,
@@ -177,6 +183,7 @@ export function OrgCostCentersPage() {
   const { t } = useGt();
   const language = useLanguage();
   const canManage = useCan(ORG.costCenterManage);
+  const canSeeAccounting = useCan("acc.cost_center.view");
   const branches = useBranchNames();
   const remove = useDeleteCostCenter();
   const showError = useOrgErrorToast();
@@ -216,11 +223,25 @@ export function OrgCostCentersPage() {
       title={t("costCenters.title")}
       description={t("costCenters.description")}
       actions={
-        canManage ? (
-          <Button onClick={() => setEditing({ center: null, parentId: "" })}>
-            <Plus aria-hidden="true" className="size-4" />
-            {t("costCenters.add")}
-          </Button>
+        canManage || canSeeAccounting ? (
+          <div className="flex flex-wrap gap-2">
+            {/*
+              * The same centers in Accounting, where
+              * their figures and report live.
+              */}
+            {canSeeAccounting && (
+              <Link to="/accounting/cost-centers" className={buttonVariants({ variant: "outline" })}>
+                <BarChart3 aria-hidden="true" className="size-4" />
+                {t("costCenters.reportButton")}
+              </Link>
+            )}
+            {canManage && (
+              <Button onClick={() => setEditing({ center: null, parentId: "" })}>
+                <Plus aria-hidden="true" className="size-4" />
+                {t("costCenters.add")}
+              </Button>
+            )}
+          </div>
         ) : undefined
       }
     >

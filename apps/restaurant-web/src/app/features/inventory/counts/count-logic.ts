@@ -76,6 +76,8 @@ export function mapCount(dto: CountDto): Count {
     postedAt: dto.posted_at,
     cancelledAt: dto.cancelled_at,
     cancelReason: dto.cancel_reason,
+    reversedAt: dto.reversed_at ?? null,
+    reverseReason: dto.reverse_reason ?? null,
     submittedAt: dto.submitted_at ?? null,
     rejectionReason: dto.rejection_reason ?? null,
     approval: mapApproval(dto.approval),
@@ -388,7 +390,9 @@ export function groupCountLines(
  *                     for approval instead
  *   pending_approval  approve / reject when it's
  *                     my turn · cancel
- *   posted / cancelled   view only
+ *   posted            reverse (inv.count.approve,
+ *                     with a reason)
+ *   cancelled / reversed   view only
  */
 export function countActions(
   status: CountStatus,
@@ -404,6 +408,7 @@ export function countActions(
   submit: boolean;
   decide: boolean;
   cancel: boolean;
+  reverse: boolean;
 } {
   const open = status === "open";
   const levels = approval.mode === "policy";
@@ -414,6 +419,7 @@ export function countActions(
     submit: open && levels && can.update,
     decide: status === "pending_approval" && approval.myTurn,
     cancel: (open || status === "pending_approval") && can.create,
+    reverse: status === "posted" && can.approve,
   };
 }
 

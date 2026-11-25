@@ -38,6 +38,11 @@
         "label": "Şube deposu",
         "short": "Şube",
         "description": "Bir şubeye aittir — mutfağı, barı veya arka deposu."
+      },
+      "store": {
+        "label": "Şube deposu (raflar)",
+        "short": "Raf deposu",
+        "description": "Şubenin restoran içindeki rafları. Şubeyle birlikte oluşturulur, elle eklenmez."
       }
     },
     "columns": {
@@ -184,7 +189,8 @@
       "success": "«{{name}}» geri yüklendi.",
       "bannerTitle": "Bu depo arşivlenmiş",
       "bannerHint": "Listelerde gizlidir ve geri yüklenene kadar kullanılamaz."
-    }
+    },
+    "storeOf": "Raf deposu — {{branch}}"
   },
   "detail": {
     "back": "Depolar",
@@ -297,7 +303,7 @@
     "types": {
       "receive": {
         "label": "Giriş",
-        "description": "Stok girdi (bir teslimat)."
+        "description": "Zaten mevcut olan açılış stoku."
       },
       "issue": {
         "label": "Çıkış",
@@ -322,6 +328,10 @@
       "production": {
         "label": "Üretim",
         "description": "Bir hazırlık reçetesinden yapılan parti veya iptali."
+      },
+      "supplier_return": {
+        "label": "Tedarikçiye iade",
+        "description": "Kaydedilmiş satın alma iadesinden stok çıkışı (sistem oluşturur)."
       }
     },
     "columns": {
@@ -444,7 +454,13 @@
         "explainer": "Mal kabul, restoranın dışından gelen yeni stoktur. Depolarınız arasında stok taşımak için transfer talebi kullanın.",
         "noSupplierLinks": "«{{name}}» tedarikçilerden mal almaz — stoku transfer talebiyle gelir.",
         "requestTransfer": "Bu depoya transfer talep et",
-        "allowedSuppliers": "Buraya teslim edebilecek tedarikçiler: {{names}}."
+        "allowedSuppliers": "Buraya teslim edebilecek tedarikçiler: {{names}}.",
+        "useGoodsReceipt": "Tedarikçiden teslim alma Satın alma → Mal kabulleri bölümünden yapılır",
+        "openGoodsReceipts": "Mal kabullerini aç"
+      },
+      "store": {
+        "title": "Gideceği yer: {{name}} — {{branch}}",
+        "hint": "Bu şubenin deposu yok, bu yüzden mallar restoranın raflarına konur. Aşağıdan rafı seçin."
       }
     },
     "reasonLine": "Not: {{reason}}",
@@ -516,7 +532,12 @@
       "another": "Bir tane daha kaydet",
       "done": "Bitti",
       "shelf": "Raf {{shelf}}",
-      "entry": "Muhasebe kaydı"
+      "entry": "Muhasebe kaydı",
+      "voucher": "Otomatik fiş"
+    },
+    "docs": {
+      "voucher": "Fiş",
+      "entry": "Kayıt"
     }
   },
   "items": {
@@ -572,7 +593,8 @@
       "batches": "Partiler ve son kullanma",
       "createdAt": "Oluşturulma",
       "updatedAt": "Son güncelleme",
-      "allowNegative": "Eksi stoka izin ver"
+      "allowNegative": "Eksi stoka izin ver",
+      "barcode": "Barkod (isteğe bağlı)"
     },
     "scope": {
       "restaurant": {
@@ -616,7 +638,17 @@
         "baseUnitRequired": "Temel birimi seçin."
       },
       "negativeOn": "Bu ürün sıfırın altına inebilir — yalnızca stok ayarları da izin verirse.",
-      "negativeOff": "Elde olandan fazlası çıkarılamaz."
+      "negativeOff": "Elde olandan fazlası çıkarılamaz.",
+      "barcodeHint": "Temel birimin barkodunu okutun veya yazın. Diğer birimlerin barkodları ürünün «Satın alma barkodları» sekmesinden eklenir.",
+      "barcodeDetected": "Algılanan tür: {{type}}. Temel birime kaydedilir.",
+      "barcodeShape": "3–60 harf, rakam, «-» veya «.» kullanın.",
+      "barcodeFailed": "Ürün kaydedildi ama barkod eklenmedi. Ürünün «Satın alma barkodları» sekmesinden ekleyin.",
+      "barcodeTypes": {
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upc": "UPC",
+        "code128": "Code 128"
+      }
     },
     "archive": {
       "title": "{{name}} arşivlensin mi?",
@@ -830,6 +862,13 @@
       "expired_one": "{{count}} süresi geçmiş",
       "expired_other": "{{count}} süresi geçmiş",
       "seeAll": "Tümünü gör"
+    },
+    "receiveKinds": {
+      "opening": "Açılış stoku",
+      "supplier": "Tedarikçiden",
+      "supplierNamed": "Tedarikçiden: {{name}}",
+      "transfer": "Gelen transfer",
+      "adjustment": "Fazla düzeltmesi"
     }
   },
   "settings": {
@@ -857,6 +896,11 @@
     "errors": {
       "daysWhole": "Tam sayı olarak gün girin.",
       "daysMax": "En fazla 3650 gün."
+    },
+    "autoVoucher": {
+      "title": "Doğrudan hareketler için otomatik fiş oluştur",
+      "on": "Bir çıkış, fire, düzeltme veya açılış stoku kendiliğinden kayıtlı bir fiş oluşturur.",
+      "off": "Doğrudan hareketler fiş oluşturmaz."
     }
   },
   "locations": {
@@ -1214,7 +1258,13 @@
       "pendingTitle": "Onay bekliyor",
       "pendingStep": "Seviye {{n}} / {{total}} — {{name}}. Beklerken düzenlenemez."
     },
-    "reservedShortfall": "Yalnızca {{available}} çıkış yapılabilir: eldeki {{onHand}} miktarın {{reserved}} kadarı rezerve (istenen {{requested}})."
+    "reservedShortfall": "Yalnızca {{available}} çıkış yapılabilir: eldeki {{onHand}} miktarın {{reserved}} kadarı rezerve (istenen {{requested}}).",
+    "automatic": {
+      "badge": "Otomatik",
+      "noReference": "Otomatik — referans numarası yok",
+      "noticeTitle": "Otomatik fiş",
+      "noticeDescription": "Bu fişi sistem doğrudan bir stok hareketinden (çıkış, fire, düzeltme veya açılış stoku) kendiliğinden oluşturup kaydetti; bu yüzden referans numarası yoktur."
+    }
   },
   "voucherTypes": {
     "title": "Fiş türleri",
@@ -1280,7 +1330,8 @@
       "open": "Sayılıyor",
       "posted": "Onaylandı",
       "cancelled": "İptal edildi",
-      "pending_approval": "Onay bekliyor"
+      "pending_approval": "Onay bekliyor",
+      "reversed": "Ters çevrildi"
     },
     "type": {
       "full": {
@@ -1380,7 +1431,9 @@
       "rejectedTitle": "Reddedildi — yeniden sayım",
       "rejectedDescription": "Neden: {{reason}}. Miktarları düzeltip yeniden gönderin.",
       "pendingTitle": "Onay bekliyor",
-      "pendingStep": "Seviye {{n}} / {{total}} — {{name}}. Beklerken miktarlar değiştirilemez."
+      "pendingStep": "Seviye {{n}} / {{total}} — {{name}}. Beklerken miktarlar değiştirilemez.",
+      "reversedTitle": "Ters çevrildi {{date}}",
+      "reversedReason": "Neden: {{reason}}"
     },
     "stats": {
       "counted": "Sayılan",
@@ -1425,6 +1478,14 @@
         "description": "Her satır sayılmış olmalı. Son imza sayımı kaydedene ya da iptal edilene kadar depo dondurulmuş kalır.",
         "confirm": "Gönder",
         "success": "{{number}} sayımı onaya gönderildi."
+      },
+      "reverse": {
+        "button": "Sayımı ters çevir",
+        "title": "{{number}} sayımı ters çevrilsin mi?",
+        "description": "Bu sayımın tüm düzeltmeleri ve yevmiye kayıtları ters çevrilir; bakiyeler sayım öncesine döner. Stok o zamandan beri kullanıldıysa mümkün değildir.",
+        "confirm": "Sayımı ters çevir",
+        "success": "{{number}} sayımı ters çevrildi.",
+        "insufficient": "Ters çevrilemiyor: sayılan stokun bir kısmı sayımdan sonra kullanıldı."
       }
     },
     "add": {

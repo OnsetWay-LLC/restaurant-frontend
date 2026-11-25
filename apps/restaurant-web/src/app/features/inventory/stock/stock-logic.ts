@@ -39,7 +39,22 @@ import {
   type MovementGroupDto,
   type MovementType,
   type NewMovementRequestDto,
+  receiveKindOf,
 } from "./stock.types";
+
+export {
+  receiveKindOf,
+} from "./stock.types";
+
+/*
+ * Old supplier returns kept movement type
+ * issue with source_type "pur_return"; they
+ * show as «returned to supplier» like the new
+ * supplier_return ones.
+ */
+export function movementTypeOf(type: MovementType, sourceType: string | null | undefined): MovementType {
+  return type === "issue" && sourceType === "pur_return" ? "supplier_return" : type;
+}
 
 export function mapMovement(dto: MovementDto): Movement {
   return {
@@ -47,12 +62,15 @@ export function mapMovement(dto: MovementDto): Movement {
     branchId: dto.branch_id ?? null,
     warehouseId: dto.warehouse_id,
     itemId: dto.item_id,
-    type: dto.movement_type,
+    type: movementTypeOf(dto.movement_type, dto.source_type),
     qtyEntered: dto.qty_entered,
     uomEnteredId: dto.uom_entered_id,
     qtySigned: dto.qty_signed,
     reversedMovementId: dto.reversed_movement_id ?? null,
     sourceType: dto.source_type,
+    receiveKind: receiveKindOf(dto.receive_kind),
+    supplierId: dto.supplier_id ?? null,
+    supplierName: dto.supplier_name ?? null,
     receivedAt: dto.server_received_at ?? dto.created_at,
     createdBy: dto.created_by ?? null,
     batchId: dto.batch_id ?? null,
@@ -61,6 +79,9 @@ export function mapMovement(dto: MovementDto): Movement {
     unitCost: dto.unit_cost ?? null,
     totalCost: dto.total_cost ?? null,
     locationId: dto.location_id ?? null,
+    journalEntry: dto.journal_entry
+      ? { id: dto.journal_entry.id, entryNumber: dto.journal_entry.entry_number }
+      : null,
   };
 }
 
@@ -91,7 +112,7 @@ export function mapMovementGroup(dto: MovementGroupDto | MovementDto): MovementG
         },
       ],
       movements: [movement],
-      journalEntry: null,
+      journalEntry: movement.journalEntry,
     };
   }
 
@@ -114,6 +135,62 @@ export function mapMovementGroup(dto: MovementGroupDto | MovementDto): MovementG
       ? { id: dto.journal_entry.id, entryNumber: dto.journal_entry.entry_number }
       : null,
   };
+}
+
+/*
+ * ==========================================
+ * THE VOUCHER A MOVEMENT MADE (2026-11-19)
+ * ==========================================
+ *
+ * An issue / waste / adjustment / opening
+ * receipt makes a POSTED voucher by itself;
+ * its number starts the movement's note
+ * ("OUT-HQ-000045 · …", "KIT-HQ-000001",
+ * "IN-000003: …"). Split it off so the number
+ * shows as a link and the rest as the note.
+ * Anything else is a plain note.
+ */
+const VOUCHER_NUMBER_AT_START =
+  /^\s*\[?([A-Z][A-Z0-9]{1,9}(?:-[A-Z0-9_]{1,20}){0,2}-\d{3,})\]?(?=$|[\s:·|,;()–—-])/;
+
+export function splitMovementReason(
+  reason: string | null | undefined,
+): { voucherNumber: string | null; note: string | null } {
+  const text = (reason ?? "").trim();
+
+  if (!text) {
+    return { voucherNumber: null, note: null };
+  }
+
+  const match = VOUCHER_NUMBER_AT_START.exec(text);
+
+  if (!match) {
+    return { voucherNumber: null, note: text };
+  }
+
+  const rest = text
+    .slice(match[0].length)
+    .replace(/^[\s:·|,;–—-]+/, "")
+    .trim();
+
+  return { voucherNumber: match[1], note: rest || null };
+}
+
+/*
+ * The vouchers list opened on that number
+ * (the list searches by number); the
+ * direction follows the stock change.
+ */
+export function voucherSearchPath(
+  voucherNumber: string,
+  direction: "in" | "out" | "neutral",
+): string {
+  const params = new URLSearchParams({
+    search: voucherNumber,
+    direction: direction === "in" ? "in" : "out",
+  });
+
+  return `/inventory/vouchers?${params.toString()}`;
 }
 
 export function mapBalanceRow(dto: BalanceRowDto): BalanceRow {
@@ -194,7 +271,7 @@ export function directionOf(type: MovementType, qtySigned?: string): "in" | "out
     return qty > 0 ? "in" : qty < 0 ? "out" : "neutral";
   }
 
-  return type === "receive" ? "in" : type === "issue" || type === "waste" ? "out" : "neutral";
+  return type === "receive" ? "in" : type === "issue" || type === "waste" || type === "supplier_return" ? "out" : "neutral";
 }
 
 /*
@@ -211,7 +288,9 @@ export function canReverse(
     movement.reversedMovementId === null &&
     !reversedIds.has(movement.id) &&
     movement.type !== "transfer" &&
-    movement.type !== "count"
+    movement.type !== "count" &&
+    // Undone by reversing the purchase return.
+    movement.type !== "supplier_return"
   );
 }
 
@@ -250,14 +329,15 @@ export function reversedIdsOf(movements: readonly Movement[]): Set<string> {
 export const BATCH_MODES = ["auto", "pick", "new"] as const;
 
 /*
- * Where a receipt comes from (v1.2 §2.1):
- *   supplier  bought → Inventory / the
- *             supplier's payables account
- *   opening   stock that was already there
- *             (first time only) → Inventory /
- *             Opening balances
+ * Where a receipt here comes from: opening
+ * stock only (stock that was already there →
+ * Inventory / Opening balances). From a
+ * supplier it is a goods receipt in
+ * Purchasing: the server answers 422
+ * USE_GOODS_RECEIPT to a receive with a
+ * supplier, so the form never offers it.
  */
-export const RECEIPT_SOURCES = ["supplier", "opening"] as const;
+export const RECEIPT_SOURCES = ["opening"] as const;
 
 export type ReceiptSource = (typeof RECEIPT_SOURCES)[number];
 
@@ -309,12 +389,6 @@ export const movementFormSchema = z
      * default shelf: see locationProblem.
      */
     locationId: z.string(),
-    /*
-     * v1.2 §2.1 — receive: from a supplier,
-     * or opening stock (no supplier).
-     */
-    source: z.enum(RECEIPT_SOURCES),
-    supplierId: z.string(),
   })
   .superRefine((values, context) => {
     const issue = (path: keyof MovementFormValues, message: string) =>
@@ -346,10 +420,6 @@ export const movementFormSchema = z
 
     if (mode === "pick" && !values.batchId) {
       issue("batchId", "movements.form.errors.batchRequired");
-    }
-
-    if (values.type === "receive" && values.source === "supplier" && !values.supplierId) {
-      issue("supplierId", "movements.form.errors.supplierRequired");
     }
 
     if (addsStock(values)) {
@@ -384,8 +454,6 @@ export const NEW_MOVEMENT: MovementFormValues = {
   unitCost: "",
   reason: "",
   locationId: "",
-  source: "supplier",
-  supplierId: "",
 };
 
 /*
@@ -519,10 +587,6 @@ export function toCreateMovementRequest(values: MovementFormValues): NewMovement
 
   if (values.locationId) {
     body.location_id = values.locationId;
-  }
-
-  if (values.type === "receive" && values.source === "supplier" && values.supplierId) {
-    body.supplier_id = values.supplierId;
   }
 
   return body;

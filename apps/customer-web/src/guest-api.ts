@@ -17,6 +17,7 @@ import {
   draftLines,
   KIOSK_TOKEN_KEY,
   readCatalog,
+  readKioskOrder,
   readPublicMenu,
   readSlots,
   type KioskOrder,
@@ -25,12 +26,30 @@ import {
   type PublicMenu,
   type ServiceCatalog,
   type Slot,
+  readBookingRules,
+  type BookingRules,
 } from "./guest-logic";
+
+import {
+  readKioskReceipt,
+  type KioskReceipt,
+} from "./kiosk-logic";
+
+import {
+  readSubmitReply,
+  type PickupKind,
+  type TrackerStatus,
+} from "./order-progress-logic";
 
 import {
   browserStore,
   createDirectSession,
 } from "./direct-session";
+
+import type {
+  TableBatch,
+  TableBatchItem,
+} from "./table-pager-logic";
 
 export {
   brandingDto,
@@ -56,6 +75,10 @@ export type {
  * device token header. Booking: a guest session
  * (Bearer drc_…).
  */
+export type TableQrMode = "menu_and_call" | "order";
+
+export type OrderStart = "after_waiter_opens" | "anytime";
+
 export interface TableSession {
   session_token: string;
   table: { code: string };
@@ -68,6 +91,18 @@ export interface TableSession {
    * gets calls and the menu; ordering waits.
    */
   can_order?: boolean;
+
+  /*
+   * What the owner lets the table QR do
+   * (docs/backend-requests/table-qr-mode-2026-11-19.md):
+   * menu_and_call = waiter calls + the menu to
+   * look at (can_order false); order = ordering
+   * too, right away (anytime) or once the
+   * waiter opens the table. Missing = order,
+   * after the waiter opens it.
+   */
+  table_qr_mode?: TableQrMode;
+  order_start?: OrderStart | null;
   restaurant_name?: string | null;
   branding?: MenuBrandingVersionDto | null;
 
@@ -118,6 +153,14 @@ export interface KioskSetup extends PublicMenu {
    */
   kiosk_welcome_text: Record<string, string>;
   kiosk_start_label: Record<string, string>;
+
+  /*
+   * The kiosk's receipt printer and its layout
+   * (proposed printer-setup-2026-11-23 §5);
+   * null = the kiosk prints its default ticket
+   * from the browser, as before.
+   */
+  receipt: KioskReceipt | null;
 }
 
 const localizedTexts = (value: unknown, max: number): Record<string, string> => {
@@ -163,6 +206,7 @@ const GUEST_CODES = [
   "QR_TABLE_NOT_FOUND",
   "QR_DISABLED",
   "QR_TABLE_NOT_OCCUPIED",
+  "QR_ORDERING_DISABLED",
   "QR_RATE_LIMITED",
   "QR_SESSION_EXPIRED",
   "QR_DRAFT_EMPTY",
@@ -209,8 +253,30 @@ const GUEST_CODES = [
  * A failed call, said for a guest. Unknown
  * codes get the general line.
  */
+/*
+ * QR_DISABLED comes with the server's `reason`
+ * (QR v1.0 §0); a known one gets its own line.
+ */
+const QR_DISABLED_REASONS: Record<string, string> = {
+  hall_screen_only: "guestErrors.QR_DISABLED_HALL_SCREEN_ONLY",
+};
+
+export function disabledReason(error: unknown): string | null {
+  const data = toApiError(error).data as Record<string, unknown>;
+  const details = data.details && typeof data.details === "object" ? (data.details as Record<string, unknown>) : {};
+  const reason = data.reason ?? details.reason;
+
+  return typeof reason === "string" && reason ? reason : null;
+}
+
 export function guestError(t: MenuT, error: unknown): string {
   const code = errorCode(error);
+
+  if (code === "QR_DISABLED") {
+    const key = QR_DISABLED_REASONS[disabledReason(error) ?? ""];
+
+    if (key) return t(key);
+  }
 
   return t(code && GUEST_CODES.includes(code) ? `guestErrors.${code}` : "guestErrors.general");
 }
@@ -235,13 +301,37 @@ export const openTable = (token: string) => get<TableSession>(`/public/qr/t/${en
 const s = (session: string) => `/public/qr/s/${encodeURIComponent(session)}`;
 /*
  * The session's state (QR §1.1 + Q1 §1): only
- * `can_order` is read here.
+ * `can_order` and the table QR mode are read
+ * here.
  */
-export const tableState = (session: string) => get<{ can_order?: boolean }>(s(session));
+export const tableState = (session: string) => get<Pick<TableSession, "can_order" | "table_qr_mode" | "order_start">>(s(session));
 /*
  * The table's menu; it carries the branding too
  * (used when the session has none).
  */
+/*
+ * The table's sent orders (QR §1.1: GET
+ * /public/qr/s/:session → sent_drafts[]):
+ * submitted → with the waiter, converted → the
+ * waiter sent it on, rejected → refused. Lets a
+ * guest who left come back and follow it.
+ */
+/*
+ * One order the table sent (`sent_drafts[]`):
+ * the draft, plus the kitchen's progress when
+ * the server tracks it (all optional; see
+ * docs/backend-requests/pager-order-ready-2026-11-19.md).
+ */
+export interface SentTableOrder extends TableBatch {
+  tracker_token?: string | null;
+}
+
+export const tableOrders = async (session: string): Promise<SentTableOrder[]> => {
+  const data = await get<{ sent_drafts?: unknown }>(s(session));
+  const rows = data && Array.isArray(data.sent_drafts) ? (data.sent_drafts as SentTableOrder[]) : [];
+
+  return rows.filter((row) => row && typeof row.id === "string");
+};
 export const tableMenu = async (session: string) => readPublicMenu(await get<unknown>(`${s(session)}/menu`));
 export const myRequests = async (session: string): Promise<ServiceRequest[]> => {
   const data = await get<unknown>(`${s(session)}/requests`);
@@ -252,12 +342,17 @@ export const myRequests = async (session: string): Promise<ServiceRequest[]> => 
 export const sendRequest = (session: string, body: { type: RequestType; sub_type?: ServiceKind; note?: string }) => post<ServiceRequest>(`${s(session)}/requests`, { ...body, device_id: deviceId() });
 export const cancelRequest = async (session: string, id: string) => (await getApiClient().delete<ServiceRequest>(`${s(session)}/requests/${id}`)).data;
 
-export async function sendTableOrder(session: string, cart: CartState, note: string): Promise<void> {
+/*
+ * The reply may carry the order's tracker token
+ * and number (the pager) — the server doesn't
+ * send them yet, so both are null for now.
+ */
+export async function sendTableOrder(session: string, cart: CartState, note: string): Promise<{ trackerToken: string | null; orderNo: string | null }> {
   const device = deviceId();
 
   for (const line of draftLines(cart)) await post(`${s(session)}/draft/items`, { device_id: device, ...line });
 
-  await post(`${s(session)}/draft/submit`, { device_id: device, ...(note ? { note } : {}) });
+  return readSubmitReply(await post<unknown>(`${s(session)}/draft/submit`, { device_id: device, ...(note ? { note } : {}) }));
 }
 
 // ---------- service panel (C1 §8) ----------
@@ -309,20 +404,50 @@ export const kioskSetup = async (token: string): Promise<KioskSetup> => {
     idle_seconds: Math.min(600, Math.max(30, Number(data.idle_seconds) || 60)),
     kiosk_welcome_text: localizedTexts(data.kiosk_welcome_text, 80),
     kiosk_start_label: localizedTexts(data.kiosk_start_label, 30),
+    receipt: readKioskReceipt(data.receipt),
   };
 };
-export const kioskOrder = (token: string, body: Record<string, unknown>, key: string) => post<KioskOrder>("/public/kiosk/orders", body, { ...device(token), "Idempotency-Key": key });
-export const kioskOrderStatus = (token: string, id: string) => get<KioskOrder>(`/public/kiosk/orders/${id}`, undefined, device(token));
-export const kioskCancel = (token: string, id: string) => post<KioskOrder>(`/public/kiosk/orders/${id}/cancel`, {}, device(token));
-export const kioskRetry = (token: string, id: string, payment: KioskPayment) => post<KioskOrder>(`/public/kiosk/orders/${id}/retry-payment`, { payment }, device(token));
+export const kioskOrder = async (token: string, body: Record<string, unknown>, key: string) => readKioskOrder(await post<unknown>("/public/kiosk/orders", body, { ...device(token), "Idempotency-Key": key }));
+export const kioskOrderStatus = async (token: string, id: string) => readKioskOrder(await get<unknown>(`/public/kiosk/orders/${id}`, undefined, device(token)));
+export const kioskCancel = async (token: string, id: string) => readKioskOrder(await post<unknown>(`/public/kiosk/orders/${id}/cancel`, {}, device(token)));
+export const kioskRetry = async (token: string, id: string, payment: KioskPayment) => readKioskOrder(await post<unknown>(`/public/kiosk/orders/${id}/retry-payment`, { payment }, device(token)));
 
 // ---------- order tracker (QR §1.4) ----------
 export interface Tracker {
   order_no: string;
-  status: "confirmed" | "in_kitchen" | "ready" | "completed" | "cancelled";
+  status: TrackerStatus;
   ready_at: string | null;
   vibrate: boolean;
   poll_after_seconds: number;
+
+  /*
+   * Pager request: who brings the ready order
+   * (a table's waiter, or the counter). Not
+   * sent yet — the counter is assumed.
+   */
+  pickup?: PickupKind | null;
+
+  /*
+   * Proposed (kiosk-tracking §tracker fields):
+   * the order's dishes with each one's kitchen
+   * status, dine-in or takeaway, and when it was
+   * placed. All optional — the card shows what
+   * comes.
+   */
+  items?: TableBatchItem[] | null;
+  order_type?: "dine_in" | "takeaway" | string | null;
+  created_at?: string | null;
+
+  /*
+   * Proposed (kiosk-tracking §11): the
+   * restaurant's menu look (the same branding
+   * object as the public menu) and names, so the
+   * page looks like the restaurant's own, like
+   * the table's pager.
+   */
+  branding?: unknown;
+  restaurant_name?: string | null;
+  branch_code?: string | null;
 }
 
 export const trackOrder = (token: string) => get<Tracker>(`/public/qr/o/${encodeURIComponent(token)}`);
@@ -348,8 +473,11 @@ export interface Reservation {
   ends_at: string;
 }
 
-export const availability = async (branchCode: string, date: string, partySize: number): Promise<Slot[]> =>
-  readSlots(await get<unknown>("/public/direct/reservations/availability", { branch_code: branchCode, date, party_size: partySize }));
+export const availability = async (branchCode: string, date: string, partySize: number): Promise<{ slots: Slot[]; rules: BookingRules }> => {
+  const data = await get<unknown>("/public/direct/reservations/availability", { branch_code: branchCode, date, party_size: partySize });
+
+  return { slots: readSlots(data), rules: readBookingRules(data) };
+};
 
 /*
  * An ended session is renewed and the call runs

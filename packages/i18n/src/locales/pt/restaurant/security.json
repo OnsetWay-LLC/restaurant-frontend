@@ -239,14 +239,11 @@
     "add": "Adicionar regra",
     "addTitle": "Nova regra de campo",
     "addHint": "Escolha o registro, o campo e o perfil a que se aplica.",
-    "added": "Regra adicionada.",
     "saved": "Regra salva.",
     "resource": "Registro",
     "chooseResource": "Escolha um registro",
     "allResources": "Todos os registros",
     "field": "Campo",
-    "chooseField": "Escolha um campo",
-    "fieldHint": "O nome do campo como o sistema o guarda, ex.: salary.",
     "role": "Perfil",
     "chooseRole": "Escolha um perfil",
     "allRoles": "Todos os perfis",
@@ -283,9 +280,55 @@
     "errors": {
       "resourceRequired": "Escolha um registro.",
       "roleRequired": "Escolha um perfil.",
-      "fieldRequired": "Digite o campo.",
-      "fieldFormat": "Use letras, números, pontos e sublinhados, começando com uma letra."
-    }
+      "fieldRequired": "Marque pelo menos um campo.",
+      "notMaskable": "Um dos campos escolhidos não pode ser mascarado. Escolha «Oculto» ou «Só leitura», ou desmarque-o."
+    },
+    "sensitive": "Sensível",
+    "fieldsLabel": "Campos",
+    "fieldsHint": "Marque um ou mais. Os campos sensíveis aparecem primeiro.",
+    "pickResourceFirst": "Escolha primeiro um registo.",
+    "noCatalog": "Sem campos para este registo",
+    "noCatalogHint": "O servidor ainda não indica campos protegíveis para ele.",
+    "rolesLabel": "Papéis",
+    "rolesHint": "A regra aplica-se a cada papel marcado.",
+    "maskTextOnly": "«Mascarado» só funciona em campos de texto (como um IBAN ou telefone). Valores, números e datas podem ser ocultados ou só de leitura.",
+    "previewTitle": "O que vão ver",
+    "allExist": "Estes campos já têm regras para estes papéis.",
+    "unknownHint": "O campo delas não é conhecido pelo sistema (regra antiga ou erro de escrita), por isso não ocultam nada. Elimine-as e adicione o campo de novo a partir da lista.",
+    "unknownBadge": "Campo desconhecido",
+    "unknownRow": "Esta regra não oculta nada.",
+    "groups": {
+      "financial": "Financeiro",
+      "personal": "Pessoal",
+      "contact": "Contacto",
+      "employment": "Emprego",
+      "account": "Conta",
+      "customer": "Cliente",
+      "stock": "Stock",
+      "marketing": "Marketing",
+      "compliance": "Conformidade",
+      "general": "Geral"
+    },
+    "types": {
+      "string": "Texto",
+      "number": "Número",
+      "money": "Valor",
+      "date": "Data",
+      "boolean": "Sim / não"
+    },
+    "preview": {
+      "hidden": "{{roles}} não vão ver «{{field}}».",
+      "masked": "{{roles}} vão ver «{{field}}» assim: {{sample}}.",
+      "read_only": "{{roles}} vão ver «{{field}}» mas não o podem alterar."
+    },
+    "addedMany_one": "1 regra adicionada.",
+    "addedMany_other": "{{count}} regras adicionadas.",
+    "addedSome_one": "1 regra adicionada; {{skipped}} já existiam.",
+    "addedSome_other": "{{count}} regras adicionadas; {{skipped}} já existiam.",
+    "addedPartly_one": "1 regra foi adicionada antes do erro.",
+    "addedPartly_other": "{{count}} regras foram adicionadas antes do erro.",
+    "unknownTitle_one": "1 regra não funciona",
+    "unknownTitle_other": "{{count}} regras não funcionam"
   },
   "sod": {
     "title": "Segregação de funções",
@@ -319,7 +362,6 @@
     "noPermissions": "Nenhuma permissão corresponde.",
     "actionA": "Primeira etapa",
     "actionB": "Segunda etapa",
-    "actionHint": "A requisição como o servidor a nomeia, ex.: POST /accounting/journal-entries.",
     "mode": "Quando acontece",
     "modes": {
       "block": "Bloquear",
@@ -359,9 +401,23 @@
       "name": "Digite um nome com pelo menos 3 letras.",
       "permission": "Escolha uma permissão.",
       "samePermission": "Escolha duas permissões diferentes.",
-      "action": "Escreva como método e caminho, ex.: POST /accounting/journal-entries.",
-      "sameAction": "Escolha duas etapas diferentes."
-    }
+      "sameAction": "Escolha duas etapas diferentes.",
+      "actionRequired": "Escolha o passo."
+    },
+    "document": "Documento",
+    "chooseDocument": "Escolha um documento",
+    "chooseAction": "Escolha um passo",
+    "previewTitle": "O que a regra faz",
+    "previewSame": "Quem faz «{{a}}» não pode fazer «{{b}}» no mesmo {{document}}.",
+    "sameDocumentSteps": "{{document}}: quem faz «{{a}}» não pode fazer «{{b}}» no mesmo documento.",
+    "catalogMissing": "A lista de passos não está disponível",
+    "catalogMissingHint": "O servidor não enviou os passos que as regras podem usar. Tente mais tarde.",
+    "brokenBadge": "Não funciona",
+    "brokenActions": "Um dos seus passos não é conhecido pelo sistema, por isso esta regra não impede nada.",
+    "brokenPermissions": "Uma das suas permissões não existe, por isso esta regra não impede nada.",
+    "brokenHint": "Elimine-as e adicione-as de novo escolhendo nas listas.",
+    "brokenTitle_one": "1 regra não funciona",
+    "brokenTitle_other": "{{count}} regras não funcionam"
   },
   "matrix": {
     "title": "Perfil × permissão",

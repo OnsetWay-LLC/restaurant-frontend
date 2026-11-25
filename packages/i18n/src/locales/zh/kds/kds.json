@@ -12,7 +12,8 @@
   "view": "视图",
   "views": {
     "live": "实时",
-    "archive": "历史"
+    "archive": "历史",
+    "recipes": "配方"
   },
   "filter": "显示",
   "filters": {
@@ -368,6 +369,45 @@
       "storedHere": "仅保存在此设备上。",
       "testTitle": "测试页",
       "testPaper": "纸张：{{paper}}"
+    }
+  },
+  "recipe": {
+    "open": "{{name}} 的配方",
+    "forDishes_other": "{{count}} 份的用量",
+    "forBatches_other": "{{count}} 批的用量",
+    "photo": "菜品照片",
+    "prep_other": "准备 {{count}} 分钟",
+    "cook_other": "烹饪 {{count}} 分钟",
+    "version": "第 {{no}} 版",
+    "portion": "份量：",
+    "portionRange": "{{min}} 至 {{max}}",
+    "vessel": "盛装器皿：",
+    "howManyDishes": "几份？",
+    "howManyBatches": "几批？",
+    "less": "减少",
+    "more": "增加",
+    "ingredients": "配料",
+    "optional": "可选",
+    "steps": "制作步骤",
+    "noSteps": "还没有制作步骤",
+    "noStepsHint": "厨师会在配方页面的“摆盘卡”中添加。在此之前，请按下方的摆盘说明操作。",
+    "plating": "摆盘方法",
+    "search": "搜索配方",
+    "kind": "配方类型",
+    "kinds": {
+      "all": "全部",
+      "menu": "菜品",
+      "prep": "预制"
+    },
+    "bookEmpty": "此门店还没有已批准的配方",
+    "bookEmptyHint": "配方在“配方审批”中批准后会显示在这里。",
+    "problem": {
+      "denied": "您无法查看配方",
+      "deniedHint": "请让店主授予厨房角色查看配方的权限。",
+      "notApproved": "这道菜没有已批准的配方",
+      "notApprovedHint": "配方批准后，会在这里显示配料和步骤。",
+      "failed": "无法加载配方",
+      "failedHint": "请检查网络后重试。"
     }
   }
 }

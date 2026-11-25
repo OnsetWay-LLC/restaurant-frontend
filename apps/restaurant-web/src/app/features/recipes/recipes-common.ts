@@ -7,11 +7,16 @@ import {
 
 import {
   i18n,
+  useTranslation,
 } from "@onsetway/i18n";
 
 import {
   useAllUnits,
 } from "../inventory/uom/uom.queries";
+
+import {
+  unitLabel,
+} from "../inventory/uom/uom-logic";
 
 import {
   useMenuLanguages,
@@ -381,6 +386,15 @@ export interface SpecCard {
   plating_instructions?: Names | null;
   plating_instructions_ar: string | null;
   plating_instructions_en: string | null;
+
+  /*
+   * Asked from the backend (2026-11-17): the
+   * cooking steps, one per line, in each menu
+   * language. Absent = the server doesn't keep
+   * them yet (the field shows as not
+   * connected).
+   */
+  preparation_steps?: Names | null;
   serving_vessel: string | null;
   prep_time_minutes: number | null;
   cook_time_minutes: number | null;
@@ -563,12 +577,19 @@ export function useUnitLabel(): (code: string | null | undefined) => string {
   const all =
     useAllUnits();
 
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/uom",
+    );
+
   return (code) => {
     if (!code) return "";
 
     const unit = (all.data ?? []).find((row) => row.code === code);
 
-    return unit?.symbol ?? unit?.name ?? code.toLowerCase();
+    return unit ? unitLabel(unit, t).short : code.toLowerCase();
   };
 }
 

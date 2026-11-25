@@ -426,5 +426,55 @@
       "salaryOwed": "Stipendio che ti spetta",
       "advanceOwed": "Anticipo che devi ancora restituire"
     }
+  },
+  "eosProvision": {
+    "title": "Accantonamento di fine servizio",
+    "description": "Ogni mese registra l'indennità di fine servizio dovuta ai dipendenti attivi senza previdenza sociale: solo la differenza rispetto a quanto già registrato, una scrittura per filiale.",
+    "monthCard": "Esegui per un mese",
+    "month": "Mese",
+    "monthErrors": {
+      "required": "Scegli un mese.",
+      "future": "Scegli questo mese o uno precedente."
+    },
+    "run": "Esegui accantonamento",
+    "running": "Esecuzione…",
+    "accountsHint": "I conti costo di fine servizio e fondo di fine servizio devono essere associati nel libro.",
+    "confirmTitle": "Eseguire l'accantonamento di fine servizio per {{month}}?",
+    "confirmDescription": "Le scritture vengono registrate subito (costo di fine servizio / fondo di fine servizio). I dipendenti già elaborati questo mese vengono saltati.",
+    "confirm": "Esegui",
+    "cancel": "Annulla",
+    "done": "Accantonamento di fine servizio registrato per {{month}}.",
+    "result": {
+      "title": "Risultato per {{month}}",
+      "processed": "Dipendenti elaborati",
+      "skipped": "Saltati (già elaborati)",
+      "total": "Totale registrato",
+      "entries": "Scritture:",
+      "entry": "Scrittura {{number}}",
+      "none": "Niente di nuovo da registrare."
+    },
+    "columns": {
+      "employee": "Dipendente",
+      "required": "Dovuto a fine mese",
+      "bookedBefore": "Già registrato",
+      "posted": "Registrato questo mese",
+      "entry": "Scrittura"
+    },
+    "openEntry": "Apri scrittura",
+    "unknownEmployee": "Dipendente non presente nel tuo elenco",
+    "total": "Totale",
+    "empty": "Ancora nessun accantonamento per {{month}}",
+    "emptyHint": "Esegui l'accantonamento per registrare questo mese.",
+    "errors": {
+      "EOS_PERIOD_IN_FUTURE": {
+        "title": "Questo mese non è ancora arrivato",
+        "description": "L'accantonamento si può eseguire per questo mese o per uno precedente."
+      },
+      "ACCOUNT_MAPPING_MISSING": {
+        "title": "I conti di fine servizio non sono associati",
+        "description": "Associa i conti costo e fondo di fine servizio in Associazione conti, poi esegui di nuovo.",
+        "action": "Apri associazione conti"
+      }
+    }
   }
 }

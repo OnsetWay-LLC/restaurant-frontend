@@ -113,6 +113,29 @@ export function barcodeBody(values: BarcodeValues, needsUnit: boolean): Record<s
   };
 }
 
+/*
+ * The type a typed / scanned code most likely
+ * is: valid EAN-13 / EAN-8 / UPC by length and
+ * check digit, otherwise Code 128 (any short
+ * text code). Used when a barcode is added
+ * with a new item, where no type is asked.
+ */
+export function guessBarcodeType(value: string): BarcodeType {
+  const code = value.trim();
+
+  if (/^\d{13}$/.test(code) && checksumValid(code, "ean13")) return "ean13";
+  if (/^\d{12}$/.test(code) && checksumValid(code, "upc")) return "upc";
+  if (/^\d{8}$/.test(code) && checksumValid(code, "ean8")) return "ean8";
+
+  return "code128";
+}
+
+/*
+ * Add a barcode to an item that was just made
+ * (its id is only known after saving).
+ */
+export const addItemBarcode = (itemId: string, body: Record<string, unknown>) => apiSend<PurBarcode>("post", `/purchasing/items/${itemId}/barcodes`, body);
+
 // ---------- scan result ----------
 export interface LookupSupplier {
   supplier_id: string;
@@ -172,6 +195,21 @@ export function scanSupplier(result: BarcodeLookup, supplierId?: string): Lookup
   const wanted = result.selected_supplier_id ?? supplierId ?? null;
 
   return result.suppliers.find((supplier) => supplier.supplier_id === wanted) ?? null;
+}
+
+/*
+ * For a document with no supplier yet: the
+ * server's choice, else the preferred one,
+ * else the only one; none → null.
+ */
+export function scanSupplierFor(result: BarcodeLookup): string | null {
+  if (result.selected_supplier_id) return result.selected_supplier_id;
+
+  const preferred = result.suppliers.find((supplier) => supplier.is_preferred);
+
+  if (preferred) return preferred.supplier_id;
+
+  return result.suppliers.length === 1 ? result.suppliers[0].supplier_id : null;
 }
 
 /*

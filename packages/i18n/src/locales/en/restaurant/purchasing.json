@@ -4,7 +4,8 @@
     "cancel": "Cancel",
     "saving": "Saving…",
     "actions": "Actions",
-    "actionsFor": "Actions for {{name}}"
+    "actionsFor": "Actions for {{name}}",
+    "close": "Close"
   },
   "suppliers": {
     "title": "Suppliers",
@@ -201,13 +202,18 @@
       "allow_future_receipt_date": {
         "title": "Allow receipt dates after today",
         "hint": "Off: a goods receipt dated in the future can't be saved or posted."
+      },
+      "default_tax_group_code": {
+        "title": "Default tax group for quotes",
+        "hint": "Used for a quoted item when neither the quote nor the supplier's agreement names one (suppliers aren't asked). Pick “Exempt” if unsure."
       }
     },
     "errors": {
       "percent": "Enter a percentage from 0 to 100 (up to 2 decimals).",
       "amount": "Enter an amount of 0 or more (up to 4 decimals).",
       "days": "Enter whole days within the allowed range."
-    }
+    },
+    "noDefaultTax": "Not set"
   },
   "contacts": {
     "hint": "The people you deal with. Quotation requests go to the supplier's email, then to the primary contact.",
@@ -286,13 +292,14 @@
       "unit": "Unit",
       "price": "Agreed price",
       "taxGroup": "Tax group",
-      "code": "Supplier's item code",
+      "code": "Item code on the supplier's invoices (optional)",
       "minQty": "Minimum order quantity",
       "lead": "Delivery time (days)",
       "validFrom": "Price valid from",
       "validTo": "Price valid until",
       "preferred": "Preferred supplier for this item",
-      "notes": "Notes"
+      "notes": "Notes",
+      "codeHint": "Like OIL-1L-ZT, as the supplier writes it. Leave it empty if you don't know it."
     },
     "errors": {
       "item": "Choose an item.",
@@ -377,7 +384,9 @@
       "payment_allocated": "Payment allocated",
       "payment_voided": "Payment voided",
       "created_from_return": "Created from a return",
-      "other": "Update"
+      "other": "Update",
+      "supplier_replied": "Supplier replied",
+      "supplier_file_uploaded": "Supplier attached a file"
     },
     "statusFilter": "Status",
     "allStatuses": "All statuses",
@@ -447,7 +456,8 @@
       "duplicateLine": "The same item and unit appear twice. Merge them.",
       "tooLong": "Too long."
     },
-    "reasonHintLong": "5 to 500 letters."
+    "reasonHintLong": "5 to 500 letters.",
+    "entries": "Journal entries"
   },
   "requests": {
     "title": "Purchase requests",
@@ -526,7 +536,24 @@
     "validUntil": "Valid until",
     "leadTime": "Delivery days",
     "cancelTitle": "Cancel {{number}}?",
-    "cancelDescription": "Suppliers' links will stop accepting replies."
+    "cancelDescription": "Suppliers' links will stop accepting replies.",
+    "emailError": {
+      "SUPPLIER_EMAIL_MISSING": "This supplier has no email. Add it to the supplier's profile, then send again.",
+      "RFQ_BASE_URL_NOT_CONFIGURED": "The supplier link isn't set up on the server. Contact support.",
+      "EMAIL_DELIVERY_FAILED": "The email couldn't be sent. Check the address and try again.",
+      "other": "Sending failed ({{code}})."
+    },
+    "taxNotSet": "No tax group for this item: set one on the line, in the supplier's agreement, or as the default in Purchasing settings.",
+    "quoteMode": {
+      "lines": "Prices",
+      "file": "File",
+      "both": "Prices + file"
+    },
+    "supplierTotal": "Total:",
+    "pricesFromFile": "Waiting for prices to be entered from the file",
+    "downloadFile": "Download {{name}}",
+    "repliedAt": "Replied",
+    "supplierNotes": "Supplier's notes"
   },
   "orders": {
     "title": "Purchase orders",
@@ -578,7 +605,23 @@
     "expired": "This link has expired",
     "invalid": "This link isn't valid",
     "failed": "This page can't be opened now",
-    "askRestaurant": "Ask the restaurant for a new link."
+    "askRestaurant": "Ask the restaurant for a new link.",
+    "taxNotSet": "Your quote couldn't be saved because of a setting on the restaurant's side. Please contact the restaurant.",
+    "files": {
+      "title": "Attach your quotation (optional)",
+      "hint": "Instead of typing prices, or as well, you can attach your own quotation file.",
+      "choose": "Drop a file here or choose one",
+      "uploading": "Uploading…",
+      "limits": "PDF, image, Excel, CSV or Word · up to 10 MB · up to {{count}} files",
+      "badType": "This file type isn't accepted. Use PDF, JPG, PNG, Excel, CSV or Word.",
+      "tooLarge": "The file is larger than 10 MB.",
+      "tooMany": "You can attach up to {{count}} files.",
+      "remove": "Remove {{name}}",
+      "removeShort": "Remove file"
+    },
+    "total": "Quotation total (optional)",
+    "totalHint": "The total in your file, if you attached one.",
+    "needPriceOrFile": "Enter at least one price or attach a file."
   },
   "receipts": {
     "title": "Goods receipts",
@@ -728,10 +771,27 @@
       "amount": "Enter an amount of 0 or more (up to 4 decimals).",
       "account": "Choose an expense account for the service.",
       "description": "Describe the service.",
-      "tooMuch": "The quantity is more than what's not invoiced yet."
+      "tooMuch": "The quantity is more than what's not invoiced yet.",
+      "freeQty": "Enter a free qty of 0 or more (up to 4 decimals).",
+      "freeNeedsReceipt": "Free qty is only for lines from a goods receipt."
     },
     "priceVariance": "Receipt cost {{cost}} · difference {{diff}} ({{pct}}%). Checked against the price tolerance on save.",
-    "priceVarianceNoPct": "Receipt cost {{cost}} · difference {{diff}}. Checked against the price tolerance on save."
+    "priceVarianceNoPct": "Receipt cost {{cost}} · difference {{diff}}. Checked against the price tolerance on save.",
+    "paidQty": "Paid qty",
+    "freeQty": "Free qty",
+    "freeQtyHint": "Optional. On top of the paid qty; no tax.",
+    "totalQty": "Total {{total}} = paid {{paid}} + free {{free}}",
+    "freeCostAdjustment": "Cost lowered by",
+    "receiptLines": {
+      "title": "Lines in receipt {{number}}",
+      "qtys": "Received {{received}} · invoiced {{invoiced}} · open {{open}}",
+      "fullyInvoiced": "Fully invoiced",
+      "onInvoice": "Already on this invoice",
+      "nothingOpen": "Every line of this receipt is already invoiced. Choose another receipt.",
+      "close": "Close",
+      "add_one": "Add {{count}} line",
+      "add_other": "Add {{count}} lines"
+    }
   },
   "payments": {
     "title": "Payments",
@@ -774,8 +834,17 @@
       "card": "Card",
       "wallet": "Wallet"
     },
-    "noCash": "No cash or bank accounts here",
-    "noCashHint": "Set up this branch's accounting book first, from Accounting › Books."
+    "payInvoice": "Pay invoice {{number}}",
+    "invoice": "Invoice",
+    "referenceHint": "Transfer or cheque number, or the card approval code.",
+    "details": {
+      "title": "Payment {{number}}",
+      "description": "Where the payment came from and what it paid.",
+      "open": "Open payment {{number}}",
+      "entry": "Journal entry",
+      "accountUnknown": "The account isn't available for this payment.",
+      "accountHidden": "Seeing the account needs permission to view vouchers."
+    }
   },
   "returns": {
     "title": "Purchase returns",
@@ -808,7 +877,46 @@
     "cancelDescription": "The return won't be used. No stock moved.",
     "reverseTitle": "Reverse {{number}}?",
     "reverseDescription": "The stock comes back, the input tax and the debit note are undone, and credits taken off invoices are released. Write why.",
-    "reversed": "Return {{number}} reversed."
+    "reversed": "Return {{number}} reversed.",
+    "reverse": "Reverse return",
+    "value": {
+      "cost": "Cost returned",
+      "tax": "Input tax reversed",
+      "total": "Return value",
+      "legacyHint": "Posted before returns were valued at cost: the document total.",
+      "refunded": "Refunded in cash",
+      "refundable": "Still refundable"
+    },
+    "links": {
+      "stock": "Stock out",
+      "stockOpen": "Open the issue voucher",
+      "debitNote": "Debit note",
+      "debitNoteOpen": "Open the debit note"
+    },
+    "refund": {
+      "button": "Cash refund",
+      "title": "Cash refund for {{number}}",
+      "description": "The supplier pays back in cash or to the bank. A receipt voucher and its journal entry are created.",
+      "submit": "Record refund",
+      "done": "Refund recorded as receipt voucher {{number}}.",
+      "book": "Branch book",
+      "bookHint": "This warehouse has no branch: choose whose cash or bank receives the money.",
+      "pickBook": "Choose a branch",
+      "left": "Refundable: {{amount}}",
+      "tooMuch": "Not more than {{amount}}.",
+      "cashAccount": "Received into",
+      "cashHint": "A cash or bank account of the branch.",
+      "date": "Refund date"
+    },
+    "errors": {
+      "hasRefund": "This return has a cash refund. Void the receipt voucher first, then reverse the return.",
+      "notPosted": "The return isn't posted.",
+      "exceedsCredit": "More than what's left to refund ({{amount}}).",
+      "exceedsCreditNoAmount": "More than what's left to refund.",
+      "supplierMismatch": "The refund must come from the return's supplier.",
+      "linkInvalid": "This refund can't be linked to the return. Refresh the page and try again."
+    },
+    "reverseAfterRefund": "This return has a cash refund. To reverse it, first void the receipt voucher."
   },
   "debitNotes": {
     "title": "Debit notes",
@@ -1216,6 +1324,9 @@
     "openOrders": "Still on open orders",
     "openRemaining": "{{qty}} left",
     "ofItem": "Barcodes of {{name}}",
-    "supplierHint": "Barcodes of this supplier's item, in {{unit}}."
+    "supplierHint": "Barcodes of this supplier's item, in {{unit}}.",
+    "pickSupplierFirst": "This item has no preferred supplier. Choose the supplier first, then scan again.",
+    "findByScan": "Find",
+    "scannedItem": "Item found from barcode {{code}}."
   }
 }

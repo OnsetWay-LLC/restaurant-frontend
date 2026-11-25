@@ -45,10 +45,6 @@ import {
 } from "../pos/pos-common";
 
 import {
-  useUsersList,
-} from "../security/users/users.queries";
-
-import {
   SeoCard,
 } from "./SeoCard";
 
@@ -94,7 +90,6 @@ function SettingsForm({
   const showError = useErrorToast();
   const save = useSaveDirectSettings();
   const terminals = useTerminals({ branch_id: branchId, status: "active", limit: 100 });
-  const users = useUsersList({ page: 1, limit: 100, status: "active" });
   const [flags, setFlags] = useState<Record<Flag, boolean>>({
     online_enabled: Boolean(data.online_enabled),
     accept_delivery: Boolean(data.accept_delivery),
@@ -113,10 +108,8 @@ function SettingsForm({
   const [noticeAr, setNoticeAr] = useState(data.allergen_notice?.ar ?? "");
   const [noticeEn, setNoticeEn] = useState(data.allergen_notice?.en ?? "");
   const [terminal, setTerminal] = useState(data.pos_terminal_id ?? "");
-  const [user, setUser] = useState(data.pos_user_id ?? "");
   const [dirty, setDirty] = useState(false);
   const problems = directSettingsProblems({ prep, days, codMax });
-  const staff = (users.data?.items ?? []).map((row) => ({ value: row.id, label: row.fullName || row.username }));
   const posTerminals = (terminals.data?.items ?? []).filter((row) => (row as { kind?: string }).kind !== "kiosk").map((row) => ({ value: row.id, label: row.name }));
   const flag = (key: Flag, hint = true) => (
     <Toggle
@@ -185,14 +178,13 @@ function SettingsForm({
           <FormField id="online-terminal" label={t("online.terminal")} description={t("online.terminalHint")}>
             <Select aria-label={t("online.terminal")} dir={i18n.dir()} value={terminal || "none"} onValueChange={(value) => { setDirty(true); setTerminal(value === "none" ? "" : value); }} options={[{ value: "none", label: t("online.notSet") }, ...posTerminals]} />
           </FormField>
-          <FormField id="online-user" label={t("online.user")} description={t("online.userHint")}>
-            <Select aria-label={t("online.user")} dir={i18n.dir()} value={user || "none"} onValueChange={(value) => { setDirty(true); setUser(value === "none" ? "" : value); }} options={[{ value: "none", label: t("online.notSet") }, ...staff]} />
-          </FormField>
         </div>
         {flag("auto_send_to_kitchen")}
       </Card>
 
-      <div className="flex justify-end">
+      {/* stays on screen: a long page, and nothing applies until saved */}
+      <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-surface/95 px-4 py-3 shadow-md backdrop-blur dark:shadow-none">
+        <p className={`type-body-sm ${dirty ? "font-semibold text-warning" : "text-fg-muted"}`}>{t(dirty ? "online.unsaved" : "online.allSaved")}</p>
         <Button
           disabled={!dirty || Object.keys(problems).length > 0 || save.isPending}
           onClick={() => {
@@ -206,7 +198,6 @@ function SettingsForm({
                   cod_max_amount: codMax.trim() ? codMax.trim() : null,
                   allergen_notice: { ar: noticeAr.trim(), en: noticeEn.trim() },
                   pos_terminal_id: terminal || null,
-                  pos_user_id: user || null,
                 },
               })
               .then(() => {
@@ -231,7 +222,8 @@ function SettingsForm({
  * Per branch: whether the restaurant's own
  * website / app takes orders, which kinds, how
  * guests pay, the allergy notice, and the POS
- * device and staff member the orders go under.
+ * device the orders ring on (the cashier who
+ * accepts one gets it, not a fixed employee).
  * A branch never set up stays off.
  */
 export function OnlineSettingsPage() {
@@ -251,9 +243,10 @@ export function OnlineSettingsPage() {
       ) : settings.isError ? (
         <QueryErrorState error={settings.error} onRetry={() => void settings.refetch()} />
       ) : (
-        <SettingsForm key={branchId} branchId={branchId} data={settings.data} />
+        // siblings need their own keys: one shared key left the last branch's form on screen
+        <SettingsForm key={`settings:${branchId}`} branchId={branchId} data={settings.data} />
       )}
-      {branchId && <SeoCard key={branchId} branchId={branchId} />}
+      {branchId && <SeoCard key={`seo:${branchId}`} branchId={branchId} />}
     </section>
   );
 }

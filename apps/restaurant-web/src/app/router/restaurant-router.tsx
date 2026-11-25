@@ -129,6 +129,15 @@ export const restaurantRouter =
         path: "/rfq-responses/:token",
         element: <PublicRfqPage />,
       },
+      /*
+       * Same page under the API's path name
+       * (/public/rfq-responses/:token), so an
+       * email link built from either form opens.
+       */
+      {
+        path: "/public/rfq-responses/:token",
+        element: <PublicRfqPage />,
+      },
       {
         /*
          * Anything thrown below renders the

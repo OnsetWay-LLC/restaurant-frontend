@@ -27,7 +27,6 @@ import {
   Badge,
   Button,
   FormField,
-  IconButton,
   Input,
   Select,
   Skeleton,
@@ -55,12 +54,19 @@ import {
 } from "../dining/dining-common";
 
 import {
+  BookingContact,
+  BranchMessageEditor,
+} from "@onsetway/self-service";
+
+import {
   BranchSelect,
   ReasonSheet,
 } from "../pos/pos-ui";
 
 import {
   canCancelReservation,
+  reservationName,
+  reservationPhone,
   daySummary,
   DRC,
   RESERVATION_STATUSES,
@@ -68,6 +74,7 @@ import {
   useCancelReservation,
   useReservations,
   useReservationSettings,
+  lastBookingStart,
   useSaveReservationSettings,
   type Reservation,
   type ReservationSettings,
@@ -113,6 +120,8 @@ function SettingsSheet({
   const [dirty, setDirty] = useState(false);
   const [tried, setTried] = useState(false);
   const problems = reservationProblems(values);
+  // the last time a guest can pick: a booking must end by closing (what the server offers)
+  const lastStart = lastBookingStart(values.open, values.close, Number(values.slot), Number(values.duration));
   const field = (key: keyof typeof values, numeric = true) => ({
     id: `rsv-${key}`,
     dir: "ltr" as const,
@@ -169,7 +178,7 @@ function SettingsSheet({
         <FormField id="rsv-open" label={t("reservations.open")} error={error("open")}>
           <Input {...field("open", false)} />
         </FormField>
-        <FormField id="rsv-close" label={t("reservations.close")} error={error("close")}>
+        <FormField id="rsv-close" label={t("reservations.close")} description={lastStart ? t("reservations.closeHint", { time: lastStart }) : t("reservations.closeHintNone")} error={error("close")}>
           <Input {...field("close", false)} />
         </FormField>
         <FormField id="rsv-slot" label={t("reservations.slot")} description={t("reservations.slotHint")} error={error("slot")}>
@@ -191,6 +200,9 @@ function SettingsSheet({
           <Input {...field("notice")} />
         </FormField>
       </div>
+
+      {/* the WhatsApp confirmation message (saved on its own) */}
+      <BranchMessageEditor branchId={branchId} />
     </FormSheet>
   );
 }
@@ -284,7 +296,8 @@ export function ReservationsPage() {
             </TableHeader>
             <TableBody>
               {rows.map((row) => {
-                const who = row.customer_name || row.name || t("reservations.noName");
+                const who = reservationName(row) || t("reservations.noName");
+                const phone = reservationPhone(row);
 
                 return (
                   <TableRow key={row.id}>
@@ -293,13 +306,32 @@ export function ReservationsPage() {
                     </TableCell>
                     <TableCell>
                       <bdi className="font-semibold text-fg">{who}</bdi>
-                      {row.phone && <p className="type-caption text-fg-secondary"><bdi dir="ltr">{row.phone}</bdi></p>}
+                      {phone && (
+                        <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="block type-body-sm font-semibold text-brand-primary underline-offset-2 hover:underline" dir="ltr">
+                          {phone}
+                        </a>
+                      )}
+                      <p className="type-caption text-fg-secondary">
+                        {t("reservations.codeLabel", { code: row.code })}
+                        {row.table_code ? <> · <bdi>{row.table_code}</bdi></> : null}
+                      </p>
                       {row.notes && <p className="type-caption text-fg-secondary"><bdi>{row.notes}</bdi></p>}
                     </TableCell>
                     <TableCell className="tabular-nums">{t("reservations.people", { count: row.party_size })}</TableCell>
                     <TableCell><Badge variant={STATUS_TONE[row.status] ?? "neutral"}>{t(`reservations.statuses.${row.status}`, { defaultValue: row.status })}</Badge></TableCell>
                     <TableCell>
-                      {canCancelReservation(row) && <IconButton variant="ghost" aria-label={t("reservations.cancelNamed", { name: who })} icon={<Ban />} onClick={() => setCancelling(row)} />}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {phone && row.status === "booked" && (
+                          <BookingContact compact branchId={branchId} booking={{ name: reservationName(row), phone, partySize: row.party_size, startsAt: row.starts_at, code: row.code, table: row.table_code ?? null }} />
+                        )}
+                        {canCancelReservation(row) && (
+                          // a word, not a bare icon: "إلغاء الحجز"
+                          <Button size="sm" variant="outline" className="border-danger/40 text-danger hover:bg-danger/10" aria-label={t("reservations.cancelNamed", { name: who })} onClick={() => setCancelling(row)}>
+                            <Ban aria-hidden="true" className="size-4" />
+                            {t("reservations.cancel")}
+                          </Button>
+                        )}
+                      </div>
                     </TableCell>
                   </TableRow>
                 );

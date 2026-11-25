@@ -6,9 +6,20 @@ import {
   CloudOff,
   Lock,
   MonitorSmartphone,
+  Plus,
+  Printer,
   RefreshCw,
   Trash2,
 } from "lucide-react";
+
+import {
+  useCan,
+} from "@onsetway/access-control";
+
+import {
+  PrinterSetupWizard,
+  usePrinterDeviceSettings,
+} from "@onsetway/self-service";
 
 import {
   i18n,
@@ -75,6 +86,28 @@ export function DeviceView() {
   const pos = usePos();
   const device = usePosDevice();
   const [forgetting, setForgetting] = useState(false);
+  const [addingPrinter, setAddingPrinter] = useState(false);
+
+  /*
+   * "Add printer": the same setup wizard as the
+   * admin app (cashier receipts, this terminal
+   * ticked), in place of this page.
+   */
+  if (addingPrinter) {
+    return (
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col p-4">
+        <PrinterSetupWizard
+          compact
+          branchId={pos.branchId}
+          purpose="customer_receipts"
+          preset={{ terminalIds: [pos.terminal.id] }}
+          draftKey="onsetway:pos:printer-setup"
+          onDone={() => setAddingPrinter(false)}
+          onCancel={() => setAddingPrinter(false)}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-5 p-4">
@@ -101,6 +134,8 @@ export function DeviceView() {
 
       <PrinterCard />
 
+      <BranchPrinters branchId={pos.branchId} onAdd={() => setAddingPrinter(true)} />
+
       <SyncPanel />
 
       <ConfirmDialog
@@ -117,6 +152,35 @@ export function DeviceView() {
         }}
       />
     </div>
+  );
+}
+
+/*
+ * The branch's printers (server side): "Add
+ * printer" shows only for staff who manage
+ * printers, and only while the owner allows the
+ * cashier to add printers (Settings → Printers →
+ * adding from devices).
+ */
+function BranchPrinters({ branchId, onAdd }: { branchId: string; onAdd: () => void }) {
+  const { t } = useTranslation("pos/pos");
+  const canManage = useCan("kds.printer.manage");
+  const settings = usePrinterDeviceSettings(branchId);
+
+  if (!canManage || settings.data?.allow_add_from_pos === false || settings.isPending) return null;
+
+  return (
+    <section className="flex flex-wrap items-center gap-3 rounded-card border border-border bg-surface p-4">
+      <Printer aria-hidden="true" className="size-5 text-fg-secondary" />
+      <div className="min-w-0 flex-1">
+        <h2 className="type-section-title text-fg">{t("device.branchPrinters")}</h2>
+        <p className="type-body-sm text-fg-secondary">{t("device.branchPrintersHint")}</p>
+      </div>
+      <Button className="rounded-xl" onClick={onAdd}>
+        <Plus aria-hidden="true" className="size-4" />
+        {t("device.addPrinter")}
+      </Button>
+    </section>
   );
 }
 

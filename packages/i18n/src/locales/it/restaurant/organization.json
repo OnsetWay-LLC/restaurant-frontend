@@ -181,6 +181,18 @@
       "reason": "Motivo della modifica",
       "reasonPlaceholder": "es. Contratto di franchising firmato",
       "confirm": "Cambia tipo di proprietà"
+    },
+    "archived": {
+      "unavailableTitle": "La visualizzazione delle filiali archiviate non è ancora disponibile",
+      "unavailableHint": "Il server non elenca ancora le filiali archiviate; è stato richiesto al backend. Eliminazione e archiviazione funzionano come sempre."
+    },
+    "restore": {
+      "button": "Ripristina",
+      "title": "Ripristinare «{{name}}»?",
+      "description": "Torna nell'elenco delle filiali e nel selettore, inattiva. Attivala quando è pronta.",
+      "confirm": "Ripristina filiale",
+      "cancel": "Annulla",
+      "success": "«{{name}}» è stata ripristinata."
     }
   },
   "governance": {
@@ -316,7 +328,7 @@
       "search": "Cerca politiche",
       "policy": "Politica",
       "key": "Chiave della politica",
-      "keyHint": "Un nome fisso usato dal sistema, ad es. max_discount_percent. Non può essere cambiato in seguito.",
+      "keyHint": "Un nome fisso usato dal sistema, ad es. petty_cash_limit. Non può essere cambiato in seguito. La policy ha effetto solo se un modulo legge questa chiave.",
       "type": "Tipo di valore",
       "types": {
         "number": "Numero",
@@ -349,7 +361,8 @@
         "policy": "Politica della sede centrale",
         "inherited": "Ereditata da una filiale superiore",
         "override": "Deroga della filiale"
-      }
+      },
+      "historyPickBranch": "Scegli una filiale per vedere la cronologia di questa policy."
     },
     "overrides": {
       "add": "Richiedi deroga",
@@ -417,7 +430,8 @@
       "deleted": "Centro di costo eliminato.",
       "inUse": "Questo centro è usato nelle scritture, quindi non può essere eliminato.",
       "empty": "Ancora nessun centro di costo",
-      "emptyHint": "Aggiungi centri per monitorare i costi per area o attività."
+      "emptyHint": "Aggiungi centri per monitorare i costi per area o attività.",
+      "reportButton": "Report dei centri di costo"
     },
     "dimensions": {
       "title": "Dimensioni",
@@ -732,6 +746,160 @@
       "noDimensions": "Nessuna dimensione per ora. Aggiungile nella pagina Dimensioni.",
       "noValues": "Questa dimensione non ha ancora valori.",
       "saved": "Tag di dimensione salvati."
+    },
+    "dimensionReport": {
+      "title": "Report delle dimensioni",
+      "description": "Ogni valore di dimensione con le filiali e i centri di costo che lo portano, e i loro ricavi, costi e risultato nel periodo.",
+      "dimension": "Dimensione",
+      "allDimensions": "Tutte le dimensioni",
+      "from": "Dal",
+      "to": "Al",
+      "download": "Scarica CSV",
+      "value": "Valore",
+      "branches": "Filiali",
+      "centers": "Centri di costo",
+      "revenue": "Ricavi",
+      "expense": "Costi",
+      "net": "Risultato",
+      "untagged": "Senza tag",
+      "total": "Totale",
+      "noValues": "Questa dimensione non ha ancora valori. Aggiungili dalla pagina Dimensioni.",
+      "noDimensions": "Nessuna dimensione. Aggiungine una dalla pagina Dimensioni.",
+      "multiTitle": "Con più di un valore",
+      "multiHint": "{{names}} hanno due valori diversi di questa dimensione e compaiono sotto entrambi. Il totale li conta una volta.",
+      "unused": "Nessuna filiale o centro di costo ha: {{names}}.",
+      "badRange": "Controlla le date: «Dal» deve precedere «Al».",
+      "noFiguresTitle": "Importi nascosti",
+      "noFiguresHint": "Puoi vedere chi ha ogni valore. Gli importi richiedono il permesso del report dei centri di costo.",
+      "figuresFailed": "Non è stato possibile leggere gli importi di alcune filiali; le loro righe mostrano zero.",
+      "howTitle": "Come si calcolano gli importi",
+      "howHint": "Dal report dei centri di costo del periodo: una filiale con tag aggiunge tutto il suo risultato, un centro di costo con tag aggiunge il proprio. Un valore include i valori sottostanti e nulla viene contato due volte. Le registrazioni senza centro di costo restano nel totale della loro filiale.",
+      "open": "Report di «{{name}}»",
+      "taggedCount_one": "{{count}} con tag",
+      "taggedCount_other": "{{count}} con tag"
+    }
+  },
+  "franchise": {
+    "title": "Royalty di franchising",
+    "description": "Ogni filiale in franchising paga alla capogruppo una percentuale delle vendite nette al netto delle imposte. Calcola ogni mese, registra la scrittura e conserva lo storico delle percentuali di ogni filiale.",
+    "tabs": {
+      "runs": "Royalty mensili",
+      "settings": "Impostazioni"
+    },
+    "branch": "Filiale",
+    "chooseBranch": "Scegli una filiale in franchising",
+    "month": "Mese",
+    "status": "Stato",
+    "allBranches": "Tutte le filiali in franchising",
+    "allStatuses": "Tutti gli stati",
+    "statuses": {
+      "draft": "Bozza",
+      "posted": "Registrata",
+      "reversed": "Stornata"
+    },
+    "noFranchiseTitle": "Nessuna filiale in franchising",
+    "noFranchiseHint": "Le royalty valgono solo per le filiali con tipo di proprietà Franchising. Impostalo in Filiali.",
+    "accountsMissingTitle": "Conti royalty non impostati",
+    "accountsMissingHint": "Scegli il conto ricavi royalty e il conto credito verso l’affiliato in Impostazioni prima di registrare.",
+    "noRuns": "Nessuna royalty calcolata",
+    "noRunsHint": "Premi «Calcola» per ottenere la royalty di una filiale per un mese.",
+    "columns": {
+      "run": "Elaborazione",
+      "posNet": "Netto cassa",
+      "salesNet": "Netto vendite a credito",
+      "netSales": "Vendite nette",
+      "rate": "Percentuale",
+      "fee": "Royalty",
+      "actions": "Azioni"
+    },
+    "entry": "Scrittura",
+    "reversalEntry": "Scrittura di storno",
+    "cancel": "Annulla",
+    "calculate": {
+      "button": "Calcola",
+      "title": "Calcola la royalty",
+      "hint": "Calcola le vendite nette del mese e la royalty con la percentuale in vigore l’ultimo giorno del mese. Ricalcolare una bozza la aggiorna.",
+      "submit": "Calcola",
+      "done": "Royalty calcolata: {{fee}} {{currency}} (bozza).",
+      "monthHint": "Per impostazione predefinita il mese scorso. Il mese corrente si può calcolare, uno futuro no.",
+      "formulaTitle": "Come si calcola",
+      "formula": "Vendite nette = cassa (totale − sconti − resi) + fatture di vendita registrate − note di credito registrate. Senza imposte, coperto e mance. Royalty = vendite nette × percentuale."
+    },
+    "post": {
+      "button": "Registra",
+      "title": "Registrare la royalty {{no}}?",
+      "hint": "Nel libro della capogruppo viene registrata all’ultimo giorno del mese una scrittura di {{fee}} {{currency}}: dare credito verso l’affiliato, avere ricavi royalty. Il periodo deve essere aperto.",
+      "done": "La royalty è stata registrata."
+    },
+    "delete": {
+      "button": "Elimina",
+      "title": "Eliminare la bozza {{no}}?",
+      "hint": "La bozza viene rimossa; puoi ricalcolare il mese.",
+      "done": "La bozza è stata eliminata."
+    },
+    "reverse": {
+      "button": "Storna",
+      "title": "Storna la royalty {{no}}",
+      "hint": "Oggi viene registrata una scrittura inversa. La scrittura originale resta.",
+      "submit": "Storna",
+      "done": "La royalty è stata stornata.",
+      "reason": "Motivo",
+      "reasonRequired": "Indica il motivo dello storno."
+    },
+    "settings": {
+      "accountsTitle": "Conti",
+      "accountsHint": "Entrambi i conti sono nel libro della capogruppo (sede) e devono essere attivi e movimentabili.",
+      "revenueAccount": "Ricavi da royalty di franchising",
+      "revenueHint": "Un conto di ricavo: la royalty viene accreditata qui.",
+      "receivableAccount": "Credito verso l’affiliato",
+      "receivableHint": "Un conto di attività: quanto deve l’affiliato.",
+      "noAccount": "Non impostato",
+      "save": "Salva",
+      "saved": "Conti salvati."
+    },
+    "rates": {
+      "title": "Percentuale per filiale in franchising",
+      "add": "Nuova percentuale",
+      "addTitle": "Nuova percentuale — {{name}}",
+      "addHint": "Le percentuali precedenti restano. Una nuova percentuale vale dalla sua data; si usa quella in vigore l’ultimo giorno del mese.",
+      "added": "Percentuale aggiunta.",
+      "percent": "Percentuale %",
+      "percentHint": "Da 0 a 100, fino a 4 decimali.",
+      "from": "In vigore dal",
+      "fromHint": "Non prima del primo giorno di questo mese.",
+      "reason": "Motivo",
+      "current": "Percentuale attuale:",
+      "none": "non impostata",
+      "empty": "Nessuna percentuale",
+      "emptyHint": "Senza percentuale il mese non si può calcolare."
+    },
+    "errors": {
+      "month": "Scegli un mese.",
+      "futureMonth": "Un mese futuro non si può calcolare.",
+      "rateRequired": "Inserisci la percentuale.",
+      "rateFormat": "Usa un numero con al massimo 4 decimali.",
+      "rateRange": "La percentuale deve essere tra 0 e 100.",
+      "dateRequired": "Scegli la data.",
+      "backdated": "La data non può essere prima del primo giorno di questo mese.",
+      "dateExists": "Questa filiale ha già una percentuale che inizia in questa data.",
+      "branchRequired": "Scegli una filiale in franchising."
+    }
+  },
+  "mapLink": {
+    "label": "Link di Google Maps",
+    "placeholder": "Incolla qui un link di Google Maps",
+    "helper": "Incolla il link del luogo, un codice di incorporamento (iframe) o «latitudine, longitudine»: i due numeri qui sotto si compilano da soli e restano modificabili.",
+    "howTo": "Per ottenere il link: apri il luogo in Google Maps → Condividi → Copia link.",
+    "resolving": "Ricerca della posizione…",
+    "located": "Posizione impostata:",
+    "openInMaps": "Apri in Google Maps",
+    "editedByHand": "Le coordinate sono state modificate a mano. Incolla un nuovo link per sostituirle.",
+    "errors": {
+      "invalid": "Questo non è un link di Google Maps. Copia il link da Google Maps (Condividi → Copia link).",
+      "noCoordinates": "Questo link non contiene una posizione. Apri il luogo in Google Maps e condividilo di nuovo.",
+      "ambiguous": "È un link di indicazioni stradali. Apri solo il luogo di destinazione e condividi il suo link.",
+      "outOfRange": "Questi numeri sono fuori intervallo: la latitudine va da −90 a 90, la longitudine da −180 a 180.",
+      "unreachable": "Al momento non riusciamo a raggiungere questo link. Inserisci latitudine e longitudine a mano."
     }
   }
 }

@@ -343,11 +343,22 @@
     "terms": "Inserisci da 0 a 365 giorni.",
     "validUntil": "Un preventivo deve avere una data di validità.",
     "validUntilBefore": "La data di validità deve essere uguale o successiva alla data del documento.",
-    "amountTooBig": "L'importo può essere al massimo 999.999.999.999,9999."
+    "amountTooBig": "L'importo può essere al massimo 999.999.999.999,9999.",
+    "freeQty": "Inserisci una quantità gratuita pari a 0 o superiore.",
+    "freeQtyNeedsItem": "Scegli un articolo del menu per dare una quantità gratuita."
   },
   "errors": {
     "creditDetails": "Limite {{limit}} · esposizione {{exposure}} · richiesto {{requested}} · disponibile {{available}}",
-    "openTaxIdentities": "Apri le identità fiscali delle filiali"
+    "openTaxIdentities": "Apri le identità fiscali delle filiali",
+    "insufficientStock": "Scorte insufficienti per {{item}}",
+    "insufficientStockLine": "Scorte insufficienti per {{item}} (riga {{line}})",
+    "insufficientStockUnknown": "Scorte insufficienti per una delle righe",
+    "insufficientStockHint": "Non è stato registrato nulla. Aggiungi scorte al magazzino vendite della filiale e riprova.",
+    "noSalesWarehouse": "Per questa filiale non è impostato un magazzino vendite",
+    "openPosSettings": "Sceglilo nelle impostazioni del POS",
+    "noSalesWarehouseAsk": "Chiedi a un responsabile di scegliere il magazzino vendite della filiale nelle impostazioni del POS.",
+    "freeQtyNeedsItem": "La quantità gratuita è consentita solo su una riga con un articolo del menu.",
+    "freeQtyInvalid": "La quantità gratuita non può essere negativa."
   },
   "tabs": {
     "allocations": "Imputazioni",
@@ -443,7 +454,10 @@
     "none": "Nessuna riga",
     "priceHint": "Lascia vuoto per usare il prezzo concordato o quello dell’articolo.",
     "remove": "Rimuovi la riga {{number}}",
-    "title": "Righe"
+    "title": "Righe",
+    "freeQty": "Quantità gratuita",
+    "freeQtyHint": "In aggiunta alla quantità. Non addebitata né tassata.",
+    "freeShort": "+{{qty}} gratis"
   },
   "invoices": {
     "add": "Nuova fattura",
@@ -486,7 +500,8 @@
     "writeOffHint": "Stralcia il residuo come credito inesigibile. Scrivi almeno 20 caratteri.",
     "writeOffTitle": "Stralciare {{number}}?",
     "writtenOff": "Fattura stralciata",
-    "writtenOffNotice": "Fattura stralciata"
+    "writtenOffNotice": "Fattura stralciata",
+    "voidStockNote": "Le scorte uscite per questa fattura tornano in magazzino."
   },
   "collection": {
     "add": "Registra sollecito",
@@ -631,7 +646,19 @@
     "posted": "Nota di credito registrata",
     "refund": "Rimborso",
     "search": "Cerca per numero",
-    "title": "Note di credito"
+    "title": "Note di credito",
+    "goodsReturned": "Merce restituita?",
+    "goodsReturnedHint": "Seleziona se il cliente ha restituito la merce.",
+    "goodsCondition": "Stato della merce",
+    "condition": {
+      "good": "Integra",
+      "damaged": "Danneggiata"
+    },
+    "conditionGoodHint": "Alla registrazione la merce torna in magazzino al costo originale.",
+    "conditionDamagedHint": "La merce danneggiata non torna in magazzino.",
+    "goodsNotReturned": "No",
+    "goodsReturnedGood": "Sì, integra",
+    "goodsReturnedDamaged": "Sì, danneggiata"
   },
   "documents": {
     "actions": {
@@ -847,7 +874,13 @@
     "tax_channel": "Canale fiscale predefinito",
     "tax_channelHint": "Usato quando un documento non ne sceglie uno.",
     "title": "Impostazioni vendite a credito",
-    "updatedAt": "Ultima modifica {{date}}"
+    "updatedAt": "Ultima modifica {{date}}",
+    "free_goods_cost_account": "Il costo della merce gratuita va a",
+    "free_goods_cost_accountHint": "Vale solo per le nuove fatture.",
+    "freeGoodsAccount": {
+      "cogs": "Costo del venduto",
+      "promotion_expense": "Spese promozionali"
+    }
   },
   "seller": {
     "missingTitle": "Questa filiale non ha un'identità fiscale alla data del documento.",

@@ -90,15 +90,26 @@ function wail(): void {
   for (let index = 0; index < 5; index += 1) strike(start + index * 0.16);
 }
 
-export function startSiren(): void {
+/*
+ * Several alarms may ring (table calls, online
+ * orders): the bell stops only when none still
+ * wants it.
+ */
+const ringing = new Set<string>();
+
+export function startSiren(owner = "calls"): void {
+  ringing.add(owner);
+
   if (sirenTimer !== null) return;
 
   wail();
   sirenTimer = window.setInterval(wail, SIREN_MS);
 }
 
-export function stopSiren(): void {
-  if (sirenTimer === null) return;
+export function stopSiren(owner = "calls"): void {
+  ringing.delete(owner);
+
+  if (sirenTimer === null || ringing.size) return;
 
   window.clearInterval(sirenTimer);
   sirenTimer = null;

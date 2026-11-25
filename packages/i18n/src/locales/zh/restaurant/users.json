@@ -192,11 +192,6 @@
       "description": "此角色包含餐厅共享数据（会计、单位、商品目录或设置）的权限，这些权限仅在整个餐厅范围内生效。分配到门店时，用户将无法使用——如需使用，请选择“整个餐厅”："
     },
     "headOfficeIsBranch": "总部也是一家普通门店：选择它并不代表整个餐厅。",
-    "cfo": {
-      "title": "财务总监只能有一个角色",
-      "cfoHasOnlyCfo": "该用户是财务总监（CFO），不能再分配其他角色。",
-      "cfoNeedsNoOtherRoles": "该用户已有其他角色。请先移除：财务总监（CFO）不能兼任其他角色。"
-    },
     "cfoActor": {
       "title": "你只能分配会计角色",
       "description": "作为首席财务官，你可以分配和收回分店会计和总部会计角色。其他角色由所有者管理。"
@@ -206,6 +201,13 @@
       "hqAccountantWholeRestaurant": "总部会计适用于整个餐厅。",
       "pickBranch": "选择分店",
       "oneBranchHint": "分店会计只负责一个分店。"
+    },
+    "cfoTaken": {
+      "title": "首席财务官角色已被分配",
+      "description": "{{name}} 目前担任首席财务官。首席财务官只能有一人：请先收回其角色，再在此分配。",
+      "short": "已有其他人担任首席财务官。",
+      "someone": "其他用户",
+      "open": "打开其角色"
     }
   },
   "permissions": {

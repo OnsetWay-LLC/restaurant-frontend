@@ -108,7 +108,11 @@
     "target": "Cosa apre?",
     "targetHint": "Per la maggior parte dei locali è meglio l’ordinazione; scegli solo il menu dove non vuoi ordini.",
     "targetOrder": "Ordini online",
-    "targetMenu": "Solo menu (lettura)"
+    "targetMenu": "Solo menu (lettura)",
+    "boardTitle": "Schermo ordini pronti",
+    "boardHint": "Una TV nel locale mostra i numeri degli ordini da chiosco e da asporto: in preparazione da un lato, pronti da ritirare dall'altro, con un segnale acustico.",
+    "boardStep1": "Apri questo link nel browser della TV, a schermo intero.",
+    "boardStep2": "Tocca lo schermo una volta per attivare l'audio."
   },
   "settings": {
     "pageTitle": "Impostazioni ordini con QR",
@@ -133,7 +137,25 @@
     "chooseUser": "Scegli un dipendente",
     "escalation": "Diventa rosso dopo (minuti)",
     "escalationHint": "Una chiamata che nessuno prende in questo tempo diventa rossa e avvisa il responsabile.",
-    "saved": "Impostazioni QR salvate"
+    "saved": "Impostazioni QR salvate",
+    "tableMode": "Cosa consente il QR del tavolo?",
+    "tableModes": {
+      "menu_and_call": "Solo chiamare il cameriere e vedere il menu",
+      "menu_and_callHint": "Gli ospiti possono chiamare il cameriere, chiedere un servizio o il conto e sfogliare il menu, ma non ordinano piatti da soli.",
+      "order": "Chiamare il cameriere e ordinare dal menu",
+      "orderHint": "Tutto quanto sopra, e gli ospiti possono anche scegliere i piatti e inviare l'ordine dal telefono."
+    },
+    "orderStart": "Quando possono ordinare gli ospiti?",
+    "orderStarts": {
+      "anytime": "Subito, senza aspettare il cameriere",
+      "anytimeHint": "Gli ospiti possono ordinare anche a un tavolo vuoto; l'ordine arriva al cameriere, che apre il tavolo e lo accetta.",
+      "after_waiter_opens": "Dopo che il cameriere ha aperto il tavolo",
+      "after_waiter_opensHint": "Gli ospiti sfogliano il menu e possono ordinare quando il cameriere apre un ordine sul tavolo."
+    },
+    "modeNotConnected": "Non ancora collegato",
+    "modePendingTitle": "Le opzioni del QR del tavolo non sono ancora collegate",
+    "modePendingHint": "Il server deve aggiungere questi due campi. Le altre impostazioni del QR dei tavoli sono state salvate.",
+    "savedWithoutMode": "Impostazioni salvate, tranne le opzioni del QR del tavolo (non ancora collegate)."
   },
   "waiters": {
     "title": "Chi risponde per ogni sala",
@@ -280,7 +302,8 @@
     "refundResolveHint": "Usalo dopo aver rimborsato tu stesso il cliente (dal servizio del lettore di carte).",
     "note": "Cosa hai fatto?",
     "refundResolve": "Segna come concluso",
-    "refundResolved": "Rimborso segnato come concluso"
+    "refundResolved": "Rimborso segnato come concluso",
+    "cardSimulator": "Simulatore lettore carte (sviluppo)"
   },
   "service": {
     "title": "Servizio ai tavoli",
@@ -376,7 +399,7 @@
     "enabled": "Accetta prenotazioni online",
     "enabledHint": "Disattivato: il link di prenotazione dice che le prenotazioni sono chiuse.",
     "open": "Prima prenotazione alle",
-    "close": "Ultima prenotazione entro le",
+    "close": "Orario di chiusura",
     "slot": "Orari ogni (minuti)",
     "slotHint": "Ad esempio 30 per 19:00, 19:30, 20:00…",
     "duration": "Una prenotazione dura (minuti)",
@@ -426,7 +449,10 @@
       "advance": "Inserisci giorni interi da 0 a 365.",
       "notice": "Inserisci minuti interi da 0 a 10080.",
       "capacity": "Inserisci un numero intero da 1 a 100."
-    }
+    },
+    "closeHint": "Ultimo orario prenotabile: {{time}}, così la prenotazione finisce prima della chiusura.",
+    "closeHintNone": "La durata della prenotazione supera l'orario delle prenotazioni, quindi non apparirà alcun orario.",
+    "codeLabel": "Codice prenotazione {{code}}"
   },
   "online": {
     "title": "Ordini online",
@@ -531,7 +557,7 @@
     "posTitle": "Nel POS",
     "posHint": "Dove arrivano gli ordini online.",
     "terminal": "Dispositivo POS",
-    "terminalHint": "Serve un turno aperto per ricevere ordini.",
+    "terminalHint": "La cassa dove arrivano e suonano gli ordini online. Chi lo accetta lo ha a suo nome e lo invia in cucina.",
     "user": "Gli ordini entrano come",
     "userHint": "Un dipendente autorizzato a fare ordini in questa sede.",
     "notSet": "Non impostato",
@@ -540,7 +566,9 @@
       "prep": "Inserisci minuti interi da 0 a 1440.",
       "days": "Inserisci giorni interi da 0 a 60.",
       "amount": "Inserisci un importo maggiore di 0, con al massimo 3 decimali."
-    }
+    },
+    "unsaved": "Hai modifiche non salvate. Non varranno per gli ordini online finché non salvi.",
+    "allSaved": "Tutte le modifiche sono salvate."
   },
   "branding": {
     "hint": "L’aspetto (modello, logo, colori, caratteri) deriva dall’identità del menu.",

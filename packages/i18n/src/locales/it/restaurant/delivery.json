@@ -239,8 +239,13 @@
       "eta_one": "1 minuto",
       "eta_other": "{{count}} minuti",
       "belowMin": "Sotto l'ordine minimo ({{min}}): mancano {{missing}}.",
-      "alsoIn": "Anche in: {{list}}"
-    }
+      "alsoIn": "Anche in: {{list}}",
+      "pickPlace": "Ci sono più luoghi con questo nome. Scegli quello giusto:",
+      "notFoundOnMap": "Nome non trovato sulla mappa, quindi controllato solo per nome (vale per le zone a elenco di quartieri). Clicca sulla mappa per controllare una zona disegnata."
+    },
+    "onlineOff": "Questa filiale non accetta ordini di consegna online",
+    "onlineOffHint": "Le sue zone non raggiungono i clienti online finché non attivi «Accetta ordini online» e «Consegna» per questa filiale.",
+    "openOnline": "Impostazioni ordini online"
   },
   "providers": {
     "title": "Società di consegna",

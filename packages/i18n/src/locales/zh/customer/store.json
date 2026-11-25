@@ -27,7 +27,8 @@
     "allergyNote": "依据餐厅的配方。如果你的过敏比较严重，请在订单备注中告诉我们。",
     "offers": "今日优惠",
     "offerUntil": "截止 {{date}}",
-    "toCheckout": "去结算"
+    "toCheckout": "去结算",
+    "viewOnly": "暂不支持在线点餐。您仍可浏览菜单。"
   },
   "branch": {
     "title": "在线点餐",
@@ -82,7 +83,7 @@
     "deleteSure": "要删除这个地址吗？",
     "deliverHere": "送到这里",
     "pinTitle": "你家门在哪儿？",
-    "useLocation": "使用我的位置",
+    "useLocation": "自动定位",
     "pinByHand": "在地图上标记",
     "mapLabel": "地图：移动地图，让图钉落在你家门口",
     "pinHint": "移动地图，直到图钉落在你家门口。",
@@ -91,7 +92,8 @@
     "locate": {
       "denied": "位置权限已关闭，没关系：请自己在地图上放置图钉。",
       "unavailable": "没能找到你的位置，请在地图上放置图钉。",
-      "unsupported": "此设备无法共享位置，请在地图上放置图钉。"
+      "unsupported": "此设备无法共享位置，请在地图上放置图钉。",
+      "insecure": "此链接无法自动定位（需要安全的 https 链接）。请移动地图让图钉落在您的门口，或粘贴 Google 地图链接。"
     },
     "line1": "街道和区域",
     "line2": "楼层 / 房号",
@@ -103,7 +105,17 @@
     "notes": "给骑手的指引（选填）",
     "eta_other": "约 {{count}} 分钟后备好",
     "tryPickup": "改为自取",
-    "guestHint": "经常点餐？保存你的地址："
+    "guestHint": "经常点餐？保存你的地址：",
+    "mapLink": "或粘贴 Google 地图链接",
+    "mapLinkGo": "定位",
+    "mapLinkHint": "例如别人在 WhatsApp 上发给您的链接。图钉会移到该处，您可以再调整。",
+    "mapLinkError": {
+      "invalid": "这不是 Google 地图链接。",
+      "noCoordinates": "此链接没有具体位置。请分享图钉位置后再粘贴。",
+      "ambiguous": "这是路线链接。请改为分享目的地位置。",
+      "outOfRange": "坐标无效。",
+      "unreachable": "暂时无法读取链接。请在地图上放置图钉。"
+    }
   },
   "when": {
     "title": "什么时候？",
@@ -334,5 +346,72 @@
   "track": {
     "cantFind": "找不到这笔订单",
     "live": "此页面会自动更新。"
+  },
+  "steps": {
+    "of": "第 {{step}} 步，共 {{count}} 步",
+    "next": "下一步",
+    "edit": "修改",
+    "cartLine": "购物车合计 {{total}}",
+    "branch": {
+      "title": "您要在哪家门店自取？",
+      "short": "门店",
+      "samePrices": "各门店价格相同，购物车保持不变。",
+      "nearMe": "按离我最近排序"
+    },
+    "type": {
+      "title": "外送还是自取？",
+      "short": "外送或自取",
+      "needed": "请选择取餐方式。",
+      "openMap": "在地图中打开"
+    },
+    "address": {
+      "title": "送到哪里？",
+      "short": "地址",
+      "needed": "请添加送餐地址并在地图上标出。",
+      "noBranch": "抱歉，暂无门店配送到此位置。",
+      "movedTo": "您的订单将由为您配送的{{name}}送出。"
+    },
+    "contact": {
+      "title": "我们如何联系您？",
+      "short": "电话",
+      "needed": "请填写姓名和电话。"
+    },
+    "review": {
+      "title": "确认前请核对订单",
+      "short": "核对",
+      "summary": "订单摘要",
+      "from": "门店",
+      "how": "方式",
+      "who": "姓名",
+      "etaDelivery": "约 {{minutes}} 分钟送达",
+      "etaPickup": "约 {{minutes}} 分钟可自取"
+    }
+  },
+  "card": {
+    "title": "银行卡",
+    "testMode": "测试模式：请勿输入真实银行卡。请使用测试卡",
+    "number": "卡号",
+    "name": "持卡人姓名",
+    "expiry": "有效期",
+    "cvc": "安全码 (CVC)",
+    "secure": "卡信息仅用于本次付款，不会保存。",
+    "needed": "请填写完整的卡信息以确认订单。",
+    "error": {
+      "number": "卡号无效。",
+      "name": "请按卡面填写姓名。",
+      "expiry": "日期无效或已过期 (MM/YY)。",
+      "cvc": "安全码为 3 位（AMEX 为 4 位）。"
+    }
+  },
+  "sim": {
+    "title": "银行验证",
+    "subtitle": "支付模拟器 — 测试模式",
+    "merchant": "商户",
+    "amount": "金额",
+    "card": "银行卡",
+    "note": "真实付款时这里会显示银行验证 (3-D Secure)。选择结果以测试两种情况。",
+    "approve": "批准",
+    "decline": "拒绝",
+    "cancel": "取消"
   }
 }

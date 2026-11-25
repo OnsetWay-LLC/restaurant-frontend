@@ -12,7 +12,8 @@
   "view": "Vista",
   "views": {
     "live": "En vivo",
-    "archive": "Archivo"
+    "archive": "Archivo",
+    "recipes": "Recetas"
   },
   "filter": "Mostrar",
   "filters": {
@@ -382,6 +383,49 @@
       "storedHere": "Guardado solo en este dispositivo.",
       "testTitle": "Página de prueba",
       "testPaper": "Papel: {{paper}}"
+    }
+  },
+  "recipe": {
+    "open": "Receta de {{name}}",
+    "forDishes_one": "Cantidades para {{count}} plato",
+    "forDishes_other": "Cantidades para {{count}} platos",
+    "forBatches_one": "Cantidades para {{count}} tanda",
+    "forBatches_other": "Cantidades para {{count}} tandas",
+    "photo": "Foto del plato",
+    "prep_one": "Preparación {{count}} min",
+    "prep_other": "Preparación {{count}} min",
+    "cook_one": "Cocción {{count}} min",
+    "cook_other": "Cocción {{count}} min",
+    "version": "Versión {{no}}",
+    "portion": "Porción:",
+    "portionRange": "de {{min}} a {{max}}",
+    "vessel": "Servir en:",
+    "howManyDishes": "¿Cuántos platos?",
+    "howManyBatches": "¿Cuántas tandas?",
+    "less": "Menos",
+    "more": "Más",
+    "ingredients": "Ingredientes",
+    "optional": "opcional",
+    "steps": "Preparación",
+    "noSteps": "Aún no hay pasos de preparación",
+    "noStepsHint": "El chef los añade en la página de la receta, en «Ficha de emplatado». Mientras, sigue las instrucciones de emplatado de abajo.",
+    "plating": "Emplatado",
+    "search": "Buscar recetas",
+    "kind": "Tipo de receta",
+    "kinds": {
+      "all": "Todas",
+      "menu": "Platos",
+      "prep": "Preparaciones"
+    },
+    "bookEmpty": "No hay recetas aprobadas para esta sucursal",
+    "bookEmptyHint": "Una receta aparece aquí cuando se aprueba en «Aprobaciones de recetas».",
+    "problem": {
+      "denied": "No puedes ver recetas",
+      "deniedHint": "Pide al propietario que dé al rol de cocina permiso para ver recetas.",
+      "notApproved": "Este plato no tiene receta aprobada",
+      "notApprovedHint": "Cuando se apruebe su receta, aparecerá aquí con ingredientes y pasos.",
+      "failed": "No se pudo cargar la receta",
+      "failedHint": "Revisa la conexión e inténtalo de nuevo."
     }
   }
 }

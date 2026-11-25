@@ -343,11 +343,22 @@
     "terms": "0 ile 365 gün arasında girin.",
     "validUntil": "Bir teklifin geçerlilik tarihi olmalıdır.",
     "validUntilBefore": "Geçerlilik tarihi belge tarihiyle aynı veya sonrası olmalıdır.",
-    "amountTooBig": "Tutar en fazla 999.999.999.999,9999 olabilir."
+    "amountTooBig": "Tutar en fazla 999.999.999.999,9999 olabilir.",
+    "freeQty": "0 veya daha fazla ücretsiz miktar girin.",
+    "freeQtyNeedsItem": "Ücretsiz miktar vermek için bir menü ürünü seçin."
   },
   "errors": {
     "creditDetails": "Limit {{limit}} · risk {{exposure}} · talep edilen {{requested}} · kullanılabilir {{available}}",
-    "openTaxIdentities": "Şube vergi kimliklerini aç"
+    "openTaxIdentities": "Şube vergi kimliklerini aç",
+    "insufficientStock": "{{item}} için yeterli stok yok",
+    "insufficientStockLine": "{{item}} için yeterli stok yok (satır {{line}})",
+    "insufficientStockUnknown": "Satırlardan biri için yeterli stok yok",
+    "insufficientStockHint": "Hiçbir şey kaydedilmedi. Şubenin satış deposuna stok ekleyip tekrar deneyin.",
+    "noSalesWarehouse": "Bu şube için satış deposu belirlenmemiş",
+    "openPosSettings": "POS ayarlarından seçin",
+    "noSalesWarehouseAsk": "Bir yöneticiden POS ayarlarında şubenin satış deposunu seçmesini isteyin.",
+    "freeQtyNeedsItem": "Ücretsiz miktar yalnızca menü ürünü olan bir satırda kullanılabilir.",
+    "freeQtyInvalid": "Ücretsiz miktar negatif olamaz."
   },
   "tabs": {
     "allocations": "Eşleştirmeler",
@@ -443,7 +454,10 @@
     "none": "Satır yok",
     "priceHint": "Anlaşmalı veya ürün fiyatını kullanmak için boş bırakın.",
     "remove": "{{number}}. satırı kaldır",
-    "title": "Satırlar"
+    "title": "Satırlar",
+    "freeQty": "Ücretsiz miktar",
+    "freeQtyHint": "Miktara ek olarak. Ücretlendirilmez, vergilendirilmez.",
+    "freeShort": "+{{qty}} ücretsiz"
   },
   "invoices": {
     "add": "Yeni fatura",
@@ -486,7 +500,8 @@
     "writeOffHint": "Kalanı şüpheli alacak olarak zarara yazar. En az 20 karakter yazın.",
     "writeOffTitle": "{{number}} zarara yazılsın mı?",
     "writtenOff": "Fatura zarara yazıldı",
-    "writtenOffNotice": "Fatura zarara yazıldı"
+    "writtenOffNotice": "Fatura zarara yazıldı",
+    "voidStockNote": "Bu fatura için çıkan stok depoya geri döner."
   },
   "collection": {
     "add": "Takip kaydı ekle",
@@ -631,7 +646,19 @@
     "posted": "Alacak dekontu kaydedildi",
     "refund": "İade",
     "search": "Numaraya göre arayın",
-    "title": "Alacak dekontları"
+    "title": "Alacak dekontları",
+    "goodsReturned": "Mal iade edildi mi?",
+    "goodsReturnedHint": "Müşteri malı geri verdiyse işaretleyin.",
+    "goodsCondition": "Malın durumu",
+    "condition": {
+      "good": "Sağlam",
+      "damaged": "Hasarlı"
+    },
+    "conditionGoodHint": "Kayıtta mal, orijinal maliyetiyle stoğa geri döner.",
+    "conditionDamagedHint": "Hasarlı mal stoğa geri dönmez.",
+    "goodsNotReturned": "Hayır",
+    "goodsReturnedGood": "Evet, sağlam",
+    "goodsReturnedDamaged": "Evet, hasarlı"
   },
   "documents": {
     "actions": {
@@ -847,7 +874,13 @@
     "tax_channel": "Varsayılan vergi kanalı",
     "tax_channelHint": "Bir belge kanal seçmediğinde kullanılır.",
     "title": "Vadeli satış ayarları",
-    "updatedAt": "Son değişiklik {{date}}"
+    "updatedAt": "Son değişiklik {{date}}",
+    "free_goods_cost_account": "Ücretsiz malın maliyeti şuraya gider",
+    "free_goods_cost_accountHint": "Yalnızca yeni faturalara uygulanır.",
+    "freeGoodsAccount": {
+      "cogs": "Satışların maliyeti",
+      "promotion_expense": "Promosyon gideri"
+    }
   },
   "seller": {
     "missingTitle": "Bu şubenin belge tarihinde vergi kimliği yok.",

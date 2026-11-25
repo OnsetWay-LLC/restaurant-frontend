@@ -5,6 +5,7 @@ import {
 import {
   BookOpen,
   CheckCircle2,
+  FileText,
   LayoutGrid,
   Layers,
   Plus,
@@ -71,6 +72,12 @@ import type {
 } from "../stock.types";
 
 import {
+  directionOf,
+  splitMovementReason,
+  voucherSearchPath,
+} from "../stock-logic";
+
+import {
   useHeadOfficeCan,
 } from "../../../../lib/use-head-office-can";
 
@@ -135,6 +142,17 @@ export function MovementResultSheet({
 
   const canViewEntries =
     useHeadOfficeCan(ACC.entryView);
+
+  const canViewVouchers =
+    useCan(INV.voucherView);
+
+  /*
+   * Its number starts the movements' note.
+   */
+  const voucherNumber =
+    group.movements
+      .map((movement) => splitMovementReason(movement.reason).voucherNumber)
+      .find(Boolean) ?? null;
 
   /*
    * Shelf labels (v1.5 §1.5 allocations
@@ -353,6 +371,38 @@ export function MovementResultSheet({
               )}
             </ul>
           </section>
+
+          {/* 2026-11-19: the POSTED voucher it made by itself */}
+          {voucherNumber && (
+            <div className="flex items-center justify-between gap-3 rounded-card border border-border bg-surface px-4 py-3">
+              <span className="flex items-center gap-2 type-body-sm font-medium text-fg-secondary">
+                <FileText
+                  aria-hidden="true"
+                  className="size-4 text-brand-primary"
+                />
+                {t("movements.result.voucher")}
+              </span>
+              {canViewVouchers ? (
+                <Link
+                  to={voucherSearchPath(
+                    voucherNumber,
+                    directionOf(group.type, group.qtySignedTotal),
+                  )}
+                  dir="ltr"
+                  className="rounded-sm font-mono font-semibold text-brand-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                >
+                  {voucherNumber}
+                </Link>
+              ) : (
+                <span
+                  dir="ltr"
+                  className="font-mono font-semibold text-fg"
+                >
+                  {voucherNumber}
+                </span>
+              )}
+            </div>
+          )}
 
           {/* v1.2 §2.2: the journal entry it posted */}
           {group.journalEntry && (

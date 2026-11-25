@@ -1,10 +1,13 @@
 import {
+  useMemo,
   useState,
 } from "react";
 
 import {
+  AlertTriangle,
   EyeOff,
   Plus,
+  ShieldAlert,
   Trash2,
 } from "lucide-react";
 
@@ -22,14 +25,16 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  Badge,
   Button,
+  CheckboxList,
   ConfirmDialog,
   FormField,
   IconButton,
   InfoBanner,
-  Input,
   SegmentedControl,
   Select,
+  Skeleton,
   Table,
   TableBody,
   TableCell,
@@ -60,10 +65,17 @@ import {
   FIELD_ACCESS,
   FIELD_RESOURCES,
   GOV,
-  fieldNameProblem,
+  accessAllowed,
+  findField,
+  groupFields,
   humanizeField,
+  labelIn,
+  maskPreview,
   resourceKey,
+  ruleRequests,
+  type CatalogField,
   type FieldAccess,
+  type FieldResource,
   type FieldRule,
 } from "./governance-logic";
 
@@ -80,10 +92,16 @@ import {
  * FIELD ACCESS — /security/field-permissions
  * ==========================================
  *
- * W5 §3.1: for a role, a sensitive field can
- * be hidden, masked ("****34") or read only,
+ * W5 §3.1 + catalog (2026-11-15): for a role,
+ * a sensitive field can be hidden, masked
+ * ("••34", text fields only) or read only,
  * enforced by the server on every screen. The
- * owner is never limited.
+ * owner is never limited. Fields are picked
+ * from the server's catalog by name — the
+ * technical key is never typed nor shown.
+ * A rule whose field the catalog doesn't know
+ * (field_known: false) hides nothing and is
+ * flagged.
  */
 const ALL = "__all__";
 
@@ -94,27 +112,62 @@ function useRoles() {
   return { list, nameOf: (id: string) => (roles.data ?? []).find((role) => role.id === id)?.name ?? "—" };
 }
 
-function useResources() {
+function useCatalog() {
+  const { t } = useTranslation("restaurant/security");
+  const language = i18n.resolvedLanguage ?? "en";
   const query = useFieldResources();
-  const fromServer = query.data ?? [];
+  const resources = useMemo<FieldResource[]>(
+    () => (query.data?.length ? query.data : FIELD_RESOURCES.map((key) => ({ key, labelAr: null, labelEn: null, fields: [] }))),
+    [query.data],
+  );
 
-  return fromServer.length ? fromServer : FIELD_RESOURCES.map((key) => ({ key, fields: [] as string[] }));
+  const resourceLabel = (key: string) => {
+    const entry = resources.find((row) => row.key === key);
+
+    return (entry && labelIn(entry, language)) ?? t(`fields.resources.${resourceKey(key)}`, { defaultValue: key });
+  };
+
+  const fieldLabel = (resource: string, name: string) => {
+    const field = findField(resources, resource, name);
+
+    return (field && labelIn(field, language)) ?? humanizeField(name);
+  };
+
+  return { query, resources, resourceLabel, fieldLabel, language };
 }
 
-function AddRuleSheet({ onClose }: { onClose: () => void }) {
+function SensitiveBadge() {
   const { t } = useTranslation("restaurant/security");
-  const resources = useResources();
+
+  return (
+    <Badge variant="warning">
+      <ShieldAlert aria-hidden="true" className="size-3" />
+      {t("fields.sensitive")}
+    </Badge>
+  );
+}
+
+function AddRuleSheet({ existing, onClose }: { existing: readonly FieldRule[]; onClose: () => void }) {
+  const { t } = useTranslation("restaurant/security");
+  const catalog = useCatalog();
   const roles = useRoles();
   const create = useCreateFieldRule();
   const showError = useErrorToast();
   const [resource, setResource] = useState("");
-  const [field, setField] = useState("");
-  const [roleId, setRoleId] = useState("");
-  const [access, setAccess] = useState<FieldAccess>("masked");
+  const [fields, setFields] = useState<string[]>([]);
+  const [roleIds, setRoleIds] = useState<string[]>([]);
+  const [access, setAccess] = useState<FieldAccess>("hidden");
   const [note, setNote] = useState("");
   const [tried, setTried] = useState(false);
-  const fields = resources.find((entry) => entry.key === resource)?.fields ?? [];
-  const fieldProblem = fieldNameProblem(field);
+  const [busy, setBusy] = useState(false);
+  const entry = catalog.resources.find((row) => row.key === resource);
+  const groups = groupFields(entry?.fields ?? []);
+  const picked = fields.map((name) => findField(catalog.resources, resource, name));
+  const maskOk = accessAllowed("masked", picked);
+  const accessOk = accessAllowed(access, picked);
+  const pickedFields = picked.filter((field): field is CatalogField => field !== null);
+  const roleNames = roleIds.map(roles.nameOf);
+  const fieldNames = pickedFields.map((field) => labelIn(field, catalog.language) ?? humanizeField(field.name));
 
   return (
     <FormSheet
@@ -123,19 +176,37 @@ function AddRuleSheet({ onClose }: { onClose: () => void }) {
       title={t("fields.addTitle")}
       description={t("fields.addHint")}
       submitLabel={t("fields.add")}
-      isSubmitting={create.isPending}
-      isDirty={Boolean(resource || field || roleId || note)}
+      isSubmitting={busy}
+      isDirty={Boolean(resource || fields.length || roleIds.length || note)}
       onSubmit={async () => {
         setTried(true);
 
-        if (!resource || !roleId || fieldProblem) return;
+        if (!resource || !fields.length || !roleIds.length || !accessOk) return;
+
+        const { bodies, skipped } = ruleRequests(resource, fields, roleIds, access, note, existing);
+
+        if (!bodies.length) {
+          toast.info(t("fields.allExist"));
+
+          return;
+        }
+
+        setBusy(true);
+        let added = 0;
 
         try {
-          await create.mutateAsync({ resource, field_name: field.trim(), role_id: roleId, access, ...(note.trim() ? { note: note.trim() } : {}) });
-          toast.success(t("fields.added"));
+          for (const body of bodies) {
+            await create.mutateAsync(body);
+            added += 1;
+          }
+
+          toast.success(skipped ? t("fields.addedSome", { count: added, skipped }) : t("fields.addedMany", { count: added }));
           onClose();
         } catch (error) {
+          if (added) toast.info(t("fields.addedPartly", { count: added }));
           showError(error);
+        } finally {
+          setBusy(false);
         }
       }}
     >
@@ -148,24 +219,89 @@ function AddRuleSheet({ onClose }: { onClose: () => void }) {
             placeholder={t("fields.chooseResource")}
             onValueChange={(value) => {
               setResource(value);
-              setField("");
+              setFields([]);
             }}
-            options={resources.map((entry) => ({ value: entry.key, label: t(`fields.resources.${resourceKey(entry.key)}`, { defaultValue: entry.key }) }))}
+            options={catalog.resources.map((row) => ({ value: row.key, label: catalog.resourceLabel(row.key) }))}
           />
         </FormField>
-        <FormField id="field-name" label={t("fields.field")} description={fields.length ? undefined : t("fields.fieldHint")} required error={tried && fieldProblem ? t(fieldProblem) : undefined}>
-          {fields.length ? (
-            <Select aria-label={t("fields.field")} dir={i18n.dir()} value={field} placeholder={t("fields.chooseField")} onValueChange={setField} options={fields.map((name) => ({ value: name, label: humanizeField(name) }))} />
+
+        <FormField id="field-names" label={t("fields.fieldsLabel")} description={t("fields.fieldsHint")} required error={tried && !fields.length ? t("fields.errors.fieldRequired") : undefined}>
+          {!resource ? (
+            <p className="type-body-sm text-fg-secondary">{t("fields.pickResourceFirst")}</p>
+          ) : catalog.query.isPending ? (
+            <Skeleton className="h-24 w-full" />
+          ) : groups.length === 0 ? (
+            <InfoBanner tone="warning" title={t("fields.noCatalog")} description={t("fields.noCatalogHint")} />
           ) : (
-            <Input id="field-name" dir="ltr" value={field} placeholder="salary" onChange={(event) => setField(event.target.value)} />
+            <div className="space-y-3">
+              {groups.map((group) => (
+                <div key={group.group} className="space-y-1">
+                  <p className="type-caption font-semibold text-fg-secondary">{t(`fields.groups.${group.group}`, { defaultValue: humanizeField(group.group) })}</p>
+                  <CheckboxList
+                    aria-label={t(`fields.groups.${group.group}`, { defaultValue: group.group })}
+                    options={group.fields.map((field) => ({
+                      value: field.name,
+                      label: (
+                        <span className="inline-flex flex-wrap items-center gap-2">
+                          <bdi>{labelIn(field, catalog.language) ?? humanizeField(field.name)}</bdi>
+                          {field.sensitive && <SensitiveBadge />}
+                        </span>
+                      ),
+                      hint: t(`fields.types.${field.type}`),
+                    }))}
+                    value={fields.filter((name) => group.fields.some((field) => field.name === name))}
+                    onValueChange={(next) => setFields([...fields.filter((name) => !group.fields.some((field) => field.name === name)), ...next])}
+                  />
+                </div>
+              ))}
+            </div>
           )}
         </FormField>
-        <FormField id="field-role" label={t("fields.role")} required error={tried && !roleId ? t("fields.errors.roleRequired") : undefined}>
-          <Select aria-label={t("fields.role")} dir={i18n.dir()} value={roleId} placeholder={t("fields.chooseRole")} onValueChange={setRoleId} options={roles.list.map((role) => ({ value: role.id, label: role.name }))} />
+
+        <FormField id="field-roles" label={t("fields.rolesLabel")} description={t("fields.rolesHint")} required error={tried && !roleIds.length ? t("fields.errors.roleRequired") : undefined}>
+          <CheckboxList
+            aria-label={t("fields.rolesLabel")}
+            options={roles.list.map((role) => ({ value: role.id, label: role.name }))}
+            value={roleIds}
+            onValueChange={setRoleIds}
+            className="max-h-56 overflow-y-auto"
+          />
         </FormField>
-        <FormField id="field-access" label={t("fields.access")} description={t(`fields.accessHint.${access}`)}>
-          <SegmentedControl aria-label={t("fields.access")} value={access} onValueChange={(value) => setAccess(value as FieldAccess)} options={FIELD_ACCESS.map((value) => ({ value, label: t(`fields.accessLabel.${value}`) }))} />
+
+        <FormField
+          id="field-access"
+          label={t("fields.access")}
+          description={maskOk ? t(`fields.accessHint.${access}`) : t("fields.maskTextOnly")}
+          error={tried && !accessOk ? t("fields.errors.notMaskable") : undefined}
+        >
+          <SegmentedControl
+            aria-label={t("fields.access")}
+            value={access}
+            onValueChange={(value) => setAccess(value as FieldAccess)}
+            options={FIELD_ACCESS.map((value) => ({ value, label: t(`fields.accessLabel.${value}`), disabled: value === "masked" && !maskOk }))}
+          />
         </FormField>
+
+        {pickedFields.length > 0 && roleNames.length > 0 && accessOk && (
+          <InfoBanner
+            tone="info"
+            title={t("fields.previewTitle")}
+            description={
+              <span className="block space-y-1">
+                {pickedFields.map((field, index) => (
+                  <span key={field.name} className="block">
+                    {t(`fields.preview.${access}`, {
+                      roles: roleNames.join("، "),
+                      field: fieldNames[index],
+                      sample: maskPreview(field.type),
+                    })}
+                  </span>
+                ))}
+              </span>
+            }
+          />
+        )}
+
         <FormField id="field-note" label={t("fields.note")}>
           <Textarea id="field-note" rows={2} maxLength={500} value={note} onChange={(event) => setNote(event.target.value)} />
         </FormField>
@@ -178,7 +314,7 @@ export function FieldPermissionsPage() {
   const { t } = useTranslation("restaurant/security");
   const canConfigure = useCan(GOV.fieldConfigure);
   const list = useListUrlState(["resource", "role"]);
-  const resources = useResources();
+  const catalog = useCatalog();
   const roles = useRoles();
   const query = useFieldRules(list.filters.resource, list.filters.role);
   const update = useUpdateFieldRule();
@@ -187,7 +323,7 @@ export function FieldPermissionsPage() {
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState<FieldRule | null>(null);
   const rows = query.data ?? [];
-  const resourceLabel = (key: string) => t(`fields.resources.${resourceKey(key)}`, { defaultValue: key });
+  const unknown = rows.filter((rule) => rule.field_known === false);
 
   return (
     <>
@@ -203,7 +339,14 @@ export function FieldPermissionsPage() {
             </Button>
           ) : undefined
         }
-        summary={<InfoBanner tone="neutral" title={t("fields.serverEnforced")} description={t("fields.serverEnforcedHint")} />}
+        summary={
+          <div className="space-y-3">
+            <InfoBanner tone="neutral" title={t("fields.serverEnforced")} description={t("fields.serverEnforcedHint")} />
+            {unknown.length > 0 && (
+              <InfoBanner tone="danger" icon={<AlertTriangle />} title={t("fields.unknownTitle", { count: unknown.length })} description={t("fields.unknownHint")} />
+            )}
+          </div>
+        }
         filters={
           <div className="grid gap-3 sm:grid-cols-2">
             <FormField id="fields-resource" label={t("fields.resource")} className="gap-1">
@@ -212,7 +355,7 @@ export function FieldPermissionsPage() {
                 dir={i18n.dir()}
                 value={list.filters.resource ?? ALL}
                 onValueChange={(value) => list.setFilter("resource", value === ALL ? null : value)}
-                options={[{ value: ALL, label: t("fields.allResources") }, ...resources.map((entry) => ({ value: entry.key, label: resourceLabel(entry.key) }))]}
+                options={[{ value: ALL, label: t("fields.allResources") }, ...catalog.resources.map((row) => ({ value: row.key, label: catalog.resourceLabel(row.key) }))]}
               />
             </FormField>
             <FormField id="fields-role" label={t("fields.role")} className="gap-1">
@@ -247,51 +390,73 @@ export function FieldPermissionsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {rows.map((rule) => (
-                <TableRow key={rule.id}>
-                  <TableCell>{resourceLabel(rule.resource)}</TableCell>
-                  <TableCell><bdi className="font-medium text-fg">{humanizeField(rule.field_name)}</bdi></TableCell>
-                  <TableCell><bdi>{roles.nameOf(rule.role_id)}</bdi></TableCell>
-                  <TableCell>
-                    {canConfigure ? (
-                      <div className="w-36">
-                        <Select
-                          aria-label={t("fields.accessFor", { field: humanizeField(rule.field_name) })}
-                          dir={i18n.dir()}
-                          value={rule.access}
-                          disabled={update.isPending}
-                          onValueChange={(value) => {
-                            void update
-                              .mutateAsync({ id: rule.id, body: { access: value as FieldAccess } })
-                              .then(() => toast.success(t("fields.saved")))
-                              .catch(showError);
-                          }}
-                          options={FIELD_ACCESS.map((value) => ({ value, label: t(`fields.accessLabel.${value}`) }))}
-                        />
-                      </div>
-                    ) : (
-                      t(`fields.accessLabel.${rule.access}`)
-                    )}
-                  </TableCell>
-                  <TableCell><span className="type-caption text-fg-secondary">{rule.note || "—"}</span></TableCell>
-                  {canConfigure && (
+              {rows.map((rule) => {
+                const field = findField(catalog.resources, rule.resource, rule.field_name);
+                const label = catalog.fieldLabel(rule.resource, rule.field_name);
+                const broken = rule.field_known === false;
+
+                return (
+                  <TableRow key={rule.id} className={broken ? "bg-danger-soft/40" : undefined}>
+                    <TableCell>{catalog.resourceLabel(rule.resource)}</TableCell>
                     <TableCell>
-                      <IconButton variant="ghost" aria-label={t("fields.removeNamed", { field: humanizeField(rule.field_name) })} icon={<Trash2 />} onClick={() => setRemoving(rule)} />
+                      <div className="flex flex-wrap items-center gap-2">
+                        <bdi className="font-medium text-fg">{label}</bdi>
+                        {field?.sensitive && <SensitiveBadge />}
+                        {broken && (
+                          <Badge variant="danger">
+                            <AlertTriangle aria-hidden="true" className="size-3" />
+                            {t("fields.unknownBadge")}
+                          </Badge>
+                        )}
+                      </div>
+                      {broken && <p className="mt-1 type-caption text-danger">{t("fields.unknownRow")}</p>}
                     </TableCell>
-                  )}
-                </TableRow>
-              ))}
+                    <TableCell><bdi>{roles.nameOf(rule.role_id)}</bdi></TableCell>
+                    <TableCell>
+                      {canConfigure ? (
+                        <div className="w-36">
+                          <Select
+                            aria-label={t("fields.accessFor", { field: label })}
+                            dir={i18n.dir()}
+                            value={rule.access}
+                            disabled={update.isPending}
+                            onValueChange={(value) => {
+                              void update
+                                .mutateAsync({ id: rule.id, body: { access: value as FieldAccess } })
+                                .then(() => toast.success(t("fields.saved")))
+                                .catch(showError);
+                            }}
+                            options={FIELD_ACCESS.map((value) => ({
+                              value,
+                              label: t(`fields.accessLabel.${value}`),
+                              disabled: value === "masked" && field !== null && !field.maskable && rule.access !== "masked",
+                            }))}
+                          />
+                        </div>
+                      ) : (
+                        t(`fields.accessLabel.${rule.access}`)
+                      )}
+                    </TableCell>
+                    <TableCell><span className="type-caption text-fg-secondary">{rule.note || "—"}</span></TableCell>
+                    {canConfigure && (
+                      <TableCell>
+                        <IconButton variant="ghost" aria-label={t("fields.removeNamed", { field: label })} icon={<Trash2 />} onClick={() => setRemoving(rule)} />
+                      </TableCell>
+                    )}
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         </div>
       </ListPageTemplate>
-      {adding && <AddRuleSheet onClose={() => setAdding(false)} />}
+      {adding && <AddRuleSheet existing={rows} onClose={() => setAdding(false)} />}
       {removing && (
         <ConfirmDialog
           open
           onOpenChange={() => setRemoving(null)}
           title={t("fields.removeTitle")}
-          description={t("fields.removeHint", { field: humanizeField(removing.field_name), role: roles.nameOf(removing.role_id) })}
+          description={t("fields.removeHint", { field: catalog.fieldLabel(removing.resource, removing.field_name), role: roles.nameOf(removing.role_id) })}
           cancelLabel={t("common.cancel")}
           confirmLabel={t("fields.remove")}
           confirmLoadingLabel={t("common.saving")}

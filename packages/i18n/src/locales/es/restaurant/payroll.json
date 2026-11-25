@@ -426,5 +426,55 @@
       "salaryOwed": "Salario que se te debe",
       "advanceOwed": "Anticipo que aún debes"
     }
+  },
+  "eosProvision": {
+    "title": "Provisión por fin de servicio",
+    "description": "Cada mes registra la indemnización por fin de servicio de los empleados activos sin seguridad social: solo la diferencia con lo registrado antes, un asiento por sucursal.",
+    "monthCard": "Ejecutar para un mes",
+    "month": "Mes",
+    "monthErrors": {
+      "required": "Elija un mes.",
+      "future": "Elija este mes o uno anterior."
+    },
+    "run": "Ejecutar provisión",
+    "running": "Ejecutando…",
+    "accountsHint": "Las cuentas de gasto y de provisión por fin de servicio deben estar asignadas en el libro.",
+    "confirmTitle": "¿Ejecutar la provisión por fin de servicio de {{month}}?",
+    "confirmDescription": "Los asientos se registran de inmediato (gasto por fin de servicio / provisión por fin de servicio). Se omiten los empleados ya procesados este mes.",
+    "confirm": "Ejecutar",
+    "cancel": "Cancelar",
+    "done": "Provisión por fin de servicio registrada para {{month}}.",
+    "result": {
+      "title": "Resultado de {{month}}",
+      "processed": "Empleados procesados",
+      "skipped": "Omitidos (ya procesados)",
+      "total": "Total registrado",
+      "entries": "Asientos:",
+      "entry": "Asiento {{number}}",
+      "none": "Nada nuevo que registrar."
+    },
+    "columns": {
+      "employee": "Empleado",
+      "required": "Adeudado a fin de mes",
+      "bookedBefore": "Registrado antes",
+      "posted": "Registrado este mes",
+      "entry": "Asiento"
+    },
+    "openEntry": "Abrir asiento",
+    "unknownEmployee": "Empleado fuera de su lista",
+    "total": "Total",
+    "empty": "Aún no hay provisión para {{month}}",
+    "emptyHint": "Ejecute la provisión para registrar este mes.",
+    "errors": {
+      "EOS_PERIOD_IN_FUTURE": {
+        "title": "Este mes aún no ha llegado",
+        "description": "La provisión se puede ejecutar para este mes o uno anterior."
+      },
+      "ACCOUNT_MAPPING_MISSING": {
+        "title": "Las cuentas de fin de servicio no están asignadas",
+        "description": "Asigne las cuentas de gasto y de provisión por fin de servicio en Asignación de cuentas y vuelva a ejecutar.",
+        "action": "Abrir asignación de cuentas"
+      }
+    }
   }
 }

@@ -25,6 +25,10 @@ import {
   Skeleton,
 } from "@onsetway/ui";
 
+import {
+  PageGuideButton,
+} from "./PageGuideButton";
+
 export type ListStatus =
   | "loading"
   | "error"
@@ -34,6 +38,12 @@ export interface ListPageTemplateProps {
   title: ReactNode;
 
   description?: ReactNode;
+
+  /*
+   * The page's key in restaurant/guides
+   * (the (?) button beside the title).
+   */
+  guide?: string;
 
   /*
    * Total matching items (all pages).
@@ -126,6 +136,7 @@ export interface ListPageTemplateProps {
 export function ListPageTemplate({
   title,
   description,
+  guide,
   total,
   primaryAction,
   summary,
@@ -185,6 +196,7 @@ export function ListPageTemplate({
         }
         description={description}
         actions={primaryAction}
+        guide={guide ? <PageGuideButton page={guide} /> : undefined}
       />
 
       {summary}

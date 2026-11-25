@@ -15,6 +15,8 @@ import {
 
 import {
   Link,
+  Navigate,
+  useSearchParams,
 } from "react-router-dom";
 
 import {
@@ -29,6 +31,7 @@ import {
 } from "./store-api";
 
 import {
+  entryBranch,
   type BranchCard,
   type Coverage,
 } from "./store-logic";
@@ -44,6 +47,7 @@ import {
 
 import {
   Notice,
+  PageSkeleton,
   primaryClass,
   Skeleton,
   StoreShell,
@@ -54,11 +58,12 @@ import {
  * PICK A BRANCH — /order (C1 §3 #7–#9)
  * ==========================================
  *
- * The branches that take online orders. "Use my
- * location" sorts them by distance and says
- * whether we deliver there (or offers pickup
- * from the nearest). Without location access
- * the guest simply picks one.
+ * /order goes straight into a store: the branch
+ * the guest used last, else the first one (the
+ * bar over the menu changes delivery / pickup
+ * and the branch). This list stays for
+ * /order?choose=1 and when the branches can't
+ * load; no branch selling online → says so.
  */
 export function BranchPicker() {
   const { t, dir, problem, money } = useStoreText();
@@ -70,6 +75,8 @@ export function BranchPicker() {
   const [cover, setCover] = useState<Coverage | null>(null);
   const last = rememberedBranch();
   const Chevron = dir === "rtl" ? ChevronLeft : ChevronRight;
+  const [params] = useSearchParams();
+  const choose = params.get("choose") === "1";
 
   useEffect(() => {
     let stop = false;
@@ -94,18 +101,24 @@ export function BranchPicker() {
       if (near.branches.length) setList(near.branches);
       setCover(covered);
     } catch (error) {
-      setWhere(error === "denied" || error === "unavailable" || error === "unsupported" ? error : "error");
+      setWhere(error === "denied" || error === "unavailable" || error === "unsupported" || error === "insecure" ? error : "error");
     } finally {
       setLocating(false);
     }
   };
+
+  const straightTo = !choose && list ? entryBranch(list, last) : null;
+
+  if (straightTo) return <Navigate replace to={`/order/${encodeURIComponent(straightTo)}`} />;
+  // no flash of the list on the way in
+  if (!choose && list === null && !failure) return <PageSkeleton />;
 
   const currency = menu?.branch.currency ?? "JOD";
   const coverName = (code: string) => list?.find((row) => row.code === code)?.name ?? code;
   const distance = (meters: number | null) => (meters === null ? null : meters < 1000 ? t("branch.meters", { count: Math.round(meters) }) : t("branch.km", { value: (meters / 1000).toFixed(1) }));
 
   return (
-    <StoreShell branding={branding} name={menu?.restaurant_name ?? ""} title={t("branch.title")}>
+    <StoreShell languages={menu?.menu.menu_languages} branding={branding} name={menu?.restaurant_name ?? ""} title={t("branch.title")}>
       <div className="space-y-1 text-center">
         <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("branch.heading")}</h1>
         <p className="text-(--mr-muted)">{t("branch.hint")}</p>

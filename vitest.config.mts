@@ -13,12 +13,14 @@ import {
  *
  * packages/<name>/src/**\/*.test.ts
  * apps/<name>/src/**\/*.test.ts(x)
+ * tools/**\/*.test.mjs (dev tools)
  */
 export default defineConfig({
   test: {
     include: [
       "packages/*/src/**/*.test.{ts,tsx}",
       "apps/*/src/**/*.test.{ts,tsx}",
+      "tools/**/*.test.mjs",
     ],
 
     environment:

@@ -239,8 +239,13 @@
       "eta_one": "1 minute",
       "eta_other": "{{count}} minutes",
       "belowMin": "Below the minimum order ({{min}}): {{missing}} more needed.",
-      "alsoIn": "Also inside: {{list}}"
-    }
+      "alsoIn": "Also inside: {{list}}",
+      "pickPlace": "We found more than one place with that name. Pick the one you mean:",
+      "notFoundOnMap": "We couldn't find that name on the map, so it was checked by name only (it matches “neighbourhood list” zones). Click the map to check a drawn zone."
+    },
+    "onlineOff": "This branch doesn't take online delivery orders",
+    "onlineOffHint": "Its zones here won't reach online customers until you turn on “Take online orders” and “Delivery” for this branch.",
+    "openOnline": "Online ordering settings"
   },
   "providers": {
     "title": "Delivery companies",

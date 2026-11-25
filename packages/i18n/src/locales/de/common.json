@@ -164,5 +164,74 @@
     "hint": "Mit Ländervorwahl, z. B. +962 79 123 4567.",
     "invalid": "Nummer mit Ländervorwahl eingeben: + und 7–15 Ziffern.",
     "legacy": "Im alten Format gespeichert. Beim Speichern wird das internationale Format verwendet."
+  },
+  "bookingMessage": {
+    "people_one": "1 Person",
+    "people_other": "{{count}} Personen",
+    "composer": {
+      "ready": "Fertige Nachrichten",
+      "language": "Sprache der Nachricht",
+      "text": "Nachricht",
+      "fieldsHint": "Tippe auf ein Detail, um es an der Cursorposition einzufügen (einmal); tippe erneut, um es zu entfernen. Es wird für jeden Gast ausgefüllt.",
+      "preview": "So sieht es der Gast",
+      "empty": "Schreibe eine Nachricht oder wähle eine fertige.",
+      "addField": "{{field}} zur Nachricht hinzufügen",
+      "removeField": "{{field}} aus der Nachricht entfernen",
+      "custom": "Eigene Nachricht"
+    },
+    "fields": {
+      "name": "Name des Gasts",
+      "phone": "Nummer des Gasts",
+      "restaurant": "Name des Restaurants",
+      "date": "Tag",
+      "time": "Uhrzeit",
+      "people": "Personenzahl",
+      "code": "Buchungscode",
+      "table": "Tisch"
+    },
+    "presets": {
+      "formal": {
+        "label": "Förmlich",
+        "text": "Hallo {name},\nwir bestätigen deine Reservierung im {restaurant} am {date} um {time} für {people}.\nBuchungscode: {code}\nKommst du? Antworte mit „Ja“ oder sag uns Bescheid, falls sich etwas ändert."
+      },
+      "friendly": {
+        "label": "Freundlich",
+        "text": "Hi {name} 👋\nDein Tisch im {restaurant} ist für {date} um {time} reserviert ({people}). Wir sehen uns? ✅"
+      },
+      "reminder": {
+        "label": "Erinnerung",
+        "text": "Erinnerung vom {restaurant}: deine Reservierung ist heute um {time} für {people}.\nFalls sich deine Pläne ändern, antworte bitte, damit wir den Tisch vergeben können. Buchungscode {code}."
+      },
+      "short": {
+        "label": "Kurz",
+        "text": "{restaurant}: Bestätigst du deine Reservierung am {date} um {time}? Buchungscode {code}"
+      }
+    },
+    "contact": {
+      "call": "Anrufen",
+      "callNamed": "{{name}} anrufen",
+      "whatsapp": "WhatsApp",
+      "whatsappNamed": "{{name}} auf WhatsApp schreiben",
+      "noPhone": "Keine Nummer"
+    },
+    "sheet": {
+      "title": "Reservierung von {{name}} per WhatsApp bestätigen",
+      "description": "Passe die Nachricht bei Bedarf an; dann öffnet sie sich in WhatsApp auf diesem Gerät zum Senden.",
+      "close": "Schließen",
+      "send": "In WhatsApp öffnen"
+    },
+    "settings": {
+      "title": "Bestätigungsnachricht (WhatsApp)",
+      "hint": "Die Nachricht, mit der das Team eine Reservierung bestätigt. Schreib sie selbst oder starte mit einer fertigen; die Daten jedes Gasts werden eingefügt.",
+      "default": "Keine Nachricht geschrieben: Die Nachricht „{{preset}}“ wird verwendet.",
+      "reset": "Mit der förmlichen Nachricht beginnen",
+      "save": "Nachricht speichern",
+      "saved": "Bestätigungsnachricht gespeichert."
+    },
+    "sample": {
+      "name": "Ahmad",
+      "restaurant": "Dein Restaurant",
+      "table": "Tisch 6"
+    }
   }
 }

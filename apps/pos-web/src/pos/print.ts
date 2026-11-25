@@ -145,7 +145,27 @@ function einvoiceBlock(einvoice: ReceiptEinvoice | undefined): string {
   return `<div class="einv"><div>${escape(einvoice.label)}</div><svg viewBox="${-quiet} ${-quiet} ${box} ${box}" width="140" height="140" shape-rendering="crispEdges"><rect x="${-quiet}" y="${-quiet}" width="${box}" height="${box}" fill="#fff"/><path d="${escape(einvoice.qr.path)}" fill="#000"/></svg>${einvoice.pending ? `<div class="pending">${escape(einvoice.pending)}</div>` : ""}</div>`;
 }
 
-export function invoiceHtml(invoice: Invoice, labels: InvoiceLabels, language: string, dir: "rtl" | "ltr", stamp?: string, rating?: ReceiptRating, einvoice?: ReceiptEinvoice): string {
+/*
+ * The pager: "track your order" QR under the
+ * order number, to the guest's tracker page
+ * (the phone buzzes when the order is ready).
+ */
+export interface ReceiptTracker {
+  url: string;
+  label: string;
+  qr: { size: number; path: string };
+}
+
+export function trackerBlock(tracker: ReceiptTracker | undefined): string {
+  if (!tracker) return "";
+
+  const quiet = 2;
+  const box = tracker.qr.size + quiet * 2;
+
+  return `<div class="track"><div>${escape(tracker.label)}</div><svg viewBox="${-quiet} ${-quiet} ${box} ${box}" width="120" height="120" shape-rendering="crispEdges"><rect x="${-quiet}" y="${-quiet}" width="${box}" height="${box}" fill="#fff"/><path d="${escape(tracker.qr.path)}" fill="#000"/></svg></div>`;
+}
+
+export function invoiceHtml(invoice: Invoice, labels: InvoiceLabels, language: string, dir: "rtl" | "ltr", stamp?: string, rating?: ReceiptRating, einvoice?: ReceiptEinvoice, tracker?: ReceiptTracker): string {
   const money = (value: string | null | undefined) => escape(formatMoney(value ?? null, invoice.currency_code, language));
   const lines = invoice.snapshot.lines
     .filter((line) => line.status === "active")
@@ -173,6 +193,7 @@ table{width:100%;border-collapse:collapse}td{padding:2px 0;vertical-align:top}
 hr{border:0;border-top:1px dashed #000;margin:6px 0}
 .strong td{font-weight:700;font-size:14px}
 .thanks{text-align:center;margin-top:10px}
+.track{text-align:center;margin:0 0 8px;font-weight:700}
 .rate{text-align:center;margin-top:10px}.rate .url{font-size:9px;word-break:break-all;direction:ltr}
 .einv{text-align:center;margin-top:10px}.einv .pending{font-weight:700;border:1px solid #000;padding:2px;margin-top:4px}
 @page{margin:4mm}
@@ -181,6 +202,7 @@ hr{border:0;border-top:1px dashed #000;margin:6px 0}
 ${sellerBlock(invoice.seller, labels)}
 ${stamp ? `<div class="stamp">${escape(stamp)}</div>` : ""}
 <div class="meta">${escape(labels.invoiceNo)}: <bdi>${escape(invoice.invoice_no)}</bdi><br>${escape(labels.order)}: #${escape(invoice.snapshot.order.daily_no)}<br>${escape(labels.date)}: <bdi>${escape(new Date(invoice.issued_at).toLocaleString(language))}</bdi></div>
+${trackerBlock(tracker)}
 <hr><table>${lines}</table><hr>
 <table>${row(labels.subtotal, invoice.subtotal)}${row(labels.discount, invoice.discount_total)}${row(labels.service, invoice.service_charge)}${row(labels.specialTax, invoice.special_tax)}${row(labels.tax, invoice.sales_tax)}${row(labels.total, invoice.grand_total, true)}${row(labels.tip, invoice.tip_total)}</table>
 ${payments ? `<hr><div>${escape(labels.payments)}</div><table>${payments}</table>` : ""}

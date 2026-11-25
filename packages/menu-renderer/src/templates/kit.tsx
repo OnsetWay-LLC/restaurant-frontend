@@ -100,7 +100,7 @@ export function Brand({ onDark = false, logoClass = "size-16", nameClass = "", c
  * PICTURES
  * ------------------------------------------ */
 
-export function Pic({ item, cutout = false, className = "" }: { item: SellableItem; cutout?: boolean; className?: string }) {
+export function Pic({ item, cutout = false, className = "", sizes }: { item: SellableItem; cutout?: boolean; className?: string; sizes?: string }) {
   const { mediaBase } = useDigital();
 
   return (
@@ -110,6 +110,7 @@ export function Pic({ item, cutout = false, className = "" }: { item: SellableIt
       art={item.art}
       mediaBase={mediaBase}
       cutout={cutout}
+      sizes={sizes}
       className={`${className} ${item.available ? "" : "grayscale"}`}
     />
   );
@@ -120,8 +121,17 @@ export function SectionPic({ section, cutout = false, className = "" }: { sectio
   const src = mediaUrl(section.imageUrl, mediaBase);
 
   if (src) {
-    return <img src={src} alt="" className={`${cutout ? "object-contain" : "object-cover"} ${className}`} />;
+    return <img src={src} alt="" loading="lazy" decoding="async" className={`${cutout ? "object-contain" : "object-cover"} ${className}`} />;
   }
+
+  /*
+   * No picture for the category: borrow its
+   * first dish that has one, so the category
+   * strip never shows an empty circle.
+   */
+  const lead = !section.art ? section.items.find((item) => item.imageUrl) : undefined;
+
+  if (lead) return <Pic item={lead} cutout={cutout} className={className} />;
 
   return section.art ? <MenuArt art={section.art} backdrop={!cutout} className={className} /> : <div className={`bg-(--mr-primary-soft) ${className}`} />;
 }

@@ -12,7 +12,8 @@
   "view": "العرض",
   "views": {
     "live": "مباشر",
-    "archive": "الأرشيف"
+    "archive": "الأرشيف",
+    "recipes": "الوصفات"
   },
   "filter": "إظهار",
   "filters": {
@@ -438,6 +439,65 @@
       "storedHere": "محفوظ على هذا الجهاز فقط.",
       "testTitle": "صفحة تجريبية",
       "testPaper": "الورق: {{paper}}"
+    }
+  },
+  "recipe": {
+    "open": "وصفة {{name}}",
+    "forDishes_zero": "الكميات لـ {{count}} أطباق",
+    "forDishes_one": "الكميات لـ {{count}} طبق",
+    "forDishes_two": "الكميات لـ {{count}} أطباق",
+    "forDishes_few": "الكميات لـ {{count}} أطباق",
+    "forDishes_many": "الكميات لـ {{count}} أطباق",
+    "forDishes_other": "الكميات لـ {{count}} أطباق",
+    "forBatches_zero": "الكميات لـ {{count}} دفعات",
+    "forBatches_one": "الكميات لـ {{count}} دفعة",
+    "forBatches_two": "الكميات لـ {{count}} دفعات",
+    "forBatches_few": "الكميات لـ {{count}} دفعات",
+    "forBatches_many": "الكميات لـ {{count}} دفعات",
+    "forBatches_other": "الكميات لـ {{count}} دفعات",
+    "photo": "صورة الطبق",
+    "prep_zero": "تحضير {{count}} د",
+    "prep_one": "تحضير {{count}} د",
+    "prep_two": "تحضير {{count}} د",
+    "prep_few": "تحضير {{count}} د",
+    "prep_many": "تحضير {{count}} د",
+    "prep_other": "تحضير {{count}} د",
+    "cook_zero": "طبخ {{count}} د",
+    "cook_one": "طبخ {{count}} د",
+    "cook_two": "طبخ {{count}} د",
+    "cook_few": "طبخ {{count}} د",
+    "cook_many": "طبخ {{count}} د",
+    "cook_other": "طبخ {{count}} د",
+    "version": "الإصدار {{no}}",
+    "portion": "الحصة:",
+    "portionRange": "من {{min}} إلى {{max}}",
+    "vessel": "يُقدَّم في:",
+    "howManyDishes": "كم طبقًا؟",
+    "howManyBatches": "كم دفعة؟",
+    "less": "أقل",
+    "more": "أكثر",
+    "ingredients": "المكوّنات",
+    "optional": "اختياري",
+    "steps": "طريقة التحضير",
+    "noSteps": "لا توجد خطوات تحضير بعد",
+    "noStepsHint": "يضيفها الشيف من صفحة الوصفة في «بطاقة التقديم». حتى ذلك الحين اتّبع تعليمات التقديم أدناه.",
+    "plating": "طريقة التقديم",
+    "search": "ابحث في الوصفات",
+    "kind": "نوع الوصفة",
+    "kinds": {
+      "all": "الكل",
+      "menu": "أطباق",
+      "prep": "تحضيرية"
+    },
+    "bookEmpty": "لا توجد وصفات معتمدة لهذا الفرع",
+    "bookEmptyHint": "تظهر الوصفة هنا بعد اعتمادها من «اعتمادات الوصفات».",
+    "problem": {
+      "denied": "لا يمكنك عرض الوصفات",
+      "deniedHint": "اطلب من المالك منح دور المطبخ صلاحية عرض الوصفات.",
+      "notApproved": "لا توجد وصفة معتمدة لهذا الطبق",
+      "notApprovedHint": "بعد اعتماد وصفته تظهر هنا بمكوّناتها وخطواتها.",
+      "failed": "تعذّر تحميل الوصفة",
+      "failedHint": "تحقق من الاتصال وأعد المحاولة."
     }
   }
 }

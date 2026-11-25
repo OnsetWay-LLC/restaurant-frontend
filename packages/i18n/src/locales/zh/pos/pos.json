@@ -17,7 +17,9 @@
     "drawer": "班次与钱箱",
     "reports": "报表",
     "device": "设备",
-    "lock": "锁定屏幕"
+    "lock": "锁定屏幕",
+    "online": "在线订单",
+    "bookings": "预订"
   },
   "top": {
     "search": "搜索菜单",
@@ -54,7 +56,10 @@
     "modeAccount": "您的账号",
     "registered": "设备密钥已保存",
     "yes": "是",
-    "no": "否"
+    "no": "否",
+    "branchPrinters": "门店打印机",
+    "branchPrintersHint": "按照与管理后台相同的设置步骤添加小票、厨房或标签打印机。",
+    "addPrinter": "添加打印机"
   },
   "lock": {
     "title": "请输入 PIN",
@@ -430,7 +435,8 @@
     "thanks": "感谢您的光临",
     "copy": "副本 {{stamp}}",
     "taxNumber": "税号",
-    "commercialRegister": "商业登记号"
+    "commercialRegister": "商业登记号",
+    "trackOrder": "扫码查看订单 📱"
   },
   "refund": {
     "title": "退款",
@@ -494,6 +500,7 @@
     "empty": "这里没有订单",
     "filter": {
       "open": "进行中",
+      "kiosk": "自助机 · 待付款",
       "parked": "挂单",
       "paid": "已付款",
       "all": "全部"
@@ -1128,5 +1135,93 @@
     "shortPlain": "某个商品库存不足，未向厨房发送任何内容。",
     "shortPay": "{{item}} 库存不足。未发送的商品没有发送，也没有收款。订单仍处于打开状态。",
     "shortPayPlain": "某个商品库存不足。未发送的商品没有发送，也没有收款。订单仍处于打开状态。"
+  },
+  "kiosk": {
+    "badge": "自助机",
+    "payAtCounter": "自助机 · 收银台付款",
+    "collectHint": "收款后发送到厨房"
+  },
+  "online": {
+    "title": "在线订单",
+    "hint": "来自餐厅官网和应用。接单后订单归您，并发送到厨房。",
+    "filter": {
+      "active": "进行中",
+      "new": "新订单",
+      "kitchen": "制作中",
+      "ready": "已备好",
+      "done": "已结束",
+      "all": "全部"
+    },
+    "denied": "您无权查看在线订单",
+    "deniedHint": "请向经理申请“查看在线订单”权限。",
+    "emptyNew": "暂无新的在线订单。",
+    "empty": "这里没有订单。",
+    "status": {
+      "awaiting_payment": "待付款",
+      "received": "新订单 — 待接单",
+      "accepted": "已接单",
+      "preparing": "制作中",
+      "ready": "已备好",
+      "completed": "已完成",
+      "cancelled": "已取消",
+      "rejected": "已拒绝",
+      "payment_failed": "付款失败"
+    },
+    "waited": "{{count}} 分钟前",
+    "type": {
+      "delivery": "外送",
+      "pickup": "自取",
+      "dine_in": "堂食"
+    },
+    "paid": "已付款",
+    "cashDue": "货到付现",
+    "scheduled": "预约：{{time}}",
+    "pickupHere": "顾客到门店自取。",
+    "deliveryFee": "配送费 {{fee}}",
+    "rejectReason": "拒绝原因（顾客可见，可选）",
+    "keep": "返回",
+    "reject": "拒绝",
+    "accept": "接单并发送到厨房",
+    "openOnTill": "在收银台打开",
+    "needShift": "请先开班并打开钱箱再接单。",
+    "sent": "订单 {{no}} 已接单并发送到厨房。",
+    "rejected": "订单 {{no}} 已拒绝。",
+    "note": {
+      "web": "在线",
+      "delivery": "外送",
+      "pickup": "门店自取"
+    },
+    "alarm": {
+      "title": "新在线订单 {{no}}",
+      "more": "待处理：{{count}}",
+      "open": "查看订单",
+      "sound": "打开声音"
+    }
+  },
+  "bookings": {
+    "title": "餐桌预订",
+    "summary": "预订：{{count}} · 人数：{{people}}",
+    "today": "今天",
+    "tomorrow": "明天",
+    "denied": "您无权查看预订",
+    "deniedHint": "请向经理申请“管理餐桌预订”权限。",
+    "empty": "当天没有预订。",
+    "inMinutes": "{{count}} 分钟后",
+    "dueNow": "即将到店",
+    "group": {
+      "soon": "一小时内",
+      "now": "用餐中",
+      "later": "今天稍后",
+      "past": "已结束"
+    },
+    "status": {
+      "cancelled": "已取消",
+      "completed": "已完成",
+      "no_show": "未到店",
+      "seated": "已入座"
+    },
+    "noName": "无名",
+    "people": "人数：{{count}}",
+    "code": "预订码 {{code}}"
   }
 }

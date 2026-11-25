@@ -63,6 +63,10 @@ import {
   type SettingsValues,
 } from "./marketing-logic";
 
+import {
+  publicOrigin,
+} from "../dining/dining-common";
+
 const text = (value: unknown) => (value === null || value === undefined ? "" : String(value));
 
 function valuesOf(data: MktSettings): SettingsValues {
@@ -92,7 +96,7 @@ function valuesOf(data: MktSettings): SettingsValues {
  * token and calls /public/unsubscribe/:token.
  */
 function guestUnsubscribeUrl(): string {
-  return `${window.location.origin}/apps/customer/unsubscribe/{token}`;
+  return `${publicOrigin()}/apps/customer/unsubscribe/{token}`;
 }
 
 function NowWindow() {

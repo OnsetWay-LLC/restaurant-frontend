@@ -181,6 +181,18 @@
       "reason": "Motivo del cambio",
       "reasonPlaceholder": "p. ej. Contrato de franquicia firmado",
       "confirm": "Cambiar tipo de propiedad"
+    },
+    "archived": {
+      "unavailableTitle": "Aún no se pueden mostrar las sucursales archivadas",
+      "unavailableHint": "El servidor todavía no lista las sucursales archivadas; ya se ha solicitado al backend. Eliminar y archivar funcionan como siempre."
+    },
+    "restore": {
+      "button": "Restaurar",
+      "title": "¿Restaurar «{{name}}»?",
+      "description": "Vuelve a la lista de sucursales y al selector de sucursal, inactiva. Actívala cuando esté lista para trabajar.",
+      "confirm": "Restaurar sucursal",
+      "cancel": "Cancelar",
+      "success": "«{{name}}» se ha restaurado."
     }
   },
   "governance": {
@@ -316,7 +328,7 @@
       "search": "Buscar políticas",
       "policy": "Política",
       "key": "Clave de la política",
-      "keyHint": "Un nombre fijo que usa el sistema, p. ej. max_discount_percent. No se puede cambiar después.",
+      "keyHint": "Un nombre fijo que usa el sistema, p. ej. petty_cash_limit. No se puede cambiar después. La política solo tiene efecto si algún módulo lee esta clave.",
       "type": "Tipo de valor",
       "types": {
         "number": "Número",
@@ -349,7 +361,8 @@
         "policy": "Política de la oficina central",
         "inherited": "Heredado de una sucursal superior",
         "override": "Excepción de sucursal"
-      }
+      },
+      "historyPickBranch": "Elige una sucursal para ver el historial de esta política en ella."
     },
     "overrides": {
       "add": "Solicitar excepción",
@@ -417,7 +430,8 @@
       "deleted": "Centro de costo eliminado.",
       "inUse": "Este centro se usa en asientos, así que no se puede eliminar.",
       "empty": "Aún no hay centros de costo",
-      "emptyHint": "Añade centros para controlar los costos por área o actividad."
+      "emptyHint": "Añade centros para controlar los costos por área o actividad.",
+      "reportButton": "Informe de centros de costo"
     },
     "dimensions": {
       "title": "Dimensiones",
@@ -732,6 +746,160 @@
       "noDimensions": "Aún no hay dimensiones. Agréguelas en la página Dimensiones.",
       "noValues": "Esta dimensión aún no tiene valores.",
       "saved": "Etiquetas de dimensión guardadas."
+    },
+    "dimensionReport": {
+      "title": "Informe de dimensiones",
+      "description": "Cada valor de dimensión con las sucursales y centros de costo que lo llevan, y sus ingresos, gastos y neto del período.",
+      "dimension": "Dimensión",
+      "allDimensions": "Todas las dimensiones",
+      "from": "Desde",
+      "to": "Hasta",
+      "download": "Descargar CSV",
+      "value": "Valor",
+      "branches": "Sucursales",
+      "centers": "Centros de costo",
+      "revenue": "Ingresos",
+      "expense": "Gastos",
+      "net": "Neto",
+      "untagged": "Sin etiquetar",
+      "total": "Total",
+      "noValues": "Esta dimensión aún no tiene valores. Añádelos desde la página de dimensiones.",
+      "noDimensions": "Aún no hay dimensiones. Añade una desde la página de dimensiones.",
+      "multiTitle": "Etiquetado con más de un valor",
+      "multiHint": "{{names}} llevan dos valores distintos de esta dimensión, por eso aparecen bajo cada uno. El total los cuenta una vez.",
+      "unused": "Ninguna sucursal ni centro de costo lleva: {{names}}.",
+      "badRange": "Revisa las fechas: «Desde» debe ser anterior a «Hasta».",
+      "noFiguresTitle": "Importes ocultos",
+      "noFiguresHint": "Puedes ver quién lleva cada valor. Los importes requieren el permiso del informe de centros de costo.",
+      "figuresFailed": "No se pudieron leer los importes de algunas sucursales; sus filas muestran cero.",
+      "howTitle": "Cómo se calculan los importes",
+      "howHint": "Del informe de centros de costo del período: una sucursal etiquetada suma todo su resultado y un centro de costo etiquetado suma el suyo. Un valor incluye los valores que tiene debajo y nada se cuenta dos veces. Los asientos sin centro de costo siguen contando en el total de su sucursal.",
+      "open": "Informe de «{{name}}»",
+      "taggedCount_one": "{{count}} etiquetado",
+      "taggedCount_other": "{{count}} etiquetados"
+    }
+  },
+  "franchise": {
+    "title": "Cuotas de franquicia",
+    "description": "Cada sucursal franquiciada paga a la matriz un porcentaje de sus ventas netas antes de impuestos. Calcula cada mes, contabiliza el asiento y guarda el historial de tasas de cada sucursal.",
+    "tabs": {
+      "runs": "Cuotas mensuales",
+      "settings": "Ajustes"
+    },
+    "branch": "Sucursal",
+    "chooseBranch": "Elige una sucursal franquiciada",
+    "month": "Mes",
+    "status": "Estado",
+    "allBranches": "Todas las franquicias",
+    "allStatuses": "Todos los estados",
+    "statuses": {
+      "draft": "Borrador",
+      "posted": "Contabilizada",
+      "reversed": "Revertida"
+    },
+    "noFranchiseTitle": "No hay sucursales franquiciadas",
+    "noFranchiseHint": "Las cuotas solo se aplican a sucursales con tipo de propiedad Franquicia. Indícalo en Sucursales.",
+    "accountsMissingTitle": "Faltan las cuentas de cuotas",
+    "accountsMissingHint": "Elige la cuenta de ingresos por cuotas y la cuenta por cobrar al franquiciado en Ajustes antes de contabilizar.",
+    "noRuns": "Aún no hay cuotas calculadas",
+    "noRunsHint": "Pulsa «Calcular» para obtener la cuota de una sucursal en un mes.",
+    "columns": {
+      "run": "Proceso",
+      "posNet": "Neto TPV",
+      "salesNet": "Neto ventas a crédito",
+      "netSales": "Ventas netas",
+      "rate": "Tasa",
+      "fee": "Cuota",
+      "actions": "Acciones"
+    },
+    "entry": "Asiento",
+    "reversalEntry": "Asiento de reversión",
+    "cancel": "Cancelar",
+    "calculate": {
+      "button": "Calcular",
+      "title": "Calcular la cuota",
+      "hint": "Calcula las ventas netas del mes y la cuota con la tasa vigente el último día del mes. Recalcular un borrador lo actualiza.",
+      "submit": "Calcular",
+      "done": "Cuota calculada: {{fee}} {{currency}} (borrador).",
+      "monthHint": "Por defecto, el mes anterior. Se puede calcular el mes actual, pero no uno futuro.",
+      "formulaTitle": "Cómo se calcula",
+      "formula": "Ventas netas = TPV (total − descuentos − devoluciones) + facturas de venta contabilizadas − notas de crédito contabilizadas. Sin impuestos, cargo por servicio ni propinas. Cuota = ventas netas × tasa."
+    },
+    "post": {
+      "button": "Contabilizar",
+      "title": "¿Contabilizar la cuota {{no}}?",
+      "hint": "Se registra en el libro de la matriz el último día del mes un asiento de {{fee}} {{currency}}: debe cuenta por cobrar al franquiciado, haber ingresos por cuotas. El período debe estar abierto.",
+      "done": "La cuota se contabilizó."
+    },
+    "delete": {
+      "button": "Eliminar",
+      "title": "¿Eliminar el borrador {{no}}?",
+      "hint": "Se elimina el borrador; puedes volver a calcular el mes.",
+      "done": "El borrador se eliminó."
+    },
+    "reverse": {
+      "button": "Revertir",
+      "title": "Revertir la cuota {{no}}",
+      "hint": "Se registra hoy un asiento inverso. El asiento original se conserva.",
+      "submit": "Revertir",
+      "done": "La cuota se revirtió.",
+      "reason": "Motivo",
+      "reasonRequired": "Escribe el motivo de la reversión."
+    },
+    "settings": {
+      "accountsTitle": "Cuentas",
+      "accountsHint": "Ambas cuentas están en el libro de la matriz (oficina central) y deben estar activas y admitir asientos.",
+      "revenueAccount": "Ingresos por cuotas de franquicia",
+      "revenueHint": "Cuenta de ingresos: la cuota se abona aquí.",
+      "receivableAccount": "Cuenta por cobrar al franquiciado",
+      "receivableHint": "Cuenta de activo: lo que debe el franquiciado.",
+      "noAccount": "Sin definir",
+      "save": "Guardar",
+      "saved": "Cuentas guardadas."
+    },
+    "rates": {
+      "title": "Tasa por sucursal franquiciada",
+      "add": "Nueva tasa",
+      "addTitle": "Nueva tasa — {{name}}",
+      "addHint": "Las tasas anteriores se conservan. Una tasa nueva empieza en su fecha; se usa la vigente el último día del mes.",
+      "added": "Tasa añadida.",
+      "percent": "Tasa %",
+      "percentHint": "De 0 a 100, hasta 4 decimales.",
+      "from": "Vigente desde",
+      "fromHint": "No antes del primer día de este mes.",
+      "reason": "Motivo",
+      "current": "Tasa actual:",
+      "none": "sin definir",
+      "empty": "Aún no hay tasa",
+      "emptyHint": "Sin tasa no se puede calcular el mes."
+    },
+    "errors": {
+      "month": "Elige un mes.",
+      "futureMonth": "No se puede calcular un mes futuro.",
+      "rateRequired": "Introduce la tasa.",
+      "rateFormat": "Usa un número con hasta 4 decimales.",
+      "rateRange": "La tasa debe estar entre 0 y 100.",
+      "dateRequired": "Elige la fecha.",
+      "backdated": "La fecha no puede ser anterior al primer día de este mes.",
+      "dateExists": "Esta sucursal ya tiene una tasa que empieza en esa fecha.",
+      "branchRequired": "Elige una sucursal franquiciada."
+    }
+  },
+  "mapLink": {
+    "label": "Enlace de Google Maps",
+    "placeholder": "Pega aquí un enlace de Google Maps",
+    "helper": "Pega el enlace del lugar, un código de inserción (iframe) o «latitud, longitud»: los dos números de abajo se rellenan solos y puedes editarlos.",
+    "howTo": "Para obtener el enlace: abre el lugar en Google Maps → Compartir → Copiar enlace.",
+    "resolving": "Buscando la ubicación…",
+    "located": "Ubicación establecida:",
+    "openInMaps": "Abrir en Google Maps",
+    "editedByHand": "Las coordenadas se editaron a mano. Pega un enlace nuevo para reemplazarlas.",
+    "errors": {
+      "invalid": "Esto no es un enlace de Google Maps. Copia el enlace desde Google Maps (Compartir → Copiar enlace).",
+      "noCoordinates": "Este enlace no tiene ubicación. Abre el lugar en Google Maps y vuelve a compartirlo.",
+      "ambiguous": "Es un enlace de indicaciones. Abre solo el lugar de destino y comparte su enlace.",
+      "outOfRange": "Estos números están fuera de rango: la latitud va de −90 a 90 y la longitud de −180 a 180.",
+      "unreachable": "No pudimos acceder a este enlace ahora. Introduce la latitud y la longitud a mano."
     }
   }
 }

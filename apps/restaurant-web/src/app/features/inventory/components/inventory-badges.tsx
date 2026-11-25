@@ -90,7 +90,7 @@ export function WarehouseTypeBadge({
     );
 
   return (
-    <Badge variant={type === "parent" ? "primary" : "neutral"}>
+    <Badge variant={type === "parent" ? "primary" : type === "store" ? "success" : "neutral"}>
       {t(`warehouses.types.${type}.short`)}
     </Badge>
   );

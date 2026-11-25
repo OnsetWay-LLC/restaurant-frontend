@@ -239,8 +239,13 @@
       "eta_one": "1 minuto",
       "eta_other": "{{count}} minutos",
       "belowMin": "Por debajo del pedido mínimo ({{min}}): faltan {{missing}}.",
-      "alsoIn": "También dentro de: {{list}}"
-    }
+      "alsoIn": "También dentro de: {{list}}",
+      "pickPlace": "Hay más de un lugar con ese nombre. Elige el correcto:",
+      "notFoundOnMap": "No encontramos ese nombre en el mapa, así que se comprobó solo por nombre (coincide con zonas de lista de barrios). Haz clic en el mapa para comprobar una zona dibujada."
+    },
+    "onlineOff": "Esta sucursal no acepta pedidos a domicilio en línea",
+    "onlineOffHint": "Sus zonas no llegarán a los clientes en línea hasta que actives «Aceptar pedidos en línea» y «Entrega» para esta sucursal.",
+    "openOnline": "Ajustes de pedidos en línea"
   },
   "providers": {
     "title": "Empresas de reparto",

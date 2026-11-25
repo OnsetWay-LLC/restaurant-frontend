@@ -84,6 +84,7 @@ import {
 import {
   customerNameOf,
   emptyLine,
+  freeQtyOf,
   lineProblems,
   nonZeroAmount,
   PAYMENT_METHODS,
@@ -473,10 +474,13 @@ export function LinesEditor({
   lines,
   onChange,
   tried,
+  withFreeQty = false,
 }: {
   lines: LineValues[];
   onChange: (lines: LineValues[]) => void;
   tried: boolean;
+  // Credit invoices only: free qty on menu-item lines.
+  withFreeQty?: boolean;
 }) {
   const { t } = useTranslation("restaurant/sales");
   const set = (index: number, patch: Partial<LineValues>) => onChange(lines.map((line, at) => (at === index ? { ...line, ...patch } : line)));
@@ -506,7 +510,7 @@ export function LinesEditor({
                     value={line.item_id}
                     selectedLabel={line.item_name || undefined}
                     invalid={Boolean(shown("item"))}
-                    onPick={(item) => set(index, { item_id: item?.id ?? "", item_name: item?.name ?? "" })}
+                    onPick={(item) => set(index, { item_id: item?.id ?? "", item_name: item?.name ?? "", ...(item ? {} : { free_qty: "" }) })}
                   />
                 </FormField>
                 <FormField id={`line-desc-${line.key}`} label={t("fields.description")} description={t("lines.descriptionHint")}>
@@ -517,7 +521,7 @@ export function LinesEditor({
                 <IconButton type="button" variant="ghost" aria-label={t("lines.remove", { number: index + 1 })} icon={<Trash2 />} disabled={lines.length === 1} onClick={() => onChange(lines.filter((_, at) => at !== index))} />
               </div>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className={withFreeQty && line.item_id ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-4" : "grid gap-3 sm:grid-cols-3"}>
               <FormField id={`line-qty-${line.key}`} label={t("fields.qty")} required error={shown("qty")}>
                 <Input id={`line-qty-${line.key}`} inputMode="decimal" dir="ltr" isInvalid={Boolean(shown("qty"))} value={line.qty} onChange={(event) => set(index, { qty: event.target.value })} />
               </FormField>
@@ -527,6 +531,11 @@ export function LinesEditor({
               <FormField id={`line-discount-${line.key}`} label={t("fields.discount")} error={shown("discount_amount")}>
                 <Input id={`line-discount-${line.key}`} inputMode="decimal" dir="ltr" isInvalid={Boolean(shown("discount_amount"))} value={line.discount_amount} onChange={(event) => set(index, { discount_amount: event.target.value })} />
               </FormField>
+              {withFreeQty && line.item_id && (
+                <FormField id={`line-free-${line.key}`} label={t("lines.freeQty")} description={t("lines.freeQtyHint")} error={shown("free_qty")}>
+                  <Input id={`line-free-${line.key}`} inputMode="decimal" dir="ltr" placeholder="0" isInvalid={Boolean(shown("free_qty"))} value={line.free_qty} onChange={(event) => set(index, { free_qty: event.target.value })} />
+                </FormField>
+              )}
             </div>
           </div>
         );
@@ -541,9 +550,10 @@ export function LinesEditor({
 export function LinesTable({
   lines,
 }: {
-  lines: readonly { id: string; item_name?: string | null; description: string | null; qty: string; unit_price: string | null; discount_amount: string | null; tax_amount?: string | null; line_total?: string | null; line_special_tax_amount?: string | null }[] | undefined;
+  lines: readonly { id: string; item_name?: string | null; description: string | null; qty: string; unit_price: string | null; discount_amount: string | null; tax_amount?: string | null; line_total?: string | null; line_special_tax_amount?: string | null; free_qty?: string | null }[] | undefined;
 }) {
   const { t } = useTranslation("restaurant/sales");
+  const language = i18n.resolvedLanguage ?? "en";
 
   if (!lines?.length) return <EmptyState title={t("lines.none")} />;
 
@@ -567,7 +577,11 @@ export function LinesTable({
                 <bdi>{line.item_name || line.description || "—"}</bdi>
                 {line.item_name && line.description ? <span className="block type-caption text-fg-secondary">{line.description}</span> : null}
               </TableCell>
-              <TableCell className="text-end tabular-nums" dir="ltr">{Number(line.qty).toLocaleString(i18n.resolvedLanguage ?? "en")}</TableCell>
+              <TableCell className="text-end">
+                <span className="tabular-nums" dir="ltr">{Number(line.qty).toLocaleString(language)}</span>
+                {/* Free qty: on top of the paid qty, not charged or taxed. */}
+                {freeQtyOf(line) !== null && <span className="block type-caption text-success">{t("lines.freeShort", { qty: (freeQtyOf(line) ?? 0).toLocaleString(language) })}</span>}
+              </TableCell>
               <TableCell className="text-end"><Money value={line.unit_price} /></TableCell>
               <TableCell className="text-end"><Money value={line.discount_amount ?? "0"} /></TableCell>
               <TableCell className="text-end">

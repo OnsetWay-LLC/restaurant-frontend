@@ -4,7 +4,8 @@
     "cancel": "Annulla",
     "saving": "Salvataggio…",
     "actions": "Azioni",
-    "actionsFor": "Azioni per {{name}}"
+    "actionsFor": "Azioni per {{name}}",
+    "close": "Chiudi"
   },
   "suppliers": {
     "title": "Fornitori",
@@ -201,13 +202,18 @@
       "allow_future_receipt_date": {
         "title": "Consenti date di ricevimento successive a oggi",
         "hint": "Disattivato: un ricevimento con data futura non può essere salvato né registrato."
+      },
+      "default_tax_group_code": {
+        "title": "Gruppo IVA predefinito per le offerte",
+        "hint": "Usato per un articolo offerto quando né l’offerta né l’accordo col fornitore ne indicano uno (non lo chiediamo al fornitore). Scegli «Esente» se non sei sicuro."
       }
     },
     "errors": {
       "percent": "Inserisci una percentuale da 0 a 100 (fino a 2 decimali).",
       "amount": "Inserisci un importo pari o superiore a 0 (fino a 4 decimali).",
       "days": "Inserisci giorni interi nell'intervallo consentito."
-    }
+    },
+    "noDefaultTax": "Non impostato"
   },
   "contacts": {
     "hint": "Le persone con cui lavori. Le richieste di preventivo vanno all'email del fornitore, poi al contatto principale.",
@@ -286,13 +292,14 @@
       "unit": "Unità",
       "price": "Prezzo concordato",
       "taxGroup": "Gruppo di imposte",
-      "code": "Codice articolo del fornitore",
+      "code": "Codice articolo sulle fatture del fornitore (facoltativo)",
       "minQty": "Quantità minima d'ordine",
       "lead": "Tempo di consegna (giorni)",
       "validFrom": "Prezzo valido dal",
       "validTo": "Prezzo valido fino al",
       "preferred": "Fornitore preferito per questo articolo",
-      "notes": "Note"
+      "notes": "Note",
+      "codeHint": "Come OIL-1L-ZT, come lo scrive il fornitore. Lascialo vuoto se non lo conosci."
     },
     "errors": {
       "item": "Scegli un articolo.",
@@ -377,7 +384,9 @@
       "payment_allocated": "Pagamento assegnato",
       "payment_voided": "Pagamento annullato",
       "created_from_return": "Creato da un reso",
-      "other": "Aggiornamento"
+      "other": "Aggiornamento",
+      "supplier_replied": "Il fornitore ha risposto",
+      "supplier_file_uploaded": "Il fornitore ha allegato un file"
     },
     "statusFilter": "Stato",
     "allStatuses": "Tutti gli stati",
@@ -447,7 +456,8 @@
       "duplicateLine": "Lo stesso articolo e la stessa unità compaiono due volte. Uniscili.",
       "tooLong": "Troppo lungo."
     },
-    "reasonHintLong": "Da 5 a 500 caratteri."
+    "reasonHintLong": "Da 5 a 500 caratteri.",
+    "entries": "Registrazioni contabili"
   },
   "requests": {
     "title": "Richieste d'acquisto",
@@ -526,7 +536,24 @@
     "validUntil": "Valido fino al",
     "leadTime": "Giorni di consegna",
     "cancelTitle": "Annullare {{number}}?",
-    "cancelDescription": "I link dei fornitori non accetteranno più risposte."
+    "cancelDescription": "I link dei fornitori non accetteranno più risposte.",
+    "emailError": {
+      "SUPPLIER_EMAIL_MISSING": "Questo fornitore non ha un’email. Aggiungila alla sua scheda e invia di nuovo.",
+      "RFQ_BASE_URL_NOT_CONFIGURED": "Il link per il fornitore non è configurato sul server. Contatta l’assistenza.",
+      "EMAIL_DELIVERY_FAILED": "Impossibile inviare l’email. Controlla l’indirizzo e riprova.",
+      "other": "Invio non riuscito ({{code}})."
+    },
+    "taxNotSet": "Nessun gruppo IVA per questo articolo: impostalo sulla riga, nell’accordo col fornitore o come predefinito nelle impostazioni acquisti.",
+    "quoteMode": {
+      "lines": "Prezzi",
+      "file": "File",
+      "both": "Prezzi + file"
+    },
+    "supplierTotal": "Totale:",
+    "pricesFromFile": "In attesa di inserire i prezzi dal file",
+    "downloadFile": "Scarica {{name}}",
+    "repliedAt": "Risposto il",
+    "supplierNotes": "Note del fornitore"
   },
   "orders": {
     "title": "Ordini d'acquisto",
@@ -578,7 +605,23 @@
     "expired": "Questo link è scaduto",
     "invalid": "Questo link non è valido",
     "failed": "Questa pagina non può essere aperta ora",
-    "askRestaurant": "Chiedi al ristorante un nuovo link."
+    "askRestaurant": "Chiedi al ristorante un nuovo link.",
+    "taxNotSet": "Non è stato possibile salvare la tua offerta per un’impostazione del ristorante. Contatta il ristorante.",
+    "files": {
+      "title": "Allega la tua offerta (facoltativo)",
+      "hint": "Invece di digitare i prezzi, o in aggiunta, puoi allegare il tuo file di offerta.",
+      "choose": "Trascina qui un file o sceglilo",
+      "uploading": "Caricamento…",
+      "limits": "PDF, immagine, Excel, CSV o Word · fino a 10 MB · fino a {{count}} file",
+      "badType": "Questo tipo di file non è accettato. Usa PDF, JPG, PNG, Excel, CSV o Word.",
+      "tooLarge": "Il file supera i 10 MB.",
+      "tooMany": "Puoi allegare fino a {{count}} file.",
+      "remove": "Rimuovi {{name}}",
+      "removeShort": "Rimuovi file"
+    },
+    "total": "Totale dell’offerta (facoltativo)",
+    "totalHint": "Il totale nel tuo file, se ne hai allegato uno.",
+    "needPriceOrFile": "Inserisci almeno un prezzo o allega un file."
   },
   "receipts": {
     "title": "Ricevimenti merce",
@@ -728,10 +771,28 @@
       "amount": "Inserisci un importo da 0 in su (fino a 4 decimali).",
       "account": "Scegli un conto di costo per il servizio.",
       "description": "Descrivi il servizio.",
-      "tooMuch": "La quantità supera ciò che non è ancora fatturato."
+      "tooMuch": "La quantità supera ciò che non è ancora fatturato.",
+      "freeQty": "Inserisci una quantità gratuita pari a 0 o più (fino a 4 decimali).",
+      "freeNeedsReceipt": "La quantità gratuita vale solo per righe da un ricevimento merci."
     },
     "priceVariance": "Costo di ricevimento {{cost}} · differenza {{diff}} ({{pct}}%). Verificata con la tolleranza di prezzo al salvataggio.",
-    "priceVarianceNoPct": "Costo di ricevimento {{cost}} · differenza {{diff}}. Verificata con la tolleranza di prezzo al salvataggio."
+    "priceVarianceNoPct": "Costo di ricevimento {{cost}} · differenza {{diff}}. Verificata con la tolleranza di prezzo al salvataggio.",
+    "paidQty": "Quantità pagata",
+    "freeQty": "Quantità gratuita",
+    "freeQtyHint": "Facoltativa. Oltre alla quantità pagata; senza imposta.",
+    "totalQty": "Totale {{total}} = pagato {{paid}} + gratuito {{free}}",
+    "freeCostAdjustment": "Costo ridotto di",
+    "receiptLines": {
+      "title": "Righe del ricevimento {{number}}",
+      "qtys": "Ricevuto {{received}} · fatturato {{invoiced}} · aperto {{open}}",
+      "fullyInvoiced": "Fatturato per intero",
+      "onInvoice": "Già su questa fattura",
+      "nothingOpen": "Tutte le righe di questo ricevimento sono già fatturate. Scegline un altro.",
+      "close": "Chiudi",
+      "add_one": "Aggiungi {{count}} riga",
+      "add_many": "Aggiungi {{count}} righe",
+      "add_other": "Aggiungi {{count}} righe"
+    }
   },
   "payments": {
     "title": "Pagamenti",
@@ -774,8 +835,17 @@
       "card": "Carta",
       "wallet": "Portafoglio"
     },
-    "noCash": "Nessun conto di cassa o banca",
-    "noCashHint": "Configura prima il libro di questa filiale: Contabilità › Libri."
+    "payInvoice": "Paga la fattura {{number}}",
+    "invoice": "Fattura",
+    "referenceHint": "Numero del bonifico o dell'assegno, o codice di autorizzazione della carta.",
+    "details": {
+      "title": "Pagamento {{number}}",
+      "description": "Da dove è uscito il pagamento e cosa ha saldato.",
+      "open": "Apri il pagamento {{number}}",
+      "entry": "Scrittura contabile",
+      "accountUnknown": "Il conto non è disponibile per questo pagamento.",
+      "accountHidden": "Per vedere il conto serve il permesso di vedere i documenti di cassa."
+    }
   },
   "returns": {
     "title": "Resi a fornitore",
@@ -808,7 +878,46 @@
     "cancelDescription": "Il reso non verrà utilizzato. Nessuna giacenza è stata movimentata.",
     "reverseTitle": "Stornare {{number}}?",
     "reverseDescription": "La merce rientra in magazzino, l'IVA a credito e la nota di debito vengono annullate e i crediti applicati alle fatture vengono liberati. Indica il motivo.",
-    "reversed": "Reso {{number}} stornato."
+    "reversed": "Reso {{number}} stornato.",
+    "reverse": "Storna reso",
+    "value": {
+      "cost": "Costo reso",
+      "tax": "IVA a credito stornata",
+      "total": "Valore del reso",
+      "legacyHint": "Registrato prima della valorizzazione al costo: totale del documento.",
+      "refunded": "Rimborsato in contanti",
+      "refundable": "Ancora rimborsabile"
+    },
+    "links": {
+      "stock": "Uscita di magazzino",
+      "stockOpen": "Apri il buono di uscita",
+      "debitNote": "Nota di debito",
+      "debitNoteOpen": "Apri la nota di debito"
+    },
+    "refund": {
+      "button": "Rimborso in contanti",
+      "title": "Rimborso in contanti per {{number}}",
+      "description": "Il fornitore rimborsa in contanti o in banca. Vengono creati una reversale di incasso e la sua registrazione.",
+      "submit": "Registra rimborso",
+      "done": "Rimborso registrato con la reversale {{number}}.",
+      "book": "Libro della filiale",
+      "bookHint": "Questo magazzino non ha filiale: scegli quale cassa o banca riceve il denaro.",
+      "pickBook": "Scegli una filiale",
+      "left": "Rimborsabile: {{amount}}",
+      "tooMuch": "Non più di {{amount}}.",
+      "cashAccount": "Incassato su",
+      "cashHint": "Un conto cassa o banca della filiale.",
+      "date": "Data del rimborso"
+    },
+    "errors": {
+      "hasRefund": "Questo reso ha un rimborso in contanti. Annulla prima la reversale, poi storna il reso.",
+      "notPosted": "Il reso non è registrato.",
+      "exceedsCredit": "Supera il rimborsabile residuo ({{amount}}).",
+      "exceedsCreditNoAmount": "Supera il rimborsabile residuo.",
+      "supplierMismatch": "Il rimborso deve provenire dal fornitore del reso.",
+      "linkInvalid": "Questo rimborso non può essere collegato al reso. Aggiorna la pagina e riprova."
+    },
+    "reverseAfterRefund": "Questo reso ha un rimborso in contanti. Per stornarlo, annulla prima la ricevuta di incasso."
   },
   "debitNotes": {
     "title": "Note di debito",
@@ -1216,6 +1325,9 @@
     "openOrders": "Ancora su ordini aperti",
     "openRemaining": "Restano {{qty}}",
     "ofItem": "Codici di {{name}}",
-    "supplierHint": "Codici dell'articolo di questo fornitore, in {{unit}}."
+    "supplierHint": "Codici dell'articolo di questo fornitore, in {{unit}}.",
+    "pickSupplierFirst": "Questo articolo non ha un fornitore preferito. Scegli prima il fornitore, poi scansiona di nuovo.",
+    "findByScan": "Cerca",
+    "scannedItem": "Articolo trovato dal codice {{code}}."
   }
 }

@@ -237,8 +237,13 @@
       "feeNeedsAmount": "配送费取决于订单金额 — 请输入金额。",
       "eta_other": "{{count}} 分钟",
       "belowMin": "低于起送价（{{min}}）：还差 {{missing}}。",
-      "alsoIn": "同时位于：{{list}}"
-    }
+      "alsoIn": "同时位于：{{list}}",
+      "pickPlace": "找到多个同名地点，请选择：",
+      "notFoundOnMap": "地图上未找到该名称，因此仅按名称检查（适用于“街区列表”区域）。点击地图可检查绘制的区域。"
+    },
+    "onlineOff": "该门店不接受在线外送订单",
+    "onlineOffHint": "需为该门店开启“接受在线订单”和“外送”，这里的区域才会对在线顾客生效。",
+    "openOnline": "在线点餐设置"
   },
   "providers": {
     "title": "配送平台",

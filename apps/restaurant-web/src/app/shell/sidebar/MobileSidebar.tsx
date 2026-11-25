@@ -32,6 +32,10 @@ import {
 } from "./MobileNavigation";
 
 import {
+  SidebarSearch,
+} from "./SidebarSearch";
+
+import {
   Link,
 } from "react-router-dom";
 
@@ -264,17 +268,26 @@ export function MobileSidebar({
     scrollbar-none
   "
 >
-  <MobileNavigation
-    navigation={
-      navigation
-    }
+  <div className="px-3 pt-3">
+    <SidebarSearch
+      navigation={navigation}
+      onNavigate={() => onOpenChange(false)}
+    >
+      <div className="-mx-3 -mt-3">
+        <MobileNavigation
+          navigation={
+            navigation
+          }
 
-    onNavigate={() =>
-      onOpenChange(
-        false,
-      )
-    }
-  />
+          onNavigate={() =>
+            onOpenChange(
+              false,
+            )
+          }
+        />
+      </div>
+    </SidebarSearch>
+  </div>
 </div>
 
     {/* ======================================

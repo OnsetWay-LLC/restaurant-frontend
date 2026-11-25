@@ -2,6 +2,10 @@ import {
   makeArea,
 } from "../production/kit/area";
 
+import {
+  createIdempotencyKey,
+} from "../../lib/idempotency";
+
 /*
  * ==========================================
  * QUALITY — SHARED (K4_QLT)
@@ -61,7 +65,7 @@ export const Q = "/quality";
  * safely (offline / double click).
  */
 export function clientId(): string {
-  return `web-${crypto.randomUUID()}`;
+  return `web-${createIdempotencyKey()}`;
 }
 
 export interface WasteReason {

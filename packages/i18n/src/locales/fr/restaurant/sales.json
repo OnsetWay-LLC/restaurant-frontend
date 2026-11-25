@@ -343,11 +343,22 @@
     "terms": "Saisissez de 0 à 365 jours.",
     "validUntil": "Un devis doit avoir une date de validité.",
     "validUntilBefore": "La date de validité doit être égale ou postérieure à la date du document.",
-    "amountTooBig": "Le montant ne peut pas dépasser 999 999 999 999,9999."
+    "amountTooBig": "Le montant ne peut pas dépasser 999 999 999 999,9999.",
+    "freeQty": "Saisissez une quantité gratuite de 0 ou plus.",
+    "freeQtyNeedsItem": "Choisissez un article du menu pour offrir une quantité gratuite."
   },
   "errors": {
     "creditDetails": "Limite {{limit}} · encours {{exposure}} · demandé {{requested}} · disponible {{available}}",
-    "openTaxIdentities": "Ouvrir les identités fiscales des succursales"
+    "openTaxIdentities": "Ouvrir les identités fiscales des succursales",
+    "insufficientStock": "Stock insuffisant pour {{item}}",
+    "insufficientStockLine": "Stock insuffisant pour {{item}} (ligne {{line}})",
+    "insufficientStockUnknown": "Stock insuffisant pour l'une des lignes",
+    "insufficientStockHint": "Rien n'a été comptabilisé. Ajoutez du stock à l'entrepôt de vente de la succursale, puis réessayez.",
+    "noSalesWarehouse": "Aucun entrepôt de vente n'est défini pour cette succursale",
+    "openPosSettings": "Choisissez-le dans les paramètres du point de vente",
+    "noSalesWarehouseAsk": "Demandez à un responsable de choisir l'entrepôt de vente de la succursale dans les paramètres du point de vente.",
+    "freeQtyNeedsItem": "La quantité gratuite n'est permise que sur une ligne avec un article du menu.",
+    "freeQtyInvalid": "La quantité gratuite ne peut pas être négative."
   },
   "tabs": {
     "allocations": "Affectations",
@@ -443,7 +454,10 @@
     "none": "Aucune ligne",
     "priceHint": "Laissez vide pour utiliser le prix convenu ou le prix de l’article.",
     "remove": "Retirer la ligne {{number}}",
-    "title": "Lignes"
+    "title": "Lignes",
+    "freeQty": "Quantité gratuite",
+    "freeQtyHint": "En plus de la quantité. Ni facturée ni taxée.",
+    "freeShort": "+{{qty}} gratuit"
   },
   "invoices": {
     "add": "Nouvelle facture",
@@ -486,7 +500,8 @@
     "writeOffHint": "Passe le solde restant en créance irrécouvrable. Rédigez au moins 20 caractères.",
     "writeOffTitle": "Passer {{number}} en perte ?",
     "writtenOff": "Facture passée en perte",
-    "writtenOffNotice": "Facture passée en perte"
+    "writtenOffNotice": "Facture passée en perte",
+    "voidStockNote": "Le stock sorti pour cette facture retourne à l'entrepôt."
   },
   "collection": {
     "add": "Consigner un suivi",
@@ -631,7 +646,19 @@
     "posted": "Avoir comptabilisé",
     "refund": "Remboursement",
     "search": "Rechercher par numéro",
-    "title": "Avoirs"
+    "title": "Avoirs",
+    "goodsReturned": "Marchandise retournée ?",
+    "goodsReturnedHint": "Cochez si le client a rendu la marchandise.",
+    "goodsCondition": "État de la marchandise",
+    "condition": {
+      "good": "Bon état",
+      "damaged": "Endommagée"
+    },
+    "conditionGoodHint": "À la comptabilisation, la marchandise revient en stock à son coût d'origine.",
+    "conditionDamagedHint": "La marchandise endommagée ne revient pas en stock.",
+    "goodsNotReturned": "Non",
+    "goodsReturnedGood": "Oui, en bon état",
+    "goodsReturnedDamaged": "Oui, endommagée"
   },
   "documents": {
     "actions": {
@@ -847,7 +874,13 @@
     "tax_channel": "Canal fiscal par défaut",
     "tax_channelHint": "Utilisé quand un document n’en choisit pas.",
     "title": "Paramètres des ventes à crédit",
-    "updatedAt": "Dernière modification : {{date}}"
+    "updatedAt": "Dernière modification : {{date}}",
+    "free_goods_cost_account": "Le coût des articles gratuits va en",
+    "free_goods_cost_accountHint": "S'applique aux nouvelles factures uniquement.",
+    "freeGoodsAccount": {
+      "cogs": "Coût des ventes",
+      "promotion_expense": "Charges de promotion"
+    }
   },
   "seller": {
     "missingTitle": "Cette succursale n'a pas d'identité fiscale à la date du document.",

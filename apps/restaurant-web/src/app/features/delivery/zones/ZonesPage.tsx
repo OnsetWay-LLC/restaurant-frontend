@@ -82,6 +82,16 @@ import {
   useZones,
 } from "../delivery.queries";
 
+import {
+  geocodePlace,
+  type Place,
+} from "../delivery.api";
+
+import {
+  DRC,
+  useDirectSettings,
+} from "../../direct/direct-common";
+
 import type {
   ResolveResultDto,
   Zone,
@@ -265,6 +275,32 @@ export function ZonesPage() {
   ] =
     useState<{ result: ResolveResultDto | null; error: string | null } | null>(null);
 
+  const [
+    places,
+    setPlaces,
+  ] =
+    useState<Place[] | null>(null);
+
+  const [
+    finding,
+    setFinding,
+  ] =
+    useState(false);
+
+  /*
+   * Zones only serve online orders while the
+   * branch takes them (delivery on): say so here,
+   * where the owner draws them.
+   */
+  const canSeeOnline =
+    useCan(DRC.settings);
+
+  const online =
+    useDirectSettings(canSeeOnline ? branchId : "");
+
+  const onlineOff =
+    online.isSuccess && (!online.data?.online_enabled || !online.data?.accept_delivery);
+
   const branch =
     branches.find((entry) => entry.id === branchId);
 
@@ -283,18 +319,13 @@ export function ZonesPage() {
   const colorOf =
     (zone: Zone) => zoneColor(palette, Math.max(0, list.findIndex((entry) => entry.id === zone.id)));
 
-  const runTest =
+  const ask =
     (next: typeof test) => {
-      setTest(next);
-
-      if (!next.point && !next.area.trim()) {
-        return;
-      }
-
       resolve
         .mutateAsync({
           branch_id: branchId,
-          ...(next.point ? { latitude: next.point[0], longitude: next.point[1] } : { area: next.area.trim() }),
+          ...(next.point ? { latitude: next.point[0], longitude: next.point[1] } : {}),
+          ...(next.area.trim() ? { area: next.area.trim() } : {}),
           ...(next.amount.trim() ? { order_amount: Number(next.amount.replace(",", ".")) } : {}),
         })
         .then((result) => setTestResult({ result, error: null }))
@@ -303,6 +334,51 @@ export function ZonesPage() {
 
           setTestResult({ result: null, error: tErrors(mapped.alert?.messageKey ?? mapped.field?.messageKey ?? "server.GENERIC", mapped.alert?.values) });
         });
+    };
+
+  /*
+   * A typed name is found on the map first (a
+   * drawn zone or a circle answers to a point
+   * only); several places → the owner picks; none
+   * (or no geocoder) → asked by name, which only
+   * "neighbourhood list" zones answer.
+   */
+  const runTest =
+    (next: typeof test) => {
+      setTest(next);
+      setPlaces(null);
+
+      if (!next.point && !next.area.trim()) {
+        return;
+      }
+
+      if (next.point) {
+        ask(next);
+
+        return;
+      }
+
+      setFinding(true);
+      geocodePlace(next.area.trim(), i18n.resolvedLanguage ?? "ar")
+        .then((found) => {
+          if (found.length === 1) {
+            const placed = { ...next, point: [found[0].latitude, found[0].longitude] as [number, number] };
+
+            setTest(placed);
+            ask(placed);
+          } else if (found.length > 1) {
+            setPlaces(found);
+            setTestResult(null);
+          } else {
+            setPlaces([]);
+            ask(next);
+          }
+        })
+        .catch(() => {
+          setPlaces([]);
+          ask(next);
+        })
+        .finally(() => setFinding(false));
     };
 
   const drawable =
@@ -344,7 +420,24 @@ export function ZonesPage() {
         />
       </FormField>
 
-      {branchList.isSuccess && !branchPoint && (
+      {onlineOff && (
+        <InfoBanner
+          tone="warning"
+          icon={<MapPinned />}
+          title={t("zones.onlineOff")}
+          description={t("zones.onlineOffHint")}
+          action={
+            <Link
+              to="/dining/online-settings"
+              className={buttonVariants({ size: "sm", variant: "outline" })}
+            >
+              {t("zones.openOnline")}
+            </Link>
+          }
+        />
+      )}
+
+            {branchList.isSuccess && !branchPoint && (
         <InfoBanner
           tone="warning"
           icon={<MapPin />}
@@ -401,7 +494,13 @@ export function ZonesPage() {
                     id="zones-test-area"
                     value={test.area}
                     placeholder={test.point ? t("zones.test.point", { lat: test.point[0], lon: test.point[1] }) : t("zones.test.areaPlaceholder")}
-                    onChange={(event) => setTest({ ...test, area: event.target.value, point: null })}
+                    onChange={(event) => {
+                      setTest({ ...test, area: event.target.value, point: null });
+                      setPlaces(null);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") runTest({ ...test, point: null });
+                    }}
                   />
                 </FormField>
                 <FormField
@@ -419,13 +518,32 @@ export function ZonesPage() {
                 </FormField>
                 <Button
                   variant="outline"
-                  disabled={resolve.isPending || (!test.point && !test.area.trim())}
-                  onClick={() => runTest(test)}
+                  disabled={resolve.isPending || finding || (!test.point && !test.area.trim())}
+                  onClick={() => runTest(test.area.trim() ? { ...test, point: null } : test)}
                 >
                   <MapPinned className="size-4" />
                   {t("zones.test.run")}
                 </Button>
               </div>
+              {places && places.length > 1 && (
+                <div className="mt-3 space-y-2">
+                  <p className="type-body-sm font-semibold text-fg">{t("zones.test.pickPlace")}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {places.map((place) => (
+                      <Button
+                        key={`${place.latitude},${place.longitude}`}
+                        size="sm"
+                        variant="outline"
+                        onClick={() => runTest({ ...test, point: [place.latitude, place.longitude] })}
+                      >
+                        <MapPin className="size-4" />
+                        {place.label}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {places && places.length === 0 && testResult && !testResult.result && <p className="mt-2 type-caption text-fg-muted">{t("zones.test.notFoundOnMap")}</p>}
               {testResult && (
                 <div className="mt-3">
                   {testResult.result ? (

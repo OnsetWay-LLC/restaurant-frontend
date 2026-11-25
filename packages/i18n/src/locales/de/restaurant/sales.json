@@ -343,11 +343,22 @@
     "terms": "Geben Sie 0 bis 365 Tage ein.",
     "validUntil": "Ein Angebot braucht ein Gültigkeitsdatum.",
     "validUntilBefore": "Das Gültigkeitsdatum darf nicht vor dem Belegdatum liegen.",
-    "amountTooBig": "Der Betrag darf höchstens 999.999.999.999,9999 sein."
+    "amountTooBig": "Der Betrag darf höchstens 999.999.999.999,9999 sein.",
+    "freeQty": "Geben Sie eine Gratismenge von 0 oder mehr ein.",
+    "freeQtyNeedsItem": "Wählen Sie einen Menüartikel, um eine Gratismenge zu geben."
   },
   "errors": {
     "creditDetails": "Limit {{limit}} · Obligo {{exposure}} · angefordert {{requested}} · verfügbar {{available}}",
-    "openTaxIdentities": "Steueridentitäten der Filialen öffnen"
+    "openTaxIdentities": "Steueridentitäten der Filialen öffnen",
+    "insufficientStock": "Nicht genug Bestand für {{item}}",
+    "insufficientStockLine": "Nicht genug Bestand für {{item}} (Zeile {{line}})",
+    "insufficientStockUnknown": "Nicht genug Bestand für eine der Zeilen",
+    "insufficientStockHint": "Es wurde nichts gebucht. Füllen Sie das Verkaufslager der Filiale auf und versuchen Sie es erneut.",
+    "noSalesWarehouse": "Für diese Filiale ist kein Verkaufslager festgelegt",
+    "openPosSettings": "In den Kassen-Einstellungen festlegen",
+    "noSalesWarehouseAsk": "Bitten Sie eine Führungskraft, das Verkaufslager der Filiale in den Kassen-Einstellungen festzulegen.",
+    "freeQtyNeedsItem": "Gratismenge ist nur bei einer Zeile mit Menüartikel erlaubt.",
+    "freeQtyInvalid": "Die Gratismenge darf nicht negativ sein."
   },
   "tabs": {
     "allocations": "Zuordnungen",
@@ -443,7 +454,10 @@
     "none": "Keine Zeilen",
     "priceHint": "Leer lassen, um den vereinbarten oder den Artikelpreis zu verwenden.",
     "remove": "Zeile {{number}} entfernen",
-    "title": "Zeilen"
+    "title": "Zeilen",
+    "freeQty": "Gratismenge",
+    "freeQtyHint": "Zusätzlich zur Menge. Ohne Berechnung und ohne Steuer.",
+    "freeShort": "+{{qty}} gratis"
   },
   "invoices": {
     "add": "Neue Rechnung",
@@ -486,7 +500,8 @@
     "writeOffHint": "Schreibt den Restbetrag als Forderungsverlust ab. Schreiben Sie mindestens 20 Zeichen.",
     "writeOffTitle": "{{number}} abschreiben?",
     "writtenOff": "Rechnung abgeschrieben",
-    "writtenOffNotice": "Rechnung abgeschrieben"
+    "writtenOffNotice": "Rechnung abgeschrieben",
+    "voidStockNote": "Der für diese Rechnung ausgegebene Bestand geht ins Lager zurück."
   },
   "collection": {
     "add": "Nachfassen erfassen",
@@ -631,7 +646,19 @@
     "posted": "Gutschrift gebucht",
     "refund": "Erstattung",
     "search": "Nach Nummer suchen",
-    "title": "Gutschriften"
+    "title": "Gutschriften",
+    "goodsReturned": "Ware zurückgegeben?",
+    "goodsReturnedHint": "Anhaken, wenn der Kunde die Ware zurückgegeben hat.",
+    "goodsCondition": "Zustand der Ware",
+    "condition": {
+      "good": "Einwandfrei",
+      "damaged": "Beschädigt"
+    },
+    "conditionGoodHint": "Beim Buchen geht die Ware zum ursprünglichen Einstandspreis ins Lager zurück.",
+    "conditionDamagedHint": "Beschädigte Ware geht nicht ins Lager zurück.",
+    "goodsNotReturned": "Nein",
+    "goodsReturnedGood": "Ja, einwandfrei",
+    "goodsReturnedDamaged": "Ja, beschädigt"
   },
   "documents": {
     "actions": {
@@ -847,7 +874,13 @@
     "tax_channel": "Standard-Steuerkanal",
     "tax_channelHint": "Wird verwendet, wenn ein Beleg keinen wählt.",
     "title": "Einstellungen für Verkäufe auf Rechnung",
-    "updatedAt": "Zuletzt geändert {{date}}"
+    "updatedAt": "Zuletzt geändert {{date}}",
+    "free_goods_cost_account": "Kosten der Gratisware buchen auf",
+    "free_goods_cost_accountHint": "Gilt nur für neue Rechnungen.",
+    "freeGoodsAccount": {
+      "cogs": "Umsatzkosten",
+      "promotion_expense": "Werbeaufwand"
+    }
   },
   "seller": {
     "missingTitle": "Diese Filiale hat zum Belegdatum keine Steueridentität.",

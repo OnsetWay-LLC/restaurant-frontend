@@ -30,11 +30,14 @@
 }
 
 html.pos-call-alarm,
-html.pos-call-alarm body {
+html.pos-call-alarm body,
+html.pos-online-alarm,
+html.pos-online-alarm body {
   overflow-x: clip;
 }
 
-html.pos-call-alarm #root {
+html.pos-call-alarm #root,
+html.pos-online-alarm #root {
   animation: pos-call-shake 1.4s ease-in-out infinite;
 }
 

@@ -1,6 +1,7 @@
 import {
   keepPreviousData,
   useMutation,
+  useQueries,
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
@@ -156,7 +157,12 @@ export const useSavePolicy = () =>
 
 export const usePolicyVersions = (id: string | undefined) => useOrgQuery(["policy-versions", id], () => listed<PolicyVersion>(`/policies/${id}/versions`), Boolean(id), false);
 
-export const usePolicyHistory = (key: string | undefined) => useOrgQuery(["policy-history", key], () => listed<PolicyVersion>(`/policies/${encodeURIComponent(key ?? "")}/history`), Boolean(key), false);
+/*
+ * The server needs branch_id here (400 "branch_id must be a UUID"
+ * without it) though N6 §2 lists none: the history is per branch.
+ */
+export const usePolicyHistory = (key: string | undefined, branchId: string) =>
+  useOrgQuery(["policy-history", key, branchId], () => listed<PolicyVersion>(`/policies/${encodeURIComponent(key ?? "")}/history`, { branch_id: branchId }), Boolean(key && branchId), false);
 
 export const usePolicyTimeline = (key: string | undefined, branchId: string) =>
   useOrgQuery(["policy-timeline", key, branchId], () => listed<PolicyTimelineEntry>(`/policies/${encodeURIComponent(key ?? "")}/timeline`, { branch_id: branchId || undefined }), Boolean(key), false);
@@ -294,3 +300,56 @@ export const useSaveTaxIdentity = () =>
 export const useOrgSettings = () => useOrgQuery(["settings"], () => get<OrgSettings>("/settings"), true, false);
 
 export const useSaveOrgSettings = () => useOrgMutation((body: Record<string, unknown>) => send<OrgSettings>("patch", "/settings", body));
+
+/*
+ * ==========================================
+ * DIMENSION REPORT — sources (built in the
+ * browser until the backend adds a report,
+ * findings §11)
+ * ==========================================
+ *
+ * The tags of many records at once, and the
+ * N7 cost-center report of each branch for a
+ * period (revenue / expense / net, per center
+ * and in total).
+ */
+export function useTagsOfMany(records: readonly { type: string; id: string }[]) {
+  return useQueries({
+    queries: records.map((record) => ({
+      queryKey: [...KEY, "dimension-tags", record.type, record.id],
+      queryFn: async () => tagValueIds(await get<unknown>("/dimension-tags", { entity_type: record.type, entity_id: record.id })),
+      retry: false,
+    })),
+  });
+}
+
+export interface BranchCostReport {
+  items: { cost_center_id: string | null; code?: string | null; total_revenue?: string; total_expense?: string; total_net?: string }[];
+  totals?: { revenue?: string; expense?: string; net?: string } | null;
+}
+
+export function useBranchCostReports(branchIds: readonly string[], from: string, to: string, enabled: boolean) {
+  return useQueries({
+    queries: branchIds.map((branchId) => ({
+      queryKey: ["accounting", "cost-centers", "report", "dimension-report", branchId, from, to],
+      queryFn: async (): Promise<BranchCostReport> => {
+        const data = await menuGet<unknown>("/accounting/cost-centers/report", { branch_id: branchId, from, to, include_children: true });
+        const box = (data && typeof data === "object" && !Array.isArray(data) ? data : {}) as Partial<BranchCostReport>;
+
+        return { items: listOf<BranchCostReport["items"][number]>(data), totals: box.totals ?? null };
+      },
+      enabled,
+      retry: false,
+    })),
+  });
+}
+
+export function useDimensionsWithValues(ids: readonly string[]) {
+  return useQueries({
+    queries: ids.map((id) => ({
+      queryKey: [...KEY, "dimension", id],
+      queryFn: () => get<Dimension>(`/dimensions/${id}`),
+      retry: false,
+    })),
+  });
+}

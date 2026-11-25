@@ -136,7 +136,12 @@
     "toleranceHint": "How far a portion may be off. Default 5%.",
     "portionRange": "Allowed portion: {{min}} – {{max}}",
     "notes": "Notes",
-    "saved": "Saved"
+    "saved": "Saved",
+    "inputLabel": "Total weight put into the batch",
+    "inputHint": "Everything that went into one real trial batch, in the yield unit. E.g. 6.6 kg.",
+    "inputFilled": "Filled from the ingredients' total ({{qty}}). Change it if the real batch was different.",
+    "outputLabel": "Weight that actually came out",
+    "outputHint": "What came out ready from the same batch after cooking. E.g. 5.2 kg → actual yield 79%."
   },
   "ingredients": {
     "title": "Ingredients",
@@ -167,7 +172,9 @@
     "removed": "Ingredient removed",
     "edit": "Change {{name}}",
     "remove": "Remove {{name}}",
-    "duplicate": "This ingredient is already in the recipe. Change its quantity instead."
+    "duplicate": "This ingredient is already in the recipe. Change its quantity instead.",
+    "create": "New stock item",
+    "createNamed": "Add “{{name}}” as a stock item"
   },
   "warnings": {
     "title": "Check these before sending",
@@ -177,7 +184,8 @@
     "DUPLICATE_INGREDIENT": "The same item is on two lines: consider merging them",
     "OUTPUT_ABOVE_INPUT": "The output is more than the input",
     "YIELD_VARIANCE": "The actual yield is far from the expected one",
-    "YIELD_DATA_MISSING": "A prep recipe needs batch input and output before approval"
+    "YIELD_DATA_MISSING": "A prep recipe needs batch input and output before approval",
+    "goToIngredients": "Go to ingredients"
   },
   "errors": {
     "positive": "Enter a number above zero.",
@@ -331,7 +339,12 @@
     "portionFromRecipe": "The portion comes from the recipe and is changed there.",
     "saved": "Plating card saved",
     "minutes_one": "{{count}} minute",
-    "minutes_other": "{{count}} minutes"
+    "minutes_other": "{{count}} minutes",
+    "stepsTitle": "How to prepare",
+    "stepsHint": "The cooking steps the kitchen screen shows with the recipe. One step per line.",
+    "steps": "Preparation steps",
+    "notConnected": "Not connected",
+    "stepsPending": "Saving the steps waits for the server. Until then, write them in the plating instructions below."
   },
   "auto86": {
     "title": "Auto 86",
@@ -515,7 +528,10 @@
     "warnings": {
       "YIELD_VARIANCE": "What came out is far from what was planned.",
       "COST_MISSING": "An ingredient had no cost, so the real cost is higher."
-    }
+    },
+    "reopenOrderFirst": "Reopen the order first",
+    "reopenOrderFirstHint": "Production order {{order}} is closed. Reopening it reverses its production variance entry; then reverse this batch.",
+    "reopenOrderFirstHintNoNumber": "Its production order is closed. Reopening it reverses its production variance entry; then reverse this batch."
   },
   "report": {
     "title": "Food cost",

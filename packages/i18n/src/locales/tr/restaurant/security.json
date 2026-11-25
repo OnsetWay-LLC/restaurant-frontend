@@ -239,14 +239,11 @@
     "add": "Kural ekle",
     "addTitle": "Yeni alan kuralı",
     "addHint": "Kaydı, alanı ve geçerli olacağı rolü seçin.",
-    "added": "Kural eklendi.",
     "saved": "Kural kaydedildi.",
     "resource": "Kayıt",
     "chooseResource": "Kayıt seçin",
     "allResources": "Tüm kayıtlar",
     "field": "Alan",
-    "chooseField": "Alan seçin",
-    "fieldHint": "Alanın sistemde saklandığı adı, ör. salary.",
     "role": "Rol",
     "chooseRole": "Rol seçin",
     "allRoles": "Tüm roller",
@@ -283,9 +280,55 @@
     "errors": {
       "resourceRequired": "Bir kayıt seçin.",
       "roleRequired": "Bir rol seçin.",
-      "fieldRequired": "Alanı girin.",
-      "fieldFormat": "Harf, rakam, nokta ve alt çizgi kullanın; bir harfle başlayın."
-    }
+      "fieldRequired": "En az bir alan işaretleyin.",
+      "notMaskable": "Seçilen alanlardan biri maskelenemez. «Gizli» veya «Salt okunur» seçin ya da işaretini kaldırın."
+    },
+    "sensitive": "Hassas",
+    "fieldsLabel": "Alanlar",
+    "fieldsHint": "Bir veya daha fazlasını işaretleyin. Hassas alanlar önce gelir.",
+    "pickResourceFirst": "Önce bir kayıt seçin.",
+    "noCatalog": "Bu kayıt için alan yok",
+    "noCatalogHint": "Sunucu bunun için henüz korunabilir alan bildirmiyor.",
+    "rolesLabel": "Roller",
+    "rolesHint": "Kural, işaretlediğiniz her role uygulanır.",
+    "maskTextOnly": "«Maskeli» yalnızca metin alanlarında çalışır (IBAN veya telefon gibi). Tutarlar, sayılar ve tarihler gizlenebilir ya da salt okunur yapılabilir.",
+    "previewTitle": "Ne görecekler",
+    "allExist": "Bu alanların bu roller için kuralları zaten var.",
+    "unknownHint": "Alanları sistemce bilinmiyor (eski kural veya yazım hatası), bu yüzden hiçbir şeyi gizlemiyorlar. Silin ve alanı listeden yeniden ekleyin.",
+    "unknownBadge": "Bilinmeyen alan",
+    "unknownRow": "Bu kural hiçbir şeyi gizlemiyor.",
+    "groups": {
+      "financial": "Mali",
+      "personal": "Kişisel",
+      "contact": "İletişim",
+      "employment": "İstihdam",
+      "account": "Hesap",
+      "customer": "Müşteri",
+      "stock": "Stok",
+      "marketing": "Pazarlama",
+      "compliance": "Uyum",
+      "general": "Genel"
+    },
+    "types": {
+      "string": "Metin",
+      "number": "Sayı",
+      "money": "Tutar",
+      "date": "Tarih",
+      "boolean": "Evet / hayır"
+    },
+    "preview": {
+      "hidden": "{{roles}}, «{{field}}» alanını hiç görmeyecek.",
+      "masked": "{{roles}}, «{{field}}» alanını {{sample}} olarak görecek.",
+      "read_only": "{{roles}}, «{{field}}» alanını görecek ama değiştiremeyecek."
+    },
+    "addedMany_one": "1 kural eklendi.",
+    "addedMany_other": "{{count}} kural eklendi.",
+    "addedSome_one": "1 kural eklendi; {{skipped}} zaten vardı.",
+    "addedSome_other": "{{count}} kural eklendi; {{skipped}} zaten vardı.",
+    "addedPartly_one": "Hatadan önce 1 kural eklendi.",
+    "addedPartly_other": "Hatadan önce {{count}} kural eklendi.",
+    "unknownTitle_one": "1 kural çalışmıyor",
+    "unknownTitle_other": "{{count}} kural çalışmıyor"
   },
   "sod": {
     "title": "Görev ayrılığı",
@@ -319,7 +362,6 @@
     "noPermissions": "Eşleşen yetki yok.",
     "actionA": "Birinci adım",
     "actionB": "İkinci adım",
-    "actionHint": "Sunucunun adlandırdığı şekliyle istek, ör. POST /accounting/journal-entries.",
     "mode": "Ne zaman olur",
     "modes": {
       "block": "Engelle",
@@ -359,9 +401,23 @@
       "name": "En az 3 harfli bir ad girin.",
       "permission": "Bir yetki seçin.",
       "samePermission": "İki farklı yetki seçin.",
-      "action": "Yöntem ve yol olarak yazın, ör. POST /accounting/journal-entries.",
-      "sameAction": "İki farklı adım seçin."
-    }
+      "sameAction": "İki farklı adım seçin.",
+      "actionRequired": "Adımı seçin."
+    },
+    "document": "Belge",
+    "chooseDocument": "Bir belge seçin",
+    "chooseAction": "Bir adım seçin",
+    "previewTitle": "Kural ne yapar",
+    "previewSame": "«{{a}}» yapan kişi aynı {{document}} için «{{b}}» yapamaz.",
+    "sameDocumentSteps": "{{document}}: «{{a}}» yapan kişi aynı belge için «{{b}}» yapamaz.",
+    "catalogMissing": "Adım listesi kullanılamıyor",
+    "catalogMissingHint": "Sunucu kurallarda kullanılabilecek adımları göndermedi. Daha sonra tekrar deneyin.",
+    "brokenBadge": "Çalışmıyor",
+    "brokenActions": "Adımlarından biri sistemce bilinmiyor, bu yüzden bu kural hiçbir şeyi engellemiyor.",
+    "brokenPermissions": "İzinlerinden biri yok, bu yüzden bu kural hiçbir şeyi engellemiyor.",
+    "brokenHint": "Silin ve listelerden seçerek yeniden ekleyin.",
+    "brokenTitle_one": "1 kural çalışmıyor",
+    "brokenTitle_other": "{{count}} kural çalışmıyor"
   },
   "matrix": {
     "title": "Rol × yetki",

@@ -22,7 +22,7 @@ export type SupplyLinkSourceType = "warehouse" | "supplier";
 
 export type SupplyLinkOrigin = "auto" | "manual";
 
-export type LinkWarehouseType = "parent" | "child";
+export type LinkWarehouseType = "parent" | "child" | "store";
 
 export interface SupplyLinkDto {
   id: string;

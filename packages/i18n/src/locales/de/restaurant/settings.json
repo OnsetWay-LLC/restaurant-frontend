@@ -167,7 +167,6 @@
     "tested": "Testseite an {{name}} gesendet.",
     "empty": "In dieser Filiale gibt es noch keine Drucker.",
     "emptyHint": "Küchendrucker mit Netzwerkadresse hinzufügen und dann in den Küchen-Einstellungen mit einer Station verknüpfen.",
-    "purposeKitchen": "Küchenbons",
     "inactive": "Aus",
     "address": "Netzwerkadresse",
     "noAddress": "Noch keine Adresse",
@@ -182,25 +181,52 @@
     "devicesStep3": "Dort eine Testseite drucken. Berichte und Rechnungen aus dieser App verwenden das Papierformat des Briefkopfs.",
     "openPos": "Kasse öffnen",
     "openKds": "Küchenbildschirm öffnen",
-    "notConnected": "Noch nicht verbunden",
     "name": "Name",
     "nameHint": "Damit das Personal den Drucker erkennt, z. B. Grilldrucker.",
     "nameError": "2 bis 100 Zeichen verwenden.",
     "host": "IP-Adresse",
-    "hostHint": "Leer lassen für einen Testdrucker ohne Gerät.",
+    "hostHint": "Die Adresse des Druckers im Restaurantnetz (auf seinem Einstellungsausdruck).",
     "hostError": "Eine IP-Adresse oder einen Druckernamen ohne Leerzeichen verwenden.",
     "port": "Port",
     "portError": "Einen Port von 1 bis 65535 mit einer IP-Adresse verwenden.",
     "active": "Drucker an",
-    "pendingTitle": "Demnächst",
-    "pendingHint": "Der Server speichert das noch nicht pro Drucker. Bis dahin legt jedes Gerät Anschluss und Papier unter Gerät fest.",
     "purpose": "Zweck",
     "connection": "Verbindungsart",
-    "connectionNetwork": "Netzwerkdrucker",
     "paper": "Papier",
-    "paper80": "80 mm",
     "save": "Speichern",
-    "saved": "Drucker gespeichert."
+    "saved": "Drucker gespeichert.",
+    "defaultBadge": "Standard",
+    "deviceId": "Geräte-ID",
+    "purposeHint": "Küchenstationen ohne eigenen Drucker drucken auf dem Standarddrucker für Küchenbons.",
+    "receiptsNote": "Wird mit dem Drucker gespeichert. Das Drucken von Belegen aus der Kasse auf diesem Drucker ist noch nicht angebunden.",
+    "hostRequired": "Geben Sie die IP-Adresse des Druckers ein.",
+    "deviceError": "Geben Sie die Geräte-ID ein.",
+    "copies": "Kopien",
+    "isDefault": "Standarddrucker für diesen Zweck",
+    "isDefaultHint": "Wird für „{{purpose}}“ verwendet, wenn nichts anderes gewählt ist. Die Markierung wird beim vorherigen entfernt.",
+    "purposes": {
+      "kitchen_tickets": "Küchenbons",
+      "customer_receipts": "Kundenbelege",
+      "reports": "Berichte",
+      "labels": "Etiketten"
+    },
+    "connections": {
+      "network": "Netzwerk",
+      "usb": "USB",
+      "bluetooth": "Bluetooth"
+    },
+    "papers": {
+      "80mm": "80 mm",
+      "58mm": "58 mm",
+      "a4": "A4",
+      "a5": "A5"
+    },
+    "deviceHint": {
+      "usb": "Der USB-Name oder -Port, den das Gerät sieht, z. B. USB001.",
+      "bluetooth": "Die Bluetooth-Adresse des Druckers, z. B. 00:11:22:33:44:55."
+    },
+    "copiesCount_one": "1 Kopie",
+    "copiesCount_other": "{{count}} Kopien"
   },
   "receipts": {
     "title": "Belegdruck",

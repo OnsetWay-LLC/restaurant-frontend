@@ -426,5 +426,55 @@
       "salaryOwed": "Salary owed to you",
       "advanceOwed": "Advance you still owe"
     }
+  },
+  "eosProvision": {
+    "title": "End-of-service provision",
+    "description": "Each month, books the end-of-service amount due for active employees not covered by social security: only the difference from what was booked before, one entry per branch.",
+    "monthCard": "Run for a month",
+    "month": "Month",
+    "monthErrors": {
+      "required": "Pick a month.",
+      "future": "Pick this month or an earlier one."
+    },
+    "run": "Run provision",
+    "running": "Running…",
+    "accountsHint": "The end-of-service expense and end-of-service provision accounts must be mapped in the book.",
+    "confirmTitle": "Run the end-of-service provision for {{month}}?",
+    "confirmDescription": "Entries are posted right away (end-of-service expense / end-of-service provision). Employees already done this month are skipped.",
+    "confirm": "Run",
+    "cancel": "Cancel",
+    "done": "End-of-service provision posted for {{month}}.",
+    "result": {
+      "title": "Result for {{month}}",
+      "processed": "Employees processed",
+      "skipped": "Skipped (already done)",
+      "total": "Total posted",
+      "entries": "Entries:",
+      "entry": "Entry {{number}}",
+      "none": "Nothing new to post."
+    },
+    "columns": {
+      "employee": "Employee",
+      "required": "Due at month end",
+      "bookedBefore": "Booked before",
+      "posted": "Posted this month",
+      "entry": "Entry"
+    },
+    "openEntry": "Open entry",
+    "unknownEmployee": "Employee not in your list",
+    "total": "Total",
+    "empty": "No provision for {{month}} yet",
+    "emptyHint": "Run the provision to book this month.",
+    "errors": {
+      "EOS_PERIOD_IN_FUTURE": {
+        "title": "This month hasn't come yet",
+        "description": "The provision can be run for this month or an earlier one."
+      },
+      "ACCOUNT_MAPPING_MISSING": {
+        "title": "End-of-service accounts aren't mapped",
+        "description": "Map the end-of-service expense and end-of-service provision accounts in Account mappings, then run again.",
+        "action": "Open account mappings"
+      }
+    }
   }
 }

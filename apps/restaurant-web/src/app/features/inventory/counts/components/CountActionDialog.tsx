@@ -20,6 +20,10 @@ import {
 } from "@onsetway/ui";
 
 import {
+  toApiError,
+} from "@onsetway/api-client";
+
+import {
   mapServerError,
 } from "../../../../lib/server-errors";
 
@@ -59,6 +63,11 @@ import type {
  *            unfreezes the warehouse
  *   cancel   (inv.count.create) { reason } —
  *            nothing moves; unfreezes
+ *   reverse  (inv.count.approve) { reason } —
+ *            a posted count undone: every
+ *            adjustment and its entry
+ *            reversed (INSUFFICIENT_STOCK if
+ *            the stock was used since)
  *
  * Mounted per opening.
  */
@@ -68,7 +77,7 @@ export function CountActionDialog({
   onOpenChange,
 }: {
   count: Count;
-  action: "approve" | "cancel";
+  action: "approve" | "cancel" | "reverse";
   onOpenChange: (open: boolean) => void;
 }) {
   const {
@@ -125,7 +134,7 @@ export function CountActionDialog({
       description={t(
         action === "approve"
           ? `counts.actions.approve.description.${count.type}`
-          : "counts.actions.cancel.description",
+          : `counts.actions.${action}.description`,
       )}
       cancelLabel={t("common.cancel")}
       confirmLabel={t(
@@ -144,9 +153,9 @@ export function CountActionDialog({
         await run.mutateAsync({
           action,
           reason:
-            action === "cancel"
-              ? trimmed
-              : undefined,
+            action === "approve"
+              ? undefined
+              : trimmed,
         });
 
         toast.success(
@@ -171,6 +180,18 @@ export function CountActionDialog({
             t("counts.actions.approve.notCounted", {
               count: missing,
             }),
+          );
+
+          return;
+        }
+
+        if (
+          action === "reverse" &&
+          toApiError(error).code ===
+            "INSUFFICIENT_STOCK"
+        ) {
+          toast.error(
+            t("counts.actions.reverse.insufficient"),
           );
 
           return;
@@ -246,7 +267,7 @@ export function CountActionDialog({
           </div>
         ))}
 
-      {action === "cancel" && (
+      {action !== "approve" && (
         <FormField
           id="count-cancel-reason"
           label={t(

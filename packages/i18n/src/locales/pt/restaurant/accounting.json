@@ -377,6 +377,14 @@
       "card_commission": {
         "title": "Comissão de cartão",
         "description": "O que o banco cobra nos pagamentos com cartão."
+      },
+      "income_tax_expense": {
+        "title": "Despesa de imposto de renda",
+        "description": "O imposto de renda do ano, lançado ao aprovar a declaração."
+      },
+      "income_tax_payable": {
+        "title": "Imposto de renda a pagar",
+        "description": "Imposto de renda devido ao fisco até ser pago."
       }
     },
     "locked": "Estas contas são fixas para este livro",
@@ -607,7 +615,11 @@
       "fromSourceTitle": "Lançamento automático ({{module}})",
       "fromSourceDescription": "É corrigido ou estornado a partir do documento de origem, não aqui.",
       "closingTitle": "Lançamento de encerramento do exercício",
-      "closingDescription": "Protegido: só é desfeito reabrindo o exercício."
+      "closingDescription": "Protegido: só é desfeito reabrindo o exercício.",
+      "cashVariance": {
+        "title": "Diferença de caixa",
+        "description": "Lançado automaticamente ao confirmar uma contagem de caixa com diferença: a falta vai para a conta de quebra de caixa e a sobra para a conta de sobra de caixa."
+      }
     },
     "history": {
       "created": "Criado",
@@ -939,7 +951,10 @@
       "reference": "Referência",
       "description": "Descrição",
       "status": "Status",
-      "entry": "Lançamento"
+      "entry": "Lançamento",
+      "refundOf": "Reembolso de",
+      "openReturn": "Abrir a devolução ao fornecedor",
+      "debitNoteRefund": "Reembolso de uma nota de débito do fornecedor"
     },
     "partyTypes": {
       "supplier": "Fornecedor",
@@ -982,6 +997,48 @@
       "tooLong": "Texto muito longo.",
       "reasonShort": "Pelo menos 3 caracteres.",
       "amountTooBig": "O valor pode ser no máximo 999.999.999.999,9999."
+    },
+    "payFrom": {
+      "hint": {
+        "payment": {
+          "any": "Escolha um método de pagamento para ver só as contas adequadas.",
+          "cash": "O dinheiro é pago de um caixa (código começando com 1101).",
+          "bank": "Este método é pago de uma conta bancária (código começando com 1102).",
+          "bankOrCollection": "Pago de uma conta bancária (1102) ou de uma conta de recebimentos (1103)."
+        },
+        "receipt": {
+          "any": "Escolha um método de pagamento para ver só as contas adequadas.",
+          "cash": "O dinheiro é recebido em um caixa (código começando com 1101).",
+          "bank": "Recebido em uma conta bancária (código começando com 1102).",
+          "bankOrCollection": "Recebido em uma conta bancária (1102) ou em uma conta de recebimentos (1103)."
+        }
+      },
+      "noneForMethod": "Nenhuma conta do livro desta filial serve para «{{method}}»",
+      "noneForMethodHint": {
+        "any": "Escolha outro método de pagamento.",
+        "cash": "Dinheiro precisa de uma conta de caixa (código começando com 1101). Adicione uma no plano de contas ou escolha outro método.",
+        "bank": "Este método precisa de uma conta bancária (código começando com 1102). Adicione uma no plano de contas ou escolha «Dinheiro».",
+        "bankOrCollection": "Este método precisa de uma conta bancária (1102) ou de uma conta de recebimentos (1103). Adicione uma no plano de contas ou escolha «Dinheiro»."
+      },
+      "problems": {
+        "noBook": {
+          "title": "Os livros desta filial ainda não estão configurados",
+          "description": "Os pagamentos precisam do livro contábil da filial. Peça ao contador para configurá-lo em Contabilidade › Livros; depois os caixas e bancos aparecem aqui."
+        },
+        "noAccess": {
+          "title": "Você não pode ver as contas desta filial",
+          "description": "Escolher a conta de pagamento exige permissão para ver o plano de contas. Peça ao seu gestor ou ao contador."
+        },
+        "error": {
+          "title": "Não foi possível carregar as contas",
+          "description": "Verifique a conexão e tente novamente."
+        },
+        "noCash": {
+          "title": "O livro desta filial não tem conta de caixa nem de banco",
+          "description": "Adicione um caixa em 1101 ou uma conta bancária em 1102 no plano de contas e volte aqui."
+        }
+      },
+      "retry": "Tentar novamente"
     }
   },
   "parties": {
@@ -2440,6 +2497,244 @@
       "releaseTitle": "Liberar este bloqueio?",
       "releaseDescription": "A declaração aprovada não muda.",
       "released": "Bloqueio liberado."
+    }
+  },
+  "integrity": {
+    "title": "Verificação de integridade contábil",
+    "description": "Verifica se os livros batem com o estoque, os fornecedores e o balancete. Somente leitura: nada é alterado. Diferenças abaixo de 0,01 são ignoradas.",
+    "recheck": "Verificar de novo",
+    "checking": "Verificando…",
+    "checkedAt": "Última verificação: {{time}}",
+    "empty": "Nenhuma verificação para mostrar",
+    "overall": {
+      "okTitle": "Tudo confere",
+      "okDescription": "Todas as verificações passaram.",
+      "problemTitle": "Algumas verificações precisam de atenção",
+      "problemDescription": "Verificações que precisam de atenção: {{count}}. Veja os cartões abaixo."
+    },
+    "states": {
+      "ok": "OK",
+      "problem": "Problema",
+      "failed": "Verificação falhou",
+      "disabled": "Não ativado"
+    },
+    "count": "Encontrados: {{count}}",
+    "firstOnly": "Mostrando apenas os primeiros {{shown}} de {{count}}.",
+    "failed": "Esta verificação não pôde ser executada. As outras verificações não são afetadas.",
+    "note": "Observação:",
+    "openInvoice": "Abrir fatura",
+    "openMovements": "Ver movimentos",
+    "checks": {
+      "unbalanced_entries": {
+        "title": "Lançamentos desbalanceados",
+        "hint": "Lançamentos cujo total de débito não é igual ao total de crédito."
+      },
+      "unposted_values": {
+        "title": "Valores sem lançamento",
+        "hint": "Movimentos de estoque ou faturas de venda com valor, mas sem lançamento. Movimentos anteriores à ativação da contabilidade podem aparecer aqui; isso é esperado para dados antigos."
+      },
+      "stock_value_vs_ledger": {
+        "title": "Valor do estoque vs conta de estoque",
+        "hint": "O valor do estoque disponível deve ser igual ao saldo da conta de estoque no razão. Faturas de venda a prazo lançadas antes da correção do estoque podem aparecer aqui como diferença até que se decida uma correção."
+      },
+      "party_balances": {
+        "title": "Saldos de fornecedores",
+        "hint": "O saldo de cada fornecedor pelos documentos deve ser igual ao saldo no razão. Por enquanto, apenas fornecedores."
+      },
+      "grni": {
+        "title": "Recebido, não faturado",
+        "hint": "Mercadoria recebida ainda não faturada. Esta verificação ainda não está ativada."
+      },
+      "goods_in_transit": {
+        "title": "Mercadoria em trânsito",
+        "hint": "A conta de mercadoria em trânsito deve ser igual ao valor das transferências ainda a caminho."
+      },
+      "trial_balance": {
+        "title": "Balancete",
+        "hint": "O total de débito deve ser igual ao total de crédito."
+      }
+    },
+    "columns": {
+      "entry": "Lançamento",
+      "date": "Data",
+      "totalDebit": "Total de débito",
+      "totalCredit": "Total de crédito",
+      "linesDebit": "Débito das linhas",
+      "linesCredit": "Crédito das linhas",
+      "kind": "Tipo",
+      "movementType": "Tipo de movimento",
+      "value": "Valor",
+      "open": "Abrir",
+      "supplier": "Fornecedor",
+      "documentsBalance": "Saldo pelos documentos",
+      "ledgerBalance": "Saldo no razão",
+      "difference": "Diferença",
+      "stockValue": "Valor do estoque",
+      "transitValue": "Transferências em trânsito",
+      "accounts": "Contas comparadas"
+    },
+    "kinds": {
+      "stock_movement": "Movimento de estoque",
+      "sales_invoice": "Fatura de venda",
+      "other": "Outro"
+    },
+    "movementTypes": {
+      "receive": "Entrada",
+      "issue": "Saída",
+      "waste": "Perda",
+      "adjustment": "Ajuste",
+      "transfer": "Transferência",
+      "count": "Inventário",
+      "production": "Produção",
+      "supplier_return": "Devolução ao fornecedor",
+      "other": "Outro"
+    }
+  },
+  "incomeTax": {
+    "title": "Imposto de renda",
+    "description": "Calcule o imposto de renda do ano a partir dos livros: o lucro, as adições e exclusões e um prejuízo a compensar. A aprovação lança o lançamento do imposto.",
+    "internalTitle": "Declaração interna — não é enviada a lugar nenhum",
+    "internalDescription": "É só um cálculo interno para os livros. Entregue você mesmo a declaração oficial no portal fiscal.",
+    "noBook": "Nenhum livro contábil está aberto ainda",
+    "noBookHint": "Configure primeiro o livro da matriz em Contabilidade › Livros.",
+    "tabs": {
+      "period": "Declaração",
+      "returns": "Declarações salvas",
+      "rates": "Alíquotas"
+    },
+    "status": {
+      "draft": "Rascunho",
+      "approved": "Aprovada",
+      "voided": "Anulada"
+    },
+    "periodLine": "{{from}} – {{to}}",
+    "entryLink": "Lançamento {{number}}",
+    "voidedBecause": "Anulada: {{reason}}",
+    "newPeriod": "Nova declaração",
+    "rateMissing": "A alíquota do imposto de renda não está definida",
+    "rateMissingHint": "Defina primeiro a alíquota em «Alíquotas»; o sistema não tem alíquota legal padrão.",
+    "setRates": "Definir as alíquotas",
+    "form": {
+      "title": "Período e ajustes",
+      "from": "De",
+      "to": "Até",
+      "toHint": "O lançamento recebe esta data.",
+      "loss": "Prejuízo a compensar",
+      "lossHint": "Prejuízo de anos anteriores ainda não usado (digitado à mão). Usado até o lucro deste ano.",
+      "advance": "Antecipações",
+      "advanceHint": "Imposto já pago por antecipação no ano; descontado do devido.",
+      "notes": "Observações"
+    },
+    "adjustments": {
+      "title": "Ajustes fiscais",
+      "hint": "Adicione despesas não aceitas pelo fisco e exclua receitas isentas.",
+      "add": "Adicionar ajuste",
+      "none": "Sem ajustes: o lucro tributável é o lucro contábil.",
+      "kind": "Tipo de ajuste",
+      "kinds": {
+        "add_back": "Adição (+)",
+        "deduction": "Exclusão (−)"
+      },
+      "remove": "Remover o ajuste {{number}}",
+      "label": "Descrição",
+      "amount": "Valor",
+      "examples": {
+        "add_back": "ex.: Multas não dedutíveis",
+        "deduction": "ex.: Receita isenta"
+      }
+    },
+    "fixToSee": "Complete o período e os ajustes para ver os valores.",
+    "calculating": "Atualizando…",
+    "figures": {
+      "title": "Como o imposto é calculado",
+      "accountingProfit": "Lucro contábil (demonstração do resultado)",
+      "addBacks": "Adições",
+      "deductions": "Exclusões",
+      "profitBeforeLosses": "Lucro antes dos prejuízos",
+      "lossUsed": "Prejuízo compensado",
+      "taxableProfit": "Lucro tributável",
+      "incomeTax": "Imposto de renda",
+      "nationalContribution": "Contribuição nacional",
+      "advancePayments": "Antecipações",
+      "netDue": "Líquido devido",
+      "lossToCarry": "Prejuízo restante a compensar"
+    },
+    "ratePercent": "{{rate}}%",
+    "netKinds": {
+      "due": "A pagar ao fisco.",
+      "credit": "Saldo credor: as antecipações superam o imposto.",
+      "nothing": "Nada é devido."
+    },
+    "entry": {
+      "title": "Lançamento na aprovação",
+      "postedTitle": "Lançamento contabilizado",
+      "dated": "Com data de {{date}} (fim do período).",
+      "account": "Conta",
+      "debit": "Débito",
+      "credit": "Crédito",
+      "noneZero": "Sem lançamento: o imposto é zero.",
+      "none": "O lançamento aparece aqui quando os valores forem calculados."
+    },
+    "pay": {
+      "title": "Pagar o imposto",
+      "description": "Pague com um comprovante de pagamento: escolha «Uma conta» e depois a conta de imposto de renda a pagar (2102002).",
+      "action": "Ir para os comprovantes"
+    },
+    "unsaved": "Alterações não salvas",
+    "void": "Anular",
+    "saveDraft": "Salvar rascunho",
+    "approve": "Aprovar e lançar",
+    "saveBeforeApprove": "Salve primeiro o rascunho e depois aprove-o.",
+    "previewHint": "Nada é salvo até você salvar o rascunho.",
+    "saved": "Rascunho salvo.",
+    "confirm": {
+      "approve": {
+        "title": "Aprovar esta declaração?",
+        "description": "Os valores são recalculados e o lançamento do imposto é feito com data de {{date}}. Imposto zero não gera lançamento.",
+        "action": "Aprovar",
+        "done": "Declaração aprovada."
+      },
+      "void": {
+        "title": "Anular esta declaração?",
+        "descriptionApproved": "O lançamento dela é estornado e o período pode ser preparado de novo.",
+        "descriptionDraft": "O rascunho deixa de contar e o período pode ser preparado de novo.",
+        "action": "Anular",
+        "done": "Declaração anulada."
+      }
+    },
+    "voidReason": "Motivo",
+    "voidReasonHint": "Pelo menos 3 caracteres.",
+    "mappingMissing": "As contas do imposto de renda não estão vinculadas neste livro",
+    "mappingMissingHint": "Vincule «Despesa de imposto de renda» e «Imposto de renda a pagar» em Vinculação de contas e volte aqui.",
+    "returns": {
+      "empty": "Nenhuma declaração salva ainda",
+      "emptyHint": "Prepare um período e salve-o como rascunho.",
+      "period": "Período",
+      "status": "Situação",
+      "entry": "Lançamento",
+      "openEntry": "Abrir"
+    },
+    "rates": {
+      "title": "Alíquotas",
+      "description": "As alíquotas deste livro, em porcentagem. São definidas à mão; confira-as com seu consultor tributário.",
+      "noDefault": "Não há alíquota legal padrão: digite a alíquota deste livro.",
+      "incomeTax": "Alíquota do imposto de renda (%)",
+      "percentHint": "Entre 0 e 100, ex.: 20.",
+      "national": "Contribuição nacional (%)",
+      "nationalHint": "Opcional. Deixe em branco se não se aplicar.",
+      "save": "Salvar alíquotas",
+      "saved": "Alíquotas salvas.",
+      "readOnly": "Só quem pode preparar períodos pode alterar as alíquotas."
+    },
+    "errors": {
+      "date": "Digite uma data válida.",
+      "period": "«De» deve ser anterior a «Até».",
+      "amount": "Digite um valor de 0 ou mais, com até 4 casas decimais.",
+      "tooLong": "O texto é longo demais.",
+      "labelRequired": "Descreva o ajuste.",
+      "adjustmentAmount": "Digite um valor maior que 0.",
+      "rateRequired": "Digite a alíquota.",
+      "rate": "Digite uma porcentagem entre 0 e 100."
     }
   }
 }

@@ -12,7 +12,8 @@
   "view": "Vista",
   "views": {
     "live": "Ao vivo",
-    "archive": "Arquivo"
+    "archive": "Arquivo",
+    "recipes": "Receitas"
   },
   "filter": "Mostrar",
   "filters": {
@@ -382,6 +383,49 @@
       "storedHere": "Guardado apenas neste dispositivo.",
       "testTitle": "Página de teste",
       "testPaper": "Papel: {{paper}}"
+    }
+  },
+  "recipe": {
+    "open": "Receita de {{name}}",
+    "forDishes_one": "Quantidades para {{count}} prato",
+    "forDishes_other": "Quantidades para {{count}} pratos",
+    "forBatches_one": "Quantidades para {{count}} lote",
+    "forBatches_other": "Quantidades para {{count}} lotes",
+    "photo": "Foto do prato",
+    "prep_one": "Preparação {{count}} min",
+    "prep_other": "Preparação {{count}} min",
+    "cook_one": "Confeção {{count}} min",
+    "cook_other": "Confeção {{count}} min",
+    "version": "Versão {{no}}",
+    "portion": "Porção:",
+    "portionRange": "de {{min}} a {{max}}",
+    "vessel": "Servir em:",
+    "howManyDishes": "Quantos pratos?",
+    "howManyBatches": "Quantos lotes?",
+    "less": "Menos",
+    "more": "Mais",
+    "ingredients": "Ingredientes",
+    "optional": "opcional",
+    "steps": "Modo de preparação",
+    "noSteps": "Ainda sem passos de preparação",
+    "noStepsHint": "O chef adiciona-os na página da receita, em «Ficha de empratamento». Até lá, siga as instruções de empratamento abaixo.",
+    "plating": "Empratamento",
+    "search": "Pesquisar receitas",
+    "kind": "Tipo de receita",
+    "kinds": {
+      "all": "Todas",
+      "menu": "Pratos",
+      "prep": "Preparações"
+    },
+    "bookEmpty": "Sem receitas aprovadas para esta filial",
+    "bookEmptyHint": "Uma receita aparece aqui depois de aprovada em «Aprovações de receitas».",
+    "problem": {
+      "denied": "Não pode ver receitas",
+      "deniedHint": "Peça ao proprietário para dar à função cozinha permissão para ver receitas.",
+      "notApproved": "Este prato não tem receita aprovada",
+      "notApprovedHint": "Quando a receita for aprovada, aparece aqui com ingredientes e passos.",
+      "failed": "Não foi possível carregar a receita",
+      "failedHint": "Verifique a ligação e tente de novo."
     }
   }
 }

@@ -8,13 +8,20 @@
  * parent = the restaurant's own warehouse
  *   (no branch, e.g. a central store)
  * child  = a branch's warehouse
+ * store  = the branch's shelves inside the
+ *   restaurant (2026-11-15): made by the
+ *   server with the branch (one "Main shelf"),
+ *   never created by hand, not counted in the
+ *   warehouse limit.
+ *
+ * WAREHOUSE_TYPES = what people can create.
  */
 export const WAREHOUSE_TYPES = [
   "parent",
   "child",
 ] as const;
 
-export type WarehouseType = (typeof WAREHOUSE_TYPES)[number];
+export type WarehouseType = (typeof WAREHOUSE_TYPES)[number] | "store";
 
 export const WAREHOUSE_STATUSES = [
   "active",
@@ -70,6 +77,7 @@ export interface WarehouseDto {
    */
   storage_kind?: AnyStorageKind | null;
   is_system?: boolean;
+  is_store?: boolean;
 
   /*
    * Archive contract (2026-10-21): set when
@@ -113,6 +121,12 @@ export interface Warehouse {
    * (SYSTEM_WAREHOUSE_LOCKED).
    */
   isSystem: boolean;
+
+  /*
+   * The branch's store (shelves inside the
+   * restaurant).
+   */
+  isStore: boolean;
 
   /*
    * Archived (hidden from the default list;

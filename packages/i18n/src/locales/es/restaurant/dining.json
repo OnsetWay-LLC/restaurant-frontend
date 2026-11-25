@@ -108,7 +108,11 @@
     "target": "¿Qué abre?",
     "targetHint": "Para la mayoría de los locales lo mejor es el pedido; elige solo el menú si no quieres recibir pedidos.",
     "targetOrder": "Pedidos en línea",
-    "targetMenu": "Solo menú (lectura)"
+    "targetMenu": "Solo menú (lectura)",
+    "boardTitle": "Pantalla de pedidos listos",
+    "boardHint": "Una TV en el local con los números de pedidos del quiosco y para llevar: en preparación a un lado y listos para recoger al otro, con aviso sonoro.",
+    "boardStep1": "Abre este enlace en el navegador de la TV, a pantalla completa.",
+    "boardStep2": "Toca la pantalla una vez para activar el sonido."
   },
   "settings": {
     "pageTitle": "Ajustes de pedidos por QR",
@@ -133,7 +137,25 @@
     "chooseUser": "Elige un empleado",
     "escalation": "Poner en rojo tras (minutos)",
     "escalationHint": "Una llamada que nadie atiende en este tiempo se pone en rojo y avisa al gerente.",
-    "saved": "Ajustes de QR guardados"
+    "saved": "Ajustes de QR guardados",
+    "tableMode": "¿Qué permite el QR de la mesa?",
+    "tableModes": {
+      "menu_and_call": "Solo llamar al camarero y ver el menú",
+      "menu_and_callHint": "Los clientes pueden llamar al camarero, pedir servicio o la cuenta y ver el menú, pero no pueden pedir platos por sí mismos.",
+      "order": "Llamar al camarero y pedir del menú",
+      "orderHint": "Todo lo anterior y, además, los clientes pueden elegir platos y enviar su pedido desde el móvil."
+    },
+    "orderStart": "¿Cuándo pueden pedir los clientes?",
+    "orderStarts": {
+      "anytime": "Enseguida, sin esperar al camarero",
+      "anytimeHint": "Los clientes pueden pedir incluso en una mesa vacía; el pedido llega al camarero, que abre la mesa y lo acepta.",
+      "after_waiter_opens": "Después de que el camarero abra la mesa",
+      "after_waiter_opensHint": "Los clientes ven el menú y pueden pedir cuando el camarero abre un pedido en la mesa."
+    },
+    "modeNotConnected": "Aún no conectado",
+    "modePendingTitle": "Las opciones del QR de mesa aún no están conectadas",
+    "modePendingHint": "El servidor debe añadir estos dos campos. El resto de los ajustes del QR de mesas se guardó.",
+    "savedWithoutMode": "Ajustes guardados, excepto las opciones del QR de mesa (aún no conectadas)."
   },
   "waiters": {
     "title": "Quién atiende cada sección",
@@ -280,7 +302,8 @@
     "refundResolveHint": "Úsalo cuando ya hayas reembolsado tú mismo al cliente (desde el servicio del lector de tarjetas).",
     "note": "¿Qué hiciste?",
     "refundResolve": "Marcar como resuelto",
-    "refundResolved": "Reembolso marcado como resuelto"
+    "refundResolved": "Reembolso marcado como resuelto",
+    "cardSimulator": "Simulador de datáfono (desarrollo)"
   },
   "service": {
     "title": "Servicio de mesa",
@@ -376,7 +399,7 @@
     "enabled": "Aceptar reservas en línea",
     "enabledHint": "Desactivado: el enlace de reserva dice que las reservas están cerradas.",
     "open": "Primera reserva a las",
-    "close": "Última reserva a las",
+    "close": "Hora de cierre",
     "slot": "Horas cada (minutos)",
     "slotHint": "Por ejemplo 30 para 19:00, 19:30, 20:00…",
     "duration": "Una reserva dura (minutos)",
@@ -426,7 +449,10 @@
       "advance": "Escribe días enteros de 0 a 365.",
       "notice": "Escribe minutos enteros de 0 a 10080.",
       "capacity": "Escribe un número entero de 1 a 100."
-    }
+    },
+    "closeHint": "Última hora que verán los clientes: {{time}}, para que la reserva termine antes del cierre.",
+    "closeHintNone": "La duración de la reserva supera el horario de reservas, así que no se mostrará ninguna hora.",
+    "codeLabel": "Código de reserva {{code}}"
   },
   "online": {
     "title": "Pedidos en línea",
@@ -531,7 +557,7 @@
     "posTitle": "En el POS",
     "posHint": "Dónde llegan los pedidos en línea.",
     "terminal": "Dispositivo POS",
-    "terminalHint": "Necesita un turno abierto para recibir pedidos.",
+    "terminalHint": "El TPV al que llegan y en el que suenan los pedidos en línea. Quien lo acepta lo tiene a su nombre y lo envía a cocina.",
     "user": "Los pedidos entran como",
     "userHint": "Un empleado autorizado a hacer pedidos en esta sucursal.",
     "notSet": "Sin definir",
@@ -540,7 +566,9 @@
       "prep": "Escribe minutos enteros de 0 a 1440.",
       "days": "Escribe días enteros de 0 a 60.",
       "amount": "Escribe un importe mayor que 0, con hasta 3 decimales."
-    }
+    },
+    "unsaved": "Tienes cambios sin guardar. No se aplicarán a los pedidos en línea hasta que guardes.",
+    "allSaved": "Todos los cambios guardados."
   },
   "branding": {
     "hint": "El aspecto (plantilla, logotipo, colores, fuentes) viene de la identidad del menú.",

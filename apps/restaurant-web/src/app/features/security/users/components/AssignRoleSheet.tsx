@@ -71,9 +71,9 @@ import {
   accountingScopeProblem,
   actorCanManageRole,
   BRANCH_ACCOUNTANT_ROLE_CODE,
+  CFO_ALREADY_ASSIGNED,
   CFO_ROLE_CODE,
-  cfoBlocksRole,
-  cfoConflict,
+  currentCfoUserId,
   fixedScopeOf,
   isCfoActor,
   type AssignRoleValues,
@@ -82,8 +82,12 @@ import {
 import {
   useAssignRole,
   useRoleCatalog,
-  useUserRoles,
+  useUser,
 } from "../users.queries";
+
+import {
+  toApiError,
+} from "@onsetway/api-client";
 
 import type {
   UserDetail,
@@ -118,8 +122,9 @@ import {
  * Privilege escalation is refused by the
  * Backend; the alert lists what is missing.
  *
- * X2: the CFO holds no other role
- * (CFO_MUST_BE_ONLY_ROLE); a signed-in CFO
+ * X2 (2026-11-15): the CFO may hold other
+ * roles; one user holds CFO at a time (409
+ * CFO_ALREADY_ASSIGNED names them); a signed-in CFO
  * (not the owner) only sees ACCOUNTANT and
  * HQ_ACCOUNTANT (CFO_ASSIGNS_ACCOUNTANTS_ONLY);
  * a branch accountant gets exactly one branch
@@ -224,13 +229,8 @@ export function AssignRoleSheet({
           "roleId",
         ACCOUNTING_ROLE_SCOPE_INVALID:
           "branchIds",
-        // X2 §2–§4
-        CFO_MUST_BE_ONLY_ROLE:
-          "roleId",
+        // X2 §3–§4
         CFO_ASSIGNS_ACCOUNTANTS_ONLY:
-          "roleId",
-        // older servers (before X2)
-        CFO_ROLE_EXCLUSIVE:
           "roleId",
       },
     });
@@ -270,30 +270,30 @@ export function AssignRoleSheet({
     );
 
   /*
-   * The CFO holds no other role (and vice
-   * versa): roles that would break that can't
-   * be picked, and the reason is shown.
+   * 409 CFO_ALREADY_ASSIGNED: who holds CFO
+   * now (their name and a link to take it
+   * back first).
    */
-  const userRolesQuery =
-    useUserRoles(
-      user.id,
-      false,
-      open,
+  const [
+    cfoTaken,
+    setCfoTaken,
+  ] =
+    useState<{ roleId: string; userId: string } | null>(null);
+
+  /*
+   * Only while the same role is picked.
+   */
+  const cfoHolderId =
+    cfoTaken && cfoTaken.roleId === selectedRoleId
+      ? cfoTaken.userId
+      : null;
+
+  const cfoHolder =
+    useUser(
+      cfoHolderId ?? "",
+      Boolean(cfoHolderId),
     );
 
-  const activeCodes =
-    (userRolesQuery.data ?? [])
-      .filter((row) => row.isActive)
-      .map((row) => row.role.code);
-
-  const holdsCfo =
-    activeCodes.includes(CFO_ROLE_CODE);
-
-  const conflict =
-    cfoConflict(
-      selectedRole?.code,
-      activeCodes,
-    );
 
   /*
    * System roles have a usual scope (OWNER →
@@ -399,12 +399,6 @@ export function AssignRoleSheet({
   const onSubmit =
     submit(
       async (values) => {
-        if (conflict) {
-          form.setError("roleId", { message: t(`assign.cfo.${conflict}`) });
-
-          return;
-        }
-
         const scopeProblem =
           accountingScopeProblem(
             selectedRole?.code,
@@ -425,11 +419,24 @@ export function AssignRoleSheet({
           return;
         }
 
-        await assignRole.mutateAsync(
-          buildAssignRoleRequest(
-            values,
-          ),
-        );
+        try {
+          await assignRole.mutateAsync(
+            buildAssignRoleRequest(
+              values,
+            ),
+          );
+        } catch (failure) {
+          const apiError = toApiError(failure);
+
+          if (apiError.code === CFO_ALREADY_ASSIGNED) {
+            setCfoTaken({ roleId: values.roleId, userId: currentCfoUserId(apiError.data) ?? currentCfoUserId(apiError) ?? "" });
+            form.setError("roleId", { type: "server", message: t("assign.cfoTaken.short") });
+
+            return;
+          }
+
+          throw failure;
+        }
 
         const role =
           rolesQuery.data?.find(
@@ -459,6 +466,7 @@ export function AssignRoleSheet({
   ) {
     if (!next) {
       setSearch("");
+      setCfoTaken(null);
     }
 
     onOpenChange(next);
@@ -521,12 +529,24 @@ export function AssignRoleSheet({
                 description={t("assign.cfoActor.description")}
               />
             )}
-            {(holdsCfo || conflict) && (
+            {cfoHolderId !== null && selectedRole?.code === CFO_ROLE_CODE && (
               <InfoBanner
                 tone="warning"
                 icon={<ShieldAlert />}
-                title={t("assign.cfo.title")}
-                description={t(holdsCfo ? "assign.cfo.cfoHasOnlyCfo" : "assign.cfo.cfoNeedsNoOtherRoles")}
+                title={t("assign.cfoTaken.title")}
+                description={t("assign.cfoTaken.description", {
+                  name: cfoHolder.data?.fullName ?? t("assign.cfoTaken.someone"),
+                })}
+                action={
+                  cfoHolderId ? (
+                    <Link
+                      to={`/security/users/${cfoHolderId}?tab=roles`}
+                      className="type-caption font-semibold text-brand-primary hover:underline"
+                    >
+                      {t("assign.cfoTaken.open")}
+                    </Link>
+                  ) : undefined
+                }
               />
             )}
             <SearchBar
@@ -568,8 +588,7 @@ export function AssignRoleSheet({
                         value:
                           role.id,
                         disabled:
-                          !role.isActive ||
-                          cfoBlocksRole(role.code, activeCodes),
+                          !role.isActive,
                         title:
                           roleLabel(role),
                         description: [

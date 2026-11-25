@@ -180,6 +180,18 @@
       "reason": "Grund der Änderung",
       "reasonPlaceholder": "z. B. Franchisevertrag unterzeichnet",
       "confirm": "Eigentumsart ändern"
+    },
+    "archived": {
+      "unavailableTitle": "Archivierte Filialen können noch nicht angezeigt werden",
+      "unavailableHint": "Der Server kann archivierte Filialen noch nicht auflisten – das wurde beim Backend angefragt. Löschen und Archivieren funktionieren wie gewohnt."
+    },
+    "restore": {
+      "button": "Wiederherstellen",
+      "title": "„{{name}}“ wiederherstellen?",
+      "description": "Sie erscheint wieder in der Filialliste und in der Filialauswahl, inaktiv. Aktivieren Sie sie, wenn sie bereit ist.",
+      "confirm": "Filiale wiederherstellen",
+      "cancel": "Abbrechen",
+      "success": "„{{name}}“ wurde wiederhergestellt."
     }
   },
   "governance": {
@@ -315,7 +327,7 @@
       "search": "Richtlinien suchen",
       "policy": "Richtlinie",
       "key": "Richtlinienschlüssel",
-      "keyHint": "Ein fester, vom System verwendeter Name, z. B. max_discount_percent. Er kann später nicht geändert werden.",
+      "keyHint": "Ein fester, vom System verwendeter Name, z. B. petty_cash_limit. Er kann später nicht geändert werden. Die Richtlinie wirkt nur, wenn ein Modul diesen Schlüssel liest.",
       "type": "Werttyp",
       "types": {
         "number": "Zahl",
@@ -348,7 +360,8 @@
         "policy": "Richtlinie der Zentrale",
         "inherited": "Von einer übergeordneten Filiale geerbt",
         "override": "Filialausnahme"
-      }
+      },
+      "historyPickBranch": "Wählen Sie eine Filiale, um den Verlauf dieser Richtlinie dort zu sehen."
     },
     "overrides": {
       "add": "Ausnahme beantragen",
@@ -416,7 +429,8 @@
       "deleted": "Kostenstelle gelöscht.",
       "inUse": "Diese Stelle wird in Buchungen verwendet und kann nicht gelöscht werden.",
       "empty": "Noch keine Kostenstellen",
-      "emptyHint": "Fügen Sie Stellen hinzu, um Kosten nach Bereich oder Tätigkeit zu verfolgen."
+      "emptyHint": "Fügen Sie Stellen hinzu, um Kosten nach Bereich oder Tätigkeit zu verfolgen.",
+      "reportButton": "Kostenstellenbericht"
     },
     "dimensions": {
       "title": "Dimensionen",
@@ -731,6 +745,160 @@
       "noDimensions": "Noch keine Dimensionen. Fügen Sie sie auf der Seite Dimensionen hinzu.",
       "noValues": "Diese Dimension hat noch keine Werte.",
       "saved": "Dimensions-Tags gespeichert."
+    },
+    "dimensionReport": {
+      "title": "Dimensionsbericht",
+      "description": "Jeder Dimensionswert mit den Filialen und Kostenstellen, die ihn tragen, sowie deren Erlöse, Aufwände und Ergebnis im Zeitraum.",
+      "dimension": "Dimension",
+      "allDimensions": "Alle Dimensionen",
+      "from": "Von",
+      "to": "Bis",
+      "download": "CSV herunterladen",
+      "value": "Wert",
+      "branches": "Filialen",
+      "centers": "Kostenstellen",
+      "revenue": "Erlöse",
+      "expense": "Aufwand",
+      "net": "Ergebnis",
+      "untagged": "Ohne Zuordnung",
+      "total": "Summe",
+      "noValues": "Diese Dimension hat noch keine Werte. Fügen Sie Werte auf der Seite „Dimensionen“ hinzu.",
+      "noDimensions": "Noch keine Dimensionen. Legen Sie eine auf der Seite „Dimensionen“ an.",
+      "multiTitle": "Mehr als ein Wert zugeordnet",
+      "multiHint": "{{names}} tragen zwei verschiedene Werte dieser Dimension und erscheinen daher unter beiden. Die Summe zählt sie einmal.",
+      "unused": "Keine Filiale oder Kostenstelle trägt: {{names}}.",
+      "badRange": "Prüfen Sie die Daten: „Von“ muss vor „Bis“ liegen.",
+      "noFiguresTitle": "Beträge ausgeblendet",
+      "noFiguresHint": "Sie sehen, wer welchen Wert trägt. Beträge erfordern die Berechtigung für den Kostenstellenbericht.",
+      "figuresFailed": "Die Beträge einiger Filialen konnten nicht gelesen werden; ihre Zeilen zeigen null.",
+      "howTitle": "So werden die Beträge berechnet",
+      "howHint": "Aus dem Kostenstellenbericht des Zeitraums: Eine zugeordnete Filiale bringt ihr gesamtes Ergebnis ein, eine zugeordnete Kostenstelle ihr eigenes. Ein Wert umfasst die Werte darunter, nichts wird doppelt gezählt. Buchungen ohne Kostenstelle zählen weiter im Ergebnis ihrer Filiale.",
+      "open": "Bericht für „{{name}}“",
+      "taggedCount_one": "{{count}} zugeordnet",
+      "taggedCount_other": "{{count}} zugeordnet"
+    }
+  },
+  "franchise": {
+    "title": "Franchisegebühren",
+    "description": "Jede Franchise-Filiale zahlt der Muttergesellschaft einen Prozentsatz ihres Nettoumsatzes vor Steuern. Monatlich berechnen, Buchung erstellen und den Satzverlauf je Filiale führen.",
+    "tabs": {
+      "runs": "Monatsgebühren",
+      "settings": "Einstellungen"
+    },
+    "branch": "Filiale",
+    "chooseBranch": "Franchise-Filiale wählen",
+    "month": "Monat",
+    "status": "Status",
+    "allBranches": "Alle Franchise-Filialen",
+    "allStatuses": "Alle Status",
+    "statuses": {
+      "draft": "Entwurf",
+      "posted": "Gebucht",
+      "reversed": "Storniert"
+    },
+    "noFranchiseTitle": "Keine Franchise-Filialen",
+    "noFranchiseHint": "Gebühren gelten nur für Filialen mit der Eigentumsart Franchise. Legen Sie die Art unter Filialen fest.",
+    "accountsMissingTitle": "Gebührenkonten fehlen",
+    "accountsMissingHint": "Wählen Sie vor dem Buchen in den Einstellungen das Erlöskonto und das Forderungskonto des Franchisenehmers.",
+    "noRuns": "Noch keine Gebühren berechnet",
+    "noRunsHint": "Klicken Sie auf „Berechnen“, um die Gebühr einer Filiale für einen Monat zu ermitteln.",
+    "columns": {
+      "run": "Lauf",
+      "posNet": "Kasse netto",
+      "salesNet": "Rechnungsverkauf netto",
+      "netSales": "Nettoumsatz",
+      "rate": "Satz",
+      "fee": "Gebühr",
+      "actions": "Aktionen"
+    },
+    "entry": "Buchung",
+    "reversalEntry": "Stornobuchung",
+    "cancel": "Abbrechen",
+    "calculate": {
+      "button": "Berechnen",
+      "title": "Gebühr berechnen",
+      "hint": "Ermittelt den Nettoumsatz des Monats und die Gebühr zum am Monatsletzten gültigen Satz. Ein Entwurf wird beim Neuberechnen aktualisiert.",
+      "submit": "Berechnen",
+      "done": "Gebühr berechnet: {{fee}} {{currency}} (Entwurf).",
+      "monthHint": "Standardmäßig der Vormonat. Der laufende Monat ist möglich, ein künftiger nicht.",
+      "formulaTitle": "So wird gerechnet",
+      "formula": "Nettoumsatz = Kasse (Summe − Rabatte − Retouren) + gebuchte Ausgangsrechnungen − gebuchte Gutschriften. Ohne Steuer, Servicegebühr und Trinkgeld. Gebühr = Nettoumsatz × Satz."
+    },
+    "post": {
+      "button": "Buchen",
+      "title": "Gebühr {{no}} buchen?",
+      "hint": "Am Monatsletzten wird im Buch der Muttergesellschaft gebucht: {{fee}} {{currency}} Soll Forderung Franchisenehmer, Haben Franchiseerlöse. Die Periode muss offen sein.",
+      "done": "Die Gebühr wurde gebucht."
+    },
+    "delete": {
+      "button": "Löschen",
+      "title": "Entwurf {{no}} löschen?",
+      "hint": "Der Entwurf wird entfernt; Sie können den Monat neu berechnen.",
+      "done": "Der Entwurf wurde gelöscht."
+    },
+    "reverse": {
+      "button": "Stornieren",
+      "title": "Gebühr {{no}} stornieren",
+      "hint": "Heute wird eine Gegenbuchung erstellt. Die ursprüngliche Buchung bleibt.",
+      "submit": "Stornieren",
+      "done": "Die Gebühr wurde storniert.",
+      "reason": "Grund",
+      "reasonRequired": "Geben Sie den Stornogrund an."
+    },
+    "settings": {
+      "accountsTitle": "Konten",
+      "accountsHint": "Beide Konten liegen im Buch der Muttergesellschaft (Hauptsitz) und müssen aktiv und bebuchbar sein.",
+      "revenueAccount": "Franchiseerlöse",
+      "revenueHint": "Ein Erlöskonto: Die Gebühr wird hier im Haben gebucht.",
+      "receivableAccount": "Forderung Franchisenehmer",
+      "receivableHint": "Ein Aktivkonto: was der Franchisenehmer schuldet.",
+      "noAccount": "Nicht festgelegt",
+      "save": "Speichern",
+      "saved": "Konten gespeichert."
+    },
+    "rates": {
+      "title": "Satz je Franchise-Filiale",
+      "add": "Neuer Satz",
+      "addTitle": "Neuer Satz — {{name}}",
+      "addHint": "Alte Sätze bleiben erhalten. Ein neuer Satz gilt ab seinem Datum; verwendet wird der am Monatsletzten gültige.",
+      "added": "Satz hinzugefügt.",
+      "percent": "Satz %",
+      "percentHint": "Von 0 bis 100, bis zu 4 Nachkommastellen.",
+      "from": "Gültig ab",
+      "fromHint": "Nicht vor dem Ersten dieses Monats.",
+      "reason": "Grund",
+      "current": "Aktueller Satz:",
+      "none": "nicht festgelegt",
+      "empty": "Noch kein Satz",
+      "emptyHint": "Ohne Satz kann der Monat nicht berechnet werden."
+    },
+    "errors": {
+      "month": "Wählen Sie einen Monat.",
+      "futureMonth": "Ein künftiger Monat kann nicht berechnet werden.",
+      "rateRequired": "Geben Sie den Satz ein.",
+      "rateFormat": "Verwenden Sie eine Zahl mit bis zu 4 Nachkommastellen.",
+      "rateRange": "Der Satz muss zwischen 0 und 100 liegen.",
+      "dateRequired": "Wählen Sie das Datum.",
+      "backdated": "Das Datum darf nicht vor dem Ersten dieses Monats liegen.",
+      "dateExists": "Für diese Filiale gibt es bereits einen Satz ab diesem Datum.",
+      "branchRequired": "Wählen Sie eine Franchise-Filiale."
+    }
+  },
+  "mapLink": {
+    "label": "Google-Maps-Link",
+    "placeholder": "Google-Maps-Link hier einfügen",
+    "helper": "Füge den Link des Ortes, einen Einbettungscode (iframe) oder „Breitengrad, Längengrad“ ein: Beide Zahlen unten werden automatisch ausgefüllt und bleiben bearbeitbar.",
+    "howTo": "So bekommst du den Link: Ort in Google Maps öffnen → Teilen → Link kopieren.",
+    "resolving": "Standort wird ermittelt…",
+    "located": "Standort festgelegt:",
+    "openInMaps": "In Google Maps öffnen",
+    "editedByHand": "Die Koordinaten wurden von Hand geändert. Füge einen neuen Link ein, um sie zu ersetzen.",
+    "errors": {
+      "invalid": "Das ist kein Google-Maps-Link. Kopiere den Link aus Google Maps (Teilen → Link kopieren).",
+      "noCoordinates": "Dieser Link enthält keinen Standort. Öffne den Ort selbst in Google Maps und teile ihn erneut.",
+      "ambiguous": "Das ist ein Routenlink. Öffne nur den Zielort und teile dessen Link.",
+      "outOfRange": "Diese Zahlen liegen außerhalb des Bereichs: Breitengrad zwischen −90 und 90, Längengrad zwischen −180 und 180.",
+      "unreachable": "Der Link ist gerade nicht erreichbar. Gib Breiten- und Längengrad von Hand ein."
     }
   }
 }

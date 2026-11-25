@@ -54,3 +54,14 @@ describe("online orders (C1 §5, §7)", () => {
     expect(directSettingsProblems({ prep: "x", days: "61", codMax: "1.2345" })).toEqual({ prep: "online.errors.prep", days: "online.errors.days", codMax: "online.errors.amount" });
   });
 });
+
+describe("booking settings: the last time the booking link offers", () => {
+  it("a booking ends by closing, on the slot grid", async () => {
+    const { lastBookingStart } = await import("./direct-common");
+
+    expect(lastBookingStart("10:00", "23:00", 30, 90)).toBe("21:30");
+    expect(lastBookingStart("12:00", "23:00", 45, 90)).toBe("21:00");
+    expect(lastBookingStart("22:00", "23:00", 30, 90)).toBeNull();
+    expect(lastBookingStart("10:00", "x", 30, 90)).toBeNull();
+  });
+});

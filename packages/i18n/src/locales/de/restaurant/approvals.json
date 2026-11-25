@@ -67,7 +67,11 @@
       "description": {
         "inv_voucher": "Ist Ihre Stufe die letzte, wird der Beleg gebucht und der Bestand bewegt sich sofort.",
         "trf_transfer": "Ist Ihre Stufe die letzte, wird die Umlagerung genehmigt und kann ausgegeben werden.",
-        "inv_stock_count": "Ist Ihre Stufe die letzte, wird die Inventur gebucht und ihre Differenzen werden zu Korrekturen."
+        "inv_stock_count": "Ist Ihre Stufe die letzte, wird die Inventur gebucht und ihre Differenzen werden zu Korrekturen.",
+        "pur_request": "Ist Ihre Stufe die letzte, wird die Anforderung genehmigt und kann zur Bestellung oder Angebotsanfrage werden.",
+        "pur_order": "Ist Ihre Stufe die letzte, wird die Bestellung genehmigt und kann an den Lieferanten gesendet werden.",
+        "pur_invoice": "Ist Ihre Stufe die letzte, wird die Rechnung genehmigt und kann gebucht werden.",
+        "other": "Ist Ihre Stufe die letzte, wird das Dokument genehmigt."
       }
     },
     "reject": {
@@ -78,7 +82,11 @@
       "description": {
         "inv_voucher": "Der Beleg wird mit Ihrem Grund wieder zum Entwurf. Beim erneuten Senden beginnen die Unterschriften neu.",
         "trf_transfer": "Die Umlagerung wird abgelehnt; der Anforderer sieht Ihren Grund.",
-        "inv_stock_count": "Die Inventur wird mit Ihrem Grund wieder zum Zählen geöffnet. Beim erneuten Senden beginnen die Unterschriften neu."
+        "inv_stock_count": "Die Inventur wird mit Ihrem Grund wieder zum Zählen geöffnet. Beim erneuten Senden beginnen die Unterschriften neu.",
+        "pur_request": "Die Anforderung geht mit Ihrer Begründung an den Antragsteller zurück.",
+        "pur_order": "Die Bestellung geht mit Ihrer Begründung zurück in den Entwurf.",
+        "pur_invoice": "Die Rechnung geht mit Ihrer Begründung zurück und wird nicht gebucht.",
+        "other": "Das Dokument geht mit Ihrer Begründung zurück."
       }
     },
     "namedPeople_one": "{{count}} namentliche Person",

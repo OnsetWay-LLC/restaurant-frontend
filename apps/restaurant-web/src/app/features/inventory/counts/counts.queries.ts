@@ -20,6 +20,7 @@ import {
   createCount,
   getCount,
   listCounts,
+  reverseCount,
   saveCountLines,
 } from "./counts.api";
 
@@ -139,8 +140,12 @@ export function useCountAction(countId: string) {
   const refreshWarehouses = useRefreshWarehouses();
 
   return useMutation({
-    mutationFn: ({ action, reason }: { action: "approve" | "cancel"; reason?: string }) =>
-      action === "approve" ? approveCount(countId) : cancelCount(countId, reason ?? ""),
+    mutationFn: ({ action, reason }: { action: "approve" | "cancel" | "reverse"; reason?: string }) =>
+      action === "approve"
+        ? approveCount(countId)
+        : action === "reverse"
+          ? reverseCount(countId, reason ?? "")
+          : cancelCount(countId, reason ?? ""),
     onSuccess: (count) =>
       Promise.all([
         store(count),

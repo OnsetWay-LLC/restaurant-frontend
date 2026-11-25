@@ -164,5 +164,74 @@
     "hint": "With the country code, e.g. +962 79 123 4567.",
     "invalid": "Enter the number with its country code: + then 7–15 digits.",
     "legacy": "Saved in the old format. It will be saved in the international format when you save."
+  },
+  "bookingMessage": {
+    "people_one": "1 person",
+    "people_other": "{{count}} people",
+    "composer": {
+      "ready": "Ready messages",
+      "language": "Message language",
+      "text": "Message",
+      "fieldsHint": "Tap a detail to add it where the cursor is (once); tap it again to remove it. It's filled in for each guest.",
+      "preview": "How the guest will see it",
+      "empty": "Write a message or pick a ready one.",
+      "addField": "Add {{field}} to the message",
+      "removeField": "Remove {{field}} from the message",
+      "custom": "Custom message"
+    },
+    "fields": {
+      "name": "Guest name",
+      "phone": "Guest number",
+      "restaurant": "Restaurant name",
+      "date": "Day",
+      "time": "Time",
+      "people": "Party size",
+      "code": "Booking code",
+      "table": "Table"
+    },
+    "presets": {
+      "formal": {
+        "label": "Formal",
+        "text": "Hello {name},\nWe're confirming your booking at {restaurant} on {date} at {time} for {people}.\nBooking code: {code}\nWill you be coming? Reply \"yes\" to confirm, or let us know if your plans change."
+      },
+      "friendly": {
+        "label": "Friendly",
+        "text": "Hi {name} 👋\nYour table at {restaurant} is booked for {date} at {time} ({people}). See you there? ✅"
+      },
+      "reminder": {
+        "label": "Reminder",
+        "text": "Reminder from {restaurant}: your booking is today at {time} for {people}.\nIf your plans change, reply so we can give the table to someone else. Booking code {code}."
+      },
+      "short": {
+        "label": "Short",
+        "text": "{restaurant}: can you confirm your booking on {date} at {time}? Booking code {code}"
+      }
+    },
+    "contact": {
+      "call": "Call",
+      "callNamed": "Call {{name}}",
+      "whatsapp": "WhatsApp",
+      "whatsappNamed": "Message {{name}} on WhatsApp",
+      "noPhone": "No number"
+    },
+    "sheet": {
+      "title": "Confirm {{name}}'s booking on WhatsApp",
+      "description": "Edit the message if you like; it then opens in WhatsApp on this device for you to send.",
+      "close": "Close",
+      "send": "Open in WhatsApp"
+    },
+    "settings": {
+      "title": "Booking confirmation message (WhatsApp)",
+      "hint": "The message the team sends a guest to confirm their booking. Write your own or start from a ready one; each guest's details are filled in.",
+      "default": "No message written: the “{{preset}}” message is used.",
+      "reset": "Start from the formal message",
+      "save": "Save message",
+      "saved": "Confirmation message saved."
+    },
+    "sample": {
+      "name": "Ahmad",
+      "restaurant": "Your restaurant",
+      "table": "Table 6"
+    }
   }
 }

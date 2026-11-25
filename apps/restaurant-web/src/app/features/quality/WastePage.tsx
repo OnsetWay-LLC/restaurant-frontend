@@ -61,6 +61,10 @@ import {
   drilldownFilters,
 } from "./qlt-logic";
 
+import {
+  createIdempotencyKey,
+} from "../../lib/idempotency";
+
 function useWasteReasons(activeOnly = true) {
   return qlt.useAreaList<WasteReason>(["waste-reasons", activeOnly], `${Q}/waste-reasons`, { active_only: activeOnly || undefined });
 }
@@ -342,7 +346,7 @@ function ReasonsTab() {
             };
 
             return editing === "new"
-              ? send.mutateAsync({ path: `${Q}/waste-reasons`, body: { ...body, code: `R_${crypto.randomUUID().slice(0, 8).toUpperCase()}` } })
+              ? send.mutateAsync({ path: `${Q}/waste-reasons`, body: { ...body, code: `R_${createIdempotencyKey().slice(0, 8).toUpperCase()}` } })
               : send.mutateAsync({ method: "put", path: `${Q}/waste-reasons/${editing.id}`, body });
           }}
           onOpenChange={() => setEditing(null)}

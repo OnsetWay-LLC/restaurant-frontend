@@ -192,11 +192,6 @@
       "description": "Diese Rolle enthält Berechtigungen für gemeinsame Restaurantdaten (Buchhaltung, Einheiten, Artikelkatalog oder Einstellungen), die nur für das gesamte Restaurant wirken. Auf Filialen vergeben, funktionieren sie für den Benutzer nicht – wählen Sie „Gesamtes Restaurant“, wenn er sie braucht:"
     },
     "headOfficeIsBranch": "Die Zentrale ist eine Filiale wie jede andere: Sie zu wählen bedeutet nicht das gesamte Restaurant.",
-    "cfo": {
-      "title": "Der CFO hat nur eine Rolle",
-      "cfoHasOnlyCfo": "Dieser Benutzer ist CFO. Ein CFO kann keine weitere Rolle haben.",
-      "cfoNeedsNoOtherRoles": "Dieser Benutzer hat bereits andere Rollen. Entfernen Sie diese zuerst: Ein CFO kann keine weitere Rolle haben."
-    },
     "cfoActor": {
       "title": "Sie können nur Buchhalterrollen vergeben",
       "description": "Als CFO vergeben und entziehen Sie die Rollen Filialbuchhalter und Zentralbuchhalter. Andere Rollen verwaltet der Inhaber."
@@ -206,6 +201,13 @@
       "hqAccountantWholeRestaurant": "Der Zentralbuchhalter wird für das ganze Restaurant vergeben.",
       "pickBranch": "Filiale wählen",
       "oneBranchHint": "Ein Filialbuchhalter arbeitet nur für eine Filiale."
+    },
+    "cfoTaken": {
+      "title": "Die CFO-Rolle ist bereits vergeben",
+      "description": "{{name}} hat derzeit die CFO-Rolle. Es kann nur einen CFO geben: Entziehen Sie ihm die Rolle zuerst und vergeben Sie sie dann hier.",
+      "short": "Es gibt bereits einen anderen CFO.",
+      "someone": "ein anderer Benutzer",
+      "open": "Seine Rollen öffnen"
     }
   },
   "permissions": {

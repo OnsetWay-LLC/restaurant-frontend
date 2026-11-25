@@ -1,3 +1,7 @@
+import type {
+  ReceiveKind,
+} from "../stock/stock.types";
+
 /*
  * ==========================================
  * BATCHES (Batches, Expiry & FEFO v1.2 §5)
@@ -115,6 +119,9 @@ export interface BatchDetailDto {
   qty_received: string;
   unit_cost: string | null;
   source_type: string;
+  receive_kind?: string | null;
+  supplier_id?: string | null;
+  supplier_name?: string | null;
   is_blocked: boolean;
   blocked_reason: string | null;
   blocked_at: string | null;
@@ -144,6 +151,9 @@ export interface BatchDetail {
   qtyReceived: string;
   unitCost: string | null;
   sourceType: string;
+  receiveKind: ReceiveKind | null;
+  supplierId: string | null;
+  supplierName: string | null;
   isBlocked: boolean;
   blockedReason: string | null;
   blockedAt: string | null;
@@ -180,6 +190,12 @@ export interface InventorySettingsDto {
    * the Supply links page).
    */
   supply_link_mode?: "automatic" | "manual";
+  /*
+   * 2026-11-19: an issue / waste / adjustment
+   * / opening movement makes a POSTED voucher
+   * by itself. Missing = on (the default).
+   */
+  auto_voucher_for_movements?: boolean;
 }
 
 export interface InventorySettings {
@@ -187,9 +203,11 @@ export interface InventorySettings {
   nearExpiryAlertDays: number;
   updatedAt: string | null;
   supplyLinkMode: "automatic" | "manual" | null;
+  autoVoucherForMovements: boolean;
 }
 
 export interface UpdateInventorySettingsDto {
   allow_negative_stock?: boolean;
   near_expiry_alert_days?: number;
+  auto_voucher_for_movements?: boolean;
 }

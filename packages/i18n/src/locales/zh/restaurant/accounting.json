@@ -373,6 +373,14 @@
       "card_commission": {
         "title": "刷卡手续费",
         "description": "银行对刷卡付款收取的费用。"
+      },
+      "income_tax_expense": {
+        "title": "所得税费用",
+        "description": "本年度所得税，在所得税申报审批时入账。"
+      },
+      "income_tax_payable": {
+        "title": "应交所得税",
+        "description": "支付前欠税务机关的所得税。"
       }
     },
     "locked": "这些科目在此账簿中已固定",
@@ -601,7 +609,11 @@
       "fromSourceTitle": "自动凭证（{{module}}）",
       "fromSourceDescription": "需在其来源单据中更正或冲销，而非此处。",
       "closingTitle": "年度结账凭证",
-      "closingDescription": "受保护：只能通过重新开启年度来撤销。"
+      "closingDescription": "受保护：只能通过重新开启年度来撤销。",
+      "cashVariance": {
+        "title": "钱箱差异",
+        "description": "确认有差异的钱箱盘点时自动过账：短款记入现金短款科目，长款记入现金长款科目。"
+      }
     },
     "history": {
       "created": "已创建",
@@ -925,7 +937,10 @@
       "reference": "参考号",
       "description": "摘要",
       "status": "状态",
-      "entry": "凭证"
+      "entry": "凭证",
+      "refundOf": "退款来源",
+      "openReturn": "打开供应商退货",
+      "debitNoteRefund": "针对供应商借项通知单的退款"
     },
     "partyTypes": {
       "supplier": "供应商",
@@ -968,6 +983,48 @@
       "tooLong": "内容过长。",
       "reasonShort": "至少 3 个字符。",
       "amountTooBig": "金额最多为 999,999,999,999.9999。"
+    },
+    "payFrom": {
+      "hint": {
+        "payment": {
+          "any": "选择付款方式后，只显示适用的账户。",
+          "cash": "现金从现金箱账户支付（科目代码以 1101 开头）。",
+          "bank": "此方式从银行账户支付（科目代码以 1102 开头）。",
+          "bankOrCollection": "从银行账户（1102）或收款账户（1103）支付。"
+        },
+        "receipt": {
+          "any": "选择付款方式后，只显示适用的账户。",
+          "cash": "现金收入现金箱账户（科目代码以 1101 开头）。",
+          "bank": "收入银行账户（科目代码以 1102 开头）。",
+          "bankOrCollection": "收入银行账户（1102）或收款账户（1103）。"
+        }
+      },
+      "noneForMethod": "本分店账簿中没有适用于「{{method}}」的账户",
+      "noneForMethodHint": {
+        "any": "请选择其他付款方式。",
+        "cash": "现金需要现金箱账户（代码以 1101 开头）。请在会计科目表中添加，或选择其他方式。",
+        "bank": "此方式需要银行账户（代码以 1102 开头）。请在会计科目表中添加，或选择「现金」。",
+        "bankOrCollection": "此方式需要银行账户（1102）或收款账户（1103）。请在会计科目表中添加，或选择「现金」。"
+      },
+      "problems": {
+        "noBook": {
+          "title": "本分店的账簿尚未设置",
+          "description": "付款需要分店的会计账簿。请会计在「会计 › 账簿」中完成设置，之后现金箱和银行账户会显示在这里。"
+        },
+        "noAccess": {
+          "title": "您无权查看本分店的账户",
+          "description": "选择付款账户需要查看会计科目表的权限。请向您的主管或会计申请。"
+        },
+        "error": {
+          "title": "无法加载账户",
+          "description": "请检查网络连接后重试。"
+        },
+        "noCash": {
+          "title": "本分店账簿中没有现金箱或银行账户",
+          "description": "请在会计科目表的 1101 下添加现金箱，或在 1102 下添加银行账户，然后返回此处。"
+        }
+      },
+      "retry": "重试"
     }
   },
   "parties": {
@@ -2409,6 +2466,244 @@
       "releaseTitle": "解除此锁定？",
       "releaseDescription": "已批准的申报表不会改变。",
       "released": "锁定已解除。"
+    }
+  },
+  "integrity": {
+    "title": "账务完整性检查",
+    "description": "检查账簿与库存、供应商和试算平衡表是否一致。只读：不会更改任何内容。小于 0.01 的差异将被忽略。",
+    "recheck": "重新检查",
+    "checking": "正在检查…",
+    "checkedAt": "上次检查：{{time}}",
+    "empty": "没有可显示的检查",
+    "overall": {
+      "okTitle": "全部一致",
+      "okDescription": "所有检查均已通过。",
+      "problemTitle": "部分检查需要关注",
+      "problemDescription": "需要关注的检查：{{count}}。请查看下方卡片。"
+    },
+    "states": {
+      "ok": "正常",
+      "problem": "有问题",
+      "failed": "检查失败",
+      "disabled": "未启用"
+    },
+    "count": "发现：{{count}}",
+    "firstOnly": "仅显示 {{count}} 条中的前 {{shown}} 条。",
+    "failed": "此检查无法运行，不影响其他检查。",
+    "note": "备注：",
+    "openInvoice": "打开发票",
+    "openMovements": "查看库存变动",
+    "checks": {
+      "unbalanced_entries": {
+        "title": "不平衡的凭证",
+        "hint": "借方合计不等于贷方合计的凭证。"
+      },
+      "unposted_values": {
+        "title": "无凭证的金额",
+        "hint": "有金额但没有凭证的库存变动或销售发票。启用会计之前的变动可能出现在这里，对旧数据而言属正常情况。"
+      },
+      "stock_value_vs_ledger": {
+        "title": "库存价值与存货科目",
+        "hint": "现有库存价值应等于总账中存货科目的余额。库存修复之前过账的赊销发票可能在此显示为差异，直到决定如何更正。"
+      },
+      "party_balances": {
+        "title": "供应商余额",
+        "hint": "每个供应商按单据计算的余额应等于其在总账中的余额。目前仅限供应商。"
+      },
+      "grni": {
+        "title": "已收货未开票",
+        "hint": "已收货但尚未开票的商品。此检查尚未启用。"
+      },
+      "goods_in_transit": {
+        "title": "在途商品",
+        "hint": "在途商品科目应等于仍在途中的调拨价值。"
+      },
+      "trial_balance": {
+        "title": "试算平衡表",
+        "hint": "借方合计必须等于贷方合计。"
+      }
+    },
+    "columns": {
+      "entry": "凭证",
+      "date": "日期",
+      "totalDebit": "借方合计",
+      "totalCredit": "贷方合计",
+      "linesDebit": "分录借方",
+      "linesCredit": "分录贷方",
+      "kind": "类型",
+      "movementType": "变动类型",
+      "value": "金额",
+      "open": "打开",
+      "supplier": "供应商",
+      "documentsBalance": "按单据余额",
+      "ledgerBalance": "总账余额",
+      "difference": "差额",
+      "stockValue": "库存价值",
+      "transitValue": "在途调拨",
+      "accounts": "比较的科目"
+    },
+    "kinds": {
+      "stock_movement": "库存变动",
+      "sales_invoice": "销售发票",
+      "other": "其他"
+    },
+    "movementTypes": {
+      "receive": "入库",
+      "issue": "出库",
+      "waste": "损耗",
+      "adjustment": "调整",
+      "transfer": "调拨",
+      "count": "盘点",
+      "production": "生产",
+      "supplier_return": "退货给供应商",
+      "other": "其他"
+    }
+  },
+  "incomeTax": {
+    "title": "所得税",
+    "description": "根据账簿计算本年度所得税：利润、纳税调增与调减以及可结转亏损。审批时过账税款分录。",
+    "internalTitle": "内部申报 — 不会发送到任何地方",
+    "internalDescription": "这只是账簿的内部计算。请您自行在税务门户提交正式申报。",
+    "noBook": "尚无已开启的会计账簿",
+    "noBookHint": "请先在「会计 › 账簿」中设置总部账簿。",
+    "tabs": {
+      "period": "申报",
+      "returns": "已保存的申报",
+      "rates": "税率"
+    },
+    "status": {
+      "draft": "草稿",
+      "approved": "已审批",
+      "voided": "已作废"
+    },
+    "periodLine": "{{from}} – {{to}}",
+    "entryLink": "分录 {{number}}",
+    "voidedBecause": "已作废：{{reason}}",
+    "newPeriod": "新申报",
+    "rateMissing": "尚未设置所得税税率",
+    "rateMissingHint": "请先在「税率」中设置税率；系统没有默认的法定税率。",
+    "setRates": "设置税率",
+    "form": {
+      "title": "期间与调整",
+      "from": "从",
+      "to": "至",
+      "toHint": "分录日期为这一天。",
+      "loss": "结转亏损",
+      "lossHint": "以前年度尚未使用的亏损（手动输入），以本年利润为限使用。",
+      "advance": "预缴税款",
+      "advanceHint": "本年度已预缴的税款，从应纳税额中扣除。",
+      "notes": "备注"
+    },
+    "adjustments": {
+      "title": "纳税调整",
+      "hint": "调增税务上不认可的费用，调减免税收入。",
+      "add": "添加调整",
+      "none": "无调整：应纳税所得即会计利润。",
+      "kind": "调整类型",
+      "kinds": {
+        "add_back": "调增 (+)",
+        "deduction": "调减 (−)"
+      },
+      "remove": "删除调整 {{number}}",
+      "label": "说明",
+      "amount": "金额",
+      "examples": {
+        "add_back": "例如：不可税前扣除的罚款",
+        "deduction": "例如：免税收入"
+      }
+    },
+    "fixToSee": "请填写完整的期间和调整以查看数字。",
+    "calculating": "正在更新…",
+    "figures": {
+      "title": "税款计算过程",
+      "accountingProfit": "会计利润（利润表）",
+      "addBacks": "纳税调增",
+      "deductions": "纳税调减",
+      "profitBeforeLosses": "弥补亏损前利润",
+      "lossUsed": "已使用的结转亏损",
+      "taxableProfit": "应纳税所得额",
+      "incomeTax": "所得税",
+      "nationalContribution": "国家附加",
+      "advancePayments": "预缴税款",
+      "netDue": "净应缴",
+      "lossToCarry": "待结转的剩余亏损"
+    },
+    "ratePercent": "{{rate}}%",
+    "netKinds": {
+      "due": "应缴纳给税务机关。",
+      "credit": "贷方余额：预缴税款多于税额。",
+      "nothing": "无需缴纳。"
+    },
+    "entry": {
+      "title": "审批时的分录",
+      "postedTitle": "已过账分录",
+      "dated": "日期为 {{date}}（期末）。",
+      "account": "账户",
+      "debit": "借方",
+      "credit": "贷方",
+      "noneZero": "无分录：税额为零。",
+      "none": "计算出数字后，分录会显示在这里。"
+    },
+    "pay": {
+      "title": "缴纳税款",
+      "description": "使用付款凭证缴纳：选择「账户」，然后选择应交所得税账户（2102002）。",
+      "action": "前往凭证"
+    },
+    "unsaved": "有未保存的更改",
+    "void": "作废",
+    "saveDraft": "保存草稿",
+    "approve": "审批并过账",
+    "saveBeforeApprove": "请先保存草稿，然后再审批。",
+    "previewHint": "保存草稿之前不会保存任何内容。",
+    "saved": "草稿已保存。",
+    "confirm": {
+      "approve": {
+        "title": "审批此申报？",
+        "description": "数字将重新计算，并以 {{date}} 为日期过账税款分录。税额为零时不生成分录。",
+        "action": "审批",
+        "done": "申报已审批。"
+      },
+      "void": {
+        "title": "作废此申报？",
+        "descriptionApproved": "其分录将被冲销，该期间可重新编制。",
+        "descriptionDraft": "草稿不再计入，该期间可重新编制。",
+        "action": "作废",
+        "done": "申报已作废。"
+      }
+    },
+    "voidReason": "原因",
+    "voidReasonHint": "至少 3 个字符。",
+    "mappingMissing": "此账簿未关联所得税账户",
+    "mappingMissingHint": "请在「账户映射」中关联「所得税费用」和「应交所得税」，然后返回此处。",
+    "returns": {
+      "empty": "尚无已保存的申报",
+      "emptyHint": "编制一个期间并保存为草稿。",
+      "period": "期间",
+      "status": "状态",
+      "entry": "分录",
+      "openEntry": "打开"
+    },
+    "rates": {
+      "title": "税率",
+      "description": "本账簿的税率（百分比），需手动设置，请与您的税务顾问核对。",
+      "noDefault": "没有默认的法定税率：请输入本账簿的税率。",
+      "incomeTax": "所得税税率（%）",
+      "percentHint": "0 到 100 之间，例如 20。",
+      "national": "国家附加（%）",
+      "nationalHint": "可选。不适用时请留空。",
+      "save": "保存税率",
+      "saved": "税率已保存。",
+      "readOnly": "只有可以编制期间的人员才能更改税率。"
+    },
+    "errors": {
+      "date": "请输入有效日期。",
+      "period": "「从」必须早于「至」。",
+      "amount": "请输入 0 或以上的金额，最多 4 位小数。",
+      "tooLong": "文字过长。",
+      "labelRequired": "请填写调整说明。",
+      "adjustmentAmount": "请输入大于 0 的金额。",
+      "rateRequired": "请输入税率。",
+      "rate": "请输入 0 到 100 之间的百分比。"
     }
   }
 }

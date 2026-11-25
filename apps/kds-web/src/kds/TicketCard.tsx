@@ -1,5 +1,11 @@
 import {
+  useContext,
+  useState,
+} from "react";
+
+import {
   AlertTriangle,
+  BookOpen,
   ArrowRightLeft,
   Ban,
   Check,
@@ -42,6 +48,21 @@ import {
   type Thresholds,
   type TimerLevel,
 } from "./kds-tickets";
+
+import {
+  loadItemRecipe,
+} from "./kds-recipes";
+
+import {
+  RecipeSheet,
+} from "./RecipeSheet";
+
+import {
+  KitchenBranchContext,
+} from "./kitchen-branch";
+import {
+  tableLabel,
+} from "./table-label";
 
 const LEVEL_BORDER: Record<TimerLevel, string> = {
   green: "border-border",
@@ -109,7 +130,7 @@ export function TicketCard({
   const rush = ticket.priority === 2;
   const compact = ticket.station_rush_mode;
   const type = ticket.order_type ?? "";
-  const place = ticket.table_code ? t("table", { code: ticket.table_code }) : t(`orderTypes.${type}`, { defaultValue: t("orderTypes.other") });
+  const place = ticket.table_code ? tableLabel(ticket.table_code, t) : t(`orderTypes.${type}`, { defaultValue: t("orderTypes.other") });
   const command = (next: TicketCommand) => onCommand(ticket, next);
   const items = ticket.items.filter((item) => item.status !== "bumped" || itemActions(item, now, can).length > 0);
 
@@ -222,6 +243,8 @@ function ItemRow({
   const { t } = useTranslation("kds/kds");
   const voided = item.status === "voided";
   const actions = itemActions(item, now, can);
+  const branchId = useContext(KitchenBranchContext);
+  const [recipeOpen, setRecipeOpen] = useState(false);
 
   return (
     <li className={`space-y-2 ${compact ? "p-3" : "p-4"} ${item.status === "ready" ? "bg-success/5" : ""} ${voided || item.status === "void_requested" ? "bg-danger/5" : ""} ${item.status === "bumped" ? "opacity-60" : ""}`}>
@@ -230,12 +253,19 @@ function ItemRow({
           <span className="me-2 inline-block min-w-8 rounded-control bg-surface-muted px-2 text-center font-bold tabular-nums">
             <bdi>{quantityText(item.quantity)}</bdi>
           </span>
-          <bdi>{item.name}</bdi>
+          <button
+            type="button"
+            onClick={() => setRecipeOpen(true)}
+            className="text-start underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          >
+            <bdi>{item.name}</bdi>
+          </button>
         </p>
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
           <Badge variant={item.status === "ready" ? "success" : item.status === "cooking" ? "info" : item.status === "voided" || item.status === "void_requested" ? "danger" : "neutral"}>{t(`kds.itemStatus.${item.status}`)}</Badge>
           {item.course !== null && <Badge variant="info">{t("course", { course: item.course })}</Badge>}
           {item.recall_count > 0 && <Badge variant="warning">{t("kds.recalled", { count: item.recall_count })}</Badge>}
+          <IconButton size="sm" variant="ghost" aria-label={t("recipe.open", { name: item.name })} icon={<BookOpen />} onClick={() => setRecipeOpen(true)} />
           {can.report && !voided && <IconButton size="sm" variant="ghost" aria-label={t("kds.actions.more", { name: item.name })} icon={<MoreHorizontal />} onClick={onMore} />}
         </div>
       </div>
@@ -277,6 +307,16 @@ function ItemRow({
             );
           })}
         </div>
+      )}
+      {recipeOpen && (
+        <RecipeSheet
+          open
+          onOpenChange={(next) => !next && setRecipeOpen(false)}
+          title={item.name}
+          load={() => loadItemRecipe(item, branchId)}
+          count={Number(item.quantity) || 1}
+          canChangeCount={false}
+        />
       )}
     </li>
   );

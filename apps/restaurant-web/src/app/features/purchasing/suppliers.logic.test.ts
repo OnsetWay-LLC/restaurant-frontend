@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { entryActions } from "../accounting/accounting-logic";
 
-import { mapMovementGroup, movementFormSchema, NEW_MOVEMENT, toCreateMovementRequest } from "../inventory/stock/stock-logic";
+import { mapMovementGroup, movementFormSchema, NEW_MOVEMENT, RECEIPT_SOURCES, toCreateMovementRequest } from "../inventory/stock/stock-logic";
 
 import {
   buildSupplierPatch,
@@ -100,7 +100,7 @@ describe("suppliers (Postings & Suppliers v1.2 §1)", () => {
   });
 });
 
-describe("receipt from a supplier (§2.1)", () => {
+describe("receipt on the movement form: opening stock only (2026-11-19 USE_GOODS_RECEIPT)", () => {
   const receipt = {
     ...NEW_MOVEMENT,
     type: "receive" as const,
@@ -114,22 +114,15 @@ describe("receipt from a supplier (§2.1)", () => {
     locationId: "a",
   };
 
-  it("supplier required when 'from a supplier' is picked", () => {
-    expect(movementFormSchema.safeParse({ ...receipt, source: "supplier", supplierId: "" }).success).toBe(false);
-    expect(movementFormSchema.safeParse({ ...receipt, source: "supplier", supplierId: "s1" }).success).toBe(true);
-    expect(movementFormSchema.safeParse({ ...receipt, source: "opening", supplierId: "" }).success).toBe(true);
+  it("no 'from a supplier' choice: a receipt is opening stock and needs no supplier", () => {
+    expect(RECEIPT_SOURCES).toEqual(["opening"]);
+    expect(RECEIPT_SOURCES as readonly string[]).not.toContain("supplier");
+    expect(movementFormSchema.safeParse(receipt).success).toBe(true);
   });
 
-  it("supplier_id only on a receipt from a supplier (opening stock: none)", () => {
-    expect(toCreateMovementRequest({ ...receipt, source: "supplier", supplierId: "s1" })).toMatchObject({
-      supplier_id: "s1",
-    });
-    expect(toCreateMovementRequest({ ...receipt, source: "opening", supplierId: "s1" })).not.toHaveProperty(
-      "supplier_id",
-    );
-    expect(
-      toCreateMovementRequest({ ...receipt, type: "issue", source: "supplier", supplierId: "s1", batchMode: "auto" }),
-    ).not.toHaveProperty("supplier_id");
+  it("never sends supplier_id (the server answers USE_GOODS_RECEIPT to one)", () => {
+    expect(toCreateMovementRequest(receipt)).not.toHaveProperty("supplier_id");
+    expect(toCreateMovementRequest({ ...receipt, type: "issue", batchMode: "auto" })).not.toHaveProperty("supplier_id");
   });
 
   it("the posted journal entry comes back on the movement (§2.2)", () => {

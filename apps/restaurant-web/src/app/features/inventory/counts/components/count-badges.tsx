@@ -5,6 +5,7 @@ import {
   Hourglass,
   ScanSearch,
   Snowflake,
+  Undo2,
 } from "lucide-react";
 
 import {
@@ -47,6 +48,7 @@ const STATUS_STYLE: Record<
   pending_approval: { status: "warning", icon: Hourglass },
   posted: { status: "success", icon: CircleCheck },
   cancelled: { status: "inactive", icon: CircleX },
+  reversed: { status: "inactive", icon: Undo2 },
 };
 
 /*

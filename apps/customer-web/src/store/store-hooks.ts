@@ -6,6 +6,10 @@ import {
 } from "react";
 
 import {
+  i18n,
+} from "@onsetway/i18n";
+
+import {
   brandingOf,
   directSession,
 } from "../guest-api";
@@ -152,4 +156,54 @@ export function useStoreSeo(menu: StoreMenu | null, language: string) {
       else if (meta) meta.content = beforeDescription;
     };
   }, [menu, language]);
+}
+
+const LANGUAGE_KEY = "onsetway:store:language";
+
+const savedLanguage = (): string | null => {
+  try {
+    return sessionStorage.getItem(LANGUAGE_KEY);
+  } catch {
+    return null;
+  }
+};
+
+/*
+ * The store speaks the menu's own languages
+ * (menu branding → menu_languages): the visit
+ * opens in the first one (like the table and
+ * the kiosk); the guest's switch is kept for
+ * the visit (a reload too), as long as it is
+ * one of them.
+ */
+export function useStoreLanguage(languages: readonly string[] | undefined) {
+  const list = (languages ?? []).join(",");
+
+  useEffect(() => {
+    const codes = list ? list.split(",") : [];
+
+    if (!codes.length) return;
+
+    const saved = savedLanguage();
+    const wanted = saved && codes.includes(saved) ? saved : codes[0];
+
+    if ((i18n.resolvedLanguage ?? "") !== wanted) void i18n.changeLanguage(wanted);
+
+    const keep = (code: string) => {
+      if (!codes.includes(code)) return;
+
+      try {
+        sessionStorage.setItem(LANGUAGE_KEY, code);
+      } catch {
+        // private mode: the visit just opens in the menu's first language
+      }
+    };
+
+    keep(wanted);
+    i18n.on("languageChanged", keep);
+
+    return () => {
+      i18n.off("languageChanged", keep);
+    };
+  }, [list]);
 }

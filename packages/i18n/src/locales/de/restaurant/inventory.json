@@ -38,6 +38,11 @@
         "label": "Filiallager",
         "short": "Filiale",
         "description": "Gehört zu einer Filiale – ihre Küche, Bar oder ihr Lagerraum."
+      },
+      "store": {
+        "label": "Filiallager",
+        "short": "Lager",
+        "description": "Die Regale der Filiale im Restaurant. Wird mit der Filiale angelegt und nicht manuell hinzugefügt."
       }
     },
     "columns": {
@@ -184,7 +189,8 @@
       "success": "„{{name}}“ wurde wiederhergestellt.",
       "bannerTitle": "Dieses Lager ist archiviert",
       "bannerHint": "Es ist in Listen ausgeblendet und kann erst nach der Wiederherstellung verwendet werden."
-    }
+    },
+    "storeOf": "Lager — {{branch}}"
   },
   "detail": {
     "back": "Lager",
@@ -297,7 +303,7 @@
     "types": {
       "receive": {
         "label": "Eingang",
-        "description": "Bestand kam herein (eine Lieferung)."
+        "description": "Anfangsbestand, der bereits vorhanden war."
       },
       "issue": {
         "label": "Entnahme",
@@ -322,6 +328,10 @@
       "production": {
         "label": "Produktion",
         "description": "Eine Charge aus einem Vorbereitungsrezept oder ihre Stornierung."
+      },
+      "supplier_return": {
+        "label": "Rücksendung an Lieferant",
+        "description": "Lagerausgang aus einer gebuchten Einkaufsrücksendung (vom System erstellt)."
       }
     },
     "columns": {
@@ -444,7 +454,13 @@
         "explainer": "Ein Wareneingang ist neue Ware von außerhalb des Restaurants. Um Ware zwischen Ihren Lagern zu bewegen, nutzen Sie eine Umlagerungsanfrage.",
         "noSupplierLinks": "«{{name}}» erhält keine Ware von Lieferanten – sie kommt per Umlagerungsanfrage.",
         "requestTransfer": "Umlagerung in dieses Lager anfragen",
-        "allowedSuppliers": "Lieferanten, die hierher liefern dürfen: {{names}}."
+        "allowedSuppliers": "Lieferanten, die hierher liefern dürfen: {{names}}.",
+        "useGoodsReceipt": "Wareneingang vom Lieferanten erfolgt unter Einkauf → Wareneingänge",
+        "openGoodsReceipts": "Wareneingänge öffnen"
+      },
+      "store": {
+        "title": "Geht an: {{name}} — {{branch}}",
+        "hint": "Diese Filiale hat kein Lagerhaus, daher kommt die Ware in die Regale des Restaurants. Wählen Sie unten das Regal."
       }
     },
     "reasonLine": "Notiz: {{reason}}",
@@ -516,6 +532,11 @@
       "another": "Weitere erfassen",
       "done": "Fertig",
       "shelf": "Regal {{shelf}}",
+      "entry": "Buchung",
+      "voucher": "Automatischer Beleg"
+    },
+    "docs": {
+      "voucher": "Beleg",
       "entry": "Buchung"
     }
   },
@@ -572,7 +593,8 @@
       "batches": "Chargen und Ablaufdatum",
       "createdAt": "Erstellt",
       "updatedAt": "Zuletzt aktualisiert",
-      "allowNegative": "Negativen Bestand erlauben"
+      "allowNegative": "Negativen Bestand erlauben",
+      "barcode": "Barcode (optional)"
     },
     "scope": {
       "restaurant": {
@@ -616,7 +638,17 @@
         "baseUnitRequired": "Wähle die Basiseinheit."
       },
       "negativeOn": "Dieser Artikel darf unter null fallen – nur wenn die Lagereinstellungen es auch erlauben.",
-      "negativeOff": "Es kann nicht mehr ausgegeben werden, als vorhanden ist."
+      "negativeOff": "Es kann nicht mehr ausgegeben werden, als vorhanden ist.",
+      "barcodeHint": "Barcode der Basiseinheit scannen oder eingeben. Barcodes anderer Einheiten kommen in den Reiter „Einkaufsbarcodes“ des Artikels.",
+      "barcodeDetected": "Erkannter Typ: {{type}}. Er wird auf der Basiseinheit gespeichert.",
+      "barcodeShape": "Verwenden Sie 3–60 Buchstaben, Ziffern, „-“ oder „.“.",
+      "barcodeFailed": "Der Artikel wurde gespeichert, der Barcode aber nicht hinzugefügt. Fügen Sie ihn im Reiter „Einkaufsbarcodes“ hinzu.",
+      "barcodeTypes": {
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upc": "UPC",
+        "code128": "Code 128"
+      }
     },
     "archive": {
       "title": "{{name}} archivieren?",
@@ -830,6 +862,13 @@
       "expired_one": "{{count}} abgelaufen",
       "expired_other": "{{count}} abgelaufen",
       "seeAll": "Alle ansehen"
+    },
+    "receiveKinds": {
+      "opening": "Anfangsbestand",
+      "supplier": "Von einem Lieferanten",
+      "supplierNamed": "Vom Lieferanten: {{name}}",
+      "transfer": "Umlagerung eingehend",
+      "adjustment": "Bestandskorrektur (Mehrmenge)"
     }
   },
   "settings": {
@@ -857,6 +896,11 @@
     "errors": {
       "daysWhole": "Gib eine ganze Zahl von Tagen ein.",
       "daysMax": "Höchstens 3650 Tage."
+    },
+    "autoVoucher": {
+      "title": "Automatischen Beleg für direkte Bewegungen erstellen",
+      "on": "Eine Entnahme, ein Schwund, eine Korrektur oder ein Anfangsbestand erstellt selbst einen gebuchten Beleg.",
+      "off": "Direkte Bewegungen erstellen keinen Beleg."
     }
   },
   "locations": {
@@ -1214,7 +1258,13 @@
       "pendingTitle": "Wartet auf Genehmigung",
       "pendingStep": "Stufe {{n}} von {{total}} — {{name}}. Während des Wartens nicht bearbeitbar."
     },
-    "reservedShortfall": "Nur {{available}} kann ausgegeben werden: {{reserved}} der {{onHand}} auf Lager sind reserviert (angefordert {{requested}})."
+    "reservedShortfall": "Nur {{available}} kann ausgegeben werden: {{reserved}} der {{onHand}} auf Lager sind reserviert (angefordert {{requested}}).",
+    "automatic": {
+      "badge": "Automatisch",
+      "noReference": "Automatisch — keine Referenznummer",
+      "noticeTitle": "Automatischer Beleg",
+      "noticeDescription": "Das System hat diesen Beleg selbst aus einer direkten Lagerbewegung (Entnahme, Schwund, Korrektur oder Anfangsbestand) erstellt und gebucht, daher hat er keine Referenznummer."
+    }
   },
   "voucherTypes": {
     "title": "Belegarten",
@@ -1280,7 +1330,8 @@
       "open": "Zählung läuft",
       "posted": "Freigegeben",
       "cancelled": "Storniert",
-      "pending_approval": "Wartet auf Genehmigung"
+      "pending_approval": "Wartet auf Genehmigung",
+      "reversed": "Storniert"
     },
     "type": {
       "full": {
@@ -1380,7 +1431,9 @@
       "rejectedTitle": "Abgelehnt — erneut zählen",
       "rejectedDescription": "Grund: {{reason}}. Mengen korrigieren und erneut senden.",
       "pendingTitle": "Wartet auf Genehmigung",
-      "pendingStep": "Stufe {{n}} von {{total}} — {{name}}. Die Mengen sind während des Wartens gesperrt."
+      "pendingStep": "Stufe {{n}} von {{total}} — {{name}}. Die Mengen sind während des Wartens gesperrt.",
+      "reversedTitle": "Storniert {{date}}",
+      "reversedReason": "Grund: {{reason}}"
     },
     "stats": {
       "counted": "Gezählt",
@@ -1425,6 +1478,14 @@
         "description": "Jede Zeile muss gezählt sein. Das Lager bleibt gesperrt, bis die letzte Unterschrift die Inventur bucht oder sie storniert wird.",
         "confirm": "Senden",
         "success": "Inventur {{number}} zur Genehmigung gesendet."
+      },
+      "reverse": {
+        "button": "Inventur stornieren",
+        "title": "Inventur {{number}} stornieren?",
+        "description": "Alle Anpassungen dieser Inventur und ihre Buchungen werden storniert; die Bestände kehren zum Stand vor der Inventur zurück. Nicht möglich, wenn der Bestand seitdem verbraucht wurde.",
+        "confirm": "Inventur stornieren",
+        "success": "Inventur {{number}} storniert.",
+        "insufficient": "Stornieren nicht möglich: Ein Teil des gezählten Bestands wurde nach der Inventur verbraucht."
       }
     },
     "add": {

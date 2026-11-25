@@ -4,6 +4,8 @@ import {
   Combine,
   FilePlus2,
   GitFork,
+  BarChart3,
+  HandCoins,
   Layers,
   Network,
   Power,
@@ -39,6 +41,18 @@ import {
 import {
   DimensionTagsPage,
 } from "./DimensionTagsPage";
+
+import {
+  DimensionReportPage,
+} from "./DimensionReportPage";
+
+import {
+  FranchiseFeesPage,
+} from "../franchise/FranchiseFeesPage";
+
+import {
+  FRN,
+} from "../franchise/franchise.types";
 
 import {
   ORG,
@@ -149,6 +163,28 @@ export const ORG_GOVERNANCE_FEATURES: FeatureDefinition[] = [
     permission: ORG.dimensionManage,
     tenantOnly: true,
     element: <DimensionTagsPage />,
+  },
+  {
+    key: "org-dimension-report",
+    section: "organization",
+    path: "organization/dimension-report",
+    labelKey: "navigation.orgDimensionReport",
+    descriptionKey: "features.orgDimensionReport",
+    icon: BarChart3,
+    permission: ORG.dimensionManage,
+    tenantOnly: true,
+    element: <DimensionReportPage />,
+  },
+  {
+    key: "org-franchise-fees",
+    section: "organization",
+    path: "organization/franchise-fees",
+    labelKey: "navigation.orgFranchiseFees",
+    descriptionKey: "features.orgFranchiseFees",
+    icon: HandCoins,
+    permission: FRN.view,
+    tenantOnly: true,
+    element: <FranchiseFeesPage />,
   },
   {
     key: "org-intercompany",

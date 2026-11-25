@@ -27,6 +27,10 @@ import {
   rateValue,
 } from "../pur-gaps";
 
+import {
+  createIdempotencyKey,
+} from "../../../lib/idempotency";
+
 /*
  * ==========================================
  * SUPPLIER INVOICES & PAYMENTS (PUR v1.1 §8, §9)
@@ -82,6 +86,13 @@ export interface InvoiceLine {
   uom_code: string | null;
   expense_account_name: string | null;
   receipt_number: string | null;
+  /*
+   * 2026-11: free qty on top of qty (the paid
+   * one), receipt lines only; no tax on it. Its
+   * cost lowers the stock value.
+   */
+  free_qty?: string | null;
+  free_cost_adjustment?: string | null;
 }
 
 export interface MatchResult {
@@ -100,6 +111,17 @@ export interface MatchResult {
   message: string | null;
 }
 
+/*
+ * The account a payment went out of: asked
+ * of the backend (2026-11-24) — until then
+ * it's read from the voucher itself.
+ */
+export interface PaidFromAccount {
+  id?: string | null;
+  code: string;
+  name: string;
+}
+
 export interface InvoicePayment {
   id: string;
   cash_voucher_id: string;
@@ -107,6 +129,9 @@ export interface InvoicePayment {
   voucher_date: string;
   amount: string;
   voided: boolean;
+  payment_method?: string | null;
+  reference?: string | null;
+  cash_account?: PaidFromAccount | null;
 }
 
 export interface InvoiceListItem {
@@ -168,6 +193,7 @@ export interface SupplierPayment {
   unallocated_amount: string;
   payment_method: string | null;
   reference: string | null;
+  cash_account?: PaidFromAccount | null;
   status: "posted" | "voided";
   /*
    * Z2 §2: what came back with a bounced cheque
@@ -211,6 +237,11 @@ export interface InvoiceLineValues {
    * against the tolerance).
    */
   receipt_cost?: string | null;
+  /*
+   * 2026-11: free qty on top of qty — goods
+   * lines only (empty = none).
+   */
+  free_qty?: string;
 }
 
 export interface InvoiceValues {
@@ -248,11 +279,37 @@ export function invoiceProblem(values: InvoiceValues): string | null {
     if (!line.receipt_line_id && !line.expense_account_id) return "invoices.errors.account";
     if (!line.receipt_line_id && !line.description.trim()) return "invoices.errors.description";
     if (!DECIMAL.test(line.qty.trim()) || toNumber(line.qty) <= 0) return "docs.errors.qty";
-    if (line.max !== null && toNumber(line.qty) > line.max) return "invoices.errors.tooMuch";
+
+    const free = line.free_qty?.trim() ?? "";
+
+    if (free && !DECIMAL.test(free)) return "invoices.errors.freeQty";
+    if (free && toNumber(free) > 0 && !line.receipt_line_id) return "invoices.errors.freeNeedsReceipt";
+    if (line.max !== null && lineTotalQty(line) > line.max) return "invoices.errors.tooMuch";
     if (line.unit_price.trim() && !DECIMAL.test(line.unit_price.trim())) return "docs.errors.price";
   }
 
   return null;
+}
+
+/*
+ * Free qty as a number: only on a goods line
+ * (a receipt line), 0 when empty or not a
+ * number.
+ */
+export function freeQtyOf(line: Pick<InvoiceLineValues, "receipt_line_id" | "free_qty">): number {
+  const free = line.free_qty?.trim() ?? "";
+
+  return line.receipt_line_id && DECIMAL.test(free) ? toNumber(free) : 0;
+}
+
+/*
+ * 3-way match (2026-11): the total qty is the
+ * paid one plus the free one.
+ */
+export function lineTotalQty(line: Pick<InvoiceLineValues, "receipt_line_id" | "qty" | "free_qty">): number {
+  const paid = DECIMAL.test(line.qty.trim()) ? toNumber(line.qty) : 0;
+
+  return Math.round((paid + freeQtyOf(line)) * 10_000) / 10_000;
 }
 
 /*
@@ -273,7 +330,7 @@ export function priceVariance(line: Pick<InvoiceLineValues, "receipt_line_id" | 
   return { diff, pct: cost > 0 ? Math.round((diff / cost) * 10_000) / 100 : null };
 }
 
-const lineKey = (line: InvoiceLineValues) => [line.receipt_line_id, line.expense_account_id, line.description.trim(), toNumber(line.qty || "0"), line.unit_price.trim() ? toNumber(line.unit_price) : "", line.tax_group_code].join("|");
+const lineKey = (line: InvoiceLineValues) => [line.receipt_line_id, line.expense_account_id, line.description.trim(), toNumber(line.qty || "0"), line.unit_price.trim() ? toNumber(line.unit_price) : "", line.tax_group_code, freeQtyOf(line)].join("|");
 
 /*
  * P2: PATCH takes the header alone. The lines
@@ -302,6 +359,7 @@ function invoiceLines(values: InvoiceValues) {
     qty: toNumber(line.qty),
     ...(line.unit_price.trim() ? { unit_price: toNumber(line.unit_price) } : {}),
     ...(line.tax_group_code ? { tax_group_code: line.tax_group_code } : {}),
+    ...(freeQtyOf(line) > 0 ? { free_qty: freeQtyOf(line) } : {}),
   }));
 }
 
@@ -340,6 +398,7 @@ export function invoiceValues(invoice: PurchaseInvoice): InvoiceValues {
       qty: plain(line.qty),
       unit_price: plain(line.unit_price),
       tax_group_code: line.tax_group_code ?? "",
+      free_qty: line.free_qty && Number(line.free_qty) > 0 ? plain(line.free_qty) : "",
     })),
   };
 }
@@ -444,7 +503,7 @@ export function paymentBody(
  * Same key on a retry = no second payment (§9).
  */
 export function newIdempotencyKey(): string {
-  return crypto.randomUUID();
+  return createIdempotencyKey();
 }
 
 // ---------- hooks ----------
@@ -494,4 +553,36 @@ export function useVoidPayment() {
   return usePurMutation(({ voucherId, reason, key }: { voucherId: string; reason: string; key?: string }) =>
     apiSend<SupplierPayment>("post", `/purchasing/payments/${voucherId}/void`, { reason }, key ? { "Idempotency-Key": key } : undefined),
   );
+}
+
+/*
+ * «Add from receipt»: every line of the chosen
+ * receipt with what's still open to invoice,
+ * so the user sees why a line can't be added
+ * (already invoiced in full, or already on
+ * this invoice) instead of nothing happening.
+ */
+export interface ReceiptPickRow {
+  id: string;
+  name: string;
+  unit: string | null;
+  received: number;
+  invoiced: number;
+  open: number;
+  onInvoice: boolean;
+  selectable: boolean;
+}
+
+export function receiptPickRows(
+  lines: readonly { id: string; item_name: string | null; uom_code: string | null; qty_received: string; qty_invoiced: string }[],
+  onInvoice: ReadonlySet<string>,
+): ReceiptPickRow[] {
+  return lines.map((line) => {
+    const received = Number(line.qty_received) || 0;
+    const invoiced = Number(line.qty_invoiced) || 0;
+    const open = Math.max(0, Math.round((received - invoiced) * 10000) / 10000);
+    const already = onInvoice.has(line.id);
+
+    return { id: line.id, name: line.item_name ?? "", unit: line.uom_code, received, invoiced, open, onInvoice: already, selectable: open > 0 && !already };
+  });
 }

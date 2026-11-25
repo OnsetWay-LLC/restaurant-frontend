@@ -4,7 +4,8 @@
     "cancel": "İptal",
     "saving": "Kaydediliyor…",
     "actions": "İşlemler",
-    "actionsFor": "{{name}} için işlemler"
+    "actionsFor": "{{name}} için işlemler",
+    "close": "Kapat"
   },
   "suppliers": {
     "title": "Tedarikçiler",
@@ -201,13 +202,18 @@
       "allow_future_receipt_date": {
         "title": "Bugünden sonraki teslim alma tarihlerine izin ver",
         "hint": "Kapalı: ileri tarihli bir mal kabul kaydedilemez veya kayda alınamaz."
+      },
+      "default_tax_group_code": {
+        "title": "Teklifler için varsayılan vergi grubu",
+        "hint": "Ne teklif ne de tedarikçi anlaşması bir grup belirtmediğinde teklif edilen ürüne uygulanır (tedarikçiye sorulmaz). Emin değilseniz «Muaf» seçin."
       }
     },
     "errors": {
       "percent": "0 ile 100 arasında bir yüzde girin (en fazla 2 ondalık).",
       "amount": "0 veya daha büyük bir tutar girin (en fazla 4 ondalık).",
       "days": "İzin verilen aralıkta tam gün sayısı girin."
-    }
+    },
+    "noDefaultTax": "Ayarlanmadı"
   },
   "contacts": {
     "hint": "Muhatap olduğunuz kişiler. Teklif istekleri önce tedarikçinin e-postasına, sonra ana kişiye gider.",
@@ -286,13 +292,14 @@
       "unit": "Birim",
       "price": "Anlaşılan fiyat",
       "taxGroup": "Vergi grubu",
-      "code": "Tedarikçinin ürün kodu",
+      "code": "Tedarikçi faturalarındaki ürün kodu (isteğe bağlı)",
       "minQty": "Minimum sipariş miktarı",
       "lead": "Teslim süresi (gün)",
       "validFrom": "Fiyat geçerlilik başlangıcı",
       "validTo": "Fiyat geçerlilik bitişi",
       "preferred": "Bu ürün için tercih edilen tedarikçi",
-      "notes": "Notlar"
+      "notes": "Notlar",
+      "codeHint": "Tedarikçinin yazdığı gibi, örn. OIL-1L-ZT. Bilmiyorsanız boş bırakın."
     },
     "errors": {
       "item": "Bir ürün seçin.",
@@ -377,7 +384,9 @@
       "payment_allocated": "Ödeme dağıtıldı",
       "payment_voided": "Ödeme iptal edildi",
       "created_from_return": "İadeden oluşturuldu",
-      "other": "Güncelleme"
+      "other": "Güncelleme",
+      "supplier_replied": "Tedarikçi yanıtladı",
+      "supplier_file_uploaded": "Tedarikçi dosya ekledi"
     },
     "statusFilter": "Durum",
     "allStatuses": "Tüm durumlar",
@@ -447,7 +456,8 @@
       "duplicateLine": "Aynı ürün ve birim iki kez var. Birleştirin.",
       "tooLong": "Çok uzun."
     },
-    "reasonHintLong": "5 ile 500 karakter arası."
+    "reasonHintLong": "5 ile 500 karakter arası.",
+    "entries": "Yevmiye kayıtları"
   },
   "requests": {
     "title": "Satın alma talepleri",
@@ -526,7 +536,24 @@
     "validUntil": "Geçerlilik tarihi",
     "leadTime": "Teslimat günü",
     "cancelTitle": "{{number}} iptal edilsin mi?",
-    "cancelDescription": "Tedarikçilerin bağlantıları artık yanıt kabul etmeyecek."
+    "cancelDescription": "Tedarikçilerin bağlantıları artık yanıt kabul etmeyecek.",
+    "emailError": {
+      "SUPPLIER_EMAIL_MISSING": "Bu tedarikçinin e-postası yok. Tedarikçi profiline ekleyip yeniden gönderin.",
+      "RFQ_BASE_URL_NOT_CONFIGURED": "Tedarikçi bağlantısı sunucuda ayarlanmamış. Destekle iletişime geçin.",
+      "EMAIL_DELIVERY_FAILED": "E-posta gönderilemedi. Adresi kontrol edip tekrar deneyin.",
+      "other": "Gönderim başarısız ({{code}})."
+    },
+    "taxNotSet": "Bu ürünün vergi grubu yok: satırda, tedarikçi anlaşmasında veya satın alma ayarlarında varsayılan olarak belirleyin.",
+    "quoteMode": {
+      "lines": "Fiyatlar",
+      "file": "Dosya",
+      "both": "Fiyatlar + dosya"
+    },
+    "supplierTotal": "Toplam:",
+    "pricesFromFile": "Fiyatların dosyadan girilmesi bekleniyor",
+    "downloadFile": "{{name}} indir",
+    "repliedAt": "Yanıt tarihi",
+    "supplierNotes": "Tedarikçi notları"
   },
   "orders": {
     "title": "Satın alma siparişleri",
@@ -578,7 +605,23 @@
     "expired": "Bu bağlantının süresi doldu",
     "invalid": "Bu bağlantı geçerli değil",
     "failed": "Bu sayfa şu anda açılamıyor",
-    "askRestaurant": "Restorandan yeni bir bağlantı isteyin."
+    "askRestaurant": "Restorandan yeni bir bağlantı isteyin.",
+    "taxNotSet": "Restoran tarafındaki bir ayar nedeniyle teklifiniz kaydedilemedi. Lütfen restoranla iletişime geçin.",
+    "files": {
+      "title": "Teklifinizi ekleyin (isteğe bağlı)",
+      "hint": "Fiyatları yazmak yerine ya da ek olarak kendi teklif dosyanızı ekleyebilirsiniz.",
+      "choose": "Dosyayı buraya bırakın veya seçin",
+      "uploading": "Yükleniyor…",
+      "limits": "PDF, görsel, Excel, CSV veya Word · en fazla 10 MB · en fazla {{count}} dosya",
+      "badType": "Bu dosya türü kabul edilmiyor. PDF, JPG, PNG, Excel, CSV veya Word kullanın.",
+      "tooLarge": "Dosya 10 MB’tan büyük.",
+      "tooMany": "En fazla {{count}} dosya ekleyebilirsiniz.",
+      "remove": "{{name}} dosyasını kaldır",
+      "removeShort": "Dosyayı kaldır"
+    },
+    "total": "Teklif toplamı (isteğe bağlı)",
+    "totalHint": "Dosya eklediyseniz dosyanızdaki toplam.",
+    "needPriceOrFile": "En az bir fiyat girin veya dosya ekleyin."
   },
   "receipts": {
     "title": "Mal kabulleri",
@@ -728,10 +771,27 @@
       "amount": "0 veya daha büyük bir tutar girin (en fazla 4 ondalık).",
       "account": "Hizmet için bir gider hesabı seçin.",
       "description": "Hizmeti açıklayın.",
-      "tooMuch": "Miktar, henüz faturalanmamış olandan fazla."
+      "tooMuch": "Miktar, henüz faturalanmamış olandan fazla.",
+      "freeQty": "0 veya daha fazla bedelsiz miktar girin (en fazla 4 ondalık).",
+      "freeNeedsReceipt": "Bedelsiz miktar yalnızca mal kabulünden gelen satırlarda olur."
     },
     "priceVariance": "Teslim alma maliyeti {{cost}} · fark {{diff}} (%{{pct}}). Kaydederken fiyat toleransına göre kontrol edilir.",
-    "priceVarianceNoPct": "Teslim alma maliyeti {{cost}} · fark {{diff}}. Kaydederken fiyat toleransına göre kontrol edilir."
+    "priceVarianceNoPct": "Teslim alma maliyeti {{cost}} · fark {{diff}}. Kaydederken fiyat toleransına göre kontrol edilir.",
+    "paidQty": "Ücretli miktar",
+    "freeQty": "Bedelsiz miktar",
+    "freeQtyHint": "İsteğe bağlı. Ücretli miktara ek; vergisiz.",
+    "totalQty": "Toplam {{total}} = ücretli {{paid}} + bedelsiz {{free}}",
+    "freeCostAdjustment": "Maliyet düşüşü",
+    "receiptLines": {
+      "title": "{{number}} kabulündeki kalemler",
+      "qtys": "Alınan {{received}} · faturalanan {{invoiced}} · açık {{open}}",
+      "fullyInvoiced": "Tamamı faturalandı",
+      "onInvoice": "Bu faturada zaten var",
+      "nothingOpen": "Bu kabulün tüm kalemleri zaten faturalandı. Başka bir kabul seçin.",
+      "close": "Kapat",
+      "add_one": "{{count}} kalem ekle",
+      "add_other": "{{count}} kalem ekle"
+    }
   },
   "payments": {
     "title": "Ödemeler",
@@ -774,8 +834,17 @@
       "card": "Kart",
       "wallet": "Cüzdan"
     },
-    "noCash": "Kasa veya banka hesabı yok",
-    "noCashHint": "Önce bu şubenin defterini kurun: Muhasebe › Defterler."
+    "payInvoice": "{{number}} faturasını öde",
+    "invoice": "Fatura",
+    "referenceHint": "Havale veya çek numarası ya da kart onay kodu.",
+    "details": {
+      "title": "Ödeme {{number}}",
+      "description": "Ödemenin nereden yapıldığı ve neyi kapattığı.",
+      "open": "{{number}} ödemesini aç",
+      "entry": "Yevmiye kaydı",
+      "accountUnknown": "Bu ödeme için hesap bilgisi yok.",
+      "accountHidden": "Hesabı görmek için fişleri görme yetkisi gerekir."
+    }
   },
   "returns": {
     "title": "Satın alma iadeleri",
@@ -808,7 +877,46 @@
     "cancelDescription": "İade kullanılmayacak. Stok hareketi olmadı.",
     "reverseTitle": "{{number}} ters çevrilsin mi?",
     "reverseDescription": "Stok geri gelir, indirilecek KDV ve borç dekontu iptal edilir, faturalara uygulanan alacaklar serbest bırakılır. Nedenini yazın.",
-    "reversed": "{{number}} iadesi ters çevrildi."
+    "reversed": "{{number}} iadesi ters çevrildi.",
+    "reverse": "İadeyi ters çevir",
+    "value": {
+      "cost": "İade edilen maliyet",
+      "tax": "Ters çevrilen indirilecek KDV",
+      "total": "İade tutarı",
+      "legacyHint": "İadeler maliyetle değerlenmeden önce kaydedildi: belge toplamı.",
+      "refunded": "Nakit iade edilen",
+      "refundable": "İade edilebilir kalan"
+    },
+    "links": {
+      "stock": "Stok çıkışı",
+      "stockOpen": "Çıkış fişini aç",
+      "debitNote": "Borç dekontu",
+      "debitNoteOpen": "Borç dekontunu aç"
+    },
+    "refund": {
+      "button": "Nakit iade",
+      "title": "{{number}} için nakit iade",
+      "description": "Tedarikçi nakit veya bankaya geri öder. Bir tahsilat fişi ve yevmiye kaydı oluşturulur.",
+      "submit": "İadeyi kaydet",
+      "done": "İade, {{number}} tahsilat fişiyle kaydedildi.",
+      "book": "Şube defteri",
+      "bookHint": "Bu deponun şubesi yok: parayı hangi şubenin kasası veya bankası alacak, seçin.",
+      "pickBook": "Bir şube seçin",
+      "left": "İade edilebilir: {{amount}}",
+      "tooMuch": "{{amount}} tutarını aşamaz.",
+      "cashAccount": "Tahsil edilen hesap",
+      "cashHint": "Şubenin bir kasa veya banka hesabı.",
+      "date": "İade tarihi"
+    },
+    "errors": {
+      "hasRefund": "Bu iadenin nakit iadesi var. Önce tahsilat fişini iptal edin, sonra iadeyi ters çevirin.",
+      "notPosted": "İade kaydedilmemiş.",
+      "exceedsCredit": "İade edilebilir kalan tutardan fazla ({{amount}}).",
+      "exceedsCreditNoAmount": "İade edilebilir kalan tutardan fazla.",
+      "supplierMismatch": "İade, iadenin tedarikçisinden gelmelidir.",
+      "linkInvalid": "Bu iade, iade belgesine bağlanamıyor. Sayfayı yenileyip tekrar deneyin."
+    },
+    "reverseAfterRefund": "Bu iadenin nakit geri ödemesi var. İptal etmek için önce tahsilat makbuzunu iptal edin."
   },
   "debitNotes": {
     "title": "Borç dekontları",
@@ -1216,6 +1324,9 @@
     "openOrders": "Hâlâ açık siparişlerde",
     "openRemaining": "{{qty}} kaldı",
     "ofItem": "{{name}} barkodları",
-    "supplierHint": "Bu tedarikçinin ürün barkodları, {{unit}} biriminde."
+    "supplierHint": "Bu tedarikçinin ürün barkodları, {{unit}} biriminde.",
+    "pickSupplierFirst": "Bu ürünün tercih edilen tedarikçisi yok. Önce tedarikçiyi seçin, sonra tekrar okutun.",
+    "findByScan": "Bul",
+    "scannedItem": "{{code}} barkodundan ürün bulundu."
   }
 }

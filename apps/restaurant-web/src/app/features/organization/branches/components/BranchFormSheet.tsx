@@ -23,12 +23,18 @@ import {
   FormField,
   InfoBanner,
   Input,
+  MapLinkField,
   Select,
   SelectableCardGroup,
   Switch,
   Textarea,
   toast,
 } from "@onsetway/ui";
+
+import {
+  resolveMapLink,
+  useMapLinkLabels,
+} from "../../../../lib/map-link";
 
 import {
   mapServerError,
@@ -58,6 +64,7 @@ import {
   CONTRACT_CHANGE_REASON_MAX,
   contractTypeChangeOf,
   COORDINATE_DECIMALS,
+  coordinateText,
   coordinatesOf,
   generateBranchCode,
   isBranchNameTaken,
@@ -124,7 +131,11 @@ const NO_PARENT = "__none__";
  *   weekly edits v2 §5); later changes live in
  *   the branch's tax settings
  * - map position: latitude + longitude
- *   together, or neither (DLV §1)
+ *   together, or neither (DLV §1); a pasted
+ *   Google Maps link fills both (short links
+ *   via POST /geo/resolve-map-link, proposed
+ *   in branch-map-link-2026-11-23.md). The
+ *   link itself is not sent to the branch.
  * - O1 §1: changing the contract type of a
  *   branch with posted entries answers 409
  *   CONTRACT_TYPE_CHANGE_NEEDS_CONFIRMATION;
@@ -186,6 +197,9 @@ export function BranchFormSheet({
       change: ContractTypeChange;
       name: string;
     } | null>(null);
+
+  const mapLinkLabels =
+    useMapLinkLabels();
 
   const createBranch =
     useCreateBranch();
@@ -894,6 +908,24 @@ export function BranchFormSheet({
             )}
           </p>
         </div>
+
+        {/* remounted on each open: an old link never refills */}
+        <MapLinkField
+          key={`${open}-${branch?.id ?? "new"}`}
+          id="branch-map-link"
+          labels={mapLinkLabels}
+          resolveShortLink={resolveMapLink}
+          current={coordinatesOf({ latitude: watched.latitude ?? "", longitude: watched.longitude ?? "" })}
+          onLocate={(point) => {
+            const options = {
+              shouldDirty: true,
+              shouldValidate: true,
+            };
+
+            form.setValue("latitude", coordinateText(point.latitude), options);
+            form.setValue("longitude", coordinateText(point.longitude), options);
+          }}
+        />
 
         <div className="grid gap-3 sm:grid-cols-2">
           <FormField

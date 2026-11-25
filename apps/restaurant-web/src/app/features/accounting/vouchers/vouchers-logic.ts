@@ -49,6 +49,8 @@ export function mapVoucher(dto: CashVoucherDto): CashVoucher {
     voidReason: dto.void_reason ?? null,
     voidedAt: dto.voided_at ?? null,
     createdAt: dto.created_at,
+    sourceReturnId: dto.source_return_id ?? null,
+    debitNoteId: dto.debit_note_id ?? null,
   };
 }
 

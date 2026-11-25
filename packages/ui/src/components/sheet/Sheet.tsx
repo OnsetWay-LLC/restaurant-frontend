@@ -256,10 +256,21 @@ export function SheetContent({
             event.preventDefault();
           }
         }}
-        onInteractOutside={(event) => {
+        /*
+         * Only a click outside closes the sheet.
+         * Focus leaving it (into a sheet opened
+         * from inside it, e.g. «New stock item»
+         * from a recipe) must not: it used to
+         * pop the unsaved-changes question over
+         * the inner sheet and lock it.
+         */
+        onPointerDownOutside={(event) => {
           if (shouldBlockClose()) {
             event.preventDefault();
           }
+        }}
+        onFocusOutside={(event) => {
+          event.preventDefault();
         }}
       >
         {/* Header */}

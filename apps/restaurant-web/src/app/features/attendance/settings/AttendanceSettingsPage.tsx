@@ -38,6 +38,7 @@ import {
   IconButton,
   InfoBanner,
   Input,
+  MapLinkField,
   PageHeader,
   SelectableCardGroup,
   Skeleton,
@@ -52,6 +53,12 @@ import {
 import {
   formatMinutes,
 } from "../../../lib/branch-time";
+
+import {
+  pointOfInputs,
+  resolveMapLink,
+  useMapLinkLabels,
+} from "../../../lib/map-link";
 
 import {
   useListUrlState,
@@ -236,6 +243,9 @@ export function AttendanceSettingsPage() {
     useWatch({
       control: form.control,
     }) as SettingsFormValues;
+
+  const mapLinkLabels =
+    useMapLinkLabels();
 
   const {
     errors,
@@ -537,6 +547,18 @@ export function AttendanceSettingsPage() {
                 "settings.location.description",
               )}
             >
+              <MapLinkField
+                id="settings-map-link"
+                labels={mapLinkLabels}
+                resolveShortLink={resolveMapLink}
+                current={pointOfInputs(values.lat, values.lng)}
+                onLocate={(point) => {
+                  const options = { shouldDirty: true, shouldValidate: true };
+
+                  form.setValue("lat", point.latitude.toFixed(6), options);
+                  form.setValue("lng", point.longitude.toFixed(6), options);
+                }}
+              />
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField
                   id="settings-lat"

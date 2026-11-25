@@ -51,6 +51,9 @@ import {
   watchAcks,
   type KitchenFeed,
 } from "./kitchen-stream";
+import {
+  tableLabel,
+} from "./table-label";
 
 const CHANGE_ICONS: Record<string, typeof Ban> = {
   void: Ban,
@@ -187,7 +190,7 @@ export function AcksPanel({ branchId, stationId, sound }: { branchId: string; st
           const waiting = ackWaiting(row, data.at, now);
           const escalated = isEscalated(row, waiting, data.data.escalateAfter);
           const Icon = CHANGE_ICONS[row.change_type] ?? AlertTriangle;
-          const place = row.table_code ? t("table", { code: row.table_code }) : null;
+          const place = row.table_code ? tableLabel(row.table_code, t) : null;
 
           return (
             <li key={row.id} className={`flex flex-col gap-3 rounded-card border-2 bg-surface p-4 ${escalated ? "border-danger" : "border-warning/60"}`}>

@@ -67,6 +67,23 @@ export function readPublicMenu(data: unknown): PublicMenu {
  * items only (no combos, QR §1.3), with their
  * picked options.
  */
+/*
+ * What the table QR lets this guest do now
+ * (docs/backend-requests/table-qr-mode-2026-11-19.md):
+ * - menuOnly: menu_and_call — calls + the menu
+ *   to look at, never a cart;
+ * - canOrder: ordering is open (anytime, or the
+ *   waiter opened the table);
+ * - waitsForWaiter: ordering opens once the
+ *   waiter opens the table (keep asking).
+ */
+export function tableQrAccess(session: { can_order?: boolean; table_qr_mode?: string | null; order_start?: string | null } | null | undefined): { menuOnly: boolean; canOrder: boolean; waitsForWaiter: boolean } {
+  const menuOnly = session?.table_qr_mode === "menu_and_call";
+  const canOrder = !menuOnly && (session?.order_start === "anytime" || session?.can_order !== false);
+
+  return { menuOnly, canOrder, waitsForWaiter: !menuOnly && !canOrder };
+}
+
 export function draftLines(cart: CartState): { item_id: string; quantity: number; modifiers: { group_id: string; option_id: string }[] }[] {
   return cart.lines
     .filter((line) => line.kind !== "combo")
@@ -118,6 +135,83 @@ export interface KioskOrder {
   can_retry: boolean;
   created_at: string;
   tracker_token: string | null;
+
+  /*
+   * Proposed (printer-setup-2026-11-23 §6–§7):
+   * the receipt the server prints on the kiosk's
+   * printer, and what the card terminal
+   * answered. All optional: without them the
+   * kiosk works as before.
+   */
+  receipt_print?: KioskReceiptPrint | null;
+  card_brand?: string | null;
+  card_last4?: string | null;
+  auth_code?: string | null;
+  txn_ref?: string | null;
+  subtotal?: string | null;
+  tax_total?: string | null;
+
+  /*
+   * Proposed (printer-setup §14): the paid
+   * order's e-invoice QR, the same shape as the
+   * POS invoice's `einvoice` (EIN §6–§7).
+   */
+  einvoice?: KioskEinvoice | null;
+}
+
+/*
+ * enabled:false, no payload → no QR; a
+ * placeholder QR prints with the "not a valid
+ * tax QR" line.
+ */
+export interface KioskEinvoice {
+  payload: string;
+  placeholder: boolean;
+}
+
+export function readKioskEinvoice(raw: unknown): KioskEinvoice | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+
+  const box = raw as Record<string, unknown>;
+  const payload = typeof box.qr_payload === "string" ? box.qr_payload.trim() : "";
+
+  if (box.enabled !== true || !payload || payload.length > 4000) return null;
+
+  return { payload, placeholder: box.is_placeholder !== false };
+}
+
+export type ReceiptPrintStatus = "queued" | "printed" | "failed";
+
+export interface KioskReceiptPrint {
+  status: ReceiptPrintStatus;
+  printer_name: string | null;
+}
+
+const RECEIPT_PRINT_STATUSES: readonly string[] = ["queued", "printed", "failed"];
+
+const shortText = (value: unknown, max: number): string | null => (typeof value === "string" && value.trim() ? value.trim().slice(0, max) : typeof value === "number" && Number.isFinite(value) ? String(value) : null);
+
+/*
+ * A kiosk order reply as the kiosk reads it:
+ * the new optional fields checked (a wrong one
+ * is dropped, never shown), the rest as sent.
+ */
+export function readKioskOrder(data: unknown): KioskOrder {
+  const box = (data && typeof data === "object" && !Array.isArray(data) ? data : {}) as Record<string, unknown>;
+  const print = box.receipt_print && typeof box.receipt_print === "object" ? (box.receipt_print as Record<string, unknown>) : null;
+  const last4 = shortText(box.card_last4, 24)?.replace(/\D/g, "").slice(-4) ?? "";
+
+  return {
+    ...(box as unknown as KioskOrder),
+    receipt_print: print && RECEIPT_PRINT_STATUSES.includes(String(print.status)) ? { status: print.status as ReceiptPrintStatus, printer_name: shortText(print.printer_name, 80) } : null,
+    card_brand: shortText(box.card_brand, 20),
+    card_last4: last4.length === 4 ? last4 : null,
+    auth_code: shortText(box.auth_code, 20),
+    txn_ref: shortText(box.txn_ref, 40),
+    subtotal: shortText(box.subtotal, 20),
+    tax_total: shortText(box.tax_total, 20),
+    einvoice: readKioskEinvoice(box.einvoice),
+  };
 }
 
 /*
@@ -223,6 +317,24 @@ export function readSlots(data: unknown): Slot[] {
   return (list as Partial<Slot>[])
     .filter((slot) => slot && slot.starts_at)
     .map((slot) => ({ time: String(slot.time ?? ""), starts_at: String(slot.starts_at), seats_left: Number(slot.seats_left) || 0, available: slot.available !== false && Number(slot.seats_left) > 0 }));
+}
+
+/*
+ * The owner's booking limits, when the reply
+ * says them (availability, or the
+ * DRC_PARTY_TOO_LARGE error): the largest party
+ * and how many days ahead (0 = today only).
+ */
+export interface BookingRules {
+  maxParty: number | null;
+  advanceDays: number | null;
+}
+
+export function readBookingRules(data: unknown): BookingRules {
+  const box = (data && typeof data === "object" ? data : {}) as { max_party_size?: unknown; advance_days?: unknown };
+  const whole = (value: unknown, min: number) => (value !== undefined && value !== null && value !== "" && Number.isInteger(Number(value)) && Number(value) >= min ? Number(value) : null);
+
+  return { maxParty: whole(box.max_party_size, 1), advanceDays: whole(box.advance_days, 0) };
 }
 
 /*

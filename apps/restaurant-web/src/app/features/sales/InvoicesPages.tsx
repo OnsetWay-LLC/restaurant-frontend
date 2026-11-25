@@ -344,7 +344,8 @@ export function InvoiceDetailPage() {
       })
       .catch((error) => {
         if (name === "post" && !shouldKeepIdempotencyKey(error)) postKey.renew();
-        showError(error);
+        // A stock shortage names the invoice line it hit.
+        showError(error, { lines: invoice.lines });
       });
   };
 
@@ -497,7 +498,7 @@ export function InvoiceDetailPage() {
         />
       )}
       {invoice && dialog === "void" && (
-        <VoidDialog title={t("invoices.voidTitle", { number })} description={t("invoices.voidHint")} onConfirm={(body) => action.mutateAsync({ id: invoice.id, action: "void", body })} onClose={() => setDialog(null)} successMessage={t("invoices.voided")} />
+        <VoidDialog title={t("invoices.voidTitle", { number })} description={`${t("invoices.voidHint")} ${t("invoices.voidStockNote")}`} onConfirm={(body) => action.mutateAsync({ id: invoice.id, action: "void", body })} onClose={() => setDialog(null)} successMessage={t("invoices.voided")} />
       )}
       {invoice && dialog === "write_off" && (
         <ReasonDialog

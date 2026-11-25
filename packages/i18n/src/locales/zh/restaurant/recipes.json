@@ -136,7 +136,12 @@
     "toleranceHint": "单份可以偏差多少。默认 5%。",
     "portionRange": "允许的单份：{{min}} – {{max}}",
     "notes": "备注",
-    "saved": "已保存"
+    "saved": "已保存",
+    "inputLabel": "投入批次的总重量",
+    "inputHint": "一次真实试做批次投入的全部重量，以产出单位计。例如 6.6 千克。",
+    "inputFilled": "已按配料合计填写（{{qty}}）。如实际批次不同请修改。",
+    "outputLabel": "实际产出重量",
+    "outputHint": "同一批次烹饪后得到的成品重量。例如 5.2 千克 → 实际产出率 79%。"
   },
   "ingredients": {
     "title": "食材",
@@ -167,7 +172,9 @@
     "removed": "食材已删除",
     "edit": "修改 {{name}}",
     "remove": "删除 {{name}}",
-    "duplicate": "该配料已在配方中。请改为修改其数量。"
+    "duplicate": "该配料已在配方中。请改为修改其数量。",
+    "create": "新建库存商品",
+    "createNamed": "将“{{name}}”添加为库存商品"
   },
   "warnings": {
     "title": "提交前请检查",
@@ -177,7 +184,8 @@
     "DUPLICATE_INGREDIENT": "同一物品出现在两行：建议合并",
     "OUTPUT_ABOVE_INPUT": "产出量大于投入量",
     "YIELD_VARIANCE": "实际出品率与预期相差很大",
-    "YIELD_DATA_MISSING": "预制配方在批准前需要填写整批的投入量和产出量"
+    "YIELD_DATA_MISSING": "预制配方在批准前需要填写整批的投入量和产出量",
+    "goToIngredients": "转到配料"
   },
   "errors": {
     "positive": "请输入大于零的数字。",
@@ -330,7 +338,12 @@
     "portionLine": "{{size}}（{{min}} – {{max}}）",
     "portionFromRecipe": "单份大小来自配方，请在配方里修改。",
     "saved": "摆盘卡已保存",
-    "minutes_other": "{{count}} 分钟"
+    "minutes_other": "{{count}} 分钟",
+    "stepsTitle": "制作方法",
+    "stepsHint": "厨房屏幕随配方显示的烹饪步骤。每行一步。",
+    "steps": "制作步骤",
+    "notConnected": "未连接",
+    "stepsPending": "保存步骤需等待服务器支持。在此之前，请写在下方的摆盘说明中。"
   },
   "auto86": {
     "title": "Auto 86",
@@ -512,7 +525,10 @@
     "warnings": {
       "YIELD_VARIANCE": "实际产量与计划相差很大。",
       "COST_MISSING": "有食材没有成本，所以实际成本更高。"
-    }
+    },
+    "reopenOrderFirst": "请先重新打开订单",
+    "reopenOrderFirstHint": "生产订单 {{order}} 已关闭。重新打开会冲销其生产差异分录，然后再冲销此批次。",
+    "reopenOrderFirstHintNoNumber": "其生产订单已关闭。重新打开会冲销其生产差异分录，然后再冲销此批次。"
   },
   "report": {
     "title": "食材成本率",

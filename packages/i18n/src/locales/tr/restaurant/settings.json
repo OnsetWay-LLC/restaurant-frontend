@@ -167,7 +167,6 @@
     "tested": "Test sayfası {{name}} yazıcısına gönderildi.",
     "empty": "Bu şubede henüz yazıcı yok.",
     "emptyHint": "Mutfak yazıcısını ağ adresiyle ekleyin, sonra mutfak ayarlarında bir istasyona bağlayın.",
-    "purposeKitchen": "Mutfak fişleri",
     "inactive": "Kapalı",
     "address": "Ağ adresi",
     "noAddress": "Henüz adres yok",
@@ -182,25 +181,52 @@
     "devicesStep3": "Orada bir test sayfası yazdırın. Bu uygulamadan yazdırılan raporlar ve faturalar antetli kâğıdın kâğıt boyutunu kullanır.",
     "openPos": "Kasayı aç",
     "openKds": "Mutfak ekranını aç",
-    "notConnected": "Henüz bağlı değil",
     "name": "Ad",
     "nameHint": "Personelin hangi yazıcı olduğunu anlaması için, örneğin Izgara yazıcısı.",
     "nameError": "2 ile 100 karakter kullanın.",
     "host": "IP adresi",
-    "hostHint": "Cihazsız bir test yazıcısı için boş bırakın.",
+    "hostHint": "Yazıcının restoran ağındaki adresi (ayar çıktısında yazar).",
     "hostError": "Boşluksuz bir IP adresi veya yazıcı adı kullanın.",
     "port": "Port",
     "portError": "IP adresiyle birlikte 1 ile 65535 arasında bir port kullanın.",
     "active": "Yazıcı açık",
-    "pendingTitle": "Yakında",
-    "pendingHint": "Sunucu bunu henüz yazıcı başına saklamıyor. O zamana kadar her cihaz bağlantısını ve kâğıdını Cihaz bölümünde ayarlar.",
     "purpose": "Amaç",
     "connection": "Bağlantı türü",
-    "connectionNetwork": "Ağ yazıcısı",
     "paper": "Kâğıt",
-    "paper80": "80 mm",
     "save": "Kaydet",
-    "saved": "Yazıcı kaydedildi."
+    "saved": "Yazıcı kaydedildi.",
+    "defaultBadge": "Varsayılan",
+    "deviceId": "Cihaz kimliği",
+    "purposeHint": "Kendi yazıcısı olmayan mutfak istasyonları, varsayılan mutfak fişi yazıcısından yazdırır.",
+    "receiptsNote": "Yazıcıyla birlikte kaydedilir. POS'tan bu yazıcıya fiş yazdırma henüz bağlı değil.",
+    "hostRequired": "Yazıcının IP adresini girin.",
+    "deviceError": "Cihaz kimliğini girin.",
+    "copies": "Kopya sayısı",
+    "isDefault": "Bu amaç için varsayılan yazıcı",
+    "isDefaultHint": "Başka seçim yoksa «{{purpose}}» için kullanılır. İşaretlemek öncekinin işaretini kaldırır.",
+    "purposes": {
+      "kitchen_tickets": "Mutfak fişleri",
+      "customer_receipts": "Müşteri fişleri",
+      "reports": "Raporlar",
+      "labels": "Etiketler"
+    },
+    "connections": {
+      "network": "Ağ",
+      "usb": "USB",
+      "bluetooth": "Bluetooth"
+    },
+    "papers": {
+      "80mm": "80 mm",
+      "58mm": "58 mm",
+      "a4": "A4",
+      "a5": "A5"
+    },
+    "deviceHint": {
+      "usb": "Cihazın gördüğü USB adı veya portu, örn. USB001.",
+      "bluetooth": "Yazıcının Bluetooth adresi, örn. 00:11:22:33:44:55."
+    },
+    "copiesCount_one": "1 kopya",
+    "copiesCount_other": "{{count}} kopya"
   },
   "receipts": {
     "title": "Fiş yazdırma",

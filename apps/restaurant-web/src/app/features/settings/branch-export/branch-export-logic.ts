@@ -68,8 +68,8 @@ export interface ExportManifest {
   empty_tables?: unknown[];
   excluded_tables?: unknown[];
   late_foreign_keys?: unknown[];
-  last_migration?: string | null;
-  checksum?: string | null;
+  last_migration?: unknown;
+  checksum?: unknown;
 }
 
 export interface BranchExportJob {
@@ -177,16 +177,46 @@ export function toPage(data: unknown): ExportPage {
  * count (never the raw table name when a
  * title exists).
  */
+/*
+ * Server values shown as text: a string or a
+ * number as it is; an object by its usual
+ * name fields (or nothing). An object handed
+ * straight to the screen crashes the page.
+ */
+export function plainText(value: unknown): string | null {
+  if (value === null || value === undefined) return null;
+  if (typeof value === "string") return value.trim() || null;
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") return String(value);
+
+  if (Array.isArray(value)) {
+    const parts = value.map(plainText).filter((part): part is string => Boolean(part));
+
+    return parts.length ? parts.join(", ") : null;
+  }
+
+  if (typeof value === "object") {
+    const box = value as Record<string, unknown>;
+
+    for (const key of ["message", "text", "title_ar", "title", "name", "label", "value", "id", "code"]) {
+      const found = plainText(box[key]);
+
+      if (found) return found;
+    }
+  }
+
+  return null;
+}
+
 export function manifestTables(manifest: ExportManifest | null | undefined, arabic: boolean): { key: string; title: string; reference: boolean; rows: string | number | null }[] {
   return listOf<ManifestTable>(manifest?.tables).map((row, index) => {
-    const name = row.name ?? row.table ?? "";
-    const title = (arabic ? row.title_ar || row.title : row.title || row.title_ar) || name;
+    const name = plainText(row.name) ?? plainText(row.table) ?? "";
+    const title = (arabic ? plainText(row.title_ar) || plainText(row.title) : plainText(row.title) || plainText(row.title_ar)) || name;
 
     return {
       key: `${row.group ?? "branch"}:${name || index}`,
       title,
       reference: row.group === "reference",
-      rows: row.rows ?? row.row_count ?? null,
+      rows: typeof row.rows === "number" ? row.rows : typeof row.row_count === "number" ? row.row_count : plainText(row.rows) ?? plainText(row.row_count),
     };
   });
 }

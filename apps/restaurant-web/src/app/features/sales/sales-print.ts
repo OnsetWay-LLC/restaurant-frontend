@@ -22,6 +22,8 @@ import type {
 
 import {
   escapeHtml,
+  freeQtyOf,
+  hasFreeQty,
   nonZeroAmount,
   numberOf,
   runningBalances,
@@ -45,6 +47,12 @@ export interface PrintContext {
   lang: string;
   branchName: string;
   customerName: string;
+  /*
+   * The branch's zone for the issue time in
+   * the report footer (missing = this
+   * device's).
+   */
+  timeZone?: string;
 }
 
 const STYLE = `
@@ -80,8 +88,10 @@ export function printInvoice(invoice: Invoice, customer: SalCustomer | null | un
   const no = numberOf(invoice);
   // O1 §4: the legal seller's name and tax number head the invoice.
   const seller = sellerLine(invoice.seller);
+  // Free qty gets its own column only when some line has it.
+  const withFree = hasFreeQty(invoice.lines);
   const lines = (invoice.lines ?? [])
-    .map((line) => `<tr>${cell(line.item_name || line.description || "—")}${cell(line.qty, true)}${cell(money(line.unit_price), true)}${cell(money(line.discount_amount ?? "0"), true)}${cell(money(line.line_total ?? null), true)}</tr>`)
+    .map((line) => `<tr>${cell(line.item_name || line.description || "—")}${cell(line.qty, true)}${withFree ? cell(freeQtyOf(line) ?? "—", true) : ""}${cell(money(line.unit_price), true)}${cell(money(line.discount_amount ?? "0"), true)}${cell(money(line.line_total ?? null), true)}</tr>`)
     .join("");
   const total = (label: string, value: string | null | undefined, strong = false) => (value == null ? "" : `<tr${strong ? ' class="strong"' : ""}>${cell(label)}${cell(money(value), true)}</tr>`);
 
@@ -96,7 +106,7 @@ export function printInvoice(invoice: Invoice, customer: SalCustomer | null | un
       <tr>${cell(t("fields.poReference"))}${cell(invoice.po_reference ?? "—")}${cell(t("fields.currency"))}${cell(invoice.currency_code ?? "—")}</tr>
     </tbody></table>
     <h2>${escapeHtml(t("lines.title"))}</h2>
-    <table><thead><tr><th>${escapeHtml(t("fields.item"))}</th><th class="num">${escapeHtml(t("fields.qty"))}</th><th class="num">${escapeHtml(t("fields.unitPrice"))}</th><th class="num">${escapeHtml(t("fields.discount"))}</th><th class="num">${escapeHtml(t("fields.lineTotal"))}</th></tr></thead><tbody>${lines}</tbody></table>
+    <table><thead><tr><th>${escapeHtml(t("fields.item"))}</th><th class="num">${escapeHtml(t("fields.qty"))}</th>${withFree ? `<th class="num">${escapeHtml(t("lines.freeQty"))}</th>` : ""}<th class="num">${escapeHtml(t("fields.unitPrice"))}</th><th class="num">${escapeHtml(t("fields.discount"))}</th><th class="num">${escapeHtml(t("fields.lineTotal"))}</th></tr></thead><tbody>${lines}</tbody></table>
     <table class="totals"><tbody>
       ${total(t("fields.subtotal"), invoice.subtotal)}
       ${total(t("fields.discount"), invoice.discount_total)}
@@ -111,7 +121,7 @@ export function printInvoice(invoice: Invoice, customer: SalCustomer | null | un
     ${einvoiceBlock(ctx, einvoice)}
   `;
 
-  printHtml(page(ctx, no, body));
+  printHtml(page(ctx, no, body), { lang: ctx.lang, timeZone: ctx.timeZone });
 }
 
 export function printStatement(statement: Statement, range: { from: string; to: string }, ctx: PrintContext): void {
@@ -135,5 +145,5 @@ export function printStatement(statement: Statement, range: { from: string; to: 
     </tbody></table>
   `;
 
-  printHtml(page(ctx, t("print.statementTitle"), body));
+  printHtml(page(ctx, t("print.statementTitle"), body), { lang: ctx.lang, timeZone: ctx.timeZone });
 }

@@ -1,0 +1,275 @@
+{
+  "labels": {
+    "open": "Guia",
+    "close": "Fechar",
+    "flows": "O que pode fazer aqui",
+    "tips": "Dicas",
+    "result": "Resultado:",
+    "example": "Exemplo:",
+    "story": "História de utilizador"
+  },
+  "pages": {
+    "live": {
+      "title": "Guia do quadro da cozinha ao vivo",
+      "intro": "Os pedidos enviados à cozinha pelo POS, QR da mesa, quiosque ou entrega aparecem aqui como talões, encaminhados para a sua estação. Cada item tem os seus próprios botões, por isso marca o trabalho prato a prato.",
+      "story": "Como cozinheiro de linha, quero ver cada pedido assim que chega à minha estação e marcar cada prato enquanto o preparo, para que nada fique esquecido; como expedidor, quero ver o que está pronto para o enviar a tempo.",
+      "flows": {
+        "setup": {
+          "title": "Preparar o ecrã",
+          "steps": {
+            "1": "Escolha a «Filial» (só aparece se trabalhar em mais de uma) e a «Estação», ou mantenha «Todas as estações». Este dispositivo memoriza-as.",
+            "2": "Escolha o que mostrar: «Todos os abertos», «Em preparo» (itens em espera ou a cozinhar) ou «Pronto» (pratos à espera de serem servidos).",
+            "3": "Toque em «Ativar som» para ouvir um aviso a cada novo talão, e dois quando uma estação entra em hora de pico.",
+            "4": "Toque em «Ecrã inteiro» para esconder tudo o resto num monitor de cozinha."
+          },
+          "example": "No ecrã da grelha: estação «Grelha», «Todos os abertos», som ativado, ecrã inteiro.",
+          "result": "Os novos talões chegam sozinhos; «Ao vivo» significa que a ligação está ativa e «Atualiza a cada poucos segundos» que está a recuperar."
+        },
+        "cook": {
+          "title": "Preparar um item: iniciar, pronto, feito",
+          "steps": {
+            "1": "Leia o talão: número do pedido, mesa ou tipo de pedido, quantidade e nome de cada item, as suas opções (+) e a nota.",
+            "2": "Toque em «Iniciar» no item quando o começar; mostra «A cozinhar».",
+            "3": "Toque em «Pronto» quando o prato estiver empratado; mostra «Pronto».",
+            "4": "Toque em «Feito» quando o prato sai do passe; mostra «Servido».",
+            "5": "Tocou em «Feito» por engano? Toque em «Recuperar» no item enquanto o botão estiver visível."
+          },
+          "example": "Pedido #27, mesa T4: 2 × Grelhada mista. «Iniciar» às 12:05, «Pronto» às 12:14, «Feito» quando o empregado a levanta.",
+          "result": "Quando todos os itens estão servidos ou cancelados, o talão sai do quadro e as linhas passam para o «Arquivo»."
+        },
+        "void": {
+          "title": "Cancelar um item em preparação",
+          "steps": {
+            "1": "Num item «A cozinhar», toque em «Pedir cancelamento».",
+            "2": "Escreva o «Motivo» (pelo menos 3 caracteres) e toque em «Pedir cancelamento».",
+            "3": "O item mostra «Cancelamento pedido»; um supervisor toca em «Confirmar cancelamento» ou «Manter»."
+          },
+          "example": "O cliente mudou de ideias com o bife já na grelha: motivo «cliente cancelou na mesa».",
+          "result": "Depois de confirmado, o item mostra «Cancelado»; se a conta tiver de mudar, o ecrã avisa que o caixa tem de a atualizar."
+        },
+        "report": {
+          "title": "Comunicar um esgotado ou desperdício",
+          "steps": {
+            "1": "Toque no botão «…» ao lado do item.",
+            "2": "Para um item que já não consegue fazer, escolha «Esgotado», o «Motivo» e toque em «Comunicar esgotado».",
+            "3": "Para comida deitada fora, escolha «Desperdício», o «Motivo», indique a «Quantidade» (vazia para o item inteiro), junte uma «Nota» se for preciso e toque em «Registar desperdício»."
+          },
+          "example": "Acabou o peixe: «Esgotado», motivo «Sem stock». Uma pizza queimada: «Desperdício», motivo «Queimado», quantidade 1.",
+          "result": "Um item esgotado deixa de ser vendido até voltar; o desperdício fica registado para revisão do controlo de qualidade."
+        },
+        "ticket": {
+          "title": "Gerir um talão inteiro",
+          "steps": {
+            "1": "«Prioridade»: escolha «Normal», «Alta» ou «Urgente» e toque em «Guardar»; os talões urgentes sobem para o topo de todos os ecrãs.",
+            "2": "«Passar para outra estação» (ícone de setas): escolha a «Estação» e confirme.",
+            "3": "«Imprimir de novo» (ícone de impressora): mantenha «A impressora da estação» ou escolha outra «Impressora».",
+            "4": "«Tempos»: toque em «Lançar já» num tempo «Retido» para o enviar, ou em «Reter» para parar um já enviado.",
+            "5": "«Histórico do talão» (ícone de relógio): quem fez o quê no talão e quando."
+          },
+          "example": "Uma mesa VIP: ponha o pedido #31 em «Urgente» e passe a salada para a estação «Frio».",
+          "result": "A alteração aparece logo em todos os ecrãs da cozinha."
+        },
+        "recipe": {
+          "title": "Abrir a receita de um item",
+          "steps": {
+            "1": "Toque no nome do item ou no ícone do livro ao lado.",
+            "2": "Veja a foto, os tempos de preparação e cozedura, «Porção:», «Servir em:», os «Ingredientes», o «Modo de preparação» e o «Empratamento»."
+          },
+          "example": "Pedido de 3 × Shawarma de frango: os ingredientes já aparecem multiplicados para 3 pratos.",
+          "result": "As quantidades seguem a quantidade pedida; para experimentar outro número use a vista «Receitas»."
+        }
+      },
+      "tips": {
+        "1": "O relógio do talão conta desde o envio; fica amarelo («Atrasando») e depois vermelho («Atrasado») nos limites da estação definidos em «Definições».",
+        "2": "Uma faixa vermelha de «Alergia» num talão vem antes de tudo: leia-a antes de começar.",
+        "3": "«Alterações a confirmar» aparece quando o caixa altera um item que já tem: veja o talão e toque em «Entendi». Se ninguém confirmar, um gerente é avisado.",
+        "4": "«Recuperar» só é permitido pouco tempo depois de «Feito»; depois disso só o chefe de cozinha o pode fazer.",
+        "5": "Os botões que não vê precisam de permissão: prioridade e mudança de estação, reimpressão, lançar tempos e confirmar cancelamentos são do gerente de cozinha ou do chefe de cozinha."
+      }
+    },
+    "recipes": {
+      "title": "Guia do livro de receitas",
+      "intro": "Todas as receitas aprovadas desta filial no ecrã da cozinha: pratos e preparações. Quando a filial tem a sua própria cópia aprovada, esta substitui a receita da sede.",
+      "story": "Como chef, quero a receita aprovada com as quantidades exatas à minha frente para que cada prato tenha o mesmo sabor e aspeto; como chefe de cozinha, quero que os novos a sigam sem me perguntar.",
+      "flows": {
+        "find": {
+          "title": "Encontrar uma receita",
+          "steps": {
+            "1": "Escreva em «Pesquisar receitas».",
+            "2": "Escolha «Todas», «Pratos» ou «Preparações» para reduzir a lista.",
+            "3": "Toque num cartão de receita para o abrir."
+          },
+          "example": "Pesquise «húmus» e escolha «Preparações» para encontrar a base de húmus feita de manhã."
+        },
+        "read": {
+          "title": "Ler e escalar uma receita",
+          "steps": {
+            "1": "Veja a foto, os minutos de preparação e cozedura, «Porção:» e «Servir em:».",
+            "2": "Em «Quantos pratos?» (ou «Quantos lotes?» nas preparações) toque em «Mais» ou «Menos».",
+            "3": "Pese os «Ingredientes»: as quantidades seguem o número escolhido; os «opcional» podem ficar de fora.",
+            "4": "Siga o «Modo de preparação» passo a passo e depois o «Empratamento»."
+          },
+          "example": "Sopa de lentilhas para 6 pratos: toque em «Mais» cinco vezes e os ingredientes são multiplicados por 6.",
+          "result": "Nada é guardado: o número só muda o que lê no ecrã."
+        }
+      },
+      "tips": {
+        "1": "«Sem receitas aprovadas para esta filial»: uma receita aparece aqui depois de aprovada em «Aprovações de receitas» na app do restaurante.",
+        "2": "«Ainda sem passos de preparação»: o chef adiciona-os na página da receita, em «Ficha de empratamento»; até lá, siga as instruções de empratamento.",
+        "3": "«Não pode ver receitas»: peça ao proprietário que dê ao seu perfil de cozinha permissão para ver receitas.",
+        "4": "A partir de um talão, a receita abre já escalada para a quantidade pedida."
+      }
+    },
+    "overview": {
+      "title": "Guia das estações",
+      "intro": "A carga de todas as estações da filial num relance, com sugestões para repartir o trabalho. Atualiza-se sozinha a cada poucos segundos.",
+      "story": "Como gerente de cozinha, quero ver que estação está sobrecarregada para mudar trabalho ou iniciar a hora de pico antes que os pedidos se atrasem.",
+      "flows": {
+        "read": {
+          "title": "Ler a carga de uma estação",
+          "steps": {
+            "1": "Cada cartão mostra os talões abertos e quantos estão atrasados.",
+            "2": "Leia «Carga»: verde está bem, amarelo a partir de 70 %, vermelho a 100 % ou mais.",
+            "3": "Um distintivo «Hora de pico» indica que a estação está em modo de hora de pico."
+          },
+          "example": "«Grelha»: 14 talões, 3 atrasados, carga 120 % (vermelho); «Frio»: 4 talões, carga 35 %."
+        },
+        "rush": {
+          "title": "Iniciar ou terminar a hora de pico",
+          "steps": {
+            "1": "Toque em «Iniciar hora de pico» no cartão da estação.",
+            "2": "Quando a pressão passar, toque em «Terminar hora de pico»."
+          },
+          "example": "Sexta às 20h, a grelha está cheia: «Iniciar hora de pico» na «Grelha».",
+          "result": "Em hora de pico os talões da estação aparecem mais compactos; uma hora de pico iniciada à mão fica ativa até a terminar."
+        },
+        "share": {
+          "title": "Repartir o trabalho",
+          "steps": {
+            "1": "Leia «Sugestões para repartir o trabalho», como «Passar 2 talões de Grelha para Quente».",
+            "2": "Vá a «Ao vivo» e use «Passar para outra estação» nos talões que escolher."
+          },
+          "example": "Passe 2 talões da grelha para a estação «Quente», que está a 30 %.",
+          "result": "Nada muda sozinho: as pessoas decidem."
+        }
+      },
+      "tips": {
+        "1": "«Iniciar hora de pico» e «Terminar hora de pico» só aparecem a quem pode configurar estações (gerente de cozinha, chefe de cozinha).",
+        "2": "Uma estação também entra sozinha em hora de pico ao atingir o número de «Hora de pico a partir de» definido em «Definições».",
+        "3": "Toque em «Atualizar» para atualizar já."
+      }
+    },
+    "printing": {
+      "title": "Guia da impressão da cozinha",
+      "intro": "Os trabalhos de impressão e as impressoras da cozinha da filial. Um trabalho falhado é tentado de novo 3 vezes e depois enviado para a impressora de reserva da estação.",
+      "story": "Como gerente de cozinha, quero que cada talão seja impresso na estação certa e que as falhas passem para uma impressora de reserva, para que nenhum pedido se perca quando uma impressora encrava.",
+      "flows": {
+        "jobs": {
+          "title": "Acompanhar os trabalhos de impressão",
+          "steps": {
+            "1": "Em «Trabalhos de impressão», escolha «Todos», «Em espera», «Impresso», «Falhou» ou «Enviado para a reserva».",
+            "2": "Cada trabalho mostra o pedido, a impressora e o número de tentativas.",
+            "3": "Toque em «Imprimir de novo» num trabalho para o reimprimir.",
+            "4": "Toque em «Imprimir agora os trabalhos em espera» para enviar a fila às impressoras."
+          },
+          "example": "Filtro «Falhou»: o pedido #42 falhou 3 vezes na impressora da grelha; toque em «Imprimir de novo» depois de repor o papel.",
+          "result": "Os trabalhos reimpressos têm o distintivo «Reimprimir»."
+        },
+        "add": {
+          "title": "Adicionar uma impressora da cozinha",
+          "steps": {
+            "1": "Em «Impressoras da cozinha», toque em «Adicionar impressora».",
+            "2": "Indique o «Nome» (pelo menos 2 caracteres) e o «Endereço» de rede, se tiver.",
+            "3": "Mantenha «Em uso» ligado e toque em «Guardar».",
+            "4": "Toque em «Testar» na impressora para enviar uma página de teste."
+          },
+          "example": "Nome «Impressora grelha», endereço 192.168.1.50, em uso.",
+          "result": "Atribua-a às estações em «Definições» → «Estações»."
+        },
+        "edit": {
+          "title": "Editar ou desligar uma impressora",
+          "steps": {
+            "1": "Toque no lápis ao lado da impressora.",
+            "2": "Altere o nome ou o endereço, ou desligue «Em uso», e toque em «Guardar»."
+          },
+          "example": "Desligue a «Impressora bar» enquanto é reparada; mostra «Desligada»."
+        }
+      },
+      "tips": {
+        "1": "Sem impressora, os talões só aparecem no ecrã.",
+        "2": "«Impressora de teste (só escreve no registo)» é uma impressora de teste que não imprime nada em papel.",
+        "3": "«Não tem acesso à impressão da cozinha.» significa que o seu perfil não tem permissão de impressão.",
+        "4": "Adicionar, editar, testar e «Imprimir agora os trabalhos em espera» precisam da permissão de gestão de impressoras."
+      }
+    },
+    "settings": {
+      "title": "Guia das definições da cozinha",
+      "intro": "As regras de tempo da cozinha da filial (tempo-meta, cores do relógio, hora de pico, recuperar, tempos), os valores e impressoras de cada estação, e a impressora e o papel deste dispositivo.",
+      "story": "Como chefe de cozinha, quero definir quanto tempo cada estação deve levar e quando o relógio avisa, para que a equipa veja num relance que pedidos se estão a atrasar.",
+      "flows": {
+        "branch": {
+          "title": "Definir os valores da filial",
+          "steps": {
+            "1": "Em «Valores predefinidos da filial», indique o «Tempo-meta (minutos)».",
+            "2": "Defina «Amarelo a (% da meta)» e «Vermelho a (% da meta)»; o vermelho tem de ser mais alto do que o amarelo.",
+            "3": "Defina «Hora de pico a partir de (talões abertos)» e «Fim da hora de pico abaixo de (% do nível de pico)».",
+            "4": "Defina «Recuperar permitido durante (segundos)» e «Próximo tempo após (segundos)».",
+            "5": "Ligue ou desligue «Reter os tempos seguintes» e toque em «Guardar»."
+          },
+          "example": "Meta 12 minutos, amarelo a 70 %, vermelho a 100 %, hora de pico a partir de 15 talões, recuperar durante 90 segundos.",
+          "result": "Os relógios de todos os talões seguem os novos valores."
+        },
+        "station": {
+          "title": "Dar a uma estação os seus valores e impressoras",
+          "steps": {
+            "1": "Em «Estações», toque no lápis de uma estação.",
+            "2": "Preencha só o que muda: «Tempo-meta (minutos)», amarelo, vermelho, «Hora de pico a partir de». Deixe um campo vazio para usar o valor da filial.",
+            "3": "Escolha a «Impressora» e uma «Impressora de reserva» diferente.",
+            "4": "Toque em «Guardar»."
+          },
+          "example": "«Grelha»: meta 15 minutos, impressora «Impressora grelha», reserva «Impressora passe».",
+          "result": "Os valores herdados da filial têm o distintivo «Predefinido»."
+        },
+        "device": {
+          "title": "Definir a impressora e o papel deste ecrã",
+          "steps": {
+            "1": "Em «Impressora e papel», escolha como este dispositivo chega à impressora: «Impressora do sistema», «Impressora de rede», «Bluetooth» ou «USB».",
+            "2": "Para uma impressora de rede, indique o «Endereço IP da impressora» e a «Porta».",
+            "3": "Escolha o «Papel» (80 mm, 58 mm, A4 ou A5) e as «Cópias de cada impressão».",
+            "4": "Toque em «Imprimir página de teste»."
+          },
+          "example": "Impressora de rede 192.168.1.60, porta 9100, papel 80 mm, 1 cópia.",
+          "result": "Guardado apenas neste dispositivo."
+        }
+      },
+      "tips": {
+        "1": "«Pode ver estas definições, mas não as alterar.» significa que o seu perfil não pode configurar estações.",
+        "2": "A impressora de reserva é usada após 3 tentativas falhadas na principal.",
+        "3": "As impressoras das estações imprimem talões pela fila do servidor; «Impressora e papel» é só para o que este ecrã imprime por si.",
+        "4": "Com «Reter os tempos seguintes» ligado, só o primeiro tempo é enviado logo; os outros esperam ser lançados."
+      }
+    },
+    "archive": {
+      "title": "Guia do arquivo da cozinha",
+      "intro": "O que a cozinha terminou: cada vez que um item ficou pronto, foi servido ou cancelado, mais as linhas antigas arquivadas automaticamente.",
+      "story": "Como gerente de cozinha, quero rever o que cada estação fez e cancelou para responder a uma reclamação ou verificar um turno.",
+      "flows": {
+        "search": {
+          "title": "Consultar o arquivo",
+          "steps": {
+            "1": "Defina «De» e «Até» (ambos hoje por predefinição) e toque em «Atualizar».",
+            "2": "Escolha uma «Estação» no topo para ver só as suas linhas, ou «Todas as estações».",
+            "3": "Leia a tabela: «Hora», «Pedido», «Item», «O que aconteceu» e «Estação»."
+          },
+          "example": "De ontem a hoje, estação «Grelha»: pedido #18, 1 × Kebab, «Cancelado» às 21:40.",
+          "result": "As linhas mais recentes aparecem primeiro."
+        }
+      },
+      "tips": {
+        "1": "A data de início tem de ser igual ou anterior à data de fim.",
+        "2": "As linhas aparecem aqui quando ficam prontas, servidas ou canceladas; o trabalho aberto fica em «Ao vivo».",
+        "3": "«Arquivado automaticamente» marca linhas antigas fechadas pelo processo noturno."
+      }
+    }
+  }
+}

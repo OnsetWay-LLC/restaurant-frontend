@@ -3,7 +3,15 @@ import {
 } from "@onsetway/api-client";
 
 import {
+  isValidMapPoint,
+  parseMapLink,
+  roundCoordinate,
+  type MapPoint,
+} from "@onsetway/ui/map-link";
+
+import {
   directSession,
+  errorCode,
 } from "../guest-api";
 
 import type {
@@ -130,3 +138,36 @@ export const addFavorite = async (itemId: string) => sPut(`${D}/me/favorites/${i
 export const removeFavorite = async (itemId: string) => sDelete(`${D}/me/favorites/${id(itemId)}`);
 export const myLoyalty = async () => readLoyalty(await sGet(`${D}/me/loyalty`));
 export const myReservations = async () => readReservations(await sGet(`${D}/me/reservations`));
+
+// ---------- a Google Maps link → the delivery pin ----------
+export type MapLinkFailure = "invalid" | "noCoordinates" | "ambiguous" | "outOfRange" | "unreachable";
+
+/*
+ * A pasted Google Maps link (or "31.95, 35.91"):
+ * a full link is read here; a short one
+ * (maps.app.goo.gl, shared from the phone) goes
+ * through POST /geo/resolve-map-link (proposed;
+ * the dev gateway mocks it).
+ */
+export async function pointOfMapLink(raw: string): Promise<{ point: MapPoint } | { failure: MapLinkFailure }> {
+  const parsed = parseMapLink(raw);
+
+  if (parsed.kind === "point") return { point: { latitude: parsed.latitude, longitude: parsed.longitude } };
+  if (parsed.kind !== "short") return { failure: parsed.kind === "empty" ? "invalid" : parsed.kind };
+
+  try {
+    const { data } = await client().post<{ latitude?: unknown; longitude?: unknown; resolved_url?: unknown }>("/geo/resolve-map-link", { url: parsed.url });
+    const latitude = Number(data?.latitude ?? Number.NaN);
+    const longitude = Number(data?.longitude ?? Number.NaN);
+
+    if (isValidMapPoint(latitude, longitude)) return { point: { latitude: roundCoordinate(latitude), longitude: roundCoordinate(longitude) } };
+
+    const again = typeof data?.resolved_url === "string" ? parseMapLink(data.resolved_url) : null;
+
+    return again?.kind === "point" ? { point: { latitude: again.latitude, longitude: again.longitude } } : { failure: "noCoordinates" };
+  } catch (error) {
+    const code = errorCode(error);
+
+    return { failure: code === "MAP_LINK_INVALID" ? "invalid" : code === "MAP_LINK_NO_COORDINATES" ? "noCoordinates" : "unreachable" };
+  }
+}

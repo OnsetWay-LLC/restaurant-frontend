@@ -20,6 +20,10 @@ import {
   useMoney,
 } from "../../lib/money";
 
+import {
+  useReportTimeZones,
+} from "../../lib/use-report-time-zone";
+
 import type {
   PrintContext,
 } from "./sales-print";
@@ -65,6 +69,7 @@ export function usePrintContext(): (extra: { branchId?: string | null; customerN
   const { format } = useMoney();
   const day = useDay();
   const branchName = useBranchName();
+  const zoneOf = useReportTimeZones();
 
   return ({ branchId, customerName }) => ({
     t: (key, values) => t(key, values),
@@ -74,5 +79,6 @@ export function usePrintContext(): (extra: { branchId?: string | null; customerN
     lang: i18n.resolvedLanguage ?? "en",
     branchName: branchName(branchId),
     customerName,
+    timeZone: zoneOf(branchId),
   });
 }

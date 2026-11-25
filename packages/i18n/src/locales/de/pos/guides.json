@@ -1,0 +1,410 @@
+{
+  "labels": {
+    "open": "Anleitung",
+    "close": "Schließen",
+    "flows": "Was Sie hier tun können",
+    "tips": "Tipps",
+    "result": "Ergebnis:",
+    "example": "Beispiel:",
+    "story": "User Story"
+  },
+  "pages": {
+    "floor": {
+      "title": "Anleitung: Tische",
+      "intro": "Der Live-Tischplan Ihrer Filiale: Status, Gäste und offene Bestellung jedes Tisches. Starten Sie hier Bestellungen im Restaurant oder mit den Schaltflächen oben eine Mitnahme- oder Drive-in-Bestellung.",
+      "story": "Als Kellner möchte ich sehen, welche Tische frei, besetzt oder reserviert sind, damit ich Gäste schnell platziere und ihre Bestellung am richtigen Tisch öffne. Als Schichtleiter möchte ich Tische zusammenlegen, sperren und freigeben, damit der Plan der Wirklichkeit entspricht.",
+      "flows": {
+        "seat": {
+          "title": "Gäste platzieren und Bestellung öffnen",
+          "steps": {
+            "1": "Wählen Sie einen Bereich oder lassen Sie „Alle“.",
+            "2": "Tippen Sie auf einen Tisch mit „Frei“.",
+            "3": "Stellen Sie die Anzahl „Gäste“ mit + und − ein.",
+            "4": "Tippen Sie auf „Bestellung öffnen“.",
+            "5": "Die Ansicht wechselt zu „Neue Bestellung“ mit bereits gewähltem Tisch: Fügen Sie die Artikel hinzu."
+          },
+          "example": "Tisch T4 mit 4 Plätzen, eine Familie zu dritt: Gäste auf 3 setzen und die Bestellung öffnen.",
+          "result": "Der Tisch wird „Besetzt“ und die Bestellung erscheint auf jeder Kasse unter dem Tisch."
+        },
+        "open": {
+          "title": "Zur Bestellung eines Tisches zurückkehren",
+          "steps": {
+            "1": "Tippen Sie auf einen Tisch mit „Besetzt“.",
+            "2": "Seine offene Bestellung öffnet sich in „Neue Bestellung“ zum Ergänzen, Senden oder Kassieren."
+          },
+          "example": "Tisch T7 möchte Dessert: auf T7 tippen und zweimal „Kunafa“ hinzufügen."
+        },
+        "merge": {
+          "title": "Tische für eine große Gruppe zusammenlegen",
+          "steps": {
+            "1": "Tippen Sie auf „Tische zusammenlegen“.",
+            "2": "Tippen Sie auf die freien Tische; der erste ist der Haupttisch.",
+            "3": "Bestätigen Sie mit der Schaltfläche zum Zusammenlegen.",
+            "4": "Zum Rückgängigmachen den Haupttisch öffnen und „Tische trennen“ tippen."
+          },
+          "example": "Gruppe von 10: T1 (Haupttisch), T2 und T3 verbinden.",
+          "result": "Die verbundenen Tische zeigen den Code des Haupttisches und teilen eine Bestellung."
+        },
+        "status": {
+          "title": "Tisch sperren oder freigeben",
+          "steps": {
+            "1": "Tippen Sie auf einen freien Tisch und dann auf „Tisch sperren“, um ihn aus dem Betrieb zu nehmen (kaputter Stuhl, private Feier).",
+            "2": "Ist ein Tisch „Wird gereinigt“ oder „Gesperrt“, tippen Sie ihn an und dann auf „Als frei markieren“, sobald er bereit ist."
+          },
+          "example": "Gäste verlassen T5: nach dem Abwischen als verfügbar markieren.",
+          "result": "Der Status ändert sich sofort für alle."
+        },
+        "hold": {
+          "title": "Tische mit baldiger Reservierung",
+          "steps": {
+            "1": "Ein reservierter Tisch zeigt das Abzeichen „Bald reserviert“ mit der Uhrzeit.",
+            "2": "Wenn die Gäste der Reservierung kommen, tippen Sie den Tisch an und dann „Reservierung platzieren“.",
+            "3": "Um trotzdem Laufkundschaft dort zu platzieren, öffnen Sie die Bestellung und bestätigen mit „Trotzdem eröffnen“; nur wenn sie rechtzeitig gehen."
+          },
+          "example": "T2 ist um 20:00 für 4 Gäste reserviert; um 19:55 kommen sie und Sie platzieren die Reservierung.",
+          "result": "Die Bestellung öffnet sich am Tisch und die Reservierung gilt als erschienen."
+        }
+      },
+      "tips": {
+        "1": "Der Plan aktualisiert sich selbst: „Live“ heißt, Änderungen kommen sofort; sonst alle paar Sekunden.",
+        "2": "Tische und Bereiche werden in den Restauranteinstellungen der Admin-App angelegt, nicht an der Kasse.",
+        "3": "Meldet „Neue Bestellung“, dass Schicht und Kassenlade nicht offen sind, öffnen Sie sie zuerst unter „Schicht & Kasse“.",
+        "4": "Um eine Bestellung an einen anderen Tisch zu verlegen, öffnen Sie sie und nutzen „Mehr“ → „Übertragen“."
+      }
+    },
+    "order": {
+      "title": "Anleitung: Neue Bestellung",
+      "intro": "Der Verkaufsbildschirm: links die Speisekarte, rechts die aktuelle Bestellung. Artikel hinzufügen, an die Küche senden, Rabatte anwenden, kassieren und den Beleg drucken.",
+      "story": "Als Kassierer möchte ich eine Bestellung schnell erfassen, an die Küche senden und mit jeder Zahlungsart kassieren, damit der Gast ohne Wartezeit richtig bedient und abgerechnet wird. Als Filialleiter möchte ich, dass Rabatte, Stornos und Erstattungen über dem Limit des Kassierers meine Freigabe brauchen, damit die Kasse unter Kontrolle bleibt.",
+      "flows": {
+        "start": {
+          "title": "Bestellung beginnen",
+          "steps": {
+            "1": "Wählen Sie unter „Bestellart“ „Im Haus“, „Zum Mitnehmen“, „Drive-in“ oder „Lieferung“.",
+            "2": "Bei „Im Haus“ wählen Sie zuerst den Tisch unter „Tische“.",
+            "3": "Tippen Sie auf den ersten Artikel: Die Bestellung wird mit ihrer Nummer angelegt."
+          },
+          "example": "Ein Mitnahmekunde an der Theke: „Zum Mitnehmen“ wählen und „Shawarma-Wrap“ antippen.",
+          "result": "Das Bestellfeld zeigt die Bestellnummer und die erste Zeile."
+        },
+        "add": {
+          "title": "Artikel hinzufügen",
+          "steps": {
+            "1": "Tippen Sie auf eine Kategorie und dann auf einen Artikel, um einen hinzuzufügen, oder auf + für mehr.",
+            "2": "Finden Sie jeden Artikel über „Speisekarte durchsuchen“ in der oberen Leiste.",
+            "3": "Geben Sie einen „Schnellcode“ (PLU) in der oberen Leiste ein und drücken Sie Enter, um den Artikel sofort hinzuzufügen.",
+            "4": "Nutzen Sie „Favoriten“ für angeheftete Artikel, Bestseller und Ihre letzten Artikel; der Stern heftet einen Artikel an.",
+            "5": "Ein Artikel mit Optionen oder freiem Preis öffnet sein Blatt: Pflichtoptionen, „Menge“, „Gang“ und „Hinweise für die Küche“ (oder einen Chip aus „Schnellnotizen“) wählen, dann „Zur Bestellung“ tippen."
+          },
+          "example": "12 in das Schnellcode-Feld für einen großen Kaffee eingeben, dann einen „Burger“ mit der Option „Medium“ und der Notiz „ohne Zwiebeln“ hinzufügen.",
+          "result": "Jede Zeile zeigt Preis, Optionen und Notiz; die Summen aktualisieren sich sofort."
+        },
+        "line": {
+          "title": "Einen Artikel der Bestellung ändern",
+          "steps": {
+            "1": "Tippen Sie auf eine Zeile, um ihre Details zu öffnen.",
+            "2": "Ändern Sie die Menge mit + und − oder nutzen Sie „Optionen ändern“, „Artikel tauschen“ oder „Noch eins hinzufügen“.",
+            "3": "Nutzen Sie „Artikel rabattieren“ oder „Artikel aufs Haus“ nur für diesen Artikel.",
+            "4": "Eine noch nicht gesendete Zeile entfernen Sie mit „Entfernen“; einige Sekunden lang können Sie es rückgängig machen."
+          },
+          "example": "Der Gast möchte statt eines kleinen einen großen Saft: Zeile öffnen und tauschen.",
+          "result": "Ist der Artikel schon in der Küche, wird die Küche informiert; eine Optionsänderung an einem gesendeten Artikel gibt ein Manager frei."
+        },
+        "send": {
+          "title": "An die Küche senden und Gänge timen",
+          "steps": {
+            "1": "Tippen Sie auf „An Küche senden“.",
+            "2": "Um einen Artikel zu timen, öffnen Sie seine Zeile, tippen „Zurückhalten“ und wählen „In Minuten“, „Zu einer Uhrzeit“ oder „Von Hand“; zur rechten Zeit „Jetzt starten“ tippen.",
+            "3": "Für Gänge öffnen Sie „Mehr“ → „Gänge“ und nutzen „Gang senden“, „Gang zurückhalten“ oder „Gang starten“."
+          },
+          "example": "Vorspeisen jetzt senden, Hauptgänge auf „Von Hand“ halten und abrufen, wenn die Vorspeisen abgeräumt sind.",
+          "result": "Die Bons erscheinen auf dem Küchenbildschirm an der Station jedes Artikels, und die Zutaten werden vom Verkaufslager der Filiale abgebucht. Bei zu wenig Bestand wird nichts gesendet und der Artikel genannt."
+        },
+        "pay": {
+          "title": "Kassieren",
+          "steps": {
+            "1": "Wählen Sie die Art unter „Zahlungsart“: „Bar“, „Karte“, „Scheck“, „Rechnung“ oder „Wallet“.",
+            "2": "Tippen Sie auf die Bezahlschaltfläche mit der Summe.",
+            "3": "Bei Bargeld „Bargeld erhalten“ eingeben: Das „Rückgeld“ wird berechnet.",
+            "4": "Optional „Trinkgeld hinzufügen“ tippen.",
+            "5": "Betrag bestätigen; bei Teilzahlung den Rest mit einer anderen Art kassieren.",
+            "6": "Ist alles bezahlt, „Bestellung abschließen“ und „Beleg drucken“ tippen."
+          },
+          "example": "Rechnung 18.500: Der Gast zahlt 20.000 bar; 1.500 zurückgeben.",
+          "result": "Die Bestellung ist bezahlt und die Rechnung ausgestellt. Punkte und Geschenkkarten werden im selben Zahlungsblatt angenommen, wenn der Kunde Mitglied ist."
+        },
+        "split": {
+          "title": "Rechnung teilen",
+          "steps": {
+            "1": "Tippen Sie auf „Mehr“ → „Rechnung teilen“.",
+            "2": "Wählen Sie „Nach Artikeln“, ordnen Sie jedem Artikel einen Teil zu und tippen Sie „Teilen“; jeder Teil wird eine eigene Rechnung.",
+            "3": "Oder wählen Sie „Gleiche Anteile“, setzen „Anzahl Personen“, tippen „Anteile erstellen“ und nutzen „Anteil bezahlen“ für jede Person."
+          },
+          "example": "Vier Freunde teilen eine Rechnung über 40.000: vier gleiche Anteile zu 10.000, jeweils per Karte.",
+          "result": "Entfernen Sie Rabatte, bevor Sie nach Artikeln teilen."
+        },
+        "more": {
+          "title": "Rabatte, Kunde und weitere Aktionen",
+          "steps": {
+            "1": "Tippen Sie auf „Mehr“.",
+            "2": "„Rabatt“: „Prozent“ oder „Betrag“ wählen und „Rabatt anwenden“ tippen; über Ihrem Limit gibt ein Manager frei.",
+            "3": "„Aufs Haus“: Grund unter „Warum“ wählen und „Bestätigen“ tippen.",
+            "4": "„Kunde“: Mit „Name oder Telefon“ suchen, um den Kunden zuzuordnen, Allergien zu sehen und „Prämien“ zu nutzen.",
+            "5": "„Übertragen“, „Artikel verschieben“ und „Bestellungen zusammenführen“ verschieben die Bestellung oder ihre Artikel an einen anderen Tisch, Mitarbeiter oder eine andere Bestellung.",
+            "6": "„Bestellverlauf“ zeigt jede Änderung an der Bestellung."
+          },
+          "example": "Ein Stammkunde erhält 10 %: Kunden hinzufügen, dann 10 % Rabatt mit dem Grund „Stammkunde“."
+        },
+        "hold": {
+          "title": "Parken, fortsetzen, stornieren oder Artikel stornieren",
+          "steps": {
+            "1": "Tippen Sie auf „Zurückstellen“, um die Bestellung beiseitezulegen und den nächsten Gast zu bedienen; später unter „Bestellungen“ finden und „Fortsetzen“ tippen.",
+            "2": "Tippen Sie auf „Bestellung abbrechen“, um eine Bestellung zu stornieren, bevor etwas an die Küche ging, mit Grund.",
+            "3": "Um einen gesendeten Artikel zurückzunehmen, Zeile öffnen, „Stornieren“ tippen, Grund wählen und angeben, was mit dem Essen geschieht: „Zurück ins Lager“ oder „Verschwendung“."
+          },
+          "example": "Der Gast will eine gesendete, noch nicht zubereitete Pizza nicht mehr: mit „Zurück ins Lager“ stornieren.",
+          "result": "Das Stornieren eines gesendeten Artikels braucht die Freigabe eines Managers."
+        }
+      },
+      "tips": {
+        "1": "Muss ein Manager freigeben, öffnet sich „Freigabe durch Manager“: Der Manager gibt seine PIN ein, oder Sie geben einen 8-stelligen „Fernfreigabe-Code“ ein, den er aus der Admin-App sendet.",
+        "2": "Ein Abzeichen „Gesperrt“ oder Allergie am Kunden ist eine Warnung: vor dem Weitermachen prüfen.",
+        "3": "Aktionen und Gutscheine werden automatisch berechnet; einen Gutschein fügen Sie im Aktionsfeld der Bestellung hinzu.",
+        "4": "Offline werden Bestellungen sowie Bar- und Kartenzahlungen auf dem Gerät gespeichert und später synchronisiert; bis dahin sind die Summen geschätzt.",
+        "5": "Bearbeitet eine andere Kasse die Bestellung, können Sie sie nur ansehen, bis sie fertig ist."
+      }
+    },
+    "orders": {
+      "title": "Anleitung: Bestellungen",
+      "intro": "Die Bestellungen dieser Filiale nach Status. Öffnen Sie jede Bestellung, um sie fortzusetzen, zu kassieren, ihre Rechnung erneut zu drucken oder zu erstatten.",
+      "story": "Als Kassierer möchte ich jede offene, geparkte oder bezahlte Bestellung schnell finden, damit ich sie abschließen, neu drucken oder erstatten kann, wenn der Gast zurückkommt. Als Schichtleiter möchte ich vor dem Schichtabschluss sehen, was noch offen ist.",
+      "flows": {
+        "find": {
+          "title": "Bestellung finden",
+          "steps": {
+            "1": "Wählen Sie einen Filter: „Offen“, „Zurückgestellt“, „Bezahlt“ oder „Alle“.",
+            "2": "Jede Karte zeigt Nummer, Art oder Tisch, Status und Summe.",
+            "3": "Tippen Sie auf eine Bestellung, um sie in „Neue Bestellung“ zu öffnen."
+          },
+          "example": "Eine geparkte Mitnahmebestellung: „Zurückgestellt“ wählen, antippen und „Fortsetzen“ tippen."
+        },
+        "refund": {
+          "title": "Bezahlte Bestellung erstatten oder zurücknehmen",
+          "steps": {
+            "1": "Unter „Bezahlt“ die Bestellung antippen, dann „Mehr“ → „Erstatten“.",
+            "2": "„Nach Artikeln“ wählen und je Artikel die Menge setzen, oder „Nach Betrag“.",
+            "3": "Für jeden Artikel angeben, was damit geschieht (zurück ins Lager, Abfall oder keine Bestandsänderung), oder einmal für alle.",
+            "4": "„Erstatten auf“ (standardmäßig wie bezahlt) und den Grund unter „Warum“ wählen.",
+            "5": "„Erstatten“ tippen; ein Manager gibt frei."
+          },
+          "example": "Einer von zwei Burgern kam kalt: 1 Burger erstatten, Grund „Qualitätsproblem“, als Abfall, bar zurück.",
+          "result": "Eine Gutschrift wird ausgestellt; die ursprüngliche Rechnung bleibt unverändert. Bargeld geht aus der Lade, und der Bildschirm zeigt, was die Lade jetzt enthalten sollte."
+        },
+        "reprint": {
+          "title": "Rechnung erneut drucken",
+          "steps": {
+            "1": "Öffnen Sie die bezahlte Bestellung.",
+            "2": "Tippen Sie auf „Mehr“ → „Rechnung drucken“ für die Rechnung oder „Kopie nachdrucken“ für eine gestempelte Kopie."
+          },
+          "example": "Der Kunde braucht eine Kopie für seine Firma: eine Kopie drucken.",
+          "result": "Die Kopie ist mit „KOPIE“ und ihrer Nummer gekennzeichnet."
+        }
+      },
+      "tips": {
+        "1": "Bestellungen mit „Nicht synchronisiert“ entstanden offline; sie erhalten ihre endgültige Nummer, wenn die Verbindung zurück ist.",
+        "2": "Eine Bestellung kann nur bis zum noch erstattbaren Betrag zurückgenommen werden; das Blatt zeigt den Rest.",
+        "3": "Eine Zahlung kann unter „Zahlungen“ nur vor Ausstellung der Rechnung storniert werden; danach eine Erstattung nutzen."
+      }
+    },
+    "calls": {
+      "title": "Anleitung: Tischrufe",
+      "intro": "Rufe und Bestellungen, die Gäste über den QR-Code auf ihrem Tisch senden. Die Kasse klingelt bei jedem Ruf, auf jedem Bildschirm.",
+      "story": "Als Kellner möchte ich sofort sehen, welcher Tisch ruft und warum, damit ich schnell reagiere. Als Kassierer möchte ich Bestellungen aus dem Tisch-QR annehmen oder ablehnen, damit sie ohne Abtippen in die Küche gelangen.",
+      "flows": {
+        "sound": {
+          "title": "Ton einschalten",
+          "steps": {
+            "1": "Tippen Sie zu Schichtbeginn einmal auf „Ton einschalten“.",
+            "2": "Ab dann klingelt die Kasse, wenn ein Tisch ruft."
+          },
+          "example": "Um 12:00 öffnet der Kellner die Kasse und schaltet den Ton ein."
+        },
+        "answer": {
+          "title": "Auf einen Ruf reagieren",
+          "steps": {
+            "1": "Unter „Rufe“ zeigt jede Karte den Tisch, was er braucht (Wasser, Rechnung, Hilfe…) und wie lange er wartet.",
+            "2": "Tippen Sie auf „Bin unterwegs“, damit andere wissen, dass Sie übernehmen.",
+            "3": "Nach der Bedienung tippen Sie auf „Erledigt“."
+          },
+          "example": "Tisch T6 möchte die Rechnung, zweimal gedrückt vor 2 Minuten: „Bin unterwegs“ tippen, Rechnung bringen, dann „Erledigt“ tippen.",
+          "result": "Der Ruf verschwindet aus der Liste und der Alarm stoppt."
+        },
+        "orders": {
+          "title": "Bestellungen von Tischen bearbeiten",
+          "steps": {
+            "1": "Lesen Sie unter „Bestellungen von Tischen“ Artikel, Optionen und Notiz jeder Bestellung.",
+            "2": "Tippen Sie auf „An Küche senden“, um sie zur Tischbestellung hinzuzufügen und sofort an die Küche zu senden.",
+            "3": "Oder tippen Sie auf „Zur Bestellung hinzufügen“, um sie ohne Senden hinzuzufügen.",
+            "4": "Zum Ablehnen „Ablehnen“ tippen und den Grund schreiben (3 bis 200 Zeichen)."
+          },
+          "example": "Tisch T3 bestellt 2 Limonaden per QR: direkt an die Küche senden.",
+          "result": "Die Artikel kommen zur offenen Bestellung des Tisches; der Tisch braucht zuerst eine offene Bestellung."
+        }
+      },
+      "tips": {
+        "1": "„Live“ heißt, Rufe kommen sofort; sonst prüft der Bildschirm alle paar Sekunden.",
+        "2": "Ein Ruf mit „Übernommen von …“ wird bereits von einem Kollegen bearbeitet.",
+        "3": "Die Tisch-QR-Codes werden in der Admin-App erstellt."
+      }
+    },
+    "drawer": {
+      "title": "Anleitung: Schicht und Kassenlade",
+      "intro": "Die Bargeldseite der Kasse: Schicht und Lade öffnen, Ein- und Auszahlungen erfassen, die Lade zählen und die Schicht mit dem Z-Bericht schließen. Verkaufen erfordert eine offene Schicht und eine offene Lade an diesem Terminal.",
+      "story": "Als Kassierer möchte ich meine Lade mit bekanntem Wechselgeld öffnen und am Ende zählen, damit jede Differenz klar ist und mir nicht angelastet wird. Als Schichtleiter möchte ich große Auszahlungen und Kassendifferenzen freigeben, damit jeder Betrag, der die Kasse verlässt, belegt ist.",
+      "flows": {
+        "open": {
+          "title": "Schicht und Lade öffnen",
+          "steps": {
+            "1": "Tippen Sie auf „Schicht öffnen“, wenn an diesem Terminal keine Schicht offen ist.",
+            "2": "Geben Sie den „Wechselgeld-Anfangsbestand“ ein, den Sie in die Lade gelegt haben.",
+            "3": "Tippen Sie auf „Kasse öffnen“."
+          },
+          "example": "Frühschicht: Anfangsbestand 100.000 in kleinen Scheinen und Münzen.",
+          "result": "Die obere Leiste zeigt die offene Schicht und Sie können verkaufen."
+        },
+        "move": {
+          "title": "Ein- oder Auszahlung erfassen",
+          "steps": {
+            "1": "Wählen Sie „Einlage“ oder „Entnahme“.",
+            "2": "Geben Sie den „Betrag“ ein, wählen Sie den „Grund“ und fügen Sie bei Bedarf eine „Notiz“ hinzu.",
+            "3": "Tippen Sie auf „Buchen“.",
+            "4": "Eine große Auszahlung zeigt „Wartet auf Freigabe“, bis ein anderer Manager „Freigeben“ oder „Ablehnen“ tippt."
+          },
+          "example": "300.000 in den Tresor auszahlen, Grund „In den Safe“.",
+          "result": "Die Bewegung erscheint in der Liste und ändert den Sollbetrag."
+        },
+        "nosale": {
+          "title": "Lade ohne Verkauf öffnen",
+          "steps": {
+            "1": "Schreiben Sie den Grund in „Kasse ohne Verkauf öffnen“ (mindestens 3 Zeichen).",
+            "2": "Tippen Sie auf „Kasse öffnen“."
+          },
+          "example": "Einem Kollegen einen 50er wechseln.",
+          "result": "Es wird mit Ihrem Namen und dem Grund erfasst."
+        },
+        "count": {
+          "title": "Lade zählen und schließen",
+          "steps": {
+            "1": "Zählen Sie das Bargeld; der Wert „Soll in der Kasse“ bleibt bis zur Zählung verborgen.",
+            "2": "Geben Sie „Gezählte Summe“ ein.",
+            "3": "Tippen Sie auf „Zählung bestätigen“ und bestätigen Sie; gezählt wird nur einmal."
+          },
+          "example": "Gezählt 1.248,500 gegenüber Soll 1.250,000.",
+          "result": "Stimmt es, schließt die Lade. Sonst schließt sie mit einer Differenz, die ein Manager unter „Was ist passiert“ erklärt und mit „Differenz freigeben“ freigibt."
+        },
+        "close": {
+          "title": "Schicht schließen",
+          "steps": {
+            "1": "Schließen Sie zuerst die offenen Bestellungen oder bestätigen Sie das Schließen trotzdem.",
+            "2": "Tippen Sie auf „Schicht schließen“ und bestätigen Sie."
+          },
+          "example": "Ende der Abendschicht nach dem Zählen der Lade.",
+          "result": "Der Z-Bericht wird mit Nummer erstellt und die Schicht kann nicht wieder geöffnet werden. Drucken Sie ihn unter „Berichte“."
+        }
+      },
+      "tips": {
+        "1": "Steht dort, dass Sie heute nicht eingestempelt sind, stempeln Sie unter „Mein Konto“ ein, sobald möglich; Verkaufen geht trotzdem.",
+        "2": "Schicht- und Ladenaktionen brauchen eine Verbindung; offline sind sie gesperrt.",
+        "3": "Die Lade muss gezählt sein, bevor die Schicht schließen kann.",
+        "4": "Überschüssiges Bargeld während der Schicht in den Tresor bringen, damit wenig in der Lade bleibt."
+      }
+    },
+    "reports": {
+      "title": "Anleitung: Berichte",
+      "intro": "Der X-Bericht der offenen Schicht und der Z-Bericht nach dem Schließen: Umsatz, Bestellungen, Rabatte, Steuer, Zahlungen nach Art und das Bargeld in der Lade.",
+      "story": "Als Schichtleiter möchte ich während der Schicht den X-Bericht lesen und am Ende den Z-Bericht drucken, damit die Tageseinnahmen geprüft und übergeben werden können. Als Filialleiter möchte ich, dass jede geschlossene Schicht einen nummerierten Z-Bericht hat.",
+      "flows": {
+        "x": {
+          "title": "X-Bericht lesen",
+          "steps": {
+            "1": "Öffnen Sie „X-Bericht (offene Schicht)“, solange die Schicht offen ist.",
+            "2": "Lesen Sie „Umsatz“, „Bestellungen“, „Rabatte“ und „Steuer“.",
+            "3": "Prüfen Sie die Tabelle nach „Zahlart“ mit „Anzahl“ und „Betrag“.",
+            "4": "Lesen Sie den Bargeldteil: Anfangsbestand, Einzahlungen, Auszahlungen und Sollbestand."
+          },
+          "example": "Um 16:00 gleicht der Schichtleiter die Kartenumsätze mit dem Kartenterminal ab.",
+          "result": "Der X-Bericht schließt nichts; Sie können ihn beliebig oft lesen."
+        },
+        "z": {
+          "title": "Z-Bericht drucken",
+          "steps": {
+            "1": "Schließen Sie die Schicht unter „Schicht & Kasse“.",
+            "2": "Öffnen Sie „Z-Bericht (geschlossene Schicht)“ und prüfen Sie Nummer, gezähltes Bargeld und Differenz.",
+            "3": "Tippen Sie auf „Z-Bericht drucken“."
+          },
+          "example": "Z-Bericht Nr. 152 der Abendschicht, Differenz −1.500.",
+          "result": "Der Bericht wird auf dem unter „Gerät“ eingestellten Drucker gedruckt."
+        }
+      },
+      "tips": {
+        "1": "„Kein Bericht vorhanden“ heißt: keine offene Schicht (für X) oder noch keine geschlossene (für Z).",
+        "2": "Berichte brauchen eine Verbindung; offline sind sie gesperrt.",
+        "3": "Erstattungen und stornierte Artikel erscheinen getrennt, damit sie nicht im Umsatz verschwinden."
+      }
+    },
+    "device": {
+      "title": "Anleitung: Gerät",
+      "intro": "Die Einstellungen dieser Kasse: wer wie angemeldet ist, die Synchronisierung offline erledigter Arbeit sowie Drucker und Papier.",
+      "story": "Als Filialleiter möchte ich jede Kasse meiner Filiale zuordnen und mit ihrem Drucker verbinden, damit das Personal nur seine PIN braucht. Als Kassierer möchte ich nach einem Verbindungsabbruch sehen, was auf Synchronisierung wartet, damit kein Verkauf verloren geht.",
+      "flows": {
+        "setup": {
+          "title": "Neues Gerät registrieren",
+          "steps": {
+            "1": "Tippen Sie auf einem neuen Gerät auf „Dieses Gerät einrichten“; ein Inhaber oder Manager meldet sich mit seinem Konto an.",
+            "2": "Filiale wählen, „Gerätename“ eingeben und „Gerät registrieren“ tippen.",
+            "3": "Oder, wenn das Terminal bereits in der Admin-App registriert wurde, „Ich habe einen Gerätecode“ tippen und den Code einfügen."
+          },
+          "example": "„Vordere Theke“ in der Filiale Flughafen registrieren.",
+          "result": "Das Managerkonto wird abgemeldet; ab jetzt meldet sich das Personal mit PIN an."
+        },
+        "pin": {
+          "title": "Mit PIN anmelden, sperren und entsperren",
+          "steps": {
+            "1": "Geben Sie bei „PIN eingeben“ Ihre 4- bis 8-stellige PIN ein und tippen Sie auf „Anmelden“.",
+            "2": "Wenn Sie weggehen, tippen Sie auf „Sperren“: Die Kasse kehrt zum PIN-Feld zurück und Ihre Sitzung endet.",
+            "3": "Die nächste Person gibt ihre eigene PIN ein; jede Aktion wird in ihrem Namen erfasst.",
+            "4": "Manager und Rollen mit Zwei-Faktor-Anmeldung nutzen „Mein angemeldetes Konto nutzen“ statt einer PIN."
+          },
+          "example": "Der Kassierer geht in die Pause und sperrt den Bildschirm; der Kellner meldet sich mit seiner PIN an, um eine Tischbestellung aufzunehmen.",
+          "result": "Nach zu vielen Fehlversuchen wartet das Feld einige Minuten; eine Sitzung endet außerdem nach 12 Stunden von selbst."
+        },
+        "sync": {
+          "title": "Offline-Synchronisierung prüfen",
+          "steps": {
+            "1": "Lesen Sie den Status: „Online“ oder „Offline“ und wie viele Einträge warten.",
+            "2": "Tippen Sie auf „Jetzt synchronisieren“, um wartende Arbeit sofort zu senden.",
+            "3": "Bei einem vom Server abgelehnten Eintrag die Ursache beheben und „Erneut versuchen“ tippen, oder „Verwerfen“."
+          },
+          "example": "Nach 10 Minuten Ausfall warten 3 Bestellungen und 2 Kartenzahlungen; sie synchronisieren, sobald die Verbindung zurück ist.",
+          "result": "„Alles ist synchronisiert“ heißt, nichts wartet."
+        },
+        "printer": {
+          "title": "Drucker einrichten",
+          "steps": {
+            "1": "Wählen Sie unter „So erreicht dieses Gerät den Drucker“, wie das Gerät den Drucker erreicht; bei einem Netzwerkdrucker IP-Adresse und „Port“ eingeben.",
+            "2": "Wählen Sie „Papier“ und „Kopien pro Ausdruck“.",
+            "3": "Schalten Sie „Bon nach der Zahlung drucken“ ein, wenn nach jeder vollständigen Zahlung ein Beleg kommen soll.",
+            "4": "Tippen Sie auf „Testseite drucken“."
+          },
+          "example": "Thermodrucker unter 192.168.1.50, Port 9100, 80-mm-Papier, 1 Kopie.",
+          "result": "Die Einstellungen werden nur auf diesem Gerät gespeichert."
+        }
+      },
+      "tips": {
+        "1": "Mitarbeiter-PINs werden in der Admin-App festgelegt; die PIN eines Managers gibt an der Kasse auch frei.",
+        "2": "„Dieses Gerät entfernen“ löscht den Geräteschlüssel; Sie brauchen ihn oder eine neue Registrierung, um sich wieder anzumelden.",
+        "3": "Belege werden derzeit über den Druckdialog des Geräts gedruckt: Drucker einmal installieren oder koppeln und dort auswählen."
+      }
+    }
+  }
+}

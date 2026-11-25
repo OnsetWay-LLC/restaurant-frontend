@@ -1,0 +1,566 @@
+{
+  "title": "Set up a printer",
+  "titleResume": "Finish setting up {{name}}",
+  "description": "Enter the printer, say what it prints and who uses it, pick the paper and choose what appears on it.",
+  "editTitle": "{{name}}",
+  "editDescription": "Change any section, check the paper on the side and save.",
+  "readOnly": "You can look at the printer settings but not change them.",
+  "recommended": "Recommended",
+  "purposeChange": "Changing what it prints keeps the paper size and turns the new paper's elements on.",
+  "saved": "{{name}} is set up and ready.",
+  "savedEdit": "{{name}} saved.",
+  "notFound": "This printer isn't in this branch anymore.",
+  "finishHint": "This printer's paper isn't set up yet. Check each tab, then click “Save and activate”.",
+  "restored": {
+    "title": "We kept your unfinished setup.",
+    "body": "Carry on where you left off, or start over.",
+    "startOver": "Start over"
+  },
+  "nav": {
+    "label": "Setup steps",
+    "tabs": "Printer sections",
+    "back": "Back",
+    "next": "Next",
+    "saveNext": "Save printer and continue",
+    "finish": "Save and activate",
+    "save": "Save changes",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "toList": "Back to printers",
+    "progress": "Step {{step}} of {{total}}",
+    "needsLook": "needs a look"
+  },
+  "steps": {
+    "purpose": {
+      "title": "What will it print?",
+      "short": "What it prints",
+      "hint": "Each printer prints one kind of paper. Pick it and the next steps fit it."
+    },
+    "printer": {
+      "title": "The printer",
+      "short": "Printer",
+      "hint": "Name it and say how it is connected. The printer is saved when you continue, so you can print a test page."
+    },
+    "users": {
+      "title": "Who uses it?",
+      "short": "Who uses it",
+      "hint": "Choose the devices or stations that print on this printer."
+    },
+    "paper": {
+      "title": "Paper",
+      "short": "Paper",
+      "hint": "The paper loaded in the printer and how many copies come out."
+    },
+    "content": {
+      "title": "What appears on the paper",
+      "short": "What appears",
+      "hint": "Turn each element on or off and watch the paper change."
+    },
+    "texts": {
+      "title": "Language and texts",
+      "short": "Language & texts",
+      "hint": "The language the paper prints in and your own closing lines."
+    },
+    "review": {
+      "title": "Review and test",
+      "short": "Review & test",
+      "hint": "Check everything, print a test receipt, then save and activate."
+    }
+  },
+  "purposes": {
+    "kiosk_receipts": {
+      "title": "Kiosk receipts",
+      "description": "The receipt guests take from the self-order kiosk."
+    },
+    "customer_receipts": {
+      "title": "Cashier receipts",
+      "description": "The receipt or invoice printed at the cashier."
+    },
+    "kitchen_tickets": {
+      "title": "Kitchen tickets",
+      "description": "The order ticket each kitchen station prepares from."
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Closings and reports printed from the screens."
+    },
+    "labels": {
+      "title": "Labels",
+      "description": "Stickers for cups and bags with the item and order number."
+    }
+  },
+  "printer": {
+    "name": "Printer name",
+    "nameHint": "So everyone knows which printer it is, like “Kiosk 1 printer”.",
+    "nameError": "Use 2 to 100 characters.",
+    "branch": "Branch",
+    "branchError": "Pick the branch.",
+    "connection": "How is it connected?",
+    "connections": {
+      "network": {
+        "title": "Network",
+        "description": "Wi-Fi or cable, with an IP address."
+      },
+      "usb": {
+        "title": "USB",
+        "description": "Plugged into the device that prints."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "description": "Paired with the device that prints."
+      }
+    },
+    "host": "IP address",
+    "hostHint": "On the printer's settings slip (hold the feed button while switching it on).",
+    "hostRequired": "Enter the printer's IP address.",
+    "hostError": "Use an IP address like 192.168.1.50, without spaces.",
+    "port": "Port",
+    "portHint": "Usually 9100.",
+    "portError": "Use a port from 1 to 65535.",
+    "device": "Device it's connected to",
+    "deviceHint": {
+      "usb": "The kiosk or cashier device the printer's cable plugs into. Its browser prints to it, so make it the Windows default printer on that device.",
+      "bluetooth": "The kiosk or cashier device paired with the printer. Its browser prints to it, so make it the default printer on that device."
+    },
+    "deviceError": "Choose the device the printer is connected to.",
+    "isDefault": "Default printer for this purpose",
+    "isDefaultHint": "Used for “{{purpose}}” when nothing else is chosen. The previous default loses the mark.",
+    "isDefaultHintWizard": "Used for “{{purpose}}” when nothing else is chosen. Applied when you save and activate; the previous default loses the mark.",
+    "defaultBadge": "Default",
+    "active": "Printer on",
+    "activeHint": "A printer that is off receives nothing.",
+    "mode": {
+      "network": {
+        "title": "The server prints",
+        "body": "Papers go straight from the server to the printer. No print window opens on the device."
+      },
+      "device": {
+        "title": "The device prints through its browser",
+        "body": "The kiosk, cashier or kitchen screen prints with its own browser, so that device must stay connected to this printer."
+      },
+      "kioskTip": "On a kiosk, start Microsoft Edge with this option so receipts print without asking:"
+    },
+    "devicePlaceholder": "Choose a device",
+    "deviceKinds": {
+      "kiosk": "Kiosk: {{name}}",
+      "terminal": "Cashier: {{name}}"
+    },
+    "deviceNone": "No kiosk or cashier devices are registered in this branch. Register the device first, or connect the printer to the network."
+  },
+  "test": {
+    "page": "Print a test page",
+    "receipt": "Print a test receipt",
+    "pageHintFirst": "The printer is saved first, then a test page is sent.",
+    "pageHint": "Send a test page to check the connection.",
+    "receiptHint": "Prints a sample with the paper, elements and texts you chose.",
+    "printedPage": "Test page sent to {{name}}.",
+    "printedReceipt": "Test receipt sent to {{name}}.",
+    "printedBody": "Check that the paper came out clearly.",
+    "failed": "{{name}} didn't print.",
+    "failedBody": "Check these, then try again:",
+    "checks": {
+      "network": {
+        "1": "The printer is on, has paper and its cover is closed.",
+        "2": "It is on the same network as the restaurant's server.",
+        "3": "The IP address and port match the printer's settings slip."
+      },
+      "device": {
+        "1": "The printer is on, has paper and its cover is closed.",
+        "2": "It is plugged in or paired with the device.",
+        "3": "The device's browser has this printer selected."
+      }
+    },
+    "devicePrinted": "Sent to print on this device.",
+    "devicePrintedBody": "{{name}} prints from this device's browser. If the print window opens, choose {{name}} and press Print. If no paper comes out, check:",
+    "sheet": {
+      "title": "Test page",
+      "body": "If you can read this line clearly, the printer is connected to this device and working."
+    }
+  },
+  "users": {
+    "loadError": "Couldn't load the list. Try again later.",
+    "kiosks": {
+      "title": "Which kiosks print here?",
+      "all": {
+        "title": "All kiosks in the branch",
+        "description": "Every kiosk, including ones added later."
+      },
+      "selected": {
+        "title": "Only the kiosks I choose",
+        "description": "Pick them below."
+      },
+      "pick": "Kiosks",
+      "none": "This branch has no kiosks yet. Add one in the QR and kiosk settings.",
+      "pickError": "Choose at least one kiosk.",
+      "conflict": "Prints on {{name}} now. Saving moves it here.",
+      "conflictAll": "Some kiosks already print on another kiosk printer: {{names}}. Saving moves them here."
+    },
+    "stations": {
+      "hint": "Each chosen station prints its tickets on this printer. Stations left out keep their own printer or use the default kitchen printer.",
+      "none": "This branch has no kitchen stations yet.",
+      "current": "Prints on {{name}} now",
+      "otherPrinter": "another printer",
+      "noneChosen": "No station chosen: stations without a printer use it only if it is the default."
+    },
+    "terminals": {
+      "hint": "The chosen cashier devices print the guest's receipt on this printer.",
+      "none": "This branch has no cashier devices yet.",
+      "noneChosen": "None chosen: any cashier device can still pick this printer."
+    }
+  },
+  "paper": {
+    "size": "Paper size",
+    "sizes": {
+      "80mm": {
+        "title": "80 mm roll",
+        "description": "The usual receipt roll."
+      },
+      "58mm": {
+        "title": "58 mm roll",
+        "description": "A narrow roll for small printers."
+      },
+      "a4": {
+        "title": "A4 page",
+        "description": "A normal office page."
+      },
+      "a5": {
+        "title": "A5 page",
+        "description": "Half an A4 page."
+      }
+    },
+    "autoCut": "Cut the paper after each print",
+    "autoCutHint": "For printers with a cutter.",
+    "copies": "Copies",
+    "copiesHint": "How many copies print each time.",
+    "copiesCount_one": "{{count}} copy",
+    "copiesCount_other": "{{count}} copies",
+    "less": "One copy less",
+    "more": "One copy more"
+  },
+  "content": {
+    "intro": "Everything starts on. Turn off what you don't want.",
+    "reset": "Turn all on again",
+    "locked": "Always shown",
+    "lockedHint": "The paper is useless without it, so it can't be turned off.",
+    "lockedEinvoice": "Required by law while the restaurant issues e-invoices.",
+    "orderNumberSize": "Order number size",
+    "sizes": {
+      "large": "Large",
+      "normal": "Normal"
+    },
+    "groups": {
+      "header": "Top of the paper",
+      "order": "Order details",
+      "items": "Items",
+      "totals": "Totals",
+      "payment": "Payment",
+      "codes": "QR codes",
+      "footer": "Bottom of the paper",
+      "label": "On the label"
+    },
+    "elements": {
+      "logo": {
+        "label": "Logo",
+        "hint": "The restaurant's logo at the top."
+      },
+      "restaurant_name": {
+        "label": "Restaurant name",
+        "hint": "As written in the restaurant profile."
+      },
+      "branch_name": {
+        "label": "Branch name",
+        "hint": "The branch that printed it."
+      },
+      "address_phone": {
+        "label": "Address and phone",
+        "hint": "The branch's address and phone number."
+      },
+      "tax_number": {
+        "label": "Tax number",
+        "hint": "The restaurant's tax registration number."
+      },
+      "order_number": {
+        "label": "Order number",
+        "hint": "The number the guest is called by."
+      },
+      "order_type": {
+        "label": "Order type",
+        "hint": "Dine in, takeaway or delivery."
+      },
+      "customer_name": {
+        "label": "Guest name",
+        "hint": "The name given with the order."
+      },
+      "date_time": {
+        "label": "Date and time",
+        "hint": "When the order was placed."
+      },
+      "items": {
+        "label": "Items",
+        "hint": "Each item with its quantity and price."
+      },
+      "modifiers": {
+        "label": "Add-ons and options",
+        "hint": "Extras and choices under each item."
+      },
+      "unit_prices": {
+        "label": "Unit prices",
+        "hint": "The price of one piece under each item."
+      },
+      "item_notes": {
+        "label": "Item notes",
+        "hint": "Notes the guest wrote on an item."
+      },
+      "subtotal": {
+        "label": "Subtotal",
+        "hint": "The total before tax and charges."
+      },
+      "tax": {
+        "label": "Tax",
+        "hint": "The tax amount."
+      },
+      "total": {
+        "label": "Total",
+        "hint": "The amount to pay."
+      },
+      "payment_method": {
+        "label": "Payment method",
+        "hint": "Card, cash or other."
+      },
+      "card_details": {
+        "label": "Card",
+        "hint": "The card type and its last four digits."
+      },
+      "auth_code": {
+        "label": "Approval code",
+        "hint": "The code the card terminal returned."
+      },
+      "txn_ref": {
+        "label": "Transaction reference",
+        "hint": "For tracing a card payment."
+      },
+      "tracking_qr": {
+        "label": "Order tracking QR",
+        "hint": "The guest scans it to follow the order."
+      },
+      "einvoice_qr": {
+        "label": "E-invoice QR",
+        "hint": "The tax authority's QR code."
+      },
+      "thanks_text": {
+        "label": "Thank-you line",
+        "hint": "Your closing line (set in the next step)."
+      },
+      "footer_note": {
+        "label": "Note at the bottom",
+        "hint": "A short note like opening hours or Wi-Fi."
+      },
+      "invoice_number": {
+        "label": "Invoice number",
+        "hint": "The number of the sales invoice."
+      },
+      "table": {
+        "label": "Table",
+        "hint": "The table the order is for."
+      },
+      "cashier": {
+        "label": "Cashier",
+        "hint": "Who took the payment."
+      },
+      "discount": {
+        "label": "Discount",
+        "hint": "Any discount given."
+      },
+      "service_charge": {
+        "label": "Service charge",
+        "hint": "The service amount, if any."
+      },
+      "change_due": {
+        "label": "Change",
+        "hint": "The change given back for cash."
+      },
+      "rating_qr": {
+        "label": "Rating QR",
+        "hint": "The guest scans it to rate the visit."
+      },
+      "station_name": {
+        "label": "Station name",
+        "hint": "The kitchen station that prepares it."
+      },
+      "printed_at": {
+        "label": "Print time",
+        "hint": "When the paper was printed."
+      },
+      "guests": {
+        "label": "Number of guests",
+        "hint": "How many people are at the table."
+      },
+      "server_name": {
+        "label": "Waiter",
+        "hint": "Who took the order."
+      },
+      "order_note": {
+        "label": "Order note",
+        "hint": "A note on the whole order, like allergies."
+      },
+      "course": {
+        "label": "Courses",
+        "hint": "Starters, mains… as separate parts."
+      },
+      "seat": {
+        "label": "Seat",
+        "hint": "Which seat each item is for."
+      },
+      "printed_by": {
+        "label": "Printed by",
+        "hint": "The user who printed the report."
+      },
+      "page_numbers": {
+        "label": "Page numbers",
+        "hint": "“Page 1 of 3” at the bottom."
+      },
+      "item_name": {
+        "label": "Item name",
+        "hint": "What is in the cup or bag."
+      }
+    },
+    "warnings": {
+      "tracking_qr_off": "Without the tracking QR, guests can't follow their order on their phone.",
+      "items_off": "Without the items, the guest can't check what they paid for.",
+      "narrow_paper": "58 mm is narrow: the QR code and a large order number take more paper and read less easily."
+    }
+  },
+  "texts": {
+    "language": "Paper language",
+    "guest": {
+      "guest": "The guest's language",
+      "order": "The order's language",
+      "description": "Each paper prints in the language the order was placed in."
+    },
+    "fixed": {
+      "title": "Always one language",
+      "description": "Every paper prints in the language you pick."
+    },
+    "fixedLanguage": "Language",
+    "hint": "Up to {{max}} characters for each menu language. Left empty: the standard text.",
+    "thanks": "Thank-you line",
+    "note": "Note at the bottom",
+    "tooLong": "Up to {{max}} characters.",
+    "noTexts": "This paper has no texts of its own.",
+    "hiddenNote": "Some of these texts are turned off in “What appears”, so they won't print."
+  },
+  "review": {
+    "warnings": "Before you save",
+    "allKiosks": "All kiosks in the branch",
+    "nobody": "Nobody chosen",
+    "anyTerminal": "Any cashier device",
+    "noStations": "No station (default printer only)",
+    "shownCount_one": "{{count}} of {{total}} elements shown",
+    "shownCount_other": "{{count}} of {{total}} elements shown",
+    "textsCount_one": "{{count}} text of your own",
+    "textsCount_other": "{{count}} texts of your own",
+    "autoCutOn": "cut after each print",
+    "autoCutOff": "no cutting"
+  },
+  "preview": {
+    "title": "Preview",
+    "show": "Show the paper",
+    "hide": "Hide the paper",
+    "aria": "Sample of the printed paper",
+    "sampleNote": "sample order",
+    "labels": {
+      "order": "Order",
+      "invoice": "Invoice",
+      "table": "Table",
+      "customer": "Name",
+      "cashier": "Cashier",
+      "server": "Waiter",
+      "guests": "Guests",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "serviceCharge": "Service",
+      "tax": "Tax",
+      "total": "Total",
+      "payment": "Paid by",
+      "authCode": "Approval",
+      "txnRef": "Ref.",
+      "changeDue": "Change",
+      "taxNumber": "Tax no.",
+      "trackingQr": "Scan to follow your order",
+      "ratingQr": "Rate your visit",
+      "einvoiceQr": "E-invoice",
+      "printedBy": "Printed by",
+      "printedAt": "Printed",
+      "orderNote": "Note",
+      "page": "Page 1 of 1",
+      "cut": "cut"
+    },
+    "sample": {
+      "restaurant": "Your restaurant",
+      "branch": "Main branch",
+      "addressPhone": "12 Market Street · 06 555 0101",
+      "orderType": "Takeaway",
+      "customer": "Sara",
+      "cashier": "Omar",
+      "server": "Lina",
+      "station": "Grill",
+      "orderNote": "Nut allergy",
+      "item1": "Chicken burger",
+      "item2": "Fries",
+      "item3": "Lemon mint",
+      "modifier1": "Extra cheese",
+      "modifier2": "No onions",
+      "itemNote": "Well done",
+      "course1": "Starters",
+      "course2": "Mains",
+      "seat": "Seat 2",
+      "payment": "Card",
+      "reportTitle": "Daily sales",
+      "reportOrders": "Orders",
+      "reportSales": "Sales",
+      "reportCash": "Cash",
+      "reportCard": "Card",
+      "thanks": "Thank you for your visit!",
+      "note": "Free Wi-Fi: ask the staff"
+    },
+    "identity": {
+      "fromMenu": "Logo, name and address come from the menu branding.",
+      "defaults": "Default details: add your logo, name and address in “Menu branding” to show them here."
+    }
+  },
+  "list": {
+    "description": "The branch's printers: what each one prints, who uses it and what its paper shows.",
+    "emptyHint": "Add the first printer: the wizard walks you through the printer, the paper and what it shows.",
+    "connection": "Connection",
+    "paper": "Paper",
+    "usedBy": "Used by",
+    "setUp": "Set up",
+    "notSetUp": "Not set up",
+    "off": "Off",
+    "finish": "Finish setup",
+    "edit": "Edit",
+    "kiosksCount_one": "{{count}} kiosk",
+    "kiosksCount_other": "{{count}} kiosks",
+    "terminalsCount_one": "{{count}} cashier device",
+    "terminalsCount_other": "{{count}} cashier devices",
+    "noStations": "No station yet",
+    "stationsDefault": "Stations without a printer (default)",
+    "anyScreen": "Any screen"
+  },
+  "devices": {
+    "title": "Adding printers from devices",
+    "hint": "Allow staff to add a printer from the kitchen screen or the cashier with the same setup steps.",
+    "kds": "Kitchen screens can add printers",
+    "kdsHint": "Shows “Add printer” in the kitchen screen's printing tab.",
+    "pos": "Cashier devices can add printers",
+    "posHint": "Shows “Add printer” in the cashier's device settings.",
+    "saved": "Saved."
+  },
+  "kioskLink": {
+    "title": "Receipt printer",
+    "none": "No receipt printer set up for the kiosks yet.",
+    "current": "Prints on {{name}}.",
+    "setup": "Set up the receipt printer",
+    "edit": "Change"
+  }
+}

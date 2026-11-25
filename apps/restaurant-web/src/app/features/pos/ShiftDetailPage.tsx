@@ -80,6 +80,14 @@ import {
   withReportPaper,
 } from "../../lib/report-paper";
 
+import {
+  withReportFooter,
+} from "../../lib/report-footer";
+
+import {
+  useReportTimeZone,
+} from "../../lib/use-report-time-zone";
+
 const SESSION_TONE = { open: "success", closed: "neutral", variance_flagged: "danger", reconciled: "info" } as const;
 
 function ReportView({
@@ -232,6 +240,8 @@ function ZPrintTab({
   const frame = useRef<HTMLIFrameElement>(null);
   const query = useZPrint(shiftId, true);
   const paper = useReportPaper();
+  // The server's page normally ends with the report footer already; added only when it doesn't.
+  const zone = useReportTimeZone();
 
   if (query.isPending) return <Skeleton className="h-96 w-full" />;
   if (query.isError) return <QueryErrorState error={query.error} onRetry={() => void query.refetch()} />;
@@ -249,7 +259,7 @@ function ZPrintTab({
           {t("shifts.printZ")}
         </Button>
       </div>
-      <iframe ref={frame} title={t("shifts.zPrint")} sandbox="allow-same-origin allow-modals" srcDoc={withReportPaper(query.data ?? "", paper)} className="h-[70vh] w-full rounded-card border border-border bg-white" />
+      <iframe ref={frame} title={t("shifts.zPrint")} sandbox="allow-same-origin allow-modals" srcDoc={withReportPaper(withReportFooter(query.data ?? "", { lang: i18n.resolvedLanguage ?? "en", timeZone: zone }), paper)} className="h-[70vh] w-full rounded-card border border-border bg-white" />
     </div>
   );
 }

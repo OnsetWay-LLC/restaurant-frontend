@@ -5,6 +5,7 @@ import {
 import {
   Plus,
   ReceiptText,
+  Store,
 } from "lucide-react";
 
 import {
@@ -42,6 +43,11 @@ import type {
 } from "./pos-types";
 
 import {
+  kioskDueFirst,
+  kioskInfo,
+} from "./kiosk-order";
+
+import {
   useOrdersList,
 } from "./use-orders-list";
 
@@ -51,10 +57,11 @@ import {
  * and refunds)
  * ==========================================
  */
-type Filter = "open" | "parked" | "paid" | "all";
+type Filter = "open" | "kiosk" | "parked" | "paid" | "all";
 
 const MATCH: Record<Filter, (row: OrderRow) => boolean> = {
   open: (row) => EDITABLE_STATUSES.includes(row.status),
+  kiosk: (row) => kioskInfo(row).counterDue,
   parked: (row) => row.status === "parked",
   paid: (row) => SETTLED_STATUSES.includes(row.status),
   all: () => true,
@@ -66,8 +73,10 @@ export function OrdersView() {
   const orders = useOrdersList();
   const sync = useSync();
   const [filter, setFilter] = useState<Filter>("open");
-  const rows = (orders.data ?? []).filter(MATCH[filter]);
+  // Kiosk «pay at counter» orders waiting for the cashier come first.
+  const rows = kioskDueFirst((orders.data ?? []).filter(MATCH[filter]));
   const count = (key: Filter) => (orders.data ?? []).filter(MATCH[key]).length;
+  const kioskDue = count("kiosk");
 
   return (
     <div className="space-y-4 p-4">
@@ -87,7 +96,9 @@ export function OrdersView() {
       </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {(["open", "parked", "paid", "all"] as Filter[]).map((key) => (
+        {(["open", "kiosk", "parked", "paid", "all"] as Filter[])
+          .filter((key) => key !== "kiosk" || kioskDue > 0 || filter === "kiosk")
+          .map((key) => (
           <ChoiceChip key={key} selected={filter === key} count={count(key)} onClick={() => setFilter(key)}>
             {t(`orders.filter.${key}`)}
           </ChoiceChip>
@@ -119,9 +130,19 @@ export function OrdersView() {
         </div>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {rows.map((row) => (
+          {rows.map((row) => {
+            const kiosk = kioskInfo(row);
+
+            return (
             <li key={row.id}>
-              <button type="button" onClick={() => pos.openOrder(row.id)} className="flex w-full flex-col gap-2 rounded-2xl border border-border bg-surface p-4 text-start shadow-sm transition-colors hover:bg-surface-muted">
+              <button type="button" onClick={() => pos.openOrder(row.id)} className={`flex w-full flex-col gap-2 rounded-2xl border bg-surface p-4 text-start shadow-sm transition-colors hover:bg-surface-muted ${kiosk.counterDue ? "border-2 border-warning" : "border-border"}`}>
+                {kiosk.kiosk && (
+                  <Badge variant={kiosk.counterDue ? "warning" : "neutral"} className="self-start">
+                    <Store aria-hidden="true" className="size-3.5" />
+                    {kiosk.counterDue ? t("kiosk.payAtCounter") : t("kiosk.badge")}
+                    {kiosk.guestName ? ` · ${kiosk.guestName}` : ""}
+                  </Badge>
+                )}
                 <div className="flex items-center justify-between gap-2">
                   <span className="type-section-title text-fg">#{row.daily_no}</span>
                   <Badge variant={row.status === "paid" || row.status === "closed" ? "success" : row.status === "parked" ? "warning" : row.status === "cancelled" ? "neutral" : "info"}>{t(`orderStatus.${row.status}`)}</Badge>
@@ -140,7 +161,8 @@ export function OrdersView() {
                 )}
               </button>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </div>

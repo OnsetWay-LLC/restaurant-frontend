@@ -10,6 +10,7 @@ import {
   listMyBranches,
   updateBranch,
   deleteBranch,
+  restoreBranch,
 } from "./branches.api";
 
 import type {
@@ -29,6 +30,7 @@ export const branchesKeys = {
   all: ["organization", "branches"] as const,
   admin: ["organization", "branches", "admin"] as const,
   mine: ["organization", "branches", "mine"] as const,
+  archived: ["organization", "branches", "archived"] as const,
 };
 
 /*
@@ -56,6 +58,29 @@ export function useBranchesOfType(contractType: ContractType | undefined) {
     queryKey: [...branchesKeys.admin, { contractType }] as const,
     queryFn: () => listBranches(contractType),
     enabled: Boolean(contractType),
+  });
+}
+
+/*
+ * The archived ones, only when asked for
+ * ("Show archived"). No retry: until the
+ * backend adds the filter it answers 400.
+ */
+export function useArchivedBranches(enabled: boolean) {
+  return useQuery({
+    queryKey: branchesKeys.archived,
+    queryFn: () => listBranches(undefined, "archived"),
+    enabled,
+    retry: false,
+  });
+}
+
+export function useRestoreBranch() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => restoreBranch(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: branchesKeys.all }),
   });
 }
 

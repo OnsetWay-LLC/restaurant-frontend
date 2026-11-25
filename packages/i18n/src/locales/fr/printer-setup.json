@@ -1,0 +1,566 @@
+{
+  "title": "Configurer une imprimante",
+  "titleResume": "Terminer la configuration de {{name}}",
+  "description": "Indiquez l'imprimante, ce qu'elle imprime et qui l'utilise, choisissez le papier et ce qui y figure.",
+  "editTitle": "{{name}}",
+  "editDescription": "Modifiez une section, vérifiez le papier à côté et enregistrez.",
+  "readOnly": "Vous pouvez consulter les réglages de l'imprimante, mais pas les modifier.",
+  "recommended": "Recommandé",
+  "purposeChange": "Changer ce qu'elle imprime garde le format du papier et active les éléments du nouveau papier.",
+  "saved": "{{name}} est configurée et prête.",
+  "savedEdit": "{{name}} enregistrée.",
+  "notFound": "Cette imprimante n'est plus dans cette succursale.",
+  "finishHint": "Le papier de cette imprimante n'est pas encore configuré. Vérifiez chaque onglet puis cliquez sur « Enregistrer et activer ».",
+  "restored": {
+    "title": "Nous avons gardé votre configuration inachevée.",
+    "body": "Reprenez là où vous vous étiez arrêté, ou recommencez.",
+    "startOver": "Recommencer"
+  },
+  "nav": {
+    "label": "Étapes de configuration",
+    "tabs": "Sections de l'imprimante",
+    "back": "Retour",
+    "next": "Suivant",
+    "saveNext": "Enregistrer l'imprimante et continuer",
+    "finish": "Enregistrer et activer",
+    "save": "Enregistrer les modifications",
+    "edit": "Modifier",
+    "cancel": "Annuler",
+    "toList": "Retour aux imprimantes",
+    "progress": "Étape {{step}} sur {{total}}",
+    "needsLook": "à vérifier"
+  },
+  "steps": {
+    "purpose": {
+      "title": "Que va-t-elle imprimer ?",
+      "short": "Ce qu'elle imprime",
+      "hint": "Chaque imprimante imprime un type de papier. Choisissez-le, les étapes suivantes s'y adaptent."
+    },
+    "printer": {
+      "title": "L'imprimante",
+      "short": "Imprimante",
+      "hint": "Nommez-la et indiquez comment elle est reliée. Elle est enregistrée quand vous continuez, pour imprimer une page de test."
+    },
+    "users": {
+      "title": "Qui l'utilise ?",
+      "short": "Qui l'utilise",
+      "hint": "Choisissez les appareils ou postes qui impriment sur cette imprimante."
+    },
+    "paper": {
+      "title": "Papier",
+      "short": "Papier",
+      "hint": "Le papier chargé et le nombre d'exemplaires imprimés."
+    },
+    "content": {
+      "title": "Ce qui figure sur le papier",
+      "short": "Ce qui figure",
+      "hint": "Activez ou désactivez chaque élément et voyez le papier changer."
+    },
+    "texts": {
+      "title": "Langue et textes",
+      "short": "Langue et textes",
+      "hint": "La langue du papier et vos propres phrases de fin."
+    },
+    "review": {
+      "title": "Vérifier et tester",
+      "short": "Vérifier et tester",
+      "hint": "Vérifiez tout, imprimez un ticket de test, puis enregistrez et activez."
+    }
+  },
+  "purposes": {
+    "kiosk_receipts": {
+      "title": "Tickets de borne",
+      "description": "Le ticket que le client prend à la borne de commande."
+    },
+    "customer_receipts": {
+      "title": "Tickets de caisse",
+      "description": "Le ticket ou la facture imprimé à la caisse."
+    },
+    "kitchen_tickets": {
+      "title": "Bons de cuisine",
+      "description": "Le bon de commande que chaque poste de cuisine prépare."
+    },
+    "reports": {
+      "title": "Rapports",
+      "description": "Clôtures et rapports imprimés depuis les écrans."
+    },
+    "labels": {
+      "title": "Étiquettes",
+      "description": "Autocollants pour gobelets et sacs avec l'article et le numéro de commande."
+    }
+  },
+  "printer": {
+    "name": "Nom de l'imprimante",
+    "nameHint": "Pour que chacun sache de quelle imprimante il s'agit, par ex. « Imprimante borne 1 ».",
+    "nameError": "Utilisez de 2 à 100 caractères.",
+    "branch": "Succursale",
+    "branchError": "Choisissez la succursale.",
+    "connection": "Comment est-elle reliée ?",
+    "connections": {
+      "network": {
+        "title": "Réseau",
+        "description": "Wi-Fi ou câble, avec une adresse IP."
+      },
+      "usb": {
+        "title": "USB",
+        "description": "Branchée sur l'appareil qui imprime."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "description": "Appairée avec l'appareil qui imprime."
+      }
+    },
+    "host": "Adresse IP",
+    "hostHint": "Sur la feuille de réglages de l'imprimante (maintenez le bouton d'avance en l'allumant).",
+    "hostRequired": "Saisissez l'adresse IP de l'imprimante.",
+    "hostError": "Utilisez une adresse IP comme 192.168.1.50, sans espaces.",
+    "port": "Port",
+    "portHint": "En général 9100.",
+    "portError": "Utilisez un port de 1 à 65535.",
+    "device": "Appareil auquel elle est reliée",
+    "deviceHint": {
+      "usb": "La borne ou l'appareil de caisse sur lequel le câble de l'imprimante est branché. Son navigateur imprime dessus : définissez-la comme imprimante par défaut de Windows sur cet appareil.",
+      "bluetooth": "La borne ou l'appareil de caisse appairé avec l'imprimante. Son navigateur imprime dessus : définissez-la comme imprimante par défaut sur cet appareil."
+    },
+    "deviceError": "Choisissez l'appareil auquel l'imprimante est reliée.",
+    "isDefault": "Imprimante par défaut pour cet usage",
+    "isDefaultHint": "Utilisée pour « {{purpose}} » quand rien d'autre n'est choisi. L'ancienne imprimante par défaut perd la marque.",
+    "isDefaultHintWizard": "Utilisée pour « {{purpose}} » quand rien d'autre n'est choisi. Appliqué à l'enregistrement et l'activation ; l'ancienne par défaut perd la marque.",
+    "defaultBadge": "Par défaut",
+    "active": "Imprimante allumée",
+    "activeHint": "Une imprimante éteinte ne reçoit rien.",
+    "mode": {
+      "network": {
+        "title": "Le serveur imprime",
+        "body": "Les papiers vont directement du serveur à l'imprimante. Aucune fenêtre d'impression ne s'ouvre sur l'appareil."
+      },
+      "device": {
+        "title": "L'appareil imprime via son navigateur",
+        "body": "La borne, la caisse ou l'écran de cuisine imprime avec son propre navigateur : cet appareil doit rester relié à l'imprimante."
+      },
+      "kioskTip": "Sur une borne, lancez Microsoft Edge avec cette option pour imprimer les tickets sans confirmation :"
+    },
+    "devicePlaceholder": "Choisir un appareil",
+    "deviceKinds": {
+      "kiosk": "Borne : {{name}}",
+      "terminal": "Caisse : {{name}}"
+    },
+    "deviceNone": "Aucune borne ni aucun appareil de caisse n'est enregistré dans cette succursale. Enregistrez d'abord l'appareil ou reliez l'imprimante au réseau."
+  },
+  "test": {
+    "page": "Imprimer une page de test",
+    "receipt": "Imprimer un ticket de test",
+    "pageHintFirst": "L'imprimante est d'abord enregistrée, puis une page de test est envoyée.",
+    "pageHint": "Envoyez une page de test pour vérifier la connexion.",
+    "receiptHint": "Imprime un exemple avec le papier, les éléments et les textes choisis.",
+    "printedPage": "Page de test envoyée à {{name}}.",
+    "printedReceipt": "Ticket de test envoyé à {{name}}.",
+    "printedBody": "Vérifiez que le papier est sorti lisiblement.",
+    "failed": "{{name}} n'a pas imprimé.",
+    "failedBody": "Vérifiez ceci, puis réessayez :",
+    "checks": {
+      "network": {
+        "1": "L'imprimante est allumée, a du papier et son capot est fermé.",
+        "2": "Elle est sur le même réseau que le serveur du restaurant.",
+        "3": "L'adresse IP et le port correspondent à la feuille de réglages."
+      },
+      "device": {
+        "1": "L'imprimante est allumée, a du papier et son capot est fermé.",
+        "2": "Elle est branchée ou appairée avec l'appareil.",
+        "3": "Le navigateur de l'appareil a cette imprimante sélectionnée."
+      }
+    },
+    "devicePrinted": "Envoyé à l'impression sur cet appareil.",
+    "devicePrintedBody": "{{name}} imprime depuis le navigateur de cet appareil. Si la fenêtre d'impression s'ouvre, choisissez {{name}} puis Imprimer. Si aucun papier ne sort, vérifiez :",
+    "sheet": {
+      "title": "Page de test",
+      "body": "Si vous lisez cette ligne clairement, l'imprimante est reliée à cet appareil et fonctionne."
+    }
+  },
+  "users": {
+    "loadError": "Impossible de charger la liste. Réessayez plus tard.",
+    "kiosks": {
+      "title": "Quelles bornes impriment ici ?",
+      "all": {
+        "title": "Toutes les bornes de la succursale",
+        "description": "Toutes, y compris celles ajoutées plus tard."
+      },
+      "selected": {
+        "title": "Seulement les bornes choisies",
+        "description": "Choisissez-les ci-dessous."
+      },
+      "pick": "Bornes",
+      "none": "Cette succursale n'a pas encore de borne. Ajoutez-en une dans les réglages QR et borne.",
+      "pickError": "Choisissez au moins une borne.",
+      "conflict": "Imprime actuellement sur {{name}}. L'enregistrement la déplace ici.",
+      "conflictAll": "Certaines bornes impriment déjà sur une autre imprimante de borne : {{names}}. L'enregistrement les déplace ici."
+    },
+    "stations": {
+      "hint": "Chaque poste choisi imprime ses bons sur cette imprimante. Les autres gardent leur imprimante ou utilisent celle de cuisine par défaut.",
+      "none": "Cette succursale n'a pas encore de poste de cuisine.",
+      "current": "Imprime actuellement sur {{name}}",
+      "otherPrinter": "une autre imprimante",
+      "noneChosen": "Aucun poste choisi : les postes sans imprimante l'utilisent seulement si elle est par défaut."
+    },
+    "terminals": {
+      "hint": "Les caisses choisies impriment le ticket du client sur cette imprimante.",
+      "none": "Cette succursale n'a pas encore de caisse.",
+      "noneChosen": "Aucune choisie : toute caisse peut quand même choisir cette imprimante."
+    }
+  },
+  "paper": {
+    "size": "Format du papier",
+    "sizes": {
+      "80mm": {
+        "title": "Rouleau de 80 mm",
+        "description": "Le rouleau de tickets habituel."
+      },
+      "58mm": {
+        "title": "Rouleau de 58 mm",
+        "description": "Un rouleau étroit pour petites imprimantes."
+      },
+      "a4": {
+        "title": "Page A4",
+        "description": "Une page de bureau normale."
+      },
+      "a5": {
+        "title": "Page A5",
+        "description": "Une demi-page A4."
+      }
+    },
+    "autoCut": "Couper le papier après chaque impression",
+    "autoCutHint": "Pour les imprimantes avec massicot.",
+    "copies": "Exemplaires",
+    "copiesHint": "Combien d'exemplaires sont imprimés à chaque fois.",
+    "copiesCount_one": "{{count}} exemplaire",
+    "copiesCount_other": "{{count}} exemplaires",
+    "less": "Un exemplaire de moins",
+    "more": "Un exemplaire de plus"
+  },
+  "content": {
+    "intro": "Tout est activé au départ. Désactivez ce que vous ne voulez pas.",
+    "reset": "Tout réactiver",
+    "locked": "Toujours affiché",
+    "lockedHint": "Le papier est inutile sans cet élément, il ne peut donc pas être désactivé.",
+    "lockedEinvoice": "Exigé par la loi tant que le restaurant émet des factures électroniques.",
+    "orderNumberSize": "Taille du numéro de commande",
+    "sizes": {
+      "large": "Grand",
+      "normal": "Normal"
+    },
+    "groups": {
+      "header": "Haut du papier",
+      "order": "Détails de la commande",
+      "items": "Articles",
+      "totals": "Totaux",
+      "payment": "Paiement",
+      "codes": "Codes QR",
+      "footer": "Bas du papier",
+      "label": "Sur l'étiquette"
+    },
+    "elements": {
+      "logo": {
+        "label": "Logo",
+        "hint": "Le logo du restaurant en haut."
+      },
+      "restaurant_name": {
+        "label": "Nom du restaurant",
+        "hint": "Tel qu'écrit dans le profil du restaurant."
+      },
+      "branch_name": {
+        "label": "Nom de la succursale",
+        "hint": "La succursale qui l'a imprimé."
+      },
+      "address_phone": {
+        "label": "Adresse et téléphone",
+        "hint": "L'adresse et le téléphone de la succursale."
+      },
+      "tax_number": {
+        "label": "Numéro fiscal",
+        "hint": "Le numéro d'enregistrement fiscal du restaurant."
+      },
+      "order_number": {
+        "label": "Numéro de commande",
+        "hint": "Le numéro auquel le client est appelé."
+      },
+      "order_type": {
+        "label": "Type de commande",
+        "hint": "Sur place, à emporter ou livraison."
+      },
+      "customer_name": {
+        "label": "Nom du client",
+        "hint": "Le nom donné avec la commande."
+      },
+      "date_time": {
+        "label": "Date et heure",
+        "hint": "Quand la commande a été passée."
+      },
+      "items": {
+        "label": "Articles",
+        "hint": "Chaque article avec sa quantité et son prix."
+      },
+      "modifiers": {
+        "label": "Suppléments et options",
+        "hint": "Suppléments et choix sous chaque article."
+      },
+      "unit_prices": {
+        "label": "Prix unitaires",
+        "hint": "Le prix d'une pièce sous chaque article."
+      },
+      "item_notes": {
+        "label": "Notes d'article",
+        "hint": "Notes écrites par le client sur un article."
+      },
+      "subtotal": {
+        "label": "Sous-total",
+        "hint": "Le total avant taxes et frais."
+      },
+      "tax": {
+        "label": "Taxe",
+        "hint": "Le montant de la taxe."
+      },
+      "total": {
+        "label": "Total",
+        "hint": "Le montant à payer."
+      },
+      "payment_method": {
+        "label": "Mode de paiement",
+        "hint": "Carte, espèces ou autre."
+      },
+      "card_details": {
+        "label": "Carte",
+        "hint": "Le type de carte et ses quatre derniers chiffres."
+      },
+      "auth_code": {
+        "label": "Code d'autorisation",
+        "hint": "Le code renvoyé par le terminal de paiement."
+      },
+      "txn_ref": {
+        "label": "Référence de transaction",
+        "hint": "Pour retrouver un paiement par carte."
+      },
+      "tracking_qr": {
+        "label": "QR de suivi",
+        "hint": "Le client le scanne pour suivre sa commande."
+      },
+      "einvoice_qr": {
+        "label": "QR de facture électronique",
+        "hint": "Le code QR de l'administration fiscale."
+      },
+      "thanks_text": {
+        "label": "Phrase de remerciement",
+        "hint": "Votre phrase de fin (à l'étape suivante)."
+      },
+      "footer_note": {
+        "label": "Note en bas",
+        "hint": "Une courte note comme les horaires ou le Wi-Fi."
+      },
+      "invoice_number": {
+        "label": "Numéro de facture",
+        "hint": "Le numéro de la facture de vente."
+      },
+      "table": {
+        "label": "Table",
+        "hint": "La table de la commande."
+      },
+      "cashier": {
+        "label": "Caissier",
+        "hint": "Qui a encaissé."
+      },
+      "discount": {
+        "label": "Remise",
+        "hint": "Toute remise accordée."
+      },
+      "service_charge": {
+        "label": "Frais de service",
+        "hint": "Le montant du service, le cas échéant."
+      },
+      "change_due": {
+        "label": "Monnaie rendue",
+        "hint": "La monnaie rendue en espèces."
+      },
+      "rating_qr": {
+        "label": "QR d'avis",
+        "hint": "Le client le scanne pour noter sa visite."
+      },
+      "station_name": {
+        "label": "Nom du poste",
+        "hint": "Le poste de cuisine qui prépare."
+      },
+      "printed_at": {
+        "label": "Heure d'impression",
+        "hint": "Quand le papier a été imprimé."
+      },
+      "guests": {
+        "label": "Nombre de couverts",
+        "hint": "Combien de personnes sont à table."
+      },
+      "server_name": {
+        "label": "Serveur",
+        "hint": "Qui a pris la commande."
+      },
+      "order_note": {
+        "label": "Note de commande",
+        "hint": "Une note sur toute la commande, comme les allergies."
+      },
+      "course": {
+        "label": "Services",
+        "hint": "Entrées, plats… en parties séparées."
+      },
+      "seat": {
+        "label": "Place",
+        "hint": "Pour quelle place est chaque article."
+      },
+      "printed_by": {
+        "label": "Imprimé par",
+        "hint": "L'utilisateur qui a imprimé le rapport."
+      },
+      "page_numbers": {
+        "label": "Numéros de page",
+        "hint": "« Page 1 sur 3 » en bas."
+      },
+      "item_name": {
+        "label": "Nom de l'article",
+        "hint": "Ce qu'il y a dans le gobelet ou le sac."
+      }
+    },
+    "warnings": {
+      "tracking_qr_off": "Sans le QR de suivi, les clients ne peuvent pas suivre leur commande sur leur téléphone.",
+      "items_off": "Sans les articles, le client ne peut pas vérifier ce qu'il a payé.",
+      "narrow_paper": "Le 58 mm est étroit : le code QR et un grand numéro de commande prennent plus de papier et se lisent moins bien."
+    }
+  },
+  "texts": {
+    "language": "Langue du papier",
+    "guest": {
+      "guest": "La langue du client",
+      "order": "La langue de la commande",
+      "description": "Chaque papier s'imprime dans la langue de la commande."
+    },
+    "fixed": {
+      "title": "Toujours une seule langue",
+      "description": "Tous les papiers s'impriment dans la langue choisie."
+    },
+    "fixedLanguage": "Langue",
+    "hint": "Jusqu'à {{max}} caractères par langue du menu. Vide : le texte standard.",
+    "thanks": "Phrase de remerciement",
+    "note": "Note en bas",
+    "tooLong": "Jusqu'à {{max}} caractères.",
+    "noTexts": "Ce papier n'a pas de textes propres.",
+    "hiddenNote": "Certains de ces textes sont désactivés dans « Ce qui figure » et ne seront pas imprimés."
+  },
+  "review": {
+    "warnings": "Avant d'enregistrer",
+    "allKiosks": "Toutes les bornes de la succursale",
+    "nobody": "Personne de choisi",
+    "anyTerminal": "N'importe quelle caisse",
+    "noStations": "Aucun poste (par défaut seulement)",
+    "shownCount_one": "{{count}} élément sur {{total}} affiché",
+    "shownCount_other": "{{count}} éléments sur {{total}} affichés",
+    "textsCount_one": "{{count}} texte personnalisé",
+    "textsCount_other": "{{count}} textes personnalisés",
+    "autoCutOn": "coupe après chaque impression",
+    "autoCutOff": "sans coupe"
+  },
+  "preview": {
+    "title": "Aperçu",
+    "show": "Afficher le papier",
+    "hide": "Masquer le papier",
+    "aria": "Exemple du papier imprimé",
+    "sampleNote": "commande d'exemple",
+    "labels": {
+      "order": "Commande",
+      "invoice": "Facture",
+      "table": "Table",
+      "customer": "Nom",
+      "cashier": "Caissier",
+      "server": "Serveur",
+      "guests": "Couverts",
+      "subtotal": "Sous-total",
+      "discount": "Remise",
+      "serviceCharge": "Service",
+      "tax": "Taxe",
+      "total": "Total",
+      "payment": "Payé par",
+      "authCode": "Autorisation",
+      "txnRef": "Réf.",
+      "changeDue": "Rendu",
+      "taxNumber": "N° fiscal",
+      "trackingQr": "Scannez pour suivre votre commande",
+      "ratingQr": "Notez votre visite",
+      "einvoiceQr": "Facture électronique",
+      "printedBy": "Imprimé par",
+      "printedAt": "Imprimé",
+      "orderNote": "Note",
+      "page": "Page 1 sur 1",
+      "cut": "couper"
+    },
+    "sample": {
+      "restaurant": "Votre restaurant",
+      "branch": "Succursale principale",
+      "addressPhone": "12 rue du Marché · 06 555 0101",
+      "orderType": "À emporter",
+      "customer": "Sara",
+      "cashier": "Omar",
+      "server": "Lina",
+      "station": "Grill",
+      "orderNote": "Allergie aux noix",
+      "item1": "Burger au poulet",
+      "item2": "Frites",
+      "item3": "Citron menthe",
+      "modifier1": "Supplément fromage",
+      "modifier2": "Sans oignons",
+      "itemNote": "Bien cuit",
+      "course1": "Entrées",
+      "course2": "Plats",
+      "seat": "Place 2",
+      "payment": "Carte",
+      "reportTitle": "Ventes du jour",
+      "reportOrders": "Commandes",
+      "reportSales": "Ventes",
+      "reportCash": "Espèces",
+      "reportCard": "Carte",
+      "thanks": "Merci de votre visite !",
+      "note": "Wi-Fi gratuit : demandez au personnel"
+    },
+    "identity": {
+      "fromMenu": "Le logo, le nom et l'adresse viennent de l'identité du menu.",
+      "defaults": "Informations par défaut : ajoutez votre logo, votre nom et votre adresse dans « Identité du menu » pour les afficher ici."
+    }
+  },
+  "list": {
+    "description": "Les imprimantes de la succursale : ce que chacune imprime, qui l'utilise et ce que montre son papier.",
+    "emptyHint": "Ajoutez la première imprimante : l'assistant vous guide pour l'imprimante, le papier et son contenu.",
+    "connection": "Connexion",
+    "paper": "Papier",
+    "usedBy": "Utilisée par",
+    "setUp": "Configurée",
+    "notSetUp": "Non configurée",
+    "off": "Éteinte",
+    "finish": "Terminer la configuration",
+    "edit": "Modifier",
+    "kiosksCount_one": "{{count}} borne",
+    "kiosksCount_other": "{{count}} bornes",
+    "terminalsCount_one": "{{count}} caisse",
+    "terminalsCount_other": "{{count}} caisses",
+    "noStations": "Aucun poste pour l'instant",
+    "stationsDefault": "Postes sans imprimante (par défaut)",
+    "anyScreen": "Tout écran"
+  },
+  "devices": {
+    "title": "Ajouter des imprimantes depuis les appareils",
+    "hint": "Permettez au personnel d'ajouter une imprimante depuis l'écran de cuisine ou la caisse avec les mêmes étapes.",
+    "kds": "Les écrans de cuisine peuvent ajouter des imprimantes",
+    "kdsHint": "Affiche « Ajouter une imprimante » dans l'onglet d'impression de l'écran de cuisine.",
+    "pos": "Les caisses peuvent ajouter des imprimantes",
+    "posHint": "Affiche « Ajouter une imprimante » dans les réglages de l'appareil de caisse.",
+    "saved": "Enregistré."
+  },
+  "kioskLink": {
+    "title": "Imprimante de tickets",
+    "none": "Aucune imprimante de tickets n'est encore configurée pour les bornes.",
+    "current": "Imprime sur {{name}}.",
+    "setup": "Configurer l'imprimante de tickets",
+    "edit": "Modifier"
+  }
+}

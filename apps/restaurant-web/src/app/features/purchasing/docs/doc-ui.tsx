@@ -15,8 +15,15 @@ import {
 } from "lucide-react";
 
 import {
+  Link,
+} from "react-router-dom";
+
+import {
+  useCan,
+} from "@onsetway/access-control";
+
+import {
   fieldErrorText,
-  useErrorToast,
 } from "@onsetway/app-kit";
 
 import {
@@ -39,6 +46,10 @@ import {
 } from "@onsetway/ui";
 
 import {
+  ACC,
+} from "../../accounting/accounting-permissions";
+
+import {
   ItemPicker,
 } from "../../inventory/items/components/ItemPicker";
 
@@ -53,6 +64,10 @@ import {
 import {
   useTaxGroups,
 } from "../../tax/tax.queries";
+
+import {
+  usePurErrorToast,
+} from "../gaps/gaps-ui";
 
 import {
   emptyLine,
@@ -197,7 +212,7 @@ export function ReasonDialog({
     );
 
   const showError =
-    useErrorToast();
+    usePurErrorToast();
 
   const [
     reason,
@@ -465,5 +480,52 @@ export function DocLinesEditor({
         );
       })}
     </section>
+  );
+}
+
+/*
+ * The journal entries a document made (and
+ * their reversals), by number — never the
+ * id. A link to the entry screen with
+ * acc.journal-entry.view, plain text
+ * without it.
+ */
+export function EntryLinks({
+  label,
+  entries,
+}: {
+  label: string;
+  entries: readonly { id: string; entry_number: string; status?: string | null }[];
+}) {
+  const canOpen =
+    useCan(ACC.entryView);
+
+  if (!entries.length) return null;
+
+  return (
+    <div className="rounded-card border border-border bg-surface p-3">
+      <dt className="type-caption text-fg-muted">{label}</dt>
+      <dd className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 type-body-sm font-medium text-fg">
+        {entries.map((entry) => (
+          <span
+            key={entry.id}
+            className="inline-flex items-center gap-1.5"
+          >
+            {canOpen ? (
+              <Link
+                dir="ltr"
+                to={`/accounting/journal-entries/${entry.id}`}
+                className="text-brand-primary underline-offset-4 hover:underline"
+              >
+                {entry.entry_number}
+              </Link>
+            ) : (
+              <span dir="ltr">{entry.entry_number}</span>
+            )}
+            {entry.status && entry.status !== "posted" && STATUS_TONE[entry.status] && <DocStatusBadge status={entry.status} />}
+          </span>
+        ))}
+      </dd>
+    </div>
   );
 }

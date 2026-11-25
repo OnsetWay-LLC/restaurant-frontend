@@ -113,7 +113,7 @@ export function DecisionDialog({
       open
       onOpenChange={onOpenChange}
       title={t(`decide.${decision}.title`, { number: documentNumber })}
-      description={t(`decide.${decision}.description.${documentType}`)}
+      description={t(`decide.${decision}.description.${documentType}`, { defaultValue: t(`decide.${decision}.description.other`) })}
       cancelLabel={t("decide.cancel")}
       confirmLabel={t(`decide.${decision}.confirm`)}
       confirmLoadingLabel={t("decide.saving")}

@@ -122,6 +122,7 @@ import {
 import {
   newLine,
   newVoucher,
+  offeredVoucherTypes,
   sortVoucherTypes,
   toCreateVoucherRequest,
   toUpdateVoucherRequest,
@@ -178,8 +179,8 @@ import {
  * - Warehouse (no system ones; frozen ones
  *   can't be picked)
  * - Supplier: purchase types only (required)
- * - Reference number (supplier invoice…),
- *   note
+ * - Reference number (optional; automatic
+ *   vouchers have none), note
  * Lines: 1–200 cards (VoucherLineCard).
  *
  * Buttons:
@@ -411,14 +412,22 @@ function VoucherEditor({
       direction,
     });
 
+  /*
+   * No "purchase from a supplier" types: that
+   * is a goods receipt now (a draft that has
+   * one keeps it).
+   */
   const types =
     useMemo(
       () =>
         sortVoucherTypes(
-          typesQuery.data ?? [],
+          offeredVoucherTypes(
+            typesQuery.data ?? [],
+            voucher?.typeId ?? "",
+          ),
           locale,
         ),
-      [typesQuery.data, locale],
+      [typesQuery.data, locale, voucher?.typeId],
     );
 
   const {
@@ -439,6 +448,12 @@ function VoucherEditor({
         VOUCHER_TYPE_INACTIVE:
           "voucherTypeId",
         VOUCHER_DIRECTION_MISMATCH:
+          "voucherTypeId",
+        /*
+         * A purchase from a supplier goes
+         * through Purchasing → Goods receipts.
+         */
+        USE_GOODS_RECEIPT:
           "voucherTypeId",
         WAREHOUSE_NOT_FOUND:
           "warehouseId",
@@ -1025,6 +1040,7 @@ function VoucherEditor({
             dir="ltr"
             autoComplete="off"
             maxLength={100}
+            placeholder={t("common.optional")}
             {...form.register(
               "referenceNo",
             )}

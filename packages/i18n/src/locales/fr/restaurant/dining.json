@@ -108,7 +108,11 @@
     "target": "Que doit-il ouvrir ?",
     "targetHint": "La commande convient le mieux à la plupart des établissements ; choisissez le menu seul si vous ne voulez pas de commandes.",
     "targetOrder": "Commande en ligne",
-    "targetMenu": "Menu seul (consultation)"
+    "targetMenu": "Menu seul (consultation)",
+    "boardTitle": "Écran des commandes prêtes",
+    "boardHint": "Une TV dans le restaurant affiche les numéros des commandes borne et à emporter : en préparation d'un côté, prêtes à récupérer de l'autre, avec un carillon.",
+    "boardStep1": "Ouvrez ce lien dans le navigateur de la TV, en plein écran.",
+    "boardStep2": "Touchez l'écran une fois pour activer le son."
   },
   "settings": {
     "pageTitle": "Réglages de la commande par QR",
@@ -133,7 +137,25 @@
     "chooseUser": "Choisir un membre du personnel",
     "escalation": "Passer au rouge après (minutes)",
     "escalationHint": "Un appel que personne ne prend dans ce délai passe au rouge et alerte le gérant.",
-    "saved": "Réglages QR enregistrés"
+    "saved": "Réglages QR enregistrés",
+    "tableMode": "Que permet le QR de la table ?",
+    "tableModes": {
+      "menu_and_call": "Appeler le serveur et consulter le menu uniquement",
+      "menu_and_callHint": "Les clients peuvent appeler le serveur, demander un service ou l'addition et consulter le menu, mais ne commandent pas eux-mêmes.",
+      "order": "Appeler le serveur et commander depuis le menu",
+      "orderHint": "Tout ce qui précède, et les clients peuvent aussi choisir leurs plats et envoyer leur commande depuis leur téléphone."
+    },
+    "orderStart": "Quand les clients peuvent-ils commander ?",
+    "orderStarts": {
+      "anytime": "Tout de suite, sans attendre le serveur",
+      "anytimeHint": "Les clients peuvent commander même à une table vide ; la commande arrive au serveur, qui ouvre la table et l'accepte.",
+      "after_waiter_opens": "Après l'ouverture de la table par le serveur",
+      "after_waiter_opensHint": "Les clients consultent le menu et peuvent commander dès que le serveur ouvre une commande sur la table."
+    },
+    "modeNotConnected": "Pas encore connecté",
+    "modePendingTitle": "Les options du QR de table ne sont pas encore connectées",
+    "modePendingHint": "Le serveur doit ajouter ces deux champs. Le reste des réglages du QR des tables a été enregistré.",
+    "savedWithoutMode": "Réglages enregistrés, sauf les options du QR de table (pas encore connectées)."
   },
   "waiters": {
     "title": "Qui répond pour chaque zone",
@@ -280,7 +302,8 @@
     "refundResolveHint": "À utiliser après avoir remboursé vous-même le client (depuis le service du lecteur de carte).",
     "note": "Qu'avez-vous fait ?",
     "refundResolve": "Marquer comme réglé",
-    "refundResolved": "Remboursement marqué comme réglé"
+    "refundResolved": "Remboursement marqué comme réglé",
+    "cardSimulator": "Simulateur de terminal de paiement (dév.)"
   },
   "service": {
     "title": "Service en salle",
@@ -376,7 +399,7 @@
     "enabled": "Prendre des réservations en ligne",
     "enabledHint": "Désactivé : le lien de réservation indique que les réservations sont fermées.",
     "open": "Première réservation à",
-    "close": "Dernière réservation à",
+    "close": "Heure de fermeture",
     "slot": "Créneaux toutes les (minutes)",
     "slotHint": "Par exemple 30 pour 19:00, 19:30, 20:00…",
     "duration": "Une réservation dure (minutes)",
@@ -426,7 +449,10 @@
       "advance": "Saisissez un nombre entier de jours de 0 à 365.",
       "notice": "Saisissez un nombre entier de minutes de 0 à 10080.",
       "capacity": "Saisissez un nombre entier de 1 à 100."
-    }
+    },
+    "closeHint": "Dernière heure proposée : {{time}}, pour que la réservation se termine avant la fermeture.",
+    "closeHintNone": "La durée de réservation dépasse les heures de réservation : aucune heure ne sera proposée.",
+    "codeLabel": "Code de réservation {{code}}"
   },
   "online": {
     "title": "Commandes en ligne",
@@ -531,7 +557,7 @@
     "posTitle": "Dans le POS",
     "posHint": "Où arrivent les commandes en ligne.",
     "terminal": "Appareil POS",
-    "terminalHint": "Nécessite un service ouvert pour prendre des commandes.",
+    "terminalHint": "La caisse où arrivent et sonnent les commandes en ligne. Le caissier qui l'accepte l'a à son nom et l'envoie en cuisine.",
     "user": "Les commandes arrivent au nom de",
     "userHint": "Un membre du personnel autorisé à passer des commandes dans cette adresse.",
     "notSet": "Non défini",
@@ -540,7 +566,9 @@
       "prep": "Saisissez un nombre entier de minutes de 0 à 1440.",
       "days": "Saisissez un nombre entier de jours de 0 à 60.",
       "amount": "Saisissez un montant supérieur à 0, avec 3 décimales au maximum."
-    }
+    },
+    "unsaved": "Vous avez des modifications non enregistrées. Elles ne s'appliqueront à la commande en ligne qu'après enregistrement.",
+    "allSaved": "Toutes les modifications sont enregistrées."
   },
   "branding": {
     "hint": "L’apparence (modèle, logo, couleurs, polices) vient de l’identité du menu.",

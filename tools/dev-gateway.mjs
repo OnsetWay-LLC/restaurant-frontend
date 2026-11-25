@@ -88,6 +88,37 @@ function getNetworkAddresses() {
     );
 }
 
+/*
+ * ==========================================
+ * DEV MOCKS (opt-in, .env.local)
+ * ==========================================
+ *
+ * ONSETWAY_DEV_MOCK_PAGER=1 → the table pager
+ * mock (tools/dev-mock/table-pager-mock.mjs):
+ * watches the QR / waiter / kitchen calls and
+ * adds the kitchen progress to the guest's
+ * sent orders. Off = not even loaded.
+ */
+const pagerMock =
+  process.env
+    .ONSETWAY_DEV_MOCK_PAGER ===
+  "1"
+    ? (
+        await import(
+          "./dev-mock/table-pager-mock.mjs"
+        )
+      ).createTablePagerMock({
+        backend:
+          TARGETS.backend,
+      })
+    : null;
+
+if (pagerMock) {
+  console.log(
+    "[mock] table pager ON",
+  );
+}
+
 const proxy =
   httpProxy.createProxyServer({
     ws:
@@ -237,26 +268,92 @@ function resolveTarget(
   return TARGETS.platform;
 }
 
+/*
+ * A supplier's quotation link in the RFQ email
+ * is built as "/public/rfq-responses/<token>"
+ * (no app prefix). The page lives in the
+ * restaurant app: send the browser there.
+ */
+const SUPPLIER_LINK_PREFIX =
+  "/public/rfq-responses/";
+
 const server =
   http.createServer(
     (
       request,
       response,
     ) => {
+      if (
+        request.url?.startsWith(
+          SUPPLIER_LINK_PREFIX,
+        )
+      ) {
+        response.writeHead(
+          302,
+          {
+            Location:
+              `/apps/restaurant${request.url}`,
+          },
+        );
+        response.end();
+
+        return;
+      }
+
+      if (
+        pagerMock?.handleLocal(
+          request,
+          response,
+        )
+      ) {
+        return;
+      }
+
       const target =
         resolveTarget(
           request.url,
         );
+
+      const mockPlan =
+        target ===
+        TARGETS.backend
+          ? pagerMock?.prepare(
+              request,
+            )
+          : null;
 
       proxy.web(
         request,
         response,
         {
           target,
+
+          ...(mockPlan?.selfHandleResponse
+            ? {
+                selfHandleResponse:
+                  true,
+              }
+            : {}),
         },
       );
     },
   );
+
+if (pagerMock) {
+  proxy.on(
+    "proxyRes",
+    (
+      proxyRes,
+      request,
+      response,
+    ) =>
+      pagerMock.onProxyRes(
+        proxyRes,
+        request,
+        response,
+      ),
+  );
+}
 
 /*
  * ==========================================
@@ -348,8 +445,14 @@ server.listen(
         "/apps/pos/*          → pos-web :5175",
         "/apps/kds/*          → kds-web :5176",
         "/apps/customer/*     → customer-web :5177",
+        "/public/rfq-responses/* → /apps/restaurant/public/rfq-responses/* (redirect)",
         `/api/*               → ${TARGETS.backend}`,
         `/uploads/*           → ${TARGETS.backend}`,
+        ...(pagerMock
+          ? [
+              "/__mock/pager        → table pager mock state (?reset=1)",
+            ]
+          : []),
         "",
       ].join(
         "\n",

@@ -60,6 +60,13 @@ export interface DigitalContextValue {
   setSearch: (value: string) => void;
 
   /*
+   * The host draws its own search box (the
+   * online store): the design's box stays
+   * hidden so the guest sees only one.
+   */
+  hostSearchBox: boolean;
+
+  /*
    * "first" = the first section.
    */
   goToSection: (id: string) => void;

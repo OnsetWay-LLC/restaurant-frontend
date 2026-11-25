@@ -1,4 +1,5 @@
 import {
+  useRef,
   useState,
 } from "react";
 
@@ -56,15 +57,23 @@ import {
  * scan knows (price, last purchase, stock,
  * open orders, tax rate) stays shown for the
  * last code. Hidden without pur.barcode.scan.
+ *
+ * The scanned code stays in the box, selected:
+ * the next scan simply replaces it.
+ * mode "line" adds a line to a document;
+ * "pick" fills a single item field (stock
+ * movement, reservation).
  */
 export function BarcodeScanBox({
   supplierId,
   branchId,
   onScanned,
+  mode = "line",
 }: {
   supplierId?: string;
   branchId?: string;
   onScanned: (line: ScannedLine, result: BarcodeLookup) => void;
+  mode?: "line" | "pick";
 }) {
   const {
     t,
@@ -94,6 +103,9 @@ export function BarcodeScanBox({
   ] =
     useState<BarcodeLookup | null>(null);
 
+  const inputRef =
+    useRef<HTMLInputElement>(null);
+
   if (!canScan) return null;
 
   const scan =
@@ -106,8 +118,8 @@ export function BarcodeScanBox({
         .mutateAsync({ barcode, ...(supplierId ? { supplier_id: supplierId } : {}), ...(branchId ? { branch_id: branchId } : {}) })
         .then((result) => {
           setLast(result);
-          setCode("");
           onScanned(lineFromLookup(result, supplierId), result);
+          requestAnimationFrame(() => inputRef.current?.select());
         })
         .catch(showError);
     };
@@ -123,6 +135,7 @@ export function BarcodeScanBox({
         </label>
         <div className="flex flex-1 gap-2">
           <Input
+            ref={inputRef}
             id="pur-scan"
             dir="ltr"
             autoComplete="off"
@@ -131,6 +144,7 @@ export function BarcodeScanBox({
             startIcon={<ScanBarcode aria-hidden="true" />}
             value={code}
             onChange={(event) => setCode(event.target.value)}
+            onFocus={(event) => event.currentTarget.select()}
             onKeyDown={(event) => {
               if (event.key !== "Enter") return;
 
@@ -145,7 +159,7 @@ export function BarcodeScanBox({
             disabled={!code.trim()}
             onClick={scan}
           >
-            {t("barcodes.addByScan")}
+            {t(mode === "pick" ? "barcodes.findByScan" : "barcodes.addByScan")}
           </Button>
         </div>
       </div>
@@ -153,6 +167,7 @@ export function BarcodeScanBox({
       {last && (
         <ScanInfo
           result={last}
+          mode={mode}
           supplierId={supplierId}
           onClose={() => setLast(null)}
         />
@@ -163,10 +178,12 @@ export function BarcodeScanBox({
 
 function ScanInfo({
   result,
+  mode,
   supplierId,
   onClose,
 }: {
   result: BarcodeLookup;
+  mode: "line" | "pick";
   supplierId?: string;
   onClose: () => void;
 }) {
@@ -200,8 +217,8 @@ function ScanInfo({
         <div className="min-w-0">
           <p className="type-body-sm font-semibold text-fg"><bdi>{result.item.name}</bdi></p>
           <p className="type-caption text-fg-muted">
-            {t("barcodes.scannedLine", { code: result.barcode })}
-            {result.item.requires_batch_tracking && <Badge variant="warning" className="ms-2">{t("barcodes.needsBatch")}</Badge>}
+            {t(mode === "pick" ? "barcodes.scannedItem" : "barcodes.scannedLine", { code: result.barcode })}
+            {mode === "line" && result.item.requires_batch_tracking && <Badge variant="warning" className="ms-2">{t("barcodes.needsBatch")}</Badge>}
           </p>
         </div>
         <IconButton

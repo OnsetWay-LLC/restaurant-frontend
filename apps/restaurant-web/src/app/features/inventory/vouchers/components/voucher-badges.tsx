@@ -6,6 +6,7 @@ import {
   FilePen,
   Hourglass,
   Undo2,
+  Zap,
 } from "lucide-react";
 
 import {
@@ -71,6 +72,30 @@ export function VoucherStatusBadge({
       icon={<Icon />}
     >
       {isKnown(STATUS_STYLE, status) ? t(`vouchers.status.${status}`) : t("unknown.status")}
+    </StatusBadge>
+  );
+}
+
+/*
+ * 2026-11-19 `is_automatic`: made by the
+ * system for a direct stock movement (issue,
+ * waste, adjustment, opening). Such vouchers
+ * have no reference number — that's normal.
+ */
+export function VoucherAutomaticBadge() {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/inventory",
+    );
+
+  return (
+    <StatusBadge
+      status="info"
+      icon={<Zap />}
+    >
+      {t("vouchers.automatic.badge")}
     </StatusBadge>
   );
 }

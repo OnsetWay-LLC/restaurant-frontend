@@ -57,6 +57,7 @@ import {
 } from "../use-inventory-lookups";
 
 import {
+  VoucherAutomaticBadge,
   VoucherStatusBadge,
 } from "./components/voucher-badges";
 
@@ -267,11 +268,16 @@ export function VouchersListPage() {
                 </p>
               )}
               {!row.original.supplierName &&
-                !row.original.referenceNo && (
+                !row.original.referenceNo &&
+                (row.original.isAutomatic ? (
+                  <span className="type-caption text-fg-muted">
+                    {t("vouchers.automatic.noReference")}
+                  </span>
+                ) : (
                   <span className="text-fg-muted">
                     —
                   </span>
-                )}
+                ))}
             </div>
           ),
         },
@@ -304,9 +310,14 @@ export function VouchersListPage() {
           id: "status",
           header: t("vouchers.columns.status"),
           cell: ({ row }) => (
-            <VoucherStatusBadge
-              status={row.original.status}
-            />
+            <div className="flex flex-wrap items-center gap-1.5">
+              <VoucherStatusBadge
+                status={row.original.status}
+              />
+              {row.original.isAutomatic && (
+                <VoucherAutomaticBadge />
+              )}
+            </div>
           ),
         },
         {
@@ -681,9 +692,14 @@ export function VouchersListPage() {
                   >
                     {voucher.number}
                   </Link>
-                  <VoucherStatusBadge
-                    status={voucher.status}
-                  />
+                  <div className="flex flex-wrap items-center justify-end gap-1.5">
+                    {voucher.isAutomatic && (
+                      <VoucherAutomaticBadge />
+                    )}
+                    <VoucherStatusBadge
+                      status={voucher.status}
+                    />
+                  </div>
                 </div>
                 <p className="type-body-sm text-fg">
                   {typeName(voucher)}

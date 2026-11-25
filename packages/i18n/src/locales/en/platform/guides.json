@@ -1,0 +1,395 @@
+{
+  "labels": {
+    "open": "Guide",
+    "close": "Close",
+    "flows": "What you can do here",
+    "tips": "Tips",
+    "result": "Result:",
+    "example": "Example:",
+    "story": "User story"
+  },
+  "pages": {
+    "home": {
+      "title": "My account home guide",
+      "intro": "Your working day on one screen: punch in and out, today's numbers, your next shifts, your latest requests and salary. Without an employee file you only see who you are and the security shortcuts.",
+      "story": "As a Cashier, Waiter, Chef or Driver, I want to punch in and see my day, my shifts and my requests in one place so that I don't have to ask HR or my manager. As a General Manager with no employee file, I want to reach my password and sign-out quickly.",
+      "flows": {
+        "punch": {
+          "title": "Punch in, take a break, punch out",
+          "steps": {
+            "1": "In the “My day” card, click “Punch in” when you start your shift.",
+            "2": "If your branch checks your location, allow location in the browser; the button shows “Getting your location…” while it checks.",
+            "3": "When your break starts, click “Start break”; when you're back, click “End break”.",
+            "4": "At the end of the shift, click “Punch out”. The card then says “You're done for today.”"
+          },
+          "example": "A Waiter on the 16:00–00:00 shift: “Punch in” at 15:55, “Start break” at 19:30, “End break” at 20:00, “Punch out” at 00:05.",
+          "result": "Every punch is listed with its time in “Today's punches”, and the top tiles update."
+        },
+        "numbers": {
+          "title": "Read today's numbers",
+          "steps": {
+            "1": "The first tile shows your annual leave: days available out of the year's total.",
+            "2": "“Net” shows the time you worked today against your shift's standard time.",
+            "3": "“Late” and “Overtime” show today's minutes.",
+            "4": "“My next shifts” lists your coming shifts, and “My latest salary” shows the last “Net pay”."
+          },
+          "example": "Annual leave 9 of 14, Net 6:10 / 8:00, Late 0:12, Overtime 0:00."
+        },
+        "requests": {
+          "title": "Follow your requests",
+          "steps": {
+            "1": "“Requests & corrections” lists your latest shift swaps, punch fixes and advances with their status.",
+            "2": "A line “New performance review to read” means your manager sent you a review: click it to read it.",
+            "3": "Click “New request” or “See all” to open “Requests” and ask for a leave or follow everything."
+          },
+          "example": "“Punch fix · Out” shows “Waiting for the manager”; “Advance · 150.000” shows “Paid out”."
+        },
+        "nofile": {
+          "title": "If you have no employee file",
+          "steps": {
+            "1": "You see “Your account isn't linked to an employee file” or “Your employee file isn't active”, and only “Home” and “Security”.",
+            "2": "Ask HR to link your sign-in to your employee file; punching, shifts and requests then appear here by themselves.",
+            "3": "Use “Security & account” to change your password or sign out."
+          },
+          "example": "An Owner who only uses the admin panel sees the welcome card and “Security & account”, with no punch button."
+        }
+      },
+      "tips": {
+        "1": "“Turn on location” means the browser blocked location: allow it for this site and try again. “You're outside the branch area” tells you how far you are and how far is allowed.",
+        "2": "If no answer comes back after a punch, pressing again is safe: it never punches twice.",
+        "3": "Forgot to punch? Don't punch late to make up for it; ask for a correction in “Attendance”.",
+        "4": "The top bar has the sections, “Notifications”, “Apps” (if you use other apps), the language and the theme; your name opens the menu with “Sign out”."
+      }
+    },
+    "schedule": {
+      "title": "My schedule guide",
+      "intro": "Your shifts for the next two weeks, day by day. From a shift that hasn't started you can ask a colleague to cover it or exchange it.",
+      "story": "As a Chef, I want to see my coming shifts and ask a colleague to cover or exchange one so that I can handle a personal appointment without calling around. As a Branch Manager, I want swaps to reach me already agreed by both colleagues so that I only approve them.",
+      "flows": {
+        "view": {
+          "title": "Check your shifts",
+          "steps": {
+            "1": "Open “Schedule”: each day shows the shift name and its start and end times.",
+            "2": "“Today” marks today's shift; a night shift that ends after midnight ends on the next day.",
+            "3": "If there is nothing to show, you see “No shifts coming up.”"
+          },
+          "example": "Friday: Morning 10:00–18:00; Saturday: Night 22:00–06:00 (ends Sunday morning)."
+        },
+        "cover": {
+          "title": "Ask a colleague to cover your shift",
+          "steps": {
+            "1": "On a shift that hasn't started, click “Ask to swap”.",
+            "2": "In “Type” choose “Cover”: the colleague takes this shift and gives nothing back.",
+            "3": "Choose the “Colleague”.",
+            "4": "Write the “Reason” and click “Send request”."
+          },
+          "example": "Chef Omar asks Sami to cover Friday 10:00–18:00, reason “Doctor's appointment”.",
+          "result": "The request shows “Waiting for the colleague”; after he accepts, “Waiting for the manager”. The shift moves only when the manager approves."
+        },
+        "exchange": {
+          "title": "Exchange shifts with a colleague",
+          "steps": {
+            "1": "Click “Ask to swap” on your shift and choose “Exchange” in “Type”.",
+            "2": "Choose the “Colleague”, then “Their shift”: the shift of theirs that you take in return.",
+            "3": "Write the “Reason” and click “Send request”."
+          },
+          "example": "Lina gives her Monday evening shift to Rami and takes his Wednesday morning shift.",
+          "result": "Once the colleague accepts and the manager approves, both shifts move in the schedule."
+        },
+        "answer": {
+          "title": "Answer a colleague's request",
+          "steps": {
+            "1": "Open “Requests” and the “Shift swaps” tab; “Waiting for your answer” lists requests sent to you.",
+            "2": "Click “Accept”, or “Reject” and write why."
+          },
+          "example": "Sami accepts Omar's request to cover Friday.",
+          "result": "An accepted request goes to the manager; a rejected one stops and the colleague sees your reason."
+        }
+      },
+      "tips": {
+        "1": "Without an answer within 48 hours, a swap request expires (“Expired”).",
+        "2": "A colleague marked “Working at the same time” can't cover your shift, but you can still exchange with them.",
+        "3": "To withdraw your own request while it waits, click “Cancel request” in “Requests” › “Shift swaps” › “My requests”.",
+        "4": "Your manager sets the schedule. If a shift is missing or wrong, tell your manager."
+      }
+    },
+    "attendance": {
+      "title": "My attendance guide",
+      "intro": "Every punch you made, the corrections you asked for, and your monthly sheet as HR sees it. Fix a missing or wrong punch here.",
+      "story": "As a Driver, I want to check my punches and ask to fix a missing one so that my lateness, overtime and salary are counted correctly.",
+      "flows": {
+        "punches": {
+          "title": "Check your punches",
+          "steps": {
+            "1": "Open the “Punches” tab: the last 7 days show by default.",
+            "2": "Change the date range at the top to look further back (up to 62 days at a time).",
+            "3": "Each punch shows its type, time and how it was checked; “Replaced” is a punch that a correction replaced, and “Correction” marks the punch the correction added."
+          },
+          "example": "Tuesday: In 09:02 (Branch network), Out 17:05 (Location)."
+        },
+        "missing": {
+          "title": "Add a missing punch",
+          "steps": {
+            "1": "Click “Ask for a correction”.",
+            "2": "Choose the “Day” (up to 7 days back).",
+            "3": "In “What to fix” keep “A missing punch”, then choose the “Punch” and the “Right time”.",
+            "4": "For a night shift that ended after midnight, tick “Next morning”.",
+            "5": "Write the “Reason” and click “Send request”."
+          },
+          "example": "You forgot to punch out on Tuesday: “Punch” Out, “Right time” 23:10, reason “Forgot to punch out”.",
+          "result": "Your manager is told. Follow it in “Correction requests”; once approved, the right punch is added."
+        },
+        "fix": {
+          "title": "Replace a wrong punch",
+          "steps": {
+            "1": "In “Punches”, click “Fix” next to the wrong punch.",
+            "2": "The form opens with that punch chosen to replace; enter the “Right time” and the “Reason”.",
+            "3": "Click “Send request”."
+          },
+          "example": "Your In punch shows 09:42 because the phone was offline; you ask for 09:00.",
+          "result": "After approval the old punch shows “Replaced” and the new one is counted."
+        },
+        "monthly": {
+          "title": "Read your monthly sheet",
+          "steps": {
+            "1": "Open the “My monthly sheet” tab and choose the month.",
+            "2": "Read its status: “Preliminary”, “Approved by your manager” or “Final 🔒”.",
+            "3": "Read “Days worked”, “Late”, “Absent”, “Leave” and “Overtime”; the “Days” tab shows each day.",
+            "4": "If “Still open this month” lists something, settle it, for example with “Ask for a correction”."
+          },
+          "example": "October: Days worked 24 of 26, Late 2 days · 0:35, Absent 0, Leave 2 days.",
+          "result": "When the month is “Final 🔒”, these are the figures your salary is based on."
+        }
+      },
+      "tips": {
+        "1": "Punches are never edited: a manager approves your request and the right punch is added.",
+        "2": "Ask for corrections before the month becomes final; after that, its punches and leave can't change.",
+        "3": "A rejected request shows the reason under it.",
+        "4": "Lateness counts in the month: repeated lateness may become a warning or a deduction under the branch's policy."
+      }
+    },
+    "requests": {
+      "title": "My requests guide",
+      "intro": "Your leave balance, leave and short-leave requests, shift swaps, your penalties & incentives, and the performance reviews your manager sends you.",
+      "story": "As a Waiter, I want to see my leave balance and ask for annual or sick leave from my phone so that I plan my days off without going to HR. As an HR Manager, I want requests to arrive complete so that I can approve them quickly.",
+      "flows": {
+        "leave": {
+          "title": "Ask for a leave",
+          "steps": {
+            "1": "Check “My leave balance” for the year: days available out of the total for each type. “Balance history” shows every change.",
+            "2": "Click “Ask for a leave”.",
+            "3": "Choose the “Leave type” (annual, sick…); the form shows what is available.",
+            "4": "Set “From” and “To”, and add a “Reason” if you like.",
+            "5": "Click “Send request”."
+          },
+          "example": "Annual leave from 2026/12/20 to 2026/12/23, reason “Family trip”.",
+          "result": "The message says how many working days were counted. The request goes “Waiting for HR”, then “Waiting for the manager”, then “Approved”."
+        },
+        "short": {
+          "title": "Ask for a short leave",
+          "steps": {
+            "1": "Click “Ask for a short leave”.",
+            "2": "Choose the “Day” (today or later) and the “From” and “To” times.",
+            "3": "Add a “Reason” if you like and click “Send request”."
+          },
+          "example": "Thursday 10:00–12:00 for a visit to the bank.",
+          "result": "It follows the same approvals as a leave. At month end, short-leave hours turn into days off your annual balance."
+        },
+        "cancel": {
+          "title": "Cancel a request",
+          "steps": {
+            "1": "Find the request in the “Leaves” or “Short leaves” tab while it still waits for a decision.",
+            "2": "Click “Cancel request” and confirm; “Keep it” closes without cancelling."
+          },
+          "example": "You cancel the December leave because the trip was postponed."
+        },
+        "discipline": {
+          "title": "Read your penalties & incentives",
+          "steps": {
+            "1": "Open the “Penalties & incentives” tab.",
+            "2": "Use “Show” to see all, only incentives or only penalties.",
+            "3": "Each card shows the type, the amount or days, and the payroll month it counts in; click “Show more” for older ones."
+          },
+          "example": "A deduction of 1 day “From lateness” in payroll month November, and an incentive of 20.000 in October."
+        },
+        "reviews": {
+          "title": "Read a performance review",
+          "steps": {
+            "1": "Open the “My reviews” tab and click “Open to read it” on a new review.",
+            "2": "Read the scores and comments; write in “Your reply (optional)” if you want.",
+            "3": "Click “I've read it”."
+          },
+          "example": "The quarterly review gives 4 out of 5 for service; you reply “Thank you, I'll work on speed”.",
+          "result": "Your manager can see you've read it. Reviews never affect your salary."
+        }
+      },
+      "tips": {
+        "1": "Days above the balance are taken off the salary only if the leave type allows it; unpaid leave is taken off the salary in full.",
+        "2": "Weekly days off don't count as leave days unless the leave type says so.",
+        "3": "A leave that crosses into the next year must be split: one request per year.",
+        "4": "For sick leave, give HR the medical report as your company asks; write its details in “Reason”."
+      }
+    },
+    "advances": {
+      "title": "My advances guide",
+      "intro": "Ask for an advance on your salary and follow it until it's paid back: its status, how it's repaid and every installment.",
+      "story": "As a Cashier, I want to ask for a salary advance and see how much I still owe so that I can plan my month. The Branch Manager, HR and the Accountant each handle it in turn.",
+      "flows": {
+        "ask": {
+          "title": "Ask for an advance",
+          "steps": {
+            "1": "Click “Ask for an advance”.",
+            "2": "Enter the “Amount” and the “Reason”; add “Needed by” if there is a date.",
+            "3": "If “This amount is outside the advance policy” appears, lower the amount, or write “Why it's allowed anyway” if the field is shown.",
+            "4": "Click “Send request”."
+          },
+          "example": "150.000 for a car repair, needed by 2026/11/25.",
+          "result": "The request gets a number and shows “Waiting for the manager”."
+        },
+        "follow": {
+          "title": "Follow your advance",
+          "steps": {
+            "1": "The card shows its path: “Requested”, “Branch manager”, “HR (repayment plan)”, “Paid out”, “Fully repaid”.",
+            "2": "HR sets how it's paid back: monthly installments, one payment, a share of the salary, or cash.",
+            "3": "After it's paid out, the bar shows how much you've repaid so far."
+          },
+          "example": "“Ready to pay out” after HR set 3 monthly installments from December; then “Paid out” when the accountant pays it."
+        },
+        "installments": {
+          "title": "See what you still owe",
+          "steps": {
+            "1": "Read the summary: “Open advances”, “Still owed” and “Next installment”.",
+            "2": "On an advance, click the installments link (for example “3 installments”) to open the table.",
+            "3": "Read “Month”, “Due”, “Paid” and “Left” for each installment."
+          },
+          "example": "150.000 in 3 installments: December 50.000 paid, January and February 50.000 each still due."
+        },
+        "cancel": {
+          "title": "Withdraw a request",
+          "steps": {
+            "1": "While it still waits for a decision, click “Cancel request” on the card.",
+            "2": "Confirm; “Keep it” closes without cancelling."
+          },
+          "example": "You cancel the request because you no longer need the money.",
+          "result": "It won't be reviewed any further, and you can ask again."
+        }
+      },
+      "tips": {
+        "1": "You can have one open request at a time; ask again once it's paid out, rejected or cancelled.",
+        "2": "Installments are taken from your salary and appear on your payslip as “Advance installment”.",
+        "3": "A rejected request shows the reason on its card.",
+        "4": "What you still owe also shows in “Statement”."
+      }
+    },
+    "payslips": {
+      "title": "My payslips guide",
+      "intro": "One card for each month whose payroll is approved. Open it to see everything you earned and every deduction, including Social Security.",
+      "story": "As a Chef, I want to see each month's payslip with every earning and deduction so that I understand my net pay, including Social Security and advance installments, without asking the Payroll Officer.",
+      "flows": {
+        "open": {
+          "title": "Open a payslip",
+          "steps": {
+            "1": "Choose the “Year”.",
+            "2": "Each month's card shows the net pay and the gross.",
+            "3": "Click a card to open the whole payslip."
+          },
+          "example": "November 2026: net 412.500, gross 465.000."
+        },
+        "read": {
+          "title": "Read a payslip",
+          "steps": {
+            "1": "“Earnings” lists the basic salary, allowances, overtime, bonuses and tips.",
+            "2": "“Deductions” lists “Social security (employee)”, “Attendance deduction”, penalties and “Advance installment”.",
+            "3": "“Net pay” is the total earnings minus the total deductions.",
+            "4": "“Paid by the company” shows the company's Social Security share; it is not taken from your salary."
+          },
+          "example": "Basic salary 420.000 + overtime 45.000 = 465.000; Social security (employee) 34.875, advance installment 17.625; net 412.500."
+        }
+      },
+      "tips": {
+        "1": "A payslip appears once the month's payroll is approved, so the current month shows later.",
+        "2": "To understand days, lateness and absence, check “Attendance” › “My monthly sheet”.",
+        "3": "The payslip shows what you earned; whether it has been paid shows in “Statement”."
+      }
+    },
+    "statement": {
+      "title": "My account statement guide",
+      "intro": "What the company still owes you in salary and what you still owe in advances, with every payslip, advance and payment behind them.",
+      "story": "As a Driver, I want to see the salary owed to me and the advance I still owe so that I know exactly what I'll receive without asking the Accountant.",
+      "flows": {
+        "read": {
+          "title": "Read your balances",
+          "steps": {
+            "1": "At the top, read “Salary owed to you” and “Advance you still owe”.",
+            "2": "The totals show “Net salary”, “Salary paid”, “Advances given” and “Advances recovered” for the period.",
+            "3": "“Movements” lists each payslip, advance and payment voucher with its salary and advance amounts and the running balance."
+          },
+          "example": "Salary owed to you 412.500 (November not paid yet); advance you still owe 100.000."
+        },
+        "period": {
+          "title": "Choose the period",
+          "steps": {
+            "1": "Set “From” (empty = since the start) and “To” (empty = today).",
+            "2": "The line “At the start of the period” shows the balances you started with."
+          },
+          "example": "From 2026/07/01 to 2026/11/30 to see the last five months."
+        },
+        "slip": {
+          "title": "See a payslip inside the statement",
+          "steps": {
+            "1": "On a payslip line, click “Show the payslip”.",
+            "2": "Read the net, the gross and each deduction; click “Hide the payslip” to close it."
+          },
+          "example": "The October payslip shows net 398.000 and Social security (employee) 33.750."
+        }
+      },
+      "tips": {
+        "1": "Only approved payslips and paid advances show here.",
+        "2": "Salary owed rises with each approved payslip and falls when a payment voucher pays it.",
+        "3": "If “From” is after “To”, the statement can't load: fix the dates."
+      }
+    },
+    "security": {
+      "title": "Security guide",
+      "intro": "Keep your sign-in safe: change your password, sign out on this device, or sign out of every device at once. Available to everyone, employee or not.",
+      "story": "As any user (Cashier, Waiter, Branch Manager, Owner), I want to change my password and sign out of devices I don't use so that nobody else can work under my name.",
+      "flows": {
+        "password": {
+          "title": "Change your password",
+          "steps": {
+            "1": "Open “Security”, or click “Change password” in “Security & account” on “Home”.",
+            "2": "Type your “Current password”.",
+            "3": "Type a “New password”: at least 8 characters with an upper-case letter, a lower-case letter, a number and a symbol, different from the current one.",
+            "4": "Type it again in “Confirm new password”.",
+            "5": "Click “Change password”."
+          },
+          "example": "You replace the first password HR gave you with your own, such as a long phrase with a number and a symbol.",
+          "result": "“Your password was changed” appears, and you stay signed in on this device."
+        },
+        "signout": {
+          "title": "Sign out on this device",
+          "steps": {
+            "1": "Click your name at the top and choose “Sign out”, or click “Sign out” in “Security & account” on “Home”.",
+            "2": "You return to the sign-in page; your other devices stay signed in."
+          },
+          "example": "At the end of your shift you sign out on the shared tablet by the counter."
+        },
+        "everywhere": {
+          "title": "Sign out of all devices",
+          "steps": {
+            "1": "In “Security”, click “Sign out of all devices”.",
+            "2": "Read the message and click “Sign out everywhere” (or “Cancel”)."
+          },
+          "example": "You lost your phone, or you signed in on a colleague's computer.",
+          "result": "Every computer, phone and browser is signed out, this one included, and you sign in again."
+        }
+      },
+      "tips": {
+        "1": "Use a password you don't use anywhere else, and never share it, not even with your manager.",
+        "2": "On a shared device, always sign out at the end of your shift.",
+        "3": "If anything looks unusual, change your password first, then sign out of all devices.",
+        "4": "Forgot your password? On the sign-in page click “Forgot password?” to get reset instructions by email."
+      }
+    }
+  }
+}

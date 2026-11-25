@@ -21,6 +21,7 @@ import {
   futureReceiptDate,
   idempotencyState,
   missingWeights,
+  postingError,
   rateMissing,
 } from "../pur-gaps";
 
@@ -122,6 +123,14 @@ export function usePurErrorToast() {
         ),
         duration: 8_000,
       });
+
+      return;
+    }
+
+    const posting = postingError(error);
+
+    if (posting) {
+      toast.error(t(posting.key, posting.values), { duration: 8_000 });
 
       return;
     }

@@ -343,11 +343,22 @@
     "terms": "Informe de 0 a 365 dias.",
     "validUntil": "Um orçamento precisa de uma data de validade.",
     "validUntilBefore": "A data de validade deve ser igual ou posterior à data do documento.",
-    "amountTooBig": "O valor pode ser no máximo 999.999.999.999,9999."
+    "amountTooBig": "O valor pode ser no máximo 999.999.999.999,9999.",
+    "freeQty": "Informe uma quantidade grátis de 0 ou mais.",
+    "freeQtyNeedsItem": "Escolha um item do cardápio para dar quantidade grátis."
   },
   "errors": {
     "creditDetails": "Limite {{limit}} · exposição {{exposure}} · solicitado {{requested}} · disponível {{available}}",
-    "openTaxIdentities": "Abrir as identidades fiscais das filiais"
+    "openTaxIdentities": "Abrir as identidades fiscais das filiais",
+    "insufficientStock": "Estoque insuficiente de {{item}}",
+    "insufficientStockLine": "Estoque insuficiente de {{item}} (linha {{line}})",
+    "insufficientStockUnknown": "Estoque insuficiente para uma das linhas",
+    "insufficientStockHint": "Nada foi lançado. Adicione estoque ao armazém de vendas da filial e tente novamente.",
+    "noSalesWarehouse": "Esta filial não tem armazém de vendas definido",
+    "openPosSettings": "Escolha nas configurações do PDV",
+    "noSalesWarehouseAsk": "Peça a um gestor que escolha o armazém de vendas da filial nas configurações do PDV.",
+    "freeQtyNeedsItem": "A quantidade grátis só é permitida numa linha com um item do cardápio.",
+    "freeQtyInvalid": "A quantidade grátis não pode ser negativa."
   },
   "tabs": {
     "allocations": "Alocações",
@@ -443,7 +454,10 @@
     "none": "Nenhuma linha",
     "priceHint": "Deixe vazio para usar o preço acordado ou o do item.",
     "remove": "Remover a linha {{number}}",
-    "title": "Linhas"
+    "title": "Linhas",
+    "freeQty": "Quantidade grátis",
+    "freeQtyHint": "Além da quantidade. Não é cobrada nem tributada.",
+    "freeShort": "+{{qty}} grátis"
   },
   "invoices": {
     "add": "Nova fatura",
@@ -486,7 +500,8 @@
     "writeOffHint": "Baixa o saldo restante como perda. Escreva pelo menos 20 caracteres.",
     "writeOffTitle": "Baixar {{number}} como perda?",
     "writtenOff": "Fatura baixada como perda",
-    "writtenOffNotice": "Fatura baixada como perda"
+    "writtenOffNotice": "Fatura baixada como perda",
+    "voidStockNote": "O estoque que saiu para esta fatura volta ao armazém."
   },
   "collection": {
     "add": "Registrar acompanhamento",
@@ -631,7 +646,19 @@
     "posted": "Nota de crédito lançada",
     "refund": "Reembolso",
     "search": "Busque por número",
-    "title": "Notas de crédito"
+    "title": "Notas de crédito",
+    "goodsReturned": "A mercadoria voltou?",
+    "goodsReturnedHint": "Marque se o cliente devolveu a mercadoria.",
+    "goodsCondition": "Estado da mercadoria",
+    "condition": {
+      "good": "Em bom estado",
+      "damaged": "Danificada"
+    },
+    "conditionGoodHint": "Ao lançar, a mercadoria volta ao estoque pelo custo original.",
+    "conditionDamagedHint": "A mercadoria danificada não volta ao estoque.",
+    "goodsNotReturned": "Não",
+    "goodsReturnedGood": "Sim, em bom estado",
+    "goodsReturnedDamaged": "Sim, danificada"
   },
   "documents": {
     "actions": {
@@ -847,7 +874,13 @@
     "tax_channel": "Canal fiscal padrão",
     "tax_channelHint": "Usado quando um documento não escolhe um.",
     "title": "Configurações de vendas a prazo",
-    "updatedAt": "Última alteração em {{date}}"
+    "updatedAt": "Última alteração em {{date}}",
+    "free_goods_cost_account": "O custo da mercadoria grátis vai para",
+    "free_goods_cost_accountHint": "Vale apenas para novas faturas.",
+    "freeGoodsAccount": {
+      "cogs": "Custo das vendas",
+      "promotion_expense": "Despesa de promoção"
+    }
   },
   "seller": {
     "missingTitle": "Esta filial não tem identidade fiscal na data do documento.",

@@ -99,10 +99,11 @@ export function useUserStatusCounts(search: string | undefined) {
   });
 }
 
-export function useUser(userId: string) {
+export function useUser(userId: string, enabled = true) {
   return useQuery({
     queryKey: usersKeys.detail(userId),
     queryFn: () => getUser(userId),
+    enabled: enabled && Boolean(userId),
   });
 }
 

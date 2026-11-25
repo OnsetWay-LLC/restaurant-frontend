@@ -976,6 +976,10 @@ import {
 } from "./accounting/tax-return/TaxReturnPage";
 
 import {
+  IncomeTaxPage,
+} from "./accounting/income-tax/IncomeTaxPage";
+
+import {
   AccountingSettingsPage,
 } from "./accounting/settings/AccountingSettingsPage";
 
@@ -1123,6 +1127,14 @@ import {
 import {
   N7_FEATURES,
 } from "./accounting/n7-features";
+
+import {
+  INTEGRITY_FEATURES,
+} from "./accounting/integrity/integrity-features";
+
+import {
+  EOS_PROVISION_FEATURES,
+} from "./hr/eos/eos-features";
 
 import {
   BRANCH_CLOSE_FEATURES,
@@ -3002,6 +3014,11 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     element: <PayrollRunPage />,
   },
   /*
+   * Contract 2026-11 §H — monthly end-of-service
+   * provision
+   */
+  ...EOS_PROVISION_FEATURES,
+  /*
    * HR v1.2 §5 — performance reviews (never
    * touch pay)
    */
@@ -3613,6 +3630,21 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
     permission: ACC.trialBalanceView,
     element: <TaxReturnPage />,
   },
+  /*
+   * 2026-11-23 §2 — internal income tax return
+   * (rates, period, saved returns). Same codes
+   * as the tax return.
+   */
+  {
+    key: "income-tax",
+    section: "accounting",
+    path: "accounting/income-tax",
+    labelKey: "navigation.incomeTax",
+    descriptionKey: "features.incomeTax",
+    icon: Calculator,
+    permission: ACC.trialBalanceView,
+    element: <IncomeTaxPage />,
+  },
   {
     key: "accounting-settings",
     section: "accounting",
@@ -3873,6 +3905,7 @@ export const RESTAURANT_FEATURES: readonly FeatureDefinition[] = [
    * engine + output tax, EIN, PUR gaps.
    */
   ...N7_FEATURES,
+  ...INTEGRITY_FEATURES,
   ...BRANCH_CLOSE_FEATURES,
   ...TAX_ENGINE_FEATURES,
   ...EIN_FEATURES,

@@ -254,12 +254,12 @@ export interface UpdateAccountRequestDto {
 export const MAPPING_GROUPS = {
   cash: ["cash_drawer", "cash_main", "card_clearing", "wallet_clearing", "delivery_app_clearing"],
   assets: ["accounts_receivable", "employee_advances", "inventory_food", "inventory_beverage", "inventory_packaging", "inventory_in_transit", "input_vat"],
-  liabilities: ["accounts_payable", "vat_payable", "salaries_payable", "tips_payable", "social_security_payable", "gift_cards", "customer_deposits", "head_office_current"],
+  liabilities: ["accounts_payable", "vat_payable", "salaries_payable", "tips_payable", "social_security_payable", "gift_cards", "customer_deposits", "head_office_current", "income_tax_payable"],
   equity: ["retained_earnings", "current_year_profit", "opening_balances"],
   sales: ["sales_food_dine_in", "sales_food_takeaway", "sales_food_delivery", "sales_beverage_dine_in", "sales_beverage_takeaway_delivery", "service_charge", "delivery_fee_income"],
   discounts: ["discount_promotions", "discount_staff", "discount_hospitality", "returns_after_shift"],
   cashDifferences: ["cash_over", "cash_short"],
-  costs: ["cogs_food", "cogs_beverage", "cogs_packaging", "waste_expense", "inventory_adjustment", "staff_meals", "salaries_expense", "delivery_commission", "card_commission", "fx_gain_loss"],
+  costs: ["cogs_food", "cogs_beverage", "cogs_packaging", "waste_expense", "inventory_adjustment", "staff_meals", "salaries_expense", "delivery_commission", "card_commission", "fx_gain_loss", "income_tax_expense"],
 } as const;
 
 export type MappingGroup = keyof typeof MAPPING_GROUPS;

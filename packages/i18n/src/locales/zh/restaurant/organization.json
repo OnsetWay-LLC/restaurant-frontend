@@ -180,6 +180,18 @@
       "reason": "更改原因",
       "reasonPlaceholder": "例如：已签署特许经营合同",
       "confirm": "更改所有权类型"
+    },
+    "archived": {
+      "unavailableTitle": "暂时无法显示已归档的分店",
+      "unavailableHint": "服务器目前还不能列出已归档的分店，已向后端提出需求。删除和归档照常可用。"
+    },
+    "restore": {
+      "button": "恢复",
+      "title": "恢复「{{name}}」？",
+      "description": "它会以停用状态回到分店列表和分店选择器中。准备好后再启用。",
+      "confirm": "恢复分店",
+      "cancel": "取消",
+      "success": "「{{name}}」已恢复。"
     }
   },
   "governance": {
@@ -315,7 +327,7 @@
       "search": "搜索政策",
       "policy": "政策",
       "key": "政策键",
-      "keyHint": "系统使用的固定名称，例如 max_discount_percent。之后无法更改。",
+      "keyHint": "系统使用的固定名称，例如 petty_cash_limit。之后无法更改。只有当某个模块读取此键时，该政策才会生效。",
       "type": "值类型",
       "types": {
         "number": "数字",
@@ -348,7 +360,8 @@
         "policy": "总部政策",
         "inherited": "继承自上级分店",
         "override": "分店覆盖"
-      }
+      },
+      "historyPickBranch": "选择一个分店以查看该政策在其中的历史记录。"
     },
     "overrides": {
       "add": "申请覆盖",
@@ -416,7 +429,8 @@
       "deleted": "成本中心已删除。",
       "inUse": "此成本中心已用于分录，无法删除。",
       "empty": "尚无成本中心",
-      "emptyHint": "添加成本中心，按区域或活动跟踪成本。"
+      "emptyHint": "添加成本中心，按区域或活动跟踪成本。",
+      "reportButton": "成本中心报表"
     },
     "dimensions": {
       "title": "维度",
@@ -727,6 +741,159 @@
       "noDimensions": "暂无维度。请在“维度”页面添加。",
       "noValues": "此维度暂无值。",
       "saved": "维度标签已保存。"
+    },
+    "dimensionReport": {
+      "title": "维度报表",
+      "description": "每个维度值及带有该值的分店和成本中心，以及它们在期间内的收入、支出和净额。",
+      "dimension": "维度",
+      "allDimensions": "所有维度",
+      "from": "从",
+      "to": "到",
+      "download": "下载 CSV",
+      "value": "值",
+      "branches": "分店",
+      "centers": "成本中心",
+      "revenue": "收入",
+      "expense": "支出",
+      "net": "净额",
+      "untagged": "未标记",
+      "total": "合计",
+      "noValues": "该维度还没有值。请在维度页面添加。",
+      "noDimensions": "还没有维度。请在维度页面添加。",
+      "multiTitle": "标记了多个值",
+      "multiHint": "{{names}} 带有该维度的两个不同值，因此会出现在每个值下。合计只计算一次。",
+      "unused": "没有分店或成本中心带有：{{names}}。",
+      "badRange": "请检查日期：“从”必须早于“到”。",
+      "noFiguresTitle": "金额已隐藏",
+      "noFiguresHint": "您可以看到谁带有每个值。查看金额需要成本中心报表权限。",
+      "figuresFailed": "部分分店的金额无法读取，其行显示为零。",
+      "howTitle": "金额如何计算",
+      "howHint": "来自该期间的成本中心报表：已标记的分店计入其全部结果，已标记的成本中心计入其自身结果。一个值包含其下级值，且不会重复计算。未标记成本中心的分录仍计入其分店的合计。",
+      "open": "“{{name}}”的报表",
+      "taggedCount_other": "已标记 {{count}} 个"
+    }
+  },
+  "franchise": {
+    "title": "特许经营费",
+    "description": "每个特许经营分店按税前净销售额的一定比例向母公司付费。每月计算、过账分录，并保留每个分店的费率历史。",
+    "tabs": {
+      "runs": "月度费用",
+      "settings": "设置"
+    },
+    "branch": "分店",
+    "chooseBranch": "选择特许经营分店",
+    "month": "月份",
+    "status": "状态",
+    "allBranches": "所有特许经营分店",
+    "allStatuses": "所有状态",
+    "statuses": {
+      "draft": "草稿",
+      "posted": "已过账",
+      "reversed": "已冲销"
+    },
+    "noFranchiseTitle": "没有特许经营分店",
+    "noFranchiseHint": "费用只适用于所有权类型为“特许经营”的分店。请在分店页面设置类型。",
+    "accountsMissingTitle": "未设置费用科目",
+    "accountsMissingHint": "过账前请在设置中选择特许经营费收入科目和加盟商应收科目。",
+    "noRuns": "尚未计算任何费用",
+    "noRunsHint": "点击“计算”以得出分店某月的费用。",
+    "columns": {
+      "run": "编号",
+      "posNet": "POS 净额",
+      "salesNet": "赊销净额",
+      "netSales": "净销售额",
+      "rate": "费率",
+      "fee": "费用",
+      "actions": "操作"
+    },
+    "entry": "分录",
+    "reversalEntry": "冲销分录",
+    "cancel": "取消",
+    "calculate": {
+      "button": "计算",
+      "title": "计算费用",
+      "hint": "计算当月净销售额，并按月末最后一天生效的费率计算费用。重新计算草稿会更新它。",
+      "submit": "计算",
+      "done": "费用已计算：{{fee}} {{currency}}（草稿）。",
+      "monthHint": "默认上个月。可以计算本月，但不能计算未来的月份。",
+      "formulaTitle": "计算方法",
+      "formula": "净销售额 = POS（合计 − 折扣 − 退货）+ 已过账销售发票 − 已过账贷项通知单。不含税、服务费和小费。费用 = 净销售额 × 费率。"
+    },
+    "post": {
+      "button": "过账",
+      "title": "过账费用 {{no}}？",
+      "hint": "将在母公司账簿中于月末最后一天记录 {{fee}} {{currency}} 的分录：借记加盟商应收，贷记特许经营费收入。期间必须处于开放状态。",
+      "done": "费用已过账。"
+    },
+    "delete": {
+      "button": "删除",
+      "title": "删除草稿 {{no}}？",
+      "hint": "草稿将被删除；您可以重新计算该月。",
+      "done": "草稿已删除。"
+    },
+    "reverse": {
+      "button": "冲销",
+      "title": "冲销费用 {{no}}",
+      "hint": "将于今天记录一笔冲销分录。原分录保留。",
+      "submit": "冲销",
+      "done": "费用已冲销。",
+      "reason": "原因",
+      "reasonRequired": "请填写冲销原因。"
+    },
+    "settings": {
+      "accountsTitle": "科目",
+      "accountsHint": "两个科目都在母公司（总部）账簿中，且必须为启用并可过账。",
+      "revenueAccount": "特许经营费收入",
+      "revenueHint": "收入科目：费用记入此科目贷方。",
+      "receivableAccount": "加盟商应收",
+      "receivableHint": "资产科目：加盟商的欠款。",
+      "noAccount": "未设置",
+      "save": "保存",
+      "saved": "科目已保存。"
+    },
+    "rates": {
+      "title": "每个特许经营分店的费率",
+      "add": "新费率",
+      "addTitle": "新费率 — {{name}}",
+      "addHint": "旧费率会保留。新费率从其日期开始生效；使用月末最后一天生效的费率。",
+      "added": "费率已添加。",
+      "percent": "费率 %",
+      "percentHint": "0 到 100，最多 4 位小数。",
+      "from": "生效日期",
+      "fromHint": "不能早于本月第一天。",
+      "reason": "原因",
+      "current": "当前费率：",
+      "none": "未设置",
+      "empty": "尚无费率",
+      "emptyHint": "没有费率无法计算该月。"
+    },
+    "errors": {
+      "month": "请选择月份。",
+      "futureMonth": "不能计算未来的月份。",
+      "rateRequired": "请输入费率。",
+      "rateFormat": "请使用最多 4 位小数的数字。",
+      "rateRange": "费率必须在 0 到 100 之间。",
+      "dateRequired": "请选择日期。",
+      "backdated": "日期不能早于本月第一天。",
+      "dateExists": "该分店已有从此日期开始的费率。",
+      "branchRequired": "请选择特许经营分店。"
+    }
+  },
+  "mapLink": {
+    "label": "Google 地图链接",
+    "placeholder": "在此粘贴 Google 地图链接",
+    "helper": "粘贴地点链接、嵌入代码（iframe）或“纬度, 经度”：下方两个数字会自动填写，仍可手动修改。",
+    "howTo": "获取链接：在 Google 地图中打开该地点 → 分享 → 复制链接。",
+    "resolving": "正在确定位置…",
+    "located": "已确定位置：",
+    "openInMaps": "在 Google 地图中打开",
+    "editedByHand": "坐标已手动修改。粘贴新链接即可替换。",
+    "errors": {
+      "invalid": "这不是 Google 地图链接。请从 Google 地图复制链接（分享 → 复制链接）。",
+      "noCoordinates": "此链接不含位置。请在 Google 地图中打开该地点本身并重新分享。",
+      "ambiguous": "这是路线链接。请单独打开目的地并分享其链接。",
+      "outOfRange": "这些数字超出范围：纬度应在 −90 到 90 之间，经度应在 −180 到 180 之间。",
+      "unreachable": "暂时无法访问此链接。请手动输入纬度和经度。"
     }
   }
 }

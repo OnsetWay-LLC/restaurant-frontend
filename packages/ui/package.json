@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./print-layout": "./src/composites/print-layout/print-layout.ts",
+    "./map-link": "./src/composites/map-link-field/map-link.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.11",

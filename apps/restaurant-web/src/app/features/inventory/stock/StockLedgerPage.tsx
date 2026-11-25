@@ -93,6 +93,10 @@ import {
 } from "./components/MovementSheet";
 
 import {
+  MovementNoteAndDocs,
+} from "./components/MovementDocLinks";
+
+import {
   ReverseMovementDialog,
 } from "./components/ReverseMovementDialog";
 
@@ -117,6 +121,25 @@ const PAGE_SIZE = 20;
  * Start / end of a picked day, as ISO (the
  * API filters on server_received_at).
  */
+/*
+ * Where incoming stock came from (opening
+ * stock / a supplier / a transfer / a surplus
+ * adjustment), under the movement type.
+ */
+function ReceiveKindNote({ movement }: { movement: Movement }) {
+  const { t } = useTranslation("restaurant/inventory");
+
+  if (!movement.receiveKind) return null;
+
+  return (
+    <span className="type-caption text-fg-secondary">
+      {movement.receiveKind === "supplier" && movement.supplierName
+        ? t("batches.receiveKinds.supplierNamed", { name: movement.supplierName })
+        : t(`batches.receiveKinds.${movement.receiveKind}`)}
+    </span>
+  );
+}
+
 function dayStart(date: string): string | undefined {
   return date ? new Date(`${date}T00:00:00`).toISOString() : undefined;
 }
@@ -347,6 +370,7 @@ export function StockLedgerPage() {
                   null
                 }
               />
+              <ReceiveKindNote movement={row.original} />
               {reversedIds.has(
                 row.original.id,
               ) && (
@@ -354,14 +378,9 @@ export function StockLedgerPage() {
                   {t("movements.wasReversed")}
                 </span>
               )}
-              {row.original.reason && (
-                <span className="max-w-48 truncate type-caption italic text-fg-muted">
-                  {t("movements.reasonLine", {
-                    reason:
-                      row.original.reason,
-                  })}
-                </span>
-              )}
+              <MovementNoteAndDocs
+                movement={row.original}
+              />
             </div>
           ),
         },
@@ -837,6 +856,7 @@ export function StockLedgerPage() {
                           null
                         }
                       />
+                      <ReceiveKindNote movement={movement} />
                       <p className="truncate font-semibold text-fg">
                         {lookups.itemName(
                           movement.itemId,
@@ -852,6 +872,10 @@ export function StockLedgerPage() {
                           locale,
                         )}
                       </p>
+                      <MovementNoteAndDocs
+                        movement={movement}
+                        noteClassName="block truncate"
+                      />
                     </div>
                     <div className="flex shrink-0 items-start gap-2">
                       <div className="space-y-1">

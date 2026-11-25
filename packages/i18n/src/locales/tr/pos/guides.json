@@ -1,0 +1,410 @@
+{
+  "labels": {
+    "open": "Rehber",
+    "close": "Kapat",
+    "flows": "Burada neler yapabilirsiniz",
+    "tips": "İpuçları",
+    "result": "Sonuç:",
+    "example": "Örnek:",
+    "story": "Kullanıcı hikâyesi"
+  },
+  "pages": {
+    "floor": {
+      "title": "Masalar kılavuzu",
+      "intro": "Şubenizin canlı salon planı: her masanın durumu, misafirleri ve açık siparişi. Salon siparişlerini buradan başlatın; paket veya arabaya servis siparişini üstteki düğmelerle açın.",
+      "story": "Bir garson olarak hangi masaların boş, dolu veya rezerveli olduğunu görmek istiyorum ki misafirleri hızla oturtup siparişlerini doğru masada açabileyim. Bir vardiya amiri olarak masaları birleştirmek, kapatmak ve boşaltmak istiyorum ki salon planı gerçeği yansıtsın.",
+      "flows": {
+        "seat": {
+          "title": "Misafirleri oturtup sipariş açma",
+          "steps": {
+            "1": "Bir bölüm seçin veya “Tümü” olarak bırakın.",
+            "2": "Durumu “Boş” olan bir masaya dokunun.",
+            "3": "“Misafir” sayısını + ve − ile ayarlayın.",
+            "4": "“Siparişi aç” düğmesine dokunun.",
+            "5": "Ekran, masa seçili olarak “Yeni sipariş” ekranına geçer: ürünleri ekleyin."
+          },
+          "example": "4 kişilik T4 masası, 3 kişilik bir aile: misafir sayısını 3 yapıp siparişi açın.",
+          "result": "Masa “Dolu” olur ve sipariş her kasada masanın altında görünür."
+        },
+        "open": {
+          "title": "Bir masanın siparişine dönme",
+          "steps": {
+            "1": "Durumu “Dolu” olan bir masaya dokunun.",
+            "2": "Açık siparişi ürün eklemek, göndermek veya ödeme almak için “Yeni sipariş” ekranında açılır."
+          },
+          "example": "T7 masası tatlı istiyor: T7'ye dokunup iki “Künefe” ekleyin."
+        },
+        "merge": {
+          "title": "Kalabalık grup için masaları birleştirme",
+          "steps": {
+            "1": "“Masaları birleştir” düğmesine dokunun.",
+            "2": "Birleştirilecek boş masalara dokunun; ilk dokunduğunuz ana masadır.",
+            "3": "Birleştirme düğmesiyle onaylayın.",
+            "4": "Geri almak için ana masayı açıp “Masaları ayır” düğmesine dokunun."
+          },
+          "example": "10 kişilik grup: T1 (ana), T2 ve T3'ü birleştirin.",
+          "result": "Birleşen masalar ana masanın kodunu gösterir ve tek siparişi paylaşır."
+        },
+        "status": {
+          "title": "Masayı kapatma veya boşaltma",
+          "steps": {
+            "1": "Kullanım dışı bırakmak için boş bir masaya dokunup “Masayı kapat” seçin (kırık sandalye, özel davet).",
+            "2": "Masa “Temizleniyor” veya “Kapalı” durumundaysa, hazır olunca dokunup “Boş olarak işaretle” seçin."
+          },
+          "example": "Misafirler T5'ten kalktı: silindikten sonra müsait olarak işaretleyin.",
+          "result": "Durum herkes için anında değişir."
+        },
+        "hold": {
+          "title": "Yakında rezervasyonu olan masalar",
+          "steps": {
+            "1": "Rezerveli masa saatle birlikte “Yakında rezerve” rozetini gösterir.",
+            "2": "Rezervasyon sahipleri gelince masaya dokunup “Rezervasyonu oturt” seçin.",
+            "3": "Rezervasyonsuz misafirleri yine de oturtmak için siparişi açıp “Yine de aç” ile onaylayın; yalnızca zamanında kalkacaklarsa."
+          },
+          "example": "T2 saat 20:00'de 4 kişiye rezerveli; misafirler 19:55'te geldi ve rezervasyonu oturttunuz.",
+          "result": "Sipariş masada açılır ve rezervasyon geldi olarak işaretlenir."
+        }
+      },
+      "tips": {
+        "1": "Plan kendiliğinden güncellenir: “Canlı” değişikliklerin anında geldiği anlamına gelir; değilse birkaç saniyede bir yenilenir.",
+        "2": "Masalar ve bölümler kasada değil, yönetim uygulamasındaki restoran ayarlarında tanımlanır.",
+        "3": "“Yeni sipariş” vardiya ve çekmecenin açık olmadığını söylüyorsa önce “Vardiya ve kasa” ekranında açın.",
+        "4": "Bir siparişi başka masaya taşımak için açıp “Daha fazla” → “Aktar” kullanın."
+      }
+    },
+    "order": {
+      "title": "Yeni sipariş kılavuzu",
+      "intro": "Satış ekranı: bir yanda menü, diğer yanda mevcut sipariş. Ürün ekleyin, mutfağa gönderin, indirim uygulayın, ödeme alın ve fişi yazdırın.",
+      "story": "Bir kasiyer olarak siparişi hızla girmek, mutfağa göndermek ve her yöntemle ödeme almak istiyorum ki misafir beklemeden doğru şekilde hizmet alsın ve faturalansın. Bir şube müdürü olarak kasiyer limitini aşan indirim, iptal ve iadelerin onayımı gerektirmesini istiyorum ki kasa kontrol altında kalsın.",
+      "flows": {
+        "start": {
+          "title": "Sipariş başlatma",
+          "steps": {
+            "1": "“Sipariş türü” altında “Masada”, “Paket”, “Arabadan” veya “Teslimat” seçin.",
+            "2": "“Masada” için önce masayı “Masalar” ekranından seçin.",
+            "3": "İlk ürüne dokunun: sipariş numarasıyla oluşturulur."
+          },
+          "example": "Tezgâhta paket müşteri: “Paket” seçip “Dürüm şavurma”ya dokunun.",
+          "result": "Sipariş paneli sipariş numarasını ve ilk satırı gösterir."
+        },
+        "add": {
+          "title": "Ürün ekleme",
+          "steps": {
+            "1": "Bir kategoriye, sonra bir ürüne dokunarak bir adet ekleyin veya fazlası için + simgesine dokunun.",
+            "2": "Üst çubuktaki “Menüde ara” ile herhangi bir ürünü bulun.",
+            "3": "Üst çubuğa bir “Hızlı kod” (PLU) yazıp Enter'a basarak ürünü hemen ekleyin.",
+            "4": "Sabitlenen ürünler, en çok satanlar ve son eklediğiniz ürünler için “Sık kullanılanlar” kullanın; sabitlemek için üründeki yıldıza dokunun.",
+            "5": "Seçenekli veya açık fiyatlı ürün kendi sayfasını açar: zorunlu seçenekleri, “Adet”, “Servis sırası” ve “Mutfak notları” alanlarını seçin (veya bir “Hızlı notlar” çipine dokunun), sonra “Siparişe ekle” seçin."
+          },
+          "example": "Büyük kahve için hızlı kod kutusuna 12 yazın, sonra “Orta” seçenekli ve “soğansız” notlu bir “Burger” ekleyin.",
+          "result": "Her satır fiyatını, seçeneklerini ve notunu gösterir; toplamlar anında güncellenir."
+        },
+        "line": {
+          "title": "Siparişteki bir ürünü değiştirme",
+          "steps": {
+            "1": "Ayrıntılarını açmak için bir satıra dokunun.",
+            "2": "Miktarı + ve − ile değiştirin veya “Seçenekleri değiştir”, “Ürünü değiştir” ya da “Bir tane daha ekle” kullanın.",
+            "3": "Yalnızca bu ürün için “Bu ürüne indirim yap” veya “Ürün ikram” kullanın.",
+            "4": "Henüz gönderilmemiş satır “Kaldır” ile kaldırılır; geri almak için birkaç saniyeniz vardır."
+          },
+          "example": "Misafir küçük yerine büyük meyve suyu istiyor: satırı açıp değiştirin.",
+          "result": "Ürün zaten mutfaktaysa mutfağa bildirilir; gönderilmiş üründe seçenek değişikliğini müdür onaylar."
+        },
+        "send": {
+          "title": "Mutfağa gönderme ve servis sırası",
+          "steps": {
+            "1": "“Mutfağa gönder” düğmesine dokunun.",
+            "2": "Bir ürünü zamanlamak için satırını açın, “Beklet” seçin ve “Kaç dakika sonra”, “Bir saatte” veya “Elle” seçin; zamanı gelince “Şimdi gönder” seçin.",
+            "3": "Servis sıraları için “Daha fazla” → “Servisler” açıp “Servisi gönder”, “Servisi beklet” veya “Servisi başlat” kullanın."
+          },
+          "example": "Başlangıçları şimdi gönderin, ana yemekleri “Elle” ile bekletin; başlangıçlar kalkınca gönderin.",
+          "result": "Fişler her ürünün istasyonunda mutfak ekranına düşer ve malzemeler şubenin satış deposundan düşülür. Stok yetmezse hiçbir şey gönderilmez ve ürün belirtilir."
+        },
+        "pay": {
+          "title": "Ödeme alma",
+          "steps": {
+            "1": "“Ödeme yöntemi” altında yöntemi seçin: “Nakit”, “Kart”, “Çek”, “Hesap” veya “Cüzdan”.",
+            "2": "Toplamı gösteren ödeme düğmesine dokunun.",
+            "3": "Nakitte “Alınan nakit” tutarını girin: “Para üstü” sizin için hesaplanır.",
+            "4": "İsterseniz “Bahşiş ekle” seçin.",
+            "5": "Tutarı onaylayın; kısmi ödemede kalanı başka yöntemle alın.",
+            "6": "Sipariş tamamen ödenince “Siparişi kapat” ve “Fiş yazdır” seçin."
+          },
+          "example": "Hesap 18.500: misafir 20.000 nakit ödüyor; 1.500 para üstü verin.",
+          "result": "Sipariş ödenir ve fatura kesilir. Müşteri üyeyse puan ve hediye kartları aynı ödeme sayfasında alınır."
+        },
+        "split": {
+          "title": "Hesabı bölme",
+          "steps": {
+            "1": "“Daha fazla” → “Hesabı böl” seçin.",
+            "2": "“Ürüne göre” seçip her ürüne bir parça atayın ve “Böl” seçin; her parça ayrı bir hesap olur.",
+            "3": "Ya da “Eşit paylar” seçin, “Kişi sayısı” ayarlayın, “Payları oluştur” seçin ve her kişi için “Payı öde” kullanın."
+          },
+          "example": "Dört arkadaş 40.000'lik hesabı paylaşıyor: her biri kartla ödenen 10.000'lik dört eşit pay.",
+          "result": "Ürünlere göre bölmeden önce indirimleri kaldırın."
+        },
+        "more": {
+          "title": "İndirimler, müşteri ve diğer işlemler",
+          "steps": {
+            "1": "“Daha fazla” düğmesine dokunun.",
+            "2": "“İndirim”: “Yüzde” veya “Tutar” seçip “İndirimi uygula” seçin; limitinizin üstünde müdür onaylar.",
+            "3": "“İkram”: “Neden” altında nedeni seçip “Onayla” seçin.",
+            "4": "“Müşteri”: müşteriyi bağlamak, alerjilerini görmek ve “Ödüller” kullanmak için “Ad veya telefon” ile arayın.",
+            "5": "“Aktar”, “Ürünleri taşı” ve “Siparişleri birleştir” siparişi veya ürünlerini başka masaya, personele ya da siparişe taşır.",
+            "6": "“Sipariş geçmişi” siparişteki her değişikliği gösterir."
+          },
+          "example": "Daimi müşteri %10 indirim alıyor: müşteriyi ekleyin, sonra “daimi müşteri” nedeniyle %10 indirim uygulayın."
+        },
+        "hold": {
+          "title": "Beklet, devam et, iptal et veya ürün iptali",
+          "steps": {
+            "1": "Siparişi kenara alıp sıradaki misafire geçmek için “Beklemeye al” seçin; sonra “Siparişler” ekranında bulup “Devam et” seçin.",
+            "2": "Mutfağa bir şey gitmeden siparişi iptal etmek için nedenle birlikte “Siparişi iptal et” seçin.",
+            "3": "Gönderilmiş ürünü geri almak için satırını açın, “İptal et” seçin, nedeni ve yiyeceğin akıbetini seçin: “Stoğa geri dönsün” veya “Fire”."
+          },
+          "example": "Misafir gönderilmiş ama henüz hazırlanmamış pizzadan vazgeçti: “Stoğa geri dönsün” ile iptal edin.",
+          "result": "Gönderilmiş ürünü iptal etmek müdür onayı gerektirir."
+        }
+      },
+      "tips": {
+        "1": "Müdür onayı gerektiğinde “Yönetici onayı” penceresi açılır: müdür kendi PIN'ini yazar ya da onun yönetim uygulamasından gönderdiği 8 haneli “Uzak kod” kodunu siz girersiniz.",
+        "2": "Müşteride “Kara listede” veya alerji rozeti bir uyarıdır: devam etmeden kontrol edin.",
+        "3": "Kampanyalar ve kuponlar siparişte kendiliğinden hesaplanır; kuponu siparişteki kampanya kutusundan ekleyin.",
+        "4": "Çevrimdışıyken siparişler ile nakit ve kart ödemeleri cihazda saklanır ve sonra eşitlenir; o zamana kadar toplamlar tahminidir.",
+        "5": "Siparişi başka bir kasa düzenliyorsa, o bitirene kadar yalnızca görüntüleyebilirsiniz."
+      }
+    },
+    "orders": {
+      "title": "Siparişler kılavuzu",
+      "intro": "Bu şubenin siparişleri duruma göre. Herhangi bir siparişi açıp devam ettirin, ödemesini alın, faturasını yeniden yazdırın veya iade edin.",
+      "story": "Bir kasiyer olarak açık, bekleyen veya ödenmiş her siparişi hızla bulmak istiyorum ki misafir dönünce tamamlayabileyim, yeniden yazdırabileyim veya iade edebileyim. Bir vardiya amiri olarak vardiyayı kapatmadan önce hâlâ açık olanları görmek istiyorum.",
+      "flows": {
+        "find": {
+          "title": "Sipariş bulma",
+          "steps": {
+            "1": "Bir filtre seçin: “Açık”, “Beklemede”, “Ödenen” veya “Tümü”.",
+            "2": "Her kart numarayı, türü veya masayı, durumu ve toplamı gösterir.",
+            "3": "“Yeni sipariş” ekranında açmak için bir siparişe dokunun."
+          },
+          "example": "Bekleyen paket sipariş: “Beklemede” seçin, siparişe ve “Devam et” düğmesine dokunun."
+        },
+        "refund": {
+          "title": "Ödenmiş siparişi iade etme",
+          "steps": {
+            "1": "“Ödenen” altında siparişe, sonra “Daha fazla” → “İade” seçeneğine dokunun.",
+            "2": "“Ürüne göre” seçip her ürünün miktarını girin veya “Tutara göre” seçin.",
+            "3": "Her ürüne ne olacağını belirtin (stoğa dönüş, fire veya stok değişikliği yok) ya da hepsi için bir kez seçin.",
+            "4": "“İade yöntemi” (varsayılan: ödendiği gibi) ve “Neden” altında nedeni seçin.",
+            "5": "“İade et” seçin; müdür onaylar."
+          },
+          "example": "İki burgerden biri soğuk geldi: 1 burgeri “Kalite sorunu” nedeniyle, fire olarak, nakit iade edin.",
+          "result": "Alacak dekontu kesilir; asıl fatura değişmez. Nakit çekmeceden çıkar ve ekran çekmecede şimdi ne olması gerektiğini gösterir."
+        },
+        "reprint": {
+          "title": "Faturayı yeniden yazdırma",
+          "steps": {
+            "1": "Ödenmiş siparişi açın.",
+            "2": "Fatura için “Daha fazla” → “Fatura yazdır”, damgalı kopya için “Kopya yazdır” seçin."
+          },
+          "example": "Müşterinin şirketi için kopyaya ihtiyacı var: bir kopya yazdırın.",
+          "result": "Kopya numarasıyla birlikte “KOPYA” ibaresi taşır."
+        }
+      },
+      "tips": {
+        "1": "“Senkronize değil” işaretli siparişler çevrimdışı oluşturuldu; bağlantı dönünce kesin numaralarını alırlar.",
+        "2": "Bir sipariş yalnızca hâlâ iade edilebilir kısmı kadar iade edilir; sayfa kalanı gösterir.",
+        "3": "Bir ödeme “Ödemeler” altında yalnızca fatura kesilmeden önce geri alınabilir; sonrasında iade kullanın."
+      }
+    },
+    "calls": {
+      "title": "Masa çağrıları kılavuzu",
+      "intro": "Misafirlerin masalarındaki QR koddan gönderdiği çağrılar ve siparişler. Bir masa çağırdığında kasa her ekranda çalar.",
+      "story": "Bir garson olarak hangi masanın neden çağırdığını hemen görmek istiyorum ki hızla yanıt vereyim. Bir kasiyer olarak masa QR'ından gelen siparişleri kabul veya reddetmek istiyorum ki yeniden yazılmadan mutfağa ulaşsınlar.",
+      "flows": {
+        "sound": {
+          "title": "Sesi açma",
+          "steps": {
+            "1": "Vardiya başında bir kez “Sesi aç” düğmesine dokunun.",
+            "2": "Bundan sonra bir masa çağırdığında kasa çalar."
+          },
+          "example": "Saat 12:00'de garson kasayı açar ve sesi açar."
+        },
+        "answer": {
+          "title": "Çağrıya yanıt verme",
+          "steps": {
+            "1": "“Çağrılar” altında her kart masayı, ihtiyacını (su, hesap, yardım…) ve ne kadar beklediğini gösterir.",
+            "2": "Başkaları sizin ilgilendiğinizi bilsin diye “Geliyorum” seçin.",
+            "3": "Masaya hizmet ettikten sonra “Bitti” seçin."
+          },
+          "example": "T6 masası hesap istiyor, 2 dakika önce iki kez bastı: “Geliyorum” seçin, hesabı götürün, sonra “Bitti” seçin.",
+          "result": "Çağrı listeden çıkar ve alarm durur."
+        },
+        "orders": {
+          "title": "Masalardan gelen siparişleri işleme",
+          "steps": {
+            "1": "“Masalardan siparişler” altında her siparişin ürünlerini, seçeneklerini ve notunu okuyun.",
+            "2": "Masanın siparişine ekleyip hemen mutfağa göndermek için “Mutfağa gönder” seçin.",
+            "3": "Ya da henüz göndermeden eklemek için “Siparişe ekle” seçin.",
+            "4": "Reddetmek için “Reddet” seçip nedenini yazın (3 ile 200 harf)."
+          },
+          "example": "T3 masası QR'dan 2 limonata sipariş etti: doğrudan mutfağa gönderin.",
+          "result": "Ürünler masanın açık siparişine eklenir; masanın önce açık bir siparişi olmalıdır."
+        }
+      },
+      "tips": {
+        "1": "“Canlı” çağrıların anında geldiği anlamına gelir; değilse ekran birkaç saniyede bir kontrol eder.",
+        "2": "“Alan: …” yazan bir çağrıyla zaten bir çalışma arkadaşınız ilgileniyor.",
+        "3": "Masa QR kodları yönetim uygulamasında oluşturulur."
+      }
+    },
+    "drawer": {
+      "title": "Vardiya ve çekmece kılavuzu",
+      "intro": "Kasanın nakit tarafı: vardiyayı ve çekmeceyi açın, nakit giriş ve çıkışlarını kaydedin, çekmeceyi sayın ve vardiyayı Z raporuyla kapatın. Satış için bu terminalde açık bir vardiya ve açık bir çekmece gerekir.",
+      "story": "Bir kasiyer olarak çekmecemi bilinen bir açılış tutarıyla açıp sonunda saymak istiyorum ki her fark açık olsun ve bana yüklenmesin. Bir vardiya amiri olarak büyük nakit çıkışlarını ve çekmece farklarını onaylamak istiyorum ki kasadan çıkan her tutarın hesabı verilsin.",
+      "flows": {
+        "open": {
+          "title": "Vardiyayı ve çekmeceyi açma",
+          "steps": {
+            "1": "Bu terminalde açık vardiya yoksa “Vardiyayı aç” düğmesine dokunun.",
+            "2": "Çekmeceye koyduğunuz “Açılış nakdi” tutarını girin.",
+            "3": "“Kasayı aç” düğmesine dokunun."
+          },
+          "example": "Sabah vardiyası: küçük banknot ve bozuk paradan 100.000 açılış nakdi.",
+          "result": "Üst çubuk vardiyanın açık olduğunu gösterir ve satışa başlayabilirsiniz."
+        },
+        "move": {
+          "title": "Nakit giriş veya çıkışı kaydetme",
+          "steps": {
+            "1": "“Nakit giriş” veya “Nakit çıkış” seçin.",
+            "2": "“Tutar” girin, “Neden” seçin ve gerekirse “Not” ekleyin.",
+            "3": "“Kaydet” düğmesine dokunun.",
+            "4": "Büyük bir çıkış, başka bir müdür “Onayla” veya “Reddet” seçene kadar “Onay bekliyor” durumunda kalır."
+          },
+          "example": "Kasaya 300.000 çıkış, neden “Kasaya”.",
+          "result": "Hareket listede görünür ve beklenen tutarı değiştirir."
+        },
+        "nosale": {
+          "title": "Satışsız çekmece açma",
+          "steps": {
+            "1": "Nedeni “Satışsız kasa aç” alanına yazın (en az 3 harf).",
+            "2": "“Kasayı aç” düğmesine dokunun."
+          },
+          "example": "Bir çalışma arkadaşına 50'lik banknot bozdurmak.",
+          "result": "Adınızla ve nedeniyle kaydedilir."
+        },
+        "count": {
+          "title": "Çekmeceyi sayıp kapatma",
+          "steps": {
+            "1": "Çekmecedeki nakdi sayın; “Kasada olması gereken” değeri sayana kadar gizli kalır.",
+            "2": "“Sayılan toplam” tutarını girin.",
+            "3": "“Sayımı onayla” seçip onaylayın; yalnızca bir kez sayılır."
+          },
+          "example": "Beklenen 1.250,000'e karşı sayılan 1.248,500.",
+          "result": "Tutarsa çekmece kapanır. Tutmazsa, müdürün “Ne oldu” alanında açıklayıp “Farkı onayla” ile onayladığı bir farkla kapanır."
+        },
+        "close": {
+          "title": "Vardiyayı kapatma",
+          "steps": {
+            "1": "Önce açık siparişleri kapatın veya açık olmalarına rağmen kapatmayı onaylayın.",
+            "2": "“Vardiyayı kapat” seçip onaylayın."
+          },
+          "example": "Çekmece sayıldıktan sonra akşam vardiyasının sonu.",
+          "result": "Z raporu numarasıyla düzenlenir ve vardiya yeniden açılamaz. “Raporlar” ekranından yazdırın."
+        }
+      },
+      "tips": {
+        "1": "Bugün giriş yapmadığınız yazıyorsa ilk fırsatta “Hesabım” üzerinden giriş yapın; satış yine de çalışır.",
+        "2": "Vardiya ve çekmece işlemleri bağlantı gerektirir; çevrimdışıyken engellenir.",
+        "3": "Vardiya kapanmadan önce çekmece sayılmalıdır.",
+        "4": "Çekmecede az nakit kalması için vardiya içinde fazla nakdi kasaya aktarın."
+      }
+    },
+    "reports": {
+      "title": "Raporlar kılavuzu",
+      "intro": "Açık vardiyanın X raporu ve kapandıktan sonra Z raporu: satışlar, siparişler, indirimler, vergi, yönteme göre ödemeler ve çekmecedeki nakit.",
+      "story": "Bir vardiya amiri olarak vardiya sırasında X raporunu okumak ve sonunda Z raporunu yazdırmak istiyorum ki günün hasılatı kontrol edilip teslim edilsin. Bir şube müdürü olarak kapanan her vardiyanın numaralı bir Z raporu olmasını istiyorum.",
+      "flows": {
+        "x": {
+          "title": "X raporunu okuma",
+          "steps": {
+            "1": "Vardiya açıkken “X raporu (açık vardiya)” açın.",
+            "2": "“Satışlar”, “Siparişler”, “İndirimler” ve “Vergi” değerlerini okuyun.",
+            "3": "“Yöntem” tablosunu “Adet” ve “Tutar” ile kontrol edin.",
+            "4": "Nakit bölümünü okuyun: açılış nakdi, girişler, çıkışlar ve beklenen nakit."
+          },
+          "example": "Saat 16:00'da amir kart satışlarını POS cihazının toplamıyla karşılaştırır.",
+          "result": "X raporu hiçbir şeyi kapatmaz; istediğiniz kadar okuyabilirsiniz."
+        },
+        "z": {
+          "title": "Z raporunu yazdırma",
+          "steps": {
+            "1": "Vardiyayı “Vardiya ve kasa” ekranında kapatın.",
+            "2": "“Z raporu (kapalı vardiya)” açıp numarasını, sayılan nakdi ve farkı kontrol edin.",
+            "3": "“Z raporunu yazdır” düğmesine dokunun."
+          },
+          "example": "Akşam vardiyası için 152 numaralı Z raporu, fark −1.500.",
+          "result": "Rapor “Cihaz” ekranında ayarlı yazıcıdan çıkar."
+        }
+      },
+      "tips": {
+        "1": "“Gösterilecek rapor yok” açık vardiya olmadığı (X için) veya henüz kapanan vardiya olmadığı (Z için) anlamına gelir.",
+        "2": "Raporlar bağlantı gerektirir; çevrimdışıyken engellenir.",
+        "3": "İadeler ve iptal edilen ürünler satışlar içinde kaybolmasın diye ayrı gösterilir."
+      }
+    },
+    "device": {
+      "title": "Cihaz kılavuzu",
+      "intro": "Bu kasanın ayarları: kimin nasıl oturum açtığı, çevrimdışı yapılan işlerin eşitlenmesi, yazıcı ve kâğıt.",
+      "story": "Bir şube müdürü olarak her kasanın şubeme kayıtlı ve yazıcısına bağlı olmasını istiyorum ki personel çalışmak için yalnızca PIN'ine ihtiyaç duysun. Bir kasiyer olarak bağlantı kesintisinden sonra eşitlenmeyi bekleyenleri görmek istiyorum ki hiçbir satış kaybolmasın.",
+      "flows": {
+        "setup": {
+          "title": "Yeni cihaz kaydetme",
+          "steps": {
+            "1": "Yeni bir cihazda “Bu cihazı kur” seçin; bir işletme sahibi veya müdür kendi hesabıyla oturum açar.",
+            "2": "Şubeyi seçin, “Cihaz adı” yazın ve “Cihazı kaydet” seçin.",
+            "3": "Ya da terminal yönetim uygulamasında zaten kaydedildiyse “Cihaz kodum var” seçip kodu yapıştırın."
+          },
+          "example": "Havalimanı şubesine “Ön tezgâh” cihazını kaydedin.",
+          "result": "Müdürün hesabı kapanır; bundan sonra personel PIN ile giriş yapar."
+        },
+        "pin": {
+          "title": "PIN ile giriş, kilitleme ve kilit açma",
+          "steps": {
+            "1": "“PIN'inizi girin” ekranında 4–8 haneli PIN'inizi yazıp “Giriş yap” seçin.",
+            "2": "Ayrılırken “Ekranı kilitle” seçin: kasa PIN ekranına döner ve oturumunuz sona erer.",
+            "3": "Sıradaki kişi kendi PIN'ini yazar; her işlem onun adına kaydedilir.",
+            "4": "Müdürler ve iki adımlı giriş gerektiren roller PIN yerine “Açık hesabımı kullan” kullanır."
+          },
+          "example": "Kasiyer molaya çıkarken ekranı kilitler; garson masa siparişi almak için kendi PIN'iyle girer.",
+          "result": "Çok fazla hatalı denemeden sonra tuş takımı birkaç dakika bekler; oturum ayrıca 12 saat sonra kendiliğinden biter."
+        },
+        "sync": {
+          "title": "Çevrimdışı eşitlemeyi izleme",
+          "steps": {
+            "1": "Durumu okuyun: “Çevrimiçi” veya “Çevrimdışı” ve kaç öğenin beklediği.",
+            "2": "Bekleyen işleri hemen göndermek için “Şimdi senkronize et” seçin.",
+            "3": "Sunucunun reddettiği öğede nedeni giderip “Yeniden dene” seçin ya da “Sil” seçin."
+          },
+          "example": "10 dakikalık kesintiden sonra 3 sipariş ve 2 kart ödemesi bekliyor; bağlantı döner dönmez eşitlenirler.",
+          "result": "“Her şey senkronize” hiçbir şeyin beklemediği anlamına gelir."
+        },
+        "printer": {
+          "title": "Yazıcıyı ayarlama",
+          "steps": {
+            "1": "“Bu cihazın yazıcıya bağlanma şekli” altında cihazın yazıcıya nasıl ulaştığını seçin; ağ yazıcısı için IP adresini ve “Port” değerini girin.",
+            "2": "“Kâğıt” ve “Her yazdırmanın kopya sayısı” seçin.",
+            "3": "Her tam ödemeden sonra fiş istiyorsanız “Ödemeden sonra fişi yazdır” seçeneğini açın.",
+            "4": "“Test sayfası yazdır” düğmesine dokunun."
+          },
+          "example": "192.168.1.50 adresinde, 9100 portunda termal yazıcı, 80 mm kâğıt, 1 kopya.",
+          "result": "Ayarlar yalnızca bu cihazda saklanır."
+        }
+      },
+      "tips": {
+        "1": "Personel PIN'leri yönetim uygulamasında belirlenir; müdürün PIN'i kasada onay için de kullanılır.",
+        "2": "“Bu cihazı kaldır” cihaz anahtarını siler; yeniden giriş için bu anahtara veya yeni bir kayda ihtiyacınız olur.",
+        "3": "Fişler şimdilik cihazın yazdırma penceresinden yazdırılır: yazıcıyı bir kez kurun veya eşleyin ve orada seçin."
+      }
+    }
+  }
+}

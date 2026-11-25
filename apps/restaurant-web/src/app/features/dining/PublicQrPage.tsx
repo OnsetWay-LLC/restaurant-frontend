@@ -77,6 +77,7 @@ import {
 
 import {
   bookingUrl,
+  guestUrl,
   MENU_QR_SOURCES,
   publicQrUrl,
   useMenuVisits,
@@ -431,7 +432,8 @@ function MenuVisitsCard({
  * online store to order (C1 DRC), or the menu
  * to read only (Q1 §3); `src` counts where it
  * was scanned. The table booking link (C1 §9),
- * and the kiosk devices (Q1 §4).
+ * the kiosk devices (Q1 §4) and the order-ready
+ * TV link (QR §1.4).
  */
 export function PublicQrPage() {
   const { t } = useTranslation("restaurant/dining");
@@ -518,6 +520,15 @@ export function PublicQrPage() {
               <QrCode value={bookingUrl(branch.code)} label={t("public.bookingTitle")} className="w-full" />
             </div>
             <LinkRow url={bookingUrl(branch.code)} />
+          </Section>
+
+          {/* The order-ready TV (QR §1.4): kiosk and takeaway numbers. */}
+          <Section title={t("public.boardTitle")} description={t("public.boardHint")}>
+            <ol className="list-decimal space-y-1 ps-5 type-body-sm text-fg-secondary">
+              <li>{t("public.boardStep1")}</li>
+              <li>{t("public.boardStep2")}</li>
+            </ol>
+            <LinkRow url={guestUrl(`/board/${encodeURIComponent(branch.code)}`)} />
           </Section>
 
           <MenuVisitsCard branchId={branch.id} />

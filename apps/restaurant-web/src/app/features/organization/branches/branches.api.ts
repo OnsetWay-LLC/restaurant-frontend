@@ -36,14 +36,14 @@ import type {
  * No delete in the contract: a branch is
  * deactivated (status inactive).
  */
-export async function listBranches(contractType?: ContractType): Promise<Branch[]> {
+export async function listBranches(contractType?: ContractType, status?: "archived"): Promise<Branch[]> {
   /*
    * O1 §2: ?contract_type= (a wrong value →
    * 422 INVALID_CONTRACT_TYPE; we only send
    * known values).
    */
   const { data } = await getApiClient().get<BranchDto[]>("/organization/branches", {
-    params: contractType ? { contract_type: contractType } : undefined,
+    params: contractType || status ? { ...(contractType ? { contract_type: contractType } : {}), ...(status ? { status } : {}) } : undefined,
   });
 
   return data.map(mapBranch);
@@ -112,4 +112,17 @@ export async function deleteBranch(id: string): Promise<DeleteResultDto> {
   const { data } = await getApiClient().delete<DeleteResultDto>(`/organization/branches/${id}`);
 
   return data ?? {};
+}
+
+/*
+ * Archived branches (?status=archived) and
+ * restoring one (POST /:id/restore), same
+ * shape as warehouses. Requested from the
+ * backend (findings §8) — until it lands the
+ * list answers 400 and the page says so.
+ */
+export async function restoreBranch(id: string): Promise<Branch> {
+  const { data } = await getApiClient().post<BranchDto>(`/organization/branches/${id}/restore`);
+
+  return mapBranch(data);
 }

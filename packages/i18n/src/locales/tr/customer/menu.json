@@ -2,7 +2,10 @@
   "header": {
     "language": "Dil",
     "openCart": "Siparişini aç",
-    "categories": "Menü bölümleri"
+    "categories": "Menü bölümleri",
+    "back": "Geri",
+    "prevSections": "Önceki bölümler",
+    "nextSections": "Diğer bölümler"
   },
   "splash": {
     "skip": "Geç"
@@ -93,7 +96,23 @@
     "payWaiter": "Ödemeyi sonunda garsona yaparsınız.",
     "sendTable": "Siparişi gönder · {{total}}",
     "payingCard": "Kart okuyucudaki adımları izleyin…",
-    "failed": "Siparişinizi gönderemedik. Lütfen tekrar deneyin."
+    "failed": "Siparişinizi gönderemedik. Lütfen tekrar deneyin.",
+    "kioskStep": "Adım {{step}} / {{count}}",
+    "kioskTakeawayHint": "Yanınıza alın",
+    "kioskDineInHint": "Burada yiyin",
+    "kioskPayTitle": "Nasıl ödemek istersiniz?",
+    "kioskCash": "Kasada nakit",
+    "kioskCashHint": "Fişinizi alıp kasada ödersiniz",
+    "kioskCard": "Cihazda kart",
+    "kioskCardHint": "Şimdi burada kartla ödeyin",
+    "kioskCardOff": "Kart cihazı şu anda kullanılamıyor",
+    "kioskNameTitle": "Adınız (isteğe bağlı)",
+    "kioskNameHint": "Siparişiniz hazır olunca bu adla seslenelim.",
+    "kioskNext": "İleri",
+    "kioskSkip": "Atla",
+    "kioskReview": "Siparişinizi kontrol edin",
+    "kioskTotalHint": "Vergi ve servis dahil son tutar onaydan sonra görünür.",
+    "kioskConfirm": "Siparişi onayla"
   },
   "success": {
     "title": "Sipariş gönderildi!",
@@ -180,12 +199,15 @@
     "reservedFrom": "Bu masa saat {{time}} itibarıyla rezerve.",
     "reservedSoon": "Bu masa yakında rezerve edilecek.",
     "less": "Bir {{name}} eksik",
-    "more": "Bir {{name}} fazla"
+    "more": "Bir {{name}} fazla",
+    "menuOnlyHint": "Yemeklere göz atın; sipariş garson üzerinden verilir",
+    "menuOnlyNote": "Bu menü yalnızca görüntüleme içindir. Sipariş için garsonu çağırın."
   },
   "guestErrors": {
     "general": "Bir şeyler ters gitti. Tekrar deneyin veya personele sorun.",
     "QR_TABLE_NOT_FOUND": "Bu kod bir masaya bağlı değil. Personele sorun.",
     "QR_DISABLED": "Masadan sipariş şu anda kapalı. Garsona sorun.",
+    "QR_DISABLED_HALL_SCREEN_ONLY": "Burada telefondan sipariş kapalı: bu şube siparişleri yalnızca salon ekranından alıyor. Lütfen garsona sorun.",
     "QR_TABLE_NOT_OCCUPIED": "Önce garsonun masanızı açması gerekiyor. Garsona sorun.",
     "QR_RATE_LIMITED": "Çok fazla dokunuş. Biraz bekleyip tekrar deneyin.",
     "QR_SESSION_EXPIRED": "Bu ziyaret sona erdi. Masadaki kodu yeniden okutun.",
@@ -226,7 +248,8 @@
     "DRC_SESSION_EXPIRED": "Ziyaretinizin süresi doldu. Tekrar deneyin.",
     "DRC_UNAUTHENTICATED": "Ziyaretinizin süresi doldu. Tekrar deneyin.",
     "DRC_CUSTOMER_BLOCKED": "Bu rezervasyonu çevrim içi alamıyoruz. Lütfen restoranı arayın.",
-    "CRM_INVALID_PHONE": "Telefon numarasını kontrol edin."
+    "CRM_INVALID_PHONE": "Telefon numarasını kontrol edin.",
+    "QR_ORDERING_DISABLED": "Burada masadan sipariş verilemiyor. Siparişinizi alması için garsonu çağırın."
   },
   "kiosk": {
     "orderHere": "Buradan sipariş verin",
@@ -249,11 +272,33 @@
     "switchToCounter": "Bunun yerine kasada öde",
     "paidTitle": "Ödendi, teşekkürler!",
     "paidHint": "Siparişiniz mutfağa gidiyor. Numaranızı takip edin.",
-    "trackScan": "Siparişinizi takip etmek için okutun",
+    "trackScan": "Siparişinizi takip etmek için kodu okutun",
     "cancelledTitle": "Sipariş iptal edildi",
     "backToStart": "Başa dön",
     "unavailable": "Bu kiosk şu anda sipariş alamıyor. Lütfen kasadan sipariş verin.",
-    "cardOff": "Kartla ödeme şu anda kullanılamıyor."
+    "cardOff": "Kartla ödeme şu anda kullanılamıyor.",
+    "ticketOrder": "Sipariş numarası",
+    "ticketTotal": "Toplam",
+    "ticketPayCounter": "Kasada ödeyin",
+    "ticketPaidCard": "Kartla ödendi",
+    "ticketPaid": "Ödendi",
+    "ticketThanks": "Ziyaretiniz için teşekkürler!",
+    "ticketPrinted": "Fişinizi yazıcıdan alın.",
+    "printAgain": "Tekrar yazdır",
+    "takeTicket": "Fişi alın ve kasada ödeyin",
+    "preparing": "Siparişiniz hazırlanıyor",
+    "autoReturn": "{{seconds}} sn içinde başa dönülecek",
+    "trackRing": "Siparişiniz hazır olduğunda telefonunuz çalacak",
+    "receiptPrinting": "Fişiniz yazdırılıyor…",
+    "receiptTake": "Fişinizi yazıcıdan alın",
+    "receiptFailed": "Fiş yazdırılamadı. Kodun fotoğrafını çekin veya kasadan isteyin.",
+    "ticketCard": "Kart",
+    "ticketAuthCode": "Onay kodu",
+    "ticketReference": "Referans",
+    "ticketSubtotal": "Ara toplam",
+    "ticketTax": "Vergi",
+    "ticketTaxNumber": "Vergi no.",
+    "ticketEinvoice": "E-fatura"
   },
   "unsubscribe": {
     "title": "Pazarlama mesajlarını durdur",
@@ -286,6 +331,69 @@
       "ready": "Hazır! Gelip alabilirsiniz",
       "completed": "Teslim alındı",
       "cancelled": "İptal edildi"
+    },
+    "stage": {
+      "sent": "Garsonda",
+      "received": "Alındı",
+      "kitchen": "Mutfakta",
+      "ready": "Hazır",
+      "done": "Servis edildi",
+      "orderReceived": "Sipariş alındı",
+      "pickedUp": "Teslim alındı"
+    },
+    "stagesLabel": "Sipariş aşamaları",
+    "notifyMe": "🔔 Hazır olunca bana haber ver",
+    "armed": "✅ Size burada haber vereceğiz",
+    "keepOpen": "Bildirimi almak için bu sayfayı açık tutun.",
+    "readyTitle": "Siparişiniz hazır",
+    "readyTable": "Garson masanıza geliyor.",
+    "readyCounter": "Lütfen tezgâhtan teslim alın.",
+    "readyTab": "✅ Hazır · #{{number}}",
+    "readyTabNoNumber": "✅ Siparişiniz hazır",
+    "notConnected": "Canlı bildirimler henüz bağlı değil — siparişiniz hazır olunca garson size haber verecek.",
+    "trackLink": "Siparişini takip et",
+    "batchesLabel": "Bu masanın siparişleri",
+    "batchTitle": "Sipariş #{{number}}",
+    "sentAt": "Gönderildi {{time}}",
+    "itemsLabel": "Ürünler",
+    "viewOrder": "Siparişi gör",
+    "dismiss": "Tamam",
+    "batchReady": "#{{number}} numaralı sipariş hazır",
+    "line": {
+      "waiter": "Siparişiniz garsona ulaştı — onaylayıp mutfağa gönderecek.",
+      "accepted": "Garson siparişinizi onayladı; mutfağa gidiyor.",
+      "kitchen": "Hazırlanıyor",
+      "ready": "Siparişiniz hazır — garson size geliyor",
+      "served": "Servis edildi — afiyet olsun!",
+      "refused": "Restoran bu siparişi kabul edemedi.",
+      "refusedReason": "Restoran bu siparişi kabul edemedi: {{reason}}",
+      "cancelled": "Bu sipariş iptal edildi.",
+      "received": "Siparişinizi aldık — mutfak birazdan hazırlamaya başlayacak.",
+      "readyCounter": "Siparişiniz hazır — lütfen tezgâhtan teslim alın",
+      "pickedUp": "Teslim alındı — afiyet olsun!"
+    },
+    "badge": {
+      "waiter": "Garsonda",
+      "accepted": "Onaylandı",
+      "kitchen": "Mutfakta",
+      "ready": "Hazır ✓",
+      "served": "Servis edildi",
+      "refused": "Reddedildi",
+      "cancelled": "İptal edildi"
+    },
+    "item": {
+      "waiting": "Bekliyor",
+      "cooking": "Pişiyor",
+      "ready": "Hazır",
+      "served": "Servis edildi",
+      "cancelled": "İptal"
+    },
+    "demo": {
+      "badge": "Deneme modu",
+      "hint": "Sipariş aşamalarının bir simülasyonu — restorana hiçbir şey gönderilmez.",
+      "item1": "Tavuk döner",
+      "item2": "Fattuş salatası",
+      "item3": "Taze limonata"
     }
   },
   "booking": {

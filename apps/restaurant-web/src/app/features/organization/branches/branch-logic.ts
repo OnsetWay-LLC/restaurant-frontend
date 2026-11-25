@@ -38,6 +38,7 @@ export function mapBranch(dto: BranchDto): Branch {
     timezoneCode: dto.timezone_code,
     countryCode: dto.country_code,
     status: dto.status,
+    archivedAt: dto.archived_at ?? null,
     latitude: toCoordinate(dto.latitude),
     longitude: toCoordinate(dto.longitude),
     createdAt: dto.created_at ?? null,
@@ -465,5 +466,30 @@ export function confirmContractTypeChange(
     ...patch,
     confirm_contract_type_change: true,
     contract_type_change_reason: reason.trim(),
+  };
+}
+
+/*
+ * What "?status=archived" answered, checked:
+ * only branches really archived (archived_at,
+ * or inactive) and not already in the live
+ * list. A server that ignores the filter
+ * sends the live list back — then nothing
+ * passes and `ignored` says so.
+ */
+export function archivedFrom(
+  answer: readonly Branch[] | undefined,
+  live: readonly Branch[],
+): { branches: Branch[]; ignored: boolean } {
+  if (!answer || answer.length === 0) return { branches: [], ignored: false };
+
+  const liveIds = new Set(live.map((branch) => branch.id));
+  const branches = answer.filter(
+    (branch) => !liveIds.has(branch.id) && !branch.isHeadOffice && (Boolean(branch.archivedAt) || branch.status !== "active"),
+  );
+
+  return {
+    branches: branches.map((branch) => ({ ...branch, archivedAt: branch.archivedAt ?? branch.updatedAt ?? "archived" })),
+    ignored: branches.length === 0,
   };
 }

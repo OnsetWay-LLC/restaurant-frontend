@@ -4,6 +4,7 @@ import {
 } from "react";
 
 import {
+  AlertTriangle,
   Plus,
   Scale,
   Trash2,
@@ -77,6 +78,11 @@ import {
 import {
   EMPTY_SOD,
   GOV,
+  documentOfAction,
+  labelIn,
+  sodRuleBroken,
+  sodRuleDescription,
+  sodRuleName,
   SOD_MODES,
   SOD_TYPES,
   sodBody,
@@ -91,6 +97,7 @@ import {
 import {
   useCreateSodRule,
   useDeleteSodRule,
+  useSodActions,
   useSodConflicts,
   useSodRules,
   useSodViolations,
@@ -130,6 +137,80 @@ function PermissionPicker({ id, value, onChange, invalid }: { id: string; value:
       onValueChange={onChange}
       options={options}
     />
+  );
+}
+
+/*
+ * Same-document steps from the catalog:
+ * document → first step → second step, by
+ * name (the request path is never shown).
+ */
+function StepPickers({ values, set, error }: { values: SodValues; set: (patch: Partial<SodValues>) => void; error: (key: keyof SodValues) => string | undefined }) {
+  const { t } = useTranslation("restaurant/security");
+  const language = i18n.resolvedLanguage ?? "en";
+  const catalog = useSodActions();
+  const documents = catalog.data ?? [];
+  const [documentKey, setDocumentKey] = useState(() => documentOfAction(documents, values.actionA)?.document.key ?? "");
+  const document = documents.find((doc) => doc.key === documentKey);
+  const stepName = (action: string) => {
+    const step = document?.actions.find((item) => item.action === action);
+
+    return step ? (labelIn(step, language) ?? action) : "";
+  };
+
+  if (catalog.isPending) return <Skeleton className="h-32 w-full" />;
+
+  if (documents.length === 0) {
+    return <InfoBanner tone="warning" title={t("sod.catalogMissing")} description={t("sod.catalogMissingHint")} />;
+  }
+
+  return (
+    <div className="grid gap-4">
+      <FormField id="sod-document" label={t("sod.document")} required error={!documentKey ? error("actionA") : undefined}>
+        <Select
+          aria-label={t("sod.document")}
+          dir={i18n.dir()}
+          value={documentKey}
+          placeholder={t("sod.chooseDocument")}
+          onValueChange={(key) => {
+            setDocumentKey(key);
+            set({ actionA: "", actionB: "" });
+          }}
+          options={documents.map((doc) => ({ value: doc.key, label: labelIn(doc, language) ?? doc.key }))}
+        />
+      </FormField>
+      {document && (
+        <>
+          <FormField id="sod-action-a" label={t("sod.actionA")} required error={error("actionA")}>
+            <Select
+              aria-label={t("sod.actionA")}
+              dir={i18n.dir()}
+              value={values.actionA}
+              placeholder={t("sod.chooseAction")}
+              onValueChange={(action) => set({ actionA: action, actionB: values.actionB === action ? "" : values.actionB })}
+              options={document.actions.map((item) => ({ value: item.action, label: labelIn(item, language) ?? item.action }))}
+            />
+          </FormField>
+          <FormField id="sod-action-b" label={t("sod.actionB")} required error={error("actionB")}>
+            <Select
+              aria-label={t("sod.actionB")}
+              dir={i18n.dir()}
+              value={values.actionB}
+              placeholder={t("sod.chooseAction")}
+              onValueChange={(action) => set({ actionB: action })}
+              options={document.actions.filter((item) => item.action !== values.actionA).map((item) => ({ value: item.action, label: labelIn(item, language) ?? item.action }))}
+            />
+          </FormField>
+          {values.actionA && values.actionB && (
+            <InfoBanner
+              tone="info"
+              title={t("sod.previewTitle")}
+              description={t("sod.previewSame", { a: stepName(values.actionA), b: stepName(values.actionB), document: labelIn(document, language) ?? document.key })}
+            />
+          )}
+        </>
+      )}
+    </div>
   );
 }
 
@@ -186,14 +267,7 @@ function AddSodSheet({ onClose }: { onClose: () => void }) {
             </FormField>
           </div>
         ) : (
-          <div className="grid gap-4">
-            <FormField id="sod-action-a" label={t("sod.actionA")} description={t("sod.actionHint")} required error={error("actionA")}>
-              <Input id="sod-action-a" dir="ltr" value={values.actionA} placeholder="POST /accounting/journal-entries" onChange={(event) => set({ actionA: event.target.value })} />
-            </FormField>
-            <FormField id="sod-action-b" label={t("sod.actionB")} required error={error("actionB")}>
-              <Input id="sod-action-b" dir="ltr" value={values.actionB} placeholder="POST /accounting/journal-entries/:id/actions/approve" onChange={(event) => set({ actionB: event.target.value })} />
-            </FormField>
-          </div>
+          <StepPickers values={values} set={set} error={error} />
         )}
         <FormField id="sod-mode" label={t("sod.mode")} description={t(`sod.modeHint.${values.mode}`)}>
           <SegmentedControl aria-label={t("sod.mode")} value={values.mode} onValueChange={(value) => set({ mode: value as SodMode })} options={SOD_MODES.map((value) => ({ value, label: t(`sod.modes.${value}`) }))} />
@@ -205,6 +279,8 @@ function AddSodSheet({ onClose }: { onClose: () => void }) {
 
 function RuleWhat({ rule }: { rule: SodRule }) {
   const { t } = useTranslation("restaurant/security");
+  const language = i18n.resolvedLanguage ?? "en";
+  const documents = useSodActions(rule.rule_type === "same_document").data ?? [];
 
   if (rule.rule_type === "permission_pair") {
     return (
@@ -214,7 +290,20 @@ function RuleWhat({ rule }: { rule: SodRule }) {
     );
   }
 
-  return <span>{t("sod.sameDocumentText")}</span>;
+  const found = documentOfAction(documents, rule.action_a);
+  const second = documentOfAction(documents, rule.action_b);
+
+  if (!found || !second) return <span>{t("sod.sameDocumentText")}</span>;
+
+  return (
+    <span>
+      {t("sod.sameDocumentSteps", {
+        document: labelIn(found.document, language) ?? found.document.key,
+        a: labelIn(found.action, language) ?? found.action.action,
+        b: labelIn(second.action, language) ?? second.action.action,
+      })}
+    </span>
+  );
 }
 
 function RulesTab() {
@@ -227,6 +316,8 @@ function RulesTab() {
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState<SodRule | null>(null);
   const rows = rules.data ?? [];
+  const language = i18n.resolvedLanguage ?? "en";
+  const broken = rows.filter((rule) => sodRuleBroken(rule) !== null);
 
   if (rules.isPending) return <Skeleton className="h-40 w-full" />;
   if (rules.isError) return <QueryErrorState error={rules.error} onRetry={() => void rules.refetch()} />;
@@ -242,25 +333,35 @@ function RulesTab() {
           </Button>
         )}
       </div>
+      {broken.length > 0 && <InfoBanner tone="danger" icon={<AlertTriangle />} title={t("sod.brokenTitle", { count: broken.length })} description={t("sod.brokenHint")} />}
       {rows.length === 0 ? (
         <EmptyState icon={<Scale aria-hidden="true" className="size-6" />} title={t("sod.empty")} />
       ) : (
         <ul className="grid gap-3 lg:grid-cols-2">
           {rows.map((rule) => (
-            <li key={rule.id} className="space-y-3 rounded-card border border-border bg-surface p-4">
+            <li key={rule.id} className={`space-y-3 rounded-card border bg-surface p-4 ${sodRuleBroken(rule) ? "border-danger" : "border-border"}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 space-y-1">
-                  <p className="font-semibold text-fg"><bdi>{rule.name}</bdi></p>
-                  {rule.description && <p className="type-caption text-fg-secondary">{rule.description}</p>}
+                  <p className="font-semibold text-fg"><bdi>{sodRuleName(rule, language)}</bdi></p>
+                  {sodRuleDescription(rule, language) && <p className="type-caption text-fg-secondary">{sodRuleDescription(rule, language)}</p>}
                 </div>
-                <StatusBadge status={rule.is_active ? "active" : "inactive"}>{rule.is_active ? t("sod.active") : t("sod.inactive")}</StatusBadge>
+                <div className="flex shrink-0 flex-col items-end gap-1">
+                  <StatusBadge status={rule.is_active ? "active" : "inactive"}>{rule.is_active ? t("sod.active") : t("sod.inactive")}</StatusBadge>
+                  {sodRuleBroken(rule) && (
+                    <StatusBadge status="error">
+                      <AlertTriangle aria-hidden="true" className="size-3" />
+                      {t("sod.brokenBadge")}
+                    </StatusBadge>
+                  )}
+                </div>
               </div>
+              {sodRuleBroken(rule) && <p className="type-caption text-danger">{t(sodRuleBroken(rule) === "actions" ? "sod.brokenActions" : "sod.brokenPermissions")}</p>}
               <p className="type-body-sm text-fg"><RuleWhat rule={rule} /></p>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="w-36">
                   {canConfigure ? (
                     <Select
-                      aria-label={t("sod.modeFor", { name: rule.name })}
+                      aria-label={t("sod.modeFor", { name: sodRuleName(rule, language) })}
                       dir={i18n.dir()}
                       value={rule.mode}
                       disabled={update.isPending}
@@ -280,13 +381,13 @@ function RulesTab() {
                       <Switch
                         checked={rule.is_active}
                         disabled={update.isPending}
-                        aria-label={t("sod.enabledFor", { name: rule.name })}
+                        aria-label={t("sod.enabledFor", { name: sodRuleName(rule, language) })}
                         onCheckedChange={(checked) => {
                           void update.mutateAsync({ id: rule.id, body: { is_active: checked } }).then(() => toast.success(t("sod.saved"))).catch(showError);
                         }}
                       />
                     </label>
-                    <IconButton variant="ghost" aria-label={t("sod.removeNamed", { name: rule.name })} icon={<Trash2 />} onClick={() => setRemoving(rule)} />
+                    <IconButton variant="ghost" aria-label={t("sod.removeNamed", { name: sodRuleName(rule, language) })} icon={<Trash2 />} onClick={() => setRemoving(rule)} />
                   </div>
                 )}
               </div>
@@ -299,7 +400,7 @@ function RulesTab() {
         <ConfirmDialog
           open
           onOpenChange={() => setRemoving(null)}
-          title={t("sod.removeTitle", { name: removing.name })}
+          title={t("sod.removeTitle", { name: sodRuleName(removing, language) })}
           description={t("sod.removeHint")}
           cancelLabel={t("common.cancel")}
           confirmLabel={t("sod.remove")}
@@ -338,7 +439,12 @@ function ViolationsTab() {
   const [page, setPage] = useState(1);
   const query = useSodViolations({ rule_code: rule || undefined, outcome: outcome || undefined, page, limit: PAGE_SIZE }, true);
   const rows = query.data?.items ?? [];
-  const ruleName = (code: string) => (rules.data ?? []).find((entry) => entry.code === code)?.name ?? t("sod.unknownRule");
+  const language = i18n.resolvedLanguage ?? "en";
+  const ruleName = (code: string) => {
+    const found = (rules.data ?? []).find((entry) => entry.code === code);
+
+    return found ? sodRuleName(found, language) : t("sod.unknownRule");
+  };
   const pages = Math.max(1, Math.ceil((query.data?.total ?? 0) / PAGE_SIZE));
   const locale = i18n.resolvedLanguage ?? "en";
 
@@ -353,7 +459,7 @@ function ViolationsTab() {
             setRule(value === ALL ? "" : value);
             setPage(1);
           }}
-          options={[{ value: ALL, label: t("sod.allRules") }, ...(rules.data ?? []).map((entry) => ({ value: entry.code, label: entry.name }))]}
+          options={[{ value: ALL, label: t("sod.allRules") }, ...(rules.data ?? []).map((entry) => ({ value: entry.code, label: sodRuleName(entry, language) }))]}
         />
         <Select
           aria-label={t("sod.outcome")}
@@ -421,7 +527,7 @@ function ConflictsTab() {
             <li key={`${row.userId ?? index}-${row.ruleCode ?? ""}`} className="space-y-1 px-4 py-3">
               <p className="font-semibold text-fg"><bdi>{row.userName ?? nameOf(row.userId)}</bdi></p>
               <p className="type-caption text-fg-secondary">
-                <bdi>{row.ruleName ?? rule?.name ?? t("sod.unknownRule")}</bdi>
+                <bdi>{rule ? sodRuleName(rule, i18n.resolvedLanguage ?? "en") : row.ruleName ?? t("sod.unknownRule")}</bdi>
                 {(row.permissionA || row.permissionB) && (
                   <>
                     {" · "}

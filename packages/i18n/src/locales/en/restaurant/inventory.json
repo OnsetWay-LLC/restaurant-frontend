@@ -38,6 +38,11 @@
         "label": "Branch warehouse",
         "short": "Branch",
         "description": "Belongs to one branch — its kitchen, bar or back store."
+      },
+      "store": {
+        "label": "Branch store",
+        "short": "Store",
+        "description": "The branch's shelves inside the restaurant. Made with the branch; it can't be added by hand."
       }
     },
     "columns": {
@@ -184,7 +189,8 @@
       "success": "“{{name}}” is restored.",
       "bannerTitle": "This warehouse is archived",
       "bannerHint": "It's hidden from lists and can't be used until it's restored."
-    }
+    },
+    "storeOf": "Store — {{branch}}"
   },
   "detail": {
     "back": "Warehouses",
@@ -297,7 +303,7 @@
     "types": {
       "receive": {
         "label": "Receive",
-        "description": "Stock came in (a delivery)."
+        "description": "Opening stock that was already on hand."
       },
       "issue": {
         "label": "Issue",
@@ -322,6 +328,10 @@
       "production": {
         "label": "Production",
         "description": "A batch made from a prep recipe, or its cancellation."
+      },
+      "supplier_return": {
+        "label": "Returned to supplier",
+        "description": "Stock out from a posted purchase return (made by the system)."
       }
     },
     "columns": {
@@ -444,7 +454,13 @@
         "explainer": "A receipt is new stock from outside the restaurant. To move stock between your warehouses, use a transfer request.",
         "noSupplierLinks": "«{{name}}» doesn't receive from suppliers — its stock arrives by transfer request.",
         "requestTransfer": "Request a transfer to this warehouse",
-        "allowedSuppliers": "Suppliers that may deliver here: {{names}}."
+        "allowedSuppliers": "Suppliers that may deliver here: {{names}}.",
+        "useGoodsReceipt": "Receiving from a supplier is done in Purchasing → Goods receipts",
+        "openGoodsReceipts": "Open goods receipts"
+      },
+      "store": {
+        "title": "Goes to: {{name}} — {{branch}}",
+        "hint": "This branch has no warehouse, so the goods go on the restaurant's shelves. Choose the shelf below."
       }
     },
     "reasonLine": "Note: {{reason}}",
@@ -516,7 +532,12 @@
       "another": "Record another",
       "done": "Done",
       "shelf": "Shelf {{shelf}}",
-      "entry": "Journal entry"
+      "entry": "Journal entry",
+      "voucher": "Automatic voucher"
+    },
+    "docs": {
+      "voucher": "Voucher",
+      "entry": "Entry"
     }
   },
   "items": {
@@ -572,7 +593,8 @@
       "batches": "Batches and expiry",
       "createdAt": "Created",
       "updatedAt": "Last updated",
-      "allowNegative": "Allow negative stock"
+      "allowNegative": "Allow negative stock",
+      "barcode": "Barcode (optional)"
     },
     "scope": {
       "restaurant": {
@@ -616,7 +638,17 @@
         "baseUnitRequired": "Choose the base unit."
       },
       "negativeOn": "This item may go below zero — only if the inventory settings allow it too.",
-      "negativeOff": "Can't take out more than you have."
+      "negativeOff": "Can't take out more than you have.",
+      "barcodeHint": "Scan or type the base unit's barcode. Other units' barcodes go in the item's “Purchase barcodes” tab.",
+      "barcodeDetected": "Detected type: {{type}}. It's saved on the base unit.",
+      "barcodeShape": "Use 3–60 letters, digits, “-” or “.”.",
+      "barcodeFailed": "The item was saved, but the barcode wasn't added. Add it from the item's “Purchase barcodes” tab.",
+      "barcodeTypes": {
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upc": "UPC",
+        "code128": "Code 128"
+      }
     },
     "archive": {
       "title": "Archive {{name}}?",
@@ -830,6 +862,13 @@
       "expired_one": "{{count}} expired",
       "expired_other": "{{count}} expired",
       "seeAll": "See all"
+    },
+    "receiveKinds": {
+      "opening": "Opening stock",
+      "supplier": "From a supplier",
+      "supplierNamed": "From supplier: {{name}}",
+      "transfer": "Transfer in",
+      "adjustment": "Surplus adjustment"
     }
   },
   "settings": {
@@ -857,6 +896,11 @@
     "errors": {
       "daysWhole": "Enter a whole number of days.",
       "daysMax": "At most 3650 days."
+    },
+    "autoVoucher": {
+      "title": "Create an automatic voucher for direct movements",
+      "on": "An issue, waste, adjustment or opening stock creates a posted voucher by itself.",
+      "off": "Direct movements don't create a voucher."
     }
   },
   "locations": {
@@ -1214,7 +1258,13 @@
       "pendingTitle": "Waiting for approval",
       "pendingStep": "Level {{n}} of {{total}} — {{name}}. It can't be edited while it waits."
     },
-    "reservedShortfall": "Only {{available}} can be issued: {{reserved}} of the {{onHand}} on hand are reserved (asked for {{requested}})."
+    "reservedShortfall": "Only {{available}} can be issued: {{reserved}} of the {{onHand}} on hand are reserved (asked for {{requested}}).",
+    "automatic": {
+      "badge": "Automatic",
+      "noReference": "Automatic — no reference number",
+      "noticeTitle": "Automatic voucher",
+      "noticeDescription": "The system created and posted this voucher by itself from a direct stock movement (issue, waste, adjustment or opening stock), so it has no reference number."
+    }
   },
   "voucherTypes": {
     "title": "Voucher types",
@@ -1280,7 +1330,8 @@
       "open": "Counting",
       "posted": "Approved",
       "cancelled": "Cancelled",
-      "pending_approval": "Waiting for approval"
+      "pending_approval": "Waiting for approval",
+      "reversed": "Reversed"
     },
     "type": {
       "full": {
@@ -1380,7 +1431,9 @@
       "rejectedTitle": "Rejected — counting again",
       "rejectedDescription": "Reason: {{reason}}. Fix the counts and send it again.",
       "pendingTitle": "Waiting for approval",
-      "pendingStep": "Level {{n}} of {{total}} — {{name}}. The counts can't be changed while it waits."
+      "pendingStep": "Level {{n}} of {{total}} — {{name}}. The counts can't be changed while it waits.",
+      "reversedTitle": "Reversed {{date}}",
+      "reversedReason": "Reason: {{reason}}"
     },
     "stats": {
       "counted": "Counted",
@@ -1425,6 +1478,14 @@
         "description": "Every line must be counted. The warehouse stays frozen until the last signature posts the count, or it's cancelled.",
         "confirm": "Send",
         "success": "Count {{number}} sent for approval."
+      },
+      "reverse": {
+        "button": "Reverse count",
+        "title": "Reverse count {{number}}?",
+        "description": "Every adjustment of this count and its journal entry is reversed; balances go back to before the count. Not possible if the stock was used since.",
+        "confirm": "Reverse count",
+        "success": "Count {{number}} reversed.",
+        "insufficient": "Can't reverse: some of the counted stock was used after the count."
       }
     },
     "add": {

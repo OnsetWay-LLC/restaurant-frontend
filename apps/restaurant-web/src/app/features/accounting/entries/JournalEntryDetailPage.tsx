@@ -19,6 +19,7 @@ import {
   Trash2,
   Undo2,
   Users,
+  Wallet,
   Layers,
   Lock,
   Workflow,
@@ -60,6 +61,7 @@ import {
 
 import {
   entryActions,
+  isCashVarianceEntry,
 } from "../accounting-logic";
 
 import {
@@ -486,6 +488,14 @@ export function JournalEntryDetailPage() {
                     }
                   />
                 )}
+              {isCashVarianceEntry(entry.sourceModule, entry.lines.length) && (
+                <InfoBanner
+                  tone="info"
+                  icon={<Wallet />}
+                  title={t("entries.detail.cashVariance.title")}
+                  description={t("entries.detail.cashVariance.description")}
+                />
+              )}
               {entry.groupEntries.length > 0 && (
                 <InfoBanner
                   tone="info"

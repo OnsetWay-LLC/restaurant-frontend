@@ -343,11 +343,22 @@
     "terms": "Enter 0 to 365 days.",
     "validUntil": "A quotation needs a validity date.",
     "validUntilBefore": "The validity date must be on or after the document date.",
-    "amountTooBig": "The amount can be at most 999,999,999,999.9999."
+    "amountTooBig": "The amount can be at most 999,999,999,999.9999.",
+    "freeQty": "Enter a free quantity of 0 or more.",
+    "freeQtyNeedsItem": "Choose a menu item to give a free quantity."
   },
   "errors": {
     "creditDetails": "Limit {{limit}} · exposure {{exposure}} · requested {{requested}} · available {{available}}",
-    "openTaxIdentities": "Open the branch tax identities"
+    "openTaxIdentities": "Open the branch tax identities",
+    "insufficientStock": "Not enough stock for {{item}}",
+    "insufficientStockLine": "Not enough stock for {{item}} (line {{line}})",
+    "insufficientStockUnknown": "Not enough stock for one of the lines",
+    "insufficientStockHint": "Nothing was posted. Add stock to the branch's sales warehouse, then try again.",
+    "noSalesWarehouse": "This branch has no sales warehouse set",
+    "openPosSettings": "Choose it in POS settings",
+    "noSalesWarehouseAsk": "Ask a manager to choose the branch's sales warehouse in POS settings.",
+    "freeQtyNeedsItem": "Free quantity is only allowed on a line with a menu item.",
+    "freeQtyInvalid": "Free quantity can't be negative."
   },
   "tabs": {
     "allocations": "Allocations",
@@ -443,7 +454,10 @@
     "none": "No lines",
     "priceHint": "Leave empty to use the agreed or item price.",
     "remove": "Remove line {{number}}",
-    "title": "Lines"
+    "title": "Lines",
+    "freeQty": "Free quantity",
+    "freeQtyHint": "On top of the quantity. Not charged or taxed.",
+    "freeShort": "+{{qty}} free"
   },
   "invoices": {
     "add": "New invoice",
@@ -486,7 +500,8 @@
     "writeOffHint": "Writes off what is left as bad debt. Write at least 20 characters.",
     "writeOffTitle": "Write off {{number}}?",
     "writtenOff": "Invoice written off",
-    "writtenOffNotice": "Invoice written off"
+    "writtenOffNotice": "Invoice written off",
+    "voidStockNote": "Stock issued for this invoice goes back to the warehouse."
   },
   "collection": {
     "add": "Log follow-up",
@@ -631,7 +646,19 @@
     "posted": "Credit note posted",
     "refund": "Refund",
     "search": "Search by number",
-    "title": "Credit notes"
+    "title": "Credit notes",
+    "goodsReturned": "Goods returned?",
+    "goodsReturnedHint": "Tick if the customer gave the goods back.",
+    "goodsCondition": "Condition of the goods",
+    "condition": {
+      "good": "Good",
+      "damaged": "Damaged"
+    },
+    "conditionGoodHint": "On posting, the goods go back into stock at their original cost.",
+    "conditionDamagedHint": "Damaged goods don't go back into stock.",
+    "goodsNotReturned": "No",
+    "goodsReturnedGood": "Yes, in good condition",
+    "goodsReturnedDamaged": "Yes, damaged"
   },
   "documents": {
     "actions": {
@@ -847,7 +874,13 @@
     "tax_channel": "Default tax channel",
     "tax_channelHint": "Used when a document does not choose one.",
     "title": "Credit sales settings",
-    "updatedAt": "Last changed {{date}}"
+    "updatedAt": "Last changed {{date}}",
+    "free_goods_cost_account": "Cost of free goods goes to",
+    "free_goods_cost_accountHint": "Applies to new invoices only.",
+    "freeGoodsAccount": {
+      "cogs": "Cost of sales",
+      "promotion_expense": "Promotion expense"
+    }
   },
   "seller": {
     "missingTitle": "This branch has no tax identity for the document date.",

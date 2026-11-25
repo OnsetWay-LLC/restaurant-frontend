@@ -35,11 +35,19 @@ export interface Reservation {
   party_size: number;
   starts_at: string;
   ends_at: string;
+  // the server sends guest_name / guest_phone (name / phone kept for older replies)
+  guest_name?: string | null;
+  guest_phone?: string | null;
   name?: string | null;
   phone?: string | null;
   notes?: string | null;
   customer_name?: string | null;
+  table_code?: string | null;
 }
+
+export const reservationName = (row: Reservation) => (row.customer_name || row.guest_name || row.name || "").trim();
+
+export const reservationPhone = (row: Reservation) => (row.guest_phone || row.phone || "").trim();
 
 export interface ReservationSettings {
   enabled: boolean;
@@ -238,3 +246,29 @@ export const useDirectOrderAction = () =>
 export const useDirectSettings = (branchId: string) => useQuery({ queryKey: ["direct", "settings", branchId], queryFn: () => menuGet<DirectSettings>("/direct/settings", { branch_id: branchId }), enabled: Boolean(branchId) });
 
 export const useSaveDirectSettings = () => useDirectMutation(({ branchId, body }: { branchId: string; body: Partial<DirectSettings> }) => menuSend<DirectSettings>("put", `/direct/settings?branch_id=${branchId}`, body));
+
+/*
+ * The last start time the booking link offers:
+ * a booking must end by closing, on the slot grid
+ * from the first time ("10:00", "23:00", 30, 90 →
+ * "21:30"). Nothing fits → null.
+ */
+export function lastBookingStart(open: string, close: string, slotMinutes: number, durationMinutes: number): string | null {
+  const minutes = (value: string) => {
+    const match = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
+
+    return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+  };
+  const from = minutes(open);
+  const until = minutes(close);
+
+  if (from === null || until === null || !(slotMinutes > 0) || !(durationMinutes > 0)) return null;
+
+  const latest = until - durationMinutes;
+
+  if (latest < from) return null;
+
+  const start = from + Math.floor((latest - from) / slotMinutes) * slotMinutes;
+
+  return `${String(Math.floor(start / 60)).padStart(2, "0")}:${String(start % 60).padStart(2, "0")}`;
+}

@@ -67,7 +67,11 @@
       "description": {
         "inv_voucher": "Si votre niveau est le dernier, le bon est comptabilisé et le stock bouge tout de suite.",
         "trf_transfer": "Si votre niveau est le dernier, le transfert est approuvé et peut être expédié.",
-        "inv_stock_count": "Si votre niveau est le dernier, l’inventaire est comptabilisé et ses écarts deviennent des ajustements."
+        "inv_stock_count": "Si votre niveau est le dernier, l’inventaire est comptabilisé et ses écarts deviennent des ajustements.",
+        "pur_request": "Si votre niveau est le dernier, la demande est approuvée et peut devenir une commande ou une demande de prix.",
+        "pur_order": "Si votre niveau est le dernier, la commande est approuvée et peut être envoyée au fournisseur.",
+        "pur_invoice": "Si votre niveau est le dernier, la facture est approuvée et peut être comptabilisée.",
+        "other": "Si votre niveau est le dernier, le document est approuvé."
       }
     },
     "reject": {
@@ -78,7 +82,11 @@
       "description": {
         "inv_voucher": "Le bon redevient brouillon avec votre motif. À son prochain envoi, les signatures recommencent.",
         "trf_transfer": "Le transfert est refusé et le demandeur voit votre motif.",
-        "inv_stock_count": "L’inventaire est rouvert au comptage avec votre motif. À son prochain envoi, les signatures recommencent."
+        "inv_stock_count": "L’inventaire est rouvert au comptage avec votre motif. À son prochain envoi, les signatures recommencent.",
+        "pur_request": "La demande revient au demandeur avec votre motif.",
+        "pur_order": "La commande revient en brouillon avec votre motif.",
+        "pur_invoice": "La facture revient avec votre motif et n’est pas comptabilisée.",
+        "other": "Le document revient avec votre motif."
       }
     },
     "namedPeople_one": "{{count}} personne nommée",

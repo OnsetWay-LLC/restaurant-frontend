@@ -45,6 +45,13 @@ export interface ReturnLine {
   tax_amount: string;
   reason: string | null;
   batch_no: string | null;
+  /*
+   * 2026-11: the cost that left the stock and
+   * the input tax reversed (null on returns
+   * posted before).
+   */
+  cost_amount?: string | null;
+  posted_tax?: string | null;
 }
 
 export interface ReturnListItem {
@@ -71,11 +78,100 @@ export interface SupplierReturn extends ReturnListItem {
   cancel_reason: string | null;
   lines: ReturnLine[];
   events?: DocEvent[];
+
+  /*
+   * 2026-11 — posted at cost: the stock-out
+   * (issue voucher), the entries (one per
+   * line), the auto debit note, and what can
+   * still come back in cash. cost_amount /
+   * tax_amount are null on returns posted
+   * before: show total.
+   */
+  stock_movement_group_id?: string | null;
+  journal_entry_id?: string | null;
+  journal_entries?: { id: string; entry_number: string; status?: string | null }[];
+  debit_note_id?: string | null;
+  cost_amount?: string | null;
+  tax_amount?: string | null;
+  refunded_amount?: string | null;
+  refundable_amount?: string | null;
+}
+
+/*
+ * What the return is worth: at cost + the tax
+ * reversed, or — returns posted before
+ * 2026-11 (no cost_amount) — its total.
+ */
+export function returnValue(row: Pick<SupplierReturn, "total" | "cost_amount" | "tax_amount">): { legacy: boolean; cost: number | null; tax: number | null; total: number } {
+  if (row.cost_amount === null || row.cost_amount === undefined) {
+    return { legacy: true, cost: null, tax: null, total: Number(row.total) };
+  }
+
+  const cost = Number(row.cost_amount);
+  const tax = Number(row.tax_amount ?? 0);
+
+  return { legacy: false, cost, tax, total: Math.round((cost + tax) * 10_000) / 10_000 };
+}
+
+/*
+ * What can still be refunded in cash (0 when
+ * the server didn't say).
+ */
+export function refundableOf(row: Pick<SupplierReturn, "refundable_amount">): number {
+  const value = Number(row.refundable_amount ?? 0);
+
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+/*
+ * «Cash refund»: a posted return with
+ * something left to refund, and
+ * acc.cash-voucher.create.
+ */
+export function canRefund(row: Pick<SupplierReturn, "status" | "refundable_amount">, canCreateVoucher: boolean): boolean {
+  return row.status === "posted" && canCreateVoucher && refundableOf(row) > 0;
+}
+
+export interface RefundValues {
+  book_branch_id: string;
+  cash_account_id: string;
+  voucher_date: string;
+  amount: string;
+  payment_method: string;
+  notes: string;
+}
+
+const REFUND_MONEY = /^\d{1,14}(\.\d{1,4})?$/;
+
+/*
+ * A receipt voucher from the supplier, linked
+ * to the return (POST /accounting/cash-vouchers,
+ * source_return_id). Amount > 0 and not more
+ * than what's left. null = can't be sent.
+ */
+export function refundBody(values: RefundValues, row: Pick<SupplierReturn, "id" | "supplier_id" | "refundable_amount">): Record<string, unknown> | null {
+  const amount = values.amount.trim().replace(",", ".");
+
+  if (!values.book_branch_id || !values.cash_account_id || !values.payment_method || !isCalendarDay(values.voucher_date)) return null;
+  if (!REFUND_MONEY.test(amount) || Number(amount) <= 0 || Number(amount) > refundableOf(row)) return null;
+
+  return {
+    kind: "receipt",
+    book_branch_id: values.book_branch_id,
+    voucher_date: values.voucher_date,
+    cash_account_id: values.cash_account_id,
+    party_type: "supplier",
+    party_id: row.supplier_id,
+    amount,
+    payment_method: values.payment_method,
+    ...(values.notes.trim() ? { description: values.notes.trim() } : {}),
+    source_return_id: row.id,
+  };
 }
 
 export type ReturnAction = "edit" | "submit" | "approve" | "reject" | "post" | "cancel" | "reverse";
 
-export function returnActions(row: Pick<ReturnListItem, "status" | "return_type">, can: Record<"create" | "post" | "approve", boolean>): ReturnAction[] {
+export function returnActions(row: Pick<ReturnListItem, "status" | "return_type"> & { refunded_amount?: string | number | null }, can: Record<"create" | "post" | "approve", boolean>): ReturnAction[] {
   const out: ReturnAction[] = [];
   const linked = row.return_type === "linked";
 
@@ -85,9 +181,16 @@ export function returnActions(row: Pick<ReturnListItem, "status" | "return_type"
   if (((row.status === "draft" && linked) || (row.status === "approved" && !linked)) && can.post) out.push("post");
   if (row.status === "draft" && can.create) out.push("cancel");
   // P2: only a posted return can be reversed (pur.return.post).
-  if (row.status === "posted" && can.post) out.push("reverse");
+  // Contract 2026-11 §D.4: a cash refund blocks it (void the receipt voucher first).
+  if (row.status === "posted" && can.post && !hasRefund(row)) out.push("reverse");
 
   return out;
+}
+
+export function hasRefund(row: { refunded_amount?: string | number | null }): boolean {
+  const value = Number(row.refunded_amount ?? 0);
+
+  return Number.isFinite(value) && value > 0;
 }
 
 export interface LinkedLineValues {
@@ -175,6 +278,21 @@ export function useReturn(id: string) {
 
 export function useSaveReturn() {
   return usePurMutation(({ path, method, body }: { path: string; method: "post" | "patch"; body: Record<string, unknown> }) => apiSend<SupplierReturn>(method, `${RETURNS}${path}`, body));
+}
+
+/*
+ * The voucher made for a refund (only what
+ * the screen reads).
+ */
+export interface RefundVoucher {
+  id: string;
+  voucher_number: string;
+  source_return_id?: string | null;
+  debit_note_id?: string | null;
+}
+
+export function useReturnRefund() {
+  return usePurMutation((body: Record<string, unknown>) => apiSend<RefundVoucher>("post", "/accounting/cash-vouchers", body));
 }
 
 export function useReturnAction() {

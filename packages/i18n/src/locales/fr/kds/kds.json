@@ -12,7 +12,8 @@
   "view": "Vue",
   "views": {
     "live": "En direct",
-    "archive": "Archives"
+    "archive": "Archives",
+    "recipes": "Recettes"
   },
   "filter": "Afficher",
   "filters": {
@@ -382,6 +383,49 @@
       "storedHere": "Enregistré sur cet appareil uniquement.",
       "testTitle": "Page de test",
       "testPaper": "Papier : {{paper}}"
+    }
+  },
+  "recipe": {
+    "open": "Recette de {{name}}",
+    "forDishes_one": "Quantités pour {{count}} plat",
+    "forDishes_other": "Quantités pour {{count}} plats",
+    "forBatches_one": "Quantités pour {{count}} fournée",
+    "forBatches_other": "Quantités pour {{count}} fournées",
+    "photo": "Photo du plat",
+    "prep_one": "Préparation {{count}} min",
+    "prep_other": "Préparation {{count}} min",
+    "cook_one": "Cuisson {{count}} min",
+    "cook_other": "Cuisson {{count}} min",
+    "version": "Version {{no}}",
+    "portion": "Portion :",
+    "portionRange": "de {{min}} à {{max}}",
+    "vessel": "Servir dans :",
+    "howManyDishes": "Combien de plats ?",
+    "howManyBatches": "Combien de fournées ?",
+    "less": "Moins",
+    "more": "Plus",
+    "ingredients": "Ingrédients",
+    "optional": "facultatif",
+    "steps": "Préparation",
+    "noSteps": "Pas encore d’étapes de préparation",
+    "noStepsHint": "Le chef les ajoute sur la page de la recette, dans « Fiche de dressage ». En attendant, suivez les consignes de dressage ci-dessous.",
+    "plating": "Dressage",
+    "search": "Rechercher une recette",
+    "kind": "Type de recette",
+    "kinds": {
+      "all": "Toutes",
+      "menu": "Plats",
+      "prep": "Préparations"
+    },
+    "bookEmpty": "Aucune recette approuvée pour cette succursale",
+    "bookEmptyHint": "Une recette apparaît ici une fois approuvée dans « Approbations de recettes ».",
+    "problem": {
+      "denied": "Vous ne pouvez pas voir les recettes",
+      "deniedHint": "Demandez au propriétaire de donner au rôle cuisine le droit de voir les recettes.",
+      "notApproved": "Aucune recette approuvée pour ce plat",
+      "notApprovedHint": "Une fois sa recette approuvée, elle apparaît ici avec ses ingrédients et étapes.",
+      "failed": "Impossible de charger la recette",
+      "failedHint": "Vérifiez la connexion et réessayez."
     }
   }
 }

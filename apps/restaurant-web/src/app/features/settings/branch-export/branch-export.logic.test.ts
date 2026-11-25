@@ -17,6 +17,7 @@ import {
   toggleFormat,
   toPage,
   type BranchExportJob,
+  plainText,
 } from "./branch-export-logic";
 
 const job = (over: Partial<BranchExportJob> = {}): BranchExportJob => ({
@@ -94,5 +95,17 @@ describe("branch export (X1)", () => {
     expect(statusTone("running")).toBe("info");
     expect(statusTone("failed")).toBe("error");
     expect(statusTone("expired")).toBe("inactive");
+  });
+});
+
+describe("details survive any server shape", () => {
+  it("turns objects into text instead of crashing the page", () => {
+    expect(plainText("1736_init")).toBe("1736_init");
+    expect(plainText(42)).toBe("42");
+    expect(plainText({ name: "20261110_branch", run_on: "2026-11-10" })).toBe("20261110_branch");
+    expect(plainText({ code: "SECRET_COLUMNS", message: "3 columns hidden" })).toBe("3 columns hidden");
+    expect(plainText([{ title: "a" }, "b"])).toBe("a, b");
+    expect(plainText({})).toBeNull();
+    expect(plainText(null)).toBeNull();
   });
 });

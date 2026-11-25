@@ -1,0 +1,275 @@
+{
+  "labels": {
+    "open": "Guide",
+    "close": "Close",
+    "flows": "What you can do here",
+    "tips": "Tips",
+    "result": "Result:",
+    "example": "Example:",
+    "story": "User story"
+  },
+  "pages": {
+    "live": {
+      "title": "Live kitchen board guide",
+      "intro": "Orders sent to the kitchen from the POS, table QR, kiosk or delivery appear here as tickets, routed to their station. Each item has its own buttons, so you mark the work dish by dish.",
+      "story": "As a Line cook, I want to see every order the moment it reaches my station and mark each dish as I cook it, so that nothing is forgotten; as an Expediter, I want to see what is ready so that I send it out on time.",
+      "flows": {
+        "setup": {
+          "title": "Set up the screen",
+          "steps": {
+            "1": "Pick the “Branch” (shown only if you work in more than one) and the “Station”, or keep “All stations”. This device remembers them.",
+            "2": "Choose what to “Show”: “All open”, “Cooking” (items waiting or being cooked) or “Ready” (dishes waiting to be served).",
+            "3": "Tap “Turn on sound” so a chime plays for each new ticket and twice when a station goes into rush.",
+            "4": "Tap “Full screen” to hide everything else on a kitchen display."
+          },
+          "example": "On the grill screen: station “Grill”, show “All open”, sound on, full screen.",
+          "result": "New tickets arrive by themselves; “Live” means the connection is up, “Updating every few seconds” means it is catching up."
+        },
+        "cook": {
+          "title": "Cook an item: start, ready, done",
+          "steps": {
+            "1": "Read the ticket: order number, table or order type, the quantity and name of each item, its options (+) and the note.",
+            "2": "Tap “Start” on the item when you begin it; it shows “Cooking”.",
+            "3": "Tap “Ready” when the dish is plated; it shows “Ready”.",
+            "4": "Tap “Done” when the dish leaves the pass; it shows “Served”.",
+            "5": "Tapped “Done” by mistake? Tap “Bring back” on the item while the button is still shown."
+          },
+          "example": "Order #27, table T4: 2 × Mixed grill. “Start” at 12:05, “Ready” at 12:14, “Done” when the waiter collects it.",
+          "result": "When all items are served or cancelled, the ticket leaves the board and the lines go to the «Archive»."
+        },
+        "void": {
+          "title": "Cancel an item being cooked",
+          "steps": {
+            "1": "On an item that is “Cooking”, tap “Ask to cancel”.",
+            "2": "Write the “Reason” (at least 3 characters) and tap “Ask to cancel”.",
+            "3": "The item shows “Cancel requested”; a supervisor taps “Confirm cancel” or “Keep it”."
+          },
+          "example": "The customer changed their mind after the steak went on the grill: reason “customer cancelled at the table”.",
+          "result": "Once confirmed the item shows “Cancelled”; if the bill must change, the screen says the cashier has to update it."
+        },
+        "report": {
+          "title": "Report a sold-out item or waste",
+          "steps": {
+            "1": "Tap the “…” button next to the item.",
+            "2": "For an item you can't make any more, choose “Sold out”, pick the “Reason” and tap “Report sold out”.",
+            "3": "For food thrown away, choose “Waste”, pick the “Reason”, enter the “Quantity” (leave empty for the whole item), add a “Note” if needed and tap “Record waste”."
+          },
+          "example": "Fish runs out: “Sold out”, reason “Out of stock”. A burnt pizza: “Waste”, reason “Burnt”, quantity 1.",
+          "result": "A sold-out item stops being sold until it is back; waste is recorded for quality control to review."
+        },
+        "ticket": {
+          "title": "Manage a whole ticket",
+          "steps": {
+            "1": "“Priority”: choose “Normal”, “High” or “Rush” and tap “Save”; rush tickets go to the top of every screen.",
+            "2": "“Move to another station” (arrows icon): pick the “Station” and confirm.",
+            "3": "“Print again” (printer icon): keep “The station's printer” or pick another “Printer”.",
+            "4": "“Courses”: tap “Fire now” on a course “On hold” to send it, or “Hold” to pause one that was sent.",
+            "5": "“Ticket history” (clock icon): see who did what on the ticket and when."
+          },
+          "example": "A VIP table: set order #31 to “Rush”, then move its salad to the “Cold” station.",
+          "result": "The change shows on every kitchen screen right away."
+        },
+        "recipe": {
+          "title": "Open an item's recipe",
+          "steps": {
+            "1": "Tap the item's name or the book icon next to it.",
+            "2": "Read the photo, prep and cook times, portion, “Serve in:”, the “Ingredients”, “How to prepare” and “How to plate”."
+          },
+          "example": "Order of 3 × Chicken shawarma: the ingredients are shown already multiplied for 3 dishes.",
+          "result": "Quantities follow the ordered quantity; to try another number use the «Recipes» view."
+        }
+      },
+      "tips": {
+        "1": "The ticket clock runs from when it was sent; it turns amber (“Running late”) then red (“Late”) at the station's limits set in «Settings».",
+        "2": "A red “Allergy” band on a ticket comes before everything: read it before you start.",
+        "3": "“Changes to confirm” appears when the cashier changes an item you already have: check the ticket, then tap “Got it”. If nobody confirms, a manager is told.",
+        "4": "“Bring back” is allowed only for a short time after “Done”; after that only the Head Chef can do it.",
+        "5": "Buttons you don't see need a permission: priority and moving, reprinting, firing courses and confirming cancellations are for the Kitchen Manager or Head Chef."
+      }
+    },
+    "recipes": {
+      "title": "Recipe book guide",
+      "intro": "Every approved recipe for this branch, on screen in the kitchen: dishes and prep. Where the branch has its own approved copy, it replaces the head office recipe.",
+      "story": "As a Chef, I want the approved recipe with exact quantities in front of me so that every dish tastes and looks the same; as a Head Chef, I want new staff to follow it without asking me.",
+      "flows": {
+        "find": {
+          "title": "Find a recipe",
+          "steps": {
+            "1": "Type in “Search recipes”.",
+            "2": "Pick “All”, “Dishes” or “Prep” to narrow the list.",
+            "3": "Tap a recipe card to open it."
+          },
+          "example": "Search “hummus” and pick “Prep” to find the hummus base made in the morning."
+        },
+        "read": {
+          "title": "Read and scale a recipe",
+          "steps": {
+            "1": "Check the photo, prep and cook minutes, the “Portion:” and “Serve in:”.",
+            "2": "Under “How many dishes?” (or “How many batches?” for prep) tap “More” or “Less”.",
+            "3": "Weigh the “Ingredients”: the quantities follow the number you chose; “optional” ones can be left out.",
+            "4": "Follow “How to prepare” step by step, then “How to plate”."
+          },
+          "example": "Lentil soup for 6 dishes: tap “More” five times and the ingredients are multiplied by 6.",
+          "result": "Nothing is saved: the number only changes what you read on screen."
+        }
+      },
+      "tips": {
+        "1": "“No approved recipes for this branch”: a recipe shows here once it's approved in «Recipe approvals» in the restaurant app.",
+        "2": "“No preparation steps yet”: the chef adds them on the recipe page in «Plating card»; until then follow the plating instructions.",
+        "3": "“You can't see recipes”: ask the owner to give your kitchen role permission to view recipes.",
+        "4": "From a ticket, the recipe opens already scaled to the ordered quantity."
+      }
+    },
+    "overview": {
+      "title": "Stations guide",
+      "intro": "The load of every station in the branch at a glance, with suggestions for sharing the work. It refreshes by itself every few seconds.",
+      "story": "As a Kitchen Manager, I want to see which station is overloaded so that I move work or start rush mode before orders run late.",
+      "flows": {
+        "read": {
+          "title": "Read a station's load",
+          "steps": {
+            "1": "Each card shows the open tickets and how many are late.",
+            "2": "Read “Load”: green is fine, amber from 70%, red at 100% or more.",
+            "3": "A “Rush” badge means the station is in rush mode."
+          },
+          "example": "“Grill”: 14 tickets, 3 late, load 120% (red); “Cold”: 4 tickets, load 35%."
+        },
+        "rush": {
+          "title": "Start or end rush",
+          "steps": {
+            "1": "Tap “Start rush” on the station's card.",
+            "2": "When the pressure is over, tap “End rush”."
+          },
+          "example": "Friday 8 pm, the grill is flooded: “Start rush” on “Grill”.",
+          "result": "In rush the station's tickets show more compactly; a rush you start yourself stays on until you end it."
+        },
+        "share": {
+          "title": "Share the work",
+          "steps": {
+            "1": "Read “Suggestions to share the work”, such as “Move 2 tickets from Grill to Hot”.",
+            "2": "Go to “Live” and use “Move to another station” on the tickets you choose."
+          },
+          "example": "Move 2 grill tickets to the “Hot” station, which is at 30%.",
+          "result": "Nothing moves by itself: people decide."
+        }
+      },
+      "tips": {
+        "1": "“Start rush” and “End rush” are shown only to those allowed to configure stations (Kitchen Manager, Head Chef).",
+        "2": "A station also enters rush by itself at the “Rush from” number set in «Settings».",
+        "3": "Tap “Refresh” to update now."
+      }
+    },
+    "printing": {
+      "title": "Kitchen printing guide",
+      "intro": "The branch's kitchen print jobs and printers. A failed job is retried 3 times, then sent to the station's back-up printer.",
+      "story": "As a Kitchen Manager, I want every ticket printed at the right station and failures sent to a back-up so that no order is lost when a printer jams.",
+      "flows": {
+        "jobs": {
+          "title": "Follow the print jobs",
+          "steps": {
+            "1": "Under “Print jobs”, pick “All”, “Waiting”, “Printed”, “Failed” or “Sent to back-up”.",
+            "2": "Each job shows the order, the printer and the number of tries.",
+            "3": "Tap “Print again” on a job to print it once more.",
+            "4": "Tap “Print waiting jobs now” to push the waiting queue to the printers."
+          },
+          "example": "Filter “Failed”: order #42 failed 3 tries on the grill printer; tap “Print again” after fixing the paper.",
+          "result": "Reprinted jobs show the “Reprint” badge."
+        },
+        "add": {
+          "title": "Add a kitchen printer",
+          "steps": {
+            "1": "Under “Kitchen printers”, tap “Add printer”.",
+            "2": "Enter the “Name” (at least 2 characters) and the network “Address” if it has one.",
+            "3": "Keep “In use” on and tap “Save”.",
+            "4": "Tap “Test” on the printer to send a test page."
+          },
+          "example": "Name “Grill printer”, address 192.168.1.50, in use.",
+          "result": "Assign it to stations in «Settings» → “Stations”."
+        },
+        "edit": {
+          "title": "Edit or switch off a printer",
+          "steps": {
+            "1": "Tap the pencil next to the printer.",
+            "2": "Change the name or address, or turn “In use” off, then tap “Save”."
+          },
+          "example": "Turn off “Bar printer” while it is being repaired; it shows “Off”."
+        }
+      },
+      "tips": {
+        "1": "Without a printer, tickets show on the screen only.",
+        "2": "“Test printer (prints to the log only)” is a test printer that prints nothing on paper.",
+        "3": "“You don't have access to kitchen printing” means your role lacks the printing permission.",
+        "4": "Adding, editing, testing and “Print waiting jobs now” need the printer management permission."
+      }
+    },
+    "settings": {
+      "title": "Kitchen settings guide",
+      "intro": "Timing rules for the branch's kitchen (target time, timer colours, rush, bring back, courses), each station's own values and printers, and this device's printer and paper.",
+      "story": "As a Head Chef, I want to set how long each station should take and when the timer warns so that the team knows at a glance which orders are running late.",
+      "flows": {
+        "branch": {
+          "title": "Set the branch defaults",
+          "steps": {
+            "1": "Under “Branch defaults”, enter the “Target time (minutes)”.",
+            "2": "Set “Amber at (% of target)” and “Red at (% of target)”; red must be higher than amber.",
+            "3": "Set “Rush from (open tickets)” and “End rush below (% of the rush level)”.",
+            "4": "Set “Bring back allowed for (seconds)” and “Next course after (seconds)”.",
+            "5": "Turn “Hold later courses” on or off, then tap “Save”."
+          },
+          "example": "Target 12 minutes, amber at 70%, red at 100%, rush from 15 tickets, bring back for 90 seconds.",
+          "result": "The timers on every ticket follow the new values."
+        },
+        "station": {
+          "title": "Give a station its own values and printers",
+          "steps": {
+            "1": "Under “Stations”, tap the pencil on a station.",
+            "2": "Fill only what differs: “Target time (minutes)”, amber, red, “Rush from”. Leave a field empty to use the branch default.",
+            "3": "Pick the “Printer” and a different “Back-up printer”.",
+            "4": "Tap “Save”."
+          },
+          "example": "“Grill”: target 15 minutes, printer “Grill printer”, back-up “Pass printer”.",
+          "result": "Values taken from the branch show the “Default” badge."
+        },
+        "device": {
+          "title": "Set this screen's printer and paper",
+          "steps": {
+            "1": "Under “Printer and paper”, choose how this device reaches the printer: “System printer”, “Network printer”, “Bluetooth” or “USB”.",
+            "2": "For a network printer, enter the “Printer IP address” and “Port”.",
+            "3": "Pick the “Paper” (80 mm, 58 mm, A4 or A5) and the “Copies of each print”.",
+            "4": "Tap “Print test page”."
+          },
+          "example": "Network printer 192.168.1.60, port 9100, 80 mm paper, 1 copy.",
+          "result": "Saved on this device only."
+        }
+      },
+      "tips": {
+        "1": "“You can view these settings but not change them” means your role can't configure stations.",
+        "2": "The back-up printer is used after 3 failed tries on the main printer.",
+        "3": "Station printers print tickets through the server's queue; “Printer and paper” is only for what this screen prints by itself.",
+        "4": "With “Hold later courses” on, only the first course is sent at once; the rest wait to be fired."
+      }
+    },
+    "archive": {
+      "title": "Kitchen archive guide",
+      "intro": "What the kitchen finished: every time an item turned ready, was served or was cancelled, plus old lines archived automatically.",
+      "story": "As a Kitchen Manager, I want to look back at what each station made and cancelled so that I can answer a complaint or check a shift.",
+      "flows": {
+        "search": {
+          "title": "Look up the archive",
+          "steps": {
+            "1": "Set “From” and “To” (both today by default) and tap “Refresh”.",
+            "2": "Pick a “Station” at the top to see only its lines, or “All stations”.",
+            "3": "Read the table: “Time”, “Order”, “Item”, “What happened” and “Station”."
+          },
+          "example": "From yesterday to today, station “Grill”: order #18, 1 × Kebab, “Cancelled” at 21:40.",
+          "result": "The newest lines are shown first."
+        }
+      },
+      "tips": {
+        "1": "The start date must be on or before the end date.",
+        "2": "Lines appear here once they're ready, served or cancelled; open work stays on “Live”.",
+        "3": "“Archived automatically” marks old lines closed by the nightly job."
+      }
+    }
+  }
+}

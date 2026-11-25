@@ -13,6 +13,7 @@ import {
   TriangleAlert,
   Undo2,
   X,
+  Zap,
 } from "lucide-react";
 
 import {
@@ -69,6 +70,7 @@ import {
 } from "./components/VoucherActionDialog";
 
 import {
+  VoucherAutomaticBadge,
   VoucherDirectionBadge,
   VoucherStatusBadge,
 } from "./components/voucher-badges";
@@ -271,6 +273,9 @@ export function VoucherDetailPage() {
               <VoucherStatusBadge
                 status={voucher.status}
               />
+              {voucher.isAutomatic && (
+                <VoucherAutomaticBadge />
+              )}
             </>
           ) : undefined,
           actions:
@@ -427,7 +432,9 @@ export function VoucherDetailPage() {
                             ]
                               .filter(Boolean)
                               .join(" · ") ||
-                            "—"
+                            (voucher.isAutomatic
+                              ? t("vouchers.automatic.noReference")
+                              : "—")
                           }
                         />
                         <StatTile
@@ -606,6 +613,22 @@ function StatusNotice({
           voucher.reverseReason ??
           undefined
         }
+      />
+    );
+  }
+
+  /*
+   * Made by the system for a direct stock
+   * movement: say so (no reference number is
+   * expected).
+   */
+  if (voucher.isAutomatic) {
+    return (
+      <InfoBanner
+        tone="info"
+        icon={<Zap />}
+        title={t("vouchers.automatic.noticeTitle")}
+        description={t("vouchers.automatic.noticeDescription")}
       />
     );
   }

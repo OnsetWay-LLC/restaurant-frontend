@@ -4,6 +4,10 @@ import {
 } from "lucide-react";
 
 import {
+  MovementNoteAndDocs,
+} from "../../stock/components/MovementDocLinks";
+
+import {
   Link,
 } from "react-router-dom";
 
@@ -220,13 +224,10 @@ export function ItemMovementsTab({
                       movement.locationId
                     }
                   />
-                  {movement.reason && (
-                    <p className="truncate type-caption italic text-fg-muted">
-                      {t("movements.reasonLine", {
-                        reason: movement.reason,
-                      })}
-                    </p>
-                  )}
+                  <MovementNoteAndDocs
+                    movement={movement}
+                    noteClassName="block truncate"
+                  />
                 </div>
 
                 <div className="shrink-0 text-end">

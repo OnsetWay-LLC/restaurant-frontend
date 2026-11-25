@@ -34,6 +34,11 @@ export const COUNT_STATUSES = [
   "pending_approval",
   "posted",
   "cancelled",
+  /*
+   * 2026-11: a posted count undone (every
+   * adjustment and its entry reversed).
+   */
+  "reversed",
 ] as const;
 
 export type CountStatus = (typeof COUNT_STATUSES)[number];
@@ -125,6 +130,14 @@ export interface CountDto {
   cancel_reason: string | null;
 
   /*
+   * 2026-11: set once a posted count is
+   * reversed.
+   */
+  reversed_at?: string | null;
+  reversed_by?: string | null;
+  reverse_reason?: string | null;
+
+  /*
    * APR §4 (details only).
    */
   submitted_at?: string | null;
@@ -157,6 +170,8 @@ export interface Count {
   postedAt: string | null;
   cancelledAt: string | null;
   cancelReason: string | null;
+  reversedAt: string | null;
+  reverseReason: string | null;
   submittedAt: string | null;
   rejectionReason: string | null;
   approval: DocumentApproval | null;

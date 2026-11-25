@@ -17,7 +17,9 @@
     "drawer": "Service et tiroir",
     "reports": "Rapports",
     "device": "Appareil",
-    "lock": "Verrouiller l'écran"
+    "lock": "Verrouiller l'écran",
+    "online": "Commandes en ligne",
+    "bookings": "Réservations"
   },
   "top": {
     "search": "Rechercher dans le menu",
@@ -54,7 +56,10 @@
     "modeAccount": "Votre compte",
     "registered": "Clé de l'appareil enregistrée",
     "yes": "Oui",
-    "no": "Non"
+    "no": "Non",
+    "branchPrinters": "Imprimantes de l'agence",
+    "branchPrintersHint": "Ajoutez une imprimante de tickets, de cuisine ou d'étiquettes avec les mêmes étapes que dans l'administration.",
+    "addPrinter": "Ajouter une imprimante"
   },
   "lock": {
     "title": "Saisissez votre code PIN",
@@ -438,7 +443,8 @@
     "thanks": "Merci de votre visite",
     "copy": "COPIE {{stamp}}",
     "taxNumber": "N° fiscal",
-    "commercialRegister": "RCS"
+    "commercialRegister": "RCS",
+    "trackOrder": "Suivez votre commande 📱"
   },
   "refund": {
     "title": "Remboursement",
@@ -502,6 +508,7 @@
     "empty": "Aucune commande ici",
     "filter": {
       "open": "Ouvertes",
+      "kiosk": "Borne · en attente",
       "parked": "En attente",
       "paid": "Payées",
       "all": "Toutes"
@@ -1152,5 +1159,93 @@
     "shortPlain": "Stock insuffisant pour l'un des articles. Rien n'a été envoyé en cuisine.",
     "shortPay": "Stock insuffisant pour {{item}}. Les articles non envoyés ne l'ont pas été et aucun paiement n'a été pris. La commande reste ouverte.",
     "shortPayPlain": "Stock insuffisant pour l'un des articles. Les articles non envoyés ne l'ont pas été et aucun paiement n'a été pris. La commande reste ouverte."
+  },
+  "kiosk": {
+    "badge": "Borne",
+    "payAtCounter": "Borne · payer à la caisse",
+    "collectHint": "Encaissez puis envoyez en cuisine"
+  },
+  "online": {
+    "title": "Commandes en ligne",
+    "hint": "Du site et de l'appli du restaurant. Acceptez une commande pour qu'elle soit la vôtre et parte en cuisine.",
+    "filter": {
+      "active": "En cours",
+      "new": "Nouvelles",
+      "kitchen": "En cuisine",
+      "ready": "Prêtes",
+      "done": "Terminées",
+      "all": "Toutes"
+    },
+    "denied": "Vous ne pouvez pas voir les commandes en ligne",
+    "deniedHint": "Demandez à un responsable la permission « Voir les commandes en ligne ».",
+    "emptyNew": "Aucune nouvelle commande en ligne pour le moment.",
+    "empty": "Aucune commande ici.",
+    "status": {
+      "awaiting_payment": "En attente de paiement",
+      "received": "Nouvelle — à accepter",
+      "accepted": "Acceptée",
+      "preparing": "En préparation",
+      "ready": "Prête",
+      "completed": "Terminée",
+      "cancelled": "Annulée",
+      "rejected": "Refusée",
+      "payment_failed": "Paiement échoué"
+    },
+    "waited": "il y a {{count}} min",
+    "type": {
+      "delivery": "Livraison",
+      "pickup": "À emporter",
+      "dine_in": "Sur place"
+    },
+    "paid": "Payée",
+    "cashDue": "Espèces à la livraison",
+    "scheduled": "Programmée : {{time}}",
+    "pickupHere": "Le client la retire à l'établissement.",
+    "deliveryFee": "Livraison {{fee}}",
+    "rejectReason": "Motif (visible par le client, facultatif)",
+    "keep": "Retour",
+    "reject": "Refuser",
+    "accept": "Accepter et envoyer en cuisine",
+    "openOnTill": "Ouvrir à la caisse",
+    "needShift": "Ouvrez d'abord le service et la caisse pour accepter les commandes.",
+    "sent": "Commande {{no}} acceptée et envoyée en cuisine.",
+    "rejected": "Commande {{no}} refusée.",
+    "note": {
+      "web": "En ligne",
+      "delivery": "Livraison",
+      "pickup": "Retrait à l'établissement"
+    },
+    "alarm": {
+      "title": "Nouvelle commande en ligne {{no}}",
+      "more": "En attente : {{count}}",
+      "open": "Voir la commande",
+      "sound": "Activer le son"
+    }
+  },
+  "bookings": {
+    "title": "Réservations de table",
+    "summary": "Réservations : {{count}} · Couverts : {{people}}",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "denied": "Vous ne pouvez pas voir les réservations",
+    "deniedHint": "Demandez à un responsable la permission « Gérer les réservations ».",
+    "empty": "Aucune réservation ce jour.",
+    "inMinutes": "dans {{count}} min",
+    "dueNow": "Attendu maintenant",
+    "group": {
+      "soon": "Dans l'heure",
+      "now": "En salle",
+      "later": "Plus tard aujourd'hui",
+      "past": "Terminée"
+    },
+    "status": {
+      "cancelled": "Annulée",
+      "completed": "Terminée",
+      "no_show": "Non venu",
+      "seated": "Installé"
+    },
+    "noName": "Sans nom",
+    "people": "Couverts : {{count}}",
+    "code": "Code {{code}}"
   }
 }

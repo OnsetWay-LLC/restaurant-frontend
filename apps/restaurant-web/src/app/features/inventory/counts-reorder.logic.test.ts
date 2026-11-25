@@ -95,6 +95,11 @@ describe("stock counts (v1.5 §2)", () => {
     expect(mapCount({ ...countDto(), lines: undefined }).lines).toEqual([]);
   });
 
+  it("maps a reversed count: when and why (2026-11); older answers have neither", () => {
+    expect(mapCount({ ...countDto(), status: "reversed", reversed_at: "2026-11-17T09:00:00.000Z", reversed_by: "u1", reverse_reason: "Wrong shelf" })).toMatchObject({ status: "reversed", reversedAt: "2026-11-17T09:00:00.000Z", reverseReason: "Wrong shelf" });
+    expect(mapCount(countDto())).toMatchObject({ reversedAt: null, reverseReason: null });
+  });
+
   it("a spot count needs a shelf or items; a full one needs neither", () => {
     expect(newCountFormSchema.safeParse({ ...newCountDefaults("w1") }).success).toBe(false);
     expect(newCountFormSchema.safeParse({ ...newCountDefaults("w1"), locationId: "a01" }).success).toBe(true);
@@ -168,12 +173,19 @@ describe("stock counts (v1.5 §2)", () => {
   it("buttons per status", () => {
     const all = { update: true, approve: true, create: true };
 
-    const none = { submit: false, decide: false };
+    const none = { submit: false, decide: false, reverse: false };
 
     expect(countActions("open", all)).toEqual({ edit: true, approve: true, cancel: true, ...none });
     expect(countActions("open", { update: true, approve: false, create: false })).toEqual({ edit: true, approve: false, cancel: false, ...none });
-    expect(countActions("posted", all)).toEqual({ edit: false, approve: false, cancel: false, ...none });
+    expect(countActions("posted", all)).toEqual({ edit: false, approve: false, cancel: false, ...none, reverse: true });
     expect(countActions("cancelled", all)).toEqual({ edit: false, approve: false, cancel: false, ...none });
+  });
+
+  it("reverse (2026-11): only a posted count, with inv.count.approve; a reversed one is view only", () => {
+    const all = { update: true, approve: true, create: true };
+
+    expect(countActions("posted", { ...all, approve: false }).reverse).toBe(false);
+    expect(countActions("reversed", all)).toEqual({ edit: false, approve: false, submit: false, decide: false, cancel: false, reverse: false });
   });
 
   it("approval levels (APR §4): send instead of approve; sign only on my turn", () => {
@@ -182,7 +194,7 @@ describe("stock counts (v1.5 §2)", () => {
 
     expect(countActions("open", all, levels)).toMatchObject({ approve: false, submit: true, cancel: true });
     expect(countActions("open", all, { mode: "none", myTurn: false })).toMatchObject({ approve: true, submit: false });
-    expect(countActions("pending_approval", all, levels)).toEqual({ edit: false, approve: false, submit: false, decide: false, cancel: true });
+    expect(countActions("pending_approval", all, levels)).toEqual({ edit: false, approve: false, submit: false, decide: false, cancel: true, reverse: false });
     expect(countActions("pending_approval", all, { ...levels, myTurn: true }).decide).toBe(true);
   });
 

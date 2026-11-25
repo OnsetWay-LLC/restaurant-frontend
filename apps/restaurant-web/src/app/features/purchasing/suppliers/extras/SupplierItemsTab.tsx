@@ -74,6 +74,10 @@ import {
   ItemPicker,
 } from "../../../inventory/items/components/ItemPicker";
 
+import {
+  BarcodeScanBox,
+} from "../../barcodes/BarcodeScanBox";
+
 import type {
   KnownItem,
 } from "../../../inventory/stock/stock.types";
@@ -491,6 +495,26 @@ function SupplierItemSheet({
       onSubmit={onSubmit}
       size="md"
     >
+      {/*
+        * X4: a scan fills the item, its unit and
+        * tax group (new link only).
+        */}
+      {!row && (
+        <BarcodeScanBox
+          mode="pick"
+          supplierId={supplierId}
+          onScanned={(scanned, result) => {
+            setPicked({ id: scanned.item_id, name: scanned.item_name, sku: result.item.sku, baseUomId: result.unit.uom_id } as KnownItem);
+            form.setValue("item_id", scanned.item_id, { shouldDirty: true, shouldValidate: form.formState.isSubmitted });
+            form.setValue("uom_id", scanned.uom_id, { shouldDirty: true });
+
+            if (scanned.tax_group_code && !form.getValues("tax_group_code")) {
+              form.setValue("tax_group_code", scanned.tax_group_code, { shouldDirty: true });
+            }
+          }}
+        />
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Controller
           control={form.control}
@@ -586,11 +610,13 @@ function SupplierItemSheet({
         <FormField
           id="sup-code"
           label={t("items.fields.code")}
+          description={t("items.fields.codeHint")}
           error={fieldErrorText(errors.supplier_item_code, t)}
         >
           <Input
             id="sup-code"
             dir="ltr"
+            placeholder="OIL-1L-ZT"
             isInvalid={Boolean(errors.supplier_item_code)}
             {...form.register("supplier_item_code")}
           />

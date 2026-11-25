@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 
 import tailwindcss from "@tailwindcss/vite";
 
-import { createDevServerOptions } from "../../tools/vite/dev-server.mts";
+import { createDevServerOptions, publicOriginDefine } from "../../tools/vite/dev-server.mts";
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
@@ -21,4 +21,10 @@ export default defineConfig(({ mode }) => ({
     port: 5177,
     mode,
   }),
+
+  /*
+   * The address guests' phones open (the kiosk's
+   * tracker QR): ONSETWAY_DEV_PUBLIC_ORIGIN.
+   */
+  define: publicOriginDefine(mode),
 }));

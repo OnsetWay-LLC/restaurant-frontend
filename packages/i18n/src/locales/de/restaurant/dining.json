@@ -108,7 +108,11 @@
     "target": "Was öffnet er?",
     "targetHint": "Für die meisten Betriebe ist die Bestellung am besten; wähle nur die Speisekarte, wenn du keine Bestellungen möchtest.",
     "targetOrder": "Online-Bestellung",
-    "targetMenu": "Nur Speisekarte (ansehen)"
+    "targetMenu": "Nur Speisekarte (ansehen)",
+    "boardTitle": "Abholbildschirm",
+    "boardHint": "Ein Fernseher im Laden zeigt die Nummern von Kiosk- und Mitnahmebestellungen: in Zubereitung auf der einen Seite, abholbereit auf der anderen, mit Signalton.",
+    "boardStep1": "Öffne diesen Link im Browser des Fernsehers im Vollbild.",
+    "boardStep2": "Tippe einmal auf den Bildschirm, um den Ton einzuschalten."
   },
   "settings": {
     "pageTitle": "Einstellungen für QR-Bestellung",
@@ -133,7 +137,25 @@
     "chooseUser": "Mitarbeiter wählen",
     "escalation": "Rot nach (Minuten)",
     "escalationHint": "Ein Ruf, den in dieser Zeit niemand annimmt, wird rot und alarmiert den Manager.",
-    "saved": "QR-Einstellungen gespeichert"
+    "saved": "QR-Einstellungen gespeichert",
+    "tableMode": "Was erlaubt der Tisch-QR?",
+    "tableModes": {
+      "menu_and_call": "Nur Kellner rufen und Speisekarte ansehen",
+      "menu_and_callHint": "Gäste können den Kellner rufen, Service oder die Rechnung anfordern und die Speisekarte ansehen, aber selbst keine Gerichte bestellen.",
+      "order": "Kellner rufen und aus der Speisekarte bestellen",
+      "orderHint": "Alles oben Genannte, und Gäste können zusätzlich Gerichte wählen und ihre Bestellung vom Handy senden."
+    },
+    "orderStart": "Wann können Gäste bestellen?",
+    "orderStarts": {
+      "anytime": "Sofort, ohne auf den Kellner zu warten",
+      "anytimeHint": "Gäste können auch an einem leeren Tisch bestellen; die Bestellung geht an den Kellner, der den Tisch öffnet und sie annimmt.",
+      "after_waiter_opens": "Nachdem der Kellner den Tisch geöffnet hat",
+      "after_waiter_opensHint": "Gäste sehen die Speisekarte an und können bestellen, sobald der Kellner eine Bestellung am Tisch öffnet."
+    },
+    "modeNotConnected": "Noch nicht verbunden",
+    "modePendingTitle": "Die Tisch-QR-Optionen sind noch nicht verbunden",
+    "modePendingHint": "Der Server muss diese beiden Felder hinzufügen. Die übrigen Tisch-QR-Einstellungen wurden gespeichert.",
+    "savedWithoutMode": "Einstellungen gespeichert, außer den Tisch-QR-Optionen (noch nicht verbunden)."
   },
   "waiters": {
     "title": "Wer jeden Bereich bedient",
@@ -280,7 +302,8 @@
     "refundResolveHint": "Nutzen Sie das, nachdem Sie dem Gast selbst erstattet haben (über den Dienst des Kartenlesegeräts).",
     "note": "Was haben Sie getan?",
     "refundResolve": "Als abgeschlossen markieren",
-    "refundResolved": "Erstattung als abgeschlossen markiert"
+    "refundResolved": "Erstattung als abgeschlossen markiert",
+    "cardSimulator": "Kartenleser-Simulator (Entwicklung)"
   },
   "service": {
     "title": "Tischservice",
@@ -376,7 +399,7 @@
     "enabled": "Online-Reservierungen annehmen",
     "enabledHint": "Aus: Der Reservierungslink zeigt, dass Reservierungen geschlossen sind.",
     "open": "Erste Reservierung um",
-    "close": "Letzte Reservierung bis",
+    "close": "Schließzeit",
     "slot": "Zeiten alle (Minuten)",
     "slotHint": "Z. B. 30 für 19:00, 19:30, 20:00…",
     "duration": "Eine Reservierung dauert (Minuten)",
@@ -426,7 +449,10 @@
       "advance": "Geben Sie ganze Tage von 0 bis 365 ein.",
       "notice": "Geben Sie ganze Minuten von 0 bis 10080 ein.",
       "capacity": "Geben Sie eine ganze Zahl von 1 bis 100 ein."
-    }
+    },
+    "closeHint": "Letzte wählbare Uhrzeit: {{time}}, damit die Reservierung vor Schließung endet.",
+    "closeHintNone": "Die Reservierungsdauer ist länger als die Reservierungszeiten, daher wird keine Uhrzeit angezeigt.",
+    "codeLabel": "Buchungscode {{code}}"
   },
   "online": {
     "title": "Online-Bestellungen",
@@ -531,7 +557,7 @@
     "posTitle": "Im POS",
     "posHint": "Wo Online-Bestellungen landen.",
     "terminal": "POS-Gerät",
-    "terminalHint": "Braucht eine offene Schicht, um Bestellungen anzunehmen.",
+    "terminalHint": "Die Kasse, an der Online-Bestellungen ankommen und klingeln. Wer sie annimmt, bekommt sie unter eigenem Namen und schickt sie in die Küche.",
     "user": "Bestellungen laufen unter",
     "userHint": "Ein Mitarbeiter, der in dieser Filiale Bestellungen aufgeben darf.",
     "notSet": "Nicht festgelegt",
@@ -540,7 +566,9 @@
       "prep": "Geben Sie ganze Minuten von 0 bis 1440 ein.",
       "days": "Geben Sie ganze Tage von 0 bis 60 ein.",
       "amount": "Geben Sie einen Betrag über 0 mit höchstens 3 Dezimalstellen ein."
-    }
+    },
+    "unsaved": "Du hast ungespeicherte Änderungen. Sie gelten für Online-Bestellungen erst nach dem Speichern.",
+    "allSaved": "Alle Änderungen gespeichert."
   },
   "branding": {
     "hint": "Das Aussehen (Vorlage, Logo, Farben, Schriften) kommt aus dem Menü-Branding.",

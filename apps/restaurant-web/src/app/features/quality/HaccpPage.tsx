@@ -58,6 +58,10 @@ import {
   readingBreach,
 } from "./qlt-logic";
 
+import {
+  createIdempotencyKey,
+} from "../../lib/idempotency";
+
 function useControlPoints(branchId: string) {
   return qlt.useAreaList<ControlPoint>(["control-points", branchId], `${Q}/haccp/control-points`, { branch_id: branchId || undefined });
 }
@@ -275,7 +279,7 @@ function PointsTab({ branchId }: { branchId: string }) {
             const num = (text?: string) => (text?.trim() ? Number(text.replace(",", ".")) : null);
             const body = {
               branch_id: editing === "new" ? branchId : editing.branch_id,
-              code: editing === "new" ? `CP_${crypto.randomUUID().slice(0, 8).toUpperCase()}` : editing.code,
+              code: editing === "new" ? `CP_${createIdempotencyKey().slice(0, 8).toUpperCase()}` : editing.code,
               name: values.name.trim(),
               kind: values.kind,
               template_id: values.template_id || null,

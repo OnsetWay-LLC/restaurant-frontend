@@ -171,3 +171,39 @@ export const Mobile: Story = {
   globals: { viewport: { value: "mobile1" } },
   render: () => <BranchForm guarded />,
 };
+
+/*
+ * A sheet opened from inside another one with
+ * unsaved changes (a recipe → «New stock
+ * item»): typing in the inner sheet must not
+ * ask to discard the outer one.
+ */
+function NestedSheets() {
+  const [outer, setOuter] = useState(true);
+  const [inner, setInner] = useState(false);
+
+  return (
+    <Sheet open={outer} onOpenChange={setOuter}>
+      <SheetContent
+        title="Recipe"
+        closeLabel="Close"
+        dirtyGuard={{ isDirty: true, title: "Discard changes?", description: "Unsaved.", discardLabel: "Discard", keepEditingLabel: "Keep editing" }}
+      >
+        <SheetBody>
+          <Button onClick={() => setInner(true)}>New stock item</Button>
+          <Sheet open={inner} onOpenChange={setInner}>
+            <SheetContent title="New item" closeLabel="Close">
+              <SheetBody>
+                <Input aria-label="Item name" id="nested-item-name" />
+              </SheetBody>
+            </SheetContent>
+          </Sheet>
+        </SheetBody>
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+export const Nested: Story = {
+  render: () => <NestedSheets />,
+};

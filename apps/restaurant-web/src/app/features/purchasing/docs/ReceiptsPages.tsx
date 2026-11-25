@@ -121,6 +121,7 @@ import {
 
 import {
   DocStatusBadge,
+  EntryLinks,
   EventsList,
   ReasonDialog,
   StatusFilter,
@@ -1081,6 +1082,7 @@ export function GoodsReceiptDetailPage() {
                         <Fact label={t("docs.fields.notes")} value={receipt.notes ?? "—"} />
                         {receipt.qc_notes && <Fact label={t("receipts.quality")} value={receipt.qc_notes} />}
                         {receipt.over_receipt_reason && <Fact label={t("receipts.overReason")} value={receipt.over_receipt_reason} />}
+                        <EntryLinks label={t("docs.entries")} entries={receipt.journal_entries ?? []} />
                       </dl>
                       {receipt.order_id && (
                         <Link

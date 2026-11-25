@@ -136,7 +136,12 @@
     "toleranceHint": "Bir porsiyonun ne kadar sapabileceği. Varsayılan %5.",
     "portionRange": "İzin verilen porsiyon: {{min}} – {{max}}",
     "notes": "Notlar",
-    "saved": "Kaydedildi"
+    "saved": "Kaydedildi",
+    "inputLabel": "Partiye giren toplam ağırlık",
+    "inputHint": "Gerçek bir deneme partisine giren her şey, verim biriminde. Örn. 6,6 kg.",
+    "inputFilled": "Malzemelerin toplamından dolduruldu ({{qty}}). Gerçek parti farklıysa değiştirin.",
+    "outputLabel": "Gerçekte çıkan ağırlık",
+    "outputHint": "Aynı partiden pişirmeden sonra hazır çıkan miktar. Örn. 5,2 kg → gerçek verim %79."
   },
   "ingredients": {
     "title": "Malzemeler",
@@ -167,7 +172,9 @@
     "removed": "Malzeme kaldırıldı",
     "edit": "{{name}} değiştir",
     "remove": "{{name}} kaldır",
-    "duplicate": "Bu malzeme tarifte zaten var. Bunun yerine miktarını değiştirin."
+    "duplicate": "Bu malzeme tarifte zaten var. Bunun yerine miktarını değiştirin.",
+    "create": "Yeni stok ürünü",
+    "createNamed": "“{{name}}” ürününü stoka ekle"
   },
   "warnings": {
     "title": "Göndermeden önce bunlara bak",
@@ -177,7 +184,8 @@
     "DUPLICATE_INGREDIENT": "Aynı ürün iki satırda: birleştirmeyi düşün",
     "OUTPUT_ABOVE_INPUT": "Çıkan miktar giren miktardan fazla",
     "YIELD_VARIANCE": "Gerçek verim beklenenden çok uzak",
-    "YIELD_DATA_MISSING": "Hazırlık reçetesi, onaydan önce partiye giren ve çıkan miktarı ister"
+    "YIELD_DATA_MISSING": "Hazırlık reçetesi, onaydan önce partiye giren ve çıkan miktarı ister",
+    "goToIngredients": "Malzemelere git"
   },
   "errors": {
     "positive": "Sıfırdan büyük bir sayı gir.",
@@ -331,7 +339,12 @@
     "portionFromRecipe": "Porsiyon reçeteden gelir ve orada değiştirilir.",
     "saved": "Tabak kartı kaydedildi",
     "minutes_one": "{{count}} dakika",
-    "minutes_other": "{{count}} dakika"
+    "minutes_other": "{{count}} dakika",
+    "stepsTitle": "Hazırlanışı",
+    "stepsHint": "Mutfak ekranının tarifle gösterdiği pişirme adımları. Her satıra bir adım.",
+    "steps": "Hazırlık adımları",
+    "notConnected": "Bağlı değil",
+    "stepsPending": "Adımların kaydedilmesi sunucuyu bekliyor. O zamana kadar aşağıdaki sunum talimatlarına yazın."
   },
   "auto86": {
     "title": "Auto 86",
@@ -515,7 +528,10 @@
     "warnings": {
       "YIELD_VARIANCE": "Çıkan miktar planlananın çok uzağında.",
       "COST_MISSING": "Bir malzemenin maliyeti yoktu, bu yüzden gerçek maliyet daha yüksek."
-    }
+    },
+    "reopenOrderFirst": "Önce emri yeniden açın",
+    "reopenOrderFirstHint": "{{order}} üretim emri kapalı. Yeniden açmak üretim farkı kaydını ters çevirir; ardından bu partiyi iptal edin.",
+    "reopenOrderFirstHintNoNumber": "Bağlı üretim emri kapalı. Yeniden açmak üretim farkı kaydını ters çevirir; ardından bu partiyi iptal edin."
   },
   "report": {
     "title": "Yemek maliyeti",

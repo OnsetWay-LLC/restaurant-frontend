@@ -166,7 +166,6 @@
     "tested": "测试页已发送到 {{name}}。",
     "empty": "此分店还没有打印机。",
     "emptyHint": "添加带网络地址的后厨打印机，然后在后厨设置中将其关联到工位。",
-    "purposeKitchen": "后厨单",
     "inactive": "关闭",
     "address": "网络地址",
     "noAddress": "暂无地址",
@@ -181,25 +180,51 @@
     "devicesStep3": "在那里打印测试页。从此应用打印的报表和发票使用信笺抬头上的纸张尺寸。",
     "openPos": "打开收银",
     "openKds": "打开后厨屏幕",
-    "notConnected": "尚未连接",
     "name": "名称",
     "nameHint": "方便员工识别是哪台打印机，例如烧烤打印机。",
     "nameError": "请使用 2 到 100 个字符。",
     "host": "IP 地址",
-    "hostHint": "无设备的测试打印机请留空。",
+    "hostHint": "打印机在餐厅网络中的地址（见其设置打印页）。",
     "hostError": "请使用不含空格的 IP 地址或打印机名称。",
     "port": "端口",
     "portError": "请使用 1 到 65535 之间的端口，并配合 IP 地址。",
     "active": "打印机已开启",
-    "pendingTitle": "即将推出",
-    "pendingHint": "服务器暂时还不能按打印机保存这些设置。在此之前，请在各设备的“设备”中设置连接和纸张。",
     "purpose": "用途",
     "connection": "连接类型",
-    "connectionNetwork": "网络打印机",
     "paper": "纸张",
-    "paper80": "80 mm",
     "save": "保存",
-    "saved": "打印机已保存。"
+    "saved": "打印机已保存。",
+    "defaultBadge": "默认",
+    "deviceId": "设备 ID",
+    "purposeHint": "没有自己打印机的厨房工作站会使用默认的厨房小票打印机。",
+    "receiptsNote": "随打印机保存。从收银台向此打印机打印收据尚未接通。",
+    "hostRequired": "请输入打印机的 IP 地址。",
+    "deviceError": "请输入设备 ID。",
+    "copies": "份数",
+    "isDefault": "此用途的默认打印机",
+    "isDefaultHint": "未选择其他打印机时用于“{{purpose}}”。勾选后会取消上一台的默认标记。",
+    "purposes": {
+      "kitchen_tickets": "厨房小票",
+      "customer_receipts": "顾客收据",
+      "reports": "报表",
+      "labels": "标签"
+    },
+    "connections": {
+      "network": "网络",
+      "usb": "USB",
+      "bluetooth": "蓝牙"
+    },
+    "papers": {
+      "80mm": "80 毫米",
+      "58mm": "58 毫米",
+      "a4": "A4",
+      "a5": "A5"
+    },
+    "deviceHint": {
+      "usb": "设备识别到的 USB 名称或端口，例如 USB001。",
+      "bluetooth": "打印机的蓝牙地址，例如 00:11:22:33:44:55。"
+    },
+    "copiesCount_other": "{{count}} 份"
   },
   "receipts": {
     "title": "小票打印",

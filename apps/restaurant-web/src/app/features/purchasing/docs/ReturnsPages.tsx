@@ -1,8 +1,17 @@
 import {
+  BarcodeScanBox,
+} from "../barcodes/BarcodeScanBox";
+
+import {
+  addScannedLine,
+} from "../barcodes/pur-barcodes";
+
+import {
   useState,
 } from "react";
 
 import {
+  Banknote,
   FileMinus2,
   FileText,
   History,
@@ -92,8 +101,16 @@ import {
 } from "../../accounting/components/accounting-ui";
 
 import {
+  ACC,
+} from "../../accounting/accounting-permissions";
+
+import {
   ItemPicker,
 } from "../../inventory/items/components/ItemPicker";
+
+import {
+  useWarehouses,
+} from "../../inventory/warehouses/warehouses.queries";
 
 import {
   UnitPicker,
@@ -125,6 +142,7 @@ import {
 
 import {
   DocStatusBadge,
+  EntryLinks,
   EventsList,
   ReasonDialog,
   StatusFilter,
@@ -132,8 +150,22 @@ import {
 } from "./doc-ui";
 
 import {
+  PAYMENT_METHODS,
   useInvoices,
 } from "./invoices";
+
+import {
+  keepAccountFor,
+} from "../../accounting/vouchers/method-accounts";
+
+import {
+  PayingAccountNotice,
+} from "../../accounting/vouchers/PayingAccountNotice";
+
+import {
+  usePayingAccountHint,
+  usePayingAccounts,
+} from "../../accounting/vouchers/use-paying-accounts";
 
 import {
   useReceipts,
@@ -150,14 +182,19 @@ import {
 
 import {
   ALLOCATION_METHODS,
+  canRefund,
   COST_TYPES,
   DEBIT_NOTE_STATUSES,
   debitNoteBody,
   LANDED_STATUSES,
   landedBody,
   linkedReturnBody,
+  refundableOf,
+  hasRefund,
+  refundBody,
   RETURN_STATUSES,
   returnActions,
+  returnValue,
   unlinkedReturnBody,
   useCreateDebitNote,
   useCreateLanded,
@@ -170,11 +207,13 @@ import {
   useLandedCosts,
   useReturn,
   useReturnAction,
+  useReturnRefund,
   useReturns,
   useSaveReturn,
   type DebitNoteValues,
   type LandedValues,
   type LinkedLineValues,
+  type RefundValues,
   type SupplierReturn,
   type UnlinkedLineValues,
   type UnlinkedValues,
@@ -611,6 +650,20 @@ function UnlinkedReturnSheet({
           onChange={(event) => setValues((current) => ({ ...current, reason: event.target.value }))}
         />
       </FormField>
+      <BarcodeScanBox
+        supplierId={values.supplier_id || undefined}
+        onScanned={(scanned) =>
+          setValues((current) => ({
+            ...current,
+            lines: addScannedLine(current.lines, scanned, {
+              qty: (line) => line.qty,
+              withQty: (line, qty) => ({ ...line, qty }),
+              fill: (line) => ({ ...line, item_id: scanned.item_id, item_name: scanned.item_name, uom_id: scanned.uom_id, unit_cost: line.unit_cost || scanned.unit_price, tax_group_code: line.tax_group_code || scanned.tax_group_code }),
+              make: emptyUnlinkedLine,
+            }),
+          }))
+        }
+      />
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h3 className="type-body font-semibold text-fg">{t("docs.lines")}</h3>
@@ -764,17 +817,24 @@ export function ReturnDetailPage() {
     approve: useCan(PUR.returnApprove),
   };
 
+  const canCreateVoucher =
+    useCan(ACC.voucherCreate);
+
   const [
     dialog,
     setDialog,
   ] =
-    useState<"edit" | "cancel" | "approve" | "reject" | "reverse" | null>(null);
+    useState<"edit" | "cancel" | "approve" | "reject" | "reverse" | "refund" | null>(null);
 
   const actions =
     row ? returnActions(row, can) : [];
 
   const notFound =
     query.isError && toApiError(query.error).code === "RETURN_NOT_FOUND";
+
+  // 2026-11: posted at cost (older returns show their total).
+  const atCost =
+    row ? !returnValue(row).legacy : false;
 
   const run =
     (kind: "submit" | "post", message: string) => {
@@ -845,12 +905,24 @@ export function ReturnDetailPage() {
                   {t("docs.cancel")}
                 </Button>
               )}
+              {canRefund(row, canCreateVoucher) && (
+                <Button
+                  variant="outline"
+                  onClick={() => setDialog("refund")}
+                >
+                  <Banknote
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                  {t("returns.refund.button")}
+                </Button>
+              )}
               {actions.includes("reverse") && (
                 <Button
                   variant="destructive-outline"
                   onClick={() => setDialog("reverse")}
                 >
-                  {t("receipts.reverse")}
+                  {t("returns.reverse")}
                 </Button>
               )}
               {row.status !== "cancelled" && <ReceiptPrintActions doc="purchasing/returns" id={row.id} fileName={row.return_number} />}
@@ -893,6 +965,7 @@ export function ReturnDetailPage() {
                         <Fact label={t("returns.type")} value={row.receipt_number ?? t("returns.unlinked")} />
                         <Fact label={t("docs.reason")} value={row.reason} />
                       </dl>
+                      <ReturnPostingFacts row={row} />
                       <div className="overflow-x-auto rounded-card border border-border">
                         <Table>
                           <TableHeader>
@@ -900,6 +973,7 @@ export function ReturnDetailPage() {
                               <TableHead>{t("docs.fields.item")}</TableHead>
                               <TableHead className="text-end">{t("docs.fields.qty")}</TableHead>
                               <TableHead className="text-end">{t("receipts.unitCost")}</TableHead>
+                              {atCost && <TableHead className="text-end">{t("returns.value.cost")}</TableHead>}
                               <TableHead className="text-end">{t("docs.fields.tax")}</TableHead>
                             </TableRow>
                           </TableHeader>
@@ -909,7 +983,8 @@ export function ReturnDetailPage() {
                                 <TableCell><bdi>{line.item_name ?? "—"}</bdi></TableCell>
                                 <TableCell className="text-end tabular-nums">{fmtQty(line.qty)}</TableCell>
                                 <TableCell className="text-end"><Amount value={line.unit_cost} /></TableCell>
-                                <TableCell className="text-end"><Amount value={line.tax_amount} /></TableCell>
+                                {atCost && <TableCell className="text-end"><Amount value={line.cost_amount ?? null} /></TableCell>}
+                                <TableCell className="text-end"><Amount value={atCost && line.posted_tax !== null && line.posted_tax !== undefined ? line.posted_tax : line.tax_amount} /></TableCell>
                               </TableRow>
                             ))}
                           </TableBody>
@@ -917,7 +992,7 @@ export function ReturnDetailPage() {
                       </div>
                       <p className="flex justify-end gap-4 type-body font-semibold text-fg">
                         {t("docs.fields.total")}
-                        <Amount value={row.total} strong />
+                        <Amount value={atCost ? String(returnValue(row).total) : row.total} strong />
                       </p>
                     </div>
                   ),
@@ -963,10 +1038,16 @@ export function ReturnDetailPage() {
         <ReasonDialog
           title={t("returns.reverseTitle", { number: row.return_number })}
           description={t("returns.reverseDescription")}
-          confirmLabel={t("receipts.reverse")}
+          confirmLabel={t("returns.reverse")}
           successMessage={t("returns.reversed", { number: row.return_number })}
           onOpenChange={() => setDialog(null)}
           onConfirm={(reason) => action.mutateAsync({ id: row.id, action: "reverse", body: { reason } })}
+        />
+      )}
+      {row && dialog === "refund" && (
+        <RefundSheet
+          row={row}
+          onOpenChange={() => setDialog(null)}
         />
       )}
       {row && dialog === "reject" && (
@@ -997,6 +1078,326 @@ export function ReturnDetailPage() {
         />
       )}
     </>
+  );
+}
+
+/*
+ * 2026-11: what posting made — value at cost
+ * (or the total on older returns), cash
+ * refunded / still refundable, the entries,
+ * the stock-out and the debit note. Numbers,
+ * never ids.
+ */
+function ReturnPostingFacts({
+  row,
+}: {
+  row: SupplierReturn;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/purchasing",
+    );
+
+  if (row.status !== "posted" && row.status !== "reversed") return null;
+
+  const value =
+    returnValue(row);
+
+  /*
+   * New returns move as supplier_return; older
+   * ones were issues (filter by day only).
+   */
+  const stockLink =
+    `/inventory/ledger?warehouse=${row.warehouse_id}&from=${row.return_date}${value.legacy ? "" : "&type=supplier_return"}`;
+
+  return (
+    <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {value.legacy ? (
+        <MoneyFact
+          label={t("returns.value.total")}
+          hint={t("returns.value.legacyHint")}
+          value={row.total}
+        />
+      ) : (
+        <>
+          <MoneyFact
+            label={t("returns.value.cost")}
+            value={String(value.cost)}
+          />
+          <MoneyFact
+            label={t("returns.value.tax")}
+            value={String(value.tax)}
+          />
+        </>
+      )}
+      {row.refunded_amount !== null && row.refunded_amount !== undefined && (
+        <MoneyFact
+          label={t("returns.value.refunded")}
+          value={row.refunded_amount}
+        />
+      )}
+      {row.refundable_amount !== null && row.refundable_amount !== undefined && (
+        <MoneyFact
+          label={t("returns.value.refundable")}
+          value={String(refundableOf(row))}
+        />
+      )}
+      {row.status === "posted" && hasRefund(row) && (
+        <p className="type-body-sm text-fg-secondary">{t("returns.reverseAfterRefund")}</p>
+      )}
+      <EntryLinks
+        label={t("docs.entries")}
+        entries={row.journal_entries ?? []}
+      />
+      {row.stock_movement_group_id && (
+        <LinkFact
+          label={t("returns.links.stock")}
+          to={stockLink}
+          text={t("returns.links.stockOpen")}
+        />
+      )}
+      {row.debit_note_id && (
+        <LinkFact
+          label={t("returns.links.debitNote")}
+          to={`/purchasing/debit-notes/${row.debit_note_id}`}
+          text={t("returns.links.debitNoteOpen")}
+        />
+      )}
+    </dl>
+  );
+}
+
+function MoneyFact({
+  label,
+  hint,
+  value,
+}: {
+  label: string;
+  hint?: string;
+  value: string;
+}) {
+  return (
+    <div className="rounded-card border border-border bg-surface p-3">
+      <dt className="type-caption text-fg-muted">{label}</dt>
+      <dd className="type-body-sm font-medium text-fg"><Amount value={value} /></dd>
+      {hint && <dd className="mt-1 type-caption text-fg-muted">{hint}</dd>}
+    </div>
+  );
+}
+
+function LinkFact({
+  label,
+  to,
+  text,
+}: {
+  label: string;
+  to: string;
+  text: string;
+}) {
+  return (
+    <div className="rounded-card border border-border bg-surface p-3">
+      <dt className="type-caption text-fg-muted">{label}</dt>
+      <dd className="type-body-sm font-medium">
+        <Link
+          to={to}
+          className="text-brand-primary underline-offset-4 hover:underline"
+        >
+          {text}
+        </Link>
+      </dd>
+    </div>
+  );
+}
+
+/*
+ * «Cash refund»: the supplier pays back — a
+ * receipt voucher linked to the return. The
+ * amount starts at what's left; the cash or
+ * bank account is of the warehouse's branch
+ * (picked here when the warehouse has none).
+ */
+function RefundSheet({
+  row,
+  onOpenChange,
+}: {
+  row: SupplierReturn;
+  onOpenChange: () => void;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/purchasing",
+    );
+
+  const refund =
+    useReturnRefund();
+
+  const showError =
+    usePurErrorToast();
+
+  const warehouses =
+    useWarehouses();
+
+  const {
+    branches,
+  } =
+    useBranchContext();
+
+  const warehouseBranch =
+    warehouses.data?.find((warehouse) => warehouse.id === row.warehouse_id)?.branchId ?? null;
+
+  const left =
+    refundableOf(row);
+
+  const [
+    values,
+    setValues,
+  ] =
+    useState<RefundValues>({ book_branch_id: "", cash_account_id: "", voucher_date: todayDay(), amount: String(left), payment_method: "cash", notes: "" });
+
+  const bookId =
+    values.book_branch_id || warehouseBranch || "";
+
+  /*
+   * A refund is a receipt voucher: cash → a
+   * 1101 box; the others → a 1102 bank or a
+   * 1103 collection account (2026-11-23 §1).
+   */
+  const paying =
+    usePayingAccounts({ bookId, method: values.payment_method, direction: "receipt", enabled: Boolean(bookId) });
+
+  const payingHint =
+    usePayingAccountHint(values.payment_method, "receipt");
+
+  const set =
+    (patch: Partial<RefundValues>) => setValues((current) => ({ ...current, ...patch }));
+
+  const body =
+    refundBody({ ...values, book_branch_id: bookId }, row);
+
+  const tooMuch =
+    Number(values.amount.trim().replace(",", ".")) > left;
+
+  return (
+    <FormSheet
+      open
+      onOpenChange={onOpenChange}
+      title={t("returns.refund.title", { number: row.return_number })}
+      description={t("returns.refund.description")}
+      submitLabel={t("returns.refund.submit")}
+      submitDisabled={!body}
+      isSubmitting={refund.isPending}
+      isDirty
+      onSubmit={async () => {
+        if (!body) return;
+
+        try {
+          const voucher = await refund.mutateAsync(body);
+
+          toast.success(t("returns.refund.done", { number: voucher.voucher_number }));
+          onOpenChange();
+        } catch (error) {
+          showError(error);
+        }
+      }}
+      size="sm"
+    >
+      {warehouses.isSuccess && !warehouseBranch && (
+        <FormField
+          id="refund-book"
+          label={t("returns.refund.book")}
+          description={t("returns.refund.bookHint")}
+          required
+        >
+          <Select
+            aria-label={t("returns.refund.book")}
+            dir={i18n.dir()}
+            value={values.book_branch_id}
+            placeholder={t("returns.refund.pickBook")}
+            onValueChange={(book_branch_id) => set({ book_branch_id, cash_account_id: "" })}
+            options={branches.map((branch) => ({ value: branch.id, label: branch.name }))}
+          />
+        </FormField>
+      )}
+      <FormField
+        id="refund-amount"
+        label={t("payments.amount")}
+        description={t("returns.refund.left", { amount: left })}
+        error={tooMuch ? t("returns.refund.tooMuch", { amount: left }) : undefined}
+        required
+      >
+        <Input
+          id="refund-amount"
+          inputMode="decimal"
+          dir="ltr"
+          isInvalid={tooMuch}
+          value={values.amount}
+          onChange={(event) => set({ amount: event.target.value })}
+        />
+      </FormField>
+      <FormField
+        id="refund-cash"
+        label={t("returns.refund.cashAccount")}
+        description={`${t("returns.refund.cashHint")} ${payingHint}`}
+        required
+      >
+        <AccountPicker
+          id="refund-cash"
+          accounts={paying.accounts}
+          value={values.cash_account_id}
+          disabled={!bookId || paying.isPending}
+          onChange={(cash_account_id) => set({ cash_account_id })}
+        />
+      </FormField>
+      <PayingAccountNotice
+        problem={paying.problem}
+        method={values.payment_method}
+        direction="receipt"
+        onRetry={paying.retry}
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField
+          id="refund-date"
+          label={t("returns.refund.date")}
+          required
+        >
+          <Input
+            id="refund-date"
+            type="date"
+            value={values.voucher_date}
+            onChange={(event) => set({ voucher_date: event.target.value })}
+          />
+        </FormField>
+        <FormField
+          id="refund-method"
+          label={t("payments.method")}
+          required
+        >
+          <Select
+            aria-label={t("payments.method")}
+            dir={i18n.dir()}
+            value={values.payment_method}
+            onValueChange={(payment_method) => set({ payment_method, cash_account_id: keepAccountFor(paying.all, values.cash_account_id, payment_method, "receipt") })}
+            options={PAYMENT_METHODS.map((method) => ({ value: method, label: t(`payments.methods.${method}`) }))}
+          />
+        </FormField>
+      </div>
+      <FormField
+        id="refund-notes"
+        label={t("docs.fields.notes")}
+      >
+        <Textarea
+          id="refund-notes"
+          rows={2}
+          maxLength={500}
+          value={values.notes}
+          onChange={(event) => set({ notes: event.target.value })}
+        />
+      </FormField>
+    </FormSheet>
   );
 }
 

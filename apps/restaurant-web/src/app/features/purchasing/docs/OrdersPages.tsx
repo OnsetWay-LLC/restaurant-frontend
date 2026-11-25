@@ -125,6 +125,7 @@ import {
 
 import {
   addScannedLine,
+  scanSupplierFor,
 } from "../barcodes/pur-barcodes";
 
 import {
@@ -548,10 +549,26 @@ function OrderSheet({
         </FormField>
       </div>
 
-      {supplierId && (
-        <BarcodeScanBox
-          supplierId={supplierId}
-          onScanned={(scanned) => {
+      <BarcodeScanBox
+          supplierId={supplierId || undefined}
+          onScanned={(scanned, result) => {
+            /*
+             * No supplier yet: take the one the
+             * scan prices for (preferred / only),
+             * else ask for it.
+             */
+            if (!form.getValues("supplier_id")) {
+              const pick = scanSupplierFor(result);
+
+              if (!pick) {
+                toast.info(t("barcodes.pickSupplierFirst"));
+
+                return;
+              }
+
+              form.setValue("supplier_id", pick, { shouldDirty: true });
+            }
+
             form.setValue(
               "lines",
               addScannedLine(form.getValues("lines"), scanned, {
@@ -564,7 +581,6 @@ function OrderSheet({
             );
           }}
         />
-      )}
 
       {supplierId && (
         <DocLinesEditor

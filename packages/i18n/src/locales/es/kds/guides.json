@@ -1,0 +1,275 @@
+{
+  "labels": {
+    "open": "Guía",
+    "close": "Cerrar",
+    "flows": "Qué puedes hacer aquí",
+    "tips": "Consejos",
+    "result": "Resultado:",
+    "example": "Ejemplo:",
+    "story": "Historia de usuario"
+  },
+  "pages": {
+    "live": {
+      "title": "Guía del tablero de cocina en vivo",
+      "intro": "Los pedidos enviados a cocina desde el TPV, el QR de mesa, el quiosco o el reparto aparecen aquí como comandas, dirigidas a su estación. Cada artículo tiene sus propios botones, así marcas el trabajo plato a plato.",
+      "story": "Como cocinero de línea, quiero ver cada pedido en cuanto llega a mi estación y marcar cada plato mientras lo cocino, para que nada se olvide; como expedidor, quiero ver lo que está listo para sacarlo a tiempo.",
+      "flows": {
+        "setup": {
+          "title": "Preparar la pantalla",
+          "steps": {
+            "1": "Elige la «Sucursal» (solo aparece si trabajas en más de una) y la «Estación», o deja «Todas las estaciones». Este dispositivo las recuerda.",
+            "2": "Elige qué mostrar: «Todos los abiertos», «Cocinando» (artículos en espera o en el fuego) o «Listo» (platos que esperan servirse).",
+            "3": "Toca «Activar sonido» para oír un aviso con cada comanda nueva, y dos cuando una estación entra en hora punta.",
+            "4": "Toca «Pantalla completa» para ocultar todo lo demás en un monitor de cocina."
+          },
+          "example": "En la pantalla de la parrilla: estación «Parrilla», «Todos los abiertos», sonido activado, pantalla completa.",
+          "result": "Las comandas nuevas llegan solas; «En vivo» significa que la conexión está activa y «Se actualiza cada pocos segundos» que se está poniendo al día."
+        },
+        "cook": {
+          "title": "Cocinar un artículo: empezar, listo, hecho",
+          "steps": {
+            "1": "Lee la comanda: número de pedido, mesa o tipo de pedido, cantidad y nombre de cada artículo, sus opciones (+) y la nota.",
+            "2": "Toca «Empezar» en el artículo al comenzarlo; muestra «Cocinando».",
+            "3": "Toca «Listo» cuando el plato esté emplatado; muestra «Listo».",
+            "4": "Toca «Hecho» cuando el plato sale del pase; muestra «Servido».",
+            "5": "¿Tocaste «Hecho» por error? Toca «Recuperar» en el artículo mientras el botón siga visible."
+          },
+          "example": "Pedido #27, mesa T4: 2 × Parrillada mixta. «Empezar» a las 12:05, «Listo» a las 12:14, «Hecho» cuando el camarero la recoge.",
+          "result": "Cuando todos los artículos están servidos o cancelados, la comanda sale del tablero y las líneas pasan al «Archivo»."
+        },
+        "void": {
+          "title": "Cancelar un artículo que se está cocinando",
+          "steps": {
+            "1": "En un artículo «Cocinando», toca «Pedir cancelar».",
+            "2": "Escribe el «Motivo» (al menos 3 caracteres) y toca «Pedir cancelar».",
+            "3": "El artículo muestra «Cancelación pedida»; un supervisor toca «Confirmar cancelación» o «Mantener»."
+          },
+          "example": "El cliente cambió de idea con el filete ya en la parrilla: motivo «el cliente canceló en la mesa».",
+          "result": "Una vez confirmado, el artículo muestra «Cancelado»; si la cuenta debe cambiar, la pantalla avisa de que el cajero tiene que actualizarla."
+        },
+        "report": {
+          "title": "Avisar de un agotado o anotar merma",
+          "steps": {
+            "1": "Toca el botón «…» junto al artículo.",
+            "2": "Para un artículo que ya no puedes preparar, elige «Agotado», el «Motivo» y toca «Avisar de agotado».",
+            "3": "Para comida desechada, elige «Merma», el «Motivo», escribe la «Cantidad» (vacía para el artículo entero), añade una «Nota» si hace falta y toca «Anotar merma»."
+          },
+          "example": "Se acaba el pescado: «Agotado», motivo «Sin existencias». Una pizza quemada: «Merma», motivo «Quemado», cantidad 1.",
+          "result": "Un artículo agotado deja de venderse hasta que vuelva; la merma queda anotada para que la revise control de calidad."
+        },
+        "ticket": {
+          "title": "Gestionar una comanda entera",
+          "steps": {
+            "1": "«Prioridad»: elige «Normal», «Alta» o «Urgente» y toca «Guardar»; las urgentes suben arriba en todas las pantallas.",
+            "2": "«Pasar a otra estación» (icono de flechas): elige la «Estación» y confirma.",
+            "3": "«Imprimir otra vez» (icono de impresora): deja «La impresora de la estación» o elige otra «Impresora».",
+            "4": "«Tiempos»: toca «Lanzar ya» en un tiempo «Retenido» para enviarlo, o «Retener» para pausar uno enviado.",
+            "5": "«Historial de la comanda» (icono de reloj): quién hizo qué en la comanda y cuándo."
+          },
+          "example": "Una mesa VIP: pon el pedido #31 en «Urgente» y pasa su ensalada a la estación «Frío».",
+          "result": "El cambio aparece al instante en todas las pantallas de cocina."
+        },
+        "recipe": {
+          "title": "Abrir la receta de un artículo",
+          "steps": {
+            "1": "Toca el nombre del artículo o el icono del libro a su lado.",
+            "2": "Mira la foto, los tiempos de preparación y cocción, «Porción:», «Servir en:», los «Ingredientes», la «Preparación» y el «Emplatado»."
+          },
+          "example": "Pedido de 3 × Shawarma de pollo: los ingredientes ya aparecen multiplicados para 3 platos.",
+          "result": "Las cantidades siguen la cantidad pedida; para probar otro número usa la vista «Recetas»."
+        }
+      },
+      "tips": {
+        "1": "El reloj de la comanda corre desde su envío; se pone ámbar («Va con retraso») y luego rojo («Retrasado») en los límites de la estación fijados en «Ajustes».",
+        "2": "Una franja roja de «Alergia» en una comanda va antes que nada: léela antes de empezar.",
+        "3": "«Cambios por confirmar» aparece cuando el cajero cambia un artículo que ya tienes: revisa la comanda y toca «Entendido». Si nadie confirma, se avisa a un responsable.",
+        "4": "«Recuperar» solo se permite poco tiempo después de «Hecho»; luego solo puede hacerlo el jefe de cocina.",
+        "5": "Los botones que no ves requieren permiso: prioridad y traslado, reimpresión, lanzar tiempos y confirmar cancelaciones son del encargado de cocina o del jefe de cocina."
+      }
+    },
+    "recipes": {
+      "title": "Guía del recetario",
+      "intro": "Todas las recetas aprobadas de esta sucursal en la pantalla de cocina: platos y preparaciones. Si la sucursal tiene su propia copia aprobada, sustituye a la receta de la central.",
+      "story": "Como chef, quiero la receta aprobada con cantidades exactas delante para que cada plato sepa y luzca igual; como jefe de cocina, quiero que el personal nuevo la siga sin preguntarme.",
+      "flows": {
+        "find": {
+          "title": "Encontrar una receta",
+          "steps": {
+            "1": "Escribe en «Buscar recetas».",
+            "2": "Elige «Todas», «Platos» o «Preparaciones» para acotar la lista.",
+            "3": "Toca una tarjeta de receta para abrirla."
+          },
+          "example": "Busca «hummus» y elige «Preparaciones» para encontrar la base de hummus que se hace por la mañana."
+        },
+        "read": {
+          "title": "Leer y escalar una receta",
+          "steps": {
+            "1": "Revisa la foto, los minutos de preparación y cocción, «Porción:» y «Servir en:».",
+            "2": "En «¿Cuántos platos?» (o «¿Cuántas tandas?» en preparaciones) toca «Más» o «Menos».",
+            "3": "Pesa los «Ingredientes»: las cantidades siguen el número elegido; los «opcional» se pueden omitir.",
+            "4": "Sigue la «Preparación» paso a paso y luego el «Emplatado»."
+          },
+          "example": "Sopa de lentejas para 6 platos: toca «Más» cinco veces y los ingredientes se multiplican por 6.",
+          "result": "No se guarda nada: el número solo cambia lo que lees en pantalla."
+        }
+      },
+      "tips": {
+        "1": "«No hay recetas aprobadas para esta sucursal»: una receta aparece aquí cuando se aprueba en «Aprobaciones de recetas» en la app del restaurante.",
+        "2": "«Aún no hay pasos de preparación»: el chef los añade en la página de la receta, en «Ficha de emplatado»; mientras, sigue las instrucciones de emplatado.",
+        "3": "«No puedes ver recetas»: pide al propietario que dé a tu rol de cocina permiso para ver recetas.",
+        "4": "Desde una comanda, la receta se abre ya escalada a la cantidad pedida."
+      }
+    },
+    "overview": {
+      "title": "Guía de estaciones",
+      "intro": "La carga de todas las estaciones de la sucursal de un vistazo, con sugerencias para repartir el trabajo. Se actualiza sola cada pocos segundos.",
+      "story": "Como encargado de cocina, quiero ver qué estación está saturada para mover trabajo o iniciar la hora punta antes de que los pedidos se retrasen.",
+      "flows": {
+        "read": {
+          "title": "Leer la carga de una estación",
+          "steps": {
+            "1": "Cada tarjeta muestra las comandas abiertas y cuántas van retrasadas.",
+            "2": "Lee «Carga»: verde va bien, ámbar desde el 70 %, rojo al 100 % o más.",
+            "3": "Una insignia «Hora punta» indica que la estación está en modo hora punta."
+          },
+          "example": "«Parrilla»: 14 comandas, 3 retrasadas, carga 120 % (rojo); «Frío»: 4 comandas, carga 35 %."
+        },
+        "rush": {
+          "title": "Iniciar o terminar la hora punta",
+          "steps": {
+            "1": "Toca «Iniciar hora punta» en la tarjeta de la estación.",
+            "2": "Cuando baje la presión, toca «Terminar hora punta»."
+          },
+          "example": "Viernes a las 20:00, la parrilla está desbordada: «Iniciar hora punta» en «Parrilla».",
+          "result": "En hora punta las comandas de la estación se muestran más compactas; la que inicias tú sigue activa hasta que la terminas."
+        },
+        "share": {
+          "title": "Repartir el trabajo",
+          "steps": {
+            "1": "Lee «Sugerencias para repartir el trabajo», como «Mover 2 comandas de Parrilla a Caliente».",
+            "2": "Ve a «En vivo» y usa «Pasar a otra estación» en las comandas que elijas."
+          },
+          "example": "Pasa 2 comandas de parrilla a la estación «Caliente», que está al 30 %.",
+          "result": "Nada se mueve solo: deciden las personas."
+        }
+      },
+      "tips": {
+        "1": "«Iniciar hora punta» y «Terminar hora punta» solo los ve quien puede configurar estaciones (encargado de cocina, jefe de cocina).",
+        "2": "Una estación también entra sola en hora punta al llegar al número de «Hora punta desde» fijado en «Ajustes».",
+        "3": "Toca «Actualizar» para refrescar ya."
+      }
+    },
+    "printing": {
+      "title": "Guía de impresión de cocina",
+      "intro": "Los trabajos de impresión y las impresoras de cocina de la sucursal. Un trabajo fallido se reintenta 3 veces y luego se envía a la impresora de reserva de la estación.",
+      "story": "Como encargado de cocina, quiero que cada comanda se imprima en su estación y que los fallos pasen a una impresora de reserva, para que no se pierda ningún pedido cuando una impresora se atasca.",
+      "flows": {
+        "jobs": {
+          "title": "Seguir los trabajos de impresión",
+          "steps": {
+            "1": "En «Trabajos de impresión», elige «Todos», «En espera», «Impreso», «Fallido» o «Enviado a la de reserva».",
+            "2": "Cada trabajo muestra el pedido, la impresora y el número de intentos.",
+            "3": "Toca «Imprimir otra vez» en un trabajo para imprimirlo de nuevo.",
+            "4": "Toca «Imprimir ahora los trabajos en espera» para mandar la cola a las impresoras."
+          },
+          "example": "Filtro «Fallido»: el pedido #42 falló 3 veces en la impresora de la parrilla; toca «Imprimir otra vez» tras cambiar el papel.",
+          "result": "Los trabajos reimpresos llevan la insignia «Reimprimir»."
+        },
+        "add": {
+          "title": "Añadir una impresora de cocina",
+          "steps": {
+            "1": "En «Impresoras de cocina», toca «Añadir impresora».",
+            "2": "Escribe el «Nombre» (al menos 2 caracteres) y la «Dirección» de red si la tiene.",
+            "3": "Deja «En uso» activado y toca «Guardar».",
+            "4": "Toca «Probar» en la impresora para enviar una página de prueba."
+          },
+          "example": "Nombre «Impresora parrilla», dirección 192.168.1.50, en uso.",
+          "result": "Asígnala a las estaciones en «Ajustes» → «Estaciones»."
+        },
+        "edit": {
+          "title": "Editar o apagar una impresora",
+          "steps": {
+            "1": "Toca el lápiz junto a la impresora.",
+            "2": "Cambia el nombre o la dirección, o desactiva «En uso», y toca «Guardar»."
+          },
+          "example": "Desactiva «Impresora barra» mientras se repara; muestra «Apagada»."
+        }
+      },
+      "tips": {
+        "1": "Sin impresora, las comandas solo se ven en pantalla.",
+        "2": "«Impresora de prueba (solo escribe en el registro)» es una impresora de pruebas que no imprime nada en papel.",
+        "3": "«No tienes acceso a la impresión de cocina.» significa que tu rol no tiene el permiso de impresión.",
+        "4": "Añadir, editar, probar e «Imprimir ahora los trabajos en espera» requieren el permiso de gestión de impresoras."
+      }
+    },
+    "settings": {
+      "title": "Guía de ajustes de cocina",
+      "intro": "Reglas de tiempo de la cocina de la sucursal (tiempo objetivo, colores del reloj, hora punta, recuperar, tiempos), los valores e impresoras de cada estación, y la impresora y el papel de este dispositivo.",
+      "story": "Como jefe de cocina, quiero fijar cuánto debe tardar cada estación y cuándo avisa el reloj, para que el equipo vea de un vistazo qué pedidos se retrasan.",
+      "flows": {
+        "branch": {
+          "title": "Fijar los valores de la sucursal",
+          "steps": {
+            "1": "En «Valores predeterminados de la sucursal», escribe el «Tiempo objetivo (minutos)».",
+            "2": "Fija «Ámbar a partir de (% del objetivo)» y «Rojo a partir de (% del objetivo)»; el rojo debe ser mayor que el ámbar.",
+            "3": "Fija «Hora punta desde (comandas abiertas)» y «Fin de hora punta por debajo de (% del nivel de hora punta)».",
+            "4": "Fija «Recuperar permitido durante (segundos)» y «Siguiente tiempo tras (segundos)».",
+            "5": "Activa o desactiva «Retener los tiempos siguientes» y toca «Guardar»."
+          },
+          "example": "Objetivo 12 minutos, ámbar al 70 %, rojo al 100 %, hora punta desde 15 comandas, recuperar durante 90 segundos.",
+          "result": "Los relojes de todas las comandas siguen los nuevos valores."
+        },
+        "station": {
+          "title": "Dar a una estación sus valores e impresoras",
+          "steps": {
+            "1": "En «Estaciones», toca el lápiz de una estación.",
+            "2": "Rellena solo lo que cambie: «Tiempo objetivo (minutos)», ámbar, rojo, «Hora punta desde». Deja un campo vacío para usar el valor de la sucursal.",
+            "3": "Elige la «Impresora» y una «Impresora de reserva» distinta.",
+            "4": "Toca «Guardar»."
+          },
+          "example": "«Parrilla»: objetivo 15 minutos, impresora «Impresora parrilla», reserva «Impresora pase».",
+          "result": "Los valores tomados de la sucursal llevan la insignia «Predeterminado»."
+        },
+        "device": {
+          "title": "Ajustar la impresora y el papel de esta pantalla",
+          "steps": {
+            "1": "En «Impresora y papel», elige cómo este dispositivo llega a la impresora: «Impresora del sistema», «Impresora de red», «Bluetooth» o «USB».",
+            "2": "Para una impresora de red, escribe la «Dirección IP de la impresora» y el «Puerto».",
+            "3": "Elige el «Papel» (80 mm, 58 mm, A4 o A5) y las «Copias de cada impresión».",
+            "4": "Toca «Imprimir página de prueba»."
+          },
+          "example": "Impresora de red 192.168.1.60, puerto 9100, papel 80 mm, 1 copia.",
+          "result": "Guardado solo en este dispositivo."
+        }
+      },
+      "tips": {
+        "1": "«Puedes ver estos ajustes, pero no cambiarlos.» significa que tu rol no puede configurar estaciones.",
+        "2": "La impresora de reserva se usa tras 3 intentos fallidos en la principal.",
+        "3": "Las impresoras de estación imprimen comandas por la cola del servidor; «Impresora y papel» es solo para lo que esta pantalla imprime por sí misma.",
+        "4": "Con «Retener los tiempos siguientes» activado, solo el primer tiempo se envía de inmediato; los demás esperan a ser lanzados."
+      }
+    },
+    "archive": {
+      "title": "Guía del archivo de cocina",
+      "intro": "Lo que la cocina terminó: cada vez que un artículo quedó listo, se sirvió o se canceló, más las líneas antiguas archivadas automáticamente.",
+      "story": "Como encargado de cocina, quiero revisar lo que cada estación preparó y canceló para responder a una queja o revisar un turno.",
+      "flows": {
+        "search": {
+          "title": "Consultar el archivo",
+          "steps": {
+            "1": "Fija «Desde» y «Hasta» (hoy en ambos por defecto) y toca «Actualizar».",
+            "2": "Elige una «Estación» arriba para ver solo sus líneas, o «Todas las estaciones».",
+            "3": "Lee la tabla: «Hora», «Pedido», «Artículo», «Qué pasó» y «Estación»."
+          },
+          "example": "De ayer a hoy, estación «Parrilla»: pedido #18, 1 × Kebab, «Cancelado» a las 21:40.",
+          "result": "Las líneas más recientes aparecen primero."
+        }
+      },
+      "tips": {
+        "1": "La fecha inicial debe ser igual o anterior a la final.",
+        "2": "Las líneas aparecen aquí cuando están listas, servidas o canceladas; el trabajo abierto sigue en «En vivo».",
+        "3": "«Archivado automáticamente» marca líneas antiguas cerradas por el proceso nocturno."
+      }
+    }
+  }
+}

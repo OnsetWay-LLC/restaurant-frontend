@@ -38,6 +38,11 @@
         "label": "Entrepôt d'établissement",
         "short": "Établissement",
         "description": "Appartient à un établissement — sa cuisine, son bar ou sa réserve."
+      },
+      "store": {
+        "label": "Réserve de la succursale",
+        "short": "Réserve",
+        "description": "Les étagères de la succursale dans le restaurant. Créée avec la succursale ; elle ne s’ajoute pas à la main."
       }
     },
     "columns": {
@@ -184,7 +189,8 @@
       "success": "« {{name}} » a été restauré.",
       "bannerTitle": "Cet entrepôt est archivé",
       "bannerHint": "Il est masqué des listes et inutilisable jusqu'à sa restauration."
-    }
+    },
+    "storeOf": "Réserve — {{branch}}"
   },
   "detail": {
     "back": "Entrepôts",
@@ -298,7 +304,7 @@
     "types": {
       "receive": {
         "label": "Réception",
-        "description": "Du stock est entré (une livraison)."
+        "description": "Stock initial déjà présent."
       },
       "issue": {
         "label": "Sortie",
@@ -323,6 +329,10 @@
       "production": {
         "label": "Fabrication",
         "description": "Un lot fait à partir d'une recette de préparation, ou son annulation."
+      },
+      "supplier_return": {
+        "label": "Retour fournisseur",
+        "description": "Sortie de stock d'un retour d'achat comptabilisé (créée par le système)."
       }
     },
     "columns": {
@@ -447,7 +457,13 @@
         "explainer": "Une réception, c'est du stock neuf venant de l'extérieur. Pour déplacer du stock entre vos entrepôts, utilisez une demande de transfert.",
         "noSupplierLinks": "« {{name}} » ne reçoit pas de fournisseurs — son stock arrive par demande de transfert.",
         "requestTransfer": "Demander un transfert vers cet entrepôt",
-        "allowedSuppliers": "Fournisseurs autorisés à livrer ici : {{names}}."
+        "allowedSuppliers": "Fournisseurs autorisés à livrer ici : {{names}}.",
+        "useGoodsReceipt": "La réception d'un fournisseur se fait dans Achats → Réceptions de marchandises",
+        "openGoodsReceipts": "Ouvrir les réceptions de marchandises"
+      },
+      "store": {
+        "title": "Va dans : {{name}} — {{branch}}",
+        "hint": "Cette succursale n’a pas d’entrepôt : la marchandise va sur les étagères du restaurant. Choisissez l’étagère ci-dessous."
       }
     },
     "reasonLine": "Note : {{reason}}",
@@ -519,7 +535,12 @@
       "another": "En saisir un autre",
       "done": "Terminé",
       "shelf": "Étagère {{shelf}}",
-      "entry": "Écriture comptable"
+      "entry": "Écriture comptable",
+      "voucher": "Bon automatique"
+    },
+    "docs": {
+      "voucher": "Bon",
+      "entry": "Écriture"
     }
   },
   "items": {
@@ -575,7 +596,8 @@
       "batches": "Lots et péremption",
       "createdAt": "Créé le",
       "updatedAt": "Mis à jour le",
-      "allowNegative": "Autoriser le stock négatif"
+      "allowNegative": "Autoriser le stock négatif",
+      "barcode": "Code-barres (facultatif)"
     },
     "scope": {
       "restaurant": {
@@ -619,7 +641,17 @@
         "baseUnitRequired": "Choisissez l'unité de base."
       },
       "negativeOn": "Cet article peut passer sous zéro — seulement si les réglages du stock l'autorisent aussi.",
-      "negativeOff": "Impossible de sortir plus que ce que vous avez."
+      "negativeOff": "Impossible de sortir plus que ce que vous avez.",
+      "barcodeHint": "Scannez ou saisissez le code-barres de l’unité de base. Ceux des autres unités se trouvent dans l’onglet « Codes-barres d’achat » de l’article.",
+      "barcodeDetected": "Type détecté : {{type}}. Il est enregistré sur l’unité de base.",
+      "barcodeShape": "Utilisez 3 à 60 lettres, chiffres, « - » ou « . ».",
+      "barcodeFailed": "L’article a été enregistré, mais le code-barres n’a pas été ajouté. Ajoutez-le depuis l’onglet « Codes-barres d’achat ».",
+      "barcodeTypes": {
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upc": "UPC",
+        "code128": "Code 128"
+      }
     },
     "archive": {
       "title": "Archiver {{name}} ?",
@@ -833,6 +865,13 @@
       "expired_one": "{{count}} périmé",
       "expired_other": "{{count}} périmés",
       "seeAll": "Tout voir"
+    },
+    "receiveKinds": {
+      "opening": "Stock d’ouverture",
+      "supplier": "D’un fournisseur",
+      "supplierNamed": "Du fournisseur : {{name}}",
+      "transfer": "Transfert entrant",
+      "adjustment": "Ajustement en plus"
     }
   },
   "settings": {
@@ -860,6 +899,11 @@
     "errors": {
       "daysWhole": "Saisissez un nombre entier de jours.",
       "daysMax": "3650 jours au maximum."
+    },
+    "autoVoucher": {
+      "title": "Créer un bon automatique pour les mouvements directs",
+      "on": "Une sortie, une perte, un ajustement ou un stock initial crée de lui-même un bon comptabilisé.",
+      "off": "Les mouvements directs ne créent pas de bon."
     }
   },
   "locations": {
@@ -1217,7 +1261,13 @@
       "pendingTitle": "En attente d’approbation",
       "pendingStep": "Niveau {{n}} sur {{total}} — {{name}}. Non modifiable pendant l’attente."
     },
-    "reservedShortfall": "Seulement {{available}} peut être sorti : {{reserved}} des {{onHand}} en stock sont réservés (demandé : {{requested}})."
+    "reservedShortfall": "Seulement {{available}} peut être sorti : {{reserved}} des {{onHand}} en stock sont réservés (demandé : {{requested}}).",
+    "automatic": {
+      "badge": "Automatique",
+      "noReference": "Automatique — sans numéro de référence",
+      "noticeTitle": "Bon automatique",
+      "noticeDescription": "Le système a créé et comptabilisé ce bon de lui-même à partir d'un mouvement de stock direct (sortie, perte, ajustement ou stock initial) ; il n'a donc pas de numéro de référence."
+    }
   },
   "voucherTypes": {
     "title": "Types de bons",
@@ -1283,7 +1333,8 @@
       "open": "En cours",
       "posted": "Validé",
       "cancelled": "Annulé",
-      "pending_approval": "En attente d’approbation"
+      "pending_approval": "En attente d’approbation",
+      "reversed": "Annulé"
     },
     "type": {
       "full": {
@@ -1383,7 +1434,9 @@
       "rejectedTitle": "Refusé — à recompter",
       "rejectedDescription": "Motif : {{reason}}. Corrigez les quantités puis renvoyez-le.",
       "pendingTitle": "En attente d’approbation",
-      "pendingStep": "Niveau {{n}} sur {{total}} — {{name}}. Les quantités sont figées pendant l’attente."
+      "pendingStep": "Niveau {{n}} sur {{total}} — {{name}}. Les quantités sont figées pendant l’attente.",
+      "reversedTitle": "Annulé {{date}}",
+      "reversedReason": "Motif : {{reason}}"
     },
     "stats": {
       "counted": "Comptées",
@@ -1428,6 +1481,14 @@
         "description": "Chaque ligne doit être comptée. L’entrepôt reste gelé jusqu’à ce que la dernière signature comptabilise l’inventaire, ou qu’il soit annulé.",
         "confirm": "Envoyer",
         "success": "Inventaire {{number}} envoyé pour approbation."
+      },
+      "reverse": {
+        "button": "Annuler l'inventaire",
+        "title": "Annuler l'inventaire {{number}} ?",
+        "description": "Tous les ajustements de cet inventaire et leurs écritures sont annulés ; les soldes reviennent à l'état d'avant. Impossible si le stock a été utilisé depuis.",
+        "confirm": "Annuler l'inventaire",
+        "success": "Inventaire {{number}} annulé.",
+        "insufficient": "Annulation impossible : une partie du stock compté a été utilisée après l'inventaire."
       }
     },
     "add": {

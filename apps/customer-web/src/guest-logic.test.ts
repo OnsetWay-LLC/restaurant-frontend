@@ -18,6 +18,7 @@ import {
   readSlots,
   serviceLines,
   tableLabel,
+  tableQrAccess,
   tokenFromHash,
 } from "./guest-logic";
 
@@ -120,5 +121,34 @@ describe("tableLabel", () => {
   it("a table named in words shows as it is", () => {
     expect(tableLabel("طاولة 1", t)).toBe("طاولة 1");
     expect(tableLabel(" Terrace 2 ", t)).toBe("Terrace 2");
+  });
+});
+
+describe("tableQrAccess (table QR mode)", () => {
+  it("menu_and_call: the menu to look at, never ordering", () => {
+    expect(tableQrAccess({ table_qr_mode: "menu_and_call", order_start: "anytime", can_order: true })).toEqual({ menuOnly: true, canOrder: false, waitsForWaiter: false });
+  });
+
+  it("order + anytime: ordering on an empty table too", () => {
+    expect(tableQrAccess({ table_qr_mode: "order", order_start: "anytime", can_order: false })).toEqual({ menuOnly: false, canOrder: true, waitsForWaiter: false });
+  });
+
+  it("after the waiter opens (or an older server): can_order decides", () => {
+    expect(tableQrAccess({ table_qr_mode: "order", order_start: "after_waiter_opens", can_order: false })).toEqual({ menuOnly: false, canOrder: false, waitsForWaiter: true });
+    expect(tableQrAccess({ can_order: true })).toEqual({ menuOnly: false, canOrder: true, waitsForWaiter: false });
+    expect(tableQrAccess({})).toEqual({ menuOnly: false, canOrder: true, waitsForWaiter: false });
+    expect(tableQrAccess(null).canOrder).toBe(true);
+  });
+});
+
+describe("the owner's booking limits on the booking link", () => {
+  it("reads them from the availability reply or the too-large error; anything else → unknown", async () => {
+    const { readBookingRules } = await import("./guest-logic");
+
+    expect(readBookingRules({ slots: [], max_party_size: 12, advance_days: 30 })).toEqual({ maxParty: 12, advanceDays: 30 });
+    expect(readBookingRules({ code: "DRC_PARTY_TOO_LARGE", max_party_size: 12 })).toEqual({ maxParty: 12, advanceDays: null });
+    expect(readBookingRules({ advance_days: 0 })).toEqual({ maxParty: null, advanceDays: 0 });
+    expect(readBookingRules({ max_party_size: 0, advance_days: -1 })).toEqual({ maxParty: null, advanceDays: null });
+    expect(readBookingRules(null)).toEqual({ maxParty: null, advanceDays: null });
   });
 });

@@ -18,6 +18,7 @@ import {
   Pencil,
   Printer,
   ShoppingBag,
+  Store,
   Trash2,
   Undo2,
   UserRound,
@@ -109,6 +110,13 @@ import {
 import {
   toast,
 } from "@onsetway/ui";
+import {
+  tableLabel,
+} from "./table-label";
+
+import {
+  kioskInfo,
+} from "./kiosk-order";
 
 /*
  * ==========================================
@@ -160,8 +168,9 @@ export function OrderPanel({ ctl, images, undoLeftMs, onUndo, customerName }: { 
   const type = (order?.order_type ?? pos.draft.type) as CounterOrderType;
   const tableCode = order?.table?.code ?? pos.draft.tableCode;
   const discounts = order?.discounts.filter((row) => row.status === "active") ?? [];
+  const kiosk = kioskInfo(order);
 
-  const title = tableCode ? t("panel.table", { code: tableCode }) : t(`orderType.${type}`, { defaultValue: t("panel.newOrder") });
+  const title = tableCode ? tableLabel(tableCode, t, "panel.table") : t(`orderType.${type}`, { defaultValue: t("panel.newOrder") });
 
   /*
    * The big button.
@@ -212,6 +221,16 @@ export function OrderPanel({ ctl, images, undoLeftMs, onUndo, customerName }: { 
             <IconButton icon={<Pencil className="size-4" />} aria-label={t("panel.editCustomer")} size="sm" onClick={() => ctl.open({ kind: "customer" })} />
           )}
         </div>
+        {order && kiosk.kiosk && (
+          <div role={kiosk.counterDue ? "status" : undefined} className={kiosk.counterDue ? "flex items-center gap-2 rounded-xl border-2 border-warning bg-warning/10 px-3 py-2" : "flex"}>
+            <Badge variant={kiosk.counterDue ? "warning" : "neutral"}>
+              <Store aria-hidden="true" className="size-3.5" />
+              {kiosk.counterDue ? t("kiosk.payAtCounter") : t("kiosk.badge")}
+            </Badge>
+            {kiosk.guestName && <bdi className="type-caption font-semibold text-fg">{kiosk.guestName}</bdi>}
+            {kiosk.counterDue && <span className="type-caption text-fg-secondary">{t("kiosk.collectHint")}</span>}
+          </div>
+        )}
         {order && (
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => ctl.open({ kind: "customer" })} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-surface-muted px-3 type-caption text-fg hover:border-brand-primary">
@@ -426,7 +445,7 @@ export function OrderPanel({ ctl, images, undoLeftMs, onUndo, customerName }: { 
             </Button>
           )}
           {(order?.status === "paid" || order?.status === "closed") && (
-            <Button variant="outline" className="flex-1 rounded-xl" onClick={() => void (order.provisional || order.id.startsWith("local-") ? printProvisional(order, ctl.payments) : print(order.id))}>
+            <Button variant="outline" className="flex-1 rounded-xl" onClick={() => void (order.provisional || order.id.startsWith("local-") ? printProvisional(order, ctl.payments) : print(order.id, order.tracker_token))}>
               <Printer aria-hidden="true" className="size-4" />
               {t("panel.print")}
             </Button>

@@ -156,5 +156,73 @@
     "hint": "请带国家区号，例如 +962 79 123 4567。",
     "invalid": "请输入带区号的号码：+ 加 7–15 位数字。",
     "legacy": "以旧格式保存。保存时将改为国际格式。"
+  },
+  "bookingMessage": {
+    "people_other": "{{count}} 位",
+    "composer": {
+      "ready": "现成消息",
+      "language": "消息语言",
+      "text": "消息内容",
+      "fieldsHint": "点击信息可插入到光标处（仅一次）；再次点击即可移除。会为每位客人自动填写。",
+      "preview": "客人将看到的内容",
+      "empty": "请编写消息或选择现成消息。",
+      "addField": "将{{field}}加入消息",
+      "removeField": "从消息中移除{{field}}",
+      "custom": "自定义消息"
+    },
+    "fields": {
+      "name": "客人姓名",
+      "phone": "客人电话",
+      "restaurant": "餐厅名称",
+      "date": "日期",
+      "time": "时间",
+      "people": "人数",
+      "code": "预订码",
+      "table": "餐桌"
+    },
+    "presets": {
+      "formal": {
+        "label": "正式",
+        "text": "{name}您好：\n我们确认您在{restaurant}的预订：{date} {time}，{people}。\n预订码：{code}\n请问您会到店吗？回复“是”确认，如有变动请告诉我们。"
+      },
+      "friendly": {
+        "label": "亲切",
+        "text": "{name}您好 👋\n您在{restaurant}的座位已预订：{date} {time}（{people}）。到时见？✅"
+      },
+      "reminder": {
+        "label": "提醒",
+        "text": "{restaurant}提醒：您的预订在今天 {time}，{people}。\n如计划有变，请回复我们以便安排给其他客人。预订码 {code}。"
+      },
+      "short": {
+        "label": "简短",
+        "text": "{restaurant}：请确认您 {date} {time} 的预订？预订码 {code}"
+      }
+    },
+    "contact": {
+      "call": "致电",
+      "callNamed": "致电{{name}}",
+      "whatsapp": "WhatsApp",
+      "whatsappNamed": "通过 WhatsApp 联系{{name}}",
+      "noPhone": "无电话"
+    },
+    "sheet": {
+      "title": "通过 WhatsApp 确认{{name}}的预订",
+      "description": "可按需修改消息，随后会在本设备的 WhatsApp 中打开以便发送。",
+      "close": "关闭",
+      "send": "在 WhatsApp 中打开"
+    },
+    "settings": {
+      "title": "预订确认消息（WhatsApp）",
+      "hint": "团队用于确认预订的消息。可自行编写或从现成消息开始；每位客人的信息会自动填写。",
+      "default": "未编写消息：将使用“{{preset}}”消息。",
+      "reset": "从正式消息开始",
+      "save": "保存消息",
+      "saved": "确认消息已保存。"
+    },
+    "sample": {
+      "name": "Ahmad",
+      "restaurant": "您的餐厅",
+      "table": "6号桌"
+    }
   }
 }

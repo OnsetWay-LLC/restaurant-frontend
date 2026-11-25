@@ -425,5 +425,55 @@
       "salaryOwed": "应付给您的工资",
       "advanceOwed": "您尚未归还的预支"
     }
+  },
+  "eosProvision": {
+    "title": "离职补偿准备金",
+    "description": "每月为未参加社会保险的在职员工计提应付的离职补偿：仅计提与此前已计提金额的差额，每个分店一张凭证。",
+    "monthCard": "按月运行",
+    "month": "月份",
+    "monthErrors": {
+      "required": "请选择月份。",
+      "future": "请选择本月或更早的月份。"
+    },
+    "run": "运行计提",
+    "running": "正在运行…",
+    "accountsHint": "必须在账簿中映射离职补偿费用和离职补偿准备金科目。",
+    "confirmTitle": "运行 {{month}} 的离职补偿准备金计提？",
+    "confirmDescription": "凭证将立即过账（离职补偿费用 / 离职补偿准备金）。本月已处理的员工将被跳过。",
+    "confirm": "运行",
+    "cancel": "取消",
+    "done": "已过账 {{month}} 的离职补偿准备金。",
+    "result": {
+      "title": "{{month}} 的结果",
+      "processed": "已处理员工",
+      "skipped": "已跳过（此前已处理）",
+      "total": "过账合计",
+      "entries": "凭证：",
+      "entry": "凭证 {{number}}",
+      "none": "没有新的需要过账的内容。"
+    },
+    "columns": {
+      "employee": "员工",
+      "required": "月末应计",
+      "bookedBefore": "此前已计提",
+      "posted": "本月过账",
+      "entry": "凭证"
+    },
+    "openEntry": "打开凭证",
+    "unknownEmployee": "不在您列表中的员工",
+    "total": "合计",
+    "empty": "{{month}} 尚无计提",
+    "emptyHint": "运行计提以记录本月。",
+    "errors": {
+      "EOS_PERIOD_IN_FUTURE": {
+        "title": "该月份尚未到来",
+        "description": "只能为本月或更早的月份运行计提。"
+      },
+      "ACCOUNT_MAPPING_MISSING": {
+        "title": "离职补偿科目尚未映射",
+        "description": "请在科目映射中映射离职补偿费用和离职补偿准备金科目，然后重新运行。",
+        "action": "打开科目映射"
+      }
+    }
   }
 }

@@ -27,13 +27,37 @@ export interface ItemPictureProps {
   mediaBase?: string;
   cutout?: boolean;
   className?: string;
+
+  /*
+   * How wide the picture is drawn (CSS `sizes`),
+   * so a phone picks a small file when the
+   * server offers several (`srcSet`).
+   */
+  sizes?: string;
+  srcSet?: string;
+
+  /*
+   * On screen at once (a cover, the open
+   * item): load now instead of when near.
+   */
+  eager?: boolean;
 }
 
-export function ItemPicture({ name, imageUrl, art, mediaBase, cutout = false, className = "" }: ItemPictureProps) {
+export function ItemPicture({ name, imageUrl, art, mediaBase, cutout = false, className = "", sizes, srcSet, eager = false }: ItemPictureProps) {
   const src = mediaUrl(imageUrl, mediaBase);
 
   if (src) {
-    return <img src={src} alt="" loading="lazy" decoding="async" className={`${cutout ? "object-contain" : "object-cover"} ${className}`} />;
+    return (
+      <img
+        src={src}
+        srcSet={srcSet}
+        sizes={srcSet ? sizes : undefined}
+        alt=""
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className={`${cutout ? "object-contain" : "object-cover"} ${className}`}
+      />
+    );
   }
 
   if (art) {

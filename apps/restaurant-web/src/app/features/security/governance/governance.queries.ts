@@ -22,6 +22,7 @@ import {
 import {
   toConflicts,
   toFieldResources,
+  toSodDocuments,
   type FieldAccess,
   type FieldRule,
   type RoleMatrix,
@@ -102,6 +103,20 @@ export function useSodRules() {
   return useQuery({
     queryKey: [...KEY, "sod-rules"],
     queryFn: async () => listOf<SodRule>((await api().get("/security/sod-rules")).data),
+  });
+}
+
+/*
+ * Steps a same-document rule can use
+ * (catalog, 2026-11-15).
+ */
+export function useSodActions(enabled = true) {
+  return useQuery({
+    queryKey: [...KEY, "sod-actions"],
+    queryFn: async () => toSodDocuments((await api().get("/security/sod-actions")).data),
+    enabled,
+    staleTime: 10 * 60_000,
+    retry: false,
   });
 }
 

@@ -1,17 +1,34 @@
 import {
+  i18n,
+} from "@onsetway/i18n";
+
+import {
   currentReportPaper,
   withReportPaper,
 } from "../../lib/report-paper";
+
+import {
+  withReportFooter,
+} from "../../lib/report-footer";
 
 /*
  * Print a self-contained HTML page (a receipt,
  * an invoice, a statement) through a hidden
  * iframe, then remove it. The page takes the
  * paper size chosen on the letterhead (current
- * branch, else the restaurant, else A4).
+ * branch, else the restaurant, else A4), and
+ * ends with the report footer (the system line
+ * + when it was issued, in the reader's
+ * language and the branch's zone) unless the
+ * page already has it (backend reports).
  */
-export function printHtml(html: string): void {
-  void currentReportPaper().then((paper) => printNow(withReportPaper(html, paper)));
+export function printHtml(html: string, footer: { lang?: string; timeZone?: string | null } = {}): void {
+  const withFooter = withReportFooter(html, {
+    lang: footer.lang ?? i18n.resolvedLanguage ?? "en",
+    timeZone: footer.timeZone,
+  });
+
+  void currentReportPaper().then((paper) => printNow(withReportPaper(withFooter, paper)));
 }
 
 function printNow(html: string): void {

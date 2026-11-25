@@ -17,7 +17,9 @@
     "drawer": "Vardiya ve kasa",
     "reports": "Raporlar",
     "device": "Cihaz",
-    "lock": "Ekranı kilitle"
+    "lock": "Ekranı kilitle",
+    "online": "Çevrim içi siparişler",
+    "bookings": "Rezervasyonlar"
   },
   "top": {
     "search": "Menüde ara",
@@ -54,7 +56,10 @@
     "modeAccount": "Hesabınız",
     "registered": "Cihaz anahtarı kaydedildi",
     "yes": "Evet",
-    "no": "Hayır"
+    "no": "Hayır",
+    "branchPrinters": "Şube yazıcıları",
+    "branchPrintersHint": "Yönetim uygulamasındaki kurulum adımlarıyla fiş, mutfak veya etiket yazıcısı ekleyin.",
+    "addPrinter": "Yazıcı ekle"
   },
   "lock": {
     "title": "PIN'inizi girin",
@@ -438,7 +443,8 @@
     "thanks": "Ziyaretiniz için teşekkürler",
     "copy": "KOPYA {{stamp}}",
     "taxNumber": "Vergi no.",
-    "commercialRegister": "Ticaret sicil"
+    "commercialRegister": "Ticaret sicil",
+    "trackOrder": "Siparişinizi takip edin 📱"
   },
   "refund": {
     "title": "İade",
@@ -502,6 +508,7 @@
     "empty": "Burada sipariş yok",
     "filter": {
       "open": "Açık",
+      "kiosk": "Kiosk · bekliyor",
       "parked": "Beklemede",
       "paid": "Ödenen",
       "all": "Tümü"
@@ -1152,5 +1159,93 @@
     "shortPlain": "Ürünlerden biri için yeterli stok yok. Mutfağa hiçbir şey gönderilmedi.",
     "shortPay": "{{item}} için yeterli stok yok. Gönderilmemiş ürünler gönderilmedi ve ödeme alınmadı. Sipariş hâlâ açık.",
     "shortPayPlain": "Ürünlerden biri için yeterli stok yok. Gönderilmemiş ürünler gönderilmedi ve ödeme alınmadı. Sipariş hâlâ açık."
+  },
+  "kiosk": {
+    "badge": "Kiosk",
+    "payAtCounter": "Kiosk · kasada öde",
+    "collectHint": "Ödemeyi al, sonra mutfağa gönder"
+  },
+  "online": {
+    "title": "Çevrim içi siparişler",
+    "hint": "Restoranın web sitesi ve uygulamasından. Siparişi kabul et; senin olsun ve mutfağa gitsin.",
+    "filter": {
+      "active": "Aktif",
+      "new": "Yeni",
+      "kitchen": "Mutfakta",
+      "ready": "Hazır",
+      "done": "Biten",
+      "all": "Tümü"
+    },
+    "denied": "Çevrim içi siparişleri göremiyorsun",
+    "deniedHint": "Bir yöneticiden “Çevrim içi siparişleri görüntüle” iznini iste.",
+    "emptyNew": "Şu an yeni çevrim içi sipariş yok.",
+    "empty": "Burada sipariş yok.",
+    "status": {
+      "awaiting_payment": "Ödeme bekleniyor",
+      "received": "Yeni — kabul bekliyor",
+      "accepted": "Kabul edildi",
+      "preparing": "Hazırlanıyor",
+      "ready": "Hazır",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal edildi",
+      "rejected": "Reddedildi",
+      "payment_failed": "Ödeme başarısız"
+    },
+    "waited": "{{count}} dk önce",
+    "type": {
+      "delivery": "Teslimat",
+      "pickup": "Gel al",
+      "dine_in": "Restoranda"
+    },
+    "paid": "Ödendi",
+    "cashDue": "Kapıda nakit",
+    "scheduled": "Planlı: {{time}}",
+    "pickupHere": "Misafir şubeden teslim alır.",
+    "deliveryFee": "Teslimat {{fee}}",
+    "rejectReason": "Sebep (misafir görür, isteğe bağlı)",
+    "keep": "Geri",
+    "reject": "Reddet",
+    "accept": "Kabul et ve mutfağa gönder",
+    "openOnTill": "Kasada aç",
+    "needShift": "Sipariş kabul etmek için önce vardiyayı ve kasayı aç.",
+    "sent": "{{no}} siparişi kabul edildi ve mutfağa gönderildi.",
+    "rejected": "{{no}} siparişi reddedildi.",
+    "note": {
+      "web": "Çevrim içi",
+      "delivery": "Teslimat",
+      "pickup": "Şubeden teslim"
+    },
+    "alarm": {
+      "title": "Yeni çevrim içi sipariş {{no}}",
+      "more": "Bekleyen: {{count}}",
+      "open": "Siparişi gör",
+      "sound": "Sesi aç"
+    }
+  },
+  "bookings": {
+    "title": "Masa rezervasyonları",
+    "summary": "Rezervasyon: {{count}} · Kişi: {{people}}",
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "denied": "Rezervasyonları göremiyorsun",
+    "deniedHint": "Bir yöneticiden “Masa rezervasyonlarını yönet” iznini iste.",
+    "empty": "Bu gün için rezervasyon yok.",
+    "inMinutes": "{{count}} dk sonra",
+    "dueNow": "Şimdi geliyor",
+    "group": {
+      "soon": "Bir saat içinde",
+      "now": "Salonda",
+      "later": "Bugün daha sonra",
+      "past": "Bitti"
+    },
+    "status": {
+      "cancelled": "İptal edildi",
+      "completed": "Tamamlandı",
+      "no_show": "Gelmedi",
+      "seated": "Oturdu"
+    },
+    "noName": "İsimsiz",
+    "people": "Kişi: {{count}}",
+    "code": "Kod {{code}}"
   }
 }

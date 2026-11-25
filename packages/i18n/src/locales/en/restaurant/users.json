@@ -192,11 +192,6 @@
       "description": "This role has permissions for shared restaurant data (accounting, units, the item catalogue or settings), which work for the whole restaurant only. Given on branches, these won't work for the user — choose “Whole restaurant” if they need them:"
     },
     "headOfficeIsBranch": "The head office is a branch like the others: choosing it doesn't mean the whole restaurant.",
-    "cfo": {
-      "title": "The CFO holds one role only",
-      "cfoHasOnlyCfo": "This user is the CFO. The CFO can't have any other role.",
-      "cfoNeedsNoOtherRoles": "This user already has other roles. Remove them first: the CFO can't have any other role."
-    },
     "cfoActor": {
       "title": "You can give accountant roles only",
       "description": "As CFO you give and take back the branch accountant and head-office accountant roles. Other roles are managed by the owner."
@@ -206,6 +201,13 @@
       "hqAccountantWholeRestaurant": "The head-office accountant is given for the whole restaurant.",
       "pickBranch": "Choose a branch",
       "oneBranchHint": "A branch accountant works on one branch only."
+    },
+    "cfoTaken": {
+      "title": "The CFO role is already taken",
+      "description": "{{name}} holds the CFO role now. Only one person can be CFO: take the role back from them first, then give it here.",
+      "short": "Someone else is already the CFO.",
+      "someone": "another user",
+      "open": "Open their roles"
     }
   },
   "permissions": {

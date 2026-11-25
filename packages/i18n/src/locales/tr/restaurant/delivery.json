@@ -239,8 +239,13 @@
       "eta_one": "1 dakika",
       "eta_other": "{{count}} dakika",
       "belowMin": "Minimum siparişin altında ({{min}}): {{missing}} daha gerekli.",
-      "alsoIn": "Ayrıca şunların içinde: {{list}}"
-    }
+      "alsoIn": "Ayrıca şunların içinde: {{list}}",
+      "pickPlace": "Bu adda birden fazla yer bulduk. Doğru olanı seç:",
+      "notFoundOnMap": "Bu ad haritada bulunamadı, bu yüzden yalnızca adla kontrol edildi (mahalle listesi bölgelerine uyar). Çizilmiş bir bölgeyi kontrol etmek için haritaya tıkla."
+    },
+    "onlineOff": "Bu şube çevrim içi teslimat siparişi almıyor",
+    "onlineOffHint": "Bu şube için “Çevrim içi sipariş al” ve “Teslimat” açılana kadar buradaki bölgeler çevrim içi müşterilere ulaşmaz.",
+    "openOnline": "Çevrim içi sipariş ayarları"
   },
   "providers": {
     "title": "Teslimat şirketleri",

@@ -71,6 +71,9 @@ import type {
   CounterOrderType,
   FloorTable,
 } from "./pos-types";
+import {
+  tableLabel,
+} from "./table-label";
 
 /*
  * ==========================================
@@ -333,7 +336,7 @@ function TableSheet({ table, members, onClose, onChanged }: { table: FloorTable 
   return (
     <Sheet open={table !== null} onOpenChange={(value) => !value && onClose()}>
       {table && (
-        <SheetContent size="sm" title={t("floor.tableTitle", { code: table.code })} description={t("floor.seats", { count: table.seats })} closeLabel={t("common.close")}>
+        <SheetContent size="sm" title={tableLabel(table.code, t, "floor.tableTitle")} description={t("floor.seats", { count: table.seats })} closeLabel={t("common.close")}>
           <SheetBody className="space-y-5">
             <Badge variant={tableTone(table)}>{t(`tableStatus.${table.status}`)}</Badge>
             {members.length > 0 && <p className="type-body-sm text-fg-secondary">{t("floor.mergedWith", { codes: members.map((row) => row.code).join("، ") })}</p>}

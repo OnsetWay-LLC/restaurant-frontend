@@ -1,0 +1,566 @@
+{
+  "title": "Configurar uma impressora",
+  "titleResume": "Concluir a configuração de {{name}}",
+  "description": "Indique a impressora, o que imprime e quem a usa, escolha o papel e o que aparece nele.",
+  "editTitle": "{{name}}",
+  "editDescription": "Altere qualquer secção, confira o papel ao lado e guarde.",
+  "readOnly": "Pode ver as definições da impressora, mas não alterá-las.",
+  "recommended": "Recomendado",
+  "purposeChange": "Mudar o que imprime mantém o tamanho do papel e ativa os elementos do novo papel.",
+  "saved": "{{name}} está configurada e pronta.",
+  "savedEdit": "{{name}} guardada.",
+  "notFound": "Esta impressora já não está nesta filial.",
+  "finishHint": "O papel desta impressora ainda não está configurado. Confira cada separador e clique em «Guardar e ativar».",
+  "restored": {
+    "title": "Guardámos a sua configuração por terminar.",
+    "body": "Continue onde parou ou recomece.",
+    "startOver": "Recomeçar"
+  },
+  "nav": {
+    "label": "Passos da configuração",
+    "tabs": "Secções da impressora",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "saveNext": "Guardar impressora e continuar",
+    "finish": "Guardar e ativar",
+    "save": "Guardar alterações",
+    "edit": "Editar",
+    "cancel": "Cancelar",
+    "toList": "Voltar às impressoras",
+    "progress": "Passo {{step}} de {{total}}",
+    "needsLook": "precisa de revisão"
+  },
+  "steps": {
+    "purpose": {
+      "title": "O que vai imprimir?",
+      "short": "O que imprime",
+      "hint": "Cada impressora imprime um tipo de papel. Escolha-o e os passos seguintes adaptam-se."
+    },
+    "printer": {
+      "title": "A impressora",
+      "short": "Impressora",
+      "hint": "Dê-lhe um nome e indique como está ligada. É guardada ao continuar, para poder imprimir uma página de teste."
+    },
+    "users": {
+      "title": "Quem a usa?",
+      "short": "Quem a usa",
+      "hint": "Escolha os dispositivos ou postos que imprimem nesta impressora."
+    },
+    "paper": {
+      "title": "Papel",
+      "short": "Papel",
+      "hint": "O papel colocado na impressora e quantas cópias saem."
+    },
+    "content": {
+      "title": "O que aparece no papel",
+      "short": "O que aparece",
+      "hint": "Ative ou desative cada elemento e veja o papel mudar."
+    },
+    "texts": {
+      "title": "Idioma e textos",
+      "short": "Idioma e textos",
+      "hint": "O idioma do papel e as suas frases de encerramento."
+    },
+    "review": {
+      "title": "Rever e testar",
+      "short": "Rever e testar",
+      "hint": "Reveja tudo, imprima um talão de teste e depois guarde e ative."
+    }
+  },
+  "purposes": {
+    "kiosk_receipts": {
+      "title": "Talões do quiosque",
+      "description": "O talão que o cliente leva do quiosque de autoatendimento."
+    },
+    "customer_receipts": {
+      "title": "Talões da caixa",
+      "description": "O talão ou a fatura impressos na caixa."
+    },
+    "kitchen_tickets": {
+      "title": "Talões de cozinha",
+      "description": "O talão do pedido com que cada posto da cozinha prepara."
+    },
+    "reports": {
+      "title": "Relatórios",
+      "description": "Fechos e relatórios impressos a partir dos ecrãs."
+    },
+    "labels": {
+      "title": "Etiquetas",
+      "description": "Autocolantes para copos e sacos com o artigo e o número do pedido."
+    }
+  },
+  "printer": {
+    "name": "Nome da impressora",
+    "nameHint": "Para que todos saibam qual é, por exemplo «Impressora quiosque 1».",
+    "nameError": "Use de 2 a 100 caracteres.",
+    "branch": "Filial",
+    "branchError": "Escolha a filial.",
+    "connection": "Como está ligada?",
+    "connections": {
+      "network": {
+        "title": "Rede",
+        "description": "Wi-Fi ou cabo, com endereço IP."
+      },
+      "usb": {
+        "title": "USB",
+        "description": "Ligada ao dispositivo que imprime."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "description": "Emparelhada com o dispositivo que imprime."
+      }
+    },
+    "host": "Endereço IP",
+    "hostHint": "Na folha de definições da impressora (mantenha o botão de avanço premido ao ligá-la).",
+    "hostRequired": "Introduza o endereço IP da impressora.",
+    "hostError": "Use um endereço IP como 192.168.1.50, sem espaços.",
+    "port": "Porta",
+    "portHint": "Normalmente 9100.",
+    "portError": "Use uma porta de 1 a 65535.",
+    "device": "Dispositivo a que está ligada",
+    "deviceHint": {
+      "usb": "O quiosque ou o dispositivo de caixa onde o cabo da impressora está ligado. O seu navegador imprime nela, por isso defina-a como impressora predefinida do Windows nesse dispositivo.",
+      "bluetooth": "O quiosque ou o dispositivo de caixa emparelhado com a impressora. O seu navegador imprime nela, por isso defina-a como impressora predefinida nesse dispositivo."
+    },
+    "deviceError": "Escolha o dispositivo a que a impressora está ligada.",
+    "isDefault": "Impressora predefinida para este fim",
+    "isDefaultHint": "Usada para «{{purpose}}» quando nada mais é escolhido. A predefinida anterior perde a marca.",
+    "isDefaultHintWizard": "Usada para «{{purpose}}» quando nada mais é escolhido. Aplica-se ao guardar e ativar; a predefinida anterior perde a marca.",
+    "defaultBadge": "Predefinida",
+    "active": "Impressora ligada",
+    "activeHint": "Uma impressora desligada não recebe nada.",
+    "mode": {
+      "network": {
+        "title": "O servidor imprime",
+        "body": "Os papéis vão diretamente do servidor para a impressora. Não abre nenhuma janela de impressão no dispositivo."
+      },
+      "device": {
+        "title": "O dispositivo imprime pelo navegador",
+        "body": "O quiosque, a caixa ou o ecrã da cozinha imprime com o próprio navegador, por isso esse dispositivo deve continuar ligado a esta impressora."
+      },
+      "kioskTip": "Num quiosque, abra o Microsoft Edge com esta opção para imprimir talões sem perguntar:"
+    },
+    "devicePlaceholder": "Escolha um dispositivo",
+    "deviceKinds": {
+      "kiosk": "Quiosque: {{name}}",
+      "terminal": "Caixa: {{name}}"
+    },
+    "deviceNone": "Não há quiosques nem dispositivos de caixa registados nesta filial. Registe primeiro o dispositivo ou ligue a impressora à rede."
+  },
+  "test": {
+    "page": "Imprimir página de teste",
+    "receipt": "Imprimir talão de teste",
+    "pageHintFirst": "A impressora é guardada primeiro e depois é enviada uma página de teste.",
+    "pageHint": "Envie uma página de teste para verificar a ligação.",
+    "receiptHint": "Imprime um exemplo com o papel, os elementos e os textos escolhidos.",
+    "printedPage": "Página de teste enviada para {{name}}.",
+    "printedReceipt": "Talão de teste enviado para {{name}}.",
+    "printedBody": "Confirme que o papel saiu nítido.",
+    "failed": "{{name}} não imprimiu.",
+    "failedBody": "Verifique isto e tente de novo:",
+    "checks": {
+      "network": {
+        "1": "A impressora está ligada, tem papel e a tampa fechada.",
+        "2": "Está na mesma rede que o servidor do restaurante.",
+        "3": "O endereço IP e a porta coincidem com a folha de definições."
+      },
+      "device": {
+        "1": "A impressora está ligada, tem papel e a tampa fechada.",
+        "2": "Está ligada ou emparelhada com o dispositivo.",
+        "3": "O navegador do dispositivo tem esta impressora selecionada."
+      }
+    },
+    "devicePrinted": "Enviado para impressão neste dispositivo.",
+    "devicePrintedBody": "{{name}} imprime a partir do navegador deste dispositivo. Se abrir a janela de impressão, escolha {{name}} e prima Imprimir. Se não sair papel, verifique:",
+    "sheet": {
+      "title": "Página de teste",
+      "body": "Se consegue ler esta linha com clareza, a impressora está ligada a este dispositivo e funciona."
+    }
+  },
+  "users": {
+    "loadError": "Não foi possível carregar a lista. Tente mais tarde.",
+    "kiosks": {
+      "title": "Que quiosques imprimem aqui?",
+      "all": {
+        "title": "Todos os quiosques da filial",
+        "description": "Todos, incluindo os adicionados depois."
+      },
+      "selected": {
+        "title": "Só os quiosques que eu escolher",
+        "description": "Escolha-os abaixo."
+      },
+      "pick": "Quiosques",
+      "none": "Esta filial ainda não tem quiosques. Adicione um nas definições de QR e quiosque.",
+      "pickError": "Escolha pelo menos um quiosque.",
+      "conflict": "Imprime agora em {{name}}. Ao guardar passa para aqui.",
+      "conflictAll": "Alguns quiosques já imprimem noutra impressora de quiosque: {{names}}. Ao guardar passam para aqui."
+    },
+    "stations": {
+      "hint": "Cada posto escolhido imprime os seus talões nesta impressora. Os outros mantêm a sua impressora ou usam a de cozinha predefinida.",
+      "none": "Esta filial ainda não tem postos de cozinha.",
+      "current": "Imprime agora em {{name}}",
+      "otherPrinter": "outra impressora",
+      "noneChosen": "Nenhum posto escolhido: os postos sem impressora usam-na apenas se for a predefinida."
+    },
+    "terminals": {
+      "hint": "As caixas escolhidas imprimem o talão do cliente nesta impressora.",
+      "none": "Esta filial ainda não tem caixas.",
+      "noneChosen": "Nenhuma escolhida: qualquer caixa pode escolher esta impressora."
+    }
+  },
+  "paper": {
+    "size": "Tamanho do papel",
+    "sizes": {
+      "80mm": {
+        "title": "Rolo de 80 mm",
+        "description": "O rolo de talões habitual."
+      },
+      "58mm": {
+        "title": "Rolo de 58 mm",
+        "description": "Um rolo estreito para impressoras pequenas."
+      },
+      "a4": {
+        "title": "Página A4",
+        "description": "Uma página de escritório normal."
+      },
+      "a5": {
+        "title": "Página A5",
+        "description": "Meia página A4."
+      }
+    },
+    "autoCut": "Cortar o papel após cada impressão",
+    "autoCutHint": "Para impressoras com guilhotina.",
+    "copies": "Cópias",
+    "copiesHint": "Quantas cópias são impressas de cada vez.",
+    "copiesCount_one": "{{count}} cópia",
+    "copiesCount_other": "{{count}} cópias",
+    "less": "Menos uma cópia",
+    "more": "Mais uma cópia"
+  },
+  "content": {
+    "intro": "Tudo começa ativado. Desative o que não quiser.",
+    "reset": "Ativar tudo de novo",
+    "locked": "Sempre visível",
+    "lockedHint": "O papel não serve sem isto, por isso não pode ser desativado.",
+    "lockedEinvoice": "Obrigatório por lei enquanto o restaurante emitir faturas eletrónicas.",
+    "orderNumberSize": "Tamanho do número do pedido",
+    "sizes": {
+      "large": "Grande",
+      "normal": "Normal"
+    },
+    "groups": {
+      "header": "Topo do papel",
+      "order": "Detalhes do pedido",
+      "items": "Artigos",
+      "totals": "Totais",
+      "payment": "Pagamento",
+      "codes": "Códigos QR",
+      "footer": "Fundo do papel",
+      "label": "Na etiqueta"
+    },
+    "elements": {
+      "logo": {
+        "label": "Logótipo",
+        "hint": "O logótipo do restaurante no topo."
+      },
+      "restaurant_name": {
+        "label": "Nome do restaurante",
+        "hint": "Como está escrito no perfil do restaurante."
+      },
+      "branch_name": {
+        "label": "Nome da filial",
+        "hint": "A filial que imprimiu."
+      },
+      "address_phone": {
+        "label": "Morada e telefone",
+        "hint": "A morada e o telefone da filial."
+      },
+      "tax_number": {
+        "label": "Número fiscal",
+        "hint": "O número de contribuinte do restaurante."
+      },
+      "order_number": {
+        "label": "Número do pedido",
+        "hint": "O número pelo qual o cliente é chamado."
+      },
+      "order_type": {
+        "label": "Tipo de pedido",
+        "hint": "No local, para levar ou entrega."
+      },
+      "customer_name": {
+        "label": "Nome do cliente",
+        "hint": "O nome dado com o pedido."
+      },
+      "date_time": {
+        "label": "Data e hora",
+        "hint": "Quando o pedido foi feito."
+      },
+      "items": {
+        "label": "Artigos",
+        "hint": "Cada artigo com quantidade e preço."
+      },
+      "modifiers": {
+        "label": "Extras e opções",
+        "hint": "Extras e escolhas sob cada artigo."
+      },
+      "unit_prices": {
+        "label": "Preços unitários",
+        "hint": "O preço de uma unidade sob cada artigo."
+      },
+      "item_notes": {
+        "label": "Notas dos artigos",
+        "hint": "Notas que o cliente escreveu num artigo."
+      },
+      "subtotal": {
+        "label": "Subtotal",
+        "hint": "O total antes de impostos e taxas."
+      },
+      "tax": {
+        "label": "Imposto",
+        "hint": "O valor do imposto."
+      },
+      "total": {
+        "label": "Total",
+        "hint": "O valor a pagar."
+      },
+      "payment_method": {
+        "label": "Forma de pagamento",
+        "hint": "Cartão, dinheiro ou outro."
+      },
+      "card_details": {
+        "label": "Cartão",
+        "hint": "O tipo de cartão e os últimos quatro dígitos."
+      },
+      "auth_code": {
+        "label": "Código de autorização",
+        "hint": "O código devolvido pelo terminal de pagamento."
+      },
+      "txn_ref": {
+        "label": "Referência da transação",
+        "hint": "Para rastrear um pagamento com cartão."
+      },
+      "tracking_qr": {
+        "label": "QR de acompanhamento",
+        "hint": "O cliente lê-o para acompanhar o pedido."
+      },
+      "einvoice_qr": {
+        "label": "QR da fatura eletrónica",
+        "hint": "O código QR da autoridade fiscal."
+      },
+      "thanks_text": {
+        "label": "Frase de agradecimento",
+        "hint": "A sua frase final (no passo seguinte)."
+      },
+      "footer_note": {
+        "label": "Nota no fundo",
+        "hint": "Uma nota curta como horário ou Wi-Fi."
+      },
+      "invoice_number": {
+        "label": "Número da fatura",
+        "hint": "O número da fatura de venda."
+      },
+      "table": {
+        "label": "Mesa",
+        "hint": "A mesa do pedido."
+      },
+      "cashier": {
+        "label": "Operador de caixa",
+        "hint": "Quem recebeu o pagamento."
+      },
+      "discount": {
+        "label": "Desconto",
+        "hint": "Qualquer desconto aplicado."
+      },
+      "service_charge": {
+        "label": "Taxa de serviço",
+        "hint": "O valor do serviço, se houver."
+      },
+      "change_due": {
+        "label": "Troco",
+        "hint": "O troco dado em dinheiro."
+      },
+      "rating_qr": {
+        "label": "QR de avaliação",
+        "hint": "O cliente lê-o para avaliar a visita."
+      },
+      "station_name": {
+        "label": "Nome do posto",
+        "hint": "O posto da cozinha que prepara."
+      },
+      "printed_at": {
+        "label": "Hora de impressão",
+        "hint": "Quando o papel foi impresso."
+      },
+      "guests": {
+        "label": "Número de pessoas",
+        "hint": "Quantas pessoas estão à mesa."
+      },
+      "server_name": {
+        "label": "Empregado",
+        "hint": "Quem registou o pedido."
+      },
+      "order_note": {
+        "label": "Nota do pedido",
+        "hint": "Uma nota sobre todo o pedido, como alergias."
+      },
+      "course": {
+        "label": "Pratos por fases",
+        "hint": "Entradas, pratos principais… em partes separadas."
+      },
+      "seat": {
+        "label": "Lugar",
+        "hint": "Para que lugar é cada artigo."
+      },
+      "printed_by": {
+        "label": "Impresso por",
+        "hint": "O utilizador que imprimiu o relatório."
+      },
+      "page_numbers": {
+        "label": "Números de página",
+        "hint": "«Página 1 de 3» no fundo."
+      },
+      "item_name": {
+        "label": "Nome do artigo",
+        "hint": "O que está no copo ou no saco."
+      }
+    },
+    "warnings": {
+      "tracking_qr_off": "Sem o QR de acompanhamento, os clientes não podem seguir o pedido no telemóvel.",
+      "items_off": "Sem os artigos, o cliente não pode verificar o que pagou.",
+      "narrow_paper": "58 mm é estreito: o código QR e um número de pedido grande ocupam mais papel e leem-se pior."
+    }
+  },
+  "texts": {
+    "language": "Idioma do papel",
+    "guest": {
+      "guest": "O idioma do cliente",
+      "order": "O idioma do pedido",
+      "description": "Cada papel é impresso no idioma em que o pedido foi feito."
+    },
+    "fixed": {
+      "title": "Sempre um idioma",
+      "description": "Todos os papéis são impressos no idioma que escolher."
+    },
+    "fixedLanguage": "Idioma",
+    "hint": "Até {{max}} caracteres por idioma do menu. Vazio: o texto padrão.",
+    "thanks": "Frase de agradecimento",
+    "note": "Nota no fundo",
+    "tooLong": "Até {{max}} caracteres.",
+    "noTexts": "Este papel não tem textos próprios.",
+    "hiddenNote": "Alguns destes textos estão desativados em «O que aparece», por isso não serão impressos."
+  },
+  "review": {
+    "warnings": "Antes de guardar",
+    "allKiosks": "Todos os quiosques da filial",
+    "nobody": "Ninguém escolhido",
+    "anyTerminal": "Qualquer caixa",
+    "noStations": "Nenhum posto (só predefinida)",
+    "shownCount_one": "{{count}} de {{total}} elementos visível",
+    "shownCount_other": "{{count}} de {{total}} elementos visíveis",
+    "textsCount_one": "{{count}} texto próprio",
+    "textsCount_other": "{{count}} textos próprios",
+    "autoCutOn": "corte após cada impressão",
+    "autoCutOff": "sem corte"
+  },
+  "preview": {
+    "title": "Pré-visualização",
+    "show": "Mostrar o papel",
+    "hide": "Ocultar o papel",
+    "aria": "Exemplo do papel impresso",
+    "sampleNote": "pedido de exemplo",
+    "labels": {
+      "order": "Pedido",
+      "invoice": "Fatura",
+      "table": "Mesa",
+      "customer": "Nome",
+      "cashier": "Caixa",
+      "server": "Empregado",
+      "guests": "Pessoas",
+      "subtotal": "Subtotal",
+      "discount": "Desconto",
+      "serviceCharge": "Serviço",
+      "tax": "Imposto",
+      "total": "Total",
+      "payment": "Pago com",
+      "authCode": "Autorização",
+      "txnRef": "Ref.",
+      "changeDue": "Troco",
+      "taxNumber": "NIF",
+      "trackingQr": "Leia para acompanhar o pedido",
+      "ratingQr": "Avalie a sua visita",
+      "einvoiceQr": "Fatura eletrónica",
+      "printedBy": "Impresso por",
+      "printedAt": "Impresso",
+      "orderNote": "Nota",
+      "page": "Página 1 de 1",
+      "cut": "cortar"
+    },
+    "sample": {
+      "restaurant": "O seu restaurante",
+      "branch": "Filial principal",
+      "addressPhone": "Rua do Mercado 12 · 06 555 0101",
+      "orderType": "Para levar",
+      "customer": "Sara",
+      "cashier": "Omar",
+      "server": "Lina",
+      "station": "Grelha",
+      "orderNote": "Alergia a frutos secos",
+      "item1": "Hambúrguer de frango",
+      "item2": "Batatas fritas",
+      "item3": "Limão com hortelã",
+      "modifier1": "Queijo extra",
+      "modifier2": "Sem cebola",
+      "itemNote": "Bem passado",
+      "course1": "Entradas",
+      "course2": "Pratos principais",
+      "seat": "Lugar 2",
+      "payment": "Cartão",
+      "reportTitle": "Vendas do dia",
+      "reportOrders": "Pedidos",
+      "reportSales": "Vendas",
+      "reportCash": "Dinheiro",
+      "reportCard": "Cartão",
+      "thanks": "Obrigado pela visita!",
+      "note": "Wi-Fi grátis: pergunte à equipa"
+    },
+    "identity": {
+      "fromMenu": "O logótipo, o nome e a morada vêm da identidade do menu.",
+      "defaults": "Dados predefinidos: adicione o logótipo, o nome e a morada em «Identidade do menu» para aparecerem aqui."
+    }
+  },
+  "list": {
+    "description": "As impressoras da filial: o que cada uma imprime, quem a usa e o que mostra o seu papel.",
+    "emptyHint": "Adicione a primeira impressora: o assistente guia-o pela impressora, o papel e o que mostra.",
+    "connection": "Ligação",
+    "paper": "Papel",
+    "usedBy": "Usada por",
+    "setUp": "Configurada",
+    "notSetUp": "Por configurar",
+    "off": "Desligada",
+    "finish": "Concluir configuração",
+    "edit": "Editar",
+    "kiosksCount_one": "{{count}} quiosque",
+    "kiosksCount_other": "{{count}} quiosques",
+    "terminalsCount_one": "{{count}} caixa",
+    "terminalsCount_other": "{{count}} caixas",
+    "noStations": "Ainda sem posto",
+    "stationsDefault": "Postos sem impressora (predefinida)",
+    "anyScreen": "Qualquer ecrã"
+  },
+  "devices": {
+    "title": "Adicionar impressoras a partir dos dispositivos",
+    "hint": "Permita que a equipa adicione uma impressora a partir do ecrã da cozinha ou da caixa com os mesmos passos.",
+    "kds": "Os ecrãs da cozinha podem adicionar impressoras",
+    "kdsHint": "Mostra «Adicionar impressora» no separador de impressão do ecrã da cozinha.",
+    "pos": "As caixas podem adicionar impressoras",
+    "posHint": "Mostra «Adicionar impressora» nas definições do dispositivo de caixa.",
+    "saved": "Guardado."
+  },
+  "kioskLink": {
+    "title": "Impressora de talões",
+    "none": "Ainda não há impressora de talões configurada para os quiosques.",
+    "current": "Imprime em {{name}}.",
+    "setup": "Configurar a impressora de talões",
+    "edit": "Alterar"
+  }
+}

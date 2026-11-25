@@ -30,6 +30,10 @@ import {
   readTrack,
   seoFor,
   totalsOf,
+  checkoutSteps,
+  currentStep,
+  entryBranch,
+  readyMinutes,
 } from "./store-logic";
 
 const quoteDto = {
@@ -216,5 +220,48 @@ describe("orders and tracking (§5–§6)", () => {
 
     expect(result.report).toEqual({ added: 1, skipped: [{ itemId: "I2", reason: "unavailable" }], priceChanged: [{ itemId: "I1", name: "Burger", oldPrice: "5", newPrice: "5.5" }] });
     expect(result.cart?.quote.total).toBe("14.1000");
+  });
+});
+
+describe("/order with no branch", () => {
+  it("the last branch if it still sells online, else the first; none → null", () => {
+    const rows = [{ code: "A", name: "a" }, { code: "B", name: "b" }].map((row) => ({ ...row, address: null, distanceM: null, latitude: null, longitude: null }));
+
+    expect(entryBranch(rows, "B")).toBe("B");
+    expect(entryBranch(rows, "GONE")).toBe("A");
+    expect(entryBranch(rows, null)).toBe("A");
+    expect(entryBranch([], "B")).toBeNull();
+  });
+});
+
+describe("the checkout, step by step", () => {
+  it("only the steps this guest needs, in order", () => {
+    // delivery: the address picks the branch, never asked
+    expect(checkoutSteps({ branchCount: 3, typeCount: 2, orderType: "delivery", isGuest: true })).toEqual(["type", "address", "contact", "review"]);
+    // pickup from one of several: the branch, nearest first
+    expect(checkoutSteps({ branchCount: 3, typeCount: 2, orderType: "pickup", isGuest: true })).toEqual(["type", "branch", "contact", "review"]);
+    expect(checkoutSteps({ branchCount: 1, typeCount: 2, orderType: "pickup", isGuest: true })).toEqual(["type", "contact", "review"]);
+    expect(checkoutSteps({ branchCount: 1, typeCount: 1, orderType: "pickup", isGuest: false })).toEqual(["review"]);
+    expect(checkoutSteps({ branchCount: 2, typeCount: 1, orderType: "delivery", isGuest: false })).toEqual(["address", "review"]);
+  });
+
+  it("the step asked for; one that dropped out → the next still there; none → the first", () => {
+    const steps = ["type", "address", "review"] as const;
+
+    expect(currentStep(steps, "address")).toBe("address");
+    expect(currentStep(steps, "contact")).toBe("review");
+    expect(currentStep(["type", "contact", "review"], "address")).toBe("contact");
+    expect(currentStep(["type", "address", "review"], "branch")).toBe("address");
+    expect(currentStep(steps, null)).toBe("type");
+    expect(currentStep(steps, "nonsense")).toBe("type");
+  });
+
+  it("how long: the delivery zone's time as set, the branch's ready time for pickup", () => {
+    // the zone's delivery time as set (40), never the preparation added on top
+    expect(readyMinutes({ orderType: "delivery", prepMinutes: 30, deliveryMinutes: 40, scheduled: false })).toBe(40);
+    expect(readyMinutes({ orderType: "pickup", prepMinutes: 30, deliveryMinutes: 40, scheduled: false })).toBe(30);
+    expect(readyMinutes({ orderType: "delivery", prepMinutes: 30, deliveryMinutes: null, scheduled: false })).toBeNull();
+    expect(readyMinutes({ orderType: "pickup", prepMinutes: 0, deliveryMinutes: null, scheduled: false })).toBeNull();
+    expect(readyMinutes({ orderType: "pickup", prepMinutes: 20, deliveryMinutes: null, scheduled: true })).toBeNull();
   });
 });

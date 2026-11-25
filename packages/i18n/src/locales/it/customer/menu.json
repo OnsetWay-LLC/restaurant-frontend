@@ -2,7 +2,10 @@
   "header": {
     "language": "Lingua",
     "openCart": "Apri il tuo ordine",
-    "categories": "Sezioni del menu"
+    "categories": "Sezioni del menu",
+    "back": "Indietro",
+    "prevSections": "Sezioni precedenti",
+    "nextSections": "Altre sezioni"
   },
   "splash": {
     "skip": "Salta"
@@ -93,7 +96,23 @@
     "payWaiter": "Paghi il cameriere alla fine.",
     "sendTable": "Invia ordine · {{total}}",
     "payingCard": "Segui le istruzioni sul lettore di carte…",
-    "failed": "Non siamo riusciti a inviare l'ordine. Riprova."
+    "failed": "Non siamo riusciti a inviare l'ordine. Riprova.",
+    "kioskStep": "Passo {{step}} di {{count}}",
+    "kioskTakeawayHint": "Da portare via",
+    "kioskDineInHint": "Da gustare qui",
+    "kioskPayTitle": "Come vuoi pagare?",
+    "kioskCash": "Contanti alla cassa",
+    "kioskCashHint": "Ricevi uno scontrino e paghi alla cassa",
+    "kioskCard": "Carta sul lettore",
+    "kioskCardHint": "Paga qui ora con carta",
+    "kioskCardOff": "Il lettore di carte non è disponibile al momento",
+    "kioskNameTitle": "Il tuo nome (facoltativo)",
+    "kioskNameHint": "Lo chiameremo quando il tuo ordine sarà pronto.",
+    "kioskNext": "Avanti",
+    "kioskSkip": "Salta",
+    "kioskReview": "Controlla il tuo ordine",
+    "kioskTotalHint": "L'importo finale, con tasse e servizio, appare dopo la conferma.",
+    "kioskConfirm": "Conferma ordine"
   },
   "success": {
     "title": "Ordine inviato!",
@@ -180,12 +199,15 @@
     "reservedFrom": "Questo tavolo è prenotato dalle {{time}}.",
     "reservedSoon": "Questo tavolo sarà prenotato a breve.",
     "less": "Un {{name}} in meno",
-    "more": "Un {{name}} in più"
+    "more": "Un {{name}} in più",
+    "menuOnlyHint": "Sfoglia i piatti; si ordina tramite il cameriere",
+    "menuOnlyNote": "Questo menu è solo da consultare. Per ordinare, chiama il cameriere."
   },
   "guestErrors": {
     "general": "Qualcosa è andato storto. Riprova o chiedi al personale.",
     "QR_TABLE_NOT_FOUND": "Questo codice non è collegato a un tavolo. Chiedi al personale.",
     "QR_DISABLED": "L'ordine dal tavolo al momento è spento. Chiedi al cameriere.",
+    "QR_DISABLED_HALL_SCREEN_ONLY": "Ordinare dal telefono qui è disattivato: questa filiale accetta ordini solo dallo schermo di sala. Chiedi al cameriere.",
     "QR_TABLE_NOT_OCCUPIED": "Il cameriere deve prima aprire il tuo tavolo. Chiedi a lui.",
     "QR_RATE_LIMITED": "Troppi tocchi. Aspetta un attimo e riprova.",
     "QR_SESSION_EXPIRED": "Questa visita è finita. Inquadra di nuovo il codice sul tavolo.",
@@ -226,7 +248,8 @@
     "DRC_SESSION_EXPIRED": "La tua visita è scaduta. Riprova.",
     "DRC_UNAUTHENTICATED": "La tua visita è scaduta. Riprova.",
     "DRC_CUSTOMER_BLOCKED": "Non possiamo accettare questa prenotazione online. Chiama il ristorante.",
-    "CRM_INVALID_PHONE": "Controlla il numero di telefono."
+    "CRM_INVALID_PHONE": "Controlla il numero di telefono.",
+    "QR_ORDERING_DISABLED": "Qui non si può ordinare dal tavolo. Chiama il cameriere per ordinare."
   },
   "kiosk": {
     "orderHere": "Ordina qui",
@@ -249,11 +272,33 @@
     "switchToCounter": "Paga invece alla cassa",
     "paidTitle": "Pagato, grazie!",
     "paidHint": "Il tuo ordine sta andando in cucina. Tieni d'occhio il tuo numero.",
-    "trackScan": "Inquadra per seguire il tuo ordine",
+    "trackScan": "Inquadra il codice per seguire il tuo ordine",
     "cancelledTitle": "L'ordine è stato annullato",
     "backToStart": "Torna all'inizio",
     "unavailable": "Questo chiosco non può ricevere ordini ora. Ordina alla cassa.",
-    "cardOff": "Il pagamento con carta ora non è disponibile."
+    "cardOff": "Il pagamento con carta ora non è disponibile.",
+    "ticketOrder": "Ordine numero",
+    "ticketTotal": "Totale",
+    "ticketPayCounter": "Paga alla cassa",
+    "ticketPaidCard": "Pagato con carta",
+    "ticketPaid": "Pagato",
+    "ticketThanks": "Grazie per la visita!",
+    "ticketPrinted": "Ritira lo scontrino dalla stampante.",
+    "printAgain": "Stampa di nuovo",
+    "takeTicket": "Prendi lo scontrino e paga alla cassa",
+    "preparing": "Il tuo ordine è in preparazione",
+    "autoReturn": "Ritorno all'inizio tra {{seconds}} s",
+    "trackRing": "Il tuo telefono suonerà quando l'ordine sarà pronto",
+    "receiptPrinting": "Stampa della ricevuta in corso…",
+    "receiptTake": "Prendi la ricevuta dalla stampante",
+    "receiptFailed": "Non è stato possibile stampare la ricevuta. Fotografa il codice o chiedila alla cassa.",
+    "ticketCard": "Carta",
+    "ticketAuthCode": "Codice di autorizzazione",
+    "ticketReference": "Riferimento",
+    "ticketSubtotal": "Subtotale",
+    "ticketTax": "Imposta",
+    "ticketTaxNumber": "P. IVA",
+    "ticketEinvoice": "Fattura elettronica"
   },
   "unsubscribe": {
     "title": "Interrompi i messaggi di marketing",
@@ -286,6 +331,69 @@
       "ready": "Pronto! Vieni a ritirarlo",
       "completed": "Ritirato",
       "cancelled": "Annullato"
+    },
+    "stage": {
+      "sent": "Al cameriere",
+      "received": "Ricevuto",
+      "kitchen": "In cucina",
+      "ready": "Pronto",
+      "done": "Servito",
+      "orderReceived": "Ordine ricevuto",
+      "pickedUp": "Ritirato"
+    },
+    "stagesLabel": "Fasi dell'ordine",
+    "notifyMe": "🔔 Avvisami quando è pronto",
+    "armed": "✅ Ti avviseremo qui",
+    "keepOpen": "Tieni aperta questa pagina per ricevere l'avviso.",
+    "readyTitle": "Il tuo ordine è pronto",
+    "readyTable": "Il cameriere sta arrivando al tuo tavolo.",
+    "readyCounter": "Ritiralo al bancone.",
+    "readyTab": "✅ Pronto · #{{number}}",
+    "readyTabNoNumber": "✅ Il tuo ordine è pronto",
+    "notConnected": "Gli avvisi in tempo reale non sono ancora collegati: il cameriere ti avviserà quando l'ordine sarà pronto.",
+    "trackLink": "Segui il tuo ordine",
+    "batchesLabel": "Ordini di questo tavolo",
+    "batchTitle": "Ordine #{{number}}",
+    "sentAt": "Inviato alle {{time}}",
+    "itemsLabel": "Piatti",
+    "viewOrder": "Vedi ordine",
+    "dismiss": "OK",
+    "batchReady": "L'ordine #{{number}} è pronto",
+    "line": {
+      "waiter": "Il tuo ordine è arrivato al cameriere: lo confermerà e lo invierà in cucina.",
+      "accepted": "Il cameriere ha confermato l'ordine; sta andando in cucina.",
+      "kitchen": "In preparazione",
+      "ready": "Il tuo ordine è pronto: il cameriere sta arrivando",
+      "served": "Servito, buon appetito!",
+      "refused": "Il ristorante non ha potuto accettare questo ordine.",
+      "refusedReason": "Il ristorante non ha potuto accettare questo ordine: {{reason}}",
+      "cancelled": "Questo ordine è stato annullato.",
+      "received": "Abbiamo ricevuto il tuo ordine: la cucina inizierà a prepararlo a breve.",
+      "readyCounter": "Il tuo ordine è pronto: ritiralo al bancone",
+      "pickedUp": "Ritirato, buon appetito!"
+    },
+    "badge": {
+      "waiter": "Dal cameriere",
+      "accepted": "Confermato",
+      "kitchen": "In cucina",
+      "ready": "Pronto ✓",
+      "served": "Servito",
+      "refused": "Rifiutato",
+      "cancelled": "Annullato"
+    },
+    "item": {
+      "waiting": "In attesa",
+      "cooking": "In cottura",
+      "ready": "Pronto",
+      "served": "Servito",
+      "cancelled": "Annullato"
+    },
+    "demo": {
+      "badge": "Modalità demo",
+      "hint": "Una simulazione delle fasi dell'ordine: nulla viene inviato al ristorante.",
+      "item1": "Shawarma di pollo",
+      "item2": "Insalata fattoush",
+      "item3": "Limonata fresca"
     }
   },
   "booking": {

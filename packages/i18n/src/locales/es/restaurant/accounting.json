@@ -377,6 +377,14 @@
       "card_commission": {
         "title": "Comisión de tarjetas",
         "description": "Lo que cobra el banco por los pagos con tarjeta."
+      },
+      "income_tax_expense": {
+        "title": "Gasto por impuesto sobre la renta",
+        "description": "El impuesto sobre la renta del año, cargado al aprobar la declaración."
+      },
+      "income_tax_payable": {
+        "title": "Impuesto sobre la renta por pagar",
+        "description": "Impuesto sobre la renta adeudado a Hacienda hasta que se paga."
       }
     },
     "locked": "Estas cuentas son fijas para este libro",
@@ -607,7 +615,11 @@
       "fromSourceTitle": "Asiento automático ({{module}})",
       "fromSourceDescription": "Se corrige o anula desde su documento de origen, no aquí.",
       "closingTitle": "Asiento de cierre del ejercicio",
-      "closingDescription": "Protegido: solo se deshace reabriendo el ejercicio."
+      "closingDescription": "Protegido: solo se deshace reabriendo el ejercicio.",
+      "cashVariance": {
+        "title": "Diferencia de caja",
+        "description": "Registrado automáticamente al confirmar un arqueo de caja con diferencia: un faltante va a la cuenta de faltante de caja y un sobrante a la de sobrante de caja."
+      }
     },
     "history": {
       "created": "Creado",
@@ -939,7 +951,10 @@
       "reference": "Referencia",
       "description": "Descripción",
       "status": "Estado",
-      "entry": "Asiento"
+      "entry": "Asiento",
+      "refundOf": "Reembolso de",
+      "openReturn": "Abrir la devolución al proveedor",
+      "debitNoteRefund": "Reembolso de una nota de débito del proveedor"
     },
     "partyTypes": {
       "supplier": "Proveedor",
@@ -982,6 +997,48 @@
       "tooLong": "Es demasiado largo.",
       "reasonShort": "Al menos 3 caracteres.",
       "amountTooBig": "El importe puede ser como máximo 999.999.999.999,9999."
+    },
+    "payFrom": {
+      "hint": {
+        "payment": {
+          "any": "Elija un método de pago para ver solo las cuentas que le corresponden.",
+          "cash": "El efectivo se paga desde una caja (código que empieza por 1101).",
+          "bank": "Este método se paga desde una cuenta bancaria (código que empieza por 1102).",
+          "bankOrCollection": "Se paga desde una cuenta bancaria (1102) o una cuenta de cobros (1103)."
+        },
+        "receipt": {
+          "any": "Elija un método de pago para ver solo las cuentas que le corresponden.",
+          "cash": "El efectivo se cobra en una caja (código que empieza por 1101).",
+          "bank": "Se cobra en una cuenta bancaria (código que empieza por 1102).",
+          "bankOrCollection": "Se cobra en una cuenta bancaria (1102) o una cuenta de cobros (1103)."
+        }
+      },
+      "noneForMethod": "Ninguna cuenta del libro de esta sucursal sirve para «{{method}}»",
+      "noneForMethodHint": {
+        "any": "Elija otro método de pago.",
+        "cash": "El efectivo necesita una cuenta de caja (código que empieza por 1101). Añádala en el plan de cuentas o elija otro método.",
+        "bank": "Este método necesita una cuenta bancaria (código que empieza por 1102). Añádala en el plan de cuentas o elija «Efectivo».",
+        "bankOrCollection": "Este método necesita una cuenta bancaria (1102) o una cuenta de cobros (1103). Añádala en el plan de cuentas o elija «Efectivo»."
+      },
+      "problems": {
+        "noBook": {
+          "title": "Los libros de esta sucursal aún no están configurados",
+          "description": "Los pagos necesitan el libro contable de la sucursal. Pida al contable que lo configure en Contabilidad › Libros; después aparecerán aquí las cajas y los bancos."
+        },
+        "noAccess": {
+          "title": "No puede ver las cuentas de esta sucursal",
+          "description": "Elegir la cuenta de pago requiere permiso para ver el plan de cuentas. Pídalo a su responsable o al contable."
+        },
+        "error": {
+          "title": "No se pudieron cargar las cuentas",
+          "description": "Compruebe la conexión e inténtelo de nuevo."
+        },
+        "noCash": {
+          "title": "El libro de esta sucursal no tiene cuenta de caja ni de banco",
+          "description": "Añada una caja bajo 1101 o una cuenta bancaria bajo 1102 en el plan de cuentas y vuelva aquí."
+        }
+      },
+      "retry": "Reintentar"
     }
   },
   "parties": {
@@ -2440,6 +2497,244 @@
       "releaseTitle": "¿Liberar este bloqueo?",
       "releaseDescription": "La declaración aprobada no cambia.",
       "released": "Bloqueo liberado."
+    }
+  },
+  "integrity": {
+    "title": "Control de integridad contable",
+    "description": "Comprueba que los libros cuadran con el inventario, los proveedores y el balance de comprobación. Solo lectura: no se cambia nada. Se ignoran las diferencias menores de 0,01.",
+    "recheck": "Volver a comprobar",
+    "checking": "Comprobando…",
+    "checkedAt": "Última comprobación: {{time}}",
+    "empty": "No hay controles que mostrar",
+    "overall": {
+      "okTitle": "Todo cuadra",
+      "okDescription": "Todos los controles son correctos.",
+      "problemTitle": "Algunos controles requieren atención",
+      "problemDescription": "Controles que requieren atención: {{count}}. Revise las tarjetas de abajo."
+    },
+    "states": {
+      "ok": "Correcto",
+      "problem": "Problema",
+      "failed": "Control fallido",
+      "disabled": "No activado"
+    },
+    "count": "Encontrados: {{count}}",
+    "firstOnly": "Solo se muestran los primeros {{shown}} de {{count}}.",
+    "failed": "Este control no se pudo ejecutar. Los demás controles no se ven afectados.",
+    "note": "Nota:",
+    "openInvoice": "Abrir factura",
+    "openMovements": "Ver movimientos",
+    "checks": {
+      "unbalanced_entries": {
+        "title": "Asientos descuadrados",
+        "hint": "Asientos cuyo total del debe no es igual al total del haber."
+      },
+      "unposted_values": {
+        "title": "Valores sin asiento",
+        "hint": "Movimientos de inventario o facturas de venta con valor pero sin asiento. Pueden aparecer movimientos anteriores a la activación de la contabilidad; es lo esperado para datos antiguos."
+      },
+      "stock_value_vs_ledger": {
+        "title": "Valor del inventario frente a la cuenta de inventario",
+        "hint": "El valor del inventario disponible debe ser igual al saldo de la cuenta de inventario en el mayor. Las facturas de venta a crédito registradas antes de la corrección de inventario pueden aparecer aquí como diferencia hasta que se decida una corrección."
+      },
+      "party_balances": {
+        "title": "Saldos de proveedores",
+        "hint": "El saldo de cada proveedor según sus documentos debe ser igual a su saldo en el mayor. Por ahora solo proveedores."
+      },
+      "grni": {
+        "title": "Recibido, no facturado",
+        "hint": "Mercancía recibida aún no facturada. Este control todavía no está activado."
+      },
+      "goods_in_transit": {
+        "title": "Mercancía en tránsito",
+        "hint": "La cuenta de mercancía en tránsito debe ser igual al valor de los traspasos aún en camino."
+      },
+      "trial_balance": {
+        "title": "Balance de comprobación",
+        "hint": "El total del debe debe ser igual al total del haber."
+      }
+    },
+    "columns": {
+      "entry": "Asiento",
+      "date": "Fecha",
+      "totalDebit": "Total debe",
+      "totalCredit": "Total haber",
+      "linesDebit": "Debe de las líneas",
+      "linesCredit": "Haber de las líneas",
+      "kind": "Tipo",
+      "movementType": "Tipo de movimiento",
+      "value": "Valor",
+      "open": "Abrir",
+      "supplier": "Proveedor",
+      "documentsBalance": "Saldo según documentos",
+      "ledgerBalance": "Saldo en el mayor",
+      "difference": "Diferencia",
+      "stockValue": "Valor del inventario",
+      "transitValue": "Traspasos en tránsito",
+      "accounts": "Cuentas comparadas"
+    },
+    "kinds": {
+      "stock_movement": "Movimiento de inventario",
+      "sales_invoice": "Factura de venta",
+      "other": "Otro"
+    },
+    "movementTypes": {
+      "receive": "Entrada",
+      "issue": "Salida",
+      "waste": "Merma",
+      "adjustment": "Ajuste",
+      "transfer": "Traspaso",
+      "count": "Recuento",
+      "production": "Producción",
+      "supplier_return": "Devolución a proveedor",
+      "other": "Otro"
+    }
+  },
+  "incomeTax": {
+    "title": "Impuesto sobre la renta",
+    "description": "Calcule el impuesto sobre la renta del año a partir de los libros: el beneficio, sus ajustes positivos y negativos y una pérdida compensable. La aprobación contabiliza el asiento del impuesto.",
+    "internalTitle": "Declaración interna — no se envía a ningún sitio",
+    "internalDescription": "Es solo un cálculo interno para los libros. Presente usted la declaración oficial en el portal tributario.",
+    "noBook": "Aún no hay ningún libro contable abierto",
+    "noBookHint": "Configure primero el libro de la sede central en Contabilidad › Libros.",
+    "tabs": {
+      "period": "Declaración",
+      "returns": "Declaraciones guardadas",
+      "rates": "Tipos"
+    },
+    "status": {
+      "draft": "Borrador",
+      "approved": "Aprobada",
+      "voided": "Anulada"
+    },
+    "periodLine": "{{from}} – {{to}}",
+    "entryLink": "Asiento {{number}}",
+    "voidedBecause": "Anulada: {{reason}}",
+    "newPeriod": "Nueva declaración",
+    "rateMissing": "El tipo del impuesto sobre la renta no está definido",
+    "rateMissingHint": "Defina primero el tipo en «Tipos»; el sistema no tiene un tipo legal por defecto.",
+    "setRates": "Definir los tipos",
+    "form": {
+      "title": "Periodo y ajustes",
+      "from": "Desde",
+      "to": "Hasta",
+      "toHint": "El asiento lleva esta fecha.",
+      "loss": "Pérdida a compensar",
+      "lossHint": "Pérdida de años anteriores aún no usada (introducida a mano). Se usa hasta el beneficio de este año.",
+      "advance": "Pagos a cuenta",
+      "advanceHint": "Impuesto ya pagado a cuenta durante el año; se resta de lo debido.",
+      "notes": "Notas"
+    },
+    "adjustments": {
+      "title": "Ajustes fiscales",
+      "hint": "Sume los gastos que Hacienda no acepta y reste los ingresos exentos.",
+      "add": "Añadir ajuste",
+      "none": "Sin ajustes: el beneficio imponible es el beneficio contable.",
+      "kind": "Tipo de ajuste",
+      "kinds": {
+        "add_back": "Se suma (+)",
+        "deduction": "Se resta (−)"
+      },
+      "remove": "Quitar el ajuste {{number}}",
+      "label": "Descripción",
+      "amount": "Importe",
+      "examples": {
+        "add_back": "p. ej. Multas no deducibles",
+        "deduction": "p. ej. Ingreso exento"
+      }
+    },
+    "fixToSee": "Complete el periodo y los ajustes para ver las cifras.",
+    "calculating": "Actualizando…",
+    "figures": {
+      "title": "Cómo se calcula el impuesto",
+      "accountingProfit": "Beneficio contable (cuenta de resultados)",
+      "addBacks": "Ajustes positivos",
+      "deductions": "Ajustes negativos",
+      "profitBeforeLosses": "Beneficio antes de pérdidas",
+      "lossUsed": "Pérdida compensada",
+      "taxableProfit": "Beneficio imponible",
+      "incomeTax": "Impuesto sobre la renta",
+      "nationalContribution": "Contribución nacional",
+      "advancePayments": "Pagos a cuenta",
+      "netDue": "Neto a pagar",
+      "lossToCarry": "Pérdida pendiente de compensar"
+    },
+    "ratePercent": "{{rate}} %",
+    "netKinds": {
+      "due": "A pagar a Hacienda.",
+      "credit": "Saldo a favor: los pagos a cuenta superan el impuesto.",
+      "nothing": "No hay nada que pagar."
+    },
+    "entry": {
+      "title": "Asiento al aprobar",
+      "postedTitle": "Asiento contabilizado",
+      "dated": "Con fecha {{date}} (fin del periodo).",
+      "account": "Cuenta",
+      "debit": "Debe",
+      "credit": "Haber",
+      "noneZero": "Sin asiento: el impuesto es cero.",
+      "none": "El asiento aparece aquí cuando se calculan las cifras."
+    },
+    "pay": {
+      "title": "Pagar el impuesto",
+      "description": "Páguelo con un comprobante de pago: elija «Una cuenta» y luego la cuenta de impuesto sobre la renta por pagar (2102002).",
+      "action": "Ir a los comprobantes"
+    },
+    "unsaved": "Cambios sin guardar",
+    "void": "Anular",
+    "saveDraft": "Guardar borrador",
+    "approve": "Aprobar y contabilizar",
+    "saveBeforeApprove": "Guarde primero el borrador y luego apruébelo.",
+    "previewHint": "No se guarda nada hasta que guarde el borrador.",
+    "saved": "Borrador guardado.",
+    "confirm": {
+      "approve": {
+        "title": "¿Aprobar esta declaración?",
+        "description": "Las cifras se recalculan y el asiento del impuesto se contabiliza con fecha {{date}}. Si el impuesto es cero no hay asiento.",
+        "action": "Aprobar",
+        "done": "Declaración aprobada."
+      },
+      "void": {
+        "title": "¿Anular esta declaración?",
+        "descriptionApproved": "Su asiento se revierte y el periodo puede prepararse de nuevo.",
+        "descriptionDraft": "El borrador deja de contar y el periodo puede prepararse de nuevo.",
+        "action": "Anular",
+        "done": "Declaración anulada."
+      }
+    },
+    "voidReason": "Motivo",
+    "voidReasonHint": "Al menos 3 caracteres.",
+    "mappingMissing": "Las cuentas del impuesto sobre la renta no están vinculadas en este libro",
+    "mappingMissingHint": "Vincule «Gasto por impuesto sobre la renta» e «Impuesto sobre la renta por pagar» en Vinculación de cuentas y vuelva aquí.",
+    "returns": {
+      "empty": "Aún no hay declaraciones guardadas",
+      "emptyHint": "Prepare un periodo y guárdelo como borrador.",
+      "period": "Periodo",
+      "status": "Estado",
+      "entry": "Asiento",
+      "openEntry": "Abrir"
+    },
+    "rates": {
+      "title": "Tipos",
+      "description": "Los tipos de este libro, en porcentaje. Se definen a mano; revíselos con su asesor fiscal.",
+      "noDefault": "No hay un tipo legal por defecto: introduzca el tipo de este libro.",
+      "incomeTax": "Tipo del impuesto sobre la renta (%)",
+      "percentHint": "Entre 0 y 100, p. ej. 20.",
+      "national": "Contribución nacional (%)",
+      "nationalHint": "Opcional. Déjela vacía si no se aplica.",
+      "save": "Guardar tipos",
+      "saved": "Tipos guardados.",
+      "readOnly": "Solo quien puede preparar periodos puede cambiar los tipos."
+    },
+    "errors": {
+      "date": "Introduzca una fecha válida.",
+      "period": "«Desde» debe ser anterior a «Hasta».",
+      "amount": "Introduzca un importe de 0 o más, con hasta 4 decimales.",
+      "tooLong": "El texto es demasiado largo.",
+      "labelRequired": "Describa el ajuste.",
+      "adjustmentAmount": "Introduzca un importe mayor que 0.",
+      "rateRequired": "Introduzca el tipo.",
+      "rate": "Introduzca un porcentaje entre 0 y 100."
     }
   }
 }

@@ -1,4 +1,12 @@
 import {
+  BarcodeScanBox,
+} from "../barcodes/BarcodeScanBox";
+
+import {
+  addScannedLine,
+} from "../barcodes/pur-barcodes";
+
+import {
   useEffect,
   useState,
 } from "react";
@@ -9,10 +17,12 @@ import {
 } from "react-hook-form";
 
 import {
+  Download,
   FileSearch,
   FileText,
   History,
   Mail,
+  Paperclip,
   Plus,
   RotateCw,
   Scale,
@@ -50,6 +60,7 @@ import {
 
 import {
   Badge,
+  formatFileSize,
   Button,
   Checkbox,
   FormField,
@@ -125,6 +136,7 @@ import {
 
 import {
   awardLinesBody,
+  downloadRfqFile,
   quoteBody,
   rfqActions,
   rfqBody,
@@ -142,7 +154,9 @@ import {
   type EmailStatus,
   type QuoteValues,
   type Rfq,
+  type RfqQuote,
   type RfqValues,
+  emailErrorKey,
 } from "./rfqs";
 
 const PAGE_SIZE = 25;
@@ -472,6 +486,21 @@ function RfqSheet({
         )}
       />
 
+      <BarcodeScanBox
+        onScanned={(scanned) => {
+          form.setValue(
+            "lines",
+            addScannedLine(form.getValues("lines"), scanned, {
+              qty: (line) => line.qty,
+              withQty: (line, qty) => ({ ...line, qty }),
+              fill: (line) => ({ ...line, item_id: scanned.item_id, item_name: scanned.item_name, uom_id: scanned.uom_id }),
+              make: emptyLine,
+            }),
+            { shouldDirty: true, shouldValidate: form.formState.isSubmitted },
+          );
+        }}
+      />
+
       <DocLinesEditor form={form as unknown as UseFormReturn<{ lines: LineValues[] }>} />
 
       <FormField
@@ -672,6 +701,52 @@ export function RfqDetailPage() {
                                   />
                                   {supplier.email_to ? <span dir="ltr">{supplier.email_to}</span> : t("rfqs.noEmail")}
                                 </span>
+                                {supplier.email_status === "failed" && emailErrorKey(supplier.email_error) && (
+                                  <span role="alert" className="mt-1 block type-caption text-danger">
+                                    {t(emailErrorKey(supplier.email_error) as string, { code: supplier.email_error })}
+                                  </span>
+                                )}
+                                {supplier.quote_mode && (
+                                  <span className="mt-1 flex flex-wrap items-center gap-2 type-caption text-fg-secondary">
+                                    <Badge variant={supplier.quote_mode === "file" ? "warning" : "success"}>{t(`rfqs.quoteMode.${supplier.quote_mode}`)}</Badge>
+                                    {supplier.total_amount && (
+                                      <span>
+                                        {t("rfqs.supplierTotal")} <Amount value={supplier.total_amount} />
+                                      </span>
+                                    )}
+                                    {supplier.quote_mode === "file" && <span>{t("rfqs.pricesFromFile")}</span>}
+                                  </span>
+                                )}
+                                <QuoteFacts
+                                  quote={rfq.quotes.find((quote) => quote.supplier_id === supplier.supplier_id)}
+                                  locale={locale}
+                                />
+                                {(supplier.attachments ?? []).length > 0 && (
+                                  <span className="mt-2 flex flex-wrap gap-2">
+                                    {(supplier.attachments ?? []).map((file) => (
+                                      <Button
+                                        key={file.id}
+                                        variant="secondary"
+                                        size="sm"
+                                        aria-label={t("rfqs.downloadFile", { name: file.file_name })}
+                                        onClick={() => {
+                                          downloadRfqFile(rfq.id, file).catch(showError);
+                                        }}
+                                      >
+                                        <Paperclip
+                                          aria-hidden="true"
+                                          className="size-4"
+                                        />
+                                        <bdi className="max-w-[12rem] truncate">{file.file_name}</bdi>
+                                        <span className="type-caption text-fg-muted" dir="ltr">{formatFileSize(file.size_bytes, locale)}</span>
+                                        <Download
+                                          aria-hidden="true"
+                                          className="size-4"
+                                        />
+                                      </Button>
+                                    ))}
+                                  </span>
+                                )}
                               </span>
                               <span className="flex items-center gap-2">
                                 <Badge variant={EMAIL_TONE[supplier.email_status]}>{t(`rfqs.email.${supplier.email_status}`)}</Badge>
@@ -684,7 +759,22 @@ export function RfqDetailPage() {
                                     onClick={() => {
                                       resend
                                         .mutateAsync({ id: rfq.id, supplierId: supplier.supplier_id })
-                                        .then(() => toast.success(t("rfqs.resent", { name: supplier.name })))
+                                        .then((saved) => {
+                                          /*
+                                           * The server answers 200 even when the
+                                           * email didn't go: read the result.
+                                           */
+                                          const after = saved?.suppliers?.find((one) => one.supplier_id === supplier.supplier_id);
+                                          const failedKey = after?.email_status === "failed" ? emailErrorKey(after.email_error) : null;
+
+                                          if (failedKey) {
+                                            toast.error(t(failedKey, { code: after?.email_error }));
+
+                                            return;
+                                          }
+
+                                          toast.success(t("rfqs.resent", { name: supplier.name }));
+                                        })
                                         .catch(showError);
                                     }}
                                   >
@@ -1034,7 +1124,7 @@ function QuoteSheet({
     });
 
   const body =
-    values.supplier_id ? quoteBody(values) : null;
+    values.supplier_id ? quoteBody(values, { taxOptional: true }) : null;
 
   const setLine =
     (index: number, patch: Partial<QuoteValues["lines"][number]>) =>
@@ -1049,6 +1139,12 @@ function QuoteSheet({
         toast.success(t("rfqs.quoteRecorded"));
         onOpenChange(false);
       } catch (error) {
+        if (toApiError(error).code === "TAX_GROUP_REQUIRED") {
+          toast.error(t("rfqs.taxNotSet"));
+
+          return;
+        }
+
         showError(error);
       }
     };
@@ -1147,5 +1243,51 @@ function QuoteSheet({
         ))}
       </ul>
     </FormSheet>
+  );
+}
+
+/*
+ * What the supplier wrote with the reply
+ * (2026-11-16): shown on its card, the file
+ * alone doesn't say it.
+ */
+function QuoteFacts({
+  quote,
+  locale,
+}: {
+  quote: RfqQuote | undefined;
+  locale: string;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/purchasing",
+    );
+
+  if (!quote) return null;
+
+  const facts = [
+    { label: t("rfqs.repliedAt"), value: formatDate(quote.received_at, locale) },
+    quote.valid_until ? { label: t("rfqs.validUntil"), value: formatDate(quote.valid_until, locale) } : null,
+    quote.payment_terms_days !== null && quote.payment_terms_days !== undefined ? { label: t("docs.fields.paymentTerms"), value: String(quote.payment_terms_days) } : null,
+  ].filter((fact): fact is { label: string; value: string } => fact !== null);
+
+  return (
+    <span className="mt-2 block space-y-1 type-caption text-fg-secondary">
+      <span className="flex flex-wrap gap-x-4 gap-y-1">
+        {facts.map((fact) => (
+          <span key={fact.label}>
+            {fact.label}: <span className="text-fg">{fact.value}</span>
+          </span>
+        ))}
+      </span>
+      {quote.notes && (
+        <span className="block rounded-input bg-surface-muted px-2 py-1.5 text-fg">
+          <span className="text-fg-secondary">{t("rfqs.supplierNotes")}: </span>
+          {quote.notes}
+        </span>
+      )}
+    </span>
   );
 }

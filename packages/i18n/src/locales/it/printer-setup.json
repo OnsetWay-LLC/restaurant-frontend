@@ -1,0 +1,566 @@
+{
+  "title": "Configura una stampante",
+  "titleResume": "Completa la configurazione di {{name}}",
+  "description": "Inserisci la stampante, indica cosa stampa e chi la usa, scegli la carta e cosa vi compare.",
+  "editTitle": "{{name}}",
+  "editDescription": "Modifica qualsiasi sezione, controlla la carta a lato e salva.",
+  "readOnly": "Puoi vedere le impostazioni della stampante ma non modificarle.",
+  "recommended": "Consigliato",
+  "purposeChange": "Cambiando cosa stampa si mantiene il formato della carta e si attivano gli elementi della nuova carta.",
+  "saved": "{{name}} è configurata e pronta.",
+  "savedEdit": "{{name}} salvata.",
+  "notFound": "Questa stampante non è più in questa filiale.",
+  "finishHint": "La carta di questa stampante non è ancora configurata. Controlla ogni scheda e poi fai clic su «Salva e attiva».",
+  "restored": {
+    "title": "Abbiamo conservato la configurazione non finita.",
+    "body": "Riprendi da dove avevi lasciato o ricomincia.",
+    "startOver": "Ricomincia"
+  },
+  "nav": {
+    "label": "Passaggi di configurazione",
+    "tabs": "Sezioni della stampante",
+    "back": "Indietro",
+    "next": "Avanti",
+    "saveNext": "Salva stampante e continua",
+    "finish": "Salva e attiva",
+    "save": "Salva modifiche",
+    "edit": "Modifica",
+    "cancel": "Annulla",
+    "toList": "Torna alle stampanti",
+    "progress": "Passaggio {{step}} di {{total}}",
+    "needsLook": "da controllare"
+  },
+  "steps": {
+    "purpose": {
+      "title": "Cosa stamperà?",
+      "short": "Cosa stampa",
+      "hint": "Ogni stampante stampa un tipo di carta. Sceglilo e i passaggi successivi si adattano."
+    },
+    "printer": {
+      "title": "La stampante",
+      "short": "Stampante",
+      "hint": "Dalle un nome e indica come è collegata. Viene salvata quando continui, così puoi stampare una pagina di prova."
+    },
+    "users": {
+      "title": "Chi la usa?",
+      "short": "Chi la usa",
+      "hint": "Scegli i dispositivi o le postazioni che stampano su questa stampante."
+    },
+    "paper": {
+      "title": "Carta",
+      "short": "Carta",
+      "hint": "La carta caricata e quante copie escono."
+    },
+    "content": {
+      "title": "Cosa compare sulla carta",
+      "short": "Cosa compare",
+      "hint": "Attiva o disattiva ogni elemento e guarda la carta cambiare."
+    },
+    "texts": {
+      "title": "Lingua e testi",
+      "short": "Lingua e testi",
+      "hint": "La lingua della carta e le tue frasi di chiusura."
+    },
+    "review": {
+      "title": "Controlla e prova",
+      "short": "Controlla e prova",
+      "hint": "Controlla tutto, stampa uno scontrino di prova, poi salva e attiva."
+    }
+  },
+  "purposes": {
+    "kiosk_receipts": {
+      "title": "Scontrini del chiosco",
+      "description": "Lo scontrino che il cliente ritira al chiosco self-service."
+    },
+    "customer_receipts": {
+      "title": "Scontrini di cassa",
+      "description": "Lo scontrino o la fattura stampati in cassa."
+    },
+    "kitchen_tickets": {
+      "title": "Comande di cucina",
+      "description": "La comanda da cui prepara ogni postazione di cucina."
+    },
+    "reports": {
+      "title": "Report",
+      "description": "Chiusure e report stampati dagli schermi."
+    },
+    "labels": {
+      "title": "Etichette",
+      "description": "Adesivi per bicchieri e sacchetti con articolo e numero d'ordine."
+    }
+  },
+  "printer": {
+    "name": "Nome della stampante",
+    "nameHint": "Perché tutti sappiano qual è, ad es. «Stampante chiosco 1».",
+    "nameError": "Usa da 2 a 100 caratteri.",
+    "branch": "Filiale",
+    "branchError": "Scegli la filiale.",
+    "connection": "Come è collegata?",
+    "connections": {
+      "network": {
+        "title": "Rete",
+        "description": "Wi-Fi o cavo, con indirizzo IP."
+      },
+      "usb": {
+        "title": "USB",
+        "description": "Collegata al dispositivo che stampa."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "description": "Associata al dispositivo che stampa."
+      }
+    },
+    "host": "Indirizzo IP",
+    "hostHint": "Sul foglio impostazioni della stampante (tieni premuto il tasto di avanzamento all'accensione).",
+    "hostRequired": "Inserisci l'indirizzo IP della stampante.",
+    "hostError": "Usa un indirizzo IP come 192.168.1.50, senza spazi.",
+    "port": "Porta",
+    "portHint": "Di solito 9100.",
+    "portError": "Usa una porta da 1 a 65535.",
+    "device": "Dispositivo a cui è collegata",
+    "deviceHint": {
+      "usb": "Il chiosco o il dispositivo di cassa a cui è collegato il cavo della stampante. Il suo browser stampa su di essa, quindi impostala come stampante predefinita di Windows su quel dispositivo.",
+      "bluetooth": "Il chiosco o il dispositivo di cassa associato alla stampante. Il suo browser stampa su di essa, quindi impostala come stampante predefinita su quel dispositivo."
+    },
+    "deviceError": "Scegli il dispositivo a cui è collegata la stampante.",
+    "isDefault": "Stampante predefinita per questo uso",
+    "isDefaultHint": "Usata per «{{purpose}}» quando non se ne sceglie un'altra. La precedente predefinita perde il segno.",
+    "isDefaultHintWizard": "Usata per «{{purpose}}» quando non se ne sceglie un'altra. Si applica con «Salva e attiva»; la precedente predefinita perde il segno.",
+    "defaultBadge": "Predefinita",
+    "active": "Stampante accesa",
+    "activeHint": "Una stampante spenta non riceve nulla.",
+    "mode": {
+      "network": {
+        "title": "Stampa il server",
+        "body": "I fogli vanno direttamente dal server alla stampante. Sul dispositivo non si apre alcuna finestra di stampa."
+      },
+      "device": {
+        "title": "Il dispositivo stampa dal suo browser",
+        "body": "Chiosco, cassa o schermo di cucina stampano con il proprio browser, quindi quel dispositivo deve restare collegato alla stampante."
+      },
+      "kioskTip": "Su un chiosco, avvia Microsoft Edge con questa opzione per stampare gli scontrini senza conferma:"
+    },
+    "devicePlaceholder": "Scegli un dispositivo",
+    "deviceKinds": {
+      "kiosk": "Chiosco: {{name}}",
+      "terminal": "Cassa: {{name}}"
+    },
+    "deviceNone": "In questa filiale non ci sono chioschi o dispositivi di cassa registrati. Registra prima il dispositivo o collega la stampante alla rete."
+  },
+  "test": {
+    "page": "Stampa pagina di prova",
+    "receipt": "Stampa scontrino di prova",
+    "pageHintFirst": "Prima si salva la stampante, poi si invia una pagina di prova.",
+    "pageHint": "Invia una pagina di prova per verificare il collegamento.",
+    "receiptHint": "Stampa un esempio con la carta, gli elementi e i testi scelti.",
+    "printedPage": "Pagina di prova inviata a {{name}}.",
+    "printedReceipt": "Scontrino di prova inviato a {{name}}.",
+    "printedBody": "Controlla che la carta sia uscita nitida.",
+    "failed": "{{name}} non ha stampato.",
+    "failedBody": "Controlla questi punti e riprova:",
+    "checks": {
+      "network": {
+        "1": "La stampante è accesa, ha carta e il coperchio è chiuso.",
+        "2": "È sulla stessa rete del server del ristorante.",
+        "3": "Indirizzo IP e porta corrispondono al foglio impostazioni."
+      },
+      "device": {
+        "1": "La stampante è accesa, ha carta e il coperchio è chiuso.",
+        "2": "È collegata o associata al dispositivo.",
+        "3": "Nel browser del dispositivo è selezionata questa stampante."
+      }
+    },
+    "devicePrinted": "Inviato in stampa su questo dispositivo.",
+    "devicePrintedBody": "{{name}} stampa dal browser di questo dispositivo. Se si apre la finestra di stampa, scegli {{name}} e premi Stampa. Se non esce carta, controlla:",
+    "sheet": {
+      "title": "Pagina di prova",
+      "body": "Se leggi bene questa riga, la stampante è collegata a questo dispositivo e funziona."
+    }
+  },
+  "users": {
+    "loadError": "Impossibile caricare l'elenco. Riprova più tardi.",
+    "kiosks": {
+      "title": "Quali chioschi stampano qui?",
+      "all": {
+        "title": "Tutti i chioschi della filiale",
+        "description": "Tutti, anche quelli aggiunti in seguito."
+      },
+      "selected": {
+        "title": "Solo i chioschi che scelgo",
+        "description": "Sceglili qui sotto."
+      },
+      "pick": "Chioschi",
+      "none": "Questa filiale non ha ancora chioschi. Aggiungine uno nelle impostazioni QR e chiosco.",
+      "pickError": "Scegli almeno un chiosco.",
+      "conflict": "Ora stampa su {{name}}. Salvando passa qui.",
+      "conflictAll": "Alcuni chioschi stampano già su un'altra stampante per chiosco: {{names}}. Salvando passano qui."
+    },
+    "stations": {
+      "hint": "Ogni postazione scelta stampa le sue comande su questa stampante. Le altre mantengono la loro stampante o usano quella di cucina predefinita.",
+      "none": "Questa filiale non ha ancora postazioni di cucina.",
+      "current": "Ora stampa su {{name}}",
+      "otherPrinter": "un'altra stampante",
+      "noneChosen": "Nessuna postazione scelta: le postazioni senza stampante la usano solo se è la predefinita."
+    },
+    "terminals": {
+      "hint": "Le casse scelte stampano lo scontrino del cliente su questa stampante.",
+      "none": "Questa filiale non ha ancora casse.",
+      "noneChosen": "Nessuna scelta: qualsiasi cassa può comunque scegliere questa stampante."
+    }
+  },
+  "paper": {
+    "size": "Formato carta",
+    "sizes": {
+      "80mm": {
+        "title": "Rotolo da 80 mm",
+        "description": "Il rotolo per scontrini più comune."
+      },
+      "58mm": {
+        "title": "Rotolo da 58 mm",
+        "description": "Un rotolo stretto per stampanti piccole."
+      },
+      "a4": {
+        "title": "Pagina A4",
+        "description": "Una normale pagina da ufficio."
+      },
+      "a5": {
+        "title": "Pagina A5",
+        "description": "Mezza pagina A4."
+      }
+    },
+    "autoCut": "Taglia la carta dopo ogni stampa",
+    "autoCutHint": "Per stampanti con taglierina.",
+    "copies": "Copie",
+    "copiesHint": "Quante copie si stampano ogni volta.",
+    "copiesCount_one": "{{count}} copia",
+    "copiesCount_other": "{{count}} copie",
+    "less": "Una copia in meno",
+    "more": "Una copia in più"
+  },
+  "content": {
+    "intro": "All'inizio è tutto attivo. Disattiva ciò che non vuoi.",
+    "reset": "Riattiva tutto",
+    "locked": "Sempre visibile",
+    "lockedHint": "Senza questo la carta è inutile, quindi non si può disattivare.",
+    "lockedEinvoice": "Obbligatorio per legge finché il ristorante emette fatture elettroniche.",
+    "orderNumberSize": "Dimensione del numero d'ordine",
+    "sizes": {
+      "large": "Grande",
+      "normal": "Normale"
+    },
+    "groups": {
+      "header": "Parte superiore",
+      "order": "Dettagli dell'ordine",
+      "items": "Articoli",
+      "totals": "Totali",
+      "payment": "Pagamento",
+      "codes": "Codici QR",
+      "footer": "Parte inferiore",
+      "label": "Sull'etichetta"
+    },
+    "elements": {
+      "logo": {
+        "label": "Logo",
+        "hint": "Il logo del ristorante in alto."
+      },
+      "restaurant_name": {
+        "label": "Nome del ristorante",
+        "hint": "Come scritto nel profilo del ristorante."
+      },
+      "branch_name": {
+        "label": "Nome della filiale",
+        "hint": "La filiale che l'ha stampato."
+      },
+      "address_phone": {
+        "label": "Indirizzo e telefono",
+        "hint": "Indirizzo e numero di telefono della filiale."
+      },
+      "tax_number": {
+        "label": "Partita IVA",
+        "hint": "Il numero di registrazione fiscale del ristorante."
+      },
+      "order_number": {
+        "label": "Numero d'ordine",
+        "hint": "Il numero con cui si chiama il cliente."
+      },
+      "order_type": {
+        "label": "Tipo di ordine",
+        "hint": "Al tavolo, da asporto o consegna."
+      },
+      "customer_name": {
+        "label": "Nome del cliente",
+        "hint": "Il nome dato con l'ordine."
+      },
+      "date_time": {
+        "label": "Data e ora",
+        "hint": "Quando è stato fatto l'ordine."
+      },
+      "items": {
+        "label": "Articoli",
+        "hint": "Ogni articolo con quantità e prezzo."
+      },
+      "modifiers": {
+        "label": "Aggiunte e opzioni",
+        "hint": "Aggiunte e scelte sotto ogni articolo."
+      },
+      "unit_prices": {
+        "label": "Prezzi unitari",
+        "hint": "Il prezzo di un pezzo sotto ogni articolo."
+      },
+      "item_notes": {
+        "label": "Note sugli articoli",
+        "hint": "Note scritte dal cliente su un articolo."
+      },
+      "subtotal": {
+        "label": "Subtotale",
+        "hint": "Il totale prima di imposte e costi."
+      },
+      "tax": {
+        "label": "Imposta",
+        "hint": "L'importo dell'imposta."
+      },
+      "total": {
+        "label": "Totale",
+        "hint": "L'importo da pagare."
+      },
+      "payment_method": {
+        "label": "Metodo di pagamento",
+        "hint": "Carta, contanti o altro."
+      },
+      "card_details": {
+        "label": "Carta",
+        "hint": "Il tipo di carta e le ultime quattro cifre."
+      },
+      "auth_code": {
+        "label": "Codice di autorizzazione",
+        "hint": "Il codice restituito dal terminale POS."
+      },
+      "txn_ref": {
+        "label": "Riferimento transazione",
+        "hint": "Per rintracciare un pagamento con carta."
+      },
+      "tracking_qr": {
+        "label": "QR di tracciamento",
+        "hint": "Il cliente lo scansiona per seguire l'ordine."
+      },
+      "einvoice_qr": {
+        "label": "QR della fattura elettronica",
+        "hint": "Il codice QR dell'autorità fiscale."
+      },
+      "thanks_text": {
+        "label": "Frase di ringraziamento",
+        "hint": "La tua frase di chiusura (al passaggio successivo)."
+      },
+      "footer_note": {
+        "label": "Nota in fondo",
+        "hint": "Una breve nota come orari o Wi-Fi."
+      },
+      "invoice_number": {
+        "label": "Numero di fattura",
+        "hint": "Il numero della fattura di vendita."
+      },
+      "table": {
+        "label": "Tavolo",
+        "hint": "Il tavolo dell'ordine."
+      },
+      "cashier": {
+        "label": "Cassiere",
+        "hint": "Chi ha incassato."
+      },
+      "discount": {
+        "label": "Sconto",
+        "hint": "Eventuale sconto applicato."
+      },
+      "service_charge": {
+        "label": "Coperto e servizio",
+        "hint": "L'importo del servizio, se presente."
+      },
+      "change_due": {
+        "label": "Resto",
+        "hint": "Il resto dato in contanti."
+      },
+      "rating_qr": {
+        "label": "QR di valutazione",
+        "hint": "Il cliente lo scansiona per valutare la visita."
+      },
+      "station_name": {
+        "label": "Nome della postazione",
+        "hint": "La postazione di cucina che prepara."
+      },
+      "printed_at": {
+        "label": "Ora di stampa",
+        "hint": "Quando è stato stampato il foglio."
+      },
+      "guests": {
+        "label": "Numero di coperti",
+        "hint": "Quante persone ci sono al tavolo."
+      },
+      "server_name": {
+        "label": "Cameriere",
+        "hint": "Chi ha preso l'ordine."
+      },
+      "order_note": {
+        "label": "Nota dell'ordine",
+        "hint": "Una nota sull'intero ordine, ad es. allergie."
+      },
+      "course": {
+        "label": "Portate",
+        "hint": "Antipasti, secondi… come parti separate."
+      },
+      "seat": {
+        "label": "Posto",
+        "hint": "Per quale posto è ogni articolo."
+      },
+      "printed_by": {
+        "label": "Stampato da",
+        "hint": "L'utente che ha stampato il report."
+      },
+      "page_numbers": {
+        "label": "Numeri di pagina",
+        "hint": "«Pagina 1 di 3» in fondo."
+      },
+      "item_name": {
+        "label": "Nome dell'articolo",
+        "hint": "Cosa c'è nel bicchiere o nel sacchetto."
+      }
+    },
+    "warnings": {
+      "tracking_qr_off": "Senza il QR di tracciamento i clienti non possono seguire l'ordine sul telefono.",
+      "items_off": "Senza gli articoli il cliente non può controllare cosa ha pagato.",
+      "narrow_paper": "58 mm è stretto: il codice QR e un numero d'ordine grande occupano più carta e si leggono peggio."
+    }
+  },
+  "texts": {
+    "language": "Lingua della carta",
+    "guest": {
+      "guest": "La lingua del cliente",
+      "order": "La lingua dell'ordine",
+      "description": "Ogni foglio si stampa nella lingua in cui è stato fatto l'ordine."
+    },
+    "fixed": {
+      "title": "Sempre una lingua",
+      "description": "Tutti i fogli si stampano nella lingua scelta."
+    },
+    "fixedLanguage": "Lingua",
+    "hint": "Fino a {{max}} caratteri per ogni lingua del menu. Vuoto: il testo standard.",
+    "thanks": "Frase di ringraziamento",
+    "note": "Nota in fondo",
+    "tooLong": "Fino a {{max}} caratteri.",
+    "noTexts": "Questa carta non ha testi propri.",
+    "hiddenNote": "Alcuni di questi testi sono disattivati in «Cosa compare», quindi non verranno stampati."
+  },
+  "review": {
+    "warnings": "Prima di salvare",
+    "allKiosks": "Tutti i chioschi della filiale",
+    "nobody": "Nessuno scelto",
+    "anyTerminal": "Qualsiasi cassa",
+    "noStations": "Nessuna postazione (solo predefinita)",
+    "shownCount_one": "{{count}} elemento su {{total}} visibile",
+    "shownCount_other": "{{count}} elementi su {{total}} visibili",
+    "textsCount_one": "{{count}} testo personale",
+    "textsCount_other": "{{count}} testi personali",
+    "autoCutOn": "taglio dopo ogni stampa",
+    "autoCutOff": "senza taglio"
+  },
+  "preview": {
+    "title": "Anteprima",
+    "show": "Mostra la carta",
+    "hide": "Nascondi la carta",
+    "aria": "Esempio del foglio stampato",
+    "sampleNote": "ordine di esempio",
+    "labels": {
+      "order": "Ordine",
+      "invoice": "Fattura",
+      "table": "Tavolo",
+      "customer": "Nome",
+      "cashier": "Cassiere",
+      "server": "Cameriere",
+      "guests": "Coperti",
+      "subtotal": "Subtotale",
+      "discount": "Sconto",
+      "serviceCharge": "Servizio",
+      "tax": "Imposta",
+      "total": "Totale",
+      "payment": "Pagato con",
+      "authCode": "Autorizzazione",
+      "txnRef": "Rif.",
+      "changeDue": "Resto",
+      "taxNumber": "P. IVA",
+      "trackingQr": "Scansiona per seguire l'ordine",
+      "ratingQr": "Valuta la tua visita",
+      "einvoiceQr": "Fattura elettronica",
+      "printedBy": "Stampato da",
+      "printedAt": "Stampato",
+      "orderNote": "Nota",
+      "page": "Pagina 1 di 1",
+      "cut": "taglio"
+    },
+    "sample": {
+      "restaurant": "Il tuo ristorante",
+      "branch": "Filiale principale",
+      "addressPhone": "Via del Mercato 12 · 06 555 0101",
+      "orderType": "Da asporto",
+      "customer": "Sara",
+      "cashier": "Omar",
+      "server": "Lina",
+      "station": "Griglia",
+      "orderNote": "Allergia alla frutta secca",
+      "item1": "Burger di pollo",
+      "item2": "Patatine",
+      "item3": "Limone e menta",
+      "modifier1": "Formaggio extra",
+      "modifier2": "Senza cipolla",
+      "itemNote": "Ben cotto",
+      "course1": "Antipasti",
+      "course2": "Secondi",
+      "seat": "Posto 2",
+      "payment": "Carta",
+      "reportTitle": "Vendite del giorno",
+      "reportOrders": "Ordini",
+      "reportSales": "Vendite",
+      "reportCash": "Contanti",
+      "reportCard": "Carta",
+      "thanks": "Grazie per la visita!",
+      "note": "Wi-Fi gratuito: chiedi al personale"
+    },
+    "identity": {
+      "fromMenu": "Logo, nome e indirizzo provengono dallo stile del menu.",
+      "defaults": "Dati predefiniti: aggiungi logo, nome e indirizzo in «Stile del menu» per mostrarli qui."
+    }
+  },
+  "list": {
+    "description": "Le stampanti della filiale: cosa stampa ciascuna, chi la usa e cosa mostra la sua carta.",
+    "emptyHint": "Aggiungi la prima stampante: la procedura guidata ti accompagna tra stampante, carta e contenuto.",
+    "connection": "Collegamento",
+    "paper": "Carta",
+    "usedBy": "Usata da",
+    "setUp": "Configurata",
+    "notSetUp": "Non configurata",
+    "off": "Spenta",
+    "finish": "Completa configurazione",
+    "edit": "Modifica",
+    "kiosksCount_one": "{{count}} chiosco",
+    "kiosksCount_other": "{{count}} chioschi",
+    "terminalsCount_one": "{{count}} cassa",
+    "terminalsCount_other": "{{count}} casse",
+    "noStations": "Ancora nessuna postazione",
+    "stationsDefault": "Postazioni senza stampante (predefinita)",
+    "anyScreen": "Qualsiasi schermo"
+  },
+  "devices": {
+    "title": "Aggiungere stampanti dai dispositivi",
+    "hint": "Consenti al personale di aggiungere una stampante dallo schermo di cucina o dalla cassa con gli stessi passaggi.",
+    "kds": "Gli schermi di cucina possono aggiungere stampanti",
+    "kdsHint": "Mostra «Aggiungi stampante» nella scheda di stampa dello schermo di cucina.",
+    "pos": "Le casse possono aggiungere stampanti",
+    "posHint": "Mostra «Aggiungi stampante» nelle impostazioni del dispositivo di cassa.",
+    "saved": "Salvato."
+  },
+  "kioskLink": {
+    "title": "Stampante scontrini",
+    "none": "Nessuna stampante scontrini ancora configurata per i chioschi.",
+    "current": "Stampa su {{name}}.",
+    "setup": "Configura la stampante scontrini",
+    "edit": "Cambia"
+  }
+}

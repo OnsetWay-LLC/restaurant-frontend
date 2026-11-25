@@ -107,7 +107,11 @@
     "target": "扫码后打开什么？",
     "targetHint": "大多数门店选择点餐最合适；不想接收订单时，再选只看菜单。",
     "targetOrder": "在线点餐",
-    "targetMenu": "仅菜单（只读）"
+    "targetMenu": "仅菜单（只读）",
+    "boardTitle": "取餐叫号屏",
+    "boardHint": "店内电视显示自助点餐机和外带订单号：一侧是制作中，另一侧是可取餐，并伴有提示音。",
+    "boardStep1": "在电视浏览器中全屏打开此链接。",
+    "boardStep2": "轻触屏幕一次以开启声音。"
   },
   "settings": {
     "pageTitle": "QR 点餐设置",
@@ -132,7 +136,25 @@
     "chooseUser": "选择员工",
     "escalation": "多少分钟后变红",
     "escalationHint": "在此时间内无人处理的呼叫会变红并提醒经理。",
-    "saved": "QR 设置已保存"
+    "saved": "QR 设置已保存",
+    "tableMode": "桌台二维码允许做什么？",
+    "tableModes": {
+      "menu_and_call": "仅呼叫服务员和查看菜单",
+      "menu_and_callHint": "顾客可以呼叫服务员、请求服务或结账并浏览菜单，但不能自己点菜。",
+      "order": "呼叫服务员并从菜单点餐",
+      "orderHint": "包含以上全部功能，顾客还可以选菜并用手机提交订单。"
+    },
+    "orderStart": "顾客何时可以点餐？",
+    "orderStarts": {
+      "anytime": "立即，无需等待服务员",
+      "anytimeHint": "即使桌台空着，顾客也可以点餐；订单会发给服务员，由其开台并确认。",
+      "after_waiter_opens": "服务员开台之后",
+      "after_waiter_opensHint": "顾客先浏览菜单，服务员在桌台上开单后即可点餐。"
+    },
+    "modeNotConnected": "尚未接入",
+    "modePendingTitle": "桌台二维码选项尚未接入",
+    "modePendingHint": "服务器需要添加这两个字段。桌台二维码的其他设置已保存。",
+    "savedWithoutMode": "设置已保存，桌台二维码选项除外（尚未接入）。"
   },
   "waiters": {
     "title": "各区域由谁负责",
@@ -278,7 +300,8 @@
     "refundResolveHint": "当您已亲自给顾客退了款（通过刷卡机服务）后使用。",
     "note": "您做了什么？",
     "refundResolve": "标记为已处理",
-    "refundResolved": "退款已标记为已处理"
+    "refundResolved": "退款已标记为已处理",
+    "cardSimulator": "刷卡机模拟器（开发）"
   },
   "service": {
     "title": "餐桌服务",
@@ -372,7 +395,7 @@
     "enabled": "接受线上预订",
     "enabledHint": "关闭：预订链接会显示预订已关闭。",
     "open": "最早预订时间",
-    "close": "最晚预订时间",
+    "close": "打烊时间",
     "slot": "每隔多少分钟一个时段",
     "slotHint": "例如 30 表示 19:00、19:30、20:00…",
     "duration": "一次预订持续（分钟）",
@@ -421,7 +444,10 @@
       "advance": "请输入 0 到 365 之间的整数天数。",
       "notice": "请输入 0 到 10080 之间的整数分钟数。",
       "capacity": "请输入 1 到 100 之间的整数。"
-    }
+    },
+    "closeHint": "顾客可选的最晚时间：{{time}}，以便预订在打烊前结束。",
+    "closeHintNone": "预订时长超过可预订时段，因此不会显示任何时间。",
+    "codeLabel": "预订码 {{code}}"
   },
   "online": {
     "title": "线上订单",
@@ -525,7 +551,7 @@
     "posTitle": "在 POS 中",
     "posHint": "线上订单送到哪里。",
     "terminal": "POS 设备",
-    "terminalHint": "需要已开启的班次才能接单。",
+    "terminalHint": "在线订单到达并响铃的收银台。接单的收银员名下记录该订单并发送到厨房。",
     "user": "订单以此身份录入",
     "userHint": "本门店中有权下单的员工。",
     "notSet": "未设置",
@@ -534,7 +560,9 @@
       "prep": "请输入 0 到 1440 之间的整数分钟数。",
       "days": "请输入 0 到 60 之间的整数天数。",
       "amount": "请输入大于 0 的金额，最多 3 位小数。"
-    }
+    },
+    "unsaved": "您有未保存的更改。保存后才会应用到在线点餐。",
+    "allSaved": "所有更改已保存。"
   },
   "branding": {
     "hint": "外观（模板、标志、颜色、字体）来自菜单形象设置。",

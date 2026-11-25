@@ -8,7 +8,12 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  Plus,
+} from "lucide-react";
+
+import {
   Badge,
+  Button,
   Combobox,
   Select,
 } from "@onsetway/ui";
@@ -25,6 +30,22 @@ import {
   useAllUnits,
   useItemUnits,
 } from "../inventory/uom/uom.queries";
+
+import {
+  unitLabel,
+} from "../inventory/uom/uom-logic";
+
+import {
+  Can,
+} from "@onsetway/access-control";
+
+import {
+  ItemFormSheet,
+} from "../inventory/items/components/ItemFormSheet";
+
+import {
+  INV,
+} from "../inventory/inventory-permissions";
 
 import {
   useIngredientOptions,
@@ -53,6 +74,7 @@ export function IngredientPicker({
   isInvalid,
   disabled,
   onPick,
+  allowCreate = false,
 }: {
   id?: string;
   value: string;
@@ -60,6 +82,13 @@ export function IngredientPicker({
   isInvalid?: boolean;
   disabled?: boolean;
   onPick: (option: IngredientOption) => void;
+
+  /*
+   * Offer «New stock item» under the box: the
+   * item form opens with what was typed, and
+   * the saved item is picked.
+   */
+  allowCreate?: boolean;
 }) {
   const {
     t,
@@ -83,23 +112,71 @@ export function IngredientPicker({
   const rows =
     options.data ?? [];
 
-  return (
+  const [
+    creating,
+    setCreating,
+  ] =
+    useState(false);
+
+  /*
+   * The box empties its search when it loses
+   * focus (the click on «New stock item»):
+   * keep the last thing typed for the form.
+   */
+  const [
+    typed,
+    setTyped,
+  ] =
+    useState("");
+
+  const picker = (
     <Combobox
       id={id}
       aria-label={t("ingredients.item")}
       value={value}
       selectedLabel={selectedLabel}
       placeholder={t("ingredients.searchItem")}
-      emptyLabel={t("ingredients.noItems")}
+      emptyLabel={
+        allowCreate && !disabled && typed ? (
+          <span className="flex flex-col items-start gap-1.5">
+            {t("ingredients.noItems")}
+            <Can permission={INV.itemConfigure}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  (document.activeElement as HTMLElement | null)?.blur();
+                  setCreating(true);
+                }}
+              >
+                <Plus
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                {t("ingredients.createNamed", { name: typed })}
+              </Button>
+            </Can>
+          </span>
+        ) : (
+          t("ingredients.noItems")
+        )
+      }
       loadingLabel={t("common.loading")}
       isLoading={options.isFetching}
       isInvalid={isInvalid}
       disabled={disabled}
-      onQueryChange={setQuery}
+      onQueryChange={(next) => {
+        setQuery(next);
+        if (next.trim()) setTyped(next.trim());
+      }}
       onValueChange={(next) => {
         const row = rows.find((option) => option.id === next);
 
-        if (row) onPick(row);
+        if (row) {
+          setTyped("");
+          onPick(row);
+        }
       }}
       options={rows.map((row) => ({
         value: row.id,
@@ -107,6 +184,53 @@ export function IngredientPicker({
         description: row.prep_recipe_name ? t("ingredients.madeBy", { name: row.prep_recipe_name }) : row.sku,
       }))}
     />
+  );
+
+  if (!allowCreate || disabled) return picker;
+
+  return (
+    <div className="space-y-1.5">
+      {picker}
+      <Can permission={INV.itemConfigure}>
+        {creating ? (
+          <ItemFormSheet
+            inline
+            open
+            item={null}
+            initialName={typed}
+            onOpenChange={(next) => {
+              if (!next) setCreating(false);
+            }}
+            onCreated={(item) => {
+              setTyped("");
+              onPick({
+                id: item.id,
+                sku: item.sku,
+                name: item.name,
+                base_uom_id: item.baseUomId,
+                base_uom_code: "",
+                moving_avg_cost: item.movingAvgCost ?? "0",
+                prep_recipe_id: null,
+                prep_recipe_name: null,
+              });
+            }}
+          />
+        ) : (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setCreating(true)}
+          >
+            <Plus
+              aria-hidden="true"
+              className="size-4"
+            />
+            {typed ? t("ingredients.createNamed", { name: typed }) : t("ingredients.create")}
+          </Button>
+        )}
+      </Can>
+    </div>
   );
 }
 
@@ -138,6 +262,13 @@ export function UnitSelect({
   const all =
     useAllUnits();
 
+  const {
+    t: tUom,
+  } =
+    useTranslation(
+      "restaurant/uom",
+    );
+
   const linked =
     useItemUnits(itemId ?? null, Boolean(itemId));
 
@@ -159,9 +290,13 @@ export function UnitSelect({
       return ids.flatMap((id) => {
         const unit = units.find((row) => row.id === id);
 
-        return unit ? [{ value: unit.id, label: unit.symbol ? `${unit.name} (${unit.symbol})` : unit.name }] : [];
+        if (!unit) return [];
+
+        const shown = unitLabel(unit, tUom);
+
+        return [{ value: unit.id, label: shown.short && shown.short !== shown.name ? `${shown.name} (${shown.short})` : shown.name }];
       });
-    }, [all.data, linked.data, itemId]);
+    }, [all.data, linked.data, itemId, tUom]);
 
   return (
     <Select

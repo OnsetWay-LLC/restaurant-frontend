@@ -7,6 +7,7 @@ import {
 import {
   drilldownFilters,
   drilldownHref,
+  nameText,
 } from "./qlt-logic";
 
 describe("quality drilldowns (K4 §9)", () => {
@@ -22,3 +23,14 @@ describe("quality drilldowns (K4 §9)", () => {
     expect(drilldownFilters(new URLSearchParams("from=bad&kind=x"))).toEqual({});
   });
 });
+
+describe("names the server sends as text or per language", () => {
+  it("never returns an object", () => {
+    expect(nameText("Ahmad", "ar")).toBe("Ahmad");
+    expect(nameText({ ar: "منسف", en: "Mansaf" }, "en")).toBe("Mansaf");
+    expect(nameText({ en: "Mansaf" }, "ar")).toBe("Mansaf");
+    expect(nameText({}, "ar")).toBeNull();
+    expect(nameText(null, "ar")).toBeNull();
+  });
+});
+

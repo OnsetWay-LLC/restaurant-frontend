@@ -389,6 +389,19 @@ function mapLine(dto: NonNullable<JournalEntryDto["lines"]>[number]): EntryLine 
   };
 }
 
+/*
+ * Contract 2026-11 §F.2: confirming a cash
+ * drawer count with a variance posts an entry
+ * on its own (source_module = pos): cash
+ * against cash short / over, two lines. POS
+ * sales come from the same module with more
+ * lines (revenue, tax, collection), so only a
+ * two-line POS entry reads as a variance.
+ */
+export function isCashVarianceEntry(sourceModule: string | null | undefined, lineCount: number): boolean {
+  return (sourceModule ?? "").trim().toLowerCase() === "pos" && lineCount === 2;
+}
+
 export function mapEntry(dto: JournalEntryDto): JournalEntry {
   return {
     id: dto.id,
@@ -951,4 +964,25 @@ export function motherLinkChoices(account: Pick<Account, "type">, motherAccounts
  */
 export function closingModeOf(value: string | undefined): ClosingMode {
   return value === "before_closing" ? "before_closing" : "after_closing";
+}
+
+/*
+ * One account per code. Asking for accounts
+ * without a book lists every book's copy of
+ * the chart (the mother's and each branch's),
+ * so the same code came twice (testing note
+ * 2026-11-23, «Add service»). The screens ask
+ * for one book; this is the safety net when
+ * the book can't be known.
+ */
+export function dedupeAccountsByCode<T extends { code: string }>(accounts: readonly T[]): T[] {
+  const seen = new Set<string>();
+
+  return accounts.filter((account) => {
+    if (seen.has(account.code)) return false;
+
+    seen.add(account.code);
+
+    return true;
+  });
 }

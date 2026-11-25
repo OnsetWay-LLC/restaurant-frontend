@@ -58,6 +58,13 @@ import {
   CALLS_CHANGED,
 } from "./CallAlarm";
 
+import {
+  errorMessage,
+} from "../pos/pos-errors";
+import {
+  tableLabel,
+} from "../pos/table-label";
+
 const POLL_MS = 3000;
 const BRANCH_KEY = "onsetway:pos:qr-branch";
 
@@ -188,7 +195,14 @@ export function WaiterCalls() {
     } catch (error) {
       const code = toApiError(error).code;
 
-      setFailure(code && i18n.exists(`pos/qr:serverErrors.${code}`) ? t(`serverErrors.${code}`) : t("errors.action"));
+      /*
+       * QR codes in their own words; anything
+       * else (short stock with the item's name,
+       * an unlinked account, no sales store…) in
+       * the POS's words, so the cashier sees why
+       * the order didn't reach the kitchen.
+       */
+      setFailure(code && i18n.exists(`pos/qr:serverErrors.${code}`) ? t(`serverErrors.${code}`) : errorMessage(error));
     } finally {
       setBusy(null);
     }
@@ -246,7 +260,7 @@ export function WaiterCalls() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="type-section-title text-fg">{t("table", { code: row.table_code ?? "—" })}</p>
+                      <p className="type-section-title text-fg">{row.table_code ? tableLabel(row.table_code, t) : t("table", { code: "—" })}</p>
                       {row.section_name && <p className="type-caption text-fg-secondary">{row.section_name}</p>}
                     </div>
                     <Badge variant={late ? "danger" : row.status === "pending" ? "warning" : "info"}>{t(`status.${row.status}`)}</Badge>
@@ -287,7 +301,7 @@ export function WaiterCalls() {
           <ul className="grid gap-3 sm:grid-cols-2">
             {drafts.map((draft) => (
               <li key={draft.id} className="space-y-3 rounded-card border border-border bg-surface p-4">
-                <p className="type-section-title text-fg">{t("table", { code: draft.table_code ?? "—" })}</p>
+                <p className="type-section-title text-fg">{draft.table_code ? tableLabel(draft.table_code, t) : t("table", { code: "—" })}</p>
                 <ul className="space-y-1 type-body-sm text-fg">
                   {draft.items.map((item) => (
                     <li key={item.id}>

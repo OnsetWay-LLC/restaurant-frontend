@@ -239,8 +239,13 @@
       "eta_one": "1 minute",
       "eta_other": "{{count}} minutes",
       "belowMin": "Sous le minimum de commande ({{min}}) : il manque {{missing}}.",
-      "alsoIn": "Également dans : {{list}}"
-    }
+      "alsoIn": "Également dans : {{list}}",
+      "pickPlace": "Plusieurs lieux portent ce nom. Choisissez le bon :",
+      "notFoundOnMap": "Ce nom est introuvable sur la carte ; la vérification s'est faite par nom seulement (zones « liste de quartiers »). Cliquez sur la carte pour vérifier une zone dessinée."
+    },
+    "onlineOff": "Cet établissement ne prend pas de commandes en livraison en ligne",
+    "onlineOffHint": "Ses zones n'atteindront pas les clients en ligne tant que « Accepter les commandes en ligne » et « Livraison » ne sont pas activés pour cet établissement.",
+    "openOnline": "Réglages de commande en ligne"
   },
   "providers": {
     "title": "Sociétés de livraison",

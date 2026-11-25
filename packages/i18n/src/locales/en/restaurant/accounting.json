@@ -377,6 +377,14 @@
       "card_commission": {
         "title": "Card commission",
         "description": "What the bank charges on card payments."
+      },
+      "income_tax_expense": {
+        "title": "Income tax expense",
+        "description": "The year's income tax, charged when the income tax return is approved."
+      },
+      "income_tax_payable": {
+        "title": "Income tax payable",
+        "description": "Income tax owed to the tax office until it is paid."
       }
     },
     "locked": "These accounts are fixed for this book",
@@ -607,7 +615,11 @@
       "fromSourceTitle": "Automatic entry ({{module}})",
       "fromSourceDescription": "It's corrected or reversed from its source document, not here.",
       "closingTitle": "Year-closing entry",
-      "closingDescription": "Protected: it's undone only by reopening the year."
+      "closingDescription": "Protected: it's undone only by reopening the year.",
+      "cashVariance": {
+        "title": "Cash drawer variance",
+        "description": "Posted automatically when a cash drawer count was confirmed with a difference: a shortage goes to the cash short account, an overage to the cash over account."
+      }
     },
     "history": {
       "created": "Created",
@@ -939,7 +951,10 @@
       "reference": "Reference",
       "description": "Description",
       "status": "Status",
-      "entry": "Entry"
+      "entry": "Entry",
+      "refundOf": "Refund of",
+      "openReturn": "Open the supplier return",
+      "debitNoteRefund": "Refund against a supplier debit note"
     },
     "partyTypes": {
       "supplier": "Supplier",
@@ -982,6 +997,48 @@
       "tooLong": "That's too long.",
       "reasonShort": "At least 3 characters.",
       "amountTooBig": "The amount can be at most 999,999,999,999.9999."
+    },
+    "payFrom": {
+      "hint": {
+        "payment": {
+          "any": "Pick a payment method to see only the accounts that fit it.",
+          "cash": "Cash is paid from a cash box (code starting 1101).",
+          "bank": "This method is paid from a bank account (code starting 1102).",
+          "bankOrCollection": "Paid from a bank account (1102) or a collection account (1103)."
+        },
+        "receipt": {
+          "any": "Pick a payment method to see only the accounts that fit it.",
+          "cash": "Cash is received into a cash box (code starting 1101).",
+          "bank": "Received into a bank account (code starting 1102).",
+          "bankOrCollection": "Received into a bank account (1102) or a collection account (1103)."
+        }
+      },
+      "noneForMethod": "No account in this branch's book fits «{{method}}»",
+      "noneForMethodHint": {
+        "any": "Choose another payment method.",
+        "cash": "Cash needs a cash box account (code starting 1101). Add one in the chart of accounts, or choose another method.",
+        "bank": "This method needs a bank account (code starting 1102). Add one in the chart of accounts, or choose «Cash».",
+        "bankOrCollection": "This method needs a bank account (1102) or a collection account (1103). Add one in the chart of accounts, or choose «Cash»."
+      },
+      "problems": {
+        "noBook": {
+          "title": "This branch's books aren't set up yet",
+          "description": "Payments need the branch's accounting book. Ask the accountant to set it up in Accounting › Books; the cash boxes and banks show here after that."
+        },
+        "noAccess": {
+          "title": "You can't see this branch's accounts",
+          "description": "Choosing the paying account needs permission to view the chart of accounts. Ask your manager or the accountant."
+        },
+        "error": {
+          "title": "The accounts couldn't be loaded",
+          "description": "Check the connection and try again."
+        },
+        "noCash": {
+          "title": "This branch's book has no cash box or bank account",
+          "description": "Add a cash box under 1101 or a bank account under 1102 in the chart of accounts, then come back."
+        }
+      },
+      "retry": "Try again"
     }
   },
   "parties": {
@@ -2440,6 +2497,244 @@
       "releaseTitle": "Release this lock?",
       "releaseDescription": "The approved return doesn't change.",
       "released": "Lock released."
+    }
+  },
+  "integrity": {
+    "title": "Accounting integrity check",
+    "description": "Checks that the books agree with stock, suppliers and the trial balance. Read-only: nothing is changed. Differences under 0.01 are ignored.",
+    "recheck": "Check again",
+    "checking": "Checking…",
+    "checkedAt": "Last checked: {{time}}",
+    "empty": "No checks to show",
+    "overall": {
+      "okTitle": "Everything matches",
+      "okDescription": "All checks passed.",
+      "problemTitle": "Some checks need attention",
+      "problemDescription": "Checks needing attention: {{count}}. Review the cards below."
+    },
+    "states": {
+      "ok": "OK",
+      "problem": "Problem",
+      "failed": "Check failed",
+      "disabled": "Not enabled"
+    },
+    "count": "Found: {{count}}",
+    "firstOnly": "Showing the first {{shown}} only, out of {{count}}.",
+    "failed": "This check couldn't run. The other checks are not affected.",
+    "note": "Note:",
+    "openInvoice": "Open invoice",
+    "openMovements": "View movements",
+    "checks": {
+      "unbalanced_entries": {
+        "title": "Unbalanced journal entries",
+        "hint": "Entries whose total debit doesn't equal their total credit."
+      },
+      "unposted_values": {
+        "title": "Values with no journal entry",
+        "hint": "Stock movements or sales invoices that have a value but no entry. Movements from before accounting was enabled may show here; that is expected for old data."
+      },
+      "stock_value_vs_ledger": {
+        "title": "Stock value vs. inventory account",
+        "hint": "The value of stock on hand should equal the inventory account balance in the ledger. Credit sales invoices posted before the stock fix may show here as a difference until a correction is decided."
+      },
+      "party_balances": {
+        "title": "Supplier balances",
+        "hint": "Each supplier's balance from its documents should equal its balance in the ledger. Suppliers only for now."
+      },
+      "grni": {
+        "title": "Received, not invoiced",
+        "hint": "Goods received but not invoiced yet. This check isn't enabled yet."
+      },
+      "goods_in_transit": {
+        "title": "Goods in transit",
+        "hint": "The goods-in-transit account should equal the value of transfers still on the way."
+      },
+      "trial_balance": {
+        "title": "Trial balance",
+        "hint": "Total debit must equal total credit."
+      }
+    },
+    "columns": {
+      "entry": "Entry",
+      "date": "Date",
+      "totalDebit": "Total debit",
+      "totalCredit": "Total credit",
+      "linesDebit": "Lines debit",
+      "linesCredit": "Lines credit",
+      "kind": "Kind",
+      "movementType": "Movement type",
+      "value": "Value",
+      "open": "Open",
+      "supplier": "Supplier",
+      "documentsBalance": "Balance by documents",
+      "ledgerBalance": "Ledger balance",
+      "difference": "Difference",
+      "stockValue": "Stock value",
+      "transitValue": "Transfers in transit",
+      "accounts": "Accounts compared"
+    },
+    "kinds": {
+      "stock_movement": "Stock movement",
+      "sales_invoice": "Sales invoice",
+      "other": "Other"
+    },
+    "movementTypes": {
+      "receive": "Receipt",
+      "issue": "Issue",
+      "waste": "Waste",
+      "adjustment": "Adjustment",
+      "transfer": "Transfer",
+      "count": "Stock count",
+      "production": "Production",
+      "supplier_return": "Return to supplier",
+      "other": "Other"
+    }
+  },
+  "incomeTax": {
+    "title": "Income tax",
+    "description": "Work out the year's income tax from the books: the profit, your add-backs and deductions, and a carried-forward loss. Approval posts the tax entry.",
+    "internalTitle": "Internal return — not sent anywhere",
+    "internalDescription": "This is an internal calculation for the books only. File the official return on the tax portal yourself.",
+    "noBook": "No accounting book is open yet",
+    "noBookHint": "Set up the head office book first in Accounting › Books.",
+    "tabs": {
+      "period": "Return",
+      "returns": "Saved returns",
+      "rates": "Rates"
+    },
+    "status": {
+      "draft": "Draft",
+      "approved": "Approved",
+      "voided": "Voided"
+    },
+    "periodLine": "{{from}} – {{to}}",
+    "entryLink": "Entry {{number}}",
+    "voidedBecause": "Voided: {{reason}}",
+    "newPeriod": "New return",
+    "rateMissing": "The income tax rate isn't set",
+    "rateMissingHint": "Set the rate in «Rates» first; the system has no default legal rate.",
+    "setRates": "Set the rates",
+    "form": {
+      "title": "Period and adjustments",
+      "from": "From",
+      "to": "To",
+      "toHint": "The entry is dated this day.",
+      "loss": "Loss carried forward",
+      "lossHint": "Earlier years' loss not used yet (typed by hand). Used up to this year's profit.",
+      "advance": "Advance payments",
+      "advanceHint": "Tax already paid on account during the year; taken off what is due.",
+      "notes": "Notes"
+    },
+    "adjustments": {
+      "title": "Tax adjustments",
+      "hint": "Add back expenses the tax office doesn't accept, and deduct income that isn't taxed.",
+      "add": "Add adjustment",
+      "none": "No adjustments: the taxable profit is the accounting profit.",
+      "kind": "Adjustment type",
+      "kinds": {
+        "add_back": "Add back (+)",
+        "deduction": "Deduction (−)"
+      },
+      "remove": "Remove adjustment {{number}}",
+      "label": "Description",
+      "amount": "Amount",
+      "examples": {
+        "add_back": "e.g. Fines not accepted for tax",
+        "deduction": "e.g. Exempt income"
+      }
+    },
+    "fixToSee": "Complete the period and the adjustments to see the figures.",
+    "calculating": "Updating…",
+    "figures": {
+      "title": "How the tax is worked out",
+      "accountingProfit": "Accounting profit (income statement)",
+      "addBacks": "Add-backs",
+      "deductions": "Deductions",
+      "profitBeforeLosses": "Profit before losses",
+      "lossUsed": "Carried-forward loss used",
+      "taxableProfit": "Taxable profit",
+      "incomeTax": "Income tax",
+      "nationalContribution": "National contribution",
+      "advancePayments": "Advance payments",
+      "netDue": "Net due",
+      "lossToCarry": "Loss left to carry forward"
+    },
+    "ratePercent": "{{rate}}%",
+    "netKinds": {
+      "due": "Payable to the tax office.",
+      "credit": "A credit balance: the advance payments are more than the tax.",
+      "nothing": "Nothing is due."
+    },
+    "entry": {
+      "title": "Entry on approval",
+      "postedTitle": "Posted entry",
+      "dated": "Dated {{date}} (the end of the period).",
+      "account": "Account",
+      "debit": "Debit",
+      "credit": "Credit",
+      "noneZero": "No entry: the tax is zero.",
+      "none": "The entry shows here once the figures are worked out."
+    },
+    "pay": {
+      "title": "Paying the tax",
+      "description": "Pay it with a payment voucher: choose «An account», then the income tax payable account (2102002).",
+      "action": "Go to vouchers"
+    },
+    "unsaved": "Unsaved changes",
+    "void": "Void",
+    "saveDraft": "Save draft",
+    "approve": "Approve and post",
+    "saveBeforeApprove": "Save the draft first, then approve it.",
+    "previewHint": "Nothing is saved until you save the draft.",
+    "saved": "Draft saved.",
+    "confirm": {
+      "approve": {
+        "title": "Approve this return?",
+        "description": "The figures are worked out again and the tax entry is posted dated {{date}}. Zero tax posts no entry.",
+        "action": "Approve",
+        "done": "Return approved."
+      },
+      "void": {
+        "title": "Void this return?",
+        "descriptionApproved": "Its entry is reversed and the period can be prepared again.",
+        "descriptionDraft": "The draft stops counting and the period can be prepared again.",
+        "action": "Void",
+        "done": "Return voided."
+      }
+    },
+    "voidReason": "Reason",
+    "voidReasonHint": "At least 3 characters.",
+    "mappingMissing": "The income tax accounts aren't linked in this book",
+    "mappingMissingHint": "Link «Income tax expense» and «Income tax payable» in Account mappings, then come back.",
+    "returns": {
+      "empty": "No saved returns yet",
+      "emptyHint": "Prepare a period and save it as a draft.",
+      "period": "Period",
+      "status": "Status",
+      "entry": "Entry",
+      "openEntry": "Open"
+    },
+    "rates": {
+      "title": "Rates",
+      "description": "This book's rates, as percentages. They are set by hand, so check them with your tax adviser.",
+      "noDefault": "There is no default legal rate: enter this book's rate.",
+      "incomeTax": "Income tax rate (%)",
+      "percentHint": "Between 0 and 100, e.g. 20.",
+      "national": "National contribution (%)",
+      "nationalHint": "Optional. Leave it empty if it doesn't apply.",
+      "save": "Save rates",
+      "saved": "Rates saved.",
+      "readOnly": "Only someone who can prepare periods can change the rates."
+    },
+    "errors": {
+      "date": "Enter a valid date.",
+      "period": "«From» must be before «To».",
+      "amount": "Enter an amount of 0 or more, with up to 4 decimals.",
+      "tooLong": "The text is too long.",
+      "labelRequired": "Describe the adjustment.",
+      "adjustmentAmount": "Enter an amount above 0.",
+      "rateRequired": "Enter the rate.",
+      "rate": "Enter a percentage between 0 and 100."
     }
   }
 }

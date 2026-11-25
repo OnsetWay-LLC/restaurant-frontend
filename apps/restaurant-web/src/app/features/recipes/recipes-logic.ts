@@ -1,3 +1,7 @@
+import {
+  toApiError,
+} from "@onsetway/api-client";
+
 import type {
   Names,
 } from "../menu/menu-common";
@@ -281,7 +285,7 @@ export function instructionsOf(card: SpecCard): Names {
  * Only what changed; an emptied text or time is
  * sent as `null` (it clears).
  */
-export function cardBody(before: SpecCard, values: { instructions: Names; vessel: string; prep: string; cook: string }): Record<string, unknown> {
+export function cardBody(before: SpecCard, values: { instructions: Names; vessel: string; prep: string; cook: string; steps?: Names }): Record<string, unknown> {
   const body: Record<string, unknown> = {};
   const old = instructionsOf(before);
   const changed: Record<string, string | null> = {};
@@ -293,6 +297,23 @@ export function cardBody(before: SpecCard, values: { instructions: Names; vessel
   }
 
   if (Object.keys(changed).length) body.plating_instructions = changed;
+
+  /*
+   * Steps only once the server keeps them
+   * (the card carries the field).
+   */
+  if (values.steps && before.preparation_steps !== undefined) {
+    const oldSteps = before.preparation_steps ?? {};
+    const stepsChanged: Record<string, string | null> = {};
+
+    for (const code of new Set([...Object.keys(oldSteps), ...Object.keys(values.steps)])) {
+      const next = (values.steps[code] ?? "").trim();
+
+      if (next !== (oldSteps[code] ?? "")) stepsChanged[code] = next || null;
+    }
+
+    if (Object.keys(stepsChanged).length) body.preparation_steps = stepsChanged;
+  }
   if (values.vessel.trim() !== (before.serving_vessel ?? "")) body.serving_vessel = values.vessel.trim() || null;
 
   const time = (value: string) => (value.trim() ? Number(value) : null);
@@ -350,4 +371,54 @@ export function recipeName(
   const fallback = row.name ?? row.recipe_name ?? "";
 
   return names[language] || (primary ? names[primary] : "") || fallback || Object.values(names).find(Boolean) || "";
+}
+
+/*
+ * What went into the pot, in the yield unit:
+ * the ingredients' net quantities that can be
+ * converted to it (same kind of unit: g/kg,
+ * ml/l). Lines in other kinds (pieces) are
+ * left out; null when none can be counted.
+ */
+export function ingredientsInputTotal(
+  lines: readonly { net_qty: string; uom_id: string }[],
+  yieldUomId: string,
+  units: readonly { id: string; categoryId: string; factorToCategoryBase: string }[],
+): number | null {
+  const target = units.find((unit) => unit.id === yieldUomId);
+
+  if (!target || !Number(target.factorToCategoryBase)) return null;
+
+  let total = 0;
+  let counted = 0;
+
+  for (const line of lines) {
+    const unit = units.find((row) => row.id === line.uom_id);
+    const qty = Number(line.net_qty);
+
+    if (!unit || unit.categoryId !== target.categoryId || !Number.isFinite(qty)) continue;
+
+    total += (qty * Number(unit.factorToCategoryBase)) / Number(target.factorToCategoryBase);
+    counted += 1;
+  }
+
+  return counted ? Math.round(total * 10000) / 10000 : null;
+}
+
+/*
+ * 409 ORDER_CLOSED_REOPEN_FIRST (2026-11): the
+ * batch belongs to a closed production order —
+ * reopen the order first (that reverses its
+ * variance entry). The order's number, or ""
+ * when the server didn't send it; null = some
+ * other error.
+ */
+export function closedOrderOf(error: unknown): string | null {
+  const apiError = toApiError(error);
+
+  if (apiError.code !== "ORDER_CLOSED_REOPEN_FIRST") return null;
+
+  const orderNo = apiError.data?.order_no;
+
+  return typeof orderNo === "string" || typeof orderNo === "number" ? String(orderNo) : "";
 }

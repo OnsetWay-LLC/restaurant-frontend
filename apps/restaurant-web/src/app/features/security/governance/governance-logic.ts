@@ -26,32 +26,146 @@ export interface FieldRule {
   role_code: string | null;
   access: FieldAccess;
   note: string | null;
+
+  /*
+   * false = the field isn't in the catalog
+   * (old rule or a typo): it hides nothing.
+   */
+  field_known?: boolean;
+}
+
+export const FIELD_TYPES = ["string", "number", "money", "date", "boolean"] as const;
+export type FieldType = (typeof FIELD_TYPES)[number];
+
+export const FIELD_GROUPS = ["financial", "personal", "contact", "employment", "account", "customer", "stock", "marketing", "compliance", "general"] as const;
+
+export interface CatalogField {
+  name: string;
+  labelAr: string | null;
+  labelEn: string | null;
+  group: string;
+  type: FieldType;
+  sensitive: boolean;
+  maskable: boolean;
 }
 
 export interface FieldResource {
   key: string;
-  fields: string[];
+  labelAr: string | null;
+  labelEn: string | null;
+  fields: CatalogField[];
+}
+
+const fieldText = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
+
+function toCatalogField(raw: unknown): CatalogField | null {
+  if (typeof raw === "string") return { name: raw, labelAr: null, labelEn: null, group: "general", type: "string", sensitive: false, maskable: true };
+  if (!raw || typeof raw !== "object") return null;
+
+  const box = raw as Record<string, unknown>;
+  const name = fieldText(box.field_name) ?? fieldText(box.name);
+
+  if (!name) return null;
+
+  const type = (FIELD_TYPES as readonly string[]).includes(String(box.type)) ? (box.type as FieldType) : "string";
+
+  return {
+    name,
+    labelAr: fieldText(box.label_ar),
+    labelEn: fieldText(box.label_en),
+    group: fieldText(box.group) ?? "general",
+    type,
+    sensitive: box.sensitive === true,
+    maskable: typeof box.maskable === "boolean" ? box.maskable : type === "string",
+  };
 }
 
 /*
- * The resources reply may be plain keys or
- * objects (`{ resource, fields }`): both work.
+ * GET /security/field-permissions/resources
+ * (catalog, 2026-11-15): each resource with
+ * its protectable fields. Plain keys still
+ * read (older servers).
  */
 export function toFieldResources(data: unknown): FieldResource[] {
   const list = Array.isArray(data) ? data : data && typeof data === "object" && Array.isArray((data as { items?: unknown }).items) ? (data as { items: unknown[] }).items : [];
 
   return list
     .map((entry): FieldResource | null => {
-      if (typeof entry === "string") return { key: entry, fields: [] };
+      if (typeof entry === "string") return { key: entry, labelAr: null, labelEn: null, fields: [] };
       if (!entry || typeof entry !== "object") return null;
 
       const box = entry as Record<string, unknown>;
-      const key = box.resource ?? box.key ?? box.code;
-      const fields = Array.isArray(box.fields) ? box.fields.map((field) => (typeof field === "string" ? field : (field as { name?: unknown })?.name)).filter((field): field is string => typeof field === "string") : [];
+      const key = fieldText(box.resource) ?? fieldText(box.key) ?? fieldText(box.code);
+      const fields = Array.isArray(box.fields) ? box.fields.map(toCatalogField).filter((field): field is CatalogField => field !== null) : [];
 
-      return typeof key === "string" ? { key, fields } : null;
+      return key ? { key, labelAr: fieldText(box.label_ar), labelEn: fieldText(box.label_en), fields } : null;
     })
     .filter((entry): entry is FieldResource => entry !== null);
+}
+
+export const labelIn = (row: { labelAr: string | null; labelEn: string | null }, language: string): string | null =>
+  language.startsWith("ar") ? row.labelAr ?? row.labelEn : row.labelEn ?? row.labelAr;
+
+export function findField(resources: readonly FieldResource[], resource: string, field: string): CatalogField | null {
+  return resources.find((entry) => entry.key === resource)?.fields.find((item) => item.name === field) ?? null;
+}
+
+/*
+ * Masked works on text fields only
+ * (FIELD_NOT_MASKABLE otherwise).
+ */
+export function accessAllowed(access: FieldAccess, fields: readonly (CatalogField | null)[]): boolean {
+  return access !== "masked" || fields.every((field) => !field || field.maskable);
+}
+
+/*
+ * Fields grouped (catalog order of groups),
+ * sensitive ones first in each group.
+ */
+export function groupFields(fields: readonly CatalogField[]): { group: string; fields: CatalogField[] }[] {
+  const order = (group: string) => {
+    const at = (FIELD_GROUPS as readonly string[]).indexOf(group);
+
+    return at === -1 ? FIELD_GROUPS.length : at;
+  };
+  const groups = new Map<string, CatalogField[]>();
+
+  for (const field of fields) groups.set(field.group, [...(groups.get(field.group) ?? []), field]);
+
+  return [...groups.entries()]
+    .sort(([a], [b]) => order(a) - order(b) || a.localeCompare(b))
+    .map(([group, list]) => ({ group, fields: [...list].sort((a, b) => Number(b.sensitive) - Number(a.sensitive)) }));
+}
+
+/*
+ * One rule per field × role; pairs that
+ * already have a rule are skipped (409
+ * FIELD_PERMISSION_EXISTS otherwise).
+ */
+export function ruleRequests(resource: string, fields: readonly string[], roleIds: readonly string[], access: FieldAccess, note: string, existing: readonly FieldRule[]) {
+  const taken = new Set(existing.filter((rule) => rule.resource === resource).map((rule) => `${rule.field_name}|${rule.role_id}`));
+  const bodies = [];
+  let skipped = 0;
+
+  for (const field of fields) {
+    for (const roleId of roleIds) {
+      if (taken.has(`${field}|${roleId}`)) {
+        skipped += 1;
+        continue;
+      }
+
+      bodies.push({ resource, field_name: field, role_id: roleId, access, ...(note.trim() ? { note: note.trim() } : {}) });
+    }
+  }
+
+  return { bodies, skipped };
+}
+
+/*
+ * What the role will see (for the preview).
+ */
+export function maskPreview(type: FieldType): string {
+  return type === "string" ? "••••••34" : "—";
 }
 
 /*
@@ -63,6 +177,7 @@ export function resourceKey(resource: string): string {
 }
 
 /*
+ * A field the catalog doesn't name (old rule):
  * "bank_account.iban" → "Bank account › Iban".
  */
 export function humanizeField(name: string): string {
@@ -77,16 +192,10 @@ export function humanizeField(name: string): string {
     .join(" › ");
 }
 
-export function fieldNameProblem(name: string): string | null {
-  const text = name.trim();
-
-  if (!text) return "fields.errors.fieldRequired";
-  if (!/^[a-zA-Z][a-zA-Z0-9_.]{0,99}$/.test(text)) return "fields.errors.fieldFormat";
-
-  return null;
-}
 
 // ---------- §3.2 separation of duties ----------
+const text = (value: unknown): string | null => (typeof value === "string" && value.trim() ? value : null);
+
 export const SOD_MODES = ["block", "warn"] as const;
 
 export type SodMode = (typeof SOD_MODES)[number];
@@ -107,6 +216,96 @@ export interface SodRule {
   action_b: string | null;
   mode: SodMode;
   is_active: boolean;
+
+  /*
+   * 2026-11-15: names in both languages
+   * (preset rules; null on rules made by
+   * users → show `name`), and whether the
+   * steps / permissions are known (false =
+   * the rule does nothing).
+   */
+  name_ar?: string | null;
+  name_en?: string | null;
+  description_ar?: string | null;
+  description_en?: string | null;
+  actions_known?: boolean | null;
+  permissions_known?: boolean | null;
+}
+
+export const SOD_STAGES = ["create", "submit", "approve", "post", "pay", "void", "reverse", "other"] as const;
+
+export interface SodAction {
+  action: string;
+  stage: string;
+  labelAr: string | null;
+  labelEn: string | null;
+}
+
+export interface SodDocument {
+  key: string;
+  labelAr: string | null;
+  labelEn: string | null;
+  actions: SodAction[];
+}
+
+const stageOrder = (stage: string) => {
+  const at = (SOD_STAGES as readonly string[]).indexOf(stage);
+
+  return at === -1 ? SOD_STAGES.length : at;
+};
+
+export const sortActions = (actions: readonly SodAction[]) => [...actions].sort((a, b) => stageOrder(a.stage) - stageOrder(b.stage));
+
+/*
+ * GET /security/sod-actions: documents and
+ * the steps a same-document rule can use.
+ */
+export function toSodDocuments(data: unknown): SodDocument[] {
+  const list = Array.isArray(data) ? data : data && typeof data === "object" && Array.isArray((data as { items?: unknown }).items) ? (data as { items: unknown[] }).items : [];
+
+  return list
+    .filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object")
+    .map((box) => ({
+      key: text(box.document) ?? "",
+      labelAr: text(box.label_ar),
+      labelEn: text(box.label_en),
+      actions: sortActions(
+        (Array.isArray(box.actions) ? box.actions : [])
+          .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object")
+          .map((item) => ({ action: text(item.action) ?? "", stage: text(item.stage) ?? "other", labelAr: text(item.label_ar), labelEn: text(item.label_en) }))
+          .filter((item) => item.action),
+      ),
+    }))
+    .filter((doc) => doc.key && doc.actions.length > 0);
+}
+
+export function documentOfAction(documents: readonly SodDocument[], action: string | null | undefined): { document: SodDocument; action: SodAction } | null {
+  if (!action) return null;
+
+  for (const document of documents) {
+    const found = document.actions.find((item) => item.action === action);
+
+    if (found) return { document, action: found };
+  }
+
+  return null;
+}
+
+const pick = (ar: string | null | undefined, en: string | null | undefined, language: string) => (language.startsWith("ar") ? ar || en : en || ar) || null;
+
+export const sodRuleName = (rule: SodRule, language: string) => pick(rule.name_ar, rule.name_en, language) ?? rule.name;
+
+export const sodRuleDescription = (rule: SodRule, language: string) => pick(rule.description_ar, rule.description_en, language) ?? rule.description;
+
+/*
+ * Why a rule does nothing (or null when it
+ * works).
+ */
+export function sodRuleBroken(rule: SodRule): "actions" | "permissions" | null {
+  if (rule.actions_known === false) return "actions";
+  if (rule.permissions_known === false) return "permissions";
+
+  return null;
 }
 
 export interface SodViolation {
@@ -129,7 +328,6 @@ export interface SodConflict {
   permissionB: string | null;
 }
 
-const text = (value: unknown): string | null => (typeof value === "string" && value.trim() ? value : null);
 
 /*
  * Shape not fixed by the contract (W5 §3.2
@@ -195,8 +393,6 @@ export const EMPTY_SOD: SodValues = {
   mode: "block",
 };
 
-const ACTION_PATTERN = /^(GET|POST|PUT|PATCH|DELETE) \/\S+$/;
-
 export function sodProblems(values: SodValues): Partial<Record<keyof SodValues, string>> {
   const problems: Partial<Record<keyof SodValues, string>> = {};
 
@@ -207,9 +403,9 @@ export function sodProblems(values: SodValues): Partial<Record<keyof SodValues, 
     if (!values.permissionB) problems.permissionB = "sod.errors.permission";
     if (values.permissionA && values.permissionA === values.permissionB) problems.permissionB = "sod.errors.samePermission";
   } else {
-    if (!ACTION_PATTERN.test(values.actionA.trim())) problems.actionA = "sod.errors.action";
-    if (!ACTION_PATTERN.test(values.actionB.trim())) problems.actionB = "sod.errors.action";
-    if (!problems.actionB && values.actionA.trim() === values.actionB.trim()) problems.actionB = "sod.errors.sameAction";
+    if (!values.actionA) problems.actionA = "sod.errors.actionRequired";
+    if (!values.actionB) problems.actionB = "sod.errors.actionRequired";
+    if (values.actionA && values.actionA === values.actionB) problems.actionB = "sod.errors.sameAction";
   }
 
   return problems;

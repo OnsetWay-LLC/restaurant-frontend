@@ -426,5 +426,55 @@
       "salaryOwed": "Salário que lhe é devido",
       "advanceOwed": "Adiantamento que ainda deve"
     }
+  },
+  "eosProvision": {
+    "title": "Provisão de fim de serviço",
+    "description": "Todo mês lança o valor de fim de serviço devido aos funcionários ativos sem previdência social: apenas a diferença em relação ao já lançado, um lançamento por filial.",
+    "monthCard": "Executar para um mês",
+    "month": "Mês",
+    "monthErrors": {
+      "required": "Escolha um mês.",
+      "future": "Escolha este mês ou um anterior."
+    },
+    "run": "Executar provisão",
+    "running": "Executando…",
+    "accountsHint": "As contas de despesa e de provisão de fim de serviço devem estar mapeadas no livro.",
+    "confirmTitle": "Executar a provisão de fim de serviço de {{month}}?",
+    "confirmDescription": "Os lançamentos são feitos na hora (despesa de fim de serviço / provisão de fim de serviço). Funcionários já processados neste mês são ignorados.",
+    "confirm": "Executar",
+    "cancel": "Cancelar",
+    "done": "Provisão de fim de serviço lançada para {{month}}.",
+    "result": {
+      "title": "Resultado de {{month}}",
+      "processed": "Funcionários processados",
+      "skipped": "Ignorados (já processados)",
+      "total": "Total lançado",
+      "entries": "Lançamentos:",
+      "entry": "Lançamento {{number}}",
+      "none": "Nada novo para lançar."
+    },
+    "columns": {
+      "employee": "Funcionário",
+      "required": "Devido no fim do mês",
+      "bookedBefore": "Lançado antes",
+      "posted": "Lançado neste mês",
+      "entry": "Lançamento"
+    },
+    "openEntry": "Abrir lançamento",
+    "unknownEmployee": "Funcionário fora da sua lista",
+    "total": "Total",
+    "empty": "Ainda não há provisão para {{month}}",
+    "emptyHint": "Execute a provisão para lançar este mês.",
+    "errors": {
+      "EOS_PERIOD_IN_FUTURE": {
+        "title": "Este mês ainda não chegou",
+        "description": "A provisão pode ser executada para este mês ou um anterior."
+      },
+      "ACCOUNT_MAPPING_MISSING": {
+        "title": "As contas de fim de serviço não estão mapeadas",
+        "description": "Mapeie as contas de despesa e de provisão de fim de serviço em Mapeamento de contas e execute de novo.",
+        "action": "Abrir mapeamento de contas"
+      }
+    }
   }
 }

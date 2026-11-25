@@ -377,6 +377,14 @@
       "card_commission": {
         "title": "Commission sur cartes",
         "description": "Ce que la banque facture sur les paiements par carte."
+      },
+      "income_tax_expense": {
+        "title": "Charge d'impôt sur le résultat",
+        "description": "L'impôt sur le résultat de l'année, comptabilisé à l'approbation de la déclaration."
+      },
+      "income_tax_payable": {
+        "title": "Impôt sur le résultat à payer",
+        "description": "Impôt sur le résultat dû à l'administration fiscale jusqu'à son paiement."
       }
     },
     "locked": "Ces comptes sont fixes pour ce livre",
@@ -607,7 +615,11 @@
       "fromSourceTitle": "Écriture automatique ({{module}})",
       "fromSourceDescription": "Elle se corrige ou s'extourne depuis son document source, pas ici.",
       "closingTitle": "Écriture de clôture de l'exercice",
-      "closingDescription": "Protégée : elle ne s'annule qu'en rouvrant l'exercice."
+      "closingDescription": "Protégée : elle ne s'annule qu'en rouvrant l'exercice.",
+      "cashVariance": {
+        "title": "Écart de caisse",
+        "description": "Comptabilisé automatiquement lors de la confirmation d'un comptage de caisse avec écart : un manque va au compte manque de caisse, un excédent au compte excédent de caisse."
+      }
     },
     "history": {
       "created": "Créée",
@@ -939,7 +951,10 @@
       "reference": "Référence",
       "description": "Libellé",
       "status": "Statut",
-      "entry": "Écriture"
+      "entry": "Écriture",
+      "refundOf": "Remboursement de",
+      "openReturn": "Ouvrir le retour fournisseur",
+      "debitNoteRefund": "Remboursement d’une note de débit fournisseur"
     },
     "partyTypes": {
       "supplier": "Fournisseur",
@@ -982,6 +997,48 @@
       "tooLong": "C'est trop long.",
       "reasonShort": "Au moins 3 caractères.",
       "amountTooBig": "Le montant ne peut pas dépasser 999 999 999 999,9999."
+    },
+    "payFrom": {
+      "hint": {
+        "payment": {
+          "any": "Choisissez un mode de paiement pour ne voir que les comptes qui lui correspondent.",
+          "cash": "Les espèces sont payées depuis une caisse (code commençant par 1101).",
+          "bank": "Ce mode est payé depuis un compte bancaire (code commençant par 1102).",
+          "bankOrCollection": "Payé depuis un compte bancaire (1102) ou un compte d'encaissement (1103)."
+        },
+        "receipt": {
+          "any": "Choisissez un mode de paiement pour ne voir que les comptes qui lui correspondent.",
+          "cash": "Les espèces sont encaissées dans une caisse (code commençant par 1101).",
+          "bank": "Encaissé sur un compte bancaire (code commençant par 1102).",
+          "bankOrCollection": "Encaissé sur un compte bancaire (1102) ou un compte d'encaissement (1103)."
+        }
+      },
+      "noneForMethod": "Aucun compte du livre de cette succursale ne convient à «{{method}}»",
+      "noneForMethodHint": {
+        "any": "Choisissez un autre mode de paiement.",
+        "cash": "Les espèces nécessitent un compte de caisse (code commençant par 1101). Ajoutez-en un dans le plan comptable ou choisissez un autre mode.",
+        "bank": "Ce mode nécessite un compte bancaire (code commençant par 1102). Ajoutez-en un dans le plan comptable ou choisissez «Espèces».",
+        "bankOrCollection": "Ce mode nécessite un compte bancaire (1102) ou un compte d'encaissement (1103). Ajoutez-en un dans le plan comptable ou choisissez «Espèces»."
+      },
+      "problems": {
+        "noBook": {
+          "title": "Les livres de cette succursale ne sont pas encore configurés",
+          "description": "Les paiements ont besoin du livre comptable de la succursale. Demandez au comptable de le configurer dans Comptabilité › Livres ; les caisses et banques apparaîtront ensuite ici."
+        },
+        "noAccess": {
+          "title": "Vous ne pouvez pas voir les comptes de cette succursale",
+          "description": "Choisir le compte de paiement nécessite l'autorisation de consulter le plan comptable. Demandez-la à votre responsable ou au comptable."
+        },
+        "error": {
+          "title": "Impossible de charger les comptes",
+          "description": "Vérifiez la connexion et réessayez."
+        },
+        "noCash": {
+          "title": "Le livre de cette succursale n'a aucun compte de caisse ou de banque",
+          "description": "Ajoutez une caisse sous 1101 ou un compte bancaire sous 1102 dans le plan comptable, puis revenez ici."
+        }
+      },
+      "retry": "Réessayer"
     }
   },
   "parties": {
@@ -2440,6 +2497,244 @@
       "releaseTitle": "Lever ce verrou ?",
       "releaseDescription": "La déclaration approuvée ne change pas.",
       "released": "Verrou levé."
+    }
+  },
+  "integrity": {
+    "title": "Contrôle d'intégrité comptable",
+    "description": "Vérifie que les livres concordent avec le stock, les fournisseurs et la balance. Lecture seule : rien n'est modifié. Les écarts inférieurs à 0,01 sont ignorés.",
+    "recheck": "Revérifier",
+    "checking": "Vérification…",
+    "checkedAt": "Dernière vérification : {{time}}",
+    "empty": "Aucun contrôle à afficher",
+    "overall": {
+      "okTitle": "Tout concorde",
+      "okDescription": "Tous les contrôles sont réussis.",
+      "problemTitle": "Certains contrôles demandent votre attention",
+      "problemDescription": "Contrôles à examiner : {{count}}. Consultez les cartes ci-dessous."
+    },
+    "states": {
+      "ok": "OK",
+      "problem": "Problème",
+      "failed": "Contrôle en échec",
+      "disabled": "Non activé"
+    },
+    "count": "Trouvés : {{count}}",
+    "firstOnly": "Seuls les {{shown}} premiers sur {{count}} sont affichés.",
+    "failed": "Ce contrôle n'a pas pu s'exécuter. Les autres contrôles ne sont pas affectés.",
+    "note": "Remarque :",
+    "openInvoice": "Ouvrir la facture",
+    "openMovements": "Voir les mouvements",
+    "checks": {
+      "unbalanced_entries": {
+        "title": "Écritures déséquilibrées",
+        "hint": "Écritures dont le total débit n'égale pas le total crédit."
+      },
+      "unposted_values": {
+        "title": "Valeurs sans écriture",
+        "hint": "Mouvements de stock ou factures de vente ayant une valeur mais sans écriture. Des mouvements antérieurs à l'activation de la comptabilité peuvent apparaître ici ; c'est normal pour les anciennes données."
+      },
+      "stock_value_vs_ledger": {
+        "title": "Valeur du stock vs compte de stock",
+        "hint": "La valeur du stock disponible doit égaler le solde du compte de stock au grand livre. Les factures de vente à crédit comptabilisées avant la correction du stock peuvent apparaître ici comme écart jusqu'à ce qu'une correction soit décidée."
+      },
+      "party_balances": {
+        "title": "Soldes fournisseurs",
+        "hint": "Le solde de chaque fournisseur selon ses documents doit égaler son solde au grand livre. Fournisseurs uniquement pour l'instant."
+      },
+      "grni": {
+        "title": "Reçu non facturé",
+        "hint": "Marchandises reçues pas encore facturées. Ce contrôle n'est pas encore activé."
+      },
+      "goods_in_transit": {
+        "title": "Marchandises en transit",
+        "hint": "Le compte marchandises en transit doit égaler la valeur des transferts encore en route."
+      },
+      "trial_balance": {
+        "title": "Balance",
+        "hint": "Le total débit doit égaler le total crédit."
+      }
+    },
+    "columns": {
+      "entry": "Écriture",
+      "date": "Date",
+      "totalDebit": "Total débit",
+      "totalCredit": "Total crédit",
+      "linesDebit": "Débit des lignes",
+      "linesCredit": "Crédit des lignes",
+      "kind": "Type",
+      "movementType": "Type de mouvement",
+      "value": "Valeur",
+      "open": "Ouvrir",
+      "supplier": "Fournisseur",
+      "documentsBalance": "Solde selon les documents",
+      "ledgerBalance": "Solde au grand livre",
+      "difference": "Écart",
+      "stockValue": "Valeur du stock",
+      "transitValue": "Transferts en transit",
+      "accounts": "Comptes comparés"
+    },
+    "kinds": {
+      "stock_movement": "Mouvement de stock",
+      "sales_invoice": "Facture de vente",
+      "other": "Autre"
+    },
+    "movementTypes": {
+      "receive": "Réception",
+      "issue": "Sortie",
+      "waste": "Perte",
+      "adjustment": "Ajustement",
+      "transfer": "Transfert",
+      "count": "Inventaire",
+      "production": "Production",
+      "supplier_return": "Retour fournisseur",
+      "other": "Autre"
+    }
+  },
+  "incomeTax": {
+    "title": "Impôt sur le résultat",
+    "description": "Calculez l'impôt sur le résultat de l'année à partir des livres : le bénéfice, vos réintégrations et déductions, et un déficit reportable. L'approbation passe l'écriture d'impôt.",
+    "internalTitle": "Déclaration interne — envoyée nulle part",
+    "internalDescription": "Il s'agit uniquement d'un calcul interne pour les livres. Déposez vous-même la déclaration officielle sur le portail fiscal.",
+    "noBook": "Aucun livre comptable n'est encore ouvert",
+    "noBookHint": "Configurez d'abord le livre du siège dans Comptabilité › Livres.",
+    "tabs": {
+      "period": "Déclaration",
+      "returns": "Déclarations enregistrées",
+      "rates": "Taux"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "approved": "Approuvée",
+      "voided": "Annulée"
+    },
+    "periodLine": "{{from}} – {{to}}",
+    "entryLink": "Écriture {{number}}",
+    "voidedBecause": "Annulée : {{reason}}",
+    "newPeriod": "Nouvelle déclaration",
+    "rateMissing": "Le taux de l'impôt sur le résultat n'est pas défini",
+    "rateMissingHint": "Définissez d'abord le taux dans «Taux» ; le système n'a pas de taux légal par défaut.",
+    "setRates": "Définir les taux",
+    "form": {
+      "title": "Période et ajustements",
+      "from": "Du",
+      "to": "Au",
+      "toHint": "L'écriture est datée de ce jour.",
+      "loss": "Déficit reporté",
+      "lossHint": "Déficit des années précédentes pas encore utilisé (saisi à la main). Utilisé dans la limite du bénéfice de l'année.",
+      "advance": "Acomptes",
+      "advanceHint": "Impôt déjà versé en acompte pendant l'année ; déduit du montant dû.",
+      "notes": "Notes"
+    },
+    "adjustments": {
+      "title": "Ajustements fiscaux",
+      "hint": "Réintégrez les charges non admises fiscalement et déduisez les produits exonérés.",
+      "add": "Ajouter un ajustement",
+      "none": "Aucun ajustement : le bénéfice imposable est le bénéfice comptable.",
+      "kind": "Type d'ajustement",
+      "kinds": {
+        "add_back": "Réintégration (+)",
+        "deduction": "Déduction (−)"
+      },
+      "remove": "Supprimer l'ajustement {{number}}",
+      "label": "Description",
+      "amount": "Montant",
+      "examples": {
+        "add_back": "ex. Amendes non déductibles",
+        "deduction": "ex. Produit exonéré"
+      }
+    },
+    "fixToSee": "Complétez la période et les ajustements pour voir les chiffres.",
+    "calculating": "Mise à jour…",
+    "figures": {
+      "title": "Comment l'impôt est calculé",
+      "accountingProfit": "Bénéfice comptable (compte de résultat)",
+      "addBacks": "Réintégrations",
+      "deductions": "Déductions",
+      "profitBeforeLosses": "Bénéfice avant déficits",
+      "lossUsed": "Déficit reporté utilisé",
+      "taxableProfit": "Bénéfice imposable",
+      "incomeTax": "Impôt sur le résultat",
+      "nationalContribution": "Contribution nationale",
+      "advancePayments": "Acomptes",
+      "netDue": "Net dû",
+      "lossToCarry": "Déficit restant à reporter"
+    },
+    "ratePercent": "{{rate}} %",
+    "netKinds": {
+      "due": "À payer à l'administration fiscale.",
+      "credit": "Un crédit : les acomptes dépassent l'impôt.",
+      "nothing": "Rien n'est dû."
+    },
+    "entry": {
+      "title": "Écriture à l'approbation",
+      "postedTitle": "Écriture passée",
+      "dated": "Datée du {{date}} (fin de la période).",
+      "account": "Compte",
+      "debit": "Débit",
+      "credit": "Crédit",
+      "noneZero": "Aucune écriture : l'impôt est nul.",
+      "none": "L'écriture apparaît ici une fois les chiffres calculés."
+    },
+    "pay": {
+      "title": "Payer l'impôt",
+      "description": "Payez-le par une pièce de décaissement : choisissez «Un compte», puis le compte d'impôt sur le résultat à payer (2102002).",
+      "action": "Aller aux pièces"
+    },
+    "unsaved": "Modifications non enregistrées",
+    "void": "Annuler",
+    "saveDraft": "Enregistrer le brouillon",
+    "approve": "Approuver et comptabiliser",
+    "saveBeforeApprove": "Enregistrez d'abord le brouillon, puis approuvez-le.",
+    "previewHint": "Rien n'est enregistré tant que vous n'enregistrez pas le brouillon.",
+    "saved": "Brouillon enregistré.",
+    "confirm": {
+      "approve": {
+        "title": "Approuver cette déclaration ?",
+        "description": "Les chiffres sont recalculés et l'écriture d'impôt est passée à la date du {{date}}. Un impôt nul ne crée aucune écriture.",
+        "action": "Approuver",
+        "done": "Déclaration approuvée."
+      },
+      "void": {
+        "title": "Annuler cette déclaration ?",
+        "descriptionApproved": "Son écriture est contrepassée et la période peut être préparée de nouveau.",
+        "descriptionDraft": "Le brouillon cesse de compter et la période peut être préparée de nouveau.",
+        "action": "Annuler",
+        "done": "Déclaration annulée."
+      }
+    },
+    "voidReason": "Motif",
+    "voidReasonHint": "Au moins 3 caractères.",
+    "mappingMissing": "Les comptes d'impôt sur le résultat ne sont pas liés dans ce livre",
+    "mappingMissingHint": "Liez «Charge d'impôt sur le résultat» et «Impôt sur le résultat à payer» dans Liaison des comptes, puis revenez ici.",
+    "returns": {
+      "empty": "Aucune déclaration enregistrée",
+      "emptyHint": "Préparez une période et enregistrez-la en brouillon.",
+      "period": "Période",
+      "status": "Statut",
+      "entry": "Écriture",
+      "openEntry": "Ouvrir"
+    },
+    "rates": {
+      "title": "Taux",
+      "description": "Les taux de ce livre, en pourcentage. Ils sont saisis à la main ; vérifiez-les avec votre conseiller fiscal.",
+      "noDefault": "Il n'y a pas de taux légal par défaut : saisissez le taux de ce livre.",
+      "incomeTax": "Taux de l'impôt sur le résultat (%)",
+      "percentHint": "Entre 0 et 100, ex. 20.",
+      "national": "Contribution nationale (%)",
+      "nationalHint": "Facultatif. Laissez vide si elle ne s'applique pas.",
+      "save": "Enregistrer les taux",
+      "saved": "Taux enregistrés.",
+      "readOnly": "Seule une personne autorisée à préparer les périodes peut modifier les taux."
+    },
+    "errors": {
+      "date": "Saisissez une date valide.",
+      "period": "«Du» doit précéder «Au».",
+      "amount": "Saisissez un montant de 0 ou plus, avec au plus 4 décimales.",
+      "tooLong": "Le texte est trop long.",
+      "labelRequired": "Décrivez l'ajustement.",
+      "adjustmentAmount": "Saisissez un montant supérieur à 0.",
+      "rateRequired": "Saisissez le taux.",
+      "rate": "Saisissez un pourcentage entre 0 et 100."
     }
   }
 }

@@ -1,4 +1,8 @@
 import {
+  receiveKindOf,
+} from "../stock/stock.types";
+
+import {
   CircleCheck,
   CircleSlash,
   Clock3,
@@ -78,6 +82,9 @@ export function mapBatchDetail(dto: BatchDetailDto): BatchDetail {
     qtyReceived: dto.qty_received,
     unitCost: dto.unit_cost ?? null,
     sourceType: dto.source_type,
+    receiveKind: receiveKindOf(dto.receive_kind),
+    supplierId: dto.supplier_id ?? null,
+    supplierName: dto.supplier_name ?? null,
     isBlocked: Boolean(dto.is_blocked),
     blockedReason: dto.blocked_reason ?? null,
     blockedAt: dto.blocked_at ?? null,
@@ -101,6 +108,7 @@ export function mapInventorySettings(dto: InventorySettingsDto): InventorySettin
     nearExpiryAlertDays: dto.near_expiry_alert_days,
     updatedAt: dto.updated_at ?? null,
     supplyLinkMode: dto.supply_link_mode ?? null,
+    autoVoucherForMovements: dto.auto_voucher_for_movements !== false,
   };
 }
 

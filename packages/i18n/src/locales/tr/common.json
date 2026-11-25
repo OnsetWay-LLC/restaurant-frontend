@@ -164,5 +164,74 @@
     "hint": "Ülke koduyla, ör. +962 79 123 4567.",
     "invalid": "Numarayı ülke koduyla girin: + ve 7–15 rakam.",
     "legacy": "Eski biçimde kaydedilmiş. Kaydederken uluslararası biçimde kaydedilecek."
+  },
+  "bookingMessage": {
+    "people_one": "1 kişi",
+    "people_other": "{{count}} kişi",
+    "composer": {
+      "ready": "Hazır mesajlar",
+      "language": "Mesaj dili",
+      "text": "Mesaj",
+      "fieldsHint": "Bir bilgiyi imlecin olduğu yere eklemek için dokun (bir kez); kaldırmak için tekrar dokun. Her misafir için doldurulur.",
+      "preview": "Misafir böyle görecek",
+      "empty": "Bir mesaj yaz ya da hazır bir mesaj seç.",
+      "addField": "{{field}} bilgisini mesaja ekle",
+      "removeField": "{{field}} bilgisini mesajdan kaldır",
+      "custom": "Özel mesaj"
+    },
+    "fields": {
+      "name": "Misafirin adı",
+      "phone": "Misafirin numarası",
+      "restaurant": "Restoran adı",
+      "date": "Gün",
+      "time": "Saat",
+      "people": "Kişi sayısı",
+      "code": "Rezervasyon kodu",
+      "table": "Masa"
+    },
+    "presets": {
+      "formal": {
+        "label": "Resmî",
+        "text": "Merhaba {name},\n{restaurant} rezervasyonunu {date} saat {time} için {people} olarak onaylıyoruz.\nRezervasyon kodu: {code}\nGelecek misin? Onaylamak için \"evet\" yaz ya da planın değişirse haber ver."
+      },
+      "friendly": {
+        "label": "Samimi",
+        "text": "Selam {name} 👋\n{restaurant}'taki masan {date} saat {time} için ayrıldı ({people}). Görüşürüz? ✅"
+      },
+      "reminder": {
+        "label": "Hatırlatma",
+        "text": "{restaurant} hatırlatması: rezervasyonun bugün saat {time}, {people}.\nPlanın değişirse masayı başkasına verebilmemiz için yanıtla. Kod {code}."
+      },
+      "short": {
+        "label": "Kısa",
+        "text": "{restaurant}: {date} saat {time} rezervasyonunu onaylıyor musun? Kod {code}"
+      }
+    },
+    "contact": {
+      "call": "Ara",
+      "callNamed": "{{name}} kişisini ara",
+      "whatsapp": "WhatsApp",
+      "whatsappNamed": "{{name}} kişisine WhatsApp'tan yaz",
+      "noPhone": "Numara yok"
+    },
+    "sheet": {
+      "title": "{{name}} rezervasyonunu WhatsApp'tan onayla",
+      "description": "İstersen mesajı düzenle; sonra göndermen için bu cihazda WhatsApp'ta açılır.",
+      "close": "Kapat",
+      "send": "WhatsApp'ta aç"
+    },
+    "settings": {
+      "title": "Rezervasyon onay mesajı (WhatsApp)",
+      "hint": "Ekibin rezervasyonu onaylamak için gönderdiği mesaj. Kendin yaz ya da hazır bir mesajdan başla; her misafirin bilgileri doldurulur.",
+      "default": "Mesaj yazılmadı: “{{preset}}” mesajı kullanılır.",
+      "reset": "Resmî mesajdan başla",
+      "save": "Mesajı kaydet",
+      "saved": "Onay mesajı kaydedildi."
+    },
+    "sample": {
+      "name": "Ahmet",
+      "restaurant": "Restoranın",
+      "table": "Masa 6"
+    }
   }
 }

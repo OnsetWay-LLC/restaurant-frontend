@@ -67,7 +67,11 @@
       "description": {
         "inv_voucher": "Se o seu nível for o último, o vale é lançado e o stock move-se já.",
         "trf_transfer": "Se o seu nível for o último, a transferência fica aprovada e pode ser expedida.",
-        "inv_stock_count": "Se o seu nível for o último, o inventário é lançado e as diferenças passam a ajustes."
+        "inv_stock_count": "Se o seu nível for o último, o inventário é lançado e as diferenças passam a ajustes.",
+        "pur_request": "Se o seu nível for o último, o pedido é aprovado e pode passar a encomenda ou pedido de cotação.",
+        "pur_order": "Se o seu nível for o último, a encomenda é aprovada e pode ser enviada ao fornecedor.",
+        "pur_invoice": "Se o seu nível for o último, a fatura é aprovada e pode ser lançada.",
+        "other": "Se o seu nível for o último, o documento é aprovado."
       }
     },
     "reject": {
@@ -78,7 +82,11 @@
       "description": {
         "inv_voucher": "O vale volta a rascunho com o seu motivo. Ao ser reenviado, as assinaturas recomeçam.",
         "trf_transfer": "A transferência é rejeitada e o requerente vê o seu motivo.",
-        "inv_stock_count": "O inventário reabre para contagem com o seu motivo. Ao ser reenviado, as assinaturas recomeçam."
+        "inv_stock_count": "O inventário reabre para contagem com o seu motivo. Ao ser reenviado, as assinaturas recomeçam.",
+        "pur_request": "O pedido volta ao requerente com o seu motivo.",
+        "pur_order": "A encomenda volta a rascunho com o seu motivo.",
+        "pur_invoice": "A fatura volta com o seu motivo e não é lançada.",
+        "other": "O documento volta com o seu motivo."
       }
     },
     "namedPeople_one": "{{count}} pessoa nomeada",

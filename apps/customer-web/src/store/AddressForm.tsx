@@ -1,11 +1,13 @@
 import {
   lazy,
   Suspense,
+  useEffect,
   useState,
 } from "react";
 
 import {
   Crosshair,
+  Link2,
   Loader2,
   MapPinCheck,
 } from "lucide-react";
@@ -16,6 +18,11 @@ import {
   type LocateFailure,
   type Place,
 } from "./geo";
+
+import {
+  pointOfMapLink,
+  type MapLinkFailure,
+} from "./store-api";
 
 import {
   type CartAddress,
@@ -42,7 +49,9 @@ const PinMap = lazy(() => import("./PinMap"));
  *
  * The server needs the point on the map
  * (latitude/longitude are required): from the
- * device's location, or the pin the guest moves.
+ * device's location ("locate me"), a Google
+ * Maps link the guest pastes (one a friend sent
+ * on WhatsApp), or the pin the guest moves.
  * Without location access the guest still places
  * the pin by hand.
  */
@@ -53,7 +62,14 @@ export function AddressForm({
   submitLabel,
   onSubmit,
   onCancel,
+  formId,
+  hideSubmit = false,
+  onReadyChange,
 }: {
+  // the page's own button sends the form (the checkout's "Next")
+  formId?: string;
+  hideSubmit?: boolean;
+  onReadyChange?: (ready: boolean) => void;
   initial?: Partial<CartAddress> | null;
   busy?: boolean;
   error?: string | null;
@@ -73,6 +89,29 @@ export function AddressForm({
   const [showMap, setShowMap] = useState(Boolean(point));
   const [locating, setLocating] = useState(false);
   const [where, setWhere] = useState<LocateFailure | null>(null);
+  const [link, setLink] = useState("");
+  const [linkBusy, setLinkBusy] = useState(false);
+  const [linkFailure, setLinkFailure] = useState<MapLinkFailure | null>(null);
+
+  const fromLink = async (raw = link) => {
+    if (!raw.trim() || linkBusy) return;
+
+    setLinkBusy(true);
+    setLinkFailure(null);
+
+    const answer = await pointOfMapLink(raw.trim());
+
+    setLinkBusy(false);
+
+    if ("point" in answer) {
+      setPoint(answer.point);
+      setShowMap(true);
+      setWhere(null);
+      setLink("");
+    } else {
+      setLinkFailure(answer.failure);
+    }
+  };
 
   const useDevice = () => {
     setLocating(true);
@@ -93,10 +132,15 @@ export function AddressForm({
   };
 
   const ready = Boolean(line1.trim() && point);
+
+  useEffect(() => {
+    onReadyChange?.(ready);
+  }, [ready, onReadyChange]);
   const clean = (value: string) => (value.trim() ? value.trim() : null);
 
   return (
     <form
+      id={formId}
       className="space-y-3"
       onSubmit={(event) => {
         event.preventDefault();
@@ -120,6 +164,44 @@ export function AddressForm({
           )}
         </div>
         {where && <Notice tone="warn">{t(`address.locate.${where}`)}</Notice>}
+        <div className="space-y-1">
+          <span className="flex items-center gap-1.5 text-sm font-semibold">
+            <Link2 aria-hidden="true" className="size-4" />
+            {t("address.mapLink")}
+          </span>
+          <div className="flex gap-2">
+            <input
+              value={link}
+              onChange={(event) => setLink(event.target.value)}
+              onPaste={(event) => {
+                const pasted = event.clipboardData.getData("text");
+
+                if (pasted.trim()) {
+                  event.preventDefault();
+                  setLink(pasted);
+                  void fromLink(pasted);
+                }
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  void fromLink();
+                }
+              }}
+              dir="ltr"
+              inputMode="url"
+              placeholder="https://maps.app.goo.gl/…"
+              aria-label={t("address.mapLink")}
+              aria-invalid={Boolean(linkFailure)}
+              className={`${fieldClass} min-w-0 flex-1`}
+            />
+            <button type="button" onClick={() => void fromLink()} disabled={!link.trim() || linkBusy} className={`${softClass} h-12`}>
+              {linkBusy && <Loader2 aria-hidden="true" className="size-4 animate-spin" />}
+              {t("address.mapLinkGo")}
+            </button>
+          </div>
+          {linkFailure ? <p role="alert" className="text-xs font-semibold text-red-700 dark:text-red-300">{t(`address.mapLinkError.${linkFailure}`)}</p> : <p className="text-xs text-(--mr-muted)">{t("address.mapLinkHint")}</p>}
+        </div>
         {showMap && (
           <>
             <Suspense fallback={<Skeleton className="h-64" />}>
@@ -166,6 +248,7 @@ export function AddressForm({
 
       {error && <Notice tone="error">{error}</Notice>}
 
+      {!hideSubmit ? (
       <div className="flex gap-2">
         {onCancel && (
           <button type="button" onClick={onCancel} className={`${softClass} h-14 flex-1`}>
@@ -177,6 +260,11 @@ export function AddressForm({
           {submitLabel}
         </button>
       </div>
+      ) : onCancel ? (
+        <button type="button" onClick={onCancel} className={`${softClass} w-full`}>
+          {t("common.cancel")}
+        </button>
+      ) : null}
       {!point && <p className="text-center text-xs text-(--mr-muted)">{t("address.needPin")}</p>}
     </form>
   );

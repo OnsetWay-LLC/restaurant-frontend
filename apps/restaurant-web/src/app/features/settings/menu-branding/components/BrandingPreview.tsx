@@ -58,6 +58,10 @@ import {
   useSampleMenu,
 } from "./use-sample-menu";
 
+import {
+  publicOrigin,
+} from "../../../dining/dining-common";
+
 /*
  * ==========================================
  * LIVE PREVIEW (always next to the steps)
@@ -83,7 +87,7 @@ export interface BrandingPreviewProps {
  * the branding requests).
  */
 function guestMenuUrl(): string {
-  return `${window.location.origin}/menu`;
+  return `${publicOrigin()}/menu`;
 }
 
 export function BrandingPreview({ medium, onMediumChange, className }: BrandingPreviewProps) {

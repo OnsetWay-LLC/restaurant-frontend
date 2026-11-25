@@ -12,7 +12,8 @@
   "view": "View",
   "views": {
     "live": "Live",
-    "archive": "Archive"
+    "archive": "Archive",
+    "recipes": "Recipes"
   },
   "filter": "Show",
   "filters": {
@@ -382,6 +383,49 @@
       "storedHere": "Saved on this device only.",
       "testTitle": "Test page",
       "testPaper": "Paper: {{paper}}"
+    }
+  },
+  "recipe": {
+    "open": "Recipe for {{name}}",
+    "forDishes_one": "Quantities for {{count}} dish",
+    "forDishes_other": "Quantities for {{count}} dishes",
+    "forBatches_one": "Quantities for {{count}} batch",
+    "forBatches_other": "Quantities for {{count}} batches",
+    "photo": "Dish photo",
+    "prep_one": "Prep {{count}} min",
+    "prep_other": "Prep {{count}} min",
+    "cook_one": "Cook {{count}} min",
+    "cook_other": "Cook {{count}} min",
+    "version": "Version {{no}}",
+    "portion": "Portion:",
+    "portionRange": "from {{min}} to {{max}}",
+    "vessel": "Serve in:",
+    "howManyDishes": "How many dishes?",
+    "howManyBatches": "How many batches?",
+    "less": "Less",
+    "more": "More",
+    "ingredients": "Ingredients",
+    "optional": "optional",
+    "steps": "How to prepare",
+    "noSteps": "No preparation steps yet",
+    "noStepsHint": "The chef adds them on the recipe page in «Plating card». Until then, follow the plating instructions below.",
+    "plating": "How to plate",
+    "search": "Search recipes",
+    "kind": "Recipe type",
+    "kinds": {
+      "all": "All",
+      "menu": "Dishes",
+      "prep": "Prep"
+    },
+    "bookEmpty": "No approved recipes for this branch",
+    "bookEmptyHint": "A recipe shows here once it's approved in «Recipe approvals».",
+    "problem": {
+      "denied": "You can't see recipes",
+      "deniedHint": "Ask the owner to give the kitchen role permission to view recipes.",
+      "notApproved": "No approved recipe for this dish",
+      "notApprovedHint": "Once its recipe is approved it shows here with its ingredients and steps.",
+      "failed": "Couldn't load the recipe",
+      "failedHint": "Check the connection and try again."
     }
   }
 }

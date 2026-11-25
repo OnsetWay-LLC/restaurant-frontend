@@ -34,6 +34,7 @@ export function mapWarehouse(dto: WarehouseDto): Warehouse {
     updatedAt: dto.updated_at,
     storageKind: dto.storage_kind ?? "general",
     isSystem: Boolean(dto.is_system),
+    isStore: dto.is_store === true || dto.warehouse_type === "store",
     archivedAt: dto.archived_at ?? null,
     relocationWarehouseId: dto.relocation_warehouse_id ?? null,
   };
@@ -71,6 +72,36 @@ export function selectableWarehouses<T extends Pick<Warehouse, "isSystem">>(
   warehouses: readonly T[],
 ): T[] {
   return warehouses.filter((warehouse) => !warehouse.isSystem);
+}
+
+/*
+ * The branch name inside a store's automatic
+ * name ("ستور <branch>", or the old "ستور
+ * الفرع"); null when the owner renamed it.
+ */
+export function autoStoreBranch(warehouse: Pick<Warehouse, "isStore" | "name">, branchName: string | null): string | null {
+  if (!warehouse.isStore || !branchName) return null;
+
+  const name = warehouse.name.trim();
+
+  return name === `ستور ${branchName.trim()}` || name === "ستور الفرع" ? branchName : null;
+}
+
+/*
+ * Branch store (2026-11-15): when the chosen
+ * branch's only place is its store, stock goes
+ * there without asking for a warehouse (only
+ * the shelf). Otherwise null → pick one.
+ */
+export function onlyStoreOf<T extends Pick<Warehouse, "id" | "branchId" | "isStore" | "isSystem">>(
+  warehouses: readonly T[],
+  branchId: string | null | undefined,
+): T | null {
+  if (!branchId) return null;
+
+  const places = warehouses.filter((warehouse) => !warehouse.isSystem && warehouse.branchId === branchId);
+
+  return places.length === 1 && places[0].isStore ? places[0] : null;
 }
 
 /*

@@ -281,7 +281,7 @@ export function StockCountPage() {
     dialog,
     setDialog,
   ] =
-    useState<"approve" | "cancel" | "add" | null>(null);
+    useState<"approve" | "cancel" | "reverse" | "add" | null>(null);
 
   const lines =
     useMemo(
@@ -521,6 +521,20 @@ export function StockCountPage() {
                       className="size-4"
                     />
                     {t("counts.actions.cancel.button")}
+                  </Button>
+                )}
+                {actions.reverse && (
+                  <Button
+                    variant="destructive-outline"
+                    onClick={() =>
+                      setDialog("reverse")
+                    }
+                  >
+                    <Undo2
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t("counts.actions.reverse.button")}
                   </Button>
                 )}
               </div>
@@ -838,7 +852,8 @@ export function StockCountPage() {
 
       {count &&
         (dialog === "approve" ||
-          dialog === "cancel") && (
+          dialog === "cancel" ||
+          dialog === "reverse") && (
           <CountActionDialog
             key={dialog}
             count={count}
@@ -1072,6 +1087,30 @@ function StatusNotice({
           >
             {t("counts.sheet.toMovements")}
           </Link>
+        }
+      />
+    );
+  }
+
+  if (count.status === "reversed") {
+    return (
+      <InfoBanner
+        tone="neutral"
+        icon={<Undo2 />}
+        title={t("counts.sheet.reversedTitle", {
+          date: count.reversedAt
+            ? formatDateTime(
+                count.reversedAt,
+                locale,
+              )
+            : "—",
+        })}
+        description={
+          count.reverseReason
+            ? t("counts.sheet.reversedReason", {
+                reason: count.reverseReason,
+              })
+            : undefined
         }
       />
     );

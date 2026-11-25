@@ -20,6 +20,8 @@ import {
   InfoBanner,
   Input,
   PageHeader,
+  RadioGroup,
+  RadioGroupItem,
   Select,
   Skeleton,
   Switch,
@@ -57,10 +59,18 @@ import {
   KIOSK_WELCOME_MAX,
   kioskProblems,
   kioskTexts,
-  rejectsUnknownFields,
+  ORDER_STARTS,
+  orderStartOf,
+  saveDroppingUnknown,
+  TABLE_QR_FIELDS,
+  TABLE_QR_MODES,
+  tableQrModeOf,
+  withoutFields,
   useFloor,
   usePageBranch,
   useQrSettings,
+  qrKioskBody,
+  qrTableBody,
   useSaveQrSettings,
   useSaveSectionWaiters,
   useSectionWaiters,
@@ -72,6 +82,10 @@ import {
 import {
   BrandingHint,
 } from "./BrandingHint";
+
+import {
+  KioskPrinterLink,
+} from "../settings/printers/KioskPrinterLink";
 
 function Toggle({
   label,
@@ -95,6 +109,41 @@ function Toggle({
   );
 }
 
+/*
+ * One required choice: a title, then a card per
+ * option with its own hint.
+ */
+function Choice<T extends string>({
+  id,
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: T;
+  options: readonly { value: T; label: string; hint: string }[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div className="space-y-2">
+      <p id={id} className="type-body-sm font-semibold text-fg">{label}</p>
+      <RadioGroup dir={i18n.dir()} aria-labelledby={id} aria-required="true" value={value} onValueChange={(next) => onChange(next as T)} className="grid gap-2 sm:grid-cols-2">
+        {options.map((option) => (
+          <label key={option.value} className="flex cursor-pointer items-start gap-3 rounded-card border border-border p-3 transition-colors has-[[data-state=checked]]:border-brand-primary has-[[data-state=checked]]:bg-surface-muted/60">
+            <RadioGroupItem value={option.value} className="mt-0.5" aria-describedby={`${id}-${option.value}-hint`} />
+            <span className="min-w-0 space-y-0.5">
+              <span className="block type-body-sm font-semibold text-fg">{option.label}</span>
+              <span id={`${id}-${option.value}-hint`} className="block type-caption text-fg-secondary">{option.hint}</span>
+            </span>
+          </label>
+        ))}
+      </RadioGroup>
+    </div>
+  );
+}
+
 function SettingsForm({
   branchId,
   data,
@@ -110,8 +159,17 @@ function SettingsForm({
   const [values, setValues] = useState(data);
   const [minutes, setMinutes] = useState(String(data.escalation_minutes));
   const [dirty, setDirty] = useState(false);
+
+  /*
+   * The server doesn't take the table QR mode
+   * yet: the rest is saved, the choice waits.
+   */
+  const [modePending, setModePending] = useState(false);
+  const tableMode = tableQrModeOf(values);
+  const orderStart = orderStartOf(values);
+  const ordering = tableMode === "order";
   const minutesOk = /^\d+$/.test(minutes) && Number(minutes) >= 1 && Number(minutes) <= 120;
-  const directOk = values.order_mode !== "direct" || Boolean(values.direct_user_id);
+  const directOk = !ordering || values.order_mode !== "direct" || Boolean(values.direct_user_id);
 
   const set = (patch: Partial<QrSettings>) => {
     setDirty(true);
@@ -122,19 +180,45 @@ function SettingsForm({
     <Card title={t("settings.title")} description={t("settings.hint")}>
       <LeavePageGuard when={dirty} />
       <Toggle label={t("settings.enabled")} hint={t("settings.enabledHint")} checked={values.qr_enabled} onChange={(qr_enabled) => set({ qr_enabled })} />
+      <div className="space-y-4 rounded-card border border-border p-3">
+        {modePending && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="warning">{t("settings.modeNotConnected")}</Badge>
+          </div>
+        )}
+        {modePending && <InfoBanner tone="neutral" title={t("settings.modePendingTitle")} description={t("settings.modePendingHint")} />}
+        <Choice
+          id="qr-table-mode"
+          label={t("settings.tableMode")}
+          value={tableMode}
+          onChange={(table_qr_mode) => set({ table_qr_mode })}
+          options={TABLE_QR_MODES.map((mode) => ({ value: mode, label: t(`settings.tableModes.${mode}`), hint: t(`settings.tableModes.${mode}Hint`) }))}
+        />
+        {ordering && (
+          <Choice
+            id="qr-order-start"
+            label={t("settings.orderStart")}
+            value={orderStart}
+            onChange={(order_start) => set({ order_start })}
+            options={ORDER_STARTS.map((start) => ({ value: start, label: t(`settings.orderStarts.${start}`), hint: t(`settings.orderStarts.${start}Hint`) }))}
+          />
+        )}
+      </div>
       <Toggle label={t("settings.hallOnly")} hint={t("settings.hallOnlyHint")} checked={values.hall_screen_only} onChange={(hall_screen_only) => set({ hall_screen_only })} />
       <Toggle label={t("settings.phone")} hint={t("settings.phoneHint")} checked={values.allow_phone_entry} onChange={(allow_phone_entry) => set({ allow_phone_entry })} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField id="qr-mode" label={t("settings.mode")} description={t(`settings.modes.${values.order_mode}Hint`)}>
-          <Select
-            aria-label={t("settings.mode")}
-            dir={i18n.dir()}
-            value={values.order_mode}
-            onValueChange={(order_mode) => set({ order_mode: order_mode as QrSettings["order_mode"] })}
-            options={(["assisted", "direct"] as const).map((mode) => ({ value: mode, label: t(`settings.modes.${mode}`) }))}
-          />
-        </FormField>
-        {values.order_mode === "direct" && (
+        {ordering && (
+          <FormField id="qr-mode" label={t("settings.mode")} description={t(`settings.modes.${values.order_mode}Hint`)}>
+            <Select
+              aria-label={t("settings.mode")}
+              dir={i18n.dir()}
+              value={values.order_mode}
+              onValueChange={(order_mode) => set({ order_mode: order_mode as QrSettings["order_mode"] })}
+              options={(["assisted", "direct"] as const).map((mode) => ({ value: mode, label: t(`settings.modes.${mode}`) }))}
+            />
+          </FormField>
+        )}
+        {ordering && values.order_mode === "direct" && (
           <FormField id="qr-direct" label={t("settings.directUser")} description={t("settings.directUserHint")} error={directOk ? undefined : t("errors.directUser")}>
             <Select
               aria-label={t("settings.directUser")}
@@ -163,11 +247,28 @@ function SettingsForm({
         <Button
           disabled={!dirty || !minutesOk || !directOk || save.isPending}
           onClick={() => {
-            void save
-              .mutateAsync({ branchId, body: { qr_enabled: values.qr_enabled, hall_screen_only: values.hall_screen_only, allow_phone_entry: values.allow_phone_entry, order_mode: values.order_mode, escalation_minutes: Number(minutes), ...(values.order_mode === "direct" ? { direct_user_id: values.direct_user_id } : {}) } })
-              .then(() => {
+            const body: Partial<QrSettings> = {
+              ...qrKioskBody(data),
+              qr_enabled: values.qr_enabled,
+              hall_screen_only: values.hall_screen_only,
+              allow_phone_entry: values.allow_phone_entry,
+              order_mode: values.order_mode,
+              escalation_minutes: Number(minutes),
+              ...(values.order_mode === "direct" ? { direct_user_id: values.direct_user_id } : {}),
+              table_qr_mode: tableMode,
+              order_start: orderStart,
+            };
+
+            void saveDroppingUnknown((next) => save.mutateAsync({ branchId, body: next }), modePending ? withoutFields(body, TABLE_QR_FIELDS) : body, [TABLE_QR_FIELDS])
+              .then((dropped) => {
                 setDirty(false);
-                toast.success(t("settings.saved"));
+
+                if (dropped.length > 0) {
+                  setModePending(true);
+                  toast.warning(t("settings.savedWithoutMode"));
+                } else {
+                  toast.success(t("settings.saved"));
+                }
               })
               .catch(showError);
           }}
@@ -218,6 +319,7 @@ function KioskSettings({
   return (
     <Card title={t("kiosk.settingsTitle")} description={t("kiosk.settingsHint")}>
       <LeavePageGuard when={dirty} />
+      <KioskPrinterLink branchId={branchId} />
       <div className="space-y-2">
         <p className="type-body-sm font-semibold text-fg">{t("kiosk.payments")}</p>
         <div className="flex flex-wrap gap-4">
@@ -314,6 +416,7 @@ function KioskSettings({
           disabled={!dirty || Object.keys(problems).length > 0 || save.isPending}
           onClick={() => {
             const base = {
+              ...qrTableBody(data),
               kiosk_payments: payments,
               kiosk_idle_seconds: Number(idle),
               kiosk_user_id: user || null,
@@ -329,15 +432,11 @@ function KioskSettings({
               toast.success(t("kiosk.settingsSaved"));
             };
 
-            void save
-              .mutateAsync({ branchId, body: { ...base, ...texts } })
-              .then(done)
-              .catch((error: unknown) => {
-                if (!withTexts || !rejectsUnknownFields(error, KIOSK_TEXT_FIELDS)) throw error;
-
-                setTextsPending(true);
-
-                return save.mutateAsync({ branchId, body: base }).then(done);
+            // The table QR mode isn't on every server yet either: refused → saved without it.
+            void saveDroppingUnknown((body) => save.mutateAsync({ branchId, body }), { ...base, ...texts }, [KIOSK_TEXT_FIELDS, TABLE_QR_FIELDS])
+              .then((dropped) => {
+                if (KIOSK_TEXT_FIELDS.some((field) => dropped.includes(field))) setTextsPending(true);
+                done();
               })
               .catch(showError);
           }}

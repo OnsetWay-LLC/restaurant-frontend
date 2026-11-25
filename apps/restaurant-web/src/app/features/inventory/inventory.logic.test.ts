@@ -6,7 +6,9 @@ import {
   canReverse,
   directionOf,
   knownItemsFromBalances,
+  mapMovement,
   movementFormSchema,
+  movementTypeOf,
   NEW_MOVEMENT,
   onHand,
   reversedIdsOf,
@@ -14,7 +16,7 @@ import {
   toCreateMovementRequest,
 } from "./stock/stock-logic";
 
-import type { BalanceRow, Movement } from "./stock/stock.types";
+import { CREATABLE_MOVEMENT_TYPES, MOVEMENT_TYPES, type BalanceRow, type Movement, type MovementDto } from "./stock/stock.types";
 
 import {
   buildWarehousePatch,
@@ -31,6 +33,8 @@ import {
 } from "./warehouses/warehouse-logic";
 
 import type { Warehouse } from "./warehouses/warehouses.types";
+import { autoStoreBranch, onlyStoreOf } from "./warehouses/warehouse-logic";
+import { receiveKindOf } from "./stock/stock.types";
 
 const warehouse = (id: string, name: string, extra: Partial<Warehouse> = {}): Warehouse => ({
   id,
@@ -48,6 +52,7 @@ const warehouse = (id: string, name: string, extra: Partial<Warehouse> = {}): Wa
   updatedAt: "2026-09-01T00:00:00Z",
   storageKind: "general",
   isSystem: false,
+  isStore: false,
   archivedAt: null,
   relocationWarehouseId: null,
   ...extra,
@@ -235,6 +240,9 @@ describe("stock", () => {
       qtySigned: "-1",
       reversedMovementId: reversed,
       sourceType: reversed ? "reversal" : "manual",
+      receiveKind: null,
+      supplierId: null,
+      supplierName: null,
       receivedAt: "",
       createdBy: null,
       batchId: null,
@@ -243,6 +251,7 @@ describe("stock", () => {
       unitCost: null,
       totalCost: null,
       locationId: null,
+      journalEntry: null,
     });
     const list = [movement("m1"), movement("m2", "m1"), movement("m3")];
     const reversed = reversedIdsOf(list);
@@ -250,6 +259,23 @@ describe("stock", () => {
     expect(canReverse(list[0], reversed)).toBe(false);
     expect(canReverse(list[1], reversed)).toBe(false);
     expect(canReverse(list[2], reversed)).toBe(true);
+    // A return to the supplier is undone from the purchase return.
+    expect(canReverse({ ...list[2]!, type: "supplier_return" }, reversed)).toBe(false);
+  });
+
+  it("returned to supplier (2026-11): new type, and old issues from a purchase return look the same", () => {
+    expect(movementTypeOf("supplier_return", "pur_return")).toBe("supplier_return");
+    expect(movementTypeOf("issue", "pur_return")).toBe("supplier_return");
+    expect(movementTypeOf("issue", "manual")).toBe("issue");
+    expect(movementTypeOf("receive", "pur_return")).toBe("receive");
+    expect(directionOf("supplier_return")).toBe("out");
+    expect(MOVEMENT_TYPES).toContain("supplier_return");
+    expect(CREATABLE_MOVEMENT_TYPES as readonly string[]).not.toContain("supplier_return");
+
+    const dto: MovementDto = { id: "m1", branch_id: null, warehouse_id: "w1", item_id: "rice", movement_type: "issue", qty_entered: "2", uom_entered_id: "kg", qty_signed: "-2.0000", reversed_movement_id: null, source_type: "pur_return", server_received_at: "2026-11-01T10:00:00Z", created_at: "2026-11-01T10:00:00Z", created_by: null };
+
+    expect(mapMovement(dto).type).toBe("supplier_return");
+    expect(mapMovement({ ...dto, source_type: "manual" }).type).toBe("issue");
   });
 
   it("form: quantity must be a positive number, not zero; a unit is needed", () => {
@@ -335,5 +361,38 @@ describe("relocation warehouse (weekly edits v2 §1)", () => {
   it("is sent on create only when chosen, and read back", () => {
     expect(toCreateWarehouseRequest({ name: "New", type: "parent", branchId: "", storageKind: "general", relocationWarehouseId: "" }, "NEW")).not.toHaveProperty("relocation_warehouse_id");
     expect(toCreateWarehouseRequest({ name: "New", type: "parent", branchId: "", storageKind: "general", relocationWarehouseId: "cold" }, "NEW")).toMatchObject({ relocation_warehouse_id: "cold" });
+  });
+});
+
+describe("branch store (2026-11-15)", () => {
+  const store = warehouse("s1", "Branch store", { branchId: "b1", type: "store", isStore: true });
+  const scrap = warehouse("x1", "Scrap", { branchId: "b1", isSystem: true });
+
+  it("a branch whose only place is its store gets it without asking", () => {
+    expect(onlyStoreOf([store, scrap], "b1")?.id).toBe("s1");
+  });
+
+  it("asks when the branch has a warehouse too, or no branch is chosen", () => {
+    expect(onlyStoreOf([store, warehouse("w1", "Main", { branchId: "b1", type: "child" })], "b1")).toBeNull();
+    expect(onlyStoreOf([store], null)).toBeNull();
+    expect(onlyStoreOf([store], "b2")).toBeNull();
+  });
+});
+
+describe("where incoming stock came from (2026-11-16)", () => {
+  it("reads the known kinds only", () => {
+    expect(receiveKindOf("opening")).toBe("opening");
+    expect(receiveKindOf("supplier")).toBe("supplier");
+    expect(receiveKindOf(null)).toBeNull();
+    expect(receiveKindOf("other")).toBeNull();
+  });
+});
+
+describe("store names in the reader's language", () => {
+  it("only the automatic name is translated", () => {
+    expect(autoStoreBranch({ isStore: true, name: "ستور فرع المطار" }, "فرع المطار")).toBe("فرع المطار");
+    expect(autoStoreBranch({ isStore: true, name: "ستور الفرع" }, "فرع المطار")).toBe("فرع المطار");
+    expect(autoStoreBranch({ isStore: true, name: "ستور المطبخ" }, "فرع المطار")).toBeNull();
+    expect(autoStoreBranch({ isStore: false, name: "ستور فرع المطار" }, "فرع المطار")).toBeNull();
   });
 });

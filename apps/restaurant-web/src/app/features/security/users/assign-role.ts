@@ -53,34 +53,42 @@ export function buildAssignRoleRequest(values: AssignRoleValues): AssignRoleRequ
 
 /*
  * ==========================================
- * CFO IS A ROLE ON ITS OWN (X2 §2)
+ * THE CFO ROLE (X2, changed 2026-11-15)
  * ==========================================
  *
- * The head-office CFO holds the CFO role only:
- * a user with CFO gets no other role, and a
- * user who already has another role can't be
- * given CFO. The server enforces it with 422
- * CFO_MUST_BE_ONLY_ROLE (giving CFO again to a
- * CFO is fine: nothing changes). Only the
- * owner gives CFO (403 CFO_ASSIGNED_BY_OWNER).
+ * The CFO may hold other roles too (OWNER,
+ * accountants…) and may be given to a user
+ * who has others. Only one user holds it:
+ * giving it while someone else has it answers
+ * 409 CFO_ALREADY_ASSIGNED { current_cfo_user_id }
+ * — take it back from them first. Giving it
+ * again to its holder changes nothing. Only
+ * the owner gives CFO (403 CFO_ASSIGNED_BY_OWNER).
  */
 export const CFO_ROLE_CODE = "CFO";
 
-export type CfoConflict = "cfoHasOnlyCfo" | "cfoNeedsNoOtherRoles";
+export const CFO_ALREADY_ASSIGNED = "CFO_ALREADY_ASSIGNED";
 
-export function cfoConflict(selectedCode: string | null | undefined, activeCodes: readonly string[]): CfoConflict | null {
-  if (!selectedCode) return null;
+/*
+ * The current holder from a 409
+ * CFO_ALREADY_ASSIGNED (top level or under
+ * details / data).
+ */
+export function currentCfoUserId(data: unknown): string | null {
+  if (!data || typeof data !== "object") return null;
 
-  const others = activeCodes.filter((code) => code !== CFO_ROLE_CODE);
+  const box = data as Record<string, unknown>;
+  const direct = box.current_cfo_user_id;
 
-  if (selectedCode === CFO_ROLE_CODE) return others.length > 0 ? "cfoNeedsNoOtherRoles" : null;
+  if (typeof direct === "string" && direct) return direct;
 
-  return activeCodes.includes(CFO_ROLE_CODE) ? "cfoHasOnlyCfo" : null;
-}
+  for (const key of ["details", "data", "meta"]) {
+    const found = currentCfoUserId(box[key]);
 
-/* Which roles can't be picked for this user at all. */
-export function cfoBlocksRole(roleCode: string, activeCodes: readonly string[]): boolean {
-  return cfoConflict(roleCode, activeCodes) !== null;
+    if (found) return found;
+  }
+
+  return null;
 }
 
 /*

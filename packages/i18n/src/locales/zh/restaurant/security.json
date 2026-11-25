@@ -239,14 +239,11 @@
     "add": "添加规则",
     "addTitle": "新建字段规则",
     "addHint": "选择记录、字段以及适用的角色。",
-    "added": "规则已添加。",
     "saved": "规则已保存。",
     "resource": "记录",
     "chooseResource": "选择记录",
     "allResources": "所有记录",
     "field": "字段",
-    "chooseField": "选择字段",
-    "fieldHint": "系统中存储的字段名称，例如 salary。",
     "role": "角色",
     "chooseRole": "选择角色",
     "allRoles": "所有角色",
@@ -283,9 +280,51 @@
     "errors": {
       "resourceRequired": "请选择记录。",
       "roleRequired": "请选择角色。",
-      "fieldRequired": "请输入字段。",
-      "fieldFormat": "请使用字母、数字、点和下划线，并以字母开头。"
-    }
+      "fieldRequired": "请至少勾选一个字段。",
+      "notMaskable": "所选字段中有一个无法遮蔽。请选择“隐藏”或“只读”，或取消勾选。"
+    },
+    "sensitive": "敏感",
+    "fieldsLabel": "字段",
+    "fieldsHint": "勾选一个或多个。敏感字段排在前面。",
+    "pickResourceFirst": "请先选择记录。",
+    "noCatalog": "此记录没有字段",
+    "noCatalogHint": "服务器尚未列出此记录可保护的字段。",
+    "rolesLabel": "角色",
+    "rolesHint": "规则适用于您勾选的每个角色。",
+    "maskTextOnly": "“遮蔽”仅适用于文本字段（如 IBAN 或电话）。金额、数字和日期可以隐藏或设为只读。",
+    "previewTitle": "他们将看到",
+    "allExist": "这些字段已为这些角色设置了规则。",
+    "unknownHint": "其字段系统无法识别（旧规则或拼写错误），因此不会隐藏任何内容。请删除并从列表中重新添加字段。",
+    "unknownBadge": "未知字段",
+    "unknownRow": "此规则不会隐藏任何内容。",
+    "groups": {
+      "financial": "财务",
+      "personal": "个人",
+      "contact": "联系方式",
+      "employment": "雇佣",
+      "account": "账户",
+      "customer": "客户",
+      "stock": "库存",
+      "marketing": "营销",
+      "compliance": "合规",
+      "general": "常规"
+    },
+    "types": {
+      "string": "文本",
+      "number": "数字",
+      "money": "金额",
+      "date": "日期",
+      "boolean": "是 / 否"
+    },
+    "preview": {
+      "hidden": "{{roles}} 完全看不到“{{field}}”。",
+      "masked": "{{roles}} 看到的“{{field}}”为 {{sample}}。",
+      "read_only": "{{roles}} 能看到“{{field}}”，但无法修改。"
+    },
+    "addedMany_other": "已添加 {{count}} 条规则。",
+    "addedSome_other": "已添加 {{count}} 条规则；{{skipped}} 条已存在。",
+    "addedPartly_other": "出错前已添加 {{count}} 条规则。",
+    "unknownTitle_other": "{{count}} 条规则无效"
   },
   "sod": {
     "title": "职责分离",
@@ -319,7 +358,6 @@
     "noPermissions": "没有匹配的权限。",
     "actionA": "第一步",
     "actionB": "第二步",
-    "actionHint": "服务器所用名称的请求，例如 POST /accounting/journal-entries。",
     "mode": "发生时",
     "modes": {
       "block": "阻止",
@@ -359,9 +397,22 @@
       "name": "请输入至少 3 个字母的名称。",
       "permission": "请选择权限。",
       "samePermission": "请选择两项不同的权限。",
-      "action": "请写成方法加路径，例如 POST /accounting/journal-entries。",
-      "sameAction": "请选择两个不同的步骤。"
-    }
+      "sameAction": "请选择两个不同的步骤。",
+      "actionRequired": "请选择步骤。"
+    },
+    "document": "单据",
+    "chooseDocument": "选择单据",
+    "chooseAction": "选择步骤",
+    "previewTitle": "规则的作用",
+    "previewSame": "执行“{{a}}”的人不能对同一{{document}}执行“{{b}}”。",
+    "sameDocumentSteps": "{{document}}：执行“{{a}}”的人不能对同一单据执行“{{b}}”。",
+    "catalogMissing": "步骤列表不可用",
+    "catalogMissingHint": "服务器未发送规则可用的步骤。请稍后重试。",
+    "brokenBadge": "无效",
+    "brokenActions": "其中一个步骤系统无法识别，因此此规则不会阻止任何操作。",
+    "brokenPermissions": "其中一个权限不存在，因此此规则不会阻止任何操作。",
+    "brokenHint": "请删除并从列表中重新选择添加。",
+    "brokenTitle_other": "{{count}} 条规则无效"
   },
   "matrix": {
     "title": "角色 × 权限",

@@ -39,6 +39,9 @@ import {
   splitSeconds,
   useServiceHistory,
 } from "./service-common";
+import {
+  isNamedTable,
+} from "./table-label";
 
 const isoDay = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
@@ -109,7 +112,7 @@ export function ServiceHistoryCard({
                 <li key={row.id || index} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 p-3">
                   <div className="min-w-0 space-y-0.5">
                     <p className="flex flex-wrap items-center gap-2 type-body-sm font-semibold text-fg">
-                      <span>{row.table_code ? t("service.history.table", { table: row.table_code }) : t("service.history.noTable")}</span>
+                      <span>{row.table_code ? (isNamedTable(row.table_code) ? row.table_code.trim() : t("service.history.table", { table: row.table_code })) : t("service.history.noTable")}</span>
                       {row.section_name && <span className="font-normal text-fg-secondary"><bdi>{row.section_name}</bdi></span>}
                       {row.is_red && (
                         <Badge variant="danger">

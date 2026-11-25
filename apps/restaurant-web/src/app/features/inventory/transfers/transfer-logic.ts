@@ -1124,8 +1124,8 @@ export function transferIntentDefault({
  * Branch warehouse → main warehouse.
  */
 export function isReturnRoute(
-  sourceType: "parent" | "child" | null | undefined,
-  destinationType: "parent" | "child" | null | undefined,
+  sourceType: "parent" | "child" | "store" | null | undefined,
+  destinationType: "parent" | "child" | "store" | null | undefined,
 ): boolean {
   return sourceType === "child" && destinationType === "parent";
 }

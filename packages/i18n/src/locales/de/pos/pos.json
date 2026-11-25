@@ -17,7 +17,9 @@
     "drawer": "Schicht & Kasse",
     "reports": "Berichte",
     "device": "Gerät",
-    "lock": "Sperren"
+    "lock": "Sperren",
+    "online": "Online-Bestellungen",
+    "bookings": "Reservierungen"
   },
   "top": {
     "search": "Speisekarte durchsuchen",
@@ -54,7 +56,10 @@
     "modeAccount": "Dein Konto",
     "registered": "Gerätschlüssel gespeichert",
     "yes": "Ja",
-    "no": "Nein"
+    "no": "Nein",
+    "branchPrinters": "Drucker der Filiale",
+    "branchPrintersHint": "Fügen Sie einen Beleg-, Küchen- oder Etikettendrucker mit denselben Einrichtungsschritten wie in der Verwaltung hinzu.",
+    "addPrinter": "Drucker hinzufügen"
   },
   "lock": {
     "title": "PIN eingeben",
@@ -438,7 +443,8 @@
     "thanks": "Danke für Ihren Besuch",
     "copy": "KOPIE {{stamp}}",
     "taxNumber": "Steuernr.",
-    "commercialRegister": "Handelsreg."
+    "commercialRegister": "Handelsreg.",
+    "trackOrder": "Bestellung verfolgen 📱"
   },
   "refund": {
     "title": "Erstattung",
@@ -502,6 +508,7 @@
     "empty": "Hier gibt es keine Bestellungen",
     "filter": {
       "open": "Offen",
+      "kiosk": "Kiosk · wartet",
       "parked": "Zurückgestellt",
       "paid": "Bezahlt",
       "all": "Alle"
@@ -1152,5 +1159,93 @@
     "shortPlain": "Nicht genug Bestand für einen Artikel. Nichts wurde an die Küche gesendet.",
     "shortPay": "Nicht genug Bestand für {{item}}. Die offenen Artikel wurden nicht gesendet und es wurde keine Zahlung erfasst. Die Bestellung bleibt offen.",
     "shortPayPlain": "Nicht genug Bestand für einen Artikel. Die offenen Artikel wurden nicht gesendet und es wurde keine Zahlung erfasst. Die Bestellung bleibt offen."
+  },
+  "kiosk": {
+    "badge": "Kiosk",
+    "payAtCounter": "Kiosk · an der Kasse zahlen",
+    "collectHint": "Zahlung kassieren und an die Küche senden"
+  },
+  "online": {
+    "title": "Online-Bestellungen",
+    "hint": "Von Website und App des Restaurants. Nimm eine Bestellung an, damit sie deine wird und in die Küche geht.",
+    "filter": {
+      "active": "Offen",
+      "new": "Neu",
+      "kitchen": "In der Küche",
+      "ready": "Fertig",
+      "done": "Erledigt",
+      "all": "Alle"
+    },
+    "denied": "Du darfst Online-Bestellungen nicht sehen",
+    "deniedHint": "Bitte eine Führungskraft um die Berechtigung „Online-Bestellungen ansehen“.",
+    "emptyNew": "Gerade keine neuen Online-Bestellungen.",
+    "empty": "Hier sind keine Bestellungen.",
+    "status": {
+      "awaiting_payment": "Wartet auf Zahlung",
+      "received": "Neu — wartet auf Annahme",
+      "accepted": "Angenommen",
+      "preparing": "In Zubereitung",
+      "ready": "Fertig",
+      "completed": "Abgeschlossen",
+      "cancelled": "Storniert",
+      "rejected": "Abgelehnt",
+      "payment_failed": "Zahlung fehlgeschlagen"
+    },
+    "waited": "vor {{count}} Min.",
+    "type": {
+      "delivery": "Lieferung",
+      "pickup": "Abholung",
+      "dine_in": "Vor Ort"
+    },
+    "paid": "Bezahlt",
+    "cashDue": "Barzahlung bei Übergabe",
+    "scheduled": "Geplant: {{time}}",
+    "pickupHere": "Der Gast holt sie in der Filiale ab.",
+    "deliveryFee": "Lieferung {{fee}}",
+    "rejectReason": "Grund (sieht der Gast, optional)",
+    "keep": "Zurück",
+    "reject": "Ablehnen",
+    "accept": "Annehmen & an Küche senden",
+    "openOnTill": "An der Kasse öffnen",
+    "needShift": "Öffne zuerst Schicht und Kasse, um Bestellungen anzunehmen.",
+    "sent": "Bestellung {{no}} angenommen und an die Küche gesendet.",
+    "rejected": "Bestellung {{no}} abgelehnt.",
+    "note": {
+      "web": "Online",
+      "delivery": "Lieferung",
+      "pickup": "Abholung in der Filiale"
+    },
+    "alarm": {
+      "title": "Neue Online-Bestellung {{no}}",
+      "more": "Wartend: {{count}}",
+      "open": "Bestellung ansehen",
+      "sound": "Ton einschalten"
+    }
+  },
+  "bookings": {
+    "title": "Tischreservierungen",
+    "summary": "Reservierungen: {{count}} · Gäste: {{people}}",
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "denied": "Du darfst Reservierungen nicht sehen",
+    "deniedHint": "Bitte eine Führungskraft um die Berechtigung „Tischreservierungen verwalten“.",
+    "empty": "Keine Reservierungen an diesem Tag.",
+    "inMinutes": "in {{count}} Min.",
+    "dueNow": "Jetzt fällig",
+    "group": {
+      "soon": "Innerhalb einer Stunde",
+      "now": "Im Lokal",
+      "later": "Später heute",
+      "past": "Vorbei"
+    },
+    "status": {
+      "cancelled": "Storniert",
+      "completed": "Abgeschlossen",
+      "no_show": "Nicht erschienen",
+      "seated": "Platziert"
+    },
+    "noName": "Ohne Namen",
+    "people": "Gäste: {{count}}",
+    "code": "Code {{code}}"
   }
 }

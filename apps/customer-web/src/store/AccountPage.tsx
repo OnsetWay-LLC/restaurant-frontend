@@ -127,7 +127,7 @@ export function AccountPage() {
 
   if (session?.kind !== "customer") {
     return (
-      <StoreShell branding={branding} name={name} title={t("account.title")} back={back}>
+      <StoreShell languages={menu?.menu.menu_languages} branding={branding} name={name} title={t("account.title")} back={back}>
         <Section title={t("account.signInTitle")}>
           <SignIn />
         </Section>
@@ -136,7 +136,7 @@ export function AccountPage() {
   }
 
   return (
-    <StoreShell branding={branding} name={name} title={t("account.title")} back={back}>
+    <StoreShell languages={menu?.menu.menu_languages} branding={branding} name={name} title={t("account.title")} back={back}>
       <div className="flex items-center justify-between gap-3">
         <h1 className="min-w-0 truncate text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>
           {session.customer?.name ? t("account.hello", { name: session.customer.name }) : t("account.title")}

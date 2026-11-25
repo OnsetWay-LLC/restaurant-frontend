@@ -113,7 +113,7 @@ describe("accounting texts exist in every language", () => {
 
   it.each(LANGS)("%s names the accounting menu items", (lang) => {
     const common = load(lang, "restaurant/common.json");
-    const items = ["accountingBooks", "accountingSettings", "cashVouchers", "partyBalances", "financialStatements", "consolidated", "yearClose", "taxReturn"];
+    const items = ["accountingBooks", "accountingSettings", "cashVouchers", "partyBalances", "financialStatements", "consolidated", "yearClose", "taxReturn", "incomeTax"];
 
     for (const item of items) {
       expect(typeof lookup(common, `navigation.${item}`), `${lang}: navigation.${item}`).toBe("string");

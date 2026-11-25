@@ -1,0 +1,410 @@
+{
+  "labels": {
+    "open": "Guide",
+    "close": "Fermer",
+    "flows": "Ce que vous pouvez faire ici",
+    "tips": "Conseils",
+    "result": "Résultat :",
+    "example": "Exemple :",
+    "story": "Récit utilisateur"
+  },
+  "pages": {
+    "floor": {
+      "title": "Guide des tables",
+      "intro": "Le plan de salle en direct de votre établissement : le statut de chaque table, ses couverts et sa commande ouverte. Lancez ici les commandes sur place, ou une commande à emporter ou au drive avec les boutons du haut.",
+      "story": "En tant que serveur, je veux voir quelles tables sont libres, occupées ou réservées afin d'installer vite les clients et d'ouvrir leur commande sur la bonne table. En tant que chef d'équipe, je veux réunir, bloquer et libérer des tables afin que le plan corresponde à la réalité.",
+      "flows": {
+        "seat": {
+          "title": "Installer des clients et ouvrir une commande",
+          "steps": {
+            "1": "Choisissez une zone ou gardez « Toutes ».",
+            "2": "Touchez une table au statut « Libre ».",
+            "3": "Réglez le nombre de « Convives » avec + et −.",
+            "4": "Touchez « Ouvrir la commande ».",
+            "5": "L'écran passe à « Nouvelle commande » avec la table déjà choisie : ajoutez les articles."
+          },
+          "example": "Table T4 de 4 places, une famille de 3 : réglez 3 couverts et ouvrez la commande.",
+          "result": "La table passe à « Occupée » et la commande apparaît sous la table sur chaque caisse."
+        },
+        "open": {
+          "title": "Revenir à la commande d'une table",
+          "steps": {
+            "1": "Touchez une table au statut « Occupée ».",
+            "2": "Sa commande ouverte s'affiche dans « Nouvelle commande » pour ajouter, envoyer ou encaisser."
+          },
+          "example": "La table T7 veut un dessert : touchez T7 et ajoutez deux « Kunafa »."
+        },
+        "merge": {
+          "title": "Réunir des tables pour un grand groupe",
+          "steps": {
+            "1": "Touchez « Fusionner les tables ».",
+            "2": "Touchez les tables libres à réunir ; la première touchée est la table principale.",
+            "3": "Confirmez avec le bouton de réunion.",
+            "4": "Pour annuler, ouvrez la table principale et touchez « Séparer les tables »."
+          },
+          "example": "Un groupe de 10 : réunissez T1 (principale), T2 et T3.",
+          "result": "Les tables réunies affichent le code de la principale et partagent une commande."
+        },
+        "status": {
+          "title": "Bloquer ou libérer une table",
+          "steps": {
+            "1": "Touchez une table libre puis « Bloquer la table » pour la mettre hors service (chaise cassée, événement privé).",
+            "2": "Quand une table est « Nettoyage » ou « Bloquée », touchez-la puis « Marquer comme libre » dès qu'elle est prête."
+          },
+          "example": "Les clients quittent T5 : une fois nettoyée, marquez-la disponible.",
+          "result": "Le statut change aussitôt pour tout le monde."
+        },
+        "hold": {
+          "title": "Tables avec une réservation proche",
+          "steps": {
+            "1": "Une table réservée affiche le badge « Réservée bientôt » avec l'heure.",
+            "2": "À l'arrivée des clients de la réservation, touchez la table puis « Installer la réservation ».",
+            "3": "Pour y installer quand même des clients sans réservation, ouvrez la commande et confirmez avec « Ouvrir quand même » ; seulement s'ils partiront à temps."
+          },
+          "example": "T2 est réservée à 20:00 pour 4 ; ils arrivent à 19:55 et vous installez la réservation.",
+          "result": "La commande s'ouvre sur la table et la réservation est notée comme arrivée."
+        }
+      },
+      "tips": {
+        "1": "Le plan se met à jour seul : « En direct » signifie que les changements arrivent aussitôt ; sinon, toutes les quelques secondes.",
+        "2": "Les tables et zones se configurent dans les paramètres du restaurant de l'application d'administration, pas sur la caisse.",
+        "3": "Si « Nouvelle commande » indique que le service et le tiroir ne sont pas ouverts, ouvrez-les d'abord dans « Service et tiroir ».",
+        "4": "Pour déplacer une commande vers une autre table, ouvrez-la et utilisez « Plus » → « Transférer »."
+      }
+    },
+    "order": {
+      "title": "Guide de nouvelle commande",
+      "intro": "L'écran de vente : la carte d'un côté, la commande en cours de l'autre. Ajoutez des articles, envoyez-les en cuisine, appliquez des remises, encaissez et imprimez le ticket.",
+      "story": "En tant que caissier, je veux saisir vite une commande, l'envoyer en cuisine et encaisser avec n'importe quel moyen afin que le client soit servi et facturé correctement sans attendre. En tant que directeur d'établissement, je veux que les remises, annulations et remboursements au-delà de la limite du caissier exigent mon accord afin que la caisse reste maîtrisée.",
+      "flows": {
+        "start": {
+          "title": "Démarrer une commande",
+          "steps": {
+            "1": "Dans « Type de commande », choisissez « Sur place », « À emporter », « Drive » ou « Livraison ».",
+            "2": "Pour « Sur place », choisissez d'abord la table dans « Tables ».",
+            "3": "Touchez le premier article : la commande est créée avec son numéro."
+          },
+          "example": "Un client à emporter au comptoir : choisissez « À emporter » et touchez « Wrap shawarma ».",
+          "result": "Le panneau affiche le numéro de commande et la première ligne."
+        },
+        "add": {
+          "title": "Ajouter des articles",
+          "steps": {
+            "1": "Touchez une catégorie puis un article pour en ajouter un, ou touchez + pour en ajouter plus.",
+            "2": "Trouvez n'importe quel article avec « Rechercher dans le menu » dans la barre du haut.",
+            "3": "Tapez un « Code rapide » (PLU) dans la barre du haut et appuyez sur Entrée pour ajouter l'article aussitôt.",
+            "4": "Utilisez « Favoris » pour les articles épinglés, les meilleures ventes et vos articles récents ; touchez l'étoile d'un article pour l'épingler.",
+            "5": "Un article avec options ou prix libre ouvre sa fiche : choisissez les options obligatoires, « Quantité », « Service » et « Notes pour la cuisine » (ou touchez une « Notes rapides »), puis touchez « Ajouter à la commande »."
+          },
+          "example": "Tapez 12 dans le code rapide pour un grand café, puis ajoutez un « Burger » avec l'option « À point » et la note « sans oignon ».",
+          "result": "Chaque ligne affiche son prix, ses options et sa note ; les totaux se mettent à jour aussitôt."
+        },
+        "line": {
+          "title": "Modifier un article de la commande",
+          "steps": {
+            "1": "Touchez une ligne pour ouvrir son détail.",
+            "2": "Changez la quantité avec + et −, ou utilisez « Modifier les options », « Échanger l'article » ou « Ajouter un autre ».",
+            "3": "Utilisez « Remise sur cet article » ou « Article offert » pour cet article seulement.",
+            "4": "Une ligne non envoyée se retire avec « Retirer » ; vous avez quelques secondes pour annuler."
+          },
+          "example": "Le client veut un grand jus au lieu d'un petit : ouvrez la ligne et remplacez-le.",
+          "result": "Si l'article est déjà en cuisine, la cuisine est prévenue ; un manager approuve le changement d'options d'un article envoyé."
+        },
+        "send": {
+          "title": "Envoyer en cuisine et caler les plats",
+          "steps": {
+            "1": "Touchez « Envoyer en cuisine ».",
+            "2": "Pour caler un article, ouvrez sa ligne, touchez « Mettre en attente » et choisissez « Dans X minutes », « À une heure » ou « À la main » ; touchez « Lancer maintenant » le moment venu.",
+            "3": "Pour les services, ouvrez « Plus » → « Services » et utilisez « Envoyer le service », « Retenir le service » ou « Lancer le service »."
+          },
+          "example": "Envoyez les entrées maintenant et mettez les plats en attente sur « À la main » ; lancez-les quand les entrées sont débarrassées.",
+          "result": "Les bons apparaissent sur l'écran cuisine au poste de chaque article, et les ingrédients sont déduits de l'entrepôt de vente de l'établissement. Si le stock manque, rien n'est envoyé et l'article est nommé."
+        },
+        "pay": {
+          "title": "Encaisser",
+          "steps": {
+            "1": "Choisissez le moyen dans « Mode de paiement » : « Espèces », « Carte », « Chèque », « Compte » ou « Portefeuille ».",
+            "2": "Touchez le bouton de paiement avec le total.",
+            "3": "En espèces, saisissez « Espèces reçues » : le « Monnaie » est calculé pour vous.",
+            "4": "Touchez éventuellement « Ajouter un pourboire ».",
+            "5": "Confirmez le montant ; pour un paiement partiel, encaissez le reste par un autre moyen.",
+            "6": "Quand la commande est entièrement payée, touchez « Clôturer la commande » et « Imprimer le reçu »."
+          },
+          "example": "Addition de 18.500 : le client paie 20.000 en espèces ; rendez 1.500.",
+          "result": "La commande est payée et la facture émise. Les points et cartes cadeaux se prennent dans la même fiche de paiement si le client est membre."
+        },
+        "split": {
+          "title": "Partager l'addition",
+          "steps": {
+            "1": "Touchez « Plus » → « Partager l'addition ».",
+            "2": "Choisissez « Par articles », attribuez une part à chaque article et touchez « Partager » ; chaque part devient une addition.",
+            "3": "Ou choisissez « Parts égales », réglez « Nombre de personnes », touchez « Créer les parts » et utilisez « Payer la part » pour chacun."
+          },
+          "example": "Quatre amis partagent une addition de 40.000 : quatre parts égales de 10.000, chacune par carte.",
+          "result": "Retirez les remises avant de partager par articles."
+        },
+        "more": {
+          "title": "Remises, client et autres actions",
+          "steps": {
+            "1": "Touchez « Plus ».",
+            "2": "« Remise » : choisissez « Pourcentage » ou « Montant » et touchez « Appliquer la remise » ; au-delà de votre limite, un manager approuve.",
+            "3": "« Offert » : choisissez le motif dans « Pourquoi » et touchez « Confirmer ».",
+            "4": "« Client » : cherchez par « Nom ou téléphone » pour rattacher le client, voir ses allergies et utiliser les « Récompenses ».",
+            "5": "« Transférer », « Déplacer des articles » et « Fusionner des commandes » déplacent la commande ou ses articles vers une autre table, un autre employé ou une autre commande.",
+            "6": "« Historique de la commande » montre chaque modification de la commande."
+          },
+          "example": "Un habitué a 10 % : ajoutez le client, puis une remise de 10 % avec le motif « client habitué »."
+        },
+        "hold": {
+          "title": "Mettre en attente, reprendre, annuler ou annuler un article",
+          "steps": {
+            "1": "Touchez « Mettre en attente » pour mettre la commande de côté et servir le client suivant ; retrouvez-la ensuite dans « Commandes » et touchez « Reprendre ».",
+            "2": "Touchez « Annuler la commande » pour annuler une commande avant tout envoi en cuisine, avec un motif.",
+            "3": "Pour reprendre un article envoyé, ouvrez sa ligne, touchez « Annuler », choisissez le motif et ce que devient la nourriture : « Retour en stock » ou « Perte »."
+          },
+          "example": "Le client ne veut plus une pizza envoyée et pas encore préparée : annulez-la avec « Retour en stock ».",
+          "result": "Annuler un article envoyé exige l'accord d'un manager."
+        }
+      },
+      "tips": {
+        "1": "Quand un manager doit approuver, la fenêtre « Accord du responsable » s'ouvre : le manager tape son PIN, ou vous saisissez un « Code à distance » à 8 chiffres qu'il envoie depuis l'application d'administration.",
+        "2": "Un badge « Sur liste noire » ou d'allergie sur le client est un avertissement : vérifiez avant de continuer.",
+        "3": "Les promotions et coupons se calculent seuls sur la commande ; ajoutez un coupon depuis l'encadré des promotions de la commande.",
+        "4": "Hors ligne, les commandes et les paiements en espèces ou par carte sont enregistrés sur l'appareil et synchronisés plus tard ; d'ici là, les totaux sont estimés.",
+        "5": "Si une autre caisse modifie la commande, vous pouvez seulement la consulter jusqu'à ce qu'elle ait fini."
+      }
+    },
+    "orders": {
+      "title": "Guide des commandes",
+      "intro": "Les commandes de cet établissement par statut. Ouvrez une commande pour la poursuivre, l'encaisser, réimprimer sa facture ou la rembourser.",
+      "story": "En tant que caissier, je veux retrouver vite toute commande ouverte, en attente ou payée afin de la terminer, la réimprimer ou la rembourser quand le client revient. En tant que chef d'équipe, je veux voir ce qui reste ouvert avant de clôturer le service.",
+      "flows": {
+        "find": {
+          "title": "Trouver une commande",
+          "steps": {
+            "1": "Choisissez un filtre : « Ouvertes », « En attente », « Payées » ou « Toutes ».",
+            "2": "Chaque carte montre le numéro, le type ou la table, le statut et le total.",
+            "3": "Touchez une commande pour l'ouvrir dans « Nouvelle commande »."
+          },
+          "example": "Une commande à emporter en attente : choisissez « En attente », touchez-la puis « Reprendre »."
+        },
+        "refund": {
+          "title": "Rembourser ou reprendre une commande payée",
+          "steps": {
+            "1": "Dans « Payées », touchez la commande puis « Plus » → « Rembourser ».",
+            "2": "Choisissez « Par articles » et la quantité de chaque article, ou « Par montant ».",
+            "3": "Indiquez ce que devient chaque article (retour en stock, perte ou sans mouvement de stock), ou réglez-le une fois pour tous.",
+            "4": "Choisissez « Rembourser sur » (par défaut comme payé) et le motif dans « Pourquoi ».",
+            "5": "Touchez « Rembourser » ; un manager approuve."
+          },
+          "example": "Un des deux burgers est arrivé froid : remboursez 1 burger, motif « Problème de qualité », en perte, en espèces.",
+          "result": "Un avoir est émis ; la facture d'origine ne change pas. L'argent sort du tiroir et l'écran indique ce que le tiroir doit contenir maintenant."
+        },
+        "reprint": {
+          "title": "Réimprimer une facture",
+          "steps": {
+            "1": "Ouvrez la commande payée.",
+            "2": "Touchez « Plus » → « Imprimer la facture » pour la facture, ou « Réimprimer une copie » pour une copie tamponnée."
+          },
+          "example": "Le client veut une copie pour son entreprise : réimprimez une copie.",
+          "result": "La copie porte la mention « COPIE » avec son numéro."
+        }
+      },
+      "tips": {
+        "1": "Les commandes marquées « Non synchronisé » ont été faites hors ligne ; elles reçoivent leur numéro définitif au retour de la connexion.",
+        "2": "Une commande ne se reprend que dans la limite de ce qui reste remboursable ; la fiche indique le reste.",
+        "3": "Un paiement s'annule dans « Paiements » seulement avant l'émission de la facture ; ensuite, faites un remboursement."
+      }
+    },
+    "calls": {
+      "title": "Guide des appels de table",
+      "intro": "Les appels et commandes envoyés par les clients depuis le QR de leur table. La caisse sonne quand une table appelle, sur n'importe quel écran.",
+      "story": "En tant que serveur, je veux voir aussitôt quelle table appelle et pourquoi afin de répondre vite. En tant que caissier, je veux accepter ou refuser les commandes passées depuis le QR de la table afin qu'elles arrivent en cuisine sans ressaisie.",
+      "flows": {
+        "sound": {
+          "title": "Activer le son",
+          "steps": {
+            "1": "Touchez « Activer le son » une fois au début du service.",
+            "2": "Dès lors, la caisse sonne quand une table appelle."
+          },
+          "example": "À 12:00 le serveur ouvre la caisse et active le son."
+        },
+        "answer": {
+          "title": "Répondre à un appel",
+          "steps": {
+            "1": "Sous « Appels », chaque carte montre la table, son besoin (eau, addition, aide…) et depuis quand elle attend.",
+            "2": "Touchez « J'arrive » pour que les autres sachent que vous vous en chargez.",
+            "3": "Une fois la table servie, touchez « Fait »."
+          },
+          "example": "La table T6 demande l'addition, deux appuis il y a 2 minutes : touchez « J'arrive », apportez l'addition, puis touchez « Fait ».",
+          "result": "L'appel quitte la liste et l'alarme s'arrête."
+        },
+        "orders": {
+          "title": "Traiter les commandes des tables",
+          "steps": {
+            "1": "Sous « Commandes des tables », lisez les articles, options et note de chaque commande.",
+            "2": "Touchez « Envoyer en cuisine » pour l'ajouter à la commande de la table et l'envoyer aussitôt en cuisine.",
+            "3": "Ou touchez « Ajouter à la commande » pour l'ajouter sans l'envoyer encore.",
+            "4": "Pour refuser, touchez « Refuser » et écrivez pourquoi (3 à 200 lettres)."
+          },
+          "example": "La table T3 commande 2 citronnades par QR : envoyez-les directement en cuisine.",
+          "result": "Les articles rejoignent la commande ouverte de la table ; la table doit d'abord avoir une commande ouverte."
+        }
+      },
+      "tips": {
+        "1": "« En direct » signifie que les appels arrivent aussitôt ; sinon l'écran vérifie toutes les quelques secondes.",
+        "2": "Un appel indiquant « Pris par … » est déjà traité par un collègue.",
+        "3": "Les QR des tables se créent dans l'application d'administration."
+      }
+    },
+    "drawer": {
+      "title": "Guide du service et du tiroir",
+      "intro": "Le côté espèces de la caisse : ouvrir le service et le tiroir, enregistrer les entrées et sorties d'espèces, compter le tiroir et clôturer le service avec son ticket Z. Vendre exige un service ouvert et un tiroir ouvert sur ce terminal.",
+      "story": "En tant que caissier, je veux ouvrir mon tiroir avec un fonds connu et le compter à la fin afin que tout écart soit clair et ne me soit pas imputé. En tant que chef d'équipe, je veux approuver les grosses sorties et les écarts de tiroir afin que chaque montant sortant de la caisse soit justifié.",
+      "flows": {
+        "open": {
+          "title": "Ouvrir le service et le tiroir",
+          "steps": {
+            "1": "Touchez « Ouvrir le service » si aucun service n'est ouvert sur ce terminal.",
+            "2": "Saisissez le « Fond de caisse » placé dans le tiroir.",
+            "3": "Touchez « Ouvrir le tiroir »."
+          },
+          "example": "Service du matin : fonds de caisse de 100.000 en petites coupures et pièces.",
+          "result": "La barre du haut indique le service ouvert et vous pouvez vendre."
+        },
+        "move": {
+          "title": "Enregistrer une entrée ou sortie d'espèces",
+          "steps": {
+            "1": "Choisissez « Entrée d'espèces » ou « Sortie d'espèces ».",
+            "2": "Saisissez le « Montant », choisissez le « Motif » et ajoutez une « Note » si besoin.",
+            "3": "Touchez « Enregistrer ».",
+            "4": "Une grosse sortie reste « En attente de validation » jusqu'à ce qu'un autre manager touche « Valider » ou « Refuser »."
+          },
+          "example": "Sortie de 300.000 vers le coffre, motif « Au coffre ».",
+          "result": "Le mouvement apparaît dans la liste et modifie le montant attendu."
+        },
+        "nosale": {
+          "title": "Ouvrir le tiroir sans vente",
+          "steps": {
+            "1": "Écrivez le motif dans « Ouvrir le tiroir sans vente » (au moins 3 lettres).",
+            "2": "Touchez « Ouvrir le tiroir »."
+          },
+          "example": "Faire la monnaie d'un billet de 50 pour un collègue.",
+          "result": "C'est enregistré à votre nom avec le motif."
+        },
+        "count": {
+          "title": "Compter et fermer le tiroir",
+          "steps": {
+            "1": "Comptez les espèces ; le montant « Attendu dans le tiroir » reste masqué jusqu'au comptage.",
+            "2": "Saisissez le « Total compté ».",
+            "3": "Touchez « Confirmer le comptage » et confirmez ; on ne compte qu'une fois."
+          },
+          "example": "Compté 1 248,500 pour 1 250,000 attendus.",
+          "result": "Si cela correspond, le tiroir se ferme. Sinon, il se ferme avec un écart qu'un manager explique dans « Ce qui s'est passé » et approuve avec « Valider l'écart »."
+        },
+        "close": {
+          "title": "Clôturer le service",
+          "steps": {
+            "1": "Fermez d'abord les commandes ouvertes, ou confirmez la clôture malgré elles.",
+            "2": "Touchez « Fermer le service » et confirmez."
+          },
+          "example": "Fin du service du soir après le comptage du tiroir.",
+          "result": "Le ticket Z est émis avec son numéro et le service ne peut pas être rouvert. Imprimez-le dans « Rapports »."
+        }
+      },
+      "tips": {
+        "1": "S'il est indiqué que vous n'avez pas pointé aujourd'hui, pointez depuis « Mon compte » dès que possible ; la vente fonctionne quand même.",
+        "2": "Les actions de service et de tiroir exigent une connexion ; elles sont bloquées hors ligne.",
+        "3": "Le tiroir doit être compté avant de pouvoir clôturer le service.",
+        "4": "Déposez l'excédent d'espèces au coffre pendant le service pour garder peu d'argent dans le tiroir."
+      }
+    },
+    "reports": {
+      "title": "Guide des rapports",
+      "intro": "Le ticket X du service ouvert et le ticket Z une fois clôturé : ventes, commandes, remises, taxes, paiements par moyen et espèces du tiroir.",
+      "story": "En tant que chef d'équipe, je veux lire le ticket X pendant le service et imprimer le ticket Z à la fin afin que la recette du jour soit vérifiée et remise. En tant que directeur d'établissement, je veux que chaque service clôturé ait un ticket Z numéroté.",
+      "flows": {
+        "x": {
+          "title": "Lire le ticket X",
+          "steps": {
+            "1": "Ouvrez « Rapport X (service ouvert) » pendant que le service est ouvert.",
+            "2": "Lisez « Ventes », « Commandes », « Remises » et « Taxe ».",
+            "3": "Vérifiez le tableau par « Mode » avec « Nombre » et « Montant ».",
+            "4": "Lisez la partie espèces : fonds de caisse, entrées, sorties et espèces attendues."
+          },
+          "example": "À 16:00 le chef d'équipe rapproche les ventes par carte du total du terminal de paiement.",
+          "result": "Le ticket X ne clôture rien ; vous pouvez le lire aussi souvent que voulu."
+        },
+        "z": {
+          "title": "Imprimer le ticket Z",
+          "steps": {
+            "1": "Clôturez le service dans « Service et tiroir ».",
+            "2": "Ouvrez « Rapport Z (service fermé) » et vérifiez son numéro, les espèces comptées et l'écart.",
+            "3": "Touchez « Imprimer le rapport Z »."
+          },
+          "example": "Ticket Z n° 152 du service du soir, écart −1.500.",
+          "result": "Le rapport s'imprime sur l'imprimante réglée dans « Appareil »."
+        }
+      },
+      "tips": {
+        "1": "« Aucun rapport à afficher » signifie qu'aucun service n'est ouvert (pour X) ou qu'aucun n'a encore été clôturé (pour Z).",
+        "2": "Les rapports exigent une connexion ; ils sont bloqués hors ligne.",
+        "3": "Les remboursements et articles annulés apparaissent à part pour ne pas se cacher dans les ventes."
+      }
+    },
+    "device": {
+      "title": "Guide de l'appareil",
+      "intro": "Les réglages de cette caisse : qui est connecté et comment, la synchronisation du travail fait hors ligne, et l'imprimante et le papier.",
+      "story": "En tant que directeur d'établissement, je veux chaque caisse enregistrée sur mon établissement et reliée à son imprimante afin que le personnel n'ait besoin que de son PIN. En tant que caissier, je veux voir ce qui attend la synchronisation après une coupure afin qu'aucune vente ne soit perdue.",
+      "flows": {
+        "setup": {
+          "title": "Enregistrer un nouvel appareil",
+          "steps": {
+            "1": "Sur un nouvel appareil, touchez « Configurer cet appareil » ; un propriétaire ou un manager se connecte avec son compte.",
+            "2": "Choisissez l'établissement, tapez le « Nom de l'appareil » et touchez « Enregistrer l'appareil ».",
+            "3": "Ou, si le terminal a déjà été enregistré dans l'application d'administration, touchez « J'ai un code d'appareil » et collez le code."
+          },
+          "example": "Enregistrez « Comptoir avant » dans l'établissement Aéroport.",
+          "result": "Le compte du manager est déconnecté ; désormais le personnel se connecte avec son PIN."
+        },
+        "pin": {
+          "title": "Se connecter, verrouiller et déverrouiller avec son PIN",
+          "steps": {
+            "1": "Sur « Saisissez votre code PIN », tapez votre PIN de 4 à 8 chiffres et touchez « Connexion ».",
+            "2": "Quand vous vous éloignez, touchez « Verrouiller l'écran » : la caisse revient au clavier PIN et votre session se termine.",
+            "3": "La personne suivante tape son propre PIN ; chaque action est enregistrée à son nom.",
+            "4": "Les managers et les rôles à connexion en deux étapes utilisent « Utiliser mon compte connecté » au lieu d'un PIN."
+          },
+          "example": "Le caissier part en pause et verrouille l'écran ; le serveur se connecte avec son PIN pour prendre une commande de table.",
+          "result": "Après trop d'essais erronés, le clavier attend quelques minutes ; une session se termine aussi d'elle-même après 12 heures."
+        },
+        "sync": {
+          "title": "Suivre la synchronisation hors ligne",
+          "steps": {
+            "1": "Lisez l'état : « En ligne » ou « Hors ligne », et combien d'éléments attendent.",
+            "2": "Touchez « Synchroniser maintenant » pour envoyer aussitôt le travail en attente.",
+            "3": "Pour un élément refusé par le serveur, corrigez la cause et touchez « Réessayer », ou « Abandonner »."
+          },
+          "example": "Après une coupure de 10 minutes, 3 commandes et 2 paiements par carte attendent ; ils se synchronisent dès le retour de la connexion.",
+          "result": "« Tout est synchronisé » signifie que rien n'attend."
+        },
+        "printer": {
+          "title": "Régler l'imprimante",
+          "steps": {
+            "1": "Dans « Comment cet appareil accède à l'imprimante », choisissez comment l'appareil atteint l'imprimante ; pour une imprimante réseau, saisissez son adresse IP et le « Port ».",
+            "2": "Choisissez le « Papier » et les « Copies de chaque impression ».",
+            "3": "Activez « Imprimer le ticket après le paiement » si vous voulez un ticket après chaque paiement complet.",
+            "4": "Touchez « Imprimer une page de test »."
+          },
+          "example": "Imprimante thermique en 192.168.1.50, port 9100, papier 80 mm, 1 copie.",
+          "result": "Les réglages sont enregistrés sur cet appareil seulement."
+        }
+      },
+      "tips": {
+        "1": "Les PIN du personnel se règlent dans l'application d'administration ; le PIN d'un manager sert aussi à approuver à la caisse.",
+        "2": "« Retirer cet appareil » supprime la clé de l'appareil ; il vous faudra cette clé ou un nouvel enregistrement pour vous reconnecter.",
+        "3": "Pour l'instant, les tickets s'impriment via la boîte d'impression de l'appareil : installez ou appairez l'imprimante une fois et choisissez-la là."
+      }
+    }
+  }
+}

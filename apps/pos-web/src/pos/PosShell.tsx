@@ -7,7 +7,9 @@ import {
 
 import {
   BellRing,
+  CalendarClock,
   FileBarChart,
+  Globe,
   LayoutGrid,
   Lock,
   ReceiptText,
@@ -42,6 +44,32 @@ import {
 } from "../qr/CallAlarm";
 
 import {
+  OnlineAlarm,
+} from "../online/OnlineAlarm";
+
+import {
+  OnlineOrdersView,
+} from "../online/OnlineOrdersView";
+
+import {
+  useOnlineOrders,
+} from "../online/online-api";
+
+import {
+  isNewOnline,
+} from "../online/online-logic";
+
+import {
+  ReservationsView,
+  useBookings,
+} from "../reservations/ReservationsView";
+
+import {
+  dayOf,
+  groupOf,
+} from "../reservations/bookings-logic";
+
+import {
   DeviceView,
 } from "./DeviceView";
 
@@ -60,6 +88,10 @@ import {
 import {
   OrderView,
 } from "./OrderView";
+
+import {
+  PosGuideButton,
+} from "./PosGuideButton";
 
 import {
   getShift,
@@ -107,6 +139,8 @@ const NAV: { view: PosView; icon: ReactNode }[] = [
   { view: "floor", icon: <LayoutGrid aria-hidden="true" className="size-5" /> },
   { view: "order", icon: <UtensilsCrossed aria-hidden="true" className="size-5" /> },
   { view: "orders", icon: <ReceiptText aria-hidden="true" className="size-5" /> },
+  { view: "online", icon: <Globe aria-hidden="true" className="size-5" /> },
+  { view: "bookings", icon: <CalendarClock aria-hidden="true" className="size-5" /> },
   { view: "calls", icon: <BellRing aria-hidden="true" className="size-5" /> },
   { view: "drawer", icon: <Wallet aria-hidden="true" className="size-5" /> },
   { view: "reports", icon: <FileBarChart aria-hidden="true" className="size-5" /> },
@@ -224,15 +258,22 @@ export function PosShell({ operator }: { operator: PosOperator }) {
   );
 
   const needsWork = !state.canSell && (view === "order" || view === "floor");
+  const onlineOrders = useOnlineOrders(branchId);
+  const newOnline = (onlineOrders.data ?? []).filter(isNewOnline).length;
+  // bookings due within the hour (the rail's count)
+  const todaysBookings = useBookings(branchId, dayOf(new Date()));
+  const dueSoon = (todaysBookings.data ?? []).filter((row) => groupOf(row, Date.now()) === "soon").length;
+  const railCount = (view: PosView) => (view === "online" ? newOnline : view === "bookings" ? dueSoon : 0);
 
   return (
     <PosContext.Provider value={state}>
       <CallAlarm branchId={branchId} onOpen={() => setView("calls")} />
+      <OnlineAlarm branchId={branchId} here={view === "online"} onOpen={() => setView("online")} />
       <div className="flex min-h-[calc(100dvh-4rem)] bg-app-bg">
         {/* Rail (tablet / desktop) */}
         <nav aria-label={t("nav.label")} className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-24 shrink-0 flex-col items-center gap-1 border-e border-border bg-surface py-4 md:flex">
           {NAV.map((item) => (
-            <RailButton key={item.view} active={view === item.view} icon={item.icon} label={t(`nav.${item.view}`)} onClick={() => setView(item.view)} />
+            <RailButton key={item.view} active={view === item.view} icon={item.icon} label={t(`nav.${item.view}`)} count={railCount(item.view)} onClick={() => setView(item.view)} />
           ))}
           <div className="mt-auto flex flex-col items-center gap-2">
             <span title={operator.fullName} className="flex size-11 items-center justify-center rounded-full bg-brand-soft type-label font-semibold text-brand-primary">
@@ -291,6 +332,7 @@ export function PosShell({ operator }: { operator: PosOperator }) {
                 {failing ? t("sync.pillAttention", { count: failing }) : !sync.online ? t("sync.offline") : sync.syncing || waiting ? t("sync.pillSyncing", { count: waiting }) : t("sync.online")}
               </Badge>
             </button>
+            <PosGuideButton view={view} />
             <Badge variant={state.canSell ? "success" : "warning"}>{state.canSell ? t("top.shiftOpen") : shift ? t("top.drawerClosed") : t("top.shiftClosed")}</Badge>
             <span className="hidden type-body-sm text-fg-secondary sm:inline">{terminal.name}</span>
             <span className="type-body-sm font-medium text-fg">{operator.fullName}</span>
@@ -320,6 +362,8 @@ export function PosShell({ operator }: { operator: PosOperator }) {
                 {view === "floor" && <FloorView />}
                 {view === "order" && <OrderView />}
                 {view === "orders" && <OrdersView />}
+                {view === "online" && <OnlineOrdersView />}
+                {view === "bookings" && <ReservationsView />}
                 {view === "calls" && <WaiterCalls />}
                 {view === "drawer" && <DrawerView />}
                 {view === "reports" && <ReportsView />}
@@ -332,7 +376,7 @@ export function PosShell({ operator }: { operator: PosOperator }) {
         {/* Bottom bar (phone) */}
         <nav aria-label={t("nav.label")} className="fixed inset-x-0 bottom-0 z-30 flex gap-1 overflow-x-auto border-t border-border bg-surface px-2 py-1 md:hidden">
           {NAV.map((item) => (
-            <RailButton key={item.view} compact active={view === item.view} icon={item.icon} label={t(`nav.${item.view}`)} onClick={() => setView(item.view)} />
+            <RailButton key={item.view} compact active={view === item.view} icon={item.icon} label={t(`nav.${item.view}`)} count={railCount(item.view)} onClick={() => setView(item.view)} />
           ))}
         </nav>
       </div>
@@ -340,7 +384,7 @@ export function PosShell({ operator }: { operator: PosOperator }) {
   );
 }
 
-function RailButton({ active, icon, label, onClick, compact = false }: { active: boolean; icon: ReactNode; label: string; onClick: () => void; compact?: boolean }) {
+function RailButton({ active, icon, label, onClick, compact = false, count = 0 }: { active: boolean; icon: ReactNode; label: string; onClick: () => void; compact?: boolean; count?: number }) {
   return (
     <button
       type="button"
@@ -350,8 +394,18 @@ function RailButton({ active, icon, label, onClick, compact = false }: { active:
         compact ? "min-h-14 min-w-16" : "min-h-16 w-20"
       } ${active ? "bg-brand-soft text-brand-primary" : "text-fg-secondary hover:bg-surface-muted hover:text-fg"}`}
     >
-      {icon}
-      <span className="type-caption font-medium leading-tight">{label}</span>
+      <span className="relative">
+        {icon}
+        {count > 0 && (
+          <span className="absolute -end-3 -top-2 flex min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[0.7rem] font-bold leading-5 text-white" aria-hidden="true">
+            {count > 99 ? "99+" : count}
+          </span>
+        )}
+      </span>
+      <span className="type-caption font-medium leading-tight">
+        {label}
+        {count > 0 && <span className="sr-only"> ({count})</span>}
+      </span>
     </button>
   );
 }

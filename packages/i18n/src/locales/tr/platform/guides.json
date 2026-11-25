@@ -1,0 +1,395 @@
+{
+  "labels": {
+    "open": "Rehber",
+    "close": "Kapat",
+    "flows": "Burada neler yapabilirsiniz",
+    "tips": "İpuçları",
+    "result": "Sonuç:",
+    "example": "Örnek:",
+    "story": "Kullanıcı hikâyesi"
+  },
+  "pages": {
+    "home": {
+      "title": "Hesabım ana sayfa rehberi",
+      "intro": "İş gününüz tek ekranda: giriş ve çıkış kaydı, bugünün rakamları, sıradaki vardiyalarınız, son talepleriniz ve maaşınız. Personel dosyanız yoksa yalnızca kim olduğunuzu ve güvenlik kısayollarını görürsünüz.",
+      "story": "Bir kasiyer, garson, aşçı veya kurye olarak, giriş yapıp günümü, vardiyalarımı ve taleplerimi tek yerde görmek istiyorum; böylece İK'ya ya da yöneticime sormak zorunda kalmam. Personel dosyası olmayan bir genel müdür olarak şifreme ve çıkışa hızla ulaşmak istiyorum.",
+      "flows": {
+        "punch": {
+          "title": "Giriş, mola ve çıkış kaydı",
+          "steps": {
+            "1": "Vardiyanız başladığında “Günüm” kartında “Giriş yap” düğmesine tıklayın.",
+            "2": "Şubeniz konumu kontrol ediyorsa tarayıcıda konuma izin verin; kontrol sırasında düğmede “Konumunuz alınıyor…” yazar.",
+            "3": "Mola başlarken “Molaya başla”, döndüğünüzde “Molayı bitir” düğmesine tıklayın.",
+            "4": "Vardiya bitince “Çıkış yap” düğmesine tıklayın. Kartta “Bugünlük bitti.” yazar."
+          },
+          "example": "16:00–00:00 vardiyasındaki bir garson: 15:55'te “Giriş yap”, 19:30'da “Molaya başla”, 20:00'de “Molayı bitir”, 00:05'te “Çıkış yap”.",
+          "result": "Her kayıt saatiyle “Bugünkü kayıtlar” içinde görünür ve üstteki kutular güncellenir."
+        },
+        "numbers": {
+          "title": "Bugünün rakamlarını okuma",
+          "steps": {
+            "1": "İlk kutu yıllık izninizi gösterir: yılın toplamından kullanılabilir gün.",
+            "2": "“Net”, bugün çalıştığınız süreyi vardiyanın standart süresiyle karşılaştırır.",
+            "3": "“Gecikme” ve “Fazla mesai” bugünün dakikalarını gösterir.",
+            "4": "“Sıradaki vardiyalarım” gelecek vardiyaları, “Son maaşım” son “Net maaş” tutarını gösterir."
+          },
+          "example": "Yıllık izin 9 / 14, Net 6:10 / 8:00, Gecikme 0:12, Fazla mesai 0:00."
+        },
+        "requests": {
+          "title": "Taleplerinizi takip etme",
+          "steps": {
+            "1": "“Talepler ve düzeltmeler” son vardiya değişimlerinizi, kayıt düzeltmelerinizi ve avanslarınızı durumlarıyla listeler.",
+            "2": "“Okunacak yeni performans değerlendirmesi” satırı, yöneticinizin size bir değerlendirme gönderdiği anlamına gelir: okumak için tıklayın.",
+            "3": "İzin istemek veya her şeyi takip etmek için “Yeni talep” ya da “Tümünü gör” ile “Talepler” bölümünü açın."
+          },
+          "example": "Bir çıkış kaydı düzeltmesi “Yöneticiyi bekliyor”, 150.000 tutarlı bir avans “Ödendi” gösterir."
+        },
+        "nofile": {
+          "title": "Personel dosyanız yoksa",
+          "steps": {
+            "1": "“Hesabın bir personel dosyasına bağlı değil” veya “Personel dosyan aktif değil” mesajını ve yalnızca “Ana sayfa” ile “Güvenlik” bölümlerini görürsünüz.",
+            "2": "İK'dan girişinizi personel dosyanıza bağlamasını isteyin; kayıt, vardiyalar ve talepler burada kendiliğinden görünür.",
+            "3": "Şifrenizi değiştirmek veya çıkış yapmak için “Güvenlik ve hesap” kartını kullanın."
+          },
+          "example": "Yalnızca yönetim panelini kullanan bir işletme sahibi karşılama kartını ve “Güvenlik ve hesap” kartını görür; kayıt düğmesi yoktur."
+        }
+      },
+      "tips": {
+        "1": "“Konumu açın”, tarayıcının konumu engellediği anlamına gelir: bu site için izin verip yeniden deneyin. “Şube alanının dışındasınız” ne kadar uzakta olduğunuzu ve izin verilen mesafeyi söyler.",
+        "2": "Kayıttan sonra yanıt gelmezse yeniden basmak güvenlidir: asla iki kez kayıt yapılmaz.",
+        "3": "Kaydı mı unuttunuz? Telafi için geç kayıt yapmayın; “Devam” bölümünden düzeltme isteyin.",
+        "4": "Üst çubukta bölümler, “Bildirimler”, “Uygulamalar” (başka uygulama kullanıyorsanız), dil ve tema bulunur; adınız “Çıkış yap” içeren menüyü açar."
+      }
+    },
+    "schedule": {
+      "title": "Vardiyalarım rehberi",
+      "intro": "Önümüzdeki iki haftanın vardiyaları, gün gün. Henüz başlamamış bir vardiya için bir iş arkadaşınızdan devralmasını ya da değiş tokuş yapmasını isteyebilirsiniz.",
+      "story": "Bir aşçı olarak sıradaki vardiyalarımı görmek ve bir iş arkadaşımdan birini devralmasını ya da değişmesini istemek istiyorum; böylece kişisel bir randevuyu çok telefon açmadan hallederim. Şube müdürü olarak değişimlerin bana iki tarafın onayıyla gelmesini istiyorum; böylece sadece onaylarım.",
+      "flows": {
+        "view": {
+          "title": "Vardiyalarınızı kontrol etme",
+          "steps": {
+            "1": "“Vardiyalar” bölümünü açın: her gün vardiya adını başlangıç ve bitiş saatiyle gösterir.",
+            "2": "“Bugün” bugünkü vardiyayı işaretler; gece yarısından sonra biten gece vardiyası ertesi gün biter.",
+            "3": "Gösterilecek bir şey yoksa “Yaklaşan vardiya yok.” yazar."
+          },
+          "example": "Cuma: Sabah 10:00–18:00; Cumartesi: Gece 22:00–06:00 (pazar sabahı biter)."
+        },
+        "cover": {
+          "title": "Vardiyanızı bir iş arkadaşına devretme",
+          "steps": {
+            "1": "Başlamamış bir vardiyada “Değişim iste” düğmesine tıklayın.",
+            "2": "“Tür” alanında “Devir” seçin: iş arkadaşı bu vardiyayı karşılıksız alır.",
+            "3": "“İş arkadaşı”nı seçin.",
+            "4": "“Neden” alanını yazın ve “Talebi gönder” düğmesine tıklayın."
+          },
+          "example": "Aşçı Omar, Sami'den cuma 10:00–18:00 vardiyasını devralmasını ister; neden “Doktor randevusu”.",
+          "result": "Talep önce “İş arkadaşını bekliyor”, kabulden sonra “Yöneticiyi bekliyor” gösterir. Vardiya ancak yönetici onaylayınca el değiştirir."
+        },
+        "exchange": {
+          "title": "Bir iş arkadaşıyla vardiya değiştirme",
+          "steps": {
+            "1": "Vardiyanızda “Değişim iste” düğmesine tıklayın ve “Tür” alanında “Değişim” seçin.",
+            "2": "“İş arkadaşı”nı, ardından “Onun vardiyası”nı seçin: karşılığında aldığınız vardiya.",
+            "3": "“Neden” alanını yazın ve “Talebi gönder” düğmesine tıklayın."
+          },
+          "example": "Lina pazartesi akşam vardiyasını Rami'ye verir, onun çarşamba sabah vardiyasını alır.",
+          "result": "İş arkadaşı kabul edip yönetici onaylayınca iki vardiya da planda yer değiştirir."
+        },
+        "answer": {
+          "title": "Bir iş arkadaşının talebini yanıtlama",
+          "steps": {
+            "1": "“Talepler” bölümünü ve “Vardiya değişimleri” sekmesini açın; “Yanıtınızı bekleyenler” size gelen talepleri listeler.",
+            "2": "“Kabul et” düğmesine ya da nedenini yazarak “Reddet” düğmesine tıklayın."
+          },
+          "example": "Sami, Omar'ın cuma vardiyasını devralma talebini kabul eder.",
+          "result": "Kabul edilen talep yöneticiye gider; reddedilen talep durur ve iş arkadaşınız nedeninizi görür."
+        }
+      },
+      "tips": {
+        "1": "48 saat içinde yanıt gelmezse değişim talebinin süresi dolar (“Süresi doldu”).",
+        "2": "“Aynı saatte çalışıyor” olarak işaretlenen iş arkadaşı vardiyanızı devralamaz, ama onunla değişim yapabilirsiniz.",
+        "3": "Bekleyen kendi talebinizi geri çekmek için “Talepler” › “Vardiya değişimleri” › “Taleplerim” içinde “Talebi iptal et” düğmesine tıklayın.",
+        "4": "Vardiya planını yöneticiniz hazırlar. Bir vardiya eksik veya yanlışsa yöneticinize söyleyin."
+      }
+    },
+    "attendance": {
+      "title": "Devamım rehberi",
+      "intro": "Yaptığınız her kayıt, istediğiniz düzeltmeler ve İK'nın gördüğü şekliyle aylık çizelgeniz. Eksik veya yanlış bir kaydı burada düzeltirsiniz.",
+      "story": "Bir kurye olarak kayıtlarımı kontrol etmek ve eksik birini düzelttirmek istiyorum; böylece gecikmem, fazla mesaim ve maaşım doğru hesaplanır.",
+      "flows": {
+        "punches": {
+          "title": "Kayıtlarınızı kontrol etme",
+          "steps": {
+            "1": "“Kayıtlar” sekmesini açın: varsayılan olarak son 7 gün görünür.",
+            "2": "Daha geriye bakmak için üstteki tarih aralığını değiştirin (bir seferde en fazla 62 gün).",
+            "3": "Her kayıt türünü, saatini ve nasıl doğrulandığını gösterir; “Değiştirildi” bir düzeltmenin yerine geçtiği kayıttır, “Düzeltme” ise düzeltmenin eklediği kaydı işaretler."
+          },
+          "example": "Salı: giriş 09:02 (Şube ağı), çıkış 17:05 (Konum)."
+        },
+        "missing": {
+          "title": "Eksik bir kayıt ekleme",
+          "steps": {
+            "1": "“Düzeltme iste” düğmesine tıklayın.",
+            "2": "“Gün”ü seçin (en fazla 7 gün geriye).",
+            "3": "“Ne düzeltilecek” alanında “Eksik bir kayıt” seçili kalsın; “Kayıt” ve “Doğru saat” alanlarını seçin.",
+            "4": "Gece yarısından sonra biten gece vardiyası için “Ertesi sabah” seçeneğini işaretleyin.",
+            "5": "“Neden” alanını yazın ve “Talebi gönder” düğmesine tıklayın."
+          },
+          "example": "Salı günü çıkış kaydını unuttunuz: “Kayıt” çıkış, “Doğru saat” 23:10, neden “Çıkış kaydını unuttum”.",
+          "result": "Yöneticinize bildirilir. Talebi “Düzeltme talepleri” içinde takip edin; onaylanınca doğru kayıt eklenir."
+        },
+        "fix": {
+          "title": "Yanlış bir kaydı değiştirme",
+          "steps": {
+            "1": "“Kayıtlar” içinde yanlış kaydın yanındaki “Düzelt” düğmesine tıklayın.",
+            "2": "Form o kayıt değiştirilecek şekilde açılır; “Doğru saat” ve “Neden” alanlarını girin.",
+            "3": "“Talebi gönder” düğmesine tıklayın."
+          },
+          "example": "Telefon çevrimdışı olduğu için girişiniz 09:42 görünüyor; 09:00 istersiniz.",
+          "result": "Onaydan sonra eski kayıt “Değiştirildi” gösterir ve yenisi sayılır."
+        },
+        "monthly": {
+          "title": "Aylık çizelgenizi okuma",
+          "steps": {
+            "1": "“Aylık çizelgem” sekmesini açın ve ayı seçin.",
+            "2": "Durumunu okuyun: “Ön çizelge”, “Yöneticiniz onayladı” veya “Kesin 🔒”.",
+            "3": "“Çalışılan gün”, “Gecikme”, “Devamsızlık”, “İzin” ve “Fazla mesai” değerlerini okuyun; “Günler” sekmesi her günü gösterir.",
+            "4": "“Bu ay hâlâ açık olanlar” altında bir şey varsa çözün, örneğin “Düzeltme iste” ile."
+          },
+          "example": "Ekim: çalışılan gün 24 / 26, gecikme 2 gün · 0:35, devamsızlık 0, izin 2 gün.",
+          "result": "Ay “Kesin 🔒” olduğunda maaşınız bu rakamlara dayanır."
+        }
+      },
+      "tips": {
+        "1": "Kayıtlar asla düzenlenmez: yönetici talebinizi onaylar ve doğru kayıt eklenir.",
+        "2": "Düzeltmeleri ay kesinleşmeden isteyin; sonra o ayın kayıtları ve izinleri değişmez.",
+        "3": "Reddedilen talebin nedeni altında görünür.",
+        "4": "Gecikmeler ay içinde toplanır: tekrarlanırsa şube politikasına göre uyarıya veya kesintiye dönüşebilir."
+      }
+    },
+    "requests": {
+      "title": "Taleplerim rehberi",
+      "intro": "İzin bakiyeniz, izin ve kısa izin talepleriniz, vardiya değişimleri, cezalarınız ve teşvikleriniz ve yöneticinizin gönderdiği performans değerlendirmeleri.",
+      "story": "Bir garson olarak izin bakiyemi görmek ve telefonumdan yıllık izin ya da hastalık izni istemek istiyorum; böylece İK'ya gitmeden izin günlerimi planlarım. İK müdürü olarak taleplerin eksiksiz gelmesini istiyorum; böylece hızlı onaylarım.",
+      "flows": {
+        "leave": {
+          "title": "İzin talep etme",
+          "steps": {
+            "1": "Yılın “izin bakiyem” bilgisini kontrol edin: her tür için toplamdan kullanılabilir gün. “Geçmiş” her değişikliği gösterir.",
+            "2": "“İzin talep et” düğmesine tıklayın.",
+            "3": "“İzin türü”nü seçin (yıllık, hastalık…); form kullanılabilir günleri gösterir.",
+            "4": "“Başlangıç” ve “Bitiş” tarihlerini belirleyin, isterseniz “Neden” ekleyin.",
+            "5": "“Talebi gönder” düğmesine tıklayın."
+          },
+          "example": "2026/12/20 – 2026/12/23 yıllık izin, neden “Aile gezisi”.",
+          "result": "Mesaj kaç iş günü sayıldığını söyler. Talep “İK onayı bekliyor”, sonra “Yönetici onayı bekliyor”, sonra “Onaylandı” olur."
+        },
+        "short": {
+          "title": "Kısa izin talep etme",
+          "steps": {
+            "1": "“Kısa izin talep et” düğmesine tıklayın.",
+            "2": "“Gün”ü (bugün veya sonrası) ve “Başlangıç” ile “Bitiş” saatlerini seçin.",
+            "3": "İsterseniz “Neden” ekleyin ve “Talebi gönder” düğmesine tıklayın."
+          },
+          "example": "Perşembe 10:00–12:00 banka işi için.",
+          "result": "İzinle aynı onaylardan geçer. Ay sonunda kısa izin saatleri gün olarak yıllık bakiyenizden düşülür."
+        },
+        "cancel": {
+          "title": "Bir talebi iptal etme",
+          "steps": {
+            "1": "Karar beklerken talebi “İzinler” veya “Kısa izinler” sekmesinde bulun.",
+            "2": "“Talebi iptal et” düğmesine tıklayıp onaylayın; “Kalsın” iptal etmeden kapatır."
+          },
+          "example": "Gezi ertelendiği için aralık iznini iptal edersiniz."
+        },
+        "discipline": {
+          "title": "Ceza ve teşviklerinizi okuma",
+          "steps": {
+            "1": "“Cezalar ve teşvikler” sekmesini açın.",
+            "2": "Tümünü, yalnızca teşvikleri veya yalnızca cezaları görmek için “Göster” alanını kullanın.",
+            "3": "Her kart türü, tutarı veya günü ve sayıldığı bordro ayını gösterir; eskiler için “Daha fazla” düğmesine tıklayın."
+          },
+          "example": "Kasım bordrosunda “Gecikmeden” 1 günlük kesinti ve ekimde 20.000 teşvik."
+        },
+        "reviews": {
+          "title": "Performans değerlendirmesi okuma",
+          "steps": {
+            "1": "“Değerlendirmelerim” sekmesini açın ve yeni değerlendirmede “Okumak için açın” bağlantısına tıklayın.",
+            "2": "Puanları ve yorumları okuyun; isterseniz “Yanıtınız (isteğe bağlı)” alanına yazın.",
+            "3": "“Okudum” düğmesine tıklayın."
+          },
+          "example": "Üç aylık değerlendirme hizmette 5 üzerinden 4 verir; “Teşekkürler, hız üzerinde çalışacağım” diye yanıtlarsınız.",
+          "result": "Yöneticiniz okuduğunuzu görür. Değerlendirmeler maaşınızı asla etkilemez."
+        }
+      },
+      "tips": {
+        "1": "Bakiyeyi aşan günler yalnızca izin türü izin veriyorsa maaştan düşülür; ücretsiz izin tamamen maaştan düşülür.",
+        "2": "Haftalık tatil günleri, izin türü öyle demedikçe izin günü sayılmaz.",
+        "3": "Ertesi yıla taşan bir izin bölünmelidir: her yıl için bir talep.",
+        "4": "Hastalık izni için doktor raporunu işletmenizin istediği şekilde İK'ya verin ve bilgilerini “Neden” alanına yazın."
+      }
+    },
+    "advances": {
+      "title": "Avanslarım rehberi",
+      "intro": "Maaşınızdan avans isteyin ve geri ödenene kadar takip edin: durumu, nasıl geri ödendiği ve her taksit.",
+      "story": "Bir kasiyer olarak maaş avansı istemek ve ne kadar borcum kaldığını görmek istiyorum; böylece ayımı planlarım. Şube müdürü, İK ve muhasebeci sırayla işlem yapar.",
+      "flows": {
+        "ask": {
+          "title": "Avans isteme",
+          "steps": {
+            "1": "“Avans iste” düğmesine tıklayın.",
+            "2": "“Tutar” ve “Gerekçe” alanlarını girin; bir tarih varsa “Gerekli olduğu tarih” ekleyin.",
+            "3": "“Bu tutar avans politikasının dışında” görünürse tutarı düşürün ya da alan görünüyorsa “Yine de neden izin verildi” alanını doldurun.",
+            "4": "“Talebi gönder” düğmesine tıklayın."
+          },
+          "example": "Araba tamiri için 150.000, gerekli olduğu tarih 2026/11/25.",
+          "result": "Talep bir numara alır ve “Müdür onayı bekliyor” gösterir."
+        },
+        "follow": {
+          "title": "Avansınızı takip etme",
+          "steps": {
+            "1": "Kart yolu gösterir: “İstendi”, “Şube müdürü”, “İK (geri ödeme planı)”, “Ödendi”, “Tamamen geri ödendi”.",
+            "2": "İK geri ödemeyi belirler: aylık taksit, tek ödeme, maaştan pay veya nakit.",
+            "3": "Ödendikten sonra çubuk şimdiye kadar ne kadar geri ödediğinizi gösterir."
+          },
+          "example": "İK aralıktan itibaren 3 aylık taksit belirledikten sonra “Ödemeye hazır”; muhasebeci ödeyince “Ödendi”."
+        },
+        "installments": {
+          "title": "Ne kadar borcunuz kaldığını görme",
+          "steps": {
+            "1": "Özeti okuyun: “Açık avanslar”, “Hâlâ borçlu” ve “Sonraki taksit”.",
+            "2": "Bir avansta tabloyu açmak için taksit bağlantısına (ör. “3 taksit”) tıklayın.",
+            "3": "Her taksit için “Ay”, “Vadesi gelen”, “Ödenen” ve “Kalan” değerlerini okuyun."
+          },
+          "example": "3 taksitte 150.000: aralık 50.000 ödendi, ocak ve şubat 50.000'er hâlâ vadeli."
+        },
+        "cancel": {
+          "title": "Talebi geri çekme",
+          "steps": {
+            "1": "Karar beklerken kartta “Talebi iptal et” düğmesine tıklayın.",
+            "2": "Onaylayın; “Kalsın” iptal etmeden kapatır."
+          },
+          "example": "Paraya artık ihtiyacınız olmadığı için talebi iptal edersiniz.",
+          "result": "Talep artık incelenmez ve yeniden isteyebilirsiniz."
+        }
+      },
+      "tips": {
+        "1": "Aynı anda tek bir açık talebiniz olabilir; ödendiğinde, reddedildiğinde veya iptal edildiğinde yeniden isteyin.",
+        "2": "Taksitler maaşınızdan kesilir ve bordroda “Avans taksiti” olarak görünür.",
+        "3": "Reddedilen talebin nedeni kartında görünür.",
+        "4": "Kalan borcunuz “Ekstre” bölümünde de görünür."
+      }
+    },
+    "payslips": {
+      "title": "Bordrolarım rehberi",
+      "intro": "Bordrosu onaylanan her ay için bir kart. Sosyal güvenlik dahil kazandığınız her şeyi ve her kesintiyi görmek için açın.",
+      "story": "Bir aşçı olarak her ayın bordrosunu tüm kazanç ve kesintileriyle görmek istiyorum; böylece sosyal güvenlik ve avans taksitleri dahil net maaşımı bordro sorumlusuna sormadan anlarım.",
+      "flows": {
+        "open": {
+          "title": "Bir bordroyu açma",
+          "steps": {
+            "1": "“Yıl”ı seçin.",
+            "2": "Her ayın kartı net ve brüt tutarı gösterir.",
+            "3": "Bordronun tamamını açmak için bir karta tıklayın."
+          },
+          "example": "Kasım 2026: net 412.500, brüt 465.000."
+        },
+        "read": {
+          "title": "Bordroyu okuma",
+          "steps": {
+            "1": "“Kazançlar” temel maaşı, ödenekleri, fazla mesaiyi, primleri ve bahşişleri listeler.",
+            "2": "“Kesintiler” “SGK (çalışan payı)”, “Devam kesintisi”, cezaları ve “Avans taksiti” kalemlerini listeler.",
+            "3": "“Net maaş”, toplam kazançtan toplam kesintinin çıkarılmasıdır.",
+            "4": "“İşverenin ödediği” işverenin sosyal güvenlik payını gösterir; maaşınızdan kesilmez."
+          },
+          "example": "Temel maaş 420.000 + fazla mesai 45.000 = 465.000; SGK (çalışan payı) 34.875, avans taksiti 17.625; net 412.500."
+        }
+      },
+      "tips": {
+        "1": "Bordro, ayın bordrosu onaylanınca görünür; bu yüzden içinde bulunulan ay daha sonra gelir.",
+        "2": "Günleri, gecikmeyi ve devamsızlığı anlamak için “Devam” › “Aylık çizelgem” bölümüne bakın.",
+        "3": "Bordro ne kazandığınızı gösterir; ödenip ödenmediği “Ekstre” bölümünde görünür."
+      }
+    },
+    "statement": {
+      "title": "Hesap ekstrem rehberi",
+      "intro": "Şirketin size hâlâ borçlu olduğu maaş ve sizin hâlâ borçlu olduğunuz avans, arkasındaki her bordro, avans ve ödemeyle birlikte.",
+      "story": "Bir kurye olarak bana borçlu olunan maaşı ve kalan avans borcumu görmek istiyorum; böylece muhasebeciye sormadan tam olarak ne alacağımı bilirim.",
+      "flows": {
+        "read": {
+          "title": "Bakiyelerinizi okuma",
+          "steps": {
+            "1": "Üstte “Size borçlu olunan maaş” ve “Kalan avans borcunuz” değerlerini okuyun.",
+            "2": "Toplamlar dönem için “Net maaş”, “Ödenen maaş”, “Verilen avanslar” ve “Geri alınan avanslar” gösterir.",
+            "3": "“Hareketler” her bordroyu, avansı ve ödeme fişini maaş ve avans tutarlarıyla ve yürüyen bakiyeyle listeler."
+          },
+          "example": "Size borçlu olunan maaş 412.500 (kasım henüz ödenmedi); kalan avans borcunuz 100.000."
+        },
+        "period": {
+          "title": "Dönemi seçme",
+          "steps": {
+            "1": "“Başlangıç” (boş = en baştan) ve “Bitiş” (boş = bugün) tarihlerini belirleyin.",
+            "2": "“Dönem başında” satırı başlangıç bakiyelerinizi gösterir."
+          },
+          "example": "Son beş ayı görmek için 2026/07/01 – 2026/11/30."
+        },
+        "slip": {
+          "title": "Ekstre içinde bordro görme",
+          "steps": {
+            "1": "Bir bordro satırında “Bordroyu göster” düğmesine tıklayın.",
+            "2": "Net, brüt ve her kesintiyi okuyun; “Bordroyu gizle” kapatır."
+          },
+          "example": "Ekim bordrosu net 398.000 ve SGK (çalışan payı) 33.750 gösterir."
+        }
+      },
+      "tips": {
+        "1": "Burada yalnızca onaylı bordrolar ve ödenmiş avanslar görünür.",
+        "2": "Borçlu olunan maaş her onaylı bordroyla artar, bir ödeme fişi ödediğinde azalır.",
+        "3": "“Başlangıç” “Bitiş”ten sonraysa ekstre yüklenemez: tarihleri düzeltin."
+      }
+    },
+    "security": {
+      "title": "Güvenlik rehberi",
+      "intro": "Girişinizi güvende tutun: şifrenizi değiştirin, bu cihazda ya da tüm cihazlarda tek seferde oturumu kapatın. Personel olsun olmasın herkes kullanabilir.",
+      "story": "Herhangi bir kullanıcı (kasiyer, garson, şube müdürü, işletme sahibi) olarak şifremi değiştirmek ve kullanmadığım cihazlardan çıkış yapmak istiyorum; böylece kimse benim adıma çalışamaz.",
+      "flows": {
+        "password": {
+          "title": "Şifrenizi değiştirme",
+          "steps": {
+            "1": "“Güvenlik” bölümünü açın ya da “Ana sayfa”daki “Güvenlik ve hesap” kartında “Şifreyi değiştir” bağlantısına tıklayın.",
+            "2": "“Mevcut şifre” alanını yazın.",
+            "3": "“Yeni şifre” yazın: büyük harf, küçük harf, rakam ve simge içeren, en az 8 karakterli ve mevcut şifreden farklı.",
+            "4": "“Yeni şifreyi onayla” alanına tekrar yazın.",
+            "5": "“Şifreyi değiştir” düğmesine tıklayın."
+          },
+          "example": "İK'nın verdiği ilk şifreyi kendi şifrenizle değiştirirsiniz; örneğin rakam ve simge içeren uzun bir cümle.",
+          "result": "“Şifreniz değiştirildi” görünür ve bu cihazda oturumunuz açık kalır."
+        },
+        "signout": {
+          "title": "Bu cihazda çıkış yapma",
+          "steps": {
+            "1": "Üstte adınıza tıklayıp “Çıkış yap” seçin ya da “Ana sayfa”daki “Güvenlik ve hesap” kartında “Çıkış yap” bağlantısına tıklayın.",
+            "2": "Giriş sayfasına dönersiniz; diğer cihazlarınızda oturum açık kalır."
+          },
+          "example": "Vardiya sonunda tezgâhtaki ortak tabletten çıkış yaparsınız."
+        },
+        "everywhere": {
+          "title": "Tüm cihazlarda oturumu kapatma",
+          "steps": {
+            "1": "“Güvenlik” bölümünde “Tüm cihazlarda oturumu kapat” düğmesine tıklayın.",
+            "2": "Mesajı okuyun ve “Her yerde oturumu kapat” (veya “İptal”) düğmesine tıklayın."
+          },
+          "example": "Telefonunuzu kaybettiniz ya da bir iş arkadaşınızın bilgisayarında oturum açtınız.",
+          "result": "Bu cihaz dahil her bilgisayar, telefon ve tarayıcıda oturum kapanır; yeniden giriş yaparsınız."
+        }
+      },
+      "tips": {
+        "1": "Başka hiçbir yerde kullanmadığınız bir şifre seçin ve kimseyle, yöneticinizle bile paylaşmayın.",
+        "2": "Ortak bir cihazda vardiya sonunda her zaman çıkış yapın.",
+        "3": "Olağandışı bir şey fark ederseniz önce şifrenizi değiştirin, sonra tüm cihazlarda oturumu kapatın.",
+        "4": "Şifrenizi mi unuttunuz? Giriş sayfasında “Şifrenizi mi unuttunuz?” bağlantısına tıklayın; sıfırlama talimatları e-postayla gelir."
+      }
+    }
+  }
+}

@@ -1,4 +1,12 @@
 import {
+  BarcodeScanBox,
+} from "../barcodes/BarcodeScanBox";
+
+import {
+  addScannedLine,
+} from "../barcodes/pur-barcodes";
+
+import {
   useState,
 } from "react";
 
@@ -354,6 +362,21 @@ function RequestSheet({
           />
         </FormField>
       </div>
+
+      <BarcodeScanBox
+        onScanned={(scanned) => {
+          form.setValue(
+            "lines",
+            addScannedLine(form.getValues("lines"), scanned, {
+              qty: (line) => line.qty,
+              withQty: (line, qty) => ({ ...line, qty }),
+              fill: (line) => ({ ...line, item_id: scanned.item_id, item_name: scanned.item_name, uom_id: scanned.uom_id }),
+              make: emptyLine,
+            }),
+            { shouldDirty: true, shouldValidate: form.formState.isSubmitted },
+          );
+        }}
+      />
 
       <DocLinesEditor form={form as unknown as UseFormReturn<{ lines: LineValues[] }>} />
 

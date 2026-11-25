@@ -78,6 +78,7 @@ import {
 
 import {
   COUNTER_KEYS,
+  FREE_GOODS_COST_ACCOUNTS,
   RESET_FREQUENCIES,
   REVENUE_KEYS,
   settingsBody,
@@ -105,6 +106,7 @@ function valuesOf(data: SalSettings): SettingsValues {
     tax_channel: data.tax_channel ?? "",
     price_discount_approval_pct: String(data.price_discount_approval_pct ?? ""),
     override_valid_hours: String(data.override_valid_hours ?? ""),
+    free_goods_cost_account: data.free_goods_cost_account ?? "cogs",
   };
 }
 
@@ -182,6 +184,17 @@ function SettingsForm({
             ) : (
               <Input disabled value={values.tax_channel ? t(`taxChannel.${values.tax_channel}`) : t("common.none")} />
             )}
+          </FormField>
+          {/* Where the cost of free goods posts; new invoices only. */}
+          <FormField id="sal-free-goods" label={t("settings.free_goods_cost_account")} description={t("settings.free_goods_cost_accountHint")}>
+            <Select
+              aria-label={t("settings.free_goods_cost_account")}
+              dir={i18n.dir()}
+              disabled={!canConfigure}
+              value={values.free_goods_cost_account}
+              onValueChange={(value) => setValues({ ...values, free_goods_cost_account: value })}
+              options={FREE_GOODS_COST_ACCOUNTS.map((value) => ({ value, label: t(`settings.freeGoodsAccount.${value}`) }))}
+            />
           </FormField>
         </div>
       </Section>

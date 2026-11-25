@@ -192,11 +192,6 @@
       "description": "Este rol tiene permisos sobre datos compartidos del restaurante (contabilidad, unidades, catálogo de artículos o ajustes), que solo funcionan para todo el restaurante. Asignado en sucursales, no funcionarán para el usuario; elige «Todo el restaurante» si los necesita:"
     },
     "headOfficeIsBranch": "La oficina central es una sucursal más: elegirla no significa todo el restaurante.",
-    "cfo": {
-      "title": "El director financiero tiene un solo rol",
-      "cfoHasOnlyCfo": "Este usuario es el director financiero (CFO). No puede tener ningún otro rol.",
-      "cfoNeedsNoOtherRoles": "Este usuario ya tiene otros roles. Quítalos primero: el CFO no puede tener ningún otro rol."
-    },
     "cfoActor": {
       "title": "Solo puede asignar roles de contable",
       "description": "Como director financiero, asigna y retira los roles de contable de sucursal y contable de la sede. El resto de roles los gestiona el propietario."
@@ -206,6 +201,13 @@
       "hqAccountantWholeRestaurant": "El contable de la sede se asigna a todo el restaurante.",
       "pickBranch": "Elija una sucursal",
       "oneBranchHint": "Un contable de sucursal trabaja en una sola sucursal."
+    },
+    "cfoTaken": {
+      "title": "El rol de director financiero ya está asignado",
+      "description": "{{name}} tiene ahora el rol de director financiero. Solo puede haber uno: retíraselo primero y luego asígnalo aquí.",
+      "short": "Ya hay otro director financiero.",
+      "someone": "otro usuario",
+      "open": "Abrir sus roles"
     }
   },
   "permissions": {

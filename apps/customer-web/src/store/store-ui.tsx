@@ -29,8 +29,14 @@ import {
 } from "../guest-text";
 
 import {
+  i18n,
+  SUPPORTED_LANGUAGES,
+} from "@onsetway/i18n";
+
+import {
   rememberedBranch,
   useSession,
+  useStoreLanguage,
 } from "./store-hooks";
 
 import {
@@ -59,7 +65,9 @@ export function StoreShell({
   footer,
   children,
   wide = false,
+  languages,
 }: {
+  languages?: readonly string[];
   branding: MenuBranding;
   name: string;
   title?: string;
@@ -74,6 +82,11 @@ export function StoreShell({
   const shown = pickText(branding.texts.name, language, [language, "ar", "en"]) || name;
   const session = useSession();
   const Back = dir === "rtl" ? ArrowRight : ArrowLeft;
+
+  // the menu's languages only (menu branding); the switch shows the other one
+  useStoreLanguage(languages);
+  const other = languages && languages.length > 1 ? (languages[(languages.indexOf(language) + 1) % languages.length] ?? languages[0]) : null;
+  const otherName = other ? (SUPPORTED_LANGUAGES.find((entry) => entry.code === other)?.nativeName ?? other) : null;
 
   useEffect(() => {
     const before = document.title;
@@ -105,6 +118,16 @@ export function StoreShell({
             {title && <span className="block truncate text-xs text-(--mr-muted)">{title}</span>}
           </span>
         </Link>
+        {other && otherName && (
+          <button
+            type="button"
+            lang={other}
+            onClick={() => void i18n.changeLanguage(other)}
+            className="flex h-11 shrink-0 items-center rounded-full px-3 text-sm font-semibold ring-1 ring-(--mr-border) hover:bg-(--mr-primary-soft)"
+          >
+            {otherName}
+          </button>
+        )}
         <Link
           to="/order/account"
           aria-label={session?.kind === "customer" ? t("nav.account") : t("nav.signIn")}

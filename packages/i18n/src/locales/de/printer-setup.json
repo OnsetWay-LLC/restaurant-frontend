@@ -1,0 +1,566 @@
+{
+  "title": "Drucker einrichten",
+  "titleResume": "Einrichtung von {{name}} abschließen",
+  "description": "Drucker eingeben, festlegen, was er druckt und wer ihn nutzt, Papier wählen und bestimmen, was darauf erscheint.",
+  "editTitle": "{{name}}",
+  "editDescription": "Bereiche ändern, das Papier daneben prüfen und speichern.",
+  "readOnly": "Sie können die Druckereinstellungen ansehen, aber nicht ändern.",
+  "recommended": "Empfohlen",
+  "purposeChange": "Wenn Sie ändern, was er druckt, bleibt das Papierformat und die Elemente des neuen Papiers werden eingeschaltet.",
+  "saved": "{{name}} ist eingerichtet und bereit.",
+  "savedEdit": "{{name}} gespeichert.",
+  "notFound": "Dieser Drucker gehört nicht mehr zu dieser Filiale.",
+  "finishHint": "Das Papier dieses Druckers ist noch nicht eingerichtet. Prüfen Sie jeden Reiter und klicken Sie dann auf „Speichern und aktivieren“.",
+  "restored": {
+    "title": "Ihre unfertige Einrichtung wurde aufbewahrt.",
+    "body": "Machen Sie dort weiter, wo Sie aufgehört haben, oder beginnen Sie neu.",
+    "startOver": "Neu beginnen"
+  },
+  "nav": {
+    "label": "Einrichtungsschritte",
+    "tabs": "Druckerbereiche",
+    "back": "Zurück",
+    "next": "Weiter",
+    "saveNext": "Drucker speichern und weiter",
+    "finish": "Speichern und aktivieren",
+    "save": "Änderungen speichern",
+    "edit": "Bearbeiten",
+    "cancel": "Abbrechen",
+    "toList": "Zurück zu den Druckern",
+    "progress": "Schritt {{step}} von {{total}}",
+    "needsLook": "bitte prüfen"
+  },
+  "steps": {
+    "purpose": {
+      "title": "Was soll er drucken?",
+      "short": "Was er druckt",
+      "hint": "Jeder Drucker druckt eine Papierart. Wählen Sie sie, die nächsten Schritte passen sich an."
+    },
+    "printer": {
+      "title": "Der Drucker",
+      "short": "Drucker",
+      "hint": "Benennen Sie ihn und geben Sie an, wie er verbunden ist. Beim Weitergehen wird er gespeichert, damit Sie eine Testseite drucken können."
+    },
+    "users": {
+      "title": "Wer nutzt ihn?",
+      "short": "Wer ihn nutzt",
+      "hint": "Wählen Sie die Geräte oder Stationen, die auf diesem Drucker drucken."
+    },
+    "paper": {
+      "title": "Papier",
+      "short": "Papier",
+      "hint": "Das eingelegte Papier und wie viele Exemplare gedruckt werden."
+    },
+    "content": {
+      "title": "Was auf dem Papier erscheint",
+      "short": "Was erscheint",
+      "hint": "Schalten Sie jedes Element ein oder aus und sehen Sie, wie sich das Papier ändert."
+    },
+    "texts": {
+      "title": "Sprache und Texte",
+      "short": "Sprache & Texte",
+      "hint": "Die Sprache des Papiers und Ihre eigenen Schlusszeilen."
+    },
+    "review": {
+      "title": "Prüfen und testen",
+      "short": "Prüfen & testen",
+      "hint": "Alles prüfen, einen Testbeleg drucken, dann speichern und aktivieren."
+    }
+  },
+  "purposes": {
+    "kiosk_receipts": {
+      "title": "Kiosk-Belege",
+      "description": "Der Beleg, den Gäste am Selbstbedienungskiosk erhalten."
+    },
+    "customer_receipts": {
+      "title": "Kassenbelege",
+      "description": "Der Beleg oder die Rechnung an der Kasse."
+    },
+    "kitchen_tickets": {
+      "title": "Küchenbons",
+      "description": "Der Bestellbon, nach dem jede Küchenstation zubereitet."
+    },
+    "reports": {
+      "title": "Berichte",
+      "description": "Abschlüsse und Berichte, die an den Bildschirmen gedruckt werden."
+    },
+    "labels": {
+      "title": "Etiketten",
+      "description": "Aufkleber für Becher und Tüten mit Artikel und Bestellnummer."
+    }
+  },
+  "printer": {
+    "name": "Druckername",
+    "nameHint": "Damit alle wissen, welcher Drucker es ist, z. B. „Drucker Kiosk 1“.",
+    "nameError": "2 bis 100 Zeichen verwenden.",
+    "branch": "Filiale",
+    "branchError": "Filiale wählen.",
+    "connection": "Wie ist er verbunden?",
+    "connections": {
+      "network": {
+        "title": "Netzwerk",
+        "description": "WLAN oder Kabel, mit IP-Adresse."
+      },
+      "usb": {
+        "title": "USB",
+        "description": "Am druckenden Gerät angeschlossen."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "description": "Mit dem druckenden Gerät gekoppelt."
+      }
+    },
+    "host": "IP-Adresse",
+    "hostHint": "Steht auf dem Einstellungsausdruck des Druckers (Vorschubtaste beim Einschalten gedrückt halten).",
+    "hostRequired": "IP-Adresse des Druckers eingeben.",
+    "hostError": "Eine IP-Adresse wie 192.168.1.50 ohne Leerzeichen verwenden.",
+    "port": "Port",
+    "portHint": "Meist 9100.",
+    "portError": "Einen Port von 1 bis 65535 verwenden.",
+    "device": "Verbundenes Gerät",
+    "deviceHint": {
+      "usb": "Der Kiosk oder das Kassengerät, an dem das Druckerkabel steckt. Sein Browser druckt darauf, also dort als Windows-Standarddrucker festlegen.",
+      "bluetooth": "Der Kiosk oder das Kassengerät, das mit dem Drucker gekoppelt ist. Sein Browser druckt darauf, also dort als Standarddrucker festlegen."
+    },
+    "deviceError": "Das Gerät wählen, mit dem der Drucker verbunden ist.",
+    "isDefault": "Standarddrucker für diesen Zweck",
+    "isDefaultHint": "Wird für „{{purpose}}“ genutzt, wenn nichts anderes gewählt ist. Der bisherige Standard verliert die Markierung.",
+    "isDefaultHintWizard": "Wird für „{{purpose}}“ genutzt, wenn nichts anderes gewählt ist. Gilt ab „Speichern und aktivieren“; der bisherige Standard verliert die Markierung.",
+    "defaultBadge": "Standard",
+    "active": "Drucker an",
+    "activeHint": "Ein ausgeschalteter Drucker erhält nichts.",
+    "mode": {
+      "network": {
+        "title": "Der Server druckt",
+        "body": "Die Papiere gehen direkt vom Server zum Drucker. Auf dem Gerät öffnet sich kein Druckfenster."
+      },
+      "device": {
+        "title": "Das Gerät druckt über seinen Browser",
+        "body": "Kiosk, Kasse oder Küchenbildschirm drucken mit ihrem eigenen Browser, daher muss dieses Gerät mit dem Drucker verbunden bleiben."
+      },
+      "kioskTip": "Starten Sie Microsoft Edge am Kiosk mit dieser Option, damit Belege ohne Rückfrage gedruckt werden:"
+    },
+    "devicePlaceholder": "Gerät wählen",
+    "deviceKinds": {
+      "kiosk": "Kiosk: {{name}}",
+      "terminal": "Kasse: {{name}}"
+    },
+    "deviceNone": "In dieser Filiale sind keine Kiosk- oder Kassengeräte registriert. Zuerst das Gerät registrieren oder den Drucker ins Netzwerk einbinden."
+  },
+  "test": {
+    "page": "Testseite drucken",
+    "receipt": "Testbeleg drucken",
+    "pageHintFirst": "Der Drucker wird zuerst gespeichert, dann wird eine Testseite gesendet.",
+    "pageHint": "Senden Sie eine Testseite, um die Verbindung zu prüfen.",
+    "receiptHint": "Druckt ein Muster mit dem gewählten Papier, den Elementen und Texten.",
+    "printedPage": "Testseite an {{name}} gesendet.",
+    "printedReceipt": "Testbeleg an {{name}} gesendet.",
+    "printedBody": "Prüfen Sie, ob das Papier sauber herauskam.",
+    "failed": "{{name}} hat nicht gedruckt.",
+    "failedBody": "Bitte prüfen und erneut versuchen:",
+    "checks": {
+      "network": {
+        "1": "Der Drucker ist an, hat Papier und die Klappe ist zu.",
+        "2": "Er ist im selben Netzwerk wie der Server des Restaurants.",
+        "3": "IP-Adresse und Port stimmen mit dem Einstellungsausdruck überein."
+      },
+      "device": {
+        "1": "Der Drucker ist an, hat Papier und die Klappe ist zu.",
+        "2": "Er ist am Gerät angeschlossen oder gekoppelt.",
+        "3": "Im Browser des Geräts ist dieser Drucker ausgewählt."
+      }
+    },
+    "devicePrinted": "Zum Drucken an dieses Gerät gesendet.",
+    "devicePrintedBody": "{{name}} druckt über den Browser dieses Geräts. Öffnet sich das Druckfenster, {{name}} wählen und auf „Drucken“ tippen. Kommt kein Papier, prüfen:",
+    "sheet": {
+      "title": "Testseite",
+      "body": "Ist diese Zeile gut lesbar, ist der Drucker mit diesem Gerät verbunden und funktioniert."
+    }
+  },
+  "users": {
+    "loadError": "Die Liste konnte nicht geladen werden. Später erneut versuchen.",
+    "kiosks": {
+      "title": "Welche Kioske drucken hier?",
+      "all": {
+        "title": "Alle Kioske der Filiale",
+        "description": "Jeder Kiosk, auch später hinzugefügte."
+      },
+      "selected": {
+        "title": "Nur ausgewählte Kioske",
+        "description": "Unten auswählen."
+      },
+      "pick": "Kioske",
+      "none": "Diese Filiale hat noch keine Kioske. Fügen Sie einen in den QR- und Kiosk-Einstellungen hinzu.",
+      "pickError": "Mindestens einen Kiosk wählen.",
+      "conflict": "Druckt derzeit auf {{name}}. Speichern verlegt ihn hierher.",
+      "conflictAll": "Einige Kioske drucken bereits auf einem anderen Kiosk-Drucker: {{names}}. Speichern verlegt sie hierher."
+    },
+    "stations": {
+      "hint": "Jede gewählte Station druckt ihre Bons auf diesem Drucker. Nicht gewählte Stationen behalten ihren Drucker oder nutzen den Standard-Küchendrucker.",
+      "none": "Diese Filiale hat noch keine Küchenstationen.",
+      "current": "Druckt derzeit auf {{name}}",
+      "otherPrinter": "einem anderen Drucker",
+      "noneChosen": "Keine Station gewählt: Stationen ohne Drucker nutzen ihn nur, wenn er der Standard ist."
+    },
+    "terminals": {
+      "hint": "Die gewählten Kassengeräte drucken den Gästebeleg auf diesem Drucker.",
+      "none": "Diese Filiale hat noch keine Kassengeräte.",
+      "noneChosen": "Keines gewählt: Jedes Kassengerät kann diesen Drucker trotzdem wählen."
+    }
+  },
+  "paper": {
+    "size": "Papierformat",
+    "sizes": {
+      "80mm": {
+        "title": "80-mm-Rolle",
+        "description": "Die übliche Belegrolle."
+      },
+      "58mm": {
+        "title": "58-mm-Rolle",
+        "description": "Eine schmale Rolle für kleine Drucker."
+      },
+      "a4": {
+        "title": "A4-Seite",
+        "description": "Eine normale Büroseite."
+      },
+      "a5": {
+        "title": "A5-Seite",
+        "description": "Eine halbe A4-Seite."
+      }
+    },
+    "autoCut": "Papier nach jedem Druck abschneiden",
+    "autoCutHint": "Für Drucker mit Abschneider.",
+    "copies": "Exemplare",
+    "copiesHint": "Wie viele Exemplare jedes Mal gedruckt werden.",
+    "copiesCount_one": "{{count}} Exemplar",
+    "copiesCount_other": "{{count}} Exemplare",
+    "less": "Ein Exemplar weniger",
+    "more": "Ein Exemplar mehr"
+  },
+  "content": {
+    "intro": "Alles ist zu Beginn eingeschaltet. Schalten Sie aus, was Sie nicht möchten.",
+    "reset": "Alles wieder einschalten",
+    "locked": "Immer sichtbar",
+    "lockedHint": "Ohne dieses Element ist das Papier nutzlos, daher lässt es sich nicht ausschalten.",
+    "lockedEinvoice": "Gesetzlich vorgeschrieben, solange das Restaurant E-Rechnungen ausstellt.",
+    "orderNumberSize": "Größe der Bestellnummer",
+    "sizes": {
+      "large": "Groß",
+      "normal": "Normal"
+    },
+    "groups": {
+      "header": "Kopf des Papiers",
+      "order": "Bestelldetails",
+      "items": "Artikel",
+      "totals": "Summen",
+      "payment": "Zahlung",
+      "codes": "QR-Codes",
+      "footer": "Fuß des Papiers",
+      "label": "Auf dem Etikett"
+    },
+    "elements": {
+      "logo": {
+        "label": "Logo",
+        "hint": "Das Restaurantlogo oben."
+      },
+      "restaurant_name": {
+        "label": "Restaurantname",
+        "hint": "Wie im Restaurantprofil geschrieben."
+      },
+      "branch_name": {
+        "label": "Filialname",
+        "hint": "Die Filiale, die gedruckt hat."
+      },
+      "address_phone": {
+        "label": "Adresse und Telefon",
+        "hint": "Adresse und Telefonnummer der Filiale."
+      },
+      "tax_number": {
+        "label": "Steuernummer",
+        "hint": "Die Steuernummer des Restaurants."
+      },
+      "order_number": {
+        "label": "Bestellnummer",
+        "hint": "Die Nummer, mit der der Gast aufgerufen wird."
+      },
+      "order_type": {
+        "label": "Bestellart",
+        "hint": "Vor Ort, zum Mitnehmen oder Lieferung."
+      },
+      "customer_name": {
+        "label": "Name des Gastes",
+        "hint": "Der bei der Bestellung angegebene Name."
+      },
+      "date_time": {
+        "label": "Datum und Uhrzeit",
+        "hint": "Wann bestellt wurde."
+      },
+      "items": {
+        "label": "Artikel",
+        "hint": "Jeder Artikel mit Menge und Preis."
+      },
+      "modifiers": {
+        "label": "Extras und Optionen",
+        "hint": "Extras und Auswahl unter jedem Artikel."
+      },
+      "unit_prices": {
+        "label": "Stückpreise",
+        "hint": "Der Preis pro Stück unter jedem Artikel."
+      },
+      "item_notes": {
+        "label": "Artikelnotizen",
+        "hint": "Notizen des Gastes zu einem Artikel."
+      },
+      "subtotal": {
+        "label": "Zwischensumme",
+        "hint": "Die Summe vor Steuer und Gebühren."
+      },
+      "tax": {
+        "label": "Steuer",
+        "hint": "Der Steuerbetrag."
+      },
+      "total": {
+        "label": "Gesamt",
+        "hint": "Der zu zahlende Betrag."
+      },
+      "payment_method": {
+        "label": "Zahlungsart",
+        "hint": "Karte, bar oder anderes."
+      },
+      "card_details": {
+        "label": "Karte",
+        "hint": "Kartentyp und die letzten vier Ziffern."
+      },
+      "auth_code": {
+        "label": "Genehmigungscode",
+        "hint": "Der Code des Kartenterminals."
+      },
+      "txn_ref": {
+        "label": "Transaktionsreferenz",
+        "hint": "Zum Nachverfolgen einer Kartenzahlung."
+      },
+      "tracking_qr": {
+        "label": "QR zur Bestellverfolgung",
+        "hint": "Der Gast scannt ihn, um die Bestellung zu verfolgen."
+      },
+      "einvoice_qr": {
+        "label": "E-Rechnungs-QR",
+        "hint": "Der QR-Code der Steuerbehörde."
+      },
+      "thanks_text": {
+        "label": "Dankeszeile",
+        "hint": "Ihre Schlusszeile (im nächsten Schritt)."
+      },
+      "footer_note": {
+        "label": "Hinweis unten",
+        "hint": "Ein kurzer Hinweis wie Öffnungszeiten oder WLAN."
+      },
+      "invoice_number": {
+        "label": "Rechnungsnummer",
+        "hint": "Die Nummer der Verkaufsrechnung."
+      },
+      "table": {
+        "label": "Tisch",
+        "hint": "Der Tisch der Bestellung."
+      },
+      "cashier": {
+        "label": "Kassierer",
+        "hint": "Wer die Zahlung angenommen hat."
+      },
+      "discount": {
+        "label": "Rabatt",
+        "hint": "Gewährter Rabatt."
+      },
+      "service_charge": {
+        "label": "Servicegebühr",
+        "hint": "Der Servicebetrag, falls vorhanden."
+      },
+      "change_due": {
+        "label": "Rückgeld",
+        "hint": "Das Rückgeld bei Barzahlung."
+      },
+      "rating_qr": {
+        "label": "Bewertungs-QR",
+        "hint": "Der Gast scannt ihn, um den Besuch zu bewerten."
+      },
+      "station_name": {
+        "label": "Stationsname",
+        "hint": "Die Küchenstation, die zubereitet."
+      },
+      "printed_at": {
+        "label": "Druckzeit",
+        "hint": "Wann das Papier gedruckt wurde."
+      },
+      "guests": {
+        "label": "Anzahl Gäste",
+        "hint": "Wie viele Personen am Tisch sind."
+      },
+      "server_name": {
+        "label": "Kellner",
+        "hint": "Wer die Bestellung aufgenommen hat."
+      },
+      "order_note": {
+        "label": "Bestellnotiz",
+        "hint": "Eine Notiz zur ganzen Bestellung, z. B. Allergien."
+      },
+      "course": {
+        "label": "Gänge",
+        "hint": "Vorspeisen, Hauptgerichte… als eigene Teile."
+      },
+      "seat": {
+        "label": "Platz",
+        "hint": "Für welchen Platz jeder Artikel ist."
+      },
+      "printed_by": {
+        "label": "Gedruckt von",
+        "hint": "Der Benutzer, der den Bericht gedruckt hat."
+      },
+      "page_numbers": {
+        "label": "Seitenzahlen",
+        "hint": "„Seite 1 von 3“ unten."
+      },
+      "item_name": {
+        "label": "Artikelname",
+        "hint": "Was im Becher oder in der Tüte ist."
+      }
+    },
+    "warnings": {
+      "tracking_qr_off": "Ohne Verfolgungs-QR können Gäste ihre Bestellung nicht am Handy verfolgen.",
+      "items_off": "Ohne Artikel kann der Gast nicht prüfen, wofür er bezahlt hat.",
+      "narrow_paper": "58 mm ist schmal: QR-Code und große Bestellnummer brauchen mehr Papier und sind schlechter lesbar."
+    }
+  },
+  "texts": {
+    "language": "Sprache des Papiers",
+    "guest": {
+      "guest": "Sprache des Gastes",
+      "order": "Sprache der Bestellung",
+      "description": "Jedes Papier wird in der Sprache der Bestellung gedruckt."
+    },
+    "fixed": {
+      "title": "Immer eine Sprache",
+      "description": "Jedes Papier wird in der gewählten Sprache gedruckt."
+    },
+    "fixedLanguage": "Sprache",
+    "hint": "Bis zu {{max}} Zeichen pro Menüsprache. Leer: der Standardtext.",
+    "thanks": "Dankeszeile",
+    "note": "Hinweis unten",
+    "tooLong": "Bis zu {{max}} Zeichen.",
+    "noTexts": "Dieses Papier hat keine eigenen Texte.",
+    "hiddenNote": "Einige dieser Texte sind unter „Was erscheint“ ausgeschaltet und werden nicht gedruckt."
+  },
+  "review": {
+    "warnings": "Vor dem Speichern",
+    "allKiosks": "Alle Kioske der Filiale",
+    "nobody": "Niemand gewählt",
+    "anyTerminal": "Jedes Kassengerät",
+    "noStations": "Keine Station (nur Standarddrucker)",
+    "shownCount_one": "{{count}} von {{total}} Elementen sichtbar",
+    "shownCount_other": "{{count}} von {{total}} Elementen sichtbar",
+    "textsCount_one": "{{count}} eigener Text",
+    "textsCount_other": "{{count}} eigene Texte",
+    "autoCutOn": "Abschneiden nach jedem Druck",
+    "autoCutOff": "kein Abschneiden"
+  },
+  "preview": {
+    "title": "Vorschau",
+    "show": "Papier anzeigen",
+    "hide": "Papier ausblenden",
+    "aria": "Muster des gedruckten Papiers",
+    "sampleNote": "Musterbestellung",
+    "labels": {
+      "order": "Bestellung",
+      "invoice": "Rechnung",
+      "table": "Tisch",
+      "customer": "Name",
+      "cashier": "Kasse",
+      "server": "Kellner",
+      "guests": "Gäste",
+      "subtotal": "Zwischensumme",
+      "discount": "Rabatt",
+      "serviceCharge": "Service",
+      "tax": "Steuer",
+      "total": "Gesamt",
+      "payment": "Bezahlt mit",
+      "authCode": "Genehmigung",
+      "txnRef": "Ref.",
+      "changeDue": "Rückgeld",
+      "taxNumber": "St.-Nr.",
+      "trackingQr": "Scannen und Bestellung verfolgen",
+      "ratingQr": "Bewerten Sie Ihren Besuch",
+      "einvoiceQr": "E-Rechnung",
+      "printedBy": "Gedruckt von",
+      "printedAt": "Gedruckt",
+      "orderNote": "Notiz",
+      "page": "Seite 1 von 1",
+      "cut": "schneiden"
+    },
+    "sample": {
+      "restaurant": "Ihr Restaurant",
+      "branch": "Hauptfiliale",
+      "addressPhone": "Marktstraße 12 · 06 555 0101",
+      "orderType": "Zum Mitnehmen",
+      "customer": "Sara",
+      "cashier": "Omar",
+      "server": "Lina",
+      "station": "Grill",
+      "orderNote": "Nussallergie",
+      "item1": "Chicken-Burger",
+      "item2": "Pommes",
+      "item3": "Zitronen-Minze",
+      "modifier1": "Extra Käse",
+      "modifier2": "Ohne Zwiebeln",
+      "itemNote": "Gut durch",
+      "course1": "Vorspeisen",
+      "course2": "Hauptgerichte",
+      "seat": "Platz 2",
+      "payment": "Karte",
+      "reportTitle": "Tagesumsatz",
+      "reportOrders": "Bestellungen",
+      "reportSales": "Umsatz",
+      "reportCash": "Bar",
+      "reportCard": "Karte",
+      "thanks": "Danke für Ihren Besuch!",
+      "note": "Gratis-WLAN: fragen Sie das Personal"
+    },
+    "identity": {
+      "fromMenu": "Logo, Name und Adresse stammen aus dem Speisekarten-Design.",
+      "defaults": "Standardangaben: Logo, Name und Adresse unter „Speisekarten-Design“ hinzufügen, damit sie hier erscheinen."
+    }
+  },
+  "list": {
+    "description": "Die Drucker der Filiale: was jeder druckt, wer ihn nutzt und was sein Papier zeigt.",
+    "emptyHint": "Fügen Sie den ersten Drucker hinzu: Der Assistent führt Sie durch Drucker, Papier und Inhalt.",
+    "connection": "Verbindung",
+    "paper": "Papier",
+    "usedBy": "Genutzt von",
+    "setUp": "Eingerichtet",
+    "notSetUp": "Nicht eingerichtet",
+    "off": "Aus",
+    "finish": "Einrichtung abschließen",
+    "edit": "Bearbeiten",
+    "kiosksCount_one": "{{count}} Kiosk",
+    "kiosksCount_other": "{{count}} Kioske",
+    "terminalsCount_one": "{{count}} Kassengerät",
+    "terminalsCount_other": "{{count}} Kassengeräte",
+    "noStations": "Noch keine Station",
+    "stationsDefault": "Stationen ohne Drucker (Standard)",
+    "anyScreen": "Jeder Bildschirm"
+  },
+  "devices": {
+    "title": "Drucker an Geräten hinzufügen",
+    "hint": "Erlauben Sie dem Personal, am Küchenbildschirm oder an der Kasse mit denselben Schritten einen Drucker hinzuzufügen.",
+    "kds": "Küchenbildschirme dürfen Drucker hinzufügen",
+    "kdsHint": "Zeigt „Drucker hinzufügen“ im Druck-Reiter des Küchenbildschirms.",
+    "pos": "Kassengeräte dürfen Drucker hinzufügen",
+    "posHint": "Zeigt „Drucker hinzufügen“ in den Geräteeinstellungen der Kasse.",
+    "saved": "Gespeichert."
+  },
+  "kioskLink": {
+    "title": "Belegdrucker",
+    "none": "Für die Kioske ist noch kein Belegdrucker eingerichtet.",
+    "current": "Druckt auf {{name}}.",
+    "setup": "Belegdrucker einrichten",
+    "edit": "Ändern"
+  }
+}

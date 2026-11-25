@@ -96,6 +96,22 @@ describe("mapServerError", () => {
     });
   });
 
+  it("PAYMENT_METHOD_ACCOUNT_MISMATCH names the account and says what fits the method (2026-11-23 §1)", () => {
+    expect(mapServerError(httpError(422, { code: "PAYMENT_METHOD_ACCOUNT_MISMATCH", payment_method: "cash", account_code: "1102001" }))).toEqual({
+      alert: { messageKey: "server.PAYMENT_METHOD_ACCOUNT_MISMATCH_cash", values: { account: "1102001" } },
+    });
+    expect(mapServerError(httpError(422, { code: "PAYMENT_METHOD_ACCOUNT_MISMATCH", payment_method: "barter" })).alert).toEqual({
+      messageKey: "server.PAYMENT_METHOD_ACCOUNT_MISMATCH",
+      values: { account: "—" },
+    });
+
+    for (const [file, json] of Object.entries(ERROR_FILES)) {
+      for (const method of ["cash", "bank_transfer", "cheque", "card", "wallet"]) {
+        expect(json.server[`PAYMENT_METHOD_ACCOUNT_MISMATCH_${method}`], `${file} → ${method}`).toContain("{{account}}");
+      }
+    }
+  });
+
   it("every known code has a message in all 9 languages", () => {
     const languages = Object.keys(ERROR_FILES);
 

@@ -167,7 +167,6 @@
     "tested": "Test page sent to {{name}}.",
     "empty": "No printers in this branch yet.",
     "emptyHint": "Add the kitchen printer with its network address, then link it to a station in the kitchen settings.",
-    "purposeKitchen": "Kitchen tickets",
     "inactive": "Off",
     "address": "Network address",
     "noAddress": "No address yet",
@@ -182,25 +181,52 @@
     "devicesStep3": "Print a test page there. Reports and invoices printed from this app use the paper size on the letterhead.",
     "openPos": "Open POS",
     "openKds": "Open kitchen screen",
-    "notConnected": "Not connected yet",
     "name": "Name",
     "nameHint": "So the staff know which printer it is, like Grill printer.",
     "nameError": "Use 2 to 100 characters.",
     "host": "IP address",
-    "hostHint": "Leave empty for a test printer without a device.",
+    "hostHint": "The printer's address on the restaurant network (on its settings slip).",
     "hostError": "Use an IP address or a printer name without spaces.",
     "port": "Port",
     "portError": "Use a port from 1 to 65535, with an IP address.",
     "active": "Printer on",
-    "pendingTitle": "Coming soon",
-    "pendingHint": "The server doesn't store these per printer yet. Until then each device sets its connection and paper under Device.",
     "purpose": "Purpose",
     "connection": "Connection type",
-    "connectionNetwork": "Network printer",
     "paper": "Paper",
-    "paper80": "80 mm",
     "save": "Save",
-    "saved": "Printer saved."
+    "saved": "Printer saved.",
+    "defaultBadge": "Default",
+    "deviceId": "Device ID",
+    "purposeHint": "Kitchen stations with no printer of their own print on the default kitchen-ticket printer.",
+    "receiptsNote": "Saved with the printer. Printing receipts from the POS to this printer isn't connected yet.",
+    "hostRequired": "Enter the printer's IP address.",
+    "deviceError": "Enter the device ID.",
+    "copies": "Copies",
+    "isDefault": "Default printer for this purpose",
+    "isDefaultHint": "Used for “{{purpose}}” when nothing else is chosen. Marking it removes the mark from the previous one.",
+    "purposes": {
+      "kitchen_tickets": "Kitchen tickets",
+      "customer_receipts": "Customer receipts",
+      "reports": "Reports",
+      "labels": "Labels"
+    },
+    "connections": {
+      "network": "Network",
+      "usb": "USB",
+      "bluetooth": "Bluetooth"
+    },
+    "papers": {
+      "80mm": "80 mm",
+      "58mm": "58 mm",
+      "a4": "A4",
+      "a5": "A5"
+    },
+    "deviceHint": {
+      "usb": "The USB name or port the device sees, e.g. USB001.",
+      "bluetooth": "The printer's Bluetooth address, e.g. 00:11:22:33:44:55."
+    },
+    "copiesCount_one": "1 copy",
+    "copiesCount_other": "{{count}} copies"
   },
   "receipts": {
     "title": "Receipt printing",

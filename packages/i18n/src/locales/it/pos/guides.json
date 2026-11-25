@@ -1,0 +1,410 @@
+{
+  "labels": {
+    "open": "Guida",
+    "close": "Chiudi",
+    "flows": "Cosa puoi fare qui",
+    "tips": "Suggerimenti",
+    "result": "Risultato:",
+    "example": "Esempio:",
+    "story": "User story"
+  },
+  "pages": {
+    "floor": {
+      "title": "Guida ai tavoli",
+      "intro": "La mappa della sala in tempo reale della filiale: stato di ogni tavolo, coperti e ordine aperto. Avvia qui gli ordini al tavolo, oppure un ordine da asporto o drive-thru con i pulsanti in alto.",
+      "story": "Come cameriere, voglio vedere quali tavoli sono liberi, occupati o prenotati per far sedere subito i clienti e aprire il loro ordine sul tavolo giusto. Come responsabile di turno, voglio unire, bloccare e liberare i tavoli perché la mappa rispecchi la realtà.",
+      "flows": {
+        "seat": {
+          "title": "Far sedere i clienti e aprire un ordine",
+          "steps": {
+            "1": "Scegli una sala o lascia «Tutti».",
+            "2": "Tocca un tavolo nello stato «Libero».",
+            "3": "Imposta il numero di «Coperti» con + e −.",
+            "4": "Tocca «Apri ordine».",
+            "5": "Lo schermo passa a «Nuovo ordine» con il tavolo già scelto: aggiungi gli articoli."
+          },
+          "example": "Tavolo T4 da 4 posti, una famiglia di 3: imposta 3 coperti e apri l'ordine.",
+          "result": "Il tavolo diventa «Occupato» e l'ordine compare sotto il tavolo su ogni cassa."
+        },
+        "open": {
+          "title": "Tornare all'ordine di un tavolo",
+          "steps": {
+            "1": "Tocca un tavolo nello stato «Occupato».",
+            "2": "Il suo ordine aperto si apre in «Nuovo ordine» per aggiungere, inviare o incassare."
+          },
+          "example": "Il tavolo T7 chiede il dolce: tocca T7 e aggiungi due «Kunafa»."
+        },
+        "merge": {
+          "title": "Unire tavoli per un gruppo numeroso",
+          "steps": {
+            "1": "Tocca «Unisci tavoli».",
+            "2": "Tocca i tavoli liberi da unire; il primo toccato è il tavolo principale.",
+            "3": "Conferma con il pulsante di unione.",
+            "4": "Per annullare, apri il tavolo principale e tocca «Separa tavoli»."
+          },
+          "example": "Un gruppo di 10: unisci T1 (principale), T2 e T3.",
+          "result": "I tavoli uniti mostrano il codice del principale e condividono un ordine."
+        },
+        "status": {
+          "title": "Bloccare o liberare un tavolo",
+          "steps": {
+            "1": "Tocca un tavolo libero e poi «Blocca tavolo» per toglierlo dall'uso (sedia rotta, evento privato).",
+            "2": "Quando un tavolo è «In pulizia» o «Bloccato», toccalo e poi «Segna come libero» appena è pronto."
+          },
+          "example": "I clienti lasciano T5: dopo averlo pulito, segnalo come disponibile.",
+          "result": "Lo stato cambia subito per tutti."
+        },
+        "hold": {
+          "title": "Tavoli con una prenotazione in arrivo",
+          "steps": {
+            "1": "Un tavolo prenotato mostra il badge «Prenotato a breve» con l'orario.",
+            "2": "All'arrivo dei clienti prenotati, tocca il tavolo e poi «Fai accomodare la prenotazione».",
+            "3": "Per farvi sedere comunque clienti senza prenotazione, apri l'ordine e conferma con «Apri comunque»; solo se se ne andranno in tempo."
+          },
+          "example": "T2 è prenotato alle 20:00 per 4; arrivano alle 19:55 e fai sedere la prenotazione.",
+          "result": "L'ordine si apre sul tavolo e la prenotazione risulta arrivata."
+        }
+      },
+      "tips": {
+        "1": "La mappa si aggiorna da sola: «In diretta» significa che le modifiche arrivano subito; altrimenti ogni pochi secondi.",
+        "2": "Tavoli e sale si configurano nelle impostazioni del ristorante dell'app di amministrazione, non sulla cassa.",
+        "3": "Se «Nuovo ordine» dice che turno e cassetto non sono aperti, aprili prima in «Turno e cassetto».",
+        "4": "Per spostare un ordine su un altro tavolo, aprilo e usa «Altro» → «Trasferisci»."
+      }
+    },
+    "order": {
+      "title": "Guida al nuovo ordine",
+      "intro": "La schermata di vendita: il menu da un lato e l'ordine corrente dall'altro. Aggiungi articoli, inviali in cucina, applica sconti, incassa e stampa lo scontrino.",
+      "story": "Come cassiere, voglio registrare un ordine in fretta, inviarlo in cucina e incassare con qualsiasi metodo perché il cliente sia servito e fatturato correttamente senza attese. Come direttore di filiale, voglio che sconti, storni e rimborsi oltre il limite del cassiere richiedano la mia approvazione perché la cassa resti sotto controllo.",
+      "flows": {
+        "start": {
+          "title": "Iniziare un ordine",
+          "steps": {
+            "1": "In «Tipo di ordine» scegli «Al tavolo», «Da asporto», «Drive-thru» o «Consegna».",
+            "2": "Per «Al tavolo», scegli prima il tavolo in «Tavoli».",
+            "3": "Tocca il primo articolo: l'ordine viene creato con il suo numero."
+          },
+          "example": "Un cliente da asporto al banco: scegli «Da asporto» e tocca «Wrap shawarma».",
+          "result": "Il pannello mostra il numero d'ordine e la prima riga."
+        },
+        "add": {
+          "title": "Aggiungere articoli",
+          "steps": {
+            "1": "Tocca una categoria e poi un articolo per aggiungerne uno, o tocca + per aggiungerne altri.",
+            "2": "Trova qualsiasi articolo con «Cerca nel menu» nella barra in alto.",
+            "3": "Digita un «Codice rapido» (PLU) nella barra in alto e premi Invio per aggiungere subito l'articolo.",
+            "4": "Usa «Preferiti» per gli articoli fissati, i più venduti e i tuoi recenti; tocca la stella di un articolo per fissarlo.",
+            "5": "Un articolo con opzioni o prezzo libero apre la sua scheda: scegli le opzioni obbligatorie, «Quantità», «Portata» e «Note per la cucina» (o tocca una «Note rapide»), poi tocca «Aggiungi all'ordine»."
+          },
+          "example": "Digita 12 nel codice rapido per un caffè grande, poi aggiungi un «Burger» con l'opzione «Media» e la nota «senza cipolla».",
+          "result": "Ogni riga mostra prezzo, opzioni e nota; i totali si aggiornano subito."
+        },
+        "line": {
+          "title": "Modificare un articolo dell'ordine",
+          "steps": {
+            "1": "Tocca una riga per aprirne i dettagli.",
+            "2": "Cambia la quantità con + e −, oppure usa «Cambia opzioni», «Sostituisci articolo» o «Aggiungine un altro».",
+            "3": "Usa «Sconta questo articolo» o «Articolo offerto» solo per questo articolo.",
+            "4": "Una riga non ancora inviata si toglie con «Rimuovi»; hai alcuni secondi per annullare."
+          },
+          "example": "Il cliente vuole un succo grande invece di uno piccolo: apri la riga e sostituiscilo.",
+          "result": "Se l'articolo è già in cucina, la cucina viene avvisata; un manager approva la modifica delle opzioni di un articolo inviato."
+        },
+        "send": {
+          "title": "Inviare in cucina e scandire le portate",
+          "steps": {
+            "1": "Tocca «Invia in cucina».",
+            "2": "Per programmare un articolo, apri la sua riga, tocca «Metti in attesa» e scegli «Tra X minuti», «A un'ora» o «A mano»; tocca «Parti ora» al momento giusto.",
+            "3": "Per le portate, apri «Altro» → «Portate» e usa «Invia portata», «Metti in attesa portata» o «Fai partire portata»."
+          },
+          "example": "Invia ora gli antipasti e trattieni i secondi su «A mano»; lanciali quando gli antipasti sono sparecchiati.",
+          "result": "Le comande compaiono sullo schermo cucina nella postazione di ogni articolo e gli ingredienti vengono scaricati dal magazzino vendite della filiale. Se la scorta non basta, non si invia nulla e l'articolo viene indicato."
+        },
+        "pay": {
+          "title": "Incassare",
+          "steps": {
+            "1": "Scegli il metodo in «Metodo di pagamento»: «Contanti», «Carta», «Assegno», «Conto» o «Portafoglio».",
+            "2": "Tocca il pulsante di pagamento con il totale.",
+            "3": "Per i contanti, inserisci «Contanti ricevuti»: il «Resto» viene calcolato per te.",
+            "4": "Se vuoi, tocca «Aggiungi mancia».",
+            "5": "Conferma l'importo; per un pagamento parziale, incassa il resto con un altro metodo.",
+            "6": "Quando l'ordine è pagato per intero, tocca «Chiudi ordine» e «Stampa scontrino»."
+          },
+          "example": "Conto di 18.500: il cliente paga 20.000 in contanti; restituisci 1.500.",
+          "result": "L'ordine risulta pagato e la fattura emessa. Punti e carte regalo si incassano nella stessa scheda di pagamento se il cliente è socio."
+        },
+        "split": {
+          "title": "Dividere il conto",
+          "steps": {
+            "1": "Tocca «Altro» → «Dividi il conto».",
+            "2": "Scegli «Per articoli», assegna una parte a ogni articolo e tocca «Dividi»; ogni parte diventa un conto a sé.",
+            "3": "Oppure scegli «Parti uguali», imposta «Numero di persone», tocca «Crea le parti» e usa «Paga la parte» per ciascuno."
+          },
+          "example": "Quattro amici dividono un conto di 40.000: quattro quote uguali da 10.000, ognuna con carta.",
+          "result": "Togli gli sconti prima di dividere per articoli."
+        },
+        "more": {
+          "title": "Sconti, cliente e altre azioni",
+          "steps": {
+            "1": "Tocca «Altro».",
+            "2": "«Sconto»: scegli «Percentuale» o «Importo» e tocca «Applica sconto»; oltre il tuo limite approva un manager.",
+            "3": "«Offerto dalla casa»: scegli il motivo in «Perché» e tocca «Conferma».",
+            "4": "«Cliente»: cerca per «Nome o telefono» per associare il cliente, vedere le allergie e usare i «Premi».",
+            "5": "«Trasferisci», «Sposta articoli» e «Unisci ordini» spostano l'ordine o i suoi articoli su un altro tavolo, collega o ordine.",
+            "6": "«Cronologia ordine» mostra ogni modifica dell'ordine."
+          },
+          "example": "Un cliente abituale ha il 10%: aggiungi il cliente, poi uno sconto del 10% con il motivo «cliente abituale»."
+        },
+        "hold": {
+          "title": "Sospendere, riprendere, annullare o stornare",
+          "steps": {
+            "1": "Tocca «Sospendi» per mettere da parte l'ordine e servire il cliente successivo; ritrovalo poi in «Ordini» e tocca «Riprendi».",
+            "2": "Tocca «Annulla ordine» per annullare un ordine prima di inviare qualcosa in cucina, con un motivo.",
+            "3": "Per ritirare un articolo inviato, apri la sua riga, tocca «Storna», scegli il motivo e cosa succede al cibo: «Torna in magazzino» o «Spreco»."
+          },
+          "example": "Il cliente non vuole più una pizza inviata e non ancora preparata: stornala con «Torna in magazzino».",
+          "result": "Stornare un articolo inviato richiede l'approvazione di un manager."
+        }
+      },
+      "tips": {
+        "1": "Quando serve l'approvazione di un manager si apre «Approvazione del responsabile»: il manager digita il suo PIN, oppure inserisci un «Codice remoto» di 8 cifre che invia dall'app di amministrazione.",
+        "2": "Un badge «In lista nera» o di allergia sul cliente è un avviso: verifica prima di proseguire.",
+        "3": "Promozioni e coupon si calcolano da soli sull'ordine; aggiungi un coupon dal riquadro promozioni dell'ordine.",
+        "4": "Offline, ordini e pagamenti in contanti o carta vengono salvati sul dispositivo e sincronizzati dopo; fino ad allora i totali sono stimati.",
+        "5": "Se un'altra cassa sta modificando l'ordine, puoi solo visualizzarlo finché non ha finito."
+      }
+    },
+    "orders": {
+      "title": "Guida agli ordini",
+      "intro": "Gli ordini della filiale per stato. Apri un ordine per continuarlo, incassarlo, ristampare la fattura o rimborsarlo.",
+      "story": "Come cassiere, voglio trovare in fretta qualsiasi ordine aperto, sospeso o pagato per completarlo, ristamparlo o rimborsarlo quando il cliente torna. Come responsabile di turno, voglio vedere cosa è ancora aperto prima di chiudere il turno.",
+      "flows": {
+        "find": {
+          "title": "Trovare un ordine",
+          "steps": {
+            "1": "Scegli un filtro: «Aperti», «In sospeso», «Pagati» o «Tutti».",
+            "2": "Ogni scheda mostra numero, tipo o tavolo, stato e totale.",
+            "3": "Tocca un ordine per aprirlo in «Nuovo ordine»."
+          },
+          "example": "Un ordine da asporto sospeso: scegli «In sospeso», toccalo e tocca «Riprendi»."
+        },
+        "refund": {
+          "title": "Rimborsare o rendere un ordine pagato",
+          "steps": {
+            "1": "In «Pagati» tocca l'ordine, poi «Altro» → «Rimborsa».",
+            "2": "Scegli «Per articoli» e la quantità di ogni articolo, oppure «Per importo».",
+            "3": "Indica cosa succede a ogni articolo (torna in magazzino, scarto o nessun movimento), oppure una volta per tutti.",
+            "4": "Scegli «Rimborsa su» (di base come è stato pagato) e il motivo in «Perché».",
+            "5": "Tocca «Rimborsa»; un manager approva."
+          },
+          "example": "Uno dei due burger è arrivato freddo: rimborsa 1 burger, motivo «Problema di qualità», come scarto, in contanti.",
+          "result": "Viene emessa una nota di credito; la fattura originale non cambia. I contanti escono dal cassetto e lo schermo mostra quanto dovrebbe contenere ora."
+        },
+        "reprint": {
+          "title": "Ristampare una fattura",
+          "steps": {
+            "1": "Apri l'ordine pagato.",
+            "2": "Tocca «Altro» → «Stampa fattura» per la fattura, o «Ristampa copia» per una copia timbrata."
+          },
+          "example": "Il cliente vuole una copia per la sua azienda: ristampa una copia.",
+          "result": "La copia riporta la dicitura «COPIA» con il suo numero."
+        }
+      },
+      "tips": {
+        "1": "Gli ordini segnati «Non sincronizzato» sono stati fatti offline; ricevono il numero definitivo al ritorno della connessione.",
+        "2": "Un ordine si può rendere solo fino a quanto resta rimborsabile; la scheda mostra il residuo.",
+        "3": "Un pagamento si annulla in «Pagamenti» solo prima dell'emissione della fattura; dopo, usa un rimborso."
+      }
+    },
+    "calls": {
+      "title": "Guida alle chiamate dai tavoli",
+      "intro": "Le chiamate e gli ordini che i clienti inviano dal QR del loro tavolo. La cassa suona quando un tavolo chiama, in qualsiasi schermata.",
+      "story": "Come cameriere, voglio vedere subito quale tavolo chiama e perché per rispondere in fretta. Come cassiere, voglio accettare o rifiutare gli ordini fatti dal QR del tavolo perché arrivino in cucina senza ridigitarli.",
+      "flows": {
+        "sound": {
+          "title": "Attivare il suono",
+          "steps": {
+            "1": "Tocca «Attiva audio» una volta all'inizio del turno.",
+            "2": "Da quel momento la cassa suona quando un tavolo chiama."
+          },
+          "example": "Alle 12:00 il cameriere apre la cassa e attiva il suono."
+        },
+        "answer": {
+          "title": "Rispondere a una chiamata",
+          "steps": {
+            "1": "In «Chiamate» ogni scheda mostra il tavolo, cosa serve (acqua, il conto, aiuto…) e da quanto aspetta.",
+            "2": "Tocca «Arrivo» perché gli altri sappiano che te ne occupi tu.",
+            "3": "Dopo aver servito il tavolo, tocca «Fatto»."
+          },
+          "example": "Il tavolo T6 chiede il conto, premuto due volte 2 minuti fa: tocca «Arrivo», porta il conto, poi tocca «Fatto».",
+          "result": "La chiamata esce dall'elenco e l'allarme si ferma."
+        },
+        "orders": {
+          "title": "Gestire gli ordini dai tavoli",
+          "steps": {
+            "1": "In «Ordini dai tavoli» leggi articoli, opzioni e nota di ogni ordine.",
+            "2": "Tocca «Manda in cucina» per aggiungerlo all'ordine del tavolo e inviarlo subito in cucina.",
+            "3": "Oppure tocca «Aggiungi all'ordine» per aggiungerlo senza inviarlo ancora.",
+            "4": "Per rifiutare, tocca «Rifiuta» e scrivi il motivo (da 3 a 200 lettere)."
+          },
+          "example": "Il tavolo T3 ordina 2 limonate dal QR: inviale direttamente in cucina.",
+          "result": "Gli articoli si aggiungono all'ordine aperto del tavolo; il tavolo deve prima avere un ordine aperto."
+        }
+      },
+      "tips": {
+        "1": "«Live» significa che le chiamate arrivano subito; altrimenti lo schermo controlla ogni pochi secondi.",
+        "2": "Una chiamata con «Presa da …» è già gestita da un collega.",
+        "3": "I QR dei tavoli si creano nell'app di amministrazione."
+      }
+    },
+    "drawer": {
+      "title": "Guida a turno e cassetto",
+      "intro": "Il lato contanti della cassa: apri il turno e il cassetto, registra entrate e uscite di contanti, conta il cassetto e chiudi il turno con il report Z. Per vendere servono un turno aperto e un cassetto aperto su questo terminale.",
+      "story": "Come cassiere, voglio aprire il cassetto con un fondo noto e contarlo alla fine perché ogni differenza sia chiara e non mi venga attribuita. Come responsabile di turno, voglio approvare i prelievi importanti e le differenze di cassetto perché ogni importo che esce dalla cassa sia giustificato.",
+      "flows": {
+        "open": {
+          "title": "Aprire il turno e il cassetto",
+          "steps": {
+            "1": "Tocca «Apri turno» se su questo terminale non c'è un turno aperto.",
+            "2": "Inserisci il «Fondo cassa iniziale» messo nel cassetto.",
+            "3": "Tocca «Apri il cassetto»."
+          },
+          "example": "Turno del mattino: fondo cassa di 100.000 in banconote di piccolo taglio e monete.",
+          "result": "La barra in alto mostra il turno aperto e puoi vendere."
+        },
+        "move": {
+          "title": "Registrare entrate o uscite di contanti",
+          "steps": {
+            "1": "Scegli «Entrata» o «Uscita».",
+            "2": "Inserisci l'«Importo», scegli il «Motivo» e aggiungi una «Nota» se serve.",
+            "3": "Tocca «Registra».",
+            "4": "Un'uscita importante resta «In attesa di approvazione» finché un altro manager tocca «Approva» o «Rifiuta»."
+          },
+          "example": "Uscita di 300.000 verso la cassaforte, motivo «In cassaforte».",
+          "result": "Il movimento compare nell'elenco e cambia l'importo atteso."
+        },
+        "nosale": {
+          "title": "Aprire il cassetto senza vendita",
+          "steps": {
+            "1": "Scrivi il motivo in «Apri il cassetto senza vendita» (almeno 3 lettere).",
+            "2": "Tocca «Apri cassetto»."
+          },
+          "example": "Cambiare una banconota da 50 per un collega.",
+          "result": "Viene registrato a tuo nome con il motivo."
+        },
+        "count": {
+          "title": "Contare e chiudere il cassetto",
+          "steps": {
+            "1": "Conta i contanti; il valore «Previsto nel cassetto» resta nascosto fino al conteggio.",
+            "2": "Inserisci il «Totale contato».",
+            "3": "Tocca «Conferma la conta» e conferma; si conta una sola volta."
+          },
+          "example": "Contati 1.248,500 contro 1.250,000 attesi.",
+          "result": "Se corrisponde, il cassetto si chiude. Altrimenti si chiude con una differenza che un manager spiega in «Cos'è successo» e approva con «Approva la differenza»."
+        },
+        "close": {
+          "title": "Chiudere il turno",
+          "steps": {
+            "1": "Chiudi prima gli ordini aperti, oppure conferma la chiusura con ordini aperti.",
+            "2": "Tocca «Chiudi turno» e conferma."
+          },
+          "example": "Fine del turno serale dopo il conteggio del cassetto.",
+          "result": "Viene emesso il report Z con il suo numero e il turno non può essere riaperto. Stampalo in «Report»."
+        }
+      },
+      "tips": {
+        "1": "Se risulta che oggi non hai timbrato l'entrata, fallo da «Il mio account» appena puoi; la vendita funziona comunque.",
+        "2": "Le azioni di turno e cassetto richiedono la connessione; offline sono bloccate.",
+        "3": "Il cassetto va contato prima di poter chiudere il turno.",
+        "4": "Versa i contanti in eccesso in cassaforte durante il turno per tenerne pochi nel cassetto."
+      }
+    },
+    "reports": {
+      "title": "Guida ai report",
+      "intro": "Il report X del turno aperto e il report Z dopo la chiusura: vendite, ordini, sconti, imposte, pagamenti per metodo e contanti nel cassetto.",
+      "story": "Come responsabile di turno, voglio leggere il report X durante il turno e stampare il report Z alla fine perché l'incasso della giornata sia verificato e consegnato. Come direttore di filiale, voglio che ogni turno chiuso abbia un report Z numerato.",
+      "flows": {
+        "x": {
+          "title": "Leggere il report X",
+          "steps": {
+            "1": "Apri «Report X (turno aperto)» mentre il turno è aperto.",
+            "2": "Leggi «Vendite», «Ordini», «Sconti» e «Imposta».",
+            "3": "Controlla la tabella per «Metodo» con «Numero» e «Importo».",
+            "4": "Leggi la parte contanti: fondo iniziale, entrate, uscite e contanti attesi."
+          },
+          "example": "Alle 16:00 il responsabile confronta le vendite con carta con il totale del POS bancario.",
+          "result": "Il report X non chiude nulla; puoi leggerlo quante volte vuoi."
+        },
+        "z": {
+          "title": "Stampare il report Z",
+          "steps": {
+            "1": "Chiudi il turno in «Turno e cassetto».",
+            "2": "Apri «Report Z (turno chiuso)» e controlla numero, contanti contati e differenza.",
+            "3": "Tocca «Stampa report Z»."
+          },
+          "example": "Report Z n. 152 del turno serale, differenza −1.500.",
+          "result": "Il report si stampa sulla stampante impostata in «Dispositivo»."
+        }
+      },
+      "tips": {
+        "1": "«Nessun report da mostrare» significa che non c'è un turno aperto (per X) o non ne è stato ancora chiuso uno (per Z).",
+        "2": "I report richiedono la connessione; offline sono bloccati.",
+        "3": "Rimborsi e articoli stornati compaiono a parte per non sparire nelle vendite."
+      }
+    },
+    "device": {
+      "title": "Guida al dispositivo",
+      "intro": "Le impostazioni di questa cassa: chi è collegato e come, la sincronizzazione del lavoro fatto offline, la stampante e la carta.",
+      "story": "Come direttore di filiale, voglio ogni cassa registrata sulla mia filiale e collegata alla sua stampante perché il personale abbia bisogno solo del PIN. Come cassiere, voglio vedere cosa attende la sincronizzazione dopo un'interruzione perché nessuna vendita vada persa.",
+      "flows": {
+        "setup": {
+          "title": "Registrare un nuovo dispositivo",
+          "steps": {
+            "1": "Su un nuovo dispositivo tocca «Configura questo dispositivo»; un titolare o un manager accede con il proprio account.",
+            "2": "Scegli la filiale, scrivi il «Nome del dispositivo» e tocca «Registra dispositivo».",
+            "3": "Oppure, se il terminale è già registrato nell'app di amministrazione, tocca «Ho un codice dispositivo» e incolla il codice."
+          },
+          "example": "Registra «Banco principale» nella filiale Aeroporto.",
+          "result": "L'account del manager viene disconnesso; da ora il personale accede con il PIN."
+        },
+        "pin": {
+          "title": "Accedere, bloccare e sbloccare con il PIN",
+          "steps": {
+            "1": "In «Inserisci il tuo PIN» digita il tuo PIN da 4 a 8 cifre e tocca «Accedi».",
+            "2": "Quando ti allontani tocca «Blocca schermo»: la cassa torna al tastierino PIN e la sessione termina.",
+            "3": "La persona successiva digita il proprio PIN; ogni azione viene registrata a suo nome.",
+            "4": "I manager e i ruoli con accesso in due passaggi usano «Usa il mio account» invece del PIN."
+          },
+          "example": "Il cassiere va in pausa e blocca lo schermo; il cameriere accede con il suo PIN per prendere un ordine al tavolo.",
+          "result": "Dopo troppi tentativi errati il tastierino attende alcuni minuti; inoltre una sessione termina da sola dopo 12 ore."
+        },
+        "sync": {
+          "title": "Controllare la sincronizzazione offline",
+          "steps": {
+            "1": "Leggi lo stato: «Online» o «Offline», e quanti elementi sono in attesa.",
+            "2": "Tocca «Sincronizza ora» per inviare subito il lavoro in attesa.",
+            "3": "Per un elemento rifiutato dal server, risolvi la causa e tocca «Riprova», oppure «Scarta»."
+          },
+          "example": "Dopo 10 minuti senza rete attendono 3 ordini e 2 pagamenti con carta; si sincronizzano appena torna la connessione.",
+          "result": "«Tutto sincronizzato» significa che non c'è nulla in attesa."
+        },
+        "printer": {
+          "title": "Configurare la stampante",
+          "steps": {
+            "1": "In «Come questo dispositivo raggiunge la stampante» scegli come il dispositivo raggiunge la stampante; per una stampante di rete inserisci l'indirizzo IP e la «Porta».",
+            "2": "Scegli la «Carta» e le «Copie di ogni stampa».",
+            "3": "Attiva «Stampa lo scontrino dopo il pagamento» se vuoi uno scontrino dopo ogni pagamento completo.",
+            "4": "Tocca «Stampa pagina di prova»."
+          },
+          "example": "Stampante termica su 192.168.1.50, porta 9100, carta 80 mm, 1 copia.",
+          "result": "Le impostazioni sono salvate solo su questo dispositivo."
+        }
+      },
+      "tips": {
+        "1": "I PIN del personale si impostano nell'app di amministrazione; il PIN di un manager serve anche ad approvare in cassa.",
+        "2": "«Rimuovi questo dispositivo» cancella la chiave del dispositivo; ti servirà quella chiave o una nuova registrazione per accedere di nuovo.",
+        "3": "Per ora gli scontrini si stampano con la finestra di stampa del dispositivo: installa o abbina la stampante una volta e sceglila lì."
+      }
+    }
+  }
+}

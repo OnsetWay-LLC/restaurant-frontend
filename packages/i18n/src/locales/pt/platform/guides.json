@@ -1,0 +1,395 @@
+{
+  "labels": {
+    "open": "Guia",
+    "close": "Fechar",
+    "flows": "O que pode fazer aqui",
+    "tips": "Dicas",
+    "result": "Resultado:",
+    "example": "Exemplo:",
+    "story": "História de utilizador"
+  },
+  "pages": {
+    "home": {
+      "title": "Guia do início de A minha conta",
+      "intro": "O seu dia de trabalho num só ecrã: picar entrada e saída, os números de hoje, os próximos turnos, os últimos pedidos e o salário. Sem ficha de funcionário, vê apenas quem é e os atalhos de segurança.",
+      "story": "Como operador de caixa, empregado de mesa, cozinheiro ou estafeta, quero picar o ponto e ver o meu dia, os meus turnos e os meus pedidos num só lugar para não ter de perguntar aos RH nem à minha chefia. Como diretor-geral sem ficha de funcionário, quero chegar depressa à palavra-passe e à saída.",
+      "flows": {
+        "punch": {
+          "title": "Picar entrada, pausa e saída",
+          "steps": {
+            "1": "No cartão «Meu dia», clique em «Picar entrada» ao começar o turno.",
+            "2": "Se a filial verifica a localização, permita a localização no navegador; durante a verificação o botão mostra «A obter a sua localização…».",
+            "3": "No início da pausa clique em «Iniciar pausa» e, ao voltar, em «Terminar pausa».",
+            "4": "No fim do turno clique em «Picar saída». O cartão mostra «Por hoje terminou.»"
+          },
+          "example": "Um empregado de mesa do turno 16:00–00:00: «Picar entrada» às 15:55, «Iniciar pausa» às 19:30, «Terminar pausa» às 20:00, «Picar saída» às 00:05.",
+          "result": "Cada picagem aparece com a hora em «Registos de hoje» e os mosaicos do topo atualizam-se."
+        },
+        "numbers": {
+          "title": "Ler os números de hoje",
+          "steps": {
+            "1": "O primeiro mosaico mostra as férias anuais: dias disponíveis do total do ano.",
+            "2": "«Líquido» mostra o tempo trabalhado hoje face ao tempo previsto do turno.",
+            "3": "«Atraso» e «Horas extra» mostram os minutos de hoje.",
+            "4": "«Os meus próximos turnos» lista os turnos seguintes e «O meu último salário» mostra o último «Salário líquido»."
+          },
+          "example": "Férias anuais 9 de 14, Líquido 6:10 / 8:00, Atraso 0:12, Horas extra 0:00."
+        },
+        "requests": {
+          "title": "Acompanhar os seus pedidos",
+          "steps": {
+            "1": "«Pedidos e correções» lista as últimas trocas de turno, correções de picagem e adiantamentos com o seu estado.",
+            "2": "Uma linha «Nova avaliação de desempenho para ler» significa que a sua chefia lhe enviou uma avaliação: clique para a ler.",
+            "3": "Clique em «Novo pedido» ou «Ver tudo» para abrir «Pedidos» e pedir férias ou acompanhar tudo."
+          },
+          "example": "Uma correção da picagem de saída mostra «A aguardar o gestor»; um adiantamento de 150.000 mostra «Pago»."
+        },
+        "nofile": {
+          "title": "Se não tem ficha de funcionário",
+          "steps": {
+            "1": "Vê «A sua conta não está ligada a uma ficha de funcionário» ou «A sua ficha de funcionário não está ativa», e apenas «Início» e «Segurança».",
+            "2": "Peça aos RH para ligar o seu acesso à sua ficha; as picagens, os turnos e os pedidos passam a aparecer aqui sozinhos.",
+            "3": "Use «Segurança e conta» para alterar a palavra-passe ou sair."
+          },
+          "example": "Um proprietário que só usa o painel de administração vê o cartão de boas-vindas e «Segurança e conta», sem botão de picagem."
+        }
+      },
+      "tips": {
+        "1": "«Ative a localização» significa que o navegador bloqueou a localização: permita-a para este site e tente de novo. «Está fora da área da filial» diz a que distância está e qual a distância permitida.",
+        "2": "Se não vier resposta depois de picar, carregar de novo é seguro: nunca pica duas vezes.",
+        "3": "Esqueceu-se de picar? Não pique mais tarde para compensar; peça uma correção em «Assiduidade».",
+        "4": "A barra do topo tem as secções, «Notificações», «Aplicações» (se usar outras), o idioma e o tema; o seu nome abre o menu com «Sair»."
+      }
+    },
+    "schedule": {
+      "title": "Guia de O meu horário",
+      "intro": "Os seus turnos das próximas duas semanas, dia a dia. Num turno que ainda não começou pode pedir a um colega para o cobrir ou trocar.",
+      "story": "Como cozinheiro, quero ver os meus próximos turnos e pedir a um colega para cobrir ou trocar um deles para tratar de um compromisso pessoal sem muitos telefonemas. Como gerente de filial, quero receber as trocas já aceites pelos dois colegas para só ter de as aprovar.",
+      "flows": {
+        "view": {
+          "title": "Consultar os seus turnos",
+          "steps": {
+            "1": "Abra «Horário»: cada dia mostra o nome do turno com a hora de início e de fim.",
+            "2": "«Hoje» assinala o turno de hoje; um turno noturno que acaba depois da meia-noite termina no dia seguinte.",
+            "3": "Se não houver nada a mostrar, vê «Sem turnos próximos.»"
+          },
+          "example": "Sexta: Manhã 10:00–18:00; sábado: Noite 22:00–06:00 (termina domingo de manhã)."
+        },
+        "cover": {
+          "title": "Pedir a um colega para cobrir o seu turno",
+          "steps": {
+            "1": "Num turno que ainda não começou, clique em «Pedir troca».",
+            "2": "Em «Tipo» escolha «Cobertura»: o colega fica com este turno sem dar nada em troca.",
+            "3": "Escolha o «Colega».",
+            "4": "Escreva o «Motivo» e clique em «Enviar pedido»."
+          },
+          "example": "O cozinheiro Omar pede ao Sami para cobrir sexta 10:00–18:00, motivo «Consulta médica».",
+          "result": "O pedido mostra «À espera do colega» e, depois de ele aceitar, «À espera do responsável». O turno só muda com a aprovação do responsável."
+        },
+        "exchange": {
+          "title": "Trocar turnos com um colega",
+          "steps": {
+            "1": "Clique em «Pedir troca» no seu turno e escolha «Troca» em «Tipo».",
+            "2": "Escolha o «Colega» e depois «O turno dele»: o turno dele que fica para si em troca.",
+            "3": "Escreva o «Motivo» e clique em «Enviar pedido»."
+          },
+          "example": "A Lina dá o turno de segunda à noite ao Rami e fica com o turno dele de quarta de manhã.",
+          "result": "Quando o colega aceita e o responsável aprova, os dois turnos mudam no horário."
+        },
+        "answer": {
+          "title": "Responder ao pedido de um colega",
+          "steps": {
+            "1": "Abra «Pedidos» e o separador «Trocas de turno»; «À espera da sua resposta» lista os pedidos dirigidos a si.",
+            "2": "Clique em «Aceitar», ou em «Rejeitar» e escreva o motivo."
+          },
+          "example": "O Sami aceita o pedido do Omar para cobrir sexta-feira.",
+          "result": "Um pedido aceite passa ao responsável; um rejeitado termina e o colega vê o seu motivo."
+        }
+      },
+      "tips": {
+        "1": "Sem resposta em 48 horas, o pedido de troca expira («Expirado»).",
+        "2": "Um colega marcado «Trabalha à mesma hora» não pode cobrir o seu turno, mas pode trocar com ele.",
+        "3": "Para retirar o seu pedido pendente, clique em «Cancelar pedido» em «Pedidos» › «Trocas de turno» › «Os meus pedidos».",
+        "4": "O horário é feito pela sua chefia. Se faltar um turno ou estiver errado, avise-a."
+      }
+    },
+    "attendance": {
+      "title": "Guia de A minha assiduidade",
+      "intro": "Cada picagem que fez, as correções que pediu e a sua folha mensal tal como os RH a veem. Corrija aqui uma picagem em falta ou errada.",
+      "story": "Como estafeta, quero verificar as minhas picagens e pedir a correção de uma em falta para que os atrasos, as horas extra e o salário sejam calculados corretamente.",
+      "flows": {
+        "punches": {
+          "title": "Verificar as suas picagens",
+          "steps": {
+            "1": "Abra o separador «Picagens»: por omissão vê os últimos 7 dias.",
+            "2": "Mude o intervalo de datas no topo para recuar mais (até 62 dias de cada vez).",
+            "3": "Cada picagem mostra o tipo, a hora e como foi verificada; «Substituída» é uma picagem substituída por uma correção e «Correção» marca a que a correção acrescentou."
+          },
+          "example": "Terça: entrada 09:02 (Rede da filial), saída 17:05 (Localização)."
+        },
+        "missing": {
+          "title": "Acrescentar uma picagem em falta",
+          "steps": {
+            "1": "Clique em «Pedir uma correção».",
+            "2": "Escolha o «Dia» (até 7 dias para trás).",
+            "3": "Em «O que corrigir» mantenha «Uma picagem em falta» e escolha a «Picagem» e a «Hora correta».",
+            "4": "Para um turno noturno que acabou depois da meia-noite, marque «Manhã seguinte».",
+            "5": "Escreva o «Motivo» e clique em «Enviar pedido»."
+          },
+          "example": "Esqueceu-se de picar a saída na terça: «Picagem» saída, «Hora correta» 23:10, motivo «Esqueci-me de picar a saída».",
+          "result": "A sua chefia é avisada. Acompanhe em «Pedidos de correção»; depois de aprovado, é acrescentada a picagem certa."
+        },
+        "fix": {
+          "title": "Substituir uma picagem errada",
+          "steps": {
+            "1": "Em «Picagens», clique em «Corrigir» ao lado da picagem errada.",
+            "2": "O formulário abre com essa picagem escolhida para substituir; indique a «Hora correta» e o «Motivo».",
+            "3": "Clique em «Enviar pedido»."
+          },
+          "example": "A sua entrada mostra 09:42 porque o telemóvel estava sem rede; pede 09:00.",
+          "result": "Após a aprovação, a picagem antiga mostra «Substituída» e conta a nova."
+        },
+        "monthly": {
+          "title": "Ler a sua folha mensal",
+          "steps": {
+            "1": "Abra o separador «A minha folha mensal» e escolha o mês.",
+            "2": "Leia o estado: «Provisória», «Aprovada pela sua chefia» ou «Definitiva 🔒».",
+            "3": "Leia «Dias trabalhados», «Atrasos», «Faltas», «Licenças» e «Horas extras»; o separador «Dias» mostra cada dia.",
+            "4": "Se «Ainda pendente este mês» listar algo, resolva-o, por exemplo com «Pedir uma correção»."
+          },
+          "example": "Outubro: dias trabalhados 24 de 26, atrasos 2 dias · 0:35, faltas 0, licenças 2 dias.",
+          "result": "Quando o mês está «Definitiva 🔒», são estes os números em que se baseia o seu salário."
+        }
+      },
+      "tips": {
+        "1": "As picagens nunca são editadas: a chefia aprova o pedido e é acrescentada a picagem certa.",
+        "2": "Peça correções antes de o mês ficar definitivo; depois, as picagens e licenças já não mudam.",
+        "3": "Um pedido rejeitado mostra o motivo por baixo.",
+        "4": "Os atrasos contam-se por mês: repetidos, podem dar uma advertência ou um desconto segundo a regra da filial."
+      }
+    },
+    "requests": {
+      "title": "Guia de Os meus pedidos",
+      "intro": "O seu saldo de férias, os pedidos de férias e saídas curtas, as trocas de turno, as suas penalidades e incentivos e as avaliações que a chefia lhe envia.",
+      "story": "Como empregado de mesa, quero ver o meu saldo e pedir férias ou baixa por doença no telemóvel para planear as minhas folgas sem ir aos RH. Como gestor de RH, quero receber pedidos completos para os aprovar depressa.",
+      "flows": {
+        "leave": {
+          "title": "Pedir férias",
+          "steps": {
+            "1": "Veja «O meu saldo de férias» do ano: dias disponíveis do total por tipo. «Histórico» mostra cada alteração.",
+            "2": "Clique em «Pedir férias».",
+            "3": "Escolha o «Tipo de ausência» (anual, doença…); o formulário mostra o disponível.",
+            "4": "Defina «De» e «Até» e, se quiser, um «Motivo».",
+            "5": "Clique em «Enviar pedido»."
+          },
+          "example": "Férias anuais de 2026/12/20 a 2026/12/23, motivo «Viagem em família».",
+          "result": "A mensagem diz quantos dias úteis foram contados. O pedido passa por «A aguardar RH», depois «A aguardar o gestor» e depois «Aprovado»."
+        },
+        "short": {
+          "title": "Pedir uma saída curta",
+          "steps": {
+            "1": "Clique em «Pedir saída curta».",
+            "2": "Escolha o «Dia» (hoje ou depois) e as horas «Das» e «Às».",
+            "3": "Acrescente um «Motivo» se quiser e clique em «Enviar pedido»."
+          },
+          "example": "Quinta das 10:00 às 12:00 para ir ao banco.",
+          "result": "Segue as mesmas aprovações das férias. No fim do mês, as horas de saída passam a dias descontados do saldo anual."
+        },
+        "cancel": {
+          "title": "Cancelar um pedido",
+          "steps": {
+            "1": "Encontre o pedido no separador «Férias» ou «Saídas curtas» enquanto aguarda decisão.",
+            "2": "Clique em «Cancelar pedido» e confirme; «Manter» fecha sem cancelar."
+          },
+          "example": "Cancela as férias de dezembro porque a viagem foi adiada."
+        },
+        "discipline": {
+          "title": "Ler as suas penalidades e incentivos",
+          "steps": {
+            "1": "Abra o separador «Penalidades e incentivos».",
+            "2": "Use «Mostrar» para ver tudo, só incentivos ou só penalidades.",
+            "3": "Cada cartão mostra o tipo, o valor ou os dias e o mês de processamento em que conta; «Ver mais» carrega os anteriores."
+          },
+          "example": "Um desconto de 1 dia «Por atrasos» no processamento de novembro e um incentivo de 20.000 em outubro."
+        },
+        "reviews": {
+          "title": "Ler uma avaliação de desempenho",
+          "steps": {
+            "1": "Abra o separador «Minhas avaliações» e clique em «Abra para ler» na nova avaliação.",
+            "2": "Leia as notas e comentários; escreva em «Sua resposta (opcional)» se quiser.",
+            "3": "Clique em «Já li»."
+          },
+          "example": "A avaliação trimestral dá-lhe 4 em 5 no serviço; responde «Obrigado, vou trabalhar a rapidez».",
+          "result": "A chefia vê que leu. As avaliações nunca afetam o salário."
+        }
+      },
+      "tips": {
+        "1": "Os dias acima do saldo só são descontados do salário se o tipo de ausência o permitir; a ausência não remunerada é descontada por inteiro.",
+        "2": "As folgas semanais não contam como dias de ausência, salvo se o tipo o indicar.",
+        "3": "Umas férias que passam para o ano seguinte têm de ser divididas: um pedido por ano.",
+        "4": "Para baixa por doença, entregue o atestado médico aos RH como a empresa pedir e escreva os dados em «Motivo»."
+      }
+    },
+    "advances": {
+      "title": "Guia de Meus adiantamentos",
+      "intro": "Peça um adiantamento do salário e acompanhe-o até estar devolvido: o estado, a forma de devolução e cada prestação.",
+      "story": "Como operadora de caixa, quero pedir um adiantamento do salário e ver quanto ainda devo para planear o meu mês. O gerente de filial, os RH e o contabilista tratam dele à vez.",
+      "flows": {
+        "ask": {
+          "title": "Pedir um adiantamento",
+          "steps": {
+            "1": "Clique em «Pedir adiantamento».",
+            "2": "Indique o «Valor» e o «Motivo»; acrescente «Necessário até» se houver data.",
+            "3": "Se aparecer «Este valor está fora da política de adiantamentos», baixe o valor ou preencha «Por que é permitido mesmo assim» se o campo aparecer.",
+            "4": "Clique em «Enviar pedido»."
+          },
+          "example": "150.000 para reparar o carro, necessário até 2026/11/25.",
+          "result": "O pedido recebe um número e mostra «Aguardando o gerente»."
+        },
+        "follow": {
+          "title": "Acompanhar o seu adiantamento",
+          "steps": {
+            "1": "O cartão mostra o percurso: «Pedido», «Gerente da filial», «RH (plano de devolução)», «Pago», «Totalmente devolvido».",
+            "2": "Os RH definem a devolução: prestações mensais, um só pagamento, uma parte do salário ou em dinheiro.",
+            "3": "Depois do pagamento, a barra mostra quanto já devolveu."
+          },
+          "example": "«Pronto para pagar» depois de os RH definirem 3 prestações mensais a partir de dezembro; depois «Pago» quando o contabilista o paga."
+        },
+        "installments": {
+          "title": "Ver quanto ainda deve",
+          "steps": {
+            "1": "Leia o resumo: «Adiantamentos em aberto», «Ainda devido» e «Próxima parcela».",
+            "2": "Num adiantamento, clique na ligação das parcelas (por exemplo «3 parcelas») para abrir a tabela.",
+            "3": "Leia «Mês», «Devido», «Pago» e «Restante» de cada parcela."
+          },
+          "example": "150.000 em 3 parcelas: dezembro 50.000 pago, janeiro e fevereiro 50.000 cada ainda devidos."
+        },
+        "cancel": {
+          "title": "Retirar um pedido",
+          "steps": {
+            "1": "Enquanto aguarda decisão, clique em «Cancelar pedido» no cartão.",
+            "2": "Confirme; «Manter» fecha sem cancelar."
+          },
+          "example": "Cancela o pedido porque já não precisa do dinheiro.",
+          "result": "Não será analisado mais, e pode voltar a pedir."
+        }
+      },
+      "tips": {
+        "1": "Só pode ter um pedido em aberto; volte a pedir quando for pago, recusado ou cancelado.",
+        "2": "As prestações são descontadas do salário e aparecem no recibo como «Prestação de adiantamento».",
+        "3": "Um pedido recusado mostra o motivo no cartão.",
+        "4": "O que ainda deve também aparece em «Extrato»."
+      }
+    },
+    "payslips": {
+      "title": "Guia de Os meus recibos",
+      "intro": "Um cartão por cada mês com o processamento aprovado. Abra-o para ver tudo o que ganhou e cada desconto, incluindo a segurança social.",
+      "story": "Como cozinheiro, quero ver o recibo de cada mês com cada abono e desconto para perceber o meu salário líquido, incluindo a segurança social e as prestações de adiantamento, sem perguntar ao técnico de salários.",
+      "flows": {
+        "open": {
+          "title": "Abrir um recibo",
+          "steps": {
+            "1": "Escolha o «Ano».",
+            "2": "O cartão de cada mês mostra o líquido e o bruto.",
+            "3": "Clique num cartão para abrir o recibo completo."
+          },
+          "example": "Novembro 2026: líquido 412.500, bruto 465.000."
+        },
+        "read": {
+          "title": "Ler um recibo",
+          "steps": {
+            "1": "«Abonos» lista o salário base, subsídios, horas extra, prémios e gorjetas.",
+            "2": "«Descontos» lista «Segurança social (colaborador)», «Desconto de assiduidade», penalidades e «Prestação de adiantamento».",
+            "3": "«Salário líquido» é o total dos abonos menos o total dos descontos.",
+            "4": "«Pago pela entidade patronal» mostra a parte da empresa na segurança social; não sai do seu salário."
+          },
+          "example": "Salário base 420.000 + horas extra 45.000 = 465.000; segurança social (colaborador) 34.875, prestação de adiantamento 17.625; líquido 412.500."
+        }
+      },
+      "tips": {
+        "1": "Um recibo aparece quando o processamento do mês é aprovado, por isso o mês atual aparece mais tarde.",
+        "2": "Para perceber dias, atrasos e faltas, veja «Assiduidade» › «A minha folha mensal».",
+        "3": "O recibo mostra o que ganhou; se já foi pago vê-se em «Extrato»."
+      }
+    },
+    "statement": {
+      "title": "Guia de O meu extrato de conta",
+      "intro": "O que a empresa ainda lhe deve de salário e o que ainda deve de adiantamentos, com cada recibo, adiantamento e pagamento por trás.",
+      "story": "Como estafeta, quero ver o salário que me é devido e o adiantamento que ainda devo para saber exatamente o que vou receber sem perguntar ao contabilista.",
+      "flows": {
+        "read": {
+          "title": "Ler os seus saldos",
+          "steps": {
+            "1": "No topo, leia «Salário que lhe é devido» e «Adiantamento que ainda deve».",
+            "2": "Os totais mostram «Salário líquido», «Salário pago», «Adiantamentos pagos» e «Adiantamentos recuperados» no período.",
+            "3": "«Movimentos» lista cada recibo de vencimento, adiantamento e documento de pagamento com os valores de salário e adiantamento e o saldo acumulado."
+          },
+          "example": "Salário que lhe é devido 412.500 (novembro ainda por pagar); adiantamento que ainda deve 100.000."
+        },
+        "period": {
+          "title": "Escolher o período",
+          "steps": {
+            "1": "Defina «De» (vazio = desde o início) e «Até» (vazio = hoje).",
+            "2": "A linha «No início do período» mostra os saldos de partida."
+          },
+          "example": "De 2026/07/01 até 2026/11/30 para ver os últimos cinco meses."
+        },
+        "slip": {
+          "title": "Ver um recibo dentro do extrato",
+          "steps": {
+            "1": "Numa linha de recibo, clique em «Ver o recibo».",
+            "2": "Leia o líquido, o bruto e cada desconto; «Ocultar o recibo» fecha-o."
+          },
+          "example": "O recibo de outubro mostra líquido 398.000 e segurança social (colaborador) 33.750."
+        }
+      },
+      "tips": {
+        "1": "Aqui só aparecem recibos aprovados e adiantamentos pagos.",
+        "2": "O salário devido sobe com cada recibo aprovado e desce quando um documento de pagamento o paga.",
+        "3": "Se «De» for depois de «Até», o extrato não carrega: corrija as datas."
+      }
+    },
+    "security": {
+      "title": "Guia de Segurança",
+      "intro": "Proteja o seu acesso: altere a palavra-passe, saia deste dispositivo ou de todos de uma vez. Disponível para todos, funcionários ou não.",
+      "story": "Como qualquer utilizador (operador de caixa, empregado de mesa, gerente de filial, proprietário), quero alterar a palavra-passe e sair dos dispositivos que não uso para que ninguém trabalhe em meu nome.",
+      "flows": {
+        "password": {
+          "title": "Alterar a palavra-passe",
+          "steps": {
+            "1": "Abra «Segurança», ou clique em «Alterar palavra-passe» em «Segurança e conta» no «Início».",
+            "2": "Escreva a «Palavra-passe atual».",
+            "3": "Escreva a «Nova palavra-passe»: pelo menos 8 caracteres com maiúscula, minúscula, número e símbolo, diferente da atual.",
+            "4": "Repita-a em «Confirmar nova palavra-passe».",
+            "5": "Clique em «Alterar palavra-passe»."
+          },
+          "example": "Substitui a primeira palavra-passe dada pelos RH por uma sua, como uma frase longa com um número e um símbolo.",
+          "result": "Aparece «A sua palavra-passe foi alterada» e continua com sessão iniciada neste dispositivo."
+        },
+        "signout": {
+          "title": "Sair neste dispositivo",
+          "steps": {
+            "1": "Clique no seu nome no topo e escolha «Sair», ou clique em «Sair» em «Segurança e conta» no «Início».",
+            "2": "Volta à página de acesso; os outros dispositivos continuam com sessão iniciada."
+          },
+          "example": "No fim do turno sai do tablet partilhado do balcão."
+        },
+        "everywhere": {
+          "title": "Sair de todos os dispositivos",
+          "steps": {
+            "1": "Em «Segurança», clique em «Sair de todos os dispositivos».",
+            "2": "Leia a mensagem e clique em «Sair de todos» (ou «Cancelar»)."
+          },
+          "example": "Perdeu o telemóvel ou iniciou sessão no computador de um colega.",
+          "result": "A sessão termina em cada computador, telemóvel e navegador, incluindo este, e volta a entrar."
+        }
+      },
+      "tips": {
+        "1": "Use uma palavra-passe que não usa em mais lado nenhum e não a dê a ninguém, nem à sua chefia.",
+        "2": "Num dispositivo partilhado, saia sempre no fim do turno.",
+        "3": "Se algo parecer estranho, altere primeiro a palavra-passe e depois saia de todos os dispositivos.",
+        "4": "Esqueceu-se da palavra-passe? Na página de acesso clique em «Esqueceu-se da palavra-passe?» para receber por e-mail as instruções de reposição."
+      }
+    }
+  }
+}

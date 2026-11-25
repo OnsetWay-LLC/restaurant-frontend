@@ -94,6 +94,7 @@ import {
 } from "./recipes-common";
 
 import {
+  closedOrderOf,
   isPositive,
   plainQty,
   toNum,
@@ -580,6 +581,14 @@ function ProductionSheet({
               toast.success(t("production.reversed"));
               setReversing(false);
             } catch (error) {
+              const orderNo = closedOrderOf(error);
+
+              if (orderNo !== null) {
+                toast.error(t("production.reopenOrderFirst"), { description: orderNo ? t("production.reopenOrderFirstHint", { order: orderNo }) : t("production.reopenOrderFirstHintNoNumber") });
+
+                return;
+              }
+
               showError(error);
             }
           }}

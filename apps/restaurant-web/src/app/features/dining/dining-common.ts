@@ -112,6 +112,30 @@ export interface SheetRow {
 
 export type OrderMode = "assisted" | "direct";
 
+/*
+ * menu_and_call: waiter calls + the menu to
+ * look at, no ordering. order: the same plus
+ * ordering from the menu.
+ */
+export type TableQrMode = "menu_and_call" | "order";
+
+/*
+ * When a guest may order: right away (an empty
+ * table too), or once the waiter opens the
+ * table.
+ */
+export type OrderStart = "after_waiter_opens" | "anytime";
+
+export const TABLE_QR_MODES = ["menu_and_call", "order"] as const satisfies readonly TableQrMode[];
+
+export const ORDER_STARTS = ["anytime", "after_waiter_opens"] as const satisfies readonly OrderStart[];
+
+export const TABLE_QR_FIELDS = ["table_qr_mode", "order_start"] as const;
+
+export const tableQrModeOf = (data: Pick<QrSettings, "table_qr_mode">): TableQrMode => (data.table_qr_mode === "menu_and_call" ? "menu_and_call" : "order");
+
+export const orderStartOf = (data: Pick<QrSettings, "order_start">): OrderStart => (data.order_start === "anytime" ? "anytime" : "after_waiter_opens");
+
 export interface QrSettings {
   branch_id: string;
   qr_enabled: boolean;
@@ -121,6 +145,15 @@ export interface QrSettings {
   allow_phone_entry: boolean;
   direct_user_id: string | null;
   qr_same_price?: boolean;
+
+  /*
+   * What the table QR allows (proposed:
+   * docs/backend-requests/table-qr-mode-2026-11-19.md).
+   * Missing = today's behaviour: ordering, after
+   * the waiter opens the table.
+   */
+  table_qr_mode?: TableQrMode;
+  order_start?: OrderStart | null;
   connectivity_checked?: boolean;
   connectivity_note?: string | null;
 
@@ -142,6 +175,66 @@ export interface QrSettings {
    */
   kiosk_welcome_text?: Record<string, string> | null;
   kiosk_start_label?: Record<string, string> | null;
+}
+
+/*
+ * The settings are saved with PUT, which can
+ * reset what a body leaves out: each card sends
+ * the other card's current values too, so saving
+ * the kiosk never turns table ordering off (and
+ * the other way round).
+ */
+export function qrTableBody(data: QrSettings): Partial<QrSettings> {
+  return {
+    qr_enabled: data.qr_enabled,
+    hall_screen_only: data.hall_screen_only,
+    allow_phone_entry: data.allow_phone_entry,
+    order_mode: data.order_mode,
+    escalation_minutes: data.escalation_minutes,
+    ...(data.order_mode === "direct" ? { direct_user_id: data.direct_user_id } : {}),
+    table_qr_mode: tableQrModeOf(data),
+    order_start: orderStartOf(data),
+  };
+}
+
+/*
+ * Save, and when the server refuses a group of
+ * fields it doesn't know yet (e.g. the table QR
+ * mode before the backend has it), save again
+ * without that group. Returns the fields left
+ * out; anything else is thrown.
+ */
+export async function saveDroppingUnknown(save: (body: Partial<QrSettings>) => Promise<unknown>, body: Partial<QrSettings>, groups: readonly (readonly string[])[]): Promise<string[]> {
+  let current: Record<string, unknown> = { ...body };
+  const dropped: string[] = [];
+
+  for (;;) {
+    try {
+      await save(current as Partial<QrSettings>);
+
+      return dropped;
+    } catch (error) {
+      const group = groups.find((fields) => fields.some((field) => field in current) && rejectsUnknownFields(error, fields));
+
+      if (!group) throw error;
+
+      dropped.push(...group.filter((field) => field in current));
+      current = Object.fromEntries(Object.entries(current).filter(([key]) => !group.includes(key)));
+    }
+  }
+}
+
+export const withoutFields = <T extends object>(body: T, fields: readonly string[]): Partial<T> => Object.fromEntries(Object.entries(body).filter(([key]) => !fields.includes(key))) as Partial<T>;
+
+export function qrKioskBody(data: QrSettings): Partial<QrSettings> {
+  return {
+    ...(data.kiosk_payments ? { kiosk_payments: data.kiosk_payments } : {}),
+    ...(data.kiosk_idle_seconds !== undefined ? { kiosk_idle_seconds: data.kiosk_idle_seconds } : {}),
+    ...(data.kiosk_user_id !== undefined ? { kiosk_user_id: data.kiosk_user_id } : {}),
+    ...(data.kiosk_pos_terminal_id !== undefined ? { kiosk_pos_terminal_id: data.kiosk_pos_terminal_id } : {}),
+    ...(data.kiosk_card_provider !== undefined ? { kiosk_card_provider: data.kiosk_card_provider } : {}),
+    ...(data.kiosk_card_provider === "connector" && data.kiosk_card_connector_code ? { kiosk_card_connector_code: data.kiosk_card_connector_code } : {}),
+  };
 }
 
 export const KIOSK_TEXT_FIELDS = ["kiosk_welcome_text", "kiosk_start_label"] as const;
@@ -229,7 +322,20 @@ export function visitsOf(data: unknown): MenuVisits {
  * Where guests land. The customer app lives at
  * /apps/customer/ beside this one.
  */
-export function guestUrl(path: string, origin = globalThis.location?.origin ?? ""): string {
+/*
+ * The address guests' phones open. A phone
+ * can't open "localhost", so the dev setup sets
+ * the machine's LAN address (.env.local
+ * ONSETWAY_DEV_PUBLIC_ORIGIN); otherwise the
+ * page's own address.
+ */
+export function publicOrigin(configured: string | undefined = import.meta.env.VITE_PUBLIC_ORIGIN as string | undefined): string {
+  const value = (configured ?? "").trim().replace(/\/+$/, "");
+
+  return value || (globalThis.location?.origin ?? "");
+}
+
+export function guestUrl(path: string, origin = publicOrigin()): string {
   return `${origin}/apps/customer${path.startsWith("/") ? path : `/${path}`}`;
 }
 

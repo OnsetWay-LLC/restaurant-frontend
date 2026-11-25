@@ -1,5 +1,4 @@
 import {
-  useMemo,
   useRef,
   useState,
 } from "react";
@@ -43,12 +42,17 @@ import {
 import {
   Badge,
   Button,
+  Checkbox,
   Combobox,
   FormField,
   IconButton,
   InfoBanner,
   Input,
   Select,
+  Sheet,
+  SheetBody,
+  SheetContent,
+  Skeleton,
   Table,
   TableBody,
   TableCell,
@@ -80,12 +84,35 @@ import {
 } from "../../../templates/ListPageTemplate";
 
 import {
+  useBooks,
   usePostableAccounts,
 } from "../../accounting/accounting.queries";
 
 import {
-  MAPPING_GROUPS,
-} from "../../accounting/accounting.types";
+  ACC,
+} from "../../accounting/accounting-permissions";
+
+import {
+  dedupeAccountsByCode,
+} from "../../accounting/accounting-logic";
+
+import {
+  keepAccountFor,
+} from "../../accounting/vouchers/method-accounts";
+
+import {
+  PayingAccountNotice,
+} from "../../accounting/vouchers/PayingAccountNotice";
+
+import {
+  usePayingAccountHint,
+  usePayingAccounts,
+  type PayingAccounts,
+} from "../../accounting/vouchers/use-paying-accounts";
+
+import {
+  useVoucher,
+} from "../../accounting/vouchers/vouchers.api";
 
 import {
   AccountPicker,
@@ -121,6 +148,7 @@ import {
 
 import {
   apiGet,
+  toNumber,
 } from "../pur-api";
 
 import {
@@ -149,7 +177,9 @@ import {
 import {
   INVOICE_STATUSES,
   invoiceActions,
+  freeQtyOf,
   invoiceBody,
+  lineTotalQty,
   priceVariance,
   invoiceProblem,
   invoiceValues,
@@ -159,6 +189,7 @@ import {
   PAYMENT_METHODS,
   PAYMENT_TONE,
   paymentBody,
+  receiptPickRows,
   useAllocate,
   useInvoice,
   useInvoiceAction,
@@ -168,10 +199,14 @@ import {
   useSaveInvoice,
   useVoidPayment,
   type InvoiceLineValues,
+  type InvoiceListItem,
+  type InvoicePayment,
   type InvoiceValues,
   type MatchStatus,
+  type PaidFromAccount,
   type PaymentStatus,
   type PurchaseInvoice,
+  type ReceiptPickRow,
   type SupplierPayment,
 } from "./invoices";
 
@@ -185,18 +220,6 @@ import {
 } from "./RequestsPages";
 
 const PAGE_SIZE = 25;
-
-const CASH_KEYS: readonly string[] = MAPPING_GROUPS.cash;
-
-function useCashAccounts(bookId: string | null | undefined, enabled = true) {
-  const accounts =
-    usePostableAccounts(enabled, bookId);
-
-  return useMemo(
-    () => (accounts.data ?? []).filter((account) => account.type === "asset" && (account.cashFlowClass === "cash" || CASH_KEYS.includes(account.systemKey ?? ""))),
-    [accounts.data],
-  );
-}
 
 function MatchBadge({
   status,
@@ -246,6 +269,15 @@ export function InvoicesPage() {
 
   const canCreate =
     useCan(PUR.invoiceCreate);
+
+  const canPay =
+    useCan(PUR.paymentCreate);
+
+  const [
+    paying,
+    setPaying,
+  ] =
+    useState<InvoiceListItem | null>(null);
 
   const list =
     useListUrlState(["status"]);
@@ -318,6 +350,7 @@ export function InvoicesPage() {
                 <TableHead className="text-end">{t("invoices.balance")}</TableHead>
                 <TableHead>{t("invoices.matching")}</TableHead>
                 <TableHead>{t("docs.fields.status")}</TableHead>
+                {canPay && <TableHead><span className="sr-only">{t("common.actions")}</span></TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -348,6 +381,24 @@ export function InvoicesPage() {
                   </TableCell>
                   <TableCell><MatchBadge status={row.match_status} /></TableCell>
                   <TableCell><DocStatusBadge status={row.status} /></TableCell>
+                  {canPay && (
+                    <TableCell className="text-end">
+                      {row.status === "posted" && Number(row.balance) > 0 && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          aria-label={t("payments.payInvoice", { number: row.invoice_number })}
+                          onClick={() => setPaying(row)}
+                        >
+                          <Banknote
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                          {t("payments.pay")}
+                        </Button>
+                      )}
+                    </TableCell>
+                  )}
                 </TableRow>
               ))}
             </TableBody>
@@ -356,6 +407,12 @@ export function InvoicesPage() {
       </ListPageTemplate>
 
       {creating && <InvoiceSheet onOpenChange={() => setCreating(false)} />}
+      {paying && (
+        <PayInvoiceSheet
+          invoice={paying}
+          onOpenChange={() => setPaying(null)}
+        />
+      )}
     </>
   );
 }
@@ -429,11 +486,42 @@ function InvoiceSheet({
   ] =
     useState("");
 
+  /*
+   * The chosen receipt's lines, shown before
+   * they're added (open ones ticked).
+   */
+  const [
+    preview,
+    setPreview,
+  ] =
+    useState<{ receipt: GoodsReceipt; rows: ReceiptPickRow[]; chosen: string[] } | null>(null);
+
   const receipts =
     useReceipts({ status: "posted", supplier_id: values.supplier_id || undefined, page: 1, limit: 100 }, Boolean(values.supplier_id));
 
+  /*
+   * A service line's account comes from the
+   * invoice's book: the receipts' branch, else
+   * the mother's (PUR v1.1 §8: branch_id
+   * defaults to the receipts' branch, else the
+   * mother). Asking with no book listed every
+   * book's copy of the chart — each account
+   * twice (testing note 2026-11-23).
+   */
+  const books =
+    useBooks();
+
+  const motherBookId =
+    books.data?.find((book) => book.isMother && book.initialized)?.branchId ?? null;
+
+  const accountsBook =
+    branchId ?? motherBookId;
+
+  const accountsQuery =
+    usePostableAccounts(Boolean(accountsBook) || books.isError, accountsBook);
+
   const accounts =
-    usePostableAccounts(true, branchId);
+    { data: accountsQuery.data ? dedupeAccountsByCode(accountsQuery.data) : undefined };
 
   const problem =
     invoiceProblem(values);
@@ -449,27 +537,44 @@ function InvoiceSheet({
    */
   const addReceipt =
     async (id: string) => {
-      setPickedReceipt("");
+      setPickedReceipt(id);
 
-      if (!id) return;
+      if (!id) {
+        setPreview(null);
+
+        return;
+      }
 
       try {
         const receipt = await apiGet<GoodsReceipt>(`/purchasing/goods-receipts/${id}`);
+        const rows = receiptPickRows(receipt.lines, new Set(values.lines.map((line) => line.receipt_line_id)));
 
-        setBranchId(receipt.branch_id);
-
-        setValues((current) => {
-          const have = new Set(current.lines.map((line) => line.receipt_line_id));
-          const lines = receipt.lines
-            .map((line) => ({ line, open: openQty(line.qty_received, line.qty_invoiced) }))
-            .filter(({ line, open }) => open > 0 && !have.has(line.id))
-            .map(({ line, open }) => ({ key: line.id, receipt_line_id: line.id, label: `${line.item_name ?? ""} · ${receipt.grn_number}`, max: open, expense_account_id: "", description: "", qty: String(open), unit_price: "", tax_group_code: line.tax_group_code ?? "", receipt_cost: line.unit_cost }));
-
-          return { ...current, lines: [...current.lines, ...lines] };
-        });
+        setPreview({ receipt, rows, chosen: rows.filter((row) => row.selectable).map((row) => row.id) });
       } catch (error) {
         showError(error);
       }
+    };
+
+  const addChosenLines =
+    () => {
+      if (!preview) return;
+
+      const { receipt, chosen } = preview;
+
+      setBranchId(receipt.branch_id);
+
+      setValues((current) => {
+        const have = new Set(current.lines.map((line) => line.receipt_line_id));
+        const lines = receipt.lines
+          .map((line) => ({ line, open: openQty(line.qty_received, line.qty_invoiced) }))
+          .filter(({ line, open }) => chosen.includes(line.id) && open > 0 && !have.has(line.id))
+          .map(({ line, open }) => ({ key: line.id, receipt_line_id: line.id, label: `${line.item_name ?? ""} · ${receipt.grn_number}`, max: open, expense_account_id: "", description: "", qty: String(open), unit_price: "", tax_group_code: line.tax_group_code ?? "", receipt_cost: line.unit_cost }));
+
+        return { ...current, lines: [...current.lines, ...lines] };
+      });
+
+      setPreview(null);
+      setPickedReceipt("");
     };
 
   const taxOptions =
@@ -629,6 +734,72 @@ function InvoiceSheet({
             {t("invoices.addService")}
           </Button>
         </div>
+        {preview && (
+          <div className="space-y-3 rounded-card border border-border-strong bg-surface-subtle p-3">
+            <p className="type-body-sm font-semibold text-fg">
+              {t("invoices.receiptLines.title", { number: preview.receipt.grn_number })}
+            </p>
+            <ul className="divide-y divide-border">
+              {preview.rows.map((row) => (
+                <li
+                  key={row.id}
+                  className="flex items-center gap-3 py-2"
+                >
+                  <Checkbox
+                    id={`receipt-line-${row.id}`}
+                    checked={preview.chosen.includes(row.id)}
+                    disabled={!row.selectable}
+                    onCheckedChange={(checked) =>
+                      setPreview((current) =>
+                        current ? { ...current, chosen: checked === true ? [...current.chosen, row.id] : current.chosen.filter((id) => id !== row.id) } : current,
+                      )
+                    }
+                  />
+                  <label
+                    htmlFor={`receipt-line-${row.id}`}
+                    className={`min-w-0 flex-1 ${row.selectable ? "cursor-pointer" : "text-fg-muted"}`}
+                  >
+                    <span className="block type-body-sm font-medium"><bdi>{row.name}</bdi></span>
+                    <span className="block type-caption text-fg-secondary">
+                      {t("invoices.receiptLines.qtys", { received: fmtQty(row.received), invoiced: fmtQty(row.invoiced), open: fmtQty(row.open) })}
+                      {row.unit ? ` ${row.unit}` : ""}
+                    </span>
+                  </label>
+                  {!row.selectable && <Badge variant="neutral">{row.onInvoice ? t("invoices.receiptLines.onInvoice") : t("invoices.receiptLines.fullyInvoiced")}</Badge>}
+                </li>
+              ))}
+            </ul>
+            {preview.rows.every((row) => !row.selectable) && (
+              <InfoBanner
+                tone="info"
+                title={t("invoices.receiptLines.nothingOpen")}
+              />
+            )}
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  setPreview(null);
+                  setPickedReceipt("");
+                }}
+              >
+                {t("invoices.receiptLines.close")}
+              </Button>
+              <Button
+                type="button"
+                disabled={preview.chosen.length === 0}
+                onClick={addChosenLines}
+              >
+                <Plus
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                {t("invoices.receiptLines.add", { count: preview.chosen.length })}
+              </Button>
+            </div>
+          </div>
+        )}
         {values.lines.map((line, index) => (
           <div
             key={line.key}
@@ -676,10 +847,10 @@ function InvoiceSheet({
                 onClick={() => set({ lines: values.lines.filter((row) => row.key !== line.key) })}
               />
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className={line.receipt_line_id ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-4" : "grid gap-3 sm:grid-cols-3"}>
               <FormField
                 id={`il-qty-${index}`}
-                label={t("docs.fields.qty")}
+                label={line.receipt_line_id ? t("invoices.paidQty") : t("docs.fields.qty")}
                 required
               >
                 <Input
@@ -690,6 +861,22 @@ function InvoiceSheet({
                   onChange={(event) => setLine(line.key, { qty: event.target.value })}
                 />
               </FormField>
+              {line.receipt_line_id && (
+                <FormField
+                  id={`il-free-${index}`}
+                  label={t("invoices.freeQty")}
+                  description={freeQtyOf(line) > 0 ? t("invoices.totalQty", { total: lineTotalQty(line), paid: toNumber(line.qty || "0"), free: freeQtyOf(line) }) : t("invoices.freeQtyHint")}
+                >
+                  <Input
+                    id={`il-free-${index}`}
+                    inputMode="decimal"
+                    dir="ltr"
+                    placeholder="0"
+                    value={line.free_qty ?? ""}
+                    onChange={(event) => setLine(line.key, { free_qty: event.target.value })}
+                  />
+                </FormField>
+              )}
               <FormField
                 id={`il-price-${index}`}
                 label={t("docs.fields.unitPrice")}
@@ -743,7 +930,7 @@ function PayInvoiceSheet({
   invoice,
   onOpenChange,
 }: {
-  invoice: PurchaseInvoice;
+  invoice: InvoiceListItem;
   onOpenChange: () => void;
 }) {
   const {
@@ -759,9 +946,6 @@ function PayInvoiceSheet({
   const showError =
     usePurErrorToast();
 
-  const cash =
-    useCashAccounts(invoice.branch_id);
-
   const foreign =
     isForeign(invoice);
 
@@ -775,6 +959,9 @@ function PayInvoiceSheet({
     setValues,
   ] =
     useState({ cash_account_id: "", voucher_date: todayDay(), amount: String(Number(invoice.balance)), payment_method: "", reference: "", settlement_rate: "" });
+
+  const paying =
+    usePayingAccounts({ bookId: invoice.branch_id, method: values.payment_method, direction: "payment" });
 
   const amount =
     moneyString(values.amount);
@@ -819,8 +1006,18 @@ function PayInvoiceSheet({
       }}
       size="sm"
     >
+      <dl className="grid gap-3 sm:grid-cols-2">
+        <Fact
+          label={t("docs.fields.supplier")}
+          value={invoice.supplier_name ?? "—"}
+        />
+        <Fact
+          label={t("payments.invoice")}
+          value={invoice.supplier_invoice_no ? `${invoice.invoice_number} · ${invoice.supplier_invoice_no}` : invoice.invoice_number}
+        />
+      </dl>
       <PaymentFields
-        bookCash={cash}
+        paying={paying}
         values={values}
         onChange={(patch) => setValues((current) => ({ ...current, ...patch }))}
       />
@@ -897,11 +1094,11 @@ function SettlementRateField({
 }
 
 function PaymentFields({
-  bookCash,
+  paying,
   values,
   onChange,
 }: {
-  bookCash: ReturnType<typeof useCashAccounts>;
+  paying: PayingAccounts;
   values: { cash_account_id: string; voucher_date: string; payment_method: string; reference: string };
   onChange: (patch: Partial<{ cash_account_id: string; voucher_date: string; payment_method: string; reference: string }>) => void;
 }) {
@@ -912,30 +1109,31 @@ function PaymentFields({
       "restaurant/purchasing",
     );
 
+  /*
+   * 2026-11-23 §1: the method narrows "pay
+   * from" (cash → 1101 boxes, the others →
+   * 1102 banks), so the server never answers
+   * PAYMENT_METHOD_ACCOUNT_MISMATCH.
+   */
+  const hint =
+    usePayingAccountHint(values.payment_method, "payment");
+
   return (
     <>
-      {bookCash.length === 0 && (
-        <InfoBanner
-          tone="warning"
-          icon={<Wallet />}
-          title={t("payments.noCash")}
-          description={t("payments.noCashHint")}
-        />
-      )}
-      <FormField
-        id="pay-cash"
-        label={t("payments.cashAccount")}
-        description={t("payments.cashHint")}
-        required
-      >
-        <AccountPicker
-          id="pay-cash"
-          accounts={bookCash}
-          value={values.cash_account_id}
-          onChange={(cash_account_id) => onChange({ cash_account_id })}
-        />
-      </FormField>
       <div className="grid gap-4 sm:grid-cols-2">
+        <FormField
+          id="pay-method"
+          label={t("payments.method")}
+        >
+          <Select
+            aria-label={t("payments.method")}
+            dir={i18n.dir()}
+            value={values.payment_method}
+            placeholder={t("payments.pickMethod")}
+            onValueChange={(payment_method) => onChange({ payment_method, cash_account_id: keepAccountFor(paying.all, values.cash_account_id, payment_method, "payment") })}
+            options={PAYMENT_METHODS.map((method) => ({ value: method, label: t(`payments.methods.${method}`) }))}
+          />
+        </FormField>
         <FormField
           id="pay-date"
           label={t("payments.date")}
@@ -948,23 +1146,31 @@ function PaymentFields({
             onChange={(event) => onChange({ voucher_date: event.target.value })}
           />
         </FormField>
-        <FormField
-          id="pay-method"
-          label={t("payments.method")}
-        >
-          <Select
-            aria-label={t("payments.method")}
-            dir={i18n.dir()}
-            value={values.payment_method}
-            placeholder={t("payments.pickMethod")}
-            onValueChange={(payment_method) => onChange({ payment_method })}
-            options={PAYMENT_METHODS.map((method) => ({ value: method, label: t(`payments.methods.${method}`) }))}
-          />
-        </FormField>
       </div>
+      <FormField
+        id="pay-cash"
+        label={t("payments.cashAccount")}
+        description={hint}
+        required
+      >
+        <AccountPicker
+          id="pay-cash"
+          accounts={paying.accounts}
+          value={values.cash_account_id}
+          disabled={paying.isPending}
+          onChange={(cash_account_id) => onChange({ cash_account_id })}
+        />
+      </FormField>
+      <PayingAccountNotice
+        problem={paying.problem}
+        method={values.payment_method}
+        direction="payment"
+        onRetry={paying.retry}
+      />
       <FormField
         id="pay-reference"
         label={t("payments.reference")}
+        description={t("payments.referenceHint")}
       >
         <Input
           id="pay-reference"
@@ -1119,6 +1325,10 @@ export function InvoiceDetailPage() {
   const invoice =
     query.data;
 
+  // 2026-11: the free qty column only when a line has some.
+  const hasFree =
+    (invoice?.lines ?? []).some((line) => Number(line.free_qty ?? 0) > 0);
+
   const can = {
     create: useCan(PUR.invoiceCreate),
     post: useCan(PUR.invoicePost),
@@ -1137,6 +1347,12 @@ export function InvoiceDetailPage() {
     useState<"edit" | "override" | "cancel" | "reverse" | "pay" | "allocate" | "approve" | "reject" | null>(null);
 
   const [
+    paymentDetails,
+    setPaymentDetails,
+  ] =
+    useState<InvoicePayment | null>(null);
+
+  const [
     voiding,
     setVoiding,
   ] =
@@ -1149,8 +1365,17 @@ export function InvoiceDetailPage() {
    * A foreign invoice can't take an earlier
    * payment (FX_ALLOCATE_UNSUPPORTED).
    */
+  /*
+   * PUR §9: an invoice goes to approval only
+   * under an approval policy; otherwise submit
+   * answers APPROVAL_NOT_REQUIRED and it posts
+   * straight away (mode "permission"/"none").
+   */
+  const needsApproval =
+    Boolean(approval?.requiresApproval) && approval?.mode === "policy";
+
   const actions =
-    invoice ? invoiceActions(invoice, Boolean(approval?.requiresApproval), can).filter((name) => !(name === "allocate" && isForeign(invoice))) : [];
+    invoice ? invoiceActions(invoice, needsApproval, can).filter((name) => !(name === "allocate" && isForeign(invoice))) : [];
 
   const voidKeys =
     useRef(new Map<string, string>());
@@ -1356,7 +1581,8 @@ export function InvoiceDetailPage() {
                           <TableHeader>
                             <TableRow>
                               <TableHead>{t("docs.fields.item")}</TableHead>
-                              <TableHead className="text-end">{t("docs.fields.qty")}</TableHead>
+                              <TableHead className="text-end">{hasFree ? t("invoices.paidQty") : t("docs.fields.qty")}</TableHead>
+                              {hasFree && <TableHead className="text-end">{t("invoices.freeQty")}</TableHead>}
                               <TableHead className="text-end">{t("docs.fields.unitPrice")}</TableHead>
                               <TableHead className="text-end">{t("docs.fields.tax")}</TableHead>
                               <TableHead className="text-end">{t("docs.fields.total")}</TableHead>
@@ -1379,6 +1605,23 @@ export function InvoiceDetailPage() {
                                 <TableCell className="text-end tabular-nums">
                                   {fmtQty(line.qty)} <span dir="ltr">{line.uom_code}</span>
                                 </TableCell>
+                                {hasFree && (
+                                  <TableCell className="text-end tabular-nums">
+                                    {Number(line.free_qty ?? 0) > 0 ? (
+                                      <>
+                                        {fmtQty(line.free_qty ?? "0")}
+                                        <span className="block type-caption text-fg-muted">{t("invoices.totalQty", { total: Number(line.qty) + Number(line.free_qty), paid: Number(line.qty), free: Number(line.free_qty) })}</span>
+                                        {line.free_cost_adjustment !== null && line.free_cost_adjustment !== undefined && Number(line.free_cost_adjustment) !== 0 && (
+                                          <span className="block type-caption text-fg-muted">
+                                            {t("invoices.freeCostAdjustment")} <Amount value={line.free_cost_adjustment} />
+                                          </span>
+                                        )}
+                                      </>
+                                    ) : (
+                                      "—"
+                                    )}
+                                  </TableCell>
+                                )}
                                 <TableCell className="text-end"><Amount value={line.unit_price} /></TableCell>
                                 <TableCell className="text-end"><Amount value={line.tax_amount} /></TableCell>
                                 <TableCell className="text-end"><Amount value={line.line_total} /></TableCell>
@@ -1468,12 +1711,15 @@ export function InvoiceDetailPage() {
                           className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-border bg-surface p-3"
                         >
                           <span>
-                            <span
+                            <button
+                              type="button"
                               dir="ltr"
-                              className="type-body-sm font-semibold text-fg"
+                              className="rounded-sm type-body-sm font-semibold text-brand-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                              aria-label={t("payments.details.open", { number: payment.voucher_number })}
+                              onClick={() => setPaymentDetails(payment)}
                             >
                               {payment.voucher_number}
-                            </span>
+                            </button>
                             <span className="ms-2 type-caption text-fg-muted">{formatDate(payment.voucher_date, locale)}</span>
                           </span>
                           <span className="flex items-center gap-2">
@@ -1520,6 +1766,12 @@ export function InvoiceDetailPage() {
         <PayInvoiceSheet
           invoice={invoice}
           onOpenChange={() => setDialog(null)}
+        />
+      )}
+      {invoice && paymentDetails && (
+        <PaymentDetailsSheet
+          payment={invoicePaymentDetails(paymentDetails, invoice)}
+          onClose={() => setPaymentDetails(null)}
         />
       )}
       {invoice && dialog === "allocate" && (
@@ -1646,6 +1898,12 @@ export function PaymentsPage() {
   ] =
     useState<SupplierPayment | null>(null);
 
+  const [
+    details,
+    setDetails,
+  ] =
+    useState<SupplierPayment | null>(null);
+
   const pageCount =
     Math.max(1, Math.ceil((query.data?.total ?? 0) / PAGE_SIZE));
 
@@ -1699,7 +1957,17 @@ export function PaymentsPage() {
             <TableBody>
               {(query.data?.items ?? []).map((row) => (
                 <TableRow key={row.voucher_id}>
-                  <TableCell dir="ltr">{row.voucher_number}</TableCell>
+                  <TableCell>
+                    <button
+                      type="button"
+                      dir="ltr"
+                      className="font-semibold text-brand-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-sm"
+                      aria-label={t("payments.details.open", { number: row.voucher_number })}
+                      onClick={() => setDetails(row)}
+                    >
+                      {row.voucher_number}
+                    </button>
+                  </TableCell>
                   <TableCell><bdi>{row.supplier_name ?? "—"}</bdi></TableCell>
                   <TableCell>{formatDate(row.voucher_date, locale)}</TableCell>
                   <TableCell className="text-end"><Amount value={row.amount} /></TableCell>
@@ -1761,6 +2029,13 @@ export function PaymentsPage() {
       </ListPageTemplate>
 
       {creating && <NewPaymentSheet onOpenChange={() => setCreating(false)} />}
+
+      {details && (
+        <PaymentDetailsSheet
+          payment={paymentDetailsOf(details)}
+          onClose={() => setDetails(null)}
+        />
+      )}
 
       {voiding && (
         <ReasonDialog
@@ -1833,8 +2108,8 @@ function NewPaymentSheet({
   const pickedCurrency =
     firstPicked ? currencyKey(firstPicked) : null;
 
-  const cash =
-    useCashAccounts(firstBranch, Boolean(firstBranch));
+  const paying =
+    usePayingAccounts({ bookId: firstBranch, method: values.payment_method, direction: "payment", enabled: Boolean(firstBranch) });
 
   const body =
     paymentBody(firstPicked && isForeign(firstPicked) ? values : { ...values, settlement_rate: "" }, open);
@@ -1881,7 +2156,7 @@ function NewPaymentSheet({
       {values.supplier_id && (
         <>
           <PaymentFields
-            bookCash={cash}
+            paying={paying}
             values={values}
             onChange={(patch) => setValues((current) => ({ ...current, ...patch }))}
           />
@@ -1928,6 +2203,184 @@ function NewPaymentSheet({
         </>
       )}
     </FormSheet>
+  );
+}
+
+/*
+ * ==========================================
+ * ONE SUPPLIER PAYMENT
+ * ==========================================
+ *
+ * Testing note 2026-11-23: the payment's
+ * details show which account it was paid
+ * from. The supplier payment doesn't carry
+ * the account yet (asked of the backend,
+ * 2026-11-24); until it does, the account,
+ * method and reference are read from the
+ * payment's own voucher — for whoever may
+ * see vouchers (acc.cash-voucher.view).
+ */
+interface PaymentDetails {
+  voucherId: string;
+  number: string;
+  date: string;
+  supplierName: string | null;
+  amount: string;
+  method: string | null;
+  reference: string | null;
+  account: PaidFromAccount | null;
+  voided: boolean;
+  allocations: { id: string; invoiceId: string; invoiceNumber: string; amount: string; voided: boolean }[];
+}
+
+function paymentDetailsOf(payment: SupplierPayment): PaymentDetails {
+  return {
+    voucherId: payment.voucher_id,
+    number: payment.voucher_number,
+    date: payment.voucher_date,
+    supplierName: payment.supplier_name,
+    amount: payment.amount,
+    method: payment.payment_method,
+    reference: payment.reference,
+    account: payment.cash_account ?? null,
+    voided: payment.status === "voided",
+    allocations: payment.allocations.map((allocation) => ({ id: allocation.id, invoiceId: allocation.invoice_id, invoiceNumber: allocation.invoice_number, amount: allocation.amount, voided: allocation.voided })),
+  };
+}
+
+function invoicePaymentDetails(payment: InvoicePayment, invoice: Pick<InvoiceListItem, "supplier_name">): PaymentDetails {
+  return {
+    voucherId: payment.cash_voucher_id,
+    number: payment.voucher_number,
+    date: payment.voucher_date,
+    supplierName: invoice.supplier_name,
+    amount: payment.amount,
+    method: payment.payment_method ?? null,
+    reference: payment.reference ?? null,
+    account: payment.cash_account ?? null,
+    voided: payment.voided,
+    allocations: [],
+  };
+}
+
+function PaymentDetailsSheet({
+  payment,
+  onClose,
+}: {
+  payment: PaymentDetails;
+  onClose: () => void;
+}) {
+  const {
+    t,
+  } =
+    useTranslation(
+      "restaurant/purchasing",
+    );
+
+  const locale =
+    i18n.resolvedLanguage ?? "en";
+
+  const canSeeVoucher =
+    useCan(ACC.voucherView);
+
+  const needsVoucher =
+    canSeeVoucher && (!payment.account || !payment.method);
+
+  const voucher =
+    useVoucher(needsVoucher ? payment.voucherId : null);
+
+  const account =
+    payment.account ?? voucher.data?.cashAccount ?? null;
+
+  const method =
+    payment.method ?? voucher.data?.method ?? null;
+
+  const reference =
+    payment.reference ?? voucher.data?.reference ?? null;
+
+  return (
+    <Sheet
+      open
+      onOpenChange={(open) => !open && onClose()}
+    >
+      <SheetContent
+        title={t("payments.details.title", { number: payment.number })}
+        description={t("payments.details.description")}
+        closeLabel={t("common.close")}
+        size="sm"
+      >
+        <SheetBody>
+          <div className="space-y-4">
+            {payment.voided && <Badge variant="neutral">{t("payments.voided")}</Badge>}
+            <dl className="grid gap-3 sm:grid-cols-2">
+              <Fact
+                label={t("docs.fields.supplier")}
+                value={payment.supplierName ?? "—"}
+              />
+              <Fact
+                label={t("payments.date")}
+                value={formatDate(payment.date, locale)}
+              />
+              <div className="rounded-card border border-border bg-surface p-3">
+                <dt className="type-caption text-fg-muted">{t("payments.amount")}</dt>
+                <dd className="type-body-sm"><Amount value={payment.amount} strong /></dd>
+              </div>
+              <Fact
+                label={t("payments.method")}
+                value={method ? t(`payments.methods.${method}`, { defaultValue: method }) : "—"}
+              />
+              <div className="rounded-card border border-border bg-surface p-3 sm:col-span-2">
+                <dt className="type-caption text-fg-muted">{t("payments.cashAccount")}</dt>
+                <dd className="type-body-sm font-medium text-fg">
+                  {account ? (
+                    <bdi>{`${account.code} · ${account.name}`}</bdi>
+                  ) : needsVoucher && voucher.isPending ? (
+                    <Skeleton className="h-5 w-40" />
+                  ) : (
+                    <>
+                      <span>—</span>
+                      <span className="block type-caption text-fg-muted">{canSeeVoucher ? t("payments.details.accountUnknown") : t("payments.details.accountHidden")}</span>
+                    </>
+                  )}
+                </dd>
+              </div>
+              <Fact
+                label={t("payments.reference")}
+                value={reference || "—"}
+              />
+              {voucher.data?.entryNumber && (
+                <Fact
+                  label={t("payments.details.entry")}
+                  value={voucher.data.entryNumber}
+                />
+              )}
+            </dl>
+            {payment.allocations.length > 0 && (
+              <section className="space-y-2">
+                <h3 className="type-body-sm font-semibold text-fg">{t("payments.invoices")}</h3>
+                <ul className="space-y-2">
+                  {payment.allocations.map((allocation) => (
+                    <li
+                      key={allocation.id}
+                      className="flex items-center justify-between gap-2 rounded-card border border-border p-3"
+                    >
+                      <Link
+                        dir="ltr"
+                        to={`/purchasing/invoices/${allocation.invoiceId}`}
+                        className={allocation.voided ? "text-fg-muted line-through hover:underline" : "text-brand-primary hover:underline"}
+                      >
+                        {allocation.invoiceNumber}
+                      </Link>
+                      <Amount value={allocation.amount} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        </SheetBody>
+      </SheetContent>
+    </Sheet>
   );
 }
 

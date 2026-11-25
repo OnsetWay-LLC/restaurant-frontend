@@ -17,7 +17,9 @@
     "drawer": "Shift & drawer",
     "reports": "Reports",
     "device": "Device",
-    "lock": "Lock screen"
+    "lock": "Lock screen",
+    "online": "Online orders",
+    "bookings": "Bookings"
   },
   "top": {
     "search": "Search the menu",
@@ -54,7 +56,10 @@
     "modeAccount": "Your account",
     "registered": "Device key saved",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "branchPrinters": "Branch printers",
+    "branchPrintersHint": "Add a receipt, kitchen or label printer with the same setup steps as the admin app.",
+    "addPrinter": "Add printer"
   },
   "lock": {
     "title": "Enter your PIN",
@@ -438,7 +443,8 @@
     "thanks": "Thank you for your visit",
     "copy": "COPY {{stamp}}",
     "taxNumber": "Tax no.",
-    "commercialRegister": "Commercial reg."
+    "commercialRegister": "Commercial reg.",
+    "trackOrder": "Track your order 📱"
   },
   "refund": {
     "title": "Refund",
@@ -502,6 +508,7 @@
     "empty": "No orders here",
     "filter": {
       "open": "Open",
+      "kiosk": "Kiosk · waiting",
       "parked": "On hold",
       "paid": "Paid",
       "all": "All"
@@ -1152,5 +1159,93 @@
     "shortPlain": "Not enough stock for one of the items. Nothing was sent to the kitchen.",
     "shortPay": "Not enough stock for {{item}}. The unsent items weren't sent and no payment was taken. The order is still open.",
     "shortPayPlain": "Not enough stock for one of the items. The unsent items weren't sent and no payment was taken. The order is still open."
+  },
+  "kiosk": {
+    "badge": "Kiosk",
+    "payAtCounter": "Kiosk · pay at the cashier",
+    "collectHint": "Collect the payment, then send it to the kitchen"
+  },
+  "online": {
+    "title": "Online orders",
+    "hint": "From the restaurant's website and app. Accept an order to make it yours and send it to the kitchen.",
+    "filter": {
+      "active": "Active",
+      "new": "New",
+      "kitchen": "In the kitchen",
+      "ready": "Ready",
+      "done": "Done",
+      "all": "All"
+    },
+    "denied": "You can't see online orders",
+    "deniedHint": "Ask a manager for the “View online orders” permission.",
+    "emptyNew": "No new online orders right now.",
+    "empty": "No orders here.",
+    "status": {
+      "awaiting_payment": "Awaiting payment",
+      "received": "New — waiting to be accepted",
+      "accepted": "Accepted",
+      "preparing": "Preparing",
+      "ready": "Ready",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "rejected": "Rejected",
+      "payment_failed": "Payment failed"
+    },
+    "waited": "{{count}} min ago",
+    "type": {
+      "delivery": "Delivery",
+      "pickup": "Pickup",
+      "dine_in": "Dine in"
+    },
+    "paid": "Paid",
+    "cashDue": "Cash on delivery",
+    "scheduled": "Scheduled: {{time}}",
+    "pickupHere": "The guest collects it at the branch.",
+    "deliveryFee": "Delivery {{fee}}",
+    "rejectReason": "Reason (shown to the guest, optional)",
+    "keep": "Back",
+    "reject": "Reject",
+    "accept": "Accept & send to kitchen",
+    "openOnTill": "Open on the till",
+    "needShift": "Open the shift and drawer first to accept orders.",
+    "sent": "Order {{no}} accepted and sent to the kitchen.",
+    "rejected": "Order {{no}} rejected.",
+    "note": {
+      "web": "Online",
+      "delivery": "Delivery",
+      "pickup": "Pickup at branch"
+    },
+    "alarm": {
+      "title": "New online order {{no}}",
+      "more": "Waiting: {{count}}",
+      "open": "View order",
+      "sound": "Turn on sound"
+    }
+  },
+  "bookings": {
+    "title": "Table bookings",
+    "summary": "Bookings: {{count}} · Guests: {{people}}",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "denied": "You can't see table bookings",
+    "deniedHint": "Ask a manager for the “Manage table bookings” permission.",
+    "empty": "No bookings for this day.",
+    "inMinutes": "in {{count}} min",
+    "dueNow": "Due now",
+    "group": {
+      "soon": "Within the hour",
+      "now": "In the hall",
+      "later": "Later today",
+      "past": "Over"
+    },
+    "status": {
+      "cancelled": "Cancelled",
+      "completed": "Completed",
+      "no_show": "No-show",
+      "seated": "Seated"
+    },
+    "noName": "No name",
+    "people": "Guests: {{count}}",
+    "code": "Code {{code}}"
   }
 }

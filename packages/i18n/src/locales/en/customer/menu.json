@@ -2,7 +2,10 @@
   "header": {
     "language": "Language",
     "openCart": "Open your order",
-    "categories": "Menu sections"
+    "categories": "Menu sections",
+    "back": "Back",
+    "prevSections": "Earlier sections",
+    "nextSections": "More sections"
   },
   "splash": {
     "skip": "Skip"
@@ -93,7 +96,23 @@
     "payWaiter": "You pay the waiter at the end.",
     "sendTable": "Send order · {{total}}",
     "payingCard": "Follow the card reader…",
-    "failed": "We couldn't send your order. Try again."
+    "failed": "We couldn't send your order. Try again.",
+    "kioskStep": "Step {{step}} of {{count}}",
+    "kioskTakeawayHint": "Take it with you",
+    "kioskDineInHint": "Enjoy it here",
+    "kioskPayTitle": "How would you like to pay?",
+    "kioskCash": "Cash at the cashier",
+    "kioskCashHint": "Take the printed ticket and pay at the cashier",
+    "kioskCard": "Card on the reader",
+    "kioskCardHint": "Pay here now by card",
+    "kioskCardOff": "The card reader isn't available right now",
+    "kioskNameTitle": "Your name (optional)",
+    "kioskNameHint": "We'll call it when your order is ready.",
+    "kioskNext": "Next",
+    "kioskSkip": "Skip",
+    "kioskReview": "Review your order",
+    "kioskTotalHint": "The final amount, with any tax and service, shows after you confirm.",
+    "kioskConfirm": "Confirm order"
   },
   "success": {
     "title": "Order sent!",
@@ -180,12 +199,15 @@
     "reservedFrom": "This table is booked from {{time}}.",
     "reservedSoon": "This table is booked soon.",
     "less": "One less {{name}}",
-    "more": "One more {{name}}"
+    "more": "One more {{name}}",
+    "menuOnlyHint": "Browse the dishes; order through the waiter",
+    "menuOnlyNote": "This menu is for viewing. To order anything, call the waiter."
   },
   "guestErrors": {
     "general": "Something went wrong. Try again, or ask the staff.",
     "QR_TABLE_NOT_FOUND": "This code isn't linked to a table. Ask the staff.",
     "QR_DISABLED": "Ordering from the table is off right now. Ask the waiter.",
+    "QR_DISABLED_HALL_SCREEN_ONLY": "Ordering from phones is off here: this branch takes orders on the hall screen only. Please ask the waiter.",
     "QR_TABLE_NOT_OCCUPIED": "The waiter needs to open your table first. Ask the waiter.",
     "QR_RATE_LIMITED": "Too many taps. Wait a moment and try again.",
     "QR_SESSION_EXPIRED": "This visit has ended. Scan the code on the table again.",
@@ -226,7 +248,8 @@
     "DRC_SESSION_EXPIRED": "Your visit timed out. Try again.",
     "DRC_UNAUTHENTICATED": "Your visit timed out. Try again.",
     "DRC_CUSTOMER_BLOCKED": "We can't take this booking online. Please call the restaurant.",
-    "CRM_INVALID_PHONE": "Check the phone number."
+    "CRM_INVALID_PHONE": "Check the phone number.",
+    "QR_ORDERING_DISABLED": "Ordering from the table isn't available here. Call the waiter to take your order."
   },
   "kiosk": {
     "orderHere": "Order here",
@@ -249,11 +272,33 @@
     "switchToCounter": "Pay at the counter instead",
     "paidTitle": "Paid, thank you!",
     "paidHint": "Your order is on its way to the kitchen. Watch for your number.",
-    "trackScan": "Scan to follow your order",
+    "trackScan": "Scan the code to track your order",
     "cancelledTitle": "The order was cancelled",
     "backToStart": "Back to the start",
     "unavailable": "This kiosk can't take orders right now. Please order at the counter.",
-    "cardOff": "Card payment isn't available right now."
+    "cardOff": "Card payment isn't available right now.",
+    "ticketOrder": "Order number",
+    "ticketTotal": "Total",
+    "ticketPayCounter": "Pay at the cashier",
+    "ticketPaidCard": "Paid by card",
+    "ticketPaid": "Paid",
+    "ticketThanks": "Thank you for your visit!",
+    "ticketPrinted": "Take your ticket from the printer.",
+    "printAgain": "Print again",
+    "takeTicket": "Take the ticket and pay at the cashier",
+    "preparing": "Your order is being prepared",
+    "autoReturn": "Back to the start in {{seconds}} s",
+    "trackRing": "Your phone will ring when your order is ready",
+    "receiptPrinting": "Printing your receipt…",
+    "receiptTake": "Take your receipt from the printer",
+    "receiptFailed": "We couldn't print the receipt. Take a photo of the code or ask the cashier for it.",
+    "ticketCard": "Card",
+    "ticketAuthCode": "Auth code",
+    "ticketReference": "Reference",
+    "ticketSubtotal": "Subtotal",
+    "ticketTax": "Tax",
+    "ticketTaxNumber": "Tax no.",
+    "ticketEinvoice": "E-invoice"
   },
   "unsubscribe": {
     "title": "Stop marketing messages",
@@ -286,6 +331,69 @@
       "ready": "Ready! Come and pick it up",
       "completed": "Picked up",
       "cancelled": "Cancelled"
+    },
+    "stage": {
+      "sent": "With the waiter",
+      "received": "Received",
+      "kitchen": "In the kitchen",
+      "ready": "Ready",
+      "done": "Served",
+      "orderReceived": "Order received",
+      "pickedUp": "Picked up"
+    },
+    "stagesLabel": "Order stages",
+    "notifyMe": "🔔 Alert me when it's ready",
+    "armed": "✅ We'll alert you right here",
+    "keepOpen": "Keep this page open to get the alert.",
+    "readyTitle": "Your order is ready",
+    "readyTable": "The waiter is on the way to your table.",
+    "readyCounter": "Please collect it from the counter.",
+    "readyTab": "✅ Ready · #{{number}}",
+    "readyTabNoNumber": "✅ Your order is ready",
+    "notConnected": "Live alerts aren't connected yet — the waiter will let you know when your order is ready.",
+    "trackLink": "Track your order",
+    "batchesLabel": "This table's orders",
+    "batchTitle": "Order #{{number}}",
+    "sentAt": "Sent {{time}}",
+    "itemsLabel": "Items",
+    "viewOrder": "View order",
+    "dismiss": "OK",
+    "batchReady": "Order #{{number}} is ready",
+    "line": {
+      "waiter": "Your order reached the waiter — they'll confirm it and send it to the kitchen.",
+      "accepted": "The waiter confirmed your order; it's on its way to the kitchen.",
+      "kitchen": "Being prepared",
+      "ready": "Your order is ready — the waiter is on the way to you",
+      "served": "Served — enjoy your meal!",
+      "refused": "The restaurant couldn't take this order.",
+      "refusedReason": "The restaurant couldn't take this order: {{reason}}",
+      "cancelled": "This order was cancelled.",
+      "received": "We've got your order — the kitchen will start on it shortly.",
+      "readyCounter": "Your order is ready — please collect it from the counter",
+      "pickedUp": "Picked up — enjoy your meal!"
+    },
+    "badge": {
+      "waiter": "With the waiter",
+      "accepted": "Confirmed",
+      "kitchen": "In the kitchen",
+      "ready": "Ready ✓",
+      "served": "Served",
+      "refused": "Declined",
+      "cancelled": "Cancelled"
+    },
+    "item": {
+      "waiting": "Waiting",
+      "cooking": "Cooking",
+      "ready": "Ready",
+      "served": "Served",
+      "cancelled": "Cancelled"
+    },
+    "demo": {
+      "badge": "Demo mode",
+      "hint": "A simulation of the order stages — nothing is sent to the restaurant.",
+      "item1": "Chicken shawarma",
+      "item2": "Fattoush salad",
+      "item3": "Fresh lemonade"
     }
   },
   "booking": {

@@ -32,11 +32,19 @@ export function GuestFrame({
   name,
   children,
   large = false,
+  reach = false,
 }: {
   branding: MenuBranding;
   name: string;
   children: ReactNode;
   large?: boolean;
+
+  /*
+   * Phone-first, one hand: on a phone the
+   * actions sit low, where the thumb reaches
+   * (centred again from a tablet's width).
+   */
+  reach?: boolean;
 }) {
   const { language, dir } = useGuestText();
   const logo = mediaUrl(branding.logoUrl, MEDIA_BASE);
@@ -50,7 +58,7 @@ export function GuestFrame({
       medium="digital"
       language={language}
       dir={dir}
-      className="flex min-h-full flex-col items-center px-6 py-10"
+      className={`flex min-h-full flex-col items-center px-6 ${reach ? "pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-10" : "py-10"}`}
     >
       <header className="flex flex-col items-center gap-3 text-center">
         {logo ? (
@@ -59,7 +67,7 @@ export function GuestFrame({
           <span className={`${large ? "text-5xl" : "text-3xl"} font-bold`} style={{ fontFamily: "var(--mr-font-heading)" }}>{shown}</span>
         )}
       </header>
-      <main className="flex w-full max-w-md flex-1 flex-col items-center justify-center gap-4">{children}</main>
+      <main className={`flex w-full max-w-md flex-1 flex-col items-center gap-4 ${reach ? "justify-end pt-6 sm:justify-center sm:pt-0" : "justify-center"}`}>{children}</main>
     </MenuThemeRoot>
   );
 }

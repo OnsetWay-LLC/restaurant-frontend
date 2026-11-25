@@ -4,6 +4,11 @@ import {
 } from "react";
 
 import {
+  useNavigate,
+} from "react-router-dom";
+
+import {
+  BarChart3,
   Layers,
   Pencil,
   Plus,
@@ -268,6 +273,7 @@ function ValuesPanel({ dimension, canManage }: { dimension: Dimension; canManage
  * (ENTITLEMENT_EXCEEDED).
  */
 export function DimensionsPage() {
+  const navigate = useNavigate();
   const { t } = useGt();
   const language = useLanguage();
   const canManage = useCan(ORG.dimensionManage);
@@ -304,6 +310,7 @@ export function DimensionsPage() {
                   <button type="button" aria-pressed={active} onClick={() => setSelectedId(row.id)} className="min-w-0 flex-1 truncate px-3 py-2 text-start type-body-sm font-medium text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-button">
                     <bdi>{localName(row, language)}</bdi>
                   </button>
+                  <IconButton variant="ghost" aria-label={t("dimensionReport.open", { name: localName(row, language) })} icon={<BarChart3 />} onClick={() => navigate(`/organization/dimension-report?dimension=${row.id}`)} />
                   {canManage && <IconButton variant="ghost" aria-label={t("dimensions.edit")} icon={<Pencil />} onClick={() => setEditing(row)} />}
                   {canManage && <IconButton variant="ghost" aria-label={t("dimensions.delete")} icon={<Trash2 />} onClick={() => setDeleting(row)} />}
                 </li>

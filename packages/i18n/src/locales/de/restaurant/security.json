@@ -239,14 +239,11 @@
     "add": "Regel hinzufügen",
     "addTitle": "Neue Feldregel",
     "addHint": "Wählen Sie den Datensatz, das Feld und die Rolle, für die sie gilt.",
-    "added": "Regel hinzugefügt.",
     "saved": "Regel gespeichert.",
     "resource": "Datensatz",
     "chooseResource": "Datensatz wählen",
     "allResources": "Alle Datensätze",
     "field": "Feld",
-    "chooseField": "Feld wählen",
-    "fieldHint": "Der Name des Feldes, wie ihn das System speichert, z. B. salary.",
     "role": "Rolle",
     "chooseRole": "Rolle wählen",
     "allRoles": "Alle Rollen",
@@ -283,9 +280,55 @@
     "errors": {
       "resourceRequired": "Wählen Sie einen Datensatz.",
       "roleRequired": "Wählen Sie eine Rolle.",
-      "fieldRequired": "Geben Sie das Feld ein.",
-      "fieldFormat": "Verwenden Sie Buchstaben, Ziffern, Punkte und Unterstriche, beginnend mit einem Buchstaben."
-    }
+      "fieldRequired": "Kreuzen Sie mindestens ein Feld an.",
+      "notMaskable": "Eines der gewählten Felder kann nicht maskiert werden. Wählen Sie „Ausgeblendet“ oder „Nur lesen“ oder entfernen Sie es."
+    },
+    "sensitive": "Sensibel",
+    "fieldsLabel": "Felder",
+    "fieldsHint": "Eines oder mehrere ankreuzen. Sensible Felder stehen oben.",
+    "pickResourceFirst": "Wählen Sie zuerst einen Datensatz.",
+    "noCatalog": "Keine Felder für diesen Datensatz",
+    "noCatalogHint": "Der Server nennt dafür noch keine schützbaren Felder.",
+    "rolesLabel": "Rollen",
+    "rolesHint": "Die Regel gilt für jede angekreuzte Rolle.",
+    "maskTextOnly": "„Maskiert“ gilt nur für Textfelder (z. B. IBAN oder Telefon). Beträge, Zahlen und Daten können ausgeblendet oder schreibgeschützt werden.",
+    "previewTitle": "Was sie sehen",
+    "allExist": "Für diese Felder und Rollen gibt es bereits Regeln.",
+    "unknownHint": "Ihr Feld ist dem System unbekannt (alte Regel oder Tippfehler), sie blenden also nichts aus. Löschen Sie sie und fügen Sie das Feld aus der Liste neu hinzu.",
+    "unknownBadge": "Unbekanntes Feld",
+    "unknownRow": "Diese Regel blendet nichts aus.",
+    "groups": {
+      "financial": "Finanzen",
+      "personal": "Persönlich",
+      "contact": "Kontakt",
+      "employment": "Beschäftigung",
+      "account": "Konto",
+      "customer": "Kunde",
+      "stock": "Bestand",
+      "marketing": "Marketing",
+      "compliance": "Compliance",
+      "general": "Allgemein"
+    },
+    "types": {
+      "string": "Text",
+      "number": "Zahl",
+      "money": "Betrag",
+      "date": "Datum",
+      "boolean": "Ja / Nein"
+    },
+    "preview": {
+      "hidden": "{{roles}} sehen „{{field}}“ gar nicht.",
+      "masked": "{{roles}} sehen „{{field}}“ als {{sample}}.",
+      "read_only": "{{roles}} sehen „{{field}}“, können es aber nicht ändern."
+    },
+    "addedMany_one": "1 Regel hinzugefügt.",
+    "addedMany_other": "{{count}} Regeln hinzugefügt.",
+    "addedSome_one": "1 Regel hinzugefügt; {{skipped}} gab es schon.",
+    "addedSome_other": "{{count}} Regeln hinzugefügt; {{skipped}} gab es schon.",
+    "addedPartly_one": "1 Regel wurde vor dem Fehler hinzugefügt.",
+    "addedPartly_other": "{{count}} Regeln wurden vor dem Fehler hinzugefügt.",
+    "unknownTitle_one": "1 Regel wirkt nicht",
+    "unknownTitle_other": "{{count}} Regeln wirken nicht"
   },
   "sod": {
     "title": "Funktionstrennung",
@@ -319,7 +362,6 @@
     "noPermissions": "Keine Berechtigung passt.",
     "actionA": "Erster Schritt",
     "actionB": "Zweiter Schritt",
-    "actionHint": "Die Anfrage, wie der Server sie nennt, z. B. POST /accounting/journal-entries.",
     "mode": "Wenn es geschieht",
     "modes": {
       "block": "Blockieren",
@@ -359,9 +401,23 @@
       "name": "Geben Sie einen Namen mit mindestens 3 Buchstaben ein.",
       "permission": "Wählen Sie eine Berechtigung.",
       "samePermission": "Wählen Sie zwei verschiedene Berechtigungen.",
-      "action": "Schreiben Sie es als Methode und Pfad, z. B. POST /accounting/journal-entries.",
-      "sameAction": "Wählen Sie zwei verschiedene Schritte."
-    }
+      "sameAction": "Wählen Sie zwei verschiedene Schritte.",
+      "actionRequired": "Wählen Sie den Schritt."
+    },
+    "document": "Beleg",
+    "chooseDocument": "Beleg wählen",
+    "chooseAction": "Schritt wählen",
+    "previewTitle": "Was die Regel bewirkt",
+    "previewSame": "Wer „{{a}}“ ausführt, darf „{{b}}“ nicht am selben {{document}} ausführen.",
+    "sameDocumentSteps": "{{document}}: Wer „{{a}}“ ausführt, darf „{{b}}“ nicht am selben Beleg ausführen.",
+    "catalogMissing": "Die Schrittliste ist nicht verfügbar",
+    "catalogMissingHint": "Der Server hat die für Regeln nutzbaren Schritte nicht gesendet. Versuchen Sie es später erneut.",
+    "brokenBadge": "Wirkt nicht",
+    "brokenActions": "Einer ihrer Schritte ist dem System unbekannt, daher verhindert diese Regel nichts.",
+    "brokenPermissions": "Eine ihrer Berechtigungen existiert nicht, daher verhindert diese Regel nichts.",
+    "brokenHint": "Löschen Sie sie und legen Sie sie über die Listen neu an.",
+    "brokenTitle_one": "1 Regel wirkt nicht",
+    "brokenTitle_other": "{{count}} Regeln wirken nicht"
   },
   "matrix": {
     "title": "Rolle × Berechtigung",

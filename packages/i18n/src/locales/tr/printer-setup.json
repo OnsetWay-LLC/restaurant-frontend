@@ -1,0 +1,566 @@
+{
+  "title": "Yazıcı kur",
+  "titleResume": "{{name}} kurulumunu tamamla",
+  "description": "Yazıcıyı girin, ne yazdıracağını ve kimin kullanacağını belirtin, kâğıdı ve üzerinde ne görüneceğini seçin.",
+  "editTitle": "{{name}}",
+  "editDescription": "Herhangi bir bölümü değiştirin, yandaki kâğıdı kontrol edin ve kaydedin.",
+  "readOnly": "Yazıcı ayarlarını görebilir ama değiştiremezsiniz.",
+  "recommended": "Önerilen",
+  "purposeChange": "Ne yazdırdığını değiştirmek kâğıt boyutunu korur ve yeni kâğıdın öğelerini açar.",
+  "saved": "{{name}} kuruldu ve hazır.",
+  "savedEdit": "{{name}} kaydedildi.",
+  "notFound": "Bu yazıcı artık bu şubede değil.",
+  "finishHint": "Bu yazıcının kâğıdı henüz ayarlanmadı. Her sekmeyi kontrol edip «Kaydet ve etkinleştir»e tıklayın.",
+  "restored": {
+    "title": "Yarım kalan kurulumunuzu sakladık.",
+    "body": "Kaldığınız yerden devam edin ya da baştan başlayın.",
+    "startOver": "Baştan başla"
+  },
+  "nav": {
+    "label": "Kurulum adımları",
+    "tabs": "Yazıcı bölümleri",
+    "back": "Geri",
+    "next": "İleri",
+    "saveNext": "Yazıcıyı kaydet ve devam et",
+    "finish": "Kaydet ve etkinleştir",
+    "save": "Değişiklikleri kaydet",
+    "edit": "Düzenle",
+    "cancel": "İptal",
+    "toList": "Yazıcılara dön",
+    "progress": "Adım {{step}} / {{total}}",
+    "needsLook": "kontrol edilmeli"
+  },
+  "steps": {
+    "purpose": {
+      "title": "Ne yazdıracak?",
+      "short": "Ne yazdırır",
+      "hint": "Her yazıcı tek bir kâğıt türü yazdırır. Seçin, sonraki adımlar ona göre şekillenir."
+    },
+    "printer": {
+      "title": "Yazıcı",
+      "short": "Yazıcı",
+      "hint": "Ad verin ve nasıl bağlı olduğunu belirtin. Devam ettiğinizde kaydedilir, böylece test sayfası yazdırabilirsiniz."
+    },
+    "users": {
+      "title": "Kim kullanıyor?",
+      "short": "Kim kullanıyor",
+      "hint": "Bu yazıcıya yazdıran cihazları veya istasyonları seçin."
+    },
+    "paper": {
+      "title": "Kâğıt",
+      "short": "Kâğıt",
+      "hint": "Yazıcıdaki kâğıt ve kaç kopya çıkacağı."
+    },
+    "content": {
+      "title": "Kâğıtta ne görünür",
+      "short": "Ne görünür",
+      "hint": "Her öğeyi açın veya kapatın ve kâğıdın değiştiğini görün."
+    },
+    "texts": {
+      "title": "Dil ve metinler",
+      "short": "Dil ve metinler",
+      "hint": "Kâğıdın dili ve kendi kapanış satırlarınız."
+    },
+    "review": {
+      "title": "Gözden geçir ve test et",
+      "short": "Gözden geçir",
+      "hint": "Her şeyi kontrol edin, test fişi yazdırın, sonra kaydedip etkinleştirin."
+    }
+  },
+  "purposes": {
+    "kiosk_receipts": {
+      "title": "Kiosk fişleri",
+      "description": "Misafirin self servis kiosktan aldığı fiş."
+    },
+    "customer_receipts": {
+      "title": "Kasa fişleri",
+      "description": "Kasada yazdırılan fiş veya fatura."
+    },
+    "kitchen_tickets": {
+      "title": "Mutfak fişleri",
+      "description": "Her mutfak istasyonunun hazırladığı sipariş fişi."
+    },
+    "reports": {
+      "title": "Raporlar",
+      "description": "Ekranlardan yazdırılan kapanışlar ve raporlar."
+    },
+    "labels": {
+      "title": "Etiketler",
+      "description": "Bardak ve poşetler için ürün ve sipariş numarası içeren etiketler."
+    }
+  },
+  "printer": {
+    "name": "Yazıcı adı",
+    "nameHint": "Herkes hangi yazıcı olduğunu bilsin, örn. «Kiosk 1 yazıcısı».",
+    "nameError": "2 ile 100 karakter kullanın.",
+    "branch": "Şube",
+    "branchError": "Şubeyi seçin.",
+    "connection": "Nasıl bağlı?",
+    "connections": {
+      "network": {
+        "title": "Ağ",
+        "description": "Wi-Fi veya kablo, IP adresiyle."
+      },
+      "usb": {
+        "title": "USB",
+        "description": "Yazdıran cihaza takılı."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "description": "Yazdıran cihazla eşleşmiş."
+      }
+    },
+    "host": "IP adresi",
+    "hostHint": "Yazıcının ayar çıktısında yazar (açarken kâğıt besleme düğmesini basılı tutun).",
+    "hostRequired": "Yazıcının IP adresini girin.",
+    "hostError": "192.168.1.50 gibi boşluksuz bir IP adresi kullanın.",
+    "port": "Port",
+    "portHint": "Genellikle 9100.",
+    "portError": "1 ile 65535 arasında bir port kullanın.",
+    "device": "Bağlı olduğu cihaz",
+    "deviceHint": {
+      "usb": "Yazıcı kablosunun takılı olduğu kiosk veya kasa cihazı. Yazdırmayı o cihazın tarayıcısı yapar; bu yüzden onu o cihazda Windows varsayılan yazıcısı yapın.",
+      "bluetooth": "Yazıcıyla eşleştirilmiş kiosk veya kasa cihazı. Yazdırmayı o cihazın tarayıcısı yapar; bu yüzden onu o cihazda varsayılan yazıcı yapın."
+    },
+    "deviceError": "Yazıcının bağlı olduğu cihazı seçin.",
+    "isDefault": "Bu amaç için varsayılan yazıcı",
+    "isDefaultHint": "Başka seçim yoksa «{{purpose}}» için kullanılır. Önceki varsayılan işaretini kaybeder.",
+    "isDefaultHintWizard": "Başka seçim yoksa «{{purpose}}» için kullanılır. Kaydedip etkinleştirince uygulanır; önceki varsayılan işaretini kaybeder.",
+    "defaultBadge": "Varsayılan",
+    "active": "Yazıcı açık",
+    "activeHint": "Kapalı bir yazıcı hiçbir şey almaz.",
+    "mode": {
+      "network": {
+        "title": "Sunucu yazdırır",
+        "body": "Kâğıtlar doğrudan sunucudan yazıcıya gider. Cihazda yazdırma penceresi açılmaz."
+      },
+      "device": {
+        "title": "Cihaz tarayıcısıyla yazdırır",
+        "body": "Kiosk, kasa veya mutfak ekranı kendi tarayıcısıyla yazdırır; bu yüzden o cihaz bu yazıcıya bağlı kalmalıdır."
+      },
+      "kioskTip": "Kioskta fişlerin sormadan yazdırılması için Microsoft Edge'i bu seçenekle başlatın:"
+    },
+    "devicePlaceholder": "Bir cihaz seçin",
+    "deviceKinds": {
+      "kiosk": "Kiosk: {{name}}",
+      "terminal": "Kasa: {{name}}"
+    },
+    "deviceNone": "Bu şubede kayıtlı kiosk veya kasa cihazı yok. Önce cihazı kaydedin ya da yazıcıyı ağa bağlayın."
+  },
+  "test": {
+    "page": "Test sayfası yazdır",
+    "receipt": "Test fişi yazdır",
+    "pageHintFirst": "Önce yazıcı kaydedilir, sonra test sayfası gönderilir.",
+    "pageHint": "Bağlantıyı kontrol etmek için test sayfası gönderin.",
+    "receiptHint": "Seçtiğiniz kâğıt, öğeler ve metinlerle bir örnek yazdırır.",
+    "printedPage": "Test sayfası {{name}} yazıcısına gönderildi.",
+    "printedReceipt": "Test fişi {{name}} yazıcısına gönderildi.",
+    "printedBody": "Kâğıdın net çıktığını kontrol edin.",
+    "failed": "{{name}} yazdırmadı.",
+    "failedBody": "Şunları kontrol edip tekrar deneyin:",
+    "checks": {
+      "network": {
+        "1": "Yazıcı açık, kâğıdı var ve kapağı kapalı.",
+        "2": "Restoranın sunucusuyla aynı ağda.",
+        "3": "IP adresi ve port, ayar çıktısıyla aynı."
+      },
+      "device": {
+        "1": "Yazıcı açık, kâğıdı var ve kapağı kapalı.",
+        "2": "Cihaza takılı veya eşleşmiş.",
+        "3": "Cihazın tarayıcısında bu yazıcı seçili."
+      }
+    },
+    "devicePrinted": "Bu cihazda yazdırmaya gönderildi.",
+    "devicePrintedBody": "{{name}} bu cihazın tarayıcısından yazdırır. Yazdırma penceresi açılırsa {{name}} seçip Yazdır'a basın. Kâğıt çıkmazsa şunları kontrol edin:",
+    "sheet": {
+      "title": "Test sayfası",
+      "body": "Bu satırı net okuyabiliyorsanız yazıcı bu cihaza bağlı ve çalışıyor."
+    }
+  },
+  "users": {
+    "loadError": "Liste yüklenemedi. Daha sonra tekrar deneyin.",
+    "kiosks": {
+      "title": "Hangi kiosklar buraya yazdırır?",
+      "all": {
+        "title": "Şubedeki tüm kiosklar",
+        "description": "Sonradan eklenenler dahil hepsi."
+      },
+      "selected": {
+        "title": "Yalnızca seçtiğim kiosklar",
+        "description": "Aşağıdan seçin."
+      },
+      "pick": "Kiosklar",
+      "none": "Bu şubede henüz kiosk yok. QR ve kiosk ayarlarından ekleyin.",
+      "pickError": "En az bir kiosk seçin.",
+      "conflict": "Şu an {{name}} yazıcısına yazdırıyor. Kaydetmek buraya taşır.",
+      "conflictAll": "Bazı kiosklar zaten başka bir kiosk yazıcısına yazdırıyor: {{names}}. Kaydetmek onları buraya taşır."
+    },
+    "stations": {
+      "hint": "Seçilen her istasyon fişlerini bu yazıcıya yazdırır. Diğerleri kendi yazıcısını korur veya varsayılan mutfak yazıcısını kullanır.",
+      "none": "Bu şubede henüz mutfak istasyonu yok.",
+      "current": "Şu an {{name}} yazıcısına yazdırıyor",
+      "otherPrinter": "başka bir yazıcı",
+      "noneChosen": "İstasyon seçilmedi: yazıcısı olmayan istasyonlar bunu yalnızca varsayılansa kullanır."
+    },
+    "terminals": {
+      "hint": "Seçilen kasa cihazları misafir fişini bu yazıcıya yazdırır.",
+      "none": "Bu şubede henüz kasa cihazı yok.",
+      "noneChosen": "Seçilmedi: her kasa cihazı yine de bu yazıcıyı seçebilir."
+    }
+  },
+  "paper": {
+    "size": "Kâğıt boyutu",
+    "sizes": {
+      "80mm": {
+        "title": "80 mm rulo",
+        "description": "Alışılmış fiş rulosu."
+      },
+      "58mm": {
+        "title": "58 mm rulo",
+        "description": "Küçük yazıcılar için dar rulo."
+      },
+      "a4": {
+        "title": "A4 sayfa",
+        "description": "Normal bir ofis sayfası."
+      },
+      "a5": {
+        "title": "A5 sayfa",
+        "description": "Yarım A4 sayfa."
+      }
+    },
+    "autoCut": "Her baskıdan sonra kâğıdı kes",
+    "autoCutHint": "Kesicisi olan yazıcılar için.",
+    "copies": "Kopya",
+    "copiesHint": "Her seferinde kaç kopya yazdırılacağı.",
+    "copiesCount_one": "{{count}} kopya",
+    "copiesCount_other": "{{count}} kopya",
+    "less": "Bir kopya az",
+    "more": "Bir kopya fazla"
+  },
+  "content": {
+    "intro": "Başta her şey açık. İstemediklerinizi kapatın.",
+    "reset": "Hepsini yeniden aç",
+    "locked": "Her zaman gösterilir",
+    "lockedHint": "Kâğıt bu olmadan işe yaramaz, bu yüzden kapatılamaz.",
+    "lockedEinvoice": "Restoran e-fatura düzenlediği sürece yasal olarak zorunlu.",
+    "orderNumberSize": "Sipariş numarası boyutu",
+    "sizes": {
+      "large": "Büyük",
+      "normal": "Normal"
+    },
+    "groups": {
+      "header": "Kâğıdın üstü",
+      "order": "Sipariş bilgileri",
+      "items": "Ürünler",
+      "totals": "Toplamlar",
+      "payment": "Ödeme",
+      "codes": "QR kodları",
+      "footer": "Kâğıdın altı",
+      "label": "Etikette"
+    },
+    "elements": {
+      "logo": {
+        "label": "Logo",
+        "hint": "Üstte restoranın logosu."
+      },
+      "restaurant_name": {
+        "label": "Restoran adı",
+        "hint": "Restoran profilinde yazdığı gibi."
+      },
+      "branch_name": {
+        "label": "Şube adı",
+        "hint": "Yazdıran şube."
+      },
+      "address_phone": {
+        "label": "Adres ve telefon",
+        "hint": "Şubenin adresi ve telefonu."
+      },
+      "tax_number": {
+        "label": "Vergi numarası",
+        "hint": "Restoranın vergi kayıt numarası."
+      },
+      "order_number": {
+        "label": "Sipariş numarası",
+        "hint": "Misafirin çağrıldığı numara."
+      },
+      "order_type": {
+        "label": "Sipariş türü",
+        "hint": "Restoranda, paket veya teslimat."
+      },
+      "customer_name": {
+        "label": "Misafir adı",
+        "hint": "Siparişle verilen ad."
+      },
+      "date_time": {
+        "label": "Tarih ve saat",
+        "hint": "Siparişin verildiği zaman."
+      },
+      "items": {
+        "label": "Ürünler",
+        "hint": "Her ürün miktarı ve fiyatıyla."
+      },
+      "modifiers": {
+        "label": "Ekler ve seçenekler",
+        "hint": "Her ürünün altındaki ekler ve seçimler."
+      },
+      "unit_prices": {
+        "label": "Birim fiyatlar",
+        "hint": "Her ürünün altında tek adet fiyatı."
+      },
+      "item_notes": {
+        "label": "Ürün notları",
+        "hint": "Misafirin bir ürüne yazdığı notlar."
+      },
+      "subtotal": {
+        "label": "Ara toplam",
+        "hint": "Vergi ve ücretlerden önceki toplam."
+      },
+      "tax": {
+        "label": "Vergi",
+        "hint": "Vergi tutarı."
+      },
+      "total": {
+        "label": "Toplam",
+        "hint": "Ödenecek tutar."
+      },
+      "payment_method": {
+        "label": "Ödeme yöntemi",
+        "hint": "Kart, nakit veya diğer."
+      },
+      "card_details": {
+        "label": "Kart",
+        "hint": "Kart türü ve son dört hanesi."
+      },
+      "auth_code": {
+        "label": "Onay kodu",
+        "hint": "Kart terminalinin verdiği kod."
+      },
+      "txn_ref": {
+        "label": "İşlem referansı",
+        "hint": "Kartlı ödemeyi izlemek için."
+      },
+      "tracking_qr": {
+        "label": "Sipariş takip QR'ı",
+        "hint": "Misafir siparişi izlemek için okutur."
+      },
+      "einvoice_qr": {
+        "label": "E-fatura QR'ı",
+        "hint": "Vergi idaresinin QR kodu."
+      },
+      "thanks_text": {
+        "label": "Teşekkür satırı",
+        "hint": "Kapanış satırınız (sonraki adımda)."
+      },
+      "footer_note": {
+        "label": "Alt not",
+        "hint": "Çalışma saatleri veya Wi-Fi gibi kısa bir not."
+      },
+      "invoice_number": {
+        "label": "Fatura numarası",
+        "hint": "Satış faturasının numarası."
+      },
+      "table": {
+        "label": "Masa",
+        "hint": "Siparişin masası."
+      },
+      "cashier": {
+        "label": "Kasiyer",
+        "hint": "Ödemeyi alan kişi."
+      },
+      "discount": {
+        "label": "İndirim",
+        "hint": "Uygulanan indirim."
+      },
+      "service_charge": {
+        "label": "Servis ücreti",
+        "hint": "Varsa servis tutarı."
+      },
+      "change_due": {
+        "label": "Para üstü",
+        "hint": "Nakitte geri verilen para üstü."
+      },
+      "rating_qr": {
+        "label": "Değerlendirme QR'ı",
+        "hint": "Misafir ziyaretini puanlamak için okutur."
+      },
+      "station_name": {
+        "label": "İstasyon adı",
+        "hint": "Hazırlayan mutfak istasyonu."
+      },
+      "printed_at": {
+        "label": "Yazdırma saati",
+        "hint": "Kâğıdın yazdırıldığı zaman."
+      },
+      "guests": {
+        "label": "Kişi sayısı",
+        "hint": "Masada kaç kişi olduğu."
+      },
+      "server_name": {
+        "label": "Garson",
+        "hint": "Siparişi alan kişi."
+      },
+      "order_note": {
+        "label": "Sipariş notu",
+        "hint": "Tüm siparişe dair not, örn. alerji."
+      },
+      "course": {
+        "label": "Servis sırası",
+        "hint": "Başlangıçlar, ana yemekler… ayrı bölümler halinde."
+      },
+      "seat": {
+        "label": "Koltuk",
+        "hint": "Her ürünün hangi koltuk için olduğu."
+      },
+      "printed_by": {
+        "label": "Yazdıran",
+        "hint": "Raporu yazdıran kullanıcı."
+      },
+      "page_numbers": {
+        "label": "Sayfa numaraları",
+        "hint": "Altta «Sayfa 1 / 3»."
+      },
+      "item_name": {
+        "label": "Ürün adı",
+        "hint": "Bardakta veya poşette ne olduğu."
+      }
+    },
+    "warnings": {
+      "tracking_qr_off": "Takip QR'ı olmadan misafirler siparişlerini telefondan izleyemez.",
+      "items_off": "Ürünler olmadan misafir neye ödeme yaptığını kontrol edemez.",
+      "narrow_paper": "58 mm dardır: QR kodu ve büyük sipariş numarası daha çok kâğıt kaplar ve zor okunur."
+    }
+  },
+  "texts": {
+    "language": "Kâğıt dili",
+    "guest": {
+      "guest": "Misafirin dili",
+      "order": "Siparişin dili",
+      "description": "Her kâğıt, siparişin verildiği dilde yazdırılır."
+    },
+    "fixed": {
+      "title": "Her zaman tek dil",
+      "description": "Tüm kâğıtlar seçtiğiniz dilde yazdırılır."
+    },
+    "fixedLanguage": "Dil",
+    "hint": "Her menü dili için en fazla {{max}} karakter. Boş bırakılırsa standart metin.",
+    "thanks": "Teşekkür satırı",
+    "note": "Alt not",
+    "tooLong": "En fazla {{max}} karakter.",
+    "noTexts": "Bu kâğıdın kendine ait metni yok.",
+    "hiddenNote": "Bu metinlerin bazıları «Ne görünür» bölümünde kapalı, bu yüzden yazdırılmaz."
+  },
+  "review": {
+    "warnings": "Kaydetmeden önce",
+    "allKiosks": "Şubedeki tüm kiosklar",
+    "nobody": "Kimse seçilmedi",
+    "anyTerminal": "Herhangi bir kasa cihazı",
+    "noStations": "İstasyon yok (yalnızca varsayılan)",
+    "shownCount_one": "{{total}} öğeden {{count}} tanesi görünür",
+    "shownCount_other": "{{total}} öğeden {{count}} tanesi görünür",
+    "textsCount_one": "{{count}} özel metin",
+    "textsCount_other": "{{count}} özel metin",
+    "autoCutOn": "her baskıdan sonra kesim",
+    "autoCutOff": "kesim yok"
+  },
+  "preview": {
+    "title": "Önizleme",
+    "show": "Kâğıdı göster",
+    "hide": "Kâğıdı gizle",
+    "aria": "Yazdırılan kâğıdın örneği",
+    "sampleNote": "örnek sipariş",
+    "labels": {
+      "order": "Sipariş",
+      "invoice": "Fatura",
+      "table": "Masa",
+      "customer": "Ad",
+      "cashier": "Kasiyer",
+      "server": "Garson",
+      "guests": "Kişi",
+      "subtotal": "Ara toplam",
+      "discount": "İndirim",
+      "serviceCharge": "Servis",
+      "tax": "Vergi",
+      "total": "Toplam",
+      "payment": "Ödeme",
+      "authCode": "Onay",
+      "txnRef": "Ref.",
+      "changeDue": "Para üstü",
+      "taxNumber": "Vergi no",
+      "trackingQr": "Siparişinizi izlemek için okutun",
+      "ratingQr": "Ziyaretinizi puanlayın",
+      "einvoiceQr": "E-fatura",
+      "printedBy": "Yazdıran",
+      "printedAt": "Yazdırıldı",
+      "orderNote": "Not",
+      "page": "Sayfa 1 / 1",
+      "cut": "kes"
+    },
+    "sample": {
+      "restaurant": "Restoranınız",
+      "branch": "Merkez şube",
+      "addressPhone": "Çarşı Sokak 12 · 06 555 0101",
+      "orderType": "Paket",
+      "customer": "Sara",
+      "cashier": "Ömer",
+      "server": "Lina",
+      "station": "Izgara",
+      "orderNote": "Kuruyemiş alerjisi",
+      "item1": "Tavuk burger",
+      "item2": "Patates kızartması",
+      "item3": "Limonlu nane",
+      "modifier1": "Ekstra peynir",
+      "modifier2": "Soğansız",
+      "itemNote": "İyi pişmiş",
+      "course1": "Başlangıçlar",
+      "course2": "Ana yemekler",
+      "seat": "Koltuk 2",
+      "payment": "Kart",
+      "reportTitle": "Günlük satışlar",
+      "reportOrders": "Siparişler",
+      "reportSales": "Satışlar",
+      "reportCash": "Nakit",
+      "reportCard": "Kart",
+      "thanks": "Ziyaretiniz için teşekkürler!",
+      "note": "Ücretsiz Wi-Fi: personele sorun"
+    },
+    "identity": {
+      "fromMenu": "Logo, ad ve adres menü kimliğinden gelir.",
+      "defaults": "Varsayılan bilgiler: burada görünmeleri için logonuzu, adınızı ve adresinizi «Menü kimliği»nden ekleyin."
+    }
+  },
+  "list": {
+    "description": "Şubenin yazıcıları: her birinin ne yazdırdığı, kimin kullandığı ve kâğıdında ne göründüğü.",
+    "emptyHint": "İlk yazıcıyı ekleyin: sihirbaz sizi yazıcı, kâğıt ve içerik adımlarından geçirir.",
+    "connection": "Bağlantı",
+    "paper": "Kâğıt",
+    "usedBy": "Kullanan",
+    "setUp": "Kuruldu",
+    "notSetUp": "Kurulmadı",
+    "off": "Kapalı",
+    "finish": "Kurulumu tamamla",
+    "edit": "Düzenle",
+    "kiosksCount_one": "{{count}} kiosk",
+    "kiosksCount_other": "{{count}} kiosk",
+    "terminalsCount_one": "{{count}} kasa cihazı",
+    "terminalsCount_other": "{{count}} kasa cihazı",
+    "noStations": "Henüz istasyon yok",
+    "stationsDefault": "Yazıcısı olmayan istasyonlar (varsayılan)",
+    "anyScreen": "Herhangi bir ekran"
+  },
+  "devices": {
+    "title": "Cihazlardan yazıcı ekleme",
+    "hint": "Personelin aynı adımlarla mutfak ekranından veya kasadan yazıcı eklemesine izin verin.",
+    "kds": "Mutfak ekranları yazıcı ekleyebilir",
+    "kdsHint": "Mutfak ekranının yazdırma sekmesinde «Yazıcı ekle»yi gösterir.",
+    "pos": "Kasa cihazları yazıcı ekleyebilir",
+    "posHint": "Kasanın cihaz ayarlarında «Yazıcı ekle»yi gösterir.",
+    "saved": "Kaydedildi."
+  },
+  "kioskLink": {
+    "title": "Fiş yazıcısı",
+    "none": "Kiosklar için henüz fiş yazıcısı kurulmadı.",
+    "current": "{{name}} yazıcısına yazdırır.",
+    "setup": "Fiş yazıcısını kur",
+    "edit": "Değiştir"
+  }
+}

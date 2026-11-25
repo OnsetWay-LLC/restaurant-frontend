@@ -18,7 +18,7 @@ import {
  */
 export type Place = { latitude: number; longitude: number };
 
-export type LocateFailure = "denied" | "unavailable" | "unsupported";
+export type LocateFailure = "denied" | "unavailable" | "unsupported" | "insecure";
 
 /*
  * The device's location, once. The last one is
@@ -26,6 +26,13 @@ export type LocateFailure = "denied" | "unavailable" | "unsupported";
  */
 export function locate(): Promise<Place> {
   return new Promise((resolve, reject) => {
+    // browsers give the location to https (or localhost) pages only; http says "denied" at once
+    if (typeof window !== "undefined" && window.isSecureContext === false) {
+      reject("insecure" satisfies LocateFailure);
+
+      return;
+    }
+
     if (typeof navigator === "undefined" || !navigator.geolocation) {
       reject("unsupported" satisfies LocateFailure);
 

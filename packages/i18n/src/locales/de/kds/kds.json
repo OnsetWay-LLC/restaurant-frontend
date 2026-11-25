@@ -12,7 +12,8 @@
   "view": "Ansicht",
   "views": {
     "live": "Live",
-    "archive": "Archiv"
+    "archive": "Archiv",
+    "recipes": "Rezepte"
   },
   "filter": "Anzeigen",
   "filters": {
@@ -382,6 +383,49 @@
       "storedHere": "Nur auf diesem Gerät gespeichert.",
       "testTitle": "Testseite",
       "testPaper": "Papier: {{paper}}"
+    }
+  },
+  "recipe": {
+    "open": "Rezept für {{name}}",
+    "forDishes_one": "Mengen für {{count}} Gericht",
+    "forDishes_other": "Mengen für {{count}} Gerichte",
+    "forBatches_one": "Mengen für {{count}} Charge",
+    "forBatches_other": "Mengen für {{count}} Chargen",
+    "photo": "Foto des Gerichts",
+    "prep_one": "Vorbereitung {{count}} Min.",
+    "prep_other": "Vorbereitung {{count}} Min.",
+    "cook_one": "Garen {{count}} Min.",
+    "cook_other": "Garen {{count}} Min.",
+    "version": "Version {{no}}",
+    "portion": "Portion:",
+    "portionRange": "von {{min}} bis {{max}}",
+    "vessel": "Servieren in:",
+    "howManyDishes": "Wie viele Gerichte?",
+    "howManyBatches": "Wie viele Chargen?",
+    "less": "Weniger",
+    "more": "Mehr",
+    "ingredients": "Zutaten",
+    "optional": "optional",
+    "steps": "Zubereitung",
+    "noSteps": "Noch keine Zubereitungsschritte",
+    "noStepsHint": "Der Koch ergänzt sie auf der Rezeptseite unter „Anrichtekarte“. Bis dahin gelten die Anrichtehinweise unten.",
+    "plating": "Anrichten",
+    "search": "Rezepte suchen",
+    "kind": "Rezeptart",
+    "kinds": {
+      "all": "Alle",
+      "menu": "Gerichte",
+      "prep": "Vorbereitung"
+    },
+    "bookEmpty": "Keine freigegebenen Rezepte für diese Filiale",
+    "bookEmptyHint": "Ein Rezept erscheint hier, sobald es unter „Rezeptfreigaben“ freigegeben ist.",
+    "problem": {
+      "denied": "Sie dürfen keine Rezepte sehen",
+      "deniedHint": "Bitten Sie den Inhaber, der Küchenrolle das Ansehen von Rezepten zu erlauben.",
+      "notApproved": "Kein freigegebenes Rezept für dieses Gericht",
+      "notApprovedHint": "Sobald sein Rezept freigegeben ist, erscheint es hier mit Zutaten und Schritten.",
+      "failed": "Rezept konnte nicht geladen werden",
+      "failedHint": "Prüfen Sie die Verbindung und versuchen Sie es erneut."
     }
   }
 }

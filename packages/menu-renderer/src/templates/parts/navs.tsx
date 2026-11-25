@@ -99,7 +99,7 @@ function Icons({ sections, activeId, onPick }: NavProps) {
                 <Star className={`size-6 ${active ? "text-(--mr-on-primary)" : "text-(--mr-primary-text)"}`} aria-hidden="true" />
               )}
             </span>
-            <span className={`w-full truncate text-center text-[0.7rem] font-bold ${active ? "text-(--mr-primary-text)" : "text-(--mr-muted)"}`}>{name}</span>
+            <span className={`line-clamp-2 w-full text-center text-[0.7rem] leading-tight font-bold ${active ? "text-(--mr-primary-text)" : "text-(--mr-muted)"}`}>{name}</span>
           </button>
         );
       })}
@@ -129,7 +129,7 @@ function Tiles({ sections, activeId, onPick }: NavProps) {
             <span className="flex size-12 items-center justify-center overflow-hidden rounded-[calc(var(--mr-r-pic)-4px)]">
               {section && display.showImages ? <SectionPic section={section} className="size-full" /> : <Star className="size-5" aria-hidden="true" />}
             </span>
-            <span className="w-full truncate text-center text-[0.68rem] font-bold">{name}</span>
+            <span className="line-clamp-2 w-full text-center text-[0.68rem] leading-tight font-bold">{name}</span>
           </button>
         );
       })}

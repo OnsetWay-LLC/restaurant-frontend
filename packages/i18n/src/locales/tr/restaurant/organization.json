@@ -180,6 +180,18 @@
       "reason": "Değişiklik nedeni",
       "reasonPlaceholder": "örn. Franchise sözleşmesi imzalandı",
       "confirm": "Sahiplik türünü değiştir"
+    },
+    "archived": {
+      "unavailableTitle": "Arşivlenmiş şubeler henüz gösterilemiyor",
+      "unavailableHint": "Sunucu arşivlenmiş şubeleri henüz listeleyemiyor; arka uçtan talep edildi. Silme ve arşivleme her zamanki gibi çalışır."
+    },
+    "restore": {
+      "button": "Geri yükle",
+      "title": "«{{name}}» geri yüklensin mi?",
+      "description": "Şube listesine ve şube seçicisine pasif olarak döner. Hazır olduğunda etkinleştirin.",
+      "confirm": "Şubeyi geri yükle",
+      "cancel": "İptal",
+      "success": "«{{name}}» geri yüklendi."
     }
   },
   "governance": {
@@ -315,7 +327,7 @@
       "search": "Politika ara",
       "policy": "Politika",
       "key": "Politika anahtarı",
-      "keyHint": "Sistemin kullandığı sabit bir ad, örn. max_discount_percent. Sonradan değiştirilemez.",
+      "keyHint": "Sistemin kullandığı sabit bir ad, örn. petty_cash_limit. Sonradan değiştirilemez. Politika yalnızca bir modül bu anahtarı okursa etkili olur.",
       "type": "Değer türü",
       "types": {
         "number": "Sayı",
@@ -348,7 +360,8 @@
         "policy": "Genel merkez politikası",
         "inherited": "Üst şubeden devralındı",
         "override": "Şube istisnası"
-      }
+      },
+      "historyPickBranch": "Bu politikanın geçmişini görmek için bir şube seçin."
     },
     "overrides": {
       "add": "İstisna iste",
@@ -416,7 +429,8 @@
       "deleted": "Maliyet merkezi silindi.",
       "inUse": "Bu merkez kayıtlarda kullanıldığı için silinemez.",
       "empty": "Henüz maliyet merkezi yok",
-      "emptyHint": "Maliyetleri alan veya faaliyete göre izlemek için merkez ekleyin."
+      "emptyHint": "Maliyetleri alan veya faaliyete göre izlemek için merkez ekleyin.",
+      "reportButton": "Maliyet merkezi raporu"
     },
     "dimensions": {
       "title": "Boyutlar",
@@ -731,6 +745,160 @@
       "noDimensions": "Henüz boyut yok. Boyutlar sayfasından ekleyin.",
       "noValues": "Bu boyutun henüz değeri yok.",
       "saved": "Boyut etiketleri kaydedildi."
+    },
+    "dimensionReport": {
+      "title": "Boyut raporu",
+      "description": "Her boyut değeri, onu taşıyan şubeler ve maliyet merkezleriyle birlikte, dönemdeki gelir, gider ve net tutarları.",
+      "dimension": "Boyut",
+      "allDimensions": "Tüm boyutlar",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "download": "CSV indir",
+      "value": "Değer",
+      "branches": "Şubeler",
+      "centers": "Maliyet merkezleri",
+      "revenue": "Gelir",
+      "expense": "Gider",
+      "net": "Net",
+      "untagged": "Etiketsiz",
+      "total": "Toplam",
+      "noValues": "Bu boyutun henüz değeri yok. Boyutlar sayfasından değer ekleyin.",
+      "noDimensions": "Henüz boyut yok. Boyutlar sayfasından bir boyut ekleyin.",
+      "multiTitle": "Birden fazla değerle etiketli",
+      "multiHint": "{{names}} bu boyutun iki farklı değerini taşıyor, bu yüzden her birinin altında görünür. Toplam onları bir kez sayar.",
+      "unused": "Hiçbir şube veya maliyet merkezi şunu taşımıyor: {{names}}.",
+      "badRange": "Tarihleri kontrol edin: «Başlangıç», «Bitiş»ten önce olmalı.",
+      "noFiguresTitle": "Tutarlar gizli",
+      "noFiguresHint": "Her değeri kimin taşıdığını görebilirsiniz. Tutarlar için maliyet merkezi raporu izni gerekir.",
+      "figuresFailed": "Bazı şubelerin tutarları okunamadı; satırları sıfır gösteriyor.",
+      "howTitle": "Tutarlar nasıl hesaplanır",
+      "howHint": "Dönemin maliyet merkezi raporundan: etiketli bir şube tüm sonucunu, etiketli bir maliyet merkezi kendi sonucunu ekler. Bir değer altındaki değerleri kapsar ve hiçbir şey iki kez sayılmaz. Maliyet merkezi olmayan kayıtlar şubesinin toplamında kalır.",
+      "open": "«{{name}}» raporu",
+      "taggedCount_one": "{{count}} etiketli",
+      "taggedCount_other": "{{count}} etiketli"
+    }
+  },
+  "franchise": {
+    "title": "Franchise ücretleri",
+    "description": "Her franchise şubesi, ana şirkete vergi öncesi net satışlarının bir yüzdesini öder. Her ay hesaplayın, kaydı oluşturun ve her şubenin oran geçmişini tutun.",
+    "tabs": {
+      "runs": "Aylık ücretler",
+      "settings": "Ayarlar"
+    },
+    "branch": "Şube",
+    "chooseBranch": "Bir franchise şubesi seçin",
+    "month": "Ay",
+    "status": "Durum",
+    "allBranches": "Tüm franchise şubeleri",
+    "allStatuses": "Tüm durumlar",
+    "statuses": {
+      "draft": "Taslak",
+      "posted": "Kaydedildi",
+      "reversed": "Ters kaydedildi"
+    },
+    "noFranchiseTitle": "Franchise şubesi yok",
+    "noFranchiseHint": "Ücretler yalnızca sahiplik türü Franchise olan şubelere uygulanır. Türü Şubeler sayfasından ayarlayın.",
+    "accountsMissingTitle": "Ücret hesapları ayarlanmamış",
+    "accountsMissingHint": "Kaydetmeden önce Ayarlar'dan franchise ücret gelir hesabını ve franchise alan alacak hesabını seçin.",
+    "noRuns": "Henüz hesaplanmış ücret yok",
+    "noRunsHint": "Bir şubenin bir aylık ücretini bulmak için «Hesapla»ya basın.",
+    "columns": {
+      "run": "İşlem",
+      "posNet": "POS net",
+      "salesNet": "Veresiye satış net",
+      "netSales": "Net satış",
+      "rate": "Oran",
+      "fee": "Ücret",
+      "actions": "İşlemler"
+    },
+    "entry": "Kayıt",
+    "reversalEntry": "Ters kayıt",
+    "cancel": "İptal",
+    "calculate": {
+      "button": "Hesapla",
+      "title": "Ücreti hesapla",
+      "hint": "Ayın net satışını ve ayın son günü geçerli orana göre ücreti hesaplar. Taslağı yeniden hesaplamak onu günceller.",
+      "submit": "Hesapla",
+      "done": "Ücret hesaplandı: {{fee}} {{currency}} (taslak).",
+      "monthHint": "Varsayılan olarak geçen ay. İçinde bulunulan ay hesaplanabilir, gelecek ay hesaplanamaz.",
+      "formulaTitle": "Nasıl hesaplanır",
+      "formula": "Net satış = POS (toplam − indirim − iade) + kaydedilmiş satış faturaları − kaydedilmiş alacak dekontları. Vergi, servis ücreti ve bahşiş hariç. Ücret = net satış × oran."
+    },
+    "post": {
+      "button": "Kaydet",
+      "title": "{{no}} ücreti kaydedilsin mi?",
+      "hint": "Ana şirketin defterine ayın son günü {{fee}} {{currency}} kayıt yapılır: borç franchise alan alacağı, alacak franchise ücret geliri. Dönem açık olmalıdır.",
+      "done": "Ücret kaydedildi."
+    },
+    "delete": {
+      "button": "Sil",
+      "title": "{{no}} taslağı silinsin mi?",
+      "hint": "Taslak kaldırılır; ayı yeniden hesaplayabilirsiniz.",
+      "done": "Taslak silindi."
+    },
+    "reverse": {
+      "button": "Ters kaydet",
+      "title": "{{no}} ücretini ters kaydet",
+      "hint": "Bugün ters kayıt yapılır. Asıl kayıt kalır.",
+      "submit": "Ters kaydet",
+      "done": "Ücret ters kaydedildi.",
+      "reason": "Neden",
+      "reasonRequired": "Ters kayıt nedenini yazın."
+    },
+    "settings": {
+      "accountsTitle": "Hesaplar",
+      "accountsHint": "İki hesap da ana şirketin (merkez) defterindedir; aktif ve kayıt yapılabilir olmalıdır.",
+      "revenueAccount": "Franchise ücret geliri",
+      "revenueHint": "Gelir hesabı: ücret buraya alacak kaydedilir.",
+      "receivableAccount": "Franchise alan alacağı",
+      "receivableHint": "Varlık hesabı: franchise alanın borcu.",
+      "noAccount": "Ayarlanmadı",
+      "save": "Kaydet",
+      "saved": "Hesaplar kaydedildi."
+    },
+    "rates": {
+      "title": "Franchise şubesi başına oran",
+      "add": "Yeni oran",
+      "addTitle": "Yeni oran — {{name}}",
+      "addHint": "Eski oranlar korunur. Yeni oran kendi tarihinden başlar; ayın son günü geçerli olan kullanılır.",
+      "added": "Oran eklendi.",
+      "percent": "Oran %",
+      "percentHint": "0 ile 100 arası, en fazla 4 ondalık.",
+      "from": "Geçerlilik başlangıcı",
+      "fromHint": "Bu ayın ilk gününden önce olamaz.",
+      "reason": "Neden",
+      "current": "Güncel oran:",
+      "none": "ayarlanmadı",
+      "empty": "Henüz oran yok",
+      "emptyHint": "Oran olmadan ay hesaplanamaz."
+    },
+    "errors": {
+      "month": "Bir ay seçin.",
+      "futureMonth": "Gelecek bir ay hesaplanamaz.",
+      "rateRequired": "Oranı girin.",
+      "rateFormat": "En fazla 4 ondalıklı bir sayı kullanın.",
+      "rateRange": "Oran 0 ile 100 arasında olmalıdır.",
+      "dateRequired": "Tarihi seçin.",
+      "backdated": "Tarih bu ayın ilk gününden önce olamaz.",
+      "dateExists": "Bu şubenin bu tarihte başlayan bir oranı zaten var.",
+      "branchRequired": "Bir franchise şubesi seçin."
+    }
+  },
+  "mapLink": {
+    "label": "Google Haritalar bağlantısı",
+    "placeholder": "Google Haritalar bağlantısını buraya yapıştırın",
+    "helper": "Yerin bağlantısını, yerleştirme (iframe) kodunu veya “enlem, boylam” yapıştırın: aşağıdaki iki sayı kendiliğinden dolar ve düzenlenebilir kalır.",
+    "howTo": "Bağlantıyı almak için: yeri Google Haritalar'da açın → Paylaş → Bağlantıyı kopyala.",
+    "resolving": "Konum bulunuyor…",
+    "located": "Konum belirlendi:",
+    "openInMaps": "Google Haritalar'da aç",
+    "editedByHand": "Koordinatlar elle değiştirildi. Değiştirmek için yeni bir bağlantı yapıştırın.",
+    "errors": {
+      "invalid": "Bu bir Google Haritalar bağlantısı değil. Bağlantıyı Google Haritalar'dan kopyalayın (Paylaş → Bağlantıyı kopyala).",
+      "noCoordinates": "Bu bağlantıda konum yok. Yerin kendisini Google Haritalar'da açıp yeniden paylaşın.",
+      "ambiguous": "Bu bir yol tarifi bağlantısı. Yalnızca varış yerini açıp onun bağlantısını paylaşın.",
+      "outOfRange": "Bu sayılar aralık dışında: enlem −90 ile 90, boylam −180 ile 180 arasında olmalı.",
+      "unreachable": "Bu bağlantıya şu an ulaşılamadı. Enlem ve boylamı elle girin."
     }
   }
 }

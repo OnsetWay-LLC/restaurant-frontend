@@ -88,7 +88,7 @@ export function TrackPage() {
   if (!info) return failure ? <Message title={t("track.cantFind")} body={problem(failure)} /> : <PageSkeleton />;
 
   return (
-    <StoreShell branding={branding} name={menu?.restaurant_name ?? ""} title={t("order.number", { number: info.orderNo })}>
+    <StoreShell languages={menu?.menu.menu_languages} branding={branding} name={menu?.restaurant_name ?? ""} title={t("order.number", { number: info.orderNo })}>
       <h1 className="text-center text-2xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("order.number", { number: info.orderNo })}</h1>
       <Section title={t("order.status")}>
         <p className="text-sm text-(--mr-muted)">

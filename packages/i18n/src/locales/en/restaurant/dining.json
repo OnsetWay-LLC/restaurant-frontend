@@ -108,7 +108,11 @@
     "target": "What does it open?",
     "targetHint": "Ordering is best for most places; choose menu only where you don't want orders.",
     "targetOrder": "Online ordering",
-    "targetMenu": "Menu only (read)"
+    "targetMenu": "Menu only (read)",
+    "boardTitle": "Order-ready screen",
+    "boardHint": "A TV in the shop that shows kiosk and takeaway order numbers: preparing on one side, ready to collect on the other, with a chime.",
+    "boardStep1": "Open this link on the TV's browser, full screen.",
+    "boardStep2": "Tap the screen once to turn on the sound."
   },
   "settings": {
     "pageTitle": "QR ordering settings",
@@ -133,7 +137,25 @@
     "chooseUser": "Choose a staff member",
     "escalation": "Turn red after (minutes)",
     "escalationHint": "A call nobody takes in this time turns red and alerts the manager.",
-    "saved": "QR settings saved"
+    "saved": "QR settings saved",
+    "tableMode": "What does the table QR allow?",
+    "tableModes": {
+      "menu_and_call": "Call the waiter and view the menu only",
+      "menu_and_callHint": "Guests can call the waiter, ask for service or the bill and browse the menu, but can't order dishes themselves.",
+      "order": "Call the waiter and order from the menu",
+      "orderHint": "All of the above, and guests can also pick dishes and send their order from their phone."
+    },
+    "orderStart": "When can guests order?",
+    "orderStarts": {
+      "anytime": "Right away, without waiting for the waiter",
+      "anytimeHint": "Guests can order even at an empty table; the order goes to the waiter, who opens the table and accepts it.",
+      "after_waiter_opens": "After the waiter opens the table",
+      "after_waiter_opensHint": "Guests browse the menu and can order once the waiter opens an order on the table."
+    },
+    "modeNotConnected": "Not connected yet",
+    "modePendingTitle": "Table QR options aren't connected yet",
+    "modePendingHint": "The server needs to add these two fields. The rest of the table QR settings were saved.",
+    "savedWithoutMode": "Settings saved, except the table QR options (not connected yet)."
   },
   "waiters": {
     "title": "Who answers each section",
@@ -280,7 +302,8 @@
     "refundResolveHint": "Use this after you refunded the guest yourself (from the card reader's service).",
     "note": "What did you do?",
     "refundResolve": "Mark as settled",
-    "refundResolved": "Refund marked as settled"
+    "refundResolved": "Refund marked as settled",
+    "cardSimulator": "Card reader simulator (dev)"
   },
   "service": {
     "title": "Table service",
@@ -376,7 +399,7 @@
     "enabled": "Take bookings online",
     "enabledHint": "Off: the booking link says bookings are closed.",
     "open": "First booking at",
-    "close": "Last booking by",
+    "close": "Closing time",
     "slot": "Times every (minutes)",
     "slotHint": "Like 30 for 19:00, 19:30, 20:00…",
     "duration": "A booking lasts (minutes)",
@@ -426,7 +449,10 @@
       "advance": "Enter whole days from 0 to 365.",
       "notice": "Enter whole minutes from 0 to 10080.",
       "capacity": "Enter a whole number from 1 to 100."
-    }
+    },
+    "closeHint": "Last time guests can pick: {{time}}, so the booking ends by closing.",
+    "closeHintNone": "The booking length is longer than the booking hours, so no time will show.",
+    "codeLabel": "Booking code {{code}}"
   },
   "online": {
     "title": "Online orders",
@@ -531,7 +557,7 @@
     "posTitle": "In the POS",
     "posHint": "Where online orders land.",
     "terminal": "POS device",
-    "terminalHint": "Needs an open shift to take orders.",
+    "terminalHint": "The POS that online orders reach and ring on. The cashier who accepts one gets it under their name and sends it to the kitchen.",
     "user": "Orders go in as",
     "userHint": "A staff member allowed to make orders in this branch.",
     "notSet": "Not set",
@@ -540,7 +566,9 @@
       "prep": "Enter whole minutes from 0 to 1440.",
       "days": "Enter whole days from 0 to 60.",
       "amount": "Enter an amount above 0, up to 3 decimals."
-    }
+    },
+    "unsaved": "You have unsaved changes. They won't apply to online ordering until you save.",
+    "allSaved": "All changes saved."
   },
   "branding": {
     "hint": "The look (template, logo, colours, fonts) comes from the menu branding.",

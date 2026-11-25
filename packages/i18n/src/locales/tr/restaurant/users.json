@@ -192,11 +192,6 @@
       "description": "Bu rol, yalnızca tüm restoran düzeyinde çalışan ortak restoran verilerine (muhasebe, birimler, ürün kataloğu veya ayarlar) yetkiler içeriyor. Şubelerde verildiğinde kullanıcı için çalışmaz — ihtiyacı varsa “Tüm restoran”ı seçin:"
     },
     "headOfficeIsBranch": "Merkez de diğerleri gibi bir şubedir: onu seçmek tüm restoran anlamına gelmez.",
-    "cfo": {
-      "title": "Finans direktörünün tek bir rolü olur",
-      "cfoHasOnlyCfo": "Bu kullanıcı finans direktörü (CFO). Başka bir rol verilemez.",
-      "cfoNeedsNoOtherRoles": "Bu kullanıcının başka rolleri var. Önce onları kaldırın: CFO başka bir role sahip olamaz."
-    },
     "cfoActor": {
       "title": "Yalnızca muhasebeci rolleri verebilirsiniz",
       "description": "CFO olarak şube muhasebecisi ve merkez muhasebecisi rollerini verir ve geri alırsınız. Diğer rolleri işletme sahibi yönetir."
@@ -206,6 +201,13 @@
       "hqAccountantWholeRestaurant": "Merkez muhasebecisi tüm restoran için verilir.",
       "pickBranch": "Bir şube seçin",
       "oneBranchHint": "Şube muhasebecisi yalnızca bir şubede çalışır."
+    },
+    "cfoTaken": {
+      "title": "Mali müdür rolü zaten atanmış",
+      "description": "Mali müdür rolü şu anda {{name}} kullanıcısında. Yalnızca bir mali müdür olabilir: önce rolü ondan geri alın, sonra burada atayın.",
+      "short": "Zaten başka bir mali müdür var.",
+      "someone": "başka bir kullanıcı",
+      "open": "Rollerini aç"
     }
   },
   "permissions": {

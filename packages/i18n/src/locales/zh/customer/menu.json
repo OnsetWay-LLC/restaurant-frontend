@@ -2,7 +2,10 @@
   "header": {
     "language": "语言",
     "openCart": "打开订单",
-    "categories": "菜单分类"
+    "categories": "菜单分类",
+    "back": "返回",
+    "prevSections": "上一组分类",
+    "nextSections": "更多分类"
   },
   "splash": {
     "skip": "跳过"
@@ -91,7 +94,23 @@
     "payWaiter": "用餐结束后向服务员付款。",
     "sendTable": "提交订单 · {{total}}",
     "payingCard": "请按刷卡机提示操作…",
-    "failed": "订单没能提交成功，请重试。"
+    "failed": "订单没能提交成功，请重试。",
+    "kioskStep": "第 {{step}} 步，共 {{count}} 步",
+    "kioskTakeawayHint": "打包带走",
+    "kioskDineInHint": "在店内享用",
+    "kioskPayTitle": "您想如何付款？",
+    "kioskCash": "到收银台付现金",
+    "kioskCashHint": "打印小票后到收银台付款",
+    "kioskCard": "在刷卡机上刷卡",
+    "kioskCardHint": "现在在此刷卡支付",
+    "kioskCardOff": "刷卡机暂时不可用",
+    "kioskNameTitle": "您的名字（选填）",
+    "kioskNameHint": "订单做好时我们会叫这个名字。",
+    "kioskNext": "下一步",
+    "kioskSkip": "跳过",
+    "kioskReview": "确认您的订单",
+    "kioskTotalHint": "确认后显示含税费和服务费的最终金额。",
+    "kioskConfirm": "确认下单"
   },
   "success": {
     "title": "订单已发送！",
@@ -178,12 +197,15 @@
     "reservedFrom": "这张桌子从 {{time}} 起已被预订。",
     "reservedSoon": "这张桌子很快就会被预订。",
     "less": "少一份{{name}}",
-    "more": "多一份{{name}}"
+    "more": "多一份{{name}}",
+    "menuOnlyHint": "浏览菜品，通过服务员点餐",
+    "menuOnlyNote": "此菜单仅供浏览。如需点餐，请呼叫服务员。"
   },
   "guestErrors": {
     "general": "出了点问题。请重试，或询问工作人员。",
     "QR_TABLE_NOT_FOUND": "此二维码没有绑定餐桌，请询问工作人员。",
     "QR_DISABLED": "目前暂不支持在桌上点餐，请询问服务员。",
+    "QR_DISABLED_HALL_SCREEN_ONLY": "此处暂不支持手机点餐：本门店仅通过大厅屏幕接单。请询问服务员。",
     "QR_TABLE_NOT_OCCUPIED": "需要服务员先为您开台，请询问服务员。",
     "QR_RATE_LIMITED": "点击太频繁了，请稍等片刻再试。",
     "QR_SESSION_EXPIRED": "本次用餐已结束，请重新扫描桌上的二维码。",
@@ -224,7 +246,8 @@
     "DRC_SESSION_EXPIRED": "您的访问已超时，请重试。",
     "DRC_UNAUTHENTICATED": "您的访问已超时，请重试。",
     "DRC_CUSTOMER_BLOCKED": "我们无法在线上接受这个预订，请致电餐厅。",
-    "CRM_INVALID_PHONE": "请检查手机号码。"
+    "CRM_INVALID_PHONE": "请检查手机号码。",
+    "QR_ORDERING_DISABLED": "此处无法在桌台点餐。请呼叫服务员为您点餐。"
   },
   "kiosk": {
     "orderHere": "在此点餐",
@@ -247,11 +270,33 @@
     "switchToCounter": "改为到收银台付款",
     "paidTitle": "已付款，谢谢！",
     "paidHint": "您的订单正在送往厨房，请留意您的号码。",
-    "trackScan": "扫码查看订单进度",
+    "trackScan": "扫描二维码追踪您的订单",
     "cancelledTitle": "订单已取消",
     "backToStart": "回到开始",
     "unavailable": "这台自助点餐机暂时不能接单，请到收银台点餐。",
-    "cardOff": "暂时不能刷卡付款。"
+    "cardOff": "暂时不能刷卡付款。",
+    "ticketOrder": "订单号",
+    "ticketTotal": "合计",
+    "ticketPayCounter": "请到收银台付款",
+    "ticketPaidCard": "已刷卡支付",
+    "ticketPaid": "已付款",
+    "ticketThanks": "感谢光临！",
+    "ticketPrinted": "请从打印机取走小票。",
+    "printAgain": "再次打印",
+    "takeTicket": "请取小票到收银台付款",
+    "preparing": "您的订单正在制作中",
+    "autoReturn": "{{seconds}} 秒后返回开始页面",
+    "trackRing": "订单备好时您的手机会响铃提醒",
+    "receiptPrinting": "正在打印您的小票…",
+    "receiptTake": "请从打印机取走您的小票",
+    "receiptFailed": "小票打印失败。请拍下二维码，或向收银员索取。",
+    "ticketCard": "银行卡",
+    "ticketAuthCode": "授权码",
+    "ticketReference": "参考号",
+    "ticketSubtotal": "小计",
+    "ticketTax": "税额",
+    "ticketTaxNumber": "税号",
+    "ticketEinvoice": "电子发票"
   },
   "unsubscribe": {
     "title": "停止营销消息",
@@ -284,6 +329,69 @@
       "ready": "好了！请来取餐",
       "completed": "已取餐",
       "cancelled": "已取消"
+    },
+    "stage": {
+      "sent": "已交给服务员",
+      "received": "已接单",
+      "kitchen": "制作中",
+      "ready": "已备好",
+      "done": "已上桌",
+      "orderReceived": "已收到订单",
+      "pickedUp": "已取餐"
+    },
+    "stagesLabel": "订单进度",
+    "notifyMe": "🔔 备好时提醒我",
+    "armed": "✅ 我们会在这里提醒你",
+    "keepOpen": "请保持此页面打开以接收提醒。",
+    "readyTitle": "你的订单已备好",
+    "readyTable": "服务员正在送到你的餐桌。",
+    "readyCounter": "请到柜台取餐。",
+    "readyTab": "✅ 已备好 · #{{number}}",
+    "readyTabNoNumber": "✅ 你的订单已备好",
+    "notConnected": "实时提醒尚未接通——订单备好时服务员会通知你。",
+    "trackLink": "查看订单进度",
+    "batchesLabel": "本桌的订单",
+    "batchTitle": "订单 #{{number}}",
+    "sentAt": "{{time}} 已发送",
+    "itemsLabel": "菜品",
+    "viewOrder": "查看订单",
+    "dismiss": "好的",
+    "batchReady": "订单 #{{number}} 已备好",
+    "line": {
+      "waiter": "您的订单已送达服务员，他会确认并发送到厨房。",
+      "accepted": "服务员已确认您的订单，正在送往厨房。",
+      "kitchen": "正在准备",
+      "ready": "您的订单已备好——服务员正在为您送来",
+      "served": "已上菜，祝您用餐愉快！",
+      "refused": "餐厅无法接受此订单。",
+      "refusedReason": "餐厅无法接受此订单：{{reason}}",
+      "cancelled": "此订单已取消。",
+      "received": "我们已收到您的订单，厨房即将开始制作。",
+      "readyCounter": "您的订单已备好，请到柜台取餐",
+      "pickedUp": "已取餐，祝您用餐愉快！"
+    },
+    "badge": {
+      "waiter": "服务员处",
+      "accepted": "已确认",
+      "kitchen": "厨房中",
+      "ready": "已备好 ✓",
+      "served": "已上菜",
+      "refused": "已拒绝",
+      "cancelled": "已取消"
+    },
+    "item": {
+      "waiting": "等待中",
+      "cooking": "制作中",
+      "ready": "已备好",
+      "served": "已上菜",
+      "cancelled": "已取消"
+    },
+    "demo": {
+      "badge": "演示模式",
+      "hint": "订单各阶段的模拟——不会向餐厅发送任何内容。",
+      "item1": "鸡肉沙威玛",
+      "item2": "法图什沙拉",
+      "item3": "鲜榨柠檬水"
     }
   },
   "booking": {

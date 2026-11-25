@@ -38,6 +38,11 @@
         "label": "Armazém de filial",
         "short": "Filial",
         "description": "Pertence a uma filial — a cozinha, o bar ou a despensa."
+      },
+      "store": {
+        "label": "Armazém da filial",
+        "short": "Armazém",
+        "description": "As prateleiras da filial dentro do restaurante. Criado com a filial; não se adiciona à mão."
       }
     },
     "columns": {
@@ -184,7 +189,8 @@
       "success": "«{{name}}» foi restaurado.",
       "bannerTitle": "Este armazém está arquivado",
       "bannerHint": "Ele fica oculto nas listas e não pode ser usado até ser restaurado."
-    }
+    },
+    "storeOf": "Armazém — {{branch}}"
   },
   "detail": {
     "back": "Armazéns",
@@ -298,7 +304,7 @@
     "types": {
       "receive": {
         "label": "Receção",
-        "description": "Entrou stock (uma entrega)."
+        "description": "Estoque inicial que já existia."
       },
       "issue": {
         "label": "Saída",
@@ -323,6 +329,10 @@
       "production": {
         "label": "Produção",
         "description": "Um lote feito a partir de uma receita de preparo, ou o cancelamento dele."
+      },
+      "supplier_return": {
+        "label": "Devolvido ao fornecedor",
+        "description": "Saída de estoque de uma devolução de compra lançada (criada pelo sistema)."
       }
     },
     "columns": {
@@ -447,7 +457,13 @@
         "explainer": "Um recebimento é mercadoria nova de fora do restaurante. Para mover mercadoria entre seus armazéns, use uma solicitação de transferência.",
         "noSupplierLinks": "«{{name}}» não recebe de fornecedores — a mercadoria chega por solicitação de transferência.",
         "requestTransfer": "Solicitar uma transferência para este armazém",
-        "allowedSuppliers": "Fornecedores que podem entregar aqui: {{names}}."
+        "allowedSuppliers": "Fornecedores que podem entregar aqui: {{names}}.",
+        "useGoodsReceipt": "O recebimento de um fornecedor é feito em Compras → Recebimentos de mercadoria",
+        "openGoodsReceipts": "Abrir recebimentos de mercadoria"
+      },
+      "store": {
+        "title": "Vai para: {{name}} — {{branch}}",
+        "hint": "Esta filial não tem armazém geral, por isso a mercadoria vai para as prateleiras do restaurante. Escolha a prateleira abaixo."
       }
     },
     "reasonLine": "Nota: {{reason}}",
@@ -519,7 +535,12 @@
       "another": "Registrar outro",
       "done": "Concluir",
       "shelf": "Prateleira {{shelf}}",
-      "entry": "Lançamento contábil"
+      "entry": "Lançamento contábil",
+      "voucher": "Vale automático"
+    },
+    "docs": {
+      "voucher": "Vale",
+      "entry": "Lançamento"
     }
   },
   "items": {
@@ -575,7 +596,8 @@
       "batches": "Lotes e validade",
       "createdAt": "Criado",
       "updatedAt": "Última atualização",
-      "allowNegative": "Permitir estoque negativo"
+      "allowNegative": "Permitir estoque negativo",
+      "barcode": "Código de barras (opcional)"
     },
     "scope": {
       "restaurant": {
@@ -619,7 +641,17 @@
         "baseUnitRequired": "Escolha a unidade base."
       },
       "negativeOn": "Este item pode ficar abaixo de zero — só se as configurações de estoque também permitirem.",
-      "negativeOff": "Não dá para tirar mais do que há."
+      "negativeOff": "Não dá para tirar mais do que há.",
+      "barcodeHint": "Leia ou escreva o código da unidade base. Os de outras unidades vão no separador «Códigos de compra» do artigo.",
+      "barcodeDetected": "Tipo detetado: {{type}}. É guardado na unidade base.",
+      "barcodeShape": "Use de 3 a 60 letras, dígitos, «-» ou «.».",
+      "barcodeFailed": "O artigo foi guardado, mas o código não foi adicionado. Adicione-o no separador «Códigos de compra» do artigo.",
+      "barcodeTypes": {
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upc": "UPC",
+        "code128": "Code 128"
+      }
     },
     "archive": {
       "title": "Arquivar {{name}}?",
@@ -833,6 +865,13 @@
       "expired_one": "{{count}} vencido",
       "expired_other": "{{count}} vencidos",
       "seeAll": "Ver tudo"
+    },
+    "receiveKinds": {
+      "opening": "Stock inicial",
+      "supplier": "De um fornecedor",
+      "supplierNamed": "Do fornecedor: {{name}}",
+      "transfer": "Transferência de entrada",
+      "adjustment": "Ajuste por excesso"
     }
   },
   "settings": {
@@ -860,6 +899,11 @@
     "errors": {
       "daysWhole": "Informe um número inteiro de dias.",
       "daysMax": "No máximo 3650 dias."
+    },
+    "autoVoucher": {
+      "title": "Criar um vale automático para movimentações diretas",
+      "on": "Uma saída, desperdício, ajuste ou estoque inicial cria sozinho um vale lançado.",
+      "off": "Movimentações diretas não criam vale."
     }
   },
   "locations": {
@@ -1217,7 +1261,13 @@
       "pendingTitle": "A aguardar aprovação",
       "pendingStep": "Nível {{n}} de {{total}} — {{name}}. Não pode ser editado enquanto espera."
     },
-    "reservedShortfall": "Só é possível dar saída a {{available}}: {{reserved}} das {{onHand}} em stock estão reservadas (pedido: {{requested}})."
+    "reservedShortfall": "Só é possível dar saída a {{available}}: {{reserved}} das {{onHand}} em stock estão reservadas (pedido: {{requested}}).",
+    "automatic": {
+      "badge": "Automático",
+      "noReference": "Automático — sem número de referência",
+      "noticeTitle": "Vale automático",
+      "noticeDescription": "O sistema criou e lançou este vale sozinho a partir de uma movimentação de estoque direta (saída, desperdício, ajuste ou estoque inicial), por isso ele não tem número de referência."
+    }
   },
   "voucherTypes": {
     "title": "Tipos de vale",
@@ -1283,7 +1333,8 @@
       "open": "A contar",
       "posted": "Aprovada",
       "cancelled": "Cancelada",
-      "pending_approval": "A aguardar aprovação"
+      "pending_approval": "A aguardar aprovação",
+      "reversed": "Estornado"
     },
     "type": {
       "full": {
@@ -1383,7 +1434,9 @@
       "rejectedTitle": "Rejeitado — contar de novo",
       "rejectedDescription": "Motivo: {{reason}}. Corrija as quantidades e envie de novo.",
       "pendingTitle": "A aguardar aprovação",
-      "pendingStep": "Nível {{n}} de {{total}} — {{name}}. As quantidades não podem mudar enquanto espera."
+      "pendingStep": "Nível {{n}} de {{total}} — {{name}}. As quantidades não podem mudar enquanto espera.",
+      "reversedTitle": "Estornado {{date}}",
+      "reversedReason": "Motivo: {{reason}}"
     },
     "stats": {
       "counted": "Contadas",
@@ -1428,6 +1481,14 @@
         "description": "Todas as linhas têm de estar contadas. O armazém fica congelado até a última assinatura lançar o inventário, ou até ser cancelado.",
         "confirm": "Enviar",
         "success": "Inventário {{number}} enviado para aprovação."
+      },
+      "reverse": {
+        "button": "Estornar contagem",
+        "title": "Estornar a contagem {{number}}?",
+        "description": "Todos os ajustes desta contagem e os seus lançamentos são estornados; os saldos voltam ao que eram antes. Não é possível se o estoque foi usado depois.",
+        "confirm": "Estornar contagem",
+        "success": "Contagem {{number}} estornada.",
+        "insufficient": "Não é possível estornar: parte do estoque contado foi usada depois da contagem."
       }
     },
     "add": {

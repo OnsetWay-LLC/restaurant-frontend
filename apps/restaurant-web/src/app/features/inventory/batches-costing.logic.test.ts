@@ -205,7 +205,7 @@ describe("movement form — batches and cost", () => {
   });
 
   it("receive needs batch number, expiry and a price above zero", () => {
-    const ok = values({ batchNo: "B-1", expiryDate: "2027-01-31", unitCost: "2.5", supplierId: "s1" });
+    const ok = values({ batchNo: "B-1", expiryDate: "2027-01-31", unitCost: "2.5" });
 
     expect(movementFormSchema.safeParse(ok).success).toBe(true);
 

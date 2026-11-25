@@ -343,11 +343,22 @@
     "terms": "أدخل من 0 إلى 365 يوماً.",
     "validUntil": "يحتاج عرض السعر إلى تاريخ صلاحية.",
     "validUntilBefore": "يجب أن يكون تاريخ الصلاحية في تاريخ المستند أو بعده.",
-    "amountTooBig": "أقصى مبلغ مسموح هو 999,999,999,999.9999."
+    "amountTooBig": "أقصى مبلغ مسموح هو 999,999,999,999.9999.",
+    "freeQty": "أدخل كمية مجانية تساوي 0 أو أكثر.",
+    "freeQtyNeedsItem": "اختر صنفًا من القائمة لإعطاء كمية مجانية."
   },
   "errors": {
     "creditDetails": "الحد {{limit}} · التعرض {{exposure}} · المطلوب {{requested}} · المتاح {{available}}",
-    "openTaxIdentities": "فتح الهويات الضريبية للفروع"
+    "openTaxIdentities": "فتح الهويات الضريبية للفروع",
+    "insufficientStock": "مخزون غير كافٍ للصنف {{item}}",
+    "insufficientStockLine": "مخزون غير كافٍ للصنف {{item}} (السطر {{line}})",
+    "insufficientStockUnknown": "مخزون غير كافٍ لأحد الأسطر",
+    "insufficientStockHint": "لم يُرحَّل شيء. أضف مخزونًا إلى مستودع مبيعات الفرع ثم أعد المحاولة.",
+    "noSalesWarehouse": "لم يُحدَّد مستودع مبيعات لهذا الفرع",
+    "openPosSettings": "حدِّده في إعدادات نقاط البيع",
+    "noSalesWarehouseAsk": "اطلب من المدير تحديد مستودع مبيعات الفرع في إعدادات نقاط البيع.",
+    "freeQtyNeedsItem": "الكمية المجانية مسموحة فقط في سطر فيه صنف من القائمة.",
+    "freeQtyInvalid": "لا يمكن أن تكون الكمية المجانية سالبة."
   },
   "tabs": {
     "allocations": "التوزيعات",
@@ -447,7 +458,10 @@
     "none": "لا توجد أسطر",
     "priceHint": "اتركه فارغاً لاستخدام السعر المتفق عليه أو سعر الصنف.",
     "remove": "حذف السطر {{number}}",
-    "title": "الأسطر"
+    "title": "الأسطر",
+    "freeQty": "كمية مجانية",
+    "freeQtyHint": "فوق الكمية. لا تُحتسب في السعر ولا في الضريبة.",
+    "freeShort": "+{{qty}} مجانًا"
   },
   "invoices": {
     "add": "فاتورة جديدة",
@@ -490,7 +504,8 @@
     "writeOffHint": "يشطب المتبقي كدين معدوم. اكتب 20 حرفاً على الأقل.",
     "writeOffTitle": "شطب {{number}}؟",
     "writtenOff": "شُطبت الفاتورة",
-    "writtenOffNotice": "الفاتورة مشطوبة"
+    "writtenOffNotice": "الفاتورة مشطوبة",
+    "voidStockNote": "يعود المخزون المصروف لهذه الفاتورة إلى المستودع."
   },
   "collection": {
     "add": "تسجيل متابعة",
@@ -635,7 +650,19 @@
     "posted": "رُحّل الإشعار",
     "refund": "استرداد",
     "search": "ابحث بالرقم",
-    "title": "إشعارات الدائن"
+    "title": "إشعارات الدائن",
+    "goodsReturned": "رجعت البضاعة؟",
+    "goodsReturnedHint": "حدِّد هذا الخيار إذا أعاد العميل البضاعة.",
+    "goodsCondition": "حالة البضاعة",
+    "condition": {
+      "good": "سليمة",
+      "damaged": "تالفة"
+    },
+    "conditionGoodHint": "عند الترحيل تعود البضاعة إلى المخزون بتكلفتها الأصلية.",
+    "conditionDamagedHint": "البضاعة التالفة لا تعود إلى المخزون.",
+    "goodsNotReturned": "لا",
+    "goodsReturnedGood": "نعم، سليمة",
+    "goodsReturnedDamaged": "نعم، تالفة"
   },
   "documents": {
     "actions": {
@@ -859,7 +886,13 @@
     "tax_channel": "قناة الضريبة الافتراضية",
     "tax_channelHint": "تُستخدم عندما لا يحدد المستند قناة.",
     "title": "إعدادات البيع الآجل",
-    "updatedAt": "آخر تعديل {{date}}"
+    "updatedAt": "آخر تعديل {{date}}",
+    "free_goods_cost_account": "تُحمَّل تكلفة البضاعة المجانية على",
+    "free_goods_cost_accountHint": "يسري على الفواتير الجديدة فقط.",
+    "freeGoodsAccount": {
+      "cogs": "تكلفة المبيعات",
+      "promotion_expense": "مصروف ترويج"
+    }
   },
   "seller": {
     "missingTitle": "لا توجد هوية ضريبية لهذا الفرع بتاريخ المستند.",

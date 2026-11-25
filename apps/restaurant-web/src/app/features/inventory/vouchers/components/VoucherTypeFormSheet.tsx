@@ -55,6 +55,7 @@ import {
 import {
   canEditBaseEffect,
   cleanPrefix,
+  offeredBaseEffects,
   voucherNumberExample,
   voucherTypeFormSchema,
   type VoucherTypeFormValues,
@@ -66,7 +67,6 @@ import {
 } from "../vouchers.queries";
 
 import {
-  BASE_EFFECTS_BY_DIRECTION,
   type BaseEffect,
   type UpdateVoucherTypeRequestDto,
   type VoucherDirection,
@@ -318,11 +318,19 @@ export function VoucherTypeFormSheet({
       },
     );
 
+  /*
+   * No new "purchase" type (a goods receipt
+   * does that); a type already set to it
+   * keeps it.
+   */
   const effects =
-    BASE_EFFECTS_BY_DIRECTION[
+    offeredBaseEffects(
       values.direction ??
-        defaultDirection
-    ];
+        defaultDirection,
+      isEdit
+        ? type?.baseEffect
+        : null,
+    );
 
   return (
     <FormSheet

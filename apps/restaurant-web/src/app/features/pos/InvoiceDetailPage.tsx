@@ -43,6 +43,10 @@ import {
 } from "../../lib/money";
 
 import {
+  useReportTimeZone,
+} from "../../lib/use-report-time-zone";
+
+import {
   DetailPageTemplate,
 } from "../../templates/DetailPageTemplate";
 
@@ -117,6 +121,7 @@ export function InvoiceDetailPage() {
   const reprint = useReprint();
   const restaurant = useRestaurantProfile();
   const invoice = query.data;
+  const reportZone = useReportTimeZone(invoice?.branch_id);
   const lines = invoice ? receiptLines(invoice, language) : [];
   const payments = invoice?.snapshot?.payments ?? [];
   const saleQr = useSaleQr("pos_invoice", invoice?.id);
@@ -154,6 +159,7 @@ export function InvoiceDetailPage() {
         money: (value) => format(value),
         qr: receiptQr(doc),
       }),
+      { lang: language, timeZone: reportZone },
     );
 
   return (

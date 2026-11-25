@@ -39,6 +39,10 @@ import {
 } from "./RatePage";
 
 import {
+  ReadyBoard,
+} from "./ReadyBoard";
+
+import {
   TableGuest,
 } from "./TableGuest";
 
@@ -89,6 +93,7 @@ function NotFound() {
  * /m/:branchCode   menu only (QR anywhere else)
  * /kiosk/:branch   the touch screen in the shop (device token, Q1 §4)
  * /o/:token        order status from a receipt QR (QR §1.4)
+ * /board/:branch   the order-ready TV (QR §1.4), branch code or id
  * /r/:branchCode   book a table (C1 §9)
  * /unsubscribe/:t  stop marketing messages (MKT §10)
  * /track/:token  follow a delivery (D2_MAP §5)
@@ -115,6 +120,7 @@ export default function App() {
         <Route path="/kiosk" element={<Kiosk />} />
         <Route path="/kiosk/:branchCode" element={<Kiosk />} />
         <Route path="/o/:token" element={<OrderTracker />} />
+        <Route path="/board/:branch" element={<ReadyBoard />} />
         <Route path="/r/:branchCode" element={<Booking />} />
         <Route path="/unsubscribe/:token" element={<Unsubscribe />} />
         <Route path="/track/:token" element={<Track />} />

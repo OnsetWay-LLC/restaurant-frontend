@@ -14,8 +14,19 @@ import {
 } from "lucide-react";
 
 import {
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
+
+import {
   useCan,
 } from "@onsetway/access-control";
+
+import {
+  PrinterEditor,
+  PrinterSetupWizard,
+  usePrinterDeviceSettings,
+} from "@onsetway/self-service";
 
 import {
   formatDateTime,
@@ -27,17 +38,10 @@ import {
   Badge,
   Button,
   EmptyState,
-  FormField,
   IconButton,
   InfoBanner,
-  Input,
   SegmentedControl,
-  Sheet,
-  SheetBody,
-  SheetContent,
-  SheetFooter,
   Spinner,
-  Switch,
   toast,
 } from "@onsetway/ui";
 
@@ -46,13 +50,11 @@ import {
 } from "./errors";
 
 import {
-  createPrinter,
   listPrintJobs,
   listPrinters,
   processPrintJobs,
   reprintJob,
   testPrinter,
-  updatePrinter,
   type PrintJob,
   type Printer,
 } from "./kds-tickets";
@@ -76,8 +78,27 @@ const STATUS_TONE: Record<string, "neutral" | "success" | "danger" | "warning" |
  * branch's kitchen printers. The real printer
  * driver is still to come: "mock" prints to a
  * log only.
+ *
+ * "Add printer" opens the same setup wizard as
+ * the admin app (kitchen tickets, this screen's
+ * station ticked), and shows only while the
+ * owner allows kitchen screens to add printers
+ * (Settings → Printers → adding from devices).
+ * "Edit" opens the same sections as tabs.
  */
-export function KitchenPrinting({ branchId }: { branchId: string }) {
+const printerSetupClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } } });
+
+const DRAFT_KEY = "onsetway:kds:printer-setup";
+
+export function KitchenPrinting(props: { branchId: string; stationId?: string }) {
+  return (
+    <QueryClientProvider client={printerSetupClient}>
+      <KitchenPrintingView {...props} />
+    </QueryClientProvider>
+  );
+}
+
+function KitchenPrintingView({ branchId, stationId }: { branchId: string; stationId?: string }) {
   const { t } = useTranslation("kds/kds");
   const canView = useCan("kds.print.view");
   const canReprint = useCan("kds.print.reprint");
@@ -89,6 +110,8 @@ export function KitchenPrinting({ branchId }: { branchId: string }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [editing, setEditing] = useState<Printer | "new" | null>(null);
   const key = `${branchId}|${status}`;
+  const deviceSettings = usePrinterDeviceSettings(branchId);
+  const canAdd = canManage && deviceSettings.data?.allow_add_from_kds !== false;
 
   const loadJobs = useCallback(
     () =>
@@ -130,6 +153,27 @@ export function KitchenPrinting({ branchId }: { branchId: string }) {
   };
 
   if (!canView) return <InfoBanner tone="info" title={t("kds.printing.noAccess")} />;
+
+  const closeSetup = () => {
+    setEditing(null);
+    void loadPrinters();
+  };
+
+  if (editing === "new") {
+    return (
+      <div className="flex flex-1 flex-col">
+        <PrinterSetupWizard compact branchId={branchId} purpose="kitchen_tickets" preset={stationId ? { stationIds: [stationId] } : undefined} draftKey={DRAFT_KEY} canManage={canManage} onDone={closeSetup} onCancel={() => setEditing(null)} />
+      </div>
+    );
+  }
+
+  if (editing) {
+    return (
+      <div className="flex flex-1 flex-col">
+        <PrinterEditor compact printerId={editing.id} branchId={branchId} canManage={canManage} onDone={closeSetup} onCancel={() => setEditing(null)} />
+      </div>
+    );
+  }
 
   const rows = jobs?.key === key ? jobs.rows : null;
   const printerRows = printers?.branchId === branchId ? printers.rows : null;
@@ -197,7 +241,7 @@ export function KitchenPrinting({ branchId }: { branchId: string }) {
       <section className="space-y-3">
         <div className="flex items-center gap-2">
           <h2 className="me-auto type-section-title text-fg">{t("kds.printing.printers")}</h2>
-          {canManage && (
+          {canAdd && (
             <Button size="sm" onClick={() => setEditing("new")}>
               <Plus aria-hidden="true" className="size-4" />
               {t("kds.printing.add")}
@@ -233,86 +277,6 @@ export function KitchenPrinting({ branchId }: { branchId: string }) {
           </ul>
         )}
       </section>
-
-      <PrinterSheet
-        branchId={branchId}
-        printer={editing}
-        onClose={() => setEditing(null)}
-        onSaved={() => {
-          setEditing(null);
-          void loadPrinters();
-        }}
-      />
     </div>
-  );
-}
-
-function PrinterSheet({ branchId, printer, onClose, onSaved }: { branchId: string; printer: Printer | "new" | null; onClose: () => void; onSaved: () => void }) {
-  const { t } = useTranslation("kds/kds");
-
-  return (
-    <Sheet open={printer !== null} onOpenChange={(open) => !open && onClose()}>
-      {printer && (
-        <SheetContent size="sm" title={printer === "new" ? t("kds.printing.add") : t("kds.printing.edit", { name: printer.name })} closeLabel={t("kds.close")}>
-          <PrinterForm key={printer === "new" ? "new" : printer.id} branchId={branchId} printer={printer === "new" ? null : printer} onSaved={onSaved} />
-        </SheetContent>
-      )}
-    </Sheet>
-  );
-}
-
-function PrinterForm({ branchId, printer, onSaved }: { branchId: string; printer: Printer | null; onSaved: () => void }) {
-  const { t } = useTranslation("kds/kds");
-  const [name, setName] = useState(printer?.name ?? "");
-  const [address, setAddress] = useState(printer?.address ?? "");
-  const [active, setActive] = useState(printer?.is_active ?? true);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const nameBad = name.trim().length < 2;
-
-  const save = async () => {
-    setBusy(true);
-    setError(null);
-
-    try {
-      if (printer) await updatePrinter(printer.id, { name: name.trim(), address: address.trim() || null, is_active: active });
-      else await createPrinter(branchId, { name: name.trim(), address: address.trim() || undefined });
-
-      toast.success(t("kds.saved"));
-      onSaved();
-    } catch (failure) {
-      setError(errorMessage(failure, "errors.action"));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <>
-      <SheetBody className="space-y-4">
-        {error && (
-          <div role="alert">
-            <InfoBanner tone="danger" title={error} />
-          </div>
-        )}
-        <FormField id="kds-printer-name" label={t("kds.printing.name")} required error={name && nameBad ? t("kds.printing.nameBad") : undefined}>
-          <Input maxLength={80} value={name} onChange={(event) => setName(event.target.value)} />
-        </FormField>
-        <FormField id="kds-printer-address" label={t("kds.printing.address")} description={t("kds.printing.addressHint")}>
-          <Input dir="ltr" maxLength={200} value={address} onChange={(event) => setAddress(event.target.value)} />
-        </FormField>
-        {printer && (
-          <label className="flex items-center justify-between gap-3 type-body text-fg">
-            {t("kds.printing.active")}
-            <Switch checked={active} onCheckedChange={setActive} aria-label={t("kds.printing.active")} />
-          </label>
-        )}
-      </SheetBody>
-      <SheetFooter>
-        <Button size="lg" isLoading={busy} disabled={nameBad} onClick={() => void save()}>
-          {t("kds.save")}
-        </Button>
-      </SheetFooter>
-    </>
   );
 }

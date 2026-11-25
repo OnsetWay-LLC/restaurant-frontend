@@ -25,6 +25,7 @@ import {
 } from "@onsetway/menu-renderer";
 
 import {
+  Badge,
   Button,
   FileDropzone,
   FormField,
@@ -117,6 +118,19 @@ function CardForm({
     useState<Names>(() => instructionsOf(card));
 
   const [
+    steps,
+    setSteps,
+  ] =
+    useState<Names>(() => ({ ...(card.preparation_steps ?? {}) }) as Names);
+
+  /*
+   * The server keeps the steps once its card
+   * carries the field.
+   */
+  const stepsConnected =
+    card.preparation_steps !== undefined;
+
+  const [
     vessel,
     setVessel,
   ] =
@@ -141,7 +155,7 @@ function CardForm({
     useState<File | null>(null);
 
   const body =
-    cardBody(card, { instructions, vessel, prep, cook });
+    cardBody(card, { instructions, vessel, prep, cook, steps });
 
   const dirty =
     Object.keys(body).length > 0 || Boolean(file);
@@ -153,7 +167,7 @@ function CardForm({
     minutesOk(prep) && minutesOk(cook);
 
   const tooLong =
-    Object.values(instructions).some((text) => text.length > TEXT_MAX);
+    [...Object.values(instructions), ...Object.values(steps)].some((text) => (text ?? "").length > TEXT_MAX);
 
   const photoUrl =
     mediaUrl(card.photo_url, apiMediaBase());
@@ -242,6 +256,26 @@ function CardForm({
             </FormField>
           )}
         </div>
+      </Section>
+
+      <Section
+        title={t("card.stepsTitle")}
+        description={t("card.stepsHint")}
+        aside={stepsConnected ? undefined : <Badge variant="neutral">{t("card.notConnected")}</Badge>}
+      >
+        <fieldset disabled={!editable || !stepsConnected}>
+          <NamesFields
+            id="card-steps"
+            label={t("card.steps")}
+            value={steps}
+            languages={languages}
+            max={TEXT_MAX}
+            multiline
+            optional
+            onChange={setSteps}
+          />
+        </fieldset>
+        {!stepsConnected && <p className="type-caption text-fg-secondary">{t("card.stepsPending")}</p>}
       </Section>
 
       <Section title={t("card.platingTitle")}>

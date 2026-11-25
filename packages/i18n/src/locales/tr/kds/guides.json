@@ -1,0 +1,275 @@
+{
+  "labels": {
+    "open": "Rehber",
+    "close": "Kapat",
+    "flows": "Burada neler yapabilirsiniz",
+    "tips": "İpuçları",
+    "result": "Sonuç:",
+    "example": "Örnek:",
+    "story": "Kullanıcı hikâyesi"
+  },
+  "pages": {
+    "live": {
+      "title": "Canlı mutfak panosu rehberi",
+      "intro": "Kasadan, masa QR’ından, kiosktan veya paket servisten mutfağa gönderilen siparişler burada fiş olarak, kendi istasyonuna yönlendirilmiş şekilde görünür. Her ürünün kendi düğmeleri vardır; işi tabak tabak işaretlersiniz.",
+      "story": "Hat aşçısı olarak, her siparişi istasyonuma ulaştığı anda görmek ve her tabağı pişirirken işaretlemek istiyorum ki hiçbir şey unutulmasın; servis koordinatörü olarak, neyin hazır olduğunu görmek istiyorum ki zamanında çıkarayım.",
+      "flows": {
+        "setup": {
+          "title": "Ekranı hazırlama",
+          "steps": {
+            "1": "“Şube”yi (birden fazla şubede çalışıyorsanız görünür) ve “İstasyon”u seçin ya da “Tüm istasyonlar”da bırakın. Bu cihaz ikisini de hatırlar.",
+            "2": "Ne gösterileceğini seçin: “Tüm açıklar”, “Pişiyor” (bekleyen veya pişen ürünler) ya da “Hazır” (servis bekleyen tabaklar).",
+            "3": "Her yeni fişte bir uyarı sesi, bir istasyon yoğunluğa girince iki ses duymak için “Sesi aç”a dokunun.",
+            "4": "Mutfak ekranında diğer her şeyi gizlemek için “Tam ekran”a dokunun."
+          },
+          "example": "Izgara ekranında: istasyon “Izgara”, “Tüm açıklar”, ses açık, tam ekran.",
+          "result": "Yeni fişler kendiliğinden gelir; “Canlı” bağlantının açık olduğunu, “Birkaç saniyede bir güncellenir” ise yetişmeye çalıştığını gösterir."
+        },
+        "cook": {
+          "title": "Bir ürünü pişirme: başla, hazır, bitti",
+          "steps": {
+            "1": "Fişi okuyun: sipariş numarası, masa veya sipariş türü, her ürünün miktarı ve adı, seçenekleri (+) ve not.",
+            "2": "Ürüne başlarken “Başla”ya dokunun; “Pişiyor” görünür.",
+            "3": "Tabak hazırlanınca “Hazır”a dokunun; “Hazır” görünür.",
+            "4": "Tabak pasodan çıkınca “Bitti”ye dokunun; “Servis edildi” görünür.",
+            "5": "Yanlışlıkla “Bitti”ye mi dokundunuz? Düğme görünürken üründe “Geri getir”e dokunun."
+          },
+          "example": "Sipariş #27, masa T4: 2 × Karışık ızgara. 12:05’te “Başla”, 12:14’te “Hazır”, garson alınca “Bitti”.",
+          "result": "Tüm ürünler servis edilince veya iptal olunca fiş panodan çıkar, satırlar “Arşiv”e geçer."
+        },
+        "void": {
+          "title": "Pişen bir ürünü iptal etme",
+          "steps": {
+            "1": "“Pişiyor” durumundaki üründe “İptal iste”ye dokunun.",
+            "2": "“Neden”i yazın (en az 3 karakter) ve “İptal iste”ye dokunun.",
+            "3": "Ürün “İptal istendi” gösterir; bir sorumlu “İptali onayla” veya “Kalsın”a dokunur."
+          },
+          "example": "Biftek ızgaraya konduktan sonra müşteri vazgeçti: neden “müşteri masada iptal etti”.",
+          "result": "Onaydan sonra ürün “İptal edildi” gösterir; hesabın değişmesi gerekiyorsa ekran kasiyerin güncellemesi gerektiğini bildirir."
+        },
+        "report": {
+          "title": "Tükenen ürünü veya fireyi bildirme",
+          "steps": {
+            "1": "Ürünün yanındaki “…” düğmesine dokunun.",
+            "2": "Artık yapamadığınız bir ürün için “Tükendi”yi ve “Neden”i seçip “Tükendi bildir”e dokunun.",
+            "3": "Atılan yiyecek için “Fire”yi ve “Neden”i seçin, “Miktar”ı girin (tüm ürün için boş bırakın), gerekirse “Not” ekleyin ve “Fire kaydet”e dokunun."
+          },
+          "example": "Balık bitti: “Tükendi”, neden “Stokta yok”. Yanmış bir pizza: “Fire”, neden “Yandı”, miktar 1.",
+          "result": "Tükenen ürün geri gelene kadar satılmaz; fire, kalite kontrolün incelemesi için kaydedilir."
+        },
+        "ticket": {
+          "title": "Bir fişin tamamını yönetme",
+          "steps": {
+            "1": "“Öncelik”: “Normal”, “Yüksek” veya “Acil”i seçip “Kaydet”e dokunun; acil fişler tüm ekranlarda en üste çıkar.",
+            "2": "“Başka istasyona taşı” (oklar simgesi): “İstasyon”u seçip onaylayın.",
+            "3": "“Yeniden yazdır” (yazıcı simgesi): “İstasyonun yazıcısı”nı bırakın ya da başka bir “Yazıcı” seçin.",
+            "4": "“Servisler”: “Bekletiliyor” durumundaki bir serviste göndermek için “Şimdi başlat”a, gönderilmiş birini durdurmak için “Beklet”e dokunun.",
+            "5": "“Fiş geçmişi” (saat simgesi): fişte kimin ne zaman ne yaptığı."
+          },
+          "example": "VIP masa: sipariş #31’i “Acil” yapın, sonra salatasını “Soğuk” istasyonuna taşıyın.",
+          "result": "Değişiklik tüm mutfak ekranlarında hemen görünür."
+        },
+        "recipe": {
+          "title": "Bir ürünün tarifini açma",
+          "steps": {
+            "1": "Ürünün adına veya yanındaki kitap simgesine dokunun.",
+            "2": "Fotoğrafa, hazırlık ve pişirme sürelerine, “Porsiyon:”, “Servis kabı:”, “Malzemeler”, “Hazırlanışı” ve “Sunum”a bakın."
+          },
+          "example": "3 × Tavuk döner siparişi: malzemeler 3 tabak için çarpılmış olarak görünür.",
+          "result": "Miktarlar sipariş edilen miktarı izler; başka bir sayı denemek için “Tarifler” görünümünü kullanın."
+        }
+      },
+      "tips": {
+        "1": "Fişin saati gönderildiği andan itibaren işler; “Ayarlar”daki istasyon sınırlarında önce sarıya (“Gecikiyor”), sonra kırmızıya (“Geç”) döner.",
+        "2": "Fişteki kırmızı “Alerji” şeridi her şeyden önce gelir: başlamadan okuyun.",
+        "3": "Kasiyer elinizdeki bir ürünü değiştirince “Onaylanacak değişiklikler” görünür: fişi kontrol edip “Anlaşıldı”ya dokunun. Kimse onaylamazsa bir yöneticiye haber verilir.",
+        "4": "“Geri getir” yalnızca “Bitti”den kısa süre sonrasına kadar mümkündür; sonrasında bunu yalnızca baş şef yapabilir.",
+        "5": "Görmediğiniz düğmeler yetki ister: öncelik ve taşıma, yeniden yazdırma, servis başlatma ve iptal onayı mutfak müdürü veya baş şef içindir."
+      }
+    },
+    "recipes": {
+      "title": "Tarif kitabı rehberi",
+      "intro": "Bu şubenin onaylı tüm tarifleri mutfak ekranında: yemekler ve hazırlıklar. Şubenin kendi onaylı kopyası varsa genel merkez tarifinin yerini alır.",
+      "story": "Şef olarak, onaylı tarifi tam miktarlarıyla önümde görmek istiyorum ki her tabak aynı tatta ve görünüşte olsun; baş şef olarak, yeni personelin bana sormadan onu izlemesini istiyorum.",
+      "flows": {
+        "find": {
+          "title": "Tarif bulma",
+          "steps": {
+            "1": "“Tarif ara”ya yazın.",
+            "2": "Listeyi daraltmak için “Tümü”, “Yemekler” veya “Hazırlıklar”ı seçin.",
+            "3": "Açmak için bir tarif kartına dokunun."
+          },
+          "example": "“humus” arayın ve sabah yapılan humus tabanını bulmak için “Hazırlıklar”ı seçin."
+        },
+        "read": {
+          "title": "Tarifi okuma ve ölçekleme",
+          "steps": {
+            "1": "Fotoğrafı, hazırlık ve pişirme dakikalarını, “Porsiyon:” ve “Servis kabı:”nı kontrol edin.",
+            "2": "“Kaç tabak?” (hazırlıklarda “Kaç parti?”) altında “Artır” veya “Azalt”a dokunun.",
+            "3": "“Malzemeler”i tartın: miktarlar seçtiğiniz sayıyı izler; “isteğe bağlı” olanlar atlanabilir.",
+            "4": "“Hazırlanışı”nı adım adım, ardından “Sunum”u izleyin."
+          },
+          "example": "6 tabak mercimek çorbası: “Artır”a beş kez dokunun, malzemeler 6 ile çarpılır.",
+          "result": "Hiçbir şey kaydedilmez: sayı yalnızca ekranda okuduğunuzu değiştirir."
+        }
+      },
+      "tips": {
+        "1": "“Bu şube için onaylı tarif yok”: bir tarif, restoran uygulamasındaki “Tarif onayları”nda onaylandıktan sonra burada görünür.",
+        "2": "“Henüz hazırlık adımı yok”: şef bunları tarif sayfasında “Sunum kartı” bölümüne ekler; o zamana kadar sunum talimatlarını izleyin.",
+        "3": "“Tarifleri göremezsiniz”: işletme sahibinden mutfak rolünüze tarifleri görme yetkisi vermesini isteyin.",
+        "4": "Fişten açılan tarif, sipariş edilen miktara göre ölçeklenmiş olarak gelir."
+      }
+    },
+    "overview": {
+      "title": "İstasyonlar rehberi",
+      "intro": "Şubedeki tüm istasyonların yükü tek bakışta, işi dağıtmak için önerilerle birlikte. Birkaç saniyede bir kendiliğinden yenilenir.",
+      "story": "Mutfak müdürü olarak, hangi istasyonun aşırı yüklü olduğunu görmek istiyorum ki siparişler gecikmeden işi taşıyayım veya yoğunluğu başlatayım.",
+      "flows": {
+        "read": {
+          "title": "Bir istasyonun yükünü okuma",
+          "steps": {
+            "1": "Her kart açık fişleri ve kaçının geciktiğini gösterir.",
+            "2": "“Yük”ü okuyun: yeşil normal, sarı %70’ten itibaren, kırmızı %100 ve üzeri.",
+            "3": "“Yoğunluk” rozeti istasyonun yoğunluk modunda olduğunu gösterir."
+          },
+          "example": "“Izgara”: 14 fiş, 3 geç, yük %120 (kırmızı); “Soğuk”: 4 fiş, yük %35."
+        },
+        "rush": {
+          "title": "Yoğunluğu başlatma veya bitirme",
+          "steps": {
+            "1": "İstasyonun kartında “Yoğunluğu başlat”a dokunun.",
+            "2": "Baskı geçince “Yoğunluğu bitir”e dokunun."
+          },
+          "example": "Cuma 20:00, ızgara dolup taşıyor: “Izgara”da “Yoğunluğu başlat”.",
+          "result": "Yoğunlukta istasyonun fişleri daha sıkışık gösterilir; elle başlatılan yoğunluk siz bitirene kadar açık kalır."
+        },
+        "share": {
+          "title": "İşi dağıtma",
+          "steps": {
+            "1": "“İşi dağıtmak için öneriler”i okuyun, örneğin “Izgara’dan Sıcak’a 2 fiş taşı”.",
+            "2": "“Canlı”ya gidin ve seçtiğiniz fişlerde “Başka istasyona taşı”yı kullanın."
+          },
+          "example": "%30 yükteki “Sıcak” istasyonuna 2 ızgara fişi taşıyın.",
+          "result": "Hiçbir şey kendiliğinden taşınmaz: kararı insanlar verir."
+        }
+      },
+      "tips": {
+        "1": "“Yoğunluğu başlat” ve “Yoğunluğu bitir” yalnızca istasyonları yapılandırabilenlere (mutfak müdürü, baş şef) görünür.",
+        "2": "Bir istasyon, “Ayarlar”daki “Yoğunluk başlangıcı” sayısına ulaşınca kendiliğinden de yoğunluğa girer.",
+        "3": "Hemen güncellemek için “Yenile”ye dokunun."
+      }
+    },
+    "printing": {
+      "title": "Mutfak yazdırma rehberi",
+      "intro": "Şubenin mutfak yazdırma işleri ve yazıcıları. Başarısız bir iş 3 kez yeniden denenir, sonra istasyonun yedek yazıcısına gönderilir.",
+      "story": "Mutfak müdürü olarak, her fişin doğru istasyonda yazdırılmasını ve hataların yedek yazıcıya gitmesini istiyorum ki bir yazıcı sıkıştığında hiçbir sipariş kaybolmasın.",
+      "flows": {
+        "jobs": {
+          "title": "Yazdırma işlerini izleme",
+          "steps": {
+            "1": "“Yazdırma işleri” altında “Tümü”, “Bekliyor”, “Yazdırıldı”, “Başarısız” veya “Yedeğe gönderildi”yi seçin.",
+            "2": "Her iş siparişi, yazıcıyı ve deneme sayısını gösterir.",
+            "3": "Bir işi tekrar yazdırmak için “Yeniden yazdır”a dokunun.",
+            "4": "Bekleyen kuyruğu yazıcılara göndermek için “Bekleyen işleri şimdi yazdır”a dokunun."
+          },
+          "example": "“Başarısız” filtresi: sipariş #42 ızgara yazıcısında 3 kez başarısız oldu; kâğıdı düzelttikten sonra “Yeniden yazdır”a dokunun.",
+          "result": "Yeniden yazdırılan işlerde “Yeniden yazdır” rozeti olur."
+        },
+        "add": {
+          "title": "Mutfak yazıcısı ekleme",
+          "steps": {
+            "1": "“Mutfak yazıcıları” altında “Yazıcı ekle”ye dokunun.",
+            "2": "“Ad”ı (en az 2 karakter) ve varsa ağ “Adres”ini girin.",
+            "3": "“Kullanımda”yı açık bırakıp “Kaydet”e dokunun.",
+            "4": "Test sayfası göndermek için yazıcıda “Dene”ye dokunun."
+          },
+          "example": "Ad “Izgara yazıcısı”, adres 192.168.1.50, kullanımda.",
+          "result": "Onu “Ayarlar” → “İstasyonlar”da istasyonlara atayın."
+        },
+        "edit": {
+          "title": "Yazıcıyı düzenleme veya kapatma",
+          "steps": {
+            "1": "Yazıcının yanındaki kaleme dokunun.",
+            "2": "Adı veya adresi değiştirin ya da “Kullanımda”yı kapatın, sonra “Kaydet”e dokunun."
+          },
+          "example": "Onarım sürerken “Bar yazıcısı”nı kapatın; “Kapalı” görünür."
+        }
+      },
+      "tips": {
+        "1": "Yazıcı yoksa fişler yalnızca ekranda görünür.",
+        "2": "“Test yazıcısı (yalnızca kayda yazar)” kâğıda hiçbir şey basmayan bir deneme yazıcısıdır.",
+        "3": "“Mutfak yazdırmaya erişiminiz yok.” rolünüzde yazdırma yetkisi olmadığı anlamına gelir.",
+        "4": "Ekleme, düzenleme, deneme ve “Bekleyen işleri şimdi yazdır” yazıcı yönetimi yetkisi ister."
+      }
+    },
+    "settings": {
+      "title": "Mutfak ayarları rehberi",
+      "intro": "Şube mutfağının zaman kuralları (hedef süre, saat renkleri, yoğunluk, geri getirme, servisler), her istasyonun kendi değerleri ve yazıcıları, ve bu cihazın yazıcısı ve kâğıdı.",
+      "story": "Baş şef olarak, her istasyonun ne kadar sürmesi gerektiğini ve saatin ne zaman uyaracağını belirlemek istiyorum ki ekip hangi siparişlerin geciktiğini tek bakışta görsün.",
+      "flows": {
+        "branch": {
+          "title": "Şube varsayılanlarını ayarlama",
+          "steps": {
+            "1": "“Şube varsayılanları” altında “Hedef süre (dakika)”yı girin.",
+            "2": "“Sarı eşik (hedefin %)” ve “Kırmızı eşik (hedefin %)”i ayarlayın; kırmızı sarıdan yüksek olmalıdır.",
+            "3": "“Yoğunluk başlangıcı (açık fiş)” ve “Yoğunluk bitişi (yoğunluk seviyesinin altında %)”i ayarlayın.",
+            "4": "“Geri getirme izni (saniye)” ve “Sonraki servis (saniye sonra)”yı ayarlayın.",
+            "5": "“Sonraki servisleri beklet”i açın veya kapatın, sonra “Kaydet”e dokunun."
+          },
+          "example": "Hedef 12 dakika, sarı %70, kırmızı %100, yoğunluk 15 fişten itibaren, geri getirme 90 saniye.",
+          "result": "Tüm fişlerin saatleri yeni değerleri izler."
+        },
+        "station": {
+          "title": "Bir istasyona kendi değerlerini ve yazıcılarını verme",
+          "steps": {
+            "1": "“İstasyonlar” altında bir istasyonun kalemine dokunun.",
+            "2": "Yalnızca farklı olanı doldurun: “Hedef süre (dakika)”, sarı, kırmızı, “Yoğunluk başlangıcı”. Şube değerini kullanmak için alanı boş bırakın.",
+            "3": "“Yazıcı”yı ve ondan farklı bir “Yedek yazıcı” seçin.",
+            "4": "“Kaydet”e dokunun."
+          },
+          "example": "“Izgara”: hedef 15 dakika, yazıcı “Izgara yazıcısı”, yedek “Paso yazıcısı”.",
+          "result": "Şubeden alınan değerlerde “Varsayılan” rozeti olur."
+        },
+        "device": {
+          "title": "Bu ekranın yazıcısını ve kâğıdını ayarlama",
+          "steps": {
+            "1": "“Yazıcı ve kâğıt” altında bu cihazın yazıcıya bağlanma şeklini seçin: “Sistem yazıcısı”, “Ağ yazıcısı”, “Bluetooth” veya “USB”.",
+            "2": "Ağ yazıcısı için “Yazıcı IP adresi” ve “Port”u girin.",
+            "3": "“Kâğıt”ı (80 mm, 58 mm, A4 veya A5) ve “Her yazdırmanın kopya sayısı”nı seçin.",
+            "4": "“Test sayfası yazdır”a dokunun."
+          },
+          "example": "Ağ yazıcısı 192.168.1.60, port 9100, 80 mm kâğıt, 1 kopya.",
+          "result": "Yalnızca bu cihazda kayıtlı."
+        }
+      },
+      "tips": {
+        "1": "“Bu ayarları görebilirsiniz ama değiştiremezsiniz.” rolünüzün istasyonları yapılandıramadığı anlamına gelir.",
+        "2": "Yedek yazıcı, ana yazıcıda 3 başarısız denemeden sonra kullanılır.",
+        "3": "İstasyon yazıcıları fişleri sunucu kuyruğu üzerinden basar; “Yazıcı ve kâğıt” yalnızca bu ekranın kendi bastıkları içindir.",
+        "4": "“Sonraki servisleri beklet” açıkken yalnızca ilk servis hemen gönderilir; diğerleri başlatılmayı bekler."
+      }
+    },
+    "archive": {
+      "title": "Mutfak arşivi rehberi",
+      "intro": "Mutfağın bitirdikleri: bir ürünün hazır olduğu, servis edildiği veya iptal edildiği her an, ayrıca otomatik arşivlenen eski satırlar.",
+      "story": "Mutfak müdürü olarak, her istasyonun ne yaptığına ve neyi iptal ettiğine geri bakmak istiyorum ki bir şikâyete yanıt vereyim veya bir vardiyayı kontrol edeyim.",
+      "flows": {
+        "search": {
+          "title": "Arşive bakma",
+          "steps": {
+            "1": "“Başlangıç” ve “Bitiş”i ayarlayın (varsayılan ikisi de bugün) ve “Yenile”ye dokunun.",
+            "2": "Yalnızca satırlarını görmek için üstten bir “İstasyon” seçin ya da “Tüm istasyonlar”.",
+            "3": "Tabloyu okuyun: “Saat”, “Sipariş”, “Ürün”, “Ne oldu” ve “İstasyon”."
+          },
+          "example": "Dünden bugüne, istasyon “Izgara”: sipariş #18, 1 × Kebap, 21:40’ta “İptal edildi”.",
+          "result": "En yeni satırlar önce gösterilir."
+        }
+      },
+      "tips": {
+        "1": "Başlangıç tarihi bitiş tarihiyle aynı veya ondan önce olmalıdır.",
+        "2": "Satırlar hazır, servis edilmiş veya iptal edilmiş olunca burada görünür; açık iş “Canlı”da kalır.",
+        "3": "“Otomatik arşivlendi”, gece işinin kapattığı eski satırları gösterir."
+      }
+    }
+  }
+}

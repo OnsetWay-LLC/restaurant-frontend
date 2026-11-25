@@ -5,6 +5,7 @@ import {
 import {
   Ban,
   CircleCheck,
+  CreditCard,
   MonitorSmartphone,
   RotateCw,
   TriangleAlert,
@@ -26,6 +27,7 @@ import {
 
 import {
   Badge,
+  Button,
   IconButton,
   Select,
   Table,
@@ -117,6 +119,19 @@ export function KioskOrdersPage() {
         title={t("kioskOrders.title")}
         description={t("kioskOrders.description")}
         total={rows.length}
+        primaryAction={
+          /*
+           * Development only: the Gateway's card
+           * reader simulator (approve / decline a
+           * kiosk card payment by hand).
+           */
+          import.meta.env.DEV ? (
+            <Button variant="outline" onClick={() => window.open("/__mock/card", "_blank", "noopener")}>
+              <CreditCard aria-hidden="true" className="size-4" />
+              {t("kioskOrders.cardSimulator")}
+            </Button>
+          ) : undefined
+        }
         filters={
           <div className="flex w-full flex-col gap-2 sm:flex-row">
             <BranchSelect value={branchId} onChange={setBranchId} />

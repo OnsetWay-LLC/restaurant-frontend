@@ -11,6 +11,7 @@ import {
   Plus,
   Power,
   PowerOff,
+  RotateCcw,
   ShieldX,
   Trash2,
 } from "lucide-react";
@@ -50,6 +51,8 @@ import {
   PageHeader,
   RowActionsMenu,
   ArchivedToggle,
+  ConfirmDialog,
+  toast,
   Select,
   StatusBadge,
   type DataTableColumnDef,
@@ -69,6 +72,7 @@ import {
 } from "../restaurant/restaurant.queries";
 
 import {
+  archivedFrom,
   filterBranchRows,
   orderBranchTree,
   parseContractType,
@@ -78,7 +82,9 @@ import {
 import {
   useBranchesOfType,
   useBranchList,
+  useArchivedBranches,
   useDeleteBranch,
+  useRestoreBranch,
 } from "./branches.queries";
 
 import {
@@ -208,7 +214,25 @@ export function BranchesListPage() {
     useListUrlState([
       "status",
       "contract_type",
+      "archived",
     ]);
+
+  /*
+   * "Show archived": deleted branches with
+   * history (?status=archived), added dimmed
+   * after the live ones. The filter and
+   * restore were asked from the backend
+   * (findings §8); until then the list
+   * answers an error and a note says so.
+   */
+  const showArchived =
+    tenant &&
+    list.filters.archived === "1";
+
+  const archivedQuery =
+    useArchivedBranches(
+      showArchived,
+    );
 
   const statusFilter =
     tenant &&
@@ -271,6 +295,15 @@ export function BranchesListPage() {
   const removeBranch =
     useDeleteBranch();
 
+  const [
+    restoring,
+    setRestoring,
+  ] =
+    useState<Branch | null>(null);
+
+  const restoreBranch =
+    useRestoreBranch();
+
   const locale =
     i18n.resolvedLanguage ??
     "en";
@@ -303,6 +336,38 @@ export function BranchesListPage() {
           },
         ),
       [branches, ofType.data, tenant, contractTypeFilter, locale, list.search, statusFilter],
+    );
+
+  const archived =
+    useMemo(
+      () => archivedFrom(archivedQuery.data, branches),
+      [archivedQuery.data, branches],
+    );
+
+  const archivedRows =
+    useMemo<BranchRow[]>(
+      () =>
+        showArchived
+          ? filterBranchRows(
+              archived.branches.map((branch) => ({
+                branch,
+                depth: 0,
+                parentName: null,
+                childCount: 0,
+              })),
+              {
+                search: list.search,
+                contractType: contractTypeFilter,
+              },
+            )
+          : [],
+      [showArchived, archived.branches, list.search, contractTypeFilter],
+    );
+
+  const allRows =
+    useMemo(
+      () => [...rows, ...archivedRows],
+      [rows, archivedRows],
     );
 
   const listQuery =
@@ -373,6 +438,29 @@ export function BranchesListPage() {
   const actions =
     (branch: Branch) => {
       const items: RowActionItem[] = [];
+
+      /*
+       * An archived branch: restore only.
+       */
+      if (branch.archivedAt) {
+        if (canUpdateAll) {
+          items.push({
+            id: "restore",
+            label: t("branches.restore.button"),
+            icon: <RotateCcw />,
+            onSelect: () =>
+              setRestoring(branch),
+          });
+        }
+
+        return items.length > 0 ? (
+          <RowActionsMenu
+            dir={i18n.dir()}
+            label={t("branches.actionsLabel", { name: branch.name })}
+            items={items}
+          />
+        ) : null;
+      }
 
       if (canEdit(branch)) {
         items.push({
@@ -501,6 +589,7 @@ export function BranchesListPage() {
                 row.original.branch
                   .status
               }
+              archived={Boolean(row.original.branch.archivedAt)}
             />
           ),
         },
@@ -598,7 +687,7 @@ export function BranchesListPage() {
           )}
           total={
             listQuery.data
-              ? rows.length
+              ? allRows.length
               : undefined
           }
           primaryAction={
@@ -666,11 +755,19 @@ export function BranchesListPage() {
                  * option the server doesn't have yet.
                  */
                 <ArchivedToggle
-                  checked={false}
-                  onCheckedChange={() => undefined}
-                  disabled
+                  checked={showArchived}
+                  onCheckedChange={(checked) =>
+                    list.setFilter(
+                      "archived",
+                      checked ? "1" : null,
+                    )
+                  }
                   label={tCommon("archived.show")}
-                  hint={tCommon("archived.notConnected")}
+                  hint={
+                    showArchived && archivedQuery.data && !archived.ignored
+                      ? `(${archived.branches.length})`
+                      : undefined
+                  }
                 />
               )}
             </div>
@@ -701,7 +798,7 @@ export function BranchesListPage() {
             list.clearAll
           }
           isEmpty={
-            rows.length === 0
+            allRows.length === 0
           }
           empty={{
             icon: (
@@ -726,13 +823,24 @@ export function BranchesListPage() {
         >
           <div
             aria-busy={
-              listQuery.isFetching
+              listQuery.isFetching ||
+              archivedQuery.isFetching
             }
           >
+            {showArchived && (archivedQuery.isError || archived.ignored) && (
+              <div className="p-4">
+                <InfoBanner
+                  tone="warning"
+                  icon={<Info />}
+                  title={t("branches.archived.unavailableTitle")}
+                  description={t("branches.archived.unavailableHint")}
+                />
+              </div>
+            )}
             {/* Desktop: table */}
             <div className="hidden md:block">
               <DataTable
-                data={rows}
+                data={allRows}
                 columns={columns}
                 enableSorting={false}
                 className="rounded-none border-0"
@@ -741,7 +849,7 @@ export function BranchesListPage() {
 
             {/* Phones: cards */}
             <ul className="divide-y divide-table-divider md:hidden">
-              {rows.map(
+              {allRows.map(
                 (row) => (
                   <li
                     key={
@@ -758,6 +866,7 @@ export function BranchesListPage() {
                           row.branch
                             .status
                         }
+                        archived={Boolean(row.branch.archivedAt)}
                       />
                     </div>
 
@@ -839,6 +948,37 @@ export function BranchesListPage() {
               </Link>
             ) : undefined
           }
+        />
+      )}
+
+      {restoring && (
+        <ConfirmDialog
+          key={restoring.id}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setRestoring(null);
+            }
+          }}
+          title={t("branches.restore.title", { name: restoring.name })}
+          description={t("branches.restore.description")}
+          cancelLabel={t("branches.restore.cancel")}
+          confirmLabel={t("branches.restore.confirm")}
+          confirmVariant="primary"
+          onConfirm={async () => {
+            await restoreBranch.mutateAsync(restoring.id);
+            toast.success(t("branches.restore.success", { name: restoring.name }));
+          }}
+          onConfirmError={(error) => {
+            const code = toApiError(error).code;
+            const generic = i18n.t("errors:server.GENERIC");
+
+            toast.error(
+              code
+                ? i18n.t(`errors:server.${code}`, { defaultValue: generic })
+                : generic,
+            );
+          }}
         />
       )}
 
@@ -1021,8 +1161,10 @@ function LocaleCell({
 
 function BranchStatusBadge({
   status,
+  archived = false,
 }: {
   status: BranchStatus;
+  archived?: boolean;
 }) {
   const {
     t,
@@ -1030,6 +1172,14 @@ function BranchStatusBadge({
     useTranslation(
       "restaurant/organization",
     );
+
+  if (archived) {
+    return (
+      <StatusBadge status="inactive">
+        {i18n.t("common:archived.badge")}
+      </StatusBadge>
+    );
+  }
 
   return (
     <StatusBadge

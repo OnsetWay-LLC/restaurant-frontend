@@ -3,28 +3,17 @@ import { describe, expect, it } from "vitest";
 import {
   accountingScopeProblem,
   actorCanManageRole,
-  cfoBlocksRole,
-  cfoConflict,
+  currentCfoUserId,
   fixedScopeOf,
   isCfoActor,
 } from "./assign-role";
 
-describe("CFO is a role on its own", () => {
-  it("blocks any other role for a CFO", () => {
-    expect(cfoConflict("ACCOUNTANT", ["CFO"])).toBe("cfoHasOnlyCfo");
-    expect(cfoBlocksRole("CASHIER", ["CFO"])).toBe(true);
-  });
-
-  it("blocks CFO for someone who already has another role", () => {
-    expect(cfoConflict("CFO", ["CASHIER"])).toBe("cfoNeedsNoOtherRoles");
-    expect(cfoBlocksRole("CFO", ["BRANCH_MANAGER", "CFO"])).toBe(true);
-  });
-
-  it("allows CFO alone, and other roles together", () => {
-    expect(cfoConflict("CFO", [])).toBeNull();
-    expect(cfoConflict("CFO", ["CFO"])).toBeNull();
-    expect(cfoConflict("CASHIER", ["WAITER"])).toBeNull();
-    expect(cfoConflict(null, ["CFO"])).toBeNull();
+describe("CFO with other roles (2026-11-15)", () => {
+  it("reads the current holder from a 409 CFO_ALREADY_ASSIGNED", () => {
+    expect(currentCfoUserId({ current_cfo_user_id: "u-1" })).toBe("u-1");
+    expect(currentCfoUserId({ details: { current_cfo_user_id: "u-2" } })).toBe("u-2");
+    expect(currentCfoUserId({ code: "CFO_ALREADY_ASSIGNED" })).toBeNull();
+    expect(currentCfoUserId(null)).toBeNull();
   });
 });
 

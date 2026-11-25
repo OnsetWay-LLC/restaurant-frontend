@@ -15,10 +15,48 @@ import {
   deleteWarehouse,
 } from "./warehouses.api";
 
+import {
+  useCallback,
+} from "react";
+
+import {
+  useTranslation,
+} from "@onsetway/i18n";
+
+import {
+  useBranchContext,
+} from "../../../branch/branch-context";
+
+import {
+  autoStoreBranch,
+} from "./warehouse-logic";
+
 import type {
   CreateWarehouseRequestDto,
   UpdateWarehouseRequestDto,
+  Warehouse,
 } from "./warehouses.types";
+
+/*
+ * The server names each branch store in
+ * Arabic ("ستور <branch>"): shown in the
+ * reader's language ("Store — <branch>").
+ * A store the owner renamed keeps its name.
+ */
+function useStoreNaming() {
+  const { branches } = useBranchContext();
+  const { t } = useTranslation("restaurant/inventory");
+
+  return useCallback(
+    (warehouse: Warehouse): Warehouse => {
+      const branchName = branches.find((branch) => branch.id === warehouse.branchId)?.name ?? null;
+      const branch = autoStoreBranch(warehouse, branchName);
+
+      return branch ? { ...warehouse, name: t("warehouses.storeOf", { branch }) } : warehouse;
+    },
+    [branches, t],
+  );
+}
 
 /*
  * ["inventory", "warehouses"] covers the
@@ -34,9 +72,12 @@ export const warehousesKeys = {
 };
 
 export function useWarehouses(enabled = true) {
+  const name = useStoreNaming();
+
   return useQuery({
     queryKey: warehousesKeys.list,
     queryFn: () => listWarehouses(),
+    select: (list) => list.map(name),
     enabled,
   });
 }
@@ -46,17 +87,23 @@ export function useWarehouses(enabled = true) {
  * ("Show archived").
  */
 export function useArchivedWarehouses(enabled: boolean) {
+  const name = useStoreNaming();
+
   return useQuery({
     queryKey: warehousesKeys.archived,
     queryFn: () => listWarehouses("archived"),
+    select: (list) => list.map(name),
     enabled,
   });
 }
 
 export function useWarehouse(warehouseId: string) {
+  const name = useStoreNaming();
+
   return useQuery({
     queryKey: warehousesKeys.detail(warehouseId),
     queryFn: () => getWarehouse(warehouseId),
+    select: name,
   });
 }
 

@@ -198,7 +198,7 @@ export function PaymentSheet({ order, ctl, method: initial, shareId, shareAmount
         // Device → Printer and paper: print the receipt as soon as it is paid.
         if (result.order.status === "paid" && posPrinter().autoPrint) {
           if (result.provisional) printProvisional(result.order, result.payments);
-          else void print(result.order.id);
+          else void print(result.order.id, result.order.tracker_token);
         }
       },
       // P1 §1: not enough stock for the unsent items — nothing was paid
@@ -223,7 +223,7 @@ export function PaymentSheet({ order, ctl, method: initial, shareId, shareAmount
         footer={
           <>
             {paid && (
-              <Button variant="outline" onClick={() => void (done.provisional ? printProvisional(done.order, done.payments) : print(done.order.id))}>
+              <Button variant="outline" onClick={() => void (done.provisional ? printProvisional(done.order, done.payments) : print(done.order.id, done.order.tracker_token))}>
                 {done.provisional ? t("offline.printProvisional") : t("panel.print")}
               </Button>
             )}

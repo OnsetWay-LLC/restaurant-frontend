@@ -377,6 +377,14 @@
       "card_commission": {
         "title": "Kart komisyonu",
         "description": "Bankanın kart ödemeleri için aldığı ücret."
+      },
+      "income_tax_expense": {
+        "title": "Gelir vergisi gideri",
+        "description": "Yılın gelir vergisi; gelir vergisi beyanı onaylandığında kaydedilir."
+      },
+      "income_tax_payable": {
+        "title": "Ödenecek gelir vergisi",
+        "description": "Ödenene kadar vergi dairesine borçlu olunan gelir vergisi."
       }
     },
     "locked": "Bu hesaplar bu defter için sabittir",
@@ -607,7 +615,11 @@
       "fromSourceTitle": "Otomatik fiş ({{module}})",
       "fromSourceDescription": "Burada değil, kaynak belgesinden düzeltilir veya ters kaydedilir.",
       "closingTitle": "Yıl sonu kapanış fişi",
-      "closingDescription": "Korumalı: yalnızca yıl yeniden açılarak geri alınır."
+      "closingDescription": "Korumalı: yalnızca yıl yeniden açılarak geri alınır.",
+      "cashVariance": {
+        "title": "Kasa farkı",
+        "description": "Farklı bir kasa sayımı onaylandığında otomatik kaydedildi: eksik kasa açığı hesabına, fazla kasa fazlası hesabına gider."
+      }
     },
     "history": {
       "created": "Oluşturuldu",
@@ -939,7 +951,10 @@
       "reference": "Referans",
       "description": "Açıklama",
       "status": "Durum",
-      "entry": "Fiş"
+      "entry": "Fiş",
+      "refundOf": "İade kaynağı",
+      "openReturn": "Tedarikçi iadesini aç",
+      "debitNoteRefund": "Tedarikçi borç dekontuna karşı iade"
     },
     "partyTypes": {
       "supplier": "Tedarikçi",
@@ -982,6 +997,48 @@
       "tooLong": "Çok uzun.",
       "reasonShort": "En az 3 karakter.",
       "amountTooBig": "Tutar en fazla 999.999.999.999,9999 olabilir."
+    },
+    "payFrom": {
+      "hint": {
+        "payment": {
+          "any": "Yalnızca uygun hesapları görmek için bir ödeme yöntemi seçin.",
+          "cash": "Nakit bir kasadan ödenir (kodu 1101 ile başlar).",
+          "bank": "Bu yöntem bir banka hesabından ödenir (kodu 1102 ile başlar).",
+          "bankOrCollection": "Bir banka hesabından (1102) veya tahsilat hesabından (1103) ödenir."
+        },
+        "receipt": {
+          "any": "Yalnızca uygun hesapları görmek için bir ödeme yöntemi seçin.",
+          "cash": "Nakit bir kasaya tahsil edilir (kodu 1101 ile başlar).",
+          "bank": "Bir banka hesabına tahsil edilir (kodu 1102 ile başlar).",
+          "bankOrCollection": "Bir banka hesabına (1102) veya tahsilat hesabına (1103) tahsil edilir."
+        }
+      },
+      "noneForMethod": "Bu şubenin defterinde «{{method}}» için uygun hesap yok",
+      "noneForMethodHint": {
+        "any": "Başka bir ödeme yöntemi seçin.",
+        "cash": "Nakit için bir kasa hesabı gerekir (kodu 1101 ile başlar). Hesap planına ekleyin veya başka bir yöntem seçin.",
+        "bank": "Bu yöntem için bir banka hesabı gerekir (kodu 1102 ile başlar). Hesap planına ekleyin veya «Nakit» seçin.",
+        "bankOrCollection": "Bu yöntem için bir banka hesabı (1102) veya tahsilat hesabı (1103) gerekir. Hesap planına ekleyin veya «Nakit» seçin."
+      },
+      "problems": {
+        "noBook": {
+          "title": "Bu şubenin defterleri henüz kurulmadı",
+          "description": "Ödemeler için şubenin muhasebe defteri gerekir. Muhasebeciden Muhasebe › Defterler bölümünden kurmasını isteyin; ardından kasalar ve bankalar burada görünür."
+        },
+        "noAccess": {
+          "title": "Bu şubenin hesaplarını göremezsiniz",
+          "description": "Ödeme hesabını seçmek için hesap planını görme yetkisi gerekir. Yöneticinizden veya muhasebeciden isteyin."
+        },
+        "error": {
+          "title": "Hesaplar yüklenemedi",
+          "description": "Bağlantıyı kontrol edip tekrar deneyin."
+        },
+        "noCash": {
+          "title": "Bu şubenin defterinde kasa veya banka hesabı yok",
+          "description": "Hesap planında 1101 altına bir kasa veya 1102 altına bir banka hesabı ekleyin, sonra buraya dönün."
+        }
+      },
+      "retry": "Tekrar dene"
     }
   },
   "parties": {
@@ -2440,6 +2497,244 @@
       "releaseTitle": "Bu kilit kaldırılsın mı?",
       "releaseDescription": "Onaylı beyanname değişmez.",
       "released": "Kilit kaldırıldı."
+    }
+  },
+  "integrity": {
+    "title": "Muhasebe bütünlük kontrolü",
+    "description": "Defterlerin stok, tedarikçiler ve mizan ile uyumlu olup olmadığını kontrol eder. Yalnızca okuma: hiçbir şey değiştirilmez. 0,01'in altındaki farklar yok sayılır.",
+    "recheck": "Yeniden kontrol et",
+    "checking": "Kontrol ediliyor…",
+    "checkedAt": "Son kontrol: {{time}}",
+    "empty": "Gösterilecek kontrol yok",
+    "overall": {
+      "okTitle": "Her şey uyumlu",
+      "okDescription": "Tüm kontroller başarılı.",
+      "problemTitle": "Bazı kontroller ilgi gerektiriyor",
+      "problemDescription": "İlgi gerektiren kontroller: {{count}}. Aşağıdaki kartları inceleyin."
+    },
+    "states": {
+      "ok": "Tamam",
+      "problem": "Sorun",
+      "failed": "Kontrol başarısız",
+      "disabled": "Etkin değil"
+    },
+    "count": "Bulunan: {{count}}",
+    "firstOnly": "{{count}} kayıttan yalnızca ilk {{shown}} gösteriliyor.",
+    "failed": "Bu kontrol çalıştırılamadı. Diğer kontroller etkilenmez.",
+    "note": "Not:",
+    "openInvoice": "Faturayı aç",
+    "openMovements": "Hareketleri gör",
+    "checks": {
+      "unbalanced_entries": {
+        "title": "Dengesiz yevmiye kayıtları",
+        "hint": "Toplam borcu toplam alacağına eşit olmayan kayıtlar."
+      },
+      "unposted_values": {
+        "title": "Kaydı olmayan değerler",
+        "hint": "Değeri olan ancak kaydı olmayan stok hareketleri veya satış faturaları. Muhasebe etkinleştirilmeden önceki hareketler burada görünebilir; eski veriler için bu beklenen bir durumdur."
+      },
+      "stock_value_vs_ledger": {
+        "title": "Stok değeri ve stok hesabı",
+        "hint": "Eldeki stok değeri, defteri kebirdeki stok hesabı bakiyesine eşit olmalıdır. Stok düzeltmesinden önce kaydedilen veresiye satış faturaları, bir düzeltmeye karar verilene kadar burada fark olarak görünebilir."
+      },
+      "party_balances": {
+        "title": "Tedarikçi bakiyeleri",
+        "hint": "Her tedarikçinin belgelere göre bakiyesi, defteri kebirdeki bakiyesine eşit olmalıdır. Şimdilik yalnızca tedarikçiler."
+      },
+      "grni": {
+        "title": "Teslim alınmış, faturalanmamış",
+        "hint": "Teslim alınmış ama henüz faturalanmamış mallar. Bu kontrol henüz etkin değil."
+      },
+      "goods_in_transit": {
+        "title": "Yoldaki mallar",
+        "hint": "Yoldaki mallar hesabı, hâlâ yolda olan transferlerin değerine eşit olmalıdır."
+      },
+      "trial_balance": {
+        "title": "Mizan",
+        "hint": "Toplam borç toplam alacağa eşit olmalıdır."
+      }
+    },
+    "columns": {
+      "entry": "Kayıt",
+      "date": "Tarih",
+      "totalDebit": "Toplam borç",
+      "totalCredit": "Toplam alacak",
+      "linesDebit": "Satırların borcu",
+      "linesCredit": "Satırların alacağı",
+      "kind": "Tür",
+      "movementType": "Hareket türü",
+      "value": "Değer",
+      "open": "Aç",
+      "supplier": "Tedarikçi",
+      "documentsBalance": "Belgelere göre bakiye",
+      "ledgerBalance": "Defteri kebir bakiyesi",
+      "difference": "Fark",
+      "stockValue": "Stok değeri",
+      "transitValue": "Yoldaki transferler",
+      "accounts": "Karşılaştırılan hesaplar"
+    },
+    "kinds": {
+      "stock_movement": "Stok hareketi",
+      "sales_invoice": "Satış faturası",
+      "other": "Diğer"
+    },
+    "movementTypes": {
+      "receive": "Giriş",
+      "issue": "Çıkış",
+      "waste": "Fire",
+      "adjustment": "Düzeltme",
+      "transfer": "Transfer",
+      "count": "Sayım",
+      "production": "Üretim",
+      "supplier_return": "Tedarikçiye iade",
+      "other": "Diğer"
+    }
+  },
+  "incomeTax": {
+    "title": "Gelir vergisi",
+    "description": "Yılın gelir vergisini defterlerden hesaplayın: kâr, ilaveler ve indirimler ile devreden zarar. Onay, vergi kaydını işler.",
+    "internalTitle": "İç beyan — hiçbir yere gönderilmez",
+    "internalDescription": "Bu yalnızca defterler için bir iç hesaplamadır. Resmî beyannameyi vergi portalında kendiniz verin.",
+    "noBook": "Henüz açık bir muhasebe defteri yok",
+    "noBookHint": "Önce merkez defterini Muhasebe › Defterler bölümünden kurun.",
+    "tabs": {
+      "period": "Beyan",
+      "returns": "Kayıtlı beyanlar",
+      "rates": "Oranlar"
+    },
+    "status": {
+      "draft": "Taslak",
+      "approved": "Onaylandı",
+      "voided": "İptal edildi"
+    },
+    "periodLine": "{{from}} – {{to}}",
+    "entryLink": "Kayıt {{number}}",
+    "voidedBecause": "İptal edildi: {{reason}}",
+    "newPeriod": "Yeni beyan",
+    "rateMissing": "Gelir vergisi oranı belirlenmedi",
+    "rateMissingHint": "Önce oranı «Oranlar» bölümünde belirleyin; sistemde varsayılan yasal oran yoktur.",
+    "setRates": "Oranları belirle",
+    "form": {
+      "title": "Dönem ve düzeltmeler",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "toHint": "Kayıt bu tarihi taşır.",
+      "loss": "Devreden zarar",
+      "lossHint": "Önceki yıllardan henüz kullanılmamış zarar (elle girilir). Bu yılın kârı kadar kullanılır.",
+      "advance": "Peşin ödemeler",
+      "advanceHint": "Yıl içinde mahsuben ödenmiş vergi; borçtan düşülür.",
+      "notes": "Notlar"
+    },
+    "adjustments": {
+      "title": "Vergi düzeltmeleri",
+      "hint": "Vergi dairesinin kabul etmediği giderleri ekleyin, vergiden istisna gelirleri düşün.",
+      "add": "Düzeltme ekle",
+      "none": "Düzeltme yok: vergiye tabi kâr, muhasebe kârıdır.",
+      "kind": "Düzeltme türü",
+      "kinds": {
+        "add_back": "İlave (+)",
+        "deduction": "İndirim (−)"
+      },
+      "remove": "{{number}}. düzeltmeyi kaldır",
+      "label": "Açıklama",
+      "amount": "Tutar",
+      "examples": {
+        "add_back": "ör. Kabul edilmeyen cezalar",
+        "deduction": "ör. İstisna gelir"
+      }
+    },
+    "fixToSee": "Rakamları görmek için dönemi ve düzeltmeleri tamamlayın.",
+    "calculating": "Güncelleniyor…",
+    "figures": {
+      "title": "Vergi nasıl hesaplanır",
+      "accountingProfit": "Muhasebe kârı (gelir tablosu)",
+      "addBacks": "İlaveler",
+      "deductions": "İndirimler",
+      "profitBeforeLosses": "Zararlar öncesi kâr",
+      "lossUsed": "Kullanılan devreden zarar",
+      "taxableProfit": "Vergiye tabi kâr",
+      "incomeTax": "Gelir vergisi",
+      "nationalContribution": "Ulusal katkı",
+      "advancePayments": "Peşin ödemeler",
+      "netDue": "Net ödenecek",
+      "lossToCarry": "Devredecek kalan zarar"
+    },
+    "ratePercent": "%{{rate}}",
+    "netKinds": {
+      "due": "Vergi dairesine ödenecek.",
+      "credit": "Alacak bakiyesi: peşin ödemeler vergiden fazla.",
+      "nothing": "Ödenecek bir şey yok."
+    },
+    "entry": {
+      "title": "Onayda yapılacak kayıt",
+      "postedTitle": "İşlenen kayıt",
+      "dated": "{{date}} tarihli (dönem sonu).",
+      "account": "Hesap",
+      "debit": "Borç",
+      "credit": "Alacak",
+      "noneZero": "Kayıt yok: vergi sıfır.",
+      "none": "Rakamlar hesaplandığında kayıt burada görünür."
+    },
+    "pay": {
+      "title": "Vergiyi ödemek",
+      "description": "Bir tediye fişiyle ödeyin: «Bir hesap» seçin, ardından ödenecek gelir vergisi hesabını (2102002) seçin.",
+      "action": "Fişlere git"
+    },
+    "unsaved": "Kaydedilmemiş değişiklikler",
+    "void": "İptal et",
+    "saveDraft": "Taslağı kaydet",
+    "approve": "Onayla ve işle",
+    "saveBeforeApprove": "Önce taslağı kaydedin, sonra onaylayın.",
+    "previewHint": "Taslağı kaydedene kadar hiçbir şey kaydedilmez.",
+    "saved": "Taslak kaydedildi.",
+    "confirm": {
+      "approve": {
+        "title": "Bu beyan onaylansın mı?",
+        "description": "Rakamlar yeniden hesaplanır ve vergi kaydı {{date}} tarihiyle işlenir. Vergi sıfırsa kayıt oluşmaz.",
+        "action": "Onayla",
+        "done": "Beyan onaylandı."
+      },
+      "void": {
+        "title": "Bu beyan iptal edilsin mi?",
+        "descriptionApproved": "Kaydı ters çevrilir ve dönem yeniden hazırlanabilir.",
+        "descriptionDraft": "Taslak artık sayılmaz ve dönem yeniden hazırlanabilir.",
+        "action": "İptal et",
+        "done": "Beyan iptal edildi."
+      }
+    },
+    "voidReason": "Neden",
+    "voidReasonHint": "En az 3 karakter.",
+    "mappingMissing": "Gelir vergisi hesapları bu defterde bağlı değil",
+    "mappingMissingHint": "Hesap eşleştirmeleri bölümünde «Gelir vergisi gideri» ve «Ödenecek gelir vergisi» hesaplarını bağlayın, sonra buraya dönün.",
+    "returns": {
+      "empty": "Henüz kayıtlı beyan yok",
+      "emptyHint": "Bir dönem hazırlayıp taslak olarak kaydedin.",
+      "period": "Dönem",
+      "status": "Durum",
+      "entry": "Kayıt",
+      "openEntry": "Aç"
+    },
+    "rates": {
+      "title": "Oranlar",
+      "description": "Bu defterin oranları, yüzde olarak. Elle belirlenir; vergi danışmanınızla kontrol edin.",
+      "noDefault": "Varsayılan yasal oran yoktur: bu defterin oranını girin.",
+      "incomeTax": "Gelir vergisi oranı (%)",
+      "percentHint": "0 ile 100 arasında, ör. 20.",
+      "national": "Ulusal katkı (%)",
+      "nationalHint": "İsteğe bağlı. Uygulanmıyorsa boş bırakın.",
+      "save": "Oranları kaydet",
+      "saved": "Oranlar kaydedildi.",
+      "readOnly": "Oranları yalnızca dönem hazırlayabilen kişi değiştirebilir."
+    },
+    "errors": {
+      "date": "Geçerli bir tarih girin.",
+      "period": "«Başlangıç», «Bitiş»ten önce olmalıdır.",
+      "amount": "0 veya daha büyük, en fazla 4 ondalıklı bir tutar girin.",
+      "tooLong": "Metin çok uzun.",
+      "labelRequired": "Düzeltmeyi açıklayın.",
+      "adjustmentAmount": "0'dan büyük bir tutar girin.",
+      "rateRequired": "Oranı girin.",
+      "rate": "0 ile 100 arasında bir yüzde girin."
     }
   }
 }

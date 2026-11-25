@@ -2,9 +2,11 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
 } from "react";
 
 import {
+  Barcode,
   Building2,
   Lightbulb,
   Lock,
@@ -22,6 +24,26 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  useCan,
+} from "@onsetway/access-control";
+
+import {
+  useErrorToast,
+  FormAlertBox,
+} from "@onsetway/app-kit";
+
+import {
+  addItemBarcode,
+  barcodeShapeValid,
+  guessBarcodeType,
+} from "../../../purchasing/barcodes/pur-barcodes";
+
+import {
+  PUR,
+} from "../../../purchasing/purchasing-permissions";
+
+import {
+  Button,
   Combobox,
   FormField,
   InfoBanner,
@@ -105,6 +127,8 @@ export function ItemFormSheet({
   onOpenChange,
   item,
   onCreated,
+  inline = false,
+  initialName,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -115,6 +139,21 @@ export function ItemFormSheet({
   item: Item | null;
 
   onCreated?: (item: Item) => void;
+
+  /*
+   * Shown as a box inside another form (a
+   * recipe's «New stock item») instead of a
+   * second sheet on top: same fields, same
+   * checks. `open` is then always true and
+   * onOpenChange(false) means «done / cancel».
+   */
+  inline?: boolean;
+
+  /*
+   * A new item started from another form:
+   * what was typed there.
+   */
+  initialName?: string;
 }) {
   const {
     t,
@@ -139,6 +178,29 @@ export function ItemFormSheet({
   const createItem =
     useCreateItem();
 
+  /*
+   * X4: an optional barcode for the base unit,
+   * sent right after the item is saved (its
+   * route needs the item's id). Other units'
+   * barcodes are added from the item's
+   * "Purchase barcodes" tab.
+   */
+  const canAddBarcode =
+    useCan(PUR.barcodeManage);
+
+  const showError =
+    useErrorToast();
+
+  const [
+    barcode,
+    setBarcode,
+  ] =
+    useState("");
+
+  const barcodeBad =
+    barcode.trim() !== "" &&
+    !barcodeShapeValid(barcode);
+
   const updateItem =
     useUpdateItem(
       item?.id ?? "",
@@ -156,8 +218,8 @@ export function ItemFormSheet({
               allowNegativeStock:
                 item.allowNegativeStock,
             }
-          : NEW_ITEM,
-      [item],
+          : { ...NEW_ITEM, name: initialName?.trim() ?? "" },
+      [item, initialName],
     );
 
   const {
@@ -308,6 +370,8 @@ export function ItemFormSheet({
             return;
           }
 
+          if (barcodeBad) return;
+
           const created =
             await createItem.mutateAsync(
               toCreateItemRequest(
@@ -321,9 +385,27 @@ export function ItemFormSheet({
             }),
           );
 
+          const code =
+            barcode.trim();
+
+          if (canAddBarcode && code) {
+            try {
+              await addItemBarcode(created.id, {
+                barcode: code,
+                uom_id: values.baseUomId,
+                barcode_type: guessBarcodeType(code),
+                is_primary: true,
+              });
+            } catch (error) {
+              toast.warning(t("items.form.barcodeFailed"));
+              showError(error);
+            }
+          }
+
           onCreated?.(created);
         }
 
+        setBarcode("");
         onOpenChange(false);
       },
     );
@@ -335,40 +417,8 @@ export function ItemFormSheet({
         )
       : null;
 
-  return (
-    <FormSheet
-      open={open}
-      onOpenChange={onOpenChange}
-      title={
-        isEdit
-          ? t("items.form.editTitle", {
-              name: item.name,
-            })
-          : t("items.form.createTitle")
-      }
-      description={
-        isEdit
-          ? undefined
-          : t(
-              "items.form.createDescription",
-            )
-      }
-      submitLabel={
-        isEdit
-          ? t("common.save")
-          : t("items.form.create")
-      }
-      submitDisabled={
-        !changed ||
-        (!isEdit &&
-          !lookups.canViewUnits)
-      }
-      isSubmitting={isSubmitting}
-      isDirty={isDirty}
-      alert={alert}
-      onSubmit={onSubmit}
-      size="md"
-    >
+  const fields = (
+    <>
       <FormField
         id="item-name"
         label={t("items.fields.name")}
@@ -494,6 +544,38 @@ export function ItemFormSheet({
               </FormField>
             )}
           />
+
+          {canAddBarcode && (
+            <FormField
+              id="item-barcode"
+              label={t("items.fields.barcode")}
+              description={
+                barcode.trim() && !barcodeBad
+                  ? t("items.form.barcodeDetected", { type: t(`items.form.barcodeTypes.${guessBarcodeType(barcode)}`) })
+                  : t("items.form.barcodeHint")
+              }
+              error={barcodeBad ? t("items.form.barcodeShape") : undefined}
+            >
+              <div className="relative">
+                <Barcode
+                  aria-hidden="true"
+                  className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-fg-muted"
+                />
+                <Input
+                  id="item-barcode"
+                  dir="ltr"
+                  autoComplete="off"
+                  spellCheck={false}
+                  inputMode="text"
+                  maxLength={60}
+                  className="ps-9 font-mono"
+                  placeholder="6221031234567"
+                  value={barcode}
+                  onChange={(event) => setBarcode(event.target.value.replace(/\s+/g, ""))}
+                />
+              </div>
+            </FormField>
+          )}
 
           <div className="flex gap-3 rounded-card border border-brand-primary/20 bg-brand-soft px-4 py-3">
             <Lightbulb
@@ -685,6 +767,103 @@ export function ItemFormSheet({
           </label>
         )}
       />
+    </>
+  );
+
+  if (inline) {
+    return (
+      <div
+        className="space-y-4 rounded-card border border-border bg-surface-muted/40 p-4"
+        onKeyDown={(event) => {
+          /*
+           * Enter saves the item, not the form
+           * this box sits in.
+           */
+          const target = event.target as HTMLElement;
+
+          /*
+           * Enter in a list box (the unit) picks
+           * the option; it doesn't save.
+           */
+          if (event.key === "Enter" && target.tagName === "INPUT" && target.getAttribute("role") !== "combobox") {
+            event.preventDefault();
+            void onSubmit();
+          }
+        }}
+      >
+        <div>
+          <p className="type-body-sm font-semibold text-fg">{t("items.form.createTitle")}</p>
+          <p className="type-caption text-fg-secondary">{t("items.form.createDescription")}</p>
+        </div>
+        <FormAlertBox alert={alert} />
+        {fields}
+        <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-3">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setBarcode("");
+              onOpenChange(false);
+            }}
+          >
+            {t("common.cancel")}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            isLoading={isSubmitting}
+            disabled={!changed ||
+        (!isEdit && barcodeBad) ||
+        (!isEdit && !lookups.canViewUnits)}
+            onClick={() => void onSubmit()}
+          >
+            {t("items.form.create")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <FormSheet
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) setBarcode("");
+        onOpenChange(next);
+      }}
+      title={
+        isEdit
+          ? t("items.form.editTitle", {
+              name: item.name,
+            })
+          : t("items.form.createTitle")
+      }
+      description={
+        isEdit
+          ? undefined
+          : t(
+              "items.form.createDescription",
+            )
+      }
+      submitLabel={
+        isEdit
+          ? t("common.save")
+          : t("items.form.create")
+      }
+      submitDisabled={
+        !changed ||
+        (!isEdit && barcodeBad) ||
+        (!isEdit &&
+          !lookups.canViewUnits)
+      }
+      isSubmitting={isSubmitting}
+      isDirty={isDirty}
+      alert={alert}
+      onSubmit={onSubmit}
+      size="md"
+    >
+      {fields}
     </FormSheet>
   );
 }

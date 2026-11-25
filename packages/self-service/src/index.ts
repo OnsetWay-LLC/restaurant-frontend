@@ -109,3 +109,9 @@ export * from "./performance/performance.api";
 export * from "./performance/performance.queries";
 export * from "./performance/components/review-ui";
 export * from "./performance/components/MyReviewsPanel";
+
+// printers (K1 + printer setup wizard, 2026-11-23)
+export * from "./printer-setup";
+
+// table bookings: call / WhatsApp the guest (2026-11-25)
+export * from "./reservations";

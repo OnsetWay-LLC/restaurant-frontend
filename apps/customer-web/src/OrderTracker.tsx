@@ -1,43 +1,50 @@
 import {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-
-import {
-  BellRing,
-  ChefHat,
-  CircleCheck,
-  CircleX,
-  Clock,
-} from "lucide-react";
-
-import {
   useParams,
+  useSearchParams,
 } from "react-router-dom";
-
-import {
-  guestError,
-  trackOrder,
-  type Tracker,
-} from "./guest-api";
 
 import {
   useGuestText,
 } from "./guest-text";
 
 import {
+  GuestFrame,
   Loading,
   Message,
 } from "./guest-ui";
 
-const ICONS = {
-  confirmed: Clock,
-  in_kitchen: ChefHat,
-  ready: BellRing,
-  completed: CircleCheck,
-  cancelled: CircleX,
-} as const;
+import {
+  isFinal,
+  stageIndex,
+  trackerLineKey,
+  trackerPickup,
+  trackerStageLabelKey,
+  trackerTone,
+} from "./order-progress-logic";
+
+import {
+  AlertMe,
+} from "./OrderProgress";
+
+import {
+  useReadyAlert,
+} from "./use-ready-alert";
+
+import {
+  OrderCard,
+} from "./OrderCard";
+
+import {
+  batchItems,
+} from "./table-pager-logic";
+
+import {
+  useTracker,
+} from "./use-tracker";
+
+import {
+  useTrackerLook,
+} from "./use-tracker-look";
 
 /*
  * ==========================================
@@ -45,67 +52,54 @@ const ICONS = {
  * ==========================================
  *
  * The QR on a kiosk or takeaway receipt: the
- * order number and where it is, refreshed as the
- * server asks. The phone buzzes once when it is
- * ready.
+ * same order card as the table's pager (number,
+ * time, four steps, where it is, the dishes
+ * with a chip each when the server sends them),
+ * refreshed as the server asks. «Alert me»
+ * unlocks the sound; when it's ready the phone
+ * rings and buzzes until touched, the green
+ * panel says where to collect it and the tab's
+ * title shows it. It wears the restaurant's
+ * menu look (logo, colours, fonts) like the
+ * table's pager (use-tracker-look.ts).
  */
 export function OrderTracker() {
   const { token = "" } = useParams();
-  const { t, dir, language } = useGuestText();
-  const [data, setData] = useState<Tracker | null>(null);
-  const [failure, setFailure] = useState<string | null>(null);
-  const buzzed = useRef(false);
+  const { t } = useGuestText();
+  const [search] = useSearchParams();
+  const { data, failure } = useTracker(token);
+  const look = useTrackerLook(data, search.get("b"));
 
-  useEffect(() => {
-    let stop = false;
-    let timer = 0;
-
-    const load = () => {
-      trackOrder(token)
-        .then((next) => {
-          if (stop) return;
-
-          setData(next);
-          setFailure(null);
-
-          if (next.vibrate && !buzzed.current) {
-            buzzed.current = true;
-            navigator.vibrate?.([300, 150, 300]);
-          }
-
-          if (next.status !== "completed" && next.status !== "cancelled") timer = window.setTimeout(load, Math.max(3, next.poll_after_seconds || 5) * 1000);
-        })
-        .catch((error) => {
-          if (stop) return;
-
-          setFailure(guestError(t, error));
-          timer = window.setTimeout(load, 15_000);
-        });
-    };
-
-    load();
-
-    return () => {
-      stop = true;
-      window.clearTimeout(timer);
-    };
-  }, [token, t]);
+  useReadyAlert(data?.status ?? null, data?.order_no ?? null, data?.vibrate === true);
 
   if (!data && failure) return <Message title={t("guest.cantOpen")} body={failure} />;
 
-  if (!data) return <Loading />;
+  if (!data || !look.ready) return <Loading />;
 
-  const Icon = ICONS[data.status] ?? Clock;
+  const pickup = trackerPickup(data);
+  const status = data.status;
+  const ready = status === "ready";
 
   return (
-    <div dir={dir} lang={language} className="flex min-h-full flex-col items-center justify-center gap-5 bg-white px-8 text-center text-neutral-900">
-      <Icon aria-hidden="true" className={`size-20 ${data.status === "ready" ? "animate-bounce text-emerald-600" : "text-neutral-500"}`} />
-      <p className="text-lg text-neutral-600">{t("tracker.yourOrder")}</p>
-      <p className="text-6xl font-bold tabular-nums">{data.order_no}</p>
-      <p aria-live="polite" className={`rounded-full px-6 py-2 text-xl font-bold ${data.status === "ready" ? "bg-emerald-100 text-emerald-900" : "bg-neutral-100"}`}>
-        {t(`tracker.status.${data.status}`)}
-      </p>
-      {failure && <p className="text-sm text-neutral-500">{failure}</p>}
-    </div>
+    <GuestFrame branding={look.branding} name={look.restaurantName} reach>
+      <section className="flex w-full flex-col items-center gap-4" aria-label={t("tracker.yourOrder")}>
+        {!isFinal(status) && !ready && <AlertMe />}
+
+        <OrderCard
+          title={data.order_no ? t("tracker.batchTitle", { number: data.order_no }) : t("tracker.yourOrder")}
+          at={data.created_at}
+          current={stageIndex(status)}
+          stopped={status === "cancelled"}
+          labelOf={(stage) => t(trackerStageLabelKey(stage, pickup))}
+          ready={ready}
+          readyLine={t(trackerLineKey("ready", pickup))}
+          line={t(trackerLineKey(status, pickup))}
+          tone={trackerTone(status)}
+          items={batchItems(data)}
+        />
+
+        {failure && <p className="text-sm text-(--mr-muted)">{failure}</p>}
+      </section>
+    </GuestFrame>
   );
 }

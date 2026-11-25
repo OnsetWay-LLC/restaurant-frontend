@@ -4,7 +4,8 @@
     "cancel": "Abbrechen",
     "saving": "Wird gespeichert…",
     "actions": "Aktionen",
-    "actionsFor": "Aktionen für {{name}}"
+    "actionsFor": "Aktionen für {{name}}",
+    "close": "Schließen"
   },
   "suppliers": {
     "title": "Lieferanten",
@@ -201,13 +202,18 @@
       "allow_future_receipt_date": {
         "title": "Eingangsdatum nach heute erlauben",
         "hint": "Aus: Ein Wareneingang mit zukünftigem Datum kann nicht gespeichert oder gebucht werden."
+      },
+      "default_tax_group_code": {
+        "title": "Standard-Steuergruppe für Angebote",
+        "hint": "Gilt für einen Angebotsartikel, wenn weder das Angebot noch die Lieferantenvereinbarung eine nennt (Lieferanten werden nicht gefragt). Im Zweifel „Steuerfrei“ wählen."
       }
     },
     "errors": {
       "percent": "Geben Sie einen Prozentsatz von 0 bis 100 ein (bis zu 2 Dezimalstellen).",
       "amount": "Geben Sie einen Betrag ab 0 ein (bis zu 4 Dezimalstellen).",
       "days": "Geben Sie ganze Tage im zulässigen Bereich ein."
-    }
+    },
+    "noDefaultTax": "Nicht festgelegt"
   },
   "contacts": {
     "hint": "Die Personen, mit denen Sie zu tun haben. Angebotsanfragen gehen an die E-Mail des Lieferanten, danach an den Hauptkontakt.",
@@ -286,13 +292,14 @@
       "unit": "Einheit",
       "price": "Vereinbarter Preis",
       "taxGroup": "Steuergruppe",
-      "code": "Artikelnummer des Lieferanten",
+      "code": "Artikelcode auf den Rechnungen des Lieferanten (optional)",
       "minQty": "Mindestbestellmenge",
       "lead": "Lieferzeit (Tage)",
       "validFrom": "Preis gültig ab",
       "validTo": "Preis gültig bis",
       "preferred": "Bevorzugter Lieferant für diesen Artikel",
-      "notes": "Notizen"
+      "notes": "Notizen",
+      "codeHint": "Z. B. OIL-1L-ZT, so wie der Lieferant ihn schreibt. Leer lassen, wenn unbekannt."
     },
     "errors": {
       "item": "Wählen Sie einen Artikel.",
@@ -377,7 +384,9 @@
       "payment_allocated": "Zahlung zugeordnet",
       "payment_voided": "Zahlung annulliert",
       "created_from_return": "Aus einer Rücksendung erstellt",
-      "other": "Aktualisierung"
+      "other": "Aktualisierung",
+      "supplier_replied": "Lieferant hat geantwortet",
+      "supplier_file_uploaded": "Lieferant hat eine Datei angehängt"
     },
     "statusFilter": "Status",
     "allStatuses": "Alle Status",
@@ -447,7 +456,8 @@
       "duplicateLine": "Derselbe Artikel mit derselben Einheit kommt doppelt vor. Fassen Sie sie zusammen.",
       "tooLong": "Zu lang."
     },
-    "reasonHintLong": "5 bis 500 Zeichen."
+    "reasonHintLong": "5 bis 500 Zeichen.",
+    "entries": "Buchungen"
   },
   "requests": {
     "title": "Bedarfsanforderungen",
@@ -526,7 +536,24 @@
     "validUntil": "Gültig bis",
     "leadTime": "Liefertage",
     "cancelTitle": "{{number}} stornieren?",
-    "cancelDescription": "Die Links der Lieferanten nehmen keine Antworten mehr an."
+    "cancelDescription": "Die Links der Lieferanten nehmen keine Antworten mehr an.",
+    "emailError": {
+      "SUPPLIER_EMAIL_MISSING": "Dieser Lieferant hat keine E-Mail. Tragen Sie sie im Lieferantenprofil ein und senden Sie erneut.",
+      "RFQ_BASE_URL_NOT_CONFIGURED": "Der Lieferantenlink ist auf dem Server nicht eingerichtet. Wenden Sie sich an den Support.",
+      "EMAIL_DELIVERY_FAILED": "Die E-Mail konnte nicht gesendet werden. Prüfen Sie die Adresse und versuchen Sie es erneut.",
+      "other": "Senden fehlgeschlagen ({{code}})."
+    },
+    "taxNotSet": "Keine Steuergruppe für diesen Artikel: in der Zeile, in der Lieferantenvereinbarung oder als Standard in den Einkaufseinstellungen festlegen.",
+    "quoteMode": {
+      "lines": "Preise",
+      "file": "Datei",
+      "both": "Preise + Datei"
+    },
+    "supplierTotal": "Summe:",
+    "pricesFromFile": "Preise müssen noch aus der Datei erfasst werden",
+    "downloadFile": "{{name}} herunterladen",
+    "repliedAt": "Geantwortet",
+    "supplierNotes": "Notizen des Lieferanten"
   },
   "orders": {
     "title": "Bestellungen",
@@ -578,7 +605,23 @@
     "expired": "Dieser Link ist abgelaufen",
     "invalid": "Dieser Link ist ungültig",
     "failed": "Diese Seite kann derzeit nicht geöffnet werden",
-    "askRestaurant": "Bitten Sie das Restaurant um einen neuen Link."
+    "askRestaurant": "Bitten Sie das Restaurant um einen neuen Link.",
+    "taxNotSet": "Ihr Angebot konnte wegen einer Einstellung beim Restaurant nicht gespeichert werden. Bitte kontaktieren Sie das Restaurant.",
+    "files": {
+      "title": "Angebot anhängen (optional)",
+      "hint": "Statt Preise einzutippen, oder zusätzlich, können Sie Ihre eigene Angebotsdatei anhängen.",
+      "choose": "Datei hier ablegen oder auswählen",
+      "uploading": "Wird hochgeladen…",
+      "limits": "PDF, Bild, Excel, CSV oder Word · bis 10 MB · bis zu {{count}} Dateien",
+      "badType": "Dieser Dateityp wird nicht akzeptiert. Verwenden Sie PDF, JPG, PNG, Excel, CSV oder Word.",
+      "tooLarge": "Die Datei ist größer als 10 MB.",
+      "tooMany": "Sie können bis zu {{count}} Dateien anhängen.",
+      "remove": "{{name}} entfernen",
+      "removeShort": "Datei entfernen"
+    },
+    "total": "Angebotssumme (optional)",
+    "totalHint": "Die Summe in Ihrer Datei, falls angehängt.",
+    "needPriceOrFile": "Geben Sie mindestens einen Preis ein oder hängen Sie eine Datei an."
   },
   "receipts": {
     "title": "Wareneingänge",
@@ -728,10 +771,27 @@
       "amount": "Geben Sie einen Betrag ab 0 ein (bis zu 4 Dezimalstellen).",
       "account": "Wählen Sie ein Aufwandskonto für die Dienstleistung.",
       "description": "Beschreiben Sie die Dienstleistung.",
-      "tooMuch": "Die Menge übersteigt das noch nicht Berechnete."
+      "tooMuch": "Die Menge übersteigt das noch nicht Berechnete.",
+      "freeQty": "Gratismenge von 0 oder mehr eingeben (bis 4 Nachkommastellen).",
+      "freeNeedsReceipt": "Gratismenge nur bei Positionen aus einem Wareneingang."
     },
     "priceVariance": "Eingangskosten {{cost}} · Differenz {{diff}} ({{pct}} %). Wird beim Speichern gegen die Preistoleranz geprüft.",
-    "priceVarianceNoPct": "Eingangskosten {{cost}} · Differenz {{diff}}. Wird beim Speichern gegen die Preistoleranz geprüft."
+    "priceVarianceNoPct": "Eingangskosten {{cost}} · Differenz {{diff}}. Wird beim Speichern gegen die Preistoleranz geprüft.",
+    "paidQty": "Bezahlte Menge",
+    "freeQty": "Gratismenge",
+    "freeQtyHint": "Optional. Zusätzlich zur bezahlten Menge, ohne Steuer.",
+    "totalQty": "Gesamt {{total}} = bezahlt {{paid}} + gratis {{free}}",
+    "freeCostAdjustment": "Kosten gesenkt um",
+    "receiptLines": {
+      "title": "Positionen im Wareneingang {{number}}",
+      "qtys": "Erhalten {{received}} · berechnet {{invoiced}} · offen {{open}}",
+      "fullyInvoiced": "Vollständig berechnet",
+      "onInvoice": "Bereits auf dieser Rechnung",
+      "nothingOpen": "Alle Positionen dieses Wareneingangs sind bereits berechnet. Wählen Sie einen anderen.",
+      "close": "Schließen",
+      "add_one": "{{count}} Position hinzufügen",
+      "add_other": "{{count}} Positionen hinzufügen"
+    }
   },
   "payments": {
     "title": "Zahlungen",
@@ -774,8 +834,17 @@
       "card": "Karte",
       "wallet": "Wallet"
     },
-    "noCash": "Keine Kassen- oder Bankkonten vorhanden",
-    "noCashHint": "Richten Sie zuerst das Buch dieser Filiale ein: Buchhaltung › Bücher."
+    "payInvoice": "Rechnung {{number}} bezahlen",
+    "invoice": "Rechnung",
+    "referenceHint": "Überweisungs- oder Schecknummer oder Kartenfreigabecode.",
+    "details": {
+      "title": "Zahlung {{number}}",
+      "description": "Woher die Zahlung kam und was sie beglichen hat.",
+      "open": "Zahlung {{number}} öffnen",
+      "entry": "Journalbuchung",
+      "accountUnknown": "Das Konto ist für diese Zahlung nicht verfügbar.",
+      "accountHidden": "Zum Anzeigen des Kontos ist die Berechtigung für Belege nötig."
+    }
   },
   "returns": {
     "title": "Einkaufsretouren",
@@ -808,7 +877,46 @@
     "cancelDescription": "Die Retoure wird nicht verwendet. Es wurde kein Bestand bewegt.",
     "reverseTitle": "{{number}} stornieren?",
     "reverseDescription": "Der Bestand kommt zurück, Vorsteuer und Belastungsanzeige werden aufgehoben und auf Rechnungen verrechnete Gutschriften freigegeben. Geben Sie den Grund an.",
-    "reversed": "Rücksendung {{number}} storniert."
+    "reversed": "Rücksendung {{number}} storniert.",
+    "reverse": "Rücksendung stornieren",
+    "value": {
+      "cost": "Zurückgegebene Kosten",
+      "tax": "Stornierte Vorsteuer",
+      "total": "Wert der Rücksendung",
+      "legacyHint": "Vor der Bewertung zu Kosten gebucht: Belegsumme.",
+      "refunded": "Bar erstattet",
+      "refundable": "Noch erstattbar"
+    },
+    "links": {
+      "stock": "Lagerausgang",
+      "stockOpen": "Ausgabebeleg öffnen",
+      "debitNote": "Lastschrift",
+      "debitNoteOpen": "Lastschrift öffnen"
+    },
+    "refund": {
+      "button": "Barerstattung",
+      "title": "Barerstattung für {{number}}",
+      "description": "Der Lieferant zahlt bar oder auf das Bankkonto zurück. Ein Einnahmebeleg mit Buchung wird erstellt.",
+      "submit": "Erstattung erfassen",
+      "done": "Erstattung als Einnahmebeleg {{number}} erfasst.",
+      "book": "Filialbuch",
+      "bookHint": "Dieses Lager hat keine Filiale: Wählen Sie, wessen Kasse oder Bank das Geld erhält.",
+      "pickBook": "Filiale wählen",
+      "left": "Erstattbar: {{amount}}",
+      "tooMuch": "Nicht mehr als {{amount}}.",
+      "cashAccount": "Eingang auf",
+      "cashHint": "Ein Kassen- oder Bankkonto der Filiale.",
+      "date": "Erstattungsdatum"
+    },
+    "errors": {
+      "hasRefund": "Für diese Rücksendung gibt es eine Barerstattung. Stornieren Sie zuerst den Einnahmebeleg.",
+      "notPosted": "Die Rücksendung ist nicht gebucht.",
+      "exceedsCredit": "Mehr als der erstattbare Rest ({{amount}}).",
+      "exceedsCreditNoAmount": "Mehr als der erstattbare Rest.",
+      "supplierMismatch": "Die Erstattung muss vom Lieferanten der Rücksendung kommen.",
+      "linkInvalid": "Diese Erstattung kann nicht mit der Rücksendung verknüpft werden. Seite neu laden und erneut versuchen."
+    },
+    "reverseAfterRefund": "Für diese Rücksendung gibt es eine Barerstattung. Stornieren Sie zuerst den Einzahlungsbeleg, um sie rückgängig zu machen."
   },
   "debitNotes": {
     "title": "Belastungsanzeigen",
@@ -1216,6 +1324,9 @@
     "openOrders": "Noch in offenen Bestellungen",
     "openRemaining": "{{qty}} offen",
     "ofItem": "Barcodes von {{name}}",
-    "supplierHint": "Barcodes des Artikels dieses Lieferanten, in {{unit}}."
+    "supplierHint": "Barcodes des Artikels dieses Lieferanten, in {{unit}}.",
+    "pickSupplierFirst": "Dieser Artikel hat keinen bevorzugten Lieferanten. Wählen Sie zuerst den Lieferanten und scannen Sie dann erneut.",
+    "findByScan": "Suchen",
+    "scannedItem": "Artikel über Barcode {{code}} gefunden."
   }
 }

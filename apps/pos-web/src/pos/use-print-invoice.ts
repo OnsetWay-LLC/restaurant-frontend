@@ -33,7 +33,12 @@ import {
   provisionalReceiptHtml,
   type ReceiptEinvoice,
   type ReceiptRating,
+  type ReceiptTracker,
 } from "./print";
+
+import {
+  trackerUrl,
+} from "./tracker-link";
 
 import {
   fetchInvoiceQr,
@@ -117,8 +122,21 @@ export function usePrintInvoice() {
     [t],
   );
 
+  /*
+   * The pager: "track your order" QR when the
+   * order has a tracker token.
+   */
+  const trackerFor = useCallback(
+    (token: string | null | undefined): ReceiptTracker | undefined => {
+      const url = trackerUrl(token);
+
+      return url ? { url, label: t("invoice.trackOrder"), qr: qrPath(url) } : undefined;
+    },
+    [t],
+  );
+
   const render = useCallback(
-    (invoice: Invoice, stamp?: string, rating?: ReceiptRating, einvoice?: ReceiptEinvoice) => {
+    (invoice: Invoice, stamp?: string, rating?: ReceiptRating, einvoice?: ReceiptEinvoice, tracker?: ReceiptTracker) => {
       const language = i18n.language;
 
       printHtml(
@@ -130,6 +148,7 @@ export function usePrintInvoice() {
           stamp ? t("invoice.copy", { stamp }) : undefined,
           rating,
           einvoice,
+          tracker,
         ),
       );
     },
@@ -147,30 +166,30 @@ export function usePrintInvoice() {
   );
 
   const print = useCallback(
-    async (orderId: string) => {
+    async (orderId: string, trackerToken?: string | null) => {
       try {
         const [invoice, rating] = await Promise.all([getOrderInvoice(orderId), ratingFor(orderId)]);
 
-        render(invoice, undefined, rating, await einvoiceFor(invoice));
+        render(invoice, undefined, rating, await einvoiceFor(invoice), trackerFor(trackerToken));
       } catch (error) {
         showError(error);
       }
     },
-    [render, ratingFor, einvoiceFor],
+    [render, ratingFor, einvoiceFor, trackerFor],
   );
 
   const reprint = useCallback(
-    async (orderId: string, terminalId: string) => {
+    async (orderId: string, terminalId: string, trackerToken?: string | null) => {
       try {
         const invoice = await getOrderInvoice(orderId);
         const [copy, rating] = await Promise.all([reprintInvoice(invoice.id, terminalId), ratingFor(orderId)]);
 
-        render(copy.invoice, String(copy.copy_no), rating, await einvoiceFor(copy.invoice));
+        render(copy.invoice, String(copy.copy_no), rating, await einvoiceFor(copy.invoice), trackerFor(trackerToken));
       } catch (error) {
         showError(error);
       }
     },
-    [render, ratingFor, einvoiceFor],
+    [render, ratingFor, einvoiceFor, trackerFor],
   );
 
   return { print, reprint, printProvisional };

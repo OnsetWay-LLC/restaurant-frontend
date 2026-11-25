@@ -136,7 +136,12 @@
     "toleranceHint": "Quanto uma porção pode variar. Padrão 5%.",
     "portionRange": "Porção permitida: {{min}} – {{max}}",
     "notes": "Observações",
-    "saved": "Salvo"
+    "saved": "Salvo",
+    "inputLabel": "Peso total que entra no lote",
+    "inputHint": "Tudo o que entrou num lote de teste real, na unidade de rendimento. Ex.: 6,6 kg.",
+    "inputFilled": "Preenchido com o total dos ingredientes ({{qty}}). Altere se o lote real foi diferente.",
+    "outputLabel": "Peso que saiu de facto",
+    "outputHint": "O que saiu pronto do mesmo lote depois de cozinhar. Ex.: 5,2 kg → rendimento real 79%."
   },
   "ingredients": {
     "title": "Ingredientes",
@@ -167,7 +172,9 @@
     "removed": "Ingrediente removido",
     "edit": "Alterar {{name}}",
     "remove": "Remover {{name}}",
-    "duplicate": "Este ingrediente já está na receita. Altere antes a quantidade."
+    "duplicate": "Este ingrediente já está na receita. Altere antes a quantidade.",
+    "create": "Novo artigo de stock",
+    "createNamed": "Adicionar «{{name}}» como artigo de stock"
   },
   "warnings": {
     "title": "Confira antes de enviar",
@@ -177,7 +184,8 @@
     "DUPLICATE_INGREDIENT": "O mesmo produto está em duas linhas: considere juntá-las",
     "OUTPUT_ABOVE_INPUT": "A saída é maior que a entrada",
     "YIELD_VARIANCE": "O rendimento real está longe do esperado",
-    "YIELD_DATA_MISSING": "Uma receita de preparo precisa da entrada e da saída do lote antes da aprovação"
+    "YIELD_DATA_MISSING": "Uma receita de preparo precisa da entrada e da saída do lote antes da aprovação",
+    "goToIngredients": "Ir para os ingredientes"
   },
   "errors": {
     "positive": "Digite um número maior que zero.",
@@ -331,7 +339,12 @@
     "portionFromRecipe": "A porção vem da receita e é alterada lá.",
     "saved": "Ficha de empratamento salva",
     "minutes_one": "{{count}} minuto",
-    "minutes_other": "{{count}} minutos"
+    "minutes_other": "{{count}} minutos",
+    "stepsTitle": "Modo de preparação",
+    "stepsHint": "Os passos de confeção que o ecrã da cozinha mostra com a receita. Um passo por linha.",
+    "steps": "Passos de preparação",
+    "notConnected": "Não ligado",
+    "stepsPending": "Guardar os passos aguarda o servidor. Até lá, escreva-os abaixo nas instruções de empratamento."
   },
   "auto86": {
     "title": "Auto 86",
@@ -515,7 +528,10 @@
     "warnings": {
       "YIELD_VARIANCE": "O que saiu está longe do planejado.",
       "COST_MISSING": "Um ingrediente estava sem custo, então o custo real é maior."
-    }
+    },
+    "reopenOrderFirst": "Reabra primeiro a ordem",
+    "reopenOrderFirstHint": "A ordem de produção {{order}} está fechada. Reabri-la estorna o lançamento de variação; depois estorne este lote.",
+    "reopenOrderFirstHintNoNumber": "A sua ordem de produção está fechada. Reabri-la estorna o lançamento de variação; depois estorne este lote."
   },
   "report": {
     "title": "Custo da comida",

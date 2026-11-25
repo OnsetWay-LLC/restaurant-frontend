@@ -228,6 +228,27 @@ function OverridesTab({ policy }: { policy: Policy }) {
   );
 }
 
+/*
+ * A branch's history of the key: the server
+ * reads it per branch (branch_id required).
+ */
+function HistoryTab({ policy }: { policy: Policy }) {
+  const { t } = useGt();
+  const [branch, setBranch] = useState("");
+  const query = usePolicyHistory(policy.policy_key, branch);
+
+  return (
+    <div className="space-y-3">
+      <FilterBox wide><BranchSelect value={branch} onChange={setBranch} /></FilterBox>
+      {branch ? (
+        <VersionsTable policy={policy} rows={query.data ?? []} query={query} />
+      ) : (
+        <p className="type-body-sm text-fg-secondary">{t("policies.historyPickBranch")}</p>
+      )}
+    </div>
+  );
+}
+
 function TimelineTab({ policy }: { policy: Policy }) {
   const { t } = useGt();
   const branches = useBranchNames();
@@ -282,7 +303,6 @@ export function PolicyDetailPage() {
   const policies = usePolicies();
   const policy = (policies.data ?? []).find((row) => row.id === id);
   const versions = usePolicyVersions(policy?.id);
-  const history = usePolicyHistory(policy?.policy_key);
   const [editing, setEditing] = useState(false);
 
   if (policies.isPending) return <Skeleton className="h-64 w-full" />;
@@ -318,7 +338,7 @@ export function PolicyDetailPage() {
             },
             { value: "overrides", label: t("policies.tabs.overrides"), content: <OverridesTab policy={policy} /> },
             { value: "versions", label: t("policies.tabs.versions"), content: <VersionsTable policy={policy} rows={versions.data ?? []} query={versions} /> },
-            { value: "history", label: t("policies.tabs.history"), content: <VersionsTable policy={policy} rows={history.data ?? []} query={history} /> },
+            { value: "history", label: t("policies.tabs.history"), content: <HistoryTab policy={policy} /> },
             { value: "timeline", label: t("policies.tabs.timeline"), content: <TimelineTab policy={policy} /> },
           ]}
         />

@@ -28,7 +28,8 @@
     "allergyNote": "Basierend auf den Rezepten des Restaurants. Bei einer ernsten Allergie schreib uns bitte in den Bestellhinweisen.",
     "offers": "Angebote von heute",
     "offerUntil": "Bis {{date}}",
-    "toCheckout": "Zur Kasse"
+    "toCheckout": "Zur Kasse",
+    "viewOnly": "Online-Bestellungen sind gerade nicht möglich. Du kannst dir die Speisekarte trotzdem ansehen."
   },
   "branch": {
     "title": "Online bestellen",
@@ -86,7 +87,7 @@
     "deleteSure": "Diese Adresse löschen?",
     "deliverHere": "Hierher liefern",
     "pinTitle": "Wo ist deine Tür?",
-    "useLocation": "Meinen Standort verwenden",
+    "useLocation": "Automatisch orten",
     "pinByHand": "Auf der Karte setzen",
     "mapLabel": "Karte: Verschiebe sie, bis der Pin auf deiner Tür sitzt",
     "pinHint": "Verschiebe die Karte, bis der Pin auf deiner Tür sitzt.",
@@ -95,7 +96,8 @@
     "locate": {
       "denied": "Der Standortzugriff ist aus. Kein Problem: Setz den Pin einfach selbst auf der Karte.",
       "unavailable": "Wir konnten deinen Standort nicht finden. Bitte setz den Pin auf der Karte.",
-      "unsupported": "Dieses Gerät kann seinen Standort nicht teilen. Bitte setz den Pin auf der Karte."
+      "unsupported": "Dieses Gerät kann seinen Standort nicht teilen. Bitte setz den Pin auf der Karte.",
+      "insecure": "Die automatische Ortung ist über diesen Link nicht möglich (sie braucht einen sicheren https-Link). Verschiebe die Karte, bis die Nadel auf deiner Tür liegt, oder füge einen Google-Maps-Link ein."
     },
     "line1": "Straße und Gebiet",
     "line2": "Etage / Wohnung",
@@ -108,7 +110,17 @@
     "eta_one": "Fertig in etwa {{count}} Minute",
     "eta_other": "Fertig in etwa {{count}} Minuten",
     "tryPickup": "Auf Abholung wechseln",
-    "guestHint": "Du bestellst öfter? Speichere deine Adressen:"
+    "guestHint": "Du bestellst öfter? Speichere deine Adressen:",
+    "mapLink": "Oder Google-Maps-Link einfügen",
+    "mapLinkGo": "Setzen",
+    "mapLinkHint": "Zum Beispiel ein per WhatsApp geschickter Link. Die Nadel springt dorthin und du kannst sie verschieben.",
+    "mapLinkError": {
+      "invalid": "Das ist kein Google-Maps-Link.",
+      "noCoordinates": "Dieser Link hat keinen genauen Ort. Teile die gesetzte Nadel selbst und füge sie ein.",
+      "ambiguous": "Das ist ein Routen-Link. Teile stattdessen den Zielort.",
+      "outOfRange": "Diese Koordinaten sind ungültig.",
+      "unreachable": "Der Link konnte gerade nicht gelesen werden. Setze die Nadel auf der Karte."
+    }
   },
   "when": {
     "title": "Wann?",
@@ -344,5 +356,72 @@
   "track": {
     "cantFind": "Wir konnten diese Bestellung nicht finden",
     "live": "Diese Seite aktualisiert sich von selbst."
+  },
+  "steps": {
+    "of": "Schritt {{step}} von {{count}}",
+    "next": "Weiter",
+    "edit": "Ändern",
+    "cartLine": "Warenkorb gesamt {{total}}",
+    "branch": {
+      "title": "In welcher Filiale holst du ab?",
+      "short": "Filiale",
+      "samePrices": "Die Preise sind in jeder Filiale gleich, dein Warenkorb bleibt wie er ist.",
+      "nearMe": "Nach Entfernung sortieren"
+    },
+    "type": {
+      "title": "Lieferung oder Abholung?",
+      "short": "Lieferung oder Abholung",
+      "needed": "Wähle, wie du deine Bestellung bekommst.",
+      "openMap": "In Karten öffnen"
+    },
+    "address": {
+      "title": "Wohin sollen wir liefern?",
+      "short": "Adresse",
+      "needed": "Füge die Lieferadresse hinzu und setze sie auf der Karte.",
+      "noBranch": "Leider liefert noch keine Filiale an diesen Ort.",
+      "movedTo": "Deine Bestellung kommt von {{name}}, der Filiale, die zu dir liefert."
+    },
+    "contact": {
+      "title": "Wie erreichen wir dich?",
+      "short": "Telefonnummer",
+      "needed": "Gib deinen Namen und deine Telefonnummer ein."
+    },
+    "review": {
+      "title": "Prüfe deine Bestellung vor dem Bestätigen",
+      "short": "Prüfen",
+      "summary": "Bestellübersicht",
+      "from": "Von",
+      "how": "Art",
+      "who": "Name",
+      "etaDelivery": "Kommt in etwa {{minutes}} Minuten",
+      "etaPickup": "Abholbereit in etwa {{minutes}} Minuten"
+    }
+  },
+  "card": {
+    "title": "Karte",
+    "testMode": "Testmodus: Keine echte Karte eingeben. Nutze die Testkarte",
+    "number": "Kartennummer",
+    "name": "Name auf der Karte",
+    "expiry": "Ablaufdatum",
+    "cvc": "Sicherheitscode (CVC)",
+    "secure": "Die Kartendaten werden nur für diese Zahlung verwendet und nicht gespeichert.",
+    "needed": "Vervollständige die Kartendaten, um die Bestellung zu bestätigen.",
+    "error": {
+      "number": "Diese Kartennummer ist ungültig.",
+      "name": "Gib den Namen wie auf der Karte ein.",
+      "expiry": "Ungültiges oder abgelaufenes Datum (MM/JJ).",
+      "cvc": "Der Sicherheitscode hat 3 Ziffern (4 bei AMEX)."
+    }
+  },
+  "sim": {
+    "title": "Bankprüfung",
+    "subtitle": "Zahlungssimulator — Testmodus",
+    "merchant": "Händler",
+    "amount": "Betrag",
+    "card": "Karte",
+    "note": "Bei einer echten Zahlung erscheint hier die Prüfung der Bank (3-D Secure). Wähle das Ergebnis, um beide Fälle zu testen.",
+    "approve": "Genehmigen",
+    "decline": "Ablehnen",
+    "cancel": "Abbrechen"
   }
 }

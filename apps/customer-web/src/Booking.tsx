@@ -31,8 +31,14 @@ import {
 import {
   bookingDays,
   PHONE_OK,
+  readBookingRules,
+  type BookingRules,
   type Slot,
 } from "./guest-logic";
+
+import {
+  toApiError,
+} from "@onsetway/api-client";
 
 import {
   useGuestText,
@@ -43,6 +49,7 @@ import {
   Loading,
 } from "./guest-ui";
 
+// until the restaurant's own limits are known
 const MAX_PARTY = 30;
 const DAYS = 14;
 
@@ -59,7 +66,10 @@ const DAYS = 14;
 export function Booking() {
   const { branchCode = "" } = useParams();
   const { t, language } = useGuestText();
-  const days = useMemo(() => bookingDays(new Date(), DAYS), []);
+  // the owner's limits (booking settings), as the server tells them
+  const [rules, setRules] = useState<BookingRules>({ maxParty: null, advanceDays: null });
+  const maxParty = rules.maxParty ?? MAX_PARTY;
+  const days = useMemo(() => bookingDays(new Date(), rules.advanceDays === null ? DAYS : rules.advanceDays + 1), [rules.advanceDays]);
   const [info, setInfo] = useState<PublicMenu | null>(null);
   const [party, setParty] = useState(2);
   const [day, setDay] = useState(days[0] ?? "");
@@ -96,9 +106,25 @@ export function Booking() {
     let stop = false;
 
     availability(branchCode, day, party)
-      .then((next) => !stop && setLoaded({ key: `${day}|${party}`, slots: next }))
+      .then((next) => {
+        if (stop) return;
+        setLoaded({ key: `${day}|${party}`, slots: next.slots });
+        setRules((current) => ({ maxParty: next.rules.maxParty ?? current.maxParty, advanceDays: next.rules.advanceDays ?? current.advanceDays }));
+      })
       .catch((error) => {
         if (stop) return;
+
+        // too many people: the error says the most; the guest is brought back to it
+        if (errorCode(error) === "DRC_PARTY_TOO_LARGE") {
+          const most = readBookingRules(toApiError(error).data).maxParty;
+
+          if (most) {
+            setRules((current) => ({ ...current, maxParty: most }));
+            setParty((value) => Math.min(value, most));
+
+            return;
+          }
+        }
 
         if (errorCode(error) === "DRC_RESERVATIONS_DISABLED" || errorCode(error) === "BRANCH_NOT_FOUND") setClosed(guestError(t, error));
         else setNotice(guestError(t, error));
@@ -130,7 +156,7 @@ export function Booking() {
       setBooked(await book({ branch_code: branchCode, starts_at: slot.starts_at, party_size: party, ...who, ...(notes.trim() ? { notes: notes.trim() } : {}) }));
     } catch (error) {
       setNotice(guestError(t, error));
-      if (errorCode(error) === "DRC_SLOT_FULL") void availability(branchCode, day, party).then((next) => setLoaded({ key: searchKey, slots: next })).catch(() => undefined);
+      if (errorCode(error) === "DRC_SLOT_FULL") void availability(branchCode, day, party).then((next) => setLoaded({ key: searchKey, slots: next.slots })).catch(() => undefined);
     } finally {
       setBusy(false);
     }
@@ -193,7 +219,7 @@ export function Booking() {
             <Minus aria-hidden="true" className="size-4" />
           </button>
           <span className="w-8 text-center text-xl font-bold" aria-live="polite">{party}</span>
-          <button type="button" aria-label={t("booking.more")} disabled={party >= MAX_PARTY} onClick={() => { setSlot(null); setParty((value) => Math.min(MAX_PARTY, value + 1)); }} className="flex size-10 items-center justify-center rounded-full bg-(--mr-primary) text-(--mr-on-primary) disabled:opacity-40">
+          <button type="button" aria-label={t("booking.more")} disabled={party >= maxParty} onClick={() => { setSlot(null); setParty((value) => Math.min(maxParty, value + 1)); }} className="flex size-10 items-center justify-center rounded-full bg-(--mr-primary) text-(--mr-on-primary) disabled:opacity-40">
             <Plus aria-hidden="true" className="size-4" />
           </button>
         </span>

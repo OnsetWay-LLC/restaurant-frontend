@@ -354,10 +354,10 @@ export function PosSettingsPage() {
           setDirty({});
         }}
       />
-      {canSettings && block(settings, () => settings.data && !settings.isPlaceholderData && <BranchSettingsCard key={branchId} branchId={branchId} data={settings.data} onDirty={(value) => setDirty((current) => ({ ...current, branch: value }))} />)}
-      {canSettings && block(ack, () => ack.data && !ack.isPlaceholderData && <KitchenAckCard key={branchId} branchId={branchId} data={ack.data} onDirty={(value) => setDirty((current) => ({ ...current, ack: value }))} />)}
+      {canSettings && block(settings, () => settings.data && !settings.isPlaceholderData && <BranchSettingsCard key={`branch:${branchId}`} branchId={branchId} data={settings.data} onDirty={(value) => setDirty((current) => ({ ...current, branch: value }))} />)}
+      {canSettings && block(ack, () => ack.data && !ack.isPlaceholderData && <KitchenAckCard key={`ack:${branchId}`} branchId={branchId} data={ack.data} onDirty={(value) => setDirty((current) => ({ ...current, ack: value }))} />)}
       {canReturns && <ReturnSettingsCard key={`ret-${branchId}`} branchId={branchId} onDirty={(value) => setDirty((current) => ({ ...current, returns: value }))} />}
-      {(canViewPolicy || canEditPolicy) && block(policy, () => policy.data && !policy.isPlaceholderData && <CashPolicyCard key={branchId} branchId={branchId} data={policy.data} canEdit={canEditPolicy} onDirty={(value) => setDirty((current) => ({ ...current, policy: value }))} />)}
+      {(canViewPolicy || canEditPolicy) && block(policy, () => policy.data && !policy.isPlaceholderData && <CashPolicyCard key={`policy:${branchId}`} branchId={branchId} data={policy.data} canEdit={canEditPolicy} onDirty={(value) => setDirty((current) => ({ ...current, policy: value }))} />)}
     </section>
   );
 }

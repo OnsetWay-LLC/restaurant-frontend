@@ -37,6 +37,9 @@ import {
   stopSiren,
   unlockChime,
 } from "./chime";
+import {
+  isNamedTable,
+} from "../pos/table-label";
 
 const POLL_MS = 3000;
 
@@ -132,6 +135,9 @@ export function CallAlarm({ branchId, onOpen }: { branchId: string; onOpen: () =
 
   if (!first) return null;
 
+  const tableName = first.table_code?.trim() ?? "";
+  // a table named in words ("طاولة 8") is not prefixed with the word for table again
+  const alarmTitle = tableName && isNamedTable(tableName) ? t("alarm.titleNamed", { name: tableName }) : t("alarm.title", { code: tableName || "—" });
   const language = i18n.resolvedLanguage ?? "ar";
   const what = first.lines?.length ? linesText(first.lines, language, language === "ar" ? "، " : ", ") : t(`types.${first.sub_type ?? first.type}`);
 
@@ -154,10 +160,10 @@ export function CallAlarm({ branchId, onOpen }: { branchId: string; onOpen: () =
   return createPortal(
     <>
       <div aria-hidden="true" className="pos-call-flash pointer-events-none fixed inset-0 z-[90]" />
-      <div role="alertdialog" aria-live="assertive" aria-label={t("alarm.title", { code: first.table_code ?? "—" })} className="fixed inset-x-0 top-0 z-[100] flex flex-wrap items-center justify-center gap-3 bg-danger px-4 py-3 text-white shadow-2xl">
+      <div role="alertdialog" aria-live="assertive" aria-label={alarmTitle} className="fixed inset-x-0 top-0 z-[100] flex flex-wrap items-center justify-center gap-3 bg-danger px-4 py-3 text-white shadow-2xl">
         <BellRing aria-hidden="true" className="size-8 shrink-0 animate-bounce" />
         <div className="min-w-0 text-center sm:text-start">
-          <p className="text-xl font-extrabold">{t("alarm.title", { code: first.table_code ?? "—" })}</p>
+          <p className="text-xl font-extrabold">{alarmTitle}</p>
           <p className="font-semibold">
             {what}
             {first.note ? ` — “${first.note}”` : ""}

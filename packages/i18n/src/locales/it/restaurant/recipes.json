@@ -136,7 +136,12 @@
     "toleranceHint": "Di quanto può variare una porzione. Predefinito 5%.",
     "portionRange": "Porzione ammessa: {{min}} – {{max}}",
     "notes": "Note",
-    "saved": "Salvato"
+    "saved": "Salvato",
+    "inputLabel": "Peso totale messo nel lotto",
+    "inputHint": "Tutto ciò che è entrato in un vero lotto di prova, nell’unità di resa. Es.: 6,6 kg.",
+    "inputFilled": "Compilato dal totale degli ingredienti ({{qty}}). Modificalo se il lotto reale era diverso.",
+    "outputLabel": "Peso effettivamente ottenuto",
+    "outputHint": "Ciò che è uscito pronto dallo stesso lotto dopo la cottura. Es.: 5,2 kg → resa effettiva 79%."
   },
   "ingredients": {
     "title": "Ingredienti",
@@ -167,7 +172,9 @@
     "removed": "Ingrediente rimosso",
     "edit": "Modifica {{name}}",
     "remove": "Rimuovi {{name}}",
-    "duplicate": "Questo ingrediente è già nella ricetta. Modificane invece la quantità."
+    "duplicate": "Questo ingrediente è già nella ricetta. Modificane invece la quantità.",
+    "create": "Nuovo articolo di magazzino",
+    "createNamed": "Aggiungi «{{name}}» come articolo di magazzino"
   },
   "warnings": {
     "title": "Controlla prima di inviare",
@@ -177,7 +184,8 @@
     "DUPLICATE_INGREDIENT": "Lo stesso articolo è su due righe: meglio unirle",
     "OUTPUT_ABOVE_INPUT": "L'uscita è maggiore dell'ingresso",
     "YIELD_VARIANCE": "La resa effettiva è lontana da quella prevista",
-    "YIELD_DATA_MISSING": "Una ricetta di preparazione richiede ingresso e uscita del lotto prima dell'approvazione"
+    "YIELD_DATA_MISSING": "Una ricetta di preparazione richiede ingresso e uscita del lotto prima dell'approvazione",
+    "goToIngredients": "Vai agli ingredienti"
   },
   "errors": {
     "positive": "Inserisci un numero maggiore di zero.",
@@ -331,7 +339,12 @@
     "portionFromRecipe": "La porzione viene dalla ricetta e si modifica lì.",
     "saved": "Scheda d'impiattamento salvata",
     "minutes_one": "{{count}} minuto",
-    "minutes_other": "{{count}} minuti"
+    "minutes_other": "{{count}} minuti",
+    "stepsTitle": "Preparazione",
+    "stepsHint": "I passaggi di cottura che lo schermo cucina mostra con la ricetta. Un passaggio per riga.",
+    "steps": "Passaggi di preparazione",
+    "notConnected": "Non collegato",
+    "stepsPending": "Il salvataggio dei passaggi attende il server. Nel frattempo scrivili qui sotto nelle istruzioni di impiattamento."
   },
   "auto86": {
     "title": "Auto 86",
@@ -515,7 +528,10 @@
     "warnings": {
       "YIELD_VARIANCE": "Ciò che è uscito è lontano da quanto previsto.",
       "COST_MISSING": "Un ingrediente non aveva un costo, quindi il costo reale è più alto."
-    }
+    },
+    "reopenOrderFirst": "Riapri prima l'ordine",
+    "reopenOrderFirstHint": "L'ordine di produzione {{order}} è chiuso. Riaprirlo storna la registrazione degli scostamenti; poi storna questo lotto.",
+    "reopenOrderFirstHintNoNumber": "Il suo ordine di produzione è chiuso. Riaprirlo storna la registrazione degli scostamenti; poi storna questo lotto."
   },
   "report": {
     "title": "Costo del cibo",

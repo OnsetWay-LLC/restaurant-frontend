@@ -343,11 +343,22 @@
     "terms": "请输入 0 到 365 天。",
     "validUntil": "报价单必须有有效期。",
     "validUntilBefore": "有效期不得早于单据日期。",
-    "amountTooBig": "金额最多为 999,999,999,999.9999。"
+    "amountTooBig": "金额最多为 999,999,999,999.9999。",
+    "freeQty": "请输入 0 或以上的赠送数量。",
+    "freeQtyNeedsItem": "请选择菜单商品后再填写赠送数量。"
   },
   "errors": {
     "creditDetails": "额度 {{limit}} · 风险敞口 {{exposure}} · 申请 {{requested}} · 可用 {{available}}",
-    "openTaxIdentities": "打开分店税务身份"
+    "openTaxIdentities": "打开分店税务身份",
+    "insufficientStock": "{{item}} 库存不足",
+    "insufficientStockLine": "{{item}} 库存不足（第 {{line}} 行）",
+    "insufficientStockUnknown": "其中一行库存不足",
+    "insufficientStockHint": "未过账。请为分店的销售仓库补充库存后重试。",
+    "noSalesWarehouse": "该分店未设置销售仓库",
+    "openPosSettings": "在收银设置中选择",
+    "noSalesWarehouseAsk": "请让管理员在收银设置中选择分店的销售仓库。",
+    "freeQtyNeedsItem": "仅含菜单商品的行才可填写赠送数量。",
+    "freeQtyInvalid": "赠送数量不能为负数。"
   },
   "tabs": {
     "allocations": "分配",
@@ -442,7 +453,10 @@
     "none": "没有行",
     "priceHint": "留空则使用约定价格或项目价格。",
     "remove": "移除第 {{number}} 行",
-    "title": "行"
+    "title": "行",
+    "freeQty": "赠送数量",
+    "freeQtyHint": "在数量之外另赠，不计价、不计税。",
+    "freeShort": "另赠 {{qty}}"
   },
   "invoices": {
     "add": "新建发票",
@@ -485,7 +499,8 @@
     "writeOffHint": "将剩余金额核销为坏账。请至少填写 20 个字符。",
     "writeOffTitle": "核销 {{number}}？",
     "writtenOff": "发票已核销",
-    "writtenOffNotice": "发票已核销"
+    "writtenOffNotice": "发票已核销",
+    "voidStockNote": "该发票出库的库存将退回仓库。"
   },
   "collection": {
     "add": "记录跟进",
@@ -630,7 +645,19 @@
     "posted": "贷项通知单已过账",
     "refund": "退款",
     "search": "按编号搜索",
-    "title": "贷项通知单"
+    "title": "贷项通知单",
+    "goodsReturned": "货物已退回？",
+    "goodsReturnedHint": "如客户已退回货物，请勾选。",
+    "goodsCondition": "货物状况",
+    "condition": {
+      "good": "完好",
+      "damaged": "损坏"
+    },
+    "conditionGoodHint": "过账时，货物按原成本退回库存。",
+    "conditionDamagedHint": "损坏的货物不退回库存。",
+    "goodsNotReturned": "否",
+    "goodsReturnedGood": "是，完好",
+    "goodsReturnedDamaged": "是，损坏"
   },
   "documents": {
     "actions": {
@@ -844,7 +871,13 @@
     "tax_channel": "默认税务渠道",
     "tax_channelHint": "单据未选择时使用。",
     "title": "赊销设置",
-    "updatedAt": "最后修改于 {{date}}"
+    "updatedAt": "最后修改于 {{date}}",
+    "free_goods_cost_account": "赠品成本计入",
+    "free_goods_cost_accountHint": "仅适用于新发票。",
+    "freeGoodsAccount": {
+      "cogs": "销售成本",
+      "promotion_expense": "促销费用"
+    }
   },
   "seller": {
     "missingTitle": "此分店在单据日期没有税务身份。",

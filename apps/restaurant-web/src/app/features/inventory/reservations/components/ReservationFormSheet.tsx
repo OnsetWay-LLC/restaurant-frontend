@@ -33,6 +33,10 @@ import {
   ItemPicker,
 } from "../../items/components/ItemPicker";
 
+import {
+  BarcodeScanBox,
+} from "../../../purchasing/barcodes/BarcodeScanBox";
+
 import type {
   KnownItem,
 } from "../../stock/stock.types";
@@ -239,6 +243,25 @@ export function ReservationFormSheet({
       }}
       size="md"
     >
+      {/*
+        * X4: a scan picks the item (and shows its
+        * stock, price and open orders).
+        */}
+      <BarcodeScanBox
+        mode="pick"
+        onScanned={(scanned, result) => {
+          const known = lookups.itemById.get(scanned.item_id);
+
+          setItem({
+            id: scanned.item_id,
+            name: scanned.item_name,
+            sku: result.item.sku,
+            baseUomId: known?.baseUomId ?? (result.unit.is_base_unit ? result.unit.uom_id : ""),
+          } as KnownItem);
+          change({ itemId: scanned.item_id });
+        }}
+      />
+
       <FormField
         id="reservation-item"
         label={t("reservations.item")}

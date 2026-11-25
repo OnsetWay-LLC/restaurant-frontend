@@ -278,6 +278,21 @@
   --profile-fg-muted: rgb(255 255 255 / 0.78);
 
   /*
+   * Page header box (2026-11-17): the page's
+   * title and description on the primary
+   * colour, its actions turned to read on it.
+   */
+  --page-header-bg: #B45309;
+  --page-header-fg: #FFFFFF;
+  --page-header-fg-muted: #FDE8D4;
+  --page-header-action: #FFFFFF;
+  --page-header-action-hover: #FFF7ED;
+  --page-header-action-active: #FFEDD5;
+  --page-header-action-fg: #92400E;
+  --page-header-wash: rgb(255 255 255 / 0.16);
+  --page-header-danger: #FEE2E2;
+
+  /*
    * Map (delivery zones): one colour per zone
    * in turn, the branch pin and a tested
    * address. Read at runtime by the map
@@ -367,6 +382,16 @@
   --profile-to: #A65507;
   --profile-fg: #FFFFFF;
   --profile-fg-muted: rgb(255 255 255 / 0.72);
+
+  --page-header-bg: #C25B12;
+  --page-header-fg: #FFFFFF;
+  --page-header-fg-muted: #FFEBD9;
+  --page-header-action: #1B1816;
+  --page-header-action-hover: #25211E;
+  --page-header-action-active: #2E2723;
+  --page-header-action-fg: #FDBA74;
+  --page-header-wash: rgb(255 255 255 / 0.14);
+  --page-header-danger: #FEE2E2;
 
   --map-zone-1: #60A5FA;
   --map-zone-2: #4ADE80;
@@ -510,4 +535,56 @@
     font-size: var(--text-caption);
     line-height: var(--text-caption--line-height);
   }
+}
+
+/*
+ * ==========================================
+ * PAGE HEADER BOX
+ * ==========================================
+ *
+ * Inside the box the colours the controls
+ * read are re-pointed so every button variant
+ * stays readable on the primary colour: the
+ * main action turns white (dark: surface),
+ * outline / ghost go white, danger keeps a
+ * light red. Form fields inside get the page
+ * colours back (they sit on a white surface).
+ */
+.page-header-box {
+  background-color: var(--page-header-bg);
+  color: var(--page-header-fg);
+
+  --color-fg: var(--page-header-fg);
+  --color-fg-secondary: var(--page-header-fg-muted);
+  --color-fg-muted: var(--page-header-fg-muted);
+
+  --color-brand-primary: var(--page-header-fg);
+  --color-brand-secondary: var(--page-header-fg);
+  --color-brand-soft: var(--page-header-wash);
+  --color-surface-muted: var(--page-header-wash);
+
+  --color-action-primary: var(--page-header-action);
+  --color-action-primary-hover: var(--page-header-action-hover);
+  --color-action-primary-active: var(--page-header-action-active);
+  --color-action-primary-fg: var(--page-header-action-fg);
+
+  --color-action-secondary: var(--page-header-wash);
+  --color-action-secondary-hover: rgb(255 255 255 / 0.24);
+  --color-action-secondary-active: rgb(255 255 255 / 0.3);
+  --color-action-secondary-fg: var(--page-header-fg);
+
+  --color-danger: var(--page-header-danger);
+  --color-focus-ring: var(--page-header-fg);
+}
+
+.page-header-box :is(input, textarea, select, [role="combobox"], [role="listbox"], [role="dialog"]) {
+  --color-fg: var(--text-primary);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-soft: var(--brand-soft);
+  --color-surface-muted: var(--surface-muted);
+  --color-danger: var(--danger);
+  --color-focus-ring: var(--focus-ring);
 }

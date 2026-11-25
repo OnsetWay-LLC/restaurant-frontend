@@ -1,0 +1,395 @@
+{
+  "labels": {
+    "open": "Guía",
+    "close": "Cerrar",
+    "flows": "Qué puedes hacer aquí",
+    "tips": "Consejos",
+    "result": "Resultado:",
+    "example": "Ejemplo:",
+    "story": "Historia de usuario"
+  },
+  "pages": {
+    "home": {
+      "title": "Guía del inicio de Mi cuenta",
+      "intro": "Su jornada en una sola pantalla: fichar entrada y salida, las cifras de hoy, sus próximos turnos, sus últimas solicitudes y su salario. Sin ficha de empleado solo ve quién es y los accesos de seguridad.",
+      "story": "Como cajero, camarero, cocinero o repartidor, quiero fichar y ver mi día, mis turnos y mis solicitudes en un solo lugar para no tener que preguntar a RR. HH. ni a mi responsable. Como director general sin ficha de empleado, quiero llegar rápido a mi contraseña y al cierre de sesión.",
+      "flows": {
+        "punch": {
+          "title": "Fichar entrada, descanso y salida",
+          "steps": {
+            "1": "En la tarjeta «Mi día», haga clic en «Fichar entrada» al empezar su turno.",
+            "2": "Si su sucursal comprueba la ubicación, permita la ubicación en el navegador; mientras comprueba, el botón muestra «Obteniendo tu ubicación…».",
+            "3": "Al empezar el descanso haga clic en «Empezar descanso» y, al volver, en «Terminar descanso».",
+            "4": "Al final del turno haga clic en «Fichar salida». La tarjeta muestra «Has terminado por hoy.»"
+          },
+          "example": "Un camarero del turno 16:00–00:00: «Fichar entrada» a las 15:55, «Empezar descanso» a las 19:30, «Terminar descanso» a las 20:00, «Fichar salida» a las 00:05.",
+          "result": "Cada fichaje aparece con su hora en «Fichajes de hoy» y las tarjetas superiores se actualizan."
+        },
+        "numbers": {
+          "title": "Leer las cifras de hoy",
+          "steps": {
+            "1": "La primera tarjeta muestra sus vacaciones anuales: días disponibles del total del año.",
+            "2": "«Neto» muestra el tiempo trabajado hoy frente al tiempo previsto de su turno.",
+            "3": "«Retraso» y «Horas extra» muestran los minutos de hoy.",
+            "4": "«Mis próximos turnos» lista los turnos que vienen y «Mi último salario» muestra el último «Salario neto»."
+          },
+          "example": "Vacaciones anuales 9 de 14, Neto 6:10 / 8:00, Retraso 0:12, Horas extra 0:00."
+        },
+        "requests": {
+          "title": "Seguir sus solicitudes",
+          "steps": {
+            "1": "«Solicitudes y correcciones» lista sus últimos cambios de turno, correcciones de fichaje y anticipos con su estado.",
+            "2": "Una línea «Nueva evaluación del desempeño por leer» significa que su responsable le envió una evaluación: haga clic para leerla.",
+            "3": "Haga clic en «Nueva solicitud» o «Ver todo» para abrir «Solicitudes» y pedir vacaciones o seguir todo."
+          },
+          "example": "Una corrección de fichaje de salida muestra «Pendiente del responsable»; un anticipo de 150.000 muestra «Pagado»."
+        },
+        "nofile": {
+          "title": "Si no tiene ficha de empleado",
+          "steps": {
+            "1": "Verá «Tu cuenta no está vinculada a una ficha de empleado» o «Tu ficha de empleado no está activa», y solo «Inicio» y «Seguridad».",
+            "2": "Pida a RR. HH. que vincule su acceso a su ficha de empleado; los fichajes, turnos y solicitudes aparecerán aquí solos.",
+            "3": "Use «Seguridad y cuenta» para cambiar la contraseña o cerrar sesión."
+          },
+          "example": "Un propietario que solo usa el panel de administración ve la tarjeta de bienvenida y «Seguridad y cuenta», sin botón de fichaje."
+        }
+      },
+      "tips": {
+        "1": "«Activa la ubicación» significa que el navegador bloqueó la ubicación: permítala para este sitio y vuelva a intentarlo. «Estás fuera del área de la sucursal» indica a qué distancia está y cuánta se permite.",
+        "2": "Si tras fichar no llega respuesta, volver a pulsar es seguro: nunca ficha dos veces.",
+        "3": "¿Olvidó fichar? No fiche tarde para compensar; pida una corrección en «Asistencia».",
+        "4": "La barra superior tiene las secciones, «Notificaciones», «Aplicaciones» (si usa otras), el idioma y el tema; su nombre abre el menú con «Cerrar sesión»."
+      }
+    },
+    "schedule": {
+      "title": "Guía de Mi horario",
+      "intro": "Sus turnos de las próximas dos semanas, día a día. En un turno que aún no empezó puede pedir a un compañero que lo cubra o lo intercambie.",
+      "story": "Como cocinero, quiero ver mis próximos turnos y pedir a un compañero que cubra o intercambie uno para atender una cita personal sin hacer muchas llamadas. Como encargado de sucursal, quiero recibir los cambios ya aceptados por ambos para solo tener que aprobarlos.",
+      "flows": {
+        "view": {
+          "title": "Consultar sus turnos",
+          "steps": {
+            "1": "Abra «Horario»: cada día muestra el nombre del turno con su hora de inicio y fin.",
+            "2": "«Hoy» marca el turno de hoy; un turno de noche que termina después de medianoche acaba al día siguiente.",
+            "3": "Si no hay nada que mostrar, verá «No hay turnos próximos.»"
+          },
+          "example": "Viernes: Mañana 10:00–18:00; sábado: Noche 22:00–06:00 (termina el domingo por la mañana)."
+        },
+        "cover": {
+          "title": "Pedir que un compañero cubra su turno",
+          "steps": {
+            "1": "En un turno que no ha empezado, haga clic en «Pedir cambio».",
+            "2": "En «Tipo» elija «Cobertura»: el compañero toma este turno sin dar nada a cambio.",
+            "3": "Elija el «Compañero».",
+            "4": "Escriba el «Motivo» y haga clic en «Enviar solicitud»."
+          },
+          "example": "El cocinero Omar pide a Sami que cubra el viernes 10:00–18:00, motivo «Cita médica».",
+          "result": "La solicitud muestra «Pendiente del compañero» y, cuando él acepta, «Pendiente del responsable». El turno solo cambia cuando el responsable lo aprueba."
+        },
+        "exchange": {
+          "title": "Intercambiar turnos con un compañero",
+          "steps": {
+            "1": "Haga clic en «Pedir cambio» en su turno y elija «Intercambio» en «Tipo».",
+            "2": "Elija el «Compañero» y luego «Su turno»: el turno de él que usted toma a cambio.",
+            "3": "Escriba el «Motivo» y haga clic en «Enviar solicitud»."
+          },
+          "example": "Lina da su turno del lunes por la tarde a Rami y toma el de él del miércoles por la mañana.",
+          "result": "Cuando el compañero acepta y el responsable aprueba, ambos turnos cambian en el horario."
+        },
+        "answer": {
+          "title": "Responder a la solicitud de un compañero",
+          "steps": {
+            "1": "Abra «Solicitudes» y la pestaña «Cambios de turno»; «Esperan tu respuesta» lista las solicitudes dirigidas a usted.",
+            "2": "Haga clic en «Aceptar», o en «Rechazar» y escriba el motivo."
+          },
+          "example": "Sami acepta la solicitud de Omar para cubrir el viernes.",
+          "result": "Una solicitud aceptada pasa al responsable; una rechazada termina y el compañero ve su motivo."
+        }
+      },
+      "tips": {
+        "1": "Sin respuesta en 48 horas, la solicitud de cambio caduca («Caducado»).",
+        "2": "Un compañero marcado «Trabaja a la misma hora» no puede cubrir su turno, pero sí puede intercambiar con él.",
+        "3": "Para retirar su propia solicitud pendiente, haga clic en «Cancelar solicitud» en «Solicitudes» › «Cambios de turno» › «Mis solicitudes».",
+        "4": "El horario lo prepara su responsable. Si falta un turno o es incorrecto, avísele."
+      }
+    },
+    "attendance": {
+      "title": "Guía de Mi asistencia",
+      "intro": "Cada fichaje que hizo, las correcciones que pidió y su hoja mensual tal como la ve RR. HH. Aquí corrige un fichaje que falta o es incorrecto.",
+      "story": "Como repartidor, quiero revisar mis fichajes y pedir que se corrija uno que falta para que mis retrasos, horas extra y salario se calculen bien.",
+      "flows": {
+        "punches": {
+          "title": "Revisar sus fichajes",
+          "steps": {
+            "1": "Abra la pestaña «Fichajes»: por defecto ve los últimos 7 días.",
+            "2": "Cambie el rango de fechas arriba para ver más atrás (hasta 62 días cada vez).",
+            "3": "Cada fichaje muestra su tipo, la hora y cómo se comprobó; «Sustituido» es un fichaje reemplazado por una corrección y «Corrección» marca el que la corrección añadió."
+          },
+          "example": "Martes: entrada 09:02 (Red de la sucursal), salida 17:05 (Ubicación)."
+        },
+        "missing": {
+          "title": "Añadir un fichaje que falta",
+          "steps": {
+            "1": "Haga clic en «Pedir una corrección».",
+            "2": "Elija el «Día» (hasta 7 días atrás).",
+            "3": "En «Qué corregir» deje «Un fichaje que falta» y elija el «Fichaje» y la «Hora correcta».",
+            "4": "Para un turno de noche que terminó después de medianoche, marque «Mañana siguiente».",
+            "5": "Escriba el «Motivo» y haga clic en «Enviar solicitud»."
+          },
+          "example": "Olvidó fichar la salida el martes: «Fichaje» salida, «Hora correcta» 23:10, motivo «Olvidé fichar la salida».",
+          "result": "Se avisa a su responsable. Siga la solicitud en «Solicitudes de corrección»; al aprobarse se añade el fichaje correcto."
+        },
+        "fix": {
+          "title": "Reemplazar un fichaje incorrecto",
+          "steps": {
+            "1": "En «Fichajes», haga clic en «Corregir» junto al fichaje incorrecto.",
+            "2": "El formulario se abre con ese fichaje elegido para reemplazar; indique la «Hora correcta» y el «Motivo».",
+            "3": "Haga clic en «Enviar solicitud»."
+          },
+          "example": "Su entrada muestra 09:42 porque el móvil estaba sin conexión; usted pide 09:00.",
+          "result": "Tras la aprobación, el fichaje antiguo muestra «Sustituido» y cuenta el nuevo."
+        },
+        "monthly": {
+          "title": "Leer su hoja mensual",
+          "steps": {
+            "1": "Abra la pestaña «Mi hoja mensual» y elija el mes.",
+            "2": "Lea su estado: «Provisional», «Aprobada por tu responsable» o «Definitiva 🔒».",
+            "3": "Lea «Días trabajados», «Retrasos», «Ausencias», «Permisos» y «Horas extra»; la pestaña «Días» muestra cada día.",
+            "4": "Si «Aún pendiente este mes» lista algo, resuélvalo, por ejemplo con «Pedir una corrección»."
+          },
+          "example": "Octubre: días trabajados 24 de 26, retrasos 2 días · 0:35, ausencias 0, permisos 2 días.",
+          "result": "Cuando el mes está «Definitiva 🔒», estas son las cifras en las que se basa su salario."
+        }
+      },
+      "tips": {
+        "1": "Los fichajes nunca se editan: el responsable aprueba su solicitud y se añade el fichaje correcto.",
+        "2": "Pida las correcciones antes de que el mes sea definitivo; después, sus fichajes y permisos ya no cambian.",
+        "3": "Una solicitud rechazada muestra el motivo debajo.",
+        "4": "Los retrasos se cuentan por mes: si se repiten pueden convertirse en una amonestación o un descuento según la política de la sucursal."
+      }
+    },
+    "requests": {
+      "title": "Guía de Mis solicitudes",
+      "intro": "Su saldo de vacaciones, sus solicitudes de vacaciones y salidas breves, los cambios de turno, sus sanciones e incentivos y las evaluaciones que le envía su responsable.",
+      "story": "Como camarero, quiero ver mi saldo y pedir vacaciones anuales o baja por enfermedad desde el móvil para planificar mis días libres sin ir a RR. HH. Como responsable de RR. HH., quiero recibir solicitudes completas para aprobarlas rápido.",
+      "flows": {
+        "leave": {
+          "title": "Pedir vacaciones",
+          "steps": {
+            "1": "Revise «Mi saldo de vacaciones» del año: días disponibles del total por tipo. «Historial» muestra cada cambio.",
+            "2": "Haga clic en «Pedir vacaciones».",
+            "3": "Elija el «Tipo de permiso» (anual, enfermedad…); el formulario muestra lo disponible.",
+            "4": "Indique «Desde» y «Hasta» y, si quiere, un «Motivo».",
+            "5": "Haga clic en «Enviar solicitud»."
+          },
+          "example": "Vacaciones anuales del 2026/12/20 al 2026/12/23, motivo «Viaje familiar».",
+          "result": "El mensaje indica cuántos días laborables se contaron. La solicitud pasa por «Pendiente de RR. HH.», luego «Pendiente del responsable» y luego «Aprobada»."
+        },
+        "short": {
+          "title": "Pedir una salida breve",
+          "steps": {
+            "1": "Haga clic en «Pedir salida breve».",
+            "2": "Elija el «Día» (hoy o después) y las horas «Desde» y «Hasta».",
+            "3": "Añada un «Motivo» si quiere y haga clic en «Enviar solicitud»."
+          },
+          "example": "Jueves de 10:00 a 12:00 para ir al banco.",
+          "result": "Sigue las mismas aprobaciones que unas vacaciones. A fin de mes, las horas de salida se convierten en días que se descuentan de su saldo anual."
+        },
+        "cancel": {
+          "title": "Cancelar una solicitud",
+          "steps": {
+            "1": "Busque la solicitud en la pestaña «Vacaciones» o «Salidas breves» mientras espera decisión.",
+            "2": "Haga clic en «Cancelar solicitud» y confirme; «Mantener» cierra sin cancelar."
+          },
+          "example": "Cancela las vacaciones de diciembre porque el viaje se aplazó."
+        },
+        "discipline": {
+          "title": "Leer sus sanciones e incentivos",
+          "steps": {
+            "1": "Abra la pestaña «Sanciones e incentivos».",
+            "2": "Use «Mostrar» para ver todo, solo incentivos o solo sanciones.",
+            "3": "Cada tarjeta muestra el tipo, el importe o los días y el mes de nómina en que cuenta; «Ver más» carga los anteriores."
+          },
+          "example": "Un descuento de 1 día «Por retrasos» en la nómina de noviembre y un incentivo de 20.000 en octubre."
+        },
+        "reviews": {
+          "title": "Leer una evaluación del desempeño",
+          "steps": {
+            "1": "Abra la pestaña «Mis evaluaciones» y haga clic en «Ábrela para leerla» en la nueva evaluación.",
+            "2": "Lea las puntuaciones y comentarios; si quiere, escriba en «Tu respuesta (opcional)».",
+            "3": "Haga clic en «La he leído»."
+          },
+          "example": "La evaluación trimestral le da 4 de 5 en servicio; usted responde «Gracias, trabajaré la rapidez».",
+          "result": "Su responsable ve que la ha leído. Las evaluaciones nunca afectan a su salario."
+        }
+      },
+      "tips": {
+        "1": "Los días por encima del saldo se descuentan del salario solo si el tipo de permiso lo permite; el permiso no retribuido se descuenta por completo.",
+        "2": "Los días libres semanales no cuentan como días de permiso salvo que el tipo lo indique.",
+        "3": "Unas vacaciones que pasan al año siguiente deben dividirse: una solicitud por año.",
+        "4": "Para la baja por enfermedad, entregue el informe médico a RR. HH. como pida su empresa y anote sus datos en «Motivo»."
+      }
+    },
+    "advances": {
+      "title": "Guía de Mis anticipos",
+      "intro": "Pida un anticipo de su salario y sígalo hasta devolverlo: su estado, cómo se devuelve y cada cuota.",
+      "story": "Como cajera, quiero pedir un anticipo de salario y ver cuánto debo aún para planificar mi mes. El encargado de sucursal, RR. HH. y el contable lo tramitan por turnos.",
+      "flows": {
+        "ask": {
+          "title": "Solicitar un anticipo",
+          "steps": {
+            "1": "Haga clic en «Solicitar anticipo».",
+            "2": "Indique el «Importe» y el «Motivo»; añada «Necesario antes del» si hay fecha.",
+            "3": "Si aparece «Este importe está fuera de la política de anticipos», baje el importe o escriba «Por qué se permite de todos modos» si se muestra el campo.",
+            "4": "Haga clic en «Enviar solicitud»."
+          },
+          "example": "150.000 para reparar el coche, necesario antes del 2026/11/25.",
+          "result": "La solicitud recibe un número y muestra «Pendiente del encargado»."
+        },
+        "follow": {
+          "title": "Seguir su anticipo",
+          "steps": {
+            "1": "La tarjeta muestra el recorrido: «Solicitado», «Encargado de sucursal», «RR. HH. (plan de devolución)», «Pagado», «Totalmente devuelto».",
+            "2": "RR. HH. fija la devolución: cuotas mensuales, un solo pago, un porcentaje del salario o en efectivo.",
+            "3": "Tras el pago, la barra muestra cuánto ha devuelto ya."
+          },
+          "example": "«Listo para pagar» después de que RR. HH. fijara 3 cuotas mensuales desde diciembre; luego «Pagado» cuando el contable lo abona."
+        },
+        "installments": {
+          "title": "Ver lo que aún debe",
+          "steps": {
+            "1": "Lea el resumen: «Anticipos abiertos», «Aún se debe» y «Próxima cuota».",
+            "2": "En un anticipo, haga clic en el enlace de cuotas (por ejemplo «3 cuotas») para abrir la tabla.",
+            "3": "Lea «Mes», «A pagar», «Pagado» y «Pendiente» de cada cuota."
+          },
+          "example": "150.000 en 3 cuotas: diciembre 50.000 pagado; enero y febrero 50.000 cada uno pendientes."
+        },
+        "cancel": {
+          "title": "Retirar una solicitud",
+          "steps": {
+            "1": "Mientras espera decisión, haga clic en «Cancelar solicitud» en la tarjeta.",
+            "2": "Confirme; «Mantener» cierra sin cancelar."
+          },
+          "example": "Cancela la solicitud porque ya no necesita el dinero.",
+          "result": "No se revisará más y puede volver a pedir."
+        }
+      },
+      "tips": {
+        "1": "Solo puede tener una solicitud abierta; vuelva a pedir cuando se pague, se rechace o se cancele.",
+        "2": "Las cuotas se descuentan de su salario y aparecen en la nómina como «Cuota de anticipo».",
+        "3": "Una solicitud rechazada muestra el motivo en su tarjeta.",
+        "4": "Lo que aún debe también aparece en «Estado de cuenta»."
+      }
+    },
+    "payslips": {
+      "title": "Guía de Mis nóminas",
+      "intro": "Una tarjeta por cada mes con la nómina aprobada. Ábrala para ver todo lo devengado y cada deducción, incluida la seguridad social.",
+      "story": "Como cocinero, quiero ver la nómina de cada mes con cada devengo y deducción para entender mi salario neto, incluidas la seguridad social y las cuotas de anticipo, sin preguntar al responsable de nóminas.",
+      "flows": {
+        "open": {
+          "title": "Abrir una nómina",
+          "steps": {
+            "1": "Elija el «Año».",
+            "2": "La tarjeta de cada mes muestra el neto y el bruto.",
+            "3": "Haga clic en una tarjeta para abrir la nómina completa."
+          },
+          "example": "Noviembre 2026: neto 412.500, bruto 465.000."
+        },
+        "read": {
+          "title": "Leer una nómina",
+          "steps": {
+            "1": "«Devengos» lista el salario base, pluses, horas extra, bonificaciones y propinas.",
+            "2": "«Deducciones» lista «Seguridad social (empleado)», «Descuento por asistencia», sanciones y «Cuota de anticipo».",
+            "3": "«Salario neto» es el total de devengos menos el total de deducciones.",
+            "4": "«A cargo de la empresa» muestra la parte de seguridad social de la empresa; no se descuenta de su salario."
+          },
+          "example": "Salario base 420.000 + horas extra 45.000 = 465.000; seguridad social (empleado) 34.875, cuota de anticipo 17.625; neto 412.500."
+        }
+      },
+      "tips": {
+        "1": "Una nómina aparece cuando se aprueba la nómina del mes, por lo que el mes en curso aparece más tarde.",
+        "2": "Para entender días, retrasos y ausencias, revise «Asistencia» › «Mi hoja mensual».",
+        "3": "La nómina muestra lo que ganó; si ya se pagó se ve en «Estado de cuenta»."
+      }
+    },
+    "statement": {
+      "title": "Guía de Mi estado de cuenta",
+      "intro": "Lo que la empresa aún le debe de salario y lo que usted aún debe de anticipos, con cada nómina, anticipo y pago que hay detrás.",
+      "story": "Como repartidor, quiero ver el salario que se me debe y el anticipo que aún debo para saber exactamente lo que cobraré sin preguntar al contable.",
+      "flows": {
+        "read": {
+          "title": "Leer sus saldos",
+          "steps": {
+            "1": "Arriba, lea «Salario que se te debe» y «Anticipo que aún debes».",
+            "2": "Los totales muestran «Salario neto», «Salario pagado», «Anticipos entregados» y «Anticipos recuperados» del periodo.",
+            "3": "«Movimientos» lista cada nómina, anticipo y comprobante de pago con sus importes de salario y anticipo y el saldo acumulado."
+          },
+          "example": "Salario que se te debe 412.500 (noviembre aún sin pagar); anticipo que aún debes 100.000."
+        },
+        "period": {
+          "title": "Elegir el periodo",
+          "steps": {
+            "1": "Indique «Desde» (vacío = desde el principio) y «Hasta» (vacío = hoy).",
+            "2": "La línea «Al inicio del periodo» muestra los saldos con los que empezó."
+          },
+          "example": "Desde 2026/07/01 hasta 2026/11/30 para ver los últimos cinco meses."
+        },
+        "slip": {
+          "title": "Ver una nómina dentro del estado",
+          "steps": {
+            "1": "En una línea de nómina, haga clic en «Ver la nómina».",
+            "2": "Lea el neto, el bruto y cada deducción; «Ocultar la nómina» la cierra."
+          },
+          "example": "La nómina de octubre muestra neto 398.000 y seguridad social (empleado) 33.750."
+        }
+      },
+      "tips": {
+        "1": "Aquí solo aparecen nóminas aprobadas y anticipos pagados.",
+        "2": "El salario debido sube con cada nómina aprobada y baja cuando un comprobante de pago lo abona.",
+        "3": "Si «Desde» es posterior a «Hasta», el estado no carga: corrija las fechas."
+      }
+    },
+    "security": {
+      "title": "Guía de Seguridad",
+      "intro": "Proteja su acceso: cambie la contraseña, cierre sesión en este dispositivo o en todos a la vez. Disponible para todos, sean empleados o no.",
+      "story": "Como cualquier usuario (cajero, camarero, encargado de sucursal, propietario), quiero cambiar mi contraseña y cerrar sesión en los dispositivos que no uso para que nadie trabaje en mi nombre.",
+      "flows": {
+        "password": {
+          "title": "Cambiar la contraseña",
+          "steps": {
+            "1": "Abra «Seguridad», o haga clic en «Cambiar contraseña» en «Seguridad y cuenta» de «Inicio».",
+            "2": "Escriba la «Contraseña actual».",
+            "3": "Escriba la «Nueva contraseña»: al menos 8 caracteres con mayúscula, minúscula, número y símbolo, distinta de la actual.",
+            "4": "Repítala en «Confirmar nueva contraseña».",
+            "5": "Haga clic en «Cambiar contraseña»."
+          },
+          "example": "Sustituye la primera contraseña que le dio RR. HH. por una propia, como una frase larga con un número y un símbolo.",
+          "result": "Aparece «Tu contraseña se ha cambiado» y sigue con la sesión abierta en este dispositivo."
+        },
+        "signout": {
+          "title": "Cerrar sesión en este dispositivo",
+          "steps": {
+            "1": "Haga clic en su nombre arriba y elija «Cerrar sesión», o haga clic en «Cerrar sesión» en «Seguridad y cuenta» de «Inicio».",
+            "2": "Vuelve a la página de acceso; sus otros dispositivos siguen con la sesión abierta."
+          },
+          "example": "Al terminar el turno cierra sesión en la tableta compartida del mostrador."
+        },
+        "everywhere": {
+          "title": "Cerrar sesión en todos los dispositivos",
+          "steps": {
+            "1": "En «Seguridad», haga clic en «Cerrar sesión en todos los dispositivos».",
+            "2": "Lea el mensaje y haga clic en «Cerrar sesión en todos» (o «Cancelar»)."
+          },
+          "example": "Perdió el móvil o inició sesión en el ordenador de un compañero.",
+          "result": "Se cierra la sesión en cada ordenador, móvil y navegador, también en este, y vuelve a iniciar sesión."
+        }
+      },
+      "tips": {
+        "1": "Use una contraseña que no use en ningún otro sitio y no la comparta con nadie, ni siquiera con su responsable.",
+        "2": "En un dispositivo compartido, cierre siempre la sesión al terminar el turno.",
+        "3": "Si algo parece raro, cambie primero la contraseña y luego cierre sesión en todos los dispositivos.",
+        "4": "¿Olvidó la contraseña? En la página de acceso haga clic en «¿Olvidaste tu contraseña?» para recibir por correo las instrucciones de restablecimiento."
+      }
+    }
+  }
+}

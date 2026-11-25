@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 
 import tailwindcss from "@tailwindcss/vite";
 
-import { createDevServerOptions } from "../../tools/vite/dev-server.mts";
+import { createDevServerOptions, publicOriginDefine } from "../../tools/vite/dev-server.mts";
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
@@ -15,6 +15,12 @@ export default defineConfig(({ mode }) => ({
    * /apps/restaurant/
    */
   base: "/apps/restaurant/",
+
+  /*
+   * Guest links (QR codes) use the LAN address
+   * a phone can open — .env.local.
+   */
+  define: publicOriginDefine(mode),
 
   server: createDevServerOptions({
     app: "restaurant",

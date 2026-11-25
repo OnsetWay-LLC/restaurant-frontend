@@ -377,6 +377,14 @@
       "card_commission": {
         "title": "Commissioni carte",
         "description": "Quanto addebita la banca sui pagamenti con carta."
+      },
+      "income_tax_expense": {
+        "title": "Costo per imposte sul reddito",
+        "description": "L'imposta sul reddito dell'anno, addebitata all'approvazione della dichiarazione."
+      },
+      "income_tax_payable": {
+        "title": "Debiti per imposte sul reddito",
+        "description": "Imposta sul reddito dovuta al fisco fino al pagamento."
       }
     },
     "locked": "Questi conti sono fissi per questo libro",
@@ -607,7 +615,11 @@
       "fromSourceTitle": "Scrittura automatica ({{module}})",
       "fromSourceDescription": "Si corregge o si storna dal documento di origine, non qui.",
       "closingTitle": "Scrittura di chiusura esercizio",
-      "closingDescription": "Protetta: si annulla solo riaprendo l'esercizio."
+      "closingDescription": "Protetta: si annulla solo riaprendo l'esercizio.",
+      "cashVariance": {
+        "title": "Differenza di cassa",
+        "description": "Registrata automaticamente alla conferma di un conteggio di cassa con differenza: un ammanco va sul conto ammanchi di cassa, un'eccedenza sul conto eccedenze di cassa."
+      }
     },
     "history": {
       "created": "Creata",
@@ -939,7 +951,10 @@
       "reference": "Riferimento",
       "description": "Descrizione",
       "status": "Stato",
-      "entry": "Scrittura"
+      "entry": "Scrittura",
+      "refundOf": "Rimborso di",
+      "openReturn": "Apri il reso al fornitore",
+      "debitNoteRefund": "Rimborso di una nota di debito del fornitore"
     },
     "partyTypes": {
       "supplier": "Fornitore",
@@ -982,6 +997,48 @@
       "tooLong": "Testo troppo lungo.",
       "reasonShort": "Almeno 3 caratteri.",
       "amountTooBig": "L'importo può essere al massimo 999.999.999.999,9999."
+    },
+    "payFrom": {
+      "hint": {
+        "payment": {
+          "any": "Scegli un metodo di pagamento per vedere solo i conti adatti.",
+          "cash": "Il contante si paga da una cassa (codice che inizia con 1101).",
+          "bank": "Questo metodo si paga da un conto bancario (codice che inizia con 1102).",
+          "bankOrCollection": "Pagato da un conto bancario (1102) o da un conto incassi (1103)."
+        },
+        "receipt": {
+          "any": "Scegli un metodo di pagamento per vedere solo i conti adatti.",
+          "cash": "Il contante si incassa in una cassa (codice che inizia con 1101).",
+          "bank": "Incassato su un conto bancario (codice che inizia con 1102).",
+          "bankOrCollection": "Incassato su un conto bancario (1102) o su un conto incassi (1103)."
+        }
+      },
+      "noneForMethod": "Nessun conto del libro di questa filiale è adatto a «{{method}}»",
+      "noneForMethodHint": {
+        "any": "Scegli un altro metodo di pagamento.",
+        "cash": "Il contante richiede un conto cassa (codice che inizia con 1101). Aggiungilo nel piano dei conti o scegli un altro metodo.",
+        "bank": "Questo metodo richiede un conto bancario (codice che inizia con 1102). Aggiungilo nel piano dei conti o scegli «Contanti».",
+        "bankOrCollection": "Questo metodo richiede un conto bancario (1102) o un conto incassi (1103). Aggiungilo nel piano dei conti o scegli «Contanti»."
+      },
+      "problems": {
+        "noBook": {
+          "title": "I libri di questa filiale non sono ancora configurati",
+          "description": "I pagamenti richiedono il libro contabile della filiale. Chiedi al contabile di configurarlo in Contabilità › Libri; poi qui compariranno casse e banche."
+        },
+        "noAccess": {
+          "title": "Non puoi vedere i conti di questa filiale",
+          "description": "Per scegliere il conto di pagamento serve il permesso di vedere il piano dei conti. Chiedilo al tuo responsabile o al contabile."
+        },
+        "error": {
+          "title": "Impossibile caricare i conti",
+          "description": "Controlla la connessione e riprova."
+        },
+        "noCash": {
+          "title": "Il libro di questa filiale non ha conti cassa o banca",
+          "description": "Aggiungi una cassa sotto 1101 o un conto bancario sotto 1102 nel piano dei conti, poi torna qui."
+        }
+      },
+      "retry": "Riprova"
     }
   },
   "parties": {
@@ -2440,6 +2497,244 @@
       "releaseTitle": "Rimuovere questo blocco?",
       "releaseDescription": "La dichiarazione approvata non cambia.",
       "released": "Blocco rimosso."
+    }
+  },
+  "integrity": {
+    "title": "Controllo di integrità contabile",
+    "description": "Verifica che i libri concordino con magazzino, fornitori e bilancio di verifica. Sola lettura: non viene modificato nulla. Le differenze inferiori a 0,01 vengono ignorate.",
+    "recheck": "Ricontrolla",
+    "checking": "Controllo in corso…",
+    "checkedAt": "Ultimo controllo: {{time}}",
+    "empty": "Nessun controllo da mostrare",
+    "overall": {
+      "okTitle": "Tutto corrisponde",
+      "okDescription": "Tutti i controlli superati.",
+      "problemTitle": "Alcuni controlli richiedono attenzione",
+      "problemDescription": "Controlli da verificare: {{count}}. Esamina le schede qui sotto."
+    },
+    "states": {
+      "ok": "OK",
+      "problem": "Problema",
+      "failed": "Controllo non riuscito",
+      "disabled": "Non attivo"
+    },
+    "count": "Trovati: {{count}}",
+    "firstOnly": "Vengono mostrati solo i primi {{shown}} su {{count}}.",
+    "failed": "Questo controllo non è stato eseguito. Gli altri controlli non sono interessati.",
+    "note": "Nota:",
+    "openInvoice": "Apri fattura",
+    "openMovements": "Vedi movimenti",
+    "checks": {
+      "unbalanced_entries": {
+        "title": "Scritture non bilanciate",
+        "hint": "Scritture in cui il totale dare non è uguale al totale avere."
+      },
+      "unposted_values": {
+        "title": "Valori senza scrittura",
+        "hint": "Movimenti di magazzino o fatture di vendita con un valore ma senza scrittura. Possono comparire movimenti precedenti all'attivazione della contabilità; è normale per i dati vecchi."
+      },
+      "stock_value_vs_ledger": {
+        "title": "Valore di magazzino vs conto magazzino",
+        "hint": "Il valore delle giacenze deve essere uguale al saldo del conto magazzino nel mastro. Le fatture di vendita a credito registrate prima della correzione del magazzino possono comparire qui come differenza finché non si decide una rettifica."
+      },
+      "party_balances": {
+        "title": "Saldi fornitori",
+        "hint": "Il saldo di ogni fornitore secondo i documenti deve essere uguale al suo saldo nel mastro. Per ora solo fornitori."
+      },
+      "grni": {
+        "title": "Ricevuto non fatturato",
+        "hint": "Merce ricevuta non ancora fatturata. Questo controllo non è ancora attivo."
+      },
+      "goods_in_transit": {
+        "title": "Merce in transito",
+        "hint": "Il conto merce in transito deve essere uguale al valore dei trasferimenti ancora in viaggio."
+      },
+      "trial_balance": {
+        "title": "Bilancio di verifica",
+        "hint": "Il totale dare deve essere uguale al totale avere."
+      }
+    },
+    "columns": {
+      "entry": "Scrittura",
+      "date": "Data",
+      "totalDebit": "Totale dare",
+      "totalCredit": "Totale avere",
+      "linesDebit": "Dare delle righe",
+      "linesCredit": "Avere delle righe",
+      "kind": "Tipo",
+      "movementType": "Tipo di movimento",
+      "value": "Valore",
+      "open": "Apri",
+      "supplier": "Fornitore",
+      "documentsBalance": "Saldo da documenti",
+      "ledgerBalance": "Saldo nel mastro",
+      "difference": "Differenza",
+      "stockValue": "Valore di magazzino",
+      "transitValue": "Trasferimenti in transito",
+      "accounts": "Conti confrontati"
+    },
+    "kinds": {
+      "stock_movement": "Movimento di magazzino",
+      "sales_invoice": "Fattura di vendita",
+      "other": "Altro"
+    },
+    "movementTypes": {
+      "receive": "Carico",
+      "issue": "Scarico",
+      "waste": "Scarto",
+      "adjustment": "Rettifica",
+      "transfer": "Trasferimento",
+      "count": "Inventario",
+      "production": "Produzione",
+      "supplier_return": "Reso al fornitore",
+      "other": "Altro"
+    }
+  },
+  "incomeTax": {
+    "title": "Imposta sul reddito",
+    "description": "Calcola l'imposta sul reddito dell'anno dai libri: l'utile, le variazioni in aumento e in diminuzione e una perdita riportabile. L'approvazione registra la scrittura dell'imposta.",
+    "internalTitle": "Dichiarazione interna — non viene inviata",
+    "internalDescription": "È solo un calcolo interno per i libri. Presenta tu la dichiarazione ufficiale sul portale fiscale.",
+    "noBook": "Nessun libro contabile è ancora aperto",
+    "noBookHint": "Configura prima il libro della sede centrale in Contabilità › Libri.",
+    "tabs": {
+      "period": "Dichiarazione",
+      "returns": "Dichiarazioni salvate",
+      "rates": "Aliquote"
+    },
+    "status": {
+      "draft": "Bozza",
+      "approved": "Approvata",
+      "voided": "Annullata"
+    },
+    "periodLine": "{{from}} – {{to}}",
+    "entryLink": "Scrittura {{number}}",
+    "voidedBecause": "Annullata: {{reason}}",
+    "newPeriod": "Nuova dichiarazione",
+    "rateMissing": "L'aliquota dell'imposta sul reddito non è impostata",
+    "rateMissingHint": "Imposta prima l'aliquota in «Aliquote»; il sistema non ha un'aliquota legale predefinita.",
+    "setRates": "Imposta le aliquote",
+    "form": {
+      "title": "Periodo e variazioni",
+      "from": "Dal",
+      "to": "Al",
+      "toHint": "La scrittura ha questa data.",
+      "loss": "Perdita riportata",
+      "lossHint": "Perdita degli anni precedenti non ancora usata (inserita a mano). Usata fino all'utile di quest'anno.",
+      "advance": "Acconti",
+      "advanceHint": "Imposta già versata in acconto durante l'anno; sottratta dal dovuto.",
+      "notes": "Note"
+    },
+    "adjustments": {
+      "title": "Variazioni fiscali",
+      "hint": "Riprendi i costi non deducibili e sottrai i ricavi esenti.",
+      "add": "Aggiungi variazione",
+      "none": "Nessuna variazione: l'utile imponibile è l'utile contabile.",
+      "kind": "Tipo di variazione",
+      "kinds": {
+        "add_back": "In aumento (+)",
+        "deduction": "In diminuzione (−)"
+      },
+      "remove": "Rimuovi la variazione {{number}}",
+      "label": "Descrizione",
+      "amount": "Importo",
+      "examples": {
+        "add_back": "es. Sanzioni non deducibili",
+        "deduction": "es. Ricavo esente"
+      }
+    },
+    "fixToSee": "Completa il periodo e le variazioni per vedere le cifre.",
+    "calculating": "Aggiornamento…",
+    "figures": {
+      "title": "Come si calcola l'imposta",
+      "accountingProfit": "Utile contabile (conto economico)",
+      "addBacks": "Variazioni in aumento",
+      "deductions": "Variazioni in diminuzione",
+      "profitBeforeLosses": "Utile prima delle perdite",
+      "lossUsed": "Perdita riportata usata",
+      "taxableProfit": "Utile imponibile",
+      "incomeTax": "Imposta sul reddito",
+      "nationalContribution": "Contributo nazionale",
+      "advancePayments": "Acconti",
+      "netDue": "Netto dovuto",
+      "lossToCarry": "Perdita ancora da riportare"
+    },
+    "ratePercent": "{{rate}}%",
+    "netKinds": {
+      "due": "Da versare al fisco.",
+      "credit": "Un credito: gli acconti superano l'imposta.",
+      "nothing": "Nulla è dovuto."
+    },
+    "entry": {
+      "title": "Scrittura all'approvazione",
+      "postedTitle": "Scrittura registrata",
+      "dated": "Con data {{date}} (fine del periodo).",
+      "account": "Conto",
+      "debit": "Dare",
+      "credit": "Avere",
+      "noneZero": "Nessuna scrittura: l'imposta è zero.",
+      "none": "La scrittura compare qui una volta calcolate le cifre."
+    },
+    "pay": {
+      "title": "Pagare l'imposta",
+      "description": "Pagala con un documento di pagamento: scegli «Un conto», poi il conto debiti per imposte sul reddito (2102002).",
+      "action": "Vai ai documenti"
+    },
+    "unsaved": "Modifiche non salvate",
+    "void": "Annulla",
+    "saveDraft": "Salva bozza",
+    "approve": "Approva e registra",
+    "saveBeforeApprove": "Salva prima la bozza, poi approvala.",
+    "previewHint": "Nulla viene salvato finché non salvi la bozza.",
+    "saved": "Bozza salvata.",
+    "confirm": {
+      "approve": {
+        "title": "Approvare questa dichiarazione?",
+        "description": "Le cifre vengono ricalcolate e la scrittura dell'imposta viene registrata con data {{date}}. Con imposta zero non c'è scrittura.",
+        "action": "Approva",
+        "done": "Dichiarazione approvata."
+      },
+      "void": {
+        "title": "Annullare questa dichiarazione?",
+        "descriptionApproved": "La sua scrittura viene stornata e il periodo può essere preparato di nuovo.",
+        "descriptionDraft": "La bozza smette di contare e il periodo può essere preparato di nuovo.",
+        "action": "Annulla",
+        "done": "Dichiarazione annullata."
+      }
+    },
+    "voidReason": "Motivo",
+    "voidReasonHint": "Almeno 3 caratteri.",
+    "mappingMissing": "I conti dell'imposta sul reddito non sono collegati in questo libro",
+    "mappingMissingHint": "Collega «Costo per imposte sul reddito» e «Debiti per imposte sul reddito» in Collegamento conti, poi torna qui.",
+    "returns": {
+      "empty": "Nessuna dichiarazione salvata",
+      "emptyHint": "Prepara un periodo e salvalo come bozza.",
+      "period": "Periodo",
+      "status": "Stato",
+      "entry": "Scrittura",
+      "openEntry": "Apri"
+    },
+    "rates": {
+      "title": "Aliquote",
+      "description": "Le aliquote di questo libro, in percentuale. Si impostano a mano: verificale con il tuo consulente fiscale.",
+      "noDefault": "Non esiste un'aliquota legale predefinita: inserisci l'aliquota di questo libro.",
+      "incomeTax": "Aliquota imposta sul reddito (%)",
+      "percentHint": "Tra 0 e 100, es. 20.",
+      "national": "Contributo nazionale (%)",
+      "nationalHint": "Facoltativo. Lascia vuoto se non si applica.",
+      "save": "Salva aliquote",
+      "saved": "Aliquote salvate.",
+      "readOnly": "Solo chi può preparare i periodi può modificare le aliquote."
+    },
+    "errors": {
+      "date": "Inserisci una data valida.",
+      "period": "«Dal» deve precedere «Al».",
+      "amount": "Inserisci un importo pari o superiore a 0, con al massimo 4 decimali.",
+      "tooLong": "Il testo è troppo lungo.",
+      "labelRequired": "Descrivi la variazione.",
+      "adjustmentAmount": "Inserisci un importo maggiore di 0.",
+      "rateRequired": "Inserisci l'aliquota.",
+      "rate": "Inserisci una percentuale tra 0 e 100."
     }
   }
 }

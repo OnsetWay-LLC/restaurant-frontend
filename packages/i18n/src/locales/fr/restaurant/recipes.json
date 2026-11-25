@@ -136,7 +136,12 @@
     "toleranceHint": "De combien une portion peut s'écarter. 5 % par défaut.",
     "portionRange": "Portion autorisée : {{min}} – {{max}}",
     "notes": "Remarques",
-    "saved": "Enregistré"
+    "saved": "Enregistré",
+    "inputLabel": "Poids total entré dans la fournée",
+    "inputHint": "Tout ce qui est entré dans une vraie fournée d’essai, dans l’unité de rendement. Ex. : 6,6 kg.",
+    "inputFilled": "Rempli avec le total des ingrédients ({{qty}}). Modifiez-le si la vraie fournée était différente.",
+    "outputLabel": "Poids réellement obtenu",
+    "outputHint": "Ce qui est sorti prêt de la même fournée après cuisson. Ex. : 5,2 kg → rendement réel 79 %."
   },
   "ingredients": {
     "title": "Ingrédients",
@@ -167,7 +172,9 @@
     "removed": "Ingrédient retiré",
     "edit": "Modifier {{name}}",
     "remove": "Retirer {{name}}",
-    "duplicate": "Cet ingrédient est déjà dans la recette. Modifiez plutôt sa quantité."
+    "duplicate": "Cet ingrédient est déjà dans la recette. Modifiez plutôt sa quantité.",
+    "create": "Nouvel article de stock",
+    "createNamed": "Ajouter « {{name}} » comme article de stock"
   },
   "warnings": {
     "title": "À vérifier avant l'envoi",
@@ -177,7 +184,8 @@
     "DUPLICATE_INGREDIENT": "Le même article est sur deux lignes : pensez à les fusionner",
     "OUTPUT_ABOVE_INPUT": "Il sort plus que ce qui est entré",
     "YIELD_VARIANCE": "Le rendement réel est loin du rendement attendu",
-    "YIELD_DATA_MISSING": "Une recette de préparation a besoin des quantités du lot au départ et à l'arrivée avant l'approbation"
+    "YIELD_DATA_MISSING": "Une recette de préparation a besoin des quantités du lot au départ et à l'arrivée avant l'approbation",
+    "goToIngredients": "Aller aux ingrédients"
   },
   "errors": {
     "positive": "Saisissez un nombre supérieur à zéro.",
@@ -331,7 +339,12 @@
     "portionFromRecipe": "La portion vient de la recette et se modifie là-bas.",
     "saved": "Fiche de dressage enregistrée",
     "minutes_one": "{{count}} minute",
-    "minutes_other": "{{count}} minutes"
+    "minutes_other": "{{count}} minutes",
+    "stepsTitle": "Préparation",
+    "stepsHint": "Les étapes de cuisson que l’écran cuisine affiche avec la recette. Une étape par ligne.",
+    "steps": "Étapes de préparation",
+    "notConnected": "Non connecté",
+    "stepsPending": "L’enregistrement des étapes attend le serveur. En attendant, écrivez-les ci-dessous dans les consignes de dressage."
   },
   "auto86": {
     "title": "Auto 86",
@@ -515,7 +528,10 @@
     "warnings": {
       "YIELD_VARIANCE": "Ce qui est sorti est loin de ce qui était prévu.",
       "COST_MISSING": "Un ingrédient n'avait pas de coût, le coût réel est donc plus élevé."
-    }
+    },
+    "reopenOrderFirst": "Rouvrez d'abord l'ordre",
+    "reopenOrderFirstHint": "L'ordre de production {{order}} est clôturé. Le rouvrir annule son écriture d'écart ; annulez ensuite ce lot.",
+    "reopenOrderFirstHintNoNumber": "Son ordre de production est clôturé. Le rouvrir annule son écriture d'écart ; annulez ensuite ce lot."
   },
   "report": {
     "title": "Coût matière",

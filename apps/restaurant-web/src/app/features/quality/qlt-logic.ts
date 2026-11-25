@@ -230,3 +230,24 @@ export function readingBreach(reading: string, point: { min_temp?: string | numb
 
   return point.max_temp !== null && point.max_temp !== undefined && point.max_temp !== "" && value > Number(point.max_temp);
 }
+
+/*
+ * A name the server may send as text or per
+ * language ({ ar, en, … }): the reader's
+ * language, then Arabic, then English, then any.
+ * Never an object (React can't show one).
+ */
+export function nameText(value: unknown, language: string): string | null {
+  if (typeof value === "string") return value.trim() || null;
+  if (typeof value === "number") return String(value);
+
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    const names = value as Record<string, unknown>;
+    const pick = [language, language.split("-")[0], "ar", "en", ...Object.keys(names)].map((key) => (key ? names[key] : undefined)).find((entry) => typeof entry === "string" && entry.trim());
+
+    return typeof pick === "string" ? pick.trim() : null;
+  }
+
+  return null;
+}
+

@@ -13,7 +13,16 @@ import {
   Settings2,
   Volume2,
   VolumeX,
+  BookOpen,
 } from "lucide-react";
+
+import {
+  RecipeBook,
+} from "./RecipeSheet";
+
+import {
+  KitchenBranchContext,
+} from "./kitchen-branch";
 
 import {
   AccessScopeProvider,
@@ -77,6 +86,10 @@ import {
   KitchenSettings,
 } from "./KitchenSettings";
 
+import {
+  KdsGuideButton,
+} from "./KdsGuideButton";
+
 const ALL_STATIONS = "__all__";
 
 const FILTERS: BoardFilter[] = ["active", "sent", "ready"];
@@ -97,9 +110,9 @@ function readFilter(): BoardFilter {
  * archive. Sound needs one tap on the screen
  * before the browser lets it play.
  */
-type View = "live" | "overview" | "printing" | "settings" | "archive";
+type View = "live" | "recipes" | "overview" | "printing" | "settings" | "archive";
 
-const VIEWS: View[] = ["live", "overview", "printing", "settings", "archive"];
+const VIEWS: View[] = ["live", "recipes", "overview", "printing", "settings", "archive"];
 
 export function KitchenScreen() {
   const { t } = useTranslation("kds/kds");
@@ -244,12 +257,15 @@ export function KitchenScreen() {
             onValueChange={(next) => setView((VIEWS as string[]).includes(next) ? (next as View) : "live")}
             options={[
               { value: "live", label: t("views.live"), icon: <LayoutGrid /> },
+              { value: "recipes", label: t("views.recipes"), icon: <BookOpen /> },
               { value: "overview", label: t("kds.views.overview"), icon: <Gauge /> },
               { value: "printing", label: t("kds.views.printing"), icon: <Printer /> },
               { value: "settings", label: t("kds.views.settings"), icon: <Settings2 /> },
               { value: "archive", label: t("views.archive"), icon: <History /> },
             ]}
           />
+
+          <KdsGuideButton view={view} />
 
           {view === "live" && (
             <SegmentedControl
@@ -291,11 +307,18 @@ export function KitchenScreen() {
             <Spinner label={t("loading")} />
           </div>
         ) : view === "live" ? (
-          <KitchenBoard query={{ branchId, stationId: activeStation }} filter={filter} stations={stations} sound={sound} />
+          <KitchenBranchContext.Provider value={branchId}>
+            <KitchenBoard query={{ branchId, stationId: activeStation }} filter={filter} stations={stations} sound={sound} />
+          </KitchenBranchContext.Provider>
+        ) : view === "recipes" ? (
+          <RecipeBook
+            key={branchId}
+            branchId={branchId}
+          />
         ) : view === "overview" ? (
           <KitchenOverview branchId={branchId} />
         ) : view === "printing" ? (
-          <KitchenPrinting branchId={branchId} />
+          <KitchenPrinting branchId={branchId} stationId={activeStation || undefined} />
         ) : view === "settings" ? (
           <KitchenSettings branchId={branchId} />
         ) : (

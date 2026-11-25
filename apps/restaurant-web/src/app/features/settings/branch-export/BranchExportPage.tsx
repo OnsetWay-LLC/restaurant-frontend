@@ -94,6 +94,7 @@ import {
   listOf,
   LOAD_COMMANDS,
   manifestTables,
+  plainText,
   NOTE_MAX,
   progressPercent,
   statusTone,
@@ -348,12 +349,12 @@ function DownloadButtons({ job }: { job: BranchExportJob }) {
               {t(`branchExport.formats.${file.format}`, { defaultValue: file.format })}
             </p>
             <p className="type-caption text-fg-secondary">
-              <bdi dir="ltr">{file.file_name}</bdi>
+              <bdi dir="ltr">{plainText(file.file_name)}</bdi>
               {formatBytes(file.size_bytes, locale) ? <> · <bdi dir="ltr">{formatBytes(file.size_bytes, locale)}</bdi></> : null}
             </p>
-            {file.sha256 && (
+            {plainText(file.sha256) && (
               <p className="break-all type-caption text-fg-muted">
-                {t("branchExport.detail.sha256")}: <bdi dir="ltr" className="font-mono">{file.sha256}</bdi>
+                {t("branchExport.detail.sha256")}: <bdi dir="ltr" className="font-mono">{plainText(file.sha256)}</bdi>
               </p>
             )}
           </div>
@@ -407,11 +408,11 @@ function DetailSheet({ id, onClose }: { id: string; onClose: () => void }) {
   const day = (value: string | null | undefined) => (value ? formatDate(value, locale) : null);
   const manifest = job?.manifest ?? null;
   const tables = manifestTables(manifest, locale.startsWith("ar"));
-  const warnings = listOf<string>(job?.warnings);
+  const warnings = listOf<unknown>(job?.warnings).map(plainText).filter((text): text is string => Boolean(text));
 
   return (
     <Sheet open onOpenChange={(open) => !open && onClose()}>
-      <SheetContent size="lg" title={job?.branch_name ? t("branchExport.detail.title", { branch: job.branch_name }) : t("branchExport.detail.titleNoBranch")} description={job ? when(job.requested_at) : undefined} closeLabel={t("branchExport.close")}>
+      <SheetContent size="lg" title={job?.branch_name ? t("branchExport.detail.title", { branch: plainText(job.branch_name) }) : t("branchExport.detail.titleNoBranch")} description={job ? when(job.requested_at) : undefined} closeLabel={t("branchExport.close")}>
         <SheetBody className="space-y-4">
           {query.isPending ? (
             <Skeleton className="h-40 w-full" />
@@ -449,7 +450,7 @@ function DetailSheet({ id, onClose }: { id: string; onClose: () => void }) {
               )}
               <DownloadButtons job={job} />
               <DescriptionList columns={2}>
-                <DescriptionItem label={t("branchExport.detail.requestedBy")} value={job.requested_by_name ? <bdi>{job.requested_by_name}</bdi> : null} emptyLabel="—" />
+                <DescriptionItem label={t("branchExport.detail.requestedBy")} value={plainText(job.requested_by_name) ? <bdi>{plainText(job.requested_by_name)}</bdi> : null} emptyLabel="—" />
                 <DescriptionItem label={t("branchExport.detail.finishedAt")} value={when(job.finished_at)} emptyLabel="—" />
                 <DescriptionItem label={t("branchExport.detail.formats")} value={job.formats.map((format) => t(`branchExport.formats.${format}`, { defaultValue: format })).join(" · ")} />
                 <DescriptionItem
@@ -458,11 +459,11 @@ function DetailSheet({ id, onClose }: { id: string; onClose: () => void }) {
                 />
                 <DescriptionItem label={t("branchExport.detail.archived")} value={t(job.include_archived ? "branchExport.detail.yes" : "branchExport.detail.no")} />
                 <DescriptionItem label={t("branchExport.detail.reference")} value={t(job.include_reference_rows ? "branchExport.detail.yes" : "branchExport.detail.no")} />
-                <DescriptionItem label={t("branchExport.detail.tables")} value={job.table_count ?? null} emptyLabel="—" />
+                <DescriptionItem label={t("branchExport.detail.tables")} value={plainText(job.table_count)} emptyLabel="—" />
                 <DescriptionItem label={t("branchExport.detail.rows")} value={formatCount(job.row_count, locale)} />
                 <DescriptionItem label={t("branchExport.detail.referenceRows")} value={formatCount(job.reference_row_count, locale)} />
-                <DescriptionItem label={t("branchExport.detail.downloads")} value={job.download_count ?? 0} />
-                {job.note && <DescriptionItem label={t("branchExport.detail.note")} value={<span dir="auto">{job.note}</span>} />}
+                <DescriptionItem label={t("branchExport.detail.downloads")} value={plainText(job.download_count) ?? "0"} />
+                {plainText(job.note) && <DescriptionItem label={t("branchExport.detail.note")} value={<span dir="auto">{plainText(job.note)}</span>} />}
               </DescriptionList>
               {manifest && (
                 <SectionCard title={t("branchExport.manifest.title")} icon={<Info />}>
@@ -471,8 +472,8 @@ function DetailSheet({ id, onClose }: { id: string; onClose: () => void }) {
                     <DescriptionItem label={t("branchExport.manifest.empty")} value={listOf(manifest.empty_tables).length} />
                     <DescriptionItem label={t("branchExport.manifest.excluded")} value={listOf(manifest.excluded_tables).length} />
                     <DescriptionItem label={t("branchExport.manifest.lateKeys")} value={listOf(manifest.late_foreign_keys).length} />
-                    <DescriptionItem label={t("branchExport.manifest.migration")} value={manifest.last_migration ?? null} dir="ltr" emptyLabel="—" />
-                    <DescriptionItem label={t("branchExport.manifest.checksum")} value={manifest.checksum ? <span className="break-all font-mono">{manifest.checksum}</span> : null} dir="ltr" emptyLabel="—" />
+                    <DescriptionItem label={t("branchExport.manifest.migration")} value={plainText(manifest.last_migration)} dir="ltr" emptyLabel="—" />
+                    <DescriptionItem label={t("branchExport.manifest.checksum")} value={plainText(manifest.checksum) ? <span className="break-all font-mono">{plainText(manifest.checksum)}</span> : null} dir="ltr" emptyLabel="—" />
                   </DescriptionList>
                   {tables.length > 0 && (
                     <Collapsible className="mt-3" title={t("branchExport.manifest.tableList")} meta={<span className="type-caption text-fg-secondary">{tables.length}</span>}>

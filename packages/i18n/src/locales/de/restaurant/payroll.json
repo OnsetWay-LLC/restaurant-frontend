@@ -426,5 +426,55 @@
       "salaryOwed": "Ihr ausstehendes Gehalt",
       "advanceOwed": "Ihr offener Vorschuss"
     }
+  },
+  "eosProvision": {
+    "title": "Abfindungsrückstellung",
+    "description": "Bucht jeden Monat den fälligen Abfindungsbetrag für aktive Mitarbeitende ohne Sozialversicherung: nur die Differenz zum bisher Gebuchten, eine Buchung pro Filiale.",
+    "monthCard": "Für einen Monat ausführen",
+    "month": "Monat",
+    "monthErrors": {
+      "required": "Wählen Sie einen Monat.",
+      "future": "Wählen Sie diesen oder einen früheren Monat."
+    },
+    "run": "Rückstellung ausführen",
+    "running": "Wird ausgeführt…",
+    "accountsHint": "Die Konten Abfindungsaufwand und Abfindungsrückstellung müssen im Buch zugeordnet sein.",
+    "confirmTitle": "Abfindungsrückstellung für {{month}} ausführen?",
+    "confirmDescription": "Die Buchungen werden sofort gebucht (Abfindungsaufwand / Abfindungsrückstellung). Bereits erledigte Mitarbeitende dieses Monats werden übersprungen.",
+    "confirm": "Ausführen",
+    "cancel": "Abbrechen",
+    "done": "Abfindungsrückstellung für {{month}} gebucht.",
+    "result": {
+      "title": "Ergebnis für {{month}}",
+      "processed": "Verarbeitete Mitarbeitende",
+      "skipped": "Übersprungen (bereits erledigt)",
+      "total": "Gebuchte Summe",
+      "entries": "Buchungen:",
+      "entry": "Buchung {{number}}",
+      "none": "Nichts Neues zu buchen."
+    },
+    "columns": {
+      "employee": "Mitarbeiter/in",
+      "required": "Fällig zum Monatsende",
+      "bookedBefore": "Bisher gebucht",
+      "posted": "Diesen Monat gebucht",
+      "entry": "Buchung"
+    },
+    "openEntry": "Buchung öffnen",
+    "unknownEmployee": "Mitarbeiter/in nicht in Ihrer Liste",
+    "total": "Summe",
+    "empty": "Noch keine Rückstellung für {{month}}",
+    "emptyHint": "Führen Sie die Rückstellung aus, um diesen Monat zu buchen.",
+    "errors": {
+      "EOS_PERIOD_IN_FUTURE": {
+        "title": "Dieser Monat hat noch nicht begonnen",
+        "description": "Die Rückstellung kann für diesen oder einen früheren Monat ausgeführt werden."
+      },
+      "ACCOUNT_MAPPING_MISSING": {
+        "title": "Abfindungskonten sind nicht zugeordnet",
+        "description": "Ordnen Sie die Konten Abfindungsaufwand und Abfindungsrückstellung unter Kontenzuordnung zu und führen Sie es erneut aus.",
+        "action": "Kontenzuordnung öffnen"
+      }
+    }
   }
 }

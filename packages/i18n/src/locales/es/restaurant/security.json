@@ -239,14 +239,11 @@
     "add": "Añadir regla",
     "addTitle": "Nueva regla de campo",
     "addHint": "Elija el registro, el campo y el rol al que se aplica.",
-    "added": "Regla añadida.",
     "saved": "Regla guardada.",
     "resource": "Registro",
     "chooseResource": "Elija un registro",
     "allResources": "Todos los registros",
     "field": "Campo",
-    "chooseField": "Elija un campo",
-    "fieldHint": "El nombre del campo tal como lo guarda el sistema, p. ej. salary.",
     "role": "Rol",
     "chooseRole": "Elija un rol",
     "allRoles": "Todos los roles",
@@ -283,9 +280,55 @@
     "errors": {
       "resourceRequired": "Elija un registro.",
       "roleRequired": "Elija un rol.",
-      "fieldRequired": "Introduzca el campo.",
-      "fieldFormat": "Use letras, números, puntos y guiones bajos, empezando por una letra."
-    }
+      "fieldRequired": "Marca al menos un campo.",
+      "notMaskable": "Uno de los campos elegidos no se puede enmascarar. Elige «Oculto» o «Solo lectura», o desmárcalo."
+    },
+    "sensitive": "Sensible",
+    "fieldsLabel": "Campos",
+    "fieldsHint": "Marca uno o varios. Los campos sensibles aparecen primero.",
+    "pickResourceFirst": "Elige primero un registro.",
+    "noCatalog": "No hay campos para este registro",
+    "noCatalogHint": "El servidor aún no indica campos protegibles para él.",
+    "rolesLabel": "Roles",
+    "rolesHint": "La regla se aplica a cada rol que marques.",
+    "maskTextOnly": "«Enmascarado» solo sirve para campos de texto (como un IBAN o un teléfono). Importes, números y fechas pueden ocultarse o ser de solo lectura.",
+    "previewTitle": "Lo que verán",
+    "allExist": "Estos campos ya tienen reglas para estos roles.",
+    "unknownHint": "Su campo no es conocido por el sistema (regla antigua o error de escritura), así que no ocultan nada. Elimínalas y añade el campo de nuevo desde la lista.",
+    "unknownBadge": "Campo desconocido",
+    "unknownRow": "Esta regla no oculta nada.",
+    "groups": {
+      "financial": "Financiero",
+      "personal": "Personal",
+      "contact": "Contacto",
+      "employment": "Empleo",
+      "account": "Cuenta",
+      "customer": "Cliente",
+      "stock": "Existencias",
+      "marketing": "Marketing",
+      "compliance": "Cumplimiento",
+      "general": "General"
+    },
+    "types": {
+      "string": "Texto",
+      "number": "Número",
+      "money": "Importe",
+      "date": "Fecha",
+      "boolean": "Sí / no"
+    },
+    "preview": {
+      "hidden": "{{roles}} no verán «{{field}}» en absoluto.",
+      "masked": "{{roles}} verán «{{field}}» como {{sample}}.",
+      "read_only": "{{roles}} verán «{{field}}» pero no podrán cambiarlo."
+    },
+    "addedMany_one": "Se añadió 1 regla.",
+    "addedMany_other": "Se añadieron {{count}} reglas.",
+    "addedSome_one": "Se añadió 1 regla; {{skipped}} ya existían.",
+    "addedSome_other": "Se añadieron {{count}} reglas; {{skipped}} ya existían.",
+    "addedPartly_one": "Se añadió 1 regla antes del error.",
+    "addedPartly_other": "Se añadieron {{count}} reglas antes del error.",
+    "unknownTitle_one": "1 regla no funciona",
+    "unknownTitle_other": "{{count}} reglas no funcionan"
   },
   "sod": {
     "title": "Separación de funciones",
@@ -319,7 +362,6 @@
     "noPermissions": "Ningún permiso coincide.",
     "actionA": "Primer paso",
     "actionB": "Segundo paso",
-    "actionHint": "La solicitud tal como la nombra el servidor, p. ej. POST /accounting/journal-entries.",
     "mode": "Cuándo ocurre",
     "modes": {
       "block": "Bloquear",
@@ -359,9 +401,23 @@
       "name": "Introduzca un nombre de al menos 3 letras.",
       "permission": "Elija un permiso.",
       "samePermission": "Elija dos permisos distintos.",
-      "action": "Escríbalo como método y ruta, p. ej. POST /accounting/journal-entries.",
-      "sameAction": "Elija dos pasos distintos."
-    }
+      "sameAction": "Elija dos pasos distintos.",
+      "actionRequired": "Elige el paso."
+    },
+    "document": "Documento",
+    "chooseDocument": "Elige un documento",
+    "chooseAction": "Elige un paso",
+    "previewTitle": "Qué hace la regla",
+    "previewSame": "Quien hace «{{a}}» no puede hacer «{{b}}» en el mismo {{document}}.",
+    "sameDocumentSteps": "{{document}}: quien hace «{{a}}» no puede hacer «{{b}}» en el mismo documento.",
+    "catalogMissing": "La lista de pasos no está disponible",
+    "catalogMissingHint": "El servidor no envió los pasos que pueden usar las reglas. Inténtalo más tarde.",
+    "brokenBadge": "No funciona",
+    "brokenActions": "Uno de sus pasos no es conocido por el sistema, así que esta regla no impide nada.",
+    "brokenPermissions": "Uno de sus permisos no existe, así que esta regla no impide nada.",
+    "brokenHint": "Elimínalas y vuelve a añadirlas eligiendo de las listas.",
+    "brokenTitle_one": "1 regla no funciona",
+    "brokenTitle_other": "{{count}} reglas no funcionan"
   },
   "matrix": {
     "title": "Rol × permiso",

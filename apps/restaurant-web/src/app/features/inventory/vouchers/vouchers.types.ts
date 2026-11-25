@@ -223,6 +223,13 @@ export interface VoucherDto {
   approval?: DocumentApprovalDto | null;
 
   /*
+   * 2026-11-19: made by the system for a
+   * direct stock movement (already POSTED, no
+   * reference number). Missing = false.
+   */
+  is_automatic?: boolean;
+
+  /*
    * Only on GET /:id and the action answers.
    */
   lines?: VoucherLineDto[];
@@ -256,6 +263,7 @@ export interface Voucher {
   rejectedAt: string | null;
   rejectionReason: string | null;
   approval: DocumentApproval | null;
+  isAutomatic: boolean;
   lines: VoucherLine[];
 }
 

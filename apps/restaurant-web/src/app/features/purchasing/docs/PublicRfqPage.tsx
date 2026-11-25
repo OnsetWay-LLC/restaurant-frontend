@@ -1,10 +1,13 @@
 import {
   useState,
+  useEffect,
 } from "react";
 
 import {
   CircleCheck,
   FileQuestion,
+  FileText,
+  Trash2,
   TriangleAlert,
 } from "lucide-react";
 
@@ -22,36 +25,64 @@ import {
 
 import {
   formatDate,
+  SUPPORTED_LANGUAGES,
+  changeAppLanguage,
   i18n,
+  isSupportedLanguage,
   useTranslation,
 } from "@onsetway/i18n";
 
 import {
   Button,
   EmptyState,
+  FileDropzone,
+  formatFileSize,
   FormField,
+  IconButton,
   InfoBanner,
   Input,
-  Select,
+  LanguageSwitcher,
   Skeleton,
+  toast,
   Textarea,
 } from "@onsetway/ui";
-
-import {
-  useTaxGroups,
-} from "../../tax/tax.queries";
 
 import {
   fmtQty,
 } from "./doc-common";
 
 import {
+  ATTACHMENT_ACCEPT,
+  ATTACHMENT_MAX_FILES,
+  attachmentProblem,
   quoteBody,
   useAnswerPublicRfq,
+  useDeleteRfqFile,
   usePublicRfq,
+  useUploadRfqFile,
   type PublicRfq,
+  type RfqAttachment,
   type QuoteValues,
 } from "./rfqs";
+
+const SUPPLIER_LANGUAGE_KEY =
+  "onsetway:rfq:supplier-language";
+
+function readSupplierLanguage(): string | null {
+  try {
+    return window.localStorage.getItem(SUPPLIER_LANGUAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function rememberSupplierLanguage(language: string) {
+  try {
+    window.localStorage.setItem(SUPPLIER_LANGUAGE_KEY, language);
+  } catch {
+    /* private mode: the choice lasts this visit */
+  }
+}
 
 /*
  * ==========================================
@@ -75,8 +106,29 @@ export function PublicRfqPage() {
       "restaurant/purchasing",
     );
 
+  const {
+    t: tCommon,
+  } =
+    useTranslation(
+      "common",
+    );
+
   const query =
     usePublicRfq(token);
+
+  /*
+   * The supplier reads the page in any of the
+   * nine languages. First visit: the language
+   * the email was sent in, when the server says.
+   */
+  const asked =
+    query.data?.language;
+
+  useEffect(() => {
+    if (asked && isSupportedLanguage(asked) && !readSupplierLanguage()) {
+      void changeAppLanguage("restaurant", asked);
+    }
+  }, [asked]);
 
   const code =
     query.isError ? toApiError(query.error).code : null;
@@ -86,6 +138,25 @@ export function PublicRfqPage() {
       dir={i18n.dir()}
       className="mx-auto min-h-dvh max-w-3xl space-y-5 bg-canvas p-4 sm:p-8"
     >
+      <div className="flex justify-end">
+        <div className="w-[10rem]">
+          <LanguageSwitcher
+            languages={SUPPORTED_LANGUAGES.map((language) => ({ value: language.code, label: language.nativeName }))}
+            value={i18n.resolvedLanguage ?? "en"}
+            dir={i18n.dir()}
+            ariaLabel={tCommon("composite.language")}
+            placeholder={tCommon("composite.chooseLanguage")}
+            onValueChange={(next) => {
+              if (!isSupportedLanguage(next)) return;
+
+              rememberSupplierLanguage(next);
+              void changeAppLanguage("restaurant", next);
+            }}
+            size="sm"
+            showIcon
+          />
+        </div>
+      </div>
       {query.isPending ? (
         <Skeleton className="h-96 rounded-card" />
       ) : query.isError || !query.data ? (
@@ -133,12 +204,6 @@ function Answer({
   const showError =
     useErrorToast();
 
-  const groups =
-    useTaxGroups();
-
-  const options =
-    (groups.data ?? []).filter((group) => group.isActive).map((group) => ({ value: group.code, label: group.name }));
-
   const earlier =
     (id: string) => rfq.my_quote?.lines.find((line) => line.rfq_line_id === id);
 
@@ -150,6 +215,7 @@ function Answer({
       valid_until: rfq.my_quote?.valid_until ?? "",
       payment_terms_days: rfq.my_quote?.payment_terms_days === null || rfq.my_quote?.payment_terms_days === undefined ? "" : String(rfq.my_quote.payment_terms_days),
       notes: rfq.my_quote?.notes ?? "",
+      total_amount: rfq.my_quote?.total_amount ? String(Number(rfq.my_quote.total_amount)) : "",
       lines: rfq.lines.map((line) => {
         const before = earlier(line.rfq_line_id);
 
@@ -168,8 +234,69 @@ function Answer({
   ] =
     useState(false);
 
+  /*
+   * Files go up the moment they're picked
+   * (2026-11-16): kept here, not refetched, so
+   * the typed prices stay.
+   */
+  const [
+    files,
+    setFiles,
+  ] =
+    useState<RfqAttachment[]>(rfq.my_attachments ?? []);
+
+  const [
+    fileError,
+    setFileError,
+  ] =
+    useState<string | null>(null);
+
+  const upload =
+    useUploadRfqFile(token);
+
+  const remove =
+    useDeleteRfqFile(token);
+
+  const fileErrorKey: Record<string, string> = {
+    type: "public.files.badType",
+    size: "public.files.tooLarge",
+    limit: "public.files.tooMany",
+    FILE_TYPE_NOT_ALLOWED: "public.files.badType",
+    FILE_TOO_LARGE: "public.files.tooLarge",
+    RFQ_ATTACHMENT_LIMIT: "public.files.tooMany",
+  };
+
+  const pickFile =
+    (file: File | null) => {
+      if (!file) return;
+
+      const problem = attachmentProblem(file, files.length);
+
+      if (problem) {
+        setFileError(t(fileErrorKey[problem] ?? "public.files.badType", { count: ATTACHMENT_MAX_FILES }));
+
+        return;
+      }
+
+      setFileError(null);
+      upload
+        .mutateAsync(file)
+        .then((added) => setFiles((current) => [...current, added]))
+        .catch((error) => {
+          const known = fileErrorKey[toApiError(error).code ?? ""];
+
+          if (known) {
+            setFileError(t(known, { count: ATTACHMENT_MAX_FILES }));
+
+            return;
+          }
+
+          showError(error);
+        });
+    };
+
   const body =
-    quoteBody(values);
+    quoteBody(values, { taxOptional: true, hasFiles: files.length > 0 });
 
   const setLine =
     (index: number, patch: Partial<QuoteValues["lines"][number]>) =>
@@ -202,14 +329,6 @@ function Answer({
         />
       )}
 
-      {rfq.open && options.length === 0 && !groups.isPending && (
-        <InfoBanner
-          tone="warning"
-          icon={<TriangleAlert />}
-          title={t("public.noTaxList")}
-        />
-      )}
-
       <ul className="space-y-3">
         {rfq.lines.map((line, index) => (
           <li
@@ -223,7 +342,7 @@ function Answer({
               </span>
             </p>
             {line.notes && <p className="type-caption text-fg-secondary">{line.notes}</p>}
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               <FormField
                 id={`public-price-${index}`}
                 label={t("public.price")}
@@ -235,20 +354,6 @@ function Answer({
                   disabled={!rfq.open}
                   value={values.lines[index]?.unit_price ?? ""}
                   onChange={(event) => setLine(index, { unit_price: event.target.value })}
-                />
-              </FormField>
-              <FormField
-                id={`public-tax-${index}`}
-                label={t("docs.fields.taxGroup")}
-              >
-                <Select
-                  aria-label={t("docs.fields.taxGroup")}
-                  dir={i18n.dir()}
-                  disabled={!rfq.open}
-                  value={values.lines[index]?.tax_group_code ?? ""}
-                  placeholder={t("docs.pickTax")}
-                  onValueChange={(tax_group_code) => setLine(index, { tax_group_code })}
-                  options={options}
                 />
               </FormField>
               <FormField
@@ -268,6 +373,76 @@ function Answer({
           </li>
         ))}
       </ul>
+
+      <section className="space-y-3 rounded-card border border-border bg-surface p-4">
+        <div className="space-y-1">
+          <h2 className="type-body-sm font-semibold text-fg">{t("public.files.title")}</h2>
+          <p className="type-caption text-fg-secondary">{t("public.files.hint")}</p>
+        </div>
+        {files.length > 0 && (
+          <ul className="space-y-2">
+            {files.map((file) => (
+              <li
+                key={file.id}
+                className="flex items-center gap-3 rounded-input border border-border px-3 py-2"
+              >
+                <FileText
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-fg-secondary"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate type-body-sm text-fg"><bdi>{file.file_name}</bdi></p>
+                  <p className="type-caption text-fg-muted" dir="ltr">{formatFileSize(file.size_bytes, locale)}</p>
+                </div>
+                {rfq.open && (
+                  <IconButton
+                    aria-label={t("public.files.remove", { name: file.file_name })}
+                    variant="ghost"
+                    size="sm"
+                    icon={<Trash2 />}
+                    disabled={remove.isPending}
+                    onClick={() => {
+                      remove
+                        .mutateAsync(file.id)
+                        .then(() => setFiles((current) => current.filter((one) => one.id !== file.id)))
+                        .catch(showError);
+                    }}
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {rfq.open && files.length < ATTACHMENT_MAX_FILES && (
+          <FileDropzone
+            id="public-file"
+            file={null}
+            onFileChange={pickFile}
+            accept={ATTACHMENT_ACCEPT}
+            title={upload.isPending ? t("public.files.uploading") : t("public.files.choose")}
+            hint={t("public.files.limits", { count: ATTACHMENT_MAX_FILES })}
+            removeLabel={t("public.files.removeShort")}
+            error={fileError ?? undefined}
+            disabled={upload.isPending}
+            locale={locale}
+          />
+        )}
+        {fileError && files.length >= ATTACHMENT_MAX_FILES && <p className="type-caption text-danger">{fileError}</p>}
+        <FormField
+          id="public-total"
+          label={t("public.total")}
+          description={t("public.totalHint")}
+        >
+          <Input
+            id="public-total"
+            inputMode="decimal"
+            dir="ltr"
+            disabled={!rfq.open}
+            value={values.total_amount ?? ""}
+            onChange={(event) => setValues((current) => ({ ...current, total_amount: event.target.value }))}
+          />
+        </FormField>
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField
@@ -311,6 +486,8 @@ function Answer({
         />
       </FormField>
 
+      {rfq.open && !body && <p className="type-caption text-fg-secondary">{t("public.needPriceOrFile")}</p>}
+
       {rfq.open && (
         <div className="flex justify-end">
           <Button
@@ -323,7 +500,23 @@ function Answer({
               answer
                 .mutateAsync(body)
                 .then(() => setSent(true))
-                .catch(showError);
+                .catch((error) => {
+                  const errorCode = toApiError(error).code;
+
+                  if (errorCode === "TAX_GROUP_REQUIRED") {
+                    toast.error(t("public.taxNotSet"));
+
+                    return;
+                  }
+
+                  if (errorCode === "RFQ_QUOTE_EMPTY") {
+                    toast.error(t("public.needPriceOrFile"));
+
+                    return;
+                  }
+
+                  showError(error);
+                });
             }}
           >
             {t(rfq.my_quote ? "public.replace" : "public.send")}

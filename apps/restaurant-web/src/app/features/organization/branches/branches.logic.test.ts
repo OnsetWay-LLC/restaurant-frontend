@@ -6,6 +6,7 @@ import {
   buildBranchPatch,
   confirmContractTypeChange,
   contractTypeChangeOf,
+  archivedFrom,
   coordinatesOf,
   filterBranchRows,
   generateBranchCode,
@@ -34,6 +35,7 @@ const branch = (
   timezoneCode: "Asia/Amman",
   countryCode: "JO",
   status: "active",
+  archivedAt: null,
   latitude: null,
   longitude: null,
   createdAt: null,
@@ -213,5 +215,25 @@ describe("contract type (O1)", () => {
       confirm_contract_type_change: true,
       contract_type_change_reason: "signed",
     });
+  });
+});
+
+describe("archived answer check", () => {
+  const live = [branch("a", "Main", { isHeadOffice: true }), branch("b", "Airport")];
+
+  it("a server that ignores ?status=archived sends the live list → nothing shown, flagged", () => {
+    expect(archivedFrom(live, live)).toEqual({ branches: [], ignored: true });
+  });
+
+  it("keeps only really archived branches", () => {
+    const result = archivedFrom([...live, branch("c", "Old", { status: "inactive", archivedAt: "2026-11-01T00:00:00Z" })], live);
+
+    expect(result.ignored).toBe(false);
+    expect(result.branches.map((item) => item.id)).toEqual(["c"]);
+  });
+
+  it("no answer / empty → nothing, not flagged", () => {
+    expect(archivedFrom(undefined, live)).toEqual({ branches: [], ignored: false });
+    expect(archivedFrom([], live)).toEqual({ branches: [], ignored: false });
   });
 });

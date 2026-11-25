@@ -67,7 +67,11 @@
       "description": {
         "inv_voucher": "Si el tuyo es el último nivel, el vale se contabiliza y el stock se mueve ya.",
         "trf_transfer": "Si el tuyo es el último nivel, la transferencia queda aprobada y puede despacharse.",
-        "inv_stock_count": "Si el tuyo es el último nivel, el inventario se contabiliza y sus diferencias pasan a ajustes."
+        "inv_stock_count": "Si el tuyo es el último nivel, el inventario se contabiliza y sus diferencias pasan a ajustes.",
+        "pur_request": "Si tu nivel es el último, la solicitud se aprueba y puede pasar a orden de compra o solicitud de cotización.",
+        "pur_order": "Si tu nivel es el último, la orden se aprueba y puede enviarse al proveedor.",
+        "pur_invoice": "Si tu nivel es el último, la factura se aprueba y puede contabilizarse.",
+        "other": "Si tu nivel es el último, el documento se aprueba."
       }
     },
     "reject": {
@@ -78,7 +82,11 @@
       "description": {
         "inv_voucher": "El vale vuelve a borrador con tu motivo. Al enviarlo de nuevo, las firmas empiezan otra vez.",
         "trf_transfer": "La transferencia se rechaza y el solicitante ve tu motivo.",
-        "inv_stock_count": "El inventario se abre de nuevo para contar, con tu motivo. Al enviarlo otra vez, las firmas empiezan de nuevo."
+        "inv_stock_count": "El inventario se abre de nuevo para contar, con tu motivo. Al enviarlo otra vez, las firmas empiezan de nuevo.",
+        "pur_request": "La solicitud vuelve al solicitante con tu motivo.",
+        "pur_order": "La orden vuelve a borrador con tu motivo.",
+        "pur_invoice": "La factura vuelve con tu motivo y no se contabiliza.",
+        "other": "El documento vuelve con tu motivo."
       }
     },
     "namedPeople_one": "{{count}} persona nombrada",

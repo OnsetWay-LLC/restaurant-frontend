@@ -44,6 +44,28 @@ import {
  */
 type Item = { item: SellableItem; index: number };
 
+/*
+ * One column scheme for every photo-card design
+ * (and the "most ordered" grid): 2 / 3 / 4 by
+ * the menu column's width.
+ */
+const CARD_COLUMNS = "grid-cols-2 @min-[40rem]:grid-cols-3 @min-[60rem]:grid-cols-4";
+
+/*
+ * What a card photo is drawn at, for the
+ * browser's pick when the server offers sizes.
+ */
+const CARD_SIZES = "(min-width: 1280px) 320px, (min-width: 640px) 33vw, 50vw";
+
+/*
+ * Row designs (zigzag, text, board lines) go
+ * two-up once a row would stretch past reading
+ * width; the rule under each row stays per
+ * column (none under the last row).
+ */
+const TWO_UP = "@min-[48rem]:grid-cols-2";
+const ROW_RULE = "border-b border-(--mr-border) last:border-b-0 @min-[48rem]:[&:nth-last-child(2):nth-child(odd)]:border-b-0";
+
 const dim = (item: SellableItem) => (item.available ? "" : "opacity-55");
 
 function PriceLine({ it, className = "" }: { it: ReturnType<typeof useItem>; className?: string }) {
@@ -67,10 +89,10 @@ function ZigzagRow({ item, index, float = false }: Item & { float?: boolean }) {
           {float ? (
             <>
               <span aria-hidden="true" className="absolute inset-x-4 bottom-1 h-4 rounded-[50%] bg-black/20 blur-md" />
-              <Pic item={item} cutout className="relative size-full drop-shadow-[0_10px_12px_rgba(0,0,0,0.25)]" />
+              <Pic item={item} sizes="112px" cutout className="relative size-full drop-shadow-[0_10px_12px_rgba(0,0,0,0.25)]" />
             </>
           ) : (
-            <Pic item={item} className="size-full rounded-full shadow-[0_14px_22px_-12px_rgba(0,0,0,0.5)] ring-4 ring-(--mr-surface)" />
+            <Pic item={item} sizes="112px" className="size-full rounded-full shadow-[0_14px_22px_-12px_rgba(0,0,0,0.5)] ring-4 ring-(--mr-surface)" />
           )}
         </div>
       )}
@@ -96,7 +118,7 @@ function BoardLine({ item, index }: Item) {
   return (
     <div {...it.cardProps} className={`cursor-pointer py-2 ${dim(item)}`}>
       <div className="flex items-baseline gap-2">
-        <h3 className="font-semibold" style={itemFont}>
+        <h3 className="min-w-0 font-semibold break-words" style={itemFont}>
           {item.name}
         </h3>
         {it.badge && <span className="text-[0.62rem] font-bold tracking-wide text-(--mr-accent-text) uppercase">{it.badge}</span>}
@@ -118,7 +140,7 @@ function Board({ section }: { section: SectionView }) {
   return (
     <div className="overflow-hidden rounded-(--mr-r) bg-(--mr-surface) shadow-[0_8px_22px_-14px_rgba(0,0,0,0.4)]">
       {picture && (
-        <div className="relative h-44">
+        <div className="relative h-44 @min-[48rem]:h-56">
           {display.categoryStyle === "title_image" || !lead ? <SectionPic section={section} className="size-full object-cover" /> : <Pic item={lead} className="size-full" />}
           {lead && (
             <span className="absolute end-4 bottom-3 rounded-full bg-(--mr-surface)/85 px-3 py-0.5 text-lg text-(--mr-primary-text) backdrop-blur" style={accent}>
@@ -127,9 +149,11 @@ function Board({ section }: { section: SectionView }) {
           )}
         </div>
       )}
-      <div className="divide-y divide-dashed divide-(--mr-border) px-4 py-2">
+      <div className="grid grid-cols-1 gap-x-8 px-4 py-2 @min-[48rem]:grid-cols-2 @min-[48rem]:px-6">
         {section.items.map((item, index) => (
-          <BoardLine key={item.id} item={item} index={index} />
+          <div key={item.id} className={`border-dashed ${ROW_RULE}`}>
+            <BoardLine item={item} index={index} />
+          </div>
         ))}
       </div>
     </div>
@@ -146,18 +170,18 @@ export function GridCard({ item, index }: Item) {
     >
       {it.showImages && (
         <div className="relative overflow-hidden rounded-(--mr-r-pic)">
-          <Pic item={item} className="aspect-square w-full transition duration-500 hover:scale-105" />
+          <Pic item={item} sizes={CARD_SIZES} className="aspect-square w-full transition duration-500 hover:scale-105 @min-[40rem]:aspect-[4/3]" />
           {it.badge && <span className="absolute start-2 top-2 rounded-full bg-(--mr-primary) px-2 py-0.5 text-[0.62rem] font-bold text-(--mr-on-primary)">{it.badge}</span>}
         </div>
       )}
       <div className="flex flex-1 flex-col px-0.5 pt-2">
         {!it.showImages && it.badge && <span className="mb-1 w-max rounded-full bg-(--mr-primary) px-2 py-0.5 text-[0.62rem] font-bold text-(--mr-on-primary)">{it.badge}</span>}
-        <h3 className="line-clamp-2 text-[0.95rem] leading-tight font-extrabold" style={itemFont}>
+        <h3 className="line-clamp-2 text-[0.95rem] leading-tight font-extrabold break-words" style={itemFont}>
           {item.name}
         </h3>
         {it.description && <p className="mt-0.5 line-clamp-2 text-[0.72rem] text-(--mr-muted)">{it.description}</p>}
         <Meta item={item} className="text-(--mr-muted)" />
-        <div className="mt-auto flex items-center justify-between pt-2">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
           <PriceLine it={it} className="text-(--mr-primary-text)" />
           {it.canAdd && <AddButton item={item} onAdd={it.add} className="size-9 rounded-(--mr-r-btn) bg-(--mr-primary) text-(--mr-on-primary) shadow-md" />}
         </div>
@@ -171,17 +195,17 @@ function ListRow({ item, index }: Item) {
 
   return (
     <div {...it.cardProps} className={`flex cursor-pointer gap-4 rounded-(--mr-r) bg-(--mr-surface) p-(--mr-pad) ring-1 ring-(--mr-border) ${dim(item)}`}>
-      {it.showImages && <Pic item={item} className="size-24 shrink-0 rounded-(--mr-r-pic)" />}
+      {it.showImages && <Pic item={item} sizes="96px" className="size-24 shrink-0 rounded-(--mr-r-pic)" />}
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start gap-2">
-          <h3 className="flex-1 text-lg leading-snug" style={itemFont}>
+          <h3 className="min-w-0 flex-1 text-lg leading-snug break-words" style={itemFont}>
             {item.name}
           </h3>
           {it.badge && <span className="text-[0.62rem] tracking-[0.18em] text-(--mr-primary-text) uppercase">{it.badge}</span>}
         </div>
         {it.description && <p className="mt-0.5 line-clamp-2 text-[0.8rem] leading-relaxed text-(--mr-muted)">{it.description}</p>}
         <Meta item={item} className="mt-0.5 text-(--mr-muted)" />
-        <div className="mt-auto flex items-center justify-between pt-1.5">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
           <PriceLine it={it} className="tracking-wide text-(--mr-primary-text)" />
           {it.canAdd && (
             <AddButton item={item} onAdd={it.add} className="size-8 rounded-(--mr-r-btn) border border-(--mr-primary)/60 text-(--mr-primary-text)">
@@ -208,7 +232,7 @@ export function FeatureCard({ item, index }: Item) {
     >
       {it.showImages && (
         <div className="absolute -top-10 left-1/2 size-24 -translate-x-1/2 overflow-hidden rounded-full shadow-[0_14px_22px_-8px_rgba(0,0,0,0.55)] ring-4 ring-(--mr-bg)">
-          <Pic item={item} className="size-full" />
+          <Pic item={item} sizes="96px" className="size-full" />
         </div>
       )}
       {it.badge && <span className="mb-1 rounded-full bg-(--mr-on-primary)/15 px-2 py-0.5 text-[0.62rem] font-bold">{it.badge}</span>}
@@ -237,7 +261,7 @@ function CircleCard({ item, index }: Item) {
       <div className="relative size-32">
         <span aria-hidden="true" className="absolute -inset-1.5 rounded-full border-2 border-dashed border-(--mr-accent)" />
         {it.showImages ? (
-          <Pic item={item} className="size-full rounded-full ring-4 ring-(--mr-primary)" />
+          <Pic item={item} sizes="128px" className="size-full rounded-full ring-4 ring-(--mr-primary)" />
         ) : (
           <span className="flex size-full items-center justify-center rounded-full bg-(--mr-primary-soft) text-3xl text-(--mr-primary-text)" style={itemFont}>
             {Array.from(item.name)[0]}
@@ -252,7 +276,7 @@ function CircleCard({ item, index }: Item) {
           </span>
         )}
       </div>
-      <h3 className="relative -mt-3 max-w-full truncate rounded-sm bg-(--mr-primary) px-3 py-1 text-sm font-bold text-(--mr-on-primary) uppercase shadow" style={itemFont}>
+      <h3 className="relative -mt-3 line-clamp-2 max-w-full rounded-sm bg-(--mr-primary) px-3 py-1 text-sm font-bold text-(--mr-on-primary) uppercase shadow" style={itemFont}>
         {item.name}
       </h3>
       {it.badge && <span className="mt-1 text-[0.62rem] font-bold text-(--mr-accent-text) uppercase">{it.badge}</span>}
@@ -300,7 +324,7 @@ function PathStop({ item, index }: Item) {
 
   return (
     <div {...it.cardProps} className={`relative flex cursor-pointer items-center gap-4 py-4 ${flip ? "flex-row-reverse" : ""} ${dim(item)}`}>
-      {it.showImages && <Pic item={item} className="size-24 shrink-0 rounded-full shadow-[0_14px_22px_-10px_rgba(0,0,0,0.7)] ring-2 ring-(--mr-primary)/70" />}
+      {it.showImages && <Pic item={item} sizes="96px" className="size-24 shrink-0 rounded-full shadow-[0_14px_22px_-10px_rgba(0,0,0,0.7)] ring-2 ring-(--mr-primary)/70" />}
       <div className="min-w-0 flex-1">
         <h3 className="text-2xl leading-none tracking-wide text-(--mr-primary-text) uppercase" style={itemFont}>
           {item.name}
@@ -339,6 +363,15 @@ function Path({ items }: { items: SellableItem[] }) {
   );
 }
 
+/*
+ * Columns follow the room the dishes really
+ * get: the menu column is a @container (the
+ * order panel beside it is not counted), never
+ * the screen, so the builder's phone preview
+ * keeps two. 2 under 40rem, 3 up to 60rem, 4
+ * beyond (the column stops at 80rem), so a
+ * card stays about 160-320px wide.
+ */
 export function SectionItems({ section }: { section: SectionView }) {
   const { look, display } = useDigital();
   const showImages = display.showImages;
@@ -350,7 +383,7 @@ export function SectionItems({ section }: { section: SectionView }) {
 
     case "grid":
       return (
-        <div className="grid grid-cols-2 gap-(--mr-gap)">
+        <div className={`grid gap-(--mr-gap) ${CARD_COLUMNS}`}>
           {items.map((item, index) => (
             <GridCard key={item.id} item={item} index={index} />
           ))}
@@ -359,7 +392,7 @@ export function SectionItems({ section }: { section: SectionView }) {
 
     case "list":
       return (
-        <div className="flex flex-col gap-(--mr-gap)">
+        <div className="grid grid-cols-1 gap-(--mr-gap) @min-[44rem]:grid-cols-2 @min-[72rem]:grid-cols-3">
           {items.map((item, index) => (
             <ListRow key={item.id} item={item} index={index} />
           ))}
@@ -374,7 +407,7 @@ export function SectionItems({ section }: { section: SectionView }) {
      */
     case "feature":
       return (
-        <div className={`grid grid-cols-2 gap-x-(--mr-gap) ${showImages ? "gap-y-14 pt-12" : "gap-y-(--mr-gap)"}`}>
+        <div className={`grid gap-x-(--mr-gap) ${CARD_COLUMNS} ${showImages ? "gap-y-14 pt-12" : "gap-y-(--mr-gap)"}`}>
           {items.map((item, index) => (
             <FeatureCard key={item.id} item={item} index={index} />
           ))}
@@ -383,7 +416,7 @@ export function SectionItems({ section }: { section: SectionView }) {
 
     case "circle":
       return (
-        <div className="grid grid-cols-2 gap-x-3 gap-y-7 pt-2">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-7 pt-2 @min-[30rem]:grid-cols-3 @min-[40rem]:grid-cols-4 @min-[60rem]:grid-cols-5">
           {items.map((item, index) => (
             <CircleCard key={item.id} item={item} index={index} />
           ))}
@@ -392,21 +425,29 @@ export function SectionItems({ section }: { section: SectionView }) {
 
     case "text":
       return (
-        <div className="divide-y divide-(--mr-border)">
+        <div className={`grid grid-cols-1 gap-x-12 ${TWO_UP}`}>
           {items.map((item, index) => (
-            <TextLine key={item.id} item={item} index={index} />
+            <div key={item.id} className={ROW_RULE}>
+              <TextLine item={item} index={index} />
+            </div>
           ))}
         </div>
       );
 
     case "path":
-      return <Path items={items} />;
+      return (
+        <div className="mx-auto max-w-3xl">
+          <Path items={items} />
+        </div>
+      );
 
     default:
       return (
-        <div className="divide-y divide-(--mr-border)">
+        <div className={`grid grid-cols-1 gap-x-10 ${TWO_UP}`}>
           {items.map((item, index) => (
-            <ZigzagRow key={item.id} item={item} index={index} float={look.card === "float"} />
+            <div key={item.id} className={ROW_RULE}>
+              <ZigzagRow item={item} index={index} float={look.card === "float"} />
+            </div>
           ))}
         </div>
       );
@@ -473,7 +514,7 @@ export function DealCard({ combo, index }: { combo: ComboView; index: number }) 
           {it.canAdd && <span className="rounded-(--mr-r-btn) bg-(--mr-primary) px-3 py-1 text-xs font-bold text-(--mr-on-primary)">{t("combos.build")}</span>}
         </div>
       </div>
-      {it.showImages && <Pic item={combo} className="relative size-28 shrink-0 rounded-(--mr-r-pic) shadow-lg" />}
+      {it.showImages && <Pic item={combo} sizes="112px" className="relative size-28 shrink-0 rounded-(--mr-r-pic) shadow-lg" />}
     </div>
   );
 }

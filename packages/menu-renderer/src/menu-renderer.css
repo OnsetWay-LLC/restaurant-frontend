@@ -217,6 +217,42 @@
   animation: mr-sheet-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/*
+ * The cart drawer (tablet and up) slides in
+ * from the reading end: the right in English,
+ * the left in Arabic.
+ */
+@keyframes mr-drawer-in {
+  from {
+    transform: translateX(var(--mr-drawer-from, 100%));
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+[dir="rtl"] .mr-side,
+.mr-side[dir="rtl"] {
+  --mr-drawer-from: -100%;
+}
+
+@container (width >= 40rem) {
+  .mr-sheet-in.mr-side {
+    animation-name: mr-drawer-in;
+  }
+}
+
+/*
+ * Kiosk (a big touch screen): every button at
+ * least 2.25rem before the kiosk's zoom (1.35),
+ * so ≥ 48px under a finger.
+ */
+.mr-large :where(button) {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+}
+
 .mr-pop {
   animation: mr-pop 520ms cubic-bezier(0.3, 0.7, 0.3, 1);
 }

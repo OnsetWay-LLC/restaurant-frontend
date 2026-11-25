@@ -37,6 +37,10 @@ import {
 } from "@onsetway/auth";
 
 import {
+  AccountGuideButton,
+} from "./AccountGuideButton";
+
+import {
   OnsetwayBrand,
 } from "@onsetway/brand";
 
@@ -380,6 +384,8 @@ export function AccountLayout() {
             <div className="hidden w-[9.5rem] sm:block">
               {language}
             </div>
+
+            <AccountGuideButton view={sectionFromPath(location.pathname)} />
 
             <ThemeSwitcher
               theme={theme}

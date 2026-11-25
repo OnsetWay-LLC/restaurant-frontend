@@ -186,3 +186,31 @@ describe("purchase orders (§6)", () => {
     expect(orderSchema.safeParse({ ...values, order_date: "2026-11-05", expected_date: "2026-11-01" }).success).toBe(false);
   });
 });
+
+import { attachmentProblem, emailErrorKey } from "./docs/rfqs";
+
+describe("RFQ email failure reason", () => {
+  it("known codes get their text, others the generic one, none = nothing", () => {
+    expect(emailErrorKey("RFQ_BASE_URL_NOT_CONFIGURED")).toBe("rfqs.emailError.RFQ_BASE_URL_NOT_CONFIGURED");
+    expect(emailErrorKey("SMTP_TIMEOUT")).toBe("rfqs.emailError.other");
+    expect(emailErrorKey(null)).toBeNull();
+  });
+});
+
+describe("RFQ supplier files (2026-11-16)", () => {
+  const empty = { valid_until: "", payment_terms_days: "", notes: "", lines: [{ rfq_line_id: "a", unit_price: "", tax_group_code: "", lead_time_days: "" }] };
+
+  it("allows a reply with only a file, and sends the total", () => {
+    expect(quoteBody(empty, { taxOptional: true })).toBeNull();
+    expect(quoteBody(empty, { taxOptional: true, hasFiles: true })).toEqual({});
+    expect(quoteBody({ ...empty, total_amount: "120.5" }, { taxOptional: true, hasFiles: true })).toEqual({ total_amount: 120.5 });
+    expect(quoteBody({ ...empty, total_amount: "abc" }, { taxOptional: true, hasFiles: true })).toBeNull();
+  });
+
+  it("checks type, size and count before upload", () => {
+    expect(attachmentProblem({ name: "offer.PDF", size: 1000 }, 0)).toBeNull();
+    expect(attachmentProblem({ name: "offer.exe", size: 1000 }, 0)).toBe("type");
+    expect(attachmentProblem({ name: "offer.pdf", size: 11 * 1024 * 1024 }, 0)).toBe("size");
+    expect(attachmentProblem({ name: "offer.pdf", size: 1000 }, 5)).toBe("limit");
+  });
+});

@@ -293,8 +293,8 @@ function MoreSheet({ order, ctl, onClose }: { order: OrderDetail; ctl: OrderCont
         <ActionTile icon={icon(<History className="size-6" />)} label={t("more.trail")} onClick={() => go({ kind: "trail" })} />
         {order.invoice_id && (
           <>
-            <ActionTile icon={icon(<Printer className="size-6" />)} label={t("more.print")} onClick={() => void print(order.id)} />
-            <ActionTile icon={icon(<ReceiptText className="size-6" />)} label={t("more.reprint")} onClick={() => !needsServer() && void reprint(order.id, pos.terminal.id)} />
+            <ActionTile icon={icon(<Printer className="size-6" />)} label={t("more.print")} onClick={() => void print(order.id, order.tracker_token)} />
+            <ActionTile icon={icon(<ReceiptText className="size-6" />)} label={t("more.reprint")} onClick={() => !needsServer() && void reprint(order.id, pos.terminal.id, order.tracker_token)} />
           </>
         )}
         {isRefundable(order.status) && <ActionTile icon={icon(<RotateCcw className="size-6" />)} label={t("more.refund")} onClick={() => go({ kind: "refund" })} />}

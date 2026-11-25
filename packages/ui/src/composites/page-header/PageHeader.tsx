@@ -1,6 +1,11 @@
-import type {
-  ReactNode,
+import {
+  useContext,
+  type ReactNode,
 } from "react";
+
+import {
+  PageGuideContext,
+} from "../page-guide/PageGuide";
 
 import {
   cn,
@@ -17,6 +22,12 @@ export interface PageHeaderProps {
 
   actions?: ReactNode;
 
+  /*
+   * The page's (?) guide button (PageGuide),
+   * shown beside the title.
+   */
+  guide?: ReactNode;
+
   className?: string;
 }
 
@@ -26,15 +37,26 @@ export function PageHeader({
   eyebrow,
   meta,
   actions,
+  guide,
   className,
 }: PageHeaderProps) {
+  const routeGuide =
+    useContext(PageGuideContext);
+
   return (
     <header
       className={cn(
         `
+          page-header-box
           flex
           flex-col
           gap-4
+          rounded-card
+          px-4
+          py-4
+
+          sm:px-6
+          sm:py-5
 
           lg:flex-row
           lg:items-start
@@ -57,15 +79,19 @@ export function PageHeader({
           </div>
         )}
 
-        <h1
-          className="
-            type-page-title
-            font-semibold
-            text-fg
-          "
-        >
-          {title}
-        </h1>
+        <div className="flex items-center gap-2">
+          <h1
+            className="
+              type-page-title
+              font-semibold
+              text-fg
+            "
+          >
+            {title}
+          </h1>
+
+          {guide ?? routeGuide}
+        </div>
 
         {description && (
           <p

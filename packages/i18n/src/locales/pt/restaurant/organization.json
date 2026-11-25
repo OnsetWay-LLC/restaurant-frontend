@@ -181,6 +181,18 @@
       "reason": "Motivo da alteração",
       "reasonPlaceholder": "ex.: Contrato de franquia assinado",
       "confirm": "Alterar tipo de propriedade"
+    },
+    "archived": {
+      "unavailableTitle": "Ainda não é possível mostrar as filiais arquivadas",
+      "unavailableHint": "O servidor ainda não lista as filiais arquivadas; isso já foi pedido ao backend. Excluir e arquivar funcionam normalmente."
+    },
+    "restore": {
+      "button": "Restaurar",
+      "title": "Restaurar «{{name}}»?",
+      "description": "Ela volta à lista de filiais e ao seletor de filial, inativa. Ative-a quando estiver pronta.",
+      "confirm": "Restaurar filial",
+      "cancel": "Cancelar",
+      "success": "«{{name}}» foi restaurada."
     }
   },
   "governance": {
@@ -316,7 +328,7 @@
       "search": "Pesquisar políticas",
       "policy": "Política",
       "key": "Chave da política",
-      "keyHint": "Um nome fixo usado pelo sistema, por exemplo max_discount_percent. Não pode ser alterado depois.",
+      "keyHint": "Um nome fixo usado pelo sistema, por exemplo petty_cash_limit. Não pode ser alterado depois. A política só tem efeito se algum módulo ler esta chave.",
       "type": "Tipo de valor",
       "types": {
         "number": "Número",
@@ -349,7 +361,8 @@
         "policy": "Política da matriz",
         "inherited": "Herdado de uma filial pai",
         "override": "Substituição da filial"
-      }
+      },
+      "historyPickBranch": "Escolha uma filial para ver o histórico desta política nela."
     },
     "overrides": {
       "add": "Solicitar substituição",
@@ -417,7 +430,8 @@
       "deleted": "Centro de custo excluído.",
       "inUse": "Este centro é usado em lançamentos, então não pode ser excluído.",
       "empty": "Nenhum centro de custo ainda",
-      "emptyHint": "Adicione centros para acompanhar custos por área ou atividade."
+      "emptyHint": "Adicione centros para acompanhar custos por área ou atividade.",
+      "reportButton": "Relatório de centros de custo"
     },
     "dimensions": {
       "title": "Dimensões",
@@ -732,6 +746,160 @@
       "noDimensions": "Ainda não há dimensões. Adicione-as na página Dimensões.",
       "noValues": "Esta dimensão ainda não tem valores.",
       "saved": "Etiquetas de dimensão salvas."
+    },
+    "dimensionReport": {
+      "title": "Relatório de dimensões",
+      "description": "Cada valor de dimensão com as filiais e centros de custo que o têm, e as suas receitas, despesas e líquido no período.",
+      "dimension": "Dimensão",
+      "allDimensions": "Todas as dimensões",
+      "from": "De",
+      "to": "Até",
+      "download": "Baixar CSV",
+      "value": "Valor",
+      "branches": "Filiais",
+      "centers": "Centros de custo",
+      "revenue": "Receita",
+      "expense": "Despesa",
+      "net": "Líquido",
+      "untagged": "Sem etiqueta",
+      "total": "Total",
+      "noValues": "Esta dimensão ainda não tem valores. Adicione-os na página Dimensões.",
+      "noDimensions": "Ainda não há dimensões. Adicione uma na página Dimensões.",
+      "multiTitle": "Com mais de um valor",
+      "multiHint": "{{names}} têm dois valores diferentes desta dimensão, por isso aparecem em cada um. O total conta-os uma vez.",
+      "unused": "Nenhuma filial ou centro de custo tem: {{names}}.",
+      "badRange": "Verifique as datas: «De» deve ser antes de «Até».",
+      "noFiguresTitle": "Valores ocultos",
+      "noFiguresHint": "Pode ver quem tem cada valor. Os montantes exigem a permissão do relatório de centros de custo.",
+      "figuresFailed": "Não foi possível ler os montantes de algumas filiais; as suas linhas mostram zero.",
+      "howTitle": "Como os montantes são calculados",
+      "howHint": "A partir do relatório de centros de custo do período: uma filial etiquetada soma todo o seu resultado e um centro de custo etiquetado soma o seu. Um valor inclui os valores abaixo dele e nada é contado duas vezes. Lançamentos sem centro de custo continuam no total da sua filial.",
+      "open": "Relatório de «{{name}}»",
+      "taggedCount_one": "{{count}} etiquetado",
+      "taggedCount_other": "{{count}} etiquetados"
+    }
+  },
+  "franchise": {
+    "title": "Taxas de franquia",
+    "description": "Cada filial franqueada paga à matriz uma percentagem das vendas líquidas antes de impostos. Calcule todos os meses, lance o registo e mantenha o histórico de taxas de cada filial.",
+    "tabs": {
+      "runs": "Taxas mensais",
+      "settings": "Definições"
+    },
+    "branch": "Filial",
+    "chooseBranch": "Escolha uma filial franqueada",
+    "month": "Mês",
+    "status": "Estado",
+    "allBranches": "Todas as franquias",
+    "allStatuses": "Todos os estados",
+    "statuses": {
+      "draft": "Rascunho",
+      "posted": "Lançada",
+      "reversed": "Estornada"
+    },
+    "noFranchiseTitle": "Não há filiais franqueadas",
+    "noFranchiseHint": "As taxas aplicam-se só a filiais com tipo de propriedade Franquia. Defina-o em Filiais.",
+    "accountsMissingTitle": "Contas de taxa não definidas",
+    "accountsMissingHint": "Escolha a conta de receita de taxas e a conta a receber do franqueado em Definições antes de lançar.",
+    "noRuns": "Ainda não há taxas calculadas",
+    "noRunsHint": "Clique em «Calcular» para obter a taxa de uma filial num mês.",
+    "columns": {
+      "run": "Cálculo",
+      "posNet": "Líquido PDV",
+      "salesNet": "Líquido vendas a prazo",
+      "netSales": "Vendas líquidas",
+      "rate": "Taxa",
+      "fee": "Valor",
+      "actions": "Ações"
+    },
+    "entry": "Lançamento",
+    "reversalEntry": "Lançamento de estorno",
+    "cancel": "Cancelar",
+    "calculate": {
+      "button": "Calcular",
+      "title": "Calcular a taxa",
+      "hint": "Calcula as vendas líquidas do mês e a taxa em vigor no último dia do mês. Recalcular um rascunho atualiza-o.",
+      "submit": "Calcular",
+      "done": "Taxa calculada: {{fee}} {{currency}} (rascunho).",
+      "monthHint": "Por defeito, o mês anterior. O mês atual pode ser calculado, um futuro não.",
+      "formulaTitle": "Como é calculado",
+      "formula": "Vendas líquidas = PDV (total − descontos − devoluções) + faturas de venda lançadas − notas de crédito lançadas. Sem impostos, taxa de serviço e gorjetas. Taxa = vendas líquidas × percentagem."
+    },
+    "post": {
+      "button": "Lançar",
+      "title": "Lançar a taxa {{no}}?",
+      "hint": "É lançado no livro da matriz, no último dia do mês, um registo de {{fee}} {{currency}}: débito a receber do franqueado, crédito receita de taxas. O período tem de estar aberto.",
+      "done": "A taxa foi lançada."
+    },
+    "delete": {
+      "button": "Eliminar",
+      "title": "Eliminar o rascunho {{no}}?",
+      "hint": "O rascunho é removido; pode calcular o mês de novo.",
+      "done": "O rascunho foi eliminado."
+    },
+    "reverse": {
+      "button": "Estornar",
+      "title": "Estornar a taxa {{no}}",
+      "hint": "É lançado hoje um registo inverso. O original mantém-se.",
+      "submit": "Estornar",
+      "done": "A taxa foi estornada.",
+      "reason": "Motivo",
+      "reasonRequired": "Escreva o motivo do estorno."
+    },
+    "settings": {
+      "accountsTitle": "Contas",
+      "accountsHint": "As duas contas estão no livro da matriz (sede) e têm de estar ativas e aceitar lançamentos.",
+      "revenueAccount": "Receita de taxas de franquia",
+      "revenueHint": "Conta de receita: a taxa é creditada aqui.",
+      "receivableAccount": "A receber do franqueado",
+      "receivableHint": "Conta de ativo: o que o franqueado deve.",
+      "noAccount": "Não definida",
+      "save": "Guardar",
+      "saved": "Contas guardadas."
+    },
+    "rates": {
+      "title": "Percentagem por filial franqueada",
+      "add": "Nova percentagem",
+      "addTitle": "Nova percentagem — {{name}}",
+      "addHint": "As percentagens antigas mantêm-se. Uma nova começa na sua data; usa-se a que está em vigor no último dia do mês.",
+      "added": "Percentagem adicionada.",
+      "percent": "Percentagem %",
+      "percentHint": "De 0 a 100, até 4 casas decimais.",
+      "from": "Em vigor desde",
+      "fromHint": "Não antes do primeiro dia deste mês.",
+      "reason": "Motivo",
+      "current": "Percentagem atual:",
+      "none": "não definida",
+      "empty": "Ainda sem percentagem",
+      "emptyHint": "Sem percentagem o mês não pode ser calculado."
+    },
+    "errors": {
+      "month": "Escolha um mês.",
+      "futureMonth": "Um mês futuro não pode ser calculado.",
+      "rateRequired": "Introduza a percentagem.",
+      "rateFormat": "Use um número com até 4 casas decimais.",
+      "rateRange": "A percentagem tem de estar entre 0 e 100.",
+      "dateRequired": "Escolha a data.",
+      "backdated": "A data não pode ser anterior ao primeiro dia deste mês.",
+      "dateExists": "Esta filial já tem uma percentagem que começa nesta data.",
+      "branchRequired": "Escolha uma filial franqueada."
+    }
+  },
+  "mapLink": {
+    "label": "Link do Google Maps",
+    "placeholder": "Cole aqui um link do Google Maps",
+    "helper": "Cole o link do local, um código de incorporação (iframe) ou “latitude, longitude”: os dois números abaixo são preenchidos sozinhos e continuam editáveis.",
+    "howTo": "Para obter o link: abra o local no Google Maps → Partilhar → Copiar link.",
+    "resolving": "A localizar…",
+    "located": "Localização definida:",
+    "openInMaps": "Abrir no Google Maps",
+    "editedByHand": "As coordenadas foram editadas à mão. Cole um novo link para as substituir.",
+    "errors": {
+      "invalid": "Isto não é um link do Google Maps. Copie o link a partir do Google Maps (Partilhar → Copiar link).",
+      "noCoordinates": "Este link não tem localização. Abra o próprio local no Google Maps e partilhe-o de novo.",
+      "ambiguous": "Este é um link de direções. Abra apenas o local de destino e partilhe o seu link.",
+      "outOfRange": "Estes números estão fora do intervalo: a latitude vai de −90 a 90 e a longitude de −180 a 180.",
+      "unreachable": "Não foi possível aceder a este link agora. Introduza a latitude e a longitude à mão."
     }
   }
 }

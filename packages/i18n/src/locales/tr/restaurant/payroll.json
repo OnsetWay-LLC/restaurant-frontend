@@ -426,5 +426,55 @@
       "salaryOwed": "Size borçlu olunan maaş",
       "advanceOwed": "Kalan avans borcunuz"
     }
+  },
+  "eosProvision": {
+    "title": "Kıdem tazminatı karşılığı",
+    "description": "Her ay sosyal güvenlik kapsamında olmayan aktif çalışanların kıdem tazminatını kaydeder: yalnızca daha önce kaydedilenle arasındaki fark, şube başına bir kayıt.",
+    "monthCard": "Bir ay için çalıştır",
+    "month": "Ay",
+    "monthErrors": {
+      "required": "Bir ay seçin.",
+      "future": "Bu ayı veya daha önceki bir ayı seçin."
+    },
+    "run": "Karşılığı çalıştır",
+    "running": "Çalıştırılıyor…",
+    "accountsHint": "Kıdem tazminatı gideri ve kıdem tazminatı karşılığı hesapları defterde eşlenmiş olmalıdır.",
+    "confirmTitle": "{{month}} için kıdem tazminatı karşılığı çalıştırılsın mı?",
+    "confirmDescription": "Kayıtlar hemen işlenir (kıdem tazminatı gideri / kıdem tazminatı karşılığı). Bu ay zaten işlenen çalışanlar atlanır.",
+    "confirm": "Çalıştır",
+    "cancel": "İptal",
+    "done": "{{month}} için kıdem tazminatı karşılığı kaydedildi.",
+    "result": {
+      "title": "{{month}} sonucu",
+      "processed": "İşlenen çalışanlar",
+      "skipped": "Atlananlar (zaten işlenmiş)",
+      "total": "Kaydedilen toplam",
+      "entries": "Kayıtlar:",
+      "entry": "Kayıt {{number}}",
+      "none": "Kaydedilecek yeni bir şey yok."
+    },
+    "columns": {
+      "employee": "Çalışan",
+      "required": "Ay sonunda gereken",
+      "bookedBefore": "Önceden kaydedilen",
+      "posted": "Bu ay kaydedilen",
+      "entry": "Kayıt"
+    },
+    "openEntry": "Kaydı aç",
+    "unknownEmployee": "Listenizde olmayan çalışan",
+    "total": "Toplam",
+    "empty": "{{month}} için henüz karşılık yok",
+    "emptyHint": "Bu ayı kaydetmek için karşılığı çalıştırın.",
+    "errors": {
+      "EOS_PERIOD_IN_FUTURE": {
+        "title": "Bu ay henüz gelmedi",
+        "description": "Karşılık bu ay veya daha önceki bir ay için çalıştırılabilir."
+      },
+      "ACCOUNT_MAPPING_MISSING": {
+        "title": "Kıdem tazminatı hesapları eşlenmemiş",
+        "description": "Kıdem tazminatı gideri ve karşılığı hesaplarını Hesap eşlemelerinde eşleyin, ardından yeniden çalıştırın.",
+        "action": "Hesap eşlemelerini aç"
+      }
+    }
   }
 }

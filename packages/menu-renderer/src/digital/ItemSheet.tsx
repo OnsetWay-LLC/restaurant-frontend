@@ -263,12 +263,12 @@ function ItemSheetBody({ item, onClose, onAdd, stage }: { item: SellableItem; on
             <div aria-hidden="true" className="absolute -end-10 -top-10 size-40 rounded-full bg-(--mr-accent) opacity-30" />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-14 rounded-t-[50%] bg-(--mr-bg)" />
             <div ref={picture} className="relative mb-2 size-52 drop-shadow-[0_18px_18px_rgba(0,0,0,0.35)]">
-              <ItemPicture key={shown ?? "none"} name={item.name} imageUrl={shown} art={item.art} mediaBase={mediaBase} cutout className="size-full animate-[mr-fade_0.25s_ease-out]" />
+              <ItemPicture key={shown ?? "none"} eager name={item.name} imageUrl={shown} art={item.art} mediaBase={mediaBase} cutout className="size-full animate-[mr-fade_0.25s_ease-out]" />
             </div>
           </div>
         ) : display.showImages ? (
           <div ref={picture} className="mx-4 mt-3 aspect-[16/10] overflow-hidden rounded-3xl">
-            <ItemPicture key={shown ?? "none"} name={item.name} imageUrl={shown} art={item.art} mediaBase={mediaBase} className="size-full animate-[mr-fade_0.25s_ease-out]" />
+            <ItemPicture key={shown ?? "none"} eager name={item.name} imageUrl={shown} art={item.art} mediaBase={mediaBase} className="size-full animate-[mr-fade_0.25s_ease-out]" />
           </div>
         ) : (
           <div ref={picture} className="h-4" />

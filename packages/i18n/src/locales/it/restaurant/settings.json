@@ -167,7 +167,6 @@
     "tested": "Pagina di prova inviata a {{name}}.",
     "empty": "Ancora nessuna stampante in questa filiale.",
     "emptyHint": "Aggiungi la stampante di cucina con il suo indirizzo di rete, poi collegala a una postazione nelle impostazioni della cucina.",
-    "purposeKitchen": "Comande di cucina",
     "inactive": "Spenta",
     "address": "Indirizzo di rete",
     "noAddress": "Ancora nessun indirizzo",
@@ -182,25 +181,52 @@
     "devicesStep3": "Stampa lì una pagina di prova. I report e le fatture stampati da questa app usano il formato carta dell'intestazione.",
     "openPos": "Apri cassa",
     "openKds": "Apri schermo cucina",
-    "notConnected": "Non ancora collegato",
     "name": "Nome",
     "nameHint": "Perché il personale riconosca la stampante, ad esempio Stampante griglia.",
     "nameError": "Usa da 2 a 100 caratteri.",
     "host": "Indirizzo IP",
-    "hostHint": "Lascia vuoto per una stampante di prova senza dispositivo.",
+    "hostHint": "L’indirizzo della stampante nella rete del ristorante (sul suo foglio di configurazione).",
     "hostError": "Usa un indirizzo IP o un nome di stampante senza spazi.",
     "port": "Porta",
     "portError": "Usa una porta da 1 a 65535, con un indirizzo IP.",
     "active": "Stampante attiva",
-    "pendingTitle": "In arrivo",
-    "pendingHint": "Il server non lo salva ancora per stampante. Intanto ogni dispositivo imposta collegamento e carta in Dispositivo.",
     "purpose": "Scopo",
     "connection": "Tipo di collegamento",
-    "connectionNetwork": "Stampante di rete",
     "paper": "Carta",
-    "paper80": "80 mm",
     "save": "Salva",
-    "saved": "Stampante salvata."
+    "saved": "Stampante salvata.",
+    "defaultBadge": "Predefinita",
+    "deviceId": "ID dispositivo",
+    "purposeHint": "Le postazioni di cucina senza stampante propria stampano sulla stampante predefinita delle comande.",
+    "receiptsNote": "Salvato con la stampante. La stampa delle ricevute dalla cassa su questa stampante non è ancora collegata.",
+    "hostRequired": "Inserisci l’indirizzo IP della stampante.",
+    "deviceError": "Inserisci l’ID del dispositivo.",
+    "copies": "Copie",
+    "isDefault": "Stampante predefinita per questo uso",
+    "isDefaultHint": "Usata per «{{purpose}}» quando non ne è scelta un’altra. Selezionarla toglie il segno dalla precedente.",
+    "purposes": {
+      "kitchen_tickets": "Comande di cucina",
+      "customer_receipts": "Ricevute clienti",
+      "reports": "Report",
+      "labels": "Etichette"
+    },
+    "connections": {
+      "network": "Rete",
+      "usb": "USB",
+      "bluetooth": "Bluetooth"
+    },
+    "papers": {
+      "80mm": "80 mm",
+      "58mm": "58 mm",
+      "a4": "A4",
+      "a5": "A5"
+    },
+    "deviceHint": {
+      "usb": "Il nome o la porta USB visti dal dispositivo, ad es. USB001.",
+      "bluetooth": "L’indirizzo Bluetooth della stampante, ad es. 00:11:22:33:44:55."
+    },
+    "copiesCount_one": "1 copia",
+    "copiesCount_other": "{{count}} copie"
   },
   "receipts": {
     "title": "Stampa delle ricevute",

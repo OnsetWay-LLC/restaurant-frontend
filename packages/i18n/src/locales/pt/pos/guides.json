@@ -1,0 +1,410 @@
+{
+  "labels": {
+    "open": "Guia",
+    "close": "Fechar",
+    "flows": "O que pode fazer aqui",
+    "tips": "Dicas",
+    "result": "Resultado:",
+    "example": "Exemplo:",
+    "story": "História de utilizador"
+  },
+  "pages": {
+    "floor": {
+      "title": "Guia de mesas",
+      "intro": "O mapa do salão em tempo real da sua filial: o estado de cada mesa, os clientes e o pedido aberto. Comece aqui os pedidos no salão, ou um pedido para viagem ou drive-thru com os botões no topo.",
+      "story": "Como garçom, quero ver quais mesas estão livres, ocupadas ou reservadas para acomodar os clientes rápido e abrir o pedido na mesa certa. Como supervisor de turno, quero juntar, bloquear e liberar mesas para que o mapa reflita a realidade.",
+      "flows": {
+        "seat": {
+          "title": "Acomodar clientes e abrir um pedido",
+          "steps": {
+            "1": "Escolha uma área ou mantenha «Todas».",
+            "2": "Toque numa mesa com estado «Livre».",
+            "3": "Ajuste o número de «Pessoas» com + e −.",
+            "4": "Toque em «Abrir pedido».",
+            "5": "A tela passa para «Novo pedido» com a mesa já escolhida: adicione os itens."
+          },
+          "example": "Mesa T4 de 4 lugares e uma família de 3: defina 3 pessoas e abra o pedido.",
+          "result": "A mesa fica «Ocupada» e o pedido aparece sob a mesa em todos os caixas."
+        },
+        "open": {
+          "title": "Voltar ao pedido de uma mesa",
+          "steps": {
+            "1": "Toque numa mesa com estado «Ocupada».",
+            "2": "O pedido aberto dela abre em «Novo pedido» para adicionar, enviar ou cobrar."
+          },
+          "example": "A mesa T7 pede sobremesa: toque em T7 e adicione duas «Kunafa»."
+        },
+        "merge": {
+          "title": "Juntar mesas para um grupo grande",
+          "steps": {
+            "1": "Toque em «Juntar mesas».",
+            "2": "Toque nas mesas livres a juntar; a primeira tocada é a mesa principal.",
+            "3": "Confirme com o botão de juntar.",
+            "4": "Para desfazer, abra a mesa principal e toque em «Separar mesas»."
+          },
+          "example": "Um grupo de 10: junte T1 (principal), T2 e T3.",
+          "result": "As mesas juntas mostram o código da principal e partilham um pedido."
+        },
+        "status": {
+          "title": "Bloquear ou liberar uma mesa",
+          "steps": {
+            "1": "Toque numa mesa livre e depois em «Bloquear mesa» para tirá-la de uso (cadeira quebrada, evento privado).",
+            "2": "Quando uma mesa está em «Em limpeza» ou «Bloqueada», toque nela e depois em «Marcar como livre» quando estiver pronta."
+          },
+          "example": "Os clientes deixam a T5: depois de limpa, marque-a como disponível.",
+          "result": "O estado muda na hora para todos."
+        },
+        "hold": {
+          "title": "Mesas com reserva próxima",
+          "steps": {
+            "1": "Uma mesa reservada mostra o selo «Reservada em breve» com o horário.",
+            "2": "Quando os clientes da reserva chegarem, toque na mesa e depois em «Sentar a reserva».",
+            "3": "Para acomodar ali clientes sem reserva, abra o pedido e confirme com «Abrir mesmo assim»; só se forem sair a tempo."
+          },
+          "example": "A T2 está reservada às 20:00 para 4; chegam às 19:55 e você acomoda a reserva.",
+          "result": "O pedido abre na mesa e a reserva fica marcada como comparecida."
+        }
+      },
+      "tips": {
+        "1": "O mapa atualiza-se sozinho: «Ao vivo» significa que as mudanças chegam na hora; caso contrário, a cada poucos segundos.",
+        "2": "Mesas e áreas configuram-se nas definições do restaurante no app de administração, não no caixa.",
+        "3": "Se «Novo pedido» disser que o turno e a gaveta não estão abertos, abra-os primeiro em «Turno e gaveta».",
+        "4": "Para mudar um pedido de mesa, abra-o e use «Mais» → «Transferir»."
+      }
+    },
+    "order": {
+      "title": "Guia de novo pedido",
+      "intro": "A tela de venda: o cardápio de um lado e o pedido atual do outro. Adicione itens, envie-os à cozinha, aplique descontos, cobre e imprima o recibo.",
+      "story": "Como operador de caixa, quero registrar um pedido rápido, enviá-lo à cozinha e cobrar com qualquer forma de pagamento para que o cliente seja atendido e cobrado corretamente sem esperar. Como gerente de filial, quero que descontos, estornos e reembolsos acima do limite do caixa precisem da minha aprovação para manter o caixa sob controle.",
+      "flows": {
+        "start": {
+          "title": "Iniciar um pedido",
+          "steps": {
+            "1": "Em «Tipo de pedido» escolha «No local», «Para viagem», «Drive-thru» ou «Entrega».",
+            "2": "Para «No local», escolha primeiro a mesa em «Mesas».",
+            "3": "Toque no primeiro item: o pedido é criado com o seu número."
+          },
+          "example": "Um cliente para viagem no balcão: escolha «Para viagem» e toque em «Wrap de shawarma».",
+          "result": "O painel mostra o número do pedido e a primeira linha."
+        },
+        "add": {
+          "title": "Adicionar itens",
+          "steps": {
+            "1": "Toque numa categoria e depois num item para adicionar um, ou toque em + para adicionar mais.",
+            "2": "Encontre qualquer item com «Buscar no cardápio» na barra superior.",
+            "3": "Digite um «Código rápido» (PLU) na barra superior e pressione Enter para adicionar o item na hora.",
+            "4": "Use «Favoritos» para itens fixados, os mais vendidos e os seus recentes; toque na estrela de um item para fixá-lo.",
+            "5": "Um item com opções ou preço aberto abre a sua ficha: escolha as opções obrigatórias, «Quantidade», «Etapa» e «Observações para a cozinha» (ou toque numa «Notas rápidas»), e toque em «Adicionar ao pedido»."
+          },
+          "example": "Digite 12 no código rápido para um café grande e depois adicione um «Hambúrguer» com a opção «Ao ponto» e a nota «sem cebola».",
+          "result": "Cada linha mostra preço, opções e nota; os totais atualizam-se na hora."
+        },
+        "line": {
+          "title": "Alterar um item do pedido",
+          "steps": {
+            "1": "Toque numa linha para abrir os detalhes.",
+            "2": "Mude a quantidade com + e −, ou use «Alterar opções», «Trocar item» ou «Adicionar mais um».",
+            "3": "Use «Dar desconto neste item» ou «Item por conta da casa» só para este item.",
+            "4": "Uma linha ainda não enviada remove-se com «Remover»; você tem alguns segundos para desfazer."
+          },
+          "example": "O cliente quer um suco grande em vez de pequeno: abra a linha e troque-o.",
+          "result": "Se o item já está na cozinha, a cozinha é avisada; um gerente aprova a mudança de opções de um item enviado."
+        },
+        "send": {
+          "title": "Enviar à cozinha e marcar os tempos",
+          "steps": {
+            "1": "Toque em «Enviar à cozinha».",
+            "2": "Para programar um item, abra a linha, toque em «Reter» e escolha «Daqui a minutos», «A uma hora» ou «À mão»; toque em «Lançar já» na hora certa.",
+            "3": "Para os tempos, abra «Mais» → «Pratos» e use «Enviar prato», «Reter prato» ou «Lançar prato»."
+          },
+          "example": "Envie as entradas agora e segure os pratos principais em «À mão»; dispare-os quando as entradas forem retiradas.",
+          "result": "As comandas aparecem na tela da cozinha na estação de cada item, e os ingredientes são baixados do armazém de vendas da filial. Se faltar estoque, nada é enviado e o item é indicado."
+        },
+        "pay": {
+          "title": "Cobrar",
+          "steps": {
+            "1": "Escolha a forma em «Forma de pagamento»: «Dinheiro», «Cartão», «Cheque», «Conta» ou «Carteira».",
+            "2": "Toque no botão de pagamento com o total.",
+            "3": "Em dinheiro, informe «Dinheiro recebido»: o «Troco» é calculado para você.",
+            "4": "Opcionalmente toque em «Adicionar gorjeta».",
+            "5": "Confirme o valor; num pagamento parcial, cobre o resto com outra forma.",
+            "6": "Quando o pedido estiver totalmente pago, toque em «Fechar pedido» e «Imprimir recibo»."
+          },
+          "example": "Conta de 18.500: o cliente paga 20.000 em dinheiro; devolva 1.500.",
+          "result": "O pedido fica pago e a fatura é emitida. Pontos e cartões-presente são aceitos na mesma ficha de pagamento se o cliente for membro."
+        },
+        "split": {
+          "title": "Dividir a conta",
+          "steps": {
+            "1": "Toque em «Mais» → «Dividir conta».",
+            "2": "Escolha «Por itens», atribua uma parte a cada item e toque em «Dividir»; cada parte vira uma conta.",
+            "3": "Ou escolha «Partes iguais», defina «Número de pessoas», toque em «Criar partes» e use «Pagar parte» para cada pessoa."
+          },
+          "example": "Quatro amigos dividem uma conta de 40.000: quatro partes iguais de 10.000, cada uma no cartão.",
+          "result": "Retire os descontos antes de dividir por itens."
+        },
+        "more": {
+          "title": "Descontos, cliente e outras ações",
+          "steps": {
+            "1": "Toque em «Mais».",
+            "2": "«Desconto»: escolha «Porcentagem» ou «Valor» e toque em «Aplicar desconto»; acima do seu limite, um gerente aprova.",
+            "3": "«Por conta da casa»: escolha o motivo em «Por quê» e toque em «Confirmar».",
+            "4": "«Cliente»: pesquise por «Nome ou telefone» para associar o cliente, ver alergias e usar «Recompensas».",
+            "5": "«Transferir», «Mover itens» e «Juntar pedidos» movem o pedido ou os seus itens para outra mesa, funcionário ou pedido.",
+            "6": "«Histórico do pedido» mostra cada alteração do pedido."
+          },
+          "example": "Um cliente habitual tem 10%: adicione o cliente e depois um desconto de 10% com o motivo «cliente habitual»."
+        },
+        "hold": {
+          "title": "Segurar, retomar, cancelar ou estornar",
+          "steps": {
+            "1": "Toque em «Pôr em espera» para pôr o pedido de lado e atender o próximo cliente; encontre-o depois em «Pedidos» e toque em «Retomar».",
+            "2": "Toque em «Cancelar pedido» para cancelar um pedido antes de enviar algo à cozinha, com um motivo.",
+            "3": "Para retirar um item enviado, abra a linha, toque em «Cancelar item», escolha o motivo e o que acontece com a comida: «Volta ao stock» ou «Desperdício»."
+          },
+          "example": "O cliente desiste de uma pizza enviada e ainda não preparada: estorne-a com «Volta ao stock».",
+          "result": "Estornar um item enviado precisa da aprovação de um gerente."
+        }
+      },
+      "tips": {
+        "1": "Quando um gerente precisa aprovar, abre-se «Aprovação do gerente»: o gerente digita o seu PIN, ou você insere um «Código remoto» de 8 dígitos que ele envia pelo app de administração.",
+        "2": "Um selo «Na lista negra» ou de alergia no cliente é um aviso: verifique antes de continuar.",
+        "3": "Promoções e cupons calculam-se sozinhos no pedido; adicione um cupom pelo quadro de promoções do pedido.",
+        "4": "Offline, pedidos e pagamentos em dinheiro ou cartão ficam guardados no aparelho e sincronizam depois; até lá os totais são estimados.",
+        "5": "Se outro caixa estiver editando o pedido, você só pode vê-lo até ele terminar."
+      }
+    },
+    "orders": {
+      "title": "Guia de pedidos",
+      "intro": "Os pedidos desta filial por estado. Abra qualquer pedido para continuá-lo, cobrá-lo, reimprimir a fatura ou reembolsá-lo.",
+      "story": "Como operador de caixa, quero encontrar rápido qualquer pedido aberto, em espera ou pago para concluí-lo, reimprimi-lo ou reembolsá-lo quando o cliente voltar. Como supervisor de turno, quero ver o que ainda está aberto antes de fechar o turno.",
+      "flows": {
+        "find": {
+          "title": "Encontrar um pedido",
+          "steps": {
+            "1": "Escolha um filtro: «Abertos», «Em espera», «Pagos» ou «Todos».",
+            "2": "Cada cartão mostra número, tipo ou mesa, estado e total.",
+            "3": "Toque num pedido para abri-lo em «Novo pedido»."
+          },
+          "example": "Um pedido para viagem em espera: escolha «Em espera», toque nele e em «Retomar»."
+        },
+        "refund": {
+          "title": "Reembolsar ou devolver um pedido pago",
+          "steps": {
+            "1": "Em «Pagos», toque no pedido e depois em «Mais» → «Reembolsar».",
+            "2": "Escolha «Por itens» e a quantidade de cada item, ou «Por valor».",
+            "3": "Indique o que acontece com cada item (volta ao estoque, perda ou sem movimento de estoque), ou uma vez para todos.",
+            "4": "Escolha «Reembolsar em» (por padrão, como foi pago) e o motivo em «Por quê».",
+            "5": "Toque em «Reembolsar»; um gerente aprova."
+          },
+          "example": "Um de dois hambúrgueres chegou frio: reembolse 1, motivo «Problema de qualidade», como perda, em dinheiro.",
+          "result": "Emite-se uma nota de crédito; a fatura original não muda. O dinheiro sai da gaveta e a tela mostra quanto a gaveta deve ter agora."
+        },
+        "reprint": {
+          "title": "Reimprimir uma fatura",
+          "steps": {
+            "1": "Abra o pedido pago.",
+            "2": "Toque em «Mais» → «Imprimir nota fiscal» para a fatura, ou «Reimprimir cópia» para uma cópia carimbada."
+          },
+          "example": "O cliente precisa de uma cópia para a empresa: reimprima uma cópia.",
+          "result": "A cópia leva a marca «CÓPIA» com o seu número."
+        }
+      },
+      "tips": {
+        "1": "Pedidos marcados «Não sincronizado» foram feitos offline; recebem o número final quando a conexão volta.",
+        "2": "Um pedido só pode ser devolvido até o que ainda é devolvível; a ficha mostra o restante.",
+        "3": "Um pagamento só se estorna em «Pagamentos» antes da emissão da fatura; depois, use um reembolso."
+      }
+    },
+    "calls": {
+      "title": "Guia de chamadas das mesas",
+      "intro": "As chamadas e pedidos que os clientes enviam pelo QR da mesa. O caixa toca quando uma mesa chama, em qualquer tela.",
+      "story": "Como garçom, quero ver na hora qual mesa chama e porquê para responder rápido. Como operador de caixa, quero aceitar ou recusar os pedidos feitos pelo QR da mesa para que cheguem à cozinha sem redigitar.",
+      "flows": {
+        "sound": {
+          "title": "Ativar o som",
+          "steps": {
+            "1": "Toque em «Ligar som» uma vez no início do turno.",
+            "2": "A partir daí, o caixa toca quando uma mesa chama."
+          },
+          "example": "Às 12:00 o garçom abre o caixa e ativa o som."
+        },
+        "answer": {
+          "title": "Atender uma chamada",
+          "steps": {
+            "1": "Em «Chamadas», cada cartão mostra a mesa, o que precisa (água, a conta, ajuda…) e há quanto tempo espera.",
+            "2": "Toque em «A caminho» para que os outros saibam que você vai.",
+            "3": "Depois de atender a mesa, toque em «Feito»."
+          },
+          "example": "A mesa T6 pede a conta, carregou duas vezes há 2 minutos: toque em «A caminho», leve a conta e toque em «Feito».",
+          "result": "A chamada sai da lista e o alarme para."
+        },
+        "orders": {
+          "title": "Tratar pedidos das mesas",
+          "steps": {
+            "1": "Em «Pedidos das mesas», leia os itens, opções e nota de cada pedido.",
+            "2": "Toque em «Enviar para a cozinha» para juntá-lo ao pedido da mesa e enviá-lo já à cozinha.",
+            "3": "Ou toque em «Juntar ao pedido» para juntá-lo sem enviar ainda.",
+            "4": "Para recusar, toque em «Rejeitar» e escreva o motivo (de 3 a 200 letras)."
+          },
+          "example": "A mesa T3 pede 2 limonadas pelo QR: envie-as direto à cozinha.",
+          "result": "Os itens juntam-se ao pedido aberto da mesa; a mesa precisa antes de um pedido aberto."
+        }
+      },
+      "tips": {
+        "1": "«Ao vivo» significa que as chamadas chegam na hora; caso contrário a tela verifica a cada poucos segundos.",
+        "2": "Uma chamada com «Atendida por …» já está sendo tratada por um colega.",
+        "3": "Os QR das mesas criam-se no app de administração."
+      }
+    },
+    "drawer": {
+      "title": "Guia de turno e gaveta",
+      "intro": "O lado do dinheiro do caixa: abrir o turno e a gaveta, registrar entradas e saídas de dinheiro, contar a gaveta e fechar o turno com o relatório Z. Vender exige um turno aberto e uma gaveta aberta neste terminal.",
+      "story": "Como operador de caixa, quero abrir a gaveta com um fundo conhecido e contá-la no fim para que qualquer diferença fique clara e não me seja atribuída. Como supervisor de turno, quero aprovar saídas grandes e diferenças de gaveta para que cada valor que sai do caixa esteja justificado.",
+      "flows": {
+        "open": {
+          "title": "Abrir o turno e a gaveta",
+          "steps": {
+            "1": "Toque em «Abrir turno» se não houver turno aberto neste terminal.",
+            "2": "Informe o «Troco inicial» colocado na gaveta.",
+            "3": "Toque em «Abrir a gaveta»."
+          },
+          "example": "Turno da manhã: fundo inicial de 100.000 em notas pequenas e moedas.",
+          "result": "A barra superior mostra o turno aberto e você pode vender."
+        },
+        "move": {
+          "title": "Registrar entrada ou saída de dinheiro",
+          "steps": {
+            "1": "Escolha «Entrada» ou «Saída».",
+            "2": "Informe o «Valor», escolha o «Motivo» e adicione uma «Observação» se precisar.",
+            "3": "Toque em «Registrar».",
+            "4": "Uma saída grande fica «Aguardando aprovação» até outro gerente tocar em «Aprovar» ou «Rejeitar»."
+          },
+          "example": "Saída de 300.000 para o cofre, motivo «Para o cofre».",
+          "result": "O movimento aparece na lista e altera o valor esperado."
+        },
+        "nosale": {
+          "title": "Abrir a gaveta sem venda",
+          "steps": {
+            "1": "Escreva o motivo em «Abrir gaveta sem venda» (pelo menos 3 letras).",
+            "2": "Toque em «Abrir gaveta»."
+          },
+          "example": "Trocar uma nota de 50 para um colega.",
+          "result": "Fica registrado com o seu nome e o motivo."
+        },
+        "count": {
+          "title": "Contar e fechar a gaveta",
+          "steps": {
+            "1": "Conte o dinheiro; o valor «Esperado na gaveta» fica oculto até a contagem.",
+            "2": "Informe o «Total contado».",
+            "3": "Toque em «Confirmar contagem» e confirme; só se conta uma vez."
+          },
+          "example": "Contado 1.248,500 contra 1.250,000 esperado.",
+          "result": "Se bater, a gaveta fecha. Se não, fecha com uma diferença que um gerente explica em «O que aconteceu» e aprova com «Aprovar diferença»."
+        },
+        "close": {
+          "title": "Fechar o turno",
+          "steps": {
+            "1": "Feche primeiro os pedidos abertos, ou confirme o fecho com eles abertos.",
+            "2": "Toque em «Fechar turno» e confirme."
+          },
+          "example": "Fim do turno da noite após contar a gaveta.",
+          "result": "O relatório Z é emitido com o seu número e o turno não pode reabrir. Imprima-o em «Relatórios»."
+        }
+      },
+      "tips": {
+        "1": "Se aparecer que você não registrou entrada hoje, registre-a em «Minha conta» quando puder; a venda continua funcionando.",
+        "2": "As ações de turno e gaveta precisam de conexão; offline ficam bloqueadas.",
+        "3": "A gaveta tem de ser contada antes de o turno poder fechar.",
+        "4": "Leve o dinheiro excedente ao cofre durante o turno para manter pouco na gaveta."
+      }
+    },
+    "reports": {
+      "title": "Guia de relatórios",
+      "intro": "O relatório X do turno aberto e o relatório Z depois de fechado: vendas, pedidos, descontos, impostos, pagamentos por forma e o dinheiro da gaveta.",
+      "story": "Como supervisor de turno, quero ler o relatório X durante o turno e imprimir o relatório Z no fim para que a receita do dia seja conferida e entregue. Como gerente de filial, quero que cada turno fechado tenha um relatório Z numerado.",
+      "flows": {
+        "x": {
+          "title": "Ler o relatório X",
+          "steps": {
+            "1": "Abra «Relatório X (turno aberto)» com o turno aberto.",
+            "2": "Leia «Vendas», «Pedidos», «Descontos» e «Imposto».",
+            "3": "Confira a tabela por «Forma» com «Qtd» e «Valor».",
+            "4": "Leia a parte do dinheiro: fundo inicial, entradas, saídas e dinheiro esperado."
+          },
+          "example": "Às 16:00 o supervisor confere as vendas no cartão com o total da maquininha.",
+          "result": "O relatório X não fecha nada; pode lê-lo quantas vezes quiser."
+        },
+        "z": {
+          "title": "Imprimir o relatório Z",
+          "steps": {
+            "1": "Feche o turno em «Turno e gaveta».",
+            "2": "Abra «Relatório Z (turno fechado)» e confira o número, o dinheiro contado e a diferença.",
+            "3": "Toque em «Imprimir relatório Z»."
+          },
+          "example": "Relatório Z n.º 152 do turno da noite, diferença −1.500.",
+          "result": "O relatório imprime na impressora definida em «Dispositivo»."
+        }
+      },
+      "tips": {
+        "1": "«Nenhum relatório para mostrar» significa que não há turno aberto (para X) ou ainda nenhum foi fechado (para Z).",
+        "2": "Os relatórios precisam de conexão; offline ficam bloqueados.",
+        "3": "Reembolsos e itens estornados aparecem à parte para não ficarem escondidos nas vendas."
+      }
+    },
+    "device": {
+      "title": "Guia do dispositivo",
+      "intro": "As definições deste caixa: quem está conectado e como, a sincronização do trabalho feito offline, e a impressora e o papel.",
+      "story": "Como gerente de filial, quero cada caixa registrado na minha filial e ligado à sua impressora para que a equipe só precise do seu PIN. Como operador de caixa, quero ver o que espera sincronização após uma queda de conexão para que nenhuma venda se perca.",
+      "flows": {
+        "setup": {
+          "title": "Registrar um dispositivo novo",
+          "steps": {
+            "1": "Num dispositivo novo, toque em «Configurar este dispositivo»; um proprietário ou gerente entra com a sua conta.",
+            "2": "Escolha a filial, digite o «Nome do dispositivo» e toque em «Registar dispositivo».",
+            "3": "Ou, se o terminal já foi registrado no app de administração, toque em «Tenho um código de dispositivo» e cole o código."
+          },
+          "example": "Registre «Balcão da frente» na filial Aeroporto.",
+          "result": "A conta do gerente é desconectada; daí em diante a equipe entra com o PIN."
+        },
+        "pin": {
+          "title": "Entrar, bloquear e desbloquear com o PIN",
+          "steps": {
+            "1": "Em «Digite seu PIN», digite o seu PIN de 4 a 8 dígitos e toque em «Entrar».",
+            "2": "Ao se afastar, toque em «Bloquear tela»: o caixa volta ao teclado PIN e a sua sessão termina.",
+            "3": "A próxima pessoa digita o próprio PIN; cada ação fica registrada em seu nome.",
+            "4": "Gerentes e funções com login em duas etapas usam «Usar minha conta conectada» em vez de PIN."
+          },
+          "example": "O caixa sai para o intervalo e bloqueia a tela; o garçom entra com o seu PIN para registrar um pedido de mesa.",
+          "result": "Depois de muitas tentativas erradas o teclado espera alguns minutos; uma sessão também termina sozinha após 12 horas."
+        },
+        "sync": {
+          "title": "Acompanhar a sincronização offline",
+          "steps": {
+            "1": "Leia o estado: «Online» ou «Offline», e quantos itens aguardam.",
+            "2": "Toque em «Sincronizar agora» para enviar já o trabalho pendente.",
+            "3": "Num item recusado pelo servidor, corrija a causa e toque em «Tentar de novo», ou «Descartar»."
+          },
+          "example": "Após 10 minutos sem rede aguardam 3 pedidos e 2 pagamentos no cartão; sincronizam assim que a conexão volta.",
+          "result": "«Tudo sincronizado» significa que nada está aguardando."
+        },
+        "printer": {
+          "title": "Configurar a impressora",
+          "steps": {
+            "1": "Em «Como este dispositivo chega à impressora», escolha como o dispositivo chega à impressora; para uma impressora de rede, informe o IP e a «Porta».",
+            "2": "Escolha o «Papel» e as «Cópias de cada impressão».",
+            "3": "Ative «Imprimir o talão após o pagamento» se quiser um recibo após cada pagamento completo.",
+            "4": "Toque em «Imprimir página de teste»."
+          },
+          "example": "Impressora térmica em 192.168.1.50, porta 9100, papel 80 mm, 1 cópia.",
+          "result": "As definições ficam salvas só neste dispositivo."
+        }
+      },
+      "tips": {
+        "1": "Os PIN da equipe definem-se no app de administração; o PIN de um gerente também serve para aprovar no caixa.",
+        "2": "«Remover este dispositivo» apaga a chave do dispositivo; você vai precisar dela ou de um novo registro para entrar de novo.",
+        "3": "Por agora os recibos imprimem pela janela de impressão do dispositivo: instale ou emparelhe a impressora uma vez e escolha-a lá."
+      }
+    }
+  }
+}

@@ -20,6 +20,7 @@ import {
   contractBody,
   contractProblems,
   creditEstimate,
+  creditGoodsBody,
   creditLinesBody,
   creditNoteActions,
   creditPicksProblem,
@@ -35,7 +36,10 @@ import {
   emptyLine,
   EMPTY_CUSTOMER,
   escapeHtml,
+  freeQtyOf,
   fromDocumentBody,
+  goodsReturnKey,
+  hasFreeQty,
   invoiceActions,
   invoiceBalance,
   invoiceBody,
@@ -60,6 +64,7 @@ import {
   splitBody,
   splitProblem,
   statusProblem,
+  stockShortage,
   voucherTypeProblems,
   writeOffReasonOk,
   type SettingsValues,
@@ -355,11 +360,16 @@ describe("voucher types and settings", () => {
     });
   });
 
-  const before: SettingsValues = { default_payment_terms_days: "30", credit_warning_threshold_pct: "80", due_soon_days: "7", invoice_approval_required: false, default_revenue_key: "", tax_channel: "", price_discount_approval_pct: "10", override_valid_hours: "24" };
+  const before: SettingsValues = { default_payment_terms_days: "30", credit_warning_threshold_pct: "80", due_soon_days: "7", invoice_approval_required: false, default_revenue_key: "", tax_channel: "", price_discount_approval_pct: "10", override_valid_hours: "24", free_goods_cost_account: "cogs" };
 
   it("sends only what changed", () => {
     expect(settingsBody({ ...before, due_soon_days: "10", invoice_approval_required: true }, before)).toEqual({ due_soon_days: 10, invoice_approval_required: true });
     expect(settingsProblems({ ...before, override_valid_hours: "0", due_soon_days: "61" })).toEqual({ override_valid_hours: "validation.hours", due_soon_days: "validation.dueSoon" });
+  });
+
+  it("sends the free goods cost account only when changed", () => {
+    expect(settingsBody(before, before)).toEqual({});
+    expect(settingsBody({ ...before, free_goods_cost_account: "promotion_expense" }, before)).toEqual({ free_goods_cost_account: "promotion_expense" });
   });
 });
 
@@ -383,5 +393,55 @@ describe("O1 / X5 on sales documents", () => {
     expect(sellerLine({ legal_name: "S", tax_number: "", source: "restaurant_profile" })).toEqual({ name: "S", taxNumber: null });
     expect(sellerLine({ legal_name: "S", source: "missing" })).toBeNull();
     expect(sellerLine(null)).toBeNull();
+  });
+});
+
+describe("posting with stock (Nov 2026)", () => {
+  const item = { ...emptyLine(), item_id: "i1", item_name: "Burger", qty: "2", unit_price: "5" };
+
+  it("free qty sits on menu-item lines only and is 0 or more", () => {
+    expect(lineProblems({ ...item, free_qty: "1" })).toEqual({});
+    expect(lineProblems({ ...item, free_qty: "-1" })).toEqual({ free_qty: "validation.freeQty" });
+    expect(lineProblems({ ...item, free_qty: "x" })).toEqual({ free_qty: "validation.freeQty" });
+    expect(lineProblems({ ...emptyLine(), description: "Service", free_qty: "1" })).toEqual({ free_qty: "validation.freeQtyNeedsItem" });
+    expect(lineProblems({ ...emptyLine(), description: "Service", free_qty: "0" })).toEqual({});
+  });
+
+  it("sends free qty only on item lines and only when above 0", () => {
+    const body = invoiceBody({ ...emptyInvoice("b1"), customer_id: "c1", lines: [{ ...item, free_qty: "1.5" }, { ...item, free_qty: "0" }, { ...emptyLine(), description: "Delivery", free_qty: "3" }] }, { create: false });
+
+    expect(body.lines).toEqual([{ qty: 2, item_id: "i1", unit_price: 5, free_qty: 1.5 }, { qty: 2, item_id: "i1", unit_price: 5 }, { qty: 1, description: "Delivery" }]);
+  });
+
+  it("the estimate counts the paid qty only", () => {
+    expect(linesEstimate([{ ...item, free_qty: "10" }])).toBe(linesEstimate([item]));
+  });
+
+  it("reads free qty of saved lines", () => {
+    expect(freeQtyOf({ free_qty: "2.0000" })).toBe(2);
+    expect(freeQtyOf({ free_qty: "0.0000" })).toBeNull();
+    expect(freeQtyOf({})).toBeNull();
+    expect(hasFreeQty([{ free_qty: "0" }, { free_qty: "1" }])).toBe(true);
+    expect(hasFreeQty([{ free_qty: null }])).toBe(false);
+    expect(hasFreeQty(undefined)).toBe(false);
+  });
+
+  it("credit note goods: condition only when returned", () => {
+    expect(creditGoodsBody(false, "damaged")).toEqual({ goods_returned: false });
+    expect(creditGoodsBody(true, "good")).toEqual({ goods_returned: true, goods_condition: "good" });
+    expect(creditGoodsBody(true, "damaged")).toEqual({ goods_returned: true, goods_condition: "damaged" });
+    expect(goodsReturnKey({})).toBeNull();
+    expect(goodsReturnKey({ goods_returned: false })).toBe("creditNotes.goodsNotReturned");
+    expect(goodsReturnKey({ goods_returned: true, goods_condition: "good" })).toBe("creditNotes.goodsReturnedGood");
+    expect(goodsReturnKey({ goods_returned: true, goods_condition: "damaged" })).toBe("creditNotes.goodsReturnedDamaged");
+  });
+
+  it("a stock shortage names the item and its line", () => {
+    const lines = [{ id: "l1", item_name: "Tea" }, { id: "l2", item_name: "Burger" }];
+
+    expect(stockShortage({ item_name: "Beef patty", invoice_line_id: "l2" }, lines)).toEqual({ item: "Beef patty", line: 2 });
+    expect(stockShortage({ invoice_line_id: "l1" }, lines)).toEqual({ item: "Tea", line: 1 });
+    expect(stockShortage({ item_name: "Beef patty" })).toEqual({ item: "Beef patty", line: null });
+    expect(stockShortage(null)).toEqual({ item: null, line: null });
   });
 });

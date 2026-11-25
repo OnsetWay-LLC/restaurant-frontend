@@ -28,7 +28,8 @@
     "allergyNote": "Restoranın tariflerine göre hazırlanmıştır. Alerjin ciddiyse lütfen sipariş notlarında bize yaz.",
     "offers": "Bugünün fırsatları",
     "offerUntil": "{{date}} tarihine kadar",
-    "toCheckout": "Ödemeye geç"
+    "toCheckout": "Ödemeye geç",
+    "viewOnly": "Çevrim içi sipariş şu an kullanılamıyor. Menüye yine de göz atabilirsin."
   },
   "branch": {
     "title": "Online sipariş ver",
@@ -86,7 +87,7 @@
     "deleteSure": "Bu adres silinsin mi?",
     "deliverHere": "Buraya teslim et",
     "pinTitle": "Kapın nerede?",
-    "useLocation": "Konumumu kullan",
+    "useLocation": "Konumumu otomatik bul",
     "pinByHand": "Haritada işaretle",
     "mapLabel": "Harita: iğne kapına gelene kadar kaydır",
     "pinHint": "İğne kapına gelene kadar haritayı kaydır.",
@@ -95,7 +96,8 @@
     "locate": {
       "denied": "Konum erişimi kapalı. Sorun değil: iğneyi haritada kendin yerleştir.",
       "unavailable": "Konumunu bulamadık. Lütfen iğneyi haritada yerleştir.",
-      "unsupported": "Bu cihaz konumunu paylaşamıyor. Lütfen iğneyi haritada yerleştir."
+      "unsupported": "Bu cihaz konumunu paylaşamıyor. Lütfen iğneyi haritada yerleştir.",
+      "insecure": "Bu bağlantıda otomatik konum kullanılamıyor (güvenli bir https bağlantısı gerekir). İğne kapına gelene kadar haritayı kaydır ya da bir Google Haritalar bağlantısı yapıştır."
     },
     "line1": "Sokak ve bölge",
     "line2": "Kat / daire",
@@ -108,7 +110,17 @@
     "eta_one": "Yaklaşık {{count}} dakikada hazır",
     "eta_other": "Yaklaşık {{count}} dakikada hazır",
     "tryPickup": "Gel-al'a geç",
-    "guestHint": "Sık sipariş mi veriyorsun? Adreslerini kaydet:"
+    "guestHint": "Sık sipariş mi veriyorsun? Adreslerini kaydet:",
+    "mapLink": "Ya da bir Google Haritalar bağlantısı yapıştır",
+    "mapLinkGo": "İşaretle",
+    "mapLinkHint": "WhatsApp'tan gelen bir bağlantı gibi. İğne oraya gider, sonra kaydırabilirsin.",
+    "mapLinkError": {
+      "invalid": "Bu bir Google Haritalar bağlantısı değil.",
+      "noCoordinates": "Bu bağlantıda kesin bir nokta yok. Bırakılan iğneyi paylaşıp yapıştır.",
+      "ambiguous": "Bu bir yol tarifi bağlantısı. Bunun yerine varış noktasının konumunu paylaş.",
+      "outOfRange": "Bu koordinatlar geçersiz.",
+      "unreachable": "Bağlantı şu an okunamadı. İğneyi haritada yerleştir."
+    }
   },
   "when": {
     "title": "Ne zaman?",
@@ -344,5 +356,72 @@
   "track": {
     "cantFind": "Bu siparişi bulamadık",
     "live": "Bu sayfa kendiliğinden güncellenir."
+  },
+  "steps": {
+    "of": "Adım {{step}} / {{count}}",
+    "next": "İleri",
+    "edit": "Düzenle",
+    "cartLine": "Sepet toplamı {{total}}",
+    "branch": {
+      "title": "Hangi şubeden teslim alacaksın?",
+      "short": "Şube",
+      "samePrices": "Fiyatlar tüm şubelerde aynı; sepetin olduğu gibi kalır.",
+      "nearMe": "Bana en yakına göre sırala"
+    },
+    "type": {
+      "title": "Teslimat mı, gel al mı?",
+      "short": "Teslimat veya gel al",
+      "needed": "Siparişini nasıl alacağını seç.",
+      "openMap": "Haritada aç"
+    },
+    "address": {
+      "title": "Nereye teslim edelim?",
+      "short": "Adres",
+      "needed": "Teslimat adresini ekle ve haritada işaretle.",
+      "noBranch": "Üzgünüz, bu konuma henüz teslimat yapan şube yok.",
+      "movedTo": "Siparişin, sana teslimat yapan {{name}} şubesinden gelecek."
+    },
+    "contact": {
+      "title": "Sana nasıl ulaşalım?",
+      "short": "Telefon",
+      "needed": "Adını ve telefon numaranı yaz."
+    },
+    "review": {
+      "title": "Onaylamadan önce siparişini kontrol et",
+      "short": "Kontrol",
+      "summary": "Sipariş özeti",
+      "from": "Şube",
+      "how": "Yöntem",
+      "who": "Ad",
+      "etaDelivery": "Yaklaşık {{minutes}} dakikada gelir",
+      "etaPickup": "Yaklaşık {{minutes}} dakikada teslim almaya hazır"
+    }
+  },
+  "card": {
+    "title": "Kart",
+    "testMode": "Test modu: gerçek kart girme. Test kartını kullan",
+    "number": "Kart numarası",
+    "name": "Kart üzerindeki ad",
+    "expiry": "Son kullanma tarihi",
+    "cvc": "Güvenlik kodu (CVC)",
+    "secure": "Kart bilgileri yalnızca bu ödeme için kullanılır ve saklanmaz.",
+    "needed": "Siparişi onaylamak için kart bilgilerini tamamla.",
+    "error": {
+      "number": "Kart numarası geçersiz.",
+      "name": "Adı kartta yazdığı gibi gir.",
+      "expiry": "Geçersiz veya süresi dolmuş tarih (AA/YY).",
+      "cvc": "Güvenlik kodu 3 hanelidir (AMEX için 4)."
+    }
+  },
+  "sim": {
+    "title": "Banka doğrulaması",
+    "subtitle": "Ödeme simülatörü — test modu",
+    "merchant": "İşyeri",
+    "amount": "Tutar",
+    "card": "Kart",
+    "note": "Gerçek ödemede bankanın doğrulaması (3-D Secure) burada çıkar. İki durumu denemek için sonucu seç.",
+    "approve": "Onayla",
+    "decline": "Reddet",
+    "cancel": "İptal"
   }
 }

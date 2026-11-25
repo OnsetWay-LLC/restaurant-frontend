@@ -62,6 +62,7 @@ import {
   emptyLine,
   lineBody,
   lineProblems,
+  ingredientsInputTotal,
   plainQty,
   yieldBody,
   yieldProblems,
@@ -74,6 +75,10 @@ import {
   IngredientPicker,
   UnitSelect,
 } from "./recipes-ui";
+
+import {
+  useAllUnits,
+} from "../inventory/uom/uom.queries";
 
 /*
  * Add or change one ingredient line. The item of
@@ -180,6 +185,7 @@ function LineSheet({
       >
         <IngredientPicker
           id="line-item"
+          allowCreate
           value={values.itemId}
           selectedLabel={itemName}
           disabled={Boolean(line)}
@@ -265,10 +271,17 @@ function YieldForm({
   recipe,
   version,
   editable,
+  suggestedInput,
 }: {
   recipe: RecipeDetail;
   version: VersionDetail;
   editable: boolean;
+
+  /*
+   * The ingredients' total in the yield unit:
+   * fills «what went in» while it's empty.
+   */
+  suggestedInput: number | null;
 }) {
   const {
     t,
@@ -287,7 +300,18 @@ function YieldForm({
     values,
     setValues,
   ] =
-    useState<YieldValues>(() => yieldValues(version));
+    useState<YieldValues>(() => {
+      const start = yieldValues(version);
+
+      return !start.input && suggestedInput !== null && editable ? { ...start, input: plainQty(String(suggestedInput)) } : start;
+    });
+
+  /*
+   * Filled from the ingredients and not saved
+   * yet: say so under the field.
+   */
+  const inputFromIngredients =
+    !version.total_input_qty && suggestedInput !== null && values.input === plainQty(String(suggestedInput));
 
   const [
     dirty,
@@ -347,8 +371,13 @@ function YieldForm({
           />
         </FormField>
         {field("expected", t("version.expected"), t("version.expectedHint"), shown("expected"))}
-        {field("input", t("version.input"), t(recipe.recipe_type === "prep" ? "version.ioPrepHint" : "version.ioHint"), shown("io"))}
-        {field("output", t("version.output"))}
+        {field(
+          "input",
+          t("version.inputLabel"),
+          inputFromIngredients ? t("version.inputFilled", { qty: values.input }) : t("version.inputHint"),
+          shown("io"),
+        )}
+        {field("output", t("version.outputLabel"), t("version.outputHint"))}
         <FormField
           id="yield-actual"
           label={t("version.actual")}
@@ -414,6 +443,13 @@ function YieldForm({
  * approved version only reads. The server works
  * out the gross and deducted quantities.
  */
+/*
+ * Warnings fixed in the ingredients (the
+ * «Go to ingredients» button shows only for
+ * these; the yield ones are right below).
+ */
+const INGREDIENT_WARNINGS: readonly string[] = ["NO_INGREDIENTS", "DUPLICATE_INGREDIENT", "SHRINKAGE_NOT_SET", "HIGH_SHRINKAGE", "YIELD_DATA_MISSING"];
+
 export function RecipeVersionTab({
   recipe,
   version,
@@ -448,6 +484,12 @@ export function RecipeVersionTab({
   const lines =
     [...version.ingredients].sort((a, b) => a.sort_order - b.sort_order);
 
+  const units =
+    useAllUnits();
+
+  const suggestedInput =
+    ingredientsInputTotal(lines, version.yield_uom_id, units.data ?? []);
+
   return (
     <div className="space-y-5">
       {version.warnings.length > 0 && (
@@ -455,115 +497,132 @@ export function RecipeVersionTab({
           tone="warning"
           title={t("warnings.title")}
           description={version.warnings.map((code) => t(`warnings.${code}`, { defaultValue: code })).join(" · ")}
-        />
-      )}
-
-      <YieldForm
-        key={`${version.id}-${version.updated_at ?? version.created_at}`}
-        recipe={recipe}
-        version={version}
-        editable={editable}
-      />
-
-      <Section
-        title={t("ingredients.title")}
-        description={version.levels > 1 ? t("ingredients.levels", { count: version.levels }) : t("ingredients.hint")}
-        aside={
-          editable ? (
+          action={
+            version.warnings.some((code) => INGREDIENT_WARNINGS.includes(code)) ? (
             <Button
               size="sm"
               variant="outline"
-              onClick={() => setEditing("new")}
+              onClick={() => document.getElementById("recipe-ingredients")?.scrollIntoView({ behavior: "smooth", block: "start" })}
             >
-              <Plus
-                aria-hidden="true"
-                className="size-4"
-              />
-              {t("ingredients.add")}
+              {t("warnings.goToIngredients")}
             </Button>
-          ) : undefined
-        }
+            ) : undefined
+          }
+        />
+      )}
+
+      <div
+        id="recipe-ingredients"
+        className="scroll-mt-24"
       >
-        {lines.length === 0 ? (
-          <p className="type-body-sm text-fg-secondary">{t("ingredients.none")}</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t("ingredients.item")}</TableHead>
-                  <TableHead>{t("ingredients.netQty")}</TableHead>
-                  <TableHead>{t("ingredients.shrinkage")}</TableHead>
-                  <TableHead>{t("ingredients.gross")}</TableHead>
-                  <TableHead>{t("ingredients.deducted")}</TableHead>
-                  {editable && <TableHead>{t("common.actions")}</TableHead>}
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {lines.map((line) => (
-                  <TableRow key={line.id}>
-                    <TableCell>
-                      <span className="flex flex-wrap items-center gap-2">
-                        <bdi className="font-semibold text-fg">{line.item_name}</bdi>
-                        {line.prep_recipe_id && (
-                          <Link
-                            to={`/recipes/${line.prep_recipe_id}`}
-                            className="inline-flex items-center gap-1 type-caption text-brand-primary underline-offset-4 hover:underline"
-                          >
-                            <Layers
-                              aria-hidden="true"
-                              className="size-3.5"
-                            />
-                            {t("ingredients.subRecipe")}
-                          </Link>
-                        )}
-                        {line.is_optional && <Badge variant="neutral">{t("ingredients.optionalShort")}</Badge>}
-                        {line.warnings.map((code) => (
-                          <Badge
-                            key={code}
-                            variant="warning"
-                          >
-                            {t(`warnings.${code}`, { defaultValue: code })}
-                          </Badge>
-                        ))}
-                      </span>
-                      {line.notes && <span className="block type-caption text-fg-secondary">{line.notes}</span>}
-                    </TableCell>
-                    <TableCell dir="ltr" className="text-end">{`${plainQty(line.net_qty)} ${unit(line.uom_code)}`}</TableCell>
-                    <TableCell>{line.shrinkage_pct && Number(line.shrinkage_pct) > 0 ? `${plainQty(line.shrinkage_pct)}%` : "—"}</TableCell>
-                    <TableCell dir="ltr" className="text-end">{`${plainQty(line.gross_qty)} ${unit(line.uom_code)}`}</TableCell>
-                    <TableCell dir="ltr" className="text-end">{`${plainQty(line.base_qty)} ${unit(line.base_uom_code)}`}</TableCell>
-                    {editable && (
-                      <TableCell>
-                        <span className="flex gap-1">
-                          <IconButton
-                            variant="ghost"
-                            aria-label={t("ingredients.edit", { name: line.item_name })}
-                            icon={<Pencil />}
-                            onClick={() => setEditing(line)}
-                          />
-                          <IconButton
-                            variant="ghost"
-                            aria-label={t("ingredients.remove", { name: line.item_name })}
-                            icon={<Trash2 />}
-                            disabled={remove.isPending}
-                            onClick={() => {
-                              void remove
-                                .mutateAsync({ id: recipe.id, versionId: version.id, lineId: line.id })
-                                .then(() => toast.success(t("ingredients.removed")))
-                                .catch(showError);
-                            }}
-                          />
-                        </span>
-                      </TableCell>
-                    )}
+        <Section
+          title={t("ingredients.title")}
+          description={version.levels > 1 ? t("ingredients.levels", { count: version.levels }) : t("ingredients.hint")}
+          aside={
+            editable ? (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setEditing("new")}
+              >
+                <Plus
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                {t("ingredients.add")}
+              </Button>
+            ) : undefined
+          }
+        >
+          {lines.length === 0 ? (
+            <p className="type-body-sm text-fg-secondary">{t("ingredients.none")}</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t("ingredients.item")}</TableHead>
+                    <TableHead>{t("ingredients.netQty")}</TableHead>
+                    <TableHead>{t("ingredients.shrinkage")}</TableHead>
+                    <TableHead>{t("ingredients.gross")}</TableHead>
+                    <TableHead>{t("ingredients.deducted")}</TableHead>
+                    {editable && <TableHead>{t("common.actions")}</TableHead>}
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        )}
-      </Section>
+                </TableHeader>
+                <TableBody>
+                  {lines.map((line) => (
+                    <TableRow key={line.id}>
+                      <TableCell>
+                        <span className="flex flex-wrap items-center gap-2">
+                          <bdi className="font-semibold text-fg">{line.item_name}</bdi>
+                          {line.prep_recipe_id && (
+                            <Link
+                              to={`/recipes/${line.prep_recipe_id}`}
+                              className="inline-flex items-center gap-1 type-caption text-brand-primary underline-offset-4 hover:underline"
+                            >
+                              <Layers
+                                aria-hidden="true"
+                                className="size-3.5"
+                              />
+                              {t("ingredients.subRecipe")}
+                            </Link>
+                          )}
+                          {line.is_optional && <Badge variant="neutral">{t("ingredients.optionalShort")}</Badge>}
+                          {line.warnings.map((code) => (
+                            <Badge
+                              key={code}
+                              variant="warning"
+                            >
+                              {t(`warnings.${code}`, { defaultValue: code })}
+                            </Badge>
+                          ))}
+                        </span>
+                        {line.notes && <span className="block type-caption text-fg-secondary">{line.notes}</span>}
+                      </TableCell>
+                      <TableCell dir="ltr" className="text-end">{`${plainQty(line.net_qty)} ${unit(line.uom_code)}`}</TableCell>
+                      <TableCell>{line.shrinkage_pct && Number(line.shrinkage_pct) > 0 ? `${plainQty(line.shrinkage_pct)}%` : "—"}</TableCell>
+                      <TableCell dir="ltr" className="text-end">{`${plainQty(line.gross_qty)} ${unit(line.uom_code)}`}</TableCell>
+                      <TableCell dir="ltr" className="text-end">{`${plainQty(line.base_qty)} ${unit(line.base_uom_code)}`}</TableCell>
+                      {editable && (
+                        <TableCell>
+                          <span className="flex gap-1">
+                            <IconButton
+                              variant="ghost"
+                              aria-label={t("ingredients.edit", { name: line.item_name })}
+                              icon={<Pencil />}
+                              onClick={() => setEditing(line)}
+                            />
+                            <IconButton
+                              variant="ghost"
+                              aria-label={t("ingredients.remove", { name: line.item_name })}
+                              icon={<Trash2 />}
+                              disabled={remove.isPending}
+                              onClick={() => {
+                                void remove
+                                  .mutateAsync({ id: recipe.id, versionId: version.id, lineId: line.id })
+                                  .then(() => toast.success(t("ingredients.removed")))
+                                  .catch(showError);
+                              }}
+                            />
+                          </span>
+                        </TableCell>
+                      )}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+        </Section>
+      </div>
+
+      <YieldForm
+        key={`${version.id}-${version.updated_at ?? version.created_at}-${suggestedInput ?? ""}`}
+        recipe={recipe}
+        version={version}
+        editable={editable}
+        suggestedInput={suggestedInput}
+      />
 
       {editing && (
         <LineSheet

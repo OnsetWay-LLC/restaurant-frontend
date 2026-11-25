@@ -17,7 +17,9 @@
     "drawer": "Turno e cassetto",
     "reports": "Report",
     "device": "Dispositivo",
-    "lock": "Blocca schermo"
+    "lock": "Blocca schermo",
+    "online": "Ordini online",
+    "bookings": "Prenotazioni"
   },
   "top": {
     "search": "Cerca nel menu",
@@ -54,7 +56,10 @@
     "modeAccount": "Il tuo account",
     "registered": "Chiave del dispositivo salvata",
     "yes": "Sì",
-    "no": "No"
+    "no": "No",
+    "branchPrinters": "Stampanti della filiale",
+    "branchPrintersHint": "Aggiungi una stampante per scontrini, cucina o etichette con gli stessi passaggi dell'amministrazione.",
+    "addPrinter": "Aggiungi stampante"
   },
   "lock": {
     "title": "Inserisci il tuo PIN",
@@ -438,7 +443,8 @@
     "thanks": "Grazie per la visita",
     "copy": "COPIA {{stamp}}",
     "taxNumber": "P. IVA",
-    "commercialRegister": "Reg. imprese"
+    "commercialRegister": "Reg. imprese",
+    "trackOrder": "Segui il tuo ordine 📱"
   },
   "refund": {
     "title": "Rimborso",
@@ -502,6 +508,7 @@
     "empty": "Nessun ordine qui",
     "filter": {
       "open": "Aperti",
+      "kiosk": "Chiosco · in attesa",
       "parked": "In sospeso",
       "paid": "Pagati",
       "all": "Tutti"
@@ -1152,5 +1159,93 @@
     "shortPlain": "Scorte insufficienti per uno degli articoli. Nulla è stato inviato in cucina.",
     "shortPay": "Scorte insufficienti per {{item}}. Gli articoli non inviati non sono stati inviati e nessun pagamento è stato registrato. L'ordine resta aperto.",
     "shortPayPlain": "Scorte insufficienti per uno degli articoli. Gli articoli non inviati non sono stati inviati e nessun pagamento è stato registrato. L'ordine resta aperto."
+  },
+  "kiosk": {
+    "badge": "Chiosco",
+    "payAtCounter": "Chiosco · paga alla cassa",
+    "collectHint": "Incassa e invia in cucina"
+  },
+  "online": {
+    "title": "Ordini online",
+    "hint": "Dal sito e dall'app del ristorante. Accetta un ordine perché diventi tuo e vada in cucina.",
+    "filter": {
+      "active": "Attivi",
+      "new": "Nuovi",
+      "kitchen": "In cucina",
+      "ready": "Pronti",
+      "done": "Conclusi",
+      "all": "Tutti"
+    },
+    "denied": "Non puoi vedere gli ordini online",
+    "deniedHint": "Chiedi a un responsabile il permesso «Visualizza ordini online».",
+    "emptyNew": "Nessun nuovo ordine online ora.",
+    "empty": "Nessun ordine qui.",
+    "status": {
+      "awaiting_payment": "In attesa di pagamento",
+      "received": "Nuovo — da accettare",
+      "accepted": "Accettato",
+      "preparing": "In preparazione",
+      "ready": "Pronto",
+      "completed": "Completato",
+      "cancelled": "Annullato",
+      "rejected": "Rifiutato",
+      "payment_failed": "Pagamento non riuscito"
+    },
+    "waited": "{{count}} min fa",
+    "type": {
+      "delivery": "Consegna",
+      "pickup": "Ritiro",
+      "dine_in": "Al tavolo"
+    },
+    "paid": "Pagato",
+    "cashDue": "Contanti alla consegna",
+    "scheduled": "Programmato: {{time}}",
+    "pickupHere": "Il cliente lo ritira in filiale.",
+    "deliveryFee": "Consegna {{fee}}",
+    "rejectReason": "Motivo (visibile al cliente, facoltativo)",
+    "keep": "Indietro",
+    "reject": "Rifiuta",
+    "accept": "Accetta e invia in cucina",
+    "openOnTill": "Apri in cassa",
+    "needShift": "Apri prima turno e cassa per accettare gli ordini.",
+    "sent": "Ordine {{no}} accettato e inviato in cucina.",
+    "rejected": "Ordine {{no}} rifiutato.",
+    "note": {
+      "web": "Online",
+      "delivery": "Consegna",
+      "pickup": "Ritiro in filiale"
+    },
+    "alarm": {
+      "title": "Nuovo ordine online {{no}}",
+      "more": "In attesa: {{count}}",
+      "open": "Vedi ordine",
+      "sound": "Attiva il suono"
+    }
+  },
+  "bookings": {
+    "title": "Prenotazioni tavoli",
+    "summary": "Prenotazioni: {{count}} · Coperti: {{people}}",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "denied": "Non puoi vedere le prenotazioni",
+    "deniedHint": "Chiedi a un responsabile il permesso «Gestisci prenotazioni tavoli».",
+    "empty": "Nessuna prenotazione per questo giorno.",
+    "inMinutes": "tra {{count}} min",
+    "dueNow": "Atteso ora",
+    "group": {
+      "soon": "Entro un'ora",
+      "now": "In sala",
+      "later": "Più tardi oggi",
+      "past": "Conclusa"
+    },
+    "status": {
+      "cancelled": "Annullata",
+      "completed": "Completata",
+      "no_show": "Non presentato",
+      "seated": "Accomodato"
+    },
+    "noName": "Senza nome",
+    "people": "Coperti: {{count}}",
+    "code": "Codice {{code}}"
   }
 }

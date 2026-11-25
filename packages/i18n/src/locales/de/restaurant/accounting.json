@@ -377,6 +377,14 @@
       "card_commission": {
         "title": "Kartenprovision",
         "description": "Was die Bank für Kartenzahlungen berechnet."
+      },
+      "income_tax_expense": {
+        "title": "Ertragsteueraufwand",
+        "description": "Die Ertragsteuer des Jahres, gebucht bei Freigabe der Ertragsteuererklärung."
+      },
+      "income_tax_payable": {
+        "title": "Ertragsteuerverbindlichkeit",
+        "description": "Ertragsteuer, die dem Finanzamt bis zur Zahlung geschuldet wird."
       }
     },
     "locked": "Diese Konten sind für dieses Buch festgelegt",
@@ -607,7 +615,11 @@
       "fromSourceTitle": "Automatische Buchung ({{module}})",
       "fromSourceDescription": "Sie wird im Quellbeleg korrigiert oder storniert, nicht hier.",
       "closingTitle": "Jahresabschlussbuchung",
-      "closingDescription": "Geschützt: Sie wird nur durch Wiedereröffnen des Jahres rückgängig gemacht."
+      "closingDescription": "Geschützt: Sie wird nur durch Wiedereröffnen des Jahres rückgängig gemacht.",
+      "cashVariance": {
+        "title": "Kassendifferenz",
+        "description": "Automatisch gebucht, als eine Kassenzählung mit Differenz bestätigt wurde: Ein Fehlbetrag geht auf das Konto Kassenfehlbetrag, ein Überschuss auf das Konto Kassenüberschuss."
+      }
     },
     "history": {
       "created": "Erfasst",
@@ -939,7 +951,10 @@
       "reference": "Referenz",
       "description": "Beschreibung",
       "status": "Status",
-      "entry": "Buchung"
+      "entry": "Buchung",
+      "refundOf": "Erstattung für",
+      "openReturn": "Lieferantenrücksendung öffnen",
+      "debitNoteRefund": "Erstattung zu einer Lieferanten-Lastschrift"
     },
     "partyTypes": {
       "supplier": "Lieferant",
@@ -982,6 +997,48 @@
       "tooLong": "Das ist zu lang.",
       "reasonShort": "Mindestens 3 Zeichen.",
       "amountTooBig": "Der Betrag darf höchstens 999.999.999.999,9999 sein."
+    },
+    "payFrom": {
+      "hint": {
+        "payment": {
+          "any": "Wählen Sie eine Zahlungsart, um nur die passenden Konten zu sehen.",
+          "cash": "Bargeld wird aus einer Kasse gezahlt (Kontonummer beginnt mit 1101).",
+          "bank": "Diese Zahlungsart wird von einem Bankkonto gezahlt (Kontonummer beginnt mit 1102).",
+          "bankOrCollection": "Gezahlt von einem Bankkonto (1102) oder einem Inkassokonto (1103)."
+        },
+        "receipt": {
+          "any": "Wählen Sie eine Zahlungsart, um nur die passenden Konten zu sehen.",
+          "cash": "Bargeld wird in einer Kasse vereinnahmt (Kontonummer beginnt mit 1101).",
+          "bank": "Vereinnahmt auf einem Bankkonto (Kontonummer beginnt mit 1102).",
+          "bankOrCollection": "Vereinnahmt auf einem Bankkonto (1102) oder einem Inkassokonto (1103)."
+        }
+      },
+      "noneForMethod": "Kein Konto im Buch dieser Filiale passt zu «{{method}}»",
+      "noneForMethodHint": {
+        "any": "Wählen Sie eine andere Zahlungsart.",
+        "cash": "Bargeld braucht ein Kassenkonto (Nummer beginnt mit 1101). Legen Sie eines im Kontenplan an oder wählen Sie eine andere Zahlungsart.",
+        "bank": "Diese Zahlungsart braucht ein Bankkonto (Nummer beginnt mit 1102). Legen Sie eines im Kontenplan an oder wählen Sie «Bar».",
+        "bankOrCollection": "Diese Zahlungsart braucht ein Bankkonto (1102) oder ein Inkassokonto (1103). Legen Sie eines im Kontenplan an oder wählen Sie «Bar»."
+      },
+      "problems": {
+        "noBook": {
+          "title": "Die Bücher dieser Filiale sind noch nicht eingerichtet",
+          "description": "Zahlungen brauchen das Buchhaltungsbuch der Filiale. Bitten Sie die Buchhaltung, es unter Buchhaltung › Bücher einzurichten; danach erscheinen hier Kassen und Banken."
+        },
+        "noAccess": {
+          "title": "Sie können die Konten dieser Filiale nicht sehen",
+          "description": "Für die Wahl des Zahlungskontos ist die Berechtigung zum Anzeigen des Kontenplans nötig. Fragen Sie Ihre Leitung oder die Buchhaltung."
+        },
+        "error": {
+          "title": "Die Konten konnten nicht geladen werden",
+          "description": "Prüfen Sie die Verbindung und versuchen Sie es erneut."
+        },
+        "noCash": {
+          "title": "Das Buch dieser Filiale hat kein Kassen- oder Bankkonto",
+          "description": "Legen Sie im Kontenplan eine Kasse unter 1101 oder ein Bankkonto unter 1102 an und kommen Sie dann zurück."
+        }
+      },
+      "retry": "Erneut versuchen"
     }
   },
   "parties": {
@@ -2440,6 +2497,244 @@
       "releaseTitle": "Diese Sperre aufheben?",
       "releaseDescription": "Die genehmigte Erklärung ändert sich nicht.",
       "released": "Sperre aufgehoben."
+    }
+  },
+  "integrity": {
+    "title": "Integritätsprüfung der Buchhaltung",
+    "description": "Prüft, ob die Bücher mit Bestand, Lieferanten und Saldenliste übereinstimmen. Nur Lesen: Es wird nichts geändert. Differenzen unter 0,01 werden ignoriert.",
+    "recheck": "Erneut prüfen",
+    "checking": "Wird geprüft…",
+    "checkedAt": "Zuletzt geprüft: {{time}}",
+    "empty": "Keine Prüfungen vorhanden",
+    "overall": {
+      "okTitle": "Alles stimmt überein",
+      "okDescription": "Alle Prüfungen bestanden.",
+      "problemTitle": "Einige Prüfungen erfordern Aufmerksamkeit",
+      "problemDescription": "Prüfungen mit Handlungsbedarf: {{count}}. Siehe die Karten unten."
+    },
+    "states": {
+      "ok": "OK",
+      "problem": "Problem",
+      "failed": "Prüfung fehlgeschlagen",
+      "disabled": "Nicht aktiviert"
+    },
+    "count": "Gefunden: {{count}}",
+    "firstOnly": "Nur die ersten {{shown}} von {{count}} werden angezeigt.",
+    "failed": "Diese Prüfung konnte nicht ausgeführt werden. Die anderen Prüfungen sind nicht betroffen.",
+    "note": "Hinweis:",
+    "openInvoice": "Rechnung öffnen",
+    "openMovements": "Bewegungen anzeigen",
+    "checks": {
+      "unbalanced_entries": {
+        "title": "Unausgeglichene Buchungssätze",
+        "hint": "Buchungen, bei denen Soll und Haben nicht gleich sind."
+      },
+      "unposted_values": {
+        "title": "Werte ohne Buchung",
+        "hint": "Lagerbewegungen oder Verkaufsrechnungen mit Wert, aber ohne Buchung. Bewegungen aus der Zeit vor der Aktivierung der Buchhaltung können hier erscheinen; bei Altdaten ist das zu erwarten."
+      },
+      "stock_value_vs_ledger": {
+        "title": "Bestandswert vs. Bestandskonto",
+        "hint": "Der Wert des Lagerbestands sollte dem Saldo des Bestandskontos im Hauptbuch entsprechen. Kreditverkaufsrechnungen, die vor der Bestandskorrektur gebucht wurden, können hier als Differenz erscheinen, bis über eine Korrektur entschieden ist."
+      },
+      "party_balances": {
+        "title": "Lieferantensalden",
+        "hint": "Der Saldo jedes Lieferanten laut Belegen sollte seinem Saldo im Hauptbuch entsprechen. Vorerst nur Lieferanten."
+      },
+      "grni": {
+        "title": "Erhalten, nicht fakturiert",
+        "hint": "Erhaltene, noch nicht fakturierte Ware. Diese Prüfung ist noch nicht aktiviert."
+      },
+      "goods_in_transit": {
+        "title": "Ware unterwegs",
+        "hint": "Das Konto Ware unterwegs sollte dem Wert der noch laufenden Umlagerungen entsprechen."
+      },
+      "trial_balance": {
+        "title": "Saldenliste",
+        "hint": "Die Summe Soll muss der Summe Haben entsprechen."
+      }
+    },
+    "columns": {
+      "entry": "Buchung",
+      "date": "Datum",
+      "totalDebit": "Summe Soll",
+      "totalCredit": "Summe Haben",
+      "linesDebit": "Soll der Zeilen",
+      "linesCredit": "Haben der Zeilen",
+      "kind": "Art",
+      "movementType": "Bewegungsart",
+      "value": "Wert",
+      "open": "Öffnen",
+      "supplier": "Lieferant",
+      "documentsBalance": "Saldo laut Belegen",
+      "ledgerBalance": "Saldo im Hauptbuch",
+      "difference": "Differenz",
+      "stockValue": "Bestandswert",
+      "transitValue": "Umlagerungen unterwegs",
+      "accounts": "Verglichene Konten"
+    },
+    "kinds": {
+      "stock_movement": "Lagerbewegung",
+      "sales_invoice": "Verkaufsrechnung",
+      "other": "Sonstiges"
+    },
+    "movementTypes": {
+      "receive": "Eingang",
+      "issue": "Ausgabe",
+      "waste": "Verlust",
+      "adjustment": "Korrektur",
+      "transfer": "Umlagerung",
+      "count": "Inventur",
+      "production": "Produktion",
+      "supplier_return": "Rücksendung an Lieferanten",
+      "other": "Sonstiges"
+    }
+  },
+  "incomeTax": {
+    "title": "Ertragsteuer",
+    "description": "Berechnen Sie die Ertragsteuer des Jahres aus den Büchern: Gewinn, Hinzurechnungen und Kürzungen sowie ein Verlustvortrag. Die Freigabe bucht den Steuerbuchungssatz.",
+    "internalTitle": "Interne Erklärung — wird nirgendwohin gesendet",
+    "internalDescription": "Dies ist nur eine interne Berechnung für die Bücher. Reichen Sie die offizielle Erklärung selbst im Steuerportal ein.",
+    "noBook": "Noch kein Buchhaltungsbuch geöffnet",
+    "noBookHint": "Richten Sie zuerst das Buch der Zentrale unter Buchhaltung › Bücher ein.",
+    "tabs": {
+      "period": "Erklärung",
+      "returns": "Gespeicherte Erklärungen",
+      "rates": "Sätze"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "approved": "Freigegeben",
+      "voided": "Storniert"
+    },
+    "periodLine": "{{from}} – {{to}}",
+    "entryLink": "Buchung {{number}}",
+    "voidedBecause": "Storniert: {{reason}}",
+    "newPeriod": "Neue Erklärung",
+    "rateMissing": "Der Ertragsteuersatz ist nicht festgelegt",
+    "rateMissingHint": "Legen Sie zuerst den Satz unter «Sätze» fest; das System hat keinen gesetzlichen Standardsatz.",
+    "setRates": "Sätze festlegen",
+    "form": {
+      "title": "Zeitraum und Anpassungen",
+      "from": "Von",
+      "to": "Bis",
+      "toHint": "Die Buchung erhält dieses Datum.",
+      "loss": "Verlustvortrag",
+      "lossHint": "Noch nicht genutzter Verlust früherer Jahre (manuell eingegeben). Genutzt bis zur Höhe des Jahresgewinns.",
+      "advance": "Vorauszahlungen",
+      "advanceHint": "Im Jahr bereits gezahlte Steuer; wird vom Fälligen abgezogen.",
+      "notes": "Notizen"
+    },
+    "adjustments": {
+      "title": "Steuerliche Anpassungen",
+      "hint": "Rechnen Sie steuerlich nicht abzugsfähige Aufwendungen hinzu und kürzen Sie steuerfreie Erträge.",
+      "add": "Anpassung hinzufügen",
+      "none": "Keine Anpassungen: Der steuerpflichtige Gewinn ist der Buchgewinn.",
+      "kind": "Art der Anpassung",
+      "kinds": {
+        "add_back": "Hinzurechnung (+)",
+        "deduction": "Kürzung (−)"
+      },
+      "remove": "Anpassung {{number}} entfernen",
+      "label": "Beschreibung",
+      "amount": "Betrag",
+      "examples": {
+        "add_back": "z. B. steuerlich nicht abzugsfähige Bußgelder",
+        "deduction": "z. B. steuerfreier Ertrag"
+      }
+    },
+    "fixToSee": "Vervollständigen Sie Zeitraum und Anpassungen, um die Zahlen zu sehen.",
+    "calculating": "Wird aktualisiert…",
+    "figures": {
+      "title": "So wird die Steuer berechnet",
+      "accountingProfit": "Buchgewinn (Gewinn- und Verlustrechnung)",
+      "addBacks": "Hinzurechnungen",
+      "deductions": "Kürzungen",
+      "profitBeforeLosses": "Gewinn vor Verlusten",
+      "lossUsed": "Genutzter Verlustvortrag",
+      "taxableProfit": "Steuerpflichtiger Gewinn",
+      "incomeTax": "Ertragsteuer",
+      "nationalContribution": "Nationaler Beitrag",
+      "advancePayments": "Vorauszahlungen",
+      "netDue": "Netto fällig",
+      "lossToCarry": "Verbleibender Verlustvortrag"
+    },
+    "ratePercent": "{{rate}} %",
+    "netKinds": {
+      "due": "An das Finanzamt zu zahlen.",
+      "credit": "Ein Guthaben: Die Vorauszahlungen übersteigen die Steuer.",
+      "nothing": "Nichts fällig."
+    },
+    "entry": {
+      "title": "Buchung bei Freigabe",
+      "postedTitle": "Gebuchter Buchungssatz",
+      "dated": "Datiert auf {{date}} (Ende des Zeitraums).",
+      "account": "Konto",
+      "debit": "Soll",
+      "credit": "Haben",
+      "noneZero": "Keine Buchung: Die Steuer ist null.",
+      "none": "Die Buchung erscheint hier, sobald die Zahlen berechnet sind."
+    },
+    "pay": {
+      "title": "Die Steuer zahlen",
+      "description": "Zahlen Sie mit einem Auszahlungsbeleg: Wählen Sie «Ein Konto» und dann das Konto Ertragsteuerverbindlichkeit (2102002).",
+      "action": "Zu den Belegen"
+    },
+    "unsaved": "Nicht gespeicherte Änderungen",
+    "void": "Stornieren",
+    "saveDraft": "Entwurf speichern",
+    "approve": "Freigeben und buchen",
+    "saveBeforeApprove": "Speichern Sie zuerst den Entwurf und geben Sie ihn dann frei.",
+    "previewHint": "Nichts wird gespeichert, bis Sie den Entwurf speichern.",
+    "saved": "Entwurf gespeichert.",
+    "confirm": {
+      "approve": {
+        "title": "Diese Erklärung freigeben?",
+        "description": "Die Zahlen werden neu berechnet und die Steuerbuchung wird mit Datum {{date}} gebucht. Bei null Steuer entsteht keine Buchung.",
+        "action": "Freigeben",
+        "done": "Erklärung freigegeben."
+      },
+      "void": {
+        "title": "Diese Erklärung stornieren?",
+        "descriptionApproved": "Ihre Buchung wird storniert und der Zeitraum kann neu erstellt werden.",
+        "descriptionDraft": "Der Entwurf zählt nicht mehr und der Zeitraum kann neu erstellt werden.",
+        "action": "Stornieren",
+        "done": "Erklärung storniert."
+      }
+    },
+    "voidReason": "Grund",
+    "voidReasonHint": "Mindestens 3 Zeichen.",
+    "mappingMissing": "Die Ertragsteuerkonten sind in diesem Buch nicht verknüpft",
+    "mappingMissingHint": "Verknüpfen Sie «Ertragsteueraufwand» und «Ertragsteuerverbindlichkeit» unter Kontenzuordnung und kommen Sie dann zurück.",
+    "returns": {
+      "empty": "Noch keine gespeicherten Erklärungen",
+      "emptyHint": "Erstellen Sie einen Zeitraum und speichern Sie ihn als Entwurf.",
+      "period": "Zeitraum",
+      "status": "Status",
+      "entry": "Buchung",
+      "openEntry": "Öffnen"
+    },
+    "rates": {
+      "title": "Sätze",
+      "description": "Die Sätze dieses Buchs in Prozent. Sie werden manuell festgelegt; prüfen Sie sie mit Ihrer Steuerberatung.",
+      "noDefault": "Es gibt keinen gesetzlichen Standardsatz: Geben Sie den Satz dieses Buchs ein.",
+      "incomeTax": "Ertragsteuersatz (%)",
+      "percentHint": "Zwischen 0 und 100, z. B. 20.",
+      "national": "Nationaler Beitrag (%)",
+      "nationalHint": "Optional. Leer lassen, wenn nicht zutreffend.",
+      "save": "Sätze speichern",
+      "saved": "Sätze gespeichert.",
+      "readOnly": "Nur wer Zeiträume vorbereiten darf, kann die Sätze ändern."
+    },
+    "errors": {
+      "date": "Geben Sie ein gültiges Datum ein.",
+      "period": "«Von» muss vor «Bis» liegen.",
+      "amount": "Geben Sie einen Betrag ab 0 mit höchstens 4 Nachkommastellen ein.",
+      "tooLong": "Der Text ist zu lang.",
+      "labelRequired": "Beschreiben Sie die Anpassung.",
+      "adjustmentAmount": "Geben Sie einen Betrag über 0 ein.",
+      "rateRequired": "Geben Sie den Satz ein.",
+      "rate": "Geben Sie einen Prozentsatz zwischen 0 und 100 ein."
     }
   }
 }

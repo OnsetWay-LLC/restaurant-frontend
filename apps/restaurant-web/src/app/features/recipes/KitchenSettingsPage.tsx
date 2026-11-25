@@ -50,6 +50,10 @@ import {
   type SettingsValues,
 } from "./recipes-logic";
 
+import {
+  roleLabel,
+} from "../security/roles/role-logic";
+
 function valuesOf(data: KitchenSettings): SettingsValues {
   return {
     approvers: [...data.approver_role_codes],
@@ -160,7 +164,7 @@ function SettingsForm({
                 disabled={!kitchen}
                 onCheckedChange={(checked) => set({ approvers: checked === true ? [...values.approvers, role.code] : values.approvers.filter((code) => code !== role.code) })}
               />
-              {role.name}
+              {roleLabel({ code: role.code, name: role.name })}
             </label>
           ))}
         </div>

@@ -186,6 +186,18 @@ export interface OrderDetail {
   allergy_warnings?: AllergyWarning[];
 
   /*
+   * Pager request: the guest's "track your
+   * order" token (printed as a QR on the
+   * receipt). Not sent by the server yet.
+   */
+  tracker_token?: string | null;
+
+  /*
+   * Q1 §4.6: "kiosk" for kiosk orders.
+   */
+  source_channel?: string | null;
+
+  /*
    * Front-only: made or changed while
    * offline, not synced yet. Totals are then
    * a local estimate (no tax engine).
@@ -210,6 +222,17 @@ export interface OrderRow {
   split_label: string | null;
   currency_code?: string;
   created_at: string;
+
+  /*
+   * Q1 §4.6: "kiosk" for kiosk orders, with the
+   * note «KIOSK <code> | name» (+ «PAY AT
+   * COUNTER»). Optional: the list may not send
+   * them yet (asked in
+   * docs/backend-requests/kiosk-tracking-2026-11-19.md).
+   */
+  source_channel?: string | null;
+  notes?: string | null;
+  paid_at?: string | null;
 }
 
 export type PaymentMethod = "cash" | "card" | "wallet" | "bank_transfer" | "cheque" | "on_account" | "credit";

@@ -304,6 +304,7 @@ function NewRecipeSheet({
         >
           <IngredientPicker
             id="recipe-output"
+            allowCreate
             value={output?.id ?? ""}
             selectedLabel={output?.name}
             onPick={(row) => {

@@ -44,6 +44,15 @@ export interface KdsItem {
   void_origin: string | null;
   void_reason: string | null;
   recallable_until: string | null;
+
+  /*
+   * Asked from the backend (2026-11-17): the
+   * menu item and its recipe, to open the
+   * recipe from the ticket. Missing = found
+   * by name.
+   */
+  menu_item_id?: string | null;
+  recipe_id?: string | null;
 }
 
 export interface KdsTicket {
@@ -136,6 +145,8 @@ export function normalizeItem(raw: Record<string, unknown>): KdsItem {
     void_origin: text(raw.void_origin),
     void_reason: text(raw.void_reason),
     recallable_until: text(raw.recallable_until),
+    menu_item_id: text(raw.menu_item_id),
+    recipe_id: text(raw.recipe_id),
   };
 }
 

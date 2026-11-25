@@ -663,3 +663,26 @@ export const pinFavorite = (branchId: string, itemId: string) => send<unknown>("
 export const unpinFavorite = (branchId: string, itemId: string) => send<unknown>("delete", `/pos/menu/favorites/${itemId}?branch_id=${encodeURIComponent(branchId)}`);
 
 export const lookupPlu = (branchId: string, channel: string, code: string) => get<{ code: string; item: { id: string; name?: string } }>(`/pos/menu/plu/${encodeURIComponent(code)}`, { branch_id: branchId, channel });
+
+/*
+ * ------------------------------------------
+ * Online orders (C1 DRC) at the POS
+ * ------------------------------------------
+ * GET /direct/orders (drc.order.view) and
+ * /reject; /accept is proposed (the dev gateway
+ * mocks it): the POS order this cashier made for
+ * it, so the server stops pushing it.
+ */
+export const listDirectOrders = (branchId: string) => get<unknown>("/direct/orders", { branch_id: branchId, page: 1, limit: 50 });
+
+export const getDirectOrder = (orderId: string) => get<unknown>(`/direct/orders/${orderId}`);
+
+export const linkDirectOrder = (orderId: string, body: { pos_order_id: string; terminal_id: string }) => send<unknown>("post", `/direct/orders/${orderId}/accept`, body, { idempotent: true });
+
+export const rejectDirectOrder = (orderId: string, reason: string) => send<unknown>("post", `/direct/orders/${orderId}/reject`, reason ? { reason } : {});
+
+/*
+ * C1 DRC §9: the day's table bookings for the
+ * host desk (drc.reservation.manage).
+ */
+export const listReservations = (branchId: string, date: string) => get<unknown>("/direct/reservations", { branch_id: branchId, date });

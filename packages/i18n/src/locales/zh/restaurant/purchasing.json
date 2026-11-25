@@ -4,7 +4,8 @@
     "cancel": "取消",
     "saving": "正在保存…",
     "actions": "操作",
-    "actionsFor": "{{name}} 的操作"
+    "actionsFor": "{{name}} 的操作",
+    "close": "关闭"
   },
   "suppliers": {
     "title": "供应商",
@@ -200,13 +201,18 @@
       "allow_future_receipt_date": {
         "title": "允许收货日期晚于今天",
         "hint": "关闭时：日期在未来的收货单无法保存或过账。"
+      },
+      "default_tax_group_code": {
+        "title": "报价的默认税组",
+        "hint": "当报价和供应商协议都未指定税组时，用于报价商品（不要求供应商填写）。不确定时请选“免税”。"
       }
     },
     "errors": {
       "percent": "请输入 0 到 100 的百分比（最多 2 位小数）。",
       "amount": "请输入不小于 0 的金额（最多 4 位小数）。",
       "days": "请在允许范围内输入整数天数。"
-    }
+    },
+    "noDefaultTax": "未设置"
   },
   "contacts": {
     "hint": "您往来的联系人。报价请求先发送到供应商邮箱，再发送给主要联系人。",
@@ -284,13 +290,14 @@
       "unit": "单位",
       "price": "约定价格",
       "taxGroup": "税组",
-      "code": "供应商商品编码",
+      "code": "供应商发票上的商品编码（可选）",
       "minQty": "最小订购数量",
       "lead": "交货时间（天）",
       "validFrom": "价格生效日期",
       "validTo": "价格截止日期",
       "preferred": "该商品的首选供应商",
-      "notes": "备注"
+      "notes": "备注",
+      "codeHint": "例如 OIL-1L-ZT，按供应商的写法填写。不知道可留空。"
     },
     "errors": {
       "item": "请选择商品。",
@@ -375,7 +382,9 @@
       "payment_allocated": "已分配付款",
       "payment_voided": "付款已作废",
       "created_from_return": "由退货创建",
-      "other": "更新"
+      "other": "更新",
+      "supplier_replied": "供应商已回复",
+      "supplier_file_uploaded": "供应商已附上文件"
     },
     "statusFilter": "状态",
     "allStatuses": "全部状态",
@@ -445,7 +454,8 @@
       "duplicateLine": "同一物品和单位出现了两次，请合并。",
       "tooLong": "内容过长。"
     },
-    "reasonHintLong": "5 到 500 个字符。"
+    "reasonHintLong": "5 到 500 个字符。",
+    "entries": "会计分录"
   },
   "requests": {
     "title": "采购申请",
@@ -523,7 +533,24 @@
     "validUntil": "有效期至",
     "leadTime": "交货天数",
     "cancelTitle": "取消 {{number}}？",
-    "cancelDescription": "供应商的链接将不再接受回复。"
+    "cancelDescription": "供应商的链接将不再接受回复。",
+    "emailError": {
+      "SUPPLIER_EMAIL_MISSING": "该供应商没有电子邮件。请在供应商资料中添加后重新发送。",
+      "RFQ_BASE_URL_NOT_CONFIGURED": "服务器未配置供应商链接。请联系支持。",
+      "EMAIL_DELIVERY_FAILED": "无法发送邮件。请检查地址后重试。",
+      "other": "发送失败（{{code}}）。"
+    },
+    "taxNotSet": "此商品没有税组：请在行上、供应商协议中或在采购设置中设为默认。",
+    "quoteMode": {
+      "lines": "价格",
+      "file": "文件",
+      "both": "价格 + 文件"
+    },
+    "supplierTotal": "总额：",
+    "pricesFromFile": "等待根据文件录入价格",
+    "downloadFile": "下载 {{name}}",
+    "repliedAt": "回复日期",
+    "supplierNotes": "供应商备注"
   },
   "orders": {
     "title": "采购订单",
@@ -575,7 +602,23 @@
     "expired": "此链接已过期",
     "invalid": "此链接无效",
     "failed": "此页面暂时无法打开",
-    "askRestaurant": "请向餐厅索取新链接。"
+    "askRestaurant": "请向餐厅索取新链接。",
+    "taxNotSet": "由于餐厅端的设置，您的报价无法保存。请联系餐厅。",
+    "files": {
+      "title": "附上您的报价单（可选）",
+      "hint": "您可以不填写价格，或在填写之外，附上您自己的报价文件。",
+      "choose": "将文件拖到此处或选择文件",
+      "uploading": "正在上传…",
+      "limits": "PDF、图片、Excel、CSV 或 Word · 最大 10 MB · 最多 {{count}} 个文件",
+      "badType": "不接受此文件类型。请使用 PDF、JPG、PNG、Excel、CSV 或 Word。",
+      "tooLarge": "文件超过 10 MB。",
+      "tooMany": "最多可附上 {{count}} 个文件。",
+      "remove": "删除 {{name}}",
+      "removeShort": "删除文件"
+    },
+    "total": "报价总额（可选）",
+    "totalHint": "如已附文件，填写文件中的总额。",
+    "needPriceOrFile": "请至少填写一个价格或附上文件。"
   },
   "receipts": {
     "title": "收货单",
@@ -725,10 +768,26 @@
       "amount": "请输入不小于 0 的金额（最多 4 位小数）。",
       "account": "请为该服务选择费用科目。",
       "description": "请填写服务说明。",
-      "tooMuch": "数量超过了尚未开票的数量。"
+      "tooMuch": "数量超过了尚未开票的数量。",
+      "freeQty": "请输入 0 或以上的赠送数量（最多 4 位小数）。",
+      "freeNeedsReceipt": "赠送数量仅适用于来自收货单的行。"
     },
     "priceVariance": "收货成本 {{cost}} · 差额 {{diff}}（{{pct}}%）。保存时按价格容差检查。",
-    "priceVarianceNoPct": "收货成本 {{cost}} · 差额 {{diff}}。保存时按价格容差检查。"
+    "priceVarianceNoPct": "收货成本 {{cost}} · 差额 {{diff}}。保存时按价格容差检查。",
+    "paidQty": "付费数量",
+    "freeQty": "赠送数量",
+    "freeQtyHint": "可选。在付费数量之外，不计税。",
+    "totalQty": "合计 {{total}} = 付费 {{paid}} + 赠送 {{free}}",
+    "freeCostAdjustment": "成本降低",
+    "receiptLines": {
+      "title": "收货单 {{number}} 的明细",
+      "qtys": "已收 {{received}} · 已开票 {{invoiced}} · 未开票 {{open}}",
+      "fullyInvoiced": "已全部开票",
+      "onInvoice": "已在此发票中",
+      "nothingOpen": "此收货单的所有明细均已开票。请选择其他收货单。",
+      "close": "关闭",
+      "add_other": "添加 {{count}} 行"
+    }
   },
   "payments": {
     "title": "付款",
@@ -771,8 +830,17 @@
       "card": "银行卡",
       "wallet": "电子钱包"
     },
-    "noCash": "没有现金或银行账户",
-    "noCashHint": "请先在 会计 › 账簿 中设置此分店的账簿。"
+    "payInvoice": "支付发票 {{number}}",
+    "invoice": "发票",
+    "referenceHint": "转账或支票号码，或银行卡授权码。",
+    "details": {
+      "title": "付款 {{number}}",
+      "description": "付款来源及其支付的内容。",
+      "open": "打开付款 {{number}}",
+      "entry": "日记账分录",
+      "accountUnknown": "此付款的账户信息不可用。",
+      "accountHidden": "查看账户需要查看凭证的权限。"
+    }
   },
   "returns": {
     "title": "采购退货",
@@ -805,7 +873,46 @@
     "cancelDescription": "该退货单将不再使用。库存未变动。",
     "reverseTitle": "冲销 {{number}}？",
     "reverseDescription": "库存将退回，进项税和借项通知单将被撤销，已抵扣到发票的贷项将被释放。请填写原因。",
-    "reversed": "退货 {{number}} 已冲销。"
+    "reversed": "退货 {{number}} 已冲销。",
+    "reverse": "冲销退货",
+    "value": {
+      "cost": "退货成本",
+      "tax": "冲回的进项税",
+      "total": "退货金额",
+      "legacyHint": "在按成本计价之前过账：显示单据总额。",
+      "refunded": "已现金退款",
+      "refundable": "可退款余额"
+    },
+    "links": {
+      "stock": "出库",
+      "stockOpen": "打开出库单",
+      "debitNote": "借项通知单",
+      "debitNoteOpen": "打开借项通知单"
+    },
+    "refund": {
+      "button": "现金退款",
+      "title": "{{number}} 的现金退款",
+      "description": "供应商以现金或银行退款。将生成收款凭证及其会计分录。",
+      "submit": "登记退款",
+      "done": "退款已登记为收款凭证 {{number}}。",
+      "book": "分店账簿",
+      "bookHint": "该仓库未关联分店：请选择由哪个分店的现金或银行收款。",
+      "pickBook": "选择分店",
+      "left": "可退款：{{amount}}",
+      "tooMuch": "不得超过 {{amount}}。",
+      "cashAccount": "收款账户",
+      "cashHint": "分店的现金或银行账户。",
+      "date": "退款日期"
+    },
+    "errors": {
+      "hasRefund": "此退货已有现金退款。请先作废收款凭证，再冲销退货。",
+      "notPosted": "退货尚未过账。",
+      "exceedsCredit": "超过可退款余额（{{amount}}）。",
+      "exceedsCreditNoAmount": "超过可退款余额。",
+      "supplierMismatch": "退款必须来自该退货的供应商。",
+      "linkInvalid": "无法将此退款关联到该退货。请刷新页面后重试。"
+    },
+    "reverseAfterRefund": "此退货已有现金退款。要冲销它，请先作废收款凭证。"
   },
   "debitNotes": {
     "title": "借项通知单",
@@ -1209,6 +1316,9 @@
     "openOrders": "仍在未结订单中",
     "openRemaining": "剩余 {{qty}}",
     "ofItem": "{{name}} 的条码",
-    "supplierHint": "此供应商物品的条码，单位为 {{unit}}。"
+    "supplierHint": "此供应商物品的条码，单位为 {{unit}}。",
+    "pickSupplierFirst": "此商品没有首选供应商。请先选择供应商，然后再扫描一次。",
+    "findByScan": "查找",
+    "scannedItem": "已通过条码 {{code}} 找到商品。"
   }
 }

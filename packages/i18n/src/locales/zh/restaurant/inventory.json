@@ -38,6 +38,11 @@
         "label": "门店仓库",
         "short": "门店",
         "description": "属于某个门店——其厨房、吧台或后仓。"
+      },
+      "store": {
+        "label": "分店储物间",
+        "short": "储物间",
+        "description": "分店在餐厅内的货架。随分店创建，不能手动添加。"
       }
     },
     "columns": {
@@ -184,7 +189,8 @@
       "success": "「{{name}}」已恢复。",
       "bannerTitle": "此仓库已归档",
       "bannerHint": "它在列表中隐藏，恢复前无法使用。"
-    }
+    },
+    "storeOf": "储物间 — {{branch}}"
   },
   "detail": {
     "back": "仓库",
@@ -297,7 +303,7 @@
     "types": {
       "receive": {
         "label": "入库",
-        "description": "库存增加（一次到货）。"
+        "description": "已有库存的期初数量。"
       },
       "issue": {
         "label": "出库",
@@ -322,6 +328,10 @@
       "production": {
         "label": "生产",
         "description": "用预制配方做出的一批，或这一批的取消。"
+      },
+      "supplier_return": {
+        "label": "退回供应商",
+        "description": "来自已过账采购退货的出库（由系统生成）。"
       }
     },
     "columns": {
@@ -444,7 +454,13 @@
         "explainer": "收货是指来自餐厅外部的新库存。要在你的仓库之间移动库存，请使用调拨申请。",
         "noSupplierLinks": "「{{name}}」不从供应商收货——其库存通过调拨申请送达。",
         "requestTransfer": "申请调拨到此仓库",
-        "allowedSuppliers": "可向此处供货的供应商：{{names}}。"
+        "allowedSuppliers": "可向此处供货的供应商：{{names}}。",
+        "useGoodsReceipt": "从供应商收货请在 采购 → 收货单 中办理",
+        "openGoodsReceipts": "打开收货单"
+      },
+      "store": {
+        "title": "存放到：{{name}} — {{branch}}",
+        "hint": "此分店没有仓库，货物放到餐厅货架上。请在下方选择货架。"
       }
     },
     "reasonLine": "备注：{{reason}}",
@@ -515,7 +531,12 @@
       "another": "再记一笔",
       "done": "完成",
       "shelf": "货架 {{shelf}}",
-      "entry": "会计分录"
+      "entry": "会计分录",
+      "voucher": "自动单据"
+    },
+    "docs": {
+      "voucher": "单据",
+      "entry": "分录"
     }
   },
   "items": {
@@ -571,7 +592,8 @@
       "batches": "批次与保质期",
       "createdAt": "创建时间",
       "updatedAt": "最近更新",
-      "allowNegative": "允许负库存"
+      "allowNegative": "允许负库存",
+      "barcode": "条码（可选）"
     },
     "scope": {
       "restaurant": {
@@ -615,7 +637,17 @@
         "baseUnitRequired": "请选择基本单位。"
       },
       "negativeOn": "此物品可以低于零——前提是库存设置也允许。",
-      "negativeOff": "出库不能超过现有数量。"
+      "negativeOff": "出库不能超过现有数量。",
+      "barcodeHint": "扫描或输入基本单位的条码。其他单位的条码在商品的“采购条码”标签中添加。",
+      "barcodeDetected": "识别类型：{{type}}。保存在基本单位上。",
+      "barcodeShape": "请使用 3–60 个字母、数字、“-”或“.”。",
+      "barcodeFailed": "商品已保存，但条码未添加。请在商品的“采购条码”标签中添加。",
+      "barcodeTypes": {
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upc": "UPC",
+        "code128": "Code 128"
+      }
     },
     "archive": {
       "title": "归档 {{name}}？",
@@ -821,6 +853,13 @@
       "near_other": "{{days}} 天内到期 {{count}} 个批次",
       "expired_other": "已过期 {{count}} 个",
       "seeAll": "查看全部"
+    },
+    "receiveKinds": {
+      "opening": "期初库存",
+      "supplier": "来自供应商",
+      "supplierNamed": "来自供应商：{{name}}",
+      "transfer": "调入",
+      "adjustment": "盘盈调整"
     }
   },
   "settings": {
@@ -847,6 +886,11 @@
     "errors": {
       "daysWhole": "请输入整数天数。",
       "daysMax": "最多 3650 天。"
+    },
+    "autoVoucher": {
+      "title": "为直接变动自动创建单据",
+      "on": "出库、损耗、调整或期初库存会自动生成一张已过账的单据。",
+      "off": "直接变动不会生成单据。"
     }
   },
   "locations": {
@@ -1200,7 +1244,13 @@
       "pendingTitle": "待审批",
       "pendingStep": "第 {{n}} 级，共 {{total}} 级 — {{name}}。等待期间不可编辑。"
     },
-    "reservedShortfall": "只能出库 {{available}}：现有 {{onHand}} 中有 {{reserved}} 已被预留（申请 {{requested}}）。"
+    "reservedShortfall": "只能出库 {{available}}：现有 {{onHand}} 中有 {{reserved}} 已被预留（申请 {{requested}}）。",
+    "automatic": {
+      "badge": "自动",
+      "noReference": "自动 — 无参考号",
+      "noticeTitle": "自动单据",
+      "noticeDescription": "此单据由系统根据直接库存变动（出库、损耗、调整或期初库存）自动创建并过账，因此没有参考号。"
+    }
   },
   "voucherTypes": {
     "title": "单据类型",
@@ -1265,7 +1315,8 @@
       "open": "盘点中",
       "posted": "已审批",
       "cancelled": "已取消",
-      "pending_approval": "待审批"
+      "pending_approval": "待审批",
+      "reversed": "已冲销"
     },
     "type": {
       "full": {
@@ -1360,7 +1411,9 @@
       "rejectedTitle": "已驳回，重新盘点",
       "rejectedDescription": "原因：{{reason}}。修正数量后重新提交。",
       "pendingTitle": "待审批",
-      "pendingStep": "第 {{n}} 级，共 {{total}} 级 — {{name}}。等待期间不能修改数量。"
+      "pendingStep": "第 {{n}} 级，共 {{total}} 级 — {{name}}。等待期间不能修改数量。",
+      "reversedTitle": "已冲销 {{date}}",
+      "reversedReason": "原因：{{reason}}"
     },
     "stats": {
       "counted": "已盘",
@@ -1403,6 +1456,14 @@
         "description": "所有行都必须已计数。在最后一个签字过账盘点或盘点被取消之前，仓库保持冻结。",
         "confirm": "提交",
         "success": "盘点 {{number}} 已提交审批。"
+      },
+      "reverse": {
+        "button": "冲销盘点",
+        "title": "冲销盘点 {{number}}？",
+        "description": "将冲销此次盘点的所有调整及其会计分录，余额恢复到盘点前。若此后库存已被使用则无法冲销。",
+        "confirm": "冲销盘点",
+        "success": "盘点 {{number}} 已冲销。",
+        "insufficient": "无法冲销：部分盘点库存在盘点后已被使用。"
       }
     },
     "add": {

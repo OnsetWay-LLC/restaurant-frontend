@@ -191,6 +191,8 @@ export interface DocLine {
   // X5 §2: the line's special tax (already inside tax_amount).
   line_special_tax_amount?: string | null;
   special_tax_group_code?: string | null;
+  // Free qty on top of qty (invoices, Nov 2026).
+  free_qty?: string | null;
 }
 
 /*
@@ -333,6 +335,9 @@ export interface CreditNote {
   seller?: Seller | null;
   // X5 §2
   special_tax_amount?: string | null;
+  // Sales return (Nov 2026)
+  goods_returned?: boolean | null;
+  goods_condition?: "good" | "damaged" | null;
   [key: string]: unknown;
 }
 
@@ -452,6 +457,7 @@ export interface SalSettings {
   tax_channel: string | null;
   price_discount_approval_pct: number;
   override_valid_hours: number;
+  free_goods_cost_account?: "cogs" | "promotion_expense" | null;
   max_active_customers?: number | null;
   max_monthly_invoices?: number | null;
   updated_at?: string | null;

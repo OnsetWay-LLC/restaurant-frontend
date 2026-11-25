@@ -4,7 +4,8 @@
     "cancel": "Cancelar",
     "saving": "Guardando…",
     "actions": "Acciones",
-    "actionsFor": "Acciones de {{name}}"
+    "actionsFor": "Acciones de {{name}}",
+    "close": "Cerrar"
   },
   "suppliers": {
     "title": "Proveedores",
@@ -201,13 +202,18 @@
       "allow_future_receipt_date": {
         "title": "Permitir fechas de recepción posteriores a hoy",
         "hint": "Desactivado: una recepción con fecha futura no se puede guardar ni contabilizar."
+      },
+      "default_tax_group_code": {
+        "title": "Grupo de impuestos por defecto para ofertas",
+        "hint": "Se usa para un artículo ofertado si ni la oferta ni el acuerdo con el proveedor indican uno (no se pide al proveedor). Elige «Exento» si dudas."
       }
     },
     "errors": {
       "percent": "Introduce un porcentaje de 0 a 100 (hasta 2 decimales).",
       "amount": "Introduzca un importe de 0 o más (hasta 4 decimales).",
       "days": "Introduzca días enteros dentro del rango permitido."
-    }
+    },
+    "noDefaultTax": "Sin definir"
   },
   "contacts": {
     "hint": "Las personas con las que trata. Las solicitudes de cotización van al correo del proveedor y luego al contacto principal.",
@@ -286,13 +292,14 @@
       "unit": "Unidad",
       "price": "Precio acordado",
       "taxGroup": "Grupo de impuestos",
-      "code": "Código del artículo del proveedor",
+      "code": "Código del artículo en las facturas del proveedor (opcional)",
       "minQty": "Cantidad mínima de pedido",
       "lead": "Plazo de entrega (días)",
       "validFrom": "Precio válido desde",
       "validTo": "Precio válido hasta",
       "preferred": "Proveedor preferido para este artículo",
-      "notes": "Notas"
+      "notes": "Notas",
+      "codeHint": "Como OIL-1L-ZT, tal como lo escribe el proveedor. Déjalo vacío si no lo sabes."
     },
     "errors": {
       "item": "Elija un artículo.",
@@ -377,7 +384,9 @@
       "payment_allocated": "Pago asignado",
       "payment_voided": "Pago anulado",
       "created_from_return": "Creado a partir de una devolución",
-      "other": "Actualización"
+      "other": "Actualización",
+      "supplier_replied": "El proveedor respondió",
+      "supplier_file_uploaded": "El proveedor adjuntó un archivo"
     },
     "statusFilter": "Estado",
     "allStatuses": "Todos los estados",
@@ -447,7 +456,8 @@
       "duplicateLine": "El mismo artículo y unidad aparecen dos veces. Únelos.",
       "tooLong": "Demasiado largo."
     },
-    "reasonHintLong": "De 5 a 500 caracteres."
+    "reasonHintLong": "De 5 a 500 caracteres.",
+    "entries": "Asientos contables"
   },
   "requests": {
     "title": "Solicitudes de compra",
@@ -526,7 +536,24 @@
     "validUntil": "Válida hasta",
     "leadTime": "Días de entrega",
     "cancelTitle": "¿Cancelar {{number}}?",
-    "cancelDescription": "Los enlaces de los proveedores dejarán de aceptar respuestas."
+    "cancelDescription": "Los enlaces de los proveedores dejarán de aceptar respuestas.",
+    "emailError": {
+      "SUPPLIER_EMAIL_MISSING": "Este proveedor no tiene correo. Añádelo en su ficha y vuelve a enviar.",
+      "RFQ_BASE_URL_NOT_CONFIGURED": "El enlace del proveedor no está configurado en el servidor. Contacta con soporte.",
+      "EMAIL_DELIVERY_FAILED": "No se pudo enviar el correo. Revisa la dirección e inténtalo de nuevo.",
+      "other": "Error al enviar ({{code}})."
+    },
+    "taxNotSet": "Este artículo no tiene grupo de impuestos: defínelo en la línea, en el acuerdo con el proveedor o como predeterminado en los ajustes de compras.",
+    "quoteMode": {
+      "lines": "Precios",
+      "file": "Archivo",
+      "both": "Precios + archivo"
+    },
+    "supplierTotal": "Total:",
+    "pricesFromFile": "Pendiente de introducir los precios del archivo",
+    "downloadFile": "Descargar {{name}}",
+    "repliedAt": "Respondió",
+    "supplierNotes": "Notas del proveedor"
   },
   "orders": {
     "title": "Pedidos de compra",
@@ -578,7 +605,23 @@
     "expired": "Este enlace ha caducado",
     "invalid": "Este enlace no es válido",
     "failed": "Esta página no se puede abrir ahora",
-    "askRestaurant": "Pide un enlace nuevo al restaurante."
+    "askRestaurant": "Pide un enlace nuevo al restaurante.",
+    "taxNotSet": "No se pudo guardar tu oferta por un ajuste del restaurante. Contacta con el restaurante.",
+    "files": {
+      "title": "Adjunta tu oferta (opcional)",
+      "hint": "En lugar de escribir precios, o además, puedes adjuntar tu propio archivo de oferta.",
+      "choose": "Suelta un archivo aquí o elige uno",
+      "uploading": "Subiendo…",
+      "limits": "PDF, imagen, Excel, CSV o Word · hasta 10 MB · hasta {{count}} archivos",
+      "badType": "Este tipo de archivo no se acepta. Usa PDF, JPG, PNG, Excel, CSV o Word.",
+      "tooLarge": "El archivo supera los 10 MB.",
+      "tooMany": "Puedes adjuntar hasta {{count}} archivos.",
+      "remove": "Quitar {{name}}",
+      "removeShort": "Quitar archivo"
+    },
+    "total": "Total de la oferta (opcional)",
+    "totalHint": "El total de tu archivo, si adjuntaste uno.",
+    "needPriceOrFile": "Introduce al menos un precio o adjunta un archivo."
   },
   "receipts": {
     "title": "Recepciones de mercancía",
@@ -728,10 +771,28 @@
       "amount": "Introduzca un importe de 0 o más (hasta 4 decimales).",
       "account": "Elija una cuenta de gasto para el servicio.",
       "description": "Describa el servicio.",
-      "tooMuch": "La cantidad supera lo que aún no está facturado."
+      "tooMuch": "La cantidad supera lo que aún no está facturado.",
+      "freeQty": "Introduzca una cantidad gratuita de 0 o más (hasta 4 decimales).",
+      "freeNeedsReceipt": "La cantidad gratuita solo aplica a líneas de una recepción."
     },
     "priceVariance": "Coste de recepción {{cost}} · diferencia {{diff}} ({{pct}} %). Se compara con la tolerancia de precio al guardar.",
-    "priceVarianceNoPct": "Coste de recepción {{cost}} · diferencia {{diff}}. Se compara con la tolerancia de precio al guardar."
+    "priceVarianceNoPct": "Coste de recepción {{cost}} · diferencia {{diff}}. Se compara con la tolerancia de precio al guardar.",
+    "paidQty": "Cantidad pagada",
+    "freeQty": "Cantidad gratuita",
+    "freeQtyHint": "Opcional. Además de la cantidad pagada; sin impuesto.",
+    "totalQty": "Total {{total}} = pagado {{paid}} + gratis {{free}}",
+    "freeCostAdjustment": "Costo reducido en",
+    "receiptLines": {
+      "title": "Líneas de la recepción {{number}}",
+      "qtys": "Recibido {{received}} · facturado {{invoiced}} · pendiente {{open}}",
+      "fullyInvoiced": "Facturado por completo",
+      "onInvoice": "Ya está en esta factura",
+      "nothingOpen": "Todas las líneas de esta recepción ya están facturadas. Elige otra recepción.",
+      "close": "Cerrar",
+      "add_one": "Añadir {{count}} línea",
+      "add_many": "Añadir {{count}} líneas",
+      "add_other": "Añadir {{count}} líneas"
+    }
   },
   "payments": {
     "title": "Pagos",
@@ -774,8 +835,17 @@
       "card": "Tarjeta",
       "wallet": "Monedero"
     },
-    "noCash": "No hay cuentas de caja o banco",
-    "noCashHint": "Configure primero el libro de esta sucursal en Contabilidad › Libros."
+    "payInvoice": "Pagar la factura {{number}}",
+    "invoice": "Factura",
+    "referenceHint": "Número de transferencia o de cheque, o código de autorización de la tarjeta.",
+    "details": {
+      "title": "Pago {{number}}",
+      "description": "De dónde salió el pago y qué pagó.",
+      "open": "Abrir el pago {{number}}",
+      "entry": "Asiento contable",
+      "accountUnknown": "La cuenta no está disponible para este pago.",
+      "accountHidden": "Ver la cuenta requiere permiso para ver comprobantes."
+    }
   },
   "returns": {
     "title": "Devoluciones de compra",
@@ -808,7 +878,46 @@
     "cancelDescription": "La devolución no se usará. No se movió stock.",
     "reverseTitle": "¿Revertir {{number}}?",
     "reverseDescription": "El stock vuelve, se anulan el impuesto soportado y la nota de débito, y se liberan los créditos aplicados a facturas. Indique el motivo.",
-    "reversed": "Devolución {{number}} revertida."
+    "reversed": "Devolución {{number}} revertida.",
+    "reverse": "Revertir devolución",
+    "value": {
+      "cost": "Costo devuelto",
+      "tax": "IVA soportado revertido",
+      "total": "Valor de la devolución",
+      "legacyHint": "Contabilizada antes de valorar las devoluciones al costo: total del documento.",
+      "refunded": "Reembolsado en efectivo",
+      "refundable": "Pendiente de reembolso"
+    },
+    "links": {
+      "stock": "Salida de stock",
+      "stockOpen": "Abrir el vale de salida",
+      "debitNote": "Nota de débito",
+      "debitNoteOpen": "Abrir la nota de débito"
+    },
+    "refund": {
+      "button": "Reembolso en efectivo",
+      "title": "Reembolso en efectivo de {{number}}",
+      "description": "El proveedor devuelve el dinero en efectivo o al banco. Se crea un recibo de cobro y su asiento.",
+      "submit": "Registrar reembolso",
+      "done": "Reembolso registrado con el recibo {{number}}.",
+      "book": "Libro de la sucursal",
+      "bookHint": "Este almacén no tiene sucursal: elija qué caja o banco recibe el dinero.",
+      "pickBook": "Elija una sucursal",
+      "left": "Reembolsable: {{amount}}",
+      "tooMuch": "No más de {{amount}}.",
+      "cashAccount": "Recibido en",
+      "cashHint": "Una cuenta de caja o banco de la sucursal.",
+      "date": "Fecha del reembolso"
+    },
+    "errors": {
+      "hasRefund": "Esta devolución tiene un reembolso en efectivo. Anule primero el recibo de cobro y luego revierta la devolución.",
+      "notPosted": "La devolución no está contabilizada.",
+      "exceedsCredit": "Supera lo pendiente de reembolso ({{amount}}).",
+      "exceedsCreditNoAmount": "Supera lo pendiente de reembolso.",
+      "supplierMismatch": "El reembolso debe venir del proveedor de la devolución.",
+      "linkInvalid": "No se puede vincular este reembolso a la devolución. Actualice la página e inténtelo de nuevo."
+    },
+    "reverseAfterRefund": "Esta devolución tiene un reembolso en efectivo. Para revertirla, anula primero el recibo de cobro."
   },
   "debitNotes": {
     "title": "Notas de débito",
@@ -1216,6 +1325,9 @@
     "openOrders": "Aún en pedidos abiertos",
     "openRemaining": "Quedan {{qty}}",
     "ofItem": "Códigos de {{name}}",
-    "supplierHint": "Códigos del artículo de este proveedor, en {{unit}}."
+    "supplierHint": "Códigos del artículo de este proveedor, en {{unit}}.",
+    "pickSupplierFirst": "Este artículo no tiene proveedor preferido. Elige primero el proveedor y vuelve a escanear.",
+    "findByScan": "Buscar",
+    "scannedItem": "Artículo encontrado con el código {{code}}."
   }
 }

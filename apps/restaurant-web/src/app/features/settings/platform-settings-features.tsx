@@ -23,6 +23,11 @@ import {
 } from "./numbering/DocumentNumberingPage";
 
 import {
+  PrinterEditPage,
+  PrinterSetupPage,
+} from "./printers/PrinterSetupPage";
+
+import {
   PrintersPage,
 } from "./printers/PrintersPage";
 
@@ -76,6 +81,28 @@ export const PLATFORM_SETTINGS_FEATURES: FeatureDefinition[] = [
     icon: Printer,
     permission: PRINTERS.view,
     element: <PrintersPage />,
+  },
+  {
+    key: "printer-setup",
+    section: "settings",
+    path: "settings/printers/new",
+    labelKey: "navigation.printerSetup",
+    icon: Printer,
+    permission: PRINTERS.manage,
+    hidden: true,
+    parentKey: "printers",
+    element: <PrinterSetupPage />,
+  },
+  {
+    key: "printer-edit",
+    section: "settings",
+    path: "settings/printers/:id",
+    labelKey: "navigation.printerEdit",
+    icon: Printer,
+    permission: PRINTERS.view,
+    hidden: true,
+    parentKey: "printers",
+    element: <PrinterEditPage />,
   },
   {
     key: "receipt-settings",

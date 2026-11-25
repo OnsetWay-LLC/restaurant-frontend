@@ -11,6 +11,12 @@ import {
   floorOf,
   guestUrl,
   kioskProblems,
+  publicOrigin,
+  qrKioskBody,
+  qrTableBody,
+  saveDroppingUnknown,
+  TABLE_QR_FIELDS,
+  KIOSK_TEXT_FIELDS,
   kioskTexts,
   publicMenuSourceUrl,
   rejectsUnknownFields,
@@ -50,19 +56,22 @@ describe("tables (POS §3)", () => {
 describe("guest links (QR v1.0 §0, Q1 §3–§4, C1 §9)", () => {
   it("guests land in the customer app", () => {
     expect(guestUrl("/qr/t/abc", "https://shop.test")).toBe("https://shop.test/apps/customer/qr/t/abc");
-    expect(publicMenuUrl("AB01")).toBe(`/apps/customer/m/AB01`);
-    expect(publicMenuSourceUrl("AB01", "door")).toBe(`/apps/customer/m/AB01?src=door`);
-    expect(bookingUrl("AB 01")).toBe(`/apps/customer/r/AB%2001`);
-    expect(onlineOrderUrl("AB 01")).toBe(`/apps/customer/order/AB%2001`);
-    expect(publicQrUrl("order", "AB01", "flyer")).toBe(`/apps/customer/order/AB01?src=flyer`);
-    expect(publicQrUrl("menu", "AB01", "door")).toBe(`/apps/customer/m/AB01?src=door`);
+    // phones can't open "localhost": the configured LAN address wins
+    expect(publicOrigin("http://192.168.1.126:8080/")).toBe("http://192.168.1.126:8080");
+    expect(publicOrigin("")).toBe(globalThis.location?.origin ?? "");
+    expect(publicMenuUrl("AB01")).toBe(`${publicOrigin()}/apps/customer/m/AB01`);
+    expect(publicMenuSourceUrl("AB01", "door")).toBe(`${publicOrigin()}/apps/customer/m/AB01?src=door`);
+    expect(bookingUrl("AB 01")).toBe(`${publicOrigin()}/apps/customer/r/AB%2001`);
+    expect(onlineOrderUrl("AB 01")).toBe(`${publicOrigin()}/apps/customer/order/AB%2001`);
+    expect(publicQrUrl("order", "AB01", "flyer")).toBe(`${publicOrigin()}/apps/customer/order/AB01?src=flyer`);
+    expect(publicQrUrl("menu", "AB01", "door")).toBe(`${publicOrigin()}/apps/customer/m/AB01?src=door`);
     expect(kioskPairUrl("tok/1", "https://shop.test")).toBe("https://shop.test/apps/customer/kiosk#device=tok%2F1");
   });
 
   it("the server's full link wins; else the path is put on this site", () => {
-    expect(tableQrUrl({ qr_url: "http://localhost:3000/qr/t/x", qr_path: "/qr/t/x" })).toBe(`/apps/customer/qr/t/x`);
-    expect(tableQrUrl({ qr_url: "http://localhost:3000/qr/t/y", qr_path: null })).toBe(`/apps/customer/qr/t/y`);
-    expect(tableQrUrl({ qr_url: null, qr_path: "/qr/t/x" })).toBe(`/apps/customer/qr/t/x`);
+    expect(tableQrUrl({ qr_url: "http://localhost:3000/qr/t/x", qr_path: "/qr/t/x" })).toBe(`${publicOrigin()}/apps/customer/qr/t/x`);
+    expect(tableQrUrl({ qr_url: "http://localhost:3000/qr/t/y", qr_path: null })).toBe(`${publicOrigin()}/apps/customer/qr/t/y`);
+    expect(tableQrUrl({ qr_url: null, qr_path: "/qr/t/x" })).toBe(`${publicOrigin()}/apps/customer/qr/t/x`);
     expect(tableQrUrl({ qr_url: null, qr_path: null })).toBeNull();
   });
 });
@@ -163,3 +172,45 @@ describe("kiosk welcome texts", () => {
     expect(rejectsUnknownFields(server, ["kiosk_welcome_text", "kiosk_start_label"])).toBe(false);
   });
 });
+
+describe("saving one settings card keeps the other (PUT)", () => {
+  const data = { branch_id: "b", qr_enabled: true, hall_screen_only: false, order_mode: "waiter", escalation_minutes: 3, allow_phone_entry: true, direct_user_id: null, kiosk_payments: ["counter"], kiosk_idle_seconds: 60 } as const;
+
+  it("the kiosk save still sends table ordering as it is", () => {
+    expect(qrTableBody(data as never)).toMatchObject({ qr_enabled: true, order_mode: "waiter", escalation_minutes: 3 });
+  });
+
+  it("the table save still sends the kiosk payments", () => {
+    expect(qrKioskBody(data as never)).toMatchObject({ kiosk_payments: ["counter"], kiosk_idle_seconds: 60 });
+  });
+
+  it("the table QR mode goes with the table body, today's behaviour when missing", () => {
+    expect(qrTableBody(data as never)).toMatchObject({ table_qr_mode: "order", order_start: "after_waiter_opens" });
+    expect(qrTableBody({ ...data, table_qr_mode: "menu_and_call", order_start: "anytime" } as never)).toMatchObject({ table_qr_mode: "menu_and_call", order_start: "anytime" });
+  });
+});
+
+describe("saving without fields the server doesn't know yet", () => {
+  const refuse = (field: string) => ({ kind: "http", status: 400, code: null, data: { message: [`property ${field} should not exist`] } });
+
+  it("drops a refused group and saves again", async () => {
+    const bodies: Record<string, unknown>[] = [];
+    const save = (body: Record<string, unknown>) => {
+      bodies.push(body);
+
+      return "table_qr_mode" in body ? Promise.reject(refuse("table_qr_mode")) : "kiosk_welcome_text" in body ? Promise.reject(refuse("kiosk_welcome_text")) : Promise.resolve();
+    };
+    const dropped = await saveDroppingUnknown(save, { qr_enabled: true, table_qr_mode: "order", order_start: "anytime", kiosk_welcome_text: { ar: "x" } } as never, [KIOSK_TEXT_FIELDS, TABLE_QR_FIELDS]);
+
+    expect(dropped).toEqual(["table_qr_mode", "order_start", "kiosk_welcome_text"]);
+    expect(bodies.at(-1)).toEqual({ qr_enabled: true });
+  });
+
+  it("other errors are thrown", async () => {
+    const failure = { kind: "http", status: 403, code: "PERMISSION_DENIED", data: {} };
+
+    await expect(saveDroppingUnknown(() => Promise.reject(failure), { qr_enabled: true, table_qr_mode: "order" } as never, [TABLE_QR_FIELDS])).rejects.toBe(failure);
+    await expect(saveDroppingUnknown(() => Promise.resolve(), { qr_enabled: true } as never, [TABLE_QR_FIELDS])).resolves.toEqual([]);
+  });
+});
+

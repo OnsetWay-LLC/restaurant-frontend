@@ -57,6 +57,7 @@ import {
   approvalActions,
   approvalTone,
   drilldownFilters,
+  nameText,
 } from "./qlt-logic";
 
 /*
@@ -168,9 +169,9 @@ function MealsTab() {
           rows={rows}
           rowKey={(row) => row.id}
           columns={[
-            { key: "kind", label: t("meals.kind"), render: (row) => t(`meals.kinds.${row.kind}`) },
-            { key: "who", label: t("meals.employee"), render: (row) => <bdi>{row.employee_name ?? "—"}</bdi> },
-            { key: "item", label: t("common.item"), render: (row) => <bdi className="font-semibold text-fg">{row.item_name ?? "—"}</bdi> },
+            { key: "kind", label: t("meals.kind"), render: (row) => t(`meals.kinds.${row.kind}`, { defaultValue: row.kind }) },
+            { key: "who", label: t("meals.employee"), render: (row) => <bdi>{nameText(row.employee_name, language) ?? "—"}</bdi> },
+            { key: "item", label: t("common.item"), render: (row) => <bdi className="font-semibold text-fg">{nameText(row.item_name, language) ?? "—"}</bdi> },
             { key: "qty", label: t("common.qty"), end: true, render: (row) => <bdi dir="ltr">{qty(row.qty)}</bdi> },
             { key: "value", label: t("common.value"), end: true, render: (row) => <bdi dir="ltr">{qty(row.cost_value)}</bdi> },
             {
@@ -179,7 +180,7 @@ function MealsTab() {
               render: (row) => (
                 <span className="flex flex-col gap-1">
                   <Pill tone={approvalTone(row.status)}>{t(`common.statuses.${row.status}`, { defaultValue: row.status })}</Pill>
-                  {row.pending_reason && <span className="type-caption text-fg-secondary">{t(`meals.pendingReasons.${row.pending_reason}`)}</span>}
+                  {row.pending_reason && <span className="type-caption text-fg-secondary">{t(`meals.pendingReasons.${row.pending_reason}`, { defaultValue: t("meals.pendingReasons.other") })}</span>}
                 </span>
               ),
             },
@@ -253,7 +254,7 @@ function LimitsTab() {
           rowKey={(row, index) => row.id ?? `${row.kind}-${row.employee_id ?? "all"}-${index}`}
           columns={[
             { key: "kind", label: t("meals.kind"), render: (row) => t(`meals.kinds.${row.kind}`, { defaultValue: row.kind }) },
-            { key: "who", label: t("meals.employee"), render: (row) => <bdi>{row.employee_name ?? t("meals.everyone")}</bdi> },
+            { key: "who", label: t("meals.employee"), render: (row) => <bdi>{nameText(row.employee_name, i18n.resolvedLanguage ?? "en") ?? t("meals.everyone")}</bdi> },
             { key: "daily", label: t("meals.dailyMax"), end: true, render: (row) => row.daily_max_count ?? "—" },
             { key: "monthly", label: t("meals.monthlyMax"), end: true, render: (row) => <bdi dir="ltr">{qty(row.monthly_max_value)}</bdi> },
             {
@@ -279,7 +280,7 @@ function LimitsTab() {
           initial={
             editing === "new"
               ? { kind: "staff_meal" }
-              : { kind: editing.kind, employee_id: editing.employee_id ?? "", employee_id__label: editing.employee_name ?? "", daily_max_count: editing.daily_max_count === null ? "" : String(editing.daily_max_count), monthly_max_value: editing.monthly_max_value ? String(Number(editing.monthly_max_value)) : "" }
+              : { kind: editing.kind, employee_id: editing.employee_id ?? "", employee_id__label: nameText(editing.employee_name, i18n.resolvedLanguage ?? "en") ?? "", daily_max_count: editing.daily_max_count === null ? "" : String(editing.daily_max_count), monthly_max_value: editing.monthly_max_value ? String(Number(editing.monthly_max_value)) : "" }
           }
           specs={[
             { key: "kind", label: t("meals.kind"), kind: "select", required: true, options: MEAL_KINDS.map((value) => ({ value, label: t(`meals.kinds.${value}`) })) },
@@ -350,7 +351,7 @@ function ReportTab() {
             rows={query.data?.by_recorder ?? []}
             rowKey={(row, index) => `${row.user_name ?? ""}-${index}`}
             columns={[
-              { key: "who", label: t("meals.recorder"), render: (row) => <bdi>{row.user_name ?? "—"}</bdi> },
+              { key: "who", label: t("meals.recorder"), render: (row) => <bdi>{nameText(row.user_name, i18n.resolvedLanguage ?? "en") ?? "—"}</bdi> },
               { key: "count", label: t("meals.count"), end: true, render: (row) => row.count ?? 0 },
               { key: "value", label: t("common.value"), end: true, render: (row) => <bdi dir="ltr">{qty(row.value)}</bdi> },
             ]}

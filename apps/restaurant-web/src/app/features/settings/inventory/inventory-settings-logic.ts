@@ -18,6 +18,7 @@ export const inventorySettingsSchema = z.object({
     .regex(/^\d+$/, "settings.errors.daysWhole")
     .refine((value) => Number(value) <= 3650, "settings.errors.daysMax"),
   allowNegativeStock: z.boolean(),
+  autoVoucherForMovements: z.boolean(),
 });
 
 export type InventorySettingsValues = z.infer<typeof inventorySettingsSchema>;
@@ -39,6 +40,10 @@ export function buildSettingsPatch(
 
   if (values.allowNegativeStock !== current.allowNegativeStock) {
     patch.allow_negative_stock = values.allowNegativeStock;
+  }
+
+  if (values.autoVoucherForMovements !== current.autoVoucherForMovements) {
+    patch.auto_voucher_for_movements = values.autoVoucherForMovements;
   }
 
   return patch;

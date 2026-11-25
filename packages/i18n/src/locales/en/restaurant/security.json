@@ -239,14 +239,11 @@
     "add": "Add rule",
     "addTitle": "New field rule",
     "addHint": "Choose the record, the field and the role it applies to.",
-    "added": "Rule added.",
     "saved": "Rule saved.",
     "resource": "Record",
     "chooseResource": "Choose a record",
     "allResources": "All records",
     "field": "Field",
-    "chooseField": "Choose a field",
-    "fieldHint": "The field's name as the system stores it, e.g. salary.",
     "role": "Role",
     "chooseRole": "Choose a role",
     "allRoles": "All roles",
@@ -283,9 +280,55 @@
     "errors": {
       "resourceRequired": "Choose a record.",
       "roleRequired": "Choose a role.",
-      "fieldRequired": "Enter the field.",
-      "fieldFormat": "Use letters, numbers, dots and underscores, starting with a letter."
-    }
+      "fieldRequired": "Tick at least one field.",
+      "notMaskable": "One of the chosen fields can't be masked. Choose “Hidden” or “Read only”, or untick it."
+    },
+    "sensitive": "Sensitive",
+    "fieldsLabel": "Fields",
+    "fieldsHint": "Tick one or more. Sensitive fields come first.",
+    "pickResourceFirst": "Choose a record first.",
+    "noCatalog": "No fields listed for this record",
+    "noCatalogHint": "The server lists no protectable fields for it yet.",
+    "rolesLabel": "Roles",
+    "rolesHint": "The rule applies to every role you tick.",
+    "maskTextOnly": "“Masked” works on text fields only (like an IBAN or a phone). Amounts, numbers and dates can be hidden or read only.",
+    "previewTitle": "What they'll see",
+    "allExist": "These fields already have rules for these roles.",
+    "unknownHint": "Their field isn't known to the system (an old rule or a typo), so they hide nothing. Delete them and add the field again from the list.",
+    "unknownBadge": "Unknown field",
+    "unknownRow": "This rule hides nothing.",
+    "groups": {
+      "financial": "Financial",
+      "personal": "Personal",
+      "contact": "Contact",
+      "employment": "Employment",
+      "account": "Account",
+      "customer": "Customer",
+      "stock": "Stock",
+      "marketing": "Marketing",
+      "compliance": "Compliance",
+      "general": "General"
+    },
+    "types": {
+      "string": "Text",
+      "number": "Number",
+      "money": "Amount",
+      "date": "Date",
+      "boolean": "Yes / no"
+    },
+    "preview": {
+      "hidden": "{{roles}} won't see “{{field}}” at all.",
+      "masked": "{{roles}} will see “{{field}}” as {{sample}}.",
+      "read_only": "{{roles}} will see “{{field}}” but can't change it."
+    },
+    "addedMany_one": "1 rule added.",
+    "addedMany_other": "{{count}} rules added.",
+    "addedSome_one": "1 rule added; {{skipped}} already existed.",
+    "addedSome_other": "{{count}} rules added; {{skipped}} already existed.",
+    "addedPartly_one": "1 rule was added before the error.",
+    "addedPartly_other": "{{count}} rules were added before the error.",
+    "unknownTitle_one": "1 rule isn't working",
+    "unknownTitle_other": "{{count}} rules aren't working"
   },
   "sod": {
     "title": "Separation of duties",
@@ -319,7 +362,6 @@
     "noPermissions": "No permission matches.",
     "actionA": "First step",
     "actionB": "Second step",
-    "actionHint": "The request as the server names it, e.g. POST /accounting/journal-entries.",
     "mode": "When it happens",
     "modes": {
       "block": "Block",
@@ -359,9 +401,23 @@
       "name": "Enter a name of at least 3 letters.",
       "permission": "Choose a permission.",
       "samePermission": "Choose two different permissions.",
-      "action": "Write it as a method and a path, e.g. POST /accounting/journal-entries.",
-      "sameAction": "Choose two different steps."
-    }
+      "sameAction": "Choose two different steps.",
+      "actionRequired": "Choose the step."
+    },
+    "document": "Document",
+    "chooseDocument": "Choose a document",
+    "chooseAction": "Choose a step",
+    "previewTitle": "What the rule does",
+    "previewSame": "Whoever does “{{a}}” can't do “{{b}}” on the same {{document}}.",
+    "sameDocumentSteps": "{{document}}: whoever does “{{a}}” can't do “{{b}}” on the same one.",
+    "catalogMissing": "The list of steps isn't available",
+    "catalogMissingHint": "The server didn't send the steps rules can use. Try again later.",
+    "brokenBadge": "Not working",
+    "brokenActions": "One of its steps isn't known to the system, so this rule stops nothing.",
+    "brokenPermissions": "One of its permissions doesn't exist, so this rule stops nothing.",
+    "brokenHint": "Delete them and add them again by choosing from the lists.",
+    "brokenTitle_one": "1 rule isn't working",
+    "brokenTitle_other": "{{count}} rules aren't working"
   },
   "matrix": {
     "title": "Role × permission",

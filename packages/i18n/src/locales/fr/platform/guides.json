@@ -1,0 +1,395 @@
+{
+  "labels": {
+    "open": "Guide",
+    "close": "Fermer",
+    "flows": "Ce que vous pouvez faire ici",
+    "tips": "Conseils",
+    "result": "Résultat :",
+    "example": "Exemple :",
+    "story": "Récit utilisateur"
+  },
+  "pages": {
+    "home": {
+      "title": "Guide de l'accueil de Mon compte",
+      "intro": "Votre journée sur un seul écran : pointer l'arrivée et le départ, les chiffres du jour, vos prochains services, vos dernières demandes et votre salaire. Sans dossier salarié, vous ne voyez que votre identité et les raccourcis de sécurité.",
+      "story": "En tant que caissier, serveur, cuisinier ou livreur, je veux pointer et voir ma journée, mes services et mes demandes au même endroit afin de ne pas avoir à demander aux RH ou à mon responsable. En tant que directeur général sans dossier salarié, je veux accéder vite à mon mot de passe et à la déconnexion.",
+      "flows": {
+        "punch": {
+          "title": "Pointer l'arrivée, la pause et le départ",
+          "steps": {
+            "1": "Dans la carte « Ma journée », cliquez sur « Pointer l'arrivée » au début de votre service.",
+            "2": "Si votre établissement vérifie la position, autorisez la localisation dans le navigateur ; pendant la vérification, le bouton affiche « Localisation… ».",
+            "3": "Au début de la pause, cliquez sur « Commencer la pause », puis à votre retour sur « Finir la pause ».",
+            "4": "À la fin du service, cliquez sur « Pointer le départ ». La carte affiche « Votre journée est terminée. »"
+          },
+          "example": "Un serveur du service 16:00–00:00 : « Pointer l'arrivée » à 15:55, « Commencer la pause » à 19:30, « Finir la pause » à 20:00, « Pointer le départ » à 00:05.",
+          "result": "Chaque pointage apparaît avec son heure dans « Pointages du jour », et les tuiles du haut se mettent à jour."
+        },
+        "numbers": {
+          "title": "Lire les chiffres du jour",
+          "steps": {
+            "1": "La première tuile affiche vos congés annuels : jours disponibles sur le total de l'année.",
+            "2": "« Net » affiche votre temps travaillé aujourd'hui face au temps prévu du service.",
+            "3": "« Retard » et « Heures sup » affichent les minutes du jour.",
+            "4": "« Mes prochains services » liste les services à venir, et « Mon dernier salaire » affiche le dernier « Salaire net »."
+          },
+          "example": "Congés annuels 9 sur 14, Net 6:10 / 8:00, Retard 0:12, Heures sup 0:00."
+        },
+        "requests": {
+          "title": "Suivre vos demandes",
+          "steps": {
+            "1": "« Demandes et corrections » liste vos derniers échanges de service, corrections de pointage et avances avec leur statut.",
+            "2": "Une ligne « Nouvelle évaluation de performance à lire » signifie que votre responsable vous a envoyé une évaluation : cliquez dessus pour la lire.",
+            "3": "Cliquez sur « Nouvelle demande » ou « Tout voir » pour ouvrir « Demandes » et demander un congé ou tout suivre."
+          },
+          "example": "Une correction de pointage de départ affiche « En attente du responsable » ; une avance de 150.000 affiche « Versée »."
+        },
+        "nofile": {
+          "title": "Si vous n'avez pas de dossier salarié",
+          "steps": {
+            "1": "Vous voyez « Votre compte n’est lié à aucun dossier salarié » ou « Votre dossier salarié n’est pas actif », et seulement « Accueil » et « Sécurité ».",
+            "2": "Demandez aux RH de lier votre connexion à votre dossier salarié ; pointage, services et demandes apparaîtront alors ici d'eux-mêmes.",
+            "3": "Utilisez « Sécurité et compte » pour changer votre mot de passe ou vous déconnecter."
+          },
+          "example": "Un propriétaire qui n'utilise que le panneau d'administration voit la carte de bienvenue et « Sécurité et compte », sans bouton de pointage."
+        }
+      },
+      "tips": {
+        "1": "« Activez la localisation » signifie que le navigateur a bloqué la position : autorisez-la pour ce site et réessayez. « Vous êtes hors de la zone » indique votre distance et la distance autorisée.",
+        "2": "Si aucune réponse n'arrive après un pointage, appuyer de nouveau est sans risque : on ne pointe jamais deux fois.",
+        "3": "Oubli de pointage ? Ne pointez pas en retard pour compenser ; demandez une correction dans « Présence ».",
+        "4": "La barre du haut contient les sections, « Notifications », « Applications » (si vous en utilisez d'autres), la langue et le thème ; votre nom ouvre le menu avec « Se déconnecter »."
+      }
+    },
+    "schedule": {
+      "title": "Guide de Mon planning",
+      "intro": "Vos services des deux prochaines semaines, jour par jour. Sur un service qui n'a pas commencé, vous pouvez demander à un collègue de vous remplacer ou d'échanger.",
+      "story": "En tant que cuisinier, je veux voir mes prochains services et demander à un collègue de me remplacer ou d'échanger afin de gérer un rendez-vous personnel sans multiplier les appels. En tant que responsable d'établissement, je veux recevoir les échanges déjà acceptés par les deux collègues afin de n'avoir qu'à les approuver.",
+      "flows": {
+        "view": {
+          "title": "Consulter vos services",
+          "steps": {
+            "1": "Ouvrez « Planning » : chaque jour affiche le nom du service avec ses heures de début et de fin.",
+            "2": "« Aujourd'hui » marque le service du jour ; un service de nuit qui finit après minuit se termine le lendemain.",
+            "3": "S'il n'y a rien à afficher, vous voyez « Aucun service à venir. »"
+          },
+          "example": "Vendredi : Matin 10:00–18:00 ; samedi : Nuit 22:00–06:00 (se termine dimanche matin)."
+        },
+        "cover": {
+          "title": "Demander un remplacement",
+          "steps": {
+            "1": "Sur un service qui n'a pas commencé, cliquez sur « Demander un échange ».",
+            "2": "Dans « Type », choisissez « Remplacement » : le collègue prend ce service sans rien rendre.",
+            "3": "Choisissez le « Collègue ».",
+            "4": "Saisissez le « Motif » et cliquez sur « Envoyer la demande »."
+          },
+          "example": "Le cuisinier Omar demande à Sami de le remplacer vendredi 10:00–18:00, motif « Rendez-vous médical ».",
+          "result": "La demande affiche « En attente du collègue », puis après son accord « En attente du responsable ». Le service ne change qu'après l'approbation du responsable."
+        },
+        "exchange": {
+          "title": "Échanger des services avec un collègue",
+          "steps": {
+            "1": "Cliquez sur « Demander un échange » sur votre service et choisissez « Échange » dans « Type ».",
+            "2": "Choisissez le « Collègue », puis « Son service » : celui que vous prenez en retour.",
+            "3": "Saisissez le « Motif » et cliquez sur « Envoyer la demande »."
+          },
+          "example": "Lina donne son service du lundi soir à Rami et prend le sien du mercredi matin.",
+          "result": "Après l'accord du collègue et l'approbation du responsable, les deux services changent dans le planning."
+        },
+        "answer": {
+          "title": "Répondre à la demande d'un collègue",
+          "steps": {
+            "1": "Ouvrez « Demandes » et l'onglet « Échanges de service » ; « En attente de votre réponse » liste les demandes qui vous sont adressées.",
+            "2": "Cliquez sur « Accepter », ou sur « Refuser » en indiquant pourquoi."
+          },
+          "example": "Sami accepte la demande d'Omar de le remplacer vendredi.",
+          "result": "Une demande acceptée passe au responsable ; une demande refusée s'arrête et le collègue voit votre motif."
+        }
+      },
+      "tips": {
+        "1": "Sans réponse sous 48 heures, une demande d'échange expire (« Expiré »).",
+        "2": "Un collègue marqué « Travaille au même moment » ne peut pas vous remplacer, mais vous pouvez échanger avec lui.",
+        "3": "Pour retirer votre propre demande en attente, cliquez sur « Annuler la demande » dans « Demandes » › « Échanges de service » › « Mes demandes ».",
+        "4": "C'est votre responsable qui établit le planning. S'il manque un service ou s'il est faux, prévenez-le."
+      }
+    },
+    "attendance": {
+      "title": "Guide de Ma présence",
+      "intro": "Chaque pointage effectué, vos demandes de correction et votre fiche mensuelle telle que les RH la voient. Corrigez ici un pointage manquant ou erroné.",
+      "story": "En tant que livreur, je veux vérifier mes pointages et faire corriger un pointage manquant afin que mes retards, mes heures sup et mon salaire soient justes.",
+      "flows": {
+        "punches": {
+          "title": "Vérifier vos pointages",
+          "steps": {
+            "1": "Ouvrez l'onglet « Pointages » : les 7 derniers jours s'affichent par défaut.",
+            "2": "Changez la période en haut pour remonter plus loin (jusqu'à 62 jours à la fois).",
+            "3": "Chaque pointage indique son type, son heure et son mode de contrôle ; « Remplacé » est un pointage remplacé par une correction, « Correction » marque celui que la correction a ajouté."
+          },
+          "example": "Mardi : arrivée 09:02 (Réseau de l'établissement), départ 17:05 (Position)."
+        },
+        "missing": {
+          "title": "Ajouter un pointage manquant",
+          "steps": {
+            "1": "Cliquez sur « Demander une correction ».",
+            "2": "Choisissez le « Jour » (jusqu'à 7 jours en arrière).",
+            "3": "Dans « Que corriger », gardez « Un pointage manquant », puis choisissez le « Pointage » et l'« Heure correcte ».",
+            "4": "Pour un service de nuit terminé après minuit, cochez « Lendemain matin ».",
+            "5": "Saisissez le « Motif » et cliquez sur « Envoyer la demande »."
+          },
+          "example": "Vous avez oublié de pointer le départ mardi : « Pointage » départ, « Heure correcte » 23:10, motif « Oubli de pointage ».",
+          "result": "Votre responsable est prévenu. Suivez la demande dans « Demandes de correction » ; une fois approuvée, le bon pointage est ajouté."
+        },
+        "fix": {
+          "title": "Remplacer un pointage erroné",
+          "steps": {
+            "1": "Dans « Pointages », cliquez sur « Corriger » à côté du pointage erroné.",
+            "2": "Le formulaire s'ouvre avec ce pointage à remplacer ; saisissez l'« Heure correcte » et le « Motif ».",
+            "3": "Cliquez sur « Envoyer la demande »."
+          },
+          "example": "Votre arrivée indique 09:42 car le téléphone était hors ligne ; vous demandez 09:00.",
+          "result": "Après approbation, l'ancien pointage affiche « Remplacé » et le nouveau est pris en compte."
+        },
+        "monthly": {
+          "title": "Lire votre fiche mensuelle",
+          "steps": {
+            "1": "Ouvrez l'onglet « Ma fiche mensuelle » et choisissez le mois.",
+            "2": "Lisez son statut : « Provisoire », « Approuvée par votre responsable » ou « Définitive 🔒 ».",
+            "3": "Lisez « Jours travaillés », « Retards », « Absences », « Congés » et « Heures sup. » ; l'onglet « Jours » montre chaque jour.",
+            "4": "Si « Encore en attente ce mois-ci » liste quelque chose, réglez-le, par exemple avec « Demander une correction »."
+          },
+          "example": "Octobre : jours travaillés 24 sur 26, retards 2 jours · 0:35, absences 0, congés 2 jours.",
+          "result": "Quand le mois est « Définitive 🔒 », ce sont les chiffres sur lesquels repose votre salaire."
+        }
+      },
+      "tips": {
+        "1": "Les pointages ne sont jamais modifiés : le responsable approuve votre demande et le bon pointage est ajouté.",
+        "2": "Demandez les corrections avant que le mois soit définitif ; ensuite, pointages et congés ne changent plus.",
+        "3": "Une demande refusée affiche son motif en dessous.",
+        "4": "Les retards se comptent par mois : répétés, ils peuvent devenir un avertissement ou une retenue selon la règle de l'établissement."
+      }
+    },
+    "requests": {
+      "title": "Guide de Mes demandes",
+      "intro": "Votre solde de congés, vos demandes de congé et d'absence courte, les échanges de service, vos sanctions et primes, et les évaluations que votre responsable vous envoie.",
+      "story": "En tant que serveur, je veux voir mon solde et demander un congé annuel ou maladie depuis mon téléphone afin de planifier mes jours de repos sans passer aux RH. En tant que responsable RH, je veux recevoir des demandes complètes afin de les approuver vite.",
+      "flows": {
+        "leave": {
+          "title": "Demander un congé",
+          "steps": {
+            "1": "Consultez « Mon solde de congés » de l'année : jours disponibles sur le total par type. « Historique » montre chaque changement.",
+            "2": "Cliquez sur « Demander un congé ».",
+            "3": "Choisissez le « Type de congé » (annuel, maladie…) ; le formulaire affiche ce qui est disponible.",
+            "4": "Indiquez « Du » et « Au », et ajoutez un « Motif » si vous le souhaitez.",
+            "5": "Cliquez sur « Envoyer la demande »."
+          },
+          "example": "Congé annuel du 2026/12/20 au 2026/12/23, motif « Voyage en famille ».",
+          "result": "Le message indique le nombre de jours ouvrés comptés. La demande passe par « En attente des RH », puis « En attente du responsable », puis « Approuvée »."
+        },
+        "short": {
+          "title": "Demander une absence courte",
+          "steps": {
+            "1": "Cliquez sur « Demander une absence courte ».",
+            "2": "Choisissez le « Jour » (aujourd'hui ou après) et les heures « De » et « À ».",
+            "3": "Ajoutez un « Motif » si vous le souhaitez et cliquez sur « Envoyer la demande »."
+          },
+          "example": "Jeudi de 10:00 à 12:00 pour un passage à la banque.",
+          "result": "Elle suit les mêmes approbations qu'un congé. En fin de mois, les heures d'absence courte deviennent des jours déduits de votre solde annuel."
+        },
+        "cancel": {
+          "title": "Annuler une demande",
+          "steps": {
+            "1": "Trouvez la demande dans l'onglet « Congés » ou « Absences courtes » tant qu'elle attend une décision.",
+            "2": "Cliquez sur « Annuler la demande » et confirmez ; « Garder » ferme sans annuler."
+          },
+          "example": "Vous annulez le congé de décembre car le voyage est reporté."
+        },
+        "discipline": {
+          "title": "Lire vos sanctions et primes",
+          "steps": {
+            "1": "Ouvrez l'onglet « Sanctions et primes ».",
+            "2": "Utilisez « Afficher » pour tout voir, seulement les primes ou seulement les sanctions.",
+            "3": "Chaque carte indique le type, le montant ou les jours et le mois de paie concerné ; « Voir plus » charge les plus anciennes."
+          },
+          "example": "Une retenue d'1 jour « Retards » sur la paie de novembre, et une prime de 20.000 en octobre."
+        },
+        "reviews": {
+          "title": "Lire une évaluation de performance",
+          "steps": {
+            "1": "Ouvrez l'onglet « Mes évaluations » et cliquez sur « Ouvrir pour la lire » sur la nouvelle évaluation.",
+            "2": "Lisez les notes et commentaires ; écrivez dans « Votre réponse (facultatif) » si vous le souhaitez.",
+            "3": "Cliquez sur « Je l’ai lue »."
+          },
+          "example": "L'évaluation trimestrielle vous donne 4 sur 5 pour le service ; vous répondez « Merci, je vais travailler la rapidité ».",
+          "result": "Votre responsable voit que vous l'avez lue. Les évaluations n'ont jamais d'effet sur votre salaire."
+        }
+      },
+      "tips": {
+        "1": "Les jours au-delà du solde ne sont retenus sur le salaire que si le type de congé le permet ; un congé sans solde est retenu en entier.",
+        "2": "Les jours de repos hebdomadaire ne comptent pas comme jours de congé, sauf si le type le prévoit.",
+        "3": "Un congé qui déborde sur l'année suivante doit être scindé : une demande par année.",
+        "4": "Pour un congé maladie, remettez le certificat médical aux RH comme l'exige votre entreprise et indiquez ses détails dans « Motif »."
+      }
+    },
+    "advances": {
+      "title": "Guide de Mes avances",
+      "intro": "Demandez une avance sur salaire et suivez-la jusqu'à son remboursement : statut, mode de remboursement et chaque échéance.",
+      "story": "En tant que caissière, je veux demander une avance sur salaire et voir ce que je dois encore afin de planifier mon mois. Le responsable d'établissement, les RH puis le comptable la traitent chacun à leur tour.",
+      "flows": {
+        "ask": {
+          "title": "Demander une avance",
+          "steps": {
+            "1": "Cliquez sur « Demander une avance ».",
+            "2": "Saisissez le « Montant » et le « Motif » ; ajoutez « Nécessaire avant le » s'il y a une date.",
+            "3": "Si « Ce montant est hors de la politique d’avances » apparaît, baissez le montant, ou remplissez « Pourquoi c’est autorisé malgré tout » si le champ s'affiche.",
+            "4": "Cliquez sur « Envoyer la demande »."
+          },
+          "example": "150.000 pour une réparation de voiture, nécessaire avant le 2026/11/25.",
+          "result": "La demande reçoit un numéro et affiche « En attente du responsable »."
+        },
+        "follow": {
+          "title": "Suivre votre avance",
+          "steps": {
+            "1": "La carte montre le parcours : « Demandée », « Responsable de l’établissement », « RH (plan de remboursement) », « Versée », « Entièrement remboursée ».",
+            "2": "Les RH fixent le remboursement : mensualités, paiement unique, part du salaire ou espèces.",
+            "3": "Après le versement, la barre montre combien vous avez déjà remboursé."
+          },
+          "example": "« Prête à verser » après que les RH ont fixé 3 mensualités dès décembre ; puis « Versée » quand le comptable la paie."
+        },
+        "installments": {
+          "title": "Voir ce que vous devez encore",
+          "steps": {
+            "1": "Lisez le résumé : « Avances en cours », « Reste dû » et « Prochaine échéance ».",
+            "2": "Sur une avance, cliquez sur le lien des échéances (par exemple « 3 mensualités ») pour ouvrir le tableau.",
+            "3": "Lisez « Mois », « Dû », « Payé » et « Reste » pour chaque échéance."
+          },
+          "example": "150.000 en 3 mensualités : décembre 50.000 payé, janvier et février 50.000 chacun encore dus."
+        },
+        "cancel": {
+          "title": "Retirer une demande",
+          "steps": {
+            "1": "Tant qu'elle attend une décision, cliquez sur « Annuler la demande » sur la carte.",
+            "2": "Confirmez ; « La garder » ferme sans annuler."
+          },
+          "example": "Vous annulez la demande car vous n'avez plus besoin de l'argent.",
+          "result": "Elle ne sera plus examinée, et vous pouvez en refaire une."
+        }
+      },
+      "tips": {
+        "1": "Vous ne pouvez avoir qu'une demande ouverte ; refaites-en une quand elle est versée, refusée ou annulée.",
+        "2": "Les échéances sont retenues sur votre salaire et apparaissent sur le bulletin comme « Échéance d’avance ».",
+        "3": "Une demande refusée affiche le motif sur sa carte.",
+        "4": "Ce que vous devez encore apparaît aussi dans « Relevé »."
+      }
+    },
+    "payslips": {
+      "title": "Guide de Mes bulletins de paie",
+      "intro": "Une carte par mois dont la paie est approuvée. Ouvrez-la pour voir tous vos gains et chaque retenue, y compris la sécurité sociale.",
+      "story": "En tant que cuisinier, je veux voir le bulletin de chaque mois avec chaque gain et chaque retenue afin de comprendre mon salaire net, y compris la sécurité sociale et les échéances d'avance, sans demander au gestionnaire de paie.",
+      "flows": {
+        "open": {
+          "title": "Ouvrir un bulletin",
+          "steps": {
+            "1": "Choisissez l'« Année ».",
+            "2": "La carte de chaque mois affiche le net et le brut.",
+            "3": "Cliquez sur une carte pour ouvrir le bulletin complet."
+          },
+          "example": "Novembre 2026 : net 412.500, brut 465.000."
+        },
+        "read": {
+          "title": "Lire un bulletin",
+          "steps": {
+            "1": "« Gains » liste le salaire de base, les indemnités, les heures sup, les primes et les pourboires.",
+            "2": "« Retenues » liste « Sécurité sociale (part salariale) », « Retenue de présence », les sanctions et « Échéance d’avance ».",
+            "3": "« Salaire net » est le total des gains moins le total des retenues.",
+            "4": "« Payé par l’employeur » montre la part patronale de sécurité sociale ; elle n'est pas retenue sur votre salaire."
+          },
+          "example": "Salaire de base 420.000 + heures sup 45.000 = 465.000 ; sécurité sociale (part salariale) 34.875, échéance d'avance 17.625 ; net 412.500."
+        }
+      },
+      "tips": {
+        "1": "Un bulletin apparaît une fois la paie du mois approuvée ; le mois en cours arrive donc plus tard.",
+        "2": "Pour comprendre les jours, retards et absences, consultez « Présence » › « Ma fiche mensuelle ».",
+        "3": "Le bulletin montre ce que vous avez gagné ; s'il a été payé se voit dans « Relevé »."
+      }
+    },
+    "statement": {
+      "title": "Guide de Mon relevé de compte",
+      "intro": "Ce que l'entreprise vous doit encore en salaire et ce que vous devez encore en avances, avec chaque bulletin, avance et paiement derrière.",
+      "story": "En tant que livreur, je veux voir le salaire qui m'est dû et l'avance qu'il me reste à rembourser afin de savoir exactement ce que je vais toucher sans demander au comptable.",
+      "flows": {
+        "read": {
+          "title": "Lire vos soldes",
+          "steps": {
+            "1": "En haut, lisez « Salaire qui vous est dû » et « Avance qu'il vous reste à rembourser ».",
+            "2": "Les totaux affichent « Salaire net », « Salaire versé », « Avances versées » et « Avances remboursées » pour la période.",
+            "3": "« Mouvements » liste chaque fiche de paie, avance et pièce de paiement avec ses montants de salaire et d'avance et le solde cumulé."
+          },
+          "example": "Salaire qui vous est dû 412.500 (novembre pas encore payé) ; avance qu'il vous reste à rembourser 100.000."
+        },
+        "period": {
+          "title": "Choisir la période",
+          "steps": {
+            "1": "Indiquez « Du » (vide = depuis le début) et « Au » (vide = aujourd'hui).",
+            "2": "La ligne « En début de période » affiche les soldes de départ."
+          },
+          "example": "Du 2026/07/01 au 2026/11/30 pour voir les cinq derniers mois."
+        },
+        "slip": {
+          "title": "Voir un bulletin dans le relevé",
+          "steps": {
+            "1": "Sur une ligne de fiche de paie, cliquez sur « Voir la fiche ».",
+            "2": "Lisez le net, le brut et chaque retenue ; « Masquer la fiche » la referme."
+          },
+          "example": "La fiche d'octobre affiche net 398.000 et sécurité sociale (part salariale) 33.750."
+        }
+      },
+      "tips": {
+        "1": "Seuls les bulletins approuvés et les avances versées apparaissent ici.",
+        "2": "Le salaire dû augmente à chaque bulletin approuvé et baisse quand une pièce de paiement le règle.",
+        "3": "Si « Du » est après « Au », le relevé ne se charge pas : corrigez les dates."
+      }
+    },
+    "security": {
+      "title": "Guide de la sécurité",
+      "intro": "Protégez votre connexion : changez votre mot de passe, déconnectez-vous de cet appareil ou de tous à la fois. Disponible pour tous, salarié ou non.",
+      "story": "En tant qu'utilisateur quel qu'il soit (caissier, serveur, responsable d'établissement, propriétaire), je veux changer mon mot de passe et me déconnecter des appareils que je n'utilise pas afin que personne ne travaille sous mon nom.",
+      "flows": {
+        "password": {
+          "title": "Changer le mot de passe",
+          "steps": {
+            "1": "Ouvrez « Sécurité », ou cliquez sur « Changer le mot de passe » dans « Sécurité et compte » sur « Accueil ».",
+            "2": "Saisissez le « Mot de passe actuel ».",
+            "3": "Saisissez un « Nouveau mot de passe » : au moins 8 caractères avec majuscule, minuscule, chiffre et symbole, différent de l'actuel.",
+            "4": "Ressaisissez-le dans « Confirmer le nouveau mot de passe ».",
+            "5": "Cliquez sur « Changer le mot de passe »."
+          },
+          "example": "Vous remplacez le premier mot de passe donné par les RH par le vôtre, par exemple une longue phrase avec un chiffre et un symbole.",
+          "result": "« Votre mot de passe a été modifié » s'affiche, et vous restez connecté sur cet appareil."
+        },
+        "signout": {
+          "title": "Se déconnecter de cet appareil",
+          "steps": {
+            "1": "Cliquez sur votre nom en haut et choisissez « Se déconnecter », ou cliquez sur « Se déconnecter » dans « Sécurité et compte » sur « Accueil ».",
+            "2": "Vous revenez à la page de connexion ; vos autres appareils restent connectés."
+          },
+          "example": "En fin de service, vous vous déconnectez de la tablette partagée du comptoir."
+        },
+        "everywhere": {
+          "title": "Se déconnecter de tous les appareils",
+          "steps": {
+            "1": "Dans « Sécurité », cliquez sur « Se déconnecter de tous les appareils ».",
+            "2": "Lisez le message et cliquez sur « Se déconnecter partout » (ou « Annuler »)."
+          },
+          "example": "Vous avez perdu votre téléphone, ou vous vous êtes connecté sur l'ordinateur d'un collègue.",
+          "result": "Chaque ordinateur, téléphone et navigateur est déconnecté, celui-ci compris, et vous vous reconnectez."
+        }
+      },
+      "tips": {
+        "1": "Utilisez un mot de passe que vous n'utilisez nulle part ailleurs, et ne le donnez à personne, pas même à votre responsable.",
+        "2": "Sur un appareil partagé, déconnectez-vous toujours en fin de service.",
+        "3": "Si quelque chose semble anormal, changez d'abord votre mot de passe, puis déconnectez-vous de tous les appareils.",
+        "4": "Mot de passe oublié ? Sur la page de connexion, cliquez sur « Mot de passe oublié ? » pour recevoir les instructions de réinitialisation par e-mail."
+      }
+    }
+  }
+}

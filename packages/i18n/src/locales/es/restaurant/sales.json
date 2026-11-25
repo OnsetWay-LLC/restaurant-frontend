@@ -343,11 +343,22 @@
     "terms": "Introduzca de 0 a 365 días.",
     "validUntil": "Una cotización necesita una fecha de validez.",
     "validUntilBefore": "La fecha de validez debe ser igual o posterior a la fecha del documento.",
-    "amountTooBig": "El importe puede ser como máximo 999.999.999.999,9999."
+    "amountTooBig": "El importe puede ser como máximo 999.999.999.999,9999.",
+    "freeQty": "Introduce una cantidad gratuita de 0 o más.",
+    "freeQtyNeedsItem": "Elige un artículo del menú para dar una cantidad gratuita."
   },
   "errors": {
     "creditDetails": "Límite {{limit}} · exposición {{exposure}} · solicitado {{requested}} · disponible {{available}}",
-    "openTaxIdentities": "Abrir las identidades fiscales de las sucursales"
+    "openTaxIdentities": "Abrir las identidades fiscales de las sucursales",
+    "insufficientStock": "No hay suficiente stock de {{item}}",
+    "insufficientStockLine": "No hay suficiente stock de {{item}} (línea {{line}})",
+    "insufficientStockUnknown": "No hay suficiente stock para una de las líneas",
+    "insufficientStockHint": "No se contabilizó nada. Añade stock al almacén de ventas de la sucursal e inténtalo de nuevo.",
+    "noSalesWarehouse": "Esta sucursal no tiene almacén de ventas definido",
+    "openPosSettings": "Elígelo en los ajustes del TPV",
+    "noSalesWarehouseAsk": "Pide a un responsable que elija el almacén de ventas de la sucursal en los ajustes del TPV.",
+    "freeQtyNeedsItem": "La cantidad gratuita solo se permite en una línea con un artículo del menú.",
+    "freeQtyInvalid": "La cantidad gratuita no puede ser negativa."
   },
   "tabs": {
     "allocations": "Asignaciones",
@@ -443,7 +454,10 @@
     "none": "Sin líneas",
     "priceHint": "Déjelo vacío para usar el precio acordado o el del artículo.",
     "remove": "Quitar la línea {{number}}",
-    "title": "Líneas"
+    "title": "Líneas",
+    "freeQty": "Cantidad gratuita",
+    "freeQtyHint": "Además de la cantidad. No se cobra ni lleva impuesto.",
+    "freeShort": "+{{qty}} gratis"
   },
   "invoices": {
     "add": "Nueva factura",
@@ -486,7 +500,8 @@
     "writeOffHint": "Da de baja el saldo restante como deuda incobrable. Escriba al menos 20 caracteres.",
     "writeOffTitle": "¿Dar de baja {{number}}?",
     "writtenOff": "Factura dada de baja",
-    "writtenOffNotice": "Factura dada de baja"
+    "writtenOffNotice": "Factura dada de baja",
+    "voidStockNote": "El stock que salió por esta factura vuelve al almacén."
   },
   "collection": {
     "add": "Registrar seguimiento",
@@ -631,7 +646,19 @@
     "posted": "Nota de crédito contabilizada",
     "refund": "Reembolso",
     "search": "Busque por número",
-    "title": "Notas de crédito"
+    "title": "Notas de crédito",
+    "goodsReturned": "¿Se devolvió la mercancía?",
+    "goodsReturnedHint": "Márcalo si el cliente devolvió la mercancía.",
+    "goodsCondition": "Estado de la mercancía",
+    "condition": {
+      "good": "En buen estado",
+      "damaged": "Dañada"
+    },
+    "conditionGoodHint": "Al contabilizar, la mercancía vuelve al stock a su coste original.",
+    "conditionDamagedHint": "La mercancía dañada no vuelve al stock.",
+    "goodsNotReturned": "No",
+    "goodsReturnedGood": "Sí, en buen estado",
+    "goodsReturnedDamaged": "Sí, dañada"
   },
   "documents": {
     "actions": {
@@ -847,7 +874,13 @@
     "tax_channel": "Canal fiscal predeterminado",
     "tax_channelHint": "Se usa cuando un documento no elige ninguno.",
     "title": "Configuración de ventas a crédito",
-    "updatedAt": "Último cambio: {{date}}"
+    "updatedAt": "Último cambio: {{date}}",
+    "free_goods_cost_account": "El coste de la mercancía gratuita va a",
+    "free_goods_cost_accountHint": "Solo afecta a las facturas nuevas.",
+    "freeGoodsAccount": {
+      "cogs": "Coste de ventas",
+      "promotion_expense": "Gasto de promoción"
+    }
   },
   "seller": {
     "missingTitle": "Esta sucursal no tiene identidad fiscal en la fecha del documento.",

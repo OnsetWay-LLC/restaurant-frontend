@@ -108,7 +108,11 @@
     "target": "O que ele abre?",
     "targetHint": "Para a maioria dos lugares o melhor é o pedido; escolha só o cardápio onde você não quer receber pedidos.",
     "targetOrder": "Pedidos online",
-    "targetMenu": "Só o cardápio (leitura)"
+    "targetMenu": "Só o cardápio (leitura)",
+    "boardTitle": "Ecrã de pedidos prontos",
+    "boardHint": "Uma TV na loja mostra os números dos pedidos do quiosque e para levar: em preparação de um lado, prontos a levantar do outro, com um aviso sonoro.",
+    "boardStep1": "Abra este link no navegador da TV, em ecrã inteiro.",
+    "boardStep2": "Toque no ecrã uma vez para ativar o som."
   },
   "settings": {
     "pageTitle": "Definições de pedidos por QR",
@@ -133,7 +137,25 @@
     "chooseUser": "Escolha um funcionário",
     "escalation": "Ficar vermelho após (minutos)",
     "escalationHint": "Uma chamada que ninguém atende neste tempo fica vermelha e avisa o gerente.",
-    "saved": "Definições de QR guardadas"
+    "saved": "Definições de QR guardadas",
+    "tableMode": "O que o QR da mesa permite?",
+    "tableModes": {
+      "menu_and_call": "Apenas chamar o garçom e ver o cardápio",
+      "menu_and_callHint": "Os clientes podem chamar o garçom, pedir serviço ou a conta e ver o cardápio, mas não pedem pratos sozinhos.",
+      "order": "Chamar o garçom e pedir pelo cardápio",
+      "orderHint": "Tudo o que está acima, e os clientes também podem escolher pratos e enviar o pedido pelo celular."
+    },
+    "orderStart": "Quando os clientes podem pedir?",
+    "orderStarts": {
+      "anytime": "Imediatamente, sem esperar o garçom",
+      "anytimeHint": "Os clientes podem pedir mesmo numa mesa vazia; o pedido chega ao garçom, que abre a mesa e o aceita.",
+      "after_waiter_opens": "Depois que o garçom abrir a mesa",
+      "after_waiter_opensHint": "Os clientes veem o cardápio e podem pedir assim que o garçom abre um pedido na mesa."
+    },
+    "modeNotConnected": "Ainda não conectado",
+    "modePendingTitle": "As opções do QR da mesa ainda não estão conectadas",
+    "modePendingHint": "O servidor precisa adicionar estes dois campos. As demais configurações do QR das mesas foram salvas.",
+    "savedWithoutMode": "Configurações salvas, exceto as opções do QR da mesa (ainda não conectadas)."
   },
   "waiters": {
     "title": "Quem atende cada secção",
@@ -280,7 +302,8 @@
     "refundResolveHint": "Use depois de reembolsar o cliente por conta própria (pelo serviço da leitora de cartão).",
     "note": "O que você fez?",
     "refundResolve": "Marcar como resolvido",
-    "refundResolved": "Reembolso marcado como resolvido"
+    "refundResolved": "Reembolso marcado como resolvido",
+    "cardSimulator": "Simulador de leitor de cartão (dev)"
   },
   "service": {
     "title": "Atendimento à mesa",
@@ -376,7 +399,7 @@
     "enabled": "Aceitar reservas online",
     "enabledHint": "Desligado: o link de reserva informa que as reservas estão encerradas.",
     "open": "Primeira reserva às",
-    "close": "Última reserva até as",
+    "close": "Horário de fechamento",
     "slot": "Horários a cada (minutos)",
     "slotHint": "Por exemplo 30 para 19:00, 19:30, 20:00…",
     "duration": "Uma reserva dura (minutos)",
@@ -426,7 +449,10 @@
       "advance": "Digite dias inteiros de 0 a 365.",
       "notice": "Digite minutos inteiros de 0 a 10080.",
       "capacity": "Digite um número inteiro de 1 a 100."
-    }
+    },
+    "closeHint": "Último horário que o cliente vê: {{time}}, para a reserva terminar antes do fechamento.",
+    "closeHintNone": "A duração da reserva é maior que o horário de reservas, então nenhum horário aparecerá.",
+    "codeLabel": "Código da reserva {{code}}"
   },
   "online": {
     "title": "Pedidos online",
@@ -531,7 +557,7 @@
     "posTitle": "No POS",
     "posHint": "Onde chegam os pedidos online.",
     "terminal": "Dispositivo POS",
-    "terminalHint": "Precisa de um turno aberto para receber pedidos.",
+    "terminalHint": "O caixa onde os pedidos online chegam e tocam. Quem aceita fica com o pedido no seu nome e o envia à cozinha.",
     "user": "Os pedidos entram como",
     "userHint": "Um funcionário autorizado a fazer pedidos nesta unidade.",
     "notSet": "Não definido",
@@ -540,7 +566,9 @@
       "prep": "Digite minutos inteiros de 0 a 1440.",
       "days": "Digite dias inteiros de 0 a 60.",
       "amount": "Digite um valor maior que 0, com até 3 casas decimais."
-    }
+    },
+    "unsaved": "Você tem alterações não salvas. Elas só valem para os pedidos online depois de salvar.",
+    "allSaved": "Todas as alterações salvas."
   },
   "branding": {
     "hint": "A aparência (modelo, logotipo, cores, fontes) vem da identidade do cardápio.",

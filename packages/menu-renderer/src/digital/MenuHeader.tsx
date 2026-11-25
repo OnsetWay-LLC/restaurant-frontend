@@ -2,13 +2,18 @@ import {
   forwardRef,
   useEffect,
   useRef,
+  useState,
 } from "react";
 
 import type {
   ComponentType,
+  RefObject,
 } from "react";
 
 import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   Languages,
   ShoppingBag,
 } from "lucide-react";
@@ -56,14 +61,73 @@ export interface MenuBarProps {
   onOpenCart: () => void;
   otherLanguage: { code: string; label: string } | null;
   onSwitchLanguage: () => void;
+
+  /*
+   * A way back out of the menu (the table QR's
+   * start screen), at the start of the bar.
+   */
+  onBack?: () => void;
+}
+
+/*
+ * Which ends of the section strip still hide
+ * entries (RTL-aware: "start" is the reading
+ * start, whatever the scroll sign).
+ */
+function useStripEnds(box: RefObject<HTMLDivElement | null>, count: number) {
+  const [ends, setEnds] = useState({ start: false, end: false });
+
+  useEffect(() => {
+    const scroller = box.current?.querySelector<HTMLElement>(".mr-scroll");
+
+    if (!scroller) {
+      return;
+    }
+
+    const measure = () => {
+      const room = scroller.scrollWidth - scroller.clientWidth;
+      const moved = Math.abs(scroller.scrollLeft);
+      const next = { start: room > 2 && moved > 2, end: room > 2 && moved < room - 2 };
+
+      setEnds((now) => (now.start === next.start && now.end === next.end ? now : next));
+    };
+
+    measure();
+    scroller.addEventListener("scroll", measure, { passive: true });
+
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+
+    observer?.observe(scroller);
+
+    return () => {
+      scroller.removeEventListener("scroll", measure);
+      observer?.disconnect();
+    };
+  }, [box, count]);
+
+  return ends;
 }
 
 export const MenuBar = forwardRef<HTMLButtonElement, MenuBarProps>(function MenuBar(
-  { showBrand = true, sections, activeId, onPick, chip, Nav, cartCount, onOpenCart, otherLanguage, onSwitchLanguage },
+  { showBrand = true, sections, activeId, onPick, chip, Nav, cartCount, onOpenCart, otherLanguage, onSwitchLanguage, onBack },
   cartRef,
 ) {
   const { t, mediaBase, ordering, brand } = useDigital();
   const strip = useRef<HTMLDivElement>(null);
+  const ends = useStripEnds(strip, sections.length);
+
+  // "next" moves toward the reading end: left in Arabic, right in English
+  const slide = (toward: 1 | -1) => {
+    const scroller = strip.current?.querySelector<HTMLElement>(".mr-scroll");
+
+    if (!scroller) {
+      return;
+    }
+
+    const rtl = getComputedStyle(scroller).direction === "rtl";
+
+    scroller.scrollBy({ left: toward * (rtl ? -1 : 1) * scroller.clientWidth * 0.7, behavior: "smooth" });
+  };
   const logo = mediaUrl(brand.logoUrl, mediaBase);
   const shows = showsOf(brand.mark, Boolean(logo));
 
@@ -86,6 +150,16 @@ export const MenuBar = forwardRef<HTMLButtonElement, MenuBarProps>(function Menu
   return (
     <div className="sticky top-0 z-30 border-b border-(--mr-border) bg-(--mr-bg)/95 backdrop-blur-md">
       <div className="flex items-center gap-2 px-4 pt-2.5">
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label={t("header.back")}
+            className="-ms-1.5 flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-(--mr-primary-soft)"
+          >
+            <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden="true" />
+          </button>
+        )}
         <div
           aria-hidden={!showBrand}
           className={`flex min-w-0 flex-1 items-center gap-2 transition-all duration-300 ${showBrand ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"}`}
@@ -119,7 +193,7 @@ export const MenuBar = forwardRef<HTMLButtonElement, MenuBarProps>(function Menu
             type="button"
             onClick={onOpenCart}
             aria-label={t("header.openCart")}
-            className="relative flex size-9 items-center justify-center rounded-full bg-(--mr-primary) text-(--mr-on-primary)"
+            className="relative flex size-9 items-center justify-center rounded-full bg-(--mr-primary) text-(--mr-on-primary) @min-[64rem]/mr:hidden"
           >
             <ShoppingBag className="size-[1.1rem]" aria-hidden="true" />
             {cartCount > 0 && (
@@ -131,7 +205,35 @@ export const MenuBar = forwardRef<HTMLButtonElement, MenuBarProps>(function Menu
         )}
       </div>
 
-      <nav ref={strip} aria-label={t("header.categories")}>
+      {/*
+        Wide: the strip sits in the middle when it fits; when it
+        doesn't, arrows at its ends move it (phones just swipe).
+      */}
+      <nav ref={strip} aria-label={t("header.categories")} className="relative @min-[60rem]:*:justify-center-safe">
+        {ends.start && (
+          <button
+            type="button"
+            onClick={() => slide(-1)}
+            aria-label={t("header.prevSections")}
+            className="absolute inset-y-0 start-0 z-10 hidden w-12 items-center justify-start bg-linear-to-r from-(--mr-bg) from-50% to-transparent ps-1.5 @min-[40rem]:flex rtl:bg-linear-to-l"
+          >
+            <span className="flex size-8 items-center justify-center rounded-full bg-(--mr-surface) shadow ring-1 ring-(--mr-border)">
+              <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+            </span>
+          </button>
+        )}
+        {ends.end && (
+          <button
+            type="button"
+            onClick={() => slide(1)}
+            aria-label={t("header.nextSections")}
+            className="absolute inset-y-0 end-0 z-10 hidden w-12 items-center justify-end bg-linear-to-l from-(--mr-bg) from-50% to-transparent pe-1.5 @min-[40rem]:flex rtl:bg-linear-to-r"
+          >
+            <span className="flex size-8 items-center justify-center rounded-full bg-(--mr-surface) shadow ring-1 ring-(--mr-border)">
+              <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+            </span>
+          </button>
+        )}
         {Nav ? (
           <Nav sections={sections} activeId={activeId} onPick={onPick} />
         ) : (

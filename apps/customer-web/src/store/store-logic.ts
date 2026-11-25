@@ -1030,3 +1030,77 @@ export function readPlace(raw: string | null): { latitude: number; longitude: nu
     return null;
   }
 }
+
+// ---------- /order with no branch ----------
+/*
+ * /order with no branch: straight into a store.
+ * The branch the guest used last (if it still
+ * sells online), else the first one; none →
+ * null (the "not taking orders" page).
+ */
+export function entryBranch(rows: readonly BranchCard[], remembered: string | null): string | null {
+  if (!rows.length) return null;
+
+  return rows.find((row) => row.code === remembered)?.code ?? rows[0].code;
+}
+
+// ---------- the checkout, step by step ----------
+export const CHECKOUT_STEPS = ["type", "branch", "address", "contact", "review"] as const;
+
+export type CheckoutStep = (typeof CHECKOUT_STEPS)[number];
+
+/*
+ * The steps this guest walks, in order:
+ * - type: only when the branch takes more than
+ *   one way (else it is set by itself);
+ * - branch: pickup from one of several branches
+ *   (nearest first). A delivery never asks: the
+ *   address picks the branch that delivers there;
+ * - address: delivery only;
+ * - contact: a guest only (a customer's name and
+ *   phone are on their account);
+ * - review: always last.
+ */
+export function checkoutSteps({ branchCount, typeCount, orderType, isGuest }: { branchCount: number; typeCount: number; orderType: OrderType | null; isGuest: boolean }): CheckoutStep[] {
+  return CHECKOUT_STEPS.filter((step) => {
+    if (step === "type") return typeCount > 1;
+    if (step === "branch") return orderType === "pickup" && branchCount > 1;
+    if (step === "address") return orderType === "delivery";
+    if (step === "contact") return isGuest;
+
+    return true;
+  });
+}
+
+/*
+ * The step in the address bar, if it is one of
+ * this guest's; one that dropped out (signed in
+ * on "contact", switched to pickup on
+ * "address") → the next one still there; none
+ * asked → the first.
+ */
+export function currentStep(steps: readonly CheckoutStep[], asked: string | null): CheckoutStep {
+  const at = CHECKOUT_STEPS.indexOf(asked as CheckoutStep);
+
+  if (at < 0) return steps[0] ?? "review";
+
+  return CHECKOUT_STEPS.slice(at).find((step) => steps.includes(step)) ?? "review";
+}
+
+/*
+ * "Arrives in about…" / "Ready in about…": what
+ * the restaurant promised, as it set it —
+ * - delivery: the delivery zone's own time
+ *   ("مدة التوصيل", the quote's eta), from the
+ *   order to the door;
+ * - pickup: the branch's "ready in at least".
+ * Nothing set (or scheduled for later) → null.
+ */
+export function readyMinutes({ orderType, prepMinutes, deliveryMinutes, scheduled }: { orderType: OrderType | null; prepMinutes: number; deliveryMinutes: number | null; scheduled: boolean }): number | null {
+  if (scheduled || !orderType) return null;
+
+  const minutes = orderType === "delivery" ? deliveryMinutes : prepMinutes;
+  const rounded = Math.round(Number(minutes ?? 0));
+
+  return Number.isFinite(rounded) && rounded > 0 ? rounded : null;
+}

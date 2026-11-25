@@ -32,12 +32,19 @@ import {
   FormField,
   InfoBanner,
   Input,
+  MapLinkField,
   PageHeader,
   SegmentedControl,
   Skeleton,
   Textarea,
   toast,
 } from "@onsetway/ui";
+
+import {
+  pointOfInputs,
+  resolveMapLink,
+  useMapLinkLabels,
+} from "../../lib/map-link";
 
 import {
   FormSheet,
@@ -92,6 +99,10 @@ import {
 import {
   EmptyLine,
 } from "./marketing-ui";
+
+import {
+  publicOrigin,
+} from "../dining/dining-common";
 
 /*
  * ------------------------------------------
@@ -175,8 +186,8 @@ function SettingsForm({
       <Section title={t("geo.settings.links")} description={t("geo.settings.linksHint")}>
         {textField("public_base_url", true)}
         {textField("optout_url_template", true)}
-        {canManage && values.optout_url_template !== guestOptoutUrl(window.location.origin) && (
-          <Button type="button" variant="outline" size="sm" onClick={() => set("optout_url_template", guestOptoutUrl(window.location.origin))}>
+        {canManage && values.optout_url_template !== guestOptoutUrl(publicOrigin()) && (
+          <Button type="button" variant="outline" size="sm" onClick={() => set("optout_url_template", guestOptoutUrl(publicOrigin()))}>
             {t("geo.settings.useGuestPage")}
           </Button>
         )}
@@ -260,6 +271,7 @@ function FenceSheet({
   const dirty = Object.keys(body).length > 0;
   const shown = (key: keyof FenceValues) => (tried && problems[key] ? t(problems[key] ?? "") : undefined);
   const set = <K extends keyof FenceValues>(key: K, value: FenceValues[K]) => setValues((current) => ({ ...current, [key]: value }));
+  const mapLinkLabels = useMapLinkLabels();
 
   return (
     <FormSheet
@@ -287,6 +299,13 @@ function FenceSheet({
       }}
     >
       <SwitchRow label={t("geo.fences.active")} hint={t("geo.fences.activeHint")} checked={values.is_active} onChange={(next) => set("is_active", next)} />
+      <MapLinkField
+        id="geo-fence-map-link"
+        labels={mapLinkLabels}
+        resolveShortLink={resolveMapLink}
+        current={pointOfInputs(values.latitude, values.longitude)}
+        onLocate={(point) => setValues((current) => ({ ...current, latitude: String(point.latitude), longitude: String(point.longitude) }))}
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField id="geo-fence-lat" label={t("geo.fences.latitude")} error={shown("latitude")}>
           <Input id="geo-fence-lat" inputMode="decimal" dir="ltr" value={values.latitude} onChange={(event) => set("latitude", event.target.value)} />

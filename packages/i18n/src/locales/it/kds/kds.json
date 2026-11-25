@@ -12,7 +12,8 @@
   "view": "Vista",
   "views": {
     "live": "In diretta",
-    "archive": "Archivio"
+    "archive": "Archivio",
+    "recipes": "Ricette"
   },
   "filter": "Mostra",
   "filters": {
@@ -382,6 +383,49 @@
       "storedHere": "Salvato solo su questo dispositivo.",
       "testTitle": "Pagina di prova",
       "testPaper": "Carta: {{paper}}"
+    }
+  },
+  "recipe": {
+    "open": "Ricetta di {{name}}",
+    "forDishes_one": "Quantità per {{count}} piatto",
+    "forDishes_other": "Quantità per {{count}} piatti",
+    "forBatches_one": "Quantità per {{count}} lotto",
+    "forBatches_other": "Quantità per {{count}} lotti",
+    "photo": "Foto del piatto",
+    "prep_one": "Preparazione {{count}} min",
+    "prep_other": "Preparazione {{count}} min",
+    "cook_one": "Cottura {{count}} min",
+    "cook_other": "Cottura {{count}} min",
+    "version": "Versione {{no}}",
+    "portion": "Porzione:",
+    "portionRange": "da {{min}} a {{max}}",
+    "vessel": "Servire in:",
+    "howManyDishes": "Quanti piatti?",
+    "howManyBatches": "Quanti lotti?",
+    "less": "Meno",
+    "more": "Più",
+    "ingredients": "Ingredienti",
+    "optional": "facoltativo",
+    "steps": "Preparazione",
+    "noSteps": "Nessun passaggio di preparazione",
+    "noStepsHint": "Lo chef li aggiunge nella pagina della ricetta, in «Scheda di impiattamento». Nel frattempo segui le istruzioni di impiattamento qui sotto.",
+    "plating": "Impiattamento",
+    "search": "Cerca ricette",
+    "kind": "Tipo di ricetta",
+    "kinds": {
+      "all": "Tutte",
+      "menu": "Piatti",
+      "prep": "Preparazioni"
+    },
+    "bookEmpty": "Nessuna ricetta approvata per questa filiale",
+    "bookEmptyHint": "Una ricetta compare qui dopo l’approvazione in «Approvazioni ricette».",
+    "problem": {
+      "denied": "Non puoi vedere le ricette",
+      "deniedHint": "Chiedi al titolare di dare al ruolo cucina il permesso di vedere le ricette.",
+      "notApproved": "Nessuna ricetta approvata per questo piatto",
+      "notApprovedHint": "Quando la ricetta sarà approvata comparirà qui con ingredienti e passaggi.",
+      "failed": "Impossibile caricare la ricetta",
+      "failedHint": "Controlla la connessione e riprova."
     }
   }
 }

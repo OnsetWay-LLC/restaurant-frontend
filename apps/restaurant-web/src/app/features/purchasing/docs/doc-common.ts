@@ -72,6 +72,8 @@ export const KNOWN_EVENTS = [
   "rejected",
   "sent",
   "quote_recorded",
+  "supplier_replied",
+  "supplier_file_uploaded",
   "awarded",
   "cancelled",
   "closed",

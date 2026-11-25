@@ -67,7 +67,11 @@
       "description": {
         "inv_voucher": "Son seviye sizseniz fiş kaydedilir ve stok hemen hareket eder.",
         "trf_transfer": "Son seviye sizseniz transfer onaylanır ve sevk edilebilir.",
-        "inv_stock_count": "Son seviye sizseniz sayım kaydedilir ve farklar düzeltmeye dönüşür."
+        "inv_stock_count": "Son seviye sizseniz sayım kaydedilir ve farklar düzeltmeye dönüşür.",
+        "pur_request": "Sizin seviyeniz sonuncuysa talep onaylanır ve satın alma siparişine ya da teklif talebine dönüştürülebilir.",
+        "pur_order": "Sizin seviyeniz sonuncuysa sipariş onaylanır ve tedarikçiye gönderilebilir.",
+        "pur_invoice": "Sizin seviyeniz sonuncuysa fatura onaylanır ve kaydedilebilir.",
+        "other": "Sizin seviyeniz sonuncuysa belge onaylanır."
       }
     },
     "reject": {
@@ -78,7 +82,11 @@
       "description": {
         "inv_voucher": "Fiş nedeninizle birlikte taslağa döner. Yeniden gönderildiğinde imzalar baştan başlar.",
         "trf_transfer": "Transfer reddedilir ve talep eden nedeninizi görür.",
-        "inv_stock_count": "Sayım nedeninizle birlikte yeniden sayıma açılır. Yeniden gönderildiğinde imzalar baştan başlar."
+        "inv_stock_count": "Sayım nedeninizle birlikte yeniden sayıma açılır. Yeniden gönderildiğinde imzalar baştan başlar.",
+        "pur_request": "Talep, gerekçenizle birlikte talep edene geri döner.",
+        "pur_order": "Sipariş, gerekçenizle birlikte taslağa döner.",
+        "pur_invoice": "Fatura gerekçenizle geri döner ve kaydedilmez.",
+        "other": "Belge gerekçenizle geri döner."
       }
     },
     "namedPeople_one": "{{count}} isimli kişi",

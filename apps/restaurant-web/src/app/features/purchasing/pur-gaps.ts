@@ -10,6 +10,10 @@ import {
   type Page,
 } from "./pur-api";
 
+import {
+  createIdempotencyKey,
+} from "../../lib/idempotency";
+
 /*
  * ==========================================
  * PURCHASING GAPS (PUR Gaps Addendum 1.0 + Z2 §2, §5)
@@ -384,7 +388,7 @@ export function useRemoveOverride() {
  * payment to allocate): the same target reuses
  * its key on a retry or a double click.
  */
-export function intentKey(keys: Map<string, string>, target: string, make: () => string = () => crypto.randomUUID()): string {
+export function intentKey(keys: Map<string, string>, target: string, make: () => string = () => createIdempotencyKey()): string {
   const known = keys.get(target);
 
   if (known) return known;
@@ -394,4 +398,48 @@ export function intentKey(keys: Map<string, string>, target: string, make: () =>
   keys.set(target, key);
 
   return key;
+}
+
+/*
+ * Posting 2026-11 — server codes with a
+ * purchasing message (key under the
+ * purchasing namespace + its values):
+ *   FREE_QTY_NEEDS_RECEIPT_LINE  free qty on a
+ *                                service line
+ *   RETURN_HAS_REFUND            a cash refund is
+ *                                linked: void it
+ *                                before reversing
+ *   RETURN_NOT_POSTED            refund / reverse a
+ *                                return not posted
+ *   REFUND_EXCEEDS_CREDIT        more than is left
+ *                                (refundable_amount)
+ *   REFUND_SUPPLIER_MISMATCH,
+ *   DEBIT_NOTE_NOT_OF_RETURN,
+ *   REFUND_LINK_INVALID          the link is wrong
+ * null = not one of these.
+ */
+const POSTING_ERRORS: Record<string, string> = {
+  FREE_QTY_NEEDS_RECEIPT_LINE: "invoices.errors.freeNeedsReceipt",
+  RETURN_HAS_REFUND: "returns.errors.hasRefund",
+  RETURN_NOT_POSTED: "returns.errors.notPosted",
+  REFUND_EXCEEDS_CREDIT: "returns.errors.exceedsCredit",
+  REFUND_SUPPLIER_MISMATCH: "returns.errors.supplierMismatch",
+  DEBIT_NOTE_NOT_OF_RETURN: "returns.errors.linkInvalid",
+  REFUND_LINK_INVALID: "returns.errors.linkInvalid",
+};
+
+export function postingError(error: unknown): { key: string; values: Record<string, string | number> } | null {
+  const apiError = toApiError(error);
+  const key = apiError.code ? POSTING_ERRORS[apiError.code] : undefined;
+
+  if (!key) return null;
+
+  if (apiError.code === "REFUND_EXCEEDS_CREDIT") {
+    const raw = apiError.data?.refundable_amount;
+    const left = typeof raw === "string" || typeof raw === "number" ? Number(raw) : Number.NaN;
+
+    return { key: Number.isFinite(left) ? key : "returns.errors.exceedsCreditNoAmount", values: Number.isFinite(left) ? { amount: left } : {} };
+  }
+
+  return { key, values: {} };
 }

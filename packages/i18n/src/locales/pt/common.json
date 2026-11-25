@@ -164,5 +164,74 @@
     "hint": "Com o código do país, ex. +962 79 123 4567.",
     "invalid": "Digite o número com o código do país: + e 7–15 dígitos.",
     "legacy": "Salvo no formato antigo. Será salvo no formato internacional ao salvar."
+  },
+  "bookingMessage": {
+    "people_one": "1 pessoa",
+    "people_other": "{{count}} pessoas",
+    "composer": {
+      "ready": "Mensagens prontas",
+      "language": "Idioma da mensagem",
+      "text": "Mensagem",
+      "fieldsHint": "Toque num dado para inseri-lo no cursor (uma vez); toque de novo para removê-lo. Ele é preenchido para cada cliente.",
+      "preview": "Como o cliente vai ver",
+      "empty": "Escreva uma mensagem ou escolha uma pronta.",
+      "addField": "Adicionar {{field}} à mensagem",
+      "removeField": "Remover {{field}} da mensagem",
+      "custom": "Mensagem personalizada"
+    },
+    "fields": {
+      "name": "Nome do cliente",
+      "phone": "Número do cliente",
+      "restaurant": "Nome do restaurante",
+      "date": "Dia",
+      "time": "Hora",
+      "people": "Pessoas",
+      "code": "Código da reserva",
+      "table": "Mesa"
+    },
+    "presets": {
+      "formal": {
+        "label": "Formal",
+        "text": "Olá {name},\nconfirmamos sua reserva no {restaurant} em {date} às {time} para {people}.\nCódigo da reserva: {code}\nVocê virá? Responda \"sim\" para confirmar ou avise se seus planos mudarem."
+      },
+      "friendly": {
+        "label": "Amigável",
+        "text": "Oi {name} 👋\nSua mesa no {restaurant} está reservada para {date} às {time} ({people}). Até lá? ✅"
+      },
+      "reminder": {
+        "label": "Lembrete",
+        "text": "Lembrete do {restaurant}: sua reserva é hoje às {time} para {people}.\nSe seus planos mudarem, responda para liberarmos a mesa. Código {code}."
+      },
+      "short": {
+        "label": "Curta",
+        "text": "{restaurant}: você confirma sua reserva em {date} às {time}? Código {code}"
+      }
+    },
+    "contact": {
+      "call": "Ligar",
+      "callNamed": "Ligar para {{name}}",
+      "whatsapp": "WhatsApp",
+      "whatsappNamed": "Enviar WhatsApp para {{name}}",
+      "noPhone": "Sem número"
+    },
+    "sheet": {
+      "title": "Confirmar a reserva de {{name}} no WhatsApp",
+      "description": "Edite a mensagem se quiser; depois ela abre no WhatsApp deste aparelho para você enviar.",
+      "close": "Fechar",
+      "send": "Abrir no WhatsApp"
+    },
+    "settings": {
+      "title": "Mensagem de confirmação (WhatsApp)",
+      "hint": "A mensagem que a equipe envia para confirmar uma reserva. Escreva a sua ou comece de uma pronta; os dados de cada cliente são preenchidos.",
+      "default": "Nenhuma mensagem escrita: a mensagem “{{preset}}” é usada.",
+      "reset": "Começar pela mensagem formal",
+      "save": "Salvar mensagem",
+      "saved": "Mensagem de confirmação salva."
+    },
+    "sample": {
+      "name": "Ahmad",
+      "restaurant": "Seu restaurante",
+      "table": "Mesa 6"
+    }
   }
 }

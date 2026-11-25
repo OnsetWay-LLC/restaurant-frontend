@@ -165,7 +165,7 @@ export function OrderPage() {
 
   if (!order) {
     return failure ? (
-      <StoreShell branding={branding} name={name} title={t("order.title")} back="/order/account">
+      <StoreShell languages={menu?.menu.menu_languages} branding={branding} name={name} title={t("order.title")} back="/order/account">
         <Notice tone="error">{problem(failure)}</Notice>
         <Link to="/order/account" className={softClass}>{t("order.myOrders")}</Link>
       </StoreShell>
@@ -192,7 +192,7 @@ export function OrderPage() {
   };
 
   return (
-    <StoreShell branding={branding} name={name} title={t("order.number", { number: order.orderNo })} back={order.branch ? `/order/${encodeURIComponent(order.branch.code)}` : "/order"}>
+    <StoreShell languages={menu?.menu.menu_languages} branding={branding} name={name} title={t("order.number", { number: order.orderNo })} back={order.branch ? `/order/${encodeURIComponent(order.branch.code)}` : "/order"}>
       {placed && (
         <div className="flex flex-col items-center gap-2 py-2 text-center">
           <PartyPopper aria-hidden="true" className="size-12 text-(--mr-primary)" />

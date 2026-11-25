@@ -1,8 +1,4 @@
 import {
-  useState,
-} from "react";
-
-import {
   ArrowDownToLine,
   ArrowUpRight,
   Ban,
@@ -60,16 +56,9 @@ import {
 } from "../../accounting/accounting-permissions";
 
 import {
-  INV,
-} from "../../inventory/inventory-permissions";
-
-import {
   isolate,
 } from "../../inventory/inventory-format";
 
-import {
-  MovementSheet,
-} from "../../inventory/stock/components/MovementSheet";
 
 import {
   SupplierStatusBadge,
@@ -167,17 +156,16 @@ export function SupplierDetailPage() {
         ),
     });
 
+  /*
+   * Receiving from a supplier is a goods
+   * receipt (a stock movement with a supplier
+   * is refused: USE_GOODS_RECEIPT).
+   */
   const canReceive =
-    useCan(INV.movementCreate);
+    useCan(PUR.receiptView);
 
   const canSeeScore =
     useCan(PUR.reportView);
-
-  const [
-    receiving,
-    setReceiving,
-  ] =
-    useState(false);
 
   const notFound =
     query.isError &&
@@ -230,7 +218,9 @@ export function SupplierDetailPage() {
                   "active" && (
                   <Button
                     onClick={() =>
-                      setReceiving(true)
+                      navigate(
+                        "/purchasing/receipts",
+                      )
                     }
                   >
                     <ArrowDownToLine
@@ -402,19 +392,6 @@ export function SupplierDetailPage() {
 
       {actions.dialogs}
 
-      {receiving &&
-        supplier && (
-          <MovementSheet
-            onOpenChange={
-              setReceiving
-            }
-            defaults={{
-              type: "receive",
-              supplierId:
-                supplier.id,
-            }}
-          />
-        )}
     </>
   );
 }

@@ -38,6 +38,11 @@
         "label": "Magazzino di filiale",
         "short": "Filiale",
         "description": "Appartiene a una filiale — la sua cucina, il bar o il retro."
+      },
+      "store": {
+        "label": "Dispensa della filiale",
+        "short": "Dispensa",
+        "description": "Gli scaffali della filiale dentro il ristorante. Creata con la filiale; non si aggiunge a mano."
       }
     },
     "columns": {
@@ -184,7 +189,8 @@
       "success": "«{{name}}» è stato ripristinato.",
       "bannerTitle": "Questo magazzino è archiviato",
       "bannerHint": "È nascosto dagli elenchi e non utilizzabile finché non viene ripristinato."
-    }
+    },
+    "storeOf": "Dispensa — {{branch}}"
   },
   "detail": {
     "back": "Magazzini",
@@ -298,7 +304,7 @@
     "types": {
       "receive": {
         "label": "Carico",
-        "description": "È entrato stock (una consegna)."
+        "description": "Giacenza iniziale già presente."
       },
       "issue": {
         "label": "Scarico",
@@ -323,6 +329,10 @@
       "production": {
         "label": "Produzione",
         "description": "Un lotto fatto da una ricetta di preparazione, o il suo annullamento."
+      },
+      "supplier_return": {
+        "label": "Reso al fornitore",
+        "description": "Uscita di magazzino da un reso d'acquisto registrato (creata dal sistema)."
       }
     },
     "columns": {
@@ -447,7 +457,13 @@
         "explainer": "Un ricevimento è merce nuova dall'esterno del ristorante. Per spostare merce tra i tuoi magazzini usa una richiesta di trasferimento.",
         "noSupplierLinks": "«{{name}}» non riceve dai fornitori: la sua merce arriva con una richiesta di trasferimento.",
         "requestTransfer": "Richiedi un trasferimento verso questo magazzino",
-        "allowedSuppliers": "Fornitori che possono consegnare qui: {{names}}."
+        "allowedSuppliers": "Fornitori che possono consegnare qui: {{names}}.",
+        "useGoodsReceipt": "Il ricevimento da un fornitore si fa in Acquisti → Ricevimenti merce",
+        "openGoodsReceipts": "Apri ricevimenti merce"
+      },
+      "store": {
+        "title": "Va in: {{name}} — {{branch}}",
+        "hint": "Questa filiale non ha un magazzino, quindi la merce va sugli scaffali del ristorante. Scegli lo scaffale qui sotto."
       }
     },
     "reasonLine": "Nota: {{reason}}",
@@ -519,7 +535,12 @@
       "another": "Registrane un altro",
       "done": "Fatto",
       "shelf": "Scaffale {{shelf}}",
-      "entry": "Scrittura contabile"
+      "entry": "Scrittura contabile",
+      "voucher": "Buono automatico"
+    },
+    "docs": {
+      "voucher": "Buono",
+      "entry": "Scrittura"
     }
   },
   "items": {
@@ -575,7 +596,8 @@
       "batches": "Lotti e scadenze",
       "createdAt": "Creato",
       "updatedAt": "Ultimo aggiornamento",
-      "allowNegative": "Consenti scorte negative"
+      "allowNegative": "Consenti scorte negative",
+      "barcode": "Codice a barre (facoltativo)"
     },
     "scope": {
       "restaurant": {
@@ -619,7 +641,17 @@
         "baseUnitRequired": "Scegli l'unità di base."
       },
       "negativeOn": "Questo articolo può andare sotto zero, solo se lo consentono anche le impostazioni di magazzino.",
-      "negativeOff": "Non si può prelevare più di quanto c'è."
+      "negativeOff": "Non si può prelevare più di quanto c'è.",
+      "barcodeHint": "Scansiona o digita il codice dell’unità base. Quelli delle altre unità vanno nella scheda «Codici a barre d’acquisto» dell’articolo.",
+      "barcodeDetected": "Tipo rilevato: {{type}}. Viene salvato sull’unità base.",
+      "barcodeShape": "Usa da 3 a 60 lettere, cifre, «-» o «.».",
+      "barcodeFailed": "L’articolo è stato salvato, ma il codice non è stato aggiunto. Aggiungilo dalla scheda «Codici a barre d’acquisto».",
+      "barcodeTypes": {
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upc": "UPC",
+        "code128": "Code 128"
+      }
     },
     "archive": {
       "title": "Archiviare {{name}}?",
@@ -833,6 +865,13 @@
       "expired_one": "{{count}} scaduto",
       "expired_other": "{{count}} scaduti",
       "seeAll": "Vedi tutto"
+    },
+    "receiveKinds": {
+      "opening": "Giacenza iniziale",
+      "supplier": "Da un fornitore",
+      "supplierNamed": "Dal fornitore: {{name}}",
+      "transfer": "Trasferimento in entrata",
+      "adjustment": "Rettifica in eccesso"
     }
   },
   "settings": {
@@ -860,6 +899,11 @@
     "errors": {
       "daysWhole": "Inserisci un numero intero di giorni.",
       "daysMax": "Al massimo 3650 giorni."
+    },
+    "autoVoucher": {
+      "title": "Crea un buono automatico per i movimenti diretti",
+      "on": "Uno scarico, uno scarto, una rettifica o una giacenza iniziale crea da solo un buono registrato.",
+      "off": "I movimenti diretti non creano alcun buono."
     }
   },
   "locations": {
@@ -1217,7 +1261,13 @@
       "pendingTitle": "In attesa di approvazione",
       "pendingStep": "Livello {{n}} di {{total}} — {{name}}. Non modificabile durante l’attesa."
     },
-    "reservedShortfall": "Si possono scaricare solo {{available}}: {{reserved}} delle {{onHand}} a magazzino sono riservate (richieste {{requested}})."
+    "reservedShortfall": "Si possono scaricare solo {{available}}: {{reserved}} delle {{onHand}} a magazzino sono riservate (richieste {{requested}}).",
+    "automatic": {
+      "badge": "Automatico",
+      "noReference": "Automatico — senza numero di riferimento",
+      "noticeTitle": "Buono automatico",
+      "noticeDescription": "Il sistema ha creato e registrato da solo questo buono a partire da un movimento di magazzino diretto (scarico, scarto, rettifica o giacenza iniziale), quindi non ha un numero di riferimento."
+    }
   },
   "voucherTypes": {
     "title": "Tipi di buono",
@@ -1283,7 +1333,8 @@
       "open": "In conteggio",
       "posted": "Approvato",
       "cancelled": "Annullato",
-      "pending_approval": "In attesa di approvazione"
+      "pending_approval": "In attesa di approvazione",
+      "reversed": "Stornato"
     },
     "type": {
       "full": {
@@ -1383,7 +1434,9 @@
       "rejectedTitle": "Rifiutato — da ricontare",
       "rejectedDescription": "Motivo: {{reason}}. Correggi le quantità e invialo di nuovo.",
       "pendingTitle": "In attesa di approvazione",
-      "pendingStep": "Livello {{n}} di {{total}} — {{name}}. Le quantità non si possono cambiare durante l’attesa."
+      "pendingStep": "Livello {{n}} di {{total}} — {{name}}. Le quantità non si possono cambiare durante l’attesa.",
+      "reversedTitle": "Stornato {{date}}",
+      "reversedReason": "Motivo: {{reason}}"
     },
     "stats": {
       "counted": "Contate",
@@ -1428,6 +1481,14 @@
         "description": "Ogni riga deve essere contata. Il magazzino resta bloccato finché l’ultima firma registra l’inventario o viene annullato.",
         "confirm": "Invia",
         "success": "Inventario {{number}} inviato per approvazione."
+      },
+      "reverse": {
+        "button": "Storna inventario",
+        "title": "Stornare l'inventario {{number}}?",
+        "description": "Tutte le rettifiche di questo inventario e le registrazioni vengono stornate; i saldi tornano a prima dell'inventario. Non possibile se lo stock è stato usato dopo.",
+        "confirm": "Storna inventario",
+        "success": "Inventario {{number}} stornato.",
+        "insufficient": "Impossibile stornare: parte dello stock contato è stata usata dopo l'inventario."
       }
     },
     "add": {

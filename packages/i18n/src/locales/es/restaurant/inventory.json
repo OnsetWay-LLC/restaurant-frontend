@@ -38,6 +38,11 @@
         "label": "Almacén de sucursal",
         "short": "Sucursal",
         "description": "Pertenece a una sucursal — su cocina, barra o trastienda."
+      },
+      "store": {
+        "label": "Almacén de la sucursal",
+        "short": "Almacén",
+        "description": "Las estanterías de la sucursal dentro del restaurante. Se crea con la sucursal; no se añade a mano."
       }
     },
     "columns": {
@@ -184,7 +189,8 @@
       "success": "«{{name}}» se restauró.",
       "bannerTitle": "Este almacén está archivado",
       "bannerHint": "Está oculto en las listas y no se puede usar hasta restaurarlo."
-    }
+    },
+    "storeOf": "Almacén — {{branch}}"
   },
   "detail": {
     "back": "Almacenes",
@@ -298,7 +304,7 @@
     "types": {
       "receive": {
         "label": "Recepción",
-        "description": "Entró stock (una entrega)."
+        "description": "Existencias iniciales que ya había."
       },
       "issue": {
         "label": "Salida",
@@ -323,6 +329,10 @@
       "production": {
         "label": "Producción",
         "description": "Un lote hecho con una receta de preparación, o su cancelación."
+      },
+      "supplier_return": {
+        "label": "Devuelto al proveedor",
+        "description": "Salida de stock de una devolución de compra contabilizada (la crea el sistema)."
       }
     },
     "columns": {
@@ -447,7 +457,13 @@
         "explainer": "Una recepción es mercancía nueva de fuera del restaurante. Para mover mercancía entre tus almacenes, usa una solicitud de transferencia.",
         "noSupplierLinks": "«{{name}}» no recibe de proveedores: su mercancía llega por solicitud de transferencia.",
         "requestTransfer": "Solicitar una transferencia a este almacén",
-        "allowedSuppliers": "Proveedores que pueden entregar aquí: {{names}}."
+        "allowedSuppliers": "Proveedores que pueden entregar aquí: {{names}}.",
+        "useGoodsReceipt": "La recepción de un proveedor se hace en Compras → Recepciones de mercancía",
+        "openGoodsReceipts": "Abrir recepciones de mercancía"
+      },
+      "store": {
+        "title": "Va a: {{name}} — {{branch}}",
+        "hint": "Esta sucursal no tiene almacén general, así que la mercancía va a las estanterías del restaurante. Elige la estantería abajo."
       }
     },
     "reasonLine": "Nota: {{reason}}",
@@ -519,7 +535,12 @@
       "another": "Registrar otro",
       "done": "Listo",
       "shelf": "Estante {{shelf}}",
-      "entry": "Asiento contable"
+      "entry": "Asiento contable",
+      "voucher": "Vale automático"
+    },
+    "docs": {
+      "voucher": "Vale",
+      "entry": "Asiento"
     }
   },
   "items": {
@@ -575,7 +596,8 @@
       "batches": "Lotes y caducidad",
       "createdAt": "Creado",
       "updatedAt": "Última actualización",
-      "allowNegative": "Permitir stock negativo"
+      "allowNegative": "Permitir stock negativo",
+      "barcode": "Código de barras (opcional)"
     },
     "scope": {
       "restaurant": {
@@ -619,7 +641,17 @@
         "baseUnitRequired": "Elige la unidad base."
       },
       "negativeOn": "Este artículo puede quedar bajo cero, solo si los ajustes de inventario también lo permiten.",
-      "negativeOff": "No se puede sacar más de lo que hay."
+      "negativeOff": "No se puede sacar más de lo que hay.",
+      "barcodeHint": "Escanea o escribe el código de la unidad base. Los de otras unidades van en la pestaña «Códigos de compra» del artículo.",
+      "barcodeDetected": "Tipo detectado: {{type}}. Se guarda en la unidad base.",
+      "barcodeShape": "Usa de 3 a 60 letras, dígitos, «-» o «.».",
+      "barcodeFailed": "El artículo se guardó, pero el código no se añadió. Añádelo desde la pestaña «Códigos de compra» del artículo.",
+      "barcodeTypes": {
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upc": "UPC",
+        "code128": "Code 128"
+      }
     },
     "archive": {
       "title": "¿Archivar {{name}}?",
@@ -833,6 +865,13 @@
       "expired_one": "{{count}} caducado",
       "expired_other": "{{count}} caducados",
       "seeAll": "Ver todo"
+    },
+    "receiveKinds": {
+      "opening": "Existencias iniciales",
+      "supplier": "De un proveedor",
+      "supplierNamed": "Del proveedor: {{name}}",
+      "transfer": "Transferencia entrante",
+      "adjustment": "Ajuste por sobrante"
     }
   },
   "settings": {
@@ -860,6 +899,11 @@
     "errors": {
       "daysWhole": "Introduce un número entero de días.",
       "daysMax": "Como máximo 3650 días."
+    },
+    "autoVoucher": {
+      "title": "Crear un vale automático para los movimientos directos",
+      "on": "Una salida, merma, ajuste o existencias iniciales crea por sí sola un vale contabilizado.",
+      "off": "Los movimientos directos no crean ningún vale."
     }
   },
   "locations": {
@@ -1217,7 +1261,13 @@
       "pendingTitle": "Pendiente de aprobación",
       "pendingStep": "Nivel {{n}} de {{total}} — {{name}}. No se puede editar mientras espera."
     },
-    "reservedShortfall": "Solo se pueden sacar {{available}}: {{reserved}} de las {{onHand}} en existencia están reservadas (se pidieron {{requested}})."
+    "reservedShortfall": "Solo se pueden sacar {{available}}: {{reserved}} de las {{onHand}} en existencia están reservadas (se pidieron {{requested}}).",
+    "automatic": {
+      "badge": "Automático",
+      "noReference": "Automático — sin número de referencia",
+      "noticeTitle": "Vale automático",
+      "noticeDescription": "El sistema creó y contabilizó este vale por sí solo a partir de un movimiento de existencias directo (salida, merma, ajuste o existencias iniciales), por eso no tiene número de referencia."
+    }
   },
   "voucherTypes": {
     "title": "Tipos de vale",
@@ -1283,7 +1333,8 @@
       "open": "Contando",
       "posted": "Aprobado",
       "cancelled": "Cancelado",
-      "pending_approval": "Pendiente de aprobación"
+      "pending_approval": "Pendiente de aprobación",
+      "reversed": "Revertido"
     },
     "type": {
       "full": {
@@ -1383,7 +1434,9 @@
       "rejectedTitle": "Rechazado — contar de nuevo",
       "rejectedDescription": "Motivo: {{reason}}. Corrige las cantidades y envíalo de nuevo.",
       "pendingTitle": "Pendiente de aprobación",
-      "pendingStep": "Nivel {{n}} de {{total}} — {{name}}. Las cantidades no se pueden cambiar mientras espera."
+      "pendingStep": "Nivel {{n}} de {{total}} — {{name}}. Las cantidades no se pueden cambiar mientras espera.",
+      "reversedTitle": "Revertido {{date}}",
+      "reversedReason": "Motivo: {{reason}}"
     },
     "stats": {
       "counted": "Contadas",
@@ -1428,6 +1481,14 @@
         "description": "Todas las líneas deben estar contadas. El almacén sigue congelado hasta que la última firma contabilice el inventario o se cancele.",
         "confirm": "Enviar",
         "success": "Inventario {{number}} enviado a aprobación."
+      },
+      "reverse": {
+        "button": "Revertir conteo",
+        "title": "¿Revertir el conteo {{number}}?",
+        "description": "Se revierten todos los ajustes de este conteo y sus asientos; los saldos vuelven a como estaban antes. No es posible si el stock se usó después.",
+        "confirm": "Revertir conteo",
+        "success": "Conteo {{number}} revertido.",
+        "insufficient": "No se puede revertir: parte del stock contado se usó después del conteo."
       }
     },
     "add": {

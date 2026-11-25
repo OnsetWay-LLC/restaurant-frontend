@@ -18,6 +18,10 @@ import type {
   UserMenuItem,
 } from "@onsetway/ui";
 
+import {
+  PageGuideContext,
+} from "@onsetway/ui";
+
 import type {
   NavigationItem,
 } from "./navigation";
@@ -38,6 +42,10 @@ import type {
 import {
   useSidebarState,
 } from "./hooks/use-sidebar-state";
+
+import {
+  RouteGuide,
+} from "../templates/PageGuideButton";
 
 export interface RestaurantAppShellProps {
   /*
@@ -282,7 +290,11 @@ onThemeChange={
             className="mb-5"
           />
 
-          <Outlet />
+          {/* Every page header gets its route's
+              (?) guide (restaurant/guides). */}
+          <PageGuideContext.Provider value={<RouteGuide />}>
+            <Outlet />
+          </PageGuideContext.Provider>
         </main>
       </div>
     </div>

@@ -5,6 +5,7 @@ import {
 import {
   PanelLeftClose,
   PanelLeftOpen,
+  Search,
 } from "lucide-react";
 
 import {
@@ -40,6 +41,10 @@ import {
 import {
   SidebarNavItem,
 } from "./SidebarNavItem";
+
+import {
+  SidebarSearch,
+} from "./SidebarSearch";
 
 export interface RestaurantSidebarProps {
   navigation:
@@ -120,6 +125,81 @@ export function RestaurantSidebar({
       );
     }
   }, [activeSection, unfold]);
+
+  const groupsList = (
+    <>
+      {groups.map(
+          (group) => {
+            const sectionKey =
+              group.sectionKey;
+
+            const open =
+              !sectionKey ||
+              collapsed ||
+              !isFolded(
+                sectionKey,
+              );
+
+            const listId =
+              `sidebar-section-${sectionKey ?? "root"}`;
+
+            return (
+              <div
+                key={
+                  sectionKey ??
+                  "root"
+                }
+              >
+                {sectionKey && (
+                  <NavSectionHeader
+                    label={t(
+                      `navigation.sections.${sectionKey}`,
+                    )}
+                    open={open}
+                    onToggle={() =>
+                      toggle(
+                        sectionKey,
+                      )
+                    }
+                    controlsId={listId}
+                    collapsed={collapsed}
+                  />
+                )}
+
+                {open && (
+                  <div
+                    id={listId}
+                    className="
+                      mt-1
+                      space-y-1
+                    "
+                  >
+                    {group.items.map(
+                      (item) => (
+                        <SidebarNavItem
+                          key={
+                            item.key
+                          }
+                          item={
+                            item
+                          }
+                          collapsed={
+                            collapsed
+                          }
+                          onNavigate={
+                            onNavigate
+                          }
+                        />
+                      ),
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          },
+        )}
+    </>
+  );
 
   return (
     <aside
@@ -205,75 +285,24 @@ export function RestaurantSidebar({
           scrollbar-none
         "
       >
-        {groups.map(
-          (group) => {
-            const sectionKey =
-              group.sectionKey;
+        {collapsed && (
+          <IconButton
+            variant="ghost"
+            size="md"
+            icon={<Search />}
+            aria-label={t("navigation.search.label")}
+            onClick={onToggle}
+            className="mx-auto mb-2 flex text-sidebar-fg hover:bg-white/5 hover:text-sidebar-fg-active"
+          />
+        )}
 
-            const open =
-              !sectionKey ||
-              collapsed ||
-              !isFolded(
-                sectionKey,
-              );
-
-            const listId =
-              `sidebar-section-${sectionKey ?? "root"}`;
-
-            return (
-              <div
-                key={
-                  sectionKey ??
-                  "root"
-                }
-              >
-                {sectionKey && (
-                  <NavSectionHeader
-                    label={t(
-                      `navigation.sections.${sectionKey}`,
-                    )}
-                    open={open}
-                    onToggle={() =>
-                      toggle(
-                        sectionKey,
-                      )
-                    }
-                    controlsId={listId}
-                    collapsed={collapsed}
-                  />
-                )}
-
-                {open && (
-                  <div
-                    id={listId}
-                    className="
-                      mt-1
-                      space-y-1
-                    "
-                  >
-                    {group.items.map(
-                      (item) => (
-                        <SidebarNavItem
-                          key={
-                            item.key
-                          }
-                          item={
-                            item
-                          }
-                          collapsed={
-                            collapsed
-                          }
-                          onNavigate={
-                            onNavigate
-                          }
-                        />
-                      ),
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          },
+        {collapsed ? groupsList : (
+          <SidebarSearch
+            navigation={navigation}
+            onNavigate={onNavigate}
+          >
+            {groupsList}
+          </SidebarSearch>
         )}
       </nav>
 

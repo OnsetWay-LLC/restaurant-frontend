@@ -6,14 +6,14 @@ import {
 } from "react";
 
 import {
-  ArrowLeftRight,
   ArrowRight,
   Banknote,
   Info,
+  PackageCheck,
   PackageOpen,
   Scale,
+  Store,
   TriangleAlert,
-  Truck,
 } from "lucide-react";
 
 import {
@@ -109,12 +109,16 @@ import {
 } from "../../../purchasing/purchasing-permissions";
 
 import {
-  SupplierPicker,
-} from "../../../purchasing/suppliers/components/SupplierPicker";
-
-import {
   ItemPicker,
 } from "../../items/components/ItemPicker";
+
+import {
+  onlyStoreOf,
+} from "../../warehouses/warehouse-logic";
+
+import {
+  useBranchContext,
+} from "../../../../branch/branch-context";
 
 import {
   locationProblem,
@@ -130,22 +134,6 @@ import {
   useItem,
   useItemWarehouses,
 } from "../../items/items.queries";
-
-import {
-  NoLinksBanner,
-} from "../../supply-links/components/NoLinksBanner";
-
-import {
-  useSupplierWarehouses,
-} from "../../supply-links/link-pickers";
-
-import {
-  supplierAccessOf,
-} from "../../supply-links/supply-links-logic";
-
-import {
-  useSupplyLinks,
-} from "../../supply-links/supply-links.queries";
 
 import {
   checkQtyForUnit,
@@ -198,6 +186,10 @@ import {
   MovementResultSheet,
 } from "./MovementResultSheet";
 
+import {
+  BarcodeScanBox,
+} from "../../../purchasing/barcodes/BarcodeScanBox";
+
 interface MovementSheetProps {
   onOpenChange: (open: boolean) => void;
   defaults?: {
@@ -210,12 +202,6 @@ interface MovementSheetProps {
      * batch: that batch, picked.
      */
     batchId?: string;
-
-    /*
-     * "Record a receipt" on a supplier's
-     * page: that supplier, picked.
-     */
-    supplierId?: string;
   };
 }
 
@@ -357,8 +343,13 @@ function MovementForm({
   const canViewWarehouses =
     useCan(INV.warehouseView);
 
-  const canViewSuppliers =
-    useCan(PUR.supplierView);
+  /*
+   * A receipt from a supplier is a goods
+   * receipt now (USE_GOODS_RECEIPT): the
+   * banner links there when allowed.
+   */
+  const canViewReceipts =
+    useCan(PUR.receiptView);
 
   const canEditShelves =
     useCan(INV.warehouseUpdate);
@@ -464,16 +455,6 @@ function MovementForm({
           suggestBatchNo(
             deviceToday,
           ),
-        /*
-         * Without pur.supplier.view a receipt
-         * can only be opening stock.
-         */
-        source:
-          canViewSuppliers
-            ? "supplier"
-            : "opening",
-        supplierId:
-          defaults.supplierId ?? "",
         itemId:
           defaults.itemId ?? "",
         warehouseId:
@@ -538,22 +519,10 @@ function MovementForm({
         SYSTEM_WAREHOUSE_LOCKED:
           "warehouseId",
         /*
-         * Inventory Postings & Suppliers v1.2
-         * §2.1 (blacklisted → an alert with
-         * the reason)
+         * USE_GOODS_RECEIPT (receipt with a
+         * supplier) is an alert: that goes
+         * through Purchasing → Goods receipts.
          */
-        SUPPLIER_NOT_FOUND:
-          "supplierId",
-        SUPPLIER_INACTIVE:
-          "supplierId",
-        SUPPLIER_ARCHIVED:
-          "supplierId",
-        /*
-         * After-test §D: this supplier may
-         * not deliver to this warehouse.
-         */
-        SUPPLY_LINK_REQUIRED:
-          "warehouseId",
         WAREHOUSE_ARCHIVED:
           "warehouseId",
       },
@@ -580,71 +549,47 @@ function MovementForm({
       : null;
 
   /*
-   * ---------- which warehouses (after-test §D9 / §E1) ----------
+   * ---------- which warehouses (after-test §E1) ----------
    *
-   * - receive from a supplier: only where
-   *   that supplier may deliver
    * - issue / waste: only where the item is,
    *   with how much
    */
   /*
    * Opened from a warehouse's page: that
    * warehouse stays (it is never narrowed
-   * away or cleared). What it may receive
-   * from comes from ITS supplier links:
-   * none → it only gets goods by transfer.
+   * away or cleared).
    */
   const lockedWarehouseId =
     defaults.warehouseId ?? "";
 
-  const lockedLinksQuery =
-    useSupplyLinks(
-      {
-        warehouseId: lockedWarehouseId,
-        sourceType: "supplier",
-      },
-      Boolean(lockedWarehouseId) &&
-        values.type === "receive",
-    );
-
-  const lockedAccess =
-    lockedWarehouseId && lockedLinksQuery.data
-      ? supplierAccessOf(
-          lockedLinksQuery.data.filter(
-            (link) =>
-              link.target.id ===
-              lockedWarehouseId,
-          ),
-        )
-      : null;
-
   /*
-   * No supplier may deliver here: a receipt
-   * can only be opening stock.
+   * Branch store (2026-11-15): the header's
+   * branch has no warehouse but its store →
+   * the stock goes there; only the shelf is
+   * asked.
    */
+  const {
+    selectedBranchId,
+  } =
+    useBranchContext();
+
+  const branchStore =
+    lockedWarehouseId
+      ? null
+      : onlyStoreOf(
+          lookups.pickableWarehouses,
+          selectedBranchId,
+        );
+
   useEffect(() => {
     if (
-      lockedAccess === "none" &&
-      form.getValues("source") === "supplier"
+      branchStore &&
+      !form.getValues("warehouseId")
     ) {
-      form.setValue("source", "opening");
-      form.setValue("supplierId", "");
+      form.setValue("warehouseId", branchStore.id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lockedAccess]);
-
-  const fromSupplier =
-    values.type === "receive" &&
-    values.source === "supplier" &&
-    !lockedWarehouseId;
-
-  const supplierWarehouses =
-    useSupplierWarehouses(
-      fromSupplier
-        ? values.supplierId
-        : "",
-      values.warehouseId,
-    );
+  }, [branchStore?.id]);
 
   const takesOut =
     values.type === "issue" ||
@@ -685,7 +630,7 @@ function MovementForm({
 
   /*
    * A warehouse that no longer fits (other
-   * supplier / item) is cleared.
+   * item) is cleared.
    */
   useEffect(() => {
     const current =
@@ -696,15 +641,6 @@ function MovementForm({
     }
 
     if (
-      fromSupplier &&
-      values.supplierId &&
-      supplierWarehouses.options.length > 0 &&
-      !supplierWarehouses.allows(current)
-    ) {
-      form.setValue("warehouseId", "");
-    }
-
-    if (
       takesOut &&
       stockedQuery.data &&
       !stockedQuery.data.some((row) => row.warehouseId === current)
@@ -712,7 +648,7 @@ function MovementForm({
       form.setValue("warehouseId", "");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [values.supplierId, supplierWarehouses.options, stockedQuery.data]);
+  }, [stockedQuery.data]);
 
   /*
    * ---------- units of this item ----------
@@ -1266,147 +1202,47 @@ function MovementForm({
         )}
       />
 
-      {/* Receipt: from a supplier, or opening stock (v1.2 §2.1) */}
+      {/*
+        * A receipt here is opening stock only:
+        * from a supplier it is a goods receipt
+        * (the server answers USE_GOODS_RECEIPT).
+        */}
       {values.type === "receive" && (
         <div className="grid gap-3 rounded-card border border-border bg-surface-muted/40 p-3.5">
-          <Controller
-            control={form.control}
-            name="source"
-            render={({ field }) => (
-              <div className="grid gap-2">
-                <p className="type-label font-medium text-fg">
-                  {t("movements.form.source.label")}
-                </p>
-                <p className="type-caption text-fg-secondary">
-                  {t("movements.form.source.explainer")}
-                </p>
-                <SelectableCardGroup
-                  aria-label={t(
-                    "movements.form.source.label",
-                  )}
-                  dir={i18n.dir()}
-                  value={field.value}
-                  onValueChange={(next) => {
-                    field.onChange(next);
-                    form.clearErrors(
-                      "supplierId",
-                    );
-                  }}
-                  className="grid gap-2 sm:grid-cols-2"
-                  options={[
-                    {
-                      value: "supplier",
-                      disabled:
-                        !canViewSuppliers ||
-                        lockedAccess === "none",
-                      title: (
-                        <span className="inline-flex items-center gap-2">
-                          <Truck
-                            aria-hidden="true"
-                            className="size-4 text-brand-primary"
-                          />
-                          {t(
-                            "movements.form.source.supplier",
-                          )}
-                        </span>
-                      ),
-                      description: t(
-                        "movements.form.source.supplierHint",
-                      ),
-                    },
-                    {
-                      value: "opening",
-                      title: (
-                        <span className="inline-flex items-center gap-2">
-                          <PackageOpen
-                            aria-hidden="true"
-                            className="size-4 text-brand-primary"
-                          />
-                          {t(
-                            "movements.form.source.opening",
-                          )}
-                        </span>
-                      ),
-                      description: t(
-                        "movements.form.source.openingHint",
-                      ),
-                    },
-                  ]}
-                />
-              </div>
-            )}
-          />
+          <div className="flex items-start gap-3">
+            <PackageOpen
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-brand-primary"
+            />
+            <div className="min-w-0 space-y-0.5">
+              <p className="type-body-sm font-semibold text-fg">
+                {t("movements.form.source.opening")}
+              </p>
+              <p className="type-caption text-fg-secondary">
+                {t("movements.form.source.openingHint")}
+              </p>
+            </div>
+          </div>
 
-          {lockedAccess === "none" && (
-            <InfoBanner
-              tone="info"
-              icon={<ArrowLeftRight />}
-              title={t(
-                "movements.form.source.noSupplierLinks",
-                {
-                  name: lookups.warehouseName(
-                    lockedWarehouseId,
-                  ),
-                },
-              )}
-              action={
+          <InfoBanner
+            tone="info"
+            icon={<PackageCheck />}
+            title={t(
+              "movements.form.source.useGoodsReceipt",
+            )}
+            action={
+              canViewReceipts ? (
                 <Link
-                  to={`/inventory/transfers/new?to=${lockedWarehouseId}`}
+                  to="/purchasing/receipts"
                   className="whitespace-nowrap type-body-sm font-semibold text-brand-primary hover:underline"
                 >
                   {t(
-                    "movements.form.source.requestTransfer",
+                    "movements.form.source.openGoodsReceipts",
                   )}
                 </Link>
-              }
-            />
-          )}
-
-          {lockedAccess &&
-            typeof lockedAccess === "object" &&
-            values.source === "supplier" && (
-              <p className="type-caption text-fg-secondary">
-                {t(
-                  "movements.form.source.allowedSuppliers",
-                  {
-                    names: lockedAccess.suppliers
-                      .map((supplier) => supplier.name)
-                      .join("، "),
-                  },
-                )}
-              </p>
-            )}
-
-          {values.source === "supplier" &&
-            canViewSuppliers && (
-              <Controller
-                control={form.control}
-                name="supplierId"
-                render={({ field }) => (
-                  <FormField
-                    id="movement-supplier"
-                    label={t(
-                      "movements.form.source.supplierField",
-                    )}
-                    required
-                    error={fieldErrorText(
-                      errors.supplierId,
-                      t,
-                    )}
-                  >
-                    <SupplierPicker
-                      id="movement-supplier"
-                      value={field.value}
-                      onChange={field.onChange}
-                      onBlur={field.onBlur}
-                      isInvalid={Boolean(
-                        errors.supplierId,
-                      )}
-                    />
-                  </FormField>
-                )}
-              />
-            )}
+              ) : undefined
+            }
+          />
         </div>
       )}
 
@@ -1461,6 +1297,29 @@ function MovementForm({
         />
       )}
 
+      {/*
+        * X4: a scan fills the item and its unit
+        */}
+      <BarcodeScanBox
+        mode="pick"
+        onScanned={(scanned, result) => {
+          setPickedItem({
+            id: scanned.item_id,
+            name: scanned.item_name,
+            sku: result.item.sku,
+            baseUomId: result.unit.is_base_unit ? result.unit.uom_id : (lookups.itemById.get(scanned.item_id)?.baseUomId ?? result.unit.uom_id),
+          } as KnownItem);
+          unitTouched.current = true;
+          form.setValue("itemId", scanned.item_id, { shouldDirty: true, shouldValidate: form.formState.isSubmitted });
+          form.setValue("uomId", scanned.uom_id, { shouldDirty: true });
+          form.setValue("batchId", "");
+
+          if (values.type === "receive" && scanned.unit_price && !form.getValues("unitCost")) {
+            form.setValue("unitCost", scanned.unit_price, { shouldDirty: true });
+          }
+        }}
+      />
+
       <Controller
         control={form.control}
         name="itemId"
@@ -1508,6 +1367,17 @@ function MovementForm({
         )}
       />
 
+      {branchStore && values.warehouseId === branchStore.id ? (
+        <div className="flex items-start gap-3 rounded-card border border-border bg-surface-muted px-4 py-3">
+          <Store aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-primary" />
+          <div className="min-w-0 space-y-0.5">
+            <p className="type-body-sm font-semibold text-fg">
+              {t("movements.form.store.title", { name: branchStore.name, branch: lookups.branchName(branchStore.branchId) })}
+            </p>
+            <p className="type-caption text-fg-secondary">{t("movements.form.store.hint")}</p>
+          </div>
+        </div>
+      ) : (
       <Controller
         control={form.control}
         name="warehouseId"
@@ -1528,25 +1398,12 @@ function MovementForm({
           >
             <WarehouseCombobox
               options={
-                fromSupplier
-                  ? supplierWarehouses.options
-                  : (stockedOptions ?? undefined)
-              }
-              disabled={
-                fromSupplier &&
-                !values.supplierId
+                stockedOptions ?? undefined
               }
               isLoading={
-                supplierWarehouses.isLoading ||
-                (takesOut &&
-                  Boolean(values.itemId) &&
-                  stockedQuery.isPending)
-              }
-              placeholder={
-                fromSupplier &&
-                !values.supplierId
-                  ? t("supplyLinks.picker.supplierFirst")
-                  : undefined
+                takesOut &&
+                Boolean(values.itemId) &&
+                stockedQuery.isPending
               }
               value={field.value}
               onChange={(next) => {
@@ -1567,18 +1424,7 @@ function MovementForm({
           </FormField>
         )}
       />
-
-      {fromSupplier &&
-        supplierWarehouses.isEmpty && (
-          <NoLinksBanner
-            title={t(
-              "supplyLinks.picker.noSupplierTargets",
-            )}
-            description={t(
-              "supplyLinks.picker.noSupplierTargetsHint",
-            )}
-          />
-        )}
+      )}
 
       {takesOut &&
         stockedQuery.data &&
@@ -2128,9 +1974,11 @@ function WarehouseCombobox({
                 )
               : option.name,
           description:
-            lookups.branchName(
-              option.branchId,
-            ),
+            option.isStore
+              ? `${t("warehouses.types.store.short")} · ${lookups.branchName(option.branchId)}`
+              : lookups.branchName(
+                  option.branchId,
+                ),
           disabled:
             option.status ===
             "frozen",

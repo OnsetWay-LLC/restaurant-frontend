@@ -30,6 +30,14 @@ export interface PurchasingSettings {
   default_payment_terms_days: number;
   /* P2: a goods receipt dated after today is refused unless this is on (default off). */
   allow_future_receipt_date?: boolean;
+  /*
+   * 2026-11-16: the tax group a quoted line
+   * gets when neither the line nor the
+   * supplier's agreement names one (supplier
+   * replies don't ask). Empty → those quotes
+   * answer TAX_GROUP_REQUIRED.
+   */
+  default_tax_group_code?: string | null;
   updated_at?: string | null;
 }
 
@@ -43,7 +51,9 @@ export const DAY_FIELDS = ["rfq_link_valid_days", "default_payment_terms_days"] 
 
 export const SWITCH_FIELDS = ["over_receipt_requires_approval", "unlinked_return_requires_approval", "qc_required", "allow_future_receipt_date", "block_unmatched_invoice", "require_po"] as const;
 
-export type SettingsDraft = Record<(typeof PERCENT_FIELDS)[number] | (typeof AMOUNT_FIELDS)[number] | (typeof DAY_FIELDS)[number], string> & Record<(typeof SWITCH_FIELDS)[number], boolean>;
+export type SettingsDraft = Record<(typeof PERCENT_FIELDS)[number] | (typeof AMOUNT_FIELDS)[number] | (typeof DAY_FIELDS)[number], string> & Record<(typeof SWITCH_FIELDS)[number], boolean> & { default_tax_group_code: string };
+
+export type SettingsBody = Partial<Record<Exclude<keyof SettingsDraft, "default_tax_group_code">, number | boolean>> & { default_tax_group_code?: string | null };
 
 export function settingsDraft(settings: PurchasingSettings): SettingsDraft {
   const plain = (value: string) => String(Number(value));
@@ -62,6 +72,7 @@ export function settingsDraft(settings: PurchasingSettings): SettingsDraft {
     allow_future_receipt_date: settings.allow_future_receipt_date ?? false,
     block_unmatched_invoice: settings.block_unmatched_invoice,
     require_po: settings.require_po,
+    default_tax_group_code: settings.default_tax_group_code ?? "",
   };
 }
 
@@ -91,12 +102,18 @@ export function settingsProblems(draft: SettingsDraft): Partial<Record<keyof Set
  * PUT body: only what changed — numbers as
  * JSON numbers (§0-أ: settings take numbers).
  */
-export function settingsBody(draft: SettingsDraft, settings: PurchasingSettings): Partial<Record<keyof SettingsDraft, number | boolean>> {
+export function settingsBody(draft: SettingsDraft, settings: PurchasingSettings): SettingsBody {
   const base = settingsDraft(settings);
-  const out: Partial<Record<keyof SettingsDraft, number | boolean>> = {};
+  const out: SettingsBody = {};
 
   for (const key of Object.keys(draft) as (keyof SettingsDraft)[]) {
     if (draft[key] === base[key]) continue;
+
+    if (key === "default_tax_group_code") {
+      out.default_tax_group_code = draft.default_tax_group_code || null;
+      continue;
+    }
+
     out[key] = typeof draft[key] === "boolean" ? (draft[key] as boolean) : toNumber(String(draft[key]));
   }
 
@@ -108,5 +125,5 @@ export function usePurchasingSettings(enabled = true) {
 }
 
 export function useSavePurchasingSettings() {
-  return usePurMutation((body: Partial<Record<keyof SettingsDraft, number | boolean>>) => apiSend<PurchasingSettings>("put", "/purchasing/settings", body));
+  return usePurMutation((body: SettingsBody) => apiSend<PurchasingSettings>("put", "/purchasing/settings", body));
 }

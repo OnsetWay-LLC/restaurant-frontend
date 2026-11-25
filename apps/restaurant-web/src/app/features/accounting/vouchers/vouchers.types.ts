@@ -55,6 +55,9 @@ export interface CashVoucherDto {
   voided_at: string | null;
   created_by: string | null;
   created_at: string;
+  // Contract 2026-11 §D.3: a supplier cash refund names its return / debit note.
+  source_return_id?: string | null;
+  debit_note_id?: string | null;
 }
 
 export interface CashVoucher {
@@ -80,6 +83,8 @@ export interface CashVoucher {
   voidReason: string | null;
   voidedAt: string | null;
   createdAt: string;
+  sourceReturnId: string | null;
+  debitNoteId: string | null;
 }
 
 export interface VoucherListParams {

@@ -1,0 +1,395 @@
+{
+  "labels": {
+    "open": "Anleitung",
+    "close": "Schließen",
+    "flows": "Was Sie hier tun können",
+    "tips": "Tipps",
+    "result": "Ergebnis:",
+    "example": "Beispiel:",
+    "story": "User Story"
+  },
+  "pages": {
+    "home": {
+      "title": "Anleitung zur Startseite von Mein Konto",
+      "intro": "Ihr Arbeitstag auf einem Bildschirm: kommen und gehen stempeln, die Zahlen von heute, Ihre nächsten Schichten, Ihre letzten Anträge und Ihr Gehalt. Ohne Personalakte sehen Sie nur, wer Sie sind, und die Sicherheitsverknüpfungen.",
+      "story": "Als Kassierer:in, Servicekraft, Koch oder Fahrer:in möchte ich stempeln und meinen Tag, meine Schichten und meine Anträge an einem Ort sehen, damit ich weder HR noch meine Leitung fragen muss. Als Geschäftsführer ohne Personalakte möchte ich schnell zu Passwort und Abmeldung gelangen.",
+      "flows": {
+        "punch": {
+          "title": "Kommen, Pause, Gehen stempeln",
+          "steps": {
+            "1": "Klicken Sie in der Karte „Mein Tag“ zu Schichtbeginn auf „Kommen“.",
+            "2": "Prüft Ihre Filiale den Standort, erlauben Sie dem Browser den Standortzugriff; während der Prüfung zeigt die Schaltfläche „Standort wird ermittelt…“.",
+            "3": "Klicken Sie zu Beginn der Pause auf „Pause beginnen“ und bei Ihrer Rückkehr auf „Pause beenden“.",
+            "4": "Klicken Sie am Schichtende auf „Gehen“. Die Karte zeigt dann „Für heute fertig.“"
+          },
+          "example": "Eine Servicekraft in der Schicht 16:00–00:00: „Kommen“ um 15:55, „Pause beginnen“ um 19:30, „Pause beenden“ um 20:00, „Gehen“ um 00:05.",
+          "result": "Jede Stempelung erscheint mit Uhrzeit unter „Heutige Stempelungen“, und die Kacheln oben werden aktualisiert."
+        },
+        "numbers": {
+          "title": "Die Zahlen von heute lesen",
+          "steps": {
+            "1": "Die erste Kachel zeigt Ihren Jahresurlaub: verfügbare Tage von der Gesamtzahl des Jahres.",
+            "2": "„Netto“ zeigt Ihre heutige Arbeitszeit gegenüber der Sollzeit Ihrer Schicht.",
+            "3": "„Verspätet“ und „Überstunden“ zeigen die Minuten von heute.",
+            "4": "„Meine nächsten Schichten“ listet die kommenden Schichten, „Mein letztes Gehalt“ zeigt das letzte „Nettogehalt“."
+          },
+          "example": "Jahresurlaub 9 von 14, Netto 6:10 / 8:00, Verspätet 0:12, Überstunden 0:00."
+        },
+        "requests": {
+          "title": "Ihre Anträge verfolgen",
+          "steps": {
+            "1": "„Anträge & Korrekturen“ listet Ihre letzten Schichttausche, Stempelkorrekturen und Vorschüsse mit Status.",
+            "2": "Die Zeile „Neue Leistungsbeurteilung zum Lesen“ bedeutet, dass Ihre Leitung Ihnen eine Beurteilung geschickt hat: Klicken Sie darauf, um sie zu lesen.",
+            "3": "Klicken Sie auf „Neuer Antrag“ oder „Alle ansehen“, um „Anträge“ zu öffnen und Urlaub zu beantragen oder alles zu verfolgen."
+          },
+          "example": "Eine Stempelkorrektur „Gehen“ zeigt „Wartet auf Vorgesetzte“; ein Vorschuss über 150.000 zeigt „Ausgezahlt“."
+        },
+        "nofile": {
+          "title": "Wenn Sie keine Personalakte haben",
+          "steps": {
+            "1": "Sie sehen „Dein Konto ist mit keiner Personalakte verknüpft“ oder „Deine Personalakte ist nicht aktiv“ und nur „Start“ und „Sicherheit“.",
+            "2": "Bitten Sie HR, Ihre Anmeldung mit Ihrer Personalakte zu verknüpfen; Stempeln, Schichten und Anträge erscheinen dann von selbst.",
+            "3": "Nutzen Sie „Sicherheit & Konto“, um Ihr Passwort zu ändern oder sich abzumelden."
+          },
+          "example": "Ein Inhaber, der nur das Admin-Panel nutzt, sieht die Begrüßungskarte und „Sicherheit & Konto“, aber keine Stempeltaste."
+        }
+      },
+      "tips": {
+        "1": "„Standort einschalten“ bedeutet, dass der Browser den Standort blockiert hat: Erlauben Sie ihn für diese Seite und versuchen Sie es erneut. „Du bist außerhalb des Filialbereichs“ nennt Ihre Entfernung und die erlaubte Entfernung.",
+        "2": "Kommt nach einer Stempelung keine Antwort, ist erneutes Drücken sicher: Es wird nie doppelt gestempelt.",
+        "3": "Stempeln vergessen? Stempeln Sie nicht nachträglich, sondern fragen Sie unter „Anwesenheit“ eine Korrektur an.",
+        "4": "Die obere Leiste enthält die Bereiche, „Benachrichtigungen“, „Apps“ (wenn Sie andere Apps nutzen), Sprache und Design; Ihr Name öffnet das Menü mit „Abmelden“."
+      }
+    },
+    "schedule": {
+      "title": "Anleitung zu Mein Dienstplan",
+      "intro": "Ihre Schichten der nächsten zwei Wochen, Tag für Tag. Bei einer Schicht, die noch nicht begonnen hat, können Sie eine Kollegin oder einen Kollegen um Vertretung oder Tausch bitten.",
+      "story": "Als Koch möchte ich meine kommenden Schichten sehen und eine Kollegin um Vertretung oder Tausch bitten, damit ich einen privaten Termin ohne viele Anrufe regeln kann. Als Filialleiter:in möchte ich Tausche erst erhalten, wenn beide zugestimmt haben, damit ich nur noch genehmigen muss.",
+      "flows": {
+        "view": {
+          "title": "Ihre Schichten prüfen",
+          "steps": {
+            "1": "Öffnen Sie „Dienstplan“: Jeder Tag zeigt den Schichtnamen mit Beginn und Ende.",
+            "2": "„Heute“ markiert die heutige Schicht; eine Nachtschicht, die nach Mitternacht endet, endet am Folgetag.",
+            "3": "Gibt es nichts anzuzeigen, sehen Sie „Keine kommenden Schichten.“"
+          },
+          "example": "Freitag: Früh 10:00–18:00; Samstag: Nacht 22:00–06:00 (endet Sonntagmorgen)."
+        },
+        "cover": {
+          "title": "Eine Vertretung für Ihre Schicht anfragen",
+          "steps": {
+            "1": "Klicken Sie bei einer Schicht, die noch nicht begonnen hat, auf „Tausch anfragen“.",
+            "2": "Wählen Sie bei „Art“ die Option „Vertretung“: Die Kollegin übernimmt die Schicht ohne Gegenleistung.",
+            "3": "Wählen Sie die „Kolleg:in“.",
+            "4": "Geben Sie den „Grund“ ein und klicken Sie auf „Anfrage senden“."
+          },
+          "example": "Koch Omar bittet Sami, Freitag 10:00–18:00 zu übernehmen, Grund „Arzttermin“.",
+          "result": "Die Anfrage zeigt „Wartet auf Kolleg:in“, nach der Zusage „Wartet auf Leitung“. Die Schicht wechselt erst nach Genehmigung durch die Leitung."
+        },
+        "exchange": {
+          "title": "Schichten mit einer Kollegin tauschen",
+          "steps": {
+            "1": "Klicken Sie bei Ihrer Schicht auf „Tausch anfragen“ und wählen Sie bei „Art“ die Option „Tausch“.",
+            "2": "Wählen Sie die „Kolleg:in“ und dann „Ihre Schicht“: deren Schicht, die Sie im Gegenzug übernehmen.",
+            "3": "Geben Sie den „Grund“ ein und klicken Sie auf „Anfrage senden“."
+          },
+          "example": "Lina gibt ihre Montagabendschicht an Rami und übernimmt seine Mittwochfrühschicht.",
+          "result": "Nach Zusage der Kollegin und Genehmigung der Leitung wechseln beide Schichten im Plan."
+        },
+        "answer": {
+          "title": "Auf die Anfrage einer Kollegin antworten",
+          "steps": {
+            "1": "Öffnen Sie „Anträge“ und den Reiter „Schichttausch“; „Wartet auf deine Antwort“ listet die Anfragen an Sie.",
+            "2": "Klicken Sie auf „Annehmen“ oder auf „Ablehnen“ und nennen Sie den Grund."
+          },
+          "example": "Sami nimmt Omars Anfrage für die Vertretung am Freitag an.",
+          "result": "Eine angenommene Anfrage geht an die Leitung; eine abgelehnte endet, und die Kollegin sieht Ihren Grund."
+        }
+      },
+      "tips": {
+        "1": "Ohne Antwort innerhalb von 48 Stunden läuft eine Tauschanfrage ab („Abgelaufen“).",
+        "2": "Wer mit „Arbeitet zur gleichen Zeit“ markiert ist, kann Ihre Schicht nicht vertreten, aber Sie können mit dieser Person tauschen.",
+        "3": "Um Ihre eigene wartende Anfrage zurückzuziehen, klicken Sie unter „Anträge“ › „Schichttausch“ › „Meine Anfragen“ auf „Anfrage zurückziehen“.",
+        "4": "Den Dienstplan erstellt Ihre Leitung. Fehlt eine Schicht oder ist sie falsch, sagen Sie es Ihrer Leitung."
+      }
+    },
+    "attendance": {
+      "title": "Anleitung zu Meine Anwesenheit",
+      "intro": "Jede Ihrer Stempelungen, Ihre Korrekturanfragen und Ihr Monatsbogen so, wie HR ihn sieht. Hier korrigieren Sie fehlende oder falsche Stempelungen.",
+      "story": "Als Fahrer möchte ich meine Stempelungen prüfen und eine fehlende korrigieren lassen, damit Verspätung, Überstunden und Gehalt richtig berechnet werden.",
+      "flows": {
+        "punches": {
+          "title": "Ihre Stempelungen prüfen",
+          "steps": {
+            "1": "Öffnen Sie den Reiter „Stempelungen“: Standardmäßig sehen Sie die letzten 7 Tage.",
+            "2": "Ändern Sie oben den Zeitraum, um weiter zurückzublicken (bis zu 62 Tage auf einmal).",
+            "3": "Jede Stempelung zeigt Art, Uhrzeit und Prüfweg; „Ersetzt“ ist eine durch eine Korrektur ersetzte Stempelung, „Korrektur“ markiert die hinzugefügte."
+          },
+          "example": "Dienstag: Kommen 09:02 (Filialnetzwerk), Gehen 17:05 (Standort)."
+        },
+        "missing": {
+          "title": "Eine fehlende Stempelung ergänzen",
+          "steps": {
+            "1": "Klicken Sie auf „Korrektur anfragen“.",
+            "2": "Wählen Sie den „Tag“ (bis zu 7 Tage zurück).",
+            "3": "Lassen Sie bei „Was korrigieren“ die Option „Eine fehlende Stempelung“ und wählen Sie „Stempelung“ und „Richtige Zeit“.",
+            "4": "Für eine Nachtschicht, die nach Mitternacht endete, aktivieren Sie „Nächster Morgen“.",
+            "5": "Geben Sie den „Grund“ ein und klicken Sie auf „Anfrage senden“."
+          },
+          "example": "Sie haben am Dienstag das Gehen vergessen: „Stempelung“ Gehen, „Richtige Zeit“ 23:10, Grund „Gehen vergessen“.",
+          "result": "Ihre Leitung wird informiert. Verfolgen Sie die Anfrage unter „Korrekturanfragen“; nach Genehmigung wird die richtige Stempelung ergänzt."
+        },
+        "fix": {
+          "title": "Eine falsche Stempelung ersetzen",
+          "steps": {
+            "1": "Klicken Sie unter „Stempelungen“ neben der falschen Stempelung auf „Korrigieren“.",
+            "2": "Das Formular öffnet sich mit dieser Stempelung zum Ersetzen; geben Sie „Richtige Zeit“ und „Grund“ ein.",
+            "3": "Klicken Sie auf „Anfrage senden“."
+          },
+          "example": "Ihr Kommen zeigt 09:42, weil das Handy offline war; Sie beantragen 09:00.",
+          "result": "Nach der Genehmigung zeigt die alte Stempelung „Ersetzt“, und die neue zählt."
+        },
+        "monthly": {
+          "title": "Ihren Monatsbogen lesen",
+          "steps": {
+            "1": "Öffnen Sie den Reiter „Mein Monatsbogen“ und wählen Sie den Monat.",
+            "2": "Lesen Sie den Status: „Vorläufig“, „Von deiner Führungskraft freigegeben“ oder „Endgültig 🔒“.",
+            "3": "Lesen Sie „Arbeitstage“, „Verspätung“, „Abwesend“, „Urlaub“ und „Überstunden“; der Reiter „Tage“ zeigt jeden Tag.",
+            "4": "Steht etwas unter „In diesem Monat noch offen“, klären Sie es, zum Beispiel mit „Korrektur anfragen“."
+          },
+          "example": "Oktober: Arbeitstage 24 von 26, Verspätung 2 Tage · 0:35, Abwesend 0, Urlaub 2 Tage.",
+          "result": "Ist der Monat „Endgültig 🔒“, sind dies die Zahlen, auf denen Ihr Gehalt beruht."
+        }
+      },
+      "tips": {
+        "1": "Stempelungen werden nie bearbeitet: Die Leitung genehmigt Ihre Anfrage, und die richtige Stempelung wird ergänzt.",
+        "2": "Fragen Sie Korrekturen an, bevor der Monat endgültig ist; danach ändern sich Stempelungen und Urlaub nicht mehr.",
+        "3": "Bei einer abgelehnten Anfrage steht der Grund darunter.",
+        "4": "Verspätungen werden pro Monat gezählt: Wiederholte Verspätung kann nach der Filialregel zu einer Verwarnung oder einem Abzug führen."
+      }
+    },
+    "requests": {
+      "title": "Anleitung zu Meine Anträge",
+      "intro": "Ihr Urlaubskonto, Urlaubs- und Kurzabwesenheitsanträge, Schichttausch, Ihre Sanktionen & Prämien und die Leistungsbeurteilungen Ihrer Leitung.",
+      "story": "Als Servicekraft möchte ich mein Urlaubskonto sehen und Jahres- oder Krankheitsurlaub vom Handy aus beantragen, damit ich meine freien Tage ohne Gang zu HR plane. Als HR-Leitung möchte ich vollständige Anträge erhalten, damit ich sie schnell genehmige.",
+      "flows": {
+        "leave": {
+          "title": "Urlaub beantragen",
+          "steps": {
+            "1": "Prüfen Sie „Mein Urlaubskonto“ für das Jahr: verfügbare von den gesamten Tagen je Art. „Verlauf“ zeigt jede Änderung.",
+            "2": "Klicken Sie auf „Urlaub beantragen“.",
+            "3": "Wählen Sie die „Urlaubsart“ (Jahresurlaub, Krankheit…); das Formular zeigt Ihr Guthaben.",
+            "4": "Legen Sie „Von“ und „Bis“ fest und fügen Sie bei Bedarf einen „Grund“ hinzu.",
+            "5": "Klicken Sie auf „Antrag senden“."
+          },
+          "example": "Jahresurlaub vom 2026/12/20 bis 2026/12/23, Grund „Familienreise“.",
+          "result": "Die Meldung nennt die gezählten Arbeitstage. Der Antrag läuft über „Wartet auf Personal“ und „Wartet auf Vorgesetzte“ zu „Genehmigt“."
+        },
+        "short": {
+          "title": "Kurzabwesenheit beantragen",
+          "steps": {
+            "1": "Klicken Sie auf „Kurzabwesenheit beantragen“.",
+            "2": "Wählen Sie den „Tag“ (heute oder später) sowie die Uhrzeiten „Von“ und „Bis“.",
+            "3": "Fügen Sie bei Bedarf einen „Grund“ hinzu und klicken Sie auf „Antrag senden“."
+          },
+          "example": "Donnerstag 10:00–12:00 für einen Bankbesuch.",
+          "result": "Es gelten dieselben Genehmigungen wie beim Urlaub. Am Monatsende werden die Stunden in Tage umgerechnet und vom Jahresurlaub abgezogen."
+        },
+        "cancel": {
+          "title": "Einen Antrag zurückziehen",
+          "steps": {
+            "1": "Suchen Sie den Antrag im Reiter „Urlaub“ oder „Kurzabwesenheiten“, solange er noch auf eine Entscheidung wartet.",
+            "2": "Klicken Sie auf „Antrag zurückziehen“ und bestätigen Sie; „Behalten“ schließt ohne Zurückziehen."
+          },
+          "example": "Sie ziehen den Dezember-Urlaub zurück, weil die Reise verschoben wurde."
+        },
+        "discipline": {
+          "title": "Ihre Sanktionen & Prämien lesen",
+          "steps": {
+            "1": "Öffnen Sie den Reiter „Sanktionen & Prämien“.",
+            "2": "Wählen Sie bei „Anzeigen“ alle, nur Prämien oder nur Sanktionen.",
+            "3": "Jede Karte zeigt Art, Betrag oder Tage und den Abrechnungsmonat; „Mehr anzeigen“ lädt ältere."
+          },
+          "example": "Ein Abzug von 1 Tag „Aus Verspätung“ im Abrechnungsmonat November und eine Prämie von 20.000 im Oktober."
+        },
+        "reviews": {
+          "title": "Eine Leistungsbeurteilung lesen",
+          "steps": {
+            "1": "Öffnen Sie den Reiter „Meine Beurteilungen“ und klicken Sie bei einer neuen Beurteilung auf „Zum Lesen öffnen“.",
+            "2": "Lesen Sie Bewertungen und Kommentare; schreiben Sie bei Bedarf in „Deine Antwort (optional)“.",
+            "3": "Klicken Sie auf „Gelesen“."
+          },
+          "example": "Die Quartalsbeurteilung gibt 4 von 5 für Service; Sie antworten „Danke, ich arbeite am Tempo“.",
+          "result": "Ihre Leitung sieht, dass Sie sie gelesen haben. Beurteilungen wirken sich nie auf Ihr Gehalt aus."
+        }
+      },
+      "tips": {
+        "1": "Tage über dem Guthaben werden nur vom Gehalt abgezogen, wenn die Urlaubsart das erlaubt; unbezahlter Urlaub wird vollständig abgezogen.",
+        "2": "Wöchentliche freie Tage zählen nicht als Urlaubstage, außer die Urlaubsart sieht es vor.",
+        "3": "Ein Urlaub, der ins nächste Jahr reicht, muss geteilt werden: ein Antrag pro Jahr.",
+        "4": "Bei Krankheitsurlaub geben Sie HR das ärztliche Attest, wie Ihr Betrieb es verlangt; nennen Sie die Angaben im „Grund“."
+      }
+    },
+    "advances": {
+      "title": "Anleitung zu Meine Vorschüsse",
+      "intro": "Beantragen Sie einen Gehaltsvorschuss und verfolgen Sie ihn bis zur Rückzahlung: Status, Rückzahlungsart und jede Rate.",
+      "story": "Als Kassiererin möchte ich einen Gehaltsvorschuss beantragen und sehen, wie viel ich noch schulde, damit ich meinen Monat planen kann. Filialleitung, HR und Buchhaltung bearbeiten ihn nacheinander.",
+      "flows": {
+        "ask": {
+          "title": "Vorschuss beantragen",
+          "steps": {
+            "1": "Klicken Sie auf „Vorschuss beantragen“.",
+            "2": "Geben Sie „Betrag“ und „Grund“ ein; fügen Sie „Benötigt bis“ hinzu, wenn es einen Termin gibt.",
+            "3": "Erscheint „Dieser Betrag liegt außerhalb der Vorschussrichtlinie“, senken Sie den Betrag oder füllen Sie „Warum es trotzdem erlaubt ist“ aus, falls das Feld erscheint.",
+            "4": "Klicken Sie auf „Antrag senden“."
+          },
+          "example": "150.000 für eine Autoreparatur, benötigt bis 2026/11/25.",
+          "result": "Der Antrag erhält eine Nummer und zeigt „Wartet auf die Leitung“."
+        },
+        "follow": {
+          "title": "Ihren Vorschuss verfolgen",
+          "steps": {
+            "1": "Die Karte zeigt den Weg: „Beantragt“, „Filialleitung“, „HR (Rückzahlungsplan)“, „Ausgezahlt“, „Vollständig getilgt“.",
+            "2": "HR legt die Rückzahlung fest: monatliche Raten, eine Zahlung, ein Anteil des Gehalts oder bar.",
+            "3": "Nach der Auszahlung zeigt der Balken, wie viel Sie schon zurückgezahlt haben."
+          },
+          "example": "„Bereit zur Auszahlung“, nachdem HR 3 Monatsraten ab Dezember festgelegt hat; dann „Ausgezahlt“, wenn die Buchhaltung zahlt."
+        },
+        "installments": {
+          "title": "Sehen, was Sie noch schulden",
+          "steps": {
+            "1": "Lesen Sie die Übersicht: „Offene Vorschüsse“, „Noch geschuldet“ und „Nächste Rate“.",
+            "2": "Klicken Sie bei einem Vorschuss auf den Ratenlink (zum Beispiel „3 Raten“), um die Tabelle zu öffnen.",
+            "3": "Lesen Sie für jede Rate „Monat“, „Fällig“, „Bezahlt“ und „Offen“."
+          },
+          "example": "150.000 in 3 Raten: Dezember 50.000 bezahlt, Januar und Februar je 50.000 noch fällig."
+        },
+        "cancel": {
+          "title": "Einen Antrag stornieren",
+          "steps": {
+            "1": "Solange er auf eine Entscheidung wartet, klicken Sie auf der Karte auf „Antrag stornieren“.",
+            "2": "Bestätigen Sie; „Behalten“ schließt ohne Stornieren."
+          },
+          "example": "Sie stornieren den Antrag, weil Sie das Geld nicht mehr brauchen.",
+          "result": "Er wird nicht weiter geprüft, und Sie können erneut beantragen."
+        }
+      },
+      "tips": {
+        "1": "Sie können nur einen offenen Antrag haben; beantragen Sie erneut, wenn er ausgezahlt, abgelehnt oder storniert ist.",
+        "2": "Raten werden vom Gehalt einbehalten und erscheinen auf der Abrechnung als „Vorschussrate“.",
+        "3": "Bei einem abgelehnten Antrag steht der Grund auf der Karte.",
+        "4": "Was Sie noch schulden, sehen Sie auch unter „Kontoauszug“."
+      }
+    },
+    "payslips": {
+      "title": "Anleitung zu Meine Abrechnungen",
+      "intro": "Eine Karte pro Monat mit genehmigter Lohnabrechnung. Öffnen Sie sie, um alle Bezüge und Abzüge zu sehen, einschließlich Sozialversicherung.",
+      "story": "Als Koch möchte ich die Abrechnung jedes Monats mit allen Bezügen und Abzügen sehen, damit ich mein Nettogehalt verstehe, einschließlich Sozialversicherung und Vorschussraten, ohne die Lohnbuchhaltung zu fragen.",
+      "flows": {
+        "open": {
+          "title": "Eine Abrechnung öffnen",
+          "steps": {
+            "1": "Wählen Sie das „Jahr“.",
+            "2": "Die Karte jedes Monats zeigt Netto- und Bruttogehalt.",
+            "3": "Klicken Sie auf eine Karte, um die vollständige Abrechnung zu öffnen."
+          },
+          "example": "November 2026: netto 412.500, brutto 465.000."
+        },
+        "read": {
+          "title": "Eine Abrechnung lesen",
+          "steps": {
+            "1": "„Bezüge“ listet Grundgehalt, Zulagen, Überstunden, Prämien und Trinkgeld.",
+            "2": "„Abzüge“ listet „Sozialversicherung (Mitarbeitende)“, „Anwesenheitsabzug“, Sanktionen und „Vorschussrate“.",
+            "3": "„Nettogehalt“ ist die Summe der Bezüge minus die Summe der Abzüge.",
+            "4": "„Zahlt das Unternehmen“ zeigt den Arbeitgeberanteil der Sozialversicherung; er wird nicht von Ihrem Gehalt abgezogen."
+          },
+          "example": "Grundgehalt 420.000 + Überstunden 45.000 = 465.000; Sozialversicherung (Mitarbeitende) 34.875, Vorschussrate 17.625; netto 412.500."
+        }
+      },
+      "tips": {
+        "1": "Eine Abrechnung erscheint, sobald die Lohnabrechnung des Monats genehmigt ist; der laufende Monat kommt also später.",
+        "2": "Für Tage, Verspätung und Abwesenheit sehen Sie unter „Anwesenheit“ › „Mein Monatsbogen“ nach.",
+        "3": "Die Abrechnung zeigt, was Sie verdient haben; ob es bezahlt wurde, zeigt der „Kontoauszug“."
+      }
+    },
+    "statement": {
+      "title": "Anleitung zu Mein Kontoauszug",
+      "intro": "Was das Unternehmen Ihnen noch an Gehalt schuldet und was Sie noch an Vorschüssen schulden, mit jeder Abrechnung, jedem Vorschuss und jeder Zahlung dahinter.",
+      "story": "Als Fahrer möchte ich mein ausstehendes Gehalt und meinen offenen Vorschuss sehen, damit ich genau weiß, was ich bekomme, ohne die Buchhaltung zu fragen.",
+      "flows": {
+        "read": {
+          "title": "Ihre Salden lesen",
+          "steps": {
+            "1": "Lesen Sie oben „Ihr ausstehendes Gehalt“ und „Ihr offener Vorschuss“.",
+            "2": "Die Summen zeigen „Nettogehalt“, „Gezahltes Gehalt“, „Gezahlte Vorschüsse“ und „Zurückgezahlte Vorschüsse“ für den Zeitraum.",
+            "3": "„Bewegungen“ listet jede Gehaltsabrechnung, jeden Vorschuss und jeden Zahlungsbeleg mit Gehalts- und Vorschussbetrag und laufendem Saldo."
+          },
+          "example": "Ihr ausstehendes Gehalt 412.500 (November noch nicht bezahlt); Ihr offener Vorschuss 100.000."
+        },
+        "period": {
+          "title": "Den Zeitraum wählen",
+          "steps": {
+            "1": "Legen Sie „Von“ (leer = seit Beginn) und „Bis“ (leer = heute) fest.",
+            "2": "Die Zeile „Zu Beginn des Zeitraums“ zeigt Ihre Anfangssalden."
+          },
+          "example": "Von 2026/07/01 bis 2026/11/30, um die letzten fünf Monate zu sehen."
+        },
+        "slip": {
+          "title": "Eine Abrechnung im Auszug ansehen",
+          "steps": {
+            "1": "Klicken Sie in einer Abrechnungszeile auf „Abrechnung anzeigen“.",
+            "2": "Lesen Sie Netto, Brutto und jeden Abzug; „Abrechnung ausblenden“ schließt sie."
+          },
+          "example": "Die Oktober-Abrechnung zeigt netto 398.000 und Sozialversicherung (Mitarbeitende) 33.750."
+        }
+      },
+      "tips": {
+        "1": "Hier erscheinen nur genehmigte Abrechnungen und ausgezahlte Vorschüsse.",
+        "2": "Das ausstehende Gehalt steigt mit jeder genehmigten Abrechnung und sinkt, wenn ein Zahlungsbeleg es bezahlt.",
+        "3": "Liegt „Von“ nach „Bis“, kann der Auszug nicht laden: Korrigieren Sie die Daten."
+      }
+    },
+    "security": {
+      "title": "Anleitung zur Sicherheit",
+      "intro": "Schützen Sie Ihre Anmeldung: Passwort ändern, auf diesem Gerät abmelden oder auf allen Geräten auf einmal. Für alle verfügbar, ob mit Personalakte oder ohne.",
+      "story": "Als beliebige Nutzerin (Kassiererin, Servicekraft, Filialleitung, Inhaber) möchte ich mein Passwort ändern und mich von Geräten abmelden, die ich nicht nutze, damit niemand unter meinem Namen arbeitet.",
+      "flows": {
+        "password": {
+          "title": "Passwort ändern",
+          "steps": {
+            "1": "Öffnen Sie „Sicherheit“ oder klicken Sie in „Start“ › „Sicherheit & Konto“ auf „Passwort ändern“.",
+            "2": "Geben Sie Ihr „Aktuelles Passwort“ ein.",
+            "3": "Geben Sie ein „Neues Passwort“ ein: mindestens 8 Zeichen mit Groß- und Kleinbuchstaben, Zahl und Sonderzeichen, anders als das aktuelle.",
+            "4": "Wiederholen Sie es unter „Neues Passwort bestätigen“.",
+            "5": "Klicken Sie auf „Passwort ändern“."
+          },
+          "example": "Sie ersetzen das Erstpasswort von HR durch Ihr eigenes, etwa eine lange Wortgruppe mit Zahl und Sonderzeichen.",
+          "result": "„Ihr Passwort wurde geändert“ erscheint, und Sie bleiben auf diesem Gerät angemeldet."
+        },
+        "signout": {
+          "title": "Auf diesem Gerät abmelden",
+          "steps": {
+            "1": "Klicken Sie oben auf Ihren Namen und wählen Sie „Abmelden“, oder klicken Sie in „Start“ › „Sicherheit & Konto“ auf „Abmelden“.",
+            "2": "Sie kehren zur Anmeldeseite zurück; Ihre anderen Geräte bleiben angemeldet."
+          },
+          "example": "Am Schichtende melden Sie sich am gemeinsamen Tablet an der Theke ab."
+        },
+        "everywhere": {
+          "title": "Auf allen Geräten abmelden",
+          "steps": {
+            "1": "Klicken Sie unter „Sicherheit“ auf „Auf allen Geräten abmelden“.",
+            "2": "Lesen Sie die Meldung und klicken Sie auf „Überall abmelden“ (oder „Abbrechen“)."
+          },
+          "example": "Sie haben Ihr Handy verloren oder sich am Computer eines Kollegen angemeldet.",
+          "result": "Jeder Computer, jedes Handy und jeder Browser wird abgemeldet, auch dieser, und Sie melden sich neu an."
+        }
+      },
+      "tips": {
+        "1": "Verwenden Sie ein Passwort, das Sie nirgends sonst nutzen, und geben Sie es niemandem weiter, auch nicht Ihrer Leitung.",
+        "2": "Melden Sie sich an einem gemeinsamen Gerät am Schichtende immer ab.",
+        "3": "Wirkt etwas ungewöhnlich, ändern Sie zuerst Ihr Passwort und melden Sie sich dann auf allen Geräten ab.",
+        "4": "Passwort vergessen? Klicken Sie auf der Anmeldeseite auf „Passwort vergessen?“, um eine Anleitung zum Zurücksetzen per E-Mail zu erhalten."
+      }
+    }
+  }
+}

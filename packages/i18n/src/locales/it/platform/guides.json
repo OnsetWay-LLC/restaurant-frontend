@@ -1,0 +1,395 @@
+{
+  "labels": {
+    "open": "Guida",
+    "close": "Chiudi",
+    "flows": "Cosa puoi fare qui",
+    "tips": "Suggerimenti",
+    "result": "Risultato:",
+    "example": "Esempio:",
+    "story": "User story"
+  },
+  "pages": {
+    "home": {
+      "title": "Guida alla pagina iniziale del mio account",
+      "intro": "La tua giornata in una sola schermata: timbrare entrata e uscita, i numeri di oggi, i prossimi turni, le ultime richieste e lo stipendio. Senza scheda dipendente vedi solo chi sei e le scorciatoie di sicurezza.",
+      "story": "Come cassiere, cameriere, cuoco o fattorino, voglio timbrare e vedere la mia giornata, i miei turni e le mie richieste in un unico posto così da non dover chiedere alle risorse umane o al responsabile. Come direttore generale senza scheda dipendente, voglio arrivare subito alla password e all'uscita.",
+      "flows": {
+        "punch": {
+          "title": "Timbrare entrata, pausa e uscita",
+          "steps": {
+            "1": "Nella scheda «La mia giornata», fai clic su «Timbra entrata» all'inizio del turno.",
+            "2": "Se la sede controlla la posizione, consenti la posizione nel browser; durante il controllo il pulsante mostra «Rilevo la posizione…».",
+            "3": "All'inizio della pausa fai clic su «Inizia pausa» e al rientro su «Fine pausa».",
+            "4": "A fine turno fai clic su «Timbra uscita». La scheda mostra «Per oggi hai finito.»"
+          },
+          "example": "Un cameriere del turno 16:00–00:00: «Timbra entrata» alle 15:55, «Inizia pausa» alle 19:30, «Fine pausa» alle 20:00, «Timbra uscita» alle 00:05.",
+          "result": "Ogni timbratura compare con l'orario in «Timbrature di oggi» e i riquadri in alto si aggiornano."
+        },
+        "numbers": {
+          "title": "Leggere i numeri di oggi",
+          "steps": {
+            "1": "Il primo riquadro mostra le ferie annuali: giorni disponibili sul totale dell'anno.",
+            "2": "«Netto» mostra il tempo lavorato oggi rispetto al tempo previsto del turno.",
+            "3": "«Ritardo» e «Straordinario» mostrano i minuti di oggi.",
+            "4": "«I miei prossimi turni» elenca i turni in arrivo e «Il mio ultimo stipendio» mostra l'ultimo «Stipendio netto»."
+          },
+          "example": "Ferie annuali 9 su 14, Netto 6:10 / 8:00, Ritardo 0:12, Straordinario 0:00."
+        },
+        "requests": {
+          "title": "Seguire le tue richieste",
+          "steps": {
+            "1": "«Richieste e correzioni» elenca gli ultimi scambi di turno, correzioni di timbratura e anticipi con il loro stato.",
+            "2": "Una riga «Nuova valutazione delle prestazioni da leggere» significa che il responsabile ti ha inviato una valutazione: fai clic per leggerla.",
+            "3": "Fai clic su «Nuova richiesta» o «Vedi tutto» per aprire «Richieste» e chiedere ferie o seguire tutto."
+          },
+          "example": "Una correzione dell'uscita mostra «In attesa del responsabile»; un anticipo di 150.000 mostra «Erogato»."
+        },
+        "nofile": {
+          "title": "Se non hai una scheda dipendente",
+          "steps": {
+            "1": "Vedi «Il tuo account non è collegato a una scheda dipendente» o «La tua scheda dipendente non è attiva», e solo «Home» e «Sicurezza».",
+            "2": "Chiedi alle risorse umane di collegare il tuo accesso alla scheda dipendente; timbrature, turni e richieste compariranno qui da soli.",
+            "3": "Usa «Sicurezza e account» per cambiare la password o uscire."
+          },
+          "example": "Un titolare che usa solo il pannello di amministrazione vede la scheda di benvenuto e «Sicurezza e account», senza pulsante di timbratura."
+        }
+      },
+      "tips": {
+        "1": "«Attiva la posizione» significa che il browser ha bloccato la posizione: consentila per questo sito e riprova. «Sei fuori dall'area della sede» indica quanto sei lontano e quanto è consentito.",
+        "2": "Se dopo una timbratura non arriva risposta, premere di nuovo è sicuro: non timbra mai due volte.",
+        "3": "Hai dimenticato di timbrare? Non timbrare in ritardo per rimediare; chiedi una correzione in «Presenze».",
+        "4": "La barra in alto contiene le sezioni, «Notifiche», «App» (se usi altre app), la lingua e il tema; il tuo nome apre il menu con «Esci»."
+      }
+    },
+    "schedule": {
+      "title": "Guida a I miei turni",
+      "intro": "I tuoi turni delle prossime due settimane, giorno per giorno. Su un turno non ancora iniziato puoi chiedere a un collega di coprirlo o di scambiarlo.",
+      "story": "Come cuoco, voglio vedere i miei prossimi turni e chiedere a un collega di coprirne o scambiarne uno così da gestire un impegno personale senza tante telefonate. Come responsabile di filiale, voglio ricevere gli scambi già accettati da entrambi così da doverli solo approvare.",
+      "flows": {
+        "view": {
+          "title": "Controllare i tuoi turni",
+          "steps": {
+            "1": "Apri «Turni»: ogni giorno mostra il nome del turno con orario di inizio e fine.",
+            "2": "«Oggi» indica il turno di oggi; un turno di notte che finisce dopo mezzanotte termina il giorno dopo.",
+            "3": "Se non c'è nulla da mostrare, vedi «Nessun turno in arrivo.»"
+          },
+          "example": "Venerdì: Mattina 10:00–18:00; sabato: Notte 22:00–06:00 (finisce domenica mattina)."
+        },
+        "cover": {
+          "title": "Chiedere a un collega di coprire il tuo turno",
+          "steps": {
+            "1": "Su un turno non ancora iniziato, fai clic su «Chiedi scambio».",
+            "2": "In «Tipo» scegli «Copertura»: il collega prende questo turno senza dare nulla in cambio.",
+            "3": "Scegli il «Collega».",
+            "4": "Scrivi il «Motivo» e fai clic su «Invia richiesta»."
+          },
+          "example": "Il cuoco Omar chiede a Sami di coprire venerdì 10:00–18:00, motivo «Visita medica».",
+          "result": "La richiesta mostra «In attesa del collega» e, dopo il suo sì, «In attesa del responsabile». Il turno passa solo con l'approvazione del responsabile."
+        },
+        "exchange": {
+          "title": "Scambiare turni con un collega",
+          "steps": {
+            "1": "Fai clic su «Chiedi scambio» sul tuo turno e scegli «Scambio» in «Tipo».",
+            "2": "Scegli il «Collega» e poi «Il suo turno»: quello che prendi in cambio.",
+            "3": "Scrivi il «Motivo» e fai clic su «Invia richiesta»."
+          },
+          "example": "Lina dà il suo turno di lunedì sera a Rami e prende il suo di mercoledì mattina.",
+          "result": "Quando il collega accetta e il responsabile approva, entrambi i turni si spostano nel calendario."
+        },
+        "answer": {
+          "title": "Rispondere alla richiesta di un collega",
+          "steps": {
+            "1": "Apri «Richieste» e la scheda «Scambi di turno»; «In attesa della tua risposta» elenca le richieste rivolte a te.",
+            "2": "Fai clic su «Accetta», oppure su «Respingi» scrivendo il motivo."
+          },
+          "example": "Sami accetta la richiesta di Omar di coprire venerdì.",
+          "result": "Una richiesta accettata passa al responsabile; una respinta si ferma e il collega vede il tuo motivo."
+        }
+      },
+      "tips": {
+        "1": "Senza risposta entro 48 ore, la richiesta di scambio scade («Scaduto»).",
+        "2": "Un collega indicato con «Lavora alla stessa ora» non può coprire il tuo turno, ma puoi fare uno scambio con lui.",
+        "3": "Per ritirare una tua richiesta in attesa, fai clic su «Annulla richiesta» in «Richieste» › «Scambi di turno» › «Le mie richieste».",
+        "4": "I turni li prepara il tuo responsabile. Se un turno manca o è sbagliato, avvisalo."
+      }
+    },
+    "attendance": {
+      "title": "Guida a Le mie presenze",
+      "intro": "Ogni timbratura fatta, le correzioni richieste e il tuo foglio mensile come lo vedono le risorse umane. Qui correggi una timbratura mancante o sbagliata.",
+      "story": "Come fattorino, voglio controllare le mie timbrature e chiedere di correggere quella mancante così che ritardi, straordinari e stipendio siano calcolati correttamente.",
+      "flows": {
+        "punches": {
+          "title": "Controllare le tue timbrature",
+          "steps": {
+            "1": "Apri la scheda «Timbrature»: per impostazione vedi gli ultimi 7 giorni.",
+            "2": "Cambia il periodo in alto per andare più indietro (fino a 62 giorni alla volta).",
+            "3": "Ogni timbratura mostra tipo, orario e come è stata verificata; «Sostituita» è una timbratura sostituita da una correzione, «Correzione» indica quella aggiunta."
+          },
+          "example": "Martedì: entrata 09:02 (Rete della sede), uscita 17:05 (Posizione)."
+        },
+        "missing": {
+          "title": "Aggiungere una timbratura mancante",
+          "steps": {
+            "1": "Fai clic su «Chiedi una correzione».",
+            "2": "Scegli il «Giorno» (fino a 7 giorni indietro).",
+            "3": "In «Cosa correggere» lascia «Una timbratura mancante», poi scegli la «Timbratura» e l'«Orario corretto».",
+            "4": "Per un turno di notte finito dopo mezzanotte, spunta «Mattina successiva».",
+            "5": "Scrivi il «Motivo» e fai clic su «Invia richiesta»."
+          },
+          "example": "Martedì hai dimenticato l'uscita: «Timbratura» uscita, «Orario corretto» 23:10, motivo «Dimenticata l'uscita».",
+          "result": "Il responsabile viene avvisato. Segui la richiesta in «Richieste di correzione»; una volta approvata, viene aggiunta la timbratura giusta."
+        },
+        "fix": {
+          "title": "Sostituire una timbratura sbagliata",
+          "steps": {
+            "1": "In «Timbrature», fai clic su «Correggi» accanto alla timbratura sbagliata.",
+            "2": "Il modulo si apre con quella timbratura da sostituire; inserisci l'«Orario corretto» e il «Motivo».",
+            "3": "Fai clic su «Invia richiesta»."
+          },
+          "example": "L'entrata mostra 09:42 perché il telefono era offline; chiedi 09:00.",
+          "result": "Dopo l'approvazione la vecchia timbratura mostra «Sostituita» e conta la nuova."
+        },
+        "monthly": {
+          "title": "Leggere il tuo foglio mensile",
+          "steps": {
+            "1": "Apri la scheda «Il mio foglio mensile» e scegli il mese.",
+            "2": "Leggi lo stato: «Provvisorio», «Approvato dal tuo responsabile» o «Definitivo 🔒».",
+            "3": "Leggi «Giorni lavorati», «Ritardi», «Assenze», «Ferie» e «Straordinari»; la scheda «Giorni» mostra ogni giorno.",
+            "4": "Se «Ancora in sospeso questo mese» elenca qualcosa, risolvilo, per esempio con «Chiedi una correzione»."
+          },
+          "example": "Ottobre: giorni lavorati 24 su 26, ritardi 2 giorni · 0:35, assenze 0, ferie 2 giorni.",
+          "result": "Quando il mese è «Definitivo 🔒», questi sono i numeri su cui si basa lo stipendio."
+        }
+      },
+      "tips": {
+        "1": "Le timbrature non si modificano mai: il responsabile approva la richiesta e viene aggiunta la timbratura giusta.",
+        "2": "Chiedi le correzioni prima che il mese diventi definitivo; dopo, timbrature e ferie non cambiano più.",
+        "3": "Una richiesta respinta mostra il motivo sotto.",
+        "4": "I ritardi si contano nel mese: se ripetuti possono diventare un richiamo o una trattenuta secondo la regola della sede."
+      }
+    },
+    "requests": {
+      "title": "Guida a Le mie richieste",
+      "intro": "Il tuo saldo ferie, le richieste di ferie e permessi brevi, gli scambi di turno, le tue sanzioni e incentivi e le valutazioni che ti invia il responsabile.",
+      "story": "Come cameriere, voglio vedere il mio saldo e chiedere ferie o malattia dal telefono così da pianificare i giorni liberi senza passare dalle risorse umane. Come responsabile HR, voglio ricevere richieste complete così da approvarle in fretta.",
+      "flows": {
+        "leave": {
+          "title": "Chiedere ferie",
+          "steps": {
+            "1": "Controlla «Il mio saldo ferie» dell'anno: giorni disponibili sul totale per tipo. «Storico» mostra ogni modifica.",
+            "2": "Fai clic su «Chiedi ferie».",
+            "3": "Scegli il «Tipo di permesso» (annuali, malattia…); il modulo mostra quanto è disponibile.",
+            "4": "Imposta «Dal» e «Al» e, se vuoi, un «Motivo».",
+            "5": "Fai clic su «Invia richiesta»."
+          },
+          "example": "Ferie annuali dal 2026/12/20 al 2026/12/23, motivo «Viaggio in famiglia».",
+          "result": "Il messaggio indica quanti giorni lavorativi sono stati contati. La richiesta passa da «In attesa di HR» a «In attesa del responsabile» e poi «Approvata»."
+        },
+        "short": {
+          "title": "Chiedere un permesso breve",
+          "steps": {
+            "1": "Fai clic su «Chiedi un permesso breve».",
+            "2": "Scegli il «Giorno» (oggi o dopo) e gli orari «Dalle» e «Alle».",
+            "3": "Aggiungi un «Motivo» se vuoi e fai clic su «Invia richiesta»."
+          },
+          "example": "Giovedì dalle 10:00 alle 12:00 per andare in banca.",
+          "result": "Segue le stesse approvazioni delle ferie. A fine mese le ore di permesso diventano giorni tolti dal saldo annuale."
+        },
+        "cancel": {
+          "title": "Annullare una richiesta",
+          "steps": {
+            "1": "Trova la richiesta nella scheda «Ferie» o «Permessi brevi» finché attende una decisione.",
+            "2": "Fai clic su «Annulla richiesta» e conferma; «Mantieni» chiude senza annullare."
+          },
+          "example": "Annulli le ferie di dicembre perché il viaggio è rinviato."
+        },
+        "discipline": {
+          "title": "Leggere sanzioni e incentivi",
+          "steps": {
+            "1": "Apri la scheda «Sanzioni e incentivi».",
+            "2": "Usa «Mostra» per vedere tutto, solo incentivi o solo sanzioni.",
+            "3": "Ogni scheda mostra tipo, importo o giorni e il mese di paga in cui conta; «Mostra altro» carica le più vecchie."
+          },
+          "example": "Una trattenuta di 1 giorno «Da ritardi» nella paga di novembre e un incentivo di 20.000 a ottobre."
+        },
+        "reviews": {
+          "title": "Leggere una valutazione delle prestazioni",
+          "steps": {
+            "1": "Apri la scheda «Le mie valutazioni» e fai clic su «Aprila per leggerla» sulla nuova valutazione.",
+            "2": "Leggi punteggi e commenti; scrivi in «La tua risposta (facoltativa)» se vuoi.",
+            "3": "Fai clic su «L’ho letta»."
+          },
+          "example": "La valutazione trimestrale ti dà 4 su 5 per il servizio; rispondi «Grazie, lavorerò sulla velocità».",
+          "result": "Il responsabile vede che l'hai letta. Le valutazioni non influiscono mai sullo stipendio."
+        }
+      },
+      "tips": {
+        "1": "I giorni oltre il saldo vengono trattenuti dallo stipendio solo se il tipo di permesso lo consente; il permesso non retribuito viene trattenuto per intero.",
+        "2": "I giorni di riposo settimanale non contano come giorni di permesso, salvo diversa indicazione del tipo.",
+        "3": "Le ferie che passano all'anno successivo vanno divise: una richiesta per anno.",
+        "4": "Per la malattia, consegna il certificato medico alle risorse umane come chiede l'azienda e riportane i dati in «Motivo»."
+      }
+    },
+    "advances": {
+      "title": "Guida a I miei anticipi",
+      "intro": "Chiedi un anticipo sullo stipendio e seguilo fino alla restituzione: stato, modalità di rimborso e ogni rata.",
+      "story": "Come cassiera, voglio chiedere un anticipo sullo stipendio e vedere quanto devo ancora così da pianificare il mese. Il responsabile di filiale, le risorse umane e il contabile lo gestiscono a turno.",
+      "flows": {
+        "ask": {
+          "title": "Richiedere un anticipo",
+          "steps": {
+            "1": "Fai clic su «Richiedi anticipo».",
+            "2": "Inserisci «Importo» e «Motivo»; aggiungi «Necessario entro il» se c'è una data.",
+            "3": "Se compare «Questo importo è fuori dalla politica sugli anticipi», abbassa l'importo oppure compila «Perché è comunque consentito» se il campo appare.",
+            "4": "Fai clic su «Invia richiesta»."
+          },
+          "example": "150.000 per riparare l'auto, necessario entro il 2026/11/25.",
+          "result": "La richiesta riceve un numero e mostra «In attesa del responsabile»."
+        },
+        "follow": {
+          "title": "Seguire il tuo anticipo",
+          "steps": {
+            "1": "La scheda mostra il percorso: «Richiesto», «Responsabile di filiale», «Risorse umane (piano di restituzione)», «Erogato», «Interamente restituito».",
+            "2": "Le risorse umane fissano il rimborso: rate mensili, un pagamento unico, una quota dello stipendio o contanti.",
+            "3": "Dopo l'erogazione, la barra mostra quanto hai già restituito."
+          },
+          "example": "«Pronto da erogare» dopo che le risorse umane hanno fissato 3 rate mensili da dicembre; poi «Erogato» quando il contabile lo paga."
+        },
+        "installments": {
+          "title": "Vedere quanto devi ancora",
+          "steps": {
+            "1": "Leggi il riepilogo: «Anticipi aperti», «Ancora dovuto» e «Prossima rata».",
+            "2": "Su un anticipo, fai clic sul link delle rate (per esempio «3 rate») per aprire la tabella.",
+            "3": "Leggi «Mese», «Dovuto», «Pagato» e «Residuo» per ogni rata."
+          },
+          "example": "150.000 in 3 rate: dicembre 50.000 pagato, gennaio e febbraio 50.000 ciascuno ancora dovuti."
+        },
+        "cancel": {
+          "title": "Ritirare una richiesta",
+          "steps": {
+            "1": "Finché attende una decisione, fai clic su «Annulla richiesta» sulla scheda.",
+            "2": "Conferma; «Mantienila» chiude senza annullare."
+          },
+          "example": "Annulli la richiesta perché non ti servono più i soldi.",
+          "result": "Non verrà più esaminata e puoi richiederne un'altra."
+        }
+      },
+      "tips": {
+        "1": "Puoi avere una sola richiesta aperta; richiedi di nuovo quando è erogata, rifiutata o annullata.",
+        "2": "Le rate vengono trattenute dallo stipendio e compaiono nel cedolino come «Rata di anticipo».",
+        "3": "Una richiesta rifiutata mostra il motivo sulla sua scheda.",
+        "4": "Quanto devi ancora compare anche in «Estratto conto»."
+      }
+    },
+    "payslips": {
+      "title": "Guida a I miei cedolini",
+      "intro": "Una scheda per ogni mese con paga approvata. Aprila per vedere tutte le competenze e ogni trattenuta, compresa la previdenza sociale.",
+      "story": "Come cuoco, voglio vedere il cedolino di ogni mese con ogni competenza e trattenuta così da capire il mio netto, compresi previdenza e rate di anticipo, senza chiedere all'addetto paghe.",
+      "flows": {
+        "open": {
+          "title": "Aprire un cedolino",
+          "steps": {
+            "1": "Scegli l'«Anno».",
+            "2": "La scheda di ogni mese mostra netto e lordo.",
+            "3": "Fai clic su una scheda per aprire il cedolino completo."
+          },
+          "example": "Novembre 2026: netto 412.500, lordo 465.000."
+        },
+        "read": {
+          "title": "Leggere un cedolino",
+          "steps": {
+            "1": "«Competenze» elenca stipendio base, indennità, straordinari, premi e mance.",
+            "2": "«Trattenute» elenca «Previdenza (dipendente)», «Trattenuta di presenza», sanzioni e «Rata di anticipo».",
+            "3": "«Stipendio netto» è il totale delle competenze meno il totale delle trattenute.",
+            "4": "«A carico dell'azienda» mostra la quota previdenziale dell'azienda; non viene tolta dal tuo stipendio."
+          },
+          "example": "Stipendio base 420.000 + straordinari 45.000 = 465.000; previdenza (dipendente) 34.875, rata di anticipo 17.625; netto 412.500."
+        }
+      },
+      "tips": {
+        "1": "Un cedolino compare quando la paga del mese è approvata, quindi il mese corrente arriva più tardi.",
+        "2": "Per capire giorni, ritardi e assenze, guarda «Presenze» › «Il mio foglio mensile».",
+        "3": "Il cedolino mostra quanto hai maturato; se è stato pagato lo vedi in «Estratto conto»."
+      }
+    },
+    "statement": {
+      "title": "Guida a Il mio estratto conto",
+      "intro": "Quanto l'azienda ti deve ancora di stipendio e quanto devi ancora di anticipi, con ogni busta paga, anticipo e pagamento dietro.",
+      "story": "Come fattorino, voglio vedere lo stipendio che mi spetta e l'anticipo che devo ancora restituire così da sapere esattamente cosa riceverò senza chiedere al contabile.",
+      "flows": {
+        "read": {
+          "title": "Leggere i tuoi saldi",
+          "steps": {
+            "1": "In alto leggi «Stipendio che ti spetta» e «Anticipo che devi ancora restituire».",
+            "2": "I totali mostrano «Stipendio netto», «Stipendio pagato», «Anticipi erogati» e «Anticipi recuperati» del periodo.",
+            "3": "«Movimenti» elenca ogni busta paga, anticipo e documento di pagamento con gli importi di stipendio e anticipo e il saldo progressivo."
+          },
+          "example": "Stipendio che ti spetta 412.500 (novembre non ancora pagato); anticipo da restituire 100.000."
+        },
+        "period": {
+          "title": "Scegliere il periodo",
+          "steps": {
+            "1": "Imposta «Dal» (vuoto = dall'inizio) e «Al» (vuoto = oggi).",
+            "2": "La riga «All'inizio del periodo» mostra i saldi di partenza."
+          },
+          "example": "Dal 2026/07/01 al 2026/11/30 per vedere gli ultimi cinque mesi."
+        },
+        "slip": {
+          "title": "Vedere una busta paga nell'estratto",
+          "steps": {
+            "1": "Su una riga di busta paga, fai clic su «Mostra la busta paga».",
+            "2": "Leggi netto, lordo e ogni trattenuta; «Nascondi la busta paga» la chiude."
+          },
+          "example": "La busta paga di ottobre mostra netto 398.000 e previdenza (dipendente) 33.750."
+        }
+      },
+      "tips": {
+        "1": "Qui compaiono solo buste paga approvate e anticipi erogati.",
+        "2": "Lo stipendio dovuto cresce con ogni busta paga approvata e cala quando un documento di pagamento lo salda.",
+        "3": "Se «Dal» è dopo «Al», l'estratto non si carica: correggi le date."
+      }
+    },
+    "security": {
+      "title": "Guida alla sicurezza",
+      "intro": "Proteggi il tuo accesso: cambia la password, esci da questo dispositivo o da tutti insieme. Disponibile per tutti, dipendenti e non.",
+      "story": "Come qualsiasi utente (cassiere, cameriere, responsabile di filiale, titolare), voglio cambiare la password e uscire dai dispositivi che non uso così che nessuno lavori a mio nome.",
+      "flows": {
+        "password": {
+          "title": "Cambiare la password",
+          "steps": {
+            "1": "Apri «Sicurezza», oppure fai clic su «Cambia password» in «Sicurezza e account» nella «Home».",
+            "2": "Scrivi la «Password attuale».",
+            "3": "Scrivi la «Nuova password»: almeno 8 caratteri con maiuscola, minuscola, numero e simbolo, diversa da quella attuale.",
+            "4": "Ripetila in «Conferma nuova password».",
+            "5": "Fai clic su «Cambia password»."
+          },
+          "example": "Sostituisci la prima password data dalle risorse umane con una tua, per esempio una frase lunga con un numero e un simbolo.",
+          "result": "Compare «La password è stata cambiata» e resti connesso su questo dispositivo."
+        },
+        "signout": {
+          "title": "Uscire da questo dispositivo",
+          "steps": {
+            "1": "Fai clic sul tuo nome in alto e scegli «Esci», oppure fai clic su «Esci» in «Sicurezza e account» nella «Home».",
+            "2": "Torni alla pagina di accesso; gli altri dispositivi restano connessi."
+          },
+          "example": "A fine turno esci dal tablet condiviso al bancone."
+        },
+        "everywhere": {
+          "title": "Uscire da tutti i dispositivi",
+          "steps": {
+            "1": "In «Sicurezza», fai clic su «Esci da tutti i dispositivi».",
+            "2": "Leggi il messaggio e fai clic su «Esci ovunque» (o «Annulla»)."
+          },
+          "example": "Hai perso il telefono, oppure hai fatto l'accesso dal computer di un collega.",
+          "result": "Ogni computer, telefono e browser viene disconnesso, compreso questo, e accedi di nuovo."
+        }
+      },
+      "tips": {
+        "1": "Usa una password che non usi altrove e non darla a nessuno, nemmeno al responsabile.",
+        "2": "Su un dispositivo condiviso, esci sempre a fine turno.",
+        "3": "Se qualcosa sembra strano, cambia prima la password e poi esci da tutti i dispositivi.",
+        "4": "Password dimenticata? Nella pagina di accesso fai clic su «Password dimenticata?» per ricevere via e-mail le istruzioni di reimpostazione."
+      }
+    }
+  }
+}

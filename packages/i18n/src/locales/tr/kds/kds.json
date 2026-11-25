@@ -12,7 +12,8 @@
   "view": "Görünüm",
   "views": {
     "live": "Canlı",
-    "archive": "Arşiv"
+    "archive": "Arşiv",
+    "recipes": "Tarifler"
   },
   "filter": "Göster",
   "filters": {
@@ -382,6 +383,49 @@
       "storedHere": "Yalnızca bu cihazda kayıtlı.",
       "testTitle": "Test sayfası",
       "testPaper": "Kâğıt: {{paper}}"
+    }
+  },
+  "recipe": {
+    "open": "{{name}} tarifi",
+    "forDishes_one": "{{count}} tabak için miktarlar",
+    "forDishes_other": "{{count}} tabak için miktarlar",
+    "forBatches_one": "{{count}} parti için miktarlar",
+    "forBatches_other": "{{count}} parti için miktarlar",
+    "photo": "Yemek fotoğrafı",
+    "prep_one": "Hazırlık {{count}} dk",
+    "prep_other": "Hazırlık {{count}} dk",
+    "cook_one": "Pişirme {{count}} dk",
+    "cook_other": "Pişirme {{count}} dk",
+    "version": "Sürüm {{no}}",
+    "portion": "Porsiyon:",
+    "portionRange": "{{min}} ile {{max}} arası",
+    "vessel": "Servis kabı:",
+    "howManyDishes": "Kaç tabak?",
+    "howManyBatches": "Kaç parti?",
+    "less": "Azalt",
+    "more": "Artır",
+    "ingredients": "Malzemeler",
+    "optional": "isteğe bağlı",
+    "steps": "Hazırlanışı",
+    "noSteps": "Henüz hazırlık adımı yok",
+    "noStepsHint": "Şef bunları tarif sayfasında “Sunum kartı” bölümüne ekler. O zamana kadar aşağıdaki sunum talimatlarını izleyin.",
+    "plating": "Sunum",
+    "search": "Tarif ara",
+    "kind": "Tarif türü",
+    "kinds": {
+      "all": "Tümü",
+      "menu": "Yemekler",
+      "prep": "Hazırlıklar"
+    },
+    "bookEmpty": "Bu şube için onaylı tarif yok",
+    "bookEmptyHint": "Bir tarif “Tarif onayları”nda onaylandıktan sonra burada görünür.",
+    "problem": {
+      "denied": "Tarifleri göremezsiniz",
+      "deniedHint": "Mutfak rolüne tarifleri görme izni vermesini sahipten isteyin.",
+      "notApproved": "Bu yemeğin onaylı tarifi yok",
+      "notApprovedHint": "Tarifi onaylandığında malzemeleri ve adımlarıyla burada görünür.",
+      "failed": "Tarif yüklenemedi",
+      "failedHint": "Bağlantıyı kontrol edip tekrar deneyin."
     }
   }
 }

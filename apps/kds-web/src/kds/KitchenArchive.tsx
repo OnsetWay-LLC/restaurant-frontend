@@ -41,6 +41,9 @@ import {
   type ArchiveRow,
   type Station,
 } from "./kds-api";
+import {
+  tableLabel,
+} from "./table-label";
 
 const EVENT_TONE: Record<string, "success" | "info" | "danger" | "neutral"> = {
   ready: "success",
@@ -160,7 +163,7 @@ export function KitchenArchive({
                     <TableCell className="whitespace-nowrap type-body tabular-nums">{row.at ? formatDateTime(row.at, i18n.language) : "—"}</TableCell>
                     <TableCell className="type-body">
                       <bdi className="font-semibold">#{row.daily_no ?? "—"}</bdi>
-                      {row.table_code && <span className="ms-2 text-fg-secondary">{t("table", { code: row.table_code })}</span>}
+                      {row.table_code && <span className="ms-2 text-fg-secondary">{tableLabel(row.table_code, t)}</span>}
                     </TableCell>
                     <TableCell className="type-body">
                       <bdi>{`${quantityText(row.quantity)} × ${row.name ?? t("archive.unknownItem")}`}</bdi>

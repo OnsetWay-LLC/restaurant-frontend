@@ -495,6 +495,23 @@ function VoucherDetailSheet({
               label={t("vouchers.fields.reference")}
               value={voucher.reference}
             />
+            {(voucher.sourceReturnId || voucher.debitNoteId) && (
+              <DescriptionItem
+                label={t("vouchers.fields.refundOf")}
+                value={
+                  voucher.sourceReturnId ? (
+                    <Link
+                      to={`/purchasing/returns/${voucher.sourceReturnId}`}
+                      className="text-brand-primary underline-offset-4 hover:underline"
+                    >
+                      {t("vouchers.fields.openReturn")}
+                    </Link>
+                  ) : (
+                    t("vouchers.fields.debitNoteRefund")
+                  )
+                }
+              />
+            )}
             <DescriptionItem
               label={t("vouchers.fields.description")}
               value={voucher.description}

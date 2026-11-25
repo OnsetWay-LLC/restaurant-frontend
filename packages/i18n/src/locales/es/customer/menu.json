@@ -2,7 +2,10 @@
   "header": {
     "language": "Idioma",
     "openCart": "Abrir tu pedido",
-    "categories": "Secciones del menú"
+    "categories": "Secciones del menú",
+    "back": "Volver",
+    "prevSections": "Secciones anteriores",
+    "nextSections": "Más secciones"
   },
   "splash": {
     "skip": "Saltar"
@@ -93,7 +96,23 @@
     "payWaiter": "Pagas al camarero al final.",
     "sendTable": "Enviar pedido · {{total}}",
     "payingCard": "Sigue las instrucciones del datáfono…",
-    "failed": "No pudimos enviar tu pedido. Inténtalo de nuevo."
+    "failed": "No pudimos enviar tu pedido. Inténtalo de nuevo.",
+    "kioskStep": "Paso {{step}} de {{count}}",
+    "kioskTakeawayHint": "Para llevar",
+    "kioskDineInHint": "Para tomar aquí",
+    "kioskPayTitle": "¿Cómo quieres pagar?",
+    "kioskCash": "Efectivo en caja",
+    "kioskCashHint": "Recibes un ticket impreso y pagas en caja",
+    "kioskCard": "Tarjeta en el lector",
+    "kioskCardHint": "Paga aquí ahora con tarjeta",
+    "kioskCardOff": "El lector de tarjetas no está disponible ahora",
+    "kioskNameTitle": "Tu nombre (opcional)",
+    "kioskNameHint": "Te llamaremos por él cuando tu pedido esté listo.",
+    "kioskNext": "Siguiente",
+    "kioskSkip": "Omitir",
+    "kioskReview": "Revisa tu pedido",
+    "kioskTotalHint": "El importe final, con impuestos y servicio, aparece al confirmar.",
+    "kioskConfirm": "Confirmar pedido"
   },
   "success": {
     "title": "¡Pedido enviado!",
@@ -180,12 +199,15 @@
     "reservedFrom": "Esta mesa está reservada desde las {{time}}.",
     "reservedSoon": "Esta mesa se reservará pronto.",
     "less": "Un {{name}} menos",
-    "more": "Un {{name}} más"
+    "more": "Un {{name}} más",
+    "menuOnlyHint": "Mira los platos; se pide a través del camarero",
+    "menuOnlyNote": "Este menú es solo para consultar. Para pedir algo, llama al camarero."
   },
   "guestErrors": {
     "general": "Algo salió mal. Inténtalo de nuevo o pregunta al personal.",
     "QR_TABLE_NOT_FOUND": "Este código no está vinculado a ninguna mesa. Pregunta al personal.",
     "QR_DISABLED": "Pedir desde la mesa está desactivado ahora. Pregunta al camarero.",
+    "QR_DISABLED_HALL_SCREEN_ONLY": "Pedir desde el móvil está desactivado aquí: esta sucursal solo recibe pedidos en la pantalla del salón. Pregunta al camarero.",
     "QR_TABLE_NOT_OCCUPIED": "El camarero debe abrir primero tu mesa. Pregúntale.",
     "QR_RATE_LIMITED": "Demasiadas pulsaciones. Espera un momento e inténtalo de nuevo.",
     "QR_SESSION_EXPIRED": "Esta visita ha terminado. Vuelve a escanear el código de la mesa.",
@@ -226,7 +248,8 @@
     "DRC_SESSION_EXPIRED": "Tu visita caducó. Inténtalo de nuevo.",
     "DRC_UNAUTHENTICATED": "Tu visita caducó. Inténtalo de nuevo.",
     "DRC_CUSTOMER_BLOCKED": "No podemos aceptar esta reserva en línea. Por favor, llama al restaurante.",
-    "CRM_INVALID_PHONE": "Revisa el número de teléfono."
+    "CRM_INVALID_PHONE": "Revisa el número de teléfono.",
+    "QR_ORDERING_DISABLED": "Aquí no se puede pedir desde la mesa. Llama al camarero para que tome tu pedido."
   },
   "kiosk": {
     "orderHere": "Pide aquí",
@@ -249,11 +272,33 @@
     "switchToCounter": "Pagar en caja en su lugar",
     "paidTitle": "¡Pagado, gracias!",
     "paidHint": "Tu pedido va camino de la cocina. Atento a tu número.",
-    "trackScan": "Escanea para seguir tu pedido",
+    "trackScan": "Escanea el código para seguir tu pedido",
     "cancelledTitle": "El pedido se canceló",
     "backToStart": "Volver al inicio",
     "unavailable": "Este quiosco no puede recibir pedidos ahora. Por favor, pide en caja.",
-    "cardOff": "El pago con tarjeta no está disponible ahora."
+    "cardOff": "El pago con tarjeta no está disponible ahora.",
+    "ticketOrder": "Pedido número",
+    "ticketTotal": "Total",
+    "ticketPayCounter": "Paga en caja",
+    "ticketPaidCard": "Pagado con tarjeta",
+    "ticketPaid": "Pagado",
+    "ticketThanks": "¡Gracias por tu visita!",
+    "ticketPrinted": "Recoge tu ticket de la impresora.",
+    "printAgain": "Imprimir de nuevo",
+    "takeTicket": "Toma el ticket y paga en caja",
+    "preparing": "Tu pedido se está preparando",
+    "autoReturn": "Volviendo al inicio en {{seconds}} s",
+    "trackRing": "Tu teléfono sonará cuando tu pedido esté listo",
+    "receiptPrinting": "Imprimiendo tu recibo…",
+    "receiptTake": "Recoge tu recibo de la impresora",
+    "receiptFailed": "No pudimos imprimir el recibo. Haz una foto del código o pídelo en caja.",
+    "ticketCard": "Tarjeta",
+    "ticketAuthCode": "Código de autorización",
+    "ticketReference": "Referencia",
+    "ticketSubtotal": "Subtotal",
+    "ticketTax": "Impuesto",
+    "ticketTaxNumber": "N.º fiscal",
+    "ticketEinvoice": "Factura electrónica"
   },
   "unsubscribe": {
     "title": "Dejar de recibir mensajes de marketing",
@@ -286,6 +331,69 @@
       "ready": "¡Listo! Ven a recogerlo",
       "completed": "Recogido",
       "cancelled": "Cancelado"
+    },
+    "stage": {
+      "sent": "Con el camarero",
+      "received": "Recibido",
+      "kitchen": "En la cocina",
+      "ready": "Listo",
+      "done": "Servido",
+      "orderReceived": "Pedido recibido",
+      "pickedUp": "Recogido"
+    },
+    "stagesLabel": "Etapas del pedido",
+    "notifyMe": "🔔 Avísame cuando esté listo",
+    "armed": "✅ Te avisaremos aquí mismo",
+    "keepOpen": "Mantén esta página abierta para recibir el aviso.",
+    "readyTitle": "Tu pedido está listo",
+    "readyTable": "El camarero va de camino a tu mesa.",
+    "readyCounter": "Recógelo en el mostrador.",
+    "readyTab": "✅ Listo · #{{number}}",
+    "readyTabNoNumber": "✅ Tu pedido está listo",
+    "notConnected": "Los avisos en directo aún no están conectados: el camarero te avisará cuando tu pedido esté listo.",
+    "trackLink": "Sigue tu pedido",
+    "batchesLabel": "Pedidos de esta mesa",
+    "batchTitle": "Pedido #{{number}}",
+    "sentAt": "Enviado {{time}}",
+    "itemsLabel": "Productos",
+    "viewOrder": "Ver pedido",
+    "dismiss": "Vale",
+    "batchReady": "El pedido #{{number}} está listo",
+    "line": {
+      "waiter": "Tu pedido llegó al camarero: lo confirmará y lo enviará a cocina.",
+      "accepted": "El camarero confirmó tu pedido; va camino de la cocina.",
+      "kitchen": "En preparación",
+      "ready": "Tu pedido está listo: el camarero va hacia ti",
+      "served": "Servido. ¡Buen provecho!",
+      "refused": "El restaurante no pudo aceptar este pedido.",
+      "refusedReason": "El restaurante no pudo aceptar este pedido: {{reason}}",
+      "cancelled": "Este pedido se canceló.",
+      "received": "Hemos recibido tu pedido; la cocina empezará a prepararlo enseguida.",
+      "readyCounter": "Tu pedido está listo: recógelo en el mostrador",
+      "pickedUp": "Recogido. ¡Buen provecho!"
+    },
+    "badge": {
+      "waiter": "Con el camarero",
+      "accepted": "Confirmado",
+      "kitchen": "En cocina",
+      "ready": "Listo ✓",
+      "served": "Servido",
+      "refused": "Rechazado",
+      "cancelled": "Cancelado"
+    },
+    "item": {
+      "waiting": "En espera",
+      "cooking": "Cocinando",
+      "ready": "Listo",
+      "served": "Servido",
+      "cancelled": "Cancelado"
+    },
+    "demo": {
+      "badge": "Modo de prueba",
+      "hint": "Una simulación de las etapas del pedido: no se envía nada al restaurante.",
+      "item1": "Shawarma de pollo",
+      "item2": "Ensalada fattoush",
+      "item3": "Limonada natural"
     }
   },
   "booking": {

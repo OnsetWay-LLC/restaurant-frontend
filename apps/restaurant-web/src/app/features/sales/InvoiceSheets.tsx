@@ -16,9 +16,11 @@ import {
 } from "@onsetway/i18n";
 
 import {
+  Checkbox,
   FormField,
   InfoBanner,
   Input,
+  SegmentedControl,
   Select,
   Table,
   TableBody,
@@ -66,16 +68,20 @@ import {
   activityProblem,
   creditableQty,
   creditEstimate,
+  creditGoodsBody,
   creditLinesBody,
   creditPicksProblem,
   emptyInvoice,
   emptyLine,
+  freeQtyOf,
+  GOODS_CONDITIONS,
   invoiceBody,
   invoiceProblems,
   linesEstimate,
   numberOf,
   reasonOk,
   type ActivityType,
+  type GoodsCondition,
   type InvoiceValues,
   type LineValues,
 } from "./sales-logic";
@@ -98,6 +104,7 @@ function linesOf(invoice: Invoice): LineValues[] {
     qty: String(Number(line.qty)),
     unit_price: line.unit_price != null ? String(Number(line.unit_price)) : "",
     discount_amount: line.discount_amount != null && Number(line.discount_amount) ? String(Number(line.discount_amount)) : "",
+    free_qty: line.item_id ? String(freeQtyOf(line) ?? "") : "",
   }));
 
   return lines.length ? lines : [emptyLine()];
@@ -218,7 +225,7 @@ export function InvoiceFormSheet({
         <Input id="inv-po" maxLength={100} value={values.po_reference} onChange={(event) => set("po_reference", event.target.value)} />
       </FormField>
 
-      <LinesEditor lines={values.lines} onChange={(lines) => set("lines", lines)} tried={tried} />
+      <LinesEditor lines={values.lines} onChange={(lines) => set("lines", lines)} tried={tried} withFreeQty />
       {shown("lines") && <p className="type-caption text-danger">{shown("lines")}</p>}
       <p className="text-end type-body-sm text-fg-secondary">
         {t("invoices.estimate")} <Money value={fromUnits(linesEstimate(values.lines))} className="font-semibold text-fg" />
@@ -320,6 +327,8 @@ export function CreditNoteSheet({
   const [reason, setReason] = useState("");
   const [date, setDate] = useState(today);
   const [picks, setPicks] = useState<Record<string, string>>({});
+  const [returned, setReturned] = useState(false);
+  const [condition, setCondition] = useState<GoodsCondition>("good");
   const [tried, setTried] = useState(false);
   const lines = invoice.lines ?? [];
   const problem = creditPicksProblem(lines, picks);
@@ -342,7 +351,7 @@ export function CreditNoteSheet({
         if (problem || reasonBad) return;
 
         try {
-          const row = await create.mutateAsync({ invoice_id: invoice.id, reason: reason.trim(), credit_date: date || undefined, lines: creditLinesBody(picks), client_generated_id: clientId });
+          const row = await create.mutateAsync({ invoice_id: invoice.id, reason: reason.trim(), credit_date: date || undefined, lines: creditLinesBody(picks), ...creditGoodsBody(returned, condition), client_generated_id: clientId });
 
           toast.success(t("creditNotes.created"));
           onClose();
@@ -385,6 +394,21 @@ export function CreditNoteSheet({
         </Table>
       </div>
       {tried && problem && <p className="type-caption text-danger">{t(problem)}</p>}
+      {/* Sales return: good goods go back to stock on post, damaged ones don't. */}
+      <div className="space-y-3 rounded-card border border-border p-3">
+        <label className="flex items-start gap-2 type-body-sm text-fg">
+          <Checkbox className="mt-0.5" checked={returned} onCheckedChange={(checked) => setReturned(checked === true)} />
+          <span>
+            {t("creditNotes.goodsReturned")}
+            <span className="block type-caption text-fg-secondary">{t("creditNotes.goodsReturnedHint")}</span>
+          </span>
+        </label>
+        {returned && (
+          <FormField id="cn-condition" label={t("creditNotes.goodsCondition")} description={condition === "good" ? t("creditNotes.conditionGoodHint") : t("creditNotes.conditionDamagedHint")}>
+            <SegmentedControl aria-label={t("creditNotes.goodsCondition")} dir={i18n.dir()} value={condition} onValueChange={(value) => setCondition(value as GoodsCondition)} options={GOODS_CONDITIONS.map((value) => ({ value, label: t(`creditNotes.condition.${value}`) }))} />
+          </FormField>
+        )}
+      </div>
       <InfoBanner tone="info" title={t("creditNotes.estimate")} description={<Money value={fromUnits(estimate)} className="font-semibold" />} />
     </FormSheet>
   );

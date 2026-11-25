@@ -7,13 +7,19 @@ import {
 } from "react";
 
 import {
+  ArrowDown,
   Banknote,
+  BellRing,
+  ChefHat,
   CircleAlert,
   CreditCard,
   Hand,
   KeyRound,
   Loader2,
   PartyPopper,
+  Printer,
+  Smartphone,
+  Timer,
 } from "lucide-react";
 
 import {
@@ -21,6 +27,7 @@ import {
   QrCode,
   mediaUrl,
   pickText,
+  type CartLine,
   type MenuBranding,
   type OrderRequest,
 } from "@onsetway/menu-renderer";
@@ -43,11 +50,11 @@ import {
 import {
   draftLines,
   formatMoney,
-  kioskPayments,
   kioskPollDelay,
   kioskSettled,
   tokenFromHash,
   type KioskPayment,
+  type ReceiptPrintStatus,
 } from "./guest-logic";
 
 import {
@@ -68,6 +75,33 @@ import {
   Loading,
   Message,
 } from "./guest-ui";
+
+import {
+  countdownMayStart,
+  KIOSK_RETURN_SECONDS,
+  kioskPaymentOptions,
+  kioskTicket,
+  pollsForReceipt,
+  publicOrigin,
+  RECEIPT_LINE_KEYS,
+  RECEIPT_POLL_MS,
+  RECEIPT_WAIT_MS,
+  receiptKey,
+  receiptStatus,
+  ticketPrintKey,
+  trackerUrl,
+} from "./kiosk-logic";
+
+import {
+  useReturnCountdown,
+} from "./kiosk-countdown";
+
+import {
+  KioskTicketPrint,
+} from "./kiosk-ticket";
+
+const PRINT_DELAY_MS = 1200;
+const PRINT_SAFETY_MS = 60_000;
 
 const newKey = () => (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`).slice(0, 64);
 
@@ -137,97 +171,205 @@ function Pairing({
 }
 
 /*
- * After "Place order": pay on the reader (card)
- * or at the counter, the real total from the
- * server, and the order number at the end.
+ * Counts down on screen, then back to the start
+ * (keyed by the screen, so it starts over when
+ * the screen changes).
+ */
+function ReturnCountdown({ onEnd }: { onEnd: () => void }) {
+  const { t } = useGuestText();
+  const left = useReturnCountdown(true, KIOSK_RETURN_SECONDS, onEnd);
+
+  return (
+    <p className="flex items-center gap-2 text-lg text-(--mr-muted)" aria-live="off">
+      <Timer aria-hidden="true" className="size-5" />
+      {t("kiosk.autoReturn", { seconds: left })}
+    </p>
+  );
+}
+
+/*
+ * The tracker QR, big and framed so a guest
+ * scans it from arm's length: «scan to track
+ * your order» and «your phone rings when it's
+ * ready» (the same pager as the table's QR).
+ */
+function TrackQr({ url }: { url: string | null }) {
+  const { t } = useGuestText();
+
+  if (!url) return null;
+
+  return (
+    <section className="flex w-full max-w-md flex-col items-center gap-3 rounded-[2rem] bg-(--mr-primary-soft) p-5 text-(--mr-primary-text) ring-2 ring-(--mr-primary)" aria-label={t("kiosk.trackScan")}>
+      <h2 className="flex items-center gap-2 text-[clamp(1.5rem,3.6vmin,2.25rem)] font-extrabold leading-tight text-balance" style={{ fontFamily: "var(--mr-font-heading)" }}>
+        <Smartphone aria-hidden="true" className="size-8 shrink-0" />
+        {t("kiosk.trackScan")}
+      </h2>
+      <div className="w-[min(20rem,42vmin)] rounded-3xl bg-white p-4 shadow-lg">
+        <QrCode value={url} label={t("kiosk.trackScan")} className="w-full" />
+      </div>
+      <p className="flex items-center gap-2 text-lg font-semibold">
+        <BellRing aria-hidden="true" className="size-6 shrink-0" />
+        {t("kiosk.trackRing")}
+      </p>
+    </section>
+  );
+}
+
+/*
+ * The server prints the receipt on the kiosk's
+ * printer (receipt mode "server"): how it went,
+ * big, with an arrow down to the printer's slot.
+ */
+function ReceiptLine({ status }: { status: ReceiptPrintStatus }) {
+  const { t } = useGuestText();
+  const failed = status === "failed";
+
+  return (
+    <p role="status" className={`flex w-full max-w-md items-center justify-center gap-3 rounded-3xl px-5 py-3 text-xl font-bold text-balance ring-2 ${failed ? "bg-(--mr-surface) ring-(--mr-border)" : "bg-(--mr-primary-soft) text-(--mr-primary-text) ring-(--mr-primary)"}`}>
+      {failed ? <CircleAlert aria-hidden="true" className="size-8 shrink-0" /> : status === "queued" ? <Loader2 aria-hidden="true" className="size-7 shrink-0 animate-spin" /> : null}
+      <span>{t(RECEIPT_LINE_KEYS[status])}</span>
+      {!failed && <ArrowDown aria-hidden="true" className="size-8 shrink-0 motion-safe:animate-bounce" />}
+    </p>
+  );
+}
+
+/*
+ * After "Confirm": pay on the reader (card) or
+ * at the counter, the real total from the
+ * server, the order number, the tracker QR and
+ * the printed ticket; then back to the start.
  */
 function PaymentScreen({
   order,
   setup,
   busy,
   problem,
+  canCount,
+  receiptLine,
   onRetry,
   onCancel,
+  onPrint,
   onFinish,
 }: {
   order: KioskOrder;
   setup: KioskSetup;
   busy: boolean;
   problem: string | null;
+
+  // the print is over (browser or server), so the countdown may run
+  canCount: boolean;
+
+  // server printing: what to tell the guest (null = the kiosk prints itself)
+  receiptLine: ReceiptPrintStatus | null;
   onRetry: (payment: KioskPayment) => void;
   onCancel: () => void;
+  onPrint: () => void;
   onFinish: () => void;
 }) {
   const { t, language } = useGuestText();
   const total = formatMoney(order.total, order.currency_code || setup.currency_code, language);
-  const trackUrl = order.tracker_token ? `${window.location.origin}/apps/customer/o/${encodeURIComponent(order.tracker_token)}` : null;
+  const trackUrl = trackerUrl(publicOrigin(), order.tracker_token, setup.branch_code);
   const counterOk = setup.payments.includes("counter");
-  const button = "h-16 w-full rounded-full text-xl font-bold shadow-md disabled:opacity-60";
+  const button = "min-h-16 w-full rounded-full px-6 py-3 text-xl font-bold shadow-md disabled:opacity-60";
+  const heading = "text-[clamp(2rem,5vmin,3.25rem)] font-bold leading-tight text-balance";
+  const number = "rounded-[2rem] bg-(--mr-primary-soft) px-10 py-3 text-[clamp(3.5rem,12vmin,8rem)] font-extrabold leading-none text-(--mr-primary-text) tabular-nums";
+  const typeLabel = t(order.order_type === "takeaway" ? "checkout.takeaway" : "checkout.dineIn");
+  const server = setup.receipt?.mode === "server";
+
+  // the server prints: no browser print, so no "print again"
+  const reprint = server ? null : (
+    <button type="button" onClick={onPrint} className={`${button} flex items-center justify-center gap-2 bg-(--mr-surface) ring-1 ring-(--mr-border)`}>
+      <Printer aria-hidden="true" className="size-6" />
+      {t("kiosk.printAgain")}
+    </button>
+  );
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-(--mr-bg) px-8 text-center text-(--mr-text)" role="dialog" aria-modal="true" aria-live="polite">
-      {order.status === "awaiting_payment" && order.payment === "card" && (
-        <>
-          <CreditCard aria-hidden="true" className="size-24 animate-pulse text-(--mr-primary)" />
-          <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.payOnReader")}</h1>
-          <p className="text-3xl font-bold">{total}</p>
-          <p className="text-(--mr-muted)">{t("kiosk.payOnReaderHint")}</p>
-          <button type="button" disabled={busy} onClick={onCancel} className={`${button} max-w-sm bg-(--mr-surface) ring-1 ring-(--mr-border)`}>{t("kiosk.cancelOrder")}</button>
-        </>
-      )}
+    <div className="fixed inset-0 z-[100] overflow-y-auto bg-(--mr-bg) text-(--mr-text)" role="dialog" aria-modal="true" aria-live="polite">
+      <div className="flex min-h-full flex-col items-center justify-center gap-[3vmin] px-6 py-8 text-center">
+        {order.status === "awaiting_payment" && order.payment === "card" && (
+          <>
+            <CreditCard aria-hidden="true" className="size-24 animate-pulse text-(--mr-primary)" />
+            <h1 className={heading} style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.payOnReader")}</h1>
+            <p className="text-4xl font-bold tabular-nums">{total}</p>
+            <p className="max-w-md text-lg text-(--mr-muted)">{t("kiosk.payOnReaderHint")}</p>
+            <button type="button" disabled={busy} onClick={onCancel} className={`${button} max-w-sm bg-(--mr-surface) ring-1 ring-(--mr-border)`}>{t("kiosk.cancelOrder")}</button>
+          </>
+        )}
 
-      {order.status === "awaiting_payment" && order.payment === "counter" && (
-        <>
-          <Banknote aria-hidden="true" className="size-24 text-(--mr-primary)" />
-          <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.payAtCounter")}</h1>
-          <p className="rounded-full bg-(--mr-primary-soft) px-8 py-3 text-5xl font-bold text-(--mr-primary-text)">{t("kiosk.number", { number: order.order_no })}</p>
-          <p className="text-3xl font-bold">{total}</p>
-          <p className="max-w-md text-(--mr-muted)">{t("kiosk.payAtCounterHint")}</p>
-          <button type="button" onClick={onFinish} className={`${button} max-w-sm bg-(--mr-primary) text-(--mr-on-primary)`}>{t("kiosk.done")}</button>
-        </>
-      )}
-
-      {order.status === "payment_declined" && (
-        <>
-          <CircleAlert aria-hidden="true" className="size-24 text-(--mr-primary)" />
-          <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.payDeclinedTitle")}</h1>
-          <p className="max-w-md text-(--mr-muted)">{t("kiosk.payDeclined")}</p>
-          <div className="flex w-full max-w-sm flex-col gap-3">
-            {order.can_retry && <button type="button" disabled={busy} onClick={() => onRetry("card")} className={`${button} bg-(--mr-primary) text-(--mr-on-primary)`}>{t("kiosk.tryAgain")}</button>}
-            {order.can_retry && counterOk && <button type="button" disabled={busy} onClick={() => onRetry("counter")} className={`${button} bg-(--mr-surface) ring-1 ring-(--mr-border)`}>{t("kiosk.switchToCounter")}</button>}
-            <button type="button" disabled={busy} onClick={onCancel} className={`${button} bg-(--mr-surface) ring-1 ring-(--mr-border)`}>{t("kiosk.cancelOrder")}</button>
-          </div>
-        </>
-      )}
-
-      {order.status === "confirmed" && (
-        <>
-          <PartyPopper aria-hidden="true" className="size-24 text-(--mr-primary)" />
-          <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.paidTitle")}</h1>
-          <p className="rounded-full bg-(--mr-primary-soft) px-8 py-3 text-5xl font-bold text-(--mr-primary-text)">{t("kiosk.number", { number: order.order_no })}</p>
-          <p className="text-(--mr-muted)">{t("kiosk.paidHint")}</p>
-          {trackUrl && (
-            <div className="flex flex-col items-center gap-2">
-              <div className="w-40 rounded-2xl bg-white p-2">
-                <QrCode value={trackUrl} label={t("kiosk.trackScan")} className="w-full" />
-              </div>
-              <p className="text-sm text-(--mr-muted)">{t("kiosk.trackScan")}</p>
+        {order.status === "awaiting_payment" && order.payment === "counter" && (
+          <div className="flex w-full max-w-5xl flex-col items-center gap-[3vmin] landscape:grid landscape:grid-cols-2 landscape:items-center">
+            <div className="flex flex-col items-center gap-[2.5vmin]">
+              <Banknote aria-hidden="true" className="size-20 text-(--mr-primary)" />
+              <p className="text-2xl font-semibold text-(--mr-muted)">{t("kiosk.ticketOrder")}</p>
+              <p className={number} dir="ltr">{order.order_no}</p>
+              <p className="rounded-full bg-(--mr-surface) px-5 py-1.5 text-xl font-bold ring-1 ring-(--mr-border)">{typeLabel}</p>
+              <p className="text-4xl font-bold tabular-nums">{total}</p>
+              <h1 className={heading} style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.takeTicket")}</h1>
+              <p className="max-w-md text-lg text-(--mr-muted)">{t("kiosk.payAtCounterHint")}</p>
             </div>
-          )}
-          <button type="button" onClick={onFinish} className={`${button} max-w-sm bg-(--mr-primary) text-(--mr-on-primary)`}>{t("kiosk.done")}</button>
-        </>
-      )}
+            <div className="flex flex-col items-center gap-[2.5vmin]">
+              <TrackQr url={trackUrl} />
+              {receiptLine && <ReceiptLine status={receiptLine} />}
+              <div className="flex w-full max-w-sm flex-col gap-3">
+                <button type="button" onClick={onFinish} className={`${button} bg-(--mr-primary) text-(--mr-on-primary)`}>{t("kiosk.done")}</button>
+                {reprint}
+              </div>
+            </div>
+          </div>
+        )}
 
-      {order.status === "cancelled" && (
-        <>
-          <CircleAlert aria-hidden="true" className="size-24 text-(--mr-muted)" />
-          <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.cancelledTitle")}</h1>
-          <button type="button" onClick={onFinish} className={`${button} max-w-sm bg-(--mr-primary) text-(--mr-on-primary)`}>{t("kiosk.backToStart")}</button>
-        </>
-      )}
+        {order.status === "payment_declined" && (
+          <>
+            <CircleAlert aria-hidden="true" className="size-24 text-(--mr-primary)" />
+            <h1 className={heading} style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.payDeclinedTitle")}</h1>
+            <p className="max-w-md text-lg text-(--mr-muted)">{t("kiosk.payDeclined")}</p>
+            <div className="flex w-full max-w-sm flex-col gap-3">
+              {order.can_retry && <button type="button" disabled={busy} onClick={() => onRetry("card")} className={`${button} bg-(--mr-primary) text-(--mr-on-primary)`}>{t("kiosk.tryAgain")}</button>}
+              {order.can_retry && counterOk && <button type="button" disabled={busy} onClick={() => onRetry("counter")} className={`${button} bg-(--mr-surface) ring-1 ring-(--mr-border)`}>{t("kiosk.switchToCounter")}</button>}
+              <button type="button" disabled={busy} onClick={onCancel} className={`${button} bg-(--mr-surface) ring-1 ring-(--mr-border)`}>{t("kiosk.cancelOrder")}</button>
+            </div>
+          </>
+        )}
 
-      {problem && <p role="alert" className="max-w-md rounded-2xl bg-(--mr-surface) p-3 font-semibold ring-1 ring-(--mr-border)">{problem}</p>}
-      {busy && <Loader2 aria-hidden="true" className="size-8 animate-spin text-(--mr-muted)" />}
+        {order.status === "confirmed" && (
+          <div className="flex w-full max-w-5xl flex-col items-center gap-[3vmin] landscape:grid landscape:grid-cols-2 landscape:items-center">
+            <div className="flex flex-col items-center gap-[2.5vmin]">
+              <PartyPopper aria-hidden="true" className="size-20 text-(--mr-primary)" />
+              <h1 className={heading} style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.paidTitle")}</h1>
+              <p className="text-2xl font-semibold text-(--mr-muted)">{t("kiosk.ticketOrder")}</p>
+              <p className={number} dir="ltr">{order.order_no}</p>
+              <p className="rounded-full bg-(--mr-surface) px-5 py-1.5 text-xl font-bold ring-1 ring-(--mr-border)">{typeLabel}</p>
+              <p className="flex items-center gap-2 text-2xl font-bold">
+                <ChefHat aria-hidden="true" className="size-7 text-(--mr-primary)" />
+                {t("kiosk.preparing")}
+              </p>
+              <p className="max-w-md text-lg text-(--mr-muted)">{t("kiosk.paidHint")}</p>
+            </div>
+            <div className="flex flex-col items-center gap-[2.5vmin]">
+              <TrackQr url={trackUrl} />
+              {receiptLine ? <ReceiptLine status={receiptLine} /> : !server && <p className="text-lg text-(--mr-muted)">{t("kiosk.ticketPrinted")}</p>}
+              <div className="flex w-full max-w-sm flex-col gap-3">
+                <button type="button" onClick={onFinish} className={`${button} bg-(--mr-primary) text-(--mr-on-primary)`}>{t("kiosk.done")}</button>
+                {reprint}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {order.status === "cancelled" && (
+          <>
+            <CircleAlert aria-hidden="true" className="size-24 text-(--mr-muted)" />
+            <h1 className={heading} style={{ fontFamily: "var(--mr-font-heading)" }}>{t("kiosk.cancelledTitle")}</h1>
+            <button type="button" onClick={onFinish} className={`${button} max-w-sm bg-(--mr-primary) text-(--mr-on-primary)`}>{t("kiosk.backToStart")}</button>
+          </>
+        )}
+
+        {/* the countdown starts once the ticket is printed (and again after "print again"; server printing: once printed / failed) */}
+        {canCount && <ReturnCountdown key={`${order.id}:${order.status}`} onEnd={onFinish} />}
+        {problem && <p role="alert" className="max-w-md rounded-2xl bg-(--mr-surface) p-3 text-lg font-semibold ring-1 ring-(--mr-border)">{problem}</p>}
+        {busy && <Loader2 aria-hidden="true" className="size-8 animate-spin text-(--mr-muted)" />}
+      </div>
     </div>
   );
 }
@@ -240,9 +382,12 @@ function PaymentScreen({
  * A touch screen in the restaurant, known by
  * its device token (X-Device-Token): the logo
  * and "start your order", then the menu, then
- * pay (card on the reader, or at the counter)
- * and take the order number. Nobody touching it
- * for a while → back to the start.
+ * checkout in big steps (take away / eat here,
+ * how to pay, a name, confirm), then pay (card
+ * on the reader, or at the counter with the
+ * printed ticket) and take the order number and
+ * the tracker QR (screen and paper). Nobody
+ * touching it for a while → back to the start.
  */
 export function Kiosk() {
   const { t, language, dir } = useGuestText();
@@ -256,6 +401,11 @@ export function Kiosk() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const settle = useRef<((number: string) => void) | null>(null);
+  const [printing, setPrinting] = useState(false);
+
+  // what the guest ordered (the reply has no lines), for the ticket
+  const [ordered, setOrdered] = useState<CartLine[]>([]);
+  const printed = useRef(new Set<string>());
 
   useEffect(() => {
     if (!token) return;
@@ -286,6 +436,7 @@ export function Kiosk() {
     settle.current = null;
     setOrder(null);
     setProblem(null);
+    setOrdered([]);
     setStarted(false);
     setRound((value) => value + 1);
   }, []);
@@ -317,19 +468,44 @@ export function Kiosk() {
   }, [started, setup, order, reset]);
 
   /*
+   * Server printing (printer-setup §6): the
+   * paper this screen waits for, and whether
+   * the wait (30 s) is up — then the guest is
+   * told to photograph the code and the
+   * countdown runs.
+   */
+  const receipt = setup?.receipt ?? null;
+  const paperKey = receiptKey(order, receipt);
+  const [timedOutKey, setTimedOutKey] = useState<string | null>(null);
+  const timedOut = paperKey !== null && timedOutKey === paperKey;
+
+  useEffect(() => {
+    if (!paperKey) return;
+
+    const timer = window.setTimeout(() => setTimedOutKey(paperKey), RECEIPT_WAIT_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [paperKey]);
+
+  /*
    * While the order waits for its payment, ask
-   * the server how it went (Q1 §4.2).
+   * the server how it went (Q1 §4.2); and while
+   * the server's receipt is queued, how the
+   * print went (every 1.5 s, the order may be
+   * settled already).
    */
   const orderId = order?.id;
   const waiting = order?.status === "awaiting_payment";
+  const receiptQueued = pollsForReceipt(order, receipt, timedOut);
 
   useEffect(() => {
-    if (!token || !orderId || !waiting) return;
+    if (!token || !orderId || (!waiting && !receiptQueued)) return;
 
     let stop = false;
     let timer = 0;
     const began = Date.now();
 
+    // asks again until this effect stops (paid / printed / the wait is up)
     const ask = () => {
       timer = window.setTimeout(() => {
         kioskOrderStatus(token, orderId)
@@ -337,10 +513,10 @@ export function Kiosk() {
             if (stop) return;
 
             setOrder(next);
-            if (next.status === "awaiting_payment") ask();
+            ask();
           })
           .catch(() => !stop && ask());
-      }, kioskPollDelay(Date.now() - began));
+      }, waiting ? kioskPollDelay(Date.now() - began) : RECEIPT_POLL_MS);
     };
 
     ask();
@@ -349,7 +525,7 @@ export function Kiosk() {
       stop = true;
       window.clearTimeout(timer);
     };
-  }, [token, orderId, waiting]);
+  }, [token, orderId, waiting, receiptQueued]);
 
   const branding = useMemo(() => {
     const base = brandingOf(setup?.branding);
@@ -357,7 +533,71 @@ export function Kiosk() {
     return { ...base, digital: { ...base.digital, orderingEnabled: true, introAnimation: false } };
   }, [setup?.branding]);
 
-  const payments = useMemo(() => (setup ? kioskPayments(setup.payments, setup.card_available) : []), [setup]);
+  const paymentOptions = useMemo(() => (setup ? kioskPaymentOptions(setup.payments, setup.card_available) : { offered: [], cardOff: false }), [setup]);
+  const payments = paymentOptions.offered;
+
+  /*
+   * The printed ticket: once by itself when a
+   * counter order is made and once when a card
+   * order is approved (ticketPrintKey), plus
+   * "Print again". The ticket renders first,
+   * then the print starts. Never when the server
+   * prints (receipt mode "server").
+   */
+  const serverPrints = receipt?.mode === "server";
+  const ticket = useMemo(
+    () =>
+      order && setup && !serverPrints && (order.payment === "counter" || order.status === "confirmed")
+        ? kioskTicket(order, ordered, { origin: publicOrigin(), language, currency: setup.currency_code, branchCode: setup.branch_code, receipt: setup.receipt, branchName: setup.branch_name })
+        : null,
+    [order, setup, language, ordered, serverPrints],
+  );
+  const printKey = serverPrints ? null : ticketPrintKey(order);
+
+  /*
+   * Print, and know when it's over: `afterprint`,
+   * or print() coming back after the dialog
+   * (Chrome / Edge block while it's open), or a
+   * safety net. Until then the screen stays put
+   * (no countdown), so the number and the QR
+   * don't vanish behind the print dialog.
+   */
+  const printTicket = useCallback(() => {
+    let done = false;
+    const began = Date.now();
+    const finish = () => {
+      if (done) return;
+
+      done = true;
+      window.removeEventListener("afterprint", finish);
+      window.clearTimeout(safety);
+      setPrinting(false);
+    };
+    const safety = window.setTimeout(finish, PRINT_SAFETY_MS);
+
+    setPrinting(true);
+    window.addEventListener("afterprint", finish);
+
+    try {
+      window.print();
+    } catch {
+      finish();
+    }
+
+    if (Date.now() - began > 1000) finish();
+  }, []);
+
+  useEffect(() => {
+    if (!printKey || printed.current.has(printKey)) return;
+
+    // the guest sees the number and the QR first, then the ticket prints
+    const timer = window.setTimeout(() => {
+      printed.current.add(printKey);
+      printTicket();
+    }, PRINT_DELAY_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [printKey, printTicket]);
 
   /*
    * A kiosk is shared: every new guest starts in
@@ -407,6 +647,7 @@ export function Kiosk() {
     }
 
     setProblem(null);
+    setOrdered(request.cart.lines);
     setOrder(placed);
 
     return new Promise<{ number: string }>((resolve) => {
@@ -458,7 +699,7 @@ export function Kiosk() {
         branding={branding}
         menu={setup.menu}
         restaurantName={setup.restaurant_name}
-        checkout={{ kind: "kiosk", payments }}
+        checkout={{ kind: "kiosk", payments, cardOff: paymentOptions.cardOff }}
         onPlaceOrder={place}
       />
       {order && (
@@ -468,14 +709,18 @@ export function Kiosk() {
             setup={setup}
             busy={busy}
             problem={problem}
+            canCount={countdownMayStart(order, receipt, { printing, timedOut })}
+            receiptLine={receiptStatus(order, receipt, timedOut)}
             onRetry={(payment) => void run(() => kioskRetry(token, order.id, payment))}
             onCancel={() => void run(() => kioskCancel(token, order.id))}
+            onPrint={printTicket}
             onFinish={() => {
               if (kioskSettled(order.status) || order.payment === "counter") reset();
             }}
           />
         </MenuThemeRoot>
       )}
+      {ticket && <KioskTicketPrint ticket={ticket} restaurantName={pickText(branding.texts.name, language, [language, "ar", "en"]) || setup.restaurant_name} logoUrl={mediaUrl(branding.logoUrl, MEDIA_BASE)} />}
     </>
   );
 }

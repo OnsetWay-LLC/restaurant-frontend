@@ -167,7 +167,6 @@
     "tested": "Página de prueba enviada a {{name}}.",
     "empty": "Aún no hay impresoras en esta sucursal.",
     "emptyHint": "Añade la impresora de cocina con su dirección de red y luego vincúlala a una estación en los ajustes de cocina.",
-    "purposeKitchen": "Tickets de cocina",
     "inactive": "Apagada",
     "address": "Dirección de red",
     "noAddress": "Aún sin dirección",
@@ -182,25 +181,52 @@
     "devicesStep3": "Imprime allí una página de prueba. Los informes y facturas impresos desde esta app usan el tamaño de papel del membrete.",
     "openPos": "Abrir TPV",
     "openKds": "Abrir pantalla de cocina",
-    "notConnected": "Aún no conectado",
     "name": "Nombre",
     "nameHint": "Para que el personal sepa de qué impresora se trata, como Impresora de la parrilla.",
     "nameError": "Usa de 2 a 100 caracteres.",
     "host": "Dirección IP",
-    "hostHint": "Déjalo vacío para una impresora de prueba sin dispositivo.",
+    "hostHint": "La dirección de la impresora en la red del restaurante (en su hoja de configuración).",
     "hostError": "Usa una dirección IP o un nombre de impresora sin espacios.",
     "port": "Puerto",
     "portError": "Usa un puerto del 1 al 65535, con una dirección IP.",
     "active": "Impresora activada",
-    "pendingTitle": "Próximamente",
-    "pendingHint": "El servidor aún no guarda esto por impresora. Mientras tanto, cada dispositivo define su conexión y papel en Dispositivo.",
     "purpose": "Uso",
     "connection": "Tipo de conexión",
-    "connectionNetwork": "Impresora de red",
     "paper": "Papel",
-    "paper80": "80 mm",
     "save": "Guardar",
-    "saved": "Impresora guardada."
+    "saved": "Impresora guardada.",
+    "defaultBadge": "Predeterminada",
+    "deviceId": "ID del dispositivo",
+    "purposeHint": "Las estaciones de cocina sin impresora propia imprimen en la impresora predeterminada de comandas.",
+    "receiptsNote": "Se guarda con la impresora. Imprimir recibos desde el TPV en esta impresora aún no está conectado.",
+    "hostRequired": "Introduce la dirección IP de la impresora.",
+    "deviceError": "Introduce el ID del dispositivo.",
+    "copies": "Copias",
+    "isDefault": "Impresora predeterminada para este uso",
+    "isDefaultHint": "Se usa para «{{purpose}}» cuando no se elige otra. Al marcarla se desmarca la anterior.",
+    "purposes": {
+      "kitchen_tickets": "Comandas de cocina",
+      "customer_receipts": "Recibos de clientes",
+      "reports": "Informes",
+      "labels": "Etiquetas"
+    },
+    "connections": {
+      "network": "Red",
+      "usb": "USB",
+      "bluetooth": "Bluetooth"
+    },
+    "papers": {
+      "80mm": "80 mm",
+      "58mm": "58 mm",
+      "a4": "A4",
+      "a5": "A5"
+    },
+    "deviceHint": {
+      "usb": "El nombre o puerto USB que ve el dispositivo, p. ej. USB001.",
+      "bluetooth": "La dirección Bluetooth de la impresora, p. ej. 00:11:22:33:44:55."
+    },
+    "copiesCount_one": "1 copia",
+    "copiesCount_other": "{{count}} copias"
   },
   "receipts": {
     "title": "Impresión de recibos",

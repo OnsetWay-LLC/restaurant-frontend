@@ -16,6 +16,14 @@ export const MOVEMENT_TYPES = [
   "transfer",
   "count",
   "production",
+  /*
+   * Posting a purchase return (2026-11): made
+   * by the system only, never in the create
+   * list. Old returns came as issue with
+   * source_type "pur_return" (see
+   * movementTypeOf).
+   */
+  "supplier_return",
 ] as const;
 
 export type MovementType = (typeof MOVEMENT_TYPES)[number];
@@ -44,6 +52,9 @@ export interface MovementDto {
   qty_signed: string;
   reversed_movement_id: string | null;
   source_type: string;
+  receive_kind?: ReceiveKind | null;
+  supplier_id?: string | null;
+  supplier_name?: string | null;
   server_received_at: string;
   created_at: string;
   created_by: string | null;
@@ -65,6 +76,13 @@ export interface MovementDto {
    * (null = from before shelves).
    */
   location_id?: string | null;
+  /*
+   * 2026-11-19: an issue / waste / adjustment
+   * / opening receipt makes a POSTED voucher
+   * by itself (its number starts `reason`)
+   * and this entry. null / missing = none.
+   */
+  journal_entry?: JournalEntryRefDto | null;
 }
 
 export interface Movement {
@@ -88,6 +106,9 @@ export interface Movement {
    */
   reversedMovementId: string | null;
   sourceType: string;
+  receiveKind: ReceiveKind | null;
+  supplierId: string | null;
+  supplierName: string | null;
   receivedAt: string;
   createdBy: string | null;
 
@@ -119,6 +140,12 @@ export interface Movement {
    * The shelf (null = from before shelves).
    */
   locationId: string | null;
+
+  /*
+   * The entry this movement posted (link by
+   * its number), or null.
+   */
+  journalEntry: JournalEntryRef | null;
 }
 
 /*
@@ -231,10 +258,27 @@ export interface NewMovementRequestDto {
    */
   location_id?: string;
   /*
-   * v1.2 §2.1: receive only. Without it the
-   * receipt is opening stock.
+   * No supplier_id: a receive with a supplier
+   * is refused (422 USE_GOODS_RECEIPT) — that
+   * is a goods receipt in Purchasing.
    */
-  supplier_id?: string;
+}
+
+/*
+ * Where incoming stock came from (2026-11-16,
+ * read only): opening stock (no supplier),
+ * a supplier, a transfer in, a surplus
+ * adjustment; null for stock going out.
+ */
+export const RECEIVE_KINDS = ["opening", "supplier", "transfer", "adjustment"] as const;
+export type ReceiveKind = (typeof RECEIVE_KINDS)[number];
+
+/*
+ * Kept here (not in stock-logic) so batch-logic
+ * can use it without a circular import.
+ */
+export function receiveKindOf(value: unknown): ReceiveKind | null {
+  return (RECEIVE_KINDS as readonly string[]).includes(String(value)) ? (value as ReceiveKind) : null;
 }
 
 export type CreateMovementRequestDto =

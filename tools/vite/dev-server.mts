@@ -132,3 +132,23 @@ export function createDevServerOptions({
       : {}),
   };
 }
+
+/*
+ * The address guests' phones open, baked into
+ * the app as import.meta.env.VITE_PUBLIC_ORIGIN
+ * (QR codes and guest links). Empty = the page's
+ * own address. See .env.example.
+ */
+export function publicOriginDefine(mode: string): Record<string, string> {
+  const env =
+    loadEnv(
+      mode,
+      REPO_ROOT,
+      "ONSETWAY_DEV_",
+    );
+
+  return {
+    "import.meta.env.VITE_PUBLIC_ORIGIN":
+      JSON.stringify((env.ONSETWAY_DEV_PUBLIC_ORIGIN ?? "").trim().replace(/\/+$/, "")),
+  };
+}

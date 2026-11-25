@@ -111,6 +111,7 @@ export function mapVoucher(dto: VoucherDto): Voucher {
     rejectedAt: dto.rejected_at ?? null,
     rejectionReason: dto.rejection_reason ?? null,
     approval: mapApproval(dto.approval),
+    isAutomatic: dto.is_automatic === true,
     lines: (dto.lines ?? []).map((line) => ({
       id: line.id,
       lineNo: line.line_no,
@@ -172,6 +173,37 @@ export function systemTypeKey(
   return type.isSystem !== false && known !== undefined && known === type.name.trim()
     ? type.code
     : null;
+}
+
+/*
+ * ==========================================
+ * NO "PURCHASE FROM A SUPPLIER" (2026-11-19)
+ * ==========================================
+ *
+ * Stock bought from a supplier comes in by a
+ * goods receipt (Purchasing), not a voucher.
+ * The voucher form no longer offers types with
+ * the purchase effect, and a new type can't
+ * take it. A draft that already has one (or a
+ * type already set to it) keeps it, so editing
+ * never loses the saved choice.
+ */
+export const HIDDEN_BASE_EFFECTS: readonly BaseEffect[] = ["purchase"];
+
+export function offeredVoucherTypes<T extends Pick<VoucherType, "id" | "baseEffect">>(
+  types: readonly T[],
+  currentTypeId = "",
+): T[] {
+  return types.filter((type) => type.id === currentTypeId || !HIDDEN_BASE_EFFECTS.includes(type.baseEffect));
+}
+
+export function offeredBaseEffects(
+  direction: VoucherDirection,
+  currentEffect?: BaseEffect | null,
+): readonly BaseEffect[] {
+  return (BASE_EFFECTS_BY_DIRECTION[direction] as readonly BaseEffect[]).filter(
+    (effect) => effect === currentEffect || !HIDDEN_BASE_EFFECTS.includes(effect),
+  );
 }
 
 export function sortVoucherTypes<T extends Pick<VoucherType, "sortOrder" | "name">>(

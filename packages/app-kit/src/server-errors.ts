@@ -70,6 +70,40 @@ export interface MappedServerError<TField extends string> {
  * errors.server (anything else → GENERIC).
  */
 export const KNOWN_SERVER_CODES = new Set([
+  // rfq attachments
+  "RFQ_ATTACHMENT_LIMIT",
+  "RFQ_ATTACHMENT_NOT_FOUND",
+  "RFQ_QUOTE_EMPTY",
+  // branch store
+  "STORE_HAS_STOCK",
+  // printer fields
+  "PRINTER_ADDRESS_REQUIRED",
+  "PRINTER_DEVICE_REQUIRED",
+  "PRINTER_DEVICE_INVALID",
+  "PRINTER_FIELD_INVALID",
+  // sod catalog
+  "SOD_ACTION_UNKNOWN",
+  "SOD_ACTIONS_DIFFERENT_DOCUMENTS",
+  "SOD_SAME_ACTION",
+  "SOD_PERMISSION_UNKNOWN",
+  // field catalog
+  "FIELD_NAME_UNKNOWN",
+  "FIELD_NOT_MASKABLE",
+  // cfo taken
+  "CFO_ALREADY_ASSIGNED",
+  // franchise fees
+  "FRN_INVALID_ACCOUNT",
+  "BRANCH_NOT_FRANCHISE",
+  "FRN_RATE_BACKDATED",
+  "FRN_RATE_DATE_EXISTS",
+  "FRN_RATE_MISSING",
+  "FRN_FUTURE_PERIOD",
+  "FRN_RUN_ALREADY_POSTED",
+  "FRN_RUN_NOT_DRAFT",
+  "FRN_RUN_NOT_POSTED",
+  "FRN_ACCOUNTS_NOT_SET",
+  "FRN_NOTHING_TO_POST",
+  "FRN_RUN_NOT_FOUND",
   // e2e fix2
   "BACKUP_BUSY",
   "BACKUP_FAILED",
@@ -1141,6 +1175,12 @@ export const KNOWN_SERVER_CODES = new Set([
   "INVALID_AMOUNT",
   "DOCUMENT_NOT_POSTED",
   "TAX_RETURN_NOT_FOUND",
+  // 2026-11-23: payment method ↔ paying account, income tax
+  "PAYMENT_METHOD_ACCOUNT_MISMATCH",
+  "INCOME_TAX_RATE_NOT_SET",
+  "INCOME_TAX_PERIOD_OVERLAPS",
+  "INCOME_TAX_INVALID_STATUS",
+  "INCOME_TAX_RETURN_NOT_FOUND",
   // Accounting v4.0
   "EXPORT_TOO_LARGE",
   // Accounting v4.0
@@ -1771,6 +1811,12 @@ export const KNOWN_SERVER_CODES = new Set([
   "WAREHOUSE_ARCHIVED",
   "LOCATION_ARCHIVED",
   "SUPPLY_LINK_REQUIRED",
+  /*
+   * 2026-11-19: a receive with a supplier
+   * (stock movement or purchase voucher) →
+   * Purchasing → Goods receipts.
+   */
+  "USE_GOODS_RECEIPT",
   "SUPPLIER_LINK_HAS_NO_SOURCE_WAREHOUSE",
   "WAREHOUSE_NOT_ARCHIVED",
   "BRANCH_ARCHIVED",
@@ -2184,6 +2230,25 @@ export function mapServerError<TField extends string>(
    */
   if (code === "CIRCULAR_RECIPE_REFERENCE") {
     return { alert: { messageKey: "server.CIRCULAR_RECIPE_REFERENCE", values: { path: (stringList(apiError.data.path) ?? []).join(" › ") } } };
+  }
+
+  /*
+   * 2026-11-23 §1: say which account and which
+   * method, and what fits instead (cash → a
+   * 1101 box; the others → a 1102 bank, or a
+   * 1103 collection account when receiving).
+   */
+  if (code === "PAYMENT_METHOD_ACCOUNT_MISMATCH") {
+    const method = typeof apiError.data.payment_method === "string" ? apiError.data.payment_method : "";
+    const account = typeof apiError.data.account_code === "string" || typeof apiError.data.account_code === "number" ? String(apiError.data.account_code) : "";
+    const known = ["cash", "bank_transfer", "cheque", "card", "wallet"].includes(method);
+
+    return {
+      alert: {
+        messageKey: known ? `server.PAYMENT_METHOD_ACCOUNT_MISMATCH_${method}` : "server.PAYMENT_METHOD_ACCOUNT_MISMATCH",
+        values: { account: account || "—" },
+      },
+    };
   }
 
   if (code === "MAX_SUB_RECIPE_DEPTH_EXCEEDED") {

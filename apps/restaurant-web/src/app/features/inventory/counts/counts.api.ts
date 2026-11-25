@@ -27,6 +27,7 @@ import type {
  *   POST  /inventory/stock-counts/:id/lines             inv.count.update (found stock)
  *   POST  /inventory/stock-counts/:id/actions/approve   inv.count.approve
  *   POST  /inventory/stock-counts/:id/actions/cancel    inv.count.create
+ *   POST  /inventory/stock-counts/:id/actions/reverse   inv.count.approve { reason }
  *
  * Every answer but the list is the whole
  * count with its lines: the screen updates
@@ -94,6 +95,20 @@ export async function approveCount(countId: string): Promise<Count> {
 export async function cancelCount(countId: string, reason: string): Promise<Count> {
   const { data } = await getApiClient().post<CountDto>(
     `/inventory/stock-counts/${countId}/actions/cancel`,
+    { reason },
+  );
+
+  return mapCount(data);
+}
+
+/*
+ * Undo a posted count: every adjustment and
+ * its entry is reversed (INSUFFICIENT_STOCK if
+ * the stock was used since).
+ */
+export async function reverseCount(countId: string, reason: string): Promise<Count> {
+  const { data } = await getApiClient().post<CountDto>(
+    `/inventory/stock-counts/${countId}/actions/reverse`,
     { reason },
   );
 

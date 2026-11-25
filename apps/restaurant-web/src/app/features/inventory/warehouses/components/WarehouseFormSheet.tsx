@@ -180,7 +180,7 @@ export function WarehouseFormSheet({
         warehouse
           ? {
               name: warehouse.name,
-              type: warehouse.type,
+              type: warehouse.type === "store" ? "child" : warehouse.type,
               branchId: warehouse.branchId ?? "",
               storageKind: pickableStorageKind(
                 warehouse.storageKind,

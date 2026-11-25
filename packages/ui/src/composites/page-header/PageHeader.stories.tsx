@@ -16,6 +16,10 @@ import {
 } from "../../components/button";
 
 import {
+  Input,
+} from "../../components/input";
+
+import {
   PageHeader,
 } from "./PageHeader";
 
@@ -104,4 +108,37 @@ export const RTLArabic: Story = {
   render: () => (
     <TranslatedHeader />
   ),
+};
+
+/*
+ * Every button kind on the primary-coloured
+ * box, plus a field (it keeps the page
+ * colours).
+ */
+export const AllActions: Story = {
+  args: {
+    title: "Suppliers",
+    description: "Who you buy from. Each supplier has its own payables account.",
+    eyebrow: "Purchasing",
+    actions: (
+      <>
+        <Input
+          aria-label="Search"
+          placeholder="Search"
+          className="w-40"
+        />
+        <Button variant="ghost">Suspend</Button>
+        <Button variant="destructive-outline">Delete</Button>
+        <Button variant="outline">Edit</Button>
+        <Button variant="secondary">Export</Button>
+        <Button>
+          <Plus
+            aria-hidden="true"
+            className="size-4"
+          />
+          New supplier
+        </Button>
+      </>
+    ),
+  },
 };

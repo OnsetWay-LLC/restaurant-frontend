@@ -181,6 +181,18 @@
       "reason": "Motif du changement",
       "reasonPlaceholder": "p. ex. Contrat de franchise signé",
       "confirm": "Changer le type de propriété"
+    },
+    "archived": {
+      "unavailableTitle": "L’affichage des succursales archivées n’est pas encore disponible",
+      "unavailableHint": "Le serveur ne liste pas encore les succursales archivées ; la demande a été faite au backend. La suppression et l’archivage fonctionnent normalement."
+    },
+    "restore": {
+      "button": "Restaurer",
+      "title": "Restaurer « {{name}} » ?",
+      "description": "Elle revient dans la liste des succursales et le sélecteur, inactive. Activez-la quand elle est prête.",
+      "confirm": "Restaurer la succursale",
+      "cancel": "Annuler",
+      "success": "« {{name}} » a été restaurée."
     }
   },
   "governance": {
@@ -316,7 +328,7 @@
       "search": "Rechercher des politiques",
       "policy": "Politique",
       "key": "Clé de la politique",
-      "keyHint": "Un nom fixe utilisé par le système, p. ex. max_discount_percent. Il ne peut pas être modifié ensuite.",
+      "keyHint": "Un nom fixe utilisé par le système, p. ex. petty_cash_limit. Il ne peut pas être modifié ensuite. La politique n’a d’effet que si un module lit cette clé.",
       "type": "Type de valeur",
       "types": {
         "number": "Numéro",
@@ -349,7 +361,8 @@
         "policy": "Politique du siège",
         "inherited": "Héritée d'une succursale parente",
         "override": "Dérogation de la succursale"
-      }
+      },
+      "historyPickBranch": "Choisissez une succursale pour voir l’historique de cette politique."
     },
     "overrides": {
       "add": "Demander une dérogation",
@@ -417,7 +430,8 @@
       "deleted": "Centre de coûts supprimé.",
       "inUse": "Ce centre est utilisé dans des écritures, il ne peut donc pas être supprimé.",
       "empty": "Aucun centre de coûts pour le moment",
-      "emptyHint": "Ajoutez des centres pour suivre les coûts par secteur ou activité."
+      "emptyHint": "Ajoutez des centres pour suivre les coûts par secteur ou activité.",
+      "reportButton": "Rapport des centres de coût"
     },
     "dimensions": {
       "title": "Dimensions",
@@ -732,6 +746,160 @@
       "noDimensions": "Aucune dimension pour l'instant. Ajoutez-en sur la page Dimensions.",
       "noValues": "Cette dimension n'a pas encore de valeurs.",
       "saved": "Étiquettes de dimension enregistrées."
+    },
+    "dimensionReport": {
+      "title": "Rapport des dimensions",
+      "description": "Chaque valeur de dimension avec les succursales et centres de coût qui la portent, et leurs produits, charges et résultat sur la période.",
+      "dimension": "Dimension",
+      "allDimensions": "Toutes les dimensions",
+      "from": "Du",
+      "to": "Au",
+      "download": "Télécharger le CSV",
+      "value": "Valeur",
+      "branches": "Succursales",
+      "centers": "Centres de coût",
+      "revenue": "Produits",
+      "expense": "Charges",
+      "net": "Résultat",
+      "untagged": "Non étiqueté",
+      "total": "Total",
+      "noValues": "Cette dimension n’a pas encore de valeurs. Ajoutez-en depuis la page Dimensions.",
+      "noDimensions": "Aucune dimension pour l’instant. Ajoutez-en une depuis la page Dimensions.",
+      "multiTitle": "Étiqueté avec plusieurs valeurs",
+      "multiHint": "{{names}} portent deux valeurs différentes de cette dimension et apparaissent donc sous chacune. Le total ne les compte qu’une fois.",
+      "unused": "Aucune succursale ni centre de coût ne porte : {{names}}.",
+      "badRange": "Vérifiez les dates : « Du » doit précéder « Au ».",
+      "noFiguresTitle": "Montants masqués",
+      "noFiguresHint": "Vous voyez qui porte chaque valeur. Les montants nécessitent l’autorisation du rapport des centres de coût.",
+      "figuresFailed": "Les montants de certaines succursales n’ont pas pu être lus ; leurs lignes affichent zéro.",
+      "howTitle": "Comment les montants sont calculés",
+      "howHint": "À partir du rapport des centres de coût de la période : une succursale étiquetée ajoute tout son résultat, un centre de coût étiqueté ajoute le sien. Une valeur inclut les valeurs qui en dépendent, et rien n’est compté deux fois. Les écritures sans centre de coût restent dans le total de leur succursale.",
+      "open": "Rapport « {{name}} »",
+      "taggedCount_one": "{{count}} étiqueté",
+      "taggedCount_other": "{{count}} étiquetés"
+    }
+  },
+  "franchise": {
+    "title": "Redevances de franchise",
+    "description": "Chaque succursale franchisée verse à la société mère un pourcentage de ses ventes nettes hors taxes. Calculez chaque mois, comptabilisez l’écriture et gardez l’historique des taux de chaque succursale.",
+    "tabs": {
+      "runs": "Redevances mensuelles",
+      "settings": "Paramètres"
+    },
+    "branch": "Succursale",
+    "chooseBranch": "Choisissez une succursale franchisée",
+    "month": "Mois",
+    "status": "Statut",
+    "allBranches": "Toutes les franchises",
+    "allStatuses": "Tous les statuts",
+    "statuses": {
+      "draft": "Brouillon",
+      "posted": "Comptabilisée",
+      "reversed": "Contrepassée"
+    },
+    "noFranchiseTitle": "Aucune succursale franchisée",
+    "noFranchiseHint": "Les redevances ne concernent que les succursales dont le type de propriété est Franchise. Définissez-le dans Succursales.",
+    "accountsMissingTitle": "Comptes de redevance non définis",
+    "accountsMissingHint": "Choisissez le compte de produits de redevance et le compte client du franchisé dans Paramètres avant de comptabiliser.",
+    "noRuns": "Aucune redevance calculée",
+    "noRunsHint": "Cliquez sur « Calculer » pour obtenir la redevance d’une succursale pour un mois.",
+    "columns": {
+      "run": "Calcul",
+      "posNet": "Net caisse",
+      "salesNet": "Net ventes à crédit",
+      "netSales": "Ventes nettes",
+      "rate": "Taux",
+      "fee": "Redevance",
+      "actions": "Actions"
+    },
+    "entry": "Écriture",
+    "reversalEntry": "Écriture de contrepassation",
+    "cancel": "Annuler",
+    "calculate": {
+      "button": "Calculer",
+      "title": "Calculer la redevance",
+      "hint": "Calcule les ventes nettes du mois et la redevance au taux en vigueur le dernier jour du mois. Recalculer un brouillon le met à jour.",
+      "submit": "Calculer",
+      "done": "Redevance calculée : {{fee}} {{currency}} (brouillon).",
+      "monthHint": "Le mois précédent par défaut. Le mois en cours est possible, pas un mois futur.",
+      "formulaTitle": "Mode de calcul",
+      "formula": "Ventes nettes = caisse (total − remises − retours) + factures de vente comptabilisées − avoirs comptabilisés. Hors taxes, frais de service et pourboires. Redevance = ventes nettes × taux."
+    },
+    "post": {
+      "button": "Comptabiliser",
+      "title": "Comptabiliser la redevance {{no}} ?",
+      "hint": "Une écriture de {{fee}} {{currency}} est passée dans le livre de la société mère au dernier jour du mois : débit créance franchisé, crédit produits de redevance. La période doit être ouverte.",
+      "done": "La redevance a été comptabilisée."
+    },
+    "delete": {
+      "button": "Supprimer",
+      "title": "Supprimer le brouillon {{no}} ?",
+      "hint": "Le brouillon est supprimé ; vous pouvez recalculer le mois.",
+      "done": "Le brouillon a été supprimé."
+    },
+    "reverse": {
+      "button": "Contrepasser",
+      "title": "Contrepasser la redevance {{no}}",
+      "hint": "Une écriture inverse est passée aujourd’hui. L’écriture d’origine est conservée.",
+      "submit": "Contrepasser",
+      "done": "La redevance a été contrepassée.",
+      "reason": "Motif",
+      "reasonRequired": "Indiquez le motif de la contrepassation."
+    },
+    "settings": {
+      "accountsTitle": "Comptes",
+      "accountsHint": "Les deux comptes sont dans le livre de la société mère (siège) et doivent être actifs et imputables.",
+      "revenueAccount": "Produits de redevance de franchise",
+      "revenueHint": "Un compte de produits : la redevance y est créditée.",
+      "receivableAccount": "Créance sur le franchisé",
+      "receivableHint": "Un compte d’actif : ce que doit le franchisé.",
+      "noAccount": "Non défini",
+      "save": "Enregistrer",
+      "saved": "Comptes enregistrés."
+    },
+    "rates": {
+      "title": "Taux par succursale franchisée",
+      "add": "Nouveau taux",
+      "addTitle": "Nouveau taux — {{name}}",
+      "addHint": "Les anciens taux sont conservés. Un nouveau taux s’applique à partir de sa date ; on utilise celui en vigueur le dernier jour du mois.",
+      "added": "Taux ajouté.",
+      "percent": "Taux %",
+      "percentHint": "De 0 à 100, jusqu’à 4 décimales.",
+      "from": "En vigueur à partir du",
+      "fromHint": "Pas avant le premier jour de ce mois.",
+      "reason": "Motif",
+      "current": "Taux actuel :",
+      "none": "non défini",
+      "empty": "Aucun taux",
+      "emptyHint": "Sans taux, le mois ne peut pas être calculé."
+    },
+    "errors": {
+      "month": "Choisissez un mois.",
+      "futureMonth": "Un mois futur ne peut pas être calculé.",
+      "rateRequired": "Saisissez le taux.",
+      "rateFormat": "Utilisez un nombre avec 4 décimales au plus.",
+      "rateRange": "Le taux doit être compris entre 0 et 100.",
+      "dateRequired": "Choisissez la date.",
+      "backdated": "La date ne peut pas précéder le premier jour de ce mois.",
+      "dateExists": "Cette succursale a déjà un taux commençant à cette date.",
+      "branchRequired": "Choisissez une succursale franchisée."
+    }
+  },
+  "mapLink": {
+    "label": "Lien Google Maps",
+    "placeholder": "Collez un lien Google Maps ici",
+    "helper": "Collez le lien du lieu, un code d’intégration (iframe) ou « latitude, longitude » : les deux nombres ci-dessous se remplissent seuls et restent modifiables.",
+    "howTo": "Pour obtenir le lien : ouvrez le lieu dans Google Maps → Partager → Copier le lien.",
+    "resolving": "Recherche de la position…",
+    "located": "Position définie :",
+    "openInMaps": "Ouvrir dans Google Maps",
+    "editedByHand": "Les coordonnées ont été modifiées à la main. Collez un nouveau lien pour les remplacer.",
+    "errors": {
+      "invalid": "Ce n’est pas un lien Google Maps. Copiez le lien depuis Google Maps (Partager → Copier le lien).",
+      "noCoordinates": "Ce lien ne contient pas de position. Ouvrez le lieu lui-même dans Google Maps et partagez-le à nouveau.",
+      "ambiguous": "C’est un lien d’itinéraire. Ouvrez seulement le lieu de destination et partagez son lien.",
+      "outOfRange": "Ces nombres sont hors limites : la latitude va de −90 à 90 et la longitude de −180 à 180.",
+      "unreachable": "Impossible d’accéder à ce lien pour l’instant. Saisissez la latitude et la longitude à la main."
     }
   }
 }

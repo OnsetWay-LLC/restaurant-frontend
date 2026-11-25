@@ -60,7 +60,11 @@
       "description": {
         "inv_voucher": "If yours is the last level, the voucher is posted and the stock moves now.",
         "trf_transfer": "If yours is the last level, the transfer is approved and can be issued.",
-        "inv_stock_count": "If yours is the last level, the count is posted and its differences become adjustments."
+        "inv_stock_count": "If yours is the last level, the count is posted and its differences become adjustments.",
+        "pur_request": "If yours is the last level, the request is approved and can become a purchase order or a quotation request.",
+        "pur_order": "If yours is the last level, the order is approved and can be sent to the supplier.",
+        "pur_invoice": "If yours is the last level, the invoice is approved and can be posted.",
+        "other": "If yours is the last level, the document is approved."
       }
     },
     "reject": {
@@ -71,7 +75,11 @@
       "description": {
         "inv_voucher": "The voucher goes back to draft with your reason. When it's sent again, the signatures start over.",
         "trf_transfer": "The transfer is rejected and the requester sees your reason.",
-        "inv_stock_count": "The count opens again for counting with your reason. When it's sent again, the signatures start over."
+        "inv_stock_count": "The count opens again for counting with your reason. When it's sent again, the signatures start over.",
+        "pur_request": "The request goes back to the requester with your reason.",
+        "pur_order": "The order goes back to draft with your reason.",
+        "pur_invoice": "The invoice goes back with your reason and isn't posted.",
+        "other": "The document goes back with your reason."
       }
     },
     "cancel": "Cancel",

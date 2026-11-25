@@ -6,6 +6,7 @@ import {
   BellRing,
   CalendarClock,
   ExternalLink,
+  FileText,
   Link2,
   TrendingDown,
   TriangleAlert,
@@ -88,6 +89,10 @@ const QUICK_DAYS = [
  *   switch. Stock may go below zero only
  *   when this AND the item's own switch are
  *   on; what goes below zero has no batch.
+ * - Automatic voucher for direct movements
+ *   (auto_voucher_for_movements, default on):
+ *   an issue / waste / adjustment / opening
+ *   movement makes a POSTED voucher by itself.
  *
  * Save sends only what changed; leaving with
  * unsaved changes asks first.
@@ -132,6 +137,7 @@ export function InventorySettingsPage() {
       defaultValues: {
         nearExpiryAlertDays: "",
         allowNegativeStock: false,
+        autoVoucherForMovements: true,
       },
     });
 
@@ -147,6 +153,8 @@ export function InventorySettingsPage() {
         ),
         allowNegativeStock:
           settings.allowNegativeStock,
+        autoVoucherForMovements:
+          settings.autoVoucherForMovements,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -375,6 +383,42 @@ export function InventorySettingsPage() {
                 )}
               />
             )}
+          </div>
+
+          {/* Automatic voucher for direct movements (2026-11-19) */}
+          <div className="space-y-4 rounded-card border border-border bg-surface p-5 shadow-xs dark:shadow-none">
+            <Controller
+              control={form.control}
+              name="autoVoucherForMovements"
+              render={({ field }) => (
+                <label className="flex items-start justify-between gap-4">
+                  <span className="flex items-start gap-3">
+                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary">
+                      <FileText
+                        aria-hidden="true"
+                        className="size-4"
+                      />
+                    </span>
+                    <span>
+                      <span className="block type-body font-semibold text-fg">
+                        {t("settings.autoVoucher.title")}
+                      </span>
+                      <span className="block type-body-sm text-fg-secondary">
+                        {field.value
+                          ? t("settings.autoVoucher.on")
+                          : t("settings.autoVoucher.off")}
+                      </span>
+                    </span>
+                  </span>
+                  <Switch
+                    checked={field.value}
+                    onCheckedChange={
+                      field.onChange
+                    }
+                  />
+                </label>
+              )}
+            />
           </div>
 
           {/* Supply links mode (after-test §D) — changed on its own page */}

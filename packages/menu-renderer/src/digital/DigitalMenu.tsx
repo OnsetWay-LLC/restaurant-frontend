@@ -156,6 +156,14 @@ export interface DigitalMenuProps {
    * when it is one of the menu's languages.
    */
   language: string;
+
+  /*
+   * The guest switched the menu's language: the
+   * host follows (its own texts around the menu
+   * — sign in, search, allergies — speak the
+   * same language).
+   */
+  onLanguageChange?: (language: string) => void;
   restaurantName: string | LocalizedText;
   mediaBase?: string;
 
@@ -214,6 +222,13 @@ export interface DigitalMenuProps {
    */
   search?: string;
   onSearchChange?: (value: string) => void;
+
+  /*
+   * A way back out of the menu (the table QR's
+   * start screen): a back button at the start
+   * of the sticky bar.
+   */
+  onBack?: () => void;
 }
 
 /*
@@ -250,6 +265,7 @@ export function DigitalMenu({
   branding: given,
   menu,
   language: readerLanguage,
+  onLanguageChange,
   restaurantName,
   mediaBase,
   preview = false,
@@ -263,6 +279,7 @@ export function DigitalMenu({
   lead,
   search: hostSearch,
   onSearchChange,
+  onBack,
 }: DigitalMenuProps) {
   const branding = useMemo(() => ({ ...given, contact: contactFor(given.contact, "digital") }), [given]);
   const [language, setLanguage] = useState(() => menuLanguageFor(readerLanguage, menu.menu_languages));
@@ -457,13 +474,14 @@ export function DigitalMenu({
       brand,
       search,
       setSearch,
+      hostSearchBox: onSearchChange !== undefined,
       goToSection: (id) => goToSection.current(id),
       cover,
       coverUrl: coverPhoto(branding, mediaBase),
       look: resolveLook(branding),
       sectionPhotos: view.sections.map((section) => mediaUrl(section.imageUrl, mediaBase)).filter((url): url is string => Boolean(url)),
     }),
-    [display, language, view.currency, t, mediaBase, price, delta, ordering, quickAdd, brand, search, setSearch, cover, branding, view.sections],
+    [display, language, view.currency, t, mediaBase, price, delta, ordering, quickAdd, brand, search, setSearch, onSearchChange, cover, branding, view.sections],
   );
 
   /*
@@ -612,7 +630,7 @@ export function DigitalMenu({
 
   return (
     <DigitalContext.Provider value={context}>
-      <MenuThemeRoot ref={stage} branding={branding} medium="digital" language={language} dir={view.dir} className={`@container relative isolate h-full overflow-hidden ${className}`} style={large ? { zoom: 1.2 } : undefined}>
+      <MenuThemeRoot ref={stage} branding={branding} medium="digital" language={language} dir={view.dir} className={`@container/mr relative isolate h-full overflow-hidden ${large ? "mr-large" : ""} ${className}`} style={large ? { zoom: 1.35 } : undefined}>
         {showIntro && ready && (
           <Splash
             key={`${introKey}-${display.introStyle}`}
@@ -628,13 +646,22 @@ export function DigitalMenu({
         )}
 
         {/*
-          Phone / narrow: the menu full width, a cart bar and sheets.
-          Wide (tablet landscape, desktop, kiosk): the menu and the cart side by side.
+          One size system, by the menu's own width (never the window's,
+          so the builder's phone preview stays a phone):
+          - phone (< 40rem): the menu full width, a floating cart bar,
+            sheets from the bottom
+          - tablet (40–64rem): the same bar; the cart opens as a drawer
+            from the side
+          - laptop (≥ 64rem): the order panel stays open beside the menu
+            (22rem; 26rem from 90rem)
+          The menu column is its own container: card columns follow the
+          room the dishes really get (2 → 3 → 4), and from 80rem the
+          content stops growing and sits in the middle.
         */}
         <div className="flex h-full">
-          <div ref={scroller} className="mr-scroll h-full min-w-0 flex-1 overflow-y-auto overscroll-contain">
+          <div ref={scroller} className="mr-scroll @container h-full min-w-0 flex-1 overflow-y-auto overscroll-contain">
             {ready && (
-              <div className="relative isolate min-h-full">
+              <div className="relative isolate mx-auto min-h-full w-full max-w-[80rem]">
                 {design.Backdrop && <design.Backdrop />}
                 <div ref={heroBox}>
                   <design.Hero />
@@ -650,11 +677,17 @@ export function DigitalMenu({
                   cartCount={count}
                   onOpenCart={openCart}
                   otherLanguage={otherLanguage ? { code: otherLanguage, label: languageName(otherLanguage) } : null}
-                  onSwitchLanguage={() => otherLanguage && setLanguage(otherLanguage)}
+                  onSwitchLanguage={() => {
+                    if (!otherLanguage) return;
+
+                    setLanguage(otherLanguage);
+                    onLanguageChange?.(otherLanguage);
+                  }}
+                  onBack={onBack}
                 />
 
                 {preview && (
-                  <p className="mx-4 mt-3 flex items-center justify-center gap-1.5 rounded-full bg-(--mr-primary-soft) px-3 py-1.5 text-xs font-semibold text-(--mr-primary-text)">
+                  <p className="mx-4 mt-3 flex items-center @min-[40rem]:mx-auto @min-[40rem]:w-max justify-center gap-1.5 rounded-full bg-(--mr-primary-soft) px-3 py-1.5 text-xs font-semibold text-(--mr-primary-text)">
                     <Eye className="size-3.5" aria-hidden="true" />
                     {t("preview.banner")}
                   </p>
@@ -672,13 +705,13 @@ export function DigitalMenu({
             )}
           </div>
           {ordering && (
-            <div ref={sidePanel} className="hidden h-full w-[22rem] shrink-0 @4xl:flex @7xl:w-[26rem]">
+            <div ref={sidePanel} className="hidden h-full w-[22rem] shrink-0 @min-[64rem]:flex @min-[90rem]:w-[26rem]">
               <CartPanel view={cartView} onQty={changeQty} onCheckout={toCheckout} className="flex h-full w-full" />
             </div>
           )}
         </div>
 
-        {ordering && <CartBar ref={floatingCart} count={count} total={cartTotal} added={justAdded} onOpen={openCart} className="@4xl:hidden" />}
+        {ordering && <CartBar ref={floatingCart} count={count} total={cartTotal} added={justAdded} onOpen={openCart} className="@min-[64rem]:hidden" />}
 
         <ItemSheet
           stage={resolveLook(branding).sheet === "stage"}
@@ -694,7 +727,7 @@ export function DigitalMenu({
           }}
         />
 
-        <CartSheet open={panel === "cart"} view={cartView} onQty={changeQty} onClose={() => setPanel("none")} onCheckout={toCheckout} />
+        <CartSheet side={!large} open={panel === "cart"} view={cartView} onQty={changeQty} onClose={() => setPanel("none")} onCheckout={toCheckout} />
 
         {!hostCart && (
           <>

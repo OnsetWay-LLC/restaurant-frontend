@@ -16,6 +16,7 @@ import {
   Timer,
   Undo2,
   Wallet,
+  Receipt,
 } from "lucide-react";
 
 import {
@@ -38,6 +39,7 @@ import {
   Input,
   PageHeader,
   Skeleton,
+  Select,
   Switch,
   toast,
 } from "@onsetway/ui";
@@ -56,6 +58,10 @@ import {
   type PurchasingSettings,
   type SettingsDraft,
 } from "./purchasing-settings";
+
+import {
+  useTaxGroups,
+} from "../../tax/tax.queries";
 
 /*
  * ==========================================
@@ -117,6 +123,8 @@ export function PurchasingSettingsPage() {
   );
 }
 
+const NO_TAX = "__none__";
+
 function SettingsForm({
   settings,
   canConfigure,
@@ -134,6 +142,9 @@ function SettingsForm({
 
   const save =
     useSavePurchasingSettings();
+
+  const taxGroups =
+    useTaxGroups();
 
   const showError =
     useErrorToast();
@@ -166,7 +177,7 @@ function SettingsForm({
     };
 
   const number =
-    (key: Exclude<keyof SettingsDraft, (typeof SWITCH_FIELDS)[number]>, suffix: string) => (
+    (key: Exclude<keyof SettingsDraft, (typeof SWITCH_FIELDS)[number] | "default_tax_group_code">, suffix: string) => (
       <div className="flex items-center gap-2">
         <Input
           id={`pur-${key}`}
@@ -233,6 +244,25 @@ function SettingsForm({
         {row("require_po", <ClipboardCheck />, toggle("require_po"))}
         {row("award_justification_threshold", <Wallet />, number("award_justification_threshold", ""))}
         {row("rfq_link_valid_days", <Link2 />, number("rfq_link_valid_days", t("settings.daysUnit")))}
+        {row(
+          "default_tax_group_code",
+          <Receipt />,
+          <div className="w-56">
+            <Select
+              aria-label={t("settings.fields.default_tax_group_code.title")}
+              dir={i18n.dir()}
+              disabled={!canConfigure}
+              value={draft.default_tax_group_code || NO_TAX}
+              onValueChange={(value) => set("default_tax_group_code", value === NO_TAX ? "" : value)}
+              options={[
+                { value: NO_TAX, label: t("settings.noDefaultTax") },
+                ...(taxGroups.data ?? [])
+                  .filter((group) => group.isActive || group.code === draft.default_tax_group_code)
+                  .map((group) => ({ value: group.code, label: group.name })),
+              ]}
+            />
+          </div>,
+        )}
       </Group>
 
       <Group title={t("settings.groups.returns")}>

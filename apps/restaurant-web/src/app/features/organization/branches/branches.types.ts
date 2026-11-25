@@ -37,6 +37,11 @@ export interface BranchDto {
   status: BranchStatus;
 
   /*
+   * Set when deleted with history (archived).
+   */
+  archived_at?: string | null;
+
+  /*
    * Map position (DLV §1), as text, or null
    * when not set. Needed for delivery zones
    * drawn as a radius around the branch.
@@ -68,6 +73,7 @@ export interface Branch {
   timezoneCode: string;
   countryCode: string;
   status: BranchStatus;
+  archivedAt: string | null;
   latitude: number | null;
   longitude: number | null;
   createdAt: string | null;

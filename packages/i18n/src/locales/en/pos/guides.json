@@ -1,0 +1,410 @@
+{
+  "labels": {
+    "open": "Guide",
+    "close": "Close",
+    "flows": "What you can do here",
+    "tips": "Tips",
+    "result": "Result:",
+    "example": "Example:",
+    "story": "User story"
+  },
+  "pages": {
+    "floor": {
+      "title": "Tables guide",
+      "intro": "The live floor plan of your branch: each table's status, its guests and its open order. Start dine-in orders from here, or a takeaway or drive-thru order with the buttons at the top.",
+      "story": "As a Waiter, I want to see which tables are free, occupied or reserved so that I can seat guests quickly and open their order on the right table. As a Shift Supervisor, I want to merge, block and free tables so that the floor matches what is really happening.",
+      "flows": {
+        "seat": {
+          "title": "Seat guests and open an order",
+          "steps": {
+            "1": "Pick a section, or keep “All”.",
+            "2": "Tap a table marked “Available”.",
+            "3": "Set the number of “Guests” with + and −.",
+            "4": "Tap “Open order”.",
+            "5": "The screen moves to “New order” with the table already chosen: add the items."
+          },
+          "example": "Table T4, 4 seats, a family of 3: set guests to 3 and open the order.",
+          "result": "The table turns “Occupied” and the order appears under the table on every till."
+        },
+        "open": {
+          "title": "Go back to a table's order",
+          "steps": {
+            "1": "Tap a table marked “Occupied”.",
+            "2": "The table's open order opens in “New order” to add items, send or take payment."
+          },
+          "example": "Table T7 asks for dessert: tap T7 and add two “Kunafa”."
+        },
+        "merge": {
+          "title": "Merge tables for a big group",
+          "steps": {
+            "1": "Tap “Merge tables”.",
+            "2": "Tap the free tables to join; the first one you tap is the main table.",
+            "3": "Tap the merge button to confirm.",
+            "4": "To undo, open the main table and tap “Separate tables”."
+          },
+          "example": "A group of 10: join T1 (main), T2 and T3.",
+          "result": "The joined tables show the main table's code and share one order."
+        },
+        "status": {
+          "title": "Block or free a table",
+          "steps": {
+            "1": "Tap a free table and tap “Block table” to keep it out of use (broken chair, private event).",
+            "2": "When a table is “Cleaning” or “Blocked”, tap it and tap “Mark as available” once it's ready."
+          },
+          "example": "Guests leave T5: once it's wiped, mark it as available.",
+          "result": "The status changes for everyone on the floor at once."
+        },
+        "hold": {
+          "title": "Tables with a reservation coming up",
+          "steps": {
+            "1": "A table with a reservation shows a “Reserved soon” badge with the time.",
+            "2": "When the booked guests arrive, tap the table and tap “Seat the reservation”.",
+            "3": "To seat walk-in guests on it anyway, open the order and confirm with “Open anyway”; seat them only if they will leave in time."
+          },
+          "example": "T2 is reserved at 20:00 for 4 guests; at 19:55 the guests arrive and you seat the reservation.",
+          "result": "The order opens on the table and the reservation is marked as seated."
+        }
+      },
+      "tips": {
+        "1": "The floor updates by itself: “Live” means changes arrive instantly; otherwise it refreshes every few seconds.",
+        "2": "Tables and sections are set up in the restaurant settings in the admin app, not on the till.",
+        "3": "If “New order” says the shift and drawer are not open, open them first in “Shift & drawer”.",
+        "4": "To move a seated order to another table, open it and use “More” → “Transfer”."
+      }
+    },
+    "order": {
+      "title": "New order guide",
+      "intro": "The selling screen: the menu on one side and the current order on the other. Add items, send them to the kitchen, apply discounts, take payment and print the receipt.",
+      "story": "As a Cashier, I want to ring up an order quickly, send it to the kitchen and take payment in any method so that the guest is served and billed correctly without waiting. As a Branch Manager, I want discounts, voids and refunds above the cashier's limit to need my approval so that the till stays under control.",
+      "flows": {
+        "start": {
+          "title": "Start an order",
+          "steps": {
+            "1": "Under “Order type” choose “Dine in”, “Takeaway”, “Drive-thru” or “Delivery”.",
+            "2": "For “Dine in”, choose the table first in “Tables”.",
+            "3": "Tap the first item: the order is created with its number."
+          },
+          "example": "A takeaway customer at the counter: choose “Takeaway” and tap “Shawarma wrap”.",
+          "result": "The order panel shows “Order #…” and the first line."
+        },
+        "add": {
+          "title": "Add items",
+          "steps": {
+            "1": "Tap a category, then tap an item to add one, or tap + on it to add more.",
+            "2": "Find any item with “Search the menu” in the top bar.",
+            "3": "Type a “Quick code” (PLU) in the top bar and press Enter to add its item at once.",
+            "4": "Use “Quick picks” for pinned items, best sellers and your recent items; tap the star on an item to pin it.",
+            "5": "An item with options or an open price opens its sheet: choose the required options, “Quantity”, “Course” and “Notes for the kitchen” (or tap a “Quick notes” chip), then tap “Add to order”."
+          },
+          "example": "Type 12 in the quick code box for a large coffee, then add a “Burger” with the option “Medium” and the note “no onion”.",
+          "result": "Each line shows its price, options and note; the totals update at once."
+        },
+        "line": {
+          "title": "Change an item on the order",
+          "steps": {
+            "1": "Tap a line to open its details.",
+            "2": "Change the quantity with + and −, or use “Change options”, “Swap item” or “Add another”.",
+            "3": "Use “Discount this item” or “Item on the house” for this item only.",
+            "4": "A line not sent yet can be removed with “Remove”; you have a few seconds to undo."
+          },
+          "example": "The guest wants a large juice instead of a small one: open the line and swap it.",
+          "result": "If the item is already in the kitchen, the kitchen is told; a manager approves an options change on a sent item."
+        },
+        "send": {
+          "title": "Send to the kitchen and time the courses",
+          "steps": {
+            "1": "Tap “Send to kitchen”.",
+            "2": "To time an item, open its line, tap “Hold” and choose “In minutes”, “At a time” or “By hand”; tap “Fire now” when it's time.",
+            "3": "For courses, open “More” → “Courses” and use “Send course”, “Hold course” or “Fire course”."
+          },
+          "example": "Send starters now and hold the mains on “By hand”; fire them when the starters are cleared.",
+          "result": "Tickets appear on the kitchen screen at each item's station, and the ingredients are deducted from the branch's sales warehouse. If stock is short, nothing is sent and the item is named."
+        },
+        "pay": {
+          "title": "Take payment",
+          "steps": {
+            "1": "Choose the method under “Payment method”: “Cash”, “Card”, “Cheque”, “Account” or “Wallet”.",
+            "2": "Tap the pay button with the total.",
+            "3": "For cash, enter “Cash received”: the “Change” is worked out for you.",
+            "4": "Optionally tap “Add a tip”.",
+            "5": "Confirm the amount; for a part payment, take the rest by another method.",
+            "6": "When the order is paid in full, tap “Close order” and “Print receipt”."
+          },
+          "example": "Bill 18.500: the guest pays 20.000 in cash; give back 1.500.",
+          "result": "The order is paid and the invoice is issued. Points and gift cards are taken in the same payment sheet when the customer is a member."
+        },
+        "split": {
+          "title": "Split the bill",
+          "steps": {
+            "1": "Tap “More” → “Split bill”.",
+            "2": "Choose “By items” and pick a part for each item, then tap “Split”; each part becomes its own bill.",
+            "3": "Or choose “Equal shares”, set “Number of people”, tap “Create shares” and use “Pay share” for each person."
+          },
+          "example": "Four friends share one bill of 40.000: four equal shares of 10.000, each paid by card.",
+          "result": "Remove discounts before splitting by items."
+        },
+        "more": {
+          "title": "Discounts, customer and other actions",
+          "steps": {
+            "1": "Tap “More”.",
+            "2": "“Discount”: choose “Percent” or “Amount” and tap “Apply discount”; above your limit, a manager approves.",
+            "3": "“On the house”: choose the reason under “Why” and tap “Confirm”.",
+            "4": "“Customer”: search by “Name or phone” to attach the customer, see allergies and use loyalty “Rewards”.",
+            "5": "“Transfer”, “Move items” and “Merge orders” move the order or its items to another table, staff member or order.",
+            "6": "“Order history” shows every change made to the order."
+          },
+          "example": "A regular customer gets 10% off: add the customer, then a 10% discount with the reason “regular customer”."
+        },
+        "hold": {
+          "title": "Hold, resume, cancel or void",
+          "steps": {
+            "1": "Tap “Hold” to put the order aside and serve the next guest; find it later in “Orders” and tap “Resume”.",
+            "2": "Tap “Cancel order” to cancel an order before anything is sent to the kitchen, with a reason.",
+            "3": "To take back a sent item, open its line, tap “Void”, choose the reason and say what happens to the food: “Back to stock” or “Waste”."
+          },
+          "example": "The guest changes their mind about a sent pizza that wasn't made yet: void it with “Back to stock”.",
+          "result": "Voiding a sent item needs a manager's approval."
+        }
+      },
+      "tips": {
+        "1": "When a manager must approve, the “Manager approval” window opens: the manager types their PIN, or you enter an 8-digit “Remote code” they send from the admin app.",
+        "2": "A “Blacklisted” or allergy badge on the customer is a warning: check before continuing.",
+        "3": "Promotions and coupons are worked out on the order by themselves; add a coupon from the promotions box on the order.",
+        "4": "Offline, orders and cash or card payments are saved on the device and sync later; totals are an estimate until then.",
+        "5": "If another till is editing the order, you can only view it until they finish."
+      }
+    },
+    "orders": {
+      "title": "Orders guide",
+      "intro": "The orders of this branch by status. Open any order to continue it, pay it, reprint its invoice or refund it.",
+      "story": "As a Cashier, I want to find any open, held or paid order quickly so that I can finish it, reprint it or refund it when the guest comes back. As a Shift Supervisor, I want to see what is still open before closing the shift.",
+      "flows": {
+        "find": {
+          "title": "Find an order",
+          "steps": {
+            "1": "Pick a filter: “Open”, “On hold”, “Paid” or “All”.",
+            "2": "Each card shows the order number, type or table, status and total.",
+            "3": "Tap an order to open it in “New order”."
+          },
+          "example": "A held takeaway order: choose “On hold”, tap it and tap “Resume”."
+        },
+        "refund": {
+          "title": "Refund or return a paid order",
+          "steps": {
+            "1": "Under “Paid”, tap the order, then “More” → “Refund”.",
+            "2": "Choose “By items” and set the quantity for each item, or “By amount”.",
+            "3": "For each item say what happens to it (back to stock, waste or no stock change), or set it once for all.",
+            "4": "Choose “Refund to” (by default the way it was paid) and the reason under “Why”.",
+            "5": "Tap “Refund”; a manager approves."
+          },
+          "example": "One of two burgers came cold: refund 1 burger, reason “Quality issue”, as waste, back in cash.",
+          "result": "A credit note is issued; the original invoice doesn't change. Cash comes out of the drawer, and the screen shows what the drawer should hold now."
+        },
+        "reprint": {
+          "title": "Reprint an invoice",
+          "steps": {
+            "1": "Open the paid order.",
+            "2": "Tap “More” → “Print invoice” for the invoice, or “Reprint copy” for a stamped copy."
+          },
+          "example": "The customer needs a copy for their company: reprint a copy.",
+          "result": "The copy is marked “COPY” with its number."
+        }
+      },
+      "tips": {
+        "1": "Orders marked “Not synced” were made offline; they get their final number when the connection is back.",
+        "2": "An order can be returned only up to what is still returnable; the sheet shows how much is left.",
+        "3": "A payment can be reversed under “Payments” only before the invoice is issued; after that, use a refund."
+      }
+    },
+    "calls": {
+      "title": "Table calls guide",
+      "intro": "Calls and orders sent by guests from the QR code on their table. The till rings when a table calls, on any screen.",
+      "story": "As a Waiter, I want to see right away which table is calling and why so that I can answer it quickly. As a Cashier, I want to accept or reject the orders guests place from the table QR so that they reach the kitchen without retyping.",
+      "flows": {
+        "sound": {
+          "title": "Turn on the sound",
+          "steps": {
+            "1": "Tap “Turn on sound” once when your shift starts.",
+            "2": "From then on, the till rings when a table calls."
+          },
+          "example": "At 12:00 the waiter opens the till and turns on the sound."
+        },
+        "answer": {
+          "title": "Answer a call",
+          "steps": {
+            "1": "Under “Calls”, each card shows the table, what it needs (water, the bill, help…) and how long it has waited.",
+            "2": "Tap “On my way” so others know you're taking it.",
+            "3": "When you have served the table, tap “Done”."
+          },
+          "example": "Table T6 asks for the bill, pressed twice, 2 minutes ago: tap “On my way”, bring the bill, then tap “Done”.",
+          "result": "The call leaves the list and the alarm stops."
+        },
+        "orders": {
+          "title": "Handle orders from tables",
+          "steps": {
+            "1": "Under “Orders from tables”, read the items, options and note of each order.",
+            "2": "Tap “Send to kitchen” to add it to the table's order and send it to the kitchen at once.",
+            "3": "Or tap “Add to the order” to add it without sending yet.",
+            "4": "To refuse, tap “Reject” and write why (3 to 200 letters)."
+          },
+          "example": "Table T3 orders 2 lemonades from the QR: send them straight to the kitchen.",
+          "result": "The items join the table's open order; the table needs an open order first."
+        }
+      },
+      "tips": {
+        "1": "“Live” means calls arrive instantly; otherwise the screen checks every few seconds.",
+        "2": "A call that says “Taken by …” is already being handled by a colleague.",
+        "3": "The table QR codes are made in the admin app."
+      }
+    },
+    "drawer": {
+      "title": "Shift & drawer guide",
+      "intro": "The cash side of the till: open the shift and the drawer, record cash in and out, count the drawer and close the shift with its Z report. Selling needs an open shift and an open drawer on this terminal.",
+      "story": "As a Cashier, I want to open my drawer with a known float and count it at the end so that any difference is clear and not blamed on me. As a Shift Supervisor, I want to approve large cash-outs and drawer differences so that every amount leaving the till is accounted for.",
+      "flows": {
+        "open": {
+          "title": "Open the shift and the drawer",
+          "steps": {
+            "1": "Tap “Open shift” if no shift is open on this terminal.",
+            "2": "Enter the “Opening cash” you put in the drawer.",
+            "3": "Tap “Open the drawer”."
+          },
+          "example": "Morning shift: opening cash 100.000 in small notes and coins.",
+          "result": "The top bar shows “Shift open” and you can start selling."
+        },
+        "move": {
+          "title": "Record cash in or out",
+          "steps": {
+            "1": "Choose “Cash in” or “Cash out”.",
+            "2": "Enter the “Amount”, choose the “Reason” and add a “Note” if needed.",
+            "3": "Tap “Record”.",
+            "4": "A large cash-out shows “Waiting approval” until another manager taps “Approve” or “Reject”."
+          },
+          "example": "Cash out 300.000 to the safe, reason “To the safe”.",
+          "result": "The movement appears in the list and changes the expected amount."
+        },
+        "nosale": {
+          "title": "Open the drawer without a sale",
+          "steps": {
+            "1": "Write the reason in “Open drawer without a sale” (at least 3 letters).",
+            "2": "Tap “Open drawer”."
+          },
+          "example": "Give change for a 50 note to a colleague.",
+          "result": "It is recorded with your name and the reason."
+        },
+        "count": {
+          "title": "Count and close the drawer",
+          "steps": {
+            "1": "Count the cash in the drawer; the “Expected in drawer” stays hidden until you count.",
+            "2": "Enter the “Counted total”.",
+            "3": "Tap “Confirm count” and confirm; you can count only once."
+          },
+          "example": "Counted 1,248.500 against expected 1,250.000.",
+          "result": "If it matches, the drawer closes. If not, it closes with a difference that a manager explains under “What happened” and approves with “Approve difference”."
+        },
+        "close": {
+          "title": "Close the shift",
+          "steps": {
+            "1": "Close the open orders first, or confirm closing with them open.",
+            "2": "Tap “Close shift” and confirm."
+          },
+          "example": "End of the evening shift after the drawer is counted.",
+          "result": "The Z report is issued with its number and the shift can't reopen. Print it from “Reports”."
+        }
+      },
+      "tips": {
+        "1": "If it says you haven't checked in today, check in from “My account” when you can; selling still works.",
+        "2": "Shift and drawer actions need a connection; they are blocked offline.",
+        "3": "The drawer must be counted before the shift can close.",
+        "4": "Drop extra cash to the safe during the shift to keep little cash in the drawer."
+      }
+    },
+    "reports": {
+      "title": "Reports guide",
+      "intro": "The shift's X report while it's open and the Z report once it's closed: sales, orders, discounts, tax, payments by method and the cash in the drawer.",
+      "story": "As a Shift Supervisor, I want to read the X report during the shift and print the Z report at the end so that the day's takings can be checked and handed over. As a Branch Manager, I want every closed shift to have a numbered Z report.",
+      "flows": {
+        "x": {
+          "title": "Read the X report",
+          "steps": {
+            "1": "Open “X report (open shift)” while the shift is open.",
+            "2": "Read “Sales”, “Orders”, “Discounts” and “Tax”.",
+            "3": "Check the table by “Method” with “Count” and “Amount”.",
+            "4": "Read the cash part: opening cash, cash in, cash out and expected cash."
+          },
+          "example": "At 16:00 the supervisor checks card sales against the card machine total.",
+          "result": "The X report doesn't close anything; you can read it as often as you like."
+        },
+        "z": {
+          "title": "Print the Z report",
+          "steps": {
+            "1": "Close the shift in “Shift & drawer”.",
+            "2": "Open “Z report (closed shift)” and check its number, the counted cash and the difference.",
+            "3": "Tap “Print Z report”."
+          },
+          "example": "Z report no. 152 for the evening shift, difference −1.500.",
+          "result": "The report prints on the printer set in “Device”."
+        }
+      },
+      "tips": {
+        "1": "“No report to show” means no shift is open (for X) or none was closed yet (for Z).",
+        "2": "Reports need a connection; they are blocked offline.",
+        "3": "Refunds and voided items appear separately so they are not hidden in sales."
+      }
+    },
+    "device": {
+      "title": "Device guide",
+      "intro": "This till's settings: who is signed in and how, the sync of work done offline, and the printer and paper.",
+      "story": "As a Branch Manager, I want each till registered to my branch and wired to its printer so that staff only need their PIN to work. As a Cashier, I want to see what is waiting to sync after a connection cut so that no sale is lost.",
+      "flows": {
+        "setup": {
+          "title": "Register a new device",
+          "steps": {
+            "1": "On a new device, tap “Set up this device”; an owner or manager signs in with their account.",
+            "2": "Choose the branch, type the “Device name” and tap “Register device”.",
+            "3": "Or, if the terminal was already registered in the admin app, tap “I have a device code” and paste the code."
+          },
+          "example": "Register “Front counter” in the Airport branch.",
+          "result": "The manager's account signs out; from now on staff sign in with their PIN."
+        },
+        "pin": {
+          "title": "Sign in, lock and unlock with your PIN",
+          "steps": {
+            "1": "On “Enter your PIN”, type your 4–8 digit PIN and tap “Sign in”.",
+            "2": "When you step away, tap “Lock screen”: the till goes back to the PIN pad and your session ends.",
+            "3": "The next person types their own PIN; every action is recorded in their name.",
+            "4": "Managers and roles that need two-step sign-in use “Use my signed-in account” instead of a PIN."
+          },
+          "example": "The cashier goes on break: lock the screen; the waiter signs in with their PIN to take a table order.",
+          "result": "After too many wrong tries the pad waits a few minutes; a session also ends by itself after 12 hours."
+        },
+        "sync": {
+          "title": "Check the offline sync",
+          "steps": {
+            "1": "Read the status: “Online” or “Offline”, and how many items are waiting.",
+            "2": "Tap “Sync now” to send waiting work at once.",
+            "3": "For an item the server refused, fix the cause and tap “Try again”, or “Discard” it."
+          },
+          "example": "After a 10-minute outage, 3 orders and 2 card payments wait; they sync as soon as the connection is back.",
+          "result": "“Everything is synced” means nothing is waiting."
+        },
+        "printer": {
+          "title": "Set up the printer",
+          "steps": {
+            "1": "Under “How this device reaches the printer”, choose how the device reaches the printer; for a network printer, enter its IP address and “Port”.",
+            "2": "Choose the “Paper” size and the “Copies of each print”.",
+            "3": "Switch on “Print the receipt after payment” if you want a receipt after every full payment.",
+            "4": "Tap “Print test page”."
+          },
+          "example": "Thermal printer at 192.168.1.50, port 9100, 80 mm paper, 1 copy.",
+          "result": "The settings are saved on this device only."
+        }
+      },
+      "tips": {
+        "1": "Staff PINs are set in the admin app under staff PINs; a manager's PIN also approves at the till.",
+        "2": "“Remove this device” deletes the device key; you will need it or a new registration to sign in again.",
+        "3": "Receipts print through the device's print dialog for now: install or pair the printer once and pick it there."
+      }
+    }
+  }
+}

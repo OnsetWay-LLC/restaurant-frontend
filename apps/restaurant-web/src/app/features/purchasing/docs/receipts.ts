@@ -93,6 +93,12 @@ export interface ReceiptListItem {
 export interface GoodsReceipt extends ReceiptListItem {
   lines: ReceiptLine[];
   events?: DocEvent[];
+
+  /*
+   * 2026-11 (details only): the receipt's
+   * entry and its reversals.
+   */
+  journal_entries?: { id: string; entry_number: string; status?: string | null }[];
 }
 
 export interface RejectReason {

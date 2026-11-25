@@ -28,7 +28,8 @@
     "allergyNote": "Based on the restaurant's recipes. If your allergy is serious, please tell us in the order notes.",
     "offers": "Today's offers",
     "offerUntil": "Until {{date}}",
-    "toCheckout": "Go to checkout"
+    "toCheckout": "Go to checkout",
+    "viewOnly": "Online ordering isn't available right now. You can still browse the menu."
   },
   "branch": {
     "title": "Order online",
@@ -86,7 +87,7 @@
     "deleteSure": "Delete this address?",
     "deliverHere": "Deliver here",
     "pinTitle": "Where's your door?",
-    "useLocation": "Use my location",
+    "useLocation": "Locate me automatically",
     "pinByHand": "Place it on the map",
     "mapLabel": "Map: move it so the pin sits on your door",
     "pinHint": "Move the map until the pin is on your door.",
@@ -95,7 +96,8 @@
     "locate": {
       "denied": "Location access is off. No problem: place the pin on the map yourself.",
       "unavailable": "We couldn't find your location. Please place the pin on the map.",
-      "unsupported": "This device can't share its location. Please place the pin on the map."
+      "unsupported": "This device can't share its location. Please place the pin on the map.",
+      "insecure": "Automatic location isn't available on this link (it needs a secure https link). Move the map until the pin is on your door, or paste a Google Maps link."
     },
     "line1": "Street and area",
     "line2": "Floor / flat",
@@ -108,7 +110,17 @@
     "eta_one": "Ready in about {{count}} minute",
     "eta_other": "Ready in about {{count}} minutes",
     "tryPickup": "Switch to pickup",
-    "guestHint": "Ordering often? Save your addresses:"
+    "guestHint": "Ordering often? Save your addresses:",
+    "mapLink": "Or paste a Google Maps link",
+    "mapLinkGo": "Place pin",
+    "mapLinkHint": "Like a link someone sent you on WhatsApp. The pin moves there and you can adjust it.",
+    "mapLinkError": {
+      "invalid": "That isn't a Google Maps link.",
+      "noCoordinates": "This link has no exact spot. Share the dropped pin itself, then paste it.",
+      "ambiguous": "That's a directions link. Share the destination's location instead.",
+      "outOfRange": "Those coordinates aren't valid.",
+      "unreachable": "We couldn't read the link right now. Place the pin on the map."
+    }
   },
   "when": {
     "title": "When?",
@@ -344,5 +356,72 @@
   "track": {
     "cantFind": "We couldn't find this order",
     "live": "This page updates by itself."
+  },
+  "steps": {
+    "of": "Step {{step}} of {{count}}",
+    "next": "Next",
+    "edit": "Edit",
+    "cartLine": "Cart total {{total}}",
+    "branch": {
+      "title": "Which branch will you collect from?",
+      "short": "Branch",
+      "samePrices": "Prices are the same at every branch, and your cart stays as it is.",
+      "nearMe": "Sort by nearest to me"
+    },
+    "type": {
+      "title": "Delivery or pickup?",
+      "short": "Delivery or pickup",
+      "needed": "Choose how you'll get your order.",
+      "openMap": "Open in maps"
+    },
+    "address": {
+      "title": "Where should we deliver?",
+      "short": "Address",
+      "needed": "Add the delivery address and place it on the map.",
+      "noBranch": "Sorry, no branch delivers to this location yet.",
+      "movedTo": "Your order will come from {{name}}, the branch that delivers to you."
+    },
+    "contact": {
+      "title": "How can we reach you?",
+      "short": "Phone number",
+      "needed": "Enter your name and phone number."
+    },
+    "review": {
+      "title": "Check your order before confirming",
+      "short": "Review",
+      "summary": "Order summary",
+      "from": "From",
+      "how": "Method",
+      "who": "Name",
+      "etaDelivery": "Arrives in about {{minutes}} minutes",
+      "etaPickup": "Ready for pickup in about {{minutes}} minutes"
+    }
+  },
+  "card": {
+    "title": "Card",
+    "testMode": "Test mode: don't enter a real card. Use the test card",
+    "number": "Card number",
+    "name": "Name on card",
+    "expiry": "Expiry date",
+    "cvc": "Security code (CVC)",
+    "secure": "Card details are used for this payment only and never stored.",
+    "needed": "Complete the card details to confirm the order.",
+    "error": {
+      "number": "That card number isn't valid.",
+      "name": "Enter the name as it appears on the card.",
+      "expiry": "Invalid or expired date (MM/YY).",
+      "cvc": "The security code is 3 digits (4 for AMEX)."
+    }
+  },
+  "sim": {
+    "title": "Bank verification",
+    "subtitle": "Payment simulator — test mode",
+    "merchant": "Merchant",
+    "amount": "Amount",
+    "card": "Card",
+    "note": "In a real payment the bank's check (3-D Secure) shows here. Pick the outcome to try both cases.",
+    "approve": "Approve",
+    "decline": "Decline",
+    "cancel": "Cancel"
   }
 }
