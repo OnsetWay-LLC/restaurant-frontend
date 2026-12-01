@@ -40,7 +40,18 @@ import {
   type Suggestion,
 } from "./kds-tickets";
 
+import {
+  markRushedHere,
+  rushAllPlan,
+} from "./rush-alarm";
+
+import {
+  RUSH_CHANGED,
+} from "./use-rush-alarm";
+
 const POLL_MS = 15_000;
+
+const ALL = "__all__";
 
 /*
  * ==========================================
@@ -83,6 +94,8 @@ export function KitchenOverview({ branchId }: { branchId: string }) {
 
     try {
       await setStationRush(station.station_id, !station.rush_mode);
+      markRushedHere([station.station_id], !station.rush_mode);
+      window.dispatchEvent(new Event(RUSH_CHANGED));
       await load();
     } catch (failure) {
       setError(errorMessage(failure, "errors.action"));
@@ -91,16 +104,45 @@ export function KitchenOverview({ branchId }: { branchId: string }) {
     }
   };
 
+  /* every station at once: on for the rest, or off for all when all are on */
+  const rushAll = async (stations: StationLoad[]) => {
+    const plan = rushAllPlan(stations);
+
+    setBusy(ALL);
+
+    try {
+      const results = await Promise.allSettled(plan.ids.map((id) => setStationRush(id, plan.active)));
+      const done = plan.ids.filter((_, index) => results[index].status === "fulfilled");
+      const failed = results.find((result): result is PromiseRejectedResult => result.status === "rejected");
+
+      markRushedHere(done, plan.active);
+      window.dispatchEvent(new Event(RUSH_CHANGED));
+      if (failed) setError(errorMessage(failed.reason, "errors.action"));
+      await load();
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const current = data?.branchId === branchId ? data : null;
+  const allRushed = Boolean(current?.stations.length) && current!.stations.every((row) => row.rush_mode);
 
   return (
     <div className="flex flex-1 flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
         <p className="type-section-title text-fg">{t("kds.overview.title")}</p>
-        <Button size="sm" variant="ghost" onClick={() => void load()}>
-          <RefreshCw aria-hidden="true" className="size-4" />
-          {t("refresh")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {canConfigure && current && current.stations.length > 1 && (
+            <Button size="md" variant={allRushed ? "outline" : "destructive"} isLoading={busy === ALL} disabled={busy !== null && busy !== ALL} onClick={() => void rushAll(current.stations)}>
+              <Zap aria-hidden="true" className="size-4" />
+              {allRushed ? t("kds.overview.rushAllOff") : t("kds.overview.rushAllOn")}
+            </Button>
+          )}
+          <Button size="sm" variant="ghost" onClick={() => void load()}>
+            <RefreshCw aria-hidden="true" className="size-4" />
+            {t("refresh")}
+          </Button>
+        </div>
       </div>
 
       {error && <InfoBanner tone="danger" title={error} />}

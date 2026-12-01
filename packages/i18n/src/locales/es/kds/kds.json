@@ -264,7 +264,9 @@
       "overdue_one": "{{count}} con retraso",
       "overdue_other": "{{count}} con retraso",
       "suggestMove_one": "Pasar {{count}} comanda de {{from}} a {{to}}",
-      "suggestMove_other": "Pasar {{count}} comandas de {{from}} a {{to}}"
+      "suggestMove_other": "Pasar {{count}} comandas de {{from}} a {{to}}",
+      "rushAllOn": "Urgencia en todas las estaciones",
+      "rushAllOff": "Quitar urgencia a todas"
     },
     "printing": {
       "noAccess": "No tienes acceso a la impresión de cocina.",
@@ -383,6 +385,13 @@
       "storedHere": "Guardado solo en este dispositivo.",
       "testTitle": "Página de prueba",
       "testPaper": "Papel: {{paper}}"
+    },
+    "rushAlarm": {
+      "title": "¡Urgencia!",
+      "stations": "Estación: {{stations}}",
+      "hint": "El encargado pidió acelerar el trabajo aquí ahora.",
+      "muted": "El sonido está apagado en esta pantalla: pulsa «Activar sonido».",
+      "ack": "Entendido"
     }
   },
   "recipe": {

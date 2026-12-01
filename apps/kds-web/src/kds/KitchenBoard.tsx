@@ -50,7 +50,6 @@ import {
   getSettings,
   itemAction,
   listStationSettings,
-  newRushStations,
   patchItem,
   replaceTicket,
   rushStations,
@@ -88,8 +87,8 @@ import {
  *
  * Tickets for the chosen branch/station, live
  * from the stream (polled while it's down). A
- * new ticket rings the chime; a station going
- * into rush rings it twice.
+ * new ticket rings the chime (a rush has its
+ * own alarm — RushAlarm).
  */
 export function KitchenBoard({
   query,
@@ -165,10 +164,9 @@ export function KitchenBoard({
         if (seen.current?.key === key) {
           const known = seen.current.ids;
           const rang = fresh.some((id) => !known.has(id));
-          const newRush = newRushStations(seen.current.rush, items);
 
-          if (soundRef.current && (rang || newRush.length > 0)) playChime();
-          if (soundRef.current && newRush.length > 0) window.setTimeout(playChime, 800);
+          // a rush rings the screen's rush alarm (RushAlarm), not the chime
+          if (soundRef.current && rang) playChime();
           fresh.forEach((id) => known.add(id));
           seen.current.rush = rush;
         } else {

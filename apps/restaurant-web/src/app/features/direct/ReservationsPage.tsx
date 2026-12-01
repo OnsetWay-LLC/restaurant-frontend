@@ -289,6 +289,7 @@ export function ReservationsPage() {
               <TableRow>
                 <TableHead>{t("reservations.time")}</TableHead>
                 <TableHead>{t("reservations.guest")}</TableHead>
+                <TableHead>{t("reservations.phone")}</TableHead>
                 <TableHead>{t("reservations.party")}</TableHead>
                 <TableHead>{t("reservations.status")}</TableHead>
                 <TableHead>{t("common.actions")}</TableHead>
@@ -306,16 +307,21 @@ export function ReservationsPage() {
                     </TableCell>
                     <TableCell>
                       <bdi className="font-semibold text-fg">{who}</bdi>
-                      {phone && (
-                        <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="block type-body-sm font-semibold text-brand-primary underline-offset-2 hover:underline" dir="ltr">
-                          {phone}
-                        </a>
-                      )}
                       <p className="type-caption text-fg-secondary">
                         {t("reservations.codeLabel", { code: row.code })}
                         {row.table_code ? <> · <bdi>{row.table_code}</bdi></> : null}
                       </p>
                       {row.notes && <p className="type-caption text-fg-secondary"><bdi>{row.notes}</bdi></p>}
+                    </TableCell>
+                    <TableCell>
+                      {/* its own column; the number itself dials */}
+                      {phone ? (
+                        <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="whitespace-nowrap type-body-sm font-semibold tabular-nums text-brand-primary underline-offset-2 hover:underline" dir="ltr">
+                          {phone}
+                        </a>
+                      ) : (
+                        <span className="type-caption text-fg-muted">—</span>
+                      )}
                     </TableCell>
                     <TableCell className="tabular-nums">{t("reservations.people", { count: row.party_size })}</TableCell>
                     <TableCell><Badge variant={STATUS_TONE[row.status] ?? "neutral"}>{t(`reservations.statuses.${row.status}`, { defaultValue: row.status })}</Badge></TableCell>

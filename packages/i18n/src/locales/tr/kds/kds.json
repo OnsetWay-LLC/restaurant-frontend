@@ -264,7 +264,9 @@
       "overdue_one": "{{count}} geciken",
       "overdue_other": "{{count}} geciken",
       "suggestMove_one": "{{count}} fişi {{from}} istasyonundan {{to}} istasyonuna taşı",
-      "suggestMove_other": "{{count}} fişi {{from}} istasyonundan {{to}} istasyonuna taşı"
+      "suggestMove_other": "{{count}} fişi {{from}} istasyonundan {{to}} istasyonuna taşı",
+      "rushAllOn": "Tüm istasyonlarda acele",
+      "rushAllOff": "Tümünde aceleyi kapat"
     },
     "printing": {
       "noAccess": "Mutfak yazdırmaya erişiminiz yok.",
@@ -383,6 +385,13 @@
       "storedHere": "Yalnızca bu cihazda kayıtlı.",
       "testTitle": "Test sayfası",
       "testPaper": "Kâğıt: {{paper}}"
+    },
+    "rushAlarm": {
+      "title": "Acele!",
+      "stations": "İstasyon: {{stations}}",
+      "hint": "Yönetici burada işin hızlanmasını istedi.",
+      "muted": "Bu ekranda ses kapalı — “Sesi aç”a dokunun.",
+      "ack": "Tamam, başlıyoruz"
     }
   },
   "recipe": {

@@ -252,7 +252,9 @@
       "suggestions": "分担工作的建议",
       "active_other": "{{count}} 张单",
       "overdue_other": "{{count}} 张超时",
-      "suggestMove_other": "把 {{count}} 张单从 {{from}} 移到 {{to}}"
+      "suggestMove_other": "把 {{count}} 张单从 {{from}} 移到 {{to}}",
+      "rushAllOn": "全部工位加急",
+      "rushAllOff": "取消全部加急"
     },
     "printing": {
       "noAccess": "你没有厨房打印的权限。",
@@ -369,6 +371,13 @@
       "storedHere": "仅保存在此设备上。",
       "testTitle": "测试页",
       "testPaper": "纸张：{{paper}}"
+    },
+    "rushAlarm": {
+      "title": "加急！",
+      "stations": "工位：{{stations}}",
+      "hint": "经理要求此处立即加快出餐。",
+      "muted": "此屏幕声音已关闭——请点击“开启声音”。",
+      "ack": "收到"
     }
   },
   "recipe": {

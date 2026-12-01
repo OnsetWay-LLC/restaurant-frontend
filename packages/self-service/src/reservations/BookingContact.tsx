@@ -7,7 +7,6 @@ import {
 import {
   Check,
   MessageCircle,
-  Phone,
   Plus,
   X,
 } from "lucide-react";
@@ -40,7 +39,6 @@ import {
   MESSAGE_FIELDS,
   MESSAGE_MAX,
   MESSAGE_PRESETS,
-  telLink,
   spacedToken,
   whatsappLink,
   type MessagePreset,
@@ -240,10 +238,10 @@ export interface ContactBooking {
 
 /*
  * ==========================================
- * CALL / WHATSAPP — next to a booking
+ * WHATSAPP — next to a booking (the number itself dials)
  * ==========================================
  *
- * Call: the device dials. WhatsApp: the branch's
+ * WhatsApp: the branch's
  * message (else the formal ready one) filled for
  * this guest, editable, then opened in WhatsApp
  * on this device — staff press send there.
@@ -251,19 +249,12 @@ export interface ContactBooking {
 export function BookingContact({ booking, branchId, compact = false, countryCode = "962" }: { booking: ContactBooking; branchId: string; compact?: boolean; countryCode?: string }) {
   const { t } = useTranslation(NS, { keyPrefix: PREFIX });
   const [open, setOpen] = useState(false);
-  const dial = telLink(booking.phone);
   const canMessage = Boolean(whatsappLink(booking.phone, "", countryCode));
 
   if (!booking.phone) return <span className="type-caption text-fg-muted">{t("contact.noPhone")}</span>;
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      {dial && (
-        <a href={dial} aria-label={t("contact.callNamed", { name: booking.name || booking.phone })} className={buttonVariants({ size: compact ? "sm" : "md", variant: "outline" })}>
-          <Phone aria-hidden="true" className="size-4" />
-          {t("contact.call")}
-        </a>
-      )}
       {canMessage && (
         <Button size={compact ? "sm" : "md"} variant="outline" className="border-success/50 text-success hover:bg-success/10" onClick={() => setOpen(true)} aria-label={t("contact.whatsappNamed", { name: booking.name || booking.phone })}>
           <MessageCircle aria-hidden="true" className="size-4" />

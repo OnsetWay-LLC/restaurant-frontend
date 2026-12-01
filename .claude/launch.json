@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "storybook",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "storybook", "--", "--no-open"],
+      "port": 6006
+    },
+    {
+      "name": "mock",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/Dell/AppData/Local/Temp/claude/C--Users-Dell-Desktop-Onsetway-restaurant---management-System-onsetway-frontend/9cb73ffc-896e-4d6b-a276-319cb0fbd6bf/scratchpad/mock/server.cjs",
+        "C:/Users/Dell/Desktop/Onsetway-restaurant - management System/onsetway-frontend"
+      ],
+      "port": 5299
+    }
+  ]
+}

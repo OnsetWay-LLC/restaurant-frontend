@@ -174,7 +174,12 @@ function BookingCard({ booking, now }: { booking: PosBooking; now: number }) {
           {booking.table && <bdi>{booking.table}</bdi>}
           <span>{t("bookings.code", { code: booking.code })}</span>
         </p>
-        {booking.phone && <p className="text-fg-secondary" dir="ltr">{booking.phone}</p>}
+        {/* the number itself dials */}
+        {booking.phone && (
+          <a href={`tel:${booking.phone.replace(/[^\d+]/g, "")}`} className="block font-semibold text-brand-primary underline-offset-2 hover:underline" dir="ltr">
+            {booking.phone}
+          </a>
+        )}
         {booking.notes && (
           <p className="flex items-start gap-1.5 rounded-xl bg-surface-muted p-2 text-fg">
             <StickyNote aria-hidden="true" className="mt-0.5 size-4 shrink-0" />

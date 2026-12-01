@@ -264,7 +264,9 @@
       "overdue_one": "{{count}} late",
       "overdue_other": "{{count}} late",
       "suggestMove_one": "Move {{count}} ticket from {{from}} to {{to}}",
-      "suggestMove_other": "Move {{count}} tickets from {{from}} to {{to}}"
+      "suggestMove_other": "Move {{count}} tickets from {{from}} to {{to}}",
+      "rushAllOn": "Rush all stations",
+      "rushAllOff": "Stop rush for all"
     },
     "printing": {
       "noAccess": "You don't have access to kitchen printing.",
@@ -383,6 +385,13 @@
       "storedHere": "Saved on this device only.",
       "testTitle": "Test page",
       "testPaper": "Paper: {{paper}}"
+    },
+    "rushAlarm": {
+      "title": "Rush!",
+      "stations": "Station: {{stations}}",
+      "hint": "The manager asked to speed up work here now.",
+      "muted": "Sound is off on this screen — press “Turn on sound”.",
+      "ack": "On it"
     }
   },
   "recipe": {

@@ -264,7 +264,9 @@
       "overdue_one": "{{count}} en retard",
       "overdue_other": "{{count}} en retard",
       "suggestMove_one": "Passer {{count}} ticket de {{from}} à {{to}}",
-      "suggestMove_other": "Passer {{count}} tickets de {{from}} à {{to}}"
+      "suggestMove_other": "Passer {{count}} tickets de {{from}} à {{to}}",
+      "rushAllOn": "Coup de feu sur tous les postes",
+      "rushAllOff": "Arrêter le coup de feu partout"
     },
     "printing": {
       "noAccess": "Vous n'avez pas accès à l'impression cuisine.",
@@ -383,6 +385,13 @@
       "storedHere": "Enregistré sur cet appareil uniquement.",
       "testTitle": "Page de test",
       "testPaper": "Papier : {{paper}}"
+    },
+    "rushAlarm": {
+      "title": "Coup de feu !",
+      "stations": "Poste : {{stations}}",
+      "hint": "Le responsable demande d’accélérer ici maintenant.",
+      "muted": "Le son est coupé sur cet écran — appuyez sur « Activer le son ».",
+      "ack": "C’est parti"
     }
   },
   "recipe": {

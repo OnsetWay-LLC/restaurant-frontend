@@ -90,6 +90,14 @@ import {
   KdsGuideButton,
 } from "./KdsGuideButton";
 
+import {
+  RushAlarmBanner,
+} from "./RushAlarm";
+
+import {
+  useRushAlarm,
+} from "./use-rush-alarm";
+
 const ALL_STATIONS = "__all__";
 
 const FILTERS: BoardFilter[] = ["active", "sent", "ready"];
@@ -184,6 +192,7 @@ export function KitchenScreen() {
   /* a remembered station that no longer exists falls back to all */
   const activeStation = stations?.some((row) => row.id === stationId) ? stationId : "";
   const dir = i18n.dir() === "rtl" ? "rtl" : "ltr";
+  const rush = useRushAlarm(branchId, activeStation, sound);
 
   const toggleFullscreen = () => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
@@ -216,7 +225,8 @@ export function KitchenScreen() {
 
   return (
     <AccessScopeProvider scope={{ type: "branch", branchId }}>
-      <div className="flex flex-1 flex-col gap-4 px-3 py-4 sm:px-5">
+      {rush.alarm.length > 0 && <RushAlarmBanner alarm={rush.alarm} sound={sound} onAcknowledge={rush.acknowledge} />}
+      <div className={`flex flex-1 flex-col gap-4 px-3 py-4 sm:px-5 ${rush.alarm.length > 0 ? "kds-rush-shake" : ""}`}>
         <div className="flex flex-wrap items-center gap-3">
           {branches.length > 1 && (
             <div className="w-56">
